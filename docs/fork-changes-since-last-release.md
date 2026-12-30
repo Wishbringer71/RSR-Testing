@@ -78,6 +78,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   need it.
 
 ## Other plugins
+- **RSR's two moves through BossMod work without presets too.** The next BossModReborn drops presets. RSR then switches BossMod's
+  AI on only while it walks you into a positional's side or to the cure of a death counter, and off again; an AI you switched on
+  stays yours.
 - **An empty value from another plugin is answered, not thrown back.** `Config.Set`, `Config.SetTemporary` and
   `OtherCommand` raised an exception in the calling plugin when it passed no text; the settings calls now answer "not
   set", and the command acts like one typed without a parameter.

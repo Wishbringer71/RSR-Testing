@@ -5884,9 +5884,9 @@ stehen blieb, widerlegt sie nicht, weil die Freigabe niemanden zum Gehen zwingt.
 
 ## Bewegung über BossMods Voreinstellungen
 
-Zwei Bewegungen von RSR laufen über eine Voreinstellung von BossMod: die Positional-Bewegung der Nahkämpfer (Konzept 02,
+Zwei Bewegungen von RSR laufen über BossMod, bis 7.5.8.39 über eine Voreinstellung, danach über seine KI: die Positional-Bewegung der Nahkämpfer (Konzept 02,
 B2b) und die Bewegung zum Ende eines tödlichen Zählers („Tödlicher Zähler: BossMod führt dich zur Heilung“). Beide
-fragen über dieselbe Stelle (`BossModMove`), ob BossMods KI selbst geht und ob eine fremde Voreinstellung aktiv ist.
+fragen über dieselbe Stelle (`BossModMove`), ob BossMods KI selbst geht und ob eine fremde Voreinstellung aktiv ist oder die Bewegung angehalten wurde.
 
 **Die KI in diesem Kampf.** BossMod meldet nur, ob seine KI gerade ein Ziel hat (`AI.IsNavigating`); ihr Ziel gibt es
 nur bei eingeschalteter KI (`AIManager.Beh`, sonst kein `AIBehaviour`). Zwischen zwei Zielen meldet sie keines. Deshalb
@@ -5895,13 +5895,41 @@ gilt die KI ab ihrem ersten Ziel im Kampf bis zu seinem Ende als gehend, für be
 später wieder (seine Spur vom 23.11.2026, 17:37:20). Preis: Schaltet er sie mitten im Kampf ab, bewegt RSR erst im
 nächsten.
 
-**BossModReborn nach 7.5.8.39: keine Voreinstellungen mehr** (2d5577afa vom 26.12.2026, noch nicht veröffentlicht; A1593).
-BossMod ersetzt sie durch Einstellungen seiner KI (`AIConfig`) und streicht alle Funktionen `Presets.…`. Mit dieser Fassung gehen beide
-Bewegungen nicht über RSRs Voreinstellung: Die Positional-Bewegung bleibt aus, und zur Heilung eines tödlichen Zählers führt BossMod nur,
-wenn du seine KI selbst eingeschaltet hast (RSR stellt sie dann wie bisher auf volle Bewegung). RSR fragt die gestrichenen Funktionen dort
-nicht ab und schreibt den Grund in die Spur. Der neue Weg – KI ein- und ausschalten, Bewegungsart und Seite für die Dauer des Fensters
-setzen – steht im TODO, „Bewegung über BossMods KI-Einstellungen“. Die Überschreibung der Bewegungsart gehört dort jedem Plugin
-einzeln: RSR nimmt seine zurück, und die eines anderen Plugins gilt wieder, statt dass RSR sie nachstellt.
+**BossModReborn nach 7.5.8.39: RSR schaltet die KI für das Fenster ein** (2d5577afa vom 26.12.2026, noch nicht veröffentlicht; A1593, A1614).
+BossMod ersetzt seine Voreinstellungen durch Einstellungen seiner KI (`AIConfig`) und streicht alle Funktionen `Presets.…`. Dafür sagt es,
+ob die KI eingeschaltet ist (`AI.IsEnabled`), lässt sie schalten (`AI.SetEnabled`) und nimmt Einstellungen befristet an, je Plugin
+einzeln und nie gespeichert (`Config.SetTemporary`, `Config.ClearTemporarySetting`).
+- *Was gilt:*
+  - Ist die KI aus, setzt RSR für die Dauer des Fensters seine befristeten Werte und schaltet sie ein; am Ende schaltet es sie aus und
+    nimmt die Werte zurück. Beide Bewegungen laufen über dieselbe Stelle (`BossModMove`), und nur eine hält die KI; beginnt der Zähler,
+    fällt sie an ihn.
+  - *Positional:* Bewegungsart „Positional only“, gewünschte Seite die des GCD, eigene Aktionen der KI aus. In dieser Bewegungsart geht die
+    KI nur in Nahkampfreichweite, nur bis in die Seite, nur um dein Ziel und nicht, solange du in einer Fläche stehst; sie weicht nicht
+    aus und folgt niemandem. Damit ist die Bewegung kleiner als über die Voreinstellung, die daneben auswich.
+  - *Tödlicher Zähler:* Bewegungsart „Full“, eigene Aktionen aus, dazu alles aus, was dich an einen anderen Ort zöge: Folgen eines
+    Mitglieds oder deines Ziels, Nähe zu Ziel oder Rolle, Ley Lines, Positional, fester Platz, Reichweite vor Sicherheit. Damit entscheidet
+    allein das Modul, wo du stehst. Ohne diese Werte zöge BossMods Voreinstellung „deinem Ziel folgen“ gegen die Kachel, und ein von dir
+    eingestellter fester Platz ließe dich am Zähler sterben. Lehnt BossMod einen dieser Nebenwerte ab (ein anderer Name), geht es
+    trotzdem; nur Bewegungsart und, bei Positionals, die Seite sind Bedingung.
+  - Ist die KI schon an, gehört sie dir oder einem anderen Plugin: RSR öffnet nichts. Das liest RSR jetzt unmittelbar, statt es aus ihren
+    Zielen zu schließen; die Regel „Die KI in diesem Kampf“ gilt nur für die Fassungen davor. Steht sie auf „Positional only“, stellt RSR
+    sie für den Zähler wie bisher auf „Full“ („Tödlicher Zähler: BossMod führt dich zur Heilung“).
+  - Ist BossMods Bewegung angehalten (`AI.IsMovementPaused`), öffnet RSR nichts und nennt den Grund.
+  - Die Bewegung in die Seite verlangt, dass der GCD deinem gewählten Ziel gilt: BossMod liest das Ziel vom Client, nicht von RSR, und
+    führte dich sonst um einen anderen Gegner. Das gilt für jede Fassung von BossMod.
+- *Optionen:* nichts tun (beide Bewegungen fallen mit der nächsten Fassung weg; der Zähler tötet wie unter N); die KI dauernd einschalten
+  (deine Wahl, nicht die von RSR); Bewegungsart „Full“ auch für Positionals (weicht im Fenster aus und folgt dem Ziel: mehr Bewegung als
+  gewollt); je Bewegung die passende Bewegungsart – gewählt.
+- *Preis:* In „Positional only“ endet der Schritt, sobald du in der Seite stehst, also näher an der Kante als mit dem Puffer von 0,5 y.
+  Dreht sich das Ziel danach, geht die KI nach, solange das Fenster offen ist. Schaltest du die KI in einem Fenster selbst aus und wieder
+  ein, schaltet RSR sie am Fensterende aus. Ein Abklingplan in BossMod, der die Bewegung sperrt, sperrt auch diese.
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt, ohne `Presets.…` antwortet BossMod keiner der beiden Bewegungen. (2) *Option falsch* – „die KI
+  bleibt nach dem Fenster an“: RSR schaltet bei jedem Schließen aus, auch bei Tod, Gebietswechsel und Entladen; nach einem Absturz des
+  Spiels ist sie aus, weil BossMod ihren Zustand nicht speichert. (3) *Ausgeliefert, und nichts ändert sich:* solange 7.5.8.39 oder älter
+  läuft; dort gilt der Weg über die Voreinstellung unverändert.
+- *Tragende Annahme:* Die Schnittstelle des Hauptzweigs (gelesen am Stand 5fba58d03, 28.12.2026) kommt so in die Veröffentlichung.
+  `check_bmr_contract.py` hält jede gebundene Funktion und jeden Namen dieser Einstellungen dagegen, weil eine umbenannte Einstellung sonst
+  erst im Kampf auffällt. Lehnt BossMod eine Bedingung ab, nimmt RSR alles zurück, schreibt den Grund in die Spur, und es gilt N.
 
 **BossModReborn ab 7.5.8.16: Voreinstellungen laufen über die KI** (6489ec632, veröffentlicht 12.12.2026; A1054).
 - *Was sich in BossMod änderte:*

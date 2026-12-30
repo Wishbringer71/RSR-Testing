@@ -30,15 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Bewegung über BossMods KI-Einstellungen · N
-Mit der nächsten Fassung von BossModReborn gibt es keine Voreinstellungen mehr. Die Bewegung in die Seite bleibt dann aus, und zur Heilung
-eines tödlichen Zählers führt BossMod nur mit eingeschalteter KI.
-Ort: `PositionalMove`, `DeathCounterMove`, `BossModMove`.
-Nächster Schritt: Konzept für den Weg über `AI.SetEnabled` und die befristeten Überschreibungen der KI-Einstellungen
-(Bewegungsart, Seite) samt Rückgabe bei Fensterende, Tod und Entladen, dann der Code. Die Schnittstelle liegt auf dem Hauptzweig
-von BossModReborn und kann sich vor der Veröffentlichung ändern.
-Konzept 03, „Bewegung über BossMods Voreinstellungen“.
-
 ### Thin Air vor der Wiederbelebung nach einem anderen oGCD · N
 Stirbt jemand, nachdem im laufenden GCD schon ein anderes oGCD fiel (etwa Assize), bleibt Thin Air aus, und Raise kostet 2400 MP. Nach einem Zauber mit
 Wirkzeit passt dagegen nur eine Fähigkeit: Geht dort Thin Air vor Swiftcast, kommt die Wiederbelebung später.
@@ -46,14 +37,6 @@ Ort: `WHM_Reborn.EmergencyAbility`; Upstream hat die erste Lage in `BeirutaWHM` 
 Nächster Schritt: an den Mitschnitten messen, wie oft beide Lagen vorkommen, dann die Reihenfolge im Loop: Thin Air, wenn Swiftcast danach
 noch passt, schon läuft oder auf Abklingzeit ist, oder wenn die MP sonst nicht reichen.
 Konzept 11, „Die Regel“.
-
-### BossMods neue Vorhersagen: geteilter Schaden, alle Treffer, Unterbrechungsziele · N
-Die nächste Fassung meldet mehr: den nächsten geteilten Treffer, alle vorhergesagten Treffer mit Zeit und Getroffenen, die verbotenen
-Blickrichtungen und welcher Gegner zu tanken, zu unterbrechen oder zu betäuben ist. RSR kennt die Getroffenen heute nur beim allerersten
-Treffer; ein Tankbuster kurz nach einem Raidwide nennt nicht, wen er trifft.
-Ort: `BossModUpdater`, Blickwache, Wahl des Unterbrechungsziels.
-Nächster Schritt: je Meldung im Loop prüfen, welche Regel sie verbessert, sobald die Fassung veröffentlicht ist.
-Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
 
 ### Pflege auf dem Tank im Pull: Lagen, Whispering Dawn, Addersting, Reserve · N
 Die Pflege hängt an „dem Tank“: ohne Tank, mit zwei Tanks und mit NPC-Tank ist nichts gesagt. Whispering Dawn als
@@ -574,6 +557,14 @@ Reborn"); beides kostet im Spiel, solange nicht beide Installationen gebraucht w
 nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigter Name bleibt. *Konzept:* 24.
 
 ## Warten auf Daten oder Fremde
+
+### BossMods neue Vorhersagen: geteilter Schaden, alle Treffer, Unterbrechungsziele · N
+Die nächste Fassung meldet mehr: den nächsten geteilten Treffer, alle vorhergesagten Treffer mit Zeit und Getroffenen, die verbotenen
+Blickrichtungen und welcher Gegner zu tanken, zu unterbrechen oder zu betäuben ist. RSR kennt die Getroffenen heute nur beim allerersten
+Treffer; ein Tankbuster kurz nach einem Raidwide nennt nicht, wen er trifft.
+Ort: `BossModUpdater`, Blickwache, Wahl des Unterbrechungsziels.
+Auflösungsbedingung: BossModReborn veröffentlicht eine Fassung nach 7.5.8.39; dann je Meldung im Loop prüfen, welche Regel sie verbessert.
+Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
 
 ### PvP: Guard-Vorhersage an einer PvP-Partie prüfen · N
 

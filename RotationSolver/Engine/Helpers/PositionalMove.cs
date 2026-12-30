@@ -11,7 +11,8 @@ namespace RotationSolver.Engine.Helpers;
 /// player is not on and True North does not cover it, BossMod's "Automatic movement" with "Goes to specified positional"
 /// walks him into that side - BossMod's pathfinding, danger map, special modes and input handling, no hook of RSR's own.
 /// RSR switches its own preset on only for that window and off when the GCD is pressed or a condition falls, and never
-/// while BossMod's AI steers or another preset is active. The step is short (A1432): at most an eighth of a turn around the
+/// while BossMod's AI steers or another preset is active; a BossMod without presets has its AI switched on for the window
+/// instead (A1614). The step is short (A1432): at most an eighth of a turn around the
 /// target, and without a BossMod module of the fight only over an edge the player already stands at. It judges itself: a
 /// press from a reported place on the side that the game still judges a miss, or an enemy hit the step may have caused,
 /// stops it for that target, a second one for the area.
@@ -211,13 +212,14 @@ internal static class PositionalMove
 			: _stoppedTargets.Contains(target.GameObjectId) ? "a failure at this target"
 			: TurnsWithPlayer(target, player) ? "the target turns with you"
 			: !BMRInfo_IPCSubscriber.IsEnabled ? "BossMod is not running"
-			: !BossModIpc.HasPresets ? "BossMod has no presets any more, its own AI only"
 			: _refused ? "BossMod refused the preset"
 			: DeathCounterMove.Active ? "a death counter runs"
 			: BossModMove.AiWalks() ? "BossMod's AI walks you in this fight"
 			: GazeWatch.AnyPending() ? "a gaze is due"
 			: FacingHold.Pending() ? "a forced march is due"
 			: BossModMove.ForeignPreset() is { } other ? $"your BossMod preset {other} is active"
+			: BossModMove.MovementPaused ? "BossMod's movement is paused"
+			: Svc.Targets.Target?.GameObjectId != target.GameObjectId ? "the weaponskill goes at another enemy than your target"
 			: TooFar(target, player, side, keep);
 		if (why.Length > 0)
 		{
@@ -263,7 +265,7 @@ internal static class PositionalMove
 
 	private static void Open(Window window)
 	{
-		if (!_created)
+		if (BossModIpc.HasPresets && !_created)
 		{
 			// Without BossMod's preset interface (an older BossMod) nothing is decided; it is asked again next time.
 			if (BMRInfo_IPCSubscriber.PresetsCreate?.Invoke(PresetJson, true) is not { } created)
@@ -286,8 +288,7 @@ internal static class PositionalMove
 			return;
 		}
 
-		if (BMRInfo_IPCSubscriber.PresetsAddTransientStrategy?.Invoke(PresetName, PositionalModule, "Positional", window.Side.ToString()) != true
-			|| (!_active && BMRInfo_IPCSubscriber.PresetsSetActive?.Invoke(PresetName) != true))
+		if (!Walks(window.Side))
 		{
 			TraceWhyNot("BossMod did not take the side");
 			return;
@@ -302,6 +303,19 @@ internal static class PositionalMove
 		(_windowAction, _windowTarget, _windowSide, _windowName) = (window.Action, window.Target, window.Side, window.Name);
 		_tracedWhyNot = null;
 		DefenseTrace.Line($"positional move: BossMod walks you to the {window.Side.ToString().ToLowerInvariant()} for {window.Name}");
+	}
+
+	// Without presets the AI walks in the mode that only goes to the side: no dodging, no following, no target of its own.
+	private static bool Walks(EnemyPositional side)
+	{
+		if (!BossModIpc.HasPresets)
+		{
+			return BossModMove.TakeAi(PresetName, [("MovementMode", "PositionalOnly"), ("FollowRSRDesiredPositional", "false"), ("DesiredPositional", side.ToString())],
+				[("AllowActions", "false")]);
+		}
+
+		return BMRInfo_IPCSubscriber.PresetsAddTransientStrategy?.Invoke(PresetName, PositionalModule, "Positional", side.ToString()) == true
+			&& (_active || BMRInfo_IPCSubscriber.PresetsSetActive?.Invoke(PresetName) == true);
 	}
 
 	private static void Close(string why)

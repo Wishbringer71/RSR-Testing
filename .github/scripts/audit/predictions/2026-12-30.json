@@ -47,5 +47,12 @@
   "kind": "present",
   "situation": "positional move: .+ y further after the window",
   "match": "y further after the window, your own keys (yes|no), [0-9]+[.,][0-9] y in it$"
+ },
+ {
+  "id": "bossmod-ai-settings-taken",
+  "archive": "A1614",
+  "kind": "absent",
+  "situation": "BossMod interface: answers as BossModReborn",
+  "match": "BossMod refused ai[.]|positional move: not now - BossMod did not take the side"
  }
 ]

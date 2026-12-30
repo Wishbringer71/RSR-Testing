@@ -803,13 +803,15 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
   - kein Blick steht an (Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“, B6: im Standardmodus dreht
     Gehen die Figur; ob BossMods Bewegung die Blickrichtung hält, ist unbelegt);
   - kein Zwangsmarsch steht an (Konzept 03, „Blickrichtung halten vor einem Zwangsmarsch“);
-  - keine andere Voreinstellung von ihm ist aktiv.
+  - keine andere Voreinstellung von ihm ist aktiv, und BossMods Bewegung ist nicht angehalten;
+  - der GCD gilt seinem gewählten Ziel: BossMod führt um das Ziel des Clients.
 - *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Positionals“ an („Automatic movement“: Ziel Pathfind;
   „Goes to specified positional“: Kantenpuffer 0,5 y), setzt deren Seite als vorübergehende Strategie auf die des GCD
   und aktiviert sie; am Ende des Fensters deaktiviert RSR sie wieder. Er bleibt danach stehen, wo er ist. Ab
   BossModReborn 7.5.8.16 führt BossMods KI die Voreinstellung aus und schaltet sich dafür selbst ein, nur für das
   Fenster; ihr Ziel zählt dann nicht als „die KI geht“ (Konzept 03, „Bewegung über BossMods Voreinstellungen“,
-  „BossModReborn ab 7.5.8.16“, A1054). Mit BossMods „Use Rotation Solver Reborn's positional“
+  „BossModReborn ab 7.5.8.16“, A1054); nach 7.5.8.39 gibt es keine Voreinstellung mehr, und RSR schaltet die KI in der
+  Bewegungsart „Positional only“ für das Fenster ein (ebenda, „BossModReborn nach 7.5.8.39“). Mit BossMods „Use Rotation Solver Reborn's positional“
   (`AIConfig.FollowRSRDesiredPositional`, ab Werk an; BossModReborn 7a157cc, 13.12.2026) nimmt das Modul statt der
   Strategie RSRs gemeldete Seite (`GoToPositional.Execute`); beide sind dieselbe, denn das Fenster nimmt seine Seite aus
   `ActionUpdater.DesiredPositional`. Die Strategie trägt die Seite, wo er den Schalter abstellt. Ohne das Ereignis

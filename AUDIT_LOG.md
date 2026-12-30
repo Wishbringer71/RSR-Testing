@@ -44537,6 +44537,22 @@ ein ausgelassener Schritt stünde für den folgenden GCD bereit: der öffnet mit
 *Geblieben:* Warum er am 22.12. bei 27° nicht ankam und am 25.12. in 1,3 s nur 5° vorankam, sagen die Spuren nicht; die Zeile nach dem Fenster nennt jetzt die
 Strecke im Fenster (nahe 0: BossMod hielt ihn an). *Prüfgrad:* Spur, Compile, Prüfskripte. *Vorhersage:* `positional-step-arrives`.
 
+### A1614 · BossMod ohne Voreinstellungen: RSR schaltet seine KI für das Fenster ein (30.12.2026)
+
+*Auftrag:* offene Arbeit „Bewegung über BossMods KI-Einstellungen“. *Quelle:* BossModReborn Hauptzweig 5fba58d03 (28.12.2026), gelesen: `IPCProvider.Movement`,
+`.Configuration`, `AIConfig`, `AIManager`, `AIBehaviour`, `AutomovementStrategies`, `ConfigRoot.SetTemporary`/`ClearTemporary`. Nicht veröffentlicht.
+*Optionen:* nichts (beide Bewegungen fallen mit der nächsten Fassung weg); KI dauernd an (Wahl des Spielers); „Full“ für beide (weicht im Positional-Fenster
+aus und folgt dem Ziel); je Bewegung die passende Bewegungsart – gewählt. *Regel:* Konzept 03, „Bewegung über BossMods Voreinstellungen“. RSR hält die KI nur, wenn
+sie aus war, setzt seine Werte befristet unter seinem Plugin-Namen und nimmt beides beim Schließen zurück.
+*Eigener Fehler im Entwurf, vor dem Code gefunden:* Der erste Entwurf schaltete für den Zähler nur „Follow during boss fights“ ab. Ohne laufendes Modul oder nach mehr
+als 10 y Laufweg hätte die KI dennoch das Ziel verfolgt, und ein eingestellter fester Platz hätte sie von der Kachel ferngehalten; jetzt sind alle
+Einstellungen, die einen anderen Ort nennen, für die Dauer aus. *Dazu gefunden:* BossMod führt um das Ziel des Clients, RSR rechnet mit dem Ziel des GCD; bei zwei
+verschiedenen Gegnern ginge der Schritt um den falschen. Das Fenster verlangt jetzt dasselbe Ziel, auch bis 7.5.8.39.
+*Prüfmittel:* `check_bmr_contract.py` hält die Namen der geschriebenen KI-Einstellungen gegen `AIConfig` (13 Namen; Regressionsfälle: umbenannte Einstellung, umbenannte
+Bewegungsart, Einstellung nur im Kommentar, nichts gefunden).
+*Falsifikation:* Konzept. *Prüfgrad:* Quelltext, Compile, Prüfskripte; im Spiel erst mit der nächsten Fassung zu sehen, keine unabhängige Prüfung (die Anforderungen
+D1 bis D5 sind unverändert). *Vorhersage:* `bossmod-ai-settings-taken`: Nach „BossMod interface: answers as BossModReborn“ steht keine Zeile „BossMod refused ai.…“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

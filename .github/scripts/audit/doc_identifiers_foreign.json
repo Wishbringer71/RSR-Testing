@@ -7,7 +7,6 @@
  "AI.PauseMovement": "BossModReborn 7a157cc (13.12.2026), BossMod/Integrations/IPCProvider.Movement.cs",
  "AIBehaviour": "BossModReborn 7a157cc (13.12.2026), BossMod/Automation/Movement/AIManager.cs",
  "AIBehaviour.PlanNavigation": "BossModReborn 7a157cc (13.12.2026), BossMod/Automation/Movement/AIBehaviour.cs",
- "AIConfig.FollowRSRDesiredPositional": "BossModReborn 7a157cc (13.12.2026), BossMod/Config/ConfigConverter.cs",
  "AIController": "BossModReborn 7a157cc (13.12.2026), BossMod/Debug/DebugInput.cs",
  "AIHints.AddPredictedDamage": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/AIHints.cs",
  "AIHints.DefaultBounds": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/AIHints.cs",
@@ -27,7 +26,6 @@
  "AethericChargeBursts": "Tekz, Crucible-Werkzeug (Konzept 21)",
  "AgentDeepDungeonStatus": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",
  "AgentReadyCheck": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",
- "AllowActions": "BossModReborn 7a157cc (13.12.2026), BossMod/Config/ConfigConverter.cs",
  "AnalysisModeMaintainability": ".NET-Analyzer, MSBuild-Eigenschaft (Konzept 24)",
  "AnalysisModePerformance": ".NET-Analyzer, MSBuild-Eigenschaft (Konzept 24)",
  "AozArrangementData": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",
@@ -73,8 +71,6 @@
  "FieldAccessException": ".NET-Laufzeit, System.FieldAccessException (Konzept 24)",
  "FirstNumber": "BossModReborn 7a157cc (13.12.2026), BossMod.SourceGen/RegistryGenerator.Snapshots.cs",
  "FixedSizeArray24": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",
- "FollowRSRDesiredPositional": "BossModReborn 7a157cc (13.12.2026), BossMod/Config/ConfigConverter.cs",
- "FollowSlot": "BossModReborn 7a157cc (13.12.2026), BossMod/Integrations/MultiboxManager.cs",
  "ForbidDashes": "BossModReborn 100f4d5 (18.12.2026), BossMod/Encounters/AIHints.cs",
  "ForbidMovement": "BossModReborn 7a157cc (13.12.2026), BossMod/Integrations/IPCProvider.Movement.cs",
  "ForbiddenDirections": "BossModReborn 7a157cc (13.12.2026), BossMod/Encounters/AIHints.cs",
@@ -188,6 +184,5 @@
  "XBMContentCamp.FamiliarRecoverCount": "Lumina.Excel.dll der Dalamud-Verteilung, Typ oder Member",
  "XBMContentsItemDispose": "Spielfenster des Crucible (Addon-Name, seine Spur 03.12.2026; Konzept 21)",
  "XBMPet.InflictsInterrupt": "Spielblatt XBMPet, Spalte (EXDSchema; Konzept 21)",
- "ExpectAnimationLockUpdate": "BossModReborn 2851935 (26.12.2026), BossMod/Game/ActionManagerEx.cs",
- "AI.SetEnabled": "BossModReborn 510443d (27.12.2026), BossMod/Integrations/IPCProvider.Movement.cs"
+ "ExpectAnimationLockUpdate": "BossModReborn 2851935 (26.12.2026), BossMod/Game/ActionManagerEx.cs"
 }
