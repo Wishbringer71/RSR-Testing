@@ -36,10 +36,17 @@
  },
  {
   "id": "invulnerability-unmeasured-vulnerable",
-  "archive": "A1612",
+  "archive": "A1615",
   "kind": "each",
-  "situation": "not measured under the vulnerability you carry",
-  "match": "not measured under the vulnerability you carry: the invulnerability$"
+  "situation": "tankbuster plan for #.+not measured under the vulnerability you carry",
+  "match": "not measured under the vulnerability you carry(, nothing less survives the hardest known: the invulnerability| and no invulnerability, everything goes|[)], leaving)"
+ },
+ {
+  "id": "swap-reclaim-reachable",
+  "archive": "A1615",
+  "kind": "absent",
+  "situation": "tankbuster on you: ",
+  "match": "a repeat of .+ [(][0-9]{3,} ?% of max HP[)] would kill you"
  },
  {
   "id": "positional-step-arrives",

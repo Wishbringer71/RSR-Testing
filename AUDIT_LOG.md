@@ -44553,6 +44553,30 @@ Bewegungsart, Einstellung nur im Kommentar, nichts gefunden).
 *Falsifikation:* Konzept. *Prüfgrad:* Quelltext, Compile, Prüfskripte; im Spiel erst mit der nächsten Fassung zu sehen, keine unabhängige Prüfung (die Anforderungen
 D1 bis D5 sind unverändert). *Vorhersage:* `bossmod-ai-settings-taken`: Nach „BossMod interface: answers as BossModReborn“ steht keine Zeile „BossMod refused ai.…“.
 
+### A1615 · Tankwechsel und zweiter Treffer unter Verwundbarkeit: Befunde der unabhängigen Prüfung (30.12.2026)
+
+*Anlass:* die unabhängige Prüfung des Konzepts 09 nach A1612 (ein Hilfsagent, ein LLM; jede Aussage hier am Code geprüft): drei Befunde hoher, vier mittlerer,
+vier niedriger Schwere. *Ursache am Vorgehen:* A1612 beantwortete „der Wert ist unbekannt“ mit einer Ja/Nein-Regel (Unverwundbarkeit) statt mit einer Abschätzung;
+die Lagen „nicht bereit“, „kleiner Treffer“ und „Totenerweckung“ waren nicht durchgespielt.
+*Hoch, zutreffend, berichtigt:*
+- „In Gefahr“ erlosch nie, wenn die Tabelle für den Tankbuster 100 % oder mehr ohne Minderung führt: kein Zurückholen, keine Rettung des Co-Tanks, ein voller Co-Tank fiel als
+  Empfänger aus. Der Defekt bestand vor A1612. Jetzt zählt nur eine Linie, die Heilung erreicht (Konzept 09, „Eine Linie, die Heilung erreicht“).
+- War die Unverwundbarkeit nicht bereit, nahm der Plan das billigste Bündel nach dem Wert ohne Verwundbarkeit und hielt den Rest zurück. Jetzt rechnet er mit der
+  härtesten bekannten Verstärkung und hält nichts zurück.
+- Totenerweckung ging für den unbekannten Wert auch ohne gesicherte Heilung. Jetzt geht dann alles andere.
+*Mittel, zutreffend, berichtigt:* Unverwundbarkeit vor einem Tankbuster jeder Größe; Zurückholen von einem unverwundbaren Co-Tank und mitten in einer Serie; ein
+Folgetreffer ohne Status ließ die stehende Verwundbarkeit vergessen; T3 verlangte „alle drei Bedingungen“ gegen A1612, und die Eile galt auch einer Verwundbarkeit, die vor
+dem angekündigten Tankbuster endet.
+*Niedrig:* Haltung vor dem Zurückholen: gebaut. Status-Id statt Herkunft der Verwundbarkeit, doppelter Tankbuster ohne Marker, Wirken und Modul: Preis im Konzept.
+Equilibrium zwischen zwei Pulls: kein Defekt; es heilt unter der eingestellten Schwelle, 60 s Abklingzeit, und kostet keine Abwehr.
+*Messung:* 15 Fassungen seiner Tankbuster-Tabelle: 61 von 198 Aktionen tragen einen Wert unter Verwundbarkeit; Verhältnis zum Wert ohne sie meist unter 2, höchstens 7,7.
+*Optionen für den unbekannten Wert:* Unverwundbarkeit immer (A1612; ein 25-%-Treffer kostet sie); mittleres Verhältnis (stirbt an jeder stärkeren); festes Maß (ohne Beleg);
+härtestes gemessenes Verhältnis – gewählt.
+*Prüfmittel:* `tankbuster_model.py`: drei Szenarien mit Verwundbarkeit, zwei Defektvarianten (Wert ohne sie → O1, O9; Unverwundbarkeit immer → O3); alle 72 Szenarien ohne Verstoß.
+*Prüfgrad:* Quelltext, Modell, Compile; die Berichtigungen selbst hat kein unabhängiger Prüfer gesehen (die Anforderungen T1 bis T5 und P1 bis P9 sind in der Sache unverändert).
+*Vorhersage:* `invulnerability-unmeasured-vulnerable`: Jede Plan-Zeile mit „not measured under the vulnerability you carry“ nennt ein Bündel ohne Zurückhalten, die Unverwundbarkeit
+oder „everything goes“. `swap-reclaim-reachable`: „a repeat of … would kill you“ nennt nie einen Anteil von 100 % oder mehr.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

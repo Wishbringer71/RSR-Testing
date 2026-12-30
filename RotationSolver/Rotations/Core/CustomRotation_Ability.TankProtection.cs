@@ -125,6 +125,12 @@ public partial class CustomRotation
 			return false;
 		}
 
+		// As before every automatic Provoke: without the stance the enemy would not stay.
+		if (!HasTankStance && ProvokePvE.Cooldown.HasOneCharge && (TankStance?.CanUse(out act) ?? false))
+		{
+			return true;
+		}
+
 		var previous = IBaseAction.TargetOverride;
 		IBaseAction.TargetOverride = TargetType.TankSwap;
 		try

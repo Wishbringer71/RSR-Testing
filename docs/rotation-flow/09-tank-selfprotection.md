@@ -89,7 +89,7 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 |---|---|---|---|---|---|
 | T1 | Geteiltes Leid nach einem Tankbuster, der dich in Gefahr lässt (sein Vorschlag, 04.10.2026, als Option geprüft) | Geteiltes Leid auf den anderen Tank nur, wenn die Bedingungen 1 bis 5 zutreffen | Bedingungen 1 bis 5 | statisch | „tank swap (…) -> Shirk“; „tank swap held: …“; Ausgang „moved the enemy“ oder „did not move“ |
 | T2 | Ist die Unverwundbarkeit bereit, kein Wechsel (seine Präzisierung) | Bedingung 3 | Bedingung 3 | statisch | „tank swap held: …“ mit Grund |
-| T3 | Zurück erst nach Debuff und kritischem Zustand, wenn die Unverwundbarkeit bereitsteht und der andere Tank einen Tankbuster genommen hat (seine Vorgabe und Präzisierungen) | Zurückholen nur nach einem eigenen Geteilten Leid und erst, wenn alle drei Bedingungen gelten | „Zurückholen“ | statisch | „tank swap back waits: …“; „tank swap back (…) on … -> Provoke“ |
+| T3 | Zurück erst nach Debuff und kritischem Zustand, wenn die Unverwundbarkeit bereitsteht und der andere Tank einen Tankbuster genommen hat (seine Vorgabe und Präzisierungen) | Zurückholen nur nach einem eigenen Geteilten Leid und erst, wenn der andere Tank einen Tankbuster genommen hat und du nicht mehr in Gefahr bist; auf die Unverwundbarkeit („am besten“) wartet es, solange der andere Tank den nächsten Tankbuster nicht mit Verwundbarkeit nähme | „Zurückholen“ | statisch | „tank swap back waits: …“; „tank swap back (…) on … -> Provoke“ |
 | T4 | Kein Zurückgeben an einen Tank in Gefahr (sein Hinweis, 04.10.2026) | Bedingung 5; die automatische Herausforderung ruht, solange du in Gefahr bist | Bedingung 5; „Kein Zurückholen, solange du in Gefahr bist“ | statisch | „tank swap held: …“ |
 | T5 | Den Gegner einem Co-Tank in Gefahr abnehmen, B, C und D (seine Entscheidung, 17.10.2026; Option ab Werk an nach seiner Vorgabe vom 29.09.2026) | Übernahme nach Rettung, B oder D, nicht in den Fällen unter „Nicht“ | „Die andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen“ | statisch | „take over … (…)“, „took … over from …“, „take-over held“, „take-over did not move …“, „take-over undone“ |
 
@@ -299,7 +299,7 @@ beiden Optionen an ist:
 | Z0 kein Plan | kein gemessenes Wirken auf dich, oder jede Fähigkeit ist über das Ende des Wirkens hinaus gesperrt | nichts | nichts; unter Heiligem Boden oder Meteoritenfall über den nächsten GCD: alles Bewertete auf dich |
 | Z1 gedeckt | eine Unverwundbarkeit steht über H_I (Status oder eigener Druck; „Die Rechnung"); Totenerweckung ohne gesicherte Heilmenge nur, wenn kein Bündel c übersteht („Totenerweckung als Deckung“) | nichts | alles Bewertete auf dich |
 | Z2 Bündel S | das billigste Bündel S übersteht c, und seine ungedrückten Glieder passen in die Druckplätze bis zur Frist; S darf leer sein | jedes Glied von S in seinem Fenster, bis zur Frist | alles Bewertete auf dich außer S; ein Glied von S erst ab seinem Fenster; im letzten GCD nichts mehr, wenn ein Glied fehlt; nach der Frist nichts mehr |
-| Z3 Unverwundbarkeit | kein Bündel übersteht c, oder ob eines es übersteht, ist unter einer Verwundbarkeit nicht gemessen (Abschnitt „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“, A1612); sie ist einen GCD vor dem Einschlag verfügbar | sie, in ihrem Fenster; nach einer Ablehnung im nächsten Durchlauf neu | alles Bewertete auf dich, solange R > GCD |
+| Z3 Unverwundbarkeit | kein Bündel übersteht c, unter einer nicht gemessenen Verwundbarkeit gerechnet mit der härtesten bekannten Verstärkung (Abschnitt „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“, „Der zweite Treffer unter Verwundbarkeit“); sie ist einen GCD vor dem Einschlag verfügbar | sie, in ihrem Fenster; nach einer Ablehnung im nächsten Durchlauf neu | alles Bewertete auf dich, solange R > GCD |
 | Z4 alles | kein Bündel, keine verfügbare Unverwundbarkeit | jedes verfügbare Glied in seinem Fenster bis zur Frist, das wertvollste zuerst | nichts |
 
 - **Verfügbar** heißt für die Unverwundbarkeit: Option an, erlernt und freigeschaltet, aktiviert, auf der Leiste, über
@@ -502,6 +502,9 @@ Freigegeben ist in Z2 ein Glied von S ab seinem Fenster.
   drückt er weiter, die Unverwundbarkeit eingeschlossen. Ein Patch, der den Treffer verstärkt hat, nimmt dem ersten Cast
   so nicht die Abwehr eines ungemessenen (Konzept 13, „Stufe 2: Regel 4 für Fläche und Tankbuster“, seine Entscheidung
   A451).
+- **Verwundbarkeit ohne Messwert:** Trägst du beim Einschlag eine Verwundbarkeit und kennt die Tabelle die Aktion nur ohne
+  sie, hält der Plan nichts neben sich zurück („Der zweite Treffer unter Verwundbarkeit“ im Abschnitt „Tankwechsel nach
+  einem Tankbuster: Geteiltes Leid auf den anderen Tank“).
 - **Heiler:** Ihre Rückhaltung unter einer Unverwundbarkeit steht unter „Hilfe für das Ziel eines Tankbusters“,
   „Zielwahl“. Den Plan des Tanks kennt der Heiler nicht.
 
@@ -1462,6 +1465,8 @@ Marker, einen doppelten Tankbuster oder einen Zusatzgegner nimmt auch, wen der B
   unter Stufe 92 Vengeance für seinen Treffer, der Dunkelritter unter Stufe 92 Shadow Wall. Dark Missionary geht auch von einem
   Dunkelritter, den der Boss nicht ansieht: Die Fläche trifft die ganze Gruppe. Equilibrium heilt den Krieger unter seiner
   Schwelle, gleich wen der Boss ansieht.
+- *Grenze:* Ein doppelter Tankbuster ohne Marker, ohne gezieltes Wirken und ohne Vorhersage ist für den zweiten Tank nicht
+  zu erkennen; seine Einzelabwehr bleibt aus, bis ein Treffer ihn erreicht hat.
 - *Ausgeschlossen:* die Prüfung „mein Ziel sieht mich an“ in den Grundregeln von Vengeance, Raw Intuition, Equilibrium, Shadow
   Wall und Dark Missionary (Upstream 292826fad, 27.07.2024). Damnation, Shadowed Vigil, Bloodwhetting und die Abwehr von
   Paladin und Revolverklinge tragen sie nicht; derselbe Tank verlöre sie also durch eine niedrigere Stufe. Dem Plan des
@@ -2108,7 +2113,7 @@ anderen Tank, wenn alles zutrifft:
    härtesten Anteil, der für diese Aktion in diesem Kampf auf dir gemessen wurde, oder der Vorhersage der
    Tankbuster-Tabelle für dich unter der jetzt stehenden Minderung, je nachdem, was höher ist (Konzept 13, „Die
    Tankbuster-Tabelle"; „eine Wiederholung bringt dich um").
-   Das zweite Kriterium erlischt von selbst, sobald du über diese Linie geheilt bist.
+   Das zweite Kriterium erlischt von selbst, sobald du über diese Linie geheilt bist („Eine Linie, die Heilung erreicht“).
 3. **Deine Unverwundbarkeit ist nicht verfügbar.** Verfügbar heißt hier: aktiviert, erlernt, abgeklungen, mit
    einer Schwelle über 0 (`HealthForDyingTanks`) und vor einem tödlichen Tankbuster erlaubt
    („Use the invulnerability before a tankbuster nothing less survives“); ohne diese Erlaubnis zöge RSR sie erst unter der
@@ -2143,14 +2148,46 @@ Modul DMU steht zu „Lightning Resistance Down II“, dass der Status auch am T
   die Senkungen durch gewöhnliche Gegner heraus. *Ausgeliefert, und nichts ändert sich?* In Inhalten mit einem Tank; und
   wo der Treffer weder in der Liste steht noch einen Marker trug.
 
+**Eine Linie, die Heilung erreicht (A1615).** Nimmt ein Tankbuster ohne stehende Minderung mehr als die vollen LP, ist
+seine Vorhersage als Linie unerreichbar: Du bliebst bis zum Kampfende „in Gefahr“, holtest den Gegner nie zurück und
+nähmst ihn keinem sterbenden Co-Tank ab, und ein voller Co-Tank gälte als ungeeignet. Gerade für diese Treffer ist der
+Wechsel da.
+- *Regel:* Als Linie zählt nur ein Anteil unter den vollen LP. Liegt die Vorhersage darüber, zählt der Anteil, mit dem der
+  Treffer in diesem Kampf ankam, also unter der Abwehr, mit der er genommen wurde. Liegt auch der darüber oder kam nichts an
+  (eine Unverwundbarkeit nahm ihn), zählt die Sterbe-Schwelle `HealthForDyingTanks`; sie ist zugleich die Untergrenze.
+- *Für das Abgeben zählt mehr:* Überstand dich der Treffer nur durch eine Unverwundbarkeit oder einen Schild, ist seine
+  Wiederholung bei jeden LP tödlich. Dann geht Geteiltes Leid auch bei vollen LP, solange die Unverwundbarkeit nicht
+  bereit ist (Bedingung 3). Das Zurückholen und die Rettung des Co-Tanks hält diese Lage nicht auf: Auf die Unverwundbarkeit
+  wartet das Zurückholen ohnehin.
+- *Im Kampf:* Ein Tankbuster nähme 120 %, mit großer Minderung kamen 65 % an. Du stehst bei 35 % und gibst ab. Bei 70 %
+  bist du außer Gefahr; hat der Co-Tank seinen Treffer genommen, kommt der Gegner zurück.
+- *Preis:* Knapp unter den vollen LP liegt die Linie knapp unter voll, knapp darüber beim angekommenen Anteil. Der Sprung
+  trennt genau das Erreichbare vom Unerreichbaren. Hat der Co-Tank keine Abwehr mehr, tötet ihn ein solcher Treffer auch
+  bei vollen LP; seine Abklingzeiten liest RSR nicht.
+- *Verworfen:* nur der angekommene Anteil (vor der ersten schwachen Abwehr zu niedrig); volle LP als Linie (Auto-Angriffe
+  halten einen Tank unter 100 %).
+
+**Eine Verwundbarkeit bleibt bekannt, solange sie steht.** Trifft dich danach ein Tankbuster ohne Status, trägst du die
+erste weiter. RSR führt deshalb jede, die ein Tankbuster in diesem Kampf auf dich legte, nicht nur die des letzten.
+Preis: Legt eine verfehlte Mechanik später denselben Status, zählt er mit.
+
 **Zurückholen (seine Vorgabe und Präzisierungen):** Hat dein Geteiltes Leid den Gegner bewegt, provoziert RSR ihn
 zurück, sobald
 - der Tank, der ihn jetzt hält, den nächsten Tankbuster dieses Gegners genommen hat,
 - die Verwundbarkeit abgelaufen ist und LP mit Schild über dem liegen, was eine Wiederholung erwartbar kostet
   (wie in Bedingung 2), und
 - deine Unverwundbarkeit wieder bereit ist – sein „am besten“ ist ein Vorzug, keine Bedingung: Darauf wartet RSR nur,
-  solange der Co-Tank keine Verwundbarkeit trägt. Trägt er eine und du keine, geht der Gegner sofort zurück (A1612).
+  solange der Co-Tank den nächsten Tankbuster nicht mit Verwundbarkeit nähme. Trägt er eine und du keine, geht der Gegner
+  sofort zurück (A1612); kündigt BossModReborn den nächsten Tankbuster an, zählt sie nur, wenn sie dann noch steht.
   Wo RSR sie gar nicht einsetzen würde (auf dieser Stufe nicht erlernt, abgeschaltet, Schwelle 0), wartet es nie darauf.
+
+Zwei Lagen halten es an (A1615):
+- *Der Co-Tank ist unverwundbar:* Seine Unverwundbarkeit nimmt den nächsten Treffer; zurückgeholt verfiele sie.
+- *Die Serie läuft noch:* Schlägt der Tankbuster mehrmals ein, trifft jeder weitere Einschlag, wen der Gegner dann
+  anvisiert („Mechanik“). RSR wartet die gemessene Dauer der Serie ab (`TankbusterTable.SeriesSpan`), sonst nähmst du den
+  Rest seines Tankbusters.
+
+Ist deine Haltung aus, geht sie vor der Herausforderung an, wie bei jeder automatischen Herausforderung.
 
 Warum erst nach seinem Tankbuster: Ein Wechsel folgt dem Takt der Tankbuster. Früher zurückgeholt, nähmst du den
 nächsten selbst, und die Abklingzeiten, die der Co-Tank dafür bereithält, blieben ungenutzt; der Gegner drehte
@@ -2368,15 +2405,31 @@ Leid sofort und festigt den Wechsel, wie es die Referenz vorsieht.
   Bedingung 2 schränkt ihn ein, weil sie einen gemessenen ersten Treffer derselben Aktion voraussetzt.
 - **Der zweite Treffer unter Verwundbarkeit (A1612).** Der erste Treffer ist ohne Verwundbarkeit gemessen, der zweite träfe
   härter, und wie viel, sagt weder der Status noch die Tabelle. Sein „dann braucht aggro nicht gewechselt werden“ trägt
-  nur, wenn die bereite Unverwundbarkeit den zweiten auch nimmt. Deshalb zieht der Plan sie vor einem gemessenen Wirken auf
-  dich, wenn du beim Einschlag noch eine Verwundbarkeit trägst, die ein Tankbuster dieses Kampfs gelegt hat, und zu dieser
-  Aktion kein Wert unter Verwundbarkeit vorliegt: Ein Bündel, das nach dem Wert ohne sie reicht, ist dann nicht sicher.
-  - *Nur eine Verwundbarkeit aus einem Tankbuster:* Eine aus einer verfehlten Mechanik zählt hier nicht; sonst kostete
-    jeder Fehltritt vor einem schwachen Tankbuster die Unverwundbarkeit.
-  - *Ist sie nicht bereit,* bleibt das Bündel, und Geteiltes Leid geht nach Bedingung 1 bis 5.
-  - *Preis:* Hätte ein Bündel gereicht, ist die Unverwundbarkeit 240 bis 420 s weg; bis dahin trägt der Wechsel.
+  nur, wenn der Plan den zweiten mit seiner wirklichen Größe rechnet. Trägst du beim Einschlag eines gemessenen Wirkens
+  noch eine Verwundbarkeit und liegt zu dieser Aktion kein Wert unter ihr vor, gilt deshalb (A1615):
+  - *Gerechnet wird mit der härtesten Verstärkung, die die Tankbuster-Tabelle kennt:* dem größten Verhältnis eines Werts unter
+    Verwundbarkeit zum Wert derselben Aktion ohne sie (`TankbusterTable.HardestVulnerabilityRatio`). Reicht ein Bündel auch
+    dagegen, geht das Bündel; sonst die Unverwundbarkeit; ist sie nicht bereit, alles. Kennt die Tabelle kein Verhältnis,
+    gilt kein Bündel als sicher.
+  - *Neben einem solchen Plan hält RSR keine Abwehr zurück,* wie bei einem nicht bestätigten Wert; nur unter der
+    geplanten Unverwundbarkeit bleibt es beim Zurückhalten.
+  - *Eine Verwundbarkeit aus einer verfehlten Mechanik* verstärkt ebenso, zieht aber die Unverwundbarkeit nicht: Der Plan
+    rechnet mit dem Wert ohne sie und hält nichts zurück. Sonst kostete jeder Fehltritt vor einem schwachen Tankbuster die
+    Unverwundbarkeit.
+  - *Totenerweckung* geht für einen nur geschätzten Wert nicht, wenn die Heilmenge danach nicht gesichert ist und ein
+    Bündel den Wert ohne Verwundbarkeit übersteht: Der Sturz auf 0 tötete dann sicher, der Treffer nur bei der härtesten
+    Verstärkung. Dann geht alles.
+  - *Im Kampf:* Ein Tankbuster von 25 % kostet kein Mittel mit 240 bis 420 s Abklingzeit: Beim Krieger tragen alle
+    Minderungen zusammen auch das Siebenfache. Einer von 60 % zieht die bereite Unverwundbarkeit; ist sie weg, gehen alle Minderungen statt des
+    billigsten Bündels.
+  - *Beleg:* In seinen gelernten Tabellen (15 Fassungen, ausgewertet 30.12.2026) tragen 61 von 198 Aktionen einen Wert unter
+    Verwundbarkeit. Das Verhältnis liegt meist unter 2, in einzelnen Fällen bis 7,7. Es vergleicht Höchstwerte aus
+    verschiedenen Kämpfen und überschätzt deshalb eher; das ist die sichere Richtung.
+  - *Preis:* Für einen Treffer ab etwa einem Drittel der LP geht die bereite Unverwundbarkeit auch dort, wo ein Bündel
+    gereicht hätte, und ein abgewehrter Treffer wird nicht gelernt: Das wiederholt sich je Kampf, bis einer ankommt.
   - *Gegenthesen:* (1) *Kein Defekt, der Heiler hält ihn oben:* Volle LP helfen gegen einen Treffer nicht, der über ihnen
-    liegt. (2) *Option falsch, besser gleich wechseln:* Der Wechsel hängt an der Feindseligkeit des Co-Tanks, und seine
+    liegt. (2) *Option falsch, der mittlere statt des härtesten Werts:* Er spart Unverwundbarkeiten und ließe den Tank bei
+    jeder stärkeren Verwundbarkeit mit zu wenig Abwehr sterben. Oder *besser gleich wechseln:* Der Wechsel hängt an der Feindseligkeit des Co-Tanks, und seine
     Präzisierung stellt die Unverwundbarkeit davor. (3) *Ausgeliefert, und nichts ändert sich:* ohne Verwundbarkeit am
     Tankbuster, sobald ein Wert unter ihr gemessen ist, und bei einer Aktion ohne Messung.
 

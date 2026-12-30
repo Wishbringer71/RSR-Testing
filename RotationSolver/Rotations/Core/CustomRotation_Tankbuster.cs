@@ -16,11 +16,11 @@ public partial class CustomRotation
 	/// (K6).</param>
 	/// <param name="PressesLeft">The presses that fit before the deadline, when a set that survives did not fit into
 	/// them; -1 otherwise.</param>
-	/// <param name="FigureUnknown">The invulnerability goes because the cast is not measured under the vulnerability the
-	/// player carries.</param>
+	/// <param name="VulnerabilityUnmeasured">The cast is not measured under the vulnerability the player carries: the plan
+	/// reckons with the hardest one known, or holds nothing beside itself.</param>
 	private sealed record TankbusterPlan(TankbusterForecast.Cast Cast, IBaseAction[] Mitigations, bool Invulnerability,
 		bool Survivable, float After, bool Covered = false, bool ReprisalKept = false, int PressesLeft = -1,
-		bool FigureUnknown = false);
+		bool VulnerabilityUnmeasured = false);
 
 	// Reserved: a member another rule keeps for something else - Reprisal for the raidwide announced after its effect
 	// and before its recast (K6). It goes only when no bundle without it survives.
@@ -196,10 +196,27 @@ public partial class CustomRotation
 		}
 
 		// What went out on the player and lasts until the hit, its status not on yet, counts as standing.
-		var predicted = cast.Predicted;
+		var plain = cast.Predicted;
 		foreach (var done in pending)
 		{
-			predicted = Math.Max(0f, (predicted * done.Factor) - done.Barrier);
+			plain = Math.Max(0f, (plain * done.Factor) - done.Barrier);
+		}
+
+		// Under a vulnerability, with the cast measured only without one, the hit is harder than the figure. One a tankbuster
+		// laid: reckoned with the hardest known; with none known no bundle counts as safe. One of a failed mechanic draws no
+		// invulnerability, but nothing is held beside the plan (concept 09, "Der zweite Treffer unter Verwundbarkeit", A1615).
+		var vulnerabilityUnmeasured = TankbusterTable.OnlyMeasuredWithoutVulnerability(cast.ActionId)
+			&& Player is { } carrier && carrier.TankbusterVulnerabilityRemaining() > cast.Remaining;
+		var hardened = vulnerabilityUnmeasured && TankSwapWatch.TankbusterLeavesPlayerVulnerableIn(cast.Remaining);
+		var ratio = hardened ? TankbusterTable.HardestVulnerabilityRatio() : 1f;
+		var predicted = plain;
+		if (hardened)
+		{
+			predicted = ratio > 0f ? cast.Predicted * ratio : float.MaxValue;
+			foreach (var done in pending)
+			{
+				predicted = Math.Max(0f, (predicted * done.Factor) - done.Barrier);
+			}
 		}
 
 		// Every subset, the cheapest that survives; a tank's rated actions are few, so this stays small. A bundle
@@ -243,15 +260,23 @@ public partial class CustomRotation
 		var invulnerabilityAvailable = Service.Config.InvulnerabilityBeforeLethalTankbuster && invulnerability != null
 			&& InvulnerabilityReadyBy(cast.Remaining - gcd);
 
-		// Under a vulnerability the last tankbuster left, with the cast measured only without one, the hit is harder than the
-		// figure by an unknown amount: a bundle that survives the figure is not risk-free, and the ready invulnerability,
-		// for which the tank swap waited, takes it (concept 09, "Tankwechsel nach einem Tankbuster", A1612).
-		var figureUnknown = invulnerabilityAvailable && TankbusterTable.OnlyMeasuredWithoutVulnerability(cast.ActionId)
-			&& TankSwapWatch.TankbusterLeavesPlayerVulnerableIn(cast.Remaining);
-		if (bestMask >= 0 && !figureUnknown)
+		// Living Dead for a figure only reckoned: with the healing after the fall not secured the fall kills for certain, the
+		// hit only at the hardest vulnerability, where a bundle survives the plain figure - everything goes then.
+		// Covered here means Living Dead standing with that healing not secured.
+		if (hardened && bestMask < 0
+			&& (covered || (invulnerabilityAvailable && invulnerability!.ID == (uint)ActionID.LivingDeadPvE
+				&& Player is { } darkKnight && StatusHelper.WalkingDeadRisk(darkKnight).Length > 0))
+			&& BestBundle(candidates, plain, budget, true, true, slots, out _) >= 0)
+		{
+			covered = false;
+			invulnerabilityAvailable = false;
+		}
+
+		if (bestMask >= 0)
 		{
 			TraceLivingDeadLeft(cast, fallRisk);
-			SetPlan(new TankbusterPlan(cast, Pick(candidates, bestMask), false, true, bestAfter, ReprisalKept: reprisalKept));
+			SetPlan(new TankbusterPlan(cast, Pick(candidates, bestMask), false, true, bestAfter, ReprisalKept: reprisalKept,
+				VulnerabilityUnmeasured: vulnerabilityUnmeasured));
 			FindNeeded(candidates, bestMask, pending, standing, predicted, budget, slots);
 			_invulnerabilityCanTakeOver = invulnerabilityAvailable;
 		}
@@ -261,7 +286,7 @@ public partial class CustomRotation
 		}
 		else if (invulnerabilityAvailable)
 		{
-			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, PressesLeft: pressesLeft, FigureUnknown: figureUnknown));
+			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, PressesLeft: pressesLeft, VulnerabilityUnmeasured: hardened));
 		}
 		else
 		{
@@ -269,8 +294,9 @@ public partial class CustomRotation
 			// out takes the most off the hit (rule 5).
 			candidates.Sort((a, b) => Value(b, predicted).CompareTo(Value(a, predicted)));
 			var all = (1 << candidates.Count) - 1;
-			SetPlan(new TankbusterPlan(cast, Pick(candidates, all), false, false, After(predicted, candidates, all, out _, out _),
-				PressesLeft: pressesLeft));
+			SetPlan(new TankbusterPlan(cast, Pick(candidates, all), false, false,
+				After(ratio > 0f ? predicted : plain, candidates, all, out _, out _),
+				PressesLeft: pressesLeft, VulnerabilityUnmeasured: hardened));
 
 			// Everything goes, in the hope of someone else's help: every member and every
 			// own mitigation that stands is needed.
@@ -880,14 +906,15 @@ public partial class CustomRotation
 		var summary = plan.Covered
 			? "the invulnerability already covers it, nothing else"
 			: plan.Invulnerability
-				? plan.FigureUnknown
-					? "not measured under the vulnerability you carry: the invulnerability"
+				? plan.VulnerabilityUnmeasured
+					? "not measured under the vulnerability you carry, nothing less survives the hardest known: the invulnerability"
 					: "nothing less survives it: the invulnerability"
 				: !plan.Survivable
-					? $"nothing survives it and no invulnerability, everything goes ({Names(plan.Mitigations)})"
+					? $"{(plan.VulnerabilityUnmeasured ? "not measured under the vulnerability you carry" : "nothing survives it")} and no invulnerability, everything goes ({Names(plan.Mitigations)})"
 					: plan.Mitigations.Length == 0
 						? "survivable as it stands, nothing spent"
-						: Names(plan.Mitigations) + (plan.ReprisalKept ? " (Reprisal kept for the announced raidwide)" : string.Empty);
+						: Names(plan.Mitigations) + (plan.ReprisalKept ? " (Reprisal kept for the announced raidwide)" : string.Empty)
+							+ (plan.VulnerabilityUnmeasured ? " (nothing held beside it: not measured under the vulnerability you carry)" : string.Empty);
 		if (plan.PressesLeft >= 0)
 		{
 			summary += $" (a set that survives needs more than the {plan.PressesLeft} press(es) left before the snapshot)";
@@ -933,7 +960,7 @@ public partial class CustomRotation
 			}
 
 			// Retried every cycle: a refusal here is a block on every ability (stun, amnesia), no answer about it.
-			return PressForTankbuster(invulnerability, plan, gcd, plan.FigureUnknown ? "invulnerability, not measured under your vulnerability" : "invulnerability, nothing less survives", out act, notesRefusal: false,
+			return PressForTankbuster(invulnerability, plan, gcd, plan.VulnerabilityUnmeasured ? "invulnerability, not measured under your vulnerability" : "invulnerability, nothing less survives", out act, notesRefusal: false,
 				isInvulnerability: true);
 		}
 
@@ -1128,6 +1155,12 @@ public partial class CustomRotation
 				DataCenter.NoteUnconfirmedReading("nothing held beside the tankbuster plan", plan.Cast.ActionId, plan.Cast.Predicted);
 			}
 
+			return false;
+		}
+
+		// Nor does a figure measured without the vulnerability he carries (concept 09, "Das Zurückhalten", A1615).
+		if (plan.VulnerabilityUnmeasured)
+		{
 			return false;
 		}
 

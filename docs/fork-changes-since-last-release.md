@@ -31,10 +31,14 @@ What this release changes in the fight. For the whole distance from upstream, se
   went only while the boss looked at you - not on a tankbuster marker of your own beside the other tank. Equilibrium was
   missing below its threshold and Dark Missionary at every raidwide for the same reason.
 - **The enemy comes back from a vulnerable co-tank at once.** After a swap RSR provokes it back as soon as the co-tank has
-  taken his tankbuster and carries a vulnerability while you carry none. Before, it always waited for your invulnerability,
-  up to seven minutes. While the co-tank carries none, it still waits.
-- **A ready invulnerability takes the second tankbuster under a vulnerability.** RSR does not swap while it is ready; now it
-  also uses it when the last tankbuster still leaves you vulnerable and this one was never measured under that.
+  taken his tankbuster and would take the next one still vulnerable while you carry nothing. Before, it always waited for
+  your invulnerability, up to seven minutes. It waits while he is invulnerable and until a series of hits on him is over.
+- **A swap after a tankbuster worth more than your whole health ends.** You counted as in danger for the rest of the fight:
+  the enemy never came back, a full co-tank was no receiver, and a dying co-tank kept his enemy. Now the line is what the hit
+  took through your mitigation.
+- **The second tankbuster under a vulnerability is reckoned harder.** When a tankbuster still leaves you vulnerable and the
+  next one was never measured under that, RSR reckons with the hardest vulnerability it knows: a set of mitigation where that
+  is enough, otherwise the invulnerability, otherwise everything. It holds nothing back beside it.
 - **BossMod walks you into a positional's side only when you get there in time.** The step starts only when it fits before RSR
   decides on True North, or before the weaponskill without a charge. A later one moved you for nothing.
 

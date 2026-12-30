@@ -736,6 +736,28 @@ internal static class TankbusterTable
 		}
 	}
 
+	/// <summary>
+	/// The hardest a vulnerability is known to make a tankbuster: the greatest ratio of a figure under one to the same
+	/// action's without; 0 while no action has both. It compares highest figures of different fights and so reads high
+	/// rather than low (concept 09, "Der zweite Treffer unter Verwundbarkeit", A1615).
+	/// </summary>
+	internal static float HardestVulnerabilityRatio()
+	{
+		var hardest = 0f;
+		lock (OtherConfiguration.TankbusterPotentialGate)
+		{
+			foreach (var pair in OtherConfiguration.TankbusterPotential)
+			{
+				if (pair.Value is { Unmitigated: > 0f, UnderVulnerability: > 0f } reading)
+				{
+					hardest = Math.Max(hardest, Math.Max(1f, reading.UnderVulnerability / reading.Unmitigated));
+				}
+			}
+		}
+
+		return hardest;
+	}
+
 	/// <summary>How many tankbusters are measured; with it a list made from them knows when it is out of date.</summary>
 	internal static int MeasuredCount
 	{

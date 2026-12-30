@@ -29,6 +29,9 @@ Checked per run, against the true world state:
       to stand until H_S where it can and counted as covering only until H_I (concept 09, "H_S").
   O13 a tank under Living Dead whose healing after the fall is not secured does not fall where a bundle survived the hit
       (concept 09, "Totenerweckung als Deckung").
+A tank who carries a tankbuster's vulnerability meets a cast measured only without one: the plan reckons with the
+hardest ratio known (A1615), the world hits with any ratio up to it; O1 catches a bundle sized for the plain figure, O3
+an invulnerability drawn where a bundle survives even the hardest.
 
 Impact follows the snapshot: a mitigation counts when the server has applied it by the end of the cast there,
 which the client sees half a round trip later; Holmgang's floor counts when the damage is dealt, after that. A later
@@ -108,6 +111,8 @@ class Defects:
     invul_early: bool = False     # the invulnerability pressed once it covers the first hit, its window without the span
     z1_first_hit: bool = False    # an invulnerability counts as covering the cast once it lasts until the first hit
     z1_series_only: bool = False  # ... only once it lasts until the series' last hit, even where none can reach that far
+    plain_figure: bool = False    # a vulnerability the cast was not measured under is left out of the figure
+    vulnerable_draws: bool = False  # ... draws the invulnerability whatever the size of the hit
     fall_covers: bool = False     # Living Dead covers the cast though the healing Walking Dead asks for is not secured
 
 
@@ -148,6 +153,8 @@ class World:
     offsets: list = field(default_factory=lambda: [0.0])   # each hit's snapshot after the cast's (series, A454);
                                                            # its damage follows apply_delay later
     shares: list = field(default_factory=lambda: [1.0])    # each hit's part of the series' sum
+    ratio: float = 1.0            # what the vulnerability carried makes of the hit: hit = figure * ratio
+    ratio_known: float = 1.0      # the hardest ratio the table knows
 
     @property
     def span(self):
@@ -206,7 +213,8 @@ def span_of(w, d):
 
 def predicted_of(w, d):
     """What the table holds for the series: its sum, or its largest hit in the defect variant (before A454)."""
-    return w.hit * (max(w.shares) if d.per_hit else 1.0)
+    hardened = 1.0 if d.plain_figure else w.ratio_known
+    return w.hit / w.ratio * hardened * (max(w.shares) if d.per_hit else 1.0)
 
 
 def invul_horizon(w, d, R, H, span):
@@ -324,7 +332,7 @@ def plan(w, d, t, read_t, R_read, H_read, P_read, B_read):
                     best = (key, [a for a, _ in combo])
     plan.counted = {a.name for a in pending}
     plan.double = {a.name for a in pending} & plan.in_reading
-    if best is not None:
+    if best is not None and not (d.vulnerable_draws and w.ratio_known > 1.0):
         return 'Z2', best[1], R, H
     if covers:
         return 'Z1', [], R, H
@@ -385,7 +393,7 @@ def bundle_exists_true(w, t):
             for a in list(combo) + standing:
                 f *= a.factor
                 b += a.barrier
-            if w.hit * f < b - w.line:
+            if w.hit / w.ratio * w.ratio_known * f < b - w.line:
                 return True
     return False
 
@@ -583,6 +591,12 @@ def world(seed, scenario):
         # a short stun at the first press of the invulnerability, the refusal's GCD running into the last GCD;
         # nothing less survives
         hit = rng.uniform(3.0, 4.0)
+    ratio, ratio_known = 1.0, 1.0
+    if scenario.get('vulnerable'):
+        # the figure without the vulnerability, small or large, and the hit under it by any ratio up to the hardest known
+        ratio_known = rng.uniform(1.2, 7.7)
+        ratio = rng.uniform(1.0, ratio_known)
+        hit = rng.uniform(0.15, 0.9) * ratio
     cast_time = rng.choice([4.0, 4.5]) if late else rng.choice([6.0, 8.0, 10.0, 12.0]) if scenario.get('tight') \
         else rng.choice([4.0, 5.0, 6.0, 8.0, 10.0, 12.0])
     stun_at, stun_len = None, 0.0
@@ -653,6 +667,8 @@ def world(seed, scenario):
         falls=bool(scenario.get('falls')),
         offsets=offsets,
         shares=shares,
+        ratio=ratio,
+        ratio_known=ratio_known,
     )
 
 
@@ -686,6 +702,8 @@ SCENARIOS = [
     {'series': 'random', 'invul_standing': True},
     # Living Dead stands and the healing Walking Dead asks for is not secured
     {'falls': True}, {'falls': True, 'tight': True}, {'falls': True, 'line': 0.15},
+    # a vulnerability the cast was not measured under (A1615)
+    {'vulnerable': True}, {'vulnerable': True, 'line': 0.15}, {'vulnerable': True, 'invul': False},
     # Left out: a long stun before the spacing of presses has been measured. Until then the plan does not count
     # presses, as before the deadline was built, and a set that no longer fits after the stun kills (O1, O11). The
     # measurement comes from any instant press without a lock running, so it stands from the first press after the
@@ -739,11 +757,15 @@ def self_test():
         'z1_first_hit': Defects(z1_first_hit=True),
         'z1_series_only': Defects(z1_series_only=True),
         'fall_covers': Defects(fall_covers=True),
+        'plain_figure': Defects(plain_figure=True),
+        'vulnerable_draws': Defects(vulnerable_draws=True),
     }
     missed = []
     for name, d in variants.items():
-        # a defect that acts only under Living Dead is sought there; elsewhere the runs are those of the rules
-        if not check(d, runs_per_scenario=120, first=True, key='falls' if d.fall_covers else None):
+        # a defect that acts only under Living Dead or a vulnerability is sought there; elsewhere the runs are those of
+        # the rules
+        key = 'falls' if d.fall_covers else 'vulnerable' if d.plain_figure or d.vulnerable_draws else None
+        if not check(d, runs_per_scenario=120, first=True, key=key):
             missed.append(name)
     if missed:
         print('SELF-TEST FAILED: the model does not catch the constructed defect(s):', ', '.join(missed))
