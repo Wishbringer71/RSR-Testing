@@ -857,12 +857,18 @@ public partial struct ActionTargetInfo
 				// others, Nascent Flash for one, returned the player here and so was never cast. A protected player stays out
 				// as the role passes keep protected members out: under Superbolide at 1 HP he would come before every member
 				// about to die (concept 07, "Die Rangfolge der Zielwahl").
+				//
+				// With the target chosen by danger, a healer or tank of class 2 who stands lower comes before the player: he
+				// takes the next hit, the player does not, unless an area hit is announced (A1607).
 				var player = Player.Object;
 				if (player != null
 					&& player.IsUnprotectedForHealing()
 					&& !player.HealingDoesNothing()
 					&& !ObjectHelper.PlayerIsHeldForDeathTrigger()
-					&& ObjectHelper.GetForecastPlayerHealthRatio(instant) <= Service.Config.HealthSelfRatio)
+					&& ObjectHelper.GetForecastPlayerHealthRatio(instant) <= Service.Config.HealthSelfRatio
+					&& !(Service.Config.HealTargetByDanger && !DataCenter.AreaHitAnnounced
+						&& PressedMember(ranked, out var pressedHealth) != null 
+						&& pressedHealth < ObjectHelper.GetForecastPlayerHealthRatio(instant)))
 				{
 					foreach (var o in objs)
 					{
@@ -915,8 +921,43 @@ public partial struct ActionTargetInfo
 		// "is anyone hurt at all" check.
 		static IBattleChara? DangerClassTarget(List<(IBattleChara Obj, bool Unprotected, float Health)> ranked, bool instant)
 		{
+			if (PressedMember(ranked, out _) is { } pressed)
+			{
+				return pressed;
+			}
+
+			var byPoints = DataCenter.AreaHitAnnounced;
+			IBattleChara? rest = null;
+			var restKey = float.MaxValue;
+			var restRole = int.MaxValue;
+			foreach (var r in ranked)
+			{
+				// Only the hurt: ranked by points, a damage dealer at full health has the smallest pool,
+				// won the class, and the check below then healed nobody while the tank was at half.
+				if (!r.Unprotected || r.Obj.GetHealthRatio() >= 1)
+				{
+					continue;
+				}
+
+				var key = byPoints ? r.Obj.GetForecastEffectiveHp(instant) : r.Health;
+				var role = TieBreakRank(r.Obj);
+				if (rest == null || key < restKey || (key == restKey && role < restRole))
+				{
+					rest = r.Obj;
+					restKey = key;
+					restRole = role;
+				}
+			}
+
+			rest ??= ranked.Count > 0 ? ranked[0].Obj : null;
+			return rest != null && rest.GetHealthRatio() < 1 ? rest : null;
+		}
+
+		// The member of class 2 who comes first, and his health; null while nobody stands in it.
+		static IBattleChara? PressedMember(List<(IBattleChara Obj, bool Unprotected, float Health)> ranked, out float pressedHealth)
+		{
 			IBattleChara? pressed = null;
-			var pressedHealth = float.MaxValue;
+			pressedHealth = float.MaxValue;
 			var pressedRole = int.MaxValue;
 			foreach (var r in ranked)
 			{
@@ -974,35 +1015,9 @@ public partial struct ActionTargetInfo
 						pressedRole = role;
 					}
 				}
-
-				return pressed;
 			}
 
-			var byPoints = DataCenter.AreaHitAnnounced;
-			IBattleChara? rest = null;
-			var restKey = float.MaxValue;
-			var restRole = int.MaxValue;
-			foreach (var r in ranked)
-			{
-				// Only the hurt: ranked by points, a damage dealer at full health has the smallest pool,
-				// won the class, and the check below then healed nobody while the tank was at half.
-				if (!r.Unprotected || r.Obj.GetHealthRatio() >= 1)
-				{
-					continue;
-				}
-
-				var key = byPoints ? r.Obj.GetForecastEffectiveHp(instant) : r.Health;
-				var role = TieBreakRank(r.Obj);
-				if (rest == null || key < restKey || (key == restKey && role < restRole))
-				{
-					rest = r.Obj;
-					restKey = key;
-					restRole = role;
-				}
-			}
-
-			rest ??= ranked.Count > 0 ? ranked[0].Obj : null;
-			return rest != null && rest.GetHealthRatio() < 1 ? rest : null;
+			return pressed;
 		}
 
 		// Among equal points, a healer first, then a tank, then everyone else (concept 07).

@@ -242,7 +242,6 @@ public partial class DarkKnightRotation
 	static partial void ModifyShadowWallPvE(ref ActionSetting setting)
 	{
 		setting.StatusProvide = StatusHelper.RampartStatus;
-		setting.ActionCheck = () => ObjectHelper.PlayerIsTargetOnSelf();
 		setting.IsFriendly = true;
 	}
 
@@ -363,7 +362,6 @@ public partial class DarkKnightRotation
 	static partial void ModifyDarkMissionaryPvE(ref ActionSetting setting)
 	{
 		setting.StatusProvide = [StatusID.DarkMissionary];
-		setting.ActionCheck = () => ObjectHelper.PlayerIsTargetOnSelf();
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,

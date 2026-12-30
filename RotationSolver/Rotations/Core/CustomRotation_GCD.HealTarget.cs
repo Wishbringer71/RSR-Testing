@@ -121,9 +121,23 @@ public partial class CustomRotation
 				TraceCriticalHealGcd(act);
 				return true;
 			}
+
+			// The healers hold their heals back for the raise a running Swiftcast goes to. One without a cast time leaves it
+			// to the raise, which follows while the Swiftcast still reaches the GCD after this one (concept 11, A1610).
+			if (DataCenter.Role == JobRole.Healer && HasSwift && MergedStatus.HasFlag(AutoStatus.Raise)
+				&& StatusHelper.PlayerStatusTime(true, StatusHelper.SwiftcastStatus) > WeaponRemain + WeaponTotal)
+			{
+				IBaseAction.InstantHealOnly = true;
+				if ((area && HealAreaGCD(out act)) || (single && HealSingleGCD(out act)))
+				{
+					TraceCriticalHealGcd(act, " beside the Swiftcast kept for the raise");
+					return true;
+				}
+			}
 		}
 		finally
 		{
+			IBaseAction.InstantHealOnly = false;
 			IBaseAction.CriticalHealTargets = null;
 			IBaseAction.AutoHealCheck = false;
 		}
@@ -136,7 +150,7 @@ public partial class CustomRotation
 	private static DateTime _criticalHealTracedAt;
 
 	// One line per heal and target within a GCD; the path asks every frame until the heal goes out.
-	private static void TraceCriticalHealGcd(IAction? act)
+	private static void TraceCriticalHealGcd(IAction? act, string beside = "")
 	{
 		var target = (act as IBaseAction)?.Target.Target;
 		var key = (act?.ID ?? 0u, target?.GameObjectId ?? 0ul);
@@ -151,7 +165,7 @@ public partial class CustomRotation
 		// The critical member's health now and the correction factor beside the forecast: a forecast far under the health
 		// with the factor at its limit is the forecast after one large hit (concept 07, "Heilungen über der Schwelle").
 		var critical = _criticalMembers.Count > 0 ? _criticalMembers[0] : null;
-		DefenseTrace.Line($"critical heal GCD -> {act?.Name ?? "?"} #{key.Item1}"
+		DefenseTrace.Line($"critical heal GCD{beside} -> {act?.Name ?? "?"} #{key.Item1}"
 			+ (target != null ? $" on {target.Name.TextValue} at {target.GetHealthRatio():P0}" : string.Empty)
 			+ (critical != null ? $", critical {critical.Name.TextValue} (now {critical.GetHealthRatio():P0}, factor "
 				+ $"{critical.GetTtkBias():0.00}) at {critical.GetForecastEffectiveHpPercent()}% forecast" : string.Empty));

@@ -128,6 +128,37 @@ internal static class TankSwapWatch
 	/// </summary>
 	public static IBattleChara? ReclaimSource { get; private set; }
 
+	/// <summary>
+	/// Beside <see cref="ReclaimSource"/>: the tank it now attacks carries a vulnerability and the player none, so the next
+	/// tankbuster is safer with the player (concept 09, "Tankwechsel nach einem Tankbuster", A1612).
+	/// </summary>
+	public static bool HolderVulnerable { get; private set; }
+
+	/// <summary>
+	/// Whether a vulnerability the last tankbuster laid on the player still stands in <paramref name="seconds"/> - one of a
+	/// failed mechanic does not count (concept 09, "Tankwechsel nach einem Tankbuster", A1612).
+	/// </summary>
+	internal static bool TankbusterLeavesPlayerVulnerableIn(float seconds)
+	{
+		lock (_gate)
+		{
+			if (_last is not { } last || Player.Object is not { } player)
+			{
+				return false;
+			}
+
+			foreach (var status in last.Vulnerabilities)
+			{
+				if (player.StatusTime(false, (StatusID)status) > seconds)
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+	}
+
 	/// <summary>The source of the last tankbuster on the player while the danger holds.</summary>
 	public static ulong DangerSource => Danger.Length > 0 && _last != null ? _last.Source : 0;
 
@@ -362,6 +393,7 @@ internal static class TankSwapWatch
 			Detail = string.Empty;
 			PlayerInDanger = false;
 			ReclaimSource = null;
+			HolderVulnerable = false;
 			TakeOverSourceId = 0;
 			TakeOverReason = string.Empty;
 
@@ -585,7 +617,9 @@ internal static class TankSwapWatch
 		}
 
 		ReclaimSource = source;
-		_reclaimId = source?.GameObjectId ?? 0;
+		_reclaimId = source.GameObjectId;
+		HolderVulnerable = !player.CarriesTankbusterVulnerability()
+			&& Svc.Objects.SearchById(source.TargetObjectId) is IBattleChara holder && holder.CarriesTankbusterVulnerability();
 	}
 
 	/// <summary>

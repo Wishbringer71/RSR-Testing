@@ -133,4 +133,24 @@ public partial struct ActionTargetInfo
 			}
 		}
 	}
+
+	/// <summary>Whether this action grants its target a heal over time (<see cref="StatusHelper.IsAnyHealOverTime"/>).</summary>
+	internal readonly bool GrantsSingleHot()
+	{
+		var provides = action.Setting.TargetStatusProvide;
+		if (provides == null)
+		{
+			return false;
+		}
+
+		foreach (var status in provides)
+		{
+			if (StatusHelper.IsAnyHealOverTime(status))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
 }

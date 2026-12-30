@@ -880,8 +880,8 @@ internal partial class Configs
 
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Use the invulnerability before a tankbuster nothing less survives",
-		Description = "In a fight: before a measured tankbuster that none of your ready mitigations would let you "
-			+ "survive, your invulnerability goes, timed so it lasts through the hit.\nAn unmeasured cast or a "
+		Description = "In a fight: your invulnerability covers a measured tankbuster nothing else ready survives, or one never "
+			+ "measured under the vulnerability the last tankbuster left.\nAn unmeasured cast or a "
 			+ "first-seen marker gets nothing.\nOff: the invulnerability waits for the HP threshold.",
 		Parent = nameof(UseAbility), PvEFilter = JobFilterType.Tank)]
 	private static readonly bool _invulnerabilityBeforeLethalTankbuster = true;
@@ -1136,6 +1136,8 @@ internal partial class Configs
 
 	[Node("healing")]
 	[UI("Heal yourself first below this HP",
+		Description = "With \"Choose the heal target by danger\" and no area damage announced, a healer or tank who is "
+			+ "being attacked, under their threshold and lower than you comes first.",
 		Filter = HealingActionCondition, Section = 1)]
 	[Range(0, 1, ConfigUnitType.Percent, 0.02f)]
 	public float HealthSelfRatio { get; set; } = 0.4f;

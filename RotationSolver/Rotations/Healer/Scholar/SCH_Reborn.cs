@@ -9,13 +9,14 @@ public sealed partial class SCH_Reborn : ScholarRotation
 	[RotationConfig(CombatType.PvE, Name = "Limit Seraphism to multihit party stacks")]
 	public bool MultiHitRestrict { get; set; } = false;
 
-	// The bell's two cases for every healer with such a limit (concept 08, "Glockenspiel", A468).
+	// The bell's two cases for every healer (concept 08, "Glockenspiel", A468). The series is no exception from the limit:
+	// Seraphism pays there with or without it, and no area defence is called for most series (A1606).
 	[RotationConfig(CombatType.PvE, Name = "Also before a hit that would put a party member in danger", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: Seraphism also goes before an announced area hit that would leave an unprotected "
 			+ "member in danger, healing the party over the next twenty seconds.")]
 	public bool SeraphismBeforeDanger { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
+	[RotationConfig(CombatType.PvE, Name = "Seraphism into an enemy attack that hits in a series",
 		Tooltip = "In a fight: Seraphism also goes into an attack learned to hit the party several times in a "
 			+ "row, healing between its hits.\nWith \"Keep the party heal tools out of a light hit series\", "
 			+ "only if its remaining damage drops the party below the area ability threshold.")]

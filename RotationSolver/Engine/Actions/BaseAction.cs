@@ -288,6 +288,12 @@ public partial class BaseAction : IBaseAction
 			return ActionTracer.Reject(this, "MissesTheCriticalMember");
 		}
 
+		// A1610 (concept 11): beside a Swiftcast kept for a raise only a heal that leaves it.
+		if (IBaseAction.InstantHealOnly && !LeavesSwiftcastAndHealsNow)
+		{
+			return ActionTracer.Reject(this, "SpendsTheSwiftcastKeptForTheRaise");
+		}
+
 		// A defence that protects only the player is spent only on a hit that reaches him. "Only the
 		// player" is read from the game data and the target: it lands on him and has no effect radius -
 		// Rampart, Damnation, Arm's Length, a barrier aimed at himself - while Reprisal, Shake It Off or

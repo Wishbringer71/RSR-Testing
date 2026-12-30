@@ -9,13 +9,14 @@ public sealed partial class AST_Reborn : AstrologianRotation
 	[RotationConfig(CombatType.PvE, Name = "Limit Macrocosmos to multihit party stacks")]
 	public bool MultiHitRestrict { get; set; } = false;
 
-	// The bell's two cases for every healer with such a limit (concept 08, "Glockenspiel", A468).
+	// The bell's two cases for every healer (concept 08, "Glockenspiel", A468). The series is no exception from the limit:
+	// Macrocosmos pays there with or without it, and no area defence is called for most series (A1606).
 	[RotationConfig(CombatType.PvE, Name = "Also before a hit that would put a party member in danger", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: Macrocosmos also goes before an announced area hit that would leave an "
 			+ "unprotected member in danger, and heals half of it back when it ends.")]
 	public bool MacrocosmosBeforeDanger { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
+	[RotationConfig(CombatType.PvE, Name = "Macrocosmos into an enemy attack that hits in a series",
 		Tooltip = "In a fight: Macrocosmos also goes into an attack learned to hit the party several times in a "
 			+ "row, and heals the series back when it ends.\nWith \"Keep the party heal tools out of a light hit "
 			+ "series\", only if its remaining damage drops the party below the area ability threshold.")]
@@ -676,9 +677,10 @@ public sealed partial class AST_Reborn : AstrologianRotation
 
 		// Into a learned series also outside the area-defence flag: most series are instant attacks without a cast, and
 		// every further hit is compiled (concept 08, A468).
-		if (MultiHitRestrict && MacrocosmosOnSeries && HitSeriesHitsLeft > 0 && MacrocosmosPvE.CanUse(out act, skipAoeCheck: true)
-			&& HitSeries.CallsForPartyHeal(out _))
+		if (MacrocosmosOnSeries && HitSeriesHitsLeft > 0 && MacrocosmosPvE.CanUse(out act, skipAoeCheck: true)
+			&& HitSeries.CallsForPartyHeal(out var why))
 		{
+			DefenseTrace.Decision($"Macrocosmos into a hit series, {why}", act);
 			return true;
 		}
 

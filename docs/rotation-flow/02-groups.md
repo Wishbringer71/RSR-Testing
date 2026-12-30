@@ -35,7 +35,8 @@ flowchart TD
 
 1. **Raise-Kurzschluss ganz oben.** `SwiftRaisePending` ist je Datei privat und gleichlautend definiert, weil
    `SwiftLogic` eine Einstellung jeder Rotation ist; jeder Heiler prüft ihn zusätzlich in `HealSingleGCD` und
-   `HealAreaGCD`. Der einzige Zweig, der die Methode verlässt, bevor irgendeine Rotationsentscheidung fällt.
+   `HealAreaGCD`. Ausgenommen ist eine Sofort-Heilung für ein kritisches Mitglied (Konzept 11, „Die Regel“, *Läuft
+   Spontaneität schon*). Der einzige Zweig, der die Methode verlässt, bevor irgendeine Rotationsentscheidung fällt.
 2. **Filler ist immer eine Level-Kette** (Glare/Malefic/Dosis/Broil).
 3. **`CanHealSingleSpell`/`CanHealAreaSpell`** lesen dieselbe Methode, `base && GcdHealsAllowed(GCDHeal)`: Mit
    „Use GCDs to heal" aus gehen GCD-Heilungen, wenn kein anderer Heiler lebt oder ein Mitglied in der kritischen Klasse

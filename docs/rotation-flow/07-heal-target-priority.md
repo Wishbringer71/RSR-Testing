@@ -726,7 +726,7 @@ Gesundheitswerte darin sind vorausberechnet (`GetForecast*`, hinter `HealAheadOf
 | Rang | Bedingung | Ordnung |
 |---|---|---|
 | 1 | Gefährdungsklasse 1 (Klassentabelle in „Gefährdungsklassen statt einer Kette von Kurzschlüssen“): ungeschützt, effektive Gesundheit ≤ `HealthForDyingTanks` | absolute effektive Punkte; bei 0 Punkten die kürzere Restzeit (Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“); bei Gleichstand Heiler vor Tank vor Schadensausteiler |
-| 2 | der Spieler selbst | ≤ `HealthSelfRatio` (0,40) |
+| 2 | der Spieler selbst; mit `HealTargetByDanger` nicht vor einem beschossenen Heiler oder Tank der Klasse 2, der tiefer steht, solange kein Flächenschaden angekündigt ist (A1607) | ≤ `HealthSelfRatio` (0,40) |
 | 3a | mit `HealTargetByDanger` (ab Werk an): Klassen 2 und 3 (`DangerClassTarget`) | siehe „Gefährdungsklassen statt einer Kette von Kurzschlüssen“ |
 | 3b | ohne: Heiler ≤ `HealthHealerRatio` (0,40), dann Tank ≤ `HealthTankRatio` (0,45), dann niedrigster Prozentsatz | — |
 
@@ -861,6 +861,17 @@ Gefährdung.
 Dasselbe gilt für den Selbst-Kurzschluss: Ohne Klasse 1 davor würde ein Schadensausteiler bei 10 % übergangen, sobald
 der Spieler selbst bei 39 % steht.
 
+**Der Spieler selbst gegen Klasse 2** (A1607): Steht der Heiler unbeschossen bei 38 % und der Tank mit dem Boss bei 25 %,
+geht die Heilung an den Tank. Er nimmt den nächsten Autoangriff, der Heiler nimmt keinen. Die Selbstheilung wartet
+nur, wenn vier Bedingungen zusammenkommen: `HealTargetByDanger` ist an; der andere steht in Klasse 2, also unter seiner
+Rollenschwelle und unter Beschuss; er steht strikt tiefer; und kein Flächenschaden ist angekündigt
+(`AreaHitAnnounced`). Mit angekündigtem Flächenschaden trifft es auch den Heiler, und er hat weniger Punkte als ein Tank:
+38 % von 110 000 LP sind 41 800, 25 % von 180 000 sind 45 000 (Zahlen als Rechenbeispiel). Bei gleichem Stand geht der
+Spieler vor, denn stirbt der Heiler, heilt niemand. Greift ein Gegner den Heiler selbst an, steht er unter seiner Schwelle
+wie jeder in Klasse 2, und der tiefere von beiden kommt zuerst. *Preis:* Der Heiler steht einen GCD länger unter 40 %, ohne
+angekündigten Schaden. *Ausgeschlossen:* den Selbstvorrang nur unter Beschuss gelten zu lassen – dann ginge ein
+unbeschossener Schadensausteiler bei 37 % vor den Heiler bei 38 %, und stirbt der Heiler, sterben beide.
+
 ### Die Schwellen 45/40 und die Rangfolge in Klasse 2
 
 **Geltender Stand (A283):** Die Schwellen bleiben wirksam und unverändert – sie sagen, ab wann eine Rolle zuerst
@@ -972,7 +983,8 @@ Vorgabe, und nur dort, wo sie hingehört, nämlich bei gleicher Gefährdung.
   „tief genug", die Aggro „und er bekommt tatsächlich Schaden". Damit ist die Umkehr der Schwellen
   entschärft — hält der Heiler die Aggro und der Tank nicht, steht der Heiler in Klasse 2 und der
   Tank in Klasse 3, obwohl die Zahlen unverändert sind.
-- Auch der Selbst-Kurzschluss rückt hinter Klasse 1 („Klasse 1 vor den Rollen-Kurzschlüssen“).
+- Auch der Selbst-Kurzschluss rückt hinter Klasse 1 und hinter ein tieferes Mitglied der Klasse 2 („Klasse 1 vor den
+  Rollen-Kurzschlüssen“).
 - **Kein Maß wird gewichtet und keine Zahl erfunden.** Die Klassen sind Ja/Nein-Fragen an
   vorhandene Größen; innerhalb einer Klasse wird verglichen, nicht verrechnet. Das ist der
   Unterschied zu einer gemeinsamen Gefährdungszahl, die einen Nenner bräuchte, den es nur für gemessene Treffer gibt:
@@ -987,7 +999,7 @@ Vorgabe, und nur dort, wo sie hingehört, nämlich bei gleicher Gefährdung.
 Vorgabe vom 29.09.2026: Voreinstellung ist der Wert, der im Spielgeschehen sinnvoller ist; hier verhindert die
 Einordnung nach Gefahr, dass ein tieferes Mitglied hinter einem Rollen-Kurzschluss stirbt), in
 `ActionTargetInfo.DangerClassTarget`. „Unter Beschuss" liest `DataCenter.TargetedPartyMembers` (je Bild aus den Zielen
-der Gegner). Klasse 1 und der Selbst-Kurzschluss stehen davor; die Geschützten bleiben zuletzt. Klasse 3 reiht nur
+der Gegner). Klasse 1 steht davor, ebenso der Selbst-Kurzschluss, außer gegen ein tieferes Mitglied der Klasse 2; die Geschützten bleiben zuletzt. Klasse 3 reiht nur
 Verletzte: Nach Punkten gereiht gewann sonst ein Unverletzter mit kleinem Pool, und niemand wurde geheilt (A210).
 
 **Die Aggro.** `DataCenter.TargetedPartyMembers` wird in `TargetUpdater.UpdateLists` einmal je Bild aus den
@@ -1878,8 +1890,8 @@ Angegriffen werden die Reiryu nicht: `ObjectHelper.IsEnemy` fragt das Spiel, ob 
 - *Flaggen:* Steht eine Figur, setzt `StateUpdater` die Einzelheilflaggen (Fähigkeit und Zauber), für Heiler immer, für
   Nichtheiler nur unter „Help heal figures only healing defeats as a non-healer" (ab Werk an) und nur, wenn die Frist
   ohne sie nicht reicht: wenn das, was die Figuren der Welle seit ihrem Beginn an LP gewonnen haben – die schon
-  vollgeheilten mit allem, was ihnen fehlte –, über die verstrichene Zeit gerechnet den Rest nicht vor dem Ende des
-  Casts deckt. Ohne die Vollgeheilten fiele die Rate in dem Augenblick, in dem ein Heiler die erste Figur fertig hat
+  vollgeheilten mit allem, was ihnen fehlte –, über die Zeit seit dem Beginn der Heilungen gerechnet den Rest nicht vor
+  dem Ende des Casts deckt. Ohne die Vollgeheilten fiele die Rate in dem Augenblick, in dem ein Heiler die erste Figur fertig hat
   und die zweite beginnt, und jeder Nichtheiler ließe seinen Schaden für eine Heilung fallen, die im Plan liegt (A726).
 - *Rangfolge* (`FindHealTarget`):
   1. ein Mitglied in Klasse 1, das gleich stirbt;
@@ -1899,17 +1911,25 @@ Angegriffen werden die Reiryu nicht: `ObjectHelper.IsEnemy` fragt das Spiel, ob 
   seiner Gruppe in 17 bis 23 s.
 - *Frist für Nichtheiler* (`HealToDefeat.Behind`): Läuft auf einer Figur ein Zauber, ist seine Restzeit die Frist
   (Drachenflug 29,7 s). Der Bedarf ist die Summe der fehlenden LP. Die Rate ist die Summe der gewonnenen LP aller
-  Figuren seit dem ersten Sehen, geteilt durch die vergangene Zeit; sie folgt den tatsächlichen Heilern. Reicht Rate mal
+  Figuren, geteilt durch die Zeit seit dem Beginn der Heilungen: einen GCD vor dem ersten LP-Gewinn, denn so lange lief
+  die erste Heilung schon. Sie folgt den tatsächlichen Heilern; die Sekunden zwischen Erscheinen und erster Heilung
+  (gemessen 3 bis 5,5 s) zählen nicht als Heilzeit, sonst stünde die Rate zu tief. Geurteilt wird frühestens einen GCD
+  nach dem ersten Gewinn, damit nicht eine einzelne Heilung die Rate setzt; hat noch niemand geheilt, erst wenn der
+  Zauber einen GCD läuft, denn vorher hatten die Heiler im Zauber keinen Zug (A1608). Reicht Rate mal
   Frist nicht für den Bedarf, springen Nichtheiler ein: Rotmagier mit Vercure, Paladin mit Clemency, Beschwörer mit
   Physick. Ihre Job-Schalter für Heilungen (Healbot, Prevent heal) gelten dann nicht. Vor dem ersten Zauber gibt es
-  keine Frist, und die Nichtheiler warten; die Heiler heilen ab dem Erscheinen. Nicht geregelt ist der Helfer, der selbst
-  Fluch des Drachen trägt: Nach dem Statustext (1419) stellen ihm nur eigene Angriffe LP wieder her, und eine Heilung statt
-  eines Angriffs nimmt ihm das (TODO, „Reiryu: Nichtheiler-Hilfe eines Angeleinten und Frist vor der ersten Heilung“).
+  keine Frist, und die Nichtheiler warten; die Heiler heilen ab dem Erscheinen. Trägt der Helfer
+  selbst einen Status, unter dem ihn keine Heilung erreicht (Fluch des Drachen), hilft er nur, solange seine
+  vorausberechnete Gesundheit über der Einzelheilschwelle für Zauber liegt (`HealthSingleSpell`). Darunter greift er an:
+  Nach dem Statustext (1419) stellen ihm nur eigene Angriffe LP wieder her. Steht er wieder darüber, hilft er weiter
+  (A1608). Ihn ganz auszunehmen, ließe in der Welle meist drei von vier Schadensausteilern ausfallen, gerade die, deren
+  Fluch nur mit der Reiryu endet.
 - *Die Angeleinten:* Fluch des Drachen (1419) und Chaoserde (1605) stehen in `StatusHelper.HealingIneffectiveStatus`.
   Beleg im Mitschnitt: Lux Solaris heilte die Verfluchten dreimal um 0 LP. Wer einen davon trägt, ist kein Ziel einer
   Einzelheilung, zählt nicht für die Einzelheilflaggen (`TryHealSingleThreshold`) und nicht für eine Flächenheilung um
-  den Wirkenden. Die Gruppenmittel der Flächenschwellen bleiben, wie sie sind: Die Verfluchten hielten sich durch
-  Lebensraub hoch (sein Beschwörer 88 000 bis 112 650 von 112 650 LP), und ein Ausschluss änderte viele Leser ohne Nutzen.
+  den Wirkenden, und in den Gruppenmitteln der Flächenschwellen zählt er als voll („Heilung, die nur geschwächt ankommt“,
+  A1609): Eine Flächenheilung seinetwegen verpufft. Praktisch ändert das hier wenig, weil die Verfluchten sich durch
+  Lebensraub hoch hielten (sein Beschwörer 88 000 bis 112 650 von 112 650 LP).
 - *Unabhängig von BossModReborn:* Erkennung, Frist und Rangfolge lesen nur das Spiel. BossModReborn zeigt „Heal Reiryu
   to full before the cast ends", färbt die Reiryu und sperrt sie für seine eigene KI als Angriffsziel
   (`AIHints.Enemy.PriorityForbidden`); heilen tut es nicht.
@@ -1936,7 +1956,6 @@ Angeleinten sterben (sein Hinweis).
 - *Nur 1 LP als Zeichen:* Eine Figur, die RSR erst nach der ersten Heilung sieht (RSR eingeschaltet mitten in der
   Welle), bliebe unerkannt; die Leine fängt sie.
 - *Die Figuren in `PartyMembers`* (der Schalter für Solo-NPCs): Vier Figuren bei 0 % verfälschten jeden Gruppenwert.
-- *Die Gruppenmittel ohne die Verfluchten:* siehe „Was RSR tut (A516)“, *Die Angeleinten*.
 - *Nichts ändern:* RSR heilte die Reiryu nicht, keine Liste führte sie; ein Scheitern trifft alle acht, und die
   Angeleinten sterben (sein Hinweis).
 
@@ -1957,19 +1976,27 @@ beobachtet (Upload vom 17.11.2026, Build 6a4af80c4, zwei Läufe als Beschwörer 
 allen vier Wellen alle vier Reiryu bei 1/105 448 LP als „appeared at 1 HP" –, das Ende jeder Welle nach 14,4 bis 24,9 s
 ohne eine, die ihren Zauber überdauerte, und einmal die Frist (21:47, 421 788 LP offen, 29,7 s Rest, Nichtheiler
 gerufen; als Schnitter ohne Einzelheilung). Der Ruf war ein Fehlalarm: 421 788 LP sind vier ungeheilte Figuren, die Rate
-stand vor der ersten Heilung bei 0, und die Welle endete ohne Hilfe (TODO, derselbe Punkt). Nicht beobachtet: der Heilerpfad – Zielwahl auf eine Reiryu und die Heilung
+stand vor der ersten Heilung bei 0, und die Welle endete ohne Hilfe. Nach der Regel der Frist (A1608) fiele an dieser
+Stelle noch kein Urteil. Nicht beobachtet: der Heilerpfad – Zielwahl auf eine Reiryu und die Heilung
 durch RSR –, weil er Shinryu bis zum Upload vom 17.11.2026 nicht als Heiler gespielt hat. Außerhalb des Spiels ist er
 nicht ausführbar: Zielwahl und Flaggen lesen die Objekttabelle und `ActionManager` des Clients.
 
 ## Heilung, die nur geschwächt ankommt
 
-**Geltender Stand** (A544, `HealReduction`): Eine Flächenheilung zählt bei einem Mitglied, das einen Status trägt, der
-die LP-Erholung senkt, nur das Defizit, das Heilung bei ihm noch schließen kann: Fehl-LP mal dem gemessenen Anteil, der
-bei ihm ankommt. Bei einem Anteil zwischen 0 und 1 unterschätzt das den Bedarf: Heilung schließt dort das ganze Defizit,
-mit entsprechend mehr Würfen (TODO, „Verminderte Heilwirkung: Defizit bei teilweisem Durchlass“). Das gilt für die Gruppenmittel der Flächenschwellen (`ComputePartyHpStats`,
+**Geltender Stand** (A544, A1609, `HealReduction.AreaHealRatio`): Ob die Gruppe eine Flächenheilung braucht, zählt ein
+Mitglied, das einen Status trägt, der die LP-Erholung senkt, mit seinem ganzen Defizit – oder gar nicht. Gar nicht zählt
+es, wenn nichts Nennenswertes ankommt: bei jedem Status, unter dem es kein Heilziel ist (*Kommt nichts an*), und wenn
+selbst die stärkste eigene Flächenheilung, mal dem gemessenen Durchlass, weniger brächte als ein Tick der natürlichen
+Regeneration (1 % der maximalen LP). Dazwischen schließt Heilung das ganze Defizit, nur mit mehr Würfen: Ein Raidwide
+bringt eine Gruppe mit halbem Durchlass auf 40 %; sie braucht doppelt so viele Flächenheilungen wie sonst, und die erste
+geht so früh wie sonst. Ein mit dem Durchlass gekürztes Defizit läse 70 %, und die Heilung käme erst nach dem nächsten
+Treffer. Maßstab ist die stärkste Flächenheilung, nicht die stärkste Heilung überhaupt: Benediktion heilt das ganze
+Maximum, und 2 % davon lägen über einem Tick, obwohl von einer Flächenheilung nichts ankommt. Das gilt für die Gruppenmittel der Flächenschwellen (`ComputePartyHpStats`,
 `ComputeForecastAreaStats`, damit auch `PartyMembersAverHP` und die übrigen Gruppenwerte für Heilungen), für die
 Zahl der Mitglieder unter der Einzelschwelle, ab der eine Flächenheilung kommt (mehr als zwei), und für den Bedarf im
-Radius einer Flächenheilung um den Wirkenden. Eine gezielte Flächenheilung wie Vitaga folgt der Flächenflagge. Einzelheilung,
+Radius einer Flächenheilung um den Wirkenden. Eine gezielte Flächenheilung wie Vitaga folgt der Flächenflagge. Wo
+RSR die Mengen einer Flächen- und einer Einzelheilung vergleicht („Die Fläche statt der Einzelheilung, wo sie mehr
+heilt“), rechnet es bei jedem Mitglied mit dem, was ankommt: Menge mal Durchlass, höchstens die fehlenden LP. Einzelheilung,
 Notfallheilung und Klasse 1 bleiben, wie sie sind, solange nennenswert ankommt: Ein Mitglied, bei dem weniger ankommt,
 braucht mehr Heilung, nicht später.
 - *Kommt nichts an, ist das Mitglied kein Heilziel* (A1317, `HealReduction.HealingDoesNothing`): Es bliebe sonst das
@@ -2012,8 +2039,8 @@ braucht mehr Heilung, nicht später.
   fehlt der Bezug derselben Art, misst der Wurf diesen Träger nicht. Das Kritflag liefert das Spiel je Ziel mit (Byte
   `param1`, 0x20): Gegen die gewöhnlichen Heilungen desselben Wurfs liegen 98 % der gewöhnlichen zwischen dem 0,96- und
   1,04-Fachen, die kritischen beim 1,45- bis 1,67-Fachen (27 Mitschnitte, 63 590 und 17 715 Werte, 23.12.2026). Ohne die
-  Trennung läse ein Wurf, dessen einziges Bezugsmitglied kritisch getroffen wird, 0,8 Durchlass als 0,51, und ein Träger auf
-  30 % zählte wie einer auf 64 % statt 44 %: Die Flächenheilung käme für ihn später als ohne die Regel. Die Menge ist die
+  Trennung läse ein Wurf, dessen einziges Bezugsmitglied kritisch getroffen wird, 0,8 Durchlass als 0,51, und der Vergleich
+  der Mengen von Flächen- und Einzelheilung rechnete bei ihm mit zu wenig. Die Menge ist die
   gewirkte, nicht die am fast vollen Mitglied gekappte – sonst lägen die gewöhnlichen Werte nicht so eng –, ein voller Träger
   verfälscht also nichts. Die kleinste Menge als Bezug lässt den Durchlass im Rest der Streuung (bis 4 %) eher größer
   erscheinen, die Seite, auf der die Flächenheilung wie ohne die Regel geht. Ungemessen gilt 1, also das Verhalten ohne die Regel. Die erste Flächenheilung auf einen Träger misst also, die
@@ -2028,19 +2055,20 @@ den Getroffenen kamen je 1 bis 2 % an, gemessen rund 98 % weniger. Die Einzelhei
 in Windurst); die Flächenheilung zählte sie mit, weil das Mittel der vier Schwächsten bei drei Mitgliedern auf 10 % unter
 jeder Schwelle liegt.
 
-**Bilanz im Kampf.** Besser: Nach der ersten Flächenheilung zählen die Träger mit ihrem schließbaren Defizit –
-bei 2 % Durchlass fast keins –, und die weiteren Flächenheilungen entfallen – im Befund bis zu drei GCDs nach der
-messenden ersten, die in Schaden gehen, und Assise; MP bleibt. Bei einer schwachen Senkung (Durchlass 80 %) zählt ein
-Träger auf 30 % wie einer auf 44 %: Die Flächenheilung kommt etwas seltener für ihn allein, seine Einzelheilung
-unverändert. Schlechter: Die erste Flächenheilung auf Träger geht wie ohne die Regel (sie misst). Ein Status, der nur
+**Bilanz im Kampf.** Besser: Nach der ersten Flächenheilung zählen Träger, bei denen 2 % ankommen, nicht mehr, und die
+weiteren Flächenheilungen entfallen – im Befund bis zu drei GCDs nach der messenden ersten, die in Schaden gehen, und
+Assise; MP bleibt. Bei einem Durchlass, der etwas bringt, kommt die Flächenheilung so früh wie ohne den Status. Schlechter: Bei
+einem Durchlass knapp über der Grenze – 5 % einer Heilung von 40 % der LP, also 2 % – geht die Flächenheilung weiter, obwohl
+sie wenig bringt; das kostet einen GCD, der andere Rand kostet ein Leben. Die erste Flächenheilung auf Träger geht wie ohne die Regel (sie misst). Ein Status, der nur
 Heilmagie senkt („HP recovery via healing magic is reduced.", Infirmity 172, Healing Magic Down 422), wird schwächer
 gelesen, als er für Zauber ist, solange auch Fähigkeiten gemessen werden: Das Mittel über die Sitzung nähert sich dem
-Durchlass der Zauber nur an. Der Träger zählt dann mit mehr Defizit, als Zauber schließen können; die Flächenheilung
+Durchlass der Zauber nur an. Der Träger zählt dann mit seinem Defizit, obwohl Zauber wenig bringen; die Flächenheilung
 kommt etwas zu oft, die sichere Seite.
 
 **Verworfen:** die Windurst-Ausnahme auf Flächenheilungen ausdehnen (eine Inhaltsregel für eine Lage, die überall
-vorkommt); die Stärke aus dem Wirktext lesen (die meisten nennen keine); Träger aus den Mitteln ganz streichen (ein
-Durchlass von 80 % ist Heilung, die er braucht); nichts ändern (die Flächenheilung zählte die Träger ganz; im Befund
+vorkommt); die Stärke aus dem Wirktext lesen (die meisten nennen keine); jeden Träger aus den Mitteln streichen (ein
+Durchlass von 80 % ist Heilung, die er braucht); das Defizit mit dem Durchlass kürzen (es liest den Bedarf kleiner, je
+weniger ankommt, wo mehr Würfe nötig sind); nichts ändern (die Flächenheilung zählte die Träger ganz; im Befund
 vier GCDs und Assise, bei denen 1 bis 2 % ankamen).
 
 **Falsifikation:** Kein Defekt – widerlegt durch die vier GCDs und Assise in Windurst. Option falsch – die stärkste

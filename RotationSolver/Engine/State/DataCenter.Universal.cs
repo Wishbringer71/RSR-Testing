@@ -538,7 +538,7 @@ internal static partial class DataCenter
 			var hp = GetPartyMemberHPRatio(member);
 			if (hp > 0)
 			{
-				_forecastHpBuffer[count++] = HealReduction.Restorable(member, hp * member.GetForecastSurvivingShare(instant));
+				_forecastHpBuffer[count++] = HealReduction.AreaHealRatio(member, hp * member.GetForecastSurvivingShare(instant));
 			}
 		}
 

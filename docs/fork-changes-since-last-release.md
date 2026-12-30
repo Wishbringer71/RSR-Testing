@@ -8,11 +8,33 @@ What this release changes in the fight. For the whole distance from upstream, se
   time raised an exception every frame for up to three seconds (`DotPlanner.WatchArrival`, since 7.5.8.33+wsh1). The same
   calculation in the renewal of a single-target heal over time could fail the check of its target. The measurement now
   waits until a time shows, and such a heal over time is not renewed yet.
+- **The big heals go into a hit series by default.** Liturgy of the Bell, Seraphism, Panhaima and Macrocosmos go into an
+  enemy attack that hits in a series when that series calls for a party heal. The rule was on, but slept behind the
+  limits to "multihit party stacks", which are off by default. The options are now called "… into an enemy attack that hits in a series" and stand
+  on their own.
+- **An attacked tank below you is healed before you.** With "Choose the heal target by danger" on and no area damage
+  announced, "Heal yourself first below this HP" gives way to a healer or tank who is being attacked, under their threshold
+  and lower than you.
+- **An instant heal goes to a dying member while Swiftcast waits for a raise.** Afflatus Solace and Rapture, Aspected
+  Benefic, Eukrasia with its barrier and the Seraphism heals leave Swiftcast running, so the raise follows one GCD later.
+  Before, every heal GCD waited for the raise.
+- **A member who receives less healing counts with all he lacks.** Under a status that halves healing, a member at 40% counted
+  as 70% for the party heal, and it came later although he needs more. He is left out only where hardly anything arrives.
+- **Reiryu: non-healers help at the right time.** One who is cursed and low attacks for his own HP instead of healing the
+  figure, and whether the healers fall behind is judged a GCD after the healing began, not before the first heal.
 
 ## Defence
 - **Party mitigation waits for the announced raidwide.** Troubadour, Tactician, Shield Samba, Kerachole, Holos and Panhaima no
   longer go on a hit at one member who takes it covered, when BossModReborn announces a raidwide after they have run out and
   before they are back. Reprisal, Feint, Addle and Dismantle already waited.
+- **Warrior and Dark Knight defend themselves as the second tank too.** Bloodwhetting, Raw Intuition, Vengeance and Shadow Wall
+  went only while the boss looked at you - not on a tankbuster marker of your own beside the other tank. Equilibrium was
+  missing below its threshold and Dark Missionary at every raidwide for the same reason.
+- **The enemy comes back from a vulnerable co-tank at once.** After a swap RSR provokes it back as soon as the co-tank has
+  taken his tankbuster and carries a vulnerability while you carry none. Before, it always waited for your invulnerability,
+  up to seven minutes. While the co-tank carries none, it still waits.
+- **A ready invulnerability takes the second tankbuster under a vulnerability.** RSR does not swap while it is ready; now it
+  also uses it when the last tankbuster still leaves you vulnerable and this one was never measured under that.
 
 ## Rotations
 - **Red Mage: Dualcast raises before it sleeps.** With a member down, Sleep on an enemy's cast or on a further attacker in a

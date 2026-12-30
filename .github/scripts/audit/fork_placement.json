@@ -43,10 +43,6 @@
   },
   {
    "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Result.cs",
-   "member": "private readonly bool GrantsSingleHot()"
-  },
-  {
-   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Result.cs",
    "member": "internal static bool StandsAtTarget(IBattleChara target) => target.DistanceToPlayer() <= 0;"
   },
   {

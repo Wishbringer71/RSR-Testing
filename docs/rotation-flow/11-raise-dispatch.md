@@ -229,7 +229,7 @@ außerhalb der 30 Yalm der Wiederbelebung, bis der Spieler 1 s vor Swiftcast auf
 19:20:* Zwei lebende Mitglieder standen bei 0 % Vorhersage („critical class" im Protokoll), RSR heilte sie über fünf
 GCDs, dann folgte Swiftcast. Die Heilung eines Lebenden, der sonst stirbt, geht vor der Wiederbelebung eines Toten
 (Sicherheit der Gruppe) – mit `RaisePlayerFirst` aus (Vorgabe), solange Spontaneität für die Wiederbelebung noch nicht
-läuft. Läuft sie, halten die vier Heiler ihre Heil-GCDs zurück (`SwiftRaisePending`, Konzept 02,
+läuft. Läuft sie, halten die vier Heiler ihre Heil-GCDs mit Wirkzeit zurück (`SwiftRaisePending`, Konzept 02,
 „Heiler (WHM · AST · SGE · SCH)“, „Identisch in allen vier“, Punkt 1), und die Wiederbelebung nimmt den nächsten GCD;
 mit der Einstellung an geht sie vor jeder Heilung.
 
@@ -239,15 +239,26 @@ zurück, die Wiederbelebung nähme den GCD, und der Lebende stürbe am nächsten
 - *Gefragt wird die Heilung, nicht der Zustand:* Steht jemand in der kritischen Klasse, den keine Heilung erreicht (außer
   Reichweite, außer Sicht, kein Mana), hält nichts die Wiederbelebung auf.
 - *Ausgenommen* sind `RaisePlayerFirst` an und dein eigener Wiederbelebungsbefehl.
-- *Läuft Spontaneität schon,* wenn das Mitglied kritisch wird, geht die Wiederbelebung vor: Sie braucht einen GCD, danach
-  ist die Heilung frei; Fähigkeiten zur Heilung gehen dazwischen. Eine Heilung mit Wirkzeit verbrauchte sie, und der
-  Tote wartete auf ihre Abklingzeit. Für einen Heil-GCD ohne Wirkzeit trägt dieser Grund nicht: Er ließe den Status stehen,
-  und der Sterbende bekäme seine Heilung einen GCD früher (TODO, „Laufende Spontaneität: Sofort-Heilung eines Sterbenden wartet auf die Wiederbelebung“).
+- *Läuft Spontaneität schon,* wenn das Mitglied kritisch wird, entscheidet die Wirkzeit der Heilung (A1610). Eine Heilung
+  mit Wirkzeit verbrauchte Spontaneität, und der Tote wartete auf ihre Abklingzeit; sie bleibt zurückgehalten, und die
+  Wiederbelebung nimmt den GCD. Eine Heilung ohne Wirkzeit lässt den Status stehen: Im Mitschnitt vom 24.12.2026 lief er
+  nach Afflatus Solace und nach Regena je über 2 s weiter (ein Fall je Aktion). Sie geht an das kritische Mitglied, und die
+  Wiederbelebung folgt im nächsten GCD, solange Spontaneität diesen noch erreicht (Restzeit über `WeaponRemain +
+  WeaponTotal`); sonst geht die Wiederbelebung. Fähigkeiten zur Heilung gehen in jedem Fall dazwischen.
+  - *Welche Heilungen:* GCDs, deren Wirkzeit im Spielblatt null ist und die sofort heilen – beim Weißmagier Afflatus Solace und
+    Afflatus Rapture, beim Astrologen Aspected Benefic, beim Weisen Eukrasia mit Eukrasian Diagnosis oder Eukrasian
+    Prognosis, beim Gelehrten Manifestation und Accession unter Seraphism. Regen zählt nicht: Es heilt erst mit den Ticks
+    und hält niemanden am Leben, der am nächsten Treffer stirbt. Der Weise braucht zwei GCDs, der erste davon ist kurz
+    (Eukrasia: 1 s Abklingzeit).
+  - *Preis:* Der Tote steht einen GCD später auf. Wer keine Sofort-Heilung bereit hat – der Weißmagier ohne Lilien, der
+    Gelehrte ohne Seraphism –, belebt wieder wie bisher.
+  - *Ort:* `CriticalHealGcd` fragt die Heil-GCDs der Rotation ein zweites Mal mit `IBaseAction.InstantHealOnly`; die Sperre
+    `SwiftRaisePending` der vier Heiler gibt in diesem Durchgang frei, und `BaseAction.CanUse` weist jede andere Heilung ab.
 - *Preis:* Der Tote steht einen GCD später auf, bei anhaltender Not mehrere.
 - *Falsifikation:* (1) *Kein Defekt:* Die Heil-Fähigkeiten retten ihn; dann ist er vor dem GCD nicht mehr kritisch, und
   Spontaneität fällt. (2) *Option falsch:* Der Tote ist der einzige andere Heiler und fehlt der Heilung; wer lebt, fällt
   sonst sicher, und zwei Tote kosten mehr. (3) *Ausgeliefert, und nichts ändert sich:* wo der kritische Zustand erst nach
-  Spontaneität eintritt.
+  Spontaneität eintritt; dort greift die Regel zur laufenden Spontaneität.
 
 Welcher Weg Spontaneität im Fall Cuff of the Son fünf GCDs lang zurückhielt, ist unbelegt. Damit die Ursache einer Spanne, die ein Mitschnitt nicht erklärt,
 sichtbar wird – außer Sicht, nicht anwählbar, in Bewegung, eine fremde Wiederbelebung –, schreibt `GetDeath` für jedes

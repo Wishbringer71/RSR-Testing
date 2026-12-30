@@ -82,7 +82,7 @@ steigen. **Entfernt, samt der nur dafür angelegten `IsWeakened`-Helfer.**
 ### 2.3 WHM-DoT-Guard prüfte das Ziel des vorigen Casts
 
 `BaseAction.Target` ist eine schlichte Auto-Property, die **ausschließlich in
-`CanUse`** zugewiesen wird (`BaseAction.cs:335`). Der Guard las
+`CanUse`** zugewiesen wird (`BaseAction.cs:401`). Der Guard las
 `DiaPvE.Target.Target` **vor** dem ersten `CanUse` des Frames und prüfte damit
 das Ziel des letzten erfolgreichen Casts und schützte so nichts von dem, was er sollte. Seine Absicht war, dass
 ein DoT des Heilers einem Gegner, der schon einen anderen angreift, keinen Grund gibt, zum Heiler zu wechseln; ob das

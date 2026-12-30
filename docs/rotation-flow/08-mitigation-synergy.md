@@ -729,33 +729,41 @@ Abklingzeit 180 s.
   einer neuen Zahl).
 - *Mit „Limit Liturgy Of The Bell to multihit party stacks"* (ab Werk aus; bei ihm an, belegt durch die Reihenfolge der Ablehnungen
   am 22.10.2026, A335) geht Glockenspiel auf einen Mehrfach-Sammelmarker, dann vor allen anderen; erkannt werden die
-  Markerpfade in `MultiHitSharedPaths`. Dazu, je als Unteroption, ab Werk an (seine Entscheidung vom 25.10.2026 nach der
-  Vorlage in A348, umgesetzt A349):
-  - „Also before a hit that would put a party member in danger": vor einem angekündigten Flächentreffer, den die
+  Markerpfade in `MultiHitSharedPaths`. Dazu kommen zwei Fälle, je eine Option, ab Werk an (seine Entscheidung vom
+  25.10.2026 nach der Vorlage in A348, umgesetzt A349):
+  - „Also before a hit that would put a party member in danger", Unteroption der Beschränkung: vor einem angekündigten Flächentreffer, den die
     Schranke als gefährlich misst (`AreaDefenseDanger`) und der den Weißmagier erreicht (`AreaHitOnMe`) – als letzte
     nach Vollkommener Ablass, Linderung und Göttliche Umarmung, die den Treffer selbst mindern.
-  - „Also into an enemy attack that hits in a series": beim ersten Treffer eines Angriffs, der ihn und ein weiteres
+  - „Liturgy of the Bell into an enemy attack that hits in a series", unabhängig von der Beschränkung (A1606): beim ersten Treffer eines Angriffs, der ihn und ein weiteres
     Mitglied gemessen mehr als einmal hintereinander getroffen hat (`HitSeries`, `LiturgyTriggersLeft`), im allgemeinen
     oGCD-Platz, solange noch Auslösungen ausstehen. Kündigt ein gegnerischer Cast dieser Aktion den ersten Treffer an –
     er erreicht ihn und landet innerhalb des nächsten GCD –, schon davor (A365): Dann löst auch der erste Treffer aus.
     Innerhalb eines GCD kommt ein Einschubfenster, und je später die Glocke fällt, desto mehr ihrer 20 s bleiben für den
     Rest der Serie.
-- *Ohne die Einstellung* kommt es zuletzt, wenn Plenary, Temperance und Divine Caress nicht bereit sind, und hält danach
-  die übrige Abwehr 20 s zurück (Streckung).
-- *Dieselben zwei Unteroptionen bei den anderen Heilern* (A468): Astrologe, Gelehrter und Weiser haben dieselbe
+- *Ohne die Beschränkung* kommt es auf dem Weg der Flächenabwehr zuletzt, wenn Plenary, Temperance und Divine Caress
+  nicht bereit sind, und hält danach die übrige Abwehr 20 s zurück (Streckung). Vor einen gefährlichen Treffer geht es
+  damit von selbst; in eine gelernte Serie ginge es nicht, denn die meisten Serien sind Sofortangriffe, zu denen keine
+  Flächenabwehr aufgerufen wird. Die Serienregel ist deshalb eine eigene Option und keine Ausnahme von der Beschränkung:
+  Sie beantwortet, wo das Werkzeug am meisten heilt, und das hängt nicht davon ab, ob es sonst auf Marker beschränkt ist.
+  Im Kampf: Ein Weißmagier mit den Voreinstellungen legt die Glocke beim ersten der vier Türme von Ersticken des Fleisches,
+  und jeder weitere Turm heilt die Gruppe. *Preis:* Ein Raidwide in den folgenden drei Minuten kommt ohne sie. Das wiegt
+  weniger: Dort bringt sie eine Auslösung, in der Serie so viele, wie Treffer ausstehen, und in eine leichte Serie geht
+  sie nicht (*Die Menge der Serie*). Ausgeschlossen: die Beschränkung ab Werk einzuschalten – sie nähme dem Werkzeug
+  jeden gewöhnlichen Raidwide, den die Schranke nicht als gefährlich misst.
+- *Dieselben zwei Optionen bei den anderen Heilern* (A468): Astrologe, Gelehrter und Weiser haben dieselbe
   Beschränkung auf Mehrfach-Sammelmarker – „Limit Macrocosmos to multihit party stacks“, „Limit Seraphism …“ und
-  „Limit Panhaima …“, ab Werk aus. Eingeschaltet blieben ihre großen Werkzeuge in den Serien ohne Marker ungenutzt, die
+  „Limit Panhaima …“, ab Werk aus. Ohne eigene Regel blieben ihre großen Werkzeuge in den Serien ohne Marker ungenutzt, die
   die Glocke kennt (A349). Macrocosmos und Panhaima gewinnen wie die Glocke mit jedem weiteren Treffer, Seraphism mit der Dauer der Serie, alle drei vor einem schweren
   (Job-Guide, 31.10.2026): Macrocosmos sammelt 15 s lang die Hälfte des erlittenen Schadens und heilt ihn danach zurück,
   dazu 200 Potenz; Panhaima legt eine Barriere von 200 Potenz, die nach jedem Bruch neu entsteht, bis zu fünfmal in
   15 s, und heilt 100 je übrigem Stapel; Seraphism heilt 20 s lang alle im Umkreis und macht Adloquium und Concitation
-  zu Sofortheilungen. Gebaut wie beim Weißmagier, je Job zwei Unteroptionen unter der Beschränkung, ab Werk an: vor
+  zu Sofortheilungen. Wie beim Weißmagier je Job zwei Optionen, ab Werk an: unter der Beschränkung vor
   einem angekündigten Flächentreffer, den die Schranke als gefährlich misst und der den Heiler erreicht
-  (`AreaDefenseDanger`, `AreaHitOnMe`), und in eine gelernte Serie (`HitSeries`, `CustomRotation.HitSeriesHitsLeft`) –
+  (`AreaDefenseDanger`, `AreaHitOnMe`), und unabhängig von ihr in eine gelernte Serie („Macrocosmos into an enemy attack that hits in a series“, ebenso Seraphism und Panhaima; `HitSeries`, `CustomRotation.HitSeriesHitsLeft`) –
   auch außerhalb der Abwehrflagge, im allgemeinen Platz (Macrocosmos ist ein GCD, die beiden anderen oGCDs). Die Serie
   ist so gezählt, wie die Glocke zählt (20 s, ein Treffer je Sekunde, ihn und ein weiteres Mitglied); für die 15 s von
-  Macrocosmos und Panhaima reicht die Frage, ob noch Treffer ausstehen. *Im Kampf:* Mit der Beschränkung an fällt etwa
-  Panhaima vor den vier Türmen von Ersticken des Fleisches statt gar nicht; ohne sie ändert sich nichts. Haima (die
+  Macrocosmos und Panhaima reicht die Frage, ob noch Treffer ausstehen. *Im Kampf:* Panhaima fällt etwa
+  vor den vier Türmen von Ersticken des Fleisches statt gar nicht. Haima (die
   Einzelfassung) bleibt, wie sie ist: Die Serien auf einem Tank misst die Tankbuster-Tabelle (Konzept 13,
   „Die Tankbuster-Tabelle“), und der Weise setzt Haima schon auf jede Einzelabwehr.
 - *Die Menge der Serie* (seine Vorgabe vom 16.12.2026, Heilungen nach Schwelle und Umfang, Konzept 07,
@@ -899,7 +907,7 @@ Abklingzeit 180 s.
     ohne sie.
   - *Dungeon Stufe 100, 19.10.2026, Panzerauge:* Augen auf, alle 30–60 s, zuletzt angekündigt mit
     „würde ein Mitglied in Gefahr bringen" (58 %). Kein Mehrfach-Sammelmarker im Kampf: Die Glocke blieb liegen; mit der
-    ersten Unteroption fällt sie vor diesen Treffer.
+    ersten Option fällt sie vor diesen Treffer.
   - *Prüfung ab Stufe 90, 22.10.2026, Tosender Donner:* Tosende Hyperkanone traf zehnmal im Sekundentakt mit bis zu 6 %
     – kein Marker, je Treffer klein. Gelernt, fällt die Glocke beim ersten Treffer, und die fünf folgenden mit Schaden
     lösen aus: 2000 Potenz über die Serie statt keiner.
@@ -919,7 +927,7 @@ Abklingzeit 180 s.
 - *Warum so:* Die Glocke ist reine Heilung; liegt sie, schützt sie niemanden. Nachgespielt über seine Weißmagier-Kämpfe
   hätte keine der Ergänzungen einem späteren Mehrfach-Sammelmarker die Glocke genommen (A348). Gegenpositionen: *The
   Balance* will möglichst viele Auslösungen je Einsatz – ein Einzeltreffer bringt eine; das trägt in Inhalten mit
-  häufigen Mehrfach-Sammelmarkern, dort schaltet er die erste Unteroption ab, und die Serie erfüllt den Grundsatz besser
+  häufigen Mehrfach-Sammelmarkern, dort schaltet er die erste Option ab, und die Serie erfüllt den Grundsatz besser
   als der Marker allein. *Die Schranke misst pessimistisch* – den höchsten je gemessenen Anteil, zurückgerechnet auf
   ungemindert und gelesen unter der Minderung, die beim Einschlag schon steht, aber vor der, die sie selbst auslöst
   (Urteil: 87 % gemessen, 36 % gelandet; „Warum die Schranke so misst“); der zweite Druck folgt seinen Flächenschwellen,

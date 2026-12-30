@@ -225,7 +225,7 @@ Hook-Profil
 GeneralGCD
   ├ 0  Kurzschluss    Swift + Raise → base
   ├ 1  Abwehr         Macrocosmos in eine gelernte Trefferserie, auch ohne Flag der Flächenabwehr
-                      (Konzept 08, A468; Einstellungen MultiHitRestrict, MacrocosmosOnSeries)
+                      (Konzept 08, A468, A1606; Einstellung MacrocosmosOnSeries)
   ├ 2  Sustain        TrySustainAspectedBeneficOnTank
   ├ 3  AoE            Gravity II → Gravity          (Level-Kette);
                       fälliger DoT zuerst, wo er mehr bringt (Konzept 03, „Fälliger DoT vor dem Flächenzauber“)
@@ -451,9 +451,9 @@ gelten lässt: Dissipation nach verbrauchten Feenfähigkeiten und am sterbenden 
 
 Einziger Heiler mit `SpeedAbility`. `GeneralAbility` setzt Seraphism (180 s Abklingzeit) in eine gelernte Serie von
 Flächentreffern, auch wenn die Flagge der Flächenabwehr nicht steht – dieselbe Regel wie für Macrocosmos des Astrologen,
-Panhaima des Weisen und die Glocke des Weißmagiers, mit derselben Beschränkung und denselben zwei Unteroptionen (Konzept
+Panhaima des Weisen und die Glocke des Weißmagiers, mit derselben Beschränkung und denselben zwei Optionen (Konzept
 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“, Punkt
-„Dieselben zwei Unteroptionen bei den anderen Heilern“). Als einziger Heiler ohne Pflege auf dem Tank im Pull: Er hat
+„Dieselben zwei Optionen bei den anderen Heilern“). Als einziger Heiler ohne Pflege auf dem Tank im Pull: Er hat
 keinen Sofortschild (Adloquium hat Wirkzeit), und Stehenbleiben ist erst am Ende des Wall-to-Wall vorgesehen (Konzept
 02, „Eine Regel für alle Heiler“).
 

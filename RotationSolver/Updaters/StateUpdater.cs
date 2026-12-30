@@ -473,7 +473,7 @@ internal static partial class StateUpdater
 
 		if (!onlyHealSelf)
 		{
-			// The counts that call for an area heal take the deficit healing can close on each member (concept 07, A544).
+			// The counts that call for an area heal leave out a member an area heal brings nothing (concept 07, A544, A1609).
 			var areaAbilityCount = ShouldHealSingle(Service.Config.HealthSingleAbility, Service.Config.HealthSingleAbilityHot, true, true);
 			var areaSpellCount = canUseHealSpell
 				? ShouldHealSingle(Service.Config.HealthSingleSpell, Service.Config.HealthSingleSpellHot, false, true)
@@ -727,8 +727,7 @@ internal static partial class StateUpdater
 		return true;
 	}
 
-	// restorable: counted for the area heal, with the deficit healing can close on him (concept 07, A544); a single heal
-	// counts his true deficit.
+	// restorable: counted for the area heal, unless one brings him nothing (concept 07, A544, A1609).
 	private static bool ShouldHealSingle(IBattleChara target, float healSingle, float healSingleHot, bool instant,
 		bool restorable = false, bool leaveToHot = true, float without = 0f)
 	{
@@ -750,7 +749,7 @@ internal static partial class StateUpdater
 		var h = target.GetForecastHealthRatio(instant);
 		if (restorable)
 		{
-			h = HealReduction.Restorable(target, h);
+			h = HealReduction.AreaHealRatio(target, h);
 		}
 
 		// Healing that lands for nothing is still excluded outright - NoNeedHealingStatus mixes

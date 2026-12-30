@@ -28,66 +28,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-### Große Heilwerkzeuge: Serien- und Gefahrenregel hinter einer Beschränkung, die ab Werk aus ist · N
-Glockenspiel, Makrokosmos, Panhaima und Seraphenlehre gehen nach Konzept 08 nur mit eingeschalteter Beschränkung auf
-Mehrfach-Sammelmarker in eine gelernte Serie und vor einen gefährlichen Treffer; die Beschränkung steht ab Werk aus.
-Ort: `MultiHitRestrict` und die Unteroptionen in den vier Heiler-Rotationen.
-Nächster Schritt: am Code messen, was ab Werk in eine Serie ohne Zauberleiste geht; dann Voreinstellung oder Bindung an
-den Elternschalter im Loop entscheiden.
-Konzept 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“.
-
-### Heilziel: der Spieler selbst vor einem beschossenen Tank · N
-Steht der Heiler unbeschossen bei 38 % und der Tank mit dem Boss bei 25 % über der kritischen Linie, heilt RSR zuerst
-den Heiler; der Tank wartet einen GCD. Für fremde Heiler bindet Klasse 2 den Vorrang an Beschuss, für den Spieler nicht.
-Ort: Rang 2 der Heilzielwahl (`HealthSelfRatio`), `DangerClassTarget`.
-Nächster Schritt: am Code messen, ob der Rang so läuft; dann im Loop an Beschuss binden oder den Preis begründen.
-Konzept 07, „Die Rangfolge der Zielwahl“.
-
-### Reiryu: Nichtheiler-Hilfe eines Angeleinten und Frist vor der ersten Heilung · N
-Ein Beschwörer oder Rotmagier, der selbst Fluch des Drachen trägt, wirkt auf den Ruf der Frist Physick oder Vercure
-statt Angriffen und verliert die einzige Erholung, die der Fluch lässt; die Frist ruft schon, bevor die Heiler einen
-GCD im Zauber hatten (gemessen einmal in vier Wellen, die Welle endete ohne Hilfe).
-Ort: `HealToDefeat.Behind`, Einzelheilflaggen der Nichtheiler.
-Nächster Schritt: am Code messen, ob der Träger des Fluchs ausgenommen ist und ab wann die Rate zählt; dann im Loop
-Regel und Bilanz (Fluchschaden je Tick gegen Lebensraub, Heilmenge eines Nichtheilers).
-Konzept 07, „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“.
-
-### Verminderte Heilwirkung: Defizit bei teilweisem Durchlass · N
-Kommt bei einem Mitglied nur ein Teil der Heilung an, zählt die Flächenheilung sein Defizit kleiner statt größer; ein
-Raidwide auf eine Gruppe mit halbem Durchlass löst die Flächenheilung später aus, obwohl sie mehr Würfe braucht.
-Ort: `HealReduction`, `ComputePartyHpStats`, `ComputeForecastAreaStats`.
-Nächster Schritt: im Loop die Schranke fassen (zählt nicht, wenn nichts ankommt; zählt ganz, sonst) und an
-Kampfverläufen rechnen.
-Konzept 07, „Heilung, die nur geschwächt ankommt“.
-
-### Krieger als zweiter Tank: kein Urimpuls auf den eigenen Tankbuster · N
-Trägt der Krieger als zweiter Tank einen Tankbuster-Marker oder trifft ein doppelter Tankbuster beide Tanks, fällt
-Urimpuls nicht, weil sein Ziel ihn nicht anvisiert, und Urflackern geht an den anderen Tank: Er nimmt seinen eigenen
-angekündigten Treffer ohne die kurze Minderung.
-Ort: `PlayerIsTargetOnSelf` an Raw Intuition und Bloodwhetting, `BloodwhettingForDefense`.
-Nächster Schritt: im Loop prüfen, ob ein bekannter Tankbuster auf ihn (Marker, Wirken, Vorhersage) Urimpuls unabhängig
-vom Ziel des Gegners öffnet, und ob der Plan des gemessenen Tankbusters dieselbe Sperre erbt.
-Konzept 09, „Krieger: Urimpuls für sich oder Urflackern für andere“.
-
-### Tankwechsel: Zurückholen wartet hart auf die Unverwundbarkeit · N
-Sein Wortlaut nennt die bereite Unverwundbarkeit als Vorzug, die Regel verlangt sie: Bei 240 bis 420 s Abklingzeit
-bleibt der Gegner mehrere Tankbuster lang beim Co-Tank, und ohne Modul und ohne Geste nimmt der den nächsten mit
-Verwundbarkeit. Dazu hält der Wechsel bei bereiter Unverwundbarkeit, obwohl der zweite Treffer unter Verwundbarkeit
-nie gemessen ist und der Plan sie deshalb nicht sicher zieht.
-Ort: Zurückholen und Bedingung 3 von Geteiltem Leid in der Tank-Basis (Bezeichner in Schritt 3 am Code bestimmen).
-Nächster Schritt: im Loop eine Fassung prüfen, die zurückholt, sobald der Co-Tank nach seinem Tankbuster eine
-Verwundbarkeit trägt und der Spieler sicher steht, und die Unverwundbarkeit bei getragener Verwundbarkeit zusagt.
-Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
-
-### Laufende Spontaneität: Sofort-Heilung eines Sterbenden wartet auf die Wiederbelebung · N
-Läuft Spontaneität und fällt ein Mitglied in die kritische Klasse, geht die Wiederbelebung vor, auch vor einem
-Heil-GCD ohne Wirkzeit, der den Status nicht verbraucht: Der Sterbende wartet einen GCD auf eine Heilung, die den Toten
-nichts gekostet hätte.
-Ort: `SwiftRaisePending` in `HealSingleGCD` und `HealAreaGCD` der vier Heiler.
-Nächster Schritt: am Code lesen, ob Sofort-Heilungen gehalten werden; im Loop die Regel nach Wirkzeit trennen, mit dem
-Preis für Heiler ohne Sofort-Heil-GCD.
-Konzept 11, „Die Regel“.
-
 ## Offene Arbeit
 
 ### Positionsbewegung: Höchstweg als Winkel, vier von sechs Schritten ohne Treffer · N

@@ -16,8 +16,11 @@ public partial class CustomRotation
 	/// (K6).</param>
 	/// <param name="PressesLeft">The presses that fit before the deadline, when a set that survives did not fit into
 	/// them; -1 otherwise.</param>
+	/// <param name="FigureUnknown">The invulnerability goes because the cast is not measured under the vulnerability the
+	/// player carries.</param>
 	private sealed record TankbusterPlan(TankbusterForecast.Cast Cast, IBaseAction[] Mitigations, bool Invulnerability,
-		bool Survivable, float After, bool Covered = false, bool ReprisalKept = false, int PressesLeft = -1);
+		bool Survivable, float After, bool Covered = false, bool ReprisalKept = false, int PressesLeft = -1,
+		bool FigureUnknown = false);
 
 	// Reserved: a member another rule keeps for something else - Reprisal for the raidwide announced after its effect
 	// and before its recast (K6). It goes only when no bundle without it survives.
@@ -239,7 +242,13 @@ public partial class CustomRotation
 		// What RSR knows beforehand is availability (InvulnerabilityReadyBy), not a refusal.
 		var invulnerabilityAvailable = Service.Config.InvulnerabilityBeforeLethalTankbuster && invulnerability != null
 			&& InvulnerabilityReadyBy(cast.Remaining - gcd);
-		if (bestMask >= 0)
+
+		// Under a vulnerability the last tankbuster left, with the cast measured only without one, the hit is harder than the
+		// figure by an unknown amount: a bundle that survives the figure is not risk-free, and the ready invulnerability,
+		// for which the tank swap waited, takes it (concept 09, "Tankwechsel nach einem Tankbuster", A1612).
+		var figureUnknown = invulnerabilityAvailable && TankbusterTable.OnlyMeasuredWithoutVulnerability(cast.ActionId)
+			&& TankSwapWatch.TankbusterLeavesPlayerVulnerableIn(cast.Remaining);
+		if (bestMask >= 0 && !figureUnknown)
 		{
 			TraceLivingDeadLeft(cast, fallRisk);
 			SetPlan(new TankbusterPlan(cast, Pick(candidates, bestMask), false, true, bestAfter, ReprisalKept: reprisalKept));
@@ -252,7 +261,7 @@ public partial class CustomRotation
 		}
 		else if (invulnerabilityAvailable)
 		{
-			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, PressesLeft: pressesLeft));
+			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, PressesLeft: pressesLeft, FigureUnknown: figureUnknown));
 		}
 		else
 		{
@@ -871,7 +880,9 @@ public partial class CustomRotation
 		var summary = plan.Covered
 			? "the invulnerability already covers it, nothing else"
 			: plan.Invulnerability
-				? "nothing less survives it: the invulnerability"
+				? plan.FigureUnknown
+					? "not measured under the vulnerability you carry: the invulnerability"
+					: "nothing less survives it: the invulnerability"
 				: !plan.Survivable
 					? $"nothing survives it and no invulnerability, everything goes ({Names(plan.Mitigations)})"
 					: plan.Mitigations.Length == 0
@@ -922,7 +933,7 @@ public partial class CustomRotation
 			}
 
 			// Retried every cycle: a refusal here is a block on every ability (stun, amnesia), no answer about it.
-			return PressForTankbuster(invulnerability, plan, gcd, "invulnerability, nothing less survives", out act, notesRefusal: false,
+			return PressForTankbuster(invulnerability, plan, gcd, plan.FigureUnknown ? "invulnerability, not measured under your vulnerability" : "invulnerability, nothing less survives", out act, notesRefusal: false,
 				isInvulnerability: true);
 		}
 

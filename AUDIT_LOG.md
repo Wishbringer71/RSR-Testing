@@ -44441,6 +44441,87 @@ Umfang: 52 Quellen gemessen, 8 bewegt, 43 unverändert, 1 nicht erreichbar (`Lan
   gewählt war.
 - *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
 
+### A1606 · Große Heilwerkzeuge in eine Trefferserie, ohne die Beschränkung auf mehrere Treffer (30.12.2026)
+
+- *Anlass:* TODO-Defekt. Liturgy of the Bell, Seraphism, Panhaima und Macrocosmos fielen in eine Trefferserie nur mit „Multi hit
+  restrict“, das ab Werk aus ist. Die Serienregel ruhte also genau dort, wo die Optionen selbst an waren.
+- *Behebung:* Die Serienoptionen hängen an keiner Oberoption mehr und tragen einen Namen, der ohne sie verständlich ist. Die vier
+  Heiler schreiben dieselbe Spurzeile mit dem Grund.
+- *Gegenthese:* Das Werkzeug fehlt danach für eine angekündigte Fläche. Die Regel verlangt, dass die Serie die Gruppenheilung
+  schon ruft (`HitSeries.CallsForPartyHeal`); wer dann wartet, heilt mit GCDs.
+- *Vorhersage:* „… into a hit series, …“ in `DefenseTrace.log` bei einem Heiler ab Werk (`hit-series-tool`).
+- *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
+### A1607 · Heilziel: ein beschossener Tank oder Heiler vor dem Spieler selbst (30.12.2026)
+
+- *Anlass:* TODO-Defekt. „Heal yourself first below this HP“ schnitt die Zielwahl ab, bevor die Gefährdung gefragt war: Der Heiler
+  bei 35 % heilte sich, der angegriffene Tank bei 25 % wartete.
+- *Behebung:* Mit „Choose the heal target by danger“ und ohne angekündigte Fläche weicht der Selbst-Vorrang einem Mitglied der
+  Klasse 2, das tiefer steht. Der Text der Einstellung nennt die Ausnahme.
+- *Gegenthese:* Stirbt der Heiler, stirbt die Gruppe. Ihn greift in dieser Lage niemand an; kommt eine Fläche, gilt sein
+  Vorrang weiter.
+- *Prüfgrad:* Wirkkette am Code, Compile; im Spiel nicht beobachtet. Keine eigene Spurzeile: Das Ziel jeder Heilung steht im
+  ACT-Mitschnitt.
+
+### A1608 · Reiryu: Nichtheiler unter dem Fluch und die Frist vor der ersten Heilung (30.12.2026)
+
+- *Anlass:* TODO-Defekt. Ein Angeleinter bekommt keine fremde Heilung, nur eigene Angriffe geben ihm LP; als Helfer heilte er die
+  Figur und verlor sie. Dazu galt die Gruppe vor der ersten Heilung als im Rückstand, weil die Rate null war.
+- *Behebung:* Wer keine Heilung empfangen kann und unter der Einzelheilschwelle steht, greift an und hilft darüber wieder. Das Urteil
+  „im Rückstand“ fällt frühestens einen GCD nach dem ersten Gewinn, ohne Gewinn einen GCD nach Wirkbeginn.
+- *Gegenthese:* Der eine GCD fehlt der Figur. Vor ihm ist die Rate nicht messbar, und jeder Nichtheiler hülfe bei jeder Welle.
+- *Vorhersage:* „figures only healing defeats: behind“ nicht mehr mit einer Rate von null unmittelbar zum Wirkbeginn.
+- *Prüfgrad:* Wirkkette am Code, Compile; im Spiel nicht beobachtet.
+
+### A1609 · Verminderte Heilwirkung: das ganze Defizit, solange etwas ankommt (30.12.2026)
+
+- *Anlass:* TODO-Defekt. Kam nur die Hälfte der Heilung an, zählte die Gruppenheilung nur das halbe Defizit: Ein Träger bei
+  40 % stand für sie bei 70 %, und sie fiel später, obwohl er mehr Heilung braucht.
+- *Behebung:* Er zählt mit seinem wahren Stand, solange die stärkste eigene Flächenheilung mehr als einen Tick natürlicher
+  Regeneration bringt, sonst gar nicht. Beim Vergleich von Flächen- und Einzelheilung zählt, was ankommt.
+- *Gegenthese:* Die Gruppenheilung fällt öfter für jemanden, den sie kaum hebt. Unter dem Tick zählt er nicht, darüber
+  entscheidet die Zahl der Bedürftigen wie bei allen.
+- *Vorhersage:* „heal reduction: … area heals count its bearers only while …“ (`heal-reduction-text`).
+- *Prüfgrad:* Wirkkette am Code, Compile; im Spiel nicht beobachtet.
+
+### A1610 · Sofort-Heilung für einen Sterbenden neben laufender Spontaneität (30.12.2026)
+
+- *Anlass:* TODO-Defekt. Alle Heil-GCDs der vier Heiler warteten, solange Spontaneität für eine Wiederbelebung lief, auch die
+  ohne Wirkzeit.
+- *Messung:* Mitschnitt vom 24.12.2026: Nach Afflatus Solace und nach Regen lief Spontaneität je über 2 s weiter (ein Fall je Aktion).
+- *Behebung:* `CriticalHealGcd` fragt ein zweites Mal mit `IBaseAction.InstantHealOnly`; `BaseAction.CanUse` lässt nur GCDs ohne
+  Wirkzeit im Spielblatt durch, die sofort heilen, und nur, solange Spontaneität den nächsten GCD noch erreicht.
+- *Gegenthese:* Der Tote steht einen GCD später. Der Sterbende wäre sonst der zweite Tote.
+- *Vorhersage:* „critical heal GCD beside the Swiftcast kept for the raise -> …“, danach die Wiederbelebung (`instant-heal-beside-swift`).
+- *Prüfgrad:* Wirkkette am Code, Messung des Status, Compile; die Regel im Spiel nicht beobachtet.
+
+### A1611 · Abwehr auch als zweiter Tank (30.12.2026)
+
+- *Anlass:* TODO-Defekt zu Urimpuls; die Suche nach der Klasse fand fünf Aktionen mit derselben Prüfung „mein Ziel sieht mich an“
+  (Upstream 292826fad): Vengeance, Raw Intuition samt Bloodwhetting, Equilibrium, Shadow Wall, Dark Missionary.
+- *Wirkung:* Als zweiter Tank kein Urimpuls auf den eigenen Marker, keine Eigenheilung unter der Schwelle, und Dark Missionary fehlte
+  der Gruppe an jeder Fläche.
+- *Behebung:* Prüfung entfernt. Ob der Treffer den Tank erreicht, fragt der Dispatch für jede Selbstabwehr (`SingleHitReachesPlayer`).
+  Die Zurückhaltung von Urflackern fragt das Ziel nur noch, wo BossModReborn keinen Getroffenen nennt.
+- *Gegenthese:* Fremde Rotationen rufen diese Aktionen nun auch als zweiter Tank; Einzel- und Flächenabwehr prüfen dort denselben Treffer.
+- *Vorhersage:* „single defence -> …“ mit Urimpuls bei einem Marker auf dem Krieger, den der Boss nicht ansieht; nur am
+  ACT-Mitschnitt zu prüfen, weil die Spur das Ziel des Bosses nicht nennt.
+- *Prüfgrad:* Wirkkette am Code, Compile; im Spiel nicht beobachtet.
+
+### A1612 · Tankwechsel: Zurückholen ohne Warten, Unverwundbarkeit zugesagt (30.12.2026)
+
+- *Anlass:* TODO-Defekt. Sein „am besten, wenn auch unverwundbarkeit wieder bereitsteht“ war als Bedingung gebaut; der Co-Tank nahm bis dahin
+  jeden Tankbuster mit der Verwundbarkeit des vorigen. Umgekehrt hielt der Wechsel wegen der bereiten Unverwundbarkeit, ohne dass
+  der Plan sie zog, weil der Wert unter Verwundbarkeit fehlt.
+- *Behebung:* Trägt der Co-Tank eine Verwundbarkeit und der Spieler keine, geht der Gegner ohne Warten zurück. Trägt der Spieler beim
+  Einschlag noch die des letzten Tankbusters und ist die Aktion nur ohne sie gemessen, zieht der Plan die bereite Unverwundbarkeit.
+  Ohne die Erlaubnis „Use the invulnerability before a tankbuster nothing less survives“ hält sie den Wechsel nicht mehr.
+- *Gegenthese:* Die Unverwundbarkeit geht auf einen Treffer, den ein Bündel getragen hätte. Ob es trägt, ist unbekannt; danach
+  trägt der Wechsel, bis sie zurück ist.
+- *Vorhersage:* „tank swap back (… the co-tank carries a vulnerability) …“ und „invulnerability, not measured under your vulnerability for …“
+  (`swap-back-vulnerable-holder`, `invulnerability-unmeasured-vulnerable`).
+- *Prüfgrad:* Wirkkette am Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

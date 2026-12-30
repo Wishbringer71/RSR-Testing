@@ -63,16 +63,17 @@ public partial class CustomRotation
 				continue;
 			}
 
-			areaSum += Math.Min(areaHeal, Lacking(member));
+			areaSum += Arriving(areaHeal, member);
 		}
 
-		singleSum = Math.Min(singleHeal, Lacking(target));
+		singleSum = Arriving(singleHeal, target);
 		return reachesTarget && areaSum > singleSum && target.MaxHp > 0
-			&& !StateUpdater.NeedsSingleHealSpell(target, -areaHeal / target.MaxHp);
+			&& !StateUpdater.NeedsSingleHealSpell(target, -areaHeal * HealReduction.Factor(target) / target.MaxHp);
 	}
 
-	// What healing can still close on him, in HP: less under a status that lowers healing.
-	private static float Lacking(IBattleChara member) => (1f - HealReduction.Restorable(member, member.GetHealthRatio())) * member.MaxHp;
+	// What of a heal arrives at him, in HP: less under a status that lowers healing, and no more than he lacks.
+	private static float Arriving(float heal, IBattleChara member)
+		=> Math.Min(heal * HealReduction.Factor(member), (1f - member.GetHealthRatio()) * member.MaxHp);
 
 	/// <summary>
 	/// What each heal restores to one member: the smallest full heal measured in this area; with only one of them measured,

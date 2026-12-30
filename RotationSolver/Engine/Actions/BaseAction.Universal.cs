@@ -175,4 +175,12 @@ public partial class BaseAction : IBaseAction
 
 		return false;
 	}
+
+	/// <summary>
+	/// Whether the action, by the game data, has no cast time - so it does not spend a running Swiftcast - and is no heal over
+	/// time alone, which would heal only with its ticks (concept 11, "Die Regel", A1610).
+	/// </summary>
+	private bool LeavesSwiftcastAndHealsNow
+		=> Service.GetSheet<Action>()?.GetRowOrDefault(AdjustedID) is { Cast100ms: 0 }
+			&& (!TargetInfo.GrantsSingleHot() || ActionTooltip.TryStatedDirectHeal(AdjustedID, out _));
 }

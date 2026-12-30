@@ -1,5 +1,6 @@
 using Dalamud.Game.ClientState.Objects.Enums;
 using ECommons.GameFunctions;
+using ECommons.GameHelpers;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
@@ -15,8 +16,9 @@ namespace RotationSolver.Engine.Helpers;
 /// for the session. The list is the figures' own: party values, area thresholds and mitigation do not read it.</para>
 ///
 /// <para>The deadline for non-healers: the remaining time of a cast on a figure; the need, the health the figures still
-/// miss; the rate, the health they gained since the wave began over the time it has run. Behind when the rate does not
-/// cover the need within the deadline. Before the first cast there is no deadline and nobody is behind.</para>
+/// miss; the rate, the health they gained over the time since the healing began - a GCD before the first gain. Behind when
+/// the rate does not cover the need within the deadline. Before the first cast there is no deadline and nobody is behind,
+/// nor before a GCD has passed since the first gain or, without one, since the cast began (A1608).</para>
 /// </remarks>
 internal static class HealToDefeat
 {
@@ -39,14 +41,21 @@ internal static class HealToDefeat
 	private static int _waveFigures;
 	private static int _waveHeals;
 	private static double _waveGained;
+	private static DateTime _waveFirstGain;
 	private static bool _behindTraced;
 
 	/// <summary>Whether the healing the figures receive does not finish them within the deadline of a cast on one.</summary>
 	internal static bool Behind { get; private set; }
 
-	/// <summary>Whether this player, not a healer, is to help: the option is on and the healers are behind.</summary>
+	/// <summary>
+	/// Whether this player, not a healer, is to help: the option is on, the healers are behind, and he can spare the attack.
+	/// Under the curse of a figure's tether no heal reaches him and only his own attacks give him HP back, so below the
+	/// single heal threshold he attacks and helps again once he stands above it (A1608).
+	/// </summary>
 	internal static bool CallsForNonHealer => Behind && Service.Config.HealToDefeatAsNonHealer
-		&& DataCenter.Role != JobRole.Healer;
+		&& DataCenter.Role != JobRole.Healer
+		&& (Player.Object is not { } player || !player.HealingDoesNothing()
+			|| ObjectHelper.GetForecastPlayerHealthRatio() > Service.Config.HealthSingleSpell);
 
 	/// <summary>Whether the player is to heal the figures now: a healer whenever one stands, anyone else when called.</summary>
 	internal static bool CallsForPlayer => DataCenter.HealToDefeatTargets.Count > 0
@@ -231,6 +240,7 @@ internal static class HealToDefeat
 	private static void UpdateDeadline(List<IBattleChara> list)
 	{
 		var deadline = float.MaxValue;
+		var castFor = 0f;
 		uint missing = 0;
 		foreach (var chara in list)
 		{
@@ -238,13 +248,8 @@ internal static class HealToDefeat
 			if (chara.IsCasting)
 			{
 				deadline = Math.Min(deadline, Math.Max(0f, chara.TotalCastTime - chara.CurrentCastTime));
+				castFor = Math.Max(castFor, chara.CurrentCastTime);
 			}
-		}
-
-		if (list.Count == 0 || deadline == float.MaxValue)
-		{
-			Behind = false;
-			return;
 		}
 
 		// What the wave's figures have gained since it began, those already healed to full included.
@@ -254,8 +259,23 @@ internal static class HealToDefeat
 			gained += figure.LastHp > figure.FirstHp ? figure.LastHp - figure.FirstHp : 0;
 		}
 
-		var elapsed = (DateTime.Now - _waveStart).TotalSeconds;
-		var rate = elapsed > 0 ? gained / elapsed : 0;
+		// The first heal was under way for a GCD before it landed, so the healing began that long before the first gain.
+		var now = DateTime.Now;
+		if (gained > 0 && _waveFirstGain == default)
+		{
+			_waveFirstGain = now;
+		}
+
+		var gcd = DataCenter.DefaultGCDTotal;
+		var sinceGain = _waveFirstGain == default ? 0 : (now - _waveFirstGain).TotalSeconds;
+		if (list.Count == 0 || deadline == float.MaxValue || (gained > 0 ? sinceGain : castFor) < gcd)
+		{
+			Behind = false;
+			return;
+		}
+
+		var elapsed = sinceGain + gcd;
+		var rate = gained / elapsed;
 		Behind = rate <= 0 || missing > rate * deadline;
 		if (Behind && !_behindTraced)
 		{
@@ -302,6 +322,7 @@ internal static class HealToDefeat
 		_waveFigures = 0;
 		_waveHeals = 0;
 		_waveGained = 0;
+		_waveFirstGain = default;
 		_behindTraced = false;
 		Behind = false;
 	}

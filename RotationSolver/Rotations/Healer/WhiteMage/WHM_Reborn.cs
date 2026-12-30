@@ -12,15 +12,16 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	[RotationConfig(CombatType.PvE, Name = "Limit Liturgy Of The Bell to multihit party stacks")]
 	public bool MultiHitRestrict { get; set; } = false;
 
-	// Concept 08, "Glockenspiel": beside the stacks, the bell also goes before a hit
-	// the measured size says would put a member in danger, and into an attack that hits in a series without a marker.
+	// Concept 08, "Glockenspiel": beside the stacks, the limited bell also goes before a hit
+	// the measured size says would put a member in danger. Into an attack that hits in a series without a marker it goes
+	// with or without the limit: no area defence is called for most series (A1606).
 	[RotationConfig(CombatType.PvE, Name = "Also before a hit that would put a party member in danger", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: the bell also goes before an announced area hit that would leave an unprotected "
 			+ "member in danger, after the abilities that lessen the hit.\nThe next multihit stack in three "
 			+ "minutes then goes without it.")]
 	public bool LiturgyBeforeDanger { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
+	[RotationConfig(CombatType.PvE, Name = "Liturgy of the Bell into an enemy attack that hits in a series",
 		Tooltip = "In a fight: the bell also goes at the first hit of an attack learned to hit the party several "
 			+ "times in a row, healing after each hit.\nWith \"Keep the party heal tools out of a light hit series\", "
 			+ "only if its remaining damage drops the party below the area ability threshold.")]
@@ -269,7 +270,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		// The bell into a series already hitting, or just before its first hit when a cast announces it: every further
 		// hit of it triggers the bell (A349, A365).
 		// Only into a series heavy enough to take the party under the area threshold (concept 08, "Die Menge der Serie").
-		if (MultiHitRestrict && LiturgyOnSeries && LiturgyTriggersLeft > 0
+		if (LiturgyOnSeries && LiturgyTriggersLeft > 0
 			&& LiturgyOfTheBellPvE.CanUse(out act, skipAoeCheck: true) && HitSeries.CallsForPartyHeal(out var why))
 		{
 			DefenseTrace.Decision($"bell into a hit series, {why}", act);

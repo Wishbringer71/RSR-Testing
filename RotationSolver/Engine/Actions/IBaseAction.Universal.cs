@@ -18,6 +18,10 @@ public partial interface IBaseAction : IAction
 	// is refused (concept 07, "Der Heil-GCD für ein Mitglied der kritischen Klasse", A929).
 	internal static List<IBattleChara>? CriticalHealTargets { get; set; }
 
+	// Set beside it while a running Swiftcast is kept for a raise: only a heal GCD without a cast time that heals at once
+	// answers, as it leaves the Swiftcast to the raise (concept 11, "Die Regel", A1610).
+	internal static bool InstantHealOnly { get; set; }
+
 	// Set while the way out of a GCD stall asks the rotation's damage GCDs without the rotation's own conditions (ActionCheck,
 	// RotationCheck); every central check stays (concept 03, "Dynamische Rotation", D2, A930).
 	internal static bool IgnoreRotationChecks { get; set; }

@@ -6,7 +6,7 @@ namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
 /// How much of the player's own healing reaches a member who carries a status that lowers HP recovery, measured in play,
-/// and the deficit healing can still close on him (concept 07, "Heilung, die nur geschwächt ankommt", A544).
+/// and whether an area heal is worth anything to him (concept 07, "Heilung, die nur geschwächt ankommt", A544, A1609).
 /// </summary>
 /// <remarks>
 /// <para>The status sheet names some fifty such statuses ("HP recovery is reduced", "Healing effects received are reduced"),
@@ -14,9 +14,10 @@ namespace RotationSolver.Engine.Helpers;
 /// smallest of what the same heal brought, in the same set, to the members carrying none of them. Unmeasured, the full heal
 /// is assumed - healing as before.</para>
 ///
-/// <para>The share is read only where the area heal decides whether the party needs one: a member healing barely reaches is
-/// no reason to cast it. A single heal, the emergency heal and the critical class keep the true deficit - a member healing
-/// reaches less needs more of it, not later -, until nothing arrives (<see cref="HealingDoesNothing"/>).</para>
+/// <para>The share never shrinks a deficit: a member healing reaches less needs more of it, not later. It decides whether he
+/// counts at all - for the area heal while its strongest brings him more than a tick of natural regeneration
+/// (<see cref="AreaHealRatio"/>), for a single heal until nothing arrives (<see cref="HealingDoesNothing"/>) - and what a heal
+/// is worth to him where two are compared.</para>
 /// </remarks>
 internal static partial class HealReduction
 {
@@ -34,6 +35,9 @@ internal static partial class HealReduction
 	// What each own heal last brought a member without a lowering status, not critical, and the strongest of them: per job and level.
 	private static readonly Dictionary<uint, uint> _full = [];
 	private static uint _strongest;
+
+	// The strongest that reached several members: one that heals a single member in full says nothing about an area heal.
+	private static uint _strongestArea;
 	private static (uint Job, int Level) _measuredAs;
 
 	// One tick of natural regeneration in combat, as a share of maximum HP: what a member gets without any heal.
@@ -184,13 +188,22 @@ internal static partial class HealReduction
 	}
 
 	/// <summary>
-	/// The health ratio <paramref name="member"/> counts with for an area heal: the deficit healing can close on him,
-	/// <c>1 - (1 - ratio) * factor</c>; the ratio itself while his factor is one.
+	/// The health ratio <paramref name="member"/> counts with where the party's need for an area heal is asked: his own, or
+	/// full where an area heal brings him nothing - no heal target at all, or even the strongest own area heal would bring less
+	/// than a tick of natural regeneration.
 	/// </summary>
-	internal static float Restorable(IBattleChara member, float ratio)
+	internal static float AreaHealRatio(IBattleChara member, float ratio)
 	{
+		if (ratio >= 1f)
+		{
+			return ratio;
+		}
+
 		var factor = Factor(member);
-		return factor >= 1f ? ratio : 1f - ((1f - ratio) * factor);
+		return member.HealingDoesNothing()
+			|| (factor < 1f && _strongestArea > 0 && factor * _strongestArea < member.MaxHp * NaturalRegenerationTick)
+			? 1f
+			: ratio;
 	}
 
 	/// <summary>
@@ -208,6 +221,7 @@ internal static partial class HealReduction
 			_measuredAs = measuredAs;
 			_full.Clear();
 			_strongest = 0;
+			_strongestArea = 0;
 		}
 
 		_amounts.Clear();
@@ -240,6 +254,10 @@ internal static partial class HealReduction
 				{
 					_full[action] = amount;
 					_strongest = Math.Max(_strongest, amount);
+					if (heals.Count > 1)
+					{
+						_strongestArea = Math.Max(_strongestArea, amount);
+					}
 				}
 			}
 		}
@@ -304,6 +322,6 @@ internal static partial class HealReduction
 			? row.Name.ExtractText()
 			: string.Empty;
 		DefenseTrace.Line($"heal reduction: {name} #{status} on {member.Name.TextValue} lets {factor:P0} of own heals through"
-			+ " - area heals count only the deficit healing can close on its bearers");
+			+ " - area heals count its bearers only while more than a tick of natural regeneration arrives");
 	}
 }

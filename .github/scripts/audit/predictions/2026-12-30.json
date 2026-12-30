@@ -5,5 +5,40 @@
   "kind": "each",
   "situation": "fight end: (Ley-Linien|Ley Lines|Vitalwallung|Life Surge|Meikyo Shisui|Ten) charges released",
   "match": "charges released - the boss falls in [0-9]+[.,][0-9] s, before they cap in [0-9]+[.,][0-9] s and before the burst \\(([0-9]+ s|unknown)\\)$"
+ },
+ {
+  "id": "hit-series-tool",
+  "archive": "A1606",
+  "kind": "each",
+  "situation": "into a hit series",
+  "match": "into a hit series, .+ -> .+"
+ },
+ {
+  "id": "heal-reduction-text",
+  "archive": "A1609",
+  "kind": "each",
+  "situation": "heal reduction: ",
+  "match": "lets [0-9]+\\s?% of own heals through - area heals count its bearers only while more than a tick of natural regeneration arrives$"
+ },
+ {
+  "id": "instant-heal-beside-swift",
+  "archive": "A1610",
+  "kind": "each",
+  "situation": "critical heal GCD beside the Swiftcast",
+  "match": "critical heal GCD beside the Swiftcast kept for the raise -> .+ #[0-9]+ on .+"
+ },
+ {
+  "id": "swap-back-vulnerable-holder",
+  "archive": "A1612",
+  "kind": "each",
+  "situation": "tank swap back \\(",
+  "match": "tank swap back \\(the co-tank took the next tankbuster, your debuff and danger are over(, the co-tank carries a vulnerability)?\\) on .+ -> .+"
+ },
+ {
+  "id": "invulnerability-unmeasured-vulnerable",
+  "archive": "A1612",
+  "kind": "each",
+  "situation": "not measured under the vulnerability you carry",
+  "match": "not measured under the vulnerability you carry: the invulnerability$"
  }
 ]

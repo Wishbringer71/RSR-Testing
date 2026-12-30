@@ -78,7 +78,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 
 		// A pull on him that the single-target defence would cast Bloodwhetting for: every enemy hits into its reduction and
 		// barrier, and given away they are gone for a whole cooldown. Not under an invulnerability that outlasts it.
-		var forDefence = BloodwhettingForDefense && ObjectHelper.PlayerIsTargetOnSelf();
+		var forDefence = BloodwhettingForDefense;
 		if (forDefence && DataCenter.TankPullOnPlayer
 			&& !TankbusterForecast.PlayerInvulnerableThrough(DefensiveValues.DurationOf((uint)ActionID.BloodwhettingPvE)))
 		{
@@ -93,9 +93,8 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			return TankbusterPlanNeeds(BloodwhettingPvE) || TankbusterPlanNeeds(RawIntuitionPvE);
 		}
 
-		// Raw Intuition's own check: Bloodwhetting goes out only while his target has him targeted. An
-		// off-tank marked for a tankbuster does not get it from the defence path, so holding for it
-		// would keep Nascent Flash from the member for nothing.
+		// Where the defence path would not cast Bloodwhetting, holding for it would keep Nascent Flash from the member for
+		// nothing.
 		if (!forDefence)
 		{
 			return false;
@@ -115,7 +114,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 		// the enemy's attention is taken to get it. An invulnerability that lasts until the hit lands, a GCD after its cast
 		// at most as in the plan, already decides it
 		// (concept 09, "Ist er mit Bestehendem wegsteckbar?").
-		return (DataCenter.BMRTankbusterHitsPlayer ?? true) && !TankbusterForecast.PlayerInvulnerableThrough(BMRTankbusterIn + DataCenter.DefaultGCDTotal);
+		return (DataCenter.BMRTankbusterHitsPlayer ?? ObjectHelper.PlayerIsTargetOnSelf()) && !TankbusterForecast.PlayerInvulnerableThrough(BMRTankbusterIn + DataCenter.DefaultGCDTotal);
 	}
 
 	// Holmgang keeps the health above zero, so at its floor a mitigation spares nothing: it waits until Holmgang ends

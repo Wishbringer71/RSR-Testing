@@ -125,8 +125,8 @@ internal static partial class DataCenter
 				var hp = GetPartyMemberHPRatio(member);
 				if (hp > 0)
 				{
-					// What healing can close on him, for a member under a status that lowers it (concept 07, A544).
-					_hpBuffer[hpCount++] = HealReduction.Restorable(member, hp);
+					// Full for a member an area heal brings nothing (concept 07, A544, A1609).
+					_hpBuffer[hpCount++] = HealReduction.AreaHealRatio(member, hp);
 				}
 			}
 		}

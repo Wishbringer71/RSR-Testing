@@ -299,7 +299,7 @@ beiden Optionen an ist:
 | Z0 kein Plan | kein gemessenes Wirken auf dich, oder jede Fähigkeit ist über das Ende des Wirkens hinaus gesperrt | nichts | nichts; unter Heiligem Boden oder Meteoritenfall über den nächsten GCD: alles Bewertete auf dich |
 | Z1 gedeckt | eine Unverwundbarkeit steht über H_I (Status oder eigener Druck; „Die Rechnung"); Totenerweckung ohne gesicherte Heilmenge nur, wenn kein Bündel c übersteht („Totenerweckung als Deckung“) | nichts | alles Bewertete auf dich |
 | Z2 Bündel S | das billigste Bündel S übersteht c, und seine ungedrückten Glieder passen in die Druckplätze bis zur Frist; S darf leer sein | jedes Glied von S in seinem Fenster, bis zur Frist | alles Bewertete auf dich außer S; ein Glied von S erst ab seinem Fenster; im letzten GCD nichts mehr, wenn ein Glied fehlt; nach der Frist nichts mehr |
-| Z3 Unverwundbarkeit | kein Bündel übersteht c, sie ist einen GCD vor dem Einschlag verfügbar | sie, in ihrem Fenster; nach einer Ablehnung im nächsten Durchlauf neu | alles Bewertete auf dich, solange R > GCD |
+| Z3 Unverwundbarkeit | kein Bündel übersteht c, oder ob eines es übersteht, ist unter einer Verwundbarkeit nicht gemessen (Abschnitt „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“, A1612); sie ist einen GCD vor dem Einschlag verfügbar | sie, in ihrem Fenster; nach einer Ablehnung im nächsten Durchlauf neu | alles Bewertete auf dich, solange R > GCD |
 | Z4 alles | kein Bündel, keine verfügbare Unverwundbarkeit | jedes verfügbare Glied in seinem Fenster bis zur Frist, das wertvollste zuerst | nichts |
 
 - **Verfügbar** heißt für die Unverwundbarkeit: Option an, erlernt und freigeschaltet, aktiviert, auf der Leiste, über
@@ -1441,8 +1441,8 @@ braucht, trägt deshalb keinen Grund, Nascent Flash zurückzuhalten.
 - Bloodwhetting fällt für sich
   - in der Einzelabwehr (Tankbuster, Beschuss) mit „Use Bloodwhetting/Raw intuition on single enemies" (ab Werk **an**,
     Grund unter „Die Regeln je Fähigkeit, mit Grund“, Regel 3; aus fällt Bloodwhetting vor einem Boss-Tankbuster nicht,
-    erst danach reaktiv) oder bei mehr als zwei Gegnern in Reichweite, und nur, solange der Gegner den Krieger
-    anvisiert;
+    erst danach reaktiv) oder bei mehr als zwei Gegnern in Reichweite, wenn der Treffer ihn selbst erreicht (Abschnitt
+    „Auch als zweiter Tank“);
   - im allgemeinen Pfad reaktiv unter „Bloodwhetting/Raw intuition heal threshold" (0,7);
   - im allgemeinen Pfad bei jeder Abklingzeit, solange kein Heiler lebt und ein Gegner ihn angreift
     (`DataCenter.UnhealedUnderAttack`, mit „Without a living healer, spend your defence to stay alive longer", Konzept
@@ -1452,6 +1452,26 @@ braucht, trägt deshalb keinen Grund, Nascent Flash zurückzuhalten.
     jeder Abklingzeit, auch mit „single enemies“ aus. „Angreifen“ wie in Konzept 08,
     „Ohne Heiler: den eigenen Tod hinauszögern“, Punkt 1. Andere Tanks haben keine solche Abkürzung (Suche über alle
     Rotationen, 15.11.2026).
+
+### Auch als zweiter Tank
+
+Ob eine Abwehr, die nur den Tank selbst schützt, bei einem Einzeltreffer fällt, entscheidet eine Frage an einer Stelle für alle Jobs: Erreicht
+der Treffer ihn (`SingleHitReachesPlayer`, Konzept 13)? Wen das Ziel des Tanks gerade anvisiert, ist dafür kein Maß: Einen
+Marker, einen doppelten Tankbuster oder einen Zusatzgegner nimmt auch, wen der Boss nicht ansieht (A1611).
+- *Im Kampf:* Beide Tanks tragen einen Marker, der Boss sieht den anderen an. Der Krieger als zweiter Tank wirkt Urimpuls und
+  unter Stufe 92 Vengeance für seinen Treffer, der Dunkelritter unter Stufe 92 Shadow Wall. Dark Missionary geht auch von einem
+  Dunkelritter, den der Boss nicht ansieht: Die Fläche trifft die ganze Gruppe. Equilibrium heilt den Krieger unter seiner
+  Schwelle, gleich wen der Boss ansieht.
+- *Ausgeschlossen:* die Prüfung „mein Ziel sieht mich an“ in den Grundregeln von Vengeance, Raw Intuition, Equilibrium, Shadow
+  Wall und Dark Missionary (Upstream 292826fad, 27.07.2024). Damnation, Shadowed Vigil, Bloodwhetting und die Abwehr von
+  Paladin und Revolverklinge tragen sie nicht; derselbe Tank verlöre sie also durch eine niedrigere Stufe. Dem Plan des
+  gemessenen Tankbusters nähme sie ein Glied, das er eingerechnet hat.
+- *Preis:* Eine fremde Rotation, die eine dieser Aktionen ohne eigene Bedingung ruft, wirkt sie als zweiter Tank ebenfalls;
+  die Einzel- und die Flächenabwehr lassen sie nur bei einem Treffer auf ihn durch, die Heilung nur unter der Schwelle der
+  Rotation.
+- *Gegenthesen:* (1) *Kein Defekt, der zweite Tank wird nicht getroffen:* Dann lässt die Trefferfrage die Abwehr ohnehin nicht
+  durch. (2) *Option falsch, eine Ausnahme nur für Marker genügt:* Sie ließe Equilibrium, Dark Missionary und
+  Zusatzgegner aus. (3) *Ausgeliefert, und nichts ändert sich:* wo der Tank allein ist oder den Boss hält.
 
 ### Bewertung nach seinen Kriterien
 
@@ -1488,13 +1508,8 @@ wirken würde — dieselbe Bedingung an derselben Stelle (`BloodwhettingForDefen
   Spieldaten). Wen er trifft, sagt BossModReborn nur, solange er der nächste vorhergesagte Treffer im
   Minderungsfenster ist (`BMRTankbusterHitsPlayer`). Weiter voraus gilt als Näherung: auf ihn, solange sein
   Ziel ihn anvisiert (Schluss, nicht belegt — Tankbuster auf den zweiten in der Feindseligkeit gibt es).
-- In allen drei Fällen nur, solange sein Ziel ihn anvisiert: Das ist die eigene Prüfung von Raw
-  Intuition/Bloodwhetting (`PlayerIsTargetOnSelf`). Ein Off-Tank mit Tankbuster-Marker bekommt Bloodwhetting aus
-  der Einzelabwehr nicht, die Zurückhaltung hielte dort umsonst. Dass Bloodwhetting dann fehlt, ist eine
-  Upstream-Bauform der Aktion, nicht dieser Regel; der andere Tank kann ihm dann mit seiner Hilfe beistehen
-  (Abschnitt „Hilfe für das Ziel eines Tankbusters"). Im Kampf nimmt der Krieger als zweiter Tank damit seinen eigenen
-  angekündigten Treffer ohne Urimpuls, und Urflackern geht an den anderen Tank (TODO,
-  „Krieger als zweiter Tank: kein Urimpuls auf den eigenen Tankbuster“).
+- Der erste Fall gilt auch für den zweiten Tank: Sein Marker ist sein Treffer, die Einzelabwehr wirkt Urimpuls dafür
+  (Abschnitt „Auch als zweiter Tank“), und Urflackern bleibt so lange bei ihm.
 Ohne BossModReborn-Modul bleibt nur der sichtbare Zauber oder Marker; die Zurückhaltung greift dann nur Sekunden
 vorher. Das ist eine Grenze, kein stiller Ausfall: Die Regel hält dann seltener, nie falsch.
 
@@ -2094,8 +2109,10 @@ anderen Tank, wenn alles zutrifft:
    Tankbuster-Tabelle für dich unter der jetzt stehenden Minderung, je nachdem, was höher ist (Konzept 13, „Die
    Tankbuster-Tabelle"; „eine Wiederholung bringt dich um").
    Das zweite Kriterium erlischt von selbst, sobald du über diese Linie geheilt bist.
-3. **Deine Unverwundbarkeit ist nicht verfügbar.** Verfügbar heißt hier: aktiviert, erlernt, abgeklungen und mit
-   einer Schwelle über 0 (`HealthForDyingTanks`). Unter einer laufenden Unverwundbarkeit, Living Dead oder Walking
+3. **Deine Unverwundbarkeit ist nicht verfügbar.** Verfügbar heißt hier: aktiviert, erlernt, abgeklungen, mit
+   einer Schwelle über 0 (`HealthForDyingTanks`) und vor einem tödlichen Tankbuster erlaubt
+   („Use the invulnerability before a tankbuster nothing less survives“); ohne diese Erlaubnis zöge RSR sie erst unter der
+   Schwelle, also nach dem Treffer, der tötet, und der Wechsel geht. Unter einer laufenden Unverwundbarkeit, Living Dead oder Walking
    Dead geschieht nichts.
 4. **Der andere Tank behält den Gegner danach.** Das ist gemessen, nicht angenommen; siehe Mechanik.
 5. **Der andere Tank ist nicht selbst in Gefahr** (sein Hinweis). Er trägt keine Verwundbarkeit, und seine LP mit
@@ -2131,18 +2148,24 @@ zurück, sobald
 - der Tank, der ihn jetzt hält, den nächsten Tankbuster dieses Gegners genommen hat,
 - die Verwundbarkeit abgelaufen ist und LP mit Schild über dem liegen, was eine Wiederholung erwartbar kostet
   (wie in Bedingung 2), und
-- deine Unverwundbarkeit wieder bereit ist. Wo RSR sie gar nicht einsetzen würde (auf dieser Stufe nicht erlernt,
-  abgeschaltet, Schwelle 0), wartet es darauf nicht.
+- deine Unverwundbarkeit wieder bereit ist – sein „am besten“ ist ein Vorzug, keine Bedingung: Darauf wartet RSR nur,
+  solange der Co-Tank keine Verwundbarkeit trägt. Trägt er eine und du keine, geht der Gegner sofort zurück (A1612).
+  Wo RSR sie gar nicht einsetzen würde (auf dieser Stufe nicht erlernt, abgeschaltet, Schwelle 0), wartet es nie darauf.
 
 Warum erst nach seinem Tankbuster: Ein Wechsel folgt dem Takt der Tankbuster. Früher zurückgeholt, nähmst du den
 nächsten selbst, und die Abklingzeiten, die der Co-Tank dafür bereithält, blieben ungenutzt; der Gegner drehte
-einmal mehr als nötig. Weil das Zurückholen auch auf deine Unverwundbarkeit wartet und Geteiltes Leid nur ging, als
-sie nicht bereit war, liegt es bei 240 bis 420 s Abklingzeit meist mehrere Tankbuster später; die Treffer wechseln
-sich über diese Regel nicht im Takt ab. Bis dahin hält der Co-Tank den Gegner; trägt er nach seinem Tankbuster eine
-Verwundbarkeit, nimmt RSR ihm den Gegner über B (mit BossModReborn-Modul), D (seine Geste) oder die Rettung unter
-`HealthForDyingTanks` ab (Abschnitt „Die andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen“), nicht über das
-Zurückholen; ohne Modul und ohne Geste nimmt er den nächsten Treffer mit Verwundbarkeit (TODO,
-„Tankwechsel: Zurückholen wartet hart auf die Unverwundbarkeit“). Kommt lange kein Tankbuster,
+einmal mehr als nötig. Legt der Tankbuster eine Verwundbarkeit, wechseln sich die Treffer damit im Takt ab: Du nimmst den
+ersten, der Co-Tank den zweiten, und mit seiner Verwundbarkeit kommt der Gegner zu dir zurück, sobald deine abgelaufen
+ist.
+- *Warum nicht auf die Unverwundbarkeit warten:* Bei 240 bis 420 s Abklingzeit nähme der Co-Tank inzwischen mehrere
+  Tankbuster, ohne Modul und ohne seine Geste jeden mit der Verwundbarkeit des vorigen. Du stehst sicher; der sichere Tank
+  nimmt den nächsten.
+- *Warum doch warten, wenn er keine trägt:* Dann ist keiner von beiden in Gefahr, und mit bereiter Unverwundbarkeit ist
+  der Gegner bei dir am sichersten.
+- *Niedrige LP des Co-Tanks* nach seinem Treffer lösen das Zurückholen nicht aus: Die Heiler füllen sie, und für den Rest
+  gelten B und die Rettung (Abschnitt „Die andere Seite: den Gegner einem Co-Tank in Gefahr abnehmen“).
+
+Kommt lange kein Tankbuster,
 behält er den Gegner. Das ist ungefährlich, denn er ist ein Tank, und fällt er unter die Sterbe-Schwelle, nimmt die
 automatische Herausforderung ihm den Gegner ab (Option „Take the enemy from a co-tank in danger", ab Werk an), sofern
 du nicht selbst in Gefahr bist; mit der Option aus behält er ihn bis nach dem nächsten Tankbuster. Trifft sein Tankbuster, solange dein Debuff noch läuft, wartet das
@@ -2342,9 +2365,20 @@ Leid sofort und festigt den Wechsel, wie es die Referenz vorsieht.
   ihm gelernt und gemessen ist (Abschnitt „Ein Marker ohne Wirken“). Nur vor einem ungelernten Marker, einer bloßen
   Vorhersage und einer ungemessenen Aktion zündet sie erst unter der Sterbe-Schwelle. Dort hält Bedingung 3 den
   Wechsel, obwohl ein Treffer von über der Linie den Tank in einem Schritt töten kann; Preis: sein Tod in diesem Fall.
-  Bedingung 2 schränkt ihn ein, weil sie einen gemessenen ersten Treffer derselben Aktion voraussetzt. Offen ist der Kernfall:
-  Der erste Treffer ist ohne Verwundbarkeit gemessen, der zweite träfe unter ihr härter, und ein Wert unter Verwundbarkeit
-  liegt nicht vor (TODO, „Tankwechsel: Zurückholen wartet hart auf die Unverwundbarkeit“).
+  Bedingung 2 schränkt ihn ein, weil sie einen gemessenen ersten Treffer derselben Aktion voraussetzt.
+- **Der zweite Treffer unter Verwundbarkeit (A1612).** Der erste Treffer ist ohne Verwundbarkeit gemessen, der zweite träfe
+  härter, und wie viel, sagt weder der Status noch die Tabelle. Sein „dann braucht aggro nicht gewechselt werden“ trägt
+  nur, wenn die bereite Unverwundbarkeit den zweiten auch nimmt. Deshalb zieht der Plan sie vor einem gemessenen Wirken auf
+  dich, wenn du beim Einschlag noch eine Verwundbarkeit trägst, die ein Tankbuster dieses Kampfs gelegt hat, und zu dieser
+  Aktion kein Wert unter Verwundbarkeit vorliegt: Ein Bündel, das nach dem Wert ohne sie reicht, ist dann nicht sicher.
+  - *Nur eine Verwundbarkeit aus einem Tankbuster:* Eine aus einer verfehlten Mechanik zählt hier nicht; sonst kostete
+    jeder Fehltritt vor einem schwachen Tankbuster die Unverwundbarkeit.
+  - *Ist sie nicht bereit,* bleibt das Bündel, und Geteiltes Leid geht nach Bedingung 1 bis 5.
+  - *Preis:* Hätte ein Bündel gereicht, ist die Unverwundbarkeit 240 bis 420 s weg; bis dahin trägt der Wechsel.
+  - *Gegenthesen:* (1) *Kein Defekt, der Heiler hält ihn oben:* Volle LP helfen gegen einen Treffer nicht, der über ihnen
+    liegt. (2) *Option falsch, besser gleich wechseln:* Der Wechsel hängt an der Feindseligkeit des Co-Tanks, und seine
+    Präzisierung stellt die Unverwundbarkeit davor. (3) *Ausgeliefert, und nichts ändert sich:* ohne Verwundbarkeit am
+    Tankbuster, sobald ein Wert unter ihr gemessen ist, und bei einer Aktion ohne Messung.
 
 ### Messmittel und Nachsteuerung
 
@@ -2358,7 +2392,8 @@ nichts. Den Erfolg zeigt schon das Ziel des Gegners: Wechselt es auf den Empfän
 gelungen. Wartet das Zurückholen, steht einmal je Wechsel „tank swap back waits: …" (der Co-Tank hat noch keinen
 Tankbuster genommen, Unverwundbarkeit noch nicht bereit, Herausforderung im Abklingen oder außer Reichweite); trifft der
 Tankbuster den Co-Tank, steht „tankbuster on …: … - the enemy may come back once you are safe"; holt RSR zurück, steht
-„tank swap back (…) on … -> Provoke". Ob die Geste des Co-Tanks (Geteiltes Leid auf dich) als eigener Effektsatz bei dir
+„tank swap back (…) on … -> Provoke", mit „the co-tank carries a vulnerability“, wo es nicht auf die Unverwundbarkeit
+wartet. Ob die Geste des Co-Tanks (Geteiltes Leid auf dich) als eigener Effektsatz bei dir
 ankommt, ist nicht beobachtet; fehlt die Zeile „… shirked to you", entfällt D, B bleibt (TODO,
 „Tankwechsel: Geste des Co-Tanks als Effektsatz“).
 

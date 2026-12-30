@@ -723,6 +723,19 @@ internal static class TankbusterTable
 		return unmitigated * MitigationFactor(actionId, target, attacker, horizon) / (1f + MaxHpRaise(target, horizon));
 	}
 
+	/// <summary>
+	/// Whether <paramref name="actionId"/> is measured only without a vulnerability on the one it struck: what it takes from
+	/// a tank who carries one is then not known (concept 09, "Tankwechsel nach einem Tankbuster", A1612).
+	/// </summary>
+	internal static bool OnlyMeasuredWithoutVulnerability(uint actionId)
+	{
+		lock (OtherConfiguration.TankbusterPotentialGate)
+		{
+			return OtherConfiguration.TankbusterPotential.TryGetValue(actionId, out var reading)
+				&& reading is { Unmitigated: > 0f, UnderVulnerability: <= 0f };
+		}
+	}
+
 	/// <summary>How many tankbusters are measured; with it a list made from them knows when it is out of date.</summary>
 	internal static int MeasuredCount
 	{

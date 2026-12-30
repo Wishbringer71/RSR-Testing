@@ -94,8 +94,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **Astrologian, Scholar, Sage: the limit to multihit stacks also covers series and dangerous hits.** Each of
   "Limit Macrocosmos to multihit party stacks", "Limit Seraphism to multihit party stacks" and "Limit Panhaima to
   multihit party stacks" is off by default; switched on, it let the tool go into the attacks that hit the party
-  several times only with a marker. As for the White Mage's bell, the sub-settings `Also into an enemy attack that hits
-  in a series` and `Also before a hit that would put a party member in danger`, both **on by default**, let it go into
+  several times only with a marker. As for the White Mage's bell, a setting for an enemy attack that hits
+  in a series and the sub-setting `Also before a hit that would put a party member in danger`, both **on by default**, let it go into
   a learned series and before an area hit that would put a member in danger.
 - **An area series of a pack ends with the pack's round.** A listed area cast that lands several times in a row is rated
   by what the whole series takes from a member, whoever cast each landing - a mechanic's helpers and a pack land on the
@@ -248,8 +248,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   Liturgy Of The Bell to multihit party stacks` (off by default) two sub-options, both **on by
   default**, add the cases where it heals: before an announced hit that by its measured size would put a
   member in danger and that reaches you (`Also before a hit that would put a party member in danger`),
-  and into an enemy attack learned to hit you and the party several times in a row (`Also into an enemy
-  attack that hits in a series`) — at its first hit, or just before it when an enemy cast of it reaching
+  and into an enemy attack learned to hit you and the party several times in a row — at its first hit, or just before it when an enemy cast of it reaching
   you lands within the next GCD. An attack teaches the first time it is met. Hits a barrier swallowed whole count
   too, so the bell, Macrocosmos, Panhaima and Seraphism do not go into a series that is already over.
 - **Every running heal over time counts.** The heal thresholds for "Targets with Heal-over-Time" applied only to the

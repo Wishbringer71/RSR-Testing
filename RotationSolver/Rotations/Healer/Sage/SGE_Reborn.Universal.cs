@@ -5,10 +5,11 @@ namespace RotationSolver.Rotations.Healer.Sage;
 public sealed partial class SGE_Reborn : SageRotation
 {
 	/// <summary>A raise is pending with Swiftcast up for it, so no GCD method spends the cast - only while the raise takes
-	/// the running Swiftcast; otherwise the next spell spends it, and it does not run out unused (A504).</summary>
+	/// the running Swiftcast; otherwise the next spell spends it, and it does not run out unused (A504). An instant heal
+	/// for a member about to die leaves it to the raise and goes (A1610).</summary>
 	private bool SwiftRaisePending =>
 		(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) && SwiftLogic && MergedStatus.HasFlag(AutoStatus.Raise)
-		&& RunningSwiftGoesToRaise;
+		&& RunningSwiftGoesToRaise && !IBaseAction.InstantHealOnly;
 
 	// Whom the barrier goes on while the aim is the pull upkeep or a pause in the fight; default leaves it to the
 	// action's own targeting.
