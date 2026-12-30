@@ -1,6 +1,6 @@
 # DRG — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-28; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `DragoonRotation`
 - Rotation: `RotationSolver/Rotations/Melee/Dragoon/DRG_Reborn.cs`
@@ -95,6 +95,8 @@ direkt: 40
 | Aktion | Beziehung | zu |
 |---|---|---|
 | Battle Litany | Regel sperrt vorher | Disembowel |
+| Battle Litany | Regel sperrt vorher | Doom Spike |
+| Battle Litany | Regel sperrt vorher | Sonic Thrust |
 | Battle Litany | Regel sperrt vorher | Stardiver |
 | Bloodbath | Regel sperrt vorher | Stardiver |
 | Chaos Thrust | ComboIds | Disembowel |
@@ -105,6 +107,8 @@ direkt: 40
 | Disembowel | ComboIds | True Thrust |
 | Dragonfire Dive | Regel prüft | Battle Litany |
 | Dragonfire Dive | Regel sperrt vorher | Disembowel |
+| Dragonfire Dive | Regel sperrt vorher | Doom Spike |
+| Dragonfire Dive | Regel sperrt vorher | Sonic Thrust |
 | Dragonfire Dive | Regel sperrt vorher | Stardiver |
 | Drakesbane | ComboIds | Fang and Claw |
 | Drakesbane | ComboIds | Wheeling Thrust |
@@ -114,39 +118,55 @@ direkt: 40
 | Full Thrust | ComboIds | Lance Barrage |
 | Full Thrust | ComboIds | Vorpal Thrust |
 | Geirskogul | Regel sperrt vorher | Disembowel |
+| Geirskogul | Regel sperrt vorher | Doom Spike |
+| Geirskogul | Regel sperrt vorher | Sonic Thrust |
 | Geirskogul | Regel sperrt vorher | Stardiver |
 | Heavens' Thrust | ComboIds | Lance Barrage |
 | Heavens' Thrust | ComboIds | Vorpal Thrust |
 | High Jump | Regel sperrt vorher | Disembowel |
+| High Jump | Regel sperrt vorher | Doom Spike |
 | High Jump | Regel sperrt vorher | Dragonfire Dive |
 | High Jump | Regel prüft | Geirskogul |
+| High Jump | Regel sperrt vorher | Sonic Thrust |
 | High Jump | Regel sperrt vorher | Stardiver |
 | Jump | Regel sperrt vorher | Disembowel |
+| Jump | Regel sperrt vorher | Doom Spike |
 | Jump | Regel sperrt vorher | Dragonfire Dive |
 | Jump | Regel prüft | High Jump |
 | Jump | Regel prüft | Lance Charge |
+| Jump | Regel sperrt vorher | Sonic Thrust |
 | Jump | Regel sperrt vorher | Stardiver |
 | Lance Barrage | ComboIds | Raiden Thrust |
 | Lance Barrage | ComboIds | True Thrust |
 | Lance Charge | Regel prüft | Battle Litany |
 | Lance Charge | Regel sperrt vorher | Disembowel |
+| Lance Charge | Regel sperrt vorher | Doom Spike |
+| Lance Charge | Regel sperrt vorher | Sonic Thrust |
 | Lance Charge | Regel sperrt vorher | Stardiver |
 | Life Surge | Regel sperrt vorher | Disembowel |
+| Life Surge | Regel sperrt vorher | Doom Spike |
+| Life Surge | Regel sperrt vorher | Sonic Thrust |
 | Life Surge | Regel sperrt vorher | Stardiver |
 | Mirage Dive | Regel sperrt vorher | Disembowel |
+| Mirage Dive | Regel sperrt vorher | Doom Spike |
 | Mirage Dive | Regel sperrt vorher | Dragonfire Dive |
 | Mirage Dive | StatusNeed DiveReady | High Jump |
 | Mirage Dive | StatusNeed DiveReady | Jump |
+| Mirage Dive | Regel sperrt vorher | Sonic Thrust |
 | Mirage Dive | Regel sperrt vorher | Stardiver |
 | Nastrond | Regel sperrt vorher | Disembowel |
+| Nastrond | Regel sperrt vorher | Doom Spike |
 | Nastrond | Regel sperrt vorher | Dragonfire Dive |
 | Nastrond | StatusNeed NastrondReady | Geirskogul |
+| Nastrond | Regel sperrt vorher | Sonic Thrust |
 | Nastrond | Regel sperrt vorher | Stardiver |
 | Piercing Talon | Regel prüft | True Thrust |
 | Piercing Talon | Regel prüft | Winged Glide |
 | Rise of the Dragon | Regel sperrt vorher | Disembowel |
+| Rise of the Dragon | Regel sperrt vorher | Doom Spike |
 | Rise of the Dragon | Regel sperrt vorher | Dragonfire Dive |
 | Rise of the Dragon | StatusNeed DragonsFlight | Dragonfire Dive |
+| Rise of the Dragon | Regel sperrt vorher | Sonic Thrust |
 | Rise of the Dragon | Regel sperrt vorher | Stardiver |
 | Second Wind | Regel sperrt vorher | Stardiver |
 | Sonic Thrust | ComboIds | Doom Spike |
@@ -154,7 +174,9 @@ direkt: 40
 | Spiral Blow | ComboIds | Raiden Thrust |
 | Spiral Blow | ComboIds | True Thrust |
 | Starcross | Regel sperrt vorher | Disembowel |
+| Starcross | Regel sperrt vorher | Doom Spike |
 | Starcross | Regel sperrt vorher | Dragonfire Dive |
+| Starcross | Regel sperrt vorher | Sonic Thrust |
 | Starcross | Regel sperrt vorher | Stardiver |
 | Starcross | StatusNeed StarcrossReady | Stardiver |
 | Vorpal Thrust | ComboIds | Raiden Thrust |
@@ -162,9 +184,11 @@ direkt: 40
 | Wheeling Thrust | ComboIds | Chaotic Spring |
 | Winged Glide | Regel sperrt vorher | Stardiver |
 | Wyrmwind Thrust | Regel sperrt vorher | Disembowel |
+| Wyrmwind Thrust | Regel sperrt vorher | Doom Spike |
 | Wyrmwind Thrust | Regel prüft | Draconian Fury |
 | Wyrmwind Thrust | Regel sperrt vorher | Dragonfire Dive |
 | Wyrmwind Thrust | Regel prüft | Raiden Thrust |
+| Wyrmwind Thrust | Regel sperrt vorher | Sonic Thrust |
 | Wyrmwind Thrust | Regel sperrt vorher | Stardiver |
 
 ## Wechselwirkungen und Zeit

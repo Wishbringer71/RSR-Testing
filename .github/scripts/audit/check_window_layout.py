@@ -39,9 +39,6 @@ ALLOWED = {
     "RotationSolver/UI/DiagnosticsWindow.cs":
         "its other lines are drawn unwrapped and always present (the AoE table's lines); they set the width, and the "
         "rotation's wrapped status takes the width they give instead of setting it",
-    "RotationSolver/UI/MainWindow/MainWindow.cs":
-        "the reset popup sets a minimum width of 380 px x scale before it opens (SetNextWindowSizeConstraints), so its "
-        "wrapped text never gets narrower than that; the other TextWrapped in the file is in the resizable main window",
 }
 
 

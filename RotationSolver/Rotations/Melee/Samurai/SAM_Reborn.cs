@@ -152,7 +152,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 				return true;
 			}
 
-			if (!HasFugetsuAndFuka || TsubamegaeshiActionReady || IsLastAction(false, TendoKaeshiSetsugekkaPvE))
+			if (!HasFugetsuAndFuka || TsubamegaeshiActionReady || IsLastAction(false, TendoKaeshiSetsugekkaPvE, TendoKaeshiGokenPvE))
 			{
 				return true;
 			}
@@ -163,7 +163,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			return true;
 		}
 
-		if ((MeleeMeditationcheck || IkishotenPvE.Cooldown.RecastTimeElapsed < 30) && !HasZanshinReady && !HasOgiNamikiri)
+		if ((MeleeMeditationcheck || IkishotenPvE.Cooldown.RecastTimeElapsed < 30) && !HasZanshinReady)
 		{
 			if (ShohaPvE.CanUse(out act))
 			{
@@ -267,11 +267,16 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 
 		if (AoeComboReaches)
 		{
+			if (TendoKaeshiSetsugekkaPvE.CanUse(out act) || KaeshiSetsugekkaPvE.CanUse(out act))
+			{
+				return true;
+			}
+
 			switch (STtoAOE)
 			{
 				case STtoAOEStrategy.Hagakure:
 				default:
-				if (MidareSetsugekkaPvE.CanUse(out _) && HagakurePvE.CanUse(out act))
+				if (TendoSetsugekkaPvE.CanUse(out act) || (MidareSetsugekkaPvE.CanUse(out _) && HagakurePvE.CanUse(out act)))
 				{
 					return true;
 				}
@@ -374,12 +379,12 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 				return true;
 			}
 
-			if (!HasFugetsu && MangetsuPvE.CanUse(out act))
+			if (!HasFugetsu && MangetsuPvE.CanUse(out act, skipComboCheck: HasMeikyoShisui && !HasGetsu))
 			{
 				return true;
 			}
 
-			if (!HasFuka && OkaPvE.CanUse(out act))
+			if (!HasFuka && OkaPvE.CanUse(out act, skipComboCheck: HasMeikyoShisui && !HasKa))
 			{
 				return true;
 			}

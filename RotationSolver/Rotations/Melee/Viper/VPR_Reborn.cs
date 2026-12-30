@@ -607,7 +607,8 @@ public sealed partial class VPR_Reborn : ViperRotation
 		}
 
 		// aoe 1
-		if (!FlankstingStrikePvE.EnoughLevel || IsNoActionCombo() || IsLastComboAction(ActionID.FlankstingStrikePvE, ActionID.FlanksbaneFangPvE, ActionID.HindstingStrikePvE, ActionID.HindsbaneFangPvE, ActionID.JaggedMawPvE, ActionID.BloodiedMawPvE))
+		if (!FlankstingStrikePvE.EnoughLevel || IsNoActionCombo() || IsLastComboAction(ActionID.FlankstingStrikePvE, ActionID.FlanksbaneFangPvE, ActionID.HindstingStrikePvE, ActionID.HindsbaneFangPvE, ActionID.JaggedMawPvE, ActionID.BloodiedMawPvE)
+			|| (!JaggedMawPvE.EnoughLevel && IsLastComboAction(ActionID.SteelMawPvE, ActionID.ReavingMawPvE, ActionID.HuntersBitePvE, ActionID.SwiftskinsBitePvE)))
 		{
 			switch ((HasSteel, HasReavers))
 			{
@@ -620,6 +621,11 @@ public sealed partial class VPR_Reborn : ViperRotation
 				break;
 				case (_, true):
 				if (ReavingMawPvE.CanUse(out act))
+				{
+					return true;
+				}
+
+				if (!ReavingMawPvE.EnoughLevel && SteelMawPvE.CanUse(out act, skipStatusProvideCheck: true))
 				{
 					return true;
 				}

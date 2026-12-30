@@ -1,6 +1,6 @@
 # SGE — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-28; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `SageRotation`
 - Rotation: `RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs`
@@ -106,6 +106,7 @@ direkt: 41 · ungenutzt: 1 · über andere Aktion: 5
 | Dyskrasia | Regel prüft | Eukrasian Dosis III |
 | Dyskrasia | Regel prüft | Eukrasian Dosis |
 | Dyskrasia | Regel prüft | Eukrasian Dyskrasia |
+| Dyskrasia | Regel prüft | Phlegma |
 | Eukrasia | Regel prüft | Eukrasian Diagnosis |
 | Eukrasia | Regel prüft | Eukrasian Dosis II |
 | Eukrasia | Regel prüft | Eukrasian Dosis III |
@@ -145,6 +146,7 @@ direkt: 41 · ungenutzt: 1 · über andere Aktion: 5
 | Philosophia | Regel prüft | Eukrasian Prognosis |
 | Philosophia | Regel prüft | Pneuma |
 | Philosophia | Regel prüft | Prognosis |
+| Phlegma | Regel prüft | Dyskrasia |
 | Physis II | Regel sperrt vorher | Holos |
 | Physis II | Regel sperrt vorher | Kerachole |
 | Physis II | Regel prüft | Panhaima |

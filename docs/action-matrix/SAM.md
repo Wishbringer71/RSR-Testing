@@ -1,6 +1,6 @@
 # SAM — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-28; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `SamuraiRotation`
 - Rotation: `RotationSolver/Rotations/Melee/Samurai/SAM_Reborn.cs`
@@ -105,50 +105,63 @@ direkt: 43 · nur gelesen: 2 · über andere Aktion: 1
 | Enpi | Regel prüft | Hissatsu: Shinten |
 | Gekko | ComboIds | Jinpu |
 | Hagakure | Regel prüft | Midare Setsugekka |
+| Hagakure | Regel prüft | Tendo Setsugekka |
 | Higanbana | Regel sperrt vorher | Ogi Namikiri |
 | Hissatsu: Guren | Regel prüft | Hissatsu: Senei |
 | Hissatsu: Guren | Regel prüft | Hissatsu: Shinten |
 | Hissatsu: Guren | Regel prüft | Ikishoten |
+| Hissatsu: Guren | Regel sperrt vorher | Tendo Kaeshi Goken |
 | Hissatsu: Guren | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Hissatsu: Guren | Regel prüft | Zanshin |
 | Hissatsu: Kyuten | Regel prüft | Hissatsu: Guren |
 | Hissatsu: Kyuten | Regel prüft | Hissatsu: Shinten |
 | Hissatsu: Kyuten | Regel prüft | Ikishoten |
+| Hissatsu: Kyuten | Regel sperrt vorher | Tendo Kaeshi Goken |
 | Hissatsu: Kyuten | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Hissatsu: Kyuten | Regel prüft | Zanshin |
 | Hissatsu: Senei | Regel prüft | Hissatsu: Guren |
 | Hissatsu: Senei | Regel prüft | Hissatsu: Shinten |
 | Hissatsu: Senei | Regel prüft | Ikishoten |
+| Hissatsu: Senei | Regel sperrt vorher | Tendo Kaeshi Goken |
 | Hissatsu: Senei | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Hissatsu: Senei | Regel prüft | Zanshin |
 | Hissatsu: Shinten | Regel prüft | Hissatsu: Guren |
 | Hissatsu: Shinten | Regel prüft | Ikishoten |
+| Hissatsu: Shinten | Regel sperrt vorher | Tendo Kaeshi Goken |
 | Hissatsu: Shinten | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Hissatsu: Shinten | Regel prüft | Zanshin |
 | Ikishoten | Regel prüft | Hissatsu: Shinten |
+| Ikishoten | Regel sperrt vorher | Tendo Kaeshi Goken |
 | Ikishoten | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Ikishoten | Regel prüft | Zanshin |
 | Jinpu | ComboIds | Gyofu |
 | Jinpu | ComboIds | Hakaze |
 | Kaeshi: Goken | StatusNeed TsubamegaeshiReady | Status TsubamegaeshiReady |
+| Kaeshi: Setsugekka | Regel prüft | Tendo Kaeshi Setsugekka |
 | Kaeshi: Setsugekka | StatusNeed Tsubamegaeshi | Tendo Setsugekka |
 | Kasha | ComboIds | Shifu |
 | Mangetsu | ComboIds | Fuko |
 | Mangetsu | Regel prüft | Oka |
 | Midare Setsugekka | Regel prüft | Hagakure |
+| Midare Setsugekka | Regel prüft | Tendo Setsugekka |
 | Ogi Namikiri | StatusNeed OgiNamikiriReady | Ikishoten |
 | Oka | ComboIds | Fuko |
 | Shifu | ComboIds | Gyofu |
 | Shifu | ComboIds | Hakaze |
 | Shoha | Regel prüft | Ikishoten |
+| Shoha | Regel sperrt vorher | Tendo Kaeshi Goken |
 | Shoha | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 | Tendo Goken | StatusNeed Tendo | Meikyo Shisui |
 | Tendo Kaeshi Goken | StatusNeed Tsubamegaeshi_4217 | Status Tsubamegaeshi_4217 |
+| Tendo Kaeshi Setsugekka | Regel prüft | Kaeshi: Setsugekka |
 | Tendo Kaeshi Setsugekka | StatusNeed Tsubamegaeshi_4218 | Status Tsubamegaeshi_4218 |
+| Tendo Setsugekka | Regel prüft | Hagakure |
 | Tendo Setsugekka | StatusNeed Tendo | Meikyo Shisui |
+| Tendo Setsugekka | Regel prüft | Midare Setsugekka |
 | Yukikaze | ComboIds | Gyofu |
 | Yukikaze | ComboIds | Hakaze |
 | Zanshin | StatusNeed ZanshinReady_3855 | Status ZanshinReady_3855 |
+| Zanshin | Regel sperrt vorher | Tendo Kaeshi Goken |
 | Zanshin | Regel sperrt vorher | Tendo Kaeshi Setsugekka |
 
 ## Wechselwirkungen und Zeit
