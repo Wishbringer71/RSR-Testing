@@ -104,6 +104,16 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/ObjectHelper.Universal.cs",
+   "code": "private const int LeadingEnmityPercent = 100;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1620",
+   "reason": "the whole of a percentage: the game's enemy list gives the own enmity in percent of the highest"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ObjectHelper.Universal.cs",
    "code": "&& holder.GetEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f",
    "values": [
     "100"

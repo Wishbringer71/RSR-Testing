@@ -782,13 +782,27 @@ public static partial class ObjectHelper
 	/// another). Outside a duty that flag holds for enemies fighting strangers too, so there only target and enemy list
 	/// count. A pack not fighting yet has none of them, so nothing new is pulled.
 	/// </summary>
-	internal static unsafe bool IsEngagedWithParty(this IBattleChara battleChara)
+	internal static bool IsEngagedWithParty(this IBattleChara battleChara)
 	{
 		if (battleChara.TargetObject is not null)
 		{
 			return true;
 		}
 
+		if (battleChara.OwnEnmity() is not null)
+		{
+			return true;
+		}
+
+		return (Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BoundByDuty56]) && battleChara.IsEngaged();
+	}
+
+	/// <summary>
+	/// The player's enmity on this enemy in percent of the highest on its list, as the game's enemy list holds it; null when
+	/// the player is not on that list.
+	/// </summary>
+	internal static unsafe int? OwnEnmity(this IBattleChara battleChara)
+	{
 		var state = FFXIVClientStructs.FFXIV.Client.Game.UI.UIState.Instance();
 		if (state != null)
 		{
@@ -797,13 +811,18 @@ public static partial class ObjectHelper
 			{
 				if (haters[i].EntityId == battleChara.EntityId)
 				{
-					return true;
+					return haters[i].Enmity;
 				}
 			}
 		}
 
-		return (Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BoundByDuty56]) && battleChara.IsEngaged();
+		return null;
 	}
+
+	/// <summary>Whether the player leads this enemy's enmity: whom it then attacks, another hit of his does not decide.</summary>
+	internal static bool LeadsEnmityOn(this IBattleChara battleChara) => battleChara.OwnEnmity() >= LeadingEnmityPercent;
+
+	private const int LeadingEnmityPercent = 100;
 
 	/// <summary>
 	/// The setting "Take the enemy from a co-tank in danger" (concept 09, "Tankwechsel nach einem Tankbuster").

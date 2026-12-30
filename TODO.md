@@ -30,14 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Fernangriff des Tanks auf einen Gegner am Nicht-Tank: unter 3 y und ohne Aufgabe · N
-Paladin, Krieger und Revolverklinge nehmen den Fernangriff nur ab 3 y; der Gegner am Nahkämpfer oder Heiler steht meist
-näher, und kein Nahkampf-GCD nimmt ihn als Ziel. Der Fernangriff hat keine Aufgabe nach wirkungslosen Treffern, anders
-als die Regel für einmal getroffene Gegner: Bis zu zwölf GCDs gehen auf einen Gegner, der aus einer Mechanik folgt.
-Ort: `MeleeRangedAttack`, Regel während der Abklingzeit der Herausforderung.
-Nächster Schritt: im Loop für alle vier Tanks gleich regeln, mit Rangfolge zur Regel für einmal getroffene Gegner.
-Konzept 02, „Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt“.
-
 ### Searing Light: Platz vor der Beschwörung, Zahl der Demi-GCDs, Burst aus · N
 Der Buff fällt im Einschiebeplatz vor der Burst-Beschwörung und läuft über deren GCD ohne Schaden; The Balance zündet
 danach. Das Phasenmodell zählt fünf Demi-GCDs je Fenster, der Zyklus daraus füllt 116 statt 120 s, xivanalysis erwartet

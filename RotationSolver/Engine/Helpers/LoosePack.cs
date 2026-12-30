@@ -17,6 +17,35 @@ internal static class LoosePack
 	private static readonly Dictionary<ulong, int> _hitsOn = [];
 	private static readonly HashSet<ulong> _held = [];
 
+	// Since when an enemy attacks a member although the player leads its enmity; the time is empty once that was traced.
+	private static readonly Dictionary<ulong, DateTime?> _ledInVain = [];
+
+	/// <summary>
+	/// Whether this enemy attacks a member for another reason than enmity (concept 02, "Ein Gegner auf einem Nicht-Tank, während
+	/// Herausforderung abklingt", A1620): the player leads its enmity already, so no further hit of his turns it.
+	/// </summary>
+	internal static bool IsLedInVain(IBattleChara enemy)
+	{
+		var id = enemy.GameObjectId;
+		if (!enemy.LeadsEnmityOn())
+		{
+			_ = _ledInVain.Remove(id);
+			return false;
+		}
+
+		if (!_ledInVain.TryGetValue(id, out var since))
+		{
+			_ledInVain[id] = DateTime.Now;
+		}
+		else if (since is { } start && (DateTime.Now - start).TotalSeconds > DataCenter.DefaultGCDTotal)
+		{
+			_ledInVain[id] = null;
+			DefenseTrace.Line($"enmity: {enemy.Name.TextValue} attacks a member although you lead its enmity - no hit goes to it for that");
+		}
+
+		return true;
+	}
+
 	/// <summary>Whether the player is a tank in his stance and not in the critical class, which the hit turned back would fell.</summary>
 	internal static bool TankMayRecall(IBattleChara player)
 	{
@@ -34,6 +63,7 @@ internal static class LoosePack
 		_areasOn.Clear();
 		_hitsOn.Clear();
 		_held.Clear();
+		_ledInVain.Clear();
 	}
 
 	/// <summary>
@@ -86,18 +116,20 @@ internal static class LoosePack
 	/// <summary>A fight is over: the counts belong to it.</summary>
 	internal static void Update()
 	{
-		if (!DataCenter.InCombat && (_hitsOn.Count > 0 || _areasOn.Count > 0))
+		if (!DataCenter.InCombat && (_hitsOn.Count > 0 || _areasOn.Count > 0 || _ledInVain.Count > 0))
 		{
 			Forget();
 		}
 	}
 
-	/// <summary>Whether this enemy attacks a party member who is no tank, and fewer than two areas went to fetch it.</summary>
+	/// <summary>
+	/// Whether this enemy attacks a party member who is no tank, enmity can turn it, and fewer than two areas went to fetch it.
+	/// </summary>
 	internal static bool IsLoose(IBattleChara enemy)
 	{
 		if (AttacksNoTank(enemy))
 		{
-			return !_areasOn.TryGetValue(enemy.GameObjectId, out var noted) || noted.Areas <= 1;
+			return !IsLedInVain(enemy) && (!_areasOn.TryGetValue(enemy.GameObjectId, out var noted) || noted.Areas <= 1);
 		}
 
 		if (enemy.TargetObjectId == Player.Object?.GameObjectId && _areasOn.Remove(enemy.GameObjectId, out var fetched)

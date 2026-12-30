@@ -82,5 +82,12 @@
   "kind": "present",
   "situation": "ahead of the raise, [0-9]+ MP",
   "match": "ahead of the raise, [0-9]+ MP"
+ },
+ {
+  "id": "pick-up-enmity-percent",
+  "archive": "A1620",
+  "kind": "each",
+  "situation": "tank ranged pick-up: ",
+  "match": "your enmity ([0-9]{1,2} %|none yet)"
  }
 ]

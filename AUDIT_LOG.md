@@ -44643,6 +44643,20 @@ Allein und ohne Haltung entfällt der Nutzen: dort entscheidet der Schaden je GC
 *Ort:* `CustomRotation.AreaComboPays`, `HoldsForOthersOrOutdamages`, `TryPotencyPerGcd` (für die Revolverklinge mitgenutzt).
 *Prüfgrad:* Wirktexte, Rechnung, Quelltext, Compile; im Spiel nicht beobachtet. Die fremde Rotation ChurinDRK fragt `AreaComboPays` nicht und bleibt bei zwei.
 
+### A1620 · Fernangriff des Tanks auf einen Gegner am Nicht-Tank: jeder Abstand, Rangfolge, Ende (30.12.2026)
+
+*Anlass:* TODO „Fernangriff des Tanks auf einen Gegner am Nicht-Tank: unter 3 y und ohne Aufgabe“ (Konzept 02).
+*Research:* Der Mindestabstand von 3 y sitzt in der Zielwahl (`MeleeRangedAttack`) und galt auch, wo der Gegner einem Mitglied abgenommen werden soll; Unmend trägt den Typ nicht. Der
+Fernangriff lief vor der Regel für einmal getroffene Gegner und nahm ihr den GCD ab. Eine feste Zahl von Versuchen trennt nicht zwischen „noch nicht genug“ und „folgt einer Mechanik“; das Spiel
+liefert die Trennung: `UIState.Hater` führt die eigene Feindseligkeit je Gegner in Prozent der höchsten (Werkzeugquellen: BossModReborn `PacketDecoder`, WrathCombo `Hate.cs`).
+*Regel:* erst die Flächen-Combo, wo sie ihn erreicht, höchstens zweimal; sonst der Fernangriff in jedem Abstand; keines, sobald der Tank die Feindseligkeit anführt. Das Ende gilt auch für
+die Fläche und für das Zurückholen an Gegnern mit Stacheln (`LoosePack.IsLoose`).
+*Optionen:* Nullvariante; Mindestabstand auch für die drei streichen (nimmt den Lückenfüller mit); feste Zahl von Versuchen; gewählt.
+*Gegenprobe:* Eigene 100 % und der Gegner braucht einen Moment zum Drehen: Ein ausgelassener GCD kostet nichts, weil er ohnehin kommt.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet.
+*Vorhersage:* `pick-up-enmity-percent`: Jede Spurzeile „tank ranged pick-up“ nennt die eigene Feindseligkeit zwischen 0 und 99 % oder „none yet“. Widerlegt ist die Deutung als Prozentzahl,
+wenn dort ein anderer Wert steht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

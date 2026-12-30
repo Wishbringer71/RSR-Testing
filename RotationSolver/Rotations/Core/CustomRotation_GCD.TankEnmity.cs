@@ -134,6 +134,16 @@ public partial class CustomRotation
 		return false;
 	}
 
+	/// <summary>
+	/// Whether <see cref="AreaForEscapingEnemy"/> takes this enemy in the same GCD, so the ranged attack on it waits: the area
+	/// combo raises enmity as much and hits everybody around (concept 02, A1620).
+	/// </summary>
+	private bool AreaFetches(IBattleChara enemy)
+	{
+		return InCombat && DataCenter.PartyMembers.Count > 1 && !NoRoomForAreaCombo && LoosePack.IsLoose(enemy)
+			&& AreaCombo(out var area) && Strikes(area as IBaseAction, enemy);
+	}
+
 	private static bool Strikes(IBaseAction? action, IBattleChara enemy)
 	{
 		if (action == null)

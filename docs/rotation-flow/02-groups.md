@@ -459,7 +459,8 @@ Einzelzielketten“.
 
 **Was gilt (A1426):** Droht ein Gegner im Kampf dem Tank zu entgleiten und würde die gewählte Aktion ihn verfehlen, wirkt der
 Tank stattdessen seine Flächen-Combo, wenn sie ihn erreicht. Ein Gegner droht zu entgleiten, wenn
-- er ein Mitglied der Gruppe angreift, das kein Tank ist, solange nicht schon zwei Flächen des Tanks ihn ohne Wirkung trafen, oder
+- er ein Mitglied der Gruppe angreift, das kein Tank ist, solange der Tank seine Feindseligkeit nicht schon anführt und nicht
+  schon zwei Flächen des Tanks ihn ohne Wirkung trafen, oder
 - er den Tank angreift und dieser ihn in diesem Kampf höchstens einmal getroffen hat (Autoangriffe nicht mitgezählt).
 
 Ein Gegner auf einem anderen Tank zählt nicht. Die Regel gilt für alle vier Tanks und jede Rotation, nur mit der eigenen Haltung und
@@ -530,13 +531,25 @@ mit „AoE usage“ auf Off oder wenn die Gegnerzahl einer Aktion über ihrer Lo
 (`DataCenter.ProvokeCandidates`, Konzept 03, „Unterbrechen, Betäuben, Provozieren: welcher Gegner“), während
 Herausforderung (Provoke) in diesem GCD nicht bereit wird, nimmt der Tank ihn mit seinem Fernangriff: Shield Lob
 (Paladin), Tomahawk (Krieger), Unmend (Dunkelritter), Lightning Shot (Revolverklinge). Ein Gegner, den RSR einem Co-Tank
-abnehmen soll (`TakesEnemyFromCoTank`), bleibt Herausforderung vorbehalten. Shield Lob, Tomahawk und Lightning Shot
-nehmen nur Ziele ab 3 y (`MeleeRangedAttack`); ein Gegner neben diesen Tanks bleibt ihren Nahkampf-GCDs. Unmend trägt
-den Typ nicht, damit die gewählte Eröffnung mit Unmend 1 s vor dem Pull auch aus der Nahkampfreichweite fällt (Upstream
-94f91a16e, 31.05.2026). Der Dunkelritter nimmt deshalb auch einen Gegner neben sich mit Unmend statt mit dem fälligen GCD.
-Das bleibt: Die erhöhte Feindschaft holt genau diesen Gegner vom Mitglied, während der fällige GCD einem anderen Ziel
-gelten kann; der Preis ist einmal der Unterschied zwischen 150 Potenz und diesem GCD. Die Bedingung sitzt einmal für die Rolle
+abnehmen soll (`TakesEnemyFromCoTank`), bleibt Herausforderung vorbehalten. Die Bedingung sitzt einmal für die Rolle
 (`CustomRotation.TankRangedPickUp`); jeder Tank nennt nur seinen Fernangriff (`ProvokeGCD`).
+
+*Rangfolge und Ende, für alle vier Tanks gleich (A1620):*
+1. Erreicht die Flächen-Combo den Gegner – 5 y um den Tank, mindestens so viele Gegner, wie ihre Aktion verlangt –, geht
+   sie vor, höchstens zweimal: Sie trägt dieselbe erhöhte Feindseligkeit und trifft alle übrigen mit („Ein Gegner, den der
+   Tank erst einmal getroffen hat, geht vor den Einzelzielketten“). Wo sie wartet, weil sonst eine Ladung verfiele, geht
+   der Fernangriff.
+2. Sonst der Fernangriff, in jedem Abstand. Der allgemeine Mindestabstand von 3 y (`MeleeRangedAttack`) hält ihn als
+   Lückenfüller zurück, wo ein Nahkampf-GCD dasselbe Ziel träfe; hier gilt der Nahkampf-GCD einem anderen. Mit dem
+   Mindestabstand blieb ein Gegner neben Paladin, Krieger und Revolverklinge beim Mitglied, sobald die Flächen-Combo nicht
+   ging: sie allein in 5 y neben einem Ziel weiter weg, oder nach zwei Flächen.
+3. Keines von beiden, sobald der Tank die Feindseligkeit des Gegners schon anführt (100 % in der Gegnerliste des Spiels) und
+   der Gegner trotzdem das Mitglied angreift: Dann folgt er einer Mechanik, und kein Treffer dreht ihn. Unter 100 % bringt
+   jeder Treffer ihn dem Wechsel näher, und der Fernangriff geht weiter. Die Spur nennt einen solchen Gegner nach einem GCD.
+
+Die Prozentzahl steht je Gegner in `UIState.Hater` (FFXIVClientStructs); dass sie der Anteil an der höchsten Feindseligkeit
+ist und 100 die Spitze heißt, belegen zwei Werkzeugquellen: BossModReborn schreibt die Einträge der Liste mit „%“ aus, und
+WrathCombo liest 100 als „hat die Feindseligkeit“. Fehlt der Tank auf der Liste, gilt der Gegner als holbar.
 *Spieldaten (xivapi v2, 09.12.2026, wörtlich gelesen):* alle vier Waffenfertigkeit oder Zauber mit 20 y Reichweite und
 `PreservesCombo` (die Kombo bricht nicht); Tomahawk:
 „Delivers a ranged attack with a potency of 150. Additional Effect: Increased enmity“.
@@ -550,15 +563,18 @@ ihn auf 20 y nicht, und der Tank müsste das Rudel verlassen.
 *Abwägung im Kampf:* Ein Rudel im Dungeon, einer der Gegner wendet sich dem Heiler zu, Herausforderung lief vor 10 s auf
 einen anderen. Mit (a) trifft ihn im nächsten GCD der Fernangriff mit erhöhter Feindschaft, und die Kombo läuft danach
 weiter. Der Fernangriff geht in jedem GCD erneut auf den Gegner, solange er einen Nicht-Tank angreift, unter den
-Provozieren-Zielen steht und Herausforderung in diesem GCD nicht bereit wird; die Spur schreibt je Gegner eine Zeile.
+Provozieren-Zielen steht, der Tank ihn nicht schon anführt und Herausforderung in diesem GCD nicht bereit wird; die Spur
+schreibt je Gegner eine Zeile.
 Preis je GCD: ein GCD von 100 (Shield Lob) oder 150 Potenz (Tomahawk, Unmend, Lightning Shot; xivapi v2, 16.12.2026)
 statt des fälligen GCD – im Rudel statt eines Flächen-GCD auf alle Gegner, der auch deren Feindschaft hält; höchstens 12
-GCDs (30 s Abklingzeit von Herausforderung bei 2,5 s GCD). Nicht gewählt: nur ein Versuch je Gegner – hält der erste
-Treffer ihn nicht, bliebe er bis zu 30 s auf dem Heiler. Sicherheit vor Schaden: Der Heiler nimmt die Schläge eines
+GCDs (30 s Abklingzeit von Herausforderung bei 2,5 s GCD). Nicht gewählt: ein oder zwei Versuche je Gegner als feste
+Grenze – hält der Treffer ihn nur noch nicht, bliebe er bis zu 30 s auf dem Heiler; die Feindseligkeit des Spiels trennt
+diesen Fall von dem eines Gegners, den nichts dreht. Sicherheit vor Schaden: Der Heiler nimmt die Schläge eines
 Gegners bis 30 s lang, in der Wahrscheinlichkeit, dass er angegriffen wird – die misst die Liste selbst.
 *Gegenthesen:*
 - (1) „Ein Treffer holt den Gegner nicht zurück.“ Unbelegt in Zahlen; die Feindschaft eines Tanks in Haltung ist höher
-  als die der Heilung, und der Fernangriff kommt jeden GCD wieder, solange der Gegner auf dem Nicht-Tank steht. Die Spur
+  als die der Heilung, und der Fernangriff kommt jeden GCD wieder, solange der Gegner auf dem Nicht-Tank steht und der Tank
+  noch nicht führt. Die Spur
   zeigt, ob er wechselt („tank ranged pick-up: …“, dann kein weiterer für ihn, bis er nicht mehr zu provozieren ist oder
   die Frage einen GCD lang ruhte).
 - (2) „Der Tank verliert sein Rudel.“ Nein: Der Fernangriff bewegt ihn nicht, und die Kombo bleibt.

@@ -22,6 +22,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   GCD: with Assize already in it, Raise cost 2400 MP; after a spell with a cast time it took the one place Swiftcast needed.
   Now it goes whenever Swiftcast is already out or on cooldown, when both still fit, or when your MP do not pay for this
   raise and another one.
+- **Tanks: an enemy on a healer or damage dealer is fetched at any distance while Provoke is on cooldown.** Shield Lob,
+  Tomahawk and Lightning Shot skipped an enemy within 3 yalms. The area combo now goes first where it reaches that enemy,
+  and nothing more goes to it once you lead its enmity: then a mechanic holds it, not enmity.
 - **Tanks: the area combo against two enemies only where you hold them for others.** Alone, or without your stance, it now
   starts where it deals at least as much per GCD as the single-target combo at your level: three enemies from level 94.
   In a party with your stance it stays at two, for the enmity on the second enemy.

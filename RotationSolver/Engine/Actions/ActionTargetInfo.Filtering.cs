@@ -68,7 +68,8 @@ public partial struct ActionTargetInfo
 
 		switch (actionType)
 		{
-			case SpecialActionType.MeleeRangedAttack:
+			// An enemy to be taken from a member is taken at any distance (concept 02, A1620).
+			case SpecialActionType.MeleeRangedAttack when type != TargetType.Provoke:
 				{
 					var filtered = new List<IBattleChara>();
 					foreach (var t in battleChara)
