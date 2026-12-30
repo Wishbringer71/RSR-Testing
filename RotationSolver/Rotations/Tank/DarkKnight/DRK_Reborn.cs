@@ -580,7 +580,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 
-		if (UnleashPvE.CanUse(out act))
+		// Under Delirium the single-target combo rests, so the area one stays the filler (A1619).
+		if (UnleashPvE.CanUse(out act) && (HasDelirium || AreaComboPays))
 		{
 			return true;
 		}

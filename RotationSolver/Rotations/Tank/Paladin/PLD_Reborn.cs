@@ -428,7 +428,7 @@ public sealed class PLD_Reborn : PaladinRotation
 			 (HasAtonementReady && !HasDivineMight)) &&
 			!StatusHelper.PlayerHasStatus(true, StatusID.Medicated) && !HasFightOrFlight && !RageOfHalonePvE.CanUse(out _, skipComboCheck: false))
 		{
-			if (!TotalEclipsePvE.CanUse(out _) && (RiotBladePvE.CanUse(out act) || FastBladePvE.CanUse(out act)))
+			if (!(TotalEclipsePvE.CanUse(out _) && AreaComboPays) && (RiotBladePvE.CanUse(out act) || FastBladePvE.CanUse(out act)))
 			{
 				return true;
 			}
@@ -459,7 +459,7 @@ public sealed class PLD_Reborn : PaladinRotation
 			return true;
 		}
 
-		if (TotalEclipsePvE.CanUse(out act))
+		if (TotalEclipsePvE.CanUse(out act) && AreaComboPays)
 		{
 			return true;
 		}

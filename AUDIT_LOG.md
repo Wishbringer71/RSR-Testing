@@ -44630,6 +44630,19 @@ laufender oder abklingender Spontaneität ohne Thin Air bleibt.
 *Prüfgrad:* Quelltext, Wirktexte (xivapi v2, 30.12.2026), Compile. *Keine Vorhersage:* Zwei Tanks außerhalb von Raids kommen in seinen Spuren nur in Kreszentia vor; die Pflege schreibt keine
 Zeile.
 
+### A1619 · Flächen-Combo der Tanks ab zwei: Stufen, Regel F4, allein und ohne Haltung (30.12.2026)
+
+*Anlass:* TODO „Flächen-Combo der Tanks ab zwei: Stufen, Regel F4, allein und ohne Haltung“ (Konzept 02).
+*Research:* `ActionTooltip.Text` wertet den Wirktext mit der eigenen, auch angeglichenen Stufe aus und hält ihn je Stufe; die Lohn-Schwelle rechnete also schon richtig, nur die Tabelle
+im Konzept galt für Stufe 100. Potenzen unter 94: Merkmalstexte 504 bis 507, 650, 654, 663, 667 (xivapi v2) und consolegameswiki (wörtlich, 30.12.2026). Fell Cleave 520 bis Stufe 93, damit
+lohnt Decimate dort ab drei.
+*Ergebnis der Tabelle:* Gegen zwei Gegner kostet die Flächen-Combo je Füll-GCD ab 94 78 bis 120 Potenz, von 84 bis 93 7 bis 63, darunter nur beim Krieger 10. Beim Paladin war die
+Atonement-Kette ausgelassen; mit ihr ist die Fläche ab 84 auch bei ihm unterlegen (vorher stand dort 340 gegen 337).
+*Optionen neu geführt:* In der Gruppe mit Haltung bleibt die Zwei; über F4 hinaus trägt sie die Treffer ab dem dritten (Verluste 11 von 770 nach zwei, 2 von 617 nach vier Treffern).
+Allein und ohne Haltung entfällt der Nutzen: dort entscheidet der Schaden je GCD.
+*Ort:* `CustomRotation.AreaComboPays`, `HoldsForOthersOrOutdamages`, `TryPotencyPerGcd` (für die Revolverklinge mitgenutzt).
+*Prüfgrad:* Wirktexte, Rechnung, Quelltext, Compile; im Spiel nicht beobachtet. Die fremde Rotation ChurinDRK fragt `AreaComboPays` nicht und bleibt bei zwei.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

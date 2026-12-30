@@ -30,16 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Flächen-Combo der Tanks ab zwei: Stufen, Regel F4, allein und ohne Haltung · N
-Der Preis gegen zwei Gegner ist für Stufe 100 gerechnet; unter Stufe 84 und 94 gelten andere Potenzen, ebenso in der
-Lohn-Tabelle (Fell Cleave 580 erst ab 94; darunter lohnt Decimate ab drei). Die Abwägung der festen Zwei rechnet ohne
-die Regel für einmal getroffene Gegner, die inzwischen gilt. Allein und ohne Haltung zahlt der Tank den Preis ohne den
-Nutzen.
-Ort: Flächen-Combo und Lohn-Schwelle der Tank-Rotationen.
-Nächster Schritt: Tabellen je Stufenbereich rechnen, die Optionen gegen den Stand mit der Regel neu führen, die zwei
-Lagen regeln; am Code lesen, ob der Wirktext der eigenen Stufe gilt.
-Konzept 02, „Identisch in allen vier“ und „Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“.
-
 ### Fernangriff des Tanks auf einen Gegner am Nicht-Tank: unter 3 y und ohne Aufgabe · N
 Paladin, Krieger und Revolverklinge nehmen den Fernangriff nur ab 3 y; der Gegner am Nahkämpfer oder Heiler steht meist
 näher, und kein Nahkampf-GCD nimmt ihn als Ziel. Der Fernangriff hat keine Aufgabe nach wirkungslosen Treffern, anders

@@ -57,16 +57,9 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 	// the pack, by the tooltips of the running patch; true where a text states no potency, which keeps the single target.
 	private bool OutdamagesAreaCombo(int pack, float extra, params ReadOnlySpan<ActionID> singles)
 	{
-		if (!ActionTooltip.TryStatedPotency((uint)ActionID.DemonSlicePvE, out var area))
+		if (!TryPotencyPerGcd(out var area, DemonSlicePvE, DemonSlaughterPvE))
 		{
 			return true;
-		}
-
-		var steps = 1;
-		if (DemonSlaughterPvE.EnoughLevel && ActionTooltip.TryStatedComboPotency((uint)ActionID.DemonSlaughterPvE, out var second))
-		{
-			area += second;
-			steps++;
 		}
 
 		var total = extra;
@@ -80,7 +73,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			total += potency;
 		}
 
-		return total > area / steps * pack * singles.Length;
+		return total > area * pack * singles.Length;
 	}
 
 	// Sonic Break by the reference's counts: up to 5 enemies; at 4 and 5 only where the target it was just chosen for lives

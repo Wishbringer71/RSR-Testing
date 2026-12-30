@@ -14,6 +14,58 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
+	/// Whether the area combo may start on the enemies its opener was just chosen for, asked after the opener's
+	/// <c>CanUse</c> (concept 02, "Allein und ohne Haltung: die Flächen-Combo nach ihrem Schaden", A1619).
+	/// </summary>
+	private protected virtual bool AreaComboPays => true;
+
+	/// <summary>
+	/// The answer of <see cref="AreaComboPays"/>: always while the tank holds enemies for others - his stance, a party -,
+	/// since every hit on a further enemy keeps it on him; else where the area combo deals at least the single-target
+	/// <paramref name="chain"/> per GCD, by the tooltips at the player's level. True where a text states no potency.
+	/// </summary>
+	private protected static bool HoldsForOthersOrOutdamages(IBaseAction opener, IBaseAction second, params ReadOnlySpan<IBaseAction> chain)
+	{
+		if (HasTankStance && DataCenter.PartyMembers.Count > 1)
+		{
+			return true;
+		}
+
+		return !TryPotencyPerGcd(out var area, opener, second) || !TryPotencyPerGcd(out var single, chain)
+			|| area * (opener.Target.AffectedTargets?.Length ?? 1) >= single;
+	}
+
+	/// <summary>The mean potency of the learned steps of a combo on one enemy, each by its combo potency where it has one.</summary>
+	private protected static bool TryPotencyPerGcd(out float mean, params ReadOnlySpan<IBaseAction> steps)
+	{
+		mean = 0f;
+		var learned = 0;
+		foreach (var step in steps)
+		{
+			if (!step.EnoughLevel)
+			{
+				continue;
+			}
+
+			if (!ActionTooltip.TryStatedComboPotency(step.ID, out var potency) && !ActionTooltip.TryStatedPotency(step.ID, out potency))
+			{
+				return false;
+			}
+
+			mean += potency;
+			learned++;
+		}
+
+		if (learned == 0)
+		{
+			return false;
+		}
+
+		mean /= learned;
+		return true;
+	}
+
+	/// <summary>
 	/// Whether another GCD in between would cost the job something it cannot use later: a running cartridge chain, or a stack
 	/// of a buff that ends before its last use.
 	/// </summary>

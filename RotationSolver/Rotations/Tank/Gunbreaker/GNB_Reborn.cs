@@ -578,7 +578,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (DemonSlicePvE.CanUse(out act))
+			if (DemonSlicePvE.CanUse(out act) && AreaComboPays)
 			{
 				return true;
 			}

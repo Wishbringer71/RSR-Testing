@@ -255,7 +255,9 @@ flowchart TD
 2. **Ranged-Pull-Fallback am Ende von `GeneralGCD`**, direkt vor `base`, nur
    durch das eigene `CanUse` gegated: Tomahawk (WAR), Lightning Shot (GNB),
    Shield Lob (PLD), Unmend (DRK). Vier strukturgleiche Zeilen.
-3. **Flächen-Combo ab zwei Gegnern**: `AoeCount = 2` für Overpower, Unleash, Total Eclipse und Demon Slice, bei
+3. **Flächen-Combo ab zwei Gegnern, wo der Tank Gegner für andere hält** (eigene Haltung, ein weiteres Mitglied in der
+   Gruppe); allein oder ohne Haltung ab der Zahl, bei der sie je GCD mindestens so viel bringt wie die Einzelziel-Combo
+   („Allein und ohne Haltung: die Flächen-Combo nach ihrem Schaden“): `AoeCount = 2` für Overpower, Unleash, Total Eclipse und Demon Slice, bei
    allen vier ausdrücklich gesetzt (allgemeine Voreinstellung 3); je Aktion einstellbar über „Targets needed to use
    this action“. Die Zahl ist eine Sicherheitsregel mit Preis:
    - *Nutzen:* Jeder Füll-GCD trifft beide Gegner, und die Flächen-Aktionen tragen laut Wirktext zusätzliche
@@ -264,12 +266,22 @@ flowchart TD
      ihn). Weil die Ausgaben unter ihrer Lohn-Schwelle auf dem Ziel bleiben
      („Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“), ist die Combo bei zwei und drei Gegnern die
      GCD-Quelle für Feindseligkeit am zweiten Gegner.
-   - *Preis gegen genau zwei Gegner*, Potenz je Füll-GCD nach den Wirktexten, Leisten und Folgeaktionen ungerechnet:
-     Krieger 250 statt 360 (Overpower 110 und Mythril Tempest 140 je Gegner gegen Heavy Swing 240, Maim 340, Storm's
-     Path 500), Dunkelritter 280 statt 387 (Unleash 120, Stalwart Soul 160 gegen Hard Slash 300, Syphon Strike 380,
-     Souleater 480), Revolverklinge 260 statt 380 (Demon Slice 100, Demon Slaughter 160 gegen Keen Edge 300, Brutal
-     Shell 380, Solid Barrel 460), Paladin 340 gegen 337 (Total Eclipse 120, Prominence 220 gegen Fast Blade 220, Riot
-     Blade 330, Royal Authority 460; die Atonement-Kette, die nur aus Royal Authority entsteht, ungerechnet).
+   - *Preis gegen genau zwei Gegner*, Potenz je Füll-GCD, Fläche gegen Einzelziel, Leisten ungerechnet. Unter Stufe 84
+     zahlt ihn nur der Krieger mit 10 Potenz, darüber wächst er mit den Merkmalen der Stufen 84 und 94, die nur die Einzelziel-Combo stärken:
+
+     | Tank | ab 94 | 84 bis 93 | darunter, mit beiden Schritten der Flächen-Combo |
+     |---|---|---|---|
+     | Krieger | 250 gegen 360 | 250 gegen 313 | 250 gegen 260 |
+     | Dunkelritter | 280 gegen 387 | 260 gegen 267 | 260 gegen 237 |
+     | Revolverklinge | 260 gegen 380 | 260 gegen 287 | 260 gegen 237 |
+     | Paladin, mit der Atonement-Kette (ab Stufe 76) | 340 gegen 418 | 340 gegen 360 | 340 gegen 318, ohne sie 340 gegen 257 |
+
+     Summanden ab 94: Overpower 110 und Mythril Tempest 140 gegen Heavy Swing 240, Maim 340, Storm's Path 500; Unleash
+     120 und Stalwart Soul 160 gegen Hard Slash 300, Syphon Strike 380, Souleater 480; Demon Slice 100 und Demon
+     Slaughter 160 gegen Keen Edge 300, Brutal Shell 380, Solid Barrel 460; Total Eclipse 120 und Prominence 220 gegen
+     Fast Blade 220, Riot Blade 330, Royal Authority 460, Atonement 460, Supplication 500, Sepulchre 540 (Wirktexte,
+     Merkmalstexte der Stufen 84 und 94 in xivapi v2; die Combo-Potenzen unter Stufe 94 aus dem Community-Wiki
+     consolegameswiki, wörtlich gelesen 30.12.2026).
    - *Abweichung von der Referenz:* The Balance setzt die Flächen-Combo erst ab drei Zielen an (Warrior Basic Guide,
      Zusammenfassung der Zielzahlen: bei zwei oder weniger Zielen Storm's Eye und Storm's Path; Gunbreaker Basic Guide:
      Demon-Slaughter-Combo ab drei; beide Stand Patch 7.4, wörtlich gelesen 17.12.2026). Die Referenz rechnet auf
@@ -353,20 +365,23 @@ die Feindseligkeit („Identisch in allen vier").
 
 | Paar (Wirktext, Patch 7.5) | Lohnt ab |
 |---|---|
-| Krieger: Decimate 180 gegen Fell Cleave 580 | 4 |
+| Krieger: Decimate 180 gegen Fell Cleave 580 (ab Stufe 94) | 4 |
+| Krieger: Decimate 180 gegen Fell Cleave 520 (Stufe 60–93) | 3 |
 | Krieger: Chaotic Cyclone 200 gegen Inner Chaos 700 (beide kritisch direkt) | 4 |
 | Krieger: Orogeny 150 gegen Upheaval 420 | 3 |
-| Krieger: Chaotic Cyclone 200 (kritisch direkt) gegen Fell Cleave 580 (Stufe 72–79, vor Inner Chaos) | 2 |
-| Krieger: Steel Cyclone 160 gegen Fell Cleave 580 (Stufe 54–59) | 4 |
+| Krieger: Chaotic Cyclone 200 (kritisch direkt) gegen Fell Cleave 520 (Stufe 72–79, vor Inner Chaos) | 2 |
+| Krieger: Steel Cyclone 160 gegen Fell Cleave 520 (Stufe 54–59) | 4 |
 | Krieger: Steel Cyclone 160 gegen Inner Beast 330 (Stufe 45–53) | 3 |
-| Dunkelritter: Quietus 240 gegen Bloodspiller 600 | 3 |
+| Dunkelritter: Quietus 240 gegen Bloodspiller 600 (unter Stufe 94 200 gegen 500) | 3 |
 | Dunkelritter: Flood of Shadow 160 gegen Edge of Shadow 460 (darunter Flood/Edge of Darkness 100/300) | 3 |
 | Dunkelritter: Impalement 300 gegen Torcleaver 820 (der stärkste Schritt der Delirium-Combo) | 3 |
 
 Die Stufen der Krieger-Zeilen folgen dem Job-Guide: Inner Beast wird mit Stufe 54 zu Fell Cleave, Steel Cyclone mit 60
-zu Decimate, Chaotic Cyclone kommt mit 72, Inner Chaos mit 80. Zwischen 72 und 79 steht ein sicher kritischer
+zu Decimate, Chaotic Cyclone kommt mit 72, Inner Chaos mit 80; Fell Cleave steigt mit 94 von 520 auf 580. Der Code
+liest den Wirktext in der Fassung der eigenen, auch der angeglichenen Stufe (`ActionTooltip.Text`) und rechnet deshalb in
+jedem Stufenbereich mit den dort geltenden Zahlen. Zwischen 72 und 79 steht ein sicher kritischer
 Direkttreffer gegen einen gewöhnlichen Treffer. [Schätzung: Er bringt rund das 1,6- bis 1,75-Fache eines Durchschnittstreffers; bei zwei
-Gegnern genügt das 1,45-Fache (580 gegen 400).] Deshalb geht Chaotic Cyclone dort ab der Gegnerzahl der Aktion (ab Werk 2), ohne
+Gegnern genügt das 1,3-Fache (520 gegen 400).] Deshalb geht Chaotic Cyclone dort ab der Gegnerzahl der Aktion (ab Werk 2), ohne
 Vergleich der bloßen Potenz, und trifft dabei beide Gegner (A1427). Bereit ist die Aktion, sobald sich Decimate in sie verwandelt; Fell
 Cleave verwandelt sich erst ab Stufe 80 in Inner Chaos und sagt darunter nichts über sie.
 
@@ -406,13 +421,39 @@ die Abwehr (Punkt 6). *Abwägung im Kampf:* (A) stärkt: Jeder Füll-GCD trägt 
 Damage Dealer sie zieht. Schwäche: der *Preis gegen genau zwei Gegner* (110, 107 und 120 Potenz je Füll-GCD). Chance:
 Die Gegnerzahl ist je Aktion einstellbar. Bedrohung: Zwei Gegner, die beide schon den Tank angreifen, kosten denselben
 Preis ohne Nutzen. (0) und (B) lassen den zweiten Gegner beim Krieger und beim Dunkelritter ohne Feindseligkeit aus
-GCDs. (C) zahlt den Preis nur, wo ein Gegner nicht auf dem Tank steht; ihr Preis: Wendet sich der zweite Gegner einem
-Damage Dealer zu, trifft er ihn, bis der nächste GCD des Tanks die Flächen-Combo wirkt. *Messung (27 Mitschnitte, Gruppen aus vier):*
+GCDs. (C) deckt sich mit der Regel für einmal getroffene Gegner, die auch bei einer höheren Gegnerzahl zwei Treffer auf
+jeden legt und einen abgewandten zurückholt; über sie hinaus trägt (A) also die Treffer ab dem dritten. Der Preis von
+(C): Wendet sich der zweite Gegner einem Damage Dealer zu, trifft er ihn, bis der nächste GCD des Tanks die
+Flächen-Combo wirkt. Diese Treffer senken die Verluste noch einmal: nach zwei Treffern verlor der Tank 11 von 770
+Gegnern, nach vier 2 von 617. *Messung (27 Mitschnitte, Gruppen aus vier):*
 Genau zwei Gegner traf die Flächen-Combo in 4 bis 14 % der Combo-GCDs eines Tanks (Revolverklinge 45 von 1.109, Dunkelritter unter RSR
 51 von 766, Krieger 147 von 1.890, Paladin 98 von 694). (C) brächte dem Dunkelritter dort 107 Potenz je GCD, [Schätzung: rund ein Prozent
 seines Schadens, zwei Promille des Schadens der Gruppe]. Dafür endeten nach dem zweiten Treffer alle weiteren auf dem zweiten Gegner,
 und das Risiko, ihn zu verlieren, sinkt mit jedem Treffer weiter („Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den
-Einzelzielketten“, Tabelle). Es überwiegt (A).
+Einzelzielketten“, Tabelle). Es überwiegt (A), solange der Tank für andere hält; ohne diesen Nutzen bleibt nur ihr Preis.
+
+### Allein und ohne Haltung: die Flächen-Combo nach ihrem Schaden
+
+**Was gilt (A1619):** Der Grund der Zwei ist die Feindseligkeit auf dem zweiten Gegner. Allein greift jeder Gegner den Tank
+ohnehin an; ohne Haltung hält er keinen, und zusätzliche Feindseligkeit nützt niemandem. In beiden Lagen beginnt die
+Flächen-Combo deshalb erst, wo sie je GCD mindestens so viel bringt wie die Einzelziel-Combo, gerechnet aus den
+Wirktexten der eigenen Stufe über alle gelernten Schritte beider Combos, beim Paladin samt Atonement-Kette
+(`AreaComboPays`). Ab Stufe 94 sind das drei Gegner bei allen vier; unter 84 bleiben es zwei beim Dunkelritter, bei der
+Revolverklinge und beim Paladin. Eine begonnene Flächen-Combo läuft zu Ende: Ihr zweiter Schritt
+trifft zwei Gegner mit 280 bis 440, der erste Einzelziel-Schritt bringt 220 bis 300. Die Gegnerzahl der Aktion bleibt
+die Untergrenze. Unter Delirium geht der Dunkelritter wie sonst ab zwei in die Fläche, wenn keine Delirium-Aktion
+möglich ist, weil seine Einzelziel-Combo dort ruht.
+
+*Im Kampf:* Allein gegen zwei Gegner fallen sie mit 360 statt 250 Potenz je Füll-GCD (Krieger, Stufe 100) früher, und der
+Tank nimmt kürzer Schaden; zuerst fällt der angegriffene und mit ihm die Hälfte der Schläge. Der zweite Tank einer
+Achtergruppe gegen Boss und Begleiter verliert keine Potenz an eine Feindseligkeit, die der Haupttank halten soll.
+*Optionen:* (0) Nullvariante: der Preis ohne Nutzen. (A) Ab drei als feste Zahl in beiden Lagen: unter Stufe 84 bei drei
+Tanks zu hoch. (B) Gebaut. (C) Dasselbe auch in der Gruppe mit Haltung: „Optionen, Flächen-Combo ab zwei Gegnern“.
+*Gegenthese:* Ohne Haltung, weil er sie vergaß, verlöre der Tank Gegner an andere. RSR setzt die Haltung selbst, wenn kein
+anderer Tank sie trägt („Use tank stance“, ab Werk an); ohne sie hält auch die Flächen-Combo nicht (A1390).
+*Preis:* Der zweite Tank steht ohne Haltung schlechter da, wenn der erste stirbt: Bis er sie annimmt, hat der zweite Gegner
+bis zu zwei Treffer weniger von ihm. Danach gilt „Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den
+Einzelzielketten“.
 
 ### Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten
 
@@ -466,7 +507,7 @@ Protokolldatei schreibt jeden Eingriff und jeden solchen Verlust.
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
-| F1 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“); die Regel ist meine Ableitung | Gegen zwei und mehr Gegner in Reichweite der Flächen-Combo wirken alle vier Tanks sie als Füll-GCD | „Identisch in allen vier“, Punkt 3 | Wirktexte (Feindseligkeit als Zusatzeffekt) | Mitschnitt eines Pulls: Zeile 22 der Flächen-Combo mit zwei Zielen, keine Zeile 21 der Einzelziel-Combo, solange zwei Gegner stehen |
+| F1 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“); die Regel ist meine Ableitung | In der Gruppe und mit eigener Haltung wirken alle vier Tanks gegen zwei und mehr Gegner in Reichweite die Flächen-Combo als Füll-GCD; allein oder ohne Haltung erst, wo sie je GCD mindestens die Einzelziel-Combo bringt | „Identisch in allen vier“, Punkt 3 | Wirktexte (Feindseligkeit als Zusatzeffekt) | Mitschnitt eines Pulls: Zeile 22 der Flächen-Combo mit zwei Zielen, keine Zeile 21 der Einzelziel-Combo, solange zwei Gegner stehen |
 | F2 | Schaden, wo die Sicherheit es zulässt; die Regel ist meine Ableitung (A473) | Eine Ausgabe geht in die Fläche ab der Gegnerzahl der Tabelle, darunter auf das Ziel | dieser Abschnitt | Wirktexte des laufenden Patches | Mitschnitt: Zeile 22 der Flächenversion mit mindestens der Zahl der Tabelle als Ziele, Zeile 21 der Einzelversion bei weniger |
 | F3 | Sein Hinweis vom 31.10.2026 (Feindseligkeit der Revolverklinge im Pull) | Ab Stufe 72 geht eine Patrone gegen zwei Gegner auf Fated Circle, Gnashing Fang beginnt gegen drei nicht | Konzept 01, „GNB“, „Feindseligkeit im Pull: Patronen in der Fläche“ | The Balance, Wirktexte | Mitschnitt eines Pulls der Revolverklinge: Zeile 22 von Fated Circle, keine Zeile 21 von Gnashing Fang bei drei und mehr Gegnern |
 | F4 | Sein Hinweis vom 31.10.2026, auf alle Tanks übertragen; Sicherheit vor Schaden | Jeder Gegner in Reichweite der Flächen-Combo, der auf dem Tank steht, hat zwei Treffer von ihm, bevor eine Einzelzielaktion ihn auslässt | „Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten“ | Messung an 27 Mitschnitten | Protokollzeile „enmity: area first“, danach keine Zeile „turned to a member“ für diesen Gegner |

@@ -471,7 +471,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			return true;
 		}
 
-		if (OverpowerPvE.CanUse(out act))
+		if (OverpowerPvE.CanUse(out act) && AreaComboPays)
 		{
 			return true;
 		}
