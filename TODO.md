@@ -45,11 +45,6 @@ Spalte „plugin" rechnet. *Konzept:* 12.
 `IsPhysicalDamageIncoming` hat keinen Kampfleser. *Auflösung:* ein Verbraucher im Kampf; dann „unbekannt" eigens führen.
 *Konzept:* 08.
 
-### Die Aquapolis fehlt in der Zielpriorisierung der Schatzkarten-Dungeons · N, U
-Upstreams Liste der Gegner, die nach einer Weile verschwinden (`TimedTreasureMobs`), nennt keinen aus der Aquapolis; die nummerierten Gegner gehen dort wie überall zuerst. Außerhalb seines Profils. *Auflösung:* die Vorrang-Gegner aus
-den Spieldaten des Gebiets; im selben Zug die Flächenprüfung von `KillOrder` für die nummerierten Gegner nutzen, damit
-keine Fläche einen späteren vor dem früheren fällt. *Konzept:* 03, „Inhalt eines Gebiets".
-
 ### Doppelte Zustandswahl in den Zustandskommandos · N
 `AdjustStateType` und die fünf `Cycle*`-Methoden lösen dieselbe Aufgabe; `DTRAllAuto` mit `ToggleAuto` kollabiert auf
 zwei Zustände. *Auflösung:* erst mit Laufzeitbeobachtung des Zustandsautomaten; `DTRType` und `CycleType` sind

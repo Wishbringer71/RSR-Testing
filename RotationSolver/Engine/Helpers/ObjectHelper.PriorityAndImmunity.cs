@@ -413,6 +413,7 @@ public static partial class ObjectHelper
 	[
 		NPCName.GoldWhisker,
 		NPCName.GoldWhisker_7625,
+		NPCName.GoblinTreasureHunter,
 		NPCName.NamazuStickywhisker,
 		NPCName.FuathTrickster,
 		NPCName.FuathTrickster_9774,
@@ -422,6 +423,7 @@ public static partial class ObjectHelper
 		NPCName.GoldyCat,
 		NPCName.AltarMatanga,
 		NPCName.Abharamu,
+		NPCName.Arges,
 		NPCName.TheKeeperOfTheKeys,
 		NPCName.TheKeeperOfTheKeys_9773,
 		NPCName.RainbowGolem,

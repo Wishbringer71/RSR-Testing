@@ -45258,7 +45258,7 @@ sagt das Gegenteil: Aktionen mit kürzerer Abklingzeit gehen weiter. Mit Vorlauf
 
 *Anlass:* Auftrag vom 31.12.2026, das TODO im vollen Loop abzuarbeiten; Eintrag „Occult Crescent: welche Status Occult Dispel entfernt“. Er wartete auf einen eigenen Mitschnitt; öffentliche FFLogs-Berichte beantworteten ihn, und der Zugang dazu besteht seit dem 07.11.2026.
 
-*Befund 1 (hoch, Upstream):* `StatusHelper.IsInvincibleStatus` verglich das Symbol mit 15024. Kein Zustand des heutigen Statusblatts trägt es (xivapi v2, 5850 Zeilen); die 23 Zustände der Unverwundbarkeit tragen 215024. Beim Verhängnis zog Upstream dieselbe Umnummerierung am 18.01.2026 nach (f6c1d7de6), hier nicht. Seither erkennt nur die Liste. Ihr fehlen 4539 (Guardian Knight, King Ahriman piece) und 2207 (Ruby Weapon, extrem), dazu 1444 und 4723 mit eigenem Symbol: Ihre Träger galten als angreifbar.
+*Befund 1 (hoch, Upstream):* `StatusHelper.IsInvincibleStatus` verglich das Symbol mit 15024. Kein Zustand des heutigen Statusblatts trägt es (xivapi v2, 5850 Zeilen); die 23 Zustände der Unverwundbarkeit tragen 215024. Die Zahl steht seit 2023 im Code (`git log -S`); seit wann sie nichts mehr trifft, ist unbelegt. Solange erkennt nur die Liste. Ihr fehlen 4539 (Guardian Knight, King Ahriman piece) und 2207 (Ruby Weapon, extrem), dazu 1444 und 4723 mit eigenem Symbol: Ihre Träger galten als angreifbar.
 *Befund 2 (mittel):* Der Eintrag von 4539 in die Bannliste hätte allein nichts bewirkt, sobald Befund 1 behoben ist: Ein unverwundbarer Gegner fällt vor der Zielwahl aus der Gegnerliste.
 *Befund 3 (niedrig, eigener Code, A588):* Im manuellen Modus durfte Quelling Wave einen Gegner mit Stacheln wählen, der nicht das Ziel des Spielers war.
 *Messung:* 12 Berichte aus dem Südhorn: 38 Einsätze auf den Guardian Knight, 10 davon unter 4539, alle 10 nahmen es. 29 eigene Mitschnitte: jeder unverwundbare Gegner darin stand in der Liste (325, 671, 775, 2267, 4410); 4539 kam nicht vor.
@@ -45267,6 +45267,18 @@ sagt das Gegenteil: Aktionen mit kürzerer Abklingzeit gehen weiter. Mit Vorlauf
 *Eigener Entwurfsfehler, vor dem Commit behoben:* Der erste Entwurf ließ Symbol und Text auch über Zustände urteilen, die ein Spieler aus der Liste gestrichen hat.
 *Vorhersage:* Auf Brett 5 des Crucible trifft kein Angriff den King Ahriman piece, solange er Invincibility (4539, hex 11BB) trägt, außer Flächen um ein anderes Ziel (ACT-Zeilen 26/30 gegen 21); Angriffe auf ihn in dieser Zeit zeigten, dass die Erkennung nicht wirkt.
 *Prüfgrad:* Messung an Berichten, Statusblatt, Build, Prüfskripte; im Spiel nicht gesehen. Konzept 03, „Unverwundbare Gegner: erkennen und bannen“.
+
+### A1678 · Schatzkarten-Dungeons: Flächen fällen keine höhere Nummer mehr vor der kleineren; Beutegegner der Aquapolis zuerst (31.12.2026)
+
+*Anlass:* TODO-Eintrag „Die Aquapolis fehlt in der Zielpriorisierung der Schatzkarten-Dungeons“ samt seinem Nebensatz zu den nummerierten Gegnern. Der Eintrag stand als „Außerhalb seines Profils“; seine Mitschnitte vom 06. und 21.12.2026 enthalten sechs der Dungeons und zwei vollständige Fünfersätze. Der Nebensatz traf also sein Spiel.
+
+*Befund (mittel, Upstream 55fe30203 vom 22.12.2026):* Die strenge Reihenfolge nimmt höhere Nummern aus der Zielwahl, nicht aus den Flächen. Ein Flächentreffer um die kleinste Nummer konnte die angeschlagene höhere zuerst fällen.
+*Messung:* Satz vom 06.12. (Geheimes, je 25.185 LP) und vom 21.12. (Tresor, je 197.715 LP) fielen in der Reihenfolge 1 bis 5, in 42 und 34 s vom Erscheinen bis zum letzten Tod. Größter Treffer dort: Afflatus Misery 186.330.
+*Gebaut:* `KillOrder.Update` sperrt für höhere Nummern jede Fläche, sobald ihre LP höchstens deinem größten Treffer in diesem Gebiet entsprechen (derselbe Grenzwert wie A1217, jetzt eine gemeinsame Methode). Goblin Treasure Hunter 5058 und Arges 5059 in der Liste der Beutegegner.
+*Verworfen:* gar keine Fläche auf höhere Nummern; Fläche nur bei Vorsprung der LP; eine Rücklage für den Schaden der Mitspieler (ihr Verhalten ist kein tragender Grund).
+*Eigener Fehler, vor dem Commit berichtigt:* Der erste Konzepttext schrieb den Zustand der Nummern 3 und 5 überwiegend den Flächen zu; die Zeilen je Treffer zeigten Einzeltreffer und Schaden über Zeit.
+*Vorhersage:* In einem Satz nummerierter Gegner steht „kill rule: … - no area: … under your largest hit here“ für eine höhere Nummer, und danach trifft sie keine Fläche des Spielers (ACT-Zeile 22), solange die kleinere lebt.
+*Prüfgrad:* zwei Mitschnitte, Build, Prüfskripte; im Spiel nicht gesehen. Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 

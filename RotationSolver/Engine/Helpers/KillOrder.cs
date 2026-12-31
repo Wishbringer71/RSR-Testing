@@ -260,6 +260,19 @@ internal static class KillOrder
 			HoldAgainstTheNeedle(all);
 		}
 
+		if (!DataCenter.IsPvP && DataCenter.IsInTreasureHunt)
+		{
+			// Concept 03, "Tötungsregeln", rule 3 (A1678): a numbered mob whose turn has not come is no target; an area may
+			// lower it, never fell it.
+			foreach (var battleChara in all)
+			{
+				if (EncounterImmunity.IsNumberedMobImmune(battleChara))
+				{
+					HoldAreaUnderOwnHit(battleChara);
+				}
+			}
+		}
+
 		Trace();
 	}
 
@@ -635,25 +648,27 @@ internal static class KillOrder
 	// A1217: no area on a held enemy whose HP one of the player's hits could take - the largest in this area.
 	private static void HoldAreaUnderOwnHit(List<IBattleChara> all, uint nameId)
 	{
+		foreach (var battleChara in all)
+		{
+			if (battleChara.NameId == nameId && _held.Contains(battleChara.GameObjectId))
+			{
+				HoldAreaUnderOwnHit(battleChara);
+			}
+		}
+	}
+
+	private static void HoldAreaUnderOwnHit(IBattleChara battleChara)
+	{
 		var largest = CrucibleBoard.LargestOwnHit;
-		if (largest == 0u)
+		if (battleChara.CurrentHp == 0 || battleChara.CurrentHp > largest)
 		{
 			return;
 		}
 
-		foreach (var battleChara in all)
+		_ = _noArea.Add(battleChara.GameObjectId);
+		if (_areaTraced.Add(battleChara.GameObjectId))
 		{
-			if (battleChara.NameId != nameId || battleChara.CurrentHp == 0 || battleChara.CurrentHp > largest
-				|| !_held.Contains(battleChara.GameObjectId))
-			{
-				continue;
-			}
-
-			_ = _noArea.Add(battleChara.GameObjectId);
-			if (_areaTraced.Add(battleChara.GameObjectId))
-			{
-				DefenseTrace.Line($"kill rule: {battleChara.Name.TextValue} - no area: {battleChara.CurrentHp} HP, under your largest hit here {largest}");
-			}
+			DefenseTrace.Line($"kill rule: {battleChara.Name.TextValue} - no area: {battleChara.CurrentHp} HP, under your largest hit here {largest}");
 		}
 	}
 

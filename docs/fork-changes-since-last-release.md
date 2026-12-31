@@ -191,6 +191,9 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Invulnerable enemies are recognised again by their status.** RSR compared the status icon with a number the game no longer uses, so an enemy
   whose Invincibility was missing from the built-in list was attacked for nothing - the Guardian Knight in the Forked Tower: Blood, the King Ahriman
   piece on the fifth board of the Crucible while its helpers live. It now reads the icon and the text from the game.
+- **Numbered treasure mobs keep their order under area attacks.** With `Treasure dungeons - Strict numbered mob order` on, a higher number is no target while a
+  lower one lives, but area attacks could still kill it early. They now leave it alone once your largest hit there could kill it.
+- **Bonus mobs of the Aquapolis are attacked first,** like those of the later treasure dungeons.
 - **Occult Dispel opens the Guardian Knight.** A Phantom Time Mage of level 4 takes his Invincibility off as soon as he is in range; before, RSR never
   used the spell on him.
 

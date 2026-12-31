@@ -2587,10 +2587,10 @@ erkennt es an drei Zeichen, von denen eines genügt:
 Führt die eingebaute Liste einen Zustand, entscheidet sie allein: Streicht ein Spieler ihn, greift RSR den Träger an, und Symbol und Wirktext bringen
 ihn nicht zurück.
 
-*Warum das Symbol aus dem Blatt kommt und nicht als Zahl:* Die Nummern der Statussymbole sind im Spiel umgezogen, von 15xxx auf 215xxx; kein Zustand
-trägt heute noch 15024. Ein Vergleich mit der alten Zahl trifft nie, ohne dass etwas auffällt, solange die Liste den Zustand führt. Beim Verhängnis fiel
-derselbe Umzug auf (Upstream f6c1d7de6, 18.01.2026: 15503 → 215503). Der Vergleich mit dem Symbol eines bekannten Zustands überlebt den nächsten
-Umzug; das Verhängnis erkennt RSR am Wirktext (Konzept 07, „Reinigung oder Heilung“).
+*Warum das Symbol aus dem Blatt kommt und nicht als Zahl:* Upstreams Code nennt seit 2023 die Zahl 15024. Heute trägt sie kein Zustand, und im ganzen
+Bereich 15000 bis 15999 liegt keiner; die Zustände der Unverwundbarkeit tragen 215024 [Schätzung: Das Spiel hat die Statussymbole um 200000 verschoben].
+Ein Vergleich mit der alten Zahl trifft nie, ohne dass etwas auffällt, solange die Liste den Zustand führt. Der Vergleich mit dem Symbol eines bekannten
+Zustands überlebt den nächsten Umzug; das Verhängnis erkennt RSR am Wirktext (Konzept 07, „Reinigung oder Heilung“).
 *Im Kampf:* Ohne Zeichen 1 und 2 galt als angreifbar, wer Invincibility 4539 trägt: der Guardian Knight im Forked Tower: Blood und der King Ahriman piece auf Brett 5
 des Crucible, solange seine Helfer leben (BossModReborn 078172423, `KingAhrimanPiece`). Jeder Angriff auf ihn ist verloren, während die Helfer, die
 ihn schützen, weiterleben.
@@ -3394,8 +3394,31 @@ dem Wirkradius der Aktion, die es legt; eine Zeit liest RSR an dem Objekt, das s
 Laufzeit deines Tastendrucks bis zum Treffer. Schadet sein Fall zu spät ebenso – ein Wirken, das ungebrochen dasselbe
 auslöst –, geht er außerhalb dieser Zeit jedem Gegner vor wie in Regel 1.
 
+*Nummerierte Gegner der Schatzkarten-Dungeons (A1678).* Fünf Gegner mit den Nummern 1 bis 5 auf dem Namensschild geben die volle Beute nur, wenn sie
+in dieser Reihenfolge fallen (BossModReborn 078172423, Werkzeugquelle: die Reihenfolge 1 bis 5 gibt die höchste Beute). Die strenge
+Reihenfolge („Treasure dungeons - Strict numbered mob order“, ab Werk an) nimmt jede höhere Nummer aus der Zielwahl, solange eine kleinere lebt.
+Flächen treffen sie weiter, und das soll so sein: Jeder Treffer dort ist Schaden, den die Gruppe später nicht mehr braucht. Nur der letzte Treffer
+darf nicht zu früh kommen. Deshalb trifft eine höhere Nummer keine Fläche mehr, sobald dein größter Treffer in diesem Gebiet sie fällen könnte.
+- *Gemessen (Mitschnitte vom 06. und 21.12.2026, je ein Satz, beide in der richtigen Reihenfolge gefallen):* Am 21.12., vor der strengen
+  Reihenfolge in RSR, nahmen drei Flächen beim Aufzug der 5 fast die Hälfte ihrer LP, Einzeltreffer und Schaden über Zeit den Rest: Beim Fall der 4
+  stand sie bei 12 %. Ein einziger Treffer der größten Fläche des Weißmagiers (Afflatus Misery) machte dort 186.330 Schaden, 94 % der vollen LP eines
+  solchen Gegners; er fällte die 3 gut eine Sekunde nach der 2. Eine angeschlagene höhere Nummer fällt so an einem Flächentreffer.
+- *Nullvariante:* Flächen immer erlauben. Eine große Fläche um die kleinste Nummer fällt dann die angeschlagene Nachbarin zuerst, und die Beute sinkt.
+- *Verworfen – gar keine Fläche auf höhere Nummern:* Sie kostet die Fläche auf vier von fünf Gegnern über den ganzen Satz (42 und 34 s in den beiden
+  Mitschnitten), obwohl erst der letzte Treffer schadet.
+- *Verworfen – Fläche nur, solange die höhere Nummer voller ist als die kleinere:* Nach dem Fall der ersten stehen die übrigen etwa gleich; die Fläche
+  wäre dann fast immer gesperrt.
+- *Preis:* Der Schaden der Mitspieler zählt nicht; ihre Fläche kann die Reihenfolge weiter brechen. Ist ein eigener Treffer noch unterwegs, während der
+  nächste fällt, liest RSR die LP vor ihm; der größte Treffer enthält kritische Treffer und deckt den gewöhnlichen Fall.
+  Gemessen wird an deinem größten Treffer, nicht an der Aktion, die gerade fällt: Nach einem Afflatus Misery sperrt das auch kleinere Flächen früher, als sie müssten.
+
+*Beutegegner, die nach einer Weile verschwinden*, gehen allen anderen vor („Treasure dungeons - Timed mob logic“). In der Aquapolis sind das Goblin
+Treasure Hunter (5058) und Arges (5059): Ihre Namenszeilen stehen im Blatt unmittelbar vor denen der übrigen Aquapolis-Gegner, und das Wiki nennt
+goldene Goblins und Arges als Bonusgegner (consolegameswiki, „The Aquapolis“, 31.12.2026 wörtlich gelesen). Dass sie verschwinden, ist für die Aquapolis
+unbelegt; bleiben sie stehen, ändert der Vorrang nur, wer zuerst fällt.
+
 *Einstellung* „Kill rules of known fights", ab Werk an: Regeln 2 und 3; aus greift RSR diese Gegner an wie jeden. Regel
-1 gilt ohne Einstellung. Die Eier des Zu (Konzept 21, K12) folgen ihrer eigenen Einstellung
+1 gilt ohne Einstellung; die nummerierten Gegner folgen allein ihrer eigenen. Die Eier des Zu (Konzept 21, K12) folgen ihrer eigenen Einstellung
 „Crucible of the Unbroken - Zu logic“ (A572).
 
 *Spur:* Je Gegner und Wechsel eine Zeile ins `DefenseTrace.log`: beim Zurückhalten „kill rule: X held“ mit dem Grund,

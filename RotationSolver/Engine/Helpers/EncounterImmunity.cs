@@ -269,7 +269,7 @@ internal static class EncounterImmunity
 		return index > 0 && IsAlive(chain[index]) && IsAlive(chain[index - 1]);
 	}
 
-	private static bool IsNumberedMobImmune(IBattleChara target)
+	internal static bool IsNumberedMobImmune(IBattleChara target)
 	{
 		if (!Service.Config.TreasuredungeonnumberedStrict || !DataCenter.IsInTreasureHunt)
 		{
