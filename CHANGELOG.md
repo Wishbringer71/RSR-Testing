@@ -21,6 +21,7 @@ are not reconstructed here.
 whom he could raise. `VerraisePvE.CanUse` accepts Swiftcast and every other status that makes a spell instant, not only
 Dualcast. Before it presses Swiftcast for a raise, the base class asks the rotation's own `RaiseGCD` for a raise that would be
 instant: a rotation that returns none there, as in its burst, keeps Swiftcast too.
+`ActionBasicInfo.NeededStatusMargin` leaves the cast time out where the needed status makes the action instant.
 
 ### Added to RotationSolver: `CustomRotation.ProtectiveAbility` and `DutyRotation.ProtectiveAbility`
 
