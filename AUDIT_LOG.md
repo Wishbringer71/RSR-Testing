@@ -45143,6 +45143,16 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Grenze:* Das spätere Fenster ist das beste mögliche, also eine Obergrenze für den Preis; schon stehende Minderungen sind im gemessenen Schaden enthalten.
 *Prüfgrad:* Mitschnitte; kein Code geändert.
 
+### A1669 · Vorausschau: eigene Linie für Fähigkeiten, Text der Einstellung nennt beide Vorläufe und den zweiten Grund (31.12.2026)
+
+*Anlass:* TODO „Vorausschau: Text der Einstellung gegen Regel, Linie und GCD-Vorlauf“. Drei Abweichungen: „While HP holds steady, nothing changes“ galt nach einem mittleren Treffer nicht; die Linie der Gründe hing für jede Heilart an `HealthSingleSpell`; der Text nannte die Landung einer jetzt begonnenen Heilung, die Zauberschwellen lesen einen vollen GCD weiter.
+*Erst der Code, dann der Text:* Der Text einer Einstellung bindet, deshalb wurde zuerst gerechnet, ob der Code ihm folgen kann, also der zweite Grund mit dem letzten Abfall des Mitglieds endet (Heilmodell mit einer Zusatzbedingung im Notizordner, 6000 Kämpfe je Lage). Nach 5 s +3,77 (0,56) und +2,23 (0,50) Tote je 100 Kämpfe (Treffer auf zwei bis sechs; große ohne Vorwarnung), nach 7,5 s +0,95 (0,34) und +0,15 (0,21), nach 10 s +0,18 (0,10) und −0,03 (0,12) bei gleich vielen Heilzaubern; Raid, Leichtgruppe und Dungeon ohne Unterschied. An 29 Mitschnitten (`fresh.py`, alle Mitglieder in der Aufzeichnung) trifft die Warnung bei Nicht-Tanks nach über 10 s in 9,2 % von 2.496 Sekunden ein, bis 5 s in 5,5 % von 20.348. Der Code kann dem Text nur um den Preis von Mitgliedern folgen; Sicherheit der Gruppe geht vor. Der Text behält seinen Satz und nennt die Ausnahme.
+*Linie:* Fähigkeiten fragen jetzt gegen die höhere ihrer beiden Schwellen, Zauber gegen die höhere der Zauberschwellen (`FallGrounds.Count(member, instant)`). Im Modell ab Werk und bei 90/65 % kein Unterschied; bei 75/50 % −4,83 (0,76) Tote bei großen Treffern ohne Vorwarnung für 0,17 Heilzauber mehr, sonst Rauschen: −0,07 (0,10), 0,00 (0,04), +0,20 (0,36).
+*GCD-Vorlauf:* bleibt ein voller GCD, weil der Heiler erst dann wieder entscheidet; der Text sagt es jetzt.
+*Prüfgrad:* Modell, Mitschnitte, Compile. Die eigene Linie hat kein unabhängiger Prüfer gesehen; im Spiel nicht beobachtet.
+*Vorhersage:* keine Zeile in `DefenseTrace.log`, weil die Fähigkeiten bei Voreinstellungen gleich fallen; `forecast-held-with-reason` gilt für die Zauber unverändert.
+*Dazu:* `CHANGELOG.md` nennt vier geänderte Verhalten der Basisklassen (Leg Sweep und Low Blow, Abwehr ohne Gegner am Spieler, `HoldSingleDefense`, Ladungen vor dem Tod eines Bosses). Im Release-Text stehen Abwehr und Angriff der Tanks nicht mehr unter „Healing“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

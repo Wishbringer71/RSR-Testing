@@ -35,48 +35,13 @@ What this release changes in the fight. For the whole distance from upstream, se
   little MP.
 - **Two dead, one already being raised: yours goes to the other.** With Swiftcast running, RSR could pick the one another
   player was raising. The only tank of your party still comes first.
-- **Warrior: Holmgang without a living healer no longer holds the mitigation back.** Holmgang lets the tankbuster through and
-  leaves 1 HP, and nobody heals him after it. RSR now presses the cheapest mitigation the hit is survived with, as it already
-  does for Living Dead.
-- **A tank gives a needed mitigation away only if he stands after it.** His invulnerability takes the tankbuster over for a
-  member about to fall. With Holmgang that needs a living healer, with Living Dead an enemy in reach and a healer.
 - **A stunned Dark Knight under Walking Dead is healed at once.** Before, RSR waited for his own attacks.
-- **Gunbreaker: Heart of Corundum and Heart of Stone go on yourself in a pull.** By default they went only on the target of a
-  tankbuster, and a pull has none, so the 25 s mitigation stayed unused there. "How to use Heart Of Stone/Heart Of Corundum"
-  and "How to use Aurora" now start on "Full target usage": the target of a tankbuster, then a member about to die, then you while enemies hit
-  you, then whoever needs healing most. A choice you have saved stays.
-- **Paladin: Intervention goes to who needs it.** The rule for saving someone looked at the member with the most HP and so almost
-  never fired. It now takes the member most in danger, keeps the gauge while you need Holy Sheltron yourself, and helps any
-  member a tankbuster is aimed at, not only the other tank.
-- **Dark Knight: Oblation helps the target of a tankbuster** when The Blackest Night cannot, or beside it. Only with both charges
-  up; "Use Oblation on another party member a tankbuster is aimed at" turns it off.
-- **In a pull your big mitigation waits a little longer.** `Health your mitigation waits for` is 25% by default instead of 30%: in
-  a model on the same random runs fewer tanks die, for about 2% more healing GCDs. A value you set yourself stays.
-- **The big mitigation goes first on every tankbuster RSR sees coming.** Without a BossModReborn module, a marker or a listed cast got
-  the short mitigation first and the big one a weave later, sometimes after the hit.
-- **No mitigation while you cannot die.** Under Hallowed Ground and Superbolide, and low under Holmgang or Walking Dead, your own
-  defence waits until the last GCD of it and then covers the hits after it.
-- **Paladin and Gunbreaker keep their invulnerability when it comes too late.** Hallowed Ground and Superbolide do not stop a hit
-  the game has already reported; RSR spent them on it and you fell all the same. Holmgang and Living Dead still go.
-- **Warrior: Shake It Off no longer strips Damnation or Bloodwhetting in a pull** for an area cast that endangers nobody; Reprisal
-  goes instead.
-- **The invulnerability waits for the rest of your defence.** With "Spend only the mitigation a measured tankbuster needs" off,
-  it was drawn ahead of a ready mitigation that survives the hit. It now waits until the last GCD before the hit.
-- **A tankbuster marker is not struck off when its enemy dies.** RSR learns markers no hit follows and then no longer defends
-  against them. An enemy killed before its tankbuster landed counted as such, as the hands in the Necron extreme do. In 29
-  fight logs 32 of 39 markers without a hit were of that kind.
 - **Alone, neither Swiftcast nor MP are kept for a raise.** Without another member, and without an alliance "Who to raise"
   includes, both go into damage.
 - **White Mage: Thin Air for a raise in any weave window where it costs no time.** It went only in the first window after a
   GCD: with Assize already in it, Raise cost 2400 MP; after a spell with a cast time it took the one place Swiftcast needed.
   Now it goes whenever Swiftcast is already out or on cooldown, when both still fit, or when your MP do not pay for this
   raise and another one.
-- **Tanks: an enemy on a healer or damage dealer is fetched at any distance while Provoke is on cooldown.** Shield Lob,
-  Tomahawk and Lightning Shot skipped an enemy within 3 yalms. The area combo now goes first where it reaches that enemy,
-  and nothing more goes to it once you lead its enmity: then a mechanic holds it, not enmity.
-- **Tanks: the area combo against two enemies only where you hold them for others.** Alone, or without your stance, it now
-  starts where it deals at least as much per GCD as the single-target combo at your level: three enemies from level 94.
-  In a party with your stance it stays at two, for the enmity on the second enemy.
 - **Regen, Aspected Benefic or Eukrasian Diagnosis through a pull goes to the tank who holds the pack.** With two tanks, as in
   Occult Crescent, the enemies were counted around the first in the party list and the spell went to the one in stance.
 - **Scholar: no attack stop when you are alone.** Below the MP threshold for emergency healing he stopped attacking even with
@@ -100,24 +65,12 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Ground areas while you move.** "Use them while moving" is now on by default, and it asks whether the fight stays put: against a boss, or where the
   enemies stay in the area, Asylum, Liturgy of the Bell or Earthly Star go down while you dodge. On the way to the next pack they wait. If you
   saved this setting as off, it stays off.
-- **PvP: one light hit no longer triggers Guard.** The look-ahead behind Guard, Recuperate and the heal thresholds now reacts to repeated hits, or
-  to one that would leave you to be healed if it came again, as it already does in PvE.
-- **White Mage: Holy goes into a slowed pack that will not outlive the slow.** "Hold Holy while the pack is slowed" now counts only enemies that live long
-  enough to be stunned afterwards. In 50 recorded pulls half the enemies were dead 20 seconds after Arm's Length, and waiting lost almost half
-  of what the stun prevents. A pack that stands longer is still kept waiting.
-- **Held single-target defences go out before a tankbuster that would leave the tank nearly dead.** The White Mage keeps Aquaveil back while Divine Benison still stands on the
-  tank, and other jobs hold a defence for their damage. That now ends when the measured tankbuster would drop him to "Use invulnerability below this HP" or
-  below. It used to end only once he was already that low.
 - **A companion healer counts as a healer even if you do not heal the companions.** With "Heal and raise party NPCs" off, a tank in a duty with NPC companions spent
   his defence as if nobody healed him.
-- **Before a huge raidwide, mitigation goes ahead of a heal that would change nothing.** "Heal ahead of an announced area cast" healed a member at 95 % before a 90 % hit
-  and took the first weave from the mitigation. It now heals first only where full health keeps the member out of danger or alive.
 - **The second press of Liturgy of the Bell waits for the rest of a series.** Pressed between two hits, the bell gave 200 per stack instead of the 400 each
   further hit would have healed. It still goes at once when a member is about to fall.
 - **An HP potion no longer goes before every tankbuster.** With "Use HP potions" on, a tank drank before any tankbuster once enough HP was missing, and blocked his next tincture.
   A measured tankbuster now calls for one only if it would leave him about to fall.
-- **Interrupts stop every interruptible cast that threatens you.** Interject, Head Graze, Leg Sweep and the phantom interrupts skipped cones, rings, small areas and casts under 2 seconds.
-  Now they stop them while there is time. Leg Sweep and Low Blow no longer go on an enemy a stun cannot hold; Leg Sweep never goes on a boss.
 - **An untested sleep no longer goes ahead of a heal.** To stop an enemy's cast, a healer or caster slept it before a heal that was due, even where nobody knew whether sleep works on it.
   Now only a cast a sleep has stopped before goes ahead of the heal; others are tried on a free GCD. Holy's stun keeps its place.
 - **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there
@@ -136,16 +89,16 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Esuna for a tank under Amnesia.** While enemies attack him he gets it as quickly as for a stun: Amnesia takes his mitigations.
 - **Two members with a long damage over time.** White Mage and Astrologian cleanse them where the group heal over time would take as many GCDs.
 - **No second Esuna behind another healer's.** For the second in which his cleanse has landed but the status still shows, yours leaves it to him.
-- **Shields for a member no heal reaches.** Under a status that nullifies healing, a member attacked without an announced hit got
-  nothing once he was about to fall. The healer's single-target defence now goes on him.
 - **Reiryu: Benediction goes when the healing runs late.** So does the last charge of Essential Dignity, on the figure that misses
   most. While the healing is in time, both stay ready for the party, and a tank or healer under fire and low is healed before the
   figures. One heal that did nothing no longer stops the healing of every Reiryu in the duty.
 - **Reiryu: non-healers help at the right time.** One who is cursed and low attacks for his own HP instead of healing the
   figure, and whether the healers fall behind is judged a GCD after the healing began, not before the first heal.
-
 - **A heal outside the healing rules goes to the hurt member.** Afflatus Solace against full lilies, or Vercure out of combat,
   went to the member with the most HP.
+- **Heal abilities look ahead by their own thresholds.** "Heal ahead of incoming damage" went on after a hit only where another
+  hit of that size would bring the member to your spell threshold. Abilities now ask the same against the ability thresholds, so
+  with those set well above the spell ones they react earlier. The text of the setting names what it reads.
 
 ## Defence
 - **Own healing and barriers no longer wait for the attack abilities.** The Warrior's Bloodwhetting, Thrill of Battle and
@@ -185,6 +138,49 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **White Mage: Holy no longer waits for The Blackest Night while a member is about to fall,** nor with a boss in the fight.
 - **BossMod walks you into a positional's side only when you get there in time.** The step starts only when it fits before RSR
   decides on True North, or before the weaponskill without a charge. A later one moved you for nothing.
+- **Warrior: Holmgang without a living healer no longer holds the mitigation back.** Holmgang lets the tankbuster through and
+  leaves 1 HP, and nobody heals him after it. RSR now presses the cheapest mitigation the hit is survived with, as it already
+  does for Living Dead.
+- **A tank gives a needed mitigation away only if he stands after it.** His invulnerability takes the tankbuster over for a
+  member about to fall. With Holmgang that needs a living healer, with Living Dead an enemy in reach and a healer.
+- **Gunbreaker: Heart of Corundum and Heart of Stone go on yourself in a pull.** By default they went only on the target of a
+  tankbuster, and a pull has none, so the 25 s mitigation stayed unused there. "How to use Heart Of Stone/Heart Of Corundum"
+  and "How to use Aurora" now start on "Full target usage": the target of a tankbuster, then a member about to die, then you while enemies hit
+  you, then whoever needs healing most. A choice you have saved stays.
+- **Paladin: Intervention goes to who needs it.** The rule for saving someone looked at the member with the most HP and so almost
+  never fired. It now takes the member most in danger, keeps the gauge while you need Holy Sheltron yourself, and helps any
+  member a tankbuster is aimed at, not only the other tank.
+- **Dark Knight: Oblation helps the target of a tankbuster** when The Blackest Night cannot, or beside it. Only with both charges
+  up; "Use Oblation on another party member a tankbuster is aimed at" turns it off.
+- **In a pull your big mitigation waits a little longer.** `Health your mitigation waits for` is 25% by default instead of 30%: in
+  a model on the same random runs fewer tanks die, for about 2% more healing GCDs. A value you set yourself stays.
+- **The big mitigation goes first on every tankbuster RSR sees coming.** Without a BossModReborn module, a marker or a listed cast got
+  the short mitigation first and the big one a weave later, sometimes after the hit.
+- **No mitigation while you cannot die.** Under Hallowed Ground and Superbolide, and low under Holmgang or Walking Dead, your own
+  defence waits until the last GCD of it and then covers the hits after it.
+- **Paladin and Gunbreaker keep their invulnerability when it comes too late.** Hallowed Ground and Superbolide do not stop a hit
+  the game has already reported; RSR spent them on it and you fell all the same. Holmgang and Living Dead still go.
+- **Warrior: Shake It Off no longer strips Damnation or Bloodwhetting in a pull** for an area cast that endangers nobody; Reprisal
+  goes instead.
+- **The invulnerability waits for the rest of your defence.** With "Spend only the mitigation a measured tankbuster needs" off,
+  it was drawn ahead of a ready mitigation that survives the hit. It now waits until the last GCD before the hit.
+- **A tankbuster marker is not struck off when its enemy dies.** RSR learns markers no hit follows and then no longer defends
+  against them. An enemy killed before its tankbuster landed counted as such, as the hands in the Necron extreme do. In 29
+  fight logs 32 of 39 markers without a hit were of that kind.
+- **PvP: one light hit no longer triggers Guard.** The look-ahead behind Guard, Recuperate and the heal thresholds now reacts to repeated hits, or
+  to one that would leave you to be healed if it came again, as it already does in PvE.
+- **White Mage: Holy goes into a slowed pack that will not outlive the slow.** "Hold Holy while the pack is slowed" now counts only enemies that live long
+  enough to be stunned afterwards. In 50 recorded pulls half the enemies were dead 20 seconds after Arm's Length, and waiting lost almost half
+  of what the stun prevents. A pack that stands longer is still kept waiting.
+- **Held single-target defences go out before a tankbuster that would leave the tank nearly dead.** The White Mage keeps Aquaveil back while Divine Benison still stands on the
+  tank, and other jobs hold a defence for their damage. That now ends when the measured tankbuster would drop him to "Use invulnerability below this HP" or
+  below. It used to end only once he was already that low.
+- **Before a huge raidwide, mitigation goes ahead of a heal that would change nothing.** "Heal ahead of an announced area cast" healed a member at 95 % before a 90 % hit
+  and took the first weave from the mitigation. It now heals first only where full health keeps the member out of danger or alive.
+- **Interrupts stop every interruptible cast that threatens you.** Interject, Head Graze, Leg Sweep and the phantom interrupts skipped cones, rings, small areas and casts under 2 seconds.
+  Now they stop them while there is time. Leg Sweep and Low Blow no longer go on an enemy a stun cannot hold; Leg Sweep never goes on a boss.
+- **Shields for a member no heal reaches.** Under a status that nullifies healing, a member attacked without an announced hit got
+  nothing once he was about to fall. The healer's single-target defence now goes on him.
 
 ## Rotations
 - **The tincture goes ahead of the attack abilities on every job.** Reaper, Samurai, Paladin, Warrior, Red Mage, Pictomancer,
@@ -226,6 +222,12 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Dark Knight below level 90: Edge of Shadow or Darkness is used in the burst.** The condition asked for Shadowbringer and
   Living Shadow at levels that do not have them.
 - **Blue Mage: Whistle and Tingle go only with an enemy in Triple Trident's reach.** From afar both ran out unused.
+- **Tanks: an enemy on a healer or damage dealer is fetched at any distance while Provoke is on cooldown.** Shield Lob,
+  Tomahawk and Lightning Shot skipped an enemy within 3 yalms. The area combo now goes first where it reaches that enemy,
+  and nothing more goes to it once you lead its enmity: then a mechanic holds it, not enmity.
+- **Tanks: the area combo against two enemies only where you hold them for others.** Alone, or without your stance, it now
+  starts where it deals at least as much per GCD as the single-target combo at your level: three enemies from level 94.
+  In a party with your stance it stays at two, for the enmity on the second enemy.
 
 ## Windows
 - **Escape no longer turns RSR's display windows off for good.** With the focus on the State, Control or Diagnostics

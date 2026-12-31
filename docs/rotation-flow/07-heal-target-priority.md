@@ -1744,12 +1744,12 @@ Treffer mehr als 5 % genommen, in 63 stand der Korrekturfaktor an seiner Grenze 
 | andere Mitglieder | 91 | 70 | 15 | 29 | 7 |
 
 Auf dem Tank im Dauerbeschuss trägt die Vorausschau. Bei den anderen las sie einen einzelnen Gruppentreffer als anhaltenden Fall und
-lag in 70 von 91 Fällen falsch: Die Gesundheit stand danach still, und der Text der Einstellung verspricht dafür „While HP holds steady, nothing changes.“
+lag in 70 von 91 Fällen falsch: Die Gesundheit stand danach still, und keine Heilung war nötig.
 Mit den Gründen der Vorausschau (Konzept 08, „Ein einzelner Treffer ist noch kein Fall“, A1574) blieben 122 der 141 Heilungen,
 bei den anderen Mitgliedern 81 von 91: Es entfallen die nach leichten Treffern; die nach mittleren und großen sind die
 Versicherung gegen den nächsten. Von den 70 Fällen ohne Schaden entfallen damit höchstens 10; wie viele der 81 ohne Schaden
-blieben, ist nicht gezählt, und für sie gilt der Text der Einstellung weiter nicht (TODO,
-„Vorausschau: Text der Einstellung gegen Regel, Linie und GCD-Vorlauf“). Weitere 26 Regena gingen ohne Bedarf auf den Tank, weil
+blieben, ist nicht gezählt. Sie sind der Preis: Endete die Vorausschau mit dem Abfall, stürben im Heilmodell mehr Mitglieder
+(Konzept 08, „Ein einzelner Treffer ist noch kein Fall“, A1669); der Text der Einstellung nennt sie. Weitere 26 Regena gingen ohne Bedarf auf den Tank, weil
 „Keep Regen on the tank through a pull“ ihn im Pull damit trägt.
 
 **Abwägung im Kampf.** Die Heilzauber auf die Vorausschau sind der Preis der Heilung vor dem nächsten

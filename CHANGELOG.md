@@ -68,6 +68,26 @@ that buff from somebody else. `skipStatusProvideCheck: true` fires it anyway.
 The signatures stay. A burst phase counts as taken when another's Searing Light stood in it at any time, not only on entering
 it, and is judged once it is over.
 
+### Changed in RotationSolver: `IBaseAction.CanUse` of Leg Sweep and Low Blow
+
+Both are refused on an enemy whose stun resistance is worn out, Leg Sweep on a boss as well; Low Blow also when it would land after
+the cast it is meant to stop.
+
+### Changed in RotationSolver: tank mitigations no longer ask for an enemy on the player
+
+`CanUse` of Vengeance, Raw Intuition, Equilibrium, Shadow Wall and Dark Missionary asked `ObjectHelper.PlayerIsTargetOnSelf`. A
+rotation that relied on it asks it itself.
+
+### Changed in RotationSolver: `CustomRotation.HoldSingleDefense` ends for a measured tankbuster
+
+The signature stays. A hold no longer applies while a tankbuster aimed at a tank would, as measured, leave that tank at or under
+`HealthForDyingTanks`.
+
+### Changed in RotationSolver: some charges go before a boss dies
+
+`IBaseAction.CanUse` no longer keeps a charge of Ley Lines, Life Surge, Meikyo Shisui or Ten back for later when the fight ends
+first.
+
 ## 7.5.8.33+wsh1
 
 ### Changed in RotationSolver: when `IBaseAction.CanUse` renews a single-target heal over time

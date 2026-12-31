@@ -576,8 +576,8 @@ public static partial class ObjectHelper
 	/// <param name="battleChara">The member.</param>
 	/// <param name="instant">True for an off-GCD heal, which lands as soon as the current animation
 	/// lock and any cast in progress let it go out; false for a GCD heal, which needs the rest of this GCD and its cast. The
-	/// setting's text promises the health "by the time a heal started now would land", and for an
-	/// instant heal that is now: read with the GCD lead, Benediction or Essential Dignity went out up
+	/// setting's text promises the health "after the coming GCD" for a spell and "at the next weave"
+	/// for an ability: read with the GCD lead, Benediction or Essential Dignity went out up
 	/// to a GCD before they were needed (A213). An off-GCD action that heals only with the next GCD
 	/// (Synastry, Krasis, Soteria, Emergency Tactics) passes false (A221).</param>
 	internal static float GetForecastSurvivingShare(this IBattleChara battleChara, bool instant)
@@ -588,7 +588,7 @@ public static partial class ObjectHelper
 		}
 
 		var share = battleChara.GetMeasuredSurvivingShare(instant);
-		return share >= 1f || FallGrounds.Count(battleChara) ? share : 1f;
+		return share >= 1f || FallGrounds.Count(battleChara, instant) ? share : 1f;
 	}
 
 	/// <summary>

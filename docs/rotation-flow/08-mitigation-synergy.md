@@ -96,7 +96,7 @@ die Regel als gebaut, ohne Beobachtung im Spiel; „Modell“: an einem Rechenmo
 | R9 | seine Vorgaben vom 18.10., 23.10. und 27.10.2026, sein Hinweis vom 30.11.2026 | Heiler und Magier stoppen das Wirken eines Gegners, der kein Boss ist, unter den Bedingungen der „Erkennung“, mit dem Stopper des Jobs, sonst mit Schlaf, wenn die Zeit reicht; Option „Stop an enemy's cast with the job's stun or a sleep (experimental)“, ab Werk an | „Ein gegnerisches Wirken stoppen“ | Laufzeitbeobachtung („Grenzen und Lagen“, Absatz „Prüfgrad“) | `DefenseTrace.log`: die Zeilen der Tabelle „Protokoll“ |
 | R10 | Der Schadenseingang soll einschließlich Minderung Grenzwerte nicht überschreiten (seine Angabe, A90) | alle Heilentscheidungen lesen die vorausberechnete Gesundheit, korrigiert gegen den eigenen Fehler; `HealAheadOfDamage`, ab Werk an | „Die Vorausschau: Gesundheit beim Eintreffen der Heilung“ | Modelle `party_ttk_model.py`, `heal_policy_model.py`; Nachbildung am Mitschnitt vom 16.12.2026 (A1206) | `DefenseTrace.log`: „heal on forecast“ und die Zeile der kritischen Klasse, je mit Gesundheit, Vorausschau und Faktor; die Selbstkorrektur `ScoreTtkForecast` prüft zur Laufzeit |
 | R11 | Heilungen nach Heilschwelle und Umfang beurteilen, ohne die Fähigkeiten für spontane Heilungen sinnlos zu verbrauchen (seine Vorgabe, 16.12.2026) | Glockenspiel, Makrokosmos, Panhaima und Seraphenlehre gehen in eine gelernte Serie nur, wenn deren bestätigter Rest die Gruppe unter die Schwelle der Flächenheilfähigkeit brächte; eine Serie ohne bestätigten Gesamtschaden gilt als schwer; nach dem ersten Fall, in dem die Gruppe während einer Rückhaltung unter die Schwelle fällt, hält RSR für diese Aktion nichts mehr zurück; Option „Keep the party heal tools out of a light hit series“, ab Werk an | „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“, *Die Menge der Serie* | Spur vom 16.12.2026: fünf Glocken in eine Serie, davon drei in Serien, die nach der Glocke nichts mehr brachten | `DefenseTrace.log`: „hit series … called light“, „hit series … held to its end“, „hit series … was held, the party fell to …“; „bell into a hit series“ mit Rest und Gruppe |
-| R12 | „While HP holds steady, nothing changes.“ (Text der Einstellung, bindet); Heilungen nach Heilschwelle und Umfang (seine Vorgabe, 16.12.2026); seine Beobachtung vom 24.12.2026, GCD-Heilungen ohne jemanden unter der Schwelle | die Vorausschau senkt die gelesene Gesundheit eines Mitglieds nur bei wiederholtem Schaden oder wenn ein weiterer Treffer in der Größe der letzten 30 s es an die Heilschwelle brächte; nach einem Fehlschlag im Gebiet nicht mehr | „Ein einzelner Treffer ist noch kein Fall“ | 29 Mitschnitte und Modell `heal_policy_model.py --grounds` (A1574) | `DefenseTrace.log`: „forecast held -> …“ und „forecast held: … off in this area“ |
+| R12 | „While HP holds steady, nothing changes, unless another hit like the largest of the last 30 s would bring the member to your heal threshold.“ (Text der Einstellung, bindet); Heilungen nach Heilschwelle und Umfang (seine Vorgabe, 16.12.2026); seine Beobachtung vom 24.12.2026, GCD-Heilungen ohne jemanden unter der Schwelle | die Vorausschau senkt die gelesene Gesundheit eines Mitglieds nur bei wiederholtem Schaden oder wenn ein weiterer Treffer in der Größe der letzten 30 s es an die Heilschwelle der Heilart brächte, die fragt; nach einem Fehlschlag im Gebiet nicht mehr | „Ein einzelner Treffer ist noch kein Fall“ | 29 Mitschnitte und Modell `heal_policy_model.py --grounds` (A1574) | `DefenseTrace.log`: „forecast held -> …“ und „forecast held: … off in this area“ |
 | S1 | seine Vorgabe zum Einschub (A90) | unmittelbar nach einem Sanctus geht der nächste GCD an einen anderen Zauber, wenn die Betäubung dieses Sanctus noch liefe, sobald ein jetzt begonnener zweiter Sanctus landet; `StretchHolyStun`, ab Werk an | „Der Einschub nach dem Sanctus“ | Modell `stun_coverage.py` | `DefenseTrace.log`: je Entscheidung nach einem Sanctus der Grund mit Restzeit und Landezeit |
 | S2 | seine Angabe zum Anteil und zur Mindestzahl | Sanctus wird aufgeschoben, solange mehr als die Hälfte der Gegner im Wirkbereich verlangsamt ist und mindestens `HoldHolyMinSlowedHostiles` (Voreinstellung 3) den Slow tragen | „Die Aussetzbedingung ist ein Anteil, mit Schranke“ | umgesetzt | keiner |
 
@@ -2747,7 +2747,9 @@ spricht, dass es weiter fällt und dann geheilt werden müsste. Eines von beiden
    höchstens zwei GCDs alt. Zwei GCDs sind die weiteste Strecke, die eine Heilung vorausblickt: Rest des laufenden GCD
    und ein voller. Das trifft den Tank im Autoangriff, einen DoT und eine laufende Trefferserie.
 2. *Ein weiterer solcher Treffer brächte es an die Heilschwelle:* Der größte Abfall, den ein Mitglied derselben Art in den
-   letzten 30 s nahm, ließe dieses hier an oder unter der Schwelle für Einzelzauber (`HealthSingleSpell`). Ein Treffer, der
+   letzten 30 s nahm, ließe dieses hier an oder unter der Heilschwelle der Heilart, die fragt: bei Zaubern die höhere der
+   beiden Zauberschwellen (`HealthSingleSpell`, `HealthAreaSpell`), bei Fähigkeiten die höhere der beiden
+   Fähigkeitsschwellen (`HealthSingleAbility`, `HealthAreaAbility`). Ein Treffer, der
    tötet, zählt mit der Gesundheit, die er nahm. Arten sind Tanks und Nicht-Tanks, weil ein Tankbuster nichts darüber sagt,
    was die übrigen trifft.
 
@@ -2756,8 +2758,8 @@ nichts mehr, bleibt die Gruppe bei 88 % und der Heiler greift weiter an, weil au
 für 20 %, geht die Heilung schon bei 80 % hinaus, weil ein zweites alle auf 60 % brächte.
 
 **Warum.** Der Korrekturfaktor steht nach einem großen Treffer an seiner Grenze 4 („Die Schätzung prüft sich selbst“) und
-liest einen einmaligen Abfall als Strom, der weiterläuft. Der Text der Einstellung sagt für stehende Gesundheit „While HP
-holds steady, nothing changes.“ An 29 Mitschnitten sekundenweise nachgebildet (Achtergruppe um den Spieler, 470.985
+liest einen einmaligen Abfall als Strom, der weiterläuft. Der Text der Einstellung lässt sie bei stehender Gesundheit nur
+aus dem zweiten Grund gelten. An 29 Mitschnitten sekundenweise nachgebildet (Achtergruppe um den Spieler, 470.985
 Mitgliedssekunden der Nicht-Tanks, 121.244 der Tanks, gerechnet 24.12.2026):
 
 | | Sekunden, in denen ein Mitglied ab 65 % als darunter gelesen wird | davon fällt es in 4 s wirklich darunter | rettbare Tode mit Warnung |
@@ -2815,8 +2817,27 @@ Guard ging bei fast voller Gesundheit hinaus, und seine 30 s Abklingzeit fehlte 
 Treffer auf irgendein Mitglied öffnet sie für 30 s allen seiner Art. *Preis:* Beginnt ein Burst mit einem leichten Treffer, liest die Vorausschau ihn einen Treffer später; hält das ein Mitglied zurück,
 das dann dem Tod nahe steht, schaltet die Regel sich für das Gebiet ab. Gemessen ist sie in PvP nicht: Kein Mitschnitt enthält einen PvP-Kampf.
 
-**Wo sie nicht gilt.** Für Gegner und Figuren außerhalb der Gruppe; ohne Messung, etwa gleich nach dem Betreten. Fähigkeiten und Gruppenheilungen haben eigene Schwellen, ab Werk 75 % für Fähigkeiten und 65 % für
-Gruppenzauber; die Linie bleibt auch für sie die der Einzelzauber, und das Modell rechnet sie so mit. Alle Leser der vorausberechneten Gesundheit folgen ihr, auch die kritische Klasse, der letzte
+**Der zweite Grund gilt auch, wenn die Gesundheit seit Sekunden steht (A1669).** Der Abfall liegt dann bis zu 30 s zurück, und eine
+Heilung geht hinaus, obwohl gerade nichts fällt. Geprüft ist, ihn mit dem letzten Abfall des Mitglieds enden zu lassen (Heilmodell,
+6000 Kämpfe je Lage, gerechnet 31.12.2026; in Klammern der Standardfehler der Differenz):
+- *Zwei GCDs (5 s) danach:* Bei Treffern auf zwei bis sechs Mitglieder sterben 3,8 (0,6) mehr je 100 Kämpfe, bei großen Treffern ohne
+  Vorwarnung 2,2 (0,5).
+- *Drei (7,5 s):* 1,0 (0,3) und 0,2 (0,2) mehr, bei höchstens 0,2 Heilzaubern weniger je Kampf.
+- *Vier (10 s):* In keiner Lage unterscheiden sich Tote oder Heilzauber messbar, weil die Heilung bis dahin gefallen ist.
+- *An 29 Mitschnitten:* Von den Sekunden der Nicht-Tanks, in denen allein der zweite Grund ein Mitglied unter 65 % liest, folgt in 5,5 %
+  binnen 4 s ein Fall darunter, solange der letzte Abfall höchstens 5 s alt ist, und in 9,2 %, wenn er älter als 10 s ist (2.496 Sekunden).
+  Die alte Warnung trifft also nicht seltener zu als die frische.
+
+Ein Ende mit dem Abfall kostet Mitglieder oder ändert nichts; die Regel bleibt, und der Text der Einstellung nennt sie.
+
+**Jede Heilart hat ihre eigene Linie (A1669).** Eine Fähigkeit heilt ab Werk ab 75 %, ein Zauber ab 65 %. Hinge beides an der
+Zauberschwelle, läse eine Fähigkeit nach einem Treffer, dessen Wiederholung das Mitglied an ihre eigene Schwelle brächte, nur die
+stehende Gesundheit. Im Modell unterscheiden sich beide Linien ab Werk nicht messbar (6000 Kämpfe je Lage) und bei 90/65 % für
+Fähigkeiten und Zauber auch nicht (4000 Kämpfe). Bei 75/50 % rettet die eigene Linie in der Lage mit großen Treffern ohne Vorwarnung 4,8 (0,8)
+Mitglieder je 100 Kämpfe für 0,2 Heilzauber mehr; in den übrigen Lagen mit Toten (Leichtgruppe mit kleineren Treffern ohne
+Vorwarnung, Raid, Treffer auf zwei bis sechs) liegt der Unterschied im Rauschen (−0,1, 0,0 und +0,2 bei Standardfehlern von 0,1, 0,04 und 0,4). Schlechter ist sie nirgends messbar.
+
+**Wo sie nicht gilt.** Für Gegner und Figuren außerhalb der Gruppe; ohne Messung, etwa gleich nach dem Betreten. Alle Leser der vorausberechneten Gesundheit folgen ihr, auch die kritische Klasse, der letzte
 Ausweg und die Heilung vor dem angekündigten Treffer. Das ist gewollt: Gehalten wird nur, wer nach einem weiteren solchen Treffer
 noch über der Heilschwelle stünde, und einen größeren angekündigten rechnen diese Leser selbst ab. Wer
 `GetCorrectedTTK` unmittelbar liest – der Halt des Sanctus, die Reihenfolge unter 0 Punkten –, sieht weiter jeden Abfall.
@@ -2881,8 +2902,8 @@ einen Zauber hinweg lässt sich nichts einweben. Mit dem GCD-Vorlauf fielen Bene
 bis zu einen GCD zu früh und fehlten danach einem echten Notfall. Durchgerechnet: korrigierte Restzeit des Tanks 10 s,
 GCD 2,5 s zur Hälfte abgelaufen. GCD-Vorlauf 3,75 s, Anteil 0,625: Ein Tank bei 48 % liest sich als 30 %, und eine
 Benediction-Schwelle von 30 % fiele jetzt statt in knapp vier Sekunden. Vorlauf 0,5 s (Sperre): liest sich als 46 %, sie
-fällt, wenn er wirklich dort ankommt. Der Text der Einstellung verspricht
-„the HP a member will have when a heal started now lands“ und bindet (A213). Unterschieden wird an allen Lesern:
+fällt, wenn er wirklich dort ankommt. Der Text der Einstellung nennt beide Vorläufe und
+bindet (A213, A1669): „spell thresholds read the HP a member will have after the coming GCD, ability thresholds the HP at the next weave“. Unterschieden wird an allen Lesern:
 Heilflaggen (Fähigkeit gegen Zauber), Heilzielwahl (`IsRealGCD` der Aktion) und die Schwellen der Jobrotationen. Die
 kritische Klasse behält den GCD-Vorlauf, weil sie für Heilung, Abwehr-Halt und Lux Solaris dieselbe Definition ist.
 
@@ -2943,8 +2964,8 @@ Resuscitation, Blessing und Phantom Judgment, im Monster-Hunter-Kampf Mega Potio
 Intervention, Cover, The Blackest Night) sind keine Heilschwellen und bleiben am Stand.
 `check_heal_threshold_forecast.py` hält das in der CI fest, die Inhaltsrotationen eingeschlossen (A519).
 
-**Die Flächenschwellen lesen die Vorausschau** (A182). Der Text von „Heal ahead of incoming damage" sagt:
-„heal thresholds read the HP a member will have when a heal started now lands“. Die Flächenschwellen
+**Die Flächenschwellen lesen die Vorausschau** (A182). Der Text von „Heal ahead of incoming damage" nennt
+jede Zauber- und jede Fähigkeitsschwelle, die der Fläche eingeschlossen. Die Flächenschwellen
 (`HealthAreaAbility`, `HealthAreaSpell`) lesen eigene, vorausberechnete Gruppenwerte
 (`DataCenter.ComputeForecastAreaStats`: Mittel und Streuung, bei mehr als vier Mitgliedern über die vier niedrigsten).
 Die Gruppenwerte ohne Vorausschau (`PartyMembersAverHP` und Geschwister) bleiben unverändert, weil sie viele Leser

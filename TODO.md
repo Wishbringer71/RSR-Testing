@@ -38,14 +38,6 @@ Nächster Schritt: alle Tabellen am selben Stand neu rechnen, Stand je Tabelle n
 halten.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### Vorausschau: Text der Einstellung gegen Regel, Linie und GCD-Vorlauf · N
-„While HP holds steady, nothing changes“ gilt nach einem mittleren Treffer nicht; die Linie der Gründe hängt an der
-Schwelle der Einzelzauber, auch für Fähigkeiten mit höherer Schwelle; der GCD-Vorlauf liest einen vollen GCD weiter, als
-der Text sagt.
-Ort: `HealAheadOfDamage`, Gründe der Vorausschau, Vorlauf.
-Nächster Schritt: je Punkt im Loop Text oder Regel angleichen; die Linie für abweichende Schwellen durchspielen.
-Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

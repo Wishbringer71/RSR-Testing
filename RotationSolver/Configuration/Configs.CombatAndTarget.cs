@@ -1163,14 +1163,18 @@ internal partial class Configs
 	// It changes nothing while a party is held steady. The trend is measured net of every
 	// mitigation, barrier and foreign heal, so health that is not falling on balance yields no
 	// look-ahead at all; it appears when the net trend turns downward and grows as it steepens.
+	// After a hit it goes on for a while where another one of the size lately seen would bring the member to the
+	// threshold of the heal that asks (FallGrounds): ending it with the fall loses members in the heal model (concept 08, A1669).
+	// A spell is read one GCD past the next one, as that is when the healer decides again.
 	//
 	// On by default: with the health held steady it is exactly the old behaviour, so it can only
 	// act where health falls. The effect is not proven in play.
 	[Node("healing")]
 	[UI("Heal ahead of incoming damage",
-		Description = "In a fight: heal thresholds read the HP a member will have when a heal started now lands, so "
-			+ "a falling tank is healed a GCD earlier.\nWhile HP holds steady, nothing changes.\nOff: thresholds "
-			+ "read the HP shown now.",
+		Description = "In a fight: spell thresholds read the HP a member will have after the coming GCD, ability "
+			+ "thresholds the HP at the next weave.\nWhile HP holds steady, nothing changes, unless another hit like the "
+			+ "largest of the last 30 s would bring the member to your heal threshold.\nA falling tank is healed a GCD "
+			+ "earlier. Off: thresholds read the HP shown now.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HealAheadOfDamage { get; set; } = true;
 
