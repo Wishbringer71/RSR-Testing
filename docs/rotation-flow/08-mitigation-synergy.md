@@ -2183,7 +2183,7 @@ Belege abgerufen 18.10.2026 (xivapi v2, Blätter `Action` und `Status`, englisch
 | Sanctus-Streckung (A50, A272) | dieselbe Betäubung | Ein wirkender Gegner ist nicht betäubt; liegt die Betäubung des letzten Sanctga schon auf ihm, ist sein Wirken ohnehin gestoppt. Kein Konflikt. |
 | Sanctus-Zurückhaltung für die Barriere des Dunkelritters und bei verlangsamter Gruppe | hält Sanctus zurück | Der Stopp geht vor: Ein laufender Angriff ist sicher, die Gründe der Zurückhaltung sind spätere oder Ressourcen-Gründe (seine Spielweise). |
 | Heilung, Notfall | der GCD des Heilers | Steht ein Mitglied in der kritischen Klasse, gehört der GCD der Heilung. |
-| Fällige Heilung ohne Notfall | derselbe GCD | Betäubung und erwiesener Schlaf gehen vor, ein ungeprüfter Schlaf wartet („Entscheidung“, A1666). |
+| Fällige Heilung ohne Notfall | derselbe GCD | Betäubung und erwiesener Schlaf gehen vor, ein ungeprüfter Schlaf wartet auf die eigene Heilung („Entscheidung“, A1666, A1672). |
 | Wiederbelebung, Swiftcast | der GCD, Spontanzauber | Swiftcast wird nie für den Stopp verbraucht (seine Vorgabe). |
 | Wiederbelebung ohne Swiftcast | derselbe GCD | Der Stopp geht vor: Er verhindert einen Treffer jetzt; die Wiederbelebung verschiebt sich um einen GCD, ihr Ergebnis nicht. |
 | Unterbrechung und Betäubung anderer Spieler | dasselbe Wirken | Annahme über fremde Spieler, kein Grund zu warten; bei unterbrechbarem Wirken sagt die Protokollzeile, dass ein anderer es gewesen sein kann. |
@@ -2227,6 +2227,8 @@ Reinigung, Herausforderung, Wiederbelebung und Heilung. Unter mehreren das Wirke
    (`StunWatch.CanStillBeStunned`, kein Boss) und die Zeit reicht.
 2. *Sonst der Schlaf*, wenn die Zeit reicht. Vor eine fällige Heilung geht er nur, wo der Abbruch erwiesen ist: Ein Schlaf hat diese Aktion schon einmal gestoppt (`SleepInterruptWatch.IsProvenStoppable`, A1666).
    Dass das Spiel ein Wirken als unterbrechbar führt, belegt das nicht: Es sagt nichts über die Immunität der Art gegen Schlaf. Jedes andere Wirken testet er auf einem GCD, den keine Heilung braucht.
+   Braucht heißt beim Heiler: Eine Heilung ist fällig, oder jemand steht in der kritischen Klasse. Bei jedem anderen Job: Seine Rotation wirkte in diesem GCD tatsächlich eine Heilung (`OwnHealGcdGoes`, A1672) – Vercure, Physick, eine Phantomheilung.
+   Schwarzmagier und Piktomant haben keine; ein Verletzter hält ihren Versuch nicht auf, denn ihr GCD heilte ihn nicht, und die gestoppte Fläche schützt ihn.
 
 **Warum die Betäubung vor der Heilung bleibt und der ungeprüfte Schlaf nicht (A1666).** Ausgang aller Stoppversuche des Weißmagiers in den Spuren vom 06. bis 22.12.2026, an den Mitschnitten bestimmt:
 

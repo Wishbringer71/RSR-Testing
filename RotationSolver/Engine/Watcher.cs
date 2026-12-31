@@ -751,7 +751,10 @@ public static partial class Watcher
 			}
 			else if (action.Value.RowId == (uint)ActionID.ProvokePvE)
 			{
-				TankSwapWatch.ProvokeLanded();
+				foreach (var effect in set.TargetEffects)
+				{
+					TankSwapWatch.ProvokeLanded(effect.TargetID);
+				}
 			}
 
 			if (Service.Config.InDebug)

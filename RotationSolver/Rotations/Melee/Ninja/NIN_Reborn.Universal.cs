@@ -2,7 +2,8 @@ namespace RotationSolver.Rotations.Melee.Ninja;
 
 public sealed partial class NIN_Reborn
 {
-	protected override bool BurstMedicineWindow => InTrickAttack;
+	// Under Ten Chi Jin the game lets only ninjutsu through.
+	protected override bool BurstMedicineWindow => InTrickAttack && NoNinjutsu;
 
 	/// <summary>
 	/// Whether RSR opens the window at all: Trick Attack or Kunai's Bane learned, switched on and the burst on, and a

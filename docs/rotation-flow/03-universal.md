@@ -1322,9 +1322,12 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     - *Erst der eigene Verstärker, dann die Tinktur:* Ist ein eigener Verstärker im selben Webfenster fällig, geht er vor;
       jede Verspätung schöbe ihn über den ganzen Kampf, und die Tinktur deckt ihn mit 30 s auch einen Platz später.
       Deshalb wartet sie beim Mönch auf Riddle of Fire hinter Brotherhood, beim Gelehrten auf ein bereites Chain
-      Stratagem, beim Schwarzmagier auf bereite Ley Lines, und Weißmagier und Astrologe trinken unter Presence of Mind und
+      Stratagem, beim Schwarzmagier auf Ley Lines, die jetzt gehen (auch die letzte Ladung, wo die Rotation sie ausgibt, A1672), und Weißmagier und Astrologe trinken unter Presence of Mind und
       Divination, nicht davor. Ausgenommen sind Viper und Tänzer: Serpent's Ire hebt den Schaden nicht, und im Tanz
       der Komplexen Choreographie gibt es keinen Platz zum Trinken; beide trinken bis 5 s davor.
+    - *Nur mit einem Gegner in Reichweite* (`HasHostilesInMaxRange`, A1672): Ist der Boss mitten im Burst nicht angreifbar, liefen die
+      30 s in der Pause ab. Gefragt ist die größte Reichweite des Jobs, nicht die Nahkampfreichweite: Ein Nahkämpfer, der kurz ausweicht,
+      trinkt gerade dann, ohne einen Angriff zu verschieben. Beim Ninja geht sie nicht unter Ten Chi Jin; der Wirktext lässt dort nur Ninjutsu zu.
     - *Optionen:* (0) Je Rotation ein eigener Aufruf: Acht Jobs riefen erst nach allen Angriffsfähigkeiten (Schnitter, Samurai,
       Paladin, Krieger, Rotmagier, Piktomant, Beschwörer, Weiser), der Gelehrte am Ende seiner eigenen, sieben schon vor Abwehr und Heilung (Dragoon,
       Mönch, Ninja, Viper, Tänzer, Weißmagier, Astrologe); richtig standen nur die übrigen. (A) Jeden Aufruf an den Anfang
@@ -6019,6 +6022,8 @@ einzeln und nie gespeichert (`Config.SetTemporary`, `Config.ClearTemporarySettin
   - Ist BossMods Bewegung angehalten (`AI.IsMovementPaused`), öffnet RSR nichts und nennt den Grund.
   - Die Bewegung in die Seite verlangt, dass der GCD deinem gewählten Ziel gilt: BossMod liest das Ziel vom Client, nicht von RSR, und
     führte dich sonst um einen anderen Gegner. Das gilt für jede Fassung von BossMod.
+  - Lehnt BossMod die Bewegungsart oder die Seite ab (ein anderer Name in einer neuen Fassung), endet die Bewegung in die Seite für
+    dieses Ziel (A1672). RSR fragte sonst in jedem Bild erneut, schaltete dabei Werte um und füllte die Spur.
 - *Optionen:* nichts tun (beide Bewegungen fallen mit der nächsten Fassung weg; der Zähler tötet wie unter N); die KI dauernd einschalten
   (deine Wahl, nicht die von RSR); Bewegungsart „Full“ auch für Positionals (weicht im Fenster aus und folgt dem Ziel: mehr Bewegung als
   gewollt); je Bewegung die passende Bewegungsart – gewählt.

@@ -45174,6 +45174,35 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Regelvergleich:* Reihenfolge der Regeln unverändert. Neu ist eine kleine Wirkung der Fähigkeiten bei vollen Ladungen neben der Flächenregel (24.000 Kämpfe): 1,2 ± 0,5 Tote weniger von 74 bei Treffern auf zwei bis sechs Mitglieder, im Raid 0,3 Heilzauber weniger, sonst nichts. Nicht gebaut, weil die Heilung über der eingestellten Schwelle ginge.
 *Prüfgrad:* Modell (Selbsttest), eine Gegenprobe an Mitschnitten. Kein Code des Plugins geändert, im Kampf ändert sich nichts.
 
+### A1672 · Code-Review der Etappe seit 7.5.8.33+wsh1 durch drei unabhängige Leser: neun Befunde behoben (31.12.2026)
+
+*Umfang:* C#-Diff 4753f6ab9..569bf15ef, geteilt in Heilregeln, Tankregeln, Schaden und Kern; jeder Hunk jedes Teils gelesen, nur lesend, ohne Zwischenstand. Jeder Befund danach am Code nachgelesen. Nicht verfolgt: im Teil „Schaden und
+Kern“ die Aufrufer der Dateien, die zu den Tankregeln gehören (im Teil „Tankregeln“ gelesen), und bei den Jobs außer Beschwörer, Schwarzmagier, Ninja, Tänzer, Mönch, Dragoon, Viper und Schnitter mehr als Hunk und Tinkturfenster.
+A1671 ändert keinen Plugin-Code.
+
+*Behoben, nach Wirkung im Kampf:*
+- *Tankwechsel vergessen (mittel, seit A1616):* `ProvokeLanded` fragte nicht, wen die Herausforderung traf. Nach dem Wechsel schlägt ein neuer Gegner einen Heiler, RSR provoziert ihn, und der Boss kam nie mehr von selbst zurück; der Co-Tank nahm jeden weiteren
+  Tankbuster. Jetzt zählt nur eine Herausforderung an den abgegebenen Gegner.
+- *Beschwörer verliert Exodus und Sunflare (mittel):* Hielt RSR Searing Light für eine von BossMod angekündigte Pause zurück, stand seine Abklingzeit auf null, und beide Abschlüsse warteten auf einen Buff, der erst nach der Pause kam: 2500 Potenz verfallen.
+  Das Ende der Pause zählt jetzt als Rückkehr. Dasselbe, wo die Kopie eines anderen Beschwörers auf einem Mitglied steht, ohne den Spieler erreicht zu haben.
+- *Schlafversuch ohne eigene Heilung gesperrt (mittel, seit A1666):* Schwarzmagier und Piktomant schläferten ein ungeprüftes Wirken nicht mehr ein, solange jemand Heilung brauchte, obwohl sie keine wirken. Außer beim Heiler entscheidet jetzt,
+  ob die Rotation in diesem GCD eine Heilung wirkte.
+- *Tinktur vor der letzten Ladung Ley Lines (niedrig bis mittel):* Das Fenster fragte ohne die Freigabe der letzten Ladung, mit der die Rotation drückt.
+- *Tinktur ohne Gegner (niedrig):* Der gemeinsame Platz in der Kette fragte nicht, ob ein Gegner in Reichweite steht; Schwarzmagier, Gelehrter, Barde, Maschinist, Dunkelritter und Revolverklinge hatten das vorher über ihren Angriffszweig. Jetzt gilt es für alle, an der größten Reichweite des Jobs.
+- *Einziger Verletzter unter starker Heilminderung (niedrig, seit A1609):* `HPNotFull` las die Gruppenwerte der Flächenheilung, die ihn voll zählen; auch die Einzelheilung blieb aus.
+- *Abgelehnte BossMod-Einstellung (niedrig):* Die Bewegung in die Seite fragte in jedem Bild erneut und schrieb jedes Mal in die Spur. Eine Ablehnung beendet sie für dieses Ziel. Ob eine Fassung von BossMod einen der drei Namen ablehnt, ist unbelegt.
+- *Tinktur unter Ten Chi Jin (niedrig):* die Sperre des alten Platzes wiederhergestellt; der Wirktext (xivapi, 31.12.2026) lässt dort nur Ninjutsu zu.
+- *Beschwörung „zurückgehalten“ beim Pull (niedrig):* Die Uhr lief durch die Pause; sie beginnt jetzt mit dem Kampf.
+
+*Geprüft, kein Defekt:* Göttlicher Segen im Countdown ohne Tank – `FindTankTarget` findet dann niemanden, und beide Zauber bleiben aus; ohne Tank ist vor dem Pull nicht bestimmt, wen der erste Treffer trifft.
+
+*Falsifikation:* (1) *Kein Defekt:* für keinen der neun haltbar; jeder Pfad ist am Code gelesen. (2) *Behebung falsch:* Die Tinktur wartet auf einen Gegner und verpasste das Fenster – ohne Gegner gibt es keins zu treffen; die Reichweite ist die größte
+des Jobs, ein ausweichender Nahkämpfer trinkt weiter. `OwnHealGcdGoes` fragt die Rotation vorab und wählt Ziele; der Heilpfad fragt danach erneut und überschreibt sie. (3) *Ausgeliefert, und nichts ändert sich:* Tankwechsel und Pause sind
+seltene Lagen; der Schlafversuch zeigt sich an Schwarzmagier und Piktomant in den Tiefen Gewölben.
+
+*Prüfgrad:* statisch, Build, Prüfskripte; die Behebungen selbst hat kein unabhängiger Leser gesehen. Stellen: `TankSwapWatch.cs`, `Watcher.cs`, `SMN_Reborn.SearingLight.cs`, `SMN_Reborn.Aetherflow.cs`, `CustomRotation_GCD.AreaDamage.cs`, `DataCenter.Universal.cs`,
+`PositionalMove.cs`, `CustomRotation_Items.BurstMedicine.cs`, `BLM_Reborn.Universal.cs`, `NIN_Reborn.Universal.cs`. Konzepte 01, 03, 07, 08, 09, 12.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -391,14 +391,15 @@ internal static partial class TankSwapWatch
 	}
 
 	/// <summary>
-	/// The player's Provoke went out. Pressed before the co-tank took his tankbuster it is the player's own choice, not an
-	/// enemy the swap failed to move (A1616).
+	/// The player's Provoke reached <paramref name="target"/>. On the enemy handed over, before the co-tank took his
+	/// tankbuster, it is the player's own choice, not an enemy the swap failed to move (A1616). On any other the swap goes on:
+	/// forgotten there, the boss never came back by itself (A1672).
 	/// </summary>
-	public static void ProvokeLanded()
+	public static void ProvokeLanded(ulong target)
 	{
 		lock (_gate)
 		{
-			if (!_holderTookBuster)
+			if (!_holderTookBuster && _swappedAway?.Source == target)
 			{
 				_swappedAway = null;
 			}

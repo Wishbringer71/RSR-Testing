@@ -250,7 +250,11 @@ Phase und verfallen erst mit ihr, ihre Abklingzeit hängt an der Beschwörung. D
 - Burst ist an, Searing Light ist eingeschaltet, kein Searing Light läuft, und diese Demi ist ein Zündfenster;
 - der Buff kommt so zurück, dass danach noch zwei GCDs der Demi bleiben – vier Einschiebeplätze für ihn, Enkindle und
   Astral Flow, einer als Reserve;
-- der Gegner überlebt die Rückkehr und diese zwei GCDs, und der Buff wird nicht für den nächsten Kampf aufgehoben.
+- der Gegner überlebt die Rückkehr und diese zwei GCDs, und der Buff wird nicht für den nächsten Kampf aufgehoben;
+- der Buff wird nicht länger zurückgehalten, als die Demi Platz lässt (A1672). Hält RSR ihn für eine angekündigte Pause (Konzept 03, „K1,
+  erster Schritt – Grundlagen“, `DowntimeHold.HeldFor`), zählt deren Ende als Rückkehr: Der Boss verschwindet 5 s nach Solar, der Buff geht
+  erst danach, und Exodus und Sunflare fielen sonst mit der Demi aus – 2500 Potenz für 125. Steht der Buff eines anderen Beschwörers auf
+  einem Mitglied, ohne dich erreicht zu haben, kommt deiner ebenso wenig; die Abschlüsse und die Tinktur gehen gleich.
 
 *Bilanz:* In Solar 2500 Potenz unter 5 %, also 125 Potenz eigener Schaden je solcher Phase, in Bahamut 90, in Phoenix 65. *Preis:* Stirbt
 der Beschwörer oder verliert er das Ziel in den Sekunden des Wartens, verfallen beide Abschlüsse; das Warten dauert

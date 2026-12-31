@@ -13,7 +13,8 @@ public sealed partial class SMN_Reborn
 	/// <param name="burstSummon">Summon Solar Bahamut, below its level Summon Bahamut.</param>
 	private static bool BurstSummonHeldElsewhere(IBaseAction burstSummon)
 	{
-		if (!burstSummon.Cooldown.HasOneCharge)
+		// Counted from the pull: ready through a break, it would look held at the first GCD (A1672).
+		if (!InCombat || !burstSummon.Cooldown.HasOneCharge)
 		{
 			_burstSummonReadySince = 0;
 			return false;

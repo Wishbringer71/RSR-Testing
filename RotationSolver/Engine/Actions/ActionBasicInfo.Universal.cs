@@ -447,7 +447,7 @@ public readonly partial struct ActionBasicInfo
 	/// reaches carries the same damage buff from another, or is about to. The player does not carry it when he was dead or out of
 	/// range as it went out, and his own copy would replace it on everyone else. By the same lead as on the player himself.
 	/// </summary>
-	private readonly bool ReplacesBuffOnMember()
+	internal readonly bool ReplacesBuffOnMember()
 	{
 		var setting = _action.Setting;
 		if (setting.StatusFromSelf || IsRealGCD || !GivesDamageBuff(setting) || !ActionTooltip.ReachesParty(AdjustedID))

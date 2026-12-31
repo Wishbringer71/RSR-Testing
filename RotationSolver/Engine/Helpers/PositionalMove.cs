@@ -290,7 +290,15 @@ internal static class PositionalMove
 
 		if (!Walks(window.Side))
 		{
+			// Without presets a refusal takes the AI back and stands until BossMod names its settings otherwise; asked every
+			// frame, each time setting and clearing the others, it would also fill the trace.
+			Close("BossMod did not take the side");
 			TraceWhyNot("BossMod did not take the side");
+			if (!BossModIpc.HasPresets)
+			{
+				_ = _stoppedTargets.Add(window.Target);
+			}
+
 			return;
 		}
 

@@ -2345,6 +2345,10 @@ Zwei Lagen halten es an (A1615):
 
 Ist deine Haltung aus, geht sie vor der Herausforderung an, wie bei jeder automatischen Herausforderung.
 
+*Nur eine Herausforderung an den abgegebenen Gegner selbst beendet den Wechsel vorzeitig* (A1672): Holst du ihn vor dem Tankbuster des
+Co-Tanks zurück, ist das deine Wahl. Geht sie an einen anderen – ein neuer Gegner schlägt einen Heiler, und RSR provoziert ihn –, läuft
+der Wechsel weiter; sonst käme der Boss nie von selbst zurück, und der Co-Tank nähme jeden weiteren Tankbuster.
+
 Warum erst nach seinem Tankbuster: Ein Wechsel folgt dem Takt der Tankbuster. Früher zurückgeholt, nähmst du den
 nächsten selbst, und die Abklingzeiten, die der Co-Tank dafür bereithält, blieben ungenutzt; der Gegner drehte
 einmal mehr als nötig. Legt der Tankbuster eine Verwundbarkeit, wechseln sich die Treffer damit im Takt ab: Du nimmst den

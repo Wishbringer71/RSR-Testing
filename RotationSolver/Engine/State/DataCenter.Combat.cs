@@ -270,7 +270,7 @@ internal static partial class DataCenter
 		}
 	}
 
-	public static bool HPNotFull => PartyMembersMinHP < 1;
+	public static bool HPNotFull => PartyMembersMinHP < 1 || AnyMemberToHeal();
 
 	public static uint CurrentMp
 	{

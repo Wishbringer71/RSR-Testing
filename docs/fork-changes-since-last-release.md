@@ -73,6 +73,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   A measured tankbuster now calls for one only if it would leave him about to fall.
 - **An untested sleep no longer goes ahead of a heal.** To stop an enemy's cast, a healer or caster slept it before a heal that was due, even where nobody knew whether sleep works on it.
   Now only a cast a sleep has stopped before goes ahead of the heal; others are tried on a free GCD. Holy's stun keeps its place.
+  A job without a heal of its own, as Black Mage or Pictomancer, tries it at once.
 - **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there
   loses stacks for good. In a fight Druochole now goes out as soon as three stand: on the most hurt member, or on yourself while
   you are short of MP. Before an announced area attack it waits until the hit has landed.
@@ -190,6 +191,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   Summoner, Sage and Scholar drank only when no attack ability was left, and part of its 30 seconds fell behind the burst.
   Dragoon, Monk, Ninja, Viper, Dancer, White Mage and Astrologian drank ahead of mitigation and heals; those now go first. An
   own damage buff due in the same weave also goes first: Riddle of Fire, Chain Stratagem, Ley Lines, Divination.
+  With no enemy in reach it waits.
 - **Summoner: Searing Light goes right behind the summon, and no summon waits for it.** It went ahead of Solar Bahamut and lay over
   the summon's own GCD, which deals no damage. Now it is up before the first Umbral Impulse and covers a second primal GCD
   behind the demi. With a faster GCD the summons keep their pace; when the buff comes back while the demi stands, Enkindle

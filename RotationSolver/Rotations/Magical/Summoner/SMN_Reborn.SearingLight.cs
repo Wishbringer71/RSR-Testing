@@ -79,7 +79,9 @@ public sealed partial class SMN_Reborn
 	/// <summary>
 	/// Concept 12, "Kommt der Buff erst in der laufenden Demi zurück": whether Searing Light goes later in the demi that stands, so
 	/// that Enkindle and Astral Flow wait for it - 2500 potency in Solar, of which the buff adds 125. Only while two GCDs of the
-	/// demi are left after it, room for the buff and both of them, and only on an enemy that lives that long.
+	/// demi are left after it, room for the buff and both of them, and only on an enemy that lives that long. A buff held for an
+	/// announced downtime comes back with its end, and one that would replace another Summoner's copy on a member not in this
+	/// demi: waiting for either lost both finishers or the tincture's phase (A1672).
 	/// </summary>
 	private bool SearingLightComesInThisDemi
 	{
@@ -90,11 +92,11 @@ public sealed partial class SMN_Reborn
 				return false;
 			}
 
-			var back = SearingLightPvE.Cooldown.RecastTimeRemainOneChargeRaw;
+			var back = Math.Max(SearingLightPvE.Cooldown.RecastTimeRemainOneChargeRaw, DowntimeHold.HeldFor(SearingLightPvE));
 			var roomBehindIt = WeaponTotal + WeaponTotal;
 			return back <= SummonTimeRaw - roomBehindIt
 				&& !(AttackTarget?.GetTTK() < back + roomBehindIt)
-				&& !SearingLightPvE.HeldForTheNextFight(AttackTarget);
+				&& !SearingLightPvE.HeldForTheNextFight(AttackTarget) && !SearingLightPvE.Info.ReplacesBuffOnMember();
 		}
 	}
 

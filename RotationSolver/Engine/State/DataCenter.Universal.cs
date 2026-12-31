@@ -26,6 +26,24 @@ namespace RotationSolver.Engine.State;
 internal static partial class DataCenter
 {
 	/// <summary>
+	/// Whether a member who takes healing lacks HP. The party figures count one under a strong heal-lowering status as full,
+	/// because an area heal brings him nothing; a single heal may still (concept 07, "Heilung, die nur geschwächt ankommt", A1672).
+	/// </summary>
+	private static bool AnyMemberToHeal()
+	{
+		foreach (var member in PartyMembers)
+		{
+			if (member != null && member.IsValid() && member.GameObjectId != 0
+				&& GetPartyMemberHPRatio(member) is > 0f and < 1f && !member.HealingDoesNothing())
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// Drops a command for <paramref name="actionId"/> (its row id or the id it is adjusted to); whether there was one. A
 	/// ground-target circle the player cancels takes with it the command RSR made from the same intercepted press, which
 	/// RSR would otherwise place itself (concept 03, "Zielkreis von Hand: RSR drückt nicht dazwischen", A1204).

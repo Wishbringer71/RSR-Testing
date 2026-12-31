@@ -2105,7 +2105,9 @@ Regeneration (1 % der maximalen LP). Dazwischen schließt Heilung das ganze Defi
 bringt eine Gruppe mit halbem Durchlass auf 40 %; sie braucht doppelt so viele Flächenheilungen wie sonst, und die erste
 geht so früh wie sonst. Ein mit dem Durchlass gekürztes Defizit läse 70 %, und die Heilung käme erst nach dem nächsten
 Treffer. Maßstab ist die stärkste Flächenheilung, nicht die stärkste Heilung überhaupt: Benediktion heilt das ganze
-Maximum, und 2 % davon lägen über einem Tick, obwohl von einer Flächenheilung nichts ankommt. Das gilt für die Gruppenmittel der Flächenschwellen (`ComputePartyHpStats`,
+Maximum, und 2 % davon lägen über einem Tick, obwohl von einer Flächenheilung nichts ankommt. Ob überhaupt geheilt
+wird (`DataCenter.HPNotFull`), fragt dagegen nach jedem Mitglied, das eine Heilung annimmt (`AnyMemberToHeal`, A1672): Ist der stark
+Geschwächte als Einziger verletzt, bliebe sonst auch die Einzelheilung aus, die ihm noch etwas bringt. Das Gewicht im Mittel gilt für die Gruppenmittel der Flächenschwellen (`ComputePartyHpStats`,
 `ComputeForecastAreaStats`, damit auch `PartyMembersAverHP` und die übrigen Gruppenwerte für Heilungen), für die
 Zahl der Mitglieder unter der Einzelschwelle, ab der eine Flächenheilung kommt (mehr als zwei), und für den Bedarf im
 Radius einer Flächenheilung um den Wirkenden. Eine gezielte Flächenheilung wie Vitaga folgt der Flächenflagge. Wo

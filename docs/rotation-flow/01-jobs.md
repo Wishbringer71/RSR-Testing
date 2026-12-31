@@ -1753,7 +1753,8 @@ während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem S
   (Bewegung, ein Gegner außer Reichweite, eine andere Regel), und die Ladungen gehen. Ohne dieses Ende wartete die
   Leiste unbegrenzt: Energy Drain verlangt sie leer, also stünden Miasma-Nova (Necrotize), Schwäre (Fester) und Energy
   Drain zugleich still. *Im Kampf:* höchstens ein GCD Warten über die Bereitschaft der Beschwörung hinaus, danach zwei
-  Miasma-Nova und Energy Drain wie ohne Rücklage.
+  Miasma-Nova und Energy Drain wie ohne Rücklage. Gezählt wird ab Kampfbeginn (A1672): Eine Beschwörung, die durch die Pause bereitstand,
+  gälte sonst schon beim Pull als zurückgehalten, und Searing Light ginge ihr dort voraus.
   *Optionen:* (0) Nullvariante: kein Ende – die Leiste wartet, bis das Fenster kommt, und Miasma-Nova, Schwäre und
   Energy Drain stehen still. (A) Gebaut: ein GCD nach der Bereitschaft der Burst-Beschwörung. (B) Ein Ende erst mit der
   Bereitschaft von Energy Drain: Bis dahin stünden dieselben drei Aktionen still, und Energy Drain fiele um so viel

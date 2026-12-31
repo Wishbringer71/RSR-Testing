@@ -5880,8 +5880,8 @@
    "reason": "The threshold every other party damage buff of 20 s already carries (Battle Litany, Embolden, Divination, Brotherhood, Chain Stratagem): half its duration. Below it the buff covers less than half of its window here and a whole one in the next fight. The player can change it per action."
   },
   {
-   "file": "RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.cs",
-   "code": "var useCharge = UseBothLeyLinesCharges || GroupBurstWindow || CombatElapsedLess(15);",
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.Universal.cs",
+   "code": "private bool SpendsLastLeyLines => UseBothLeyLinesCharges || GroupBurstWindow || CombatElapsedLess(15);",
    "values": [
     "15"
    ],
