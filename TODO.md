@@ -46,14 +46,6 @@ Ort: `HealAheadOfDamage`, Gründe der Vorausschau, Vorlauf.
 Nächster Schritt: je Punkt im Loop Text oder Regel angleichen; die Linie für abweichende Schwellen durchspielen.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### Glockenspiel: zweiter Druck, während Treffer der Serie ausstehen · N
-Steht die Gruppe nach der ersten Auslösung unter der Flächenschwelle, tauscht der zweite Druck die übrigen Stapel zu je
-400 gegen je 200, obwohl die Serie weiterläuft.
-Ort: zweiter Druck auf dem Weg der Flächenheilung (Weißmagier).
-Nächster Schritt: an den Spuren zählen, wie oft der Druck in eine laufende Serie fiel; Bedingung „keine Auslösung steht
-aus“ im Loop prüfen.
-Konzept 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“.
-
 ### HP-Trank vor jedem Tankbuster · N
 Mit „Use HP potions“ an trinkt der Notfallzweig vor jedem Tankbuster, der den Spieler erreicht, sobald die Heilmenge
 fehlt, gleich wie groß der Treffer ist; der Trank sperrt Tinktur und Phönixfeder für seine Abklingzeit.

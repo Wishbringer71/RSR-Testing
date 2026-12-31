@@ -25,13 +25,10 @@ public partial class CustomRotation
 			return false;
 		}
 
-		foreach (var member in DataCenter.PartyMembers)
+		if (DataCenter.AnyMemberCritical())
 		{
-			if (member != null && !member.IsDead && member.IsInCriticalClass())
-			{
-				busy = "a party member is in the critical class";
-				return false;
-			}
+			busy = "a party member is in the critical class";
+			return false;
 		}
 
 		busy = string.Empty;

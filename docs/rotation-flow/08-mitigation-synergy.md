@@ -743,6 +743,14 @@ Abklingzeit 180 s.
   fort); die Streckung nach Linderung läuft bis zu deren Ende. Beides folgt seinem Ablauf vom 24.10.2026 und seinem
   Vorschlag vom 23.10.2026 (lohnt nur, solange der Gruppe so viel fehlt – gemessen an seinen Flächenschwellen statt an
   einer neuen Zahl).
+- *Der zweite Druck wartet, solange die Glocke noch Auslösungen einer gelernten Serie bekommt* (`HitSeries.TriggersLeft`, A1663), außer ein Mitglied steht in der kritischen Klasse oder fällt nach dem Verlauf seiner Gesundheit, bevor eine
+  Heilung es erreicht. Jeder ausstehende Treffer heilt mit seinem Stapel 400 statt 200, und der nächste kommt spätestens nach dem gelernten Abstand der Serie. Bleibt er aus, gilt die Serie nach diesem Abstand als vorbei, und der Druck
+  geht. Die Gruppe steht so lange unter seiner Flächenschwelle; die übrigen Flächenheilungen laufen weiter, als nächste Refugium.
+  - *Gemessen* (29 Mitschnitte vom 01. bis 24.12.2026, alle Weißmagier darin): Nach 17 von 93 zweiten Drücken traf dieselbe Gegneraktion den Weißmagier innerhalb der Glockendauer weiter, zusammen 54-mal; zwei fielen in Serien mit
+    16 und 17 weiteren Treffern. Bis zum 16.12. stammen die Drücke in den Spuren aus der erneuten Wahl der Glocke (Konzept 03, „Folgeaktion auf demselben Knopf“); ab dem 19.12. sind es 4 von 23 mit 7 weiteren Treffern. Die übrigen Drücke
+    fielen nach dem letzten Treffer oder ohne Serie; an ihnen ändert die Regel nichts.
+  - *Gegenthese – die Gruppe braucht die 800 Potenz jetzt:* Unter der Flächenschwelle (Voreinstellung 75 %) ist niemand in Gefahr; wer es ist, hebt das Warten auf. Eine Auslösung bringt nach höchstens einem Serienabstand die Hälfte
+    dessen, was der Druck sofort brächte, und die Stapel danach bringen das Doppelte.
 - *Mit „Limit Liturgy Of The Bell to multihit party stacks"* (ab Werk aus; bei ihm an, belegt durch die Reihenfolge der Ablehnungen
   am 22.10.2026, A335) geht Glockenspiel auf einen Mehrfach-Sammelmarker, dann vor allen anderen; erkannt werden die
   Markerpfade in `MultiHitSharedPaths`. Dazu kommen zwei Fälle, je eine Option, ab Werk an (seine Entscheidung vom

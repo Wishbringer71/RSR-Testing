@@ -45086,6 +45086,17 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Prüfgrad:* Rechnung, statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
 *Vorhersage:* Eine Zeile der Vorausheilung in `DefenseTrace.log` mit einem Trefferanteil ab 85 % nennt ein Mitglied, das ohne Heilung gestorben wäre oder mit voller Gesundheit über 15 % bliebe.
 
+### A1663 · Glockenspiel: der zweite Druck wartet auf den Rest der Serie (31.12.2026)
+
+*Frage:* Unter der Flächenschwelle löst der zweite Druck die übrigen Stapel zu je 200 aus, obwohl jeder weitere Treffer einer laufenden Serie mit 400 je Stapel heilt.
+*Messung:* `bell.py` (Notizordner) über alle 29 Mitschnitte vom 01. bis 24.12.2026, 238 Glocken, 93 zweite Drücke aller Weißmagier darin. Nach 17 Drücken traf dieselbe Gegneraktion weiter (54 Treffer mit mindestens 1 s Abstand); ab dem 19.12. nach 4 von 23 (7 Treffer). Die Drücke bis zum 16.12. kamen überwiegend aus der erneuten Wahl der Glocke, die Konzept 03 schon ausschließt; der verbleibende Nutzen ist deshalb der kleinere der beiden Werte.
+*Regel:* `WHM_Reborn.SecondPressWaits`: warten, solange `HitSeries.TriggersLeft` Auslösungen nennt, außer ein Mitglied steht in der kritischen Klasse oder fällt vor der nächsten Heilung. Das Warten endet mit dem gelernten Serienabstand von selbst.
+*Verworfen:* eine eigene Option (die Wartezeit ist auf den Serienabstand begrenzt und fällt bei Gefahr weg); nur bei mindestens zwei ausstehenden Treffern warten (schon einer heilt doppelt).
+*Preis:* Refugium geht während der Serie auf dem Weg der Flächenheilung früher.
+*Nebenbei:* Die Frage „steht ein Mitglied in der kritischen Klasse“ stand als eigene Schleife an vier Stellen; sie lesen jetzt `DataCenter.AnyMemberCritical`.
+*Vorhersage:* Die Zeile „second press of the bell waits“ steht in `DefenseTrace.log` nur, wenn danach derselbe Angriff wieder trifft oder binnen des Serienabstands der Druck folgt.
+*Prüfgrad:* Mitschnitte, statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

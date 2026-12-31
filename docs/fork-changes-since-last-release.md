@@ -112,6 +112,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   his defence as if nobody healed him.
 - **Before a huge raidwide, mitigation goes ahead of a heal that would change nothing.** "Heal ahead of an announced area cast" healed a member at 95 % before a 90 % hit
   and took the first weave from the mitigation. It now heals first only where full health keeps the member out of danger or alive.
+- **The second press of Liturgy of the Bell waits for the rest of a series.** Pressed between two hits, the bell gave 200 per stack instead of the 400 each
+  further hit would have healed. It still goes at once when a member is about to fall.
 - **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there
   loses stacks for good. In a fight Druochole now goes out as soon as three stand: on the most hurt member, or on yourself while
   you are short of MP. Before an announced area attack it waits until the hit has landed.

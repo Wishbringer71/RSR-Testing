@@ -112,7 +112,7 @@ internal static partial class TargetUpdater
 
 		// A574, A1365: the heal of a member about to die saves a life now, the cleanse only when the status runs out. One
 		// GCD per bearer and one in reserve have to be left for the cleanses that save a life.
-		if (lethal != null && (nothingAsked || !AnyMemberCritical()
+		if (lethal != null && (nothingAsked || !DataCenter.AnyMemberCritical()
 			|| lethalLeft - DataCenter.DefaultGCDRemain <= (lethalCount + 1) * DataCenter.DefaultGCDTotal))
 		{
 			return lethal;
@@ -123,25 +123,12 @@ internal static partial class TargetUpdater
 			return null;
 		}
 
-		if ((worse ?? held) is { } urgent && !AnyMemberCritical())
+		if ((worse ?? held) is { } urgent && !DataCenter.AnyMemberCritical())
 		{
 			return urgent;
 		}
 
 		return nothingAsked ? listed ?? worse ?? held ?? other : null;
-	}
-
-	private static bool AnyMemberCritical()
-	{
-		foreach (var member in DataCenter.PartyMembers)
-		{
-			if (member != null && !member.IsDead && member.IsInCriticalClass())
-			{
-				return true;
-			}
-		}
-
-		return false;
 	}
 
 	private static void TraceSpiked(IBattleChara enemy)

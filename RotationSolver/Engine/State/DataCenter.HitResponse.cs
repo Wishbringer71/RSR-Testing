@@ -602,6 +602,24 @@ internal static partial class DataCenter
 		return false;
 	}
 
+	/// <summary>
+	/// Whether a living party member is in the critical class (<see cref="ObjectHelper.IsInCriticalClass(IBattleChara)"/>):
+	/// what may otherwise wait does not.
+	/// </summary>
+	internal static bool AnyMemberCritical()
+	{
+		var party = PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			if (party[i] is { IsDead: false, MaxHp: > 0 } member && member.IsInCriticalClass())
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private static bool AnnouncedHitDropsBelow(float threshold, bool unprotectedOnly, bool healHelps, out string who)
 	{
 		return HitDropsBelow(AnnouncedAreaShare, threshold, unprotectedOnly, healHelps, out who);

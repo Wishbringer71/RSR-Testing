@@ -119,7 +119,7 @@ internal static class MovementLock
 			// Improvisation's regen stays after a break, and a member in the critical class needs it at once.
 			if (channel.Finish is { } finish)
 			{
-				if (MemberCritical())
+				if (DataCenter.AnyMemberCritical())
 				{
 					return false;
 				}
@@ -259,19 +259,6 @@ internal static class MovementLock
 		=> channel.Party is not null ? Math.Min(left, AnnouncedPartyHitIn(out _))
 			: channel.Finish is not null ? Math.Min(left, ActionHelper.AbilityWindowFor((uint)channel.Action))
 			: left;
-
-	private static bool MemberCritical()
-	{
-		foreach (var member in DataCenter.PartyMembers)
-		{
-			if (member != null && !member.IsDead && member.MaxHp > 0 && member.IsInCriticalClass())
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
 
 	// Seconds until the next announced hit on the party: BossMod's raidwide, or a listed area cast under way - a helper's
 	// too (A750). The caster is that of the first such cast unless BossMod names a raidwide more than a GCD before it.

@@ -65,16 +65,10 @@ public partial class CustomRotation
 		casts.Sort((a, b) => a.Left.CompareTo(b.Left));
 
 		// A healer's GCD belongs to the member about to die.
-		if (role == JobRole.Healer)
+		if (role == JobRole.Healer && DataCenter.AnyMemberCritical())
 		{
-			foreach (var member in DataCenter.PartyMembers)
-			{
-				if (member != null && !member.IsDead && member.IsInCriticalClass())
-				{
-					SleepInterruptWatch.NoteLapse(null, "a party member in the critical class takes the GCD");
-					return false;
-				}
-			}
+			SleepInterruptWatch.NoteLapse(null, "a party member in the critical class takes the GCD");
+			return false;
 		}
 
 		var sleep = role == JobRole.Healer ? ReposePvE : SleepPvE;

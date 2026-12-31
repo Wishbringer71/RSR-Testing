@@ -123,6 +123,27 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		return HoldForSlow("held - pack slowed", true);
 	}
 
+	/// <summary>
+	/// Whether the second press of Liturgy of the Bell waits: more hits of a learned series are to come, and each heals with
+	/// its stack for twice what the press gives for it (concept 08, "Der zweite Druck wartet", A1663). Not while a member is
+	/// in the critical class or falling before a heal reaches him.
+	/// </summary>
+	/// <remarks>Ends by itself: a series whose next hit stays away longer than its learned gap is over, and the press goes.</remarks>
+	private bool SecondPressWaits()
+	{
+		var left = LiturgyTriggersLeft;
+		var waits = left > 0 && !DataCenter.AnyMemberCritical() && !ObjectHelper.AnyPartyMemberFallingWithinHealWindow();
+		if (waits && !_secondPressWaits)
+		{
+			DefenseTrace.Line($"second press of the bell waits: {left} trigger(s) of the series to come");
+		}
+
+		_secondPressWaits = waits;
+		return waits;
+	}
+
+	private bool _secondPressWaits;
+
 	// The time until a Holy begun with the next GCD has its stun on the enemies: the GCD, the cast, and the delay the
 	// session has measured between the hit and the stun.
 	private static float HolyStunLandsIn(IBaseAction holy) => holy.Info.NeededStatusMargin + StunWatch.LandingDelay(holy.ID);

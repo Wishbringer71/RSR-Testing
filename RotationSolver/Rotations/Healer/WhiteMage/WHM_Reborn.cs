@@ -29,7 +29,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Press Liturgy of the Bell a second time when the party needs an area heal",
 		Tooltip = "In a fight: once the party is below your area-heal thresholds, Liturgy of the Bell is pressed "
-			+ "again, healing with every stack left at once, before Asylum.\nOff: the stacks heal only when the "
+			+ "again, healing with every stack left at once, before Asylum.\nIt waits while more hits of a series are to "
+			+ "come, unless a member is about to fall.\nOff: the stacks heal only when the "
 			+ "bell runs out.")]
 	public bool LiturgySecondPress { get; set; } = true;
 
@@ -357,7 +358,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		// Concept 08: the rest of the bell's stacks pays only while the party lacks that much - read here by the area-heal
 		// path opening at the player's thresholds -, and after a hit that drops the
 		// party it heals at once instead of when the bell runs out. A free oGCD heal ahead of the ones that cost.
-		if (LiturgySecondPress && LiturgyOfTheBellPvE_28509.CanUse(out act, skipAoeCheck: true))
+		if (LiturgySecondPress && LiturgyOfTheBellPvE_28509.CanUse(out act, skipAoeCheck: true) && !SecondPressWaits())
 		{
 			return true;
 		}
