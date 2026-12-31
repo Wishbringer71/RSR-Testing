@@ -45077,6 +45077,15 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* In einem Inhalt mit Begleitgruppe und ausgeschaltetem Schalter steht in `DefenseTrace.log` keine Öffnung der Einzelabwehr mit dem Grund „kein Heiler“, solange der begleitende Heiler lebt.
 *Prüfgrad:* Mitschnitte, statisch, Compile; im Spiel nicht beobachtet.
 
+### A1662 · Vorausheilung nur, wo volle Gesundheit etwas ändert (31.12.2026)
+
+*Lage:* Vor einem angekündigten Treffer ab 85 % der maximalen Gesundheit löste jedes Mitglied unter voller Gesundheit die Vorausheilung aus, auch wenn es voll geheilt ebenso in der kritischen Klasse gelandet wäre. Die Heil-oGCD nahm den ersten Einschub vor der Minderung.
+*Regel:* `AnnouncedHitCallsForHealFirst` fragt zusätzlich, ob volle Gesundheit das Mitglied über der Linie hielte oder einen Treffer überleben ließe, der es jetzt tötet. Sonst geht die Minderung zuerst; danach rechnet die Regel mit dem kleineren Treffer neu.
+*Verworfen:* ein Mindestmaß fehlender Gesundheit (eine feste Zahl ohne Beleg; die neue Bedingung lässt ein fast volles Mitglied nur noch in einem entsprechend schmalen Band auslösen). Minderung immer vor Heilung (nimmt dem Mitglied bei 85 % vor einem Treffer von 90 % den Einschub, der es rettet, wenn nur einer bleibt).
+*Umfang:* 583 gemessene Flächentreffer der gelernten Tabelle (Stand 25.12.2026), 6,9 % ab 85 %.
+*Prüfgrad:* Rechnung, statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+*Vorhersage:* Eine Zeile der Vorausheilung in `DefenseTrace.log` mit einem Trefferanteil ab 85 % nennt ein Mitglied, das ohne Heilung gestorben wäre oder mit voller Gesundheit über 15 % bliebe.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

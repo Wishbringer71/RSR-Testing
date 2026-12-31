@@ -1261,8 +1261,8 @@ internal partial class Configs
 	// On by default: nothing changes for an action whose size has never been measured.
 	[Node("healing")]
 	[UI("Heal ahead of an announced area cast",
-		Description = "In a fight: when an announced area cast would leave a member about to fall, area healing goes "
-			+ "out before it lands.\nIt uses the cast's measured size and counts barriers; an unmeasured cast "
+		Description = "In a fight: area healing goes out before an announced area cast that would leave a member about "
+			+ "to fall, if full health prevents that.\nIt uses the cast's measured size and counts barriers; an unmeasured cast "
 			+ "changes nothing.\nOff: the heal comes after the hit.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HealAheadOfAnnouncedHit { get; set; } = true;

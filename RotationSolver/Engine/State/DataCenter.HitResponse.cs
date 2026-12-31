@@ -160,8 +160,8 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// Whether to heal before the announced area hit lands: it would leave an unprotected member in the critical
-	/// class (<see cref="AnnouncedHitDropsUnprotectedBelow"/> at <c>HealthForDyingTanks</c>), and that member has
-	/// health a heal can restore. <paramref name="who"/> names the first such member.
+	/// class (<see cref="AnnouncedHitDropsUnprotectedBelow"/> at <c>HealthForDyingTanks</c>), and full health would keep him
+	/// out of it, or alive where the hit kills him now. <paramref name="who"/> names the first such member.
 	/// </summary>
 	/// <remarks>
 	/// <para>The second stage: where the current health is below the size of the hit, a heal up to full health
@@ -170,7 +170,8 @@ internal static partial class DataCenter
 	/// barrier of the holds is (A159, A283): a member the hit leaves at a few percent is lost to the next tick, so
 	/// the safe direction is to heal him first. The member is then missing at least one minus the hit's share minus
 	/// that line of his health - forty percent before a 45 % hit at the default line - so the heal lands on health
-	/// he lacks. Only a hit near his whole health leaves little to restore.</para>
+	/// he lacks. Before a hit near his whole health a heal that changes neither line nor survival waits for the
+	/// mitigation, which would lose the first weave to it (A1662).</para>
 	///
 	/// <para>This was asked at the area heal threshold before. A 45 % raidwide crosses 65 % from full health, so
 	/// every area heal went out before it on a full party and healed nobody, direct heals included (A292).</para>
@@ -601,15 +602,18 @@ internal static partial class DataCenter
 		return false;
 	}
 
-	private static bool AnnouncedHitDropsBelow(float threshold, bool unprotectedOnly, bool needsRoom, out string who)
+	private static bool AnnouncedHitDropsBelow(float threshold, bool unprotectedOnly, bool healHelps, out string who)
 	{
-		return HitDropsBelow(AnnouncedAreaShare, threshold, unprotectedOnly, needsRoom, out who);
+		return HitDropsBelow(AnnouncedAreaShare, threshold, unprotectedOnly, healHelps, out who);
 	}
 
 	// Whether a hit of that share would put a living party member below the threshold. The barrier counts here though it does
 	// not in the healing thresholds (A85): against the one hit being cast it is spent and absorbs, while a member at 40 %
 	// behind a shield is still at 40 % once it runs out unspent.
-	private static bool HitDropsBelow(float share, float threshold, bool unprotectedOnly, bool needsRoom, out string who)
+	//
+	// healHelps: only a member whom full health would keep above the threshold, or alive where the hit kills him now. Where
+	// it does neither, the mitigation is the answer, and once it stands the smaller hit is asked again (A1662).
+	private static bool HitDropsBelow(float share, float threshold, bool unprotectedOnly, bool healHelps, out string who)
 	{
 		who = string.Empty;
 		if (share <= 0f)
@@ -622,8 +626,7 @@ internal static partial class DataCenter
 		{
 			var member = party[i];
 			if (member == null || member.IsDead || member.MaxHp == 0
-				|| (unprotectedOnly && !member.IsUnprotectedForHealing())
-				|| (needsRoom && member.CurrentHp >= member.MaxHp))
+				|| (unprotectedOnly && !member.IsUnprotectedForHealing()))
 			{
 				continue;
 			}
@@ -631,10 +634,15 @@ internal static partial class DataCenter
 			// The unprotected reading is the critical class's own footing (IsInCriticalClass): the
 			// forecast effective health, at or below the threshold. The other keeps its original form
 			// for its original readers.
-			if (unprotectedOnly
-				? member.GetForecastEffectiveHp() / (float)member.MaxHp - share <= threshold
-				: member.GetEffectiveHp() / (float)member.MaxHp - share < threshold)
+			var left = ((unprotectedOnly ? member.GetForecastEffectiveHp() : member.GetEffectiveHp()) / (float)member.MaxHp) - share;
+			if (unprotectedOnly ? left <= threshold : left < threshold)
 			{
+				var healed = left + ((member.MaxHp - member.CurrentHp) / (float)member.MaxHp);
+				if (healHelps && healed <= threshold && (left > 0f || healed <= 0f))
+				{
+					continue;
+				}
+
 				who = member.Name.TextValue;
 				return true;
 			}

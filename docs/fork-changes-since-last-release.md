@@ -110,6 +110,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   below. It used to end only once he was already that low.
 - **A companion healer counts as a healer even if you do not heal the companions.** With "Heal and raise party NPCs" off, a tank in a duty with NPC companions spent
   his defence as if nobody healed him.
+- **Before a huge raidwide, mitigation goes ahead of a heal that would change nothing.** "Heal ahead of an announced area cast" healed a member at 95 % before a 90 % hit
+  and took the first weave from the mitigation. It now heals first only where full health keeps the member out of danger or alive.
 - **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there
   loses stacks for good. In a fight Druochole now goes out as soon as three stand: on the most hurt member, or on yourself while
   you are short of MP. Before an announced area attack it waits until the hit has landed.

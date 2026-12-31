@@ -46,13 +46,6 @@ Ort: `HealAheadOfDamage`, Gründe der Vorausschau, Vorlauf.
 Nächster Schritt: je Punkt im Loop Text oder Regel angleichen; die Linie für abweichende Schwellen durchspielen.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### Vorausheilung ohne Wirkung auf die Gefahr · N
-Vor einem Treffer ab 85 % heilt RSR ein Mitglied, das auch voll in der kritischen Klasse landet, und nimmt damit den
-ersten Einschub vor der Minderung; ein Mitglied bei 99 % löst aus.
-Ort: `DataCenter.AnnouncedHitCallsForHealFirst`.
-Nächster Schritt: Bedingung „volle Gesundheit übersteht den Treffer über der Linie“ und ein Mindestmaß im Loop prüfen.
-Konzept 08, „Heilung vor dem angekündigten Treffer“.
-
 ### Glockenspiel: zweiter Druck, während Treffer der Serie ausstehen · N
 Steht die Gruppe nach der ersten Auslösung unter der Flächenschwelle, tauscht der zweite Druck die übrigen Stapel zu je
 400 gegen je 200, obwohl die Serie weiterläuft.

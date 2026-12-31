@@ -627,8 +627,8 @@ beobachtet. Die Abwehr schreibt in `DefenseTrace.log`, warum sie offen steht und
 ## Heilung vor dem angekündigten Treffer
 
 **Vor einem angekündigten, gemessenen Flächentreffer wird geheilt, wenn er ein ungeschütztes Mitglied in
-Gefährdungsklasse 1 brächte und diesem Mitglied Gesundheit fehlt** (`DataCenter.AnnouncedHitCallsForHealFirst`,
-A292). Sonst heilt der Baum erst nach dem Einschlag, an seinen gewohnten Schwellen. Das ist Stufe 2 seiner
+Gefährdungsklasse 1 brächte und die Heilung daran etwas ändert** (`DataCenter.AnnouncedHitCallsForHealFirst`,
+A292, A1662): Mit voller Gesundheit bliebe es über der Linie der Klasse, oder es überlebte einen Treffer, der es jetzt tötet. Sonst heilt der Baum erst nach dem Einschlag, an seinen gewohnten Schwellen. Das ist Stufe 2 seiner
 Vorgabe, wörtlich: „die aktuelle hp liegt unter dem schadenswert. dann waere aber eine heilung sinnvoll bis max
 maxhp." In der Tabelle unter „Die Antwort auf einen eingehenden Treffer" ist das die zweite Zeile; einen Treffer
 unter der aktuellen Gesundheit beantwortet die erste mit Deckung, nicht mit Heilung.
@@ -644,6 +644,13 @@ fehlender Gesundheit — dem Mitglied fehlen mindestens eins minus Trefferanteil
 45-%-Treffer bei der Voreinstellung 15 % also 40 %. Nur ein Treffer nahe seiner ganzen Gesundheit lässt wenig
 aufzufüllen. Ein Mitglied bei voller Gesundheit löst nichts aus; für es sind Barriere und Minderung die
 Antwort, und die Schranke öffnet sie für denselben Treffer.
+
+**Ändert die Heilung nichts, geht die Minderung zuerst** (A1662). Ein Treffer von 90 % lässt einem Mitglied bei 95 % noch 5 %, einem vollen 10 %: beide in der kritischen Klasse, beide am Leben. Die Heilung nähme dort nur den ersten
+Einschub vor der Minderung, die jedem Mitglied 9 % und mehr spart. Liegt die Minderung, rechnet die Regel mit dem kleineren Treffer neu; bringt volle Gesundheit das Mitglied dann über die Linie, wird geheilt. Steht es bei 85 %, geht die
+Heilung zuerst: Ohne sie ist es tot, mit ihr steht es bei 10 %.
+- *Wie oft:* 7 % der 583 gemessenen Flächentreffer nehmen 85 % und mehr (Stand 25.12.2026); nur bei ihnen unterscheidet sich die Reihenfolge.
+- *Ein Mindestmaß fehlender Gesundheit braucht es nicht:* Ein Mitglied bei 99 % löst nur noch aus, wenn sein letztes Prozent die Linie oder das Überleben entscheidet, also bei Treffern in einem Prozent Breite.
+- *Preis:* Vor einem Treffer über der vollen Gesundheit, für den keine Minderung bereit ist, wird nicht mehr geheilt. Heilung rettet dort nach der Messung niemanden; fiele er kleiner aus als je gemessen, fehlte sie.
 
 **Ausgeschlossen: die Heilschwellen der Flaggen als Linie** (`HealthAreaAbility`, `HealthAreaSpell`; A292). Die
 Begründung, sie heile nur, wo der Baum ohnehin heilen würde, einen Cast früher, trägt nicht: Ein 45-%-Raidwide drückt eine Gruppe bei 95 % unter 65 %, also ginge vor jedem
@@ -705,7 +712,7 @@ Heilpfad.
 
 **Die Heil-oGCD nimmt den ersten Einschiebeplatz, die Minderung den nächsten (A140).** Die Regel setzt auch
 `HealAreaAbility`, und der Dispatch fragt Heil-Fähigkeiten vor `DefenseArea`. Das ist Vorgabe 2 in der Reihenfolge, die
-sie verlangt: Die Vorausheilung fällt nur, wenn der Treffer jemanden gefährden würde — genau der Fall, in dem zuerst zu
+sie verlangt: Die Vorausheilung fällt nur, wenn der Treffer jemanden gefährden würde und volle Gesundheit das ändert — genau der Fall, in dem zuerst zu
 heilen ist. Gesichert ist damit die Reihenfolge im Platz; die Bedingung „gemindert nur, wo die Heilung nicht reicht“
 gilt dem laufenden Strom, nicht dem angekündigten Treffer, vor dem gemindert werden muss
 („Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“). Die Minderung eines großen Treffers
