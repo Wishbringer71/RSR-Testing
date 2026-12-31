@@ -347,9 +347,8 @@ public static class SleepInterruptWatch
 	/// area attacks (concept 08, "Ein gegnerisches Wirken stoppen").
 	/// </summary>
 	/// <remarks>
-	/// The interruptible cast is taken as the game marks it, without the melee interrupt's limits (ObjectHelper.CanInterrupt:
-	/// at least 2 s, no cone, no ring, no area under 8 y, and its setting "Interrupt enemy casts", which casters never see):
-	/// the decision checks the time, and the shape does not make a stopped cast less stopped. Whether sleeps have failed on
+	/// The interruptible cast is taken as the game marks it, without the interrupt's setting "Interrupt enemy casts", which
+	/// casters never see (ObjectHelper.CanInterrupt); the decision checks the time. Whether sleeps have failed on
 	/// the action is not read here: a stun stops what a sleep may not.
 	/// The interruptible and the known stoppable cast count only from an enemy in the fight, as for the melee interrupt
 	/// (concept 03, "Unterbrechen, Betäuben, Provozieren: welcher Gegner", A612): an idle enemy aims its cast at nobody, and

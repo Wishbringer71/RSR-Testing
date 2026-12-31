@@ -483,7 +483,7 @@ internal static partial class DataCenter
 	private static byte? _raiseLevel;
 
 	/// <summary>
-	/// Whether the tank's interrupt takes this cast: it lies within the interrupt's limits
+	/// Whether the tank's interrupt takes this cast: it can be interrupted
 	/// (<see cref="ObjectHelper.CanInterrupt"/>, which includes "Interrupt enemy casts"), and Interject is learned at the
 	/// player's level and off cooldown. Every other threatening cast is Low Blow's (concept 08, "Entscheidung").
 	/// </summary>

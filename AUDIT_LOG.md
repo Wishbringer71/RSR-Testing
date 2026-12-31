@@ -45124,6 +45124,16 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* Folgt in `DefenseTrace.log` auf „sleep to stop a cast“ ein Schlaf auf eine Aktion ohne früheren Abbruch, war in diesem Moment keine Heilung fällig; sonst nennt „sleep not cast on“ die Heilung als Grund.
 *Prüfgrad:* Spuren und Mitschnitte, statisch, Compile; die Regel ist im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
 
+### A1667 · Unterbrechung: jede Form und Länge, Stolperfalle nie auf einen Boss (31.12.2026)
+
+*Lage:* `ObjectHelper.CanInterrupt` nahm kein Wirken unter 2 s, keinen Kegel, keinen Ring und keine Fläche unter 8 y. Einen unterbrechbaren Kegel eines Bosses unterbrach deshalb niemand: Haarscharfer Schuss und Zwischenruf blieben bereit, und Tiefschlag geht nicht auf Bosse.
+*Herkunft:* RotationSolver 990293271 (31.01.2023), damals hinter „Interrupt the action with action type check.“; aus hieß: ohne Formprüfung. Upstream ließ später „aus“ die ganze Unterbrechung abschalten und benannte die Einstellung in „Interrupt enemy casts“ um; die Grenzen blieben ohne Schalter und ohne Text.
+*Regel:* Jedes unterbrechbare Wirken, das jemanden bedroht (A612), solange mehr davon übrig ist als die Laufzeit des Drucks (`CanStillBeStopped`). Stolperfalle (`ModifyLegSweepPvE`) und Tiefschlag nur auf Nicht-Bosse, die eine Betäubung noch trifft; Tiefschlag nur, solange der Druck noch rechtzeitig kommt.
+*Verworfen:* Grenzen nur für Fernkämpfer aufheben (dieselbe Lage beim Tank); Formen nur, wenn sie dich oder zwei Mitglieder erreichen (der Kegel auf den Tank träfe).
+*Preis:* 30 s Abklingzeit für ein Wirken, dem man hätte ausweichen können; ein zweites unterbrechbares in dieser Zeit landet dann, wenn kein anderer Unterbrecher bereit ist.
+*Grenze:* In den Spuren vom 05. bis 25.12.2026 führt eine einzige Zeile ein unterbrechbares Wirken (Stimme des Drachen, #13395); unterbrechbare Wirken von Nicht-Bossen sind in seinem Inhalt selten, wie viele davon Kegel sind, ist unbelegt.
+*Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

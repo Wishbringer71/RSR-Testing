@@ -116,6 +116,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   further hit would have healed. It still goes at once when a member is about to fall.
 - **An HP potion no longer goes before every tankbuster.** With "Use HP potions" on, a tank drank before any tankbuster once enough HP was missing, and blocked his next tincture.
   A measured tankbuster now calls for one only if it would leave him about to fall.
+- **Interrupts stop every interruptible cast that threatens you.** Interject, Head Graze, Leg Sweep and the phantom interrupts skipped cones, rings, small areas and casts under 2 seconds.
+  Now they stop them while there is time. Leg Sweep and Low Blow no longer go on an enemy a stun cannot hold; Leg Sweep never goes on a boss.
 - **An untested sleep no longer goes ahead of a heal.** To stop an enemy's cast, a healer or caster slept it before a heal that was due, even where nobody knew whether sleep works on it.
   Now only a cast a sleep has stopped before goes ahead of the heal; others are tried on a free GCD. Holy's stun keeps its place.
 - **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there

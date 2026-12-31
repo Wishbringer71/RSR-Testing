@@ -3412,6 +3412,10 @@ der Fensterlänge, nicht gemessen. Preis: ein früherer Halt, der den Kampf um w
   für jede Unterbrechung über `ObjectHelper.CanInterrupt` (Zwischenruf, Stolperfalle, Haarscharfer Schuss, Phantom- und
   Blaumagier-Aktionen), für den Tiefschlag auf ein Wirken, das Zwischenruf nicht nimmt, und für den Stopp der Heiler und
   Magier mit Betäubung oder Schlaf (Konzept 08, „Ein gegnerisches Wirken stoppen").
+- **Jede Form und Länge zählt (A1667).** Jedes unterbrechbare Wirken, das jemanden bedroht, wird unterbrochen: auch ein
+  Kegel, ein Ring, eine kleine Fläche und ein kurzes Wirken, solange mehr davon übrig ist als die Laufzeit des Drucks
+  (`ObjectHelper.CanStillBeStopped`). Stolperfalle geht dabei nur auf einen Nicht-Boss, den eine Betäubung noch trifft;
+  das unterbrechbare Wirken eines Bosses stoppen Zwischenruf, Haarscharfer Schuss und die übrigen echten Unterbrecher.
 - **Das Ziel wählt jede Aktion selbst.** RSR führt alle Gegner, deren Wirken eine Unterbrechung stoppen soll
   (`DataCenter.InterruptCandidates`), und alle, die ein Tank provozieren soll (`DataCenter.ProvokeCandidates`), in je
   einer Liste. Jede Aktion nimmt den ersten davon, der unter ihren eigenen Zielen steht: in ihrer Reichweite und nach
@@ -3431,7 +3435,16 @@ der Fensterlänge, nicht gemessen. Preis: ein früherer Halt, der den Kampf um w
 - Ein Gegner 30 y entfernt greift einen Magier an, ein zweiter 10 y entfernt den Heiler. Der Tank provoziert den nahen,
   statt auf den fernen zu warten.
 
+- Ein Boss wirkt einen unterbrechbaren Kegel auf den Tank. Der Barde unterbricht ihn mit Haarscharfem Schuss, der Tank
+  mit Zwischenruf. Mit einer Sperre für Kegel hielte der Barde seinen Schuss bereit und sähe zu, und der Tank hätte
+  keinen Stopper: Tiefschlag geht nicht auf Bosse.
+
 *Begründung:*
+- Eine Sperre nach der Form hat keinen Grund im Kampf. Sie stammt aus RotationSolver vom 31.01.2023 und hing damals an
+  einer Einstellung, die sie abschalten konnte; heute schaltet dieselbe Einstellung, „Interrupt enemy casts“, die
+  Unterbrechung ganz, und ihr Text nennt keine Ausnahme. Gedacht war sie als Sparen für ein Wirken, dem niemand
+  ausweichen kann [Schätzung: aus der Wahl der Formen]. Zwischenruf und Haarscharfer Schuss haben aber keinen anderen
+  Nutzen und sind nach 30 s wieder bereit; das Wirken, das jetzt landet, wiegt schwerer als eines, das vielleicht kommt.
 - Ein einziger Gegner je Bild aus der ganzen Feindesliste – bis 48 y, in der Reihenfolge der Objekttabelle, nicht nach
   Entfernung (`GetAllTargets`) –, bei dem erst die Aktion prüft, ob er in ihrer Reichweite liegt und angreifbar ist,
   ließe die Aktion liegen, sobald er außerhalb liegt, auch wenn ein zweiter erreichbar ist (A612).
@@ -3447,7 +3460,8 @@ der Fensterlänge, nicht gemessen. Preis: ein früherer Halt, der den Kampf um w
 *Verworfen:* (a) Den einen Kandidaten auf die größte Reichweite der eigenen Unterbrechungen begrenzen: Jede Aktion hat
 ihre eigene (Zwischenruf 3 y, Haarscharfer Schuss 25 y), und die Zielart bliebe außen vor. (b) Ungezogene Gegner ganz ausnehmen:
 Trifft ihre Fläche die Gruppe, schützt der Abbruch. (c) Die Liste nach Entfernung sortieren: Die Zielart bliebe außen
-vor, und die nächste Aktion fände wieder nur einen Gegner.
+vor, und die nächste Aktion fände wieder nur einen Gegner. (d) Kegel, Ringe und kleine Flächen nur unterbrechen, wenn
+sie dich oder zwei Mitglieder erreichen: Der Kegel auf den Tank träfe dann ungestört.
 
 *Nullvariante und Abwägung im Kampf:* (0) Ein Kandidat je Bild aus der ganzen Feindesliste, auch ungezogene Gegner – der
 Zwischenruf zieht in Pilgers Pfad eine zweite Gruppe, und ein Kandidat außer Reichweite blockiert die Unterbrechung des

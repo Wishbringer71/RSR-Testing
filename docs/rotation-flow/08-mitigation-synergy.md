@@ -2047,8 +2047,8 @@ wenn es eine Fläche auf die Gruppe ist, oder – solange der Gegner kämpft –
 führt (jedes, nicht nur, was ein Nahkämpfer mit Stolperfalle stoppt), ein Wirken auf ein einzelnes Ziel, das ein Schlaf
 schon einmal abgebrochen hat, oder ein Wirken, von dem RSR gesehen hat, dass es einem Mitglied einen schädlichen Status
 legt oder einen Gegner stärkt oder heilt; jeweils solange es lang genug läuft. Nahkämpfer stoppen mit Stolperfalle, was
-davon ihre Unterbrechung nicht nimmt (A996): ein nicht unterbrechbares Wirken, ein unterbrechbares außerhalb ihrer
-Grenzen oder jedes bei ausgeschalteter „Interrupt enemy casts“. Tanks stoppen mit Tiefschlag jedes Wirken eines
+davon ihre Unterbrechung nicht nimmt (A996): ein nicht unterbrechbares Wirken oder jedes bei ausgeschalteter
+„Interrupt enemy casts“. Tanks stoppen mit Tiefschlag jedes Wirken eines
 Nicht-Bosses, das jemanden bedroht und das Zwischenruf nicht nimmt. Zuerst mit dem eigenen Stopper des Jobs: beim
 Weißmagier Sanctus bzw. Sanctga, der jeden nicht immunen Gegner im Umkreis betäubt; beim Blaumagier Spucksardine oder
 eine Betäubung aus seinem Set („Der Blaumagier stoppt mit eigenen Zaubern“). Wo der nicht reicht, mit Schlummer
@@ -2189,9 +2189,8 @@ Belege abgerufen 18.10.2026 (xivapi v2, Blätter `Action` und `Status`, englisch
   - **oder**, solange der Gegner kämpft (`ObjectHelper.IsEngaged`: im Kampf, mit Ziel oder mit einem Wirken auf
     jemanden; wie für die Unterbrechung der Nahkämpfer, Konzept 03, „Unterbrechen, Betäuben, Provozieren: welcher
     Gegner", A612 – ein untätiger Gegner zielt auf niemanden, und der Stopp zöge ihn nur), eines, das das Spiel als
-    unterbrechbar führt (`IsCastInterruptible`), jedes: ohne die Grenzen der Stolperfalle
-    der Nahkämpfer (`ObjectHelper.CanInterrupt`: mindestens 2 s, kein Kegel, kein Ring, keine Fläche unter 8 y) und
-    ohne deren Einstellung „Interrupt enemy casts" (seine Vorgabe vom 27.10.2026, „auf alle als unterbrechbare
+    unterbrechbar führt (`IsCastInterruptible`), jedes, wie bei der Unterbrechung (Konzept 03, „Unterbrechen,
+    Betäuben, Provozieren: welcher Gegner“), aber ohne deren Einstellung „Interrupt enemy casts" (seine Vorgabe vom 27.10.2026, „auf alle als unterbrechbare
     aktionen"). Die Wirkzeit prüft die Entscheidung, die Form ändert nichts daran, dass ein Abbruch hilft;
   - **oder**, ebenso nur von einem kämpfenden Gegner, ein Wirken auf ein einzelnes Ziel ist, das ein Schlaf schon
     einmal abgebrochen hat (`SleepOutcomes`,
@@ -2262,27 +2261,30 @@ zwei GCDs Verzug beim ersten.
 Unterbrechung und vor jedem Angriff (`CustomRotation.Ability`, `StopEnemyCastByStun`), unter derselben Option. An
 derselben Stelle steht der Tiefschlag des Tanks; unter den letzten Fähigkeiten, nach den Angriffen, kämen beide nur in
 einem Webfenster, das kein Angriff nimmt. Ziel ist das Wirken eines Nicht-Bosses, das stoppenswert ist
-(`IsCastWorthStopping`, „Erkennung") und das die Unterbrechung nicht nimmt: Es ist nicht unterbrechbar, oder es liegt
-außerhalb ihrer Grenzen (`ObjectHelper.CanInterrupt`: mindestens 2 s, kein Kegel, kein Ring, keine Fläche unter 8 y,
-„Interrupt enemy casts" eingeschaltet). Dazu: Der Gegner lässt sich noch betäuben (`StunWatch.CanStillBeStunned`), vom
+(`IsCastWorthStopping`, „Erkennung") und das die Unterbrechung nicht nimmt (`ObjectHelper.CanInterrupt`): Es ist nicht
+unterbrechbar, oder „Interrupt enemy casts" ist aus. Dazu: Der Gegner lässt sich noch betäuben (`StunWatch.CanStillBeStunned`), vom
 Wirken ist mehr übrig als die Laufzeit bis zur Wirkung und der gelernte Rest beim Eintreffen, der Gegner steht in
 Reichweite der Stolperfalle (unter mehreren das Wirken, das zuerst endet, unter denen, die sie erreicht, damit ein
 ferner Wirker den nahen nicht verdeckt, A1001), und es ist Zeit zum Weben (`EnoughWeaveTime`, die Torbedingung, mit der
-Schnitter und Viper Stolperfalle auch in der Unterbrechung wirken); nie unter Mudra. Was innerhalb der Grenzen liegt,
-nimmt die Unterbrechung der Nahkämpfer selbst mit Stolperfalle.
+Schnitter und Viper Stolperfalle auch in der Unterbrechung wirken); nie unter Mudra. Jedes unterbrechbare Wirken nimmt
+die Unterbrechung der Nahkämpfer selbst mit Stolperfalle. Auf jedem Weg geht Stolperfalle nur auf einen Nicht-Boss, den
+eine Betäubung noch trifft (`ModifyLegSweepPvE`, A1667): Einen Boss stoppt sie nicht, und ihre 40 s fehlten dem nächsten
+Gegner.
 
 Der Tank betäubt mit Tiefschlag (`ModifyLowBlowPvE`) jedes Wirken eines Nicht-Bosses, das jemanden bedroht
 (`ObjectHelper.CastThreatensParty`: er kämpft, oder seine Fläche erreicht die Gruppe), solange er selbst steht und
-Zwischenruf es nicht nimmt: Es ist nicht unterbrechbar, liegt außerhalb der Grenzen der Unterbrechung, oder Zwischenruf
+Zwischenruf es nicht nimmt: Es ist nicht unterbrechbar, „Interrupt enemy casts“ ist aus, oder Zwischenruf
 klingt ab oder ist auf dieser Stufe noch nicht gelernt (`DataCenter.InterjectTakes`). Die Stoppenswert-Prüfung der
 Nahkämpfer verlangt er nicht: Tiefschlag hat 25 s Abklingzeit und keinen anderen Nutzen (nur die Betäubung, 5 s, keine
 Potenz); der Stopp eines bedrohlichen Wirkens ist sein Zweck. Preis: Ein Wirken, das in den 25 s danach beginnt, findet
 ihn abklingend.
 
-Grund für beide: Heiler und Magier stoppen ein unterbrechbares Wirken ohne die Grenzen der Unterbrechung („Erkennung“),
-und die Form ändert nichts daran, dass ein Abbruch hilft. Ohne diese Regel wirkt ein Nicht-Boss einen unterbrechbaren
-Kegel auf die Gruppe, der Weißmagier stoppt ihn mit Sanctga, der Mönch mit bereiter Stolperfalle nicht; beim Tank landet
-ein unterbrechbares Wirken unter 2 s trotz bereitem Tiefschlag. Preis: 40 s Abklingzeit der Stolperfalle für ein Wirken,
+Wie Stolperfalle geht Tiefschlag nur auf einen Gegner, den eine Betäubung noch trifft, und nur, solange vom Wirken mehr
+übrig ist als die Laufzeit des Drucks (A1667).
+
+Grund für beide: Die Art des Wirkens ändert nichts daran, dass ein Abbruch hilft. Ohne diese Regel wirkt ein Nicht-Boss
+eine nicht unterbrechbare Fläche auf die Gruppe, der Weißmagier stoppt sie mit Sanctga, der Mönch mit bereiter
+Stolperfalle nicht. Preis: 40 s Abklingzeit der Stolperfalle für ein Wirken,
 das sonst landete, die einem späteren fehlen; ein Spieler, der „Interrupt enemy casts" ausschaltet, bekommt den Stopp
 über die Betäubung trotzdem, wie beim Heiler und Magier. Die Schalter dafür sind „Stop an enemy's cast with the job's
 stun or a sleep (experimental)" beim Nahkämpfer und das Abschalten des Tiefschlags beim Tank.
@@ -2388,7 +2390,7 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
   „stärkt einen Gegner“ gelernt und jedes weitere Wirken gestoppt hätte (A1001).
 - *Rollen:* Für den Tank ändert sich nichts: Sein Tiefschlag nimmt schon jedes bedrohliche Wirken, das Zwischenruf nicht
   nimmt („Entscheidung“, Nahkämpfer und Tank). Der Nahkämpfer stoppt mit Stolperfalle über die Unterbrechung
-  unterbrechbares Wirken innerhalb ihrer Grenzen (`ObjectHelper.CanInterrupt`) und dazu, was stoppenswert ist und die
+  unterbrechbares Wirken (`ObjectHelper.CanInterrupt`) und dazu, was stoppenswert ist und die
   Unterbrechung nicht nimmt („Entscheidung", Nahkämpfer und Tank, A996); ohne das bliebe ihm dieselbe Lücke, breiter
   (auch Flächen). Preis: Die 40 s Abklingzeit fehlen einem unterbrechbaren Wirken, das in dieser Zeit beginnt;
   Stolperfalle ist sein einziger Stopper. Der Schaden, der sicher landet, wiegt schwerer als einer, der vielleicht kommt

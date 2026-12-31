@@ -46,15 +46,6 @@ Ort: `HealAheadOfDamage`, Gründe der Vorausschau, Vorlauf.
 Nächster Schritt: je Punkt im Loop Text oder Regel angleichen; die Linie für abweichende Schwellen durchspielen.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### Unterbrechung außerhalb ihrer Grenzen: Fernkämpfer und Zwischenruf · N
-Ein unterbrechbarer Kegel auf die Gruppe wird vom Barden mit bereitem Haarscharfem Schuss nicht unterbrochen, vom Tank
-mit Tiefschlag statt Zwischenruf beantwortet (wirkungslos gegen betäubungsimmune Gegner); Heiler, Magier und Nahkämpfer
-stoppen dasselbe Wirken.
-Ort: `ObjectHelper.CanInterrupt` (mindestens 2 s, kein Kegel, kein Ring, keine Fläche unter 8 y).
-Nächster Schritt: Herkunft und Grund der Grenzen erheben; im Loop entscheiden, ob sie für echte Unterbrecher fallen, wo
-das Wirken stoppenswert ist.
-Konzept 08, „Ein gegnerisches Wirken stoppen“; Konzept 03, „Unterbrechen, Betäuben, Provozieren: welcher Gegner“.
-
 ### Gruppenminderung in eine gelernte Trefferreihe ohne Wirkbalken · N
 Neun Reihen ohne Wirkbalken nahmen nach dem ersten Treffer zusammen 28 bis 36 %; die Gruppenminderung bleibt dort
 aus. Eine Serie derselben Größe mit Wirkbalken bekäme sie nach der Größenregel.
