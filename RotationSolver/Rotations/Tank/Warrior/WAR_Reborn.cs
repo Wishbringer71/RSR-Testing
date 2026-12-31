@@ -208,37 +208,9 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	{
 		// A817: alone, on every cooldown only while an enemy attacks him and no healer lives (DataCenter.UnhealedUnderAttack) -
 		// "alone with an enemy in range" pressed it at a training dummy that never attacks.
-		if ((InCombat && Player?.GetForecastHealthRatio(true) < HealIntuition && NumberOfHostilesInRange > 0) || (InCombat && DataCenter.UnhealedUnderAttack))
+		if (InCombat && DataCenter.UnhealedUnderAttack && BloodwhettingOrRawIntuition(out act))
 		{
-			if (BloodwhettingPvE.CanUse(out act))
-			{
-				return true;
-			}
-			if (!BloodwhettingPvE.Info.EnoughLevelAndQuest() && RawIntuitionPvE.CanUse(out act))
-			{
-				return true;
-			}
-		}
-
-		if (InCombat && (Player?.GetForecastHealthRatio(true) < ThrillOfBattleHeal
-			|| (UseThrillAheadOfFallingHealth
-				&& Player?.GetHealthRatioIn(DefensiveValues.DurationOf((uint)ActionID.ThrillOfBattlePvE)) < ThrillOfBattleHeal)))
-		{
-			if (ThrillOfBattlePvE.CanUse(out act))
-			{
-				return true;
-			}
-		}
-
-		if (!StatusHelper.PlayerHasStatus(true, StatusID.Holmgang_409))
-		{
-			if (Player?.GetForecastHealthRatio(true) < EquilibriumHeal)
-			{
-				if (EquilibriumPvE.CanUse(out act))
-				{
-					return true;
-				}
-			}
+			return true;
 		}
 
 		return base.GeneralAbility(nextGCD, out act);

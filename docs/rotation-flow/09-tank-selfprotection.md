@@ -708,7 +708,8 @@ magisch, Barriere als Positionswerte; dazu als nicht-positionale Eigenschaften e
 | Heilpfade | nein (`HealPathRunning`) | WAR Abschütteln, Urflackern; GNB Aurora |
 | Flächenabwehr | nur was nur dich trifft | Reflexion, Gruppenwerkzeuge, DRK Oblation/TBN |
 | Einzelabwehr (eigener Befehl: nur ihr Pfad frei) | ja | alle Kandidaten, Reflexion, Bulwark, Dark Mind, Kampfrausch, Abtausch |
-| `GeneralAbility` | ja | WAR Urinstinkt/Urimpuls, Kampfrausch, Äquilibrium; PLD Oath (Holy Sheltron, Intervention) |
+| `ProtectiveAbility` | ja | WAR Urinstinkt/Urimpuls, Kampfrausch, Äquilibrium unter ihrer Schwelle |
+| `GeneralAbility` | ja | WAR Urinstinkt/Urimpuls ohne lebenden Heiler; PLD Oath (Holy Sheltron, Intervention) |
 | Hilfe für andere (Ziel ≠ du) | nein, außer K2–K4 | Intervention, Cover, Urflackern, TBN, Herz des Korunds, Oblation |
 
 **Die Tatsachen**, mit Quelle, Zeitpunkt und Ausfall:
@@ -1446,7 +1447,7 @@ braucht, trägt deshalb keinen Grund, Nascent Flash zurückzuhalten.
     Grund unter „Die Regeln je Fähigkeit, mit Grund“, Regel 3; aus fällt Bloodwhetting vor einem Boss-Tankbuster nicht,
     erst danach reaktiv) oder bei mehr als zwei Gegnern in Reichweite, wenn der Treffer ihn selbst erreicht (Abschnitt
     „Auch als zweiter Tank“);
-  - im allgemeinen Pfad reaktiv unter „Bloodwhetting/Raw intuition heal threshold" (0,7);
+  - im Schutzpfad vor den Angriffsfähigkeiten (`ProtectiveAbility`) reaktiv unter „Bloodwhetting/Raw intuition heal threshold" (0,7);
   - im allgemeinen Pfad bei jeder Abklingzeit, solange kein Heiler lebt und ein Gegner ihn angreift
     (`DataCenter.UnhealedUnderAttack`, mit „Without a living healer, spend your defence to stay alive longer", Konzept
     08, „Ohne Heiler: den eigenen Tod hinauszögern“; A817, A818). Upstream (5afb824d4, 25.04.2026) fragt dort

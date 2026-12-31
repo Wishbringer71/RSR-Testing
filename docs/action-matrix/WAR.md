@@ -122,7 +122,6 @@ direkt: 40 · ungenutzt: 1
 | Primal Ruination | Regel sperrt vorher | Primal Rend |
 | Rampart | Regel prüft | Damnation |
 | Rampart | Regel prüft | Vengeance |
-| Raw Intuition | Regel prüft | Bloodwhetting |
 | Reprisal | Regel sperrt vorher | Shake It Off |
 | Steel Cyclone | Regel prüft | Decimate |
 | Steel Cyclone | Regel prüft | Inner Beast |

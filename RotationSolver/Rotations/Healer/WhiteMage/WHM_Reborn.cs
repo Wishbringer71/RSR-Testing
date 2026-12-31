@@ -266,16 +266,6 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
 	{
-		// The bell into a series already hitting, or just before its first hit when a cast announces it: every further
-		// hit of it triggers the bell (A349, A365).
-		// Only into a series heavy enough to take the party under the area threshold (concept 08, "Die Menge der Serie").
-		if (LiturgyOnSeries && LiturgyTriggersLeft > 0
-			&& LiturgyOfTheBellPvE.CanUse(out act, skipAoeCheck: true) && HitSeries.CallsForPartyHeal(out var why))
-		{
-			DefenseTrace.Decision($"bell into a hit series, {why}", act);
-			return true;
-		}
-
 		if (UseDivine && DivineCaressPvE.CanUse(out act))
 		{
 			return true;

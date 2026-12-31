@@ -494,15 +494,6 @@ public sealed partial class SGE_Reborn : SageRotation
 	[RotationDesc(ActionID.KardiaPvE, ActionID.RhizomataPvE, ActionID.SoteriaPvE)]
 	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
 	{
-		// Into a learned series also outside the area-defence flag, where Kerachole is not asked either: most series are
-		// instant attacks without a cast, and the barrier forms anew after each hit (concept 08, A468).
-		if (PanhaimaOnSeries && HitSeriesHitsLeft > 0 && PanhaimaPvE.CanUse(out act)
-			&& HitSeries.CallsForPartyHeal(out var why))
-		{
-			DefenseTrace.Decision($"Panhaima into a hit series, {why}", act);
-			return true;
-		}
-
 		// A fourth stack is lost at three. Spending one just before the next arrives keeps three for
 		// the emergencies once it has, and Druochole returns 7% MP whether or not anyone needs the
 		// heal - The Balance: "use them liberally even if not necessarily needed" (A203). On whoever

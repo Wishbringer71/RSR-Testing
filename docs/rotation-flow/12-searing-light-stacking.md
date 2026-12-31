@@ -278,9 +278,9 @@ Schild für RSR der eigene, obwohl das Karfunkel, das ihn gelegt hat, ersetzt is
 von einem Objekt, das ihm gehörte“, A514). Gälte er als fremd, zündete die nächste Abwehr die zweite Ladung auf den
 stehenden Schild.
 
-**Warum so:** Der angekündigte Schild steht in `GeneralAbility`, das die Kette erst **nach** dem
-Angriffszweig fragt. Ohne den Vorrang nähme Energy Drain oder Mountain Buster den einzigen Platz vor der Demi, und der
-Schild bliebe die ganze Phase aus. Er ist das Einzige, worauf eine Beschwörung wartet.
+**Warum so:** Nähme Energy Drain oder Mountain Buster den einzigen Platz vor der Demi, bliebe der Schild die ganze Phase
+aus. Den angekündigten Schild fragt die Kette deshalb im Schutzplatz vor jeder Angriffsfähigkeit, der für alle Jobs gilt (Konzept
+03, „Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden“, `ProtectiveAbility`). Er ist das Einzige, worauf eine Beschwörung wartet.
 
 ### Mehrere Beschwörer: das Zündfenster
 

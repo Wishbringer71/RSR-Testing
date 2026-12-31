@@ -735,8 +735,8 @@ Abklingzeit 180 s.
     Schranke als gefährlich misst (`AreaDefenseDanger`) und der den Weißmagier erreicht (`AreaHitOnMe`) – als letzte
     nach Vollkommener Ablass, Linderung und Göttliche Umarmung, die den Treffer selbst mindern.
   - „Liturgy of the Bell into an enemy attack that hits in a series", unabhängig von der Beschränkung (A1606): beim ersten Treffer eines Angriffs, der ihn und ein weiteres
-    Mitglied gemessen mehr als einmal hintereinander getroffen hat (`HitSeries`, `LiturgyTriggersLeft`), im allgemeinen
-    oGCD-Platz, solange noch Auslösungen ausstehen. Kündigt ein gegnerischer Cast dieser Aktion den ersten Treffer an –
+    Mitglied gemessen mehr als einmal hintereinander getroffen hat (`HitSeries`, `LiturgyTriggersLeft`), im
+    Schutzplatz vor den Angriffsfähigkeiten (Konzept 03, „Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden“), solange noch Auslösungen ausstehen. Kündigt ein gegnerischer Cast dieser Aktion den ersten Treffer an –
     er erreicht ihn und landet innerhalb des nächsten GCD –, schon davor (A365): Dann löst auch der erste Treffer aus.
     Innerhalb eines GCD kommt ein Einschubfenster, und je später die Glocke fällt, desto mehr ihrer 20 s bleiben für den
     Rest der Serie.
@@ -760,7 +760,7 @@ Abklingzeit 180 s.
   zu Sofortheilungen. Wie beim Weißmagier je Job zwei Optionen, ab Werk an: unter der Beschränkung vor
   einem angekündigten Flächentreffer, den die Schranke als gefährlich misst und der den Heiler erreicht
   (`AreaDefenseDanger`, `AreaHitOnMe`), und unabhängig von ihr in eine gelernte Serie („Macrocosmos into an enemy attack that hits in a series“, ebenso Seraphism und Panhaima; `HitSeries`, `CustomRotation.HitSeriesHitsLeft`) –
-  auch außerhalb der Abwehrflagge, im allgemeinen Platz (Macrocosmos ist ein GCD, die beiden anderen oGCDs). Die Serie
+  auch außerhalb der Abwehrflagge (Macrocosmos ist ein GCD und geht im allgemeinen Platz, die beiden anderen im Schutzplatz). Die Serie
   ist so gezählt, wie die Glocke zählt (20 s, ein Treffer je Sekunde, ihn und ein weiteres Mitglied); für die 15 s von
   Macrocosmos und Panhaima reicht die Frage, ob noch Treffer ausstehen. *Im Kampf:* Panhaima fällt etwa
   vor den vier Türmen von Ersticken des Fleisches statt gar nicht. Haima (die

@@ -269,7 +269,6 @@ direkt: 73 · nur gelesen: 1 · ungenutzt: 9 · über andere Aktion: 3
 | Painflare | Regel sperrt vorher | Searing Flash |
 | Painflare | Regel sperrt vorher | Summon Bahamut |
 | Painflare | Regel sperrt vorher | Sunflare |
-| Radiant Aegis | Regel prüft | Summon Bahamut |
 | Ruby Rite | Regel sperrt vorher | Deathflare |
 | Ruby Rite | Regel sperrt vorher | Energy Drain |
 | Ruby Rite | Regel sperrt vorher | Energy Siphon |

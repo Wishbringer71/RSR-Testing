@@ -4,6 +4,26 @@ namespace RotationSolver.Rotations.Melee.Samurai;
 
 public sealed partial class SAM_Reborn : SamuraiRotation
 {
+	protected override bool ProtectiveAbility(IAction nextGCD, out IAction? act)
+	{
+		// The threshold is Tengentsu's and Third Eye's, as its text says. Feint protects the party and goes on the
+		// defence paths, for an announced or measured hit, as for every other job; spent here on the samurai's own low
+		// health, it was gone for the next raidwide (A408).
+		if (Player?.GetHealthRatio() <= TengentsuHealth && !HoldSingleDefenseForDamage(HasZanshinReady, ZanshinHoldRule))
+		{
+			if (TengentsuPvE.CanUse(out act))
+			{
+				return true;
+			}
+			if (ThirdEyePvE.CanUse(out act))
+			{
+				return true;
+			}
+		}
+
+		return base.ProtectiveAbility(nextGCD, out act);
+	}
+
 	protected override bool BurstMedicineWindow => HasOgiNamikiri || HasZanshinReady || (!OgiNamikiriPvE.EnoughLevel && GroupBurstWindow);
 
 	[RotationDesc(ActionID.HissatsuYatenPvE)]

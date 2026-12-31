@@ -15,6 +15,12 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Added to RotationSolver: `CustomRotation.ProtectiveAbility` and `DutyRotation.ProtectiveAbility`
+
+The ability chain asks both behind every flagged heal and defence and ahead of the tincture and `AttackAbility`. A rotation puts
+protection there that hangs on a condition of its own, such as the player's health under a threshold. Both default to `false`;
+what a rotation keeps in `GeneralAbility` still goes behind the attack abilities.
+
 ### Added to RotationSolver: `CustomRotation.BurstMedicineWindow`
 
 A rotation overrides it to say when its burst window for a tincture is open in the fight. The ability chain then calls

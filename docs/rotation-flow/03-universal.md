@@ -361,10 +361,41 @@ GCD()                                    Ability()
                                          26  MoveForward / MoveBack
                                          27  HP-Potion
                                          28  Phönixfeder
-                                         29  AttackAbility
-                                         30  GeneralAbility
-                                         31  MP-Potion · GeneralUsing · Speed
+                                         29  ProtectiveAbility
+                                         30  Tinktur im Burst (BurstMedicineWindow)
+                                         31  AttackAbility
+                                         32  GeneralAbility
+                                         33  MP-Potion · GeneralUsing · Speed
 ```
+
+**Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden** (`ProtectiveAbility`, alle Jobs). Heil- und
+Abwehrflagge öffnen die Plätze 20 bis 25. Eine Rotation hat daneben Schutz, der an einer eigenen Bedingung hängt, ohne eine
+dieser Flaggen: die Gesundheit des Spielers unter der Schwelle seiner Aktion, ein angekündigter Raidwide auf ihn, eine laufende
+Trefferserie auf die Gruppe. Er hat einen eigenen Platz, vor Tinktur und Angriffsfähigkeiten.
+- *Was dort steht:* Krieger – Raw Intuition und Bloodwhetting, Thrill of Battle, Equilibrium unter ihrer Schwelle; Samurai –
+  Tengentsu und Third Eye unter seiner; Beschwörer – Radiant Aegis vor einem angekündigten Raidwide; Weißmagier, Gelehrter, Weiser –
+  Glocke, Seraphism, Panhaima in eine Trefferserie, die die Gruppe unter die Heilschwelle brächte; Monster-Hunter-Prüfungen – der
+  Mega-Heiltrank unter seiner Schwelle (`DutyRotation.ProtectiveAbility`).
+- *Was in `GeneralAbility` bleibt,* weil kein Treffer darauf wartet: Pflege und Verbrauch vor dem Verfall. Bloodwhetting bei jeder
+  Abklingzeit ohne lebenden Heiler (Schaden, der den Krieger unter die Schwelle bringt, öffnet den Schutzplatz), Sheltron an der
+  vollen Leiste, Druochole vor dem vierten Stapel, Tempera Grassa und Earth's Reply vor dem Ablauf ihres Status (zwei GCDs
+  Vorlauf), die Karten des Astrologen vor der nächsten Ziehung, Kardia und Rhizomata. Soteria bleibt dort, weil der Weise nur
+  eine Angriffsfähigkeit hat, Psyche alle 60 s.
+- *Grund:* Hinter den Angriffsfähigkeiten kommt der Schutz erst, wenn keine mehr bereit ist. Im Burst des Kriegers (Inner Release,
+  Infuriate, Upheaval, zwei bis drei Onslaught, Primal Wrath) sind das mehrere GCDs, in denen er unter 60 % weiter fällt, während
+  seine eigene Heilung bereit liegt.
+- *Optionen:* (0) Alles hinter dem Schaden. (A) Je Rotation dieselbe Prüfung an den Anfang der Angriffsfähigkeiten: Sie läuft nur mit
+  Gegnern in Reichweite, und jede Rotation wählt den Platz neu. (B) `GeneralAbility` als Ganzes vor den Schaden: Dann nehmen
+  Pflegeaktionen, das nächste Lied und die Ziehung der Karten dem Burst die Plätze. (C) Gebaut: ein eigener Platz, der nur Schutz fragt.
+- *Abwägung im Kampf:* Stärke – Heilung und Barriere kommen im nächsten Webplatz statt nach dem Burst. Schwäche – eine
+  Angriffsfähigkeit geht je Schutz einen Platz später, höchstens so oft, wie der Schutz ohnehin fiele; die Zahl der Drücke
+  ändert sich nicht. Chance – ein Tank ohne Heiler und der Pull. Bedrohung – eine hoch gestellte Schwelle macht aus Schutz
+  Pflege und schiebt den Burst; das wählt der Spieler. Es überwiegt (C), Sicherheit vor Schaden.
+- *Falsifikation:* (1) *Kein Defekt, die Heilflagge deckt das:* Der Heilpfad des Kriegers kennt Shake It Off und Nascent Flash,
+  keine der drei Aktionen; der Samurai drückt Tengentsu sonst nur unter der Flagge der Einzelabwehr. (2) *Option falsch, der
+  Schutz sollte auch vor den Heiltrank:* Der Heiltrank hat eine eigene, tiefere Schwelle und wirkt sofort; wer dort steht, braucht beides,
+  und der Trank darf nicht auf drei Fähigkeiten warten. (3) *Ausgeliefert, und nichts ändert sich:* außerhalb des Bursts, wo der
+  Webplatz ohnehin frei ist; der Gewinn liegt im Burst.
 
 **Rotation wartet, Rotation hält (Upstream 207d2414c, A1052):** Eine Rotation kann melden, dass sie auf einen gesendeten
 Schritt wartet, bis das Spiel ihn zeigt (`WaitingForActionUpdate`), und dass sie ihre Fähigkeiten hält
@@ -1308,9 +1339,9 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
       Abwehr und Heilung: Fällt beides in ein Webfenster, kommt sie einen Platz später. Es überwiegt (C).
     - *Falsifikation:* (1) *Kein Defekt, 30 s decken das Fenster auch später:* Sie decken seinen Rest; die GCDs und
       Fähigkeiten davor sind ohne Tinktur, und die gewonnene Zeit am Ende liegt außerhalb der Verstärker. (2) *Option
-      falsch, die Abwehr außerhalb der Abwehrdurchläufe rückt nach hinten:* Der allgemeine Zweig (Radiant Aegis, Third
-      Eye, Sheltron, Raw Intuition) steht ohnehin hinter allen Angriffsfähigkeiten; die Tinktur nimmt ihm einmal je 270 s einen
-      Platz, und Radiant Aegis braucht Karfunkel, der in der Demi fehlt. (3) *Ausgeliefert, und nichts ändert
+      falsch, die Abwehr außerhalb der Abwehrdurchläufe rückt nach hinten:* Schutz nach eigener Schwelle hat seinen
+      Platz vor ihr („Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden“, `ProtectiveAbility`); was im allgemeinen Zweig bleibt, ist Pflege, und die Tinktur nimmt ihr
+      einmal je 270 s einen Platz. (3) *Ausgeliefert, und nichts ändert
       sich:* ab Werk außerhalb schwieriger Kämpfe („Tincture usage“), in den fremden Rotationen, die selbst rufen, und bei
       Jobs, die nach ihrem Verstärker keine Angriffsfähigkeit bereit haben.
   - Die Tinktur im Countdown steht, wo die Rotation sie hat, bei allen nur unter „Burst automatically“: Wer seinen Burst

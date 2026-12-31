@@ -44708,6 +44708,16 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* In einem ACT-Mitschnitt eines schwierigen Kampfs liegt „Medicated“ höchstens zwei GCDs hinter dem eigenen Verstärker, wenn dazwischen weder Abwehr noch Heilung ging. Liegt es bei Schnitter, Rotmagier oder Beschwörer weiter dahinter, wirkt der Platz nicht.
 *Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet.
 
+### A1626 · Schutz nach eigener Schwelle geht vor die Angriffsfähigkeiten (31.12.2026)
+
+*Anlass:* Beim Platz der Tinktur (A1625) gefunden: `GeneralAbility` steht hinter `AttackAbility`, und mehrere Rotationen führten dort Schutz.
+*Erhebung:* alle Rotationen und Sonderinhalte mit `GeneralAbility`. Schutz ohne anderen Weg: WAR Raw Intuition und Bloodwhetting, Thrill of Battle, Equilibrium unter ihrer Schwelle (der Heilpfad kennt nur Shake It Off und Nascent Flash), SAM Tengentsu und Third Eye, SMN Radiant Aegis vor einem gemeldeten Raidwide, WHM Glocke, SCH Seraphism, SGE Panhaima in eine Serie, der Mega-Heiltrank der Monster-Hunter-Prüfungen. Alles übrige dort ist Pflege oder Verbrauch vor dem Verfall und bleibt.
+*Umgesetzt:* `ProtectiveAbility` in `CustomRotation` und `DutyRotation`, gefragt hinter der Phönixfeder und vor der Tinktur. Die Sonderstelle des Beschwörers vor einer Demi entfiel; der neue Platz leistet dasselbe, auch ohne Gegner in Reichweite.
+*Berichtigt:* Konzept 01 nannte `HealSingleAbility` als Weg der Selbstheilungen des Kriegers; der Code hatte sie dort nie. Der Eintrag ging vor dem Lesen von einem Tank aus; Sheltron (Paladin) gehört nicht dazu, es leert nur die volle Leiste.
+*Bilanz:* Eine Angriffsfähigkeit geht je Schutz einen Webplatz später; die Zahl der Drücke bleibt.
+*Vorhersage:* In einem Mitschnitt als Krieger liegt Equilibrium höchstens zwei GCDs hinter dem Unterschreiten seiner Schwelle, auch unter Inner Release, wenn es bereit ist. Liegt es dort regelmäßig später, wirkt der Platz nicht.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

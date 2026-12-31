@@ -4,6 +4,20 @@ namespace RotationSolver.Rotations.Healer.Sage;
 
 public sealed partial class SGE_Reborn : SageRotation
 {
+	protected override bool ProtectiveAbility(IAction nextGCD, out IAction? act)
+	{
+		// Into a learned series also outside the area-defence flag, where Kerachole is not asked either: most series are
+		// instant attacks without a cast, and the barrier forms anew after each hit (concept 08, A468).
+		if (PanhaimaOnSeries && HitSeriesHitsLeft > 0 && PanhaimaPvE.CanUse(out act)
+			&& HitSeries.CallsForPartyHeal(out var why))
+		{
+			DefenseTrace.Decision($"Panhaima into a hit series, {why}", act);
+			return true;
+		}
+
+		return base.ProtectiveAbility(nextGCD, out act);
+	}
+
 	protected override bool BurstMedicineWindow => GroupBurstWindow;
 
 	/// <summary>A raise is pending with Swiftcast up for it, so no GCD method spends the cast - only while the raise takes

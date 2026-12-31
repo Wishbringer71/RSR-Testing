@@ -450,7 +450,7 @@ Indomitability und Excogitation hatten keine. Beide Zweige lesen dieselbe Beding
 restlichen Ladungen verbraucht sind, höchstens drei GCDs seiner 20 s. *Verworfen:* Upstreams Fassung (7.5.8.36), die nur Chain Stratagem
 gelten lässt: Dissipation nach verbrauchten Feenfähigkeiten und am sterbenden Boss fände die Leiste dann voll und ginge nicht.
 
-Einziger Heiler mit `SpeedAbility`. `GeneralAbility` setzt Seraphism (180 s Abklingzeit) in eine gelernte Serie von
+Einziger Heiler mit `SpeedAbility`. `ProtectiveAbility` setzt Seraphism (180 s Abklingzeit) in eine gelernte Serie von
 Flächentreffern, auch wenn die Flagge der Flächenabwehr nicht steht – dieselbe Regel wie für Macrocosmos des Astrologen,
 Panhaima des Weisen und die Glocke des Weißmagiers, mit derselben Beschränkung und denselben zwei Optionen (Konzept
 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“, Punkt
@@ -598,7 +598,8 @@ Hook-Profil
 
 Kein `EmergencyAbility`-Override in der Reborn-Datei; Holmgang liegt in der Basisschicht
 (`WarriorRotation.EmergencyAbility`, Konzept 05, „Zwei Ebenen der Dispatch-Overrides“). Die Selbstheilungen
-(Bloodwhetting, Thrill of Battle, Equilibrium) laufen über `HealSingleAbility`; die Abwehr steht in Konzept 09.
+(Bloodwhetting, Thrill of Battle, Equilibrium) laufen nach ihrer Schwelle über `ProtectiveAbility`, vor den Angriffsfähigkeiten
+(Konzept 03, „Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden“); die Abwehr steht in Konzept 09.
 
 **Orogeny im Pull ab Surging Tempest** (A1359). Die ersten vier GCDs hält die Rotation die Webeplätze für den Opener frei; Upheaval
 und Onslaught warten bis dahin. Orogeny wartet nicht, wo es mehr bringt als Upheaval (ab drei Gegnern): In dieser Zeit

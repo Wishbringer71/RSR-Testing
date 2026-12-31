@@ -4,6 +4,21 @@ namespace RotationSolver.Rotations.Healer.WhiteMage;
 
 public sealed partial class WHM_Reborn : WhiteMageRotation
 {
+	protected override bool ProtectiveAbility(IAction nextGCD, out IAction? act)
+	{
+		// The bell into a series already hitting, or just before its first hit when a cast announces it: every further
+		// hit of it triggers the bell (A349, A365).
+		// Only into a series heavy enough to take the party under the area threshold (concept 08, "Die Menge der Serie").
+		if (LiturgyOnSeries && LiturgyTriggersLeft > 0
+			&& LiturgyOfTheBellPvE.CanUse(out act, skipAoeCheck: true) && HitSeries.CallsForPartyHeal(out var why))
+		{
+			DefenseTrace.Decision($"bell into a hit series, {why}", act);
+			return true;
+		}
+
+		return base.ProtectiveAbility(nextGCD, out act);
+	}
+
 	protected override bool BurstMedicineWindow => HasPresenceOfMind || (!Presses(PresenceOfMindPvE) && GroupBurstWindow);
 
 	/// <summary>A raise is pending with Swiftcast up for it, so no GCD method spends the cast - only while the raise takes

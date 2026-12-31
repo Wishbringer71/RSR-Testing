@@ -38,6 +38,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   figure, and whether the healers fall behind is judged a GCD after the healing began, not before the first heal.
 
 ## Defence
+- **Own healing and barriers no longer wait for the attack abilities.** The Warrior's Bloodwhetting, Thrill of Battle and
+  Equilibrium below their thresholds, the Samurai's Tengentsu, the Summoner's Radiant Aegis ahead of a raidwide, and Liturgy of the Bell,
+  Seraphism and Panhaima into a series of hits went only when no attack ability was ready, several GCDs later in a burst.
 - **Party mitigation waits for the announced raidwide.** Troubadour, Tactician, Shield Samba, Kerachole, Holos and Panhaima no
   longer go on a hit at one member who takes it covered, when BossModReborn announces a raidwide after they have run out and
   before they are back. Reprisal, Feint, Addle and Dismantle already waited.

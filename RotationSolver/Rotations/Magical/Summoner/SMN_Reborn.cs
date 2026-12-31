@@ -441,31 +441,12 @@ public sealed partial class SMN_Reborn : SummonerRotation
 			}
 		}
 
-		if (RadiantAegisAheadOfRaidwide
-			&& RadiantAegisPvE.CanUse(out act, usedUp: true, skipStatusProvideCheck: true))
-		{
-			DefenseTrace.Decision("BMR raidwide", act);
-			return true;
-		}
-
 		return base.GeneralAbility(nextGCD, out act);
 	}
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
 		var inBigInvocation = !SummonBahamutPvE.EnoughLevel || InBahamut || InPhoenix || InSolarBahamut;
-
-		// The shield first, in the slot ahead of the summon. The flag-driven shield already comes before
-		// this branch in the dispatch; the one BMR announces sits in GeneralAbility, after it, so without
-		// this another ability took the only slot before the demi and the shield was locked out for the
-		// phase (RadiantAegisDueBeforeDemi). Any demi, not only the burst one, and with burst switched
-		// off as well: every demi replaces Carbuncle.
-		if (DemiComesNext && SummonBahamutPvE.EnoughLevel && RadiantAegisAheadOfRaidwide
-			&& RadiantAegisPvE.CanUse(out act, usedUp: true, skipStatusProvideCheck: true))
-		{
-			DefenseTrace.Decision("BMR raidwide before a demi", act);
-			return true;
-		}
 
 		// Not while the next GCD is a raise or a heal. Both come ahead of the summon in the dispatch, and
 		// a hard-cast Resurrection takes eight seconds the buff would run without damage. The raise keeps its

@@ -4,6 +4,18 @@ namespace RotationSolver.Rotations.Magical.Summoner;
 
 public sealed partial class SMN_Reborn : SummonerRotation
 {
+	protected override bool ProtectiveAbility(IAction nextGCD, out IAction? act)
+	{
+		if (RadiantAegisAheadOfRaidwide
+			&& RadiantAegisPvE.CanUse(out act, usedUp: true, skipStatusProvideCheck: true))
+		{
+			DefenseTrace.Decision("BMR raidwide", act);
+			return true;
+		}
+
+		return base.ProtectiveAbility(nextGCD, out act);
+	}
+
 	// The burst demi, whoever's Searing Light stands there, and behind an own one still to come in it (concept 12,
 	// "Aetherflow, Abschlüsse und Tinktur unter dem Buff"): 30 s on the strongest phase.
 	protected override bool BurstMedicineWindow => IsBurst && InBurstDemi && !SearingLightComesInThisDemi;

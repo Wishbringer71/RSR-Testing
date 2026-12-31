@@ -478,6 +478,11 @@ public partial class CustomRotation
 			return true;
 		}
 
+		if (ActiveDutyRotation?.ProtectiveAbility(nextGCD, out act) == true || ProtectiveAbility(nextGCD, out act))
+		{
+			return true;
+		}
+
 		if (BurstMedicineAheadOfAttacks(out act))
 		{
 			return true;

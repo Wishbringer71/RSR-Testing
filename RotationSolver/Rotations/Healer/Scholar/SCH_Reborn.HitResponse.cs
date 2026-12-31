@@ -4,7 +4,7 @@ namespace RotationSolver.Rotations.Healer.Scholar;
 
 public sealed partial class SCH_Reborn : ScholarRotation
 {
-	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
+	protected override bool ProtectiveAbility(IAction nextGCD, out IAction? act)
 	{
 		// Into a learned series also outside the area-defence flag: most series are instant attacks without a cast
 		// (concept 08, A468). The alternation with Summon Seraph stays as in the area-defence path.
@@ -16,7 +16,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return true;
 		}
 
-		return base.GeneralAbility(nextGCD, out act);
+		return base.ProtectiveAbility(nextGCD, out act);
 	}
 
 	// The ballpark estimate stands in only while no time to kill is measured for the target; a measured one the targeting
