@@ -960,8 +960,10 @@ internal partial class Configs
 	private static readonly bool _useGroundBeneficialAbility = true;
 
 	[Node("healing")]
-	[JobConfig, UI("Use them while moving", Parent = nameof(UseGroundBeneficialAbility))]
-	private static readonly bool _useGroundBeneficialAbilityWhenMoving = false;
+	[JobConfig, UI("Use them while moving",
+		Description = "In a fight: while you move, an area still goes against a boss, or where the enemies stay in it.\nOff: none is placed until you stand still.",
+		Parent = nameof(UseGroundBeneficialAbility))]
+	private static readonly bool _useGroundBeneficialAbilityWhenMoving = true;
 
 	[Node("healing")]
 	[JobConfig, UI("Always place them on yourself", Description = "Skips RSR's usual placement logic.", Parent = nameof(UseGroundBeneficialAbility))]

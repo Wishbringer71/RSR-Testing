@@ -318,7 +318,11 @@ public partial struct ActionTargetInfo
 					}
 					else
 					{
-						return FindTargetAreaFriend(range, canAffects, player, targetOverride);
+						// While the player moves, only where the fight stays: against a boss, or on enemies that have stayed in the
+						// area (concept 07, "Bodenflächen dort, wo die Gruppe steht", A1655) - not on the way to the next pack.
+						var place = FindTargetAreaFriend(range, canAffects, player, targetOverride);
+						return !DataCenter.IsMoving || IBaseAction.PlacesWhileMoving || DataCenter.BossInFight
+							|| CustomRotation.DamageAreaSettled(place?.Position, EffectRange) ? place : null;
 					}
 				}
 			}

@@ -90,6 +90,7 @@
   "Allow the use of Corpsacorps while moving (use at own risk).": "允许移动时使用短兵相接（风险自负）。",
   "Allow the use of high jump if there are enemies in melee range.": "允许在近战距离内有敌人时使用高跳。",
   "Also before a hit that would put a party member in danger": "也在会使队员陷入危险的攻击前使用",
+  "In a fight: while you move, an area still goes against a boss, or where the enemies stay in it.\nOff: none is placed until you stand still.": "战斗中：移动时，面对首领，或敌人停留在范围内的位置，仍会放置地面区域。\n关闭：站定之前不放置。",
   "Liturgy of the Bell into an enemy attack that hits in a series": "将礼仪之铃用于敌人的连续攻击",
   "Seraphism into an enemy attack that hits in a series": "将炽天附体用于敌人的连续攻击",
   "Panhaima into an enemy attack that hits in a series": "将泛输血用于敌人的连续攻击",

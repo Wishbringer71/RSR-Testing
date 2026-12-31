@@ -1529,6 +1529,7 @@
   "Use the invulnerability when damage already reported would kill you": "Utiliser l'invulnérabilité quand des dégâts déjà signalés vous tueraient",
   "Use the paint overcap protection (will still use comet while moving if the setup is on)": "Utiliser la protection contre le surplus de peinture (Comète en noir est toujours utilisée en déplacement si ce réglage est activé)",
   "Use the search box (top-left) to jump directly to settings.": "Utilisez le champ de recherche (en haut à gauche) pour accéder directement aux réglages.",
+  "In a fight: while you move, an area still goes against a boss, or where the enemies stay in it.\nOff: none is placed until you stand still.": "En combat : pendant vos déplacements, une zone est tout de même posée contre un boss, ou là où les ennemis y restent.\nDésactivé : aucune n’est posée tant que vous bougez.",
   "Use them while moving": "Les utiliser en déplacement",
   "Use up all charges of Uncoiled Fury if you have used Tincture/Gemdraught (Overrides next option)": "Utiliser toutes les charges d'Assaut ophidien si vous avez pris un philtre (prévaut sur l'option suivante)",
   "Use up both stacks of Intervene during burst window": "Utiliser les deux charges d'Irruption brutale pendant la fenêtre de burst",

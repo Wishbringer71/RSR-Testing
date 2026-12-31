@@ -45011,6 +45011,15 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Modell:* `heal_policy_model.py --barrier-healers` neu, 6000 Kämpfe je Lage: weniger Tote in jeder Lage mit Treffern ohne Vorwarnung (Weiser Leichtgruppe 17,5 auf 6,8; Gelehrter Raid 20,6 auf 14,2), Heilzauber gleich oder weniger, im Dungeon 0,4 bis 1,0 mehr. Überheilung bis 24 Punkte höher (Dungeon). Keine Änderung am Plugin.
 *Prüfgrad:* Code gelesen, Modell; im Spiel nicht beobachtet.
 
+### A1655 · Bodenflächen in Bewegung: gelegt, wo der Kampf bleibt (31.12.2026)
+
+*Lage:* „Use them while moving“ stand ab Werk aus; `FindTargetArea` gab im Laufen nichts zurück. Eine Ausweichbewegung verschob so jedes Asylum, Glockenspiel und jeden Irdischen Stern, auch bei einer Gruppe unter der Schwelle. Eingeschaltet unterschied der Schalter nicht zwischen Ausweichen und Weiterziehen.
+*Umgesetzt:* ab Werk an, mit Beschreibung und Übersetzungen; im Laufen nur gegen einen Gegner mit Bossrang (`BossInFight`) oder wo die Gegner seit einem GCD in der Fläche stehen (`DamageAreaSettled`). Aus bleibt aus. Aufrufe, deren eigene Option die Bewegung nennt, gehen wie bisher.
+*Verworfen:* aus lassen, an ohne Prüfung, Schalter streichen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
+*Falsifikation:* kein Defekt – widerlegt am Code; Option falsch, weil die Fläche den Laufenden verfehlt – sie richtet sich nach der Gruppe; ausgeliefert ohne Änderung – wo „aus“ gespeichert ist, bleibt es dabei.
+*Vorhersage:* Mitschnitt eines Heilers mit eingeschaltetem Schalter: Asylum oder Irdischer Stern im Bosskampf, während die eigene Position sich ändert; keine auf dem Weg zwischen zwei Rudeln.
+*Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

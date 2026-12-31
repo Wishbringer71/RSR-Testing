@@ -1529,6 +1529,7 @@
   "Use the invulnerability when damage already reported would kill you": "已判定的傷害會致死時使用無敵技",
   "Use the paint overcap protection (will still use comet while moving if the setup is on)": "使用顏料溢出保護（若已開啟相關設定，移動時仍會使用隕星之黑）",
   "Use the search box (top-left) to jump directly to settings.": "使用左上角的搜尋框可直接跳到設定。",
+  "In a fight: while you move, an area still goes against a boss, or where the enemies stay in it.\nOff: none is placed until you stand still.": "戰鬥中：移動時，面對首領，或敵人停留在範圍內的位置，仍會放置地面區域。\n關閉：站定之前不放置。",
   "Use them while moving": "移動時也使用",
   "Use up all charges of Uncoiled Fury if you have used Tincture/Gemdraught (Overrides next option)": "使用幻藥/寶藥後，用完飛蛇之尾的所有充能（覆蓋下一個選項）",
   "Use up both stacks of Intervene during burst window": "爆發期間用掉調停的 2 次充能",

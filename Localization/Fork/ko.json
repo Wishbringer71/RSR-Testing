@@ -1529,6 +1529,7 @@
   "Use the invulnerability when damage already reported would kill you": "이미 확정된 피해로 죽을 상황이면 무적기 사용",
   "Use the paint overcap protection (will still use comet while moving if the setup is on)": "물감 넘침 방지 사용 (설정이 켜져 있으면 이동 중에도 코멧 사용)",
   "Use the search box (top-left) to jump directly to settings.": "왼쪽 위의 검색창으로 원하는 설정으로 바로 이동할 수 있습니다.",
+  "In a fight: while you move, an area still goes against a boss, or where the enemies stay in it.\nOff: none is placed until you stand still.": "전투 중: 이동 중에도 보스를 상대로, 또는 적이 범위 안에 머무는 곳이면 설치합니다.\n끄면: 멈출 때까지 설치하지 않습니다.",
   "Use them while moving": "이동 중에도 사용",
   "Use up all charges of Uncoiled Fury if you have used Tincture/Gemdraught (Overrides next option)": "강화약(보석약)을 사용했으면 날뱀의 꼬리 충전을 모두 사용 (다음 옵션보다 우선)",
   "Use up both stacks of Intervene during burst window": "버스트 구간에 개입의 충전 2개를 모두 사용",

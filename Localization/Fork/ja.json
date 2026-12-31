@@ -1529,6 +1529,7 @@
   "Use the invulnerability when damage already reported would kill you": "通知済みのダメージで戦闘不能になる場合に無敵技を使う",
   "Use the paint overcap protection (will still use comet while moving if the setup is on)": "ブラックコメットだけでペイントのあふれを防止する（移動中の設定がオンなら、移動中のコメットは引き続き使用）",
   "Use the search box (top-left) to jump directly to settings.": "左上の検索ボックスから、設定へ直接移動できます。",
+  "In a fight: while you move, an area still goes against a boss, or where the enemies stay in it.\nOff: none is placed until you stand still.": "戦闘中：移動中でも、ボス戦か、敵がその範囲内にとどまっている場所には設置する。\nオフ：立ち止まるまで設置しない。",
   "Use them while moving": "移動中にも使う",
   "Use up all charges of Uncoiled Fury if you have used Tincture/Gemdraught (Overrides next option)": "強化薬（幻薬／宝薬）を使ったら、飛蛇の尾を全チャージ使い切る（次の設定より優先）",
   "Use up both stacks of Intervene during burst window": "バースト中にインターヴィーンを2スタックとも使い切る",

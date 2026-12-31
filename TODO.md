@@ -30,14 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Bodenflächen in Bewegung: ab Werk aus, ohne Trennung von Ausweichen und Weiterziehen · N
-Asylum im Flächenpfad, Glockenspiel und Earthly Star warten ab Werk, bis der Heiler steht, auch wenn er im Bosskampf nur
-ausweicht und die Gruppe im Raum bleibt.
-Ort: „Use them while moving“ und die Aufrufe der Bodenflächen.
-Nächster Schritt: im Loop prüfen, ob „die Gegner bleiben stehen“ (`DamageAreaSettled`) den Schalter für diese Aufrufe
-ersetzt; Bilanz beider Stellungen.
-Konzept 07, „Bodenflächen dort, wo die Gruppe steht“ (In Bewegung).
-
 ### Ein einzelner Treffer ist noch kein Fall: gilt nicht in PvP · N
 In PvP gehen Heil-GCDs weiter auf einen einzelnen leichten Treffer; der Grund der Ausnahme ist „nicht gemessen“, kein
 technischer.

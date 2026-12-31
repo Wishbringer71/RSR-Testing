@@ -831,14 +831,19 @@ Prüfung einer Bodenfläche (die übliche Stelle und acht Mitgliederstellen), nu
 Die 5 s nach einer Ablehnung sind Upstreams feste Zahl; in dieser Zeit liegt die Fläche am Wirker, auch wenn die Gruppe
 woanders steht. Danach steht die Aktion bei einer gewirkten Fläche ohnehin in ihrer Abklingzeit.
 
-**In Bewegung** (A1564): Ab Werk legt RSR keine Bodenfläche, solange du läufst („Use them while moving“ aus). Nennt eine Option der Rotation die
-Bewegung selbst, geht ihr Aufruf trotzdem: Asylum für ein einzelnes Mitglied (ab Werk aus), Earthly Star als Angriff (ab Werk an), Sacred Soil gegen
-einen Boss (ab Werk an). Die Option der Rotation nennt Aktion und Lage, der allgemeine Schalter nur die Gattung; der genauere Text gilt.
-- *Fall:* Der allgemeine Schalter hielt alle drei auf, und jede dieser Optionen tat nichts, ohne dass ein Text es sagte. Im Kampf fehlten Sacred Soil vor einem
-  Raidwide, den du laufend erwartest, die 10 % Minderung, und Earthly Star wartete, bis du stehst.
-- *Optionen:* (0) wie im Fall. (A) Den allgemeinen Schalter öffnen: Auch Asylum im Flächenpfad fiele dann beim Weiterlaufen zum nächsten Rudel.
-  (B) Die Abhängigkeit in jeden Text schreiben: Der Text bindet, nicht der Code. (C) Gewählt: Der eine Aufruf übergeht den Schalter.
-- *Preis:* Läuft die Gruppe nach dem Wirken aus der Fläche, ist sie verloren; wer das nicht will, schaltet die Option der Rotation aus.
+**In Bewegung** (A1564, A1655): Läufst du, legt RSR eine Bodenfläche nur, wo der Kampf bleibt: Ein Gegner mit Bossrang kämpft, oder die Gegner stehen seit einem GCD in der
+Fläche (`DamageAreaSettled`, dieselbe Frage wie bei den Schadensflächen, Konzept 03). „Use them while moving“ steht ab Werk an; aus legt RSR im Laufen keine.
+Nennt eine Option der Rotation die Bewegung selbst, geht ihr Aufruf in jedem Fall: Asylum für ein einzelnes Mitglied (ab Werk aus), Earthly Star als Angriff (ab Werk an),
+Sacred Soil gegen einen Boss (ab Werk an). Die Option der Rotation nennt Aktion und Lage, der allgemeine Schalter nur die Gattung; der genauere Text gilt.
+- *Im Kampf:* Im Bosskampf weicht der Heiler einer Fläche aus, während die Gruppe unter der Schwelle steht. Asylum, Glockenspiel oder Earthly Star gehen jetzt sofort dorthin,
+  wo die Gruppe steht, statt erst, wenn er selbst steht. Läuft die Gruppe zum nächsten Rudel, bleiben sie liegen: Die Gegner halten keine Fläche, ein Boss ist nicht da.
+- *Optionen:* (0) Schalter ab Werk aus: Jede Ausweichbewegung verschiebt die Fläche. (A) Schalter an ohne Prüfung: Asylum fiele beim Weiterlaufen und wäre für 90 s verloren.
+  (B) Den Schalter streichen: Wer im Laufen nie eine Fläche will, verlöre die Wahl. (C) Gewählt: an, mit der Prüfung, ob der Kampf bleibt.
+- *Preis:* Verlegt sich ein Bosskampf nach dem Wirken – ein Plattformwechsel –, liegt die Fläche hinter der Gruppe; das trifft ein stehender Heiler ebenso.
+  Wer den Schalter schon gespeichert hat, behält seine Stellung.
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt am Code, `FindTargetArea` gab im Laufen ab Werk nichts zurück. (2) *Option falsch, weil die Fläche den Laufenden verfehlt:* Der Ort richtet sich
+  nach der Gruppe („Place them where they cover the most party members“), nicht nach dem Wirkenden; der läuft nach dem Ausweichen zu ihr zurück. (3) *Ausgeliefert, und nichts ändert sich:* wo die
+  Stellung aus gespeichert ist.
 
 **Im Kampf:** Prüfung, Boss in der Mitte bei 100/100, die Gruppe sammelt sich am Südrand, 20 Yalm von der Mitte, für
 einen Stack, dann kommt der Raidwide. Ohne die Option landet Sacred Soil (Wirkradius 15 Yalm laut Blatt) in der Mitte
