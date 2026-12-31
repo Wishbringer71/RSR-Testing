@@ -2025,11 +2025,11 @@ What the raise protection (Transcendent, status 418) is worth right now: which a
 | FirstCast(float, bool) | A cast of an enemy aimed at the player, or one whose shape reaches him, listed or not. | 1× bestätigt |
 | FirstCastWhere\`1(T, Func\<IBattleChara, ulong, float, T, bool\>) | The first enemy cast \`wanted\` takes - given the caster, the player's id and the seconds left - named for the trace. Over every caster of the enemy side, helpers and unlisted casts included (A750). | 1× bestätigt |
 | FirstDodgeableWithin(float) | The first announced hit within remaining seconds the player could only avoid by moving: a stack or hit series marker on him, or an enemy cast whose shape reaches him and that is not aimed at him. | 1× bestätigt |
-| FirstWithin(float) | The first announced hit that can land on the player within remaining seconds: a cast at him or reaching him that ends by then, a tankbuster or area marker on him - its moment is not known, so it counts as landing within -, or a … | 1× bestätigt |
+| FirstWithin(float) | The first announced hit that can land on the player within remaining seconds: a cast at him or reaching him that ends by then, a tankbuster or area marker on him - its moment is not known, so it counts as landing within -, or a … | beschrieben |
 | NoteHitOnPlayer(uint, float) | Notes that actionId hit the player for share of his maximum HP. The share is what the game reports, the part behind his barrier, so his HP alone tell whether he survived it (A1563). | 1× bestätigt |
 | RaidwideHitsPlayer | Unless the prediction names whom it hits and leaves him out (A273). | 1× bestätigt |
 | Remaining | Seconds the protection has left; zero when the player does not carry it. | 1× bestätigt |
-| TankbusterHitsPlayer | True when BossModReborn's predicted tankbuster counts as one on the player: when its mask names him, or, without a mask, when he is a tank or the party has no tank. | beschrieben |
+| TankbusterHitsPlayer | True when BossModReborn's predicted tankbuster counts as one on the player ( DataCenter.BMRTankbusterOnPlayerIn): when it names its targets, or, where it names nobody, when he is a tank or the party has no tank. | beschrieben |
 
 ## ReflectionHelper
 
@@ -2289,7 +2289,7 @@ Measures what a tankbuster now being cast at the player, a tank in combat, is ex
 | IsRunning(int) | Whether the cast with serial is still coming at the player. | 1× bestätigt |
 | LongestCopy(IBattleChara?, StatusID\[\], bool) | The longest any copy of the statuses still runs on chara, read from the status list itself - never the status a confirming packet predicts - and guarded; -1 when there is none or it has no end. | 1× bestätigt |
 | LongestOwnCopy(IBattleChara, ulong, StatusID\[\], bool, float) | Returns the seconds left on the player's longest own copy of the statuses where the action lands: on himself, on the target, or with outward on any battle NPC. -1 when there is none; the search stops at the first above enough. | beschrieben |
-| NextOnPlayerIn | Seconds until the next tankbuster on the player is due. | 1× bestätigt |
+| NextOnPlayerIn | Seconds until the next tankbuster on the player is due. | beschrieben |
 | Now | The clock of this forecast: high resolution, monotonic. | 1× bestätigt |
 | OwnCopy(IBattleChara, StatusID\[\]) | The longest of the action's statuses an own copy of which runs on \<paramref name="chara"/\> - an action can put several on, of different lengths (Bloodwhetting and Stem the Flow), and the longest is its own. | 1× bestätigt |
 | OwnPending(uint, bool) | For the gap between one of the player's own actions going out and its status showing: its latest record while the new status has not been seen yet - for at most one GCD while the server has not confirmed it; default once the status has … | 1× bestätigt |
@@ -2488,7 +2488,7 @@ What the fight shows about a tank swap after a tankbuster on the player: whether
 | ShareToMeet(uint, IBattleChara, IBattleChara?) | What one action is expected to take of him: as it arrived on him this fight, his mitigation in it, which he mostly presses during the cast; before that the table's figure. | 1× bestätigt |
 | ShirkLanded() | The player's Shirk went out. Only now is the swap open to be settled: a choice the game never carried out must not count against the margin. | 1× bestätigt |
 | TakeOverChosen() | The consumer pressed Provoke on TakeOverSourceId. | 1× bestätigt |
-| TakeOverHeld(IBattleChara, IBattleChara?, IBattleChara, bool, float, bool) | Why the take-over does not go, or empty. | 1× bestätigt |
+| TakeOverHeld(IBattleChara, IBattleChara?, IBattleChara, bool, float, bool) | Why the take-over does not go, or empty. BossModReborn's next tankbuster naming the player is one of the reasons. | beschrieben |
 | TankbusterLeavesPlayerVulnerableIn(float) | Whether a vulnerability a tankbuster of this fight laid on the player still stands in seconds - one of a failed mechanic does not count (concept 09, "Tankwechsel nach einem Tankbuster", A1612). | 1× bestätigt |
 | TimeToTakeOver(uint, float) | Two GCDs before the cast of the tankbuster reckoned with: earlier the healing can still lift him over the line, and from the start of the cast its target is fixed. Without a cast time its start is unknown, and it is time at once. | 1× bestätigt |
 | TraceHeld(string) | Writes why a danger has no receiver, once per tankbuster. | 1× bestätigt |

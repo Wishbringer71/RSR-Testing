@@ -233,49 +233,6 @@ internal static partial class DataCenter
 		return BMRTankbusterNames(member);
 	}
 
-	/// <summary>
-	/// Whether BossModReborn's imminent tankbuster names <paramref name="member"/> (concept 09, "Wen eine Vorhersage außer
-	/// dir nennt", A1357): the player by bit 0 of its mask, another living tank of the party once <see
-	/// cref="BMRTankbusterNamesEveryOtherTank"/>.
-	/// </summary>
-	private static bool BMRTankbusterNames(IBattleChara member)
-	{
-		return Player.Object is { } player && player.GameObjectId == member.GameObjectId
-			? BMRTankbusterHitsPlayer == true
-			: BMRTankbusterNamesEveryOtherTank && !member.IsDead && member.IsJobCategory(JobRole.Tank);
-	}
-
-	/// <summary>
-	/// Whether BossModReborn's imminent tankbuster names at least as many party members beside the player as the party has
-	/// other living tanks. A tankbuster is for the tanks, so those it names are they. Which of its slots holds whom is not
-	/// asked: a slot is kept until its member leaves and then filled anew, so the order cannot be told from here.
-	/// </summary>
-	private static bool BMRTankbusterNamesEveryOtherTank
-	{
-		get
-		{
-			if (BMRTankbusterHitsPlayer == null)
-			{
-				return false;
-			}
-
-			// Bits 1 to 7 are the party beside the player; from 8 on come other alliances and friendly figures.
-			var named = System.Numerics.BitOperations.PopCount(BMRNextDamagePlayers & 0xFE);
-			var tanks = 0;
-			var playerId = Player.Object?.GameObjectId ?? 0;
-			var party = PartyMembers;
-			for (var i = 0; i < party.Count; i++)
-			{
-				if (party[i] is { IsDead: false } member && member.GameObjectId != playerId && member.IsJobCategory(JobRole.Tank))
-				{
-					tanks++;
-				}
-			}
-
-			return tanks > 0 && named >= tanks;
-		}
-	}
-
 	private static readonly FrameCached<bool> _unnamedTankbusterIsForAnotherTank = new(FindUnnamedTankbusterForAnotherTank);
 
 	// Until when the tankbuster the rule gave to the other tank lands, on the stopwatch's clock; and the territory in
@@ -435,7 +392,7 @@ internal static partial class DataCenter
 		var latest = LastTankbusterCastLandsWithin(id, false);
 		if (BMRTankbusterNames(member))
 		{
-			latest = Math.Max(latest, BMRNextTankbusterIn + DefaultGCDTotal);
+			latest = Math.Max(latest, BMRTankbusterOnIn(member) + DefaultGCDTotal);
 		}
 
 		return latest >= 0f && member.ImperviousThrough(latest);
@@ -545,7 +502,7 @@ internal static partial class DataCenter
 			}
 		}
 
-		var predicted = BMRTankbusterNames(member) ? BMRNextTankbusterIn + DefaultGCDTotal : 0f;
+		var predicted = BMRTankbusterNames(member) ? BMRTankbusterOnIn(member) + DefaultGCDTotal : 0f;
 		return Math.Max(predicted, LastTankbusterCastLandsWithin(id, true));
 	}
 

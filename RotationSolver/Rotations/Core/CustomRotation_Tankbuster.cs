@@ -550,9 +550,8 @@ public partial class CustomRotation
 
 		// An invulnerability that lasts until the hit lands, a GCD after its cast at most as in the plan, already decides it
 		// (concept 09, "Ist er mit Bestehendem wegsteckbar?").
-		return BMRTankbusterWithin(help.Cooldown.RecastTimeOneChargeRaw)
-			&& (DataCenter.BMRTankbusterHitsPlayer ?? ObjectHelper.PlayerIsTargetOnSelf())
-			&& !TankbusterForecast.PlayerInvulnerableThrough(BMRTankbusterIn + DataCenter.DefaultGCDTotal);
+		return AnnouncedTankbusterOnMeWithin(help.Cooldown.RecastTimeOneChargeRaw)
+			&& !TankbusterForecast.PlayerInvulnerableThrough(DataCenter.BMRTankbusterOnPlayerIn + DataCenter.DefaultGCDTotal);
 	}
 
 	/// <summary>Whether your invulnerability can take the measured tankbuster over from a member the plan loses.</summary>
@@ -1166,9 +1165,9 @@ public partial class CustomRotation
 			return false;
 		}
 
-		// BossModReborn names a target only for its soonest entry, so any prediction before the cast counts,
-		// however far ahead - not only inside the window its own mitigation uses.
-		var bmr = DataCenter.BMRNextTankbusterIn;
+		// Any prediction on the player before the cast counts, or one that names nobody, however far ahead - not only inside
+		// the window its own mitigation uses.
+		var bmr = DataCenter.BMRTankbusterOnPlayerIn;
 		return !Service.Config.UseBmrTimeline || bmr <= 0f || bmr == float.MaxValue
 			|| bmr >= plan.Cast.Remaining - DataCenter.DefaultGCDTotal;
 	}

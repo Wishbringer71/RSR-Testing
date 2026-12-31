@@ -61,9 +61,9 @@ internal static class RaiseProtection
 				return new("a BossModReborn raidwide", DataCenter.BMRNextRaidwideIn);
 			}
 
-			if (TankbusterHitsPlayer && DataCenter.BMRNextTankbusterIn is < float.MaxValue and var tankbuster && tankbuster <= remaining)
+			if (TankbusterHitsPlayer && DataCenter.BMRTankbusterOnPlayerIn is < float.MaxValue and var tankbuster && tankbuster <= remaining)
 			{
-				return new("a BossModReborn tankbuster", DataCenter.BMRNextTankbusterIn);
+				return new("a BossModReborn tankbuster", tankbuster);
 			}
 		}
 
@@ -90,7 +90,7 @@ internal static class RaiseProtection
 				return new("a BossModReborn raidwide", raidwide);
 			}
 
-			var tankbuster = DataCenter.BMRNextTankbusterIn;
+			var tankbuster = DataCenter.BMRTankbusterOnPlayerIn;
 			if (TankbusterHitsPlayer && tankbuster > remaining && tankbuster <= remaining + tankbusterWindow)
 			{
 				return new("a BossModReborn tankbuster", tankbuster);
@@ -144,11 +144,12 @@ internal static class RaiseProtection
 
 	// As everywhere a BossModReborn tankbuster is read for the player (A220).
 	/// <summary>
-	/// True when BossModReborn's predicted tankbuster counts as one on the player: when its mask names him, or, without
-	/// a mask, when he is a tank or the party has no tank.
+	/// True when BossModReborn's predicted tankbuster counts as one on the player (<see
+	/// cref="DataCenter.BMRTankbusterOnPlayerIn"/>): when it names its targets, or, where it names nobody, when he is a tank
+	/// or the party has no tank.
 	/// </summary>
-	private static bool TankbusterHitsPlayer => DataCenter.BMRTankbusterHitsPlayer
-		?? (DataCenter.Role == JobRole.Tank || DataCenter.PartyTank == null);
+	private static bool TankbusterHitsPlayer => DataCenter.BMRTankbusterTargetsKnown
+		|| DataCenter.Role == JobRole.Tank || DataCenter.PartyTank == null;
 
 	// A cast of an enemy aimed at the player, or one whose shape reaches him, listed or not. A cast that ends while the
 	// protection lasts counts as landing within it, although its effect comes a moment after the bar: acted on, the

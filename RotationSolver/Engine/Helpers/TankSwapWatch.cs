@@ -995,7 +995,7 @@ internal static partial class TankSwapWatch
 		return string.Empty;
 	}
 
-	// Why the take-over does not go, or empty.
+	// Why the take-over does not go, or empty. BossModReborn's next tankbuster naming the player is one of the reasons.
 	private static string TakeOverHeld(IBattleChara holder, IBattleChara? source, IBattleChara player, bool asked, float hitIn, bool several)
 	{
 		if (source == null)
@@ -1044,8 +1044,7 @@ internal static partial class TankSwapWatch
 			}
 		}
 
-		if (DataCenter.BMRNextDamageType == PredictedDamageType.Tankbuster && DataCenter.BMRNextDamageIn is > 0f and < float.MaxValue
-			&& DataCenter.BMRNextDamageHitsPlayer)
+		if (DataCenter.BMRNextListedTankbuster is { HitsPlayer: true })
 		{
 			return "the announced tankbuster hits you anyway";
 		}

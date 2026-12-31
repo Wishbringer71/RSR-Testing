@@ -3,7 +3,7 @@ using RotationSolver.Integrations.IPC;
 
 namespace RotationSolver.Updaters;
 
-internal static class BossModUpdater
+internal static partial class BossModUpdater
 {
 	private const long ErrorLogIntervalMs = 10000;
 	private static readonly Dictionary<string, long> _lastErrorTicks = [];
@@ -161,56 +161,31 @@ internal static class BossModUpdater
 			DataCenter.BMRNextDamageIn = damageIn;
 			DataCenter.BMRNextDamageType = Enum.IsDefined((PredictedDamageType)damageType) ? (PredictedDamageType)damageType : PredictedDamageType.None;
 
-			// Same entry as the two above - PredictedDamage[0] - so the three describe one event.
-			// Bit 0 is the player (BossMod PartyState.PlayerSlot = 0).
-			var predictedPlayers = SafeCall(BMRTimeline_IPCSubscriber.PredictedDamagePlayers, 0ul, "Timeline.PredictedDamagePlayers");
-			DataCenter.BMRNextDamagePlayers = predictedPlayers;
-			DataCenter.BMRNextDamageHitsPlayer = (predictedPlayers & 1ul) != 0ul;
 			DataCenter.BMRDebugGenericDamageIn = damageIn;
 			DataCenter.BMRDebugGenericDamageType = damageType;
 
-			var hintsRaidwide = NormalizeTimer(SafeCall(BMRTimeline_IPCSubscriber.NextRaidwideDamageIn, float.MaxValue, "Hints.NextRaidwideDamageIn"));
-			var hintsTankbuster = NormalizeTimer(SafeCall(BMRTimeline_IPCSubscriber.NextTankbusterDamageIn, float.MaxValue, "Hints.NextTankbusterDamageIn"));
+			// BossModReborn calls a prediction "Raidwide" when it is "expected to hit everyone and deal minor damage; also used
+			// for spread components", and it is the type of every prediction a component adds without naming one - towers on
+			// their soakers, baits on the baited, a charge on whoever stands in its line. Each entry names whom it hits; one that
+			// reaches neither the player nor more than one of the party is no area hit on this party (A273). A stack is one
+			// like a raidwide (A1701).
+			ReadHits(damageIn, DataCenter.BMRNextDamageType,
+				SafeCall(BMRTimeline_IPCSubscriber.PredictedDamagePlayers, 0ul, "Hints.PredictedDamagePlayers"));
+			var areaHit = DataCenter.BMRNextAreaHit;
+			var hintsRaidwide = areaHit?.In ?? float.MaxValue;
+			var hintsTankbuster = DataCenter.BMRNextListedTankbuster?.In ?? float.MaxValue;
 			DataCenter.BMRDebugHintsRaidwide = hintsRaidwide;
 			DataCenter.BMRDebugHintsTankbuster = hintsTankbuster;
 
-			hintsRaidwide = DiscardPastEvent(hintsRaidwide);
-			hintsTankbuster = DiscardPastEvent(hintsTankbuster);
-
-			var genericRaidwide = damageType == 2 ? damageIn : float.MaxValue;
-			var genericTankbuster = damageType == 1 ? damageIn : float.MaxValue;
-
-			// BossModReborn calls a prediction "Raidwide" when it is "expected to hit everyone and deal minor
-			// damage; also used for spread components", and it is the type of every prediction a component
-			// adds without naming one - towers on their soakers, baits on the baited, a charge on whoever
-			// stands in its line (AIHints.AddPredictedDamage and its callers, BossModReborn be8ff77,
-			// 13.10.2026). Each entry names whom it hits. That mask is readable for entry [0] only; when [0]
-			// is a raidwide it is also the first raidwide, the one the raidwide endpoint returns, because the
-			// list is sorted by activation. Slots 0..7 are the party, slot 0 the player (PartyState). One that
-			// reaches neither the player nor more than one of the party is no area hit on this party -
-			// concept 13's reading of a cast (A218), and the reading A220 gave the tankbuster (A273).
-			var raidwideMaskKnown = damageType == (int)PredictedDamageType.Raidwide && damageIn > 0f;
-			var raidwideHitsPlayer = (predictedPlayers & 1ul) != 0ul;
-			var raidwideReachesParty = raidwideHitsPlayer || BitOperations.PopCount((uint)(byte)predictedPlayers) > 1;
-			if (raidwideMaskKnown && !raidwideReachesParty)
-			{
-				hintsRaidwide = float.MaxValue;
-				genericRaidwide = float.MaxValue;
-			}
-
-			DataCenter.BMRNextRaidwideIn = Math.Min(Math.Min(timelineRaidwide, hintsRaidwide), genericRaidwide);
+			DataCenter.BMRNextRaidwideIn = Math.Min(timelineRaidwide, hintsRaidwide);
 			DataCenter.BMRNextRaidwideSource = DataCenter.BMRNextRaidwideIn == float.MaxValue ? string.Empty
 				: DataCenter.BMRNextRaidwideIn == timelineRaidwide ? "timeline"
-				: DataCenter.BMRNextRaidwideIn == hintsRaidwide ? "hints"
-				: "generic";
+				: "hints";
 			DataCenter.NoteBmrRaidwide(DataCenter.BMRNextRaidwideIn);
 
-			// Known only when the raidwide in use is that entry; the timeline's raidwide names nobody.
-			DataCenter.BMRRaidwideHitsPlayer = raidwideMaskKnown && hintsRaidwide < float.MaxValue
-				&& DataCenter.BMRNextRaidwideIn == hintsRaidwide
-				? raidwideHitsPlayer
-				: null;
-			DataCenter.BMRNextTankbusterIn = Math.Min(Math.Min(timelineTankbuster, hintsTankbuster), genericTankbuster);
+			// The timeline's raidwide names nobody.
+			DataCenter.BMRRaidwideHitsPlayer = DataCenter.BMRNextRaidwideIn == hintsRaidwide ? areaHit?.HitsPlayer : null;
+			DataCenter.BMRNextTankbusterIn = Math.Min(timelineTankbuster, hintsTankbuster);
 
 			DataCenter.BMRSpecialModeIn = NormalizeTimer(SafeCall(BMRTimeline_IPCSubscriber.SpecialModeIn, float.MaxValue, "Hints.SpecialModeIn"));
 			var specialModeType = SafeCall(BMRTimeline_IPCSubscriber.SpecialModeType, 0, "Hints.SpecialModeType");

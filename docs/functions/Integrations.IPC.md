@@ -48,14 +48,21 @@ Holds the IPC connection to BossModReborn's cooldown plan: the upcoming planned 
 
 ## BMRTimeline_IPCSubscriber
 
-Holds the IPC functions through which RSR reads BossModReborn's forecast: whether a module runs, seconds to the next raidwide, tankbuster, knockback, downtime or vulnerable window, the next damage with who it hits, special modes, and whether a position or dash is safe. (beschrieben)
+What BossModReborn sends as lists since 7.5.8.40 (concept 08, "Die ganze Trefferliste"). (beschrieben)
 
-[BMRTimeline_IPCSubscriber.cs](../../RotationSolver/Integrations/IPC/BMRTimeline_IPCSubscriber.cs)
+[BMRTimeline_IPCSubscriber.Hints.cs](../../RotationSolver/Integrations/IPC/BMRTimeline_IPCSubscriber.Hints.cs) · [BMRTimeline_IPCSubscriber.cs](../../RotationSolver/Integrations/IPC/BMRTimeline_IPCSubscriber.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Dispose() | = IPCSubscriber\_Common.DisposeAll(\_disposalTokens) | abgeleitet |
 | IsEnabled | = IPCSubscriber\_Common.IsReady("BossModReborn") | abgeleitet |
+| ReadList\`1(string?) | Reads one of BossModReborn's lists from its JSON text; empty for an empty text. | beschrieben |
+
+## BMRTimeline_IPCSubscriber.PredictedDamage
+
+One entry of Hints.GetPredictedDamage, named as BossModReborn names its fields: the kind by its enum member's name, the seconds until it lands, the entity ids of those it hits. check\_bmr\_contract.py holds the names. (beschrieben)
+
+[BMRTimeline_IPCSubscriber.Hints.cs](../../RotationSolver/Integrations/IPC/BMRTimeline_IPCSubscriber.Hints.cs)
 
 ## BMRZones_Reflection
 

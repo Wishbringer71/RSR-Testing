@@ -1272,18 +1272,40 @@ mehr als ein Gruppenmitglied einschließt, ist kein Flächentreffer auf diese Gr
 „expected to hit everyone and deal minor damage; also used for spread components". Er ist zugleich der Typ jeder
 Vorhersage, die ein Baustein ohne eigenen Typ anlegt: Türme für ihre Abnehmer, Köder für die Geköderten, ein
 Sturmangriff für die, die in seiner Linie stehen (`AIHints.AddPredictedDamage` und seine Aufrufer, BossModReborn
-be8ff77, gelesen 13.10.2026). Jeder Eintrag führt die Maske der Getroffenen, je Baustein über alle Türme, Köder oder
-Spreads zusammen. Lesbar ist sie nur für den ersten Eintrag der Liste; ist der ein Raidwide, ist er auch der erste
-Raidwide, weil die Liste nach Zeitpunkt sortiert ist. Plätze 0 bis 7 sind die Gruppe, Platz 0 er (`PartyState`).
+be8ff77, gelesen 13.10.2026). Jeder Eintrag führt die Getroffenen, je Baustein über alle Türme, Köder oder
+Spreads zusammen, und RSR liest sie für jeden Eintrag („Die ganze Trefferliste“ in diesem Abschnitt).
 Dieselbe Lesart wie beim Cast (Konzept 13, „Wen ein gelisteter Flächencast erreicht", A218) und beim Tankbuster (A220).
 
 Im Kampf: Ein Turm, ein Köder oder ein Sturmangriff auf einen anderen öffnet weder die Flächenabwehr noch die
 Auffrischungen davor. Trifft er zwei aus der Gruppe, bleibt die Gruppenminderung. Die eigene Abwehr (Schimmerschild,
 die Abwehr, die nur ihn schützt) fällt nur, wenn er selbst darunter ist (`BMRRaidwideHitsPlayer`, gelesen in
-`AreaHitReachesPlayer` und `SMN_Reborn.RadiantAegisAheadOfRaidwide`). Unbekannt bleibt die Maske, wenn ein anderer
-Eintrag vorn steht oder die Vorhersage aus der Zeitleiste kommt; die Zeitleiste ist eine Zustandsmarkierung des
+`AreaHitReachesPlayer` und `SMN_Reborn.RadiantAegisAheadOfRaidwide`). Unbekannt bleibt, wen sie trifft, wenn die
+Vorhersage aus der Zeitleiste kommt; die Zeitleiste ist eine Zustandsmarkierung des
 Modulautors („someone better press some save") ohne Getroffene. Dann gilt die Vorhersage als Treffer auf jeden. Jede
 Abwehrzeile im Protokoll nennt Modul, Endpunkt und „hits you".
+
+**Die ganze Trefferliste** (`DataCenter.BMRHits`, A1701): BossModReborn gibt ab 7.5.8.40 jeden vorhergesagten Treffer mit Art, Zeitpunkt
+und den Kennungen der Getroffenen heraus (`Hints.GetPredictedDamage`, gelesen am 31.12.2026 bei 4be471545). RSR entscheidet daran:
+- *Raidwide:* Es gilt der erste, der ihn oder mehr als ein Gruppenmitglied trifft. Ein Turm auf einen anderen davor verdeckt ihn nicht.
+- *Stack:* Ein geteilter Treffer (`Shared`) zählt wie ein Raidwide, wenn er ihn oder mehr als ein Gruppenmitglied trifft. RSR behandelt einen
+  Stack-Marker schon als Flächentreffer (Konzept 13, „Wen ein gelisteter Flächencast erreicht“); die Ansage kommt auch, wo kein Marker steht.
+- *Tankbuster:* Getroffen ist, wen der Eintrag nennt, auch wenn vorher ein Raidwide landet, und jedes Mitglied zur Zeit seines eigenen
+  Treffers (Konzept 09, „Wen eine Vorhersage außer dir nennt“). Sagt die Zeitleiste einen Tankbuster mehr als einen GCD vor dem ersten der Liste an, ist es ein
+  anderer, den das Modul noch nicht nennt: Dann bleibt offen, wen er trifft, und es gilt die Näherung. Innerhalb eines GCD beantwortet dieselbe Abwehr beide.
+
+*Im Kampf:* Der Boss sagt einen Raidwide in 2,6 s und den Tankbuster auf den anderen Tank in 2,9 s an: Verdammnis und Schutzwall bleiben, der andere
+Tank bekommt Intervention oder Urflackern sofort. Ein Stack auf die Gruppe bekommt Reflexion, Abschütteln und Vollkommenen Ablass vor dem Einschlag.
+- *Optionen:* (0) Nullvariante: nur der erste Eintrag nennt seine Getroffenen; der Tankbuster hinter einem Raidwide wird geraten. (A) Die Liste nur für
+  Tankbuster lesen: ein Raidwide hinter einem Turm und jeder Stack ohne Marker blieben verdeckt. (B) Gebaut: eine Liste für jede Frage. Ältere Fassungen
+  liefern dieselbe Liste mit dem, was sie nennen: Getroffene nur für den ersten Eintrag, sonst unbekannt.
+- *Abwägung:* Stärke: Die Abwehr folgt dem Getroffenen statt einer Näherung, ab dem ersten Kampf und ohne Messung. Schwäche: Ein Stack, den ein Modul ansagt und der
+  kaum schadet, öffnet die Gruppenminderung; kam er mit einem klein gemessenen Cast, hält die Regel für kleine Casts ihn wie jeden Raidwide. Bedrohung: ein Modul, das den
+  Falschen nennt; das wog beim ersten Eintrag schon gleich. Marker und Wirken zählen unabhängig davon.
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt an zwölf Spuren, in denen der Getroffene in 70 von 569 Zeilen der Einzelabwehr unbekannt war (Konzept 13, Punkt „Unbekannte
+  Maske beim Tank“). (2) *Option falsch:* Zählt ein Stack doppelt, wenn Marker und Ansage beide stehen? Nein, beide öffnen dieselbe Flagge. (3) *Ausgeliefert, und nichts
+  ändert sich:* ohne Modul, mit der Zeitleiste als einziger Quelle, mit „Use BossModReborn's timeline for proactive mitigation“ aus oder mit einer Fassung vor 7.5.8.40; dann
+  gilt der Weg über Marker, Wirken und Näherung.
+- *Messweg:* `DefenseTrace.log`: „hits you True“ oder „False“ beim Tankbuster auch dort, wo dieselbe Zeile einen früheren Raidwide nennt, und „names every other tank“ oder „names … other“.
 
 **Grenze des Protokollmaßes:** „Kein Treffer im Protokoll“ ist kein sicheres Maß für eine Fehlvorhersage. In seinem
 Protokoll vom 04.–10.10.2026 öffnete allein BossModReborn die Abwehr bei 174 Vorhersagen (gebündelt nach dem
@@ -1358,10 +1380,8 @@ gelistete Casts mit 1 bis 23 %.
   den er verlassen hat —, sieht die Arena deshalb gerade beim FATE nicht.
 
 **Grenzen:**
-- Ein Raidwide hinter einem Einzelmechanismus auf einen anderen, der zur selben Zeit oder kurz davor fällt, ist bis zu
-  dessen Auflösung unsichtbar. Löst der Einzelmechanismus so kurz vor dem Raidwide auf, dass ein Druck den Snapshot
-  nicht mehr erreicht („Frist vor dem Snapshot“), kommt der Raidwide über BossModReborn gar nicht mehr; der Cast-Weg
-  bleibt.
+- Mit einer Fassung vor 7.5.8.40 ist ein Raidwide hinter einem Einzelmechanismus auf einen anderen bis zu dessen Auflösung
+  unsichtbar; der Cast-Weg bleibt.
 - Ohne Modul fehlt die Vorhersage ganz, und es bleibt der reaktive Weg.
 
 ### Frist vor dem Snapshot

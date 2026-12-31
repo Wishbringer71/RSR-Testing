@@ -15,6 +15,12 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: `BMRRaidwideIn` counts stacks, and the answers name everyone hit
+
+`CustomRotation.BMRRaidwideIn` and `BMRRaidwideWithin` count a stack on the party too, and with BossModReborn 7.5.8.40 or later a raidwide behind a single-target hit.
+`TankbusterOnMeWithin`, `NeedsHelpHimself` and the tank plan ask for the first tankbuster that names the player, however far ahead.
+`BMRDamageIn` and `BMRDamageType` are unchanged.
+
 ### New in RotationSolver: `BlueMageRotation.ExuviationReachesDispelTarget`
 
 True while the member to cleanse stands within Exuviation's reach. Ask it before using Exuviation as a cleanse, with `targetOverride: TargetType.Self`:

@@ -4,7 +4,7 @@
 
 namespace RotationSolver.Integrations.IPC;
 
-internal static class BMRTimeline_IPCSubscriber
+internal static partial class BMRTimeline_IPCSubscriber
 {
 	private static readonly EzIPCDisposalToken[] _disposalTokens =
 		BossModIpc.Bind(typeof(BMRTimeline_IPCSubscriber), SafeWrapper.None);

@@ -59,7 +59,7 @@
 {"k":"MainWindow.DrawAppearance()","c":"2123ece3b673","x":"Draws the Appearance page: the interface sections and a card for this window with pinning, clickthrough, opacity and background blur, and a button that resets them.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawAuto()","c":"2dbeaf83f395","x":"Draws the Auto page: its introduction and its group of sections.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawAutoduty()","c":"5ee8a7cb7d0b","x":"Draws the AutoDuty page: one card per plugin AutoDuty relies on, with its state and a button to add the plugin or its repository; Boss Mod appears only while enabled, with advice to use BossModReborn.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.DrawBMRData()","c":"cce788bdcedc","x":"Draws what BossModReborn delivers now: whether a module is active, the seconds to the next raidwide, tankbuster and predicted damage, planned actions and cast cancel requests.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"MainWindow.DrawBMRData()","c":"9c7a7b02a5fd","x":"Draws what BossModReborn delivers now: whether a module is active, the seconds to the next raidwide, tankbuster and predicted damage, planned actions and cast cancel requests.","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"MainWindow.DrawBasic()","c":"27f1fa50f731","s":"2026-12-31T18:00Z"}
 {"k":"MainWindow.DrawBasicAutoSwitch()","c":"c82770c4b15e","s":"2026-12-31T18:00Z"}
 {"k":"MainWindow.DrawBasicCommands()","c":"a97a3d45b9b1","s":"2026-12-31T18:00Z"}

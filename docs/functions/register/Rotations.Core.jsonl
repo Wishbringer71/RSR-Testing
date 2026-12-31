@@ -19,6 +19,7 @@
 {"k":"CustomRotation.AllianceMembers","c":"46e5c6df3e36","t":"db405768e699","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AnimationLock","c":"a761d506e98d","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.AnnouncedAreaHitCostsMoreThanATank","c":"4410d4820485","t":"bbb9ddbe332f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.AnnouncedTankbusterOnMeWithin(float)","c":"4396ef2802d5","t":"cf092a53d3a9","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"CustomRotation.AntiKnockback(JobRole, IAction, out IAction?)","c":"6f6d87d96882","x":"Protects against a knockback: the job's own AntiKnockbackAbility first, then Arm's Length for tanks, melee and physical ranged or Surecast for healers and casters. Left out are a tank under Inner Strength, a Ninja in a mudra, and a melee job that gates its own answer, because retrying it here would undo that gate.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"CustomRotation.AntiKnockbackAbility(IAction, out IAction?)","c":"a8c4332c9df3","t":"e777a1c650cd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AnyAwakeAttacker()","c":"ac58ba1bd16b","t":"b6fdba6a8968","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
@@ -379,7 +380,7 @@
 {"k":"CustomRotation.Name","c":"740b769d9a31","x":"Gives the job as abbreviation and name in the client's language, such as SMN and the job's name joined by a dash. Read from the game's sheet once and kept; it is not the rotation's own title.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"CustomRotation.Names(IBaseAction[])","c":"372637c1c761","t":"25bf38d9e7be","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.NeedHotAgainstDot(float, float)","c":"2413810b8f77","t":"b99eb04061de","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.NeedsHelpHimself(IBaseAction, IBaseAction, bool)","c":"b6482ee41869","t":"aee8837050cc","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"CustomRotation.NeedsHelpHimself(IBaseAction, IBaseAction, bool)","c":"28a129520a37","t":"aee8837050cc","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"CustomRotation.NextAbilityToNextGCD","c":"3684487afb38","t":"11804f8bf280","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.NextAction","c":"f7d3bdc9c5a9","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.NextBarComesTooLate(LimitBreakController*, int, out string)","c":"2d9f5d18f009","t":"eb4425486a9b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
@@ -420,7 +421,7 @@
 {"k":"CustomRotation.Pick(List<PlanCandidate>, int)","c":"12ea141e4af1","t":"cfba436ab634","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.PlanCandidate","c":"89c2a71e09f4","t":"330f4215648e","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CustomRotation.PlanCandidates(TankbusterForecast.Cast, float, out List<PlanCandidate>, out List<PlanCandidate>)","c":"a68c11de4c7a","t":"0469d2cb063e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.PlanCoversEveryHit(TankbusterPlan)","c":"5203d9701004","t":"dbf51ee28986","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"CustomRotation.PlanCoversEveryHit(TankbusterPlan)","c":"1991a20d0b18","t":"dbf51ee28986","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"CustomRotation.PlanState","c":"b3f26855814a","t":"ea81eae0c4a6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Player","c":"cc039f75afa3","t":"b850057da489","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PlayerRegenerates()","c":"13324e17f8e6","t":"73b9d69e787d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
@@ -549,7 +550,7 @@
 {"k":"CustomRotation.TankSwapBackAbility(out IAction?)","c":"96d524265c35","t":"510e80ee6ebc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TankbusterCallsForPotion()","c":"5ae64840c078","t":"4cf37f3317c3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TankbusterOnMe","c":"bcc6aead8e00","t":"4bb985fcf097","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.TankbusterOnMeWithin(float)","c":"63175e96b5ab","t":"d0e056787fb9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.TankbusterOnMeWithin(float)","c":"5aee26f73a0f","t":"d0e056787fb9","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"CustomRotation.TankbusterPlan","c":"954543756a5a","t":"cc9acc4bc80f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TankbusterPlanAbility(out IAction?)","c":"c1bf2ceeb285","t":"d67572c8f22a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TankbusterPlanActive","c":"c99e1f4bcd6a","t":"602fdd2c77b5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}

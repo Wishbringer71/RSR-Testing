@@ -838,7 +838,6 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [BeirutaAccretion.TryUseOn(IBaseAction, IBattleChara, out IAction?, bool)](Engine.Helpers.md#beirutaaccretion)
 - [BlackMageRotation.ModifyLeyLinesPvE(ref ActionSetting)](Rotations.Magical.BlackMage.BlackMageRotation.md#blackmagerotation)
 - [BossModActions](Engine.Helpers.md#bossmodactions)
-- [BossModUpdater.Update()](Updaters.md#bossmodupdater)
 - [CrucibleBoard.CloseRunLosses()](Engine.Helpers.CrucibleBoard.md#crucibleboard)
 - [CrucibleBoard.IsRankValueKey(uint)](Engine.Helpers.CrucibleBoard.md#crucibleboard)
 - [CrucibleBoard.LearnByRank(Dictionary\<uint, int\>, OtherConfiguration.CrucibleRankStore, uint, int, int, bool, bool)](Engine.Helpers.CrucibleBoard.md#crucibleboard)

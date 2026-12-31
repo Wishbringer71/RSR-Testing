@@ -450,8 +450,9 @@ internal static partial class DataCenter
 				_lastResortRelied.Add((announced, raidwide));
 			}
 
-			var tankbuster = BMRNextTankbusterIn;
-			if (member.IsJobCategory(JobRole.Tank) && tankbuster > raiseWindowLeft && tankbuster <= horizon)
+			var tankbuster = BMRTankbusterTargetsKnown ? BMRTankbusterOnIn(member)
+				: member.IsJobCategory(JobRole.Tank) ? BMRNextTankbusterIn : float.MaxValue;
+			if (tankbuster > raiseWindowLeft && tankbuster <= horizon)
 			{
 				castLandsIn = -1f;
 				deficit = 1f;
@@ -796,7 +797,7 @@ internal static partial class DataCenter
 		{
 			parts.Add($"BMR tankbuster in {BMRNextTankbusterIn:F1} s (window {Service.Config.BMRTankbusterMitWindow:F1}), party tank {PartyTank?.Name.TextValue ?? "none"}"
 				+ $", hits you {BMRTankbusterHitsPlayer?.ToString() ?? "unknown"}"
-				+ (BMRTankbusterNamesEveryOtherTank ? ", names every other tank" : string.Empty));
+				+ BMRTankbusterNamesOthers());
 		}
 
 		if (IsTankbusterVfxOnPlayer())

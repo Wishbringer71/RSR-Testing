@@ -16,6 +16,16 @@ A920 (concept 13, "Flächenanzeige: eine richtige Anzeige je Wirken"): a circle 
 |---|---|---|
 | Reaches(IBattleChara) | True when the member's hitbox touches the circle or line. A circle that follows a target is measured from where that target stands now. | beschrieben |
 
+## DataCenter.BmrHit
+
+One predicted hit: its kind, the seconds until it lands, whether it hits the player (null: not named), how many of the party it hits, and the entity ids of those hit (null: BossModReborn before 7.5.8.40 names only the player). (beschrieben)
+
+[DataCenter.BmrHits.cs](../../RotationSolver/Engine/State/DataCenter.BmrHits.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| IsAreaHitOnParty | Whether this is an area hit on the player's party: a raidwide or a stack that hits the player or more than one member, or that names nobody. A tower, a bait or a charge on one other member is none. | beschrieben |
+
 ## DataCenter.BmrRaidwideCast
 
 One enemy cast a BossModReborn raidwide prediction came with (A301). (1× bestätigt)

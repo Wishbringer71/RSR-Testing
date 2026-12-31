@@ -22,6 +22,10 @@ Fourth, the settings of BossModReborn's AI that RSR sets for the time of a move 
 RSR schaltet die KI für das Fenster ein"): a renamed one is refused only in the fight, and the move is gone. Every name and
 every value of the movement mode RSR writes must stand in BossModReborn's AIConfig.
 
+Fifth, the lists BossModReborn sends as JSON (concept 08, "Die ganze Trefferliste"): RSR reads them into records named like
+BossModReborn's, and a renamed or retyped field arrives empty without an error - a hit that names nobody. Every field of
+such a record must stand in BossModReborn's record of the same name with a type JSON carries alike.
+
 The files come from raw.githubusercontent.com (main branch), each tried three times. Unreachable, the check fails with
 that reason rather than passing: a silent pass would look like an unchanged contract.
 
@@ -145,6 +149,47 @@ def compare_functions(sources, names, provider):
     return problems
 
 
+RECORD = re.compile(r'\brecord\s+(?:struct\s+)?(?P<name>\w+)\((?P<fields>[^)]*)\)')
+
+
+def json_kind(type_name):
+    """How a C# type stands in JSON: number, bool, or its own name; an enum is text there (JsonStringEnumConverter)."""
+    if type_name in ('float', 'double', 'int', 'uint', 'long', 'ulong', 'byte', 'short', 'ushort'):
+        return 'number' if type_name in ('float', 'double') else 'integer'
+    listed = re.fullmatch(r'List<(\w+)>', type_name)
+    if listed:
+        return f'list of {json_kind(listed.group(1))}'
+    return type_name if type_name == 'bool' else 'text'
+
+
+def records(source):
+    """Every positional record in C# source: name -> {field: JSON kind}."""
+    found = {}
+    for match in RECORD.finditer(COMMENT.sub('', source)):
+        pairs = [field.split('=')[0].split() for field in re.split(r',(?![^<]*>)', match.group('fields')) if field.strip()]
+        kinds, last = {}, None
+        for pair in pairs:
+            last = pair[0] if len(pair) > 1 else last
+            kinds[pair[-1]] = json_kind(last)
+        found[match.group('name')] = kinds
+    return found
+
+
+def compare_records(source, provider):
+    """Every field of RSR's list records that BossModReborn's record of that name does not have or sends as another kind."""
+    ours, theirs = records(source), records(provider)
+    if not ours:
+        return ['no record RSR reads a list into was found - the subscriber moved']
+    problems = []
+    for name, fields in ours.items():
+        if name not in theirs:
+            problems.append(f'{name}: BossModReborn has no such record')
+            continue
+        problems += [f'{name}.{field}: {"gone from" if field not in theirs[name] else theirs[name][field] + " in"} BossModReborn, '
+                     f'{kind} in RSR' for field, kind in fields.items() if theirs[name].get(field) != kind]
+    return problems
+
+
 def ai_settings(sources):
     """What RSR writes into BossModReborn's AI settings: every ("Name", value) pair; a computed value counts as None."""
     return [(name, value or None) for source in sources for name, value in AI_SETTING.findall(COMMENT.sub('', source))]
@@ -228,6 +273,12 @@ def self_test():
     assert compare_ai_settings(moves, config.replace(' public bool Follow', ' // public bool Follow')) != [], \
         'a setting in a comment does not count'
     assert compare_ai_settings([''], config) != [], 'finding no written setting is a finding, not a pass'
+    ours = 'internal sealed record Hit(string Type, float In, List<ulong> Players, bool A);'
+    theirs = 'private readonly record struct Hit(AIHints.Kind Type, float In, List<ulong> Players, int More, bool A);'
+    assert compare_records(ours, theirs) == [], 'an enum arrives as text, a field RSR leaves out is no finding'
+    for old, new in ((' In,', ' Soon,'), ('float In', 'bool In'), ('List<ulong>', 'List<string>'), ('struct Hit', 'struct Blow')):
+        assert len(compare_records(ours, theirs.replace(old, new))) == 1, f'a changed field or record is reported: {new}'
+    assert compare_records('', theirs) != [], 'finding no record on our side is a finding, not a pass'
     print('self-test ok: implicit and explicit ordinals, an inserted member, a dropped member and a missing enum; '
           'kinships matched with the ending "kin", a shifted and a misnamed one reported')
 
@@ -254,6 +305,8 @@ def main():
     sources = [path.read_text(encoding='utf-8-sig') for path in sorted(RSR_IPC.glob('BMR*_IPCSubscriber*.cs'))]
     names = (RSR_IPC / 'BossModIpc.cs').read_text(encoding='utf-8-sig')
     problems += compare_functions(sources, names, provider)
+    lists = (RSR_IPC / 'BMRTimeline_IPCSubscriber.Hints.cs').read_text(encoding='utf-8-sig')
+    problems += compare_records(lists, provider)
     moves = [path.read_text(encoding='utf-8-sig') for path in AI_MOVES]
     problems += compare_ai_settings(moves, ai_config)
     if problems:
@@ -263,6 +316,7 @@ def main():
         sys.exit(1)
     print(f'BossModReborn contract holds: {", ".join(counts)} members, same names and ordinals; '
           f'{len(bound_functions(sources, names))} functions bound, all registered but its former presets; '
+          f'{len(records(lists))} list record(s) read, all fields there; '
           f'{len(set(name for name, _ in ai_settings(moves)))} AI settings written, all there')
 
 

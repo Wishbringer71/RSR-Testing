@@ -9,6 +9,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   Divine Ruination too. The hit no longer lands. You see the shield go up as the cast runs out, if you face her.
 - **Two tankbusters in a row.** How much a vulnerability makes the second hit worse is no longer read from actions that turned out to hit
   the whole party. Your cooldown for the second hit goes by the hits on the tank.
+- **RSR knows whom each announced tankbuster hits** (needs BossModReborn 7.5.8.40 or later). Also when a raidwide lands first, your cooldowns stay for
+  your own tankbuster, and the other tank gets Intervention, Nascent Flash, The Blackest Night or Heart of Corundum for his. A healer protects
+  the tank who is named, and RSR helps a healer or a damage dealer who takes a bait.
 
 ## Healing and cleansing
 
@@ -47,6 +50,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 
 ## All jobs
 
+- **Stacks get party mitigation as soon as BossModReborn announces them** (7.5.8.40 or later), like a raidwide, also where no marker shows. A tower on
+  another player no longer hides the raidwide behind it.
 - **Raises follow the party list you see**, from the top. With "Raise non-healers from the bottom of the party list up" they start at the bottom.
   Healers go from the top either way.
 - **A move you press is checked, whatever kind of move it is.** With "Check intercepted movement actions with BossModReborn (Experimental)" on, RSR

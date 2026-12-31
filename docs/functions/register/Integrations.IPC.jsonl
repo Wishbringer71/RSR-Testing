@@ -14,9 +14,11 @@
 {"k":"BMRPlan_IPCSubscriber.OnActionsChanged()","c":"9215783ea19a","s":"2026-12-31T18:00Z"}
 {"k":"BMRPlan_IPCSubscriber.SubscribeActionsChanged(Action)","c":"e6f37973ca74","x":"Registers the callback for BossModReborn's event that the plan changed, replacing an earlier one. Returns false, with nothing registered, when subscribing throws.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BMRPlan_IPCSubscriber.UnsubscribeActionsChanged()","c":"c07c80d7c6e3","x":"Removes the subscription to the plan-changed event and forgets the callback; a failure is only logged. Safe to call without a subscription.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BMRTimeline_IPCSubscriber","c":"143830eb0c7d","x":"Holds the IPC functions through which RSR reads BossModReborn's forecast: whether a module runs, seconds to the next raidwide, tankbuster, knockback, downtime or vulnerable window, the next damage with who it hits, special modes, and whether a position or dash is safe.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BMRTimeline_IPCSubscriber","c":"143830eb0c7d","t":"36e75c0b6298","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"BMRTimeline_IPCSubscriber.Dispose()","c":"853f1f25928c","s":"2026-12-31T18:00Z"}
 {"k":"BMRTimeline_IPCSubscriber.IsEnabled","c":"2fee8f9148dd","s":"2026-12-31T18:00Z"}
+{"k":"BMRTimeline_IPCSubscriber.PredictedDamage","c":"8f0b12c53bf7","t":"69789a131844","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
+{"k":"BMRTimeline_IPCSubscriber.ReadList`1(string?)","c":"3ad85722682d","t":"af4fbf0a98db","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"BMRZones_Reflection","c":"a42834bd1b9d","t":"4acfc19738d8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BMRZones_Reflection.ActivationAt(Vector3)","c":"0e14ba7d0a4a","t":"fa88ecb8f848","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BMRZones_Reflection.Resolve(object)","c":"79246c6aaca4","t":"ddf34d2c3774","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

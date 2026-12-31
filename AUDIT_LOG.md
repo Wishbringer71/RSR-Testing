@@ -45657,6 +45657,17 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Prüfgrad:* statisch, Prüfskripte mit Selbsttest, Compile. Im Spiel nicht beobachtet; diese Korrekturen sah kein zweiter Prüfer.
 - *Vorhersage:* Mit einem Beiruta-Heiler steht bei einem angekündigten Tankbuster auf den Tank in der Spur eine Zeile „single defence“ mit einer Aktion statt keiner. Nicht maschinenlesbar eingetragen, weil in den Uploads kein Lauf mit diesen Rotationen liegt.
 
+### A1701 · BossModReborn 7.5.8.40: die ganze Trefferliste statt des ersten Eintrags (31.12.2026)
+- *Anlass:* TODO „BossMods neue Vorhersagen“; Auflösungsbedingung erfüllt, 7.5.8.40 (4be471545) erschien am 31.12.2026. Erste von mehreren Meldungen: `Hints.GetPredictedDamage`.
+- *Lage im Kampf:* Getroffene standen nur am ersten Eintrag. Ein Raidwide kurz vor dem Tankbuster ließ offen, wen dieser trifft (70 von 569 Zeilen der Einzelabwehr in zwölf Spuren); der andere Tank bekam keine Hilfe aus der Ansage, oder RSR schloss aus der Zahl der Tanks. Ein Turm auf einen anderen verdeckte den Raidwide dahinter.
+- *Jetzt:* `DataCenter.BMRHits` führt jeden Treffer mit Art, Zeit und Getroffenen; Raidwide, Stack und Tankbuster lesen dieselbe Liste, jedes Mitglied zur Zeit seines eigenen Treffers. Ältere Fassungen füllen sie mit dem, was sie nennen. `BMRTankbusterNamesEveryOtherTank` und die gelesene Maske in `DataCenter` entfallen: Die Liste löst beide ab.
+- *Verworfen:* nur den Tankbuster aus der Liste lesen (Stack und verdeckter Raidwide blieben offen); weiter über die Tankzahl schließen.
+- *Eigene Fehler im Entwurf, vor dem Commit berichtigt:* (1) Ein Tankbuster der Zeitleiste, den die Liste noch nicht führt, wäre dem nächsten der Liste zugeschrieben worden und hätte die eigene Abwehr geschlossen; „bekannt“ gilt jetzt nur, wenn die Liste ihn höchstens einen GCD später nennt. (2) Als Kennung war `GameObjectId` angenommen; BossModReborn führt die `EntityId` (`WorldStateGameSync.Actors.cs`).
+- *Kosten:* Lesen der Liste 0,2 µs leer, 3 µs bei einem, rund 11 µs bei drei Einträgen (Testprogramm, .NET 10, je 50 000 Läufe), bis 3,2 KB je Lesung bei acht; das Schreiben bei BossModReborn ist nicht gemessen.
+- *Vertrag:* `check_bmr_contract.py` hält Namen und Art der Listenfelder gegen den Quelltext von BossModReborn; Selbsttest: umbenanntes Feld, andere Art, anderer Datensatz.
+- *Prüfgrad:* statisch, Vertragsprüfung, Compile. Im Spiel nicht beobachtet; kein zweiter Prüfer (die Prüfrunde zu Konzept 08 und 09 ist verbraucht).
+- *Vorhersage:* Mit BossModReborn ab 7.5.8.40 steht in `DefenseTrace.log` in einer Zeile „single defence“ mit einem Raidwide „by hints“ und einem Tankbuster unter 3 s „hits you True“ oder „False“. „unknown“ in jeder solchen Zeile widerlegt es.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

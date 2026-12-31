@@ -1150,44 +1150,17 @@ internal static partial class DataCenter
 			&& BMRNextRaidwideIn <= Service.Config.BMRRaidwideMitWindow);
 
 	/// <summary>
-	/// Who the next predicted damage event hits, as BossModReborn's party bitmask. 0 when nothing is
-	/// predicted.
-	/// </summary>
-	/// <remarks>
-	/// Reads the same entry as <see cref="BMRNextDamageIn"/> and <see cref="BMRNextDamageType"/> -
-	/// BossMod sorts its prediction list by activation time and all three endpoints take the first
-	/// element, so the three describe one event. The type-specific endpoints behind
-	/// <see cref="BMRNextRaidwideIn"/> and <see cref="BMRNextTankbusterIn"/> search for the first
-	/// entry of THEIR type instead, which can be a different one - this mask does not belong to
-	/// those and must not be read alongside them.
-	/// </remarks>
-	public static ulong BMRNextDamagePlayers { get; set; }
-
-	/// <summary>
-	/// Whether the next predicted damage event includes the player.
-	/// </summary>
-	/// <remarks>
-	/// Bit 0, and that position is fixed rather than a guess: BossModReborn's <c>PartyState</c>
-	/// declares <c>PlayerSlot = 0</c>, so the player is always the first slot of its party list and
-	/// does not move with party order. The remaining bits - 1..7 party, 8..23 alliance, 24..63 other
-	/// allies - say how many are hit, not who: a slot is kept until its member leaves and then filled anew.
-	/// </remarks>
-	public static bool BMRNextDamageHitsPlayer { get; set; }
-
-	/// <summary>
-	/// Whether BossModReborn's imminent tankbuster hits the player: its answer when the next predicted
-	/// damage entry is that tankbuster - the entry's mask names who is hit, and bit 0 is always the
-	/// player (BossModReborn <c>PartyState.PlayerSlot = 0</c>) - and null when the mask belongs to
-	/// another event or nothing is predicted (A220).
+	/// Whether BossModReborn's imminent tankbuster hits the player, as its list of hits names him inside the mitigation window;
+	/// null when the next tankbuster names nobody - only the timeline announces it, or an earlier hit hides its names in a
+	/// BossModReborn before 7.5.8.40 - or none is imminent (A220, A1701).
 	/// </summary>
 	public static bool? BMRTankbusterHitsPlayer
-		=> BMRTankbusterImminent && BMRNextDamageType == PredictedDamageType.Tankbuster
-			&& BMRNextDamageIn > 0f && BMRNextDamageIn <= Service.Config.BMRTankbusterMitWindow
-			? BMRNextDamageHitsPlayer
+		=> BMRTankbusterImminent && BMRTankbusterTargetsKnown
+			? BMRTankbusterOnPlayerIn <= Service.Config.BMRTankbusterMitWindow
 			: null;
 
 	/// <summary>
-	/// Whether BossModReborn's imminent tankbuster reaches the player: its mask when the prediction is the next hit
+	/// Whether BossModReborn's imminent tankbuster reaches the player: whom it names where it names anybody
 	/// (<see cref="BMRTankbusterHitsPlayer"/>), otherwise for a tank unless the scene points to the other tank
 	/// (<see cref="UnnamedTankbusterIsForAnotherTank"/>, A1373), and for anyone else only when no tank is in the
 	/// party (A220). <see cref="BMRTankbusterImminent"/> alone says that a tankbuster comes, not whom it hits: the

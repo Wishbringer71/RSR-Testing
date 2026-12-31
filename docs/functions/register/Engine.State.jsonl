@@ -1,4 +1,4 @@
-{"k":"DataCenter","c":"2f0ad32c66ec","t":"aa635be906ed","x":"Holds the plugin's shared combat state, read and written everywhere: party, alliance and enemy lists, interrupt, provoke, raise and dispel targets, command queue and special commands, on/off and manual state, combat times, combo, average time to kill, and in its other files the predictions and defence signs.","why":"The text describes one member of another part file (signs for the movement lock); the type is the whole shared state, RotationSolver/Engine/State/DataCenter.cs:24-673","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"DataCenter","c":"2f0ad32c66ec","t":"b453541e51f6","x":"Holds the plugin's shared combat state, read and written everywhere: party, alliance and enemy lists, interrupt, provoke, raise and dispel targets, command queue and special commands, on/off and manual state, combat times, combo, average time to kill, and in its other files the predictions and defence signs.","why":"The text describes one member of another part file (signs for the movement lock); the type is the whole shared state, RotationSolver/Engine/State/DataCenter.cs:24-673","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"DataCenter.AboveContentLevel","c":"97a9290f1108","t":"281416ebfb8e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.ActionName(uint)","c":"67d3bd4374cb","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.ActiveIpcOverrides","c":"449c6b1c8ed3","s":"2026-12-31T18:00Z"}
@@ -11,7 +11,7 @@
 {"k":"DataCenter.AffinityOf(BeastmasterPet)","c":"1c8bb68f2029","x":"Returns the affinity of a Beastmaster pet from the built-in table; None for an id outside it.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.AimedHitLeaves(IBattleChara, out uint, out float, out float, out IBattleChara?)","c":"91bbdfc788d5","t":"2754551de2f1","w":"session-2026-12-31","s":"2026-12-31T19:16Z","v":[]}
 {"k":"DataCenter.AimedTankbusterLeaves(IBattleChara, out uint, out float, out float)","c":"e441094185f9","t":"4dd7aab2eace","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"DataCenter.AimedTankbustersLandWithin(IBattleChara)","c":"81ce174e3990","t":"cee49c509fd7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.AimedTankbustersLandWithin(IBattleChara)","c":"b2f2788c5e4c","t":"cee49c509fd7","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"DataCenter.AloaloIsland","c":"6960d8f8bdbb","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.AnimationLock","c":"9d3879a6016d","t":"e09e3de125b0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AnnounceAreaShare(uint, float)","c":"16b5da136041","t":"dc8059b0eb27","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -69,14 +69,21 @@
 {"k":"DataCenter.BMRActiveModuleType","c":"7985b82f11ea","x":"Returns the name of BossModReborn's running module type, asked again at most once a second; null when there is none, the interface is missing or the call fails.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.BMRCrucibleOpponents","c":"120fdf3f0fc0","x":"Returns the opponents BossModReborn names for the Crucible, asked again at most every ten seconds; empty while that interface is not available.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.BMREnabled","c":"6b408e2b47be","s":"2026-12-31T18:00Z"}
+{"k":"DataCenter.BMRNextAreaHit","c":"7f7fde6d5ba2","t":"8d789c39b759","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
+{"k":"DataCenter.BMRNextListedTankbuster","c":"0065b22f75bd","t":"19f81a950cf7","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BMRRaidwideCasts","c":"41a30032d489","t":"babfb7bf3fb8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.BMRTankbusterHitsPlayer","c":"2efc7e8adb90","t":"bb59b212c8cd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.BMRTankbusterHitsPlayer","c":"251afc67c72f","t":"f27d3ba5e927","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BMRTankbusterImminent","c":"f9e5ab43a28f","t":"3a7a1bc9a531","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.BMRTankbusterNames(IBattleChara)","c":"07a6cd495e38","t":"3bd58ce61bf2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.BMRTankbusterNamesEveryOtherTank","c":"d71ee219829b","t":"3e637e1995c9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.BMRTankbusterReachesPlayer","c":"ec6efafa1c81","t":"ff9c1fdcf600","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.BMRTankbusterNames(IBattleChara)","c":"715af378073f","t":"ef2bb9fc4927","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
+{"k":"DataCenter.BMRTankbusterNamesOthers()","c":"df1ad2f07629","t":"1f60d00bc94c","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
+{"k":"DataCenter.BMRTankbusterOnIn(IBattleChara)","c":"032b57977b3d","t":"0b5c277d4396","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
+{"k":"DataCenter.BMRTankbusterOnPlayerIn","c":"3d05a8f4d298","t":"e76835ed9890","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
+{"k":"DataCenter.BMRTankbusterReachesPlayer","c":"ec6efafa1c81","t":"78e3065b2bae","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
+{"k":"DataCenter.BMRTankbusterTargetsKnown","c":"1c5afb3c51b3","t":"45e329c1e8dd","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BaseClass()","c":"4fd166be044c","x":"True when the player is a starting class without a job stone, such as Gladiator or Arcanist. False without a player.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.BluRole","c":"f4741202640e","s":"2026-12-31T18:00Z"}
+{"k":"DataCenter.BmrHit","c":"83b142f5d813","t":"65b0b72f85c9","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
+{"k":"DataCenter.BmrHit.IsAreaHitOnParty","c":"2fee9e250195","t":"32ab8bd3f86c","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BmrRaidwideCast","c":"3d7475232c10","t":"ba9db2930db8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.BmrRaidwideIsSmallListedCast(out float, out uint)","c":"80e506bd41f7","t":"2bbf890bbe99","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.BossInCombat","c":"ec4d1afd74a9","t":"80f5c3a4b00b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -116,7 +123,7 @@
 {"k":"DataCenter.DefaultGCDRemain","c":"5e3ef521690d","t":"73503a4558c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.DefaultGCDTotal","c":"920b13ac6be4","t":"68c483a728b4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.DefenseHoldDecision","c":"f2427b298a3c","t":"a0771467f2d7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.DescribeDefenseSources()","c":"85bd402d83c4","t":"a5cd781297ae","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.DescribeDefenseSources()","c":"b14b7df0985a","t":"a5cd781297ae","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"DataCenter.DigitsAfter(string, string, out int)","c":"6c3f23d56bc7","t":"036452f4ec1c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.Emanation","c":"2ac95252d348","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.EmanationEX","c":"761b605bd147","s":"2026-12-31T18:00Z"}
@@ -155,7 +162,7 @@
 {"k":"DataCenter.HitDueWithin(IBattleChara, float)","c":"2e105be0be4e","t":"6bcc1fb14d00","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.HorizontalDistance(Vector3, Vector3)","c":"cddbc71feae3","t":"7adcb10a1ae8","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.HostileTarget","c":"7317a1553bb3","x":"Gets or sets the enemy RSR attacks. Only its id is kept and looked up again at each read, first at its last place in the object table; null when none is set or it is gone.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"DataCenter.ImperviousPastAimedTankbuster(IBattleChara)","c":"84724f4d4899","t":"c1e639d692a4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.ImperviousPastAimedTankbuster(IBattleChara)","c":"f123a4b118a8","t":"c1e639d692a4","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"DataCenter.InCone(Vector3, Vector3, float, float, IBattleChara)","c":"798e8624ee4f","t":"d0ab5918696d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.InEffectTime","c":"adfefcd352ae","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.InUnrestrictedParty","c":"0e8aa6df4d1f","t":"cf3eef521c6b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -293,7 +300,7 @@
 {"k":"DataCenter.LastComboAction","c":"94a9794cd172","x":"Returns the action the game's combo stands on; None when the combo has run out or that action is neither a weaponskill nor a spell.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.LastLandingMissedPlayer(IBattleChara)","c":"f2f9fb41b76b","t":"b0f629a5531e","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DataCenter.LastResortDeficit(IBattleChara, float, out float, float)","c":"7b567d218ec4","t":"2c750a94974f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.LastResortDeficitNow(IBattleChara, float, out float, float, out float)","c":"0dc5bbc6c03b","t":"774b041ad354","w":"main","s":"2026-12-31T19:16Z","v":[]}
+{"k":"DataCenter.LastResortDeficitNow(IBattleChara, float, out float, float, out float)","c":"ee04d375fafb","t":"774b041ad354","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"DataCenter.LastResortRelied","c":"48b7c7148f12","t":"d491333d8425","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.LastResortUnlisted","c":"d71aa7f4d5be","t":"171895477ebd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.LastTankbusterCastLandsWithin(ulong, bool)","c":"20b40293003c","t":"8b2a72d416d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -385,7 +392,7 @@
 {"k":"DataCenter.RemoveCommandAction(uint)","c":"04a6981e89c1","t":"7c7164c98d43","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.RemovePlannedActions(IAction?)","c":"a5de75ad28c1","t":"ecc8b7de732d","w":"-","s":"2026-12-31T18:48Z","v":[]}
 {"k":"DataCenter.ResetAllRecords()","c":"49d326970041","x":"Clears the combat records and the lists of targets, hostiles, party and alliance. The list of enemies whose casts are read (AreaCasters) stays until the next target update.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"DataCenter.ResetBmrData()","c":"93db9ce05153","x":"Sets everything read from BossModReborn back to \"nothing known\": no module, times at float.MaxValue, position and dash safety null. The planned actions of its cooldown planner stay.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.ResetBmrData()","c":"71e3c7ba6047","x":"Sets everything read from BossModReborn back to \"nothing known\": no module, times at float.MaxValue, position and dash safety null. The planned actions of its cooldown planner stay.","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"DataCenter.ResetBmrPlanData()","c":"6d6c635d6e5c","t":"2a258d090608","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.ResetCombatRecords()","c":"75bd29dcdf9d","x":"Clears everything recorded during a fight: last actions, health and damage records, projected heals, markers, tankbuster targets, holds and the caches built on them. The time of the last action is set to now, and unread deaths are learned first.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.ResetHealMeasurements()","c":"b2e4362a4680","t":"ba258e47ef9a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

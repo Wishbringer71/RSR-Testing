@@ -103,5 +103,12 @@
   "kind": "present",
   "situation": "by Agrias at",
   "match": "heavenly shield against #14424"
+ },
+ {
+  "id": "bmr-list-names-tankbuster-behind-a-hit",
+  "archive": "A1701",
+  "kind": "present",
+  "situation": "single defence.*BMR raidwide in .*by hints.*BMR tankbuster in [0-2][.,]\\d s",
+  "match": "BMR tankbuster in [^|]*hits you (?:True|False)"
  }
 ]

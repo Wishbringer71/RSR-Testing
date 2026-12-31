@@ -117,20 +117,21 @@
 | BlueMageSetTrace | Traces the Blue Mage's set: the active set whenever it changes and every own Blue Mage spell that lands without being in it, so a cast from outside the set can … | [Updaters](Updaters.md#bluemagesettrace) |
 | BMRCrucible\_IPCSubscriber | Holds the IPC functions BossModReborn offers for the Crucible: the preferred kinships per opponent, and the type of the active module. | [Integrations.IPC](Integrations.IPC.md#bmrcrucible_ipcsubscriber) |
 | BMRCrucibleOpponent | One opponent of the Beastmaster's Crucible as BossModReborn reports it, with its board, order, module and the kinships it prefers. | [Engine.Data](Engine.Data.md#bmrcrucibleopponent) |
+| DataCenter.BmrHit | One predicted hit: its kind, the seconds until it lands, whether it hits the player (null: not named), how many of the party it hits, and the entity ids of … | [Engine.State](Engine.State.md#datacenterbmrhit) |
 | BMRInfo\_IPCSubscriber | Binds BossModReborn's IPC functions apart from timeline and plan: forced cast cancel, movement and longest cast time, AI navigation, on/off switch and movement … | [Integrations.IPC](Integrations.IPC.md#bmrinfo_ipcsubscriber) |
 | BMRPlan\_IPCSubscriber | Holds the IPC connection to BossModReborn's cooldown plan: the upcoming planned actions and the event that they changed. | [Integrations.IPC](Integrations.IPC.md#bmrplan_ipcsubscriber) |
 | BMRPlannedAction | Mirrors BossMod's record for JSON deserialization over IPC | [Engine.Data](Engine.Data.md#bmrplannedaction) |
 | BMRPlanUpdater | A planned action leaves the queue with its window (concept 03, "Eine geplante Aktion von BossMod verfällt mit ihrem Plan"). | [Updaters](Updaters.md#bmrplanupdater) |
 | BMRPreferredKinship | A familiar's kinship, as BossModReborn's number, that is recommended against a Crucible opponent, with the reason to show. | [Engine.Data](Engine.Data.md#bmrpreferredkinship) |
 | DataCenter.BmrRaidwideCast | One enemy cast a BossModReborn raidwide prediction came with (A301). | [Engine.State](Engine.State.md#datacenterbmrraidwidecast) |
-| BMRTimeline\_IPCSubscriber | Holds the IPC functions through which RSR reads BossModReborn's forecast: whether a module runs, seconds to the next raidwide, tankbuster, knockback, downtime … | [Integrations.IPC](Integrations.IPC.md#bmrtimeline_ipcsubscriber) |
+| BMRTimeline\_IPCSubscriber | What BossModReborn sends as lists since 7.5.8.40 (concept 08, "Die ganze Trefferliste"). | [Integrations.IPC](Integrations.IPC.md#bmrtimeline_ipcsubscriber) |
 | BMRZones\_Reflection | BossModReborn's forbidden zones with their activation, read from its hints object (concept 03, "Bewegungssperre beim Wirken und die KI von BossMod", A652). | [Integrations.IPC](Integrations.IPC.md#bmrzones_reflection) |
 | GameData:BNpcNameGetter | Turns the BNpcName sheet into the members of the NPCName enum, named after the singular name; the XML comment holds only the row id. | [GameData.Getters](GameData.Getters.md#gamedatabnpcnamegetter) |
 | CrucibleRoute.Board | Camps: how many familiars rest with the player at each campsite of the board (XBMContentCamp, a subrow per campsite index - the index of a campsite space or of … | [Engine.Helpers](Engine.Helpers.md#cruciblerouteboard) |
 | BossModActions | Concept 13, "Flächenanzeige: eine richtige Anzeige je Wirken" (A1479): the actions the running BossMod module knows. | [Engine.Helpers](Engine.Helpers.md#bossmodactions) |
 | BossModIpc | Concept 03, "Bewegungssperre beim Wirken und die KI von BossMod", interface under a new name (A1593): BossModReborn renames every function after 7.5.8.39 from … | [Integrations.IPC](Integrations.IPC.md#bossmodipc) |
 | BossModMove | Concept 03, "Tödlicher Zähler" (A990): what RSR's moves through BossMod share - the move into a positional's side ( PositionalMove) and the move to end a death … | [Engine.Helpers](Engine.Helpers.md#bossmodmove) |
-| BossModUpdater | Copies BossModReborn's predictions and state (raidwides, tankbusters, knockbacks, downtime, movement, safe positions) into DataCenter each update. | [Updaters](Updaters.md#bossmodupdater) |
+| BossModUpdater | Reads BossModReborn's predicted hits into DataCenter.BMRHits (concept 08, "Die ganze Trefferliste"). | [Updaters](Updaters.md#bossmodupdater) |
 | BozjaReborn | Rotation "Bozja Reborn", a BozjaRotation. | [Rotations.Duties](Rotations.Duties.md#bozjareborn) |
 | BozjaRotation | Serves as the empty base class of the duty rotations for the Bozjan Southern Front, Delubrum Reginae and Zadnor; it adds nothing to DutyRotation but those … | [Rotations.Duties](Rotations.Duties.md#bozjarotation) |
 | BRD\_DefaultPvP | Defines the default PvP rotation of the Bard: its options, abilities and GCDs. | [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md#brd_defaultpvp) |
@@ -612,6 +613,7 @@
 | BeirutaSCH.PotTiming | One of Opener, TwoMinutes. | [Rotations.Healer.Scholar](Rotations.Healer.Scholar.md#beirutaschpottiming) |
 | BeirutaSGE.PotTiming | One of Opener, TwoMinutes. | [Rotations.Healer.Sage](Rotations.Healer.Sage.md#beirutasgepottiming) |
 | BeirutaWHM.PotTiming | One of Opener, TwoMinutes. | [Rotations.Healer.WhiteMage](Rotations.Healer.WhiteMage.md#beirutawhmpottiming) |
+| BMRTimeline\_IPCSubscriber.PredictedDamage | One entry of Hints.GetPredictedDamage, named as BossModReborn names its fields: the kind by its enum member's name, the seconds until it lands, the entity ids … | [Integrations.IPC](Integrations.IPC.md#bmrtimeline_ipcsubscriberpredicteddamage) |
 | PredictedDamageType | Describes the type of incoming damage predicted by BossModReborn, used to determine appropriate mitigation or response actions. | [Engine.Data](Engine.Data.md#predicteddamagetype) |
 | BeirutaWHM.PresenceOfMindOpenerTiming | One of ZeroSeconds, ThreeSeconds, SixSeconds. | [Rotations.Healer.WhiteMage](Rotations.Healer.WhiteMage.md#beirutawhmpresenceofmindopenertiming) |
 | PositionalWatch.Press | A positional action sent and awaiting the game's answer: target, needed side, margin inside that side in radians (negative outside), whether deep in the right … | [Engine.Helpers](Engine.Helpers.md#positionalwatchpress) |

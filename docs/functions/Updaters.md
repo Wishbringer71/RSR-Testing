@@ -121,18 +121,20 @@ A planned action leaves the queue with its window (concept 03, "Eine geplante Ak
 
 ## BossModUpdater
 
-Copies BossModReborn's predictions and state (raidwides, tankbusters, knockbacks, downtime, movement, safe positions) into DataCenter each update. (beschrieben)
+Reads BossModReborn's predicted hits into DataCenter.BMRHits (concept 08, "Die ganze Trefferliste"). (beschrieben)
 
-[BossModUpdater.cs](../../RotationSolver/Updaters/BossModUpdater.cs)
+[BossModUpdater.Hits.cs](../../RotationSolver/Updaters/BossModUpdater.Hits.cs) · [BossModUpdater.cs](../../RotationSolver/Updaters/BossModUpdater.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | \_safeIsDashSafe | Asks BossMod whether a dash from one position to another is safe. Gives true (safe) when BossMod does not offer the question or the call fails; a failure is logged at most every 10 s. | beschrieben |
 | \_safeIsFixedDashSafe | Asks BossMod whether a dash of a fixed distance, forward or backward, is safe. Gives true (safe) when BossMod does not offer the question or the call fails; a failure is logged at most every 10 s. | beschrieben |
 | \_safeIsPositionSafe | Asks BossMod whether a position is safe. Gives true (safe) when BossMod does not offer the question or the call fails; a failure is logged at most every 10 s. | beschrieben |
+| CountParty(List\<ulong\>) | How many of the player's party, himself included, are among these entity ids. | beschrieben |
 | DiscardPastEvent(float) | Turns a time of zero or less until a predicted damage event into float.MaxValue, no prediction, and passes any other on: an event already past would win the minimum against a valid prediction. | beschrieben |
 | LogIpcError(string, Exception) | Logs a failed BossModReborn call at debug level, at most once per ErrorLogIntervalMs for each endpoint. | beschrieben |
 | NormalizeTimer(float) | = float.IsFinite(value) && value \> 0f ? value : float.MaxValue | abgeleitet |
+| ReadHits(float, PredictedDamageType, ulong) | Fills DataCenter.BMRHits: every predicted hit with those it names, or, from a BossModReborn before 7.5.8.40, what its single values tell. nextIn, nextType and nextPlayers describe its soonest hit; hits already due are left out. | beschrieben |
 | SafeCall\`1(Func\<T\>?, T, string) | Calls a BossModReborn function and returns its result, or the fallback when the function is not bound or throws; a failure is logged. | beschrieben |
 | Update() | Refreshes all BossModReborn values in DataCenter, or resets them when it is not available. | beschrieben |
 

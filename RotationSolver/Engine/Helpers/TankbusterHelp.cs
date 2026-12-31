@@ -140,7 +140,7 @@ internal static class TankbusterHelp
 		var hitWithin = DataCenter.AimedTankbustersLandWithin(member);
 		if (predictedOnPlayer)
 		{
-			hitWithin = Math.Max(hitWithin, DataCenter.BMRNextTankbusterIn + DataCenter.DefaultGCDTotal);
+			hitWithin = Math.Max(hitWithin, DataCenter.BMRTankbusterOnPlayerIn + DataCenter.DefaultGCDTotal);
 		}
 
 		return TankbusterForecast.LongestCopy(member, StatusHelper.RampartStatus, false) >= hitWithin;

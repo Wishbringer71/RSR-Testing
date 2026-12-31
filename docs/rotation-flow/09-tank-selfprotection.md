@@ -761,7 +761,7 @@ magisch, Barriere als Positionswerte; dazu als nicht-positionale Eigenschaften e
 | Ablehnung | `CanUse` falsch außerhalb Animationssperre, eigenem Zauber und Sperre jeder Fähigkeit | Plan | – |
 | Laufzeit, Abstand | letzter eigener Druck ohne Wirkzeit und ohne laufende Sperre: bis zur Bestätigung, bis zum Ende seiner Animationssperre | Spielthread bzw. Erhebung | vor der ersten Messung: Frist am Ende des Wirkens, Plätze ungezählt |
 | Sperre | Status mit `LockActions` oder Amnesie, Restzeit aus dem Status | Plan | kein Ende genannt: für den Plan jetzt endend („Spielerweite Sperre und Frist“, Punkt 1) |
-| BossModReborn | Zeitleiste, Ziel des ersten Eintrags | Plugin-Abfrage | kein Modul: keine Vorhersage |
+| BossModReborn | Zeitleiste, Ziele jedes vorhergesagten Treffers | Plugin-Abfrage | kein Modul: keine Vorhersage |
 
 ### Mechanik (Belege)
 
@@ -1607,8 +1607,8 @@ wirken würde — dieselbe Bedingung an derselben Stelle (`BloodwhettingForDefen
 - ein gelisteter Tankbuster-Zauber auf ihn oder ein Tankbuster-Marker auf ihm (`IsHostileCastingTankBusterAtMe`,
   wenige Sekunden voraus);
 - BossModReborn sagt einen Tankbuster innerhalb der Abklingzeit von Nascent Flash voraus (25 s, aus den
-  Spieldaten). Wen er trifft, sagt BossModReborn nur, solange er der nächste vorhergesagte Treffer im
-  Minderungsfenster ist (`BMRTankbusterHitsPlayer`). Weiter voraus gilt als Näherung: auf ihn, solange sein
+  Spieldaten). Wen er trifft, sagt der Eintrag selbst, auch weit voraus (`DataCenter.BMRTankbusterOnPlayerIn`). Kommt die
+  Ansage nur aus der Zeitleiste, nennt sie niemanden; dann gilt als Näherung: auf ihn, solange sein
   Ziel ihn anvisiert (Schluss, nicht belegt — Tankbuster auf den zweiten in der Feindseligkeit gibt es).
 - Der erste Fall gilt auch für den zweiten Tank: Sein Marker ist sein Treffer, die Einzelabwehr wirkt Urimpuls dafür
   (Abschnitt „Auch als zweiter Tank“), und Urflackern bleibt so lange bei ihm.
@@ -1699,8 +1699,8 @@ Dieselbe Tabelle gilt für jede Hilfe eines Tanks, die ihm ein eigenes Glied nim
   Konflikt am Tankbuster nicht, und die Regel hält dort auch nicht (Bedingung (a)). Bedingung (b) besteht immer.
 - Die Näherung „wen sein Ziel anvisiert, der bekommt den Tankbuster" kann irren; dann hält der Krieger Nascent Flash für
   einen Treffer, der den anderen Tank trifft — und gerade der könnte es brauchen. Der Fehler schützt den Krieger und
-  kostet den Getroffenen: Urflackern fehlt dem anderen Tank an genau diesem Treffer. Er endet, sobald der Tankbuster als
-  nächster vorhergesagter Treffer im Minderungsfenster steht und die Maske ihn zuordnet; der andere Tank bekommt die
+  kostet den Getroffenen: Urflackern fehlt dem anderen Tank an genau diesem Treffer. Er gilt nur, solange allein die Zeitleiste den
+  Tankbuster ansagt, und endet, sobald BossModReborn den Getroffenen nennt; der andere Tank bekommt die
   Hilfe dann auch bei einem nur von BossModReborn angekündigten Tankbuster (Abschnitt „Wen eine Vorhersage außer dir
   nennt“). Preis: ein Tankbuster auf den zweiten in der
   Feindseligkeit ohne Urflackern; Häufigkeit unbelegt. Gegen (b) verliert ein kritischer Schadensausteiler (Zeile
@@ -2026,33 +2026,29 @@ Nicht gezählt wird die Lesart „ein Gegner wirkt auf den, den er angreift", di
 trifft jeden ununterbrechbaren Trash-Zauber auf den Tank eines Pulls und ist für eine Hilfe, die MP oder Oath kostet,
 falsch (C10, wie `TankbusterOnMe`). Eine gemessene Aktion ist ab ihrem zweiten Wirken bekannt.
 
-**Wen eine Vorhersage außer dir nennt** (`DataCenter.BMRTankbusterNames`, A1357): BossModReborn meldet die Getroffenen als
-Maske über seine Plätze; Platz 0 bist du, 1 bis 7 die übrige Gruppe. Welcher Platz wem gehört, sagt die Schnittstelle
-nicht, und nachbilden lässt er sich nicht: Ein Mitglied behält seinen Platz, bis es geht, ein neues bekommt den ersten
-freien, die Folge hängt also davon ab, was vor dem Start von RSR geschah. Die Regel braucht den Platz nicht: Ein Tankbuster gilt
-den Tanks. Nennt die Maske so viele Mitglieder außer dir, wie die Gruppe andere lebende Tanks hat, sind es diese.
+**Wen eine Vorhersage außer dir nennt** (`DataCenter.BMRTankbusterNames`, A1357, A1701): BossModReborn nennt zu jedem vorhergesagten Treffer die Kennungen
+der Getroffenen (Konzept 08, „Wann eine BossModReborn-Vorhersage ihn betrifft“, Absatz „Die ganze Trefferliste“). Ein angekündigter Tankbuster zielt damit auf genau die
+Mitglieder, die er nennt, jedes zur Zeit seines eigenen Treffers.
 - *Im Kampf:* Du bist Tank, BossModReborn sagt für den anderen Tank einen Tankbuster an, den RSR weder von der Liste noch
   aus der Messung kennt, oder einen, dessen Wirken der Boss auf sich selbst richtet: Er bekommt Intervention, Urflackern, The
-  Blackest Night oder Herz des Korunds im selben Fenster, in dem deine eigene Abwehr öffnet. Trifft der Tankbuster beide, zuerst
-  deine Abwehr, dann die Hilfe.
-- *Heiler mit zwei Tanks:* Nennt die Maske einen von beiden, bleibt offen, welchen; die Einzelabwehr geht wie sonst an den,
-  den der Boss angreift – dieselbe Annahme, die BossModReborn bei einem Wirken des Bosses auf sich selbst trifft. Nennt sie beide,
+  Blackest Night oder Herz des Korunds im selben Fenster, in dem deine eigene Abwehr öffnet, auch wenn vorher ein Raidwide landet. Trifft der
+  Tankbuster beide, zuerst deine Abwehr, dann die Hilfe.
+- *Heiler mit zwei Tanks:* Die Einzelabwehr geht an den genannten Tank, auch wenn der Boss gerade den anderen angreift. Nennt die Vorhersage beide,
   geht sie an den, dem der Treffer am nächsten ans Leben geht.
+- *Köder auf einen Damage Dealer*, den das Modul als Tankbuster führt: Die Hilfe geht an ihn, nicht an den Tank.
 - *Belege* (BossModReborn e5bdd0b6d, 18.12.2026): Ein Wirken auf ein Ziel nennt dessen Platz (`SingleTargetCast`), ein geteilter Tankbuster
-  jeden Tank (`SharedTankbuster`), ein Köder die Geköderten (`BaitAway`).
-- *Optionen:* (0) Nullvariante: nur Platz 0; der andere Tank bekommt von dir nichts. (A) Die Platzvergabe nachbilden: falsch, sobald
-  jemand ging, bevor RSR lief; dann ginge die Hilfe an den Falschen. (B) Den Platz aus eingetretenen Treffern lernen: braucht je
-  Kampf einen ersten Tankbuster ohne Hilfe und beginnt mit jedem Wechsel neu. (C) Gebaut: über die Zahl der Tanks.
-- *Abwägung:* (C) gewinnt den Schutz ab dem ersten Tankbuster und hängt an keiner fremden Reihenfolge. Schwäche: Gilt der Köder
-  einem Damage Dealer und führt BossModReborn ihn als Tankbuster, geht die Hilfe an den Tank; das kostet eine kurze Abklingzeit, 50 Oath oder 3000 MP.
-  Bedrohung: eine falsche Vorhersage; sie öffnet deine eigene Abwehr schon heute.
-- *Zeitpunkt:* Eine Vorhersage nennt ihn. Steht das Mitglied bis zu ihm und einen GCD darüber hinaus unter Heiligem Boden oder
+  jeden Tank (`SharedTankbuster`), ein Köder die Geköderten (`BaitAway`). Die Kennung ist die `EntityId` der Figur in der Objekttabelle (4be471545, 31.12.2026).
+- *Optionen:* (0) Nullvariante: nur du selbst; der andere Tank bekommt von dir nichts. (A) Über die Zahl der Tanks schließen, wer gemeint ist: geht an den Tank,
+  wenn der Köder einem Damage Dealer gilt, und lässt bei zwei Tanks offen, welcher. (B) Gebaut: die Kennung lesen. Eine Fassung vor 7.5.8.40 nennt nur dich selbst
+  (Platz 0); dort gilt für andere allein Marker und Wirken.
+- *Abwägung:* Stärke: kein Raten, ab dem ersten Tankbuster. Bedrohung: eine falsche Vorhersage; sie öffnet deine eigene Abwehr genauso.
+- *Zeitpunkt:* Steht das Mitglied bis zu seinem Treffer und einen GCD darüber hinaus unter Heiligem Boden oder
   Meteoritenfall, fällt es unter „Spend only the mitigation a measured tankbuster needs“ heraus wie bei einem Wirken.
 - *Falsifikation:* (1) *Kein Defekt:* Ein gelisteter oder gemessener Tankbuster auf ihn zählte schon; nicht der erste eines
-  ungelisteten und keiner, den eine Hilfsfigur ohne Ziel bringt. (2) *Option falsch:* Die Maske gehört dem ersten Eintrag; die Regel liest
-  sie nur, wenn der ein Tankbuster ist (`BMRTankbusterHitsPlayer`). (3) *Ausgeliefert, und nichts ändert sich:* ohne Modul oder
-  mit „Use BossModReborn's timeline for proactive mitigation“ aus; dort gilt weiter Marker und Wirken. *Messweg:* `DefenseTrace.log`, „names every other tank“ in der Zeile
-  der Einzelabwehr.
+  ungelisteten und keiner, den eine Hilfsfigur ohne Ziel bringt. (2) *Option falsch:* Ein Köder folgt dem Nächsten, die Nennung wechselt also mit der Lage; die Hilfe
+  fällt erst im Fenster vor dem Treffer. (3) *Ausgeliefert, und nichts ändert sich:* ohne Modul oder
+  mit „Use BossModReborn's timeline for proactive mitigation“ aus; dort gilt weiter Marker und Wirken. *Messweg:* `DefenseTrace.log`, „names every other tank“ oder „names … other“ in
+  der Zeile der Einzelabwehr.
 
 **Wann die Einzelabwehr der Heiler öffnet** (`StateUpdater.HealersTankHelpIsDue`): Ein bekannter Tankbuster zielt auf ein
 Mitglied, das Hilfe braucht (`TankbusterHelp.IsTargetToProtect`) – gleich, wie viele Gegner es angreifen. Ein
@@ -2190,8 +2186,8 @@ Der eigene Bedarf steht für alle vier an einer Stelle (`CustomRotation.NeedsHel
 
 **Ausgeschlossen:**
 - Die Lesart „Wirken auf sein Ziel" als Erkennung (C10; „Erkennung" in diesem Abschnitt).
-- Die Plätze 1 bis 7 der BossModReborn-Maske einzelnen Mitgliedern zuzuordnen („Wen eine Vorhersage außer dir nennt“). Lesbar ist
-  die Maske nur für den ersten Eintrag (Konzept 08, „Wann eine BossModReborn-Vorhersage ihn betrifft“, Absatz „Wen sie trifft“).
+- Die Plätze 1 bis 7 der BossModReborn-Maske einzelnen Mitgliedern zuzuordnen: Ein Mitglied behält seinen Platz, bis es geht, die Folge hängt also davon ab, was vor
+  dem Start von RSR geschah. Die Trefferliste nennt die Kennung („Wen eine Vorhersage außer dir nennt“).
 - Cover: übernimmt den Treffer, der Paladin nähme den Tankbuster selbst; bleibt Notfall unter seiner Schwelle.
 - Oblation *statt* The Blackest Night oder mit der letzten Ladung für das Ziel eines Tankbusters: Die Barriere ist die größere Hilfe und
   refinanziert sich, die letzte Ladung ist seine eigene. In der Flächenabwehr geht Oblation auf andere nach `OblationLanternRatio` (Konzept 10, „Betroffene“).
@@ -2469,7 +2465,7 @@ liest RSR (`HasTankStance`).
 noch zur angekündigten Zeit), solange er unverwundbar ist (bei B: über die angekündigte Zeit, `ImperviousThrough`; bei
 D: wie die Rettung, `CanBeHealed`), und wenn mehrere Gegner ihn angreifen, ohne dass dein Ziel darunter ist
 (BossModReborn nennt keinen Wirker). Zusätzlich nur für B: ohne Ankündigung; wenn du den angekündigten Treffer selbst
-nicht überlebtest; wenn die Ansage dich als Ziel nennt (Maske des ersten Eintrags); wenn der Gegner schon irgendein Wirken auf ihn
+nicht überlebtest; wenn die Ansage dich als Ziel nennt; wenn der Gegner schon irgendein Wirken auf ihn
 richtet – ab Wirkbeginn, nicht erst im letzten GCD wie die Tankbuster-Erkennung – oder ein Tankbuster-Marker auf ihm
 steht (Ziel fest); und für einen Gegner, dessen Tankbuster ihn nach einer
 Übernahme trotzdem traf. D hält bei Wirken, Marker und dieser Lernliste nicht – es ist seine Bitte, keine Lesart.
@@ -2900,8 +2896,8 @@ Eine Prüfung der Form „erst feststellen, ob der Tank ohne mich überlebt, dan
 zurückhalten" ist aus den vorhandenen Größen **nicht herstellbar**:
 
 - **Tankbuster wechseln das Ziel mitten in der Sequenz.** `DataCenter.BMRNextTankbusterIn`
-  nennt nur den Zeitpunkt; wen er trifft, sagt BossModReborn nur für den ersten Eintrag im
-  Minderungsfenster (`DataCenter.BMRTankbusterHitsPlayer`). `IsHostileCastingTankBusterAtMe` ist
+  nennt nur den Zeitpunkt; wen er trifft, sagt die Trefferliste (`DataCenter.BMRTankbusterHitsPlayer`), nicht aber eine Ansage, die nur aus
+  der Zeitleiste kommt. `IsHostileCastingTankBusterAtMe` ist
   spielerzentriert (`DataCenter.IsHostileCastingTankBusterAtMe`).
 - **Ein Tankbuster ist nicht ein Einschlag.** Mehrfach einschlagende Buster sind eine Folge von Treffern; die Vorhersage
   von BossModReborn nennt den Beginn, nicht die Anzahl und nicht die Gesamtsumme. Für einen gemessenen Tankbuster kennt

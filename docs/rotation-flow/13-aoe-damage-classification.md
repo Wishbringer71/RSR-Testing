@@ -440,17 +440,15 @@ Unterscheidung, gelesen an ihrer Maske der Getroffenen; die Regel, ihre Grenzen 
 stehen in Konzept 08, „Wann eine BossModReborn-Vorhersage ihn betrifft“.
 
 **Tankbuster und die Einzelabwehr der Schadensausteiler (A220):** Ein angekündigter BossModReborn-Tankbuster öffnet sie,
-wenn er ihn trifft. Ist der nächste vorhergesagte Treffer dieser Tankbuster, sagt BossModReborn das selbst: Die Maske
-des Eintrags nennt die Getroffenen, Bit 0 ist immer der Spieler (`PartyState.PlayerSlot = 0`, IPC
-`Hints.PredictedDamagePlayers`; die Liste ist nach Zeitpunkt sortiert, BossModReborn-Quelle 29.09.2026). Gehört die
-Maske zu einem anderen Ereignis, gilt eine Näherung: Getroffen ist er, wenn in der Gruppe kein lebender Tank ist. Allein
+wenn er ihn trifft. BossModReborn sagt das selbst: Jeder Eintrag seiner Trefferliste nennt die Getroffenen (Konzept 08, „Wann eine
+BossModReborn-Vorhersage ihn betrifft“, Absatz „Die ganze Trefferliste“). Kommt die Ansage nur aus der Zeitleiste, die niemanden nennt, gilt eine Näherung: Getroffen ist er, wenn in der Gruppe kein lebender Tank ist. Allein
 diese Näherung öffnete Radiant Aegis für einen Tankbuster auf einem Tank, den RSR nicht als Gruppenmitglied zählte — ein
 Duty-Support-Tank bei ausgeschaltetem „Heal and raise party NPCs". Die Rolle eines NPC in der
 Gruppe liest RSR aus zwei Quellen (A1380): zuerst aus dem Job, den die Figur selbst trägt (`ClassJob`), und wo sie keinen
 nennt, aus der Gruppenliste des Clients (`InfoProxyPartyMember`, FFXIVClientStructs 0db4247b, 08.12.2026), Zeile mit der
 Id der Figur.
 - *Im Kampf:* Wird der Tank im Duty Support nicht erkannt, gilt die Gruppe als ohne Tank. Dann öffnet jeder angesagte
-  Tankbuster mit fremder Maske die Einzelabwehr der Schadensausteiler, und Radiant Aegis fehlt beim nächsten Raidwide.
+  Tankbuster ohne genannten Getroffenen die Einzelabwehr der Schadensausteiler, und Radiant Aegis fehlt beim nächsten Raidwide.
   Ein Heiler heilt ihn außerdem nach den Schwellen eines Schadensausteilers.
 - *Belegt:* In 27 Mitschnitten tragen verbündete NPCs in Soloinstanzen und Geschichtsinhalten ihren Job an der Figur
   (Jullus, Alisaie, Soldaten; das Feld der Mitschnitte). Ein Duty Support kommt darin nicht vor; ob dessen Figuren ihn
@@ -497,15 +495,15 @@ Corundum auf das Tankbuster-Ziel, Nascent Flash. Ein Befehl des Spielers (Makro 
   unbekannt, entscheidet beim Tank die Lage (nächster Punkt), bei allen anderen zählt sie nur ohne lebenden Tank (A220).
   Beim Nicht-Tank zusätzlich ein gemessener Zauber, den ein Gegner gezielt auf ihn
   wirkt und der Minderung lohnt (A540, Absatz „Auf einen Nicht-Tank gezielt").
-- *Unbekannte Maske beim Tank* (A1373): Die Maske beschreibt das nächste Ereignis. Kommt kurz vor dem Tankbuster ein
-  Raidwide, gehört sie zu ihm, und wen der Tankbuster trifft, bleibt offen, bis der Raidwide gelandet ist. Zwölf Spuren:
-  Im Fenster der Einzelabwehr war sie in 70 von 569 Zeilen unbekannt. Er zählt dann als nicht getroffen, wenn ein anderer
+- *Unbekannte Maske beim Tank* (A1373): Wen der Tankbuster trifft, bleibt offen, wenn nur die Zeitleiste ihn ansagt, und bei einer Fassung von
+  BossModReborn vor 7.5.8.40 auch, solange davor ein Raidwide steht; ab dieser Fassung nennt die Trefferliste jeden Getroffenen (Konzept 08, Absatz „Die ganze
+  Trefferliste“). Zwölf Spuren mit älteren Fassungen: Im Fenster der Einzelabwehr war der Getroffene in 70 von 569 Zeilen unbekannt. Er zählt dann als nicht getroffen, wenn ein anderer
   lebender Tank in der Gruppe ist und die Lage auf diesen zeigt; sonst gilt der Treffer als seiner:
   1. Ein Tankbuster-Marker oder ein bekannter Tankbuster zielt auf ein anderes Mitglied, keiner auf ihn, und die Form
      keines solchen Wirkens erreicht ihn.
   2. Ohne solches Zeichen: Kein Gegner greift ihn an, und einer greift den anderen Tank an.
   - *Im Kampf:* Der Boss schlägt auf den anderen Tank, Raidwide in 2,6 s, Tankbuster in 2,9 s. Verdammnis und Schutzwall
-    bleiben für seinen eigenen Tankbuster. Landet der Raidwide, nennt die Maske den Getroffenen, und die Abwehr folgt ihr.
+    bleiben für seinen eigenen Tankbuster. Nennt BossModReborn den Getroffenen, folgt die Abwehr der Nennung.
   - *Selbstprüfung:* Trifft ihn ein Tankbuster, während die Regel ihn dem anderen Tank zuschrieb, gilt eine unbekannte
     Maske im selben Gebiet wieder als Treffer. Die Spur nennt Zuschreibung und Fehlschlag.
   - *Preis:* Ein Tankbuster auf den Zweiten der Feindesliste oder ein geteilter ohne Wirken, dicht hinter einem Raidwide,

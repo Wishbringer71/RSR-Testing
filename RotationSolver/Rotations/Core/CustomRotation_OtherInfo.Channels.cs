@@ -437,7 +437,16 @@ public partial class CustomRotation
 			return true;
 		}
 
+		return AnnouncedTankbusterOnMeWithin(seconds);
+	}
+
+	/// <summary>
+	/// True when BossModReborn predicts a tankbuster on the player within the seconds: one that names him, or, where it names
+	/// nobody, any while his own target attacks him.
+	/// </summary>
+	private static bool AnnouncedTankbusterOnMeWithin(float seconds)
+	{
 		return BMRTankbusterWithin(seconds)
-			&& (DataCenter.BMRTankbusterHitsPlayer ?? ObjectHelper.PlayerIsTargetOnSelf());
+			&& (DataCenter.BMRTankbusterTargetsKnown ? DataCenter.BMRTankbusterOnPlayerIn <= seconds : ObjectHelper.PlayerIsTargetOnSelf());
 	}
 }

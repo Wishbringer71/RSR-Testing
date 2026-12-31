@@ -625,8 +625,8 @@ internal static class TankbusterForecast
 	}
 
 	/// <summary>
-	/// Seconds until the next tankbuster on the player is due. BossModReborn's prediction while it has one - for a tank,
-	/// or for anyone else while its mask names him or no tank is in the party, as everywhere its tankbuster is read
+	/// Seconds until the next tankbuster on the player is due. BossModReborn's prediction while it has one - one that names
+	/// him, or, where it names nobody, for a tank or while no tank is in the party, as everywhere its tankbuster is read
 	/// (A220); otherwise the spacing measured in this fight: the last hit plus the shortest gap seen, the one from the
 	/// start of the fight to the first hit included. A hit that Rampart pressed for the one before would still cover is a
 	/// further part of the same tankbuster and no gap (concept 09, "Ein Tankbuster in mehreren Schlägen", A1545). Positive infinity when none is due - none in this fight yet, or
@@ -643,9 +643,9 @@ internal static class TankbusterForecast
 	{
 		get
 		{
-			var predicted = DataCenter.BMRNextTankbusterIn;
+			var predicted = DataCenter.BMRTankbusterOnPlayerIn;
 			if (Service.Config.UseBmrTimeline && predicted is > 0f and < float.MaxValue
-				&& (DataCenter.BMRTankbusterHitsPlayer ?? (DataCenter.Role == JobRole.Tank || DataCenter.PartyTank == null)))
+				&& (DataCenter.BMRTankbusterTargetsKnown || DataCenter.Role == JobRole.Tank || DataCenter.PartyTank == null))
 			{
 				return predicted;
 			}
