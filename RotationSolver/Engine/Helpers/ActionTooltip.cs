@@ -228,8 +228,9 @@ internal static partial class ActionTooltip
 	public static bool DeliversAttackAround(uint actionId) => TextMatches(actionId, AttacksAllNearby);
 
 	/// <summary>
-	/// Whether the effect text of <paramref name="actionId"/> strikes or afflicts enemies without one as its target, in the
-	/// wordings only PvP has (concept 25, "PvP: Limit Break", A1496). Read as <see cref="DamagesEnemiesAround"/>.
+	/// Tells whether the effect text of actionId strikes or afflicts enemies without one as its target, by PvP
+	/// wordings; ask it only of PvP actions, since 'to all enemies in a straight line' also stands in PvE texts. Reads
+	/// the sheet's text without evaluating it, on any thread; false when the sheet has no row.
 	/// </summary>
 	internal static bool StrikesEnemiesWithoutTarget(uint actionId) => TextMatches(actionId, StrikesEnemiesUnaimed);
 
@@ -368,8 +369,9 @@ internal static partial class ActionTooltip
 	}
 
 	/// <summary>
-	/// Every damage potency the tooltip of <paramref name="actionId"/> states, added up: an attack and the additional damage
-	/// it deals after it, as Meteodrive's two hits of 12,000 (concept 25, "PvP: Limit Break", A756). False when it states none.
+	/// Adds up every 'potency of N' in the tooltip of actionId: an attack and the additional damage it deals after it,
+	/// as Meteodrive's two hits. Potencies worded otherwise - a combo, a positional, the ticks of a damage over time -
+	/// are left out. False when it states none.
 	/// </summary>
 	public static bool TryStatedTotalPotency(uint actionId, out float total)
 	{
@@ -507,8 +509,9 @@ internal static partial class ActionTooltip
 	}
 
 	/// <summary>
-	/// The share of its HP below which the tooltip of <paramref name="actionId"/> says it defeats a target ("incapacitating
-	/// foes whose HP is below 50%"), as a ratio; false when it states none (concept 25, "PvP: Limit Break", A756).
+	/// Reads the first 'HP is below N%' in the tooltip of actionId as a ratio: the share below which it defeats a
+	/// target ('incapacitating foes whose HP is below 50%'), or the share of the player's own HP where the text names
+	/// that (Revenge Blast). False when it states none.
 	/// </summary>
 	public static bool TryStatedHealthBelow(uint actionId, out float ratio)
 	{

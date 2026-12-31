@@ -2,7 +2,10 @@
 
 public sealed partial class DNC_Reborn
 {
-	/// <summary>How long a dance waits for its finish; both dances state the same.</summary>
+	/// <summary>
+	/// Returns how many seconds a dance waits for its finish, read from the Standard Step tooltip because both dances
+	/// state the same; 0 when the tooltip states no readable duration.
+	/// </summary>
 	private float DanceSeconds => ActionTooltip.TryStatedDuration(StandardStepPvE.ID, out var seconds) ? seconds : 0f;
 
 	private bool ReturnKnownWithinDance => PauseEndIn is { } end && end <= DanceSeconds;

@@ -3,27 +3,10 @@ using ECommons.GameHelpers;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// What a tankbuster now being cast at the player is expected to do to him, against what he has to
-/// take it - the measurement behind the tankbuster plan (concept 09, "Gemessener Tankbuster: das
-/// geringste Mittel").
+/// Measures what a tankbuster now being cast at the player, a tank in combat, is expected to do to him against his HP
+/// and barriers that stand at impact; detection only, no option is applied. The figure needs an action the table has
+/// measured: a cast names it, or a marker on him with a hit learned after it; a BossModReborn prediction gives none.
 /// </summary>
-/// <remarks>
-/// <para>Detection only: what is the case, under which figures. No option is read here, and no
-/// action of the rotation is chosen. Which mitigation, whether the invulnerability, and whether the rest
-/// is held, is decided in <c>CustomRotation</c> (<c>UpdateTankbusterPlan</c>,
-/// <c>TankbusterPlanAbility</c>, <c>HoldDefenceForTankbuster</c>) and, for healers, in
-/// <c>StateUpdater.ShouldAddDefenseSingle</c>.</para>
-///
-/// <para>The figure needs the action: only a cast names it. A marker or a BossModReborn prediction says
-/// that a tankbuster comes, not which, so there is no figure. An action the learned table
-/// (<see cref="TankbusterTable"/>) has not measured has none either.</para>
-///
-/// <para>Without risk, as every means short of the invulnerability has to be: the prediction is
-/// the highest figure ever measured for the action, under only the mitigation that still stands when the
-/// hit arrives - the player's own, a co-tank's Reprisal, a healer's - and the budget is the HP the player
-/// has now plus the barriers that still stand then. A heal that might come before the hit is not
-/// counted, being an assumption about what someone will do.</para>
-/// </remarks>
 internal static class TankbusterForecast
 {
 	/// <summary>Drops the casts whose source is no longer the figure of its slot (A827), at the start of each pass.</summary>
@@ -154,7 +137,10 @@ internal static class TankbusterForecast
 	private static readonly Dictionary<uint, long> _lastComing = [];
 	private static int _nextSerial;
 
-	/// <summary>Every known tankbuster now being cast at the player, the soonest first.</summary>
+	/// <summary>
+	/// Returns every known tankbuster now being cast at the player, the soonest first, including a learned hit
+	/// announced only by a marker on him. Always empty when he is no tank, is dead or is out of combat.
+	/// </summary>
 	public static IReadOnlyList<Cast> Casts => _casts;
 
 	/// <summary>The soonest cast with a figure, or null.</summary>
@@ -269,6 +255,11 @@ internal static class TankbusterForecast
 	// invulnerability, with how long an own copy of its statuses ran at that moment; null for what is not
 	// followed - damage buffs and damage over time among them, which no plan asks about. Party tools (a barrier
 	// or mitigation spread over the party) never enter a tankbuster plan and are not followed.
+	/// <summary>
+	/// Starts the record of one of the tank player's own mitigations, barriers or invulnerabilities of known duration
+	/// in combat, with how long an own copy of its statuses ran then, and drops expired records. Null for any other
+	/// role, out of combat, and for damage buffs, damage over time and party tools, which no tankbuster plan uses.
+	/// </summary>
 	private static Execution? Follow(uint actionId, ulong targetId, bool confirmed)
 	{
 		var now = Now;
@@ -690,7 +681,11 @@ internal static class TankbusterForecast
 		}
 	}
 
-	/// <summary>Recomputes the figures. Called once per framework cycle, on the game thread.</summary>
+	/// <summary>
+	/// Rebuilds every frame the tankbusters coming at the player, the soonest measured one and whether he is impervious
+	/// to all; measures the press spacing and marks own statuses that have shown. Only for a living tank in combat:
+	/// otherwise the lists are emptied and nothing is forecast.
+	/// </summary>
 	public static void Update()
 	{
 		_casts.Clear();

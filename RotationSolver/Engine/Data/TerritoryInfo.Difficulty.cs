@@ -10,9 +10,9 @@ public partial class TerritoryInfo
 	private bool? _isHardForNow;
 
 	/// <summary>
-	/// Whether the content is hard with today's gear: the game's own high-end flag, or content of a hard group that asks for
-	/// at least the item level the running Savage tier asks for. No Extreme trial carries the flag, the running ones included;
-	/// an older one is fought with today's gear, as it syncs no item level.
+	/// Tells whether the content is hard with today's gear: the game's high-end flag, or content that requires at least
+	/// the running Savage tier's item level and is in a duty finder group with flagged fights or is a variant or
+	/// criterion dungeon. Running Extreme trials count, though they carry no flag; older ones do not.
 	/// </summary>
 	internal bool IsHardForNow => _isHardForNow ??= IsHighEndDuty || AsksForTheRunningTier();
 

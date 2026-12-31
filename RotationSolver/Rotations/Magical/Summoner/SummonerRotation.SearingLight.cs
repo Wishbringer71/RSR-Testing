@@ -76,13 +76,9 @@ public partial class SummonerRotation
 			: phase;
 
 	/// <summary>
-	/// Keeps the phase book, watching each phase over its whole length and judging it once, on leaving it.
-	///
-	/// A phase in which somebody else's Searing Light stood at any time is marked seen, and held
-	/// if it was seen the time before as well; one without a foreign buff clears both. That is
-	/// what makes the book self-healing without a clock: a Summoner who stops casting - died,
-	/// left, switched job - stops being found there, and his phase comes back on the next pass. No
-	/// grace period has to be guessed, and no reset point beyond leaving combat is needed.
+	/// Keeps the phase book in combat and clears it outside. On leaving a demi phase it marks it seen if a foreign
+	/// Searing Light stood in it at any time, held if also the time before; none at all clears both, an own one alone
+	/// leaves it unjudged. Also tracks the burst window, the last demi and the names the game gave it.
 	/// </summary>
 	protected void UpdateSearingPhaseBook()
 	{

@@ -9,6 +9,11 @@ internal static partial class TimeToKillTracker
 	private static long _sampleGap;
 
 	// A527: every fall this sample shows against the earlier ones of the same enemy, and against its last full health.
+	/// <summary>
+	/// Feeds into the area's largest falls every fall in health this sample shows against the enemy's earlier samples
+	/// and its last full health, but only from the moment the enemy counts as yours; before that, or without known
+	/// maximum HP, it does nothing.
+	/// </summary>
 	private static void LearnFall(History history, long now, float ratio)
 	{
 		if (history.MaxHp == 0 || history.YoursSince < 0)
@@ -32,6 +37,11 @@ internal static partial class TimeToKillTracker
 
 	// The last sample before this one counts as yours already: the hit that turned the enemy to you fell between them, and at
 	// full health it is the start of the whole fall.
+	/// <summary>
+	/// Keeps since when the enemy counts as yours: from the last sample before it turned to your side or you targeted
+	/// it, as the hit that turned it fell between them, or from its last full health. Resets it while it has never
+	/// fought your side and is not your target.
+	/// </summary>
 	private static void FollowSide(History history, IBattleChara target, long now)
 	{
 		history.AttackedYourSide = history.AttackedYourSide || target.FightsYourSide();

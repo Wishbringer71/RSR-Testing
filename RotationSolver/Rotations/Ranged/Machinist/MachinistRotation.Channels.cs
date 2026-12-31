@@ -88,21 +88,11 @@ public partial class MachinistRotation
 	}
 
 	/// <summary>
-	/// Whether Auto Crossbow on <paramref name="coneTargets"/> enemies deals more than Blazing Shot (Heat Blast below
-	/// its level) with what it brings: its own hit, raised by Overheated, and the recast it takes off both Double Check
-	/// and Checkmate (Gauss Round and Ricochet below their level), whose hits reach the enemies around their target.
-	/// Auto Crossbow takes nothing off them. The Balance (Machinist Basic Guide, 7.3): "Blazing Shot on 1-5, Auto
-	/// Crossbow on 6+" while every target stands in their 5 y, on 4+ with one outside, on 2+ with two or more outside.
+	/// Returns whether Auto Crossbow on this many enemies deals more than Blazing Shot (Heat Blast below its level)
+	/// with the Overheated bonus and the hits its recast cut brings. True also when a potency, the recast cut or a
+	/// recast cannot be read; an unreadable Overheated bonus counts as 0. Notes the figures in the trace once per
+	/// level.
 	/// </summary>
-	/// <remarks>
-	/// The potencies, the falloff, the recast cut and the Overheated bonus are read from the tooltips at the synced
-	/// level (<see cref="ActionTooltip"/>), the recasts from the game, how many enemies the cut actions reach from
-	/// their own target selection - so the breakpoint follows the patch and where the enemies stand (concept 01, "Auto
-	/// Crossbow nur, wo es mehr bringt als Blazing Shot"). A figure that cannot be read answers true: Auto Crossbow
-	/// then goes by its AoE count, as before. DefenseTrace.log notes once per level what was read.
-	/// </remarks>
-	/// <param name="coneTargets">The enemies Auto Crossbow would hit.</param>
-	/// <returns>True when Auto Crossbow deals more, or the figures are not known.</returns>
 	protected bool AutoCrossbowOutdamagesBlazingShot(int coneTargets)
 	{
 		var shotAction = BlazingShotPvE.EnoughLevel ? BlazingShotPvE : HeatBlastPvE;

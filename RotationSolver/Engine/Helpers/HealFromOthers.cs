@@ -59,9 +59,9 @@ internal static class HealFromOthers
 	}
 
 	/// <summary>
-	/// A heal-over-time tick on the party member <paramref name="entityId"/> (ActorControl 0x604): the aggregated one with
-	/// <paramref name="statusId"/> 0, a ground effect's with its status. It lands now, as another's while he carries such a
-	/// heal that is not the player's.
+	/// Records a heal-over-time tick on the party member entityId (ActorControl 0x604): the aggregated one with
+	/// statusId 0, a ground effect's with its status. It lands now, as another's while he carries such a heal that is
+	/// not the player's, or, for a status he does not carry, while only others' copies of it are in the party.
 	/// </summary>
 	internal static void RecordTick(uint entityId, uint statusId, uint amount)
 	{
@@ -179,8 +179,9 @@ internal static class HealFromOthers
 	}
 
 	/// <summary>
-	/// HP healing by another has landed on the member <paramref name="id"/> in this fight: the difference of two readings is
-	/// what landed between them, before the maximum caps it.
+	/// Returns the HP healing by another has landed on the member id in this fight, 0 without any; the difference of
+	/// two readings is what landed between them. Ticks count in full, an action's heal at most with what was missing
+	/// when it was reported.
 	/// </summary>
 	internal static uint LandedTotal(ulong id) => _landed.TryGetValue(id, out var landed) ? landed.Total : 0u;
 

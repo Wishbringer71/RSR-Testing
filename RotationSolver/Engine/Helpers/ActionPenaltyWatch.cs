@@ -63,8 +63,9 @@ internal static class ActionPenaltyWatch
 	}
 
 	/// <summary>
-	/// Follows the casts of learned actions whose status the player has not taken off the list, every enemy-side figure included - the helpers
-	/// that resolve many of them.
+	/// Follows, once per update in combat, the casts of learned actions by every enemy-side figure, helpers included,
+	/// and keeps an ended cast up to a GCD until its landing is seen. Skips actions whose status the player took off
+	/// the list and those the game version refuted; out of combat it forgets all casts.
 	/// </summary>
 	internal static void Update()
 	{

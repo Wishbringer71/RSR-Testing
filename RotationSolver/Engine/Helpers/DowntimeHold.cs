@@ -62,9 +62,12 @@ internal static class DowntimeHold
 			: Math.Min(end, ActionTooltip.TryStatedDuration(action.ID, out var dance) ? dance - DanceEndMargin : DanceSeconds);
 	}
 
-	/// <summary>Whether <paramref name="action"/>, a buff of <paramref name="lasts"/> seconds, waits for the end of the
-	/// downtime from <paramref name="start"/> to <paramref name="end"/>; <paramref name="why"/> names both sums. With
-	/// <paramref name="onlyPlayer"/> the others go on hitting the target meanwhile.</summary>
+	/// <summary>
+	/// Checks whether action, a buff of lasts seconds, waits for the end of the downtime from start to end, and then
+	/// registers it as held, which HeldFor and LongHeld read. False while its recast is not nearly over or another own
+	/// window runs. why names both sums, or that the target's fall is unknown; with onlyPlayer the others go on
+	/// hitting.
+	/// </summary>
 	internal static bool Waits(IBaseAction action, float lasts, float recast, float start, float end, bool onlyPlayer, out string why)
 	{
 		why = string.Empty;
@@ -120,6 +123,11 @@ internal static class DowntimeHold
 
 	// Whether the damage of the windows is higher when the first one waits for the end of the downtime than when it goes in
 	// `back` seconds, as soon as its action is ready.
+	/// <summary>
+	/// Checks whether the windows' damage is higher when the first waits for the downtime's end than when it goes in
+	/// back seconds, once its action is ready. While the target's fall is unknown nothing is compared: true, unless
+	/// raid buffs of others are known and onlyPlayer is set or a GCD is left before the downtime.
+	/// </summary>
 	private static bool HoldWins(IBaseAction action, float back, float lasts, float recast, float start, float end, bool onlyPlayer,
 		out string why)
 	{
@@ -243,8 +251,9 @@ internal static class DowntimeHold
 	}
 
 	/// <summary>
-	/// Whether <paramref name="action"/> belongs to the windows of the buff that waits and waits with it: its recast is at least
-	/// the buff's, it has one charge, and the wait costs it no use before the target falls.
+	/// Checks whether action belongs to the windows of the buff that waits and waits with it: it states damage, is
+	/// nearly ready, its recast is at least the buff's, it has one charge, and the wait costs it no use before the
+	/// target falls (true while that fall is unknown).
 	/// </summary>
 	internal static bool WaitsWithBuff(IBaseAction action, float start, float end)
 	{

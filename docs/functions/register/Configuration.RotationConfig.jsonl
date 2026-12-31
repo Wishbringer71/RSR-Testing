@@ -1,66 +1,66 @@
-{"k":"IRotationConfig","c":"e4ee5bc7d594","t":"c7a0c38e93a8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IRotationConfig.Configs","c":"112380ab1535","t":"0078b9fa7f98","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IRotationConfig.DefaultValue","c":"cd8146d896bb","t":"a8b307354fe1","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IRotationConfig.DisplayName","c":"52e79a4a8d1e","t":"47850d14fd06","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IRotationConfig.DoCommand(IRotationConfigSet, string)","c":"97c426c58d3a","t":"b121681a81dd","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IRotationConfig.Name","c":"e9048d72d242","t":"178a8c2d09b8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IRotationConfig.Parent","c":"1d326486899a","t":"ea1b0e753bd9","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IRotationConfig.Type","c":"6aaed18fcf56","t":"e163dc935a6c","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IRotationConfig.Value","c":"7ceb5594c8b2","t":"70d77a9b648d","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IRotationConfigSet","c":"eb85419d8de1","t":"9c007055c904","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IRotationConfig","c":"e4ee5bc7d594","t":"c7a0c38e93a8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"IRotationConfig.Configs","c":"112380ab1535","t":"0078b9fa7f98","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"IRotationConfig.DefaultValue","c":"cd8146d896bb","t":"a8b307354fe1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"IRotationConfig.DisplayName","c":"52e79a4a8d1e","t":"47850d14fd06","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"IRotationConfig.DoCommand(IRotationConfigSet, string)","c":"97c426c58d3a","t":"b121681a81dd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"IRotationConfig.Name","c":"e9048d72d242","t":"178a8c2d09b8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"IRotationConfig.Parent","c":"1d326486899a","t":"ea1b0e753bd9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"IRotationConfig.Type","c":"6aaed18fcf56","t":"e163dc935a6c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"IRotationConfig.Value","c":"7ceb5594c8b2","t":"70d77a9b648d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"IRotationConfigSet","c":"eb85419d8de1","t":"9c007055c904","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"IRotationConfigSet.Configs","c":"4f2be028a87b","t":"ef892d0e0d4f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"RotationConfigBase","c":"3e7516fb9a54","t":"df3a81577a7a","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigBase.AppliedValue","c":"e2596e80a2ca","t":"5974da7672a4","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigBase","c":"3e7516fb9a54","t":"df3a81577a7a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigBase.AppliedValue","c":"e2596e80a2ca","t":"5974da7672a4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RotationConfigBase.ChangeType(string, Type)","c":"d262ca04b624","x":"Converts the stored text to the option's type; enums by member name or description, numbers with a decimal point in the invariant or the local format. Throws when the text does not fit.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"RotationConfigBase.DisplayName","c":"3751ce53d32b","t":"e1dc327e7441","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigBase.DoCommand(IRotationConfigSet, string)","c":"a11badcb044b","t":"1999b6c26790","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigBase.FormerValue()","c":"95d2b2e7b01e","t":"d5d2eb7f3980","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigBase.DisplayName","c":"3751ce53d32b","t":"e1dc327e7441","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigBase.DoCommand(IRotationConfigSet, string)","c":"a11badcb044b","t":"1999b6c26790","x":"True when the command text begins with this setting's name as a whole word, in the same letter case. Changes nothing itself; the derived classes read the value after it.","why":"'Executes a command' is wrong: it only tests whom the text addresses, RotationSolver/Configuration/RotationConfig/RotationConfigBase.cs:272-282","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"RotationConfigBase.FormerValue()","c":"95d2b2e7b01e","t":"d5d2eb7f3980","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RotationConfigBase.GetDutyConfigKey(DutyRotation)","c":"3e22f04df3ef","x":"Returns the full type name of the duty rotation, the key its settings are stored under.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RotationConfigBase.IsCommandFor(string, string?)","c":"b6598345254f","x":"True when the command text starts with exactly this option name, followed by white space or the end; case matters.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RotationConfigBase.OwnChoiceKey()","c":"cce5256e3b53","t":"12a06399941f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigBase.OwnChoiceKey()","c":"cce5256e3b53","t":"12a06399941f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RotationConfigBase.ReportUnusableStoredValue(string)","c":"a16f48250234","t":"f069e3db93b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"RotationConfigBase.RotationConfigBase(DutyRotation, PropertyInfo)","c":"10bc851a554f","x":"Reads name, default and display data of a duty rotation's option from its property and attribute, and applies the value stored under the rotation's present name. The property's value at this moment becomes the default.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RotationConfigBase.RotationConfigBase(ICustomRotation, PropertyInfo)","c":"84880116c72d","t":"560a1bd6d8c8","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigBase.RotationConfigBase(ICustomRotation, PropertyInfo)","c":"84880116c72d","t":"560a1bd6d8c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RotationConfigBase.RunsInPvP(ICustomRotation)","c":"9100fffbc29d","t":"a0f6250a9e76","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RotationConfigBase.SetValue(string)","c":"b154d8bcac71","x":"Sets the option on the rotation instance from its text, without storing it. An enum text that names no member, or one that cannot be converted, applies the default instead and is logged or traced.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"RotationConfigBase.ToString()","c":"6aa5e3c6a2c7","t":"9181983da025","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigBase.Translated(PropertyInfo, string, string)","c":"cdaca6697da7","t":"fdf1a6c90bd2","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigBase.TryParseEnum(string, Type, out object?)","c":"06d9c91acfc0","t":"d4bf17b6305b","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigBase.Value","c":"7018f8b3e040","t":"5d20c30b366e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigBase.ToString()","c":"6aa5e3c6a2c7","t":"9181983da025","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigBase.Translated(PropertyInfo, string, string)","c":"cdaca6697da7","t":"fdf1a6c90bd2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigBase.TryParseEnum(string, Type, out object?)","c":"06d9c91acfc0","t":"d4bf17b6305b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigBase.Value","c":"7018f8b3e040","t":"5d20c30b366e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RotationConfigBoolean","c":"f4520eb90e2d","x":"Represents an on/off option of a rotation. As a command it takes true or false; any other text, or none, flips the value.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RotationConfigBoolean.DoCommand(IRotationConfigSet, string)","c":"a2fa2405d554","t":"faf1b3e254d7","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigBoolean.RotationConfigBoolean(DutyRotation, PropertyInfo)","c":"be208a284e29","t":"91c111a9ad01","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigBoolean.RotationConfigBoolean(ICustomRotation, PropertyInfo)","c":"3cf714d44377","t":"91c111a9ad01","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigBoolean.DoCommand(IRotationConfigSet, string)","c":"a2fa2405d554","t":"faf1b3e254d7","x":"Sets the boolean setting to the true or false after its name; with no or any other text there, such as on or off, it switches the setting over. False when the text does not begin with the setting's name.","why":"Hides that anything but true or false toggles, so 'on' can turn it off, RotationSolver/Configuration/RotationConfig/RotationConfigBoolean.cs:42-51","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"RotationConfigBoolean.RotationConfigBoolean(DutyRotation, PropertyInfo)","c":"be208a284e29","t":"91c111a9ad01","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigBoolean.RotationConfigBoolean(ICustomRotation, PropertyInfo)","c":"3cf714d44377","t":"91c111a9ad01","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RotationConfigCombo","c":"7d8e70105209","x":"Represents a rotation option with the members of an enum as choices, shown as a list or, on request with two or three choices, as segments. As a command it takes a number or a name; anything else moves to the next choice.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RotationConfigCombo.BuildOptions(PropertyInfo)","c":"86ecbc4a37d1","x":"Builds the shown texts, member names and segments of an enum option; the text is the member's description, else its name. Segments exist only when the attribute asks for them and there are two or three choices. Throws when the property is no enum.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RotationConfigCombo.DoCommand(IRotationConfigSet, string)","c":"672eac74cdce","t":"c81c69e087fe","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigCombo.DoCommand(IRotationConfigSet, string)","c":"672eac74cdce","t":"c81c69e087fe","x":"Sets the choice named after the setting's name, by its shown text, member name or number from 0, which wraps around; with no or an unknown text it moves on to the next choice. False when the text does not begin with the setting's name.","why":"Hides that an unknown text still changes the setting, to the next choice, RotationSolver/Configuration/RotationConfig/RotationConfigCombo.cs:92, 104-128","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"RotationConfigCombo.FindIndex(string?)","c":"c2edb3430cee","x":"Returns the index of the choice with that shown text or member name, matching case; -1 when there is none.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RotationConfigCombo.MatchesValue(string?, object?)","c":"3eb29f0a837d","x":"True when both values are the same text or name the same choice, one by its shown text and the other by its member name.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RotationConfigCombo.OffersSegments","c":"7de224a2ecd9","t":"94e0a7d9be01","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigCombo.OffersSegments","c":"7de224a2ecd9","t":"94e0a7d9be01","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RotationConfigCombo.ResolveIndex(string[], string[], string, string)","c":"023fde804ec4","x":"Returns the index of the choice a command argument names, by number (wrapped into range) or by shown text or member name, ignoring case. Any other argument gives the choice after the current one; 0 when there are none.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RotationConfigCombo.RotationConfigCombo(DutyRotation, PropertyInfo)","c":"04d99bb5d1ef","t":"aaff398c9045","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigCombo.RotationConfigCombo(ICustomRotation, PropertyInfo)","c":"c0725596b201","t":"aaff398c9045","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigCombo.Shown","c":"f5eb0426c231","t":"bdcbf3a0a4a9","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigCombo.ShownValue","c":"c49191bbe6d5","t":"3f9aca0d140a","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigCombo.ToString()","c":"6aa5e3c6a2c7","t":"9181983da025","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigCombo.RotationConfigCombo(DutyRotation, PropertyInfo)","c":"04d99bb5d1ef","t":"aaff398c9045","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigCombo.RotationConfigCombo(ICustomRotation, PropertyInfo)","c":"c0725596b201","t":"aaff398c9045","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigCombo.Shown","c":"f5eb0426c231","t":"bdcbf3a0a4a9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigCombo.ShownValue","c":"c49191bbe6d5","t":"3f9aca0d140a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigCombo.ToString()","c":"6aa5e3c6a2c7","t":"9181983da025","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RotationConfigComparer","c":"79a940555d26","x":"Compares rotation options by name only, so a set of options holds each name once.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RotationConfigComparer.Equals(IRotationConfig?, IRotationConfig?)","c":"cbe7082350bc","t":"e77b182a1c12","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigComparer.GetHashCode(IRotationConfig)","c":"85b6e3b640d6","t":"6728126ae127","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigComparer.Equals(IRotationConfig?, IRotationConfig?)","c":"cbe7082350bc","t":"e77b182a1c12","x":"True when both settings are null or bear the same name; values, types and rotations are not compared.","why":"'are equal' is only equality of the name, RotationSolver/Configuration/RotationConfig/RotationConfigComparer.cs:15","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"RotationConfigComparer.GetHashCode(IRotationConfig)","c":"85b6e3b640d6","t":"6728126ae127","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RotationConfigFloat","c":"bdf630dea456","x":"Represents a decimal option of a rotation with its range, step and unit; without a range attribute it is a share from 0 to 1. A command value for a percent option is given in percent and clamped to the range.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RotationConfigFloat.DoCommand(IRotationConfigSet, string)","c":"fbebb1be8918","t":"2247dfa499a0","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigFloat.RotationConfigFloat(DutyRotation, PropertyInfo)","c":"1bb570bdb744","t":"a8c271a7b88d","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigFloat.RotationConfigFloat(ICustomRotation, PropertyInfo)","c":"64e0e699c175","t":"a8c271a7b88d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigFloat.DoCommand(IRotationConfigSet, string)","c":"fbebb1be8918","t":"2247dfa499a0","x":"Sets the float setting to the number after its name, held within the setting's range; for a setting in percent the number is read as percent, so 50 becomes 0.5. False when the text does not begin with the name or no number follows.","why":"Leaves out the unit: a percent setting divides the number by 100, RotationSolver/Configuration/RotationConfig/RotationConfigFloat.cs:94-98","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"RotationConfigFloat.RotationConfigFloat(DutyRotation, PropertyInfo)","c":"1bb570bdb744","t":"a8c271a7b88d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigFloat.RotationConfigFloat(ICustomRotation, PropertyInfo)","c":"64e0e699c175","t":"a8c271a7b88d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RotationConfigFloat.TryParseValue(string?, out float)","c":"4d219549e5f1","x":"Reads a decimal number in the invariant format, else in the local one; false for anything that is not a finite number.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RotationConfigInt","c":"25ab1ee9ff6d","x":"Represents a whole-number option of a rotation with its range and step, 0 to 10 without a range attribute. A command value is clamped to the range; without a number the command fails.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RotationConfigInt.DoCommand(IRotationConfigSet, string)","c":"5067c1b60f67","t":"eabe75c414e9","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigInt.RotationConfigInt(DutyRotation, PropertyInfo)","c":"13f42e7d9f2b","t":"3fa1cced0a9d","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigInt.RotationConfigInt(ICustomRotation, PropertyInfo)","c":"48f1688e7fcb","t":"3fa1cced0a9d","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigSet","c":"3ca2099b28d0","t":"9c007055c904","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigSet.GetEnumerator()","c":"6b2e42a355bf","t":"ef052d49f076","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigSet.IEnumerable.GetEnumerator()","c":"2bf193a180b9","t":"104ad3671b08","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigSet.RotationConfigSet(DutyRotation)","c":"5d1bce9bb547","t":"5e0d514db01f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigSet.RotationConfigSet(ICustomRotation)","c":"dcf1e028707c","t":"5e0d514db01f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigInt.DoCommand(IRotationConfigSet, string)","c":"5067c1b60f67","t":"eabe75c414e9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigInt.RotationConfigInt(DutyRotation, PropertyInfo)","c":"13f42e7d9f2b","t":"3fa1cced0a9d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigInt.RotationConfigInt(ICustomRotation, PropertyInfo)","c":"48f1688e7fcb","t":"3fa1cced0a9d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigSet","c":"3ca2099b28d0","t":"9c007055c904","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigSet.GetEnumerator()","c":"6b2e42a355bf","t":"ef052d49f076","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigSet.IEnumerable.GetEnumerator()","c":"2bf193a180b9","t":"104ad3671b08","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigSet.RotationConfigSet(DutyRotation)","c":"5d1bce9bb547","t":"5e0d514db01f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigSet.RotationConfigSet(ICustomRotation)","c":"dcf1e028707c","t":"5e0d514db01f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RotationConfigString","c":"5aaa9ae5da3d","x":"Represents a text option of a rotation. As a command it takes everything after the name, trimmed; the name alone changes nothing.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RotationConfigString.DoCommand(IRotationConfigSet, string)","c":"98eb90ba75bf","t":"d6b56f6d1bc7","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigString.RotationConfigString(DutyRotation, PropertyInfo)","c":"2b9124685a9f","t":"7e81f41ae89c","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigString.RotationConfigString(ICustomRotation, PropertyInfo)","c":"68d8ef0cc400","t":"7e81f41ae89c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigString.DoCommand(IRotationConfigSet, string)","c":"98eb90ba75bf","t":"d6b56f6d1bc7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigString.RotationConfigString(DutyRotation, PropertyInfo)","c":"2b9124685a9f","t":"7e81f41ae89c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationConfigString.RotationConfigString(ICustomRotation, PropertyInfo)","c":"68d8ef0cc400","t":"7e81f41ae89c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}

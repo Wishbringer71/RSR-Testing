@@ -84,6 +84,11 @@ public partial class DancerRotation
 	// partner of the other ranked above ours ended our partnership every 30 s, and Closed Position then
 	// picked the same partner again (review of A186). And not out of Closed Position's range, for the
 	// same reason: the choice skips them too (A223).
+	/// <summary>
+	/// Returns whether a member can be the dance partner now: not the player, alive, without Weakness, Brink of Death
+	/// or Damage Down, targetable, within the given range and without Dance Partner or Closed Position. Another dancer
+	/// who has no partner counts as available.
+	/// </summary>
 	private static bool IsAvailablePartner(IBattleChara member, float range)
 		=> member != Player && !member.IsDead && !IsHamperedPartner(member) && !member.IsConditionCannotTarget()
 			&& member.DistanceToPlayer() <= range

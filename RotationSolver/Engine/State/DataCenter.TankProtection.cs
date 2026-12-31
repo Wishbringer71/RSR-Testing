@@ -466,21 +466,10 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// What the one tankbuster aimed at <paramref name="member"/> takes and leaves him, by the tankbuster table, as shares
-	/// of his maximum HP: <paramref name="share"/> under the mitigation that still stands at the hit
-	/// (<see cref="TankbusterTable.PredictedShare"/>), <paramref name="left"/> his HP now plus the barriers that still
-	/// stand then, less that share. <paramref name="actionId"/> names the hit. False when this cannot be said: nothing or
-	/// more than one tankbuster aimed at him, a hit the table has not measured, a marker with neither a cast nor a learned
-	/// hit, a BossModReborn prediction on him, or a member who is not a tank - the table rates hits on tanks (A312).
+	/// Says what the one tankbuster aimed at the member takes and leaves him, as shares of his maximum HP, under what
+	/// stands until its last hit; no coming heal counted. False for a non-tank, none or several tankbusters at him, an
+	/// unmeasured hit, or, for the player only, a BossModReborn prediction on him.
 	/// </summary>
-	/// <remarks>
-	/// Recognition, the footing of the tankbuster plan (concept 09, "Die Rechnung"): the highest measured sum of a cast's
-	/// hits, HP now, only what stands until its last hit - the cast's rest plus one GCD plus the series' span -, no heal
-	/// that might come. The hit is a cast at him, a
-	/// tankbuster cast at no other member while a marker stands on him, or with a marker and no such cast the hit learned
-	/// after the same marker in this area (<see cref="TankbusterMarkerWatch.LearnedHitOn"/>), counted without what lies
-	/// on an enemy, as the plan counts it. For help from others: whether it is called for is the reader's question (A373).
-	/// </remarks>
 	internal static bool AimedTankbusterLeaves(IBattleChara member, out uint actionId, out float share, out float left)
 	{
 		actionId = 0;

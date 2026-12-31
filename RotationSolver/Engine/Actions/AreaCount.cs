@@ -199,7 +199,11 @@ internal static class AreaCount
 		return null;
 	}
 
-	/// <summary>What a status of the player adds to one side, by the tooltip that names it.</summary>
+	/// <summary>
+	/// Changes the potencies by a status of the player, as the tooltips state it: Barrage replaces the area's potency
+	/// and triples the single target one, Acceleration adds to Impact, a running Doton adds Hollow Nozuchi to the
+	/// Ninja's area combo. Leaves them as they are otherwise.
+	/// </summary>
 	private static void Situation(Exchange exchange, ref float first, ref float further, ref float single)
 	{
 		if (Learned(exchange.Area[^1]) is not { } last)

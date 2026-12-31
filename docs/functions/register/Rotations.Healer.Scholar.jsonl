@@ -47,29 +47,29 @@
 {"k":"BeirutaSCH.UpdateDeploymentChain()","c":"a582a4f67215","x":"Starts, ends and expires the Deployment Tactics preparation. Starts when a trigger is active and the ability is nearly ready, fixes whether Recitation is used, and shows a toast, or the cooldown left if it is not ready.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.UpdateInfo()","c":"e6f18794cb1b","x":"Runs the per-update tracking: Ward Mode toast and switch-off on death, raidwide preparation, and the player's last death.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.WhmInParty","c":"7b666e17aa9b","x":"True when a living White Mage is in the party; tanks at the edge of death and after Holmgang are then left to them.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"SCH_DefaultPVP","c":"d8f36ce1a1ff","t":"d5832740a27b","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SCH_DefaultPVP.DefenseSingleAbility(IAction, out IAction?)","c":"caf04b0eab3b","t":"e1f95b102281","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SCH_DefaultPVP.HealSingleAbility(IAction, out IAction?)","c":"acfff2b55d22","t":"faa53653afcd","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SCH_Reborn.BallparkAllows(IBattleChara?, float)","c":"4bfc52e3197d","t":"df071c7cd0a5","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SCH_Reborn.BanefulImpactionDue","c":"214962b340ad","t":"f09cb9d48b0d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SCH_DefaultPVP","c":"d8f36ce1a1ff","t":"d5832740a27b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_DefaultPVP.DefenseSingleAbility(IAction, out IAction?)","c":"caf04b0eab3b","t":"e1f95b102281","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_DefaultPVP.HealSingleAbility(IAction, out IAction?)","c":"acfff2b55d22","t":"faa53653afcd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_Reborn.BallparkAllows(IBattleChara?, float)","c":"4bfc52e3197d","t":"df071c7cd0a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_Reborn.BanefulImpactionDue","c":"214962b340ad","t":"f09cb9d48b0d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SCH_Reborn.BurstMedicineWindow","c":"55f1bdbdb077","t":"dd3d93bf1bcb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"SCH_Reborn.CountDownAction(float)","c":"c1adbf00fa0f","x":"Picks the pre-pull action: the fairy first, then by the seconds left Recitation, Adloquium on a tank and Deployment Tactics, the tincture, and Ruin so that it lands at the pull. Falls back to the base countdown.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"SCH_Reborn.DissipationDue","c":"2001e23e9d06","t":"b6c3e904f396","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SCH_Reborn.EarlyBio(float, out IAction?)","c":"89abca091115","t":"58f3b7e8aa6c","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SCH_Reborn.ExcogitationAsLastResort(out IAction?)","c":"e0a8f35cb6cd","t":"4667246e72ea","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SCH_Reborn.DissipationDue","c":"2001e23e9d06","t":"b6c3e904f396","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_Reborn.EarlyBio(float, out IAction?)","c":"89abca091115","t":"58f3b7e8aa6c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_Reborn.ExcogitationAsLastResort(out IAction?)","c":"e0a8f35cb6cd","t":"4667246e72ea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SCH_Reborn.GetAoWBreakevenTargets()","c":"3daeb6e9e68f","x":"Returns the number of nearby enemies from which Art of War is preferred over the damage over time, by level and lowered by DotOffsetMobs; 100 before Art of War is learned.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"SCH_Reborn.RecitationMakesExcogitationCheaper(IBattleChara?)","c":"0cb97423a248","t":"c1cd9679f8ce","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SCH_Reborn.ShieldSpreadDue","c":"815aacc4a425","t":"bd719c027741","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SCH_Reborn.ShieldSpreadPending","c":"6e76f8d7b84a","t":"6f8c0f7b0813","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SCH_Reborn.ShouldUseRecitation(IAction)","c":"606ac5ccadff","t":"821f85787dd4","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SCH_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SCH_Reborn.RecitationMakesExcogitationCheaper(IBattleChara?)","c":"0cb97423a248","t":"c1cd9679f8ce","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_Reborn.ShieldSpreadDue","c":"815aacc4a425","t":"bd719c027741","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_Reborn.ShieldSpreadPending","c":"6e76f8d7b84a","t":"6f8c0f7b0813","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_Reborn.ShouldUseRecitation(IAction)","c":"606ac5ccadff","t":"821f85787dd4","x":"Returns whether Recitation should go now: Excogitation is ready and a living, unprotected tank is low enough for it or a single-target defence is asked for; Indomitability is ready and the party's average HP is low; or the next GCD is Adloquium, Manifestation or, with the option, a party barrier. False while it recasts.","why":"A ready Excogitation or Indomitability alone is not enough, so it is not used on cooldown: a low tank or defence flag, or a low party average is needed; SCH_Reborn.cs:919-937","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SCH_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ScholarRotation","c":"d1716d563684","x":"Base of the Scholar rotations: exposes the job gauge (Aetherflow, Fairy Gauge, Seraph timer), own statuses and button replacements, and sets the use conditions and targeting of the Scholar actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ScholarRotation.AnotherWithout(IReadOnlyList<IBattleChara>, IBattleChara, StatusID)","c":"abcef4881aa4","t":"314fbcaea528","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"ScholarRotation.BiolysisPays","c":"5ec7793500f1","t":"da8176b24816","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ScholarRotation.BiolysisPays","c":"5ec7793500f1","t":"da8176b24816","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ScholarRotation.DisplayBaseStatus()","c":"0c3caed4bea2","x":"Draws the Scholar gauge values, fairy state, replaced spells, the current Excogitation target and the cooldown state of Recitation, Excogitation, Whispering Dawn and Fey Blessing as ImGui text.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"ScholarRotation.GroupHealOverTimeAnswers(int, float)","c":"871b678ea25e","t":"28ab526301c8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ScholarRotation.HasDissipation","c":"1aa91fd34501","t":"7aad91d73591","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ScholarRotation.HasEmergencyTactics","c":"62326b9aa39f","t":"0caa90fe1031","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ScholarRotation.HasImpactImminent","c":"2f4345ef1e7e","t":"124f6e76ed55","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ScholarRotation.HasRecitation","c":"47392192a15e","t":"31dc6e594d76","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ScholarRotation.SingleTargetFiller()","c":"b4a99ddcd090","t":"b0a334f1b36f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ScholarRotation.GroupHealOverTimeAnswers(int, float)","c":"871b678ea25e","t":"28ab526301c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ScholarRotation.HasDissipation","c":"1aa91fd34501","t":"7aad91d73591","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ScholarRotation.HasEmergencyTactics","c":"62326b9aa39f","t":"0caa90fe1031","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ScholarRotation.HasImpactImminent","c":"2f4345ef1e7e","t":"124f6e76ed55","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ScholarRotation.HasRecitation","c":"47392192a15e","t":"31dc6e594d76","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ScholarRotation.SingleTargetFiller()","c":"b4a99ddcd090","t":"b0a334f1b36f","x":"Returns the potency of the best single-target filler at the player's current level (Ruin up to Broil IV), for DoT break-even checks.","why":"It returns a potency (150 to 320), not the filler action; ScholarRotation.cs:96-106","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}

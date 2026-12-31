@@ -86,7 +86,10 @@ public partial class BeastmasterRotation
 		/// <summary>A1023: what the gear adds to his damage beyond its stats (added and counter damage, statuses).</summary>
 		public void ScalePlayer(float factor) => _player *= factor;
 
-		/// <summary>The team's pace: his share of its damage at his factor, the familiars' at theirs; 1 without gear.</summary>
+		/// <summary>
+		/// Returns the team's pace: the player's share of its damage at his factor, the familiars' share at theirs
+		/// times their feed; 1 without gear only while no feed adds damage, and 1 while no share is measured.
+		/// </summary>
 		public readonly float Pace => _share > 0f ? (_share * _player) + ((1f - _share) * _familiar * FamiliarFeed) : 1f;
 
 		/// <summary>
@@ -212,8 +215,9 @@ public partial class BeastmasterRotation
 	private static (int Run, List<ushort> Gear)? _gearTaken;
 
 	/// <summary>
-	/// K13 (A808): the gear a window of the board shows held - the main HUD, a treasure, the spoils of a fight, a shop - on each
-	/// refresh; it replaces what was known, and each change goes to the trace.
+	/// Stores the gear a window of the board (shop, or after a treasure pick) shows held, with its slots, adding every
+	/// piece RSR took from a treasure in this run; sets the worn block, TP, recast and critical values and ends the
+	/// no-gear bonus. Does nothing outside the Crucible; traces each change.
 	/// </summary>
 	internal static void NoteGearHeld(List<ushort> gear, int slots)
 	{
@@ -423,11 +427,10 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K13 (A670): what an Auto-potion item (Beast Potion Kit) is worth, as a share of your HP - of what you can still heal,
-	/// <paramref name="healable"/>, the part that would take you below its line, of that the share of the heaviest fight in
-	/// its duration from the start (as the gear gives it), and of that the expected restores: the first sure, each further one
-	/// with the chance the effect did not expire (less under the status it gains from, as held), each at most what is left;
-	/// and that duration and chance.
+	/// Returns what an Auto-potion item is worth as a share of your HP, with its duration and the chance that the
+	/// effect expires at each restore: of what you can still heal, the part below its line, for the share of the
+	/// heaviest fight it lasts, over the expected restores - the first sure, each further one only if the effect
+	/// stayed.
 	/// </summary>
 	private static (float Value, double Seconds, float Expires) AutoPotionValue(CrucibleItem item, List<CrucibleGear> gear,
 		List<ushort> held, float healable, float recovery)
@@ -502,9 +505,9 @@ public partial class BeastmasterRotation
 	private const int ShopSellGearCallback = 4;
 
 	/// <summary>
-	/// A1027 (concept 21, "Plätze über das Brett"): in the last shop - no fight before the final fight - a piece of the pool
-	/// goes for tokens without a purchase: it does nothing after this shop. Not where the pool keeps it from tokens (Habitual
-	/// Hoarder, Walking Armory), not an item while Economic Ethos stands (whether a sale counts as a use is not known).
+	/// True while this is the last shop before the final fight and a piece of the sale pool may go for tokens without a
+	/// purchase: not where the pool keeps it from tokens, not an item while the no-item bonus stands. Whether it can
+	/// still act in the final fight is not checked here.
 	/// </summary>
 	private static bool LastShopSells((ushort Id, bool Gear, int Price, bool ForTokens) piece)
 		=> SpoilsAhead() is 0 && piece.ForTokens && (piece.Gear || !NoItemBonusAtStake);
@@ -992,11 +995,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K10 (A569, A570): the purchases, safety first, while tokens and slots last: a second life while none is held; cover
-	/// against each status of the board's fights that ends in death; protective and healing gear by the HP the player comes
-	/// out with from a stretch of fights that ends with the heaviest; cover against the other statuses of the board's fights
-	/// that take control; healing items, the strongest first; protective items. Never feed, never gear that inflicts a status
-	/// on its bearer, nothing for damage.
+	/// Weighs the open shop when tokens, holdings or loads changed and sets the recommended purchases, sales, feed and
+	/// tokens left: second life, a fallen familiar's horn, cover against statuses that kill, then that take control,
+	/// then gear and items by HP per token. While the no-spending bonus is kept, only cover against death.
 	/// </summary>
 	private static unsafe void RecommendPurchases(ReaderXBMContentsItemShop reader, List<ReaderXBMContentsItemShop.StockEntry> stock)
 	{
@@ -1413,9 +1414,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K10 and K13 (A569, A570, A578): the offers in the order safety asks - see <see cref="RecommendPurchases"/> - as far as
-	/// <paramref name="budget"/>, the slots and <paramref name="maxPicks"/> go. <paramref name="owned"/> and
-	/// <paramref name="heldItems"/> grow with each pick. <paramref name="spentAll"/> is what the picks cost together.
+	/// Returns the offers to take in the order safety asks, within budget, slots and maxPicks; with measured fights
+	/// gear and items share one scale, and it may also choose held pieces to sell. owned and heldItems change with
+	/// picks and sales; spentAll is what the picks cost less what those sales bring.
 	/// </summary>
 	private static unsafe List<CrucibleShopPick> RankOffers(List<(int Row, ushort Item, int Price)> offers, int budget, int maxPicks,
 		List<CrucibleGear> owned, int gearSlots, List<ushort> heldItems, int itemSlots, uint board, out int spentAll, bool oneScale = false,
@@ -2147,10 +2148,9 @@ public partial class BeastmasterRotation
 		float HeavyOther, float Healed, float Stretch);
 
 	/// <summary>
-	/// The load of the board's fights for <paramref name="owned"/> (K10 step 3), from their enemies' sheet strength against
-	/// intelligence - every fight of the Crucible while the board is not known -, and the statuses that take control or kill in the
-	/// fights still reachable on the way (A1011: a serum against the Catoblepas of fight 17 was kept on a way without it); all
-	/// of the board's while the way is not read.
+	/// Returns the load the gear is weighed against: the measured fights taken back to no gear, or before the first a
+	/// full HP bar split by the enemies' sheet strength against intelligence (every Crucible fight while the board is
+	/// unknown). harms: the statuses that take control or kill in fights still reachable, else all of the board's.
 	/// </summary>
 	private static ShopLoad BoardLoad(List<CrucibleGear> owned, uint board, out HashSet<uint> harms)
 	{
@@ -2181,8 +2181,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K10 step 3 (A570): the measured fights taken back to the player without his gear; before the first, a fight counts as
-	/// a full HP bar split by the board's enemies' strength against intelligence, and without a measured stretch one fight.
+	/// Returns the measured fights taken back to the player without his gear and sets the shop's basis text; before the
+	/// first measurement, or without a player, a fight counts as a full HP bar split by the board's enemies' strength
+	/// against intelligence, and without a measured stretch one fight.
 	/// </summary>
 	private static ShopLoad LoadOf(List<CrucibleGear> owned, (CrucibleBoard.FightLoad Mean, CrucibleBoard.FightLoad Heaviest, bool HereOnly)? loads,
 		float strength, float intelligence, float stretch, bool boardKnown)
@@ -2223,17 +2224,10 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K10 step 3 (A570), with <paramref name="gear"/> held: the share of his maximum HP the player comes out with from a
-	/// stretch of fights that ends with the heaviest - each fight before it costs its mean damage less his own healing and
-	/// the HP back at its end, the heaviest its damage less his healing -, and his effective HP against the heaviest fight's
-	/// mix. Pieces multiply (concept 21, K10 Laden: an assumption, as is evasion as a chance to escape a physical hit).
-	/// </summary>
-	/// <summary>
-	/// K13 (A656): every offer on one scale - the share of your HP it brings over the rest of the board. Gear: the damage it
-	/// prevents in the fights left on the shortest way to the final fight (mean load for a fight, heaviest for elite and boss),
-	/// its extra healing on the healing items held, its recovery after each fight up to what a fight costs. A healing item: its
-	/// heal with your gear's extra healing. A protective item: its share of your heaviest fight. What the scale does not
-	/// measure is named, not left out.
+	/// Weighs every offer on one scale, the share of your HP it brings over the rest of the board: gear by damage
+	/// prevented in the fights left, its healing and other yield; a healing item by its heal, at most what can still be
+	/// needed; a protective item by its share of the heaviest fight. What is not measured is named; harmful gear counts
+	/// 0.
 	/// </summary>
 	private static List<(int Row, ushort Item, float Value, Phrase Why)> OfferScale(List<(int Row, ushort Item, int Price)> offers,
 		List<CrucibleGear> owned, ShopLoad load, List<ushort> heldItems, float healedChosen)
@@ -3064,6 +3058,10 @@ public partial class BeastmasterRotation
 
 	// K14 (A662): a familiar as the familiar window shows it - its name and HP ("Kolibri 374/487") - so that it is not taken
 	// for one of a like name.
+	/// <summary>
+	/// Returns a familiar's name with its HP as last measured leaving a fight, which can be ahead of what the familiar
+	/// window shows; the name alone while its HP is not known.
+	/// </summary>
 	private static string Shown(BeastmasterPet pet, FeedContext context)
 	{
 		return context.Health.TryGetValue(pet, out var hp) ? $"{FamiliarName(pet)} {hp}" : FamiliarName(pet);
@@ -3206,6 +3204,11 @@ public partial class BeastmasterRotation
 	// K14 (A631, A657): for the free feed slots of the final fight's plan, healers and protectors first, the feed on offer
 	// that keeps each familiar longest in the final fight on top of what it holds - a slot each in turn - then what adds only
 	// damage. Never a feed that adds neither, never one that harms its eater.
+	/// <summary>
+	/// Sets the feed list and note for the final fight's plan: piece by piece, each feed where it gains most, healers
+	/// and protectors first until none of them gains, then the others, then feed that adds only damage. No feed while
+	/// the no-feed bonus stands and the run needs none; never one that harms its eater.
+	/// </summary>
 	private static void RecommendFeed(List<(int Row, ushort Item, int Price)> offers, int left)
 	{
 		var feeds = CrucibleFeedTable;
@@ -3292,8 +3295,8 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K14 (A631, A657): for the feed being given, the familiar of the final fight's plan with a free feed slot - as the
-	/// window shows them now - it keeps longest, else the one it adds most damage to; or why none.
+	/// Returns the text for whom a feed goes to: the healer or protector it gains most for, another familiar only where
+	/// none of them gains, then the one whose damage it raises most; or why it goes to none.
 	/// </summary>
 	internal static Phrase FeedTargetText(ushort item)
 	{

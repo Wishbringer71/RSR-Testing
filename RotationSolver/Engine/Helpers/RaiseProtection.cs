@@ -143,6 +143,10 @@ internal static class RaiseProtection
 	private static bool RaidwideHitsPlayer => DataCenter.BMRRaidwideHitsPlayer ?? true;
 
 	// As everywhere a BossModReborn tankbuster is read for the player (A220).
+	/// <summary>
+	/// True when BossModReborn's predicted tankbuster counts as one on the player: when its mask names him, or, without
+	/// a mask, when he is a tank or the party has no tank.
+	/// </summary>
 	private static bool TankbusterHitsPlayer => DataCenter.BMRTankbusterHitsPlayer
 		?? (DataCenter.Role == JobRole.Tank || DataCenter.PartyTank == null);
 

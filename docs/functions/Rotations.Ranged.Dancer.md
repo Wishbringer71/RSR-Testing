@@ -19,11 +19,11 @@ Rotation "Churin DNC". (abgeleitet)
 | ActiveStandardNextGCD | = ActiveStandard.Cooldown.RecastTimeRemain \< WeaponTotal && IsTimingOk(ActiveStandardRecastRemain, ActiveStandard) | abgeleitet |
 | ActiveStandardRecastRemain | = ActiveStandard.Cooldown.RecastTimeRemain | abgeleitet |
 | ActiveStandardWillHaveCharge | = ActiveStandard.Cooldown.WillHaveOneCharge(SecondsToCompleteTech + WeaponTotal) | abgeleitet |
-| AreDanceTargetsInRange | Determines if there are any hostile targets within the effective range for dance steps, which is crucial for deciding whether to hold or use dance actions based on the presence of valid targets. | beschrieben |
+| AreDanceTargetsInRange | True while a hostile target stands within 15 yalms, the reach of the dance finishers; always false out of combat unless the player is dancing. | beschrieben |
 | AttackAbility(IAction, out IAction?) | Asks in this order: base.AttackAbility(), TryUseFlourish(), TryUseFeatherProcs(), TryUseFeathers(). | abgeleitet |
 | BoolRow(string, bool) | ImGui.Text($"{label}: {(value ? "Yes" : "No")}"); | abgeleitet |
-| CalculatedAnimationLock | Calculates the effective animation lock duration taking the maximum of the base AnimationLock and an estimated value, | beschrieben |
-| CanFinishingMove | Determines if the player can use Finishing Move as a finisher for their dance based on various conditions such as level requirements, combat status, cooldowns, and whether they have the necessary buffs active. | beschrieben |
+| CalculatedAnimationLock | Calculates the effective animation lock duration taking the maximum of the base AnimationLock and an estimated value, | 1× bestätigt |
+| CanFinishingMove | Determines if the player can use Finishing Move as a finisher for their dance based on various conditions such as level requirements, combat status, cooldowns, and whether they have the necessary buffs active. | 1× bestätigt |
 | CanHoldFinishOnly(HoldStrategy) | Returns whether a finish may go under the hold-finish strategy: true when no finish, Tillana or Finishing Move is concerned, otherwise only with an enemy within 15 yalms. True means use, not hold. | beschrieben |
 | CanHoldStepOnly(HoldStrategy) | Returns whether a step may go under the hold-step strategy: true when no new Technical or Standard Step is concerned, otherwise only with an enemy within 15 yalms. True means use, not hold. | beschrieben |
 | CanSaberDance | = Esprit \>= SaberDanceEspritCost | abgeleitet |
@@ -32,10 +32,10 @@ Rotation "Churin DNC". (abgeleitet)
 | CanTechnicalFinish | = HasTechnicalStep && CompletedSteps \> 3 | abgeleitet |
 | CanUseActiveStandard | True when Standard Step or Finishing Move should go now, whichever applies. Not with Last Dance up, Technical Step due or, in the burst, Esprit to spend; with BossModReborn's timeline it may click off the Finishing Move proc. | beschrieben |
 | CanUseStandardStepInBurst | True when Standard Step or Finishing Move may be used in the burst: the option to disable it is off, Finishing Move is not learnt yet, or its proc is up. | beschrieben |
-| CanUseStepHoldCheck(HoldStrategy) | Determines whether to hold the Step and/or Finish actions based on the specified HoldStrategy and the presence of targets in range. | beschrieben |
+| CanUseStepHoldCheck(HoldStrategy) | True while the step or finish may go under the given strategy: always when it does not hold what is due, else only with a target in range. False means hold. | beschrieben |
 | CanUseTechStep | True when Technical Step should start now: burst on, not dancing, no Technical Finish or Tillana pending, Devilment ready in time, Standard Finish not due for a refresh, recast fitting this GCD and the hold strategy satisfied. | beschrieben |
 | ColoredTextRow(string, bool) | Draws a label with Yes in green or No in red. | beschrieben |
-| CountDownAction(float) | Override the method for actions to be taken during the countdown phase of combat | beschrieben |
+| CountDownAction(float) | Override the method for actions to be taken during the countdown phase of combat | 1× bestätigt |
 | CountDownStandardOpener(float) | Picks the countdown action of the Standard opener: Standard Step at its configured time, then the two steps, then the finish at its own time. Null while waiting. | beschrieben |
 | CountDownTechOpener(float) | Picks the countdown action of the Tech opener: Standard Step and its finish first if there is time (finished only with no enemy within 15 yalms), then Technical Step, four steps and the finish at their configured times. Null while waiting. | beschrieben |
 | DevilmentReady | True when Devilment will be ready by the time Technical Step is danced out, about 7 seconds. False if both are on cooldown too far apart, burst is off, or Technical Step is disabled or not learnt. | beschrieben |
@@ -44,13 +44,13 @@ Rotation "Churin DNC". (abgeleitet)
 | EspritThreshold | Returns the Esprit needed before Saber Dance: 50 in the burst or under a potion, more while Standard Step, Last Dance or an expiring Starfall comes first; outside it 70, or 100 when Standard Step is about to return. | beschrieben |
 | FirstPotionTiming | First custom potion time in seconds of combat; 0 means the opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads. | beschrieben |
 | GeneralGCD(out IAction?) | Asks in this order: TryFinishDance(), TryUseStep(), TryUseBurstGCD(), TryUseFillerGCD(), base.GeneralGCD(). | abgeleitet |
-| HasActiveStatus(StatusID) | Checks if the player currently has an active status from the provided StatusID, True if the player has the specified status active, and it is not about to expire; otherwise, false. | beschrieben |
-| HasActiveStatus(StatusID\[\]) | Checks if the player currently has any active status from the provided array of StatusIDs, and ensures that the status is not about to expire, True if the player has any of the specified statuses active, and they are not about to expire … | beschrieben |
+| HasActiveStatus(StatusID) | Checks if the player currently has an active status from the provided StatusID, True if the player has the specified status active, and it is not about to expire; otherwise, false. | 1× bestätigt |
+| HasActiveStatus(StatusID\[\]) | Checks if the player currently has any active status from the provided array of StatusIDs, and ensures that the status is not about to expire, True if the player has any of the specified statuses active, and they are not about to expire … | 1× bestätigt |
 | HasAnyProc | = HasSilkenProcs \|\| HasFlourishingProcs | abgeleitet |
-| HasAvailableDancePartner(bool) | Checks if there is an available dance partner within range that meets the criteria for being a valid partner, optionally restricting to only DPS targets if specified. | beschrieben |
+| HasAvailableDancePartner(bool) | Checks whether the one partner Closed Position's own targeting picks is alive and without Weakness, Brink of Death or Damage Down, and a DPS if so restricted; other members are not tried. | beschrieben |
 | HasDanceOfTheDawn | = (HasActiveStatus(StatusID.DanceOfTheDawnReady) \|\| IsLastGCD(\_techFinishes)) && !IsLastGCD(ActionID.DanceOfTheDawnPvE) | abgeleitet |
 | HasEnoughFeathers | = Feathers \> 3 | abgeleitet |
-| HasEnoughLevelForBurst | Determines if the player has the necessary level to execute both Devilment and Technical Finish. | beschrieben |
+| HasEnoughLevelForBurst | Determines if the player has the necessary level to execute both Devilment and Technical Finish. | 1× bestätigt |
 | HasFeatherProcs | = HasThreefoldFanDance \|\| HasFourfoldFanDance | abgeleitet |
 | HasFinishingMove | = (HasActiveStatus(StatusID.FinishingMoveReady) \|\| IsLastAbility(ActionID.FlourishPvE)) && !IsLastGCD(ActionID.FinishingMovePvE) | abgeleitet |
 | HasFlourishingProcs | = HasActiveStatus(FlourishingProcs) \|\| IsLastAbility(ActionID.FlourishPvE) | abgeleitet |
@@ -58,15 +58,15 @@ Rotation "Churin DNC". (abgeleitet)
 | HasStarfall | = (HasActiveStatus(StatusID.FlourishingStarfall) \|\| IsLastAbility(ActionID.DevilmentPvE)) && !IsLastGCD(ActionID.StarfallDancePvE) | abgeleitet |
 | HasTechFromOtherDancer | = StatusHelper.PlayerHasStatus(false, StatusID.TechnicalFinish) | abgeleitet |
 | HasTillana | = (HasActiveStatus(StatusID.FlourishingFinish) \|\| IsLastGCD(\_techFinishes)) && !IsLastGCD(ActionID.TillanaPvE) | abgeleitet |
-| HasToRefreshStandardFinish | Determines if the player needs to refresh their Standard Finish status based on various conditions such as combat status. | beschrieben |
-| IsBurstMedicine | Determines if the player's current medication status is due to using the correct Potion | beschrieben |
-| IsBurstPhase | Checks if player can execute the requisite Dancer burst skills by verifying if they have the necessary level or if they are in a low-level burst scenario, and ensuring they have Devilment ready. | beschrieben |
-| IsDPSinParty(IBattleChara?) | Checks if the specified party member is a valid DPS target for dancing, ensuring they are alive, in the party, and have the appropriate combat role. | beschrieben |
-| IsLowLevelBurst | Checks if the player is in a low-level burst scenario, | beschrieben |
+| HasToRefreshStandardFinish | Determines if the player needs to refresh their Standard Finish status based on various conditions such as combat status. | 1× bestätigt |
+| IsBurstMedicine | Returns false in every case: it means to tell whether the medicine now active is the right potion just used, but asks for an empty array of actions and for every medicine in the list to match. | beschrieben |
+| IsBurstPhase | True while Devilment is up or was the last ability, together with Technical Finish up or just cast; below the level of Technical Step, Standard Finish takes its place. | beschrieben |
+| IsDPSinParty(IBattleChara?) | True while the given character is in the party and has the DPS role; whether it is alive is not checked. | beschrieben |
+| IsLowLevelBurst | Checks if the player is in a low-level burst scenario, | 1× bestätigt |
 | IsMedicated | = HasActiveStatus(StatusID.Medicated) | abgeleitet |
 | IsSaberDancePrimed | = CanSpendEspritNow && CanSaberDance | abgeleitet |
-| IsTimingOk(float, IBaseAction) | Decide if the recast timing is acceptable to attempt a step given weapon/animation locks. | beschrieben |
-| IsValidDancePartner(IBattleChara?) | Checks if the specified party member is a valid dance partner, ensuring they are alive and do not have any negative statuses that would prevent them from being an effective partner. | beschrieben |
+| IsTimingOk(float, IBaseAction) | Decide if the recast timing is acceptable to attempt a step given weapon/animation locks. | 1× bestätigt |
+| IsValidDancePartner(IBattleChara?) | Checks if the specified party member is a valid dance partner, ensuring they are alive and do not have any negative statuses that would prevent them from being an effective partner. | 1× bestätigt |
 | JustMedicated | = IsMedicated && IsBurstMedicine | abgeleitet |
 | OpenerPotionTime | Seconds before the pull for the opener potion, kept in the shared potion manager; 0 switches the opener potion off. | beschrieben |
 | PotionUsageEnabled | { get =\> ChurinPotions.Enabled; set =\> ChurinPotions.Enabled = value; } | abgeleitet |
@@ -76,14 +76,14 @@ Rotation "Churin DNC". (abgeleitet)
 | ShouldSwapDancePartner | = CurrentDancePartner != null && !IsValidDancePartner(CurrentDancePartner) && HasAvailableDancePartner(RestrictDPTarget) | abgeleitet |
 | ShouldUseLastDance | True when Last Dance should go before other fillers: normally when Saber Dance is not due, in the burst also when Standard Step returns within 5 seconds. False when Technical Step is due within 15 seconds. | beschrieben |
 | ShouldUseTechStep | = TechnicalStepPvE.IsEnabled && TechnicalStepPvE.EnoughLevel && MergedStatus.HasFlag(AutoStatus.Burst) | abgeleitet |
-| Showtime | Determines if the conditions are met to use either Technical Step or Standard Step based on the player's current status, available resources, and configuration settings, | beschrieben |
+| Showtime | True while the player is dancing, a Technical or Standard Step can be used now, or the last GCD was a dance step. The exclusion after a finish has no effect. | beschrieben |
 | StarfallEndingSoon | = HasStarfall && StatusHelper.PlayerWillStatusEnd(7f, true, StatusID.FlourishingStarfall) | abgeleitet |
 | SwapDancePartner(out IAction?) | Asks in this order: EndingPvE. | abgeleitet |
 | TechnicalRecastRemain | = TechnicalStepPvE.Cooldown.RecastTimeRemain | abgeleitet |
 | ThirdPotionTiming | Third custom potion time in seconds of combat; 0 is treated as an opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads. | beschrieben |
-| TryFinishDance(out IAction?, bool) | Determines whether to finish a dance with the appropriate finisher (Technical Finish or Standard Finish) based on the current combat situation, player status, and configuration settings. | beschrieben |
+| TryFinishDance(out IAction?, bool) | Picks the next action of the dance under way: its remaining steps, then a potion if one is due, then the full finish when the hold strategy allows it or the step status is about to end. False without the matching step status. | beschrieben |
 | TryUseBasicGCD(out IAction?) | Asks in this order: TryUseStep(), base.GeneralGCD(), BloodshowerPvE, FountainfallPvE, RisingWindmillPvE, ReverseCascadePvE, BladeshowerPvE, FountainPvE, WindmillPvE, CascadePvE, base.GeneralGCD(). | abgeleitet |
-| TryUseBurstGCD(out IAction?) | Determines the optimal Global Cooldown (GCD) action to use during a burst phase, prioritizing dance finishers and procs based on the player's current status, available resources, and configuration settings. | beschrieben |
+| TryUseBurstGCD(out IAction?) | Determines the optimal Global Cooldown (GCD) action to use during a burst phase, prioritizing dance finishers and procs based on the player's current status, available resources, and configuration settings. | 1× bestätigt |
 | TryUseClosedPosition(out IAction?) | Asks in this order: ClosedPositionPvE. | abgeleitet |
 | TryUseDanceOfTheDawn(out IAction?) | Asks in this order: DanceOfTheDawnPvE. | abgeleitet |
 | TryUseDevilment(out IAction?) | Picks Devilment right after Technical Finish, or after Standard Finish below Technical Step's level. While Devilment is ready but neither finish is up it returns true with a null action, so EmergencyAbility ends without an ability. | beschrieben |
@@ -96,16 +96,16 @@ Rotation "Churin DNC". (abgeleitet)
 | TryUseProcs(out IAction?) | Asks in this order: TryUseSaberDance(), TryUseBasicGCD(), SaberDancePvE, LastDancePvE. | abgeleitet |
 | TryUseSaberDance(out IAction?) | Asks in this order: SaberDancePvE. | abgeleitet |
 | TryUseStarfallDance(out IAction?) | Asks in this order: StarfallDancePvE. | abgeleitet |
-| TryUseStep(out IAction?) | Determines whether to use a dance step (Technical or Standard) based on the current combat situation, player status, and configuration settings. | beschrieben |
+| TryUseStep(out IAction?) | Determines whether to use a dance step (Technical or Standard) based on the current combat situation, player status, and configuration settings. | 1× bestätigt |
 | TryUseTillana(out IAction?) | Asks in this order: TillanaPvE. | abgeleitet |
 | UpdateCustomTimings() | ChurinPotions.CustomTimings = new Potions.CustomTimingsData { Timings = \[FirstPotionTiming, SecondPotionTiming, ThirdPotionTiming\] }; | abgeleitet |
 | UseActiveStandard | = ActiveStandard | abgeleitet |
 | ValueRow\`1(string, T) | Draws a label with its value, or N/A when the value is null. | beschrieben |
-| WeaponLock | Calculates the remaining time on the weapon skill lock by subtracting the calculated animation lock from the total weapon lock duration, | beschrieben |
+| WeaponLock | Returns the length of a GCD less the calculated animation lock; not the time remaining on the running one. | beschrieben |
 
 ## ChurinDNC.ChurinDNCPotions
 
-DNC-specific potion manager that extends base potion logic with job-specific conditions. (beschrieben)
+DNC-specific potion manager that extends base potion logic with job-specific conditions. (1× bestätigt)
 
 [ChurinDNC.cs](../../RotationSolver/Rotations/Ranged/Dancer/ChurinDNC.cs)
 
@@ -117,19 +117,19 @@ DNC-specific potion manager that extends base potion logic with job-specific con
 
 ## ChurinDNC.DancerOpener
 
-Defines the available opener strategies for Dancer (beschrieben)
+Defines the available opener strategies for Dancer (1× bestätigt)
 
 [ChurinDNC.cs](../../RotationSolver/Rotations/Ranged/Dancer/ChurinDNC.cs)
 
 ## ChurinDNC.HoldStrategy
 
-Defines strategies for holding dance steps and finishes based on target presence and type. Each strategy determines whether to hold Step and/or Finish actions when no targets are in range, with specific conditions for Technical and Standard steps. (beschrieben)
+Defines strategies for holding dance steps and finishes based on target presence and type. Each strategy determines whether to hold Step and/or Finish actions when no targets are in range, with specific conditions for Technical and Standard steps. (1× bestätigt)
 
 [ChurinDNC.cs](../../RotationSolver/Rotations/Ranged/Dancer/ChurinDNC.cs)
 
 ## ChurinDNC.PotsDuringStepStrategy
 
-Defines when to use potions in relation to dance steps during combat, allowing for strategic timing of potion effects either before or after executing dance steps. (beschrieben)
+Defines when to use potions in relation to dance steps during combat, allowing for strategic timing of potion effects either before or after executing dance steps. (1× bestätigt)
 
 [ChurinDNC.cs](../../RotationSolver/Rotations/Ranged/Dancer/ChurinDNC.cs)
 
@@ -141,41 +141,41 @@ Base class of all Dancer rotations: dance steps, Esprit and Feathers gauge, danc
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AnotherTechnicalFinishOutlastsTheDance | Concept 03, "Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist" (A1581): the buff of this dance comes with its finish. | beschrieben |
+| AnotherTechnicalFinishOutlastsTheDance | Concept 03, "Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist" (A1581): the buff of this dance comes with its finish. | 1× bestätigt |
 | CompletedSteps | = JobGauge.CompletedSteps | abgeleitet |
 | CurrentDancePartner | Returns the party member who carries the player's own Dance Partner status; null without Closed Position or when nobody in the party has it. | **verlässlich** |
-| DanceFinishGCD(out IAction?, bool) | Finish the dance. | beschrieben |
+| DanceFinishGCD(out IAction?, bool) | Offers the finish of Standard or Technical Step once all its steps are done, else returns false. If the finish itself cannot be used, it returns the step action with finishNow or in the last second of the step status. | beschrieben |
 | DanceMayBegin | = Service.CountDownTime \> 0 \|\| FinishMayLand | abgeleitet |
 | DanceOfTheDawnPvEReady | = Service.GetAdjustedActionId(ActionID.SaberDancePvE) == ActionID.DanceOfTheDawnPvE | abgeleitet |
-| DancePartnerNeedsChange(string) | Whether the current dance partnership should be ended so Closed Position can pick again (concept 01, DNC, "Tanzpartner neu wählen"): while the partner is dead the partnership is lifted; while they carry the weakness of a raise, whoever … | beschrieben |
-| DancePartnerRank(IBattleChara) | A member's place in the dance partner priority: the index of the first job of theirs in the list. | beschrieben |
+| DancePartnerNeedsChange(string) | Whether the current dance partnership should be ended so Closed Position can pick again (concept 01, DNC, "Tanzpartner neu wählen"): while the partner is dead the partnership is lifted; while they carry the weakness of a raise, whoever … | 1× bestätigt |
+| DancePartnerRank(IBattleChara) | A member's place in the dance partner priority: the index of the first job of theirs in the list. | 1× bestätigt |
 | DisplayBaseStatus() | Draws the Dancer's debug lines: gauge, ready finishers and every proc and dance status; the TechnicalFinishPvE line shows the action itself, not whether it is ready. | beschrieben |
 | Esprit | = JobGauge.Esprit | abgeleitet |
-| ExecuteStepGCD(out IAction?) | Do the dancing steps. | beschrieben |
+| ExecuteStepGCD(out IAction?) | Do the dancing steps. | 1× bestätigt |
 | Feathers | = JobGauge.Feathers | abgeleitet |
-| FinishHitsOrRunsOut(StatusID) | Tillana and Finishing Move hold nobody in the dance: they wait for an enemy in their reach, and go without one only with the last GCD their status leaves, for the Esprit and the buff they still give. | beschrieben |
+| FinishHitsOrRunsOut(StatusID) | Tillana and Finishing Move hold nobody in the dance: they wait for an enemy in their reach, and go without one only with the last GCD their status leaves, for the Esprit and the buff they still give. | 1× bestätigt |
 | FinishingMovePvEReady | = Service.GetAdjustedActionId(ActionID.StandardStepPvE) == ActionID.FinishingMovePvE | abgeleitet |
-| FinishMayLand | Concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen", Tanzabschlüsse (A1428). | beschrieben |
-| HasClosedPosition | Has Closed Position status. | beschrieben |
-| HasDevilment | Has Devilment status. | beschrieben |
-| HasFlourishingFlow | Has Flourishing Flow status. | beschrieben |
-| HasFlourishingStarfall | Has Flourishing Starfall status. | beschrieben |
-| HasFlourishingSymmetry | Has Flourishing Symmetry status. | beschrieben |
-| HasFourfoldFanDance | Has Fourfold Fan Dance status. | beschrieben |
-| HasHoningDance | Has Closed Position status. | beschrieben |
-| HasLastDance | Able to execute Last Dance. | beschrieben |
-| HasSilkenFlow | Has Silken Flow status. | beschrieben |
+| FinishMayLand | Concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen", Tanzabschlüsse (A1428). | 1× bestätigt |
+| HasClosedPosition | Has Closed Position status. | 1× bestätigt |
+| HasDevilment | Has Devilment status. | 1× bestätigt |
+| HasFlourishingFlow | Has Flourishing Flow status. | 1× bestätigt |
+| HasFlourishingStarfall | Has Flourishing Starfall status. | 1× bestätigt |
+| HasFlourishingSymmetry | Has Flourishing Symmetry status. | 1× bestätigt |
+| HasFourfoldFanDance | Has Fourfold Fan Dance status. | 1× bestätigt |
+| HasHoningDance | True while the player has Honing Dance. | beschrieben |
+| HasLastDance | Able to execute Last Dance. | 1× bestätigt |
+| HasSilkenFlow | Has Silken Flow status. | 1× bestätigt |
 | HasSilkenSymmetry | Has Silken Symmetry status. | **verlässlich** |
-| HasStandardFinish | Has Standard Finish status. | beschrieben |
-| HasStandardStep | Has Standard Step status. | beschrieben |
-| HasTechnicalFinish | Has Technical Finish status. | beschrieben |
-| HasTechnicalStep | Has Technical Step status. | beschrieben |
-| HasThreefoldFanDance | Has Threefold Fan Dance status. | beschrieben |
+| HasStandardFinish | Has Standard Finish status. | 1× bestätigt |
+| HasStandardStep | Has Standard Step status. | 1× bestätigt |
+| HasTechnicalFinish | Has Technical Finish status. | 1× bestätigt |
+| HasTechnicalStep | Has Technical Step status. | 1× bestätigt |
+| HasThreefoldFanDance | Has Threefold Fan Dance status. | 1× bestätigt |
 | ImprovisedFinishPvEReady | = Service.GetAdjustedActionId(ActionID.ImprovisationPvE) == ActionID.ImprovisedFinishPvE | abgeleitet |
-| IsAvailablePartner(IBattleChara, float) | Also not another dancer, nor another dancer's partner - the first choice skips both (ActionTargetInfo.FindDancePartner). | beschrieben |
+| IsAvailablePartner(IBattleChara, float) | Returns whether a member can be the dance partner now: not the player, alive, without Weakness, Brink of Death or Damage Down, targetable, within the given range and without Dance Partner or Closed Position. | beschrieben |
 | IsBursting() | Returns true while the player has Standard Finish, a buff that is up for most of a fight; neither Technical Finish nor Devilment is asked. Read by the phantom actions as the burst window. | beschrieben |
 | IsDancing | = JobGauge.IsDancing | abgeleitet |
-| IsHamperedPartner(IBattleChara) | The statuses that make a member a poor partner - the same set the partner choice skips (ActionTargetInfo.FindDancePartner): Weakness and Brink of Death after a raise, and Damage Down. | beschrieben |
+| IsHamperedPartner(IBattleChara) | The statuses that make a member a poor partner - the same set the partner choice skips (ActionTargetInfo.FindDancePartner): Weakness and Brink of Death after a raise, and Damage Down. | 1× bestätigt |
 | MedicineType | = MedicineType.Dexterity | abgeleitet |
 | ModifyBladeshowerPvE(ref ActionSetting) | Settings of the action BladeshowerPvE: sets StatusProvide, CreateConfig. | abgeleitet |
 | ModifyBloodshowerPvE(ref ActionSetting) | Settings of the action BloodshowerPvE: sets ActionCheck, CreateConfig. | abgeleitet |
@@ -230,8 +230,8 @@ Base class of all Dancer rotations: dance steps, Esprit and Feathers gauge, danc
 | ModifyTillanaPvE(ref ActionSetting) | Settings of the action TillanaPvE: sets ActionCheck, MPOverride, CreateConfig. | abgeleitet |
 | ModifyTripleTechnicalFinishPvE(ref ActionSetting) | Settings of the action TripleTechnicalFinishPvE: sets StatusProvide, StatusFromSelf, ActionCheck, CreateConfig. | abgeleitet |
 | ModifyWindmillPvE(ref ActionSetting) | Settings of the action WindmillPvE: sets StatusProvide, CreateConfig. | abgeleitet |
-| OwnDancePartner() | The partner is looked up among everyone targetable, not only the party list: a Duty Support partner is not in PartyMembers unless NPCs are counted as party members, and reading it from there took a living partner for a lost one - Ending … | beschrieben |
-| PartnerKeepsBuffs(IBattleChara) | Whether a change now would only take from partner: Ending removes this dancer's Standard Finish and Devilment from them at once (measured, 21 of 21), and a new partner gets neither damage nor Esprit before the next Standard Finish or … | beschrieben |
+| OwnDancePartner() | The partner is looked up among everyone targetable, not only the party list: a Duty Support partner is not in PartyMembers unless NPCs are counted as party members, and reading it from there took a living partner for a lost one - Ending … | 1× bestätigt |
+| PartnerKeepsBuffs(IBattleChara) | Whether a change now would only take from partner: Ending removes this dancer's Standard Finish and Devilment from them at once (measured, 21 of 21), and a new partner gets neither damage nor Esprit before the next Standard Finish or … | 1× bestätigt |
 | StandardFinishPvEReady | = Service.GetAdjustedActionId(ActionID.StandardStepPvE) == ActionID.StandardFinishPvE | abgeleitet |
 | TechnicalDanceMayBegin | = DanceMayBegin && !AnotherTechnicalFinishOutlastsTheDance | abgeleitet |
 | TechnicalFinishPvEReady | = Service.GetAdjustedActionId(ActionID.TechnicalStepPvE) == ActionID.TechnicalFinishPvE | abgeleitet |
@@ -258,23 +258,23 @@ Rotation "Reborn". (abgeleitet)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AttackAbility(IAction, out IAction?) | Override the method for handling attack abilities | beschrieben |
-| AttackGCD(out IAction?, bool) | Helper method to handle attack actions during GCD based on certain conditions | beschrieben |
-| BurstMedicineWindow | Once Technical Step has nearly recast, while it stands ready - the opener's - and under Devilment, so the burst whose weave before the dance was taken still gets it (A1454). | beschrieben |
-| CountDownAction(float) | Override the method for actions to be taken during countdown phase of combat | beschrieben |
-| DanceFitsThePause | In a pause of the fight the steps cost no attack, and the finish waits for the returning enemy (concept 03, "K6 – Aufbauende Abläufe je Job", A1472). | beschrieben |
-| DanceSeconds | How long a dance waits for its finish; both dances state the same. | beschrieben |
+| AttackAbility(IAction, out IAction?) | Override the method for handling attack abilities | 1× bestätigt |
+| AttackGCD(out IAction?, bool) | Picks the next attack GCD, burst dances and finishers before the basic combo, and returns whether one was found. | beschrieben |
+| BurstMedicineWindow | Once Technical Step has nearly recast, while it stands ready - the opener's - and under Devilment, so the burst whose weave before the dance was taken still gets it (A1454). | 1× bestätigt |
+| CountDownAction(float) | Override the method for actions to be taken during countdown phase of combat | 1× bestätigt |
+| DanceFitsThePause | In a pause of the fight the steps cost no attack, and the finish waits for the returning enemy (concept 03, "K6 – Aufbauende Abläufe je Job", A1472). | 1× bestätigt |
+| DanceSeconds | Returns how many seconds a dance waits for its finish, read from the Standard Step tooltip because both dances state the same; 0 when the tooltip states no readable duration. | beschrieben |
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: ShieldSambaPvE, base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: ShieldSambaPvE, base.DefenseSingleAbility(). | abgeleitet |
 | DisplayRotationStatus() | Draws the results of the rotation's own decisions: burst status, Last Dance use, and whether Standard Step, Closed Position, the dance finish and Tillana would go now. | beschrieben |
-| EmergencyAbility(IAction, out IAction?) | Override the method for handling emergency abilities | beschrieben |
-| FinishTheDance(out IAction?) | Rewrite of method to hold dance finish until target is in range 14 yalms | beschrieben |
-| GeneralGCD(out IAction?) | Override the method for handling general Global Cooldown (GCD) actions | beschrieben |
-| HandleTillana(out IAction?) | Handles the logic for using the Tillana. | beschrieben |
+| EmergencyAbility(IAction, out IAction?) | Override the method for handling emergency abilities | 1× bestätigt |
+| FinishTheDance(out IAction?) | Offers the dance finish once all steps are done: with an enemy nearer than 14 yalms, or without one in the last second of the step status. Returns false before the last step and while it holds the finish. | beschrieben |
+| GeneralGCD(out IAction?) | Override the method for handling general Global Cooldown (GCD) actions | 1× bestätigt |
+| HandleTillana(out IAction?) | Handles the logic for using the Tillana. | 1× bestätigt |
 | HealAreaAbility(IAction, out IAction?) | Asks in this order: CuringWaltzPvE, ImprovisationPvE, base.HealAreaAbility(). | abgeleitet |
 | HealSingleAbility(IAction, out IAction?) | Asks in this order: SecondWindPvE, base.HealSingleAbility(). | abgeleitet |
 | InBurstStatus | = StatusHelper.PlayerHasStatus(true, StatusID.Devilment) | abgeleitet |
 | MoveForwardAbility(IAction, out IAction?) | Asks in this order: EnAvantPvE, base.MoveForwardAbility(). | abgeleitet |
 | ReturnKnownWithinDance | = PauseEndIn is { } end && end \<= DanceSeconds | abgeleitet |
-| UseClosedPosition(out IAction) | Helper method to decide usage of Closed Position based on specific conditions | beschrieben |
-| UseStandardStep(out IAction) | Method for Standard Step Logic | beschrieben |
+| UseClosedPosition(out IAction) | Returns whether Closed Position is to be pressed: it can be used and the player has no partner yet. | beschrieben |
+| UseStandardStep(out IAction) | Method for Standard Step Logic | 1× bestätigt |

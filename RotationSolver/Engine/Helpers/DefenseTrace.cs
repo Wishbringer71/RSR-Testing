@@ -6,23 +6,10 @@ using System.Text;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// A plain-text record of why the defensive chain fired, written to <c>DefenseTrace.log</c> in the
-/// plugin's config folder.
+/// Keeps RSR's plain-text trace, DefenseTrace.log in the plugin's config folder: why the defensive chain chose an
+/// action, with every source standing, the enemy hits on the player, and the lines of many other rules. Kept across
+/// loads, each session headed by date, time and commit. Written through one open writer under a lock.
 /// </summary>
-/// <remarks>
-/// Radiant Aegis was spent on tankbusters aimed at the tank while the player stood far away. Five sources can open a player's defence - an area marker, a listed area
-/// cast, a large interruptible one, a BossModReborn raidwide or tankbuster, a tankbuster aimed at him -
-/// and which of them fired in a fight cannot be read from the code. Each line names the action the
-/// chain chose and every source standing at that moment; each enemy hit on the player is listed
-/// beside it, so the file shows whether the hit the defence was spent on arrived.
-///
-/// The file is kept across loads and builds: a branch rebuilt before playing may be reloaded several
-/// times before the file is read, and replacing the file at each load lost every session but
-/// the last. Each session opens with its date, time and the commit the plugin was built from, so the
-/// sections can be told apart and matched to their code. Deleting the file starts it over. Written
-/// through one open writer under a lock: the dispatch writes from the framework thread, the effect
-/// handler from the game thread.
-/// </remarks>
 internal static class DefenseTrace
 {
 	private static readonly object _lock = new();
@@ -349,6 +336,10 @@ internal static class DefenseTrace
 	}
 
 	// Under the lock.
+	/// <summary>
+	/// Opens the trace file for appending, with every line written through at once, and returns the writer; an error
+	/// reaches the caller. The caller holds the lock.
+	/// </summary>
 	private static StreamWriter Open()
 	{
 		return new StreamWriter(FilePath, true, Utf8) { AutoFlush = true };

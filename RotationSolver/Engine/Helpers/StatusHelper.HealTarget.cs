@@ -102,10 +102,9 @@ public static partial class StatusHelper
 	}
 
 	/// <summary>
-	/// Whether this status kills its bearer when it runs out, by its own text in the English status sheet: "Certain death
-	/// when counter reaches zero." (Doom, six rows), "... decay will result in KO." (Necrosis), "KO is imminent."
-	/// (Throttle) - the cleansable statuses that say so (xivapi, 05.11.2026). A cleanse of one of these saves a life;
-	/// concept 07, "Reinigung oder Heilung" (A565). A sheet that cannot be read answers no.
+	/// True when the status's English text contains "KO" or "death". Among cleansable statuses those are the ones that
+	/// kill their bearer when they run out (Doom, Necrosis, Throttle), so a cleanse saves a life; others that merely
+	/// mention it, such as Living Dead, answer yes too. A sheet that cannot be read answers no.
 	/// </summary>
 	internal static bool EndsInDeath(StatusID statusId)
 	{

@@ -205,19 +205,19 @@ One of SignalOnly, HelpOnly, Both. (abgeleitet)
 
 ## SCH_DefaultPVP
 
-Concept 25, "PvP: Jobs", A1509. (beschrieben)
+Concept 25, "PvP: Jobs", A1509. (1× bestätigt)
 
 [SCH_Default.PVP.Defense.cs](../../RotationSolver/Rotations/Healer/Scholar/SCH_Default.PVP.Defense.cs) · [SCH_Default.PVP.cs](../../RotationSolver/Rotations/Healer/Scholar/SCH_Default.PVP.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | Asks in this order: DiabrosisPvP, DeploymentTacticsPvP, ExpedientPvP, base.AttackAbility(). | abgeleitet |
-| DefenseSingleAbility(IAction, out IAction?) | Deployment Tactics on a member spreads Galvanize; the last charge stays for Biolysis. | beschrieben |
+| DefenseSingleAbility(IAction, out IAction?) | Deployment Tactics on a member spreads Galvanize; the last charge stays for Biolysis. | 1× bestätigt |
 | DefenseSingleGCD(out IAction?) | Asks in this order: StoneskinIiPvP, AdloquiumPvP, base.DefenseSingleGCD(). | abgeleitet |
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: ChainStratagemPvP, base.EmergencyAbility(). | abgeleitet |
 | GeneralGCD(out IAction?) | Asks in this order: BiolysisPvP, AccessionPvP, SeraphicHaloPvP, BroilIvPvP, base.GeneralGCD(). | abgeleitet |
 | HealAreaAbility(IAction, out IAction?) | Asks in this order: SummonSeraphPvP, base.HealAreaAbility(). | abgeleitet |
-| HealSingleAbility(IAction, out IAction?) | Seraph heals whom it finds, so one member in need is enough. | beschrieben |
+| HealSingleAbility(IAction, out IAction?) | Seraph heals whom it finds, so one member in need is enough. | 1× bestätigt |
 | HealSingleGCD(out IAction?) | Asks in this order: HaelanPvP, AdloquiumPvP, base.HealSingleGCD(). | abgeleitet |
 
 ## SCH_Reborn
@@ -229,8 +229,8 @@ Rotation "Reborn". (abgeleitet)
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | Asks in this order: BanefulImpactionPvE, ChainStratagemPvE, DissipationPvE, EnergyDrainPvE, AetherflowPvE, base.AttackAbility(). | abgeleitet |
-| BallparkAllows(IBattleChara?, float) | The ballpark estimate stands in only while no time to kill is measured for the target; a measured one the targeting already weighs against the action's own time to kill (A387). | beschrieben |
-| BanefulImpactionDue | A damage over time keeps the buffs it was applied under, so Baneful Impaction waits for the raid buffs this party has - no longer than the own Chain Stratagem lasts, and not on a target that falls before Impact Imminent ends (concept 01 … | beschrieben |
+| BallparkAllows(IBattleChara?, float) | The ballpark estimate stands in only while no time to kill is measured for the target; a measured one the targeting already weighs against the action's own time to kill (A387). | 1× bestätigt |
+| BanefulImpactionDue | A damage over time keeps the buffs it was applied under, so Baneful Impaction waits for the raid buffs this party has - no longer than the own Chain Stratagem lasts, and not on a target that falls before Impact Imminent ends (concept 01 … | 1× bestätigt |
 | BurstMedicineWindow | A Chain Stratagem due in the same weave goes first: the party's buff does not wait for the own tincture. | **verlässlich** |
 | CanHealAreaSpell | = base.CanHealAreaSpell && GcdHealsAllowed(GCDHeal) | abgeleitet |
 | CanHealSingleSpell | = base.CanHealSingleSpell && GcdHealsAllowed(GCDHeal) | abgeleitet |
@@ -239,10 +239,10 @@ Rotation "Reborn". (abgeleitet)
 | DefenseAreaGCD(out IAction?) | Asks in this order: base.DefenseAreaGCD(), SpreadShieldGCD(), base.DefenseAreaGCD(), AccessionPvE, ConcitationPvE, SuccorPvE, base.DefenseAreaGCD(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: ProtractionPvE, ExcogitationPvE, ShouldUseSacredSoil(), base.DefenseSingleAbility(). | abgeleitet |
 | DisplayRotationStatus() | ImGui.Text($"Max Targets to apply Bio to rather than spamming AoW: {GetAoWBreakevenTargets() - 1}"); | abgeleitet |
-| DissipationDue | Whether Dissipation goes once the gauge is empty (concept 01, "Energy Drain vor Aetherflow und Dissipation", A1603): in the burst with Aetherflow recasting, and either the fairy has nothing left to give up, or the boss dies and the stacks … | beschrieben |
-| EarlyBio(float, out IAction?) | While no spell with a cast time can start: Biolysis before it is due, where the later Broil it saves is worth more than Ruin II now - its last nine seconds or so at level 100 - and before Ruin II is learned where the MP allow it (concept … | beschrieben |
+| DissipationDue | Whether Dissipation goes once the gauge is empty (concept 01, "Energy Drain vor Aetherflow und Dissipation", A1603): in the burst with Aetherflow recasting, and either the fairy has nothing left to give up, or the boss dies and the stacks … | 1× bestätigt |
+| EarlyBio(float, out IAction?) | While no spell with a cast time can start: Biolysis before it is due, where the later Broil it saves is worth more than Ruin II now - its last nine seconds or so at level 100 - and before Ruin II is learned where the MP allow it (concept … | 1× bestätigt |
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: SpreadShieldAbility(), RecitationPvE, EmergencyTacticsPvE, DissolveUnionPvE, ExcogitationPvE, ConsolationPvE, base.EmergencyAbility(). | abgeleitet |
-| ExcogitationAsLastResort(out IAction?) | Excogitation, after its CanUse chose the target, as a heal: with "Excogitation as a heal only as the last resort" only for what the smaller heals in the time left do not answer, and Lustrate in its place where its measured heal covers that … | beschrieben |
+| ExcogitationAsLastResort(out IAction?) | Excogitation, after its CanUse chose the target, as a heal: with "Excogitation as a heal only as the last resort" only for what the smaller heals in the time left do not answer, and Lustrate in its place where its measured heal covers that … | 1× bestätigt |
 | GeneralGCD(out IAction?) | Asks in this order: base.GeneralGCD(), SummonEosPvE, base.GeneralGCD(), AdloquiumPvE, SpreadShieldGCD(), BioPvE, RuinPvE, BioPvE, BioIiPvE, RuinPvE, BioIiPvE, ArtOfWarPvE, RuinPvE, BioIiPvE, ArtOfWarPvE, BroilPvE, ArtOfWarPvE, BioIiPvE … | abgeleitet |
 | GetAoWBreakevenTargets() | Returns the number of nearby enemies from which Art of War is preferred over the damage over time, by level and lowered by DotOffsetMobs; 100 before Art of War is learned. | beschrieben |
 | HealAreaAbility(IAction, out IAction?) | Asks in this order: IndomitabilityPvE, ConsolationPvE, FeyBlessingPvE, IndomitabilityPvE, WhisperingDawnPvE, FeyBlessingPvE, SummonSeraphPvE, ShouldUseSacredSoil(), SeraphismPvE, IndomitabilityPvE, base.HealAreaAbility(). | abgeleitet |
@@ -251,15 +251,15 @@ Rotation "Reborn". (abgeleitet)
 | HealSingleGCD(out IAction?) | Asks in this order: base.HealSingleGCD(), ManifestationPvE, AdloquiumPvE, PhysickPvE, base.HealSingleGCD(). | abgeleitet |
 | ProtectiveAbility(IAction, out IAction?) | Asks in this order: SeraphismPvE, base.ProtectiveAbility(). | abgeleitet |
 | RaiseGCD(out IAction?) | Asks in this order: ResurrectionPvE, base.RaiseGCD(). | abgeleitet |
-| RecitationMakesExcogitationCheaper(IBattleChara?) | Whether the running Recitation makes Excogitation the cheaper heal than Lustrate for target: it then costs no Aetherflow and is a sure critical, while Lustrate still costs one. | beschrieben |
-| ShieldSpreadDue | Whether a predicted raidwide is just far enough away for Recitation, Adloquium on the scholar and Deployment Tactics: the barrier spread is about twice the one of Concitation, but it needs the next two GCDs (concept 01, "Kritisches … | beschrieben |
-| ShieldSpreadPending | The critical barrier lies on the scholar and Deployment Tactics has not spread it yet. Ends with the next GCD, so a spread that does not come holds Concitation back once at most. | beschrieben |
-| ShouldUseRecitation(IAction) | If Excog or Indomitability are up, or if we are going to hard cast Adloquium, we should use Recitation on cooldown | beschrieben |
+| RecitationMakesExcogitationCheaper(IBattleChara?) | Whether the running Recitation makes Excogitation the cheaper heal than Lustrate for target: it then costs no Aetherflow and is a sure critical, while Lustrate still costs one. | 1× bestätigt |
+| ShieldSpreadDue | Whether a predicted raidwide is just far enough away for Recitation, Adloquium on the scholar and Deployment Tactics: the barrier spread is about twice the one of Concitation, but it needs the next two GCDs (concept 01, "Kritisches … | 1× bestätigt |
+| ShieldSpreadPending | The critical barrier lies on the scholar and Deployment Tactics has not spread it yet. Ends with the next GCD, so a spread that does not come holds Concitation back once at most. | 1× bestätigt |
+| ShouldUseRecitation(IAction) | Returns whether Recitation should go now: Excogitation is ready and a living, unprotected tank is low enough for it or a single-target defence is asked for; Indomitability is ready and the party's average HP is low; or the next GCD is … | beschrieben |
 | ShouldUseSacredSoil(out IAction?) | Asks in this order: CanUseWhileMoving(), SacredSoilPvE. | abgeleitet |
 | SpeedAbility(IAction, out IAction?) | Asks in this order: ExpedientPvE, base.SpeedAbility(). | abgeleitet |
 | SpreadShieldAbility(out IAction?) | Asks in this order: RecitationPvE, DeploymentTacticsPvE. | abgeleitet |
 | SpreadShieldGCD(out IAction?) | Asks in this order: AdloquiumPvE. | abgeleitet |
-| SwiftRaisePending | No GCD method spends the Swiftcast kept for a raise, while the option for it is on. | beschrieben |
+| SwiftRaisePending | No GCD method spends the Swiftcast kept for a raise, while the option for it is on. | 1× bestätigt |
 
 ## SCH_Reborn.DeploymentTacticsUsageStrategy
 
@@ -277,16 +277,16 @@ Base of the Scholar rotations: exposes the job gauge (Aetherflow, Fairy Gauge, S
 |---|---|---|
 | AccessionReady | = Service.GetAdjustedActionId(ActionID.ConcitationPvE) == ActionID.AccessionPvE | abgeleitet |
 | AnotherWithout(IReadOnlyList\<IBattleChara\>, IBattleChara, StatusID) | True when at least one living character other than the centre stands within the effect radius of Deployment Tactics (PvP) around it and lacks the given status applied by the player. | beschrieben |
-| BiolysisPays | Whether Biolysis may go: strengthened by Recitation, or while Expedient, which grants it, stays away longer than the gap Biolysis leaves between its own damage and its recast. | beschrieben |
+| BiolysisPays | Whether Biolysis may go: strengthened by Recitation, or while Expedient, which grants it, stays away longer than the gap Biolysis leaves between its own damage and its recast. | 1× bestätigt |
 | DisplayBaseStatus() | Draws the Scholar gauge values, fairy state, replaced spells, the current Excogitation target and the cooldown state of Recitation, Excogitation, Whispering Dawn and Fey Blessing as ImGui text. | beschrieben |
 | FairyDismissed | = JobGauge.DismissedFairy \> 0 | abgeleitet |
 | FairyGauge | = JobGauge.FairyGauge | abgeleitet |
-| GroupHealOverTimeAnswers(int, float) | Whispering Dawn, while the fairy is out (concept 07, "Wann der Gruppen-HoT des Jobs die Reinigung ersetzt", A1371). | beschrieben |
+| GroupHealOverTimeAnswers(int, float) | Whispering Dawn, while the fairy is out (concept 07, "Wann der Gruppen-HoT des Jobs die Reinigung ersetzt", A1371). | 1× bestätigt |
 | HasAetherflow | = JobGauge.Aetherflow \> 0 | abgeleitet |
-| HasDissipation | Has Dissipation. | beschrieben |
-| HasEmergencyTactics | Has EmergencyTactics. | beschrieben |
-| HasImpactImminent | Has Impact Imminent. | beschrieben |
-| HasRecitation | Has Recitation. | beschrieben |
+| HasDissipation | Has Dissipation. | 1× bestätigt |
+| HasEmergencyTactics | Has EmergencyTactics. | 1× bestätigt |
+| HasImpactImminent | Has Impact Imminent. | 1× bestätigt |
+| HasRecitation | Has Recitation. | 1× bestätigt |
 | ManifestationReady | = Service.GetAdjustedActionId(ActionID.AdloquiumPvE) == ActionID.ManifestationPvE | abgeleitet |
 | MedicineType | = MedicineType.Mind | abgeleitet |
 | ModifyAccessionPvE(ref ActionSetting) | Settings of the action AccessionPvE: sets ActionCheck, StatusProvide, StatusFromSelf, IsFriendly, CreateConfig. | abgeleitet |
@@ -345,4 +345,4 @@ Base of the Scholar rotations: exposes the job gauge (Aetherflow, Fairy Gauge, S
 | SCHAetherFlowStacks | = JobGauge.Aetherflow | abgeleitet |
 | SeraphTime | = SeraphTimeRaw - DataCenter.DefaultGCDRemain | abgeleitet |
 | SeraphTimeRaw | = JobGauge.SeraphTimer / 1000f | abgeleitet |
-| SingleTargetFiller() | Best single target filler at the current level, for DoT break-even checks. | beschrieben |
+| SingleTargetFiller() | Returns the potency of the best single-target filler at the player's current level (Ruin up to Broil IV), for DoT break-even checks. | beschrieben |

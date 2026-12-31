@@ -278,6 +278,10 @@ internal static class DeepDungeonStones
 	}
 
 	// Once per floor: the slot values, the agent's entries and the reading per slot - an upload settles the mapping.
+	/// <summary>
+	/// Writes one trace line per floor: each slot's value, the stone name read for it and the entry and row of the
+	/// dungeon's list it was read from - an upload settles the mapping.
+	/// </summary>
 	private static unsafe void TraceFloor(InstanceContentDeepDungeon* dungeon, string[] names, string[] sources)
 	{
 		if (dungeon->Floor == _tracedFloor)

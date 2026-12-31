@@ -265,6 +265,12 @@ public partial class BeastmasterRotation
 	// carry its uses (Replays); a won run neither measured at this size nor replayable is left out, any other counts as not
 	// won. Once a run with a team of this size or smaller was lost here, only such runs count. Null while fewer than
 	// RunsForChance count, or no HP is shown.
+	/// <summary>
+	/// Returns the team's chance over the runs kept for board at its rank step or below. Won counts a run won with a
+	/// team known to be no larger, or one without falls that this team's fighters can replay; a win by a larger or
+	/// unknown team with falls counts as not won, one with uses missing not at all. Null below RunsForChance counted
+	/// runs or without HP.
+	/// </summary>
 	private static RunOdds? RunChance(uint board, List<TeamCandidate> picks, int recommended, TeamHealth health)
 	{
 		if (health.PerVitality <= 0d || picks.Count == 0)
@@ -400,19 +406,8 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K7 "Leveln" (A806, summing up A579, A796, A805): every place goes to a familiar below the
-	/// board's cap (its sync rank) - first those that heal or protect as B5 asks before the boss and the interrupter, then
-	/// the lowest in rank. With fewer of them than places, the lowest at or above the cap fill one by one while the team is
-	/// endangered: it does not carry the board's measured losses at its rank step with one in reserve, counted on the
-	/// familiars the horn choice sends in - at least the recommended rank (K6) - and unmeasured counts as endangered. A full
-	/// team below the cap that is measured endangered takes, for its weakest place, the lowest outside that fights
-	/// stronger - below the cap first, a role only for the same role (Strengthen). Empty with no familiar behind in rank (<paramref name="laggers"/> 0).
-	/// <paramref name="learning"/> receives each familiar that lags behind: true when it fights only when too few others live.
-	/// </summary>
-	/// <summary>
-	/// K7 (A822): the rank Level levels up to on <paramref name="board"/> - its cap, and where a next
-	/// board follows, that board's recommended rank when it lies higher: below it a familiar fights there only when too few
-	/// others live (K6).
+	/// Returns the rank Level levels up to on board: its sync rank, or the next board's recommended rank where a next
+	/// board exists and that lies higher.
 	/// </summary>
 	private static int LevelLimit(uint board)
 	{
@@ -893,6 +888,11 @@ public partial class BeastmasterRotation
 	// stronger takes the team's weakest place, one at a time: the fewest HP at the rank it fights with, at equal the later
 	// in the team's order (the one it wanted last); a place that holds a role only goes to one that holds the same. The
 	// number of such swaps.
+	/// <summary>
+	/// Swaps the team's weakest places one at a time for the first of outside, in the order given, that is stronger,
+	/// while the team is endangered (with unknownEndangers also while unmeasured); a place that holds a role only goes
+	/// to one that holds the same. Changes team and outside; returns the number of swaps.
+	/// </summary>
 	private static int Strengthen(uint board, List<TeamCandidate> team, List<TeamCandidate> outside, KinNeeds needs, int sync,
 		int recommended, TeamHealth health, bool unknownEndangers)
 	{
@@ -943,6 +943,10 @@ public partial class BeastmasterRotation
 
 	// K7 (A807, A971): the roles a familiar of the team holds - healing or protecting before the boss (B5), and the kin a
 	// mechanic of the board asks for (interrupting, K4; dispelling, cleansing, ignoring a knockback); None for no kin role.
+	/// <summary>
+	/// Names the roles a familiar of the team holds: healing or protecting before the boss, and the kin a mechanic of
+	/// the board asks for - interrupting, dispelling, cleansing; None for no kin role.
+	/// </summary>
 	private readonly record struct TeamRole(bool Safe, BeastmasterKinType Kin);
 
 	// K7 (A807, A971): whether `candidate` can take a place holding `role` - a kin role only with the same kin.
@@ -1058,14 +1062,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K7: the team RSR recommends for <paramref name="board"/> - as many as it holds; first as many that heal or protect as
-	/// B5 wants before a boss, then one by one the familiar that hits the weakness of the most enemies of the board's fights
-	/// not yet covered (each enemy of a weakness counts one, shared by the familiars already chosen that hit it); at equal
-	/// worth one above the board's rank first, then the higher true rank, then one in the team already. The
-	/// <paramref name="goal"/> (A804) decides the rest: under <see cref="CrucibleGoal.Level"/> familiars that lag behind
-	/// fill the team (A796), under <see cref="CrucibleGoal.Score"/> it shrinks for the score where the measured losses allow
-	/// it (A698, A699, A1062), under <see cref="CrucibleGoal.SafeWin"/> it takes Score's team, smaller only to a size measured
-/// to carry, and strengthens it while it is not measured safe (Z28, A1060, A1062).
+	/// Returns the team recommended for board under goal and sets the goals offered, the goal played and the size note.
+	/// Healers or protectors and the asked kins come first; Level then takes the lowest ranks, Score the strongest,
+	/// smaller only for points, Safe win Score's team sized as measured; ties go to familiars not in the last team.
 	/// </summary>
 	internal static unsafe List<CrucibleTeamPick> RecommendCrucibleTeam(uint board, CrucibleGoal goal)
 	{

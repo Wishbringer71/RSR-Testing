@@ -4,12 +4,9 @@ using ECommons.Hooks.ActionEffectTypes;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Concept 03, "F · Über den Augenblick hinaus", K3 (A904): when the group's raid buffs come, read from the other members'
-/// actions - an action that lays a raid buff's status (<see cref="StatusHelper.RaisesDamageDealt"/>) on more members than
-/// its caster and one other, or one that raises the damage an enemy takes (<see cref="StatusHelper.RaisesDamageTaken"/>).
-/// It comes back after its recast from the action sheet; an action that is itself a GCD (Technical Finish, whose recast
-/// Technical Step carries) after the measured gap between the caster's last two uses of the same status. A first step: it
-/// observes and traces; nothing waits on it yet (Gegenthese 6).
+/// Observes when the group's raid buffs come, from other members' actions: one that raises the damage dealt on more
+/// than two members, or the damage an enemy takes. It comes back after the sheet's recast, a GCD after the measured gap
+/// between two uses. Own burst buffs, tinctures and the downtime forecast read it.
 /// </summary>
 internal static partial class GroupBurstWatch
 {
@@ -44,8 +41,8 @@ internal static partial class GroupBurstWatch
 	private static float _combatSeen = float.MaxValue;
 
 	/// <summary>
-	/// Seconds until the earliest raid buff of the group observed in this fight comes back; NaN while none is observed or
-	/// none has a known recast.
+	/// Returns the seconds until the earliest raid buff of the group observed in this fight comes back, 0 while one is
+	/// up to a GCD overdue; NaN while none is observed, none has a known recast, or all are more than a GCD overdue.
 	/// </summary>
 	internal static float NextIn
 	{

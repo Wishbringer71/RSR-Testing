@@ -21,11 +21,9 @@ namespace RotationSolver.Engine.Helpers;
 public static partial class ObjectHelper
 {
 	/// <summary>
-	/// Whether this member stands in the heal chain's critical class (concept 07): unprotected by an
-	/// invulnerability, and at or below <c>HealthForDyingTanks</c> in effective health carried forward
-	/// to the moment a heal begun now would land. One definition for every reader - the heal target
-	/// order, the defense holds and Lux Solaris - so they cannot disagree about who is in danger.
-	/// Unprotected as the heal decision reads it (<see cref="IsUnprotectedForHealing"/>).
+	/// Whether this member stands in the heal chain's critical class: unprotected as the heal decision reads it, at or
+	/// below HealthForDyingTanks in effective health forecast to when a heal begun now lands, and not lost to a
+	/// reported hit no heal can answer. One definition for the heal target order, the defense holds and Lux Solaris.
 	/// </summary>
 	internal static bool IsInCriticalClass(this IBattleChara battleChara)
 	{

@@ -5,8 +5,9 @@ using RebornMaterial;
 namespace RotationSolver.UI.Windows;
 
 /// <summary>
-/// K7 of the Crucible (concept 21, A563): while the team screen of a board is open and the beastmaster rotation runs, the
-/// team RSR recommends, why, and a button that makes the team that. Nothing changes without the click (decision C, A533).
+/// Shows, while a Crucible board's team screen is open and the beastmaster rotation runs, the goal of the runs to
+/// choose, the recommended team with reasons, and a button that applies it, or Start once the team matches, which
+/// starts the board. Nothing changes without a click.
 /// </summary>
 internal sealed class CrucibleTeamWindow : RecommendationWindow
 {

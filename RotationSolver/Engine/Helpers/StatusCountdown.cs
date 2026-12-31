@@ -112,6 +112,10 @@ internal static class StatusCountdown
 
 	// The parameter is a stack count or the strength of an effect where the sheet says so; then its change says nothing
 	// about the time.
+	/// <summary>
+	/// True when the status sheet gives the status's parameter no meaning of its own - no stacks, no strength of an
+	/// effect -, so a change of it can tell a sped-up countdown. False for any other status and without a sheet row.
+	/// </summary>
 	private static bool ParamSaysNothingElse(uint statusId)
 		=> Service.GetSheet<Lumina.Excel.Sheets.Status>().GetRowOrDefault(statusId) is { MaxStacks: 0, ParamModifier: 0, ParamEffect: 0 };
 }

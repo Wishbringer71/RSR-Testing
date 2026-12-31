@@ -32,6 +32,10 @@ public sealed partial class SGE_Reborn : SageRotation
 	private bool _eukrasiaDotWhileCastBlocked;
 
 	// The Eukrasian Dosis and Dosis of the current level, and whether putting the dosis on again now pays (A603).
+	/// <summary>
+	/// Returns the Eukrasian Dosis of the current level: Eukrasian Dosis III, II or the first one, whichever is the
+	/// highest learned.
+	/// </summary>
 	private IBaseAction EukrasianDosisAtLevel => EukrasianDosisIiiPvE.EnoughLevel ? EukrasianDosisIiiPvE
 		: EukrasianDosisIiPvE.EnoughLevel ? EukrasianDosisIiPvE : EukrasianDosisPvE;
 

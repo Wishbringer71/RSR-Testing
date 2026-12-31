@@ -145,6 +145,11 @@ public sealed partial class BST_Reborn
 	private static readonly DateTime[] _noteAt = new DateTime[Enum.GetValues<EnmityNote>().Length];
 
 	// `once`: a state that lasts (a Snarl held back) is written once per subject, until ForgetEnmityNote.
+	/// <summary>
+	/// Returns whether a trace note is due and, when it is, records its subject and time. The same subject again waits
+	/// a GCD; with once, a lasting state (a Snarl held back) is written once until the subject changes or
+	/// ForgetEnmityNote.
+	/// </summary>
 	private static bool EnmityNoteDue(EnmityNote note, ulong subject, bool once = false)
 	{
 		var now = DateTime.UtcNow;

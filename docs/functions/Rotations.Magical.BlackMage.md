@@ -14,10 +14,10 @@ Base of the Black Mage rotations: exposes the job gauge, own statuses and the co
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AstralDefecit | Calculates the deficit between the number of available instant casts and the current Astral Soul stacks. | beschrieben |
+| AstralDefecit | Calculates the deficit between the number of available instant casts and the current Astral Soul stacks. | 1× bestätigt |
 | AstralFireStacks | = JobGauge.AstralFireStacks | abgeleitet |
 | AstralSoulStacks | = JobGauge.AstralSoulStacks | abgeleitet |
-| CanMakeInstant | Determines if the player can make the next action instant by checking the availability of Triplecast or Swiftcast. | beschrieben |
+| CanMakeInstant | Determines if the player can make the next action instant by checking the availability of Triplecast or Swiftcast. | 1× bestätigt |
 | DisplayBaseStatus() | Draws instant casts at hand, Polyglot, fire and ice stacks, Umbral Hearts, Enochian time, Paradox state and the PvP stances as ImGui text. | beschrieben |
 | EnochianEndAfter(float) | = EnochianTime \<= time | abgeleitet |
 | EnochianEndAfterGCD(uint, float) | = EnochianEndAfter(GCDTime(gcdCount, offset)) | abgeleitet |
@@ -29,15 +29,15 @@ Base of the Black Mage rotations: exposes the job gauge, own statuses and the co
 | HasPvPSoulResonance | = StatusHelper.PlayerHasStatus(true, StatusID.SoulResonance) | abgeleitet |
 | HasPvPUmbralIce | = StatusHelper.PlayerHasStatus(true, StatusID.UmbralIce\_3214, StatusID.UmbralIceIi\_3215, StatusID.UmbralIceIii\_3382) | abgeleitet |
 | HasThunder | = StatusHelper.PlayerHasStatus(true, StatusID.Thunderhead) | abgeleitet |
-| IceForWreathPvP | Whether to leave the fire for Wreath of Ice: it shares its recast with Wreath of Fire and goes only under Umbral Ice, and the measured course of the player's HP brings him into the critical class while it would last (concept 25, "PvP … | beschrieben |
+| IceForWreathPvP | Whether to leave the fire for Wreath of Ice: it shares its recast with Wreath of Fire and goes only under Umbral Ice, and the measured course of the player's HP brings him into the critical class while it would last (concept 25, "PvP … | 1× bestätigt |
 | InAstralFire | = JobGauge.InAstralFire | abgeleitet |
 | InUmbralIce | = JobGauge.InUmbralIce | abgeleitet |
 | IsBursting() | True while Enochian is active and Ley Lines are down or have no charge for more than 15 s; false when Ley Lines are ready but not placed. | beschrieben |
 | IsEnochianActive | = JobGauge.IsEnochianActive | abgeleitet |
 | IsParadoxActive | = JobGauge.IsParadoxActive | abgeleitet |
-| IsPolyglotStacksMaxed | A check with variable max stacks of Polyglot based on the trait level. | beschrieben |
-| IsSoulStacksMaxed | A check with variable max stacks of Astral Fire stacks and Umbral Ice based on the trait level. | beschrieben |
-| MaxSoulCount | A check with variable max stacks of Astral Fire stacks and Umbral Ice based on the trait level. | beschrieben |
+| IsPolyglotStacksMaxed | A check with variable max stacks of Polyglot based on the trait level. | 1× bestätigt |
+| IsSoulStacksMaxed | A check with variable max stacks of Astral Fire stacks and Umbral Ice based on the trait level. | 1× bestätigt |
+| MaxSoulCount | Returns the most Astral Fire or Umbral Ice stacks the synced level allows: 3 from level 35, 2 from level 20, else 1. | beschrieben |
 | MedicineType | = MedicineType.Intelligence | abgeleitet |
 | ModifyAetherialManipulationPvE(ref ActionSetting) | Settings of the action AetherialManipulationPvE: sets SpecialType. | abgeleitet |
 | ModifyAetherialManipulationPvP(ref ActionSetting) | Settings of the action AetherialManipulationPvP: sets SpecialType. | abgeleitet |
@@ -93,12 +93,12 @@ Base of the Black Mage rotations: exposes the job gauge, own statuses and the co
 | ModifyWreathOfIcePvP(ref ActionSetting) | Settings of the action WreathOfIcePvP: sets ActionCheck, IsFriendly. | abgeleitet |
 | ModifyXenoglossyPvE(ref ActionSetting) | Settings of the action XenoglossyPvE: sets ActionCheck. | abgeleitet |
 | ModifyXenoglossyPvP(ref ActionSetting) | Settings of the action XenoglossyPvP: changes nothing. | abgeleitet |
-| NextGCDisInstant | Indicates whether the next GCD (Global Cooldown) action is instant. | beschrieben |
+| NextGCDisInstant | Indicates whether the next GCD (Global Cooldown) action is instant. | 1× bestätigt |
 | ParadoxPvEReady | = Service.GetAdjustedActionId(ActionID.FirePvE) == ActionID.ParadoxPvE | abgeleitet |
 | PolyglotStacks | = JobGauge.PolyglotStacks | abgeleitet |
-| SoulStackCount | Returns the higher value between Astral Fire stacks and Umbral Ice stacks. | beschrieben |
-| SpellLineMean() | The potency of the mean GCD of the fire and ice line, which a single Thunder takes the place of: six Fire IV under Astral Fire III (one per Astral Soul), Fire III and Blizzard III each cast under the other element, and Blizzard IV; before … | beschrieben |
-| ThisManyInstantCasts | Calculates the total number of instant casts available based on Triplecast charges, active Triplecast status, and Swiftcast charges. | beschrieben |
+| SoulStackCount | Returns the higher value between Astral Fire stacks and Umbral Ice stacks. | 1× bestätigt |
+| SpellLineMean() | Returns the potency of the mean GCD of the fire and ice line that a single Thunder replaces: six Fire IV under Astral Fire III, Fire III and Blizzard III each under the other element, and Blizzard IV. | beschrieben |
+| ThisManyInstantCasts | Calculates the total number of instant casts available based on Triplecast charges, active Triplecast status, and Swiftcast charges. | 1× bestätigt |
 | UmbralHearts | = JobGauge.UmbralHearts | abgeleitet |
 | UmbralIceStacks | = JobGauge.UmbralIceStacks | abgeleitet |
 | UpdateInfo() | Records the full cast time of Fire IV in Fire4Time at the start of each cast, then runs the base's update. | beschrieben |
@@ -128,7 +128,7 @@ Rotation "Reborn". (abgeleitet)
 |---|---|---|
 | AoeTargetCount | = \_cachedAoeTargetCount | abgeleitet |
 | AttackAbility(IAction, out IAction?) | Asks in this order: AmplifierPvE, LeyLinesPvE, RetracePvE, LucidDreamingPvE, base.AttackAbility(). | abgeleitet |
-| BurstMedicineWindow | Ley Lines due in the same weave go first. | beschrieben |
+| BurstMedicineWindow | True while the player is in Astral Fire and a raid buff window, Ley Lines or the first 10 s of the fight run, except when Ley Lines can still go in the same weave, which then go first. | beschrieben |
 | CanBridgeDoubleFlareStarViaManafont | True when Manafont is ready and the current MP reach five Astral Soul stacks, so that its refill completes the Flare Star. False at the opener's Despair-before-Manafont point and once Flare Star is earned. | beschrieben |
 | CanCastMoreFireST | True while the single-target fire phase still has a cast to make with the current MP: a pending Flare Star, Fire IV, Flare, Paradox or Despair, or Fire at low level. | beschrieben |
 | CanReachDoubleFlareStarPostManafont | = CanUseFlareStar && AstralSoulStacks \> 0 && AstralSoulStacks \< 6 && CurrentMp \>= (uint)MpForFireIvs(12 - AstralSoulStacks, UmbralHearts) | abgeleitet |
@@ -149,8 +149,8 @@ Rotation "Reborn". (abgeleitet)
 | IsAoeMode | True when enough enemies stand together for the area rotation: 2 or 3, depending on the spells and traits known at the current level. | beschrieben |
 | IsDowntimeReady | True during downtime: out of combat once enough seconds have passed since the last action, in combat once no hostile has been there for a while. | beschrieben |
 | IsThunderAction(IAction) | True when the action is any spell of the Thunder line, single-target or area, in its adjusted form. | beschrieben |
-| KeepsFirePhase | Whether the fire phase under way is worth more after a pause in combat than the best preparation in Umbral Ice (concept 01, "BLM", A1464). | beschrieben |
-| ManafontInPause(out IAction?) | Manafont in a pause in combat, once the fire phase has no MP left: full MP, three hearts and Paradox before the enemy is back, and no GCD spent on ice (concept 01, "BLM", A1464). | beschrieben |
+| KeepsFirePhase | Whether the fire phase under way is worth more after a pause in combat than the best preparation in Umbral Ice (concept 01, "BLM", A1464). | 1× bestätigt |
+| ManafontInPause(out IAction?) | Manafont in a pause in combat, once the fire phase has no MP left: full MP, three hearts and Paradox before the enemy is back, and no GCD spent on ice (concept 01, "BLM", A1464). | 1× bestätigt |
 | ManafontReady | = WaitsFor(ManafontPvE) | abgeleitet |
 | MaxPolyglotStacks | = EnhancedPolyglotIiTrait.EnoughLevel ? 3 : EnhancedPolyglotTrait.EnoughLevel ? 2 : 1 | abgeleitet |
 | MoveBackAbility(IAction, out IAction?) | Asks in this order: BetweenTheLinesPvE, base.MoveBackAbility(). | abgeleitet |
@@ -163,7 +163,7 @@ Rotation "Reborn". (abgeleitet)
 | ReadyToTransposeToFireST | True when the ice phase is complete and Firestarter is up, so Transpose can start the fire phase: maximum ice stacks, full MP, three Umbral Hearts if learned and no Paradox left. Single target only. | beschrieben |
 | ShouldCastAfParadox | True when Paradox in Astral Fire leaves enough MP for what is planned after it: the Fire IV casts to the next Flare Star, the Manafont bridge, Flare or Despair. False without Paradox or with Flare Star already earned. | beschrieben |
 | ShouldUseAoeThunder | True when enough enemies stand together for the area Thunder spell: 3 while Thunder III is the best one known, else 2. | beschrieben |
-| SpendsLastLeyLines | One raid buff of another is the window: all of them at once overlap too rarely (GroupBurstWindow, A1603). | beschrieben |
+| SpendsLastLeyLines | True while Ley Lines may spend its last charge: the option to use both charges is on, another member's raid buff runs (one is enough, all at once overlap too rarely) or nobody in the party brings one, or the first 15 s of the fight run. | beschrieben |
 | TryAoeGCD(out IAction?) | Asks in this order: TryAoeModernIceGCD(), TryAoeModernFireGCD(), TryAoeLv50IceGCD(), TryAoeLv50FireGCD(), TryAoeLv40IceGCD(), TryAoeLv40FireGCD(), TryAoeLv35IceGCD(), TryAoeLv35FireGCD(), TryAoeLv18IceGCD(), TryAoeLv18FireGCD() … | abgeleitet |
 | TryAoeLv18FireGCD(out IAction?) | Asks in this order: TryUseThunder(), FireIiPvE, ManafontPvE, TransposePvE. | abgeleitet |
 | TryAoeLv18IceGCD(out IAction?) | Asks in this order: TryUseThunder(), BlizzardIiPvE, TransposePvE, BlizzardIiPvE. | abgeleitet |
@@ -221,7 +221,7 @@ Rotation "Rabbs Blackest Mage". (abgeleitet)
 | IsPartyBurst | = StatusHelper.AnyPartyMemberHasStatus(false, burstStatusIds) | abgeleitet |
 | IsPartyMedicated | = StatusHelper.AnyPartyMemberHasStatus(false, StatusID.Medicated) | abgeleitet |
 | IsPotReady | True when the potion setting's condition holds: a medicated party member, the first 15 seconds of an even combat minute, or always. False for Never. | beschrieben |
-| MissingThunderAoE | Checks if the Thunder DoT is missing on at least 3 enemies within AoE range. | beschrieben |
+| MissingThunderAoE | Checks if the Thunder DoT is missing on at least 3 enemies within AoE range. | 1× bestätigt |
 | MoveBackAbility(IAction, out IAction?) | Asks in this order: BetweenTheLinesPvE, base.MoveBackAbility(). | abgeleitet |
 | MoveForwardAbility(IAction, out IAction?) | Asks in this order: AetherialManipulationPvE, base.MoveForwardAbility(). | abgeleitet |
 | ShouldLeyLine | True when Ley Lines should be used: not already standing, chosen as a burst ability, and either at full charges in the cap-prevention mode or with a charge in the chosen burst window. | beschrieben |
@@ -232,7 +232,7 @@ Rotation "Rabbs Blackest Mage". (abgeleitet)
 | TargetHasThunderDebuff | = ThunderDuration.HasValue | abgeleitet |
 | ThunderBuffAboutToFallOff | = ThunderDuration is \< 3.0 | abgeleitet |
 | ThunderBuffMoreThan10 | = ThunderDuration is \> 10.0 | abgeleitet |
-| ThunderDuration | Time remaining on Thunder DoT for the current target. Returns null if no target or no Thunder present. | beschrieben |
+| ThunderDuration | Time remaining on Thunder DoT for the current target. Returns null if no target or no Thunder present. | 1× bestätigt |
 | WillBeAbleToFlareStarMT | True when six Astral Soul stacks can be reached by at most two Flares with the current MP and Umbral Hearts, or Manafont is ready. | beschrieben |
 | WillBeAbleToFlareStarST | True when six Astral Soul stacks can be reached by Fire IV with the current MP and Umbral Hearts, or Manafont is ready. Assumes fixed MP costs. | beschrieben |
 | WillHave2PolyglotWithin2GCDs | = (PolyglotStacks == 1 && EnochianTime \< 2 \* 2.5) \|\| PolyglotStacks \>= 2 | abgeleitet |

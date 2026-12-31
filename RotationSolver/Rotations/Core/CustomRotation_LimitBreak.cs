@@ -171,6 +171,11 @@ public partial class CustomRotation
 	// A tank's Limit Break lowers the damage of everyone within its range, the tank too, and has no cast: it answers the defence's
 	// own calls - an announced hit on the party, or one on him that his invulnerability does not cover - while its status still
 	// stands when the hit lands, or while the damage already streams (the pull rule, no healer alive).
+	/// <summary>
+	/// Returns why a tank's Limit Break goes now, null when it does not. It answers an announced hit on the party, or
+	/// on him if no invulnerability covers it, landing while the status stands, or damage already streaming (pull rule,
+	/// no healer alive). Null while he is in the critical class or a dodgeable hit lands within the window.
+	/// </summary>
 	private string? TankLimitBreakReason(IBattleChara player, IBaseAction limitBreak, float window)
 	{
 		// In danger his invulnerability and emergency defence come first; the lock would hold them back.

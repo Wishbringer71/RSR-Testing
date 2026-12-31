@@ -153,6 +153,10 @@ internal static partial class TargetUpdater
 
 	// Whether a status on the member that kills when it runs out does so within the given seconds (A500; A565: only those -
 	// a status that does not kill just ends, and cleansing it then gains nothing).
+	/// <summary>
+	/// Returns whether a status on the member that can be cleansed and kills, or turns into something worse, when it
+	/// runs out does so within the given seconds. A status that just ends does not count.
+	/// </summary>
 	private static bool DangerousStatusEndsWithin(IBattleChara person, float seconds)
 	{
 		var minRemaining = 1 + DataCenter.DefaultGCDRemain;

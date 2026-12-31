@@ -16,9 +16,9 @@ public partial struct ActionTargetInfo
 			&& Player.Object is { } player && !CheckStatus(player, skipStatusProvideCheck, true);
 
 	/// <summary>
-	/// Concept 03, "Gegner mit Stacheln" (A571, A1335): whether hitting this enemy with this action turns back on the player -
-	/// a status of the enemy counters the action's own kind of attack and the action does not remove it (Quelling Wave on
-	/// Blaze Spikes does). Never for an action without damage.
+	/// True while hitting this enemy with this action turns back on the player: a status of the enemy counters the
+	/// action's kind of attack and the action does not remove it (Quelling Wave on Blaze Spikes does). False for an
+	/// action without damage, and in PvP where the hit is worth what the counter costs.
 	/// </summary>
 	private readonly bool TurnedBackBy(IBattleChara tar)
 	{

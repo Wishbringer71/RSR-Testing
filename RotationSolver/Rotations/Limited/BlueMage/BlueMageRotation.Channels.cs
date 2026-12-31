@@ -83,7 +83,10 @@ public partial class BlueMageRotation
 		return ChannelPotency(ApokalypsisPvE, left) * targets > lost;
 	}
 
-	/// <summary>What Being Mortal would deal now over the enemies in its reach; 0 where it is not in the set.</summary>
+	/// <summary>
+	/// Returns what Being Mortal deals over the enemies in its reach, at least one counted even when none is there,
+	/// whether or not it is ready; 0 where it is not in the set, switched off or its text states no potency.
+	/// </summary>
 	private protected float BeingMortalPotency()
 		=> BeingMortalPvE.Info.IsOnSlot && Presses(BeingMortalPvE)
 			&& ActionTooltip.TryPotencyOn(BeingMortalPvE.ID, Math.Max(1, NumberOfHostilesInRangeOf(BeingMortalPvE.Info.EffectRange)), out var potency)

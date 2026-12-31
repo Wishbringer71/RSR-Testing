@@ -169,20 +169,20 @@ Base of the White Mage rotations: exposes lilies, Blood Lily and Sacred Sight st
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| BloodLily | Represents the number of Blood Lily stacks. | beschrieben |
+| BloodLily | Represents the number of Blood Lily stacks. | 1× bestätigt |
 | DisplayBaseStatus() | Draws the Sacred Sight stacks, the seconds to the next lily, and the lily and Blood Lily counts as ImGui text. | beschrieben |
-| GroupHealOverTimeAnswers(int, float) | Medica II, later Medica III (concept 07, "Wann der Gruppen-HoT des Jobs die Reinigung ersetzt", A1371). | beschrieben |
-| HasPresenceOfMind | Player has Presence Of Mind. | beschrieben |
-| HasThinAir | Player has Thin Air. | beschrieben |
-| HotAgainstDotByJob(out IAction?) | Regen against an enemy's damage over time on one member; Medica III, below its level Medica II, on more than one (concept 08, "Schaden über Zeit: HoT gegen DoT", A432). | beschrieben |
+| GroupHealOverTimeAnswers(int, float) | Medica II, later Medica III (concept 07, "Wann der Gruppen-HoT des Jobs die Reinigung ersetzt", A1371). | 1× bestätigt |
+| HasPresenceOfMind | Player has Presence Of Mind. | 1× bestätigt |
+| HasThinAir | Player has Thin Air. | 1× bestätigt |
+| HotAgainstDotByJob(out IAction?) | Regen against an enemy's damage over time on one member; Medica III, below its level Medica II, on more than one (concept 08, "Schaden über Zeit: HoT gegen DoT", A432). | 1× bestätigt |
 | IsBursting() | True while Presence of Mind is active or still more than 15 s from ready; false when it is about to be ready or is ready and unused. | beschrieben |
-| Lily | Represents the number of Lily stacks. | beschrieben |
-| LilyAfter(float) | Determines if the Lily timer will expire after the specified time. True if the Lily timer will expire after the specified time; otherwise, false. | beschrieben |
-| LilyAfterGCD(uint, float) | Determines if the Lily timer will expire after a specified number of GCDs and an optional offset. True if the Lily timer will expire after the specified number of GCDs and offset; otherwise, false. | beschrieben |
-| LilyTime | Gets the Lily timer value adjusted by the default GCD remain. Returns the time remaining until the next lily is generated. | beschrieben |
-| LilyTimeRaw | Gets the raw Lily timer value in seconds remaining until the next lily. Lily timer counts up from 0 to 20000ms, so we subtract from 20 to get remaining time. | beschrieben |
-| LiturgyMaxStacks | How many stacks the bell starts with, from the game's status sheet; zero when the sheet does not say. | beschrieben |
-| LiturgyTriggersLeft | The triggers a Liturgy of the Bell laid now would still collect from an enemy attack that is hitting the player and another party member in a series: what that action has been seen to reach in a row - one trigger a second, within the … | beschrieben |
+| Lily | Represents the number of Lily stacks. | 1× bestätigt |
+| LilyAfter(float) | Returns whether the next lily comes within the given seconds after the current GCD. | beschrieben |
+| LilyAfterGCD(uint, float) | Returns whether the next lily comes within the given number of GCDs plus the offset in seconds, counted after the current GCD. | beschrieben |
+| LilyTime | Gets the Lily timer value adjusted by the default GCD remain. Returns the time remaining until the next lily is generated. | 1× bestätigt |
+| LilyTimeRaw | Gets the raw Lily timer value in seconds remaining until the next lily. Lily timer counts up from 0 to 20000ms, so we subtract from 20 to get remaining time. | 1× bestätigt |
+| LiturgyMaxStacks | How many stacks the bell starts with, from the game's status sheet; zero when the sheet does not say. | 1× bestätigt |
+| LiturgyTriggersLeft | Returns the triggers a Liturgy of the Bell laid now would still collect from a learned series on the player and another member: one running, less the hits landed, or one an enemy cast announces within the next GCD, in full. | beschrieben |
 | MedicineType | = MedicineType.Mind | abgeleitet |
 | ModifyAeroIiPvE(ref ActionSetting) | Settings of the action AeroIiPvE: sets TargetStatusProvide, Dot, CreateConfig. | abgeleitet |
 | ModifyAeroPvE(ref ActionSetting) | Settings of the action AeroPvE: sets TargetStatusProvide, Dot, CreateConfig. | abgeleitet |
@@ -212,7 +212,7 @@ Base of the White Mage rotations: exposes lilies, Blood Lily and Sacred Sight st
 | ModifyHolyIiiPvE(ref ActionSetting) | Settings of the action HolyIiiPvE: sets IsFriendly, CreateConfig. | abgeleitet |
 | ModifyHolyPvE(ref ActionSetting) | Settings of the action HolyPvE: sets IsFriendly, UnlockedByQuestID, CreateConfig. | abgeleitet |
 | ModifyLiturgyOfTheBellPvE(ref ActionSetting) | Settings of the action LiturgyOfTheBellPvE: sets StatusProvide, CreateConfig. | abgeleitet |
-| ModifyLiturgyOfTheBellPvE\_28509(ref ActionSetting) | The second press: the button the game shows while the bell stands. | beschrieben |
+| ModifyLiturgyOfTheBellPvE\_28509(ref ActionSetting) | The second press: the button the game shows while the bell stands. | 1× bestätigt |
 | ModifyMedicaIiiPvE(ref ActionSetting) | Settings of the action MedicaIiiPvE: sets StatusProvide, CreateConfig. | abgeleitet |
 | ModifyMedicaIiPvE(ref ActionSetting) | Settings of the action MedicaIiPvE: sets StatusProvide, CreateConfig. | abgeleitet |
 | ModifyMedicaPvE(ref ActionSetting) | Settings of the action MedicaPvE: sets CreateConfig. | abgeleitet |
@@ -230,9 +230,9 @@ Base of the White Mage rotations: exposes lilies, Blood Lily and Sacred Sight st
 | ModifyTetragrammatonPvE(ref ActionSetting) | Settings of the action TetragrammatonPvE: sets UnlockedByQuestID. | abgeleitet |
 | ModifyThinAirPvE(ref ActionSetting) | Settings of the action ThinAirPvE: sets UnlockedByQuestID, StatusProvide, IsFriendly. | abgeleitet |
 | Raise | = RaisePvE | abgeleitet |
-| SacredSightStacks | Gets the remaining number of Sacred Sight stacks. | beschrieben |
-| SingleTargetFiller() | Best single target filler at the current level, for DoT break-even checks. | beschrieben |
-| StopEnemyCastByJob(IBattleChara, float, float, out IAction?) | Holy or Holy III stops an enemy's cast by stunning it - and every other enemy in its radius that can still be stunned. | beschrieben |
+| SacredSightStacks | Gets the remaining number of Sacred Sight stacks. | 1× bestätigt |
+| SingleTargetFiller() | Returns the potency of the best single-target filler at the player's current level (Stone up to Glare III), for DoT break-even checks. | beschrieben |
+| StopEnemyCastByJob(IBattleChara, float, float, out IAction?) | Holy or Holy III stops an enemy's cast by stunning it - and every other enemy in its radius that can still be stunned. | 1× bestätigt |
 | ThinAirState() | True while the player has Thin Air or used it as the last action, so the time until the status appears is covered. | beschrieben |
 
 ## WHM_DefaultPVP
@@ -244,7 +244,7 @@ Rotation "Default PVP". (abgeleitet)
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | Asks in this order: MiracleOfNaturePvP, SeraphStrikePvP, DiabrosisPvP, base.AttackAbility(). | abgeleitet |
-| DefenseSingleAbility(IAction, out IAction?) | Without an affliction to lift, Aquaveil is a barrier for whom the measured course of HP brings into the critical class (concept 25, "PvP: Jobs", A1509). | beschrieben |
+| DefenseSingleAbility(IAction, out IAction?) | Without an affliction to lift, Aquaveil is a barrier for whom the measured course of HP brings into the critical class (concept 25, "PvP: Jobs", A1509). | 1× bestätigt |
 | DefenseSingleGCD(out IAction?) | Asks in this order: StoneskinIiPvP, base.DefenseSingleGCD(). | abgeleitet |
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: AquaveilPvP, PurifyPvP, base.EmergencyAbility(). | abgeleitet |
 | EmergencyGCD(IAction?, out IAction?) | Asks in this order: AquaveilPvP, PurifyPvP, base.EmergencyGCD(). | abgeleitet |
@@ -268,7 +268,7 @@ Rotation "Reborn". (abgeleitet)
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: base.DefenseAreaAbility(), LiturgyOfTheBellPvE, PlenaryIndulgencePvE, TemperancePvE, DivineCaressPvE, AreaDefenseDanger(), LiturgyOfTheBellPvE, base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: DivineBenisonPvE, AquaveilPvE, base.DefenseSingleAbility(). | abgeleitet |
 | DisplayRotationStatus() | ImGui.Text("Holy while the pack is slowed: " + \_holySlowHold); | abgeleitet |
-| DotGoesBeforeHoly(out IAction?) | The due damage over time ahead of Holy, where it brings more than Holy on everything in its radius - and only while no enemy there can be stunned any more: a stun still to land is protection and goes first (concept 08, "Aktionen mit … | beschrieben |
+| DotGoesBeforeHoly(out IAction?) | The due damage over time ahead of Holy, where it brings more than Holy on everything in its radius - and only while no enemy there can be stunned any more: a stun still to land is protection and goes first (concept 08, "Aktionen mit … | 1× bestätigt |
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: ThinAirPvE, DivineCaressPvE, PlenaryIndulgencePvE, base.EmergencyAbility(). | abgeleitet |
 | GeneralAbility(IAction, out IAction?) | Asks in this order: DivineCaressPvE, TryChargedBarrierAtCap(), base.GeneralAbility(). | abgeleitet |
 | GeneralGCD(out IAction?) | Asks in this order: base.GeneralGCD(), TrySustainRegenOnTank(), AfflatusMiseryPvE, AfflatusRapturePvE, AfflatusSolacePvE, GlareIvPvE, AfflatusRapturePvE, DotGoesBeforeHoly(), HolyIiiPvE, HolyPvE, DiaPvE, AeroIiPvE, AeroPvE, GlareIiiPvE … | abgeleitet |
@@ -276,22 +276,22 @@ Rotation "Reborn". (abgeleitet)
 | HealAreaGCD(out IAction?) | Asks in this order: base.HealAreaGCD(), AfflatusRapturePvE, MedicaIiiPvE, MedicaIiPvE, CureIiiPvE, MedicaPvE, TrySustainRegenOnTank(), base.HealAreaGCD(). | abgeleitet |
 | HealSingleAbility(IAction, out IAction?) | Asks in this order: BenedictionPvE, TetragrammatonPvE, LastResortOnFigure(), base.HealSingleAbility(), CanUseWhileMoving(), DivineBenisonPvE, TetragrammatonPvE, base.HealSingleAbility(). | abgeleitet |
 | HealSingleGCD(out IAction?) | Asks in this order: base.HealSingleGCD(), AfflatusSolacePvE, RegenPvE, CureIiPvE, CurePvE, TrySustainRegenOnTank(), CureIiPvE, CurePvE, base.HealSingleGCD(). | abgeleitet |
-| HoldForSlow(string, bool) | Asked every frame; the trace gets a line when a hold begins, when it ends and why, and when something other than the slow itself releases Holy into a slowed pack - the cap above all, which no other line shows. | beschrieben |
+| HoldForSlow(string, bool) | Asked every frame; the trace gets a line when a hold begins, when it ends and why, and when something other than the slow itself releases Holy into a slowed pack - the cap above all, which no other line shows. | 1× bestätigt |
 | HolyStunLandsIn(IBaseAction) | The time until a Holy begun with the next GCD has its stun on the enemies: the GCD, the cast, and the delay the session has measured between the hit and the stun. | **verlässlich** |
-| LongestHolyStunInRadius(float, out int) | The longest stun of a Holy still running on a hostile inside the radius, including one that has hit and not landed yet ( StunWatch.StunLeftBy). | beschrieben |
+| LongestHolyStunInRadius(float, out int) | The longest stun of a Holy still running on a hostile inside the radius, including one that has hit and not landed yet ( StunWatch.StunLeftBy). | 1× bestätigt |
 | MoveForwardAbility(IAction, out IAction?) | Asks in this order: AetherialShiftPvE, base.MoveForwardAbility(). | abgeleitet |
 | NoBurstWindowLeft | The target falls before Presence of Mind is back, so no window comes that Afflatus Misery could wait for (concept 01, "Afflatus Misery am Ende eines Kampfs", A1298). False while no time to kill is measured. | **verlässlich** |
 | ProtectiveAbility(IAction, out IAction?) | Asks in this order: LiturgyOfTheBellPvE, base.ProtectiveAbility(). | abgeleitet |
 | RaiseGCD(out IAction?) | Asks in this order: RaisePvE, base.RaiseGCD(). | abgeleitet |
-| SecondPressWaits() | Whether the second press of Liturgy of the Bell waits: more hits of a learned series are to come, and each heals with its stack for twice what the press gives for it (concept 08, "Der zweite Druck wartet", A1663). | beschrieben |
-| ShouldHoldHolyForBarrier() | Whether Holy has to wait because its stun would strand a barrier that pays off only when it is spent in full. | beschrieben |
-| ShouldHoldHolyWhilePackSlowed() | Whether Holy has to wait because a stronger mitigation is already carrying the pull, so the stun is worth less now than later. | beschrieben |
-| ShouldStretchHolyStun() | Whether this GCD should go to something other than Holy because the stun of the last one outlasts the landing of the next. | beschrieben |
-| SwiftRaisePending | No GCD method spends the Swiftcast kept for a raise, while the option for it is on. | beschrieben |
-| ThinAirAheadOfRaise(IAction) | Thin Air for the raise that follows: where it costs the raise no time, or where the MP do not pay for this raise and another one - then the charge is worth the animation lock the raise comes later by (concept 11, "Thin Air vor der … | beschrieben |
+| SecondPressWaits() | Whether the second press of Liturgy of the Bell waits: more hits of a learned series are to come, and each heals with its stack for twice what the press gives for it (concept 08, "Der zweite Druck wartet", A1663). | 1× bestätigt |
+| ShouldHoldHolyForBarrier() | Whether Holy has to wait because its stun would strand a barrier that pays off only when it is spent in full. | 1× bestätigt |
+| ShouldHoldHolyWhilePackSlowed() | Returns whether Holy waits because a slow already thins the pull: more than half the enemies in its radius, and at least the set minimum, still carry it when the stun would land and outlive it. | beschrieben |
+| ShouldStretchHolyStun() | Whether this GCD should go to something other than Holy because the stun of the last one outlasts the landing of the next. | 1× bestätigt |
+| SwiftRaisePending | No GCD method spends the Swiftcast kept for a raise, while the option for it is on. | 1× bestätigt |
+| ThinAirAheadOfRaise(IAction) | Thin Air for the raise that follows: where it costs the raise no time, or where the MP do not pay for this raise and another one - then the charge is worth the animation lock the raise comes later by (concept 11, "Thin Air vor der … | 1× bestätigt |
 | TraceStretch(string) | The GCD path asks every frame; a line is written when the outcome changes or once a GCD has passed. | **verlässlich** |
-| TrySustainRegenOnTank(out IAction?) | Proactive wall-to-wall sustain: keep Regen up on the tank as they commit to a pull. | beschrieben |
-| UnderMpPressure | MP has fallen to where Lucid Dreaming would be cast, and Lucid cannot answer it: it is on cooldown, not yet learned, or switched off. | beschrieben |
+| TrySustainRegenOnTank(out IAction?) | Proactive wall-to-wall sustain: keep Regen up on the tank as they commit to a pull. | 1× bestätigt |
+| UnderMpPressure | MP has fallen to where Lucid Dreaming would be cast, and Lucid cannot answer it: it is on cooldown, not yet learned, or switched off. | 1× bestätigt |
 
 ## WHM_Reborn.ThinAirUsageStrategy
 

@@ -39,8 +39,11 @@ internal static partial class CrucibleRoute
 	// A drawn cell of kind 1 is the space itself; above it a way, 0 padding.
 	private const byte SpaceCell = 1;
 
-	/// <summary>A space: its move, kind, battle (XBMBattleDetail row), what a random space can become, and the rest limits of
-	/// the campsites it is or can be.</summary>
+	/// <summary>
+	/// Describes a space: its move, kind, battle (XBMBattleDetail row), whether it can be a campsite or a battle, the
+	/// indices into the board's Camps (rest limits) of the campsites it is or can be, and what a random space can
+	/// become.
+	/// </summary>
 	internal readonly record struct Node(int Move, Space Kind, uint Battle, bool MayBeCampsite, bool MayBeBattle, List<int> Camps,
 		List<(Space Kind, uint Battle)> Options);
 
@@ -747,9 +750,9 @@ internal static partial class CrucibleRoute
 	}
 
 	/// <summary>
-	/// Whether a campsite - or a random space that can become one - can come after a shop of the stretch from the last battle
-	/// on, before the next battle: what is fed at that shop may be lost resting there. Null while no battle is known or the
-	/// board's ways were not read.
+	/// Returns whether a shop can be reached from the last battle without passing another battle and a campsite - or a
+	/// random space that can become one - lies anywhere on the ways after it, also behind later battles: what is fed at
+	/// that shop may be lost resting there. Null while no battle is known or the ways were not read.
 	/// </summary>
 	internal static bool? CampsiteAfterShop()
 	{
@@ -782,8 +785,9 @@ internal static partial class CrucibleRoute
 	}
 
 	/// <summary>
-	/// How many familiars may rest at the campsite of this stretch: the fewest any campsite reached from the last battle without
-	/// passing another allows (XBMContentCamp). Null while no battle is known or the board's ways were not read.
+	/// Returns how many familiars may rest at the campsite of this stretch: the fewest any campsite reached from the
+	/// last battle without passing another allows (XBMContentCamp). Null when the stretch has no campsite, while no
+	/// battle is known or the board's ways were not read.
 	/// </summary>
 	internal static int? CampsiteLimit()
 	{

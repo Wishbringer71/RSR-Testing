@@ -50,7 +50,10 @@ internal static class AbsorbedDamage
 		/// <summary>What the barrier took, as a share of the maximum HP; read in <see cref="Then"/>.</summary>
 		internal float Share { get; private set; }
 
-		/// <summary>The same in HP.</summary>
+		/// <summary>
+		/// Gives what the barrier took of the hit in HP, the share times the maximum HP; 0 until the hit is settled, so
+		/// read it in Then.
+		/// </summary>
 		internal uint Absorbed => (uint)(Share * MaxHp);
 
 		/// <summary>
@@ -80,8 +83,9 @@ internal static class AbsorbedDamage
 	private static readonly List<Hit> _open = [];
 
 	/// <summary>
-	/// The hit of <paramref name="set"/> on <paramref name="member"/> as one whose absorbed part is still to be known; null
-	/// when the report is the whole hit - damage on a member without a barrier - or carries no damage at all.
+	/// Returns the hit of set on member as one whose absorbed part is still to be known, and keeps it open until
+	/// settled; a hit already open is returned again. Null when the report is the whole hit - damage on a member
+	/// without a barrier -, when it carries no damage, or when the member is dead.
 	/// </summary>
 	internal static Hit? Follow(ActionEffectSet set, IBattleChara member)
 	{

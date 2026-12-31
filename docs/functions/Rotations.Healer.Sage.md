@@ -219,19 +219,19 @@ Holds what every Sage rotation shares: Eukrasia, Addersgall and Addersting from 
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Addersgall | Gets the amount of Addersgall available. | beschrieben |
-| AddersgallEndAfter(float) | Used to determine if the cooldown for the next Addersgall will end within a specified time frame. | beschrieben |
-| AddersgallEndAfterGCD(uint, float) | Used to determine if the cooldown for the next Addersgall will end within a specified number of GCDs. | beschrieben |
-| AddersgallTime | Gets the seconds until the next Addersgall, after the current GCD. | beschrieben |
-| AddersgallTimerRaw | The gauge counts the time ELAPSED towards the next stack, from 0 to 20 000 ms (Dalamud's SGEGauge documentation; the job guide gives one stack every twenty seconds). | beschrieben |
-| Addersting | Gets the amount of Addersting available. | beschrieben |
+| Addersgall | Gets the amount of Addersgall available. | 1× bestätigt |
+| AddersgallEndAfter(float) | Used to determine if the cooldown for the next Addersgall will end within a specified time frame. | 1× bestätigt |
+| AddersgallEndAfterGCD(uint, float) | Used to determine if the cooldown for the next Addersgall will end within a specified number of GCDs. | 1× bestätigt |
+| AddersgallTime | Gets the seconds until the next Addersgall, after the current GCD. | 1× bestätigt |
+| AddersgallTimerRaw | Returns the seconds until the next Addersgall stack, 20 minus the gauge's timer: the gauge counts the time elapsed towards the next stack, from 0 to 20,000 ms. The White Mage's Lily timer is read the same way. | beschrieben |
+| Addersting | Gets the amount of Addersting available. | 1× bestätigt |
 | DisplayBaseStatus() | Draws Eukrasia, the Addersgall and Addersting stacks, and the seconds to the next Addersgall as text. | beschrieben |
-| EukrasiaGcds() | Eukrasia takes a GCD of its own unless it is already up. | beschrieben |
-| GroupHealOverTimeAnswers(int, float) | Physis, later Physis II (concept 07, "Wann der Gruppen-HoT des Jobs die Reinigung ersetzt", A1371). | beschrieben |
-| HasEukrasia | Gets a value indicating whether Eukrasia is activated. Eukrasia = 1, none = 0 | beschrieben |
-| HasKardia | Player has Kardia. | beschrieben |
-| KardiaDue() | Kardia is due while no member carries the player's Kardion, or while another living member than its bearer has held the aggro that weighs most for a GCD (concept 01, SGE, "Kardia folgt der Aggro", A567, A1362). | beschrieben |
-| KardionMovesPvP | Whether Kardion belongs on another member: Kardia costs nothing and is ready again after a second, and the bearer gets the healing of each Dosis III and the barrier of Eukrasian Dosis III. | beschrieben |
+| EukrasiaGcds() | Returns what Eukrasia costs ahead of a DoT, as a share of an ordinary GCD: one second over the GCD's length, 0 while Eukrasia is already up. | beschrieben |
+| GroupHealOverTimeAnswers(int, float) | Physis, later Physis II (concept 07, "Wann der Gruppen-HoT des Jobs die Reinigung ersetzt", A1371). | 1× bestätigt |
+| HasEukrasia | Gets a value indicating whether Eukrasia is activated. Eukrasia = 1, none = 0 | 1× bestätigt |
+| HasKardia | Player has Kardia. | 1× bestätigt |
+| KardiaDue() | Kardia is due while no member carries the player's Kardion, or while another living member than its bearer has held the aggro that weighs most for a GCD (concept 01, SGE, "Kardia folgt der Aggro", A567, A1362). | 1× bestätigt |
+| KardionMovesPvP | True while Kardion belongs on another member in reach, whom it records as the wanted target for Kardia: an attacked member in the critical class, else whom more enemies have as their target than the bearer; at a tie it stays (concept 25 … | beschrieben |
 | MedicineType | = MedicineType.Mind | abgeleitet |
 | ModifyDiagnosisPvE(ref ActionSetting) | Settings of the action DiagnosisPvE: sets TargetType, ActionCheck, GCDSingleHeal, IsFriendly. | abgeleitet |
 | ModifyDosisIiiPvE(ref ActionSetting) | Settings of the action DosisIiiPvE: sets IsFriendly, ActionCheck. | abgeleitet |
@@ -285,7 +285,7 @@ Holds what every Sage rotation shares: Eukrasia, Addersgall and Addersting from 
 | ModifyZoePvE(ref ActionSetting) | Settings of the action ZoePvE: sets StatusProvide, IsFriendly, TargetType. | abgeleitet |
 | MoveForwardAbility(IAction, out IAction?) | Asks in this order: IcarusPvE, base.MoveForwardAbility(). | abgeleitet |
 | Raise | = EgeiroPvE | abgeleitet |
-| SingleTargetFiller() | Best single target filler at the current level, for DoT break-even checks. | beschrieben |
+| SingleTargetFiller() | Returns the potency of the best single-target filler at the player's current level (Dosis up to Dosis III), for DoT break-even checks. | beschrieben |
 
 ## SGE_DefaultPVP
 
@@ -314,39 +314,39 @@ Rotation "Reborn". (abgeleitet)
 | CanHealAreaSpell | = base.CanHealAreaSpell && GcdHealsAllowed(GCDHeal) | abgeleitet |
 | CanHealSingleSpell | = base.CanHealSingleSpell && GcdHealsAllowed(GCDHeal) | abgeleitet |
 | ChoiceEukrasia() | Chooses the spell the next Eukrasia is for: party shield, single shield, pull or pause barrier, Eukrasian Dyskrasia, then Eukrasian Dosis. Keeps the earlier choice when nothing fits. | beschrieben |
-| ClearEukrasia() | Clears the Eukrasia action aim, effectively resetting any planned Eukrasia action. | beschrieben |
+| ClearEukrasia() | Clears the planned Eukrasian action, remembering it as the last one, with its target and mark. Out of combat with no enemy in reach it also takes the Eukrasia status off the player. Does nothing while no action is planned. | beschrieben |
 | CountDownAction(float) | Picks the pre-pull action by the seconds left: the opener's Pneuma or Toxikon, the tincture, and Eukrasia with the Dosis as its follow-up in the last five seconds. Falls back to the base countdown. | beschrieben |
 | CountdownDosisAim() | Returns the highest Eukrasian Dosis that is learned and enabled; null when there is none. | beschrieben |
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: base.DefenseAreaAbility(), PhysisIiPvE, PanhaimaPvE, KeracholePvE, HolosPvE, base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: HaimaPvE, TaurocholePvE, PanhaimaPvE, KeracholePvE, HolosPvE, base.DefenseSingleAbility(). | abgeleitet |
 | DisplayRotationStatus() | Draws the current Eukrasia target spell and the last one dropped as text. | beschrieben |
-| DoEukrasianDiagnosis(out IAction?) | Attempts to perform a Eukrasia action, based on the current game state and conditions. | beschrieben |
+| DoEukrasianDiagnosis(out IAction?) | Works off a planned Eukrasian Diagnosis: presses Eukrasia first while it is not up, then the spell itself, on the kind of target kept with the plan. | beschrieben |
 | DoEukrasianDosis(out IAction?) | Asks in this order: EukrasiaPvE, EukrasianDosisPvE. | abgeleitet |
 | DoEukrasianDosisIi(out IAction?) | Asks in this order: EukrasiaPvE, EukrasianDosisIiPvE. | abgeleitet |
-| DoEukrasianDosisIii(out IAction?) | Attempts to perform a Eukrasia action, based on the current game state and conditions. | beschrieben |
-| DoEukrasianDyskrasia(out IAction?) | Attempts to perform a Eukrasia action, based on the current game state and conditions. | beschrieben |
-| DoEukrasianPrognosis(out IAction?) | Attempts to perform a Eukrasia action, based on the current game state and conditions. | beschrieben |
-| DoEukrasianPrognosisIi(out IAction?) | Attempts to perform a Eukrasia action, based on the current game state and conditions. | beschrieben |
+| DoEukrasianDosisIii(out IAction?) | Works off a planned Eukrasian Dosis III: presses Eukrasia first while it is not up, then the spell itself, also before it is due when it was planned because no cast can start. | beschrieben |
+| DoEukrasianDyskrasia(out IAction?) | Works off a planned Eukrasian Dyskrasia: presses Eukrasia first while it is not up, then the spell itself. Returns false when another Eukrasian action or none is planned, or when neither can be used. | beschrieben |
+| DoEukrasianPrognosis(out IAction?) | Works off a planned Eukrasian Prognosis: presses Eukrasia first while it is not up, then the spell itself. Returns false when another Eukrasian action or none is planned, or when neither can be used. | beschrieben |
+| DoEukrasianPrognosisIi(out IAction?) | Works off a planned Eukrasian Prognosis II: presses Eukrasia first while it is not up, then the spell itself. Returns false when another Eukrasian action or none is planned, or when neither can be used. | beschrieben |
 | DosisWhileCastBlocked() | Returns whether renewing the level's Eukrasian Dosis before it is due pays now, because no spell with a cast time can start. | beschrieben |
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: ZoePvE, base.EmergencyAbility(). | abgeleitet |
-| EukrasianDosisAtLevel | The Eukrasian Dosis and Dosis of the current level, and whether putting the dosis on again now pays (A603). | beschrieben |
+| EukrasianDosisAtLevel | Returns the Eukrasian Dosis of the current level: Eukrasian Dosis III, II or the first one, whichever is the highest learned. | beschrieben |
 | GeneralAbility(IAction, out IAction?) | Asks in this order: DruocholePvE, KardiaPvE, RhizomataPvE, SoteriaPvE, base.GeneralAbility(). | abgeleitet |
 | GeneralGCD(out IAction?) | Asks in this order: base.GeneralGCD(), DoEukrasianPrognosisIi(), DoEukrasianPrognosis(), DoEukrasianDiagnosis(), PneumaPvE, PhlegmaPvE, DyskrasiaPvE, ToxikonPvE, DoEukrasianDyskrasia(), DoEukrasianDosisIii(), DoEukrasianDosisIi() … | abgeleitet |
 | HealAreaAbility(IAction, out IAction?) | Asks in this order: PepsisPvE, KeracholePvE, IxocholePvE, PhysisIiPvE, PhysisPvE, HolosPvE, base.HealAreaAbility(). | abgeleitet |
 | HealAreaGCD(out IAction?) | Asks in this order: base.HealAreaGCD(), DyskrasiaPvE, PneumaPvE, EukrasianPrognosisPvE, EukrasiaPvE, PrognosisPvE, base.HealAreaGCD(). | abgeleitet |
 | HealSingleAbility(IAction, out IAction?) | Asks in this order: KrasisPvE, PhilosophiaPvE, TaurocholePvE, DruocholePvE, SoteriaPvE, HaimaPvE, PhysisIiPvE, PhysisPvE, HolosPvE, PanhaimaPvE, base.HealSingleAbility(). | abgeleitet |
 | HealSingleGCD(out IAction?) | Asks in this order: base.HealSingleGCD(), EukrasianDiagnosisPvE, EukrasiaPvE, DiagnosisPvE, base.HealSingleGCD(). | abgeleitet |
-| KrasisAhead(IBaseAction, ref IAction?) | Puts Krasis on the tank ahead of the ability that heals them, in act's place; always true, the heal follows in the next weave. | beschrieben |
+| KrasisAhead(IBaseAction, ref IAction?) | Puts Krasis on the tank ahead of the ability that heals them, in act's place; always true, the heal follows in the next weave. | 1× bestätigt |
 | OnFrameUpdate() | Decides each frame which spell the next Eukrasia is for. Keeps the countdown's choice until it is used up or the countdown was cancelled, and drops Eukrasia when it stands in combat for 2 seconds with no GCD coming. | beschrieben |
 | OwnBarriers() | Counts the party members who carry an Eukrasian Diagnosis barrier from the player. | beschrieben |
-| PauseBarrierDue(out TargetType) | In a pause of the fight a barrier costs no damage, and once it breaks it grants the Toxikon that fills a GCD in a later move (concept 03, "K6 – Aufbauende Abläufe je Job", A1472): the tank first, whose barrier breaks on the first hits … | beschrieben |
+| PauseBarrierDue(out TargetType) | In a pause of the fight a barrier costs no damage, and once it breaks it grants the Toxikon that fills a GCD in a later move (concept 03, "K6 – Aufbauende Abläufe je Job", A1472): the tank first, whose barrier breaks on the first hits … | 1× bestätigt |
 | ProtectiveAbility(IAction, out IAction?) | Asks in this order: PanhaimaPvE, base.ProtectiveAbility(). | abgeleitet |
-| PullBarrierDue() | Out of combat ClearEukrasia takes Eukrasia off again while no enemy is in reach of the sage, so the pre-pull barrier waits until one is - otherwise Eukrasia would be pressed and removed in turn. | beschrieben |
+| PullBarrierDue() | Out of combat ClearEukrasia takes Eukrasia off again while no enemy is in reach of the sage, so the pre-pull barrier waits until one is - otherwise Eukrasia would be pressed and removed in turn. | 1× bestätigt |
 | RaiseGCD(out IAction?) | Asks in this order: EgeiroPvE, base.RaiseGCD(). | abgeleitet |
-| SetEukrasia(IBaseAction) | Sets the target Eukrasia action to be performed next. | beschrieben |
-| SwiftRaisePending | No GCD method spends the Swiftcast kept for a raise, while the option for it is on. | beschrieben |
-| TargetsHit(IBaseAction) | A single-target action lists no affected enemies and hits its target. | beschrieben |
-| ToxikonOver(IBaseAction, ref IAction?) | Puts Toxikon in the place of the filler that is about to go, where it deals more: against a pack it always does, and kept for movement alone it stayed on a full gauge while Dyskrasia, instant itself, took every GCD. | beschrieben |
+| SetEukrasia(IBaseAction) | Sets the Eukrasian action planned next and clears the mark for a Dosis renewed while no cast can start. Does nothing when the action is null or while the last GCD used was the action planned so far. | beschrieben |
+| SwiftRaisePending | No GCD method spends the Swiftcast kept for a raise, while the option for it is on. | 1× bestätigt |
+| TargetsHit(IBaseAction) | A single-target action lists no affected enemies and hits its target. | 1× bestätigt |
+| ToxikonOver(IBaseAction, ref IAction?) | Puts Toxikon in the place of the filler that is about to go, where it deals more: against a pack it always does, and kept for movement alone it stayed on a full gauge while Dyskrasia, instant itself, took every GCD. | 1× bestätigt |
 
 ## SGE_Reborn.OpenerStrategy
 

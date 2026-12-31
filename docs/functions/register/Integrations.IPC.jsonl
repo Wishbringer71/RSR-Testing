@@ -1,22 +1,22 @@
 {"k":"BMRCrucible_IPCSubscriber","c":"f7e0ee9c659f","x":"Holds the IPC functions BossModReborn offers for the Crucible: the preferred kinships per opponent, and the type of the active module. The fields stay unusable while BossModReborn does not answer.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BMRCrucible_IPCSubscriber.GetCrucibleOpponents()","c":"85b0a21ba6ac","x":"Asks BossModReborn for the Crucible opponents with their preferred kinships and parses its JSON. Returns an empty list when the function is not bound, answers nothing or fails.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"BMRInfo_IPCSubscriber","c":"eeed6e147c28","t":"f64759893c4f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"BMRInfo_IPCSubscriber","c":"eeed6e147c28","t":"f64759893c4f","x":"Binds BossModReborn's IPC functions apart from timeline and plan: forced cast cancel, movement and longest cast time, AI navigation, on/off switch and movement mode, configuration and its temporary overrides, presets. Which of switch and presets exist depends on the version (BossModIpc.HasPresets).","why":"The text describes only the AI part file; the type also holds ForceCancelCast, IsMoving, Presets and Configuration, which exist with presets as well, RotationSolver/Integrations/IPC/BMRInfo_IPCSubscriber.cs:14-24; BMRInfo_IPCSubscriber.Presets.cs; BMRInfo_IPCSubscriber.Timing.cs","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BMRPlan_IPCSubscriber","c":"05247d19382b","x":"Holds the IPC connection to BossModReborn's cooldown plan: the upcoming planned actions and the event that they changed.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BMRPlan_IPCSubscriber.Dispose()","c":"abb4c44f7574","x":"Removes the plan-changed subscription and the IPC bindings.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BMRPlan_IPCSubscriber.GetUpcomingPlannedActions(float)","c":"4a09c214caf7","t":"9beb6c7840a6","w":"-","s":"2026-12-31T18:48Z","v":[]}
-{"k":"BMRPlan_IPCSubscriber.LogChange(string)","c":"6d2a0c1efee6","t":"0b6a80be49e0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"BMRPlan_IPCSubscriber.LogChange(string)","c":"6d2a0c1efee6","t":"5e83ad75cfa1","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BMRPlan_IPCSubscriber.LogPlan(List<BMRPlannedAction>)","c":"eb60480573bf","t":"cdac5bbeab65","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BMRPlan_IPCSubscriber.SubscribeActionsChanged(Action)","c":"e6f37973ca74","x":"Registers the callback for BossModReborn's event that the plan changed, replacing an earlier one. Returns false, with nothing registered, when subscribing throws.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BMRPlan_IPCSubscriber.UnsubscribeActionsChanged()","c":"c07c80d7c6e3","x":"Removes the subscription to the plan-changed event and forgets the callback; a failure is only logged. Safe to call without a subscription.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BMRTimeline_IPCSubscriber","c":"143830eb0c7d","x":"Holds the IPC functions through which RSR reads BossModReborn's forecast: whether a module runs, seconds to the next raidwide, tankbuster, knockback, downtime or vulnerable window, the next damage with who it hits, special modes, and whether a position or dash is safe.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BMRZones_Reflection","c":"a42834bd1b9d","t":"4acfc19738d8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"BMRZones_Reflection.ActivationAt(Vector3)","c":"0e14ba7d0a4a","t":"fa88ecb8f848","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"BMRZones_Reflection","c":"a42834bd1b9d","t":"4acfc19738d8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BMRZones_Reflection.ActivationAt(Vector3)","c":"0e14ba7d0a4a","t":"fa88ecb8f848","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BMRZones_Reflection.Resolve(object)","c":"79246c6aaca4","t":"ddf34d2c3774","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BossModIpc","c":"08844720b421","t":"26be605306c1","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"BossModIpc.Answering()","c":"568228d1491d","t":"50ef3a996024","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"BossModIpc.Bind(Type, SafeWrapper)","c":"930340e85ef0","t":"e90ff7d15df7","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"BossModIpc.HasPresets","c":"f82d088f16d5","t":"3f840892a4fa","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"BossModIpc.Update()","c":"b835a7f3e9d8","t":"8e15533c91b5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"BossModIpc","c":"08844720b421","t":"26be605306c1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BossModIpc.Answering()","c":"568228d1491d","t":"50ef3a996024","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BossModIpc.Bind(Type, SafeWrapper)","c":"930340e85ef0","t":"e90ff7d15df7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BossModIpc.HasPresets","c":"f82d088f16d5","t":"1fa361cb625f","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"BossModIpc.Update()","c":"b835a7f3e9d8","t":"8e15533c91b5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ConfigIpc","c":"3a66ce15a83b","x":"Offers RSR's settings to other plugins over IPC: read, set, set for a time, reset, and an event whenever a setting changes.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ConfigIpc.ConfigIpc()","c":"fa9f1c9e2808","x":"Registers the Config functions under the RotationSolverReborn prefix and starts forwarding the settings store's change events.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ConfigIpc.Dispose()","c":"dc98eba95480","x":"Stops forwarding setting changes and removes the Config functions from IPC.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -44,8 +44,8 @@
 {"k":"IPCSubscriber_Common","c":"8c5d61667b52","x":"Holds what all IPC connections share: whether another plugin is loaded, and the removal of IPC bindings.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"IPCSubscriber_Common.DisposeAll(EzIPCDisposalToken[])","c":"4c95eaa84d5f","x":"Disposes every IPC binding; one that fails is logged and does not stop the rest.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"IPCSubscriber_Common.IsReady(string)","c":"36b6fe4b55c1","x":"Returns whether a plugin with this internal or display name is loaded, upper or lower case alike. The answer is kept for one second.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"MappingTheRealm_IPCSubscriber","c":"2d1742242762","t":"2e8332b649a7","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"Navmesh_IPCSubscriber","c":"97fea2dcaac7","t":"e0d769dd433d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MappingTheRealm_IPCSubscriber","c":"2d1742242762","t":"2e8332b649a7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Navmesh_IPCSubscriber","c":"97fea2dcaac7","t":"e0d769dd433d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Wrath_IPCSubscriber","c":"6ad5e6bcac53","x":"Holds the IPC connection to WrathCombo, through which RSR takes a lease and switches Wrath's auto rotation off so that both do not act at once. Its enums mirror Wrath's own.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"Wrath_IPCSubscriber.AutoRotationConfigOption","c":"dfaf25cb22c0","x":"Lists the options of WrathCombo's auto rotation with the numbers Wrath uses in its IPC.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"Wrath_IPCSubscriber.CheckResult(SetResult)","c":"56707a37a935","x":"Returns true when WrathCombo accepted a request. An invalid lease is dropped and a new one requested, a blacklisted one is only dropped; both return false.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

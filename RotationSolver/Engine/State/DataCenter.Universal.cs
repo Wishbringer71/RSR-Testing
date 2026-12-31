@@ -103,7 +103,11 @@ internal static partial class DataCenter
 		return false;
 	}
 
-	/// <summary>Called by <c>ActionUpdater</c> every frame it reads the combat state, after it did.</summary>
+	/// <summary>
+	/// Tracks how the fight began, once per frame after the combat state is read: a fight already running on the first
+	/// frame seen has an unknown start; combat on that frame without an enemy fighting the party stays pending until
+	/// one does. Both are cleared when combat ends.
+	/// </summary>
 	internal static void CombatFrame(bool starts, bool ends)
 	{
 		if (starts)
@@ -298,6 +302,11 @@ internal static partial class DataCenter
 	}
 
 	// A blue mage counts in the role of his Aetheric Mimicry through IsJobCategory (A526, A559).
+	/// <summary>
+	/// True while a living party member has the role, the player left out when asked. With healing and raising of party
+	/// NPCs turned off, living NPC companions of that role count too. A blue mage counts in the role of his Aetheric
+	/// Mimicry.
+	/// </summary>
 	private static bool AnyLiving(JobRole role, bool excludeSelf)
 	{
 		var playerId = Player.Object?.GameObjectId ?? 0;
@@ -474,20 +483,9 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// The level at which a healer or a Summoner has their raise, and the one at which a Red Mage has
-	/// Verraise.
-	///
-	/// <see cref="CanRaise"/> has always applied these to the player. <see cref="HasLivingRaiser"/> did
-	/// not apply them to anyone else, so a Red Mage below 64 - every level-synced run through the older
-	/// content - counted as a living raiser and held back the feather that was the only way anyone was
-	/// getting up. Sharing the two numbers is what keeps the question from being answered differently
-	/// for the player than for the party.
-	///
-	/// For another party member the level comes from ICharacter.Level, which is what the client shows
-	/// for them. That it reports the synced level inside a synced duty is what WrathCombo assumes too
-	/// (its InFATE counts the player in a FATE only while LocalPlayer.Level is at most the FATE's
-	/// maximum) - another tool, not a game source. Were it the true level, an under-levelled raiser would
-	/// still count as living, which is the state before this check and no worse.
+	/// Returns the level at which a healer or Summoner learns their raise, read from the action sheet and kept; Red
+	/// Mage's Verraise has a level of its own. Applied to the player and other members alike, so that a raiser below it
+	/// does not count.
 	/// </summary>
 	private static byte RaiseLevel => _raiseLevel ??= LevelOf(ActionID.RaisePvE);
 
@@ -698,20 +696,10 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether a listed area cast reaches <paramref name="member"/>, from the shape the game data gives it.
+	/// True when the area cast reaches the member by the shape the game data gives it, his hitbox counted, or when
+	/// another hit of the same attack does: adjacent rows of the same name without a cast time. A single-target action
+	/// reaches only its target, a self-targeted one without an effect range everyone.
 	/// </summary>
-	/// <remarks>
-	/// <para>A single-target action with a cast range hits the one it is cast at and nobody else (A192);
-	/// a self-targeted action with no effect range is the scripted party-wide kind and reaches everyone.
-	/// A circle cast at someone is centred on them; a line reaches what lies in its width; a circle
-	/// around the caster is measured from the caster's centre. BossModReborn sizes none of its circle
-	/// shapes by the caster's hitbox; measured from the hitbox edge, a large boss stretched every
-	/// point-blank cast by its hitbox - ten yalms reached eighteen (A218). The member's own hitbox counts
-	/// in favour of the hit everywhere.</para>
-	/// <para>Ground-placed circles keep the old measure: their centre is only in the native cast data.
-	/// A cone takes the angle its omen names and a ring its inner circle (<see cref="OmenShape"/>); without, both count as a
-	/// circle. Types 3, 4 and 5 reach past the caster's hitbox (A731).</para>
-	/// </remarks>
 	private static bool AreaCastReaches(IBattleChara h, Action act, IBattleChara member)
 	{
 		if (AreaShapeReaches(h, act, member))
@@ -1003,8 +991,9 @@ internal static partial class DataCenter
 	internal static IReadOnlyList<BmrRaidwideCast> BMRRaidwideCasts => _bmrRaidwideCasts;
 
 	/// <summary>
-	/// Called with every reading of <see cref="BMRNextRaidwideIn"/>, after the hostile lists of the same update
-	/// are built: keeps <see cref="BMRRaidwideCasts"/> for the prediction it describes.
+	/// Keeps BMRRaidwideCasts for the prediction read now: finds the enemy casts begun since the last reading when the
+	/// landing time is new, clears them when nothing is predicted. Called with every reading of BMRNextRaidwideIn after
+	/// the hostile lists are built; also closes a small-cast hold whose time is over, with a trace line.
 	/// </summary>
 	internal static void NoteBmrRaidwide(float raidwideIn)
 	{

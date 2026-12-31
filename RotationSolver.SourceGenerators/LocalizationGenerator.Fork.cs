@@ -34,6 +34,10 @@ public partial class LocalizationGenerator
 
 	// The fork's own translations, keyed by the English text itself (concept 24, "Übersetzungen: jeder heutige Text in
 	// jeder Sprache").
+	/// <summary>
+	/// True when the file lies directly in a folder named Fork, in any letter case: it then holds the fork's own
+	/// translations, keyed by the English text itself.
+	/// </summary>
 	private static bool IsForkFile(string path)
 		=> string.Equals(System.IO.Path.GetFileName(System.IO.Path.GetDirectoryName(path) ?? string.Empty), "Fork", StringComparison.OrdinalIgnoreCase);
 

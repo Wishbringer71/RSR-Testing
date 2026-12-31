@@ -447,6 +447,11 @@ internal static class KillOrder
 
 	// Rule 3, only at a time (A675): the final hourglass is no target, and no area catches it, while a press now could break
 	// it on a beat that points Death at the player; otherwise it comes first.
+	/// <summary>
+	/// Holds the final hourglass back from targeting and areas while a press now could break it on a beat that points
+	/// Death at the player and a safe press still fits before its cast ends; otherwise puts it first. Holds nothing at
+	/// full HP, with gear against Doom, or while the needle is missing or not yet seen to turn.
+	/// </summary>
 	private static void HoldAgainstTheNeedle(List<IBattleChara> all)
 	{
 		IBattleChara? hourglass = null;
@@ -620,6 +625,10 @@ internal static class KillOrder
 
 	// Whether the needle at this heading points into the player's half: no cone narrower than 180 degrees reaches him from
 	// the side or behind, and the sheet gives Death no angle (concept 21, K12).
+	/// <summary>
+	/// True while the player stands within reach of the needle and the needle at this heading points into his half: no
+	/// cone narrower than 180 degrees reaches him from the side or behind, and the sheet gives Death no angle.
+	/// </summary>
 	private static bool Faces(int quarter, Vector3 needle, Vector3 player, float reach)
 	{
 		var dx = player.X - needle.X;

@@ -31,22 +31,22 @@ Rotation "Reborn". (abgeleitet)
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | Asks in this order: NoMercyPvE, DemonSlicePvE, BloodfestPvE, base.AttackAbility(), DangerZonePvE, BowShockPvE, DemonSlicePvE, BlastingZonePvE, base.AttackAbility(). | abgeleitet |
 | BurstMedicineWindow | = HasNoMercy | abgeleitet |
-| CartridgeSpender(int, out IAction?) | A cartridge on Fated Circle where its own count of enemies is met (2 by default, the reference's too), otherwise on Burst Strike: the same spend, one hit on everybody around instead of a bigger one on the target. | beschrieben |
-| ChainOutdamagesAreaCombo(int) | The Gnashing Fang chain with its continuations once learned, for the count of enemies below Fated Circle. | beschrieben |
+| CartridgeSpender(int, out IAction?) | A cartridge on Fated Circle where its own count of enemies is met (2 by default, the reference's too), otherwise on Burst Strike: the same spend, one hit on everybody around instead of a bigger one on the target. | 1× bestätigt |
+| ChainOutdamagesAreaCombo(int) | The Gnashing Fang chain with its continuations once learned, for the count of enemies below Fated Circle. | 1× bestätigt |
 | CountDownAction(float) | Returns Lightning Shot at the very end of the countdown, the burst medicine shortly before that, otherwise the base choice. remainTime is in seconds. | beschrieben |
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: base.DefenseAreaAbility(), HeartOfLightPvE, ReprisalPvE, base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: base.DefenseSingleAbility(), HelpTankbusterTarget(), BigMitigationForTankbuster(), ArmsLengthPvE, CamouflagePvE, HeartOfCorundumPvE, HeartOfStonePvE, HeartOfCorundumPvE, HeartOfStonePvE, heart, HeartForCriticalMember() … | abgeleitet |
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: JugularRipPvE, AbdomenTearPvE, EyeGougePvE, HypervelocityPvE, FatedBrandPvE, base.EmergencyAbility(). | abgeleitet |
-| EnemiesAroundMe() | The enemies around the gunbreaker, where Fated Circle and the Demon Slice combo strike: counted by Demon Slice, which needs no cartridge and is learned at level 10, so Sonic Break is weighed with an empty gauge too. | beschrieben |
+| EnemiesAroundMe() | Returns the enemies around the gunbreaker, where Fated Circle and the Demon Slice combo strike, counted by Demon Slice's own target selection, so an empty gauge does not matter. | beschrieben |
 | GeneralGCD(out IAction?) | Asks in this order: SonicBreakPvE, ReignOfBeastsPvE, CartridgeSpender(), LionHeartPvE, NobleBloodPvE, LionHeartPvE, NobleBloodPvE, ReignOfBeastsPvE, GnashingFangPvE, DoubleDownPvE, SonicBreakPvE, GnashingFangPvE, SavageClawPvE … | abgeleitet |
-| GnashingFangStartsIn(int) | The reference's count once Fated Circle is learned, before that by the damage of both. | beschrieben |
+| GnashingFangStartsIn(int) | The reference's count once Fated Circle is learned, before that by the damage of both. | 1× bestätigt |
 | HasOwnArmsLengthPullRule | = true | abgeleitet |
 | HealSingleAbility(IAction, out IAction?) | Asks in this order: base.HealSingleAbility(), HeartForCriticalMember(), AuroraPvE, base.HealSingleAbility(). | abgeleitet |
-| HeartForCriticalMember(out IAction?) | Heart of Corundum as a heal: below half health Catharsis of Corundum restores HP at once, so a member in the critical class gets it without a tankbuster, under "Full target usage" alone. | beschrieben |
+| HeartForCriticalMember(out IAction?) | Heart of Corundum as a heal: below half health Catharsis of Corundum restores HP at once, so a member in the critical class gets it without a tankbuster, under "Full target usage" alone. | 1× bestätigt |
 | MoveForwardAbility(IAction, out IAction?) | Asks in this order: TrajectoryPvE, base.MoveForwardAbility(). | abgeleitet |
 | OutdamagesAreaCombo(int, ActionID) | = OutdamagesAreaCombo(pack, 0f, single) | abgeleitet |
-| OutdamagesAreaCombo(int, float, ReadOnlySpan\<ActionID\>) | Whether these GCDs on one enemy, with what their follow-ups add, deal more than as many GCDs of the Demon Slice combo on the pack, by the tooltips of the running patch; true where a text states no potency, which keeps the single target. | beschrieben |
-| SonicBreakWorthIn(int) | Sonic Break by the reference's counts: up to 5 enemies; at 4 and 5 only where the target it was just chosen for lives its whole stated duration by its measured time to kill, at 3 half of it; while that time is unknown, as before. | beschrieben |
+| OutdamagesAreaCombo(int, float, ReadOnlySpan\<ActionID\>) | Whether these GCDs on one enemy, with what their follow-ups add, deal more than as many GCDs of the Demon Slice combo on the pack, by the tooltips of the running patch; true where a text states no potency, which keeps the single target. | 1× bestätigt |
+| SonicBreakWorthIn(int) | Sonic Break by the reference's counts: up to 5 enemies; at 4 and 5 only where the target it was just chosen for lives its whole stated duration by its measured time to kill, at 3 half of it; while that time is unknown, as before. | 1× bestätigt |
 
 ## GNB_Reborn.AuroraUsageStrategy
 
@@ -70,7 +70,7 @@ Base class of all Gunbreaker rotations: cartridge gauge, Continuation and combo 
 |---|---|---|
 | AbdomenTearPvEReady | = Service.GetAdjustedActionId(ActionID.ContinuationPvE) == ActionID.AbdomenTearPvE | abgeleitet |
 | AbdomenTearPvPReady | = Service.GetAdjustedActionId(ActionID.ContinuationPvP) == ActionID.AbdomenTearPvP | abgeleitet |
-| Ammo | Gets the amount of ammo available. | beschrieben |
+| Ammo | Gets the amount of ammo available. | 1× bestätigt |
 | AmmoComboStep | = JobGauge.AmmoComboStep | abgeleitet |
 | AreaCombo(out IAction?) | Asks in this order: DemonSlaughterPvE, DemonSlicePvE. | abgeleitet |
 | AreaComboPays | = HoldsForOthersOrOutdamages(DemonSlicePvE, DemonSlaughterPvE, KeenEdgePvE, BrutalShellPvE, SolidBarrelPvE) | abgeleitet |
@@ -80,28 +80,28 @@ Base class of all Gunbreaker rotations: cartridge gauge, Continuation and combo 
 | EyeGougePvPReady | = Service.GetAdjustedActionId(ActionID.ContinuationPvP) == ActionID.EyeGougePvP | abgeleitet |
 | FatedBrandPvEReady | = Service.GetAdjustedActionId(ActionID.ContinuationPvE) == ActionID.FatedBrandPvE | abgeleitet |
 | FatedBrandPvPReady | = Service.GetAdjustedActionId(ActionID.ContinuationPvP) == ActionID.FatedBrandPvP | abgeleitet |
-| HasBloodfest | Has No Mercy buff. | beschrieben |
-| HasNoMercy | Has No Mercy buff. | beschrieben |
-| HasReadyToBlast | Able to execute Hypervelocity. | beschrieben |
-| HasReadyToBreak | Able to execute Sonic Break. | beschrieben |
-| HasReadyToGouge | Able to execute Eye Gouge. | beschrieben |
-| HasReadyToRaze | Able to execute Fated Brand. | beschrieben |
-| HasReadyToReign | Able to execute Reign of Beasts. | beschrieben |
-| HasReadyToRip | Able to execute Jugular Rip. | beschrieben |
-| HasReadyToTear | Able to execute Abdomen Tear. | beschrieben |
+| HasBloodfest | True while the player has Bloodfest. | beschrieben |
+| HasNoMercy | Has No Mercy buff. | 1× bestätigt |
+| HasReadyToBlast | Able to execute Hypervelocity. | 1× bestätigt |
+| HasReadyToBreak | Able to execute Sonic Break. | 1× bestätigt |
+| HasReadyToGouge | Able to execute Eye Gouge. | 1× bestätigt |
+| HasReadyToRaze | Able to execute Fated Brand. | 1× bestätigt |
+| HasReadyToReign | Able to execute Reign of Beasts. | 1× bestätigt |
+| HasReadyToRip | Able to execute Jugular Rip. | 1× bestätigt |
+| HasReadyToTear | Able to execute Abdomen Tear. | 1× bestätigt |
 | HasTerminalTrigger | = StatusHelper.PlayerHasStatus(true, StatusID.RelentlessRush) | abgeleitet |
 | HypervelocityPvEReady | = Service.GetAdjustedActionId(ActionID.ContinuationPvE) == ActionID.HypervelocityPvE | abgeleitet |
 | HypervelocityPvPReady | = Service.GetAdjustedActionId(ActionID.ContinuationPvP) == ActionID.HypervelocityPvP | abgeleitet |
-| InGnashingFang | Gets whether the player is in the Gnashing Fang combo. | beschrieben |
-| InReignCombo | Gets whether the player is in the Reign combo. | beschrieben |
+| InGnashingFang | Gets whether the player is in the Gnashing Fang combo. | 1× bestätigt |
+| InReignCombo | Gets whether the player is in the Reign combo. | 1× bestätigt |
 | Invulnerability | = SuperbolidePvE | abgeleitet |
-| IsAmmoCapped | Gets whether the current ammo is at the maximum allowed. | beschrieben |
+| IsAmmoCapped | Gets whether the current ammo is at the maximum allowed. | 1× bestätigt |
 | IsBursting() | Returns true while No Mercy is up or still more than 15 seconds from being ready; false only shortly before it returns and while it stands ready unused. Read by the phantom actions. | beschrieben |
 | JugularRipPvEReady | = Service.GetAdjustedActionId(ActionID.ContinuationPvE) == ActionID.JugularRipPvE | abgeleitet |
 | JugularRipPvPReady | = Service.GetAdjustedActionId(ActionID.ContinuationPvP) == ActionID.JugularRipPvP | abgeleitet |
 | LionHeartPvEReady | = Service.GetAdjustedActionId(ActionID.ReignOfBeastsPvE) == ActionID.LionHeartPvE | abgeleitet |
-| MaxAmmo() | Gets the maximum amount of ammo available. | beschrieben |
-| MaxTimerDuration | Gets the max combo time of the Gnashing Fang combo. | beschrieben |
+| MaxAmmo() | Gets the maximum amount of ammo available. | 1× bestätigt |
+| MaxTimerDuration | Gets the max combo time of the Gnashing Fang combo. | 1× bestätigt |
 | MedicineType | = MedicineType.Strength | abgeleitet |
 | ModifyAbdomenTearPvE(ref ActionSetting) | Settings of the action AbdomenTearPvE: sets ActionCheck, StatusNeed. | abgeleitet |
 | ModifyAbdomenTearPvP(ref ActionSetting) | Settings of the action AbdomenTearPvP: sets ActionCheck, MPOverride. | abgeleitet |
@@ -156,13 +156,13 @@ Base class of all Gunbreaker rotations: cartridge gauge, Continuation and combo 
 | ModifyWickedTalonPvE(ref ActionSetting) | Settings of the action WickedTalonPvE: sets ActionCheck. | abgeleitet |
 | ModifyWickedTalonPvP(ref ActionSetting) | Settings of the action WickedTalonPvP: sets ActionCheck. | abgeleitet |
 | NobleBloodPvEReady | = Service.GetAdjustedActionId(ActionID.ReignOfBeastsPvE) == ActionID.NobleBloodPvE | abgeleitet |
-| NormalMaxAmmo() | Gets the maximum amount of ammo available not accounting for Bloodfest. | beschrieben |
-| NoRoomForAreaCombo | A combo step in between ends the cartridge chain; Sonic Break and Reign of Beasts end with their readiness. | beschrieben |
+| NormalMaxAmmo() | Gets the maximum amount of ammo available not accounting for Bloodfest. | 1× bestätigt |
+| NoRoomForAreaCombo | A combo step in between ends the cartridge chain; Sonic Break and Reign of Beasts end with their readiness. | 1× bestätigt |
 | OvercappedAmmo() | = (byte)(Ammo - NormalMaxAmmo()) | abgeleitet |
-| ProvokeGCD(out IAction?) | Concept 02, "Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt" (A1035). | beschrieben |
-| RoughDividePays(IAction, out IAction?) | Rough Divide grants No Mercy: it goes ahead of Gnashing Fang and Fated Circle, whose follow-ups gain most from it, or where a charge would be lost. The last charge stays for the player's movement command (concept 25, "PvP: Jobs", A1506). | beschrieben |
+| ProvokeGCD(out IAction?) | Offers Lightning Shot on an enemy that attacks a member who is no tank while Provoke does not come back within this GCD. False without the tank stance, in PvP, without an enemy to provoke, or where the area combo fetches that enemy. | beschrieben |
+| RoughDividePays(IAction, out IAction?) | Rough Divide grants No Mercy: it goes ahead of Gnashing Fang and Fated Circle, whose follow-ups gain most from it, or where a charge would be lost. The last charge stays for the player's movement command (concept 25, "PvP: Jobs", A1506). | 1× bestätigt |
 | SavageClawPvEReady | = Service.GetAdjustedActionId(ActionID.GnashingFangPvE) == ActionID.SavageClawPvE | abgeleitet |
-| SavageClawPvPReady | Gnashing Fang 2 | beschrieben |
+| SavageClawPvPReady | Gnashing Fang 2 | 1× bestätigt |
 | TankStance | = RoyalGuardPvE | abgeleitet |
 | WickedTalonPvEReady | = Service.GetAdjustedActionId(ActionID.GnashingFangPvE) == ActionID.WickedTalonPvE | abgeleitet |
-| WickedTalonPvPReady | Gnashing Fang 3 | beschrieben |
+| WickedTalonPvPReady | Gnashing Fang 3 | 1× bestätigt |

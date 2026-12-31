@@ -114,10 +114,9 @@ public partial struct ActionTargetInfo
 	}
 
 	/// <summary>
-	/// The spot of a move to a place on the ground: at the farthest party member or fighting enemy in the cone whose place
-	/// passes the check of the landing point. An enemy not fighting yet counts only when the player selected it, or the move
-	/// would pull it. Null without one; the move then goes as far as it reaches (concept 03, "Bewegung zu einem Ort am
-	/// Boden", A1447).
+	/// Returns the spot of a move to a place on the ground: at the farthest figure in the cone, any but the player and
+	/// enemies not fighting yet that he did not select, whose place passes the landing check where that check is on.
+	/// Null without one; the move then goes as far as it reaches.
 	/// </summary>
 	private readonly TargetResult? AreaMoveAtCandidate(float range, TargetType targetOverride)
 	{

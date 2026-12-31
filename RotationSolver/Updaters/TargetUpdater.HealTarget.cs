@@ -151,6 +151,10 @@ internal static partial class TargetUpdater
 	}
 
 	// A1335: Provoke and an interrupt deal no damage, so they also take the enemies spikes keep out of the hostile list.
+	/// <summary>
+	/// Adds every enemy of the first list that satisfies the predicate to the second list, without clearing it; an
+	/// enemy whose check throws is logged and skipped, and a missing first list adds nothing.
+	/// </summary>
 	private static void CollectTargets(List<IBattleChara>? from, List<IBattleChara> into, Func<IBattleChara, bool> predicate)
 	{
 		if (from == null)

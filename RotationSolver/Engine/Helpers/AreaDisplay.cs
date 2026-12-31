@@ -143,6 +143,11 @@ internal static class AreaDisplay
 	}
 
 	// The shape RSR draws for a cast without a marker; null where another source draws it or none knows it.
+	/// <summary>
+	/// Returns the shape RSR draws for a cast without a marker; null for a ring or cone, for a shape nobody knows, for
+	/// an action on Splatoon's blacklist, where Splatoon's projection draws it, and for a fixed circle the player can
+	/// no longer leave.
+	/// </summary>
 	private static DataCenter.AreaShape? Drawable(IBattleChara h, Lumina.Excel.Sheets.Action act, float left)
 	{
 		// A ring or cone without a marker reads as a plain circle in the hit test, which stays on the safe side there;

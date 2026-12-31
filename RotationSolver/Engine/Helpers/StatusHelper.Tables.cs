@@ -482,9 +482,6 @@ public static partial class StatusHelper
 	];
 
 	/// <summary>
-	/// 
-	/// </summary>
-	/// <summary>
 	/// Statuses under which the bearer cannot be killed, so healing them is less urgent than
 	/// healing anyone else - not unnecessary. The window is the safest moment to heal, and when it
 	/// closes the target keeps whatever health it had; Superbolide leaves them at 1 HP on purpose.

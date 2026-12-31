@@ -48,9 +48,9 @@ internal static partial class ActionUpdater
 	}
 
 	/// <summary>
-	/// Whether a circle is open, with one trace line when it opens and one when it closes. On opening, a press RSR gave
-	/// the game's queue is taken out of it: ActionManager.Update runs a queued action through UseAction as soon as its
-	/// recast allows, without looking at the circle, and so closes it. RSR presses it again once the circle is gone.
+	/// Returns whether the circle of a ground action placed by hand is open. When it opens, takes RSR's own press out
+	/// of the game's queue, which would close it; when it closes without a request, drops RSR's command for that
+	/// action. Writes a trace line for each.
 	/// </summary>
 	private static unsafe bool ManualPlacementOpen(ActionManager* am)
 	{

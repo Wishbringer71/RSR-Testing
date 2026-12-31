@@ -8,63 +8,63 @@ Basisklasse des Jobs Viper mit seinen Aktionen und die Rotationen für ihn.
 
 ## ViperRotation
 
-Snake Scales, Backlash and Rattling Coil in PvP (concept 25, "PvP: Jobs", A1499). (beschrieben)
+Provides the Viper base for rotations: gauge values, combo states, statuses, replaced-action checks and the settings of its PvE and PvP actions. (beschrieben)
 
 [ViperRotation.PvP.cs](../../RotationSolver/Rotations/Melee/Viper/ViperRotation.PvP.cs) · [ViperRotation.cs](../../RotationSolver/Rotations/Melee/Viper/ViperRotation.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AnguineTributeStacks | Gets value indicating the use of 1st, 2nd, 3rd, 4th generation and Ouroboros. | beschrieben |
-| BacklashPays() | Backlash comes by itself when Snake Scales ends. Pressing it earlier pays only with an enemy in its reach and nothing left to wait for: the barrier is spent (its highest damage), nobody attacks the player any more, or it defeats one. | beschrieben |
+| AnguineTributeStacks | Gets value indicating the use of 1st, 2nd, 3rd, 4th generation and Ouroboros. | 1× bestätigt |
+| BacklashPays() | Backlash comes by itself when Snake Scales ends. Pressing it earlier pays only with an enemy in its reach and nothing left to wait for: the barrier is spent (its highest damage), nobody attacks the player any more, or it defeats one. | 1× bestätigt |
 | BloodiedMawPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingMawPvE) == ActionID.BloodiedMawPvE | abgeleitet |
-| DeathRattleReady | Indicates if base Death Rattle oGCD is ready. | beschrieben |
+| DeathRattleReady | Checks bit 1 of the Serpent Combo value: true with Death Rattle ready, but also with First or Third Legacy, the Twins or the Uncoiled follow-ups ready. | beschrieben |
 | DisplayBaseStatus() | Draws the Viper's debug lines: gauge values, dread combo and serpent combo state, buff times and every venom and follow-up status. | beschrieben |
-| DreadActive | Indicates that the player has Dread Combo active and both HuntersCoil and SwiftskinsCoil available. | beschrieben |
-| DreadCombo | Gets the last Weaponskill used in DreadWinder/Pit of Dread combo. Dreadwinder = 1, HuntersCoil, SwiftskinsCoil, PitOfDread, HuntersDen, SwiftskinsDen | beschrieben |
+| DreadActive | Checks bit 1 of the Dread Combo value: true after Vicewinder with both Coils to come, but also after Swiftskin's Coil, after Hunter's Den and in two of the Reawaken steps. | beschrieben |
+| DreadCombo | Gets the last Weaponskill used in DreadWinder/Pit of Dread combo. Dreadwinder = 1, HuntersCoil, SwiftskinsCoil, PitOfDread, HuntersDen, SwiftskinsDen | 1× bestätigt |
 | EnemiesInBacklash | = NumberOfHostilesInRangeOf(EffectRangeOf((uint)ActionID.BacklashPvP)) | abgeleitet |
 | FirstGenReady | = (byte)JobGauge.DreadCombo == 7 | abgeleitet |
-| FirstLegacyReady | Indicates if base First Legacy oGCD is ready. | beschrieben |
+| FirstLegacyReady | True while First Legacy is ready, and also while the Twins are. | beschrieben |
 | FlanksbaneFangPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingFangsPvE) == ActionID.FlanksbaneFangPvE | abgeleitet |
 | FlankstingStrikePvEReady | = Service.GetAdjustedActionId(ActionID.SteelFangsPvE) == ActionID.FlankstingStrikePvE | abgeleitet |
 | FourthGenReady | = (byte)JobGauge.DreadCombo == 10 | abgeleitet |
-| FourthLegacyReady | Indicates if base Fourth Legacy oGCD is ready. | beschrieben |
-| HasBane | Indicates if the player has upcoming Bane attack. | beschrieben |
-| HasFellHuntersVenom | Indicates if the player has Fellhunters Venom. | beschrieben |
-| HasFellSkinsVenom | Indicates if the player has Fellskins Venom. | beschrieben |
-| HasFlank | Indicates if the player has upcoming Flanks attack. | beschrieben |
-| HasFlanksbane | Indicates if the player has upcoming Hind attack. | beschrieben |
-| HasFlankstung | Indicates if the player has upcoming Hind attack. | beschrieben |
-| HasGrimHunter | Indicates if the player has Grimhunters Venom. | beschrieben |
-| HasGrimSkin | Indicates if the player has Grimskins Venom. | beschrieben |
-| HasHind | Indicates if the player has upcoming Hind attack. | beschrieben |
-| HasHindsbane | Indicates if the player has upcoming Hind attack. | beschrieben |
-| HasHindstung | Indicates if the player has upcoming Hind attack. | beschrieben |
-| HasHunterAndSwift | Indicates if both Hunters Instinct and Swiftscaled are active. | beschrieben |
-| HasHunterVenom | Indicates if the player has Hunters Venom. | beschrieben |
-| HasNoVenom | Indicates if the player has no venom prepped. | beschrieben |
-| HasPoisedBlood | Indicates if the player has Poised For Twinblood. | beschrieben |
-| HasPoisedFang | Indicates if the player has Poised For Twinfang. | beschrieben |
-| HasReadyToReawaken | Indicates if the player can use Reawakened. | beschrieben |
-| HasReavers | Indicates if the player has Honed Reavers. | beschrieben |
-| HasReawakenedActive | Indicates if the player can use Reawakened. | beschrieben |
-| HasSteel | Indicates if the player has Honed Steel. | beschrieben |
-| HasSting | Indicates if the player has upcoming Bane attack. | beschrieben |
-| HasSwiftVenom | Indicates if the player has Hunters Venom. | beschrieben |
+| FourthLegacyReady | True while Fourth Legacy is ready, and also while the Twins are. | beschrieben |
+| HasBane | Indicates if the player has upcoming Bane attack. | 1× bestätigt |
+| HasFellHuntersVenom | Indicates if the player has Fellhunters Venom. | 1× bestätigt |
+| HasFellSkinsVenom | Indicates if the player has Fellskins Venom. | 1× bestätigt |
+| HasFlank | Indicates if the player has upcoming Flanks attack. | 1× bestätigt |
+| HasFlanksbane | True while the player has Flanksbane Venom, for the coming Flank attack. | beschrieben |
+| HasFlankstung | True while the player has Flankstung Venom, for the coming Flank attack. | beschrieben |
+| HasGrimHunter | Indicates if the player has Grimhunters Venom. | 1× bestätigt |
+| HasGrimSkin | Indicates if the player has Grimskins Venom. | 1× bestätigt |
+| HasHind | Indicates if the player has upcoming Hind attack. | 1× bestätigt |
+| HasHindsbane | Indicates if the player has upcoming Hind attack. | 1× bestätigt |
+| HasHindstung | Indicates if the player has upcoming Hind attack. | 1× bestätigt |
+| HasHunterAndSwift | Indicates if both Hunters Instinct and Swiftscaled are active. | 1× bestätigt |
+| HasHunterVenom | Indicates if the player has Hunters Venom. | 1× bestätigt |
+| HasNoVenom | Indicates if the player has no venom prepped. | 1× bestätigt |
+| HasPoisedBlood | Indicates if the player has Poised For Twinblood. | 1× bestätigt |
+| HasPoisedFang | Indicates if the player has Poised For Twinfang. | 1× bestätigt |
+| HasReadyToReawaken | True while Ready to Reawaken stands, which lets Reawaken go without its Serpent Offering cost; Reawaken with 50 Serpent Offering is not covered. | beschrieben |
+| HasReavers | Indicates if the player has Honed Reavers. | 1× bestätigt |
+| HasReawakenedActive | True while the player is Reawakened. | beschrieben |
+| HasSteel | Indicates if the player has Honed Steel. | 1× bestätigt |
+| HasSting | True while the player has Hindstung or Flankstung Venom, for the coming Sting attack. | beschrieben |
+| HasSwiftVenom | True while the player has Swiftskin's Venom. | beschrieben |
 | HindsbaneFangPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingFangsPvE) == ActionID.HindsbaneFangPvE | abgeleitet |
 | HindstingStrikePvEReady | = Service.GetAdjustedActionId(ActionID.SteelFangsPvE) == ActionID.HindstingStrikePvE | abgeleitet |
-| HunterOrSwiftEndsFirst | Returns which status will end first when both Hunters Instinct and Swiftscaled are active. Returns "Hunter" if Hunters Instinct ends first, "Swift" if Swiftscaled ends first, or null if not both are active. | beschrieben |
+| HunterOrSwiftEndsFirst | Returns which status ends first while both are active: "Hunter" for Hunter's Instinct, "Swift" for Swiftscaled, "Equal" when both end together; null when not both are active. | beschrieben |
 | HuntersBitePvEReady | = Service.GetAdjustedActionId(ActionID.SteelMawPvE) == ActionID.HuntersBitePvE | abgeleitet |
 | HuntersCoilOnly | True while the Dread Combo gauge reads 3, after Swiftskin's Coil, with only Hunter's Coil left, and also at 7, the first generation under Reawaken: HasFlag tests bits of a value that counts up. | beschrieben |
-| HuntersDenOnly | Indicates that the player has Pit Combo active and only HuntersDen available. | beschrieben |
+| HuntersDenOnly | True after Swiftskin's Den, with only Hunter's Den to come, and also at the first Reawaken step. | beschrieben |
 | HuntersStingPvEReady | = Service.GetAdjustedActionId(ActionID.SteelFangsPvE) == ActionID.HuntersStingPvE | abgeleitet |
-| HuntersTime | Time left on Hunters Instinct. | beschrieben |
+| HuntersTime | Time left on Hunters Instinct. | 1× bestätigt |
 | IsBursting() | Returns true while both Hunter's Instinct and Swiftscaled are up, the job's standing buffs rather than a burst window; read by the phantom actions. | beschrieben |
-| IsHunter | Indicates if the player has Hunters Instinct. | beschrieben |
-| IsSwift | Indicates if the player has Swiftscaled. | beschrieben |
+| IsHunter | Indicates if the player has Hunters Instinct. | 1× bestätigt |
+| IsSwift | Indicates if the player has Swiftscaled. | 1× bestätigt |
 | JaggedMawPvEReady | = Service.GetAdjustedActionId(ActionID.SteelMawPvE) == ActionID.JaggedMawPvE | abgeleitet |
-| LastLashReady | Indicates if base Last Lash oGCD is ready. | beschrieben |
-| MaxAnguine | Gets Max stacks of Anguine Tribute. | beschrieben |
-| MaxRattling | Gets Max stacks of Rattling Coil. | beschrieben |
+| LastLashReady | Checks bit 2 of the Serpent Combo value: true with Last Lash ready, but also with First or Fourth Legacy or the Twins ready. | beschrieben |
+| MaxAnguine | Gets Max stacks of Anguine Tribute. | 1× bestätigt |
+| MaxRattling | Gets Max stacks of Rattling Coil. | 1× bestätigt |
 | MedicineType | = MedicineType.Dexterity | abgeleitet |
 | ModifyBacklashPvP(ref ActionSetting) | Settings of the action BacklashPvP: sets ActionCheck, MPOverride, CreateConfig. | abgeleitet |
 | ModifyBarbarousBitePvP(ref ActionSetting) | Settings of the action BarbarousBitePvP: changes nothing. | abgeleitet |
@@ -140,36 +140,36 @@ Snake Scales, Backlash and Rattling Coil in PvP (concept 25, "PvP: Jobs", A1499)
 | ModifyVicepitPvE(ref ActionSetting) | Settings of the action VicepitPvE: sets ActionCheck, CreateConfig. | abgeleitet |
 | ModifyVicewinderPvE(ref ActionSetting) | Settings of the action VicewinderPvE: sets ActionCheck. | abgeleitet |
 | ModifyWrithingSnapPvE(ref ActionSetting) | Settings of the action WrithingSnapPvE: sets SpecialType. | abgeleitet |
-| NoAbilityReady | Gets Max stacks of Anguine Tribute. | beschrieben |
-| NODREAD | Indicates that the player is not in a Dread Combo. | beschrieben |
+| NoAbilityReady | True while no follow-up ability of Serpent's Tail, Twinfang or Twinblood is ready. | beschrieben |
+| NODREAD | True while the gauge names no Vicewinder or Vicepit combo step; false during one and also during the generations of Reawaken. | beschrieben |
 | NODREADalt | = !DreadActive && !SwiftskinsCoilOnly && !HuntersCoilOnly | abgeleitet |
-| NoHone | Indicates if the player does not have Honed Reavers or Honed Steel. | beschrieben |
-| PitActive | Indicates that the player has Pit Combo active and both HuntersDen and SwiftskinsDen available. | beschrieben |
-| RattlingCoilPays() | Rattling Coil brings back Uncoiled Fury and Snake Scales: it goes with both spent, no charge left to overwrite. | beschrieben |
-| RattlingCoilStacks | Gets how many uses of uncoiled fury the player has. | beschrieben |
+| NoHone | True while at least one of Honed Steel and Honed Reavers is missing, so also with one of them active; false only with both. | beschrieben |
+| PitActive | True while the Vicepit combo runs, whether both Dens are still to come or only one, and also at the first Reawaken step. | beschrieben |
+| RattlingCoilPays() | Rattling Coil brings back Uncoiled Fury and Snake Scales: it goes with both spent, no charge left to overwrite. | 1× bestätigt |
+| RattlingCoilStacks | Gets how many uses of uncoiled fury the player has. | 1× bestätigt |
 | ReavingFangsPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingFangsPvE) == ActionID.ReavingFangsPvE | abgeleitet |
 | ReavingMawPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingMawPvE) == ActionID.ReavingMawPvE | abgeleitet |
 | SecondGenReady | = (byte)JobGauge.DreadCombo == 8 | abgeleitet |
-| SecondLegacyReady | Indicates if base Second Legacy oGCD is ready. | beschrieben |
+| SecondLegacyReady | Checks bit 4 of the Serpent Combo value: true with Second Legacy ready, but also with Third or Fourth Legacy or the Twins ready. | beschrieben |
 | SerpentCombo | Gets current ability for Serpent's Tail. NONE = 0, DEATHRATTLE = 1, LASTLASH = 2, FIRSTLEGACY = 3, SECONDLEGACY = 4, THIRDLEGACY = 5, FOURTHLEGACY = 6, TWINSREADY = 7, THRESHREADY = 8, UNCOILEDREADY = 9 | **verlässlich** |
 | SerpentComboByte | = (byte)JobGauge.SerpentCombo | abgeleitet |
-| SerpentOffering | Gets Serpent Offering stacks and gauge. | beschrieben |
-| SnakeScalesPays() | Snake Scales halves the damage and strikes back around the player, and holds him in place for its 4 s: it goes while an enemy has him as his target and one stands where Backlash lands, or - with Guard gone - when his HP fall that far … | beschrieben |
+| SerpentOffering | Gets Serpent Offering stacks and gauge. | 1× bestätigt |
+| SnakeScalesPays() | Snake Scales halves the damage and strikes back around the player, and holds him in place for its 4 s: it goes while an enemy has him as his target and one stands where Backlash lands, or - with Guard gone - when his HP fall that far … | 1× bestätigt |
 | SteelFangsPvEReady | = Service.GetAdjustedActionId(ActionID.SteelFangsPvE) == ActionID.SteelFangsPvE | abgeleitet |
 | SteelMawPvEReady | = Service.GetAdjustedActionId(ActionID.SteelMawPvE) == ActionID.SteelMawPvE | abgeleitet |
 | SwiftskinsBitePvEReady | = Service.GetAdjustedActionId(ActionID.ReavingMawPvE) == ActionID.SwiftskinsBitePvE | abgeleitet |
-| SwiftskinsCoilOnly | Indicates that the player has Dread Combo active and only SwiftskinsCoil available. | beschrieben |
-| SwiftskinsDenOnly | Indicates that the player has Pit Combo active and only SwiftskinsDen available. | beschrieben |
+| SwiftskinsCoilOnly | Checks bit 2 of the Dread Combo value: true after Hunter's Coil with only Swiftskin's Coil to come, but also after Swiftskin's Coil, after Swiftskin's Den and in two of the Reawaken steps. | beschrieben |
+| SwiftskinsDenOnly | True after Hunter's Den, with only Swiftskin's Den to come, and also at the first Reawaken step. | beschrieben |
 | SwiftskinsStingPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingFangsPvE) == ActionID.SwiftskinsStingPvE | abgeleitet |
-| SwiftTime | Time left on Swiftscaled. | beschrieben |
+| SwiftTime | Time left on Swiftscaled. | 1× bestätigt |
 | ThirdGenReady | = (byte)JobGauge.DreadCombo == 9 | abgeleitet |
-| ThirdLegacyReady | Indicates if base Third Legacy oGCD is ready. | beschrieben |
-| ThreshAbilityReady | Indicates if base Thresh oGCDs are ready. | beschrieben |
-| TwinAbilityReady | Indicates if base Twins oGCDs are ready. | beschrieben |
-| UncoiledAbilityReady | Indicates if base Uncoiled oGCDs are ready. | beschrieben |
-| UncoiledFuryRefills | With Rattling Coil ready no charge of Uncoiled Fury is kept back for an enemy out of reach. | beschrieben |
-| VicepitHasCharges | Returns true if Vicepit has at least one charge. | beschrieben |
-| VicewinderHasCharges | Returns true if Vicewinder has at least one charge. | beschrieben |
+| ThirdLegacyReady | True while Third Legacy is ready, and also while the Twins are. | beschrieben |
+| ThreshAbilityReady | Indicates if base Thresh oGCDs are ready. | 1× bestätigt |
+| TwinAbilityReady | Indicates if base Twins oGCDs are ready. | 1× bestätigt |
+| UncoiledAbilityReady | Indicates if base Uncoiled oGCDs are ready. | 1× bestätigt |
+| UncoiledFuryRefills | With Rattling Coil ready no charge of Uncoiled Fury is kept back for an enemy out of reach. | 1× bestätigt |
+| VicepitHasCharges | Returns true if Vicepit has at least one charge. | 1× bestätigt |
+| VicewinderHasCharges | Returns true if Vicewinder has at least one charge. | 1× bestätigt |
 | WillHunterEnd | = StatusHelper.PlayerWillStatusEnd(5, true, StatusID.HuntersInstinct) | abgeleitet |
 | WillSwiftEnd | = StatusHelper.PlayerWillStatusEnd(5, true, StatusID.Swiftscaled) | abgeleitet |
 
@@ -194,10 +194,10 @@ Rotation "Reborn". (abgeleitet)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AntiKnockbackAbility(IAction, out IAction?) | A knockback and an interruptible cast are timed threats: they wait for a weave that does not clip, not for the follow-up abilities to be spent (A409). The same check as the timed Feint above. | beschrieben |
+| AntiKnockbackAbility(IAction, out IAction?) | A knockback and an interruptible cast are timed threats: they wait for a weave that does not clip, not for the follow-up abilities to be spent (A409). The same check as the timed Feint above. | 1× bestätigt |
 | AttackAbility(IAction, out IAction?) | Asks in this order: SerpentsIrePvE, base.AttackAbility(). | abgeleitet |
-| BurstMedicineWindow | From 5 seconds before Serpent's Ire comes off cooldown on, and while it stands ready (A342). | beschrieben |
-| CountDownAction(float) | The Balance's opener dashes with Slither at -0.5 s; only from beyond melee range (A347). | beschrieben |
+| BurstMedicineWindow | From 5 seconds before Serpent's Ire comes off cooldown on, and while it stands ready (A342). | 1× bestätigt |
+| CountDownAction(float) | The Balance's opener dashes with Slither at -0.5 s; only from beyond melee range (A347). | 1× bestätigt |
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: SerpentsIrePvE, FeintPvE, base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: SerpentsIrePvE, FeintPvE, base.DefenseSingleAbility(). | abgeleitet |
 | DisplayRotationStatus() | Draws whether no combo action is stored and which coil weaponskill the rotation has locked in. | beschrieben |

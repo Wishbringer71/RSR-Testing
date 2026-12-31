@@ -1,20 +1,20 @@
 {"k":"ActionContextMenu","c":"c65777117a7e","x":"Adds an entry to the game's context menu of action windows that enables or disables the action last hovered, and saves the setting; active only with ShowContext and never for crafters and gatherers.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"ActionContextMenu.AddActionMenu(IMenuOpenedArgs)","c":"143de0b15be7","t":"d98f473cdf18","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ActionContextMenu.AddActionMenu(IMenuOpenedArgs)","c":"143de0b15be7","t":"d98f473cdf18","x":"Adds an entry to the context menu of the action window that enables or disables the hovered action in RSR and saves the settings on click. Does nothing with the context menu option off, for gatherers and crafters, or without a hovered combat action.","why":"The text is only a TODO note and does not say what the method does (ActionContextMenu.cs:95-141).","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"ActionContextMenu.Dispose()","c":"6a7913280e8e","x":"Unhooks the context menu and the hover events and forgets the hovered action; does nothing when not initialized.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"ActionContextMenu.Init()","c":"7639b63f1c10","x":"Hooks the context menu and the game's hover events; does nothing when already initialized.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"ActionContextMenu.OnHoveredActionChanged(object?, HoveredAction)","c":"194339ad1226","x":"Remembers the hovered action for the context menu entry; cleared when ShowContext is off, no player is there, or the hovered thing is not a plain action or cannot be built.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"ActionContextMenu.OnHoveredItemChanged(object?, ulong)","c":"8476a4142ffd","x":"Forgets the remembered action as soon as the game reports a hovered item change, so the context menu entry does not appear for it.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"ActionIcon","c":"ddc7e19bc76f","x":"Draws RSR actions as clickable icons with an optional cooldown display.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"ActionIcon.Draw(string, IAction?, float, bool, string?)","c":"062a0ccff5b0","x":"Draws the action's icon as a button and returns whether it was clicked. A null action gives an empty icon, too low a level a locked look; without a tooltip text the action's name is shown.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"ActionIcon.DrawOnControlWindow(string, IAction?, float)","c":"b42104992dd8","t":"1d25b0ad93ac","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ActionIcon.DrawOnControlWindow(string, IAction?, float)","c":"b42104992dd8","t":"1d25b0ad93ac","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"CollapsingHeaderGroup","c":"7bbbe79d3293","x":"Holds a list of titled sections drawn as expandable cards, of which at most one is open; used by the pages of the main window.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"CollapsingHeaderGroup.AddCollapsingHeader(Func<string>, Action)","c":"f2784d73af12","x":"Adds a section, or replaces the content of the one registered under the same title delegate; throws on null.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"CollapsingHeaderGroup.ClearCollapsingHeader()","c":"f9df7d2c7767","x":"Removes all sections and their icons; which position was open is kept.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"CollapsingHeaderGroup.Draw()","c":"2fcf7d9fef0f","x":"Draws every section as an expandable card and the content of the open one, remembering clicks. Sections with an empty title are skipped, and an error in one section is logged without stopping the others.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"CollapsingHeaderGroup.IconOf(string)","c":"c24eda7c564a","t":"624aa86e332a","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"CollapsingHeaderGroup.OpenHeaderByTitle(string?, bool)","c":"20b59b56881c","x":"Opens the first section whose current title equals the given one, closing the other; without a match, or with an empty title, nothing changes.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"CollapsingHeaderGroup.SetHeaderIcon(string, FontAwesomeIcon)","c":"18726d726a4c","t":"124b6f8cb7cb","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DiagnosticsWindow","c":"a04245b259fd","t":"95412a23d7d0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CollapsingHeaderGroup.SetHeaderIcon(string, FontAwesomeIcon)","c":"18726d726a4c","t":"124b6f8cb7cb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DiagnosticsWindow","c":"a04245b259fd","t":"95412a23d7d0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DiagnosticsWindow.Draw()","c":"dd837bb0ccc9","t":"7d2c09ad21de","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"DiagnosticsWindow.PostDraw()","c":"46e9e3af0564","t":"bff1e306d58c","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"DiagnosticsWindow.PreDraw()","c":"7a9fb038bb4d","t":"972df3425e53","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -44,11 +44,11 @@
 {"k":"ImguiTooltips.HoveredTooltip(string?)","c":"bccb9a9bcef1","x":"Shows the text as a tooltip while the item drawn last is hovered.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"ImguiTooltips.ShowTooltip(Action?)","c":"c67bd756f77b","x":"Opens the tooltip window at the mouse and lets the callback draw its content; does nothing for a null callback or with ShowTooltips off.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"ImguiTooltips.ShowTooltip(string?)","c":"ca49be728bc1","x":"Shows the text as a tooltip at the mouse, wrapped at a readable length; nothing for an empty text or with ShowTooltips off.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"ReadableText","c":"33fa85aa5ff0","t":"b91defe3c35b","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ReadableText.Column(string)","c":"257d2cd59f35","t":"e06e7f56f902","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ReadableText.Draw(string)","c":"9e7c813d2752","t":"e137f9ea5e34","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ReadableText.Shortest(string)","c":"11899ff30405","t":"5e99256902f8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ReadableText.Widest(string, int, int)","c":"1098c06a115f","t":"725a297614e4","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReadableText","c":"33fa85aa5ff0","t":"b91defe3c35b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ReadableText.Column(string)","c":"257d2cd59f35","t":"e06e7f56f902","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ReadableText.Draw(string)","c":"9e7c813d2752","t":"e137f9ea5e34","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ReadableText.Shortest(string)","c":"11899ff30405","t":"5e99256902f8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ReadableText.Widest(string, int, int)","c":"1098c06a115f","t":"725a297614e4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SearchPair","c":"60f6cd0b235e","x":"Holds one setting of the main window: its UI attribute, with filter, section, order and parent, and the control that draws it.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"SearchableCollection","c":"a9277d5a18f1","x":"Holds the controls of all settings in Configs that carry a UI attribute, nested under their parents, and draws them by filter or finds them by text. The main window uses one shared instance.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"SearchableCollection.CreateSearchable(PropertyInfo)","c":"44e999c488a4","x":"Creates the control that fits a setting's type, with special ones for AutoHeal and UiAccentColor. Returns null for a type without a control, and the setting then does not appear in the window.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -58,5 +58,5 @@
 {"k":"SearchableCollection.SearchItems(string)","c":"8d1a6400cb04","x":"Finds settings whose name or description contains any word of the text and returns their topmost parents, each once, at most 20, in page order and not by quality of match. Empty for an empty text.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"SearchableCollection.SearchableCollection()","c":"d6aa924d9279","x":"Builds a control for every Configs property with a UI attribute, sorts them stably by Order and hangs each under its parent. Only on/off settings can be parents; with any other or an unknown parent the setting stands at the top level.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"SearchableCollection.Similarity(string, string[])","c":"5ee1b635063b","x":"Scores how well a text matches the search words: 3 for each pair of text word and search word where the text word starts with it, 1 where it only contains it, ignoring case. 0 means no match.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"WindowCloseButton","c":"ae16c70bc0cf","t":"c61b1186bef0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WindowCloseButton","c":"ae16c70bc0cf","t":"c61b1186bef0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WindowCloseButton.TurnOffIfCloseButtonPressed(Window, ConditionBoolean)","c":"26276b8a3293","t":"65e6d477ee39","w":"writer-11-2026-12-31","s":"2026-12-31T18:34Z","v":[]}

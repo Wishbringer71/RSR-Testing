@@ -478,21 +478,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K8 (A551 to A553): on a board, one item at a time, used through the soft target. With <paramref name="safety"/>: in
-	/// combat below <paramref name="line"/> of his HP the healing item that lifts him back to it with the least, else the
-	/// largest, and healing no fight ahead needs without overhealing (A664), against a boss the Beast Tonic before either;
-	/// in combat a cure for the poison or blindness he carries; Reraise while none stands (once Reraise was seen to go
-	/// without a fall, only against a boss); out of combat Sandstill while none stands; against a boss the Beast Potion Kit
-	/// while no Auto-potion stands; protection against an announced hit on him, and on his familiar when it holds no more HP
-	/// than <paramref name="familiarLossAhead"/>, what it can lose before the next weave window (in the final fight against
-	/// any), and before that a Beast Potion for it below <paramref name="familiarPotionMark"/>, the same loss where a potion
-	/// can cover it (A1218); a serum, else the Beast Remedy Kit, against
-	/// the fight's dangerous statuses; the absorber of the element of a hit on him; the cure of his familiar's ailment; against
-	/// a boss more maximum HP. With <paramref name="damage"/>: in the final fight every buff - one that raises magic damage
-	/// right before a damage item - then a damage item on his target once no other enemy can still come into its reach - in the
-	/// final fight any, at the latest before it could end, else on a pack where it brings at least as much as in the best fight
-	/// ahead (A664, A665). Traces the items held at the start and the end of each fight.
-	/// Called every frame from the update.
+	/// Uses at most one board item at a time through the soft target. safety: healing, cures, Reraise, protection,
+	/// serums, the familiar's care, token and loot boosts. damage: damage items, and in the final fight tomes and
+	/// buffs. While a score bonus for unused items is kept, only what meets a present danger goes. Called every frame.
 	/// </summary>
 	internal static unsafe void UseCrucibleItems(float line, uint familiarLossAhead, uint familiarPotionMark, bool safety, bool damage)
 	{
@@ -1004,6 +992,11 @@ public partial class BeastmasterRotation
 	// 6 and 7: none while one of the protections stands on the character; against a physical hit the item that nullifies
 	// physical attacks, against a magical one the one that reflects magic, else - or when that one is missing - the one that
 	// mitigates every kind.
+	/// <summary>
+	/// Returns the slot of the protective item to use, -1 while a protection stands or none is held: against a physical
+	/// hit, or an unannounced attack in the final fight, the one that nullifies physical attacks; against magic the one
+	/// that reflects it, where its measured rate reaches the best mitigation held; else the mitigating one.
+	/// </summary>
 	private static unsafe int Protection(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara chara, out string why,
 		bool finalFight)
 	{
@@ -1205,6 +1198,12 @@ public partial class BeastmasterRotation
 	// goes first (Fang of Ice before Fang of Fire).
 	// `savingOnly` (A1219): while an item bonus holds every other damage item back, only one that saves the familiar
 	// (A1012) when its HP are within this loss before the next weave window - the danger its potion goes for (7).
+	/// <summary>
+	/// Chooses the damage item for the player's target: the one that spares the most load, else the most potency. It
+	/// waits while more enemies can come; outside the final fight it needs two hits and at least the worth of the best
+	/// fight ahead. One that saves the familiar goes at once; with savingOnly only that. One laying what it gains from
+	/// goes first.
+	/// </summary>
 	private static unsafe bool DamageItem(InstanceContentCrucibleOfTheUnbroken* crucible, bool finalFight, uint? savingOnly,
 		out int slot, out IBattleChara? target, out string why)
 	{
@@ -1758,6 +1757,11 @@ public partial class BeastmasterRotation
 	// to the final one (each with its learned load, else the heaviest measured) and what the player misses now; in the final
 	// fight all of it, once it ends within a GCD for each healing item held (A1011). Of that, the largest item that does
 	// not overheal him; just before the final fight ends, the smallest that brings him to full (A695).
+	/// <summary>
+	/// Returns the slot of a healing item to spare, -1 for none: the largest that does not overheal from what the
+	/// fights ahead do not need, or the smallest to make room for spoils. In the final fight it waits for the end, then
+	/// the smallest that fills him; earlier only where a heavy load or an announced hit threatens, and by the bonus.
+	/// </summary>
 	private static unsafe int SpareHeal(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, bool finalFight,
 		bool roomOnly, bool keepNoItem, float line, out string why)
 	{
@@ -2110,6 +2114,11 @@ public partial class BeastmasterRotation
 
 	// The share of HP an item restores: a healing item's, or one that heals while a piece of beast gear is carried (A666) - the
 	// gear the run wears, or (A668, the shop's scale) the gear <paramref name="gear"/> it weighs; 0 for any other.
+	/// <summary>
+	/// Returns the share of HP an item restores: a healing item's, the Beast Tonic's own share where the gear wards off
+	/// the status it lays, or that of an item that heals while a piece of beast gear is carried, by the gear worn or
+	/// the gear passed in; 0 for any other.
+	/// </summary>
 	private static float HealShareOf(CrucibleItem item, List<CrucibleGear>? gear = null)
 	{
 		// A973: the Beast Tonic's own share - K8 takes it below the line (rule 1). A673: an untamed one lays a status on you
@@ -2147,6 +2156,11 @@ public partial class BeastmasterRotation
 
 	// An item of kind in slot; asked for a heal, also an item that heals while a piece of beast gear the run wears is carried
 	// (A666: a soul serum with a crimson ribbon restores 50 %), seen as the heal it then is.
+	/// <summary>
+	/// Returns whether slot holds an item of kind, and that item; asked for a heal, also one that heals while a piece
+	/// of beast gear worn is carried, seen as a heal. False for a slot the game refused in this fight and for an item
+	/// whose own status the gear worn does not ward off.
+	/// </summary>
 	private static unsafe bool TryItem(InstanceContentCrucibleOfTheUnbroken* crucible, int slot, CrucibleItemKind kind, out CrucibleItem item)
 	{
 		item = default;

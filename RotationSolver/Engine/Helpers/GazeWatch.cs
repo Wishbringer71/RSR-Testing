@@ -191,11 +191,10 @@ internal static partial class GazeWatch
 	}
 
 	/// <summary>
-	/// Whether an action of <paramref name="castTime"/> seconds that faces <paramref name="towards"/> and goes off in
-	/// <paramref name="startsIn"/> seconds would still face into a gaze within the lead before it lands: looking at the eye
-	/// of a gaze, or away from the eye of an inverted one. A809: the server keeps an action's facing for
-	/// <paramref name="keeps"/> seconds after it goes off (its lock), so a gaze landing then counts too - the same while the
-	/// facing at the press is chosen and the gaze is watched.
+	/// Checks whether an action must wait because of a gaze landing within the lead plus keeps seconds, counted from
+	/// when it goes off: with turning on, where no safe facing lies within its cone around towards; without it, where
+	/// it faces into the gaze - at the eye, or away from an inverted one. Registers each such gaze to be judged by its
+	/// packet.
 	/// </summary>
 	internal static bool TurnsIntoGaze(Vector3 towards, float castTime, float startsIn, bool moves = false, float keeps = 0f)
 	{
@@ -378,6 +377,11 @@ internal static partial class GazeWatch
 	}
 
 	// Whether the facing RSR set last frame still stands while the player did not move; once per gaze in the trace.
+	/// <summary>
+	/// Checks whether the facing RSR set last frame was undone, without the player moving, into one that looks into a
+	/// gaze again; if so, every action that faces waits until that gaze resolves, with one trace line per gaze. Another
+	/// safe facing counts as no harm.
+	/// </summary>
 	private static void CheckTurnHeld(IBattleChara player, float lead)
 	{
 		if (_turnCheck is not { } check)
@@ -422,12 +426,10 @@ internal static partial class GazeWatch
 	}
 
 	/// <summary>
-	/// Right before an oriented action goes off while a gaze is within the lead (A778, as BossModReborn's smart
-	/// orientation): the facing stays when the target lies within the action's cone and it looks into no gaze, else
-	/// RSR turns to the middle of the widest safe stretch of that cone, and where there is none it does not turn - the
-	/// game refuses a target outside the cone. Either way "Auto face target" is off for the call, so the game does not
-	/// turn the player straight at the target. Returns the option's value to put back. A809: where the facing now is not
-	/// safe and no safe one lies within the cone, <paramref name="refuse"/> - the action does not go.
+	/// Prepares the facing for an oriented action while a gaze is within the lead: keeps a safe one with the target in
+	/// the action's cone, else turns to the middle of the cone's widest safe stretch, and switches Auto face target
+	/// off, returning its value to restore. Where that cone holds no safe facing it sets refuse and returns null, as
+	/// without a gaze due.
 	/// </summary>
 	internal static unsafe uint? PrepareFacing(Vector3 towards, float horizon, out bool refuse)
 	{
@@ -672,6 +674,11 @@ internal static partial class GazeWatch
 	}
 
 	// A gaze RSR acted on that passed without harm: avoided where RSR turned for it, held where it only held actions.
+	/// <summary>
+	/// Writes the trace line for a gaze RSR acted on that passed without harm: 'held' where an earlier failure had
+	/// reduced RSR to holding actions for it, else 'avoided' - also where RSR did not turn, as with turning off or no
+	/// measured lead.
+	/// </summary>
 	private static void Survived(Pending pending, string why)
 	{
 		var held = _distrusted.TryGetValue(pending.Learn, out var holdOnly) && holdOnly;
@@ -797,6 +804,10 @@ internal static partial class GazeWatch
 	}
 
 	// The gaze with this key among the current, the ended and last frame's.
+	/// <summary>
+	/// Returns the gaze with this key among those last built (_gazers) and the casts whose bar ended and that wait for
+	/// their packet; null when none has it.
+	/// </summary>
 	private static Gazer? Find(ulong key)
 	{
 		foreach (var gazer in _gazers)
@@ -867,8 +878,9 @@ internal static partial class GazeWatch
 	private static ulong LearnKey(Origin from, uint id) => (ulong)(uint)HashCode.Combine(from, id);
 
 	/// <summary>
-	/// Whether a cast of this action misses whoever looks away (concept 13, "Gegen einen Blick keine Gruppenminderung",
-	/// A1266): one read as a gaze, unless a packet of this session refuted that reading.
+	/// Checks whether a cast of this action misses whoever looks away: one read as a normal gaze, unless RSR leaves
+	/// that gaze alone in this session - a packet refuted the reading, or it hit a second time while RSR only held
+	/// actions.
 	/// </summary>
 	internal static bool MissesWhoLooksAway(uint actionId)
 	{
@@ -958,6 +970,10 @@ internal static partial class GazeWatch
 
 	// The middle of the widest safe gap among the gazes within <lead>, as BossModReborn: it keeps the most room to every
 	// eye (A786; nearest until then, which saves turning but nothing else without a target); null when none is safe.
+	/// <summary>
+	/// Returns the middle of the widest safe gap among the gazes within lead, which keeps the most room to every eye;
+	/// null when none is safe, and also when no gaze falls within lead.
+	/// </summary>
 	private static float? SafeRotation(IBattleChara player, float lead)
 	{
 		var half = float.DegreesToRadians(DangerHalfAngleDegrees);

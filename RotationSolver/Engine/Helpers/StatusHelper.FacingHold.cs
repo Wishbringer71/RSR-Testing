@@ -48,8 +48,9 @@ public static partial class StatusHelper
 	];
 
 	/// <summary>
-	/// How <paramref name="statusId"/> binds the player's facing, by its English text; none when the sheet cannot be read. A
-	/// failed read is not kept, so the next call reads again (A1001, the same for death counters).
+	/// Returns how a status binds the player's facing: Order for those of the fixed list FacingThrowStatus, whose text
+	/// does not say so, otherwise by its English text; none when the sheet cannot be read. A failed read is not kept,
+	/// so the next call reads again.
 	/// </summary>
 	internal static FacingBound FacingBoundOf(uint statusId)
 	{

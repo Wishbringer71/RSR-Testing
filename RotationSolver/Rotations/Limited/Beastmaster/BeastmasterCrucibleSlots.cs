@@ -26,8 +26,8 @@ public partial class BeastmasterRotation
 	public static IReadOnlyList<CrucibleSellAdvice> CrucibleShopSells { get; private set; } = [];
 
 	/// <summary>
-	/// A1009: one fight's spoils, counted once a window - at the first read that shows a piece: its Crucible items, its beast
-	/// gear and the share of the player's HP its healing items heal. An empty list (the window closed) clears the mark.
+	/// Counts one fight's spoils into the stored yield and saves it, once a window, at the first read that shows a
+	/// piece. Null (the window closed) clears the mark; an empty list does nothing.
 	/// </summary>
 	private static void NoteSpoilsYield(List<ushort>? pieces)
 	{
@@ -58,7 +58,11 @@ public partial class BeastmasterRotation
 		DefenseTrace.Line($"crucible spoils counted: {items} item(s), {gear} piece(s) of gear, healing {heal:P0} of your HP");
 	}
 
-	/// <summary>The Crucible items, the pieces of beast gear and the healing (a share of HP) in <paramref name="pieces"/>, each counted <paramref name="times"/>.</summary>
+	/// <summary>
+	/// Returns the Crucible items that hold a slot, the pieces of beast gear and the healing (a share of HP) in pieces,
+	/// each counted times; token and loot boosts, Temporal Sand and the Reraiser are left out, as they are used on
+	/// taking them.
+	/// </summary>
 	private static (int Items, int Gear, float Heal) YieldOf(IEnumerable<ushort> pieces, int times)
 	{
 		var items = CrucibleItems;
@@ -174,9 +178,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// A1009: the pieces that never stand to be dropped or sold - a second life, cover against a status of the board's fights
-	/// that takes control or kills,
-	/// Reraise and Sandstill: the shop's steps 1, 2 and 4.
+	/// True when a held piece is never to be dropped or sold: a second life, cover against one of the given statuses,
+	/// Reraise, Sandstill, a familiar revival while one is down or spoils are still to come, and any id the tables do
+	/// not know.
 	/// </summary>
 	private static bool KeptPiece(ushort id, HashSet<uint> harms)
 	{

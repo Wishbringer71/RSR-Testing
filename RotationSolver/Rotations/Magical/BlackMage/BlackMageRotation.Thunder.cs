@@ -17,10 +17,9 @@ public partial class BlackMageRotation
 	private static (int Level, float Potency) _lineMean;
 
 	/// <summary>
-	/// The potency of the mean GCD of the fire and ice line, which a single Thunder takes the place of: six Fire IV under
-	/// Astral Fire III (one per Astral Soul), Fire III and Blizzard III each cast under the other element, and Blizzard IV;
-	/// before Fire IV, a Fire (concept 14, "Blitz: welches Ziel, wann, und wann nicht mehr", A1294). 0 when a text states
-	/// no potency.
+	/// Returns the potency of the mean GCD of the fire and ice line that a single Thunder replaces: six Fire IV under
+	/// Astral Fire III, Fire III and Blizzard III each under the other element, and Blizzard IV. Before Fire IV, or
+	/// when one of those texts states no potency, a Fire under Astral Fire III; 0 when Fire states none.
 	/// </summary>
 	private static float SpellLineMean()
 	{

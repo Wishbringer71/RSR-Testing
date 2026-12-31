@@ -8,9 +8,8 @@ using TerritoryType = Lumina.Excel.Sheets.TerritoryType;
 namespace RotationSolver.UI;
 
 /// <summary>
-/// The fork's learned tables in the list window, one tab per store: the value the readers see and its state under the
-/// game version (concept 13, "Stufe 5", rule 10). Read only (A173): a table is reset by deleting its file with
-/// the game closed.
+/// Is RSR's settings window. This file holds its read-only tabs of the learned tables, one per store, with the value
+/// the readers see and its state under the game version; the other tabs stand in the other files of the class.
 /// </summary>
 public partial class MainWindow
 {
@@ -330,6 +329,10 @@ public partial class MainWindow
 	private static Dictionary<uint, float> CopyAreaSeriesSpan() => new(OtherConfiguration.AreaSeriesSpan);
 
 	// A732: the longest gap between two counted hits of a series, per action.
+	/// <summary>
+	/// Returns a copy, taken under the store's lock, of the longest gap in milliseconds between two counted hits of a
+	/// series on the player, per action.
+	/// </summary>
 	private static Dictionary<uint, int> CopyHitSeriesGaps()
 	{
 		lock (OtherConfiguration.HitSeriesGate)
@@ -483,6 +486,10 @@ public partial class MainWindow
 	}
 
 	// A729: the column of the Crucible tables that names the runs a value comes from - all of them, or those at a rank.
+	/// <summary>
+	/// Returns the cell text for a value of the Crucible tables that comes from all runs; a value measured at one rank
+	/// is labelled by RankRuns instead.
+	/// </summary>
 	private static string AllRuns => Loc.Text("all runs");
 
 	private static string RankRuns(int rank, int runs) => runs == 1 ? Loc.Text("{0} (1 run)", rank) : Loc.Text("{0} ({1} runs)", rank, runs);
@@ -573,6 +580,11 @@ public partial class MainWindow
 
 	// K7 of the Crucible (concept 21, team size, A698): per board, the most HP the familiars lost together in one run; the team
 	// recommendation holds fewer familiars where the rest of them carry it.
+	/// <summary>
+	/// Builds the tab of the HP the familiars lost in the Crucible: per board the most in one run, per fight the most
+	/// in a single use, and per board each use by size, over all runs and per team rank. The team recommendation holds
+	/// fewer familiars where the rest carry it.
+	/// </summary>
 	private static LearnedTab CrucibleFamiliarLossTab()
 	{
 		var rows = new List<string[]>();

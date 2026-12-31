@@ -37,7 +37,10 @@ internal static class PositionalMove
 
 	private static bool _created, _refused, _active, _leftoverChecked;
 
-	/// <summary>RSR's preset walks the player into a positional's side now.</summary>
+	/// <summary>
+	/// True while BossMod walks the player into a positional's side for RSR: by RSR's own preset, or in a BossMod
+	/// without presets by its AI, lent for the window.
+	/// </summary>
 	internal static bool Active => _active;
 	private static uint _windowAction;
 	private static ulong _windowTarget;
@@ -99,7 +102,11 @@ internal static class PositionalMove
 		}
 	}
 
-	/// <summary>The game judged a positional press: on the side by <paramref name="margin"/> radians, hit or missed.</summary>
+	/// <summary>
+	/// Takes the game's verdict on a positional press, margin radians inside its side (negative outside): only for the
+	/// press that ended a walk it traces the verdict, and a miss on the side, without True North and from a reported
+	/// place, stops the walk for that target, a second failure for the area.
+	/// </summary>
 	internal static void Judged(uint actionId, ulong targetId, float margin, bool hit, bool miss, bool trueNorth, bool reported)
 	{
 		if (actionId != _judgeAction || targetId != _judgeTarget || _judgeAction == 0)
@@ -335,6 +342,11 @@ internal static class PositionalMove
 	}
 
 	// Without presets the AI walks in the mode that only goes to the side: no dodging, no following, no target of its own.
+	/// <summary>
+	/// Hands BossMod the side to go to and returns whether it accepted: through RSR's preset, switched on if it is not
+	/// yet; without presets by taking BossMod's AI in the mode that only goes to the side: no dodging, no following, no
+	/// target of its own.
+	/// </summary>
 	private static bool Walks(EnemyPositional side)
 	{
 		if (!BossModIpc.HasPresets)

@@ -14,15 +14,15 @@ Rotation "Churin MNK". (abgeleitet)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddBadge(string, bool, Vector4, Vector4) | Helper: small badge (simple rectangular label) | beschrieben |
-| AddTableRowColored(string, string, Vector4) | Helper: colored table row | beschrieben |
+| AddBadge(string, bool, Vector4, Vector4) | Helper: small badge (simple rectangular label) | 1× bestätigt |
+| AddTableRowColored(string, string, Vector4) | Helper: colored table row | 1× bestätigt |
 | AttackAbility(IAction, out IAction?) | Asks in this order: TryUseRiddleOfWind(), TryUseForbiddenChakra(), base.AttackAbility(). | abgeleitet |
 | CanBurst | = MergedStatus.HasFlag(AutoStatus.Burst) && BrotherhoodPvE.IsEnabled | abgeleitet |
 | CheckFuryGaugeState() | Returns the GCD order that spends the current fury as text for the status table, judged by opo-opo fury first, then raptor, then coeurl; with no fury at all it gives "Opo, Coeurl, Raptor". | beschrieben |
 | CountDownAction(float) | Prepares the pull by countdown time: Form Shift from 15 s, Meditation from 5 s until 5 chakra, True North from 2 s and Thunderclap in the last moment. | beschrieben |
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: FeintPvE, base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: RiddleOfEarthPvE, base.DefenseSingleAbility(). | abgeleitet |
-| DisplayRotationStatus() | Displays the current rotation status in the UI. | beschrieben |
+| DisplayRotationStatus() | Displays the current rotation status in the UI. | 1× bestätigt |
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: TryUseBuffs(), TryUsePerfectBalance(), base.EmergencyAbility(). | abgeleitet |
 | GeneralGCD(out IAction?) | Asks in this order: TryUseOpenerVariation(), TryUseOpoOpo(), TryUseWindsReply(), TryUseFiresReply(), TryGenerateNadi(), TryUseMasterfulBlitz(), TryUseFiller(), TryUseMeditations(), base.GeneralGCD(). | abgeleitet |
 | GetNextBlitz() | Returns the blitz to build towards: before the first Phantom Rush from the chosen opener and the blitz count (None once the count leaves the plan), afterwards the one giving the missing nadi, or Phantom Rush with both. | beschrieben |
@@ -104,15 +104,15 @@ Rotation "Default PvP". (abgeleitet)
 
 ## MNK_Reborn
 
-Concept 01, "Masterful Blitz wartet nur auf ein Riddle of Fire, das kommt" (A1539). (beschrieben)
+Defines the Reborn PvE rotation of the Monk: its options, countdown, abilities and GCDs, with the rules for Perfect Balance, the Blitz and Riddle of Fire. (beschrieben)
 
 [MNK_Reborn.AreaForm.cs](../../RotationSolver/Rotations/Melee/Monk/MNK_Reborn.AreaForm.cs) · [MNK_Reborn.Blitz.cs](../../RotationSolver/Rotations/Melee/Monk/MNK_Reborn.Blitz.cs) · [MNK_Reborn.Chakra.cs](../../RotationSolver/Rotations/Melee/Monk/MNK_Reborn.Chakra.cs) · [MNK_Reborn.Pause.cs](../../RotationSolver/Rotations/Melee/Monk/MNK_Reborn.Pause.cs) · [MNK_Reborn.SolarOrder.cs](../../RotationSolver/Rotations/Melee/Monk/MNK_Reborn.SolarOrder.cs) · [MNK_Reborn.Universal.cs](../../RotationSolver/Rotations/Melee/Monk/MNK_Reborn.Universal.cs) · [MNK_Reborn.cs](../../RotationSolver/Rotations/Melee/Monk/MNK_Reborn.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | Asks in this order: RiddleOfFirePvE, SpendChakra(), BrotherhoodPvE, RiddleOfFirePvE, RiddleOfWindPvE, base.AttackAbility(). | abgeleitet |
-| BlitzGetsRiddleOfFire | A Blitz held for Riddle of Fire also locks Perfect Balance, which asks for empty chakras. It is held only for one that still comes: learned, enabled and the burst on. Perfect Balance waits for the same one and goes without it (A1557). | beschrieben |
-| BurstMedicineWindow | Behind Riddle of Fire too: it follows Brotherhood in the same weave, and a tincture between them set it a GCD back. | beschrieben |
+| BlitzGetsRiddleOfFire | A Blitz held for Riddle of Fire also locks Perfect Balance, which asks for empty chakras. It is held only for one that still comes: learned, enabled and the burst on. Perfect Balance waits for the same one and goes without it (A1557). | 1× bestätigt |
+| BurstMedicineWindow | Behind Riddle of Fire too: it follows Brotherhood in the same weave, and a tincture between them set it a GCD back. | 1× bestätigt |
 | ChakraIntoArea(IBaseAction, out IAction?) | Asks in this order: area. | abgeleitet |
 | CoerlForm(out IAction?) | Asks in this order: RockbreakerPvE, PouncingCoeurlPvE, DemolishPvE, SnapPunchPvE, RockbreakerPvE. | abgeleitet |
 | CoeurlSinglesBeatArea | True while the coeurl single-target weaponskills (mean of Demolish and its Fury spender, flank or rear considered) deal more than Rockbreaker on the enemies it would hit now; false when a potency is not stated or none can go. | beschrieben |
@@ -120,7 +120,7 @@ Concept 01, "Masterful Blitz wartet nur auf ein Riddle of Fire, das kommt" (A153
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: FeintPvE, base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: RiddleOfEarthPvE, FeintPvE, base.DefenseSingleAbility(). | abgeleitet |
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: PerfectBalancePvE, base.EmergencyAbility(). | abgeleitet |
-| FormForTheReturn(out IAction?) | A pause that outlasts the form leaves the first strike without its bonus and its fury; Form Shift costs nothing there (concept 03, "K6 – Aufbauende Abläufe je Job", A1472). | beschrieben |
+| FormForTheReturn(out IAction?) | A pause that outlasts the form leaves the first strike without its bonus and its fury; Form Shift costs nothing there (concept 03, "K6 – Aufbauende Abläufe je Job", A1472). | 1× bestätigt |
 | FormHit(IBaseAction, bool, bool, out float) | Reads the potency one hit of the action has in its form from the tooltip, taking the higher Form Potency if stated and multiplying by the least critical factor where the form guarantees a critical hit. False when no potency is stated. | **verlässlich** |
 | GeneralAbility(IAction, out IAction?) | Asks in this order: EarthsReplyPvE, EnlightenmentPvE, HowlingFistPvE, base.GeneralAbility(). | abgeleitet |
 | GeneralGCD(out IAction?) | Asks in this order: PhantomRushPvE, TornadoKickPvE, RisingPhoenixPvE, FlintStrikePvE, ElixirBurstPvE, ElixirFieldPvE, CelestialRevolutionPvE, PhantomRushPvE, TornadoKickPvE, RisingPhoenixPvE, FlintStrikePvE, ElixirBurstPvE, ElixirFieldPvE … | abgeleitet |
@@ -128,14 +128,14 @@ Concept 01, "Masterful Blitz wartet nur auf ein Riddle of Fire, das kommt" (A153
 | HealSingleAbility(IAction, out IAction?) | Asks in this order: SecondWindPvE, BloodbathPvE, base.HealSingleAbility(). | abgeleitet |
 | IsLastGCDOpo | = IsLastGCD(true, DragonKickPvE, LeapingOpoPvE, BootshinePvE, ArmOfTheDestroyerPvE) | abgeleitet |
 | MoveForwardAbility(IAction, out IAction?) | Asks in this order: ThunderclapPvE, base.MoveForwardAbility(). | abgeleitet |
-| OpoOpoForm(out IAction?) | 'More opos in the fight is better than... in lunar PBs' | beschrieben |
+| OpoOpoForm(out IAction?) | Picks the opo-opo weaponskill without asking the combo: Arm of the Destroyer unless the single-target ones beat it, else Leaping Opo, Dragon Kick or Bootshine, and Arm of the Destroyer again when none of them can go. | beschrieben |
 | OpoOpoSinglesBeatArea | True while the opo-opo single-target weaponskills (mean of Dragon Kick and its Fury spender) deal more than Arm of the Destroyer on the enemies it would hit now; false when a potency is not stated or no single-target one can go. | beschrieben |
 | RaptorForm(out IAction?) | Asks in this order: FourpointFuryPvE, RisingRaptorPvE, TwinSnakesPvE, TrueStrikePvE, FourpointFuryPvE. | abgeleitet |
 | RaptorSinglesBeatArea | True while the raptor single-target weaponskills (mean of Twin Snakes and its Fury spender) deal more than Four-point Fury on the enemies it would hit now; false when a potency is not stated or no single-target one can go. | beschrieben |
-| SinglesBeat(IBaseAction, IBaseAction, IBaseAction, int, EnemyPositional, EnemyPositional) | Concept 01, MNK, "Perfect Balance in der Fläche" (A1439): whether the single-target weaponskills of a form deal more than its area one on the enemies it would hit now. | beschrieben |
-| SpendChakra(out IAction?) | The five chakras go into the area where it deals more than the single hit on the enemies it reaches, by the tooltips (concept 01, "Chakra in die Fläche, wo sie mehr bringt", A1603). | beschrieben |
+| SinglesBeat(IBaseAction, IBaseAction, IBaseAction, int, EnemyPositional, EnemyPositional) | Concept 01, MNK, "Perfect Balance in der Fläche" (A1439): whether the single-target weaponskills of a form deal more than its area one on the enemies it would hit now. | 1× bestätigt |
+| SpendChakra(out IAction?) | The five chakras go into the area where it deals more than the single hit on the enemies it reaches, by the tooltips (concept 01, "Chakra in die Fläche, wo sie mehr bringt", A1603). | 1× bestätigt |
 | TakeIfWeaker(IAction?, bool, ref IAction?, ref float) | Replaces act and least with the candidate when none is chosen yet or its tooltip potency is lower than least; a null candidate changes nothing, and one without a stated potency counts as float.MaxValue. | beschrieben |
-| WeakestSolarStep(out IAction?) | The next weaponskill of a Solar sequence under Perfect Balance: of the forms the sequence still lacks, the one whose weaponskill deals the least potency, as its tooltip states it with its form's Fury (The Balance: "order the three GCDs … | beschrieben |
+| WeakestSolarStep(out IAction?) | Picks the next weaponskill of a Solar sequence: of the forms it still lacks, the one of least stated potency with its form's Fury, so the strongest falls last. | beschrieben |
 
 ## MNK_Reborn.MasterfulBlitzUse
 
@@ -151,7 +151,7 @@ One of Brotherhood, PerfectBalance. (abgeleitet)
 
 ## MonkRotation
 
-The replies, Rising Phoenix and Thunderclap in PvP (concept 25, "PvP: Jobs", A1504). (beschrieben)
+Provides the Monk base for rotations: gauge values, statuses, replaced-action checks and the settings of its PvE and PvP actions. (beschrieben)
 
 [MonkRotation.PvP.cs](../../RotationSolver/Rotations/Melee/Monk/MonkRotation.PvP.cs) · [MonkRotation.cs](../../RotationSolver/Rotations/Melee/Monk/MonkRotation.cs)
 
@@ -160,19 +160,19 @@ The replies, Rising Phoenix and Thunderclap in PvP (concept 25, "PvP: Jobs", A15
 | BeastChakra1 | = JobGauge.BeastChakra1 | abgeleitet |
 | BeastChakra2 | = JobGauge.BeastChakra2 | abgeleitet |
 | BeastChakra3 | = JobGauge.BeastChakra3 | abgeleitet |
-| BeastChakrasAllDifferent() | Determines whether all three Beast Chakra slots are different from each other. true if all slots are unique; otherwise, false. | beschrieben |
-| BeastChakrasAllNot(BeastChakra) | Determines whether none of the three Beast Chakra slots equal the specified value. true if none of the slots equal value; otherwise, false. | beschrieben |
-| BeastChakrasAllSame() | Determines whether all three Beast Chakra slots are the same. true if all slots are equal; otherwise, false. | beschrieben |
-| BeastChakrasContains(BeastChakra) | Determines whether the specified value is in any of the three Beast Chakra slots. true if the value is found; otherwise, false. | beschrieben |
+| BeastChakrasAllDifferent() | Determines whether all three Beast Chakra slots are different from each other. true if all slots are unique; otherwise, false. | 1× bestätigt |
+| BeastChakrasAllNot(BeastChakra) | Determines whether none of the three Beast Chakra slots equal the specified value. true if none of the slots equal value; otherwise, false. | 1× bestätigt |
+| BeastChakrasAllSame() | Determines whether all three Beast Chakra slots are the same. true if all slots are equal; otherwise, false. | 1× bestätigt |
+| BeastChakrasContains(BeastChakra) | Determines whether the specified value is in any of the three Beast Chakra slots. true if the value is found; otherwise, false. | 1× bestätigt |
 | CelestialRevolutionPvEReady | = Service.GetAdjustedActionId(ActionID.MasterfulBlitzPvE) == ActionID.CelestialRevolutionPvE | abgeleitet |
 | Chakra | = JobGauge.Chakra | abgeleitet |
-| CoeurlFury | Gets the amount of available Coeurl Fury stacks. | beschrieben |
+| CoeurlFury | Gets the amount of available Coeurl Fury stacks. | 1× bestätigt |
 | CoeurlUnlocked | = DataCenter.PlayerSyncedLevel() \>= 30 | abgeleitet |
 | DisplayBaseStatus() | Draws the Monk's debug lines: beast chakras, Nadi, Fury stacks, chakra count and which Masterful Blitz action is ready. | beschrieben |
 | ElixirBurstPvEReady | = Service.GetAdjustedActionId(ActionID.MasterfulBlitzPvE) == ActionID.ElixirBurstPvE | abgeleitet |
 | ElixirFieldPvEReady | = Service.GetAdjustedActionId(ActionID.MasterfulBlitzPvE) == ActionID.ElixirFieldPvE | abgeleitet |
-| FiresReplyOnPressurePoint(out IAction?) | The target Wind's Reply knocked back carries Pressure Point for 4 s, and only Fire's Reply still reaches it. | beschrieben |
-| FiresReplyPays(out IAction?) | Fire's Reply keeps its last charge for the Pressure Point of the next Wind's Reply, unless it is back before that. | beschrieben |
+| FiresReplyOnPressurePoint(out IAction?) | The target Wind's Reply knocked back carries Pressure Point for 4 s, and only Fire's Reply still reaches it. | 1× bestätigt |
+| FiresReplyPays(out IAction?) | Fire's Reply keeps its last charge for the Pressure Point of the next Wind's Reply, unless it is back before that. | 1× bestätigt |
 | FlintStrikePvEReady | = Service.GetAdjustedActionId(ActionID.MasterfulBlitzPvE) == ActionID.FlintStrikePvE | abgeleitet |
 | HasBrotherhood | = StatusHelper.PlayerHasStatus(true, StatusID.Brotherhood) | abgeleitet |
 | HasFiresRumination | = StatusHelper.PlayerHasStatus(true, StatusID.FiresRumination) | abgeleitet |
@@ -228,7 +228,7 @@ The replies, Rising Phoenix and Thunderclap in PvP (concept 25, "PvP: Jobs", A15
 | ModifyRisingRaptorPvP(ref ActionSetting) | Settings of the action RisingRaptorPvP: changes nothing. | abgeleitet |
 | ModifyRockbreakerPvE(ref ActionSetting) | Settings of the action RockbreakerPvE: sets ActionCheck, StatusProvide, UnlockedByQuestID, CreateConfig. | abgeleitet |
 | ModifyShadowOfTheDestroyerPvE(ref ActionSetting) | Settings of the action ShadowOfTheDestroyerPvE: sets StatusProvide. | abgeleitet |
-| ModifySixsidedStarPvE(ref ActionSetting) | No chakra needed: the game charges none for it (Action sheet, row 16476: no chakra cost, where The Forbidden Chakra costs five) and each open one only adds potency (A413). | beschrieben |
+| ModifySixsidedStarPvE(ref ActionSetting) | No chakra needed: the game charges none for it (Action sheet, row 16476: no chakra cost, where The Forbidden Chakra costs five) and each open one only adds potency (A413). | 1× bestätigt |
 | ModifySnapPunchPvE(ref ActionSetting) | Settings of the action SnapPunchPvE: sets ActionCheck, StatusProvide. | abgeleitet |
 | ModifySteeledMeditationPvE(ref ActionSetting) | Settings of the action SteeledMeditationPvE: sets ActionCheck, IsFriendly. | abgeleitet |
 | ModifySteelPeakPvE(ref ActionSetting) | Settings of the action SteelPeakPvE: sets ActionCheck, UnlockedByQuestID. | abgeleitet |
@@ -241,16 +241,16 @@ The replies, Rising Phoenix and Thunderclap in PvP (concept 25, "PvP: Jobs", A15
 | ModifyTwinSnakesPvP(ref ActionSetting) | Settings of the action TwinSnakesPvP: changes nothing. | abgeleitet |
 | ModifyWindsReplyPvE(ref ActionSetting) | Settings of the action WindsReplyPvE: sets StatusNeed, CreateConfig. | abgeleitet |
 | ModifyWindsReplyPvP(ref ActionSetting) | Settings of the action WindsReplyPvP: sets StatusProvide, TargetStatusProvide, CreateConfig. | abgeleitet |
-| NoNadi | . | beschrieben |
-| OpoOpoFury | Gets the amount of available Opo-opo Fury stacks. | beschrieben |
+| NoNadi | True while neither the Lunar nor the Solar Nadi is open. | beschrieben |
+| OpoOpoFury | Gets the amount of available Opo-opo Fury stacks. | 1× bestätigt |
 | OpoOpoUnlocked | = DataCenter.PlayerSyncedLevel() \>= 50 | abgeleitet |
-| PerfectBalanceMaxStacks | The stacks Perfect Balance grants, from the game's status sheet; zero when the sheet does not say. | beschrieben |
+| PerfectBalanceMaxStacks | The stacks Perfect Balance grants, from the game's status sheet; zero when the sheet does not say. | 1× bestätigt |
 | PhantomRushPvEReady | = Service.GetAdjustedActionId(ActionID.MasterfulBlitzPvE) == ActionID.PhantomRushPvE | abgeleitet |
-| RaptorFury | Gets the amount of available Raptor Fury stacks. | beschrieben |
+| RaptorFury | Gets the amount of available Raptor Fury stacks. | 1× bestätigt |
 | RaptorUnlocked | = DataCenter.PlayerSyncedLevel() \>= 18 | abgeleitet |
-| RiddleOfFireDueWithinPerfectBalance | Whether Riddle of Fire comes off cooldown after the current weave window, and in time to be woven before the Masterful Blitz of a Perfect Balance pressed now - the weaponskill after its stacks. | beschrieben |
+| RiddleOfFireDueWithinPerfectBalance | Whether Riddle of Fire comes off cooldown after the current weave window, and in time to be woven before the Masterful Blitz of a Perfect Balance pressed now - the weaponskill after its stacks. | 1× bestätigt |
 | RisingPhoenixPays(IAction, out IAction?) | Rising Phoenix raises the next weaponskill by half: its last charge waits for Phantom Rush, the hardest one. | **verlässlich** |
 | RisingPhoenixPvEReady | = Service.GetAdjustedActionId(ActionID.MasterfulBlitzPvE) == ActionID.RisingPhoenixPvE | abgeleitet |
-| ThunderclapShields(out IAction?) | Thunderclap puts a barrier on the player who rushes to an enemy, or on the member he rushes to: it goes for whoever is attacked, within the distance the player allows for leaps. | beschrieben |
+| ThunderclapShields(out IAction?) | Thunderclap puts a barrier on the player who rushes to an enemy, or on the member he rushes to: it goes for whoever is attacked, within the distance the player allows for leaps. | 1× bestätigt |
 | TornadoKickPvEReady | = Service.GetAdjustedActionId(ActionID.MasterfulBlitzPvE) == ActionID.TornadoKickPvE | abgeleitet |
-| WindsReplyPays(out IAction?) | Wind's Reply goes with a charge of Fire's Reply behind it, on a target a knockback moves - without one there is no Pressure Point -, or when it defeats its target. | beschrieben |
+| WindsReplyPays(out IAction?) | Wind's Reply goes with a charge of Fire's Reply behind it, on a target a knockback moves - without one there is no Pressure Point -, or when it defeats its target. | 1× bestätigt |

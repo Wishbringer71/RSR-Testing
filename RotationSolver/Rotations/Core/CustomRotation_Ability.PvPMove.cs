@@ -31,11 +31,20 @@ public partial class CustomRotation
 	}
 
 	// Not a leap to a member (Guardian): it takes his damage and stays a protection.
+	/// <summary>
+	/// True for an action that moves the player forward: a fixed dash, a leap to an enemy, a leap to an enemy or
+	/// member, or a move to a spot on the ground. False for a leap to a member only (Guardian), which takes his damage
+	/// and stays a protection.
+	/// </summary>
 	private static bool IsForward(IBaseAction action)
 		=> ActionTargetInfo.IsForwardMovingSpecialType(action.Setting.SpecialType)
 			|| action.Setting.SpecialType == SpecialActionType.GroundTargetMove;
 
 	// The placed object of these is where the player's own dash forward began (Hellsgate, Pole Star).
+	/// <summary>
+	/// True for an action that moves the player back: a fixed backward dash, a backstep that attacks an enemy, or a
+	/// return to a placed object, which stands where the player's own dash forward began (Hellsgate, Pole Star).
+	/// </summary>
 	private static bool IsBack(IBaseAction action)
 		=> action.Setting.SpecialType is SpecialActionType.FixedDistanceMoveBackward or SpecialActionType.HostileAttackBackstep
 			or SpecialActionType.ObjectBasedMovement;

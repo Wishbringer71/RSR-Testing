@@ -14,9 +14,9 @@ Turns the ActionCategory sheet into the enum members of ActionCate for the GameD
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddToList(ActionCategory) | Determines whether the specified ActionCategory item should be added to the list. True if the item should be added; otherwise, false. | beschrieben |
-| BeforeCreating() | Called before creating the list of items. Clears the list of added names. | beschrieben |
-| ToCode(ActionCategory) | Converts the specified ActionCategory item to its code representation. The code representation of the item. | beschrieben |
+| AddToList(ActionCategory) | Determines whether the specified ActionCategory item should be added to the list. True if the item should be added; otherwise, false. | 1× bestätigt |
+| BeforeCreating() | Called before creating the list of items. Clears the list of added names. | 1× bestätigt |
+| ToCode(ActionCategory) | Converts the specified ActionCategory item to its code representation. The code representation of the item. | 1× bestätigt |
 
 ## GameData:ActionDutyRotationGetter
 
@@ -26,8 +26,8 @@ Emits the PvE actions shared by several jobs that are neither role, system nor l
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddToList(Lumina.Excel.Sheets.Action) | Adds the specified action to the list if it meets the criteria. True if the action is added; otherwise, false. | beschrieben |
-| IsDutyAction | Gets a value indicating whether the action is a duty action. | beschrieben |
+| AddToList(Lumina.Excel.Sheets.Action) | Determines whether the action passes the filter for actions not tied to a single job and counts as a duty action. Returns the verdict only and adds nothing to a list. | beschrieben |
+| IsDutyAction | Gets a value indicating whether the action is a duty action. | 1× bestätigt |
 
 ## GameData:ActionGetterBase
 
@@ -37,11 +37,11 @@ Base of the getters that export the Action sheet. Drops nameless and non-ASCII r
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddToList(Action) | Determines whether the specified action should be added to the list. True if the action should be added; otherwise, false. | beschrieben |
-| BeforeCreating() | Called before creating the list of items. | beschrieben |
+| AddToList(Action) | Determines whether the specified action should be added to the list. True if the action should be added; otherwise, false. | 1× bestätigt |
+| BeforeCreating() | Clears the names already given out and collects the abbreviations of the crafting and gathering jobs, by which AddToList leaves their actions out; called before the list is created. | beschrieben |
 | GetDesc(Action) | Returns the action's description from the transient sheet as an XML documentation fragment: sanitized, each line wrapped in para tags and prefixed as a doc comment; an empty para element when the action has no row. | beschrieben |
-| GetName(Action) | Gets the name of the specified action. The name of the action. | beschrieben |
-| IsJobCompatible(ClassJobCategory, string) | Checks if a job is compatible with a class job category. True if compatible; otherwise, false. | beschrieben |
+| GetName(Action) | Builds a unique member name for the action, its PascalCase name plus PvE or PvP, or Action\_ and the row id without one, and adds it to AddedNames; a name already given out gets the row id appended, so a second call for the same action … | beschrieben |
+| IsJobCompatible(ClassJobCategory, string) | Checks if a job is compatible with a class job category. True if compatible; otherwise, false. | 1× bestätigt |
 | IsNonCombatJobCompatible(ClassJobCategory, string) | True when the class/job category includes the crafter or gatherer given by its English three-letter abbreviation; false for every other abbreviation, combat jobs included. | beschrieben |
 
 ## GameData:ActionIdGetter
@@ -52,7 +52,7 @@ Turns the filtered Action sheet into the members of the ActionID enum, each with
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| ToCode(Action) | Converts the specified action to its code representation. The code representation of the action. | beschrieben |
+| ToCode(Action) | Converts the specified action to its code representation. The code representation of the action. | 1× bestätigt |
 
 ## GameData:ActionMultiRotationGetter
 
@@ -62,8 +62,8 @@ Base for the getters of actions that no single combat job owns; IsADutyAction se
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddToList(Lumina.Excel.Sheets.Action) | Adds the specified action to the list if it meets the criteria. True if the action is added; otherwise, false. | beschrieben |
-| IsADutyAction(Lumina.Excel.Sheets.Action) | Determines whether the specified action is a duty action. True if the action is a duty action; otherwise, false. | beschrieben |
+| AddToList(Lumina.Excel.Sheets.Action) | Determines whether the action passes the base filter and its job category is not a single combat job, so role and duty actions remain. Returns the verdict only and adds nothing to a list. | beschrieben |
+| IsADutyAction(Lumina.Excel.Sheets.Action) | True for an action that is no role action, not PvP and not of action category 9, 10, 11 or 15 (system, limit break). A job's own action passes too, so it tells duty actions apart only among those not tied to a single job. | beschrieben |
 
 ## GameData:ActionRoleRotationGetter
 
@@ -73,8 +73,8 @@ Emits the shared actions that are not duty actions - role actions, multi-job PvP
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddToList(Lumina.Excel.Sheets.Action) | Adds the specified action to the list if it meets the criteria. True if the action is added; otherwise, false. | beschrieben |
-| IsDutyAction | Gets a value indicating whether the action is a duty action. | beschrieben |
+| AddToList(Lumina.Excel.Sheets.Action) | Determines whether the action passes the filter for actions not tied to a single job and is no duty action: role, PvP, system and limit break actions remain. Returns the verdict only and adds nothing to a list. | beschrieben |
+| IsDutyAction | Gets a value indicating whether the action is a duty action. | 1× bestätigt |
 
 ## GameData:ActionRotationGetterBase
 
@@ -84,8 +84,8 @@ Base of the getters that emit actions as lazily created IBaseAction properties o
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| IsDutyAction | Gets a value indicating whether the action is a duty action. | beschrieben |
-| ToCode(Lumina.Excel.Sheets.Action) | Converts the specified action item to its code representation. The code representation of the action item. | beschrieben |
+| IsDutyAction | Gets a value indicating whether the action is a duty action. | 1× bestätigt |
+| ToCode(Lumina.Excel.Sheets.Action) | Converts the specified action item to its code representation. The code representation of the action item. | 1× bestätigt |
 
 ## GameData:ActionSingleRotationGetter
 
@@ -95,5 +95,5 @@ Emits the actions belonging to one combat job for its generated rotation class; 
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddToList(Lumina.Excel.Sheets.Action) | Adds the specified action to the list if it meets the criteria. True if the action is added; otherwise, false. | beschrieben |
-| IsDutyAction | Gets a value indicating whether the action is a duty action. | beschrieben |
+| AddToList(Lumina.Excel.Sheets.Action) | Determines whether the action belongs into this job's rotation: it passes the base filter, its job category is a single combat job and that category includes the job. Returns the verdict only and adds nothing to a list. | beschrieben |
+| IsDutyAction | Gets a value indicating whether the action is a duty action. | 1× bestätigt |

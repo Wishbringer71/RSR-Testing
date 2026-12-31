@@ -3,9 +3,9 @@ namespace RotationSolver.Rotations.Tank.Paladin;
 public sealed partial class PLD_Reborn
 {
 	/// <summary>
-	/// Intervention on the member most in danger at or below <paramref name="threshold"/>. While the paladin needs the Oath
-	/// Gauge himself and it does not cover both, only on a member who wins the triage (concept 09, "Hilfe für das Ziel eines
-	/// Tankbusters", A1636).
+	/// Offers Intervention on the member most in danger at or below the threshold; without alsoWithoutStance only on
+	/// members in tank stance. While the paladin needs the Oath Gauge himself and it does not cover both, only on a
+	/// member who wins the triage.
 	/// </summary>
 	private bool InterventionBelow(float threshold, bool alsoWithoutStance, out IAction? act)
 	{

@@ -97,6 +97,11 @@ public static partial class Watcher
 
 	// Concept 07, "Einen Heilzauber abbrechen, den andere überflüssig gemacht haben" (A545): a heal on a party member from a
 	// source that is neither the player nor one of his objects nor an enemy - another healer, an NPC, the member himself.
+	/// <summary>
+	/// Records each heal on a party member from a source that is neither the player nor one of his objects nor an enemy
+	/// - another healer, an NPC, the member himself - for the rule that breaks off a heal made needless. Passes every
+	/// such effect set to the watch of cleanses by others as well.
+	/// </summary>
 	private static void RecordHealsByOthers(ActionEffectSet set, IBattleChara player)
 	{
 		if (set.Source == null || IsHostileSource(set)

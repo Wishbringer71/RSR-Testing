@@ -93,6 +93,11 @@ public partial class CustomRotation
 	// The next weave opens after the coming GCD: its cast, where it has one, then the measured spacing of two presses, and
 	// that spacing once more for an ability that goes ahead of the defence there. Before the first measurement no later
 	// weave is counted on.
+	/// <summary>
+	/// True when the defence stays open longer than until the next weave: the rest of this GCD, the coming GCD's cast
+	/// and twice the measured spacing of two presses, once for an ability that goes ahead of it. Always true for
+	/// float.MaxValue; otherwise false before the first measurement.
+	/// </summary>
 	private static bool LaterWeaveWithin(float openFor)
 	{
 		if (openFor == float.MaxValue)
@@ -405,20 +410,11 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether an area defense must not wait: the single-target danger below, any living member in
-	/// the heal chain's critical class (<see cref="ObjectHelper.IsInCriticalClass(IBattleChara)"/>,
-	/// concept 07), or the announced area cast, as measured, would put an unprotected living member
-	/// there.
+	/// Returns whether a hold of an area defence must yield: a living member stands in the heal chain's critical class,
+	/// or the announced area cast, as measured, would put an unprotected living member there; why names it. The size
+	/// counts under the mitigation standing now; a cast never measured answers only through the class test. Kept for
+	/// one frame.
 	/// </summary>
-	/// <remarks>
-	/// The measured share is the hardest the cast has been seen to land, after whatever mitigation
-	/// stood then, and only ever raised. The mitigation standing now is therefore not taken off it
-	/// again - that would count it twice. The estimate errs towards "dangerous", so the hold yields
-	/// rather too often than too late. A cast never measured answers only through the class test.
-	/// The answer is kept for one frame: several holds ask it back to back.
-	/// </remarks>
-	/// <param name="why">Who is in danger, or empty.</param>
-	/// <returns>True when a hold of an area defense must yield.</returns>
 	internal static bool AreaDefenseDanger(out string why)
 	{
 		(var danger, why) = _areaDanger.Value;

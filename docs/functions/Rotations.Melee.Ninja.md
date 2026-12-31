@@ -153,12 +153,12 @@ Rotation "Reborn". (abgeleitet)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AttackAbility(IAction, out IAction?) | Defines attack abilities to use during combat, overriding the base class implementation. | beschrieben |
+| AttackAbility(IAction, out IAction?) | Defines attack abilities to use during combat, overriding the base class implementation. | 1× bestätigt |
 | BurstMedicineWindow | True while the effect of Trick Attack or Kunai's Bane runs and no ninjutsu is being prepared, by mudra or under Ten Chi Jin, where the game lets only ninjutsu through; a Rabbit Medium counts as none. The tincture waits for this. | beschrieben |
 | CanPrepare(IBaseAction) | = action.IsEnabled && action.Info.EnoughLevelAndQuest() | abgeleitet |
-| ChoiceNinjutsu() | Logic for choosing which ninjutsu action to set up next, based on various game state conditions. | beschrieben |
-| ClearNinjutsu() | Clears the ninjutsu action aim, effectively resetting any planned ninjutsu action. | beschrieben |
-| CountDownAction(float) | Logic to determine the action to take during the countdown phase before combat starts. | beschrieben |
+| ChoiceNinjutsu() | Logic for choosing which ninjutsu action to set up next, based on various game state conditions. | 1× bestätigt |
+| ClearNinjutsu() | Clears the ninjutsu action aim, effectively resetting any planned ninjutsu action. | 1× bestätigt |
+| CountDownAction(float) | Logic to determine the action to take during the countdown phase before combat starts. | 1× bestätigt |
 | DisplayRotationStatus() | Draws the ninjutsu state for the diagnostics display: the aim cleared last, the current aim and the action the Ninjutsu button shows now. | beschrieben |
 | DoDoton(out IAction?) | Asks in this order: DotonPvE, ChiPvE\_18806, JinPvE\_18807, FirstTen. | abgeleitet |
 | DoFumaShuriken(out IAction?) | Asks in this order: FumaShurikenPvE, FirstTen. | abgeleitet |
@@ -172,7 +172,7 @@ Rotation "Reborn". (abgeleitet)
 | DoSuiton(out IAction?) | Asks in this order: SuitonPvE, JinPvE\_18807, ChiPvE\_18806, FirstTen. | abgeleitet |
 | DoTenChiJin(out IAction?) | Asks in this order: FumaShurikenPvE\_18875, FumaShurikenPvE\_18873, KatonPvE\_18876, RaitonPvE\_18877, SuitonPvE\_18881, DotonPvE\_18880. | abgeleitet |
 | DotonCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.DotonPvE | abgeleitet |
-| EmergencyAbility(IAction, out IAction?) | Determines the emergency abilities to use, overriding the base class implementation. | beschrieben |
+| EmergencyAbility(IAction, out IAction?) | Determines the emergency abilities to use, overriding the base class implementation. | 1× bestätigt |
 | EmergencyGCD(IAction?, out IAction?) | Asks in this order: RabbitMediumPvE, DoTenChiJin(), DoRabbitMedium(), DoGokaMekkyaku(), DoHuton(), DoDoton(), DoKaton(), DoHyoshoRanryu(), DoSuiton(), DoHyoton(), DoRaiton(), DoFumaShuriken(), base.EmergencyGCD(). | abgeleitet |
 | FirstChi | = HasKassatsu ? ChiPvE\_18806 : ChiPvE | abgeleitet |
 | FirstTen | = HasKassatsu ? TenPvE\_18805 : TenPvE | abgeleitet |
@@ -189,7 +189,7 @@ Rotation "Reborn". (abgeleitet)
 | KassatsuWindow | = InTrickAttack \|\| !TrickComes \|\| (IsShadowWalking && TrickAttackPvE.Cooldown.WillHaveOneCharge(5)) | abgeleitet |
 | KatonCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.KatonPvE | abgeleitet |
 | KeepKassatsuinBurst | = !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !\_sawActiveNinjutsu && TrickComes | abgeleitet |
-| MoveForwardGCD(out IAction?) | Defines logic for actions to take when moving forward during combat. This attribute associates the method with the Forked Raiju PvE action, indicating it's a relevant ability when considering movement-based actions. | beschrieben |
+| MoveForwardGCD(out IAction?) | Defines logic for actions to take when moving forward during combat. This attribute associates the method with the Forked Raiju PvE action, indicating it's a relevant ability when considering movement-based actions. | 1× bestätigt |
 | NoActiveNinjutsu | = AdjustId(ActionID.NinjutsuPvE) == ActionID.NinjutsuPvE | abgeleitet |
 | OnFrameUpdate() | Keeps the ninjutsu aim current each frame: clears it when the ninjutsu went out, failed as Rabbit Medium, lost Kassatsu or combat ended, and chooses a new one with enemies in maximum range (out of combat only with CombatMudra and full … | beschrieben |
 | RabbitMediumCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.RabbitMediumPvE | abgeleitet |
@@ -198,14 +198,14 @@ Rotation "Reborn". (abgeleitet)
 | SuitonCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.SuitonPvE | abgeleitet |
 | SuitonWindow | = ShadowWalkerNeeded && TrickAttackPvE.Cooldown.WillHaveOneCharge(10) | abgeleitet |
 | TrickAction | = KunaisBanePvE.EnoughLevel ? KunaisBanePvE : TrickAttackPvE | abgeleitet |
-| TrickComes | Whether RSR opens the window at all: Trick Attack or Kunai's Bane learned, switched on and the burst on, and a Ninjutsu that grants the Shadow Walker they need. | beschrieben |
-| TrickWaits | Trick Attack or Kunai's Bane waits for the next fight: Suiton and Kassatsu, which only prepare it, wait with it (concept 14, "Ninja: das Fenster um Kunai's Bane", A1292). | beschrieben |
+| TrickComes | Whether RSR opens the window at all: Trick Attack or Kunai's Bane learned, switched on and the burst on, and a Ninjutsu that grants the Shadow Walker they need. | 1× bestätigt |
+| TrickWaits | Trick Attack or Kunai's Bane waits for the next fight: Suiton and Kassatsu, which only prepare it, wait with it (concept 14, "Ninja: das Fenster um Kunai's Bane", A1292). | 1× bestätigt |
 | TryUseAction(IAction) | Sends the action to the game; for a mudra or the aimed ninjutsu it returns false without sending while the same step is still waiting for the game's answer, and records step, time and ninjutsu stage of each successful press. | beschrieben |
 | WaitingForActionUpdate | = \_dispatchedStep != null && Environment.TickCount64 - \_dispatchedAt \< MudraUpdateTimeoutMs && AdjustId(ActionID.NinjutsuPvE) == \_stageAtDispatch | abgeleitet |
 
 ## NinjaRotation
 
-The ninjutsu of a Three Mudra and the stock of Fuma Shuriken in PvP (concept 25, "PvP: Jobs", A1505). (beschrieben)
+Provides the Ninja base for rotations: gauge values, mudra and replaced-action checks, area against single-target choices by potency, and the settings of its PvE and PvP actions. (beschrieben)
 
 [NinjaRotation.PvP.cs](../../RotationSolver/Rotations/Melee/Ninja/NinjaRotation.PvP.cs) · [NinjaRotation.cs](../../RotationSolver/Rotations/Melee/Ninja/NinjaRotation.cs)
 
@@ -215,31 +215,31 @@ The ninjutsu of a Three Mudra and the stock of Fuma Shuriken in PvP (concept 25,
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: FeintPvE, base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: ShadeShiftPvE, FeintPvE, base.DefenseSingleAbility(). | abgeleitet |
 | DisplayBaseStatus() | Draws the Ninja's debug lines: Ninki, Kazematoi, burst windows, Raiju stacks and which ninjutsu and follow-up actions are ready. | beschrieben |
-| DotonOutlived | Whether the enemies live through Doton's duration, its tooltip's "Duration": The Balance, Ninja Basic Guide, "Use on 2+ targets if targets remain in it for the full duration". | beschrieben |
+| DotonOutlived | Whether the enemies live through Doton's duration, its tooltip's "Duration": The Balance, Ninja Basic Guide, "Use on 2+ targets if targets remain in it for the full duration". | 1× bestätigt |
 | DotonPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.DotonPvE | abgeleitet |
-| FumaShurikenPays(out IAction?) | Fuma Shuriken hits little harder than the combo and is all that reaches a target at range: with someone in melee reach it goes only where a charge would be lost, or to finish. | beschrieben |
+| FumaShurikenPays(out IAction?) | Fuma Shuriken hits little harder than the combo and is all that reaches a target at range: with someone in melee reach it goes only where a charge would be lost, or to finish. | 1× bestätigt |
 | FumaShurikenPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.FumaShurikenPvE | abgeleitet |
 | GokaMekkyakuPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.GokaMekkyakuPvE | abgeleitet |
-| GokaOutdamagesHyosho(bool) | Whether Kassatsu's ninjutsu should be Goka Mekkyaku rather than Hyosho Ranryu: Goka on the enemies its own target selection reaches deals more than Hyosho on one (Kassatsu raises both alike). | beschrieben |
+| GokaOutdamagesHyosho(bool) | Whether Kassatsu's ninjutsu should be Goka Mekkyaku rather than Hyosho Ranryu: Goka on the enemies its own target selection reaches deals more than Hyosho on one (Kassatsu raises both alike). | 1× bestätigt |
 | HasDoton | = StatusHelper.PlayerHasStatus(true, StatusID.Doton) | abgeleitet |
 | HasHidden | = StatusHelper.PlayerHasStatus(true, StatusID.Hidden\_1316) | abgeleitet |
-| HasJin | Is enough level for Jin | beschrieben |
+| HasJin | Is enough level for Jin | 1× bestätigt |
 | HasKassatsu | = StatusHelper.PlayerHasStatus(true, StatusID.Kassatsu) | abgeleitet |
 | HasPhantomKamaitachi | = StatusHelper.PlayerHasStatus(true, StatusID.PhantomKamaitachiReady) | abgeleitet |
 | HasRaijuReady | = StatusHelper.PlayerHasStatus(true, StatusID.RaijuReady) | abgeleitet |
 | HasTenChiJin | = StatusHelper.PlayerHasStatus(true, StatusID.TenChiJin) | abgeleitet |
-| HellfrogOutdamagesBhavacakra(int) | Whether Hellfrog Medium (Deathfrog Medium under Higi) on targets enemies deals more than Bhavacakra (Zesho Meppo) on one - raised under Meisui to the figure its tooltip names. | beschrieben |
+| HellfrogOutdamagesBhavacakra(int) | Whether Hellfrog Medium (Deathfrog Medium under Higi) on targets enemies deals more than Bhavacakra (Zesho Meppo) on one - raised under Meisui to the figure its tooltip names. | 1× bestätigt |
 | HutonPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.HutonPvE | abgeleitet |
 | HyoshoRanryuPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.HyoshoRanryuPvE | abgeleitet |
 | HyotonPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.HyotonPvE | abgeleitet |
-| InMug | Determines if Mug is in its effective period. | beschrieben |
+| InMug | Determines if Mug is in its effective period. | 1× bestätigt |
 | InTrickAttack | Determines if Trick Attack is in its effective period. | **verlässlich** |
 | IsBursting() | Returns true while InTrickAttack holds, the window after Trick Attack or Kunai's Bane; read by the phantom actions as the job's burst window. | beschrieben |
 | IsExecutingMudra | = StatusHelper.PlayerHasStatus(true, StatusID.Mudra) \|\| StatusHelper.PlayerHasStatus(true, StatusID.TenChiJin) | abgeleitet |
 | IsHidden | = StatusHelper.PlayerHasStatus(true, StatusID.Hidden) | abgeleitet |
 | IsShadowWalking | = StatusHelper.PlayerHasStatus(true, StatusID.ShadowWalker) | abgeleitet |
 | KatonPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.KatonPvE | abgeleitet |
-| Kazematoi | Gets the current charges for Kazematoi. | beschrieben |
+| Kazematoi | Gets the current charges for Kazematoi. | 1× bestätigt |
 | MedicineType | = MedicineType.Dexterity | abgeleitet |
 | ModifyAeolianEdgePvP(ref ActionSetting) | Settings of the action AeolianEdgePvP: changes nothing. | abgeleitet |
 | ModifyArmorCrushPvE(ref ActionSetting) | Settings of the action ArmorCrushPvE: sets UnlockedByQuestID, ComboIds, ActionCheck. | abgeleitet |
@@ -306,11 +306,11 @@ The ninjutsu of a Three Mudra and the stock of Fuma Shuriken in PvP (concept 25,
 | ModifyZeshoMeppoPvP(ref ActionSetting) | Settings of the action ZeshoMeppoPvP: sets ActionCheck, MPOverride. | abgeleitet |
 | MoveForwardAbility(IAction, out IAction?) | Asks in this order: ShukuchiPvE, base.MoveForwardAbility(). | abgeleitet |
 | NinjaRotation() | Assigns each ninjutsu the mudra sequence that leads to it; the two Kassatsu ninjutsu use the Kassatsu versions of the mudras from the first step. | beschrieben |
-| NinjutsuPvP(out IAction?) | One ninjutsu per Three Mudra, never the same twice in a row: Huton where the measured course of the player's HP brings him into the critical class within its duration, Meisui on himself below his threshold, then the damage - Hyosho Ranryu … | beschrieben |
-| Ninki | Gets the amount of Ninki available. | beschrieben |
-| NoNinjutsu | Checks if no ninjutsu action is currently selected or if the Rabbit Medium has been invoked. | beschrieben |
+| NinjutsuPvP(out IAction?) | One ninjutsu per Three Mudra, never the same twice in a row: Huton where the measured course of the player's HP brings him into the critical class within its duration, Meisui on himself below his threshold, then the damage - Hyosho Ranryu … | 1× bestätigt |
+| Ninki | Gets the amount of Ninki available. | 1× bestätigt |
+| NoNinjutsu | Checks if no ninjutsu action is currently selected or if the Rabbit Medium has been invoked. | 1× bestätigt |
 | RabbitMediumPvEActive | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.RabbitMediumPvE | abgeleitet |
-| RaijuStacks | Holds the remaining amount of Delirium stacks | beschrieben |
+| RaijuStacks | Returns the remaining Raiju Ready stacks; 3 while the status is only just being applied. | beschrieben |
 | RaitonPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.RaitonPvE | abgeleitet |
 | ShadowWalkerNeeded | Do you need to prep or currently use shadowwalker | **verlässlich** |
 | SuitonPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.SuitonPvE | abgeleitet |

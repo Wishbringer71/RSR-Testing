@@ -10,6 +10,11 @@ public static partial class Watcher
 {
 	// The enemy's danger, the floor of a heal over time, and for the player the stream of damage a barrier would face and the
 	// open hold of a predicted mitigation. Not the largest burst in the Crucible: that asks what the health loses.
+	/// <summary>
+	/// Adds what a barrier took of an enemy's hit, once known, to the enemy's danger and to the floor of a heal over
+	/// time, for the player also to his damage intake per second and to the damage stream a barrier would face. Covers
+	/// the player and party members. Not the largest burst in the Crucible: that asks what the health loses.
+	/// </summary>
 	private static void RecordAbsorbed(ActionEffectSet set, IBattleChara source, IBattleChara player)
 	{
 		var party = DataCenter.PartyMembers;

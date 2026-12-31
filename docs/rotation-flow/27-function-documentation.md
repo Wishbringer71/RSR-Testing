@@ -52,12 +52,17 @@ welche Grenze gilt. Er wiederholt weder Signatur noch Ablauf; warum es die Regel
 ## Wirkung im Kampf
 
 Mittelbar, über die nächste Änderung. Ein Defekt im Kampf entsteht, wo eine Regel eine Funktion aufruft, die etwas anderes
-tut, als ihr Name sagt. Der Fall ist im Bestand vorgekommen: Ein Name mit eingebauter Verneinung beendete sieben Zielschleifen vorzeitig (A27), eine
-Vergleichsfunktion ohne Argumente lieferte in der Ninja-Rotation eine Konstante (A174). Der Text sagt dem, der die Funktion
-aufrufen will, was sie wirklich liefert, bevor die Regel gebaut ist.
+tut, als ihr Name sagt. Der Fall ist im Bestand vorgekommen: Ein Name mit eingebauter Verneinung beendete sieben
+Zielschleifen vorzeitig (A27), eine Vergleichsfunktion ohne Argumente lieferte in der Ninja-Rotation eine Konstante (A174).
+Der Text sagt dem, der die Funktion aufrufen will, was sie wirklich liefert, bevor die Regel gebaut ist.
 
 Zweite Wirkung: die Aufrufer. Eine Änderung an einer allgemeinen Funktion trifft jeden Job, der sie nutzt; `show` nennt alle
-Aufrufer aus der Übersetzung des Compilers in unter einer Minute.
+Aufrufer aus der Übersetzung des Compilers in unter einer Minute. Wird eine Funktion über ihre Basisklasse aufgerufen, steht
+das Mitglied der Basisklasse als ihr Aufrufer da, und dessen Aufrufer sind die eigentlichen.
+
+Unmittelbar wirkt das Lesen selbst: Wer eine Funktion beschreibt oder ihren Text gegen den Code hält, findet, wo der Code
+seiner eigenen Absicht widerspricht. Der erste Durchgang hat so Defekte gefunden, die im Kampf wirken; sie stehen im Archiv
+(A1693).
 
 ## Grundlagen
 
@@ -76,9 +81,9 @@ Aufrufer aus der Übersetzung des Compilers in unter einer Minute.
 | „ARCHITECTURE.md“ (matklad, 2021) | Neue im Projekt brauchen am längsten, um die Stelle zu finden, nicht um sie zu ändern; eine Karte des Codes, kurz und ohne Einzelheiten | Inhaltsverzeichnis mit einem Satz je Ordner |
 | Microsoft, C#-Dokumentationskommentare | Der Compiler prüft Form, Parameternamen und Verweise und meldet fehlende Kommentare an öffentlichen Membern; ob der Text stimmt, prüft er nicht | die Verweisprüfung läuft schon im Bau (CS1570 bis CS1574); das Fehlende prüft das Register auch für private Member |
 
-**Bestand** (gemessen am 31.12.2026 mit dem C#-Parser): 9 939 Funktionen mit zusammen rund 152 000 Zeilen. Eine
-Beschreibung als Kommentar haben 2 703, einen losen Kommentar direkt über der Funktion 896 weitere; bei rund 4 300 trägt die
-Ableitung. Ohne alles bleiben rund 2 200. Von den Beschreibungen war keine je gegen den Code bestätigt.
+**Bestand** (gemessen am 31.12.2026 mit dem C#-Parser, vor dem ersten Durchgang): 11 073 Funktionen, Eigenschaften mit
+eigenem Code und Typen in rund 152 000 Zeilen. Bei 4 356 trägt die Ableitung, 4 126 hatten eine Beschreibung oder einen
+losen Kommentar direkt darüber, 2 593 hatten nichts. Von den Beschreibungen war keine je gegen den Code bestätigt.
 
 **Änderungen** (gemessen an acht Ständen von Upstream vom 27.11. bis 30.12.2026): je Sync 5 bis 142 geänderte und 2 bis 245
 neue Funktionen, in sechs von sieben Schritten zusammen unter 90. Ein verlegter Ordner ändert keinen Fingerabdruck.
@@ -132,6 +137,33 @@ nur.
   die Annahme nicht, bleibt ein falscher Text als verlässlich stehen; der Schaden ist begrenzt durch Regel 4.
 - *Der Fingerabdruck ändert sich bei jeder Änderung des Verhaltens.* Er deckt jedes Zeichen der Funktion außer Kommentar und
   Zwischenraum, samt Attributen. Er deckt nicht: Felder, aufgerufene Funktionen, erzeugten Code, Spieldaten.
+
+## Stand der Bestätigung
+
+Gemessen am 31.12.2026, nach dem ersten Durchgang. Den laufenden Stand nennt der Kopf des Inhaltsverzeichnisses.
+
+| Herkunft des Textes | gelesen | berichtigt |
+|---|---|---|
+| geschrieben in diesem Durchgang, mit dem Code vor Augen | Stichprobe 60 | 1 |
+| loser Kommentar über der Funktion, als Text übernommen | Stichprobe 60 | 7 |
+| Dokumentationskommentar des Forks | Stichprobe 60 | 9 |
+| Dokumentationskommentar von Upstream | Stichprobe 60 | 16 |
+| alle Texte aus der Zeit vor dem Durchgang, die nicht in der Stichprobe lagen | 3 941 von 3 941 | 617 |
+
+**Was das trägt:** Ein vorhandener Kommentar war in etwa jedem sechsten Fall falsch oder sagte das Entscheidende nicht; ein mit
+dem Code vor Augen geschriebener in einem von 60. Deshalb sind die alten Texte alle gelesen, die neuen nur in der Stichprobe.
+Den Stand „beschrieben“, auf den sich niemand allein stützt, tragen 3 189 Texte: 2 521 neue außerhalb der Stichprobe, 649
+beim Lesen berichtigte, die seitdem kein anderer gelesen hat, und 19 zu Funktionen, die nach dem Durchgang geändert wurden.
+
+**Was ein Leser übersieht:** Die Stichprobe lasen zwei Leser unabhängig. Der erste berichtigte 27 Texte, der zweite 30, beide
+dieselben 24. Einer allein findet demnach 80 bis 89 % der Fehler, und rund einer der 240 Texte ist
+[Schätzung: nach Lincoln-Petersen] trotz beider Leser falsch. Hängen die Fehler der Leser zusammen, sind es mehr. Unter den
+3 324 einmal bestätigten Texten stehen danach rund hundert falsche [Schätzung: gleiche Trefferquote]; deshalb heißt ein
+einmal bestätigter Text nicht verlässlich.
+
+**Wie der Stand wächst:** Wer eine Funktion ohnehin ganz liest, trägt das Ergebnis ein (`code.md`, „Funktionen nachschlagen“).
+Eine zweite Lesung aller Texte auf Vorrat unterbleibt: Sie fände rund hundert Fehler unter mehr als dreitausend Texten, und
+jeder davon fällt spätestens auf, wenn die Funktion gebraucht wird, weil der Stand das Lesen verlangt.
 
 ## Gegenthesen
 

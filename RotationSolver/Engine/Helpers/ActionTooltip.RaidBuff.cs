@@ -28,9 +28,9 @@ internal static partial class ActionTooltip
 	private const float LeastCriticalBonus = 0.4f;
 
 	/// <summary>
-	/// What the damage buff of <paramref name="actionId"/> adds to the damage under it, as a share: its stated percent of
-	/// damage, or of critical hits times the least a critical hit adds and of direct hits times the quarter one adds
-	/// (concept 03, "K1, erster Schritt – Grundlagen", A1466). 0 where its text states none.
+	/// Gives what the damage buff of actionId adds to the damage under it, as a share: its stated percent, the full one
+	/// where it grows by Coda or steps, else critical hits times 0.4 plus direct hits times 0.25. 0 where none is
+	/// stated. Only for a buff: a text that lowers damage dealt or taken by a percent gives a share too.
 	/// </summary>
 	public static float RaidBuffShare(uint actionId)
 	{

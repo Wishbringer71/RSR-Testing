@@ -16,9 +16,9 @@ internal static partial class BossModMove
 	private static bool ForeignAiRuns => _aiHeldFor == null && BMRInfo_IPCSubscriber.AiIsEnabled?.Invoke() == true;
 
 	/// <summary>
-	/// Switches BossMod's AI on for <paramref name="move"/> with these settings ("MovementMode", "Full"); for a move that holds
-	/// it already only the settings change. False when BossMod refuses the AI or one of <paramref name="needed"/>, and nothing
-	/// stays changed; one of <paramref name="wished"/> it does not know only goes into the trace.
+	/// Switches BossMod's AI on for move with these settings; ends the hold of another RSR move first, and for a move
+	/// that holds it already changes only the settings. False when BossMod refuses the AI or one of needed; then the AI
+	/// RSR held goes off and its settings are cleared. A refused one of wished only goes into the trace.
 	/// </summary>
 	internal static bool TakeAi(string move, ReadOnlySpan<(string Name, string Value)> needed, ReadOnlySpan<(string Name, string Value)> wished)
 	{

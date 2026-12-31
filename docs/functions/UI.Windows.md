@@ -52,7 +52,7 @@ The time scale of one frame: maps times and durations in seconds to screen pixel
 
 ## CarnivaleSetWindow
 
-A627 (concept 22, "Satz je Stufe aus den Stufenführern"): while the Masked Carnivale briefing is open and a Blue Mage rotation runs, the spells Blue Academy's guide names for the chosen stage, and a button that puts them into the active set. Nothing changes without the click. (beschrieben)
+A627 (concept 22, "Satz je Stufe aus den Stufenführern"): while the Masked Carnivale briefing is open and a Blue Mage rotation runs, the spells Blue Academy's guide names for the chosen stage, and a button that puts them into the active set. Nothing changes without the click. (1× bestätigt)
 
 [CarnivaleSetWindow.cs](../../RotationSolver/UI/Windows/CarnivaleSetWindow.cs)
 
@@ -118,7 +118,7 @@ Mirrors the embedded credits.json: the list of credit categories. (beschrieben)
 
 ## CrucibleCampWindow
 
-K10 and K14 of the Crucible (concept 21, A564, A631): while a campsite is open and the beastmaster rotation runs, whom RSR selects to rest and why, and at the last campsite before the final fight whom to rest for it, with a button that selects them; while a familiar is to be fed, whom the feed is meant for. Resting and feeding stay the player's clicks. (beschrieben)
+K10 and K14 of the Crucible (concept 21, A564, A631): while a campsite is open and the beastmaster rotation runs, whom RSR selects to rest and why, and at the last campsite before the final fight whom to rest for it, with a button that selects them; while a familiar is to be fed, whom the feed is meant for. Resting and feeding stay the player's clicks. (1× bestätigt)
 
 [CrucibleCampWindow.cs](../../RotationSolver/UI/Windows/CrucibleCampWindow.cs)
 
@@ -130,7 +130,7 @@ K10 and K14 of the Crucible (concept 21, A564, A631): while a campsite is open a
 
 ## CrucibleRouteWindow
 
-K10 "Weg" of the Crucible (concept 21, A632): between fights on a board and with a fork ahead, each way with where its next fight leaves the player and the final fight's healers, and the way RSR recommends. Walking stays the player's. (beschrieben)
+K10 "Weg" of the Crucible (concept 21, A632): between fights on a board and with a fork ahead, each way with where its next fight leaves the player and the final fight's healers, and the way RSR recommends. Walking stays the player's. (1× bestätigt)
 
 [CrucibleRouteWindow.cs](../../RotationSolver/UI/Windows/CrucibleRouteWindow.cs)
 
@@ -142,7 +142,7 @@ K10 "Weg" of the Crucible (concept 21, A632): between fights on a board and with
 
 ## CrucibleShopWindow
 
-K10 of the Crucible (concept 21, Laden, A569; feed for the final fight, K14, A631): while a shop on a board is open and the beastmaster rotation runs, what RSR recommends buying, why, what it weighs the protective gear against, a button that buys the list, and the feed for the final fight. Nothing is bought or sold without the click (decision C, A533; A1027). (beschrieben)
+K10 of the Crucible (concept 21, Laden, A569; feed for the final fight, K14, A631): while a shop on a board is open and the beastmaster rotation runs, what RSR recommends buying, why, what it weighs the protective gear against, a button that buys the list, and the feed for the final fight. Nothing is bought or sold without the click (decision C, A533; A1027). (1× bestätigt)
 
 [CrucibleShopWindow.cs](../../RotationSolver/UI/Windows/CrucibleShopWindow.cs)
 
@@ -154,7 +154,7 @@ K10 of the Crucible (concept 21, Laden, A569; feed for the final fight, K14, A63
 
 ## CrucibleSpoilsWindow
 
-K17 of the Crucible (concept 21, A892): while the spoils of a fight are open and the beastmaster rotation runs, which pieces to take and why. Taking stays the player's click in the game's window. (beschrieben)
+K17 of the Crucible (concept 21, A892): while the spoils of a fight are open and the beastmaster rotation runs, which pieces to take and why. Taking stays the player's click in the game's window. (1× bestätigt)
 
 [CrucibleSpoilsWindow.cs](../../RotationSolver/UI/Windows/CrucibleSpoilsWindow.cs)
 
@@ -166,7 +166,7 @@ K17 of the Crucible (concept 21, A892): while the spoils of a fight are open and
 
 ## CrucibleTeamWindow
 
-K7 of the Crucible (concept 21, A563): while the team screen of a board is open and the beastmaster rotation runs, the team RSR recommends, why, and a button that makes the team that. Nothing changes without the click (decision C, A533). (beschrieben)
+Shows, while a Crucible board's team screen is open and the beastmaster rotation runs, the goal of the runs to choose, the recommended team with reasons, and a button that applies it, or Start once the team matches, which starts the board. Nothing changes without a click. (beschrieben)
 
 [CrucibleTeamWindow.cs](../../RotationSolver/UI/Windows/CrucibleTeamWindow.cs)
 
@@ -175,11 +175,11 @@ K7 of the Crucible (concept 21, A563): while the team screen of a board is open 
 | CrucibleTeamWindow() | Creates the Crucible team window under its fixed title; it opens and closes with DrawConditions, asked by RecommendationWindow. | beschrieben |
 | DrawConditions() | = Svc.ClientState.IsLoggedIn && DataCenter.CurrentRotation is BeastmasterRotation && BeastmasterRotation.CrucibleTeamRecommendation.Count \> 0 | abgeleitet |
 | DrawContent() | As RecommendationWindow.DrawContent: The window's content, drawn with Section, Line, Note, Title and Action.  | abgeleitet |
-| Goals | A804: the goals of a run, in the order of CrucibleGoal. | beschrieben |
+| Goals | A804: the goals of a run, in the order of CrucibleGoal. | 1× bestätigt |
 
 ## CrucibleTreasureWindow
 
-K13 of the Crucible (concept 21, A578): while a treasure on a board is open and the beastmaster rotation runs, the offer RSR recommends, why, and a button that takes it. Nothing is taken without the click. (beschrieben)
+K13 of the Crucible (concept 21, A578): while a treasure on a board is open and the beastmaster rotation runs, the offer RSR recommends, why, and a button that takes it. Nothing is taken without the click. (1× bestätigt)
 
 [CrucibleTreasureWindow.cs](../../RotationSolver/UI/Windows/CrucibleTreasureWindow.cs)
 
@@ -430,14 +430,14 @@ Small info window that shows the action press RSR last intercepted until RSR has
 
 ## LockedWindow
 
-Concept 03, "Hilfsfenster": a window locked against moving cannot be dragged back once a change of resolution or monitor has left it outside the screen; ImGui keeps only a narrow rim of it in sight. (beschrieben)
+Concept 03, "Hilfsfenster": a window locked against moving cannot be dragged back once a change of resolution or monitor has left it outside the screen; ImGui keeps only a narrow rim of it in sight. (1× bestätigt)
 
 [LockedWindow.cs](../../RotationSolver/UI/Windows/LockedWindow.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Holds(Vector2, Vector2, Vector2) | Returns whether the point lies inside the rectangle given by its upper-left corner and size, edges included. | beschrieben |
-| KeepInSight(bool) | Call inside the window's Begin. Moves a locked window whose middle lies outside the screen fully into it, onto the game's monitor; one the player pushed partly over the edge stays where it is. | beschrieben |
+| KeepInSight(bool) | Call inside the window's Begin. Moves a locked window whose middle lies outside the screen fully into it, onto the game's monitor; one the player pushed partly over the edge stays where it is. | 1× bestätigt |
 
 ## NextActionWindow
 
@@ -479,47 +479,47 @@ Invisible full-screen window without inputs that paints the hotbar highlights of
 
 ## RecommendationWindow
 
-The one frame of RSR's recommendation windows (Crucible team, shop, treasure, spoils, campsite, route; Masked Carnivale set): the scheme of RebornMaterial pushed for the whole window, sections as cards, a recommended line with a chip, reasons and notes in the muted role, actions as Material buttons (concept 03, "Hilfsfenster", A633). Size and type follow the general rules of legibility, not a library's defaults (A654). The window is resizable in both directions. It opens as wide as its texts need - one line up to 75 characters, longer ones broken at 65 - and never gets narrower than 50 characters of a text or than a title, chip or button, so nothing is cut off. Its height is its content's down to the bottom of the screen and follows a change of content or width, until the player drags it shorter; dragged back to the content, it follows again. The widths are measured in characters of the text itself while it is drawn, and applied before the next frame. \`window\_layout\_model.py\` runs this frame in Dear ImGui. A816: the window is never taller than the screen and moves up where it would reach past its bottom; what follows Footer - the action and its status - stands below the scrolled content, always in sight; a List spreads over as many columns as keep the window no taller than wide while every column keeps 50 characters and all fit the screen. It used to size itself with ImGuiWindowFlags.AlwaysAutoResize while the cards wrapped their text at the window's edge, so the content never asked for more width than it had: in Dear ImGui the team window opened 116 px wide, its title cut off, and could not be resized (A654). (beschrieben)
+The one frame of RSR's recommendation windows (Crucible team, shop, treasure, spoils, campsite, route; Masked Carnivale set): the scheme of RebornMaterial pushed for the whole window, sections as cards, a recommended line with a chip, reasons and notes in the muted role, actions as Material buttons (concept 03, "Hilfsfenster", A633). Size and type follow the general rules of legibility, not a library's defaults (A654). The window is resizable in both directions. It opens as wide as its texts need - one line up to 75 characters, longer ones broken at 65 - and never gets narrower than 50 characters of a text or than a title, chip or button, so nothing is cut off. Its height is its content's down to the bottom of the screen and follows a change of content or width, until the player drags it shorter; dragged back to the content, it follows again. The widths are measured in characters of the text itself while it is drawn, and applied before the next frame. \`window\_layout\_model.py\` runs this frame in Dear ImGui. A816: the window is never taller than the screen and moves up where it would reach past its bottom; what follows Footer - the action and its status - stands below the scrolled content, always in sight; a List spreads over as many columns as keep the window no taller than wide while every column keeps 50 characters and all fit the screen. It used to size itself with ImGuiWindowFlags.AlwaysAutoResize while the cards wrapped their text at the window's edge, so the content never asked for more width than it had: in Dear ImGui the team window opened 116 px wide, its title cut off, and could not be resized (A654). (1× bestätigt)
 
 [RecommendationWindow.cs](../../RotationSolver/UI/Windows/RecommendationWindow.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Action(string, string, FontAwesomeIcon, bool) | The window's action: a filled Material button. | beschrieben |
-| CellSides() | A column's padding on its left and its right. | beschrieben |
-| Chip(string, M3Severity) | The verdict of a line in the body's size on the scheme's container role. RebornMaterial's badge sets it in 11 px, below the smallest Axis size the game uses (9.6 pt); the word carries the meaning, the color only repeats it. | beschrieben |
-| Choice(string, M3Segment\[\], int) | One of a few choices as Material segmented buttons, the chosen one marked (A804); the index picked this frame, else -1. As wide as its labels need, at most the room left; the window keeps room for all of it. | beschrieben |
-| Columns() | A816: the fewest columns that keep the window no taller than wide, as long as every column keeps its 50 characters and all fit the screen; where none does, the most that fit. | beschrieben |
+| Action(string, string, FontAwesomeIcon, bool) | The window's action: a filled Material button. | 1× bestätigt |
+| CellSides() | A column's padding on its left and its right. | 1× bestätigt |
+| Chip(string, M3Severity) | The verdict of a line in the body's size on the scheme's container role. RebornMaterial's badge sets it in 11 px, below the smallest Axis size the game uses (9.6 pt); the word carries the meaning, the color only repeats it. | 1× bestätigt |
+| Choice(string, M3Segment\[\], int) | One of a few choices as Material segmented buttons, the chosen one marked (A804); the index picked this frame, else -1. As wide as its labels need, at most the room left; the window keeps room for all of it. | 1× bestätigt |
+| Columns() | A816: the fewest columns that keep the window no taller than wide, as long as every column keeps its 50 characters and all fit the screen; where none does, the most that fit. | 1× bestätigt |
 | Draw() | Draws the window's content in a scrolling body with the footer below it, and measures the needed height and widths and the window's place, from which the next frame derives its size and columns. Derived windows fill DrawContent instead. | beschrieben |
-| DrawContent() | The window's content, drawn with Section, Line, Note, Title and Action. | beschrieben |
-| EndBody() | Closes the scrolled body once, with the height its content needs. | beschrieben |
-| EndCell(bool) | Closes a column, noting its height. | beschrieben |
-| EndList(bool) | The list's end: its columns' width becomes the window's, its tallest column its height. | beschrieben |
-| Extent() | The last item does not wrap: the window keeps room for all of it. | beschrieben |
-| Fit() | Size limits and, where due, the size for the coming frame (Dalamud applies both after PreDraw, scaled by the global scale). | beschrieben |
-| FollowOccasion() | Opens the window when its condition starts to hold - the next team screen, shop or spoils - and closes it when it ends; one the player closed stays closed for that occasion. | beschrieben |
-| Footer() | A816: what is drawn after this - the window's action and its status - stands below the scrolled content, always in sight; without it the whole content scrolls. | beschrieben |
-| Gap() | A line-height between two recommendations - the paragraph space of 1 em; a reason stays close to its line. | beschrieben |
-| InsetRight() | What lies right of the content: the card's inset, the window padding, a scrollbar when one shows. | beschrieben |
-| InsetRightOuter() | What lies right of the content in the outer window: the card's inset and the window padding. | beschrieben |
-| Line(string, string?, M3Severity) | One line of the recommendation: an optional chip (success, warning or info), then the text. | beschrieben |
-| List(string, int) | A816: a list of count items, spread top to bottom over the columns chosen for the window; call ListScope.Item before each item and dispose the scope after the last. | beschrieben |
-| ListWidth(int, float) | The lists' width with this many columns of this width each. | beschrieben |
-| NextCell() | The next column of a list: its text wraps at the column's edge. | beschrieben |
+| DrawContent() | The window's content, drawn with Section, Line, Note, Title and Action. | 1× bestätigt |
+| EndBody() | Closes the scrolled body once, with the height its content needs. | 1× bestätigt |
+| EndCell(bool) | Closes a column, noting its height. | 1× bestätigt |
+| EndList(bool) | The list's end: its columns' width becomes the window's, its tallest column its height. | 1× bestätigt |
+| Extent() | The last item does not wrap: the window keeps room for all of it. | 1× bestätigt |
+| Fit() | Size limits and, where due, the size for the coming frame (Dalamud applies both after PreDraw, scaled by the global scale). | 1× bestätigt |
+| FollowOccasion() | Opens the window when its condition starts to hold - the next team screen, shop or spoils - and closes it when it ends; one the player closed stays closed for that occasion. | 1× bestätigt |
+| Footer() | A816: what is drawn after this - the window's action and its status - stands below the scrolled content, always in sight; without it the whole content scrolls. | 1× bestätigt |
+| Gap() | A line-height between two recommendations - the paragraph space of 1 em; a reason stays close to its line. | 1× bestätigt |
+| InsetRight() | What lies right of the content: the card's inset, the window padding, a scrollbar when one shows. | 1× bestätigt |
+| InsetRightOuter() | What lies right of the content in the outer window: the card's inset and the window padding. | 1× bestätigt |
+| Line(string, string?, M3Severity) | One line of the recommendation: an optional chip (success, warning or info), then the text. | 1× bestätigt |
+| List(string, int) | A816: a list of count items, spread top to bottom over the columns chosen for the window; call ListScope.Item before each item and dispose the scope after the last. | 1× bestätigt |
+| ListWidth(int, float) | The lists' width with this many columns of this width each. | 1× bestätigt |
+| NextCell() | The next column of a list: its text wraps at the column's edge. | 1× bestätigt |
 | Note(string) | A reason, a basis or a status, in the muted role; right under the line it explains. | **verlässlich** |
-| OnClose() | A896: a close by the player goes into the trace, so an upload tells it from a window that never showed. | beschrieben |
+| OnClose() | A896: a close by the player goes into the trace, so an upload tells it from a window that never showed. | 1× bestätigt |
 | PostDraw() | Pops the theme pushed by PreDraw. | beschrieben |
 | PreDraw() | Pushes the compact theme and sets size, position, limits and column count from what the last frame measured. | beschrieben |
-| ProjectedWidth(int) | The width the window opens at with this many columns. | beschrieben |
+| ProjectedWidth(int) | The width the window opens at with this many columns. | 1× bestätigt |
 | RecommendationWindow(string) | RespectCloseHotkey = false; | abgeleitet |
-| Section(string, string, FontAwesomeIcon, string?) | A titled card for one part of the window; dispose it to close the card. | beschrieben |
-| Text(string, M3TextStyle) | A text that wraps at the card's or window's edge. The window opens at the text's readable line length and never gets narrower than its shortest readable line ( ReadableText). | beschrieben |
-| Title(string) | The window's heading outside a card, in the title size. | beschrieben |
-| TitleFont() | The smallest of RebornMaterial's title roles that is larger than the body text. | beschrieben |
+| Section(string, string, FontAwesomeIcon, string?) | A titled card for one part of the window; dispose it to close the card. | 1× bestätigt |
+| Text(string, M3TextStyle) | A text that wraps at the card's or window's edge. The window opens at the text's readable line length and never gets narrower than its shortest readable line ( ReadableText). | 1× bestätigt |
+| Title(string) | The window's heading outside a card, in the title size. | 1× bestätigt |
+| TitleFont() | The smallest of RebornMaterial's title roles that is larger than the body text. | 1× bestätigt |
 
 ## RecommendationWindow.ListScope
 
-A list of the window (A816): Item before each item moves to the next column where due. (beschrieben)
+A list of the window (A816): Item before each item moves to the next column where due. (1× bestätigt)
 
 [RecommendationWindow.cs](../../RotationSolver/UI/Windows/RecommendationWindow.cs)
 
@@ -530,7 +530,7 @@ A list of the window (A816): Item before each item moves to the next column wher
 
 ## RecommendationWindow.SectionScope
 
-A card of the window; closing it closes the card and ends its spacing. (beschrieben)
+A card of the window; closing it closes the card and ends its spacing. (1× bestätigt)
 
 [RecommendationWindow.cs](../../RotationSolver/UI/Windows/RecommendationWindow.cs)
 
@@ -560,9 +560,9 @@ Compact window with a switch for Auto, Manual and Off; while Manual is on, a tab
 | DrawTabChoices(ImDrawListPtr, Vector2, Vector2, float, float, float, int, int) | Draws the Cleave and Full choices with their sliding marker, clipped to the tab and faded in as it opens; painting only, clicks are handled by the caller. | beschrieben |
 | DrawTabSurface(ImDrawListPtr, Vector2, Vector2, float, float, uint, uint) | Paints the tab's background and outline, with rounded upper corners and curved transitions into the switch below it. | beschrieben |
 | Ease(float) | = t \< 0.5f ? 4f \* t \* t \* t : 1f - (MathF.Pow((-2f \* t) + 2f, 3f) \* 0.5f) | abgeleitet |
-| EnterManualAoe(AoEType) | Puts the switch's own AoE choice for Manual in place of "AoE usage" and keeps what the player had there (concept 03, "Hilfsfenster", A1299). | beschrieben |
+| EnterManualAoe(AoEType) | Puts the switch's own AoE choice for Manual in place of "AoE usage" and keeps what the player had there (concept 03, "Hilfsfenster", A1299). | 1× bestätigt |
 | IsMinimized | = \_fold.IsMinimized | abgeleitet |
-| LeaveManualAoe() | Gives "AoE usage" back, unless the player has set it to something else in the meantime. | beschrieben |
+| LeaveManualAoe() | Gives "AoE usage" back, unless the player has set it to something else in the meantime. | 1× bestätigt |
 | ManualAoeIndex() | = Service.Config.StateWindowManualAoEType == AoEType.Full ? 1 : 0 | abgeleitet |
 | OnClose() | Restores a minimised window and ends the fold's suppression of the fade animation. | beschrieben |
 | OnOpen() | Resets the switch animations, so that the window appears in its final position with the AoE tab already open in Manual. | beschrieben |

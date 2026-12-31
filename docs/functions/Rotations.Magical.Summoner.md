@@ -19,7 +19,7 @@ Rotation "Churin SMN". (abgeleitet)
 | BigSummonTime(out IAction?) | Asks in this order: SummonSolarBahamutPvE, SummonPhoenixPvE, SummonBahamutPvE, DreadwyrmTrancePvE, AetherchargePvE. | abgeleitet |
 | CanHealSingleSpell | Allows single-target GCD heals only while no healer in the party is alive, on top of the base conditions. | beschrieben |
 | CountDownAction(float) | Chooses the countdown action: opener potion, Summon Carbuncle if no pet is out, Ruin within a narrow window ending one cast time before the pull, or a demi summon if one can be used. Also refreshes the summon counters. | beschrieben |
-| CrimsonCycloneTargetDistance | Concept 03, "Das Ziel einer Aktion stammt aus ihrem CanUse" (A936): read where Crimson Cyclone has not been asked, its target is the one the rotation fights, not whatever its last CanUse left. | beschrieben |
+| CrimsonCycloneTargetDistance | Concept 03, "Das Ziel einer Aktion stammt aus ihrem CanUse" (A936): read where Crimson Cyclone has not been asked, its target is the one the rotation fights, not whatever its last CanUse left. | 1× bestätigt |
 | CrimsonCycloneTargetTooFar | = (CrimsonCycloneTargetDistance \> CrimsonCycloneDistance) && HasIfritFavor | abgeleitet |
 | DefaultPreset() | Puts the attunement and Ruin flags back to normal play while in combat. Leaves AddCrimsonCyclone, AddSwiftcastOnGaruda and SummonOrder as a preset last wrote them. | beschrieben |
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: RadiantAegisPvE, AddlePvE, base.DefenseAreaAbility(). | abgeleitet |
@@ -76,7 +76,7 @@ Rotation "Churin SMN". (abgeleitet)
 
 ## ChurinSMN.ChurinSMNPotions
 
-SMN-specific potion manager that extends base potion logic with job-specific conditions. (beschrieben)
+SMN-specific potion manager that extends base potion logic with job-specific conditions. (1× bestätigt)
 
 [ChurinSMN.cs](../../RotationSolver/Rotations/Magical/Summoner/ChurinSMN.cs)
 
@@ -111,67 +111,67 @@ Rotation "Default PVP". (abgeleitet)
 
 ## SMN_Reborn
 
-Concept 12, "Wann die Beschwörung folgen kann" (A1584): whether a big summon that is ready can also go. (beschrieben)
+Defines the Reborn PvE rotation of the Summoner: its options, countdown, abilities and GCDs, with the rules for Searing Light, the big summons, Lux Solaris and movement. (beschrieben)
 
 [SMN_Reborn.Aetherflow.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.Aetherflow.cs) · [SMN_Reborn.AreaDamage.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.AreaDamage.cs) · [SMN_Reborn.DemiFollows.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.DemiFollows.cs) · [SMN_Reborn.SearingLight.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.SearingLight.cs) · [SMN_Reborn.Universal.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.Universal.cs) · [SMN_Reborn.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | Asks in this order: SearingLightPvE, TryLuxSolaris(), EnergySiphonPvE, EnergyDrainPvE, EnkindleBahamutPvE, EnkindleSolarBahamutPvE, EnkindlePhoenixPvE, DeathflarePvE, SunflarePvE, SearingFlashPvE, MountainBusterPvE … | abgeleitet |
-| BurstMedicineWindow | The burst demi, whoever's Searing Light stands there, and behind an own one still to come in it (concept 12, "Aetherflow, Abschlüsse und Tinktur unter dem Buff"): 30 s on the strongest phase. | beschrieben |
-| BurstSummon | The action that opens the burst at this level. All big summons share its recast (cooldown group 10). | beschrieben |
-| BurstSummonHeldElsewhere(IBaseAction) | Concept 01, "Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster", "Das Warten endet" (A952): whether the burst summon has stood ready for more than a GCD without being cast - then something else holds it (movement, a … | beschrieben |
+| BurstMedicineWindow | The burst demi, whoever's Searing Light stands there, and behind an own one still to come in it (concept 12, "Aetherflow, Abschlüsse und Tinktur unter dem Buff"): 30 s on the strongest phase. | 1× bestätigt |
+| BurstSummon | The action that opens the burst at this level. All big summons share its recast (cooldown group 10). | 1× bestätigt |
+| BurstSummonHeldElsewhere(IBaseAction) | Concept 01, "Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster", "Das Warten endet" (A952): whether the burst summon has stood ready for more than a GCD without being cast - then something else holds it (movement, a … | 1× bestätigt |
 | CanHealSingleSpell | = base.CanHealSingleSpell && GcdHealsAllowed(GCDHeal) | abgeleitet |
-| CarbuncleStands | Whether Carbuncle stands, which every big summon needs ("Can only be executed while Carbuncle is summoned"). | beschrieben |
+| CarbuncleStands | Whether Carbuncle stands, which every big summon needs ("Can only be executed while Carbuncle is summoned"). | 1× bestätigt |
 | CountDownAction(float) | Returns the pre-pull action: Summon Carbuncle whenever none is out, then Ruin once the countdown is down to its cast time plus lead; else the base's choice. | **verlässlich** |
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: RadiantAegisPvE, UseAddle(), base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: RadiantAegisPvE, UseAddle(), base.DefenseSingleAbility(). | abgeleitet |
-| DemiComesNext | The next GCD can bring a big summon: ready by then, switched on, and Carbuncle stands, which Dreadwyrm Trance alone does not need. | beschrieben |
-| DemiStands | A big summon stands: Solar Bahamut, Bahamut or Phoenix, below their levels Dreadwyrm Trance. | beschrieben |
-| DemiWaitsForCombat | Whether the next big summon only waits for the fight to begin. Then a filler opens it: a primal would send Carbuncle away and hold the summon back for 6 to 8 s. | beschrieben |
-| DisplayRotationStatus() | What the Searing Light rules decide from, and what they cost, to be read during a fight - not for anybody to evaluate afterwards. | beschrieben |
+| DemiComesNext | The next GCD can bring a big summon: ready by then, switched on, and Carbuncle stands, which Dreadwyrm Trance alone does not need. | 1× bestätigt |
+| DemiStands | A big summon stands: Solar Bahamut, Bahamut or Phoenix, below their levels Dreadwyrm Trance. | 1× bestätigt |
+| DemiWaitsForCombat | Whether the next big summon only waits for the fight to begin. Then a filler opens it: a primal would send Carbuncle away and hold the summon back for 6 to 8 s. | 1× bestätigt |
+| DisplayRotationStatus() | What the Searing Light rules decide from, and what they cost, to be read during a fight - not for anybody to evaluate afterwards. | 1× bestätigt |
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: SwiftcastPvE, base.EmergencyAbility(). | abgeleitet |
-| EnergyDrainBetweenDemis(bool, bool, out IAction?) | Concept 01, SMN, "Energy Drain auch zwischen zwei Demis" (A1576): Energy Drain, or Energy Siphon before a pack, that comes back while no demi stands goes at once, unless the next demi is due within a GCD. | beschrieben |
-| FallbackBlockIsWorthIt | Concept 12, "Welcher Block beim Ausweichen": Titan's block, or Ifrit's with another primal still to come this round (2960 to 4480 potency under the buff against 3320 to 3880, smn\_phase\_potency.py, question 5), or where the player stands at … | beschrieben |
+| EnergyDrainBetweenDemis(bool, bool, out IAction?) | Concept 01, SMN, "Energy Drain auch zwischen zwei Demis" (A1576): Energy Drain, or Energy Siphon before a pack, that comes back while no demi stands goes at once, unless the next demi is due within a GCD. | 1× bestätigt |
+| FallbackBlockIsWorthIt | Concept 12, "Welcher Block beim Ausweichen": Titan's block, or Ifrit's with another primal still to come this round (2960 to 4480 potency under the buff against 3320 to 3880, smn\_phase\_potency.py, question 5), or where the player stands at … | 1× bestätigt |
 | GarudaTime(out IAction?) | Asks in this order: SummonGarudaIiPvE, SummonGarudaPvE, SummonEmeraldPvE. | abgeleitet |
 | GemshineTime(out IAction?) | Asks in this order: RubyRitePvE, EmeraldRitePvE, TopazRitePvE, RubyRuinIiiPvE, EmeraldRuinIiiPvE, TopazRuinIiiPvE, RubyRuinIiPvE, EmeraldRuinIiPvE, TopazRuinIiPvE, RubyRuinPvE, EmeraldRuinPvE, TopazRuinPvE. | abgeleitet |
 | GeneralAbility(IAction, out IAction?) | Asks in this order: TryLuxSolaris(), TryRekindle(), base.GeneralAbility(). | abgeleitet |
 | GeneralGCD(out IAction?) | Asks in this order: UseSummonsAndTrances(), UsePrimalFollowUps(), UseFillers(), SummonPrimals(), UseFillers(), base.GeneralGCD(). | abgeleitet |
-| HasCheaperMovementOption | Instants that cover movement without burning Swiftcast. | beschrieben |
-| HasSufficientMovement | Movement long enough to justify spending a resource. | beschrieben |
+| HasCheaperMovementOption | Instants that cover movement without burning Swiftcast. | 1× bestätigt |
+| HasSufficientMovement | Movement long enough to justify spending a resource. | 1× bestätigt |
 | HasSwiftcastMovementTarget | = (AttunementCount == 0 && SlipstreamPvE.CanUse(out \_, skipCastingCheck: true)) \|\| RubyRitePvE.CanUse(out \_, skipCastingCheck: true) | abgeleitet |
 | HealAreaAbility(IAction, out IAction?) | Asks in this order: TryLuxSolaris(), base.HealAreaAbility(). | abgeleitet |
 | HealSingleAbility(IAction, out IAction?) | Asks in this order: TryRekindle(), base.HealSingleAbility(). | abgeleitet |
 | HealSingleGCD(out IAction?) | Asks in this order: PhysickPvE, base.HealSingleGCD(). | abgeleitet |
 | IfritTime(out IAction?) | Asks in this order: SummonIfritIiPvE, SummonIfritPvE, SummonRubyPvE. | abgeleitet |
 | InBurstDemi | The summon that carries the burst stands: Solar Bahamut, below its level Demi-Bahamut, below that Dreadwyrm Trance - Astral Flow is Deathflare in both, which is what InBahamut reads. | **verlässlich** |
-| LuxSolarisDecision(bool, out string) | Whether Lux Solaris should go out now - concept 01, "Wann Lux Solaris zündet", asked in its order: prohibitions, the radius, the heal landing in full, a member in danger, and the expiry of Refulgent Lux. | beschrieben |
+| LuxSolarisDecision(bool, out string) | Whether Lux Solaris should go out now - concept 01, "Wann Lux Solaris zündet", asked in its order: prohibitions, the radius, the heal landing in full, a member in danger, and the expiry of Refulgent Lux. | 1× bestätigt |
 | Missing(IBattleChara) | = member.MaxHp \> member.CurrentHp ? member.MaxHp - member.CurrentHp : 0 | abgeleitet |
 | MoveForwardGCD(out IAction?) | Asks in this order: CrimsonCyclonePvE, base.MoveForwardGCD(). | abgeleitet |
-| MovingPastGrace | Ignore stutter-steps / slidecast adjustments. | beschrieben |
-| NoteSummonHold(string) | Counted only while the summon is actually due, so a hold reason that stands between demis does not add up. | beschrieben |
+| MovingPastGrace | Ignore stutter-steps / slidecast adjustments. | 1× bestätigt |
+| NoteSummonHold(string) | Counted only while the summon is actually due, so a hold reason that stands between demis does not add up. | 1× bestätigt |
 | PhaseBookText(SearingPhase) | = SearingPhaseHeld(phase) ? "held" : SearingPhaseSeen(phase) ? "seen once" : "free" | abgeleitet |
 | PreciousBrillianceTime(out IAction?) | Asks in this order: RubyCatastrophePvE, EmeraldCatastrophePvE, TopazCatastrophePvE, RubyDisasterPvE, EmeraldDisasterPvE, TopazDisasterPvE, RubyOutburstPvE, EmeraldOutburstPvE, TopazOutburstPvE. | abgeleitet |
 | ProtectiveAbility(IAction, out IAction?) | Asks in this order: RadiantAegisPvE, base.ProtectiveAbility(). | abgeleitet |
-| RadiantAegisAheadOfRaidwide | BMRRaidwideIn is already the earliest of BMR's timeline/hints/generic raidwide predictions, so unlike the raw BMRDamageIn/BMRDamageType pair this can't fire on a tankbuster meant for someone else. | beschrieben |
-| RadiantAegisDueBeforeDemi | Radiant Aegis "can only be executed while Carbuncle is summoned" (effect text), and a demi replaces Carbuncle for its 15 s. | beschrieben |
+| RadiantAegisAheadOfRaidwide | BMRRaidwideIn is already the earliest of BMR's timeline/hints/generic raidwide predictions, so unlike the raw BMRDamageIn/BMRDamageType pair this can't fire on a tankbuster meant for someone else. | 1× bestätigt |
+| RadiantAegisDueBeforeDemi | Radiant Aegis "can only be executed while Carbuncle is summoned" (effect text), and a demi replaces Carbuncle for its 15 s. | 1× bestätigt |
 | RaiseGCD(out IAction?) | Asks in this order: ResurrectionPvE, base.RaiseGCD(). | abgeleitet |
-| SearingFlashBelongsToThisBuff | Concept 01, SMN, "Searing Flash vor dem Ende von Ruby's Glimmer" (A1437): whether Searing Light, anyone's, stands and no demi comes before it ends. | beschrieben |
-| SearingLightAgainstSummon() | Where the last Searing Light landed against the last big summon, from the actions the server confirmed. | beschrieben |
-| SearingLightComesInThisDemi | Concept 12, "Kommt der Buff erst in der laufenden Demi zurück": whether Searing Light goes later in the demi that stands, so that Enkindle and Astral Flow wait for it - 2500 potency in Solar, of which the buff adds 125. | beschrieben |
-| SearingLightWindowOpen | Concept 12, "Mehrere Beschwörer: das Zündfenster" and "Läuft Solar dem Buff davon": whether Searing Light may go now. | beschrieben |
+| SearingFlashBelongsToThisBuff | Concept 01, SMN, "Searing Flash vor dem Ende von Ruby's Glimmer" (A1437): whether Searing Light, anyone's, stands and no demi comes before it ends. | 1× bestätigt |
+| SearingLightAgainstSummon() | Where the last Searing Light landed against the last big summon, from the actions the server confirmed. | 1× bestätigt |
+| SearingLightComesInThisDemi | Concept 12, "Kommt der Buff erst in der laufenden Demi zurück": whether Searing Light goes later in the demi that stands, so that Enkindle and Astral Flow wait for it - 2500 potency in Solar, of which the buff adds 125. | 1× bestätigt |
+| SearingLightWindowOpen | Concept 12, "Mehrere Beschwörer: das Zündfenster" and "Läuft Solar dem Buff davon": whether Searing Light may go now. | 1× bestätigt |
 | ShouldHoldRaiseSwift | = (HasSwift \|\| IsLastAction(ActionID.SwiftcastPvE)) && MergedStatus.HasFlag(AutoStatus.Raise) | abgeleitet |
 | ShouldSwiftcastForMovement() | True when Swiftcast should be used now to keep casting while moving: it is ready for that, Slipstream or Ruby Rite is waiting, and either the setting puts Swiftcast first or no other instant covers the movement. | beschrieben |
-| SlipstreamMissesSearingLight | Concept 12, "Was in die Restzeit von Searing Light noch hineingeht" (A1436): whether Searing Light, anyone's, still covers the next GCD but ends before a Slipstream cast now would land. | beschrieben |
-| SolarOutrunsSearingLight | Concept 12, "Läuft Solar dem Buff davon" (A1330): whether the burst summon comes round before Searing Light does. | beschrieben |
+| SlipstreamMissesSearingLight | Concept 12, "Was in die Restzeit von Searing Light noch hineingeht" (A1436): whether Searing Light, anyone's, still covers the next GCD but ends before a Slipstream cast now would land. | 1× bestätigt |
+| SolarOutrunsSearingLight | Concept 12, "Läuft Solar dem Buff davon" (A1330): whether the burst summon comes round before Searing Light does. | 1× bestätigt |
 | StatusEndsBefore(StatusID, float) | True when the player has the status from himself and it ends in less than the given seconds; false when he does not have it. | beschrieben |
-| SummonHeldSecondsNow | The time held this fight, including a hold that is still running. | beschrieben |
+| SummonHeldSecondsNow | The time held this fight, including a hold that is still running. | 1× bestätigt |
 | SummonPrimals(out IAction?) | Asks in this order: TitanTime(), IfritTime(), TitanTime(), GarudaTime(), IfritTime(), TitanTime(), IfritTime(), GarudaTime(), TitanTime(), IfritTime(), GarudaTime(), TitanTime(). | abgeleitet |
 | SwiftcastReadyForMovement | True when Swiftcast may go for movement: the setting is on, the player has been moving in combat for more than about 1.5 s, and Swiftcast is learned, enabled, ready and not already active. | beschrieben |
 | TitanTime(out IAction?) | Asks in this order: SummonTitanIiPvE, SummonTitanPvE, SummonTopazPvE. | abgeleitet |
-| TraceSearingLight() | Writes for each own Searing Light the phase it went in, where it lies against the last big summon and how long it had been ready. A GCD late, when the actions the server confirmed are on record. | beschrieben |
+| TraceSearingLight() | Writes for each own Searing Light the phase it went in, where it lies against the last big summon and how long it had been ready. A GCD late, when the actions the server confirmed are on record. | 1× bestätigt |
 | TryLuxSolaris(bool, out IAction?) | Asks in this order: LuxSolarisDecision(), LuxSolarisPvE. | abgeleitet |
-| TryRekindle(out IAction?) | Lowest percentage first, and the caster himself when there is nobody else. | beschrieben |
+| TryRekindle(out IAction?) | Lowest percentage first, and the caster himself when there is nobody else. | 1× bestätigt |
 | UpdateInfo() | Runs the base's update and then writes the player's own uses of Searing Light to the trace. | beschrieben |
 | UseFillers(out IAction?) | Asks in this order: RuinIvPvE, BrandOfPurgatoryPvE, UmbralFlarePvE, AstralFlarePvE, OutburstPvE, FountainOfFirePvE, UmbralImpulsePvE, AstralImpulsePvE, RuinIiiPvE, RuinIiPvE, RuinPvE. | abgeleitet |
 | UsePrimalFollowUps(out IAction?) | Asks in this order: PreciousBrillianceTime(), GemshineTime(), SlipstreamPvE, CrimsonCyclonePvE, CrimsonStrikePvE, PreciousBrillianceTime(), GemshineTime(), AetherchargePvE, RuinIvPvE. | abgeleitet |
@@ -199,8 +199,8 @@ Base of the Summoner rotations: exposes the job gauge, summon and attunement tim
 |---|---|---|
 | AetherFlags | = JobGauge.AetherFlags | abgeleitet |
 | AetherflowStacks | = JobGauge.AetherflowStacks | abgeleitet |
-| AllSearingPhasesHeld | Is every burst phase held by somebody who keeps coming back? | beschrieben |
-| AnotherSummonerInParty | Is there another Summoner in the party who could cast Searing Light? | beschrieben |
+| AllSearingPhasesHeld | Is every burst phase held by somebody who keeps coming back? | 1× bestätigt |
+| AnotherSummonerInParty | Is there another Summoner in the party who could cast Searing Light? | 1× bestätigt |
 | AnyPrimalReady | = IsIfritReady \|\| IsGarudaReady \|\| IsTitanReady | abgeleitet |
 | AttunementCount | = JobGauge.AttunementCount | abgeleitet |
 | AttunementTimerRemaining | = JobGauge.AttunementTimerRemaining | abgeleitet |
@@ -212,10 +212,10 @@ Base of the Summoner rotations: exposes the job gauge, summon and attunement tim
 | BahamutBurst | True while burst is allowed, Searing Light is enabled and a big summon is out: any of the three once Solar Bahamut is learned, only Bahamut before that, and always before Summon Bahamut is learned. | beschrieben |
 | BigSummonOnButton | Returns the phase the big summon button currently stands for: Solar Bahamut, Phoenix or Bahamut; None when it shows anything else. | beschrieben |
 | BigSummonOnGauge | = SummonSolarBahamutPvE.EnoughLevel && IsSolarBahamutReady ? SearingPhase.Solar : JobGauge.IsPhoenixReady ? SearingPhase.Phoenix : SearingPhase.Bahamut | abgeleitet |
-| BookSlot(SearingPhase) | Where a phase is booked. | beschrieben |
-| BurstPhaseHeldByAnother | Did somebody else's Searing Light stand at any time in the own last burst window (Solar Bahamut, below its level Demi-Bahamut), or does it stand in the current one? | beschrieben |
+| BookSlot(SearingPhase) | Where a phase is booked. | 1× bestätigt |
+| BurstPhaseHeldByAnother | Did somebody else's Searing Light stand at any time in the own last burst window (Solar Bahamut, below its level Demi-Bahamut), or does it stand in the current one? | 1× bestätigt |
 | CanBurst | = MergedStatus.HasFlag(AutoStatus.Burst) && SearingLightPvE.IsEnabled | abgeleitet |
-| CheckDemiNames(SearingPhase) | Holds the names gauge and button gave in the slot ahead of the summon against the demi that came. | beschrieben |
+| CheckDemiNames(SearingPhase) | Holds the names gauge and button gave in the slot ahead of the summon against the demi that came. | 1× bestätigt |
 | CurrentSearingPhase | = InPhoenix ? SearingPhase.Phoenix : InBahamut ? SearingPhase.Bahamut : InSolarBahamut ? SearingPhase.Solar : SearingPhase.None | abgeleitet |
 | DisplayBaseStatus() | Draws the Summoner's summon and attunement timers, Aetherflow, which primals and big summons are ready or active, and button replacements as ImGui text. | beschrieben |
 | EmeraldAttunement | = JobGauge.AttunementType == SummonAttunement.Garuda && JobGauge.AttunementCount \> 0 | abgeleitet |
@@ -224,7 +224,7 @@ Base of the Summoner rotations: exposes the job gauge, summon and attunement tim
 | HasAetherflowStacks | = JobGauge.HasAetherflowStacks | abgeleitet |
 | HasAnyAttunement | = EmeraldAttunement \|\| RubyAttunement \|\| TopazAttunement | abgeleitet |
 | HasAnyFavor | = HasGarudaFavor \|\| HasIfritFavor \|\| HasTitanFavor | abgeleitet |
-| HasAnySearingLight | Is a Searing Light on the player at all, no matter who cast it? | beschrieben |
+| HasAnySearingLight | Is a Searing Light on the player at all, no matter who cast it? | 1× bestätigt |
 | HasCrimsonStrike | = StatusHelper.PlayerHasStatus(true, StatusID.CrimsonStrikeReady\_4403) | abgeleitet |
 | HasFurtherRuin | = StatusHelper.PlayerHasStatus(true, StatusID.FurtherRuin\_2701) | abgeleitet |
 | HasGarudaFavor | = StatusHelper.PlayerHasStatus(true, StatusID.GarudasFavor) | abgeleitet |
@@ -239,10 +239,10 @@ Base of the Summoner rotations: exposes the job gauge, summon and attunement tim
 | InPhoenix | = Service.GetAdjustedActionId(ActionID.AstralFlowPvE) == ActionID.RekindlePvE | abgeleitet |
 | InSolar | = DataCenter.PlayerSyncedLevel() == 100 ? !InBahamut && !InPhoenix && InSolarBahamut : InBahamut && !InPhoenix | abgeleitet |
 | InSolarBahamut | = Service.GetAdjustedActionId(ActionID.AstralFlowPvE) == ActionID.SunflarePvE | abgeleitet |
-| IsBahamutReady | Does the gauge name Demi-Bahamut as the next big summon? Dalamud's own answer only reads the Phoenix bit and so says yes while the gauge names Solar Bahamut ahead of Demi-Bahamut. | beschrieben |
+| IsBahamutReady | Does the gauge name Demi-Bahamut as the next big summon? Dalamud's own answer only reads the Phoenix bit and so says yes while the gauge names Solar Bahamut ahead of Demi-Bahamut. | 1× bestätigt |
 | IsGarudaReady | = JobGauge.IsGarudaReady | abgeleitet |
 | IsIfritReady | = JobGauge.IsIfritReady | abgeleitet |
-| IsPhoenixReady | Does the gauge name Demi-Phoenix as the next big summon? The Phoenix bit is also set while the gauge names the Solar Bahamut ahead of Phoenix, which Dalamud's own answer counts as Phoenix. | beschrieben |
+| IsPhoenixReady | Does the gauge name Demi-Phoenix as the next big summon? The Phoenix bit is also set while the gauge names the Solar Bahamut ahead of Phoenix, which Dalamud's own answer counts as Phoenix. | 1× bestätigt |
 | IsSolarBahamutReady | = JobGauge.AetherFlags.HasFlag((AetherFlags)8) \|\| JobGauge.AetherFlags.HasFlag((AetherFlags)12) | abgeleitet |
 | IsTitanReady | = JobGauge.IsTitanReady | abgeleitet |
 | MedicineType | = MedicineType.Intelligence | abgeleitet |
@@ -314,7 +314,7 @@ Base of the Summoner rotations: exposes the job gauge, summon and attunement tim
 | ModifySlipstreamPvE(ref ActionSetting) | Settings of the action SlipstreamPvE: sets ActionCheck, StatusNeed, StatusProvide, CreateConfig. | abgeleitet |
 | ModifySlipstreamPvP(ref ActionSetting) | Settings of the action SlipstreamPvP: sets CreateConfig, TargetStatusProvide. | abgeleitet |
 | ModifySummonBahamutPvE(ref ActionSetting) | Settings of the action SummonBahamutPvE: sets ActionCheck, UnlockedByQuestID. | abgeleitet |
-| ModifySummonBahamutPvP(ref ActionSetting) | Megaflare strikes the enemies around the place Demi-Bahamut appears at, so it goes where they stand. One is enough by default: a full gauge that waits for a third enemy charges no further (concept 25, "PvP: Limit Break", A1496). | beschrieben |
+| ModifySummonBahamutPvP(ref ActionSetting) | Megaflare strikes the enemies around the place Demi-Bahamut appears at, so it goes where they stand. One is enough by default: a full gauge that waits for a third enemy charges no further (concept 25, "PvP: Limit Break", A1496). | 1× bestätigt |
 | ModifySummonCarbunclePvE(ref ActionSetting) | Settings of the action SummonCarbunclePvE: sets ActionCheck. | abgeleitet |
 | ModifySummonEmeraldPvE(ref ActionSetting) | Settings of the action SummonEmeraldPvE: sets StatusProvide, ActionCheck. | abgeleitet |
 | ModifySummonGarudaIiPvE(ref ActionSetting) | Settings of the action SummonGarudaIiPvE: sets ActionCheck. | abgeleitet |
@@ -340,15 +340,15 @@ Base of the Summoner rotations: exposes the job gauge, summon and attunement tim
 | ModifyUmbralImpulsePvE(ref ActionSetting) | Settings of the action UmbralImpulsePvE: sets ActionCheck. | abgeleitet |
 | ModifyWyrmwavePvE(ref ActionSetting) | Settings of the action WyrmwavePvE: changes nothing. | abgeleitet |
 | MountainBusterPvEReady | = Service.GetAdjustedActionId(ActionID.AstralFlowPvE) == ActionID.MountainBusterPvE\_25836 | abgeleitet |
-| NextBigSummonIsBurst | Is the next big summon the burst one - Solar Bahamut where it exists, Demi-Bahamut below? | beschrieben |
+| NextBigSummonIsBurst | Is the next big summon the burst one - Solar Bahamut where it exists, Demi-Bahamut below? | 1× bestätigt |
 | NoAttunement | = !RubyAttunement && !EmeraldAttunement && !TopazAttunement | abgeleitet |
 | NoElementalSummon | = JobGauge.AttunementType == SummonAttunement.None && !InPhoenix && !InBahamut && !InSolarBahamut | abgeleitet |
 | NoPrimalReady | = !IsIfritReady && !IsGarudaReady && !IsTitanReady | abgeleitet |
 | Raise | = ResurrectionPvE | abgeleitet |
 | ReturnSummon | = JobGauge.ReturnSummon | abgeleitet |
 | RubyAttunement | = JobGauge.AttunementType == SummonAttunement.Ifrit && JobGauge.AttunementCount \> 0 | abgeleitet |
-| SearingPhaseHeld(SearingPhase) | Was this phase occupied by a foreign Searing Light the last two times? | beschrieben |
-| SearingPhaseSeen(SearingPhase) | Was this phase occupied the last time - one sighting, not yet a pattern? For the rotation status, so the tester can see what the rule decides from. | beschrieben |
+| SearingPhaseHeld(SearingPhase) | Was this phase occupied by a foreign Searing Light the last two times? | 1× bestätigt |
+| SearingPhaseSeen(SearingPhase) | Was this phase occupied the last time - one sighting, not yet a pattern? For the rotation status, so the tester can see what the rule decides from. | 1× bestätigt |
 | SummonPhoenixPvEReady | = Service.GetAdjustedActionId(ActionID.SummonBahamutPvE) == ActionID.SummonPhoenixPvE | abgeleitet |
 | SummonTime | = SummonTimeRaw - DataCenter.DefaultGCDRemain | abgeleitet |
 | SummonTimeEndAfter(float) | = SummonTime \<= time | abgeleitet |
@@ -358,10 +358,10 @@ Base of the Summoner rotations: exposes the job gauge, summon and attunement tim
 | TitanActive | = JobGauge.AttunementType == SummonAttunement.Titan | abgeleitet |
 | TopazAttunement | = JobGauge.AttunementType == SummonAttunement.Titan && JobGauge.AttunementCount \> 0 | abgeleitet |
 | UpdateInfo() | Runs the base's update and then the record of the summon phases in which another Summoner's Searing Light was up. | beschrieben |
-| UpdateSearingPhaseBook() | Keeps the phase book, watching each phase over its whole length and judging it once, on leaving it. | beschrieben |
+| UpdateSearingPhaseBook() | Keeps the phase book in combat and clears it outside. | beschrieben |
 
 ## SummonerRotation.SearingPhase
 
-Which burst phase the Summoner is standing in, if any. Kinds, not positions: Solar occupies two of the four demi slots in a cycle, and whoever holds it holds both. (beschrieben)
+Which burst phase the Summoner is standing in, if any. Kinds, not positions: Solar occupies two of the four demi slots in a cycle, and whoever holds it holds both. (1× bestätigt)
 
 [SummonerRotation.Universal.cs](../../RotationSolver/Rotations/Magical/Summoner/SummonerRotation.Universal.cs)

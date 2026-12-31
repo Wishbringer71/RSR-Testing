@@ -15,6 +15,11 @@ public static partial class Watcher
 {
 	// Concept 03, "Zielart ohne Tank und Heiler" (A541, A582): an enemy's damage on the player, the party members and the
 	// player's own objects, and its heals on other enemies, into its danger per second.
+	/// <summary>
+	/// Adds an enemy's damage on the player, party members and the player's own objects, and its heals on other
+	/// enemies, to its danger per second. Also notes the hit bursts on the player and his objects, every hit on a
+	/// member for the floor of heals over time, and in the Crucible what the player takes, nullifies or evades.
+	/// </summary>
 	private static void RecordEnemyDanger(ActionEffectSet set, IBattleChara source, IBattleChara player)
 	{
 		foreach (var effect in set.TargetEffects)
@@ -224,6 +229,11 @@ public static partial class Watcher
 	// and raids still did (A334).
 	// A818: whether an enemy's packet dealt damage to the player - the fight's proof that he is attacked, not only held. And
 	// the hit a marker on him announced, for the movement lock (A1338).
+	/// <summary>
+	/// Notes in combat that an enemy's action dealt damage to the player: proof for this fight that he is attacked, not
+	/// only held. Any such hit but an auto-attack is also noted as the hit a marker on him announced, for the movement
+	/// lock.
+	/// </summary>
 	private static void NoteHitOnPlayer(ActionEffectSet set, IBattleChara player)
 	{
 		if (!DataCenter.InCombat || !IsHostileSource(set))
@@ -302,6 +312,11 @@ public static partial class Watcher
 	// What a set did to stuns, target by target, for StunWatch: a stun put on, a stun the game reports as
 	// fully resisted, one it reports as without effect while a longer stun runs, and damage - an action that
 	// stunned before and now only damages has met immunity.
+	/// <summary>
+	/// Passes to StunWatch what a set did to stuns, target by target: a stun put on, one fully resisted, or damage,
+	/// with whether the game reported a stun as without effect because a longer one runs; an action that stunned before
+	/// and now only damages has met immunity. Notes Nightmare put on or resisted for NightmareWatch as well.
+	/// </summary>
 	private static void ObserveStuns(ActionEffectSet set)
 	{
 		if (set.Action is not { } action || set.TargetEffects.Length == 0)

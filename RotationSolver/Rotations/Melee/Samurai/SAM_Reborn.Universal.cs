@@ -106,10 +106,9 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 	}
 
 	/// <summary>
-	/// Whether Higanbana may go on the enemy you attack at all. Where it may not - several enemies, or one that falls before
-	/// the damage over time pays - neither Meikyo Shisui nor Ogi Namikiri waits for it (concept 01, "Meikyo Shisui und
-	/// Higanbana", A1292). A boss falls too: only in high-end duties, where a change of phase cuts the estimate short, does
-	/// it take a boss about to die (A1483).
+	/// Checks whether Higanbana may go on the enemy you attack: not on several enemies under that option, nor, outside
+	/// high-end duties, on one that falls before it pays. High-end duties, where a phase change cuts the estimate
+	/// short, bar only an enemy counted as dying. Otherwise Meikyo Shisui and Ogi Namikiri do not wait for it.
 	/// </summary>
 	private bool HiganbanaComes => HiganbanaPvE.IsEnabled && HiganbanaPvE.EnoughLevel
 		&& (!HiganbanaTargets || NumberOfAllHostilesInRange < 2)

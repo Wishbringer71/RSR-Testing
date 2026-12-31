@@ -34,23 +34,10 @@ public partial class CustomRotation
 			|| (alsoDanger && AreaHitOnMe && AreaDefenseDanger(out _));
 
 	/// <summary>
-	/// True when a status will expire before a predicted BMR event lands, so it should be refreshed
-	/// now rather than on cooldown. The 0.6s floor matches StateUpdater's own guards. Always false
-	/// when BMR is inactive or UseBmrTimeline is off.
+	/// True when a status ends before a predicted BossModReborn event no further away than its duration, and a press
+	/// now still arrives in time: refresh it now. False while a small listed cast is the predicted raidwide and the
+	/// reserve would be spent (noted). Always false when BossModReborn is inactive or UseBmrTimeline is off.
 	/// </summary>
-	/// <param name="predictedIn">One of the BMR*In values: seconds until the predicted event.</param>
-	/// <param name="statusDuration">The status's own duration, in seconds.</param>
-	/// <param name="statusFromSelf">Whether the status is read on the player rather than the target.</param>
-	/// <param name="target">Null for a self status, the enemy for a debuff.</param>
-	/// <param name="action">
-	/// The action this refresh would spend, when the caller can name it. Read by the hold below: an
-	/// action with a charge to spare, or with its next charge back before the predicted event, is not
-	/// held, because the reserve A9 protects is not at risk. Troubadour, Tactician and Shield Samba pass
-	/// theirs and have one charge, so their reserve is always real. Radiant Aegis has two from level 88
-	/// ("Enhanced Radiant Aegis [480]: Maximum Charges: 2") and is not passed: the option's own text has
-	/// it wait for the bigger hit instead of being spent on the small one.
-	/// </param>
-	/// <param name="statusIDs">The status or statuses whose remaining time decides the refresh.</param>
 	public static bool BMRShouldRefreshBefore(float predictedIn, float statusDuration, bool statusFromSelf, IBattleChara? target, IBaseAction? action, params StatusID[] statusIDs)
 	{
 		if (!Service.Config.UseBmrTimeline || !BMRActive || predictedIn > statusDuration

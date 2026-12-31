@@ -25,6 +25,9 @@ internal static class DotOnParty
 	// One instance of a status: the same status from two enemies is two. Late: first seen on a member the update before
 	// did not watch - he joined, or the record was reset -, so when it began is unknown and its end teaches no lifetime.
 	// Last: the last update that still saw it.
+	/// <summary>
+	/// Names one instance of a status: the member, the status and its source - the same status from two enemies is two.
+	/// </summary>
 	private readonly record struct Instance(uint Member, uint Status, uint Source);
 
 	/// <summary>
@@ -427,7 +430,11 @@ internal static class DotOnParty
 		return ((Job)member.ClassJob.RowId).ToString();
 	}
 
-	/// <summary>Whether every enemy damage over time on <paramref name="member"/> is one Esuna clears.</summary>
+	/// <summary>
+	/// True when every enemy damage over time on member is one Esuna is about to clear: dispellable, with enough time
+	/// left, and borne by no other party member - one that is stays with the heal over time. True as well when he
+	/// carries none.
+	/// </summary>
 	internal static bool OnlyDispellable(IBattleChara member)
 	{
 		foreach (ref readonly var status in member.GetStatuses())
@@ -647,6 +654,10 @@ internal static class DotOnParty
 	}
 
 	// Called under the store's gate.
+	/// <summary>
+	/// Returns the learned reading of a status in an area and creates empty entries for area and status where none is
+	/// stored, so it writes to the store. Called under the store's gate.
+	/// </summary>
 	private static DotReading Reading(uint area, uint status)
 	{
 		if (!OtherConfiguration.DotOnParty.TryGetValue(area, out var known))

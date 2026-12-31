@@ -179,7 +179,7 @@ Base of the settings rows: binds one property of Configs to its name, descriptio
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Bulleted(string) | A bulleted description broken at the readable line length; BulletText would run it on in one line (A654). | beschrieben |
+| Bulleted(string) | A bulleted description broken at the readable line length; BulletText would run it on in one line (A654). | 1× bestätigt |
 | Command | Returns the chat command that sets this setting to its default value (not its current one); the value is left out when it formats to nothing. | beschrieben |
 | ControlId | = \_controlId ??= $"##Config\_{ID}{GetHashCode()}" | abgeleitet |
 | CreateGetter\`1(PropertyInfo) | Returns a typed delegate reading the property from a Configs, so no reflection runs per frame; null if it has no getter, is not declared on Configs or is not exactly of type T. | beschrieben |

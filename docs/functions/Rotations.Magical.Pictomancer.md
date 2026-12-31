@@ -163,8 +163,8 @@ Rotation "Reborn". (abgeleitet)
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | Asks in this order: StarryMusePvE, StrikingMusePvE, SubtractivePalettePvE, WingedMusePvE, FangedMusePvE, RetributionOfTheMadeenPvE, MogOfTheAgesPvE, StrikingMusePvE, base.AttackAbility(), FangedMusePvE, PomMusePvE, WingedMusePvE … | abgeleitet |
 | BurstMedicineWindow | = HasStarryMuse | abgeleitet |
-| CountDownAction(float) | Defines logic for actions to take during the countdown before combat starts. | beschrieben |
-| CreaturesWaitForStarry | The portrait and the last charge of the muses go under Starry Muse, where the raid buffs lie too (concept 01, "PCT", A1476), while it is no further off than the recast the portraits share. | beschrieben |
+| CountDownAction(float) | Defines logic for actions to take during the countdown before combat starts. | 1× bestätigt |
+| CreaturesWaitForStarry | The portrait and the last charge of the muses go under Starry Muse, where the raid buffs lie too (concept 01, "PCT", A1476), while it is no further off than the recast the portraits share. | 1× bestätigt |
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: TemperaCoatPvE, TemperaGrassaPvE, UseAddle(), base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: TemperaCoatPvE, UseAddle(), base.DefenseSingleAbility(). | abgeleitet |
 | DrawMotifs(out IAction?) | Asks in this order: PomMotifPvE, WingMotifPvE, ClawMotifPvE, MawMotifPvE, HammerMotifPvE, StarrySkyMotifPvE, RainbowDripPvE, StarrySkyMotifPvE, PomMotifPvE, WingMotifPvE, ClawMotifPvE, MawMotifPvE, HammerMotifPvE. | abgeleitet |
@@ -189,42 +189,42 @@ Base of the Pictomancer rotations: exposes paint, palette, canvas and creature f
 |---|---|---|
 | AeroIiInGreenPvEReady | = Service.GetAdjustedActionId(ActionID.FireIiInRedPvE) == ActionID.AeroIiInGreenPvE && !HasSubtractivePalette | abgeleitet |
 | AeroInGreenPvEReady | = Service.GetAdjustedActionId(ActionID.FireInRedPvE) == ActionID.AeroInGreenPvE && !HasSubtractivePalette | abgeleitet |
-| CanvasFlags | Which canvas flags are present. Pom = 1, Wing = 2, Claw = 4, Maw = 8, Weapon = 0x10, Landscape = 0x20, these are the motif flags | beschrieben |
+| CanvasFlags | Which canvas flags are present. Pom = 1, Wing = 2, Claw = 4, Maw = 8, Weapon = 0x10, Landscape = 0x20, these are the motif flags | 1× bestätigt |
 | ClawedMusePvEReady | = Service.GetAdjustedActionId(ActionID.LivingMusePvE) == ActionID.ClawedMusePvE | abgeleitet |
 | ClawMotifPvEReady | = Service.GetAdjustedActionId(ActionID.CreatureMotifPvE) == ActionID.ClawMotifPvE | abgeleitet |
-| CreatureFlags | Which creature flags are present. Pom = 1, Wings = 2, Claw = 4, MooglePortait = 0x10, MadeenPortrait = 0x20, these are the small paintings above Maw/Pom | beschrieben |
-| CreatureMotifDrawn | Creature Motif Stack | beschrieben |
+| CreatureFlags | Which creature flags are present. Pom = 1, Wings = 2, Claw = 4, MooglePortait = 0x10, MadeenPortrait = 0x20, these are the small paintings above Maw/Pom | 1× bestätigt |
+| CreatureMotifDrawn | True while a creature motif is drawn on the canvas. | beschrieben |
 | DisplayBaseStatus() | Draws the Pictomancer gauge, motif and muse flags, statuses and stacks, and which button replacements are active, as ImGui text. | beschrieben |
 | FangedMusePvEReady | = Service.GetAdjustedActionId(ActionID.LivingMusePvE) == ActionID.FangedMusePvE | abgeleitet |
 | HammerBrushPvEReady | = Service.GetAdjustedActionId(ActionID.HammerStampPvE) == ActionID.HammerBrushPvE | abgeleitet |
 | HammerMotifPvEReady | = Service.GetAdjustedActionId(ActionID.WeaponMotifPvE) == ActionID.HammerMotifPvE | abgeleitet |
-| HammerStacks | Holds the remaining amount of HammerTime stacks | beschrieben |
+| HammerStacks | Holds the remaining amount of HammerTime stacks | 1× bestätigt |
 | HasAetherhues | Indicates if the player has Aetherhues. | **verlässlich** |
-| HasAetherhues2 | Indicates if the player has Aetherhues II. | beschrieben |
-| HasHammerTime | Indicates if the player has Hammer Time. | beschrieben |
-| HasHyperphantasia | Indicates if the player has Hyperphantasia. | beschrieben |
-| HasMonochromeTones | Indicates if the player has Monochrome Tones. | beschrieben |
+| HasAetherhues2 | Indicates if the player has Aetherhues II. | 1× bestätigt |
+| HasHammerTime | Indicates if the player has Hammer Time. | 1× bestätigt |
+| HasHyperphantasia | Indicates if the player has Hyperphantasia. | 1× bestätigt |
+| HasMonochromeTones | Indicates if the player has Monochrome Tones. | 1× bestätigt |
 | HasRainbowBright | Indicates if the player has Rainbow Bright. | **verlässlich** |
-| HasStarryMuse | Indicates if the player has Starry Muse. | beschrieben |
-| HasStarstruck | Indicates if the player has Rainbow Bright. | beschrieben |
-| HasSubtractivePalette | Indicates if the player has Subtractive Palette. | beschrieben |
-| HasSubtractiveSpectrum | Indicates if the player has Subtractive Spectrum. | beschrieben |
-| HolyHealsPvP | Whether a charge of Holy in White and Comet in Black, which they share, goes to the healing: at least the cure Holy in White states is missing (concept 25, "PvP: Jobs", A1508). | beschrieben |
-| IsClawMotifReady | Is Claw Motif ready | beschrieben |
-| IsClawMuseReady | Is Pom ready | beschrieben |
-| IsHammerMuseReady | Is Hammer ready | beschrieben |
-| IsMawMotifReady | Is Maw Motif ready | beschrieben |
-| IsMawMuseReady | Is Maw ready | beschrieben |
-| IsPomMotifReady | Is Pom Motif ready | beschrieben |
-| IsPomMuseReady | Is Wing ready | beschrieben |
-| IsStarryMuseReady | Is Starry ready | beschrieben |
-| IsWingMotifReady | Is Wing Motif ready | beschrieben |
-| IsWingMuseReady | Is Claw ready | beschrieben |
-| LandscapeMotifDrawn | Landscape Motif Stack | beschrieben |
-| Level100 | Determines if player is max level or not | beschrieben |
-| MadeenPortraitReady | Madeen Portrait Stack | beschrieben |
+| HasStarryMuse | Indicates if the player has Starry Muse. | 1× bestätigt |
+| HasStarstruck | True while the player has Starstruck. | beschrieben |
+| HasSubtractivePalette | Indicates if the player has Subtractive Palette. | 1× bestätigt |
+| HasSubtractiveSpectrum | Indicates if the player has Subtractive Spectrum. | 1× bestätigt |
+| HolyHealsPvP | Whether a charge of Holy in White and Comet in Black, which they share, goes to the healing: at least the cure Holy in White states is missing (concept 25, "PvP: Jobs", A1508). | 1× bestätigt |
+| IsClawMotifReady | Is Claw Motif ready | 1× bestätigt |
+| IsClawMuseReady | True while the canvas holds the Claw motif, so Clawed Muse can be used. | beschrieben |
+| IsHammerMuseReady | Is Hammer ready | 1× bestätigt |
+| IsMawMotifReady | Is Maw Motif ready | 1× bestätigt |
+| IsMawMuseReady | Is Maw ready | 1× bestätigt |
+| IsPomMotifReady | Is Pom Motif ready | 1× bestätigt |
+| IsPomMuseReady | True while the canvas holds the Pom motif, so Pom Muse can be used. | beschrieben |
+| IsStarryMuseReady | Is Starry ready | 1× bestätigt |
+| IsWingMotifReady | Is Wing Motif ready | 1× bestätigt |
+| IsWingMuseReady | True while the canvas holds the Wing motif, so Winged Muse can be used. | beschrieben |
+| LandscapeMotifDrawn | True while the landscape motif is drawn on the canvas. | beschrieben |
+| Level100 | Determines if player is max level or not | 1× bestätigt |
+| MadeenPortraitReady | True while the Madeen portrait is ready to use. | beschrieben |
 | MawMotifPvEReady | = Service.GetAdjustedActionId(ActionID.CreatureMotifPvE) == ActionID.MawMotifPvE | abgeleitet |
-| MaxStrikingMuse | Number of max charges Striking Muse can have | beschrieben |
+| MaxStrikingMuse | Number of max charges Striking Muse can have | 1× bestätigt |
 | MedicineType | = MedicineType.Intelligence | abgeleitet |
 | ModifyAdventOfChocobastionPvP(ref ActionSetting) | Settings of the action AdventOfChocobastionPvP: sets CreateConfig. | abgeleitet |
 | ModifyAeroIiInGreenPvE(ref ActionSetting) | Settings of the action AeroIiInGreenPvE: sets ActionCheck, StatusProvide, CreateConfig. | abgeleitet |
@@ -295,11 +295,11 @@ Base of the Pictomancer rotations: exposes paint, palette, canvas and creature f
 | ModifyWingedMusePvP(ref ActionSetting) | Settings of the action WingedMusePvP: sets StatusNeed, MPOverride, StatusProvide, CreateConfig. | abgeleitet |
 | ModifyWingMotifPvE(ref ActionSetting) | Settings of the action WingMotifPvE: sets ActionCheck. | abgeleitet |
 | ModifyWingMotifPvP(ref ActionSetting) | Settings of the action WingMotifPvP: sets StatusNeed, MPOverride, StatusProvide, CreateConfig, IsFriendly. | abgeleitet |
-| MooglePortraitReady | Moogle Portrait Stack | beschrieben |
-| OtherMemberAttackedPvP | Whether an enemy has another living member in reach of Tempera Grassa as his target: two of its barriers take more than the one of Tempera Coat. | beschrieben |
-| Paint | Number of paint the player has. | beschrieben |
-| PaletteGauge | Tracks use of subjective pallete | beschrieben |
-| PaletteWantedPvP | Whether Subtractive Palette is to be on: for a charge of Comet in Black, which has no cast time, unless that charge goes to the healing; without a charge while standing, as its other spells have a cast time. | beschrieben |
+| MooglePortraitReady | True while the Moogle portrait is ready to use. | beschrieben |
+| OtherMemberAttackedPvP | Whether an enemy has another living member in reach of Tempera Grassa as his target: two of its barriers take more than the one of Tempera Coat. | 1× bestätigt |
+| Paint | Number of paint the player has. | 1× bestätigt |
+| PaletteGauge | Returns the current value of the Palette Gauge, which Subtractive Palette spends. | beschrieben |
+| PaletteWantedPvP | Whether Subtractive Palette is to be on: for a charge of Comet in Black, which has no cast time, unless that charge goes to the healing; without a charge while standing, as its other spells have a cast time. | 1× bestätigt |
 | PolishingHammerPvEReady | = Service.GetAdjustedActionId(ActionID.HammerStampPvE) == ActionID.PolishingHammerPvE | abgeleitet |
 | PomMotifPvEReady | = Service.GetAdjustedActionId(ActionID.CreatureMotifPvE) == ActionID.PomMotifPvE | abgeleitet |
 | PomMusePvEReady | = Service.GetAdjustedActionId(ActionID.LivingMusePvE) == ActionID.PomMusePvE | abgeleitet |
@@ -310,11 +310,11 @@ Base of the Pictomancer rotations: exposes paint, palette, canvas and creature f
 | StoneInYellowPvEReady | = Service.GetAdjustedActionId(ActionID.BlizzardInCyanPvE) == ActionID.StoneInYellowPvE && HasSubtractivePalette | abgeleitet |
 | StrikingMusePvEReady | = Service.GetAdjustedActionId(ActionID.SteelMusePvE) == ActionID.StrikingMusePvE | abgeleitet |
 | SubtractiveStacks | Holds the remaining amount of SubtractivePalette stacks | **verlässlich** |
-| TemperaCoatEndsPvP | Whether Tempera Coat runs out within a GCD: Tempera Grassa then turns what is left of it into a new barrier. | beschrieben |
+| TemperaCoatEndsPvP | Whether Tempera Coat runs out within a GCD: Tempera Grassa then turns what is left of it into a new barrier. | 1× bestätigt |
 | ThunderIiInMagentaPvEReady | = Service.GetAdjustedActionId(ActionID.BlizzardIiInCyanPvE) == ActionID.ThunderIiInMagentaPvE && HasSubtractivePalette | abgeleitet |
 | ThunderInMagentaPvEReady | = Service.GetAdjustedActionId(ActionID.BlizzardInCyanPvE) == ActionID.ThunderInMagentaPvE && HasSubtractivePalette | abgeleitet |
 | WaterIiInBluePvEReady | = Service.GetAdjustedActionId(ActionID.FireIiInRedPvE) == ActionID.WaterIiInBluePvE && !HasSubtractivePalette | abgeleitet |
 | WaterInBluePvEReady | = Service.GetAdjustedActionId(ActionID.FireInRedPvE) == ActionID.WaterInBluePvE && !HasSubtractivePalette | abgeleitet |
-| WeaponMotifDrawn | Weapon Motif Stack | beschrieben |
+| WeaponMotifDrawn | True while the weapon motif is drawn on the canvas. | beschrieben |
 | WingedMusePvEReady | = Service.GetAdjustedActionId(ActionID.LivingMusePvE) == ActionID.WingedMusePvE | abgeleitet |
 | WingMotifPvEReady | = Service.GetAdjustedActionId(ActionID.CreatureMotifPvE) == ActionID.WingMotifPvE | abgeleitet |

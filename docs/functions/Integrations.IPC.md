@@ -20,7 +20,7 @@ Holds the IPC functions BossModReborn offers for the Crucible: the preferred kin
 
 ## BMRInfo_IPCSubscriber
 
-Concept 03, "BossModReborn nach 7.5.8.39: RSR schaltet die KI für das Fenster ein" (A1614): BossMod's AI as a switch, and its settings for a while. Only the interface without presets has these; asked only there (BossModIpc.HasPresets). (beschrieben)
+Binds BossModReborn's IPC functions apart from timeline and plan: forced cast cancel, movement and longest cast time, AI navigation, on/off switch and movement mode, configuration and its temporary overrides, presets. Which of switch and presets exist depends on the version (BossModIpc.HasPresets). (beschrieben)
 
 [BMRInfo_IPCSubscriber.cs](../../RotationSolver/Integrations/IPC/BMRInfo_IPCSubscriber.cs)
 
@@ -40,7 +40,7 @@ Holds the IPC connection to BossModReborn's cooldown plan: the upcoming planned 
 | Dispose() | Removes the plan-changed subscription and the IPC bindings. | beschrieben |
 | GetUpcomingPlannedActions(float) | Asks BossMod for the actions planned within lookAheadSeconds; null when the call failed or gave no answer, which is not an empty plan (concept 03, "Eine geplante Aktion von BossMod verfällt mit ihrem Plan"). | beschrieben |
 | IsEnabled | = IPCSubscriber\_Common.IsReady("BossModReborn") | abgeleitet |
-| LogChange(string) | The plan is polled every few seconds: a line per poll pushed the lines that show a fault out of the log (concept 24, "Schreiben von Dateien: verweigert ist kein Fehler", A1233). The seconds left are not named; they change every poll. | beschrieben |
+| LogChange(string) | Writes a debug line to the plugin log unless it is the same as the last one written here. | beschrieben |
 | LogPlan(List\<BMRPlannedAction\>) | Writes the number and names of the planned actions to the debug log, only when the text differs from the last line logged. | **verlässlich** |
 | OnActionsChanged() | = \_actionsChangedCallback?.Invoke() | abgeleitet |
 | SubscribeActionsChanged(Action) | Registers the callback for BossModReborn's event that the plan changed, replacing an earlier one. Returns false, with nothing registered, when subscribing throws. | beschrieben |
@@ -59,27 +59,27 @@ Holds the IPC functions through which RSR reads BossModReborn's forecast: whethe
 
 ## BMRZones_Reflection
 
-BossModReborn's forbidden zones with their activation, read from its hints object (concept 03, "Bewegungssperre beim Wirken und die KI von BossMod", A652). The IPC names only the earliest zone anywhere ( Hints.ForbiddenZonesNextActivation), so a channel ended for a zone elsewhere; the hints carry each zone's shape and activation ( AIHints.ForbiddenZones, BossmodReborn 27be422). Any failure - BossMod absent, a field renamed, a shape that throws - gives null until BossMod is loaded anew, and the caller falls back to the IPC, which only lets go earlier, never later. (beschrieben)
+BossModReborn's forbidden zones with their activation, read from its hints object (concept 03, "Bewegungssperre beim Wirken und die KI von BossMod", A652). The IPC names only the earliest zone anywhere ( Hints.ForbiddenZonesNextActivation), so a channel ended for a zone elsewhere; the hints carry each zone's shape and activation ( AIHints.ForbiddenZones, BossmodReborn 27be422). Any failure - BossMod absent, a field renamed, a shape that throws - gives null until BossMod is loaded anew, and the caller falls back to the IPC, which only lets go earlier, never later. (1× bestätigt)
 
 [BMRZones_Reflection.cs](../../RotationSolver/Integrations/IPC/BMRZones_Reflection.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| ActivationAt(Vector3) | Seconds until the earliest of BossMod's forbidden zones that covers position turns active - zero or less when one is active now, float.MaxValue when none covers it; null when the zones cannot be read. | beschrieben |
+| ActivationAt(Vector3) | Seconds until the earliest of BossMod's forbidden zones that covers position turns active - zero or less when one is active now, float.MaxValue when none covers it; null when the zones cannot be read. | 1× bestätigt |
 | Resolve(object) | Looks up by reflection the BossMod fields and methods needed to read its forbidden zones and stores them. Returns false when one the zone query needs is missing or has another type; BossMod's own clock is optional. | beschrieben |
 
 ## BossModIpc
 
-Concept 03, "Bewegungssperre beim Wirken und die KI von BossMod", interface under a new name (A1593): BossModReborn renames every function after 7.5.8.39 from "BossMod." to "BossModReborn.". Bound to one name, RSR loses all of its predictions with the other, and that looks like a quiet fight. Dalamud may update a plugin while the game runs, so the name is asked again each frame and everything is bound anew when it changes. (beschrieben)
+Concept 03, "Bewegungssperre beim Wirken und die KI von BossMod", interface under a new name (A1593): BossModReborn renames every function after 7.5.8.39 from "BossMod." to "BossModReborn.". Bound to one name, RSR loses all of its predictions with the other, and that looks like a quiet fight. Dalamud may update a plugin while the game runs, so the name is asked again each frame and everything is bound anew when it changes. (1× bestätigt)
 
 [BossModIpc.cs](../../RotationSolver/Integrations/IPC/BossModIpc.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Answering() | The new name goes first: under the former one the original BossMod may answer. | beschrieben |
-| Bind(Type, SafeWrapper) | Binds the IPC fields of type to the current name and to every later one. | beschrieben |
-| HasPresets | BossMod still has presets; the version that renames its functions drops them. | beschrieben |
-| Update() | Follows a change of the name; true when everything was bound anew. | beschrieben |
+| Answering() | The new name goes first: under the former one the original BossMod may answer. | 1× bestätigt |
+| Bind(Type, SafeWrapper) | Binds the IPC fields of type to the current name and to every later one. | 1× bestätigt |
+| HasPresets | True while the interface is bound under BossMod's former name, whose versions still have presets; the version that renames its functions drops them. Also true when no BossMod answers, as the former name is the default. | beschrieben |
+| Update() | Follows a change of the name; true when everything was bound anew. | 1× bestätigt |
 
 ## ConfigIpc
 
@@ -142,7 +142,7 @@ Holds what all IPC connections share: whether another plugin is loaded, and the 
 
 ## MappingTheRealm_IPCSubscriber
 
-Concept 03, "Arenagrenzen ohne BossMod-Modul" (A1670): MappingTheRealm replaces vnavmesh. Its bridge for vnavmesh's channels leaves out Query.Mesh.IsPointOnMesh, so its own channels are asked (PunishXIV/MappingTheRealm ef0706ecf, TravelHost.NavigationEndpoints). (beschrieben)
+Concept 03, "Arenagrenzen ohne BossMod-Modul" (A1670): MappingTheRealm replaces vnavmesh. Its bridge for vnavmesh's channels leaves out Query.Mesh.IsPointOnMesh, so its own channels are asked (PunishXIV/MappingTheRealm ef0706ecf, TravelHost.NavigationEndpoints). (1× bestätigt)
 
 [MappingTheRealm_IPCSubscriber.cs](../../RotationSolver/Integrations/IPC/MappingTheRealm_IPCSubscriber.cs)
 
@@ -153,7 +153,7 @@ Concept 03, "Arenagrenzen ohne BossMod-Modul" (A1670): MappingTheRealm replaces 
 
 ## Navmesh_IPCSubscriber
 
-Concept 03, "Arenagrenzen ohne BossMod-Modul" (A934): vnavmesh's mesh, built from the zone's collision, says whether a landing point has floor under it (awgil/ffxiv\_navmesh 38d2a24, IPCProvider). (beschrieben)
+Concept 03, "Arenagrenzen ohne BossMod-Modul" (A934): vnavmesh's mesh, built from the zone's collision, says whether a landing point has floor under it (awgil/ffxiv\_navmesh 38d2a24, IPCProvider). (1× bestätigt)
 
 [Navmesh_IPCSubscriber.cs](../../RotationSolver/Integrations/IPC/Navmesh_IPCSubscriber.cs)
 

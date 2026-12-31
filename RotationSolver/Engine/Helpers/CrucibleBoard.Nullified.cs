@@ -66,8 +66,9 @@ internal static partial class CrucibleBoard
 	}
 
 	/// <summary>
-	/// A1221: whether a hit of <paramref name="attackType"/> on <paramref name="player"/> that dealt 0 was nullified by a
-	/// status on him: Blink for a physical one, Excellence for any.
+	/// Tells whether a hit of attackType on player that dealt 0 was nullified by a status on him: Blink for a physical
+	/// one, Reflect for a magic one, Excellence for any. Does not check the amount; the caller asks only for a hit of
+	/// 0.
 	/// </summary>
 	internal static bool Nullified(IBattleChara player, uint attackType)
 	{

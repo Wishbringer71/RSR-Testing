@@ -48,7 +48,7 @@
 | CrucibleBoard.Ailment | The statuses BNpcResist states a resistance to, in its order (EXDSchema latest, 05.11.2026: ResistsSlow to ResistsDeath; the built Lumina reads them as … | [Engine.Helpers](Engine.Helpers.md#crucibleboardailment) |
 | SleepInterruptWatch.Aim | The enemy cast the player's sleep is meant to stop: enemy, its kind, the action, when it ends and whether it can be interrupted; plus whether the sleep's cast … | [Engine.Helpers](Engine.Helpers.md#sleepinterruptwatchaim) |
 | AllowTransparencyAttribute | Marks a colour setting that may keep its alpha value; without it the colour is made opaque when validated. | [Engine.Attributes](Engine.Attributes.md#allowtransparencyattribute) |
-| AnimationLockTweak | Effective animation lock reduction tweak (a-la xivalex/noclippy). | [Engine.Tweaks](Engine.Tweaks.md#animationlocktweak) |
+| AnimationLockTweak | Shortens the player's animation lock after instant actions by the measured part of the delay between request and server answer: the zone's least delay less the … | [Engine.Tweaks](Engine.Tweaks.md#animationlocktweak) |
 | AnnouncedHitOnPlayer | An announced hit on the player: what it is, and in how many seconds it lands. | [Engine.Helpers](Engine.Helpers.md#announcedhitonplayer) |
 | StateControlWindow.AoeOption | One AoE choice of the tab shown in Manual, with its label and tooltip. | [UI.Windows](UI.Windows.md#statecontrolwindowaoeoption) |
 | ConfigTypes.AoEType | The type of AoE actions to use. | [Configuration](Configuration.md#configtypesaoetype) |
@@ -62,7 +62,7 @@
 | Watcher.AreaSeries | A listed cast that lands several times - a series of hits after one cast, Bodyweight Exorcism's four in three-second steps - is rated by what the whole series … | [Engine](Engine.md#watcherareaseries) |
 | DataCenter.AreaShape | A920 (concept 13, "Flächenanzeige: eine richtige Anzeige je Wirken"): a circle or a line as the game lays it for an enemy cast - a line from the caster in the … | [Engine.State](Engine.State.md#datacenterareashape) |
 | ArenaEdgeWatch | Concept 03, "Arenagrenzen ohne BossMod-Modul" (A935): the first runtime contact with a death wall - an enemy ring with no cast and no name in the action sheet … | [Engine.Helpers](Engine.Helpers.md#arenaedgewatch) |
-| ArrivingStatuses | Concept 03, "Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist" (A1581): the statuses actions of others have just laid and the status lists … | [Engine.Helpers](Engine.Helpers.md#arrivingstatuses) |
+| ArrivingStatuses | Holds the statuses actions of others have just laid and the status lists do not show yet: an action arrives 0.8 to 2.0 s before its status, and a second copy … | [Engine.Helpers](Engine.Helpers.md#arrivingstatuses) |
 | Aspect | Represents the elemental or damage aspect of an action. | [Engine.Data](Engine.Data.md#aspect) |
 | AssemblyLinkAttribute | An attribute to add the help and support link. | [Engine.Attributes](Engine.Attributes.md#assemblylinkattribute) |
 | AST\_DefaultPVP | Rotation "Default PVP". | [Rotations.Healer.Astrologian](Rotations.Healer.Astrologian.md#ast_defaultpvp) |
@@ -78,7 +78,7 @@
 | Wrath\_IPCSubscriber.AutoRotationConfigOption | Lists the options of WrathCombo's auto rotation with the numbers Wrath uses in its IPC. | [Integrations.IPC](Integrations.IPC.md#wrath_ipcsubscriberautorotationconfigoption) |
 | AutoStatus | The status of auto. | [Engine.Data](Engine.Data.md#autostatus) |
 | ActionTimelineWindow.Axis | The time scale of one frame: maps times and durations in seconds to screen pixels, with the horizontal position of now and the left and right edges. | [UI.Windows](UI.Windows.md#actiontimelinewindowaxis) |
-| BardRotation | Harmonic Arrow and The Warden's Paean in PvP (concept 25, "PvP: Jobs", A1507). | [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md#bardrotation) |
+| BardRotation | Provides the Bard base for rotations: gauge values, song durations, statuses and the settings of its PvE and PvP actions. | [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md#bardrotation) |
 | BaseAction | The base action for all actions. | [Engine.Actions](Engine.Actions.md#baseaction) |
 | BaseItem | The item usage. | [Engine.Actions](Engine.Actions.md#baseitem) |
 | BaseTrait | Represents a base trait with various properties and methods. | [Engine.Traits](Engine.Traits.md#basetrait) |
@@ -87,7 +87,7 @@
 | BeastmasterAffinity | The affinities of Beastmaster combos and familiars: the four of the compass plus Sunstrider and Moonstalker, by their job gauge value. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasteraffinity) |
 | BeastmasterKinType | The kins a familiar can belong to; the kin decides which action Borrow turns into. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterkintype) |
 | BeastmasterPet | The familiars of the Beastmaster by their number in the game's bestiary; None stands for an empty horn. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterpet) |
-| BeastmasterRotation | The words the Crucible's reasons share (concept 24, "Begründungen, die Fenster und Protokoll zugleich tragen"): names of the game in the client's language, and … | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotation) |
+| BeastmasterRotation | Is the base class of beastmaster rotations: the gauge, the horns, the familiars and their profiles, Capture, and the Crucible's rules for shop, team, items … | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotation) |
 | BST\_Reborn.BeastmasterState | What the horn choice and Capture read (concept 01, "Zustandszeile", A489). | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#bst_rebornbeastmasterstate) |
 | BeastmasterTPPlan | Concept 01, "Die Rotation als Ganzes: Wohin die TP gehen": which instinctual skill, refill or wait comes next. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmastertpplan) |
 | BeirutaAccretion | Order of healing while members carry Accretion in Dancing Mad (Ultimate): who may be healed to full next and which heals would fill someone out of turn. | [Engine.Helpers](Engine.Helpers.md#beirutaaccretion) |
@@ -114,10 +114,10 @@
 | ChurinDRK.BloodStrategy | One of Automatic, Asap, Conserve, OnlyBloodspiller, OnlyQuietus. | [Rotations.Tank.DarkKnight](Rotations.Tank.DarkKnight.md#churindrkbloodstrategy) |
 | BLU\_Reborn | Rotation "Reborn". | [Rotations.Limited.BlueMage](Rotations.Limited.BlueMage.md#blu_reborn) |
 | BlueMageRotation | Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, derives the role from the mimicry, corrects spell data and holds the spell set … | [Rotations.Limited.BlueMage](Rotations.Limited.BlueMage.md#bluemagerotation) |
-| BlueMageSetTrace | Writes the Blue Mage's active set to DefenseTrace.log whenever it changes, and every own Blue Mage spell that lands although it is not in the set read that … | [Updaters](Updaters.md#bluemagesettrace) |
+| BlueMageSetTrace | Traces the Blue Mage's set: the active set whenever it changes and every own Blue Mage spell that lands without being in it, so a cast from outside the set can … | [Updaters](Updaters.md#bluemagesettrace) |
 | BMRCrucible\_IPCSubscriber | Holds the IPC functions BossModReborn offers for the Crucible: the preferred kinships per opponent, and the type of the active module. | [Integrations.IPC](Integrations.IPC.md#bmrcrucible_ipcsubscriber) |
 | BMRCrucibleOpponent | One opponent of the Beastmaster's Crucible as BossModReborn reports it, with its board, order, module and the kinships it prefers. | [Engine.Data](Engine.Data.md#bmrcrucibleopponent) |
-| BMRInfo\_IPCSubscriber | Concept 03, "BossModReborn nach 7.5.8.39: RSR schaltet die KI für das Fenster ein" (A1614): BossMod's AI as a switch, and its settings for a while. | [Integrations.IPC](Integrations.IPC.md#bmrinfo_ipcsubscriber) |
+| BMRInfo\_IPCSubscriber | Binds BossModReborn's IPC functions apart from timeline and plan: forced cast cancel, movement and longest cast time, AI navigation, on/off switch and movement … | [Integrations.IPC](Integrations.IPC.md#bmrinfo_ipcsubscriber) |
 | BMRPlan\_IPCSubscriber | Holds the IPC connection to BossModReborn's cooldown plan: the upcoming planned actions and the event that they changed. | [Integrations.IPC](Integrations.IPC.md#bmrplan_ipcsubscriber) |
 | BMRPlannedAction | Mirrors BossMod's record for JSON deserialization over IPC | [Engine.Data](Engine.Data.md#bmrplannedaction) |
 | BMRPlanUpdater | A planned action leaves the queue with its window (concept 03, "Eine geplante Aktion von BossMod verfällt mit ihrem Plan"). | [Updaters](Updaters.md#bmrplanupdater) |
@@ -132,10 +132,10 @@
 | BossModMove | Concept 03, "Tödlicher Zähler" (A990): what RSR's moves through BossMod share - the move into a positional's side ( PositionalMove) and the move to end a death … | [Engine.Helpers](Engine.Helpers.md#bossmodmove) |
 | BossModUpdater | Copies BossModReborn's predictions and state (raidwides, tankbusters, knockbacks, downtime, movement, safe positions) into DataCenter each update. | [Updaters](Updaters.md#bossmodupdater) |
 | BozjaReborn | Rotation "Bozja Reborn". | [Rotations.Duties](Rotations.Duties.md#bozjareborn) |
-| BozjaRotation | The bozja action. | [Rotations.Duties](Rotations.Duties.md#bozjarotation) |
-| BRD\_DefaultPvP | The Warden's Paean ahead of an affliction (concept 25, "PvP: Jobs", A1507). | [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md#brd_defaultpvp) |
+| BozjaRotation | Serves as the empty base class of the duty rotations for the Bozjan Southern Front, Delubrum Reginae and Zadnor; it adds nothing to DutyRotation but those … | [Rotations.Duties](Rotations.Duties.md#bozjarotation) |
+| BRD\_DefaultPvP | Defines the default PvP rotation of the Bard: its options, abilities and GCDs. | [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md#brd_defaultpvp) |
 | BRD\_Reborn | Rotation "Reborn". | [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md#brd_reborn) |
-| BST\_Reborn | Concept 01, "Bestienkönnen nach Borgen": when the Beast Mode action Borrow left goes. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#bst_reborn) |
+| BST\_Reborn | Holds the Reborn rotation for the Beastmaster in PvE: its settings, the attack and ability order, the horn choice by the situation, Snarl and Challenge … | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#bst_reborn) |
 | OtherConfiguration.BuiltInList\`2 | Stores a list that ships with built-in entries: the file holds only the player's changes, so new built-in entries reach him on an update. | [Configuration](Configuration.md#otherconfigurationbuiltinlist2) |
 | Rabbs\_BLM.Burstchoice | One of Leylines, XenoOnly, Both. | [Rotations.Magical.BlackMage](Rotations.Magical.BlackMage.md#rabbs_blmburstchoice) |
 | BurstClock | Concept 03, "Der Burst des Jobs als Uhr" (A885): when the rotation's own burst begins, read from its asks for the burst medicine - every rotation asks for the … | [Engine.Helpers](Engine.Helpers.md#burstclock) |
@@ -152,7 +152,7 @@
 | CarnivaleSetWindow | A627 (concept 22, "Satz je Stufe aus den Stufenführern"): while the Masked Carnivale briefing is open and a Blue Mage rotation runs, the spells Blue Academy's … | [UI.Windows](UI.Windows.md#carnivalesetwindow) |
 | ActionPenaltyWatch.Cast | A cast of a learned action: when its bar ends, when it was last seen, whether its landing reaches the player, and its target as the cast bar shows it - the one … | [Engine.Helpers](Engine.Helpers.md#actionpenaltywatchcast) |
 | TankbusterForecast.Cast | One tankbuster being cast at the player, and the figures on it. | [Engine.Helpers](Engine.Helpers.md#tankbusterforecastcast) |
-| CastType | Represents the type of attack. | [Engine.Data](Engine.Data.md#casttype) |
+| CastType | Names the shape of an action's effect as the game's action sheet numbers it: single target, circle, cone, straight line, donut; the numbers without a known … | [Engine.Data](Engine.Data.md#casttype) |
 | EasterEggWindow.Cell | One of Empty, X, O. | [UI.Windows](UI.Windows.md#eastereggwindowcell) |
 | BeirutaSCH.ChainStratagemOpenerTiming | One of ZeroSeconds, ThreeSeconds, FiveSeconds. | [Rotations.Healer.Scholar](Rotations.Healer.Scholar.md#beirutaschchainstratagemopenertiming) |
 | PvPDamageTaken.Change | How a status changes the damage its bearer takes in PvP: share per stack (positive for more damage), most stacks, whether only its caster's hits count, the … | [Engine.Helpers](Engine.Helpers.md#pvpdamagetakenchange) |
@@ -187,7 +187,7 @@
 | CommandTypeExtensions | Gives the display texts of state and special commands in the chosen language, for the server info bar, toasts and windows. | [Commands](Commands.md#commandtypeextensions) |
 | CompatibleType | Enum representing different types of compatibility issues. | [Engine.Data](Engine.Data.md#compatibletype) |
 | ConditionBoolAttribute | Marks a bool settings field for which a source generator builds a ConditionBoolean property with that default. | [Engine.Attributes](Engine.Attributes.md#conditionboolattribute) |
-| ConditionBoolean | Initializes a new instance of the ConditionBoolean class. | [Configuration](Configuration.md#conditionboolean) |
+| ConditionBoolean | Holds a stored on/off setting with its default and its key. Read as a bool it is Value alone; Enable and Disable are stored but no longer change the result. | [Configuration](Configuration.md#conditionboolean) |
 | SourceGenerators:ConditionBoolGenerator | Source generator for creating properties from fields marked with the ConditionBoolAttribute. | [SourceGenerators](SourceGenerators.md#sourcegeneratorsconditionboolgenerator) |
 | SourceGenerators:ConditionBoolGenerator.ConditionBoolModel | Holds what the ConditionBool generator needs for one marked field: namespace, enclosing types, field and property name, copied attributes, or the diagnostic to … | [SourceGenerators](SourceGenerators.md#sourcegeneratorsconditionboolgeneratorconditionboolmodel) |
 | ConditionSetting | Handles an on/off setting held in a ConditionBoolean: reads and writes its value, never the object. | [Configuration.Settings](Configuration.Settings.md#conditionsetting) |
@@ -243,29 +243,29 @@
 | CrucibleShopWindow | K10 of the Crucible (concept 21, Laden, A569; feed for the final fight, K14, A631): while a shop on a board is open and the beastmaster rotation runs, what RSR … | [UI.Windows](UI.Windows.md#crucibleshopwindow) |
 | CrucibleSpoilsWindow | K17 of the Crucible (concept 21, A892): while the spoils of a fight are open and the beastmaster rotation runs, which pieces to take and why. | [UI.Windows](UI.Windows.md#cruciblespoilswindow) |
 | BeastmasterRotation.CrucibleTeamPick | One recommended familiar and why: what it brings to the board, and whether it is in the team already. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationcrucibleteampick) |
-| CrucibleTeamWindow | K7 of the Crucible (concept 21, A563): while the team screen of a board is open and the beastmaster rotation runs, the team RSR recommends, why, and a button … | [UI.Windows](UI.Windows.md#crucibleteamwindow) |
+| CrucibleTeamWindow | Shows, while a Crucible board's team screen is open and the beastmaster rotation runs, the goal of the runs to choose, the recommended team with reasons, and a … | [UI.Windows](UI.Windows.md#crucibleteamwindow) |
 | CrucibleTreasureWindow | K13 of the Crucible (concept 21, A578): while a treasure on a board is open and the beastmaster rotation runs, the offer RSR recommends, why, and a button that … | [UI.Windows](UI.Windows.md#crucibletreasurewindow) |
-| CrucibleWindowTrace | Concept 21, K15 (A695): writes each window of the Crucible - its name begins with "XBM" - with its values to DefenseTrace.log the first time it is set up and … | [Engine.Helpers](Engine.Helpers.md#cruciblewindowtrace) |
+| CrucibleWindowTrace | Writes each window of the Crucible (name begins with "XBM") with its values to DefenseTrace.log at its first setup and refresh in a run, the shop and the team … | [Engine.Helpers](Engine.Helpers.md#cruciblewindowtrace) |
 | CustomRotation | Represents a custom rotation for a specific job. | [Rotations.Core](Rotations.Core.md#customrotation) |
 | RotationUpdater.CustomRotationGroup | All rotation classes of one job, extra ones last, with the jobs and classes that use them (such as PLD and GLA). | [Updaters](Updaters.md#rotationupdatercustomrotationgroup) |
 | CustomRotation.Potions.CustomTimingsData | Struct to hold custom potion timings | [Rotations.Core](Rotations.Core.md#customrotationpotionscustomtimingsdata) |
-| CycleType | Hostile target. | [Engine.Data](Engine.Data.md#cycletype) |
-| TankbusterTable.DamageKind | Which mitigation the forecast lays on against an attack type (MitigationFactor), and how well a followed cast explains a hit: its own id before its name, the … | [Engine.Helpers](Engine.Helpers.md#tankbustertabledamagekind) |
+| CycleType | Selects which states the cycle command steps through: Auto with the first or with each targeting type, Manual and Off, or only two of them. | [Engine.Data](Engine.Data.md#cycletype) |
+| TankbusterTable.DamageKind | Sorts an attack type into physical, magical or any other kind. | [Engine.Helpers](Engine.Helpers.md#tankbustertabledamagekind) |
 | DamageRec | Represents a record of damage received. | [Engine.Data](Engine.Data.md#damagerec) |
 | ChurinDNC.DancerOpener | Defines the available opener strategies for Dancer | [Rotations.Ranged.Dancer](Rotations.Ranged.Dancer.md#churindncdanceropener) |
 | DancerRotation | Base class of all Dancer rotations: dance steps, Esprit and Feathers gauge, dance partner, status and ready checks, and the settings of every PvE and PvP … | [Rotations.Ranged.Dancer](Rotations.Ranged.Dancer.md#dancerrotation) |
-| DarkKnightRotation | Salted Earth and Impalement in PvP (concept 25, "PvP: Jobs", A1506). | [Rotations.Tank.DarkKnight](Rotations.Tank.DarkKnight.md#darkknightrotation) |
+| DarkKnightRotation | Is the base class of the Dark Knight rotations: job gauge, stacks and statuses, the settings of every Dark Knight action in PvE and PvP, the tank rules for … | [Rotations.Tank.DarkKnight](Rotations.Tank.DarkKnight.md#darkknightrotation) |
 | PhantomDefault.DarkShockCannonImmuneStrategy | One of DarkCannon, ShockCannon. | [Rotations.Duties](Rotations.Duties.md#phantomdefaultdarkshockcannonimmunestrategy) |
 | PhantomDefault.DarkShockCannonStrategy | One of DarkCannon, ShockCannon. | [Rotations.Duties](Rotations.Duties.md#phantomdefaultdarkshockcannonstrategy) |
-| DataCenter | The signs that a mechanic needs the player's feet although nothing marks the spot he stands on: a spread, a stack, a debuff to carry away (concept 03 … | [Engine.State](Engine.State.md#datacenter) |
-| DeathCounterMove | Concept 03, "Tödlicher Zähler" (A990): while a status that kills when its counter reaches zero runs on the player and healing does not end it … | [Engine.Helpers](Engine.Helpers.md#deathcountermove) |
-| DeepDungeonCrowd | Concept 23, "Tiefe Gewölbe: Gegnerkontrolle" (A834): which enemies stay out of a deep dungeon fight. | [Engine.Helpers](Engine.Helpers.md#deepdungeoncrowd) |
+| DataCenter | Holds the plugin's shared combat state, read and written everywhere: party, alliance and enemy lists, interrupt, provoke, raise and dispel targets, command … | [Engine.State](Engine.State.md#datacenter) |
+| DeathCounterMove | Lets BossMod walk the player to the cure while a status that kills at zero and healing does not end runs on him: by RSR's own preset or, where BossMod has no … | [Engine.Helpers](Engine.Helpers.md#deathcountermove) |
+| DeepDungeonCrowd | Decides which enemies stay out of a deep dungeon fight: a sleeping one is spared by RSR's areas and attacked only when no awake enemy is left, whoever slept … | [Engine.Helpers](Engine.Helpers.md#deepdungeoncrowd) |
 | DeepDungeonDefault | Rotation "Deep Dungeon". | [Rotations.Duties](Rotations.Duties.md#deepdungeondefault) |
 | DeepDungeonPomanders | A625 (concept 23, "Tiefe Gewölbe: Pomander"): alone in a deep dungeon, the pomanders that guard against a hit or stave off a death, for every job. | [Engine.Helpers](Engine.Helpers.md#deepdungeonpomanders) |
 | DeepDungeonRotation | Marks the base for duty rotations that run in the deep dungeons; its territories are listed in its attribute. | [Rotations.Duties](Rotations.Duties.md#deepdungeonrotation) |
 | DeepDungeonStones | A626 (concept 23, "Tiefe Gewölbe: Magicite, Demiklone und Weihrauch"): alone in a deep dungeon, the dungeon's stones - magicite, demiclones, incense - for … | [Engine.Helpers](Engine.Helpers.md#deepdungeonstones) |
 | DataCenter.DefenseHoldDecision | One decision of a defense hold. | [Engine.State](Engine.State.md#datacenterdefenseholddecision) |
-| DefenseTrace | A plain-text record of why the defensive chain fired, written to DefenseTrace.log in the plugin's config folder. | [Engine.Helpers](Engine.Helpers.md#defensetrace) |
+| DefenseTrace | Keeps RSR's plain-text trace, DefenseTrace.log in the plugin's config folder: why the defensive chain chose an action, with every source standing, the enemy … | [Engine.Helpers](Engine.Helpers.md#defensetrace) |
 | SCH\_Reborn.DeploymentTacticsUsageStrategy | One of CatalyzeOnly, CatalyzeOrGalvanize. | [Rotations.Healer.Scholar](Rotations.Healer.Scholar.md#sch_reborndeploymenttacticsusagestrategy) |
 | EnumExtensions.DescriptionCache\`1 | Holds the display texts of one enum type, so the generic GetDescription looks them up without boxing the value. | [Engine.Data](Engine.Data.md#enumextensionsdescriptioncache1) |
 | DescType | The type of description. | [Engine.Data](Engine.Data.md#desctype) |
@@ -278,7 +278,7 @@
 | DotArea | The enemy damage over time learned in one area, by status id. | [Configuration](Configuration.md#dotarea) |
 | DotEffect | The damage over time effect an action applies through ActionSetting.TargetStatusProvide, used to time refreshes from the target's DoT ticks and time to kill. | [Engine.Actions](Engine.Actions.md#doteffect) |
 | DotOnParty | Enemy damage over time on the party: measured tick by tick, learned per area and status, and how low it alone takes each member before a heal over time laid … | [Engine.Helpers](Engine.Helpers.md#dotonparty) |
-| DotPlanner | Concept 07, "Ein Einzel-HoT wird nach seinem letzten Tick erneuert" (A1583): how long after an own GCD its status stands on the target. | [Engine.Helpers](Engine.Helpers.md#dotplanner) |
+| DotPlanner | Decides when a damage or heal over time is due again and whether a due one goes before an area attack, by the ticks a wait would lose and a renewal cuts off … | [Engine.Helpers](Engine.Helpers.md#dotplanner) |
 | DotReading | What one enemy damage over time on a party member was seen to do in one area - learned in play over every session (concept 08, "Schaden über Zeit: HoT gegen … | [Configuration](Configuration.md#dotreading) |
 | DotTickTracker | Keeps the time of the last damage or heal over time tick per object, from which the fixed 3 s tick clock of each is predicted. | [Engine.Helpers](Engine.Helpers.md#dotticktracker) |
 | DowntimeHold | Concept 03, "K1, erster Schritt – Grundlagen" (A914, A1466, A1468): whether an own damage buff waits for the end of a downtime BossModReborn announces inside … | [Engine.Helpers](Engine.Helpers.md#downtimehold) |
@@ -287,7 +287,7 @@
 | DragFloatSearch | Setting control for a float: a slider within the limits of the property's Range attribute, as a full row or as a compact one for table cells. | [UI.SearchableConfigs](UI.SearchableConfigs.md#dragfloatsearch) |
 | DragIntRangeSearch | Setting control for a range of two whole numbers stored as a Vector2Int: a slider with two handles. No setting has that type at present. | [UI.SearchableConfigs](UI.SearchableConfigs.md#dragintrangesearch) |
 | DragIntSearch | Setting control for a whole number: a slider within the limits of the property's Range attribute. | [UI.SearchableConfigs](UI.SearchableConfigs.md#dragintsearch) |
-| DragoonRotation | Nastrond and Horrid Roar in PvP (concept 25, "PvP: Jobs", A1502). | [Rotations.Melee.Dragoon](Rotations.Melee.Dragoon.md#dragoonrotation) |
+| DragoonRotation | Provides the Dragoon base for rotations: gauge values, statuses, replaced-action checks and the settings of its PvE and PvP actions. | [Rotations.Melee.Dragoon](Rotations.Melee.Dragoon.md#dragoonrotation) |
 | PhantomDefault.DrainTouchStatusStrategy | One of DrainTouchOnly, NoDrainTouch, EitherDrainTouch. | [Rotations.Duties](Rotations.Duties.md#phantomdefaultdraintouchstatusstrategy) |
 | DrawingHighlightHotbar | Draws the teaching mode highlight: a tinted frame around every visible hotbar and cross hotbar slot that holds one of the actions or items to show. | [UI.TeachingMode](UI.TeachingMode.md#drawinghighlighthotbar) |
 | DrawingHighlightHotbarBase | Base of the elements drawn on the overlay: each registers itself in the plugin's element list on creation and leaves it on disposal, and can be switched off … | [UI.TeachingMode.ElementSpecial](UI.TeachingMode.ElementSpecial.md#drawinghighlighthotbarbase) |
@@ -295,20 +295,20 @@
 | DRG\_Reborn | Rotation "Reborn". | [Rotations.Melee.Dragoon](Rotations.Melee.Dragoon.md#drg_reborn) |
 | DRK\_DefaultPvP | Rotation "Default PVP". | [Rotations.Tank.DarkKnight](Rotations.Tank.DarkKnight.md#drk_defaultpvp) |
 | DRK\_Reborn | Rotation "Reborn". | [Rotations.Tank.DarkKnight](Rotations.Tank.DarkKnight.md#drk_reborn) |
-| DTRType | Hostile target. | [Engine.Data](Engine.Data.md#dtrtype) |
+| DTRType | Selects which states a click on the server info bar entry steps through: Auto with the first or with each targeting type, Manual and Off, or only two of them. | [Engine.Data](Engine.Data.md#dtrtype) |
 | DutyRotation | Represents the base class for duty rotations. | [Rotations.Duties](Rotations.Duties.md#dutyrotation) |
-| DutyTerritoryAttribute | The duty territory attribute. which contains the | [Engine.Attributes](Engine.Attributes.md#dutyterritoryattribute) |
+| DutyTerritoryAttribute | Marks a duty rotation class with the ids of the territories it is for; RotationUpdater reads them to pick the rotation of the current duty. | [Engine.Attributes](Engine.Attributes.md#dutyterritoryattribute) |
 | DynamicRotation | Concept 03, "Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative" (A930), D1: an action the game refused when pressed, with a reason it names … | [Engine.Helpers](Engine.Helpers.md#dynamicrotation) |
 | BeirutaAST.EarthlyStarUsage | One of OnCooldown, Manual. | [Rotations.Healer.Astrologian](Rotations.Healer.Astrologian.md#beirutaastearthlystarusage) |
 | EasterEggWindow | Hidden window with a game of tic-tac-toe: the player is X and moves first, RSR is O and plays perfectly except in about one game in a thousand. | [UI.Windows](UI.Windows.md#eastereggwindow) |
 | BestiaryHelper.Element | XBMElement | [Engine.Helpers](Engine.Helpers.md#bestiaryhelperelement) |
 | EmanationDefault | Rotation "Beauty's Wicked Wiles". | [Rotations.Duties](Rotations.Duties.md#emanationdefault) |
-| EmanationRotation | The variant action. | [Rotations.Duties](Rotations.Duties.md#emanationrotation) |
+| EmanationRotation | Serves as the empty base class of the duty rotations for the Emanation trial and its extreme version; it adds nothing to DutyRotation but those territories. | [Rotations.Duties](Rotations.Duties.md#emanationrotation) |
 | EncounterImmunity.Encounter | An encounter with its immunity rules and the test for when they apply, by setting and territory; the name is only for the log. | [Engine.Helpers](Engine.Helpers.md#encounterimmunityencounter) |
 | EncounterGuard | Concept 03, "Sonderaktionen und Ausnahmen einzelner Kämpfe" (A1486): when the protective duty action of one encounter answers a cast - Heavenly Shield against … | [Engine.Helpers](Engine.Helpers.md#encounterguard) |
 | EncounterImmunity | Decides per encounter whether an enemy counts as immune to the player and so should not be attacked, mostly from a table of rules on names, statuses and roles. | [Engine.Helpers](Engine.Helpers.md#encounterimmunity) |
 | CrucibleBoard.Enemy | One enemy of a fight: its name as the game's objects carry it, its weakness, its sheet ratings - strength and intelligence, and its physical and magic … | [Engine.Helpers](Engine.Helpers.md#crucibleboardenemy) |
-| EnemyDanger | How dangerous each enemy is to the party right now, per second, and which one to attack first by it: the enemy whose danger per second is largest against its … | [Engine.Helpers](Engine.Helpers.md#enemydanger) |
+| EnemyDanger | Rates how dangerous each enemy is to the party a second and orders targets by it against HP, for a beastmaster or blue mage without living tank or healer. | [Engine.Helpers](Engine.Helpers.md#enemydanger) |
 | EnemyNames | The names of enemies as a window shows them (concept 24, "Begründungen, die Fenster und Protokoll zugleich tragen", A1354). | [Engine.Helpers](Engine.Helpers.md#enemynames) |
 | EnemyPositional | Represents the positional relationship of an enemy. | [Engine.Data](Engine.Data.md#enemypositional) |
 | BeirutaSCH.EnergyDrainStrategy | One of AllInBurst, LeaveOne, LeaveTwo, CappingOnly. | [Rotations.Healer.Scholar](Rotations.Healer.Scholar.md#beirutaschenergydrainstrategy) |
@@ -357,17 +357,17 @@
 | BeastmasterRotation.GambitPick | A team made up to earn a single-kin score bonus: its members, the kin and the note shown to the player. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationgambitpick) |
 | GazeWatch.Gazer | What the eye came from, kept as values so a frame builds no text; Describe writes it for the trace. | [Engine.Helpers](Engine.Helpers.md#gazewatchgazer) |
 | GazeWatch | Gazes that reach the player, whether an action would look into one, and turning away before one lands (concept 03, "Nicht in einen Blick drehen", "Zeitraum und … | [Engine.Helpers](Engine.Helpers.md#gazewatch) |
-| GcdIdleWatch | Concept 03, "Bereit, aber nicht genutzt", GCD-Leerlauf (A923): a stretch longer than a GCD in which the GCD stood free in a fight, a hostile was in range, RSR … | [Engine.Helpers](Engine.Helpers.md#gcdidlewatch) |
+| GcdIdleWatch | Follows a stretch in which the GCD stood free in a fight, a hostile was in range, RSR played and the player was not casting, yet no GCD came. | [Engine.Helpers](Engine.Helpers.md#gcdidlewatch) |
 | BeastmasterRotation.GearFold | What a set of gear makes of the player's defences and of the team's pace, folded piece by piece (A830): his maximum HP (1 + its raises), the damage he takes … | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationgearfold) |
 | GNB\_DefaultPvP | Rotation "Default PVP". | [Rotations.Tank.Gunbreaker](Rotations.Tank.Gunbreaker.md#gnb_defaultpvp) |
 | GNB\_Reborn | Rotation "Reborn". | [Rotations.Tank.Gunbreaker](Rotations.Tank.Gunbreaker.md#gnb_reborn) |
 | PvPDamageTaken.Grant | What one action text says about a status: how reliable the place is where it stands, the stated percent, the most stacks, the action and its whole text. | [Engine.Helpers](Engine.Helpers.md#pvpdamagetakengrant) |
-| GroupBurstWatch | Concept 03, "F · Über den Augenblick hinaus", K3 (A904): when the group's raid buffs come, read from the other members' actions - an action that lays a raid … | [Engine.Helpers](Engine.Helpers.md#groupburstwatch) |
+| GroupBurstWatch | Observes when the group's raid buffs come, from other members' actions: one that raises the damage dealt on more than two members, or the damage an enemy takes. | [Engine.Helpers](Engine.Helpers.md#groupburstwatch) |
 | PLD\_DefaultPvP.GuardianUsage | One of NoGuardianUse, GuardianFree, HallowedGuardianFree. | [Rotations.Tank.Paladin](Rotations.Tank.Paladin.md#pld_defaultpvpguardianusage) |
 | GunbreakerRotation | Base class of all Gunbreaker rotations: cartridge gauge, Continuation and combo checks, Superbolide as an emergency at low health, and the settings of every … | [Rotations.Tank.Gunbreaker](Rotations.Tank.Gunbreaker.md#gunbreakerrotation) |
 | HardboiledDefault | Rotation "Hardboiled Reborn". | [Rotations.Duties](Rotations.Duties.md#hardboileddefault) |
 | HardboiledRotation | Serves as base for the rotation of the Hardboiled quest battle and names its actions, which replace the normal hotbar and so are not found in the duty action … | [Rotations.Duties](Rotations.Duties.md#hardboiledrotation) |
-| HardCastRaiseType | Hostile target. | [Engine.Data](Engine.Data.md#hardcastraisetype) |
+| HardCastRaiseType | Selects when a raise may be cast without Swiftcast: never, while Swiftcast is on cooldown, or only when that cooldown is longer than the raise's cast, the last … | [Engine.Data](Engine.Data.md#hardcastraisetype) |
 | HarmfulCast | What an enemy action was seen to do when it landed (concept 08, "Andere schädliche Wirkungen", A995). | [Engine.Helpers](Engine.Helpers.md#harmfulcast) |
 | HarmfulCasts | The enemy actions whose landing harmed beyond an area on the party: a detrimental status on a member, a beneficial status on an enemy, a heal of one - harm … | [Engine.Helpers](Engine.Helpers.md#harmfulcasts) |
 | HeadMarker | The game's target markers in the order of the marking controller's array; the value is the index into it, so Attack6 to Attack8 follow the shapes. | [Engine.Helpers](Engine.Helpers.md#headmarker) |
@@ -396,7 +396,7 @@
 | BST\_Reborn.HornOption | A familiar on a horn, as the choice weighs it; on a Crucible board with the share of its HP left (1 elsewhere). | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#bst_rebornhornoption) |
 | HornOrder | One of None, FirstBattlehorn, SecondBattlehorn, ThirdBattlehorn. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#hornorder) |
 | BST\_Reborn.HornPlanKey | What the choice reads; a new plan only when one of these changes. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#bst_rebornhornplankey) |
-| BST\_Reborn.HornPlanScore | The order of the choice (concept 01, B5): the required familiars that heal or protect; among them the kind that covers this fight best; the most damage; after … | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#bst_rebornhornplanscore) |
+| BST\_Reborn.HornPlanScore | Holds a horn plan's score, compared in this order: required familiars that heal or protect; places filled by one that wards part of the damage; the kind … | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#bst_rebornhornplanscore) |
 | HostileMovement | Where the enemies have been over the player's last GCD, so a damage area can be laid where they stay: at least one has been inside it throughout that GCD, and … | [Engine.Helpers](Engine.Helpers.md#hostilemovement) |
 | HotbarAddonHelper | Finds the game's hotbar windows (ten normal bars, cross hotbar, double cross hotbars) and matches their slots with RSR's actions and items; used by highlight … | [UI.TeachingMode](UI.TeachingMode.md#hotbaraddonhelper) |
 | HotbarDisabledColor | Tints the hotbar icons of actions switched off in RSR by writing the color into the game's own icon nodes, and restores them to white; active only with … | [UI.TeachingMode](UI.TeachingMode.md#hotbardisabledcolor) |
@@ -423,7 +423,7 @@
 | ImGuiHelper | Drawing helpers shared by the settings windows: command buttons, macro and event editors, image buttons, action overlays, and context menus with hotkeys. | [UI](UI.md#imguihelper) |
 | ImguiTooltips | Shows tooltips at the mouse in a borderless window of its own; nothing is shown while the ShowTooltips setting is off. | [UI](UI.md#imguitooltips) |
 | IncompatiblePlugin | Struct representing an incompatible plugin. | [Engine.Data](Engine.Data.md#incompatibleplugin) |
-| DotOnParty.Instance | One instance of a status: the same status from two enemies is two. | [Engine.Helpers](Engine.Helpers.md#dotonpartyinstance) |
+| DotOnParty.Instance | Names one instance of a status: the member, the status and its source - the same status from two enemies is two. | [Engine.Helpers](Engine.Helpers.md#dotonpartyinstance) |
 | InterceptedActionWindow | Small info window that shows the action press RSR last intercepted until RSR has pressed that action, or a line saying that none is queued. | [UI.Windows](UI.Windows.md#interceptedactionwindow) |
 | IPCProvider | Offers RSR's functions to other plugins over IPC under the RotationSolverReborn prefix: operating mode, special states, commands, enemy priority and blacklist … | [Integrations.IPC](Integrations.IPC.md#ipcprovider) |
 | IpcStateOverrides | Settings an IPC caller overrides for as long as the operating mode it requested stays active. | [Engine.Data](Engine.Data.md#ipcstateoverrides) |
@@ -470,13 +470,13 @@
 | LateBuff | Where inside the GCD an own damage buff goes (concept 03, "Der eigene Verstärker spät im GCD", A1475): its time starts with the landing, so a later press … | [Engine.Helpers](Engine.Helpers.md#latebuff) |
 | DotReading.Layer | One layer of a figure: the game version it is of (empty before A1043, the oldest), how many readings, the highest. | [Configuration](Configuration.md#dotreadinglayer) |
 | OtherConfiguration.LearnedFile\`1 | A table learned in play: nothing to download, merged with its file on every save ( SaveTracked{T}), and its load and save reported in words for the list window. | [Configuration](Configuration.md#otherconfigurationlearnedfile1) |
-| LearnedSource | Who used an enemy action last, and where (concept 13, "Stufe 5: Anzeige", A1350). For the display only; no rule reads it. | [Configuration](Configuration.md#learnedsource) |
+| LearnedSource | Holds who used an enemy action last and in which area. | [Configuration](Configuration.md#learnedsource) |
 | LearnedSources | Which enemy used a learned action last, and where, for the learned tables' tabs (concept 13, "Stufe 5: Anzeige", A1350): action names repeat across bosses, and … | [Engine.Helpers](Engine.Helpers.md#learnedsources) |
 | MainWindow.LearnedTab | One tab: its column headers and its rows, built off the draw path. | [UI.MainWindow](UI.MainWindow.md#mainwindowlearnedtab) |
 | BeirutaAST.LightspeedOtherChargeUsage | One of Manual, Movement, MovementAndCap. | [Rotations.Healer.Astrologian](Rotations.Healer.Astrologian.md#beirutaastlightspeedotherchargeusage) |
 | OtherConfiguration.ListFile | Stands for one stored list or table with its file: base of the kinds OtherConfiguration loads, resets and saves by name. | [Configuration](Configuration.md#otherconfigurationlistfile) |
 | RecommendationWindow.ListScope | A list of the window (A816): Item before each item moves to the next column where due. | [UI.Windows](UI.Windows.md#recommendationwindowlistscope) |
-| Loc | The font of the language list, which names each language in its own script (concept 24, "Speicher"). | [Engine.Localization](Engine.Localization.md#loc) |
+| Loc | Holds the interface language and its texts: looks up translations by key with English as fallback, follows the plugin setting or Dalamud's language, counts … | [Engine.Localization](Engine.Localization.md#loc) |
 | LocalClock | The time of day for what a person reads: windows, logs, file names. | [Engine.Helpers](Engine.Helpers.md#localclock) |
 | OtherConfiguration.LocalFile\`1 | Stores a list or table that has no built-in entries as one whole JSON file; resetting it leaves it empty. | [Configuration](Configuration.md#otherconfigurationlocalfile1) |
 | SourceGenerators:LocalizationGenerator.LocalizationFile | Holds one localization JSON file: language code (the file name without extension), path and raw text. Compares by value for the generator's cache. | [SourceGenerators](SourceGenerators.md#sourcegeneratorslocalizationgeneratorlocalizationfile) |
@@ -491,7 +491,7 @@
 | MacroInfo | Names an individual or shared game macro by its index, for the duty start and end settings and, as a base class, for the action events. | [Configuration](Configuration.md#macroinfo) |
 | MacroItem | The class to handle the event of macro. Constructer | [Engine.Data](Engine.Data.md#macroitem) |
 | MacroUpdater | Runs the macros queued in DataCenter.Macros one after the other. | [Updaters](Updaters.md#macroupdater) |
-| MainWindow | The fork's learned tables in the list window, one tab per store: the value the readers see and its state under the game version (concept 13, "Stufe 5", rule … | [UI.MainWindow](UI.MainWindow.md#mainwindow) |
+| MainWindow | Is RSR's settings window. | [UI.MainWindow](UI.MainWindow.md#mainwindow) |
 | MainWindowTab | Lists the pages of the main window in navigation order, each with the description shown on it. | [UI.MainWindow](UI.MainWindow.md#mainwindowtab) |
 | MainWindowTabExtensions | Holds the icon lookup for the main window's tabs. | [UI.MainWindow](UI.MainWindow.md#mainwindowtabextensions) |
 | MajorUpdater | The plugin's per-frame handler: loads the rotations, runs the updaters in their fixed order (targets, state, next action, press, watches, display) and cleans … | [Updaters](Updaters.md#majorupdater) |
@@ -510,13 +510,13 @@
 | BeirutaRDM.MeleeComboTrack | One of None, SingleTarget, AoE. | [Rotations.Magical.RedMage](Rotations.Magical.RedMage.md#beirutardmmeleecombotrack) |
 | MiscUpdater | Keeps the entry in the server info bar and finds or pulses the hotbar slots of an action for the simulated key press. | [Updaters](Updaters.md#miscupdater) |
 | MNK\_DefaultPvP | Rotation "Default PvP". | [Rotations.Melee.Monk](Rotations.Melee.Monk.md#mnk_defaultpvp) |
-| MNK\_Reborn | Concept 01, "Masterful Blitz wartet nur auf ein Riddle of Fire, das kommt" (A1539). | [Rotations.Melee.Monk](Rotations.Melee.Monk.md#mnk_reborn) |
+| MNK\_Reborn | Defines the Reborn PvE rotation of the Monk: its options, countdown, abilities and GCDs, with the rules for Perfect Balance, the Blitz and Riddle of Fire. | [Rotations.Melee.Monk](Rotations.Melee.Monk.md#mnk_reborn) |
 | MaskedCarnivaleHelper.MobData | One enemy's row of the Masked Carnivale briefing sheet: the resistance values per element and damage type, and ten control flags that are set where the enemy … | [Engine.Helpers](Engine.Helpers.md#maskedcarnivalehelpermobdata) |
 | MobResistance | Represents the resistance level of a Masked Carnivale mob to a particular damage type. | [Engine.Helpers](Engine.Helpers.md#mobresistance) |
 | DeepDungeonPomanders.Moment | One of AgainstBoss, BeforeDeath, AgainstAttacker. | [Engine.Helpers](Engine.Helpers.md#deepdungeonpomandersmoment) |
-| MonkRotation | The replies, Rising Phoenix and Thunderclap in PvP (concept 25, "PvP: Jobs", A1504). | [Rotations.Melee.Monk](Rotations.Melee.Monk.md#monkrotation) |
+| MonkRotation | Provides the Monk base for rotations: gauge values, statuses, replaced-action checks and the settings of its PvE and PvP actions. | [Rotations.Melee.Monk](Rotations.Melee.Monk.md#monkrotation) |
 | MonsterHunterDefault | Rotation "Monster Hunter". | [Rotations.Duties](Rotations.Duties.md#monsterhunterdefault) |
-| MonsterHunterRotation | Represents a rotation for variant duties in the game. | [Rotations.Duties](Rotations.Duties.md#monsterhunterrotation) |
+| MonsterHunterRotation | Serves as the empty base class of the duty rotations for the Monster Hunter fights (Rathalos, Arkveld); it adds nothing to DutyRotation but those territories. | [Rotations.Duties](Rotations.Duties.md#monsterhunterrotation) |
 | BlueMageRotation.MoonFlutePlan | The best Moon Flute window within reach. | [Rotations.Limited.BlueMage](Rotations.Limited.BlueMage.md#bluemagerotationmoonfluteplan) |
 | MoveForecast | Concept 03, "Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause" (A880): when the player walks, measured on him, so that RSR begins no spell his … | [Engine.Helpers](Engine.Helpers.md#moveforecast) |
 | MovementLock | When "Lock movement while casting" holds the character and when it yields (concept 03, "Bewegungssperre beim Wirken und die KI von BossMod", A649-A652). | [Engine.Helpers](Engine.Helpers.md#movementlock) |
@@ -534,11 +534,11 @@
 | NightmareWatch | Concept 01, C1 "Albtraum der Dressur" (A1258): which kinds of enemies a Nightmare holds, as this session has shown it - one that landed, one the game reported … | [Engine.Helpers](Engine.Helpers.md#nightmarewatch) |
 | NIN\_DefaultPvP | Rotation "Default PVP". | [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md#nin_defaultpvp) |
 | NIN\_Reborn | Rotation "Reborn". | [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md#nin_reborn) |
-| NinjaRotation | The ninjutsu of a Three Mudra and the stock of Fuma Shuriken in PvP (concept 25, "PvP: Jobs", A1505). | [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md#ninjarotation) |
+| NinjaRotation | Provides the Ninja base for rotations: gauge values, mudra and replaced-action checks, area against single-target choices by potency, and the settings of its … | [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md#ninjarotation) |
 | BeirutaNIN.NinjutsuExecutionDef | Recipe for one ninjutsu: the queued action it answers, the check that the mudras already form it, its final cast and the mudra steps leading there. | [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md#beirutaninninjutsuexecutiondef) |
 | BeirutaNIN.NINPotionPreset | One of Standard0611, Standard0510. | [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md#beirutaninninpotionpreset) |
 | NoCastingStatusHelper | The statuses under which acting harms the player, told by their own effect text: damage with every action, or a moment at which acting sets off the penalty … | [Engine.Helpers](Engine.Helpers.md#nocastingstatushelper) |
-| CrucibleRoute.Node | A space: its move, kind, battle (XBMBattleDetail row), what a random space can become, and the rest limits of the campsites it is or can be. | [Engine.Helpers](Engine.Helpers.md#crucibleroutenode) |
+| CrucibleRoute.Node | Describes a space: its move, kind, battle (XBMBattleDetail row), whether it can be a campsite or a battle, the indices into the board's Camps (rest limits) of … | [Engine.Helpers](Engine.Helpers.md#crucibleroutenode) |
 | NodeAttribute | Assigns a setting to the node of the settings file it is stored under. A public settable property without it fails the schema unless marked otherwise. | [Engine.Attributes](Engine.Attributes.md#nodeattribute) |
 | NoFallDamageUpdater | "No fall damage": the game's fall damage function returns zero while the setting is on. | [Updaters](Updaters.md#nofalldamageupdater) |
 | NotLocalizedAttribute | Excludes a field from the texts to translate; its description is shown in English. | [Engine.Attributes](Engine.Attributes.md#notlocalizedattribute) |
@@ -559,11 +559,11 @@
 | BeirutaRDM.OpenWindowGcd | One of ZeroGcd, OneGcd, TwoGcd. | [Rotations.Magical.RedMage](Rotations.Magical.RedMage.md#beirutardmopenwindowgcd) |
 | BeirutaPCT.OpenWindowMode | One of Balance, ZeroGcd. | [Rotations.Magical.Pictomancer](Rotations.Magical.Pictomancer.md#beirutapctopenwindowmode) |
 | OrbonneDefault | Rotation "Orbonne Monastery". | [Rotations.Duties](Rotations.Duties.md#orbonnedefault) |
-| OrbonneRotation | The variant action. | [Rotations.Duties](Rotations.Duties.md#orbonnerotation) |
+| OrbonneRotation | Serves as the empty base class of the duty rotations for the Orbonne Monastery; it adds nothing to DutyRotation but that territory. | [Rotations.Duties](Rotations.Duties.md#orbonnerotation) |
 | OtherConfiguration.OrderList | Stores a job priority order. The file holds the whole order once the player changed it, and an empty list while it equals the built-in one. | [Configuration](Configuration.md#otherconfigurationorderlist) |
 | GazeWatch.Origin | One of Cast, PlayerStatus, MemberStatus, Marker. | [Engine.Helpers](Engine.Helpers.md#gazewatchorigin) |
 | OtherCommandType | Some Other Commands. | [Engine.Data](Engine.Data.md#othercommandtype) |
-| OtherConfiguration | Concept 08, "Andere schädliche Wirkungen" (A995): the store of enemy actions seen to harm beyond the hit. | [Configuration](Configuration.md#otherconfiguration) |
+| OtherConfiguration | Holds the lists and learned tables kept in files beside the settings - action, status and territory lists, job orders, everything learned in play - and loads … | [Configuration](Configuration.md#otherconfiguration) |
 | CustomRotation.OutlivingTally | Carries the status until the stun would land, and lives long enough to be stunned after it: until the status ends, the stuns it still takes and the GCD in … | [Rotations.Core](Rotations.Core.md#customrotationoutlivingtally) |
 | CustomRotation.OutputTally | Adds up the damage output in percent of the hostiles in the surveyed radius, 100 for an enemy that is not weakened. | [Rotations.Core](Rotations.Core.md#customrotationoutputtally) |
 | OverlayWindow | Invisible full-screen window without inputs that paints the hotbar highlights of the teaching mode over the game. | [UI.Windows](UI.Windows.md#overlaywindow) |
@@ -580,9 +580,9 @@
 | GazeWatch.Pending | A783, A786, A809: a gaze RSR acted on, until a packet judges it (Learn). | [Engine.Helpers](Engine.Helpers.md#gazewatchpending) |
 | TankSwapWatch.Pending | A tank swap by Shirk: the enemy, the tank it should go to, and the receiver's enmity after the transfer relative to the player's. | [Engine.Helpers](Engine.Helpers.md#tankswapwatchpending) |
 | TankbusterForecast.Pending | An own action pressed or gone out whose new status has not shown yet. | [Engine.Helpers](Engine.Helpers.md#tankbusterforecastpending) |
-| DataCenter.PendingHealTarget | One cast waiting for its confirmation. | [Engine.State](Engine.State.md#datacenterpendinghealtarget) |
+| DataCenter.PendingHealTarget | Holds one target of a heal cast that waits for confirmation: its id, the reported amount and its health and maximum when the effect was seen. | [Engine.State](Engine.State.md#datacenterpendinghealtarget) |
 | PerLanguage\`1 | A list with texts that is built once: on the first read, and again when the language changes. Built at load it would stay in the language of that moment. | [Engine.Localization](Engine.Localization.md#perlanguage1) |
-| PhantomDefault | Concept 03, "Der Burst des Jobs als Uhr" (A885): Phantom Aim waits for the job's next burst when waiting costs no use over the rest of the fight. | [Rotations.Duties](Rotations.Duties.md#phantomdefault) |
+| PhantomDefault | Serves as the default rotation of the phantom jobs of the Occult Crescent: offers their attacks, heals, raises, mitigation, interrupts and dispels by the … | [Rotations.Duties](Rotations.Duties.md#phantomdefault) |
 | DutyRotation.PhantomJob | Lists the phantom jobs of the Occult Crescent; None stands for no phantom job or another area. Its numbers index the array of phantom levels. | [Rotations.Duties](Rotations.Duties.md#dutyrotationphantomjob) |
 | PhantomJobExtensions | Holds the extension that gives phantom jobs their Chinese names. | [Rotations.Duties](Rotations.Duties.md#phantomjobextensions) |
 | PhantomRotation | Represents a rotation for phantom duties in the game. | [Rotations.Duties](Rotations.Duties.md#phantomrotation) |
@@ -594,7 +594,7 @@
 | PictomancerRotation | Base of the Pictomancer rotations: exposes paint, palette, canvas and creature flags, own statuses and button replacements, and sets the use conditions of the … | [Rotations.Magical.Pictomancer](Rotations.Magical.Pictomancer.md#pictomancerrotation) |
 | PvPDamageTaken.Place | Where an action states what a status does; the first named place wins. | [Engine.Helpers](Engine.Helpers.md#pvpdamagetakenplace) |
 | DotPlanner.Plan | Values one damage over time on one target in potency - ticks, damage-taken bonus and hit - given the running one's time left, the target's expected death and … | [Engine.Helpers](Engine.Helpers.md#dotplannerplan) |
-| CustomRotation.PlanCandidate | Reserved: a member another rule keeps for something else - Reprisal for the raidwide announced after its effect and before its recast (K6). | [Rotations.Core](Rotations.Core.md#customrotationplancandidate) |
+| CustomRotation.PlanCandidate | Holds one own mitigation the tankbuster plan can spend: the action, its damage factor, barrier, cost (recast) and whether it was refused a moment ago. | [Rotations.Core](Rotations.Core.md#customrotationplancandidate) |
 | CustomRotation.PlanState | The states of concept 09, "Die Zustände je Wirken", that a plan can be in. | [Rotations.Core](Rotations.Core.md#customrotationplanstate) |
 | PLD\_DefaultPvP | Rotation "Default PVP". | [Rotations.Tank.Paladin](Rotations.Tank.Paladin.md#pld_defaultpvp) |
 | PLD\_Reborn | Rotation "Reborn". | [Rotations.Tank.Paladin](Rotations.Tank.Paladin.md#pld_reborn) |
@@ -629,7 +629,7 @@
 | RaidLangs | Describes a JSON file of per-language replacements for sync and text entries. Nothing in the plugin uses it. | [Engine.Data](Engine.Data.md#raidlangs) |
 | RaiseProtection | What the raise protection (Transcendent, status 418) is worth right now: which announced hit on the player lands while it lasts, and which lands after it … | [Engine.Helpers](Engine.Helpers.md#raiseprotection) |
 | RaiseType | Specifies who to raise. | [Engine.Data](Engine.Data.md#raisetype) |
-| RandomDelay | Randomly delays the change of a boolean value. Initializes a new instance of the RandomDelay struct. | [Engine.Data](Engine.Data.md#randomdelay) |
+| RandomDelay | Delays a boolean's change to true by a random time from the given range; a change to false passes at once. Initializes a new instance of the RandomDelay struct. | [Engine.Data](Engine.Data.md#randomdelay) |
 | RangeAttribute | The range of the configs. | [Engine.Attributes](Engine.Attributes.md#rangeattribute) |
 | CrucibleBoard.RankSlot | A729: the two values kept per key and rank in the stores by rank but the hits. | [Engine.Helpers](Engine.Helpers.md#crucibleboardrankslot) |
 | RDM\_DefaultPvP | Rotation "Default PVP". | [Rotations.Magical.RedMage](Rotations.Magical.RedMage.md#rdm_defaultpvp) |
@@ -663,7 +663,7 @@
 | RotationConfigInt | Represents a whole-number option of a rotation with its range and step, 0 to 10 without a range attribute. | [Configuration.RotationConfig](Configuration.RotationConfig.md#rotationconfigint) |
 | RotationConfigSet | Represents a set of rotation configurations. | [Configuration.RotationConfig](Configuration.RotationConfig.md#rotationconfigset) |
 | RotationConfigString | Represents a text option of a rotation. As a command it takes everything after the name, trimmed; the name alone changes nothing. | [Configuration.RotationConfig](Configuration.RotationConfig.md#rotationconfigstring) |
-| RotationDescAttribute | The description about the macro. If it tags the rotation class, it means Burst. Others mean the macro that this method belongs to. | [Engine.Attributes](Engine.Attributes.md#rotationdescattribute) |
+| RotationDescAttribute | Names the actions and an optional text behind a macro command. | [Engine.Attributes](Engine.Attributes.md#rotationdescattribute) |
 | GameData:RotationGetter | Builds the generated abstract rotation class of one job: namespace, Jobs attribute, job gauge, actions, PvE and PvP limit breaks and traits. | [GameData.Getters](GameData.Getters.md#gamedatarotationgetter) |
 | RotationHelper | Display helpers for rotations: the colour of a rotation's name and cached lookups of its attributes, used by the windows. | [Engine.Helpers](Engine.Helpers.md#rotationhelper) |
 | RotationSolverPlugin | Stands for the plugin itself: Dalamud creates, loads and disposes it, and it owns RSR's windows, the IPC functions and the start and stop of every updater. | [Plugin](Plugin.md#rotationsolverplugin) |
@@ -720,7 +720,7 @@
 | SleepLockType | Which of the three sleep locks a key names. | [Configuration](Configuration.md#sleeplocktype) |
 | SleepReading | What sleeps did to one enemy action in OtherConfiguration.SleepOutcomes, over every session (concept 08, "Ein gegnerisches Wirken stoppen"). | [Configuration](Configuration.md#sleepreading) |
 | SMN\_DefaultPvP | Rotation "Default PVP". | [Rotations.Magical.Summoner](Rotations.Magical.Summoner.md#smn_defaultpvp) |
-| SMN\_Reborn | Concept 12, "Wann die Beschwörung folgen kann" (A1584): whether a big summon that is ready can also go. | [Rotations.Magical.Summoner](Rotations.Magical.Summoner.md#smn_reborn) |
+| SMN\_Reborn | Defines the Reborn PvE rotation of the Summoner: its options, countdown, abilities and GCDs, with the rules for Searing Light, the big summons, Lux Solaris and … | [Rotations.Magical.Summoner](Rotations.Magical.Summoner.md#smn_reborn) |
 | BST\_Reborn.SnarlWhy | One of Situation, Floor, Window, Arrival. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#bst_rebornsnarlwhy) |
 | ChurinBRD.SongTiming | One of Standard, AdjustedStandard, Cycle369, Custom. | [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md#churinbrdsongtiming) |
 | BardRotation.SongTrack | One of None, MagesBallad, ArmysPaeon, WanderersMinuet. | [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md#bardrotationsongtrack) |
@@ -767,7 +767,7 @@
 | SummonerRotation | Base of the Summoner rotations: exposes the job gauge, summon and attunement timers and own statuses, names Resurrection as the raise, keeps the Searing Light … | [Rotations.Magical.Summoner](Rotations.Magical.Summoner.md#summonerrotation) |
 | ChurinSMN.SummonOrderType | One of TopazEmeraldRuby, TopazRubyEmerald, EmeraldTopazRuby, EmeraldRubyTopaz, RubyEmeraldTopaz, RubyTopazEmerald. | [Rotations.Magical.Summoner](Rotations.Magical.Summoner.md#churinsmnsummonordertype) |
 | SMN\_Reborn.SummonOrderType | One of TopazEmeraldRuby, TopazRubyEmerald, EmeraldTopazRuby, RubyEmeraldTopaz. | [Rotations.Magical.Summoner](Rotations.Magical.Summoner.md#smn_rebornsummonordertype) |
-| CrucibleBoard.Sums | K1 (A549, A582): damage per potency of the player's and his familiars' hits on an enemy of the fight, kept apart for hits on its weakness and on anything else … | [Engine.Helpers](Engine.Helpers.md#crucibleboardsums) |
+| CrucibleBoard.Sums | Holds the sums of damage per potency of the player's and his familiars' hits, with their number, kept apart for hits on the enemy's weakness and on anything … | [Engine.Helpers](Engine.Helpers.md#crucibleboardsums) |
 | BeirutaAST.SwiftcastMovementPriority | One of LastResort, First, HealOnly. | [Rotations.Healer.Astrologian](Rotations.Healer.Astrologian.md#beirutaastswiftcastmovementpriority) |
 | BeirutaPCT.SwiftcastMovementPriority | One of LastResort, First. | [Rotations.Magical.Pictomancer](Rotations.Magical.Pictomancer.md#beirutapctswiftcastmovementpriority) |
 | BeirutaSGE.SwiftcastMovementPriority | One of LastResort, First. | [Rotations.Healer.Sage](Rotations.Healer.Sage.md#beirutasgeswiftcastmovementpriority) |
@@ -776,13 +776,13 @@
 | TabSkipAttribute | Marks a MainWindowTab value that stays out of the navigation. | [UI.MainWindow](UI.MainWindow.md#tabskipattribute) |
 | OtherConfiguration.RevisedStore\`1.TakenOver | One of Nothing, Value, SetAside. | [Configuration](Configuration.md#otherconfigurationrevisedstore1takenover) |
 | TankSwapWatch.TakeOver | An enemy to take from another tank with Provoke: source, the tank holding it, why, and whether that tank handed it over with Shirk. | [Engine.Helpers](Engine.Helpers.md#tankswapwatchtakeover) |
-| TankbusterForecast | What a tankbuster now being cast at the player is expected to do to him, against what he has to take it - the measurement behind the tankbuster plan (concept … | [Engine.Helpers](Engine.Helpers.md#tankbusterforecast) |
+| TankbusterForecast | Measures what a tankbuster now being cast at the player, a tank in combat, is expected to do to him against his HP and barriers that stand at impact; detection … | [Engine.Helpers](Engine.Helpers.md#tankbusterforecast) |
 | TankbusterHelp | Whether help from the player for another member's tankbuster is called for: the decision both the target selection ( ActionTargetInfo) and the check of an … | [Engine.Helpers](Engine.Helpers.md#tankbusterhelp) |
 | TankbusterMarkerHit | What followed a tankbuster marker in OtherConfiguration.TankbusterMarkerHits: the action whose hit confirmed the marker and the time from the marker to that … | [Configuration](Configuration.md#tankbustermarkerhit) |
 | TankbusterMarkerWatch | Learns which tankbuster markers are not tankbusters (concept 09, "Tankbuster-Marker: Erkennung und Negativliste"): a negative list built in play once a marker … | [Engine.Helpers](Engine.Helpers.md#tankbustermarkerwatch) |
 | CustomRotation.TankbusterPlan | What the plan spends on the soonest measured tankbuster cast at the player. | [Rotations.Core](Rotations.Core.md#customrotationtankbusterplan) |
 | TankbusterReading | One tankbuster's learned figures in OtherConfiguration.TankbusterPotential, each a share of the maximum HP of the one it hit, scaled back to what it would have … | [Configuration](Configuration.md#tankbusterreading) |
-| TankbusterTable | The learned tankbuster table ( OtherConfiguration.TankbusterPotential): what a tankbuster does unmitigated - all hits of one cast on one tank together, and … | [Engine.Helpers](Engine.Helpers.md#tankbustertable) |
+| TankbusterTable | Learns what each tankbuster does unmitigated - all hits of one cast on one tank and their span - and forecasts its share on a target now. | [Engine.Helpers](Engine.Helpers.md#tankbustertable) |
 | BST\_Reborn.TankSwapMode | One of Thresholds, Dynamic. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#bst_reborntankswapmode) |
 | TankSwapWatch | What the fight shows about a tank swap after a tankbuster on the player: whether a repeat of that buster would kill him, and which other tank in the party … | [Engine.Helpers](Engine.Helpers.md#tankswapwatch) |
 | TargetFilter | The filter for target. | [Engine.Helpers](Engine.Helpers.md#targetfilter) |
@@ -796,7 +796,7 @@
 | BeirutaSGE.TaurocholeUsage | One of Off, TanksOnly, Anyone. | [Rotations.Healer.Sage](Rotations.Healer.Sage.md#beirutasgetaurocholeusage) |
 | BeastmasterRotation.TeamCandidate | K7: a familiar the team recommendation weighs - what it hits, whether it heals or protects, its rank on this board. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationteamcandidate) |
 | BeastmasterRotation.TeamHealth | K7 (A807): each candidate's HP on this board, and the HP per point of vitality the team screen shows. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationteamhealth) |
-| BeastmasterRotation.TeamRole | K7 (A807, A971): the roles a familiar of the team holds - healing or protecting before the boss (B5), and the kin a mechanic of the board asks for … | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationteamrole) |
+| BeastmasterRotation.TeamRole | Names the roles a familiar of the team holds: healing or protecting before the boss, and the kin a mechanic of the board asks for - interrupting, dispelling … | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationteamrole) |
 | BeastmasterRotation.TeamSizing | K7 (Z28, Z29, Z32; concept 21, "Angebotene Ziele"): how a team's size is chosen. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationteamsizing) |
 | TempGauge | The Beastmaster job gauge at fixed byte offsets, superseded by the gauge from ClientStructs; reachable only through two obsolete properties. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#tempgauge) |
 | TerritoryInfo | Represents detailed information about a specific territory, including its name, identifier, and various attributes such as PvP status and content finder … | [Engine.Data](Engine.Data.md#territoryinfo) |
@@ -833,7 +833,7 @@
 | VariantRotation | Represents a rotation for variant duties in the game. | [Rotations.Duties](Rotations.Duties.md#variantrotation) |
 | Vector2Int | Represents a 2D vector with integer components. | [Engine.Data](Engine.Data.md#vector2int) |
 | VfxNewData | Represents new VFX data. | [Engine.Data](Engine.Data.md#vfxnewdata) |
-| ViperRotation | Snake Scales, Backlash and Rattling Coil in PvP (concept 25, "PvP: Jobs", A1499). | [Rotations.Melee.Viper](Rotations.Melee.Viper.md#viperrotation) |
+| ViperRotation | Provides the Viper base for rotations: gauge values, combo states, statuses, replaced-action checks and the settings of its PvE and PvP actions. | [Rotations.Melee.Viper](Rotations.Melee.Viper.md#viperrotation) |
 | CrucibleRoute.Visit | What a search over the board does after a space (A739, concept 24, "Eine Suche, austauschbare Bedingungen"). | [Engine.Helpers](Engine.Helpers.md#crucibleroutevisit) |
 | VPR\_DefaultPvP | Rotation "Default PVP". | [Rotations.Melee.Viper](Rotations.Melee.Viper.md#vpr_defaultpvp) |
 | VPR\_Reborn | Rotation "Reborn". | [Rotations.Melee.Viper](Rotations.Melee.Viper.md#vpr_reborn) |
@@ -847,7 +847,7 @@
 | SleepInterruptWatch.Watch | A sleep that landed on an aimed enemy, followed to see whether it stops the cast: when it landed, how much of the cast was left, the expected end, and how … | [Engine.Helpers](Engine.Helpers.md#sleepinterruptwatchwatch) |
 | TankbusterMarkerWatch.Watch | A tankbuster marker seen on a party member and followed until its hit comes or stays out: who, marker path, when, the enemies then, the end of running casts … | [Engine.Helpers](Engine.Helpers.md#tankbustermarkerwatchwatch) |
 | BurstWatch.Watched | One watched cooldown with what the current fight gathered on it: seconds ready now and in counted stretches, how often CanUse refused it and why, and how often … | [Engine.Helpers](Engine.Helpers.md#burstwatchwatched) |
-| Watcher | What a barrier took of an enemy's hit, handed to everyone who asks how hard it hit (concept 13, "Der geschluckte Teil eines Treffers", A1281). | [Engine](Engine.md#watcher) |
+| Watcher | Watches the game's action effects and actor-control events and feeds everything that learns from them: hits on the player and party, area and tankbuster … | [Engine](Engine.md#watcher) |
 | BeastmasterTPPlan.Way | One of Stacks, Pairs, Alone. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmastertpplanway) |
 | DotOnParty.Weighed | How one member's damage ahead was weighed, for the trace of a decision. | [Engine.Helpers](Engine.Helpers.md#dotonpartyweighed) |
 | WhiteMageRotation | Base of the White Mage rotations: exposes lilies, Blood Lily and Sacred Sight stacks, the lily timer and own statuses, names Raise as the resurrection, and … | [Rotations.Healer.WhiteMage](Rotations.Healer.WhiteMage.md#whitemagerotation) |

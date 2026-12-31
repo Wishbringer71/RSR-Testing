@@ -14,6 +14,12 @@ public static partial class RSCommands
 	// announced hit, marker or prediction can land while it lasts (concept 11, "Nach der eigenen Wiederbelebung",
 	// A539). Raising someone else spends it too, on the last of these conditions alone: every second a second corpse lies
 	// counts, and an unannounced hit in the rest of the window is rare (A1369). One trace line per window and verdict.
+	/// <summary>
+	/// Decides in combat whether an action may end the raise protection: a heal or defence chosen as such or an HP
+	/// potion, when an announced hit on the player lands only after it or a member is about to die; a raise of another
+	/// always; none while an announced hit, marker or prediction can land within it. Always false out of combat. Traces
+	/// once per verdict.
+	/// </summary>
 	private static bool MaySpendRaiseProtection(IAction nextAction)
 	{
 		var raises = RaisesAnother(nextAction);

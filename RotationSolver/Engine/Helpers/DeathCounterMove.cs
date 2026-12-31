@@ -4,14 +4,9 @@ using RotationSolver.Integrations.IPC;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Concept 03, "Tödlicher Zähler" (A990): while a status that kills when its counter reaches zero runs on the player and
-/// healing does not end it (<see cref="StatusHelper.IsDeathCounter"/>), BossMod's "Automatic movement" with pathfinding
-/// walks him to where the fight's module puts the cure - its goal zones and inverted forbidden zones, the tiles of the
-/// Taurus of the Crucible's second board among them. RSR switches its own preset on only for that time, never while
-/// BossMod's AI has walked in this fight or another preset is active. An AI in movement mode "Positional only" never walks
-/// to the cure and keeps RSR's preset from moving, so RSR sets the mode to "Full" for the counter, unsaved (A1003). It
-/// judges itself: a counter that runs out while BossMod walks him is a failure, and the second one for a status stops the
-/// move for it until the area changes.
+/// Lets BossMod walk the player to the cure while a status that kills at zero and healing does not end runs on him: by
+/// RSR's own preset or, where BossMod has no presets, its AI; never while the player's own AI walks or another preset
+/// is active. Sets AI mode "Positional only" to "Full", unsaved. A second failure stops it for that status in the area.
 /// </summary>
 internal static class DeathCounterMove
 {
@@ -484,6 +479,10 @@ internal static class DeathCounterMove
 				: BMRInfo_IPCSubscriber.AiClearMovementModeOverride?.Invoke()) == true;
 
 	// An explicit set, unsaved, touches this one field only.
+	/// <summary>
+	/// Sets BossMod's AI movement mode back to original, unsaved and this one field only, and returns true; returns
+	/// false and changes nothing when the mode no longer stands on RSR's "Full" or cannot be read.
+	/// </summary>
 	private static bool SettingGivenBack(string original)
 	{
 		if (BMRInfo_IPCSubscriber.Configuration is not { } configuration || configuration([ModeNode, ModeField], false) is not [ModeFull])

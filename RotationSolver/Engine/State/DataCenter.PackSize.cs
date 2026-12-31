@@ -9,8 +9,9 @@ internal static partial class DataCenter
 	private static readonly FrameCached<bool> _packForAreaAttacks = new(FindPackForAreaAttacks);
 
 	/// <summary>
-	/// Whether enough fighting enemies stand together for one of the player's own area GCDs: as many as that action asks for,
-	/// within its radius around one of them.
+	/// True when enough fighting enemies stand together for one of the player's enabled and learned area GCDs: as many
+	/// as it asks for, within its radius around one of them in job range. Always false unless area actions are set to
+	/// Full.
 	/// </summary>
 	internal static bool PackForAreaAttacks => _packForAreaAttacks.Value;
 

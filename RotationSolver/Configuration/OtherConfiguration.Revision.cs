@@ -61,10 +61,10 @@ internal partial class OtherConfiguration
 	internal static string TankbusterRevisionState => TankbusterRevision.Summary();
 
 	/// <summary>
-	/// One area reading - the share a landing measured, or the rating 0 of an action without a value - into the table's
-	/// revisions; the table the readers see takes the highest valid reading, as before (concept 13, "Stufe 1").
+	/// Puts one area reading - the share a landing measured, or the rating 0 of an action without a value - into the
+	/// table's revisions and saves. The table the readers see takes the higher of the running and the taken-over layer;
+	/// a taken-over value the running version refuted no longer counts, so it can fall.
 	/// </summary>
-	/// <param name="clean">No damage up on the caster and no vulnerability on a member measured.</param>
 	internal static void MeasureAreaShare(uint actionId, float share, bool clean) => AreaRevision.Measure(actionId, share, clean);
 
 	/// <summary>One stored tankbuster series into the table's revisions; the entry is set under <see cref="TankbusterPotentialGate"/>.</summary>
@@ -631,10 +631,10 @@ internal partial class OtherConfiguration
 			}
 		}
 
-		/// <summary>The game version, the entries per state, and how the last load and save went.</summary>
 		/// <summary>
-		/// One clean reading at least in the running layer, taken in the running game version with the running method.
-		/// Nothing is confirmed while the version cannot be read; it is read again here as long as it is missing.
+		/// True when the entry has at least one clean reading in the running layer, taken in the running game version
+		/// with the running method. Nothing is confirmed while the version cannot be read; it is read again here as
+		/// long as it is missing.
 		/// </summary>
 		public bool Confirmed(uint id)
 		{
@@ -844,6 +844,10 @@ internal partial class OtherConfiguration
 		}
 
 		// Called before the clean counts are joined: a side without a clean reading has no figures to give.
+		/// <summary>
+		/// Widens the first layer's lowest and highest clean reading, in place, by those of the second; a side without
+		/// a clean reading gives none. Has to run before the clean counts are joined.
+		/// </summary>
 		private static void Spread(RevisionLayer<TValue> into, RevisionLayer<TValue> other)
 		{
 			if (other.Clean == 0)
@@ -930,6 +934,11 @@ internal partial class OtherConfiguration
 
 		// What a save may not do against the file it replaces (concept 13, rule 7): lose an entry, a layer, a set-aside
 		// value or a reading, or lower the highest value.
+		/// <summary>
+		/// Returns what a save would lose against the file it replaces, in words, or null when nothing: an entry, all
+		/// its readings, its set-aside value, its highest value (the refuted place counts) or part of its number of
+		/// readings. Joining a layer into another is no loss.
+		/// </summary>
 		private string? Broken(Dictionary<uint, RevisionEntry<TValue>> merged, Dictionary<uint, RevisionEntry<TValue>> onDisk)
 		{
 			foreach (var (id, before) in onDisk)

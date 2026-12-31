@@ -221,6 +221,10 @@ internal static class HotCarry
 	}
 
 	// Whether his HP now is below a level he had within the last tick.
+	/// <summary>
+	/// True while his HP now is below a level he had within the last tick; true as well for a member without a recorded
+	/// course, so an unknown one counts as fallen.
+	/// </summary>
 	private static bool FellWithinTick(ulong id, uint hp)
 	{
 		if (!_course.TryGetValue(id, out var course))

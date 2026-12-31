@@ -4,19 +4,11 @@ using ECommons.GameHelpers;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// How dangerous each enemy is to the party right now, per second, and which one to attack first by it: the enemy whose
-/// danger per second is largest against its HP (Smith's rule: the order that keeps the sum of danger times lifetime
-/// smallest). For a beastmaster or a blue mage with no tank and no healer alive beside him (concept 03, "Zielart ohne
-/// Tank und Heiler", A537, A538, A541).
+/// Rates how dangerous each enemy is to the party a second and orders targets by it against HP, for a beastmaster or
+/// blue mage without living tank or healer. Rate counts damage dealt and heal gain since the first hit, plus an
+/// announced hit; the order counts them over the time the enemy fights, with a GCD of what its kind or the others
+/// showed.
 /// </summary>
-/// <remarks>
-/// <para>Danger per second: the damage the enemy dealt to the player and the party members in this fight, over the time
-/// since its first hit; a hit it announces by a cast at the player or reaching him, at once, with the size the learned
-/// tables give it, over the cast time left; and for an enemy that heals other enemies, the damage those deal in the time
-/// the heal gains them.</para>
-///
-/// <para>The rate is recorded on the game thread by the effect handler and read there by the target selection.</para>
-/// </remarks>
 internal static partial class EnemyDanger
 {
 	/// <summary>
@@ -106,7 +98,11 @@ internal static partial class EnemyDanger
 		}
 	}
 
-	/// <summary>A674: the hostile targets of this update - each one with a record stands in the list now.</summary>
+	/// <summary>
+	/// Takes the hostile targets of this update: starts a record for each one in combat without one, marks those with a
+	/// record as seen now, and clears all records, kept for their kinds, on a change of area and once nobody fights any
+	/// more. Also follows the Crucible's summons.
+	/// </summary>
 	internal static void Seen(List<IBattleChara> hostiles)
 	{
 		FollowSummons(hostiles);
@@ -423,9 +419,9 @@ internal static partial class EnemyDanger
 	private static readonly FrameCached<Dictionary<ulong, (float Priority, float Uncertainty)>> _priorities = new(() => []);
 
 	/// <summary>
-	/// The order of the target selection: the larger priority first, the fewer HP first while neither has one. The enemy
-	/// the player attacks now keeps its place until another is surely more urgent - its priority less its uncertainty above
-	/// this one's plus its own -, so the target does not jump on measurement noise.
+	/// Compares for the target selection: the larger priority first; while neither has one, the Crucible sheet's
+	/// strength over HP where it rates both, else the fewer HP first. The enemy attacked now keeps its place until
+	/// another's priority less its uncertainty exceeds this one's plus its own, so the target does not jump on noise.
 	/// </summary>
 	internal static int Compare(IBattleChara a, IBattleChara b)
 	{

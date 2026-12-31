@@ -154,7 +154,10 @@ internal static partial class DataCenter
 		return last;
 	}
 
-	/// <summary>Whether a fight in this area has shown this marker path not to be followed by a hit.</summary>
+	/// <summary>
+	/// True when the marker path is locked as no tankbuster for this area and the boss of the moment: a fight in the
+	/// running game version has shown that no hit follows it. A lock from an earlier version does not count.
+	/// </summary>
 	internal static bool IsFalsifiedTankbusterMarker(string path) => MarkerLockHolds(TankbusterMarkerKey(path));
 
 	/// <summary>
@@ -295,41 +298,10 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// An enemy is casting an action whose measured area damage is large, that will reach the player,
-	/// and that lands within about one GCD.
+	/// True in combat when a listed area cast, interruptible or not, that lands within one GCD reaches the player or
+	/// two party members and is measured at or above a large shield's share. Records the announced share. Unlike
+	/// IsHostileCastingAOE it keeps interruptible casts, which land when nobody interrupts.
 	/// </summary>
-	/// <remarks>
-	/// <para><b>Why this exists beside <see cref="IsHostileCastingAOE"/>.</b> That one routes through
-	/// <see cref="IsHostileCastingBase"/>, which drops every INTERRUPTIBLE cast. The reasoning behind
-	/// that is sound - an interruptible cast is meant to be interrupted, and mitigating it would spend
-	/// a cooldown on something that never lands. It holds only while somebody actually interrupts.
-	/// A Summoner has no interrupt; in a four-player dungeon with a tank who does not use Interject,
-	/// the cast lands anyway, and nothing answered it. That is the reported picture: "sometimes Radiant
-	/// Aegis and Addle go out on area casts, sometimes not".</para>
-	///
-	/// <para><b>Why it is not a return to what A9 removed.</b> A9 took out a fallback that raised the
-	/// defence from the ENEMY COUNT - no evidence of danger at all, and it fired with nothing
-	/// happening. This asks the opposite: it requires a figure measured from an actual
-	/// landing, at or above what the largest barrier in the game absorbs. A cast nobody has been hit
-	/// by carries no figure and opens nothing.</para>
-	///
-	/// <para><b>What makes it possible now and not then.</b> The per-action damage share did not exist
-	/// when that fallback was removed, so coarseness had to be handled in the pre-filter. With the
-	/// size measured, the filter no longer has to carry that job alone.</para>
-	///
-	/// <para>Deliberately a separate property rather than a loosening of
-	/// <see cref="IsHostileCastingAOE"/>: that one also fed <c>ObjectHelper.IsUnderThreat</c> and
-	/// through it the White Mage's Benediction guard, so widening it would have moved two paths at once; the guard reads
-	/// its own measure since A1040 (<c>DataCenter.LastResortDeficit</c>).</para>
-	///
-	/// <para><b>This answers what is being cast, not what anyone wants done about it</b>, so the
-	/// setting that governs the mitigation decision is checked by its reader and not here. Built the
-	/// other way round first, and it was wrong twice over: the healing rule reads the same question
-	/// and would have been switched off by a setting about mitigating, and the recorded share -
-	/// which the healing rule needs - would never have been written while that setting was off. The
-	/// same coupling had already been found and removed from AreaCastIsWorthMitigating in the same
-	/// session; putting it straight back in a new property makes it a class, not a slip.</para>
-	/// </remarks>
 	public static bool IsHostileCastingLargeArea => LargeAreaCast(false);
 
 	/// <summary>
@@ -410,27 +382,10 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// An area cast is announced that will reach the player - <b>without</b> asking whether it is
-	/// worth mitigating. Records its measured share on the way.
+	/// True in combat when a listed area cast in its window reaches the player or at least two party members, without
+	/// asking whether it is worth mitigating: readers such as the healing rule apply their own threshold. Records its
+	/// measured share on the way.
 	/// </summary>
-	/// <remarks>
-	/// <para><see cref="IsHostileCastingAOE"/> carries a verdict inside it: <c>AreaCastIsWorthMitigating</c>
-	/// drops a cast that leaves everybody above <c>HealthAreaSpell</c>. That is the right question
-	/// for spending a cooldown, and the wrong one for every other reader, because it is taken at the
-	/// MITIGATION threshold.</para>
-	///
-	/// <para>The healing rule asks at its own, higher threshold (<c>HealthAreaAbility</c>, 0.75
-	/// against 0.65 in the shipped defaults). Reading the mitigation verdict would therefore lose it
-	/// exactly the band between the two: a hit that puts the party at 70% is "too small to mitigate"
-	/// and would have been too small to heal ahead of as well - although the heal flag itself would
-	/// have raised at that health. The rule would have been switched off by a decision that is not
-	/// its own.</para>
-	///
-	/// <para>Same shape as the two couplings already removed in this session - the recorded share
-	/// sitting behind <c>SkipMitigationForSmallAreaCasts</c>, and the mitigation setting sitting
-	/// inside <see cref="IsHostileCastingLargeArea"/>. Three of them is a class: <b>a recognition
-	/// must not contain a decision.</b></para>
-	/// </remarks>
 	public static bool IsHostileCastingAreaUnrated
 	{
 		get
@@ -517,21 +472,17 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether a caster of <see cref="AreaCasters"/> is casting a tankbuster: a listed one for an untargetable helper, for a
-	/// targetable enemy also one cast at its own target (A303).
+	/// True while the caster casts a tankbuster in the answer window, one to two GCDs before the cast ends: a listed
+	/// one for an untargetable helper, for a targetable enemy also any cast at its own target. False for interruptible
+	/// casts.
 	/// </summary>
 	internal static bool IsCastingTankbuster(IBattleChara h)
 		=> AreaCastHelperIds.Contains(h.GameObjectId) ? IsHostileCastingListedTank(h) : IsHostileCastingTank(h);
 
 	/// <summary>
-	/// True if a hostile is casting a tankbuster at the player specifically, whatever their role.
-	/// Counts only casts actually known to be tankbusters: an action on the curated
-	/// <see cref="OtherConfiguration.HostileCastingTank"/> list, or one that placed a tankbuster
-	/// lock-on VFX on the player. The "casting at its current target" fallback inside
-	/// <see cref="IsHostileCastingTank"/> is deliberately not used here. That fallback holds for
-	/// practically every uninterruptible cast a hostile aims at whoever it is attacking, which for
-	/// a tank is a fair guess at a tankbuster but for anyone else is an ordinary trash-mob attack -
-	/// and it made every such cast open the whole single-target defensive chain.
+	/// True in combat while a tankbuster marker stands on the player or an enemy or helper casts a listed tankbuster at
+	/// him in the answer window, one to two GCDs before the cast ends, whatever his role. Casts an enemy merely aims at
+	/// its current target do not count.
 	/// </summary>
 	public static bool IsHostileCastingTankBusterAtMe =>
 		InCombat && Player.Object != null

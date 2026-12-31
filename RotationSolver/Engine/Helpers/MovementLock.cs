@@ -90,11 +90,10 @@ internal static class MovementLock
 		=> EarliestCertainDodgeable() is { } hit && hit.LandsIn <= window ? hit : null;
 
 	/// <summary>
-	/// Whether a channel must not start now: a step would end it before it pays off - a BossMod zone on the spot or a cast
-	/// that certainly reaches it lands within the channel's purpose (<see cref="PurposeLeft"/>), or BossMod's AI walks and
-	/// must move at once (its leeway spent) or was measured not to be stopped by the game's lock. Only certain signs bar:
-	/// RSR's broader sight counts an unlearned raidwide as one to step out of, and Passage of Arms would be barred right
-	/// before the raidwide it is for. A channel whose main effect outlasts a break starts anyway. With and without the lock.
+	/// Whether a channel must not start now: its spot turns dangerous within its purpose, BossMod's AI walks and must
+	/// move or was not stopped by the lock, the player walks unlocked, or the next GCD would cut its finish. Never
+	/// barred: one whose effect outlasts a break, a party one before a hit within 5 s, a finish one with a member
+	/// critical.
 	/// </summary>
 	internal static bool ChannelStartBarred(uint actionId)
 	{
@@ -340,7 +339,10 @@ internal static class MovementLock
 
 	// Seconds until a BossMod zone on the player's spot turns active - from BossMod's zone list, else the earliest zone
 	// anywhere while the spot is forbidden; float.MaxValue when the spot is free.
-	/// <summary>Seconds until BossMod's zone on the player's spot activates; float.MaxValue when the spot is safe.</summary>
+	/// <summary>
+	/// Seconds until BossMod's zone on the player's spot activates; float.MaxValue when the spot is safe. Where the
+	/// zone list cannot be read and the spot is forbidden, the activation of the earliest zone anywhere.
+	/// </summary>
 	internal static float SpotDangerIn()
 		=> SpotZoneActivation() ?? (BossModSpotSafe() ? float.MaxValue : DataCenter.BMRForbiddenZonesNextActivation);
 

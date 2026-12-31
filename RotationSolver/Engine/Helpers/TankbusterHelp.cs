@@ -233,11 +233,9 @@ internal static class TankbusterHelp
 	}
 
 	/// <summary>
-	/// Help from you for another member's measured tankbuster goes where the hit calls for it, by the size rule of the area
-	/// defence (DataCenter.AreaShareCallsForMitigation): a hit at or above what a large shield absorbs, or one that leaves
-	/// him below the health at which this rotation heals him by itself - mitigation where healing would otherwise be
-	/// needed. Below both, a White Mage spent Divine Benison and Aquaveil on a hit of 20 % of a tank's HP (A364). Not for the player, whose own plan decides for him, not in the single defence he commands, and
-	/// not for a heal (Aurora, Heart of Corundum in the heal path) (A373).
+	/// True when another member's measured tankbuster needs no help from you: confirmed in this game version, below a
+	/// large shield's share and leaving him at or above the single heal line; writes a trace line. False without a
+	/// figure, for the player, for a commanded defence, and on the heal and area defence paths.
 	/// </summary>
 	private static bool MeasuredHitCallsForNoHelp(IBattleChara t)
 	{

@@ -20,6 +20,11 @@ public sealed partial class BLU_Reborn
 	private bool MoonFluteComing => FlutePlan is { Delay: <= 0f };
 
 	// The trace gets a line when the flute begins to come and when the reason it is held changes.
+	/// <summary>
+	/// Returns the best Moon Flute window, or null out of combat, in Waxing or Waning Nocturne, without the flute in
+	/// the set, without a window that gains, or while the safe-only option holds it. Traces when the flute begins to
+	/// come and when the reason it is held changes.
+	/// </summary>
 	private MoonFlutePlan? DecideMoonFlute()
 	{
 		if (!InCombat)

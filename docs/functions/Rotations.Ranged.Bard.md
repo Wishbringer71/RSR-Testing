@@ -8,29 +8,29 @@ Basisklasse des Jobs Bard mit seinen Aktionen und die Rotationen für ihn.
 
 ## BardRotation
 
-Harmonic Arrow and The Warden's Paean in PvP (concept 25, "PvP: Jobs", A1507). (beschrieben)
+Provides the Bard base for rotations: gauge values, song durations, statuses and the settings of its PvE and PvP actions. (beschrieben)
 
 [BardRotation.Dots.cs](../../RotationSolver/Rotations/Ranged/Bard/BardRotation.Dots.cs) · [BardRotation.PvP.cs](../../RotationSolver/Rotations/Ranged/Bard/BardRotation.PvP.cs) · [BardRotation.cs](../../RotationSolver/Rotations/Ranged/Bard/BardRotation.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| BiteDot(ActionID) | What a bite brings, by its effect text: with it the planner keeps the bite off an enemy that falls before it beats the shot in its place (concept 14, "DoTs des Barden", A1294). | beschrieben |
+| BiteDot(ActionID) | What a bite brings, by its effect text: with it the planner keeps the bite off an enemy that falls before it beats the shot in its place (concept 14, "DoTs des Barden", A1294). | 1× bestätigt |
 | BlastArrowPvEReady | = Service.GetAdjustedActionId(ActionID.ApexArrowPvE) == ActionID.BlastArrowPvE | abgeleitet |
 | BloodletterMax | = EnhancedBloodletterTrait.EnoughLevel ? (byte)3 : (byte)2 | abgeleitet |
 | DisplayBaseStatus() | Draws the Bard's debug lines: Repertoire, current and last song with its time, Soul Voice, Bloodletter charges and whether Blast Arrow is ready. | beschrieben |
 | Dot(ActionID, float, Func\<float\>) | Builds the effect the DoT planner weighs a Bard DoT by: its duration in seconds, its hit and tick potency, and as filler the potency of Burst Shot, or Heavy Shot below its level. | beschrieben |
-| HarmonicArrowPays(out IAction?) | Harmonic Arrow spends every charge at once and brings most per charge with all of them: it goes at the cap or a GCD before it, and earlier when the charges there are defeat the target. | beschrieben |
-| HasBarrage | Able to execute Barrage. | beschrieben |
-| HasBattleVoice | Able to execute Battle Voice. | beschrieben |
-| HasHawksEye | Able to execute Hawks Eye. | beschrieben |
-| HasRadiantFinale | Able to execute Radiant Finale. | beschrieben |
-| HasRagingStrikes | Able to execute Raging Strikes. | beschrieben |
+| HarmonicArrowPays(out IAction?) | Harmonic Arrow spends every charge at once and brings most per charge with all of them: it goes at the cap or a GCD before it, and earlier when the charges there are defeat the target. | 1× bestätigt |
+| HasBarrage | True while the player's own Barrage effect is active on the player; says nothing about whether the action can go. | beschrieben |
+| HasBattleVoice | True while the player's own Battle Voice effect is active on the player; says nothing about whether the action can go. | beschrieben |
+| HasHawksEye | True while the player has Hawk's Eye, the proc that frees the stronger shot. | beschrieben |
+| HasRadiantFinale | True while the player's own Radiant Finale effect is active on the player; says nothing about whether the action can go. | beschrieben |
+| HasRagingStrikes | True while the player's own Raging Strikes effect is active on the player; says nothing about whether the action can go. | beschrieben |
 | HasResonantArrow | = StatusHelper.PlayerHasStatus(true, StatusID.ResonantArrowReady) | abgeleitet |
 | InArmys | = Song == Song.ArmysPaeon | abgeleitet |
 | InMages | = Song == Song.MagesBallad | abgeleitet |
 | InWanderers | = Song == Song.WanderersMinuet | abgeleitet |
-| IronJawsDot() | Iron Jaws sets both timers back: its own hit and the ticks of the pair the level gives. | beschrieben |
-| LastSong | Gets the type of song that was last played | beschrieben |
+| IronJawsDot() | Iron Jaws sets both timers back: its own hit and the ticks of the pair the level gives. | 1× bestätigt |
+| LastSong | Gets the type of song that was last played | 1× bestätigt |
 | MedicineType | = MedicineType.Dexterity | abgeleitet |
 | ModifyApexArrowPvE(ref ActionSetting) | Settings of the action ApexArrowPvE: sets StatusProvide, ActionCheck, CreateConfig. | abgeleitet |
 | ModifyApexArrowPvP(ref ActionSetting) | Settings of the action ApexArrowPvP: sets ActionCheck, StatusProvide, CreateConfig. | abgeleitet |
@@ -75,15 +75,15 @@ Harmonic Arrow and The Warden's Paean in PvP (concept 25, "PvP: Jobs", A1507). (
 | ModifyWideVolleyPvE(ref ActionSetting) | Settings of the action WideVolleyPvE: sets StatusNeed, CreateConfig. | abgeleitet |
 | ModifyWindbitePvE(ref ActionSetting) | Settings of the action WindbitePvE: sets TargetStatusProvide, Dot, UnlockedByQuestID, CreateConfig. | abgeleitet |
 | NoSong | = Song == Song.None | abgeleitet |
-| PaeanAhead(out IAction?) | The Warden's Paean ahead of the affliction: its barrier nullifies the next one and then lowers the damage the player takes, so it goes while an enemy has him as his target. | beschrieben |
-| Repertoire | Gets the amount of Repertoire accumulated | beschrieben |
-| Song | Gets the type of song that is active NONE = 0, MAGE = 1, ARMY = 2, WANDERER = 3 | beschrieben |
-| SongDuration(IBaseAction) | How long song lasts: the "Duration" its tooltip states at the player's level, the generated table where the tooltip states none (A382). The song's duration in seconds. | beschrieben |
+| PaeanAhead(out IAction?) | The Warden's Paean ahead of the affliction: its barrier nullifies the next one and then lowers the damage the player takes, so it goes while an enemy has him as his target. | 1× bestätigt |
+| Repertoire | Gets the amount of Repertoire accumulated | 1× bestätigt |
+| Song | Gets the type of song that is active NONE = 0, MAGE = 1, ARMY = 2, WANDERER = 3 | 1× bestätigt |
+| SongDuration(IBaseAction) | How long song lasts: the "Duration" its tooltip states at the player's level, the generated table where the tooltip states none (A382). The song's duration in seconds. | 1× bestätigt |
 | SongEndAfter(float) | = SongTime \<= time | abgeleitet |
 | SongEndAfterGCD(uint, float) | = SongEndAfter(GCDTime(gctCount, offset)) | abgeleitet |
 | SongTime | Gets the time left on the current song in seconds, less the rest of the running GCD, so what remains when the next GCD can go; negative when the song ends before that. | beschrieben |
 | SongTimeRaw | = JobGauge.SongTimer / 1000f | abgeleitet |
-| SoulVoice | Gets the amount of Soul Voice accumulated | beschrieben |
+| SoulVoice | Gets the amount of Soul Voice accumulated | 1× bestätigt |
 | Stated(ActionID) | = ActionTooltip.TryStatedPotency((uint)action, out var potency) ? potency : 0f | abgeleitet |
 | StrikesPotency(int) | Returns the total potency Harmonic Arrow deals with that many charges, from the per-strike potencies its tooltip states; the potency stated first when that count is not listed, 0 when none is stated. | beschrieben |
 
@@ -95,7 +95,7 @@ One of None, MagesBallad, ArmysPaeon, WanderersMinuet. (abgeleitet)
 
 ## BRD_DefaultPvP
 
-The Warden's Paean ahead of an affliction (concept 25, "PvP: Jobs", A1507). (beschrieben)
+Defines the default PvP rotation of the Bard: its options, abilities and GCDs. This part puts The Warden's Paean ahead of an affliction under single-target defence. (beschrieben)
 
 [BRD_Default.PVP.Defense.cs](../../RotationSolver/Rotations/Ranged/Bard/BRD_Default.PVP.Defense.cs) · [BRD_Default.PVP.cs](../../RotationSolver/Rotations/Ranged/Bard/BRD_Default.PVP.cs)
 
@@ -125,8 +125,8 @@ Rotation "Reborn". (abgeleitet)
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: TroubadourPvE, base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: TroubadourPvE, base.DefenseSingleAbility(). | abgeleitet |
 | DispelAbility(IAction, out IAction?) | Asks in this order: TheWardensPaeanPvE, base.DispelAbility(). | abgeleitet |
-| DotGoesBeforeArea(out IAction?) | A bite that is not on its target yet, ahead of the area attack where it brings more until the enemy falls: behind it, no boss with adds ever got one (concept 03, "Fälliger DoT vor dem Flächenzauber", A1465). | beschrieben |
-| DotsReadyForBurst | Both bites where they are laid at all; a pack and an enemy the settings leave out get none (concept 01, A1603). | beschrieben |
+| DotGoesBeforeArea(out IAction?) | A bite that is not on its target yet, ahead of the area attack where it brings more until the enemy falls: behind it, no boss with adds ever got one (concept 03, "Fälliger DoT vor dem Flächenzauber", A1465). | 1× bestätigt |
+| DotsReadyForBurst | Both bites where they are laid at all; a pack and an enemy the settings leave out get none (concept 01, A1603). | 1× bestätigt |
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: TheWardensPaeanPvE, base.EmergencyAbility(), BarragePvE, base.EmergencyAbility(). | abgeleitet |
 | GeneralAbility(IAction, out IAction?) | Asks in this order: base.GeneralAbility(), TrySongTrackAction(), TryOpeningSong(), base.GeneralAbility(). | abgeleitet |
 | GeneralGCD(out IAction?) | Asks in this order: IronJawsPvE, ResonantArrowPvE, CanUseApexArrow(), RadiantEncorePvE, BlastArrowPvE, DotGoesBeforeArea(), ShadowbitePvE, WideVolleyPvE, LadonsbitePvE, QuickNockPvE, StormbitePvE, CausticBitePvE, WindbitePvE … | abgeleitet |
@@ -139,7 +139,7 @@ Rotation "Reborn". (abgeleitet)
 | SongTrackToSong(SongTrack) | Converts the configured song choice to the gauge's Song value; Song.None for an unknown choice. | beschrieben |
 | TryOpeningSong(out IAction?) | Asks in this order: TrySongTrackAction(). | abgeleitet |
 | TrySongTrackAction(SongTrack, out IAction?) | Asks in this order: TheWanderersMinuetPvE, MagesBalladPvE, ArmysPaeonPvE. | abgeleitet |
-| WANDRemainTime | The time left in a song when the next one starts: its duration from the game, less the uptime set above. | beschrieben |
+| WANDRemainTime | The time left in a song when the next one starts: its duration from the game, less the uptime set above. | 1× bestätigt |
 
 ## ChurinBRD
 
@@ -230,7 +230,7 @@ Rotation "Churin BRD". (abgeleitet)
 
 ## ChurinBRD.ChurinBRDPotions
 
-BRD-specific potion manager that extends base potion logic with job-specific conditions. (beschrieben)
+BRD-specific potion manager that extends base potion logic with job-specific conditions. (1× bestätigt)
 
 [ChurinBRD.cs](../../RotationSolver/Rotations/Ranged/Bard/ChurinBRD.cs)
 

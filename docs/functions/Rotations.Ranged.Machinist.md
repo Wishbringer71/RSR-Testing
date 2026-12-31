@@ -51,7 +51,7 @@ Rotation "Churin MCH". (abgeleitet)
 | TryUseExcavator(out IAction?) | Asks in this order: ExcavatorPvE. | abgeleitet |
 | TryUseFillerGCD(out IAction?) | Asks in this order: SetActToNull(), HeatedCleanShotPvE, HeatedSlugShotPvE, HeatedSplitShotPvE, base.GeneralGCD(). | abgeleitet |
 | TryUseFullMetalField(out IAction?) | Asks in this order: FullMetalFieldPvE, SetActToNull(). | abgeleitet |
-| TryUseHypercharge(out IAction?) | Core hypercharge decision logic | beschrieben |
+| TryUseHypercharge(out IAction?) | Core hypercharge decision logic | 1× bestätigt |
 | TryUseOverheatedGCD(out IAction?) | Asks in this order: SetActToNull(), AutoCrossbowPvE, HeatBlastPvE. | abgeleitet |
 | TryUsePingPong(out IAction?) | Asks in this order: TryUseCheckmate(), TryUseDoubleCheck(), FullMetalFieldPvE, RicochetPvE, FullMetalFieldPvE, GaussRoundPvE, SetActToNull(). | abgeleitet |
 | TryUseQueen(out IAction?) | Asks in this order: SetActToNull(), RookAutoturretPvE, SetActToNull(). | abgeleitet |
@@ -64,7 +64,7 @@ Rotation "Churin MCH". (abgeleitet)
 
 ## ChurinMCH.ChurinMCHPotions
 
-MCH-specific potion manager that extends base potion logic with job-specific conditions. (beschrieben)
+MCH-specific potion manager that extends base potion logic with job-specific conditions. (1× bestätigt)
 
 [ChurinMCH.cs](../../RotationSolver/Rotations/Ranged/Machinist/ChurinMCH.cs)
 
@@ -81,23 +81,23 @@ Base class of all Machinist rotations: Heat, Battery and Overheat gauge, ready c
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AutoCrossbowOutdamagesBlazingShot(int) | Whether Auto Crossbow on coneTargets enemies deals more than Blazing Shot (Heat Blast below its level) with what it brings: its own hit, raised by Overheated, and the recast it takes off both Double Check and Checkmate (Gauss Round and … | beschrieben |
-| Battery | Gets the current Battery level. | beschrieben |
-| BatteryKeptBetweenFights | Whether the Battery has been seen to stay between two fights in the same area (concept 01, "Die Königin auf einer fallenden Gruppe", A591). | beschrieben |
+| AutoCrossbowOutdamagesBlazingShot(int) | Returns whether Auto Crossbow on this many enemies deals more than Blazing Shot (Heat Blast below its level) with the Overheated bonus and the hits its recast cut brings. | beschrieben |
+| Battery | Gets the current Battery level. | 1× bestätigt |
+| BatteryKeptBetweenFights | Whether the Battery has been seen to stay between two fights in the same area (concept 01, "Die Königin auf einer fallenden Gruppe", A591). | 1× bestätigt |
 | DetonatorPvEReady | = Service.GetAdjustedActionId(ActionID.WildfirePvE) == ActionID.DetonatorPvE | abgeleitet |
 | DisplayBaseStatus() | Draws the Machinist's debug lines: Overheat and robot state with their times, Heat, Battery and whether Detonator and Excavator are ready. | beschrieben |
 | ExcavatorPvEReady | = Service.GetAdjustedActionId(ActionID.ChainSawPvE) == ActionID.ExcavatorPvE | abgeleitet |
-| FlamethrowerFits(bool) | Whether Flamethrower beats the GCD it replaces and nothing waits on the channel. | beschrieben |
+| FlamethrowerFits(bool) | Whether Flamethrower beats the GCD it replaces and nothing waits on the channel. | 1× bestätigt |
 | HasExcavatorReady | = StatusHelper.PlayerHasStatus(true, StatusID.ExcavatorReady) | abgeleitet |
 | HasFullMetalMachinist | = StatusHelper.PlayerHasStatus(true, StatusID.FullMetalMachinist) | abgeleitet |
 | HasHypercharged | = StatusHelper.PlayerHasStatus(true, StatusID.Hypercharged) | abgeleitet |
 | HasOverheated | = StatusHelper.PlayerHasStatus(true, StatusID.Overheated) | abgeleitet |
 | HasReassembled | = StatusHelper.PlayerHasStatus(true, StatusID.Reassembled) | abgeleitet |
 | HasWildfire | = StatusHelper.PlayerHasStatus(true, StatusID.Wildfire\_1946) | abgeleitet |
-| Heat | Gets the current Heat level. | beschrieben |
-| IsOverheated | Gets a value indicating whether the player is currently Overheated. | beschrieben |
-| IsRobotActive | Gets a value indicating whether the player has an active Robot. | beschrieben |
-| LastSummonBatteryPower | Gets the battery level of the last summon (robot). | beschrieben |
+| Heat | Gets the current Heat level. | 1× bestätigt |
+| IsOverheated | Gets a value indicating whether the player is currently Overheated. | 1× bestätigt |
+| IsRobotActive | Gets a value indicating whether the player has an active Robot. | 1× bestätigt |
+| LastSummonBatteryPower | Gets the battery level of the last summon (robot). | 1× bestätigt |
 | MedicineType | = MedicineType.Dexterity | abgeleitet |
 | ModifyAetherMortarPvP(ref ActionSetting) | Settings of the action AetherMortarPvP: sets CreateConfig. | abgeleitet |
 | ModifyAirAnchorPvE(ref ActionSetting) | Settings of the action AirAnchorPvE: changes nothing. | abgeleitet |
@@ -148,10 +148,10 @@ Base class of all Machinist rotations: Heat, Battery and Overheat gauge, ready c
 | ModifyWildfirePvE(ref ActionSetting) | Settings of the action WildfirePvE: sets TargetStatusProvide, StatusProvide, ActionCheck, CreateConfig. | abgeleitet |
 | OverheatedEndAfter(float) | = OverheatTime \<= time | abgeleitet |
 | OverheatedEndAfterGCD(uint, float) | = OverheatedEndAfter(GCDTime(gctCount, offset)) | abgeleitet |
-| OverheatedStacks | Gets the current Overheated Stacks. | beschrieben |
-| OverheatTime | Gets the time remaining for Overheat in seconds minus the DefaultGCDRemain. | beschrieben |
+| OverheatedStacks | Gets the current Overheated Stacks. | 1× bestätigt |
+| OverheatTime | Gets the time remaining for Overheat in seconds minus the DefaultGCDRemain. | 1× bestätigt |
 | OverheatTimeRemainingRaw | = JobGauge.OverheatTimeRemaining / 1000f | abgeleitet |
-| SummonTime | Gets the time remaining for the Rook or Queen in seconds minus the DefaultGCDRemain. | beschrieben |
+| SummonTime | Gets the time remaining for the Rook or Queen in seconds minus the DefaultGCDRemain. | 1× bestätigt |
 | SummonTimeRemainingRaw | = JobGauge.SummonTimeRemaining / 1000f | abgeleitet |
 | UpdateServices() | Updates the base state and measures whether the Battery stays between two fights: compares its value at the end of one with that at the start of the next in the same territory, once per session, and writes the result to the trace. | beschrieben |
 
@@ -176,9 +176,9 @@ Rotation "Reborn". (abgeleitet)
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AdvanceStep() | \_currentStep++; | abgeleitet |
-| AttackAbility(IAction, out IAction?) | Logic for using attack abilities outside of GCD, focusing on burst windows and cooldown management. | beschrieben |
-| BurstMedicineWindow | Not in the weave right behind Wildfire while Full Metal Field is to follow at once. | beschrieben |
-| BurstWeaveSlotContested | Wildfire or Barrel Stabilizer could be attempted this tick, so a timed Tactician must not take the weave slot. Mirrors their trigger conditions in AttackAbility; IsBurst alone is a persistent user toggle, not a burst-window signal. | beschrieben |
+| AttackAbility(IAction, out IAction?) | Logic for using attack abilities outside of GCD, focusing on burst windows and cooldown management. | 1× bestätigt |
+| BurstMedicineWindow | True while the player's Wildfire runs, except in the weave right after Wildfire while Full Metal Field is ready to follow. | beschrieben |
+| BurstWeaveSlotContested | Wildfire or Barrel Stabilizer could be attempted this tick, so a timed Tactician must not take the weave slot. Mirrors their trigger conditions in AttackAbility; IsBurst alone is a persistent user toggle, not a burst-window signal. | 1× bestätigt |
 | CountDownAction(float) | Returns the countdown action: Air Anchor in the last second, or only at the pull with AirAnchorCountdown off, Reassemble before that, and the tincture while burst is allowed; otherwise the base choice. remainTime is in seconds. | beschrieben |
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: TacticianPvE, base.DefenseAreaAbility(), TacticianPvE, DismantlePvE, base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: TacticianPvE, base.DefenseSingleAbility(). | abgeleitet |
@@ -186,10 +186,10 @@ Rotation "Reborn". (abgeleitet)
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: RookOverdrivePvE, HyperchargePvE, base.EmergencyAbility(). | abgeleitet |
 | GeneralGCD(out IAction?) | Asks in this order: HeatedCleanShotPvE, CleanShotPvE, HeatedSlugShotPvE, SlugShotPvE, AutoCrossbowPvE, BlazingShotPvE, HeatBlastPvE, base.GeneralGCD(), BioblasterPvE, AirAnchorPvE, DrillPvE, HotShotPvE, ExcavatorPvE, ChainSawPvE … | abgeleitet |
 | HealSingleAbility(IAction, out IAction?) | Asks in this order: SecondWindPvE, base.HealSingleAbility(). | abgeleitet |
-| IsPreBurst | True when Wildfire is coming soon (within 15s) and we should save Heat. | beschrieben |
+| IsPreBurst | True when Wildfire is coming soon (within 15s) and we should save Heat. | 1× bestätigt |
 | ResetQueenStep() | Sets the battery sequence back to its first step and takes over whether the robot is out now; called out of combat. | beschrieben |
-| SpreadTakesReassemble(IAction) | Whether Spread Shot or Scattergun takes Reassemble below Chain Saw: where it deals more on the enemies it reaches than the tool the charge would go to otherwise, by the tooltips (concept 17, "Entscheidung", A1603). | beschrieben |
+| SpreadTakesReassemble(IAction) | Whether Spread Shot or Scattergun takes Reassemble below Chain Saw: where it deals more on the enemies it reaches than the tool the charge would go to otherwise, by the tooltips (concept 17, "Entscheidung", A1603). | 1× bestätigt |
 | ToolChargeSoon(out IAction?) | Offers Hypercharge, without the time-to-kill check, and returns whether it can be used. | beschrieben |
-| UpdateFoundStepPair() | Checks if the current battery transition matches the current step only. | beschrieben |
+| UpdateFoundStepPair() | Sets the field foundStepPair: true when the battery of the last summon and the current battery match the current step of the battery plan, false otherwise and after the last step. Returns nothing. | beschrieben |
 | UpdateQueenStep() | Moves the battery sequence on by one step in the frame the Automaton Queen or Rook Autoturret appears; called while in combat. | beschrieben |
 | UseQueen(out IAction?, IAction) | Asks in this order: AutomatonQueenPvE, RookAutoturretPvE, AutomatonQueenPvE, RookAutoturretPvE, AutomatonQueenPvE, RookAutoturretPvE. | abgeleitet |

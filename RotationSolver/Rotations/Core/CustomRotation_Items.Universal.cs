@@ -58,8 +58,9 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Writes once per pull and reason why the tincture was held. Formats the line only when the reason changes: the rule
-	/// asks every frame in a burst.
+	/// Writes to the trace why the tincture was held, whenever the reason differs from the last one written in this
+	/// pull, so an earlier reason can be written again. Does nothing out of combat or for None. Formats the line only
+	/// on a change: the rule asks every frame in a burst.
 	/// </summary>
 	private void TraceTinctureHold(TinctureHold reason)
 	{
@@ -118,6 +119,10 @@ public partial class CustomRotation
 
 	// The longest effect of the tinctures known (all last the same today); 0 before the item list is read - then every
 	// ask after another is a new burst, as with no tincture to cover them.
+	/// <summary>
+	/// Returns the longest effect in seconds of the tinctures known (all last the same today); 0 only when the item
+	/// sheet gives none - then every ask after another is a new burst, as with no tincture to cover them.
+	/// </summary>
 	internal static float TinctureSeconds()
 	{
 		var longest = 0f;
@@ -187,8 +192,9 @@ public partial class CustomRotation
 	private static readonly Dictionary<uint, (int Count, float Shortest, float Longest)> _victories = [];
 
 	/// <summary>
-	/// The duty is completed: the fight running, or the one that just ended, was won. A wipe says nothing about how long the
-	/// next victory takes (concept 03, "Opener oder später, alle Jobs").
+	/// Records the length of the fight running, or just ended, as a victory in this territory when the duty is
+	/// completed: count, shortest and longest of the session. Records nothing without a length or for a running fight
+	/// joined at plugin load. A wipe says nothing about how long the next victory takes.
 	/// </summary>
 	internal static void NoteVictory()
 	{
@@ -218,9 +224,9 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The tincture's window for a job without a burst of its own, or without one at the synced level (concept 03, "Im Kampf
-	/// trinken", A1454): a raid buff another member set lies on the player or on the enemy attacked; any time when nobody in
-	/// the party brings one. Not all of them at once (<see cref="HasBuffs"/>): they overlapped in 37 % of 489 burst phases.
+	/// True in combat while a raid buff another member set lies on the player or the enemy attacked, or nobody in the
+	/// party brings one; always false out of combat. The tincture's window for a job without a burst of its own at its
+	/// level. Not all buffs at once (HasBuffs): they overlapped in 37 % of 489 burst phases.
 	/// </summary>
 	private protected static bool GroupBurstWindow
 	{

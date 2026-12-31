@@ -130,6 +130,11 @@ public partial class BlueMageRotation
 
 	// Per point the first learned spell it names; where it asks for a kind of spell and none of those is learned, a learned
 	// one of that kind (StandIn). Physical abilities all count: the guide of stage 32 wants as many as fit.
+	/// <summary>
+	/// Returns the points for a stage: per point of its guide the first learned spell, else a learned one of the kind
+	/// it asks for, else what is missing, and every learned physical ability where it asks for those; then RSR's own
+	/// points for weaknesses, control chains, the basics and enemies nothing else hurts. Empty for an unknown stage.
+	/// </summary>
 	private List<CarnivalePick> Propose(int stage, uint[] slots)
 	{
 		var picks = new List<CarnivalePick>();
@@ -520,6 +525,10 @@ public partial class BlueMageRotation
 	// The enemies of the stage immune to the spell, by the sheet: the guide may name it for enemies the sheet does not list
 	// (stage 28: the fire spell is for the undead that appear in the fight; Durinn is immune to fire), so it is told, not
 	// dropped (A647). Not told for a spell the immunity does not touch: an interrupt, or one without damage (A1353).
+	/// <summary>
+	/// Returns the word for an element in the window's text: fire, ice, wind, earth, lightning or water; for any other
+	/// aspect the enum's own name.
+	/// </summary>
 	private static Phrase ElementName(Aspect element)
 	{
 		return element switch

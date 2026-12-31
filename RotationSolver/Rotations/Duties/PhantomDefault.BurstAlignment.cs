@@ -128,8 +128,8 @@ public sealed partial class PhantomDefault
 	}
 
 	/// <summary>
-	/// The player's own Blazing Spellblade buff ends within the refresh the action asks of its target's debuff. Another
-	/// Mystic Knight's debuff on the target does not stand for it (concept 03, "Phantom-Debuffs, die ein anderer schon hält").
+	/// True for a Mystic Knight whose own Blazing Spellblade buff is missing or ends within the refresh the action asks
+	/// of its target's debuff. Another Mystic Knight's debuff on the target does not stand for it.
 	/// </summary>
 	private bool OwnBlazingEnds => MysticKnightLevel > 0
 		&& StatusHelper.PlayerWillStatusEndGCD(BlazingSpellbladePvE.Config.StatusRefreshGcdCount, 0, true, StatusID.BlazingSpellblade);

@@ -42,8 +42,9 @@ internal static class MoveForecast
 	private static float _slide;
 
 	/// <summary>
-	/// Whether a spell of <paramref name="castTime"/> seconds must not begin: by the player's measured leads before a hit, or
-	/// by his measured pauses after a broken spell, beginning it costs more than an instant GCD (concept 03, A1339).
+	/// Whether a spell of castTime seconds must not begin: it is longer than the time until a hit that reaches the
+	/// player, or, by his measured leads before a hit or his measured pauses after a broken spell, beginning it costs
+	/// more than an instant GCD.
 	/// </summary>
 	internal static bool Refuses(float castTime)
 	{

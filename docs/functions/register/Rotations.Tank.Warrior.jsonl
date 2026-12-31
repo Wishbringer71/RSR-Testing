@@ -1,16 +1,16 @@
-{"k":"WAR_Reborn.BloodwhettingForDefense","c":"a79ab567f8e8","t":"d84a2780dd39","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WAR_Reborn.BloodwhettingForDefense","c":"a79ab567f8e8","t":"d84a2780dd39","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WAR_Reborn.CountDownAction(float)","c":"4edb97d3bdb4","x":"Returns Tomahawk at the very end of the countdown, otherwise the base choice. remainTime is in seconds.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"WAR_Reborn.HoldShakeItOffForTankbuster()","c":"f5f2510fd737","t":"fad3b8d51ef8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WAR_Reborn.HoldShakeItOffInHeal()","c":"1ba13f1a7252","t":"0b16ce7988d8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WAR_Reborn.NascentFlashCanUse(out IAction?, bool, bool)","c":"a61baed792c7","t":"10a20fdb2d0f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WAR_Reborn.NascentFlashForOther(out IAction?)","c":"2b12646c940d","t":"7fc213fb31a9","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WAR_Reborn.NascentFlashForTankbuster(out IAction?)","c":"775b0475c6dc","t":"cce618cd3280","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WAR_Reborn.NeedsBloodwhettingHimself()","c":"f02e17d220f7","t":"7cd9319590c5","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WAR_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"249e1e895016","t":"b191d2c5c554","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WAR_Reborn.ShakeItOffTakesNeeded()","c":"39412479efc8","t":"e7c1e295349a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WAR_Reborn.HoldShakeItOffForTankbuster()","c":"f5f2510fd737","t":"e1d56c201bf1","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"WAR_Reborn.HoldShakeItOffInHeal()","c":"1ba13f1a7252","t":"0b16ce7988d8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"WAR_Reborn.NascentFlashCanUse(out IAction?, bool, bool)","c":"a61baed792c7","t":"10a20fdb2d0f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"WAR_Reborn.NascentFlashForOther(out IAction?)","c":"2b12646c940d","t":"7fc213fb31a9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"WAR_Reborn.NascentFlashForTankbuster(out IAction?)","c":"775b0475c6dc","t":"cce618cd3280","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"WAR_Reborn.NeedsBloodwhettingHimself()","c":"f02e17d220f7","t":"7cd9319590c5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"WAR_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"249e1e895016","t":"b191d2c5c554","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"WAR_Reborn.ShakeItOffTakesNeeded()","c":"39412479efc8","t":"e7c1e295349a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WarriorRotation","c":"fb93ceca62dc","x":"Base class of all Warrior rotations: Beast Gauge, Inner Release stacks, ready checks, Holmgang as invulnerability, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"WarriorRotation.BerserkStacks","c":"c38b7347c8a3","t":"c7d5569b10b7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WarriorRotation.BerserkStacks","c":"c38b7347c8a3","t":"c7d5569b10b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WarriorRotation.DisplayBaseStatus()","c":"3737d598456e","x":"Draws the Warrior's debug lines: Inner Release and Berserk stacks, Beast Gauge, Onslaught charges and which follow-up actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"WarriorRotation.InnerReleaseStacks","c":"66ff14f9f06f","t":"620a0914561e","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WarriorRotation.NoRoomForAreaCombo","c":"b217f9b36b2f","t":"998277120df0","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WarriorRotation.ProvokeGCD(out IAction?)","c":"1b0cd4c385ff","t":"f20f2d95bcde","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WarriorRotation.InnerReleaseStacks","c":"66ff14f9f06f","t":"620a0914561e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"WarriorRotation.NoRoomForAreaCombo","c":"b217f9b36b2f","t":"d48080bdce56","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"WarriorRotation.ProvokeGCD(out IAction?)","c":"1b0cd4c385ff","t":"9cb93eed1b1d","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}

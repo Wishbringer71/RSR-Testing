@@ -99,8 +99,8 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Stoneskin II costs a GCD and shields whoever stands near: it goes while an enemy has one of them as his target
-	/// (concept 25, "PvP: Wechselwirkungen und Synergien", A1498).
+	/// Returns whether Stoneskin II goes: it costs a GCD and shields whoever stands near, so only while an enemy has
+	/// one of them as his target, or at once on the player's own press or his single-defence command.
 	/// </summary>
 	private static bool StoneskinPvPPays()
 	{

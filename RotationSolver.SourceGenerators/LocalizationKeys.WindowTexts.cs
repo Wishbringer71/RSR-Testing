@@ -8,8 +8,9 @@ namespace RotationSolver.SourceGenerators;
 public static partial class LocalizationKeys
 {
 	/// <summary>
-	/// A text a window writes itself: the constant first argument of <c>Loc.Text</c>, or the sentence of a
-	/// <c>Loc.Say</c>. The English text is its own key (concept 24, "Übersetzungen: jeder heutige Text in jeder Sprache").
+	/// True for a call written as Loc.Text(...) or Loc.Say(...) with at least one argument: a text a window writes
+	/// itself, whose English text is its own key. Only the form of the call is tested; whether the argument can be
+	/// collected is decided by WindowText.
 	/// </summary>
 	public static bool IsWindowText(SyntaxNode node)
 		=> node is InvocationExpressionSyntax

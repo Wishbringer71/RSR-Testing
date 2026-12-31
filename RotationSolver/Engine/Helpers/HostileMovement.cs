@@ -183,12 +183,10 @@ internal static class HostileMovement
 	}
 
 	/// <summary>
-	/// Seconds until the first enemy not fighting yet that hitting would pull (<see cref="DataCenter.PullsIfHit"/>, as an
-	/// action that also heals with <paramref name="healsToo"/>) reaches the edge of the area of <paramref name="radius"/>
-	/// around <paramref name="centre"/>, at the rate it has closed in on it over the last GCD; <see cref="float.MaxValue"/>
-	/// when none outside is closing in. <paramref name="inside"/>: one such enemy is inside the area now, its hitbox within
-	/// the radius as the game's area check has it. <paramref name="gap"/>: how far the first one still is from the edge.
-	/// Keeps the figures' track for one more GCD (concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen", A1055).
+	/// Returns seconds until the first enemy not fighting yet that a hit would pull reaches the area's edge, at its
+	/// pace over the last GCD; float.MaxValue when none closes in. inside: one stands in the area; gap: how far the
+	/// first is from the edge. Keeps tracking for a GCD: a first ask after a longer pause finds no track and reports
+	/// none, inside included.
 	/// </summary>
 	internal static float IdleArrival(Vector3 centre, float radius, bool healsToo, out bool inside, out float gap)
 	{

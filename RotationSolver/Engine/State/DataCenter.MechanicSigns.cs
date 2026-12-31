@@ -28,9 +28,9 @@ internal static partial class DataCenter
 	internal static void NoteOwnMarkerHit() => _ownMarkerPending = false;
 
 	/// <summary>
-	/// Whether the game shows a mechanic the player may have to walk for within <paramref name="window"/> seconds: a head
-	/// marker on him whose hit has not come, whatever its kind; a marker on another member of the party that is no
-	/// tankbuster's; or a harmful status on him that runs out in that time.
+	/// True in combat when a mechanic may need the player to walk: a head marker on him whose hit has not come; any
+	/// marker but a tankbuster's still queued on the party, his own included; or a harmful status on him that runs out
+	/// within the window in seconds. reason names which.
 	/// </summary>
 	internal static bool MechanicNeedsFeet(float window, out string reason)
 	{

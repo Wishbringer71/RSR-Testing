@@ -87,10 +87,10 @@ Base class of all Paladin rotations: Oath Gauge, status and ready checks, Hallow
 | ModifySupplicationPvE(ref ActionSetting) | Settings of the action SupplicationPvE: sets ActionCheck, StatusProvide. | abgeleitet |
 | ModifySupplicationPvP(ref ActionSetting) | Settings of the action SupplicationPvP: sets StatusNeed, MPOverride. | abgeleitet |
 | ModifyTotalEclipsePvE(ref ActionSetting) | Settings of the action TotalEclipsePvE: sets CreateConfig. | abgeleitet |
-| NoRoomForAreaCombo | Every stack of Requiescat is one Confiteor blade or one stronger Holy Spirit. | beschrieben |
+| NoRoomForAreaCombo | True when a stack of Requiescat would be lost if another GCD went in between: its time left is no longer than its stacks need, one GCD each. False while stacks stand with time to spare. | beschrieben |
 | OathGauge | Gets the current level of the Oath gauge. | **verlässlich** |
-| ProvokeGCD(out IAction?) | Concept 02, "Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt" (A1035). | beschrieben |
-| RequiescatStacks | Holds the remaining amount of Requiescat stacks | beschrieben |
+| ProvokeGCD(out IAction?) | Offers Shield Lob on an enemy that attacks a member who is no tank while Provoke does not come back within this GCD. False without the tank stance, in PvP, without an enemy to provoke, or where the area combo fetches that enemy. | beschrieben |
+| RequiescatStacks | Holds the remaining amount of Requiescat stacks | 1× bestätigt |
 | SepulchreReady | = Service.GetAdjustedActionId(ActionID.AtonementPvE) == ActionID.SepulchrePvE | abgeleitet |
 | SupplicationReady | = Service.GetAdjustedActionId(ActionID.AtonementPvE) == ActionID.SupplicationPvE | abgeleitet |
 | TankStance | = IronWillPvE | abgeleitet |
@@ -134,7 +134,7 @@ Rotation "Reborn". (abgeleitet)
 | GeneralGCD(out IAction?) | Asks in this order: ConfiteorPvE, GoringBladePvE, AtonementPvE, RageOfHalonePvE, TotalEclipsePvE, RiotBladePvE, FastBladePvE, RageOfHalonePvE, SupplicationPvE, HolySpiritPvE, RageOfHalonePvE, SepulchrePvE, HolyCirclePvE, ProminencePvE … | abgeleitet |
 | HasOwnArmsLengthPullRule | = true | abgeleitet |
 | HealSingleGCD(out IAction?) | Asks in this order: ClemencyPvE, base.HealSingleGCD(). | abgeleitet |
-| InterventionBelow(float, bool, out IAction?) | Intervention on the member most in danger at or below threshold. While the paladin needs the Oath Gauge himself and it does not cover both, only on a member who wins the triage (concept 09, "Hilfe für das Ziel eines Tankbusters", A1636). | beschrieben |
+| InterventionBelow(float, bool, out IAction?) | Offers Intervention on the member most in danger at or below the threshold; without alsoWithoutStance only on members in tank stance. | beschrieben |
 | MoveForwardAbility(IAction, out IAction?) | Asks in this order: IntervenePvE, base.MoveForwardAbility(). | abgeleitet |
 | MyInterruptGCD(out IAction?) | Asks in this order: ShieldBashPvE, base.MyInterruptGCD(). | abgeleitet |
 | UseOath(out IAction?) | Asks in this order: InterventionBelow(), HolySheltronPvE, SheltronPvE. | abgeleitet |

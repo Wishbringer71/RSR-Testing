@@ -143,7 +143,11 @@ internal static class FallGrounds
 		return member.GetHealthRatio() - _largest[Kind(member)] <= line;
 	}
 
-	/// <summary>Every frame, after the party list: whether a member whose heal was held came near death.</summary>
+	/// <summary>
+	/// Watches, every frame after the party list, the members whose heal was held: one dead or near death switches the
+	/// rule off in this area, so every fall counts again; one past his watch time or gone from the party is no longer
+	/// watched.
+	/// </summary>
 	internal static void Update()
 	{
 		if (_held.Count == 0)

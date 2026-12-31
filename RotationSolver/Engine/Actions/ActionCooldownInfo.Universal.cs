@@ -3,11 +3,10 @@ namespace RotationSolver.Engine.Actions;
 public readonly partial struct ActionCooldownInfo
 {
 	/// <summary>
-	/// Whether one charge stands ready within <paramref name="seconds"/> from now. <see cref="WillHaveOneCharge"/> counts from the
-	/// next GCD; a span that itself counts from now - the rest of the GCD, a running status, the time to a hit - counted that rest
-	/// twice there and came out up to a GCD too early (concept 03, "Das Ende der Gruppe", A1584).
+	/// True while one charge stands ready within seconds from now; a negative span asks for now. WillHaveOneCharge
+	/// counts from the next GCD, so a span that counts from now would add the rest of the GCD twice there. False while
+	/// DowntimeHold keeps the action back for longer than that span.
 	/// </summary>
-	/// <param name="seconds">Seconds from now; a negative span asks for now.</param>
 	internal bool ReadyWithin(float seconds)
 	{
 		return WillHaveOneCharge(Math.Max(0f, seconds) - DataCenter.DefaultGCDRemain);

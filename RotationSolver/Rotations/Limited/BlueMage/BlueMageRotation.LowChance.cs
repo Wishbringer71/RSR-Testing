@@ -3,10 +3,9 @@ namespace RotationSolver.Rotations.Limited.BlueMage;
 public partial class BlueMageRotation
 {
 	/// <summary>
-	/// The spells whose effect text calls their chance low, by what they can take from the enemies against the filler in the
-	/// same time (concept 01, "Zauber mit geringer Chance", A1513). Level 5 Death first: it nearly always lands, reaches all
-	/// around, and its recast limits a failed try. Missile next; Doom and Tail Screw only without it in the set, as they
-	/// bring no more on average.
+	/// Picks a spell of low chance that beats the filler in its time: Level 5 Death, then Missile, and Doom or Tail
+	/// Screw only without Missile in the set. Last comes Level 5 Petrify, not weighed against the filler, while Drill
+	/// Cannons or Ultravibration is in the set and it was not twice in vain on that kind.
 	/// </summary>
 	private protected bool UseLowChance(out IAction? act)
 	{
@@ -48,6 +47,10 @@ public partial class BlueMageRotation
 	private static bool CanDie(IBattleChara target) => !MaskedCarnivaleHelper.LostOn(target, CarnivaleControl.FlatOrDeath);
 
 	// Doom kills when it runs out: an enemy that falls before gives nothing for it.
+	/// <summary>
+	/// True while the target can die to such a spell in the Masked Carnivale stage and is not expected to fall before
+	/// Doom runs out, since Doom kills only then. An unknown time to kill or duration counts as outliving it.
+	/// </summary>
 	private static bool OutlivesDoom(IBattleChara target)
 		=> CanDie(target) && !(ActionTooltip.TryStatedDuration((uint)ActionID.DoomPvE, out var lasts) && target.GetCorrectedTTK() <= lasts);
 

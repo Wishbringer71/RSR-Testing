@@ -150,7 +150,10 @@ internal static partial class FileReplace
 		return false;
 	}
 
-	/// <summary>The trace line of a refused attempt, and of the one that ended it.</summary>
+	/// <summary>
+	/// Writes the trace line of a refused write attempt: file name, attempt number and the reason. The line of the
+	/// attempt that ended the refusal is written by TraceWritten.
+	/// </summary>
 	private static void TraceRefused(string path, int attempt, string refusal)
 		=> DefenseTrace.Line($"save: {Path.GetFileName(path)} refused on attempt {attempt} of {Attempts} ({refusal})");
 

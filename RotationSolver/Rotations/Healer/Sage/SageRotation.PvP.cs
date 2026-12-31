@@ -10,9 +10,9 @@ public partial class SageRotation
 	private protected static readonly Func<IBattleChara, bool> IsKardionWanted = static member => member.GameObjectId == _kardionWanted;
 
 	/// <summary>
-	/// Whether Kardion belongs on another member: Kardia costs nothing and is ready again after a second, and the bearer gets
-	/// the healing of each Dosis III and the barrier of Eukrasian Dosis III. It goes to an attacked member in the critical class,
-	/// else to whom more enemies have as their target than the bearer; at a tie it stays (concept 25, "PvP: Jobs", A1509).
+	/// True while Kardion belongs on another member in reach, whom it records as the wanted target for Kardia: an
+	/// attacked member in the critical class, else whom more enemies have as their target than the bearer; at a tie it
+	/// stays (concept 25, "PvP: Jobs").
 	/// </summary>
 	private protected bool KardionMovesPvP
 	{

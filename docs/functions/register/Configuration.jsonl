@@ -1,57 +1,57 @@
-{"k":"ActionEventInfo","c":"486d526275c7","t":"333b7a871b6c","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ConditionBoolean","c":"c79545debb24","t":"de491ef3fa5a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ActionEventInfo","c":"486d526275c7","t":"333b7a871b6c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ConditionBoolean","c":"c79545debb24","t":"de491ef3fa5a","x":"Holds a stored on/off setting with its default and its key. Read as a bool it is Value alone; Enable and Disable are stored but no longer change the result.","why":"It is the setting's type, not an initialisation; Enable and Disable read as if they forced the value but are ignored, RotationSolver/Configuration/ConditionBoolean.cs:45-49","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"ConditionBoolean.ResetValue()","c":"20f7f5e0a48f","t":"044bddc3e15f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"ConditionBoolean.ToString()","c":"bc05daf43838","t":"9181983da025","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ConditionBoolean.operator bool(ConditionBoolean)","c":"e78b775d57eb","t":"8e9d4b33b984","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ConfigTypes","c":"03231cf51ccc","t":"28c6c3ef4788","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ConfigTypes.AoEType","c":"d6078e92c072","t":"6205324e25b7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ConditionBoolean.ToString()","c":"bc05daf43838","t":"9181983da025","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ConditionBoolean.operator bool(ConditionBoolean)","c":"e78b775d57eb","t":"8e9d4b33b984","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ConfigTypes","c":"03231cf51ccc","t":"28c6c3ef4788","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ConfigTypes.AoEType","c":"d6078e92c072","t":"6205324e25b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Configs","c":"007ca017e4de","x":"Holds every plugin setting, each assigned to a node of the settings file by attribute; job settings come from fields the source generator turns into properties. The live instance is Service.Config, stored by ConfigStore.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"Configs.Backup()","c":"d45ee4eb084f","x":"Writes the settings held in memory to RotationSolver_Backup.json beside the settings file and tells the result in a toast; replaces an earlier backup.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"Configs.FormerRotationConfiguration(Type, bool, string)","c":"ced8ab66b090","t":"e4ec0a8ed9e2","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"Configs.IsSettingsFile(string?)","c":"f30f222b8f79","t":"ef9ab3739b55","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"Configs.Migrate(Configs)","c":"6403377756c7","t":"12fa6b826a97","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Configs.FormerRotationConfiguration(Type, bool, string)","c":"ced8ab66b090","t":"e4ec0a8ed9e2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Configs.IsSettingsFile(string?)","c":"f30f222b8f79","t":"ef9ab3739b55","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Configs.Migrate(Configs)","c":"6403377756c7","t":"f56eda5808b7","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"Configs.NormalizeWindowAppearance()","c":"a5ca129ea9d3","x":"Replaces the stored opacity and blur per window with the values RebornMaterial normalizes them to, after settings are loaded.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"Configs.ResetAllWithCopy()","c":"c095a9de1506","t":"11d27cf9a859","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Configs.ResetAllWithCopy()","c":"c095a9de1506","t":"11d27cf9a859","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Configs.Restore()","c":"3fae9d068832","x":"Replaces the settings with RotationSolver_Backup.json, after saving the present ones as RotationSolver_SafetySave.json, and hands the options to the running rotation. A missing or unreadable backup or a failed safety copy leaves everything as it is; each outcome is told in a toast.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"Configs.Save()","c":"29481e9d26b1","x":"Marks the settings as changed so that ConfigStore writes them later; does nothing on an instance other than the one the store holds.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"Configs.StoreRotationConfiguration(string, string, string)","c":"92bdc5eac7df","t":"f8d2e02a3230","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"Configs.StoredRotationConfiguration(string, string)","c":"c4aad229c157","t":"a1c39077cd2a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Configs.StoreRotationConfiguration(string, string, string)","c":"92bdc5eac7df","t":"f8d2e02a3230","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Configs.StoredRotationConfiguration(string, string)","c":"c4aad229c157","t":"a1c39077cd2a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Configs.UpdateSpacingDefault()","c":"97791f617bca","x":"Moves a UI spacing still at the former default to the present one, once per settings file; a flag in the settings records that it ran.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"Configs.WriteSafetySave(ConfigStore)","c":"e26d9c5142c2","t":"5bc2388c749b","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DotArea","c":"a16362b3fa63","t":"5261fbd4b74d","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DotArea.Copy()","c":"33864e84bbeb","t":"187f18efaa89","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DotArea.Merge(DotArea, DotArea)","c":"afdd2104fbde","t":"d1cfaceb2b6a","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DotReading","c":"a5cc94f1fbd3","t":"4c5d61d557eb","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DotReading.Add(Layer, Layer, float, string?)","c":"c3bfacd533d3","t":"bb294227d258","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DotReading.AddEnd(float, string?)","c":"687f7f874c81","t":"6db2ddfe498a","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DotReading.AddTick(float, string?)","c":"c60f7c7d0ca9","t":"7fe0a58515de","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DotReading.Copy()","c":"4e6b71a4624c","t":"f827ee64e66f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DotReading.EndRead()","c":"34eac35ebe4e","t":"92e2b90f7b7e","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DotReading.Higher(DotReading, DotReading)","c":"306d9a8cd97f","t":"02e0a7db5299","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DotReading.Join(Layer, Layer)","c":"1e4ff8087add","t":"3c49527830ac","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Configs.WriteSafetySave(ConfigStore)","c":"e26d9c5142c2","t":"5bc2388c749b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DotArea","c":"a16362b3fa63","t":"5261fbd4b74d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DotArea.Copy()","c":"33864e84bbeb","t":"187f18efaa89","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DotArea.Merge(DotArea, DotArea)","c":"afdd2104fbde","t":"d1cfaceb2b6a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DotReading","c":"a5cc94f1fbd3","t":"4c5d61d557eb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DotReading.Add(Layer, Layer, float, string?)","c":"c3bfacd533d3","t":"bb294227d258","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DotReading.AddEnd(float, string?)","c":"687f7f874c81","t":"6db2ddfe498a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DotReading.AddTick(float, string?)","c":"c60f7c7d0ca9","t":"7fe0a58515de","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DotReading.Copy()","c":"4e6b71a4624c","t":"f827ee64e66f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DotReading.EndRead()","c":"34eac35ebe4e","t":"92e2b90f7b7e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DotReading.Higher(DotReading, DotReading)","c":"306d9a8cd97f","t":"02e0a7db5299","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DotReading.Join(Layer, Layer)","c":"1e4ff8087add","t":"3c49527830ac","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DotReading.Layer","c":"ac9ffcb2bf47","t":"0175a264cf0d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DotReading.Merge(Layer, Layer, Layer, Layer)","c":"60d341d7c8ff","t":"6888b25bff27","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DotReading.SetEnd(Layer, Layer)","c":"7e56be266bae","t":"edeceb639d90","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DotReading.SetTick(Layer, Layer)","c":"01d92753b8fa","t":"dcbeb6049250","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"DotReading.TickRead()","c":"4a6f313098e8","t":"f98d968f9d58","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"FileReplace","c":"82f5ba0ca0dd","t":"496cc3327e9c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DotReading.TickRead()","c":"4a6f313098e8","t":"f98d968f9d58","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"FileReplace","c":"82f5ba0ca0dd","t":"496cc3327e9c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"FileReplace.CopyFile(string, string, bool)","c":"63e3d10d79aa","t":"e99685567d8b","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"FileReplace.MoveFileEx(string, string, uint)","c":"3745d904252f","t":"6b361c9cb250","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"FileReplace.ReadText(string)","c":"254fee1584a6","t":"8bf02c038291","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"FileReplace.TraceRefused(string, int, string)","c":"8dfcde8f1758","t":"419078d897d6","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"FileReplace.TryWrite(string, string, out string)","c":"817d9f863e37","t":"fa4ab93bd4a8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"FileReplace.Write(string, string, bool)","c":"e43e55e8f7ec","t":"1740a8f80b2b","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"LearnedSource","c":"a1b2e3ceddc2","t":"166629852547","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"LockState","c":"8e9c6dfd9378","t":"ef126d9db146","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"FileReplace.ReadText(string)","c":"254fee1584a6","t":"8bf02c038291","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"FileReplace.TraceRefused(string, int, string)","c":"8dfcde8f1758","t":"8a13e5e95113","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"FileReplace.TryWrite(string, string, out string)","c":"817d9f863e37","t":"fa4ab93bd4a8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"FileReplace.Write(string, string, bool)","c":"e43e55e8f7ec","t":"1740a8f80b2b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"LearnedSource","c":"a1b2e3ceddc2","t":"3e2796f5bfab","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"LockState","c":"8e9c6dfd9378","t":"ef126d9db146","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"MacroInfo","c":"846635359893","x":"Names an individual or shared game macro by its index, for the duty start and end settings and, as a base class, for the action events.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"MacroInfo.AddMacro(IGameObject?)","c":"d34033f73a68","x":"Queues the macro for the macro updater to run, with an optional target. Returns false when the index is outside 0 to 99, the game's macro module is not available or reading the macro fails.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"MacroInfo.MacroInfo()","c":"724d67135e5a","x":"Creates a reference to no macro: index -1, individual page.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration","c":"83f65e0ad7da","t":"b311d55be1a9","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.AimedHitConfirmed(uint)","c":"2c9e36a1ae08","t":"ad77166ac019","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.AimedHitRevisionSnapshot()","c":"5d9299625d40","t":"f16df087bcca","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.AreaRevisionSnapshot()","c":"7064b3e3c47b","t":"71701c1d9845","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.AreaRevisionState","c":"4f66a2e986c7","t":"b70ac7136a6a","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.AreaShareConfirmed(uint)","c":"ded5ff23f415","t":"325750daca1b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration","c":"83f65e0ad7da","t":"b311d55be1a9","x":"Holds the lists and learned tables kept in files beside the settings - action, status and territory lists, job orders, everything learned in play - and loads, merges, saves and resets them.","why":"'the store of enemy actions seen to harm' is only HarmfulEnemyCasts, one of the stores in the class, RotationSolver/Configuration/OtherConfiguration.cs:993-1127","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"OtherConfiguration.AimedHitConfirmed(uint)","c":"2c9e36a1ae08","t":"ad77166ac019","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.AimedHitRevisionSnapshot()","c":"5d9299625d40","t":"f16df087bcca","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.AreaRevisionSnapshot()","c":"7064b3e3c47b","t":"71701c1d9845","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.AreaRevisionState","c":"4f66a2e986c7","t":"b70ac7136a6a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.AreaShareConfirmed(uint)","c":"ded5ff23f415","t":"325750daca1b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.BuiltInList`2","c":"c12be7a7804b","x":"Stores a list that ships with built-in entries: the file holds only the player's changes, so new built-in entries reach him on an update. Base of the set, map and order lists.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.BuiltInList`2.Apply(T, TChanges)","c":"5b5c5cd1da30","x":"Returns a new list made of the built-in entries with the player's changes applied.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.BuiltInList`2.Copy(T)","c":"30a927b216e8","x":"Returns an independent copy of the list, so that edits do not reach the built-in one.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
@@ -66,7 +66,7 @@
 {"k":"OtherConfiguration.CopyCrucibleFightLoads()","c":"cd133ff5d28d","x":"Returns a copy of the heaviest damage the player took per Crucible fight, in percent of maximum HP, taken under its lock, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopyCrucibleFightNet()","c":"3155738da93f","x":"Returns a copy of the learned net HP losses of the player in Crucible fights, taken under its lock, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopyDangerousAreas()","c":"dbd46db1bab4","x":"Returns a copy of the highest player level at which each area proved dangerous, taken under its lock, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.CopyDotStore()","c":"1835f9241197","t":"2b17b90800bd","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.CopyDotStore()","c":"1835f9241197","t":"2b17b90800bd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.CopyHarmfulCastSightings()","c":"2d11b9c60b91","t":"dc23b829aa6a","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopyHarmfulCasts()","c":"e5835486d26d","t":"4f74986ecc83","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopyHitSeries()","c":"6f99fa800fbe","x":"Returns a copy of the learned number of hits per enemy hit series, taken under its lock, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -76,30 +76,30 @@
 {"k":"OtherConfiguration.CopySleepLocks()","c":"c7078579d449","x":"Returns a copy of the marks on learned sleep limits and actions, taken under the lock of the sleep tables, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopySleepStore`1(Dictionary<uint, T>)","c":"baba534abc36","x":"Returns a copy of one of the sleep tables, taken under their common lock; the entries themselves are not copied.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopyTankbusterPotential()","c":"80e9774b8750","x":"Returns a copy of the learned tankbuster table, taken under its lock, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.CopyUnder`1(object, Dictionary<uint, T>)","c":"6da08b22dcf4","t":"6695a056e5ff","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.CopyUnder`1(object, Dictionary<uint, T>)","c":"6da08b22dcf4","t":"6695a056e5ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.CountEntriesOnDisk`1(string)","c":"4a70bb2b0339","x":"Returns how many entries the named table's file holds, read fresh from disk to check a save; -1 when the file is missing or unreadable.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.CrucibleRankStore","c":"8514b9418cc0","t":"10384ccc6251","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.CrucibleRevisionState","c":"5ca213fa7556","t":"791c567f4b7a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.CrucibleRankStore","c":"8514b9418cc0","t":"10384ccc6251","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.CrucibleRevisionState","c":"5ca213fa7556","t":"791c567f4b7a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.DropBeyondWholeHealth(Dictionary<uint, float>)","c":"1d172784e9fc","x":"Removes every area share that is not finite, negative or above a whole maximum HP from the passed table and returns how many went.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.DropHarmfulCastsLearnedHidden(Dictionary<uint, int>)","c":"552533b68cb7","t":"1e743e3ef1bb","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.GameVersion","c":"896521ea59b0","t":"a0e15dd0095d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"OtherConfiguration.GetChangesPath(string)","c":"13d2d23bccf5","x":"Returns the path of a list's file in the ListChanges folder of the plugin's configuration directory; for an empty name the folder itself.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.GetFile(string)","c":"b5b7ecc00f49","x":"Returns the store with that name, matched exactly; throws an ArgumentException when there is none.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.HitSeriesShareConfirmed(uint)","c":"33800a3aca8d","t":"dfa81b122b5d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.HitSeriesShareConfirmed(uint)","c":"33800a3aca8d","t":"dfa81b122b5d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.InitAsync(CancellationToken)","c":"58c98e51a874","x":"Loads every stored list and learned table in parallel on pool threads and creates the folder for the list changes; ends when all are loaded.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.IsLearnedAction(uint)","c":"c154c171d45f","t":"fbb7b945db4a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.IsLearnedAction(uint)","c":"c154c171d45f","t":"fbb7b945db4a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.IsListEnvelope(string)","c":"c099d9de8720","x":"True when the text is a JSON object with exactly an integer Version and a Data field, the wrapped list format. Throws when the text is no JSON.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.IsValidAreaShare(float)","c":"95e3eb54fe01","t":"b942e53f4e52","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.IsValidAreaShare(float)","c":"95e3eb54fe01","t":"b942e53f4e52","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.IsVersionText(string?)","c":"2b8e5dbb016a","t":"64e4a1c7150e","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.IsWithinWholeHealth(float)","c":"62616a95f03c","t":"218a1da85704","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.KeptUnread(string, string, bool, object?)","c":"9eabdfcf45a6","t":"ac5096ee011d","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.LearnedFile`1","c":"7563c4f28f51","t":"9e6293cab254","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.IsWithinWholeHealth(float)","c":"62616a95f03c","t":"218a1da85704","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.KeptUnread(string, string, bool, object?)","c":"9eabdfcf45a6","t":"ac5096ee011d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.LearnedFile`1","c":"7563c4f28f51","t":"9e6293cab254","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.LearnedFile`1.Load()","c":"19fd0a479c7c","x":"Reads a learned table from its file, or from its .bak copy when the file is there but unreadable, drops the entries its rule rejects and, where the table keeps revisions, sets it from those. Reports the outcome in words; a file kept unread is not written this session.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.LearnedFile`1.Reset()","c":"7b07b7c3dac4","t":"31e2acceb004","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.LearnedFile`1.Reset()","c":"7b07b7c3dac4","t":"31e2acceb004","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.ListFile","c":"d9c31a555eb3","x":"Stands for one stored list or table with its file: base of the kinds OtherConfiguration loads, resets and saves by name.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.ListFile.FilePath","c":"7f5b044a8b80","x":"The full path of the file the store reads and writes.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.ListFile.Load()","c":"4d3c391460b8","x":"Reads the store from its file into memory and marks it as loaded, unless the file is there but could not be read; only a loaded store is written later.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"OtherConfiguration.ListFile.PrepareWrite()","c":"46a83d87f095","t":"72094674138c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.ListFile.PrepareWrite()","c":"46a83d87f095","t":"72094674138c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.ListFile.Reset()","c":"1ca6acbaaa58","x":"Returns the store in memory to its built-in or empty state without writing the file; learned tables ignore it.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.ListFile.Serialize()","c":"9d22f8afd317","x":"Returns the JSON to be written: the whole content, or for a list with built-in entries only the difference from them.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.LocalFile`1","c":"390c865a6ee6","x":"Stores a list or table that has no built-in entries as one whole JSON file; resetting it leaves it empty.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -111,106 +111,106 @@
 {"k":"OtherConfiguration.MapList`1.Diff(Dictionary<uint, TItem[]>, Dictionary<uint, TItem[]>)","c":"a853877df83f","x":"Returns the items per key that only one of the two maps holds, as added or removed. Blank items are ignored, and keys without a difference are left out.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.MapList`1.Except(TItem[], TItem[]?, bool)","c":"7f93d4d0240d","x":"Returns the items that are not in the other array, each once and in order; on request without null and empty strings. A null other array excludes nothing.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.MapList`1.Migrate(Dictionary<uint, TItem[]>, Dictionary<uint, TItem[]>)","c":"92ebd448c28c","x":"Returns only the items an old file has beyond the built-in map; what is missing from the old file does not count as removed.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.MeasureAimedHit(uint, TankbusterReading, bool)","c":"19ec2fc00678","t":"1463c7d55689","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.MeasureAreaSeriesSpan(uint, float, bool)","c":"cc73244352ff","t":"195d28eb7dd2","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.MeasureAreaShare(uint, float, bool)","c":"3095d05fe683","t":"133cc022f0ca","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.MeasureCrucibleByRank(CrucibleRankStore, uint, int, bool)","c":"b62a7ab578d5","t":"2e2f1461111b","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.MeasureHitSeries(uint, int, int, float, bool)","c":"78d0825b4edb","t":"489e47e424a5","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.MeasureMarkerHit(string, uint, float, out string?)","c":"f6ba33579ce0","t":"a74e57e66715","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.MeasureTankbuster(uint, TankbusterReading, bool)","c":"e41b75f5c187","t":"3861e6eb4135","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.MeasureAimedHit(uint, TankbusterReading, bool)","c":"19ec2fc00678","t":"1463c7d55689","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.MeasureAreaSeriesSpan(uint, float, bool)","c":"cc73244352ff","t":"195d28eb7dd2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.MeasureAreaShare(uint, float, bool)","c":"3095d05fe683","t":"60654383bba0","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"OtherConfiguration.MeasureCrucibleByRank(CrucibleRankStore, uint, int, bool)","c":"b62a7ab578d5","t":"2e2f1461111b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.MeasureHitSeries(uint, int, int, float, bool)","c":"78d0825b4edb","t":"489e47e424a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.MeasureMarkerHit(string, uint, float, out string?)","c":"f6ba33579ce0","t":"a74e57e66715","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.MeasureTankbuster(uint, TankbusterReading, bool)","c":"e41b75f5c187","t":"3861e6eb4135","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.OrderList","c":"7980a08ef2a9","x":"Stores a job priority order. The file holds the whole order once the player changed it, and an empty list while it equals the built-in one.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.OrderList.Apply(List<Job>, List<Job>)","c":"a576b4965d31","x":"Returns the stored order cut to the jobs the built-in order knows, without duplicates, and puts the missing built-in jobs at the end.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.OrderList.Diff(List<Job>, List<Job>)","c":"9ce82a5bc076","x":"Returns the whole current order, or an empty list when it equals the built-in one.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.ParseList`1(string)","c":"4d7574054207","t":"237b6c14fd96","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.ParseList`1(string)","c":"4d7574054207","t":"237b6c14fd96","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.ReadFile`1(string)","c":"aed08df8d02e","x":"Reads and parses a list file, wrapped or not. Returns null when it is missing, held by another program or unreadable; an unreadable one is renamed to .corrupt and reported as a system warning.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.ReadGameVersion()","c":"1944c0b86589","t":"bdbc2616bb3f","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.ReadList`1(string, string, out bool)","c":"2f7cad53a7b3","t":"fa155849d233","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.ReadList`1(string, string, out bool)","c":"2f7cad53a7b3","t":"fa155849d233","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RecordOccultWeakness(uint, StatusID)","c":"1de7d9a3041f","x":"Records a weakness seen on an enemy in the table of the present Occult Crescent zone, in memory only. Returns true when it was new; false for id 0, an enemy with a built-in weakness, or outside both zones.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.ResetFile(string)","c":"4949287472a2","x":"Returns the list to its built-in or empty state and saves it in the background, even when its load had failed this session.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.ResetOccultWeaknessRecords()","c":"e3f8230e36cf","x":"Empties the weaknesses recorded for enemies of both Occult Crescent zones and saves the empty tables. If their files were not loaded this session, only memory is emptied.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1","c":"bf84f533e360","t":"e148f8d4451e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.RevisedStore`1","c":"bf84f533e360","t":"e148f8d4451e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Add(RevisionLayer<TValue>, TValue, bool)","c":"62b0bcc4fe57","t":"243b036f92ab","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Broken(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)","c":"d389a1ffac29","t":"57a24ee53762","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Combine(RevisionLayer<TValue>?, RevisionLayer<TValue>, bool)","c":"beb4ad0c43b5","t":"6fa2c9589b42","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Confirmed(uint)","c":"eab335e8b940","t":"81fd85374954","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Load(Dictionary<uint, TValue>)","c":"2d5cffaf69a6","t":"e6ce0290a215","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Measure(uint, TValue, bool)","c":"58ce2ff30c0d","t":"cd6fb538f52f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.RevisedStore`1.Broken(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)","c":"d389a1ffac29","t":"eb98c270b532","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"OtherConfiguration.RevisedStore`1.Combine(RevisionLayer<TValue>?, RevisionLayer<TValue>, bool)","c":"beb4ad0c43b5","t":"6fa2c9589b42","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.Confirmed(uint)","c":"eab335e8b940","t":"8ea60041c7b6","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"OtherConfiguration.RevisedStore`1.Load(Dictionary<uint, TValue>)","c":"2d5cffaf69a6","t":"e6ce0290a215","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.Measure(uint, TValue, bool)","c":"58ce2ff30c0d","t":"cd6fb538f52f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Merge(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)","c":"bf9e08227850","t":"541ab9b8eee3","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.MergeSame(RevisionLayer<TValue>, RevisionLayer<TValue>)","c":"ed987a0061e7","t":"4077098b0a92","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.RevisedStore`1.MergeSame(RevisionLayer<TValue>, RevisionLayer<TValue>)","c":"ed987a0061e7","t":"4077098b0a92","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Quarantine(RevisionEntry<TValue>, TValue)","c":"16cf788d67a2","t":"4def674892ce","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.RaiseToKnown(Dictionary<uint, TValue>)","c":"4249129b0f27","t":"a7baaa090f2d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.RevisedStore`1.RaiseToKnown(Dictionary<uint, TValue>)","c":"4249129b0f27","t":"a7baaa090f2d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Readings(RevisionEntry<TValue>)","c":"66edf021d2c8","t":"936e8a6f0eba","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Refute(uint, RevisionEntry<TValue>)","c":"9db6e0ed6801","t":"18a629582c92","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Sanitize(Dictionary<uint, RevisionEntry<TValue>>)","c":"133957c084d4","t":"223aef07d0b2","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Save((Dictionary<uint, RevisionEntry<TValue>> Entries, string? Game))","c":"e3ae45753d25","t":"b713f47f43a3","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Snapshot()","c":"bd079a3fb70a","t":"928fd46df1be","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Spread(RevisionLayer<TValue>)","c":"6db936c63564","t":"0289ebb1fa85","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Spread(RevisionLayer<TValue>, RevisionLayer<TValue>)","c":"6099ed704a2f","t":"31ba2edb8fcc","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.RevisedStore`1.Refute(uint, RevisionEntry<TValue>)","c":"9db6e0ed6801","t":"18a629582c92","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.Sanitize(Dictionary<uint, RevisionEntry<TValue>>)","c":"133957c084d4","t":"223aef07d0b2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.Save((Dictionary<uint, RevisionEntry<TValue>> Entries, string? Game))","c":"e3ae45753d25","t":"b713f47f43a3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.Snapshot()","c":"bd079a3fb70a","t":"928fd46df1be","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.Spread(RevisionLayer<TValue>)","c":"6db936c63564","t":"0289ebb1fa85","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.Spread(RevisionLayer<TValue>, RevisionLayer<TValue>)","c":"6099ed704a2f","t":"18e23ecbdf1e","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.Summary()","c":"3c8aec1b7266","t":"6b0a103a7d92","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.TakeOver(Dictionary<uint, RevisionEntry<TValue>>, uint, TValue)","c":"ce0ebbe001b6","t":"e08a49a29b00","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Transition(RevisionEntry<TValue>, string?)","c":"73138410abb8","t":"147b27033d71","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.TryKnown(RevisionEntry<TValue>, out TValue)","c":"9158b49c3292","t":"ac9f47be0d49","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.TryReadOnDisk(out Dictionary<uint, RevisionEntry<TValue>>)","c":"a68919aa83d6","t":"a1aac88633a5","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.TryShow(RevisionEntry<TValue>, out TValue)","c":"0b4c64c4d290","t":"536e1aa43a76","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.RevisedStore`1.TakeOver(Dictionary<uint, RevisionEntry<TValue>>, uint, TValue)","c":"ce0ebbe001b6","t":"e08a49a29b00","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.Transition(RevisionEntry<TValue>, string?)","c":"73138410abb8","t":"147b27033d71","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.TryKnown(RevisionEntry<TValue>, out TValue)","c":"9158b49c3292","t":"ac9f47be0d49","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.TryReadOnDisk(out Dictionary<uint, RevisionEntry<TValue>>)","c":"a68919aa83d6","t":"a1aac88633a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.TryShow(RevisionEntry<TValue>, out TValue)","c":"0b4c64c4d290","t":"536e1aa43a76","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.Save()","c":"478927844b35","x":"Writes every stored list and learned table: takes the content on the calling thread, then writes one after another on a pool thread. A failed write is logged and does not stop the others; stores that were not loaded are left out.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.SaveCrucibleFamiliarRank()","c":"2c4f062e47b1","t":"d15862e21dd0","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.SaveCrucibleFamiliarRuns()","c":"d0fbc498b6b1","t":"45c1cc2db299","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.SaveCrucibleHpPoints()","c":"308f6f033c4a","t":"9242108501bf","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.SaveCrucibleSpoilsYield()","c":"1b5fe4368e3e","t":"fd8eb9cf3a45","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.SaveCrucibleFamiliarRank()","c":"2c4f062e47b1","t":"d15862e21dd0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.SaveCrucibleFamiliarRuns()","c":"d0fbc498b6b1","t":"45c1cc2db299","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.SaveCrucibleHpPoints()","c":"308f6f033c4a","t":"9242108501bf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.SaveCrucibleSpoilsYield()","c":"1b5fe4368e3e","t":"fd8eb9cf3a45","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.SaveList(string)","c":"144601475751","x":"Writes the store with that name: takes its content on the calling thread and writes on a pool thread. Throws for an unknown name; a store not loaded this session is not written.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.SaveTracked`1(Dictionary<uint, T>, string, Func<T, T, T>, Action<string>, object, string, Func<T, bool>?)","c":"b8a14a464637","t":"2c911845fec5","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.SeriesRevisionState","c":"247b3b423e87","t":"6cfd135a4016","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.SaveTracked`1(Dictionary<uint, T>, string, Func<T, T, T>, Action<string>, object, string, Func<T, bool>?)","c":"b8a14a464637","t":"2c911845fec5","x":"Saves a table learned in play: joins every entry of the file into the snapshot by higher, leaving out what keep rejects, writes it, reads it back and copies it as the backup. Writes nothing when the table was not loaded or the file cannot be read. report gets the outcome in words.","why":"'each store only ever grows' is wrong: higher is Math.Min for two stores and memory's value for the Crucible runs, RotationSolver/Configuration/OtherConfiguration.cs:1082, 1085, 1088; and it writes nothing at 1475-1479, 1490-1497","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"OtherConfiguration.SeriesRevisionState","c":"247b3b423e87","t":"6cfd135a4016","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.SetChanges","c":"d62a7c20ddb8","x":"Holds the ids a player added to and removed from a built-in id list, as stored in its file.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.SetList","c":"2160a315d279","x":"Stores a built-in list of status or action ids as the ids the player added and removed. Ids named as retired are left out when an old whole-list file is taken over.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.SetList.Apply(HashSet<uint>, SetChanges)","c":"e50ebbcf2b5f","x":"Returns the built-in ids without the removed and with the added ones; an id in both sets stays in.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.SetList.Diff(HashSet<uint>, HashSet<uint>)","c":"50b3306f72bb","x":"Returns the ids only the current list has as added and those only the built-in list has as removed.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.SetList.Migrate(HashSet<uint>, HashSet<uint>)","c":"80fca7206e49","x":"Returns only the ids an old file has beyond the built-in list, without the retired ones; ids missing from the old file do not count as removed.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.TankbusterConfirmed(uint)","c":"742c2f06fb1c","t":"1369a8390b9c","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.TankbusterRevisionSnapshot()","c":"fd9be2d787ea","t":"59052cbbcc31","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.TankbusterRevisionState","c":"bbc80ed9d54a","t":"bac1512b9fe9","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"OtherConfiguration.TryReadEntriesOnDisk`1(string, out Dictionary<uint, T>?)","c":"0b6f1351010c","t":"76c5d6911dcc","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.TankbusterConfirmed(uint)","c":"742c2f06fb1c","t":"1369a8390b9c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.TankbusterRevisionSnapshot()","c":"fd9be2d787ea","t":"59052cbbcc31","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.TankbusterRevisionState","c":"bbc80ed9d54a","t":"bac1512b9fe9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.TryReadEntriesOnDisk`1(string, out Dictionary<uint, T>?)","c":"0b6f1351010c","t":"76c5d6911dcc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.WasLoaded(string)","c":"f60992fad80c","x":"True when the store finished loading in this session; otherwise logs that it will not be saved and returns false.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.WriteFile(string, string, bool)","c":"41fc09085b8c","x":"Writes a file with one writer at a time per path, retrying refused attempts with a pause, so only for pool threads. Returns whether the file holds the text; on request it also keeps the previous state and a second copy beside it.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.WriteList(string, string)","c":"5fe6afd1cf0b","t":"8658deabe4f4","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RevisionEntry`1","c":"f446dd22346d","t":"3abbf3e4689b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherConfiguration.WriteList(string, string)","c":"5fe6afd1cf0b","t":"8658deabe4f4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RevisionEntry`1","c":"f446dd22346d","t":"3abbf3e4689b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RevisionEntry`1.Copy()","c":"f4ed458936f3","t":"3f99790a3cb4","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RevisionFile`1","c":"9f7a94ee5500","t":"e63ad06d14f9","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RevisionLayer`1","c":"c20c90eda1e6","t":"3e29a08dd66f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RevisionFile`1","c":"9f7a94ee5500","t":"e63ad06d14f9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RevisionLayer`1","c":"c20c90eda1e6","t":"3e29a08dd66f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RevisionLayer`1.Copy()","c":"7744d12bfdb5","t":"69df55cdaf62","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RevisionQuarantine","c":"137e049255e1","t":"15a9c1582c8a","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationSolverRecord","c":"6515b011acfd","t":"582f7d48c6aa","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"Sighting","c":"fe0c4c16280b","t":"2554553d7dcc","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SightingRules","c":"201d432b6d62","t":"7a045d14993d","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SightingRules.Copy(Dictionary<uint, Sighting>)","c":"666a13ff2a76","t":"f31d5979fefa","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SightingRules.IsRefuted(Dictionary<uint, Sighting>, uint)","c":"5970c9f95bad","t":"0b0aac1fad3b","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SightingRules.Running(Dictionary<uint, Sighting>, uint, bool, string)","c":"4eabd23ea26a","t":"6bd8fff58b17","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SightingRules.SeenWith(Dictionary<uint, Sighting>, uint, bool, string?)","c":"6be3313db4f9","t":"1be0e8e7140e","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SightingRules.SeenWithout(Dictionary<uint, Sighting>, uint, string?)","c":"6b97e371feb0","t":"506a3345218d","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SightingRules.Whole(Dictionary<uint, Sighting>?)","c":"ffddd9cae7ce","t":"8db9bec17db7","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockKey","c":"8fb3e0712bc6","t":"5292eb793ec7","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockMark","c":"9a61294e5c8b","t":"0b6dccd0dae2","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockMarks","c":"0a54c95e899b","t":"db58fcf87b48","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockMarks.Copy()","c":"f32b90c79e25","t":"f31d5979fefa","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockMarks.Of(SleepLockType)","c":"52be6187b3cc","t":"e4c4fd9e4ad2","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockMarks.Whole()","c":"dd873be5bf35","t":"77d6ff4da6bf","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockRules","c":"ee347c1a0a61","t":"cf1e7b8a5243","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockRules.ActionState(bool, SleepLockMarks, uint, string?)","c":"fa38d531e1f1","t":"549b274ab7db","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockRules.ConfirmAction(SleepLockMarks, uint, string?)","c":"48373711a7ab","t":"c6820247eade","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockRules.ConfirmKind(Dictionary<uint, int>, SleepLockMarks, uint, string?)","c":"73b9c2eca839","t":"41ed937b6405","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockRules.ConfirmLimit(SleepLockMarks, uint, int, string?)","c":"906fa8228344","t":"a9c3d9ace4e4","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockRules.KindState(Dictionary<uint, int>, SleepLockMarks, uint, string?)","c":"d57b7eed64a9","t":"8759a941b40d","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockRules.LimitFor(Dictionary<uint, int>, SleepLockMarks, uint, string?, out LockState)","c":"6544a1436fee","t":"feabe086ea63","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RevisionQuarantine","c":"137e049255e1","t":"15a9c1582c8a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationSolverRecord","c":"6515b011acfd","t":"582f7d48c6aa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Sighting","c":"fe0c4c16280b","t":"2554553d7dcc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SightingRules","c":"201d432b6d62","t":"7a045d14993d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SightingRules.Copy(Dictionary<uint, Sighting>)","c":"666a13ff2a76","t":"f31d5979fefa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SightingRules.IsRefuted(Dictionary<uint, Sighting>, uint)","c":"5970c9f95bad","t":"0ec21ffb11d7","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SightingRules.Running(Dictionary<uint, Sighting>, uint, bool, string)","c":"4eabd23ea26a","t":"6bd8fff58b17","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SightingRules.SeenWith(Dictionary<uint, Sighting>, uint, bool, string?)","c":"6be3313db4f9","t":"1be0e8e7140e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SightingRules.SeenWithout(Dictionary<uint, Sighting>, uint, string?)","c":"6b97e371feb0","t":"506a3345218d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SightingRules.Whole(Dictionary<uint, Sighting>?)","c":"ffddd9cae7ce","t":"8db9bec17db7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockKey","c":"8fb3e0712bc6","t":"5292eb793ec7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockMark","c":"9a61294e5c8b","t":"0b6dccd0dae2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockMarks","c":"0a54c95e899b","t":"db58fcf87b48","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockMarks.Copy()","c":"f32b90c79e25","t":"f31d5979fefa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockMarks.Of(SleepLockType)","c":"52be6187b3cc","t":"e4c4fd9e4ad2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockMarks.Whole()","c":"dd873be5bf35","t":"77d6ff4da6bf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockRules","c":"ee347c1a0a61","t":"cf1e7b8a5243","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockRules.ActionState(bool, SleepLockMarks, uint, string?)","c":"fa38d531e1f1","t":"e1c8a35c67b2","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SleepLockRules.ConfirmAction(SleepLockMarks, uint, string?)","c":"48373711a7ab","t":"c6820247eade","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockRules.ConfirmKind(Dictionary<uint, int>, SleepLockMarks, uint, string?)","c":"73b9c2eca839","t":"41ed937b6405","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockRules.ConfirmLimit(SleepLockMarks, uint, int, string?)","c":"906fa8228344","t":"a9c3d9ace4e4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockRules.KindState(Dictionary<uint, int>, SleepLockMarks, uint, string?)","c":"d57b7eed64a9","t":"7bf978742420","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SleepLockRules.LimitFor(Dictionary<uint, int>, SleepLockMarks, uint, string?, out LockState)","c":"6544a1436fee","t":"feabe086ea63","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SleepLockRules.MarkOf(Dictionary<uint, SleepLockMark>, uint)","c":"da924e0265cd","t":"4f206fcf8e37","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"SleepLockRules.OwnLimit(Dictionary<uint, int>, SleepLockMarks, uint, string?, out int)","c":"cc9c3e77a551","t":"132313bb1cb1","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SleepLockRules.OwnLimit(Dictionary<uint, int>, SleepLockMarks, uint, string?, out int)","c":"cc9c3e77a551","t":"132313bb1cb1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SleepLockRules.RefuteKind(Dictionary<uint, int>, SleepLockMarks, uint, string?)","c":"c6efa97af81f","t":"93e34f4dfb28","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"SleepLockRules.RefuteLimit(Dictionary<uint, int>, SleepLockMarks, uint, int, string?)","c":"983e3c940820","t":"ad65bdd4dd67","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockRules.Standing(bool, SleepLockMark?, string?)","c":"f81b4227ea5e","t":"f865c5667222","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockRules.Try(SleepLockMarks, IReadOnlyList<SleepLockKey>, string?)","c":"bc2cbd317557","t":"3d3c713377b9","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepLockType","c":"19c5f8993d68","t":"fec22d91d563","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepReading","c":"9042ddfa104a","t":"445ba3b4c81e","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SleepReading.Higher(SleepReading, SleepReading)","c":"c7f59d0f8e63","t":"225e63318015","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"TankbusterMarkerHit","c":"8b67bb1e30b0","t":"5c16e9fb6e26","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"TankbusterMarkerHit.Latest","c":"9f9bd9f1dfc5","t":"676ff3913979","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"TankbusterReading","c":"0a639d58d7fd","t":"760aa391f00a","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"TankbusterReading.Higher(TankbusterReading, TankbusterReading)","c":"8623f830a50e","t":"2d51a8d947f9","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"TankbusterReading.IsValid(TankbusterReading)","c":"7c97968eb61f","t":"1f2a0569c2b1","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SleepLockRules.RefuteLimit(Dictionary<uint, int>, SleepLockMarks, uint, int, string?)","c":"983e3c940820","t":"ad65bdd4dd67","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockRules.Standing(bool, SleepLockMark?, string?)","c":"f81b4227ea5e","t":"f865c5667222","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockRules.Try(SleepLockMarks, IReadOnlyList<SleepLockKey>, string?)","c":"bc2cbd317557","t":"3d3c713377b9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockType","c":"19c5f8993d68","t":"fec22d91d563","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepReading","c":"9042ddfa104a","t":"445ba3b4c81e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepReading.Higher(SleepReading, SleepReading)","c":"c7f59d0f8e63","t":"225e63318015","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterMarkerHit","c":"8b67bb1e30b0","t":"5c16e9fb6e26","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterMarkerHit.Latest","c":"9f9bd9f1dfc5","t":"676ff3913979","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterReading","c":"0a639d58d7fd","t":"760aa391f00a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterReading.Higher(TankbusterReading, TankbusterReading)","c":"8623f830a50e","t":"2d51a8d947f9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterReading.IsValid(TankbusterReading)","c":"7c97968eb61f","t":"1f2a0569c2b1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}

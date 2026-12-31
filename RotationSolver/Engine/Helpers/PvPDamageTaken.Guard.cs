@@ -16,6 +16,10 @@ internal static partial class PvPDamageTaken
 	private static float _guardSeconds;
 
 	// "Halves the defensive bonus of Guard".
+	/// <summary>
+	/// Returns half of the share of damage Guard takes off (0 to 1), as Guard's own text states it: what a halved Guard
+	/// still takes off, and what halving it frees. 0 until the texts are read.
+	/// </summary>
 	private static float HalfGuard => _guardShare / 2f;
 
 	// Targets whose Guard an own hit halved, until that Guard runs out (Environment.TickCount64).
@@ -83,10 +87,10 @@ internal static partial class PvPDamageTaken
 	}
 
 	/// <summary>
-	/// What the vulnerability of <paramref name="actionId"/> brings on <paramref name="target"/>, in seconds of one
-	/// attacker's damage: the members that have it as their target, the player counted in, times its share, times the
-	/// seconds it adds. Under Guard an action that halves it frees half of Guard's share while the Guard lasts. NaN until the
-	/// texts are read.
+	/// Returns what an action's vulnerability brings on a target in seconds of one attacker's damage: attackers
+	/// (members targeting it, plus the player) times its share times the seconds it adds. Under Guard only halving
+	/// counts, half of Guard's share while it lasts. NaN until the texts are read and for an action whose text states
+	/// no share or duration.
 	/// </summary>
 	public static float VulnerabilityWorth(uint actionId, IBattleChara target)
 	{

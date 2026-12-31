@@ -4,11 +4,9 @@ using System.Text;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Concept 03, "Bereit, aber nicht genutzt", GCD-Leerlauf (A923): a stretch longer than a GCD in which the GCD stood free
-/// in a fight, a hostile was in range, RSR played and the player was not casting, yet no GCD came. At its end one trace
-/// line names how long, which GCD the rotation had chosen in it and which GCDs <c>CanUse</c> refused with which reason
-/// (fed by <see cref="ActionTracer.Reject"/>). It decides nothing; it names the cause of a stall that otherwise only shows
-/// as auto-attacks.
+/// Follows a stretch in which the GCD stood free in a fight, a hostile was in range, RSR played and the player was not
+/// casting, yet no GCD came. After more than a GCD its end writes one trace line: how long, which GCDs were chosen,
+/// which CanUse refused and why. IdleSeconds is also read by the dynamic fallback, which then picks a substitute GCD.
 /// </summary>
 internal static class GcdIdleWatch
 {
@@ -32,7 +30,11 @@ internal static class GcdIdleWatch
 		_refused[key] = _refused.TryGetValue(key, out var count) ? count + 1 : 1;
 	}
 
-	/// <summary>Once per frame after the rotation chose: <paramref name="nextGcd"/> is its GCD, if any.</summary>
+	/// <summary>
+	/// Adds, once per frame after the rotation chose, the time since the last call to the stretch the GCD stands free,
+	/// and notes nextGcd, its GCD if any, as chosen; ends the stretch when the GCD is not free any more or more than a
+	/// GCD passed between two calls.
+	/// </summary>
 	internal static void Frame(IBaseAction? nextGcd)
 	{
 		var now = DateTime.UtcNow;

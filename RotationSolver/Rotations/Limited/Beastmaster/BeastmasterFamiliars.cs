@@ -71,10 +71,9 @@ public partial class BeastmasterRotation
 	public static string FamiliarCatalogState => _familiarCatalogState;
 
 	/// <summary>
-	/// The profile of <paramref name="pet"/> at the player's synced level, null for none or when the catalog could not be
-	/// built - the rotation then keeps its configured horn order.
+	/// Returns the kin of pet by the sheets (XBMPet's Classification); 0 when not known or the catalog could not be
+	/// built.
 	/// </summary>
-	/// <summary>K4 (A587): the kin of <paramref name="pet"/> by the sheets (XBMPet's Classification); 0 when not known.</summary>
 	public static BeastmasterKinType KinOf(BeastmasterPet pet)
 	{
 		_familiarRows ??= BuildFamiliarRows();
@@ -186,8 +185,8 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// The seconds until a horn's running recast ends, as the game counts it. A horn not ready for another reason - its
-	/// level, its familiar out - has no recast running and never comes back in time (float.MaxValue).
+	/// Returns the seconds until a horn's running recast ends; float.MaxValue while none runs, so also for a horn that
+	/// is ready now or held back by its level or its familiar being out.
 	/// </summary>
 	protected static unsafe float HornRecastRemaining(HornOrder horn)
 	{
@@ -211,10 +210,9 @@ public partial class BeastmasterRotation
 	public static bool ReleaseRetreatsFamiliar => FamiliarOf(CurrentPet)?.ReleaseRetreats == true;
 
 	/// <summary>
-	/// What <paramref name="profile"/>'s Trick brings against the enemies around <paramref name="target"/>: its potency
-	/// times the enemies it reaches - one for a single-target Trick, else the target and every other hostile in combat
-	/// within its radius of the target. A cone or a line counts like a circle around the target: where the familiar will
-	/// stand is not known when it is called.
+	/// Returns what profile's Trick brings around target: its potency times the enemies it reaches (one, or every
+	/// hostile in combat within its radius of the target, cones and lines too); in the Crucible each hit on a weakness
+	/// counts with the weakness bonus. Without a target the potency alone, 1 where none is stated.
 	/// </summary>
 	public static float TrickValue(FamiliarProfile profile, IBattleChara? target, bool release = true)
 	{
@@ -259,6 +257,10 @@ public partial class BeastmasterRotation
 
 	// A1238: whether the stop of `profile` is known to land on `enemy`: by its row on a board, else by a stun that landed on
 	// its kind in this session.
+	/// <summary>
+	/// True when the stop of profile is known to land on enemy: with byTrick, when a Nightmare is known to hold its
+	/// kind; else by its row on a board, or by a stun that landed on its kind this session.
+	/// </summary>
 	private static bool StopKnownToLand(FamiliarProfile profile, IBattleChara enemy, bool byTrick)
 	{
 		if (byTrick)
@@ -272,13 +274,8 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// C1 of concept 01 (A491): whether <paramref name="profile"/>'s Tempered Release would stop every enemy attacking you -
-	/// at least two of them in combat, each within its radius of <paramref name="target"/>, none with a boss icon, and for
-	/// a stun none immune or stunned since its last immunity (the next stun is halved).
-	/// </summary>
-	/// <summary>
-	/// Whether the lower accuracy <paramref name="profile"/>'s Tempered Release states lands on the enemies in combat: none of
-	/// them resists Blind by the sheet (concept 21, K5 stage 2, A644). Outside the Crucible no resistance is known.
+	/// True when profile's Tempered Release states a lower accuracy and no enemy in combat resists Blind by the sheet;
+	/// outside the Crucible no resistance is known.
 	/// </summary>
 	public static bool LowersAttackersAccuracy(FamiliarProfile profile)
 	{

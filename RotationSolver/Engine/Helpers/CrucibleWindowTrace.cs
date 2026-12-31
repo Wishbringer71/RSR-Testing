@@ -7,10 +7,9 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Concept 21, K15 (A695): writes each window of the Crucible - its name begins with "XBM" - with its values to
-/// <c>DefenseTrace.log</c> the first time it is set up and refreshed in a run, the score at the end of a board among them.
-/// No source gives the layout of that window or the points the player's remaining HP bring (concept 21, "Am Ende des
-/// Endkampfs"); the line holds both. It only listens.
+/// Writes each window of the Crucible (name begins with "XBM") with its values to DefenseTrace.log at its first setup
+/// and refresh in a run, the shop and the team screen before a board at every opening, and clicks on the windows that
+/// start a board. Also learns ranks and HP points from the result window and the gear held.
 /// </summary>
 internal static class CrucibleWindowTrace
 {
@@ -100,6 +99,11 @@ internal static class CrucibleWindowTrace
 	private const string ResultHpSeen = "XBMResult hp points";
 
 	// Once a run, at the first refresh that holds both values with HP.
+	/// <summary>
+	/// Hands the player's HP at the end and the points they brought from the result window's values to CrucibleBoard
+	/// and returns true; false without recording while one is missing, not a number or the HP are 0. Does not itself
+	/// limit to once a run: the caller does.
+	/// </summary>
 	private static unsafe bool ReadResultHpPoints(AtkValue* values, uint count)
 	{
 		if (!BestiaryTrace.TryReadValue(values, count, ResultHp, out var hp) || hp.Type != AtkValueType.UInt || hp.UInt == 0
@@ -114,6 +118,11 @@ internal static class CrucibleWindowTrace
 
 	// Every value is checked - icon of a familiar, ranks within the highest, after not below before -; one that fails drops
 	// the whole reading, and the trace says so.
+	/// <summary>
+	/// Learns each familiar's rank after the run from the result window's values. Every value is checked - icon of a
+	/// familiar, ranks within the highest, after not below before -; one that fails drops the whole reading, and the
+	/// trace says so; without a valid count of familiars it does nothing, untraced.
+	/// </summary>
 	private static unsafe void ReadResultRanks(AtkValue* values, uint count)
 	{
 		if (!BestiaryTrace.TryReadValue(values, count, ResultCount, out var countValue) || countValue.Type != AtkValueType.UInt

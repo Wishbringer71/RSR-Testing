@@ -114,6 +114,10 @@ internal static partial class CrucibleBoard
 	// hits on its weakness and on anything else, per action and resistance grade of the enemies hit (physical for slashing,
 	// piercing and blunt hits, else magic), in this area; and in this fight the damage of that side in all, and of the hits
 	// on each weakness.
+	/// <summary>
+	/// Holds the sums of damage per potency of the player's and his familiars' hits, with their number, kept apart for
+	/// hits on the enemy's weakness and on anything else; one such record per action and resistance grade in this area.
+	/// </summary>
 	private readonly record struct Sums(double Weak, int WeakHits, double Other, int OtherHits);
 
 	// A582: the effect entry's second parameter carries the hit's aspect in its upper half and its attack type in its lower
@@ -246,7 +250,10 @@ internal static partial class CrucibleBoard
 		_runFalls++;
 	}
 
-	/// <summary>A1019: the share of the fights that felled a familiar - measured after ten fights, else the fallback.</summary>
+	/// <summary>
+	/// Returns the familiar falls per ended fight since RSR loaded (A1019), a familiar's every fall counted, so two in
+	/// one fight count twice; measured after ten fights, else the fallback of 8 in 223.
+	/// </summary>
 	internal static float FallsPerFight => _allLoads.Fights >= FightsForFalls ? _familiarFalls / (float)_allLoads.Fights : FallsPerFightFallback;
 
 	/// <summary>A1019: what <see cref="FallsPerFight"/> stands on, for the shop's line.</summary>
@@ -295,8 +302,9 @@ internal static partial class CrucibleBoard
 	internal const int PercentScale = 100;
 
 	/// <summary>
-	/// K10 Campsite (A661): the heaviest damage the player took in <paramref name="battle"/> (an XBMBattleDetail row), as a
-	/// share of his maximum HP without his Crucible gear, over every session; null while it was never fought with RSR.
+	/// Returns the heaviest damage the player took in battle (an XBMBattleDetail row) as a share of his maximum HP
+	/// without his Crucible gear (K10 Campsite): over the runs at or below the team's rank where two or more stand
+	/// there, else over every session; null before it was measured.
 	/// </summary>
 	internal static float? BattleLoad(uint battle)
 	{
@@ -686,7 +694,11 @@ internal static partial class CrucibleBoard
 		}
 	}
 
-	/// <summary>K15 (A706, A709): the most HP the player lost in <paramref name="battle"/> from its start to its end without his own healing, as a share of his HP without gear; null before it was measured.</summary>
+	/// <summary>
+	/// Returns the most HP the player lost in battle from its start to its end without his own healing, as a share of
+	/// his HP without gear (K15): over the runs at or below the team's rank where two or more stand there, else over
+	/// all runs; null before it was measured.
+	/// </summary>
 	internal static float? NetLoad(uint battle)
 	{
 		lock (OtherConfiguration.CrucibleFightNetGate)
@@ -697,7 +709,11 @@ internal static partial class CrucibleBoard
 		}
 	}
 
-	/// <summary>K15 (A706, A709): the deepest <paramref name="battle"/> took the player below its start without his own healing, as a share of his HP without gear; null before it was measured.</summary>
+	/// <summary>
+	/// Returns the deepest battle took the player below its start without his own healing, as a share of his HP without
+	/// gear (K15): at the ranks the net loss is read at where two or more runs stand there, else over all runs; null
+	/// before it was measured.
+	/// </summary>
 	internal static float? DipLoad(uint battle)
 	{
 		lock (OtherConfiguration.CrucibleFightNetGate)
@@ -737,8 +753,9 @@ internal static partial class CrucibleBoard
 	internal static bool IsHere(uint nameId) => _present.Contains(nameId);
 
 	/// <summary>
-	/// Whether an enemy of this name, listed for the fight in progress, has not been seen in it yet - it is still to come. One
-	/// that came and fell does not come again (A553; before, it counted as still to come once it was gone).
+	/// True while a fight is told and no enemy of this name was seen in it yet - for a name the fight lists: it is
+	/// still to come. Does not check that the fight lists it, any other unseen name is true too. One that came and fell
+	/// does not come again (A553).
 	/// </summary>
 	internal static bool IsToCome(uint nameId) => _fight != 0 && !_seen.Contains(nameId);
 
@@ -1407,8 +1424,9 @@ internal static partial class CrucibleBoard
 	}
 
 	/// <summary>
-	/// Follows the Crucible every frame: on entering a board, whether the sheets were read; in combat, which fight is in
-	/// progress and who is there.
+	/// Follows the Crucible every frame: on entering a board starts a new run and traces whether the sheets were read;
+	/// in combat tells which fight is in progress and who is there; out of combat ends the fight and learns from it;
+	/// off the board also closes the stretch and the run's record and resets the route.
 	/// </summary>
 	internal static void Follow()
 	{
@@ -1664,6 +1682,11 @@ internal static partial class CrucibleBoard
 	private static uint _hornScreenMode;
 
 	// A561: one probe line when the horn screen (pet-party agent active in mode 2) opens before a battle.
+	/// <summary>
+	/// Follows the pet-party window: while the horn screen (mode 2) is open keeps the battle it names as the upcoming
+	/// one and tells it to the route; when it opens writes one probe line and reads the team's rank; when the campsite
+	/// mode opens closes the stretch of fights.
+	/// </summary>
 	private static unsafe void FollowHornScreen()
 	{
 		var party = AgentXBMPetParty.Instance();
@@ -1723,6 +1746,11 @@ internal static partial class CrucibleBoard
 	internal static bool FinalFightOver => _finalOverRun == _run;
 
 	// `onBoard`: the fight ended with the player still on the board (combat over), not by leaving it (A1062).
+	/// <summary>
+	/// Ends the fight in progress, if any: stores its loads, familiar hits, net loss and dip, after the final fight
+	/// also the familiars' loss and the run's record, then clears the fight's state. onBoard: it ended with the player
+	/// still on the board (combat over), not by leaving it (A1062); only then, and alive, is it whole.
+	/// </summary>
 	private static void EndFight(bool onBoard = true)
 	{
 		if (_fight != 0)
@@ -1761,12 +1789,10 @@ internal static partial class CrucibleBoard
 	}
 
 	/// <summary>
-	/// K1 (A549, A582): a hit of the player or one of his familiars on <paramref name="target"/> in a fight of the Crucible,
-	/// with what the hit itself carries - its aspect and attack type from the effect entry (<paramref name="entry"/>), not
-	/// the action sheet, which gives the beastmaster's axes and auto-attack none though they strike as slashing. Its damage
-	/// per potency goes to the action's sums for hits on the target's weakness or on anything else of the same resistance
-	/// grade; only actions of a fixed potency count - a plain potency in their effect text, or an auto-attack - and hits
-	/// that strike no weakness are left out. Effect handler, game thread.
+	/// Records a hit of the player or a familiar on target in a Crucible fight, by the aspect and attack type its
+	/// effect entry carries: every hit into the damage totals, elements seen, most HP and item measures; into the sums
+	/// per potency for the weakness bonus only hits of a listed enemy with an element and a fixed potency or an
+	/// auto-attack.
 	/// </summary>
 	internal static void RecordHit(Lumina.Excel.Sheets.Action action, IBattleChara target, EffectEntry entry, uint amount,
 		bool byFamiliar = false)
@@ -2135,9 +2161,9 @@ internal static partial class CrucibleBoard
 	}
 
 	/// <summary>
-	/// A1011 (concept 21, "Gerade der LP-Punkte"): keeps what a board's result window gave for the player's HP at the
-	/// end - the HP and the points they brought, one entry per board and HP - and writes it to the trace. The points
-	/// rise in a line with the HP; the sheet names no factor.
+	/// Keeps what a board's result window gave for the player's HP at the end - the HP and the points they brought, one
+	/// entry per board and HP - and writes it to the trace (A1011). A result of 0 points is only traced, not kept:
+	/// below a threshold the points are capped at 0, off the line in which they rise with the HP.
 	/// </summary>
 	internal static void RecordHpPoints(uint board, uint hp, uint points)
 	{
@@ -2341,6 +2367,11 @@ internal static partial class CrucibleBoard
 
 	// A586: a familiar's hit by its source, the familiar out being the player's current one.
 	// A830: a hit of the player's own - its kind and whether it was critical.
+	/// <summary>
+	/// Records a hit of the player's own (A830): the largest hit in this area, his damage by physical and magic, hits
+	/// and critical hits per action, those with critical hit power worn apart, and a use of the action at most once a
+	/// GCD - after a combo also the TP recovery expected.
+	/// </summary>
 	private static void RecordPlayerDamage(uint action, EffectEntry entry, uint amount)
 	{
 		// A1217: the largest single hit in this area - a board, each with its own rank.
@@ -2743,8 +2774,8 @@ internal static partial class CrucibleBoard
 	}
 
 	/// <summary>
-	/// A678: what a tome of this kind multiplied the damage by on this board - each converted hit against the same action in
-	/// its own kind on the same enemy kind -, null until measured.
+	/// Returns what a tome of this kind multiplied the damage by on this board (A678) - the mean over converted hits
+	/// against the same action in its own kind on enemies of the same resistance grade -, null until measured.
 	/// </summary>
 	internal static float? TomeGain(bool toMagic)
 	{
@@ -3073,8 +3104,8 @@ internal static partial class CrucibleBoard
 	}
 
 	/// <summary>
-	/// K11 (A710): the most HP a use cost a familiar in <paramref name="battle"/> (an XBMBattleDetail row), over every
-	/// session; null before a use there was measured.
+	/// Returns the most HP a use cost a familiar in battle (an XBMBattleDetail row; K11): over the runs at or below the
+	/// team's rank where two or more stand there, else over every session; null before a use there was measured.
 	/// </summary>
 	internal static uint? UseLossIn(uint battle)
 	{
@@ -3207,8 +3238,9 @@ internal static partial class CrucibleBoard
 	}
 
 	/// <summary>
-	/// K7 team size (A703): the losses of the familiars' uses on <paramref name="board"/>, largest first, each rank the
-	/// largest any run there had; empty before one was measured.
+	/// Returns the losses of the familiars' uses on board, largest first, each place the largest seen there (K7 team
+	/// size): over the runs at or below teamRank where two or more stand there, else over every run; empty before one
+	/// was measured.
 	/// </summary>
 	internal static List<uint> FamiliarUseLossesOf(uint board, int teamRank)
 	{
@@ -3360,6 +3392,11 @@ internal static partial class CrucibleBoard
 
 	// A661: the damage of the fight just over, taken back to the player without his gear - his maximum HP, the damage he
 	// takes, his physical and magic vulnerability and evasion, as the shop weighs them -, in whole percent rounded up.
+	/// <summary>
+	/// Stores the damage of the fight just over as its learned load if it is the heaviest so far, and at the team's
+	/// rank: taken back to the player without his gear as the shop weighs it, in whole percent rounded up. A fight not
+	/// whole only raises it, or stands as a first value from 100 % on.
+	/// </summary>
 	private static void LearnLoad(bool whole)
 	{
 		if (_fight == 0 || _fightLoad.Damage <= 0d || Player.Object is not { MaxHp: > 0u } player)
@@ -3469,9 +3506,9 @@ internal static partial class CrucibleBoard
 	}
 
 	/// <summary>
-	/// K3 (A549): by how much the measured weakness bonus speeds the fall of an enemy of the fight in progress - one plus the
-	/// bonus times the share of the player's side's damage in this fight dealt by actions hitting its weakness; 1 while
-	/// nothing is measured or it has none.
+	/// Returns by how much the weakness bonus speeds the fall of an enemy of the fight in progress (K3) - one plus the
+	/// bonus, before a measurement its start value, times the share of the player's side's damage in this fight that
+	/// hit its weakness; 1 while it has none or no hit struck it.
 	/// </summary>
 	internal static float FallSpeedup(uint nameId)
 	{

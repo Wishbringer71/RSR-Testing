@@ -41,7 +41,7 @@ Finds the game's hotbar windows (ten normal bars, cross hotbar, double cross hot
 | IsSlotMatch(uint, in HotbarSlot, HotbarID) | True if the slot holds the wanted entry: type and id must agree, high-quality items counting as their normal item; a PvP combo slot matches by the action it currently shows. | beschrieben |
 | IsVisible(AtkResNode\*) | True if the UI node and all its parents are visible; also true for a null node. | **verlässlich** |
 | IsVisible(AtkUnitBase\*) | = unit != null && unit-\>IsVisible && unit-\>VisibilityFlags != 1 && IsVisible(unit-\>RootNode) | abgeleitet |
-| SlotActionId(uint, HotbarSlotType) | The id a hotbar slot shows, comparable with RSR's: the game numbers a high-quality item apart from the normal one, RSR names both by the normal one (A1299). | beschrieben |
+| SlotActionId(uint, HotbarSlotType) | The id a hotbar slot shows, comparable with RSR's: the game numbers a high-quality item apart from the normal one, RSR names both by the normal one (A1299). | 1× bestätigt |
 | TryGetRaptureHotbarIndex(nint, int, RaptureHotbarModule\*, out int) | Translates a hotbar window into the index of the hotbar data it shows; the cross hotbars report the set they currently display. False if that index lies outside the module's hotbars. | beschrieben |
 | TryMatchPvPCombo(in HotbarSlot, uint, out bool) | Returns whether the slot holds a PvP combo; isMatch says whether the slot currently shows the given action, and is set whatever the return value. | beschrieben |
 

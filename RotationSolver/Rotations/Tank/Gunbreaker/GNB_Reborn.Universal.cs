@@ -10,6 +10,11 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 
 	// The enemies around the gunbreaker, where Fated Circle and the Demon Slice combo strike: counted by Demon Slice,
 	// which needs no cartridge and is learned at level 10, so Sonic Break is weighed with an empty gauge too.
+	/// <summary>
+	/// Returns the enemies around the gunbreaker, where Fated Circle and the Demon Slice combo strike, counted by Demon
+	/// Slice's own target selection, so an empty gauge does not matter. 0 when Demon Slice cannot be used, for example
+	/// while it is switched off or not learned.
+	/// </summary>
 	private int EnemiesAroundMe()
 	{
 		return DemonSlicePvE.CanUse(out _, skipComboCheck: true, skipAoeCheck: true) ? DemonSlicePvE.Target.AffectedTargets.Length : 0;

@@ -258,7 +258,11 @@ public static class SleepInterruptWatch
 		}
 	}
 
-	/// <summary>The sleep locks in the trace's head line: per type, how many hold, how many are taken over, how many are refuted.</summary>
+	/// <summary>
+	/// Returns the sleep locks for the trace's head line: for resistant kinds and sleep limits how many hold, are taken
+	/// over and are refuted; for actions a sleep did not stop only how many hold and are taken over; plus the game
+	/// version.
+	/// </summary>
 	internal static string LockSummary()
 	{
 		var game = OtherConfiguration.GameVersion;
@@ -317,10 +321,10 @@ public static class SleepInterruptWatch
 	}
 
 	/// <summary>
-	/// Counts the sleeps that landed on each target of a sleep from any source - the player's or another player's.
-	/// Called by the effect handler for every set of Sleep or Repose, on the game thread.
+	/// Counts the sleeps that landed on each target of a sleep from any source - the player's or another player's - and
+	/// refutes and saves a stored lock that said the sleep would not land. Called by the effect handler for every set
+	/// of Sleep or Repose, on the game thread.
 	/// </summary>
-	/// <param name="targets">Its targets.</param>
 	internal static void CountApplications(IReadOnlyList<Observation> targets)
 	{
 		for (var i = 0; i < targets.Count; i++)
@@ -383,23 +387,10 @@ public static class SleepInterruptWatch
 	}
 
 	/// <summary>
-	/// Whether <paramref name="enemy"/>'s cast is worth stopping by any means: an area attack that reaches the party
-	/// (<see cref="IsAreaCastToStop"/>), where each sleep goes on testing whether it stops it; any cast the game marks
-	/// interruptible; a cast on a single target that a sleep has stopped before; or a cast seen to harm beyond the hit
-	/// (<see cref="IsKnownHarmful"/>). The stop is the healers' and casters' counterpart to the melee interrupt: it
-	/// goes on interruptible casts too while the time is enough, and on every cast known to be stoppable, not only on
-	/// area attacks (concept 08, "Ein gegnerisches Wirken stoppen").
+	/// Returns whether an enemy's cast is worth stopping by any means: an area attack that reaches the party, from any
+	/// enemy and even if sleeps failed on it; or, from an enemy in the fight, a cast marked interruptible, a
+	/// single-target cast a sleep stopped before, or one known to harm beyond the hit. Remaining time is not checked.
 	/// </summary>
-	/// <remarks>
-	/// The interruptible cast is taken as the game marks it, without the interrupt's setting "Interrupt enemy casts", which
-	/// casters never see (ObjectHelper.CanInterrupt); the decision checks the time. Whether sleeps have failed on
-	/// the action is not read here: a stun stops what a sleep may not.
-	/// The interruptible and the known stoppable cast count only from an enemy in the fight, as for the melee interrupt
-	/// (concept 03, "Unterbrechen, Betäuben, Provozieren: welcher Gegner", A612): an idle enemy aims its cast at nobody, and
-	/// a stop would only pull it. An area attack that reaches the party counts from any enemy.
-	/// </remarks>
-	/// <param name="enemy">The enemy.</param>
-	/// <returns>True for such a cast.</returns>
 	public static bool IsCastWorthStopping(IBattleChara enemy)
 	{
 		return enemy != null && enemy.IsCasting && enemy.CastActionId != 0
@@ -545,9 +536,11 @@ public static class SleepInterruptWatch
 			+ (tries.Count > 0 ? $"; tries locks from an earlier game version: {Describe(tries)}" : string.Empty));
 	}
 
-	/// <summary>The player pressed a sleep: the start of the time to its effect. Called from <c>BaseAction.Use</c>.</summary>
-	/// <param name="actionId">The action pressed.</param>
-	/// <param name="castTime">Its cast time at the press, zero when instant.</param>
+	/// <summary>
+	/// Notes that the player pressed a sleep, the start of the time to its effect, and spends the one try in this game
+	/// version on each taken-over lock the current aim tries, saving the marks. Does nothing for other actions. Called
+	/// from BaseAction.Use.
+	/// </summary>
 	internal static void RecordPress(uint actionId, float castTime)
 	{
 		if (!IsSleepAction(actionId))

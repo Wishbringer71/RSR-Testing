@@ -105,7 +105,8 @@ internal static class EncounterGuard
 	}
 
 	/// <summary>
-	/// Alluring Embrace kills everyone without Vril and has no cast; Jagadishwari, also without one, comes before it.
+	/// Notes that Alluring Embrace is announced when Jagadishwari lands in Lakshmi's duties, as neither has a cast;
+	/// EmbraceAhead reads it. Alluring Embrace kills everyone without Vril. Every other packet is ignored.
 	/// </summary>
 	internal static void ObserveLanding(in ActionEffectSet set)
 	{

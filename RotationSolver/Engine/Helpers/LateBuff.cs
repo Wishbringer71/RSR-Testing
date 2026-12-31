@@ -31,7 +31,11 @@ internal static class LateBuff
 	/// <summary>The action kept out of <c>CanUse</c> while the rotation is asked for another one to fill the wait.</summary>
 	internal static uint Held { get; set; }
 
-	/// <summary>Whether <paramref name="act"/> is an own damage buff that covers one GCD more when pressed later in this GCD.</summary>
+	/// <summary>
+	/// True while act is an own damage buff of the player alone that covers one GCD more when pressed later in this
+	/// GCD, and that moment is still ahead; marks it as the waiting buff Crowds reads this frame. False before its lag
+	/// was measured once, while another window runs, or when each use would drift too far.
+	/// </summary>
 	internal static bool Waits(IAction? act)
 	{
 		if (act is not IBaseAction action || !InOrdinaryGcd()
@@ -117,6 +121,10 @@ internal static class LateBuff
 	}
 
 	// A GCD of another length (after a dancer's finish) has another rhythm than the ones the buff will cover.
+	/// <summary>
+	/// True while a GCD of the ordinary length runs in combat outside PvP; a GCD of another length, as after a dancer's
+	/// finish, has another rhythm than the ones the buff will cover.
+	/// </summary>
 	private static bool InOrdinaryGcd()
 	{
 		return DataCenter.InCombat && !DataCenter.IsPvP && DataCenter.DefaultGCDRemain > 0f

@@ -151,6 +151,11 @@ internal static class HitSeries
 
 	// The series whose window has passed are whole: their count, longest gap and damage are one clean reading each. A
 	// single counted hit is no series and is not stored.
+	/// <summary>
+	/// Closes the series whose window has passed: their count, longest gap and damage are one clean reading each, an
+	/// unclean one for a series cut short by death or the fight's end. A single counted hit or a series without damage
+	/// is not stored.
+	/// </summary>
 	private static void CloseEnded(DateTime now, float window)
 	{
 		_ended.Clear();

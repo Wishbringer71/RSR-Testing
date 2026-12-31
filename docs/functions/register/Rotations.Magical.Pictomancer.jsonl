@@ -29,44 +29,44 @@
 {"k":"BeirutaPCT.TryOpenerStarry(float, out IAction?)","c":"3933907d45a0","x":"Offers Starry Muse on the player in the last moments of the countdown if the zero-second opener is chosen and burst is on. On success stamps its use and starts the opener weave hold.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaPCT.UpdateInfo()","c":"e58b47da1a3b","x":"Runs the per-update tracking of Starry Muse bursts and of the countdown, then the base update.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaPCT.WeaponMotifWanted","c":"5275bc54a07b","x":"True when the hammer motif is worth painting: Steel Muse has or will have a charge when the cast ends, or Starry Muse is within the burst preparation window.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"PCT_Reborn.CountDownAction(float)","c":"f79aac5a565f","t":"6de7a6ef02d3","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PCT_Reborn.CreaturesWaitForStarry","c":"5ee0040a1796","t":"614020c0fa39","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PCT_Reborn.CountDownAction(float)","c":"f79aac5a565f","t":"6de7a6ef02d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PCT_Reborn.CreaturesWaitForStarry","c":"5ee0040a1796","t":"614020c0fa39","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"PictomancerRotation","c":"9bd63b86f140","x":"Base of the Pictomancer rotations: exposes paint, palette, canvas and creature flags, own statuses and button replacements, and sets the use conditions of the Pictomancer actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"PictomancerRotation.CanvasFlags","c":"f47e424c1b01","t":"7b2deb3be380","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.CreatureFlags","c":"6a90396f4988","t":"8aff296f3863","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.CreatureMotifDrawn","c":"a2785fc67558","t":"43a03cfc7e5e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.CanvasFlags","c":"f47e424c1b01","t":"7b2deb3be380","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.CreatureFlags","c":"6a90396f4988","t":"8aff296f3863","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.CreatureMotifDrawn","c":"a2785fc67558","t":"43a03cfc7e5e","x":"True while a creature motif is drawn on the canvas.","why":"Called a stack; it is a bool from the gauge, PictomancerRotation.cs:24","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"PictomancerRotation.DisplayBaseStatus()","c":"8b3643233791","x":"Draws the Pictomancer gauge, motif and muse flags, statuses and stacks, and which button replacements are active, as ImGui text.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"PictomancerRotation.HammerStacks","c":"b2a95c991de7","t":"d91b6f2a6d6f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HammerStacks","c":"b2a95c991de7","t":"d91b6f2a6d6f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"PictomancerRotation.HasAetherhues","c":"50220d326c0e","t":"966881366312","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"PictomancerRotation.HasAetherhues2","c":"3e6f376437c9","t":"18be46ee3808","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.HasHammerTime","c":"d9ec618645d6","t":"912fbc761492","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.HasHyperphantasia","c":"f213ea9a636c","t":"22fd6e1e6576","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.HasMonochromeTones","c":"bcf93a2175a5","t":"365ca483839c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasAetherhues2","c":"3e6f376437c9","t":"18be46ee3808","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.HasHammerTime","c":"d9ec618645d6","t":"912fbc761492","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.HasHyperphantasia","c":"f213ea9a636c","t":"22fd6e1e6576","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.HasMonochromeTones","c":"bcf93a2175a5","t":"365ca483839c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"PictomancerRotation.HasRainbowBright","c":"fd20ca4d54e3","t":"81fa7f82eab5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"PictomancerRotation.HasStarryMuse","c":"85395758049d","t":"aee1dba69fe7","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.HasStarstruck","c":"6458446424ba","t":"81fa7f82eab5","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.HasSubtractivePalette","c":"6fe71d302f67","t":"b92af4a12b51","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.HasSubtractiveSpectrum","c":"6f765128561c","t":"ff1993e36536","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.HolyHealsPvP","c":"05c15712490b","t":"64f7ed56965f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.IsClawMotifReady","c":"fab9907e7968","t":"60c940cd20d2","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.IsClawMuseReady","c":"78e04ca044f0","t":"a15ca21eec88","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.IsHammerMuseReady","c":"f00beeef331b","t":"c16c40e19f4c","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.IsMawMotifReady","c":"745e9986b169","t":"d32629989b91","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.IsMawMuseReady","c":"8cfa0635af42","t":"a903f7638a40","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.IsPomMotifReady","c":"295400e1f1de","t":"49845ee01ebc","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.IsPomMuseReady","c":"c88ea42b1215","t":"329afa2ccb9c","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.IsStarryMuseReady","c":"6d5395647900","t":"131d5963c555","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.IsWingMotifReady","c":"5b8b17034577","t":"63915e0cb71e","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.IsWingMuseReady","c":"81e4fc0625b3","t":"98fc6ce4fdba","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.LandscapeMotifDrawn","c":"3197ada8c244","t":"dcd129ebe954","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.Level100","c":"7fbf2a6c93e7","t":"cee362a176e0","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.MadeenPortraitReady","c":"5889c8814f9b","t":"cff26460978f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.MaxStrikingMuse","c":"7693c9aede56","t":"1813ec55c567","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.MooglePortraitReady","c":"58bf1978ec66","t":"3a372668dee2","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.OtherMemberAttackedPvP","c":"24423c42c5ed","t":"7308940294d1","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.Paint","c":"cc3d738b5566","t":"daa9f36cfba4","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.PaletteGauge","c":"62d7d13f1e45","t":"76dd78a79576","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.PaletteWantedPvP","c":"afe53e4d0905","t":"044934f765b8","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasStarryMuse","c":"85395758049d","t":"aee1dba69fe7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.HasStarstruck","c":"6458446424ba","t":"81fa7f82eab5","x":"True while the player has Starstruck.","why":"Says Rainbow Bright; it reads StatusID.Starstruck, PictomancerRotation.cs:359","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"PictomancerRotation.HasSubtractivePalette","c":"6fe71d302f67","t":"b92af4a12b51","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.HasSubtractiveSpectrum","c":"6f765128561c","t":"ff1993e36536","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.HolyHealsPvP","c":"05c15712490b","t":"64f7ed56965f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.IsClawMotifReady","c":"fab9907e7968","t":"60c940cd20d2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.IsClawMuseReady","c":"78e04ca044f0","t":"a15ca21eec88","x":"True while the canvas holds the Claw motif, so Clawed Muse can be used.","why":"Says Pom; it tests canvas bit 4, Claw, PictomancerRotation.cs:91","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"PictomancerRotation.IsHammerMuseReady","c":"f00beeef331b","t":"c16c40e19f4c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.IsMawMotifReady","c":"745e9986b169","t":"d32629989b91","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.IsMawMuseReady","c":"8cfa0635af42","t":"a903f7638a40","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.IsPomMotifReady","c":"295400e1f1de","t":"49845ee01ebc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.IsPomMuseReady","c":"c88ea42b1215","t":"329afa2ccb9c","x":"True while the canvas holds the Pom motif, so Pom Muse can be used.","why":"Says Wing; it tests canvas bit 1, Pom, PictomancerRotation.cs:81","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"PictomancerRotation.IsStarryMuseReady","c":"6d5395647900","t":"131d5963c555","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.IsWingMotifReady","c":"5b8b17034577","t":"63915e0cb71e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.IsWingMuseReady","c":"81e4fc0625b3","t":"98fc6ce4fdba","x":"True while the canvas holds the Wing motif, so Winged Muse can be used.","why":"Says Claw; it tests canvas bit 2, Wing, PictomancerRotation.cs:86","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"PictomancerRotation.LandscapeMotifDrawn","c":"3197ada8c244","t":"dcd129ebe954","x":"True while the landscape motif is drawn on the canvas.","why":"Called a stack; it is a bool from the gauge, PictomancerRotation.cs:34","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"PictomancerRotation.Level100","c":"7fbf2a6c93e7","t":"cee362a176e0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.MadeenPortraitReady","c":"5889c8814f9b","t":"cff26460978f","x":"True while the Madeen portrait is ready to use.","why":"Called a stack; it is a bool from the gauge, PictomancerRotation.cs:44","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"PictomancerRotation.MaxStrikingMuse","c":"7693c9aede56","t":"1813ec55c567","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.MooglePortraitReady","c":"58bf1978ec66","t":"3a372668dee2","x":"True while the Moogle portrait is ready to use.","why":"Called a stack; it is a bool from the gauge, PictomancerRotation.cs:39","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"PictomancerRotation.OtherMemberAttackedPvP","c":"24423c42c5ed","t":"7308940294d1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.Paint","c":"cc3d738b5566","t":"daa9f36cfba4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.PaletteGauge","c":"62d7d13f1e45","t":"76dd78a79576","x":"Returns the current value of the Palette Gauge, which Subtractive Palette spends.","why":"It returns the gauge value, not a track of uses, PictomancerRotation.cs:14","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"PictomancerRotation.PaletteWantedPvP","c":"afe53e4d0905","t":"044934f765b8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"PictomancerRotation.SubtractiveStacks","c":"6638e90a461e","t":"2d239c0ee117","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"PictomancerRotation.TemperaCoatEndsPvP","c":"fa05f6daf291","t":"cd0b80cd2509","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.WeaponMotifDrawn","c":"075a967971f0","t":"2d66a0894897","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.TemperaCoatEndsPvP","c":"fa05f6daf291","t":"cd0b80cd2509","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PictomancerRotation.WeaponMotifDrawn","c":"075a967971f0","t":"2d66a0894897","x":"True while the weapon motif is drawn on the canvas.","why":"Called a stack; it is a bool from the gauge, PictomancerRotation.cs:29","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}

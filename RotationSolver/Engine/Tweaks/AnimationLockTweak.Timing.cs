@@ -472,7 +472,11 @@ public sealed unsafe partial class AnimationLockTweak
 	private ushort _lastAnswered;
 	private bool _tookOverFor;
 
-	/// <summary>A request of the player left: a GCD or an ability without cast (a cast is neither).</summary>
+	/// <summary>
+	/// Notes a request the player just sent: a cast's sequence number is kept apart, an instant one is stored with its
+	/// action, kind and time since the last answer. In combat counts it for the fight's line, as a GCD (casts included)
+	/// or an ability; a cast that is no GCD is not counted. Only an ability without cast marks the last request as one.
+	/// </summary>
 	internal void NoteRequest(ActionManager* manager, ActionType actionType, uint actionId)
 	{
 		var isCast = manager->CastSpellId != 0;
@@ -504,7 +508,11 @@ public sealed unsafe partial class AnimationLockTweak
 		}
 	}
 
-	/// <summary>An answer of the server to the player's request <paramref name="sequence"/>; a gap is a request without one.</summary>
+	/// <summary>
+	/// Takes in the server's answer to a request sequence: every instant request skipped since the last answer counts
+	/// as unanswered and shrinks the next cut; skipped casts and sequences never seen as a request do not count. In
+	/// combat also counts answers to requests RSR never saw. Drops requests up to this one and keeps the answer's time.
+	/// </summary>
 	internal void NoteAnswer(ushort sequence)
 	{
 		// A1575 (concept 03, T5): an answered number that no request had means an action ran past the hook, and the gaze

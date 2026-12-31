@@ -37,9 +37,10 @@ internal static class HarmfulCasts
 	/// <summary>Whether a stored value was learned from shown statuses only (A1001) - the store keeps no other.</summary>
 	internal static bool LearnedShown(int value) => (value & (int)HarmfulCast.Shown) != 0;
 
-	/// <summary>What <paramref name="actionId"/> was seen to do; <see cref="HarmfulCast.None"/> before its first such landing.</summary>
-	/// <param name="actionId">The enemy's action.</param>
-	/// <returns>The marks learned for it.</returns>
+	/// <summary>
+	/// Returns the marks of what actionId was seen to do; HarmfulCast.None before its first such landing and also while
+	/// the running game version refutes what was learned.
+	/// </summary>
 	internal static HarmfulCast Of(uint actionId)
 	{
 		lock (OtherConfiguration.HarmfulCastsGate)

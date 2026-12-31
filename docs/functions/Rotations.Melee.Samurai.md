@@ -27,7 +27,7 @@ Rotation "Reborn". (abgeleitet)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AoeComboReaches | Whether the pack calls for the AoE path: as many enemies within the AoE combo's radius as its AoE count asks, the set and threshold its own targeting uses - one setting moves both (A391). | beschrieben |
+| AoeComboReaches | Whether the pack calls for the AoE path: as many enemies within the AoE combo's radius as its AoE count asks, the set and threshold its own targeting uses - one setting moves both (A391). | 1× bestätigt |
 | AttackAbility(IAction, out IAction?) | Asks in this order: MeikyoShisuiPvE, ZanshinPvE, ShohaPvE, IkishotenPvE, HissatsuGurenPvE, HissatsuSeneiPvE, HissatsuKyutenPvE, HissatsuShintenPvE, base.AttackAbility(). | abgeleitet |
 | BurstMedicineWindow | = HasOgiNamikiri \|\| HasZanshinReady \|\| (!OgiNamikiriPvE.EnoughLevel && GroupBurstWindow) | abgeleitet |
 | CountDownAction(float) | Returns Meikyo Shisui once the seconds left reach the MeikyoShisuiCountdown setting, then True North in the last seconds, otherwise the base choice. | beschrieben |
@@ -35,14 +35,14 @@ Rotation "Reborn". (abgeleitet)
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: FeintPvE, TengentsuPvE, ThirdEyePvE, base.DefenseSingleAbility(). | abgeleitet |
 | GeneralGCD(out IAction?) | Asks in this order: UseOgiAndHiganbana(), UseAoeFinishers(), UseAoeCombo(), UseSetsugekka(), UseSingleTargetFinishers(), UseSingleTargetBuffs(), UseComboStarters(), UseMeditateInPause(), base.GeneralGCD(). | abgeleitet |
 | HealSingleAbility(IAction, out IAction?) | Asks in this order: SecondWindPvE, BloodbathPvE, base.HealSingleAbility(). | abgeleitet |
-| HiganbanaComes | Whether Higanbana may go on the enemy you attack at all. | beschrieben |
+| HiganbanaComes | Checks whether Higanbana may go on the enemy you attack: not on several enemies under that option, nor, outside high-end duties, on one that falls before it pays. | beschrieben |
 | MoveBackAbility(IAction, out IAction?) | Asks in this order: HissatsuYatenPvE, base.MoveBackAbility(). | abgeleitet |
 | MoveForwardAbility(IAction, out IAction?) | Asks in this order: HissatsuGyotenPvE, base.MoveForwardAbility(). | abgeleitet |
 | ProtectiveAbility(IAction, out IAction?) | Asks in this order: TengentsuPvE, ThirdEyePvE, base.ProtectiveAbility(). | abgeleitet |
 | UseAoeCombo(out IAction?) | Asks in this order: MangetsuPvE, OkaPvE, MangetsuPvE, OkaPvE, MangetsuPvE, OkaPvE, FukoPvE, FugaPvE. | abgeleitet |
 | UseAoeFinishers(out IAction?) | Asks in this order: KaeshiNamikiriPvE, TendoKaeshiSetsugekkaPvE, KaeshiSetsugekkaPvE, TendoSetsugekkaPvE, MidareSetsugekkaPvE, HagakurePvE, TendoSetsugekkaPvE, MidareSetsugekkaPvE, OgiNamikiriPvE, TendoKaeshiGokenPvE, TendoGokenPvE … | abgeleitet |
 | UseComboStarters(out IAction?) | Asks in this order: HakazePvE, EnpiPvE, YukikazePvE. | abgeleitet |
-| UseMeditateInPause(out IAction?) | A pause in the fight (no hostile within 25 yalms) is a GCD with nothing to strike. | beschrieben |
+| UseMeditateInPause(out IAction?) | A pause in the fight (no hostile within 25 yalms) is a GCD with nothing to strike. | 1× bestätigt |
 | UseOgiAndHiganbana(out IAction?) | Asks in this order: OgiNamikiriPvE, HiganbanaPvE. | abgeleitet |
 | UseSetsugekka(out IAction?) | Asks in this order: TendoSetsugekkaPvE, MidareSetsugekkaPvE, KaeshiSetsugekkaPvE, TendoKaeshiSetsugekkaPvE. | abgeleitet |
 | UseSingleTargetBuffs(out IAction?) | Asks in this order: JinpuPvE, ShifuPvE, JinpuPvE, ShifuPvE, JinpuPvE, ShifuPvE, JinpuPvE, ShifuPvE, JinpuPvE, ShifuPvE. | abgeleitet |
@@ -62,7 +62,7 @@ Base class of all Samurai rotations: Sen, Kenki and Kaeshi gauge, buff times, re
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| ChitenPays() | Hissatsu: Chiten strikes back and marks with Kuzushi only who hits the player: it goes while an enemy has him as his target. | beschrieben |
+| ChitenPays() | Hissatsu: Chiten strikes back and marks with Kuzushi only who hits the player: it goes while an enemy has him as his target. | 1× bestätigt |
 | DisplayBaseStatus() | Draws the Samurai's debug lines: Sen, Kenki, meditation stacks, Kaeshi, the two buffs and which Iaijutsu and Tsubame-gaeshi actions are ready. | beschrieben |
 | FugetsuOrFukaEndsFirst | Names the buff with less time left, "Fugetsu" or "Fuka", or "Equal"; null unless both are up. The Samurai area combo renews the named one first. | beschrieben |
 | FugetsuTime | = StatusHelper.PlayerStatusTime(true, StatusID.Fugetsu) | abgeleitet |
@@ -93,7 +93,7 @@ Base class of all Samurai rotations: Sen, Kenki and Kaeshi gauge, buff times, re
 | MedicineType | = MedicineType.Strength | abgeleitet |
 | MeditationStacks | = JobGauge.MeditationStacks | abgeleitet |
 | MidareSetsugekkaReady | = Service.GetAdjustedActionId(ActionID.IaijutsuPvE) == ActionID.MidareSetsugekkaPvE | abgeleitet |
-| MineuchiIsBackForChiten() | Whether Mineuchi may go on a target without Kuzushi: Chiten is over and recharges for at least as long as Mineuchi itself, so it is back for the next mark (concept 25, "PvP: Jobs", A1500). | beschrieben |
+| MineuchiIsBackForChiten() | Whether Mineuchi may go on a target without Kuzushi: Chiten is over and recharges for at least as long as Mineuchi itself, so it is back for the next mark (concept 25, "PvP: Jobs", A1500). | 1× bestätigt |
 | ModifyEnpiPvE(ref ActionSetting) | Settings of the action EnpiPvE: sets SpecialType. | abgeleitet |
 | ModifyFugaPvE(ref ActionSetting) | Settings of the action FugaPvE: sets ActionCheck, CreateConfig. | abgeleitet |
 | ModifyFukoPvE(ref ActionSetting) | Settings of the action FukoPvE: sets ActionCheck, CreateConfig. | abgeleitet |

@@ -166,8 +166,8 @@ Base of the Red Mage rotations: exposes both mana gauges, mana stacks and own st
 | CanVerFire | = StatusHelper.PlayerHasStatus(true, StatusID.VerfireReady) | abgeleitet |
 | CanVerStone | = StatusHelper.PlayerHasStatus(true, StatusID.VerstoneReady) | abgeleitet |
 | DisplayBaseStatus() | Draws both mana gauges, mana stacks, Embolden's cooldown and the mana thresholds of the melee combo as ImGui text. | beschrieben |
-| EnoughManaComboNoPooling | Enough mana for starting melee, respecting asymmetric pooling. | beschrieben |
-| EnoughManaComboPooling | Enough mana for starting melee, respecting asymmetric pooling. | beschrieben |
+| EnoughManaComboNoPooling | True while Magicked Swordplay is up or both gauges reach ManaNeededNoPooling, one threshold for both colours: the cost of the combo, more while Embolden is still to come. | beschrieben |
+| EnoughManaComboPooling | Enough mana for starting melee, respecting asymmetric pooling. | 1× bestätigt |
 | HasAccelerate | = StatusHelper.PlayerHasStatus(true, StatusID.Acceleration) | abgeleitet |
 | HasDualcast | = StatusHelper.PlayerHasStatus(true, StatusID.Dualcast) | abgeleitet |
 | HasEmbolden | = StatusHelper.PlayerHasStatus(true, StatusID.Embolden) | abgeleitet |
@@ -178,11 +178,11 @@ Base of the Red Mage rotations: exposes both mana gauges, mana stacks and own st
 | HasManafication | = StatusHelper.PlayerHasStatus(true, StatusID.Manafication) | abgeleitet |
 | HasThornedFlourish | = StatusHelper.PlayerHasStatus(true, StatusID.ThornedFlourish) | abgeleitet |
 | IsInMeleeCombo | True when the last combo action still has a follow-up at this level: Zwerchhau and Redoublement also need the mana or Magicked Swordplay, then Verholy or Verflare, Scorch and Resolution. | beschrieben |
-| ManaHeldForEmbolden(int) | The mana the combo waits for before Embolden (concept 01, "Mana vor Embolden", A1478): it goes once both gauges would run over until Embolden returns, at its cost at the earliest. | beschrieben |
-| ManaNeeded() | Backward-compatible aggregate for callers that still use a single threshold. Returns the max of both per-color needs to remain conservative. | beschrieben |
+| ManaHeldForEmbolden(int) | The mana the combo waits for before Embolden (concept 01, "Mana vor Embolden", A1478): it goes once both gauges would run over until Embolden returns, at its cost at the earliest. | 1× bestätigt |
+| ManaNeeded() | Backward-compatible aggregate for callers that still use a single threshold. Returns the max of both per-color needs to remain conservative. | 1× bestätigt |
 | ManaNeededBlack() | Black mana counterpart for asymmetric pooling. | **verlässlich** |
 | ManaNeededNoPooling() | Returns the mana per color from which the melee combo goes: its cost at the current level, or more while Embolden is still to come, up to the point where both gauges would overflow before it returns. | beschrieben |
-| ManaNeededWhite() | Asymmetric mana gating for starting melee: separate requirements for White and Black. Pools to 42\|31 when Embolden is approaching, falls back to 50 or 20/35/50 depending on unlocks and Embolden state. | beschrieben |
+| ManaNeededWhite() | Returns the white mana asked for before the melee combo: 20 before Zwerchhau, 35 before Redoublement, 50 before Embolden. | beschrieben |
 | ManaStacks | = JobGauge.ManaStacks | abgeleitet |
 | ManaStacksMaxed | = JobGauge.ManaStacks == 3 | abgeleitet |
 | MedicineType | = MedicineType.Intelligence | abgeleitet |
@@ -230,7 +230,7 @@ Base of the Red Mage rotations: exposes both mana gauges, mana stacks and own st
 | ModifyScatterPvE(ref ActionSetting) | Settings of the action ScatterPvE: sets CreateConfig. | abgeleitet |
 | ModifyScorchPvE(ref ActionSetting) | Settings of the action ScorchPvE: sets ComboIds, CreateConfig. | abgeleitet |
 | ModifyScorchPvP(ref ActionSetting) | Settings of the action ScorchPvP: sets ActionCheck, CreateConfig. | abgeleitet |
-| ModifySouthernCrossPvP(ref ActionSetting) | The sheet allows a member as its target too, which made it look for members only; on a member it goes by CustomRotation.SouthernCross (concept 25, "PvP: Limit Break", A1496). | beschrieben |
+| ModifySouthernCrossPvP(ref ActionSetting) | Sets Southern Cross to aim at enemies: the sheet also allows a member as its target, which made it look for members only. On a member it goes by CustomRotation.SouthernCross. | beschrieben |
 | ModifyVeraeroIiiPvE(ref ActionSetting) | Settings of the action VeraeroIiiPvE: sets StatusProvide. | abgeleitet |
 | ModifyVeraeroIiPvE(ref ActionSetting) | Settings of the action VeraeroIiPvE: changes nothing. | abgeleitet |
 | ModifyVeraeroPvE(ref ActionSetting) | Settings of the action VeraeroPvE: sets StatusProvide. | abgeleitet |
@@ -247,9 +247,9 @@ Base of the Red Mage rotations: exposes both mana gauges, mana stacks and own st
 | ModifyViceOfThornsPvP(ref ActionSetting) | Settings of the action ViceOfThornsPvP: sets StatusNeed, MPOverride, CreateConfig. | abgeleitet |
 | ModifyZwerchhauPvE(ref ActionSetting) | Settings of the action ZwerchhauPvE: sets ComboIds. | abgeleitet |
 | MoreBlackMana | = BlackMana \>= WhiteMana | abgeleitet |
-| MoreWhiteMana | Is WhiteMana larger than BlackMana | beschrieben |
+| MoreWhiteMana | Is WhiteMana larger than BlackMana | 1× bestätigt |
 | Raise | = VerraisePvE | abgeleitet |
 | VerEndsFirst | Names which proc runs out first, "VerStone" or "VerFire", or "Equal" for the same time left; null unless both are up. | beschrieben |
-| VerFireTime | Time left on VerFire. | beschrieben |
-| VerStoneTime | Time left on VerStone. | beschrieben |
+| VerFireTime | Time left on VerFire. | 1× bestätigt |
+| VerStoneTime | Time left on VerStone. | 1× bestätigt |
 | WhiteMana | = JobGauge.WhiteMana | abgeleitet |

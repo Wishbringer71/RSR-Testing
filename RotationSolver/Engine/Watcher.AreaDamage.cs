@@ -395,6 +395,12 @@ public static partial class Watcher
 	// counted clean it would spread the readings so far that no rule could ever lower a weakened series. The whole series goes
 	// in clean when it ends (CloseAreaSeries). A single landing of an action not known as a series is its own whole
 	// (concept 13, "Stufe 3", Flächenserien, A1401).
+	/// <summary>
+	/// Returns whether a landing goes in as a clean reading at once: a single landing of an action not known as a
+	/// series does, a running sum of a series does not, as the whole series goes in clean when it ends
+	/// (CloseAreaSeries). Also stores the sum in the open series, whether all its landings were clean, and that the sum
+	/// is owed.
+	/// </summary>
 	private static bool NoteSeriesReading(uint listed, float sound, bool clean)
 	{
 		if (!_areaSeries.TryGetValue(listed, out var series))
@@ -581,11 +587,9 @@ public static partial class Watcher
 	}
 
 	/// <summary>
-	/// Whether this hit is the second part of a listed area cast that has just hit: the same name, sooner after the last
-	/// part than the cast takes, on every living member the cast reached, two at least. Its damage then belongs to the
-	/// cast: rated by the first part alone, a cast that takes 14 % and 43 % a second later passed as a small one, and the
-	/// group met it without mitigation. A namesake that hits one or two of them is the penalty of a missed mechanic and
-	/// would rate the cast too high for everyone (concept 13, "Treffer unter einer anderen Id als der Cast", A1383).
+	/// Returns whether this hit is the second part of a listed area cast that has just hit, and that cast's id: same
+	/// name, sooner after the last part than the cast takes, on every living member the cast reached, two at least; a
+	/// namesake on one or two is a missed mechanic's penalty. A match restarts the time for a further part.
 	/// </summary>
 	private static bool IsSecondPart(ActionEffectSet set, string name, out uint listed)
 	{
@@ -631,6 +635,10 @@ public static partial class Watcher
 
 	// Whether a landing that missed the player hit at least two others - more than a single target, as in
 	// DataCenter.AreaCastReachesParty.
+	/// <summary>
+	/// Records for an area action that its landing missed the player and hit at least two others, more than a single
+	/// target, as in DataCenter.AreaCastReachesParty; any other landing removes the record.
+	/// </summary>
 	private static void NoteReachedOthers(uint actionId, bool reachedPlayer, int damagedMembers)
 	{
 		if (!reachedPlayer && damagedMembers >= 2)
@@ -785,6 +793,12 @@ public static partial class Watcher
 
 	// What an own action did, for OwnHitWatch: the damage on its main target, against the potency its text states; and for
 	// the Blue Mage, whether a spell of the fixed-or-lethal class did anything and which states the targets resisted (A507).
+	/// <summary>
+	/// Hands what an own action did to its watchers: damage on the main target against its stated potency
+	/// (OwnHitWatch), PvP hits, parries, for a tank outside PvP the enemies hit (LoosePack); for the Blue Mage also
+	/// whether a fixed-or-lethal spell did anything, which states were resisted, and interrupts in the Masked
+	/// Carnivale.
+	/// </summary>
 	private static void ObserveOwnHits(ActionEffectSet set, Lumina.Excel.Sheets.Action action)
 	{
 		var mainId = set.Target?.GameObjectId ?? 0;

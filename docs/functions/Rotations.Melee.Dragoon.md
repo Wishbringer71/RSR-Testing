@@ -8,7 +8,7 @@ Basisklasse des Jobs Dragoon mit seinen Aktionen und die Rotationen für ihn.
 
 ## DragoonRotation
 
-Nastrond and Horrid Roar in PvP (concept 25, "PvP: Jobs", A1502). (beschrieben)
+Provides the Dragoon base for rotations: gauge values, statuses, replaced-action checks and the settings of its PvE and PvP actions. (beschrieben)
 
 [DragoonRotation.PvP.cs](../../RotationSolver/Rotations/Melee/Dragoon/DragoonRotation.PvP.cs) · [DragoonRotation.cs](../../RotationSolver/Rotations/Melee/Dragoon/DragoonRotation.cs)
 
@@ -19,12 +19,12 @@ Nastrond and Horrid Roar in PvP (concept 25, "PvP: Jobs", A1502). (beschrieben)
 | DrakesbanePvEFangReady | = Service.GetAdjustedActionId(ActionID.FangAndClawPvE) == ActionID.DrakesbanePvE | abgeleitet |
 | DrakesbanePvEWheelingReady | = Service.GetAdjustedActionId(ActionID.WheelingThrustPvE) == ActionID.DrakesbanePvE | abgeleitet |
 | EyeCount | = JobGauge.EyeCount | abgeleitet |
-| FocusCount | Firstminds Count | beschrieben |
+| FocusCount | Firstminds Count | 1× bestätigt |
 | HasBattleLitany | = StatusHelper.PlayerHasStatus(true, StatusID.BattleLitany) | abgeleitet |
 | HasDraconianFire | = StatusHelper.PlayerHasStatus(true, StatusID.DraconianFire) | abgeleitet |
 | HasLanceCharge | = StatusHelper.PlayerHasStatus(true, StatusID.LanceCharge) | abgeleitet |
 | HasPowerSurge | = StatusHelper.PlayerHasStatus(true, StatusID.PowerSurge\_2720) | abgeleitet |
-| HorridRoarPays() | Horrid Roar halves what the enemies it strikes deal to the player: it goes with one of them on him, on the player's command at once. | beschrieben |
+| HorridRoarPays() | Horrid Roar halves what the enemies it strikes deal to the player: it goes with one of them on him, on the player's command at once. | 1× bestätigt |
 | LOTDEndAfter(float) | = LOTDTime \<= time | abgeleitet |
 | LOTDEndAfterGCD(uint, float) | = LOTDEndAfter(GCDTime(gctCount, offset)) | abgeleitet |
 | LOTDTime | = LOTDTimeRaw - DataCenter.DefaultGCDRemain | abgeleitet |
@@ -76,7 +76,7 @@ Nastrond and Horrid Roar in PvP (concept 25, "PvP: Jobs", A1502). (beschrieben)
 | ModifyWingedGlidePvE(ref ActionSetting) | Settings of the action WingedGlidePvE: sets SpecialType, UnlockedByQuestID. | abgeleitet |
 | ModifyWyrmwindThrustPvE(ref ActionSetting) | Settings of the action WyrmwindThrustPvE: sets ActionCheck, CreateConfig. | abgeleitet |
 | ModifyWyrmwindThrustPvP(ref ActionSetting) | Settings of the action WyrmwindThrustPvP: sets ActionCheck, MPOverride, CreateConfig. | abgeleitet |
-| NastrondPays() | Nastrond ends Life of the Dragon and its quarter more damage: it goes in the last GCD of that effect, earlier when it defeats its target or the player in the critical class sheds the extra damage he takes under it. | beschrieben |
+| NastrondPays() | Nastrond ends Life of the Dragon and its quarter more damage: it goes in the last GCD of that effect, earlier when it defeats its target or the player in the critical class sheds the extra damage he takes under it. | 1× bestätigt |
 | RaidenThrustPvEReady | = Service.GetAdjustedActionId(ActionID.TrueThrustPvE) == ActionID.RaidenThrustPvE | abgeleitet |
 
 ## DRG_DefaultPvP
@@ -101,7 +101,7 @@ Rotation "Reborn". (abgeleitet)
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | Asks in this order: base.AttackAbility(), LanceChargePvE, BattleLitanyPvE, LifeSurgePvE, GeirskogulPvE, DragonfireDivePvE, WyrmwindThrustPvE, JumpPvE, HighJumpPvE, NastrondPvE, StarcrossPvE, RiseOfTheDragonPvE, MirageDivePvE … | abgeleitet |
 | BurstMedicineWindow | = HasBattleLitany | abgeleitet |
-| CountDownAction(float) | Winged Glide deals no damage; The Balance: "use it freely whenever you need to gapclose" - at the pull only from beyond melee range (A347). | beschrieben |
+| CountDownAction(float) | Winged Glide deals no damage; The Balance: "use it freely whenever you need to gapclose" - at the pull only from beyond melee range (A347). | 1× bestätigt |
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: base.DefenseAreaAbility(), FeintPvE, base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: base.DefenseSingleAbility(), FeintPvE, base.DefenseSingleAbility(). | abgeleitet |
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: StardiverPvE, base.EmergencyAbility(). | abgeleitet |

@@ -64,10 +64,9 @@ public partial class WhiteMageRotation
 	private static byte? _liturgyMaxStacks;
 
 	/// <summary>
-	/// The triggers a Liturgy of the Bell laid now would still collect from an enemy attack that is hitting the player
-	/// and another party member in a series: what that action has been seen to reach in a row - one trigger a second,
-	/// within the bell's duration - less what has landed so far. 0 when no such series runs or none is learned yet
-	/// (concept 08, "Glockenspiel", A349).
+	/// Returns the triggers a Liturgy of the Bell laid now would still collect from a learned series on the player and
+	/// another member: one running, less the hits landed, or one an enemy cast announces within the next GCD, in full.
+	/// One trigger a second within the bell's duration; 0 for neither (concept 08, "Glockenspiel").
 	/// </summary>
 	protected static int LiturgyTriggersLeft => HitSeries.TriggersLeft();
 

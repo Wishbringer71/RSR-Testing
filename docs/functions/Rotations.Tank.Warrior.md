@@ -27,7 +27,7 @@ Rotation "Reborn". (abgeleitet)
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | Asks in this order: InfuriatePvE, InnerReleasePvE, BerserkPvE, InfuriatePvE, OrogenyPvE, UpheavalPvE, PrimalWrathPvE, OnslaughtPvE, MoveForwardAbility(), base.AttackAbility(). | abgeleitet |
-| BloodwhettingForDefense | Whether the single-target defence casts Bloodwhetting (Raw Intuition before level 82): the one condition, read by that path and by the Nascent Flash hold, so the two cannot disagree (A226). | beschrieben |
+| BloodwhettingForDefense | Whether the single-target defence casts Bloodwhetting (Raw Intuition before level 82): the one condition, read by that path and by the Nascent Flash hold, so the two cannot disagree (A226). | 1× bestätigt |
 | BloodwhettingOrRawIntuition(out IAction?) | Asks in this order: BloodwhettingPvE, RawIntuitionPvE. | abgeleitet |
 | BurstMedicineWindow | = StatusHelper.PlayerHasStatus(true, StatusID.PrimalRendReady, StatusID.InnerRelease, StatusID.Berserk) | abgeleitet |
 | CountDownAction(float) | Returns Tomahawk at the very end of the countdown, otherwise the base choice. remainTime is in seconds. | beschrieben |
@@ -37,15 +37,15 @@ Rotation "Reborn". (abgeleitet)
 | GeneralGCD(out IAction?) | Asks in this order: ChaoticCyclonePvE, InnerChaosPvE, DecimatePvE, SteelCyclonePvE, FellCleavePvE, InnerBeastPvE, PrimalRendPvE, PrimalRuinationPvE, DecimatePvE, FellCleavePvE, SteelCyclonePvE, InnerBeastPvE, MythrilTempestPvE … | abgeleitet |
 | HasOwnArmsLengthPullRule | = true | abgeleitet |
 | HealSingleAbility(IAction, out IAction?) | Asks in this order: ShakeItOffPvE, NascentFlashCanUse(), base.HealSingleAbility(). | abgeleitet |
-| HoldShakeItOffForTankbuster() | Whether Shake It Off waits at a raidwide: while Damnation (Vengeance) runs for a tankbuster on the warrior that lands before it ends - dispelled now, the tankbuster would meet him without it -, and in a pull while one of the mitigations it … | beschrieben |
-| HoldShakeItOffInHeal() | Whether Shake It Off waits in the single-target heal: a party tool spent for one member below the heal threshold (concept 09, "Krieger: die übrige Abwehr", rule 6). | beschrieben |
+| HoldShakeItOffForTankbuster() | Returns whether Shake It Off waits at a raidwide: while the tankbuster plan needs a mitigation it dispels, while Damnation or Vengeance runs for a tankbuster that lands before it ends, or in a pull without a boss while such a mitigation … | beschrieben |
+| HoldShakeItOffInHeal() | Whether Shake It Off waits in the single-target heal: a party tool spent for one member below the heal threshold (concept 09, "Krieger: die übrige Abwehr", rule 6). | 1× bestätigt |
 | IsBurstStatus | = !StatusHelper.PlayerWillStatusEndGCD(0, 0, false, StatusID.InnerStrength) | abgeleitet |
-| NascentFlashCanUse(out IAction?, bool, bool) | Picks a party member under the Nascent Flash threshold: by the lowest HP%, optionally healers only, or by the heal target order (concept 07). | beschrieben |
-| NascentFlashForOther(out IAction?) | Nascent Flash on another member a tankbuster is aimed at, after his own defence and Bloodwhetting, with which it shares the cooldown (concept 09, "Hilfe für das Ziel eines Tankbusters"). The Balance: "Most often on the co-tank". | beschrieben |
-| NascentFlashForTankbuster(out IAction?) | Nascent Flash on another member a tankbuster is aimed at: while he needs Bloodwhetting himself, only on a member who wins the triage, as for the heal path. | beschrieben |
-| NeedsBloodwhettingHimself() | Whether the warrior needs Bloodwhetting himself, which Nascent Flash on someone else would put on its shared cooldown (concept 09, "Krieger: Urimpuls für sich oder Urflackern für andere"). | beschrieben |
-| ProtectiveAbility(IAction, out IAction?) | The own healing below its thresholds, ahead of the burst's attack abilities (concept 03, "Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden"). | beschrieben |
-| ShakeItOffTakesNeeded() | Whether Shake It Off would dispel what the tankbuster plan cannot do without - Damnation, Vengeance, Bloodwhetting, Raw Intuition or Thrill of Battle, standing or pressed and still on its way (concept 09, K1). | beschrieben |
+| NascentFlashCanUse(out IAction?, bool, bool) | Picks a party member under the Nascent Flash threshold: by the lowest HP%, optionally healers only, or by the heal target order (concept 07). | 1× bestätigt |
+| NascentFlashForOther(out IAction?) | Nascent Flash on another member a tankbuster is aimed at, after his own defence and Bloodwhetting, with which it shares the cooldown (concept 09, "Hilfe für das Ziel eines Tankbusters"). The Balance: "Most often on the co-tank". | 1× bestätigt |
+| NascentFlashForTankbuster(out IAction?) | Nascent Flash on another member a tankbuster is aimed at: while he needs Bloodwhetting himself, only on a member who wins the triage, as for the heal path. | 1× bestätigt |
+| NeedsBloodwhettingHimself() | Whether the warrior needs Bloodwhetting himself, which Nascent Flash on someone else would put on its shared cooldown (concept 09, "Krieger: Urimpuls für sich oder Urflackern für andere"). | 1× bestätigt |
+| ProtectiveAbility(IAction, out IAction?) | The own healing below its thresholds, ahead of the burst's attack abilities (concept 03, "Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden"). | 1× bestätigt |
+| ShakeItOffTakesNeeded() | Whether Shake It Off would dispel what the tankbuster plan cannot do without - Damnation, Vengeance, Bloodwhetting, Raw Intuition or Thrill of Battle, standing or pressed and still on its way (concept 09, K1). | 1× bestätigt |
 
 ## WAR_Reborn.NascentFlashTargetStrategy
 
@@ -64,12 +64,12 @@ Base class of all Warrior rotations: Beast Gauge, Inner Release stacks, ready ch
 | AreaCombo(out IAction?) | Asks in this order: MythrilTempestPvE, OverpowerPvE. | abgeleitet |
 | AreaComboPays | = HoldsForOthersOrOutdamages(OverpowerPvE, MythrilTempestPvE, HeavySwingPvE, MaimPvE, StormsPathPvE) | abgeleitet |
 | BeastGauge | = JobGauge.BeastGauge | abgeleitet |
-| BerserkStacks | Holds the remaining amount of Berserk stacks | beschrieben |
+| BerserkStacks | Holds the remaining amount of Berserk stacks | 1× bestätigt |
 | ChaoticCyclonePvEReady | = Service.GetAdjustedActionId(ActionID.DecimatePvE) == ActionID.ChaoticCyclonePvE | abgeleitet |
 | DisplayBaseStatus() | Draws the Warrior's debug lines: Inner Release and Berserk stacks, Beast Gauge, Onslaught charges and which follow-up actions are ready. | beschrieben |
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: HolmgangPvE, base.EmergencyAbility(). | abgeleitet |
 | InnerChaosPvEeady | = Service.GetAdjustedActionId(ActionID.FellCleavePvE) == ActionID.InnerChaosPvE | abgeleitet |
-| InnerReleaseStacks | Holds the remaining amount of InnerRelease stacks | beschrieben |
+| InnerReleaseStacks | Holds the remaining amount of InnerRelease stacks | 1× bestätigt |
 | Invulnerability | = HolmgangPvE | abgeleitet |
 | IsBursting() | = StatusHelper.PlayerHasStatus(true, StatusID.SurgingTempest) | abgeleitet |
 | MedicineType | = MedicineType.Strength | abgeleitet |
@@ -118,9 +118,9 @@ Base class of all Warrior rotations: Beast Gauge, Inner Release stacks, ready ch
 | ModifyVengeancePvE(ref ActionSetting) | Settings of the action VengeancePvE: sets StatusProvide, IsFriendly. | abgeleitet |
 | MoveForwardAbility(IAction, out IAction?) | Asks in this order: OnslaughtPvE, base.MoveForwardAbility(). | abgeleitet |
 | MoveForwardGCD(out IAction?) | Asks in this order: PrimalRendPvE, base.MoveForwardGCD(). | abgeleitet |
-| NoRoomForAreaCombo | Every stack of Inner Release or Berserk is one spender or one critical direct hit. | beschrieben |
+| NoRoomForAreaCombo | True when a stack of Inner Release or Berserk would be lost if another GCD went in between: the time left is no longer than its stacks need, one GCD each. False while stacks stand with time to spare. | beschrieben |
 | OnslaughtMax | = EnhancedOnslaughtTrait.EnoughLevel ? (byte)3 : (byte)2 | abgeleitet |
 | PrimalRuinationPvEReady | = Service.GetAdjustedActionId(ActionID.PrimalRendPvE) == ActionID.PrimalRuinationPvE | abgeleitet |
 | PrimalWrathPvEReady | = Service.GetAdjustedActionId(ActionID.InnerReleasePvE) == ActionID.PrimalWrathPvE | abgeleitet |
-| ProvokeGCD(out IAction?) | Concept 02, "Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt" (A1035). | beschrieben |
+| ProvokeGCD(out IAction?) | Offers Tomahawk on an enemy that attacks a member who is no tank while Provoke does not come back within this GCD. False without the tank stance, in PvP, without an enemy to provoke, or where the area combo fetches that enemy. | beschrieben |
 | TankStance | = DefiancePvE | abgeleitet |

@@ -14,7 +14,7 @@ Gives the display texts of state and special commands in the chosen language, fo
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| StateName(StateCommandType) | The names the state and control windows show, so the server bar and the toast say the same word. | beschrieben |
+| StateName(StateCommandType) | The names the state and control windows show, so the server bar and the toast say the same word. | 1× bestätigt |
 | ToSpecialString(SpecialCommandType) | Returns the short translated label of a special command, as shown with its remaining time; an unknown value gives its enum name. | beschrieben |
 | ToStateString(StateCommandType) | Returns the display name of the state; for Auto and Target Only the current targeting type follows in brackets. | beschrieben |
 
@@ -35,7 +35,7 @@ Handles the plugin's chat commands and what they set off: switching state and sp
 | CanDoAnAction(bool) | True when the next action may be pressed now. | beschrieben |
 | CapturePulseSlots(IAction) | Finds the hotbar slots showing the action and stores them for the pulse. Returns false when there are none, KeyboardNoise is off, a pulse is still running, the action is no BaseAction or the search fails. | beschrieben |
 | CollectHostileTargetObjectIds() | Returns the ids of everything a known enemy is targeting. The set is shared and refilled on every call, so a caller must not keep it. | beschrieben |
-| CriticalMemberName() | The player or a party member in the heal chain's critical class (concept 07). | beschrieben |
+| CriticalMemberName() | The player or a party member in the heal chain's critical class (concept 07). | 1× bestätigt |
 | CycleStateAuto() | Switches Auto on and off: from off or Manual to Auto, from any other running state to Off. In a PvP area with PvpStateControl it starts the PvP state instead. | beschrieben |
 | CycleStateManual() | Switches Manual on and off: from Manual to Off, from every other state to Manual. In a PvP area with PvpStateControl it starts the PvP state instead. | beschrieben |
 | CycleStateManualAuto() | Switches Manual and Auto on command: from off to Manual, from Manual to Auto, from any other running state to Manual. In a PvP area with PvpStateControl it starts the PvP state instead. | beschrieben |
@@ -64,11 +64,11 @@ Handles the plugin's chat commands and what they set off: switching state and sp
 | GetCommandableActions() | Returns the actions of the current rotation, then those of the duty rotation, without duplicates; only PvP actions in PvP and only PvE actions outside it, while items are always included. | beschrieben |
 | GetCommandStr(Enum, string) | Returns the chat line that runs the command: the plugin's command, the enum name and, if given, the extra text. | beschrieben |
 | HandleTargetingTypesCommand(string?) | Changes the TargetingTypes list by add, remove or removeall and prints the result to chat. Saves the config afterwards, even when the word was not recognised; without any text it only prints an error. | beschrieben |
-| MaySpendRaiseProtection(IAction) | The raise protection (Transcendent) ends with the first action begun - a cast at its start, an instant, an item (measured in ten days of logs). | beschrieben |
+| MaySpendRaiseProtection(IAction) | Decides in combat whether an action may end the raise protection: a heal or defence chosen as such or an HP potion, when an announced hit on the player lands only after it or a member is about to die; a raise of another always; none while … | beschrieben |
 | OnCommand(string, string) | DoOneCommand(arguments ?? string.Empty); | abgeleitet |
 | PulseAction(int) | Pulses the stored hotbar slots, with a sound, and schedules the next pulse after a random clicking delay in seconds. Ends the series at 0 remaining, when the commands are disabled or on an error, which shows a system warning. | beschrieben |
 | PulseSimulation() | Starts a series of two or three pulses on the stored hotbar slots and marks it as running. | beschrieben |
-| RaisesAnother(IAction) | A raise, the feather, or the Swiftcast pressed for a raise. | beschrieben |
+| RaisesAnother(IAction) | A raise, the feather, or the Swiftcast pressed for a raise. | 1× bestätigt |
 | RandomSeconds(float, float) | = TimeSpan.FromSeconds(Math.Min(min, max) + (random.NextDouble() \* Math.Abs(max - min))) | abgeleitet |
 | RemoveTargetingType(string?) | Removes the named targeting type from the list and reports to chat, also when it was not in it; an unknown name gives a chat error. Saving is left to the caller. | beschrieben |
 | ResetSpecial() | DoSpecialCommandType(SpecialCommandType.EndSpecial, false); | abgeleitet |
@@ -76,7 +76,7 @@ Handles the plugin's chat commands and what they set off: switching state and sp
 | SetStateCommandType(StateCommandType) | Switches to exactly the given state, without toggling or changing the targeting type; a duty replay turns it into Off and a PvP area with PvpStateControl into PvP. | beschrieben |
 | SetTargetingIndex(int) | Selects an entry of the TargetingTypes list, wrapping an index out of range, and does nothing when the list is empty. While Auto or Target Only runs, applies that state again so the choice takes effect at once. | beschrieben |
 | SetTargetWithDelay(IBattleChara?) | Makes the candidate the target, at once or after a random time from TargetDelay in seconds. | beschrieben |
-| State() | Empty until the first change of state: named at load, "Off" would stay in the language of that moment. | beschrieben |
+| State() | Returns the text of the current state, or the name of Off in the language of the moment while no change of state has set one yet; never empty. | beschrieben |
 | SwitchTargetForAction(IAction?) | Makes the action's target the player's target, except for sleeps and the player himself; friends only with SwitchTargetFriendly2. | beschrieben |
 | ToggleActionCommand(string) | Enables or disables an action or item by its name, longest names tried first; a following true or false sets it, anything else toggles. An unknown name does nothing and gives no message. | beschrieben |
 | TryConvertValue(Type, string?, out object?) | Converts chat text to the type of a setting: enum by name or number, vectors, finite floats in invariant or local notation, everything else through Convert.ChangeType. False, never an exception, when it cannot. | beschrieben |

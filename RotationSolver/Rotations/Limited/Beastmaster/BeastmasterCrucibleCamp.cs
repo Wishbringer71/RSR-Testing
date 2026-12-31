@@ -79,11 +79,10 @@ public partial class BeastmasterRotation
 	private static (int Position, bool Select, int Before, DateTime At)? _campsiteClick;
 
 	/// <summary>
-	/// K10: with the campsite window open, one click a time toward the pick: the number of familiars that brings them the
-	/// most HP while the player's HP after the rest still carry the heaviest way to the next campsite (A661) - full HP where
-	/// a fight on those ways was never measured -, and for it the standing, unfed familiars not at full HP with the smallest
-	/// share of their HP. Never presses rest. Called every frame from the update; <paramref name="pick"/> is the rotation's
-	/// setting.
+	/// Clicks toward the campsite pick, one at a time: as many familiars as gain most while your HP after the rest
+	/// carry the way to the next campsite; those the final fight needs first, then most gain, then least HP; fed ones
+	/// only where it pays. Picks none while the no-rest bonus stands and no rest is needed; stops once you change it.
+	/// Never rests.
 	/// </summary>
 	internal static unsafe void FollowCampsite(bool pick)
 	{
@@ -540,6 +539,11 @@ public partial class BeastmasterRotation
 	// The rest prompt, while the campsite window is open: the share it offers for the familiars selected now, of which
 	// <paramref name="filling"/> a rest fills (A669: taken as not sharing the whole - the smaller whole). True while a prompt
 	// is open over the window.
+	/// <summary>
+	/// Returns whether a prompt is open over the campsite window. From a rest prompt it learns the campsite's whole
+	/// from the share offered for the familiars selected (those a rest fills taken as not sharing), stores the smallest
+	/// per board, and marks that a rest was offered, which ends the no-rest bonus.
+	/// </summary>
 	private static unsafe bool ReadOfferedShare(int familiars, int filling)
 	{
 		var prompt = (AddonSelectYesno*)Svc.GameGui.GetAddonByName("SelectYesno").Address;

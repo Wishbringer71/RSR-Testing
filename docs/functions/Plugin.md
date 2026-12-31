@@ -37,7 +37,7 @@ Stands for the plugin itself: Dalamud creates, loads and disposes it, and it own
 | ShowChangelogIfUpdated() | \_updateNotesWindow?.OpenIfUpdated(); | abgeleitet |
 | ShowConfigWindow(MainWindowTab?) | Opens the main window, restores it if minimised and, if one is given, switches to a tab. | beschrieben |
 | ShowFirstStartTutorialIfNeeded() | \_firstStartTutorialWindow?.OpenIfFirstStart(); | abgeleitet |
-| ShowStateControlWindow(bool) | Writes the player's choice for the State window; the window follows its setting (A1597). | beschrieben |
+| ShowStateControlWindow(bool) | Writes the player's choice for the State window; the window follows its setting (A1597). | 1× bestätigt |
 | ToggleStateControlWindow() | Toggles the state control window by its stored setting; a minimised one is restored on the next draw instead. | beschrieben |
 | UpdateActionTimeline(bool) | Keeps the action timeline running and its window open while ShowActionTimelineWindow is on, limited by the options for active state and combat. With the option off, the window closes and the recorded actions are discarded. | beschrieben |
 | UpdateConfig() | = ConfigStore.Instance?.Update(ImGui.IsAnyItemActive()) | abgeleitet |

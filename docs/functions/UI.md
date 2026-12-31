@@ -14,7 +14,7 @@ Adds an entry to the game's context menu of action windows that enables or disab
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddActionMenu(IMenuOpenedArgs) | TODO: Cleanup when the enable/disable is available The primary issue is that HoveredActionChanged is not triggered when you are no longer hovering a valid action, unlike HoverItemChanged. | beschrieben |
+| AddActionMenu(IMenuOpenedArgs) | Adds an entry to the context menu of the action window that enables or disables the hovered action in RSR and saves the settings on click. | beschrieben |
 | Dispose() | Unhooks the context menu and the hover events and forgets the hovered action; does nothing when not initialized. | beschrieben |
 | Init() | Hooks the context menu and the game's hover events; does nothing when already initialized. | beschrieben |
 | OnHoveredActionChanged(object?, HoveredAction) | Remembers the hovered action for the context menu entry; cleared when ShowContext is off, no player is there, or the hovered thing is not a plain action or cannot be built. | beschrieben |
@@ -29,7 +29,7 @@ Draws RSR actions as clickable icons with an optional cooldown display. (beschri
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Draw(string, IAction?, float, bool, string?) | Draws the action's icon as a button and returns whether it was clicked. A null action gives an empty icon, too low a level a locked look; without a tooltip text the action's name is shown. | beschrieben |
-| DrawOnControlWindow(string, IAction?, float) | The icon of the Control window: its cooldown as RebornMaterial draws it, or as the game's hotbars do under "Use the game's cooldown overlay" (concept 03, "Hilfsfenster", A1299). | beschrieben |
+| DrawOnControlWindow(string, IAction?, float) | The icon of the Control window: its cooldown as RebornMaterial draws it, or as the game's hotbars do under "Use the game's cooldown overlay" (concept 03, "Hilfsfenster", A1299). | 1× bestätigt |
 | ToM3(ICooldown) | = new M3Cooldown(cooldown.IsCoolingDown, cooldown.RecastTimeOneChargeRaw, cooldown.RecastTimeElapsedRaw, cooldown.CurrentCharges, cooldown.MaxCharges) | abgeleitet |
 
 ## CollapsingHeaderGroup
@@ -46,11 +46,11 @@ Holds a list of titled sections drawn as expandable cards, of which at most one 
 | IconOf(string) | Returns the icon registered for a header title in the language shown now; the default icon value when none is registered. | beschrieben |
 | OpenHeaderByTitle(string?, bool) | Opens the first section whose current title equals the given one, closing the other; without a match, or with an empty title, nothing changes. | beschrieben |
 | SetHeaderIcon(Func\<string\>, FontAwesomeIcon) | \_icons.Add((title, icon)); | abgeleitet |
-| SetHeaderIcon(string, FontAwesomeIcon) | For a title that is the same in every language. | beschrieben |
+| SetHeaderIcon(string, FontAwesomeIcon) | For a title that is the same in every language. | 1× bestätigt |
 
 ## DiagnosticsWindow
 
-The fork's diagnostic lines, where they can be read during a fight. They used to live only in the configuration window - the AoE store and the last rated hit in the list tab, the potion reason in the action detail behind Debug Mode, the rotation's own status in the rotation tab - and nobody has that window open while fighting. A line that is only visible when the fight is over is a later evaluation, not a decision in the fight; this window shows the same lines while the decision is being made. (beschrieben)
+The fork's diagnostic lines, where they can be read during a fight. They used to live only in the configuration window - the AoE store and the last rated hit in the list tab, the potion reason in the action detail behind Debug Mode, the rotation's own status in the rotation tab - and nobody has that window open while fighting. A line that is only visible when the fight is over is a later evaluation, not a decision in the fight; this window shows the same lines while the decision is being made. (1× bestätigt)
 
 [DiagnosticsWindow.cs](../../RotationSolver/UI/DiagnosticsWindow.cs)
 
@@ -108,16 +108,16 @@ Shows tooltips at the mouse in a borderless window of its own; nothing is shown 
 
 ## ReadableText
 
-The readable line length of RSR's text, in one place for windows and tooltips (concept 03, "Hilfsfenster", A654): a text of up to LongestSingleLine characters stays on one line, a longer one breaks at LineMeasure, and a window never sets one narrower than ShortestLine. Characters are those of the text itself - its width over its length, paragraph by paragraph - so no character width is assumed. (beschrieben)
+The readable line length of RSR's text, in one place for windows and tooltips (concept 03, "Hilfsfenster", A654): a text of up to LongestSingleLine characters stays on one line, a longer one breaks at LineMeasure, and a window never sets one narrower than ShortestLine. Characters are those of the text itself - its width over its length, paragraph by paragraph - so no character width is assumed. (1× bestätigt)
 
 [ReadableText.cs](../../RotationSolver/UI/ReadableText.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Column(string) | The width, in pixels of the current font, the text takes at its readable line length. | beschrieben |
-| Draw(string) | The text, broken at its readable line length from where it starts. The break comes from the text, not from the window's edge, so a window that sizes itself to its content (a tooltip) grows with it instead of shrinking it. | beschrieben |
-| Shortest(string) | The width below which the text's lines would get shorter than readable. | beschrieben |
-| Widest(string, int, int) | Per paragraph: its whole width up to single characters, else measure of them. | beschrieben |
+| Column(string) | The width, in pixels of the current font, the text takes at its readable line length. | 1× bestätigt |
+| Draw(string) | The text, broken at its readable line length from where it starts. The break comes from the text, not from the window's edge, so a window that sizes itself to its content (a tooltip) grows with it instead of shrinking it. | 1× bestätigt |
+| Shortest(string) | The width below which the text's lines would get shorter than readable. | 1× bestätigt |
+| Widest(string, int, int) | Per paragraph: its whole width up to single characters, else measure of them. | 1× bestätigt |
 
 ## SearchableCollection
 
@@ -145,7 +145,7 @@ Holds one setting of the main window: its UI attribute, with filter, section, or
 
 ## WindowCloseButton
 
-Lets the close button in a window's title bar close it for good. The plugin sets IsOpen from the window's show setting on every framework update (RotationSolverPlugin.UpdateDisplayWindow), so the X closed the window for one frame and the next update opened it again: it could only be closed from the settings. Dalamud sets IsOpen to false for the X, Escape and the gamepad back button while it draws the window, and calls PostDraw after that in the same frame (WindowHost.Draw). The plugin closes windows from the framework update instead, and a closed window is not drawn, so PostDraw never sees that case. The window does not listen to Escape (RespectCloseHotkey is false), and the back button, which has no such switch, is left out here: what remains is the X, and the setting follows it. The other two belong to the game and only have to hit a window that still has the focus (A1597). (beschrieben)
+Lets the close button in a window's title bar close it for good. The plugin sets IsOpen from the window's show setting on every framework update (RotationSolverPlugin.UpdateDisplayWindow), so the X closed the window for one frame and the next update opened it again: it could only be closed from the settings. Dalamud sets IsOpen to false for the X, Escape and the gamepad back button while it draws the window, and calls PostDraw after that in the same frame (WindowHost.Draw). The plugin closes windows from the framework update instead, and a closed window is not drawn, so PostDraw never sees that case. The window does not listen to Escape (RespectCloseHotkey is false), and the back button, which has no such switch, is left out here: what remains is the X, and the setting follows it. The other two belong to the game and only have to hit a window that still has the focus (A1597). (1× bestätigt)
 
 [WindowCloseButton.cs](../../RotationSolver/UI/WindowCloseButton.cs)
 

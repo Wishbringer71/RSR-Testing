@@ -211,10 +211,10 @@ internal static partial class HealReduction
 	}
 
 	/// <summary>
-	/// The player's own heal reached several members: the share that reached each bearer of a lowering status against the
-	/// smallest of the same kind, critical or not, on the members carrying none, into that status's figure. With
-	/// <paramref name="heal"/> - the action healed and struck nobody, so the amount is that of a heal and not of its damage -
-	/// also what arrived at each bearer. Effect handler, game thread.
+	/// Records the player's own heal on one or several members: the share that reached each bearer of a lowering status
+	/// against the smallest of the same kind, critical or not, on members without one, into that status's figure. With
+	/// heal (nobody was struck) also what the action heals in full, the strongest heal, and what arrived at each
+	/// bearer.
 	/// </summary>
 	internal static void RecordOwnHeal(uint action, IReadOnlyList<(ulong Target, uint Amount, bool Critical)> heals, bool heal)
 	{

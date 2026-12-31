@@ -21,16 +21,16 @@
 {"k":"RDM_Reborn.CountDownAction(float)","c":"ee9c1ba4713b","x":"Returns Veraero once the countdown is down to its cast time plus lead; before that, or when it cannot be cast, the base's choice.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RedMageRotation","c":"4e63828291fc","x":"Base of the Red Mage rotations: exposes both mana gauges, mana stacks and own statuses, names Verraise as the resurrection, works out the mana wanted for the melee combo, and sets the use conditions of the Red Mage actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RedMageRotation.DisplayBaseStatus()","c":"04932bd61be1","x":"Draws both mana gauges, mana stacks, Embolden's cooldown and the mana thresholds of the melee combo as ImGui text.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RedMageRotation.EnoughManaComboNoPooling","c":"0da7ce2f005d","t":"aea2fb37b275","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RedMageRotation.EnoughManaComboPooling","c":"e53c29f16227","t":"aea2fb37b275","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RedMageRotation.EnoughManaComboNoPooling","c":"0da7ce2f005d","t":"aea2fb37b275","x":"True while Magicked Swordplay is up or both gauges reach ManaNeededNoPooling, one threshold for both colours: the cost of the combo, more while Embolden is still to come.","why":"No asymmetric pooling here: both colours are held against the same ManaNeededNoPooling, RedMageRotation.cs:205","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"RedMageRotation.EnoughManaComboPooling","c":"e53c29f16227","t":"aea2fb37b275","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"RedMageRotation.IsInMeleeCombo","c":"1ec4df4a9bb5","x":"True when the last combo action still has a follow-up at this level: Zwerchhau and Redoublement also need the mana or Magicked Swordplay, then Verholy or Verflare, Scorch and Resolution.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RedMageRotation.ManaHeldForEmbolden(int)","c":"f331c4f51fcd","t":"d325660e5ef8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RedMageRotation.ManaNeeded()","c":"6cc4e4a1d83d","t":"42e6fd513c74","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RedMageRotation.ManaHeldForEmbolden(int)","c":"f331c4f51fcd","t":"d325660e5ef8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"RedMageRotation.ManaNeeded()","c":"6cc4e4a1d83d","t":"42e6fd513c74","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"RedMageRotation.ManaNeededBlack()","c":"914941266524","t":"44bd1e525fef","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"RedMageRotation.ManaNeededNoPooling()","c":"6af1f2cae568","x":"Returns the mana per color from which the melee combo goes: its cost at the current level, or more while Embolden is still to come, up to the point where both gauges would overflow before it returns.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RedMageRotation.ManaNeededWhite()","c":"54bfa522c15f","t":"cda789869c33","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RedMageRotation.ModifySouthernCrossPvP(ref ActionSetting)","c":"60752d45ca6b","t":"27f1e36f7967","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RedMageRotation.MoreWhiteMana","c":"5be5aa61299c","t":"78440682ce12","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RedMageRotation.ManaNeededWhite()","c":"54bfa522c15f","t":"cda789869c33","x":"Returns the white mana asked for before the melee combo: 20 before Zwerchhau, 35 before Redoublement, 50 before Embolden. With Embolden 50 while it is up, 60 with more than 80 s left until it returns, 50 down to 30 s, and 92 in the last 30 s (black asks 81).","why":"\"Pools to 42|31\" and the fallbacks do not match: it returns 92 near Embolden and 60 far from it, RedMageRotation.cs:126-137","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"RedMageRotation.ModifySouthernCrossPvP(ref ActionSetting)","c":"60752d45ca6b","t":"35a1e86d8271","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"RedMageRotation.MoreWhiteMana","c":"5be5aa61299c","t":"78440682ce12","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"RedMageRotation.VerEndsFirst","c":"e48ab98c3bf7","x":"Names which proc runs out first, \"VerStone\" or \"VerFire\", or \"Equal\" for the same time left; null unless both are up.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RedMageRotation.VerFireTime","c":"6014ca75253f","t":"dabe12162cf8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RedMageRotation.VerStoneTime","c":"f94b49f6b137","t":"6ffe18d68a06","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RedMageRotation.VerFireTime","c":"6014ca75253f","t":"dabe12162cf8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"RedMageRotation.VerStoneTime","c":"f94b49f6b137","t":"6ffe18d68a06","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}

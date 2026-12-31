@@ -28,34 +28,34 @@
 {"k":"BeirutaNIN.SuitonDef","c":"ce714b59e6be","x":"Recipe for Suiton: Ten, Chi, Jin, then the cast. Built anew on every read.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.TryQueueBurstPrepSuitonOrHuton(bool)","c":"355f56488e12","x":"Queues Huton (with hutonAoe) or Suiton to open Kunai's Bane or Trick Attack, when that preparation is due and a mudra charge is left. Returns whether one was queued; it presses nothing.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.TryQueueDisengageFallbackNinjutsu(bool)","c":"6da58b085875","x":"Queues Katon or Raiton while the target is beyond the configured distance, with burst on, after the opening and without Kassatsu, Ten Chi Jin or pending burst preparation. Returns whether one was queued.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"NIN_Reborn.AttackAbility(IAction, out IAction?)","c":"17e6db2c7d65","t":"5d148d9adb4e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"NIN_Reborn.AttackAbility(IAction, out IAction?)","c":"17e6db2c7d65","t":"5d148d9adb4e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.BurstMedicineWindow","c":"af38b105d498","t":"1488b299c9d4","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
-{"k":"NIN_Reborn.ChoiceNinjutsu()","c":"fad1cb25c210","t":"65c7b8f0caa0","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"NIN_Reborn.ClearNinjutsu()","c":"00cb56dd6992","t":"ca0811ca6759","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"NIN_Reborn.CountDownAction(float)","c":"e97d010b2b4c","t":"64f35c3d0290","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"NIN_Reborn.ChoiceNinjutsu()","c":"fad1cb25c210","t":"65c7b8f0caa0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NIN_Reborn.ClearNinjutsu()","c":"00cb56dd6992","t":"ca0811ca6759","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NIN_Reborn.CountDownAction(float)","c":"e97d010b2b4c","t":"64f35c3d0290","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.DisplayRotationStatus()","c":"0bd86e243f8b","x":"Draws the ninjutsu state for the diagnostics display: the aim cleared last, the current aim and the action the Ninjutsu button shows now.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"NIN_Reborn.EmergencyAbility(IAction, out IAction?)","c":"8cb790b72c28","t":"c73671b4bec9","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"NIN_Reborn.EmergencyAbility(IAction, out IAction?)","c":"8cb790b72c28","t":"c73671b4bec9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.HoldEnhancedKassatsu","c":"db42948ae403","x":"True while an enhanced Kassatsu ninjutsu waits for Trick Attack or Kunai's Bane: no mudra under way, Kassatsu lasts at least two more GCDs and the trick comes back before Kassatsu runs out. Does not check that Kassatsu is up.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"NIN_Reborn.MoveForwardGCD(out IAction?)","c":"b64477cdf135","t":"0e10b4a007c8","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"NIN_Reborn.MoveForwardGCD(out IAction?)","c":"b64477cdf135","t":"0e10b4a007c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.OnFrameUpdate()","c":"9c2847f86ee4","x":"Keeps the ninjutsu aim current each frame: clears it when the ninjutsu went out, failed as Rabbit Medium, lost Kassatsu or combat ended, and chooses a new one with enemies in maximum range (out of combat only with CombatMudra and full mudra charges).","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"NIN_Reborn.SetNinjutsu(IBaseAction)","c":"cd4f4a58b99d","x":"Sets the ninjutsu to aim for and forgets the last sent step when the aim changes; ignored for null, during Rabbit Medium and while mudras for an existing aim are already under way.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"NIN_Reborn.TrickComes","c":"cd7376f1cfbf","t":"f81bc47fab5e","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"NIN_Reborn.TrickWaits","c":"3b5d37910a9b","t":"0fb44c384dc9","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"NIN_Reborn.TrickComes","c":"cd7376f1cfbf","t":"f81bc47fab5e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NIN_Reborn.TrickWaits","c":"3b5d37910a9b","t":"0fb44c384dc9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.TryUseAction(IAction)","c":"09f14dac730f","x":"Sends the action to the game; for a mudra or the aimed ninjutsu it returns false without sending while the same step is still waiting for the game's answer, and records step, time and ninjutsu stage of each successful press.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"NinjaRotation","c":"373e90728f7e","t":"e84e42c1f183","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"NinjaRotation","c":"373e90728f7e","t":"e84e42c1f183","x":"Provides the Ninja base for rotations: gauge values, mudra and replaced-action checks, area against single-target choices by potency, and the settings of its PvE and PvP actions.","why":"Text describes only the PvP partial, not the class, NinjaRotation.cs:5","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"NinjaRotation.DisplayBaseStatus()","c":"8db9a29493d8","x":"Draws the Ninja's debug lines: Ninki, Kazematoi, burst windows, Raiju stacks and which ninjutsu and follow-up actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"NinjaRotation.DotonOutlived","c":"cbd1ea956165","t":"623fa0154ab8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"NinjaRotation.FumaShurikenPays(out IAction?)","c":"ac623378f509","t":"4fd2ffb823c0","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"NinjaRotation.GokaOutdamagesHyosho(bool)","c":"574cdf6a6824","t":"7b96821ebd17","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"NinjaRotation.HasJin","c":"a5440d579d6f","t":"11ae026b01ea","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"NinjaRotation.HellfrogOutdamagesBhavacakra(int)","c":"9a7f9445548f","t":"7061eb3b6ee2","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"NinjaRotation.InMug","c":"8c08a03a4fc4","t":"71ee290e85c4","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"NinjaRotation.DotonOutlived","c":"cbd1ea956165","t":"623fa0154ab8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.FumaShurikenPays(out IAction?)","c":"ac623378f509","t":"4fd2ffb823c0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.GokaOutdamagesHyosho(bool)","c":"574cdf6a6824","t":"7b96821ebd17","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.HasJin","c":"a5440d579d6f","t":"11ae026b01ea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.HellfrogOutdamagesBhavacakra(int)","c":"9a7f9445548f","t":"7061eb3b6ee2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.InMug","c":"8c08a03a4fc4","t":"71ee290e85c4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NinjaRotation.InTrickAttack","c":"b288f30e6162","t":"40d4729b0b50","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"NinjaRotation.IsBursting()","c":"bafac3dbcbb1","x":"Returns true while InTrickAttack holds, the window after Trick Attack or Kunai's Bane; read by the phantom actions as the job's burst window.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"NinjaRotation.Kazematoi","c":"c0b962751b40","t":"beacd56dc708","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"NinjaRotation.Kazematoi","c":"c0b962751b40","t":"beacd56dc708","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NinjaRotation.NinjaRotation()","c":"d5f77ca62d75","x":"Assigns each ninjutsu the mudra sequence that leads to it; the two Kassatsu ninjutsu use the Kassatsu versions of the mudras from the first step.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"NinjaRotation.NinjutsuPvP(out IAction?)","c":"23afc72f1561","t":"9d6988e120c6","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"NinjaRotation.Ninki","c":"53640756aef9","t":"d3fd020eeb80","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"NinjaRotation.NoNinjutsu","c":"bba5a0f705bc","t":"913607960345","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"NinjaRotation.RaijuStacks","c":"f86538fb62c1","t":"6d2bd3644977","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"NinjaRotation.NinjutsuPvP(out IAction?)","c":"23afc72f1561","t":"9d6988e120c6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.Ninki","c":"53640756aef9","t":"d3fd020eeb80","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.NoNinjutsu","c":"bba5a0f705bc","t":"913607960345","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.RaijuStacks","c":"f86538fb62c1","t":"6d2bd3644977","x":"Returns the remaining Raiju Ready stacks; 3 while the status is only just being applied.","why":"Says Delirium; it reads StatusID.RaijuReady, NinjaRotation.cs:53","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"NinjaRotation.ShadowWalkerNeeded","c":"1029e79e9270","t":"aff25a77fa29","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}

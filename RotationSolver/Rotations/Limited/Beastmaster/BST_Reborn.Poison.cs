@@ -64,6 +64,11 @@ public sealed partial class BST_Reborn
 
 	// Whether the poison felled the familiar this rule sent off after all: a tick that took at least what it had last. That it reads
 	// as dead says nothing - every familiar does from being sent off until it is gone (A637).
+	/// <summary>
+	/// Follows the familiar the poison rule sent off: notes whether a tick took at least the HP it had last and, once
+	/// it is gone, sends the next one off a GCD earlier if the poison felled it. That it reads as dead proves nothing.
+	/// Drops the watch when the retreat was not used and is no longer due.
+	/// </summary>
 	private static void CheckPoisonRetreat(bool leaving)
 	{
 		if (_poisonSent == BeastmasterPet.None)

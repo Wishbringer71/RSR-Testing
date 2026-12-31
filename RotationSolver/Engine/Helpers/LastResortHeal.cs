@@ -111,7 +111,10 @@ internal static class LastResortHeal
 		_freed.Clear();
 	}
 
-	/// <summary>Whether a member under the raise protection attacked: his own action, landing while its window is kept.</summary>
+	/// <summary>
+	/// Notes that a member attacked under the raise protection: an own action with a stated damage potency, landing
+	/// while his window is kept, so RaiseWindowLeft keeps the window until its natural end. Returns nothing.
+	/// </summary>
 	internal static void ObserveAction(ActionEffectSet set)
 	{
 		if (_raiseWindowEnds.Count > 0 && set.Source is { } source && set.Action is { } action

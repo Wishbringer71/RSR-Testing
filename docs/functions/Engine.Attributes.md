@@ -14,7 +14,7 @@ Marks a colour setting that may keep its alpha value; without it the colour is m
 
 ## AssemblyLinkAttribute
 
-An attribute to add the help and support link. (beschrieben)
+An attribute to add the help and support link. (1× bestätigt)
 
 [AssemblyLinkAttribute.cs](../../RotationSolver/Engine/Attributes/AssemblyLinkAttribute.cs)
 
@@ -32,23 +32,23 @@ Declares one node of the settings file on the settings class: its lowercase key,
 
 ## ConfigUnitType
 
-The config unit type. (beschrieben)
+The config unit type. (1× bestätigt)
 
 [RangeAttribute.cs](../../RotationSolver/Engine/Attributes/RangeAttribute.cs)
 
 ## DutyTerritoryAttribute
 
-The duty territory attribute. which contains the (beschrieben)
+Marks a duty rotation class with the ids of the territories it is for; RotationUpdater reads them to pick the rotation of the current duty. (beschrieben)
 
 [DutyTerritoryAttribute.cs](../../RotationSolver/Engine/Attributes/DutyTerritoryAttribute.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| TerritoryIds | The terriotry ids. | beschrieben |
+| TerritoryIds | The terriotry ids. | 1× bestätigt |
 
 ## ExtraRotationAttribute
 
-Tag for rotations that are 3rd party (Extra). (beschrieben)
+Tag for rotations that are 3rd party (Extra). (1× bestätigt)
 
 [ExtraRotationAttribute.cs](../../RotationSolver/Engine/Attributes/ExtraRotationAttribute.cs)
 
@@ -126,27 +126,27 @@ Marks a property of the settings class that the settings schema leaves out. (bes
 
 ## RangeAttribute
 
-The range of the configs. (beschrieben)
+The range of the configs. (1× bestätigt)
 
 [RangeAttribute.cs](../../RotationSolver/Engine/Attributes/RangeAttribute.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| MaxValue | Max Value | beschrieben |
-| MinValue | Min Value | beschrieben |
-| Speed | Speed | beschrieben |
-| UnitType | The unit type. | beschrieben |
+| MaxValue | Max Value | 1× bestätigt |
+| MinValue | Min Value | 1× bestätigt |
+| Speed | Speed | 1× bestätigt |
+| UnitType | The unit type. | 1× bestätigt |
 
 ## RotationAttribute
 
-Your custom rotation attribute. (beschrieben)
+Your custom rotation attribute. (1× bestätigt)
 
 [RotationAttribute.cs](../../RotationSolver/Engine/Attributes/RotationAttribute.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Name | The name of this rotation. | beschrieben |
-| Type | The type of this rotation. | beschrieben |
+| Name | The name of this rotation. | 1× bestätigt |
+| Type | The type of this rotation. | 1× bestätigt |
 
 ## RotationConfigAttribute
 
@@ -156,11 +156,11 @@ Makes a rotation's property an option in the settings window: its game mode, nam
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Type | The type of this config. | beschrieben |
+| Type | The type of this config. | 1× bestätigt |
 
 ## RotationDescAttribute
 
-The description about the macro. If it tags the rotation class, it means Burst. Others mean the macro that this method belongs to. (beschrieben)
+Names the actions and an optional text behind a macro command. The command comes from the attribute with a DescType on the base method; tagged with actions only, a method inherits it by merging. On a rotation class it has no type, so the merge drops it: it does not mean Burst. (beschrieben)
 
 [RotationDescAttribute.cs](../../RotationSolver/Engine/Attributes/RotationDescAttribute.cs)
 
@@ -171,18 +171,18 @@ The description about the macro. If it tags the rotation class, it means Burst. 
 | Merge(IEnumerable\<RotationDescAttribute?\>) | Groups descriptions by kind, in the order of the kinds, leaving out nulls. | beschrieben |
 | MergeToOne(IEnumerable\<RotationDescAttribute\>) | Joins several descriptions into one: the last text and kind given, and every action once. Null when none names a kind. | beschrieben |
 | RotationDescAttribute() | Does nothing. | abgeleitet |
-| RotationDescAttribute(ActionID\[\]) | Constructor | beschrieben |
+| RotationDescAttribute(ActionID\[\]) | Constructor | 1× bestätigt |
 | RotationDescAttribute(DescType) | Type = descType; | abgeleitet |
-| RotationDescAttribute(string, ActionID\[\]) | Constructor | beschrieben |
+| RotationDescAttribute(string, ActionID\[\]) | Constructor | 1× bestätigt |
 
 ## SourceCodeAttribute
 
-The attribute for the rotation's source code link. (beschrieben)
+The attribute for the rotation's source code link. (1× bestätigt)
 
 [SourceCodeAttribute.cs](../../RotationSolver/Engine/Attributes/SourceCodeAttribute.cs)
 
 ## UIAttribute
 
-The attribute for the UI configs. Initializes a new instance of the UIAttribute class. (beschrieben)
+The attribute for the UI configs. Initializes a new instance of the UIAttribute class. (1× bestätigt)
 
 [UIAttributes.cs](../../RotationSolver/Engine/Attributes/UIAttributes.cs)

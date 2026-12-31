@@ -1,4 +1,4 @@
-{"k":"ActionTimelineManager","c":"ace264776c9d","t":"c9b918bf8fa6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ActionTimelineManager","c":"ace264776c9d","t":"c9b918bf8fa6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTimelineManager.ActionFromSelf(ActionEffectSet)","c":"c28bf2542abe","x":"Records the player's own action effects on the timeline. A GCD effect that fits a pending cast finishes that item, anything else becomes a new finished item; effects of other sources are ignored and errors are only logged.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionTimelineManager.AddItem(TimelineItem)","c":"e071119dc181","x":"Writes an item into the ring buffer; once the buffer is full it replaces the oldest one.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionTimelineManager.Cancel(TimelineItem, DateTime)","c":"e5009554eb45","x":"Marks the item as cancelled, drops its GCD time and shortens its cast time to what had run by the given time.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -18,9 +18,9 @@
 {"k":"ActionTimelineManager.UpdateCasting(DateTime)","c":"89e062ca2a82","x":"Follows the player's cast bar and adds a casting item, also to the pending casts, when a new GCD cast starts or the same one starts over. Pending casts still far from their end are cancelled then; items and non-GCD actions are ignored.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionTimelineManager.UpdateCombatState(DateTime)","c":"0c8e28f50189","x":"Notes the UTC time combat begins and, when it ends, saves the fight to a file if ActionTimelineSaveToFile is on.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionTimelineManager.WriteJson(string, TimelineExportSession)","c":"e34c48e95fbe","x":"Writes the session as indented JSON, creating the folder if needed and replacing an existing file. Returns false and logs the error when that fails.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"ExportedAction","c":"ff58ae55dda9","t":"a7fd82b9a71f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SessionInfo","c":"26dd32c1444a","t":"e68918cce3d3","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"TimelineExportSession","c":"0ec7a9855174","t":"3db0f94ca541","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"TimelineItem","c":"5b005727132e","t":"944a9ea1df29","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"TimelineItemState","c":"e3d8fd18bb0b","t":"1a7f173b2806","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"TimelineItemType","c":"b79eb982f1c0","t":"b13013e5adb2","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ExportedAction","c":"ff58ae55dda9","t":"a7fd82b9a71f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SessionInfo","c":"26dd32c1444a","t":"e68918cce3d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TimelineExportSession","c":"0ec7a9855174","t":"3db0f94ca541","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TimelineItem","c":"5b005727132e","t":"944a9ea1df29","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TimelineItemState","c":"e3d8fd18bb0b","t":"1a7f173b2806","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TimelineItemType","c":"b79eb982f1c0","t":"b13013e5adb2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}

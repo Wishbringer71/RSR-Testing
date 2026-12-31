@@ -8,7 +8,7 @@ Codeerzeuger im Bau: Einstellungen, Übersetzungen, eingebettete Rotationsdaten,
 
 ## SourceGenerators:ConditionBoolGenerator
 
-Source generator for creating properties from fields marked with the ConditionBoolAttribute. (beschrieben)
+Source generator for creating properties from fields marked with the ConditionBoolAttribute. (1× bestätigt)
 
 [ConditionBoolGenerator.cs](../../RotationSolver.SourceGenerators/ConditionBoolGenerator.cs)
 
@@ -16,7 +16,7 @@ Source generator for creating properties from fields marked with the ConditionBo
 |---|---|---|
 | Execute(SourceProductionContext, ImmutableArray\<ConditionBoolModel?\>) | Reports the warnings of faulty fields and writes one source file per containing type, with a ConditionBoolean property for each valid field that takes the field as its default. | beschrieben |
 | GenerateClassCode(string, ImmutableArray\<TypeHierarchyPart\>, List\<string\>) | Returns the source of the partial type, nested in its namespace and enclosing types, with the given property texts as members. | beschrieben |
-| Initialize(IncrementalGeneratorInitializationContext) | Initializes the incremental generator. | beschrieben |
+| Initialize(IncrementalGeneratorInitializationContext) | Initializes the incremental generator. | 1× bestätigt |
 | Transform(GeneratorAttributeSyntaxContext) | Reads one field marked with ConditionBool into a model. Returns a model carrying warning RS001 when the name is already in Pascal case or RS002 when the type is not bool, and null when the node is no field. | beschrieben |
 
 ## SourceGenerators:ConditionBoolGenerator.ConditionBoolModel
@@ -89,14 +89,14 @@ Holds what the JobChoiceConfig generator needs for one marked field: namespace, 
 
 ## SourceGenerators:JobConfigGenerator
 
-Source generator for creating job configuration properties. (beschrieben)
+Source generator for creating job configuration properties. (1× bestätigt)
 
 [JobConfigGenerator.cs](../../RotationSolver.SourceGenerators/JobConfigGenerator.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Execute(SourceProductionContext, ImmutableArray\<JobConfigModel?\>) | Reports the naming warnings and writes one source file per containing type. | beschrieben |
-| Initialize(IncrementalGeneratorInitializationContext) | Initializes the generator. | beschrieben |
+| Initialize(IncrementalGeneratorInitializationContext) | Initializes the generator. | 1× bestätigt |
 | Transform(GeneratorAttributeSyntaxContext) | Reads one field marked with JobConfig into a model. Returns a model carrying warning RS003 when the name is already in Pascal case, and null when the node is no field or its type cannot be resolved. | beschrieben |
 
 ## SourceGenerators:JobConfigGenerator.JobConfigModel
@@ -120,7 +120,7 @@ Source generator that collects every translatable text of the code, checks it ag
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddOwn(Dictionary\<string, string\>, Dictionary\<string, string\>, IReadOnlyDictionary\<string, string\>) | Lays the fork's translations over upstream's and says what is missing: a text of today without a translation, an entry whose text is gone, a placeholder or line break the translation lost. | beschrieben |
+| AddOwn(Dictionary\<string, string\>, Dictionary\<string, string\>, IReadOnlyDictionary\<string, string\>) | Lays the fork's translations over upstream's and says what is missing: a text of today without a translation, an entry whose text is gone, a placeholder or line break the translation lost. | 1× bestätigt |
 | Execute(SourceProductionContext, ImmutableArray\<EntryList\>, ImmutableArray\<EntryList\>, ImmutableArray\<EntryList\>, ImmutableArray\<LocalizationFile\>) | Parses the localization files, drops translations whose English text has changed or that equal it, lays the fork's own over them, reports invalid files, conflicts and gaps, and writes the tables. | beschrieben |
 | Extract(ISymbol) | Returns the localization entries of one symbol; an empty list when it has no text or is excluded. | beschrieben |
 | ExtractEnumMember(ISymbol) | Returns the entry of a described enum member. The first described member of an enum also brings the entries of all members without a description, so that each is collected exactly once. | beschrieben |
@@ -129,7 +129,7 @@ Source generator that collects every translatable text of the code, checks it ag
 | HasDescription(IFieldSymbol) | = field.GetAttributes().Any(static a =\> a.AttributeClass?.ToDisplayString() == LocalizationKeys.DescriptionAttribute) | abgeleitet |
 | Identifier(string) | Returns the language code with every character that is no letter or digit replaced by an underscore, for use inside a member name. | beschrieben |
 | Initialize(IncrementalGeneratorInitializationContext) | Registers the sources of texts - described enum members, UI members, rotation options, enums with localized names and window texts, without those in .g.cs files - and the JSON files, and passes them together to Execute. | beschrieben |
-| IsForkFile(string) | The fork's own translations, keyed by the English text itself (concept 24, "Übersetzungen: jeder heutige Text in jeder Sprache"). | beschrieben |
+| IsForkFile(string) | True when the file lies directly in a folder named Fork, in any letter case: it then holds the fork's own translations, keyed by the English text itself. | beschrieben |
 | IsGenerated(SyntaxNode) | = node.SyntaxTree.FilePath.EndsWith(".g.cs", StringComparison.OrdinalIgnoreCase) | abgeleitet |
 | IsLocalizationFile(string) | True for a .json file lying directly in a folder named Localization, or in one named Fork, whatever that folder's parent is; case is ignored. | beschrieben |
 | Shape(string) | Returns a comparison key of a text: its placeholders with format, sorted, followed by the number of line breaks. Two texts with the same key use the same values and lines in any order. | beschrieben |
@@ -169,25 +169,25 @@ Finds the translatable texts in the code and gives them their keys; used by the 
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddSentence(ExpressionSyntax, StringBuilder, ref int) | The key PhraseHandler builds while the plugin runs: the words, and {n} with the format of each value. Interpolated strings joined by + are one sentence to the compiler, and here too. | beschrieben |
+| AddSentence(ExpressionSyntax, StringBuilder, ref int) | The key PhraseHandler builds while the plugin runs: the words, and {n} with the format of each value. Interpolated strings joined by + are one sentence to the compiler, and here too. | 1× bestätigt |
 | Collect(ISymbol, List\<KeyValuePair\<string, string\>\>) | Adds the entries a symbol itself brings: member names of an enum with LocalizedNames, the description of an enum member, name and tooltip of a rotation option, name and description of a UI member. | beschrieben |
 | CollectAll(Compilation) | Returns all entries of the compilation, those from attributes first, then the window texts; repeated keys are not merged. | beschrieben |
-| CollectRotationConfig(ISymbol, List\<KeyValuePair\<string, string\>\>) | A rotation's options: the row's name and its note, under the class that declares the property. | beschrieben |
+| CollectRotationConfig(ISymbol, List\<KeyValuePair\<string, string\>\>) | A rotation's options: the row's name and its note, under the class that declares the property. | 1× bestätigt |
 | CollectWindowTexts(Compilation, List\<KeyValuePair\<string, string\>\>) | Adds the text of every Loc.Text and Loc.Say call in the compilation, as its own key; silently skips calls whose text cannot be read at compile time or has no words. | beschrieben |
 | FindAttribute(ISymbol, string) | Returns the first attribute of the symbol whose class has the given full name, or null; inherited attributes are not searched. | beschrieben |
 | FirstStringArgument(AttributeData?) | = attribute is { ConstructorArguments.Length: \> 0 } && attribute.ConstructorArguments\[0\].Value is string text ? text : null | abgeleitet |
 | HasAnyDescription(INamedTypeSymbol) | True when at least one member of the enum has a Description attribute; its members without one are then translated under their own name. | beschrieben |
-| HasWords(string) | A sentence of values and marks alone has no words to translate. | beschrieben |
+| HasWords(string) | A sentence of values and marks alone has no words to translate. | 1× bestätigt |
 | IsExcluded(ISymbol) | True for a symbol in the IPC namespace RotationSolver.Integrations.IPC or below it, whose texts are not translated; false in the global namespace. | beschrieben |
-| IsWindowText(SyntaxNode) | A text a window writes itself: the constant first argument of Loc.Text, or the sentence of a Loc.Say. The English text is its own key (concept 24, "Übersetzungen: jeder heutige Text in jeder Sprache"). | beschrieben |
+| IsWindowText(SyntaxNode) | True for a call written as Loc.Text(...) or Loc.Say(...) with at least one argument: a text a window writes itself, whose English text is its own key. | beschrieben |
 | Merge(IEnumerable\<KeyValuePair\<string, string\>\>, List\<string\>) | Merges the entries into a dictionary sorted by key. The first text of a key wins; a key that also occurs with a different text is added to conflicts once. | beschrieben |
 | TypeKey(INamedTypeSymbol) | = type.ContainingType == null ? type.Name : TypeKey(type.ContainingType) + "." + type.Name | abgeleitet |
 | Visit(INamespaceOrTypeSymbol, List\<KeyValuePair\<string, string\>\>) | Walks a namespace or type with everything nested in it and adds the entries of every member to the output. | beschrieben |
-| WindowText(SyntaxNode, SemanticModel) | The text of such a call, or null where nothing can be collected: the argument is no constant, and for Loc.Say no interpolated string either. | beschrieben |
+| WindowText(SyntaxNode, SemanticModel) | The text of such a call, or null where nothing can be collected: the argument is no constant, and for Loc.Say no interpolated string either. | 1× bestätigt |
 
 ## SourceGenerators:StaticCodeGenerator
 
-A source generator that generates static code for various enums and classes. (beschrieben)
+A source generator that generates static code for various enums and classes. (1× bestätigt)
 
 [StaticCodeGenerator.cs](../../RotationSolver.SourceGenerators/StaticCodeGenerator.cs)
 
@@ -202,11 +202,11 @@ A source generator that generates static code for various enums and classes. (be
 | GenerateOpCode(IncrementalGeneratorPostInitializationContext) | Adds the OpCode enum, built from the embedded opcode list, to the compilation. | beschrieben |
 | GenerateRotations(IncrementalGeneratorPostInitializationContext) | context.AddSource("BaseRotations.g.cs", "#nullable enable\\n" + Properties.Rotation.Value); | abgeleitet |
 | GenerateStatus(IncrementalGeneratorPostInitializationContext) | Adds the StatusID enum, built from the embedded status list, to the compilation. | beschrieben |
-| Initialize(IncrementalGeneratorInitializationContext) | Initializes the generator with the provided context. | beschrieben |
+| Initialize(IncrementalGeneratorInitializationContext) | Initializes the generator with the provided context. | 1× bestätigt |
 
 ## SourceGenerators:StaticStartOrderAnalyzer
 
-Refuses a start value of a static member that reads another start value of its class from another file, or from further down in the same file (RS010, concept 24, "Prüfungen der Struktur und Messung im Kampf"). Start values run in the order of the text and across partial files in the order the build lists them, which differs between Windows and Linux: read too early, a member is still null or 0, and the class throws when it is first used or works on with 0. (beschrieben)
+Refuses a start value of a static member that reads another start value of its class from another file, or from further down in the same file (RS010, concept 24, "Prüfungen der Struktur und Messung im Kampf"). Start values run in the order of the text and across partial files in the order the build lists them, which differs between Windows and Linux: read too early, a member is still null or 0, and the class throws when it is first used or works on with 0. (1× bestätigt)
 
 [StaticStartOrderAnalyzer.cs](../../RotationSolver.SourceGenerators/StaticStartOrderAnalyzer.cs)
 
@@ -218,14 +218,14 @@ Refuses a start value of a static member that reads another start value of its c
 
 ## SourceGenerators:StaticStartOrderAnalyzer.Walk
 
-What a start value reads when it runs: its own text and every method, property and constructor of this project it calls. The body of a lambda and a method handed over read only once they are called. (beschrieben)
+What a start value reads when it runs: its own text and every method, property and constructor of this project it calls. The body of a lambda and a method handed over read only once they are called. (1× bestätigt)
 
 [StaticStartOrderAnalyzer.cs](../../RotationSolver.SourceGenerators/StaticStartOrderAnalyzer.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Enter(ISymbol) | Follows the source of a called method, constructor, local function or property, once per member; does nothing for code outside this project. | beschrieben |
-| EnterInstance(INamedTypeSymbol) | The start values an instance is built with run before its constructor. | beschrieben |
+| EnterInstance(INamedTypeSymbol) | The start values an instance is built with run before its constructor. | 1× bestätigt |
 | Note(ISymbol) | Adds the member to Read when it is static and belongs to the type being checked; ignores every other member. | beschrieben |
 | Run(SyntaxNode?) | Walks the operations of a piece of code; does nothing for null or for code of another compilation. | beschrieben |
 | VisitAnonymousFunction(IAnonymousFunctionOperation) | Does nothing. | abgeleitet |
@@ -260,14 +260,14 @@ Helpers of the source generators: names and nesting of types, copied attributes,
 |---|---|---|
 | CanInstantiateWithParameterlessCtor(ITypeSymbol) | True for a class that can be created with new and no arguments: not abstract, not string, with a public or internal parameterless constructor. False for value types, arrays and type parameters. | beschrieben |
 | GetAllowedAttributes(FieldDeclarationSyntax, SemanticModel, string\[\]) | Returns the source text, arguments included, of the field's attributes whose full type name is in the given list, in written order; attributes that cannot be resolved are skipped. | beschrieben |
-| GetFullMetadataName(ISymbol?) | Gets the full metadata name of the specified symbol. The full metadata name of the symbol. | beschrieben |
+| GetFullMetadataName(ISymbol?) | Returns the fully qualified display name, without global::, of the symbol if it is a type, otherwise of the type that contains it; empty for null, a namespace or a symbol outside a type. | beschrieben |
 | GetFullyQualifiedTypeName(ITypeSymbol) | = typeSymbol.ToDisplayString(FullyQualifiedWithNullabilityFormat) | abgeleitet |
 | GetNamespaceDisplay(INamedTypeSymbol) | = containingType.ContainingNamespace is { IsGlobalNamespace: false } ns ? ns.ToDisplayString() : string.Empty | abgeleitet |
-| GetParent\`1(SyntaxNode?) | Gets the parent node of the specified type. The parent node of the specified type, or null if not found. | beschrieben |
+| GetParent\`1(SyntaxNode?) | Returns the nearest node of the given type going up from the node, the node itself included; null if there is none. | beschrieben |
 | GetSafeHintPrefix(string, ImmutableArray\<TypeHierarchyPart\>) | Returns the prefix of a generated file name: the namespace and an underscore, then the nested type names joined by dots, with characters unfit for a name replaced by underscores. | beschrieben |
 | GetSequenceHashCode\`1(ImmutableArray\<T\>) | Returns a hash over all elements that depends on their order; null elements count as 0. | beschrieben |
 | GetTypeHierarchy(INamedTypeSymbol) | Returns the type and all types around it, outermost first, as parts for partial declarations; anything that is neither struct nor record gets the keyword class. | beschrieben |
 | SequenceEquals\`1(ImmutableArray\<T\>, ImmutableArray\<T\>) | True when both arrays have the same length and equal elements in the same order; throws on a default (uninitialised) array. | beschrieben |
 | StringSequenceEquals(ImmutableArray\<string\>, ImmutableArray\<string\>) | True when both arrays hold the same strings in the same order, compared ordinally; throws on a default (uninitialised) array. | beschrieben |
-| Table(string) | Indents each line of the string with four spaces. The indented string. | beschrieben |
+| Table(string) | Indents each line of the string with four spaces. The indented string. | 1× bestätigt |
 | ToPascalCase(string) | Converts the input string to PascalCase. The PascalCase string. | **verlässlich** |

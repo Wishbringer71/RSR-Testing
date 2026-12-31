@@ -382,9 +382,10 @@ public sealed partial class BLU_Reborn
 	];
 
 	/// <summary>
-	/// The filler that brings most potency per second over the enemies it reaches, among those that beat Sonic Boom
-	/// (<see cref="BlueMageRotation.OverSonicBoom"/>), or Perpetual Ray where its chain with Sharpened Knife brings more
-	/// (concept 01, "Füllreihenfolge", A1511).
+	/// Uses the filler with most potency per second over the enemies it reaches, among those that beat Sonic Boom,
+	/// Saintly Beam on undead always; before it an opener of the Knight's Tour cycle where that pays, or Perpetual Ray
+	/// where its chain with Sharpened Knife brings more. False when none of them goes, so Sonic Boom is left to the
+	/// caller.
 	/// </summary>
 	private bool UseBestFiller(out IAction? act)
 	{

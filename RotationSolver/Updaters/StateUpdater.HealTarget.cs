@@ -33,11 +33,10 @@ internal static partial class StateUpdater
 	private static float AreaHotRatio(int partyCount) => partyCount > 2 ? PartyHealingOfTimeRatio() : 0f;
 
 	/// <summary>
-	/// Whether <paramref name="member"/> calls for a single-target heal spell, by the decision that sets
-	/// <see cref="AutoStatus.HealSingleSpell"/> for him - for a reader that weighs one cast against its target.
+	/// Returns whether the member's health calls for a single-target heal spell, by the thresholds of the single heal
+	/// spell flag, but also where the flag leaves him to his heal over time. A share of his maximum HP can be left out
+	/// of his health, or added when negative.
 	/// </summary>
-	/// <param name="member">The member asked about.</param>
-	/// <param name="without">A share of his maximum HP to leave out of his health; negative for one a heal would add.</param>
 	internal static bool NeedsSingleHealSpell(IBattleChara member, float without = 0f)
 	{
 		// The cast stop reads it, and its text names the threshold: the heal over time left alone does not count there

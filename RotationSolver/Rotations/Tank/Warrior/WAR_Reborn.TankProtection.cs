@@ -31,13 +31,9 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			&& !AnnouncedAreaHitCostsMoreThanATank;
 
 	/// <summary>
-	/// Whether Shake It Off waits at a raidwide: while Damnation (Vengeance) runs for a tankbuster on the
-	/// warrior that lands before it ends - dispelled now, the tankbuster would meet him without it -, and in a pull while
-	/// one of the mitigations it dispels runs for longer than a GCD: it stands there because the pull needs it, and every
-	/// enemy on him would hit without it (A1639). Otherwise
-	/// the raidwide gets it, Damnation or not: the party gains the barrier, he loses the rest of his own
-	/// mitigation. The universal hold yields when the announced, measured raidwide would put a member into the
-	/// critical class (A245).
+	/// Returns whether Shake It Off waits at a raidwide: while the tankbuster plan needs a mitigation it dispels, while
+	/// Damnation or Vengeance runs for a tankbuster that lands before it ends, or in a pull without a boss while such a
+	/// mitigation has more than a GCD left. The last two yield when the raidwide endangers a member.
 	/// </summary>
 	private bool HoldShakeItOffForTankbuster()
 	{

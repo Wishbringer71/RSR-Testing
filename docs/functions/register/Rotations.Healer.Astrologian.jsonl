@@ -1,26 +1,26 @@
 {"k":"AST_Reborn.BurstMedicineWindow","c":"802bfbfe0223","t":"d28447b5038c","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"AST_Reborn.CountDownAction(float)","c":"a7f3ea8e8354","x":"Picks the pre-pull action by the seconds left: Astral Draw, Earthly Star at its configured time, the tincture, and Malefic so that it lands at the pull. Falls back to the base countdown.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"AST_Reborn.DisplayRotationStatus()","c":"911bbedd1e4c","x":"Draws as text whether Suntouched ends within one to four GCDs, and its remaining seconds.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"AST_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AST_Reborn.TrySustainAspectedBeneficOnTank(out IAction?)","c":"41616a980192","t":"2cef018006eb","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"AST_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AST_Reborn.TrySustainAspectedBeneficOnTank(out IAction?)","c":"41616a980192","t":"2cef018006eb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AstrologianRotation","c":"7d5c96d237eb","x":"Holds what every Astrologian rotation shares: the cards and draw state from the job gauge, status checks, and the settings of all Astrologian actions in PvE and PvP.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"AstrologianRotation.ActiveDraw","c":"015621619288","t":"b699dcfbda50","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"AstrologianRotation.ActiveDraw","c":"015621619288","t":"b699dcfbda50","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AstrologianRotation.DisplayBaseStatus()","c":"e66b38bb24ec","x":"Draws the three cards, the crown card, the next draw and the minimum MP for a raise as text.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"AstrologianRotation.DrawnCrownCard","c":"fc8c7bbc0c74","t":"83622a06e8a6","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AstrologianRotation.GroupHealOverTimeAnswers(int, float)","c":"df3368a75518","t":"13887a124a77","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AstrologianRotation.HasCard(CardType)","c":"0cc59a1412ea","t":"dbdf58d7ba0d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"AstrologianRotation.DrawnCrownCard","c":"fc8c7bbc0c74","t":"83622a06e8a6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.GroupHealOverTimeAnswers(int, float)","c":"df3368a75518","t":"13887a124a77","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.HasCard(CardType)","c":"0cc59a1412ea","t":"dbdf58d7ba0d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AstrologianRotation.HasCollectiveUnconscious","c":"6d6aa26c5109","t":"9f4e2df33f21","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"AstrologianRotation.HasDivination","c":"77865f604058","t":"00854269d3f8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AstrologianRotation.HasEarthlyDominance","c":"e3b523b030e8","t":"9a91f5ded77f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AstrologianRotation.HasGiantDominance","c":"31902d80f0ee","t":"8a6232e5e04c","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AstrologianRotation.HasLightspeed","c":"76e8f49c1463","t":"4a35b2bb1d36","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AstrologianRotation.HasMacrocosmos","c":"2e591a1e3c67","t":"f9674a072e9e","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AstrologianRotation.HasNeutralSect","c":"b887ecb783e4","t":"904d294ea747","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AstrologianRotation.HasSynastry","c":"03a846dacb8e","t":"d6be8e0745e1","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AstrologianRotation.HotAgainstDotByJob(out IAction?)","c":"3b38ea06b7c1","t":"77c9299775c5","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AstrologianRotation.KeepPlacedAreaOffIdleEnemies(out IAction?)","c":"361e6968ee1c","t":"90bf917d92ce","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AstrologianRotation.OwnStar()","c":"63287e21b506","t":"877c5f8e1056","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AstrologianRotation.SingleTargetFiller()","c":"1f1bf0ab4c5b","t":"b0a334f1b36f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"AstrologianRotation.HasDivination","c":"77865f604058","t":"00854269d3f8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.HasEarthlyDominance","c":"e3b523b030e8","t":"9a91f5ded77f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.HasGiantDominance","c":"31902d80f0ee","t":"8a6232e5e04c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.HasLightspeed","c":"76e8f49c1463","t":"4a35b2bb1d36","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.HasMacrocosmos","c":"2e591a1e3c67","t":"f9674a072e9e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.HasNeutralSect","c":"b887ecb783e4","t":"904d294ea747","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.HasSynastry","c":"03a846dacb8e","t":"d6be8e0745e1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.HotAgainstDotByJob(out IAction?)","c":"3b38ea06b7c1","t":"77c9299775c5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.KeepPlacedAreaOffIdleEnemies(out IAction?)","c":"361e6968ee1c","t":"90bf917d92ce","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.OwnStar()","c":"63287e21b506","t":"877c5f8e1056","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.SingleTargetFiller()","c":"1f1bf0ab4c5b","t":"b0a334f1b36f","x":"Returns the potency of the best single-target filler at the player's current level (Malefic up to Fall Malefic), for DoT break-even checks.","why":"It returns a potency (150 to 270), not the filler action; AstrologianRotation.cs:139-149","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BeirutaAST.AnyCritical(float)","c":"44e04e8123ec","x":"True when any living, not heal-blocked party member within the range (yalms) is below the critical HP ratio.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.AoeOgcdHealReady","c":"eb5f5f906fd5","x":"True when an oGCD party heal is at hand: Lady of Crowns, Giant Dominance, Horoscope Helios or Celestial Opposition off cooldown. Holds back Helios GCDs outside Ward Mode.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.CountDownAction(float)","c":"965dadb0f337","x":"Turns Ward Mode off and returns the pre-pull action: Malefic timed to land at the pull, then opener Divination, potion, Earthly Star, the chosen shield or Astral Draw. Null during the first second of a countdown, else the base action.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}

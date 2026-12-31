@@ -50,8 +50,8 @@ Rotation "Reborn". (abgeleitet)
 | InBurstStatus | = HasDivination | abgeleitet |
 | InBurstWindow | = HasDivination \|\| !DivinationPvE.EnoughLevel \|\| DivinationPvE.Cooldown.HasOneCharge \|\| DivinationPvE.Cooldown.WillHaveOneCharge(5) | abgeleitet |
 | RaiseGCD(out IAction?) | Asks in this order: AscendPvE, base.RaiseGCD(). | abgeleitet |
-| SwiftRaisePending | No GCD method spends the Swiftcast kept for a raise, while the option for it is on. | beschrieben |
-| TrySustainAspectedBeneficOnTank(out IAction?) | Proactive wall-to-wall sustain: keep Aspected Benefic up on the tank as they commit to a pull. | beschrieben |
+| SwiftRaisePending | No GCD method spends the Swiftcast kept for a raise, while the option for it is on. | 1× bestätigt |
+| TrySustainAspectedBeneficOnTank(out IAction?) | Proactive wall-to-wall sustain: keep Aspected Benefic up on the tank as they commit to a pull. | 1× bestätigt |
 
 ## AST_Reborn.EssentialPrioStrategy
 
@@ -67,32 +67,32 @@ Holds what every Astrologian rotation shares: the cards and draw state from the 
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| ActiveDraw | Can use Umbral or Astral draw, active draw matching what the next draw will be, ASTRAL, UMBRAL | beschrieben |
+| ActiveDraw | Can use Umbral or Astral draw, active draw matching what the next draw will be, ASTRAL, UMBRAL | 1× bestätigt |
 | Card1 | = JobGauge.Card1 | abgeleitet |
 | Card2 | = JobGauge.Card2 | abgeleitet |
 | Card3 | = JobGauge.Card3 | abgeleitet |
 | DisplayBaseStatus() | Draws the three cards, the crown card, the next draw and the minimum MP for a raise as text. | beschrieben |
-| DrawnCrownCard | Indicates the state of Minor Arcana and which card will be used next when activating Minor Arcana, LORD = 7, LADY = 8 | beschrieben |
-| GroupHealOverTimeAnswers(int, float) | Aspected Helios, later Helios Conjunction (concept 07, "Wann der Gruppen-HoT des Jobs die Reinigung ersetzt", A1371). | beschrieben |
+| DrawnCrownCard | Indicates the state of Minor Arcana and which card will be used next when activating Minor Arcana, LORD = 7, LADY = 8 | 1× bestätigt |
+| GroupHealOverTimeAnswers(int, float) | Aspected Helios, later Helios Conjunction (concept 07, "Wann der Gruppen-HoT des Jobs die Reinigung ersetzt", A1371). | 1× bestätigt |
 | HasArrow | = HasCard(CardType.Arrow) | abgeleitet |
 | HasBalance | = HasCard(CardType.Balance) | abgeleitet |
 | HasBole | = HasCard(CardType.Bole) | abgeleitet |
-| HasCard(CardType) | Whether any of the three drawn cards is card. | beschrieben |
+| HasCard(CardType) | Whether any of the three drawn cards is card. | 1× bestätigt |
 | HasCollectiveUnconscious | Is holding bubble. | **verlässlich** |
-| HasDivination | Has Divination. | beschrieben |
-| HasEarthlyDominance | Able to execute Earthly Dominance Stellar Detonation. | beschrieben |
+| HasDivination | Has Divination. | 1× bestätigt |
+| HasEarthlyDominance | Able to execute Earthly Dominance Stellar Detonation. | 1× bestätigt |
 | HasEwer | = HasCard(CardType.Ewer) | abgeleitet |
-| HasGiantDominance | Able to execute Giant Dominance Stellar Detonation. | beschrieben |
+| HasGiantDominance | Able to execute Giant Dominance Stellar Detonation. | 1× bestätigt |
 | HasLady | = DrawnCrownCard == CardType.Lady | abgeleitet |
-| HasLightspeed | Has Lightspeed. | beschrieben |
+| HasLightspeed | Has Lightspeed. | 1× bestätigt |
 | HasLord | = DrawnCrownCard == CardType.Lord | abgeleitet |
-| HasMacrocosmos | Has Macrocosmos. | beschrieben |
-| HasNeutralSect | Has NeutralSect | beschrieben |
+| HasMacrocosmos | Has Macrocosmos. | 1× bestätigt |
+| HasNeutralSect | Has NeutralSect | 1× bestätigt |
 | HasSpear | = HasCard(CardType.Spear) | abgeleitet |
 | HasSpire | = HasCard(CardType.Spire) | abgeleitet |
-| HasSynastry | Has Synastry. | beschrieben |
-| HotAgainstDotByJob(out IAction?) | Aspected Benefic against an enemy's damage over time on one member; Helios Conjunction, below its level Aspected Helios, on more than one (concept 08, "Schaden über Zeit: HoT gegen DoT", A432). | beschrieben |
-| KeepPlacedAreaOffIdleEnemies(out IAction?) | Sets the player's Earthly Star off while an enemy not fighting yet that the pull guard spares is still outside its reach and, at the rate it has closed in over the last GCD, reaches the edge within one GCD - the longest wait for the next … | beschrieben |
+| HasSynastry | Has Synastry. | 1× bestätigt |
+| HotAgainstDotByJob(out IAction?) | Aspected Benefic against an enemy's damage over time on one member; Helios Conjunction, below its level Aspected Helios, on more than one (concept 08, "Schaden über Zeit: HoT gegen DoT", A432). | 1× bestätigt |
+| KeepPlacedAreaOffIdleEnemies(out IAction?) | Sets the player's Earthly Star off while an enemy not fighting yet that the pull guard spares is still outside its reach and, at the rate it has closed in over the last GCD, reaches the edge within one GCD - the longest wait for the next … | 1× bestätigt |
 | MedicineType | = MedicineType.Mind | abgeleitet |
 | ModifyAscendPvE(ref ActionSetting) | Settings of the action AscendPvE: sets IsFriendly, ActionCheck. | abgeleitet |
 | ModifyAspectedBeneficPvE(ref ActionSetting) | Settings of the action AspectedBeneficPvE: sets TargetStatusProvide, GCDSingleHeal, IsFriendly. | abgeleitet |
@@ -158,9 +158,9 @@ Holds what every Astrologian rotation shares: the cards and draw state from the 
 | ModifyTheSpearPvE(ref ActionSetting) | Settings of the action TheSpearPvE: sets ActionCheck, TargetStatusProvide, TargetType, IsFriendly. | abgeleitet |
 | ModifyTheSpirePvE(ref ActionSetting) | Settings of the action TheSpirePvE: sets ActionCheck, TargetStatusProvide, TargetType, IsFriendly. | abgeleitet |
 | ModifyUmbralDrawPvE(ref ActionSetting) | Settings of the action UmbralDrawPvE: sets ActionCheck, IsFriendly. | abgeleitet |
-| OwnStar() | The player's own star, while one stands: only then does the player carry one of the two dominance effects. | beschrieben |
+| OwnStar() | The player's own star, while one stands: only then does the player carry one of the two dominance effects. | 1× bestätigt |
 | Raise | = AscendPvE | abgeleitet |
-| SingleTargetFiller() | Best single target filler at the current level, for DoT break-even checks. | beschrieben |
+| SingleTargetFiller() | Returns the potency of the best single-target filler at the player's current level (Malefic up to Fall Malefic), for DoT break-even checks. | beschrieben |
 
 ## BeirutaAST
 

@@ -21,9 +21,9 @@ public readonly partial struct ActionBasicInfo
 	private readonly bool NeedsInstantCast => ReferenceEquals(_action.Setting.StatusNeed, StatusHelper.SwiftcastStatus);
 
 	/// <summary>
-	/// Whether a cast of this action could begin now as far as its cast time decides: the player is not walking without the
-	/// movement lock, no danger forbids the spot under it, BossMod's cast limit and a landing penalty allow it. For a rule
-	/// that asks before the action itself can be used (the Beastmaster's relief, concept 01, B6).
+	/// True when nothing would keep a cast of this action from beginning now, also when it needs no cast. False while
+	/// no cast may start at all, the player walks where that breaks or endangers it, by his measured walking it costs
+	/// more than an instant, BossMod's limit is below it, or a landing penalty or avoidable hit comes first.
 	/// </summary>
 	internal bool CastCouldStartNow => !NeedsCasting(false);
 
@@ -69,12 +69,9 @@ public readonly partial struct ActionBasicInfo
 		=> castTime > DataCenter.BMRMaxCastTime && !DataCenter.BMRMoveRequested;
 
 	/// <summary>
-	/// Whether no spell of the current rotation can start now for a reason that depends on its cast time: the shortest cast
-	/// the job has now is longer than BossMod's cast limit, would still be under way when a status that damages every
-	/// action lands (A439), the player walks under the movement lock while danger reaches the spot before it ends (A651), or
-	/// a hit a step certainly avoids lands before it ends (A652).
-	/// Then no cast can start, as with <see cref="CastStartBlockedNow"/>, and a caster's instant GCD is due (concept 03,
-	/// "C6", A650).
+	/// True when even the rotation's shortest cast cannot start: it exceeds BossMod's cast limit, would run when a
+	/// status that damages every action lands, the player walks under the movement lock into danger, an avoidable hit
+	/// lands before its end, or by his measured walking it costs more than an instant. An instant GCD is due then.
 	/// </summary>
 	internal static bool NoCastFitsNow()
 	{
@@ -171,11 +168,9 @@ public readonly partial struct ActionBasicInfo
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, DateTime> _downtimeHoldTracedUntil = new();
 
 	/// <summary>
-	/// Concept 03, "K1, erster Schritt – Grundlagen" (A914, A1466): an own damage buff waits while BossMod's timeline predicts
-	/// a downtime inside its window and knows its end, where that brings more of the buff onto the target until it falls
-	/// (<see cref="DowntimeHold"/>), and the attacks of its window wait with it. Out of reach of every enemy (A1470) the buff
-	/// is weighed the same way: a downtime that runs and lasts at least one more GCD, the player's alone while the others
-	/// still have an enemy to hit.
+	/// True in combat while an own damage buff waits because a downtime BossMod predicts with its end falls into its
+	/// window, or no enemy is in reach, and waiting brings more of it onto the target; attacks of its window wait too.
+	/// Also true for the buff LateBuff holds until later in this GCD, without any downtime. Traces each hold.
 	/// </summary>
 	private bool HeldForDowntime()
 	{
@@ -478,10 +473,9 @@ public readonly partial struct ActionBasicInfo
 	}
 
 	/// <summary>
-	/// The kinds of attack this action is (concept 03, "Gegner mit Stacheln", A1335): magic where the sheet says 5; physical
-	/// where it names a weapon's kind or the weapon itself (1 to 4, -1); the job's own where it says none (0, breath, limit
-	/// break). None for an action whose text states no damage, such as Provoke, Reprisal or Interject. Measured in 27 logs:
-	/// every hit of a player action was of the kind its row says, a caster's Fleche and Contre Sixte included.
+	/// Returns the kinds of attack this action is: magic where the sheet or the setting says 5, the job's own for 0,
+	/// breath and limit break, else physical - from range as well for a job in the ranged role and for a tank's or
+	/// melee's thrown attack; additional types are added. None for an action whose text states no damage.
 	/// </summary>
 	internal readonly AttackKinds AttackKinds
 	{
@@ -510,8 +504,9 @@ public readonly partial struct ActionBasicInfo
 	}
 
 	/// <summary>
-	/// Whether the game refuses the action now for a reason other than its recast or a running cast, which it names first and
-	/// which hide every reason behind them (concept 12, "Ein Beschwörer: Zündung hinter der Burst-Beschwörung", A1584).
+	/// True while the game's status for the action, asked without recast and running cast, is one of the refusals in
+	/// ConfigurationHelper.BadStatusAction (place, class, not learned, unmet requirement, no charges), or there is no
+	/// action manager. Other refusals, such as too little MP, a status affliction or range, read as false.
 	/// </summary>
 	internal readonly unsafe bool RefusedByGame
 	{

@@ -16,5 +16,9 @@ public partial class PaladinRotation
 		AtonementPvE, SupplicationPvE, SepulchrePvE);
 
 	// Every stack of Requiescat is one Confiteor blade or one stronger Holy Spirit.
+	/// <summary>
+	/// True when a stack of Requiescat would be lost if another GCD went in between: its time left is no longer than
+	/// its stacks need, one GCD each. False while stacks stand with time to spare.
+	/// </summary>
 	private protected sealed override bool NoRoomForAreaCombo => StacksRunOut(RequiescatStacks, StatusID.Requiescat);
 }

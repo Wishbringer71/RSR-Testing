@@ -1,12 +1,12 @@
 {"k":"AutoDutyPlugin","c":"805665dc5187","x":"Describes a plugin AutoDuty relies on by its name and repository address; the list on the AutoDuty page is made of these.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"AutoDutyPlugin.IsEnabled","c":"47e0adc4bc2a","x":"True when an installed plugin with this name or internal name, case ignored, is loaded; scans the plugin list on each read.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"AutoDutyPlugin.IsInstalled","c":"1c5d724d0400","x":"True when a plugin with this name or internal name, case ignored, is installed, loaded or not; scans the plugin list on each read.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow","c":"17a89754f375","t":"fcb694939c4e","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MainWindow.ActionGroupName(string)","c":"f9be4f7c3b07","t":"2b83ef93b79d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow","c":"17a89754f375","t":"d4b9db4c399a","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"MainWindow.ActionGroupName(string)","c":"f9be4f7c3b07","t":"2b83ef93b79d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MainWindow.ActionLabel(uint)","c":"05fd35504193","t":"1ac7386b9a53","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.ActionPopup(string, string, HashSet<uint>)","c":"eae31f9cc202","x":"Draws the popup that adds an action to a list: at most 20 matches by name or id among the known actions not yet listed. The clicked one is added to the set, the list is saved and the popup closes.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.AimedHitTab(string?)","c":"2fb39707ce0d","t":"dc14536b4422","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.AllRuns","c":"4a9e39055f5f","t":"13407901ef8d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow.AllRuns","c":"4a9e39055f5f","t":"d586bb464342","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MainWindow.AreaName(uint)","c":"abec0366fb91","t":"757e27e62e4c","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.AreaTab(string?)","c":"647bbaceaae6","t":"d60121263a01","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.BuildDebugHeaderGroup()","c":"069a8b7a49c8","x":"Creates the sections of the Debug page with their icons; the two rotation sections are shown only while a rotation is loaded.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -16,22 +16,22 @@
 {"k":"MainWindow.BuildLearnedTabs()","c":"3310d69b0b84","t":"a414e0ea5e69","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.BuildNavigableTabs()","c":"e390c8de6855","x":"Returns the tabs of the navigation in enum order, without those marked TabSkip.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.CheckErrors()","c":"f90fdada4fb0","x":"True while there is something to warn about: undismissed system warnings, unless hidden by setting, a Dalamud staging build, or a crafter or gatherer job. The list of crashing plugins it also checks is never filled.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.CopyHitSeriesGaps()","c":"01d253c4819a","t":"6f87762cf134","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MainWindow.CrucibleCampPoolTab()","c":"e57f59127807","t":"d38cff1ac349","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MainWindow.CrucibleFamiliarHitsTab()","c":"49d2a5315fde","t":"f6b19352e839","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MainWindow.CrucibleFamiliarLossTab()","c":"89588ee4f9f3","t":"a6bc8f741ff0","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MainWindow.CrucibleFamiliarRankTab()","c":"e554131613fa","t":"9efe7c33390b","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MainWindow.CrucibleFamiliarRunsTab()","c":"1a468a29acb0","t":"a7270b397546","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MainWindow.CrucibleFightLoadTab()","c":"717cb098400b","t":"01c99a831a8a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow.CopyHitSeriesGaps()","c":"01d253c4819a","t":"57f4650f76ca","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"MainWindow.CrucibleCampPoolTab()","c":"e57f59127807","t":"d38cff1ac349","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MainWindow.CrucibleFamiliarHitsTab()","c":"49d2a5315fde","t":"f6b19352e839","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MainWindow.CrucibleFamiliarLossTab()","c":"89588ee4f9f3","t":"3fcce76d3c1f","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"MainWindow.CrucibleFamiliarRankTab()","c":"e554131613fa","t":"9efe7c33390b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MainWindow.CrucibleFamiliarRunsTab()","c":"1a468a29acb0","t":"a7270b397546","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MainWindow.CrucibleFightLoadTab()","c":"717cb098400b","t":"01c99a831a8a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MainWindow.CrucibleFightName(uint)","c":"36d3fb8e44fc","t":"7be2a90db3e2","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.CrucibleFightNetTab()","c":"707ca3eb448a","t":"e18855eee7b3","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MainWindow.CrucibleHpPointsTab()","c":"841ee22a9891","t":"239fe64392b3","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MainWindow.CrucibleSpoilsYieldTab()","c":"4b8e347d22f2","t":"21b43f5c2320","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MainWindow.DangerousAreaTab()","c":"46b58136b152","t":"713518df3572","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow.CrucibleFightNetTab()","c":"707ca3eb448a","t":"e18855eee7b3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MainWindow.CrucibleHpPointsTab()","c":"841ee22a9891","t":"239fe64392b3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MainWindow.CrucibleSpoilsYieldTab()","c":"4b8e347d22f2","t":"21b43f5c2320","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MainWindow.DangerousAreaTab()","c":"46b58136b152","t":"713518df3572","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MainWindow.DiagInfo","c":"3b1ce21abf31","x":"Holds the plugin version, game version, platform and client language, as the main window puts them into the copied diagnostic information.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DiagnosticsLabelFor(float)","c":"868ccb327817","x":"Returns the longest of three labels for the diagnostics button that fits the given width, minus room for the trophy if it was won. The shortest is returned even if it does not fit.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DisplayPluginType(CompatibleType)","c":"c92360025b68","x":"Draws a coloured badge with tooltip for each conflict flag set in the type: skill usage, skill selection, crash, broken.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.DotOrigin(int, string, string?)","c":"a604aaf5338d","t":"214592c1360f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow.DotOrigin(int, string, string?)","c":"a604aaf5338d","t":"214592c1360f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MainWindow.DotTab(string?)","c":"ff9210984f49","t":"75c3747f6968","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawAbout()","c":"984b38df5dfa","x":"Draws the About page: the intro card with warning, tutorial, changelog, Discord and Ko-fi buttons and the click count, then the sections for supporters, commands, compatibility and links.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawAboutCompatibility()","c":"65fe3ede2cd5","x":"Draws a card for every plugin known to conflict, whether it is installed or not, with its icon linking to its page, its load state, the kinds of conflict and a note on them.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
@@ -40,7 +40,7 @@
 {"k":"MainWindow.DrawAboutSettingsCommands()","c":"1c0099851f2a","x":"Draws two lines that explain the settings commands and where to find the command of a setting; it lists no commands itself.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawActionUsageControl()","c":"8bb46767cc87","x":"Draws the settings for the use of actions with their introduction.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawActions()","c":"7e95d52b1b26","x":"Draws the Actions page: icons of the job's actions by group on the left, and on the right the settings of the selected action or item, with its raw state in debug mode.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.DrawActionsList(string, HashSet<uint>, Dictionary<uint, float>?)","c":"6163cfa185a8","t":"a391d36bf5c6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow.DrawActionsList(string, HashSet<uint>, Dictionary<uint, float>?)","c":"6163cfa185a8","t":"a391d36bf5c6","x":"Draws one of the learned action lists with its add, paste and remove controls; removing an entry changes and saves the list. With potential given, as the area and the tankbuster list do, an entry shows its measured damage share.","why":"'Only the area list passes it' is wrong: the tankbuster list passes it too (MainWindow_List.cs:437, 467); the text also hides that the list is edited and saved (718-723).","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MainWindow.DrawAppearance()","c":"2123ece3b673","x":"Draws the Appearance page: the interface sections and a card for this window with pinning, clickthrough, opacity and background blur, and a button that resets them.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawAuto()","c":"2dbeaf83f395","x":"Draws the Auto page: its introduction and its group of sections.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawAutoduty()","c":"5ee8a7cb7d0b","x":"Draws the AutoDuty page: one card per plugin AutoDuty relies on, with its state and a button to add the plugin or its repository; Boss Mod appears only while enabled, with advice to use BossModReborn.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -63,7 +63,7 @@
 {"k":"MainWindow.DrawJobTargetPriorities()","c":"6dc6d785a9bb","x":"Draws the reorderable target priority lists of the current job: Dance Partner, Kardia, Adloquium, the Spear and Balance cards, or the Beastmaster's preferred kinships. Other jobs get nothing. A changed order is stored and saved at once.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawKinshipTable(string, List<BMRCrucibleOpponent>, BMRCrucibleOpponent?, bool)","c":"ef749271329b","x":"Draws a table of opponents with the kinships that help and why, one row per kinship, or one row \"Any\" when none is needed; with showOpponent on it has a name column and highlights the current opponent.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawLastAction()","c":"39ae642e98a1","x":"Draws the last action, ability, GCD and combo action, and whether the last action was an ability or a GCD.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.DrawLearnedTable(LearnedTab, List<string[]>)","c":"9b09b715d35b","t":"90d3abe5f835","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow.DrawLearnedTable(LearnedTab, List<string[]>)","c":"9b09b715d35b","t":"90d3abe5f835","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MainWindow.DrawList()","c":"78ae8e5b93cd","x":"Draws the List page: its intro and the sections for statuses, actions, territories and learned tables. The actions section is missing while UseDefenseAbility is off.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawListActions()","c":"c10a6b1099f1","x":"Draws the four editable lists of enemy actions: tankbusters, AoEs, knockbacks and casts to stop casting for. Beside them it shows how many hits were measured, the state of the stores on disk, and what the mitigation rules did this session.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawListLearned()","c":"6f023b92297c","t":"f8d15f7723cd","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -86,7 +86,7 @@
 {"k":"MainWindow.DrawRotationConfiguration()","c":"cb270635018f","x":"Draws the on/off switch of the current rotation and, while it is on, its options for the current PvE or PvP mode and the job's target priority lists. Nothing without a rotation or player.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawRotationDescription()","c":"df9156311ad8","x":"Draws a table of what the current rotation says about each kind of command (burst, heal, defence, movement ...) with the icons of the linked actions. A kind whose timed command is active now is written in yellow.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawRotationPicker(string, ICustomRotation)","c":"1c10d090ace2","x":"Draws the popup with the current job's rotations for PvE or PvP. A click stores the choice in the config, saves it and switches the rotation at once.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.DrawRotationReset(IRotationConfig, string, in M3RowInfo)","c":"367d4f1cae40","t":"b0b0db9d25e2","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow.DrawRotationReset(IRotationConfig, string, in M3RowInfo)","c":"367d4f1cae40","t":"b0b0db9d25e2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MainWindow.DrawSearchResultCards()","c":"9960114fa782","x":"Draws one card per found setting with its control and, where the setting's page is known, a row that jumps there and ends the search.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawSidebarIcon(float, FontAwesomeIcon, Vector4, string)","c":"b74c4ad2deae","x":"Draws a plain icon with a tooltip centred in a sidebar of the given width; it cannot be clicked.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.DrawStatus()","c":"504ce7d8cf44","x":"Draws the player's debug state: levels, conditions, health, movement, party health forecasts with time to die and threats, the last area mitigation withheld, and the status table, whose stacks count only the player's own statuses.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -113,15 +113,15 @@
 {"k":"MainWindow.GetRotationStatusHead()","c":"9f4946a1eff2","x":"Returns the title of the rotation's status section, or an empty string without a current rotation, which hides that section.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.GetSortedActionGroup(string, IGrouping<string, IAction>, IEnumerable<IGrouping<string, IAction>>)","c":"7131e5c0e106","x":"Returns the group's actions sorted so that those the game replaces by the same action stand together, groups and members by level and then id; cached per key until the source of the groups changes.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.GetSortedSupporters(string[])","c":"ddea57dc360d","x":"Returns the names in alphabetical order, ignoring case, as a copy that is kept until another array is passed.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.HarmfulCastTab(string?)","c":"4345cac6bca6","t":"767c404d7892","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MainWindow.HitSeriesTab()","c":"bcb770c3707a","t":"ccb688a15d44","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MainWindow.InterruptibleKindTab()","c":"c83201eccdc7","t":"1022c2c56e9a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow.HarmfulCastTab(string?)","c":"4345cac6bca6","t":"767c404d7892","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MainWindow.HitSeriesTab()","c":"bcb770c3707a","t":"ccb688a15d44","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MainWindow.InterruptibleKindTab()","c":"c83201eccdc7","t":"1022c2c56e9a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MainWindow.IsInKinshipBoard(uint)","c":"2d27cf049bfd","x":"Returns whether the player is in the territory of that content finder entry; the territory is looked up once per id, and an unknown id gives false.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.JobDisplayName()","c":"326ac717eefd","x":"Returns the current job's abbreviation when the plugin language is English, otherwise its name in the client's language.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.KindLabel(uint)","c":"c3e8beb5be1e","t":"cfafcff45449","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow.KindLabel(uint)","c":"c3e8beb5be1e","t":"cfafcff45449","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MainWindow.LearnedRowsAsText(string[], List<string[]>)","c":"6cd347033746","t":"e02851105289","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.LearnedTab","c":"d11e0aab1d83","t":"7af6120f29f5","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MainWindow.LockText(LockState, SleepLockMark?, string?)","c":"3c556a0f5e94","t":"bee1c9843293","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow.LearnedTab","c":"d11e0aab1d83","t":"7af6120f29f5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MainWindow.LockText(LockState, SleepLockMark?, string?)","c":"3c556a0f5e94","t":"bee1c9843293","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MainWindow.MainWindow()","c":"af734a659b0c","x":"Creates the settings window with its pages, labelled without a loaded player at first; it can be pinned, made click-through and closed with Escape.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.MarkerTab(string?)","c":"16222b5963c8","t":"b5160b228d37","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.MovementSafetyResult","c":"f83c3964c999","x":"Holds the outcome of the movement safety check for the debug display: safe, not safe or not applicable, with the reason unless safe.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -136,18 +136,18 @@
 {"k":"MainWindow.RefreshAutoDutyPluginCache()","c":"11733aed1a01","x":"Refreshes which plugins are installed and loaded and which AutoDuty plugin repositories are registered, at most once per second.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.RefreshPages(bool)","c":"a169629abe8d","x":"Rebuilds the window's pages when the language or the label of the job or duty page changed; with live off, the general labels are used. The About and Rotation pages exist but stay out of the navigation.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.ResolveRotationConfigControlSize(IRotationConfig)","c":"e47980b0e67c","x":"Returns the pixel size to reserve for an option's control, by its kind: switch, button row, combo box, text field or slider. Button rows and combo boxes are capped at the row's maximum control width.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.RevisionState`1(RevisionEntry<T>?, bool, string?, Func<T, string>)","c":"e99adcc5f53b","t":"e7ee939722d1","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow.RevisionState`1(RevisionEntry<T>?, bool, string?, Func<T, string>)","c":"e99adcc5f53b","t":"e7ee939722d1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MainWindow.RunningReadings`1(RevisionEntry<T>?, string?)","c":"0ca3c45df21f","t":"73c5641fbcde","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.SelectedComboIndex(RotationConfigCombo)","c":"24727e87692f","x":"Returns the index of the choice the window shows for a combo option, matched against display values and enum names without regard to case; 0 when none matches.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.ShouldShowRotationConfig(IRotationConfig, IRotationConfigSet)","c":"eb000c768381","x":"True when the option has no parent, or when its whole chain of parent options is set so that it applies. Uses one shared set to detect cycles, so it is not reentrant.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.ShouldShowRotationConfigInternal(IRotationConfig, IRotationConfigSet, HashSet<string>)","c":"49b39a3e73ea","x":"Walks up an option's parents: false where an on/off parent is off, another parent's value differs from the option's ParentValue, a parent is itself hidden, or the parents form a cycle. A parent that is not in the set counts as met. ParentValue is ignored for on/off parents.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.ShowsSegments(RotationConfigCombo)","c":"415ba70b99b7","t":"314293aa05ed","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow.ShowsSegments(RotationConfigCombo)","c":"415ba70b99b7","t":"314293aa05ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MainWindow.SimpleActionTab`1(string, string, Dictionary<uint, T>, Func<T, string>)","c":"938e85eae78c","t":"c29344e0b9a4","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.SleepKindTab(string?)","c":"2d7d57ec06c0","t":"ef7e196b0f65","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.SleepLimitTab(string?)","c":"8cf85299e27c","t":"046ef18264a7","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.SleepOutcomeTab(string?)","c":"b0a877d46d9a","t":"f43e00eac29d","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.SourceCells(uint)","c":"d62572d80b32","t":"349a7734b197","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"MainWindow.SourceColumns","c":"319f97883e8d","t":"0275a19004b1","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MainWindow.SourceColumns","c":"319f97883e8d","t":"0275a19004b1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MainWindow.StatusLabel(uint)","c":"e5585c16f431","t":"d42d5ba19e32","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.StatusPopUp(string, Status[], ref string, Action<Status>, uint, float)","c":"4a9ec68fa4f4","x":"Draws the popup for choosing a status by name or id, sorted by how well it matches; the chosen one goes to the callback and the popup closes. Shows no icons until something is typed. One shared result cache serves all callers.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.TankbusterTab(string?)","c":"5d41586bcaf1","t":"5e4dd8605ac9","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}

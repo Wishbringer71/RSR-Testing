@@ -493,10 +493,9 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// The announced hits of measured size that reach <paramref name="member"/> within <paramref name="within"/> seconds, in
-	/// the order they land: a cast at him, and a listed area cast that reaches him and that nobody leaves any more. Each
-	/// under the mitigation that stands then, less the barrier that stands then (concept 08, "Aufbau von H1 mit Lernen", A1407).
-	/// A prediction of BossModReborn names no size and is left out.
+	/// Fills the list with the measured hits that reach the member within the given seconds, in landing order: casts at
+	/// him, and listed area casts that reach him and cannot be left. Area hits count the mitigation standing when they
+	/// land, aimed casts the one standing now; one barrier is spent across all. No BossModReborn predictions.
 	/// </summary>
 	internal static void CollectMeasuredHitsOn(IBattleChara member, float within, List<(float LandsIn, float Share)> hits)
 	{

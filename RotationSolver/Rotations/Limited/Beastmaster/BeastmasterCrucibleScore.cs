@@ -306,10 +306,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K15: whether the player's HP now, and with <paramref name="withHeldHealing"/> the healing items held, carry the
-	/// heaviest way to the final fight, included, without a rest: above what the way demands fight by fight - each fight's
-	/// learned net loss and deepest dip without his own healing, with the gear worn - plus his potion line (A709). False
-	/// while a fight on the way was never measured: the safe side.
+	/// Returns whether the player's HP now, with withHeldHealing plus the healing items held, exceed what the heaviest
+	/// way to the final fight demands without a rest or his own healing, plus his potion line. An unmeasured ordinary
+	/// fight counts as the board's heaviest measured; false where the way or an elite or final fight is unknown.
 	/// </summary>
 	private static bool CarriesToFinal(bool withHeldHealing, out float share, out float? load)
 	{
@@ -332,6 +331,11 @@ public partial class BeastmasterRotation
 	// A709: a fight's net loss and deepest dip with the gear worn, as LoadNow takes the raw load. A799: an ordinary fight never
 	// measured counts as heavy as the heaviest measured of the board, as the shop counts it (K13); an unmeasured elite or
 	// final fight leaves the way unknown - it is heavier than the others (A661, A1214).
+	/// <summary>
+	/// Returns a fight's net loss and deepest dip with the gear worn. An ordinary fight never measured counts as heavy
+	/// as the heaviest measured of the board, its final fight left out; null for an unmeasured elite or final fight, or
+	/// while no fight of the board is measured, and that fight is noted as the unmeasured one.
+	/// </summary>
 	private static (float Through, float Peak)? NeedNow(uint battle)
 	{
 		if (CrucibleBoard.NetLoad(battle) is { } net && CrucibleBoard.DipLoad(battle) is { } dip)
@@ -605,10 +609,9 @@ public partial class BeastmasterRotation
 	private static (int Run, string State) _richesTraced = (-1, string.Empty);
 
 	/// <summary>
-	/// K15 (A829, rule 2): the tokens the shop keeps for "Talerregen" (Rolling in Riches) - so many that, without another
-	/// purchase, the run ends with the bonus's tokens: <paramref name="tokens"/> now and what the fights to the final fight,
-	/// on the shortest way and the final fight not counted, earn at the least rate measured. 0 while the board grants no such bonus,
-	/// the player does not carry the way (<paramref name="carries"/>), or the tokens cannot reach it as measured.
+	/// Returns the tokens the shop keeps for Rolling in Riches, so that with the fights before the final one at the
+	/// least measured rate the run still reaches it; 0 without the bonus, while the way is not carried or out of reach.
+	/// Also stores tokens and fights as the last shop's and learns the board's tokens per fight.
 	/// </summary>
 	private static int TokensToKeep(int tokens, bool carries)
 	{

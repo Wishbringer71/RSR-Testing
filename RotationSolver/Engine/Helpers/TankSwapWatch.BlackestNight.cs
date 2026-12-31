@@ -22,6 +22,11 @@ internal static partial class TankSwapWatch
 	}
 
 	// A hit an invulnerability keeps off says nothing about what the next one brings.
+	/// <summary>
+	/// Records the share of maximum HP this tankbuster's latest hit took from the player, beside the least of the hits
+	/// before it. Does nothing while the player is impervious: a hit an invulnerability keeps off says nothing about
+	/// what the next one brings.
+	/// </summary>
 	private static void NoteLeastShare(uint actionId, float share)
 	{
 		if (TankbusterForecast.PlayerImpervious)

@@ -5,15 +5,9 @@ namespace RotationSolver.Engine.Actions;
 public partial struct ActionTargetInfo
 {
 	/// <summary>
-	/// "Don't pull new enemies" (concept 03, A826; concept 23, A834): whether this attack's area, centred on
-	/// <paramref name="centre"/> - around the player with <paramref name="aroundPlayer"/> -, would reach an enemy that is not
-	/// fighting yet. Read over every enemy figure, not the list of targets: an engage setting that skips enemies not fighting
-	/// yet leaves them out of that list, while the area hits them all the same (A834).
-	/// </summary>
-	/// <summary>
-	/// Concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen" (A1035): whether this friendly area - one that heals or
-	/// protects and whose effect text states damage to enemies, as Earthly Star - placed at <paramref name="spot"/> would
-	/// reach an enemy that is not fighting yet and that the pull guard spares. False for every other action.
+	/// True while this friendly area - one that heals or protects and whose text states a potency and names enemies, as
+	/// Earthly Star - placed at spot would reach an enemy that is not fighting yet and that the pull guard spares;
+	/// writes that wait to the trace. Reads every enemy figure, not the list of targets. False for every other action.
 	/// </summary>
 	internal readonly bool PullsAt(Vector3 spot)
 	{
@@ -40,9 +34,9 @@ public partial struct ActionTargetInfo
 	}
 
 	/// <summary>
-	/// Concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen" (A1425): whether "AoE usage: Off" keeps
-	/// this action back - every area attack but one that also heals the party (Assize, Macrocosmos, Pneuma), which goes where
-	/// it hits no enemy that is not fighting yet.
+	/// True while "AoE usage" is Off and this is an attack that does not also heal the party (Assize, Macrocosmos,
+	/// Pneuma do; they go where they hit no enemy not fighting yet). It does not test whether the action is an area: it
+	/// is true for a single target attack too, and the callers ask it only for areas.
 	/// </summary>
 	private readonly bool BarredByAoEOff
 		=> Service.Config.AoEType == ConfigTypes.AoEType.Off && !action.Setting.IsFriendly && !ActionTooltip.HealsToo(action.ID);

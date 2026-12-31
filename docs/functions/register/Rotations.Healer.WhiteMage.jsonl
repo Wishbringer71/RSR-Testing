@@ -33,40 +33,40 @@
 {"k":"BeirutaWHM.TryBenisonOn(IBattleChara, out IAction?)","c":"4904545f4df7","x":"Offers Divine Benison on the given target, spending the last charge if needed, unless it already has one from anyone.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.TryTetragrammatonOn(IBattleChara, out IAction?)","c":"6d1dcffeff5f","x":"Offers Tetragrammaton on the given target, spending the last charge if needed. False under Living Dead or when the heal would fill an Accretion debuff out of order.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.UpdateInfo()","c":"ae81c18e6736","x":"Runs the per-update tracking: Ward Mode toast and switch-off on death, and raidwide preparation.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"WHM_DefaultPVP.DefenseSingleAbility(IAction, out IAction?)","c":"23772bb4fd1c","t":"bf87a71d6981","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WHM_DefaultPVP.DefenseSingleAbility(IAction, out IAction?)","c":"23772bb4fd1c","t":"bf87a71d6981","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WHM_Reborn.BarrierOutlastsHolyStun()","c":"c6bf4a226442","t":"445d50e0a146","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"WHM_Reborn.CountDownAction(float)","c":"5dc3c5e52408","x":"Returns the pre-pull action by the seconds left: Stone once its cast time plus lead is reached, burst medicine under 3 s, and between 5 and 3 s Regen or Divine Benison on the tank if the setting is on; else the base's choice.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"WHM_Reborn.DotGoesBeforeHoly(out IAction?)","c":"8920e8139f05","t":"a22f60ca7405","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WHM_Reborn.HoldForSlow(string, bool)","c":"a632278ff8da","t":"99161b77f1e3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WHM_Reborn.DotGoesBeforeHoly(out IAction?)","c":"8920e8139f05","t":"a22f60ca7405","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WHM_Reborn.HoldForSlow(string, bool)","c":"a632278ff8da","t":"99161b77f1e3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WHM_Reborn.HolyStunLandsIn(IBaseAction)","c":"2b02794fbef4","t":"39641c546f6b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"WHM_Reborn.LongestHolyStunInRadius(float, out int)","c":"435203e320f9","t":"67b40de0ca04","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WHM_Reborn.LongestHolyStunInRadius(float, out int)","c":"435203e320f9","t":"67b40de0ca04","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WHM_Reborn.NoBurstWindowLeft","c":"3dc9ea0eb787","t":"7bae177dd1b8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"WHM_Reborn.SecondPressWaits()","c":"be1b90dc2b6f","t":"8747f0aeeea6","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WHM_Reborn.ShouldHoldHolyForBarrier()","c":"6ddcc7cd305b","t":"44df1ba61daa","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WHM_Reborn.ShouldHoldHolyWhilePackSlowed()","c":"21f3bb77f598","t":"878ddf9141e0","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WHM_Reborn.ShouldStretchHolyStun()","c":"9a81e4ab5166","t":"b4b3096ed02a","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WHM_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WHM_Reborn.ThinAirAheadOfRaise(IAction)","c":"1de2dd253cf1","t":"9445a579004a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WHM_Reborn.SecondPressWaits()","c":"be1b90dc2b6f","t":"8747f0aeeea6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WHM_Reborn.ShouldHoldHolyForBarrier()","c":"6ddcc7cd305b","t":"44df1ba61daa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WHM_Reborn.ShouldHoldHolyWhilePackSlowed()","c":"21f3bb77f598","t":"8d284430306c","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"WHM_Reborn.ShouldStretchHolyStun()","c":"9a81e4ab5166","t":"b4b3096ed02a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WHM_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WHM_Reborn.ThinAirAheadOfRaise(IAction)","c":"1de2dd253cf1","t":"9445a579004a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WHM_Reborn.TraceStretch(string)","c":"e81ab89be95a","t":"0b733de0b215","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"WHM_Reborn.TrySustainRegenOnTank(out IAction?)","c":"a3f38c4db37d","t":"83ea58a132f6","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WHM_Reborn.UnderMpPressure","c":"d3c5fe768530","t":"cf90c990dd43","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WHM_Reborn.TrySustainRegenOnTank(out IAction?)","c":"a3f38c4db37d","t":"83ea58a132f6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WHM_Reborn.UnderMpPressure","c":"d3c5fe768530","t":"cf90c990dd43","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WhiteMageRotation","c":"c37b378e466c","x":"Base of the White Mage rotations: exposes lilies, Blood Lily and Sacred Sight stacks, the lily timer and own statuses, names Raise as the resurrection, and sets the use conditions of the White Mage actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"WhiteMageRotation.BloodLily","c":"9867f20928c2","t":"26b9a8f60ce7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WhiteMageRotation.BloodLily","c":"9867f20928c2","t":"26b9a8f60ce7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WhiteMageRotation.DisplayBaseStatus()","c":"1381e0f1f08d","x":"Draws the Sacred Sight stacks, the seconds to the next lily, and the lily and Blood Lily counts as ImGui text.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"WhiteMageRotation.GroupHealOverTimeAnswers(int, float)","c":"1e4d861f89b9","t":"d0d07ae494ad","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WhiteMageRotation.HasPresenceOfMind","c":"d4f939264b6e","t":"88d65114965e","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WhiteMageRotation.HasThinAir","c":"9788202163a5","t":"ba4c8bdbb32f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WhiteMageRotation.HotAgainstDotByJob(out IAction?)","c":"e4c1b2bd0311","t":"99396e3c214f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WhiteMageRotation.GroupHealOverTimeAnswers(int, float)","c":"1e4d861f89b9","t":"d0d07ae494ad","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WhiteMageRotation.HasPresenceOfMind","c":"d4f939264b6e","t":"88d65114965e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WhiteMageRotation.HasThinAir","c":"9788202163a5","t":"ba4c8bdbb32f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WhiteMageRotation.HotAgainstDotByJob(out IAction?)","c":"e4c1b2bd0311","t":"99396e3c214f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WhiteMageRotation.IsBursting()","c":"6f65f2597dc5","x":"True while Presence of Mind is active or still more than 15 s from ready; false when it is about to be ready or is ready and unused.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"WhiteMageRotation.Lily","c":"c0a5b72ee6ce","t":"301f9fd776e0","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WhiteMageRotation.LilyAfter(float)","c":"4f325578090d","t":"8aa402c344c5","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WhiteMageRotation.LilyAfterGCD(uint, float)","c":"0d44a571e4cc","t":"6534535423b6","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WhiteMageRotation.LilyTime","c":"b0d78c781542","t":"e9fb059d2005","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WhiteMageRotation.LilyTimeRaw","c":"6f104f034ee9","t":"9e40beddb7ba","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WhiteMageRotation.LiturgyMaxStacks","c":"a96035d9c54f","t":"8c95ec1d0d4a","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WhiteMageRotation.LiturgyTriggersLeft","c":"bdc7859dfe8a","t":"aad6200bdf94","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WhiteMageRotation.ModifyLiturgyOfTheBellPvE_28509(ref ActionSetting)","c":"4ae00e04c0a7","t":"57c2aa59ed5c","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WhiteMageRotation.SacredSightStacks","c":"1ae6c2f57aea","t":"eac5eb39e1a2","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WhiteMageRotation.SingleTargetFiller()","c":"b451765fb4fe","t":"b0a334f1b36f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WhiteMageRotation.StopEnemyCastByJob(IBattleChara, float, float, out IAction?)","c":"074414747d1b","t":"1a06739d0b23","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WhiteMageRotation.Lily","c":"c0a5b72ee6ce","t":"301f9fd776e0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WhiteMageRotation.LilyAfter(float)","c":"4f325578090d","t":"8aa402c344c5","x":"Returns whether the next lily comes within the given seconds after the current GCD.","why":"The direction is reversed: LilyTime <= time is true when the timer ends within the time, not after it; WhiteMageRotation.cs:60","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"WhiteMageRotation.LilyAfterGCD(uint, float)","c":"0d44a571e4cc","t":"6534535423b6","x":"Returns whether the next lily comes within the given number of GCDs plus the offset in seconds, counted after the current GCD.","why":"The direction is reversed: it is true when the timer ends within that time, not after it; WhiteMageRotation.cs:71 and :60","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"WhiteMageRotation.LilyTime","c":"b0d78c781542","t":"e9fb059d2005","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WhiteMageRotation.LilyTimeRaw","c":"6f104f034ee9","t":"9e40beddb7ba","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WhiteMageRotation.LiturgyMaxStacks","c":"a96035d9c54f","t":"8c95ec1d0d4a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WhiteMageRotation.LiturgyTriggersLeft","c":"bdc7859dfe8a","t":"0ed043e14a1d","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"WhiteMageRotation.ModifyLiturgyOfTheBellPvE_28509(ref ActionSetting)","c":"4ae00e04c0a7","t":"57c2aa59ed5c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WhiteMageRotation.SacredSightStacks","c":"1ae6c2f57aea","t":"eac5eb39e1a2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WhiteMageRotation.SingleTargetFiller()","c":"b451765fb4fe","t":"b0a334f1b36f","x":"Returns the potency of the best single-target filler at the player's current level (Stone up to Glare III), for DoT break-even checks.","why":"It returns a potency (140 to 350), not the filler action; WhiteMageRotation.cs:101-112","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"WhiteMageRotation.StopEnemyCastByJob(IBattleChara, float, float, out IAction?)","c":"074414747d1b","t":"1a06739d0b23","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WhiteMageRotation.ThinAirState()","c":"af8ffb99bb41","x":"True while the player has Thin Air or used it as the last action, so the time until the status appears is covered.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

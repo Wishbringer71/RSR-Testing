@@ -493,5 +493,9 @@ public sealed partial class BST_Reborn
 	}
 
 	// K16 (A1225): the estimate with the measured factor on the part its measured sources carry, the rest as estimated.
+	/// <summary>
+	/// Returns the factor on a familiar's estimated damage: the measured factor on the part its measured sources carry,
+	/// 1 on the rest.
+	/// </summary>
 	private static float Corrected(float part, float factor) => (part * factor) + 1f - part;
 }

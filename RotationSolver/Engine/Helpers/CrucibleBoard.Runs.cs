@@ -79,6 +79,10 @@ internal static partial class CrucibleBoard
 	private static bool _outsideSeen;
 
 	// A1062: outside a board.
+	/// <summary>
+	/// Notes that RSR has seen the player outside a board since it loaded, so that the next run counts as followed from
+	/// the board's entry.
+	/// </summary>
 	private static void NoteOutsideBoard() => _outsideSeen = true;
 
 	// A1062: a new run on a board - called where the run counter moves on.

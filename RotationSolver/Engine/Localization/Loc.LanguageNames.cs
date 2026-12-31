@@ -16,9 +16,9 @@ internal static partial class Loc
 	private static float _languageNameScale;
 
 	/// <summary>
-	/// The body font with the characters of the language names, for the time the list is drawn. The first call loads it
-	/// in an atlas of its own, so no other window changes its font; it stays until the plugin unloads. Null while it
-	/// loads: the list then shows in the current font.
+	/// Pushes the body font with the characters of the language names for the time the list is drawn. The first call
+	/// loads it in an atlas of its own, so no other window changes its font; it is rebuilt when the text scale changes.
+	/// Null while it loads: the list then shows in the current font.
 	/// </summary>
 	public static IDisposable? PushLanguageNames()
 	{

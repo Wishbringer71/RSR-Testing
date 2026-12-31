@@ -2,38 +2,16 @@ using ECommons.DalamudServices;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// The learned tankbuster table (<see cref="OtherConfiguration.TankbusterPotential"/>): what a tankbuster
-/// does unmitigated - all hits of one cast on one tank together, and over how long (A454) -, measured on
-/// every tank it is seen to hit, and what it is expected to do to a given target now (concept 13, "Die Tankbuster-Tabelle").
+/// Learns what each tankbuster does unmitigated - all hits of one cast on one tank and their span - and forecasts its
+/// share on a target now. Hits are scaled back by the mitigation that stood; unrated mitigation leaves the figure too
+/// low, never too high. Casts aimed at non-tanks go to a table of their own. Detection only: readers decide.
 /// </summary>
-/// <remarks>
-/// <para>Whether a tankbuster kills cannot be known ahead of the hit from any public source (A258);
-/// it can be learned. A hit is scaled back to unmitigated by the mitigation that stood at that moment
-/// - on the one hit, and on the attacker by damage type - with the figures the actions' own effect
-/// texts state, or a trait where the text leaves the figure blank (Troubadour), given only to a status
-/// whose own text says it reduces damage (<see cref="DefensiveValues.TryStatus"/>). A well-mitigated hit
-/// therefore does not rate the action low, which is the weakness of the area table's raw observation.</para>
-///
-/// <para>What is left out errs on the low side, never on the high one: a mitigation no text rates
-/// (a status not tied to an action, a trait figure below the trait's level) is not divided out, so the
-/// unmitigated figure is at most underestimated, and every later hit can only raise it; and a status
-/// that only shares an action's name (its heal over time) carries no figure, so nothing is divided out
-/// twice. What a barrier took is added once the hit is applied (<see cref="AbsorbedDamage"/>, A1281); a series in which
-/// that stays open is not stored. An underestimate means a defensive that does not fire - the behaviour before
-/// the table.</para>
-///
-/// <para>Detection only: nothing here decides. Readers are the tank swap
-/// (<see cref="TankSwapWatch"/>) for "would a repeat kill", <see cref="TankbusterForecast"/> for
-/// "what does the coming hit take", and <see cref="DataCenter.AimedTankbusterLeaves"/> for the same question about
-/// another member, whom help from others is for (A373).</para>
-/// </remarks>
 internal static class TankbusterTable
 {
 	/// <summary>
-	/// Whether <paramref name="actionId"/> is on the area list: it has hit every party member at least once, so it is a
-	/// raidwide, whatever the table holds for it. Until A337 a raidwide landing on a marked tank while the marker stood
-	/// was stored here as the marker's tankbuster (Feldgeschrei, Wehklagen); the file keeps such entries, since a save
-	/// merges with it, and every reader passes them over through this.
+	/// True when the action is on the area list: it has hit every party member at least once, so it is a raidwide,
+	/// whatever the table holds for it. The file keeps raidwides stored earlier as a marker's tankbuster; prediction
+	/// and recognition skip them through this, the list of measured actions and the vulnerability ratio do not.
 	/// </summary>
 	internal static bool IsPartyWide(uint actionId) => OtherConfiguration.HostileCastingArea.Contains(actionId);
 
@@ -108,6 +86,10 @@ internal static class TankbusterTable
 
 	// Which mitigation the forecast lays on against an attack type (MitigationFactor), and how well a followed cast
 	// explains a hit: its own id before its name, the hitter's own cast before another's.
+	/// <summary>
+	/// Sorts an attack type into physical, magical or any other kind. Used to keep a hit from being explained by a cast
+	/// of a different definite kind, since the forecast lays mitigation on by the cast's kind.
+	/// </summary>
 	private enum DamageKind
 	{
 		Other,
@@ -391,20 +373,10 @@ internal static class TankbusterTable
 	private static (ulong Source, ulong Target, uint Hit, DateTime At, FollowedCast? Cast) _checked;
 
 	/// <summary>
-	/// A hit from <paramref name="source"/> reached <paramref name="target"/>, a player, for <paramref name="share"/> of
-	/// the target's maximum HP; on the game thread, from the effect handler, for a hit of the enemy side but a raidwide's
-	/// that <see cref="MayCount"/> let through, once per target of an effect set. It counts as a tankbuster when list or
-	/// marker name it (<paramref name="listedOrMarked"/>), when it lands from a cast the plan takes for one - listed,
-	/// measured, or cast at its own target, a tank, with <paramref name="reached"/> one target -, or when it continues an
-	/// open series on the target. What one cast's hits take on one tank is added up and stored when the series ends, under
-	/// the id the plan reads, the cast's, with the time from the first hit to the last
-	/// (concept 13, "Ein Tankbuster ist der Cast samt seiner Treffer", A454). <paramref name="appliedByHit"/>: the statuses this very hit put on the target - a
-	/// vulnerability among them, or one an earlier hit of the series laid, came with the tankbuster and did not raise it,
-	/// so it does not count as one the target carried (whether the game has already applied it when the effect arrives is
-	/// not established). <paramref name="barrier"/>: the hit whose absorbed part is still to be known, null when the share is
-	/// the whole of it.
+	/// Counts an enemy hit on a player toward a hit series and returns the id it counts under, 0 when none: named by
+	/// list or marker, from a cast taken for a tankbuster, or continuing a series. A cast aimed at a non-tank goes to
+	/// the aimed-hit table; other hits on non-tanks return an id but are not stored. Stored when the series ends.
 	/// </summary>
-	/// <returns>The id the hit counts under, zero when it is no tankbuster.</returns>
 	public static uint Record(Lumina.Excel.Sheets.Action hit, IBattleChara target, IBattleChara source, float share,
 		List<uint> appliedByHit, bool listedOrMarked, int reached, AbsorbedDamage.Hit? barrier)
 	{
@@ -556,6 +528,11 @@ internal static class TankbusterTable
 
 	// A series that has ended: its sum and span into the table, as highest values, when nothing made it unfit (concept 13,
 	// A454). Stored once, when it ends: until then a later hit can still spoil it, and the table only rises.
+	/// <summary>
+	/// Stores an ended hit series: its sum, under vulnerability or without, and its span go into the tankbuster table's
+	/// revisions, for a non-tank into the table of aimed hits. Discards one spoiled, incomplete or without damage, and
+	/// traces the outcome.
+	/// </summary>
 	private static void Store(Series series)
 	{
 		var span = (float)(series.Last - series.First).TotalSeconds;
@@ -609,6 +586,11 @@ internal static class TankbusterTable
 	}
 
 	// A series on a member who is no tank, into the table of aimed hits (A540): the same figures, under the same rules.
+	/// <summary>
+	/// Stores an ended series on a non-tank in the table of aimed hits, its sum scaled to White Mage's HP pool so that
+	/// members of other jobs can read it, under vulnerability or without, with its span, and traces whether it raised
+	/// the stored value.
+	/// </summary>
 	private static void StoreAimedHit(Series series, float span, string what)
 	{
 		bool raised;
@@ -930,6 +912,11 @@ internal static class TankbusterTable
 	}
 
 	// A status without an end stands at any horizon, one that has counted out at none.
+	/// <summary>
+	/// Returns the ids of the character's statuses; with a horizon above 0 only those still standing then, where a
+	/// status without an end always counts and one that has counted out never does. Without a horizon every status
+	/// counts.
+	/// </summary>
 	private static List<uint> StatusesOf(IBattleChara battleChara, float horizon = 0f)
 	{
 		List<uint> ids = [];

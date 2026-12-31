@@ -81,13 +81,10 @@ internal static class OwnHitWatch
 	}
 
 	/// <summary>
-	/// Records one own hit on its main target. Only an action whose effect text states one potency without a condition
-	/// counts (<see cref="ActionTooltip.TryPlainPotency"/>). In the Masked Carnivale a hit on an enemy weak to it is kept
-	/// apart for <see cref="WeaknessFactor"/>, so <see cref="DamagePerPotency"/> stays the plain figure (A647).
+	/// Records one own hit on its main target. Only an action whose text states one potency without a condition counts
+	/// for DamagePerPotency; others are kept per action for MeasuredPotency. A Masked Carnivale hit on an enemy weak to
+	/// it goes to WeaknessFactor; hits on immune enemies or under PvP Guard are dropped.
 	/// </summary>
-	/// <param name="actionId">The action that hit.</param>
-	/// <param name="amount">The damage it dealt to its main target.</param>
-	/// <param name="target">The main target, for its weakness in the Masked Carnivale; null where unknown.</param>
 	internal static void Hit(uint actionId, uint amount, IBattleChara? target = null)
 	{
 		if (amount == 0)

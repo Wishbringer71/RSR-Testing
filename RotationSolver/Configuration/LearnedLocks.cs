@@ -124,11 +124,11 @@ internal sealed class SleepLockMarks
 /// </summary>
 internal static class SleepLockRules
 {
-	/// <summary>Whether an enemy kind is locked as resistant.</summary>
-	/// <param name="resistant">The learned resistances per kind.</param>
-	/// <param name="marks">The lock marks.</param>
-	/// <param name="kind">The kind.</param>
-	/// <param name="game">The running game version, null when unreadable.</param>
+	/// <summary>
+	/// Returns how the lock of an enemy kind as resistant to sleep stands: None when nothing was learned or it was
+	/// refuted since, Holds when it was seen or tried in the running game version or the version is unreadable, else
+	/// TakenOver, which still allows one try.
+	/// </summary>
 	internal static LockState KindState(Dictionary<uint, int> resistant, SleepLockMarks marks, uint kind, string? game)
 	{
 		if (!resistant.TryGetValue(kind, out var count))
@@ -230,11 +230,11 @@ internal static class SleepLockRules
 		return diminishing.TryGetValue(kind, out var limit) ? (limit, false) : null;
 	}
 
-	/// <summary>Whether an enemy action is locked as one a sleep does not stop.</summary>
-	/// <param name="unstoppable">The stored outcomes say a sleep cannot stop it.</param>
-	/// <param name="marks">The lock marks.</param>
-	/// <param name="action">The action.</param>
-	/// <param name="game">The running game version, null when unreadable.</param>
+	/// <summary>
+	/// Returns how the lock of an enemy action as one a sleep does not stop stands: None when the stored outcomes do
+	/// not say so, Holds when it was seen or tried in the running game version or the version is unreadable, else
+	/// TakenOver, which still allows one try.
+	/// </summary>
 	internal static LockState ActionState(bool unstoppable, SleepLockMarks marks, uint action, string? game)
 	{
 		if (!unstoppable)
@@ -384,7 +384,10 @@ internal static class SightingRules
 	/// </summary>
 	internal const int RefuteLandings = 2;
 
-	/// <summary>Whether the running version refuted the action.</summary>
+	/// <summary>
+	/// True while a refutation of the action stands, set in the running game version or in an earlier one: a new
+	/// version does not lift it, only a landing that shows the property again does.
+	/// </summary>
 	internal static bool IsRefuted(Dictionary<uint, Sighting> sightings, uint action)
 	{
 		return sightings.TryGetValue(action, out var sighting) && sighting.Refuted;

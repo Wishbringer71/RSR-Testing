@@ -189,11 +189,9 @@ internal static partial class TankSwapWatch
 	}
 
 	/// <summary>
-	/// An enemy action that is not an auto-attack reached the player. Called from the effect handler,
-	/// on the game thread. <paramref name="markedForPlayer"/>: a tankbuster marker on the player stood
-	/// for this hit and is not on the learned list of markers without one; <paramref name="listed"/>: the hit is on the
-	/// tankbuster list. <paramref name="actionId"/> is the id the tankbuster table keeps it under - its cast's, where one
-	/// explains the hit (A454).
+	/// Records a tankbuster on the player: source, share, the vulnerabilities it laid; settles an open take-over. Does
+	/// nothing unless the hit is markedForPlayer (a marker stood on him, not one learned as harmless) or listed as a
+	/// tankbuster. actionId is the tankbuster table's id, its cast's where one explains the hit. Game thread.
 	/// </summary>
 	public static void RecordHitOnPlayer(uint actionId, string name, ulong source, float share, bool markedForPlayer, bool listed,
 		List<uint> appliedStatuses)
@@ -1099,12 +1097,10 @@ internal static partial class TankSwapWatch
 	}
 
 	/// <summary>
-	/// What a repeat of the last tankbuster is expected to take from <paramref name="target"/>: the higher
-	/// of the hardest share measured on the player this fight and the learned table's prediction for this
-	/// target under the mitigation standing now (<see cref="TankbusterTable"/>, carried across sessions
-	/// and learned from every player hit). Only a share below his whole health counts, one healing can lift him over; where
-	/// one reaches it, the line at which RSR takes a tank for dying is the least (concept 09, "Eine Linie, die Heilung
-	/// erreicht", A1615).
+	/// Returns the share of maximum HP a repeat of the last tankbuster is expected to take from a target: a co-tank's
+	/// own measured share if it hit him this fight, else the higher of the hardest measured on the player and the
+	/// table's prediction. A share of his whole health or more does not count; then at least the line at which RSR
+	/// takes a tank for dying.
 	/// </summary>
 	private static float ExpectedShare(IBattleChara target, IBattleChara? source)
 	{

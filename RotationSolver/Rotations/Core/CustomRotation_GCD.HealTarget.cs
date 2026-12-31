@@ -7,6 +7,11 @@ public partial class CustomRotation
 	// The probe of the downtime heal (concept 07, "Die Füllheilung"): a line per heal with its target, the target's
 	// forecast health and the line, so an upload shows each one - the Praetorium case had to be read from ACT.
 	// The GCD path asks every frame until the heal goes out; one line per action and target within a GCD.
+	/// <summary>
+	/// Remembers the downtime heal just asked for, so that IsDowntimeHeal knows its cast, and returns act unchanged.
+	/// Writes a trace line with target, the target's forecast health and the line, once per action and target within a
+	/// GCD, as the GCD path asks every frame until the heal goes out.
+	/// </summary>
 	private static IAction? TraceDowntimeHeal(IAction? act, float line)
 	{
 		var target = (act as IBaseAction)?.Target.Target;
@@ -253,8 +258,9 @@ public partial class CustomRotation
 	};
 
 	/// <summary>
-	/// Whether a raise follows within a GCD, with a member to raise: Swiftcast runs and goes to it, Swiftcast is ready for
-	/// it, or it may be cast without, standing (concept 01, WHM, A1603). For what is spent ahead of the raise, as Thin Air.
+	/// Returns whether a raise can follow, for what is spent ahead of it, as Thin Air: Swiftcast runs and goes to it,
+	/// Swiftcast is ready for it, or it may be cast without, standing. Does not check that there is a member to raise;
+	/// the caller does.
 	/// </summary>
 	private protected bool RaiseFollows => HasSwift
 		? RunningSwiftGoesToRaise

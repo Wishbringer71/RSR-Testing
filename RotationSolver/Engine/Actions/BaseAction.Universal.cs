@@ -123,12 +123,9 @@ public partial class BaseAction : IBaseAction
 	private ActionConfig? _defaultConfig;
 
 	/// <summary>
-	/// The rotation's own defaults for this action, built once. <see cref="Config"/> compares against
-	/// them on every read to carry default changes over into stored user configs, and it is read
-	/// several times per <see cref="CanUse"/> for every action the rotation evaluates each frame -
-	/// rebuilding them per read allocated an <see cref="ActionConfig"/> that was thrown away again.
-	/// Safe to keep: every <c>CreateConfig</c> in this repository returns literal values, and
-	/// <see cref="Setting"/> is assigned once during construction.
+	/// Returns the rotation's own defaults for this action, built once and kept, as every CreateConfig here returns
+	/// literal values. Config compares a stored user config with them on its first read and after a reset, to carry
+	/// default changes over, not on every read; the time-to-kill checks read them too.
 	/// </summary>
 	private ActionConfig DefaultConfig => _defaultConfig ??= BuildDefaultConfig();
 

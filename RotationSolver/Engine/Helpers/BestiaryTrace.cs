@@ -206,6 +206,10 @@ internal static class BestiaryTrace
 	}
 
 	// The assignment goes through the server; the slots change about a second after the menu entry is picked.
+	/// <summary>
+	/// Writes a line each frame combat has started or ended or the battlehorn slots have changed since the last one. An
+	/// assignment goes through the server, so the slots change about a second after the menu entry is picked.
+	/// </summary>
 	private static void OnFrame(Dalamud.Plugin.Services.IFramework framework)
 	{
 		var combat = Svc.Condition[ConditionFlag.InCombat];
@@ -224,6 +228,10 @@ internal static class BestiaryTrace
 	}
 
 	// The callback a click in the Bestiary or the menu sends arrives here as the values the agent receives.
+	/// <summary>
+	/// Writes a line with agent, event kind and values for every event any agent receives while the Bestiary is open;
+	/// the callback a click in the Bestiary or the menu sends arrives here that way.
+	/// </summary>
 	private static unsafe void OnAgentEvent(AgentEvent type, AgentArgs args)
 	{
 		if (args is not AgentReceiveEventArgs receive)
@@ -235,8 +243,8 @@ internal static class BestiaryTrace
 	}
 
 	/// <summary>
-	/// The pointer moving over a window, not a click or an input: it sends events of its own every frame (A989: half of his
-	/// Bestiary section of 28.11.2026 was MouseOver and MouseOut).
+	/// True for events of the pointer moving over a window or a list item, of the mouse wheel and of the focus coming
+	/// or going: no click, and they come by themselves in great number.
 	/// </summary>
 	internal static bool PointerOnly(AtkEventType type)
 		=> type is AtkEventType.MouseOver or AtkEventType.MouseOut or AtkEventType.MouseMove or AtkEventType.MouseWheel
@@ -290,8 +298,9 @@ internal static class BestiaryTrace
 	}
 
 	/// <summary>
-	/// One window value, read through <see cref="Dalamud.SafeMemory"/> as <see cref="Values"/> reads them (A787, A799); false
-	/// when the index lies beyond the count or the value cannot be read. A text value's pointer is not followed.
+	/// Reads one window value through Dalamud.SafeMemory as Values does; false when there are no values, the index lies
+	/// outside the count, the value cannot be read or its type is none the game knows. A value without a type still
+	/// gives true. A text value's pointer is not followed.
 	/// </summary>
 	internal static unsafe bool TryReadValue(AtkValue* values, uint count, int index, out AtkValue value)
 	{

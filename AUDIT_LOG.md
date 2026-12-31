@@ -45534,6 +45534,18 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
   zählt nicht mehr dazu, weil es die HP nur auf 1 setzt und keine Minderung daran etwas ändert; One and Only steht nur noch mit dem Zauber darin, der trifft (46044, aus der cactbot-Liste).
 - *Prüfgrad:* Kompiliert, Wirkkette am Code, BossMods Verhalten am Quelltext gelesen. Im Spiel nicht beobachtet; die Einstellung ist ab Werk aus.
 
+### A1693 · Alle alten Funktionstexte gegen den Code gelesen: 617 von 3 941 berichtigt (31.12.2026)
+
+- *Umfang:* erfasst 4 181 von 4 181 Texten, die es vor der Funktionsdokumentation gab oder die in der Stichprobe lagen: 3 941 von je einem Leser, 240 von zweien. Ungelesen sind die in A1691 neu geschriebenen
+  Texte außerhalb der Stichprobe (2 521).
+- *Ergebnis:* 617 von 3 941 waren falsch oder verschwiegen das Entscheidende. In der Stichprobe berichtigten zwei unabhängige Leser 27 und 30 Texte, beide dieselben 24; neue Texte waren in einem von 60 Fällen falsch.
+  Zahlen je Herkunft: Konzept 27, „Stand der Bestätigung“.
+- *Gefunden am Code:* Die Leser meldeten Stellen, an denen der Code seiner eigenen Absicht widerspricht. Jede Meldung ist eine Behauptung; am Code geprüft und bestätigt sind bisher: Reinigung ohne Ziel bei
+  Beastmaster, Blaumagier und Phantom-Orakel; Flammenwerfer, Apokalypsis und Linien nach hinten ohne die Sperre für unantastbare Gegner; der Manatrank rechnet immer mit der Menge der HQ-Fassung; die Regel für
+  Irminsul und Sägezahn lässt sich nicht abschalten; der Hermetiker zählt nicht als einer, der wiederbelebt; Vergleiche der Viper-Kombos als Bitfeld; ein sofort erwarteter Tod liest sich als keine Gefahr; ein
+  Mitglied mit zwei Unverwundbarkeiten gilt nach der kürzeren als verwundbar. Die Behebung folgt im nächsten Eintrag.
+- *Prüfgrad:* Lesen am Code durch LLMs, die Befunde am Code nachgeprüft; keine Laufzeitbeobachtung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -46,7 +46,10 @@ internal static class LoosePack
 		return true;
 	}
 
-	/// <summary>Whether the player is a tank in his stance and not in the critical class, which the hit turned back would fell.</summary>
+	/// <summary>
+	/// True while the player is in combat outside PvP, a tank in his stance and not in the critical class, which the
+	/// hit turned back would fell. Out of combat it also forgets the fight's counts of hits and areas.
+	/// </summary>
 	internal static bool TankMayRecall(IBattleChara player)
 	{
 		if (!DataCenter.InCombat)

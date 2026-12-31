@@ -68,18 +68,10 @@ internal partial class HpPotionItem : BaseItem
 	}
 
 	/// <summary>
-	/// Names the first condition that currently stops this potion, or "ready" when none does.
+	/// Names the first condition of the item itself that stops this potion - global setting, its switch, the bag, no
+	/// player, the health threshold, missing health below what it heals, the game's refusal - or "ready". What
+	/// UseHpPotion asks beyond it, such as combat, time to kill, a living healer or the feather, is not covered.
 	/// </summary>
-	/// <remarks>
-	/// <see cref="CanUse"/> answers one bit, and six independent conditions produce that bit: the
-	/// global setting, this item's own enable flag, the health threshold, the missing-health guard,
-	/// having one in the bag, and - outside this class - the heal flag at the call site. A player
-	/// asking "why did no potion go out" cannot tell those apart from a False, and neither can a
-	/// reading of the code from somewhere else: which of them holds depends on that player's
-	/// configuration and inventory, which is not observable from the repository.
-	///
-	/// So the item states its own reason. The two conditions it cannot see are named by the caller.
-	/// </remarks>
 	public string DescribeBlock()
 	{
 		if (!Service.Config.UseHpPotions)

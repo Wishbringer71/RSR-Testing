@@ -8,7 +8,7 @@ Aufzeichnung der eingesetzten Aktionen für das Zeitleistenfenster und ihr Expor
 
 ## ActionTimelineManager
 
-Manages action timeline data for timeline visualization (beschrieben)
+Manages action timeline data for timeline visualization (1× bestätigt)
 
 [ActionTimelineManager.cs](../../RotationSolver/Integrations/ActionTimeline/ActionTimelineManager.cs)
 
@@ -41,25 +41,25 @@ Manages action timeline data for timeline visualization (beschrieben)
 
 ## ExportedAction
 
-Represents an action in the exported timeline (beschrieben)
+Represents an action in the exported timeline (1× bestätigt)
 
 [TimelineExport.cs](../../RotationSolver/Integrations/ActionTimeline/TimelineExport.cs)
 
 ## SessionInfo
 
-Information about the recording session (beschrieben)
+Information about the recording session (1× bestätigt)
 
 [TimelineExport.cs](../../RotationSolver/Integrations/ActionTimeline/TimelineExport.cs)
 
 ## TimelineExportSession
 
-Represents an exported timeline session for JSON serialization (beschrieben)
+Represents an exported timeline session for JSON serialization (1× bestätigt)
 
 [TimelineExport.cs](../../RotationSolver/Integrations/ActionTimeline/TimelineExport.cs)
 
 ## TimelineItem
 
-Represents an item in the action timeline (beschrieben)
+Represents an item in the action timeline (1× bestätigt)
 
 [ActionTimelineManager.cs](../../RotationSolver/Integrations/ActionTimeline/ActionTimelineManager.cs)
 
@@ -69,12 +69,12 @@ Represents an item in the action timeline (beschrieben)
 
 ## TimelineItemState
 
-State of timeline item (beschrieben)
+State of timeline item (1× bestätigt)
 
 [ActionTimelineManager.cs](../../RotationSolver/Integrations/ActionTimeline/ActionTimelineManager.cs)
 
 ## TimelineItemType
 
-Type of timeline item (beschrieben)
+Type of timeline item (1× bestätigt)
 
 [ActionTimelineManager.cs](../../RotationSolver/Integrations/ActionTimeline/ActionTimelineManager.cs)

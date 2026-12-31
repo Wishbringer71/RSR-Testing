@@ -257,6 +257,11 @@ internal static class Approach
 
 	// In combat with the player's side, looking at none of it, closed in on the goal by more than its own size, and
 	// watched for longer than a GCD: an attacker may be without a gaze target for a moment, a march takes many GCDs.
+	/// <summary>
+	/// Tells whether the track runs to the goal: it has a target, has looked at none of the player's side, has not
+	/// acted yet, has closed in on the goal by more than its own size and has been watched for longer than a GCD - an
+	/// attacker may lack a gaze target for a moment, a march takes many GCDs.
+	/// </summary>
 	private static bool Running(Track track)
 	{
 		return !track.Acted && track.Engaged && !track.Looked && track.From - track.Now > track.Size
@@ -281,6 +286,11 @@ internal static class Approach
 
 	// The enemy with the most HP in the list; the goal so far stays it while it lives and is in the list or cannot be
 	// targeted, unless one with more HP has come.
+	/// <summary>
+	/// Returns the living enemy with the highest maximum HP in the list, whatever its current HP; the goal so far stays
+	/// it while it lives and is in the list or cannot be targeted, unless one with a higher maximum has come. Null
+	/// without one.
+	/// </summary>
 	private static IBattleChara? Goal(List<IBattleChara> hostiles)
 	{
 		IBattleChara? goal = null;

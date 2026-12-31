@@ -34,27 +34,9 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// Whether this figure stands on the enemy side without having to be on the hostile list: a battle NPC of an
-	/// enemy kind - a combatant, a part of an enemy, a helper, or one without a kind - that is no party member.
-	/// </summary>
-	/// <remarks>
-	/// The hostile list holds what can be targeted and attacked. The invisible helpers that cast and resolve many
-	/// raidwides, tankbusters and knockbacks, the parts of a large boss and a boss off the field are not on it, and
-	/// they come in several kinds (FFXIVClientStructs <c>BattleNpcSubKind</c>: <c>Combatant</c> "Enemies, Guards",
-	/// <c>BNpcPart</c> "Weak Spots"; <see cref="HelperSubKind"/>). Read as combatants only, a dungeon boss's every hit
-	/// on the party went unread, among them one of 89 % right after a tankbuster marker, and the marker was learned as
-	/// followed by no hit (trace of 18.10.2026, A327); read without helpers, 127 actions of helpers in trials, raids
-	/// and dungeons still did, up to 88 % on eight members (traces of 19.-22.10.2026, A334). Guards are combatants too,
-	/// so the kind alone is no proof of hostility: the caller adds its own evidence - a listed hostile cast, or an
-	/// action that reached a party member.
-	/// </remarks>
-	/// <summary>
-	/// The living party member who holds the aggro that weighs most (concept 01, SGE, "Kardia folgt der Aggro", A567, A1362,
-	/// A1534; concept 07: whoever holds the aggro has the heal priority, among several the damage rate decides): per member
-	/// the maximum HP of the enemies targeting them - at 1,268 moments in 18 logs it named the member with 84 % of the most
-	/// damage of the next 10 s, the damage measured so far 80 % -, at equal HP the measured danger per second
-	/// (<see cref="EnemyDanger.Rate"/>). For a member who is no tank an enemy counts only while it casts nothing: a boss turns to
-	/// anyone for a targeted cast and back to the tank after it. Null while no enemy counts, and at a tie.
+	/// Returns the living party member who holds the aggro that weighs most: the highest sum of maximum HP of the
+	/// enemies targeting him, at equal HP the measured danger per second. For a member who is no tank an enemy counts
+	/// only while it casts nothing. Null while no enemy counts, and at a tie.
 	/// </summary>
 	internal static IBattleChara? MemberHoldingAggro()
 	{

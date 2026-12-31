@@ -142,9 +142,10 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// Concept 03, "Gegner mit Stacheln" (A571, A588): whether this enemy carries a status that turns the player's attacks
-	/// back on him - spikes, a counter or a reflection of the kind of attack his job makes - while "Do not attack enemies
-	/// whose spikes damage their attackers" is on: no target of an attack, only of an action that removes the status.
+	/// Whether this enemy carries a status that turns the player's attacks back on him - spikes, a counter or a
+	/// reflection of the kind of attack his job makes - while "Do not attack enemies whose spikes damage their
+	/// attackers" is on: a target only of an action that removes it. Always false in PvP, where each action weighs the
+	/// counter.
 	/// </summary>
 	internal static bool HasSpikes(this IBattleChara battleChara)
 	{
@@ -543,35 +544,10 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// The share of its health a character is expected to still hold by the time a heal begun now
-	/// could land: 1 when nothing says it is falling, 0 when it would be dead before then.
+	/// The share of its health a character is expected to hold when a GCD heal begun now lands: 1 when nothing says it
+	/// is falling, the fall has no grounds or "Heal ahead of incoming damage" is off, 0 when it would be dead before.
+	/// Once the forecast time to death has itself run out to 0 it is 1 again.
 	/// </summary>
-	/// <remarks>
-	/// The whole of the forward-looking behaviour sits in this one number, and every rule below
-	/// inherits it by multiplying its own quantity with it. That is deliberate: the alternative was
-	/// a second trigger and a second rank beside the existing ones, and two mechanisms deciding the
-	/// same thing drift apart. Here the question a rule asks changes from "how does this member
-	/// stand" to "how will it stand when the heal begun now arrives", and every threshold, rank and short-cut
-	/// that already exists follows without being touched.
-	///
-	/// Why a level threshold alone is late: it is a level, and the danger is a rate. A tank falling
-	/// at 33% of its pool per second passes the 70% mark with 2.1 seconds left, while the heal that
-	/// mark triggers needs the rest of the GCD plus a cast to land. The cast goes out after the
-	/// death. At a gentle rate the same threshold is early enough, which is why the correction has
-	/// to scale with the rate rather than be a fixed offset.
-	///
-	/// The lead time is read from the game rather than configured: what remains of the current GCD
-	/// plus one full GCD for the cast. A healer under Presence of Mind therefore looks ahead less
-	/// far, which is correct - they can act sooner.
-	///
-	/// Self-limiting in the case that matters for cost: while health is not falling on balance,
-	/// GetTTK answers NaN and this returns 1, so a party held steady sees no change at all. A single
-	/// hit reads as a fall for a while; it counts only with grounds (<see cref="FallGrounds"/>). The
-	/// look-ahead appears exactly when the net trend is downward, and grows as it steepens.
-	///
-	/// On by default, as a party held steady sees no change. The effect is not shown in play -
-	/// static analysis and a compile say nothing about whether a tank lives.
-	/// </remarks>
 	internal static float GetForecastSurvivingShare(this IBattleChara battleChara)
 		=> battleChara.GetForecastSurvivingShare(false);
 
@@ -597,8 +573,9 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// <see cref="GetForecastSurvivingShare(IBattleChara, bool)"/> on every fall, a single hit among them, and whatever
-	/// "Heal ahead of incoming damage" says. Only for <see cref="FallGrounds"/>, which measures what it held.
+	/// GetForecastSurvivingShare(IBattleChara, bool) on every fall, a single hit among them, and whatever "Heal ahead
+	/// of incoming damage" says; 1 without a forecast, and also once the forecast time to death has run out to 0. Only
+	/// for FallGrounds, which measures what it held, and as the base of that share.
 	/// </summary>
 	internal static float GetMeasuredSurvivingShare(this IBattleChara battleChara, bool instant)
 	{
@@ -735,18 +712,10 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// The single-heal threshold for <paramref name="battleChara"/> from <paramref name="normal"/>, or false where a heal
-	/// on him is excluded: healing does nothing on him (<see cref="StatusHelper.HealingIneffectiveStatus"/>, the recovery
-	/// penalty in Windurst), or the hold for his death trigger (<see cref="IsHeldForDeathTrigger"/>). One place for the
-	/// single-heal decision and the heal over time against damage over time (A432), so they cannot disagree.
+	/// The single-heal threshold for battleChara from normal, capped at HealthProtectedRatio under a protective status,
+	/// or false where a heal on him is excluded: healing does nothing on him, the recovery penalty in Windurst,
+	/// reported damage no heal can keep him through, or the hold for his death trigger.
 	/// </summary>
-	/// <remarks>
-	/// A protective status lowers the threshold instead of removing it. "Cannot die right now" is not "does not need
-	/// healing": Superbolide puts the gunbreaker at 1 HP on purpose, and when the window closes the target stands exactly
-	/// where it left them. Math.Min keeps the invariant that a protected target is never healed more readily than an
-	/// unprotected one, whatever the two settings are configured to. Living Dead with its hold switched off is no
-	/// protection here: its fall to zero is Walking Dead, not a spared hit (A306).
-	/// </remarks>
 	internal static bool TryHealSingleThreshold(this IBattleChara battleChara, float normal, out float threshold)
 	{
 		threshold = 0f;
