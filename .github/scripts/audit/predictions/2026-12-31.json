@@ -54,5 +54,12 @@
   "kind": "present",
   "situation": "cast cancelled by RSR: .* for a member about to die",
   "match": "emergency heal ahead of the queue: .* executed"
+ },
+ {
+  "id": "held-single-defence-goes-before-a-deadly-tankbuster",
+  "archive": "A1659",
+  "kind": "each",
+  "situation": "held single defences released: tankbuster",
+  "match": "takes \\d+\\s?%, leaves the tank (?:-\\d+|\\d|1[0-5])\\s?%"
  }
 ]

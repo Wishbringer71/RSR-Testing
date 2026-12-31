@@ -447,7 +447,7 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Whether a single-target defense must not wait: the player or a tank stands in the critical
-	/// class.
+	/// class, or the tankbuster aimed at a tank, as measured, would put him there.
 	/// </summary>
 	/// <remarks>
 	/// <para>Only the player and the tanks, because they are who a single-target defense reaches: the
@@ -456,12 +456,26 @@ public partial class CustomRotation
 	/// arena gains nothing from it; the heal chain answers for them.</para>
 	/// <para>An announced tankbuster is deliberately not a reason by itself. It is the very signal that
 	/// opens the single-target defense, so yielding to it would dissolve every hold at the moment it is
-	/// asked - two busters in a row would both lose the stretch. A buster has no measured size to weigh
-	/// as the area cast does; the test left is the one that needs none.</para>
+	/// asked - two busters in a row would both lose the stretch. Its measured size is what counts, as for the
+	/// area cast (<see cref="DataCenter.AimedTankbusterLeaves"/>, concept 08, A1659); one never measured answers only
+	/// through the class test.</para>
+	/// <para>The answer is kept for one frame, like the area's.</para>
 	/// </remarks>
 	/// <param name="why">Who is in danger, or empty.</param>
 	/// <returns>True when a hold of a single-target defense must yield.</returns>
 	internal static bool SingleDefenseDanger(out string why)
+	{
+		(var danger, why) = _singleDanger.Value;
+		return danger;
+	}
+
+	private static readonly FrameCached<(bool Danger, string Why)> _singleDanger =
+		new(static () => (FindSingleDanger(out var why), why));
+
+	// The tankbuster the trace has named, so one cast writes one line; the next one without danger clears it.
+	private static uint _releasedForBuster;
+
+	private static bool FindSingleDanger(out string why)
 	{
 		foreach (var member in PartyMembers)
 		{
@@ -476,8 +490,23 @@ public partial class CustomRotation
 				why = $"{member.Name} is in the critical class";
 				return true;
 			}
+
+			// The rating covers tanks alone, and an invulnerable one is not in danger from the hit.
+			if (DataCenter.AimedTankbusterLeaves(member, out var actionId, out var share, out var left)
+				&& left <= HealthForDyingTanks && member.IsUnprotectedForHealing())
+			{
+				why = $"the tankbuster ({share:P0} of max HP as measured) would put {member.Name} into the critical class";
+				if (_releasedForBuster != actionId)
+				{
+					_releasedForBuster = actionId;
+					DefenseTrace.Line($"held single defences released: tankbuster #{actionId} takes {share:P0}, leaves the tank {left:P0}");
+				}
+
+				return true;
+			}
 		}
 
+		_releasedForBuster = 0;
 		why = string.Empty;
 		return false;
 	}

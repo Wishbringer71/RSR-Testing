@@ -1083,7 +1083,7 @@ zweiten plant RSR für ihn (Abschnitt „Gemessener Tankbuster: das geringste Mi
 Ein bekannter Tankbuster ist er damit nicht: Er öffnet die Abwehr nicht ohne Rückhaltung, und der Plan hält für ihn
 nichts weiter zurück – sonst höbe jeder gelernte Trash-Zauber im Pull die Rückhaltung auf.
 Als strategische Rückhaltung läuft sie über die universelle Schicht (`HoldSingleDefense`): Steht er oder ein Tank in
-der kritischen Klasse, fällt sie weg. Lebt kein Heiler, entfällt die Rückhaltung ganz (Abschnitt „Ohne
+der kritischen Klasse oder brächte ein gemessener Tankbuster einen Tank dorthin, fällt sie weg. Lebt kein Heiler, entfällt die Rückhaltung ganz (Abschnitt „Ohne
 Heiler: den eigenen Tod hinauszögern").
 
 Eine Methode für alle vier Tanks: `StaggeredBigMitigation(big, upgraded)`; Paladin, Krieger, Dunkelritter und

@@ -471,9 +471,15 @@ Pictomancer und Tänzer, deren Text ohne Ausnahme gilt.
     zurückhält, also auch Camouflage und Schutzwall, die ihm nichts nützen und dem Tank fehlen.
 - **Ein angekündigter Tankbuster allein ist kein Grund.** Er ist genau das Signal, das die Einzelabwehr öffnet; wiche
   die Rückhaltung ihm, wäre sie in dem Moment aufgelöst, in dem sie gefragt ist — zwei Tankbuster in Folge verlören
-  beide die Streckung. Für einen gewirkten, gemessenen Tankbuster gibt es einen Anteil (Konzept 13,
-  „Die Tankbuster-Tabelle“); mit ihm rechnet der Plan des Tanks (Konzept 09,
-  „Gemessener Tankbuster: das geringste Mittel“), die Schranke liest ihn nicht – für sie bleibt Klasse 1.
+  beide die Streckung.
+- **Ein gemessener Tankbuster, der den Tank in die kritische Klasse brächte, ist einer** (A1659), wie beim Flächentreffer. Gerechnet wird mit `AimedTankbusterLeaves`: LP jetzt, dazu die Barriere, die beim Treffer noch steht,
+  weniger der gemessene Anteil unter der dann noch liegenden Minderung (Konzept 13, „Die Tankbuster-Tabelle“); bleibt höchstens `HealthForDyingTanks`, weicht die Rückhaltung.
+  - *Im Kampf:* Der Tank steht bei 55 %, ein gemessener Tankbuster nimmt 50 %. Der Weißmagier hat Göttlichen Segen gelegt; mit ihm bleiben rund 10 %. Wasserschleier geht jetzt vor dem Treffer dazu, statt erst danach, wenn der Tank
+    in der kritischen Klasse steht. Steht er bei 95 %, bleibt Wasserschleier für den nächsten Treffer.
+  - *Wie oft:* Von 188 gemessenen Tankbustern (Stand 25.12.2026) nimmt der mittlere ohne Minderung 33 %, jeder zehnte 68 % und mehr, vier 85 % und mehr. Ein voller Tank löst die Freigabe also fast nie aus, ein angeschlagener oft.
+  - *Preis:* Das zweite Mittel fehlt für einen weiteren Tankbuster in seiner Abklingzeit. Er ist kleiner als ein toter Tank jetzt.
+  - *Beim Tank selbst* ändert sich wenig: Ein bekannter Tankbuster löst seine Rückhaltungen im Pull schon, und was er wofür nimmt, entscheidet der Plan (Konzept 09, „Gemessener Tankbuster: das geringste Mittel“).
+  - *Ohne Antwort* bleibt die Rechnung bei einem nie gemessenen Treffer, bei mehreren zugleich auf denselben Tank und bei einer Vorhersage ohne Aktion; dort gilt Klasse 1.
 - **Unverwundbare zählen nicht:** Ein Tank unter Hallowed Ground oder Superbolide steht absichtlich
   niedrig und ist durch den Treffer nicht gefährdet.
 - **Einsatzzeit aus dem Aktionsprotokoll, Ladung aus der Wiederaufladegruppe, nie vom Knopf:** Manche
@@ -499,7 +505,7 @@ Pictomancer und Tänzer, deren Text ohne Ausnahme gilt.
 
 - **Ein Treffer ohne Zauberleiste** wird nur über Klasse 1 erkannt. Die Schranke kann ihn sonst
   nicht vorhersehen.
-- **Ein Tankbuster auf einen gesunden Tank** löst keine Rückhaltung; erst Klasse 1.
+- **Ein Tankbuster, den der Tank über der Linie übersteht oder dessen Größe nicht gemessen ist,** löst keine Rückhaltung; erst Klasse 1.
 
 ### Warum die Schranke für jede Rückhaltung gilt
 

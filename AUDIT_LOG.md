@@ -45047,6 +45047,17 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* `DefenseTrace.log`: „Holy and the slow: held - pack slowed“ nur in Rudeln, die ab da noch über 20 s stehen.
 *Prüfgrad:* Mitschnitte, Simulation, Compile; im Spiel nicht beobachtet.
 
+### A1659 · Die Schranke der Einzelabwehr liest den gemessenen Tankbuster (31.12.2026)
+
+*Lage:* Jede strategische Rückhaltung der Einzelabwehr (Wasserschleier neben Göttlichem Segen, Rückhaltungen für Schaden) wich nur, wenn der Spieler oder ein Tank schon in der kritischen Klasse stand. Die Flächenabwehr wich in derselben Lage auch, wenn der gemessene Treffer ein Mitglied dorthin brächte.
+*Ursache:* `SingleDefenseDanger` nannte im Kommentar, ein Tankbuster habe keine gemessene Größe. Das galt vor der Tankbuster-Tabelle; `AimedTankbusterLeaves` (A373) rechnet seither, was er dem Tank lässt.
+*Gemessen:* 188 Tankbuster der gelernten Tabelle vom 25.12.2026: ohne Minderung 33 % im Median, 68 % beim 90. Perzentil, vier ab 85 %. Ein voller Tank löst die Freigabe fast nie aus, ein angeschlagener oft.
+*Umgesetzt:* Bleiben dem Tank nach dem Treffer höchstens `HealthForDyingTanks`, Barriere und Minderung beim Einschlag eingerechnet, weicht die Rückhaltung. Unverwundbare zählen nicht. Die Antwort gilt je Bild.
+*Optionen:* nichts tun (verworfen: das zweite Mittel kam nach dem Treffer, der es brauchte); jeder Tankbuster löst (verworfen: löste jede Streckung auf); gemessen und gefährlich (gewählt).
+*Falsifikation:* kein Defekt – die Flächenabwehr behandelt dieselbe Lage anders; Option falsch, weil eine Heilung noch käme – sie ist nicht sicher, und der Irrtum kostet ein Mittel, kein Leben; ausgeliefert ohne Wirkung – bei nie gemessenen Tankbustern und bei zweien zugleich auf denselben Tank.
+*Vorhersage:* `DefenseTrace.log`: „held single defences released: tankbuster #… takes …, leaves the tank …“ mit höchstens der eingestellten Linie, beim Weißmagier danach Wasserschleier vor dem Treffer.
+*Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

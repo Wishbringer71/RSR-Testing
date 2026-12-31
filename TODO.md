@@ -54,14 +54,6 @@ Nächster Schritt: an den gemessenen Raidwides rechnen, ob eine Auswahl nach Tre
 Stance in Kreszentia.
 Konzept 08, „Die Antwort auf einen eingehenden Treffer“.
 
-### Schranke der Einzelabwehr liest den gemessenen Tankbuster nicht · N
-Nach einem Göttlichen Segen bleibt Wasserschleier gehalten, bis der Tank in der kritischen Klasse steht, auch wenn ein
-gemessener Tankbuster ihn dorthin brächte; die Flächenabwehr weicht in derselben Lage.
-Ort: Schranke der Rückhaltungen in der Einzelabwehr.
-Nächster Schritt: am Code messen, ob die vorausgerechnete Gesundheit den gemessenen Tankbuster schon trägt; sonst im
-Loop erweitern oder den Preis rechnen.
-Konzept 08, „Warum die Schranke so misst“.
-
 ### Ohne Heiler: Begleitgruppe, zurückgekehrter Heiler, Rückhaltung für Schaden · N
 Mit „Heal and raise party NPCs“ aus gibt der Tank neben lebendem NPC-Heiler seine Staffel auf; ein Heiler, der im
 Kampf am Startpunkt steht, zählt als lebend, ohne zu heilen; ob eine Rückhaltung für Schaden ohne Heiler weiter hält,
