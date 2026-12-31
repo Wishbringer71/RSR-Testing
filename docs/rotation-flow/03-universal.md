@@ -5028,9 +5028,9 @@ Welche Aktion eines Jobs bewegt und wo sie verdrahtet ist, steht in Konzept 05, 
 Bewegungsaktion darf.
 
 **Sicherheit des Landepunkts (A313, A498, A934).** Mit „Check where movement actions land" (ab Werk an) fragt RSR vor
-jeder Bewegungsaktion BossModReborn, ob sie in einer Gefahrenzone endet, und den Client und vnavmesh, ob am Landepunkt Boden liegt
+jeder Bewegungsaktion BossModReborn, ob sie in einer Gefahrenzone endet, und den Client und das Bodennetz von vnavmesh oder MappingTheRealm, ob am Landepunkt Boden liegt
 (`ActionTargetInfo.CheckMovementSafety`; je Aktion abschaltbar mit
-„Skip the check where this movement action lands (BossModReborn, vnavmesh)", `SkipPositionSafetyCheck`).
+„Skip the check where this movement action lands (BossModReborn, vnavmesh or MappingTheRealm)", `SkipPositionSafetyCheck`).
 
 BossModReborn prüft den Landepunkt, nicht den Weg (`ActionPredicate.IsDashSafe`, Werkzeugquelle, gelesen am Stand
 100f4d5 vom 18.12.2026). Unsicher ist ein Sprung dort, wenn das Modul in dieser Phase jeden Sprung verbietet
@@ -5121,7 +5121,8 @@ antwortet aus der Arena seines Moduls; ohne Modul gilt seine Vorgabe, ein Quadra
 (`AIHints.DefaultBounds`, 8d5ff8e21), und ohne BossModReborn ist jeder Landepunkt für diese Frage sicher
 (`DataCenter.IsFixedDashSafe`). Den Abgrund und das Loch im Boden kennt die Bodenprüfung, mit und ohne Modul
 (`DataCenter.FloorAt`), aus zwei Quellen. Zuerst der Client (O5): ein Strahl nach unten und die Frage, ob das getroffene
-Bodenstück abgeschaltet ist („Was das Spiel hier ablehnt“, *Fehlender Boden*). Danach das Netz von vnavmesh. Sagt eine der
+Bodenstück abgeschaltet ist („Was das Spiel hier ablehnt“, *Fehlender Boden*). Danach das Bodennetz: von vnavmesh oder,
+wo es nicht läuft oder für den Ort kein Netz hat, von MappingTheRealm. Sagt eine der
 beiden, dass Boden fehlt, gilt der Landepunkt als unsicher; antwortet keine, als sicher. Im Kampf: Ohne Modul springt Elusive Jump, Hell's Egress,
 Displacement, Repelling Shot oder Hissatsu: Yaten rückwärts, En Avant, Smudge oder Aetherial Shift vorwärts nicht über
 eine Kante, unter der eine der beiden keinen Boden kennt; eine Todeswand ohne Modul kennt keine der beiden Prüfungen (O3; TODO,
@@ -5139,6 +5140,15 @@ gelisteten Rückstoß, der den Spieler erreicht (Konzept 13,
   (Materialbit 0x2000000) und unsichtbare Zonenwände sind nicht begehbar. Über IPC fragt man `Nav.IsReady` und
   `Query.Mesh.IsPointOnMesh(Punkt, halbe Höhe, auch Unerreichbares)`: ob unter einem Punkt Netz liegt. Eine Todeswand
   kennt es nicht – sie ist keine Kollision; keine Stelle im Quelltext nennt sie.
+- *MappingTheRealm löst vnavmesh ab.* vnavmesh 1.2.3.16 (awgil/ffxiv_navmesh 3db649f43, 30.12.2026) bietet beim Laden seinen
+  Nachfolger an und erklärt sich für ersetzt; MappingTheRealm (PunishXIV/MappingTheRealm ef0706ecf, 31.12.2026, Version
+  2.0.0.7) bittet, vnavmesh abzuschalten. Danach ist „vnavmesh“ nicht mehr geladen. MappingTheRealm meldet dann dessen alte
+  Schnittstelle an, aber ohne `Query.Mesh.IsPointOnMesh` (`LegacyNavigationIpc.Bind`): Wer nur diese Abfrage kennt, fragt nach
+  dem Wechsel kein Netz mehr. Seine eigene Abfrage ist `MappingTheRealm.GetFloor(Punkt, auch Unerreichbares, Weite)`:
+  der höchste Boden, der nicht über dem Punkt liegt, bevorzugt genau senkrecht darunter, sonst ein Randpunkt innerhalb der
+  Weite; keine Antwort, wo innerhalb der Weite kein Netz liegt oder sich die Kollision seit dem Bau geändert hat.
+  `GetNearestPointOnMesh` taugt nicht: Es sucht den räumlich nächsten Punkt, am Hang also seitlich versetzt. Boden mit dem
+  Lochmerkmal 0x2000000 führt auch dieses Netz nicht (`MaterialRules`).
 - *BossModReborn* führt jede Arena von Hand je Modul (`ArenaBounds`), die Todeswand meist als Änderung der Arena beim
   Pull; ohne Modul hat es keine.
 - *Seine Mitschnitte* (20 Dateien, 10. bis 19.11.2026): keine der 20 Todeswand-Aktionen, die BossModReborn kennt, traf ihn
@@ -5151,6 +5161,12 @@ gelisteten Rückstoß, der den Spieler erreicht (Konzept 13,
 - *O2 Boden über vnavmesh:* unter dem Landepunkt muss Netz liegen; zuvor die Gegenprobe, dass unter dem Spieler selbst
   Netz liegt – sonst beschreibt das Netz diese Arena nicht (eine Plattform, die erst im Kampf erscheint), und die Frage
   bleibt offen (Lücke am Rand: siehe Abwägung, O2).
+- *O6 Dasselbe über MappingTheRealm:* zuerst `GetFloor` mit Weite 0 – liegt der Boden senkrecht unter dem Landepunkt und nicht
+  tiefer, als der Sprung weit ist, ist er da. Kommt nichts, dieselbe Frage mit einer Weite bis zum Spieler, unter dem Netz
+  liegt: Findet sie Boden anderswo, fehlt er am Landepunkt; findet sie nichts, hat sich dort die Kollision geändert, und
+  das Netz schweigt.
+- *O7 vnavmesh allein weiter fragen* (Nullvariante zum Wechsel) oder *die alte Schnittstelle über die Brücke:* `NearestPoint`
+  und `PointOnFloor` gibt es dort, `IsPointOnMesh` nicht.
 - *O3 Todeswand lernen:* trifft eine namenlose Ringaktion ohne Wirkzeit und ohne Omen ein Mitglied, liegt der Rand
   innerhalb seines Abstands zur Quelle; Mitglieder, die sie nicht traf, liegen innen. Je Gebiet gelernt.
 - *O4 Ohne Modul in einem Bosskampf kein fester Sprung.*
@@ -5170,6 +5186,15 @@ gelisteten Rückstoß, der den Spieler erreicht (Konzept 13,
   Gegenprobe schlägt fehl, und jeder Landepunkt gilt als unbekannt und damit sicher – gerade in der Stellung, in der
   ein Rücksprung über die Kante am wahrscheinlichsten ist (unbelegt, ob `IsPointOnMesh` waagerecht eine Toleranz hat).
   In dieser Stellung antwortet O5, dessen Boden bis an die Kante reicht.
+- *O6:* Stärke: Das Loch mit Kollision, das der Strahl des Clients für Boden hält, bleibt nach dem Wechsel bekannt. Ändert
+  sich die Arena im Kampf, schweigt dieses Netz für das geänderte Feld, statt wie das von vnavmesh ein starres Loch zu
+  melden; dann entscheidet der Client, der den Boden dieses Augenblicks kennt. Schwäche: Wo man fliegen kann, nennt
+  `GetFloor` nur Boden, auf dem ein Reittier landen darf; ein Sprung auf anderen Boden bleibt dort aus – der Preis ist ein Sprung in
+  der offenen Welt, in Instanzen fliegt niemand. Bedrohung: Die Schnittstelle ist jung; fällt die Abfrage weg oder ändert
+  sich, schlägt die Gegenprobe am eigenen Standort fehl, und es gilt der Client.
+- *O7:* Ohne O6 bliebe nach dem Wechsel der Client allein: Abgründe und weggebrochener Boden wären weiter bekannt, das Loch
+  mit Kollision nicht. Eine Stärke hat es nicht. Die Brücke bietet dieselbe Frage nur, solange vnavmesh fehlt
+  und der Spieler sie nicht abschaltet (`/mtr vnavipc off`); die eigene Schnittstelle gilt immer.
 - *O3:* Stärke: kennt die Todeswand nach dem ersten Treffer. Schwäche: der erste Treffer, und in seinen Mitschnitten
   trat die Lage nie ein; ein Ring ohne Wirkzeit ist auch manche gewöhnliche Mechanik (Bedrohung: falsch gelernter Rand
   sperrt Sprünge in der Mitte). Ohne einen beobachteten Fall fehlt die Anforderung, an der sich die Regel messen ließe.
@@ -5184,12 +5209,11 @@ gelisteten Rückstoß, der den Spieler erreicht (Konzept 13,
 *Antithesen.* (1) *Kein Defekt:* Er springt selten, BossModReborn hat für fast jeden Inhalt seines Profils ein Modul –
 widerlegt für die Lage mit abgeschalteter Prüfung: Dann fragt RSR auch mit Modul nicht; deshalb steht sie ab Werk an.
 (2) *O2 falsch:* Das Netz kennt keine Plattformen, die eine Phase bringt – abgefangen durch die Gegenprobe am eigenen
-Standort. (3) *Ausgeliefert, und nichts ändert sich:* Ohne vnavmesh oder ohne Netz für das Gebiet antwortet O2 nicht.
-Bei ihm läuft vnavmesh und lädt beim Gebietswechsel sein Netz (Dalamud-Protokoll vom 16.11.2026,
-„Starting transition … to 'ffxiv/…'“); offen bleibt, ob es das Netz einer Instanz rechtzeitig fertig hat – bis dahin
-antwortet es „nicht bereit“, und es gelten O1 und O5. Eine Todeswand ohne Modul bleibt unbekannt (O3; TODO, „Todeswand ohne BossMod-Modul lernen“).
+Standort. (3) *Ausgeliefert, und nichts ändert sich:* Ohne Netz-Plugin oder ohne Netz für das Gebiet antworten O2 und O6
+nicht; dann gelten O1 und O5, die beide Plugins nicht brauchen. So ist es auch, solange das Netz einer Instanz noch gebaut
+wird. Er hatte am 27.12.2026 beide Plugins entfernt; für ihn trägt in diesem Stand allein der Client. Eine Todeswand ohne Modul bleibt unbekannt (O3; TODO, „Todeswand ohne BossMod-Modul lernen“).
 
-*Entscheidung.* O1, O2 und O5 zusammen, O3 als offene Arbeit mit Auflösungsbedingung: der erste beobachtete Treffer einer
+*Entscheidung.* O1, O2, O5 und O6 zusammen (O7 verworfen), O3 als offene Arbeit mit Auflösungsbedingung: der erste beobachtete Treffer einer
 Todeswand ohne Modul. Umgesetzt wie unter *Sachstand* beschrieben. Geprüft werden auf Boden der feste Sprung, der
 Rücksprung vom Ziel, der Ort am Boden und der Sprung auf ein Ziel, dieser am Rand der Trefferfläche und nur nach O5: Ein
 Gegner kann neben der Plattform stehen oder über einer Lücke schweben. *Im Kampf:* Sternensturz oder ein anderer
@@ -5236,7 +5260,7 @@ einige haben sonderformen“; A935.)
 
 | Anforderung | Kriterium | Stelle | Beleg | Messweg |
 |---|---|---|---|---|
-| Kein Sprung von RSR über einen Abgrund | Landepunkt ohne Boden nach dem Client oder ohne Netz → abgelehnt | `ActionTargetInfo.MovementSafety`, `DataCenter.FloorAt` | Client vom 19.12.2026, vnavmesh `IsPointOnMesh` | Spurzeile „movement check: … held - …“ mit dem Grund „lands where there is no floor“ |
+| Kein Sprung von RSR über einen Abgrund | Landepunkt ohne Boden nach dem Client oder ohne Netz → abgelehnt | `ActionTargetInfo.MovementSafety`, `DataCenter.FloorAt` | Client vom 19.12.2026, vnavmesh `IsPointOnMesh`, MappingTheRealm `GetFloor` | Spurzeile „movement check: … held - …“ mit dem Grund „lands where there is no floor“ |
 | Jede Ablehnung lesbar, ohne Flut | je Aktion und Grund eine Zeile je Gebiet, auch wenn mehrere Sprünge im selben Frame abgelehnt werden | `ActionTargetInfo.TraceRefusal` | – | Spurzeile „movement check: … held - …“ |
 | Kein falscher Abbruch auf unbekanntem Boden | eigener Standort ohne Boden oder nicht auf dem Netz → diese Quelle schweigt | `DataCenter.FloorAt` | Gegenprobe | keine Ablehnung aus diesem Grund, wo er steht |
 | Prüfung ab Werk | Schalter an | `Configs.CombatAndTarget` | seine Regel „Sicherheit vor Schaden“ | Einstellungsfenster |
@@ -5502,7 +5526,7 @@ abseits zu stehen; der Verlust ist ein verschobener oder einzelner verlorener An
 
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
-| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Keine Bewegungsaktion von RSR endet in einer angekündigten Fläche oder über einer Kante, die BossModReborn, der Client oder vnavmesh kennt | „Sicherheit des Landepunkts“, „Arenagrenzen ohne BossMod-Modul“ | A313, A498, A934 | „movement check: … held - …“ |
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Keine Bewegungsaktion von RSR endet in einer angekündigten Fläche oder über einer Kante, die BossModReborn, der Client, vnavmesh oder MappingTheRealm kennt | „Sicherheit des Landepunkts“, „Arenagrenzen ohne BossMod-Modul“ | A313, A498, A934 | „movement check: … held - …“ |
 | dieselbe; Blaumagier und Inhaltsaktionen in seinem Profil (A519) | Jede Aktion mit `AffectsPosition` trägt einen Bewegungstyp | „Welche Aktion bewegt, sagen die Blätter“ | A174, A519 | `check_movement_types.py` in der CI |
 | Nichts empfehlen, was ihn für Schaden aus einer sicheren Position holt (CLAUDE.md, „Spielweise“); der Text einer Einstellung bindet (code.md, „Kausalität“) | Ein Sprungangriff geht ohne Vorwärts-Befehl, eigenen Druck, Countdown oder Gefahrenschalter nur innerhalb der Grenze „Only use damaging gap closers within this distance“; steht dort ein Ziel, springt er auf eines davon | „Welche Aktion bewegt, sagen die Blätter“, *Es gilt*; „Abstand für Sprungangriffe“ | A358, A519, A961 | Vorhersage A961: Sternensturz in jedem Fenster von Drachengeist auf die Puppe, an der er steht |
 | Der Text einer Einstellung bindet (code.md, „Kausalität“) | Auf den Bewegungsbefehl begrenzt nur die Reichweite der Aktion den Ort am Boden; drückt er die Aktion selbst, fängt RSR sie nicht ab | „Bewegung zu einem Ort am Boden“ | A520 | ACT-Mitschnitt: Position nach Böse Ahnung, Shukuchi oder Cloud Skim (Quelle x/y der nächsten eigenen Zeile 21) gegen Reichweite und Kandidaten |
@@ -5513,7 +5537,7 @@ abseits zu stehen; der Verlust ist ein verschobener oder einzelner verlorener An
 - Der Strahl trifft jeden Boden, auf dem man stehen kann (Materialmaske 0x4000, dieselbe wie bei der Sichtlinie).
   Unbelegt; trifft er ihn unter dem Spieler nicht, schweigt die Prüfung, trifft er ihn nur am Landepunkt nicht, bleibt ein
   Sprung aus. Prüft: die Spurzeile „movement check: … held - …“ in Arenen ohne Kante.
-- vnavmesh hat das Netz einer Instanz fertig, bevor der erste Sprung fällt. Unbelegt; bis dahin gelten O1 und O5.
+- vnavmesh oder MappingTheRealm hat das Netz einer Instanz fertig, bevor der erste Sprung fällt. Unbelegt; bis dahin gelten O1 und O5.
 - Er steht abseits seines Ziels meist wegen einer Mechanik. Unbelegt; davon hängt die *Bilanz im Kampf* in „Abstand
   für Sprungangriffe“ ab: Steht er ohne Gefahr abseits, kostet die Grenze einen verschobenen Angriff ohne Nutzen.
 - Eine Todeswand trifft mit einer namenlosen Ringaktion ohne Wirkzeit aus der Mitte (4 von 4 Ringen in seinen

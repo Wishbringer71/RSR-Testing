@@ -45153,6 +45153,18 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* keine Zeile in `DefenseTrace.log`, weil die Fähigkeiten bei Voreinstellungen gleich fallen; `forecast-held-with-reason` gilt für die Zauber unverändert.
 *Dazu:* `CHANGELOG.md` nennt vier geänderte Verhalten der Basisklassen (Leg Sweep und Low Blow, Abwehr ohne Gegner am Spieler, `HoldSingleDefense`, Ladungen vor dem Tod eines Bosses). Im Release-Text stehen Abwehr und Angriff der Tanks nicht mehr unter „Healing“.
 
+### A1670 · Bodenprüfung von Sprüngen: MappingTheRealm neben vnavmesh gefragt (31.12.2026)
+
+*Anlass:* Quellenabgleich am 31.12.2026. vnavmesh 1.2.3.16 (awgil/ffxiv_navmesh 3db649f43) erklärt sich beim Laden für ersetzt und bietet MappingTheRealm an.
+*Defekt:* RSR fragte das Netz nur, wenn ein Plugin namens „vnavmesh“ geladen ist, und nur über `Query.Mesh.IsPointOnMesh`. Nach dem Wechsel fragt es kein Netz mehr, ohne Meldung. Im Kampf: Ein Loch im Boden, das Kollision hat und das der Strahl des Clients deshalb für Boden hält, ist für einen Rück- oder Vorwärtssprung nicht mehr bekannt. Abgründe und weggebrochenen Boden kennt der Client weiter.
+*Gelesen:* PunishXIV/MappingTheRealm ef0706ecf (31.12.2026), dazu die Zeichenketten der ausgelieferten 2.0.0.7. Die Brücke für vnavmeshs Schnittstelle ist an, sobald vnavmesh fehlt, meldet `IsPointOnMesh` aber nicht an. Eigene Abfrage `MappingTheRealm.GetFloor`.
+*Behoben:* `MappingTheRealm_IPCSubscriber`, `DataCenter.FloorAt` fragt Client, vnavmesh, dann MappingTheRealm. „Kein Boden“ gilt nur, wenn die zweite Abfrage mit einer Weite bis zum Spieler Boden anderswo findet; findet sie nichts, hat sich die Arena dort geändert, und der Client entscheidet. Einstellungstext und Knopftext nennen beide, in sechs Sprachen.
+*Verworfen:* `GetNearestPointOnMesh` (am Hang seitlich versetzt); die alte Schnittstelle über die Brücke (dieselbe Frage nur, solange vnavmesh fehlt und die Brücke an ist).
+*Falsifikation:* (1) kein Defekt – für Abgründe richtig, für Löcher mit Kollision nicht. (2) Option falsch – ändert sich die Schnittstelle, schlägt die Gegenprobe am eigenen Standort fehl, und es gilt der Client. (3) nichts ändert sich – ohne eines der beiden Plugins, so der zuletzt gemeldete Stand vom 27.12.2026; dann trägt der Client allein.
+*Prüfgrad:* Quelltext beider Plugins, Compile. Im Spiel nicht beobachtet, kein unabhängiger Prüfer.
+*Vorhersage:* „movement check: … held - it lands where there is no floor“ mit MappingTheRealm statt vnavmesh, wo ein Rück- oder Vorwärtssprung über einem Loch endet; keine solche Zeile, wo Boden liegt. Welche Quelle ablehnte, zeigt die Zeile nicht.
+*Quellen vom selben Tag ohne Nutzen für den Kampf:* awgil/ffxiv_bossmod 40a496c9d (Anzeige eines Kampfs), dajoey/lalalazy 8d41ddab1 (Markt, Jagd), ofnature/Daedalus 43ec8f5df (Versionsangaben), t3knical/DalamudPlugins 800931cfa (Downloadzähler), priestkos/KosHome a155fbede (Bilder), xiv-gear-planner/gear-planner 8ab2cea71 (Ladezeiten).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

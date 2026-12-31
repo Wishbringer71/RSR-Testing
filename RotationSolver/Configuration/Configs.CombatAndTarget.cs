@@ -767,7 +767,7 @@ internal partial class Configs
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Check where movement actions land",
 		Description = "In a fight: before RSR moves you with an action, it asks BossModReborn for danger zones, "
-			+ "and the game and vnavmesh for the floor.\nA jump into a zone or over an abyss stays out.\nOff: it jumps unchecked.",
+			+ "and the game, vnavmesh or MappingTheRealm for the floor.\nA jump into a zone or over an abyss stays out.\nOff: it jumps unchecked.",
 		Filter = AutoActionUsage)]
 	private static readonly bool _bmrSafetyCheckAuto = true;
 

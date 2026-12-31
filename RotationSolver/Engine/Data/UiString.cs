@@ -86,7 +86,7 @@
 		[Description("Don't use this action when the target's HP is below this")]
 		ConfigWindow_Actions_MinHPPercent,
 
-		[Description("Skip the check where this movement action lands (BossModReborn, vnavmesh)")]
+		[Description("Skip the check where this movement action lands (BossModReborn, vnavmesh or MappingTheRealm)")]
 		ConfigWindow_Actions_SkipPositionSafetyCheck,
 
 		[Description("Time to kill needed to use this action")]

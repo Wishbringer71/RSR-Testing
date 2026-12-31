@@ -674,7 +674,7 @@ Anzeige des Spiels.
   holen. Zum Pull hat der Gegner noch nichts gewirkt, und die Position eines Nahkämpfers ist dann am Ziel (sein
   Hinweis). Wer zum Pull bewusst Abstand hält – ein Gegner, der zum Kampfbeginn springt oder zurückstößt –, schaltet die
   Einstellung ab. Vor dem Sprung prüft „Check where movement actions land" (ab Werk an) den Landepunkt gegen die
-  Gefahrenzonen von BossModReborn und den Boden von vnavmesh (Konzept 03, „Sicherheit des Landepunkts“, A934).
+  Gefahrenzonen von BossModReborn und den Boden (Konzept 03, „Sicherheit des Landepunkts“, A934).
 - *Landeseite:* Der Sprung endet am Trefferkreis des Ziels auf der Seite, von der er kommt, am Pull also vor dem Boss, bis
   der Tank ihn dreht. Zu Fuß kommt er an derselben Stelle an, 0,4 bis 2,8 s später; ein Frontalangriff als erste Aktion
   träfe ihn dort ebenso. Den Unterschied macht nur ein Angriff in genau dieser Zeitspanne, und kein Weg des Spielers führt in ihr auf

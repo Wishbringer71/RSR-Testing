@@ -21,8 +21,8 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "10ffa45a1b2f2d08b311cb3c751d06e549b09b11",
-   "date": "2026-12-30",
+   "commit": "40a496c9df9a3dc9a6cab566a2adefb4640d30cb",
+   "date": "2026-12-31",
    "use": "BossMod (Original)"
   },
   {
@@ -33,8 +33,8 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "3dfa7e52119544b76217548017753ad072356f4a",
-   "date": "2026-12-30",
+   "commit": "8d41ddab10bc08c90cb632d3c5908ac6cba0caf4",
+   "date": "2026-12-31",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
@@ -129,8 +129,8 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "ab2c3eeb985e8aa6571009b5246f21d15e010038",
-   "date": "2026-12-30",
+   "commit": "43ec8f5df893fa068c1d7919f4d037ad9ffd9e55",
+   "date": "2026-12-31",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
@@ -195,8 +195,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "a6cd5ac0ebd6d2ea02e67fdc8fd68c7c0fe469ea",
-   "date": "2026-12-30",
+   "commit": "800931cfa29cff684326b4337be83bf064b68554",
+   "date": "2026-12-31",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -249,8 +249,8 @@
   },
   {
    "repo": "priestkos/KosHome",
-   "commit": "4ee99abae0d02e053560a3b3a9b75a34629792c8",
-   "date": "2026-12-27",
+   "commit": "a155fbede6f73380f271771fe962a717a420c5a2",
+   "date": "2026-12-31",
    "use": "PvP: Frontline-Strategie, FrontlineAdvisor als App darin (Konzept 25, Quellen; A1005)"
   },
   {
@@ -260,9 +260,15 @@
    "use": "Projection, IPC, Einstellungen der Projection (Konzept 13, A920, A921)"
   },
   {
+   "repo": "PunishXIV/MappingTheRealm",
+   "commit": "ef0706ecf23b1ac6bcceb83d7cdb171d03198e2fb2b03f84f3cbb839b730b881",
+   "date": "2026-12-31",
+   "use": "Nachfolger von vnavmesh: Boden unter dem Landepunkt (IPC GetFloor), Konzept 03, A1670"
+  },
+  {
    "repo": "awgil/ffxiv_navmesh",
-   "commit": "e67b829bead8a410f2d3961725775ca24f0c541a",
-   "date": "2026-12-30",
+   "commit": "3db649f435de33443e37c7c06fd0c7cd0d8d42af",
+   "date": "2026-12-31",
    "use": "vnavmesh: floor under a landing point (IPC), concept 03, A934"
   },
   {
@@ -291,8 +297,8 @@
   },
   {
    "repo": "xiv-gear-planner/gear-planner",
-   "commit": "bbb59d0cc459382577bb807c4930a5ddb0778f99",
-   "date": "2026-12-24",
+   "commit": "8ab2cea71bf87ba29722c7b0d272c0c4bf45fef9",
+   "date": "2026-12-31",
    "use": "Formeln der Charakterwerte, Grenze je Gegenstand, Kappe bei Synchronisation, Materia-Löser (Konzept 26, A1171)"
   },
   {

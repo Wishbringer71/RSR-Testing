@@ -3,7 +3,7 @@ namespace RotationSolver.Engine.Actions;
 public partial struct ActionTargetInfo
 {
 	/// <summary>
-	/// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A934): a landing point RSR computes itself that the client or vnavmesh says has no
+	/// Concept 03, "Arenagrenzen ohne BossMod-Modul" (A934): a landing point RSR computes itself that the client or a navmesh says has no
 	/// floor under it - an abyss or a hole in the arena - refuses the move, with BossModReborn's module or without it. Floor
 	/// lower than the move is long counts as none. Null when there is floor or nothing can say.
 	/// </summary>
@@ -11,7 +11,7 @@ public partial struct ActionTargetInfo
 		=> DataCenter.FloorAt(landing, reach) == false ? (false, NoFloor, true) : null;
 
 	/// <summary>
-	/// The same for a leap onto a target, asked of the client alone: vnavmesh's mesh can be missing around a boss on a
+	/// The same for a leap onto a target, asked of the client alone: a navmesh can be missing around a boss on a
 	/// pedestal where the leap lands safely (A1408).
 	/// </summary>
 	private static (bool Safe, string Reason, bool Measured)? WithoutGround(Vector3 landing, float reach)

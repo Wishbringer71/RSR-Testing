@@ -1013,7 +1013,7 @@ whether there is floor where you land:
   itself is asked for floor too: leaps onto a target, dashes and backsteps stay out over an arena section that broke
   away, without vnavmesh and right up to the edge. On `/rotation MoveForward` or `MoveBack` a fixed dash waits while its
   landing point lies in a danger zone, for as long as the command lasts ("Special state duration", 3 s by default),
-  like every dash onto a target. "Skip the check where this movement action lands (BossModReborn, vnavmesh)" in the
+  like every dash onto a target. "Skip the check where this movement action lands (BossModReborn, vnavmesh or MappingTheRealm)" in the
   action's settings turns it off for that action. The trace writes "movement check: ... held - ...". When a nameless
   enemy ring without a cast - a death wall - reaches you or a party member, the trace writes "arena edge: ..." once
   per action and area.

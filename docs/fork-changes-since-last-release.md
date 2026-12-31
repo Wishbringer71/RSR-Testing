@@ -182,6 +182,9 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Shields for a member no heal reaches.** Under a status that nullifies healing, a member attacked without an announced hit got
   nothing once he was about to fall. The healer's single-target defence now goes on him.
 
+- **Movement actions know holes in the floor with MappingTheRealm too.** vnavmesh is being replaced by it, and RSR asked only
+  vnavmesh. The game itself is still asked first and needs neither.
+
 ## Rotations
 - **The tincture goes ahead of the attack abilities on every job.** Reaper, Samurai, Paladin, Warrior, Red Mage, Pictomancer,
   Summoner, Sage and Scholar drank only when no attack ability was left, and part of its 30 seconds fell behind the burst.
