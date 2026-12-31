@@ -33,5 +33,12 @@
   "kind": "present",
   "situation": "Holmgang stands, but ",
   "match": "tankbuster #[0-9]+: Holmgang stands, but no healer lives to fill him up again - the plan keeps him above zero$"
+ },
+ {
+  "id": "gunbreaker-heart-on-himself-in-a-pull",
+  "archive": "A1636",
+  "kind": "present",
+  "situation": "single defence -> .*pull on you: at least",
+  "match": "single defence -> (Herz des Korunds|Heart of Corundum) #25758, game status"
  }
 ]

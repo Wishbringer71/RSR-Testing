@@ -707,7 +707,6 @@
   "Internal": "內部",
   "Interrupt delay range": "打斷延遲範圍",
   "Interrupt enemy casts": "打斷敵人的詠唱",
-  "Intervention goes on the other tank when a tankbuster is aimed at him: a tankbuster marker on him, or an enemy casting a tankbuster at him. It costs 50 Oath Gauge, which Holy Sheltron also needs.": "當死刑以另一名坦克為目標時，對他使用干預：他身上有死刑標記，或敵人正對他詠唱死刑。會消耗 50 點忠義量譜，而聖盾陣也需要它。",
   "Invulnerability": "無敵",
   "Is Shared": "共用",
   "It reads almost everything available in a combat frame: party members' statuses, enemy statuses, cooldowns, HP and MP, positions, enemy casts, combo state, combat time, your level and more.\n\nThen it highlights the best action on your hotbar, or clicks it for you.": "它會讀取戰鬥中每一幀幾乎所有可用的資訊：隊員的狀態、敵人的狀態、冷卻時間、HP 與 MP、位置、敵人的詠唱、連擊狀態、戰鬥時間、你的等級等等。\n\n然後在你的快速鍵列上標示最佳技能，或替你點擊。",
@@ -1402,7 +1401,6 @@
   "Use Immediately": "立即使用",
   "Use Inner Release while moving": "移動時使用原初的解放",
   "Use Intervene for damage in combat": "戰鬥中把調停用於輸出",
-  "Use Intervention on CoTank during tankbusters": "死刑時對另一名坦克使用干預",
   "Use Invulnerability for Starfall": "為 Starfall 使用 Invulnerability",
   "Use Kerachole as a heal when applicable": "適用時把堅角清汁當作治療使用",
   "Use Ley Lines automatically": "自動使用黑魔紋",
@@ -2605,7 +2603,7 @@
   "In a fight: alone in a deep dungeon, a magicite or incense that clears the floor saves you from dying, Elder Magicite only as the last one left.\nElder Magicite, demiclones and Barkbalm go against bosses.\nNever in a party.": "戰鬥中：獨自在深層迷宮時，會用能清空整層敵人的魔石或焚香救你免於死亡；Elder Magicite 僅在沒有其他可用時使用。\nElder Magicite、亞靈複製體與 Barkbalm 則對首領使用。\n組隊時絕不使用。",
   "Hold mitigation in a pull until your health needs it": "拉怪時保留減傷，直到你的 HP 需要",
   "Health your mitigation waits for": "減傷等待的 HP",
-  "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at the start of every pull, Rampart and the big one 60 and 30 s apart.": "戰鬥中：拉怪時，除短減傷外的所有減傷都會等到你下降的 HP 需要時才使用，包括雪仇與親疏自行。\n你或任何坦克陷入危險時不會等待。\n關閉：每次拉怪一開始就全部使用，鐵壁與大減傷相隔 60 與 30 s。",
+  "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at the start of every pull, the big one and Rampart in turn.": "戰鬥中：拉怪時，除短減傷外的所有減傷都會等到你下降的 HP 需要時才使用，包括雪仇與親疏自行。\n你或任何坦克陷入危險時不會等待。\n關閉：每次拉怪一開始就全部使用，鐵壁與大減傷先後使用。",
   "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" keeps it back.": "戰鬥中：有怪群攻擊你時（不計首領），使用親疏自行取得其減速效果，讓每個攻擊者的普通攻擊與詠唱在十五秒內變慢。\nBossModReborn 預告了必須為其保留的擊退時不使用。\n在「拉怪時保留減傷，直到你的 HP 需要」保留期間會等待。",
   "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.": "戰鬥中：每次受到束縛都會立刻使用淨化解除，並消耗其全部魔力。\n關閉：僅在你下達移動指令，或按下被束縛封鎖的技能時才解除。",
   "Enemy": "敵人",
@@ -2665,5 +2663,9 @@
   "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "戰鬥中：小隊受到攻擊前，用臭氣使前方敵人造成的傷害在15秒內降低10%，代價是一次攻擊魔法。\n關閉：只用於打斷詠唱。",
   "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "戰鬥中：5級即死、導彈、死亡宣告和螺旋尾在能奪走的體力超過普通攻擊魔法時使用。\n每次嘗試無效，對該種敵人的下一次價值減半。\n關閉：都不使用。",
   "{0} - takes half the HP of {1} when it lands": "{0} - 命中時奪走{1}一半體力",
-  "{0} - in turn with the other tour, on {1}": "{0} - 與另一個騎士之旅交替使用，對{1}"
+  "{0} - in turn with the other tour, on {1}": "{0} - 與另一個騎士之旅交替使用，對{1}",
+  "Use Intervention on another party member a tankbuster is aimed at": "對被死刑鎖定的其他隊員使用干預",
+  "In a fight: Intervention goes on the member a tankbuster is aimed at, mostly the other tank.\nIt costs 50 Oath Gauge, which Holy Sheltron also needs; your own defence goes first.": "戰鬥中：對被死刑鎖定的隊員使用干預，通常是另一名坦克。\n會消耗 50 點忠義量譜，而聖盾陣也需要它；以你自己的防禦優先。",
+  "Use Oblation on another party member a tankbuster is aimed at": "對被死刑鎖定的其他隊員使用獻奉",
+  "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "戰鬥中：當至黑之夜無法使用時，或與其一起，對被死刑鎖定的隊員使用獻奉。\n僅在兩層充能都滿時使用；最後一層留給你自己。"
 }

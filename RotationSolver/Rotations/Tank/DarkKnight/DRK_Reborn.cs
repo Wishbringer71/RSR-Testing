@@ -24,6 +24,11 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			+ "tank; the hit breaks it and returns its MP.\nYour own barrier goes first.")]
 	public bool BlackestNightOnTankbusterTarget { get; set; } = true;
 
+	[RotationConfig(CombatType.PvE, Name = "Use Oblation on another party member a tankbuster is aimed at",
+		Tooltip = "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, "
+			+ "or beside it.\nOnly with both charges up; the last one stays yours.")]
+	public bool OblationOnTankbusterTarget { get; set; } = true;
+
 	[RotationConfig(CombatType.PvE, Name = "Use Oblation on lowest HP party member during AOE scenarios")]
 	public bool OblationLantern { get; set; } = false;
 
@@ -102,7 +107,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return act;
 		}
 
-		if (remainTime <= BarrierBeforePull && BarrierPaysInOpener && TheBlackestNightPvE.CanUse(out act))
+		if (remainTime <= BarrierBeforePull && BarrierPaysInOpener && TheBlackestNightPvE.CanUse(out act, targetOverride: TargetType.Self))
 		{
 			return act;
 		}
@@ -429,6 +434,12 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		// "Hilfe für das Ziel eines Tankbusters"). The Balance: a tankbuster in a raid or trial almost never fails to
 		// break it, and the break refunds the MP as Dark Arts.
 		if (BlackestNightOnTankbusterTarget && HelpTankbusterTarget(TheBlackestNightPvE, out act))
+		{
+			return true;
+		}
+
+		// Behind the barrier, or where it cannot go. Without usedUp it waits for both charges: the last one is his own (A1636).
+		if (OblationOnTankbusterTarget && HelpTankbusterTarget(OblationPvE, out act))
 		{
 			return true;
 		}

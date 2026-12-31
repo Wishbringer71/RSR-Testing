@@ -641,7 +641,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   party for five seconds from the press on, so RSR starts it for a raidwide in that time even if you stand in an area.
 - **Help for the one a tankbuster is aimed at.** When a tankbuster marker sits on another party member — most often
   the other tank — or an enemy casts a known tankbuster at them, every tank puts its help for others on them before
-  the hit: Intervention (`Use Intervention on CoTank during tankbusters`), Nascent Flash (`Use Nascent Flash on
+  the hit: Intervention (`Use Intervention on another party member a tankbuster is aimed at`), Nascent Flash (`Use Nascent Flash on
   another party member a tankbuster is aimed at`), The Blackest Night (`Use The Blackest Night on another party member
   a tankbuster is aimed at`), all **on by default**, and Heart of Corundum. Healers put their single-target mitigation
   on the same member instead of whoever the boss is attacking, and Heart of Corundum and Aurora on `Only use on

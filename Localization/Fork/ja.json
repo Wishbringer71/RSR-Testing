@@ -707,7 +707,6 @@
   "Internal": "内部",
   "Interrupt delay range": "詠唱中断の遅延の範囲",
   "Interrupt enemy casts": "敵の詠唱を中断する",
-  "Intervention goes on the other tank when a tankbuster is aimed at him: a tankbuster marker on him, or an enemy casting a tankbuster at him. It costs 50 Oath Gauge, which Holy Sheltron also needs.": "もう1人のタンクがタンク強攻撃に狙われているとき（タンク強攻撃のマーカーが付いている、または敵がタンク強攻撃を詠唱している）、インターベンションを使います。ホーリーシェルトロンにも必要なオウスゲージを50消費します。",
   "Invulnerability": "無敵",
   "Is Shared": "共有マクロ",
   "It reads almost everything available in a combat frame: party members' statuses, enemy statuses, cooldowns, HP and MP, positions, enemy casts, combo state, combat time, your level and more.\n\nThen it highlights the best action on your hotbar, or clicks it for you.": "パーティメンバーのステータス、敵のステータス、リキャスト、HPとMP、位置、敵の詠唱、コンボの状態、戦闘時間、自分のレベルなど、戦闘中のフレームで得られるほぼすべての情報を読み取ります。\n\nそのうえで、最適なアクションをホットバーで強調表示するか、代わりにクリックします。",
@@ -1402,7 +1401,6 @@
   "Use Immediately": "すぐに使う",
   "Use Inner Release while moving": "移動中に原初の解放を使う",
   "Use Intervene for damage in combat": "戦闘中にインターヴィーンを攻撃として使う",
-  "Use Intervention on CoTank during tankbusters": "タンク強攻撃のとき、相方タンクにインターベンションを使う",
   "Use Invulnerability for Starfall": "「いんせき」のために「ふしのせんこく」を使う",
   "Use Kerachole as a heal when applicable": "状況に応じてケーラコレを回復として使う",
   "Use Ley Lines automatically": "黒魔紋を自動で使う",
@@ -2605,7 +2603,7 @@
   "In a fight: alone in a deep dungeon, a magicite or incense that clears the floor saves you from dying, Elder Magicite only as the last one left.\nElder Magicite, demiclones and Barkbalm go against bosses.\nNever in a party.": "実戦での動作：ディープダンジョンに1人でいるとき、戦闘不能を防ぐために、フロアを一掃する魔石や香を使います。オーディンの魔石は、ほかに残っていない場合だけ使います。\nオーディンの魔石、デミクローン、Barkbalmはボスに使います。\nパーティでは使いません。",
   "Hold mitigation in a pull until your health needs it": "まとめ中、HPが減って必要になるまで防御バフを温存する",
   "Health your mitigation waits for": "防御バフを使い始めるHP",
-  "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at the start of every pull, Rampart and the big one 60 and 30 s apart.": "実戦での動作：まとめ中、短いもの以外の防御バフを、HPが減って必要になるまで温存します。リプライザルとアームズレングスも含みます。\n自分またはタンクが危険な間は温存しません。\nオフ：まとめの開始時に毎回すべて使います。ランパートと大きい防御バフは60秒と30秒の間隔を空けます。",
+  "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at the start of every pull, the big one and Rampart in turn.": "実戦での動作：まとめ中、短いもの以外の防御バフを、HPが減って必要になるまで温存します。リプライザルとアームズレングスも含みます。\n自分またはタンクが危険な間は温存しません。\nオフ：まとめの開始時に毎回すべて使います。ランパートと大きい防御バフは、片方が切れてからもう片方を使います。",
   "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" keeps it back.": "実戦での動作：自分を攻撃している敵集団（ボスは数えない）にスロウを付けるため、アームズレングスを使います。攻撃してくる敵全員のオートアタックと詠唱を15秒間遅らせます。\nBossModRebornがノックバックを予告し、それに備えて残す必要があるときは使いません。\n「まとめ中、HPが減って必要になるまで防御バフを温存する」で温存している間は使いません。",
   "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.": "実戦での動作：バインドを受けるたびに、MPを全額消費して浄化ですぐに解除します。\nオフ：移動コマンドを出したとき、またはバインド中に使えないアクションを自分で押したときだけ解除します。",
   "Enemy": "敵",
@@ -2665,5 +2663,9 @@
   "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "戦闘中：パーティへの攻撃の前に、臭い息で前方の敵の与ダメージを15秒間10%下げます。攻撃魔法1回分と引き換えです。\nオフ：詠唱の中断にだけ使います。",
   "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "戦闘中：レベル5デス、ミサイル、死の宣告、テールスクリューを、奪えるHPが通常の攻撃魔法を上回る場合に使います。\n効果がなかった試行のたびに、その種類の敵への次の価値を半分に見積もります。\nオフ：どれも使いません。",
   "{0} - takes half the HP of {1} when it lands": "{0} - 命中すると{1}のHPを半分奪います",
-  "{0} - in turn with the other tour, on {1}": "{0} - もう一方のナイツツアーと交互に、{1}へ"
+  "{0} - in turn with the other tour, on {1}": "{0} - もう一方のナイツツアーと交互に、{1}へ",
+  "Use Intervention on another party member a tankbuster is aimed at": "タンク強攻撃に狙われた他のパーティメンバーにインターベンションを使う",
+  "In a fight: Intervention goes on the member a tankbuster is aimed at, mostly the other tank.\nIt costs 50 Oath Gauge, which Holy Sheltron also needs; your own defence goes first.": "実戦での動作：タンク強攻撃に狙われたメンバー（多くはもう1人のタンク）にインターベンションを使います。\nホーリーシェルトロンにも必要なオウスゲージを50消費します。自分の防御を優先します。",
+  "Use Oblation on another party member a tankbuster is aimed at": "タンク強攻撃に狙われた他のパーティメンバーにオブレーションを使う",
+  "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "実戦での動作：タンク強攻撃に狙われたメンバーに、ブラックナイトが使えないとき、またはそれに加えてオブレーションを使います。\nチャージが2つあるときだけ使い、最後の1つは自分用に残します。"
 }

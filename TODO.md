@@ -30,34 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Pull-Linie: 30 % gegen 20 % nicht geprüft · N
-Die Tabelle der Linien nennt über vier Fälle 14,0 Tote je 100 Läufe bei 20 % und 18,6 bei 30 %; der Vergleich ist nicht
-gepaart gerechnet, und zwei Vergleiche der ausgeschlossenen Optionen sowie die Boss-Tabelle stammen aus älteren
-Modellständen. Im Kampf entscheidet die Linie, wie tief der Tank im Pull fällt, bevor die große Minderung geht.
-Ort: `tank_pull_defense_model.py`, Option „Health your mitigation waits for“.
-Nächster Schritt: gepaart mit denselben Zufallsfolgen rechnen, Voreinstellung nach dem Ergebnis, alle Tabellen des
-Abschnitts aus einem Stand.
-Konzept 09, „Die Abwehr im Pull“ und „Ohne Heiler: der Tank“.
-
-### Plan und Pull-Abwehr: Stellungen der Schalter, Stufensynchronisation, Bilanz · N
-Nicht beschrieben ist, was mit „Hold mitigation in a pull until your health needs it“ aus gilt, was mit „Spend only“
-aus und Unverwundbarkeit an geschieht (sie fiele, wo die Staffel genügt), und was ein Tank unter der Stufe seiner
-kurzen Minderung im Pull drückt. Die Schwelle der Zeit bis zum Tod macht die Unverwundbarkeit nicht verfügbar und führt
-in den Zustand ohne Rückhaltung. Dem gemessenen Tankbuster fehlt die Bilanz für einen zu niedrig gespeicherten Wert,
-der Triage der Preis des Heiler-Vorrangs.
-Ort: `BigMitigationHeldInPull`, `InvulnerabilityReadyBy`, Zustände Z1 bis Z4 des Plans.
-Nächster Schritt: jede Stellung am Code lesen, im Konzept führen, Lücken im Loop schließen.
-Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ und „Die Abwehr im Pull“.
-
-### Hilfe der Tanks für andere: Herz des Korunds ab Werk, Intervention, Oblation · N
-Das Herz des Korunds für ein Mitglied der kritischen Klasse läuft nur unter einer Wahl, die ab Werk nicht steht; der
-Paladin hilft nur einem anderen Tank, die drei anderen Tanks jedem Ziel eines Tankbusters; Oblation ist als Hilfe
-ausgeschlossen, auch wo The Blackest Night nicht geht. Im Kampf bleibt ein Mitglied bei 12 % oder ein markierter
-Schadensausteiler ohne die Hilfe, die bereitliegt.
-Ort: `GNB_Reborn`, `PLD_Reborn`, `DRK_Reborn`, Hilfe für das Ziel eines Tankbusters.
-Nächster Schritt: je Fall im Loop Voreinstellung, Text der Option und Regel prüfen.
-Konzept 09, „Hilfe für das Ziel eines Tankbusters“.
-
 ### Große Minderung zuerst: nur mit Vorhersage, und die Zusatzwirkung der ersten vier Sekunden · N
 Ohne BossModReborn-Vorhersage steht bei Marker oder gelistetem Wirken die kurze Minderung vor der großen; fällt sie
 früher als vier Sekunden vor dem Treffer, liegt ihre Zusatzwirkung beim Treffer nicht mehr. Die Sperre der Minderung im

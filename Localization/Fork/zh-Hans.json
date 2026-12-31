@@ -398,7 +398,6 @@
   "Instant options while moving: lily heals > Afflatus Misery > Glare IV > early Dia, then Swiftcast, then Regen.\nNo heal GCDs are used just for movement in burst.": "移动时的瞬发选项：治疗百合技能 > 苦难之心 > 闪飒 > 提前续天辉，然后是即刻咏唱，再是再生。\n爆发期间不会仅为移动而使用治疗 GCD。",
   "Intercept your action presses": "拦截你按下的技能",
   "Interrupt delay range": "打断延迟范围",
-  "Intervention goes on the other tank when a tankbuster is aimed at him: a tankbuster marker on him, or an enemy casting a tankbuster at him. It costs 50 Oath Gauge, which Holy Sheltron also needs.": "当坦克死刑瞄准另一名坦克时对其使用干预：他身上有死刑标记，或有敌人正对他咏唱死刑。会消耗 50 点忠义，而圣盾阵也需要忠义。",
   "Keep Aspected Benefic on the tank through a pull": "拉怪期间为坦克维持吉星相位",
   "Keep Bloodwhetting for yourself when you need it": "自己需要时将原初的血气留给自己",
   "Keep Defend on cooldown if you are at full stacks of Finishing Fervor": "必杀强化满层时，冷却转好即用防御",
@@ -709,7 +708,6 @@
   "Use Howling Fist/Enlightenment as a ranged attack verses single target enemies": "对单体敌人使用空鸣拳/万象斗气圈作为远程攻击",
   "Use Inner Release while moving": "移动时使用原初的解放",
   "Use Intervene for damage in combat": "战斗中将调停用于输出",
-  "Use Intervention on CoTank during tankbusters": "坦克死刑时对另一名坦克使用干预",
   "Use Invulnerability for Starfall": "为陨石使用不死宣告",
   "Use Kerachole as a heal when applicable": "在适用时将坚角清汁用作治疗",
   "Use Ley Lines automatically": "自动使用黑魔纹",
@@ -1865,7 +1863,7 @@
   "In a fight: alone in a deep dungeon, a magicite or incense that clears the floor saves you from dying, Elder Magicite only as the last one left.\nElder Magicite, demiclones and Barkbalm go against bosses.\nNever in a party.": "战斗中：独自在深层迷宫中时，用能清空本层敌人的魔石或杜松香避免你死亡；奥丁的魔石仅在没有其他可用时使用。\n奥丁的魔石、亚灵复制体和杜松香·安宁用于对付 Boss。\n在小队中绝不使用。",
   "Hold mitigation in a pull until your health needs it": "拉怪时保留减伤，直到 HP 需要",
   "Health your mitigation waits for": "减伤等待的 HP",
-  "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at the start of every pull, Rampart and the big one 60 and 30 s apart.": "战斗中：拉怪时，除短减伤外的所有减伤都会等到你下降的 HP 需要时才使用，包括雪仇和亲疏自行。\n当你或某名坦克处于危险时不适用。\n关闭：在每次拉怪开始时全部使用，铁壁和大减伤间隔 60 和 30 s。",
+  "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at the start of every pull, the big one and Rampart in turn.": "战斗中：拉怪时，除短减伤外的所有减伤都会等到你下降的 HP 需要时才使用，包括雪仇和亲疏自行。\n当你或某名坦克处于危险时不适用。\n关闭：在每次拉怪开始时全部使用，铁壁和大减伤先后使用。",
   "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" keeps it back.": "战斗中：面对攻击你的怪群（不计 Boss），为其减速效果使用亲疏自行，使所有攻击者的普攻和咏唱变慢，持续十五秒。\n如果 BossModReborn 预告了必须为其保留的击退，则不使用。\n在“拉怪时保留减伤，直到 HP 需要”保留期间会等待。",
   "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.": "战斗中：每次受到束缚都会立即使用净化解除，并消耗其全部魔力。\n关闭：仅在你下达移动指令，或按下被束缚封锁的技能时才解除。",
   "Enemy": "敌人",
@@ -1925,5 +1923,9 @@
   "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "战斗中：小队受到攻击前，用臭气使前方敌人造成的伤害在15秒内降低10%，代价是一次攻击魔法。\n关闭：只用于打断咏唱。",
   "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "战斗中：5级即死、导弹、死亡宣告和螺旋尾在能夺走的体力超过普通攻击魔法时使用。\n每次尝试无效，对该种敌人的下一次价值减半。\n关闭：都不使用。",
   "{0} - takes half the HP of {1} when it lands": "{0} - 命中时夺走{1}一半体力",
-  "{0} - in turn with the other tour, on {1}": "{0} - 与另一个骑士之旅交替使用，对{1}"
+  "{0} - in turn with the other tour, on {1}": "{0} - 与另一个骑士之旅交替使用，对{1}",
+  "Use Intervention on another party member a tankbuster is aimed at": "对被坦克死刑瞄准的其他队员使用干预",
+  "In a fight: Intervention goes on the member a tankbuster is aimed at, mostly the other tank.\nIt costs 50 Oath Gauge, which Holy Sheltron also needs; your own defence goes first.": "战斗中：对被坦克死刑瞄准的队员（多为另一名坦克）使用干预。\n会消耗 50 点忠义，而圣盾阵也需要忠义；你自己的防御优先。",
+  "Use Oblation on another party member a tankbuster is aimed at": "对被坦克死刑瞄准的其他队员使用献奉",
+  "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "战斗中：当至黑之夜无法使用时，或与其一起，对被坦克死刑瞄准的队员使用献奉。\n仅在两层充能都满时使用；最后一层留给你自己。"
 }

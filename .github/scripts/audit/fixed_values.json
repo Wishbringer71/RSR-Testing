@@ -868,13 +868,13 @@
   },
   {
    "file": "RotationSolver/Configuration/Configs.CombatAndTarget.cs",
-   "code": "public float HoldBigTankMitigationBelow { get; set; } = 0.3f;",
+   "code": "public float HoldBigTankMitigationBelow { get; set; } = 0.25f;",
    "values": [
-    "0.3"
+    "0.25"
    ],
    "status": "exception",
-   "loop": "A359",
-   "reason": "Default of the line a tank's big mitigation waits for in a pull - the owner's posture, which the setting leaves to him. No sheet states it; chosen in tank_pull_defense_model.py with the critical class and the invulnerability in play: from 15 to 30 % the deaths lie together, 40 % costs more in every case, and a deeper line costs the healer more GCD heals (A359, A1332)."
+   "loop": "A1634",
+   "reason": "Default of \"Health your mitigation waits for\": in the pull model on the same random runs (4000 a cell) 30 % costs 3.9 +/- 0.8 more deaths per 100 runs than 25 %; below 25 % no fewer deaths, but more healing GCDs (A1634)."
   },
   {
    "file": "RotationSolver/Configuration/Configs.Migration.cs",

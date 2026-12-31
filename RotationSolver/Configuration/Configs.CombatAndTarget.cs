@@ -828,7 +828,7 @@ internal partial class Configs
 	[ConditionBool, UI("Hold mitigation in a pull until your health needs it",
 		Description = "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, "
 			+ "Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at "
-			+ "the start of every pull, Rampart and the big one 60 and 30 s apart.",
+			+ "the start of every pull, the big one and Rampart in turn.",
 		Parent = nameof(UseDefenseAbility), PvEFilter = JobFilterType.Tank)]
 	private static readonly bool _holdBigTankMitigationInPull = true;
 
@@ -836,7 +836,7 @@ internal partial class Configs
 	[UI("Health your mitigation waits for", Parent = nameof(HoldBigTankMitigationInPull),
 		PvEFilter = JobFilterType.Tank)]
 	[Range(0, 1, ConfigUnitType.Percent, 0.01f)]
-	public float HoldBigTankMitigationBelow { get; set; } = 0.3f;
+	public float HoldBigTankMitigationBelow { get; set; } = 0.25f;
 
 	// With no healer alive nothing restores what the player loses until the fight ends - a dead player returns to the
 	// start only once nobody is in combat -, and the time he stays alive is the time left for a Phoenix Down or a raise

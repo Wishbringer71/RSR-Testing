@@ -105,7 +105,6 @@ direkt: 43 · ungenutzt: 1 · über andere Aktion: 3
 | Circle of Scorn | Regel prüft | Imperator |
 | Confiteor | ActionCheck liest | Imperator |
 | Confiteor | ActionCheck liest | Requiescat |
-| Cover | Regel sperrt vorher | Intervention |
 | Divine Veil | Regel sperrt vorher | Passage of Arms |
 | Expiacion | Regel prüft | Fight or Flight |
 | Expiacion | Regel prüft | Imperator |
@@ -114,7 +113,6 @@ direkt: 43 · ungenutzt: 1 · über andere Aktion: 3
 | Fast Blade | Regel prüft | Total Eclipse |
 | Fight or Flight | Regel prüft | Atonement |
 | Fight or Flight | Regel prüft | Fast Blade |
-| Fight or Flight | Regel sperrt vorher | Intervention |
 | Fight or Flight | Regel prüft | Prominence |
 | Fight or Flight | Regel prüft | Rage of Halone |
 | Fight or Flight | Regel prüft | Riot Blade |
@@ -122,10 +120,8 @@ direkt: 43 · ungenutzt: 1 · über andere Aktion: 3
 | Fight or Flight | Regel prüft | Total Eclipse |
 | Goring Blade | StatusNeed GoringBladeReady | Fight or Flight |
 | Guardian | Regel prüft | Sentinel |
-| Holy Sheltron | Regel sperrt vorher | Intervention |
 | Holy Spirit | Regel prüft | Supplication |
 | Imperator | Regel prüft | Fight or Flight |
-| Imperator | Regel sperrt vorher | Intervention |
 | Intervention | StatusNeed Defiance | Status Defiance |
 | Intervention | StatusNeed Grit | Status Grit |
 | Intervention | StatusNeed IronWill | Status IronWill |
@@ -142,7 +138,6 @@ direkt: 43 · ungenutzt: 1 · über andere Aktion: 3
 | Reprisal | Regel sperrt vorher | Passage of Arms |
 | Requiescat | Regel prüft | Fight or Flight |
 | Requiescat | Regel prüft | Holy Circle |
-| Requiescat | Regel sperrt vorher | Intervention |
 | Riot Blade | ComboIds | Fast Blade |
 | Riot Blade | Regel prüft | Fast Blade |
 | Riot Blade | Regel prüft | Rage of Halone |
@@ -151,7 +146,6 @@ direkt: 43 · ungenutzt: 1 · über andere Aktion: 3
 | Sentinel | Regel prüft | Guardian |
 | Sepulchre | Regel prüft | Rage of Halone |
 | Sheltron | Regel prüft | Holy Sheltron |
-| Sheltron | Regel sperrt vorher | Intervention |
 | Shield Bash | Regel prüft | Low Blow |
 | Spirits Within | Regel prüft | Expiacion |
 | Spirits Within | Regel prüft | Fight or Flight |

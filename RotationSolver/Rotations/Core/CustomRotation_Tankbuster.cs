@@ -20,7 +20,7 @@ public partial class CustomRotation
 	/// reckons with the hardest one known, or holds nothing beside itself.</param>
 	private sealed record TankbusterPlan(TankbusterForecast.Cast Cast, IBaseAction[] Mitigations, bool Invulnerability,
 		bool Survivable, float After, bool Covered = false, bool ReprisalKept = false, int PressesLeft = -1,
-		bool VulnerabilityUnmeasured = false);
+		bool VulnerabilityUnmeasured = false, bool Waits = false);
 
 	// Reserved: a member another rule keeps for something else - Reprisal for the raidwide announced after its effect
 	// and before its recast (K6). It goes only when no bundle without it survives.
@@ -190,13 +190,6 @@ public partial class CustomRotation
 
 		var candidates = PlanCandidates(cast, gcd, out var pending, out var standing);
 
-		// Without the plan option nothing presses a bundle for the player; hoping the rotation will is not
-		// risk-free, so only what already stands or went out counts.
-		if (!Service.Config.HoldMitigationUnderInvulnerability)
-		{
-			candidates.Clear();
-		}
-
 		// What went out on the player and lasts until the hit, its status not on yet, counts as standing.
 		var plain = cast.Predicted;
 		foreach (var done in pending)
@@ -233,6 +226,17 @@ public partial class CustomRotation
 		// draws the invulnerability right after the hit anyway, so both are spent - and in the meantime he stands
 		// in front of the next auto-attack with almost nothing (A304). At the line 0 this is the old reckoning.
 		var budget = cast.Budget - Math.Max(0f, HealthForDyingTanks);
+
+		// Without the plan option nothing presses a bundle for the player; hoping the rotation will is not
+		// risk-free, so only what already stands or went out counts. Where a bundle would survive, the invulnerability waits
+		// until the last GCD, so that the rotation can press it first (concept 09, "Die Optionen im Einzelnen", A1635).
+		var rotationMaySurvive = false;
+		if (!Service.Config.HoldMitigationUnderInvulnerability)
+		{
+			rotationMaySurvive = BestBundle(candidates, predicted, budget, true, true, slots, out _) >= 0;
+			candidates.Clear();
+		}
+
 		var reprisalKept = false;
 		var bestMask = BestBundle(candidates, predicted, budget, false, false, slots, out var bestAfter);
 		if (bestMask >= 0)
@@ -288,7 +292,8 @@ public partial class CustomRotation
 		}
 		else if (invulnerabilityAvailable)
 		{
-			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, PressesLeft: pressesLeft, VulnerabilityUnmeasured: hardened));
+			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, PressesLeft: pressesLeft, VulnerabilityUnmeasured: hardened,
+				Waits: rotationMaySurvive));
 		}
 		else
 		{
@@ -460,7 +465,7 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The triage for every help of a tank that takes a member what he needs himself - Nascent Flash, Heart of Corundum
+	/// The triage for every help of a tank that takes a member what he needs himself - Nascent Flash, Heart of Corundum, Intervention
 	/// (concept 09, "Die Triage: wer verzichtet, wenn beide es brauchen"): a healer in the critical class wins, as the
 	/// party falls with its healer. Against an unmeasured tankbuster, any other member in the critical class wins while
 	/// you are not critical yourself: his death is certain, yours only possible. Against a measured one (K2-K4) any
@@ -491,6 +496,64 @@ public partial class CustomRotation
 			&& (member.IsJobCategory(JobRole.Tank) || !TargetFilter.PlayerIsJobs(ECommons.ExcelServices.Job.DRK));
 	}
 
+	/// <summary>
+	/// Whether a tank needs for himself what <paramref name="help"/> on another member would take - the same button, recast
+	/// group or gauge (concept 09, "Die Triage: wer verzichtet, wenn beide es brauchen"): he is about to die, a pull is on
+	/// him, or a tankbuster on him lands before it is back; for the last two only while his single defence would use it.
+	/// </summary>
+	/// <remarks>
+	/// How hard an unmeasured tankbuster hits is not known (BossModReborn gives no amount), so an announced one on him counts
+	/// as possibly lethal, unless an invulnerability covers him until it lands. Beyond the window in which BossModReborn names
+	/// who is hit, it is taken to be his while his target has him targeted (an inference: some hit the second in enmity).
+	/// </remarks>
+	/// <param name="help">The action on another member.</param>
+	/// <param name="own">What he would use on himself instead; the same action where it can go on either.</param>
+	/// <param name="usedInDefence">Whether his single defence would use it for the hit.</param>
+	protected static bool NeedsHelpHimself(IBaseAction help, IBaseAction own, bool usedInDefence = true)
+	{
+		var player = Player;
+		if (player == null)
+		{
+			return false;
+		}
+
+		if (player.IsInCriticalClass())
+		{
+			return true;
+		}
+
+		// A pull on him: every enemy hits into the mitigation, and given away it is gone for a whole cooldown. Not under an
+		// invulnerability that outlasts it.
+		if (usedInDefence && DataCenter.TankPullOnPlayer
+			&& !TankbusterForecast.PlayerInvulnerableThrough(DefensiveValues.DurationOf(own.ID)))
+		{
+			return true;
+		}
+
+		// A measured tankbuster answers with figures: the plan needs it when no surviving bundle does without it (K2-K4).
+		if (TankbusterPlanActive)
+		{
+			return HelpTakesNeededMember(help);
+		}
+
+		// Where the defence would not use it, holding it keeps the help from the member for nothing.
+		if (!usedInDefence)
+		{
+			return false;
+		}
+
+		if (DataCenter.IsHostileCastingTankBusterAtMe)
+		{
+			return !TankbusterForecast.PlayerInvulnerableThroughEveryCast();
+		}
+
+		// An invulnerability that lasts until the hit lands, a GCD after its cast at most as in the plan, already decides it
+		// (concept 09, "Ist er mit Bestehendem wegsteckbar?").
+		return BMRTankbusterWithin(help.Cooldown.RecastTimeOneChargeRaw)
+			&& (DataCenter.BMRTankbusterHitsPlayer ?? ObjectHelper.PlayerIsTargetOnSelf())
+			&& !TankbusterForecast.PlayerInvulnerableThrough(BMRTankbusterIn + DataCenter.DefaultGCDTotal);
+	}
+
 	/// <summary>Whether your invulnerability can take the measured tankbuster over from a member the plan loses.</summary>
 	private static bool InvulnerabilityTakesOver => TankbusterPlanActive && _invulnerabilityCanTakeOver;
 
@@ -502,16 +565,15 @@ public partial class CustomRotation
 	/// </summary>
 	/// <param name="help">The action that protects another member.</param>
 	/// <param name="act">The action, when it can be used.</param>
-	/// <param name="tanksOnly">Only another tank, where the setting text says co-tank.</param>
 	/// <param name="alsoTakes">A further condition of the rotation on the member, such as its own triage.</param>
 	/// <param name="skipTargetStatusNeedCheck">Skip the action's own status condition on the target.</param>
-	protected static bool HelpTankbusterTarget(IBaseAction help, out IAction? act, bool tanksOnly = false,
+	protected static bool HelpTankbusterTarget(IBaseAction help, out IAction? act,
 		Func<IBattleChara, bool>? alsoTakes = null, bool skipTargetStatusNeedCheck = false)
 	{
 		// The conditions go in as this call's target filter, on top of the action's own CanTarget (concept 24, A971).
 		var playerId = Player?.GameObjectId ?? 0;
 		return help.CanUse(out act, skipTargetStatusNeedCheck: skipTargetStatusNeedCheck, targetOverride: TargetType.Tankbuster,
-			targetFilter: t => t.GameObjectId != playerId && (!tanksOnly || t.IsJobCategory(JobRole.Tank)) && (alsoTakes == null || alsoTakes(t)));
+			targetFilter: t => t.GameObjectId != playerId && (alsoTakes == null || alsoTakes(t)));
 	}
 
 	/// <summary>Whether a plan stands for a measured tankbuster cast at you (any state).</summary>
@@ -928,7 +990,9 @@ public partial class CustomRotation
 			: plan.Invulnerability
 				? plan.VulnerabilityUnmeasured
 					? "not measured under the vulnerability you carry, nothing less survives the hardest known: the invulnerability"
-					: "nothing less survives it: the invulnerability"
+					: plan.Waits
+						? "the ready defence would survive it, the invulnerability waits for it until the last GCD"
+						: "nothing less survives it: the invulnerability"
 				: !plan.Survivable
 					? $"{(plan.VulnerabilityUnmeasured ? "not measured under the vulnerability you carry" : "nothing survives it")} and no invulnerability, everything goes ({Names(plan.Mitigations)})"
 					: plan.Mitigations.Length == 0
@@ -974,7 +1038,7 @@ public partial class CustomRotation
 		if (plan.Invulnerability)
 		{
 			var invulnerability = Invulnerability;
-			if (invulnerability == null || InvulnerabilityCovers(plan.Cast, true))
+			if (invulnerability == null || InvulnerabilityCovers(plan.Cast, true) || (plan.Waits && plan.Cast.Remaining > gcd))
 			{
 				return false;
 			}

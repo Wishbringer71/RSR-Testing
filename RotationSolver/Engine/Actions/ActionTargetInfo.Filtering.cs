@@ -233,6 +233,9 @@ public partial struct ActionTargetInfo
 				TargetType.TheBalance => FindTheBalance(),
 				TargetType.Kardia => FindKardia(),
 				TargetType.Deployment => FindDeploymentTacticsTarget(),
+				// The default type sorts by hitbox and most HP, for enemies. A friendly action without a type of its own or of
+				// its path goes to the member most in danger (concept 07, "Verbündete ohne eigenen Zieltyp", A1636).
+				TargetType.Big when isFriendly && !commandTargeting.HasValue => FindHealTarget(healRatio),
 				_ => isFriendly ? FindFriendly() : FindHostile(),
 			};
 		}

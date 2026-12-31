@@ -29,6 +29,8 @@ Checked per run, against the true world state:
       to stand until H_S where it can and counted as covering only until H_I (concept 09, "H_S").
   O13 a tank under Living Dead whose healing after the fall is not secured does not fall where a bundle survived the hit
       (concept 09, "Totenerweckung und Holmgang als Deckung").
+  O14 without "Spend only ..." the invulnerability does not go ahead of a ready defence that survives the hit: it waits
+      until the last GCD (concept 09, "Die Optionen im Einzelnen").
 A tank who carries a tankbuster's vulnerability meets a cast measured only without one: the plan reckons with the
 hardest ratio known (A1615), the world hits with any ratio up to it; O1 catches a bundle sized for the plain figure, O3
 an invulnerability drawn where a bundle survives even the hardest.
@@ -44,6 +46,7 @@ have found them before the code either.
 Run from the repository root:  python3 .github/scripts/audit/tankbuster_model.py
 """
 import itertools
+import math
 import multiprocessing
 import os
 import random
@@ -115,6 +118,7 @@ class Defects:
     z1_series_only: bool = False  # ... only once it lasts until the series' last hit, even where none can reach that far
     plain_figure: bool = False    # a vulnerability the cast was not measured under is left out of the figure
     vulnerable_draws: bool = False  # ... draws the invulnerability whatever the size of the hit
+    invul_rushes: bool = False    # without the plan option the invulnerability goes ahead of the ready defence that survives the hit
     fall_covers: bool = False     # Living Dead covers the cast though the healing Walking Dead asks for is not secured
 
 
@@ -299,6 +303,7 @@ def plan(w, d, t, read_t, R_read, H_read, P_read, B_read):
             continue
         cands.append((act, refused_left > 0))
 
+    ready = cands
     if not w.opt_b:
         cands = []
 
@@ -317,6 +322,12 @@ def plan(w, d, t, read_t, R_read, H_read, P_read, B_read):
     # a block past the end of the cast: nothing to do for it, and nothing held for it
     if free >= R and not d.no_slots:
         return 'Z0', [], R, H
+
+    # Without the plan option the rotation presses what it wants: where a bundle of the ready defence would survive, the
+    # invulnerability waits for it until the last GCD.
+    plan.waits = not w.opt_b and any(
+        predicted * math.prod(a.factor for a, _ in combo) < budget + sum(a.barrier for a, _ in combo) - w.line
+        for k in range(min(len(ready), slots) + 1) for combo in itertools.combinations(ready, k))
 
     best = None
     for k in range(min(len(cands), slots) + 1):
@@ -456,6 +467,11 @@ def run(w, d):
         elif t >= w.lock_until:
             for act in members:
                 if act.invul and state == 'Z3':
+                    if plan.waits and R > GCD:
+                        if not d.invul_rushes:
+                            continue
+                        if R <= invul_window(w, d, act):
+                            violations.append(('O14', w.seed, t, 'the invulnerability went ahead of a defence that survives the hit'))
                     if R <= invul_window(w, d, act):
                         if w.refuse_at is not None and abs(t - w.refuse_at) < dt and act.name not in w.refused_until:
                             # in the game only a block on every ability refuses it (stun, amnesia): nothing goes
@@ -743,7 +759,7 @@ def caught(d):
     """Whether a constructed defect is found; run in a process of its own."""
     # a defect that acts only under Living Dead or a vulnerability is sought there; elsewhere the runs are those of
     # the rules
-    key = 'falls' if d.fall_covers else 'vulnerable' if d.plain_figure or d.vulnerable_draws else None
+    key = 'opt_b' if d.invul_rushes else 'falls' if d.fall_covers else 'vulnerable' if d.plain_figure or d.vulnerable_draws else None
     return bool(check(d, runs_per_scenario=120, first=True, key=key))
 
 
@@ -774,6 +790,7 @@ def self_test(pool):
         'fall_covers': Defects(fall_covers=True),
         'plain_figure': Defects(plain_figure=True),
         'vulnerable_draws': Defects(vulnerable_draws=True),
+        'invul_rushes': Defects(invul_rushes=True),
     }
     missed = [name for name, found in zip(variants, pool.map(caught, variants.values(), chunksize=1)) if not found]
     if missed:

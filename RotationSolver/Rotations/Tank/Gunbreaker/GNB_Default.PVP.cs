@@ -75,7 +75,7 @@ public sealed class GNB_DefaultPvP : GunbreakerRotation
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? action)
 	{
 		//You WILL try to save yourself. Configs be damned!
-		if (FallsWithin(ActionID.HeartOfCorundumPvP) && HeartOfCorundumPvP.CanUse(out action))
+		if (FallsWithin(ActionID.HeartOfCorundumPvP) && HeartOfCorundumPvP.CanUse(out action, targetOverride: TargetType.Self))
 		{
 			return true;
 		}

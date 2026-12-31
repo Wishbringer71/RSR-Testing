@@ -1205,6 +1205,19 @@ die Wahl zuerst und stünde das Mitglied mit den wenigsten Punkten über der Sch
 obwohl ein anderes darunter steht. Die Revolverklinge (Heart of Corundum, Heart of Stone, Aurora) sortiert nirgends
 nach Punkten.
 
+### Verbündete ohne eigenen Zieltyp
+
+Eine freundliche Aktion ohne eigenen Zieltyp und ohne den eines Pfades wählt nach dieser Rangfolge (A1636). Der Vorgabetyp der Aktionen
+(`TargetType.Big`: größter Trefferkreis, dann die meisten LP) gilt Gegnern; bei Verbündeten, deren Trefferkreise gleich groß sind, hieße er „wer am gesündesten ist“.
+- *Im Kampf:* Der Weißmagier wirft eine Lilie an der Kappe ab (Afflatus solatii im allgemeinen GCD): Sie heilte den vollen Tank, während ein Magier bei 70 % stand. Die
+  Notfall-Intervention des Paladins sah den Gesündesten an, fand ihn über der Schwelle und rettete niemanden. Vercure außerhalb des Kampfes ebenso.
+- *Wo es greift:* in `EmergencyAbility`, im allgemeinen GCD und in den allgemeinen Fähigkeiten; Heil- und Abwehrpfade setzen ihren Typ selbst. Ist niemand verletzt, wählt die
+  Rangfolge trotzdem ein Mitglied, die Lilie wird also weiter abgeworfen und nährt Afflatus Misery.
+- *Vor dem Pull nennt die Rotation ihr Ziel:* Die Barriere des Dunkelritters im Countdown geht auf ihn selbst, Göttlicher Segen des Weißmagiers auf den Tank wie das Regen davor.
+- *Ausgeschlossen:* der niedrigste Prozentsatz als Vorgabe – er übergeht Barriere, Verlauf und die kritische Klasse; je Aktion ein eigener Typ – die nächste ohne wäre wieder falsch.
+- *Falsifikation:* (1) *Kein Defekt:* Die Heilung an der Kappe ist nur Abwurf. Sie heilt 800 Potenz, und dieselbe Lilie füllt einen Verletzten. (2) *Option falsch:* Ein befohlenes
+  Ziel oder ein eingestellter Zieltyp ginge verloren – beide stehen davor. (3) *Es ändert sich nichts:* wo alle voll sind.
+
 ## Wann die Rangfolge greift: Notfall, kritische Klasse, Pause
 
 Die Rangfolge sagt, wen eine Heilung trifft, die ohnehin fällt. Drei Regeln bestimmen, ob und wann eine fällt, wo der

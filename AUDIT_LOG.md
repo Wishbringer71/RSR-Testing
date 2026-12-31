@@ -44792,6 +44792,41 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* Wirkt ein gemessener Tankbuster auf den Krieger unter Holmgang ohne lebenden Heiler, den ein Bündel übersteht, steht in `DefenseTrace.log` „Holmgang stands, but no healer lives to fill him up again - the plan keeps him above zero“; die Zeile „the invulnerability already covers it“ steht dann nicht da.
 *Prüfgrad:* Quelltext, Modell des Plans (Prüfung O13 führt den Fall allgemein), Compile; im Spiel nicht beobachtet.
 
+### A1634 · Pull-Linie: 25 statt 30 %, gepaart gerechnet (31.12.2026)
+
+*Anlass:* offener Punkt im TODO: Die Voreinstellung 30 % war gegen 20 % nur an zwei Summen verglichen, und drei Vergleiche des Abschnitts stammten aus älteren Modellständen.
+*Umgesetzt:* `tank_pull_defense_model.py --paired` rechnet jede Regel und jede Linie auf denselben Zufallsfolgen, mit Standardfehler der Differenz. „Health your mitigation waits for“ steht ab Werk auf 25 %. Alle Tabellen in Konzept 09, „Die Abwehr im Pull“ und „Ohne Heiler: der Tank“, stammen aus diesem Stand.
+*Gemessen (Modell, mit Netz, 4000 Läufe je Zelle, vier Fälle zusammen, je 100 Läufe):* 30 % kostet gegen 25 % 3,9 ± 0,8 Tote mehr, gegen 20 % 4,6 ± 0,8, gegen 15 % 3,0 ± 0,9. 40 % kostet gegen 25 % 14,1 ± 1,7 (1500 Läufe). Unter 25 % ist kein Unterschied der Tode belegt, der Heiler wirkt aber mehr GCD-Heilungen.
+*Preis:* 1,6 bis 2,6 % mehr GCD-Heilungen als bei 30 %.
+*Ohne Heiler:* Im großen Pull rettet die Regel nur noch 1 von 400 (bei 30 % waren es 7), verliert keinen; am Boss bleibt der Gewinn von 28 und 37 %.
+*Eigener Fehler:* 30 % war meine Setzung (A359), gewählt an ungepaarten Summen, in denen der Unterschied in der Streuung verschwand.
+*Falsifikation:* (1) Kein Defekt: hält nicht, der Unterschied liegt bei knapp fünf Standardfehlern. (2) Option falsch: 20 % tötet nicht seltener und kostet den Heiler 1,6 bis 2,2 % mehr GCDs. (3) Nichts ändert sich: bei einem selbst gesetzten Wert; die Einstellungsdatei speichert nur, was von der Voreinstellung abweicht, also wirkt 25 % bei allen anderen.
+*Prüfgrad:* Modell mit Selbsttest, Compile; im Spiel nicht beobachtet.
+
+### A1635 · Plan und Pull-Abwehr in jeder Schalterstellung, niedrige Stufen, Bilanzen (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Defekt:* Mit „Spend only the mitigation a measured tankbuster needs“ aus und „Use the invulnerability before a tankbuster nothing less survives“ an zog der Plan die Unverwundbarkeit in ihrem ersten Fenster, auch wo die bereite Abwehr den Treffer überstanden hätte; der Einstellungstext sagt das Gegenteil.
+*Umgesetzt:* Überstünde ein Bündel der bereiten Abwehr den Treffer, wartet sie bis zum letzten GCD (`TankbusterPlan.Waits`). Das Modell des Plans prüft es (O14, konstruierter Defekt `invul_rushes`).
+*Text berichtigt:* Die Beschreibung von „Hold mitigation in a pull until your health needs it“ nannte für Aus die Abstände 60 und 30 s, die seit A1519 entfallen sind; jetzt „the big one and Rampart in turn“, in allen sechs Übersetzungen.
+*Gemessen (Modell):* Unter der Stufe der kurzen Minderung bleibt die Rückhaltung besser als alles sofort, mit und ohne große Minderung (Tabelle in Konzept 09, „Die Abwehr im Pull“).
+*Geführt, nicht geändert:* Schwelle der Zeit bis zum Tod (ab Werk 0 bei allen vier Unverwundbarkeiten; wer sie setzt, wählt den Zustand „alles“); Bilanz eines zu niedrig gespeicherten Treffers; Preis des Heiler-Vorrangs in der Triage.
+*Falsifikation:* (1) Kein Defekt: hält nur mit beiden Schaltern an, der Werkstellung. (2) Option falsch: Eine Betäubung im letzten GCD nimmt die Unverwundbarkeit; dasselbe Risiko trägt das letzte Glied eines Bündels. (3) Nichts ändert sich: richtig in der Werkstellung; die Regel gilt der anderen Stellung.
+*Vorhersage:* Mit „Spend only …“ aus steht vor einem Tankbuster, den die bereite Abwehr übersteht, in `DefenseTrace.log` „the ready defence would survive it, the invulnerability waits for it until the last GCD“.
+*Prüfgrad:* Modell, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1636 · Hilfe der Tanks für andere: Herz im Pull, Intervention, Oblation, Zieltyp freundlicher Aktionen (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Defekte, am Code belegt:* (1) Herz des Korunds stand ab Werk auf „Only use on tankbuster targets prioritizing self“ (Upstream b6a5451dc). Ein Pull hat kein Tankbuster-Ziel, die 25-s-Minderung der Revolverklinge fiel dort nie; Aurora im Heilpfad ebenso. (2) Die Intervention nach Schwelle hatte keinen Zieltyp und nahm den Vorgabetyp `Big`: größter Trefferkreis, dann die meisten LP. Sie sah den Gesündesten an und rettete fast nie. (3) Dieselbe Klasse traf freundliche Aktionen außerhalb der Heil- und Abwehrpfade: Afflatus solatii an der Lilienkappe, Vercure außerhalb des Kampfes, im Countdown Göttlicher Segen und die Barriere des Dunkelritters, in PvP Herz des Korunds des Sterbenden. (4) Intervention fragte nicht, ob der Paladin den Eidbalken selbst braucht, und half vor einem Tankbuster nur einem Tank. (5) Oblation half nicht, wo The Blackest Night nicht geht.
+*Umgesetzt:* „Full target usage“ ab Werk für Herz und Aurora; darin die Reihenfolge Tankbuster-Ziel, Sterbender nach Triage, er selbst bei Treffer auf ihn, Heilzielwahl. Der Vorgabetyp geht bei freundlichen Aktionen an die Heilzielwahl. `NeedsHelpHimself` ist die eine Stelle für den eigenen Bedarf (vorher nur beim Krieger); Intervention und Herz nutzen sie mit. Intervention auf jedes Tankbuster-Ziel. Neue Option „Use Oblation on another party member a tankbuster is aimed at“, ab Werk an, nur mit beiden Ladungen.
+*Quellen:* xivapi v2 vom 31.12.2026 (Wirktexte; Intervention 50 Eidbalken, 10 s; Afflatus solatii 800 Potenz). In 29 Mitschnitten ging Intervention 33-mal auf Mitglieder, die keine Tanks sind (Median 69 % LP, 11 unter 60 %), und 10-mal auf Tanks; Oblation 14-mal auf andere, 147-mal auf den Wirkenden. Diese Aktionen stammen von allen Spielern der Mitschnitte.
+*Eigene Fehler:* A1372 ließ die Werkstellung des Herzens stehen, ohne zu sehen, dass es damit im Pull nie fällt. A305 beschrieb die Notfall-Intervention als „an den Co-Tank“; ihr Zieltyp wählte die meisten LP.
+*Verworfen:* „Only use on self“ ab Werk; den Pull in die Stufe „nur Tankbuster-Ziele“ einbauen (gegen ihren Text); je Aktion ein eigener Zieltyp statt der Klasse.
+*Falsifikation:* Konzept 09, „Hilfe für das Ziel eines Tankbusters“, und Konzept 07, „Verbündete ohne eigenen Zieltyp“.
+*Vorhersage:* Mit der Revolverklinge steht im Pull „single defence -> Herz des Korunds #25758“ ohne Namen dahinter, also auf ihm selbst. Nie steht es dort, wenn die Einstellung gespeichert auf „Only use on tankbuster targets …“ steht.
+*Prüfgrad:* Quelltext, Compile, für den Wert der kurzen Minderung das Pull-Modell; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

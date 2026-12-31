@@ -707,7 +707,6 @@
   "Internal": "Interne",
   "Interrupt delay range": "Plage de délai d'interruption",
   "Interrupt enemy casts": "Interrompre les incantations ennemies",
-  "Intervention goes on the other tank when a tankbuster is aimed at him: a tankbuster marker on him, or an enemy casting a tankbuster at him. It costs 50 Oath Gauge, which Holy Sheltron also needs.": "Intervention va sur l'autre tank quand un tankbuster le vise : un marqueur de tankbuster sur lui, ou un ennemi qui incante un tankbuster sur lui. Elle coûte 50 de Jauge du serment, dont Schiltron sacré a aussi besoin.",
   "Invulnerability": "Invulnérabilité",
   "Is Shared": "Partagée",
   "It reads almost everything available in a combat frame: party members' statuses, enemy statuses, cooldowns, HP and MP, positions, enemy casts, combo state, combat time, your level and more.\n\nThen it highlights the best action on your hotbar, or clicks it for you.": "Il lit presque tout ce qui est disponible à chaque image de combat : statuts des équipiers et des ennemis, temps de recharge, PV et PM, positions, incantations ennemies, état du combo, temps de combat, votre niveau et plus encore.\n\nEnsuite, il met en évidence la meilleure action sur votre barre de raccourcis, ou clique dessus pour vous.",
@@ -1402,7 +1401,6 @@
   "Use Immediately": "Utiliser immédiatement",
   "Use Inner Release while moving": "Utiliser Relâchement bestial en déplacement",
   "Use Intervene for damage in combat": "Utiliser Irruption brutale pour les dégâts en combat",
-  "Use Intervention on CoTank during tankbusters": "Utiliser Intervention sur le co-tank pendant les tankbusters",
   "Use Invulnerability for Starfall": "Utiliser Immortalité pour Météorites",
   "Use Kerachole as a heal when applicable": "Utiliser Kerachole comme soin quand c'est possible",
   "Use Ley Lines automatically": "Utiliser Manalignements automatiquement",
@@ -2605,7 +2603,7 @@
   "In a fight: alone in a deep dungeon, a magicite or incense that clears the floor saves you from dying, Elder Magicite only as the last one left.\nElder Magicite, demiclones and Barkbalm go against bosses.\nNever in a party.": "En combat : seul dans un donjon sans fond, un magilithe ou un encens qui vide l'étage vous sauve de la mort, le magilithe d'Odin seulement s'il ne reste que lui.\nLe magilithe d'Odin, les semi-clones et l'encens de genévrier de la quiétude sont utilisés contre les boss.\nJamais en équipe.",
   "Hold mitigation in a pull until your health needs it": "Garder les mitigations pendant un pull jusqu'à ce que vos PV les exigent",
   "Health your mitigation waits for": "PV à partir desquels vos mitigations sont utilisées",
-  "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at the start of every pull, Rampart and the big one 60 and 30 s apart.": "En combat : pendant un pull, toutes les mitigations sauf la courte attendent que vos PV en baisse les exigent, Rétorsion et Portée de bras comprises.\nPas quand vous ou un tank êtes en danger.\nDésactivé : tout part au début de chaque pull, Rempart et la grosse mitigation espacés de 60 et 30 s.",
+  "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at the start of every pull, the big one and Rampart in turn.": "En combat : pendant un pull, toutes les mitigations sauf la courte attendent que vos PV en baisse les exigent, Rétorsion et Portée de bras comprises.\nPas quand vous ou un tank êtes en danger.\nDésactivé : tout part au début de chaque pull, Rempart et la grosse mitigation l'un après l'autre.",
   "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" keeps it back.": "En combat : sur un pack qui vous attaque, boss non comptés, Portée de bras part pour sa Lenteur, qui retarde les coups et les incantations de chaque attaquant pendant quinze secondes.\nPas quand BossModReborn annonce un repoussement pour lequel il faut la garder.\nAttend tant que « Garder les mitigations pendant un pull jusqu'à ce que vos PV les exigent » la retient.",
   "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.": "En combat : Dépuration lève aussitôt chaque Entrave, au prix de tout son coût en PM.\nDésactivé : seulement pour votre ordre de déplacement, ou pour une action pressée que l'Entrave bloque.",
   "Enemy": "Ennemi",
@@ -2665,5 +2663,9 @@
   "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "En combat : avant un coup sur l'équipe, Mauvaise haleine réduit de 10 % pendant 15 s les dégâts des ennemis devant vous, au prix d'un sort offensif.\nDésactivé : seulement pour interrompre une incantation.",
   "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "En combat : Mort niveau 5, Missile, Glas et Queue forante servent quand les PV qu'ils peuvent retirer dépassent le sort de base.\nChaque essai sans effet divise par deux la valeur du suivant contre ce type d'ennemi.\nDésactivé : aucun d'eux.",
   "{0} - takes half the HP of {1} when it lands": "{0} - retire la moitié des PV de {1} si le sort touche",
-  "{0} - in turn with the other tour, on {1}": "{0} - en alternance avec l'autre Tour de cavalier, sur {1}"
+  "{0} - in turn with the other tour, on {1}": "{0} - en alternance avec l'autre Tour de cavalier, sur {1}",
+  "Use Intervention on another party member a tankbuster is aimed at": "Utiliser Intervention sur un autre équipier visé par un tankbuster",
+  "In a fight: Intervention goes on the member a tankbuster is aimed at, mostly the other tank.\nIt costs 50 Oath Gauge, which Holy Sheltron also needs; your own defence goes first.": "En combat : Intervention va sur l'équipier visé par un tankbuster, le plus souvent l'autre tank.\nElle coûte 50 de Jauge du serment, dont Schiltron sacré a aussi besoin ; votre propre défense passe en premier.",
+  "Use Oblation on another party member a tankbuster is aimed at": "Utiliser Oblation sur un autre équipier visé par un tankbuster",
+  "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "En combat : Oblation va sur l'équipier visé par un tankbuster quand Nuit noirissime est impossible, ou en plus d'elle.\nSeulement avec les deux charges ; la dernière reste à vous."
 }

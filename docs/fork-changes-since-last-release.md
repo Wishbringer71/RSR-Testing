@@ -41,6 +41,19 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **A tank gives a needed mitigation away only if he stands after it.** His invulnerability takes the tankbuster over for a
   member about to fall. With Holmgang that needs a living healer, with Living Dead an enemy in reach and a healer.
 - **A stunned Dark Knight under Walking Dead is healed at once.** Before, RSR waited for his own attacks.
+- **Gunbreaker: Heart of Corundum and Heart of Stone go on yourself in a pull.** By default they went only on the target of a
+  tankbuster, and a pull has none, so the 25 s mitigation stayed unused there. "How to use Heart Of Stone/Heart Of Corundum"
+  and "How to use Aurora" now start on "Full target usage": the target of a tankbuster, then a member about to die, then you while enemies hit
+  you, then whoever needs healing most. A choice you have saved stays.
+- **Paladin: Intervention goes to who needs it.** The rule for saving someone looked at the member with the most HP and so almost
+  never fired. It now takes the member most in danger, keeps the gauge while you need Holy Sheltron yourself, and helps any
+  member a tankbuster is aimed at, not only the other tank.
+- **Dark Knight: Oblation helps the target of a tankbuster** when The Blackest Night cannot, or beside it. Only with both charges
+  up; "Use Oblation on another party member a tankbuster is aimed at" turns it off.
+- **In a pull your big mitigation waits a little longer.** `Health your mitigation waits for` is 25% by default instead of 30%: in
+  a model on the same random runs fewer tanks die, for about 2% more healing GCDs. A value you set yourself stays.
+- **The invulnerability waits for the rest of your defence.** With "Spend only the mitigation a measured tankbuster needs" off,
+  it was drawn ahead of a ready mitigation that survives the hit. It now waits until the last GCD before the hit.
 - **A tankbuster marker is not struck off when its enemy dies.** RSR learns markers no hit follows and then no longer defends
   against them. An enemy killed before its tankbuster landed counted as such, as the hands in the Necron extreme do. In 29
   fight logs 32 of 39 markers without a hit were of that kind.
@@ -64,6 +77,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   as 70% for the party heal, and it came later although he needs more. He is left out only where hardly anything arrives.
 - **Reiryu: non-healers help at the right time.** One who is cursed and low attacks for his own HP instead of healing the
   figure, and whether the healers fall behind is judged a GCD after the healing began, not before the first heal.
+
+- **A heal outside the healing rules goes to the hurt member.** Afflatus Solace against full lilies, or Vercure out of combat,
+  went to the member with the most HP.
 
 ## Defence
 - **Own healing and barriers no longer wait for the attack abilities.** The Warrior's Bloodwhetting, Thrill of Battle and

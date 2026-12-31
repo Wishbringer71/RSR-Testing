@@ -218,7 +218,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 				return act;
 			}
 
-			if (DivineBenisonPvE.CanUse(out act))
+			if (DivineBenisonPvE.CanUse(out act, targetOverride: TargetType.Tank))
 			{
 				return act;
 			}

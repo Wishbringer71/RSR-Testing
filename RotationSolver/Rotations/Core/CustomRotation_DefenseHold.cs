@@ -512,8 +512,8 @@ public partial class CustomRotation
 	/// No healer alive, with "Without a living healer, spend your defence to stay alive longer" on: nothing restores what
 	/// the player loses, so neither the pull hold below nor the fixed spacing of the big mitigation and Rampart keeps
 	/// anything - a tool goes once it is back before the next tankbuster on him is due (BaseAction,
-	/// "KeptForTheNextTankbuster"). In the model the tank lives through 7 of 400 big pulls he died in before, and none
-	/// the other way (A361, tank_pull_defense_model.py).
+	/// "KeptForTheNextTankbuster"). In the model he lives a quarter to a third longer against a boss after the
+	/// healer's death; in a big pull it changes almost nothing (A361, A1634, tank_pull_defense_model.py).
 	/// </summary>
 	private static bool DefenceSpentWithoutHealer =>
 		Service.Config.SpendDefenceWithoutHealer && !DataCenter.AnyLivingHealer(false);

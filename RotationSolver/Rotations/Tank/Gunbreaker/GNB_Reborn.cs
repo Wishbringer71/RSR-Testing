@@ -14,10 +14,10 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 	public bool UseArmsLengthOnPull { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "How to use Aurora")]
-	public AuroraUsageStrategy AuroraUsage { get; set; } = AuroraUsageStrategy.TankbusterTarget;
+	public AuroraUsageStrategy AuroraUsage { get; set; } = AuroraUsageStrategy.Fullusage;
 
 	[RotationConfig(CombatType.PvE, Name = "How to use Heart Of Stone/Heart Of Corundum")]
-	public HeartOfStoneStrategy HeartOfStoneUsage { get; set; } = HeartOfStoneStrategy.TankbusterTarget;
+	public HeartOfStoneStrategy HeartOfStoneUsage { get; set; } = HeartOfStoneStrategy.Fullusage;
 
 	public enum HeartOfStoneStrategy : byte
 	{
@@ -210,18 +210,27 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				case HeartOfStoneStrategy.Fullusage:
 				default:
 				{
-					// "Full target usage": the tankbuster target first, the player before others; otherwise the member the
-					// heal target order puts first (critical class, under the action's heal ratio; concept 07). It took the
-					// member with the fewest health points, most often a caster at full health while the gunbreaker took
-					// the hit. With a tankbuster on him before the heart is back, another member gets it only by winning
-					// the triage, as Nascent Flash does (concept 09, A467).
+					// "Full target usage" (concept 09, "Hilfe für das Ziel eines Tankbusters", A467, A1636): the tankbuster
+					// target first, the player before others; then a member about to die who wins the triage; then the
+					// player himself while the hit that opened this defence reaches him - a pull has no tankbuster, and
+					// every enemy hits into it; otherwise the member the heal target order puts first (concept 07).
 					var heart = HeartOfCorundumPvE.EnoughLevel ? HeartOfCorundumPvE : HeartOfStonePvE;
 					if (heart.CanUse(out act, targetOverride: TargetType.Tankbuster))
 					{
 						return true;
 					}
 
-					var ownNeed = TankbusterOnMeWithin(heart.Cooldown.RecastTimeOneChargeRaw);
+					if (HeartForCriticalMember(out act))
+					{
+						return true;
+					}
+
+					if (DataCenter.SingleHitReachesPlayer && heart.CanUse(out act, targetOverride: TargetType.Self))
+					{
+						return true;
+					}
+
+					var ownNeed = NeedsHelpHimself(heart, heart);
 					if (heart.CanUse(out act, targetOverride: TargetType.Heal)
 						&& (!ownNeed || heart.Target.Target is not { } member || member.GameObjectId == Player?.GameObjectId
 							|| HelpWinsTriage(member)))

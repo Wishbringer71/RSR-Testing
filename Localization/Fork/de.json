@@ -707,7 +707,6 @@
   "Internal": "Intern",
   "Interrupt delay range": "Verzögerung beim Unterbrechen",
   "Interrupt enemy casts": "Gegnerische Casts unterbrechen",
-  "Intervention goes on the other tank when a tankbuster is aimed at him: a tankbuster marker on him, or an enemy casting a tankbuster at him. It costs 50 Oath Gauge, which Holy Sheltron also needs.": "Intervention geht auf den anderen Tank, wenn ein Tankbuster auf ihn zielt: eine Tankbuster-Markierung auf ihm oder ein Gegner, der einen Tankbuster auf ihn wirkt. Das kostet 50 vom Eidbalken, den auch Heiliges Schiltron braucht.",
   "Invulnerability": "Unverwundbarkeit",
   "Is Shared": "Gemeinsames Makro",
   "It reads almost everything available in a combat frame: party members' statuses, enemy statuses, cooldowns, HP and MP, positions, enemy casts, combo state, combat time, your level and more.\n\nThen it highlights the best action on your hotbar, or clicks it for you.": "Es liest fast alles, was in einem Frame des Kampfes verfügbar ist: Status der Gruppenmitglieder und Gegner, Cooldowns, LP und MP, Positionen, gegnerische Casts, Stand der Kombo, Kampfzeit, deine Stufe und mehr.\n\nDann hebt es die beste Aktion in deinem Kommandomenü hervor oder klickt sie für dich.",
@@ -1402,7 +1401,6 @@
   "Use Immediately": "Sofort nutzen",
   "Use Inner Release while moving": "Urbefreiung in Bewegung nutzen",
   "Use Intervene for damage in combat": "Einschreiten im Kampf für Schaden nutzen",
-  "Use Intervention on CoTank during tankbusters": "Intervention bei Tankbustern auf den Co-Tank nutzen",
   "Use Invulnerability for Starfall": "Unverwundbarkeit für Sternenregen nutzen",
   "Use Kerachole as a heal when applicable": "Kerachole als Heilung nutzen, wenn es passt",
   "Use Ley Lines automatically": "Ley-Linien automatisch nutzen",
@@ -2605,7 +2603,7 @@
   "In a fight: alone in a deep dungeon, a magicite or incense that clears the floor saves you from dying, Elder Magicite only as the last one left.\nElder Magicite, demiclones and Barkbalm go against bosses.\nNever in a party.": "Im Kampf: Allein in einem Tiefen Gewölbe rettet dich ein Zauberstein oder Räucherwerk, das die Ebene leert, vor dem Tod, der Odin-Zauberstein nur, wenn kein anderer mehr da ist.\nOdin-Zauberstein, Demiklone und Sakralharz kommen gegen Bosse.\nNie in einer Gruppe.",
   "Hold mitigation in a pull until your health needs it": "Schadensminderung im Pull zurückhalten, bis deine LP sie brauchen",
   "Health your mitigation waits for": "LP-Wert, auf den deine Schadensminderung wartet",
-  "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at the start of every pull, Rampart and the big one 60 and 30 s apart.": "Im Kampf: In einem Pull wartet jede Schadensminderung außer deiner kurzen, bis deine fallenden LP sie brauchen, auch Reflexion und Abtausch.\nNicht, solange du oder ein Tank in Gefahr ist.\nAus: Alles kommt zu Beginn jedes Pulls, Schutzwall und die große Schadensminderung im Abstand von 60 und 30 s.",
+  "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at the start of every pull, the big one and Rampart in turn.": "Im Kampf: In einem Pull wartet jede Schadensminderung außer deiner kurzen, bis deine fallenden LP sie brauchen, auch Reflexion und Abtausch.\nNicht, solange du oder ein Tank in Gefahr ist.\nAus: Alles kommt zu Beginn jedes Pulls, Schutzwall und die große Schadensminderung nacheinander.",
   "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" keeps it back.": "Im Kampf: Greift dich ein Rudel an, Bosse nicht mitgezählt, kommt Abtausch wegen Gemach und verzögert fünfzehn Sekunden lang die Schläge und Casts jedes Angreifers.\nNicht, wenn BossModReborn einen Rückstoß ankündigt, für den es aufgehoben werden muss.\nWartet, solange „Schadensminderung im Pull zurückhalten, bis deine LP sie brauchen“ es zurückhält.",
   "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.": "Im Kampf: Purifikation löst jede Fessel sofort, für ihre vollen MP-Kosten.\nAus: nur für deinen Bewegungsbefehl oder für eine von dir gedrückte Aktion, die Fessel sperrt.",
   "Enemy": "Gegner",
@@ -2665,5 +2663,9 @@
   "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "Im Kampf: Vor einem Treffer auf die Gruppe senkt Schlechter Atem den Schaden der Gegner vor dir 15 s lang um 10 %, für einen Schadenszauber.\nAus: nur zum Unterbrechen eines Zaubers.",
   "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "Im Kampf: Todesstufe 5, Rakete, Verhängnis und Schweifschraube gehen, wo die LP, die sie nehmen können, den Füllzauber übertreffen.\nJeder Versuch ohne Wirkung halbiert den Wert des nächsten gegen diese Gegnerart.\nAus: keiner davon.",
   "{0} - takes half the HP of {1} when it lands": "{0} – nimmt {1} bei einem Treffer die Hälfte der LP",
-  "{0} - in turn with the other tour, on {1}": "{0} – im Wechsel mit dem anderen Rösselsprung, gegen {1}"
+  "{0} - in turn with the other tour, on {1}": "{0} – im Wechsel mit dem anderen Rösselsprung, gegen {1}",
+  "Use Intervention on another party member a tankbuster is aimed at": "Intervention auf ein anderes Gruppenmitglied, auf das ein Tankbuster zielt",
+  "In a fight: Intervention goes on the member a tankbuster is aimed at, mostly the other tank.\nIt costs 50 Oath Gauge, which Holy Sheltron also needs; your own defence goes first.": "Im Kampf: Intervention geht auf das Mitglied, auf das ein Tankbuster zielt, meist den anderen Tank.\nSie kostet 50 vom Eidbalken, den auch Heiliges Schiltron braucht; deine eigene Abwehr hat Vorrang.",
+  "Use Oblation on another party member a tankbuster is aimed at": "Opfergabe auf ein anderes Gruppenmitglied, auf das ein Tankbuster zielt",
+  "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "Im Kampf: Opfergabe geht auf das Mitglied, auf das ein Tankbuster zielt, wenn Schwärzeste Nacht nicht geht, oder zusätzlich zu ihr.\nNur mit beiden Ladungen; die letzte bleibt dir."
 }

@@ -15,6 +15,17 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: a friendly action without a target type goes to the member most in danger
+
+`TargetType.Big`, the default of `ActionSetting.TargetType`, picked the ally with the largest hitbox and then the most HP. For a
+friendly action it now picks by the heal target order; hostile actions are unchanged. An action meant for the player or a tank
+names it: `TargetType.Self`, `TargetType.Tank`.
+
+### Changed in RotationSolver: `CustomRotation.HelpTankbusterTarget` lost `tanksOnly`, `CustomRotation.NeedsHelpHimself` is new
+
+`HelpTankbusterTarget` takes any other member a tankbuster is aimed at; a `targetFilter` of your own on `CanUse` narrows it.
+`NeedsHelpHimself(help, own, usedInDefence)` tells whether a tank needs for himself what help on another would take.
+
 ### Changed in RotationSolver: `SwiftcastKeptForRaise`, `VerraisePvE` and when Swiftcast goes for a raise
 
 `CustomRotation.SwiftcastKeptForRaise` is false, and so `SwiftcastForDamage` true by default, while nobody is with the player

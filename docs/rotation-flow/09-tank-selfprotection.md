@@ -10,7 +10,7 @@
   braucht, hält RSR auf allen Pfaden zurück. Zwei Optionen, ab Werk an.
 - **Pull:** Die Gegnerzahl öffnet die Einzelabwehr; die kurze Minderung fällt sofort, jede andere – große Minderung,
   Schutzwall, Reflexion, Abtausch, mittlere Abklingzeiten – erst, wenn seine Gesundheit beim gemessenen Verlauf
-  innerhalb ihrer Wirkdauer unter die eingestellte Linie fiele (ab Werk 30 %). Option, ab Werk an (Abschnitt „Die Abwehr im Pull").
+  innerhalb ihrer Wirkdauer unter die eingestellte Linie fiele (ab Werk 25 %). Option, ab Werk an (Abschnitt „Die Abwehr im Pull").
 - **Kein Heiler lebt:** In diesem Kampf stellt niemand mehr her, was er verliert; jede Sekunde, die er länger lebt, ist
   Zeit für eine Phönixfeder oder eine Wiederbelebung. Für jede Rolle öffnet die Einzelabwehr, und eine Minderung wartet
   nur auf den nächsten fälligen Tankbuster (Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“); beim Tank
@@ -156,16 +156,16 @@ falsch* (eine andere wäre besser), *ausgeliefert, und nichts ändert sich – w
   Punkt 4); sie berührt nur Stufe 3, weil jedes Bündel über die Linie führen muss – hält als Annahme. Nichts ändert
   sich: beim ersten Wirken einer Aktion, ohne Messung, mit beiden Optionen aus, neben einem zweiten Wirken oder einer
   BossModReborn-Vorhersage vor ihm hält der Plan nichts zurück; die Plan-Zeilen zeigen, wo er greift.
-- *Pull.* Kein Defekt: widerlegt – im Modell ohne Rückhaltung 10,2 statt 3,0 Tote je 100 Läufe im Grundfall (Tabelle unter „Die Abwehr im Pull“). Option falsch: eine
-  höhere Linie kostet Tote; gegen 25 % liegt der Unterschied in der Streuung, gegen 20 % (14,0 statt 18,6 Tote über die vier
-  Fälle) ist er nicht geprüft („Die Linie“ unter „Die Abwehr im Pull“; TODO, „Pull-Linie: 30 % gegen 20 % nicht geprüft“). Nichts ändert sich: an einem Boss mit bekanntem Tankbuster fällt, was bereit ist, eine zur Zeit; die Rückhaltung wirkt nur in Pulls.
+- *Pull.* Kein Defekt: widerlegt – im Modell ohne Rückhaltung 10,5 statt 2,2 Tote je 100 Läufe im Grundfall (Tabelle unter „Die Abwehr im Pull“). Option falsch: eine
+  höhere Linie kostet Tote (30 % gegen 25 %: 3,9 ± 0,8 je 100 Läufe über die vier Fälle), eine tiefere spart keine und kostet den Heiler GCDs („Die Linie“ unter
+  „Die Abwehr im Pull“). Nichts ändert sich: an einem Boss mit bekanntem Tankbuster fällt, was bereit ist, eine zur Zeit; die Rückhaltung wirkt nur in Pulls.
 - *Ohne Messung.* Kein Defekt: widerlegt – sein Protokoll vom 01.10.2026 zeigt Treffer von 85 % ohne Abwehr nach
   Tankbustern mit beiden großen. Option falsch: ein Treffer nahe der Maximalgesundheit braucht beide; ohne Messung kennt
   RSR die Höhe nicht, der Rückfall ist die Unverwundbarkeit über die Meldung. Nichts ändert sich: ohne Vorhersage
   greifen die Zweige nicht, dann fällt eine zur Zeit („Ohne Vorhersage: eine zur Zeit“).
-- *Ohne Heiler.* Kein Defekt: widerlegt – im Modell stirbt der Tank im großen Pull in 109 statt 102 von 400 Pulls.
+- *Ohne Heiler.* Kein Defekt: widerlegt – im Modell lebt der Tank am Boss nach dem Heiler gut ein Viertel länger, ohne Tankbuster gut ein Drittel; im großen Pull ändert sie fast nichts (100 statt 101 Tote in 400 Pulls).
   Option falsch: stirbt der Heiler vor dem ersten Tankbuster und sagt kein Modul ihn voraus, findet der erste weniger
-  bereit (66,8 statt 80,9 s), noch über dem Wert ohne die Regel. Nichts ändert sich: solange ein Heiler lebt.
+  bereit (66,7 statt 80,5 s), noch über dem Wert ohne die Regel. Nichts ändert sich: solange ein Heiler lebt.
 - *Gemeldeter Treffer.* Kein Defekt: widerlegt – ein Treffer, der die Notschwelle in einem Schritt überspringt, tötet
   ohne die Regel („Im Kampf“ unter „Ein gemeldeter Treffer, der tötet“). Option falsch: ein kürzeres eigenes Mittel trüge
   einen kleinen Überschuss – widerlegt, es landet im Median erst mit dem Treffer („Warum kein kürzeres Mittel“). Nichts ändert sich: unter einer Animations- oder
@@ -322,6 +322,20 @@ beiden Optionen an ist:
 niemand ein Bündel sicher drückt, zählt für Z2 nur das leere Bündel, also was schon steht oder gedrückt ist. Ein
 Bündel, auf dessen Druck die Rotation nur hoffen kann, ist nicht „ohne Risiko". Ohne „Use the invulnerability …"
 wird aus Z3 Z4.
+- *„Spend only …“ aus, „Use the invulnerability …“ an* (A1635): Überstünde ein Bündel der bereiten Abwehr den Treffer, wartet die
+  Unverwundbarkeit bis zum letzten GCD vor dem Einschlag. Bis dahin drückt die gewöhnliche Abwehr, was sie für einen angekündigten Tankbuster
+  immer drückt; was dann steht, zählt, und reicht es, bleibt die Unverwundbarkeit. Der Einstellungstext verlangt das („nothing else ready survives“).
+  Reicht kein Bündel, geht sie in ihrem gewöhnlichen Fenster.
+  - *Im Kampf:* Ein Boss wirkt 5 s lang einen Tankbuster von 90 % auf einen Paladin mit 80 % LP; Schutzwall und die große Minderung sind bereit. Ohne das Warten
+    öffnete das Fenster von Heiligem Boden mit dem Wirken selbst (7,5 s), und er ginge vor beiden, für 420 s. Mit ihm drückt die Abwehr die große
+    Minderung, der Treffer nimmt 54 %, und Heiliger Boden bleibt.
+  - *Preis:* Eine Betäubung in genau diesem letzten GCD lässt sie nicht mehr hinaus; der Plan mit „Spend only …“ an trägt dasselbe Risiko für sein
+    letztes Glied.
+  - *Verworfen:* so zu lassen – die Einstellung wäre nur mit der anderen zusammen richtig; das Bündel zählen zu lassen und gar nicht zu ziehen – drückt die Abwehr es
+    nicht, stirbt er mit bereiter Unverwundbarkeit.
+- *Die Schwelle der Zeit bis zum Tod* in den Einstellungen der Aktion steht für alle vier Unverwundbarkeiten ab Werk auf 0 und sperrt dann nichts. Wer sie setzt,
+  sagt, dass er die Unverwundbarkeit für einen sterbenden Gegner nicht will: Stirbt das Rudel vorher, gilt Z4, die übrige Abwehr geht ganz auf den Treffer,
+  und reicht sie nicht, stirbt er.
 
 **Wann zurückgehalten wird:** nur mit „Spend only …" und nur, wenn c das einzige bekannte Wirken auf dich ist – kein
 zweites Wirken auf dich, gemessen oder nicht, und keine BossModReborn-Vorhersage vor c (bei „Use BossModReborn's timeline for proactive mitigation", gleich
@@ -785,7 +799,10 @@ auch mit allem" aus einem zu kleinen Wert ist erst recht richtig.
   Namen bleiben unerkannt.
 - Ein Wert unter Verwundbarkeit aus weniger Stapeln als jetzt.
 - Ein zu niedrig gespeicherter Höchstwert (Konzept 13, „Grenzen der Messung“: eine unbezifferte Minderung beim Treffer). Mit „Spend only …"
-  ist das schlimmer als ohne Tabelle: Der Plan wählt zu wenig und hält den Rest zurück.
+  ist das schlimmer als ohne Tabelle: Der Plan wählt zu wenig und hält den Rest zurück. *Bilanz:* Es geschieht je Aktion höchstens bis zum ersten
+  höheren Treffer, der den Wert hebt, und nur, wo der Unterschied den ganzen Abstand zur Linie der Unverwundbarkeit frisst (ab Werk 15 Prozentpunkte);
+  bleibt danach etwas unter der Linie übrig, zieht er sie. Dem steht an jedem gemessenen Tankbuster die gesparte Abwehr für den nächsten gegenüber. Es überwiegt
+  der Nutzen; ein Aufschlag auf jeden Wert kostete an jedem Tankbuster Mittel für einen Fall je Aktion.
 - Über der Linie der Unverwundbarkeit, aber knapp: Nach dem Einschlag zählt die Rechnung nicht weiter, die Abwehr ist
   wieder frei, und die Linie ist seine Einstellung, nicht der gemessene Schadenseingang bis zur nächsten Heilung.
 
@@ -1044,12 +1061,15 @@ Holy Sheltron, Raw Intuition und Bloodwhetting, Heart of Stone und Heart of Coru
 folgt Konzept 10. Die große Minderung – Guardian oder Sentinel, Damnation oder Vengeance, Shadowed Vigil oder Shadow Wall,
 Great Nebula oder Nebula –, Schutzwall, Reflexion, Abtausch für seinen Slow und die mittleren Abklingzeiten (Camouflage,
 Bulwark, Dark Mind, Oblation auf sich) warten, bis seine Gesundheit beim gemessenen Netto-Verlauf innerhalb ihrer
-eigenen Wirkdauer unter „Health your mitigation waits for" (ab Werk 30 %) fiele
+eigenen Wirkdauer unter „Health your mitigation waits for" (ab Werk 25 %) fiele
 (`CustomRotation.BigMitigationHeldInPull`, `GetHealthRatioIn` mit der selbstkorrigierten Zeit bis zum Tod; Wirkdauer aus
 den Wirktexten, bei Abtausch die 15 s der Verlangsamung, nicht die 6 s des Rückstoßschutzes). Kampfrausch hat seine eigene
 Verlaufsregel. Reflexion hält eine zentrale Stelle (`BaseAction.CanUse`) für jede Rotation zurück, auch für fremde. Vor dem ersten Verlauf eines Pulls – die ersten 2,5 s – warten sie auch. Danach geht jede, sobald sie
 gebraucht wird; feste Abstände gibt es dann nicht, sie schließen einander nur über ihren Status aus. Option
 „Hold mitigation in a pull until your health needs it", ab Werk an.
+
+*Aus:* Alles geht zu Beginn jedes Pulls, eines je Einwebeplatz; die große Minderung und Schutzwall schließen einander nur über ihren Status aus, die
+zweite folgt also, wenn die erste endet. Im Modell steht das als „ohne“ – mehr Tote in jedem Fall.
 
 Die Rückhaltung gilt nur, wenn allein der Pull die Abwehr geöffnet hat. Ein bekannter Tankbuster auf ihn oder den
 anderen Tank – Marker, Wirken aus der Tankbuster-Liste oder der gemessenen Tabelle –, eine Tankbuster-Vorhersage von
@@ -1079,51 +1099,64 @@ Verlauf kippt – entgegen „Strecken statt stapeln“ und „Heilung vor Minde
 großen Abklingzeiten zurückhält –, also eine Einstellung; die Laufzeit urteilt, ob die Lage sie erreicht (Konzept 18,
 „Haltung mit Laufzeiturteil").
 
-**Modell** (`tank_pull_defense_model.py`, Regelkreis: ein Heiler heilt nach der Vorausschau, der Tank antwortet nach der
-Regel; je Fall 600 zufällige Dungeon-Läufe zu 20 Pulls – kleine Rudel, Wall-to-Wall-Pulls von 6 bis 12 Gegnern,
-einzelne starke Gegner; je 100 Läufe, gerechnet am 24.12.2026; die mittlere Abklingzeit als eine zu 15 % für 15 s alle
-90 s). „Große“ ist die Rückhaltung nur für große Minderung und Schutzwall, „alle“ die gebaute für alles außer der kurzen
-Minderung, „auch kurze“ hält auch diese:
+**Modell** (`tank_pull_defense_model.py --paired 1500`, Regelkreis: ein Heiler heilt nach der Vorausschau, der Tank antwortet nach der
+Regel; je Fall 1500 zufällige Dungeon-Läufe zu 20 Pulls – kleine Rudel, Wall-to-Wall-Pulls von 6 bis 12 Gegnern,
+einzelne starke Gegner; je 100 Läufe, jede Regel auf denselben Zufallsfolgen, Linie 25 %, gerechnet am 31.12.2026; die mittlere Abklingzeit
+als eine zu 15 % für 15 s alle 90 s). „Ohne“ ist die ausgeschaltete Option, „große“ die Rückhaltung nur für große Minderung und Schutzwall, „alle“
+die gebaute für alles außer der kurzen Minderung, „auch kurze“ hält auch diese:
 
 | Fall | ohne: Tote / s unter 30 % / GCD-Heilungen | große | alle (gebaut) | auch kurze |
 |---|---|---|---|---|
-| Grundfall | 10,2 / 447 / 5883 | 4,8 / 218 / 6034 | 3,0 / 127 / 6086 | 2,2 / 146 / 6478 |
-| 25 % mehr Schaden | 134,7 / 2007 / 7787 | 90,5 / 1551 / 7954 | 59,2 / 1001 / 7877 | 62,5 / 1232 / 8294 |
-| schwächerer Heiler | 65,7 / 1550 / 7186 | 36,2 / 1049 / 7392 | 21,2 / 594 / 7298 | 21,8 / 662 / 7719 |
-| großer Pull, die ersten 4 s doppelt hart | 47,7 / 1337 / 6999 | 26,0 / 938 / 7052 | 19,2 / 714 / 7050 | 23,3 / 1260 / 7426 |
+| Grundfall | 10,5 / 431 / 5772 | 1,9 / 161 / 6017 | 2,2 / 113 / 6214 | 2,1 / 123 / 6602 |
+| 25 % mehr Schaden | 132,3 / 1883 / 7647 | 70,6 / 1302 / 7864 | 48,7 / 1009 / 7972 | 52,5 / 1215 / 8379 |
+| schwächerer Heiler | 66,3 / 1421 / 7035 | 26,1 / 883 / 7300 | 19,4 / 581 / 7372 | 18,9 / 712 / 7820 |
+| großer Pull, die ersten 4 s doppelt hart | 51,6 / 1267 / 6841 | 19,8 / 780 / 6995 | 18,8 / 730 / 7144 | 22,5 / 1287 / 7519 |
 
-Gegen „große“ sterben unter „alle“ in denselben Läufen weniger (je 100 Läufe, ± Standardfehler): 31,3 ± 4,0 bei mehr
-Schaden, 15,0 ± 2,6 beim schwächeren Heiler, 6,8 ± 2,4 beim harten Auftakt, 1,8 ± 1,0 im Grundfall. Bei 10 und
-15 % Linie liegt „alle“ in jedem der vier Fälle vorn. Der Preis: Im Grundfall 0,9 % mehr GCD-Heilungen (sonst gleich viele oder weniger), und beim
-harten Auftakt steht er in den ersten 5 s der großen Pulls 119 statt 77 s je 100 Läufe unter 30 %.
+Gegen „große“ sterben unter „alle“ in denselben Läufen weniger (je 100 Läufe, ± Standardfehler): 21,9 ± 2,2 bei mehr
+Schaden, 6,7 ± 1,4 beim schwächeren Heiler; beim harten Auftakt (1,0 ± 1,3) und im Grundfall (−0,3 ± 0,5) ist kein Unterschied belegt. Der
+Preis: 1 bis 3 % mehr GCD-Heilungen als „große“, 4 bis 8 % mehr als „ohne“, und beim harten Auftakt steht er in den ersten 5 s der großen Pulls 118 statt 75 s
+(„große“) oder 66 s („ohne“) je 100 Läufe unter 30 % (300 Läufe).
 
 **Die Linie.** Sie wird mit dem Netz gerechnet, das RSR im Kampf hat: In der kritischen Klasse (15 % einen GCD voraus)
 fällt die Rückhaltung weg, und die Unverwundbarkeit wird gezogen (Modell: 10 s, alle 300 s). Tote / gezogene
-Unverwundbarkeiten / GCD-Heilungen je 100 Läufe, 500 Läufe je Zelle, gerechnet am 24.12.2026:
+Unverwundbarkeiten / GCD-Heilungen / Sekunden unter 30 % je 100 Läufe, alle Linien auf denselben Zufallsfolgen, 15 bis 30 % mit 4000 Läufen je Zelle, 10 und 40 %
+mit 1500, gerechnet am 31.12.2026:
 
 | Linie | Grundfall | 25 % mehr Schaden | schwächerer Heiler | harter Auftakt |
 |---|---|---|---|---|
-| 10 % | 0,0 / 15 / 6547 | 11,8 / 103 / 7964 | 2,4 / 73 / 7524 | 1,8 / 80 / 7324 |
-| 15 % | 0,0 / 12 / 6435 | 10,8 / 82 / 7913 | 2,4 / 58 / 7439 | 2,4 / 73 / 7205 |
-| 20 % | 0,2 / 16 / 6290 | 9,0 / 77 / 7835 | 1,8 / 48 / 7325 | 3,0 / 70 / 7086 |
-| 25 % | 0,0 / 15 / 6162 | 10,6 / 85 / 7700 | 2,2 / 53 / 7215 | 2,8 / 59 / 6968 |
-| 30 % (ab Werk) | 0,2 / 18 / 6004 | 13,2 / 85 / 7573 | 2,8 / 56 / 7073 | 2,4 / 65 / 6810 |
-| 40 % | 0,4 / 29 / 5689 | 21,8 / 103 / 7356 | 4,8 / 69 / 6819 | 3,8 / 72 / 6558 |
+| 10 % | 0,0 / 17 / 6546 / 348 | 11,1 / 103 / 7957 / 1228 | 2,9 / 71 / 7509 / 1043 | 2,3 / 76 / 7314 / 685 |
+| 15 % | 0,0 / 13 / 6406 / 173 | 9,7 / 82 / 7885 / 925 | 2,2 / 52 / 7413 / 738 | 2,7 / 70 / 7179 / 496 |
+| 20 % | 0,1 / 14 / 6271 / 65 | 9,0 / 76 / 7795 / 658 | 1,6 / 48 / 7301 / 449 | 2,4 / 67 / 7057 / 410 |
+| 25 % (ab Werk) | 0,1 / 16 / 6138 / 45 | 9,2 / 80 / 7673 / 506 | 1,9 / 50 / 7172 / 299 | 2,5 / 62 / 6934 / 369 |
+| 30 % | 0,1 / 19 / 5983 / 47 | 11,7 / 82 / 7554 / 480 | 2,5 / 54 / 7045 / 266 | 3,4 / 62 / 6802 / 368 |
+| 40 % | 0,3 / 27 / 5670 / 76 | 20,1 / 100 / 7344 / 583 | 4,1 / 67 / 6792 / 333 | 3,5 / 68 / 6558 / 376 |
 
-30 % bleibt vorerst: Von 15 bis 25 % sterben in den vier Fällen zusammen 14,0 bis 15,6, bei 30 % 18,6; der Unterschied zu 25 % liegt in der
-Streuung (3,0 ± 2,2) und fällt fast ganz auf den Fall mit 25 % mehr Schaden. Der Unterschied zu 20 % (4,6 je 100 Läufe) ist nicht gepaart
-gerechnet; ob 30 % der im Kampf sinnvollere Wert ist, ist damit offen (TODO, „Pull-Linie: 30 % gegen 20 % nicht geprüft“). Jede tiefere Linie kostet den Heiler in jedem Fall mehr GCDs
-(25 %: 1,7 bis 2,6 %, 15 %: 4 bis 7 %) und lässt den Tank meist länger tief stehen; 10 % zieht die Unverwundbarkeit öfter, 40 % kostet Tote in jedem Fall. Ohne das Netz gerechnet sah
-eine tiefere Linie sicherer aus (Grundfall 1,5 statt 3,0, mehr Schaden 35,7 statt 59,2 Tote bei 10 statt 30 %), weil dann erst der Fall auf null
-zählt und nicht, dass der Tank schon vorher seine Unverwundbarkeit braucht. Mit dem Netz hält auch der Vorsprung der
-Regel „alle“ vor „große“: 13,2 statt 29,8 Tote bei mehr Schaden, 2,8 statt 7,4 beim schwächeren Heiler, 2,4 statt 6,2 beim harten Auftakt,
-und in jedem Fall weniger gezogene Unverwundbarkeiten.
+*Ab Werk 25 %.* Über die vier Fälle zusammen kostet 30 % gegen 25 % in denselben Läufen 3,9 ± 0,8 Tote mehr, gegen 20 % 4,6 ± 0,8 und gegen 15 %
+3,0 ± 0,9. Zwischen 15, 20 und 25 % ist kein Unterschied der Tode belegt; dort entscheidet der Heiler: Jede tiefere Linie kostet ihn GCDs (20 % gegen 25 %: 1,6 bis 2,2 % mehr)
+und lässt den Tank länger tief stehen. 25 % ist die höchste Linie ohne belegten Preis an Toden. *Preis gegen 30 %:* 1,6 bis 2,6 % mehr GCD-Heilungen. Ohne das Netz sieht eine tiefere
+Linie sicherer aus, als sie ist, weil dann erst der Fall auf null zählt und nicht, dass der Tank schon vorher seine Unverwundbarkeit braucht. Mit dem Netz hält der
+Vorsprung der Regel „alle“ vor „große“: 8,8 statt 20,7 Tote bei mehr Schaden (11,9 ± 1,3), 1,9 statt 4,9 beim schwächeren Heiler (3,0 ± 0,6), beide mit 26 Unverwundbarkeiten je 100 Läufe weniger; beim harten Auftakt (3,1 gegen 3,9)
+und im Grundfall ist kein Unterschied der Tode belegt.
+
+**Unter der Stufe der kurzen Minderung** (Stufensynchronisation: Paladin unter 35, Krieger unter 56, Revolverklinge unter 68, Dunkelritter unter
+70) drückt der Tank in den ersten Sekunden eines Pulls nichts; jede Minderung wartet auf den Verlauf. Das ist auch dort die bessere Regel. Tote je
+100 Läufe gegen „alles sofort“, 200 gepaarte Läufe mit dem Netz, gerechnet am 31.12.2026:
+
+| Fall | ohne die kurze: alles sofort / warten | nur Schutzwall und Reflexion: alles sofort / warten |
+|---|---|---|
+| Grundfall | 6,5 / 0,5 | 22,0 / 8,0 |
+| 25 % mehr Schaden | 67,5 / 17,5 | 191,5 / 144,0 |
+| schwächerer Heiler | 30,5 / 3,5 | 98,5 / 59,0 |
+| harter Auftakt | 25,5 / 8,5 | 81,0 / 58,0 |
+
+*Preis:* Der Heiler wirkt 2 bis 12 % mehr GCD-Heilungen. Zeichen dafür, dass der Verlauf die Abwehr ruft, bevor es zu spät ist: Die Zeit unter 30 % LP ist mit
+der Rückhaltung kürzer oder im Rahmen der Streuung gleich.
 
 **Bilanz im Kampf.** *Stärke:* Ein Rudel, durch das ihn sein Heiler trägt, kostet keine große Abklingzeit; der
 Wall-to-Wall-Pull danach hat sie. Fällt er schnell, kommt sie, sobald der Verlauf es zeigt, und die zweite ohne Wartezeit
 nach der ersten; Reflexion, Abtausch und die mittlere liegen dann über dem Fall statt über dem Auftakt. *Schwäche:* Die
 ersten 2,5 s eines Pulls nur mit der kurzen Minderung; bei hartem Auftakt steht er dort länger tief (Modell). Mehr
-GCD-Heilungen des Heilers, höchstens 4 % gegenüber der Regel ohne Rückhaltung (Grundfall), also so viele Angriffe
+GCD-Heilungen des Heilers, 4 bis 8 % gegenüber der ausgeschalteten Option, also so viele Angriffe
 weniger. In einem Pull, den der Heiler ganz trägt, bleiben die Mittel ungenutzt; sie hätten dort nichts entschieden.
 *Chance:* Ein menschlicher Heiler, der
 spät heilt, löst sie über den Verlauf früher aus – die Regel misst das Ergebnis, nicht seine Absicht. *Bedrohung:* Ein
@@ -1138,12 +1171,10 @@ Abwehr blieb zu, obwohl die Einstellung erfüllt war; ebenso bei zwei Nahkämpfe
 wirken, und im Allianzraid, wenn der andere Tank mehr Adds in der Nähe hält. Das Modell rechnete ohne ihn; was ein
 Pull über die Zahl hinaus braucht, misst der Verlauf. *Ein zusätzlicher Auslöser bei weniger Gegnern* (die Abwehr öffnet auch bei einem Gegner, wenn der
 Verlauf fällt): im Modell in jedem Fall schlechter, weil er Abklingzeiten an einzelnen starken Gegnern verbraucht, die
-der Heiler trägt. *Die große sofort ab sechs Gegnern:* im harten Auftakt etwas besser (24 statt 27 Tote), sonst gleich
-oder schlechter; die Sechs leitet sich aus nichts ab. *Die feste Staffel unter der Rückhaltung behalten:* im Modell nur
-Kosten (Grundfall 10 statt 5 Tote je 100 Läufe). Diese beiden Vergleiche stammen aus einem Modellstand vor der Tabelle
-vom 24.12.2026 (dort hat die gebaute Regel 19,2 und 3,0) und sind gegen sie nicht neu gerechnet (TODO, derselbe Punkt).
-*Auch die kurze Minderung halten:* im Grundfall innerhalb der Streuung (2,2 gegen 3,0), beim harten
-Auftakt mehr, und der Heiler heilt 5 bis 6 % mehr (Tabelle). *Reflexion an ihren Aufrufstellen halten:* Jede
+der Heiler trägt. *Die große sofort ab sechs Gegnern:* gegen die gebaute Regel 44,8 ± 4,2 Tote mehr
+über die vier Fälle (Grundfall 4,3 statt 2,2, harter Auftakt 22,9 statt 18,8); die Sechs leitet sich aus nichts ab. *Die feste Staffel unter der Rückhaltung
+behalten:* 47,5 ± 4,0 Tote mehr (Grundfall 3,9 statt 2,2), und auch gegen „große“ ohne Staffel mehr in jedem Fall. *Auch die kurze Minderung halten:* über die vier Fälle 6,7 ± 2,6
+Tote mehr, und der Heiler heilt 5 bis 6 % mehr (Tabelle). *Reflexion an ihren Aufrufstellen halten:* Jede
 Rotation müsste die Rückhaltung selbst tragen, auch fremde – der Grund für die zentrale Stelle.
 *Abtausch sofort lassen, weil er den Weißmagier Sanctus aufsparen lässt* (Konzept 08, „Die Aussetzregeln des Sanctus
 (Weißmagier)“): Ohne ihn beginnt die Betäubungskette sofort und trägt den Auftakt, den der gehaltene Abtausch sonst
@@ -1280,19 +1311,18 @@ und ihn als Ziel hält, und eine Minderung wartet nur auf den nächsten fällige
    kein Bündel den Treffer übersteht, Holmgang ebenso („Totenerweckung und Holmgang als Deckung“).
 
 **Modell** (`tank_pull_defense_model.py`, Abschnitt ohne Heiler; der Heiler stirbt zu einem zufälligen Zeitpunkt des
-Kampfs; Selbstheilung des Tanks pauschal 15 % alle 25 s unter 75 %, Unverwundbarkeit bei 15 %; der Pull gerechnet am
-23.12.2026, der Boss am 25.10.2026).
-*Großer Pull*, Heiler stirbt in den ersten 60 %, 400 Pulls: Der Tank stirbt ohne die Regel in 109, mit ihr in 102, mit
-Staffel statt ohne in 132; die Regel rettet ihn in 7 Pulls, in denen er ohne sie stirbt, und verliert ihn in keinem, den
-er ohne sie übersteht.
-*Boss*, Sekunden, die er nach dem Heiler lebt, je 200 Kämpfe:
+Kampfs; Selbstheilung des Tanks pauschal 15 % alle 25 s unter 75 %, Unverwundbarkeit bei 15 %; gerechnet am 31.12.2026).
+*Großer Pull*, Heiler stirbt in den ersten 60 %, 400 Pulls: Der Tank stirbt ohne die Regel in 101, mit ihr in 100, mit
+Staffel statt ohne in 134; die Regel rettet ihn in einem Pull, in dem er ohne sie stirbt, und verliert ihn in keinem, den
+er ohne sie übersteht. Im Pull trägt also schon die Rückhaltung mit der Linie von 25 %; der Gewinn der Regel liegt am Boss.
+*Boss*, Sekunden, die er nach dem Heiler lebt, je 400 Kämpfe:
 
 | Fall | ohne die Regel | Plan ohne Reserve | dazu Öffnen ohne Prüfung, mit Staffel | die Regel | mit bekanntem nächstem Tankbuster |
 |---|---|---|---|---|---|
-| Heiler stirbt nach 40–120 s | 62,1 | 79,4 | 72,5 | 79,4 (+28 %) | 79,7 |
-| dasselbe, 25 % mehr Schaden | 48,9 | 63,3 | 57,5 | 63,3 | 63,6 |
-| Heiler stirbt vor dem ersten Tankbuster | 62,4 | 80,9 | 62,6 | 66,8 | 80,9 |
-| Boss ohne Tankbuster | 135,8 | 135,8 | 183,3 | 185,9 (+37 %) | 185,9 |
+| Heiler stirbt nach 40–120 s | 63,3 | 80,9 | 71,7 | 80,9 (+28 %) | 81,3 |
+| dasselbe, 25 % mehr Schaden | 49,7 | 63,1 | 57,6 | 63,1 | 63,6 |
+| Heiler stirbt vor dem ersten Tankbuster | 61,9 | 80,5 | 62,5 | 66,7 | 80,5 |
+| Boss ohne Tankbuster | 136,0 | 136,0 | 183,9 | 186,6 (+37 %) | 186,6 |
 
 *Die Grenze von zwei Abständen* (A1381). Bleibt der nächste Tankbuster aus, hält RSR die Minderungen noch bis zum
 Doppelten des kürzesten Abstands dieses Kampfs. Gemessen an 27 Mitschnitten (90 Kämpfe mit 164 Tankbustern auf ihn):
@@ -1329,17 +1359,17 @@ Gerechnet vor der Bedingung „getroffen“ (A818): Im Modell öffnet die Abwehr
 Kampf erst nach dem ersten Treffer eines Gegners. [Schätzung: Die Werte ändern sich wenig, weil die Bedingung nur den
 ersten Treffer eines Kampfs aus der Minderung nimmt.]
 
-**Bilanz im Kampf.** *Stärke:* Er lebt nach dem Tod des Heilers länger – im großen Pull übersteht er mehr, gegen einen
+**Bilanz im Kampf.** *Stärke:* Er lebt nach dem Tod des Heilers länger – gegen einen
 Boss mit Tankbustern gut ein Viertel länger, gegen einen ohne gut ein Drittel –, Zeit für eine Feder oder eine
 Wiederbelebung. *Schwäche:* Stirbt der Heiler vor dem ersten Tankbuster eines Bosses und sagt kein BossModReborn-Modul
-ihn voraus, findet der erste weniger bereit (66,8 statt 80,9 s, noch über dem Wert ohne die Regel). *Chance:* Mit
+ihn voraus, findet der erste weniger bereit (66,7 statt 80,5 s, noch über dem Wert ohne die Regel). *Chance:* Mit
 laufendem Modul kennt die Regel den nächsten Tankbuster; die Spalte „bekannt" zeigt, dass dann nichts verloren geht.
 *Bedrohung:* Gilt die Regel trotz lebendem Heiler (Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“,
 *Bedrohung*), kostet sie beim Tank bereitliegende Abklingzeiten, keinen Schaden außer dem MP des Dunkelritters für The
 Blackest Night, die auch dann nur fällt, wenn der Schaden sie brechen würde (A338).
 *Überwiegt:* der Nutzen, in jedem gerechneten Fall gleich oder besser als ohne die Regel.
 
-**Ausgeschlossen.** *Die Staffel behalten:* im Pull 132 statt 102 Tote in 400 Pulls (Modell unter „Großer Pull“). *Living Dead, Holmgang, Superbolide:*
+**Ausgeschlossen.** *Die Staffel behalten:* im Pull 134 statt 100 Tote in 400 Pulls (Modell unter „Großer Pull“). *Living Dead, Holmgang, Superbolide:*
 unverändert; Walking Dead trägt der Dunkelritter ohne Heiler
 nur, wenn er in den 10 s vier Angriffe trifft (gemessen 28 bis 30 % seiner maximalen LP je Angriff und Gegner, „Die
 Living-Dead-Rückhaltung“, *Fall 1b*); deshalb geht vor ihm das Bündel, das den Treffer übersteht
@@ -1617,7 +1647,14 @@ Schadensausteiler ist es. Seine Ordnung stellt die Gefährdung vor die Rolle; di
 (Konzept 07, „Die Rangfolge der Zielwahl“). Gegen einen gemessenen Bedarf entscheidet der Plan (Abschnitt
 „Andere Pfade, die dem Plan ein Glied nehmen“). *Preis:* Der Krieger nimmt den ungemessenen Tankbuster ohne −19 % in
 4 s, −10 % bis 8 s und 400 Potenz Barriere; tötet der Treffer genau um diesen Teil, fängt ihn nur die Unverwundbarkeit
-über die Meldung (Abschnitt „Ein gemeldeter Treffer, der tötet“), und ein toter Tank kostet meist den Kampf. Dieselbe Tabelle gilt für jede Hilfe eines Tanks, die ihm ein eigenes Glied nimmt (Nascent Flash, Herz des Korunds), an einer Stelle (`HelpWinsTriage`).
+über die Meldung (Abschnitt „Ein gemeldeter Treffer, der tötet“), und ein toter Tank kostet meist den Kampf.
+
+**Was der Vorrang des Heilers kostet:** Vor einem gemessenen Tankbuster, den der Krieger ohne Urimpuls nicht übersteht und für den seine
+Unverwundbarkeit nicht bereit ist, stirbt er, wenn der Heiler ihn nicht mehr rechtzeitig füllt. *Es überwiegt trotzdem:* Lebt der Heiler, belebt er den Tank
+wieder, mit Spontaneität binnen eines GCD; stirbt der Heiler, heilt niemand mehr, und in einer Vierergruppe ohne Beschwörer oder Rotmagier belebt
+auch niemand. Mit bereiter Unverwundbarkeit überleben beide.
+
+Dieselbe Tabelle gilt für jede Hilfe eines Tanks, die ihm ein eigenes Glied nimmt (Nascent Flash, Herz des Korunds), an einer Stelle (`HelpWinsTriage`).
 
 ### Grenzen
 
@@ -1887,22 +1924,37 @@ der gemessene Tankbuster keine Hilfe braucht (A373, Zielwahl).
 
 **Im Kampf:** Trägt der andere Tank einen Tankbuster-Marker oder wirkt ein Gegner einen bekannten Tankbuster auf ihn,
 bekommt er vor dem Einschlag deine Hilfe, und von den Heilern ihre Einzelabwehr statt dessen, den der Boss gerade
-angreift (A328). Ohne diese Regel erreichte ihn keine dieser Hilfen gezielt: Herz des Korunds ginge in der Einstellung
-ab Werk („Only use on tankbuster targets prioritizing self") nie an ihn und an dich selbst nur mit Marker; Intervention
+angreift (A328). Ohne diese Regel erreichte ihn keine dieser Hilfen gezielt: Herz des Korunds ginge mit
+„Only use on tankbuster targets prioritizing self" nie an ihn und an dich selbst nur mit Marker; Intervention
 ginge an den, den sein eigenes Ziel angreift, auch bei einem Pull, und nur an einen Tank mit Haltung; Urflackern und
 The Blackest Night gingen nur nach Gesundheitsschwellen; Aquaveil, Exaltation und die übrige Einzelabwehr der Heiler
 gingen an den Angegriffenen, auch wenn der Marker den anderen Tank nennt.
 
-**Herz des Korunds mit „Full target usage"** (`GNB_Reborn.DefenseSingleAbility`, A467): erst das Ziel eines Tankbusters,
-er selbst vor anderen (`TargetType.Tankbuster`, wie ab Werk); sonst das Mitglied, das die Heilzielwahl vorn sieht
-(`TargetType.Heal`: die kritische Klasse zuerst, unter der Heilschwelle der Aktion) – nicht das mit den wenigsten
+**Herz des Korunds mit „Full target usage", ab Werk gewählt** (`GNB_Reborn.DefenseSingleAbility`, A467, A1636): erst das Ziel eines
+Tankbusters, er selbst vor anderen (`TargetType.Tankbuster`); dann ein Mitglied der kritischen Klasse, das die Triage gewinnt; dann er
+selbst, wenn die Einzelabwehr für einen Treffer auf ihn offen steht – im Pull, allein ohne Heiler, unter einem gegnerischen Wirken auf ihn –;
+sonst das Mitglied, das die Heilzielwahl vorn sieht (`TargetType.Heal`) – nicht das mit den wenigsten
 Lebenspunkten (`TargetType.LowHP`), aus dem Grund in Konzept 07, „Welche Sortierung richtig ist“. Kommt ein Tankbuster
 auf ihn, bevor Herz des Korunds wieder bereit ist, geht es an einen anderen nur, wenn der die Triage gewinnt
 (`HelpWinsTriage`, wie Urflackern): Das Herz kostet ihn die eigene Minderung und Catharsis of Corundum (900 Potenz);
 Urflackern kostet den Krieger Minderung und Barriere, nicht die Heilung.
 
-*Im Heilpfad (A1372):* Steht ein anderes Mitglied in der kritischen Klasse, geht das Herz mit „Full target usage“ auch ohne
-offene Einzelabwehr auf es, mit derselben Triage. Unter 50 % LP löst Catharsis of Corundum sofort aus: 900 Potenz und
+*Warum ab Werk (A1636):* „Only use on tankbuster targets prioritizing self“, Upstreams Vorgabe seit dem 21.05.2026, hält wörtlich, was es
+sagt: Ein Pull hat keinen Tankbuster, also ginge das Herz dort nie, und der Tank stünde ohne seine 25-s-Minderung im Rudel.
+- *Im Kampf:* Zehn Gegner schlagen auf die Revolverklinge. Mit „Full target usage“ geht das Herz zu Beginn auf sie selbst und bei jeder Bereitschaft wieder: rund
+  28 % weniger Schaden in 4 s, 15 % bis 8 s, danach 900 Potenz Heilung. Im Pull-Modell (Heilung nach dem Netz, je 100 Läufe) sterben Tanks ohne ihre kurze
+  Minderung öfter: 0,5 gegen 0,1 im Grundfall, 17,5 gegen 9,2 bei 25 % mehr Schaden, 8,5 gegen 2,5 beim harten Auftakt (200 und 4000 Läufe, 31.12.2026).
+- *Aurora ebenso:* „Only use on tankbuster targets …“ ließe die Regeneration (1200 Potenz, zwei Ladungen) im Heilpfad außer an einem Tankbuster-Ziel liegen; ab Werk
+  „Full target usage“, also nach der Heilzielwahl.
+- *Preis:* Kommt ein Tankbuster auf den anderen Tank, während das Herz abklingt, fehlt es dort; im Pull trifft jeder Gegner, der Tankbuster ist nur möglich. Vor dem
+  eigenen gemessenen Tankbuster hält der Plan es zurück wie jedes Glied.
+- *Optionen:* (0) die Vorgabe lassen; (A) „Only use on self“ – nie für einen Sterbenden oder den Co-Tank; (B) den Pull in „Only use on tankbuster targets …“ einbauen – gegen dessen
+  Text; (C) gewählt.
+- *Falsifikation:* (1) *Kein Defekt:* Der Heiler trägt den Pull auch so. Meist, mit mehr GCD-Heilungen; das Herz kostet nur einen Einschub. (2) *Option falsch:* Im Pull geht es an
+  ein Mitglied bei 70 % statt an den Tank – ausgeschlossen, die eigene Stufe steht davor. (3) *Es ändert sich nichts:* wer die Einstellung gespeichert hat, behält seine Wahl.
+
+*Im Heilpfad (A1372):* Steht ein Mitglied in der kritischen Klasse, er selbst eingeschlossen, geht das Herz mit „Full target usage“ auch ohne
+offene Einzelabwehr auf es, bei einem anderen mit derselben Triage. Unter 50 % LP löst Catharsis of Corundum sofort aus: 900 Potenz und
 15 % Minderung in einem Einschub (27 Mitschnitte, Status 2685: in zehn von zehn Fällen unter 50 % endete er im selben
 Augenblick, in 233 ab 50 % im Median nach 20 s).
 - *Im Kampf:* Ein Magier steht nach einem Raidwide bei 12 %, kein Tankbuster ist angesagt, der Boss schlägt normal auf den
@@ -1911,8 +1963,7 @@ Augenblick, in 233 ab 50 % im Median nach 20 s).
 - *Preis:* 25 s ohne Herz für den Tank. Kommt in der Zeit ein Tankbuster auf ihn, entscheidet die Triage.
 - *Falsifikation:* (1) *Kein Defekt:* Der Heiler rettet ihn. Meist, aber das Herz ist ein Einschub ohne GCD-Kosten, und
   ein Toter kostet mehr. (2) *Option falsch:* „nur auf Tankbuster-Ziele“ schließt es aus; deshalb gilt es nur mit „Full
-  target usage“. (3) *Ausgeliefert, und nichts ändert sich:* ab Werk („Only use on tankbuster targets prioritizing
-  self“), gewollt, und mit abgeschalteter Heilung durch Nicht-Heiler.
+  target usage“. (3) *Ausgeliefert, und nichts ändert sich:* mit abgeschalteter Heilung durch Nicht-Heiler.
 
 **Erkennung** (Stufe „alle", ohne Option, `DataCenter.IsTankbusterAimedAt`): ein bekannter Tankbuster zielt auf das
 Mitglied –
@@ -2047,15 +2098,32 @@ eigene Abwehr und ihre Optionen decken dich –, je Tank unter seiner Option:
 
 | Tank | Hilfe | Option | ab Werk | Reihenfolge und Triage |
 |---|---|---|---|---|
-| PLD | Intervention, nur auf einen Tank (Text: „CoTank"), ohne die Haltungsbedingung der Aktion | „Use Intervention on CoTank during tankbusters" | an | nach der eigenen Abwehr |
+| PLD | Intervention, ohne die Haltungsbedingung der Aktion | „Use Intervention on another party member a tankbuster is aimed at" | an | nach der eigenen Abwehr |
 | WAR | Urflackern | „Use Nascent Flash on another party member a tankbuster is aimed at" | an | nach der eigenen Abwehr und Urimpuls; „Keep Bloodwhetting for yourself when you need it" mit Triage; „Only use Nascent Flash if Tank Stance is off" gilt |
 | DRK | The Blackest Night | „Use The Blackest Night on another party member a tankbuster is aimed at" | an | nach der eigenen Abwehr und der Barriere für sich („When to use The Blackest Night on yourself") |
-| GNB | Herz des Korunds, darunter Heart of Stone; Aurora im Heilpfad | „How to use Heart Of Stone/Heart Of Corundum", „How to use Aurora": „Only use on tankbuster targets prioritizing self" | gewählt | du zuerst; Zieltyp `Tankbuster` direkt |
+| DRK | Oblation, nur mit beiden Ladungen | „Use Oblation on another party member a tankbuster is aimed at" | an | nach The Blackest Night |
+| GNB | Herz des Korunds, darunter Heart of Stone; Aurora im Heilpfad | „How to use Heart Of Stone/Heart Of Corundum", „How to use Aurora": „Full target usage" | gewählt | Herz: du zuerst; Aurora nach der Heilzielwahl |
 
 „Nach der eigenen Abwehr" kostet keine Zeit, wenn der Tankbuster nur den anderen trifft: Was nur dich schützt, lehnt
 die Einzelabwehr dann ab (A233), und die Hilfe fällt im selben Durchlauf; vor ihr kann nur Reflexion gehen. Trifft er
 beide, kommt deine eigene Abwehr zuerst – Rangstufe 1, das Überleben des Tanks. Gegen den eigenen gemessenen Bedarf
 entscheidet die Triage K2–K4 (Abschnitt „Andere Pfade, die dem Plan ein Glied nehmen").
+
+**Wem der Paladin hilft (A1636):** jedem Ziel eines Tankbusters, wie die drei anderen Tanks. Trägt ein Schadensausteiler den Marker oder wirkt der Boss nach dem Tod eines
+Tanks auf ihn, nimmt Intervention ihm 19 % in 4 s, mit Schutzwall oder Guardian am Paladin rund 27 %; die Beschränkung auf den Co-Tank ließe ihn ohne. Tragen beide
+einen, geht sie an den, dem der Treffer am nächsten ans Leben geht. *Preis:* 50 Oath, nach der eigenen Abwehr.
+
+**Oblation dahinter (A1636):** The Blackest Night geht zuerst, sie ist größer und kommt beim Bruch zurück. Fehlen ihr die MP oder klingt sie ab, stünde das Ziel ohne
+Hilfe da; Oblation nimmt ihm 10 % für 10 s. Steht die Barriere schon und braucht der gemessene Treffer nichts mehr, fällt das Ziel heraus, und Oblation bleibt; ohne Messung
+kommen beide. *Preis:* ein Einschub; nur mit beiden Ladungen, die zweite bleibt dem Dunkelritter, und eine volle Ladung klingt sonst nicht ab.
+
+**Intervention nach ihren Schwellen (A1636):** „Health threshold for Intervention …“ und „… to attempt to save someone“ wählen, wer am stärksten gefährdet ist
+(Konzept 07, „Verbündete ohne eigenen Zieltyp“), und dieselbe Triage gilt: Braucht der Paladin Oath selbst – er ist kritisch, ein Pull steht auf ihm, ein
+Tankbuster auf ihn kommt vor der nächsten Bereitschaft – und reicht sie nicht für beides, geht Intervention nur an ein Mitglied, das ihn in der Triage schlägt.
+- *Im Kampf:* Zwölf Gegner auf dem Paladin, 50 Oath, der Co-Tank mit Haltung bei 58 %. Ohne die Triage ginge Oath an ihn, und Heiliges Schiltron fehlte gegen zwölf Gegner.
+- *Grenze:* Wie lange 50 Oath zum Nachwachsen brauchen, liest die Regel nicht; vorausgesehen wird ein Tankbuster nur bis zur Abklingzeit von Intervention (10 s).
+
+Der eigene Bedarf steht für alle vier an einer Stelle (`CustomRotation.NeedsHelpHimself`).
 
 **Warum so:**
 - Seine Spielweise: Sicherheit der Gruppe vor Schaden, gewichtet mit der Wahrscheinlichkeit. Ein Marker oder ein
@@ -2079,8 +2147,8 @@ entscheidet die Triage K2–K4 (Abschnitt „Andere Pfade, die dem Plan ein Glie
 - Die Plätze 1 bis 7 der BossModReborn-Maske einzelnen Mitgliedern zuzuordnen („Wen eine Vorhersage außer dir nennt“). Lesbar ist
   die Maske nur für den ersten Eintrag (Konzept 08, „Wann eine BossModReborn-Vorhersage ihn betrifft“, Absatz „Wen sie trifft“).
 - Cover: übernimmt den Treffer, der Paladin nähme den Tankbuster selbst; bleibt Notfall unter seiner Schwelle.
-- Oblation als Hilfe für das Ziel eines Tankbusters: The Blackest Night ist die größere Hilfe und refinanziert sich.
-  Oblation auf andere geht weiter nach `OblationLanternRatio` (Konzept 10, „Betroffene“).
+- Oblation *statt* The Blackest Night oder mit der letzten Ladung für das Ziel eines Tankbusters: Die Barriere ist die größere Hilfe und
+  refinanziert sich, die letzte Ladung ist seine eigene. In der Flächenabwehr geht Oblation auf andere nach `OblationLanternRatio` (Konzept 10, „Betroffene“).
 - Die Linie der Unverwundbarkeit („Use invulnerability below this HP") als Maß, ob ein gemessener Tankbuster
   Hilfe braucht: Sie ließe fast jeden ohne – ein Treffer von 40 % lässt einen vollen Tank bei 60 %. Dieselbe Linie ist
   für die Flächenabwehr aus diesem Grund verworfen („a rule that cannot fire in its own domain", `DataCenter`). Für die
@@ -2100,7 +2168,7 @@ entscheidet die Triage K2–K4 (Abschnitt „Andere Pfade, die dem Plan ein Glie
   Urimpuls nach der Triage, der Dunkelritter folgt erst seiner Einstellung für sich, der Paladin gibt Intervention erst
   nach Holy Sheltron und seinen großen Minderungen.
 - *Allein, Vierer-Instanz, Allianzraid:* kein anderer Tank in der Gruppe. Hilfe nur, wenn ein Tankbuster ein anderes
-  Mitglied trifft (Tank tot, Marker auf einem anderen); der Paladin dann nicht (Text: CoTank).
+  Mitglied trifft (Tank tot, Marker auf einem anderen).
 - *Stufensynchron:* jede Hilfe erst ab ihrer Stufe (`EnoughLevel`), Herz des Korunds darunter als Heart of Stone.
 - *BossModReborn ohne Modul:* unverändert, Marker und Wirken tragen.
 - *Tankbuster ohne Marker, auf den Wirker selbst gewirkt oder nie gemessen:* nicht erkannt, keine Hilfe; eine

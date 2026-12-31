@@ -707,7 +707,6 @@
   "Internal": "내부 설정",
   "Interrupt delay range": "시전 차단 지연 범위",
   "Interrupt enemy casts": "적의 시전 차단",
-  "Intervention goes on the other tank when a tankbuster is aimed at him: a tankbuster marker on him, or an enemy casting a tankbuster at him. It costs 50 Oath Gauge, which Holy Sheltron also needs.": "탱크버스터가 다른 탱커를 노리면 중재를 사용합니다. 그 탱커에게 탱크버스터 표식이 있거나 적이 그 탱커에게 탱크버스터를 시전하는 경우입니다. 신성한 방벽에도 필요한 충의 50을 소비합니다.",
   "Invulnerability": "무적",
   "Is Shared": "공용 여부",
   "It reads almost everything available in a combat frame: party members' statuses, enemy statuses, cooldowns, HP and MP, positions, enemy casts, combo state, combat time, your level and more.\n\nThen it highlights the best action on your hotbar, or clicks it for you.": "전투의 한 프레임에서 얻을 수 있는 거의 모든 정보를 읽습니다. 파티원의 상태 효과, 적의 상태 효과, 재사용 대기시간, HP와 MP, 위치, 적의 시전, 콤보 상태, 전투 시간, 자신의 레벨 등입니다.\n\n그런 다음 가장 좋은 기술을 단축바에서 강조하거나 대신 클릭합니다.",
@@ -1402,7 +1401,6 @@
   "Use Immediately": "즉시 사용",
   "Use Inner Release while moving": "이동 중 원초의 해방 사용",
   "Use Intervene for damage in combat": "전투 중 피해용으로 개입 사용",
-  "Use Intervention on CoTank during tankbusters": "탱크버스터 때 동료 탱커에게 중재 사용",
   "Use Invulnerability for Starfall": "운석에 불사 선고 사용",
   "Use Kerachole as a heal when applicable": "적절한 상황에서 케이라콜레를 회복용으로 사용",
   "Use Ley Lines automatically": "흑마법 문양 자동 사용",
@@ -2605,7 +2603,7 @@
   "In a fight: alone in a deep dungeon, a magicite or incense that clears the floor saves you from dying, Elder Magicite only as the last one left.\nElder Magicite, demiclones and Barkbalm go against bosses.\nNever in a party.": "전투 중: 딥 던전에 혼자 있을 때 층의 적을 쓸어버리는 마석이나 향으로 죽음을 면합니다. 오딘 마석은 다른 것이 남아 있지 않을 때만 사용합니다.\n보스에게는 오딘 마석, 데미클론, 노간주나무 향: 평안을 사용합니다.\n파티에서는 사용하지 않습니다.",
   "Hold mitigation in a pull until your health needs it": "몰이 중 HP가 떨어져 필요할 때까지 피해 감소 기술 아껴 두기",
   "Health your mitigation waits for": "피해 감소 기술을 사용할 HP",
-  "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at the start of every pull, Rampart and the big one 60 and 30 s apart.": "전투 중: 몰이 중에는 HP가 떨어져 필요해질 때까지 짧은 것을 제외한 모든 피해 감소 기술을 아껴 둡니다. 앙갚음과 거리 유지도 포함됩니다.\n자신이나 탱커가 위험하면 아끼지 않습니다.\n꺼짐: 몰이를 시작할 때마다 모두 사용하며, 철벽 방어와 큰 피해 감소 기술은 60초와 30초 간격을 둡니다.",
+  "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at the start of every pull, the big one and Rampart in turn.": "전투 중: 몰이 중에는 HP가 떨어져 필요해질 때까지 짧은 것을 제외한 모든 피해 감소 기술을 아껴 둡니다. 앙갚음과 거리 유지도 포함됩니다.\n자신이나 탱커가 위험하면 아끼지 않습니다.\n꺼짐: 몰이를 시작할 때마다 모두 사용하며, 철벽 방어와 큰 피해 감소 기술은 하나가 끝난 뒤 다른 하나를 사용합니다.",
   "In a fight: on a pack attacking you, bosses not counted, Arm's Length goes for its Slow, delaying every attacker's swings and casts for fifteen seconds.\nNot when BossModReborn announces a knockback it must be kept for.\nIt waits while \"Hold mitigation in a pull until your health needs it\" keeps it back.": "전투 중: 자신을 공격하는 적 무리(보스 제외)에게 둔화를 걸기 위해 거리 유지를 사용하여, 15초 동안 모든 공격자의 자동 공격과 시전을 늦춥니다.\nBossModReborn이 거리 유지를 남겨 두어야 할 넉백을 예고하면 사용하지 않습니다.\n\"몰이 중 HP가 떨어져 필요할 때까지 피해 감소 기술 아껴 두기\" 설정으로 아껴 두는 동안에는 기다립니다.",
   "In a fight: Purify lifts every Bind at once, for its full MP cost.\nOff: only for your move command, or for an action you press that Bind blocks.": "전투 중: 속박에 걸릴 때마다 MP를 전부 지불하고 정화로 즉시 해제합니다.\n끄면: 이동 명령을 내렸을 때나 속박 때문에 쓸 수 없는 기술을 직접 눌렀을 때만 해제합니다.",
   "Enemy": "적",
@@ -2665,5 +2663,9 @@
   "In a fight: before a hit on the party, Bad Breath lowers the damage of the enemies before you by 10% for 15 s, for one spell of damage.\nOff: only to interrupt a cast.": "전투 중: 파티가 공격받기 전에 역한 입냄새로 앞쪽 적의 피해를 15초 동안 10% 낮춥니다. 공격 마법 한 번을 대신합니다.\n끔: 시전을 끊을 때만 사용합니다.",
   "In a fight: Level 5 Death, Missile, Doom and Tail Screw go where the HP they can take beat the filler.\nEach try without effect halves what the next is worth against that kind of enemy.\nOff: none of them.": "전투 중: 레벨 5 데스, 미사일, 죽음의 선고, 꼬리 후려치기를 깎을 수 있는 HP가 기본 공격 마법보다 클 때 사용합니다.\n효과가 없을 때마다 그 종류의 적에게 다음 시도의 가치를 절반으로 봅니다.\n끔: 모두 사용하지 않습니다.",
   "{0} - takes half the HP of {1} when it lands": "{0} - 적중하면 {1}의 HP를 절반 깎습니다",
-  "{0} - in turn with the other tour, on {1}": "{0} - 다른 기사 행진과 번갈아 {1}에게 사용"
+  "{0} - in turn with the other tour, on {1}": "{0} - 다른 기사 행진과 번갈아 {1}에게 사용",
+  "Use Intervention on another party member a tankbuster is aimed at": "탱크버스터의 대상인 다른 파티원에게 중재 사용",
+  "In a fight: Intervention goes on the member a tankbuster is aimed at, mostly the other tank.\nIt costs 50 Oath Gauge, which Holy Sheltron also needs; your own defence goes first.": "전투 중: 탱크버스터의 대상인 파티원, 대개 다른 탱커에게 중재를 사용합니다.\n신성한 방벽에도 필요한 충의 50을 소비합니다. 자신의 방어가 우선입니다.",
+  "Use Oblation on another party member a tankbuster is aimed at": "탱크버스터의 대상인 다른 파티원에게 헌신 사용",
+  "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "전투 중: 탱크버스터의 대상인 파티원에게 흑야를 쓸 수 없을 때, 또는 흑야와 함께 헌신을 사용합니다.\n충전이 모두 찼을 때만 사용하며, 마지막 하나는 자신을 위해 남깁니다."
 }
