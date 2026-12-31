@@ -130,7 +130,7 @@ einen abgeschalteten Baustein als unwirksamen gemeldet.
 |---|---|---|---|---|---|
 | F1 | Das Schadenspotential jeder eingehenden Flächenaktion prüfen und mitspeichern; gering und groß am Schild bemessen (seine Vorgabe, A96) | Je gelisteter Aktion liegt der höchste gemessene ungeminderte Anteil ab; ab einem erwarteten Anteil von 0,25 wird gemindert, darunter nur, wo der Puffer eines Mitglieds unter die Heilschwelle fiele | „Antwort“; „Der Maßstab: der gemessene Anteil, mit belegter Obergrenze“ | A96, A108; Wirktext von The Blackest Night | `HostileCastingAreaPotential.json`; `DefenseTrace.log` „area defence skipped: …“ |
 | F2 | Einträge ohne Potential nicht als gering behandeln (sein Nachtrag, A96) | Eine gelistete Aktion ohne Messung öffnet die Abwehr wie ohne Größenregel | „Antwort“, Entscheidung 1 | A96 | `DefenseTrace.log`: Flächenabwehr bei einem gelisteten Cast ohne Eintrag in der Tabelle |
-| F3 | Sich nicht zu 100 % auf BossModReborn verlassen (seine Begründung der eigenen Liste) | Ein gelisteter Cast öffnet die Abwehr auch ohne Modul; die cactbot-Casts stehen ab Werk in der Liste | „Antwort“; „Die mitgelieferten Listen: Upstream und cactbot“ | A620 | `DefenseTrace.log`: Flächenabwehr mit gelistetem Cast ohne BossModReborn-Quelle |
+| F3 | Sich nicht zu 100 % auf BossModReborn verlassen (seine Begründung der eigenen Liste) | Ein gelisteter Cast öffnet die Abwehr auch ohne Modul; die Casts von cactbot und aus BossModReborns Modulen stehen ab Werk in der Liste | „Antwort“; „Die mitgelieferten Listen: Upstream, cactbot und BossModReborn“ | A620, A1682 | `DefenseTrace.log`: Flächenabwehr mit gelistetem Cast ohne BossModReborn-Quelle |
 | F4 | Sicherheit der Gruppe vor Schaden, gewichtet mit der Wahrscheinlichkeit (Spielweise) | Gruppenminderung nur, wenn der Cast ihn oder mindestens zwei lebende Mitglieder erreicht | „Wen ein gelisteter Flächencast erreicht“, Punkt „Die Flagge fragt nach der Gruppe“ | A218 | `DefenseTrace.log`: Form, Abstände und „reaches you“ in der Quellenzeile |
 | F5 | Seine Meldung: Radiant Aegis bei Tankbustern auf den Tank (28. und 29.09.2026) | Eine Aktion, die nur ihn schützt, fällt im Abwehrpfad nur, wenn der öffnende Treffer ihn erreicht | „Selbstschutz in jedem Abwehrpfad, zentral“ | A233 | `DefenseTrace.log` „area hit reaches you“ und „single hit reaches you“ mit der Wahl dazu |
 | F6 | Seine Meldung: Schimmerschild und Addle fallen mal, mal nicht (20.09.2026) | Ein großer gemessener Flächencast (erwarteter Anteil ab 0,25) öffnet die Minderung im letzten GCD vor dem Treffer, auch wenn er unterbrechbar ist; ein gemessener großer Treffer wird ohne Blick auf die Gesundheit gemindert | „Der Vorfilter davor: der unterbrechbare Cast“; „Der Maßstab: der gemessene Anteil, mit belegter Obergrenze“ | A108, A120 | ACT-Mitschnitt: Minderung vor der Landung eines unterbrechbaren großen Casts; die Flächenliste markiert jede so geminderte Aktion (`DataCenter.MitigatedInterruptibleCast`), `DefenseTrace.log` nennt den Weg nicht |
@@ -205,10 +205,10 @@ Messung, ob ein Cast ihn erreichte (A205, A272). Sie bestimmen, wen ein Treffer 
   nicht vom vollen Tank (Entscheidung 2). Ausgeliefert, und nichts ändert sich? Unbewertete Casts verhalten sich wie
   ohne Regel; sie wirkt ab der ersten Messung je Aktion.
 
-## Die mitgelieferten Listen: Upstream und cactbot
+## Die mitgelieferten Listen: Upstream, cactbot und BossModReborn
 
 **Die eingebaute Flächen- und Tankbuster-Liste enthält neben Upstreams Einträgen (`ActionLists`) die Casts, die cactbot
-als Raidwide oder Tankbuster ansagt** (`CactbotCasts.g.cs`, A620). Beide zusammen sind die Vorgabe, auf der die
+als Raidwide oder Tankbuster ansagt** (`CactbotCasts.g.cs`, A620)**, und die, die BossModReborns Module so führen** (`BossModCasts.g.cs`, A1682). Alle drei zusammen sind die Vorgabe, auf der die
 Abweichung des Nutzers liegt (`OtherConfiguration.SetList`: gespeichert wird nur, was er hinzufügt oder entfernt), also
 erreichen neue Einträge auch bestehende Konfigurationen.
 - *Warum:* Ein Cast kommt sonst erst nach seinem ersten Treffer in die Liste – ein Flächencast unter „Record enemy AoE
@@ -216,23 +216,46 @@ erreichen neue Einträge auch bestehende Konfigurationen.
   Tankbuster-Tabelle nach seinem ersten Wirken auf den Tank. Bis dahin öffnet nur eine Vorhersage von BossModReborn die
   Abwehr, und die fehlt, wo kein Modul läuft oder eines die Art nicht vorhersagt (seine Begründung der eigenen Liste,
   Abschnitt „Antwort“). In Kreszentia, wo er meist ohne Gruppe spielt, kam so nie ein Cast in die Liste (A299).
+- *Warum auch BossModReborn, das sie selbst vorhersagt:* Seine Vorhersage gibt es nur, wo sein Modul läuft: ein registrierter Kampf im richtigen
+  Gebiet, das Plugin geladen, „Use BossModReborn's timeline for proactive mitigation“ an. Und sie sagt nur, dass etwas kommt, nicht, welcher Cast es ist. Was an der Liste hängt, bekommt der Cast
+  sonst nirgends: seine gemessene Größe, das Zurückhalten von Limit Break und Kanälen bis zum Treffer, das Heilen vor einem großen Treffer und für einen Tankbuster
+  die Vorhersage aus der Tankbuster-Tabelle. Ein Raidwide in Kreszentia, den keine Liste führt, wurde nie gemessen, wie oft er auch traf: Ohne Vierergruppe nimmt
+  ihn auch „Record enemy AoE actions“ nicht auf.
 - *Quelle:* `OverlayPlugin/cactbot`, `ui/raidboss/data`, Trigger vom Typ „StartsUsing" mit der Ansage `Responses.aoe`
   oder `bigAoe` (Fläche) und `tankBuster`, `tankBusterSwap`, `sharedTankBuster`, `tankCleave` (Tankbuster); die Id ist
   die des Casts, wie RSR sie am Wirkenden liest. Werkzeugquelle, Apache-2.0; übernommen sind Aktions-Ids, kein Code. Am
-  Stand e79ea7f (08.10.2026): 705 Flächencasts, davon 263 schon bei Upstream, und 409 Tankbuster, davon 14 bei Upstream;
+  Stand e79ea7f (08.10.2026), unverändert bis 3b179f8 (23.12.2026): 705 Flächencasts, davon 263 schon bei Upstream, und 409 Tankbuster, davon 14 bei Upstream;
   unter den fehlenden 15 Flächencasts aus Kreszentia Süd, 10 aus Windurst, 4 Flächencasts und 3 Tankbuster aus Mistwake.
   Ids, die Upstream aus seiner Liste genommen hat (`retired` in `OtherConfiguration`), bleiben draußen.
-- *Erzeugt, nicht geschrieben:* `.github/scripts/audit/cactbot_casts.py generate <cactbot>` schreibt die Datei aus einem
+- *Quelle BossModReborn:* `FFXIV-CombatReborn/BossmodReborn`, `BossMod/Modules`: der Wirkbalken jedes Bausteins für einen Raidwide (`RaidwideCast`, `RaidwideCasts`,
+  `RaidwideCastDelay`, `RaidwideCastsDelay`) und für einen Tankbuster (`SingleTargetCast` und seine Verwandten, `CastSharedTankbuster`, `BaitAwayCast` als Tankbuster).
+  Werkzeugquelle, BSD-3-Clause; übernommen sind Aktions-Ids, kein Code. Stand 5fba58d03 (28.12.2026): 1.318 Raidwides, davon 594 in keiner der beiden anderen Listen,
+  und 503 Tankbuster, davon 208. In Kreszentia (Süd und Nord) fehlten 25 von 39 Raidwides der Critical Encounters, 4 von 9 der FATEs und alle 7 des Magieturms, im
+  Crucible alle 31.
+- *Was draußen bleibt:* ein Treffer auf ein Ziel, den der Hinweis des Moduls anders nennt als Tankbuster (Schaden auf den Heiler, auf ein zufälliges Ziel); ein Raidwide,
+  der alle auf 1 LP setzt, weil keine Minderung daran etwas ändert; eine Id, die zwei Quellen verschieden einordnen (fünf); eine Id, die die Mehrheit der Module, die sie kennen,
+  nicht so behandelt – Stone (970) ist in einem Modul ein Tankbuster und in sechs das Wirken von Kleinvieh, das sonst jede Tankabwehr öffnete.
+- *Gemessen an 29 ACT-Mitschnitten (31.12.2026):* 80 der neuen Raidwide-Ids kommen vor, mit 495 Wirken. In einer Gruppe trafen ihre 232 Landungen fast immer jedes Mitglied; 24 weitere trafen genau einen,
+  den Spieler allein auf dem Brett oder einen Kampf, in dem die anderen ausgewichen oder gefallen waren. Von den neuen Tankbustern kommen 40 vor: 299 Landungen, jede auf einen bis drei Spieler,
+  außerhalb des Crucible fast immer ein Tank darunter. Keine der gesehenen Ids ist falsch eingeordnet.
+- *Erzeugt, nicht geschrieben:* `.github/scripts/audit/cactbot_casts.py generate <cactbot>` und `bossmod_casts.py generate <BossmodReborn>` schreiben ihre Datei; für cactbot schreibt die Datei aus einem
   cactbot-Stand und nennt Commit und Datum im Kopf; die CI prüft mit `cactbot_casts.py --check`, dass jede Id eine Zeile
   des Action-Blatts ist und keine Spieleraktion (xivapi, übersprungen, wenn es nicht erreichbar ist), und der Selbsttest
-  hält die Lesart der Trigger.
+  hält die Lesart der Trigger. Beide Prüfungen verlangen, dass die Datei aus dem Stand stammt, den `source_versions.json` als ausgewertet führt: Wer eine Quelle auswertet, erzeugt
+  die Liste neu, sonst hält das Gate den Push an. `bossmod_casts.py --check` verlangt dazu, dass keine Id in einer zweiten Liste steht.
 - *Im Kampf:* Der erste Raidwide eines neuen Kampfes öffnet Gruppenminderung und Heilung vorab wie jeder gelistete und
   unbewertete Cast (Abschnitt „Antwort", erste Entscheidung); sein Treffer wird gemessen, und von da an zählt der
   Anteil. Der erste Tankbuster öffnet die Einzelabwehr des Tanks und die Hilfe der Heiler wie ein gelisteter.
-- *Preis:* Wo cactbot einen Cast als Raidwide ansagt, der nur wenig nimmt, kostet sein erstes Auftreten eine
+- *Optionen (BossModReborn):* (0) Nullvariante: Wer ohne Modul kämpft, bekommt den ersten Treffer ungemindert, und in Kreszentia jeden weiteren auch. (A) Gebaut: die Ids als dritte Quelle.
+  (B) Die Aufnahme ohne Vierergruppe zulassen: Allein trifft auch ein Kegel, dem er nicht auswich, „alle“; die Liste füllte sich mit ausweichbaren Flächen, und jede davon öffnete danach die Abwehr.
+  (C) Die Ids im Spiel von BossModReborn holen: Kein IPC gibt sie heraus, und ohne Plugin fehlten sie wieder. *Abwägung:* (A) schützt beim ersten Treffer und lässt messen; ihr Preis steht unten.
+- *Falsifikation (BossModReborn):* (1) *Kein Defekt, die Vorhersage reicht:* Sie fehlt ohne Modul und trägt weder Größe noch Id. (2) *Option falsch, die Ids sind zu grob:* an 80 und 40 gesehenen
+  Ids widerlegt. (3) *Ausgeliefert, und nichts ändert sich:* Die Vorgabe liegt unter der Abweichung des Nutzers, erreicht also bestehende Konfigurationen; wo ein Modul läuft, öffnet die Abwehr wie
+  bisher, neu sind dort Messung und Zurückhalten.
+- *Preis:* Wo cactbot oder BossModReborn einen Cast als Raidwide führt, der nur wenig nimmt, kostet sein erstes Auftreten eine
   Gruppenminderung; danach lässt die Größenregel ihn aus. Wer „Record enemy AoE actions" ausschaltet, um die gelieferte
-  Liste zu behalten, bekommt die cactbot-Einträge als Teil dieser Lieferung.
-- *Grenzen:* Neue Inhalte erst, wenn cactbot sie führt und die Datei neu erzeugt wird; Casts, deren Schaden von einer
+  Liste zu behalten, bekommt die Einträge beider Werkzeuge als Teil dieser Lieferung.
+- *Grenzen:* Neue Inhalte erst, wenn cactbot oder BossModReborn sie führt und die Datei neu erzeugt wird; Casts, deren Schaden von einer
   anderen Id kommt, misst RSR an ihrer Landung.
 
 ## Wen ein gelisteter Flächencast erreicht
@@ -250,7 +273,7 @@ folgt aus dem, was geöffnet wird:
   trotzdem, und das bleibt so (A1370). Der Fall, in dem eine Gruppenminderung dafür verschwendet wäre – ein gelisteter
   Cast trifft in der Gruppe nur ihn –, kam in zwölf Spuren nicht vor: 1 224 Landungen, davon fünf auf ihn allein, alle
   fünf Raidwides, die er ohne Gruppe nahm (Seiryu, Byakko). Der Grund liegt in der Aufnahme: In die Liste kommt ein Cast
-  erst, wenn er jedes Mitglied einer Gruppe ab vier traf, oder weil Upstream oder cactbot ihn als Raidwide führt.
+  erst, wenn er jedes Mitglied einer Gruppe ab vier traf, oder weil Upstream, cactbot oder BossModReborn ihn als Raidwide führt.
   Trifft ein solcher Cast nur einen, ist es ein Spread, bei dem je Instanz ein anderer getroffen wird, oder die übrigen
   sind ausgewichen. Beim Spread ist die Gruppenminderung richtig. *Verworfen:* Gruppenminderungen erst ab zwei
   erreichten Mitgliedern zu öffnen. Das verlangt die Zählung über alle gleichzeitigen Instanzen; zählt sie eine nicht
@@ -565,8 +588,8 @@ für Shinryu Unreal kein BossModReborn-Modul lief. BossModReborn führt eines (`
 kennt Meteoreinschlag als Kreis von 60 y mit Schaden nach Abstand. Mit dem Lesen nicht anvisierbarer Figuren kommt die
 Aktion unter „Record enemy AoE actions" beim ersten Treffer auf alle in die Liste, und ab der nächsten Welle öffnet der
 Cast die Abwehr, mit Modul und ohne. Als Beleg der Feindseligkeit dient die Liste selbst: Eine Id steht dort, weil sie
-die ganze Gruppe beschädigt hat, weil Upstream sie führt oder weil cactbot sie als Raidwide ansagt
-(„Die mitgelieferten Listen: Upstream und cactbot“); Reichweite und Sicht prüft die Reichweitenprüfung des Casts, weil
+die ganze Gruppe beschädigt hat, weil Upstream sie führt oder weil cactbot oder BossModReborn sie als Raidwide nennt
+(„Die mitgelieferten Listen: Upstream, cactbot und BossModReborn“); Reichweite und Sicht prüft die Reichweitenprüfung des Casts, weil
 ein Helfer dort steht, wo seine Fläche liegt.
 
 **Grenzen:** Ein Helfertreffer ohne eigene Wirkzeit (Schaden „no cast", etwa Hail of Hellflares bei Necrophobia) bleibt
@@ -1286,9 +1309,9 @@ sie für jeden aus, der die Option abschaltet oder mit Duty Support ohne NPC-Gru
 Leser: das Auslassen kleiner Casts, das Heilen vor einem großen und das Aufheben einer Zurückhaltung. Eine Messung über
 der Stufe, auf die der Inhalt synchronisiert, oder in einer Gruppe ohne Beschränkung wird nicht abgelegt
 („Ohne Stufensynchronisation: nicht abgelegt“): Sie fiele zu klein aus, und im nächsten synchronisierten Lauf ließe die
-Größenregel die Minderung aus. Aus Occult Crescent stand in keinem seiner Protokolle bis zum 17.10.2026 ein Cast in der
-Liste (A299); ob es an der Gruppengröße lag, nennt die Zeile am Ende jedes Kampfes („party of …"). *Offen* (TODO,
-„Occult Crescent: Aufnahme in die Flächenliste ungeprüft“).
+Größenregel die Minderung aus. In Occult Crescent kämpft er meist ohne Vierergruppe; die Aufnahme greift dort deshalb nicht, und in keinem seiner Protokolle
+bis zum 17.10.2026 stand ein Cast von dort in der Liste (A299). Die Raidwides dieses Inhalts bringt die mitgelieferte Liste („Die mitgelieferten Listen: Upstream, cactbot
+und BossModReborn“).
 
 **Woran die Messung hängenbleibt, zählt das Listenfenster** seit dem Laden des Plugins je Grund: wie oft ein
 gegnerischer Cast den Spieler traf und an welchem Tor er hängenblieb („Casts this session"), und davor, was der

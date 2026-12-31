@@ -4495,7 +4495,7 @@
      "synergy": "Eingebaute Listen sind eine feste Grundlage, auf die der Fork erzeugte und gelernte Einträge stapelt, ohne sie zu vermischen.",
      "counter": "Nach einem Patch hilft erst eine neue Plugin-Fassung; der frühere Download konnte einen neuen Tankbuster am selben Tag nachliefern.",
      "concepts": [
-      "13 „Die mitgelieferten Listen: Upstream und cactbot“"
+      "13 „Die mitgelieferten Listen: Upstream, cactbot und BossModReborn“"
      ],
      "verdict": "verbessert",
      "where": "A1303"
@@ -4626,7 +4626,7 @@
      "synergy": "Das Wissen aus cactbot nützt ohne laufendes Overlay jedem Spieler; der Fork holt den Nutzen, den Upstreams Anbindung nie lieferte.",
      "counter": "Eine Live-Anbindung wüsste, welche Phase gerade läuft, was eine Tabelle nach Aktionsnummern nicht sagt.",
      "concepts": [
-      "13 „Die mitgelieferten Listen: Upstream und cactbot“"
+      "13 „Die mitgelieferten Listen: Upstream, cactbot und BossModReborn“"
      ],
      "verdict": "verbessert",
      "where": "A1303"

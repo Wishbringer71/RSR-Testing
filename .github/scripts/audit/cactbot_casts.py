@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The casts cactbot announces as a raidwide or a tankbuster, as RSR's shipped lists (concept 13, "Die mitgelieferten
-Listen: Upstream und cactbot", A620).
+Listen: Upstream, cactbot und BossModReborn", A620).
 
 RSR adds a cast to its area list only after it hit every member of a party of four or more, and learns a tankbuster
 without a marker only after its first cast at the tank. Until then only a BossModReborn prediction opens the defence,
@@ -12,7 +12,8 @@ Apache-2.0) announces these casts per fight; its action ids - facts of the game,
                                 Responses.aoe or bigAoe (area) or tankBuster, tankBusterSwap, sharedTankBuster, tankCleave
                                 (tank). Ids upstream retired from its own list stay out.
   --check                       the file in the tree: sorted, unique, no retired id, and every id a row of the Action sheet
-                                that is no player action (xivapi v2; skipped when xivapi cannot be reached).
+                                that is no player action (xivapi v2; skipped when xivapi cannot be reached), written from the
+                                cactbot commit source_versions.json records as evaluated.
   --self-test                   the trigger reading and the check against constructed cases.
 
 Usage: python3 .github/scripts/audit/cactbot_casts.py generate <dir> | --check | --self-test
@@ -27,6 +28,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / 'RotationSolver/Engine/Data/Resources/CactbotCasts.g.cs'
 CONFIG = ROOT / 'RotationSolver/Configuration/OtherConfiguration.cs'
+VERSIONS = ROOT / '.github/scripts/audit/source_versions.json'
+REPO = 'OverlayPlugin/cactbot'
 API = 'https://v2.xivapi.com/api'
 
 KINDS = {
@@ -84,7 +87,7 @@ def render(lists, source):
         '',
         '/// <summary>',
         '/// The casts cactbot announces as a raidwide or a tankbuster, shipped beside upstream\'s lists (concept 13,',
-        '/// "Die mitgelieferten Listen: Upstream und cactbot", A620).',
+        '/// "Die mitgelieferten Listen: Upstream, cactbot und BossModReborn", A620).',
         '/// </summary>',
         'internal static class CactbotCasts',
         '{',
@@ -152,14 +155,31 @@ def problems(lists, retired, rows):
     return found
 
 
+def recorded_versions():
+    """{repository: commit evaluated last}, from source_versions.json."""
+    return {s['repo']: s['commit'] for s in json.loads(VERSIONS.read_text(encoding='utf-8'))['sources']}
+
+
+def stale(text, repo, recorded):
+    """Why a generated file is not from the evaluated commit of its source, or None."""
+    written = re.search(re.escape(repo) + r' ([0-9a-f]{7,40}) ', text)
+    if written and recorded.get(repo, '').startswith(written.group(1)):
+        return None
+    return f'written from {written.group(1) if written else "an unnamed commit"}, evaluated is {recorded.get(repo, "none")[:9]}: generate it again'
+
+
 def check(fetch=fetch_json):
-    lists = parse_generated(OUT.read_text(encoding='utf-8'))
+    text = OUT.read_text(encoding='utf-8')
+    lists = parse_generated(text)
     retired = retired_ids(CONFIG.read_text(encoding='utf-8'))
     every = set()
     for ids in lists.values():
         every.update(ids or [])
     rows = sheet_rows(every, fetch)
     found = problems(lists, retired, rows)
+    old = stale(text, REPO, recorded_versions())
+    if old:
+        found.append(old)
     for p in found:
         print(p)
     if rows is None:
@@ -196,9 +216,12 @@ def self_test():
     assert problems({'HostileCastingArea': [3, 2], 'HostileCastingTank': [5]}, {}, None) == ['HostileCastingArea: ids not sorted and unique']
     assert problems({'HostileCastingArea': [2], 'HostileCastingTank': [5]}, {}, {2: True}) == [
         'HostileCastingArea: 2 is a player action', 'HostileCastingTank: 5 is no row of the Action sheet']
+    recorded = {'a/b': '5fba58d03872'}
+    assert stale('from a/b 5fba58d03 2026-12-28;', 'a/b', recorded) is None
+    assert stale('from a/b 078172423 2026-12-12;', 'a/b', recorded) and stale('from a/b;', 'a/b', recorded)
     print('self-test ok: StartsUsing triggers with an area or tankbuster response are read, other types and responses are '
           'not; retired ids are found in both call forms; the file round-trips; unsorted, retired, missing and player-action '
-          'ids are reported')
+          'ids and a file from another commit are reported')
     return 0
 
 
@@ -212,7 +235,7 @@ def main(argv):
         commit = subprocess.run(['git', '-C', str(cactbot), 'log', '-1', '--format=%h %cs'], capture_output=True, text=True).stdout.strip()
         retired = retired_ids(CONFIG.read_text(encoding='utf-8'))
         lists = collect(cactbot, retired)
-        OUT.write_text(render(lists, f'OverlayPlugin/cactbot {commit}'), encoding='utf-8')
+        OUT.write_text(render(lists, f'{REPO} {commit}'), encoding='utf-8')
         print(f'{OUT.relative_to(ROOT)}: ' + ', '.join(f'{n} {len(v)}' for n, v in lists.items()))
         return 0
     print(__doc__)

@@ -1679,7 +1679,7 @@
   },
   {
    "file": "RotationSolver/Configuration/OtherConfiguration.cs",
-   "code": "new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),",
+   "code": "new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea, .. BossModCasts.HostileCastingArea], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),",
    "values": [
     "41147",
     "41763"

@@ -96,15 +96,6 @@ Ort: Guard in `TryPvPEmergency`.
 Auflösung: ein ACT-Mitschnitt einer PvP-Partie mit Guard; die Vorhersage steht im Konzept.
 Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
 
-### Occult Crescent: Aufnahme in die Flächenliste ungeprüft · N
-
-Bis zum 17.10.2026 stand aus Occult Crescent kein Cast in der Flächenliste. Bleibt ein Raidwide dort ungelistet, öffnet
-er keine Abwehr über die Liste, wird nicht gemessen und sperrt Limit Break und Kanal bei jedem Wirken.
-Ort: Aufnahme in die Flächenliste, Gruppengröße.
-Auflösung: ein Upload aus Kreszentia – Zeile „party of …“ und Aufnahmen in die Liste; in den Uploads vom 01. bis
-22.12.2026 kommt der Inhalt nicht vor.
-Konzept 13, „`Record enemy AoE actions` und die Gruppengröße gelten nur der Aufnahme in die Liste, nicht der Messung“.
-
 ### Blickwache: Abstand aus Bewegung ohne Beobachtung · N
 
 Eine Mechanik der Blickwache greift nur in Bewegung: der Zuschlag auf jeden gesperrten Bogen aus der Bewegung von Spieler

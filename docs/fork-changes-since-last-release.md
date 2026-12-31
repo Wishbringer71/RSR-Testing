@@ -104,6 +104,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   with those set well above the spell ones they react earlier. The text of the setting names what it reads.
 
 ## Defence
+- **594 more raidwides and 208 more tankbusters are known before they first hit you.** RSR's lists now also carry the casts BossModReborn's fight modules
+  treat as one, so mitigation opens for the first of them without a module running, and each one's size is learned from then on. That covers the
+  Occult Crescent, where RSR never learned a raidwide by itself because it takes a party of four, all five Crucible boards, the Masked Carnivale and many older fights.
 - **Own healing and barriers no longer wait for the attack abilities.** The Warrior's Bloodwhetting, Thrill of Battle and
   Equilibrium below their thresholds, the Samurai's Tengentsu, the Summoner's Radiant Aegis ahead of a raidwide, and Liturgy of the Bell,
   Seraphism and Panhaima into a series of hits went only when no attack ability was ready, several GCDs later in a burst.

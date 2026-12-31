@@ -45321,6 +45321,20 @@ sperrte die Regel Aktionen ohne Schaden, auch die Herausforderung (25 Yalm), und
 *Prüfgrad:* Statusblatt, Leitfäden, FFLogs-Messung, Compile; die Regel selbst nicht im Spiel beobachtet.
 *Vorhersage:* In einem ACT-Mitschnitt von Turn 11 fällt ein Zauber auf Kaliya unter 584 nur, solange der Spieler 585 trägt (Zeilen 26 und 30), und dann mit Schaden.
 
+### A1682 · Die Raidwides und Tankbuster aus BossModReborns Modulen stehen in der mitgelieferten Liste (31.12.2026)
+
+*Anlass:* `TODO.md`, „Occult Crescent: Aufnahme in die Flächenliste ungeprüft“: Aus Kreszentia kam nie ein Cast in die Flächenliste; der Punkt wartete auf einen Upload.
+*Befund:* Die Aufnahme verlangt eine Vierergruppe (`Watcher`), und die hat dort selten jemand; ein Upload hätte daran nichts geändert. Die Lücke liegt in der mitgelieferten Liste: Von 1.318 Wirken, die
+BossModReborns Module (5fba58d03) als Raidwide führen, standen 594 in keiner der beiden Listen, von 503 Tankbustern 208; in Kreszentia 25 von 39 der Critical Encounters, 4 von 9 der FATEs, 4 von 11 des Blutturms und alle 7 des
+Magieturms, im Crucible alle 31. Dazu ein Prüfdefekt: `CactbotCasts.g.cs` stammte aus e79ea7f, ausgewertet war 3b179f895, und keine Prüfung meldete es.
+*Geändert:* `BossModCasts.g.cs`, erzeugt von `bossmod_casts.py` (Selbsttest und `--check` in der CI); `OtherConfiguration` führt sie als dritte Quelle beider Listen. `cactbot_casts.py --check` verlangt jetzt den ausgewerteten Stand,
+schlug am alten an, und die Datei ist neu erzeugt, mit denselben Ids.
+*Gemessen (29 ACT-Mitschnitte):* 80 neue Raidwide-Ids mit 495 Wirken und 256 Landungen, davon 24 auf genau einen Spieler (allein auf dem Brett oder übrig); 40 neue Tankbuster-Ids mit 299 Landungen auf einen bis drei Spieler. Stone (970), in
+einem Modul Tankbuster und in sechs Kleinvieh, traf 238-mal; er blieb deshalb draußen (Mehrheitsregel).
+*Bilanz und Verworfenes:* Konzept 13, „Die mitgelieferten Listen: Upstream, cactbot und BossModReborn“.
+*Prüfgrad:* Selbsttest, Aktionsblatt, Mitschnitte, Compile; die Abwehr auf einen der neuen Einträge ist im Spiel nicht beobachtet.
+*Vorhersage:* In einem Lauf in Kreszentia nennt `DefenseTrace.log` „area cast landed“ mit einer der neuen Ids (`predictions/2026-12-31.json`, `crescent-raidwides-of-bossmod-modules-are-listed`).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

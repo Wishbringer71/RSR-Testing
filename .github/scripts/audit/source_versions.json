@@ -41,7 +41,7 @@
    "repo": "FFXIV-CombatReborn/BossmodReborn",
    "commit": "5fba58d03872988513fbb9e96e6d4f7a9c628daa",
    "date": "2026-12-30",
-   "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
+   "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs und Wirkliste BossModCasts.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
    "repo": "FFXIV-CombatReborn/NoSillyReborn",
@@ -137,7 +137,7 @@
    "repo": "OverlayPlugin/cactbot",
    "commit": "3b179f895b994fdd7c40fb3643b0b7dd1778b68d",
    "date": "2026-12-24",
-   "use": "Mitschnittformat, Zeitleisten"
+   "use": "Mitschnittformat, Zeitleisten, Wirkliste CactbotCasts.g.cs (Konzept 13)"
   },
   {
    "repo": "OverlayPlugin/OverlayPlugin",
