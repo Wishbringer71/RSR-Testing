@@ -30,13 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Fläche statt Einzelheilung: ohne Wirkung bei Gelehrtem und Weisem · N
-Drei Mitglieder unter der Schwelle bekommen bei beiden Barriereheilern weiter drei Einzelheilungen in drei GCDs; die
-Überheilung der Regel (2 bis 12 Punkte) ist nicht gegen seine Vorgabe zur Überheilung bilanziert.
-Ort: `HealAreaGCD`, Regel der Fläche statt der Einzelheilung.
-Nächster Schritt: Lage für Gelehrten und Weisen abwägen (Barriere als verhinderter Schaden), Überheilung bilanzieren.
-Konzept 07, „Die Fläche statt der Einzelheilung, wo sie mehr heilt“.
-
 ### Bodenflächen in Bewegung: ab Werk aus, ohne Trennung von Ausweichen und Weiterziehen · N
 Asylum im Flächenpfad, Glockenspiel und Earthly Star warten ab Werk, bis der Heiler steht, auch wenn er im Bosskampf nur
 ausweicht und die Gruppe im Raum bleibt.

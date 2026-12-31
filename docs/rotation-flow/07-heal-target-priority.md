@@ -1561,6 +1561,25 @@ Die Richtung hält, wenn der andere Heiler der alten Regel folgt, ohne Lilien un
 größeren Flächenheilung (je 700 Kämpfe); mit der kleineren schrumpft der Gewinn bei Treffern auf zwei bis sechs in die Streuung
 (−2,3; 2,3). Preis: Die Überheilung steigt um 2 bis 12 Punkte.
 
+**Weiser und Gelehrter** (A1654; `heal_policy_model.py --barrier-healers`, 6000 Kämpfe je Lage, gerechnet 31.12.2026). Auch bei ihnen greift die Regel. Der Weise wählt ab Werk zwischen
+Diagnosis (450) und Prognosis (300), beide ohne Eukrasia; der Gelehrte zwischen Adloquium (300) und Concitation (200), deren Barriere bei beiden 180 % der Heilung beträgt – das Verhältnis bleibt mit und ohne
+Barriere 2 zu 3, günstiger für die Fläche als die Hälfte bei Weißmagier und Astrologe. Tote je 100 Kämpfe · Heilzauber je Kampf, ohne → mit:
+
+| Lage | Weiser | Gelehrter, nur Heilung | Gelehrter, Barriere als Heilung gezählt |
+|---|---|---|---|
+| Dungeon | 0 · 13,1 → 0 · 13,4 | 0 · 18,4 → 0 · 19,4 | 0 · 8,2 → 0 · 7,8 |
+| Boss, nur angekündigte Treffer | 0,2 · 29,2 → 0,3 · 29,3 | 2,4 · 40,4 → 2,3 · 40,8 | 0 · 19,2 → 0 · 18,3 |
+| Leichtgruppe, Treffer ohne Vorwarnung | 17,5 · 42,5 → 6,8 · 41,3 | 57,6 · 50,8 → 46,9 · 50,7 | 4,6 · 27,8 → 1,0 · 26,4 |
+| Raid | 8,1 · 52,9 → 5,2 · 51,8 | 20,6 · 67,0 → 14,2 · 65,5 | 4,8 · 40,1 → 3,7 · 39,1 |
+| Vollgruppe, Treffer auf zwei bis sechs | 124 · 72,4 → 116 · 70,6 | 198 · 83,7 → 178 · 83,5 | 97 · 54,8 → 92 · 51,0 |
+
+Das Modell kennt nur ihre Zauber, nicht Kerachole, Lustrate oder die Fee; die Tabelle vergleicht die Regel, nicht die Jobs. Mit „Use Eukrasia Action to heal“ (ab Werk aus) bleibt es beim Weisen bei der Einzelheilung:
+Eukrasian Prognosis II heilt sofort nur 100 und hebt das Ziel kaum über seine Schwelle.
+
+**Bilanz der Überheilung** gegen seine Vorgabe, wenig zu überheilen, ohne dass jemand in Gefahr kommt: Sie steigt, weil die Fläche auch Mitglieder nahe voller Gesundheit trifft – am stärksten im Dungeon, um 24 Punkte bei Weisem und Gelehrtem.
+Verbraucht wird dafür nichts zusätzlich: Die Zahl der Heilzauber bleibt gleich oder sinkt, außer im Dungeon (0,4 bis 1,0 Zauber in 180 s mehr, wo nur die Heilung zählt). Der Gewinn, weniger Tote in jeder Lage mit
+Treffern ohne Vorwarnung, überwiegt.
+
 **Optionen und Bilanz.**
 - *N, ohne Regel:* mehr Heil-GCDs, also weniger Schaden, und mehr Tote.
 - *Flächenschwelle ab Werk von 65 auf 75 % heben:* im Modell ähnlich gut (gerechnet mit einer Vorausrechnung, die Sekunden bei voller Gesundheit auslässt), ändert aber seine Einstellung (Vorgabe, die
@@ -1576,9 +1595,8 @@ größeren Flächenheilung (je 700 Kämpfe); mit der kleineren schrumpft der Gew
 **Falsifikation.** (1) *Kein Defekt:* widerlegt an den Mitschnitten – in der Hälfte der Einzelheilungen der Leichtgruppe
 ab 50 % hätte die Fläche mehr geheilt. (2) *Option falsch, weil das Ziel danach stirbt:* Das Modell rechnet Treffer ohne
 Vorwarnung und zeigt weniger Tote, weil die übrigen höher stehen; einen Tankbuster fängt die Hilfe davor ab (Konzept 08),
-die kritische Klasse behält die Einzelheilung. (3) *Ausgeliefert, nichts ändert sich:* möglich beim Weisen, der mit
-Eukrasia beginnt (keine Heilmenge), und beim Gelehrten, dessen Fläche 200 bis 240 Potenz heilt; dort gilt die Schwelle.
-Beim Weißmagier und Astrologen zeigt die Spurzeile, ob sie greift. *Rückbau:* der Aufruf im Heilpfad.
+die kritische Klasse behält die Einzelheilung. (3) *Ausgeliefert, nichts ändert sich:* möglich, solange im Gebiet noch keine der beiden Heilungen gemessen ist,
+und beim Weisen mit eingeschaltetem „Use Eukrasia Action to heal“. Ob sie greift, zeigt bei jedem Heiler die Spurzeile. *Rückbau:* der Aufruf im Heilpfad.
 
 ### Die Füllheilung: heilen, wenn nichts anderes zu tun ist
 

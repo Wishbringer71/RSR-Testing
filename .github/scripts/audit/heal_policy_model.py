@@ -95,8 +95,12 @@ fights per scenario): a third of the heal spells less in the dungeon, at most 0.
 beyond noise; a line at 40 % loses 11.8 members per 100 fights with the large hits (concept 08, A1574). The results above
 were calculated with the forecast on every fall.
 
+--barrier-healers compares YIELD with THRESH at the spells of the Sage (Diagnosis 450, Prognosis 300) and the Scholar
+(Adloquium 300, Concitation 200; and with their barriers of 180 % counted as healing), in proportion to the 800 potency of
+SPELL and without lilies. The barrier scales both of the Scholar's spells alike, so the two runs bracket him.
+
 Usage: python3 .github/scripts/audit/heal_policy_model.py [--self-test | --rules | --sample-cap | --lead | --constants |
-       --full-samples | --grounds [scenario ...]]
+       --full-samples | --barrier-healers | --grounds [scenario ...]]
 """
 import multiprocessing
 import random
@@ -865,6 +869,12 @@ def main():
         variants["plugin"] = ("THRESH", {})
         chosen = [s for s in SCENARIOS + [SURPRISE] if s[1] in sys.argv] or SCENARIOS + [SURPRISE]
         print_comparison("the forecast on every fall, or only on grounds", variants, 0, runs, chosen)
+        return
+    if "--barrier-healers" in sys.argv:
+        for title, single, area in (("Sage", 450, 300), ("Scholar, healing alone", 300, 200),
+                                    ("Scholar, healing and barrier", 840, 560)):
+            spells = {"LILY_EVERY": float("inf"), "SPELL": SPELL * single / 800, "AREA_SPELL": SPELL * area / 800}
+            print_comparison(title, {"THRESH": ("THRESH", spells), "YIELD": ("YIELD", spells)}, 0, runs)
         return
     if "--full-samples" in sys.argv:
         skipping = {"FULL_SAMPLES": False}

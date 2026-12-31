@@ -45004,6 +45004,13 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* Mitschnitt des Weißmagiers: Benediktion auf ein Mitglied, dessen Status 418 weniger als 5 s zuvor mit einer Heilung oder Beschwörung endete, wenn ein Wirken auf es läuft.
 *Prüfgrad:* statisch, Mitschnitte, Compile; im Spiel nicht beobachtet.
 
+### A1654 · Fläche statt Einzelheilung greift auch bei Weisem und Gelehrtem; Überheilung bilanziert (31.12.2026)
+
+*Anlass:* TODO-Punkt „ohne Wirkung bei Gelehrtem und Weisem“. *Ergebnis:* Der Punkt war falsch. Er stützte sich auf eine Vermutung im Konzept (Weiser beginnt mit Eukrasia), die dort als möglich stand.
+*Am Code:* Der Weise wirkt ab Werk Diagnosis und Prognosis ohne Eukrasia; beide Wirktexte beginnen mit der sofortigen Heilung (450 und 300). Beim Gelehrten stehen Adloquium 300 und Concitation 200, Barriere je 180 %, das Verhältnis ist mit und ohne Barriere gleich. `AreaHealBeatsSingle` rechnet für beide.
+*Modell:* `heal_policy_model.py --barrier-healers` neu, 6000 Kämpfe je Lage: weniger Tote in jeder Lage mit Treffern ohne Vorwarnung (Weiser Leichtgruppe 17,5 auf 6,8; Gelehrter Raid 20,6 auf 14,2), Heilzauber gleich oder weniger, im Dungeon 0,4 bis 1,0 mehr. Überheilung bis 24 Punkte höher (Dungeon). Keine Änderung am Plugin.
+*Prüfgrad:* Code gelesen, Modell; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
