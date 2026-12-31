@@ -688,12 +688,14 @@ endlos und sperrt damit (Upstream 7.5.8.11). Dieselbe Erkennung liest die Sperre
 endend, damit der Plan bereitliegt, wenn er fällt; gedrückt wird unter ihm nichts, weil diese Sperre auch den Plan hält. Das Statusblatt führt 23
 dauerhafte nützliche Status mit `LockActions` (xivapi v2, 26.11.2026), darunter Mounted, Passenger, In Event,
 Preoccupied, Affixed, Restricted Access – unter ihnen nimmt das Spiel ohnehin keine Aktion an. *Gegenthese:* Ein solcher
-Status, unter dem das Spiel doch Aktionen annimmt, hielte RSR an. Für „Unlimited“ (2781), „Earthen Accord“ (778) und
-„Resonant“ (1438) ist unbelegt, ob das Spiel darunter eigene oder Inhaltsaktionen annimmt. Unter den 23 steht auch Fey
+Status, unter dem das Spiel doch Aktionen annimmt, hielte RSR an. Widerlegt für „Unlimited“ (2781), „Earthen Accord“ (778) und
+„Resonant“ (1438), deren Texte keine Sperre nennen: Das Blatt sperrt unter ihnen auch die Bewegung (`LockMovement`), wie bei Betäubung (2) und
+„Down for the Count“ (774, 783), unter Earthen Accord dazu die Steuerung (`LockControl`; xivapi v2, 31.12.2026). Dass die Spalte absichtlich gesetzt ist, zeigt der
+textgleiche Zwilling „Resonant“ 780: Unter ihm kämpft der Gegner im Auftrag „The Resonant“ (BossModReborn 078172423), und er trägt keine der drei Sperren. Unter den
+dreien steht der Spieler still wie in einer Szene, und RSR wartet zu Recht. Unter den 23 steht auch Fey
 Union (1222, „Allowing regeneration of HP over time.“) aus dem Aetherpact des Gelehrten
 („Orders faerie to execute Fey Union with target party member“, Job-Guide Scholar, 16.12.2026). Ihn trägt
-die Fee, nicht der Gelehrte (28 von 28 Verbindungen in 26 Mitschnitten, 22.12.2026); er hält RSR also nicht an. Zu den
-drei anderen: TODO, „Status mit `LockActions`: Aktionen unter Unlimited, Earthen Accord, Resonant“.
+die Fee, nicht der Gelehrte (28 von 28 Verbindungen in 26 Mitschnitten, 22.12.2026); er hält RSR also nicht an.
 *Messweg (Status ohne Restzeit):* Sperrt ein Status ohne Restzeit, schreibt RSR einmal je Status und Gebiet
 „actions held by a status without an end: …“ ins `DefenseTrace.log`; in einem Inhalt, in dem er dabei handeln konnte,
 zeigt die Zeile den Status, der aus der Regel fällt.

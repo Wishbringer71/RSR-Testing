@@ -141,11 +141,6 @@ keiner, solange es nur die Erklärung betrifft; stimmt sie für Schachmatt nicht
 unentdeckt. Auflösung: eine Puppensitzung mit Wechsel auf den Maschinisten nach einem Job, der Gruppe 16 nutzt, mit
 Messzeile. Konzept 03, „Bereit, aber nicht genutzt“.
 
-### Status mit `LockActions`: Aktionen unter Unlimited, Earthen Accord, Resonant · N
-
-Unter Unlimited, Earthen Accord und Resonant ist unbelegt, ob das Spiel Aktionen annimmt, die RSR dann zurückhält.
-Auflösung: ein Mitschnitt mit einem der drei Status. Konzept 03, „Status, die die eigenen Aktionen sperren“.
-
 - **Weißmagier, Astrologe und Blaumagier am ersten Puppenmitschnitt gegen The Balance** (A967). *Im Kampf:* Spielt der
   Code anders als seine Regel, fehlt Schaden, ohne dass der Regelabgleich es zeigt (viermal am 20.11.2026 bei anderen
   Jobs). *Auflösung:* sein nächster Puppenmitschnitt mit einem dieser Jobs: GCD-Lücken, Abklinggruppen und Burstfenster

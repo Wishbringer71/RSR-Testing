@@ -45283,7 +45283,7 @@ sagt das Gegenteil: Aktionen mit kürzerer Abklingzeit gehen weiter. Mit Vorlauf
 ### A1679 · Welche Vorteile sich bannen lassen, sagt das Statusblatt (31.12.2026)
 
 *Anlass:* `TODO.md`, Occult Dispel im Nordhorn sowie Quelling Wave und Eerie Soundwave: Alle drei Bannaktionen gingen nach Listen von Hand.
-*Befund:* Die im Schema unbenannte Spalte `Unknown8` des Statusblatts trennt bannbare Vorteile von anderen. Sie steht bei 591 von 5850 Zeilen, alle `StatusCategory` 1. „Ja“ steht
+*Befund:* Die im Schema unbenannte Spalte `Unknown8` des Statusblatts trennt bannbare Vorteile von anderen. Sie steht bei 591 von 5801 Zeilen, alle `StatusCategory` 1. „Ja“ steht
 bei allen fünf in FFLogs-Berichten gebannten Status (61, 1706, 2556, 4355, 4539) und bei zehn der elf, die BossModReborn (078172423) als zu bannen führt; „nein“ bei 2550, von dem Upstreams Kommentar
 sagt, ein Kampf lasse es nicht bannen. Die Listen waren in beiden Richtungen falsch: Needles Out 5145 stand seit A588 darin, obwohl das Spiel es nicht entfernt; Ice Spikes 2528, Physical und Magic
 Vulnerability Down 4963 und 4964, Fire Resistance Up 4997 und Life Siphon 4123 der Bretter fehlten (die letzten vier 62-mal in den 29 Mitschnitten).
@@ -45297,6 +45297,17 @@ Gegner mit Stacheln nur noch wie jeder andere Angriff (er ist schon Ziel, kein a
 MappingTheRealm 7c5dd95 und t3knical/DalamudPlugins 0e3c498, beide gelesen, ohne Bezug zu RSR.
 *Prüfgrad:* Statusblatt, BossMod-Quelltext, FFLogs, Compile; im Spiel nicht beobachtet.
 *Vorhersage:* Auf einem Brett fällt im ACT-Mitschnitt nach einer Quelling Wave auf einen Gegner mit 4963, 4964, 4997, 4123 oder 2528 binnen 1,5 s dessen Zeile 30 (Status ab). Bleibt der Status, liegt die Spalte falsch.
+
+### A1680 · Unlimited, Earthen Accord und Resonant sperren den Spieler wirklich (31.12.2026)
+
+*Anlass:* `TODO.md`: Unter den drei Status hält RSR alle Aktionen zurück, weil das Statusblatt `LockActions` führt; ihre Texte nennen keine Sperre. Der Punkt wartete auf einen Mitschnitt.
+*Befund:* Das Blatt entscheidet es ohne Mitschnitt. 778, 1438 und 2781 tragen neben `LockActions` auch `LockMovement` wie Betäubung und „Down for the Count“, 778 dazu `LockControl`. Der textgleiche Zwilling
+Resonant 780, unter dem ein Gegner kämpft (BossModReborn, Modul „The Resonant“), trägt keine Sperre: Die Spalten sind je Zeile gesetzt, nicht mitkopiert.
+*Falsifikation:* (1) *Die Spalte sperrt nicht wirklich:* Dann handelte ein Betäubter; dieselben Spalten. (2) *Eine Verwandlung mit eigenen Aktionen fiele darunter:* Transfiguration (565) trägt keine der Spalten.
+(3) *Der Status liegt gar nicht auf dem Spieler:* Dann ändert die Regel nichts; Earthen Accord steht bei BossModReborn an Gegnern des Auftrags „Naadam“.
+*Ergebnis:* Kein Code geändert, Eintrag geschlossen, Konzept 03, „Status, die die eigenen Aktionen sperren“ trägt den Beleg. Die Spurzeile „actions held by a status without an end“ bleibt für einen künftigen Status.
+*Berichtigt:* A1679 nannte 5850 Zeilen des Statusblatts; gelesen waren 5801.
+*Prüfgrad:* Blatt und Werkzeugquelle; im Spiel nicht beobachtet.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
