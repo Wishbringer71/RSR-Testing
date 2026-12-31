@@ -45,14 +45,6 @@ Nächster Schritt: im Loop prüfen, ob „die Gegner bleiben stehen“ (`DamageA
 ersetzt; Bilanz beider Stellungen.
 Konzept 07, „Bodenflächen dort, wo die Gruppe steht“ (In Bewegung).
 
-### Nach der Wiederbelebung: jede frühe Aktion zählt als selbst verschuldet · N
-Ein Wiederbelebter, der den Schutz mit einer Heilung oder einer Wiederbelebung beendet und im ursprünglichen Fenster
-getroffen wird, bekommt keine Vollheilung; sein Wortlaut nimmt nur den frühen Angriff aus.
-Ort: Regel „Nach der Wiederbelebung“ im letzten Ausweg.
-Nächster Schritt: am Code messen, was den Schutz als früh beendet zählt; im Loop auf Angriffe begrenzen oder den Preis
-tragen. Dazu Konzept 11 (RSR heilt und belebt selbst unter dem Schutz).
-Konzept 07, „Der letzte Ausweg“ (Nach der Wiederbelebung).
-
 ### Ein einzelner Treffer ist noch kein Fall: gilt nicht in PvP · N
 In PvP gehen Heil-GCDs weiter auf einen einzelnen leichten Treffer; der Grund der Ausnahme ist „nicht gemessen“, kein
 technischer.

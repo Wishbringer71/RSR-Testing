@@ -242,6 +242,9 @@ public static partial class Watcher
 			// Healing by anyone but the player and his objects, for the rule that breaks off a single heal it made needless.
 			RecordHealsByOthers(set, playerObject);
 
+			// Concept 07, "Der letzte Ausweg" (A1653): whether a raised member's first action was an attack.
+			LastResortHeal.ObserveAction(set);
+
 			// K1 of the Crucible (A549): the damage of the player's and his familiars' hits, for the weakness bonus.
 			RecordCrucibleHits(set, playerObject);
 

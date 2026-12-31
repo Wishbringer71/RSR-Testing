@@ -95,6 +95,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   tank is still walking up to the first pack.
 - **The Astrologian heals on the run.** While you move, Aspected Benefic goes on a member below the heal threshold even if yours is still
   running on them; it is the only GCD heal you have there. Standing still it is renewed after its last tick, as before.
+- **Full heals for the freshly raised.** Benediction and the like skip a raised member who gave up the raise protection by attacking early. One who
+  only healed, summoned a pet or sprinted is no longer skipped when a hit that would kill them is coming.
 - **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there
   loses stacks for good. In a fight Druochole now goes out as soon as three stand: on the most hurt member, or on yourself while
   you are short of MP. Before an announced area attack it waits until the hit has landed.

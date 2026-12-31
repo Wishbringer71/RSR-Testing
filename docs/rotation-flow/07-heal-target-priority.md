@@ -176,13 +176,16 @@ kein Heil-GCD mehr erreicht, Gesundheit fehlt.
   ersetzt das nicht: Wiegen Regen und Medica II die Autoangriffe auf, liefert er keine Restzeit, und der nächste Schlag
   trifft einen Tank bei 10 % (A1046).
 - *Nach der Wiederbelebung:* Solange das Fenster der Temporären Unverwundbarkeit läuft – gemessen ab dem Status, und
-  nach einer frühen Aktion bis zu seinem ursprünglichen Ende –, zählt nur Schaden, der nach dem Fenster landet. Was
+  nach einem frühen Angriff bis zu seinem ursprünglichen Ende –, zählt nur Schaden, der nach dem Fenster landet. Was
   davor landet, deckt der Schutz; greift das Mitglied vorher an, ist der Verlust selbst verschuldet, und es bekommt die
-  normalen Heilungen. Das ist die Lesart seines Wortlauts „nicht für den selbst verschuldeten frühzeitigen angriff“:
+  normalen Heilungen. Beendet es den Schutz mit einer anderen Aktion – einer Heilung, einer Wiederbelebung, einer Beschwörung, Sprint –, endet
+  das Fenster mit dem Status, und jeder anstehende Treffer zählt wieder (A1653). Angriff ist, was laut Wirktext Schaden macht; erkannt am laufenden Wirken oder an der
+  gelandeten Aktion. *Gemessen* (29 Mitschnitte): 248 Fenster endeten vorzeitig mit einem Angriff, 356 mit etwas anderem; danach starben im Fenster oder bis 3 s
+  dahinter 5 und 13 Mitglieder. *Preis:* die Vollheilung geht öfter auf einen Wiederbelebten, aber nur, wenn ein Treffer ansteht, den er so nicht überlebt. Das ist die Lesart seines Wortlauts „nicht für den selbst verschuldeten frühzeitigen angriff“:
   Selbst verschuldet ist der frühe Angriff, und mit ihm der Treffer, den der Schutz ohne ihn gedeckt hätte. Die
   Gegenlesart – mit dem Ende des Schutzes sei der Treffer ein Gegnertreffer nach der Wiederbelebung, und
   „der spieler soll überleben“ gebe die Vollheilung frei – trägt sein Wortlaut nicht, weil der zweite Satz sonst nichts
-  zum ersten hinzufügte. Ihr Preis: Ein Wiederbelebter, der früh handelt und im ursprünglichen Fenster einen tödlichen
+  zum ersten hinzufügte. Ihr Preis: Ein Wiederbelebter, der früh angreift und im ursprünglichen Fenster einen tödlichen
   Treffer nimmt, stirbt, auch wenn bis zum Treffer genug Zeit für eine Benediktion bliebe. Marker zählen dann erst, wenn
   das Fenster endet, bevor ein Heil-GCD landet; der fallende Verlauf zählt im Fenster nicht. Das Fenster liest die rohe
   Restzeit des Status (`StatusHelper.TimedStatusLeft`), nicht `StatusTime`: Der Client zählt Status 418 vor der Meldung

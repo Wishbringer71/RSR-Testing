@@ -44995,6 +44995,15 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* Mitschnitt des Astrologen: Aspected Benefic auf ein Mitglied, das ihn noch über 3 s trägt, nur im Laufen und unter der Schwelle.
 *Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
 
+### A1653 · Nach der Wiederbelebung: nur ein früher Angriff ist selbst verschuldet (31.12.2026)
+
+*Defekt:* Der letzte Ausweg behielt das Fenster der Temporären Unverwundbarkeit nach jeder frühen Aktion bis zu seinem ursprünglichen Ende und zählte Treffer darin nicht. Seine Vorgabe nimmt nur den „selbst verschuldeten frühzeitigen angriff“ aus; ein Wiederbelebter, der mit einer Heilung oder Beschwörung begann, bekam die Vollheilung so auch nicht.
+*Gemessen (29 Mitschnitte, Status 418):* 604 Fenster endeten vorzeitig, 248 mit einem Angriff, 356 mit etwas anderem (meist Karfunkel-Beschwörung, Chakra, Klartraum, Spontaneität, Benediktion). Treffer im Rest des Fensters: 88 und 106; Tode bis 3 s dahinter: 5 und 13.
+*Umgesetzt:* `LastResortHeal`: Fällt der Status, bleibt das Fenster nur, wenn das Mitglied einen Angriff wirkt (Wirktext nennt Schaden) oder einer von ihm gelandet ist (`ObserveAction` am Effektereignis); sonst endet es mit dem Status.
+*Falsifikation:* kein Defekt – widerlegt am Code und an der Messung; Option falsch – mehr Vollheilungen auf Wiederbelebte: nur bei anstehendem Treffer, den er nicht überlebt; ausgeliefert ohne Änderung – wo der Heiler selbst der Wiederbelebte ist und seine Benediktion den Schutz beendet, ist die Heilung schon gefallen.
+*Vorhersage:* Mitschnitt des Weißmagiers: Benediktion auf ein Mitglied, dessen Status 418 weniger als 5 s zuvor mit einer Heilung oder Beschwörung endete, wenn ein Wirken auf es läuft.
+*Prüfgrad:* statisch, Mitschnitte, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
