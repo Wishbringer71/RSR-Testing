@@ -449,8 +449,11 @@ actions through“ (ab Werk aus) stellt RSR jede Aktion, deren Fenster im Plan o
    are on cooldown“ ist aus –, gehört der Druck dem Spiel, gleich wie „Also pass your press to the game“ steht. Er ginge sonst verloren.
 2. Ist „Check intercepted movement actions with BossModReborn“ an und der Landepunkt unsicher, geht die Bewegung nirgends hin, weder über
    RSR noch über das Spiel. Das gilt für jede Bewegungsart („Sicherheit des Landepunkts“), nicht nur für die zu einem abgelegten Objekt, und
-   unabhängig von „Check where movement actions land“, die nur RSRs eigene Bewegungen betrifft. Beim Druck misst RSR gegen das angewählte
-   Ziel, wo es eines braucht; ohne Ziel lässt sich nichts messen, und der Druck läuft weiter. Bevor RSR die Bewegung später ausführt, misst
+   unabhängig von „Check where movement actions land“, die nur RSRs eigene Bewegungen betrifft. Beim Druck misst RSR gegen das Ziel, zu dem die Bewegung
+   geht: das mitgegebene oder angewählte. Eine Bewegung, die nur zu Verbündeten geht (Aetherial Manipulation, in PvP Guardian), misst es
+   nur gegen ein Mitglied – dieses, sonst das fokussierte –, nie gegen den Boss: Der Schwarzmagier hat den Boss angewählt und flieht aus dessen
+   Fläche; am Boss gemessen wäre die Flucht selbst unsicher und fiele aus. Geht sie zu Gegnern wie Verbündeten (Icarus, Thunderclap, Slither) und bekommt nur RSR
+   den Druck, zählt das fokussierte Mitglied zuerst, wie bei RSRs Zielwahl. Ohne Ziel lässt sich nichts messen, und der Druck läuft weiter. Bevor RSR die Bewegung später ausführt, misst
    es erneut, gegen das Ziel, das es dann wählt. Der Schalter je Aktion, der die Prüfung auslässt, gilt auch hier.
 3. Sonst übernimmt RSR den Druck, und „Also pass your press to the game“ entscheidet, ob das Spiel ihn zusätzlich bekommt – für eine
    geprüfte Bewegung ebenso wie für jede andere Aktion.
@@ -1974,6 +1977,10 @@ schreibt „starfall: waits for phantom rejuvenation …“. *Herkunft:* Anlass 
 - *Ein unbekannter Befehl öffnet das Einstellungsfenster,* er schließt es nie. Nur `/rotation` ohne Zusatz schaltet es um.
 - *`Settings`, `Rotations` und `DutyRotations` ohne Zusatz öffnen ihre Seite,* wie ihr Text es sagt.
 - *`TargetOnly` mit einer Nummer* wählt diese Zielart auch, wenn RSR schon läuft, wie `Auto`.
+- *Versteht RSR hinter `Auto` oder `TargetOnly` nur die Zielart nicht, oder steht sie nicht in der Liste,* gilt der Zustand mit der bisherigen
+  Zielart, und der Chat meldet das Wort. Als fehlendes Wort gelesen, wechselte es im Kampf zur nächsten Zielart oder schaltete RSR ab
+  („Make /rotation Auto a toggle“); als Ablehnung ließe es RSR aus, wenn der Kampf beginnt.
+- *Eine Nummer zählt ab 0 und reihum,* bei Zielarten wie bei einer Auswahl: Hinter der letzten kommt die erste.
 
 *Grund im Kampf:* Ein Makro mit `off` soll den Burst vor einer Phase sicher ausschalten. Las RSR das Wort nicht und
 schaltete um, hing die Wirkung vom Stand des Schalters ab: Beim zweiten Druck lief der Burst in die Phase, für die er

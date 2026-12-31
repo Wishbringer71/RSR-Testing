@@ -379,6 +379,7 @@ Represents the base class for duty rotations. (1× bestätigt)
 | TheMerchantsTaleAdvanced | = DataCenter.TheMerchantsTaleAdvanced | abgeleitet |
 | ThiefLevel | = GetPhantomLevel(PhantomJob.Thief) | abgeleitet |
 | TimeMageLevel | = GetPhantomLevel(PhantomJob.TimeMage) | abgeleitet |
+| TryRecuperationSeconds(out float) | Reads how long Recuperation runs before it cleanses, from its effect text; false where the text names no duration. | beschrieben |
 | WhiteMageLevel | = GetPhantomLevel(PhantomJob.WhiteMage) | abgeleitet |
 
 ## DutyRotation.PhantomJob

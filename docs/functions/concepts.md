@@ -541,6 +541,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [StatusHelper.HoldsActionsUntilCleansed(StatusID)](Engine.Helpers.md#statushelper)
 - [StatusHelper.HoldsInPlaceUntilCleansed(StatusID)](Engine.Helpers.md#statushelper)
 - [StatusHelper.IsHealingArea(StatusID)](Engine.Helpers.md#statushelper)
+- [StatusHelper.OutlastsNextHeal(IBattleChara, ReadOnlySpan\<StatusID\>)](Engine.Helpers.md#statushelper)
 - [StatusHelper.StopsRegeneration(uint)](Engine.Helpers.md#statushelper)
 - [StatusHelper.TurnsWorseOnExpiry(StatusID)](Engine.Helpers.md#statushelper)
 - [TankbusterHelp.OnlyProtectionHelps(IBattleChara)](Engine.Helpers.md#tankbusterhelp)

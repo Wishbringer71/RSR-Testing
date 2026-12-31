@@ -231,6 +231,13 @@ public static partial class StatusHelper
 	}
 
 	/// <summary>
+	/// Whether any of <paramref name="statusIDs"/> covers the next GCD and the one after it, the GCD in which a cast heal
+	/// lands (concept 07, "Geschützte zuletzt: das Vorzeichen der Schutzprüfung").
+	/// </summary>
+	internal static bool OutlastsNextHeal(this IBattleChara battleChara, ReadOnlySpan<StatusID> statusIDs)
+		=> battleChara.AnyOutlasts(DataCenter.GCDTime(2), statusIDs);
+
+	/// <summary>
 	/// Whether any of <paramref name="statusIDs"/> on <paramref name="battleChara"/> is still up after <paramref name="seconds"/>:
 	/// the longest counts, since each protects by itself, where <see cref="StatusTime"/> names the shortest (concept 07,
 	/// "Geschützte zuletzt: das Vorzeichen der Schutzprüfung", A1695). A status just being applied and one without an end count.
@@ -297,9 +304,9 @@ public static partial class StatusHelper
 	/// expire.
 	/// <para>
 	/// The clock has to be read on this list alone. <see cref="CanBeHealed"/> measures the
-	/// *earliest* expiry across all of <see cref="NoNeedHealingStatus"/>, so an unrelated short
-	/// invulnerability on the same target - a Phantom Oracle's, say - would report the window as
-	/// ending while Living Dead still had most of its duration left.
+	/// longest status across all of <see cref="NoNeedHealingStatus"/>, so an unrelated long
+	/// invulnerability on the same target would report the window as open after Living Dead has
+	/// ended.
 	/// </para>
 	/// <para>
 	/// Two GCDs of lead time, and they are measured to the *decision*, not to the heal landing:

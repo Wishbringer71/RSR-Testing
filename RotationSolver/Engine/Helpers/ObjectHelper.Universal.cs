@@ -706,14 +706,14 @@ public static partial class ObjectHelper
 	/// </para>
 	/// </summary>
 	/// <remarks>
-	/// With the setting off, a member carrying no other invulnerability is unprotected; one who carries
-	/// another beside Living Dead is read by CanBeHealed over the whole list, as before.
+	/// With the setting off, Living Dead is left out of the reading: only another invulnerability beside it can
+	/// protect him, for as long as that one lasts.
 	/// </remarks>
 	public static bool IsUnprotectedForHealing(this IBattleChara battleChara)
 	{
-		return (LivingDeadIsNoProtection(battleChara)
-				&& !battleChara.HasStatus(false, StatusHelper.NoNeedHealingStatusBesidesDeathTrigger))
-			|| battleChara.CanBeHealed();
+		return LivingDeadIsNoProtection(battleChara)
+			? !battleChara.OutlastsNextHeal(StatusHelper.NoNeedHealingStatusBesidesDeathTrigger)
+			: battleChara.CanBeHealed();
 	}
 
 	/// <summary>
@@ -749,14 +749,7 @@ public static partial class ObjectHelper
 	/// </summary>
 	public static bool PlayerIsUnprotectedForHealing()
 	{
-		if (Player.Object == null)
-		{
-			return false;
-		}
-
-		return (LivingDeadIsNoProtection(Player.Object)
-				&& !StatusHelper.PlayerHasStatus(false, StatusHelper.NoNeedHealingStatusBesidesDeathTrigger))
-			|| StatusHelper.PlayerCanBeHealed();
+		return Player.Object != null && Player.Object.IsUnprotectedForHealing();
 	}
 
 	/// <summary>

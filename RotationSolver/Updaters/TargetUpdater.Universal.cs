@@ -22,6 +22,22 @@ internal static partial class TargetUpdater
 	}
 
 	/// <summary>
+	/// The seconds a status has to last so that the player's cleanse still takes it: past the next GCD and the second its
+	/// effect needs, and for a job without a cleanse of its own as long as Recuperation runs. Without its stated duration none
+	/// lasts long enough.
+	/// </summary>
+	private static float CleansableFrom()
+	{
+		var next = 1 + DataCenter.DefaultGCDRemain;
+		if (DataCenter.JobCleanses)
+		{
+			return next;
+		}
+
+		return Rotations.Duties.DutyRotation.TryRecuperationSeconds(out var seconds) ? Math.Max(next, seconds) : float.PositiveInfinity;
+	}
+
+	/// <summary>
 	/// Puts the corpses into the order of the party list the player sees, from its top or its bottom. Whoever is not in it
 	/// (the alliance, players outside the party) follows in the order given; without a list everybody does (concept 11,
 	/// "Die Reihenfolge ist die der angezeigten Gruppenliste").

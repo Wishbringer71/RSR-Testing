@@ -20,7 +20,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **A member at the very end of his health is healed at once.** When the forecast of his fall has run out and he still lives, RSR reads him as
   falling now. Before, he counted as safe for up to a second.
 - **Two protections on one member: the longer one counts.** A tank under Hallowed Ground with a shorter protection beside it no longer draws
-  heals and cooldowns.
+  heals and cooldowns. Living Dead is left out of that count while no healing is held back for it.
 - **Summoner and Red Mage: Swiftcast stays for a waiting raise** even with a damage option for Swiftcast on. The option decides again once
   nobody in reach is dead.
 - **Blue Mage with Aetheric Mimicry** counts as the tank or healer he plays everywhere, also where RSR sorts the party by role.
@@ -42,7 +42,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   Healers go from the top either way.
 - **A move you press is checked, whatever kind of move it is.** With "Check intercepted movement actions with BossModReborn (Experimental)" on, RSR
   asks about every dash, leap and backstep you press, not only about moves to a placed object. An unsafe one does not go. It works
-  even with "Check where movement actions land" off.
+  even with "Check where movement actions land" off. A dash that only goes to allies, like Aetherial Manipulation, is measured against the
+  ally it goes to, not against the boss you have targeted.
 - **A press RSR cannot take over goes to the game**, also with "Also pass your press to the game" off. A checked move follows that setting
   like any other action.
 - **BossModReborn's planned actions end with their plan.** If the timeline shifts and the window closes, RSR drops the action. It also queues
@@ -57,6 +58,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 
 - **A chat command RSR does not understand changes nothing** and says so in chat. That covers a value it cannot read, an action nobody has and an
   option the rotation does not know. Before, such a command switched the setting over. `on` and `off` work beside `true` and `false`.
+- **`/rotation Auto` with a targeting type RSR does not know** starts Auto with the type you have now and says so in chat. Before, it moved
+  to the next type or switched RSR off.
 - **`/rotation TargetOnly` with a number** sets the targeting type while RSR is running too.
 - **A choice in the control windows is saved at once**: burst, the specials pane, the lock of the timeline, and the AoE choice for Manual.
 - **The window for intercepted actions** shows only what still waits.

@@ -1071,6 +1071,8 @@ gebaut ist, die alle erneuert werden müssen. *Im Kampf:* Der Paladin steht noch
 kurzen Schutz gegeben, der in 2 s endet. Mit der kürzesten Restzeit gälte er als ungeschützt, zöge die Heil-GCDs auf sich und bekäme
 gegen den Tankbuster noch eine Abwehr, die an der Unverwundbarkeit verfällt. Dieselbe Frage stellen `InvulnerableThrough` und
 `ImperviousThrough` (Limit Break des Tanks, Tankwechsel, Halt der Abwehr); `TankbusterForecast` liest ebenso den längsten.
+Living Dead zählt dabei nicht mit, solange keine Heilung dafür zurückgehalten wird: Hat der Dunkelritter
+daneben noch 3 s Schutz von einem Phantom-Orakel, zählen nur diese 3 s, sonst fehlte ihm die Heilung vor dem Treffer, der ihn umwandelt.
 *Gegenthese:* Die kürzeste irre auf die sichere Seite. Sie irrt nur, indem sie eine Abwehr und Heil-GCDs an jemanden gibt, den nichts
 trifft; sie fehlen dann dem Nächsten.
 
@@ -2400,7 +2402,8 @@ sonst liefe sie ins Leere und begänne danach von vorn.
 *Phantom-Orakel:* Recuperation (41641) reinigt nicht sofort. Sie legt 20 s einen Status auf ein Mitglied, und erst sein Ende nimmt ihm und
 den Umstehenden je einen Zustand; fehlt dann einer, wartet sie noch 3 s auf einen. Sie teilt ihre Abklingzeit von 30 s mit Phantom Doom
 (xivapi v2, 31.12.2026). RSR gibt sie deshalb nur, wenn ein Zustand des Ziels länger läuft als ihre 20 s und der eigene Job nicht selbst
-reinigt: Ein Heiler nähme denselben Zustand mit dem nächsten GCD, und die Recuperation liefe leer. *Preis:* ein Phantom Doom später.
+reinigt: Ein Heiler nähme denselben Zustand mit dem nächsten GCD, und die Recuperation liefe leer. Schon die Wahl des Mitglieds geht nur über
+solche Zustände, sonst verdeckte ein Näherer mit einem kurzen den Entfernteren mit einem langen, und niemand bekäme sie. *Preis:* ein Phantom Doom später.
 
 **Fremde Reinigung zählt (A1644).** Esuna hat keine Wirkzeit (xivapi v2, Action 7568, 31.12.2026: 0; in 29 Mitschnitten vom 01.–24.12.2026 kein
 Wirkbeginn auf 284 Einsätze); ein Wirkbalken kündigt die fremde also nicht an. Zwischen ihrem Effekt und dem Verschwinden des Zustands vergeht aber

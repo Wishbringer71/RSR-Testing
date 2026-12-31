@@ -102,8 +102,14 @@ namespace RotationSolver.Commands
 						else
 						{
 							Svc.Chat.PrintError(Loc.Text("{0} is not in the TargetingTypes list.", targetingTypeSet));
-							return;
+							index = Service.Config.TargetingIndex;
 						}
+					}
+					else
+					{
+						// The state is understood, the word behind it is not: it keeps the targeting type.
+						Svc.Chat.PrintError(Loc.Text("Failed to parse the value."));
+						index = Service.Config.TargetingIndex;
 					}
 				}
 

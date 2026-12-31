@@ -22,7 +22,8 @@ Hooks the game's UseAction, so that action presses in combat are caught and queu
 | HandleInterceptedAction(IAction, uint, CommandTarget?) | Records the action as the current intercepted one, starts the Intercepting special command and queues the action with its target for InterceptActionTime seconds; does not execute it. Errors are logged, not thrown. | beschrieben |
 | InitializeActionHooks() | Creates and enables the UseAction hook; a failure is only logged, and interception then stays off for the session. | beschrieben |
 | PressedFriendlyTarget(IAction, ulong) | The party member the game was given with a press of a friendly action (concept 03, "Ein abgefangener Tastendruck auf einen Verbündeten behält sein Ziel"); null where RSR picks: a hostile action, no member, or - under "Hard target for all … | 1× bestätigt |
-| PressedMoveIsUnsafe(IBaseAction, ulong) | Whether "Check intercepted movement actions with BossModReborn" keeps this press from going anywhere: the action moves the player, and the landing point measured now - against the pressed target, else the hard target, or at the placed … | beschrieben |
+| PressedMoveIsUnsafe(IBaseAction, ulong) | Whether "Check intercepted movement actions with BossModReborn" keeps this press from going anywhere: the action moves the player, and the landing point measured now - against the target it goes to ( PressedMoveTarget), or at the placed … | beschrieben |
+| PressedMoveTarget(IBaseAction, ulong) | The figure a pressed move goes to: the pressed target, else the hard target. | beschrieben |
 | ShouldInterceptAction(uint) | Returns whether a press may be intercepted by kind: false for RSR's own next action, auto-attacks, limit breaks, the common PvP actions, unknown ids and the spell, weaponskill or ability kinds switched off in the settings. | beschrieben |
 | UseActionDetour(ActionManager\*, uint, uint, ulong, uint, uint, int, bool\*) | Handles every UseAction call. | beschrieben |
 
@@ -356,7 +357,8 @@ Builds each cycle the lists everything else reads - party, alliance, hostiles an
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddDispelTargets(List\<IBattleChara\>?, List\<IBattleChara\>) | Adds the members with a removable status that lasts long enough to be cleansed, unless cleanses already landed by other players will take all of them. | beschrieben |
+| AddDispelTargets(List\<IBattleChara\>?, List\<IBattleChara\>, float) | Adds to the list every member with a cleansable status that lasts beyond the given seconds and that is left over after the cleanses other players already have on their way to him. | beschrieben |
+| CleansableFrom() | The seconds a status has to last so that the player's cleanse still takes it: past the next GCD and the second its effect needs, and for a job without a cleanse of its own as long as Recuperation runs. | beschrieben |
 | CollectHostileTargets(List\<IBattleChara\>, Func\<IBattleChara, bool\>) | Every hostile target that satisfies the predicate, in the order of the hostile list. | 1× bestätigt |
 | CollectTargets(List\<IBattleChara\>?, List\<IBattleChara\>, Func\<IBattleChara, bool\>) | Adds every enemy of the first list that satisfies the predicate to the second list, without clearing it; an enemy whose check throws is logged and skipped, and a missing first list adds nothing. | beschrieben |
 | DangerousStatusEndsWithin(IBattleChara, float) | Returns whether a status on the member that can be cleansed and kills, or turns into something worse, when it runs out does so within the given seconds. A status that just ends does not count. | beschrieben |

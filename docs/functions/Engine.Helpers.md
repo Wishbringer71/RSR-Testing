@@ -2337,7 +2337,7 @@ Get the information from object. (1× bestätigt)
 | IsTopPriorityHostile(IBattleChara) | True when the enemy ranks before all others by the kill rules, encounter rules, icons or lists; false for party and alliance. The answer is kept for a few milliseconds per enemy. | beschrieben |
 | IsTopPriorityHostileCore(IBattleChara) | Whether this enemy goes before all others: the next damage kills it, a kill rule wants it first, or a mechanic, priority status, attack sign or the settings for FATE, hunt, quest, PvP tomeliths and enemy parts name it; never a party or … | beschrieben |
 | IsTopPriorityNamedHostile(IBattleChara) | True when the enemy's name id is on the prioritized list (DataCenter.PrioritizedNameIds), regardless of setting or state. | beschrieben |
-| IsUnprotectedForHealing(IBattleChara) | Whether this member counts as unprotected for the heal decision - its threshold, the heal target order, the critical class and the heal-first reading of an announced hit. | 1× bestätigt |
+| IsUnprotectedForHealing(IBattleChara) | Whether this member counts as unprotected for the heal decision - its threshold, the heal target order, the critical class and the heal-first reading of an announced hit. | beschrieben |
 | JobInParty(IBattleChara) | The job of a character: the one the character carries, and for a party NPC that carries none the one the client's party list names. | 1× bestätigt |
 | LastMoments(IBattleChara, bool) | How long a member the forecast reads at no points has left, to order several of them (concept 08, "Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus", A1277): none under a reported hit, else the corrected time to … | 1× bestätigt |
 | LastResortShortfall(IBattleChara, IAction) | How far the next damage no heal GCD can still answer would leave member at or below the critical class's line, as a share of his maximum HP ( DataCenter.LastResortDeficit); zero when it leaves him above it, the whole when nobody is named. | 1× bestätigt |
@@ -2848,7 +2848,7 @@ The helper for the status. (1× bestätigt)
 | IdsByName(Func\<string, bool\>) | Returns the ids of all statuses whose English identifier in the code meets the condition; it looks at the names, not at the game's sheet. | beschrieben |
 | IdsByNamePrefix(string\[\]) | = IdsByName(name =\> Array.Exists(prefixes, prefix =\> name.StartsWith(prefix, StringComparison.Ordinal))) | abgeleitet |
 | ImperviousThrough(IBattleChara, float) | Whether battleChara stands under an ImperviousStatus that is still up in seconds. | beschrieben |
-| InDeathTriggerWindow(IBattleChara) | Whether battleChara is inside a death-triggered window that still has room for the death to arrive - that is, DeathTriggeredStatus is up and not about to expire. | 1× bestätigt |
+| InDeathTriggerWindow(IBattleChara) | Whether battleChara is inside a death-triggered window that still has room for the death to arrive - that is, DeathTriggeredStatus is up and not about to expire. | beschrieben |
 | InvulnerableThrough(IBattleChara, float) | Whether battleChara stands under an InvulnerabilityStatus that is still up in seconds. | beschrieben |
 | IsAnyHealOverTime(StatusID) | Whether this status heals over time for the heal thresholds: by its own text ( IsHealOverTime), or as one of AreaHots and SingleHots - kept as the fallback for a status whose text says it another way and for a sheet that cannot be read. | 1× bestätigt |
 | IsApplyingStatus(ulong, ReadOnlySpan\<StatusID\>) | = DataCenter.ApplyStatus.TryGetValue(objectId, out var statusId) && ContainsId(statusId, statusIDs) | abgeleitet |
@@ -2890,6 +2890,7 @@ The helper for the status. (1× bestätigt)
 | NullifiesEveryHit(uint) | A1221: whether this status nullifies any hit on its bearer, magic and other kinds included. | 1× bestätigt |
 | NullifiesMagicHit(uint) | A1223: whether this status turns a magic hit away from its bearer - Reflect, and every status nullifying any hit. | 1× bestätigt |
 | NullifiesPhysicalHit(uint) | A1221: whether this status nullifies a physical hit on its bearer. | 1× bestätigt |
+| OutlastsNextHeal(IBattleChara, ReadOnlySpan\<StatusID\>) | Whether any of statusIDs covers the next GCD and the one after it, the GCD in which a cast heal lands (concept 07, "Geschützte zuletzt: das Vorzeichen der Schutzprüfung"). | beschrieben |
 | OutlivesHit(IBattleChara, float) | Whether no hit landing in landsIn seconds kills the bearer: Undead Redemption keeps the HP at 1 or more for 10 s. | 1× bestätigt |
 | PlayerAbilitiesLocked(out float) | Whether the player can use no ability right now, and for how much longer: a status that holds every action as LocksActions reads it - LockActions in the client's status sheet (a stun, sleep, petrification and some 260 others), Out of the … | 1× bestätigt |
 | PlayerCanBeHealed() | True when the player has no NoNeedHealingStatus (an invulnerability) lasting beyond 2 GCDs; the longest counts. False without a player. | beschrieben |

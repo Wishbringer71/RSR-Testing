@@ -1250,7 +1250,7 @@
 {"k":"ObjectHelper.IsTopPriorityHostile(IBattleChara)","c":"8c46d5d9f0de","x":"True when the enemy ranks before all others by the kill rules, encounter rules, icons or lists; false for party and alliance. The answer is kept for a few milliseconds per enemy.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ObjectHelper.IsTopPriorityHostileCore(IBattleChara)","c":"71b8898021db","t":"26b60657e692","x":"Whether this enemy goes before all others: the next damage kills it, a kill rule wants it first, or a mechanic, priority status, attack sign or the settings for FATE, hunt, quest, PvP tomeliths and enemy parts name it; never a party or alliance member. Needs a non-null figure: GetNamePlateIcon has no check of its own.","why":"The text only names a precondition and not what is returned: ObjectHelper.PriorityAndImmunity.cs:84-255","w":"reader-06-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"ObjectHelper.IsTopPriorityNamedHostile(IBattleChara)","c":"aaab618cfe9c","x":"True when the enemy's name id is on the prioritized list (DataCenter.PrioritizedNameIds), regardless of setting or state.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"ObjectHelper.IsUnprotectedForHealing(IBattleChara)","c":"e67e213f3666","t":"aa447ed953e3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ObjectHelper.IsUnprotectedForHealing(IBattleChara)","c":"a0b69623a671","t":"f80a032e0456","w":"-","s":"2026-12-31T20:02Z","v":[]}
 {"k":"ObjectHelper.JobInParty(IBattleChara)","c":"54a1b962d7a0","t":"81f1638be89d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.LastMoments(IBattleChara, bool)","c":"7105769ee278","t":"5fbf892b5ce9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.LastResortShortfall(IBattleChara, IAction)","c":"e01b688c67c0","t":"b35211fbbb17","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1268,7 +1268,7 @@
 {"k":"ObjectHelper.PlayerIsAlive()","c":"75c6b86a3062","x":"True when the player exists, is targetable and has HP left.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ObjectHelper.PlayerIsHeldForDeathTrigger()","c":"d7716d004e11","t":"874df1859a4a","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ObjectHelper.PlayerIsTargetOnSelf()","c":"3f4fcb24843a","x":"True when the player's current target is itself targeting the player; false without a target.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"ObjectHelper.PlayerIsUnprotectedForHealing()","c":"c088d63751e5","t":"f126ece3429d","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"ObjectHelper.PlayerIsUnprotectedForHealing()","c":"4fb9a4ec2e6f","t":"f126ece3429d","w":"session-1702","s":"2026-12-31T20:02Z","v":[]}
 {"k":"ObjectHelper.PlayerPhysicalKinds","c":"3fb2d3d4c975","t":"6e4707cc6b84","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.RatioAfterReportedDamage(IBattleChara, uint)","c":"fb8578d72ccd","t":"87a6b51e0c9c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.Raycast(Vector3, Vector3, float, out RaycastHit)","c":"e78c5367d167","x":"Casts a ray through the game's collision geometry and returns whether it hits within the distance (yalms), with the hit. Also false when the collision module is not available, which readers take for \"nothing in the way\".","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -1488,7 +1488,7 @@
 {"k":"StatusHelper.AnyOutlasts(IBattleChara, float, ReadOnlySpan<StatusID>)","c":"951a8dbfff99","t":"8864ee3f109d","w":"-","s":"2026-12-31T19:26Z","v":[]}
 {"k":"StatusHelper.AnyPartyMemberHasStatus(bool, ReadOnlySpan<StatusID>)","c":"417d8c87e0a1","x":"True when any party member, the player included, carries one of the statuses; with isFromSelf only those put on by the player or what he owns.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"StatusHelper.AnyStatusMatches(IBattleChara?, bool, ReadOnlySpan<StatusID>)","c":"5f70518f45eb","x":"True when the character carries one of the statuses; with isFromSelf only one put on by the player or something he owns, and false without a player.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"StatusHelper.CanBeHealed(IBattleChara)","c":"2b0020c4ecf2","t":"61f4598bd5e2","x":"True when the target has no NoNeedHealingStatus (an invulnerability) lasting beyond 2 GCDs; of several the longest counts. The list holds genuine invulnerabilities only; what blocks healing outright is HealingIneffectiveStatus.","why":"the comment does not say which of several counts","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"StatusHelper.CanBeHealed(IBattleChara)","c":"2156739699df","t":"61f4598bd5e2","x":"True when the target has no NoNeedHealingStatus (an invulnerability) lasting beyond 2 GCDs; of several the longest counts. The list holds genuine invulnerabilities only; what blocks healing outright is HealingIneffectiveStatus.","why":"the comment does not say which of several counts","w":"session-1702","s":"2026-12-31T20:02Z","v":[]}
 {"k":"StatusHelper.CanDispel(IStatus)","c":"73ae222fb197","t":"429ef9b22027","x":"True while the status can be dispelled and has more left than one second beyond the rest of the GCD; false for null and for one that runs out sooner.","why":"The remaining time is tested too; StatusHelper.cs:743.","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"StatusHelper.Carries(IBattleChara, Func<uint, bool>)","c":"58754f318b21","t":"335861cb0c89","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.CarriesDamageUp(IBattleChara)","c":"314f5f3084b1","t":"e8f9fa42d47d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1523,7 +1523,7 @@
 {"k":"StatusHelper.IconOf(StatusID)","c":"b7021a13f431","t":"0334b2a8a093","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.IdsByName(Func<string, bool>)","c":"a7401d80049a","t":"1364444f86dc","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"StatusHelper.ImperviousThrough(IBattleChara, float)","c":"71a5a394eaab","t":"9f392fc642b5","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
-{"k":"StatusHelper.InDeathTriggerWindow(IBattleChara)","c":"7bf1eb9d71e2","t":"e9159a43f548","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"StatusHelper.InDeathTriggerWindow(IBattleChara)","c":"7bf1eb9d71e2","t":"1cad859a2395","w":"-","s":"2026-12-31T20:02Z","v":[]}
 {"k":"StatusHelper.InvulnerableThrough(IBattleChara, float)","c":"1f061be94d2e","t":"80bb993baf29","w":"-","s":"2026-12-31T19:26Z","v":[]}
 {"k":"StatusHelper.IsAnyHealOverTime(StatusID)","c":"814ac2e372d8","t":"8c24eeb246e7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.IsCrowdControlImmune(IBattleChara)","c":"dc50f1aefa9b","t":"a6bf7c2ded2d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1560,6 +1560,7 @@
 {"k":"StatusHelper.NullifiesEveryHit(uint)","c":"6de57b7ff634","t":"714439835a1b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.NullifiesMagicHit(uint)","c":"b0dca1c6742f","t":"632360ce5fed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.NullifiesPhysicalHit(uint)","c":"5e76c556b65d","t":"5c7a5d3eb6d9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"StatusHelper.OutlastsNextHeal(IBattleChara, ReadOnlySpan<StatusID>)","c":"6eb7af0c1fa7","t":"a2a2ea68aeac","w":"-","s":"2026-12-31T20:02Z","v":[]}
 {"k":"StatusHelper.OutlivesHit(IBattleChara, float)","c":"a230cdd1df9d","t":"3e3edd8fa05f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.PlayerAbilitiesLocked(out float)","c":"9fa303d07498","t":"adc197882854","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.PlayerCanBeHealed()","c":"b4105c7751e6","t":"9eea5c473b21","x":"True when the player has no NoNeedHealingStatus (an invulnerability) lasting beyond 2 GCDs; the longest counts. False without a player.","why":"the comment leaves out the case without a player","w":"w1700","s":"2026-12-31T19:26Z","v":[]}

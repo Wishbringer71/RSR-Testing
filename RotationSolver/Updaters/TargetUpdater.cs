@@ -614,7 +614,7 @@ internal static partial class TargetUpdater
 		{
 			var weakenPeople = _dispelCandidates;
 			weakenPeople.Clear();
-			AddDispelTargets(DataCenter.PartyMembers, weakenPeople);
+			AddDispelTargets(DataCenter.PartyMembers, weakenPeople, CleansableFrom());
 
 			_dispelPartyTargets.Delay(weakenPeople);
 
@@ -699,14 +699,13 @@ internal static partial class TargetUpdater
 
 	private static readonly Dictionary<uint, int> _dotBearers = [];
 
-	private static void AddDispelTargets(List<IBattleChara>? members, List<IBattleChara> targetList)
+	private static void AddDispelTargets(List<IBattleChara>? members, List<IBattleChara> targetList, float minRemaining)
 	{
 		if (members == null)
 		{
 			return;
 		}
 
-		var minRemaining = 1 + DataCenter.DefaultGCDRemain;
 		foreach (var member in members)
 		{
 			// Each cleanse another player has landed on him takes one of these; only what is left after them is ours to

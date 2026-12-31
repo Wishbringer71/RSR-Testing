@@ -647,12 +647,12 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 			config.ControlWindowLinkManualCleave = linked;
 		}
 
-		config.Save();
-
 		if (linked && CurrentStateIndex() == index)
 		{
 			config.AoEType = AoeTypes[index];
 		}
+
+		config.Save();
 	}
 
 	private static string AutoLabel()

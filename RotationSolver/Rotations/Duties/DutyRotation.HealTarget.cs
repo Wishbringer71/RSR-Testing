@@ -9,7 +9,7 @@ public partial class DutyRotation
 	/// </summary>
 	private static bool RecuperationCleanses(IBattleChara member)
 	{
-		if (DataCenter.JobCleanses || !ActionTooltip.TryStatedDuration((uint)ActionID.RecuperationPvE, out var seconds))
+		if (DataCenter.JobCleanses || !TryRecuperationSeconds(out var seconds))
 		{
 			return false;
 		}
@@ -24,4 +24,10 @@ public partial class DutyRotation
 
 		return false;
 	}
+
+	/// <summary>
+	/// Reads how long Recuperation runs before it cleanses, from its effect text; false where the text names no duration.
+	/// </summary>
+	internal static bool TryRecuperationSeconds(out float seconds)
+		=> ActionTooltip.TryStatedDuration((uint)ActionID.RecuperationPvE, out seconds);
 }

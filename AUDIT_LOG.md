@@ -45623,6 +45623,22 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Prüfgrad:* statisch und Compile.
 - *Vorhersage:* `gaze-3499-avoided` bleibt gültig; sie verlangt vor „avoided“ eine Drehung, was die Spur jetzt selbst sicherstellt.
 
+### A1699 · Code-Review der Fehlerbehebungen A1694–A1698: 7 Befunde, 6 behoben, 1 festgeschrieben (31.12.2026)
+- *Anlass:* unabhängiger Durchgang eines Hilfsagenten (LLM) über die Verhaltensänderungen cde7c43a8, 70d5d28cb, 142f65d29. Jeder Befund ist hier am Code nachgelesen; alle sieben beschreiben den Code richtig.
+- *Gedrückte Flucht am Boss gemessen (aus A1694):* „Check intercepted movement actions with BossModReborn“ maß jede Bewegung gegen das angewählte Ziel. Flieht der Schwarzmagier mit Aetherial Manipulation aus der Fläche des
+  angewählten Bosses, galt der Landepunkt als unsicher, und der Druck fiel aus. Jetzt misst RSR eine Bewegung zu Verbündeten nur gegen ein Mitglied (angewählt, sonst fokussiert) und hält ohne eines nichts; bei Bewegungen zu beidem zählt das
+  fokussierte Mitglied zuerst, wenn nur RSR den Druck bekommt (`PressedMoveTarget`; Konzept 03).
+- *Living Dead neben einer zweiten Unverwundbarkeit (aus A1695):* Mit „der längste Schutz zählt“ zählte Living Dead wieder mit, obwohl keine Heilung dafür zurückgehalten wird; der Dunkelritter verlor die zwei GCDs Vorlauf vor dem Ende des
+  zweiten Schutzes. Jetzt gilt für ihn die Liste ohne Living Dead, mit derselben Spanne (`OutlastsNextHeal`; Konzept 07). Die Fassung für den Spieler ruft die allgemeine, statt sie zu wiederholen.
+- *`/rotation Auto` mit unbekanntem Wort (Lücke in A1696):* Das Wort galt als fehlend: nächste Zielart, oder Aus mit eingeschaltetem Umschalter. Jetzt läuft der Zustand mit der bisherigen Zielart, und der Chat meldet das Wort; ebenso bei einer
+  Zielart, die nicht in der Liste steht. *Abweichung vom Vorschlag:* Er lehnte den ganzen Befehl ab; dann stünde RSR bei Kampfbeginn still.
+- *Recuperation (Rest aus A1694):* Die Wahl des Mitglieds kannte die 20 s nicht; ein Näherer mit kurzem Zustand verdeckte den Entfernteren mit langem, und niemand bekam sie. Jetzt siebt `CleansableFrom` schon die Kandidaten.
+- *Verknüpfung in den Bedienfenstern:* gespeichert wurde vor der AoE-Wahl, jetzt danach. *Kommentar `InDeathTriggerWindow`:* nannte den kürzesten Schutz, es zählt der längste.
+- *Nicht geändert:* Eine Nummer außerhalb einer Auswahl läuft reihum (Upstream 66bb4399a), wie bei den Zielarten auch; Konzept 03 sagt es jetzt. Eine Ablehnung nähme Makros, die weiterzählen, ihren Sinn.
+- *Quelle:* BossmodReborn c23f880ec enthält gegenüber 4be471545 nur Übersetzungen, keine Moduländerung; `BossModCasts.g.cs` und `GazeActions.g.cs` neu erzeugt, bis auf die Kopfzeile gleich.
+- *Prüfgrad:* statisch, Prüfskripte, Compile. Im Spiel nicht beobachtet; diese Korrekturen sah kein zweiter Prüfer.
+- *Vorhersage:* Mit der Prüfung abgefangener Bewegungen an steht in der Spur keine Zeile „press: Aetherial Manipulation held“, solange ein Gegner angewählt und kein Mitglied fokussiert ist. Nicht maschinenlesbar eingetragen, weil die Zeile weder Ziel noch Fokus nennt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

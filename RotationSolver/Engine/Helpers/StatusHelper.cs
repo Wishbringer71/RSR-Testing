@@ -89,7 +89,7 @@ public static partial class StatusHelper
 	/// </summary>
 	public static bool CanBeHealed(this IBattleChara battleChara)
 	{
-		return !battleChara.AnyOutlasts(DataCenter.GCDTime(2), NoNeedHealingStatus);
+		return !battleChara.OutlastsNextHeal(NoNeedHealingStatus);
 	}
 
 	/// <summary>
