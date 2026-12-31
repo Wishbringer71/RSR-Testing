@@ -45226,6 +45226,8 @@ sagt das Gegenteil: Aktionen mit kürzerer Abklingzeit gehen weiter. Mit Vorlauf
 - *Merker, der eine Pause überdauert:* alle Felder für Zeit, Zahl und Zustand, die der Diff seit 7.5.8.33+wsh1 hinzufügt, mit ihren Schreibstellen. Jedes wird mit Kampf, Wirken, Status oder Phase zurückgesetzt, oder es ist eine Uhrzeit, die von selbst abläuft.
 - *Ereignis ohne Blick auf das Ziel:* die beiden Meldungen an den Tankwechsel. Geteiltes Leid geht nur nach einem Plan, der seinen Empfänger führt; die Herausforderung fragt seit A1672 nach dem Ziel.
 - *Abfrage ohne die Freigabe der letzten Ladung:* jedes `CanUse(out _)` in den Rotationen des Forks. Wo die Rotation mit Freigabe drückt, fragt sie auch mit Freigabe, oder die Aktion hat eine Ladung.
+  Eine Ausnahme: `RDM_Reborn` fragt im Laufen vor Enchanted Reprise Acceleration ohne Freigabe, drückt es unter Embolden aber mit der letzten Ladung. Im Kampf ändert das nichts, solange ein Webplatz frei ist: Acceleration geht dort vor dem GCD und nimmt Reprise den Grund.
+  Nur wenn Heilung oder Abwehr diesen Platz nimmt, geht Reprise zuerst. Nicht geändert.
 - *Warten auf einen zurückgehaltenen Verstärker:* A1673.
 
 *Plateau:* Diese Runde brachte keinen Befund hoher oder mittlerer Schwere.
