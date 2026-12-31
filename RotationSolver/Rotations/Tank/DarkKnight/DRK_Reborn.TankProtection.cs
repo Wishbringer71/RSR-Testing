@@ -137,6 +137,17 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			// question.
 			&& !HoldMitigationForBarrier(false, true);
 
+	// On another member a tankbuster is aimed at, after his own defence and the barrier on himself (concept 09, "Hilfe für das
+	// Ziel eines Tankbusters"). The Balance: a tankbuster in a raid or trial almost never fails to break it, and the break
+	// refunds the MP as Dark Arts. Oblation behind it, or where it cannot go: without usedUp it waits for both charges, the
+	// last one is his own (A1636).
+	private bool HelpForTankbusterTarget(out IAction? act)
+	{
+		act = null;
+		return (BlackestNightOnTankbusterTarget && HelpTankbusterTarget(TheBlackestNightPvE, out act))
+			|| (OblationOnTankbusterTarget && HelpTankbusterTarget(OblationPvE, out act));
+	}
+
 	public enum BlackestNightStrategy : byte
 	{
 		[Description("Whenever single-target defences open")]

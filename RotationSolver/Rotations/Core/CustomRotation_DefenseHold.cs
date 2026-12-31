@@ -583,4 +583,51 @@ public partial class CustomRotation
 		act = null;
 		return false;
 	}
+
+	/// <summary>
+	/// The big mitigation, or Rampart while that one is spent, first on a tankbuster aimed at the player: one BossModReborn
+	/// predicts, a marker on him or a listed cast at him. Its window opens a few seconds before the hit; behind the short
+	/// ones the big one landed last, 0.7 s before the hit in the trace of 01.10.2026 (concept 09, "Die große Minderung
+	/// zuerst", A241, A243, A1637).
+	/// </summary>
+	/// <param name="big">The job's big mitigation.</param>
+	/// <param name="bigStatus">Its status.</param>
+	/// <param name="upgraded">Its upgrade.</param>
+	/// <param name="upgradedStatus">The status of the upgrade.</param>
+	/// <param name="act">The action to use.</param>
+	/// <returns>True when one goes.</returns>
+	protected bool BigMitigationForTankbuster(IBaseAction big, StatusID bigStatus, IBaseAction upgraded, StatusID upgradedStatus, out IAction? act)
+	{
+		var (current, status) = upgraded.EnoughLevel ? (upgraded, upgradedStatus) : (big, bigStatus);
+		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(current.ID), true, null, status)
+			&& current.CanUse(out act, skipStatusProvideCheck: true))
+		{
+			return true;
+		}
+
+		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(RampartPvE.ID), true, null, StatusID.Rampart)
+			&& RampartTakesPredictedTankbuster(current, status)
+			&& RampartPvE.CanUse(out act, skipStatusProvideCheck: true))
+		{
+			return true;
+		}
+
+		act = null;
+		return DataCenter.IsHostileCastingTankBusterAtMe && StaggeredBigMitigation(big, upgraded, out act);
+	}
+
+	/// <summary>
+	/// Whether a mitigation on the tank would spare nothing now: Hallowed Ground or Superbolide keeps every hit off him, or
+	/// Holmgang, Walking Dead or Undead Rebirth keeps him above zero while he stands at the line his invulnerability goes at.
+	/// It ends one GCD before the protection does, so that the mitigation lies over the time after it (concept 09, "Solange
+	/// er nicht sterben kann, wartet die Minderung", A1374, A1637).
+	/// </summary>
+	protected static bool MitigationSparesNothing()
+	{
+		return Player is { } player
+			&& (player.ImperviousThrough(DataCenter.DefaultGCDTotal)
+				|| (player.GetHealthRatio() <= Service.Config.HealthForDyingTanks
+					&& !StatusHelper.PlayerHasStatus(true, StatusID.LivingDead)
+					&& player.InvulnerableThrough(DataCenter.DefaultGCDTotal)));
+	}
 }

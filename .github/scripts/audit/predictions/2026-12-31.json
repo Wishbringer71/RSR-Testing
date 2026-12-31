@@ -40,5 +40,12 @@
   "kind": "present",
   "situation": "single defence -> .*pull on you: at least",
   "match": "single defence -> (Herz des Korunds|Heart of Corundum) #25758, game status"
+ },
+ {
+  "id": "no-invulnerability-that-comes-too-late",
+  "archive": "A1638",
+  "kind": "absent",
+  "situation": "reported damage [0-9]+ reaches your ",
+  "match": "HP before it lands -> (Heiliger Boden|Hallowed Ground|Meteoritenfall|Superbolide) #"
  }
 ]

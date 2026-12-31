@@ -26,6 +26,17 @@ names it: `TargetType.Self`, `TargetType.Tank`.
 `HelpTankbusterTarget` takes any other member a tankbuster is aimed at; a `targetFilter` of your own on `CanUse` narrows it.
 `NeedsHelpHimself(help, own, usedInDefence)` tells whether a tank needs for himself what help on another would take.
 
+### Added to RotationSolver: `CustomRotation.BigMitigationForTankbuster` and `CustomRotation.MitigationSparesNothing`
+
+The first presses the tank's big mitigation, or Rampart while that one is spent, for a predicted, marked or cast tankbuster on the
+player; ask it ahead of the short ones. The second is true while the player cannot lose anything a mitigation would spare: under
+Hallowed Ground or Superbolide, or kept above zero at the health his invulnerability goes at.
+
+### Changed in RotationSolver: the invulnerability against damage already reported
+
+The ability chain presses it only for Warrior and Dark Knight. Hallowed Ground and Superbolide let a hit through that was reported
+before their press.
+
 ### Changed in RotationSolver: `SwiftcastKeptForRaise`, `VerraisePvE` and when Swiftcast goes for a raise
 
 `CustomRotation.SwiftcastKeptForRaise` is false, and so `SwiftcastForDamage` true by default, while nobody is with the player

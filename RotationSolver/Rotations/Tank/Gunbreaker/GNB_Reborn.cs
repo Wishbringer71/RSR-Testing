@@ -152,18 +152,15 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return base.DefenseSingleAbility(nextGCD, out act);
 		}
 
-		// A predicted tankbuster on the player gets its big mitigation first - or Rampart while that one is
-		// spent - ahead of the short ones: the window opens a few seconds before the hit, and with the cheap ones
-		// ahead the big one landed last (trace of 01.10.2026: Damnation 0.7 s before the hit, A241, A243).
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(GreatNebulaPvE.EnoughLevel ? GreatNebulaPvE.ID : NebulaPvE.ID), true, null, GreatNebulaPvE.EnoughLevel ? StatusID.GreatNebula : StatusID.Nebula)
-			&& (GreatNebulaPvE.EnoughLevel ? GreatNebulaPvE.CanUse(out act, skipStatusProvideCheck: true) : NebulaPvE.CanUse(out act, skipStatusProvideCheck: true)))
+		// Under Superbolide a mitigation spares nothing; help for another member goes on.
+		if (MitigationSparesNothing())
 		{
-			return true;
+			act = null;
+			return HeartOfStoneUsage != HeartOfStoneStrategy.SelfOnly
+				&& HelpTankbusterTarget(HeartOfCorundumPvE.EnoughLevel ? HeartOfCorundumPvE : HeartOfStonePvE, out act);
 		}
 
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf((uint)ActionID.RampartPvE), true, null, StatusID.Rampart)
-			&& RampartTakesPredictedTankbuster(GreatNebulaPvE.EnoughLevel ? GreatNebulaPvE : NebulaPvE, GreatNebulaPvE.EnoughLevel ? StatusID.GreatNebula : StatusID.Nebula)
-			&& RampartPvE.CanUse(out act, skipStatusProvideCheck: true))
+		if (BigMitigationForTankbuster(NebulaPvE, StatusID.Nebula, GreatNebulaPvE, StatusID.GreatNebula, out act))
 		{
 			return true;
 		}

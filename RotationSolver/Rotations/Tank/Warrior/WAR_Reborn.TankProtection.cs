@@ -31,8 +31,10 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			&& !AnnouncedAreaHitCostsMoreThanATank;
 
 	/// <summary>
-	/// Whether Shake It Off waits at a raidwide: only while Damnation (Vengeance) runs for a tankbuster on the
-	/// warrior that lands before it ends - dispelled now, the tankbuster would meet him without it. Otherwise
+	/// Whether Shake It Off waits at a raidwide: while Damnation (Vengeance) runs for a tankbuster on the
+	/// warrior that lands before it ends - dispelled now, the tankbuster would meet him without it -, and in a pull while
+	/// one of the mitigations it dispels runs for longer than a GCD: it stands there because the pull needs it, and every
+	/// enemy on him would hit without it (A1639). Otherwise
 	/// the raidwide gets it, Damnation or not: the party gains the barrier, he loses the rest of his own
 	/// mitigation. The universal hold yields when the announced, measured raidwide would put a member into the
 	/// critical class (A245).
@@ -46,7 +48,10 @@ public sealed partial class WAR_Reborn : WarriorRotation
 
 		var bigLeft = StatusHelper.PlayerStatusTime(true, StatusID.Damnation, StatusID.Vengeance);
 		return HoldAreaDefense(bigLeft > 0f && TankbusterOnMeWithin(bigLeft),
-			"Warrior: Shake It Off kept for the tankbuster under Damnation");
+				"Warrior: Shake It Off kept for the tankbuster under Damnation")
+			|| HoldAreaDefense(DataCenter.TankPullOnPlayer && !DataCenter.BossInFight
+					&& Math.Max(bigLeft, StatusHelper.PlayerStatusTime(true, StatusID.Bloodwhetting, StatusID.RawIntuition)) > DataCenter.DefaultGCDTotal,
+				"Warrior: Shake It Off kept while his mitigation carries the pull");
 	}
 
 	/// <summary>
@@ -58,14 +63,13 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	private bool NeedsBloodwhettingHimself()
 		=> NeedsHelpHimself(NascentFlashPvE, BloodwhettingPvE, BloodwhettingForDefense);
 
-	// Holmgang keeps the health above zero, so at its floor a mitigation spares nothing: it waits until Holmgang ends
-	// within a GCD, and its duration covers the time after, when he stands near 1 HP (concept 09, A1374). The line is the
-	// one Holmgang itself goes at.
-	private static bool HoldMitigationUnderHolmgang()
+	// Nascent Flash on another member a tankbuster is aimed at, after his own defence and Bloodwhetting, with which it shares
+	// the cooldown (concept 09, "Hilfe für das Ziel eines Tankbusters"). The Balance: "Most often on the co-tank".
+	private bool NascentFlashForOther(out IAction? act)
 	{
-		return StatusHelper.PlayerHasStatus(true, StatusID.Holmgang_409)
-			&& Player?.GetHealthRatio() <= Service.Config.HealthForDyingTanks
-			&& !StatusHelper.PlayerWillStatusEnd(DataCenter.DefaultGCDTotal, true, StatusID.Holmgang_409);
+		act = null;
+		return NascentFlashOnTankbusterTarget && (!NeverscentFlash || !StatusHelper.PlayerHasStatus(true, StatusID.Defiance))
+			&& NascentFlashForTankbuster(out act);
 	}
 
 	// Nascent Flash on another member a tankbuster is aimed at: while he needs Bloodwhetting himself, only on a

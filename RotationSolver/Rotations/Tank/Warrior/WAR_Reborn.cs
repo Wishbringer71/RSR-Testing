@@ -255,23 +255,13 @@ public sealed partial class WAR_Reborn : WarriorRotation
 	{
 		act = null;
 
-		if (HoldMitigationUnderHolmgang())
+		// Under Holmgang at its line a mitigation spares nothing; help for another member goes on by the triage.
+		if (MitigationSparesNothing())
 		{
-			return false;
+			return NascentFlashForOther(out act);
 		}
 
-		// A predicted tankbuster on the player gets its big mitigation first - or Rampart while that one is
-		// spent - ahead of the short ones: the window opens a few seconds before the hit, and with the cheap ones
-		// ahead the big one landed last (trace of 01.10.2026: Damnation 0.7 s before the hit, A241, A243).
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(DamnationPvE.EnoughLevel ? DamnationPvE.ID : VengeancePvE.ID), true, null, DamnationPvE.EnoughLevel ? StatusID.Damnation : StatusID.Vengeance)
-			&& (DamnationPvE.EnoughLevel ? DamnationPvE.CanUse(out act, skipStatusProvideCheck: true) : VengeancePvE.CanUse(out act, skipStatusProvideCheck: true)))
-		{
-			return true;
-		}
-
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf((uint)ActionID.RampartPvE), true, null, StatusID.Rampart)
-			&& RampartTakesPredictedTankbuster(DamnationPvE.EnoughLevel ? DamnationPvE : VengeancePvE, DamnationPvE.EnoughLevel ? StatusID.Damnation : StatusID.Vengeance)
-			&& RampartPvE.CanUse(out act, skipStatusProvideCheck: true))
+		if (BigMitigationForTankbuster(VengeancePvE, StatusID.Vengeance, DamnationPvE, StatusID.Damnation, out act))
 		{
 			return true;
 		}
@@ -311,11 +301,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			return true;
 		}
 
-		// Nascent Flash on another member a tankbuster is aimed at, after his own defence and Bloodwhetting, with
-		// which it shares the cooldown (concept 09, "Hilfe für das Ziel eines Tankbusters"). The Balance: "Most often
-		// on the co-tank".
-		if (NascentFlashOnTankbusterTarget && (!NeverscentFlash || !StatusHelper.PlayerHasStatus(true, StatusID.Defiance))
-			&& NascentFlashForTankbuster(out act))
+		if (NascentFlashForOther(out act))
 		{
 			return true;
 		}

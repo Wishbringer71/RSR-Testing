@@ -60,10 +60,10 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
 | U1 | Sicherheit vor Schaden, gewichtet; die Linie ist seine Haltung (Einstellung) | hat allein der Pull die Einzelabwehr geöffnet, gehen große Minderung, Schutzwall, Reflexion, Abtausch und die mittleren Abklingzeiten erst, wenn die Gesundheit beim gemessenen Verlauf innerhalb ihrer Wirkdauer unter die eingestellte Linie fiele; ein bekannter Tankbuster, eine Tankbuster-Vorhersage von BossModReborn, sein Befehl und die kritische Klasse heben die Rückhaltung auf | „Die Abwehr im Pull“ | Modell `tank_pull_defense_model.py` | keiner; die Selbstkorrektur der Zeit bis zum Tod (`ScoreTtkForecast`) steuert nach |
-| E1 | Sicherheit vor Schaden; sein Protokoll vom 01.10.2026 (große Minderung zu spät, beide auf einen Tankbuster) | vor einem vorhergesagten Tankbuster ohne Messung fällt die große Minderung oder Schutzwall vor den kurzen, nicht beide | „Die große Minderung zuerst“; „Je vorhergesagtem Tankbuster eine große Minderung oder Schutzwall“ | Protokoll vom 01.10.2026; The Balance | keiner |
+| E1 | Sicherheit vor Schaden; sein Protokoll vom 01.10.2026 (große Minderung zu spät, beide auf einen Tankbuster) | vor einem vorhergesagten, markierten oder gewirkten Tankbuster ohne Messung fällt die große Minderung oder Schutzwall vor den kurzen, nicht beide | „Die große Minderung zuerst“; „Je vorhergesagtem Tankbuster eine große Minderung oder Schutzwall“ | Protokoll vom 01.10.2026; The Balance | keiner |
 | E2 | Strecken statt verdoppeln, solange die Gruppe hält (sein Grundsatz, Konzept 08, „Wozu die Aussetzbedingungen da sind“) | nach Reflexion oder dem Gruppenwerkzeug wartet das andere, solange das erste wirkt, außer der angekündigte Treffer nimmt mindestens, was ein großer Schild schluckt, oder ein Mitglied steht in Gefährdungsklasse 1 oder käme dorthin | „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“ | Protokoll vom 01.10.2026 | keiner |
 | O1 | Ohne Heiler den eigenen Tod hinauszögern (Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“) | ohne lebenden Heiler entfallen Pull-Rückhaltung und die Reserve des Plans; unter einer Unverwundbarkeit bleibt zurückgehalten | „Ohne Heiler: der Tank“ | Modell `tank_pull_defense_model.py` | keiner |
-| M1 | Sicherheit vor Schaden | erreicht gemeldeter, noch nicht zugefügter Schaden die LP, geht die Unverwundbarkeit vor jeder anderen Notfähigkeit | „Ein gemeldeter Treffer, der tötet“ | 690 Treffer, Mitschnitte 25.10.–05.11.2026 | Entscheidungszeile mit gemeldetem Schaden und LP; je Sitzung die wachsende längste Wartezeit |
+| M1 | Sicherheit vor Schaden | erreicht gemeldeter, noch nicht zugefügter Schaden die LP, gehen Holmgang oder Totenerweckung vor jeder anderen Notfähigkeit; Heiliger Boden und Meteoritenfall nicht | „Ein gemeldeter Treffer, der tötet“ | 690 Treffer, Mitschnitte 25.10.–05.11.2026; Treffer nach dem Druck, Dezember 2026 | Entscheidungszeile mit gemeldetem Schaden und LP; je Sitzung die wachsende längste Wartezeit |
 
 *Hilfe für andere* (Krieger und alle Tanks):
 
@@ -108,8 +108,8 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
   Unverwundbarkeit, die ein Treffer von über der Linie überspringen kann. Die Tabelle hebt ihren Wert mit dem Treffer.
   Lauf: Plan-Zeile „leaving …% against …%“ gegen den Treffer im Mitschnitt.
 - *Snapshot und Zufügen (P6, M1):* Eine Minderung zählt, wenn sie vor dem Snapshot beim Server ist; Holmgangs
-  Untergrenze zählt beim Zufügen; für die übrigen Unverwundbarkeiten ist das unbelegt („Mechanik (Belege)“). Stimmt sie
-  nicht, geht ein Druck an der Frist ins Leere oder die Unverwundbarkeit über die Meldung kommt zu spät. Lauf:
+  Untergrenze zählt beim Zufügen, Heiliger Boden und Meteoritenfall zählen es nicht; für Totenerweckung folgt es aus dem Wirktext („Mechanik (Belege)“). Stimmt sie
+  nicht, geht ein Druck an der Frist ins Leere oder Totenerweckung über die Meldung kommt zu spät. Lauf:
   „round trip … s“ und die Entscheidungszeile der Meldung gegen das Zufügen im Mitschnitt.
 - *Gemeldeter Treffer (M1):* Die Unverwundbarkeit, nach der Meldung gedrückt, ist vor dem Zufügen beim Server (Median
   0,58 s, kürzest 0,18 s); ihr Status steht mit der Aktion, nicht erst nach deren Verzug. Stimmt sie nicht, kostet die Regel nichts außer dem Druck; der Tank fällt wie ohne sie.
@@ -634,7 +634,7 @@ Glieder bis dahin hineinpassen.
      (Punkt 5) wird gelesen, bevor die Sperre gesetzt ist: ein Bild statt der Sperre, also beliebig viele
      Druckplätze. Die Messung an der Anfrage ist in beiden Fällen richtig.
    - *Für die Unverwundbarkeit keine Frist vor dem Ende des Wirkens:* Holmgangs Untergrenze zählt beim Zufügen, nach dem
-     Snapshot; für die übrigen ist es unbelegt (Abschnitt „Mechanik (Belege)“, *Snapshot*). Bis zum Ende des Wirkens
+     Snapshot, Totenerweckungs nach dem Wirktext ebenso; Heiliger Boden und Meteoritenfall wirken nach der Meldung nicht mehr, ob zwischen Snapshot und Meldung noch, ist unbelegt (Abschnitt „Mechanik (Belege)“, *Snapshot*). Bis zum Ende des Wirkens
      gedrückt, kann sie noch halten; ein Tod, den sie nicht verhindert, kostet nichts weiter. Nach dem Ende des Wirkens
      gibt es keinen Plan mehr – seine Hinweise („unverwundbarkeit nach tod bringt nichts") betreffen die Zeit danach.
 4. *Nach der Frist* drückt der Plan für c keine Minderung mehr, auch nicht in „alles", und das Zurückhalten für c
@@ -781,8 +781,8 @@ magisch, Barriere als Positionswerte; dazu als nicht-positionale Eigenschaften e
 - *Snapshot:* Der Schaden eines gewirkten Angriffs wird festgelegt, wenn der Wirkbalken endet, und später zugefügt;
   eine Minderung danach wirkt nicht mehr. Die LP-Untergrenze von Holmgang zählt, wenn sie beim Zufügen steht.
   Community-Quellen (consolegameswiki „Snapshot", akhmorning „Raiding Fundamentals", 12.10.2026), keine offizielle.
-  Für Totenerweckung, Heiligen Boden und Meteoritenfall ist unbelegt, ob Snapshot oder Zufügen zählt; der Plan drückt
-  sie deshalb bis zum Ende des Wirkens (Abschnitt „Spielerweite Sperre und Frist").
+  Holmgang ist auch an zwei Treffern gemessen, Heiliger Boden und Meteoritenfall halten einen schon gemeldeten Treffer nicht auf („Ein gemeldeter Treffer, der tötet“). Ob sie zwischen dem Ende
+  des Wirkbalkens und der Meldung noch zählen, ist unbelegt; der Plan drückt sie deshalb bis zum Ende des Wirkens (Abschnitt „Spielerweite Sperre und Frist").
 
 ### Grenzen
 
@@ -1194,12 +1194,36 @@ Aktionen. Für einen gemessenen Tankbuster ersetzt der Plan die beiden ersten (A
 
 ### Die große Minderung zuerst
 
-**Sachstand (A241).** Die Zweige für einen vorhergesagten Tankbuster stehen bei allen vier Tanks am Anfang der
-Einzelabwehr. Ihr Fenster öffnet bei einer Vorhersage wenige Sekunden vorher; stehen die kleinen Minderungen vorn, kommt
+**Sachstand (A241, A1637).** Ein Tankbuster auf ihn, den BossModReborn vorhersagt oder den eine Markierung oder ein gelistetes Wirken ankündigt,
+bekommt bei allen vier Tanks zuerst die große Minderung, sonst Schutzwall, an einer Stelle (`BigMitigationForTankbuster`), vor jeder kurzen.
+Das Fenster öffnet wenige Sekunden vorher; stehen die kleinen Minderungen vorn, kommt
 die große zu spät – sein Protokoll als Krieger vom 01.10.2026, 21:11:58: Marker auf ihm, Vorhersage in 3,9 s; Urimpuls,
 Kampfrausch, dann Verdammnis erst 0,7 s vor dem Treffer, Schutzwall bereit und nicht gewirkt; Treffer 14 %. Zusammen mit
 „Je vorhergesagtem Tankbuster eine große Minderung oder Schutzwall“ fällt je Tankbuster eine große Minderung oder
 Schutzwall, dann die kurzen.
+- *Ohne Vorhersage dieselbe Lage:* Der Boss beginnt einen gelisteten Tankbuster von 4 s, BossModReborn hat kein Modul. Ginge Urimpuls zuerst, folgte Verdammnis einen
+  Einschub später; mit Kampfrausch dazwischen und einem GCD mit Wirkzeit oder einer Sperre fällt sie nach dem Einschlag.
+- *Die Zusatzwirkung der ersten 4 s:* Urimpuls, Herz des Korunds und Heiliges Schiltron mindern in den ersten 4 s um weitere 10 bis 15 %. Hinter der großen Minderung
+  fallen sie einen Einschub später und damit näher am Einschlag. Eigens auf die letzten 4 s warten sie nicht: Das träfe nur das erste Wirken einer Aktion, danach misst sie die
+  Tabelle, und der Plan rechnet ohne die Zusatzwirkung, die sichere Richtung. Dem Gewinn stünde das Risiko gegenüber, dass eine Sperre den letzten Einschub nimmt und die ganze
+  Minderung ausfällt.
+- *Preis:* Ein kleiner, noch ungemessener Tankbuster kostet die große Abklingzeit. Das tat er schon, einen Einschub später.
+- *Falsifikation:* (1) *Kein Defekt:* mit zwei freien Einschüben vor dem Einschlag gehen beide; mit einem nur die erste, und das ist dann die stärkere. (2) *Option falsch:* In
+  einem Pull mit einem gelisteten Wirken löst sie die große Minderung aus der Rückhaltung – die Rückhaltung endet dort ohnehin an jedem Tankbuster. (3) *Es ändert sich
+  nichts:* ab dem zweiten Wirken entscheidet der Plan.
+
+### Solange er nicht sterben kann, wartet die Minderung
+
+**Sachstand (A1374, A1637).** Unter Heiligem Boden und Meteoritenfall nimmt er keinen Schaden; unter Holmgang, Totenerweckung nach dem Fall und deren Nachstufe fällt er nicht unter
+1 LP. Eine Minderung verschont dort nichts. Sie wartet bei allen vier Tanks, bis der Schutz binnen eines GCDs endet, und liegt dann über der Zeit danach
+(`MitigationSparesNothing`); unter den drei letzten nur an der Linie „Use invulnerability below this HP“, denn darüber verliert er noch LP.
+- *Im Kampf:* Ein Paladin nimmt einen Pull unter Heiligem Boden. In den letzten 2,5 s geht Heilige Wacht; bliebe die Abwehr bis zum Ablauf zu, träfe der erste Schlag aller zwölf Gegner ihn ohne.
+  Ein Dunkelritter nach dem Fall steht bei 1 LP, geht Schattenwacht sofort, sind 10 ihrer 15 s ohne Wirkung vorbei.
+- *Selbstheilung ausgenommen:* Urimpuls und Kampfrausch gehen aus dem Heilpfad weiter sofort. Urimpuls heilt je getroffenem Gegner und hebt ihn von der Linie, solange er nicht sterben kann.
+- *Hilfe für ein anderes Mitglied geht weiter:* Urflackern (nach der Triage), The Blackest Night, Oblation, Herz des Korunds und Intervention.
+- *Ausgenommen Living Dead vor dem Fall:* Dort soll er fallen, „Die Living-Dead-Rückhaltung“.
+- *Falsifikation:* (1) *Kein Defekt:* Der Heiler füllt ihn bis dahin. Dann liegt er über der Linie, und es gelten die gewöhnlichen Regeln. (2) *Option falsch:* Läuft Walking Dead ab, ohne
+  dass genug geheilt ist, stirbt er; die Minderung im letzten GCD ist dann verloren, er hätte sie sonst auch nicht mehr genutzt. (3) *Es ändert sich nichts:* ohne offene Einzelabwehr.
 
 ### Je vorhergesagtem Tankbuster eine große Minderung oder Schutzwall
 
@@ -1229,12 +1253,12 @@ seine Dauer aus dem Wirktext, keine feste Zahl.
 
 *Gegenpositionen:*
 - *Ein Tankbuster braucht beide:* bei einem Treffer nahe oder über der Maximalgesundheit; The Balance stapelt dann
-  beide. Ohne Messung kennt RSR die Höhe nicht. Rückfall ist die Unverwundbarkeit über die Meldung des Treffers
-  (Abschnitt „Ein gemeldeter Treffer, der tötet“), mit deren Grenze: Unter einer Animations- oder Fertigkeitensperre
+  beide. Ohne Messung kennt RSR die Höhe nicht. Rückfall ist beim Krieger und Dunkelritter die Unverwundbarkeit über die Meldung des Treffers
+  (Abschnitt „Ein gemeldeter Treffer, der tötet“), beim Paladin und der Revolverklinge nur die Heilung, mit deren Grenze: Unter einer Animations- oder Fertigkeitensperre
   geht nichts. Die Notschwelle „Use invulnerability below this HP" greift bei einem solchen Treffer nicht, weil er sie
   überspringt. Ab seinem zweiten Wirken misst die Tabelle ihn, und der Plan entscheidet. Ein Tankbuster gleich nach dem
   ersten bekäme mit beiden auf dem ersten gar nichts mehr, wie im Protokoll.
-- *Ausgeliefert, nichts ändert sich:* Ohne Vorhersage greifen diese Zweige nicht. Dann fällt darunter eine zur Zeit,
+- *Ausgeliefert, nichts ändert sich:* Ohne Vorhersage, aber mit Markierung oder Wirken, fällt eine zur Zeit,
   die beide schon nicht zugleich zulässt.
 
 ### Ohne Vorhersage: eine zur Zeit
@@ -1273,7 +1297,8 @@ nichts ändert sich“ – die Regel greift nur, wo die Einzelabwehr für einen 
 
 **Sachstand** (`TankAreaDefenseStretched`, A340). Nach Reflexion oder dem Gruppenwerkzeug des Jobs – Heiliger Quell und
 Waffengang, Abschütteln, Dunkler Bote, Wackeres Herz – wartet das andere, solange das erste wirkt: eine Minderung für
-die Dauer aus dem Wirktext, eine Barriere, bis sie verbraucht ist (fehlt ihr Status beim Tank einen GCD nach dem Druck).
+die Dauer aus dem Wirktext, eine Barriere, bis sie verbraucht ist, Waffengang, bis er endet (fehlt der Status beim Tank einen GCD nach dem Druck; die 18 s
+des Wirktexts von Waffengang gelten also nur, solange er steht).
 Beide gehen zusammen, wenn der angekündigte Treffer, wie gemessen, mindestens nimmt, was ein großer Schild schluckt
 (Konzept 08, „Gestreckt wird vor kleinen Treffern, gestapelt vor großen“), ein Mitglied in Gefährdungsklasse 1 steht oder
 der Treffer ein ungeschütztes dorthin brächte – die Schranke der allgemeinen Streckung (Konzept 08,
@@ -1383,10 +1408,11 @@ nichts zurückhält.
 
 ## Ein gemeldeter Treffer, der tötet
 
-**Sachstand** (A617, A1275). Erreicht der Schaden, den das Spiel auf dem Tank schon gemeldet, aber noch nicht zugefügt hat,
-seine LP, drückt RSR die Unverwundbarkeit seines Jobs – Holmgang, Living Dead, Hallowed Ground, Superbolide –
+**Sachstand** (A617, A1275, A1638). Erreicht der Schaden, den das Spiel auf dem Tank schon gemeldet, aber noch nicht zugefügt hat,
+seine LP, drückt RSR beim Krieger Holmgang und beim Dunkelritter Totenerweckung
 sofort, vor jeder anderen Notfähigkeit (`CustomRotation.InvulnerabilityAgainstReportedDeath`, Option „Use the
-invulnerability when damage already reported would kill you", ab Werk an). Der Plan für gemessene Tankbuster und die
+invulnerability when damage already reported would kill you", ab Werk an). Heiliger Boden und Meteoritenfall fallen dafür nicht: Sie halten einen
+schon gemeldeten Treffer nicht auf. Der Plan für gemessene Tankbuster und die
 Notschwelle „Use invulnerability below this HP" bleiben, wie sie sind.
 - *Die Meldung kommt vor dem Schaden:* Das Spiel meldet einen Treffer (Aktionseffekt) und zieht die LP erst ab, wenn
   das Ergebnis eintrifft. An 690 Treffern auf ihn (Mitschnitte 25.10.–05.11.2026, Zeile 21/22 gegen Zeile 37 derselben
@@ -1405,22 +1431,30 @@ Notschwelle „Use invulnerability below this HP" bleiben, wie sie sind.
   mit null gemeldeten Treffern lagen auf einer Barriere). Deshalb zählen nur die LP, gegen die gemeldete
   Summe und als Zeichen, dass ein Eintrag zugefügt ist. Mit der Barriere dazugerechnet fiele ein Tank unter The Blackest
   Night an jedem Treffer, dessen Rest zwischen LP und LP samt Barriere liegt, ohne dass die Regel griffe.
-- *Warum die Unverwundbarkeit noch wirkt:* Der Status von Holmgang, Hallowed Ground, Superbolide und Living Dead
-  steht im selben Augenblick wie die Aktion (22, 19, 9 und 8 Einsätze derselben Mitschnitte, jedes Mal 0,0 s). Holmgangs Untergrenze zählt beim
-  Zufügen, nicht beim Snapshot (Abschnitt „Mechanik (Belege)“); BossModReborns Tank-KI drückt Holmgang und Living Dead in
-  genau dieser Lage und lässt Hallowed Ground und Superbolide aus, weil diese den Treffer nach der Meldung nicht mehr
-  abfingen (`xan/AI/Tank.cs` `AutoMit`, 27be422, Werkzeugquelle, vom Spiel unbelegt). RSR drückt alle vier: Der Auslöser
-  ist ein Tod, gegen den kein anderes Mittel verlässlich hilft.
-- *Warum kein kürzeres Mittel,* auch wenn der Überschuss klein ist: The Blackest Night (219 Einsätze), Äquilibrium (130)
+- *Welche Unverwundbarkeit noch wirkt:* Holmgang und Totenerweckung halten die LP beim Zufügen über null; Heiliger Boden und Meteoritenfall verhindern den Schaden, und der
+  steht mit der Meldung fest. Gemessen an den 29 Mitschnitten (01.–24.12.2026) an jedem Treffer, der vor dem Druck gemeldet und danach zugefügt wurde:
+  - *Holmgang:* zwei tödliche Treffer, 271.062 Schaden bei 65.325 LP und 192.300 bei 144.418 LP, 0,62 und 0,48 s nach dem Druck zugefügt; beide Male blieb 1 LP.
+  - *Heiliger Boden:* 165.954 Schaden, 0,49 s nach dem Druck zugefügt, ging ganz durch (274.608 auf 108.654 LP); ein zweiter mit 20.659 ebenso.
+  - *Meteoritenfall:* vier Treffer von 3.612 bis 13.277, 0,09 bis 0,53 s nach dem Druck zugefügt, gingen ganz durch.
+  - *Totenerweckung:* nur ein Treffer, der nicht tötete; dass sie den Tod beim Zufügen abfängt, folgt aus ihrem Wirktext („when HP is reduced to 0“) und bleibt ohne
+    eigene Beobachtung. BossModReborns Tank-KI teilt gleich ein: Holmgang und Totenerweckung ja, die beiden anderen nein (`xan/AI/Tank.cs` `AutoMit`, 27be422, Werkzeugquelle).
+  - Der Status steht bei allen vieren im selben Augenblick wie die Aktion (22, 19, 9 und 8 Einsätze, jedes Mal 0,0 s); beim Schaden der Meldung hilft das nur den ersten beiden.
+- *Paladin und Revolverklinge:* Heiliger Boden (420 s) oder Meteoritenfall (360 s) wären für einen Tank verbraucht, der trotzdem fällt, und fehlten nach der Wiederbelebung;
+  Meteoritenfall senkte dazu die LP, falls eine Heilung den Treffer noch auffinge. Hebt ihn eine, greift danach die Notschwelle. Vor einem gemessenen Tankbuster zieht der Plan sie
+  weiter im Wirkbalken, also vor der Meldung.
+- *Ohne bereite oder gelernte Unverwundbarkeit:* Die Gesundheit, die jede Heilschwelle liest, hat den gemeldeten Schaden schon abgezogen (Konzept 07, „Der gemeldete Treffer“). Damit gehen
+  beim Krieger Kampfrausch und Äquilibrium und bei jedem Heiler die sofortigen Heilungen im selben Augenblick. Sie landen nach 0,62 s: Von 71 tödlich gemeldeten Treffern auf Tanks kam der
+  Abzug in 49 später als 0,62 s, in 26 später als 0,72 s; bei 22 der 49 fehlten höchstens 25 % der maximalen LP, was Äquilibrium oder eine große Einzelheilung deckt. Die anderen drei Tanks haben
+  keine sofortige große Eigenheilung (Wirktexte: Aurora heilt über Zeit, Clemency hat eine Wirkzeit, Heiliger Quell heilt 400 Potenz); dort bleibt der Heiler.
+- *Warum beim Krieger und Dunkelritter kein kürzeres Mittel,* auch wenn der Überschuss klein ist: The Blackest Night (219 Einsätze), Äquilibrium (130)
   und die LP aus Kampfrausch (140) kommen 0,62 s nach der Aktion an (5. bis 95. Perzentil 0,62 bis 0,67 s); bei Kampfrausch steht nur die
   höhere Maximalgesundheit sofort. Der Treffer kommt im Median nach 0,62 s, bei tödlichen Treffern auf die Gruppe ebenso.
   Im Augenblick der Meldung gedrückt, käme das Mittel in 64 % der tödlichen Treffer rechtzeitig, nach 0,1 s in 31 %, nach
   0,2 s in 22 %; und wer es drückt, dem fehlt für die Unverwundbarkeit die Ausführungssperre von rund 0,6 s. Gegen einen
-  toten Tank, der meist den Kampf kostet, wiegen 240 bis 420 s Abklingzeit weniger. Fängt
+  toten Tank, der meist den Kampf kostet, wiegen 240 bis 300 s Abklingzeit weniger. Fängt
   die Unverwundbarkeit ihn ab, lebt der Tank, unter Living Dead nur, wenn die Heilung in Walking Dead seine maximalen LP
   erreicht (Abschnitt „Living Dead ist ein Zeitproblem, kein Zustandsproblem“); tut sie es nicht, kostet sie nur ihre
-  Abklingzeit für die Zeit nach der Wiederbelebung. Superbolide senkt die LP um die Hälfte der maximalen (Tabelle
-  „Die Abwehr der vier Tanks“); bei einem tödlichen Treffer ist der Unterschied der beiden Wirktexte ohne Belang.
+  Abklingzeit für die Zeit nach der Wiederbelebung.
 - *Wie lange ein Eintrag zählt:* von seinem ersten Sehen, bis das Spiel ihn bestätigt oder die LP seitdem um
   ihn gefallen sind – die zweite Prüfung trägt die Regel auch, wenn die Markierung des Clients (nur durch ClientStructs
   belegt) ausbliebe; ohne sie zählte jeder Treffer ein ganzes Fenster und addierte sich zum nächsten. Jeder LP-Fall gehört
@@ -1452,16 +1486,17 @@ Notschwelle „Use invulnerability below this HP" bleiben, wie sie sind.
 - *Preis:* Ein Fehlauslöser – eine Heilung oder Barriere, die nach der Meldung gewirkt wird und vor dem Zufügen landet –
   verbraucht die Unverwundbarkeit, die der Plan für den nächsten gemessenen tödlichen Tankbuster gewählt hätte. Er wählt
   dann Minderungen, und reichen sie nicht, kommt dieser Treffer ohne. Der Tankwechsel nach einem Tankbuster (Abschnitt
-  „Tankwechsel") rechnet mit der Unverwundbarkeit nur, wenn sie bereit ist, und bleibt davon unberührt. Bei der
-  Revolverklinge kostet ein Fehlauslöser zudem die Hälfte der maximalen LP (Superbolide, englischer Wirktext), die die
-  Heiler füllen müssen.
+  „Tankwechsel") rechnet mit der Unverwundbarkeit nur, wenn sie bereit ist, und bleibt davon unberührt.
 - *Grenzen:* Unter einer Animations- oder Fertigkeitensperre geht nichts; der Druck muss beim Server sein, bevor der
   Schaden zugefügt wird (Median 0,58 s, kürzest 0,18 s), und ob er es ist, sagt erst der nächste Mitschnitt. Nur der
   Spieler: Die Unverwundbarkeit eines Tanks wirkt auf ihn selbst.
 - *Messmittel:* `DefenseTrace.log` schreibt die Entscheidung mit gemeldetem Schaden und LP, und je Sitzung,
   wenn die gemessene längste Wartezeit wächst.
+- *Falsifikation der Teilung:* (1) *Kein Defekt:* Fünf der sechs Treffer unter Heiligem Boden und Meteoritenfall trafen genau um den gemeldeten Wert; beim sechsten kam eine Heilung dazwischen.
+  (2) *Option falsch:* Weitere, noch nicht gemeldete Treffer hielten beide auf – der Tank ist dann schon tot. (3) *Es ändert sich nichts:* beim Krieger und Dunkelritter; für die beiden anderen
+  bleibt die Abklingzeit erhalten.
 - *Universell:* Die Regel steht für die Rolle Tank an einer Stelle; jede Unverwundbarkeit ist die des Jobs
-  (`Invulnerability`). Andere Rollen haben keine Unverwundbarkeit; ihre sofortige Selbstheilung (Second Wind)
+  (`Invulnerability`), und welche beim Zufügen hält, steht dort neben ihr. Andere Rollen haben keine Unverwundbarkeit; ihre sofortige Selbstheilung (Second Wind)
   oder ein eigener Schild kommt so spät an wie bei den Tanks. Was die Heilung der Gruppe aus der Meldung liest, steht in
   Konzept 07, „Der gemeldete Treffer“.
 
@@ -1730,8 +1765,8 @@ auf ihn (Marker, gelisteter Zauber, Vorhersage innerhalb von „Tankbuster mitig
 ab Werk 3 s) und für einen Pull (`TankPullOnPlayer`: mindestens „Use tank mitigation when this many enemies target you" Gegner auf ihm in 3 Yalm, er wird
 getroffen). Je Einwebeplatz fällt die erste passende Fähigkeit in dieser Reihenfolge:
 
-0. Unter **Holmgang** und an der Linie „Use invulnerability below this HP“ (ab Werk 15 %) wartet jede Minderung, bis
-   Holmgang binnen eines GCDs endet; dann geht sie nach der Reihenfolge darunter (A1374). Holmgang hält die LP über 0:
+0. Unter **Holmgang** und an der Linie „Use invulnerability below this HP“ (ab Werk 15 %) wartet jede Minderung der Einzelabwehr, bis
+   Holmgang binnen eines GCDs endet; dann geht sie nach der Reihenfolge darunter („Solange er nicht sterben kann, wartet die Minderung“). Holmgang hält die LP über 0:
    Solange sie am Boden liegen, verschont eine Minderung nichts. Danach steht der Krieger nahe 1 LP im laufenden Schaden,
    und dort braucht er sie.
    - *Im Kampf:* Im Pull fällt er auf 1 LP, Holmgang läuft 10 s. In den letzten 2,5 s gehen Verdammnis und Urimpuls, und
@@ -1744,8 +1779,8 @@ getroffen). Je Einwebeplatz fällt die erste passende Fähigkeit in dieser Reihe
    - *Falsifikation:* *Kein Defekt?* Nur, wenn der Heiler ihn sicher füllt; das ist eine Annahme über andere. *Option
      falsch?* Mit 1 LP tötet ihn auch ein geminderter Treffer, wenn keine Heilung kommt; mit ihr überlebt er eher.
      *Ausgeliefert, und nichts ändert sich?* Ohne offene Einzelabwehr, etwa ohne Pull und ohne Tankbuster.
-1. **Verdammnis/Rachsucht**, dann **Schutzwall** für einen von BossModReborn vorhergesagten Tankbuster, vor allen
-   kurzen (A241). Schutzwall nur, wenn die große Minderung nicht läuft und nicht eben fiel (A243): je Tankbuster eine
+1. **Verdammnis/Rachsucht**, dann **Schutzwall** für einen vorhergesagten, markierten oder gewirkten Tankbuster, vor allen
+   kurzen („Die große Minderung zuerst“). Schutzwall nur, wenn die große Minderung nicht läuft und nicht eben fiel (A243): je Tankbuster eine
    der beiden.
 2. **Abtausch** auf einem Rudel gewöhnlicher Gegner für den Slow, Bosse nicht mitgezählt, mit „Use Arm's Length on a
    pull for its Slow" (ab Werk an; nicht, wenn BossModReborn einen Rückstoß ankündigt, für den er bleiben muss; A236),
@@ -1850,7 +1885,8 @@ vor der Aufhebung (The Balance). Dass Abschütteln auf raidweiten Schaden gehör
 | Einzelheilung, Verdammnis/Rachsucht oder Urimpuls läuft | +2 % Barriere, Heilung für ein Mitglied unter 70 % | bis 15 s −40 % (−30 %) auf ihn, oder Urimpuls' Minderung und Heilung | **wartet**, bis sie enden, auch unter Urinstinkt (K1) |
 | Einzelheilung, Raidwide nach Ende der Barriere und vor neuer Bereitschaft angesagt | Barriere für eine Einzellage | fehlt der Gruppe am Raidwide | **wartet** |
 | Einzelheilung, Kampfrausch läuft | Barriere an der erhöhten Gesundheit, +2 % | Rest von Kampfrausch | frei |
-| Raidwide, Verdammnis läuft, kein Tankbuster vor ihrem Ende | Barriere für alle | Rest von Verdammnis | frei |
+| Raidwide eines Bosses, Verdammnis läuft, kein Tankbuster vor ihrem Ende | Barriere für alle | Rest von Verdammnis | frei |
+| Flächenzauber eines Rudels, Verdammnis/Rachsucht oder Urinstinkt/Urimpuls läuft noch länger als einen GCD | Barriere von 15 % für alle | bis 15 s −40 % (−30 %) gegen jeden Gegner, der auf ihn schlägt | **wartet**; Reflexion geht |
 | Raidwide, Verdammnis läuft **für einen Tankbuster, der vor ihrem Ende landet** | Barriere für alle | 40 % am Tankbuster | **wartet** bis nach dem Tankbuster |
 | ein Mitglied in Gefährdungsklasse 1, oder der gemessene Raidwide brächte eines dorthin | — | — | jede Rückhaltung weicht (`HoldAreaDefense`), außer der nächsten Zeile |
 | gemessener Tankbuster, der Plan braucht Rachsucht/Verdammnis, Urinstinkt/Urimpuls oder Kampfrausch | Barriere für alle | der Tank stirbt nach den Zahlen am Tankbuster | **wartet** auch bei Gefahr für die Gruppe, außer der Raidwide tötet nach den Zahlen einen Heiler oder mehr als ein Mitglied (D2; Abschnitt „Andere Pfade, die dem Plan ein Glied nehmen“, K1) |
@@ -1859,6 +1895,14 @@ Das folgt seinem Kriterium: Wen bringt der Verzicht in ernste Bedrängnis? Am Ra
 er den Rest seiner Minderung, also bekommt die Gruppe sie. Steht ihm ein Tankbuster unter Verdammnis bevor, verlöre er
 40 % an einem möglicherweise tödlichen Treffer; die Gruppe verliert eine Barriere, und gerät sie dadurch in Gefahr,
 weicht die Rückhaltung.
+
+*Im Pull* (`TankPullOnPlayer`, kein Boss im Kampf) geht Verdammnis nur, weil der Verlauf sie braucht („Die Abwehr im Pull“). Nähme Abschütteln sie nach 3 s weg, verlöre er für 12 s 40 % Minderung gegen alle
+Gegner zugleich: Beispiel, sie schlagen ohne Minderung 8 % seiner maximalen LP je Sekunde – dann sind das 38 % gegen eine eigene Barriere von 17 %. Die Gruppe bekommt den Zauber mit
+Reflexion statt mit der Barriere; brächte er ein Mitglied in Gefährdungsklasse 1, weicht die Rückhaltung. Endet der Status binnen eines GCD, geht Abschütteln: Zu verlieren ist dann weniger, als
+die Barriere bringt.
+- *Falsifikation:* (1) *Kein Defekt:* ohne Flächenzauber im Rudel; Rudel in Dungeons wirken aber regelmäßig welche. (2) *Option falsch:* Trifft der Zauber drei Mitglieder hart, zählt die
+  Barriere mehr als seine Minderung – gemessen harte Zauber heben die Rückhaltung über die Gefahr auf, ein ungemessener trifft einmal ohne sie. (3) *Es ändert sich nichts:* unter Stufe 38 (keine Rachsucht) nur
+  mit Urinstinkt, und wo der Verlauf keine große Minderung ruft.
 
 *Gegenpositionen:*
 - In der Einzelheilung wartet die Heilung für ein Mitglied unter 70 % bis zu 15 s. Ein Mitglied in

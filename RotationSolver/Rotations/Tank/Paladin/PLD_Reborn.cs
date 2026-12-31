@@ -252,21 +252,10 @@ public sealed partial class PLD_Reborn : PaladinRotation
 			return true;
 		}
 
-		// If the player has the Hallowed Ground status, don't use any abilities.
-		if (!StatusHelper.PlayerHasStatus(true, StatusID.HallowedGround))
+		// Under Hallowed Ground his own defence waits for its last GCD, and then covers the time after it.
+		if (!MitigationSparesNothing())
 		{
-			// A predicted tankbuster on the player gets its big mitigation first - or Rampart while that one is
-			// spent - ahead of the short ones: the window opens a few seconds before the hit, and with the cheap ones
-			// ahead the big one landed last (trace of 01.10.2026: Damnation 0.7 s before the hit, A241, A243).
-			if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(GuardianPvE.EnoughLevel ? GuardianPvE.ID : SentinelPvE.ID), true, null, GuardianPvE.EnoughLevel ? StatusID.Guardian : StatusID.Sentinel)
-				&& (GuardianPvE.EnoughLevel ? GuardianPvE.CanUse(out act, skipStatusProvideCheck: true) : SentinelPvE.CanUse(out act, skipStatusProvideCheck: true)))
-			{
-				return true;
-			}
-
-			if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf((uint)ActionID.RampartPvE), true, null, StatusID.Rampart)
-				&& RampartTakesPredictedTankbuster(GuardianPvE.EnoughLevel ? GuardianPvE : SentinelPvE, GuardianPvE.EnoughLevel ? StatusID.Guardian : StatusID.Sentinel)
-				&& RampartPvE.CanUse(out act, skipStatusProvideCheck: true))
+			if (BigMitigationForTankbuster(SentinelPvE, StatusID.Sentinel, GuardianPvE, StatusID.Guardian, out act))
 			{
 				return true;
 			}

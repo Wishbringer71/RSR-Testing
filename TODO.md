@@ -30,31 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Große Minderung zuerst: nur mit Vorhersage, und die Zusatzwirkung der ersten vier Sekunden · N
-Ohne BossModReborn-Vorhersage steht bei Marker oder gelistetem Wirken die kurze Minderung vor der großen; fällt sie
-früher als vier Sekunden vor dem Treffer, liegt ihre Zusatzwirkung beim Treffer nicht mehr. Die Sperre der Minderung im
-letzten GCD von Holmgang nennt die reaktiven Pfade und die drei anderen Tanks nicht; welche Zusatzwirkungen die Tabelle
-der Abwehr zählt, steht nicht da.
-Ort: Reihenfolge der Einzelabwehr in den vier Tank-Rotationen, Fenster der Wirk-Erkennung.
-Nächster Schritt: im Loop die Reihenfolge für jeden bekannten Tankbuster ohne Messung fassen.
-Konzept 09, „Einzelabwehr und Gruppenwerkzeug aller Tanks ohne Messung“ und „Krieger: die übrige Abwehr“.
-
-### Gemeldeter tödlicher Treffer: Wirkung der Unverwundbarkeit unbelegt, Lage ohne sie · N
-Dass Heiliger Boden und Meteoritenfall einen schon gemeldeten Treffer abfangen, steht als Tatsache da und ist nach
-demselben Konzept unbelegt; Meteoritenfall halbiert dabei die LP. Ist die Unverwundbarkeit nicht bereit oder nicht
-gelernt, nennt die Regel kein Mittel, obwohl eine sofortige eigene Heilung in der gemessenen Wartezeit landen kann.
-Ort: Regel des gemeldeten Treffers in der Tank-Basis (Bezeichner in Schritt 3 am Code bestimmen).
-Nächster Schritt: Annahme je Job mit Nachsteuerung und Vorhersage führen; die Lage ohne Unverwundbarkeit im Loop regeln.
-Konzept 09, „Ein gemeldeter Treffer, der tötet“.
-
-### Abschütteln im Pull und Waffengang in der Abwechslung · N
-Läuft Verdammnis oder Urimpuls, weil der Verlauf eines Pulls sie brauchte, nimmt Abschütteln an einem Flächenzauber im
-Rudel sie dem Krieger; nur der Tankbuster hält es. Waffengang zählt in der Abwechslung der Gruppenwerkzeuge mit der
-Dauer aus dem Wirktext, obwohl seine Wirkung mit der nächsten Aktion endet: Reflexion wartet dann auf nichts.
-Ort: `WAR_Reborn` (Abschütteln), `TankAreaDefenseStretched`.
-Nächster Schritt: am Code lesen, was gilt, und beide Lagen im Loop regeln.
-Konzept 09, „Krieger: die übrige Abwehr“ und „Reflexion und Gruppenwerkzeug wechseln sich über eine Folge von Raidwides ab“.
-
 ### Reiryu: Benediction, Leichtgruppe, Selbstkorrektur ohne Rückweg · N
 Benediction bleibt zurück, obwohl ein Heiler allein die Frist nur knapp hält; der Rang der Figuren vor Klasse 2 ist nur
 für acht Mitglieder mit zweitem Heiler bilanziert; eine einzige Heilung mit 0 LP nimmt die Art für das Gebiet heraus.

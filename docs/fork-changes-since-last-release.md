@@ -52,6 +52,14 @@ What this release changes in the fight. For the whole distance from upstream, se
   up; "Use Oblation on another party member a tankbuster is aimed at" turns it off.
 - **In a pull your big mitigation waits a little longer.** `Health your mitigation waits for` is 25% by default instead of 30%: in
   a model on the same random runs fewer tanks die, for about 2% more healing GCDs. A value you set yourself stays.
+- **The big mitigation goes first on every tankbuster RSR sees coming.** Without a BossModReborn module, a marker or a listed cast got
+  the short mitigation first and the big one a weave later, sometimes after the hit.
+- **No mitigation while you cannot die.** Under Hallowed Ground and Superbolide, and low under Holmgang or Walking Dead, your own
+  defence waits until the last GCD of it and then covers the hits after it.
+- **Paladin and Gunbreaker keep their invulnerability when it comes too late.** Hallowed Ground and Superbolide do not stop a hit
+  the game has already reported; RSR spent them on it and you fell all the same. Holmgang and Living Dead still go.
+- **Warrior: Shake It Off no longer strips Damnation or Bloodwhetting in a pull** for an area cast that endangers nobody; Reprisal
+  goes instead.
 - **The invulnerability waits for the rest of your defence.** With "Spend only the mitigation a measured tankbuster needs" off,
   it was drawn ahead of a ready mitigation that survives the hit. It now waits until the last GCD before the hit.
 - **A tankbuster marker is not struck off when its enemy dies.** RSR learns markers no hit follows and then no longer defends

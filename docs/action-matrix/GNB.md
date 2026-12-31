@@ -8,7 +8,7 @@ Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nic
 
 ## Nutzung
 
-direkt: 44 · nur gelesen: 1 · ungenutzt: 1
+direkt: 42 · nur gelesen: 3 · ungenutzt: 1
 
 | Stufe | Aktion | Id | Art | Nutzung |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Job | Fated Brand (`FatedBrandPvE`) | 36936 | Ability | direkt |
 | Job | Fated Circle (`FatedCirclePvE`) | 16163 | Weaponskill | direkt |
 | Job | Gnashing Fang (`GnashingFangPvE`) | 16146 | Weaponskill | direkt |
-| Job | Great Nebula (`GreatNebulaPvE`) | 36935 | Ability | direkt |
+| Job | Great Nebula (`GreatNebulaPvE`) | 36935 | Ability | nur gelesen |
 | Job | Heart of Corundum (`HeartOfCorundumPvE`) | 25758 | Ability | direkt |
 | Job | Heart of Light (`HeartOfLightPvE`) | 16160 | Ability | direkt |
 | Job | Heart of Stone (`HeartOfStonePvE`) | 16161 | Ability | direkt |
@@ -46,7 +46,7 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Job | Keen Edge (`KeenEdgePvE`) | 16137 | Weaponskill | direkt |
 | Job | Lightning Shot (`LightningShotPvE`) | 16143 | Weaponskill | direkt |
 | Job | Lion Heart (`LionHeartPvE`) | 36939 | Weaponskill | direkt |
-| Job | Nebula (`NebulaPvE`) | 16148 | Ability | direkt |
+| Job | Nebula (`NebulaPvE`) | 16148 | Ability | nur gelesen |
 | Job | No Mercy (`NoMercyPvE`) | 16138 | Ability | direkt |
 | Job | Noble Blood (`NobleBloodPvE`) | 36938 | Weaponskill | direkt |
 | Job | Reign of Beasts (`ReignOfBeastsPvE`) | 36937 | Weaponskill | direkt |
@@ -200,9 +200,6 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Fated Circle | Regel sperrt vorher | No Mercy |
 | Gnashing Fang | Regel sperrt vorher | Bloodfest |
 | Gnashing Fang | Regel sperrt vorher | No Mercy |
-| Great Nebula | Regel sperrt vorher | Gnashing Fang |
-| Great Nebula | Regel prüft | Nebula |
-| Great Nebula | Regel sperrt vorher | No Mercy |
 | Heart of Corundum | Regel sperrt vorher | Gnashing Fang |
 | Heart of Corundum | Regel prüft | Heart of Stone |
 | Heart of Corundum | Regel sperrt vorher | No Mercy |
@@ -230,9 +227,6 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Lion Heart | Regel prüft | Double Down |
 | Lion Heart | Regel prüft | Gnashing Fang |
 | Lion Heart | Regel sperrt vorher | No Mercy |
-| Nebula | Regel sperrt vorher | Gnashing Fang |
-| Nebula | Regel prüft | Great Nebula |
-| Nebula | Regel sperrt vorher | No Mercy |
 | No Mercy | Regel sperrt vorher | Bloodfest |
 | No Mercy | Regel sperrt vorher | Brutal Shell |
 | No Mercy | Regel sperrt vorher | Burst Strike |
@@ -244,10 +238,6 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Noble Blood | Regel prüft | Double Down |
 | Noble Blood | Regel prüft | Gnashing Fang |
 | Noble Blood | Regel sperrt vorher | No Mercy |
-| Rampart | Regel sperrt vorher | Gnashing Fang |
-| Rampart | Regel prüft | Great Nebula |
-| Rampart | Regel prüft | Nebula |
-| Rampart | Regel sperrt vorher | No Mercy |
 | Reign of Beasts | Regel sperrt vorher | Bloodfest |
 | Reign of Beasts | StatusNeed ReadyToReign | Bloodfest |
 | Reign of Beasts | Regel prüft | Double Down |
@@ -311,4 +301,6 @@ Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der
 Maschinelle Liste; die Bewertung je Eintrag steht im Konzept.
 
 - Continuation (`ContinuationPvE`, Ability): nur gelesen — Behälter: der Knopf wird zu anderen Aktionen
+- Great Nebula (`GreatNebulaPvE`, Ability): nur gelesen
+- Nebula (`NebulaPvE`, Ability): nur gelesen
 - Release Royal Guard (`ReleaseRoyalGuardPvE`, Ability): ungenutzt

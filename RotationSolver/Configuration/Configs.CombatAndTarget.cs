@@ -888,9 +888,9 @@ internal partial class Configs
 
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Use the invulnerability when damage already reported would kill you",
-		Description = "In a fight: when damage the game has already reported on you would kill you, your "
-			+ "invulnerability goes at once, whatever your HP threshold.\nHeals on their way are not counted, so "
-			+ "it can be spent where a heal would have saved you.\nOff: only the HP threshold fires it.",
+		Description = "In a fight: when damage the game has already reported on you would kill you, a Warrior's or Dark "
+			+ "Knight's invulnerability goes at once, whatever your HP threshold.\nA Paladin's and a Gunbreaker's cannot "
+			+ "stop a hit already reported and stay ready.\nOff: only the HP threshold fires it.",
 		Parent = nameof(UseAbility), PvEFilter = JobFilterType.Tank)]
 	private static readonly bool _invulnerabilityAgainstReportedDeath = true;
 

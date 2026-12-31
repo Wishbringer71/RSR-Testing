@@ -411,7 +411,7 @@ die das Warten nicht meldet.
 **Notheilzweig und Schritte vor dem Notfall:** Ist der GCD fällig, fragt `Invoke` den Fähigkeitenpfad nur nach einer
 Heilfähigkeit für ein Mitglied der kritischen Klasse (`EmergencyHealAheadOfGcd`, Konzept 07,
 „Die Notfallheilung zwischen zwei Zaubern“); die Einschiebesperre gilt dafür nicht. Vor `EmergencyAbility` jedes Jobs
-stehen die Unverwundbarkeit gegen einen gemeldeten tödlichen Treffer (Konzept 09, „Ein gemeldeter Treffer, der tötet“)
+stehen Holmgang oder Totenerweckung gegen einen gemeldeten tödlichen Treffer (Konzept 09, „Ein gemeldeter Treffer, der tötet“)
 und das Auslösen einer gelegten Fläche, bevor ein ruhender Gegner hineingeht
 („Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“). Im GCD-Pfad geht `CriticalHealGcd` den Heilslots
 voraus (Konzept 07, „Der Heil-GCD für ein Mitglied der kritischen Klasse“), und `HotAgainstDot` steht hinter allen

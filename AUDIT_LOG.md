@@ -44827,6 +44827,38 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* Mit der Revolverklinge steht im Pull „single defence -> Herz des Korunds #25758“ ohne Namen dahinter, also auf ihm selbst. Nie steht es dort, wenn die Einstellung gespeichert auf „Only use on tankbuster targets …“ steht.
 *Prüfgrad:* Quelltext, Compile, für den Wert der kurzen Minderung das Pull-Modell; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
 
+### A1637 · Große Minderung zuerst bei jedem bekannten Tankbuster; Minderung wartet, solange der Tank nicht sterben kann (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Befund:* (1) Nur eine Vorhersage von BossModReborn stellte die große Minderung vor die kurzen. Kündigte eine Markierung oder ein gelistetes Wirken den Tankbuster an, ging sie bei allen vier Tanks hinter die kurzen, wie vor A241. (2) Die Sperre unter Holmgang gab es nur beim Krieger. Der Paladin sperrte seine Abwehr unter Heiligem Boden bis zum Ablauf, ohne Freigabe im letzten GCD: Der erste Schlag danach traf ihn ohne Minderung. Dunkelritter und Revolverklinge drückten unter Totenerweckung nach dem Fall und Meteoritenfall weiter Minderungen, die nichts verschonten.
+*Umgesetzt:* `BigMitigationForTankbuster` ersetzt die vier kopierten Zweige und gilt auch für Markierung und Wirken. `MitigationSparesNothing` ist die eine Sperre für alle vier, frei im letzten GCD. Hilfe für ein anderes Mitglied geht währenddessen weiter (`NascentFlashForOther`, `HelpForTankbusterTarget`).
+*Beantwortet, nicht geändert:* Die Abwehrtabelle zählt die Zusatzwirkung der ersten 4 s nicht; das steht in Konzept 09 und rechnet zu wenig Schutz, also die sichere Richtung. Die kurze Minderung eigens auf die letzten 4 s zu legen, ist verworfen: Der Gewinn betrifft nur das erste, ungemessene Wirken, und eine Sperre im letzten Einschub nähme die ganze Minderung.
+*Falsifikation:* Konzept 09, „Die große Minderung zuerst“ und „Solange er nicht sterben kann, wartet die Minderung“.
+*Vorhersage:* Vor einem gelisteten Tankbuster ohne BossModReborn-Modul steht die große Minderung in `DefenseTrace.log` vor Urimpuls, Heiligem Schiltron oder Herz des Korunds. Unter Heiligem Boden steht außer im letzten GCD keine Einzelabwehr des Paladins auf sich.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
+### A1638 · Gemeldeter tödlicher Treffer: nur Holmgang und Totenerweckung halten ihn auf (31.12.2026)
+
+*Anlass:* offener Punkt im TODO: Dass alle vier Unverwundbarkeiten einen schon gemeldeten Treffer abfangen, stand als Tatsache da und war an anderer Stelle desselben Konzepts unbelegt.
+*Gemessen (29 Mitschnitte, 01.–24.12.2026, jeder Treffer mit Meldung vor und Abzug nach dem Druck):* Holmgang ließ bei zwei tödlichen Treffern 1 LP stehen. Heiliger Boden (2) und Meteoritenfall (4) ließen jeden Treffer durch, fünf davon messbar genau um den gemeldeten Wert, der größte 165.954. Für Totenerweckung gibt es keinen tödlichen Fall; ihr Wirktext sagt es.
+*Defekt:* RSR verbrauchte beim Paladin 420 s und bei der Revolverklinge 360 s Abklingzeit für einen Tank, der trotzdem fiel.
+*Umgesetzt:* Die Regel gilt nur noch für Holmgang und Totenerweckung; Einstellungstext und sechs Übersetzungen sagen es.
+*Lage ohne Unverwundbarkeit:* Die Heilschwellen lesen die Gesundheit schon nach Abzug des gemeldeten Schadens; Kampfrausch, Äquilibrium und die sofortigen Heilungen der Heiler gehen also mit der Meldung. Von 71 tödlich gemeldeten Treffern auf Tanks kam der Abzug in 49 später als die 0,62 s, die eine Heilung braucht. Eine weitere Regel ist nicht nötig.
+*Eigener Fehler:* A617 kannte BossModReborns Einteilung (nur Holmgang und Totenerweckung) und verwarf sie ohne Messung (C307).
+*Falsifikation:* Konzept 09, „Ein gemeldeter Treffer, der tötet“.
+*Vorhersage:* Beim Paladin und der Revolverklinge steht in `DefenseTrace.log` keine Entscheidung „reported damage … reaches your … HP before it lands“ mehr; beim Krieger folgt auf sie im Mitschnitt 1 LP statt eines Todes.
+*Prüfgrad:* Messung an Mitschnitten, Quelltext, Compile; die neue Fassung im Spiel nicht beobachtet.
+
+### A1639 · Abschütteln im Pull, Waffengang in der Abwechslung (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Defekt:* Wirkte ein Gegner im Rudel einen Flächenzauber, nahm Abschütteln dem Krieger die laufende Verdammnis oder den Urimpuls, die der Verlauf des Pulls gerufen hatte. Nur ein Tankbuster hielt es zurück.
+*Umgesetzt:* In einem Pull ohne Boss wartet es, solange eine der Minderungen noch länger als einen GCD läuft; Reflexion geht. Bei Gefahr für ein Mitglied weicht die Rückhaltung.
+*Widerlegt:* „Waffengang zählt mit 18 s, obwohl er mit der nächsten Aktion endet“: Die Abwechslung liest den Status des Spielers mit dem Namen der Aktion (Status 1175) und endet einen GCD nach dem Druck, sobald er fehlt. Konzept 09 sagt es jetzt.
+*Falsifikation:* Konzept 09, „Krieger: die übrige Abwehr“, Punkt 6.
+*Vorhersage:* In einem Pull als Krieger steht keine Entscheidung mit Abschütteln, solange Verdammnis noch länger als einen GCD läuft, außer nach einer Zeile, dass ein Mitglied in Gefahr ist.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -45288,3 +45320,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C304 | A1598 und Konzept 24, „Speicher“ (Stand 0082529d2): Der Speicher der Fensterschriften „wächst nicht mit der Spielzeit; es ist ein Sockel, kein Leck“ | Widerrufen in A1600: nur am Quelltext hergeleitet, nicht gemessen; Upstream nennt die Stelle ein Leck und berichtet von steigendem Verbrauch. Damit entfällt das zweite Argument gegen RSR als Ursache des Einfrierens; das erste (so seit dem 14.12.2026) bleibt. |
 | C305 | Die Arznei gewinnt an früherer Stelle der Kette nichts, was zählt: 30 s decken das 20-s-Fenster auch einige Einwebungen später (A497) | Widerrufen in A1625: Sie decken nur den Rest des Fensters; die GCDs davor bleiben ohne Tinktur, und die Zeit am Ende liegt außerhalb der Verstärker. |
 | C306 | Bewegung spielt für die Wiederbelebung mit Spontaneität keine Rolle; Verraise geht mit zurückgelegtem Swiftcast auch im Laufen (Konzept 11) | Widerrufen in A1628 und A1630: RSR fragte die Wiederbelebung vor dem Druck mit ihrer Wirkzeit, und die Frage scheiterte im Laufen; Verraise verlangte Dualcast. |
+| C307 | Holmgang, Living Dead, Hallowed Ground und Superbolide fangen einen Treffer ab, den das Spiel schon gemeldet hat (A617, Konzept 09) | Widerrufen in A1638: An sechs Treffern gemessen, lassen Heiliger Boden und Meteoritenfall ihn durch; Holmgang hält ihn (zwei Treffer), Totenerweckung nach ihrem Wirktext |

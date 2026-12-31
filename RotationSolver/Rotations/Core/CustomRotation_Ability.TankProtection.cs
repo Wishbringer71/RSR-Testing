@@ -67,12 +67,15 @@ public partial class CustomRotation
 	/// Concept 09, "Ein gemeldeter Treffer, der tötet" (A617): the damage the game has reported on the tank and not yet
 	/// taken (<see cref="ReportedDamage"/>), which is what his barrier leaves of it, reaches his HP - his invulnerability goes now, in the moment between
 	/// the report and the damage, ahead of every other emergency action. Heals on their way are not counted: a heal that
-	/// lands after the hit saves nobody.
+	/// lands after the hit saves nobody. Only Holmgang and Living Dead, which keep the health above zero when the damage lands:
+	/// Hallowed Ground and Superbolide let every hit through that was reported before their press (measured on six hits,
+	/// A1638) and would be spent on a tank who falls all the same.
 	/// </summary>
 	private bool InvulnerabilityAgainstReportedDeath(out IAction? act)
 	{
 		act = null;
 		if (!Service.Config.InvulnerabilityAgainstReportedDeath || DataCenter.Role != JobRole.Tank || Invulnerability is not { } invulnerability
+			|| (ActionID)invulnerability.ID is not (ActionID.HolmgangPvE or ActionID.LivingDeadPvE)
 			|| Player is not { } player || player.IsDead)
 		{
 			return false;

@@ -8,7 +8,7 @@ Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nic
 
 ## Nutzung
 
-direkt: 40 · ungenutzt: 1
+direkt: 38 · nur gelesen: 2 · ungenutzt: 1
 
 | Stufe | Aktion | Id | Art | Nutzung |
 |---|---|---|---|---|
@@ -23,7 +23,7 @@ direkt: 40 · ungenutzt: 1
 | Job | Berserk (`BerserkPvE`) | 38 | Ability | direkt |
 | Job | Bloodwhetting (`BloodwhettingPvE`) | 25751 | Ability | direkt |
 | Job | Chaotic Cyclone (`ChaoticCyclonePvE`) | 16463 | Weaponskill | direkt |
-| Job | Damnation (`DamnationPvE`) | 36923 | Ability | direkt |
+| Job | Damnation (`DamnationPvE`) | 36923 | Ability | nur gelesen |
 | Job | Decimate (`DecimatePvE`) | 3550 | Weaponskill | direkt |
 | Job | Defiance (`DefiancePvE`) | 48 | Ability | direkt |
 | Job | Equilibrium (`EquilibriumPvE`) | 3552 | Ability | direkt |
@@ -52,7 +52,7 @@ direkt: 40 · ungenutzt: 1
 | Job | Thrill of Battle (`ThrillOfBattlePvE`) | 40 | Ability | direkt |
 | Job | Tomahawk (`TomahawkPvE`) | 46 | Weaponskill | direkt |
 | Job | Upheaval (`UpheavalPvE`) | 7387 | Ability | direkt |
-| Job | Vengeance (`VengeancePvE`) | 44 | Ability | direkt |
+| Job | Vengeance (`VengeancePvE`) | 44 | Ability | nur gelesen |
 
 ## Beziehungen
 
@@ -96,7 +96,6 @@ direkt: 40 · ungenutzt: 1
 | Berserk | Regel prüft | Inner Release |
 | Berserk | Regel prüft | Storm's Eye |
 | Chaotic Cyclone | Regel prüft | Inner Chaos |
-| Damnation | Regel prüft | Vengeance |
 | Decimate | Regel prüft | Fell Cleave |
 | Decimate | Regel sperrt vorher | Primal Rend |
 | Decimate | Regel prüft | Storm's Eye |
@@ -120,8 +119,6 @@ direkt: 40 · ungenutzt: 1
 | Overpower | Regel sperrt vorher | Primal Rend |
 | Primal Rend | StatusNeed PrimalRendReady | Inner Release |
 | Primal Ruination | Regel sperrt vorher | Primal Rend |
-| Rampart | Regel prüft | Damnation |
-| Rampart | Regel prüft | Vengeance |
 | Reprisal | Regel sperrt vorher | Shake It Off |
 | Steel Cyclone | Regel prüft | Decimate |
 | Steel Cyclone | Regel prüft | Inner Beast |
@@ -133,7 +130,6 @@ direkt: 40 · ungenutzt: 1
 | Storm's Path | Regel sperrt vorher | Primal Rend |
 | Tomahawk | Regel sperrt vorher | Primal Rend |
 | Upheaval | StatusNeed SurgingTempest | Storm's Eye |
-| Vengeance | Regel prüft | Damnation |
 
 ## Wechselwirkungen und Zeit
 
@@ -182,4 +178,6 @@ Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der
 
 Maschinelle Liste; die Bewertung je Eintrag steht im Konzept.
 
+- Damnation (`DamnationPvE`, Ability): nur gelesen
 - Release Defiance (`ReleaseDefiancePvE`, Ability): ungenutzt
+- Vengeance (`VengeancePvE`, Ability): nur gelesen

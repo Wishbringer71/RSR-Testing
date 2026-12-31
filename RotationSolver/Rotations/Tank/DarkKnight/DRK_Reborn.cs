@@ -350,18 +350,13 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	[RotationDesc(ActionID.OblationPvE, ActionID.ArmsLengthPvE, ActionID.TheBlackestNightPvE, ActionID.DarkMindPvE, ActionID.ShadowWallPvE, ActionID.ShadowedVigilPvE, ActionID.RampartPvE, ActionID.ReprisalPvE)]
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		// A predicted tankbuster on the player gets its big mitigation first - or Rampart while that one is
-		// spent - ahead of the short ones: the window opens a few seconds before the hit, and with the cheap ones
-		// ahead the big one landed last (trace of 01.10.2026: Damnation 0.7 s before the hit, A241, A243).
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(ShadowedVigilPvE.EnoughLevel ? ShadowedVigilPvE.ID : ShadowWallPvE.ID), true, null, ShadowedVigilPvE.EnoughLevel ? StatusID.ShadowedVigil : StatusID.ShadowWall)
-			&& (ShadowedVigilPvE.EnoughLevel ? ShadowedVigilPvE.CanUse(out act, skipStatusProvideCheck: true) : ShadowWallPvE.CanUse(out act, skipStatusProvideCheck: true)))
+		// Under Walking Dead at the line a mitigation spares nothing; help for another member goes on.
+		if (MitigationSparesNothing())
 		{
-			return true;
+			return HelpForTankbusterTarget(out act);
 		}
 
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf((uint)ActionID.RampartPvE), true, null, StatusID.Rampart)
-			&& RampartTakesPredictedTankbuster(ShadowedVigilPvE.EnoughLevel ? ShadowedVigilPvE : ShadowWallPvE, ShadowedVigilPvE.EnoughLevel ? StatusID.ShadowedVigil : StatusID.ShadowWall)
-			&& RampartPvE.CanUse(out act, skipStatusProvideCheck: true))
+		if (BigMitigationForTankbuster(ShadowWallPvE, StatusID.ShadowWall, ShadowedVigilPvE, StatusID.ShadowedVigil, out act))
 		{
 			return true;
 		}
@@ -430,16 +425,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 
-		// On another member a tankbuster is aimed at, after his own defence and the barrier on himself (concept 09,
-		// "Hilfe für das Ziel eines Tankbusters"). The Balance: a tankbuster in a raid or trial almost never fails to
-		// break it, and the break refunds the MP as Dark Arts.
-		if (BlackestNightOnTankbusterTarget && HelpTankbusterTarget(TheBlackestNightPvE, out act))
-		{
-			return true;
-		}
-
-		// Behind the barrier, or where it cannot go. Without usedUp it waits for both charges: the last one is his own (A1636).
-		if (OblationOnTankbusterTarget && HelpTankbusterTarget(OblationPvE, out act))
+		if (HelpForTankbusterTarget(out act))
 		{
 			return true;
 		}
