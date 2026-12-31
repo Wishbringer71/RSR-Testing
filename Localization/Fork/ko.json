@@ -2670,5 +2670,7 @@
   "Use Intervention on another party member a tankbuster is aimed at": "탱크버스터의 대상인 다른 파티원에게 중재 사용",
   "In a fight: Intervention goes on the member a tankbuster is aimed at, mostly the other tank.\nIt costs 50 Oath Gauge, which Holy Sheltron also needs; your own defence goes first.": "전투 중: 탱크버스터의 대상인 파티원, 대개 다른 탱커에게 중재를 사용합니다.\n신성한 방벽에도 필요한 충의 50을 소비합니다. 자신의 방어가 우선입니다.",
   "Use Oblation on another party member a tankbuster is aimed at": "탱크버스터의 대상인 다른 파티원에게 헌신 사용",
-  "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "전투 중: 탱크버스터의 대상인 파티원에게 흑야를 쓸 수 없을 때, 또는 흑야와 함께 헌신을 사용합니다.\n충전이 모두 찼을 때만 사용하며, 마지막 하나는 자신을 위해 남깁니다."
+  "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "전투 중: 탱크버스터의 대상인 파티원에게 흑야를 쓸 수 없을 때, 또는 흑야와 함께 헌신을 사용합니다.\n충전이 모두 찼을 때만 사용하며, 마지막 하나는 자신을 위해 남깁니다.",
+  "Use Apokalypsis where it deals more than what it holds back": "묵시록이 붙잡아 두는 것보다 피해가 큰 곳에서 사용",
+  "In a fight: Apokalypsis goes on enemies in a line, or as the last action before Waning Nocturne, while you stand still.\nNot while an area hit is announced. Moving ends it.\nOff: Being Mortal takes the recast they share.": "전투 중: 제자리에 서 있는 동안 일직선상의 적에게, 또는 달의 피리 이후 행동 불가 직전의 마지막 기술로 묵시록을 사용합니다.\n광역 공격이 예고된 동안에는 쓰지 않습니다. 움직이면 끝납니다.\n꺼짐: 공유하는 재사용 대기시간은 죽어야 할 운명이 사용합니다."
 }

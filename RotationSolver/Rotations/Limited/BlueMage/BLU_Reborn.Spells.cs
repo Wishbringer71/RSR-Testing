@@ -167,11 +167,6 @@ public sealed partial class BLU_Reborn
 			return true;
 		}
 
-		if (!WaitsForFlute(BeingMortalPvE) && BeingMortalPvE.CanUse(out act))
-		{
-			return true;
-		}
-
 		// Peripheral Synthesis deals 400 instead of 220 when it puts Lightheaded on its target, and Mustard Bomb burns a
 		// Lightheaded target for 15 s. Repeated use wears Lightheaded off until the target is immune for a while: it goes only
 		// on a target without Lightheaded on which its last hit landed it (concept 01, Synergien, A508). Unconditioned it

@@ -256,6 +256,11 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Dark Knight below level 90: Edge of Shadow or Darkness is used in the burst.** The condition asked for Shadowbringer and
   Living Shadow at levels that do not have them.
 - **Blue Mage: Whistle and Tingle go only with an enemy in Triple Trident's reach.** From afar both ran out unused.
+- **Blue Mage: Apokalypsis is used, and Phantom Flurry no longer blocks your burst.** Both hit once a second while you stand, and one begun in Waxing Nocturne
+  keeps its raised damage to the last tick. One of them now closes the Moon Flute window and runs on into Waning, where nothing else could go. Outside
+  the window Apokalypsis goes where it deals more than Being Mortal and the spells it holds back, mostly on two or more enemies in a line. Phantom Flurry goes
+  after your other abilities instead of among the first. New option, on by default: `Use Apokalypsis where it deals more than what it holds back`.
+- **Blue Mage: Being Mortal no longer delays a spell.** RSR pressed this ability in place of a GCD; now it goes between two.
 - **Tanks: an enemy on a healer or damage dealer is fetched at any distance while Provoke is on cooldown.** Shield Lob,
   Tomahawk and Lightning Shot skipped an enemy within 3 yalms. The area combo now goes first where it reaches that enemy,
   and nothing more goes to it once you lead its enmity: then a mechanic holds it, not enmity.

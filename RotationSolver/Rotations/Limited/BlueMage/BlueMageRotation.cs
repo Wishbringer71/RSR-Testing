@@ -1430,10 +1430,11 @@ public partial class BlueMageRotation
 
 	static partial void ModifyApokalypsisPvE(ref ActionSetting setting)
 	{
-		//Need data
 		setting.AttackTypeOverride = AttackType.Magic;
 		setting.AspectOverride = Aspect.Unaspected;
 		setting.IsFriendly = false;
+		setting.ActionCheck = () => !IsMoving;
+		setting.StatusProvide = [StatusID.Apokalypsis];
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,

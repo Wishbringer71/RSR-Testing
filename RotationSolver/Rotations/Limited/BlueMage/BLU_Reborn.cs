@@ -34,6 +34,11 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 			+ "in danger, and before an announced raidwide or tankbuster.\nOff: only its damage value decides.")]
 	public bool MoonFluteOnlyWhenSafe { get; set; } = true;
 
+	[RotationConfig(CombatType.PvE, Name = "Use Apokalypsis where it deals more than what it holds back",
+		Tooltip = "In a fight: Apokalypsis goes on enemies in a line, or as the last action before Waning Nocturne, while you stand still.\n"
+			+ "Not while an area hit is announced. Moving ends it.\nOff: Being Mortal takes the recast they share.")]
+	public bool UseApokalypsis { get; set; } = true;
+
 	[RotationConfig(CombatType.PvE, Name = "Improve the Blue Mage set from your learned spells",
 		Tooltip = "In a fight: out of combat, RSR fills free slots and unused fillers of your active set with "
 			+ "learned spells it can cast, like Sonic Boom.\nOnce you change the set yourself, RSR leaves it "
@@ -129,6 +134,18 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 			return true;
 		}
 
+		// The second use ends the channel, so it goes before any other ability would (concept 01, "Kanäle: Phantomhast und
+		// Apokalypsis", A1683).
+		if (PhantomFlurryPvE_23289.CanUse(out act) && StatusHelper.PlayerWillStatusEnd(1, true, StatusID.PhantomFlurry))
+		{
+			return true;
+		}
+
+		if (WaxingIsClosing && (UseApokalypsisNow(out act) || UseBeingMortal(out act) || PhantomFlurryPvE.CanUse(out act)))
+		{
+			return true;
+		}
+
 		// Each ability waits for a planned Moon Flute on its own account (concept 01, "Der Burst wartet", A1511).
 		if (!WaitsForFlute(SurpanakhaPvE) && SurpanakhaPvE.Cooldown.CurrentCharges == SurpanakhaPvE.Cooldown.MaxCharges && SurpanakhaPvE.CanUse(out act, usedUp: true))
 		{
@@ -136,16 +153,6 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 		}
 
 		if (!WaitsForFlute(SeaShantyPvE) && SeaShantyPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if (PhantomFlurryPvE_23289.CanUse(out act) && StatusHelper.PlayerWillStatusEnd(1, true, StatusID.PhantomFlurry))
-		{
-			return true;
-		}
-
-		if (!WaitsForFlute(PhantomFlurryPvE) && PhantomFlurryPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -196,6 +203,11 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 		}
 
 		if (!WaitsForFlute(NightbloomPvE) && NightbloomPvE.CanUse(out act))
+		{
+			return true;
+		}
+
+		if (UseApokalypsisNow(out act) || UseBeingMortal(out act) || UsePhantomFlurry(out act))
 		{
 			return true;
 		}

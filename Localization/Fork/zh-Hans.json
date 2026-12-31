@@ -1930,5 +1930,7 @@
   "Use Intervention on another party member a tankbuster is aimed at": "对被坦克死刑瞄准的其他队员使用干预",
   "In a fight: Intervention goes on the member a tankbuster is aimed at, mostly the other tank.\nIt costs 50 Oath Gauge, which Holy Sheltron also needs; your own defence goes first.": "战斗中：对被坦克死刑瞄准的队员（多为另一名坦克）使用干预。\n会消耗 50 点忠义，而圣盾阵也需要忠义；你自己的防御优先。",
   "Use Oblation on another party member a tankbuster is aimed at": "对被坦克死刑瞄准的其他队员使用献奉",
-  "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "战斗中：当至黑之夜无法使用时，或与其一起，对被坦克死刑瞄准的队员使用献奉。\n仅在两层充能都满时使用；最后一层留给你自己。"
+  "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "战斗中：当至黑之夜无法使用时，或与其一起，对被坦克死刑瞄准的队员使用献奉。\n仅在两层充能都满时使用；最后一层留给你自己。",
+  "Use Apokalypsis where it deals more than what it holds back": "在启示录的伤害高于其所耽搁的技能时使用",
+  "In a fight: Apokalypsis goes on enemies in a line, or as the last action before Waning Nocturne, while you stand still.\nNot while an area hit is announced. Moving ends it.\nOff: Being Mortal takes the recast they share.": "战斗中：站定时，对一条直线上的敌人使用启示录，或作为月之笛后无法行动阶段前的最后一个技能使用。\n有预告的范围攻击时不使用。移动会使其结束。\n关闭：共享的冷却时间由终有一死使用。"
 }

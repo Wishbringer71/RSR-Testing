@@ -45335,6 +45335,21 @@ einem Modul Tankbuster und in sechs Kleinvieh, traf 238-mal; er blieb deshalb dr
 *Prüfgrad:* Selbsttest, Aktionsblatt, Mitschnitte, Compile; die Abwehr auf einen der neuen Einträge ist im Spiel nicht beobachtet.
 *Vorhersage:* In einem Lauf in Kreszentia nennt `DefenseTrace.log` „area cast landed“ mit einer der neuen Ids (`predictions/2026-12-31.json`, `crescent-raidwides-of-bossmod-modules-are-listed`).
 
+### A1683 · Blaumagier: Apokalypsis nach Wert, Phantomhast am Ende von Waxing (31.12.2026)
+
+*Anlass:* `TODO.md`, „Blaumagier: Apokalypsis“: Der Punkt wartete seit A944 auf einen Mitschnitt für den Tickabstand.
+*Gemessen (öffentliche FFLogs-Berichte):* Beide Kanäle treffen im Sekundentakt: Phantomhast fünfmal in 5 s, Apokalypsis neun- bis elfmal in 10 s, jeden Gegner gleich (Median ohne kritische Treffer 1.743 gegen 2.467 der Schallwelle: 140 zu 210).
+Von 20 Läufen von Apokalypsis, die Waning erreichten, liefen elf die vollen 10 s. Bei Phantomhast über das Ende von Waxing fiel in keinem von sechs Läufen die Höhe der Ticks um das Drittel, das der Zuschlag ausmacht.
+*Defekte:* RSR drückte Apokalypsis nie. Phantomhast ging als dritte Fähigkeit und hielt mitten in Waxing 5 s alle anderen auf. Der zweite Druck stand hinter Surpanakha und Pitsche, patsche, die den Kanal vorher beenden konnten. Sterblichkeit,
+eine Fähigkeit, stand unter den Zaubern mit GCD und verschob je Einsatz den nächsten.
+*Geändert:* `BlueMageRotation.Channels.cs` und `BLU_Reborn.Channels.cs`: am Ende von Waxing Apokalypsis, sonst Sterblichkeit und Phantomhast; außerhalb Apokalypsis nur, wo ihre Ticks mehr bringen als Sterblichkeit, Füllzauber und
+wartende Zauber; Phantomhast als letzte der Fähigkeiten. Das Fenster der Mondflöte und der Setverbesserer zählen beide mit ihren Ticks. Option „Use Apokalypsis where it deals more than what it holds back“, ab Werk an.
+*Modell:* `moon_flute_model.py` mit den Ticks von Phantomhast: geplantes gegen erstes lohnendes Fenster 4,8 % statt 5,9 % im Mittel mit ganzem Set, weil auch das erste Fenster nun mehr enthält; gegen keine Flöte 16,1 % statt 14,9 %.
+*Abwägung, Gegenthesen, Preis:* Konzept 01, „Kanäle: Phantomhast und Apokalypsis“.
+*Prüfgrad:* Messung an FFLogs, Modell, Compile; RSRs eigener Einsatz ist im Spiel nicht beobachtet.
+*Vorhersage:* `DefenseTrace.log` nennt „ApokalypsisPvE ended after“ mit mindestens 6 s, sobald ein Blaumagier sie im Set hat (`predictions/2026-12-31.json`, `apokalypsis-runs-long-enough-to-beat-being-mortal`); kürzere Läufe zeigen, dass die Regel
+zu oft in Bewegung hinein drückt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

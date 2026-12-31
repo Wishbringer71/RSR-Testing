@@ -243,6 +243,12 @@ public partial class BlueMageRotation
 			return false;
 		}
 
+		if (IsDamageChannel(action))
+		{
+			potency = ChannelPotency(action);
+			return potency > 0f;
+		}
+
 		if (action.ID == MatraMagicPvE.ID)
 		{
 			potency = MatraPotency;

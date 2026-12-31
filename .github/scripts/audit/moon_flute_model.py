@@ -10,7 +10,8 @@ the effect texts (Action sheet). Moon Flute raises damage by 50 % for 15 s, then
          stand still in Waning priced by their potency per second of recast, a later start by the share of a cycle it costs;
          a spell waits only while the wait is shorter than the raise times its recast
 
-Left out: critical hits, movement, raid buffs, more than one enemy, the ticks of Phantom Flurry's channel (first potency only). Run: moon_flute_model.py [--self-test]
+Left out: critical hits, movement, raid buffs, more than one enemy, Phantom Flurry's second use (its five ticks count: the
+channel runs on past the end of Waxing at no GCD). Run: moon_flute_model.py [--self-test]
 """
 import sys
 
@@ -19,7 +20,7 @@ GCD, FILLER, WAXING, WANING, RAISE = 2.5, 210.0, 15.0, 15.0, 0.5
 SPELLS = {
     "Quasar": (60, 300, 300, 0), "Shock Strike": (60, 400, 400, 0), "Feather Rain": (30, 220, 300, 0),
     "Glass Dance": (90, 350, 350, 0), "Nightbloom": (120, 400, 1900, 0), "Sea Shanty": (120, 500, 500, 0),
-    "Being Mortal": (120, 800, 800, 0), "Surpanakha": (120, 800, 1400, 0), "Phantom Flurry": (120, 200, 200, 0),
+    "Being Mortal": (120, 800, 800, 0), "Surpanakha": (120, 800, 1400, 0), "Phantom Flurry": (120, 200, 1000, 0),
     "The Rose of Destruction": (30, 400, 400, 1), "Matra Magic": (120, 50, 1200, 2), "Triple Trident": (90, 150, 1350, 3),
     "Winged Reprobation": (90, 300, 1300, 4),
 }

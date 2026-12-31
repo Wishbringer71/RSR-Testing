@@ -7559,7 +7559,8 @@ Kanal, der mit einer weiteren Aktion endet und dessen Nutzen bis zu seinem Ende 
   drückt, geht durch.
 - *Gegenthese 2 – RSR steht 10 s still:* Für Chelonian Gate ohne Gegner im Strahl hält RSR nichts zurück, was die Gruppe
   schützt; liegen bleiben nur Schaden und Unterstützung ohne Sicherheitsweg. Das wählte er mit dem Druck.
-- *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* RSR wirkt beide nicht selbst; wer sie nie drückt, merkt nichts.
+- *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Chelonian Gate wirkt RSR vor einem Tankbuster, Apokalypsis nach
+  eigenem Wert (Konzept 01, „Kanäle: Phantomhast und Apokalypsis“); die Haltung gilt dort ebenso wie beim Druck des Spielers.
 - *Messung:* `DefenseTrace.log` schreibt bei jedem Ende eines solchen Kanals, wie lange er lief, die letzte Aktion und
   ob der Spieler sich bewegte.
 

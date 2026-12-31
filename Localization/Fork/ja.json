@@ -2670,5 +2670,7 @@
   "Use Intervention on another party member a tankbuster is aimed at": "タンク強攻撃に狙われた他のパーティメンバーにインターベンションを使う",
   "In a fight: Intervention goes on the member a tankbuster is aimed at, mostly the other tank.\nIt costs 50 Oath Gauge, which Holy Sheltron also needs; your own defence goes first.": "実戦での動作：タンク強攻撃に狙われたメンバー（多くはもう1人のタンク）にインターベンションを使います。\nホーリーシェルトロンにも必要なオウスゲージを50消費します。自分の防御を優先します。",
   "Use Oblation on another party member a tankbuster is aimed at": "タンク強攻撃に狙われた他のパーティメンバーにオブレーションを使う",
-  "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "実戦での動作：タンク強攻撃に狙われたメンバーに、ブラックナイトが使えないとき、またはそれに加えてオブレーションを使います。\nチャージが2つあるときだけ使い、最後の1つは自分用に残します。"
+  "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "実戦での動作：タンク強攻撃に狙われたメンバーに、ブラックナイトが使えないとき、またはそれに加えてオブレーションを使います。\nチャージが2つあるときだけ使い、最後の1つは自分用に残します。",
+  "Use Apokalypsis where it deals more than what it holds back": "アポカリュプシスを、止めておく分よりダメージが大きい場面で使う",
+  "In a fight: Apokalypsis goes on enemies in a line, or as the last action before Waning Nocturne, while you stand still.\nNot while an area hit is announced. Moving ends it.\nOff: Being Mortal takes the recast they share.": "実戦での動作：静止している間、一直線上の敵に、または月の笛の後の行動不能前の最後のアクションとしてアポカリュプシスを使います。\n範囲攻撃が予告されている間は使いません。移動すると終わります。\nオフ：共有リキャストは死すべき定めが使います。"
 }

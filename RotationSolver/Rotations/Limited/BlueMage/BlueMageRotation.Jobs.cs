@@ -559,10 +559,15 @@ public partial class BlueMageRotation
 	{
 		var recast = action.Cooldown.RecastTimeOneChargeRaw * action.Cooldown.MaxCharges;
 		_ = TryFiller(out var filler, out _);
-		return action.Setting.IsFriendly || action.Cooldown.RecastTimeOneChargeRaw <= WeaponTotal
-			|| !TryWindowPotency(action, filler, out var potency, out var gcds)
-			? 0f
-			: Math.Max(0f, potency - (gcds * filler)) / recast;
+		if (action.Setting.IsFriendly || action.Cooldown.RecastTimeOneChargeRaw <= WeaponTotal
+			|| !TryWindowPotency(action, filler, out var potency, out var gcds))
+		{
+			return 0f;
+		}
+
+		// Over a long fight a channel holds the fillers of its length back; at the end of Waxing it costs none.
+		var taken = IsDamageChannel(action) && ActionTooltip.TryStatedDuration(action.ID, out var lasts) ? lasts / WeaponTotal : gcds;
+		return Math.Max(0f, potency - (taken * filler)) / recast;
 	}
 
 	private static readonly HashSet<uint> _setLeftOut = [];

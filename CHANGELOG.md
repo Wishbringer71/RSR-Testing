@@ -20,6 +20,11 @@ are not reconstructed here.
 `CustomRotation.LastNextGCDChange`, `ActionRec.UsedTime`, `DamageRec.ReceiveTime`, `NextAct.DeadTime`, `TimelineExport.ExportedAt` and every other `DateTime` carry
 UTC. `CustomRotation.SecondsSinceLastNextGCDChange` returns what it did. Compare a time with `DateTime.UtcNow`; the build bans `DateTime.Now`, `DateTime.Today` and `DateTimeOffset.Now`.
 
+### Changed in RotationSolver: `ApokalypsisPvE` asks for a player who stands
+
+`BlueMageRotation.ApokalypsisPvE` cannot be used while the player moves, as `PhantomFlurryPvE`: a step ends the channel. It is not offered again
+while its own effect runs.
+
 ### Changed in RotationSolver: a dispel asks the game which benefit can be removed
 
 `OccultDispelPvE`, `QuellingWavePvE` and `EerieSoundwavePvE` go to an enemy carrying a benefit the status sheet marks as removable. They no longer

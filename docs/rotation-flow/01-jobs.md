@@ -2384,16 +2384,8 @@ Abklingzeiten aus dem Blatt (xivapi v2, 20.11.2026).
   - Eichelbombe (11392): Schlaf auf Ziel und Umgebung; der erste Treffer weckt, und RSR plant keine Kontrolle (Konzept
     14, „Antwort“, Zeile „Hilfsaktionen“). Schlaf (25880) dagegen nutzt RSR zentral, um einen gegnerischen Zauber zu
     stoppen (`StopEnemyCast`, A944).
-- *Offen:* Apokalypsis (34581), ein Kanal für 140 Schaden über Zeit in einer Linie, 10 s, 120 s Abklingzeit, teilt sie
-  mit Sterblichkeit (34582, 800 auf das erste Ziel, ohne Wirkzeit; RSR nutzt sie). Der Preis ist deshalb ein Einsatz von
-  Sterblichkeit und die GCDs des Kanals. Auf ein Ziel außerhalb des Mondflöten-Fensters schlägt er Sterblichkeit mit
-  vier Füllzaubern (800 + 4 × 210 = 1640) selbst bei einem Tick je Sekunde nicht (10 × 140 = 1400). Offen sind nur der
-  Einsatz als letzte Aktion in Waxing, wenn der Kanal in Waning weiterläuft und die GCDs nichts kosten (Blue Academy:
-  Phantomhast in geraden, Apokalypsis in ungeraden Fenstern), und eine Linie mit mehreren Gegnern. Beides hängt an
-  seinem Tickabstand, den weder Text noch Blatt nennen (weiß nicht; der Simulator XIV in the Shell, 573e6ac, rechnet 140
-  je Sekunde, eine Werkzeugquelle, am Spiel unbelegt, A1005); RSR drückt ihn nicht, hält ihn aber, wenn der Spieler ihn
-  drückt (Konzept 03, „Kanäle halten, solange sie nützen“). Warten auf einen Mitschnitt: TODO,
-  „Blaumagier: Apokalypsis“.
+- *Apokalypsis und Sterblichkeit* teilen 120 s Abklingzeit; welche der beiden geht, steht unter „Kanäle: Phantomhast und
+  Apokalypsis“.
 - *Gemeinsame Abklingzeit mit Drachenkraft und Engelspeise:* Matra-Magie bringt unter Tank- und Heiler-Mimikry 8 × 50 =
   400 statt 210, also 190 Potenz je 120 s, knapp 2 % des Füllschadens dieser Zeit (48 GCDs × 210). Dafür fehlten dem Tank
   bis zu 120 s die 40 % der Drachenkraft und dem Heiler die Engelspeise (400 auf alle, dazu 200 je Tick über 15 s). Sie
@@ -2606,8 +2598,9 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     dem Ende von Waxing bereit ist, dazu Zauberatem, Gesang der Gemarterten und Ewige Flammen, wo sie dort gelegt würden.
     Gezählt wird die ganze Potenz aus dem Wirktext: jeder Treffer (Dreizack 3 × 150, dazu Pfeife und Kribbeln im Set;
     Matra-Magie 8 × 100 unter DPS-Mimikry), die volle Surpanakha-Kette (nur mit allen Ladungen), der Schaden über Zeit
-    bis zum Ablauf oder Tod, Pitsche, patsche mit 1000 bei Regen, Schauer oder Gewitter. Phantomhast zählt nur
-    mit seiner ersten Potenz (200): Wie oft der Kanal in 5 s trifft, nennt der Wirktext nicht. Teilen sich zwei die
+    bis zum Ablauf oder Tod, Pitsche, patsche mit 1000 bei Regen, Schauer oder Gewitter. Phantomhast und
+    Apokalypsis zählen mit allen Ticks und ohne GCD, weil sie über das Ende von Waxing hinaus laufen („Kanäle: Phantomhast
+    und Apokalypsis“). Teilen sich zwei die
     Abklingzeit (Gewissenstritt und Quasar, Federregen und Eruption, Monddämmerung und Beide Enden, Schockschlag und
     Bergsprenger; Wirktexte), zählt nur der stärkere.
   - Zauber mit Wirkzeit zählen nach Potenz je GCD, bis die GCDs von Waxing voll sind; für die übrigen der Füllzauber.
@@ -2621,9 +2614,9 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     Zuschlag mal ihre Abklingzeit (bei 60 s also 30 s, bei 30 s 15 s) und sie das vor dem Tod des Ziels keinen Einsatz
     kostet (`HoldCostsUse`). Sonst geht sie sofort.
   - *Modell* (`moon_flute_model.py`, 60 bis 600 s Kampf, ein Ziel, ohne kritische Treffer und Bewegung): gegen das erste
-    lohnende Fenster im Mittel 5,9 % mehr Schaden mit ganzem Set, 2,1 % ohne 120-s-Zauber, 1,3 % mit drei Zaubern, in
-    keiner gerechneten Kampflänge weniger. Für den Träger von Zauberatem 7,6 bis 13,4 % im Mittel, im schlechtesten Kampf
-    0,6 % weniger: Dort fällt die letzte Erneuerung kurz vor das Kampfende. Mit Zauberatem kommt die Flöte so jede Minute, wie Blue
+    lohnende Fenster im Mittel 4,8 % mehr Schaden mit ganzem Set, 2,1 % ohne 120-s-Zauber, 1,3 % mit drei Zaubern, in
+    keiner gerechneten Kampflänge weniger. Für den Träger von Zauberatem 4,7 bis 13,4 % im Mittel, im schlechtesten Kampf
+    2,9 % weniger: Dort fällt die letzte Erneuerung kurz vor das Kampfende. Mit Zauberatem kommt die Flöte so jede Minute, wie Blue
     Academy es verlangt.
   - Kampfende: Ist der Gegner, den RSR angreift (`HostileTarget`, wie `HoldCostsUse`), der letzte in Reichweite und
     seine korrigierte Restzeit bekannt, zählt nur die Zeit bis dahin. Eine Mondflöte kurz vor dem Ende kostet dann nur
@@ -2657,6 +2650,53 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   - Verworfen: „allein nur unter Kampfinstinkt und mit voller Gesundheit". Kampfinstinkt wirkt laut Wirktext nur in
     Inhalten für mehrere Spieler; die Bedingung sperrte die Flöte im Masked Carnivale ganz. Volle Gesundheit sagt nicht,
     ob in Waning Schaden kommt; das sagt der Verlauf, allein wie in der Gruppe.
+- *Kanäle: Phantomhast und Apokalypsis.* Beide sind Fähigkeiten, die der Spieler im Stehen kanalisiert; jede weitere Aktion,
+  jeder Schritt und jede Drehung beendet sie.
+  - *Was sie bringen:* Beide treffen jede Sekunde einmal, jeden Gegner vor dem Spieler gleich hart. Phantomhast: fünfmal 200 in
+    5 s, dazu 600 (50 % weniger ab dem zweiten Gegner) durch den zweiten Druck vor dem Ende. Apokalypsis: im Mittel zehnmal
+    140 in 10 s, also 1400 je Gegner in der Linie. Den Tickabstand nennt kein Wirktext; gemessen an öffentlichen
+    FFLogs-Berichten (31.12.2026): Ticks von Phantomhast bei 0,5, 1,5, 2,4, 3,5 und 4,5 s nach dem Druck, von Apokalypsis im
+    Sekundentakt, neun bis elf je vollem Kanal. Die Höhe eines Ticks passt zu 140 (Median ohne kritische Treffer 1.743 gegen 2.467 der
+    Schallwelle mit 210). XIV in the Shell rechnet ebenso.
+  - *Über das Ende von Waxing:* Ein Kanal, der in Waxing beginnt, läuft in Waning weiter und behält den Zuschlag bis zum
+    letzten Tick. Gemessen: von 20 Läufen von Apokalypsis, die Waning erreichten, liefen elf die vollen 10 s; bei
+    Phantomhast, 1,6 bis 2,5 s vor Waning gedrückt, fällt in keinem der sechs Läufe mit Ticks auf beiden Seiten die Höhe
+    nach dem Wechsel um das Drittel, das der Zuschlag ausmacht. Blue Academy sagt dasselbe („the damage buff snapshots“). Am Ende von Waxing kostet ein Kanal deshalb
+    keinen GCD: In Waning wirkt der Spieler ohnehin nichts.
+  - *Regel in Waxing:* Als letzte Aktion, sobald der nächste Füllzauber und danach ein Webplatz (gemessen, `WeaveLimit`) nicht mehr vor
+    das Ende von Waxing passen, geht Apokalypsis, sonst Phantomhast. Der Webplatz gehört dazu, weil ein Kanal, der den letzten Augenblick
+    verpasst, ganz ausfällt (2100), ein Füllzauber weniger dagegen 315 kostet. Früher geht nur Phantomhast, und nur wenn der zweite Druck noch in Waxing fällt, mehr
+    bringt als die Füllzauber der Kanalzeit (600 gegen zweimal 210) und bis dahin nichts Stärkeres bereit wird. Sind
+    beide bereit, trägt so ein Fenster beide.
+  - *Regel ohne Fenster:* Phantomhast geht als letzte der Fähigkeiten, weil er alle anderen 5 s aufhält. Apokalypsis
+    geht, wenn seine Ticks über die Gegner der Linie mehr bringen als alles, was er verdrängt: Sterblichkeit im Set, die
+    Füllzauber der 10 s und was in dieser Zeit bereit wäre, je mit seiner Potenz durch seine Abklingzeit mal der Wartezeit.
+    Auf einen Gegner heißt das: mit Sterblichkeit im Set nein (1400 gegen 800 + 840), ohne sie ja (1400 gegen 840), wenn
+    nichts anderes bereitliegt; ab zwei Gegnern in der Linie meist ja.
+  - *Sterblichkeit* geht in Waxing erst als letzte Aktion, wenn Apokalypsis im Set liegt und mehr bringt: Steht der Spieler
+    dann nicht, geht sie, mit demselben Zuschlag. Sie ist eine Fähigkeit und steht bei den Fähigkeiten, nicht unter den
+    Zaubern mit GCD, wo sie jeden Einsatz auf den Platz eines GCDs legte.
+  - *Sicherheit:* Apokalypsis beginnt nicht, während ein Flächenangriff angekündigt ist (`AreaHitAnnounced`), nicht auf ein
+    laufendes Rudel (`DamageAreaSettled`) und zählt nur die Ticks, die die Gegner nach ihrer geschätzten Restzeit erleben. Muss der
+    Spieler weg, geht er; der Kanal endet, und der Verlust sind die restlichen Ticks. RSR hält ihn dafür nicht fest: Heilung,
+    Abwehr, Unterbrechung und Wiederbelebung gehen durch (Konzept 03, „Kanäle halten, solange sie nützen“), und
+    die Bewegungssperre gilt nur mit der Einstellung dafür.
+  - *Option* „Use Apokalypsis where it deals more than what it holds back“, ab Werk an: Der Wert ist gerechnet und am Spiel
+    gemessen; wer nie 10 s stehen will, schaltet sie aus und behält Sterblichkeit.
+  - *Optionen, abgewogen:* (0) Apokalypsis nie wirken: Wer sie statt Sterblichkeit im Set hat, verschenkt 120 s lang
+    560 Potenz auf einen Gegner, am Ende eines Fensters 2100. (A) Immer auf Abklingzeit: verliert mit Sterblichkeit im Set
+    240 auf einen Gegner und hält bis zu zehn Fähigkeiten auf. (B) Nur am Ende von Waxing: verschenkt das Rudel. (C) gewählt:
+    Wert gegen Verdrängtes, in Waxing am Ende. Phantomhast sofort bei Bereitschaft (D) blockiert ein Drittel von Waxing für
+    jede andere Fähigkeit.
+  - *Gegenthesen:* *Blue Academy nennt Sterblichkeit den sichereren Zauber.* Der Grund dort ist das Stehen; die Regel prüft
+    Ansage und Bewegung vor dem Druck, und unterbrochen schlägt Apokalypsis am Ende von Waxing Sterblichkeit ab dem
+    sechsten Tick (6 × 140 gegen 800). *Kein Defekt* – widerlegt: RSR drückte Apokalypsis nie, und Phantomhast fiel als
+    dritte Fähigkeit mitten in Waxing. *Ausgeliefert, und nichts ändert sich* – trifft zu, wo Apokalypsis nicht im Set
+    liegt oder der Spieler ständig läuft; die Folge von Phantomhast wirkt in jedem Set mit ihm. Wie lange ein Kanal lief, steht für
+    Apokalypsis in `DefenseTrace.log`.
+  - *Preis:* Am Ende von Waxing geht der Kanal vor einer Fähigkeit, die in denselben letzten Augenblicken bereit ist; sie
+    wartet dann Waning ab. Bei Phantomhast und Apokalypsis im Set geht im 60-s-Takt je Fenster eine, wie Blue Academy es
+    beschreibt.
 - *Diamantrücken (D7):* Laut Wirktext wechselt er aus Waxing sofort in Waning und macht 10 s unbeweglich, bei −90 %
   Schaden. RSR nimmt ihn am Ende von Waxing nur, wenn die eigene Gesundheit über Waning fortgeschrieben in die kritische
   Klasse fiele (`WaxingNocturneWillEnd`, `PlayerFallsInWaning`); dann wiegt der Schaden schwerer als die Bewegung. Sonst
