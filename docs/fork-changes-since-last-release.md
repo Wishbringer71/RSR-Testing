@@ -83,6 +83,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   nobody to raise. The threshold is 2400 by default now, the cost of a raise, instead of 2000.
 - **A member who receives less healing counts with all he lacks.** Under a status that halves healing, a member at 40% counted
   as 70% for the party heal, and it came later although he needs more. He is left out only where hardly anything arrives.
+- **Shields for a member no heal reaches.** Under a status that nullifies healing, a member attacked without an announced hit got
+  nothing once he was about to fall. The healer's single-target defence now goes on him.
 - **Reiryu: Benediction goes when the healing runs late.** So does the last charge of Essential Dignity, on the figure that misses
   most. While the healing is in time, both stay ready for the party, and a tank or healer under fire and low is healed before the
   figures. One heal that did nothing no longer stops the healing of every Reiryu in the duty.

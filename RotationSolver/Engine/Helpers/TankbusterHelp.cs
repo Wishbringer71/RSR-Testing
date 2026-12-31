@@ -202,6 +202,33 @@ internal static class TankbusterHelp
 	}
 
 	/// <summary>
+	/// Whether nothing but a barrier or mitigation keeps <paramref name="member"/> alive: an enemy attacks him, he is in the
+	/// critical class, and no heal reaches him (concept 07, "Heilung, die nur geschwächt ankommt", A1641). An announced hit
+	/// opens the defence without this; it stands for the attacks nothing announces.
+	/// </summary>
+	internal static bool OnlyProtectionHelps(IBattleChara member)
+	{
+		return DataCenter.TargetedPartyMembers.Contains(member.GameObjectId)
+			&& member.HealingDoesNothing()
+			&& member.IsInCriticalClass();
+	}
+
+	/// <summary>Whether a party member stands whom <see cref="OnlyProtectionHelps"/>.</summary>
+	internal static bool OnlyProtectionHelpsSomeone()
+	{
+		var party = DataCenter.PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			if (party[i] is { IsDead: false } member && OnlyProtectionHelps(member))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// Help from you for another member's measured tankbuster goes where the hit calls for it, by the size rule of the area
 	/// defence (DataCenter.AreaShareCallsForMitigation): a hit at or above what a large shield absorbs, or one that leaves
 	/// him below the health at which this rotation heals him by itself - mitigation where healing would otherwise be

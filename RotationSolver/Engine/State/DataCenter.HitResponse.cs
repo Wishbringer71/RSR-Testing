@@ -731,6 +731,11 @@ internal static partial class DataCenter
 			{
 				parts.Add(aimed);
 			}
+
+			if (party[i] is { IsDead: false } exposed && TankbusterHelp.OnlyProtectionHelps(exposed))
+			{
+				parts.Add($"no heal reaches {exposed.Name.TextValue}, who is attacked and about to fall");
+			}
 		}
 
 		return string.Join(" | ", parts);

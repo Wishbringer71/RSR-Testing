@@ -44869,6 +44869,16 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* Als Weißmagier in Shinryu (Unreal) folgt in `DefenseTrace.log` auf „figures only healing defeats: behind“ im Mitschnitt Benediktion auf eine Reiryu, sofern sie bereit ist; ohne diese Zeile geht keine auf eine Reiryu, außer „Benediction needs a threat“ ist aus.
 *Prüfgrad:* Quelltext, Compile; der Heilerpfad ist im Spiel nicht beobachtet, und kein unabhängiger Prüfer hat ihn gesehen.
 
+### A1641 · Kein Heilziel: Schutz für ein Mitglied, bei dem keine Heilung ankommt (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Am Code gemessen:* Die Einzelschilde der Heiler laufen in der Einzelabwehr über die Zielwahl des Beschossenen, nicht über die Heilzielwahl; Tankbuster, gemessene Einzelzauber und Flächentreffer erreichen das Mitglied also mit Schutz. Lücke war der Beschuss ohne Ansage.
+*An 29 Mitschnitten (01.–24.12.2026):* 182 Träger von „Fluch des Drachen“ (72) oder „Heilung -“ (110), 1 873 s, fünf direkte Treffer auf sie, kein Tod.
+*Umgesetzt:* `TankbusterHelp.OnlyProtectionHelps` öffnet die Einzelabwehr des Heilers und nennt ihr Ziel. Zustandsfrei, ohne neue Option.
+*Falsifikation:* Konzept 07, „Heilung, die nur geschwächt ankommt“.
+*Vorhersage:* In `DefenseTrace.log` steht bei der Entscheidung eines Heilers „no heal reaches … who is attacked and about to fall“; das Ziel der Einzelabwehr daneben ist dieses Mitglied.
+*Prüfgrad:* Mitschnitte für die Häufigkeit, Quelltext, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

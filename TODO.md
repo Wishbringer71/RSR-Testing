@@ -30,14 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Kein Heilziel: Schutz für ein Mitglied ohne Heilwirkung · N
-Ein Mitglied, bei dem keine Heilung ankommt, fällt aus der Heilzielwahl; der Abschnitt sagt nicht, über welchen Weg es
-vor dem nächsten Treffer Schild oder Minderung bekommt.
-Ort: `HealReduction.HealingDoesNothing`, Schilde der Heilkette.
-Nächster Schritt: am Code messen, ob Schilde über die Heilzielwahl laufen; Regel nach „Das Mittel richtet sich nach
-der Gefahr“.
-Konzept 07, „Heilung, die nur geschwächt ankommt“.
-
 ### Reinigung: Amnesia und Kontrollverlust außerhalb des Tanks · N
 Ein Tank unter Amnesia drückt keine Minderung und wartet hinter jeder Heilung; ein Schadensausteiler im Deep Freeze
 wartet ebenso, obwohl ihn der nächste Treffer voll trifft; für Zustände außerhalb der Liste ist die Tankregel offen.

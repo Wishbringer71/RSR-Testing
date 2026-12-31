@@ -2039,6 +2039,14 @@ braucht mehr Heilung, nicht später.
   und er bleibt Ziel. Auch die Einzelheilung misst – sonst bliebe ein Status ungemessen, der nur Einzelne trifft –, nicht aber
   Heilungen, die Beiwerk eines Angriffs sind (Blutbad, Assise), weil ihre Menge vom Schaden abhängt. Kommt später mehr an,
   gilt der Träger wieder als Ziel: Jede Flächenheilung für andere misst ihn weiter.
+- *Dort hilft nur Schutz* (`TankbusterHelp.OnlyProtectionHelps`, A1641): Schilde und Minderung sind keine Erholung und wirken unter jedem dieser Status. Ein angekündigter Treffer auf das Mitglied und
+  jeder Flächentreffer öffnen die Abwehr ohnehin, gleich ob Heilung wirkt. Schlägt nur ein Gegner ohne Ansage auf es ein, öffnet die Einzelabwehr des Heilers, sobald es in Klasse 1
+  fällt, und nimmt es als Ziel; der Weißmagier gibt ihm Göttlichen Segen, der Astrologe Exaltation, der Weise Haima. Liegt der Schild, steht das Mitglied nach seinen wirksamen LP
+  meist wieder über der Linie, und der nächste Schild wartet, bis es erneut fällt.
+  *Wie oft:* In 29 Mitschnitten (01.–24.12.2026) trugen 182 Mitglieder den Fluch des Drachen oder „Heilung -“, zusammen 1 873 s; fünfmal schlug ein Gegner einen von ihnen, keiner starb. Der Fall ist selten;
+  die Regel kostet nur dort etwas, wo er eintritt, und nutzt die vorhandene Einzelabwehr.
+  *Falsifikation:* (1) *Kein Defekt:* Der Tank drückt seine eigene Minderung – im Fall ohne sie fällt er, und keine Heilung hebt ihn. (2) *Option falsch:* Der Schild fehlt beim nächsten Tankbuster; ein Tank an der
+  Linie, den nichts heilt, erlebt ihn ohne Schild nicht. (3) *Es ändert sich nichts:* wo der Heiler keine Einzelabwehr bereit hat, und beim Gelehrten, dessen Protraktion und Weise Voraussicht vor allem heilen.
 - *Der Maßstab 1 %:* Die Lücke zwischen „nichts“ und „weniger“ ist weit: Bei 2 % Durchlass bringt eine Heilung mit 40 % der
   LP 0,8 %, bei 20 % Durchlass 8 %. Ein Tick natürlicher Regeneration ist, was das Mitglied ohne jede Heilung bekommt; was
   darunter liegt, ändert nicht, ob es überlebt.

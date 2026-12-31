@@ -1244,8 +1244,10 @@ public partial struct ActionTargetInfo
 			List<IBattleChara> attachedT = [];
 			foreach (var t in battleChara)
 			{
-				// So does a measured cast aimed at a member who is no tank, when it calls for a defence (A540).
-				if (TankbusterHelp.IsTargetToProtect(t) || TankbusterHelp.AimedHitCallsForDefence(t, out _))
+				// So does a measured cast aimed at a member who is no tank, when it calls for a defence (A540), and an attack on
+				// one about to fall whom no heal reaches (A1641).
+				if (TankbusterHelp.IsTargetToProtect(t) || TankbusterHelp.AimedHitCallsForDefence(t, out _)
+					|| TankbusterHelp.OnlyProtectionHelps(t))
 				{
 					attachedT.Add(t);
 				}

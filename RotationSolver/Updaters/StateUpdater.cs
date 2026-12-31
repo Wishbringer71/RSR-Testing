@@ -276,6 +276,12 @@ internal static partial class StateUpdater
 				return true;
 			}
 
+			// A member under attack and about to fall whom no heal reaches: only a barrier or mitigation keeps him up (A1641).
+			if (TankbusterHelp.OnlyProtectionHelpsSomeone())
+			{
+				return true;
+			}
+
 			// above only covers protecting the tank, not a buster landing on us
 			if (DataCenter.IsHostileCastingTankBusterAtMe)
 			{
