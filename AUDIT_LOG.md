@@ -45283,7 +45283,7 @@ sagt das Gegenteil: Aktionen mit kürzerer Abklingzeit gehen weiter. Mit Vorlauf
 ### A1679 · Welche Vorteile sich bannen lassen, sagt das Statusblatt (31.12.2026)
 
 *Anlass:* `TODO.md`, Occult Dispel im Nordhorn sowie Quelling Wave und Eerie Soundwave: Alle drei Bannaktionen gingen nach Listen von Hand.
-*Befund:* Die im Schema unbenannte Spalte `Unknown8` des Statusblatts trennt bannbare Vorteile von anderen. Sie steht bei 591 von 5801 Zeilen, alle `StatusCategory` 1. „Ja“ steht
+*Befund:* Die im Schema unbenannte Spalte `Unknown8` des Statusblatts trennt bannbare Vorteile von anderen. Sie steht bei 591 von 5850 Zeilen, alle `StatusCategory` 1. „Ja“ steht
 bei allen fünf in FFLogs-Berichten gebannten Status (61, 1706, 2556, 4355, 4539) und bei zehn der elf, die BossModReborn (078172423) als zu bannen führt; „nein“ bei 2550, von dem Upstreams Kommentar
 sagt, ein Kampf lasse es nicht bannen. Die Listen waren in beiden Richtungen falsch: Needles Out 5145 stand seit A588 darin, obwohl das Spiel es nicht entfernt; Ice Spikes 2528, Physical und Magic
 Vulnerability Down 4963 und 4964, Fire Resistance Up 4997 und Life Siphon 4123 der Bretter fehlten (die letzten vier 62-mal in den 29 Mitschnitten).
@@ -45306,8 +45306,20 @@ Resonant 780, unter dem ein Gegner kämpft (BossModReborn, Modul „The Resonant
 *Falsifikation:* (1) *Die Spalte sperrt nicht wirklich:* Dann handelte ein Betäubter; dieselben Spalten. (2) *Eine Verwandlung mit eigenen Aktionen fiele darunter:* Transfiguration (565) trägt keine der Spalten.
 (3) *Der Status liegt gar nicht auf dem Spieler:* Dann ändert die Regel nichts; Earthen Accord steht bei BossModReborn an Gegnern des Auftrags „Naadam“.
 *Ergebnis:* Kein Code geändert, Eintrag geschlossen, Konzept 03, „Status, die die eigenen Aktionen sperren“ trägt den Beleg. Die Spurzeile „actions held by a status without an end“ bleibt für einen künftigen Status.
-*Berichtigt:* A1679 nannte 5850 Zeilen des Statusblatts; gelesen waren 5801.
+*Nachgelesen:* Die Abfrage zu A1679 endete bei Zeile 5800 des Statusblatts; die Zeilen 5801 bis 5850 tragen keinen bannbaren Vorteil. Die Zahl 591 gilt damit für das ganze Blatt. Der Commit zu diesem Eintrag hatte die Blattgröße fälschlich auf 5801 gesetzt.
 *Prüfgrad:* Blatt und Werkzeugquelle; im Spiel nicht beobachtet.
+
+### A1681 · Energiefeld: Wer in Nahkampfreichweite steht, darf wieder angreifen (31.12.2026)
+
+*Anlass:* `TODO.md`: RSR hielt ab 20 Yalm Reichweite jede Aktion auf einen Gegner unter Energy Field (584) zurück, auch Zauber; ob Zauber treffen, war offen und wartete auf einen Mitschnitt.
+*Befund:* Die Frage war falsch gestellt. Zauber treffen das Feld nicht (consolegameswiki und ffxivinfo zu Turn 11, wörtlich gelesen), aber das Feld fällt für jeden, der in Nahkampfreichweite steht: Er bekommt Energy Field Down
+(585, „Energy field is no longer deflecting ranged attacks.“). Diesen Status las RSR nicht. Ein Magier, Heiler oder Fernkämpfer, der richtig am Gegner stand, blieb still, an Kaliya von 59 % bis zum Ende. Dazu
+sperrte die Regel Aktionen ohne Schaden, auch die Herausforderung (25 Yalm), und jeden Sprung zum Gegner hin.
+*Geändert:* `ActionTargetInfo.EnergyFieldDeflects`: Gesperrt sind nur Aktionen mit Schaden, die kein Sprung sind, solange der Spieler 585 nicht trägt. Die Regel stammt von Upstream (4396020de, 31.07.2023).
+*Bilanz und Verworfenes:* Konzept 03, „Gegner hinter einem Energiefeld“.
+*Gemessen (FFLogs, fünf Berichte, Knoten unter 584):* mit 585 trafen 2.116 Wirkungen, 4 blieben ohne Schaden; ohne 585 blieben 140 ohne Schaden, darunter die Zauber von sechs Heiler- und Magierjobs, 9 eines Begleiters trafen.
+*Prüfgrad:* Statusblatt, Leitfäden, FFLogs-Messung, Compile; die Regel selbst nicht im Spiel beobachtet.
+*Vorhersage:* In einem ACT-Mitschnitt von Turn 11 fällt ein Zauber auf Kaliya unter 584 nur, solange der Spieler 585 trägt (Zeilen 26 und 30), und dann mit Schaden.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 

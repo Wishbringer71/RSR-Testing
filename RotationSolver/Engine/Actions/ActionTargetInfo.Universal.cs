@@ -101,6 +101,17 @@ public partial struct ActionTargetInfo
 	}
 
 	/// <summary>
+	/// Whether this enemy's energy field turns the action's damage away (concept 03, "Gegner hinter einem Energiefeld", A1681):
+	/// it does until the player stands in melee range and carries Energy Field Down, for spells as well. An action without
+	/// damage is no attack, and a leap brings the player to where the field falls.
+	/// </summary>
+	private readonly bool EnergyFieldDeflects(IBattleChara battleChara)
+		=> battleChara.HasStatus(false, StatusID.EnergyField)
+			&& !StatusHelper.PlayerHasStatus(false, StatusID.EnergyFieldDown)
+			&& ActionTooltip.StatesDamage(action.ID)
+			&& !IsMovingSpecialType(action.Setting.SpecialType);
+
+	/// <summary>
 	/// A1335: whether the enemy carries one of these resistances. The lists hold spikes and reflections beside immunities (Ice
 	/// Spikes, Repelling Spray, Magitek Field); those answer to the spikes setting, so with it off they bar no attack.
 	/// </summary>

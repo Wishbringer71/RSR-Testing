@@ -654,7 +654,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 			}
 			if (range >= 20) // Range
 			{
-				if (battleChara.HasStatus(false, StatusID.EnergyField))
+				if (EnergyFieldDeflects(battleChara))
 				{
 					return false;
 				}

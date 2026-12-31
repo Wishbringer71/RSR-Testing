@@ -395,5 +395,10 @@
   "… death when (the) counter reaches zero": "Muster aus 22 Wirktexten des Blatts Status, xivapi v2, englisch, gelesen 29.11.2026; „(the)“ fasst beide Schreibweisen (Konzept 03, Tödlicher Zähler)",
   "… deliver physical damage": "Wirktext des Grimoires des Stahlstachels, XBMItem, xivapi v2 (Konzept 21, A678)",
   "… have initiated a ready check.": "Spielblatt LogMessage 3791, xivapi v2, wörtlich gelesen 09.12.2026 (Konzept 03, Bereitschaftsanfrage, A1036)",
-  "Try to keep Empyreal Arrow on a tight cooldown as much as possible without delaying GCDs.": "The Balance, Bard Skills Overview (thebalanceffxiv.com/jobs/ranged/bard/skills-overview/), wörtlich gelesen am 19.12.2026 (Konzept 01, BRD)"
+  "Try to keep Empyreal Arrow on a tight cooldown as much as possible without delaying GCDs.": "The Balance, Bard Skills Overview (thebalanceffxiv.com/jobs/ranged/bard/skills-overview/), wörtlich gelesen am 19.12.2026 (Konzept 01, BRD)",
+  "Energy field is no longer deflecting ranged attacks.": "Statusblatt 585, xivapi v2 (Konzept 03, Energiefeld)",
+  "Invulnerable to ranged attacks.": "Statusblatt 584, xivapi v2 (Konzept 03, Energiefeld)",
+  "allows you to attack it": "ffxivinfo, Final Coil Turn 2 (Konzept 03, Energiefeld)",
+  "prevents all damage to it unless you are in melee range": "ffxivinfo, Final Coil Turn 2 (Konzept 03, Energiefeld)",
+  "take 0 damage from players unless they are in melee range": "consolegameswiki, The Final Coil of Bahamut - Turn 2 (Konzept 03, Energiefeld)"
 }

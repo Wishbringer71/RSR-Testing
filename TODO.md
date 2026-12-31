@@ -96,13 +96,6 @@ Ort: Guard in `TryPvPEmergency`.
 Auflösung: ein ACT-Mitschnitt einer PvP-Partie mit Guard; die Vorhersage steht im Konzept.
 Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
 
-### Energy Field: sperrt der Status auch Zauber · N
-
-RSR hält ab 20 y jede Aktion auf einen Gegner unter Energy Field zurück (`CheckResistance`), auch Zauber; der Statustext
-nennt „ranged attacks“. Träfen Zauber, stünde ein Magier oder Heiler vor ihm still, statt anzugreifen.
-Auflösung: ein ACT-Mitschnitt mit einem Zauber auf einen Gegner unter dem Status 584; in 27 Mitschnitten kommt er nicht vor.
-Konzept 03.
-
 ### Occult Crescent: Aufnahme in die Flächenliste ungeprüft · N
 
 Bis zum 17.10.2026 stand aus Occult Crescent kein Cast in der Flächenliste. Bleibt ein Raidwide dort ungelistet, öffnet

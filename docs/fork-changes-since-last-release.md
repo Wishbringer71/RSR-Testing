@@ -206,6 +206,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   winter time they held for up to an hour. They now run on universal time; clock times on screen and in logs stay local.
 
 ## Rotations
+- **An enemy behind an energy field can be hit again once you stand close.** In the Final Coil of Bahamut, Turn 2, the nodes and Kaliya turn away
+  ranged attacks and spells; standing in melee range lifts that for you. RSR did not notice, so healers, casters and ranged damage dealers who stood right did
+  nothing from 59 % on. Provoke, interrupts and dashes are no longer held back by the field at all.
 - **Short attacks no longer wait out an announced downtime with their buff.** While No Mercy, Fight or Flight, Raging Strikes or
   Lance Charge waited for the end of a downtime BossModReborn announced, Blasting Zone, Circle of Scorn, Expiacion, Sidewinder and
   Jump stood still with it. They now go before the boss leaves and are back when he is.

@@ -2516,6 +2516,25 @@ wählen, die jeden ihrer Stachelzustände entfernen, und dieselbe Bedingung läs
 Stachelzustand aus der eingebauten Liste macht nicht unverwundbar („Stacheln sind keine Unverwundbarkeit“). Ob das Spiel
 den Zustand bannt, wenn der Gegner mehrere positive Zustände trägt, bleibt unbelegt (*Im Kampf*).
 
+## Gegner hinter einem Energiefeld
+
+*Was gilt:* Trägt ein Gegner Energy Field (584, „Invulnerable to ranged attacks.“), geht keine Aktion mit Schaden und einer Reichweite ab 20 Yalm auf ihn, auch kein Zauber –
+außer du trägst Energy Field Down (585, „Energy field is no longer deflecting ranged attacks.“; xivapi v2, 31.12.2026). Den Status bekommt, wer in Nahkampfreichweite steht; dann trifft
+alles. Aktionen ohne Schaden (Herausforderung, Stopper, Schwächungen) und Sprünge hält RSR nie zurück: Die Herausforderung ist kein Angriff, und der Sprung bringt dich
+dorthin, wo das Feld fällt.
+*Wo:* die Knoten (Electric, Weapons und Gravity Node) und Kaliya ab 59 % im Final Coil of Bahamut, Turn 2. Andere Träger sind nicht bekannt; BossModReborn (5fba58d03) nennt keinen.
+*Warum auch Zauber:* consolegameswiki („take 0 damage from players unless they are in melee range“) und ffxivinfo („prevents all damage to it unless you are in melee range“, der Status 585
+„allows you to attack it“), beide wörtlich gelesen am 31.12.2026. Der gleiche Wirktext an Ranged Resistance 941 meint nur Fernkämpfer: Dort steht Magic Resistance 942
+daneben am zweiten Gegner, und kein Status am Spieler hebt sie auf.
+*Im Kampf:* Ohne den Blick auf 585 steht ein Magier, Heiler oder Fernkämpfer richtig am Gegner und wirkt trotzdem nichts, von 59 % bis zum Ende; ein Tank kann Kaliya aus der Ferne nicht
+herausfordern. Das Feld ganz zu ignorieren kostete jeden GCD, den er außerhalb wirkt, und lenkte ihn von Gegnern ab, die er treffen kann.
+*Bilanz:* Es gewinnt, wer am Gegner steht; für alle anderen bleibt es, wie es ist. *Preis:* Eine Aktion mit 6 bis 15 Yalm Reichweite kann von knapp außerhalb verpuffen, höchstens so lange,
+wie jemand dort steht.
+*Verworfen:* nur physische Fernangriffe sperren – ein Magier außerhalb verlöre jeden Zauber; nach dem Abstand entscheiden statt nach dem Status – die Grenze des Felds nennt kein Blatt, der Status misst sie.
+*Falsifikation:* (1) *Kein Defekt, 585 kommt nie an:* an fünf FFLogs-Berichten des Kampfs widerlegt (gemessen 31.12.2026, Knoten unter 584): Von Angreifern mit 585 trafen 2.116 Wirkungen und 4 blieben ohne Schaden; ohne 585
+blieben 140 ohne Schaden, darunter Zauber von Weißmagier, Gelehrtem, Weisem, Astrologe, Rotmagier und Piktomant, und nur 9 eines Begleiters trafen. (2) *Option falsch, das Feld hält trotz 585:* widerspricht dem Text von 585. (3) *Ausgeliefert, und nichts ändert sich:*
+nur für Nahkämpfer, deren Angriffe das Feld nie sperrte.
+
 ## Gegner, die deine Seite pariert
 
 *Was gilt (A734, A1422):* Trägt ein Gegner „Gerichtete Parade" (Status 680, Directional Parry) und stehst du auf einer
