@@ -223,18 +223,6 @@ public partial class CustomRotation
 
 	internal static HpPotionItem[] HpPotions => Consumables.HpPotions;
 
-	private static bool AnyLivingHealerInParty()
-	{
-		foreach (var member in DataCenter.PartyMembers)
-		{
-			if (member.IsJobCategory(JobRole.Healer) && !member.IsDead)
-			{
-				return true;
-			}
-		}
-		return false;
-	}
-
 	private static bool UseHpPotion(IAction nextGCD, float? tinctureDue, out IAction? act)
 	{
 		act = null;
@@ -255,7 +243,7 @@ public partial class CustomRotation
 			return false;
 		}
 
-		if (Service.Config.UseHpPotionsOnlyWhenNoHealer && DataCenter.Role != JobRole.Healer && AnyLivingHealerInParty())
+		if (Service.Config.UseHpPotionsOnlyWhenNoHealer && DataCenter.Role != JobRole.Healer && DataCenter.AnyLivingHealer(false))
 		{
 			return false;
 		}

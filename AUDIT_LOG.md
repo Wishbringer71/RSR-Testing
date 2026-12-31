@@ -45067,6 +45067,16 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Grenze:* Die Barrieren sind aus der Heilung gleicher Potenz geschlossen, weil der Mitschnitt keine Schildgröße nennt.
 *Prüfgrad:* Mitschnitte und Rechnung.
 
+### A1661 · Ohne Heiler: Begleitgruppe, Rückkehrer, Rückhaltung für Schaden (31.12.2026)
+
+*Drei offene Lagen aus Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“.*
+*Begleitgruppe (Defekt):* Mit „Heal and raise party NPCs“ aus stehen die Begleiter nicht in `PartyMembers`; `AnyLivingHealer` meldete keinen Heiler, und der Tank gab Pull-Rückhaltung, Staffel und Plan-Reserve auf. `AnyLiving` zählt sie jetzt für jede Rolle auch dann. Upstreams eigene Schleife `AnyLivingHealerInParty` (HP-Tränke „nur ohne Heiler“) trug dieselbe Lücke und ruft jetzt dieselbe Stelle.
+*Rückkehrer (kein Fall):* 29 Mitschnitte, 1.043 Tode von Spielern im Kampf: kein Heiler ohne Wiederbelebung, Schwäche oder kurze Unverwundbarkeit wieder am Leben, bevor der Kampf endete; einmal ein Damage Dealer nach 35 s (18.12.2026, 14:16), dessen Status für einen Rückkehrer sprechen kann. Zwei weitere wurden mit neuer Kämpferzeile geführt, keine Heiler. Keine Regel.
+*Rückhaltung für Schaden (bleibt):* höchstens rund 8 s gegen 90 bis 120 s Abklingzeit; die Abwehr verschiebt sich und fällt nicht aus.
+*Grenze:* Begleitgruppen kommen in den Mitschnitten nicht ausgewertet vor; dass ihr Heiler heilt, folgt aus dem Spielprinzip der Begleitgruppen, die Rolle der Figur aus ihrer Klasse im Spiel, wie mit eingeschaltetem Schalter.
+*Vorhersage:* In einem Inhalt mit Begleitgruppe und ausgeschaltetem Schalter steht in `DefenseTrace.log` keine Öffnung der Einzelabwehr mit dem Grund „kein Heiler“, solange der begleitende Heiler lebt.
+*Prüfgrad:* Mitschnitte, statisch, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

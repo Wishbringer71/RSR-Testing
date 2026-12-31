@@ -46,14 +46,6 @@ Ort: `HealAheadOfDamage`, Gründe der Vorausschau, Vorlauf.
 Nächster Schritt: je Punkt im Loop Text oder Regel angleichen; die Linie für abweichende Schwellen durchspielen.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### Ohne Heiler: Begleitgruppe, zurückgekehrter Heiler, Rückhaltung für Schaden · N
-Mit „Heal and raise party NPCs“ aus gibt der Tank neben lebendem NPC-Heiler seine Staffel auf; ein Heiler, der im
-Kampf am Startpunkt steht, zählt als lebend, ohne zu heilen; ob eine Rückhaltung für Schaden ohne Heiler weiter hält,
-steht nicht fest.
-Ort: `DataCenter.AnyLivingHealer`, `HoldSingleDefenseForDamage`.
-Nächster Schritt: alle drei Lagen am Code messen, dann im Loop entscheiden.
-Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“.
-
 ### Vorausheilung ohne Wirkung auf die Gefahr · N
 Vor einem Treffer ab 85 % heilt RSR ein Mitglied, das auch voll in der kritischen Klasse landet, und nimmt damit den
 ersten Einschub vor der Minderung; ein Mitglied bei 99 % löst aus.

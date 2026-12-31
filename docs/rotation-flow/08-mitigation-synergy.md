@@ -577,12 +577,9 @@ Für den Tank kommen die große Minderung, Schutzwall und die Reserve des Tankbu
 „Ohne Heiler: der Tank“).
 
 Ein lebender Wiederbeleber ändert daran nichts. Die Prüfung gilt je Kampf: Nach seiner Angabe kehrt ein toter
-Heiler zwischen zwei Kämpfen zum Startpunkt zurück; dass er es im laufenden Kampf nicht kann, ist unbelegt (die Quelle
-unter „Mechanik“ beschreibt die Aktion Return eines Lebenden). Kehrt er im Kampf zurück, lebt ein Heiler, der die Gruppe
-nicht erreicht, und die Regel schaltet ab (TODO, „Ohne Heiler: Begleitgruppe, zurückgekehrter Heiler, Rückhaltung für
-Schaden“). Der Heiler kehrt also zwischen zwei Kämpfen zurück – nach jedem
-Trash-Pull ebenso wie nach einem Boss, auch im Allianz-Raid. In Prüfungen und Normal-Raids ist der Bosskampf ein
-durchgehender Kampf, Trash ist dort selten.
+Heiler zwischen zwei Kämpfen zum Startpunkt zurück – nach jedem Trash-Pull ebenso wie nach einem Boss, auch im Allianz-Raid.
+Im laufenden Kampf geschieht das nicht (A1661): Von 1.043 Toden im Kampf aus 29 Mitschnitten (Dezember 2026) stand kein Heiler ohne Wiederbelebung wieder auf und ein einziger Damage Dealer möglicherweise (35 s nach dem Tod, ohne
+Schwäche). Ein lebender Heiler, der die Gruppe vom Startpunkt aus nicht erreicht, braucht deshalb keine Regel. In Prüfungen und Normal-Raids ist der Bosskampf ein durchgehender Kampf, Trash ist dort selten.
 
 **Seine Angaben** (25.10.2026). *Hinweis:*
 „ist berücksichtigt, dass der tank mehr minderungen nehmen muss, wenn heiler tot ist und kein rezzer für heiler bereitsteht?" – ohne Heilung bleibt jeder Schaden. *Hinweis:* „vielleicht hat ja ein anderer spieler eine phoenixfeder oder man selbst. dann muss man das eigene sterben lange genug hinauszögern, bis sich die möglichkeit bietet, zu rezzen." – das Maß ist die Zeit, die er nach dem Heiler noch lebt. *Hinweis:* „es geht um EINEN kampf. zwischen den kämpfen kann der heiler zurück zum ausgang bei instanzen gehen. auch bei ally-raids. also muss nicht zwischen trashmob-pulls und boss unterschieden werden. nur bei prüfungen und normal-raids ist es ein durchgehender kampf, da sind dann aber seltener trashmobs."
@@ -604,12 +601,14 @@ nächsten fälligen Tankbuster statt einer Rückhaltung nach Gesundheit.
 **Bilanz im Kampf.** Gerechnet ist der Tank (Konzept 09, „Ohne Heiler: der Tank“, Modell und Bilanz): Er lebt nach dem
 Tod des Heilers länger, gegen einen Boss mit Tankbustern gut ein Viertel, gegen einen ohne gut ein Drittel. Für
 Schadensausteiler ist die Regel nicht gerechnet (ein Heiler als Spieler zählt selbst als lebender Heiler, für ihn gilt
-sie nie); es trägt die Herleitung unter *Warum*. *Bedrohung:* Mit
-„Heal and raise party NPCs" aus zählt der Heiler einer Begleitgruppe nicht als Mitglied – dann gilt die Regel trotz
-lebendem Heiler: Pull-Rückhaltung, Staffel und Plan-Reserve des Tanks entfallen, und die Abwehr, die früh geht, fehlt
-später im Pull oder beim Tankbuster (TODO, „Ohne Heiler: Begleitgruppe, zurückgekehrter Heiler, Rückhaltung für
-Schaden“). Allein unterwegs gilt sie ebenso, mit
-denselben Kosten.
+sie nie); es trägt die Herleitung unter *Warum*. Der Heiler einer Begleitgruppe zählt auch mit
+„Heal and raise party NPCs" aus als lebender Heiler (`DataCenter.AnyLiving`, A1661): Der Schalter sagt, ob der Spieler die Begleiter heilt, nicht, ob ihr Heiler ihn heilt. Ohne diese Zählung gäbe der Tank neben einem heilenden
+Begleiter Pull-Rückhaltung, Staffel und Plan-Reserve auf, und die früh gegebene Abwehr fehlte später im Pull oder beim Tankbuster. Dasselbe gilt für den Tank der Begleitgruppe (`NoTankBeside`). Allein unterwegs gilt die Regel, weil dort niemand heilt.
+
+**Eine Rückhaltung für Schaden hält auch ohne Heiler** (`HoldSingleDefenseForDamage`), bis der Spieler in der kritischen Klasse steht oder der letzte Einschub vor einem angekündigten Treffer kommt. Sie dauert einen Einschub bis rund 8 s
+(Überhitzung, die laufende Folge des Schnitters), die gehaltenen Mittel kehren nach 90 bis 120 s zurück: Die Abwehr verschiebt sich um weniger als ein Zehntel ihrer Abklingzeit und fällt nicht aus. Sie dafür mitten in den Burst zu
+setzen, kostete Schaden in jedem Fenster und verlängerte den Kampf ohne Heiler. *Gegenthese:* Ohne Heiler ist jeder Treffer endgültig. Er ist es auch einige Sekunden später; gezählt wird, wie viel die Abwehr über den Kampf abfängt, und
+das bleibt gleich.
 
 **Ausgeschlossen.** *Nur ohne lebenden Wiederbeleber:* ob und wann er wiederbelebt, ist das Verhalten eines anderen
 Spielers, nach seiner Regel nie ein tragender Grund; eine Feder in fremder Tasche ist unsichtbar; und bis ein

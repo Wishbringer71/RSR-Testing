@@ -108,6 +108,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Held single-target defences go out before a tankbuster that would leave the tank nearly dead.** The White Mage keeps Aquaveil back while Divine Benison still stands on the
   tank, and other jobs hold a defence for their damage. That now ends when the measured tankbuster would drop him to "Use invulnerability below this HP" or
   below. It used to end only once he was already that low.
+- **A companion healer counts as a healer even if you do not heal the companions.** With "Heal and raise party NPCs" off, a tank in a duty with NPC companions spent
+  his defence as if nobody healed him.
 - **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there
   loses stacks for good. In a fight Druochole now goes out as soon as three stand: on the most hurt member, or on yourself while
   you are short of MP. Before an announced area attack it waits until the hit has landed.

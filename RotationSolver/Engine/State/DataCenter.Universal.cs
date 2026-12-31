@@ -291,6 +291,19 @@ internal static partial class DataCenter
 			}
 		}
 
+		// "Heal and raise party NPCs" says whether the player heals his companions, not whether their healer heals him or
+		// their tank holds the enemy: with it off they are no party members here, and still at his side (A1661).
+		if (!FriendlyPartyNpcHealRaiseEnabled)
+		{
+			foreach (var figure in AllTargets)
+			{
+				if (figure != null && !figure.IsDead && figure.IsJobCategory(role) && figure.IsNpcPartyMember())
+				{
+					return true;
+				}
+			}
+		}
+
 		return false;
 	}
 
