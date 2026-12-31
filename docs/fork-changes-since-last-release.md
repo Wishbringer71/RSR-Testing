@@ -93,6 +93,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   and barriers waited for that. They now go as soon as an enemy aims at a party member.
 - **The Sage's pull barrier is there for the first hit.** "Keep Eukrasian Diagnosis on the tank through a pull" now also works while the
   tank is still walking up to the first pack.
+- **The Astrologian heals on the run.** While you move, Aspected Benefic goes on a member below the heal threshold even if yours is still
+  running on them; it is the only GCD heal you have there. Standing still it is renewed after its last tick, as before.
 - **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there
   loses stacks for good. In a fight Druochole now goes out as soon as three stand: on the most hurt member, or on yourself while
   you are short of MP. Before an announced area attack it waits until the hit has landed.

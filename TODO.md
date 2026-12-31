@@ -37,14 +37,6 @@ Ort: `HealAreaGCD`, Regel der Fläche statt der Einzelheilung.
 Nächster Schritt: Lage für Gelehrten und Weisen abwägen (Barriere als verhinderter Schaden), Überheilung bilanzieren.
 Konzept 07, „Die Fläche statt der Einzelheilung, wo sie mehr heilt“.
 
-### Astrologe in Bewegung: Aspected Benefic wartet auf den Tickplan · N
-Läuft der Astrologe, und ein Mitglied mit laufendem Aspected Benefic fällt unter die Schwelle, kommt die Sofortheilung
-(250) erst nach dessen letztem Tick, rund 2 s später; Benefic II geht im Lauf nicht.
-Ort: `DotPlanner.HealDue`, `HealSingleGCD` des Astrologen.
-Nächster Schritt: im Loop prüfen, ob die Sofortheilung im Lauf unter der Schwelle den Tickplan übergeht; Bilanz gegen
-den verlorenen Tick.
-Konzept 07, „Ein laufender HoT senkt die Heilschwellen“.
-
 ### Bodenflächen in Bewegung: ab Werk aus, ohne Trennung von Ausweichen und Weiterziehen · N
 Asylum im Flächenpfad, Glockenspiel und Earthly Star warten ab Werk, bis der Heiler steht, auch wenn er im Bosskampf nur
 ausweicht und die Gruppe im Raum bleibt.

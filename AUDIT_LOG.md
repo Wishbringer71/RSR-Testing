@@ -44986,6 +44986,15 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* Mitschnitt mit der eigenen Figur als Weiser im Dungeon: Zeile 21 der Eukrasian Diagnosis auf den Tank vor der Zeile 260, die den Kampf beginnt.
 *Prüfgrad:* statisch, Mitschnitte, Compile; im Spiel nicht beobachtet.
 
+### A1652 · Astrologe im Laufen: Aspected Benefic wartet nicht mehr auf den Tickplan (31.12.2026)
+
+*Lage:* Der Tickplan (A1583) erneuert einen Einzel-HoT erst nach seinem letzten Tick, weil jeder frühere Einsatz einen Schadens-GCD kostet. Im Laufen hat der Astrologe keinen solchen Zauber und keine andere GCD-Heilung (Benefic II hat Wirkzeit); ein Mitglied unter der Schwelle mit laufendem Aspected Benefic wartete im ungünstigen Fall rund 13 s, nicht 2 s, wie der TODO-Eintrag sagte.
+*Umgesetzt:* `DotPlanner.OnlyHealWhileMoving`: im Kampf, kein Zauber mit Wirkzeit möglich, Aktion ohne Wirkzeit mit sofortiger Heilung laut Wirktext, Mitglied unter der Einzelschwelle und nicht seinem HoT überlassen → fällig. Gilt auf jedem Pfad, auch für die Pull-Pflege.
+*Verworfen:* den Tickplan im Laufen für jeden HoT aufheben – Regen heilt nicht sofort, ein neuer brächte bis zum nächsten Tick nichts; eine Zeile nur beim Astrologen – die Frage stellt sich am Wirktext.
+*Falsifikation:* kein Defekt – widerlegt am Code (`NeedsTargetStatus`); Option falsch – MP: 400 je Einsatz, nur solange jemand unter der Schwelle steht; ausgeliefert ohne Änderung – unter Lightspeed oder Spontaneität, dann geht Benefic II.
+*Vorhersage:* Mitschnitt des Astrologen: Aspected Benefic auf ein Mitglied, das ihn noch über 3 s trägt, nur im Laufen und unter der Schwelle.
+*Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

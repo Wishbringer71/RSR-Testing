@@ -1,3 +1,5 @@
+using RotationSolver.Updaters;
+
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
@@ -31,7 +33,8 @@ internal static partial class DotPlanner
 
 	/// <summary>
 	/// Whether the player's heal over time on <paramref name="target"/> is due: waiting one more GCD would lose more ticks
-	/// than renewing now cuts off. True where none runs.
+	/// than renewing now cuts off. True where none runs, and where the GCD would stay empty and he needs the heal it also
+	/// gives at once (<see cref="OnlyHealWhileMoving"/>).
 	/// </summary>
 	internal static bool HealDue(IBaseAction action, IBattleChara target)
 	{
@@ -48,10 +51,25 @@ internal static partial class DotPlanner
 			return false;
 		}
 
+		if (OnlyHealWhileMoving(action, target))
+		{
+			return true;
+		}
+
 		var land = DataCenter.DefaultGCDRemain + action.Info.CastTime + Arrival(action.AdjustedID);
 		var next = land + DataCenter.GCDTime(1) + DeferMargin;
 		return expiry <= land || TicksOn(target, land, expiry) < TicksOn(target, expiry, next);
 	}
+
+	/// <summary>
+	/// The plan spares a GCD for damage. While no spell with a cast time can start there is none to spare: an instant heal
+	/// over time that also heals at once, as Aspected Benefic does by its text, then goes on a member under the threshold of
+	/// the single heal spell whatever is left of the running one (concept 07, A1652). Not on one left to his heal over time.
+	/// </summary>
+	private static bool OnlyHealWhileMoving(IBaseAction action, IBattleChara target)
+		=> DataCenter.PartyFights && CustomRotation.CastStartBlocked && action.Info.CastTime <= 0f
+			&& ActionTooltip.TryStatedDirectHeal(action.AdjustedID, out var potency) && potency > 0f
+			&& StateUpdater.NeedsSingleHealSpell(target) && !HotCarry.CarriesOutOfDanger(target);
 
 	private static float TicksOn(IBattleChara target, float from, float to)
 	{
