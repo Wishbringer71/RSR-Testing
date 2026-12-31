@@ -27,6 +27,7 @@
   "AethericChargeBursts": "Tekz, Crucible-Werkzeug (Konzept 21)",
   "AgentDeepDungeonStatus": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",
   "AgentReadyCheck": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",
+  "AllowAllianceRegistration": "FFXIV sheet ContentMemberType, column (xivapi v2, 31.12.2026)",
   "AnalysisModeMaintainability": ".NET-Analyzer, MSBuild-Eigenschaft (Konzept 24)",
   "AnalysisModePerformance": ".NET-Analyzer, MSBuild-Eigenschaft (Konzept 24)",
   "AozArrangementData": "FFXIVClientStructs.dll der Dalamud-Verteilung, Typ oder Member",

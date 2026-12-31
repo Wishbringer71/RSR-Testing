@@ -74,7 +74,9 @@ jede, die ein Konzept nennt. Die Bestandsaufnahme umfasst Fork, Upstream und all
    - Regeln, die PvE-Aktionen, PvE-Zustände oder PvE-Gegner lesen und in PvP nichts finden: Wiederbelebung (`CanRaise`;
      in PvP gibt es keine), Heilung gegen Schaden über Zeit (`HotAgainstDot`, PvE-Heilungen), Schlaf gegen Flächen
      (`SleepToStopAreaCasts`), Limit Break allein (PvE-Limit Break, PvP kennt eine Gruppe immer), Figuren zum Heilen
-     (`HealToDefeat`), Tötungsregeln (`KillOrder`) und Sperrzustände (`PlayerHasLockActions`).
+     (`HealToDefeat`) und Tötungsregeln (`KillOrder`).
+   - Die Sperre unter Zuständen ohne eigene Aktionen (`PlayerHasLockActions`): In PvP finden sie Betäubung, Stille und Deep Freeze, unter denen auch das Spiel nur
+     Purify annimmt; Purify geht deshalb vor ihr (Konzept 03, „Status, die die eigenen Aktionen sperren“).
    - Regeln über Gegner, die noch nicht kämpfen, und über den Pull: In PvP sind die Gegner Spieler, und keiner wartet
      auf einen Pull. Jeder Gegner gilt deshalb als angreifbar (`ObjectHelper.IsAttackable`), eine Fläche schont keinen
      unbeteiligten (`DataCenter.EngageSparesUnengaged`), und Vorbereitung des Pulls (`CustomRotation.Invoke`),

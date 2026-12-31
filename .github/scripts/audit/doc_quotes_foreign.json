@@ -402,5 +402,6 @@
   "take 0 damage from players unless they are in melee range": "consolegameswiki, The Final Coil of Bahamut - Turn 2 (Konzept 03, Energiefeld)",
   "attacking this enemy will probably lead to a wipe": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), BossMod/Encounters/AIHints.cs",
   "Kill birds outside of AOEs!": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), BossMod/Modules/Stormblood/Extreme/Ex7Suzaku/Feathers.cs",
-  "Cast is vulnerable to stun, but not interrupt": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), BossMod/Modules/RealmReborn/Dungeon/D27SastashaHard/D271Karlabos.cs"
+  "Cast is vulnerable to stun, but not interrupt": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), BossMod/Modules/RealmReborn/Dungeon/D27SastashaHard/D271Karlabos.cs",
+  "Always try to keep one charge for your 2 minute burst": "The Balance, Astrologian Skills Overview (31.12.2026)"
 }

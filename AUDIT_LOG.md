@@ -45780,6 +45780,19 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Eigene Fehler:* Die Annahme zur Trefferhäufigkeit stand als unbelegt da, obwohl die Mitschnitte vorlagen; der Rat zu höheren Schwellen rechnete gegen einen Stand ohne die Flächenregel.
 - *Prüfgrad:* Mitschnitte, Modell, Wirktexte (Job-Guide, xivapi v2), Dokumentprüfungen; kein Code geändert, kein zweiter Prüfer.
 
+### A1710 · Konzept 03 in sich geprüft: Slot-Kette, Stillhalten, AoE-Zahlen, Arzneien (31.12.2026)
+
+- *Anlass:* sein Auftrag vom 31.12.2026 (A1709), Schritt 1; Konzept 03 vom Anfang bis zum Ende der Arzneien.
+- *AoE-Zahlen:* Die Tabelle rechnete stufensynchrone Stufen mit den Potenzen der Stufe 100; zehn von 17 Zeilen waren falsch (Schnitter 3 statt 4 bis Stufe 93, Ninja ebenso, Beschwörer 4
+  statt 5 auf Stufe 54 bis 73). Neu gerechnet aus den Stufenfassungen der Wirktexte. RSR liest im Spiel die Fassung der gespielten Stufe, sein Verhalten war nicht betroffen.
+- *Slot-Kette:* True North, reiner Schaden, stand ohne Grund vor Heilung und Abwehr; Provozieren hinter der Heilung, obwohl der Text es davor nannte. Beides entschieden, Code offen.
+- *Heiltrank ohne Heiler:* Die eigene Messung widersprach dem genannten Preis: 15 von 25 vorhergesagten Unterschreitungen traten auch nach 10 s nicht ein, der Trank ginge ohne Bedarf und
+  sperrte 75 s. Die Regel aus A641 fragt künftig nach dem Tod vor dem nächsten Webfenster.
+- *Beschleunigte Frist:* „ein Fünftel der gezeigten Restzeit“ gilt nur im Augenblick des Wechsels; danach liefe der Fehler auf über eine Sekunde.
+- *Schwere Inhalte:* Die älteren „Another“-Dungeons und der Fork-Turm der Magie (extrem) gleichen an und bleiben schwer; das Spiel zeigt sie über Rollenverteilung und Anmeldung.
+- *Eigene Fehler:* selbst gebildete Namen („Wahrer Norden“, „Erdstern“, „Mega-Heiltrank“) entgegen der Regel zu Namen.
+- *Prüfgrad:* Wirktexte, Spielblätter (xivapi v2), garlandtools.org, Rechnung, Dokumentprüfungen; kein Code geändert, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

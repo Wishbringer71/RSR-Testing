@@ -11,8 +11,8 @@ Heilung vor Minderung —, steht hier als Dispatch-Reihenfolge: Die Heilslots we
 gefragt, und beide vor dem Angriff. Davor stehen drei Arten von Schritten: Sperren und Befohlenes; die Schritte gegen
 einen bestimmten, gemessenen oder gemeldeten Treffer (die Unverwundbarkeit gegen einen gemeldeten Treffer,
 `EmergencyAbility`, der Tankbuster-Plan, der Tankwechsel, der Rückstoßschutz); und die Schritte am Gegner oder an einem
-Mitglied, die vor einer Heilung entscheiden (Unterbrechen, Betäuben, Schlaf, Reinigung, Provozieren, Haltung, True
-North, im GCD-Pfad auch die Wiederbelebung unter „RaisePlayerFirst“ und die Vorwärtsbewegung). Die ganze Reihenfolge und
+Mitglied, die vor einer Heilung entscheiden (Unterbrechen, Betäuben, Schlaf, Reinigung, Haltung, Provozieren, im GCD-Pfad auch die
+Wiederbelebung unter „RaisePlayerFirst“ und die Vorwärtsbewegung). Die ganze Reihenfolge und
 ihre Gründe: „B · Die Slot-Kette (identisch für jeden Job)“. Wer eine Regel dieser Familie ändert, ändert die Bedingung
 in einem Zweig oder die Reihenfolge der Zweige. Beides verschiebt, was die späteren Zweige sehen: Ein Zweig, der
 häufiger eine Aktion meldet, beendet die GCD-Kette vor allen folgenden und setzt `nextGCD` für den ganzen
@@ -104,11 +104,11 @@ solange die Figur darin steht, und liest danach nur noch den Platz der Tabelle (
   ohnehin; wer sie liest, ohne dass sie neu gebaut werden – RSR aus, ein übersprungener Durchlauf –, liest keine
   verschwundene Figur. Gültige bleiben, die Dienste zwischen den Kämpfen arbeiten weiter. Ebenso fällt die nächste
   Aktion samt ihrem GCD, wenn ihr Ziel in keinem Platz der Tabelle mehr steht (`ActionUpdater.DropGoneTargets`): Die
-  Entscheidung über Wahrer Norden liest das Ziel des vorigen Durchlaufs, bevor die Rotation neu wählt. Ohne das endet das
+  Entscheidung über True North liest das Ziel des vorigen Durchlaufs, bevor die Rotation neu wählt. Ohne das endet das
   Spiel womöglich, wenn sich der Boss zwischen zwei Durchläufen auflöst (Upstream behob denselben Zugriff in 49085b93a mit
   einer Neuauflösung über die Id und nahm sie in c79f584a5 wieder heraus). Verglichen wird hier die Adresse mit allen
   Plätzen, nicht der Wrapper: Ein Ziel, das aus dem Spielziel stammt, ist ein eigener Wrapper ohne Platz
-  (`CreateObjectReference`) und fiele sonst in jedem Durchlauf. *Preis:* Wahrer Norden kommt nach dem Verschwinden eines
+  (`CreateObjectReference`) und fiele sonst in jedem Durchlauf. *Preis:* True North kommt nach dem Verschwinden eines
   Ziels höchstens einen Durchlauf später.
 - *Zwischen den Durchläufen* (Effekt-Hooks): Jede Schleife über eine Liste des letzten Durchlaufs überspringt eine
   Figur, die nicht mehr aktuell ist, bevor sie sie fragt.
@@ -368,6 +368,18 @@ GCD()                                    Ability()
                                          33  MP-Potion · GeneralUsing · Speed
 ```
 
+**Zwei Plätze der Tabelle wechseln** (im Code offen: `TODO.md`, „Im Konzept entschieden, im Code zu bauen“):
+- *True North hinter Heilung, Abwehr und Schutz* (hinter 29, vor die Tinktur). Es ist reiner Schaden, der Positionsbonus eines GCDs, und fällt im letzten
+  Webplatz vor diesem GCD. Will ein Nahkämpfer dort Feint gegen einen angekündigten Raidwide, Second Wind oder Bloodbath, kommt der Schutz an Platz
+  19 einen GCD später und trifft, fällt der Treffer dazwischen, auf eine ungeschützte Gruppe. *Preis:* Selten entfällt der Bonus eines GCDs (rund 60
+  Potenz); die Ladung bleibt.
+- *Provozieren vor die gewöhnliche Heilung* (vor 20). Greift ein Gegner ein Mitglied an, das kein Tank ist, kostet jeder Schlag dort ein Mehrfaches
+  dessen, was er am Tank kostet, und bei einem Boss das Leben. Die Eigenheilung des Tanks kommt dafür einen Webplatz später, rund 0,7 s. Steht jemand in der
+  kritischen Klasse, geht seine Heilung weiter vor: Sie fällt im Notheilzweig (8) und in `EmergencyAbility` (10).
+- *Haltung vor der Heilung* bleibt: Ohne sie verliert der Tank die Gegner an die Gruppe, und sie fällt höchstens einmal je Kampf.
+- *Gegenthese:* „Der Unterschied ist ein Webplatz.“ Richtig, und er fällt nur ins Gewicht, wenn beides zugleich ansteht; dann aber steht auf der einen Seite ein
+  Treffer auf die Gruppe, auf der anderen ein Positionsbonus oder eine Heilung, die niemanden rettet.
+
 **Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden** (`ProtectiveAbility`, alle Jobs). Heil- und
 Abwehrflagge öffnen die Plätze 20 bis 25. Eine Rotation hat daneben Schutz, der an einer eigenen Bedingung hängt, ohne eine
 dieser Flaggen: die Gesundheit des Spielers unter der Schwelle seiner Aktion, ein angekündigter Raidwide auf ihn, eine laufende
@@ -375,7 +387,7 @@ Trefferserie auf die Gruppe. Er hat einen eigenen Platz, vor Tinktur und Angriff
 - *Was dort steht:* Krieger – Raw Intuition und Bloodwhetting, Thrill of Battle, Equilibrium unter ihrer Schwelle; Samurai –
   Tengentsu und Third Eye unter seiner; Beschwörer – Radiant Aegis vor einem angekündigten Raidwide; Weißmagier, Gelehrter, Weiser –
   Glocke, Seraphism, Panhaima in eine Trefferserie, die die Gruppe unter die Heilschwelle brächte; Monster-Hunter-Prüfungen – der
-  Mega-Heiltrank unter seiner Schwelle (`DutyRotation.ProtectiveAbility`).
+  Mega-Trank unter seiner Schwelle (`DutyRotation.ProtectiveAbility`).
 - *Was in `GeneralAbility` bleibt,* weil kein Treffer darauf wartet: Pflege und Verbrauch vor dem Verfall. Bloodwhetting bei jeder
   Abklingzeit ohne lebenden Heiler (Schaden, der den Krieger unter die Schwelle bringt, öffnet den Schutzplatz), Sheltron an der
   vollen Leiste, Druochole vor dem vierten Stapel, Tempera Grassa und Earth's Reply vor dem Ablauf ihres Status (zwei GCDs
@@ -388,8 +400,8 @@ Trefferserie auf die Gruppe. Er hat einen eigenen Platz, vor Tinktur und Angriff
   Gegnern in Reichweite, und jede Rotation wählt den Platz neu. (B) `GeneralAbility` als Ganzes vor den Schaden: Dann nehmen
   Pflegeaktionen, das nächste Lied und die Ziehung der Karten dem Burst die Plätze. (C) Gebaut: ein eigener Platz, der nur Schutz fragt.
 - *Abwägung im Kampf:* Stärke – Heilung und Barriere kommen im nächsten Webplatz statt nach dem Burst. Schwäche – eine
-  Angriffsfähigkeit geht je Schutz einen Platz später, höchstens so oft, wie der Schutz ohnehin fiele; die Zahl der Drücke
-  ändert sich nicht. Chance – ein Tank ohne Heiler und der Pull. Bedrohung – eine hoch gestellte Schwelle macht aus Schutz
+  Angriffsfähigkeit geht je Schutz einen Platz später, und der Schutz fällt gelegentlich einmal, wo ihn hinter dem Burst eine Heilung
+  erübrigt hätte; seine Abklingzeit (Thrill of Battle 90 s) fehlt dann dem nächsten Einbruch. Chance – ein Tank ohne Heiler und der Pull. Bedrohung – eine hoch gestellte Schwelle macht aus Schutz
   Pflege und schiebt den Burst; das wählt der Spieler. Es überwiegt (C), Sicherheit vor Schaden.
 - *Falsifikation:* (1) *Kein Defekt, die Heilflagge deckt das:* Der Heilpfad des Kriegers kennt Shake It Off und Nascent Flash,
   keine der drei Aktionen; der Samurai drückt Tengentsu sonst nur unter der Flagge der Einzelabwehr. (2) *Option falsch, der
@@ -417,10 +429,10 @@ und das Auslösen einer gelegten Fläche, bevor ein ruhender Gegner hineingeht
 voraus (Konzept 07, „Der Heil-GCD für ein Mitglied der kritischen Klasse“), und `HotAgainstDot` steht hinter allen
 Heil-, Abwehr- und Wiederbelebungsslots vor dem Schaden (Konzept 08, „Schaden über Zeit: HoT gegen DoT“).
 
-**GCD-Slot 8 beim Heiler (A565, A574):** Die Reinigung steht vor den Heilungen und nimmt den Platz für einen Zustand,
-der am Ende tötet, immer, und für einen, der beim Ablauf in einen schlimmeren umschlägt, solange kein Mitglied in der
-kritischen Klasse steht; alles andere wartet, bis weder Heilung noch Abwehr ansteht – Konzept 07, „Reinigung oder
-Heilung".
+**GCD-Slot 8 beim Heiler (A565, A574):** Die Reinigung steht vor den Heilungen, nimmt den Platz aber nur für Zustände, die mehr
+schaden als eine Heilung später: was am Ende tötet, was in einen schlimmeren umschlägt, was an Ort und Stelle hält und der Kontrollverlust am
+angegriffenen Tank. Einem Mitglied der kritischen Klasse weicht jede davon, die tödliche nur, solange für alle tödlichen noch Zeit bleibt. Alles
+andere wartet, bis weder Heilung noch Abwehr ansteht. Der Rang je Art: Konzept 07, „Reinigung oder Heilung".
 
 **Befohlene Aktionen mit Ziel (Upstream 7.5.6.22, A264):** Ein DoActions-Befehl oder ein abgefangenes Makro kann ein
 Ziel tragen – einen Platzhalter wie `<t>`, `<2>`, `<mo>` oder eine Zielart wie `<LowHP>`. Solange der Befehl in der
@@ -498,9 +510,9 @@ als Treffer auf den Spieler, sodass auch der Schutz nur für ihn fällt (`SelfPr
 
 Beide Ketten sind **fest verdrahtet** und für alle Jobs gleich. Daraus folgt:
 
-- Alles oberhalb von `GeneralGCD` kann `GeneralGCD` **aushungern**. Ein
-  gesetztes Heil-Flag verhindert dauerhaft, dass ein Zweig in `GeneralGCD`
-  jemals drankommt — unabhängig davon, wie wichtig er ist.
+- Alles oberhalb von `GeneralGCD` kann `GeneralGCD` **aushungern**: Solange ein
+  Heilslot eine Aktion meldet, kommt kein Zweig in `GeneralGCD` dran,
+  unabhängig davon, wie wichtig er ist. Findet der Heilslot keine (kein Mana, kein Ziel in Reichweite), läuft die Kette weiter.
 - Wer proaktive Logik in `GeneralGCD` platziert, muss sie in `HealAreaGCD` und `HealSingleGCD` **wiederholen**, sonst
   greift sie im Heilfall nicht. Für einen HoT gegen einen gemessenen DoT trägt das der eigene Slot `HotAgainstDot` vor
   `GeneralGCD` (Konzept 08, „Schaden über Zeit: HoT gegen DoT“); ein HoT, den eine Rotation nur in `GeneralGCD` hält,
@@ -513,7 +525,7 @@ und aus derselben Quelle eben auf sein Ende zulaufen sehen; dann ist er abgelauf
 - *Spiel:* Der Client führt für einen Status ohne Ende die Restzeit 0. Einen befristeten zählt er selbst bis 0 herunter, und erst die
   Nachricht des Servers nimmt ihn weg: bei Temporäre Unverwundbarkeit (Transcendent) 0,66 bis 0,95 s später (10. bis 13.12.2026, A1058).
 - *Im Kampf:* Als endlos gelesen, galt ein Tank in dieser letzten Sekunde unter Heiliger Boden als für die ganze Vorausschau geschützt,
-  und die Heilung für den Treffer danach wartete; ein Dunkelritter unter Totenerweckung hatte am Ende seiner Frist scheinbar
+  und die Heilung für den Treffer danach wartete; ein Dunkelritter unter Walking Dead (dem Status, in den Totenerweckung am Todespunkt umschlägt) hatte am Ende seiner Frist scheinbar
   unbegrenzt Zeit; eine Heilung über Zeit lief ohne Ende, und die Schwelle des Mitglieds blieb gesenkt; eine ausgelaufene Verwundbarkeit auf dem Co-Tank
   löste Herausforderung aus.
 - *Woran RSR es erkennt:* Liest es eine Restzeit von höchstens einem GCD, merkt es sich den Zeitpunkt des Endes je Träger, Status und Quelle.
@@ -561,8 +573,10 @@ ablaufen sehen, bedeutet null dagegen „jetzt fällig“, und die Sperre hält,
 (5191) sperrt für seine ganze Dauer (Upstream).
 
 *Beschleunigte Frist* (A1352). Setzt das Spiel einen laufenden Status auf dem Spieler mit anderem Zusatzwert neu, ohne
-seine Restzeit zu verlängern, läuft er fünfmal so schnell ab, wie seine Anzeige sagt. RSR rechnet ab diesem Augenblick mit
-einem Fünftel der gezeigten Restzeit. Verglichen wird je Status und Quelle, damit derselbe Status zweier Gegner nicht als neu gesetzt gilt (die Quelle blieb bei
+seine Restzeit zu verlängern, läuft er fünfmal so schnell ab, wie seine Anzeige sagt. RSR legt in diesem Augenblick sein Ende fest – jetzt
+und ein Fünftel der gezeigten Restzeit – und zählt mit der Uhr dorthin; schickt der Server die Restzeit neu, gilt der Endpunkt aus der neuen. Ein
+Fünftel der Anzeige in jedem späteren Bild wäre falsch, weil die Anzeige im gewöhnlichen Tempo weiterzählt: 1,4 s nach dem Wechsel von 7,98 s bleiben
+wirklich 0,2 s, ein Fünftel der Anzeige sagt 1,3 s, und RSR begänne noch eine Aktion, die in Pyretisch endet. Verglichen wird je Status und Quelle, damit derselbe Status zweier Gegner nicht als neu gesetzt gilt (die Quelle blieb bei
 24 von 24 Trägern dieselbe). Das gilt für jede Regel, die nach dem Ablauf eines Status auf dem Spieler fragt:
 Stillhalten, Blick („Umkehrung und Auge zur Laufzeit“), Zwangsmarsch und die Freigabe der Bewegungssperre.
 - *Messung* (Mitschnitt vom 22.12.2026, Euphrosyne, Althyk und Nymeia): Spinnrad legt „Arcane Fever“ mit 20 s und
@@ -601,13 +615,15 @@ und 06.12.2026): je Fall ein GCD. Auto-Angriffe ruhten über die ganze Dauer jed
 
 *Selbstprüfung im Kampf.* Trifft ihn im Augenblick des Ablaufs ein Schaden aus ihm selbst und lag seine letzte eigene
 Aktion weniger als 3 s davor, war die Rechnung zu knapp: Für diesen Status hält RSR bis zum Ende der Sitzung wieder die
-3 s. Lag keine Aktion darin, war es Bewegung, und nichts ändert sich. Jeder Ablauf schreibt eine Zeile ins
+3 s. Lag keine Aktion darin, war es Bewegung, und nichts ändert sich. Trifft ihn der Schaden nach dem Ablauf, höchstens einen GCD später, und nach einer
+Aktion, die erst dann ankam, straft dieser Status auch danach: Bis zum Ende der Sitzung hält RSR für ihn einen GCD über das Ende hinaus. Jeder Ablauf schreibt eine Zeile ins
 `DefenseTrace.log` mit dem Abstand der letzten Aktion.
 
 *Gegenthesen.* (1) „Eine Beobachtung bei 0,89 s belegt den Bereich darunter nicht.“ Richtig: Zwischen 0,09 und 0,89 s
 ist nichts gemessen; gehalten wird ab Animationssperre und Laufzeit [Schätzung: 0,65 bis 0,8 s]. Dafür steht die
-Selbstprüfung. (2) „Extreme Caution straft *nach* dem Ende.“ Wie lange, ist unbelegt; RSR und BossModReborn geben mit
-dem Ende frei. Messweg ist ein Mitschnitt mit dem Status. (3) „Churning straft nur Bewegung.“ Die Bombe sagt dasselbe
+Selbstprüfung. (2) „Extreme Caution straft *nach* dem Ende.“ So sagt es sein Text; wie lange, ist unbelegt. BossModReborn gibt mit dem Ende
+frei, RSR ebenso. Stimmt der Text wörtlich, trifft die erste Aktion danach in die Strafe; die Selbstprüfung hält ab dann einen GCD
+länger, sodass es bei einem Treffer bleibt. Von vornherein länger zu halten, kostete jedes Mal einen GCD für eine Strafe, die kein Werkzeug kennt. (3) „Churning straft nur Bewegung.“ Die Bombe sagt dasselbe
 und straft auch die Aktion; der Preis der Vorsicht ist höchstens ein GCD.
 
 *Bilanz:* Unter Bomben fehlen am Ende rund ein statt zwei GCDs und Auto-Angriffe nur für diese Zeit; unter den Vorstatus
@@ -706,7 +722,10 @@ Upstream 7.5.8.11 (38afb1730) nahm dafür drei „Out of the Action“ ohne das 
 Text trifft im Blatt 17 Zeilen ohne das Flag (xivapi v2, 26.11.2026): diese drei, Fetters 3755, Bonds of Loathing 4185
 und zwölf Verwandlungen („Transformed into a toad and unable to execute actions“: Toad dreimal, Occult Toad, Imp, Piggy,
 Chicken, Odder, Owlet, Away with the Fae, Beyond Beleafed, Miracle of Nature). Im Kampf: Unter ihnen nimmt das Spiel
-keine Aktion an; RSR wartet, statt ins Leere zu drücken, und mit dem Ende des Status geht die Rotation weiter. Die
+keine Aktion an; RSR wartet, statt ins Leere zu drücken, und mit dem Ende des Status geht die Rotation weiter. *Ausnahme:* eine Aktion,
+deren Wirktext sie unter solchen Zuständen zulässt. In PvP ist das Purify (29056: „Can be used even when under the effect of certain status
+afflictions“): Es löst Betäubung, Stille, Deep Freeze und Miracle of Nature und geht vor der Sperre; ohne die Ausnahme stürbe der Spieler im Stun mit
+bereitem Purify (Konzept 25). Die
 Erkennung über den Text ist die allgemeine Regel, die Upstreams Liste einschließt, und gilt auch für einen künftigen
 Status mit demselben Text. *Gegenthese:* Unter einer Verwandlung handelt der Spieler mit ihren eigenen Aktionen (Tiefe
 Gewölbe, Daedalus v0.1.130, 21.11.2026). Widerlegt für diese: Transfiguration (565, 4708) sagt
@@ -737,7 +756,7 @@ eigener Abklinggruppe ist und sie einen Status gibt (`StatusProvide` oder `Targe
 unabhängig vom Fenster der Auffrischung und von `ShouldCheckStatus` der Aktion, und unabhängig davon, ob ein Aufrufer
 die Statusprüfung überspringt.
 - *Warum:* Solange der Status steht, ersetzt das Spiel den Knopf: Glockenspiel (#25862) wird zum zweiten Teil (#28509),
-  Erdstern zur Stellaren Detonation, Makrokosmos zu Mikrokosmos, Horoskop zu seiner Auslösung, Wildfire zum Detonator. Der Wirktext des Detonators nennt den Wechsel selbst: Wildfire wird zu ihm, sobald er ausführbar ist; der von
+  Irdischer Stern zur Stellaren Detonation, Makrokosmos zu Mikrokosmos, Horoskop zu seiner Auslösung, Wildfire zum Detonator. Der Wirktext des Detonators nennt den Wechsel selbst: Wildfire wird zu ihm, sobald er ausführbar ist; der von
   Glockenspiel löst die übrigen Stapel beim Ablauf oder beim zweiten Ausführen derselben Aktion aus (xivapi v2, Action
   16766 und 28509, gelesen 19.12.2026).
   RSR liest Abklingzeit, Ladungen und Status des Spiels über die ersetzte Id; die Folgeaktion ist bereit, also besteht
@@ -745,7 +764,7 @@ die Statusprüfung überspringt.
   `StatusProvide` zwar, gibt die Aktion aber in den letzten zwei GCDs des Status zur Auffrischung frei
   (`StatusRefreshGcdCount`); auffrischen kann der Druck dort nicht, er löst die Folgeaktion zu früh aus.
 - *Woran die Folgeaktion zu erkennen ist:* an der Abklinggruppe (Spalte `CooldownGroup` des Blatts Action, xivapi v2,
-  gelesen 19.12.2026). Eine Folgeaktion hat eine eigene: Glockenspiel 23 gegen 1, Erdstern 13 gegen 9, Makrokosmos 23
+  gelesen 19.12.2026). Eine Folgeaktion hat eine eigene: Glockenspiel 23 gegen 1, Irdischer Stern 13 gegen 9, Makrokosmos 23
   gegen 1, Horoskop 15 gegen 6, Wildfire 20 gegen Detonator 1. Eine Aufwertung durch ein Merkmal teilt die Gruppe
   der Aktion, die sie ersetzt, und frischt ihren Status auf wie diese: Raw Intuition und Bloodwhetting 7, Sheltron und
   Holy Sheltron 3, Sentinel und Guardian 20, Shadow Wall und Shadowed Vigil 21, Vengeance und Damnation 22, Nebula und
@@ -755,8 +774,8 @@ die Statusprüfung überspringt.
   (Ninjutsu, Tsubame-gaeshi, Continuation, Astral Flow); ihr Status ist kein Grund zur Ablehnung. Eine Aktion mit Status
   wird dagegen für ihren Status gewählt; ihre Folgeaktion nennt jede Rotation, die sie will, unter eigenem Namen
   (`LiturgyOfTheBellPvE_28509`, `StellarDetonationPvE`, `MicrocosmosPvE`, `HoroscopePvE_16558`, `NastrondPvE`,
-  `HarvestMoonPvE`; Stand 19.12.2026, Textsuche über die Rotationen). Detonator ruft keine Rotation; er löst beim Ablauf
-  von Wildfire von selbst aus.
+  `HarvestMoonPvE`; Stand 19.12.2026, Textsuche über die Rotationen). Den Detonator braucht der Maschinist nur vor dem Tod des Ziels (Konzept 14,
+  „Maschinist“); sonst löst er beim Ablauf von Wildfire von selbst aus.
 - *Befund* (alle Spuren 05. bis 16.12.2026, Weißmagier): 39 zweite Drücke des Glockenspiels, jeder 1,0 bis 9,9 s nach
   dem Setzen und jeder aus einer erneuten Wahl von #25862 durch die Serienregel (25) oder die Flächenabwehr (14), keiner
   aus dem Pfad des zweiten Drucks (Konzept 08, „Der zweite Druck“). In 34 davon traf danach noch ein Treffer mit Schaden
@@ -766,8 +785,9 @@ die Statusprüfung überspringt.
   Rotationen findet jede Folgeaktion unter eigenem Namen; eine Rotation, die sich auf die Ersetzung verlässt, fände
   sie nicht. Hält nicht für die gefundenen; für eine abgeleitete Rotation außerhalb des Repositorys unbelegt.
   *Gegenthese 2 – Eine Aufwertung mit eigener Gruppe:* Sie fiele unter die Ablehnung, solange ihr Status steht, und
-  frischte ihn erst nach seinem Ende auf. Die geprüften Aufwertungen teilen die Gruppe; eine mit eigener Gruppe ist
-  unbelegt. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Liest `AdjustedID` die Ersetzung nicht, greift die
+  frischte ihn erst nach seinem Ende auf. Zwei gibt es, Physis II und Inner Release (je Gruppe 12 gegen 11 der Grundaktion), beide ohne Folge: 60 s
+  Abklingzeit liegen weit über 15 s Status. Umgekehrt teilt Harvest Moon die Gruppe 58 mit Soulsow und wird nicht als Folgeaktion erkannt; dort sperrt der
+  Status ohne Ende, den Soulsow gibt. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Liest `AdjustedID` die Ersetzung nicht, greift die
   Regel nie. Die Spur belegt sie: gewählt #25862, ausgeführt #28509.
 - *Messweg:* Führt das Spiel eine andere Id aus als die gewählte, schreibt die Spur „used Name #Ausgeführt, chosen as
   #Gewählt“ (`DefenseTrace.Executed`). Für eine Aktion mit Status steht diese Zeile nicht mehr; beim Glockenspiel fehlt
@@ -826,21 +846,25 @@ nicht, weil Füller und Fläche auf verschiedenen Stufen steigen:
 |---|---|---|
 | Weißmagier, Holy | Steinzauber, Glare | 2 bis Stufe 71, danach 3 |
 | Astrologe, Gravity | Malefic | 2 |
-| Gelehrter, Art of War | Ruin, Broil | 1 bis Stufe 53, danach 2 (die Rotation zählte schon so) |
-| Weiser, Dyskrasia | Dosis | 2 bis Stufe 71, danach 3 |
-| Tänzer, Windmill und Bladeshower | Cascade und Fountain | 3 bis Stufe 24, danach 2 |
+| Gelehrter, Art of War | Ruin, Broil | 2 |
+| Weiser, Dyskrasia | Dosis | 2; 3 von Stufe 72 bis 81 und ab 94 |
+| Tänzer, Windmill und Bladeshower | Cascade und Fountain | 2 |
 | Tänzer, Rising Windmill · Bloodshower · Fan Dance II | Reverse Cascade · Fountainfall · Fan Dance | 2 |
-| Barde, Quick Nock und Ladonsbite | Heavy Shot, Burst Shot | 2; 3 von Stufe 76 bis 81 |
-| Barde, Wide Volley und Shadowbite | Straight Shot, Refulgent Arrow | 2; 3 auf Stufe 70 und 71 und unter Barrage |
+| Barde, Quick Nock und Ladonsbite | Heavy Shot, Burst Shot | 2 |
+| Barde, Wide Volley und Shadowbite | Straight Shot, Refulgent Arrow | 2; unter Barrage 3, auf Stufe 70 und 71 4 |
 | Barde, Rain of Death | Bloodletter, Heartbreak Shot | 2 |
 | Maschinist, Spread Shot und Scattergun | Split, Slug und Clean Shot | 2 bis Stufe 25, danach 3 |
-| Beschwörer, Outburst und Tri-disaster | Ruin | 3; 5 von Stufe 54 bis 73, danach 4 |
+| Beschwörer, Outburst und Tri-disaster | Ruin | 3; 4 von Stufe 54 bis 73 und ab 94 |
 | Beschwörer, Astral Flare · Brand of Purgatory · Umbral Flare | Astral Impulse · Fountain of Fire · Umbral Impulse | 3 |
-| Beschwörer, Flächen der Primae | Rubin-, Topas- und Smaragdzauber | 3; von Stufe 72 bis 81 Rubin 4, Smaragd 5, ab 74 4, Topas 4, ab 74 3 |
-| Rotmagier, Scatter und Impact | Verthunder | 4 bis Stufe 65, 2 bis Stufe 81, danach 3, unter Acceleration 2 |
-| Rotmagier, Verthunder II und Veraero II | Jolt, ab Stufe 26 Verfire | 2 bis Stufe 25, danach 3 |
-| Ninja, Death Blossom und Hakke Mujinsatsu | Spinning Edge, Gust Slash, Aeolian Edge | 4; ab Stufe 86 im eigenen Doton 3 |
-| Schnitter, Spinning und Nightmare Scythe | Slice, Waxing und Infernal Slice | 4 |
+| Beschwörer, Flächen der Primae | Rubin-, Topas- und Smaragdzauber | 3; Rubin und Smaragd auf Stufe 72 und 73 4 |
+| Rotmagier, Scatter und Impact | Verthunder | 3; 4 von Stufe 62 bis 65, 2 von 66 bis 93; unter Acceleration 2, von 62 bis 65 3 |
+| Rotmagier, Verthunder II und Veraero II | Jolt, ab Stufe 26 Verfire | 2 bis Stufe 25, danach 3; 4 von 62 bis 73 |
+| Ninja, Death Blossom und Hakke Mujinsatsu | Spinning Edge, Gust Slash, Aeolian Edge | 3; ab Stufe 94 4, im eigenen Doton 3 |
+| Schnitter, Spinning und Nightmare Scythe | Slice, Waxing und Infernal Slice | 3; ab Stufe 94 4 |
+
+Gerechnet aus den Fassungen, die ein Wirktext je Stufe hat (garlandtools.org, mit den Stufen der Merkmale aus dem Blatt `Trait`, xivapi v2, 31.12.2026); RSR liest
+die Fassung der gespielten Stufe beim Spiel. Wer statt dessen die Zahlen der Stufe 100 einsetzt, bleibt stufensynchron zu lange beim Einzelziel: Auf Stufe 80 brächte der
+Schnitter gegen drei Gegner 380 statt 480 Potenz je GCD, der Beschwörer 300 statt 360.
 
 - *Im Kampf:* Auf einem Boss mit einem Begleiter wirkt der Astrologe Gravity II (280) statt Fall Malefic (270), der Barde
   Ladonsbite (280) statt Burst Shot (220) und Shadowbite (400) statt Refulgent Arrow (280), der Tänzer Bloodshower (400) statt Fountainfall (340).
@@ -848,7 +872,7 @@ nicht, weil Füller und Fläche auf verschiedenen Stufen steigen:
   Umgekehrt bleibt der Ninja auf drei Gegnern bei seiner Kombination (367 gegen 330 je GCD).
 - *Quelle:* The Balance (Skills Overview und Basic Guides, 7.05 bis 7.55, wörtlich gelesen 24.12.2026) nennt zwei Gegner für
   Gravity II und Ladonsbite, drei für Holy III, Dyskrasia II und Impact, vier für die Fläche des Ninja und drei im Doton,
-  zwei für Impact unter Acceleration. Beim Schnitter nennt es drei; nach den Wirktexten bringt die Fläche dort 480
+  zwei für Impact unter Acceleration. Beim Schnitter nennt es drei; ab Stufe 94 bringt die Fläche dort 480
   gegen 507 je GCD, RSR folgt dem Wirktext.
 - *Leisten:* Füllt das Einzelziel seine Leiste schneller, hebt der Vergleich die Zahl nur an und senkt sie nicht. Das trifft den
   Maschinisten ab Clean Shot (Batterie; ihr Wert aus den Texten der Automaton Queen: Konzept 14, „Maschinist“) und den Ninja, für dessen
@@ -872,7 +896,7 @@ nicht, weil Füller und Fläche auf verschiedenen Stufen steigen:
 | implizit über `AoeCount` in `CanUse` | alle | Zielsystem entscheidet |
 | Weiche über die AoE-Kombo | Samurai: AoE-Iaijutsu, wenn so viele Gegner im Radius von Fuko (darunter Fuga) stehen, wie dessen AoE-Zahl verlangt (`AoeComboReaches`); Ogi Namikiri im AoE-Zweig, wenn er selbst mehr als einen trifft | dieselbe Menge und Schwelle wie das Zielsystem der Kombo |
 | Potenzvergleich | Für alle Jobs an einer Stelle (`ActionTooltip.TryPotencyOn`, `AreaOutdamagesSingle`): Er liest die Tooltips zur Laufzeit und fällt auf die AoE-Zahl zurück, wo eine Zahl fehlt; `DefenseTrace.log` nennt einmal je Aktion und Stufe einen Tooltip ohne Potenz. Leser: Dunkelritter, Abyssal Drain statt Carve and Spit, wo er auf den Getroffenen mehr bringt (ab Werk ab 3); dazu Auto Crossbow, Hellfrog, Foul (A342–A345; Abgleich mit The Balance: Konzept 14, „AoE-Schwellen aller Jobs“); Monk je Form gegen den Schnitt des Fury-Kreislaufs (A1439) | Tooltips zur Laufzeit, AoE-Zahl als Untergrenze |
-| eigene Zählung | Monk: Perfect Balance für AoE ab zwei Gegnern in 3 Yalm | offen: die Schwelle 2 ist Upstreams Zahl, nicht hergeleitet |
+| eigene Zählung | Monk: ob Perfect Balance im Rudel geht, ohne auf das Burstfenster zu warten (ab zwei Gegnern in 3 Yalm) | die Zahl sagt nur, wann; welche GCDs darunter fallen, entscheidet der Potenzvergleich je Form (Konzept 01, „MNK“) |
 
 Wie Samurai, Dunkelritter und Monk zählen und wo die Zählung des Monk von der Regel abweicht, steht bei ihnen in Konzept
 01 („SAM“, „DRK“, „MNK“). Viper und Blaumagier zählen nicht selbst (nur „ein Gegner in Reichweite").
@@ -1044,12 +1068,12 @@ die Füllheilung als `CustomRotation.FillerHealDue`, das auch die frühe Dia des
 
 | Job | Sofort-GCDs, wenn kein Zauber startbar ist | Abweichung von der Regel |
 |---|---|---|
-| Weißmagier | Glare IV, Afflatus Misery, Lilien in Pausen; ab zwei Lilien eine Lilie (Rapture vor Solace); danach Dia jeden GCD („Use DOT while moving even if it does not need refresh", ab Werk an; Dia trifft auch direkt) | ohne Grenze der Restzeit: Die Option verlangt Dia, auch wenn sie nicht erneuert werden muss, und Dia trifft auch direkt (Konzept 01, „Eine Lilie statt einer frühen Dia im Laufen“); hinter die Füllheilung tritt sie wie jeder frühe DoT zurück; die Lilie geht vor der frühen Dia (A933) |
+| Weißmagier | Glare IV, Afflatus Misery, Lilien in Pausen; ab zwei Lilien eine Lilie (Rapture vor Solace); danach Dia jeden GCD („Use DOT while moving even if it does not need refresh", ab Werk an; Dia trifft auch direkt) | ohne Grenze der Restzeit, weil Dia auch direkt trifft; ihr Ertrag ist (85 + (D − R)/D × 265) von 350 eines Glare III, also nie unter einem Viertel, und gegen ihn steht dieselbe MP-Waage wie bei jedem frühen DoT: Unter der Linie geht keine, damit die 400 MP für Heilung und Wiederbelebung bleiben (Konzept 01, „Eine Lilie statt einer frühen Dia im Laufen“); hinter die Füllheilung tritt sie wie jeder frühe DoT zurück; die Lilie geht vor der frühen Dia (A933) |
 | Gelehrter | Biolysis vor ihrer Zeit, wo sie mehr bringt als Ruin II (unten); sonst Ruin II nach „Seconds you must be moving before Ruin II will be used" (ab Werk 0 s) | keine (A1450) |
 | Weiser | Phlegma, im Laufen auch die letzte Ladung; Toxikon; Eukrasia mit Eukrasian Dosis vor ihrer Zeit nach „Ein DoT vor seiner Zeit“ | keine (A603) |
-| Astrologe | Lightspeed, im Laufen beide Ladungen („Use both stacks of Lightspeed while moving", ab Werk an); Combust vor seiner Zeit nach „Ein DoT vor seiner Zeit“ | keine (A603) |
+| Astrologe | Lightspeed („Use both stacks of Lightspeed while moving", ab Werk an), die letzte Ladung nur, wenn sie bis zum nächsten Burst nachgeladen ist (60 s; Zeitpunkt aus der Burst-Uhr): Dort macht sie die Webplätze für Divination, Karten und Oracle frei (The Balance, Skills Overview, 31.12.2026: „Always try to keep one charge for your 2 minute burst“); Combust vor seiner Zeit nach „Ein DoT vor seiner Zeit“ | keine (A603) |
 | Schwarzmagier | Triplecast im Laufen; Paradox, Firestarter, High Thunder zur Erneuerung; Xenoglossy oder Foul vor Scathe | keine (A602) |
-| Beschwörer | Ruin IV und Titans Edelsteine (Topaz Rite). Swiftcast gehört nicht dazu, weil der Beschwörer damit wiederbelebt; Slipstream oder Ruby Rite mit Swiftcast nur hinter Upstreams Option „Swiftcast for movement uptime“, ab Werk aus, die ausdrückliche Wahl eines Spielers, der Schaden vor Wiederbelebung stellt (Konzept 14, „Beschwörer“) | keine; die Option weicht ab, ab Werk aus |
+| Beschwörer | Ruin IV, Titans und Garudas Edelsteine (Topaz Rite, Emerald Rite) und die GCDs der Demi-Phasen; im Laufen stehen nur Slipstream und Ruby Rite. Swiftcast gehört nicht dazu, weil der Beschwörer damit wiederbelebt; Slipstream oder Ruby Rite mit Swiftcast nur hinter Upstreams Option „Swiftcast for movement uptime“, ab Werk aus, die ausdrückliche Wahl eines Spielers, der Schaden vor Wiederbelebung stellt (Konzept 14, „Beschwörer“) | keine; die Option weicht ab, ab Werk aus |
 | Rotmagier | Dualcast-Folge; ohne Dualcast Acceleration, Grand Impact, Enchanted Reprise | keine |
 | Piktomant | Hämmer, Holy in White, Comet in Black (`PaintWhileMoving`) | keine |
 | Blaumagier | die Wertregel wählt unter den Zaubern, die gerade wirkbar sind (Konzept 01, „BLU“) | keine; die Struktur deckt sie ab |
@@ -1226,20 +1250,25 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   - was das Spiel als High-End markiert (`ContentFinderCondition.HighEndDuty`): die sieben Ultimates, der Chaotic-Raid, die
     vier Savage-Kämpfe der laufenden Stufe und die laufende Unreal-Prüfung (xivapi v2, 24.12.2026: 13 Inhalte);
   - was dieselbe Gegenstandsstufe verlangt wie die laufende Savage-Stufe und zu einer schweren Gattung gehört: Die Schwelle
-    ist die niedrigste Mindeststufe unter den markierten Kämpfen, die nicht angleichen (zurzeit 760, AAC Heavyweight M1
-    Savage); schwer ist die Gruppe der Inhaltssuche, in der ein markierter Kampf steht (Savage-Raids und
+    ist die niedrigste Mindeststufe über null unter den markierten Kämpfen, die nicht angleichen (zurzeit 760, AAC Heavyweight M1
+    Savage; Dancing Mad (Ultimate) nennt weder Mindeststufe noch Angleichung und zählt deshalb nicht mit); schwer ist die Gruppe der Inhaltssuche, in der ein markierter Kampf steht (Savage-Raids und
     High-End-Prüfungen der laufenden Erweiterung), dazu die Dungeons der V&C-Suche (Gattung 30). Das trifft heute die Extreme-Prüfungen
-    Hell on Rails (760) und the Unmaking (770), Another Merchant's Tale (770) und The Merchant's Tale (Advanced) (760).
+    Hell on Rails (760) und the Unmaking (770), Another Merchant's Tale (770) und The Merchant's Tale (Advanced) (760);
+  - die Dungeons der V&C-Suche, die eine feste Rollenverteilung verlangen (`ContentMemberType` mit Tank und Heiler): die drei älteren „Another“-Dungeons und ihre
+    Savage-Fassungen. Sie gleichen die Gegenstandsstufe an (635 und 665) und bleiben deshalb so schwer, wie sie gedacht waren; die Variant-Dungeons
+    daneben lassen ein bis vier Spieler ohne Rollen zu und sind leicht;
+  - der Fork-Turm der Magie (extrem): Er hat als einziger Teil von Kreszentia eine eigene Zeile der Inhaltssuche, zu der Allianzen sich anmelden
+    (`AllowAllianceRegistration`), und gleicht an (700). Der Fork-Turm des Blutes im Südhorn hat keine; ihn kann RSR so nicht erkennen.
   - *Warum die Mindeststufe:* Keine Extreme-Prüfung trägt das Kennzeichen, auch die laufende nicht. Savage- und
     Extreme-Kämpfe von 7.x gleichen die Gegenstandsstufe nicht an (`ItemLevelSync` 0, auch bei der laufenden Stufe). In den
     älteren kämpft man deshalb mit der heutigen Ausrüstung, und der Kampf ist leichter, als er gedacht war; ein Kampf mit der
-    Mindeststufe der laufenden Savage-Stufe hat diesen Vorsprung nicht. Ultimates und Unreal gleichen an und bleiben
+    Mindeststufe der laufenden Savage-Stufe hat diesen Vorsprung nicht. Ultimates (bis auf Dancing Mad) und Unreal gleichen an und bleiben
     schwer; sie sind markiert. Die Schwelle steigt mit jeder neuen Savage-Stufe von selbst.
-  - *Verworfen:* Angleichung als Kriterium (kein Savage- oder Extreme-Kampf von 7.x hat sie, wohl aber jeder Dungeon der
+  - *Verworfen:* Angleichung allein als Kriterium (kein Savage- oder Extreme-Kampf von 7.x hat sie, wohl aber jeder Dungeon der
     ersten Stufe); allein die Mindeststufe (die gewöhnlichen Prüfungen der nächsten Stufe lägen darüber); „alle Extreme“
     (ältere sind leicht).
-  - *Nicht erfasst:* the Final Verse (Quantum) und der Fork-Turm (Forked Tower). Der erste nennt keine Mindeststufe, der zweite trägt die von
-    Kreszentia (690); keine Angabe des Spiels zeigt dort die Schwierigkeit. Wer dort trinken will, stellt „überall“ ein.
+  - *Nicht erfasst:* the Final Verse (Quantum) und der Fork-Turm des Blutes. Der erste nennt keine Mindeststufe, der zweite liegt im offenen
+    Gebiet des Südhorns; keine Angabe des Spiels zeigt dort die Schwierigkeit. Wer dort trinken will, stellt „überall“ ein.
   - Dungeons, Prüfungen und Raids der normalen Stufe, die offene Welt und die Trainingspuppe sind gewöhnliche Kämpfe: keine
     Tinktur. Upstreams Ausnahme für die Trainingspuppe unter „nur High-End" ist entfernt (A501) – auf ihr wird nichts
     überstanden und nichts beendet; wer einen Burst mit Tinktur an der Puppe üben will, stellt „überall" ein.
@@ -1395,7 +1424,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   Gemeinschaftsquelle, 16.12.2026). Die Arznei, die zuerst geht, sperrt die anderen für ihre eigene Zeit: eine Tinktur
   Heiltrank und Äther für 300 s (HQ 270 s), ein Heiltrank die Tinktur für 75 s (HQ 67 s). Ab Werk trinkt RSR Heil- und
   Manatränke nie („Use HP potions", „Use MP potions", ab Werk aus; Schwelle darunter je 50 %) und Tinkturen nur in
-  High-End-Inhalten. Die drei Einstellungstexte nennen die gemeinsame Wiederverwendung. Ein Tank, der in einem Dungeon
+  schwierigen Kämpfen. Die drei Einstellungstexte nennen die gemeinsame Wiederverwendung. Ein Tank, der in einem Dungeon
   mit „überall" eine Tinktur trinkt, hat bis zu fünf Minuten keinen Heiltrank.
 - *Wann ein Heiltrank geht, nach Upstream 78b43e656 (A894):* Die Arznei-Einstellungen stehen in einer eigenen Gruppe
   („Auto > Item Usage"). Upstream ergänzt eigene Bedingungen des Tranks. Er geht nur im Kampf, außer „Use HP potions
@@ -1466,7 +1495,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     („the tincture goes in each burst window where it is ready and in your inventory") und gegen seine Vorgabe, sie in
     jeder Burstphase zu trinken, in der sie nutzbar und vorhanden ist (A500). In einem Savage-Kampf von acht bis zehn
     Minuten fehlten so beide Tinkturen eines Jobs; in der laufenden Unreal-Prüfung, die er spielt (Shinryu, A515),
-    ebenso. *Im Kampf:* Jeder Kampfjob trinkt sie, wo „Tincture usage" es erlaubt – ab Werk in High-End-Inhalten –,
+    ebenso. *Im Kampf:* Jeder Kampfjob trinkt sie, wo „Tincture usage" es erlaubt – ab Werk in schwierigen Kämpfen –,
     sobald seine Rotation im Burst `UseBurstMedicine` ruft und eine seines Hauptwerts im Inventar liegt; ob jede
     Rotation in jeder Burstphase ruft, ist unbelegt („Im Kampf trinken“).
   - *Optionen:* A nichts; B ab Werk an, weiter je Job, gespeichertes „aus" einmalig auf „an"; C Ausschluss für alle
@@ -1484,7 +1513,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     „nie"; Chance – eine Regel für Tränke und Tinkturen; Bedrohung – dieselbe Abzweigung an `BaseItem.IsEnabled` wie bei
     den Tränken. *Ergebnis:* C.
   - *Folgen zweiter Ordnung:* Jede Tinktur sperrt Heiltrank und Äther 300 s („Eine Wiederverwendung für alle Arzneien“);
-    in High-End-Inhalten auf jedem Job fünf Minuten nach jeder Tinktur (HQ viereinhalb), nach einer Tinktur des Pulls
+    in schwierigen Kämpfen auf jedem Job fünf Minuten nach jeder Tinktur (HQ viereinhalb), nach einer Tinktur des Pulls
     also bis zur fünften Minute, nach einer bei 2:00 bis zur siebten. Das ist seine Abwägung (A500, „Tincture usage"
     nennt die Sperre), die Gegenrichtung ist verworfen („Vorrang: Tränke warten auf die Tinktur“). Liegt nur ein alter
     Grad im Inventar, geht dieser, mit kleinerem Zugewinn und derselben Sperre (die Spielblätter deckeln den Bonus je
@@ -1499,52 +1528,31 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   - *Gegenthese 2 (F ist richtig, die Wahl gehört je Job):* Ohne Grund im Kampf („Abwägung im Kampf“) und mit einer zweiten Liste je Job
     neben „Tincture usage" – zwei Stellen für dieselbe Frage. Widerlegt.
   - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Wo er die Tinktur schon eingeschaltet hat, ändert sich
-    nichts; ebenso ohne Tinktur im Inventar, außerhalb von High-End (ab Werk) und mit „nie". Ändern muss sich etwas genau
-    auf den übrigen Jobs in High-End-Inhalten, etwa in der Unreal-Prüfung: Dort ruft die Rotation die Tinktur im Burst,
+    nichts; ebenso ohne Tinktur im Inventar, außerhalb schwieriger Kämpfe (ab Werk) und mit „nie". Ändern muss sich etwas genau
+    auf den übrigen Jobs in schwierigen Kämpfen, etwa in der Unreal-Prüfung: Dort ruft die Rotation die Tinktur im Burst,
     und nur der Schalter hielt sie (`BaseItem.CanUse`). Für den Defekt widerlegt.
 - *Die Schwelle nach der Vorhersage, wo kein Heiler lebt* (A641). „Use HP potions below this HP" liest deine LP jetzt – und lebt kein Heiler in der Gruppe
-  (`DataCenter.AnyLivingHealer`), zusätzlich deine LP beim nächsten Webfenster, einen GCD voraus, so wie RSR die kritische
-  Klasse vorhersagt (`GetForecastPlayerHealthRatio`, aus der Gesundheitshistorie). Liegt eine der beiden unter der
-  Schwelle, geht der Trank; der Wächter gegen Überheilung (fehlende LP mindestens so viel, wie der Trank heilt) bleibt.
-  Dieselbe Lesart gilt für den Heilgegenstand des Bretts (Konzept 21, K8) und die Regenerationstränke („Regenerationstränke
-  der Sonderinhalte“).
-  - *Anlass:* Als Beastmaster allein in Sägerschrei gegen einen Wurm stand er am 06.11.2026 bei 34 % LP, RSR sagte für
-    den nächsten GCD 9 % voraus („critical class"). Mit einer Schwelle zwischen 9 und 34 % wäre kein Trank gegangen, bis
-    die LP selbst darunter fielen – einen GCD später (getrunken wurde damals gar nicht, der Schalter war aus,
-    „Schalter je Gegenstand“). Am 04.11.2026 fiel er dort in 75 s von 93 auf 6 %, rund 1,2 % je Sekunde. Um 18:12:45
-    hätte auch diese Regel nicht getrunken: Er hatte 12 s zuvor selbst getrunken, und jede Arznei war gesperrt. *Im
-    Kampf:* Der Trank geht, sobald die LP beim nächsten Webfenster unter der Schwelle lägen – bei 1,2 % je Sekunde und
-    einem GCD Vorlauf (2,5 s) rund 3 % LP früher, bei einem Absturz wie dem des Wurms einen ganzen GCD früher.
-  - *Messgröße der Wahrscheinlichkeit:* der gemessene Verlauf deiner LP (Restzeit aus der Gesundheitshistorie, netto nach
-    allem, was dich heilt). Ohne Heiler kehrt niemand den Verlauf um; mit Heiler bleibt es bei den LP jetzt – dessen nächste
-    große Heilung steht in keinem Verlauf, und ein Trank zu früh sperrt Trank und Tinktur 75 s.
-  - *Warum einen GCD voraus und nicht sofort:* Ein Trank geht im Webfenster; verpasst er dieses, kommt das nächste erst
-    einen GCD später. Die sofortige Vorhersage (wie bei den Fähigkeitsheilungen, A213) läge fast bei den LP jetzt und
-    änderte nichts.
-  - *Text der Schwelle:* Der Trank geht nur, wenn deine LP – jetzt oder beim nächsten Fenster – unter ihr liegen; über
-    ihr trinkt RSR nur gegen einen Tankbuster (Konzept 08, „HP-Trank im Notfall“, A284). Die kritische Klasse allein öffnet keinen Trank: Liegt
-    deine Schwelle unter ihrer Linie, tränke RSR sonst über deiner Schwelle.
-  - *Preis:* Ohne Heiler geht der Trank bis zu einen GCD früher, auch wenn der Verlauf danach abflacht; der Wächter
-    verhindert, dass er überheilt.
-  - *Gegenthese 1 (kein Defekt):* Unter der Schwelle trank RSR schon; ein GCD später reicht. Für gleichmäßigen Verlust
-    hält sie: Ein Trank heilt gleich viel, ob er einen GCD früher oder später geht, und der Tod verschiebt sich nur, wenn
-    der Spieler zwischen beiden Fenstern fiele. Bei rund 3 % je GCD (04.11.2026) oder rund 200 von 2.785 LP je GCD gegen
-    den Wurm (7 %) ist das für keine Schwelle über 7 % der Fall. Widerlegt ist sie für einen einzelnen Treffer, der mehr
-    nimmt als die LP über der Schwelle: Dort geht der Trank vor ihm statt nach ihm, und seine Wiederverwendung beginnt
-    einen GCD früher. Die Regel schadet nicht, weil der Wächter gegen Überheilung bleibt.
-  - *Gegenthese 2 (ausgeliefert, und nichts ändert sich):* Mit „Heal ahead of incoming damage" aus ist die Vorhersage die LP
-    jetzt; ohne gemessenen Fall ebenso. Dann gilt die Schwelle auf die LP jetzt.
-  - *Universell:* Stufe „alle Jobs", die Bedingung ist kein lebender Heiler, kein Job.
-  - *Optionen:* (0) Nullvariante: nur die LP jetzt gegen die Schwelle – der Trank geht einen GCD später, bei einem
-    Absturz nach dem Treffer statt vor ihm. (A) Gebaut: ohne lebenden Heiler zusätzlich die LP beim nächsten Webfenster.
-    (B) Auch mit Heiler vorhersagen: Dessen nächste große Heilung steht in keinem Verlauf, und ein Trank zu früh sperrt
-    Trank und Tinktur 75 s. (C) Die kritische Klasse allein öffnet den Trank: RSR tränke über seiner Schwelle. *Abwägung
-    im Kampf:* (A) stärkt: Ohne Heiler geht der Trank vor einem Treffer, der mehr nimmt als die LP über der Schwelle.
-    Schwäche: bis zu einen GCD früher, auch wenn der Verlauf danach abflacht. Chance: Es ist dieselbe Vorhersage wie für
-    die kritische Klasse. Bedrohung: eine falsche Vorhersage (tragende Annahme zur Gesundheitshistorie). (0) trinkt nach
-    dem Treffer, (B) sperrt die Arznei vor der Heilung des Heilers, (C) bricht den Text der Schwelle. Es überwiegt (A);
-    der Wächter gegen Überheilung begrenzt die Schwäche. *Option falsch:* Ein Trank einen GCD zu früh sperrt die nächste
-    Arznei einen GCD früher; ohne Heiler ist das der Preis gegen einen Tod zwischen zwei Fenstern.
+  (`DataCenter.AnyLivingHealer`), zusätzlich, ob du nach dem Verlauf deiner LP vor dem nächsten Webfenster stirbst (`GetForecastPlayerHealthRatio`, einen GCD voraus,
+  null oder darunter; im Code offen: `TODO.md`, „Im Konzept entschieden, im Code zu bauen“). Trifft eines zu, geht der Trank; der Wächter gegen Überheilung
+  (fehlende LP mindestens so viel, wie der Trank heilt) bleibt. Dieselbe Lesart gilt für den Heilgegenstand des Bretts (Konzept 21, K8) und die
+  Regenerationstränke („Regenerationstränke der Sonderinhalte“); es ist dieselbe Bedingung, unter der ein Trank trotz „Hold HP and MP potions for the tincture“ geht.
+  - *Im Kampf:* Allein mit 55 % LP gegen einen Wurm, der 60 % je GCD nimmt: Die Schwelle (50 %) ist nicht erreicht, und beim nächsten Webfenster wäre es zu spät. Der Trank geht jetzt.
+  - *Warum nicht schon, wenn die Vorhersage unter die Schwelle fällt:* Sie sagt den Fall zu oft. Gemessen (27 Mitschnitte bis 22.12.2026, ohne Heiler in der Nähe,
+    vereinfachte Vorhersage aus den letzten 10 s) traten von 25 vorhergesagten Unterschreitungen von 50 % sechs binnen 2,5 s ein, zehn binnen 10 s; in
+    15 Fällen ginge der Trank also ohne Bedarf und sperrte jeden weiteren und die Tinktur für 75 s. Wo die Vorhersage stimmt, bringt der Trank einen GCD früher nichts: Er heilt
+    gleich viel. Nur der Tod zwischen zwei Webfenstern macht den Unterschied, und genau danach fragt die Regel.
+  - *Warum einen GCD voraus:* Ein Trank geht im Webfenster; verpasst er dieses, kommt das nächste erst einen GCD später.
+  - *Mit lebendem Heiler* gilt die Vorhersage nicht: Dessen nächste große Heilung steht in keinem Verlauf (die vorhergesagte Unterschreitung trat in 6 % der Fälle ein).
+  - *Text der Schwelle:* Über ihr trinkt RSR sonst nur gegen einen Tankbuster (Konzept 08, „HP-Trank im Notfall“, A284). Die kritische Klasse allein öffnet
+    keinen Trank: Liegt deine Schwelle unter ihrer Linie, tränke RSR sonst über deiner Schwelle ohne Todesgefahr.
+  - *Optionen:* (0) Nullvariante: nur die LP jetzt – ein Absturz über mehr als die LP über der Schwelle tötet mit bereitem Trank. (A) Die Vorhersage gegen die
+    Schwelle: 60 % der Tränke ohne Bedarf. (B) Auch mit Heiler. (C) Die kritische Klasse öffnet den Trank. (D) Gewählt: die Vorhersage gegen null.
+  - *Preis:* Ein falsch vorhergesagter Tod kostet einen Trank und 75 s Sperre; er setzt einen gemessenen Verlust von mehr als der ganzen verbliebenen Gesundheit je GCD voraus und
+    ist damit selten [Schätzung].
+  - *Gegenthese 1 (kein Defekt):* Unter der Schwelle trank RSR schon. Für jeden Verlust, der kleiner ist als die Schwelle je GCD, hält sie; dort ändert die Regel nichts. *Gegenthese 2 –
+    ein einzelner großer Treffer steht in keinem Verlauf:* Richtig; ihn fängt ein angekündigter Treffer auf den Spieler (Notfallzweig, Konzept 08), kein Verlauf. *Gegenthese 3
+    (ausgeliefert, und nichts ändert sich):* Mit „Heal ahead of incoming damage" aus oder ohne gemessenen Fall gilt die Schwelle auf die LP jetzt.
+  - *Universell:* Stufe „alle Jobs“; die Bedingung ist kein lebender Heiler, kein Job.
 - *Vorrang: Tränke warten auf die Tinktur* (Einstellung je Job „Hold HP and MP potions for the tincture", ab Werk aus;
   A502). Schaden gegen Heilung und Mana entscheidet jeder Spieler selbst (sein Hinweis und seine Präzisierung,
   03.11.2026: „die Entscheidung Sicherheit vor Schaden ist meine. andere Spieler können anders entscheiden").
@@ -1615,7 +1623,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
 |---|---|---|---|---|
 | Tinktur nur in schwierigen Kämpfen, dort in jeder Burstphase (03.11.2026) | Ab Werk keine Tinktur außerhalb eines schwierigen Kampfs (`IsHardForNow`); dort eine in jedem Burst, in dem sie bereit und vorhanden ist | „Tinktur nur in schwierigen Kämpfen, dort in jeder Burstphase, in der sie nutzbar und vorhanden ist“ | A500, A501, A645, A1455 | `DefenseTrace.log` „tincture held“; ACT: Tinktur des Spielers je Burst |
 | Trinkzeitpunkt nach Schaden, Generalisierung vor Spezialisierung (14.11.2026) | Bei gleicher Zahl der Tränke trinkt ein Job mit stärkerem 2-Minuten-Burst dort, sonst im Opener | „Opener oder später, alle Jobs“ | A780, A781; FFLogs, 14.11.2026 | Mitschnitt eines High-End-Kampfs: Zeile 21 der Tinktur je Job im Opener oder im 2-Minuten-Burst gegen das Ergebnis unter „Opener oder später, alle Jobs“ |
-| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Unter der Schwelle trinkt jeder Job; ohne lebenden Heiler schon, wenn die LP beim nächsten Webfenster darunter lägen | „Schalter je Gegenstand“; „Die Schwelle nach der Vorhersage, wo kein Heiler lebt“ | A635, A641 | `DefenseTrace.log` „critical class“ |
+| Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Unter der Schwelle trinkt jeder Job; ohne lebenden Heiler auch darüber, wenn er vor dem nächsten Webfenster stürbe | „Schalter je Gegenstand“; „Die Schwelle nach der Vorhersage, wo kein Heiler lebt“ | A635, A641 | `DefenseTrace.log` „critical class“ |
 | Die Abwägung Sicherheit gegen Schaden ist seine, andere entscheiden anders (03.11.2026) | „Hold HP and MP potions for the tincture“ ist ab Werk aus und hält eingeschaltet nur, solange die Tinktur käme | „Vorrang: Tränke warten auf die Tinktur“ | A502 | Mitschnitt mit der Option an: Zeile 21 eines Heil- oder Manatranks nur nach der Tinktur des Zyklus oder vor einem Tankbuster auf den Spieler (Zeile 20 des Wirkers) |
 | keine eigene; Upstream f1ef35ea1, verallgemeinert | Außerhalb des Kampfes ohne Countdown keine Tinktur | „Burst-Arznei nur im Kampf oder im Countdown“ | A433 | ACT: keine Zeile 21 einer Tinktur des Spielers außerhalb des Kampfes (Zeile 260), solange kein Countdown läuft (Zeile 268, nicht durch Zeile 269 abgebrochen) |
 
@@ -1626,11 +1634,9 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   aufeinanderfolgender Siege im Mitschnitt. In den Mitschnitten bis 22.12.2026 liegt in keinem High-End-Inhalt ein dritter
   Sieg am selben Tag; die Paare lagen höchstens 13 % auseinander (Shinryu, Unreal: 680 und 770 s, 639 und 645 s, 659 und
   653 s, 632 und 621 s).
-- Die Gesundheitshistorie sagt die eigenen LP einen GCD voraus. Gemessen ohne Heiler in der Nähe (27 Mitschnitte bis
-  22.12.2026, vor allem Crucible, vereinfachte Vorhersage aus den letzten 10 s): Sie sagt den Fall zu früh. Von 28
-  vorhergesagten Unterschreitungen einer Schwelle von 60 % traten 11 binnen 2,5 s ein, 17 binnen 10 s, bei 50 % 6 und 10 von
-  25; der Trank geht dann über der Schwelle. Das ist der Preis unter „Die Schwelle nach der Vorhersage, wo kein Heiler
-  lebt“; der Wächter gegen Überheilung begrenzt ihn. Mit Heiler trat sie in 6 % der Fälle ein, deshalb gilt sie dort nicht.
+- Die Gesundheitshistorie sagt den eigenen Tod einen GCD voraus. Als Vorhersage einer Schwelle trägt sie nicht: Von 28 vorhergesagten Unterschreitungen von
+  60 % traten 11 binnen 2,5 s ein, bei 50 % 6 von 25 (27 Mitschnitte bis 22.12.2026, vor allem Crucible); für den Fall unter null ist kein Fall gemessen.
+  Prüft: `DefenseTrace.log`, jeder Trank mit dem Zweig, der ihn freigab, und den LP danach.
 
 ## Der Burst des Jobs als Uhr
 

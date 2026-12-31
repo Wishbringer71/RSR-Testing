@@ -1004,8 +1004,8 @@ Barriere lässt, die beim Einschlag stehen (`DataCenter.AimedTankbusterLeaves`),
 vorhergesagter und einer auf jemanden, der kein Tank ist, öffnen den Zweig weiter ohne diese Frage.
 - *Im Kampf:* Der mittlere von 188 gemessenen Tankbustern nimmt 33 %. Ein Tank bei 70 % steht danach bei 37 %, und sein Heiler füllt ihn; ein Trank davor heilte höchstens 25 % und sperrte jeden weiteren Trank, die Tinktur und Phönixfeder für
   75 s. Dieselbe Lage vor einem Treffer von 68 % (jeder zehnte nimmt so viel) endet bei 2 %: Dort geht der Trank.
-- *Gegenthese – der Heiler ist beschäftigt oder tot:* Dann fällt der Tank nach dem Treffer unter die Schwelle des Tranks (Voreinstellung 50 %), und der Trank ist noch bereit. Ohne lebenden Heiler liest die Schwelle zusätzlich die
-  Gesundheit des nächsten Einschubs (Konzept 03, „Die Schwelle nach der Vorhersage, wo kein Heiler lebt“).
+- *Gegenthese – der Heiler ist beschäftigt oder tot:* Dann fällt der Tank nach dem Treffer unter die Schwelle des Tranks (Voreinstellung 50 %), und der Trank ist noch bereit. Ohne lebenden Heiler geht der Trank auch über der Schwelle, wenn
+  der Tank vor dem nächsten Einschub stürbe (Konzept 03, „Die Schwelle nach der Vorhersage, wo kein Heiler lebt“).
 - *Gegenthese – der Messwert ist zu klein:* Er ist der höchste je gesehene; ein größerer Treffer hebt ihn sofort. Die Linie liegt bei 15 % statt bei null.
 
 Der Treffer muss den Spieler erreichen (A284): Fragte der
