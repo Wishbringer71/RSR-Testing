@@ -682,9 +682,9 @@ public static partial class StatusHelper
 		StatusID.DamageUp,
 		StatusID.DarkDefenses,
 		StatusID.MagicDamageUp_2556,
-		StatusID.EvasionUp_1706
-        //StatusID.Invincibility_4539 maybe this, need verification, seems to be on guardian knight in Rooms & Lockwards part of forked tower
-    ];
+		StatusID.EvasionUp_1706,
+		StatusID.Invincibility_4539, // the Guardian Knight: 10 of 10 casts took it off (A1677)
+	];
 
 	/// <summary>
 	/// 

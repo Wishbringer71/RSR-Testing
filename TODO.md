@@ -101,13 +101,11 @@ Ort: Guard in `TryPvPEmergency`.
 Auflösung: ein ACT-Mitschnitt einer PvP-Partie mit Guard; die Vorhersage steht im Konzept.
 Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
 
-### Occult Crescent: welche Status Occult Dispel entfernt · N
+### Occult Crescent: welche Status Occult Dispel im Nordhorn entfernt · N
 
-RSR wirkt Occult Dispel nur auf Gegner mit einem der sechs Status in `StatusHelper.PhantomDispellable`. Trägt ein Gegner
-Damage Up unter einer anderen Id, behält er den Schadensbonus. Der Wirktext nennt „some exceptions“, das Statusblatt
-trennt sie nicht (`CanDispel` ist auch bei Damage Up aus).
-Auflösung: ein ACT-Mitschnitt aus Kreszentia mit Occult Dispel oder einem Gegner mit einem solchen Status.
-Konzept 03.
+RSR wirkt Occult Dispel nur auf Gegner mit einem Status aus `StatusHelper.PhantomDispellable`; im Südhorn ist die Liste an
+öffentlichen Mitschnitten gemessen. Trägt ein Gegner im Nordhorn einen anderen entfernbaren Vorteil, behält er ihn.
+Nächster Schritt: dieselbe Messung an öffentlichen Mitschnitten aus dem Nordhorn. Konzept 03, „Unverwundbare Gegner: erkennen und bannen“.
 
 ### Beastmaster und Blaumagier: welche Status Quelling Wave und Eerie Soundwave entfernen · N
 

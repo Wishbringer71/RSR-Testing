@@ -76,13 +76,13 @@ public partial struct ActionTargetInfo
 		var config = action.Config;
 		foreach (var spiked in DataCenter.SpikedHostiles.GetObjectInRadius(range))
 		{
+			if ((!free || DataCenter.IsManual) && spiked.GameObjectId != Svc.Targets.Target?.GameObjectId)
+			{
+				continue;
+			}
+
 			if (!removes)
 			{
-				if ((!free || DataCenter.IsManual) && spiked.GameObjectId != Svc.Targets.Target?.GameObjectId)
-				{
-					continue;
-				}
-
 				if (!CheckTimeToKill(spiked, action.TimeToKillAsked) || !CheckResistance(spiked, range) || !TargetOnScreen(spiked)
 					|| (config.IsRestrictedDOT && DataCenter.RestrictedDotNameIds.Contains(spiked.NameId))
 					|| (config.MinHPFeature && spiked.GetHealthRatio() <= config.MinHPPercent))

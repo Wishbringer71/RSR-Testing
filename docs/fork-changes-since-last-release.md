@@ -65,6 +65,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Ground areas while you move.** "Use them while moving" is now on by default, and it asks whether the fight stays put: against a boss, or where the
   enemies stay in the area, Asylum, Liturgy of the Bell or Earthly Star go down while you dodge. On the way to the next pack they wait. If you
   saved this setting as off, it stays off.
+- **Doom is cleansed to the last moment by every job.** While heals or defence were due, a Bard or Blue Mage took a Doom with 3 seconds or less left for harmless,
+  though the cleanse would still have landed. Necrosis and Throttle count as deadly for them now too.
 - **A companion healer counts as a healer even if you do not heal the companions.** With "Heal and raise party NPCs" off, a tank in a duty with NPC companions spent
   his defence as if nobody healed him.
 - **The second press of Liturgy of the Bell waits for the rest of a series.** Pressed between two hits, the bell gave 200 per stack instead of the 400 each
@@ -185,6 +187,12 @@ What this release changes in the fight. For the whole distance from upstream, se
 
 - **Movement actions know holes in the floor with MappingTheRealm too.** vnavmesh is being replaced by it, and RSR asked only
   vnavmesh. The game itself is still asked first and needs neither.
+
+- **Invulnerable enemies are recognised again by their status.** RSR compared the status icon with a number the game no longer uses, so an enemy
+  whose Invincibility was missing from the built-in list was attacked for nothing - the Guardian Knight in the Forked Tower: Blood, the King Ahriman
+  piece on the fifth board of the Crucible while its helpers live. It now reads the icon and the text from the game.
+- **Occult Dispel opens the Guardian Knight.** A Phantom Time Mage of level 4 takes his Invincibility off as soon as he is in range; before, RSR never
+  used the spell on him.
 
 ## Clock change
 - **The night the clocks change no longer breaks timers.** Every delay and "just used" ran on local time, so after the change to

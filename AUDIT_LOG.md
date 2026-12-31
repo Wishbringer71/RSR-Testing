@@ -45254,6 +45254,20 @@ sagt das Gegenteil: Aktionen mit kürzerer Abklingzeit gehen weiter. Mit Vorlauf
 *Zu A1675:* Zwei Pushs wies das Gate ab. Der erste nannte `ExportedAt` und `SecondsSinceLastNextGCDChange` nicht im `CHANGELOG.md`; beim zweiten baute das Testprogramm des Speichers (`revision_harness`) nicht, weil es `OtherConfiguration.Revision.cs` ohne `LocalClock` übersetzt. Es nimmt jetzt die Datei des Plugins mit; 32 von 32 Defekten seines Selbsttests werden erkannt. Beide Stände gehen in einem Push hinaus.
 *Prüfgrad:* Quelltext, Build, Prüfskripte. Konzept 24, „Texte der Spielblätter: `ToString()`, nicht `ExtractText()`“.
 
+### A1677 · Unverwundbare Gegner: Das Symbol im Vergleich gab es nicht mehr; Occult Dispel öffnet den Guardian Knight (31.12.2026)
+
+*Anlass:* Auftrag vom 31.12.2026, das TODO im vollen Loop abzuarbeiten; Eintrag „Occult Crescent: welche Status Occult Dispel entfernt“. Er wartete auf einen eigenen Mitschnitt; öffentliche FFLogs-Berichte beantworteten ihn, und der Zugang dazu besteht seit dem 07.11.2026.
+
+*Befund 1 (hoch, Upstream):* `StatusHelper.IsInvincibleStatus` verglich das Symbol mit 15024. Kein Zustand des heutigen Statusblatts trägt es (xivapi v2, 5850 Zeilen); die 23 Zustände der Unverwundbarkeit tragen 215024. Beim Verhängnis zog Upstream dieselbe Umnummerierung am 18.01.2026 nach (f6c1d7de6), hier nicht. Seither erkennt nur die Liste. Ihr fehlen 4539 (Guardian Knight, King Ahriman piece) und 2207 (Ruby Weapon, extrem), dazu 1444 und 4723 mit eigenem Symbol: Ihre Träger galten als angreifbar.
+*Befund 2 (mittel):* Der Eintrag von 4539 in die Bannliste hätte allein nichts bewirkt, sobald Befund 1 behoben ist: Ein unverwundbarer Gegner fällt vor der Zielwahl aus der Gegnerliste.
+*Befund 3 (niedrig, eigener Code, A588):* Im manuellen Modus durfte Quelling Wave einen Gegner mit Stacheln wählen, der nicht das Ziel des Spielers war.
+*Messung:* 12 Berichte aus dem Südhorn: 38 Einsätze auf den Guardian Knight, 10 davon unter 4539, alle 10 nahmen es. 29 eigene Mitschnitte: jeder unverwundbare Gegner darin stand in der Liste (325, 671, 775, 2267, 4410); 4539 kam nicht vor.
+*Gebaut:* `TellsInvulnerability` (Symbol aus dem Blatt gegen Invincibility 325, Wirktext; Zustände der eingebauten Liste entscheidet weiter die Liste); `ActionSetting.LiftsInvulnerability`, `DataCenter.InvincibleHostiles`, `ActionTargetInfo.AddInvincibleTargets`.
+*Befund 4 (hoch, Upstream):* `IsDangerous` nahm ein Verhängnis mit höchstens 3 s Restzeit aus. Heiler erkennen es vorher am Wirktext (`EndsInDeath`); Barde und Blaumagier reinigten es neben laufender Heilung oder Abwehr nicht mehr, obwohl die Reinigung noch angekommen wäre. `IsDangerous` fragt jetzt `EndsInDeath`; ob sie rechtzeitig ankommt, prüft `CanDispel`.
+*Eigener Entwurfsfehler, vor dem Commit behoben:* Der erste Entwurf ließ Symbol und Text auch über Zustände urteilen, die ein Spieler aus der Liste gestrichen hat.
+*Vorhersage:* Auf Brett 5 des Crucible trifft kein Angriff den King Ahriman piece, solange er Invincibility (4539, hex 11BB) trägt, außer Flächen um ein anderes Ziel (ACT-Zeilen 26/30 gegen 21); Angriffe auf ihn in dieser Zeit zeigten, dass die Erkennung nicht wirkt.
+*Prüfgrad:* Messung an Berichten, Statusblatt, Build, Prüfskripte; im Spiel nicht gesehen. Konzept 03, „Unverwundbare Gegner: erkennen und bannen“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

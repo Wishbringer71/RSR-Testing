@@ -2575,6 +2575,49 @@ einem mit Schutz vorn gibt es im Ersten Brett (Knochen-Ritter), bei Sophias Demi
 *Preis:* Steht der einzige Gegner bis zum Ende seines Status mit der geschützten Seite zu dir, fallen deine Fähigkeiten bis zu
 20 s später. Sie hätten in dieser Zeit nichts bewirkt.
 
+## Unverwundbare Gegner: erkennen und bannen
+
+*Was gilt (A1677):* Ein Gegner, der keinen Schaden nehmen kann, ist kein Ziel für Angriffe; die Gruppe schlägt solange einen anderen. RSR
+erkennt es an drei Zeichen, von denen eines genügt:
+1. *Das Symbol:* Der Zustand trägt dasselbe Symbol wie Invincibility 325, gelesen aus dem Statusblatt des Clients. 23 Zustände tragen es
+   (xivapi v2, 31.12.2026, 5850 Zeilen).
+2. *Der Wirktext* im englischen Blatt endet eine Aussage mit „vulnerable to all damage.“, „mpervious to all damage.“ oder „mpervious to all
+   attacks.“. Das ergänzt Zustände mit eigenem Symbol: Magitek Field 1444, Sapling's Crown 4723.
+3. *Die Liste* unverwundbarer Zustände, eingebaut und vom Spieler editierbar, ohne Stacheln („Stacheln sind keine Unverwundbarkeit“).
+Führt die eingebaute Liste einen Zustand, entscheidet sie allein: Streicht ein Spieler ihn, greift RSR den Träger an, und Symbol und Wirktext bringen
+ihn nicht zurück.
+
+*Warum das Symbol aus dem Blatt kommt und nicht als Zahl:* Die Nummern der Statussymbole sind im Spiel umgezogen, von 15xxx auf 215xxx; kein Zustand
+trägt heute noch 15024. Ein Vergleich mit der alten Zahl trifft nie, ohne dass etwas auffällt, solange die Liste den Zustand führt. Beim Verhängnis fiel
+derselbe Umzug auf (Upstream f6c1d7de6, 18.01.2026: 15503 → 215503). Der Vergleich mit dem Symbol eines bekannten Zustands überlebt den nächsten
+Umzug; das Verhängnis erkennt RSR am Wirktext (Konzept 07, „Reinigung oder Heilung“).
+*Im Kampf:* Ohne Zeichen 1 und 2 galt als angreifbar, wer Invincibility 4539 trägt: der Guardian Knight im Forked Tower: Blood und der King Ahriman piece auf Brett 5
+des Crucible, solange seine Helfer leben (BossModReborn 078172423, `KingAhrimanPiece`). Jeder Angriff auf ihn ist verloren, während die Helfer, die
+ihn schützen, weiterleben.
+
+*Nicht erfasst, mit Grund:* Perfect Defense 5376 und 5377 („Impervious to all damage while countering attacks.“) beantwortet die Kampfregel für
+Windurst mit ihrer eigenen Einstellung; Directional Invincibility 1125 gilt nur für eine Richtung; Magic Resistance und Ranged Resistance nur für eine
+Angriffsart.
+
+*Bannen:* Steht ein unverwundbarer Gegner in Reichweite und nimmt eine Aktion ihm jeden Zustand, der ihn unverwundbar macht, darf genau diese
+Aktion ihn wählen (`ActionSetting.LiftsInvulnerability`). Angetragen ist es für Occult Dispel (41622) und Invincibility 4539. Trägt er einen zweiten
+solchen Zustand, den sie nicht nimmt, bleibt er außen vor: Das Bannen öffnete ihn nicht. Im manuellen Modus wählst du das Ziel: Hier wie beim
+Bannen von Stacheln ist nur dein Ziel Kandidat.
+*Messung* (öffentliche FFLogs-Berichte aus dem Südhorn, 31.12.2026): Von 38 Einsätzen auf den Guardian Knight fielen 10, während er unverwundbar war; alle 10
+nahmen es ihm binnen 1,5 s. Die übrigen 28 trafen ihn ohne den Zustand und bewirkten nichts. RSR wirkt nur im ersten Fall.
+Weiter entfernt Occult Dispel dort Magic Damage Up 2556, Evasion Up 1706, Dark Defenses 4355 und Damage Up 61; Damage Up 1161 kam nicht vor und bleibt als Eintrag
+von Upstream stehen.
+*Bilanz:* Occult Dispel ist ein GCD ohne Schaden, ohne Wirkzeit und ohne Kosten. Er öffnet den Ritter für die ganze Gruppe. *Preis:* Wirken zwei
+Zeitmagier zugleich, ist einer der beiden GCDs verloren, einer je Ritter. Nimmt das Spiel den Zustand in einem anderen Kampf nicht, wirkt RSR ihn dort bei
+jedem GCD, solange der Gegner in Reichweite ist; beobachtet ist kein solcher Gegner.
+*Verworfen:* 4539 nur in die Bannliste eintragen – der Ritter fällt vor jeder Zielwahl aus der Gegnerliste, die Aktion fände ihn nie; unverwundbare
+Gegner allgemein für jede Bannaktion öffnen – für Quelling Wave und Eerie Soundwave ist nicht gemessen, was sie nehmen, und auf dem Brett kostete ein
+Fehlgriff den Schlag auf die Helfer.
+*Falsifikation:* (1) *Kein Defekt, die Liste reicht:* In 29 eigenen Mitschnitten stand jeder unverwundbare Gegner in der Liste; 4539 und 2207 fehlen
+ihr. (2) *Option falsch, ein Gegner mit dem Symbol ist doch verwundbar:* Alle 23 Texte nennen Schutz vor allem Schaden oder, bei vier Zuständen aus dem
+Spiel der Begleiter, vor einer Art Begleiter; dort greift RSR nicht an. (3) *Ausgeliefert, und nichts ändert sich:* Occult Dispel verlangt Kampf, Stufe 4
+des Zeitmagiers und Reichweite 30 Yalm; die Prüfung „erreicht die Aktion das Ziel“ lässt den Ritter eigens zu.
+
 ## Gegner, die keine Fläche treffen darf
 
 *Was gilt (A572):* Ein Gegner, den RSR nicht angreifen darf, trifft auch keine Flächenaktion: Eine Fläche, deren

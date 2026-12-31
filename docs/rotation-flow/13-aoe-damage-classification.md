@@ -576,8 +576,8 @@ Helfer zugleich oder kurz nacheinander mit derselben Id, zählt ihre Summe je Mi
 Anteil einer Sphäre. Treffer, die je Helfer eine andere Id tragen, summiert die Serie nicht, weil sie je Id gilt.
 
 **Ein anvisierbarer Gegner, den die Gegnerliste ausschließt, zählt ebenso** (A566). Die Gegnerliste
-(`AllHostileTargets`, Upstream) lässt einen Gegner aus, der einen Status der Unverwundbarkeitsliste trägt (oder das
-Symbol 15024), außer Sicht oder weiter als 48 y steht oder auf der Liste „Don't target" steht: Er ist kein Ziel für
+(`AllHostileTargets`, Upstream) lässt einen Gegner aus, der unverwundbar ist (Konzept 03, „Unverwundbare Gegner: erkennen und
+bannen“), außer Sicht oder weiter als 48 y steht oder auf der Liste „Don't target" steht: Er ist kein Ziel für
 Angriffe. Seine Casts treffen die Gruppe trotzdem. `AreaCasters` nimmt deshalb neben den nicht anvisierbaren Figuren
 jede anvisierbare Figur der Gegnerseite auf, die das Spiel als feindlich führt (`IsEnemy`), nicht in der Gegnerliste
 steht und eine gelistete Aktion wirkt; sie zählt nicht als Helfer (`AreaCastHelperIds`), und angegriffen wird sie

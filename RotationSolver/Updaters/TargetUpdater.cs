@@ -187,6 +187,7 @@ internal static partial class TargetUpdater
 		List<IBattleChara> allianceMembers = new(capacity: allTargets.Count);
 		List<IBattleChara> hostileTargets = new(capacity: allTargets.Count);
 		List<IBattleChara> spikedHostiles = [];
+		List<IBattleChara> invincibleHostiles = [];
 		List<IBattleChara> restingHostiles = [];
 		List<IBattleChara> untouchableHostiles = [];
 		List<IBattleChara> counteringHostiles = [];
@@ -237,6 +238,7 @@ internal static partial class TargetUpdater
 
 						if (!ignoreInvincibility && member.HasInvincibleStatus())
 						{
+							invincibleHostiles.Add(member);
 							continue;
 						}
 
@@ -301,6 +303,7 @@ internal static partial class TargetUpdater
 		DataCenter.AllianceMembers = allianceMembers;
 		DataCenter.AllHostileTargets = hostileTargets;
 		DataCenter.SpikedHostiles = spikedHostiles;
+		DataCenter.InvincibleHostiles = invincibleHostiles;
 		DataCenter.UntouchableHostiles = untouchableHostiles;
 		DataCenter.CounteringHostiles = counteringHostiles;
 		// A1422: who parries the player's side stays in the list - the defence, interrupts and Provoke read it -, and each

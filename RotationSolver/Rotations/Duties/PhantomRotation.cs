@@ -384,6 +384,7 @@ public partial class DutyRotation
 	{
 		setting.ActionCheck = () => TimeMageLevel >= 4;
 		setting.CanTarget = tar => tar.HasStatus(false, StatusHelper.PhantomDispellable);
+		setting.LiftsInvulnerability = [StatusID.Invincibility_4539];
 	}
 
 	/// <summary>
