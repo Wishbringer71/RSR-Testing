@@ -7,8 +7,9 @@ that are all public and not sealed (a sealed type, every rotation of a job among
 on their own. Measured on the diff of such
 lines between the last fork release tag (`git describe --match '*+wsh*'`) and HEAD. A line counts as the fork's when
 upstream does not carry the same change: an added line neither upstream/main nor the upstream state HEAD merged has, a
-removed line the merged upstream state still has. A line that only moved between files cancels out. Each counted declaration must have its name in
-CHANGELOG.md above the section of that release - the Unreleased section, or the section of the release being prepared.
+removed line the merged upstream state still has, or one the upstream state of the last release never had - the fork's own
+member. A line that only moved between files cancels out. Each counted declaration must have its name
+in CHANGELOG.md above the section of that release - the Unreleased section, or the section of the release being prepared.
 
 Not seen: a change inside a declaration that runs over several lines whose first line stays; behaviour inherited without a
 changed declaration; whether the entry is right.
@@ -128,15 +129,17 @@ def as_declared(line):
     return s.replace("partial ", "", 1) if NAME_OF_TYPE.search(s) and "partial" in (modifiers(s) or []) else s
 
 
-def surface_changes(old_text, new_text, upstream_text, merged_text=None):
+def surface_changes(old_text, new_text, upstream_text, merged_text=None, old_upstream_text=None):
     """(sign, stripped line, name) for each surface line the fork added (+) or removed (-) in one file.
 
     upstream_text is upstream/main; merged_text the upstream state the new side merged (their merge base). An added line
     either carries is upstream's - upstream may have changed it again since the merge; a removed line is the fork's while
-    the merged upstream state still has it."""
+    the merged upstream state still has it. old_upstream_text is the upstream state the old side merged: a removed line it
+    does not have was the fork's own, so its removal is the fork's too."""
     old, new = old_text.splitlines(), new_text.splitlines()
     merged = collections.Counter(as_declared(l) for l in (upstream_text if merged_text is None else merged_text).splitlines())
     up = collections.Counter(as_declared(l) for l in upstream_text.splitlines()) | merged
+    old_up = None if old_upstream_text is None else collections.Counter(as_declared(l) for l in old_upstream_text.splitlines())
     old_count = collections.Counter(as_declared(l) for l in old)
     new_count = collections.Counter(as_declared(l) for l in new)
     out = []
@@ -148,7 +151,8 @@ def surface_changes(old_text, new_text, upstream_text, merged_text=None):
     new_count = collections.Counter(as_declared(l) for l in new)
     for i, line in enumerate(old):
         s = as_declared(line)
-        if old_count[s] > new_count[s] and counts(old, i) and merged[s] >= old_count[s]:
+        forks = merged[s] >= old_count[s] or (old_up is not None and old_up[s] < old_count[s])
+        if old_count[s] > new_count[s] and counts(old, i) and forks:
             out.append(("-", s, declared_name(s)))
             old_count[s] -= 1
     return out
@@ -201,12 +205,14 @@ def run():
         print("upstream/main is missing - without it fork and upstream changes cannot be told apart", file=sys.stderr)
         return 2
     base = git("merge-base", "HEAD", "upstream/main").stdout.strip() or "upstream/main"
-    files = git("diff", "--name-only", tag, "HEAD", "--", "RotationSolver/").stdout.split()
+    old_base = git("merge-base", tag, "upstream/main").stdout.strip() or tag
+    files = git("diff", "--name-only", "--no-renames", tag, "HEAD", "--", "RotationSolver/").stdout.split()
     changes = []
     for path in files:
         if not path.endswith(".cs"):
             continue
-        for c in surface_changes(show(tag, path), show("HEAD", path), show("upstream/main", path), show(base, path)):
+        for c in surface_changes(show(tag, path), show("HEAD", path), show("upstream/main", path), show(base, path),
+                                 show(old_base, path)):
             changes.append((*c, path))
     changes = [c for c in net([c[:3] for c in changes])]
     changelog = show("HEAD", "CHANGELOG.md")
@@ -252,6 +258,16 @@ def self_test():
         errors.append("a line from the merged upstream state was counted as the fork's")
     if ("+", "Locked") not in {(c[0], c[2]) for c in surface_changes(old, newer, upstream, upstream)}:
         errors.append("a fork line in neither upstream state was not counted")
+    # The fork's own member, never upstream's: its removal counts, and a move into another file cancels out.
+    own = "namespace R;\n\npublic class C\n{\n\tprotected bool Own => true;\n}\n"
+    bare = own.replace("\tprotected bool Own => true;\n", "")
+    gone_own = surface_changes(own, bare, bare, bare, bare)
+    if ("-", "Own") not in {(c[0], c[2]) for c in gone_own}:
+        errors.append("the removal of a member only the fork had was not counted")
+    if any(c[2] == "Own" for c in net(gone_own + surface_changes("", own, "", "", ""))):
+        errors.append("a member only the fork had, moved to another file, was counted")
+    if surface_changes(own, bare, bare, bare, own):
+        errors.append("a member the old upstream state had and the merged one dropped was counted as the fork's removal")
     # A type split into files stays the same type; a type that is gone, or turned internal, is a removal.
     whole = "namespace R;\n\npublic static class Queue\n{\n\tpublic static void Enable() { }\n}\n"
     split = whole.replace("static class", "static partial class")

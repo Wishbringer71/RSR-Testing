@@ -44691,6 +44691,13 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Preis:* bis zu 20 s, in denen der Spieler selbst ohne Buff bleibt.
 *Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet.
 
+### A1624 · Changelog-Prüfung: eigener Member des Forks verschoben oder entfernt (31.12.2026)
+
+*Anlass:* `check_changelog_surface.py` hielt den Push von A1621 an: `NextBigSummonIsBurst` galt als neu, obwohl er nur in eine Teildatei umgezogen war.
+*Ursache:* Eine entfernte Zeile zählte nur, wenn der gemergte Upstream-Stand sie noch führt. Einen Member, den nur der Fork je hatte, zählte die Prüfung beim Entfernen nie: Ein Umzug erschien als reine Ergänzung, eine echte Entfernung blieb ungemeldet.
+*Berichtigt:* Die entfernte Zeile zählt auch, wenn der Upstream-Stand des letzten Releases sie nicht hatte; der Dateivergleich folgt keinen Umbenennungen. Drei Regressionsfälle (Entfernung, Umzug, von Upstream entfernt). Seit 7.5.8.33+wsh1 ergibt der Lauf keine ungemeldete Entfernung.
+*Prüfgrad:* Selbsttest, Lauf am Branch.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
