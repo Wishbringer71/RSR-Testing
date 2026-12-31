@@ -46,14 +46,6 @@ Ort: `HealAheadOfDamage`, Gründe der Vorausschau, Vorlauf.
 Nächster Schritt: je Punkt im Loop Text oder Regel angleichen; die Linie für abweichende Schwellen durchspielen.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### Heiler: welche Flächenbarriere vor welchem Treffer · N
-Weiser, Gelehrter und Weißmagier halten Flächenbarrieren verschiedener Größe; vor einem Treffer geht eine oder gehen alle,
-nie die nach seiner Größe passende.
-Ort: Flächenabwehr der Heiler-Rotationen, `AreaDefenseStretched`.
-Nächster Schritt: an den gemessenen Raidwides rechnen, ob eine Auswahl nach Treffergröße mehr verhindert; dazu Steadfast
-Stance in Kreszentia.
-Konzept 08, „Die Antwort auf einen eingehenden Treffer“.
-
 ### Ohne Heiler: Begleitgruppe, zurückgekehrter Heiler, Rückhaltung für Schaden · N
 Mit „Heal and raise party NPCs“ aus gibt der Tank neben lebendem NPC-Heiler seine Staffel auf; ein Heiler, der im
 Kampf am Startpunkt steht, zählt als lebend, ohne zu heilen; ob eine Rückhaltung für Schaden ohne Heiler weiter hält,

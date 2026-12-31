@@ -205,8 +205,14 @@ als Anteil der Gesundheit feststeht. Gemessen an den Wirktexten trifft das auf k
   und Holos (300), der Gelehrte Consolation (250) neben dem Schild seiner Zauber, der Weißmagier Göttliche Umarmung
   (400). Ihre Größe hängt an der Heilkraft, nicht an der Gesundheit des Ziels. Zwischen ihnen wählt keine Regel nach
   der Größe des Treffers; für sie entscheidet die Treffergröße, ob ein Mittel geht oder alle („Gestreckt wird vor kleinen
-  Treffern, gestapelt vor großen“). Ob eine Auswahl unter ihnen im Kampf mehr bringt, ist nicht gerechnet (TODO,
-  „Heiler: welche Flächenbarriere vor welchem Treffer“).
+  Treffern, gestapelt vor großen“). Eine Auswahl unter ihnen nach Größe brächte im Kampf nichts (A1660):
+  - 100 Potenz sind im Median 4 % der LP eines Mitglieds (rund 22.000 Heilungen aus 29 Mitschnitten, 31.12.2026). Panhaima hält damit rund 8 % je Barriere, Consolation 10 %, Holos 12 %, Göttliche Umarmung 16 %.
+  - Eine Barriere, die kleiner ist als der Treffer, geht ganz auf; welche von beiden zuerst liegt, ändert die Summe nicht. Falsch gewählt sein kann nur eine, die größer ist als der Treffer. Von 583 gemessenen Flächentreffern
+    (Stand 25.12.2026) liegen 4 % unter 8 % und 7 % unter 12 %.
+  - Auch dort verfällt der Rest nicht mit dem Treffer: Er steht seine 15 bis 30 s weiter. Und die meisten dieser Treffer öffnen die Flächenabwehr nicht („Skip mitigation for small area casts“).
+  - Ab 25 % (78 % der Treffer) gehen ohnehin alle bereiten Mittel. Wo die Art zählt statt der Größe – Panhaima für eine Folge von Treffern –, entscheidet die Serie, nicht der einzelne Treffer („Reaktive Gruppenheilung in eine
+    Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“).
+  - Steadfast Stance (10 % der LP, Kreszentia) folgt derselben Rechnung und geht mit der geöffneten Flächenabwehr neben der Barriere des Jobs.
 
 **Eine Auswahlregel für Flächen gibt es deshalb nicht** (gebaut und zurückgebaut, A118): Sie hätte im ganzen Baum nie
 gegriffen.

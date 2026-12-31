@@ -45058,6 +45058,15 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* `DefenseTrace.log`: „held single defences released: tankbuster #… takes …, leaves the tank …“ mit höchstens der eingestellten Linie, beim Weißmagier danach Wasserschleier vor dem Treffer.
 *Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
 
+### A1660 · Auswahl der Flächenbarrieren der Heiler nach Treffergröße: gerechnet, ohne Nutzen (31.12.2026)
+
+*Frage:* Weiser, Gelehrter und Weißmagier halten Flächenbarrieren verschiedener Größe; brächte eine Wahl nach der Größe des Treffers mehr?
+*Gemessen:* Heilung je 100 Potenz in Prozent der LP des Ziels, 29 Mitschnitte: 4 % im Median (Afflatus Rapture 17.225 Werte, Celestial Opposition 835, Ixochole 2.559, Indomitability 547, Holos 1.009), 10. bis 90. Perzentil 3 bis 5 %, beim Astrologen 6 %. Barrieren also 8 % (Panhaima) bis 16 % (Göttliche Umarmung). 583 gemessene Flächentreffer der Tabelle vom 25.12.2026: unter 7 % der LP 4 %, unter 12 % 7 %, unter 25 % 22 %.
+*Ergebnis:* Eine Barriere kleiner als der Treffer geht ganz auf, gleich in welcher Reihenfolge; nur unter 12 % kann die Wahl etwas ändern, und dort bleibt der Rest stehen und öffnet die Abwehr meist gar nicht. Keine Regel, kein Code. Punkt geschlossen.
+*Gegenthese:* Eine Reihe kleiner Treffer könnte die große Barriere verbrauchen, bevor der große kommt. Dafür streckt die Regel aus A1409, und vor dem großen gehen alle.
+*Grenze:* Die Barrieren sind aus der Heilung gleicher Potenz geschlossen, weil der Mitschnitt keine Schildgröße nennt.
+*Prüfgrad:* Mitschnitte und Rechnung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
