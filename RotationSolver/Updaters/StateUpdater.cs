@@ -19,7 +19,7 @@ internal static partial class StateUpdater
 		// in reach, so neither a dying enemy nor the end of combat holds them back.
 		&& (DataCenter.IsPvP || ((!DataCenter.InCombat || CustomRotation.IsLongerThan(Service.Config.AutoHealTimeToKill)
 				|| CustomRotation.AreaDefenseDanger(out _))
-			&& (DataCenter.InCombat || Service.Config.HealOutOfCombat)));
+			&& (DataCenter.PartyFights || Service.Config.HealOutOfCombat)));
 
 	public static void UpdateState()
 	{

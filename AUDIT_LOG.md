@@ -44976,6 +44976,16 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* Im nächsten Mitschnitt mit der eigenen Figur als Weiser steht die Leiste im Kampf außer vor Flächentreffern nicht länger als wenige GCDs auf drei Stapeln, solange MP fehlen (Zeile 31, Job 28).
 *Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
 
+### A1651 · Heilung ab dem ersten Treffer auf den Tank; Pull-Pflege mit Barriere vor dem Kampfbeginn (31.12.2026)
+
+*Anlass:* TODO-Punkt: Konzept 02 verlangt die Barriere des Weisen in der Annäherung, die Sperre aus Konzept 07 (A915) hielt sie bis zum Kampfbeginn.
+*Am Code:* Der Weise wählte die Barriere über `PullBarrierDue` auch vor dem Kampf, `BasicCheck` wies sie ab; Regen und Aspected Benefic gingen als HoT durch. Die Pflege des Weisen vor dem Pull hatte seit A915 keine Wirkung.
+*Gemessen (29 Mitschnitte, eigene Figur als Heiler):* 299 Pulls, erster Treffer auf den Tank vor dem Kampfzustand des Heilers (Zeile 260): Median 0,7 s, 120-mal ≥ 1 s, 42-mal ≥ 2,5 s, zehnmal > 20 s (nicht geklärt); zweimal stand der Tank in der Zeit bei ≤ 30 %. Bis dahin hielt die Sperre jede Heilfähigkeit zurück.
+*Umgesetzt:* `DataCenter.PartyFights` (eigener Kampfzustand oder ein Gegner zielt auf ein Mitglied) öffnet Sperre und Heilflagge; `ActionBasicInfo.PullUpkeepDue` lässt die Aktion der Pull-Pflege in dem Frame durch, in dem ihre Bedingungen gelten. Eine Stelle für alle Heiler.
+*Falsifikation:* kein Defekt – widerlegt am Code; Option falsch – die Barriere verfällt, wenn der Tank vorbeiläuft: 30 s und MP, begrenzt durch die Rücklage; ausgeliefert ohne Änderung – beim Weisen mit weniger als der Zählvorgabe an Gegnern um den Tank oder ohne Gegner in Reichweite.
+*Vorhersage:* Mitschnitt mit der eigenen Figur als Weiser im Dungeon: Zeile 21 der Eukrasian Diagnosis auf den Tank vor der Zeile 260, die den Kampf beginnt.
+*Prüfgrad:* statisch, Mitschnitte, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

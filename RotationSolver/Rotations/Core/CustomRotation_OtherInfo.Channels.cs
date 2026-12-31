@@ -253,6 +253,7 @@ public partial class CustomRotation
 			return false;
 		}
 
+		action.Info.PullUpkeepDue();
 		if (!action.CanUse(out act, targetOverride: TargetType.Tank))
 		{
 			act = null;

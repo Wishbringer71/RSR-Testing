@@ -30,14 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Pull-Pflege mit Barriere außerhalb des Kampfes: Konzept 02 gegen die Sperre · N
-Läuft der Tank in das erste Rudel, trägt er nach Konzept 02 die Barriere des Weisen beim ersten Treffer, nach
-Konzept 07 kommt sie einen GCD nach Kampfbeginn.
-Ort: `TryPullUpkeepOnTank`, `BasicCheck`.
-Nächster Schritt: am Code messen, welche Stelle läuft; dann eine Stelle als Ausnahme der anderen führen, für alle vier
-Heiler gleich.
-Konzept 07, „Heilung außerhalb des Kampfes“; Konzept 02, „Eine Regel für alle Heiler“.
-
 ### Fläche statt Einzelheilung: ohne Wirkung bei Gelehrtem und Weisem · N
 Drei Mitglieder unter der Schwelle bekommen bei beiden Barriereheilern weiter drei Einzelheilungen in drei GCDs; die
 Überheilung der Regel (2 bis 12 Punkte) ist nicht gegen seine Vorgabe zur Überheilung bilanziert.

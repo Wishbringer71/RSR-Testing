@@ -132,7 +132,8 @@ sich einer Gruppe nähert oder sie bindet (`TankApproachingMobGroup`: genug Gegn
 Zählvorgabe wie beim Weißmagier-Regen, seine Vorgabe „gleiche bedingungen wie bei whm hot“ –, nicht in Prüfungen und
 Raids), und erneuert sie, sobald der Status fehlt oder innerhalb der Auffrischfrist endet. Eine verbrauchte Barriere
 nimmt das Spiel vom Ziel; dieselbe Prüfung erneuert deshalb bei Ablauf wie bei Verbrauch. Nur die Aktion ist je Job
-verschieden. Die Regel gibt nie das MP aus, das die eigene Wiederbelebung braucht: Nach der Pflege bleibt die Rücklage aus Konzept 11,
+verschieden. Sie gilt auch vor dem Kampfbeginn: Die Sperre für Heilungen außerhalb des Kampfes (Konzept 07, „Heilung außerhalb des Kampfes“) lässt
+genau diese Aktion durch, solange die Pflege sie verlangt (A1651). Die Regel gibt nie das MP aus, das die eigene Wiederbelebung braucht: Nach der Pflege bleibt die Rücklage aus Konzept 11,
 „Das Mana für die Wiederbelebung“, also ihr Preis oder „Don't raise below this MP“, wo das höher steht. Dieselbe Rücklage hält
 die Schadens-GCDs danach; beide zusammen lassen den Preis der Wiederbelebung stehen — meine Ableitung aus seiner Vorgabe, Swiftcast für Wiederbelebungen zu halten: Die Pflege ist vorbeugend;
 fällt sie aus, heilen die übrigen Pfade den Treffer, wenn er kommt. Ein Toter, den der Heiler mangels MP nicht aufheben

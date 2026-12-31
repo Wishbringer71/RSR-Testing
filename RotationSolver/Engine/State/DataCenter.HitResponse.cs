@@ -24,6 +24,13 @@ namespace RotationSolver.Engine.State;
 internal static partial class DataCenter
 {
 	/// <summary>
+	/// Whether the party is in a fight: the player is (<see cref="InCombat"/>), or an enemy already aims at a member. The
+	/// game sets the combat state per character, and the tank takes hits before the healer behind him has it (measured in
+	/// 299 pulls, concept 07, "Heilung außerhalb des Kampfes", A1651).
+	/// </summary>
+	internal static bool PartyFights => InCombat || TargetedPartyMembers.Count > 0;
+
+	/// <summary>
 	/// Whether the cast of <paramref name="enemy"/> is measured and would leave a living member it reaches at or below the line
 	/// of the critical class: his forecast effective health less what the area table or the table of aimed hits gives for it
 	/// under the mitigation standing. False for a cast without a figure; it is a detection, and the reader decides (concept 08,

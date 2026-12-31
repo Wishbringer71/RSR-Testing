@@ -89,6 +89,10 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Who is healed first when an area attack is coming.** A damage dealer at 20 % now comes before a tank at 44 %, although enemies attack the
   tank. Without an announced area attack the tank still comes first. A damage dealer whom enemies attack is now ranked like an attacked healer,
   which counts in a group without a tank. Part of `Choose the heal target by danger`.
+- **Healers react from the first hit on the tank.** The game puts you into combat later than the tank, often by a second or more, and heals
+  and barriers waited for that. They now go as soon as an enemy aims at a party member.
+- **The Sage's pull barrier is there for the first hit.** "Keep Eukrasian Diagnosis on the tank through a pull" now also works while the
+  tank is still walking up to the first pack.
 - **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there
   loses stacks for good. In a fight Druochole now goes out as soon as three stand: on the most hurt member, or on yourself while
   you are short of MP. Before an announced area attack it waits until the hit has landed.

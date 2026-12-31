@@ -97,7 +97,7 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
 | E1 | Benediktion als absoluter Notfall (02.11.2026); das Mittel richtet sich nach der Gefahr | steht ein ungeschütztes Mitglied in Klasse 1, geht eine Heilfähigkeit, die es erreicht, vor dem anstehenden GCD, an der letzten halben Sekunde und an einer eingereihten Aktion vorbei, sobald sie eine Ladung hat; vor einem fälligen Treffer bricht sie einen laufenden Angriffszauber ab | „Die Notfallheilung zwischen zwei Zaubern“ | Mitschnitte vom 01.11. und 09.12.2026, nachgerechnet; statisch | „emergency heal ahead of the queue: …“ |
 | E2 | Gefährdung zuerst (Triage) | steht ein Mitglied in Klasse 1, fragt der Heilpfad zuerst nur Heil-GCDs, die es erreichen; findet sich keine, gilt der Heilpfad ohne Vorgabe | „Der Heil-GCD für ein Mitglied der kritischen Klasse“ | Mitschnitt vom 19.11.2026; statisch | „critical heal GCD -> …“ |
 | E3 | Der Text einer Einstellung bindet; nicht großartig überheilen (Konzept 18, „Heilung“) | die Füllheilung heilt nur, wer nach Vorausschau unter ihrer Linie steht; die Flächenheilung erst bei mehr als zwei darunter | „Die Füllheilung: heilen, wenn nichts anderes zu tun ist“ | Modell `filler_heal_model.py`; statisch | Spurzeile je Füllheilung mit Aktion, Ziel, Gesundheit und Linie |
-| E4 | Ohne Kampf genügen Regeneration und ein einfacher HoT (19.11.2026); wo keine Gefahr herrscht, keine Heilung (05.12.2026) | außerhalb des Kampfes in einer Ruhezone keine Heilung, sonst nur der einfache HoT, Schilde und Minderungen nur im Countdown | „Heilung außerhalb des Kampfes“ | Mitschnitte vom 19.11. und 05.12.2026; statisch | „out-of-combat heal held: …“ |
+| E4 | Ohne Kampf genügen Regeneration und ein einfacher HoT (19.11.2026); wo keine Gefahr herrscht, keine Heilung (05.12.2026) | außerhalb des Kampfes in einer Ruhezone keine Heilung, sonst nur der einfache HoT, Schilde und Minderungen nur im Countdown oder als Pull-Pflege auf dem Tank | „Heilung außerhalb des Kampfes“ | Mitschnitte vom 19.11. und 05.12.2026; statisch | „out-of-combat heal held: …“ |
 | E5 | Seine Hinweise vom 03.11. und 17.11.2026 zu den Reiryu | jede Figur, die nur Einzelheilung besiegt, ist Ziel einer Einzelheilung ohne HoT, nach Klasse 1 und vor allen anderen, nach Klasse 2 nur mit gemessenem Zeitvorrat; Benediktion und die letzte Ladung Essenzielle Würde nur bei Rückstand; Nichtheiler nur, wenn die Frist ohne sie nicht reicht | „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“ | Erkennung im Spiel beobachtet (Upload vom 17.11.2026); Heilerpfad statisch | Zeilen je erkannter Figur, je Einsprung der Nichtheiler und je Wellenende |
 | E6 | Das Mittel richtet sich nach der Gefahr; kein Mana für Heilung, die nicht ankommt | eine Flächenheilung zählt bei einem Träger einer Heilsenkung nur das Defizit, das Heilung bei ihm schließen kann | „Heilung, die nur geschwächt ankommt“ | Befund in Windurst, 03.11.2026; statisch | „heal reduction: …“ |
 | E7 | Der Text der Einstellung bindet | ein Einzelheilzauber bricht nur ab, wenn seit Beginn Heilung eines anderen gelandet ist und das Ziel die Heilung nicht mehr braucht | „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“ | Mitschnitt vom 04.11.2026; statisch | „heal stopped“, „heal kept“ |
@@ -1737,7 +1737,8 @@ zählte, und beträgt mit den Gründen der Vorausschau einen je 38 s; am Mitschn
 „bei heilungen ausserhalb des kampfes prüfen, ob dort wirklich die gesamten sprüche verbraucht werden. das wäre kontraproduktiv. wenn kein kampf, dann eigene regeneration und ein einfacher hot sollten reichen bis zum nächsten gegner. im loop kritisch prüfen“. *Einordnung:* Vorgabe, Anwendung seiner Regel „Das Mittel richtet sich nach der Gefahr“ auf den Fall ohne Kampf. **Seine Meldung (05.12.2026):** „nach einem jobwechsel heilen sich heiler unter verbrauch von vielen heilzaubern voll, obwohl dafür überhaupt kein bedarf besteht, da nicht im kampf oder nicht in instanz. absolut überflüssige aktion“; **seine Präzisierung vom selben Tag:** „es geht nicht nur um instanzen, openworld wäre genauso betroffen, alles wo man von gegnern angegriffen wird. aber wenn keine gefahr herrscht, dann ist eine heilung in der gegebenen form überflüssig“. *Einordnung:* ein Defekt der Regel für Gebiete mit Gegnern und eine Präzisierung: Wo keine Gefahr herrscht, ist jede Heilung überflüssig.
 
 **Was gilt** (A915, A1010; zentral in `BasicCheck` („BasicCheck:OutOfCombatHeal“), ohne eine Zeile in den Rotationen;
-außerhalb des Kampfes heißt `DataCenter.InCombat` aus, die Bedingung des Spiels; nicht in PvP, Grund in
+außerhalb des Kampfes heißt: die Bedingung des Spiels ist aus (`DataCenter.InCombat`), und kein Gegner zielt auf ein Gruppenmitglied
+oder wirkt auf eines (`DataCenter.PartyFights`, A1651); nicht in PvP, Grund in
 Konzept 25, „PvP: Einschränkungen“):
 - *Erkennung:* Eine Heilung im Sinn der Sperre ist jede Aktion, deren Wirktext HP wiederherstellt, Heilung über Zeit,
   eine Barriere, Regen oder weniger erlittenen Schaden nennt, erkannt am Wirktext und am Status, den die Aktion gibt.
@@ -1755,12 +1756,18 @@ Konzept 25, „PvP: Einschränkungen“):
   und bei Medica II 2 s Wirkzeit für eine direkte Heilung, die die Regeneration ohnehin erledigt. Fähigkeiten mit
   Abklingzeit oder Ladungen (Benediction, Tetragrammaton, Essential Dignity, Second Wind),
   Heilungen aus einer Leiste (Lilien, Lustrate, Druochole) und direkte GCD-Heilungen (Cure II,
-  Physick, Diagnosis) warten auf den Kampf. Gelehrter und Weiser heilen deshalb außerhalb des Kampfes nicht
+  Physick, Diagnosis) warten auf den Kampf. Gelehrter und Weiser heilen deshalb außerhalb des Kampfes nicht, die Pull-Pflege des Weisen ausgenommen
   („Warum nur der HoT, wo Gegner angreifen können“, *Heiler ohne solchen HoT*).
+- *Beginn des Kampfes:* Das Spiel setzt den Kampfzustand je Figur. Der Tank nimmt schon Treffer, während der Heiler hinter ihm noch
+  „außerhalb“ steht: in 299 Pulls des eigenen Heilers (29 Mitschnitte) im Median 0,7 s, in 120 davon mindestens 1 s, in 42 mindestens 2,5 s (zehn über 20 s, deren Ursache nicht geklärt ist); zweimal stand
+  der Tank in dieser Zeit schon bei höchstens 30 %. Zielt ein Gegner auf ein Mitglied, gilt deshalb für jede Heilung der Kampf als begonnen, auch mit
+  „Heal party members out of combat“ aus. *Preis:* keiner erkannt – ohne Gegner, der auf die Gruppe zielt, ändert sich nichts.
 - *Schilde und Minderungen* gehen außerhalb des Kampfes nur während eines Countdowns, vor dem Pull; Pre-Regen im
-  Countdown ist ein HoT und bleibt. *Preis:* Ein Schild vor einem Pull ohne Countdown kommt erst mit dem Kampfbeginn. Konzept 02
-  („Eine Regel für alle Heiler“) hält dagegen die Barriere des Weisen schon in der Annäherung auf dem Tank; welche Stelle
-  gilt, ist offen (TODO, „Pull-Pflege mit Barriere außerhalb des Kampfes: Konzept 02 gegen die Sperre“).
+  Countdown ist ein HoT und bleibt. *Ausnahme:* die Pull-Pflege auf dem Tank (Konzept 02, „Eine Regel für alle Heiler“), solange ihre eigenen
+  Bedingungen gelten – genug Gegner um den Tank, MP über der Rücklage. Sie verbraucht weder Abklingzeit noch Leiste, nur MP, und die Barriere soll den ersten
+  Treffer schon auffangen; damit steht die Eukrasian Diagnosis des Weisen gleich neben Regen und Aspected Benefic, die als HoT ohnehin gehen. *Verworfen:*
+  jede Barriere ohne Abklingzeit freigeben – Adloquium und Diagnosis gingen dann nach jedem Kampf auf eine Gruppe, die keiner angreift.
+  *Preis:* Ein Schild auf andere als den Tank kommt vor einem Pull ohne Countdown erst mit dem Kampfbeginn.
 - *Ausnahmen:* ein Gruppenmitglied, das Schaden über Zeit trägt (`DotOnParty.AnyDot`) oder unter Doom steht – dort sinkt
   die Gesundheit auch ohne Kampf –, und das Crucible, wo die Begleiter ihre Verluste bis zum Ende tragen (Konzept 21,
   K11). Unberührt: Wiederbelebung und Esuna.
