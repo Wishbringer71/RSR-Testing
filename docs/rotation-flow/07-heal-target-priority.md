@@ -1552,15 +1552,15 @@ halber Heilmenge auf alle in 20 Yalm gerechnet): In der Leichtgruppe hätte die 
 14 von 41.
 
 **Im Modell** (`heal_policy_model.py --rules`, Regel YIELD; je Lage 6000 Kämpfe von 180 s auf denselben Zufallszahlen,
-gerechnet 24.12.2026; Tote je 100 Kämpfe · Heilzauber je Kampf):
+gerechnet 31.12.2026; Tote je 100 Kämpfe · Heilzauber je Kampf):
 
 | Lage | ohne | mit | Unterschied der Toten (Standardfehler) |
 |---|---|---|---|
-| Dungeon | 0 · 2,9 | 0 · 2,6 | 0 |
-| Boss, nur angekündigte Treffer | 0 · 13,6 | 0 · 13,1 | 0 |
-| Leichtgruppe, Treffer ohne Vorwarnung | 5,1 · 22,4 | 1,3 · 21,5 | −3,8 (0,5) |
-| Raid | 3,8 · 26,8 | 2,8 · 26,0 | −1,1 (0,2) |
-| Vollgruppe, Treffer auf zwei bis sechs | 82 · 45,5 | 76 · 42,8 | −5,8 (0,9) |
+| Dungeon | 0 · 1,9 | 0 · 2,1 | 0 |
+| Boss, nur angekündigte Treffer | 0 · 13,5 | 0 · 13,1 | 0 |
+| Leichtgruppe, Treffer ohne Vorwarnung | 5,1 · 22,4 | 1,3 · 21,5 | −3,7 (0,5) |
+| Raid | 3,9 · 26,7 | 2,8 · 25,9 | −1,1 (0,2) |
+| Vollgruppe, Treffer auf zwei bis sechs | 82 · 45,5 | 76 · 42,8 | −5,9 (0,9) |
 
 Die Richtung hält, wenn der andere Heiler der alten Regel folgt, ohne Lilien und mit einer um ein Viertel kleineren oder
 größeren Flächenheilung (je 700 Kämpfe); mit der kleineren schrumpft der Gewinn bei Treffern auf zwei bis sechs in die Streuung
@@ -1753,10 +1753,9 @@ blieben, ist nicht gezählt. Sie sind der Preis: Endete die Vorausschau mit dem 
 „Keep Regen on the tank through a pull“ ihn im Pull damit trägt.
 
 **Abwägung im Kampf.** Die Heilzauber auf die Vorausschau sind der Preis der Heilung vor dem nächsten
-unangekündigten Treffer: Die Variante, die sie seltener macht, kostet im Heilmodell bei seinen Schwellen 1,7 Tote je
-100 Kämpfe in der Leichtgruppe und spart 0,2 bis 1,2 Heilzauber je Heiler und 180 s; der Lauf mit seinen Schwellen ist unbelegt. Konzept 08,
-„Die Schätzung prüft sich selbst“, führt mit Voreinstellungen 7,5 gegen 5,3 Tote und 0,6 bis 3,7 Heilzauber je Kampf über
-alle Heiler (TODO, „Heilmodell: zwei Ausgangswerte für dieselbe Lage“). Sicherheit der Gruppe geht vor. Der Preis war gemessen ein Zauber je 33 s Kampf, wo jeder Abfall
+unangekündigten Treffer: Die Variante, die sie seltener macht, kostet im Heilmodell bei den Voreinstellungen 2,0 gegen 1,5 Tote je
+100 Kämpfe in der Leichtgruppe und 80 gegen 78 bei Treffern auf zwei bis sechs und spart 0,2 bis 3,9 Heilzauber je Kampf von 180 s über
+alle Heiler (Konzept 08, „Die Schätzung prüft sich selbst“). Sicherheit der Gruppe geht vor. Der Preis war gemessen ein Zauber je 33 s Kampf, wo jeder Abfall
 zählte, und beträgt mit den Gründen der Vorausschau einen je 38 s; am Mitschnitt vom
 16.12.2026 fehlte Regena in der Zählung, und sie stellt die Hälfte (71 von 141).
 

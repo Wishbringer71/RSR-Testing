@@ -57,50 +57,56 @@ Afflatus Misery pays it back), overheal as a share of all healing, and natural r
 health had cost. Without an argument 80 fights per scenario, with --rules 6000: 300 fights are too few - the standard
 error of the deaths is then more than four times as large.
 
-Result of --rules (24.12.2026; the figures are in concept 18, "Heilung"): no rule beats THRESH in every scenario at the same
+Result of --rules (31.12.2026; the figures are in concept 18, "Heilung"): no rule beats THRESH in every scenario at the same
 price. NEAR is as safe as THRESHHI2 for 0.5 to 2 spells less a fight and up to 6 points less overheal
-(the dungeon apart, 5 more). LEARN is safer in
+(the dungeon apart, 12 more). LEARN is safer in
 the raid and more dangerous in the light party; DANGER loses members in every scenario but the dungeon; NEARFREE is safer
-than THRESH and costs 1 to 3 spells more outside the dungeon; AREAFULL and CAPLILY stay within noise, and so does
-CAPALL on top of YIELD. YIELD
-is safer than THRESH wherever members die and saves 0.3 to 2.7 spells a fight, so the plugin carries it.
+than THRESH and costs 1 to 3 spells more outside the dungeon; AREAFULL and CAPLILY stay within noise;
+CAPALL on top of YIELD saves 1.2 of 74 members with partial hits (error 0.5, 24000 fights) and nothing elsewhere. YIELD
+is safer than THRESH wherever members die and saves 0.4 to 2.7 spells a fight outside the dungeon, where it costs 0.2, so
+the plugin carries it.
 
---sample-cap compares, at THRESH on the same seeds, the plugin's correction of the forecast with the variant that
-counts one sample at most up to the factor's upper limit before smoothing. One large hit then no longer sets the factor
-to its limit, and the forecast warns less often after it. Result (24.12.2026, 6000 fights per scenario): the cap costs
-members wherever members die - light party with unannounced hits 7.5 against 5.3 deaths per 100 fights, raid 4.3 against
-3.7, partial hits 87 against 83 - and saves 0.6 to 3.7 heal spells a fight; the plugin keeps the uncapped sample.
+The comparisons below each move one mechanism of the rule the plugin follows (PLUGIN), 6000 fights per scenario, calculated
+31.12.2026; the figures are in concept 08.
+
+--sample-cap compares, on the same seeds, the plugin's correction of the forecast with the variant that counts one sample
+at most up to the factor's upper limit before smoothing. One large hit then no longer sets the factor to its limit, and
+the forecast warns less often after it. Result: the cap costs members with partial hits (+2.0) and in the light party
+(+0.6) and saves 0.2 to 3.9 heal spells a fight; the plugin keeps the uncapped sample.
 
 --lead compares how far ahead of the free GCD a heal spell reads the health: a full GCD as the plugin does, the cast of the
-spell, or nothing for a lily - and the cast with both spell thresholds a little higher. Result (24.12.2026): the shorter
-look-ahead saves spells and costs members wherever members die; at the same number of spells neither is better in every
-scenario. A healer decides once per GCD, so the full GCD is the time to his next decision (concept 08, A1307).
+spell, or nothing for a lily - and the cast with both spell thresholds a little higher. Result: the shorter look-ahead
+saves spells and costs members wherever members die; at the same number of spells neither is better in every scenario. A
+healer decides once per GCD, so the full GCD is the time to his next decision (concept 08, A1307).
 
 --constants moves each constant of the forecast and its correction below and above its value, and the spell thresholds
-beside them. Every constant that warns earlier saves members and costs spells, and so do higher thresholds, so a constant
-is worth changing only below their curve. Result (24.12.2026, 6000 fights per scenario): none is - an upper limit of 8
-loses 2.5 members at 24.2 spells in the light party, thresholds 4 points higher 2.0 at 24.1 (concept 08, A1311).
+beside them. Every constant that warns earlier costs spells, and so do higher thresholds, so a constant is worth changing
+only below their curve. Result: none is (concept 08, A1311).
 
 --full-samples compares counting the seconds at full health, as the plugin does, with skipping them, at the same and at
 higher spell thresholds. Skipped, the fall after a stretch at full health is measured from an old level just below full,
-over all that time, and looks many times too slow. Result (24.12.2026, 6000 fights): skipping them loses 88 instead of 76
-members per 100 fights with partial hits and saves 0.7 to 4.9 spells a fight.
+over all that time, and looks many times too slow. Result: skipping them loses 88 instead of 76
+members per 100 fights with partial hits and saves 0.2 to 4.9 spells a fight.
 
 --grounds compares the forecast on every fall with the forecast on grounds alone, as the plugin reads it: the falls repeat
 within two GCDs, or one more hit of the largest size a member of the same class took in the last 30 s would leave him at
-the spell threshold or under it. Beside them stand lower spell thresholds, as a rule that saves spells is worth its price
-only against them, and a lower line. Its scenarios include large hits without a cast bar on one member, which no other
-scenario has: there a healed member lives and a held one dies. Result (24.12.2026, 6000
-fights per scenario): a third of the heal spells less in the dungeon, at most 0.1 a fight elsewhere, no members lost
-beyond noise; a line at 40 % loses 11.8 members per 100 fights with the large hits (concept 08, A1574). The results above
-were calculated with the forecast on every fall.
+the threshold of the heal that asks or under it. Beside them stand lower spell thresholds, as a rule that saves spells is
+worth its price only against them, a lower line, the spells' line for abilities too ("one line"), and the second ground
+ending with the member's own last fall ("fresh"). Its scenarios include large hits without a cast bar on one member, which
+no other scenario has: there a healed member lives and a held one dies. Result: a fifth of the heal spells less in the
+dungeon, at most 0.1 a fight elsewhere, no members lost beyond noise; a line at 40 % loses 9.4 members per 100 fights with
+the large hits, an end 5 s after the last fall 2.2 there and 3.8 with partial hits (concept 08, A1574, A1669).
+
+--ability-line compares the abilities' own line with the spells' line at thresholds far apart, 90/65 and 75/50 % for
+abilities and spells, 4000 fights. Beside them stand ability thresholds 3 points higher. Result: no difference at 90/65 %;
+at 75/50 % 4.8 members fewer lost with the large hits, noise elsewhere.
 
 --barrier-healers compares YIELD with THRESH at the spells of the Sage (Diagnosis 450, Prognosis 300) and the Scholar
 (Adloquium 300, Concitation 200; and with their barriers of 180 % counted as healing), in proportion to the 800 potency of
 SPELL and without lilies. The barrier scales both of the Scholar's spells alike, so the two runs bracket him.
 
 Usage: python3 .github/scripts/audit/heal_policy_model.py [--self-test | --rules | --sample-cap | --lead | --constants |
-       --full-samples | --barrier-healers | --grounds [scenario ...]]
+       --full-samples | --barrier-healers | --grounds [scenario ...] | --ability-line [scenario ...]]
 """
 import multiprocessing
 import random
@@ -127,7 +133,11 @@ FULL_SAMPLES = True
 # repeated falls alone. Without a line of its own the second ground reads the spell threshold.
 GROUNDS = "both"
 GROUND_LINE = None
+# The line for an ability's forecast: "OWN" the highest threshold of the abilities as the plugin, None the spells' line.
+GROUND_LINE_ABILITY = "OWN"
 GROUND_MEMORY = 30
+# The rejected variant: how long after the member's own last fall the second ground counts; None is the plugin.
+GROUND_FRESH = None
 # How far ahead of the free GCD a heal spell reads the health: "GCD" as the plugin (GetHealLeadTime), "CAST" the cast of
 # the spell, "OWN" the cast of the heal that goes, nothing for a lily.
 SPELL_LEAD = "GCD"
@@ -154,6 +164,9 @@ CRITICAL = 0.15
 
 TANK_MAX = 1.55
 HEALER_MAX = 0.95
+
+# The rule the plugin follows: the reference of every comparison of a single mechanism.
+PLUGIN = "YIELD"
 
 RULES = ["THRESH", "YIELD", "THRESHHI", "THRESHHI2", "AREAFULL", "CAPLILY", "CAPALL", "NEARFREE", "NEAR", "LEARN", "DANGER"]
 
@@ -203,18 +216,21 @@ class Forecaster:
         self.last = (ratio, ttk)
         self.ttk = ttk / self.bias if ttk == ttk else ttk
 
-    def grounds(self, ratio):
+    def grounds(self, ratio, ability=False):
         """FallGrounds.Count: the falls go on, or one more of the largest size seen lately would leave him to be healed."""
         if GROUNDS == "none":
             return True
         before, last = self.falls
         if last - before <= 2 * GCD and self.at - last <= 2 * GCD:
             return True
+        if GROUND_FRESH is not None and self.at - last > GROUND_FRESH:
+            return False
         largest = max((fall for t, fall in self.group if t > self.at - GROUND_MEMORY), default=0.0)
-        return GROUNDS == "both" and ratio - largest <= (T_SINGLE_SPELL if GROUND_LINE is None else GROUND_LINE)
+        line = max(T_SINGLE_ABILITY, T_AREA_ABILITY) if ability and GROUND_LINE_ABILITY == "OWN" else max(T_SINGLE_SPELL, T_AREA_SPELL)
+        return GROUNDS == "both" and ratio - largest <= (line if GROUND_LINE is None else GROUND_LINE)
 
-    def forecast(self, ratio, lead):
-        if not (self.ttk == self.ttk) or self.ttk <= 0 or not self.grounds(ratio):
+    def forecast(self, ratio, lead, ability=False):
+        if not (self.ttk == self.ttk) or self.ttk <= 0 or not self.grounds(ratio, ability):
             return ratio
         return ratio * max(0.0, 1.0 - lead / self.ttk)
 
@@ -292,7 +308,7 @@ def flags(party, healer, t, announced):
     up = {"THRESHHI": 0.10, "THRESHHI2": 0.20}.get(healer.rule, 0.0)
     lead_spell = max(0.0, healer.next_gcd - t) + spell_lead(healer)
     living = [m for m in party if m.alive]
-    fi = [m.f.forecast(m.hp, ANIM) for m in living]
+    fi = [m.f.forecast(m.hp, ANIM, True) for m in living]
     fs = [m.f.forecast(m.hp, lead_spell) for m in living]
     if healer.rule == "LEARN":
         # The single start learned in the fight: the largest hit each member has taken so far, plus the critical line
@@ -338,12 +354,12 @@ def area_covers_single(party, healer, target, lead):
             and target.f.forecast(target.hp, lead) + area_amount / target.max >= T_SINGLE_SPELL)
 
 
-def heal_target(party, lead, ratio=AUTO_HEAL_RATIO):
+def heal_target(party, lead, ratio=AUTO_HEAL_RATIO, ability=False):
     best = None
     for m in party:
         if not m.alive:
             continue
-        fc = m.f.forecast(m.hp, lead)
+        fc = m.f.forecast(m.hp, lead, ability)
         if fc >= ratio:
             continue
         # The critical class first, then the lowest forecast; at the same health healer before tank before the rest.
@@ -403,7 +419,7 @@ def act(party, healer, t, announced, buster, pending, stats):
         elif sa:
             for key, spec in (("i1", INSTANT_1), ("i2", INSTANT_2)):
                 if healer.charges[key] > 0:
-                    target = heal_target(party, ANIM, DANGER_LINE if rule == "DANGER" else AUTO_HEAL_RATIO)
+                    target = heal_target(party, ANIM, DANGER_LINE if rule == "DANGER" else AUTO_HEAL_RATIO, True)
                     if target is not None:
                         healer.spend(key, t)
                         apply_heal(stats, target, spec[0])
@@ -648,16 +664,16 @@ def fight(kind, roles, rule, seed, co_rule=None, seconds=180.0):
 def constant_variants():
     """Each constant of the forecast below and above its value, and the spell thresholds moved instead - the yardstick:
     a constant is worth changing only where it loses fewer members than thresholds that spend as many spells."""
-    variants = {"now": ("THRESH", {})}
+    variants = {"now": (PLUGIN, {})}
     for name, values in (("FACTOR_HIGH", (1.0, 2.0, 8.0, 16.0)), ("FACTOR_LOW", (0.1, 0.5, 1.0)), ("FACTOR_KEEP", (1, 7)),
                          ("SINCE_START", (1.0, 5.0)), ("SINCE_WINDOW", (1, 3, 10))):
         for value in values:
             settings = {name: value}
             if name == "FACTOR_HIGH" and value == 1.0:
                 settings["FACTOR_LOW"] = 1.0
-            variants[f"{name.removeprefix('FACTOR_').removeprefix('SINCE_')} {value:g}"] = ("THRESH", settings)
+            variants[f"{name.removeprefix('FACTOR_').removeprefix('SINCE_')} {value:g}"] = (PLUGIN, settings)
     for up in (-4, -2, 2, 4, 6):
-        variants[f"spell {up:+d}"] = ("THRESH", {"T_SINGLE_SPELL": T_SINGLE_SPELL + up / 100, "T_AREA_SPELL": T_AREA_SPELL + up / 100})
+        variants[f"spell {up:+d}"] = (PLUGIN, {"T_SINGLE_SPELL": T_SINGLE_SPELL + up / 100, "T_AREA_SPELL": T_AREA_SPELL + up / 100})
     return variants
 
 
@@ -718,9 +734,9 @@ def print_comparison(title, variants, first, runs, scenarios=None, co_rule=None)
 def lead_variants():
     """The spell's look-ahead: the plugin's, the spell's own cast, the cast of the heal that goes - and the cast with
     both spell thresholds a little higher, so that it spends as many spells as the plugin's."""
-    variants = {"GCD": ("THRESH", {}), "CAST": ("THRESH", {"SPELL_LEAD": "CAST"}), "OWN": ("THRESH", {"SPELL_LEAD": "OWN"})}
+    variants = {"GCD": (PLUGIN, {}), "CAST": (PLUGIN, {"SPELL_LEAD": "CAST"}), "OWN": (PLUGIN, {"SPELL_LEAD": "OWN"})}
     for up in (2, 4, 6):
-        variants[f"CAST+{up}"] = ("THRESH", {"SPELL_LEAD": "CAST", "T_SINGLE_SPELL": T_SINGLE_SPELL + up / 100,
+        variants[f"CAST+{up}"] = (PLUGIN, {"SPELL_LEAD": "CAST", "T_SINGLE_SPELL": T_SINGLE_SPELL + up / 100,
                                               "T_AREA_SPELL": T_AREA_SPELL + up / 100})
     return variants
 
@@ -775,6 +791,22 @@ def self_test():
         globals()[name] = value
         assert struck(*steady, *course) != before, name
         globals()[name] = kept
+    # An ability asks against its own, higher threshold: the hit whose like leaves a member above the spell threshold but
+    # under the ability one counts for the ability alone, and only while the line is its own.
+    f = Forecaster()
+    for t, health in enumerate((*steady, *(0.86,) * 3)):
+        f.sample(t, health)
+    lines = [f.grounds(0.86), f.grounds(0.86, True)]
+    globals()["GROUND_LINE_ABILITY"] = None
+    lines.append(f.grounds(0.86, True))
+    globals()["GROUND_LINE_ABILITY"] = "OWN"
+    assert lines == [False, True, False], lines
+    # The second ground outlasts the fall as in the plugin; the rejected variant ends it.
+    late = (0.80,) * 9
+    assert struck(*steady, *late)
+    globals()["GROUND_FRESH"] = 2 * GCD
+    assert not struck(*steady, *late) and struck(*steady, *hard)
+    globals()["GROUND_FRESH"] = None
     globals()["GROUNDS"] = "none"
     assert struck(*steady, *one)
     globals()["GROUNDS"] = "both"
@@ -856,19 +888,31 @@ def main():
     runs = 6000
     if "--sample-cap" in sys.argv:
         print_comparison("the correction factor: the plugin's against the sample capped before smoothing",
-                         {"plugin": ("THRESH", {}), "capped": ("THRESH", {"SAMPLE_CAP": True})}, 300, runs)
+                         {"plugin": (PLUGIN, {}), "capped": (PLUGIN, {"SAMPLE_CAP": True})}, 300, runs)
         return
     if "--grounds" in sys.argv:
         off = {"GROUNDS": "none"}
-        variants = {"without": ("THRESH", off)}
+        variants = {"without": (PLUGIN, off)}
         for up in (-1, -2):
-            variants[f"spell {up:+d}"] = ("THRESH", {**off, "T_SINGLE_SPELL": T_SINGLE_SPELL + up / 100,
+            variants[f"spell {up:+d}"] = (PLUGIN, {**off, "T_SINGLE_SPELL": T_SINGLE_SPELL + up / 100,
                                                      "T_AREA_SPELL": T_AREA_SPELL + up / 100})
-        variants["repeat"] = ("THRESH", {"GROUNDS": "repeat"})
-        variants["line 40 %"] = ("THRESH", {"GROUND_LINE": 0.40})
-        variants["plugin"] = ("THRESH", {})
+        variants["repeat"] = (PLUGIN, {"GROUNDS": "repeat"})
+        variants["line 40 %"] = (PLUGIN, {"GROUND_LINE": 0.40})
+        variants["one line"] = (PLUGIN, {"GROUND_LINE_ABILITY": None})
+        for seconds in (2 * GCD, 3 * GCD, 4 * GCD):
+            variants[f"fresh {seconds:g} s"] = (PLUGIN, {"GROUND_FRESH": seconds})
+        variants["plugin"] = (PLUGIN, {})
         chosen = [s for s in SCENARIOS + [SURPRISE] if s[1] in sys.argv] or SCENARIOS + [SURPRISE]
         print_comparison("the forecast on every fall, or only on grounds", variants, 0, runs, chosen)
+        return
+    if "--ability-line" in sys.argv:
+        chosen = [s for s in SCENARIOS + [SURPRISE] if s[1] in sys.argv] or SCENARIOS + [SURPRISE]
+        for ability, spell in ((0.90, 0.65), (0.75, 0.50)):
+            at = {"T_SINGLE_ABILITY": ability, "T_AREA_ABILITY": ability, "T_SINGLE_SPELL": spell, "T_AREA_SPELL": spell}
+            variants = {"one line": (PLUGIN, {**at, "GROUND_LINE_ABILITY": None}), "own line": (PLUGIN, at),
+                        "ability +3": (PLUGIN, {**at, "GROUND_LINE_ABILITY": None, "T_SINGLE_ABILITY": ability + 0.03,
+                                                "T_AREA_ABILITY": ability + 0.03})}
+            print_comparison(f"abilities at {ability:.0%}, spells at {spell:.0%}", variants, 0, 4000, chosen)
         return
     if "--barrier-healers" in sys.argv:
         for title, single, area in (("Sage", 450, 300), ("Scholar, healing alone", 300, 200),
@@ -878,9 +922,9 @@ def main():
         return
     if "--full-samples" in sys.argv:
         skipping = {"FULL_SAMPLES": False}
-        variants = {"plugin": ("YIELD", {}), "skipping": ("YIELD", skipping)}
+        variants = {"plugin": (PLUGIN, {}), "skipping": (PLUGIN, skipping)}
         for up in (2, 4, 6):
-            variants[f"skip+{up}"] = ("YIELD", {**skipping, "T_SINGLE_SPELL": T_SINGLE_SPELL + up / 100,
+            variants[f"skip+{up}"] = (PLUGIN, {**skipping, "T_SINGLE_SPELL": T_SINGLE_SPELL + up / 100,
                                                 "T_AREA_SPELL": T_AREA_SPELL + up / 100})
         print_comparison("seconds at full health counted, or skipped with the same or higher thresholds", variants, 0, runs)
         return

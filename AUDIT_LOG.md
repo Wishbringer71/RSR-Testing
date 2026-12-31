@@ -45165,6 +45165,15 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* „movement check: … held - it lands where there is no floor“ mit MappingTheRealm statt vnavmesh, wo ein Rück- oder Vorwärtssprung über einem Loch endet; keine solche Zeile, wo Boden liegt. Welche Quelle ablehnte, zeigt die Zeile nicht.
 *Quellen vom selben Tag ohne Nutzen für den Kampf:* awgil/ffxiv_bossmod 40a496c9d (Anzeige eines Kampfs), dajoey/lalalazy 8d41ddab1 (Markt, Jagd), ofnature/Daedalus 43ec8f5df (Versionsangaben), t3knical/DalamudPlugins 800931cfa (Downloadzähler), priestkos/KosHome a155fbede (Bilder), xiv-gear-planner/gear-planner 8ab2cea71 (Ladezeiten).
 
+### A1671 · Heilmodell: jede Tabelle am Stand der heutigen Regel, vier Entscheidungen gehalten (31.12.2026)
+
+*Anlass:* TODO „Heilmodell: zwei Ausgangswerte für dieselbe Lage“. Die Tabellen der Vorausschau führten für dieselbe Lage 1,3 und 5,1 Tote je 100 Kämpfe.
+*Ursache:* Konstanten, Vorlauf, Gründe und Probe-Kappe verglichen ihre Varianten an der Regel `THRESH` des Modells. Das Plugin folgt seit A1481 `YIELD`, der Fläche statt der Einzelheilung, wo sie mehr heilt; die vollen Proben waren schon daran gerechnet. Kein Vergleich war in sich falsch, aber vier Entscheidungen ruhten auf einer Regel, die das Plugin nicht mehr hat.
+*Berichtigt:* `heal_policy_model.py` nennt die Regel des Plugins einmal (`PLUGIN`), und jeder Vergleich einer einzelnen Mechanik läuft an ihr, mit der eigenen Linie der Fähigkeiten aus A1669. Alle Tabellen neu gerechnet, je 6000 Kämpfe je Lage; Zahlen in Konzept 07, 08 und 18.
+*Ergebnis:* Alle vier Entscheidungen halten – Grenze 4 der Berichtigung, volle Proben zählen, beide Gründe, ein voller GCD Vorlauf. Eine Obergrenze von 2 mit 4 Punkte höheren Schwellen wäre im Modell bei großen Treffern sicherer (−4,40 ± 1,08 Tote bei einem Heilzauber weniger), warnt an 29 Mitschnitten bei gleich vielen Warnsekunden aber gleich oft vor den Toden; deshalb nicht übernommen. Ein Gedächtnis von 15, 60 oder 240 s statt 30 s bringt nichts.
+*Regelvergleich:* Reihenfolge der Regeln unverändert. Neu ist eine kleine Wirkung der Fähigkeiten bei vollen Ladungen neben der Flächenregel (24.000 Kämpfe): 1,2 ± 0,5 Tote weniger von 74 bei Treffern auf zwei bis sechs Mitglieder, im Raid 0,3 Heilzauber weniger, sonst nichts. Nicht gebaut, weil die Heilung über der eingestellten Schwelle ginge.
+*Prüfgrad:* Modell (Selbsttest), eine Gegenprobe an Mitschnitten. Kein Code des Plugins geändert, im Kampf ändert sich nichts.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

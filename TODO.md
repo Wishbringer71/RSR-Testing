@@ -30,14 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Heilmodell: zwei Ausgangswerte für dieselbe Lage · N
-Die Tabellen der Vorausschau führen für den heutigen Stand derselben Lage 1,3 und 5,1 Tote je 100 Kämpfe; mindestens eine
-der Entscheidungen (Konstanten, volle Proben, Gründe, Vorlauf) ruht auf einem anderen Modellstand.
-Ort: `heal_policy_model.py`.
-Nächster Schritt: alle Tabellen am selben Stand neu rechnen, Stand je Tabelle nennen, die vier Entscheidungen daran
-halten.
-Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

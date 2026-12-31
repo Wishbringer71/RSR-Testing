@@ -2579,19 +2579,24 @@ Minuten nichts. Volle Gesundheit zählt dabei wie jede andere, und der Mittelwer
 (A1543). Fielen die vollen Proben heraus, bliebe der Bezugspunkt bei einem alten Stand knapp unter voll: Wer 60 s voll
 steht und dann in 3 s auf 60 % fällt, läse sich als einer, der seit über einer Minute langsam sinkt, und die Heilung
 begänne zu spät.
-*Bilanz der vollen Proben* (`heal_policy_model.py --full-samples`, 6000 Kämpfe je Lage, gerechnet 24.12.2026; Tote je
+*Der Stand des Heilmodells* (A1671). Diese Tabelle und die der Konstanten, der begrenzten Probe, der Gründe und des Vorlaufs
+rechnen dieselbe Regel: die festen Schwellen mit der Fläche statt der Einzelheilung (Konzept 07, A1481), die Vorausschau nur mit
+Grund und mit eigener Linie je Heilart, 6000 Kämpfe je Lage, gerechnet 31.12.2026. Der heutige Stand hat deshalb in jeder dieselben
+Werte; allein die begrenzte Probe zieht andere Zufallszahlen.
+
+*Bilanz der vollen Proben* (`heal_policy_model.py --full-samples`; Tote je
 100 Kämpfe · Heilzauber je Kampf, in Klammern der Standardfehler der Differenz):
 
 | Lage | volle Proben zählen | übersprungen | übersprungen, Schwellen 4 Punkte höher |
 |---|---|---|---|
-| Dungeon | 0 · 2,6 | 0 · 1,9 | 0 · 2,9 |
+| Dungeon | 0 · 2,1 | 0 · 1,9 | 0 · 2,8 |
 | Boss, nur angekündigte Treffer | 0 · 13,1 | 0 · 12,3 | 0 · 13,9 |
-| Leichtgruppe, Treffer ohne Vorwarnung | 1,3 · 21,5 | 2,0 · 20,3 (0,3) | 1,1 · 21,7 (0,3) |
-| Raid | 2,8 · 26,0 | 3,1 · 22,9 (0,2) | 3,0 · 27,1 (0,2) |
-| Vollgruppe, Treffer auf zwei bis sechs | 76 · 42,8 | 88 · 38,0 (1,4) | 82 · 42,7 (1,3) |
+| Leichtgruppe, Treffer ohne Vorwarnung | 1,3 · 21,5 | 1,9 · 20,3 (0,3) | 1,1 · 21,7 (0,3) |
+| Raid | 2,8 · 25,9 | 3,1 · 22,9 (0,2) | 3,0 · 27,1 (0,2) |
+| Vollgruppe, Treffer auf zwei bis sechs | 76 · 42,8 | 88 · 37,9 (1,4) | 82 · 42,7 (1,3) |
 
 Bei gleicher Zahl Heilzauber sterben gleich viele oder weniger als mit höheren Schwellen; die Rechnung ist also besser
-und nicht nur vorsichtiger. Preis: 0,7 bis 5 Heilzauber je Kampf von 180 s über alle Heiler. An Gegnern in 27 Mitschnitten
+und nicht nur vorsichtiger. Preis: 0,2 bis 5 Heilzauber je Kampf von 180 s über alle Heiler. An Gegnern in 27 Mitschnitten
 gerechnet, wo keine Heilung den Verlauf stört, gibt sie öfter eine Antwort (92 statt 87 % der Zeitpunkte in den letzten
 15 s vor dem Tod) bei gleichem Fehler.
 An den Gesundheitsverläufen der Gruppe in denselben 27 Mitschnitten (nachgebildet, 1,28 Mio. Mitgliedssekunden, gezählt 24.12.2026) sagt
@@ -2600,9 +2605,9 @@ sie beim Tank 24 statt 14 % der Sekunden voraus, in denen er binnen 4 s auf 15 %
 liest sie ein Mitglied in 15 statt 5 s je Stunde als kritisch. Ein Teil davon ist die Heilung, die die Warnung auslöste und
 die den Fall verhinderte; der Verlauf kann beides nicht trennen, das Heilmodell kann es.
 *Verworfen: erst nach zwei getrennten Abfällen seit dem Bezugspunkt vorausrechnen.* An den Mitschnitten halbiert das die Warnungen ohne
-Fall, im Heilmodell (1500 Kämpfe je Lage) sterben bei Treffern auf zwei bis sechs Mitglieder 101 statt 73 je 100 Kämpfe: Der erste
+Fall, im Heilmodell (1500 Kämpfe je Lage, gerechnet 24.12.2026 mit der Vorausschau auf jeden Abfall) sterben bei Treffern auf zwei bis sechs Mitglieder 101 statt 73 je 100 Kämpfe: Der erste
 große Treffer ist dort die einzige Warnung. *Verworfen: den Korrekturfaktor zugleich auf 2 begrenzen* – weniger Warnungen ohne Fall bei
-hoher Gesundheit, aber im Raid 3,3 statt 2,6 Tote je 100 Kämpfe.
+hoher Gesundheit, aber mehr Tote: 2,1 statt 1,3 je 100 Kämpfe in der Leichtgruppe, 3,2 statt 2,8 im Raid (Tabelle der Konstanten).
 *Bilanz im Kampf* (`party_ttk_model.py`, Regelkreis mit einem Heiler, der nach der Vorausschau heilt, 300 zufällige
 Tank-Kämpfe bei den Voreinstellungen, je 200 bei den Schwellenpaaren 50/55 % und 80/85 %, 24.12.2026): Der wandernde Bezugspunkt ist nie schlechter als der feste, bei
 höchstens 0,5 Heilungen je Kampf mehr; nach hartem erstem Treffer mit hohen Schwellen (80/85 %) 0,24 statt 0,30 s je Kampf unter 30 %. Der
@@ -2636,24 +2641,33 @@ Tote bringt. Tote je 100 Kämpfe und Heilzauber je Kampf über alle Heiler:
 
 | Variante | Leichtgruppe, Treffer ohne Vorwarnung | Raid | Treffer auf Teile der Gruppe |
 |---|---|---|---|
-| heute (Grenze 4, Glättung 3 : 1, 2,5 s, fünf Proben) | 5,1 · 22,4 | 3,8 · 26,8 | 82 · 45,5 |
-| Obergrenze 8 | 2,5 · 24,2 | 3,3 · 30,6 | 81 · 49,2 |
-| Obergrenze 16 | 1,2 · 26,2 | 3,3 · 34,3 | 83 · 51,6 |
-| Obergrenze 2 | 8,1 · 21,6 | 5,0 · 23,3 | 86 · 40,7 |
-| ohne Korrektur | 10,4 · 21,4 | 6,2 · 21,8 | 100 · 36,2 |
-| Heilzauber-Schwellen 4 Punkte höher | 2,0 · 24,1 | 3,4 · 30,7 | 77 · 48,3 |
-| Heilzauber-Schwellen 6 Punkte höher | 1,3 · 25,0 | 2,8 · 32,2 | 75 · 49,1 |
+| heute (Grenze 4, Glättung 3 : 1, 2,5 s, fünf Proben) | 1,3 · 21,5 | 2,8 · 25,9 | 76 · 42,8 |
+| Obergrenze 8 | 0,8 · 23,3 | 2,7 · 29,6 | 78 · 46,2 |
+| Obergrenze 16 | 0,6 · 25,3 | 2,6 · 33,2 | 79 · 49,4 |
+| Obergrenze 2 | 2,1 · 20,1 | 3,2 · 22,4 | 78 · 38,1 |
+| Obergrenze 1 | 2,9 · 19,5 | 3,6 · 20,4 | 85 · 33,3 |
+| Obergrenze 2, Heilzauber-Schwellen 4 Punkte höher | 1,1 · 21,6 | 2,8 · 26,2 | 75 · 41,8 |
+| Heilzauber-Schwellen 2 Punkte höher | 0,7 · 22,2 | 2,9 · 27,8 | 76 · 44,2 |
+| Heilzauber-Schwellen 4 Punkte höher | 0,5 · 23,2 | 2,8 · 29,8 | 75 · 45,5 |
+| Heilzauber-Schwellen 6 Punkte höher | 0,3 · 24,1 | 2,4 · 31,2 | 73 · 46,4 |
 
-- *Obergrenze 4:* Eine höhere rettet Leben, aber nicht mehr als höhere Schwellen bei gleich vielen
-  Heilzaubern; bei Treffern auf Teile der Gruppe weniger. Eine niedrigere kostet Leben. An seinem Mitschnitt vom 16.12.2026 steht der Faktor in 42 % der Sekunden mit
+- *Obergrenze 4:* Eine höhere rettet nur in der Leichtgruppe Leben, und dort retten höhere Schwellen mehr mit weniger
+  Heilzaubern. Eine niedrigere kostet Leben. An seinem Mitschnitt vom 16.12.2026 steht der Faktor in 42 % der Sekunden mit
   Schätzung an der Grenze (Absatz „Die Schätzung prüft sich selbst“); fällt ein Mitglied sechsmal so schnell wie
   vorhergesagt, bleibt die Restzeit anderthalbfach zu lang. Wer dagegen mehr Sicherheit will, hebt die Schwellen.
+- *Obergrenze 2 mit 4 Punkte höheren Schwellen – verworfen:* Im Modell ist das in den drei Lagen der Tabelle gleich gut, und bei großen Treffern
+  ohne Vorwarnung sterben 4,4 (1,1) weniger je 100 Kämpfe bei 0,9 Heilzaubern weniger. Es kostet aber im Dungeon 2,6 statt 2,1
+  Heilzauber und am Boss mit angekündigten Treffern 13,9 statt 13,1. An 29 Mitschnitten nachgebildet sieht es bei gleich vielen
+  Warnsekunden nicht mehr als heute: Mit Grenze 2 und 67 % sind es bei Nicht-Tanks 78.478 Sekunden, und 4 s vorher erkannt sind 157 von
+  460 Toden und 446 von 1.601 Abfällen unter 30 %; mit Grenze 4 und 65 % sind es 79.227 Sekunden, 155 und 444. Wer eigene Schwellen
+  gespeichert hat, bekäme zudem nur die niedrigere Grenze und mit ihr mehr Tote.
 - *Untergrenze 0,25:* Zwischen 0,1 und 1 ändert sie in keiner Lage etwas über die Streuung hinaus.
-- *Glättung 3 : 1:* Schneller (1 : 1) kostet in der Leichtgruppe 0,9 und im Raid 0,6 Tote mehr; langsamer (7 : 1) liegt auf
-  der Kurve der Schwellen.
-- *2,5 s Mindestbeobachtung:* Bei 1 s kostet die Schätzung bei Treffern auf Teile der Gruppe Tote (87 statt 82) und bringt sonst nichts über
-  die Streuung hinaus, bei 5 s kommt sie überall zu spät (6,0, 4,4 und 89 Tote).
-- *Mittel über fünf Proben:* Eine Probe kostet überall Tote (5,4, 4,9 und 88), zehn liegen in der Streuung, und drei auch (4,3, 4,0 und 83).
+- *Glättung 3 : 1:* Schneller (1 : 1) kostet in der Leichtgruppe 0,9 (0,3) Tote mehr und liegt sonst in der Streuung; langsamer (7 : 1)
+  liegt überall in der Streuung.
+- *2,5 s Mindestbeobachtung:* Bei 1 s kostet die Schätzung Tote in der Leichtgruppe (2,0) und bei Treffern auf Teile der Gruppe (83)
+  und mehr Heilzauber, bei 5 s kommt sie dort zu spät (1,8 und 79 Tote). Im Raid ändern beide nichts.
+- *Mittel über fünf Proben:* Eine Probe kostet im Raid und bei Treffern auf Teile der Gruppe Tote (3,2 und 82), drei bei den letzten
+  (78, Standardfehler 0,8), zehn in der Leichtgruppe (1,9).
 - *240 Proben Tiefe:* nicht gerechnet, weil die Kämpfe des Modells kürzer sind. Sie wirkt nur bei einem Mitglied, das über
   vier Minuten nie wieder so hoch steht wie zu Beginn; die Schätzung misst dann ab einem jüngeren Stand.
 
@@ -2717,9 +2731,9 @@ Mitglied, ohne je wegzusehen.
   Wegs; in der Nachbildung steht er dann nie an der Grenze, und die Zahl der Fehlwarnungen sinkt von 661 auf 378, bei 711
   statt 717 eingetroffenen Warnungen. Die Fehlwarnung ist aber die Heilung vor dem nächsten unangekündigten Treffer:
   Im Heilmodell (`heal_policy_model.py --sample-cap`, Voreinstellungen, 6000 Kämpfe je Lage auf denselben Zufallszahlen,
-  gerechnet 24.12.2026; in Klammern der Standardfehler der Differenz) kostet die Begrenzung Mitglieder – Leichtgruppe mit
-  Treffern ohne Vorwarnung 7,5 statt 5,3 Tote je 100 Kämpfe (0,5), Raid 4,3 statt 3,7 (0,2), Treffer auf zwei bis sechs
-  Mitglieder 87 statt 83 (1,0) – und spart 0,6 bis 3,7 Heilzauber je Kampf von 180 s über alle Heiler. Die Nachbildung am
+  gerechnet 31.12.2026; in Klammern der Standardfehler der Differenz) kostet die Begrenzung Mitglieder – Leichtgruppe mit
+  Treffern ohne Vorwarnung 2,0 statt 1,5 Tote je 100 Kämpfe (0,2), Treffer auf zwei bis sechs
+  Mitglieder 80 statt 78 (0,9), im Raid 3,0 statt 2,7 (0,2, in der Streuung) – und spart 0,2 bis 3,9 Heilzauber je Kampf von 180 s über alle Heiler. Die Nachbildung am
   Mitschnitt kann das nicht zeigen: Ihr Verlauf enthält die Heilungen, die die ungebremste Warnung auslöste, und ein
   Tief, das eine solche Heilung verhinderte, zählt dort als Fehlwarnung.
 - **Gelesen wird die korrigierte Zeit** (`GetCorrectedTTK` = `GetTTK` geteilt durch den Faktor). Die Korrektur setzt
@@ -2782,17 +2796,17 @@ Standardfehler der Differenz zur ersten Spalte):
 
 | Lage | Tote je 100 Kämpfe: jeder Abfall zählt | Zauberschwelle 1 Punkt tiefer | 2 Punkte tiefer | nur wiederholter Schaden | Linie 40 % | mit Grund (gewählt) | Heilzauber je Kampf in derselben Folge |
 |---|---|---|---|---|---|---|---|
-| Dungeon | 0 | 0 | 0 | 0 | 0 | 0 | 2,9 · 2,6 · 2,4 · 1,3 · 1,3 · 1,9 |
-| Boss mit angekündigten Treffern | 0 | 0 | 0 | 0 | 0 | 0 | 13,6 · 13,2 · 12,9 · 12,5 · 12,8 · 13,5 |
-| Leichtgruppe, Treffer von 40 bis 90 % ohne Vorwarnung | 87,70 | 91,6 (0,7) | 96,8 (0,9) | 147,3 (1,5) | 99,5 (0,9) | 87,85 (0,18) | 11,2 · 10,8 · 10,4 · 6,1 · 10,1 · 11,2 |
-| Leichtgruppe, kleinere Treffer ohne Vorwarnung | 5,07 | 5,9 (0,4) | 6,9 (0,5) | 6,5 (0,5) | 5,3 (0,4) | 5,05 (0,04) | 22,4 · 22,1 · 21,8 · 22,2 · 22,2 · 22,4 |
-| Raid, zwei Heiler | 3,83 | 3,8 (0,1) | 4,0 (0,2) | 4,8 (0,2) | 4,1 (0,1) | 3,85 (0,02) | 26,8 · 25,9 · 24,9 · 25,6 · 26,1 · 26,7 |
-| Vollgruppe, Treffer auf zwei bis sechs | 82,12 | 83,0 (0,7) | 84,5 (0,8) | 132,5 (1,9) | 83,6 (0,9) | 82,18 (0,06) | 45,5 · 44,8 · 44,1 · 35,3 · 43,0 · 45,5 |
+| Dungeon | 0 | 0 | 0 | 0 | 0 | 0 | 2,6 · 2,4 · 2,3 · 1,7 · 1,7 · 2,1 |
+| Boss mit angekündigten Treffern | 0 | 0 | 0 | 0 | 0 | 0 | 13,1 · 12,8 · 12,5 · 12,0 · 12,6 · 13,1 |
+| Leichtgruppe, Treffer von 40 bis 90 % ohne Vorwarnung | 63,30 | 66,8 (0,6) | 68,9 (0,8) | 100,5 (1,4) | 72,7 (0,8) | 63,53 (0,11) | 10,7 · 10,3 · 10,1 · 6,6 · 9,9 · 10,6 |
+| Leichtgruppe, kleinere Treffer ohne Vorwarnung | 1,32 | 1,7 (0,2) | 1,8 (0,2) | 2,1 (0,3) | 1,7 (0,2) | 1,32 (0,02) | 21,5 · 21,1 · 20,8 · 20,7 · 21,1 · 21,5 |
+| Raid, zwei Heiler | 2,78 | 2,9 (0,1) | 3,0 (0,2) | 3,0 (0,1) | 2,8 (0,1) | 2,77 (0,04) | 26,0 · 25,0 · 24,0 · 24,1 · 25,3 · 25,9 |
+| Vollgruppe, Treffer auf zwei bis sechs | 76,35 | 78,0 (0,7) | 78,6 (0,8) | 110,8 (1,7) | 77,1 (0,7) | 76,30 (0,08) | 42,8 · 42,1 · 41,4 · 33,0 · 40,4 · 42,8 |
 
-Die Regel spart im Dungeon ein Drittel der Heilzauber und in den übrigen Lagen höchstens ein Zehntel Zauber je Kampf; in keiner
+Die Regel spart im Dungeon ein Fünftel der Heilzauber und in den übrigen Lagen höchstens ein Zehntel Zauber je Kampf; in keiner
 Lage unterscheiden sich die Toten messbar. Eine niedrigere Heilschwelle ist der Maßstab, denn sie spart ebenfalls Zauber: Ein Punkt weniger
-kostet bei Treffern ohne Vorwarnung 0,9 und 3,9 Tote je 100 Kämpfe und spart im Dungeon ein Viertel dessen, was die Regel spart. Im Raid
-und in der Vollgruppe liegt sein Preis im Rauschen (−0,1 und +0,9), dafür spart er dort knapp einen Zauber.
+kostet bei großen Treffern ohne Vorwarnung 3,5 und bei Treffern auf zwei bis sechs 1,6 Tote je 100 Kämpfe und spart im Dungeon ein Viertel dessen, was die Regel spart. In der
+Leichtgruppe mit kleineren Treffern und im Raid liegt sein Preis im Rauschen (+0,4 und +0,1), dafür spart er dort einen halben bis einen Zauber.
 
 **Bilanz.**
 - *Stärke:* weniger Heil-GCDs, wo leichte Treffer einzeln fallen, vor allem im Dungeon – jeder ist ein Schadens-GCD oder eine
@@ -2844,16 +2858,17 @@ noch über der Heilschwelle stünde, und einen größeren angekündigten rechnen
 
 **Verworfen.**
 - *Die Linie der bevorzugten Heilung* („Heal tanks first below this HP“, „Heal healers first below this HP“, 45 und 40 %):
-  spart im Mitschnitt mehr, 42 statt 19 der 141 Heilungen, und kostet in der Lage mit großen Treffern ohne Vorwarnung zwölf Tote mehr je 100 Kämpfe.
+  spart im Mitschnitt mehr, 42 statt 19 der 141 Heilungen, und kostet in der Lage mit großen Treffern ohne Vorwarnung neun Tote mehr je 100 Kämpfe.
   Ein Mitglied, das nach einem Treffer von 30 % bei 80 % steht, stirbt dann an einem Treffer von 85 %, den es geheilt
   überlebt hätte; die gewählte Linie heilt es, weil ein zweiter solcher Treffer es unter die Heilschwelle brächte. Sie hinge zudem
   an einer Einstellung für die Reihenfolge: Wer die senkt, nähme allen Nicht-Tanks unbemerkt den Schutz.
-- *Nur wiederholter Schaden (1 ohne 2):* spart am meisten und kostet in jeder Lage mit Toten Mitglieder, bei Treffern auf
-  einen Teil der Gruppe rund 50 je 100 Kämpfe.
+- *Nur wiederholter Schaden (1 ohne 2):* spart am meisten und kostet Mitglieder, bei großen Treffern ohne Vorwarnung und bei Treffern
+  auf einen Teil der Gruppe je rund 35 je 100 Kämpfe.
 - *Der größte Treffer des Mitglieds selbst statt seiner Art:* Wer noch nicht getroffen wurde, kennt die Größe nicht.
-- *Ein anderes Gedächtnis als 30 s:* 15 s kosten 5,4 (0,8) Tote je 100 Kämpfe in der Lage mit großen Treffern ohne Vorwarnung,
-  weil der nächste oft später kommt. 60 und 240 s liegen dort innerhalb des Rauschens bei 30 s und sparen im Dungeon etwas
-  weniger (3000 und 1500 Kämpfe).
+- *Ein anderes Gedächtnis als 30 s:* 15 s kosten 4,0 (0,5) Tote je 100 Kämpfe in der Lage mit großen Treffern ohne Vorwarnung,
+  weil der nächste oft später kommt. 60 und 240 s retten dort 0,2 (0,1) Mitglieder für 0,04 Heilzauber mehr; eine um einen
+  Punkt höhere Schwelle rettet je Zauber mehr, also lohnt die Änderung nicht. In den übrigen Lagen ändern beide die Toten nicht (6000 Kämpfe,
+  gerechnet 31.12.2026).
 - *Eine niedrigere Heilschwelle statt der Regel:* Zwei Punkte weniger kosten außer im Raid in jeder Lage mit Toten Mitglieder, und sie heilt auch den Tank unter Dauerbeschuss
   später. Die Schwelle wählt der Spieler; die Regel nimmt ihm diese Wahl nicht.
 - *Nichts ändern:* Dann bleibt jede Heilung auf einen einzelnen leichten Treffer, gegen den Text der Einstellung und ohne
@@ -2866,7 +2881,7 @@ noch über der Heilschwelle stünde, und einen größeren angekündigten rechnen
 mittleren oder großen Treffer, und dort bleibt sie; nach einem leichten bringt sie im Modell in keiner Lage ein messbares
 Mitglied. *Option falsch:* Große Treffer ohne Zauberleiste könnten häufiger sein als in den Mitschnitten. Die Lage dafür ist gerechnet und kostet
 nichts Messbares (Tabelle). *Ausgeliefert, und nichts ändert
-sich:* Im Raid und in der Vollgruppe trifft das fast zu, weil dort die Treffer groß sind. Im Dungeon fällt ein Drittel der Heilzauber weg, am Abend des 24.12.2026 19 von
+sich:* Im Raid und in der Vollgruppe trifft das fast zu, weil dort die Treffer groß sind. Im Dungeon fällt ein Fünftel der Heilzauber weg, am Abend des 24.12.2026 19 von
 141; die Spur zeigt jede zurückgehaltene.
 
 ### Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus
@@ -2913,14 +2928,14 @@ diesem nächsten Zeitpunkt, und der liegt für eine Sofortheilung (Afflatus Sola
 Zauber. Eine Fähigkeit hat diese Lücke nicht; sie geht im nächsten Webeplatz, deshalb blickt sie nur bis dahin.
 
 *Geprüft: Vorlauf nach der Wirkzeit der Heilung, 0 bei Sofortheilungen* (`heal_policy_model.py --lead`, Voreinstellungen,
-6000 Kämpfe je Lage auf denselben Zufallszahlen, 24.12.2026; in Klammern der Standardfehler der Differenz):
+6000 Kämpfe je Lage auf denselben Zufallszahlen, 31.12.2026; in Klammern der Standardfehler der Differenz):
 
 | Lage | Tote je 100 Kämpfe: voller GCD | Wirkzeit | Wirkzeit, Lilie 0 | Wirkzeit, Schwellen +2 | Schwellen +4 | Heilzauber je Kampf in derselben Folge |
 |---|---|---|---|---|---|---|
-| Dungeon; Boss mit angekündigten Treffern | 0 | 0 | 0 | 0 | 0 | 2,9 · 2,0 · 1,5 · 2,5 · 3,5; 13,6 · 12,9 · 12,6 · 13,6 · 14,3 |
-| Leichtgruppe, Treffer ohne Vorwarnung | 5,1 | 7,4 (0,5) | 8,2 (0,5) | 4,8 (0,4) | 2,9 (0,4) | 22,4 · 21,7 · 21,5 · 22,3 · 23,1 |
-| Raid, zwei Heiler | 3,8 | 5,0 (0,2) | 5,8 (0,3) | 4,7 (0,2) | 4,2 (0,2) | 26,8 · 24,3 · 22,7 · 26,1 · 28,0 |
-| Vollgruppe, Treffer auf zwei bis sechs | 82 | 86 (0,9) | 91 (1,3) | 84 (0,9) | 82 (0,9) | 45,5 · 42,9 · 39,1 · 44,3 · 45,8 |
+| Dungeon; Boss mit angekündigten Treffern | 0 | 0 | 0 | 0 | 0 | 2,1 · 1,9 · 1,8 · 2,1 · 2,5; 13,1 · 12,5 · 12,3 · 13,1 · 13,8 |
+| Leichtgruppe, Treffer ohne Vorwarnung | 1,3 | 2,1 (0,3) | 2,6 (0,3) | 1,4 (0,2) | 0,9 (0,2) | 21,5 · 20,5 · 20,1 · 21,2 · 22,0 |
+| Raid, zwei Heiler | 2,8 | 3,2 (0,1) | 3,5 (0,2) | 3,2 (0,1) | 2,9 (0,1) | 25,9 · 23,3 · 21,5 · 25,2 · 27,1 |
+| Vollgruppe, Treffer auf zwei bis sechs | 76 | 80 (0,9) | 82 (1,3) | 78 (0,9) | 77 (0,9) | 42,8 · 40,1 · 36,5 · 41,7 · 43,1 |
 
 - Der kürzere Vorlauf spart Heilzauber und kostet Tote in jeder Lage, in der überhaupt jemand stirbt. Die Annahme, die
   früher gefallene Lilie fehle danach einem Notfall, trifft im Modell nicht zu: Es führt die Lilien mit drei Plätzen und
@@ -2930,7 +2945,7 @@ Zauber. Eine Fähigkeit hat diese Lücke nicht; sie geht im nächsten Webeplatz,
   Unterschied ist also keine bessere Vorhersage, sondern im Wesentlichen dieselbe Haltung wie eine um etwa zwei bis drei
   Punkte höhere Schwelle, und die wählt der Spieler mit den Schwellen.
 - *Verworfen* damit: der Vorlauf nach der gewählten Heilung. Er brächte eine Abhängigkeit – Schwelle und Zielwahl läsen
-  eine Heilung, die dort noch nicht feststeht – ohne Gewinn. *Preis des vollen GCD:* bis zu sechs Heilzauber je
+  eine Heilung, die dort noch nicht feststeht – ohne Gewinn. *Preis des vollen GCD:* bis gut sechs Heilzauber je
   Kampf von 180 s über alle Heiler der Gruppe.
 
 **Heilart heißt, wann die Heilung landet — nicht, ob die Aktion ein oGCD ist** (A221). Die oGCDs der Tabelle heilen erst
