@@ -45461,7 +45461,8 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
   Allianz. M4 Leichtschwergewicht und Schwergewicht je einer durch mehrere Treffer zugleich auf volle LP, Abyssos zwei (Lodernde Schlange 135.000; Glutfeuer mit Flare), Shinryu (Unreal) einer durch
   mehrere Meteoreinschläge, Qarn (schwer) zwei, P1T6 einer durch Absturz, Living Memory ein Fremder. Copperbell Mines: der weiterlaufende Tank auf Stufe 20 (Konzept 07).
 - *Sein Tod in Pilgers Pfad (29.12.2026, 15:31:16):* Eine Falle verwandelte ihn für 30 s (Status 4586); so lange lässt das Spiel keine Aktion zu, und die maximalen LP sind halbiert. Baldachin nahm 19.432 bei
-  18.675 LP. RSR setzte Tetragrammaton 0,5 s nach der Todesmeldung. Es gab nichts zu drücken; nur Ausweichen hätte geholfen.
+  18.675 LP. Der Treffer kam um 15:31:16,08, der Status endete um 15:31:16,57, Tetragrammaton
+  fiel 0,13 s danach und damit zu spät. Solange die Verwandlung lief, gab es nichts zu drücken; nur Ausweichen hätte geholfen.
 - *Seine Meldungen vom 25.12.2026:* HoT-Erneuerung: 377 Erneuerungen, keine verlor einen Tick. Gleißender Schein: Seit der Behebung (A1584) legte er ihn nie über den eines anderen; die einzige Überschneidung
   von seiner Seite stammt vom 25.12.2026, 12:33, aus dem Build davor.
 - *Vorhersagen:* 93 bestätigt, 158 ohne Gelegenheit, 24 nicht im gespielten Build, 7 mit FAIL. Kein FAIL widerlegt eine Regel:
@@ -45472,10 +45473,13 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
   - `barrier-share-read-after-its-fall`: Todesurteil am 29.12.2026, 16:04:02. Der Tank trug 2 % Barriere, die in derselben Zehntelsekunde ein anderer Treffer aufbrauchte. Der Anteil rundet auf null, der gespeicherte
     Wert blieb bei 80 %.
   - `out-of-combat-heal-line-form`, `party-reported-death-seen`: neue Form der Zeile und ein Tod außerhalb der eigenen Gruppe; kein Fehlverhalten.
-- *Stopp-Regel:* sieben Wahlen. An den sieben Mitschnitten bestätigt sich die Rechnung aus A1686: 23 von 24 Wirken mit genug Rest gestoppt, keines von neun mit zu wenig. Atemsequenz wurde als schädlich gelernt und danach
-  zweimal gewählt; der Gegner widerstand. Ein Erfolg nach dem Lernen fehlt weiter (TODO).
-- *Schadensjobs:* leere GCDs beim Maschinisten 0,9 und 1,0 %, Schnitter 0, Beschwörer in Hells' Kier 1,2 %; Fähigkeiten mit langer Abklingzeit höchstens 15 s verspätet über einen Kampf von 583 s.
-- *Leerlauf des Weißmagiers:* 16 Lücken über 2 s ohne GCD; die 9 und 10 s vom 31.12.2026 fallen in „Versuchung“ der Rubinprinzessin, in der das Spiel jede Aktion ablehnt. 178 durch eigenes Gehen abgebrochene Zauber kosteten
+- *Stopp-Regel:* sieben Wahlen. An den sieben Mitschnitten bestätigt sich die Rechnung aus A1686: 23 von 24 Wirken mit genug Rest gestoppt, keines von neun mit zu wenig. Atemsequenz (#39003, #39004) des
+  S-Rang-Gegners Atticus wählte RSR zweimal, beide Male bevor das Wirken als schädlich gelernt war: Gegen Schlaf war der Gegner immun, das zweite Mal wirkte schon Blendga, und Sanctga ging nicht hinaus. Ein Stopp
+  nach dem Lernen fehlt weiter (TODO).
+- *Schadensjobs:* leere GCDs beim Maschinisten 0,9 und 1,0 %, Schnitter 0, Beschwörer in Hells' Kier 1,2 %, in Vault Oneiron 3,1 und 14,0 %. Die 14 % sind zwei Lücken, in denen er lief (drei abgebrochene Ruinga)
+  und zeitweise kein Ziel in Reichweite war; ein Sofortzauber stand nicht bereit. Fähigkeiten mit langer Abklingzeit höchstens 15 s verspätet über einen Kampf von 583 s.
+- *Leerlauf des Weißmagiers:* 16 Lücken über 2 s ohne GCD; die 9 und 10 s vom 31.12.2026 (16:02:51 und 16:03:37) liegen im 10-s-Wirken „Versuchung“ der Rubinprinzessin; das Spiel lehnte
+  Angriffe in diesem Zustand ab (Meldung 579). 178 durch eigenes Gehen abgebrochene Zauber kosteten
   88 s von 13.930 s Kampf (0,6 %).
 - *Gelernte Tabellen:* 75 Dateien gegen den Stand vom 25.12.2026: nichts weggefallen, kein Wert gesenkt, 9 neue Flächen, 7 neue Tankbuster, 45 neue schädliche Wirken.
 - *Wartende TODO-Punkte:* Keine Zeile zu Todeswand, Treffer ohne Objekt, Limit Break eines Magiers von Hand, PvP oder Crucible; sie warten weiter.
