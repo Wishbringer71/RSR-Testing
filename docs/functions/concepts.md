@@ -285,6 +285,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [BlueMageRotation.ModifyFlyingFrenzyPvE(ref ActionSetting)](Rotations.Limited.BlueMage.md#bluemagerotation)
 - [BlueMageRotation.ModifyJKickPvE(ref ActionSetting)](Rotations.Limited.BlueMage.md#bluemagerotation)
 - [BlueMageRotation.ModifyLoomPvE(ref ActionSetting)](Rotations.Limited.BlueMage.md#bluemagerotation)
+- [BMRPlan\_IPCSubscriber.GetUpcomingPlannedActions(float)](Integrations.IPC.md#bmrplan_ipcsubscriber)
 - [BMRZones\_Reflection](Integrations.IPC.md#bmrzones_reflection)
 - [BossModIpc](Integrations.IPC.md#bossmodipc)
 - [BossModMove](Engine.Helpers.md#bossmodmove)

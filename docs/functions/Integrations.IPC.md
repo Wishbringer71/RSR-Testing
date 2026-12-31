@@ -38,7 +38,7 @@ Holds the IPC connection to BossModReborn's cooldown plan: the upcoming planned 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Dispose() | Removes the plan-changed subscription and the IPC bindings. | beschrieben |
-| GetUpcomingPlannedActions(float) | Returns the actions BossModReborn's plan holds within the given number of seconds and logs them when they change. Returns an empty list when the function is not bound, answers nothing or fails. | beschrieben |
+| GetUpcomingPlannedActions(float) | Asks BossMod for the actions planned within lookAheadSeconds; null when the call failed or gave no answer, which is not an empty plan (concept 03, "Eine geplante Aktion von BossMod verfällt mit ihrem Plan"). | beschrieben |
 | IsEnabled | = IPCSubscriber\_Common.IsReady("BossModReborn") | abgeleitet |
 | LogChange(string) | The plan is polled every few seconds: a line per poll pushed the lines that show a fault out of the log (concept 24, "Schreiben von Dateien: verweigert ist kein Fehler", A1233). The seconds left are not named; they change every poll. | beschrieben |
 | LogPlan(List\<BMRPlannedAction\>) | Writes the number and names of the planned actions to the debug log, only when the text differs from the last line logged. | **verlässlich** |
@@ -89,14 +89,15 @@ Offers RSR's settings to other plugins over IPC: read, set, set for a time, rese
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| ClearTemporary(string) | = ConfigStore.Instance?.ClearTemporary(owner) ?? 0 | abgeleitet |
+| ClearTemporary(string) | = OnFrameworkThread(() =\> ConfigStore.Instance?.ClearTemporary(owner) ?? 0) | abgeleitet |
 | ConfigIpc() | Registers the Config functions under the RotationSolverReborn prefix and starts forwarding the settings store's change events. | beschrieben |
 | Dispose() | Stops forwarding setting changes and removes the Config functions from IPC. | beschrieben |
 | Get(string) | Returns the current value of the setting at this path as text; null when the path is unknown or the settings are not loaded. | beschrieben |
 | OnChanged(string) | Tells IPC subscribers the path of a setting that changed; an exception from a subscriber is only logged at debug level. | beschrieben |
-| Reset(string) | Puts the setting at this path back to its default. Returns false when the path is unknown or the settings are not loaded. | beschrieben |
-| Set(string, string) | Parses the text and stores it as the setting's value for good, which also ends any temporary override of it. Returns false when the path is unknown, the text does not parse or the value is not valid. | beschrieben |
-| SetTemporary(string, string, string) | Overrides a setting for as long as the named owner holds it, without changing the stored value. Returns false when the path is unknown, the value is not valid, the owner is blank or the setting allows no override. | beschrieben |
+| OnFrameworkThread\`1(Func\<T\>) | = Svc.Framework.RunOnFrameworkThread(action).GetAwaiter().GetResult() | abgeleitet |
+| Reset(string) | Puts the setting at this path back to its default, on the framework thread. Returns false when the path is unknown or the settings are not loaded. | beschrieben |
+| Set(string, string?) | Sets and saves the setting at this path from its text, on the framework thread, and waits for it. Returns false for a null value, an unknown path or a text the setting cannot read. | beschrieben |
+| SetTemporary(string, string, string?) | Sets the setting at this path for the given owner without saving it, on the framework thread, until the owner clears it. Returns false for a null value, an unknown path or a text the setting cannot read. | beschrieben |
 
 ## IPCProvider
 

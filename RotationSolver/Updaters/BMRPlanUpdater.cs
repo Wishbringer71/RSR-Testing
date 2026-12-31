@@ -4,14 +4,15 @@ using RotationSolver.Integrations.IPC;
 
 namespace RotationSolver.Updaters;
 
-internal static class BMRPlanUpdater
+internal static partial class BMRPlanUpdater
 {
 	private static bool _subscribed;
 	private static volatile bool _dirty = true;
 	private static volatile bool _clearQueued;
 	private static long _lastPollTimestamp;
 
-	private static readonly HashSet<uint> _queuedActionIds = [];
+	private static readonly Dictionary<uint, IAction> _queuedActions = [];
+	private static readonly List<uint> _closedActionIds = [];
 	private static bool _hasQueuedActions;
 
 	private static readonly HashSet<uint> _activeActionIds = [];
@@ -37,7 +38,7 @@ internal static class BMRPlanUpdater
 
 	private static void DropQueuedActions()
 	{
-		_queuedActionIds.Clear();
+		_queuedActions.Clear();
 		if (_hasQueuedActions)
 		{
 			_hasQueuedActions = false;
@@ -52,6 +53,7 @@ internal static class BMRPlanUpdater
 		_dirty = true;
 		_clearQueued = false;
 		_lastPollTimestamp = 0;
+		_planTimestamp = 0;
 	}
 
 	public static void Disable()
@@ -118,8 +120,18 @@ internal static class BMRPlanUpdater
 		{
 			try
 			{
-				DataCenter.BMRPlannedActions = BMRPlan_IPCSubscriber.GetUpcomingPlannedActions(Service.Config.BMRPlanLookAheadSeconds);
 				_lastPollTimestamp = now;
+				if (BMRPlan_IPCSubscriber.GetUpcomingPlannedActions(Service.Config.BMRPlanLookAheadSeconds) is { } plan)
+				{
+					DataCenter.BMRPlannedActions = plan;
+					_planTimestamp = now;
+				}
+				else if (_dirty)
+				{
+					// The plan known so far has been replaced, and its successor did not arrive.
+					DataCenter.ResetBmrPlanData();
+				}
+
 				_dirty = false;
 			}
 			catch (Exception ex)
@@ -136,7 +148,7 @@ internal static class BMRPlanUpdater
 	private static void QueueActiveActions(long now)
 	{
 		var actions = DataCenter.BMRPlannedActions;
-		var elapsedSincePoll = _lastPollTimestamp == 0 ? 0f : (float)Stopwatch.GetElapsedTime(_lastPollTimestamp, now).TotalSeconds;
+		var elapsedSincePoll = _planTimestamp == 0 ? 0f : (float)Stopwatch.GetElapsedTime(_planTimestamp, now).TotalSeconds;
 
 		_activeActionIds.Clear();
 		foreach (var planned in actions)
@@ -147,7 +159,7 @@ internal static class BMRPlanUpdater
 			}
 		}
 
-		_queuedActionIds.IntersectWith(_activeActionIds);
+		DropClosedActions();
 
 		if (_activeActionIds.Count == 0)
 		{
@@ -164,7 +176,7 @@ internal static class BMRPlanUpdater
 				continue;
 			}
 
-			if (_queuedActionIds.Contains(planned.ActionId))
+			if (_queuedActions.ContainsKey(planned.ActionId))
 			{
 				continue;
 			}
@@ -184,7 +196,7 @@ internal static class BMRPlanUpdater
 				continue;
 			}
 
-			_ = _queuedActionIds.Add(planned.ActionId);
+			_queuedActions[planned.ActionId] = matchingAction;
 			DataCenter.AddCommandAction(matchingAction, windowEndIn, fromPlan: true);
 			_hasQueuedActions = true;
 			PluginLog.Debug($"[BMRPlanUpdater] Queued BMR planned action: {matchingAction.Name} (ActionId: {planned.ActionId}) for {windowEndIn:F1}s");

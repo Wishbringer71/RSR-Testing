@@ -98,19 +98,21 @@ Writes the Blue Mage's active set to DefenseTrace.log whenever it changes, and e
 
 ## BMRPlanUpdater
 
-Reads the planned actions of BossModReborn's cooldown plan and queues each as a command action while its time window is open, if UseBmrPlan is on. (beschrieben)
+A planned action leaves the queue with its window (concept 03, "Eine geplante Aktion von BossMod verfällt mit ihrem Plan"). (beschrieben)
 
-[BMRPlanUpdater.cs](../../RotationSolver/Updaters/BMRPlanUpdater.cs)
+[BMRPlanUpdater.ClosedWindows.cs](../../RotationSolver/Updaters/BMRPlanUpdater.ClosedWindows.cs) · [BMRPlanUpdater.cs](../../RotationSolver/Updaters/BMRPlanUpdater.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Disable() | Unsubscribes from the plan-changed event and resets the state; does nothing if not subscribed. | beschrieben |
+| DropClosedActions() | Takes every queued planned action out of the queue whose window the current plan no longer holds open, for example after a phase change moved it, which BossMod does not announce. | beschrieben |
+| DropQueuedActions() | Forgets which planned actions were queued and, if any was, takes all of them out of the queue of commanded actions. | beschrieben |
 | Enable() | Subscribes to BossModReborn's plan-changed event; does nothing if already subscribed, and logs a failure, so that the next call tries again. | beschrieben |
 | IsActive(in BMRPlannedAction, float, out float) | Returns whether the planned entry is a normal action whose window is open now, corrected by the seconds since the plan was read; windowEndIn is the time left in the window in seconds. | beschrieben |
 | OnActionsChanged() | Marks the plan as changed, so the next update reads it again and may queue its actions once more. | beschrieben |
-| QueueActiveActions(long) | Queues every planned action whose window is open, once per window and until the window ends. An action the current rotation does not have, under its own or its adjusted id, is skipped and tried again next frame. | beschrieben |
-| Reset() | Forgets which planned actions were queued and when the plan was read, so the next update reads it anew; the plan stored in DataCenter stays. | beschrieben |
-| Update() | Reads the plan from BossModReborn after a change or when FallbackPollIntervalSeconds have passed, then queues the actions whose window is open. Clears the plan when UseBmrPlan is off or BossModReborn is not available. | beschrieben |
+| QueueActiveActions(long) | Queues every planned action whose window is open, once per window and until the window ends, and drops queued ones whose window has closed. | beschrieben |
+| Reset() | Takes all planned actions out of the queue of commanded actions and forgets when the plan was read, so the next update reads it anew; the plan stored in DataCenter stays. | beschrieben |
+| Update() | Reads the plan from BossModReborn after a change or when FallbackPollIntervalSeconds have passed, then queues the actions whose window is open. | beschrieben |
 
 ## BossModUpdater
 

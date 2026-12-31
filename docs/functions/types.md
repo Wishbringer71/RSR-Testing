@@ -120,7 +120,7 @@
 | BMRInfo\_IPCSubscriber | Concept 03, "BossModReborn nach 7.5.8.39: RSR schaltet die KI für das Fenster ein" (A1614): BossMod's AI as a switch, and its settings for a while. | [Integrations.IPC](Integrations.IPC.md#bmrinfo_ipcsubscriber) |
 | BMRPlan\_IPCSubscriber | Holds the IPC connection to BossModReborn's cooldown plan: the upcoming planned actions and the event that they changed. | [Integrations.IPC](Integrations.IPC.md#bmrplan_ipcsubscriber) |
 | BMRPlannedAction | Mirrors BossMod's record for JSON deserialization over IPC | [Engine.Data](Engine.Data.md#bmrplannedaction) |
-| BMRPlanUpdater | Reads the planned actions of BossModReborn's cooldown plan and queues each as a command action while its time window is open, if UseBmrPlan is on. | [Updaters](Updaters.md#bmrplanupdater) |
+| BMRPlanUpdater | A planned action leaves the queue with its window (concept 03, "Eine geplante Aktion von BossMod verfällt mit ihrem Plan"). | [Updaters](Updaters.md#bmrplanupdater) |
 | BMRPreferredKinship | A familiar's kinship, as BossModReborn's number, that is recommended against a Crucible opponent, with the reason to show. | [Engine.Data](Engine.Data.md#bmrpreferredkinship) |
 | DataCenter.BmrRaidwideCast | One enemy cast a BossModReborn raidwide prediction came with (A301). | [Engine.State](Engine.State.md#datacenterbmrraidwidecast) |
 | BMRTimeline\_IPCSubscriber | Holds the IPC functions through which RSR reads BossModReborn's forecast: whether a module runs, seconds to the next raidwide, tankbuster, knockback, downtime … | [Integrations.IPC](Integrations.IPC.md#bmrtimeline_ipcsubscriber) |

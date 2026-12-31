@@ -45518,6 +45518,22 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 *Bestand:* 11.073 Einträge; vorher 4.356 aus dem Code ableitbar, 4.126 mit Kommentar, 2.593 ohne Beschreibung; jetzt keiner ohne.
 *Eigener Fehler:* Ein überflüssiger CI-Lauf auf GitHub (53002154000) wurde beim Vorbereiten ausgelöst und abgebrochen.
 
+### A1692 · Upstream 7.5.8.37 (e02e7bb69): BossMods umbenannte Schnittstelle, Planaktionen verfallen mit ihrem Plan (31.12.2026)
+
+- *Upstream:* ein inhaltlicher Commit (2b29ec003) in drei Teilen, bewertet in `upstream_reviews.json`.
+- *Bindung an BossMod:* Der Fork bleibt bei `BossModIpc` (A1593), das den Namen nimmt, unter dem BossMod antwortet. Upstream bindet fest den neuen Namen; die veröffentlichte Fassung 7.5.8.39 antwortet unter dem
+  alten, und dort verlöre RSR jede Vorhersage.
+- *Planaktionen:* übernommen (`RemovePlannedActions`), mit `DateTime.UtcNow`. Beim Vergleich mit BossMods Quelltext (`PlanManager.Update`, 4be471545) fiel auf, dass das Ereignis nur bei anderem Plan oder anderer
+  Zuständigkeit kommt, nicht bei einem Phasenwechsel, der die Zeiten verschiebt. Der Fork nimmt deshalb zusätzlich jede eingereihte Aktion heraus, deren Fenster der nächste Abruf nicht mehr offen nennt.
+- *Gefunden und behoben:* `GetUpcomingPlannedActions` machte aus einem gescheiterten Abruf einen leeren Plan. Danach galt jede Aktion als nicht eingereiht, und der nächste gute Abruf reihte eine schon gedrückte ein
+  zweites Mal ein. Jetzt liefert ein Fehlschlag null, und der letzte Plan läuft weiter, außer BossMod hatte eine Änderung gemeldet.
+- *Einstellungen über die Schnittstelle:* im Spielthread gesetzt, ein leerer Wert abgewiesen (übernommen).
+- *BossmodReborn 5fba58d03 → 4be471545:* sieben Commits an Kampfmodulen (DSR als ein Modul statt zwei, FRU, M12S, E12, Sastasha (schwer), Tyrant) und Umzug alter Pläne; Schnittstelle, Typen der Vorhersagen und
+  Ordinale unverändert. RSR nennt keines der Module beim Namen. In FRU und E12 kündigen die Module mehr Schaden an; die Regeln, die Vorhersagen lesen, nutzen das ohne Änderung.
+  Die zwei daraus erzeugten Listen sind neu geschrieben: Dance of Domination und Flatliner (Tyrann, normal), drei Zauber von Nald'thal und zwei von Zeromus zählen jetzt als Schaden an allen. Charybdistopia
+  zählt nicht mehr dazu, weil es die HP nur auf 1 setzt und keine Minderung daran etwas ändert; One and Only steht nur noch mit dem Zauber darin, der trifft (46044, aus der cactbot-Liste).
+- *Prüfgrad:* Kompiliert, Wirkkette am Code, BossMods Verhalten am Quelltext gelesen. Im Spiel nicht beobachtet; die Einstellung ist ab Werk aus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

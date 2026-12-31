@@ -63,13 +63,17 @@ internal static partial class BMRPlan_IPCSubscriber
 
 	private static void OnActionsChanged() => _actionsChangedCallback?.Invoke();
 
-	internal static List<BMRPlannedAction> GetUpcomingPlannedActions(float lookAheadSeconds)
+	/// <summary>
+	/// Asks BossMod for the actions planned within <paramref name="lookAheadSeconds"/>; null when the call failed or gave no
+	/// answer, which is not an empty plan (concept 03, "Eine geplante Aktion von BossMod verfällt mit ihrem Plan").
+	/// </summary>
+	internal static List<BMRPlannedAction>? GetUpcomingPlannedActions(float lookAheadSeconds)
 	{
 		var func = GetUpcomingActions;
 		if (func == null)
 		{
 			LogChange($"GetUpcomingActions IPC func is not bound ({BossModIpc.Prefix}.Plan.GetUpcomingActions endpoint not found).");
-			return [];
+			return null;
 		}
 
 		var json = string.Empty;
@@ -78,7 +82,8 @@ internal static partial class BMRPlan_IPCSubscriber
 			json = func(lookAheadSeconds);
 			if (string.IsNullOrEmpty(json))
 			{
-				return [];
+				LogChange("Plan.GetUpcomingActions gave no answer.");
+				return null;
 			}
 
 			var result = System.Text.Json.JsonSerializer.Deserialize<List<BMRPlannedAction>>(json) ?? [];
@@ -88,7 +93,7 @@ internal static partial class BMRPlan_IPCSubscriber
 		catch (Exception ex)
 		{
 			PluginLog.LogDebug($"[BMRPlan_IPCSubscriber] Failed to read Plan.GetUpcomingActions result \"{json}\": {ex}");
-			return [];
+			return null;
 		}
 	}
 

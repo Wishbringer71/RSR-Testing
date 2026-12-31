@@ -429,13 +429,20 @@ einem anderen Pfad und vor jeder Zielüberschreibung (`ActionTargetInfo.FindComm
 Aktionen ohne Reichweite und Wirkradius, die immer auf dich gehen. Eine Zielart ersetzt die Zielart der Aktion und eine
 Zielüberschreibung, nicht aber „du selbst". Ist das Objektziel nicht erreichbar, sucht RSR wie ohne Befehlsziel.
 
-**Eine geplante Aktion von BossMod verfällt mit ihrem Plan** (Upstream 2b29ec003, A1692). Mit „Let BossModReborn Cooldown Planner actions
-through“ (ab Werk aus) stellt RSR jede Aktion, deren Fenster im Plan offen ist, in die Warteschlange der befohlenen Aktionen. Ändert BossMod
-den Plan, wird er entladen oder schaltest du die Einstellung aus, nimmt RSR die geplanten Aktionen wieder heraus.
-- *Im Kampf:* Der Plan sieht Reflexion bis 20 s vor; der Boss wechselt vorher die Phase, und BossMod plant neu. Ohne die Regel drückte RSR
-  Reflexion trotzdem noch im alten Fenster, und sie fehlte beim nächsten großen Treffer.
+**Eine geplante Aktion von BossMod verfällt mit ihrem Plan** (Upstream 2b29ec003, erweitert, A1692). Mit „Let BossModReborn Cooldown Planner
+actions through“ (ab Werk aus) stellt RSR jede Aktion, deren Fenster im Plan offen ist, in die Warteschlange der befohlenen Aktionen.
+- *Der Plan wechselt* (anderer Plan, anderer Boss, Aussetzung, BossMod entladen, Einstellung aus): RSR nimmt alle geplanten Aktionen heraus.
+  BossMod meldet das als Ereignis.
+- *Derselbe Plan, aber das Fenster ist weg:* Ein Phasenwechsel verschiebt die Zeiten, und BossMod meldet kein Ereignis (`PlanManager.Update`
+  feuert nur bei anderem Plan oder anderer Zuständigkeit, 4be471545). Nennt der nächste Abruf die Aktion nicht mehr als offen, nimmt RSR sie
+  heraus. Im Kampf: Der Plan hält das Fenster für Reflexion noch 20 s offen, der Boss wechselt vorher die Phase, und der große Treffer der
+  neuen Phase hat sein eigenes Fenster. Ohne die Regel drückte RSR Reflexion noch im alten Fenster, und sie fehlte beim Treffer.
+- *Ein gescheiterter Abruf ist kein leerer Plan.* BossMod antwortet ohne Plan mit einer leeren Liste; keine Antwort heißt, dass der Aufruf
+  scheiterte. Dann gilt der letzte Plan mit fortlaufender Zeit weiter; sonst reihte der nächste Abruf eine schon gedrückte Aktion noch einmal ein.
 - *Dein eigener Druck bleibt:* Hattest du dieselbe Aktion selbst eingereiht, tritt dein Druck wieder an die Stelle des geplanten, solange er
   nicht abgelaufen ist.
+- *Gegenthese:* Der Abruf läuft alle 5 s, so lange kann eine Aktion ihr Fenster nach einem Phasenwechsel überdauern. Ein Abruf je Bild
+  kostete jedes Mal einen fremden Aufruf samt Text; die Bereitschaft der Aktion grenzt den Rest ein.
 
 **Ein abgefangener Tastendruck auf einen Verbündeten behält sein Ziel.** Drückt der Spieler eine freundliche Aktion und
 gibt das Spiel dabei ein Gruppenmitglied oder ihn selbst als Ziel mit, geht der Befehl auf dieses Ziel, wie bei einem

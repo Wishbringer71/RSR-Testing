@@ -20,7 +20,7 @@ The signs that a mechanic needs the player's feet although nothing marks the spo
 | ActivePet | Returns the game's data on the player's summoned pet, or null when there is none. | beschrieben |
 | AddActionRec(Action) | Records an own spell, weaponskill or ability: sets LastAction and LastGCD or LastAbility, the time of the last action, and adds it to the record, whose oldest entry drops out when full. Other categories are ignored. | beschrieben |
 | AddActionRejected(uint) | \_actionRejectedTicks\[actionId\] = Environment.TickCount64; | abgeleitet |
-| AddCommandAction(IAction, double, CommandTarget?) | Queues an action asked for by command for the given number of seconds, optionally with a target. The same action replaces its earlier entry; the one that expires first stands first. | beschrieben |
+| AddCommandAction(IAction, double, CommandTarget?, bool) | Puts an action into the queue of commanded actions for this many seconds, in place of an entry with the same id, and sorts the queue by the time it runs out. | beschrieben |
 | AddDamageRec(float) | Records damage an enemy action did to the player as a share of maximum HP; zero is ignored and the oldest entry drops out when the queue is full. DPSTaken reads it. | beschrieben |
 | AddStreamHit(float, ulong) | Records a hit on the player as a share of maximum HP, with time and attacker, for the damage stream; hits of zero are ignored and the oldest entry drops out when the queue is full. | beschrieben |
 | AffinityOf(BeastmasterPet) | Returns the affinity of a Beastmaster pet from the built-in table; None for an id outside it. | beschrieben |
@@ -386,6 +386,7 @@ The signs that a mechanic needs the player's feet although nothing marks the spo
 | RefinedHP | Returns the expected health ratio (0..1) of each valid party member by object id, with heals on their way added and reported damage taken off. Kept for a few milliseconds; the same dictionary is refilled, so callers must not keep it. | beschrieben |
 | ReliedOnBefore(uint) | True when the running last-resort calculation has already counted a hit of this enemy action; the list it reads is emptied at the start of each calculation. | beschrieben |
 | RemoveCommandAction(uint) | Drops a command for actionId (its row id or the id it is adjusted to); whether there was one. | beschrieben |
+| RemovePlannedActions(IAction?) | Takes the actions BossMod planned out of the queue of commanded actions, or only only; a press of the player's own that the planned one replaced comes back while its time has not run out. | beschrieben |
 | ResetAllRecords() | Clears the combat records and the lists of targets, hostiles, party and alliance. The list of enemies whose casts are read (AreaCasters) stays until the next target update. | beschrieben |
 | ResetBmrData() | Sets everything read from BossModReborn back to "nothing known": no module, times at float.MaxValue, position and dash safety null. The planned actions of its cooldown planner stay. | beschrieben |
 | ResetBmrPlanData() | Clears any cached Cooldown Planner data (called when the feature is disabled or BMR becomes unavailable). | beschrieben |
