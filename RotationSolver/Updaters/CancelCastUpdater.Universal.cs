@@ -40,6 +40,44 @@ internal static partial class CancelCastUpdater
 		return target.MaxHp > 0 && NeedsHeal(target, _singleHealCast.Downtime, Math.Min(landed, rise) / (float)target.MaxHp);
 	}
 
+	// The last attack spell broken off for an emergency heal ability: the ability, the spell, how far it was, and when.
+	private static (uint Ability, uint Cast, float Elapsed, DateTime At) _emergencyCancel;
+
+	/// <summary>
+	/// The heal ability the running attack spell is broken off for, or null (concept 07, "Ein Angriffszauber weicht der
+	/// Notfallheilung", A1649). An ability that did not go out after the last such cancel breaks off no further spell until
+	/// it has been used or the fight is over: the game would not take it then, and each further cancel would only cost damage.
+	/// </summary>
+	private static IBaseAction? EmergencyHealOverCast(IPlayerCharacter player)
+	{
+		var heal = CustomRotation.EmergencyHealOverCast();
+		if (heal == null)
+		{
+			return null;
+		}
+
+		var id = heal.AdjustedID;
+		var last = _emergencyCancel;
+		var sameCast = last.Cast == player.CastActionId && player.CurrentCastTime >= last.Elapsed
+			&& (DateTime.Now - last.At).TotalSeconds < player.TotalCastTime;
+		if (last.Ability == id && !sameCast && (DateTime.Now - last.At).TotalSeconds < DataCenter.CombatTimeRaw)
+		{
+			return null;
+		}
+
+		_emergencyCancel = (id, player.CastActionId, player.CurrentCastTime, sameCast ? last.At : DateTime.Now);
+		return heal;
+	}
+
+	// Forgets the cancel once its ability has gone out, asked each frame: the record of own actions holds only the latest.
+	private static void SettleEmergencyCancel()
+	{
+		if (_emergencyCancel.Ability != 0 && DataCenter.AnyRecordedActionSince(_emergencyCancel.At, [(ActionID)_emergencyCancel.Ability]))
+		{
+			_emergencyCancel = default;
+		}
+	}
+
 	private static (uint Action, DateTime At) _cancelTraced = (0, DateTime.MinValue);
 
 	/// <summary>When RSR last cancelled the player's spell itself: a spell it ended is no break by walking (concept 03, A880).</summary>

@@ -94,7 +94,7 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
-| E1 | Benediktion als absoluter Notfall (02.11.2026); das Mittel richtet sich nach der Gefahr | steht ein ungeschütztes Mitglied in Klasse 1, geht eine Heilfähigkeit, die es erreicht, vor dem anstehenden GCD, an der letzten halben Sekunde und an einer eingereihten Aktion vorbei, sobald sie eine Ladung hat | „Die Notfallheilung zwischen zwei Zaubern“ | Mitschnitte vom 01.11. und 09.12.2026, nachgerechnet; statisch | „emergency heal ahead of the queue: …“ |
+| E1 | Benediktion als absoluter Notfall (02.11.2026); das Mittel richtet sich nach der Gefahr | steht ein ungeschütztes Mitglied in Klasse 1, geht eine Heilfähigkeit, die es erreicht, vor dem anstehenden GCD, an der letzten halben Sekunde und an einer eingereihten Aktion vorbei, sobald sie eine Ladung hat; vor einem fälligen Treffer bricht sie einen laufenden Angriffszauber ab | „Die Notfallheilung zwischen zwei Zaubern“ | Mitschnitte vom 01.11. und 09.12.2026, nachgerechnet; statisch | „emergency heal ahead of the queue: …“ |
 | E2 | Gefährdung zuerst (Triage) | steht ein Mitglied in Klasse 1, fragt der Heilpfad zuerst nur Heil-GCDs, die es erreichen; findet sich keine, gilt der Heilpfad ohne Vorgabe | „Der Heil-GCD für ein Mitglied der kritischen Klasse“ | Mitschnitt vom 19.11.2026; statisch | „critical heal GCD -> …“ |
 | E3 | Der Text einer Einstellung bindet; nicht großartig überheilen (Konzept 18, „Heilung“) | die Füllheilung heilt nur, wer nach Vorausschau unter ihrer Linie steht; die Flächenheilung erst bei mehr als zwei darunter | „Die Füllheilung: heilen, wenn nichts anderes zu tun ist“ | Modell `filler_heal_model.py`; statisch | Spurzeile je Füllheilung mit Aktion, Ziel, Gesundheit und Linie |
 | E4 | Ohne Kampf genügen Regeneration und ein einfacher HoT (19.11.2026); wo keine Gefahr herrscht, keine Heilung (05.12.2026) | außerhalb des Kampfes in einer Ruhezone keine Heilung, sonst nur der einfache HoT, Schilde und Minderungen nur im Countdown | „Heilung außerhalb des Kampfes“ | Mitschnitte vom 19.11. und 05.12.2026; statisch | „out-of-combat heal held: …“ |
@@ -199,8 +199,8 @@ kein Heil-GCD mehr erreicht, Gesundheit fehlt.
   Regel bis zum Tod, weil kein Treffer angekündigt ist. Früher freigeben kostete sie in fast allen Fällen ohne Nutzen.
 - *Unangekündigter Schaden zählt nicht* (A1646): Der größte Schaden, der im Gebiet ein Mitglied ohne Aggro traf, gibt die Vollheilung
   nicht frei. Gemessen: 983-mal fiel ein Mitglied ohne Aggro auf 15 bis 30 %; zehnmal (1 %) starb es ein bis vier Sekunden später an einem Treffer ohne
-  Wirkbalken, zwölfmal an einem mit – den die Regel liest. Mit der Freigabe ginge die Vollheilung 983-mal für diese zehn, von denen mehrere auch an voller Gesundheit
-  gestorben wären, und fehlte beim nächsten Tankbuster. Das entspricht seiner Vorgabe: ein anstehendes Schadensereignis, nicht ein mögliches.
+  Wirkbalken, zwölfmal an einem mit – den die Regel liest. Mit der Freigabe ginge die Vollheilung 983-mal für diese zehn
+  und fehlte beim nächsten Tankbuster. Das entspricht seiner Vorgabe: ein anstehendes Schadensereignis, nicht ein mögliches.
 - *Nicht das Mittel erster Wahl:* Der Weißmagier nimmt Tetragrammaton, wenn es jetzt auf dasselbe Ziel gehen kann und
   seine gemessene Heilmenge (`GetObservedHealPerCast`, kleinster Wert im Gebiet) mehr als das Fehlende deckt – genau das
   Fehlende brächte das Mitglied nur auf die Linie, also in die kritische Klasse –, und zwar sofort, vor Asylum und
@@ -1338,12 +1338,29 @@ geht, entscheiden weiter ihre eigenen Bedingungen, eine Benediktion geht also ni
   und clippte jeden GCD ohne Not.
 - *In der Not sofort wirkende GCD-Heilungen vorziehen*, damit eine Lücke entsteht: jobweise verschieden und nicht immer da –
   an jenem Abend waren die Lilien gerade ausgegeben (dreimal Afflatus solatii bis 17:27:13).
-- *Den laufenden Zauber abbrechen*, um die Fähigkeit einzuschieben: kostet die Wirkzeit, und der Zauber, der läuft, heilt
-  in der Not meist das gefährdete Mitglied. Nicht abgewogen ist der Abbruch eines Schadenszaubers oder einer Heilung auf
-  ein anderes Mitglied, der nur Schaden kostet (TODO, „Kritische Klasse während eines laufenden Zaubers“).
+- *Den laufenden Zauber immer abbrechen*, um die Fähigkeit einzuschieben: Eine laufende Heilung trifft in der Not meist das gefährdete Mitglied,
+  und die auf ein anderes wird dort gebraucht; beide laufen zu Ende, ebenso eine Wiederbelebung. Ein Angriffszauber weicht nur
+  vor einem fälligen Treffer („Ein Angriffszauber weicht der Notfallheilung“).
 - *Den Leser in `DoAction` öffnen:* hebelte die Sperre für jede Fähigkeit aus (Konzept 11, „Ausgeschlossen“). Geöffnet
   wird sie nur für die eine gemeldete Notfallfähigkeit (A1036).
 - *Nichts ändern:* Ein Heiler, der in der Not Cure II kettet, kommt nie an Benediktion – genau die Lage, für die sie da ist.
+
+**Ein Angriffszauber weicht der Notfallheilung** (A1649; `StopAttackSpellForEmergency`, ab Werk an). *Anforderung:* Fällt ein Mitglied in Klasse 1,
+während der Heiler einen Angriffszauber wirkt, hält das Spiel jede Fähigkeit bis zum Zauberende; trifft vorher der nächste Schlag, stirbt es bei bereiter
+Benediktion. RSR bricht den Zauber ab, wenn alles zusammenkommt: Der Zauber ist ein Angriff; vom Zauber ist noch mehr übrig als der Vorlauf der Aktion; eine Heilfähigkeit des
+Jobs ist bereit und erreicht das Mitglied; und ein Treffer auf es ist fällig – ein Gegner hat es im Ziel, oder ein Wirkbalken, dessen Fläche es
+erreicht oder der ihm gilt, endet vor dem Zauber samt Ausführungssperre der Fähigkeit.
+- *Gemessen* (29 Mitschnitte, alle Heiler der Gruppe): 92 Mitglieder starben, nachdem sie auf höchstens 15 % gefallen waren. In 5 Fällen fiel der Tod in das Fenster,
+  das nur ein Abbruch öffnet. Einer der fünf Treffer nahm 103 % der LP und war mit Heilung nicht zu überleben, einer 61 %; drei waren Autoangriffe von 3, 10 und
+  25 %. In vier der fünf Fälle hatte ein Weißmagier Benediktion seit mehr als 180 s nicht benutzt.
+- *Preis:* 35 Abbrüche mit fälligem Treffer in denselben Mitschnitten, zusammen etwa 18 s verlorene Wirkzeit aller Heiler, gegen höchstens drei Tode (vier der fünf Fälle, darunter der nicht überlebbare). Ohne die
+  Bedingung des fälligen Treffers wären es 210 Abbrüche und etwa 118 s für einen Tod mehr. Ein Toter kostet eine Wiederbelebung und die Schwäche danach.
+- *Tragende Annahme:* Das Spiel nimmt die Fähigkeit gleich nach dem Abbruch an. In den Mitschnitten folgte eine Heilfähigkeit auf einen abgebrochenen Zauber desselben Heilers in 81 Fällen
+  binnen 1,5 s, im kürzesten nach 0,04 s. Stimmt es für diese Lage nicht, kostet es einmal Schaden: Ging die Fähigkeit nach dem Abbruch nicht hinaus, bricht RSR für
+  sie keinen weiteren Zauber ab, bis sie einmal gewirkt wurde oder der Kampf endet.
+- *Kein Defekt?* Bei der eigenen Figur des Auftraggebers gab es in den 29 Mitschnitten keinen rettbaren Fall; der Nutzen ist selten, der Preis aber kleiner. *Option falsch?* Den nächsten
+  Angriffszauber gar nicht erst zu beginnen hilft nicht, das Mitglied fällt erst während des Zaubers. *Ausgeliefert, und nichts ändert sich?* Dann war keine Heilfähigkeit bereit oder kein Treffer fällig;
+  die Protokollzeile „cast cancelled by RSR“ nennt jeden Abbruch mit seinem Grund.
 
 **Gegenhypothesen.** *Kein Defekt:* Der Tank überlebte mit 43 LP, durch den dritten Cure II und eine Minderung, die er
 bei 5 % selbst nahm; die Notfallheilung, die für diese Lage gebaut ist, war bereit und ging nicht. *Option falsch:* die

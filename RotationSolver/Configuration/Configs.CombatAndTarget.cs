@@ -718,6 +718,14 @@ internal partial class Configs
 	[ConditionBool, UI("Stop single-target GCD heals once the target is above the threshold (Experimental)", Filter = HealingActionCondition, Description = "If another healer's healing puts the target above the healing threshold while you're casting, the cast is interrupted so you don't waste MP.")]
 	private static readonly bool _stopHealingAfterThresholdExperimental2 = false;
 
+	// Concept 07, "Ein Angriffszauber weicht der Notfallheilung" (A1649): on by default, as the cast lost costs about half a
+	// second and the member may otherwise die with the heal ready.
+	[Node("healing")]
+	[UI("Stop your attack spell for an emergency heal", Filter = HealingActionCondition,
+		Description = "In a fight: when a party member about to die will be hit before your cast ends and a heal ability is ready, "
+			+ "the cast stops.\nHeals and raises you are casting are never interrupted for this.")]
+	public bool StopAttackSpellForEmergency { get; set; } = true;
+
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Use oGCD abilities", Filter = AutoActionUsage)]
 	private static readonly bool _useAbility = true;
@@ -1136,8 +1144,8 @@ internal partial class Configs
 
 	[Node("healing")]
 	[UI("Heal yourself first below this HP",
-		Description = "With \"Choose the heal target by danger\" and no area damage announced, a healer or tank who is "
-			+ "being attacked, under their threshold and lower than you comes first.",
+		Description = "With \"Choose the heal target by danger\" and no area damage announced, a member who is "
+			+ "being attacked, under the tank or healer threshold and lower than you comes first.",
 		Filter = HealingActionCondition, Section = 1)]
 	[Range(0, 1, ConfigUnitType.Percent, 0.02f)]
 	public float HealthSelfRatio { get; set; } = 0.4f;

@@ -94,6 +94,47 @@ public partial class CustomRotation
 		return false;
 	}
 
+	/// <summary>
+	/// Whether the player is casting an attack spell that may be broken off for an emergency heal ability: more of it left
+	/// than the action lead, and a member in the critical class whom a hit reaches before the ability could follow the cast
+	/// (concept 07, "Ein Angriffszauber weicht der Notfallheilung", A1649). A heal or a raise under way is kept, and so is
+	/// the spell under a status that harms the members around whoever uses an ability.
+	/// </summary>
+	private static bool AttackSpellMayYield()
+	{
+		if (!Service.Config.StopAttackSpellForEmergency || !Service.Config.UseAbility || !DataCenter.InCombat
+			|| StatusHelper.PlayerHasStatus(false, StatusID.ShackledAbilities) || Player is not { IsCasting: true } player
+			|| player.TotalCastTime - player.CurrentCastTime <= DataCenter.CalculatedActionAhead
+			|| ((ActionID)player.CastActionId).GetActionFromID(true, Updaters.RotationUpdater.CurrentRotationActions,
+				Updaters.RotationUpdater.CurrentDutyRotationActions) is not IBaseAction { Setting.IsFriendly: false }
+			|| CollectCriticalMembers() == 0)
+		{
+			return false;
+		}
+
+		foreach (var member in _criticalMembers)
+		{
+			if (HitDueBeforeCastEnds(member))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static bool HitDueBeforeCastEnds(IBattleChara member)
+		=> Player is { } player
+			&& DataCenter.HitDueWithin(member, player.TotalCastTime - player.CurrentCastTime + ActionHelper.AbilityClipWindow);
+
+	/// <summary>
+	/// The emergency heal ability the running attack spell is broken off for, or null: reported in this update, with a
+	/// charge, and reaching the member on whom the hit is due.
+	/// </summary>
+	internal static IBaseAction? EmergencyHealOverCast()
+		=> EmergencyHealAhead is IBaseAction heal && heal.Cooldown.HasOneCharge && AttackSpellMayYield()
+			&& ReachedCriticalMember(heal) is { } member && HitDueBeforeCastEnds(member) ? heal : null;
+
 	/// <summary>The party members in the heal chain's critical class, into <see cref="_criticalMembers"/>; their number.</summary>
 	private static int CollectCriticalMembers()
 	{

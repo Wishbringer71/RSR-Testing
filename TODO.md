@@ -30,14 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Kritische Klasse während eines laufenden Zaubers · N
-Fällt ein Mitglied in die kritische Klasse, während der Heiler einen Schadenszauber oder eine Heilung auf ein anderes
-Mitglied wirkt, wartet die Notfallheilung bis zum Zauberende; der Abbruch ist nur pauschal verworfen.
-Ort: Notfallheilung im Fähigkeitenpfad.
-Nächster Schritt: den Abbruch je Art des laufenden Zaubers abwägen (Restwirkzeit gegen Restzeit des Mitglieds), als
-tragende Annahme mit Vorhersage führen.
-Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“.
-
 ### Weiser: Addersgall an der Kappe außerhalb des Kampfes · N
 Mit drei Stapeln verfällt außerhalb des Kampfes jede weitere Ladung, während Druochole oder Kerachole warten.
 Ort: Sperre der Heilung außerhalb des Kampfes.

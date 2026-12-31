@@ -88,6 +88,12 @@ public partial class CustomRotation
 			return true;
 		}
 
+		// An attack spell yields to the emergency heal while a hit is due on the member (concept 07, A1649).
+		if (AttackSpellMayYield())
+		{
+			return EmergencyHealAheadOfGcd(nextGCD, out act);
+		}
+
 		if (!Service.Config.UseAbility || Player.TotalCastTime > 0 || (StatusHelper.PlayerHasStatus(false, StatusID.ShackledAbilities) && DataCenter.NumberOfPartyMembersInRangeOf(8) > 1))
 		{
 			act = null;

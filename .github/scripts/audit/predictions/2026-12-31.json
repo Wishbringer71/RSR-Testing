@@ -47,5 +47,12 @@
   "kind": "absent",
   "situation": "reported damage [0-9]+ reaches your ",
   "match": "HP before it lands -> (Heiliger Boden|Hallowed Ground|Meteoritenfall|Superbolide) #"
+ },
+ {
+  "id": "emergency-heal-follows-the-cancelled-attack-spell",
+  "archive": "A1649",
+  "kind": "present",
+  "situation": "cast cancelled by RSR: .* for a member about to die",
+  "match": "emergency heal ahead of the queue: .* executed"
  }
 ]

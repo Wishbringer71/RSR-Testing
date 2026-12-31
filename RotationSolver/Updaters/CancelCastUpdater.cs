@@ -15,6 +15,7 @@ internal static partial class CancelCastUpdater
 
 	internal static unsafe void UpdateCancelCast()
 	{
+		SettleEmergencyCancel();
 		var player = Player.Object;
 		if (player == null || !player.IsCasting || !DataCenter.State)
 		{
@@ -67,7 +68,10 @@ internal static partial class CancelCastUpdater
 		var bmrForceCancelCast = Service.Config.UseBmrTimeline
 			&& (DataCenter.BMRForceCancelCast || DataCenter.BMRForceCancelCastAI);
 
-		if (stopForDeadTarget || castMeetsPenalty || tarHasRaise || raiseLandsFirstElsewhere || tarHasGuard || bmrForceCancelCast || ShouldStopHealing(player, castTarget))
+		var emergency = EmergencyHealOverCast(player);
+
+		if (stopForDeadTarget || castMeetsPenalty || tarHasRaise || raiseLandsFirstElsewhere || tarHasGuard || bmrForceCancelCast
+			|| emergency != null || ShouldStopHealing(player, castTarget))
 		{
 			var uiState = UIState.Instance();
 			if (uiState != null)
@@ -77,7 +81,8 @@ internal static partial class CancelCastUpdater
 				TraceCancel(player, stopForDeadTarget ? "target dead"
 					: castMeetsPenalty ? "acting does harm before it ends" : tarHasRaise ? "target already raised"
 					: raiseLandsFirstElsewhere ? "another raise lands first" : tarHasGuard ? "target under Guard"
-					: bmrForceCancelCast ? "BossMod asks to cancel (mechanic or its AI)" : "heal no longer needed");
+					: bmrForceCancelCast ? "BossMod asks to cancel (mechanic or its AI)"
+					: emergency != null ? $"{emergency.Name} #{emergency.AdjustedID} for a member about to die" : "heal no longer needed");
 			}
 		}
 	}

@@ -89,6 +89,9 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Who is healed first when an area attack is coming.** A damage dealer at 20 % now comes before a tank at 44 %, although enemies attack the
   tank. Without an announced area attack the tank still comes first. A damage dealer whom enemies attack is now ranked like an attacked healer,
   which counts in a group without a tank. Part of `Choose the heal target by danger`.
+- **An attack spell gives way to an emergency heal.** If a member is about to die, a hit on them is due before your cast ends and a heal
+  ability is ready, your cast is broken off and the heal goes out. Heals and raises you are casting run on. New option
+  `Stop your attack spell for an emergency heal`, on by default.
 - **Healing between fights where HP does not regenerate.** On deep dungeon floors with the Auto-heal Penalty, healing spells that cost only MP
   now go out of combat too: Cure II, Physick, Diagnosis, Benefic II, Vercure, Clemency. Cooldowns, lilies and gauges still wait for the fight.
   Before, only a heal over time went there, so a Scholar or Sage healed nobody between two fights. `Heal party members out of combat` is now on

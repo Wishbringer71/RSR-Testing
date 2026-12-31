@@ -44952,6 +44952,16 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Umgesetzt:* `DangerClassTarget`, `PressedMember` (eine Schleife statt zwei); Text von „Choose the heal target by danger“ und Übersetzungen.
 *Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet, die Zielwahl schreibt keine Spurzeile.
 
+### A1649 · Ein Angriffszauber weicht der Notfallheilung (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Gemessen (29 Mitschnitte, alle Heiler der Gruppe):* 92 Tode nach einem Fall auf höchstens 15 % LP; 5 davon in dem Fenster, das nur ein Abbruch des laufenden Angriffszaubers öffnet (Treffer 3, 10, 25, 61 und 103 % der maximalen LP; Benediktion in 4 von 5 Fällen seit mehr als 180 s nicht benutzt). Abbruch bei fälligem Treffer: 35 Fälle, 18 s Wirkzeit, 4 der 5 Fälle getroffen; ohne diese Bedingung 210 Fälle, 118 s. Für die Figur des Auftraggebers kein rettbarer Fall.
+*Entschieden:* Abbruch nur eines Angriffszaubers, nur bei fälligem Treffer und bereiter Heilfähigkeit, die das Mitglied erreicht; Heilung und Wiederbelebung laufen zu Ende. Ging die Fähigkeit danach nicht hinaus, kein weiterer Abbruch für sie bis zu ihrem Einsatz oder Kampfende.
+*Umgesetzt:* `AttackSpellMayYield`, `EmergencyHealOverCast`, `DataCenter.HitDueWithin`; Einstellung `StopAttackSpellForEmergency`, ab Werk an. Dazu der Text von „Heal yourself first below this HP“, der seit A1648 noch „a healer or tank“ nannte.
+*Berichtigt (Konzept 07, Fassung A1646):* Dort stand, von den zehn Toten ohne Wirkbalken wären mehrere auch an voller Gesundheit gestorben. Die Treffer lagen bei 7 bis 90 % der maximalen LP; die Aussage war falsch, die Entscheidung stützt sich auf die Seltenheit (10 Tode auf 983 Tiefstände) und bleibt.
+*Vorhersage:* In `DefenseTrace.log` folgt auf „cast cancelled by RSR: … for a member about to die“ die Zeile „emergency heal ahead of the queue: … executed“; fehlt sie, nimmt das Spiel die Fähigkeit nach dem Abbruch nicht an.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet. Kein unabhängiger Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

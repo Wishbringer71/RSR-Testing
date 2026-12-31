@@ -270,6 +270,30 @@ internal static partial class DataCenter
 		return marks.HasFlag(HarmfulCast.AidsEnemy) && !marks.HasFlag(HarmfulCast.HarmsMember);
 	}
 
+	/// <summary>
+	/// Whether a hit on <paramref name="member"/> is due within <paramref name="seconds"/>: an enemy targets him, whose next
+	/// attack has no announced time, or a cast on screen that is aimed at him or whose area reaches him ends by then
+	/// (concept 07, "Ein Angriffszauber weicht der Notfallheilung", A1649).
+	/// </summary>
+	internal static bool HitDueWithin(IBattleChara member, float seconds)
+	{
+		if (TargetedPartyMembers.Contains(member.GameObjectId))
+		{
+			return true;
+		}
+
+		foreach (var h in CastingEnemies)
+		{
+			if (h != null && h.IsValid() && h.IsCasting && h.TotalCastTime - h.CurrentCastTime <= seconds && TryGetCastAction(h, out var act)
+				&& !OnlyAidsEnemy(h.CastActionId) && (h.CastTargetObjectId == member.GameObjectId || AreaCastReaches(h, act, member)))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	// The question at this frame; castLandsIn: when the cast that made the answer true lands, -1 when no cast on screen did.
 	private static bool LastResortDeficitNow(IBattleChara member, float raiseWindowLeft, out float deficit, float horizon,
 		out float castLandsIn)
