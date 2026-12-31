@@ -45793,6 +45793,22 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Eigene Fehler:* selbst gebildete Namen („Wahrer Norden“, „Erdstern“, „Mega-Heiltrank“) entgegen der Regel zu Namen.
 - *Prüfgrad:* Wirktexte, Spielblätter (xivapi v2), garlandtools.org, Rechnung, Dokumentprüfungen; kein Code geändert, kein zweiter Prüfer.
 
+### A1711 · Konzept 01 in sich geprüft: Heiler, Tanks, Nahkämpfer, Fernkämpfer, Magier (31.12.2026)
+
+- *Anlass:* sein Auftrag vom 31.12.2026 (A1709), Schritt 1; Konzept 01 vom Anfang bis zum Ende des Schwarzmagiers. Offen bleiben Blaumagier und Beastmaster.
+- *Stufensynchron falsch gerechnet:* Monk, Revolverklinge, Ninja und Phlegma/Toxikon des Weisen führten Schwellen der Stufe 100 auch darunter. Neu aus den Stufenfassungen der Wirktexte
+  (garlandtools.org): Howling Fist ab vier statt fünf Gegnern, Katon auf 35 bis 89 ab zwei, Gnashing-Fang-Kette bis drei und vier Gegner.
+- *Mit Preis, der fehlte:* Dissipation unter Chain Stratagem nimmt 30 s die Fee; Perfect Balance im Rudel neben einem Boss nimmt dem geraden Fenster beide Ladungen; Suiton unter
+  Kassatsu kostet 936 Potenz, wo eine Mudra-Ladung frei ist; Holy in White am einzelnen Ziel verliert rund 35 Potenz.
+- *Bilanz berichtigt:* „Ifrit vor“ rechnete den Zyklon ohne den Füller, der ihn ersetzt: rund +200 statt +686 Potenz je Runde. Die Regel bleibt.
+- *Neu gerechnet:* Haltefrist für Apex Arrow (Simulation 4 bis 12 min: 17 bis 40 s gleich gut, 25 s bleiben); Manafication mit gezählten ganzen Einsätzen (+384 bis +89 gegen −79 bis +61);
+  Muse 20 s statt 30 s vor Starry Muse (`pictomancer_muse_model.py`: in jeder Spalte mehr); Samurai mit sicheren kritischen Treffern (`samurai_balance_model.py`, Faktor 1,4 und 1,6 auf Midare,
+  Tendo, Ogi und Kaeshi: +0,23 und +0,21 % statt +0,29 %; die Regel bleibt).
+- *Flamethrower:* Auf zwei Gegnern 660 gegen 650 bis 690 Potenz des Füllers mit Leisten und Autoangriffen: kein Gewinn, deshalb ab drei.
+- *Eigene Fehler:* selbst gebildete Namen („eukrasisch“, „Heilungslilie“, „Königin“ für Automaton Queen); ein verlorener Satzanfang in der Grenze des Samurai-Modells.
+- *Prüfgrad:* Wirktexte, Job-Guide, garlandtools.org, The Balance, consolegameswiki, Rechnung und Modelle, Dokumentprüfungen; am Code nur zwei Verweise in Kommentaren geändert, kein zweiter
+  Prüfer. Die Codeänderungen stehen im TODO („Im Konzept entschieden, im Code zu bauen“).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

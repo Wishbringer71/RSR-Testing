@@ -57,6 +57,15 @@ Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz
 - *Stillhalten:* beschleunigte Frist als fester Endpunkt; nach einer Strafe nach dem Ablauf einen GCD länger halten; Purify in PvP vor der Aktionssperre. Konzept 03.
 - *Schwierige Kämpfe für die Tinktur:* V&C-Dungeons mit fester Rollenverteilung und der Fork-Turm der Magie (extrem) (`IsHardForNow`). Konzept 03.
 - *Im Laufen:* letzte Ladung Lightspeed für den Burst (samt Einstellungstext); frühe Dia nach der MP-Waage. Konzept 03.
+- *Heiler je Job:* Dissipation unter Chain Stratagem nur ohne Bedarf an der Fee; Baneful Impaction vor dem Ende des ersten laufenden Buffs; keine kritische Schildkette unter
+  Seraphism; Kerachole statt Druochole bei drei Stapeln, wo die Gruppe Schaden nimmt; Lilie im Laufen unter Stufe 74 nur bei Bedarf. Konzept 01.
+- *Revolverklinge:* Sonic Break ab drei Gegnern hinter Fated Circle, sein Rückfall nur nach der Gegnerzahl; No Mercy im Rudel unter Stufe 100 ohne Gnashing Fang. Konzept 01.
+- *Nahkämpfer:* Perfect Balance mit Boss im Umkreis nur im Fenster (Monk), Leaping Opo mit Kritfaktor in der Solar-Folge; Ninjutsu mit eigener Gegnerzahl, Suiton unter Kassatsu nur ohne
+  freie Ladung (Ninja); Harvest Moon ab zwei Gegnern (Schnitter); Fuga nach Kegel statt Kreis (Samurai). Konzept 01.
+- *Fernkämpfer:* Empyreal Arrow wartet nur auf ein nahes Lied, Halt vor Battle Voice nur mit Burst (Barde); Flamethrower ab drei (Maschinist); zweiter Tänzer und dessen Partner als
+  Tanzpartner wählbar (Tänzer). Konzept 01.
+- *Magier:* letztes freies Webfenster statt drei GCDs für Lux Solaris (Beschwörer); Manafication zählt nur ganze Einsätze (Rotmagier); Musen 20 s vor Starry Muse, Holy in White am einzelnen
+  Ziel nur im Laufen, samt Einstellungstext (Piktomant); Feuerphase außerhalb des Kampfs halten, Retrace nach einem GCD (Schwarzmagier). Konzept 01.
 - *Heilmodell:* die Lagen auf die gemessene Häufigkeit unangekündigter Treffer stellen (`heal_policy_model.py`). Konzept 18.
 
 ## Technische Schuld

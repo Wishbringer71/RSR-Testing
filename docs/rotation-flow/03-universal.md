@@ -1034,7 +1034,7 @@ Zweck hat, vor einem schwächeren und vor keinem. Swiftcast zählt hier nicht, w
 **Eine Ressource, die mit der Zeit nachwächst und an ihrer Obergrenze verfällt**, hat einen anderen Zweck und geht
 trotzdem vor einer Erneuerung des DoT vor seiner Zeit, solange danach ein Vorrat bleibt. Grund: Ihre Zahl über den Kampf
 ist fest, weil der Zähler unterhalb der Grenze stetig weiterläuft; was im Laufen gezogen wird, fehlt nicht dem anderen
-Zweck, sondern wird später nicht an der Grenze abgeworfen. Angewandt beim Weißmagier auf die Heilungslilien (Konzept 01,
+Zweck, sondern wird später nicht an der Grenze abgeworfen. Angewandt beim Weißmagier auf die Lilien (Konzept 01,
 „WHM“, „Eine Lilie statt einer frühen Dia im Laufen“).
 
 **Ein DoT vor seiner Zeit** (meine Ableitung, keine Quelle nennt es; The Balance schweigt dazu, Astrologian und Sage
@@ -6100,7 +6100,7 @@ zu sieben Sekunden. Der längste gemessene Vorlauf als Schwelle kostet bei Zaube
 (`cast_start_model.py`).
 *Gegenthesen:* (a) kein Defekt – Abbrüche sind der Preis seiner Spielweise: widerlegt, der Preis fällt in der Wirkzeit an,
 die ein Sofortzauber gefüllt hätte. (b) Option falsch – der Vorlauf sperrt Heilungen in Not: Er hält nur Zauber mit
-Wirkzeit zurück; Fähigkeiten und GCDs ohne Wirkzeit (Lilien, eukrasische Heilungen, Zauber unter Lightspeed) gehen weiter.
+Wirkzeit zurück; Fähigkeiten und GCDs ohne Wirkzeit (Lilien, eukratische Heilungen, Zauber unter Lightspeed) gehen weiter.
 Hat ein Heiler keine davon bereit, wartet die Heilung mit Wirkzeit bis nach seinem Schritt. Dieser Preis fällt nur an, wo
 er den Zauber zu Ende gestanden hätte; ging er, wäre eine begonnene Heilung gebrochen und hätte ebenfalls nicht geheilt.
 Teilweise widerlegt; der Rest ist die Schwäche im SWOT. (c) Ausgeliefert, und nichts ändert sich – die
@@ -7957,14 +7957,14 @@ Unverwundbarkeit, ein Kanal –, lohnt nur, solange es etwas zu treffen gibt.
   gemessenen Verlust hat; dann lässt jeder Leser die Aktion ohne diese Prüfung durch.
 - **Leser:** die Restzeit-Sperre jeder Aktion („Time to kill needed to use this action", `BaseAction`), `IsLongerThan`
   (Ninja, die Heilsperre am Kampfende), Doton, Flamethrower, die Bereitschaft der Unverwundbarkeit; beim Maschinisten
-  die Königin und Queen Overdrive (Konzept 01, MCH, „Die Königin auf einer fallenden Gruppe“ und
+  die Automaton Queen und Queen Overdrive (Konzept 01, MCH, „Die Automaton Queen auf einer fallenden Gruppe“ und
   „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“), im Crucible die Endfenster der Gegenstände und
   Schlussstich vor dem Fall. Queen Overdrive vor dem Fall und die Endfenster lesen die korrigierte Restzeit (*Die
   korrigierte Restzeit der Gruppe*), die übrigen die unkorrigierte. Sie lesen nicht den Mittelwert der Restzeiten aller
   Gegner (`AverageTTK`, Upstream; A591). Der Mittelwert beantwortet „wann fällt der durchschnittliche Gegner", nicht
   „wann fällt der letzte":
   - Ein Gegner ohne gemessenen Verlust fehlt im Mittel. Schlägt der Maschinist einen Gegner aus einer Gruppe an, gilt
-    dessen Restzeit als die des Kampfes: Fällt er in 3 s, sperrt die Sperre (16 s) die Königin, obwohl drei weitere
+    dessen Restzeit als die des Kampfes: Fällt er in 3 s, sperrt die Sperre (16 s) die Automaton Queen, obwohl drei weitere
     stehen.
   - Boss und Adds mitteln sich: 300 s Boss und vier Adds zu je 5 s ergeben 64 s. `AverageTTK` bleibt als öffentliche
     Größe für abgeleitete Rotationen bestehen.
@@ -7975,7 +7975,7 @@ Unverwundbarkeit, ein Kanal –, lohnt nur, solange es etwas zu treffen gibt.
   Ohne gemessenen Verlust wirkt jede Aktion wie ohne die Regel; bei einer Gruppe aus gleichen Gegnern unter einer Fläche
   liegen Mittel und Restzeit der Gruppe beieinander.
 - *Verworfen* (A591): eine LP-Schwelle des stärksten Gegners (Daedalus), ein fester Wert; den Mittelwert behalten und
-  nur die Königin umstellen – sein Fehler träfe weiter jeden anderen Leser.
+  nur die Automaton Queen umstellen – sein Fehler träfe weiter jeden anderen Leser.
 
 **Welche Aktion die Restzeit-Sperre trägt, und wo sie nicht gilt** (A1292). Die Sperre hebt eine Abklingzeit für den
 nächsten Kampf auf, wenn die Gegner fallen, bevor die Wirkung sich lohnt. Sie gilt für jede Aktion, deren Schwelle über
@@ -8077,7 +8077,7 @@ Treffer, den schwächeren Anfang –, während der Schaden am Ende in großen Tr
   dann früher; in drei der elf Endkämpfe mehr als einen GCD früher als nötig. Ohne Gegenstandsbonus kostet das einen
   Gegenstand, den nach dem Kampf nichts mehr braucht, und ein Treffer danach senkt die aufgefüllten LP wieder; unter
   einem Bonus wiegt die gemessene Ankunftsquote (Konzept 21, „Gegen einen erhaltenen Gegenstandsbonus“). Queen
-  Overdrive einen GCD zu früh kostet die letzten Angriffe der Königin; zu spät kostete den Abschluss ganz.
+  Overdrive einen GCD zu früh kostet die letzten Angriffe der Automaton Queen; zu spät kostete den Abschluss ganz.
 - *Optionen:* (0) Nullvariante: Endfenster öffnen zu spät, Folge unter *Befund*. (1) Die korrigierte für jeden Leser:
   verworfen, weil die Sicherheitsleser dann eine zu kurze Entlastung läsen und die Sperren im Crucible schlechter würden.
   (2) Gewählt: die korrigierte für die Leser, die vor dem Fall handeln müssen. (3) Ein eigener, je Brett aus dem

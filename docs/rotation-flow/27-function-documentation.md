@@ -60,7 +60,7 @@ welche Grenze gilt. Er wiederholt weder Signatur noch Ablauf; warum es die Regel
 ## Modelle, die eine Regel des Codes nachbilden
 
 Ein Rechenmodell unter `.github/scripts/audit/` spielt eine Regel des Plugins in Python nach und liefert die Zahlen, mit denen ein
-Konzept sie begründet: wann die Königin des Maschinisten kommt, wie viel von Searing Light mehrere Beschwörer abdecken, wie viele
+Konzept sie begründet: wann die Automaton Queen des Maschinisten kommt, wie viel von Searing Light mehrere Beschwörer abdecken, wie viele
 Mitglieder unter einer Heilregel sterben. Ändert sich die Regel im C#-Code und das Modell nicht, rechnet es ohne Fehlermeldung die
 alte weiter, und die nächste Entscheidung stützt sich auf Zahlen zu einer Rotation, die es nicht mehr gibt.
 

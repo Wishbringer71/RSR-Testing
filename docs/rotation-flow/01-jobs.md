@@ -96,8 +96,8 @@ nicht, und RSR schreibt keine Zeile dazu.
 |---|---|---|---|---|
 | keine eigene; Abgleich mit The Balance | Auto Crossbow fällt erst, wo es mehr bringt als Blazing Shot samt Double Check und Checkmate | MCH, „Auto Crossbow nur, wo es mehr bringt als Blazing Shot“ | A342; `machinist_balance_model.py` | Mitschnitt mit Maschinist: je Zeile 22 von Auto Crossbow die Zahl der Ziele; bei dieser Zahl mit `machinist_balance_model.py` der Wert gegen Blazing Shot samt Double Check und Checkmate; die Spurzeile zeigt nur die gelesenen Zahlen |
 | keine eigene; Abgleich mit The Balance | Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel, das ihn überlebt | MCH, „Flamethrower fällt anstelle des Füllers auf ein stehendes Rudel“ | A380 | `DefenseTrace.log`, Laufzeit jedes Kanals |
-| keine eigene | Queen Overdrive fällt vor einer vorhergesagten Pause und vor dem Fall der Gruppe, wenn die Königin sonst danach endet | MCH, „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“ | A162, A591 | Mitschnitt mit Maschinist: Fällt der letzte Gegner (Zeile 25), während die Königin steht, steht davor eine Zeile 21 von Queen Overdrive, außer die Batterie reichte bis zum nächsten Kampf |
-| keine eigene | Die Königin geht auf eine fallende Gruppe nur, solange die Batterie nicht bis zum nächsten Kampf bleibt | MCH, „Die Königin auf einer fallenden Gruppe“ | A591 | Spurzeile beim ersten Befund zur Batterie |
+| keine eigene | Queen Overdrive fällt vor einer vorhergesagten Pause und vor dem Fall der Gruppe, wenn die Automaton Queen sonst danach endet | MCH, „Queen Overdrive vor einer Pause und vor dem Fall der Gruppe“ | A162, A591 | Mitschnitt mit Maschinist: Fällt der letzte Gegner (Zeile 25), während die Automaton Queen steht, steht davor eine Zeile 21 von Queen Overdrive, außer die Batterie reichte bis zum nächsten Kampf |
+| keine eigene | Die Automaton Queen geht auf eine fallende Gruppe nur, solange die Batterie nicht bis zum nächsten Kampf bleibt | MCH, „Die Automaton Queen auf einer fallenden Gruppe“ | A591 | Spurzeile beim ersten Befund zur Batterie |
 | keine eigene; Abgleich mit The Balance | Die Necrotize der ungeraden Minute fallen unter Searing Light; Energy Drain kommt höchstens einen GCD nach seiner Abklingzeit | SMN, „Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster“ | A375, A952, A1576 | nächster Beschwörer-Mitschnitt: Abstand zweier Energy Drain oder Energy Siphon (A952, keine Spurzeile) |
 | keine eigene; sein Mitschnitt vom 26.10.2026 | Ifrit kommt vor der eingestellten Folge, wenn er still steht, das Ziel in Zyklon-Reichweite liegt und kein Searing Light läuft | SMN, „Eine offene Gunst verfällt mit der nächsten Beschwörung“, *Ifrit vor* | A499; `smn_phase_potency.py` | Beschwörer-Mitschnitt: in jeder Runde, in der Ifrit vor Garuda kommt, eine Zeile 21 von Crimson Cyclone vor der nächsten Beschwörung (Zeile 21 einer Primal- oder Demi-Beschwörung) |
 | keine eigene; sein Mitschnitt vom 15.11.2026 | Life Surge trägt unter Battle Litany Heavens' Thrust oder Drakesbane, einen Nebenfinisher nur im letzten GCD von Battle Litany unter Life of the Dragon | DRG, „Life Surge nur auf die großen Finisher“ | A933 | Dragoon-Mitschnitt: unter Battle Litany folgt auf jede Zeile 21 von Life Surge eine Zeile 21 von Heavens' Thrust oder Drakesbane, ein Nebenfinisher nur, wenn Battle Litany binnen eines GCD endet (Zeile 30) |
@@ -105,7 +105,7 @@ nicht, und RSR schreibt keine Zeile dazu.
 | sein Ziel vom 19.11.2026: nicht hinter The Balance | Eine Solar-Folge geht von der schwächsten zur stärksten Fertigkeit | MNK, „Perfect Balance und das Burstfenster“, *Die Solar-Folge* | A963; `monk_balance_model.py` | nächster Monk-Mitschnitt: Fertigkeiten mit Fury hinter denen ohne (A963, keine Spurzeile) |
 | sein Ziel vom 19.11.2026 | Higanbana geht auch unter Meikyo Shisui; Meikyo wartet nicht, bis Higanbana in sein Erneuerungsfenster fällt | SAM, „Meikyo Shisui und Higanbana“ | A962; `samurai_balance_model.py` | nächster Samurai-Mitschnitt an einem Ziel: Higanbana unter Meikyo (A962, keine Spurzeile) |
 | keine eigene; sein Mitschnitt vom 19.11.2026 | Bei voller Kenki-Leiste und bereitem, unbrauchbarem Zanshin bleibt kein GCD aus | SAM, „Kenki-Verklemmung, wenn Zanshin bereit ist und nicht gehen kann“ | A925 | Mitschnitt mit Samurai: bei voller Leiste (Zeile 31) kein Abstand zwischen zwei GCD-Zeilen 21 über der GCD-Länge, solange Zanshin bereit ist |
-| keine eigene; Abgleich mit The Balance | Manafication wartet auf Embolden, außer das Warten kostet vor dem Tod des Ziels einen Einsatz | RDM, „Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet“ | A464 | Mitschnitt mit Rotmagier: jede Zeile 21 von Manafication unter Embolden (Zeilen 26 und 30), außer das Ziel fällt (Zeile 25), bevor Embolden bereit wäre |
+| keine eigene; Abgleich mit The Balance | Manafication wartet auf Embolden, außer das Warten kostet vor dem Tod des Ziels einen Einsatz | RDM, „Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet“ | A464 | Mitschnitt mit Rotmagier: jede Zeile 21 von Manafication unter Embolden (Zeilen 26 und 30) oder höchstens 5 s davor, außer das Ziel fällt (Zeile 25), bevor Embolden bereit wäre |
 | sein Ziel vom 19.11.2026; seine Frage vom 20.11.2026 | Die Kombo beginnt unter Embolden an ihren Kosten, davor erst, wenn das Mana bis Embolden überliefe, am Kampfende ohne Halten | RDM, „Mana vor Embolden“ | A957, A966, A1478; `redmage_balance_model.py` | nächster Rotmagier-Mitschnitt an einer Puppe oder einem Boss (A966, keine Spurzeile) |
 | keine eigene; Abgleich mit WrathCombo | Gegen einen Nicht-Boss mit „Only use Wildfire on Boss targets“ geht Hypercharge über Heat, sobald die Werkzeuge es zulassen und die Kombo die Überhitzung überdauert | MCH, „Hypercharge über Heat gegen Trash ohne Wildfire-Ausrichtung“ | A169 | Maschinist-Mitschnitt in einem Dungeon mit der Einstellung an: Zeilen 21 von Hypercharge in Rudelkämpfen ohne Zeile 21 von Wildfire |
 | seine Vorgabe vom 27.09.2026 | Ist der Tanzpartner tot, oder ist er geschwächt und ein verfügbares Mitglied ohne Schwäche in 30 y, fällt Ending vor Closed Position, nie während eines Tanzes; nach der Schwäche wechselt die Partnerschaft zum Mitglied mit höherem Rang | DNC, „Tanzpartner neu wählen“ | A186, A211, A223 | Mitschnitt mit Tänzer: Zeile 26 des Partnerstatus auf einem anderen Mitglied nach Zeile 25 (Tod) des Partners |
@@ -183,7 +183,7 @@ im letzten Augenblick von einem anderen Heiler wiederbelebt, ist die Ladung wie 
 
 **Eine Lilie statt einer frühen Dia im Laufen** (A933; allgemeine Regel: Konzept 03,
 „C6 · Zaubernde, wenn kein Zauber startbar ist“). Was gilt: Kann im Laufen kein Zauber starten, nimmt der Weißmagier
-eine Heilungslilie (Rapture vor Solace) statt einer Dia vor ihrer Zeit, solange mindestens zwei Lilien bereitliegen
+eine Lilie (Rapture vor Solace) statt einer Dia vor ihrer Zeit, solange mindestens zwei Lilien bereitliegen
 (eine bleibt), weniger als drei Blutlilien stehen (sonst geht Misery vor) und kein angekündigter Raidwide die Lilie für
 die Heilung danach hält (`HealForResourceWaitsForAreaHit`, A292). Option
 „Use a lily instead of an early Dia while moving", ab Werk an. Grund: Die Lilien wachsen unterhalb ihrer Grenze stetig
@@ -197,6 +197,9 @@ gegen 4 × 350, The Balance, Skills Overview 7.4, gelesen 19.11.2026; Dia 85 dir
 Gruppe. The Balance: Lilien „can cover the majority of movement requirements in any fight", die frühe Dia-Erneuerung ist
 „for when you are truly out of options" (Basic Guide 7.3). Preis: Nach dem Laufen liegt eine Lilie weniger bereit;
 braucht die Gruppe binnen 20 s mehr als die verbliebenen, heilt Cure II statt einer Lilie (1000 MP, im Stand).
+*Unter Stufe 74* gibt keine Lilie eine Blutlilie, und Misery fehlt: Die Lilie bringt dort keinen Schaden und verdrängt rund 85 Potenz der frühen
+Erneuerung (Aero II 50 direkt, 5/30 eines ersparten Füllers). Sie geht deshalb im Laufen nur, wenn jemand Heilung braucht; sonst geht der frühe DoT.
+*Bleibt nur die frühe Dia*, gilt für sie die MP-Waage aller Heiler (Konzept 03, „C6 · Zaubernde, wenn kein Zauber startbar ist“).
 
 **Afflatus Misery am Ende eines Kampfs (A1298).** In High-End-Inhalten hält die Opener-Option Misery für Buffs oder
 Presence of Mind. Fällt das Ziel, bevor Presence of Mind wieder bereit ist, kommt kein solches Fenster mehr, und Misery
@@ -249,8 +252,8 @@ Helios Conjunction nicht nach zwei Mitgliedern in Reichweite: Die Barriere träg
 
 **Divination auch im Laufen** (A1603). Divination ist eine Fähigkeit ohne Wirkzeit und legt 6 % auf jeden im Umkreis von 30 y. Sie geht mit
 eingeschaltetem Burst, sobald sie bereit ist, auch in Bewegung. Eine Sperre im Laufen schob sie hinter das Ende des Wegs und damit
-aus dem Fenster der Gruppe, und mit ihr Oracle, Lord of Crowns und die Karten. *Preis:* keiner; der Umkreis reicht über jede Arena, in der
-die Gruppe zusammen kämpft.
+aus dem Fenster der Gruppe, und mit ihr Oracle, Lord of Crowns und die Karten. *Preis:* Ein Mitglied, das beim Verteilen weiter als 30 y vom
+Astrologen steht, verpasst die 6 %; in der häufigsten Arena (40 y im Quadrat) geht das nur aus gegenüberliegenden Ecken, beim Warten auf den Stillstand ebenso.
 
 **Collective Unconscious ohne Sperre ab Werk** (`AstlockCasting`, ab Werk aus). Die Minderung (−10 %, 10 s) vergibt das
 Spiel beim Wirken; sie bleibt nach dem Abbruch, der Kanal verlängert nur das Regen. Eine Sperre bis zum Treffer hielte
@@ -301,16 +304,16 @@ member needs to use Krasis“ steht und die Heilung ihm gilt.
   jeder zweite Einsatz von Krasis bleibt dafür frei. (3) *Ausgeliefert, und nichts ändert sich?* Unter Stufe 86, über
   der Schwelle oder ohne Addersgall.
 
-**Toxikon, wo es mehr bringt als der Füllzauber (A1302).** Jede ganz aufgezehrte Eukrasian Diagnosis gibt einen
-Addersting, höchstens drei; Toxikon ist sofort und kostet kein MP. Die Rotation gab es nur im Laufen aus. Im Rudel fällt
+**Toxikon, wo es mehr bringt als der Füllzauber (A1302).** Jede ganz aufgezehrte Eukrasian Diagnosis, auf wem auch immer, gibt einen
+Addersting, die Barriere der Eukrasian Prognosis nur auf dem Weisen selbst; höchstens drei, und drei stehen zu Beginn des Inhalts bereit (Job-Guide, 31.12.2026; The Balance, Sage Basic Guide); Toxikon ist sofort und kostet kein MP. Die Rotation gab es nur im Laufen aus. Im Rudel fällt
 dort aber Dyskrasia, das selbst sofort ist: Die Stiche blieben voll liegen, und mit der Barriere, die RSR im Pull auf dem
 Tank hält, verfiel jeder weitere.
 - *Zahlen* (Wirktexte, xivapi 24304, 24316, 24297, 24315, 24312, 23.12.2026): Toxikon II 380 am ersten Ziel, 190 an jedem
   weiteren; Dyskrasia II 170 je Ziel; Dosis III 380. Zwei Ziele 570 gegen 340, drei 760 gegen 510, fünf 1140 gegen 850,
-  acht 1710 gegen 1360. Unter Stufe 82 (300/150 gegen 160) führt Toxikon bis vierzehn Ziele.
+  acht 1710 gegen 1360. Auf Stufe 72 bis 81 (300/150 gegen 160) führt Toxikon bis vierzehn Ziele, auf 66 bis 71 (240/120 gegen 160) nur bei zwei; bei drei steht es gleich.
 - *Was gilt* (`SGE_Reborn.ToxikonOver`): Anstelle von Dyskrasia oder Dosis geht Toxikon, sobald es auf die Ziele, die es
-  trifft, mehr Potenz bringt. Bei Gleichstand – ein Ziel, ab Stufe 82 – nur mit drei Stichen, solange die eigene
-  Barriere auf einem Mitglied steht: Ihr Verzehr gäbe sonst keinen Stich mehr. Die DoTs gehen vor. Ein Einzelziel-Zauber führt in RSR
+  trifft, mehr Potenz bringt. Bei Gleichstand – ein Ziel, ab Stufe 82 – nur mit drei Stichen, solange eine eigene
+  Barriere steht, deren Verzehr einen Stich gibt (Eukrasian Diagnosis auf einem Mitglied, Eukrasian Prognosis auf dem Weisen): Er gäbe sonst keinen Stich mehr. Die DoTs gehen vor. Ein Einzelziel-Zauber führt in RSR
   keine Liste der Getroffenen (`TargetResult.AffectedTargets` ist leer); Dosis zählt deshalb als ein Ziel.
 - *Rücklage für das Laufen:* keine im Rudel. Ein im Laufen gesparter Stich bringt am Boss 380 statt nichts oder 210 mehr
   als Dyskrasia II, im Rudel 230 bis 350 mehr und sofort; und das Rudel füllt nach. Am einzelnen Ziel bleiben zwei Stiche
@@ -319,7 +322,7 @@ Tank hält, verfiel jeder weitere.
   Zielen, sonst mit drei Stichen unter eigener Barriere. Derselbe Gedanke mit fester Zielzahl. (2) Gewählt: der Vergleich
   der Potenzen, der auf jeder Stufe stimmt.
 - *Falsifikation:* (1) *Kein Defekt?* Nur, wo der Weise ständig läuft. (2) *Falsch,* weil Kardia weniger heilt? Beide
-  lösen dieselbe Heilung (170) aus. (3) *Ändert nichts?* Ohne aufgezehrte Barriere gibt es keinen Stich; im Pull hält RSR
+  lösen dieselbe Heilung (170) aus. (3) *Ändert nichts?* Nach den drei vom Beginn gibt es ohne aufgezehrte Barriere keinen Stich; im Pull hält RSR
   sie ab Werk auf dem Tank.
 
 **Phlegma vor dem Flächenschaden, nach Pneuma, nicht unter Eukrasia (Upstream 6840fe963, A1054).** Upstream hat Phlegma
@@ -328,10 +331,10 @@ der Countdown Eukrasia setzt. Im Rudel hätte das Phlegma ganz verdrängt: Dyskr
 stehen, und Phlegma kam nie an die Reihe, seine Ladungen liefen über. Phlegma III trifft mit 690 Potenz das Ziel und mit
 345 jeden Nachbarn, Dyskrasia II mit 170 jeden Gegner (Wirktexte, xivapi `ActionTransient` 24313 und 24315, 13.12.2026);
 bei drei Gegnern sind das 1380 gegen 510 je GCD, verloren alle 40 s eine Ladung. Phlegma steht deshalb vor Toxikon und
-Dyskrasia und wartet nur, solange Eukrasia schon aktiv ist: Dann geht zuerst die eukrasische Aktion, für die Eukrasia
+Dyskrasia und wartet nur, solange Eukrasia schon aktiv ist: Dann geht zuerst die eukratische Aktion, für die Eukrasia
 gesetzt war, und kein Eukrasia verfällt. Die Pneuma-Abfrage der Gruppe und des Tanks steht vor Phlegma, wie Upstream sie
 gestellt hat: Heilung vor Schaden. Ausgeschlossen: Upstreams Reihenfolge unverändert (kostet im Rudel jede Ladung),
-Phlegma vor der eukrasischen Aktion (legt den DoT des Countdowns einen GCD später und zöge Phlegma vor Pneuma). Mit
+Phlegma vor der eukratischen Aktion (legt den DoT des Countdowns einen GCD später und zöge Phlegma vor Pneuma). Mit
 Countdown wartet auch die Barriere des Pulls (`PullBarrierDue`) diesen einen GCD, weil Upstreams Countdown das
 Eukrasia-Ziel bis zur Eukrasian Dosis festhält; sie gilt einem Rudel am Tank, und ein Countdown geht meist einem Boss
 voraus.
@@ -347,7 +350,7 @@ der Gruppe, wenn der eigene Verstärker fehlt“).
 Unter Eukrasia geht keiner der Grundzauber, die Eukrasia umwandelt (Dosis I–III, Diagnosis, Prognosis, Dyskrasia I–II;
 `ActionCheck`, Upstream 7.5.8.11, 38afb1730; A971): Das Spiel macht aus dem gedrückten Grundzauber die eukrasische
 Fassung, ein Dosis III unter einem Eukrasia, das für eine Barriere gesetzt war, legte also Eukrasian Dosis statt der
-Barriere. Die Rotation drückt unter Eukrasia die eukrasische Aktion selbst (Stufe 1 und Anti-Brick); sie verliert
+Barriere. Die Rotation drückt unter Eukrasia die eukratische Aktion selbst (Stufe 1 und Anti-Brick); sie verliert
 dadurch nichts.
 
 **Kardia folgt der Aggro (A567).** Kardion heilt seinen Träger, wenn der Weise bestimmte Schadenszauber landet (170
@@ -407,10 +410,14 @@ Schadensrate.
   Defekt mit der Liste:* widerlegt im *Im Kampf*-Beispiel. (2) *Option falsch:* *Gegenthese 1*, Preis benannt. (3)
   *Ausgeliefert, und nichts ändert sich?* Allein, und solange die Gegner beim Träger bleiben.
 
-**Druochole bei drei Stapeln Addersgall** (A1650). Bei drei Stapeln steht die Uhr des nächsten: Jede Sekunde dort verschiebt alle
+**Druochole bei drei Stapeln Addersgall, Kerachole, wo die Gruppe Schaden nimmt** (A1650). Bei drei Stapeln steht die Uhr des nächsten: Jede Sekunde dort verschiebt alle
 weiteren Stapel, je 20 s einen, also 7 % MP und eine Heilung mit 600 Potenz (Wirktext 24296). Im Kampf fällt Druochole deshalb, sobald drei Stapel stehen, auf das
 Heilziel, sonst auf den Weisen – das zweite nur, solange ihm MP fehlen. Ist niemand verletzt und das MP voll, bleiben die drei stehen: Dann brächte der Einsatz
 nichts. Vor einem angekündigten Flächentreffer wartet er bis nach dem Treffer (Konzept 08, „Eine Heilung, die nur gegen Ressourcenüberlauf fällt“).
+*Kerachole statt Druochole:* Jede der vier Addersgall-Aktionen löst die Uhr und gibt 7 % MP. Kerachole gibt jedem in 30 y 500 Potenz über 15 s und 10 % weniger
+Schaden, Druochole einem 600. Es geht deshalb vor, wenn mindestens zwei Mitglieder verletzt sind oder das Rudel am Tank steht – es sei denn, ein Flächentreffer ist in seiner
+Abklingzeit (30 s) angekündigt, vorhergesagt oder nach einer gelernten Serie zu erwarten: Dann bleibt es für ihn, und der Stapel geht in Druochole. *Preis:* Ein unangekündigter
+Treffer in diesen 30 s trifft ohne Kerachole; Holos, Panhaima und die Barrieren bleiben. The Balance (Sage, Skills Overview): „this should be your go-to ability for incoming AoE damage“.
 *Gemessen* (29 Mitschnitte): Der Leistenwert des Weißmagiers, dessen Lilien gleich gebaut sind, zeigt nach dem Einsatz der dritten Lilie in 183 von 183 Fällen eine Uhr bei 0, auch
 nach 236 s Wartezeit; beim Weisen kam in 3083 Einsatzfolgen nach voller Leiste keine früher, als es mit stehender Uhr geht. *Preis:* Im Notfall stehen für höchstens 20 s
 zwei Stapel statt drei; Rhizomata gibt bei höchstens einem Stapel einen dazu. The Balance (Sage Basic Guide, 29.09.2026) rät zu freizügigem Einsatz ohne zwingenden Bedarf. *Verworfen:* erst ausgeben, wenn der nächste innerhalb eines
@@ -445,7 +452,11 @@ sie auf. Energy Drain beginnt deshalb so viele GCDs vorher, wie Ladungen übrig 
 für jede Zahl ließen bei drei Ladungen keinen Platz für eine andere Fähigkeit und gaben die letzte Ladung einen GCD zu
 früh her, in dem sie noch heilen kann.
 Vor Dissipation leert er die Leiste nur, wenn Dissipation dann auch geht (`DissipationDue`, A1603): Burst an, Aetherflow abgeklungen,
-und die Feenfähigkeiten sind alle verbraucht, der Boss stirbt, oder Chain Stratagem liegt auf dem Ziel. *Ohne diese Bedingung* genügte
+und die Feenfähigkeiten sind alle verbraucht, der Boss stirbt, oder Chain Stratagem liegt auf dem Ziel („Use Dissipation during burst phases“, ab Werk an) und die
+Gruppe braucht die Fee nicht. *Was es kostet:* Dissipation schickt die Fee 30 s fort: kein Embrace, kein Whispering Dawn, Fey Blessing, Fey Illumination, kein Seraph und
+kein Seraphism (Job-Guide). Dafür gibt es drei Ladungen, als Energy Drain 300 Potenz, und 20 % mehr Heilung der eigenen Zauber. *Die Gruppe braucht die Fee,* wenn in
+diesen 30 s ein Flächentreffer angekündigt, vorhergesagt oder nach einer gelernten Serie dieses Gegners zu erwarten ist oder jemand unter einer Heilschwelle steht; dann
+wartet Dissipation, bis die Feenfähigkeiten abklingen. The Balance (Scholar, Skills Overview): „Avoid using if it forces you or your cohealer to GCD heal.“ *Ohne diese Bedingung* genügte
 es, dass Dissipation bereit war: Wartete es auf Chain Stratagem, ging bis dahin jede Ladung sofort in Energy Drain (100 Potenz), und Lustrate,
 Indomitability und Excogitation hatten keine. Beide Zweige lesen dieselbe Bedingung. *Preis:* Dissipation wartet unter Chain Stratagem, bis die
 restlichen Ladungen verbraucht sind, höchstens drei GCDs seiner 20 s. *Verworfen:* Upstreams Fassung (7.5.8.36), die nur Chain Stratagem
@@ -500,16 +511,18 @@ bekannte Regel des Spiels, der Wirktext nennt sie nicht]*; Baneful Impaction (14
 am Boss sofort nach Chain Stratagem, meist bevor die Buffs der Gruppe stehen. The Balance und Icy Veins raten zum Einsatz
 unter den Gruppenbuffs (23.12.2026, nur als Suchzusammenfassung gelesen).
 - *Was gilt* (`SCH_Reborn.BanefulImpactionDue`): Am Boss geht es, sobald alle Buffs und Debuffs liegen, die diese Gruppe
-  hat (`HasBuffs`); spätestens, wenn das eigene Chain Stratagem ausläuft, damit wenigstens dieses noch wirkt; sofort,
+  hat (`HasBuffs`); spätestens, bevor der erste laufende von ihnen endet – ein Raidbuff eines anderen oder das eigene Chain Stratagem; sofort,
   wenn das Ziel stirbt, bevor ein später Einsatz ausliefe. Allein oder in einer Gruppe ohne eigene Buffs zählt nur Chain
   Stratagem, und nichts wartet. Das Rudel (mehr als drei Ziele) wartet nicht.
 - *Optionen:* (0) sofort: verschenkt die Buffs, die ein bis drei GCDs später kommen. (1) Fester Aufschub von 5 s wie
   `BeirutaSCH`: trifft eine Gruppe, die im Takt drückt, sonst weder Buffs noch den frühesten Zeitpunkt. (2) Gewählt: der
-  Zustand selbst; ein Spätzünder in der Gruppe kostet höchstens den Rest von Chain Stratagem.
-- *Bilanz:* der Gewinn ist der Anteil der Gruppenbuffs an 700 Potenz alle zwei Minuten, klein, aber ohne Preis: Der DoT
-  läuft in jedem Fall ganz durch, und Impact Imminent (30 s) überdauert Chain Stratagem (20 s).
+  Zustand selbst. (3) Das erste Fenster eines anderen genügt, wie bei Misery: verschenkt, was in den nächsten GCDs noch kommt; Misery zählt einmal, ein DoT hält fest, was beim
+  Auftragen liegt. (4) Nur auf alle Buffs warten, sonst auf das Ende von Chain Stratagem: Alle zugleich liegen nur in 37 % der Burstphasen (Konzept 03, „K3 – Fenster der Gruppe am
+  Spiel messen“); in den übrigen fiele der DoT, wenn die Buffs, die schon liefen, vorbei sind.
+- *Bilanz:* der Gewinn ist der Anteil der Gruppenbuffs an 700 Potenz alle zwei Minuten, klein. Kein laufender Buff geht
+  verloren, und der DoT läuft in jedem Fall ganz durch: Impact Imminent (30 s) überdauert Chain Stratagem (20 s).
 - *Falsifikation:* (1) *Kein Defekt?* Nur, wenn DoTs sich laufend anpassten. (2) *Falsch,* weil ein Mitglied seinen Buff
-  nie drückt? Dann entscheidet das Ende von Chain Stratagem. (3) *Ändert nichts?* Allein ja, und das ist gewollt.
+  nie drückt? Dann entscheidet das Ende des ersten laufenden. (3) *Ändert nichts?* Allein ja, und das ist gewollt.
 
 **Kritisches Adloquium vor einem vorhergesagten Raidwide verbreiten (A1298).** Sagt BossModReborn einen Raidwide voraus,
 liegen Recitation und Deployment Tactics bereit und ist die Zeit ausreichend, geht statt Concitation ein kritisches
@@ -517,8 +530,12 @@ Adloquium auf den Gelehrten selbst, und Deployment Tactics verbreitet dessen Gal
 - *Im Kampf:* Concitation gibt jedem 180 % einer Heilung von 200 Potenz, also eine Barriere von 360 Potenz. Adloquium
   heilt mit 300 Potenz; unter Recitation ist die Heilung kritisch, und Galvanize beträgt 180 % davon (Job-Guide,
   23.12.2026) – bei einem kritischen Faktor von 1,5 bis 1,6 sind das 810 bis 864 Potenz *[Schätzung: der Faktor hängt an
-  der Ausrüstung]*, gut das Doppelte, für dieselbe GCD. Preis: ein Platz für Deployment Tactics und die 200 Potenz
-  Heilung von Concitation, die vor dem Treffer auf voller Gruppe meist überheilt.
+  der Ausrüstung]*, gut das Doppelte, für dieselbe GCD. Preis: ein Platz für Deployment Tactics, die 200 Potenz
+  Heilung von Concitation, die vor dem Treffer auf voller Gruppe überheilt, und Recitation (60 s, unter Stufe 98 90 s): Sie höbe sonst Indomitability nach dem Treffer von 400 auf
+  rund 620 Potenz je Mitglied und sparte eine Ladung. Rund 450 Potenz Barriere mehr stehen gegen 220 Potenz Heilung mehr, und nur die Barriere rettet vor dem Treffer.
+- *Nicht unter Seraphism:* Dort wird Adloquium zu Manifestation und Concitation zu Accession, und auf beide wirkt Recitation nicht (consolegameswiki, Recitation, 31.12.2026:
+  „Recitation will not apply to Manifestation and Accession.“). Die Kette trüge ohne kritische Heilung 648 statt 432 Potenz, brächte dafür einen GCD lang keine Barriere auf die Gruppe;
+  dort geht Accession.
 - *Vorher:* Deployment Tactics ging nur, wenn zufällig ein Mitglied Catalyze trug, während die Flächenabwehr offen war.
   Die Fähigkeit lag die meiste Zeit ungenutzt bereit; nur im Countdown gab es die Kette.
 - *Zeit:* Die Kette braucht zwei GCDs. In dem GCD, der auf Adloquium folgt, liegt der erste sichere Einschub, weil nach
@@ -549,9 +566,9 @@ Adloquium auf den Gelehrten selbst, und Deployment Tactics verbreitet dessen Gal
 wird für einen Verbraucher gedrückt (Excogitation, Indomitability, Adloquium, Succor/Concitation). Fällt der Anlass weg,
 bevor er greift – ein anderer heilt den Tank, die Flagge fällt –, oder findet Excogitation ihr Heilziel woanders, nimmt
 kein Verbraucher Recitation, und sie verfiele nach 15 s (A314). In der letzten Gelegenheit geht dann Excogitation auf
-den Tank: Sie heilt, wenn er unter die Hälfte fällt oder wenn sie ausläuft, ist also nie verschenkt. Liegt sie auf
+den Tank: Sie wartet dort 45 s auf den Einbruch unter die Hälfte, und beim Auslaufen ist ihre Abklingzeit (45 s) schon um. Liegt sie auf
 Abklingzeit, ein kritisches Adloquium auf ihn, dessen Barriere die nächsten Treffer aufbrauchen. Indomitability nicht:
-Auf voller Gruppe verfiele die Heilung, und die Fähigkeit fehlte dann 30 s lang.
+Sie heilt nur im Augenblick, auf voller Gruppe verfiele das, und die Fähigkeit fehlte dann 30 s lang.
 
 ## Tanks
 
@@ -673,7 +690,8 @@ eigene Ableitung: Was bei vier die volle Dauer braucht, braucht sie bei fünf er
 von 7.5:* Die Gnashing-Fang-Kette bringt mit Continuation 2280 Potenz auf einem Gegner (440, 500, 560 und 220, 260, 300)
 in drei GCDs und einer Patrone; dieselben drei GCDs und die Patrone bringen in der Fläche 680 je Gegner (Fated Circle
 300, Fated Brand 120, Demon Slice 100, Demon Slaughter 160) und eine neue Patrone aus Demon Slaughter. Ohne die neue
-Patrone liegt der Gleichstand zwischen drei und vier Gegnern (2040 und 2720 gegen 2280), mit ihr [Schätzung: Wert der
+Patrone liegt der Gleichstand zwischen drei und vier Gegnern (2040 und 2720 gegen 2280; auf Stufe 72 bis 93, ohne Fated Brand und mit den kleineren Potenzen der Kette, 1680 und
+2240 gegen 1890; auf 94 und 95 1680 und 2240 gegen 2280, dort kostet die Fläche auf drei Gegnern auch mit dem Wert der Patrone rund 4 %), mit ihr [Schätzung: Wert der
 Patrone ein Fated Circle mit Fated Brand abzüglich des ersetzten Füll-GCD] bei drei, der Zahl der Referenz. Die Zahlen
 zu Sonic Break sind aus den Wirktexten nicht hergeleitet; sie stehen als Zahlen der Referenz.
 
@@ -698,8 +716,7 @@ ihrer Rotation, nicht in der Tankschicht.
 **Im Kampf.** Im Wall-to-wall-Pull trifft jede Patrone alle Gegner im Umkreis (Fated Circle und sein Folgeangriff Fated
 Brand), und ohne Gnashing-Fang-Kette bleiben die GCDs auf der Flächen-Combo: Die Gegner, an denen die Damage Dealer
 ziehen, bekommen von der Revolverklinge laufend Feindseligkeit, beim Hineinlaufen wie beim Weiterziehen. Gegen zwei
-Gegner bleibt Gnashing Fang; gegen einen ändert sich nichts. Schaden: nach der Referenz die bessere Wahl, also kein
-Preis. *Schwäche:* Die Gegner werden über Fated Circles Reichweite um die Revolverklinge gezählt; ein Rudel, das noch
+Gegner bleibt Gnashing Fang; gegen einen ändert sich nichts. Schaden: nach der Referenz die bessere Wahl; auf Stufe 94 und 95 kostet sie bei drei Gegnern rund 4 %. *Schwäche:* Die Gegner werden über Fated Circles Reichweite um die Revolverklinge gezählt; ein Rudel, das noch
 heranläuft, zählt erst, wenn es dort steht – dann beginnt Gnashing Fang womöglich auf dem ersten Gegner und läuft zu
 Ende. Gezählt wird bei jeder Wahl des nächsten GCD über die Zielsuche von Demon Slice (`EnemiesAroundMe`); ist es in der
 Aktionsliste abgeschaltet oder steht „AoE usage“ auf Off, zählt die Rotation keinen Gegner: Burst Strike, Sonic Break
@@ -710,21 +727,22 @@ aus dem Wirktext nicht lesbar, fällt Sonic Break bei drei bis fünf Gegnern wie
 *Unter Stufe 72 (ohne Fated Circle, A1426):* Zuerst trifft die Flächen-Combo jeden Gegner in Reichweite zweimal (Konzept 02, „Ein
 Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten“). Danach entscheidet der Schaden nach den Wirktexten
 des laufenden Patches, bei Gleichstand die Fläche; bei 7.5:
-- Die Gnashing-Fang-Kette bringt ohne Continuation (Stufe 60–69) 1500 Potenz in drei GCDs, die Flächen-Combo 130 je Gegner und GCD,
+- Die Gnashing-Fang-Kette bringt ohne Continuation (Stufe 60–69) 1230 Potenz in drei GCDs (330, 410, 490), die Flächen-Combo 130 je Gegner und GCD,
   also 1170 bei drei und 1560 bei vier Gegnern: Die Kette beginnt bis drei Gegner.
-- Mit Continuation (Stufe 70–71) stehen 2280 gegen 1950 bei fünf und 2340 bei sechs: bis fünf Gegner.
-- Burst Strike (420) steht gegen 390 bei drei und 520 bei vier Gegnern: bis drei. Bei mehr bleibt die Patrone für das Ende des Rudels.
-- Sonic Break (ab 54) fällt wie ab Stufe 72 (`SonicBreakWorthIn`).
+- Mit Continuation (Stufe 70–71, dazu 180, 220, 260) stehen 1890 gegen 1560 bei vier und 1950 bei fünf: bis vier Gegner.
+- Burst Strike (340 unter Stufe 94) steht gegen 260 bei zwei und 390 bei drei Gegnern: bis zwei. Bei mehr bleibt die Patrone für das Ende des Rudels.
+- Sonic Break (ab 54) fällt wie ab Stufe 72 (`SonicBreakWorthIn`). Nach dem Schaden allein ginge er bis sieben Gegner (940 gegen 130 je Gegner); die Grenze bleibt enger, weil
+  er nur auf einem Gegner Feindseligkeit erzeugt.
 
-*Volle Leiste (A1603):* Ist sie voll und folgt Demon Slaughter, geht zuvor Burst Strike, solange es mehr trifft als die Flächen-Combo (bis drei
-Gegner); sonst verfiele die Patrone aus Demon Slaughter. *Preis:* Ab vier Gegnern verfällt sie weiter; dort bringt jeder GCD der Flächen-Combo
+*Volle Leiste (A1603):* Ist sie voll und folgt Demon Slaughter, geht zuvor Burst Strike, solange es mehr trifft als die Flächen-Combo (unter Stufe 72 bis zwei
+Gegner); sonst verfiele die Patrone aus Demon Slaughter. *Preis:* Darüber verfällt sie weiter; dort bringt jeder GCD der Flächen-Combo
 mehr als Burst Strike.
 
-*No Mercy im Rudel, Stufe 90 bis 99 (A1538):* Beginnt Gnashing Fang im Rudel nicht, geht No Mercy vor Fated Circle. Double Down verlangt
-No Mercy und kann es deshalb nicht auslösen; Stufe 100 hängt an Bloodfest und ist nicht betroffen. *Im Kampf ohne diese Regel:* Ab
-drei Gegnern fehlten No Mercy, Double Down, Bow Shock und Blasting Zone das ganze Rudel über, bei drei Gegnern überschlägig 40 % der
-Potenz je Minute. *Verworfen:* Double Down ohne No Mercy freigeben – es ginge dann auch am Boss vor dem Fenster. *Preis:* No Mercy
-wartet höchstens zwei GCDs auf die nächste Patrone.
+*No Mercy im Rudel unter Stufe 100 (A1538):* Beginnt Gnashing Fang im Rudel nicht, geht No Mercy ohne sie: ab Stufe 72 vor Fated Circle, darunter, sobald die Flächen-Combo jeden
+Gegner in Reichweite zweimal getroffen hat. Double Down (ab 90) verlangt No Mercy und kann es nicht auslösen; Stufe 100 hängt an Bloodfest und ist nicht betroffen.
+*Im Kampf ohne diese Regel:* Ab drei Gegnern (unter Stufe 72 ab vier, mit Continuation ab fünf) fehlten No Mercy (20 % Schaden), Bow Shock (ab 62) und Double Down das ganze Rudel
+über, auf Stufe 90 bis 99 bei drei Gegnern überschlägig 40 % der Potenz je Minute. *Verworfen:* Double Down ohne No Mercy freigeben – es ginge dann auch am Boss vor dem Fenster.
+*Preis:* No Mercy wartet höchstens zwei GCDs auf die nächste Patrone.
 
 *Optionen:* (0) Nullvariante: Upstreams Reihenfolge ohne Zählung (*Ursache am Code*) – im Pull gehen die meisten GCDs
 unter No Mercy auf einen Gegner. (A) Gebaut: die Zahlen der Referenz (Fated Circle ab zwei, Gnashing Fang nicht ab drei,
@@ -749,8 +767,11 @@ einen Gegner, mit Demon Slice abgeschaltet oder „AoE usage“ auf Off, und geg
 ---
 
 **Sonic Break und Reign of Beasts fallen vor dem Ende ihrer Bereitschaft** (Baustein: Konzept 03,
-„Rückfälle vor Ablauf“). Sonic Break und Reign of Beasts fallen nur unter No Mercy. Vergeht No Mercy ohne Platz dafür
-(Pause), fallen sie in der letzten Gelegenheit vor dem Ende von Ready to Break und Ready to Reign. Der Rückfall steht
+„Rückfälle vor Ablauf“). Sonic Break und Reign of Beasts fallen unter No Mercy. Vergeht No Mercy ohne Platz dafür
+(Pause), fallen sie in der letzten Gelegenheit vor dem Ende von Ready to Break und Ready to Reign – Sonic Break nur, wo die Gegnerzahl ihn zulässt („Feindseligkeit im Pull: Patronen in
+der Fläche“): Im großen Rudel nähme der Rückfall sonst einen Flächen-GCD für einen einzigen Gegner. *Ab drei Gegnern* geht Sonic Break, solange unter No Mercy eine Patrone für Fated Circle
+liegt, erst danach (Ready to Break hält 30 s, No Mercy 20 s): Die 20 % heben Fated Circle mit Fated Brand auf drei Gegnern um 252 Potenz, Sonic Break um 188; The Balance
+(Gunbreaker Basic Guide) rät dasselbe. Der Rückfall steht
 vor allen anderen GCDs, weil jeder andere einen GCD später noch kommen kann — Reign of Beasts aber nicht mitten in einer
 Gnashing-Fang- oder Reign-Kombo: Es übernähme den Kombo-Schritt und kostete Savage Claw und Wicked Talon samt
 Fortsetzungen.
@@ -816,7 +837,7 @@ Formen-Zustandsautomat statt linearer Combo. Die Heilslots: Konzept 02,
 Thunderclap zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 02,
 „Der Sprung zum Ziel am Ende des Countdowns“, A347).
 
-**Perfect Balance in der Fläche** (allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Was gilt: Mit der Einstellung „Auto Use Perfect Balance (aoe aggressive PB dump …)“ (ab Werk an) setzt der Monk Perfect Balance, sobald zwei Gegner in seiner Reichweite (3 Yalm) stehen, damit er in der Mitte des Rudels steht („position yourself in the centre of the mobs“, Upstreams Kommentar); die Schwelle 2 ist Upstreams Zahl, nicht hergeleitet. Welche GCDs er darunter nimmt, entscheidet nicht diese Schwelle, sondern je Form der Potenzvergleich:
+**Perfect Balance in der Fläche** (allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Was gilt: Mit der Einstellung „Auto Use Perfect Balance (aoe aggressive PB dump …)“ (ab Werk an) setzt der Monk im Rudel Perfect Balance nach jeder Opo-opo-Waffenfertigkeit, ohne auf das Burstfenster zu warten, sobald zwei Gegner in seiner Reichweite (3 Yalm) stehen, damit er in der Mitte des Rudels steht („position yourself in the centre of the mobs“, Upstreams Kommentar). Zwei ist die kleinste Gruppe; darunter gilt das Burstfenster. *Grund:* Ein Rudel fällt, bevor das nächste gerade Fenster kommt, und eine Ladung (40 s) ist am nächsten zurück. *Nicht, wenn ein Boss dabeisteht:* Ein Begleiter in 3 Yalm nähme sonst beide Ladungen, die nach 80 s wieder da sind, aus dem geraden Fenster, und jeder Blitz (900 bis 1500) fiele ohne die 15 % von Riddle of Fire und die 5 % von Brotherhood. *Der Blitz* aus diesem Perfect Balance wartet nur auf Riddle of Fire, wenn das Rudel nach seiner Restzeit (Konzept 03, „Das Ende der Gruppe“) dann noch lebt; sonst geht er sofort und trifft das Rudel, für das er gebaut wurde (900 auf den ersten, 585 auf jeden weiteren). Welche GCDs er darunter nimmt, entscheidet nicht diese Schwelle, sondern je Form der Potenzvergleich:
 
 **Je Form die Fläche oder die Einzelziel-Aktion, was mehr bringt** (`MNK_Reborn.SinglesBeat`, A1439). Fury verfällt nicht:
 Eine Aktion füllt sie (Dragon Kick, Twin Snakes, Demolish), die andere zehrt sie auf (Leaping Opo, Rising Raptor, Pouncing
@@ -831,10 +852,12 @@ am augenblicklichen Stand der Fury. Ein garantierter kritischer Treffer zählt m
 | Coeurl, Positional getroffen | Rockbreaker: 450 | 470 | Einzelziel; Fläche ab vier (600) |
 | Coeurl, Positional verfehlt | Rockbreaker: 450 | 410 | Fläche |
 
-Unter Stufe 82 ist Arm of the Destroyer nicht garantiert kritisch (360 auf drei gegen 454): Fläche ab vier. The Balance
+*Stufensynchron* liegen die Einzelziel-Potenzen niedriger, die der Fläche nicht (garlandtools.org, Stufenfassungen der Wirktexte, 31.12.2026); RSR liest die Fassung der gespielten Stufe.
+Auf drei Gegnern geht deshalb: Opo-Opo auf Stufe 26 bis 49 die Fläche (360 gegen 252), auf 50 bis 81 das Einzelziel (360 gegen 386, Arm of the Destroyer ist nicht garantiert
+kritisch), ab 82 die Fläche; Raptor auf 45 bis 83 die Fläche (420 gegen 400), ab 84 das Einzelziel; Coeurl mit Positional bis 91 die Fläche (450 gegen 390, ab 84 430), ab 92 das Einzelziel. The Balance
 (Monk Basic Guide, „Patch Applicable: 7.4“, wörtlich gelesen 24.12.2026) nennt dieselben Schwellen: Shadow of the Destroyer
 ab drei, Four-point Fury und Rockbreaker ab vier.
-- *Im Kampf:* auf genau drei Gegnern 60 Potenz je Raptor-GCD mehr, 20 je Coeurl-GCD mit Positional, unter Stufe 82 rund 90 je
+- *Im Kampf:* auf genau drei Gegnern 60 Potenz je Raptor-GCD mehr, 20 je Coeurl-GCD mit Positional, auf Stufe 50 bis 81 rund 26 je
   Opo-Opo-GCD; ein Gegner fällt dabei früher. Preis: Die beiden anderen Gegner behalten länger ihre LP; die Gesamtsumme
   steigt trotzdem. Auf zwei Gegnern und ab vier ändert sich nichts.
 - *Optionen:* (0) Nullvariante: Fläche ab drei in jeder Form. (A) `AoeCount` 4 für Four-point Fury und Rockbreaker: eine feste
@@ -844,16 +867,14 @@ ab drei, Four-point Fury und Rockbreaker ab vier.
   Tabelle kippt. (3) *Ausgeliefert, und nichts ändert sich?* Nennt ein Text keine Potenz oder ist keine Einzelziel-Aktion
   wirkbar, geht die Fläche wie bisher ab ihrer Zahl aus der Aktionsliste, die Untergrenze bleibt.
 
-Die 3 Yalm für die Stellung in der Mitte bleiben davon getrennt.
-
 **Chakra in die Fläche, wo sie mehr bringt** (`MNK_Reborn.SpendChakra`, A1603; allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“).
 Fünf Chakren gehen in Enlightenment (160 je Gegner in einer Linie) oder Howling Fist (100 je Gegner), wenn das auf den getroffenen Gegnern mehr
-bringt als The Forbidden Chakra (400), darunter Steel Peak (180). Die Texte des laufenden Patches entscheiden, die Zahl aus der
-Aktionsliste (ab Werk 3) bleibt die Untergrenze: Enlightenment ab drei, Howling Fist ab fünf, vor The Forbidden Chakra (Stufe 40 bis 53) ab drei.
+bringt als The Forbidden Chakra (400, bis Stufe 83 310), darunter Steel Peak (180). Die Texte des laufenden Patches entscheiden, die Zahl aus der
+Aktionsliste (ab Werk 3) bleibt die Untergrenze: Enlightenment ab drei, Howling Fist (Stufe 40 bis 73) ab vier, vor The Forbidden Chakra (bis Stufe 53) ab drei.
 - *Im Kampf:* Ohne den Vergleich ging im Rudel immer The Forbidden Chakra auf einen Gegner, weil es zuerst gefragt wurde und dieselben Chakren
   braucht: bei fünf Gegnern 400 statt 800 Potenz je fünf Chakren, im Rudel alle paar GCDs.
-- *Optionen:* (0) Nullvariante. (A) Upstreams feste Zahl (7.5.8.36: Enlightenment immer, Howling Fist ab fünf): dieselben Schwellen heute,
-  falsch nach dem nächsten Patch. (B) Vergleich der Wirktexte, gebaut.
+- *Optionen:* (0) Nullvariante. (A) Upstreams feste Zahl (7.5.8.36: Enlightenment immer, Howling Fist ab fünf): verschenkt auf vier Gegnern 90 Potenz
+  je fünf Chakren und altert mit jedem Patch. (B) Vergleich der Wirktexte, gebaut.
 - *Gegenthese:* Der einzelne Gegner fällt später. Er fällt höchstens um 400 Potenz je fünf Chakren später, die Gruppe der Gegner früher.
 - „Use Howling Fist/Enlightenment as a ranged attack verses single target enemies“ gilt weiter außerhalb der Nahkampfreichweite.
 
@@ -920,9 +941,8 @@ Opo-opo-Waffenfertigkeit; sonst liefen seine Ladungen den ganzen Kampf über (A1
   „from weakest to strongest"; RSR fragt alle drei Formen und nimmt die mit der geringsten Potenz zuerst, statt fest
   Raptor, Coeurl, Opo-opo. Die Potenz liest RSR aus dem Wirktext der Fertigkeit, die die Form wählt
   (`ActionTooltip.TryHitPotency`): mit Fury der Form die „Fury Potency", sonst die Grundpotenz oder die mit getroffenem
-  Positional. Der sichere kritische Treffer von Leaping Opo zählt nicht mit, er hängt an Werten des Spielers. *Im
-  Modell* (156 Kombinationen): +0,034 % im Mittel, +0,015 % bis +0,083 %, in keinem Fall darunter; mit dem kritischen
-  Faktor von Leaping Opo +0,036 %; nach der Grundpotenz allein ohne Fury −0,020 %, 78 darunter – die Fury trägt den
+  Positional. Der sichere kritische Treffer von Leaping Opo zählt mit dem kleinsten Kritfaktor (1,4) wie im
+  Flächenvergleich: mit Fury 644 statt 460, die stärkste der drei. *Ohne den Faktor* (156 Kombinationen): +0,034 % im Mittel, +0,015 % bis +0,083 %, in keinem Fall darunter; *mit ihm* +0,036 %; nach der Grundpotenz allein ohne Fury −0,020 %, 78 darunter – die Fury trägt den
   Gewinn. Grund im Kampf: Die stärkste Fertigkeit fällt zuletzt, tiefer in Riddle of Fire und Brotherhood.
 - *Gegenthesen zur Solar-Folge* (A963): *Kein Defekt* – der Gewinn ist Promille, aber in keinem Fall darunter, und das
   Ziel ist, nicht hinter The Balance zu liegen. *Option falsch* – drei Prüfungen statt einer je GCD unter Perfect
@@ -964,27 +984,26 @@ Zuwachs durch Bunshin (5 je Treffer des Schattens) steht in keinem Text der näc
 läuft, wird das Ziel gelöscht; sonst plante der Ninja kein weiteres Ninjutsu.
 
 **Flächenwahl nach Potenz** (A345; Abgleich: Konzept 14, „AoE-Schwellen aller Jobs“). The Balance steht dort auf 7.05;
-seither sind die Potenzen geändert, gerechnet ist mit 7.5. `NIN_Reborn` schaltet seine AoE-Wahl an der AoE-Zahl von
-Death Blossom um (3 Gegner um den Spieler). Das bleibt für die Paare, deren Schwelle 3 ist, und weicht dem Vergleich, wo
-sie anders liegt:
+seither sind die Potenzen geändert, gerechnet ist mit 7.5. Death Blossom und Hakke Mujinsatsu gehen ab der Zahl aus den Wirktexten der Stufe (3; ab Stufe 94 4, im eigenen
+Doton 3; Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Die Ninjutsu hängen nicht an dieser Zahl, sonst käme auf Stufe 100 bei drei Gegnern kein Doton; je Paar entscheidet der Vergleich:
 - *Hellfrog Medium statt Bhavacakra* (unter Higi Deathfrog Medium statt Zesho Meppo): 250 (400) je Gegner gegen 400
   (700) – ab 2 Gegnern, außer Meisui hebt den Einzeltreffer auf 550 (850). AoE-Zahl 2; darüber entscheidet
   `HellfrogOutdamagesBhavacakra` mit den Tooltip-Potenzen samt Meisui-Bonus. Bei zwei Gegnern außerhalb von Meisui 100
   Potenz mehr je 50 Ninki.
 - *Goka Mekkyaku statt Hyosho Ranryu* unter Kassatsu: 850 je Gegner gegen 1300, Kassatsu hebt beide gleich – ab 2
   Gegnern. `GokaOutdamagesHyosho` zählt, wen Goka von seinem Ziel aus erreicht; ohne volle AoE-Einstellung oder lesbare
-  Zahl gilt Upstreams Weiche, seit 7.5.8.16 Katons Zielauswahl (`HasMudraTargets`, A1012). Bei zwei Gegnern 400 Potenz
-  mehr je Kassatsu. Upstreams Vorrang von Suiton oder Huton unter Kassatsu, wenn Trick Attack binnen 10 s bereit ist und
-  kein Shadow Walker steht, geht der Weiche voraus (A1012).
+  Zahl gilt Upstreams Weiche, seit 7.5.8.16 Katons Zielauswahl (`HasMudraTargets`, A1012). Bei zwei Gegnern 520 Potenz
+  mehr je Kassatsu (2 × 1105 gegen 1690, mit dessen 30 %). Suiton oder Huton gehen unter Kassatsu nur vor, wenn Trick Attack binnen 10 s bereit ist, kein Shadow Walker steht
+  und keine Mudra-Ladung frei ist: Suiton darunter kostet (1300 − 580) × 1,3 = 936 Potenz; mit freier Ladung geht erst Goka oder Hyosho, dann Suiton, und die 10 s reichen für beide.
 - *Doton nur, wenn die Gegner seine Dauer überleben* – die Bedingung von The Balance
   („if targets remain in it for the full duration"). `DotonOutlived` hält die Restzeit der Gruppe
   (`DataCenter.PackTimeToKill`, „Das Ende der Gruppe") gegen die Dauer aus dem Tooltip (18 s); sonst Katon. Ist die
   Restzeit unbekannt oder nennt der Tooltip keine Dauer, geht Doton nach der AoE-Zahl. WrathCombo nimmt dafür eine
   Gesundheitsschwelle des Ziels (40 %, Einstellung).
-- *Unverändert, gerechnet:* Katon statt Raiton ab 3 (350 je Gegner gegen 740 plus den Raiju, den Raiton gewährt, 700
-  statt eines Kombo-GCDs); Huton statt Suiton ab 3; Doton statt Raiton ab 3. *Unverändert, nicht gebaut:* Death Blossom
-  und Hakke Mujinsatsu lohnen ohne liegendes Doton erst ab 4 (110 je Gegner gegen rund 410 der Einzelkombo); RSR legt
-  Doton ab 3 Gegnern selbst, sobald der Ninja steht und das Rudel bleibt (Konzept 03,
+- *Katon statt Raiton:* ab Stufe 90 ab drei Gegnern (350 je Gegner gegen 740 plus den Raiju, den Raiton gewährt, 700 statt eines Kombo-GCDs); auf Stufe 35 bis 89 hat Raiton 650
+  und gibt keinen Raiju, dort ab zwei (700). *Huton statt Suiton* ab drei (240 je Gegner gegen 580, unter Stufe 94 500).
+- *Doton statt Raiton* ab zwei Gegnern, die seine Dauer überleben und stehen: Es trifft siebenmal zu 80, 560 je Gegner, auf zweien 1120 gegen 1030 mit Raiju, unter Stufe 90 gegen
+  650. The Balance: „Use on 2+ targets if targets remain in it for the full duration.“ Es liegt nur, sobald der Ninja steht und das Rudel bleibt (Konzept 03,
   „Schadensflächen erst, wo die Gegner bleiben"); im Anlauf eines Rudels kommt Katon.
 
 **Armor Crush nur bei höchstens 3 Kazematoi** (`NIN_Reborn`, `Kazematoi < 4`). Armor Crush gibt 2 Kazematoi, die Leiste fasst 5; darüber verfiele ein Stapel und mit ihm +100 Potenz eines Aeolian Edge. Bei mehr als 3 fällt deshalb Aeolian Edge. Die Sperre der Basisrotation (`NinjaRotation`, Upstream) lässt Armor Crush bis 4 Kazematoi zu und bleibt so: Sie sagt, wann er noch einen Stapel bringt, nicht, wann er der bessere Finisher ist. Beide mitgelieferten Ninja-Rotationen (`NIN_Reborn`, `BeirutaNIN`) ziehen ihre Grenze bei 3 selbst, im Kampf ändert eine engere Sperre bei ihnen nichts; sie nähme aber einem Druck des Spielers und einer fremden Rotation die Wahl, bei 4 an der Flanke Armor Crush mit Positional und einem Stapel statt Aeolian Edge ohne Positional zu nehmen.
@@ -1012,7 +1031,10 @@ Mit der Viper einer von zwei Jobs mit `HasOwnInterruptGate` (Konzept 02,
 **Soulsow in der Pause** (`ReaperRotation.SoulsowFitsThePause`, A271; allgemeine Erkennung: Konzept 03,
 „Pause im Kampf“). Im Kampf 5 s Wirkzeit („Cast time is instant when used outside of battle"); The Balance, Reaper Basic
 Guide (Patch 7.5, gelesen 18.12.2026): „Ensure to get one Harvest Moon between each pull and downtime!" Harvest Moon trifft mit 800
-Potenz und gibt 10 Soul (Job-Guide); RSR wirkt es, wenn der Schnitter nicht im Nahkampf zuschlagen kann. Mit Modul fällt
+Potenz, jeden weiteren Gegner im Umkreis mit 480, und gibt 10 Soul (Job-Guide). RSR wirkt es, sobald es zwei oder mehr Gegner trifft, sonst, wenn der Schnitter nicht im Nahkampf
+zuschlagen kann: Auf drei Gegnern bringt es 1760 gegen 480 des Kombinationsschritts, auf zweien 1280 gegen rund 490, beim Rückzug von einem Gegner 800 gegen 300 (Harpe); zwischen zwei
+Rudeln ist Soulsow sofort wieder gewirkt. The Balance nennt beide Zeitpunkte („Harvest Moon when you are able to deal AoE damage with it“). *Preis:* Im Bosskampf mit einem Begleiter fehlt
+es danach dem nächsten Rückzug; der Unterschied bleibt zugunsten der zwei Gegner. Mit Modul fällt
 Soulsow nur, wenn die Wirkzeit vor dem vorhergesagten Ende der Pause fertig ist (`BMRDowntimeEndIn`); ohne Modul ist die
 Länge der Pause unbekannt, und es fällt. Upstreams Schalter
 „Prepare Harvest Moon (Soulsow) when out of combat or with no target" (5c51295bf, 13.11.2026) liegt darüber: Er schaltet
@@ -1042,7 +1064,7 @@ Einziger Job mit zweistufiger Gegnerzahl-Staffelung direkt in `GeneralGCD`: die 
 
 **Zählung in der Gestalt der Kombo** (allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Der Samurai zählt
 nicht in Nahkampfreichweite (3 Yalm), sondern in der Gestalt seiner Flächenkombo: ab Stufe 86 Fuko, 5 Yalm um ihn;
-darunter Fuga, im Spiel ein Kegel von 8 Yalm vor ihm (Job-Guide Samurai, 16.12.2026). Gezählt wird in beiden Fällen ein Kreis mit der Wirkreichweite um ihn (`AoeComboReaches`, `EffectRange`): Unter Stufe 86 zählen auch Gegner neben und hinter ihm, die Fuga nicht trifft; der Samurai nimmt dann die Flächenkombo, wo sie weniger Gegner trifft als gezählt. *Preis:* in stufensynchronen Inhalten unter 86 einzelne Flächen-GCDs zu viel, wenn das Rudel nicht vor ihm steht.
+darunter Fuga, im Spiel ein Kegel von 8 Yalm vor ihm (Job-Guide Samurai, 16.12.2026). Unter Stufe 86 zählt ein Gegner, wenn ihn der Kegel von Fuga trifft (Konzept 03, „Der Winkel eines Kegels“) und er in den 5 Yalm von Mangetsu und Oka steht: Nur dann treffen ihn beide Schritte der Kombo. Ein Kreis von 8 Yalm zählte Gegner neben, hinter und jenseits davon mit, und die Kombo ginge auf weniger, als sie braucht.
 
 **Fernangriff** (allgemeine Regel: Konzept 03, „Beim Herankommen wartet der Nahkämpfer“). Enpi geht, sobald der Kampf läuft; vor Kampfbeginn
 eröffnet er in High-End-Inhalten nicht (`SAM_Reborn.UseComboStarters`, `InCombat`, A1440), weil der Pull dort dem Tank gehört.
@@ -1088,8 +1110,8 @@ verfiele es samt Kaeshi. Der Rückfall rechnet die Wirkzeit von Ogi mit ein.
 „Dawntrail Patch 7.05") nutzt Meikyo Shisui im Fenster jeder Minute, um Higanbana „right on time" zu setzen – Iaijutsu
 verbraucht keinen Meikyo-Stapel –, und drückt Meikyo nach seiner „15 second rule", wenn Higanbana ausläuft, während die
 Sen noch aufgebaut werden. `SAM_Reborn` tut dasselbe: Higanbana geht auch unter Meikyo. Meikyo geht nur in einer von
-drei Lagen: Higanbana liegt auf dem Ziel, Fugetsu oder Fuka fehlt dir (Kampfbeginn, nach einer Pause), oder das Ziel ist
-ein sterbender Boss (*Lage ohne Higanbana*). Ein weiterer Auslöser – Higanbana im Erneuerungsfenster oder nicht auf dem
+drei Lagen: Higanbana liegt auf dem Ziel, Fugetsu oder Fuka fehlt dir (Kampfbeginn, nach einer Pause), oder Higanbana
+darf auf diesem Ziel nicht gehen – im Rudel und auf einem Gegner, der vorher fällt (*Lage ohne Higanbana*). Ein weiterer Auslöser – Higanbana im Erneuerungsfenster oder nicht auf dem
 Ziel, nicht genau ein Sen, keine Kombo begonnen, und dazu Higanbana auf dem Ziel oder Fugetsu oder Fuka fehlt – nimmt
 auch die letzte Ladung. Die Modellrechnung vergleicht mit der Warteregel: Meikyo wartet, solange Higanbana in sein
 Erneuerungsfenster fällt. Das Erneuerungsfenster bleibt seine Einstellung (ab Werk 6 GCDs).
@@ -1125,8 +1147,9 @@ Erneuerungsfenster fällt. Das Erneuerungsfenster bleibt seine Einstellung (ab W
   statt vier Weaponskills, statt dass zwei volle Ladungen (55 s) stehen. Der Auslöser „Higanbana fällig“ verlangt
   umgekehrt, dass Higanbana kommt. *Preis:* Die Ladung, die das Rudel verbraucht, fehlt einem Boss, der binnen 55 s
   folgt; die andere bleibt ihm. Auf einem neuen Boss wartet Meikyo weiter auf das erste Higanbana.
- getroffen, keine Kritischen, keine Bewegung und keine Pause, Kenki
-  ausgelassen, ein Ziel.
+- *Grenzen des Modells:* Positionale stets getroffen, keine Kritischen, keine Bewegung und keine Pause, Kenki
+  ausgelassen, ein Ziel. Midare, Tendo, Ogi und ihre Kaeshi sind sicher kritisch; mit 1,4 statt 1 auf ihnen bringt die Nutzung von The Balance im Mittel +0,23 % (−1,13 bis
+  +1,52 %), mit 1,6 +0,21 %, wieder in 4 von 60 Fällen weniger. Die Entscheidung hält.
 - *Gegenthesen* (A962): *Kein Defekt* – der Gewinn liegt im Promillebereich, unter der Unschärfe des Modells; trägt
   nicht, weil das Ziel der Rückstand gegen The Balance ist und die Rotation jetzt gleich spielt. *Option falsch* – in 4
   von 60 Fällen war die Warteregel besser, bis 0,59 %; keine Bauart behält das ohne den Rückstand in den übrigen (*Warum
@@ -1216,11 +1239,12 @@ Slots, die nur der Barde unter den Fernkämpfern belegt (`DispelAbility`): Konze
 
 **Soul Voice wartet auf Battle Voice.** Soul Voice bleibt bis zu 25 s bei der Schwelle
 „Soul Voice Threshold for Apex Arrow" (ab Werk 100), wenn Battle Voice kommt — Apex Arrow im Burst ist mehr wert als der
-Überlauf. Rechnung: Soul Voice wächst je Repertoire um 5, Repertoire kommt zu 80 % [Schätzung: alle 3 s]; in 25 s
-verfallen so rund 33 Punkte, bei 7 Potenz je Punkt (Apex Arrow 140 bei 20 bis 700 bei 100) rund 230 Potenz. Dagegen
+Überlauf. Rechnung: Soul Voice wächst je Repertoire um 5, im Lied zu 80 % alle 3 s (The Balance, Bard Basic Guide) und mit jedem Empyreal Arrow (15 s), zusammen rund 1,7 je Sekunde; bei
+7 Potenz je Punkt (Apex Arrow 140 bei 20 bis 700 bei 100) verfallen in 25 s bis zu 42 Punkte, 290 Potenz. Dagegen
 treffen Apex Arrow (700) und Blast Arrow (700) unter Raging Strikes (+15 %), Radiant Finale (bis +6 %) und Battle Voice
-(+20 % direkter Treffer [Schätzung: rund +5 % Schaden]) – rund 28 % auf 1400, rund 390 Potenz. Halten gewinnt rund 160
-Potenz je Burst [Schätzung: die Ticks und der Wert des direkten Treffers sind nicht aus Wirktexten].
+(+20 % direkter Treffer [Schätzung: rund +5 % Schaden]) – rund 28 % auf 1400, rund 390 Potenz. *Die Frist:* In einer Simulation über 4 bis 12 Minuten (Zufall je
+Tick, unter den Buffs ab 80 Punkten) bringt jede Frist zwischen 17 und 40 s gleich viel, keine Frist rund 65 Potenz je zwei Minuten weniger, 48 s rund 25, 65 s rund 530; die 25 s
+liegen in der Mitte. The Balance setzt den letzten Pfeil davor rund 50 s vor Battle Voice; danach hält auch dort die volle Leiste.
 
 **Apex Arrow und Battle Voice ohne DoT** (A1603). Apex Arrow wartet auf Iron Jaws nur, wenn ein eigener DoT auf dem Ziel liegt und mit dem
 nächsten GCD endet. Fehlt er ganz – im Rudel, nach einem Zielwechsel, mit „DoT nur auf Bosse“ –, geht Apex Arrow; die Abfrage der
@@ -1254,14 +1278,16 @@ Raging Strikes.
   genau im Opener, gegen The Balance. (a) verliert nur den Aufschlag auf einen Einsatz, der kurz vor Raging Strikes
   fällt; jeder Einsatz bleibt.
 - *Entscheidung:* (a). `BRD_Reborn.AttackAbility` drückt Empyreal Arrow, wenn ein Lied läuft; die übrigen Halteregeln
-  davor bleiben (Battle Voice bereit bei abkühlendem Radiant Finale gibt den Platz der Grundrotation). Die Bedingung an
+  davor bleiben, solange der Burst an ist (Battle Voice bereit bei abkühlendem Radiant Finale gibt den Platz der Grundrotation); mit ausgeschaltetem Burst liegt Battle Voice dauernd bereit,
+  und derselbe Stillstand käme über diese Regel zurück. Die Bedingung an
   das Lied bleibt, weil Empyreal Arrow nur während eines Liedes Repertoire gibt (Wirktext, Spielblätter über xivapi,
-  19.12.2026); kein Lied läuft im Kampf nur vor dem ersten, denn die Lieder hängen an keiner Burst-Bedingung
-  (`TrySongTrackAction`) und decken mit 43, 43 und 34 s die 120 s (A382).
+  19.12.2026); die Lieder hängen an keiner Burst-Bedingung
+  (`TrySongTrackAction`) und decken mit 43, 43 und 34 s die 120 s (A382). Ohne Lied wartet er nur, wenn eines bis zum nächsten Einschub bereit ist, also vor dem ersten; nach einer
+  Wiederbelebung ist das Lied fort und kommt bis zu rund 40 s nicht zurück, und das Warten kostete bis zu zwei Einsätze zu 260 Potenz.
 - *Falsifikation.* Kein Defekt? Mit dem Burst aus ging Empyreal Arrow nie, und The Balance verlangt die Abklingzeit.
   Option falsch? Brächte der Aufschlag unter den Buffs mehr als ein Einsatz, wäre Halten richtig; er bringt höchstens
   rund ein Viertel von 260 Potenz [Schätzung: Radiant Finale und Battle Voice als rund +10 %], ein Einsatz 260 Potenz
-  und einen Repertoire-Effekt. Ausgeliefert, und nichts ändert sich? Möglich, wenn eine Regel davor den Platz nimmt; in
+  und einen Repertoire-Effekt. Ausgeliefert, und nichts ändert sich? Widerlegt für den Burst-Schalter, an dem jede Halteregel davor hängt; wo eine Einwebung mit mehr Wert den Platz nimmt, ist die Verspätung gewollt. In
   der Spur nicht messbar, im ACT-Mitschnitt an den Abständen der Zeilen 21 von Empyreal Arrow (15 s plus Webeversatz,
   auch mit dem Burst aus).
 
@@ -1278,7 +1304,7 @@ vollständig eine Abfolge von Aufstiegsstufen. Reassemble und die Buffs: Konzept
 **Doppelschach und Schachmatt gehen, sobald eine Ladung bereit ist** (A1336; darunter Gauss Round und Ricochet):
 - *Regel:* Jede Ladung fällt im nächsten freien Weave, zuerst die Aktion mit mehr gespeicherter Ladezeit. RSR sammelt
   nicht für den Burst der Gruppe oder den Trank. Vorrang im Weave haben Reassemble, Laufstabilisator, Wildfire, die
-  Königin und Hypercharge.
+  Automaton Queen und Hypercharge.
 - *Mechanik* (xivapi, 23.12.2026): je drei Ladungen zu 30 s, 180 Potenz auf das erste Ziel, 30 % weniger auf jedes
   weitere. Jeder Blazing Shot (240 Potenz, fünf je Überhitzung) und Heat Blast nimmt beiden je 15 s ab. Eine
   Überhitzung gibt so 150 s Ladezeit zurück, fünf Einsätze – genau so viele, wie zwischen fünf Blazing Shots Platz
@@ -1337,7 +1363,7 @@ einem Blazing Shot — fünf freie Überhitzungs-Schüsse wiegen mehr. Gesperrt 
 (die Basisrotation lässt Hypercharge dort nicht zu, `!IsOverheated`).
 
 **Queen Overdrive vor einer Pause und vor dem Fall der Gruppe.** RSR drückt Queen Overdrive (darunter Rook Overdrive) im
-letzten GCD vor einer vorhergesagten Pause, wenn die Königin sonst erst in der Pause endet, und im letzten GCD vor dem
+letzten GCD vor einer vorhergesagten Pause, wenn die Automaton Queen sonst erst in der Pause endet, und im letzten GCD vor dem
 Fall der Gruppe, wenn sie länger liefe, als die Gruppe lebt (Konzept 03, „Das Ende der Gruppe“; gemessen an der
 korrigierten Restzeit, *Die korrigierte Restzeit der Gruppe*: Die unkorrigierte war in 1 bis 8 s vor dem Fall im Median
 um 28 bis 49 % zu lang; mit ihr fiele der letzte GCD vor dem Fall oft danach [Schätzung: am Maschinisten nicht gemessen]).
@@ -1347,22 +1373,22 @@ er nichts. Die Restzeit-Sperre der Aktion (16 s, Upstream) gilt dafür nicht: Si
 wenn er nötig ist. Die Pause ist nur mit BossMod-Modul vorhergesagt; ohne Vorhersage ist sie erst bekannt, wenn sie
 begonnen hat. Ebenfalls nur mit Modul verschießt der Maschinist Heat vor einer vorhergesagten Pause
 (`BmrDumpBeforeDowntime`, ab Werk an).
-- *Preis:* Liegt die vorhergesagte Pause später als gemeldet, verliert die Königin ihre letzten Angriffe zugunsten des
+- *Preis:* Liegt die vorhergesagte Pause später als gemeldet, verliert die Automaton Queen ihre letzten Angriffe zugunsten des
   Abschlusses.
 
-**Die Königin auf einer fallenden Gruppe.** `MCH_Reborn` ruft sie ohne Restzeit-Sperre (Upstream seit 6d77e5089,
+**Die Automaton Queen auf einer fallenden Gruppe.** `MCH_Reborn` ruft sie ohne Restzeit-Sperre (Upstream seit 6d77e5089,
 20.06.2025), solange nicht feststeht, dass die Batterie bis zum nächsten Kampf bleibt. Steht es fest, gilt die
-Restzeit-Sperre der Königin (16 s, Upstreams Wert in der Aktion: 12 s Wirkzeit und Anlauf) gegen die Restzeit der Gruppe
+Restzeit-Sperre der Automaton Queen (16 s, Upstreams Wert in der Aktion: 12 s Wirkzeit und Anlauf) gegen die Restzeit der Gruppe
 (Konzept 03, „Das Ende der Gruppe“) und gegen eine vorhergesagte Pause (BossModReborn). Ob die Batterie bleibt, misst
 RSR selbst (`MachinistRotation.BatteryKeptBetweenFights`): die Batterie am Ende eines Kampfes gegen die am Beginn des
 nächsten im selben Gebiet, eine Spurzeile beim ersten Befund.
-- *Grund:* Die Königin wirkt 12 s (Wirktext 16501) und braucht einen Anlauf bis zum ersten Schlag (Daedalus 74659a6:
+- *Grund:* Die Automaton Queen wirkt 12 s (Wirktext 16501) und braucht einen Anlauf bis zum ersten Schlag (Daedalus 74659a6:
   „ramps ~5s"). Fällt die Gruppe vorher, verpufft die Batterie. Bleibt sie bis zum nächsten Kampf, ist Zurückhalten
   besser; verfällt sie, ist ein Teil des Schadens besser als keiner. Ob sie bleibt, nennt kein Text (Job-Guide,
   consolegameswiki, The Balance; Daedalus behauptet es: „Battery carries to the next pull").
-- *Verworfen* (A591): die Königin ohne Wissen über die Batterie zurückhalten – verfällt die Batterie, kostet der Halt
+- *Verworfen* (A591): die Automaton Queen ohne Wissen über die Batterie zurückhalten – verfällt die Batterie, kostet der Halt
   den ganzen Schaden. Den Mittelwert der Restzeiten verwirft Konzept 03, „Das Ende der Gruppe“. *Ausgeliefert, und
-  nichts ändert sich:* Bis zur ersten Messung der Batterie hält die Königin nie.
+  nichts ändert sich:* Bis zur ersten Messung der Batterie hält die Automaton Queen nie.
 
 #### Auto Crossbow nur, wo es mehr bringt als Blazing Shot
 
@@ -1388,8 +1414,7 @@ Blast an die von Blazing Shot.
   wird. Unter 3 Gegnern gewinnt Auto Crossbow nie.
 - *Rückfall:* Lässt sich eine Zahl nicht lesen, geht Auto Crossbow nach seiner AoE-Zahl allein. `DefenseTrace.log`
   schreibt je Stufe einmal, was gelesen wurde oder was fehlte.
-- *Grenzen, bewusst hingenommen:* Ob die SeString-Auswertung einer Stufensynchronisierung folgt, ist nicht belegt; folgt
-  sie nicht, rechnet die Regel mit den Potenzen der vollen Stufe. Der Vergleich nimmt an, dass Double Check und
+- *Grenzen, bewusst hingenommen:* Der Vergleich nimmt an, dass Double Check und
   Checkmate ihre gewonnene Zeit auch nutzen – am Ende eines Rudels, wenn Ladungen verfallen oder Gegner sterben,
   überschätzt er Blazing Shot.
 - *Optionen* (A342): (0) die AoE-Zahl allein – Auto Crossbow fällt ab 3 Gegnern im Kegel und verliert im gesammelten
@@ -1398,8 +1423,8 @@ Blast an die von Blazing Shot.
   Einstellung einmal zurück (`BaseAction.Config`); (b) der Vergleich zur Laufzeit, gewählt: Er trifft beide Fälle, folgt
   dem Patch und lässt die Einstellung als Untergrenze stehen.
 - *Gegenthesen:* *Kein Defekt* – widerlegt durch die Rechnung, die beide Schwellen von The Balance bestätigt. *Option
-  falsch* – liest die Auswertung eine Zahl nicht, gilt die AoE-Zahl wie in (0), ohne Verlust gegen sie; folgt sie keiner
-  Stufensynchronisierung, verschiebt sich die Schwelle höchstens um einen Gegner; verfallende Ladungen lassen Blazing
+  falsch* – liest die Auswertung eine Zahl nicht, gilt die AoE-Zahl wie in (0), ohne Verlust gegen sie; stufensynchron
+  wertet RSR den Text auf der gespielten Stufe aus (`ActionTooltip`, `PlayerSyncedLevel`); verfallende Ladungen lassen Blazing
   Shot überschätzt (*Grenzen*). *Ausgeliefert, und nichts ändert sich* – wenn die Tooltips keine Zahl liefern, was die
   Spurzeile zeigt, und mit „Cleave“ oder ausgeschalteter AoE, wo Auto Crossbow ohnehin nicht fällt.
 
@@ -1422,22 +1447,21 @@ hält RSR nach Konzept 03, „Kanäle halten, solange sie nützen“.
   Flächenangriff ist angekündigt, gleich wie hart er trifft (`AreaHitAnnounced`, Konzept 13,
   „Wen die Unterdrückung erreicht“), und die Gegner überleben den Kanal, wo ihre Zeit bis zum Tod bekannt ist. Grund:
   Der Kanal bindet ihn an Ort und Blickrichtung; eine angesagte Fläche zwingt ihn zur Bewegung und kostet den Rest.
-- *Warum ab 2:* Modell (`machinist_balance_model.py`, Job-Guide 7.5): je GCD-Zeit 300 Potenz je Gegner. Auf einem Gegner
-  verliert er gegen die Heated-Kombination (320), auf zwei bringt er 600 gegen 320 – mit dem Wert von Heat und Batterie,
-  die der Füller einbringt, 596: gleichauf. Die Werte: Batterie 266 Potenz je 10 (The Balance); Heat das, was
+- *Warum ab drei Gegnern:* Er trifft elfmal zu 120, einmal sofort und dann jede Sekunde (The Balance, Skills Overview; consolegameswiki), 330 Potenz je Gegner und GCD-Zeit, und
+  unterbricht die Autoangriffe („Cancels auto-attack upon execution“), rund 60 bis 100 Potenz je GCD-Zeit [Schätzung: Potenz eines Schusses 80 bis 100]. Was der Füller an Heat und
+  Batterie einbringt, zählt gegen ihn: Batterie rund 237 Potenz je 10 (The Balance: 2660 der Automaton Queen sind rund 2367 des Spielers), Heat das, was
   Hypercharge daraus macht – 50 Heat kaufen fünf Blazing Shots (oder Auto Crossbow, wo er gewinnt) in der Zeit dreier
-  Füller-GCDs, also rund 25 Potenz je Punkt auf einem Gegner, 37 auf zwei, 46 auf drei, 51 auf vier. Ab drei liegt er
-  auch dann vorn (900 gegen 848, gegen Scattergun). The Balance: „If gauge is not usable, beats filler on 2+". Beide
-  Lesarten von „gauge is not usable" – die Leiste ist gerade nicht ausgebbar, oder was der Füller einbringt, wird nicht
-  mehr ausgegeben – ergeben dieselbe Zahl. Mit der AoE-Zahl 6 („Beats Air Anchor (incl. battery) on 6+") käme er bei RSR
-  nie zum Zug (A380).
+  Füller-GCDs, also rund 25 Potenz je Punkt auf einem Gegner, 37 auf zwei, 46 auf drei, 51 auf vier (`machinist_balance_model.py`). Auf zwei Gegnern stehen dann 660 gegen rund 650 bis
+  690: kein Gewinn, dafür steht er 10 s fest und verliert den Rest, wenn er sich bewegen muss. Auf drei bleibt Flamethrower vorn (990 gegen rund 900 bis 940). The Balance: „If gauge is not
+  usable, beats filler on 2+“; das ist bei RSR der Fall, wenn das Rudel fällt, bevor Heat und Batterie ausgegeben sind – dann überlebt es den Kanal ebenso wenig.
+  Mit der AoE-Zahl 6 („Beats Air Anchor (incl. battery) on 6+") käme er bei RSR nie zum Zug (A380).
 - *Zielwahl:* Das Spielblatt führt Flamethrower als auf den Wirkenden gezielt (`CastType` 1, Reichweite 0, Wirkradius
   12). `ActionTargetInfo` liest für diese Form die Gestalt aus dem Wirktext („in a cone before you",
   „in a straight line before you", `ActionTooltip.StatedShapeBeforeYou`) und zählt die Gegner im Kegel vor dem Spieler
   wie bei jedem anderen Kegel, den er selbst wirft. Grund: Als Aktion auf den Wirkenden hielte die Zielwahl ihn für eine
   Einzelzielaktion, suchte ein Ziel in 0 Yalm, fände keins und überginge die AoE-Zahl (A380). Unter allen
   Spieleraktionen haben nur Flamethrower und Apokalypsis (Blaumagier) diese Form (xivapi, 26.10.2026).
-- *Abweichung von The Balance:* Der Guide nennt 11 s als Fenster ohne Herleitung; RSR rechnet ab dem Druck mit der
+- *Abweichung von The Balance:* Der Guide nennt 11 s als Fenster, die Zahl seiner Treffer; der letzte fällt 10 s nach dem ersten. RSR rechnet ab dem Druck mit der
   angegebenen Dauer (10 s). Wird eine der großen Abklingzeiten genau in dieser letzten Sekunde bereit, kommt sie bis zu
   einer Sekunde später. Reassemble, Double Check und Checkmate wartet die Regel nicht ab; der Guide nennt sie nicht.
   Sie verfallen im Kanal nicht: Ladungen gehen, sobald sie bereit sind („Doppelschach und Schachmatt gehen, sobald eine
@@ -1445,9 +1469,8 @@ hält RSR nach Konzept 03, „Kanäle halten, solange sie nützen“.
   Kampfbeginn fallen. Nach dem letzten Einsatz fehlen je Aktion mindestens 60 s bis zur vollen Zahl, der Kanal dauert 10.
   Während des Kanals wartet auch Automaton Queen; Batterie verfällt dabei nicht, weil der Kanal keine einbringt.
 - *Grenzen, bewusst hingenommen:* Der Kegel zählt mit 90° (Konzept 03, „Der Winkel eines Kegels“), belegt nur durch
-  BossMod; das Spiel nennt ihn nicht. Auf zwei Gegnern mit nutzbarer Leiste ist der Gewinn null – die Regel tauscht dort Gleiches
-  gegen Gleiches und gewinnt erst, wo die Leiste verfiele oder mehr Gegner stehen.
-- *Verworfen* (A380): die 11 s des Guides, weil er sie nicht herleitet und das Spiel die Dauer im Wirktext nennt; eine
+  BossMod; das Spiel nennt ihn nicht.
+- *Verworfen* (A380): die 11 s des Guides, weil sie Treffer zählen und das Spiel die Dauer im Wirktext nennt; eine
   Sperre für alle Kanäle aus derselben Erkennung, weil Meditate, Improvisation, Passage of Arms und Collective
   Unconscious je eine andere Entscheidung verlangen (Konzept 03, „Kanäle halten, solange sie nützen“).
 - *Gegenthesen:* *Kein Defekt* – widerlegt: Ohne Ziel war die Aktion unerreichbar. *Option falsch* – auf zwei Gegnern
@@ -1489,9 +1512,10 @@ Closed Position: trifft sie zu, fällt Ending, und Closed Position wählt über 
   nach Tod und Schwäche wieder verfügbar da, wechselt der Tänzer zu ihm zurück wie zu einem höheren Rang. *Im Kampf:* Der gewählte Samurai
   stirbt, der Ninja übernimmt; 100 s nach der Wiederbelebung ist die Schwäche weg, und vor dem nächsten Standard Finish ist der Samurai
   wieder Partner. Ist er tot, geschwächt oder außer Reichweite, gilt die Liste.
-- **Verfügbar** ist, wen auch die erste Wahl nähme: nicht ein zweiter Tänzer und nicht dessen Partner. Mit zwei Tänzern
-  in der Gruppe endete sonst die Partnerschaft alle 30 s zugunsten des Partners des anderen, und Closed Position wählte
-  denselben Partner wieder (A211). Und nur, wer in Reichweite von Closed Position steht (30 y, Spieldaten;
+- **Verfügbar** ist, wen auch die erste Wahl nähme; beide lesen denselben Filter, sonst wechselte die Partnerschaft alle 30 s hin und her (A211). *Ein zweiter Tänzer und dessen Partner
+  zählen nach ihrem Rang mit:* Die Partnerschaften zweier Tänzer wirken nebeneinander (The Balance, Dancer Basic Guide, 31.12.2026: „Dance Partner does stack, so if you’re ever in
+  a situation where you have two Dancers in a dungeon, you should partner each other.“). Schlösse man beide aus, blieben einer leichten Gruppe mit zwei Tänzern nur Tank und Heiler, und
+  Standard Finish (+5 %) und Devilment gingen an den geringsten Schaden. Und nur, wer in Reichweite von Closed Position steht (30 y, Spieldaten;
   `TargetInfo.Range`). Dieselbe Grenze gilt für die Partnerwahl selbst (A223), weil nach ihr nichts mehr die Entfernung
   prüft: Ein unerreichbarer Partner ginge ans Spiel, würde abgelehnt und im nächsten Frame erneut gewählt, an der Spitze
   der oGCD-Reihenfolge des Tänzers (Schluss aus dem Code, nicht beobachtet). Ohne Mitglied in Reichweite bleibt der
@@ -1640,7 +1664,7 @@ Refulgent Lux.
    Heilung überhaupt etwas bewirkt: Ist im Radius irgendjemand verletzt, **auch wenig**, fällt sie. Dabei wird gewichtet
    (Vorgabe Verfall: „minor heilung oder andere aktion"): Eine solche Kleinheilung nimmt keinen Platz, den eine Aktion
    braucht, die durch Aufschub an Wert verliert. Fällt Lux dadurch ungenutzt weg, ist das der geringere Verlust.
-   **Erhoben (A152):** Das Verfallsfenster liegt 15 bis 30 s nach der Beschwörung, also hinter der Demi-Phase; die
+   **Erhoben (A152):** Das Verfallsfenster liegt am Ende der 30 s von Refulgent Lux, also hinter der Demi-Phase (15 s); die
    Zweige der Demi (Energy Siphon, Enkindle, Sunflare, Deathflare) greifen dort nicht. Schutzaktionen, Heiltrank und
    Heilflaggen stehen im Dispatch vor `AttackAbility`, sie verdrängt Lux nie. Es konkurrieren die Schadens-Fähigkeiten
    der Primalphase:
@@ -1650,7 +1674,7 @@ Refulgent Lux.
      unverbrauchte Gunst: The Balance, Summoner Basic Guide (02.10.2026):
      „weave each proc immediately when you gain one, otherwise you will lose a use/'overwrite' it on the next cast of Topaz Rite"; der Job-Guide: „Effect of Titan's Favor ends upon execution of certain summoner actions". Zur Laufzeit ist es lesbar: Endet der Status vor dem nächsten Einschiebefenster, ist ein Gegner in Reichweite und ist Mountain Buster eingeschaltet und erlernt, verliert die Aktion durch Aufschub ihren Wert und geht vor. Ohne die letzte Bedingung nahme niemand den Platz, und Lux verfiele.
    - **Searing Flash** (unter Ruby's Glimmer) konkurriert kaum: Außerhalb einer Demi wirkt die Rotation es auf einen
-     sterbenden Boss und im letzten Einschiebefenster vor dem Ende von Ruby's Glimmer
+     sterbenden Boss, unter liegendem Searing Light ohne kommende Demi und im letzten Einschiebefenster vor dem Ende von Ruby's Glimmer
      („Searing Flash vor dem Ende von Ruby's Glimmer“); ihm sonst vorzugehen
      hielte Lux für eine Aktion, die nicht kommt (A155). Die Gewichtung lautet damit, ohne neue Zahl: Die Kleinheilung
      am Verfall geht vor jede Schadens-Fähigkeit, deren Wert durch einen Platz Aufschub nicht verfällt, und hinter jede,
@@ -1687,11 +1711,12 @@ aus Punkt 1 und die AoE-Anzahl aus Punkt 2.
 zündet bei einem Mitglied, übergeht den Living-Dead-Träger); die Vorhersage des Treffers (A149: für eine reaktive
 Heilung unnötig); der geglättete Mittelwert der Heilmenge (ein kritischer Treffer verschob ihn).
 
-**Verfallsfenster:** die letzten drei GCDs von Refulgent Lux, Upstreams Vorlauf, in `fixed_values.json` als Ausnahme
-geführt (A340). Hergeleitet (A154): Lux braucht einen Platz, vor ihr gehen nach Punkt 5 höchstens Mountain Buster und
-Searing Flash, also drei Plätze; bei zwei Plätzen je Fenster sind das zwei Fenster, dazu das laufende, dessen Plätze
-schon verbraucht sein können – drei GCDs. Die Prämisse „zwei Plätze je Fenster“ ist eine tragende Annahme, nicht aus dem
-Spiel abgeleitet: Trägt ein Fenster nur einen Platz und gehen beide Schadensfähigkeiten vor, kann Lux leer ausgehen.
+**Verfallsfenster:** das letzte Einschiebefenster vor dem Ende von Refulgent Lux, in dem Lux nach den Schadensfähigkeiten, die vorgehen, noch einen Platz findet. Wie viele Plätze
+ein GCD lässt, folgt aus seiner Wirk- und Wiederholzeit (Job-Guide, 31.12.2026): keiner hinter Ruby Rite (2,8 von 3 s) und hinter Slipstream (3 von 3,5 s), einer hinter Emerald Rite (sofort,
+1,5 s), zwei hinter Topaz Rite, Crimson Cyclone und Crimson Strike. Mountain Buster nimmt hinter jedem Topaz Rite einen davon, Searing Flash einmal einen. *Eine feste Zahl von drei GCDs*
+(Upstreams Vorlauf, A340) reicht in der Titan- und Garuda-Phase und versagt mit Ifrit zuerst: Die Demi endet nach 17,5 s, Zyklon und Schlag folgen bis 22,5 s, die beiden Ruby Rites bei 25 und
+28 s; in den letzten drei GCDs liegt nur das Fenster hinter Crimson Strike, und wer es verpasst, verliert Lux oder verschiebt einen Ritus. Folgt auf den laufenden GCD bis zum Ende des Status
+keiner mehr mit einem freien Platz, ist dieses Fenster das letzte.
 
 #### Searing Flash vor dem Ende von Ruby's Glimmer
 
@@ -1705,7 +1730,7 @@ gibt. In der Demi und auf einen sterbenden Boss wirkt die Rotation es ohnehin (C
   Ruby's Glimmer, kostet keinen GCD und trifft mit Potenz 700 das Ziel und Gegner um es (Wirktexte, xivapi v2
   ActionTransient 25801 und 36991, 18.12.2026). Als einziger Beschwörer liegt Searing Light vor Solar Bahamut, Searing
   Flash fällt in der Demi, und die Regel greift nicht. Mit weiteren Beschwörern fällt Searing Light auch in einen
-  Titan- oder Ifrit-Block (Konzept 12, „Mehrere Beschwörer: das Zündfenster“); die nächste Demi liegt dann weiter weg, als Ruby's Glimmer hält, und ohne die
+  Titan- oder Ifrit-Block (Konzept 12, „Mehrere Beschwörer: das Zündfenster“); die nächste Demi liegt dann weiter weg, als Ruby's Glimmer hält – außer mit Ifrit als letztem Block, dem sie nach rund 18 s folgt –, und ohne die
   Regel verfiele die Aktion. Dasselbe gilt für den einzelnen Beschwörer, dessen Ladung außerhalb einer Demi fällt.
 - *Im Kampf:* Außerhalb der Demi landet Searing Flash unter Searing Light statt rund 10 s nach dessen Ende: 5 % von 700,
   35 Potenz je Auftreten, dazu der Anteil fremder Buffs, die noch liegen. Es steht in der Rangfolge der Fähigkeiten hinter
@@ -1732,13 +1757,13 @@ gibt. In der Demi und auf einen sterbenden Boss wirkt die Rotation es ohnehin (C
 Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster (`SMN_Reborn.AttackAbility`, A375). The Balance:
 „Necrotize from your odd minute Energy Drain … should be saved for 2-minute buff windows as long as they are used before the next Energy Drain."
 Energy Drain kehrt zur selben Zeit zurück wie Solar Bahamut: in der ungeraden Minute gewirkt, nach 60 s wieder bereit,
-während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem Schutz gegen das Überlaufen aus (Konzept 16, „Beschwörer, Weißmagier, Krieger, Maschinist: Regel für Regel“), fielen die beiden Necrotize jedes Mal wenige Sekunden vor Searing Light und dem Fenster der Gruppe.
+während der Demi-Takt 60 s beträgt (bei 2,50 s GCD). Gäbe RSR den Aetherflow allein nach dem Schutz gegen das Überlaufen aus (Konzept 16, „Beschwörer, Weißmagier, Krieger, Maschinist: Regel für Regel“), fielen die beiden Necrotize jedes Mal wenige Sekunden vor Searing Light und dem Fenster der Gruppe.
 - *Die Regel:* Sind die Burst-Beschwörung (Solar Bahamut, darunter Bahamut) und Searing Light spätestens mit Energy
   Drain wieder bereit und ist die nächste große Beschwörung die des Bursts, wartet der Aetherflow; im Fenster gibt ihn
   der bestehende Zweig aus, und Energy Drain, das einen leeren Aetherflow verlangt (`ActionCheck`), folgt nach den
   beiden Necrotize, zwei Einwebungen später (rund ein GCD). Der Takt verschiebt sich dadurch einmal um diese zwei
-  Einwebungen und bleibt dann, weil Energy Drain und der Demi-Takt dieselben 60 s haben; das Fenster der Demi (15 s)
-  fasst Energy Drain weiter.
+  Einwebungen. Bei 2,50 s GCD bleibt er dann, weil Energy Drain und die Demis dieselben 60 s haben. Mit Zaubertempo werden die Demis kürzer (57 s bei 2,35 s), Energy Drain nicht: Er rückt
+  je Demi um rund 3 s nach hinten und fällt nach wenigen Takten aus ihr heraus; dann geht er zwischen zwei Demis (*Energy Drain auch zwischen zwei Demis*).
 - *Auch gegen einen fremden Buff in Bahamut oder Phoenix:* Läuft dort der Searing Light eines anderen, während Solar und der
   eigene Buff vor dem nächsten Energy Drain zurückkommen, bleibt der Vorrat für Solar: Beide Buffs heben um dieselben 5 %, bei Solar
   kommen die Raidbuffs der übrigen dazu. Sonst fallen die Stapel unter jedem laufenden Searing Light (Konzept 12,
@@ -1756,7 +1781,7 @@ während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem S
   Fenster warten – verschiebt Energy Drain unbegrenzt, etwa über eine Pause; das bedingte Warten, gewählt. Der
   Überlaufschutz rechnet dabei eine Einwebung je Ladung statt einer festen Zwei.
 - *Gegenthesen:* *Kein Defekt* – der Gewinn ist klein, aber der Text von The Balance eindeutig, und das Warten kostet
-  nichts: Energy Drain rückt einmal und hält dann den Takt. *Option falsch* – die Bedingung liest die Abklingzeit der
+  nichts: Der Einsatz rückt einmal um rund einen GCD. *Option falsch* – die Bedingung liest die Abklingzeit der
   Beschwörung, nicht ihr Kommen; kommt sie verspätet, wartete Energy Drain bis in die Demi. Das begrenzt *Das Warten
   endet* auf einen GCD. *Ausgeliefert, und nichts ändert sich* – mit dem Burst automatisch aus, wenn ein anderer
   Beschwörer das Fenster hält, und unter der Stufe von Searing Light.
@@ -1784,8 +1809,8 @@ während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem S
 - *Energy Drain auch zwischen zwei Demis* (A1576): Kommt Energy Drain zurück, während keine Demi steht, und ist die nächste
   weiter als einen GCD entfernt, geht es sofort (`SMN_Reborn.EnergyDrainBetweenDemis`), Energy Siphon vor einer Gruppe
   ebenso. Upstream lässt beide nur in einer Demi zu.
-  *Warum:* Fällt Energy Drain einmal spät in der Demi, etwa 10 s nach ihrem Beginn, ist es 60 s danach erst bereit, wenn die
-  folgende Demi schon vorbei ist, und wartet auf die übernächste. In den beiden Fällen gegen Necron waren das 43 s mit leerer
+  *Warum:* Die Demis folgen bei 2,35 s GCD alle 57 s, Energy Drain alle 60 s. Fiel er 10 s nach dem Beginn einer Demi, ist er erst 2 s vor dem Ende der folgenden wieder bereit; nimmt dort eine
+  andere Fähigkeit den Platz, wartet er auf die übernächste, 104 s nach dem letzten Einsatz. Das ist der gemessene Abstand der beiden Fälle gegen Necron: 43 s mit leerer
   Leiste, rund 860 Potenz (0,72 Einsätze zu 200 und zwei Miasma-Nova zu 500).
   *Bilanz:* Stärke: Der Takt von 60 s bleibt, gleich wann der erste Einsatz fiel. Schwäche: Der Einsatz der geraden Minute kann
   nach dem Fenster liegen; dorthin gehen dann die beiden Ladungen der ungeraden Minute, die der Aetherflow dafür aufhebt,
@@ -1820,7 +1845,7 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
 - *Crimson Cyclone:* Das Ziel stand jedes Mal weiter als 3 Yalm, die Voreinstellung der Zyklon-Reichweite. Seine
   Einstellung ist nicht messbar; genutzte Zyklone bis 10,9 Yalm zeigen, dass sie größer sein kann (*Vorbehalt* unter
   „Ifrit vor, solange der Zyklon sofort folgen darf“). Ob jeder Verfall außerhalb seiner Einstellung lag und damit
-  seiner Regel folgte, ist unbelegt; ein Verfall innerhalb kostete 1120 Potenz (Crimson Cyclone und Crimson Strike).
+  seiner Regel folgte, ist unbelegt; ein Verfall innerhalb kostete 320 Potenz (Crimson Cyclone und Crimson Strike, 1120, gegen zwei Ruin III).
 - *Slipstream:* 11-mal mit der Demi, die vorgeht – The Balance:
   „Will I lose a use of a demi-primal by delaying? … Unsure: Do not delay demi-primal." 6-mal mit Ifrit, jedes Mal nach
   Bewegung, die das Wirken von Slipstream abbrach, oft zwischen zwei Gruppen; einmal ohne Folgeaktion.
@@ -1854,17 +1879,18 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
 - *Ifrit vor, solange der Zyklon sofort folgen darf* (Fork-Regel „Summon Ifrit first while Crimson Cyclone can follow",
   ab Werk an, A499). Steht er still und ist das Ziel innerhalb seiner Zyklon-Reichweite, kommt Ifrit vor der
   eingestellten Reihenfolge, nach „Prefer Titan while moving". Grund: Die Gunst endet mit der nächsten Beschwörung, und
-  als letzte Primal verlor Ifrit den Zyklon mit Crimson Strike (1120 Potenz) meist an die Demi.
+  als letzte Primal verlor Ifrit den Zyklon mit Crimson Strike (1120 Potenz, 320 mehr als zwei Füller) meist an die Demi.
   - *Gemessen* (sein ACT-Mitschnitt vom 26.10.2026, Beschwörer, Dungeons; Spielabstand Trefferkreis zu Trefferkreis aus
     dem Radius der Zeile 261, wie RSR ihn prüft): 21 der 22 Verfälle des Zyklons lagen in den 32 Ifrit-Phasen mit der
     Demi danach. In 7 der 22 stand er bei einer früheren Beschwörung derselben Runde höchstens 3 Yalm vom Ziel (gezählt
     mit der Voreinstellung; mit seiner größeren Einstellung mehr), sechsmal bei Garuda. Die 18 Verfälle von Slipstream
     lagen in 11 von 36 Garuda-Phasen mit der Demi danach, sonst in 7 von 33.
-  - *Gerechnet* (`smn_phase_potency.py`, Frage 4) je Runde, in der die Regel greift: +735 Potenz durch den Zyklon, −49
-    durch Slipstream, weil Garuda dann zuletzt kommt; Bilanz +686. An jenem Abend hätte sie in 7 von 33 Runden
+  - *Gerechnet* (`smn_phase_potency.py`, Frage 4) je Runde, in der die Regel greift: rund +210 Potenz durch den Zyklon, −11
+    durch Slipstream, weil Garuda dann zuletzt kommt; Bilanz rund +200. Gerechnet gegen den Füller, der in den freien GCDs der Runde fällt: Zyklon und Schlag (1120) statt zweier Ruin III
+    (800), mal 21 von 32 verlorenen. Ohne diesen Ersatz – im Laufen, wo kein Füller geht – sind es bis +686. An jenem Abend hätte sie in 7 von 33 Runden
     gegriffen.
   - *Nicht unter Searing Light:* Im Rest des Buffs nach der Demi hält Titan mit seinen Sofortzaubern die Webfenster
-    frei; Ifrit wirkt dort zweimal Ruby Rite (2,8 s). Der Vorteil Ifrits in diesem Rest wäre 220 Potenz unter 5 % (Frage
+    frei; Ifrit wirkt dort zweimal Ruby Rite (2,8 s). Der Vorteil Ifrits in diesem Rest wäre bei 2,50 s GCD 220 Potenz unter 5 % (Frage
     2), also elf Potenz.
   - *Nicht mit „Use Crimson Cyclone at any range":* Dann darf der Zyklon immer, und die Reihenfolge verliert ihn nie.
   - *Sicherheit:* unverändert. Der Zyklon springt nur innerhalb der Reichweite, die er selbst einstellt; die Regel
@@ -1872,13 +1898,13 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
   - *Vorbehalt:* Bei einigen genutzten Zyklonen jenes Abends zeigte der Mitschnitt bis 10,9 Yalm Spielabstand; seine
     Einstellung ist also vermutlich größer als die Voreinstellung 3 (nicht messbar). Mit einer größeren Reichweite
     greift die Regel öfter.
-  - *Optionen:* (0) Nullvariante: die eingestellte Reihenfolge – Ifrit als letzte verlor den Zyklon in 21 von 22 Fällen
+  - *Optionen:* (0) Nullvariante: die eingestellte Reihenfolge – Ifrit als letzte verlor den Zyklon in 21 von 32 Phasen
     an die Demi. (A) Gebaut: Ifrit vor, wenn er steht und das Ziel in Zyklon-Reichweite liegt, nicht unter Searing
     Light. (B) Ifrit immer zuerst: Garuda käme auch dort zuletzt und verlöre Slipstream an die Demi, wo Ifrit den Zyklon
     nicht sofort wirken könnte. (C) Keine Beschwörung, solange eine Gunst offen ist (Upstreams Schalter, entfernt): 1640
-    Potenz weniger je Runde, wenn das Ziel jenseits der Zyklon-Reichweite steht. *Abwägung im Kampf:* (A) stärkt: +686
+    Potenz weniger je Runde, wenn das Ziel jenseits der Zyklon-Reichweite steht. *Abwägung im Kampf:* (A) stärkt: rund +200
     Potenz je Runde, in der sie greift. Schwäche: Bewegt er sich nach der Beschwörung, fehlt der Zyklon wie ohne Regel.
-    Chance: Mit seiner größeren Zyklon-Reichweite greift sie öfter (*Vorbehalt*). Bedrohung: Slipstream verliert 49 je
+    Chance: Mit seiner größeren Zyklon-Reichweite greift sie öfter (*Vorbehalt*). Bedrohung: Slipstream verliert 11 je
     Runde, weil Garuda dann zuletzt kommt. (0) verliert den Zyklon, (B) Slipstream ohne Gegenwert, (C) ganze Runden. Es
     überwiegt (A).
   - *Gegenthesen* (A499): *Kein Defekt* – widerlegt durch die Messung, Ifrit als letzte verlor den Zyklon meist an die
@@ -1887,7 +1913,7 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
     *Gerechnet*. *Ausgeliefert, und nichts ändert sich* – steht er immer weit, greift die Regel nie und kostet nichts.
 - *Upstreams „Dynamic primal order"* (444388102) *ist entfernt* (A500). Titan in Bewegung und Ifrit am Ziel leisten die
   beiden Fork-Regeln; ihr eigener Rest war „sonst Garuda" und kostete Titan im Rest von Searing Light 1300 gegen 800
-  Potenz unter dem Buff (Frage 2).
+  Potenz unter dem Buff (Frage 2, GCD 2,40 und 2,45 s; bei 2,50 s 1140 gegen 800).
 - *Upstreams „Swiftcast for movement uptime"* bleibt ab Werk aus: Es verbraucht Swiftcast in der Rotation, und seine
   Regel hält Swiftcast für Wiederbelebungen. Eingeschaltet setzt es die übrigen Swiftcast-Optionen der Rotation außer
   Kraft.
@@ -1911,21 +1937,24 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
 Der Mana-Balance-Zweig ist die einzige Stelle im Repo, die zwei Ressourcen
 gegeneinander abwägt statt eine gegen eine Schwelle.
 
-Swiftcast legt `RDM_Reborn` auf Verthunder oder Veraero III, wenn sonst Jolt III hartgewirkt würde, und hält ihn für
-Verraise zurück (Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit“); die Schadensrechnung steht dort,
+Swiftcast bleibt für Verraise bereit. `RDM_Reborn` legt ihn nur dann auf Verthunder oder Veraero III, wenn sonst Jolt III hartgewirkt würde, wenn der Spieler „Use Swiftcast for damage“
+einschaltet (ab Werk aus) oder keine Wiederbelebung möglich ist: allein, unter der Stufe von Verraise oder mit abgeschalteter Wiederbelebung (Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit“); die Schadensrechnung steht dort,
 „Was Swiftcast dem Rotmagier an Schaden bringt, gegen die schnellere Wiederbelebung“.
 
 **Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet** (`RDM_Reborn.EmergencyAbility`, A464; Baustein:
 Konzept 03, „Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet“). Manafication geht, wenn
 Embolden liegt oder in höchstens 5 s bereit ist, und sofort, wenn das Warten darauf vor dem Tod des Ziels einen Einsatz
 kostet. Ausgerichtet bleibt so jede Manafication, bis die letzte vor dem Tod des Bosses ausfiele; die geht dann sofort.
-Modell (A464; Potenzen des Job-Guides, eigenes Embolden +10 %, Kampfdauer 5 bis 15 min gleich verteilt): gegenüber dem
-bloßen Warten +310 Potenz je Kampf bei genauer Zeit bis zum Tod, +135 bis +176 bei 10 bis 30 % Fehler – bei rund 150 000
-Potenz in zehn Minuten 0,1 bis 0,2 %. Stets auf Abklingzeit wären −99: Ohne die Buffs der anderen, die nach seiner
-Spielweise kein tragender Grund sind, gewinnt die Ausrichtung knapp. Eine Fehlvorhersage kostet höchstens den
+Als Einsatz zählt nur, was vor dem Tod des Ziels noch trägt: die drei Schläge und der erste Abschluss (rund 8 s aus den Wiederholzeiten). Zählt schon der Druck, wartet die Regel an der
+falschen Stelle, und der letzte Einsatz geht in den toten Boss.
+*Rechnung* (31.12.2026; Potenzen der Spielblätter, Kombo samt Abschlüssen 3510 gegen Füller zu 400 je 2,5 s, Prefulgence 1200, eigenes Embolden +10 %, Kampfdauer 3 bis 15 min gleich verteilt,
+Prefulgence bis 30 s für Embolden gehalten; Potenz je Kampf gegen bloßes Warten): mit der Zählung ganzer Einsätze +384 bei genauer Zeit bis zum Tod, +177, +113 und +89 bei 10, 20 und
+30 % Fehler; mit der Zählung des Drucks −79 bis +61. Stets auf Abklingzeit −404, ohne gehaltenes Prefulgence −602.
+*Gegen The Balance:* Der Red Mage Basic Guide rät bei unbekanntem Kampfende zur Abklingzeit, weil ein verlorener Einsatz schwerer wiegt. Je Einsatz stimmt das, über die Kampfdauern
+gemittelt nicht: Die zehn Sekunden Vorsprung wachsen mit jedem Einsatz, bis die Kombo ganz neben Embolden liegt. Eine Fehlvorhersage kostet höchstens den
 Embolden-Anteil eines Einsatzes; die Sicherheit berührt die Regel nicht.
 - *Gegenthesen* (A464): *Kein Defekt* – je nach Kampfdauer ging der letzte Einsatz verloren (110 s Abklingzeit gegen
-  120 s von Embolden). *Option falsch* – die Zeit bis zum Tod ist am Kampfende ungenau; im Modell bleibt die Prüfung
+  120 s von Embolden). *Option falsch* – die Zeit bis zum Tod ist am Kampfende ungenau; in der Rechnung bleibt die Prüfung
   auch bei 30 % Fehler vorn. *Ausgeliefert, und nichts ändert sich* – in Kämpfen unter zwei Minuten, gegen Gruppen und
   bei einem Boss, der vor null LP unangreifbar wird, wartet Manafication wie ohne die Prüfung.
 
@@ -1933,7 +1962,8 @@ Embolden-Anteil eines Einsatzes; die Sicherheit berührt die Regel nicht.
 
 Die Nahkampf-Kombo beginnt, sobald beide Mana-Leisten die Schwelle erreichen; die Entfernung entscheidet nur, ob
 Enchanted Riposte das Ziel erreicht (3 Yalm). Nah am Boss beginnt sie an der Schwelle, auf Abstand erst beim Herangehen
-– darum füllen sich die Leisten nur auf Abstand bis 100.
+– darum füllen sich die Leisten nur auf Abstand bis 100. Unter Manafication gilt beides nicht: Die drei Schläge reichen 30 s lang 25 Yalm weit und kosten kein Mana (Job-Guide), die
+Kombo beginnt also auch auf Abstand und unter der Schwelle.
 - *Die Schwelle* (ohne „Attempt to pool …“, ab Werk aus; A1478): Unter Embolden beginnt die Kombo an ihren Kosten, die RSR aus dem
   Aktionsblatt liest (Enchanted Riposte 20, Zwerchhau und Redoublement je 15; je nach Stufe 20, 35 oder 50). Davor wartet sie auf
   Embolden, solange das Mana bis dahin nicht überliefe: Sie beginnt, sobald beide Leisten 100 minus den Zuwachs bis Embolden erreichen,
@@ -1948,7 +1978,7 @@ Enchanted Riposte das Ziel erreicht (3 Yalm). Nah am Boss beginnt sie an der Sch
   griff nie, weil Embolden in seinen ersten 20 s noch läuft. Gemessen am 20.11.2026 mit dieser Fassung: Kombo um
   19:04:57 bei 67|60, 24 s vor Embolden, und um 19:07:11 bei 68|62, 10 s davor; der Rotmagier kam beide Male mit 36|40
   und 26|31 ins Fenster und hatte darunter keine Kombo ohne Manafication. Mit der verbleibenden Zeit wartet die Kombo an
-  denselben Stellen bis 70 beziehungsweise 90 und fällt unter Embolden.
+  denselben Stellen bis 68 beziehungsweise 85 und fällt unter Embolden.
 - *Im Modell* (`redmage_balance_model.py`, Wirktexte 21.11.2026, 39 Fälle aus GCD 2,40 bis 2,50 s und 3 bis 15 min; dazu Läufe mit 5 bis 20 %
   ausgelassener GCDs): Die Schwelle bringt mehr Kombos unter Embolden als die Regel von The Balance (50, in den letzten 15 s 73) – bei
   zehn Minuten 5 statt 3. Gegen die feste Leiter von Upstream (60, 50, 70, 90 an den Grenzen 80, 40 und 15 s) mit der Regel zum Kampfende liegt sie im
@@ -1957,7 +1987,7 @@ Enchanted Riposte das Ziel erreicht (3 Yalm). Nah am Boss beginnt sie an der Sch
   Ohne sie hielt die Kombo Mana für ein Embolden, das nach dem Tod des Ziels kam.
 - *Optionen* (A1478): (0) die feste Leiter – gleich gut bei 2,50 s, aber Zahlen ohne Bezug zu GCD, Embolden und Kosten; (A) der Zuwachs aus dem Wirktext, gewählt;
   (B) den Zuwachs im Kampf messen – mehr Code, und der Fehler, den er behebt, kostet im Modell unter 0,1 %. *Bilanz:* Im Kampf ändert sich
-  wenig: Mehr als 40 s vor Embolden beginnt die Kombo bei 50 statt 60, in den letzten 15 s etwas früher als bei 90. *Schwäche:* Auf Abstand
+  wenig: Mehr als 40 s vor Embolden beginnt die Kombo bei 50 statt 60, zwischen 15 und 6 s davor etwas früher als bei 90, danach später (bis 97). *Schwäche:* Auf Abstand
   kommt die Kombo erst beim Herangehen, wie zuvor.
 - *Gegenthesen* (A966): *Modell zu grob* – Procs als Erwartungswert, keine Strafe für ungleiche Leisten, oGCDs
   ausgelassen; die Frage hängt an der Zahl der Kombos unter Embolden und am Kampfende, und beides bildet es ab. *Zeit
@@ -1985,16 +2015,15 @@ Enchanted Riposte das Ziel erreicht (3 Yalm). Nah am Boss beginnt sie an der Sch
 Die 12 Farbaktionen sind faktisch eine Level-Kette mit sechs parallelen
 Strängen — die breiteste Filler-Struktur im Repo.
 
-**Porträt und letzte Muse warten auf Starry Muse** (`PCT_Reborn.AttackAbility`, A1476). Unter Starry Muse liegen auch die Raidbuffs
-der Gruppe. Ein Porträt (Mog of the Ages 1.000, Retribution of the Madeen 1.100 Potenz) und eine Muse (800) sind dort 5 % und
-den Anteil der Raidbuffs mehr wert als außerhalb. The Balance bereitet beide dafür vor (Basic Guide, Stand Patch 7.4, wörtlich
+**Porträt und letzte Muse warten auf Starry Muse** (`PCT_Reborn.AttackAbility`, A1476). Ein Porträt (Mog of the Ages 1.000, Retribution of the Madeen 1.100 Potenz) und eine Muse (800)
+sind unter Starry Muse 5 % mehr wert als außerhalb, und dort liegen auch die Raidbuffs der Gruppe. The Balance bereitet beide dafür vor (Basic Guide, Stand Patch 7.4, wörtlich
 gelesen 24.12.2026).
 - *Mechanik* (Spielblätter über xivapi, 24.12.2026): Eine Muse lädt in 40 s, drei Ladungen; jede zweite malt ein Porträt.
   Beide Porträts teilen eine Abklingzeit von 30 s: In ein Fenster von 20 s passt eines. Unter Starry Muse malt die Rotation kein
   Motiv, also passt auch höchstens die eine Muse hinein, deren Motiv schon steht. Ein neues Porträt überschreibt das wartende: In 27
   Mitschnitten folgte zweimal Winged Muse auf Fanged Muse ohne Porträt dazwischen, und beide Male kam danach nur Mog of the Ages.
-- *Regel:* Mit „Burst automatically“ und Starry Muse auf der Stufe warten das Porträt und die letzte Ladung der Musen, wenn Starry
-  Muse innerhalb einer Abklingzeit der Porträts zurückkommt. Die Muse geht trotzdem, wenn ihre Ladungen bis dahin voll stünden
+- *Regel:* Mit „Burst automatically“ und Starry Muse auf der Stufe warten das Porträt, wenn Starry
+  Muse innerhalb einer Abklingzeit der Porträts (30 s) zurückkommt, und die letzte Ladung der Musen, wenn sie innerhalb der eigenen Dauer von Starry Muse (20 s) kommt. Die Muse geht trotzdem, wenn ihre Ladungen bis dahin voll stünden
   (Konzept 03, *Ladungen, die voll stehen*). Malt die nächste Muse ein Porträt, geht zuerst das wartende; kann es noch nicht, wartet
   sie, bis ihre Ladungen voll stehen. Fällt der letzte Boss vor dem nächsten Starry Muse, wartet nichts.
 - *Optionen* (`pictomancer_muse_model.py`; Potenz aus Musen und Porträts je zwei Minuten gegen „alles sofort“, Kampfende
@@ -2004,15 +2033,17 @@ gelesen 24.12.2026).
   |---|---|---|---|
   | (A) 30 s / keine | +26 / +5 | +79 / +57 | +131 / +110 |
   | (B) keine / 30 s | +53 / -4 | +160 / +103 | +267 / +210 |
-  | (C) 30 s / 30 s, gebaut | +53 / -4 | +160 / +103 | +267 / +210 |
+  | (C) 30 s / 30 s | +53 / -4 | +160 / +103 | +267 / +210 |
+  | (F) 30 s / 20 s, gewählt | +55 / +9 | +165 / +118 | +274 / +228 |
   | (D) 60 s / 30 s | +66 / -77 | +199 / +56 | +332 / +188 |
   | (E) ohne Frist | -112 / -504 | +5 / -387 | +123 / -269 |
 
   Im Modell ändert die Frist des Porträts neben der der Muse nichts, weil dort das Porträt schon zur wartenden Muse gehört. Sie
   bleibt, weil das nächste Motiv im Kampf später fertig sein kann und das Porträt dann allein steht (Zeile A). (D) bringt mehr, wo das
-  Kampfende bekannt ist, und verliert, wo nicht; bekannt ist es nur am letzten Boss mit gemessener Restzeit.
-- *Bilanz:* In der Gruppe rund 100 bis 270 Potenz je zwei Minuten mehr, allein (5 %) zwischen 0 und 50. *Schwäche:* Endet der Kampf unerkannt
-  während des Wartens, verfallen ein Porträt und eine Muse; die Frist begrenzt das auf die letzten 30 s vor Starry Muse. *Bedrohung:* ein
+  Kampfende bekannt ist, und verliert, wo nicht; bekannt ist es nur am letzten Boss mit gemessener Restzeit. (F) schlägt (C) in jeder Spalte: Eine Muse, die 20 bis 30 s vor
+  Starry Muse kommt, lädt mit ihrer Wiederholzeit von 40 s bis ins Fenster nach, und wer sie hält, verliert sie öfter an ein Kampfende.
+- *Bilanz:* Aus den eigenen 5 % 9 bis 55 Potenz je zwei Minuten mehr, auch bei unerkanntem Kampfende. *Chance:* mit Raidbuffs der Gruppe rund 120 bis 270. *Schwäche:* Endet der Kampf unerkannt
+  während des Wartens, verfallen ein Porträt und eine Muse; die Frist begrenzt das auf die letzten 30 und 20 s vor Starry Muse. *Bedrohung:* ein
   Boss, der verschwindet, bevor Starry Muse fällt; Porträt und Ladung bleiben, verloren geht nur Zeit.
 - *Falsifikation:* *Kein Defekt* – der Takt von 40 s bringt jede dritte Muse von selbst ins Fenster? In 27 Mitschnitten (46-mal ein
   Pictomancer mit Starry Muse, 306 Fenster) lagen 18 bis 23 % der Porträts und 6 bis 21 % der Musen darunter. *Option falsch* – im
@@ -2035,32 +2066,36 @@ unter Starry Muse auf Rainbow Drip, Comet in Black, die Hämmer oder die Farbaus
 Muse auf jeder Stufe in diese 5 s legt; im Fork gab es den Block nur in dieser einen Rotation.
 - *Optionen:* (0) Nullvariante: die Opener-Prioritäten ohne Bedingung (Upstream) – unter Stufe 92 malt RSR unter Starry
   Muse ein Motiv, einen GCD ohne Schaden im Burst. (A) Gebaut: die Prioritäten nur ohne Starry Muse. (B) Keine
-  Opener-Prioritäten: Die ersten 5 s folgten der übrigen Rotation; was das dort ändert, ist nicht hergeleitet. *Abwägung
+  Opener-Prioritäten: Dasselbe Motiv, mit demselben GCD ohne Schaden, fiele nach hinten. Am Boss ab Stufe 92 kommt Starry Muse ohne ihr Motiv nicht, der Burst also um so viel später;
+  im Rudel fehlt die Muse (800 auf die Gruppe) dem Anfang, wo noch alle Gegner leben. Steht die Leinwand, was außerhalb des Kampfs sofort geht, ändert sich nichts. *Abwägung
   im Kampf:* (A) stärkt: Unter Starry Muse fällt der erste GCD auf Schaden. Schwäche: keine benannt. Chance: dieselbe
-  Bedingung wie Upstream in `BeirutaPCT`. Bedrohung: keine für die Sicherheit. (0) verliert einen GCD im Burst, (B) ist
-  nicht gerechnet. Es überwiegt (A).
+  Bedingung wie Upstream in `BeirutaPCT`. Bedrohung: keine für die Sicherheit. (0) verliert einen GCD im Burst, (B)
+  verschiebt ihn oder die Muse. Es überwiegt (A).
 - *Gegenthesen* (A462): *Kein Defekt* – wo die Leinwand im Opener nie leer ist, ändert sich nichts, und die Bedingung
   kostet dort nichts. *Ausgeliefert, und nichts ändert sich* – ab Stufe 92; gewollt.
   *Option falsch:* [Schätzung: Das zurückgehaltene Motiv fällt nach Starry Muse, wo die Rotation es ohnehin malt; ein
   Verlust entsteht nicht, gemessen ist es nicht.]
 
 **Farbe vor dem Überlaufen ausgeben** (`SpendPaint`, A1337):
-- *Regel:* Ab der eingestellten Grenze geht außerhalb des Bursts Comet in Black oder Holy in White, auch wenn mehr Farbe
-  liegt als die Grenze. Unter Starry Muse gibt die Grenze nichts frei. Liegt nach Starry Muse noch Hyperphantasia,
+- *Regel:* Ab der eingestellten Grenze geht außerhalb des Bursts Comet in Black, Holy in White nur, wenn es zwei oder mehr Gegner trifft, auch wenn mehr Farbe
+  liegt als die Grenze. Am einzelnen Gegner geht Holy in White im Laufen („Use HolyInWhite or CometInBlack while moving“). Unter Starry Muse gibt die Grenze nichts frei. Liegt nach Starry Muse noch Hyperphantasia,
   gilt statt der eingestellten Grenze die volle Farbe von fünf.
 - *Mechanik* (xivapi, 23.12.2026): Farbe geht bis fünf; Water in Blue und Thunder in Magenta geben je eine. Holy in White
-  trifft mit 570 Potenz je GCD, die drei Zauber der Reihe im Mittel mit 530. Starry Muse gibt 20 s Schaden und fünf
+  trifft mit 570 Potenz je GCD. Die drei Zauber der Reihe treffen im Mittel mit 530 und füllen dazu die Palette: Nach zwei Umläufen folgen drei subtraktive Zauber (860, 900, 940) und Comet
+  in Black (940), zusammen rund 605 je 2,5 s. Holy in White kostet am einzelnen Ziel also rund 35 Potenz, auch bei voller Farbe (The Balance, Pictomancer Basic Guide: „Holy in White is a very
+  slight DPS loss“); eine überlaufende Farbe ist dort kein Verlust. Ab zwei Zielen bringt es 770. Starry Muse gibt 20 s Schaden und fünf
   Stapel Hyperphantasia für 30 s; Stapel verbraucht nur, wer in seinem Feld steht, und nur dort wirken die Zauber der Reihe
   um 25 % schneller, Holy in White nicht.
 - *Im Kampf:* Unter Starry Muse sind die schnelleren Zauber der Reihe besser als Holy in White. Danach zählt die Farbe
-  wieder wie sonst: Wer die Grenze senkt, um früher Holy in White zu wirken, bekommt mit Stapeln übrig noch bis zu 10 s
-  Aufschub, wie der Text der Einstellung sagt; bei voller Farbe fällt Holy in White trotzdem, sonst verfiele die nächste.
+  wieder wie sonst: Wer die Grenze senkt, um früher Farbe auszugeben, bekommt mit Stapeln übrig noch bis zu 10 s
+  Aufschub, wie der Text der Einstellung sagt; bei voller Farbe fällt sie trotzdem, sonst verfiele vor einer Gruppe die nächste.
 - *Behoben:* Die Prüfung auf genau die eingestellte Zahl griff mit gesenkter Grenze nicht, wenn die Farbe unter Starry
   Muse darüber gestiegen war; danach lief sie bei fünf über, bis Bewegung sie verbrauchte. Je Umlauf der drei Zauber ging
-  eine Farbe verloren.
+  eine Farbe verloren, die Comet in Black oder einer Gruppe fehlte.
 - *Optionen:* (0) Nullvariante: Text und Verhalten widersprechen sich, der Überlauf bleibt. (a) Unter Hyperphantasia nichts
   freigeben: verworfen, bei voller Farbe verfällt bis zum Ende der 30 s eine. (b) Text kürzen: verworfen, der Text
-  bindet. (c) Gewählt: Die Grenze gilt dort nicht, die volle Farbe schon.
+  bindet. (c) Gewählt: Die Grenze gilt dort nicht, die volle Farbe schon. (d) Holy in White am einzelnen Ziel bei voller Farbe: zwei Farben je 28 s zu Holy sind rund 0,9 %
+  weniger Schaden; der Text der Einstellung nennt künftig die zwei Gegner.
 - *Falsifikation:* *Kein Defekt, ab Werk ist die Grenze fünf:* Dort ändert sich nichts, die Einstellung bietet aber eins
   bis vier an. *Option falsch, gesenkte Grenze wirkt mit „ab“ zu oft:* Jeder Einsatz senkt die Farbe um eine, bei der
   Grenze endet es. *Nichts ändert sich:* ab Werk richtig; mit gesenkter Grenze nach jedem Burst.
@@ -2088,16 +2123,15 @@ dieselbe Bauart wie die fünf nach A4a zerlegten Dateien (Konzept 04, „A4a · 
 - *Regel (`BLM_Reborn`, `TryDowntimeMaintenance`, Upstream c79f584a5, 26.11.2026):* Ohne Gegner in Reichweite geht der
   Schwarzmagier in Astral Fire mit Transpose nach Umbral Ice und wirkt dort Umbral Soul, solange Umbral Ice, Herzen oder
   MP nicht voll sind – außerhalb des Kampfs 4 s (Transpose) und 1,5 s (Umbral Soul) nach seiner letzten eigenen Aktion,
-  im Kampf ohne Gegner nach 2,5 s, dort Transpose nur, wo die Feuerphase nichts mehr wert ist (*In der Pause im Kampf*);
+  im Kampf ohne Gegner nach 2,5 s, Transpose jeweils nur, wo die Feuerphase nichts mehr wert ist (*Feuerphase halten*);
   danach nichts mehr bis zum Kampf (A983; die Fassung des Forks in `BLM_Default`, A978
   und A980, entfiel mit dieser Rotation).
 - *Gegenthese 1 (der Pull kommt gerade):* Umbral Soul ist ein GCD; fällt der Pull in ihn, kommt der erste Angriff
   höchstens einen GCD später, aber mit vollen MP und drei Herzen statt eines Eisschritts im Kampf.
-- *Gegenthese 2 (Astral Fire halten):* Kurz vor dem nächsten Rudel wäre Feuer direkt stärker. Außerhalb des Kampfs ist
-  der Abstand zum nächsten Rudel unbekannt; Astral Fire mit leeren MP trägt keinen Feuerzauber, und von Umbral Ice III
-  mit vollen MP ist Feuer einen Fire III entfernt – den die Rotation ohnehin wirkt. Im Kampf trägt das
-  nicht, dort gilt der nächste Punkt.
-- *In der Pause im Kampf* (A1464; `BLM_Reborn.KeepsFirePhase`): Im Kampf gibt Umbral Soul je GCD nur eine Stufe und ein Herz, und
+- *Gegenthese 2 (Astral Fire halten):* Trägt, solange die Feuerphase Flare Star noch erreicht: Astral Fire läuft nicht ab (seit Patch 7.2; Konzept 03, „K6 – Aufbauende Abläufe je Job“), und ihr
+  Rest ist mehr wert als die beste Vorbereitung im Eis, gleich wie lang der Weg zum nächsten Rudel dauert. Außerhalb des Kampfs gilt deshalb dieselbe Bedingung wie in der Pause, ohne
+  Manafont: Umbral Soul füllt dort alles mit einem GCD, und Manafont fehlte sonst dem nächsten Rudel. Ohne erreichbares Flare Star geht Transpose.
+- *Feuerphase halten* (A1464; `BLM_Reborn.KeepsFirePhase`): Im Kampf gibt Umbral Soul je GCD nur eine Stufe und ein Herz, und
   Transpose verwirft die Astral Souls. Er bleibt deshalb in Astral Fire, solange die Feuerphase Flare Star noch erreicht,
   mit Fire IV oder über Flare; unter der Stufe von Flare Star, solange mindestens die halben MP stehen. Ist Manafont bereit, bleibt er
   ebenfalls: Steht noch MP für Despair, geht das nach der Rückkehr und Manafont danach; ist die Leiste leer, geht Manafont schon in der Pause und gibt
@@ -2111,8 +2145,10 @@ dieselbe Bauart wie die fünf nach A4a zerlegten Dateien (Konzept 04, „A4a · 
     500 Potenz. Die Länge der Pause entscheidet deshalb nicht, und ein Modul von BossMod wird dafür nicht gefragt.
   - *Unter Stufe 100* fehlt Flare Star; der Wert fällt von +268 auf −212 und kreuzt null nach drei von sechs Fire IV, bei etwas mehr als der
     halben Leiste.
-  - The Balance deckt beide Hälften (Black Mage Basic Guide, wörtlich gelesen 24.12.2026): „for short downtime you will often just be able to resume your rotation where you left off, even in Astral Fire“; Umbral Soul für mittlere Pausen, und vor
-    der Pause Flare Star erzwingen und die MP leeren.
+  - *Im Rudel* gilt dasselbe: Flare gibt drei Astral Souls, zwei Flare führen zu Flare Star; aus dem Eis geht davor noch ein Feuerzauber.
+  - The Balance trennt nach der Länge der Pause (Black Mage Basic Guide, wörtlich gelesen 24.12.2026): „for short downtime you will often just be able to resume your rotation where you left off, even in Astral Fire“; Umbral Soul für mittlere Pausen, und vor
+    der Pause Flare Star erzwingen und die MP leeren. Volle MP mit drei Herzen nennt sie nach mittleren Pausen „very high value“, auch mitten aus Astral Fire; nach der Rechnung gilt das erst ohne
+    erreichbares Flare Star.
   - *Verworfen:* eine Schwelle nach der Dauer der Pause (ohne Modul unbekannt, und nach der Rechnung ohne Einfluss, solange Flare Star
     erreichbar ist); Transpose sofort statt nach 2,5 s (kurz ohne Gegner in 25 Yalm ist er auch beim Ausweichen).
   - *Preis:* Steht nur noch Despair aus und kehrt der Gegner binnen eines GCDs nach Transpose zurück, kostet das rund 40
@@ -2173,10 +2209,11 @@ hätte später nur einen GCD ersetzt, im Laufen ersetzt er einen leeren oder ein
 Werk aus) bleibt der letzte Stapel dem Laufen: Im Stehen gibt ihn nur der Überlauf, das Kampfende und das Weben von Manafont aus, nicht das Warten auf
 Transpose (A1700).
 
-*Retrace:* Muss er den Kreis verlassen, ist ohne Retrace die Ladung vertan, solange er nicht zurückgeht. Retrace setzt
-ihn unter ihn, sobald er außerhalb steht, ohne die Dauer zurückzusetzen; seine Abklingzeit (40 s) ist kürzer als die von
-Ley Lines und dient nichts anderem. *Schwäche:* Geht er danach an die alte Stelle zurück, steht er wieder außerhalb; der
-Kreis ist dann so verloren wie ohne Retrace. *Überwiegt:* der Gewinn, ein Einsatz kostet nur einen Webplatz.
+*Retrace:* Bleibt er dem Kreis fern, ist ohne Retrace die Ladung vertan. Retrace setzt
+ihn unter ihn, wenn er einen ganzen GCD außerhalb steht, ohne die Dauer (20 s) zurückzusetzen; seine Abklingzeit (40 s) lässt in dieser Dauer kein zweites Versetzen zu und dient nichts anderem.
+*Warum nicht sofort:* Beim kurzen Ausweichen geht er zurück und steht wieder im Kreis; läge der Kreis dann am Ausweichplatz, wäre er erst durch Retrace verloren. The Balance trennt
+ebenso: für kurze Wege zurückgehen oder Between the Lines, Retrace „for a longer duration“. *Preis:* ein GCD ohne die 15 % Tempo, rund 75 Potenz, wo er wirklich fortbleibt; geht er nach
+mehr als einem GCD doch zurück, steht er außerhalb. Das sieht RSR nicht voraus.
 
 *Ley Lines, zweite Ladung (A1603):* Sie bleibt für das Fenster der Gruppe: ein Raidbuff eines anderen liegt auf ihm oder am Ziel
 (`GroupBurstWindow`), oder niemand in der Gruppe bringt einen; dazu die ersten 15 s. „Use all Ley Lines charges on cooldown“ gibt sie sofort frei. Gäbe
@@ -2184,8 +2221,10 @@ sie auch jeder eingeschaltete Burst frei, also immer, fielen beide Ladungen hint
 ihren Text („instead of pooling a charge for raid buffs“). *Verworfen:* Upstreams Fassung (7.5.8.36), die alle Raidbuffs der Gruppe zugleich
 verlangt; sie überlappen nur in 37 % der Burstphasen. *Preis:* Kommt vor dem Ende kein Raidbuff mehr, läge eine Ladung brach; am Ende eines Bosses
 gibt die Regel für Ladungen am Kampfende sie frei (Konzept 03, „K2 – Kampfende: Grundlagen“).
+*Abweichung von The Balance:* Dort geht sie, wo ihre ganze Dauer nutzbar ist, ohne Ausrichtung. Ein Kreis bringt rund 700 Potenz (15 % Tempo über 20 s); unter 5 bis 15 % Raidbuffs sind das
+35 bis 105 mehr, ein verlorener Einsatz kostet 700. Das Warten lohnt also nur, solange die Ladungen dabei nicht voll stehen (Konzept 03, *Ladungen, die voll stehen*).
 
-*Ley Lines:* *Stärke:* der Haste-Kreis fällt, wo The Balance ihn setzt, statt nie. *Schwäche:* muss er den Kreis
+*Ley Lines:* *Stärke:* der Haste-Kreis fällt, beim ersten Mal dort, wo The Balance ihn setzt, statt nie. *Schwäche:* muss er den Kreis
 verlassen, ist die Ladung vertan; das kostet Schaden, keine Sicherheit – RSR hält ihn nicht im Kreis. *Bedrohung:* Ein
 Spieler, der Ley Lines selbst setzt, findet die Ladung verbraucht; dann schaltet er die Einstellung ab.
 *Überwiegt:* der Gewinn; die Sperre bei einem gewirkten Flächenangriff nimmt den häufigsten Fall weg, in dem der Kreis

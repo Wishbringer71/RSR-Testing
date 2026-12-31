@@ -16,7 +16,7 @@ Base class of all Machinist rotations: Heat, Battery and Overheat gauge, ready c
 |---|---|---|
 | AutoCrossbowOutdamagesBlazingShot(int) | Returns whether Auto Crossbow on this many enemies deals more than Blazing Shot (Heat Blast below its level) with the Overheated bonus and the hits its recast cut brings. | beschrieben |
 | Battery | Gets the current Battery level. | 1× bestätigt |
-| BatteryKeptBetweenFights | Whether the Battery has been seen to stay between two fights in the same area (concept 01, "Die Königin auf einer fallenden Gruppe", A591). | 1× bestätigt |
+| BatteryKeptBetweenFights | Whether the Battery has been seen to stay between two fights in the same area (concept 01, "Die Automaton Queen auf einer fallenden Gruppe", A591). | beschrieben |
 | DetonatorPvEReady | = Service.GetAdjustedActionId(ActionID.WildfirePvE) == ActionID.DetonatorPvE | abgeleitet |
 | DisplayBaseStatus() | Draws the Machinist's debug lines: Overheat and robot state with their times, Heat, Battery and whether Detonator and Excavator are ready. | beschrieben |
 | ExcavatorPvEReady | = Service.GetAdjustedActionId(ActionID.ChainSawPvE) == ActionID.ExcavatorPvE | abgeleitet |

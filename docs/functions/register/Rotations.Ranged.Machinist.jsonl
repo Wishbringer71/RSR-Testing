@@ -75,7 +75,7 @@
 {"k":"MachinistRotation","c":"bf725db45c02","x":"Base class of all Machinist rotations: Heat, Battery and Overheat gauge, ready checks, the Battery measurement between fights, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MachinistRotation.AutoCrossbowOutdamagesBlazingShot(int)","c":"aa6436ca3300","t":"af74dc577814","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MachinistRotation.Battery","c":"17c8733bbb18","t":"a271b68e2297","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"MachinistRotation.BatteryKeptBetweenFights","c":"1d843f40e52d","t":"5346053698d6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MachinistRotation.BatteryKeptBetweenFights","c":"1d843f40e52d","t":"30c458faa3ee","w":"session-1711","s":"2026-12-31T22:44Z","v":[]}
 {"k":"MachinistRotation.DetonatorPvEReady","c":"d6a519a21e95","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.DisplayBaseStatus()","c":"7f569f9be5ea","x":"Draws the Machinist's debug lines: Overheat and robot state with their times, Heat, Battery and whether Detonator and Excavator are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MachinistRotation.ExcavatorPvEReady","c":"18441f067010","s":"2026-12-31T18:00Z"}

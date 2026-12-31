@@ -403,5 +403,13 @@
   "attacking this enemy will probably lead to a wipe": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), BossMod/Encounters/AIHints.cs",
   "Kill birds outside of AOEs!": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), BossMod/Modules/Stormblood/Extreme/Ex7Suzaku/Feathers.cs",
   "Cast is vulnerable to stun, but not interrupt": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), BossMod/Modules/RealmReborn/Dungeon/D27SastashaHard/D271Karlabos.cs",
-  "Always try to keep one charge for your 2 minute burst": "The Balance, Astrologian Skills Overview (31.12.2026)"
+  "Always try to keep one charge for your 2 minute burst": "The Balance, Astrologian Skills Overview (31.12.2026)",
+  "this should be your go-to ability for incoming AoE damage": "The Balance, Sage Skills Overview (31.12.2026)",
+  "Avoid using if it forces you or your cohealer to GCD heal.": "The Balance, Scholar Skills Overview (31.12.2026)",
+  "Recitation will not apply to Manifestation and Accession.": "consolegameswiki, Recitation (31.12.2026)",
+  "Harvest Moon when you are able to deal AoE damage with it": "The Balance, Reaper Basic Guide (31.12.2026)",
+  "Dance Partner does stack, so if you’re ever in a situation where you have two Dancers in a dungeon, you should partner each other.": "The Balance, Dancer Basic Guide (31.12.2026)",
+  "Holy in White is a very slight DPS loss": "The Balance, Pictomancer Basic Guide (31.12.2026)",
+  "very high value": "The Balance, Black Mage Basic Guide (31.12.2026)",
+  "for a longer duration": "The Balance, Black Mage Basic Guide (31.12.2026)"
 }

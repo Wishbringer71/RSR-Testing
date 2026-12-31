@@ -720,7 +720,7 @@ public sealed partial class MCH_Reborn : MachinistRotation
 			return false;
 		}
 
-		// Concept 01, "Die Königin auf einer fallenden Gruppe" (A591): once the Battery is seen to stay between fights,
+		// Concept 01, "Die Automaton Queen auf einer fallenden Gruppe" (A591): once the Battery is seen to stay between fights,
 		// the queen keeps her action's time-to-kill lock against the time until the pack falls, and waits out a
 		// predicted pause within it - her Battery then pays in full in the next fight. While that is unknown, she comes
 		// as before: a part beats none.

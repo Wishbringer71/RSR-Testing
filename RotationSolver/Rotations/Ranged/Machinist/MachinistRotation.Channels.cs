@@ -5,7 +5,7 @@ namespace RotationSolver.Rotations.Ranged.Machinist;
 
 public partial class MachinistRotation
 {
-	// Concept 01, "Die Königin auf einer fallenden Gruppe" (A591): whether the Battery stays from the end of one fight
+	// Concept 01, "Die Automaton Queen auf einer fallenden Gruppe" (A591): whether the Battery stays from the end of one fight
 	// to the start of the next in the same area - stated by no text, measured here: null until the first such pair is
 	// seen.
 	private static bool? _batteryKept;
@@ -17,7 +17,7 @@ public partial class MachinistRotation
 	private static uint _batteryArea;
 
 	/// <summary>
-	/// Whether the Battery has been seen to stay between two fights in the same area (concept 01, "Die Königin
+	/// Whether the Battery has been seen to stay between two fights in the same area (concept 01, "Die Automaton Queen
 	/// auf einer fallenden Gruppe", A591). Only then is
 	/// holding the Automaton Queen back from a pack about to fall worth it; while it is unknown, or was seen lost, a part of
 	/// her damage beats none.
