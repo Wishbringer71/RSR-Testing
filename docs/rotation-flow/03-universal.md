@@ -429,6 +429,14 @@ einem anderen Pfad und vor jeder Zielüberschreibung (`ActionTargetInfo.FindComm
 Aktionen ohne Reichweite und Wirkradius, die immer auf dich gehen. Eine Zielart ersetzt die Zielart der Aktion und eine
 Zielüberschreibung, nicht aber „du selbst". Ist das Objektziel nicht erreichbar, sucht RSR wie ohne Befehlsziel.
 
+**Eine geplante Aktion von BossMod verfällt mit ihrem Plan** (Upstream 2b29ec003, A1692). Mit „Let BossModReborn Cooldown Planner actions
+through“ (ab Werk aus) stellt RSR jede Aktion, deren Fenster im Plan offen ist, in die Warteschlange der befohlenen Aktionen. Ändert BossMod
+den Plan, wird er entladen oder schaltest du die Einstellung aus, nimmt RSR die geplanten Aktionen wieder heraus.
+- *Im Kampf:* Der Plan sieht Reflexion bis 20 s vor; der Boss wechselt vorher die Phase, und BossMod plant neu. Ohne die Regel drückte RSR
+  Reflexion trotzdem noch im alten Fenster, und sie fehlte beim nächsten großen Treffer.
+- *Dein eigener Druck bleibt:* Hattest du dieselbe Aktion selbst eingereiht, tritt dein Druck wieder an die Stelle des geplanten, solange er
+  nicht abgelaufen ist.
+
 **Ein abgefangener Tastendruck auf einen Verbündeten behält sein Ziel.** Drückt der Spieler eine freundliche Aktion und
 gibt das Spiel dabei ein Gruppenmitglied oder ihn selbst als Ziel mit, geht der Befehl auf dieses Ziel, wie bei einem
 Makro (`ActionQueueManager.PressedFriendlyTarget`).
