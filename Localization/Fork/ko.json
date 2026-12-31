@@ -2650,7 +2650,7 @@
   "Targets the game ranks as bosses always count as such. Any other counts as one with a longer time to kill than this.": "게임에서 보스로 분류된 대상은 항상 보스로 취급합니다. 그 외의 대상은 예상 처치 시간이 이 값보다 길면 보스로 취급합니다.",
   "Turn back on when you respawn in PvP": "PvP에서 부활하면 다시 켜기",
   "When RSR turned off because you died, it comes back on as it was once you return to the match.\nOff: RSR stays off until you turn it on.": "사망으로 RSR이 꺼졌다면 경기에 복귀했을 때 이전 상태로 다시 켜집니다.\n끔: 직접 켤 때까지 RSR은 꺼져 있습니다.",
-  "In PvP members are always healed: its heals cost no MP and are ready again within seconds.": "PvP에서는 항상 치유합니다. PvP 치유는 MP를 쓰지 않고 몇 초 안에 다시 준비됩니다.",
+  "Between fights only a heal over time without a cooldown goes, and healing spells where HP does not regenerate; in a city nothing.\nIn PvP members are always healed: its heals cost no MP and are ready again within seconds.": "전투 사이에는 재사용 대기시간이 없는 지속 회복만 쓰며, HP가 자연 회복되지 않는 곳에서는 치유 마법도 씁니다. 도시에서는 쓰지 않습니다.\nPvP에서는 항상 치유합니다. PvP 치유는 MP를 쓰지 않고 몇 초 안에 다시 준비됩니다.",
   "In combat, automatic healing stops when the enemies' average time to kill is below this. Not in PvP, where enemies come back.": "전투 중 적의 평균 예상 처치 시간이 이 값보다 짧으면 자동 회복을 멈춥니다. 적이 부활하는 PvP에서는 적용되지 않습니다.",
   "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the better trade.\nOff: RSR attacks it and takes the damage it returns.": "전투 중: 가시, 반격, 반사 효과로 자신의 공격 유형을 되돌려 줄 적은 RSR이 공격하지 않습니다.\n그 효과를 제거하는 기술은 대상으로 삼을 수 있습니다. PvP에서는 처치하거나 이득이 더 큰 공격도 대상으로 삼습니다.\n꺼짐: 그대로 공격하고 되돌아오는 피해를 받습니다.",
   "Use Mineuchi on any target as soon as it is ready": "칼등치기를 사용할 수 있는 즉시 모든 대상에게 사용",

@@ -262,7 +262,8 @@ public readonly partial struct ActionBasicInfo
 	/// for the fight - where enemies can attack, in a duty or the open world, but a heal over time cast as a GCD without a
 	/// recast of its own and paid with MP or nothing, and a barrier or less damage taken while a countdown runs (before the
 	/// pull); in a sanctuary (a city, an inn, a residential area: no enemy attacks there) everything. Not while a member
-	/// carries damage over time or Doom, not in the Crucible, where the familiars carry their losses, and never for an
+	/// carries damage over time or Doom, and where a status turns the regeneration off not for a heal that is a GCD without a
+	/// recast of its own and costs MP (A1647); not in the Crucible, where the familiars carry their losses, and never for an
 	/// action that deals damage.
 	/// </summary>
 	private bool OutOfCombatHealHeld()
@@ -282,8 +283,10 @@ public readonly partial struct ActionBasicInfo
 
 		var danger = !InSanctuary();
 		var plainHealOverTime = danger && IsGeneralGCD && (MPNeed > 0 || _action.Action.PrimaryCostValue == 0) && GrantsHealOverTime();
+		// Nothing fills the party up between two fights there; a cooldown or a gauge would be missing in the pull.
+		var onlyHealingFills = danger && IsGeneralGCD && MPNeed > 0 && care == ActionTooltip.CareKind.Heal && AnyMemberWithoutRegeneration();
 		var beforePull = danger && care is ActionTooltip.CareKind.Protect or ActionTooltip.CareKind.Amplify && Service.CountDownTime > 0f;
-		if (plainHealOverTime || beforePull || AnyMemberDoomed())
+		if (plainHealOverTime || onlyHealingFills || beforePull || AnyMemberDoomed())
 		{
 			return false;
 		}
@@ -304,6 +307,19 @@ public readonly partial struct ActionBasicInfo
 		{
 			var territory = FFXIVClientStructs.FFXIV.Client.Game.UI.TerritoryInfo.Instance();
 			return territory != null && territory->InSanctuary;
+		}
+
+		static bool AnyMemberWithoutRegeneration()
+		{
+			foreach (var member in DataCenter.PartyMembers)
+			{
+				if (StatusHelper.Carries(member, StatusHelper.StopsRegeneration))
+				{
+					return true;
+				}
+			}
+
+			return false;
 		}
 
 		static bool AnyMemberDoomed()

@@ -1403,9 +1403,9 @@ internal partial class Configs
 
 	[Node("healing")]
 	[ConditionBool, UI("Heal party members out of combat",
-		Description = "In PvP members are always healed: its heals cost no MP and are ready again within seconds.",
+		Description = "Between fights only a heal over time without a cooldown goes, and healing spells where HP does not regenerate; in a city nothing.\nIn PvP members are always healed: its heals cost no MP and are ready again within seconds.",
 		Filter = HealingActionCondition, Section = 2)]
-	private static readonly bool _healOutOfCombat = false;
+	private static readonly bool _healOutOfCombat = true;
 
 	[Node("healing")]
 	[ConditionBool, UI("Heal solo instance NPCs (Experimental)", Description = "Only enable as needed.",

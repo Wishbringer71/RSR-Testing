@@ -44925,6 +44925,16 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* Steht ein Mitglied unter Status 1769 mit höchstens zwei GCDs Restzeit unter voller Gesundheit und ist Benediktion bereit, geht sie auf dieses Mitglied; mit mehr Restzeit und ohne Treffer oder Aggro nicht.
 *Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
 
+### A1647 · Heilung außerhalb des Kampfes, wo die Regeneration abgestellt ist (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Gemessen:* Status 1097 (Auto-heal Penalty, 9.999 s) kommt in den 29 Mitschnitten in Pilgrim's Traverse (Steine 71–80, 21 Zeilen) und auf vier Brettern des Crucible vor. Wirktexte mit demselben Inhalt: 1087 und 1419, beide mit Schaden über Zeit und deshalb schon ausgenommen (xivapi v2, Status). Der Code kannte keinen davon.
+*Wirkung ohne Änderung:* Zwischen zwei Kämpfen füllt dort nichts auf; Weißmagier und Astrologe legten nur ihren HoT, Gelehrter und Weiser heilten nicht.
+*Umgesetzt:* `StatusHelper.StopsRegeneration` am Wirktext; außerhalb des Kampfes geht dort jede Heilung, die als GCD ohne eigene Abklingzeit MP kostet. Fähigkeiten und Leisten warten weiter.
+*Voreinstellung:* „Heal party members out of combat“ steht ab Werk an (von Upstream seit 2024 aus). Aus sperrte sie auch den HoT, den seine Vorgabe vom 19.11.2026 nennt; gegen Verschwendung schützt die Sperre aus A915 und A1010. Eine gespeicherte Einstellung bleibt.
+*Vorhersage:* In Pilgrim's Traverse unter Status 1097 wirkt RSR als Heiler außerhalb des Kampfes Cure II, Physick, Diagnosis oder Benefic II auf ein Mitglied unter der Schwelle, wenn die Option an ist; die Spur meldet dort keine gehaltene Heilung dieser vier.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

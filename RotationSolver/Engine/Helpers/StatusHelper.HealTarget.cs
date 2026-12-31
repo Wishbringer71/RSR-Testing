@@ -60,6 +60,20 @@ public static partial class StatusHelper
 		return TextHolds(_holdsInPlace, statusId, InPlaceWording);
 	}
 
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _stopsRegeneration = new();
+
+	private static readonly System.Text.RegularExpressions.Regex NoRegenerationWording = new("HP regeneration (has (also )?stopped|is nullified)",
+		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+	/// <summary>
+	/// Concept 07, "Heilung außerhalb des Kampfes" (A1647): whether this status turns the natural regeneration off, by its own
+	/// text in the English status sheet - the Auto-heal Penalty of deep dungeon floors. A sheet that cannot be read answers no.
+	/// </summary>
+	internal static bool StopsRegeneration(uint statusId)
+	{
+		return TextHolds(_stopsRegeneration, (StatusID)statusId, NoRegenerationWording);
+	}
+
 	private static bool TextHolds(System.Collections.Concurrent.ConcurrentDictionary<uint, bool> known, StatusID statusId,
 		System.Text.RegularExpressions.Regex wording)
 	{

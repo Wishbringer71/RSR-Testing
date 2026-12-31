@@ -2650,7 +2650,7 @@
   "Targets the game ranks as bosses always count as such. Any other counts as one with a longer time to kill than this.": "ゲーム内でボスに分類されるターゲットは常にボスとして扱います。それ以外は、撃破までの時間がこれより長い場合にボスとして扱います。",
   "Turn back on when you respawn in PvP": "PvPで復帰したら再びオンにする",
   "When RSR turned off because you died, it comes back on as it was once you return to the match.\nOff: RSR stays off until you turn it on.": "戦闘不能でRSRがオフになった場合、試合に復帰すると元の状態でオンに戻ります。\nオフ：自分でオンにするまでRSRはオフのままです。",
-  "In PvP members are always healed: its heals cost no MP and are ready again within seconds.": "PvPでは常に回復します。PvPの回復はMPを消費せず、数秒で再使用できます。",
+  "Between fights only a heal over time without a cooldown goes, and healing spells where HP does not regenerate; in a city nothing.\nIn PvP members are always healed: its heals cost no MP and are ready again within seconds.": "戦闘の合間はリキャストのない継続回復のみ、HPが自然回復しない場所では回復魔法も使用します。街中では何もしません。\nPvPでは常に回復します。PvPの回復はMPを消費せず、数秒で再使用できます。",
   "In combat, automatic healing stops when the enemies' average time to kill is below this. Not in PvP, where enemies come back.": "戦闘中、敵の撃破までの平均時間がこれを下回ると、自動回復を止めます。PvPでは敵が復帰するため適用されません。",
   "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the better trade.\nOff: RSR attacks it and takes the damage it returns.": "実戦での動作：スパイク、カウンター、反射によって自分の種類の攻撃を跳ね返す敵を、RSRは攻撃しません。\nそのステータスを消すアクションは使うことがあります。PvPでは、倒せる攻撃や損得で勝る攻撃も対象にします。\nオフ：RSRは攻撃し、跳ね返ったダメージを受けます。",
   "Use Mineuchi on any target as soon as it is ready": "峰打ちを使用可能になり次第、どのターゲットにも使う",

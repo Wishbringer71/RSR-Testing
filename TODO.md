@@ -30,14 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Heilung außerhalb des Kampfes: Regeneration abgestellt · N
-Unter einem Status, der die Regeneration abstellt (Auto-heal Penalty, Status 1097), bleibt ein Mitglied zwischen zwei
-Kämpfen auf dem Stand des letzten; Gelehrter und Weiser heilen dort nach der Regel gar nicht.
-Ort: `BasicCheck`, Sperre der Heilung außerhalb des Kampfes, ihre Ausnahmen.
-Nächster Schritt: nachsehen, in welchen Inhalten der Status vorkommt und ob der Code ihn kennt; die Ausnahme allgemein
-fassen (wo die Regeneration nicht läuft, gilt die Sperre nicht).
-Konzept 07, „Heilung außerhalb des Kampfes“.
-
 ### Klasse 2 vor einem tieferen Mitglied der Klasse 3 · N
 Ein beschossener Tank bei 44 % bekommt die Heilung vor einem Schadensausteiler bei 20 %, den die Vorausschau über der
 kritischen Linie sieht; ein beschossener Schadensausteiler mit der Aggro steht nie in Klasse 2.

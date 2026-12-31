@@ -1910,7 +1910,7 @@
   "Targets the game ranks as bosses always count as such. Any other counts as one with a longer time to kill than this.": "游戏归类为首领的目标始终视为首领。其他目标的击杀时间超过此值时视为首领。",
   "Turn back on when you respawn in PvP": "在PvP中复活后重新开启",
   "When RSR turned off because you died, it comes back on as it was once you return to the match.\nOff: RSR stays off until you turn it on.": "若RSR因你阵亡而关闭，返回对局后会按原状态重新开启。\n关闭：RSR保持关闭，直到你手动开启。",
-  "In PvP members are always healed: its heals cost no MP and are ready again within seconds.": "PvP中始终会治疗：其治疗不消耗MP，数秒内即可再次使用。",
+  "Between fights only a heal over time without a cooldown goes, and healing spells where HP does not regenerate; in a city nothing.\nIn PvP members are always healed: its heals cost no MP and are ready again within seconds.": "战斗间隙只使用无冷却的持续治疗，在HP不会自然恢复的地方也使用治疗魔法；城市中不使用。\nPvP中始终会治疗：其治疗不消耗MP，数秒内即可再次使用。",
   "In combat, automatic healing stops when the enemies' average time to kill is below this. Not in PvP, where enemies come back.": "战斗中，当敌人的平均击杀时间低于此值时停止自动治疗。PvP中敌人会复活，因此不适用。",
   "In a fight: RSR does not attack an enemy whose spikes, counter or reflection would turn your kind of attack back on you.\nAn action that removes that status may still target it, and in PvP a hit that kills or is the better trade.\nOff: RSR attacks it and takes the damage it returns.": "战斗中：如果敌人的尖刺、反击或反射会将你这类攻击的伤害返还给你，RSR 就不攻击它。\n能解除该状态的技能仍可以它为目标。PvP中，能击杀或收益更大的攻击也可以。\n关闭：RSR 照常攻击，并承受返还的伤害。",
   "Use Mineuchi on any target as soon as it is ready": "刀背击打就绪后立即对任意目标使用",

@@ -1735,9 +1735,17 @@ Konzept 25, „PvP: Einschränkungen“):
   gilt, ist offen (TODO, „Pull-Pflege mit Barriere außerhalb des Kampfes: Konzept 02 gegen die Sperre“).
 - *Ausnahmen:* ein Gruppenmitglied, das Schaden über Zeit trägt (`DotOnParty.AnyDot`) oder unter Doom steht – dort sinkt
   die Gesundheit auch ohne Kampf –, und das Crucible, wo die Begleiter ihre Verluste bis zum Ende tragen (Konzept 21,
-  K11). Unberührt: Wiederbelebung und Esuna. Nicht erfasst ist ein Status, der die Regeneration abstellt (Auto-heal Penalty,
-  Status 1097, deutsch „LP-Regeneration unwirksam“): Dort füllt nichts auf, und nach dieser Regel wartet die Heilung
-  dennoch (TODO, „Heilung außerhalb des Kampfes: Regeneration abgestellt“).
+  K11). Unberührt: Wiederbelebung und Esuna.
+- *Wo die Regeneration abgestellt ist* (A1647; `StatusHelper.StopsRegeneration`): Trägt ein Gruppenmitglied einen Status, dessen Wirktext die
+  Regeneration beendet (Auto-heal Penalty, Status 1097, „LP-Regeneration unwirksam“), geht außerhalb des Kampfes auch jede Heilung,
+  die als GCD ohne eigene Abklingzeit wirkt und MP kostet: Cure II, Physick, Diagnosis, Benefic II, Medica, Vercure, Clemency.
+  Der Grund der Sperre, dass 10 % je Tick ohnehin auffüllen, gilt dort nicht. Der Status liegt in seinen Mitschnitten auf Ebenen von Pilgers Pfad (71 bis 80) und in den
+  Kämpfen des Crucible. Fähigkeiten mit Abklingzeit oder Ladungen und Heilungen aus einer Leiste warten weiter: Sie fehlten im nächsten Pull. *Verworfen:* die Sperre
+  dort ganz aufheben – Benediktion und Lilien gingen vor dem Pull auf einen Tank, den einige Cure II ebenso füllen. *Preis:* Ein Job ohne solche Heilung
+  (Nahkämpfer allein in den Tiefen Gewölben) füllt sich auch dort erst im Kampf auf; sein Second Wind heilt dann dasselbe wie davor. *Gegenthese:* Die Wirkzeit hält den
+  Heiler auf, während der Tank weiterläuft – im Lauf geht weiter nur der HoT, und steht der Heiler, kostet die Heilung keinen Schaden, weil kein Gegner da ist.
+- *Die Option „Heal party members out of combat“* öffnet das alles und steht ab Werk an (A1647). Seine Vorgabe nennt „eigene regeneration und ein einfacher hot“; mit der Option aus kommt auch
+  der HoT nicht, und ein Mitglied ohne Regeneration bleibt tief. Die Verschwendung, gegen die sie schützte, verhindert die Sperre. *Preis:* MP für Regena auf ein Mitglied, das die Regeneration in 21 s ebenso füllt.
 - *Spur:* je Aktion und Ort zwischen zwei Kämpfen eine Zeile „out-of-combat heal held: …“, in einer Ruhezone
   „… in a sanctuary no enemy attacks …“ (Namen in der Sprache des Clients). Je Aktion allein verschwiege sie nach einer
   Sperre im offenen Gebiet die in der Stadt (A1034).
