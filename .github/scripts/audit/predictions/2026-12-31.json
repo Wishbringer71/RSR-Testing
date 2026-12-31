@@ -96,5 +96,12 @@
   "kind": "absent",
   "situation": "emergency heal ahead of .+ -> ",
   "match": "emergency heal ahead of .+ -> .+ #(?:3569|16151|16537|16014|24288|24302|7437) "
+ },
+ {
+  "id": "heavenly-shield-against-divine-ruination",
+  "archive": "A1690",
+  "kind": "present",
+  "situation": "by Agrias at",
+  "match": "heavenly shield against #14424"
  }
 ]

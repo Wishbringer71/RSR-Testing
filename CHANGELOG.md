@@ -15,6 +15,11 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: tethers are found
+
+`ObjectHelper.GetAllTethers`, `GetTethersFor`, `GetOutgoingTethers`, `GetIncomingTethers`, `IsTetheredToPlayer` and `IsTetheredToSpecificTarget` read the tethers
+from the game. Before, they looked for members the library does not have, so the lists were always empty and the checks always false.
+
 ## 7.5.8.36+wsh1
 
 ### Changed in RotationSolver: every time the plugin hands out is universal time

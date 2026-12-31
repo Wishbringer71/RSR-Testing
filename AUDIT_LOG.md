@@ -45500,6 +45500,24 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Löschfall:* `claude/fixes-after-7.5.8.33` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
 - *Prüfgrad:* Workflow-Läufe über die API, das Paket am Inhalt; es ist nicht im Spiel geladen. Die Übernahme ist gegen den Release-Text gelesen; am Code nachgesehen sind davon Searing Light, die Schwelle von 25 %, The Blackest Night im Countdown, MappingTheRealm und Escape an den Fenstern, nicht das ganze Dokument.
 
+### A1690 · Verbindungslinien werden gelesen: Himmlischer Schild gegen Göttliche Zerstörung (31.12.2026)
+
+*Anlass:* Beim Beschreiben jeder Funktion (A1691) fiel auf, dass die Abfrage der Verbindungslinien nie eine findet.
+*Ursache:* `ObjectHelper` suchte Quelle, Ziel und Kennung einer Linie über Reflexion unter Membernamen, die `TetherInfo` von ECommons nicht hat (die Bibliothek führt `PairOwner`, `Pair`, `IsSource` und `Param`). Jede Liste blieb leer, jede Frage „sind die beiden verbunden?“ war falsch. Eingeführt von Upstream (5ffd22056, 12.09.2026).
+*Im Kampf:* Der einzige Leser ist die Regel für Agrias in Orbonne. RSR hielt den Himmlischen Schild gegen Göttliche Zerstörung (14424) nie; A1486 nennt ihn als wirksam (C310). Der Verbundene bekam den Treffer ganz.
+*Was gilt:* Die Listen kommen aus der Funktion der Bibliothek; „verbunden“ liest die Linien beider Figuren, weil das Spiel eine Linie nur bei der Figur führt, von der sie ausgeht, und diese hier vom Spieler zu Agrias geht (BossModReborn, `A32AgriasEnums`). Die Rettungsregel für Figuren, die nur Heilung besiegt, liest dieselbe Quelle jetzt über dieselbe Funktion.
+*Gleiche Stellen:* gesucht nach Reflexion auf fremde Typen (`GetMember`, `GetProperty`, `GetField` über den ganzen Baum); keine zweite, die nach geratenen Namen sucht.
+*Falsifikation:* kein Defekt – am Metadatum der Bibliothek widerlegt; Option falsch, die Linie reicht nur in einer Richtung – beide werden gefragt; ausgeliefert, und nichts ändert sich – möglich, wenn der Wirkende seitlich steht, die Spur nennt dann den Winkel.
+*Vorhersage:* `heavenly-shield-against-divine-ruination`: In Orbonne steht bei einer Linie zu Agrias „heavenly shield against #14424“ in `DefenseTrace.log`. Fehlt die Zeile, obwohl die Linie auf dir lag und Agrias 14424 wirkte, wirkt es nicht.
+*Prüfgrad:* statisch am Code, an der Bibliothek und an BossModReborn; Compile. Im Spiel nicht beobachtet.
+
+### A1691 · Dokumentation jeder Funktion mit Stand der Bestätigung und Verzeichnis (31.12.2026)
+
+*Auftrag:* „der code für alle funktionen kann mitunter sehr unübersichtlich sein. daher ist eine gute dokumentation der funktionen notwendig, auf die du dich irgendwann nach mehrfacher bestätigung berufen kannst. diese muss aber auch bei codeänderungen regelmäßig aktualisiert werden. ebenso muss ein index bzw. inhaltsverzeichnis existieren zum nachschlagen. … im vollen kritischen loop mit antithese, swot-analyse, audit, codereview, fehlerbeseitigung. konzeptionierung, planung und umsetzung bis zum plateau.“
+*Ergebnis:* Konzept 27 mit Recherche, Anforderungen, Optionen und SWOT. `FuncDocs.cs` liest jede Funktion und jeden Typ mit dem Compiler; `function_docs.py` führt je Eintrag den Fingerabdruck des Codes, den Verfasser und die Bestätigungen, erzeugt das Verzeichnis unter `docs/functions/` und sperrt im Bau eine fehlende oder veraltete Beschreibung. Texte zu Fork-Dateien stehen als `///` im Code, die zu Upstreams Dateien im Register, damit keine Zeile gegen Upstream gemergt werden muss.
+*Bestand:* 11.073 Einträge; vorher 4.356 aus dem Code ableitbar, 4.126 mit Kommentar, 2.593 ohne Beschreibung; jetzt keiner ohne.
+*Eigener Fehler:* Ein überflüssiger CI-Lauf auf GitHub (53002154000) wurde beim Vorbereiten ausgelöst und abgebrochen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -45964,3 +45982,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C307 | Holmgang, Living Dead, Hallowed Ground und Superbolide fangen einen Treffer ab, den das Spiel schon gemeldet hat (A617, Konzept 09) | Widerrufen in A1638: An sechs Treffern gemessen, lassen Heiliger Boden und Meteoritenfall ihn durch; Holmgang hält ihn (zwei Treffer), Totenerweckung nach ihrem Wirktext |
 | C308 | Steht die Uhr des Addersgall bei drei Stapeln, ist es richtig, dass nichts ausgegeben wird (A203) | Widerrufen in A1650: Die Uhr steht, und jede Sekunde an der Kappe verschiebt alle weiteren Stapel |
 | C309 | Quelling Wave entfernt Needles Out 5145, weil es ein positiver Zustand ist (A588, Konzept 03) | Widerrufen in A1679: Die Spalte des Statusblatts, die bannbare Vorteile nennt, steht dort auf nein, und BossModReborns Modul zum selben Kampf führt nur Blaze Spikes als zu bannen |
+| C310 | Gegen Göttliche Zerstörung setzt RSR bei Verbindung mit Agrias den Himmlischen Schild (A1486) | Widerrufen in A1690: Die Verbindungslinie wurde nie erkannt, der Schild ging gegen dieses Wirken nie |

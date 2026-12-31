@@ -23,6 +23,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static class HealToDefeat
 {
+	/// <summary>
+	/// One friendly figure outside the party that must be healed to full: name, kind, HP when recognised and last seen,
+	/// whether it stands this frame and when its cast ends.
+	/// </summary>
 	private sealed class Figure
 	{
 		public required string Name { get; init; }
@@ -117,6 +121,10 @@ internal static class HealToDefeat
 		UpdateDeadline(list);
 	}
 
+	/// <summary>
+	/// Adds the character to the list if it is a wounded friendly figure to be healed to full, first recognising it as
+	/// one that appeared at 1 HP or tethers a party member. One that heals did nothing to is left out.
+	/// </summary>
 	private static void Observe(IBattleChara chara, List<IBattleChara> list)
 	{
 		if (!IsFriendlyFigure(chara))
@@ -229,25 +237,14 @@ internal static class HealToDefeat
 	}
 
 	/// <summary>The party member a tether of the figure's own reaches, or null.</summary>
-	// Read from its effect list: the game keeps a tether on its
-	// source (Reiryu -> player, tether 1 in BossModReborn's Un2Shinryu).
-	internal static unsafe IBattleChara? TetheredMember(IBattleChara chara)
+	// The game keeps a tether on its source (Reiryu -> player, tether 1 in BossModReborn's Un2Shinryu).
+	internal static IBattleChara? TetheredMember(IBattleChara chara)
 	{
-		var tethers = chara.Struct()->Vfx.Tethers;
-		for (var i = 0; i < tethers.Length; i++)
+		foreach (var member in DataCenter.PartyMembers)
 		{
-			if (tethers[i].Id == 0)
+			if (ObjectHelper.HasTetherTo(chara, member))
 			{
-				continue;
-			}
-
-			ulong target = tethers[i].TargetId;
-			foreach (var member in DataCenter.PartyMembers)
-			{
-				if (member.GameObjectId == target)
-				{
-					return member;
-				}
+				return member;
 			}
 		}
 
@@ -300,6 +297,11 @@ internal static class HealToDefeat
 		}
 	}
 
+	/// <summary>
+	/// Sets the neediest figure and whether the healing so far, in HP per second, will finish all figures before the
+	/// first of their casts ends: Behind if not, InTime if even with a GCD to spare. Both are false without a cast or
+	/// before a GCD of healing or casting.
+	/// </summary>
 	private static void UpdateDeadline(List<IBattleChara> list)
 	{
 		var deadline = float.MaxValue;
@@ -402,6 +404,10 @@ internal static class HealToDefeat
 		}
 	}
 
+	/// <summary>
+	/// Clears the counters and verdicts of the current group of figures; the figures themselves and the refused kinds
+	/// stay.
+	/// </summary>
 	private static void ResetWave()
 	{
 		_waveFigures = 0;
