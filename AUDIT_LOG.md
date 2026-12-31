@@ -41988,7 +41988,7 @@ Tanks. Gelehrter und Weiser strecken jetzt mit. Damit tut die Tank-Option, was i
 
 **Grenzen:** Das Modell führt die LP zwischen den Treffern nicht und nimmt Barrieren mit 8 % an; kein epischer Raid.
 
-*Vorhersage:* `stretched-area-defense-spares-large-hits`.
+*Vorhersage:* `stretched-area-defense-spares-large-hits`. Ausgang 31.12.2026: ein FAIL ohne Fehlverhalten, nicht widerlegt (A1688).
 
 **Prüfgrad:** Messung mit Modell, Compile, Prüfskripte. Im Spiel nicht beobachtet.
 
@@ -43378,7 +43378,7 @@ spart aber nichts mehr ein.
 des Verfahrens entwertet sie ohnehin.
 *Preis:* je Aktion eine Landung mit vollem Schutz, bis der Wert neu bestätigt ist. Ein kleiner Treffer, der nichts Sichtbares von der Barriere nimmt,
 bleibt bis zur Frist offen; fällt die Barriere in dieser Zeit durch einen anderen, zählt sie bei ihm mit.
-*Vorhersage:* `barrier-share-read-after-its-fall`.
+*Vorhersage:* `barrier-share-read-after-its-fall`. Ausgang 31.12.2026: ein FAIL ohne Fehlverhalten, nicht widerlegt (A1688).
 *Prüfgrad:* Mitschnitt gegen Spur je Treffer, Code, Compile; die Behebung im Spiel nicht beobachtet.
 
 ### A1552 · Auswertung des Uploads vom 24.12.2026; Vorhersagen und Spurzeilen berichtigt (24.12.2026)
@@ -45449,6 +45449,38 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Vorhersage:* In `DefenseTrace.log` steht „heal over time waits a weave: … behind …“, wo die Abwehr und eine reine Heilung über Zeit zugleich anstehen; keine Zeile „emergency heal ahead of … ->“
   nennt mehr Refugium oder eine andere reine Heilung über Zeit.
 - *Prüfgrad:* Mitschnitte, Spuren, Wirktexte, Compile, Prüfskripte. Im Spiel nicht beobachtet; keine unabhängige Prüfrunde (für Konzept 07 und 08 sind die Anforderungen unverändert).
+
+### A1688 · Upload vom 31.12.2026: Kämpfe vom 25. bis 31.12.2026 gegen Konzepte und Vorhersagen (31.12.2026)
+
+- *Umfang:* vier Archive, sieben neue Mitschnitte (25. bis 30.12.2026) und eine Spur mit 14 Sitzungen und 12.602 Zeilen (25. bis 31.12.2026); für den 31.12. gibt es nur die Spur.
+  Neuester gespielter Build: 4753f6ab9 (A1603). A1604 bis A1687 liefen in keinem Kampf.
+- *Kämpfe:* Schnitter (The Clyteum, Jagd), Beschwörer (Vault Oneiron, Cenote Ja Ja Gural, Hells' Kier (Extreme), P1T6 Extreme), Maschinist (Shinryu (Unreal), zweimal), sonst Weißmagier
+  in Dungeons, Raids, Allianzraids und Pilgers Pfad.
+- *Behoben:* A1687 (Tod des Tänzers in Sigmascape V3.0).
+- *Tode:* 19, einer davon seiner. Einer der übrigen 18 ist ein Defekt (A1687). Void Ark sieben: sechs durch Einmaltreffer von Sägezahn und Cuchulainn, dazu ein Maschinist einer anderen Gruppe der
+  Allianz. M4 Leichtschwergewicht und Schwergewicht je einer durch mehrere Treffer zugleich auf volle LP, Abyssos zwei (Lodernde Schlange 135.000; Glutfeuer mit Flare), Shinryu (Unreal) einer durch
+  mehrere Meteoreinschläge, Qarn (schwer) zwei, P1T6 einer durch Absturz, Living Memory ein Fremder. Copperbell Mines: der weiterlaufende Tank auf Stufe 20 (Konzept 07).
+- *Sein Tod in Pilgers Pfad (29.12.2026, 15:31:16):* Eine Falle verwandelte ihn für 30 s (Status 4586); so lange lässt das Spiel keine Aktion zu, und die maximalen LP sind halbiert. Baldachin nahm 19.432 bei
+  18.675 LP. RSR setzte Tetragrammaton 0,5 s nach der Todesmeldung. Es gab nichts zu drücken; nur Ausweichen hätte geholfen.
+- *Seine Meldungen vom 25.12.2026:* HoT-Erneuerung: 377 Erneuerungen, keine verlor einen Tick. Gleißender Schein: Seit der Behebung (A1584) legte er ihn nie über den eines anderen; die einzige Überschneidung
+  von seiner Seite stammt vom 25.12.2026, 12:33, aus dem Build davor.
+- *Vorhersagen:* 93 bestätigt, 158 ohne Gelegenheit, 24 nicht im gespielten Build, 7 mit FAIL. Kein FAIL widerlegt eine Regel:
+  - `exception-none`: `ReportedDamage` im Build f22a744f8, seit A1582 behoben. Die Überläufe in `DotPlanner.WatchArrival` stehen in den folgenden Builds bis zur Behebung in A1596; ab 1bee2cfeb keine Ausnahme.
+  - `series-revisions-head`, `crucible-revisions-head`: Der Kopf wurde vor dem Einloggen geschrieben, dort ist die Spielversion noch nicht lesbar (Konzept 13); sie wird bei der ersten Messung nachgelesen.
+  - `stretched-area-defense-spares-large-hits`: Biora mit 41 % am 31.12.2026. Die Halte-Notiz bleibt einen GCD stehen; sie fiel im ersten Augenblick, in dem die Größe noch nicht gelesen war. Vollkommener Ablass
+    und Linderung waren in Abklingzeit, es ging nichts verloren.
+  - `barrier-share-read-after-its-fall`: Todesurteil am 29.12.2026, 16:04:02. Der Tank trug 2 % Barriere, die in derselben Zehntelsekunde ein anderer Treffer aufbrauchte. Der Anteil rundet auf null, der gespeicherte
+    Wert blieb bei 80 %.
+  - `out-of-combat-heal-line-form`, `party-reported-death-seen`: neue Form der Zeile und ein Tod außerhalb der eigenen Gruppe; kein Fehlverhalten.
+- *Stopp-Regel:* sieben Wahlen. An den sieben Mitschnitten bestätigt sich die Rechnung aus A1686: 23 von 24 Wirken mit genug Rest gestoppt, keines von neun mit zu wenig. Atemsequenz wurde als schädlich gelernt und danach
+  zweimal gewählt; der Gegner widerstand. Ein Erfolg nach dem Lernen fehlt weiter (TODO).
+- *Schadensjobs:* leere GCDs beim Maschinisten 0,9 und 1,0 %, Schnitter 0, Beschwörer in Hells' Kier 1,2 %; Fähigkeiten mit langer Abklingzeit höchstens 15 s verspätet über einen Kampf von 583 s.
+- *Leerlauf des Weißmagiers:* 16 Lücken über 2 s ohne GCD; die 9 und 10 s vom 31.12.2026 fallen in „Versuchung“ der Rubinprinzessin, in der das Spiel jede Aktion ablehnt. 178 durch eigenes Gehen abgebrochene Zauber kosteten
+  88 s von 13.930 s Kampf (0,6 %).
+- *Gelernte Tabellen:* 75 Dateien gegen den Stand vom 25.12.2026: nichts weggefallen, kein Wert gesenkt, 9 neue Flächen, 7 neue Tankbuster, 45 neue schädliche Wirken.
+- *Wartende TODO-Punkte:* Keine Zeile zu Todeswand, Treffer ohne Objekt, Limit Break eines Magiers von Hand, PvP oder Crucible; sie warten weiter.
+- *Fehler im Vorgehen:* Eine Werkzeugausgabe zeigte unmaskierte Spielernamen; im Repository steht keiner.
+- *Prüfgrad:* Laufzeitbeobachtung bis Build 4753f6ab9.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
