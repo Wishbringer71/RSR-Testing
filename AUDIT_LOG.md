@@ -45481,7 +45481,11 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Leerlauf des Weißmagiers:* 16 Lücken über 2 s ohne GCD; die 9 und 10 s vom 31.12.2026 (16:02:51 und 16:03:37) liegen im 10-s-Wirken „Versuchung“ der Rubinprinzessin; das Spiel lehnte
   Angriffe in diesem Zustand ab (Meldung 579). 178 durch eigenes Gehen abgebrochene Zauber kosteten
   88 s von 13.930 s Kampf (0,6 %).
-- *Gelernte Tabellen:* 75 Dateien gegen den Stand vom 25.12.2026: nichts weggefallen, kein Wert gesenkt, 9 neue Flächen, 7 neue Tankbuster, 45 neue schädliche Wirken.
+- *Gelernte Tabellen:* 75 Dateien gegen den Stand vom 25.12.2026: nichts weggefallen, kein Wert gesenkt, 9 neue Flächen, 7 neue Tankbuster, 45 neue schädliche Wirken. Die neuen und geänderten Flächen- und Tankbusterwerte
+  sind am Mitschnitt gegengelesen, soweit das Wirken darin steht. Wo der Treffer dort viel kleiner ist (Arm-Hammer 5 % gegen 41 %), hatte eine Barriere ihn geschluckt, und die Spur nennt ihren Anteil.
+  Die Werte aus Kämpfen vom 31.12.2026 sind ohne Mitschnitt nicht gegengelesen. `BestiaryTrace.log` enthält acht Zeilen (Bestiarium geöffnet und geschlossen), kein Befund.
+- *Heilzauber auf die Vorausschau:* 178 von 993 Zeilen nennen eine Vorausschau über der Schwelle. Die 53 Regena passen zur Pflege des Tanks im Pull, die Flächenheilungen zu mehr als zwei Mitgliedern unter der
+  Einzelschwelle oder einem angekündigten Treffer; je Zeile ist der Grund nicht zugeordnet, weil die Spur ihn nicht nennt.
 - *Wartende TODO-Punkte:* Keine Zeile zu Todeswand, Treffer ohne Objekt, Limit Break eines Magiers von Hand, PvP oder Crucible; sie warten weiter.
 - *Fehler im Vorgehen:* Eine Werkzeugausgabe zeigte unmaskierte Spielernamen; im Repository steht keiner.
 - *Prüfgrad:* Laufzeitbeobachtung bis Build 4753f6ab9.
