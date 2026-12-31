@@ -209,8 +209,6 @@ direkt: 102 · nur gelesen: 23 · ungenutzt: 12
 | Drill Cannons | StatusNeed Petrification_1511 | Status Petrification_1511 |
 | Drill Cannons | StatusNeed Petrification_3007 | Status Petrification_3007 |
 | Drill Cannons | StatusNeed Petrification_4445 | Status Petrification_4445 |
-| Eerie Soundwave | StatusNeed CriticalStrikes_1797 | Status CriticalStrikes_1797 |
-| Eerie Soundwave | StatusNeed VulnerabilityDown | Status VulnerabilityDown |
 | Faze | Regel prüft | Sharpened Knife |
 | Goblin Punch | StatusNeed MightyGuard | Mighty Guard |
 | High Voltage | StatusNeed Dropsy_1736 | Aqua Breath |

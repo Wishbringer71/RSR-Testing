@@ -18,7 +18,7 @@ public partial struct ActionTargetInfo
 	/// <summary>
 	/// Concept 03, "Gegner mit Stacheln" (A571, A1335): whether hitting this enemy with this action turns back on the player -
 	/// a status of the enemy counters the action's own kind of attack and the action does not remove it (Quelling Wave on
-	/// Blaze Spikes and Needles Out does). Never for an action without damage.
+	/// Blaze Spikes does). Never for an action without damage.
 	/// </summary>
 	private readonly bool TurnedBackBy(IBattleChara tar)
 	{
@@ -39,11 +39,11 @@ public partial struct ActionTargetInfo
 			return false;
 		}
 
-		var removes = action.Setting.TargetStatusNeed ?? [];
+		var removes = action.Setting.RemovesBenefit;
 		foreach (ref readonly var status in tar.GetStatuses())
 		{
 			if (status.StatusId != 0 && (StatusHelper.CounteredAttacks(status.StatusId) & kinds) != AttackKinds.None
-				&& Array.IndexOf(removes, (StatusID)status.StatusId) < 0)
+				&& !(removes && StatusHelper.IsRemovableBenefit(status.StatusId)))
 			{
 				return true;
 			}
@@ -65,7 +65,8 @@ public partial struct ActionTargetInfo
 			return;
 		}
 
-		var removes = action.Setting.TargetStatusNeed is { Length: > 0 };
+		// Asked for its damage alone, it is an attack like any other: it only gets here when there was nothing to remove.
+		var removes = action.Setting.RemovesBenefit && !skipTargetStatusNeedCheck;
 		var free = removes || !ActionTooltip.StatesDamage(action.ID);
 		if (!free && validTargets.Count > 0)
 		{

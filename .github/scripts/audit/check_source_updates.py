@@ -61,10 +61,15 @@ def load(path=LIST):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def is_full_hash(commit):
+    """A whole commit hash: 40 hex characters, or 64 in a repository of git's SHA-256 object format (PunishXIV/MappingTheRealm)."""
+    return len(commit) in (40, 64) and all(c in "0123456789abcdef" for c in commit.lower())
+
+
 def record(repo, commit, path=LIST):
     # A commit is a whole hash; on 15.11.2026 a second repository name given after the first was stored as its commit,
-    # and on 10.12.2026 a mistyped short hash that no commit has (A1048): only the full 40 characters are taken.
-    if not all(c in "0123456789abcdef" for c in commit.lower()) or len(commit) != 40:
+    # and on 10.12.2026 a mistyped short hash that no commit has (A1048): only a whole hash is taken.
+    if not is_full_hash(commit):
         return False
     data = load(path)
     for entry in data["sources"]:
@@ -127,6 +132,9 @@ def self_test():
         assert not record("t/none", second, listing)
         assert not record("t/moved", "other/repo", listing), "a repository name is no commit"
         assert not record("t/moved", second[:10], listing), "a short hash may be mistyped and is refused"
+        assert record("t/moved", "a1" * 32, listing), "a repository of the SHA-256 object format has 64 characters"
+        for length in (39, 41, 63, 65):
+            assert not record("t/moved", "a" * length, listing), f"{length} characters are no whole hash"
 
     data = load()
     for entry in data["sources"]:
@@ -140,8 +148,8 @@ if __name__ == "__main__":
         self_test()
     elif "--record" in sys.argv:
         repo, commit = option_values(sys.argv, "--record", 2)
-        if not all(c in "0123456789abcdef" for c in commit.lower()) or len(commit) != 40:
-            sys.exit(f"{commit} is not a full commit hash: --record takes all 40 characters")
+        if not is_full_hash(commit):
+            sys.exit(f"{commit} is not a full commit hash: --record takes all 40 characters, or 64 of a SHA-256 repository")
         if not record(repo, commit):
             sys.exit(f"{repo} is not listed in {LIST.name}")
     else:

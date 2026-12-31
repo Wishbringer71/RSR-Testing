@@ -45280,6 +45280,24 @@ sagt das Gegenteil: Aktionen mit kürzerer Abklingzeit gehen weiter. Mit Vorlauf
 *Vorhersage:* In einem Satz nummerierter Gegner steht „kill rule: … - no area: … under your largest hit here“ für eine höhere Nummer, und danach trifft sie keine Fläche des Spielers (ACT-Zeile 22), solange die kleinere lebt.
 *Prüfgrad:* zwei Mitschnitte, Build, Prüfskripte; im Spiel nicht gesehen. Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“.
 
+### A1679 · Welche Vorteile sich bannen lassen, sagt das Statusblatt (31.12.2026)
+
+*Anlass:* `TODO.md`, Occult Dispel im Nordhorn sowie Quelling Wave und Eerie Soundwave: Alle drei Bannaktionen gingen nach Listen von Hand.
+*Befund:* Die im Schema unbenannte Spalte `Unknown8` des Statusblatts trennt bannbare Vorteile von anderen. Sie steht bei 591 von 5850 Zeilen, alle `StatusCategory` 1. „Ja“ steht
+bei allen fünf in FFLogs-Berichten gebannten Status (61, 1706, 2556, 4355, 4539) und bei zehn der elf, die BossModReborn (078172423) als zu bannen führt; „nein“ bei 2550, von dem Upstreams Kommentar
+sagt, ein Kampf lasse es nicht bannen. Die Listen waren in beiden Richtungen falsch: Needles Out 5145 stand seit A588 darin, obwohl das Spiel es nicht entfernt; Ice Spikes 2528, Physical und Magic
+Vulnerability Down 4963 und 4964, Fire Resistance Up 4997 und Life Siphon 4123 der Bretter fehlten (die letzten vier 62-mal in den 29 Mitschnitten).
+*Geändert:* `StatusHelper.IsRemovableBenefit` liest die Spalte; `ActionSetting.RemovesBenefit` ersetzt die Listen der drei Aktionen; `LiftsInvulnerability` ist ein Schalter statt einer Liste, weil
+unter den Zuständen der Unverwundbarkeit nur 4539 bannbar ist. Eine Bannaktion ohne Schaden verlangt, dass Vorteil und Gegner auch den GCD überdauern, den sie kostet. Quelling Wave als reiner Schaden wählt einen
+Gegner mit Stacheln nur noch wie jeder andere Angriff (er ist schon Ziel, kein anderer in Reichweite). Eine Aktion, die nur einen Status am Ziel verlangt, galt dort als Bannaktion; das ist entfallen.
+*Bilanz:* Der Beastmaster nimmt auf den Brettern jeden bannbaren Vorteil und bekommt je Welle 50 TP. Preis: Legt ein Gegner den Vorteil laufend neu an, zahlt der Zeitmagier oder Blaumagier den GCD erneut.
+*Verworfen:* Listen ergänzen (altern mit jedem Inhalt); `CanDispel` (gilt für Esuna); Quelling Wave für den King Ahriman piece öffnen (seine Helfer legen die Unverwundbarkeit an).
+*Hygiene:* `StatusHelper.PhantomDispellable` gehört Upstream und bleibt in Upstreams Fassung stehen, ohne Leser im Plugin; die Löschung brächte bei jedem Sync einen Konflikt.
+*Prüfmittel:* `check_source_updates.py --record` wies den Commit einer Quelle im SHA-256-Format von git ab (64 Zeichen, PunishXIV/MappingTheRealm); es nimmt jetzt 40 oder 64 Zeichen, mit Regressionsfall. Damit aufgenommen:
+MappingTheRealm 7c5dd95 und t3knical/DalamudPlugins 0e3c498, beide gelesen, ohne Bezug zu RSR.
+*Prüfgrad:* Statusblatt, BossMod-Quelltext, FFLogs, Compile; im Spiel nicht beobachtet.
+*Vorhersage:* Auf einem Brett fällt im ACT-Mitschnitt nach einer Quelling Wave auf einen Gegner mit 4963, 4964, 4997, 4123 oder 2528 binnen 1,5 s dessen Zeile 30 (Status ab). Bleibt der Status, liegt die Spalte falsch.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -45743,3 +45761,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C306 | Bewegung spielt für die Wiederbelebung mit Spontaneität keine Rolle; Verraise geht mit zurückgelegtem Swiftcast auch im Laufen (Konzept 11) | Widerrufen in A1628 und A1630: RSR fragte die Wiederbelebung vor dem Druck mit ihrer Wirkzeit, und die Frage scheiterte im Laufen; Verraise verlangte Dualcast. |
 | C307 | Holmgang, Living Dead, Hallowed Ground und Superbolide fangen einen Treffer ab, den das Spiel schon gemeldet hat (A617, Konzept 09) | Widerrufen in A1638: An sechs Treffern gemessen, lassen Heiliger Boden und Meteoritenfall ihn durch; Holmgang hält ihn (zwei Treffer), Totenerweckung nach ihrem Wirktext |
 | C308 | Steht die Uhr des Addersgall bei drei Stapeln, ist es richtig, dass nichts ausgegeben wird (A203) | Widerrufen in A1650: Die Uhr steht, und jede Sekunde an der Kappe verschiebt alle weiteren Stapel |
+| C309 | Quelling Wave entfernt Needles Out 5145, weil es ein positiver Zustand ist (A588, Konzept 03) | Widerrufen in A1679: Die Spalte des Statusblatts, die bannbare Vorteile nennt, steht dort auf nein, und BossModReborns Modul zum selben Kampf führt nur Blaze Spikes als zu bannen |

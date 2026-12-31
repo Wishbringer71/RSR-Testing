@@ -2425,7 +2425,7 @@ Gegner, die irgendeine Art zurückwerfen, sähe Holy Spirit den Gegner weiter nu
 Aktion und die Flächenprüfung lesen diese Liste, der Spott nimmt seine Kandidaten auch aus den Gegnern mit Stacheln.
 
 *Bannen:* Eine Aktion, die genau diesen Zustand entfernt (Quelling Wave des Beastmaster auf Blaze Spikes und
-Needles Out), darf ihn wählen; Bannen geht vor Meiden, weil es die Stacheln für alle beendet. Sie erreicht ihn, obwohl
+Ice Spikes; „Vorteile bannen: welche das Spiel entfernen lässt“), darf ihn wählen; Bannen geht vor Meiden, weil es die Stacheln für alle beendet. Sie erreicht ihn, obwohl
 er nicht in der Gegnerliste steht: Die Prüfung, ob eine Aktion ein Ziel erreicht, lässt einen Gegner mit Stacheln zu,
 wenn die Aktion jeden seiner Zustände entfernt, die ihre eigene Art zurückwerfen (`ActionTargetInfo.TurnedBackBy`);
 trägt er einen weiteren, den sie nicht nennt, träfe dessen Rückwurf sie, und sie wählt ihn nicht. Das
@@ -2465,10 +2465,9 @@ trifft, nennt der Text nicht; sie zählt deshalb für jeden. Statusblatt, xivapi
 *Im Kampf (A588):* Im Drachen-Kampf von Brett 5 legt sich der barbmole piece „Needles Out" an („Damage taken is reduced
 while countering physical attacks"; BossModReborn 27be42256: „reflect with a stacking bleed when attacked"). Das Textmuster
 trifft nicht nur „damage to attackers"; träfe es nur dies, schlüge der Beastmaster ihn weiter und sammelte Blutungen. Er meidet
-ihn, und Quelling Wave darf ihn wählen: Sie „removes one beneficial status from target" (Wirktext 44900), und Needles Out
-ist ein positiver Zustand (`StatusCategory` 1). Sie ist ein Zauber (`AttackType` 5, magisch), der physische Gegenangriff
-trifft dich dabei nicht. *Unbelegt:* ob das Spiel Needles Out wählt, wenn der Gegner mehrere positive Zustände trägt.
-Preis, wenn nicht: eine Quelling Wave mit ihrem Schaden auf ihm statt auf einem anderen Ziel; dein Begleiter folgt deinem
+ihn. Bannen lässt sich Needles Out nicht (A1679, „Vorteile bannen: welche das Spiel entfernen lässt“). Quelling Wave ist ein Zauber (`AttackType` 5,
+magisch), den der physische Gegenangriff nicht trifft; als Schaden geht sie auf ihn nur, wenn er schon dein Ziel ist und kein anderer Gegner in
+Reichweite steht, wie jeder Angriff fremder Art. Grund für die Enge: Dein Begleiter folgt deinem
 Ziel (Brett 1, 05.11.2026: 202 von 221 seiner Treffer auf deinem aktuellen Ziel, nach einem Wechsel binnen 0 bis 1,7 s,
 zweimal 4 bis 6 s) und nimmt in dieser Zeit den Gegenangriff auf seine Schläge.
 
@@ -2575,6 +2574,40 @@ einem mit Schutz vorn gibt es im Ersten Brett (Knochen-Ritter), bei Sophias Demi
 *Preis:* Steht der einzige Gegner bis zum Ende seines Status mit der geschützten Seite zu dir, fallen deine Fähigkeiten bis zu
 20 s später. Sie hätten in dieser Zeit nichts bewirkt.
 
+## Vorteile bannen: welche das Spiel entfernen lässt
+
+*Was gilt (A1679):* Drei Aktionen, die RSR benutzt, nehmen einem Gegner einen Vorteil: Occult Dispel (41622, Zeitmagier in Kreszentia), Quelling Wave
+(44900, Beastmaster) und Eerie Soundwave (18302, Blaumagier). Welche Vorteile sie nehmen, liest RSR je Status aus dem Statusblatt des Clients
+(`StatusHelper.IsRemovableBenefit`), nicht aus einer Liste von Hand. Die Spalte heißt in den Quellen noch `Unknown8`; sie steht bei 591 Zuständen, alle
+der Art „Vorteil“ (`StatusCategory` 1; xivapi v2, 31.12.2026).
+Eine Bannaktion wählt nur einen Gegner, der einen solchen Vorteil trägt, und der muss sie überdauern:
+1. *Macht sie Schaden* (Quelling Wave, dazu 50 TP), genügt es, dass der Vorteil beim Eintreffen noch steht.
+2. *Macht sie keinen* (Occult Dispel, Eerie Soundwave), kostet sie einen GCD Schaden. Dann müssen der Vorteil und der Gegner auch diesen GCD überdauern:
+   Was vorher endet, hat dem Gegner nichts mehr gebracht.
+
+*Im Kampf:* Der Beastmaster nimmt auf den Brettern jeden bannbaren Vorteil statt nur der fünf, die in der Liste standen: Physical Vulnerability Down 4963 und
+Magic Vulnerability Down 4964 (48 s), Fire Resistance Up 4997, Life Siphon 4123 (der Gegner heilt sich mit seinen Treffern) und Ice Spikes 2528 (der Angreifer
+nimmt Schaden und wird langsam). In den 29 eigenen Mitschnitten trugen die Gegner der Bretter die ersten vier zusammen 62-mal. Dazu kommen je Welle 50 TP. Needles Out
+5145 lässt das Spiel nicht entfernen; dort bleibt die Welle, was sie als Schaden ist („Gegner mit Stacheln“).
+
+*Belege für die Spalte:* (1) BossModReborn (078172423, Werkzeugquelle) nennt elf Vorteile als zu bannen; zehn trägt die Spalte, darunter Popoto Skin, Blaze
+Spikes und Ice Spikes der Bretter. Beim Drachen von Brett 5 nennt es Blaze Spikes 5465 zum Bannen und Needles Out im selben Modul nicht, wie die Spalte. (2) Für
+Damage Up 2550 vermerkt Upstreams Kommentar an Quelling Wave, in einem Kampf lasse es sich nicht bannen; die Spalte sagt nein. (3) Occult Dispel
+nahm in öffentlichen FFLogs-Berichten aus beiden Hörnern Invincibility 4539, Magic Damage Up 2556, Evasion Up 1706, Dark Defenses 4355 und Damage Up 61; alle
+fünf trägt die Spalte. Gegen sie spricht nur BossModReborns Hinweis am Eisgolem (Vulnerability Down 2198, Forked Tower: Blood); in sieben Berichten mit dem Golem wirkte niemand
+Occult Dispel auf ihn. Welche der beiden Angaben dort stimmt, ist unbelegt; RSR folgt der Spalte und bannt ihn nicht. Preis, wenn sie dort irrt: Der Golem behält
+den Schutz, wie bisher.
+
+*Nicht nach der Wirkung gewichtet:* RSR fragt nicht, wie viel ein Vorteil dem Gegner bringt, weil kein Blatt den Anteil nennt. Unter den bannbaren schadet genau einer
+seinem Träger, Electrocution 4585 in einem Tiefen Gewölbe; keine der drei Aktionen ist dort zu haben.
+*Verworfen:* die Listen von Hand ergänzen – sie waren in beiden Richtungen falsch (Needles Out zu viel, die fünf oben zu wenig) und altern mit jedem
+Inhalt; die Spalte `CanDispel` lesen – sie sagt, was Esuna einem Verbündeten nimmt, und steht bei 590 der 591 auf nein; Occult Dispel und Eerie Soundwave bei
+jedem Vorteil sofort wirken – ein Gegner, der vor dem nächsten GCD fällt, hätte den GCD umsonst gekostet.
+*Falsifikation:* (1) *Kein Defekt:* widerlegt durch Needles Out und Ice Spikes. (2) *Option falsch, die Spalte meint etwas anderes:* Sie müsste dann an jedem gemessenen
+Vorteil zufällig richtig liegen. (3) *Ausgeliefert, und nichts ändert sich:* Quelling Wave verlangt einen Wellen-Begleiter am Horn; ohne ihn bleibt alles, wie es ist.
+*Preis:* Legt ein Gegner den Vorteil sofort wieder an, bannt RSR ihn wieder. Beim Beastmaster ist das ein Gewinn (350 Potenz und 60 TP gegen 420 Potenz und 9 TP im Mittel der
+Axtkombo), beim Zeitmagier und Blaumagier kostet es den GCD erneut.
+
 ## Unverwundbare Gegner: erkennen und bannen
 
 *Was gilt (A1677):* Ein Gegner, der keinen Schaden nehmen kann, ist kein Ziel für Angriffe; die Gruppe schlägt solange einen anderen. RSR
@@ -2600,19 +2633,18 @@ Windurst mit ihrer eigenen Einstellung; Directional Invincibility 1125 gilt nur 
 Angriffsart.
 
 *Bannen:* Steht ein unverwundbarer Gegner in Reichweite und nimmt eine Aktion ihm jeden Zustand, der ihn unverwundbar macht, darf genau diese
-Aktion ihn wählen (`ActionSetting.LiftsInvulnerability`). Angetragen ist es für Occult Dispel (41622) und Invincibility 4539. Trägt er einen zweiten
-solchen Zustand, den sie nicht nimmt, bleibt er außen vor: Das Bannen öffnete ihn nicht. Im manuellen Modus wählst du das Ziel: Hier wie beim
+Aktion ihn wählen (`ActionSetting.LiftsInvulnerability`). Angetragen ist es für Occult Dispel (41622); unter den
+Zuständen, die unverwundbar machen, lässt das Spiel nur Invincibility 4539 entfernen (31.12.2026). Trägt er einen zweiten solchen Zustand, den sie nicht nimmt, bleibt er außen vor: Das Bannen öffnete ihn nicht. Im manuellen Modus wählst du das Ziel: Hier wie beim
 Bannen von Stacheln ist nur dein Ziel Kandidat.
 *Messung* (öffentliche FFLogs-Berichte aus dem Südhorn, 31.12.2026): Von 38 Einsätzen auf den Guardian Knight fielen 10, während er unverwundbar war; alle 10
 nahmen es ihm binnen 1,5 s. Die übrigen 28 trafen ihn ohne den Zustand und bewirkten nichts. RSR wirkt nur im ersten Fall.
-Weiter entfernt Occult Dispel dort Magic Damage Up 2556, Evasion Up 1706, Dark Defenses 4355 und Damage Up 61; Damage Up 1161 kam nicht vor und bleibt als Eintrag
-von Upstream stehen.
+Weiter entfernt Occult Dispel dort Magic Damage Up 2556, Evasion Up 1706, Dark Defenses 4355 und Damage Up 61.
 *Bilanz:* Occult Dispel ist ein GCD ohne Schaden, ohne Wirkzeit und ohne Kosten. Er öffnet den Ritter für die ganze Gruppe. *Preis:* Wirken zwei
 Zeitmagier zugleich, ist einer der beiden GCDs verloren, einer je Ritter. Nimmt das Spiel den Zustand in einem anderen Kampf nicht, wirkt RSR ihn dort bei
 jedem GCD, solange der Gegner in Reichweite ist; beobachtet ist kein solcher Gegner.
-*Verworfen:* 4539 nur in die Bannliste eintragen – der Ritter fällt vor jeder Zielwahl aus der Gegnerliste, die Aktion fände ihn nie; unverwundbare
-Gegner allgemein für jede Bannaktion öffnen – für Quelling Wave und Eerie Soundwave ist nicht gemessen, was sie nehmen, und auf dem Brett kostete ein
-Fehlgriff den Schlag auf die Helfer.
+*Verworfen:* 4539 nur als bannbar führen – der Ritter fällt vor jeder Zielwahl aus der Gegnerliste, die Aktion fände ihn nie; unverwundbare
+Gegner allgemein für jede Bannaktion öffnen – beim King Ahriman piece legen seine Helfer die Unverwundbarkeit an, solange sie leben
+[Schätzung: sie kommt nach dem Bannen wieder], und jede Quelling Wave auf ihn fehlt gegen die Helfer, die zuerst fallen müssen.
 *Falsifikation:* (1) *Kein Defekt, die Liste reicht:* In 29 eigenen Mitschnitten stand jeder unverwundbare Gegner in der Liste; 4539 und 2207 fehlen
 ihr. (2) *Option falsch, ein Gegner mit dem Symbol ist doch verwundbar:* Alle 23 Texte nennen Schutz vor allem Schaden oder, bei vier Zuständen aus dem
 Spiel der Begleiter, vor einer Art Begleiter; dort greift RSR nicht an. (3) *Ausgeliefert, und nichts ändert sich:* Occult Dispel verlangt Kampf, Stufe 4

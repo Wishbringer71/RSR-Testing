@@ -196,6 +196,10 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Bonus mobs of the Aquapolis are attacked first,** like those of the later treasure dungeons.
 - **Occult Dispel opens the Guardian Knight.** A Phantom Time Mage of level 4 takes his Invincibility off as soon as he is in range; before, RSR never
   used the spell on him.
+- **Dispels take every benefit the game lets them take.** Quelling Wave, Occult Dispel and Eerie Soundwave went by short hand-kept lists. They now ask the
+  game which statuses can be removed. On the Crucible boards a beastmaster with a wavekin familiar also strips Physical and Magic Vulnerability Down, Fire
+  Resistance Up, Life Siphon and Ice Spikes, for 50 TP each. Quelling Wave no longer tries to remove Needles Out, which cannot be removed. Occult Dispel and Eerie
+  Soundwave deal no damage, so they skip a benefit or an enemy that ends within the next weaponskill.
 
 ## Clock change
 - **The night the clocks change no longer breaks timers.** Every delay and "just used" ran on local time, so after the change to

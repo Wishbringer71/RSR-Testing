@@ -195,7 +195,7 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "800931cfa29cff684326b4337be83bf064b68554",
+   "commit": "0e3c49848754eb019789d6efa6dc8e9bf141b592",
    "date": "2026-12-31",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
@@ -261,7 +261,7 @@
   },
   {
    "repo": "PunishXIV/MappingTheRealm",
-   "commit": "ef0706ecf23b1ac6bcceb83d7cdb171d03198e2fb2b03f84f3cbb839b730b881",
+   "commit": "7c5dd95e59cf1b16abc9e6d158a03ef015d8f2ad2f2ac47e71bd58aa114cefdd",
    "date": "2026-12-31",
    "use": "Nachfolger von vnavmesh: Boden unter dem Landepunkt (IPC GetFloor), Konzept 03, A1670"
   },

@@ -947,7 +947,7 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   Buffs (Quelling Wave: Damage Up nach Fanaticism oder Clear Mind, Blaze und Ice Spikes, Popoto Skin),
   Aschen-Begleiter reinigen (Scouring Ash: Gift, Lähmung, Blindheit, Erfrierung, Windburn), Unholde ignorieren
   Rückstoß (Vileskin: Typhoon, Shockwave, Tsunami, Landslip …). Die Rotation setzt jede dieser Fähigkeiten genau dafür
-  ein (`InterruptAbility`, `DispelAbility`, `AntiKnockbackAbility`, Quelling Wave über ihre Statusbedingung). *Regel:*
+  ein (`InterruptAbility`, `DispelAbility`, `AntiKnockbackAbility`, Quelling Wave gegen jeden bannbaren Vorteil). *Regel:*
   Eine Gattung, die BossModReborn für einen Gegner des Bretts nennt (Brett über `XBMContent` →
   `ContentFinderCondition`, wie BossModReborns Gruppe), ist eine Rolle wie der Unterbrecher: nach den Heilern ein
   Begleiter je verlangter Gattung außer den Unholden (*Rückstöße*), in der Reihenfolge, wie viele Gegner des Bretts sie nennen; der Seelen-Begleiter

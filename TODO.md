@@ -96,20 +96,6 @@ Ort: Guard in `TryPvPEmergency`.
 Auflösung: ein ACT-Mitschnitt einer PvP-Partie mit Guard; die Vorhersage steht im Konzept.
 Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
 
-### Occult Crescent: welche Status Occult Dispel im Nordhorn entfernt · N
-
-RSR wirkt Occult Dispel nur auf Gegner mit einem Status aus `StatusHelper.PhantomDispellable`; im Südhorn ist die Liste an
-öffentlichen Mitschnitten gemessen. Trägt ein Gegner im Nordhorn einen anderen entfernbaren Vorteil, behält er ihn.
-Nächster Schritt: dieselbe Messung an öffentlichen Mitschnitten aus dem Nordhorn. Konzept 03, „Unverwundbare Gegner: erkennen und bannen“.
-
-### Beastmaster und Blaumagier: welche Status Quelling Wave und Eerie Soundwave entfernen · N
-
-Beide Aktionen gehen als Bannen nur auf Gegner mit einem Status aus einer von Hand geführten Liste (`ModifyQuellingWavePvE`,
-`ModifyEerieSoundwavePvE`). Trägt ein Gegner einen anderen entfernbaren Vorteil, behält er ihn, und dem Beastmaster fehlen
-50 TP. In 27 Mitschnitten trafen 26 Einsätze von Quelling Wave nie einen Gegner mit einem Vorteil.
-Auflösung: ein ACT-Mitschnitt, in dem eine der beiden einen Gegner mit einem Vorteil trifft.
-Konzept 01, „Brechende Welle“.
-
 ### Energy Field: sperrt der Status auch Zauber · N
 
 RSR hält ab 20 y jede Aktion auf einen Gegner unter Energy Field zurück (`CheckResistance`), auch Zauber; der Statustext

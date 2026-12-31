@@ -705,7 +705,7 @@ public partial class BlueMageRotation
 	{
 		setting.AttackTypeOverride = AttackType.Magic;
 		setting.AspectOverride = Aspect.Unaspected;
-		setting.TargetStatusNeed = [StatusID.VulnerabilityDown, StatusID.CriticalStrikes_1797];
+		setting.RemovesBenefit = true;
 		setting.IsFriendly = false;
 		setting.CreateConfig = () => new ActionConfig()
 		{

@@ -20,6 +20,11 @@ are not reconstructed here.
 `CustomRotation.LastNextGCDChange`, `ActionRec.UsedTime`, `DamageRec.ReceiveTime`, `NextAct.DeadTime`, `TimelineExport.ExportedAt` and every other `DateTime` carry
 UTC. `CustomRotation.SecondsSinceLastNextGCDChange` returns what it did. Compare a time with `DateTime.UtcNow`; the build bans `DateTime.Now`, `DateTime.Today` and `DateTimeOffset.Now`.
 
+### Changed in RotationSolver: a dispel asks the game which benefit can be removed
+
+`OccultDispelPvE`, `QuellingWavePvE` and `EerieSoundwavePvE` go to an enemy carrying a benefit the status sheet marks as removable. They no longer
+carry a `TargetStatusNeed`, and `StatusHelper.PhantomDispellable` is no longer read. `skipTargetStatusNeedCheck` on `CanUse` skips the new condition too.
+
 ### Changed in RotationSolver: a friendly action without a target type goes to the member most in danger
 
 `TargetType.Big`, the default of `ActionSetting.TargetType`, picked the ally with the largest hitbox and then the most HP. For a

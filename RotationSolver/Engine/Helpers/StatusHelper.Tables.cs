@@ -683,7 +683,6 @@ public static partial class StatusHelper
 		StatusID.DarkDefenses,
 		StatusID.MagicDamageUp_2556,
 		StatusID.EvasionUp_1706,
-		StatusID.Invincibility_4539, // the Guardian Knight: 10 of 10 casts took it off (A1677)
 	];
 
 	/// <summary>

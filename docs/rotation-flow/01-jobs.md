@@ -4496,7 +4496,7 @@ endet, bevor der GCD frei wird.
   - *Gezieferpanzer* (Vilekin, etwa Vespula) nur gegen einen Rückstoß, *Läuternde Asche* (Ashkin) nur zum Reinigen.
     *Wolkenstreich* (Cloudkin, etwa Fledermaus) drückt RSR nie („Die 50 Begleiter“, Borrow nach Familie).
   - *Brechende Welle* (Wavekin, etwa Pugil; Status Innerer Wogling, 4606; A558): zuerst gegen ein Ziel mit einer
-    Stärkung, die sie entfernt (+50 TP; die Stacheln, Konzept 03, „Gegner mit Stacheln“). Als Schaden: Sie ist ein
+    Stärkung, die sie entfernt (+50 TP; welche das sind, sagt das Statusblatt: Konzept 03, „Vorteile bannen: welche das Spiel entfernen lässt“). Als Schaden: Sie ist ein
     sofortiger Zauber mit 350 Potenz, +10 TP und 30 Yalm Reichweite und erhält die Kombo (Blatt `Action` 44900,
     `PreservesCombo`); die Axtkombo (Smash Axe, Axeblade Bite, Shieldsplitter) hat Nahkampfreichweite und bringt ab
     Stufe 38 160, 500 und 600 Potenz in drei GCDs, im Mittel 420 und etwa 9 TP je GCD (Wirktexte und Blatt `Action`

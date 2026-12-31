@@ -400,7 +400,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 
 	private readonly bool CheckStatus(IBattleChara battleChara, bool skipStatusProvideCheck, bool skipTargetStatusNeedCheck)
 	{
-		if (battleChara == null)
+		if (battleChara == null || !FindsBenefit(battleChara, skipTargetStatusNeedCheck))
 		{
 			return false;
 		}
