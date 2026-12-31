@@ -83,6 +83,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   nobody to raise. The threshold is 2400 by default now, the cost of a raise, instead of 2000.
 - **A member who receives less healing counts with all he lacks.** Under a status that halves healing, a member at 40% counted
   as 70% for the party heal, and it came later although he needs more. He is left out only where hardly anything arrives.
+- **Benediction for a Doom that only full HP ends.** With `Benediction only as the last resort` on, Benediction waited for a hit and let such a Doom run out.
+  It now goes when the Doom is about to end and he is still not full; before that the other heals do the work. The same goes for the
+  strongest single heals of the other healers.
 - **Esuna for a member who can neither act nor move.** Petrified, stunned or frozen in a fight, he stands in the next attack everyone else
   walks out of. The cleanse now goes before a heal, unless someone is about to die. In 29 recorded sessions 15 of 16 members left petrified
   until the end took such a hit, for half their HP on average; none of the 16 freed earlier did.

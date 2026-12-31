@@ -44907,6 +44907,24 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Preis:* Ging die fremde Reinigung ins Leere, wartet die eigene höchstens einen GCD.
 *Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
 
+### A1645 · Kein Warten auf den fremden Stern, auch für Heiler ohne Lilien (31.12.2026)
+
+*Anlass:* offener Punkt im TODO; gemessen war nur der eigene Weißmagier.
+*Gemessen (29 Mitschnitte, 01.–24.12.2026, Stellar Burst 7440 und Stellar Explosion 7441):* 259 Sterne. Höchstens 2,5 s davor heilte ein anderer Heiler dieselben Mitglieder 15-mal mit einem Flächen-GCD: Weiser 10 (bei 66 gemeinsamen Sternen), Gelehrter 3 (15), Weißmagier 2 (32), zweiter Astrologe 0.
+*Entschieden:* keine Wartebedingung. Die 13 Fälle der Barriereheiler legen einen Schild, den der Stern nicht ersetzt; es bleiben zwei GCDs. Eine Bedingung an jeder Flächenheilung hielte sie vor einem Raidwide in dieser Sekunde zurück.
+*Prüfgrad:* Mitschnitte.
+
+### A1646 · Letzter Ausweg: Verhängnis; unangekündigter Schaden und Untergrenze gemessen (31.12.2026)
+
+*Anlass:* offener Punkt im TODO mit drei Lagen.
+*Verhängnis – Defekt:* `LastResortDeficit` kannte nur Treffer, Aggro und fallenden Verlauf. Ein Verhängnis, das erst volle Gesundheit löst, gab die Vollheilung nicht frei, auch nicht kurz vor seinem Ende. Gemessen: 63 Fälle von Status 1769, meist nach 5 bis 7 s gelöst, einmal nach 11,9 von 15 s; zwei Träger ohne Heilung.
+*Umgesetzt:* `StatusHelper.FullHealingDeadline`; liegt das Ende in der Reichweite des Heil-GCD, fehlt alles bis zur vollen Gesundheit.
+*Unangekündigter Schaden – kein Defekt:* 983 Tiefstände ohne Aggro bei 15 bis 30 %, zehn Tode ein bis vier Sekunden später an einem Treffer ohne Wirkbalken. Die Freigabe widerspräche seiner Vorgabe eines anstehenden Schadensereignisses.
+*Untergrenze je Gebiet – kein Defekt:* Neubeginn am Boss ändert nichts, weil vor dessen erstem Treffer niemand seinetwegen tief steht. Unter 22.296 Treffern ohne Wirkbalken auf Mitglieder ohne Aggro kam einer vor, der über die Untergrenze hinaus unter die kritische Linie führte und nicht auch bei voller Gesundheit tödlich war; ohne Tod.
+*Umfang der Messung:* Aggro ist am letzten Autoangriff (5 s) genähert, die LP am Stand des Treffers.
+*Vorhersage:* Steht ein Mitglied unter Status 1769 mit höchstens zwei GCDs Restzeit unter voller Gesundheit und ist Benediktion bereit, geht sie auf dieses Mitglied; mit mehr Restzeit und ohne Treffer oder Aggro nicht.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

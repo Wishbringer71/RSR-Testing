@@ -386,6 +386,25 @@ public static partial class StatusHelper
 		return Carries(character, static id => EndsWhenFullyHealed(id));
 	}
 
+	/// <summary>
+	/// Seconds until <paramref name="character"/> dies of a status only full HP ends - Doom 1769 and 5473, True Walking Dead -;
+	/// <see cref="float.MaxValue"/> without one (concept 07, "Der letzte Ausweg", A1646).
+	/// </summary>
+	internal static float FullHealingDeadline(IBattleChara character)
+	{
+		var soonest = float.MaxValue;
+		foreach (ref readonly var status in character.GetStatuses())
+		{
+			if (status.StatusId != 0 && status.RemainingTime > 0f && status.RemainingTime < soonest
+				&& EndsWhenFullyHealed(status.StatusId) && EndsInDeath((StatusID)status.StatusId))
+			{
+				soonest = status.RemainingTime;
+			}
+		}
+
+		return soonest;
+	}
+
 	private static ulong _playerOwnedFor;
 
 	private static uint _playerOwnedIn;

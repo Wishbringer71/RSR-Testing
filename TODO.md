@@ -30,21 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Fremder Stern kurz vor dem Platzen: Warten bei Heilern ohne Lilien · N
-Platzt der Stern eines anderen Astrologen binnen eines GCD, kostet die eigene Flächenheilung Astrologe, Gelehrten und
-Weisen einen Schadens-GCD ohne Nutzen; gemessen ist nur der Weißmagier.
-Ort: Regel der eigenen Flächenheilung neben fremdem Stern.
-Nächster Schritt: an Mitschnitten mit diesen Jobs messen; im Loop entscheiden.
-Konzept 07, „Eigene Flächenheilung neben Irdischem Stern oder Makrokosmos eines anderen“.
-
-### Letzter Ausweg und HoT-Regel: Verhängnis, unangekündigter Schaden, Untergrenze je Gebiet · N
-Ein Mitglied unter Verhängnis, das nur volle Gesundheit löst, zeigt keine der Gefahren, die die Vollheilung freigeben;
-der Halt der Vollheilung liest den größten unangekündigten Schaden im Gebiet nicht, den die HoT-Regel liest; deren
-Untergrenze gilt je Gebiet und trägt nicht vom Rudel zum Boss.
-Ort: `LastResortDeficit`, `DoomNeedHealing`, Untergrenze der HoT-Regel.
-Nächster Schritt: alle drei Lagen am Code messen, dann je Lage im Loop entscheiden.
-Konzept 07, „Der letzte Ausweg“ und „Ohne Gefahr trägt der HoT“.
-
 ### Heilung außerhalb des Kampfes: Regeneration abgestellt · N
 Unter einem Status, der die Regeneration abstellt (Auto-heal Penalty, Status 1097), bleibt ein Mitglied zwischen zwei
 Kämpfen auf dem Stand des letzten; Gelehrter und Weiser heilen dort nach der Regel gar nicht.

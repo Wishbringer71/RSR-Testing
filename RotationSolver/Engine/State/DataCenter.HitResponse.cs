@@ -216,6 +216,8 @@ internal static partial class DataCenter
 	/// helper; an unlisted one has no size, and the whole deficit stands (<see cref="LastResortUnlisted"/>; concept 07,
 	/// "Ungelistete Flächenwürfe im letzten Ausweg", A1077). One without an area counts unless it was seen to only aid an
 	/// enemy. A cast that freed the last resort keeps it free for the member until a GCD after its cast bar ends.</para>
+	/// <para>A Doom that only full health ends counts once its end is within the reach of a heal GCD, with all that is missing
+	/// to full health (A1646).</para>
 	/// <para><see cref="LastResortRelied"/> lists every measured hit the member survives by their sum, with the seconds until
 	/// it lands: what a hold rests on, for <see cref="LastResortHeal.NoteHeld"/>. All of them, as any one can be the hit
 	/// that proves larger than its figure (concept 07, "Lernen im Spiel").</para>
@@ -289,6 +291,15 @@ internal static partial class DataCenter
 		}
 
 		var reach = DefaultGCDRemain + DefaultGCDTotal;
+
+		// A Doom only full health ends kills at its end whatever he has left: past the reach of a heal GCD all that is missing
+		// counts (concept 07, "Der letzte Ausweg", A1646).
+		if (StatusHelper.FullHealingDeadline(member) <= reach && member.CurrentHp < member.MaxHp)
+		{
+			deficit = 1f - (member.CurrentHp / (float)member.MaxHp);
+			return true;
+		}
+
 		horizon = Math.Max(horizon, reach);
 		if (raiseWindowLeft >= horizon)
 		{

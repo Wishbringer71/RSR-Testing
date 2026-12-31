@@ -191,6 +191,16 @@ kein Heil-GCD mehr erreicht, Gesundheit fehlt.
   bis zum Ende des Status und brach den Zielupdater hinter dem letzten Ausweg ab: Fortgetragene HoTs, Tankbuster-Zauber,
   Provozieren- und Unterbrechungsziel blieben bis zu einer Sekunde nach jeder Wiederbelebung auf dem Stand davor
   (A1058). Eine Restzeit von 0 heißt hier: Das Fenster endet jetzt.
+- *Verhängnis, das nur volle Gesundheit löst* (A1646; `StatusHelper.FullHealingDeadline`): Es tötet an seinem Ende, gleich wie viel
+  das Mitglied dann hat, solange es nicht voll ist. Der Fehlbetrag ist deshalb alles, was bis zur vollen Gesundheit fehlt, sobald
+  das Ende in die Reichweite des Heil-GCD rückt; bis dahin gehen die übrigen Heilungen, die das Mitglied unter Verhängnis
+  ohnehin als tiefstes sehen. Gelesen am Wirktext (endet erst mit voller Heilung, tötet), nicht an Ids. Gemessen (29 Mitschnitte): 63 Fälle von
+  Status 1769, 15 oder 20 s lang; die Heilung löste ihn meist nach 5 bis 7 s, einmal erst nach 11,9 von 15 s, und zwei Träger ohne jede Heilung standen am Ende bei 5 %. Dort hielte RSR die Benediktion ohne diese
+  Regel bis zum Tod, weil kein Treffer angekündigt ist. Früher freigeben kostete sie in fast allen Fällen ohne Nutzen.
+- *Unangekündigter Schaden zählt nicht* (A1646): Der größte Schaden, der im Gebiet ein Mitglied ohne Aggro traf, gibt die Vollheilung
+  nicht frei. Gemessen: 983-mal fiel ein Mitglied ohne Aggro auf 15 bis 30 %; zehnmal (1 %) starb es ein bis vier Sekunden später an einem Treffer ohne
+  Wirkbalken, zwölfmal an einem mit – den die Regel liest. Mit der Freigabe ginge die Vollheilung 983-mal für diese zehn, von denen mehrere auch an voller Gesundheit
+  gestorben wären, und fehlte beim nächsten Tankbuster. Das entspricht seiner Vorgabe: ein anstehendes Schadensereignis, nicht ein mögliches.
 - *Nicht das Mittel erster Wahl:* Der Weißmagier nimmt Tetragrammaton, wenn es jetzt auf dasselbe Ziel gehen kann und
   seine gemessene Heilmenge (`GetObservedHealPerCast`, kleinster Wert im Gebiet) mehr als das Fehlende deckt – genau das
   Fehlende brächte das Mitglied nur auf die Linie, also in die kritische Klasse –, und zwar sofort, vor Asylum und
@@ -598,7 +608,10 @@ an): Im Kampf außerhalb von PvP ist ein Mitglied dem HoT überlassen, solange a
   binnen eines Serverticks nahm (Effekt-Handler, je Treffer als Anteil seiner maximalen LP, Treffer derselben drei
   Sekunden zusammengezählt). Was ein Mitglied ohne Aggro hier schon traf, kann es unangekündigt wieder treffen – ein
   Flächenzauber ohne Eintrag in der Liste, ein Treffer ohne Zauberleiste, BossModReborn ohne Modul. Ohne eine solche
-  Messung im Gebiet gilt die Regel nicht;
+  Messung im Gebiet gilt die Regel nicht. Die Untergrenze wächst über das ganze Gebiet und beginnt am Boss nicht neu (A1646): Vor dem ersten
+  Treffer des Bosses auf ein Mitglied ohne Aggro steht keines seinetwegen tief, und danach zählt der größere der beiden Werte
+  ohnehin. Was bleibt, ist ein Treffer größer als alles davor: In 29 Mitschnitten kam unter rund 22.300 Treffern ohne Wirkbalken auf Mitglieder ohne Aggro
+  genau einer vor, der ein Mitglied, das er nicht auch von voller Gesundheit getötet hätte, von über der Untergrenze unter die kritische Linie brachte (Pharos Sirius, 57 auf 14 %); niemand starb daran;
 - es trägt kein Verhängnis (`DoomNeedHealing`), das volle Gesundheit verlangt. Ein überlassenes Mitglied zählt für die
   Einzelflaggen nicht (`StateUpdater.ShouldHealSingle`), auch nicht in der Zählung der Einzelschwellen für die
   Flächenheilung (mehr als zwei Mitglieder); die Flächenschwelle verlangt mindestens ein Mitglied unter ihr, das nicht
@@ -2126,14 +2139,15 @@ Astrologen (A1389). Fällt die Gruppe unter die Heilschwelle, heilt es sofort; d
 Heilung voraus, zusammen 59 Aktionen: 35-mal Afflatus Rapture, 20-mal Assize, viermal ein Heilzauber mit Mana.
 
 **Warum kein Warten:**
-- *Ersparnis:* vier Schadens-GCDs in 27 Mitschnitten, gemessen am Weißmagier; für Astrologe, Gelehrten und Weisen, deren
-  Flächenheilung als GCD immer einen Schadens-GCD kostet, ist sie unbelegt. Afflatus Rapture gibt seinen Schaden über Afflatus Misery zurück,
+- *Ersparnis:* vier Schadens-GCDs in 27 Mitschnitten, gemessen am eigenen Weißmagier. Afflatus Rapture gibt seinen Schaden über Afflatus Misery zurück,
   Assize geht ohnehin als Schaden.
 - *Preis:* Die Gruppe steht länger tief, solange der Stern nicht platzt; wann der andere ihn auslöst, ist eine Annahme
   über sein Verhalten. Trifft in dieser Zeit ein Raidwide, fehlt die Heilung.
-- *Gegenposition:* Ein Stern, der binnen eines GCDs von selbst platzt, ist keine Annahme mehr. Dort bringt Warten
-  denselben einen GCD, höchstens viermal in 27 Mitschnitten beim Weißmagier; für die Heiler ohne Lilien ist der Nutzen offen (TODO,
-  „Fremder Stern kurz vor dem Platzen: Warten bei Heilern ohne Lilien“).
+- *Heiler ohne Lilien (A1645):* An allen Heilern in 29 Mitschnitten (01.–24.12.2026, 259 Sterne) ging höchstens 2,5 s vor dem Platzen 15-mal die Flächenheilung eines anderen auf dieselben
+  Mitglieder voraus: Weiser zehnmal bei 66 gemeinsamen Sternen, Gelehrter dreimal bei 15, Weißmagier zweimal bei 32, ein zweiter Astrologe nie. Die dreizehn der Barriereheiler legen einen
+  Schild, der dem nächsten Treffer gilt und den der Stern nicht ersetzt. Es bleiben zwei GCDs in 29 Mitschnitten.
+- *Gegenposition:* Ein Stern, der binnen eines GCDs von selbst platzt, ist keine Annahme mehr. Dort brächte Warten je Fall einen GCD; die Zahlen darüber sind die Obergrenze, weil sie
+  auch die von Hand ausgelösten Sterne enthalten. Dafür trüge jede Flächenheilung eine weitere Bedingung, die bei einem Raidwide in dieser Sekunde eine Heilung zurückhielte.
 
 **Umfang:** Die elf ausgelösten Mikrokosmen melden ihre Heilung nicht im gelesenen Aktionseffekt; ihre Überheilung ist
 unbelegt. Makrokosmos heilt nach dem erlittenen Schaden; die Bilanz oben ändert er nicht, weil das Warten dieselbe
