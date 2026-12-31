@@ -325,18 +325,49 @@ public partial class CustomRotation
 		public void Count(IBattleChara hostile) => Output += HostileOutputPercent(hostile);
 	}
 
-	private struct StatusTally(StatusID[] statuses, float outlasts) : IHostileTally
+	private struct StatusTally(StatusID[] statuses) : IHostileTally
 	{
 		public int Carrying;
 
 		public void Count(IBattleChara hostile)
 		{
 			// Any source counts, as with stuns: what matters is the state of the enemy, not who put it there.
-			if (hostile.HasStatus(false, statuses) && (outlasts <= 0f || !hostile.WillStatusEnd(outlasts, false, statuses)))
+			if (hostile.HasStatus(false, statuses))
 			{
 				Carrying++;
 			}
 		}
+	}
+
+	// Carries the status until the stun would land, and lives long enough to be stunned after it: until the status ends, the
+	// stuns it still takes and the GCD in which they pay for the wait (concept 08, "Wozu die Aussetzbedingungen da sind").
+	private struct OutlivingTally(StatusID[] statuses, float outlasts, float fullStun) : IHostileTally
+	{
+		public int Carrying;
+
+		public void Count(IBattleChara hostile)
+		{
+			if (hostile.HasStatus(false, statuses) && !hostile.WillStatusEnd(outlasts, false, statuses)
+				// No answer yet (NaN) does not count: the stun now is worth more than one that may come too late.
+				&& hostile.GetCorrectedTTK() > hostile.StatusTime(false, statuses) + StunWatch.StunSecondsLeft(hostile, fullStun)
+					+ DataCenter.DefaultGCDTotal)
+			{
+				Carrying++;
+			}
+		}
+	}
+
+	/// <summary>
+	/// As <see cref="SurveyHostileStatus"/>, counting only the enemies that carry the status until
+	/// <paramref name="outlasts"/> seconds from now and outlive it by the stuns they still take,
+	/// <paramref name="fullStun"/> seconds the first.
+	/// </summary>
+	private protected static int SurveyStunnableAfter(float radius, StatusID[] statuses, float outlasts, float fullStun, out int carrying)
+	{
+		var tally = new OutlivingTally(statuses, outlasts, fullStun);
+		var inRange = SurveyHostiles(radius, ref tally);
+		carrying = tally.Carrying;
+		return inRange;
 	}
 
 	/// <summary>
@@ -481,15 +512,8 @@ public partial class CustomRotation
 	/// <param name="carrying">How many hostiles inside the radius carry one.</param>
 	/// <returns>How many hostiles were inside the radius. Zero means the count says nothing.</returns>
 	protected static int SurveyHostileStatus(float radius, StatusID[] statuses, out int carrying)
-		=> SurveyHostileStatus(radius, statuses, 0f, out carrying);
-
-	/// <summary>
-	/// As <see cref="SurveyHostileStatus(float, StatusID[], out int)"/>, counting only a status that still runs
-	/// <paramref name="outlasts"/> seconds from now: for a rule whose action takes effect that much later.
-	/// </summary>
-	private protected static int SurveyHostileStatus(float radius, StatusID[] statuses, float outlasts, out int carrying)
 	{
-		var tally = new StatusTally(statuses, outlasts);
+		var tally = new StatusTally(statuses);
 		var inRange = SurveyHostiles(radius, ref tally);
 		carrying = tally.Carrying;
 		return inRange;

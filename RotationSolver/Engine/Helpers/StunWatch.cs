@@ -340,6 +340,28 @@ public static class StunWatch
 			|| record.Fresh || (!record.Immune && record.Applications < StunsUntilImmune);
 	}
 
+	/// <summary>
+	/// How long the stuns <paramref name="enemy"/> still takes would hold it in sum, the next one at the length the halving gives it.
+	/// </summary>
+	/// <param name="enemy">The enemy.</param>
+	/// <param name="full">The length of the first stun, in seconds.</param>
+	/// <returns>Seconds; zero when none can land any more.</returns>
+	internal static float StunSecondsLeft(IBattleChara enemy, float full)
+	{
+		if (!CanStillBeStunned(enemy))
+		{
+			return 0f;
+		}
+
+		var sum = 0f;
+		for (var used = Applications(enemy); used < StunsUntilImmune; used++)
+		{
+			sum += MathF.ScaleB(full, -used);
+		}
+
+		return sum;
+	}
+
 	/// <summary>Whether a stun has landed on an enemy of <paramref name="enemy"/>'s kind in this session.</summary>
 	/// <param name="enemy">The enemy.</param>
 	/// <returns>True once one landed.</returns>

@@ -45036,6 +45036,17 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Folge:* Regel bleibt; Konzept 08, „Ein einziger Einschub genügt“, nennt die Fälle getrennt und die Gegenprobe.
 *Prüfgrad:* Modell und Mitschnitte.
 
+### A1658 · Sanctus wartet unter Verlangsamung nur noch, wenn das Rudel sie überlebt (31.12.2026)
+
+*Lage:* Die Rückhaltung (A90, A178) hielt Sanctus, solange mehr als die Hälfte des Rudels Gemach trug. Für Reprisal war die Bilanz gerechnet und das Warten verworfen, für die Verlangsamung nicht.
+*Gemessen (29 Mitschnitte, 50 Rudel ab drei Gegnern, 240 Gegner):* Restleben ab Beginn der Verlangsamung im Median 19,9 s, 10. bis 90. Perzentil 7,9 bis 35,1 s; 67 % leben länger als 15 s, 35 % länger als 25 s.
+*Gerechnet:* `stun_coverage.py --slow`: Warten lohnt ab rund 25 s Restleben (+0,9 s vollen Schadens je Gegner ab 26 s), darunter kostet es bis 6,7 s. An den 50 Rudeln Zug um Zug mit nachgebildeter Restzeitschätzung simuliert: sofort 5,36, immer halten 2,94, mit Überlebensbedingung 5,34 s je Gegner; Zuschlag von 3 bis 20 s ändert höchstens 0,15 s, ein Orakel mit dem wahren Tod kommt auf 5,34.
+*Umgesetzt:* Als verlangsamt zählt nur, wer Rest der Verlangsamung, verbleibende Betäubungssekunden (`StunWatch.StunSecondsLeft`) und einen GCD überlebt; unbekannte Restzeit zählt nicht. Das folgt aus seiner Bedingung über allem (A90): Ausgesetzt wird nur, solange die Gegner noch betäubt werden können. Einstellungstext und Übersetzungen nachgezogen; die ungenutzte Fassung von `SurveyHostileStatus` mit Restzeit entfernt.
+*Deckel 300 in seiner Konfiguration:* hebt die Rückhaltung ab vier Gegnern weiter auf; das kostet nur bei zähen Rudeln (rund 0,9 s je Gegner). Keine Vorlage nötig: Der Wert ist seine Wahl, und die Regel ohne ihn ist jetzt gleich gut.
+*Falsifikation:* kein Defekt – widerlegt durch die Messung; Option falsch, weil die Schätzung früh im Pull irrt – die Simulation benutzt sie; ausgeliefert ohne Änderung – bei Deckel 300 ab vier Gegnern, sonst fällt Sanctus sichtbar früher.
+*Vorhersage:* `DefenseTrace.log`: „Holy and the slow: held - pack slowed“ nur in Rudeln, die ab da noch über 20 s stehen.
+*Prüfgrad:* Mitschnitte, Simulation, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

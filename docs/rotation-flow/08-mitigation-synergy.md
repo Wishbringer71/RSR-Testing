@@ -3063,6 +3063,20 @@ Wirkens. *Preis:* Landet eine Betäubung früher als zuletzt gemessen, fallen bi
 Verlangsamung. In der anderen Richtung: Gemessen ist die kürzeste Landung; die übrigen Gegner des Rudels landen später (im
 Median 0,53 s zwischen dem ersten und dem letzten eines Wurfs) und treffen so lange mit vollem Schadensstrom.
 
+**Dritte Bedingung: Die Gegner müssen die Verlangsamung überleben** (A1658). Wer vorher stirbt, kann danach nicht mehr betäubt werden; für ihn gilt die Bedingung über allem. Als verlangsamt zählt ein Gegner für
+die Rückhaltung nur, wenn seine berechnete Restlebenszeit (`GetCorrectedTTK`) länger ist als der Rest der Verlangsamung, die Betäubungssekunden, die er noch annimmt (7 s bei einem frischen, dann 3 und 1 s), und
+ein GCD zusammen. Ist sie noch nicht berechenbar (die ersten drei Sekunden Schaden), zählt er nicht, und Sanctus geht hinaus.
+- *Gemessen* (29 Mitschnitte, 50 Rudel ab drei Gegnern unter Abtausch, 240 Gegner, 31.12.2026): Ab Beginn der Verlangsamung lebt ein Gegner im Median noch 19,9 s; ein Drittel stirbt, bevor sie abläuft, nur 35 %
+  leben länger als 25 s. Eine frische Kette nach 15 s Warten braucht bis etwa 24,5 s, um mehr zu verhindern als sofort begonnen.
+- *Gerechnet an diesen Lebensverläufen,* betäubte Sekunden je Gegner in Sekunden vollen Schadensstroms (Betäubung in der Verlangsamung zählt 1/1,2; dazu der längere Pull, weil der Weißmagier beim Halten rund ein Fünftel seines
+  Schadens verliert): Sanctus sofort 5,4 · immer halten 2,9 · halten mit dieser Bedingung 5,3. Lebt ein Gegner länger als 26 s, bringt das Halten 0,9 s je Gegner.
+- *Im Kampf:* Ein Rudel, das unter dem Burst in 15 bis 20 s fällt, wird sofort betäubt und schlägt den Tank rund 2,5 s je Gegner weniger lang. Ein zähes Rudel wird weiter gestreckt.
+- *Gegenthesen.* (1) „Es ist seine Regel.“ Ihr Zweck ist, die Betäubung für danach aufzuheben; stirbt das Rudel vorher, gibt es kein Danach. (2) „Die Restlebenszeit ist am Anfang eines Pulls zu lang geschätzt.“ Eingerechnet:
+  Die Rechnung benutzt die nachgebildete Schätzung aus den Lebensverläufen, nicht den wahren Tod; Zuschläge von 3 bis 20 s ändern das Ergebnis um höchstens 0,15 s. (3) „Dann halte nie.“ Im Mittel gleich gut, bei zähen Rudeln
+  schlechter, und es striche seine Regel.
+- *Preis:* Über alle 50 Rudel ist das Halten mit dieser Bedingung nicht besser als sofortiger Sanctus; der Gewinn bei zähen Rudeln gleicht die Fehlschätzungen bei den übrigen gerade aus. Die Zahlen je Restleben rechnet
+  `stun_coverage.py --slow`.
+
 *Der Deckel:* Die beiden Eckwerte stammen vom Auftraggeber (300 tragbar, 900 aussichtslos); ein Wert dazwischen ist kein
 Messergebnis. Deckel und Grund, warum er bleibt: „Die Aussetzbedingung ist ein Anteil, mit Schranke“.
 
@@ -3136,9 +3150,8 @@ Kampf nichts brächte:
 - *Dazu verliert das Warten Wirkung:* Die Betäubung ist so viel wert, wie Gegner noch stehen. Fällt in den 15 s einer
   von fünf, trägt die spätere Kette 20 % weniger – doppelt so viel, wie Reprisal nimmt. Stirbt das Rudel vor dem Ende
   der Kette, verfällt der Rest ganz.
-- *Gegenthese:* Dieselbe Rechnung träfe die Verlangsamung. Sie nimmt mit rund 17 % der Angriffsrate mehr als die Hälfte
-  mehr als Reprisal, und das Warten dort ist seine Vorgabe; der Vergleich zeigt, dass Reprisal darunter liegt, nicht
-  dass die Verlangsamung falsch ist.
+- *Gegenthese:* Dieselbe Rechnung trifft die Verlangsamung. Sie nimmt mit rund 17 % der Angriffsrate mehr als die Hälfte
+  mehr als Reprisal; deshalb lohnt das Warten dort, aber nur bei Gegnern, die sie lange genug überleben („Wozu die Aussetzbedingungen da sind“, dritte Bedingung). Unter Reprisal reicht der Gewinn auch dann nicht.
 
 Von 1.480 eigenen Sanctga auf mindestens drei Gegner fielen 237 in ein Rudel, das mehrheitlich Reprisal trug; 132 davon
 legten eine Betäubung an. Das ist gewollt.
@@ -3151,6 +3164,8 @@ eigene Aufgabe: Der **Anteil** sagt, dass der Strom als Ganzes gedrosselt ist un
 Nachzügler; die **Mindestzahl** verhindert, dass ein Rest von zwei Gegnern den Anteil rechnerisch
 erfüllt. Aufgeschoben heißt aufgeschoben, nicht aufgegeben — sobald die Bedingung nicht mehr
 zutrifft, fällt Sanctus wieder.
+
+Gezählt werden nur verlangsamte Gegner, die lange genug leben, um danach noch betäubt zu werden („Wozu die Aussetzbedingungen da sind“, dritte Bedingung).
 
 **Gehalten wird, solange die Bedingung gilt, ohne Ersatzvorbehalt** (A178). Der gehaltene GCD fällt auf
 die DoTs, solange einer fehlt, danach auf Glare. **Preis, im Kampf:** Ab drei Gegnern trifft Sanctus in Summe
@@ -3179,7 +3194,7 @@ Nicht-Minderung über die Angriffsrate umgerechnet (C57).
 
 *Warum sie nicht ganz entfällt:* Sie ist eine gespeicherte Nutzereinstellung. Sie zu entfernen
 verwürfe einen gesetzten Wert – in seiner Konfiguration vom 16.12.2026 steht 300, womit die Rückhaltung ab vier
-Gegnern praktisch nie greift („Was der Kampf über die Betäubbarkeit zeigt“) –, und die Rechnung selbst ist
+Gegnern praktisch nie greift („Was der Kampf über die Betäubbarkeit zeigt“); das kostet nur bei zähen Rudeln, rund 0,9 s Betäubung je Gegner –, und die Rechnung selbst ist
 richtig — falsch war nur, sie über die Gegnerseite entscheiden zu lassen, wo die eigene Seite die
 Frage beantwortet.
 

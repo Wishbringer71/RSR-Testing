@@ -46,14 +46,6 @@ Ort: `HealAheadOfDamage`, Gründe der Vorausschau, Vorlauf.
 Nächster Schritt: je Punkt im Loop Text oder Regel angleichen; die Linie für abweichende Schwellen durchspielen.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### Sanctus wartet unter Verlangsamung: Bilanz und der Deckel in seiner Konfiguration · N
-Die Rechnung, die das Warten für Reflexion verwirft, ist für die Verlangsamung nicht geführt; mit dem gespeicherten
-Deckel von 300 greift das Warten bei ihm ab vier Gegnern praktisch nie.
-Ort: `HoldHolyMaxHostileOutput`, Rückhaltung des Sanctus.
-Nächster Schritt: Bilanz mit denselben Größen rechnen; danach Vorlage an ihn (seine Vorgabe gegen seinen gespeicherten
-Wert), mit Kampfbeispiel.
-Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“.
-
 ### Heiler: welche Flächenbarriere vor welchem Treffer · N
 Weiser, Gelehrter und Weißmagier halten Flächenbarrieren verschiedener Größe; vor einem Treffer geht eine oder gehen alle,
 nie die nach seiner Größe passende.

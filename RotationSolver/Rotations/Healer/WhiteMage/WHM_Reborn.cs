@@ -156,8 +156,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	// replacement guarantee: the held GCDs go to DoTs and then Glare (A178).
 	[RotationConfig(CombatType.PvE, Name = "Hold Holy while the pack is slowed",
 		Tooltip = "In a fight: Holy waits while the pack is already slowed, typically by the tank's Arm's "
-			+ "Length, so its stun is there once the Slow runs out.\nIt goes as soon as anyone would die in the "
-			+ "GCD it costs.\nOff: Holy goes into the slowed pack.")]
+			+ "Length, so its stun is there once the Slow runs out.\nIt goes at once when the pack would not live "
+			+ "to be stunned after it, or anyone would die in the GCD it costs.\nOff: Holy goes into the slowed pack.")]
 	public bool HoldHolyWhilePackSlowed { get; set; } = true;
 
 	[Range(2, 8, ConfigUnitType.None, 1)]

@@ -102,6 +102,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   saved this setting as off, it stays off.
 - **PvP: one light hit no longer triggers Guard.** The look-ahead behind Guard, Recuperate and the heal thresholds now reacts to repeated hits, or
   to one that would leave you to be healed if it came again, as it already does in PvE.
+- **White Mage: Holy goes into a slowed pack that will not outlive the slow.** "Hold Holy while the pack is slowed" now counts only enemies that live long
+  enough to be stunned afterwards. In 50 recorded pulls half the enemies were dead 20 seconds after Arm's Length, and waiting lost almost half
+  of what the stun prevents. A pack that stands longer is still kept waiting.
 - **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there
   loses stacks for good. In a fight Druochole now goes out as soon as three stand: on the most hurt member, or on yourself while
   you are short of MP. Before an announced area attack it waits until the hit has landed.

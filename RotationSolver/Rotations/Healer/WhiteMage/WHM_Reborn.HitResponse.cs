@@ -62,19 +62,22 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		// Counted at the moment the stun would land, not now: it comes more than two seconds after the cast
 		// ends, so a Holy begun in the slow's last seconds stuns right behind it (concept 08, A1267).
-		var inRange = SurveyHostileStatus(radius, StatusHelper.SlowStatus, HolyStunLandsIn(holy), out var slowed);
+		// And only enemies that outlive the slow by the stuns they still take: a pack that dies in it is never stunned at all
+		// (measured in 50 slowed packs: half the enemies were dead 20 s after the slow began, A1658).
+		var inRange = SurveyStunnableAfter(radius, StatusHelper.SlowStatus, HolyStunLandsIn(holy),
+			DefensiveValues.DurationOf(holy.ID), out var slowed);
 
 		// Nothing in radius says nothing at all - not "no slow".
 		if (inRange == 0 || slowed < HoldHolyMinSlowedHostiles)
 		{
-			return HoldForSlow("not held - too few slowed in radius when the stun lands", false);
+			return HoldForSlow("not held - too few slowed in radius that outlive the slow", false);
 		}
 
 		// Strictly more than half, so a slow on exactly half the pack is not enough: 3 of 5 holds,
 		// 3 of 6 does not, 4 of 6 does.
 		if (slowed * 2 <= inRange)
 		{
-			return HoldForSlow("not held - half or fewer slowed in radius when the stun lands", false);
+			return HoldForSlow("not held - half or fewer slowed in radius that outlive the slow", false);
 		}
 
 		// The condition on every hold: only suspend Holy while some enemy in radius can be stunned once
