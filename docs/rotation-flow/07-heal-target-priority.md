@@ -1062,10 +1062,17 @@ aber über die vorausberechnete Gesundheit ein, und ein schnell fallender Tank s
 ### Geschützte zuletzt: das Vorzeichen der Schutzprüfung
 
 `CanBeHealed()` (bis Upstream 7.5.7.1 `NoNeedHealingInvuln()`) liefert `true`, wenn *kein* schützender Status liegt, der
-länger als zwei GCDs anhält: Es ruft `WillStatusEndGCD(2, 0, false, …)`, und die Kette `WillStatusEnd` → `StatusTime`
-(beide in `StatusHelper.cs`) liefert bei fehlendem Status die Zeit `0f`, sodass `(0 >= 0 || !HasStatus) && 0 <= time`
-`true` ergibt. Der Rückgabewert heißt also: Heilung ist zuzulassen. Der frühere Name sagte das Gegenteil, und aus ihm
+länger als zwei GCDs anhält. Der Rückgabewert heißt also: Heilung ist zuzulassen. Der frühere Name sagte das Gegenteil, und aus ihm
 entstand eine Defektklasse.
+
+**Trägt jemand zwei Schutzstatus, zählt der längste** (`StatusHelper.AnyOutlasts`, A1695). Jeder der Status schützt für sich; einer, der die ganze
+Spanne hält, genügt. Die allgemeine Statusabfrage (`StatusTime`, `WillStatusEnd`) nennt dagegen die *kürzeste* Restzeit, weil sie für Stärkungen
+gebaut ist, die alle erneuert werden müssen. *Im Kampf:* Der Paladin steht noch 9 s unter Heiliger Boden, ein Mitspieler hat ihm dazu einen
+kurzen Schutz gegeben, der in 2 s endet. Mit der kürzesten Restzeit gälte er als ungeschützt, zöge die Heil-GCDs auf sich und bekäme
+gegen den Tankbuster noch eine Abwehr, die an der Unverwundbarkeit verfällt. Dieselbe Frage stellen `InvulnerableThrough` und
+`ImperviousThrough` (Limit Break des Tanks, Tankwechsel, Halt der Abwehr); `TankbusterForecast` liest ebenso den längsten.
+*Gegenthese:* Die kürzeste irre auf die sichere Seite. Sie irrt nur, indem sie eine Abwehr und Heil-GCDs an jemanden gibt, den nichts
+trifft; sie fehlen dann dem Nächsten.
 
 `GeneralHealTarget` ordnet die Kandidaten nach `IsUnprotectedForHealing()`: Ungeschützte vor Geschützten. Geschützte
 sind **nachrangig, nicht ausgeschlossen**; `HallowedGround`, `HallowedGround_1302` und `UndeadRebirth` stehen in der

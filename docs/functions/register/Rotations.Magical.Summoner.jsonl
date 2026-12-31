@@ -48,7 +48,7 @@
 {"k":"SMN_Reborn.SolarOutrunsSearingLight","c":"a5b371cdd143","t":"2ef9fb2412a3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.StatusEndsBefore(StatusID, float)","c":"17a66bcdb123","t":"8e90edd21673","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SMN_Reborn.SummonHeldSecondsNow","c":"26b5261fef43","t":"0e9924894490","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"SMN_Reborn.SwiftcastReadyForMovement","c":"5e96ae390d43","x":"True when Swiftcast may go for movement: the setting is on, the player has been moving in combat for more than about 1.5 s, and Swiftcast is learned, enabled, ready and not already active.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SMN_Reborn.SwiftcastReadyForMovement","c":"a7d36b3cb5b9","x":"True when Swiftcast may go for movement: the setting is on, the player has been moving in combat for more than about 1.5 s, and Swiftcast is learned, enabled, ready and not already active.","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
 {"k":"SMN_Reborn.TraceSearingLight()","c":"29f2c66044b1","t":"042b9aed3bc8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.TryRekindle(out IAction?)","c":"d4cbf6531be4","t":"b01ce4dec17e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.UpdateInfo()","c":"f3438893811a","t":"fc0135d62406","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

@@ -636,7 +636,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 				return EdgeKeepsBlackestNightMp;
 			}
 
-			if ((InTwoMIsBurst && HasDarkArts) || (HasDarkArts && StatusHelper.PlayerHasStatus(true, StatusID.BlackestNight)) || (HasDarkArts && DarkSideEndAfterGCD(3)))
+			if ((InTwoMIsBurst && HasDarkArts) || (HasDarkArts && StatusHelper.PlayerHasStatus(true, StatusID.BlackestNight)))
 			{
 				return true;
 			}

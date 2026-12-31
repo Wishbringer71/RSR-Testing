@@ -231,14 +231,40 @@ public static partial class StatusHelper
 	}
 
 	/// <summary>
+	/// Whether any of <paramref name="statusIDs"/> on <paramref name="battleChara"/> is still up after <paramref name="seconds"/>:
+	/// the longest counts, since each protects by itself, where <see cref="StatusTime"/> names the shortest (concept 07,
+	/// "Geschützte zuletzt: das Vorzeichen der Schutzprüfung", A1695). A status just being applied and one without an end count.
+	/// </summary>
+	internal static bool AnyOutlasts(this IBattleChara battleChara, float seconds, ReadOnlySpan<StatusID> statusIDs)
+	{
+		if (battleChara == null)
+		{
+			return false;
+		}
+
+		if (HasApplyStatus(battleChara, statusIDs))
+		{
+			return true;
+		}
+
+		foreach (ref readonly var status in battleChara.GetStatuses())
+		{
+			if (status.StatusId != 0 && ContainsId(status.StatusId, statusIDs) && LeftOrLasting(battleChara, in status) > seconds)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// Whether <paramref name="battleChara"/> stands under an <see cref="InvulnerabilityStatus"/> that is
-	/// still up in <paramref name="seconds"/>. The earliest expiry across the list counts, so a short
-	/// second status beside a long one errs towards "not covered".
+	/// still up in <paramref name="seconds"/>.
 	/// </summary>
 	internal static bool InvulnerableThrough(this IBattleChara battleChara, float seconds)
 	{
-		return battleChara.HasStatus(false, InvulnerabilityStatus)
-			&& !battleChara.WillStatusEnd(seconds, false, InvulnerabilityStatus);
+		return battleChara.AnyOutlasts(seconds, InvulnerabilityStatus);
 	}
 
 	/// <summary>
@@ -247,8 +273,7 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool ImperviousThrough(this IBattleChara battleChara, float seconds)
 	{
-		return battleChara.HasStatus(false, ImperviousStatus)
-			&& !battleChara.WillStatusEnd(seconds, false, ImperviousStatus);
+		return battleChara.AnyOutlasts(seconds, ImperviousStatus);
 	}
 
 	/// <summary>Returns the first list without the statuses of the second, in the same order.</summary>

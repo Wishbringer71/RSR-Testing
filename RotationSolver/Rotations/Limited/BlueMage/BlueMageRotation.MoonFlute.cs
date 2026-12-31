@@ -67,7 +67,7 @@ public partial class BlueMageRotation
 		}
 
 		var left = float.PositiveInfinity;
-		if (NumberOfHostilesInRange <= 1 && HostileTarget is { } target && target.GetCorrectedTTK() is var ttk && !float.IsNaN(ttk) && ttk > 0f)
+		if (NumberOfHostilesInRange <= 1 && HostileTarget is { } target && target.GetCorrectedTTK() is var ttk && !float.IsNaN(ttk))
 		{
 			left = ttk;
 		}

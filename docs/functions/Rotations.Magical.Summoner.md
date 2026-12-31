@@ -160,7 +160,6 @@ Defines the Reborn PvE rotation of the Summoner: its options, countdown, abiliti
 | SearingLightAgainstSummon() | Where the last Searing Light landed against the last big summon, from the actions the server confirmed. | 1× bestätigt |
 | SearingLightComesInThisDemi | Concept 12, "Kommt der Buff erst in der laufenden Demi zurück": whether Searing Light goes later in the demi that stands, so that Enkindle and Astral Flow wait for it - 2500 potency in Solar, of which the buff adds 125. | 1× bestätigt |
 | SearingLightWindowOpen | Concept 12, "Mehrere Beschwörer: das Zündfenster" and "Läuft Solar dem Buff davon": whether Searing Light may go now. | 1× bestätigt |
-| ShouldHoldRaiseSwift | = (HasSwift \|\| IsLastAction(ActionID.SwiftcastPvE)) && MergedStatus.HasFlag(AutoStatus.Raise) | abgeleitet |
 | ShouldSwiftcastForMovement() | True when Swiftcast should be used now to keep casting while moving: it is ready for that, Slipstream or Ruby Rite is waiting, and either the setting puts Swiftcast first or no other instant covers the movement. | beschrieben |
 | SlipstreamMissesSearingLight | Concept 12, "Was in die Restzeit von Searing Light noch hineingeht" (A1436): whether Searing Light, anyone's, still covers the next GCD but ends before a Slipstream cast now would land. | 1× bestätigt |
 | SolarOutrunsSearingLight | Concept 12, "Läuft Solar dem Buff davon" (A1330): whether the burst summon comes round before Searing Light does. | 1× bestätigt |

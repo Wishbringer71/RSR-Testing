@@ -143,7 +143,7 @@ Rotation "Reborn". (abgeleitet)
 | MoveBackAbility(IAction, out IAction?) | Asks in this order: DisplacementPvE, base.MoveBackAbility(). | abgeleitet |
 | MoveForwardAbility(IAction, out IAction?) | Asks in this order: CorpsacorpsPvE, base.MoveForwardAbility(). | abgeleitet |
 | RaiseGCD(out IAction?) | Asks in this order: ScorchPvE, ResolutionPvE, base.RaiseGCD(), VerraisePvE, JoltPvE, VercurePvE, base.RaiseGCD(). | abgeleitet |
-| SwiftcastForDamage | = SwiftcastDamage \|\| base.SwiftcastForDamage | abgeleitet |
+| SwiftcastForDamage | = (SwiftcastDamage && !SwiftcastWaitsForRaise) \|\| base.SwiftcastForDamage | abgeleitet |
 
 ## RedMageRotation
 

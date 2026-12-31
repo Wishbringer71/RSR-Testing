@@ -1183,6 +1183,13 @@ Nahkampfreichweite); dann geht auch die Kombo nicht, die Lage ist eine andere.
 ```
 
 Mit dem Reaper (Enhanced Gallows/Gibbet, Enhanced Cross/Void Reaping) einer von zwei Jobs, die `switch` über Status-Tupel verwenden statt `if`-Ketten.
+
+**Die Stufe der Combo ist eine Zahl, kein Satz von Bits (A1695).** Die Leiste nennt, was als Nächstes folgt: 1 Vicewinder gewirkt (beide Coils offen),
+2 nur noch Swiftskin's Coil, 3 nur noch Hunter's Coil, 4 bis 6 dasselbe für Vicepit und die Dens, 7 bis 10 die vier Generations; ebenso zählt
+die Folge aus Serpent's Tail 1 Death Rattle, 2 Last Lash, 3 bis 6 die vier Legacies. Verglichen wird auf Gleichheit. Als Bits gelesen,
+gälten bei Stufe 3 beide Coils als offen, bei Stufe 5 (ein Den ist gewirkt) beide Dens und beide Coils und bei der ersten Legacy auch
+Death Rattle: RSR nennte eine Aktion, die das Spiel ablehnt. Meist verdeckt das die Reihenfolge – der gewirkte Coil ist der letzte GCD,
+sein Buff der längere –, nicht aber nach einem Fernangriff zwischen beiden Coils: Dann stünde der schon gewirkte wieder zur Wahl.
 `CountDownAction` springt mit Slither zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 02,
 „Der Sprung zum Ziel am Ende des Countdowns", A347).
 
@@ -1477,6 +1484,11 @@ Closed Position: trifft sie zu, fällt Ending, und Closed Position wählt über 
 - **Nach der Schwäche:** Steht ein Mitglied mit höherem Rang in der Partnerpriorität verfügbar, wird gewechselt.
   „Wer am meisten Schaden verursacht" ist diese Priorität, dieselbe Ordnung wie bei der ersten Wahl. Ein in den
   Einstellungen namentlich gewählter Partner wird nur für Tod oder Schwäche ersetzt.
+- **Der namentlich gewählte Partner steht vor jedem Rang, auch im Kampf** (A1695): Der Text der Einstellung („Dance Partner Name“) lässt die
+  Prioritätsliste nur gelten, wenn der Name leer ist oder niemand ihn trägt. Closed Position wählt ihn, wann immer er verfügbar ist, und steht er
+  nach Tod und Schwäche wieder verfügbar da, wechselt der Tänzer zu ihm zurück wie zu einem höheren Rang. *Im Kampf:* Der gewählte Samurai
+  stirbt, der Ninja übernimmt; 100 s nach der Wiederbelebung ist die Schwäche weg, und vor dem nächsten Standard Finish ist der Samurai
+  wieder Partner. Ist er tot, geschwächt oder außer Reichweite, gilt die Liste.
 - **Verfügbar** ist, wen auch die erste Wahl nähme: nicht ein zweiter Tänzer und nicht dessen Partner. Mit zwei Tänzern
   in der Gruppe endete sonst die Partnerschaft alle 30 s zugunsten des Partners des anderen, und Closed Position wählte
   denselben Partner wieder (A211). Und nur, wer in Reichweite von Closed Position steht (30 y, Spieldaten;

@@ -2819,6 +2819,14 @@ Mitglied, ohne je wegzusehen.
   „Anfreunden und Analysieren“, A2) käme dadurch bei rund der Hälfte der Kills nach dem Fall (gerechnet,
   `bst_capture_model.py`); Six-sided Star als letzter Schlag (Konzept 01, MNK,
   „Six-sided Star als letzte Waffenfertigkeit“, A413) könnte so den letzten GCD verpassen (Schluss aus dem Code).
+- **Eine abgelaufene Vorhersage heißt „er fällt jetzt“, nicht „er fällt nicht“** (A1695). Ist die korrigierte Zeit seit der Ablage
+  auf 0 gelaufen und lebt das Mitglied, liegt sein Fall im nächsten Augenblick; die nächste Abtastung misst neu. Jeder Leser rechnet
+  bis dahin mit 0 Punkten zum gefragten Zeitpunkt (Anteil, der überlebt: 0); 1 gilt nur ohne Vorhersage. *Im Kampf:* Der Magier stand vor
+  0,8 s bei einer Restzeit von 0,7 s; fiele die Antwort jetzt auf „kein Fall“ zurück, zählte er mit seinen 40 % auf dem Schirm, stünde
+  hinter dem Tank bei 35 % und außerhalb der kritischen Klasse, genau in dem Augenblick, in dem die Notfallheilung zu wählen ist.
+  *Gegenthese:* Er lebt noch, die Vorhersage ist also widerlegt. Sie irrt dann um höchstens die Zeit bis zur nächsten Abtastung, und
+  die Korrektur zieht den Fehler ab; der Preis ist eine Heilung für den, der am schnellsten fiel. *Verworfen:* eine Mindestzeit
+  statt 0 (dieselbe Antwort mit einer erfundenen Zahl).
 - **Geführt für jedes Gruppenmitglied und jeden Gegner** (`TargetUpdater.UpdateTimeToKill`, A463). Für einen Gegner
   liest `GetTTK` Upstreams Tracker, eine Gerade über 30 s, die zu Beginn eines Bursts hinterherläuft; der Faktor misst
   genau das. Nur für die Gruppe geführt, wäre `GetCorrectedTTK` für jeden Gegner unbekannt, und Six-sided Star als

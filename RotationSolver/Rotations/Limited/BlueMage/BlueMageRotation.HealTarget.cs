@@ -5,8 +5,9 @@ namespace RotationSolver.Rotations.Limited.BlueMage;
 public partial class BlueMageRotation
 {
 	/// <summary>
-	/// Whether the player's own health, carried forward by its measured trend over <paramref name="seconds"/>, falls into
-	/// the heal chain's critical class (concept 07). False while health is not falling on balance.
+	/// Whether the player's own health, carried forward by its measured trend over seconds, falls into the heal chain's
+	/// critical class (concept 07). False while health is not falling on balance, true once the forecast time to death
+	/// has run out.
 	/// </summary>
 	protected static bool PlayerFallsWithin(float seconds)
 	{
@@ -17,9 +18,14 @@ public partial class BlueMageRotation
 		}
 
 		var ttk = player.GetCorrectedTTK();
-		if (float.IsNaN(ttk) || ttk <= 0f)
+		if (float.IsNaN(ttk))
 		{
 			return false;
+		}
+
+		if (ttk <= 0f)
+		{
+			return true;
 		}
 
 		var left = player.GetEffectiveHpPercent() * Math.Max(0f, 1f - (seconds / ttk));

@@ -17,17 +17,17 @@ Provides the Viper base for rotations: gauge values, combo states, statuses, rep
 | AnguineTributeStacks | Gets value indicating the use of 1st, 2nd, 3rd, 4th generation and Ouroboros. | 1× bestätigt |
 | BacklashPays() | Backlash comes by itself when Snake Scales ends. Pressing it earlier pays only with an enemy in its reach and nothing left to wait for: the barrier is spent (its highest damage), nobody attacks the player any more, or it defeats one. | 1× bestätigt |
 | BloodiedMawPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingMawPvE) == ActionID.BloodiedMawPvE | abgeleitet |
-| DeathRattleReady | Checks bit 1 of the Serpent Combo value: true with Death Rattle ready, but also with First or Third Legacy, the Twins or the Uncoiled follow-ups ready. | beschrieben |
+| DeathRattleReady | True while Serpent's Tail is Death Rattle (gauge value 1). | beschrieben |
 | DisplayBaseStatus() | Draws the Viper's debug lines: gauge values, dread combo and serpent combo state, buff times and every venom and follow-up status. | beschrieben |
-| DreadActive | Checks bit 1 of the Dread Combo value: true after Vicewinder with both Coils to come, but also after Swiftskin's Coil, after Hunter's Den and in two of the Reawaken steps. | beschrieben |
+| DreadActive | True after Vicewinder with both Coils to come (gauge value 1). | beschrieben |
 | DreadCombo | Gets the last Weaponskill used in DreadWinder/Pit of Dread combo. Dreadwinder = 1, HuntersCoil, SwiftskinsCoil, PitOfDread, HuntersDen, SwiftskinsDen | 1× bestätigt |
 | EnemiesInBacklash | = NumberOfHostilesInRangeOf(EffectRangeOf((uint)ActionID.BacklashPvP)) | abgeleitet |
 | FirstGenReady | = (byte)JobGauge.DreadCombo == 7 | abgeleitet |
-| FirstLegacyReady | True while First Legacy is ready, and also while the Twins are. | beschrieben |
+| FirstLegacyReady | True while Serpent's Tail is First Legacy (gauge value 3). | beschrieben |
 | FlanksbaneFangPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingFangsPvE) == ActionID.FlanksbaneFangPvE | abgeleitet |
 | FlankstingStrikePvEReady | = Service.GetAdjustedActionId(ActionID.SteelFangsPvE) == ActionID.FlankstingStrikePvE | abgeleitet |
 | FourthGenReady | = (byte)JobGauge.DreadCombo == 10 | abgeleitet |
-| FourthLegacyReady | True while Fourth Legacy is ready, and also while the Twins are. | beschrieben |
+| FourthLegacyReady | True while Serpent's Tail is Fourth Legacy (gauge value 6). | beschrieben |
 | HasBane | Indicates if the player has upcoming Bane attack. | 1× bestätigt |
 | HasFellHuntersVenom | Indicates if the player has Fellhunters Venom. | 1× bestätigt |
 | HasFellSkinsVenom | Indicates if the player has Fellskins Venom. | 1× bestätigt |
@@ -54,15 +54,15 @@ Provides the Viper base for rotations: gauge values, combo states, statuses, rep
 | HindstingStrikePvEReady | = Service.GetAdjustedActionId(ActionID.SteelFangsPvE) == ActionID.HindstingStrikePvE | abgeleitet |
 | HunterOrSwiftEndsFirst | Returns which status ends first while both are active: "Hunter" for Hunter's Instinct, "Swift" for Swiftscaled, "Equal" when both end together; null when not both are active. | beschrieben |
 | HuntersBitePvEReady | = Service.GetAdjustedActionId(ActionID.SteelMawPvE) == ActionID.HuntersBitePvE | abgeleitet |
-| HuntersCoilOnly | True while the Dread Combo gauge reads 3, after Swiftskin's Coil, with only Hunter's Coil left, and also at 7, the first generation under Reawaken: HasFlag tests bits of a value that counts up. | beschrieben |
-| HuntersDenOnly | True after Swiftskin's Den, with only Hunter's Den to come, and also at the first Reawaken step. | beschrieben |
+| HuntersCoilOnly | True after Swiftskin's Coil, with only Hunter's Coil to come (gauge value 3). | beschrieben |
+| HuntersDenOnly | True after Swiftskin's Den, with only Hunter's Den to come (gauge value 6). | beschrieben |
 | HuntersStingPvEReady | = Service.GetAdjustedActionId(ActionID.SteelFangsPvE) == ActionID.HuntersStingPvE | abgeleitet |
 | HuntersTime | Time left on Hunters Instinct. | 1× bestätigt |
 | IsBursting() | Returns true while both Hunter's Instinct and Swiftscaled are up, the job's standing buffs rather than a burst window; read by the phantom actions. | beschrieben |
 | IsHunter | Indicates if the player has Hunters Instinct. | 1× bestätigt |
 | IsSwift | Indicates if the player has Swiftscaled. | 1× bestätigt |
 | JaggedMawPvEReady | = Service.GetAdjustedActionId(ActionID.SteelMawPvE) == ActionID.JaggedMawPvE | abgeleitet |
-| LastLashReady | Checks bit 2 of the Serpent Combo value: true with Last Lash ready, but also with First or Fourth Legacy or the Twins ready. | beschrieben |
+| LastLashReady | True while Serpent's Tail is Last Lash (gauge value 2). | beschrieben |
 | MaxAnguine | Gets Max stacks of Anguine Tribute. | 1× bestätigt |
 | MaxRattling | Gets Max stacks of Rattling Coil. | 1× bestätigt |
 | MedicineType | = MedicineType.Dexterity | abgeleitet |
@@ -143,14 +143,14 @@ Provides the Viper base for rotations: gauge values, combo states, statuses, rep
 | NoAbilityReady | True while no follow-up ability of Serpent's Tail, Twinfang or Twinblood is ready. | beschrieben |
 | NODREAD | True while the gauge names no Vicewinder or Vicepit combo step; false during one and also during the generations of Reawaken. | beschrieben |
 | NODREADalt | = !DreadActive && !SwiftskinsCoilOnly && !HuntersCoilOnly | abgeleitet |
-| NoHone | True while at least one of Honed Steel and Honed Reavers is missing, so also with one of them active; false only with both. | beschrieben |
-| PitActive | True while the Vicepit combo runs, whether both Dens are still to come or only one, and also at the first Reawaken step. | beschrieben |
+| NoHone | True while neither Honed Steel nor Honed Reavers is active. | beschrieben |
+| PitActive | True after Vicepit with both Dens to come (gauge value 4). | beschrieben |
 | RattlingCoilPays() | Rattling Coil brings back Uncoiled Fury and Snake Scales: it goes with both spent, no charge left to overwrite. | 1× bestätigt |
 | RattlingCoilStacks | Gets how many uses of uncoiled fury the player has. | 1× bestätigt |
 | ReavingFangsPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingFangsPvE) == ActionID.ReavingFangsPvE | abgeleitet |
 | ReavingMawPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingMawPvE) == ActionID.ReavingMawPvE | abgeleitet |
 | SecondGenReady | = (byte)JobGauge.DreadCombo == 8 | abgeleitet |
-| SecondLegacyReady | Checks bit 4 of the Serpent Combo value: true with Second Legacy ready, but also with Third or Fourth Legacy or the Twins ready. | beschrieben |
+| SecondLegacyReady | True while Serpent's Tail is Second Legacy (gauge value 4). | beschrieben |
 | SerpentCombo | Gets current ability for Serpent's Tail. NONE = 0, DEATHRATTLE = 1, LASTLASH = 2, FIRSTLEGACY = 3, SECONDLEGACY = 4, THIRDLEGACY = 5, FOURTHLEGACY = 6, TWINSREADY = 7, THRESHREADY = 8, UNCOILEDREADY = 9 | **verlässlich** |
 | SerpentComboByte | = (byte)JobGauge.SerpentCombo | abgeleitet |
 | SerpentOffering | Gets Serpent Offering stacks and gauge. | 1× bestätigt |
@@ -158,12 +158,12 @@ Provides the Viper base for rotations: gauge values, combo states, statuses, rep
 | SteelFangsPvEReady | = Service.GetAdjustedActionId(ActionID.SteelFangsPvE) == ActionID.SteelFangsPvE | abgeleitet |
 | SteelMawPvEReady | = Service.GetAdjustedActionId(ActionID.SteelMawPvE) == ActionID.SteelMawPvE | abgeleitet |
 | SwiftskinsBitePvEReady | = Service.GetAdjustedActionId(ActionID.ReavingMawPvE) == ActionID.SwiftskinsBitePvE | abgeleitet |
-| SwiftskinsCoilOnly | Checks bit 2 of the Dread Combo value: true after Hunter's Coil with only Swiftskin's Coil to come, but also after Swiftskin's Coil, after Swiftskin's Den and in two of the Reawaken steps. | beschrieben |
-| SwiftskinsDenOnly | True after Hunter's Den, with only Swiftskin's Den to come, and also at the first Reawaken step. | beschrieben |
+| SwiftskinsCoilOnly | True after Hunter's Coil, with only Swiftskin's Coil to come (gauge value 2). | beschrieben |
+| SwiftskinsDenOnly | True after Hunter's Den, with only Swiftskin's Den to come (gauge value 5). | beschrieben |
 | SwiftskinsStingPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingFangsPvE) == ActionID.SwiftskinsStingPvE | abgeleitet |
 | SwiftTime | Time left on Swiftscaled. | 1× bestätigt |
 | ThirdGenReady | = (byte)JobGauge.DreadCombo == 9 | abgeleitet |
-| ThirdLegacyReady | True while Third Legacy is ready, and also while the Twins are. | beschrieben |
+| ThirdLegacyReady | True while Serpent's Tail is Third Legacy (gauge value 5). | beschrieben |
 | ThreshAbilityReady | Indicates if base Thresh oGCDs are ready. | 1× bestätigt |
 | TwinAbilityReady | Indicates if base Twins oGCDs are ready. | 1× bestätigt |
 | UncoiledAbilityReady | Indicates if base Uncoiled oGCDs are ready. | 1× bestätigt |

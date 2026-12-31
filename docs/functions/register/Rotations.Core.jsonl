@@ -432,6 +432,7 @@
 {"k":"CustomRotation.SwiftcastComingForRaise","c":"d01463e90d29","t":"94e63e83350b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.SwiftcastForDamage","c":"d5746fd04470","t":"a26615b5690a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.SwiftcastKeptForRaise","c":"4d2587459c3c","t":"e1d4f8b4a74d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.SwiftcastWaitsForRaise","c":"b50bc3903be8","t":"6d7869064a70","w":"-","s":"2026-12-31T19:26Z","v":[]}
 {"k":"CustomRotation.TankApproachingMobGroup(int, int)","c":"5cd8ac1c64d7","t":"39b224311dd6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TankAreaDefenseStretched(IBaseAction[])","c":"1fef378d0e31","t":"f86e1b000eff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TankGapCloserRangeYalms","c":"419ef22c9ef3","t":"2df64cf2a0cc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}

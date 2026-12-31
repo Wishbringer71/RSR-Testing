@@ -6122,6 +6122,16 @@
    "status": "exception",
    "loop": "A1694",
    "reason": "The phantom level at which the Oracle has Recuperation, the figure its own action check uses (upstream, DutyRotation.ModifyRecuperationPvE); without the rotation of the duty there is no action to read it from."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StatusHelper.cs",
+   "code": "return !battleChara.AnyOutlasts(DataCenter.GCDTime(2), NoNeedHealingStatus);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1695",
+   "reason": "Upstream's lead, unchanged in length: a heal is held while the protection covers the next GCD and the one after it, the GCD in which a cast heal lands. A1695 changed only which of several protections it is measured against."
   }
  ]
 }

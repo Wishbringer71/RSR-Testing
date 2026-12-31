@@ -45566,6 +45566,23 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
   diesem Mitglied als Ziel oder in Reichweite; bleibt sie bei freiem GCD aus, obwohl die Bedingungen gelten, wirkt es nicht. Mit der Prüfung an trägt `DefenseTrace.log` bei einem unsicheren Druck „press: … held“.
 - *Prüfgrad:* kompiliert, Wirkkette am Code; im Spiel nicht beobachtet.
 
+### A1695 · Funktionslesung, Gruppe Heilvorausschau, Schutz, Viper, Tänzer, Spontaneität: 7 Defekte behoben (31.12.2026)
+- *Anlass:* Befunde aus der Lesung aller Funktionen (A1693, Konzept 27).
+- *Abgelaufene Vorhersage:* `GetMeasuredSurvivingShare`, `GetHealthRatioIn`, `PlayerFallsWithin`, `PlayerOutlivesTheCast` und die Planung der Mondflöte lasen eine
+  korrigierte Restzeit von 0 als „kein Fall“. Seit A523 zählt die Restzeit zwischen zwei Abtastungen herunter und erreicht 0 bei genau den Mitgliedern,
+  die in unter einer Sekunde fallen; für den Rest der Sekunde standen sie als sicher da. Jetzt heißt 0 „jetzt“. Alle übrigen Leser von `GetCorrectedTTK` behandeln 0
+  schon so (einzeln gelesen). `heal_policy_model.py` altert die Vorhersage nicht und kennt die Lage nicht; seine Ergebnisse gelten weiter.
+- *Schutzprüfung:* `CanBeHealed`, `PlayerCanBeHealed`, `InvulnerableThrough`, `ImperviousThrough` lasen die früheste Restzeit mehrerer Schutzstatus. Neu `AnyOutlasts`: der
+  längste zählt; endlose und gerade angelegte zählen wie zuvor. Der Vorlauf von zwei GCDs ist Upstreams und bleibt: der nächste GCD und der, in dem eine gewirkte Heilung landet. Bei einem einzelnen Status ändert sich nichts.
+- *Viper:* zwölf Zustände der Leiste mit `HasFlag` statt Gleichheit gelesen, `NoHone` mit „oder“ statt „und“ (Upstream). Wirkung im Kampf nur zwischen zwei Coils mit einem anderen
+  GCD dazwischen; sonst verdeckte es die Reihenfolge. Enumwerte: Client-Bibliothek (Dalamud); WrathCombo vergleicht ebenso auf Gleichheit.
+- *Tänzer:* „Dance Partner Name“ galt nur außerhalb des Kampfes, gegen den Text der Einstellung. Jetzt steht der Genannte vor jedem Rang, sofern verfügbar.
+- *Spontaneität:* `ShouldHoldRaiseSwift` des Beschwörers fragte erst bei laufendem Swiftcast und war deshalb wirkungslos; ersetzt durch `SwiftcastWaitsForRaise` für alle
+  Schadensschalter von Beschwörer und Rotmagier. Beiruta- und Churin-Fassungen unberührt.
+- *Dunkelritter:* unerreichbare dritte Bedingung in `CheckDarkSide` entfernt, ohne Wirkung im Kampf.
+- *Prüfgrad:* statisch und Compile. Im Spiel nicht beobachtet.
+- *Vorhersage:* keine eigene Spurzeile; die Vorausschau misst sich über `FallGrounds` selbst.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

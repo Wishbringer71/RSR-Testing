@@ -47,7 +47,7 @@ internal sealed class PhoenixDownItem : BaseItem
 		get
 		{
 			var ttk = ECommons.GameHelpers.Player.Object?.GetCorrectedTTK() ?? float.NaN;
-			return float.IsNaN(ttk) || ttk <= 0f || ttk > _castTime;
+			return float.IsNaN(ttk) || ttk > _castTime;
 		}
 	}
 

@@ -81,7 +81,7 @@
 {"k":"BlueMageRotation.PeatPeltOpensDeepClean(IBaseAction)","c":"d57d43357cec","t":"598cd978e5e5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.PlainFillerRate(int)","c":"3bfe4ba5d000","t":"2f8097e91f37","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.PlayerFallsInWaning","c":"1a24b25d9e97","t":"501ef57a4596","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BlueMageRotation.PlayerFallsWithin(float)","c":"8067d9f1a6f4","t":"1d6af0ffe558","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.PlayerFallsWithin(float)","c":"fb15ca267e67","t":"4aebee4c3d3c","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
 {"k":"BlueMageRotation.PotencyOverTime(IBaseAction, float)","c":"958ede044048","t":"17b78a22e9c6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.Propose(int, uint[])","c":"fbe2282a3dbd","t":"ef38e27e604c","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BlueMageRotation.RaisedPotencyBeatsFiller(IBaseAction)","c":"758121999ba2","t":"50498ff5c141","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
@@ -100,7 +100,7 @@
 {"k":"BlueMageRotation.TicksAhead(IBattleChara)","c":"2d37e7d43f80","t":"f7e0bec10830","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.TryFiller(out float, out float)","c":"fa849a5dd7ed","t":"3ab52beb24f5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.TryMoonFluteText(out float, out float, out float)","c":"08e6904c5a3b","t":"e7069a6c87ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BlueMageRotation.TryPlanMoonFlute(out MoonFlutePlan)","c":"ae6fb6dd3542","t":"f90e6fdadd75","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.TryPlanMoonFlute(out MoonFlutePlan)","c":"404852a583b9","t":"f90e6fdadd75","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
 {"k":"BlueMageRotation.TryPlanSetChange(uint[], out int, out IBaseAction, out string)","c":"7dbb72adcf35","t":"b769cab8f883","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BlueMageRotation.TryWindowPotency(IBaseAction, float, out float, out int)","c":"22c102c34af7","t":"49cd0aff669a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.UpdateCarnivaleSet()","c":"ff91040b71c9","t":"636adf14cd7a","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

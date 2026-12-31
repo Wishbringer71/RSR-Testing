@@ -17,7 +17,20 @@ What this release changes in the fight. For the whole distance from upstream, se
   Recuperation itself. Before, none of them cleansed.
 - **A hit on a healer or a damage dealer counts the mitigation that is still up when it lands.** A Reprisal that ends during the cast no longer
   holds back the heal.
+- **A member at the very end of his health is healed at once.** When the forecast of his fall has run out and he still lives, RSR reads him as
+  falling now. Before, he counted as safe for up to a second.
+- **Two protections on one member: the longer one counts.** A tank under Hallowed Ground with a shorter protection beside it no longer draws
+  heals and cooldowns.
+- **Summoner and Red Mage: Swiftcast stays for a waiting raise** even with a damage option for Swiftcast on. The option decides again once
+  nobody in reach is dead.
 - **Blue Mage with Aetheric Mimicry** counts as the tank or healer he plays everywhere, also where RSR sorts the party by role.
+
+## Damage dealers
+
+- **Viper: the second coil after a ranged attack.** If you throw a ranged attack between the two coils, RSR now asks for the coil that is still
+  open.
+- **Dancer: your named partner comes first in combat too.** Once the partner from "Dance Partner Name" is back without Weakness, he takes over
+  again before the next Standard Finish.
 
 ## All jobs
 

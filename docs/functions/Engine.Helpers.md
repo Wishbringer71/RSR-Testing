@@ -2244,14 +2244,14 @@ Get the information from object. (1× bestätigt)
 | GetForecastHealthRatio(IBattleChara) | GetHealthRatio carried forward to the moment a heal begun now would land. With "Heal ahead of incoming damage" off it is exactly GetHealthRatio. Every healing threshold reads this, as that setting's text promises. | 1× bestätigt |
 | GetForecastHealthRatio(IBattleChara, bool) | GetForecastHealthRatio(IBattleChara) for a heal of the given kind: an off-GCD heal (instant) looks ahead only until the current animation lock and any cast in progress have ended. | beschrieben |
 | GetForecastPlayerHealthRatio(bool) | GetPlayerHealthRatio carried forward the same way, for the paths that ask about the player without holding an object reference. | 1× bestätigt |
-| GetForecastSurvivingShare(IBattleChara) | The share of its health a character is expected to hold when a GCD heal begun now lands: 1 when nothing says it is falling, the fall has no grounds or "Heal ahead of incoming damage" is off, 0 when it would be dead before. | beschrieben |
+| GetForecastSurvivingShare(IBattleChara) | The share of its health a character is expected to hold when a GCD heal begun now lands: 1 when nothing says it is falling, the fall has no grounds or "Heal ahead of incoming damage" is off, 0 when it would be dead before - also once the … | beschrieben |
 | GetForecastSurvivingShare(IBattleChara, bool) | GetForecastSurvivingShare(IBattleChara) for a heal of the given kind. | 1× bestätigt |
 | GetHealLeadTime() | How far ahead the decision for a heal GCD looks: what is left of this GCD, plus one GCD - until then the healer decides once, whether the heal has a cast or lands at once (concept 08, "Der Verbraucher: vorausberechnete Gesundheit statt … | 1× bestätigt |
 | GetHealthRatio(IBattleChara) | Returns the character's current HP as a share from 0 to 1, not in percent, kept for 15 ms; 0 when it is null or invalid, and 0.01 for a party member whose doom needs healing. | beschrieben |
 | GetHealthRatioIn(IBattleChara, float) | The health ratio expected seconds from now at the measured net rate, with the forecast error taken out (GetCorrectedTTK). | beschrieben |
 | GetIncomingTethers(IGameObject) | Returns incoming tethers (where object is target). | beschrieben |
 | GetInstantHealLeadTime() | How long an off-GCD heal decided on now takes to go out: until the current animation lock and any cast in progress have ended - nothing is woven over a hard cast (concept 08, A217). | 1× bestätigt |
-| GetMeasuredSurvivingShare(IBattleChara, bool) | GetForecastSurvivingShare(IBattleChara, bool) on every fall, a single hit among them, and whatever "Heal ahead of incoming damage" says; 1 without a forecast, and also once the forecast time to death has run out to 0. | beschrieben |
+| GetMeasuredSurvivingShare(IBattleChara, bool) | GetForecastSurvivingShare(IBattleChara, bool) on every fall, a single hit among them, and whatever "Heal ahead of incoming damage" says; 1 without a forecast, 0 once the forecast time to death has run out: it falls now (A1695). | beschrieben |
 | GetNamePlateIcon(IBattleChara) | Returns the id of the icon the game shows above the name plate; 0 for none or an invalid object. | beschrieben |
 | GetNamePlateIconPriority(uint) | = icon switch { 60687 =\> 1, 60688 =\> 2, 60689 =\> 3, 60690 =\> 4, 60691 =\> 5, \_ =\> int.MaxValue } | abgeleitet |
 | GetObjectKind(IGameObject) | Get the object kind. | 1× bestätigt |
@@ -2807,9 +2807,10 @@ The helper for the status. (1× bestätigt)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
+| AnyOutlasts(IBattleChara, float, ReadOnlySpan\<StatusID\>) | Whether any of statusIDs on battleChara is still up after seconds: the longest counts, since each protects by itself, where StatusTime names the shortest (concept 07, "Geschützte zuletzt: das Vorzeichen der Schutzprüfung", A1695). | beschrieben |
 | AnyPartyMemberHasStatus(bool, ReadOnlySpan\<StatusID\>) | True when any party member, the player included, carries one of the statuses; with isFromSelf only those put on by the player or what he owns. | beschrieben |
 | AnyStatusMatches(IBattleChara?, bool, ReadOnlySpan\<StatusID\>) | True when the character carries one of the statuses; with isFromSelf only one put on by the player or something he owns, and false without a player. | beschrieben |
-| CanBeHealed(IBattleChara) | True when the target has no NoNeedHealingStatus (an invulnerability), or the one of them that ends first ends within 2 GCDs - even if another lasts longer. | beschrieben |
+| CanBeHealed(IBattleChara) | True when the target has no NoNeedHealingStatus (an invulnerability) lasting beyond 2 GCDs; of several the longest counts. The list holds genuine invulnerabilities only; what blocks healing outright is HealingIneffectiveStatus. | beschrieben |
 | CanDispel(in GameStatus, float) | = status.StatusId != 0 && status.RemainingTime \> minRemaining && TryGetStatusRow(status.StatusId, out var row) && row.CanDispel | abgeleitet |
 | CanDispel(IStatus) | True while the status can be dispelled and has more left than one second beyond the rest of the GCD; false for null and for one that runs out sooner. | beschrieben |
 | CanStatusOff(IStatus) | = status != null && status.GameData.IsValid && status.GameData.Value.CanStatusOff == true && status.RemainingTime \> 1 + DataCenter.DefaultGCDRemain | abgeleitet |
@@ -2846,9 +2847,9 @@ The helper for the status. (1× bestätigt)
 | IconOf(StatusID) | The icon the client's status sheet gives this status; one no status has when it cannot be read. | 1× bestätigt |
 | IdsByName(Func\<string, bool\>) | Returns the ids of all statuses whose English identifier in the code meets the condition; it looks at the names, not at the game's sheet. | beschrieben |
 | IdsByNamePrefix(string\[\]) | = IdsByName(name =\> Array.Exists(prefixes, prefix =\> name.StartsWith(prefix, StringComparison.Ordinal))) | abgeleitet |
-| ImperviousThrough(IBattleChara, float) | Whether battleChara stands under an ImperviousStatus that is still up in seconds. | 1× bestätigt |
+| ImperviousThrough(IBattleChara, float) | Whether battleChara stands under an ImperviousStatus that is still up in seconds. | beschrieben |
 | InDeathTriggerWindow(IBattleChara) | Whether battleChara is inside a death-triggered window that still has room for the death to arrive - that is, DeathTriggeredStatus is up and not about to expire. | 1× bestätigt |
-| InvulnerableThrough(IBattleChara, float) | Whether battleChara stands under an InvulnerabilityStatus that is still up in seconds. The earliest expiry across the list counts, so a short second status beside a long one errs towards "not covered". | 1× bestätigt |
+| InvulnerableThrough(IBattleChara, float) | Whether battleChara stands under an InvulnerabilityStatus that is still up in seconds. | beschrieben |
 | IsAnyHealOverTime(StatusID) | Whether this status heals over time for the heal thresholds: by its own text ( IsHealOverTime), or as one of AreaHots and SingleHots - kept as the fallback for a status whose text says it another way and for a sheet that cannot be read. | 1× bestätigt |
 | IsApplyingStatus(ulong, ReadOnlySpan\<StatusID\>) | = DataCenter.ApplyStatus.TryGetValue(objectId, out var statusId) && ContainsId(statusId, statusIDs) | abgeleitet |
 | IsCrowdControlImmune(IBattleChara) | Whether the character carries a status that nullifies the crowd control Purify lifts. | 1× bestätigt |
@@ -2891,7 +2892,7 @@ The helper for the status. (1× bestätigt)
 | NullifiesPhysicalHit(uint) | A1221: whether this status nullifies a physical hit on its bearer. | 1× bestätigt |
 | OutlivesHit(IBattleChara, float) | Whether no hit landing in landsIn seconds kills the bearer: Undead Redemption keeps the HP at 1 or more for 10 s. | 1× bestätigt |
 | PlayerAbilitiesLocked(out float) | Whether the player can use no ability right now, and for how much longer: a status that holds every action as LocksActions reads it - LockActions in the client's status sheet (a stun, sleep, petrification and some 260 others), Out of the … | 1× bestätigt |
-| PlayerCanBeHealed() | True when the player has no NoNeedHealingStatus (an invulnerability), or the one of them that ends first ends within 2 GCDs - even if another lasts longer. False without a player. | beschrieben |
+| PlayerCanBeHealed() | True when the player has no NoNeedHealingStatus (an invulnerability) lasting beyond 2 GCDs; the longest counts. False without a player. | beschrieben |
 | PlayerDoomNeedHealing() | True when the player carries a status only full healing ends: a Doom of DoomHealStatus, or any status whose text says it ends once fully healed (Gradual Petrification, Accretion, True Walking Dead). | beschrieben |
 | PlayerHasApplyStatus(ReadOnlySpan\<StatusID\>) | Checks if the player currently has any of the statuses being applied, as tracked by DataCenter.ApplyStatus during effect time. true if any of the specified statuses are currently being applied to the character; otherwise, false. | 1× bestätigt |
 | PlayerHasStatus(bool, ReadOnlySpan\<StatusID\>) | Returns whether the player has any of the statuses, or an own action just used is still putting one on him; isFromSelf counts only those from him or his pets and summons. False without a player. | beschrieben |

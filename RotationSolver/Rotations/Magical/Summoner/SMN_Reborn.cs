@@ -677,9 +677,10 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// pass, for every raiser alike (A402). Upstream reads the same setting here again (df7215872); a second path
 		// for one job would go past the central path's weave condition, and a gap there is a gap for every raiser.
 		// The potion is in GeneralAbility, after the defence passes (A497).
-		if (SwiftcastPvE.CanUse(out act))
+		// None of the damage switches while a raise would take it (A1695).
+		if (SwiftcastPvE.CanUse(out act) && !SwiftcastWaitsForRaise)
 		{
-			if (SwiftcastMovementUptime && !HasSwift && !ShouldHoldRaiseSwift)
+			if (SwiftcastMovementUptime && !HasSwift)
 			{
 				if (ShouldSwiftcastForMovement())
 				{
@@ -1148,10 +1149,6 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		IsMoving &&
 		MovingTime > MovementTimeThreshold;
 
-	private bool ShouldHoldRaiseSwift =>
-		(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) &&
-		MergedStatus.HasFlag(AutoStatus.Raise);
-
 	private bool SwiftcastReadyForMovement =>
 		SwiftcastMovementUptime &&
 		HasSufficientMovement &&
@@ -1159,8 +1156,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		!HasSwift &&
 		SwiftcastPvE.EnoughLevel &&
 		SwiftcastPvE.IsEnabled &&
-		!SwiftcastPvE.Cooldown.IsCoolingDown &&
-		!ShouldHoldRaiseSwift;
+		!SwiftcastPvE.Cooldown.IsCoolingDown;
 
 	// Instants that cover movement without burning Swiftcast.
 	private bool HasCheaperMovementOption =>

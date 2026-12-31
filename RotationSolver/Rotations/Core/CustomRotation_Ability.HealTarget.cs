@@ -266,6 +266,12 @@ public partial class CustomRotation
 		&& DataCenter.SomeoneToRaise;
 
 	/// <summary>
+	/// A raise would go out now if Swiftcast ran, and the player raises with it: no damage switch of a rotation takes it
+	/// first (concept 11, "Swiftcast bleibt für die Wiederbelebung bereit", A1695).
+	/// </summary>
+	private protected bool SwiftcastWaitsForRaise => Service.Config.RaisePlayerBySwift && RaiseGoes;
+
+	/// <summary>
 	/// Whether damage may take Swiftcast: where nothing is held for a raise, or where the player chose it explicitly.
 	/// A rotation with its own damage switch for Swiftcast adds that switch here; every damage use of Swiftcast asks
 	/// this, not <see cref="SwiftcastKeptForRaise"/> (A503).

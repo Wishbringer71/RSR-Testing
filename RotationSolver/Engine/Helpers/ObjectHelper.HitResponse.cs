@@ -155,19 +155,19 @@ public static partial class ObjectHelper
 
 	/// <summary>
 	/// The health ratio expected seconds from now at the measured net rate, with the forecast error taken out
-	/// (GetCorrectedTTK). Today's ratio while the health is not falling on balance, and also once the forecast time to
-	/// death has run out to 0. Independent of "Heal ahead of incoming damage".
+	/// (GetCorrectedTTK). Today's ratio while the health is not falling on balance, 0 once the forecast time to
+	/// death has run out. Independent of "Heal ahead of incoming damage".
 	/// </summary>
 	internal static float GetHealthRatioIn(this IBattleChara battleChara, float seconds)
 	{
 		var ratio = battleChara.GetHealthRatio();
 		var ttk = battleChara.GetCorrectedTTK();
-		if (float.IsNaN(ttk) || ttk <= 0f || seconds <= 0f)
+		if (float.IsNaN(ttk) || seconds <= 0f)
 		{
 			return ratio;
 		}
 
-		return ratio * Math.Clamp(1f - (seconds / ttk), 0f, 1f);
+		return ttk <= 0f ? 0f : ratio * Math.Clamp(1f - (seconds / ttk), 0f, 1f);
 	}
 
 	/// <summary>

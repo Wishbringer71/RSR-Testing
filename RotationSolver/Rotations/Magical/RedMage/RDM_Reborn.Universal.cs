@@ -5,7 +5,7 @@ public sealed partial class RDM_Reborn : RedMageRotation
 	protected override bool BurstMedicineWindow => HasEmbolden;
 
 	/// <inheritdoc/>
-	protected override bool SwiftcastForDamage => SwiftcastDamage || base.SwiftcastForDamage;
+	protected override bool SwiftcastForDamage => (SwiftcastDamage && !SwiftcastWaitsForRaise) || base.SwiftcastForDamage;
 
 	[RotationDesc(ActionID.AddlePvE)]
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)

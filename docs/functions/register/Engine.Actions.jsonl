@@ -343,7 +343,7 @@
 {"k":"PhoenixDownItem","c":"30fcbba6b596","t":"cf4a35cf98b7","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PhoenixDownItem.CastCanFinish()","c":"07c7757f090e","t":"7808c3273367","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"PhoenixDownItem.PhoenixDownItem(Item)","c":"de7eb6cc7fc3","t":"51023a517c2c","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"PhoenixDownItem.PlayerOutlivesTheCast","c":"d931fd4ac3c4","t":"55d988628e7e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"PhoenixDownItem.PlayerOutlivesTheCast","c":"b34e7492adde","t":"55d988628e7e","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
 {"k":"PhoenixDownItem.RaisePending","c":"72b25e9b5620","t":"d567b1d96efe","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"PhoenixDownItem.TargetAcceptsTheFeather(IBattleChara)","c":"e613cff99788","t":"f2c0c5478942","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SpecialActionType","c":"448c6a944d6a","t":"f4915b660415","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}

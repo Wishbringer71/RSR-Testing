@@ -517,6 +517,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | SwiftcastComingForRaise | Is the rotation still going to spend Swiftcast on the raise? | 1× bestätigt |
 | SwiftcastForDamage | Whether damage may take Swiftcast: where nothing is held for a raise, or where the player chose it explicitly. | 1× bestätigt |
 | SwiftcastKeptForRaise | Swiftcast is held for this job's raise: the raise and Swiftcast are learned at the current level, and the player raises with Swiftcast ("Raise with Swiftcast or Dualcast") and has someone to raise. | 1× bestätigt |
+| SwiftcastWaitsForRaise | A raise would go out now if Swiftcast ran, and the player raises with it: no damage switch of a rotation takes it first (concept 11, "Swiftcast bleibt für die Wiederbelebung bereit", A1695). | beschrieben |
 | SwiftHelps() | Swift lifts no crowd control, it keeps the next one off for 4 s: it goes while an enemy has the player as his target and nothing else keeps crowd control off him; the player's own press goes at once (concept 25, "PvP: Jobs", A1495). | 1× bestätigt |
 | TankApproachingMobGroup(int, int) | Whether the party's tank is within gap-closer range of enough hostiles to be pulling them, used to time tank sustain across a dungeon wall-to-wall. | 1× bestätigt |
 | TankAreaDefenseStretched(IBaseAction\[\]) | The tanks' stage of the stretch: Reprisal and the job's party mitigation take turns over a run of area attacks instead of both falling on the first - The Balance stacks them for a big hit and spreads them over several, and the measured … | 1× bestätigt |

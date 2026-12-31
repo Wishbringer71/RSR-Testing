@@ -545,8 +545,8 @@ public static partial class ObjectHelper
 
 	/// <summary>
 	/// The share of its health a character is expected to hold when a GCD heal begun now lands: 1 when nothing says it
-	/// is falling, the fall has no grounds or "Heal ahead of incoming damage" is off, 0 when it would be dead before.
-	/// Once the forecast time to death has itself run out to 0 it is 1 again.
+	/// is falling, the fall has no grounds or "Heal ahead of incoming damage" is off, 0 when it would be dead before - also
+	/// once the forecast time to death has run out to 0, which means now (A1695).
 	/// </summary>
 	internal static float GetForecastSurvivingShare(this IBattleChara battleChara)
 		=> battleChara.GetForecastSurvivingShare(false);
@@ -574,15 +574,20 @@ public static partial class ObjectHelper
 
 	/// <summary>
 	/// GetForecastSurvivingShare(IBattleChara, bool) on every fall, a single hit among them, and whatever "Heal ahead
-	/// of incoming damage" says; 1 without a forecast, and also once the forecast time to death has run out to 0. Only
-	/// for FallGrounds, which measures what it held, and as the base of that share.
+	/// of incoming damage" says; 1 without a forecast, 0 once the forecast time to death has run out: it falls now (A1695).
+	/// Only for FallGrounds, which measures what it held, and as the base of that share.
 	/// </summary>
 	internal static float GetMeasuredSurvivingShare(this IBattleChara battleChara, bool instant)
 	{
 		var ttk = battleChara.GetCorrectedTTK();
-		if (float.IsNaN(ttk) || ttk <= 0f)
+		if (float.IsNaN(ttk))
 		{
 			return 1f;
+		}
+
+		if (ttk <= 0f)
+		{
+			return 0f;
 		}
 
 		var lead = instant ? GetInstantHealLeadTime() : GetHealLeadTime();

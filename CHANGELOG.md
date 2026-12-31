@@ -20,6 +20,20 @@ are not reconstructed here.
 True while the member to cleanse stands within Exuviation's reach. Ask it before using Exuviation as a cleanse, with `targetOverride: TargetType.Self`:
 the spell takes no target, and without the member in reach it does nothing for him.
 
+### Changed in RotationSolver: `CanBeHealed` reads the longest protection
+
+`StatusHelper.CanBeHealed` and `StatusHelper.PlayerCanBeHealed` are false while any invulnerability lasts beyond two GCDs. Before, the one that ended first decided.
+
+### Changed in RotationSolver: the Viper gauge states exclude each other
+
+`ViperRotation.DreadActive`, `SwiftskinsCoilOnly`, `HuntersCoilOnly`, `PitActive`, `SwiftskinsDenOnly`, `HuntersDenOnly`, `DeathRattleReady`, `LastLashReady`,
+`FirstLegacyReady`, `SecondLegacyReady`, `ThirdLegacyReady` and `FourthLegacyReady` are each true for one gauge value only. `NODREADalt` follows them.
+`NoHone` is true only without Honed Steel and without Honed Reavers.
+
+### Changed in RotationSolver: `SwiftcastForDamage` on Red Mage and `DancePartnerNeedsChange`
+
+`RDM_Reborn.SwiftcastForDamage` is false while a raise would take Swiftcast. `DancerRotation.DancePartnerNeedsChange` returns to the named partner once he is available again.
+
 ### Changed in RotationSolver: roles read Aetheric Mimicry in a list too
 
 `TargetFilter.GetJobCategory` and `TargetFilter.PlayerJobCategory` count a blue mage in the role of his Aetheric Mimicry, as `IsJobCategory` does.

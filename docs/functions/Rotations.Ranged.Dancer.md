@@ -147,8 +147,8 @@ Base class of all Dancer rotations: dance steps, Esprit and Feathers gauge, danc
 | DanceFinishGCD(out IAction?, bool) | Offers the finish of Standard or Technical Step once all its steps are done, else returns false. If the finish itself cannot be used, it returns the step action with finishNow or in the last second of the step status. | beschrieben |
 | DanceMayBegin | = Service.CountDownTime \> 0 \|\| FinishMayLand | abgeleitet |
 | DanceOfTheDawnPvEReady | = Service.GetAdjustedActionId(ActionID.SaberDancePvE) == ActionID.DanceOfTheDawnPvE | abgeleitet |
-| DancePartnerNeedsChange(string) | Whether the current dance partnership should be ended so Closed Position can pick again (concept 01, DNC, "Tanzpartner neu wählen"): while the partner is dead the partnership is lifted; while they carry the weakness of a raise, whoever … | 1× bestätigt |
-| DancePartnerRank(IBattleChara) | A member's place in the dance partner priority: the index of the first job of theirs in the list. | 1× bestätigt |
+| DancePartnerNeedsChange(string) | Whether the current dance partnership should be ended so Closed Position can pick again (concept 01, DNC, "Tanzpartner neu wählen"): the partner is dead or gone; or Closed Position is ready, the partner loses nothing by it … | beschrieben |
+| DancePartnerRank(IBattleChara, string) | A member's place in the dance partner priority: the index of the first job of theirs in the list. The partner named in the settings stands before all of them (concept 01, DNC, "Tanzpartner neu wählen", A1695). | beschrieben |
 | DisplayBaseStatus() | Draws the Dancer's debug lines: gauge, ready finishers and every proc and dance status; the TechnicalFinishPvE line shows the action itself, not whether it is ready. | beschrieben |
 | Esprit | = JobGauge.Esprit | abgeleitet |
 | ExecuteStepGCD(out IAction?) | Do the dancing steps. | 1× bestätigt |
@@ -230,6 +230,7 @@ Base class of all Dancer rotations: dance steps, Esprit and Feathers gauge, danc
 | ModifyTillanaPvE(ref ActionSetting) | Settings of the action TillanaPvE: sets ActionCheck, MPOverride, CreateConfig. | abgeleitet |
 | ModifyTripleTechnicalFinishPvE(ref ActionSetting) | Settings of the action TripleTechnicalFinishPvE: sets StatusProvide, StatusFromSelf, ActionCheck, CreateConfig. | abgeleitet |
 | ModifyWindmillPvE(ref ActionSetting) | Settings of the action WindmillPvE: sets StatusProvide, CreateConfig. | abgeleitet |
+| NamedDancePartner(string) | The member named in the rotation's settings while he can be the partner now, else null: the priority list then chooses. | beschrieben |
 | OwnDancePartner() | The partner is looked up among everyone targetable, not only the party list: a Duty Support partner is not in PartyMembers unless NPCs are counted as party members, and reading it from there took a living partner for a lost one - Ending … | 1× bestätigt |
 | PartnerKeepsBuffs(IBattleChara) | Whether a change now would only take from partner: Ending removes this dancer's Standard Finish and Devilment from them at once (measured, 21 of 21), and a new partner gets neither damage nor Esprit before the next Standard Finish or … | 1× bestätigt |
 | StandardFinishPvEReady | = Service.GetAdjustedActionId(ActionID.StandardStepPvE) == ActionID.StandardFinishPvE | abgeleitet |
@@ -276,5 +277,5 @@ Rotation "Reborn". (abgeleitet)
 | InBurstStatus | = StatusHelper.PlayerHasStatus(true, StatusID.Devilment) | abgeleitet |
 | MoveForwardAbility(IAction, out IAction?) | Asks in this order: EnAvantPvE, base.MoveForwardAbility(). | abgeleitet |
 | ReturnKnownWithinDance | = PauseEndIn is { } end && end \<= DanceSeconds | abgeleitet |
-| UseClosedPosition(out IAction) | Returns whether Closed Position is to be pressed: it can be used and the player has no partner yet. | beschrieben |
+| UseClosedPosition(out IAction) | Returns whether Closed Position is to be pressed: it can be used and the player has no partner yet. The target is the member named in the partner option while he can be the partner, in combat too; otherwise the one the priority list chose. | beschrieben |
 | UseStandardStep(out IAction) | Method for Standard Step Logic | 1× bestätigt |

@@ -505,6 +505,12 @@ swiftcast rezzen"; A503).
   eingeschalteten Schalter als ausdrückliche Wahl zu werten, ist meine Ableitung (CLAUDE.md, „Spielweise"). Grund: Die
   Einstellung allein trennt beim Rotmagier Swiftcast nicht von Dualcast; wer sie für Schaden ausschaltet, verlöre auch
   laut ihrem Text die Wiederbelebung mit Dualcast.
+- *Auch ein eingeschalteter Schadensschalter wartet, solange eine Wiederbelebung hinausginge* (`SwiftcastWaitsForRaise`, A1695): Liegt jemand in
+  Reichweite, reichen die MP und ist „Raise with Swiftcast or Dualcast“ an, nimmt der Zweig der Wiederbelebung Swiftcast im späten
+  Webfenster, und kein Schadensschalter nimmt ihn vorher. Der Schalter des Spielers entscheidet, ob Swiftcast zwischen den Toden für Schaden geht,
+  nicht, ob ein Toter wartet. *Im Kampf:* Der Beschwörer läuft, „Swiftcast for movement uptime“ ist an, der Heiler liegt. Ohne die Regel fiele
+  Swiftcast im ersten Fenster für Ruby Rite, bevor die Wiederbelebung ihn nennt.
+  *Preis:* ein GCD Schaden im Laufen je Tod.
 - *Leser:*
   - der allgemeine Zweig der Magier: Swiftcast auf einen Zauber ab 5 s Wirkzeit, der nicht die Wiederbelebung ist,
     beim Rotmagier Verthunder III und Veraero III (Spielblatt: 5,0 s);
