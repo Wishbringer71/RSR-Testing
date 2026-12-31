@@ -8,7 +8,7 @@ Basisklasse des Jobs Black Mage mit seinen Aktionen und die Rotationen für ihn.
 
 ## BlackMageRotation
 
-Base of the Black Mage rotations: exposes the job gauge, own statuses and the count of instant casts at hand, and sets the use conditions of the Black Mage actions. (beschrieben)
+Base of the Black Mage rotations: exposes the job gauge, own statuses and the count of instant casts at hand, and sets the use conditions of the Black Mage actions. (**verlässlich**)
 
 [BlackMageRotation.PvP.cs](../../RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.PvP.cs) · [BlackMageRotation.Thunder.cs](../../RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.Thunder.cs) · [BlackMageRotation.cs](../../RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.cs)
 

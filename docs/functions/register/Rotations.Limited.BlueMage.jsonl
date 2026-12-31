@@ -88,7 +88,7 @@
 {"k":"BlueMageRotation.Role","c":"43306198b91f","t":"d1ec2d98a07a","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BlueMageRotation.ShiftCarnivaleStage(int)","c":"843fb931b5b7","t":"c8263da66246","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BlueMageRotation.SpellName(uint, uint)","c":"0d345a761747","t":"db591d422833","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BlueMageRotation.SpellOf(uint)","c":"18159e4b670b","t":"dc828283ed42","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"BlueMageRotation.SpellOf(uint)","c":"18159e4b670b","t":"dc828283ed42","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BlueMageRotation.SpellTime(IBaseAction)","c":"eae13e72314a","t":"ae6874e0f107","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BlueMageRotation.SpickAndSpanMaxStacks","c":"6a02425f7d95","t":"0fd0f1d81c73","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BlueMageRotation.StageEnemies(int)","c":"15c7c7ff0737","t":"4d1d84e7947d","w":"-","s":"2026-12-31T18:21Z","v":[]}

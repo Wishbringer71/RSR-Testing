@@ -15,7 +15,7 @@ Holds the IPC functions BossModReborn offers for the Crucible: the preferred kin
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Dispose() | = IPCSubscriber\_Common.DisposeAll(\_disposalTokens) | abgeleitet |
-| GetCrucibleOpponents() | Asks BossModReborn for the Crucible opponents with their preferred kinships and parses its JSON. Returns an empty list when the function is not bound, answers nothing or fails. | beschrieben |
+| GetCrucibleOpponents() | Asks BossModReborn for the Crucible opponents with their preferred kinships and parses its JSON. Returns an empty list when the function is not bound, answers nothing or fails. | **verlässlich** |
 | IsEnabled | = IPCSubscriber\_Common.IsReady("BossModReborn") | abgeleitet |
 
 ## BMRInfo_IPCSubscriber
@@ -41,7 +41,7 @@ Holds the IPC connection to BossModReborn's cooldown plan: the upcoming planned 
 | GetUpcomingPlannedActions(float) | Returns the actions BossModReborn's plan holds within the given number of seconds and logs them when they change. Returns an empty list when the function is not bound, answers nothing or fails. | beschrieben |
 | IsEnabled | = IPCSubscriber\_Common.IsReady("BossModReborn") | abgeleitet |
 | LogChange(string) | The plan is polled every few seconds: a line per poll pushed the lines that show a fault out of the log (concept 24, "Schreiben von Dateien: verweigert ist kein Fehler", A1233). The seconds left are not named; they change every poll. | beschrieben |
-| LogPlan(List\<BMRPlannedAction\>) | Writes the number and names of the planned actions to the debug log, only when the text differs from the last line logged. | beschrieben |
+| LogPlan(List\<BMRPlannedAction\>) | Writes the number and names of the planned actions to the debug log, only when the text differs from the last line logged. | **verlässlich** |
 | OnActionsChanged() | = \_actionsChangedCallback?.Invoke() | abgeleitet |
 | SubscribeActionsChanged(Action) | Registers the callback for BossModReborn's event that the plan changed, replacing an earlier one. Returns false, with nothing registered, when subscribing throws. | beschrieben |
 | UnsubscribeActionsChanged() | Removes the subscription to the plan-changed event and forgets the callback; a failure is only logged. Safe to call without a subscription. | beschrieben |

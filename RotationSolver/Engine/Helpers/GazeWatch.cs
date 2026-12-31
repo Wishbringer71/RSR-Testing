@@ -277,9 +277,9 @@ internal static partial class GazeWatch
 	}
 
 	/// <summary>
-	/// Every frame in combat with RSR on: within the lead before a gaze, a player who faces into one is turned to the middle
-	/// of the widest safe gap - away from a gaze, towards an inverted one. Off with "Turn away from gaze attacks", and
-	/// without a measured lead (A786).
+	/// Turns a player who faces into a gaze due within the lead: to the middle of the widest safe stretch near the
+	/// running cast's or the targeted enemy's direction, else of the widest safe gap overall. Does nothing out of
+	/// combat, with "Turn away from gaze attacks" off, or without a measured lead.
 	/// </summary>
 	internal static unsafe void TurnAway()
 	{
@@ -1641,9 +1641,9 @@ internal static partial class GazeWatch
 	}
 
 	/// <summary>
-	/// What the action is. BossModReborn's runtime-built gazes first (no gaze: the eye or the sense is decided elsewhere),
-	/// then its inverted and normal lists, the sheet's gaze mark, and the name of a gaze or of an inverted gaze; a name
-	/// both carry counts as neither. The names are read once in the background; until then the lists and the mark count.
+	/// Returns what the action is: BossModReborn's runtime-built gazes first (none), then its inverted and normal
+	/// lists, the sheet's gaze mark, and, only for an action without a cast mark and a ground area, the name of a gaze
+	/// or inverted gaze; a name both carry counts as neither. Until the names are read the lists and the mark count.
 	/// </summary>
 	private static Kind KindOf(uint actionId)
 	{

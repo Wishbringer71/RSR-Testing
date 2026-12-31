@@ -29,7 +29,7 @@
 {"k":"DutyRotation.GetPhantomLevel(PhantomJob)","c":"e46dace0db86","x":"Returns the level of a phantom job, 0 unless it is the active one. Must not be called with None, which lies outside the array.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DutyRotation.HasBlessing","c":"29e4b76f36a3","t":"dd99030c99f7","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.HasCleansing","c":"36a4ea24bb28","t":"c38e9e94796f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DutyRotation.HasHostilesInMaxRange","c":"61f8ad8b3868","t":"4e6f78cba628","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DutyRotation.HasHostilesInMaxRange","c":"61f8ad8b3868","t":"4e6f78cba628","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DutyRotation.HasHostilesInRange","c":"5f926b834025","t":"f97e04e4d816","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.HasLockoutStatus","c":"e8ec4ee5b84c","t":"46c716464e02","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.HasPhantomJudgment","c":"a3b5b2c01161","t":"d297aaa4a245","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -39,10 +39,10 @@
 {"k":"DutyRotation.HealAreaGCD(out IAction?)","c":"88b123916efe","x":"Offers a duty GCD that heals the party, asked before the job's own. Returns false here, for a duty's rotation to override.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DutyRotation.HealSingleAbility(IAction, out IAction?)","c":"eb03e646001a","x":"Offers a duty ability that heals one member, asked before the job's own while a single heal is due. Returns false here, for a duty's rotation to override.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DutyRotation.HealSingleGCD(out IAction?)","c":"924ffe45c5d8","x":"Offers a duty GCD that heals one member, asked before the job's own. Returns false here, for a duty's rotation to override.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"DutyRotation.HeavenlySwordHasVulnerabilityInCone()","c":"0e5978607edf","x":"Returns whether an enemy with a Vulnerability Down status stands where Heavenly Sword would strike: 6 yalms plus its hitbox, within 60 degrees of the player's facing.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"DutyRotation.HeavenlySwordHasVulnerabilityInCone()","c":"0e5978607edf","x":"Returns whether an enemy with a Vulnerability Down status stands where Heavenly Sword would strike: 6 yalms plus its hitbox, within 60 degrees of the player's facing.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DutyRotation.HostileTarget","c":"178067e149ed","t":"5c739501563c","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.InCombat","c":"776bccc8f3a3","t":"92d3e959440a","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DutyRotation.InterruptAbility(IAction, out IAction?)","c":"b84bb0e95245","x":"Offers a duty ability that interrupts an enemy's cast, asked before the job's own while an interrupt is due. Returns false here, for a duty's rotation to override.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"DutyRotation.InterruptAbility(IAction, out IAction?)","c":"b84bb0e95245","x":"Offers a duty ability that interrupts an enemy's cast, asked before the job's own while an interrupt is due. Returns false here, for a duty's rotation to override.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DutyRotation.IsBurst","c":"e1a5014e0c40","t":"e863427b4a8c","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.IsInMeleeCombo","c":"597fdb48f660","x":"True while the last combo action belongs to Red Mage's melee combo: Riposte, Zwerchhau, Redoublement with their enchanted versions, Verholy, Verflare or Scorch.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DutyRotation.IsLastComboAction(ReadOnlySpan<ActionID>)","c":"53972f946a5c","t":"12e34490eff9","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -51,7 +51,7 @@
 {"k":"DutyRotation.ModifyAetherialGainPvE(ref ActionSetting)","c":"fb8d4c6f248f","t":"aaceeed97fe5","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyBattleBellPvE(ref ActionSetting)","c":"659cf6783d3b","t":"9e2bb5ee7c06","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyBladeblitzPvE(ref ActionSetting)","c":"726dd645705e","t":"cd7fc9dedb97","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DutyRotation.ModifyBlazingSpellbladePvE(ref ActionSetting)","c":"d956a350d763","t":"cd7fc9dedb97","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DutyRotation.ModifyBlazingSpellbladePvE(ref ActionSetting)","c":"d956a350d763","t":"cd7fc9dedb97","x":"Modifies the settings for Blazing Spellblade.","why":"The text names Sundering Spellblade, whose method is another one (PhantomRotation.cs:893); PhantomRotation.cs:925-929 sets Blazing Spellblade.","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"DutyRotation.ModifyBlessedRainPvE(ref ActionSetting)","c":"46e389202d5a","t":"aaceeed97fe5","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyBlessingPvE(ref ActionSetting)","c":"9c07200f3ab0","t":"b010065c2b50","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyCleansingPvE(ref ActionSetting)","c":"9c12a3b4672f","t":"d2b196314a75","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -95,7 +95,7 @@
 {"k":"DutyRotation.ModifyOccultSprintPvE(ref ActionSetting)","c":"378847ff519d","t":"17b31bdc895c","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyOccultTreasuresightPvE(ref ActionSetting)","c":"05494f8d521b","t":"709c7b184aa5","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyOccultUnicornPvE(ref ActionSetting)","c":"06b483d5e75e","t":"06c103d3ff2b","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DutyRotation.ModifyOffensiveAriaPvE(ref ActionSetting)","c":"d3b7c0cd3bb8","t":"a29849c3f01c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DutyRotation.ModifyOffensiveAriaPvE(ref ActionSetting)","c":"d3b7c0cd3bb8","t":"a29849c3f01c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DutyRotation.ModifyPhantomAimPvE(ref ActionSetting)","c":"0899831d8af2","t":"5561d68773dc","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyPhantomDoomPvE(ref ActionSetting)","c":"536eaab69cf9","t":"877bea90ff59","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyPhantomFirePvE(ref ActionSetting)","c":"e7603d34d586","t":"0514fc995d9d","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -105,7 +105,7 @@
 {"k":"DutyRotation.ModifyPhantomRejuvenationPvE(ref ActionSetting)","c":"d2fae2c2a009","t":"49ef61baf7a0","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyPhantomSwordDancePvE(ref ActionSetting)","c":"56f9e1720321","t":"cd7fc9dedb97","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyPilferWeaponPvE(ref ActionSetting)","c":"ea01a7648778","t":"32fee968c027","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DutyRotation.ModifyPledgePvE(ref ActionSetting)","c":"85536ee90241","t":"7e43a65180bb","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DutyRotation.ModifyPledgePvE(ref ActionSetting)","c":"85536ee90241","t":"7e43a65180bb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DutyRotation.ModifyPrayPvE(ref ActionSetting)","c":"bf320954616b","t":"cbdb0a3aff62","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyPredictPvE(ref ActionSetting)","c":"23615577a0b6","t":"802f9507f44d","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyQuickstepPvE(ref ActionSetting)","c":"ae9609a8453c","t":"cd7fc9dedb97","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -117,7 +117,7 @@
 {"k":"DutyRotation.ModifyShirahadoriPvE(ref ActionSetting)","c":"027cfa391c97","t":"9a6ccec32fad","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyShockCannonPvE(ref ActionSetting)","c":"578d7cac2f29","t":"dc188e0072f4","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifySilverCannonPvE(ref ActionSetting)","c":"f6fd5972641b","t":"dc188e0072f4","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DutyRotation.ModifyStarfallPvE(ref ActionSetting)","c":"1237867e205e","t":"03b35387f2ef","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DutyRotation.ModifyStarfallPvE(ref ActionSetting)","c":"1237867e205e","t":"03b35387f2ef","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DutyRotation.ModifySteadfastStancePvE(ref ActionSetting)","c":"d937519b8730","t":"cd7fc9dedb97","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyStealPvE(ref ActionSetting)","c":"98c762f8fea0","t":"811555d916b6","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifySunbathPvE(ref ActionSetting)","c":"ff32d56e95f5","t":"aaceeed97fe5","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -132,7 +132,7 @@
 {"k":"DutyRotation.ModifyVariantRaisePvE(ref ActionSetting)","c":"c55383f3abe4","t":"b9d24b823bb2","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyVigilancePvE(ref ActionSetting)","c":"e6dda06cdbfa","t":"78bd8094e7ee","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyVrilPvE(ref ActionSetting)","c":"46dbbd93d2ae","t":"f7fed9f4e238","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DutyRotation.ModifyVrilPvE_9345(ref ActionSetting)","c":"bf1285d422da","t":"2b17a22ed7a2","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DutyRotation.ModifyVrilPvE_9345(ref ActionSetting)","c":"bf1285d422da","t":"2b17a22ed7a2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DutyRotation.ModifyWeatherPvE(ref ActionSetting)","c":"7f58034646b8","t":"aaceeed97fe5","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.ModifyZeninagePvE(ref ActionSetting)","c":"7cbe6d443d57","t":"daca3d5d9b8a","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DutyRotation.MoveBackAbility(IAction, out IAction?)","c":"8a10385f8521","x":"Offers a duty ability that carries the player back, asked before the job's own on that command. Returns false here, for a duty's rotation to override.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

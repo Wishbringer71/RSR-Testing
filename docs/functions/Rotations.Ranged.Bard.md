@@ -81,7 +81,7 @@ Harmonic Arrow and The Warden's Paean in PvP (concept 25, "PvP: Jobs", A1507). (
 | SongDuration(IBaseAction) | How long song lasts: the "Duration" its tooltip states at the player's level, the generated table where the tooltip states none (A382). The song's duration in seconds. | beschrieben |
 | SongEndAfter(float) | = SongTime \<= time | abgeleitet |
 | SongEndAfterGCD(uint, float) | = SongEndAfter(GCDTime(gctCount, offset)) | abgeleitet |
-| SongTime | Gets the current song timer in milliseconds. | beschrieben |
+| SongTime | Gets the time left on the current song in seconds, less the rest of the running GCD, so what remains when the next GCD can go; negative when the song ends before that. | beschrieben |
 | SongTimeRaw | = JobGauge.SongTimer / 1000f | abgeleitet |
 | SoulVoice | Gets the amount of Soul Voice accumulated | beschrieben |
 | Stated(ActionID) | = ActionTooltip.TryStatedPotency((uint)action, out var potency) ? potency : 0f | abgeleitet |
@@ -121,7 +121,7 @@ Rotation "Reborn". (abgeleitet)
 | BiteBeatsArea(IBaseAction, out IAction?) | Asks in this order: bite. | abgeleitet |
 | BurstMedicineWindow | = InBurstStatus | abgeleitet |
 | CanUseApexArrow(out IAction) | Asks in this order: ApexArrowPvE, QuickNockPvE, LadonsbitePvE. | abgeleitet |
-| CountDownAction(float) | Defines logic for actions to take during the countdown before combat starts. | beschrieben |
+| CountDownAction(float) | Defines logic for actions to take during the countdown before combat starts. | **verlässlich** |
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: TroubadourPvE, base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: TroubadourPvE, base.DefenseSingleAbility(). | abgeleitet |
 | DispelAbility(IAction, out IAction?) | Asks in this order: TheWardensPaeanPvE, base.DispelAbility(). | abgeleitet |

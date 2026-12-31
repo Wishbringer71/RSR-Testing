@@ -277,10 +277,10 @@ Rotation "Reborn". (abgeleitet)
 | HealSingleAbility(IAction, out IAction?) | Asks in this order: BenedictionPvE, TetragrammatonPvE, LastResortOnFigure(), base.HealSingleAbility(), CanUseWhileMoving(), DivineBenisonPvE, TetragrammatonPvE, base.HealSingleAbility(). | abgeleitet |
 | HealSingleGCD(out IAction?) | Asks in this order: base.HealSingleGCD(), AfflatusSolacePvE, RegenPvE, CureIiPvE, CurePvE, TrySustainRegenOnTank(), CureIiPvE, CurePvE, base.HealSingleGCD(). | abgeleitet |
 | HoldForSlow(string, bool) | Asked every frame; the trace gets a line when a hold begins, when it ends and why, and when something other than the slow itself releases Holy into a slowed pack - the cap above all, which no other line shows. | beschrieben |
-| HolyStunLandsIn(IBaseAction) | The time until a Holy begun with the next GCD has its stun on the enemies: the GCD, the cast, and the delay the session has measured between the hit and the stun. | beschrieben |
+| HolyStunLandsIn(IBaseAction) | The time until a Holy begun with the next GCD has its stun on the enemies: the GCD, the cast, and the delay the session has measured between the hit and the stun. | **verlässlich** |
 | LongestHolyStunInRadius(float, out int) | The longest stun of a Holy still running on a hostile inside the radius, including one that has hit and not landed yet ( StunWatch.StunLeftBy). | beschrieben |
 | MoveForwardAbility(IAction, out IAction?) | Asks in this order: AetherialShiftPvE, base.MoveForwardAbility(). | abgeleitet |
-| NoBurstWindowLeft | The target falls before Presence of Mind is back, so no window comes that Afflatus Misery could wait for (concept 01, "Afflatus Misery am Ende eines Kampfs", A1298). False while no time to kill is measured. | beschrieben |
+| NoBurstWindowLeft | The target falls before Presence of Mind is back, so no window comes that Afflatus Misery could wait for (concept 01, "Afflatus Misery am Ende eines Kampfs", A1298). False while no time to kill is measured. | **verlässlich** |
 | ProtectiveAbility(IAction, out IAction?) | Asks in this order: LiturgyOfTheBellPvE, base.ProtectiveAbility(). | abgeleitet |
 | RaiseGCD(out IAction?) | Asks in this order: RaisePvE, base.RaiseGCD(). | abgeleitet |
 | SecondPressWaits() | Whether the second press of Liturgy of the Bell waits: more hits of a learned series are to come, and each heals with its stack for twice what the press gives for it (concept 08, "Der zweite Druck wartet", A1663). | beschrieben |
@@ -289,7 +289,7 @@ Rotation "Reborn". (abgeleitet)
 | ShouldStretchHolyStun() | Whether this GCD should go to something other than Holy because the stun of the last one outlasts the landing of the next. | beschrieben |
 | SwiftRaisePending | No GCD method spends the Swiftcast kept for a raise, while the option for it is on. | beschrieben |
 | ThinAirAheadOfRaise(IAction) | Thin Air for the raise that follows: where it costs the raise no time, or where the MP do not pay for this raise and another one - then the charge is worth the animation lock the raise comes later by (concept 11, "Thin Air vor der … | beschrieben |
-| TraceStretch(string) | The GCD path asks every frame; a line is written when the outcome changes or once a GCD has passed. | beschrieben |
+| TraceStretch(string) | The GCD path asks every frame; a line is written when the outcome changes or once a GCD has passed. | **verlässlich** |
 | TrySustainRegenOnTank(out IAction?) | Proactive wall-to-wall sustain: keep Regen up on the tank as they commit to a pull. | beschrieben |
 | UnderMpPressure | MP has fallen to where Lucid Dreaming would be cast, and Lucid cannot answer it: it is on cooldown, not yet learned, or switched off. | beschrieben |
 

@@ -187,7 +187,7 @@ Keeps the entry in the server info bar and finds or pulses the hotbar slots of a
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Dispose() | Removes the server bar entry and forgets its text and click handler, so that a later update creates it anew. | beschrieben |
+| Dispose() | Removes the server bar entry and forgets its text and click handler, so that a later update creates it anew. | **verlässlich** |
 | FindActionBarSlots(uint, List\<ActionBarSlotRef\>) | Fills the list, cleared first, with every hotbar slot that shows the action with this adjusted id, over all hotbar windows that exist. The list stays empty when the game's hotbar data cannot be read. | beschrieben |
 | GetJobIcon(Job) | Returns the text icon of a job, class or crafter; an exclamation mark for an unknown one. | beschrieben |
 | HideEntry() | Hides the server bar entry if it exists and is shown; it is not removed. | beschrieben |
@@ -255,7 +255,7 @@ Finds the rotation classes of this library, creates them per job on demand, pick
 | LoadCustomRotationGroup(List\<Assembly\>) | Collects the rotation classes with an empty constructor and groups them by the first job of their Jobs attribute, by name and extra rotations last. Also clears the rotations created so far and the list of failed ones. | beschrieben |
 | LoadDutyRotationGroup(List\<Assembly\>) | Returns the duty rotation classes with an empty constructor, grouped by the territory ids of their DutyTerritory attribute. One without that attribute is left out. | beschrieben |
 | MatchesRotationName(Type, string?) | True when a stored name means this rotation: its full name, its class name alone, or the same class name in another namespace. A name on the renamed list matches only the type listed there; an empty name never matches. | beschrieben |
-| OwnsUnchosenValues(ICustomRotation, CombatType) | Whether the values a player who never chose a rotation stored under the empty choice belong to rotation: the first registered for the player's job and the combat type that is no extra rotation. | beschrieben |
+| OwnsUnchosenValues(ICustomRotation, CombatType) | Whether the values a player who never chose a rotation stored under the empty choice belong to rotation: the first registered for the player's job and the combat type that is no extra rotation. | **verlässlich** |
 | RefreshActions() | Reads the action lists of the current job and duty rotation again, at most once a second unless a new duty rotation has reset the timer. | beschrieben |
 | RetryFailedRotations() | Tries every five seconds to create the rotations whose constructor failed before and puts each back in its place in the list. True when at least one now works. | beschrieben |
 | TryGetTypes(Assembly) | Returns the types of an assembly, or an empty array with a warning in the log if any of them cannot be loaded. | beschrieben |
@@ -338,7 +338,7 @@ Works out each cycle what RSR should do next beside damage - heal, defend, raise
 | ShouldHealSelf(float, float, bool) | True when the player himself needs a single-target heal by the same threshold rules as a member. False when dead, mounted in PvP, or left to his heal over time while out of danger. | beschrieben |
 | ShouldHealSingle(float, float, bool, bool) | Counts the party members below their single-target heal threshold. The thresholds are health shares without and with a heal over time; with restorable, a member an area heal brings nothing is left out. | beschrieben |
 | ShouldHealSingle(IBattleChara, float, float, bool, bool, bool, float) | restorable: counted for the area heal, unless one brings him nothing (concept 07, A544, A1609). | beschrieben |
-| StatusFromAutomatic() | Asks each automatic rule in turn and returns all flags that apply together; None when nothing is called for. | beschrieben |
+| StatusFromAutomatic() | Asks each automatic rule in turn and returns all flags that apply together; None when nothing is called for. | **verlässlich** |
 | StatusFromCmdOrCondition() | Translates the running special command into its flags and adds Burst whenever AutoBurst is on. A command without flags here, such as LimitBreak, yields nothing more. | beschrieben |
 | StatusFromHealing() | Returns which heals are called for now, area or single and ability or spell each on its own, from forecast health, Doom, heals over time and an announced area hit. | beschrieben |
 | StatusFromHealToDefeat() | Figures only healing defeats (concept 07, A516): a reason to heal of their own, apart from the party's health and from the settings that let a non-healer heal the party - a healer whenever one stands, anyone else when the option and the … | beschrieben |
@@ -361,7 +361,7 @@ Builds each cycle the lists everything else reads - party, alliance, hostiles an
 | FillReady(List\<IBattleChara\>, List\<IBattleChara\>, bool, Func\<IBattleChara, bool\>) | The qualifying enemies that may be acted on now: all of them once the delay has run, otherwise those that cannot wait. | beschrieben |
 | ForgetProvokeTurns() | Keeps the turn of each enemy that still qualifies for a provoke and drops the others, so an enemy that qualifies again later starts a new turn. | beschrieben |
 | GetAllTargets() | Returns the targetable characters of the object table without the player's own pet and, if set, without target dummies. The list is one shared instance, refilled on each call. | beschrieben |
-| GetDeathTarget() | Returns the dead character to raise: those RaiseType allows, after the raise delay. | beschrieben |
+| GetDeathTarget() | Returns the dead character to raise: those RaiseType allows, after the raise delay. | **verlässlich** |
 | GetDispelTarget() | Returns the party member to cleanse, after the Esuna delay, which a dangerous status about to run out skips. | beschrieben |
 | GetPriorityDeathTarget(List\<IBattleChara\>, RaiseType) | Picks from the dead: a tank first if no tank of the own party stands, else healer, tank, Summoner or Red Mage if set, then the rest. The H2 setting turns the order within each group except the healers. Null for an empty list. | beschrieben |
 | HealerDispelTarget(List\<IBattleChara\>, bool) | A healer's cleanse (concept 07, "Reinigung oder Heilung", A565): one that saves a life - a status that kills when it runs out - goes before every heal, except that it yields to a member of the critical class while every such cleanse still … | beschrieben |

@@ -37,12 +37,12 @@
 {"k":"PictomancerRotation.CreatureMotifDrawn","c":"a2785fc67558","t":"43a03cfc7e5e","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"PictomancerRotation.DisplayBaseStatus()","c":"8b3643233791","x":"Draws the Pictomancer gauge, motif and muse flags, statuses and stacks, and which button replacements are active, as ImGui text.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PictomancerRotation.HammerStacks","c":"b2a95c991de7","t":"d91b6f2a6d6f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.HasAetherhues","c":"50220d326c0e","t":"966881366312","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasAetherhues","c":"50220d326c0e","t":"966881366312","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"PictomancerRotation.HasAetherhues2","c":"3e6f376437c9","t":"18be46ee3808","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"PictomancerRotation.HasHammerTime","c":"d9ec618645d6","t":"912fbc761492","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"PictomancerRotation.HasHyperphantasia","c":"f213ea9a636c","t":"22fd6e1e6576","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"PictomancerRotation.HasMonochromeTones","c":"bcf93a2175a5","t":"365ca483839c","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.HasRainbowBright","c":"fd20ca4d54e3","t":"81fa7f82eab5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasRainbowBright","c":"fd20ca4d54e3","t":"81fa7f82eab5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"PictomancerRotation.HasStarryMuse","c":"85395758049d","t":"aee1dba69fe7","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"PictomancerRotation.HasStarstruck","c":"6458446424ba","t":"81fa7f82eab5","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"PictomancerRotation.HasSubtractivePalette","c":"6fe71d302f67","t":"b92af4a12b51","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -67,6 +67,6 @@
 {"k":"PictomancerRotation.Paint","c":"cc3d738b5566","t":"daa9f36cfba4","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"PictomancerRotation.PaletteGauge","c":"62d7d13f1e45","t":"76dd78a79576","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"PictomancerRotation.PaletteWantedPvP","c":"afe53e4d0905","t":"044934f765b8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"PictomancerRotation.SubtractiveStacks","c":"6638e90a461e","t":"2d239c0ee117","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.SubtractiveStacks","c":"6638e90a461e","t":"2d239c0ee117","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"PictomancerRotation.TemperaCoatEndsPvP","c":"fa05f6daf291","t":"cd0b80cd2509","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"PictomancerRotation.WeaponMotifDrawn","c":"075a967971f0","t":"2d66a0894897","w":"-","s":"2026-12-31T18:21Z","v":[]}

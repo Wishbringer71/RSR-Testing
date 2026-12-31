@@ -7,7 +7,7 @@
 {"k":"AnimationLockTweak.FightTiming","c":"692bf7d8dc87","t":"9982e4f40fef","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"AnimationLockTweak.Frame(ActionManager*, float)","c":"935642ec8fe2","t":"3e33f13931b1","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"AnimationLockTweak.GiveBackOtherTools()","c":"e1dbe2a6d453","t":"f2b7e69c36ce","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AnimationLockTweak.HasTakenOver(string)","c":"66d5ed58e29f","t":"4f0432eb09c5","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"AnimationLockTweak.HasTakenOver(string)","c":"66d5ed58e29f","t":"4f0432eb09c5","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"AnimationLockTweak.KeptEstimate","c":"9ac2b3934ea2","t":"44793d150e54","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"AnimationLockTweak.Learn(float)","c":"88886fd81ee4","t":"6bc6e4a184ab","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"AnimationLockTweak.LookForOtherTools()","c":"ee93a5d234c7","t":"6447093c4b4e","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}

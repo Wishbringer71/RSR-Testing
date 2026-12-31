@@ -4,7 +4,7 @@
 {"k":"AttackType","c":"8998be6b51a9","t":"ed1dea97c2c5","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"AttackTypeKind","c":"dc131eeb67ce","t":"655ee202ead7","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"AttackTypeKind.IsMagic(uint)","c":"cee78df57e3b","t":"208060e6c3b2","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AttackTypeKind.IsPhysical(uint)","c":"df1271eae6e3","t":"f270ae497750","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"AttackTypeKind.IsPhysical(uint)","c":"df1271eae6e3","t":"f270ae497750","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"AutoStatus","c":"9bc642e30cfc","t":"b6814e110595","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BMRCrucibleOpponent","c":"6c8e04439af4","x":"One opponent of the Beastmaster's Crucible as BossModReborn reports it, with its board, order, module and the kinships it prefers. Read from JSON, so the member names are bound to that plugin.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BMRPlannedAction","c":"e4df7b47f1e2","t":"356006867ee2","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -31,7 +31,7 @@
 {"k":"EnumExtensions.DescriptionCache`1","c":"fec3ef4011e9","x":"Holds the display texts of one enum type, so the generic GetDescription looks them up without boxing the value.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"EnumExtensions.DescriptionCache`1.Get(T)","c":"394a6f9c020e","x":"Returns the localized text of the value; refreshes the localization first and empties the cache when its version has changed.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"EnumExtensions.GetDescription(Enum)","c":"dc97b3c9586d","x":"Returns the localized text of an enum value whose type is only known at run time, from a cache shared by all enums and emptied when the localization version changes.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"FrameCached`1","c":"525c483442a6","t":"b1d999458f12","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"FrameCached`1","c":"525c483442a6","t":"b1d999458f12","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"FrameCached`1.Value","c":"520db66c6c6b","x":"Returns the value, computed at most once per frame, or once per the given milliseconds when a time to live is set. Always computed on first use and after a reset.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"HardCastRaiseType","c":"353983367120","t":"e5b8e582611e","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IEnoughLevel","c":"2536d3cb91a5","t":"9a1c08963eb3","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -88,7 +88,7 @@
 {"k":"RandomDelay","c":"d72ce92b78f2","t":"2aaff3ae8624","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"RandomDelay.Delay(bool)","c":"17096f730c65","t":"a692297ed26e","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"RandomDelay.Delay`1(T?)","c":"5ac009b6b560","t":"7f584e0d799f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RandomDelay.RandomDelay(Func<Vector2>)","c":"802b5c539743","t":"f2c373ac8aae","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RandomDelay.RandomDelay(Func<Vector2>)","c":"802b5c539743","t":"f2c373ac8aae","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"RotationType","c":"23074bdff706","t":"1d52fd3f7749","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"SettingOverride","c":"c42526d485ae","t":"3bcaf587dc81","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"SpecialCommandType","c":"36e731d84d24","t":"3bc715a0bd08","w":"-","s":"2026-12-31T18:21Z","v":[]}

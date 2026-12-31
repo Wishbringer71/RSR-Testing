@@ -39,7 +39,7 @@ How a hit of an AttackType row meets the target's defences: physical (slashing, 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | IsMagic(uint) | Magic: met by magic mitigation and vulnerability. | beschrieben |
-| IsPhysical(uint) | Slashing, piercing, blunt or shot: met by physical mitigation and vulnerability. | beschrieben |
+| IsPhysical(uint) | Slashing, piercing, blunt or shot: met by physical mitigation and vulnerability. | **verlässlich** |
 
 ## AutoStatus
 
@@ -175,7 +175,7 @@ Holds the display texts of one enum type, so the generic GetDescription looks th
 
 ## FrameCached`1
 
-Without ttlMs the value is computed once per frame (DataCenter.Frame, concept 24, "Ein Ergebnis gilt, bis sich seine Grundlage ändert"); a ttlMs throttles a costly query on purpose and is read against the clock. (beschrieben)
+Without ttlMs the value is computed once per frame (DataCenter.Frame, concept 24, "Ein Ergebnis gilt, bis sich seine Grundlage ändert"); a ttlMs throttles a costly query on purpose and is read against the clock. (**verlässlich**)
 
 [FrameCached.cs](../../RotationSolver/Engine/Data/FrameCached.cs)
 
@@ -369,7 +369,7 @@ Randomly delays the change of a boolean value. Initializes a new instance of the
 |---|---|---|
 | Delay(bool) | Delays the change of the boolean value. The delayed boolean value. | beschrieben |
 | Delay\`1(T?) | Delays the retrieval of an item. The delayed item. | beschrieben |
-| RandomDelay(Func\<Vector2\>) | Initializes a new instance of the RandomDelay struct. | beschrieben |
+| RandomDelay(Func\<Vector2\>) | Initializes a new instance of the RandomDelay struct. | **verlässlich** |
 
 ## RotationType
 

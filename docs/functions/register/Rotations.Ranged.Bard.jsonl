@@ -1,5 +1,5 @@
 {"k":"BRD_DefaultPvP","c":"67d38def114c","t":"3df364e24d79","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"BRD_Reborn.CountDownAction(float)","c":"c51abd8b4cf9","t":"6de7a6ef02d3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"BRD_Reborn.CountDownAction(float)","c":"c51abd8b4cf9","t":"6de7a6ef02d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BRD_Reborn.DotGoesBeforeArea(out IAction?)","c":"86e6cdbd7af9","t":"0e357c3a393e","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BRD_Reborn.DotsReadyForBurst","c":"07dd7d8b7315","t":"e9a8f774ac03","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BRD_Reborn.GetNextSongTrack(SongTrack)","c":"231deb92eb90","x":"Returns the song that follows in the configured order of FirstSong, SecondSong and ThirdSong; any song that is neither first nor second leads back to FirstSong.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -22,7 +22,7 @@
 {"k":"BardRotation.Repertoire","c":"d42adf247754","t":"0e9d6d95c8c8","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BardRotation.Song","c":"b6c7144e6810","t":"29f554501cf7","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BardRotation.SongDuration(IBaseAction)","c":"62c27c943408","t":"6cc51687158c","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"BardRotation.SongTime","c":"6d6161489f44","t":"68bd01a440c8","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"BardRotation.SongTime","c":"6d6161489f44","t":"68bd01a440c8","x":"Gets the time left on the current song in seconds, less the rest of the running GCD, so what remains when the next GCD can go; negative when the song ends before that.","why":"Not milliseconds and not the raw timer: SongTimeRaw divides by 1000 and the GCD's rest is taken off; BardRotation.cs:76, 81.","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"BardRotation.SoulVoice","c":"2884d7efe27f","t":"ee5558630bc5","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BardRotation.StrikesPotency(int)","c":"8433f3d6ea0d","t":"ffcbf061fb72","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"ChurinBRD.BurstActions","c":"f9fe083995ea","x":"Returns the burst buffs known at the player's level: Raging Strikes, Battle Voice, Radiant Finale. Built on first read and never refreshed on this instance, even if the level changes.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}

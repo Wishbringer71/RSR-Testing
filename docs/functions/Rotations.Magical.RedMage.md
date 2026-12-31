@@ -180,7 +180,7 @@ Base of the Red Mage rotations: exposes both mana gauges, mana stacks and own st
 | IsInMeleeCombo | True when the last combo action still has a follow-up at this level: Zwerchhau and Redoublement also need the mana or Magicked Swordplay, then Verholy or Verflare, Scorch and Resolution. | beschrieben |
 | ManaHeldForEmbolden(int) | The mana the combo waits for before Embolden (concept 01, "Mana vor Embolden", A1478): it goes once both gauges would run over until Embolden returns, at its cost at the earliest. | beschrieben |
 | ManaNeeded() | Backward-compatible aggregate for callers that still use a single threshold. Returns the max of both per-color needs to remain conservative. | beschrieben |
-| ManaNeededBlack() | Black mana counterpart for asymmetric pooling. | beschrieben |
+| ManaNeededBlack() | Black mana counterpart for asymmetric pooling. | **verlässlich** |
 | ManaNeededNoPooling() | Returns the mana per color from which the melee combo goes: its cost at the current level, or more while Embolden is still to come, up to the point where both gauges would overflow before it returns. | beschrieben |
 | ManaNeededWhite() | Asymmetric mana gating for starting melee: separate requirements for White and Black. Pools to 42\|31 when Embolden is approaching, falls back to 50 or 20/35/50 depending on unlocks and Embolden state. | beschrieben |
 | ManaStacks | = JobGauge.ManaStacks | abgeleitet |

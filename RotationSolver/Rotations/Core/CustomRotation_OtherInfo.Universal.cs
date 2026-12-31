@@ -13,10 +13,9 @@ namespace RotationSolver.Rotations;
 public partial class CustomRotation
 {
 	/// <summary>
-	/// No spell with a cast time can start now: the player moves without the movement lock, BossMod's AI moves him, a
-	/// knockback runs or no-casting is commanded, or the job's shortest cast fits neither under BossMod's cast limit nor
-	/// before a status that damages every action lands; and no Swiftcast, Triplecast or Dualcast makes the next spell
-	/// instant. What a caster can still use then is an instant GCD (concept 03, "C6").
+	/// True while no spell with a cast time can start and none is instant: the player moves without the movement lock,
+	/// BossMod moves him or cancels casts, a knockback runs, no-casting is commanded, or the job's shortest cast meets
+	/// BossMod's cast limit, a status that damages actions, a danger, an avoidable hit or the walking forecast.
 	/// </summary>
 	[Description("Cast start blocked")]
 	public static bool CastStartBlocked => !HasSwift

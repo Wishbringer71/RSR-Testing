@@ -17,10 +17,10 @@ The action info for the Lumina.Excel.Sheets.Action. (beschrieben)
 | ActionBasicInfo(IBaseAction, bool) | Initializes a new instance of the ActionBasicInfo struct. | beschrieben |
 | ActionManagerStatusValid() | Whether the action manager says the current ability is ready and valid. | beschrieben |
 | AdjustedID | Gets the adjusted ID of the action, considering any modifications. | beschrieben |
-| Aspect | Gets the aspect of the action. Returns ActionSetting.AspectOverride when set; otherwise falls back to the game data value. For multi-aspect actions use Aspects or HasAspect. | beschrieben |
+| Aspect | Gets the aspect of the action. Returns ActionSetting.AspectOverride when set; otherwise falls back to the game data value. For multi-aspect actions use Aspects or HasAspect. | **verlässlich** |
 | Aspects | Gets all aspects for this action, including any additional aspects set via ActionSetting.AdditionalAspects. | beschrieben |
 | AttackKinds | The kinds of attack this action is (concept 03, "Gegner mit Stacheln", A1335): magic where the sheet says 5; physical where it names a weapon's kind or the weapon itself (1 to 4, -1); the job's own where it says none (0, breath, limit … | beschrieben |
-| AttackType | Gets the attack type of the action. Returns ActionSetting.AttackTypeOverride when set; otherwise falls back to the game data value. For multi-type actions use AttackTypes or HasAttackType. | beschrieben |
+| AttackType | Gets the attack type of the action: ActionSetting.AttackTypeOverride when set, otherwise the game data value, and 255 - no defined member, not Unknown - where the sheet names none. For multi-type actions use AttackTypes or HasAttackType. | beschrieben |
 | AttackTypes | Gets all attack types for this action, including any additional types set via ActionSetting.AdditionalAttackTypes. | beschrieben |
 | BasicCheck(bool, bool, bool, bool, bool, TargetType) | Checks everything that needs no target or cooldown: level, enabled, slot, MP, quest, status, combo, job, casting, the rotation's own checks and the holds. A refusal leaves its part in BasicRefusal; the target override is not used. | beschrieben |
 | BossModCastLimitRefuses(float) | The test of ExceedsBossModCastLimit, without its trace line. | beschrieben |
@@ -33,7 +33,7 @@ The action info for the Lumina.Excel.Sheets.Action. (beschrieben)
 | CanTargetPartyPet | Gets a value indicating whether this action can target a party member's pet. | beschrieben |
 | CanTargetSelf | Gets a value indicating whether this action can target the player themselves. | beschrieben |
 | CastCouldStartNow | Whether a cast of this action could begin now as far as its cast time decides: the player is not walking without the movement lock, no danger forbids the spot under it, BossMod's cast limit and a landing penalty allow it. | beschrieben |
-| CastsBetweenGcds | Whether this is an ability whose cast time fits between two GCDs (in PvE the battlehorns, 1 s). | beschrieben |
+| CastsBetweenGcds | Whether this is an ability whose cast time fits between two GCDs (in PvE the battlehorns, 1 s). | **verlässlich** |
 | CastStartBlockedNow(bool) | Whether no spell with a cast time may start now, whatever the spell: no-casting is commanded, a knockback runs, the player moves without the movement lock, BossMod walks him to the end of a death counter, or its AI moves or cancels. | beschrieben |
 | CastTime | Gets the casting time of the action. | beschrieben |
 | CastType | Gets the cast type of the action. | beschrieben |
@@ -127,12 +127,12 @@ The action cooldown information. (beschrieben)
 | JustUsedAfter(float) | Determines whether the action was just used after the specified time. | beschrieben |
 | MaxCharges | Gets the maximum number of charges. | beschrieben |
 | ReadyWithin(float) | Whether one charge stands ready within seconds from now. | beschrieben |
-| RecastTime | Gets the total recast time. | beschrieben |
+| RecastTime | Gets the total recast time. | **verlässlich** |
 | RecastTimeElapsed | Gets the elapsed recast time minus the default GCD remain. | beschrieben |
 | RecastTimeElapsedOneCharge | Gets the elapsed recast time for one charge minus the default GCD elapsed. | beschrieben |
 | RecastTimeElapsedOneChargeRaw | Gets the raw elapsed recast time for one charge. | beschrieben |
 | RecastTimeElapsedRaw | Gets the raw elapsed recast time. | beschrieben |
-| RecastTimeOneChargeRaw | Gets the raw recast time for one charge. | beschrieben |
+| RecastTimeOneChargeRaw | Gets the raw recast time for one charge. | **verlässlich** |
 | RecastTimeRemain | Gets the remaining recast time. | beschrieben |
 | RecastTimeRemainOneCharge | Gets the remaining recast time for one charge minus the default GCD remain. | beschrieben |
 | RecastTimeRemainOneChargeRaw | Gets the raw remaining recast time for one charge. | beschrieben |
@@ -155,7 +155,7 @@ Setting from the developer. (beschrieben)
 
 ## ActionTargetInfo
 
-The target info (beschrieben)
+The target info (**verlässlich**)
 
 [ActionTargetInfo.AreaDamage.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.AreaDamage.cs) · [ActionTargetInfo.Cone.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.Cone.cs) · [ActionTargetInfo.Deployment.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.Deployment.cs) · [ActionTargetInfo.Filtering.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.Filtering.cs) · [ActionTargetInfo.HostileGround.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.HostileGround.cs) · [ActionTargetInfo.Invulnerability.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.Invulnerability.cs) · [ActionTargetInfo.LeapTarget.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.LeapTarget.cs) · [ActionTargetInfo.Parry.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.Parry.cs) · [ActionTargetInfo.PvP.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.PvP.cs) · [ActionTargetInfo.Recall.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.Recall.cs) · [ActionTargetInfo.Result.Navmesh.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.Result.Navmesh.cs) · [ActionTargetInfo.Result.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.Result.cs) · [ActionTargetInfo.Scoring.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.Scoring.cs) · [ActionTargetInfo.Universal.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.Universal.cs) · [ActionTargetInfo.cs](../../RotationSolver/Engine/Actions/ActionTargetInfo.cs)
 
@@ -212,7 +212,7 @@ The target info (beschrieben)
 | GroundAreaCoveringMost(float, IEnumerable\<IBattleChara\>, IPlayerCharacter) | The spot within range of the player, at one of canAffects, whose area covers the most of them; among equals the one they stand closest around. Null when nobody can be covered. | beschrieben |
 | HealRatio | The line the heal-need filter (AutoHealCheck) reads: the action's own heal ratio, unless the running heal path sets its own (the downtime heal, IBaseAction.HealRatioOverride). | beschrieben |
 | HitsFrom(Vector3, IBattleChara) | Without the height: the floor under a hovering enemy lies below it, up to the depth the placement looks (A1408). | beschrieben |
-| HitsUntouchable(IBattleChara) | Concept 03, "Gegner, die keine Fläche treffen darf" (A572): whether this area attack, centred on centre (the player for an area around him), would catch an enemy no attack may hit - by the action's shape, and for a cone around the player … | beschrieben |
+| HitsUntouchable(IBattleChara) | Returns whether this area attack, centred on centre, would catch another enemy no attack may hit, or one that turns this kind of attack back; for a cone around the player by his facing. | beschrieben |
 | HostileInFacingCone(uint, float) | Whether a hostile stands within range of the player and in the cone of actionId before him, as the targeting of a cone cast from the player counts it - for a running channel that still reaches someone (A380). | beschrieben |
 | HpPercent(IBattleChara) | = c.MaxHp == 0 ? 0 : (float)c.CurrentHp / c.MaxHp | abgeleitet |
 | InCone(uint, Vector3, Vector3, float) | Whether the cone of \<actionId\> along \<axis\> (unit length) touches a hitbox of \<radius\> at \<toEnemy\>: the apex moves back until the edge of the cone lies one radius further out. | beschrieben |
@@ -247,7 +247,7 @@ The target info (beschrieben)
 | PullsAt(Vector3) | "Don't pull new enemies" (concept 03, A826; concept 23, A834): whether this attack's area, centred on centre - around the player with aroundPlayer -, would reach an enemy that is not fighting yet. | beschrieben |
 | RandomMagicalTarget(IEnumerable\<IBattleChara\>) | Returns a random targetable figure from a fixed list of casters and healers, else from a second list of other jobs, else any; null when there is none. | beschrieben |
 | RandomMeleeTarget(IEnumerable\<IBattleChara\>) | Returns a random targetable figure of the first role present: melee, caster, physical ranged, tank, healer, then any; null when there is none. | beschrieben |
-| RandomObject(IEnumerable\<IBattleChara\>) | Returns a random one of the figures that can be targeted now, or null. | beschrieben |
+| RandomObject(IEnumerable\<IBattleChara\>) | Returns a random one of the figures that can be targeted now, or null. | **verlässlich** |
 | RandomPhysicalTarget(IEnumerable\<IBattleChara\>) | Returns a random targetable figure from a fixed list of mostly physical jobs (tanks included), else from a second list, else any; null when there is none. | beschrieben |
 | RandomPickByJobs(IEnumerable\<IBattleChara\>, Job\[\]) | Returns a random targetable figure among those on one of the given jobs, whatever the order of the jobs; null when there is none. | beschrieben |
 | RandomPickByJobs(IEnumerable\<IBattleChara\>, JobRole\[\]) | Returns a random targetable figure of the first of the given roles that is present, in the order given; null when none is. | beschrieben |
@@ -255,7 +255,7 @@ The target info (beschrieben)
 | Range | The range of this action. | beschrieben |
 | RecallsLoosePack(IBattleChara) | Concept 03, "Gegner, die keine Fläche treffen darf" (A1423): whether this is a tank's area around himself that would hit an enemy now attacking a member who is no tank. | beschrieben |
 | Refused(string, bool) | Records why the movement safety check withheld this action, for the diagnostics window, and answers false. | beschrieben |
-| Resists(IBattleChara, StatusID\[\]) | A1335: whether the enemy carries one of these resistances. The lists hold spikes and reflections beside immunities (Ice Spikes, Repelling Spray, Magitek Field); those answer to the spikes setting, so with it off they bar no attack. | beschrieben |
+| Resists(IBattleChara, StatusID\[\]) | A1335: whether the enemy carries one of these resistances. The lists hold spikes and reflections beside immunities (Ice Spikes, Repelling Spray, Magitek Field); those answer to the spikes setting, so with it off they bar no attack. | **verlässlich** |
 | SelfAimedShape | A channel aimed by the player's facing - Flamethrower, Apokalypsis - is typed in the sheet as aimed at the caster (cast type 1, range 0, an effect range); its effect text names the shape before him. Read only for that form (A380). | beschrieben |
 | SelfStillCarriesGrant(TargetType, bool) | Whether the action goes to the player - its own target type, or the caller's targetOverride - and the status it gives its target still stands there. | beschrieben |
 | ShouldCheckMoveSafety() | Determines whether the movement safety check should be performed for the current action. true if the movement safety check should be performed; otherwise, false. | beschrieben |
@@ -310,7 +310,7 @@ The base action for all actions. (beschrieben)
 |---|---|---|
 | AdjustedID | = Info.AdjustedID | abgeleitet |
 | BackBefore(float) | Whether this action, pressed now, is ready again before the next tankbuster on the player needs it: a charge left after the press, or one charge's recast over before the hit less what of the action's own duration must stand before it … | beschrieben |
-| BaseAction(ActionID, bool) | The default constructor | beschrieben |
+| BaseAction(ActionID, bool) | Creates the action from its id: loads the game's row and sets up target, basic and cooldown info with fresh settings; the flag marks a duty action. Throws when the sheet has no such row. | beschrieben |
 | BuildDefaultConfig() | Concept 03, "Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist": a second copy replaces the first, so every second the first still had is lost. | beschrieben |
 | CanUse(out IAction, bool, bool, bool, bool, bool, bool, bool, bool, byte, bool, TargetType, Func\<IBattleChara, bool\>?) | As IBaseAction.CanUse: Can I use this action.  | abgeleitet |
 | Config | As IBaseAction.Config: The current setting for this action.  | abgeleitet |
@@ -334,7 +334,7 @@ The base action for all actions. (beschrieben)
 | Name | = Info.Name | abgeleitet |
 | NoFightFollows(IBattleChara?) | No fight follows this one, so there is nothing to keep a cooldown for: target, or without one any enemy, is the last boss of the duty ( DataCenter.NoFightFollowsInThisDuty). | beschrieben |
 | ReachesAny(TargetResult, List\<IBattleChara\>) | A929 (concept 07, "Der Heil-GCD für ein Mitglied der kritischen Klasse"): the target is one of them, or an area heal covers one. | beschrieben |
-| RecordOwnPress(uint, ulong) | The press's bookkeeping, from the moment it leaves: the tankbuster plan counts its own press before the server confirms it (concept 09, "Die Zustände je Wirken"); its round trip is measured on the request itself (ActionManagerEx). | beschrieben |
+| RecordOwnPress(uint, ulong) | Records an own press when it leaves: remembers it as RSR's queued press when the game queued it, and tells the tankbuster plan (which counts it before the server confirms), the sleep watch and the deep dungeon crowd watch. | beschrieben |
 | SafetyMayEndAChannel(uint) | The paths that answer a safety call, and the player's own press: they may end a damage channel (A380). | beschrieben |
 | SkipPositionSafetyCheck | { get =\> Config.SkipPositionSafetyCheck; set =\> Config.SkipPositionSafetyCheck = value; } | abgeleitet |
 | SortKey | = Cooldown.CoolDownGroup | abgeleitet |
@@ -442,7 +442,7 @@ Represents an action that can be performed. (beschrieben)
 | ID | Gets the ID of this action. | beschrieben |
 | MinHPFeature | Gets or sets a value indicating whether this action is restricted by min HP. | beschrieben |
 | MinHPPercent | The target's health share (0..1) above which the action may be used; read only while MinHPFeature is on. | beschrieben |
-| SkipPositionSafetyCheck | When true, the BossModReborn position-safety check is skipped for this action. | beschrieben |
+| SkipPositionSafetyCheck | When true, the BossModReborn position-safety check is skipped for this action. | **verlässlich** |
 | SortKey | Gets the key used for sorting this action. | beschrieben |
 | Use() | Uses the action. True if the action was successfully used; otherwise, false. | beschrieben |
 
@@ -465,11 +465,11 @@ The interface of the base action. (beschrieben)
 | CommandedDefenceRunning | Set while the single defence runs under the player's command: the hold above spares that path, and only that path - he commanded a defence, not every one (concept 09). | beschrieben |
 | Config | The current setting for this action. | beschrieben |
 | Cooldown | The cd information. | beschrieben |
-| CriticalHealTargets | Set while the heal path asks its GCDs only for a heal that reaches a member in the critical class: any other target is refused (concept 07, "Der Heil-GCD für ein Mitglied der kritischen Klasse", A929). | beschrieben |
+| CriticalHealTargets | Set while the heal path asks its GCDs only for a heal that reaches a member in the critical class: any other target is refused (concept 07, "Der Heil-GCD für ein Mitglied der kritischen Klasse", A929). | **verlässlich** |
 | ForceEnable | While true, actions count as enabled and skip the rotation's check and several holds. Set through ForceEnableScope. | beschrieben |
 | HealPathRunning | Set while a heal path runs: the hold above spares it (a tank Superbolide left at 1 HP needs the heal in Heart of Corundum). Its own flag, because TargetOverride can outlive its path. | beschrieben |
 | HealRatioOverride | The line AutoHealCheck filters at in place of each action's own heal ratio; null keeps the action's. | beschrieben |
-| HealsAtOnceOnly | Set while the heal abilities are asked for a member in the critical class: one that heals only with its ticks to come is refused, and the job's heal path goes on to its next (concept 07, "Die Notfallheilung zwischen zwei Zaubern", A1687). | beschrieben |
+| HealsAtOnceOnly | Set while the heal abilities are asked for a member in the critical class: one that heals only with its ticks to come is refused, and the job's heal path goes on to its next (concept 07, "Die Notfallheilung zwischen zwei Zaubern", A1687). | **verlässlich** |
 | HeldForTheNextFight(IBattleChara?) | = this is BaseAction own && own.HeldForTheNextFight(target) | abgeleitet |
 | HoldDefenceOnSelf | Set for a whole cycle of the rotation while a measured tankbuster's plan, or an invulnerability that keeps the hit off, makes the player's own defence unneeded: true rejects every rated defence aimed at him outside the heal paths, except … | beschrieben |
 | IgnoreClipping | While true, there is no GCD to delay, so abilities also pass inside the window kept free before the next GCD. | beschrieben |
@@ -480,10 +480,10 @@ The interface of the base action. (beschrieben)
 | LimitBreakPathRunning | Set only while the Limit Break path of a party without other players runs (concept 03, "Limit Break allein", A628): upstream's block of every Limit Break in the basic check (54fba5714) stays for all other paths. | beschrieben |
 | NoFightFollows(IBattleChara?) | = this is BaseAction own && own.NoFightFollows(target) | abgeleitet |
 | PlacesWhileMoving | Set while a rotation asks for an area on the ground whose own option says it goes while the player moves: the general switch for that does not hold it (concept 07, "Bodenflächen dort, wo die Gruppe steht", A1564). | beschrieben |
-| PreviewTarget | The target for preview. | beschrieben |
+| PreviewTarget | The target for preview. | **verlässlich** |
 | ProtectiveChoices | The ids a heal or defence path found usable in this cycle of the rotation, cleared where the cycle begins. | beschrieben |
 | ProtectivePathRunning | Whether the path running now heals or defends: the heal paths, the area defence, the single defence. | beschrieben |
-| PullPreparationOnly | Set while the rotation's countdown path is asked before the first GCD of a pull without a countdown: only an action that states no damage and does not move the player may answer (concept 03, "Den Kampf eröffnen", pull without a countdown … | beschrieben |
+| PullPreparationOnly | Set while the rotation's countdown path is asked before the first GCD of a pull without a countdown: only an action that states no damage and does not move the player may answer (concept 03, "Den Kampf eröffnen", pull without a countdown … | **verlässlich** |
 | ResetOverrides() | Puts the flags a rotation path sets for its actions back to their rest values, between passes of the rotation. ActionPreview and the flags of the other file part are not among them, except the heal ratio. | beschrieben |
 | SelfProtectionHitsMe | Set by the defence dispatch while a defence path runs: whether the hit that opened it reaches the player. False rejects the actions that protect only him (concept 13, A233); null outside the paths. | beschrieben |
 | Setting | The setting to use this action. | beschrieben |
@@ -495,7 +495,7 @@ The interface of the base action. (beschrieben)
 
 ## IBaseItem
 
-The base item. (beschrieben)
+The base item. (**verlässlich**)
 
 [IBaseItem.cs](../../RotationSolver/Engine/Actions/IBaseItem.cs)
 

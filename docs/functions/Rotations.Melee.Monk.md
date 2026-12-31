@@ -121,7 +121,7 @@ Concept 01, "Masterful Blitz wartet nur auf ein Riddle of Fire, das kommt" (A153
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: RiddleOfEarthPvE, FeintPvE, base.DefenseSingleAbility(). | abgeleitet |
 | EmergencyAbility(IAction, out IAction?) | Asks in this order: PerfectBalancePvE, base.EmergencyAbility(). | abgeleitet |
 | FormForTheReturn(out IAction?) | A pause that outlasts the form leaves the first strike without its bonus and its fury; Form Shift costs nothing there (concept 03, "K6 – Aufbauende Abläufe je Job", A1472). | beschrieben |
-| FormHit(IBaseAction, bool, bool, out float) | Reads the potency one hit of the action has in its form from the tooltip, taking the higher Form Potency if stated and multiplying by the least critical factor where the form guarantees a critical hit. False when no potency is stated. | beschrieben |
+| FormHit(IBaseAction, bool, bool, out float) | Reads the potency one hit of the action has in its form from the tooltip, taking the higher Form Potency if stated and multiplying by the least critical factor where the form guarantees a critical hit. False when no potency is stated. | **verlässlich** |
 | GeneralAbility(IAction, out IAction?) | Asks in this order: EarthsReplyPvE, EnlightenmentPvE, HowlingFistPvE, base.GeneralAbility(). | abgeleitet |
 | GeneralGCD(out IAction?) | Asks in this order: PhantomRushPvE, TornadoKickPvE, RisingPhoenixPvE, FlintStrikePvE, ElixirBurstPvE, ElixirFieldPvE, CelestialRevolutionPvE, PhantomRushPvE, TornadoKickPvE, RisingPhoenixPvE, FlintStrikePvE, ElixirBurstPvE, ElixirFieldPvE … | abgeleitet |
 | HealAreaAbility(IAction, out IAction?) | Asks in this order: EarthsReplyPvE, MantraPvE, base.HealAreaAbility(). | abgeleitet |
@@ -249,7 +249,7 @@ The replies, Rising Phoenix and Thunderclap in PvP (concept 25, "PvP: Jobs", A15
 | RaptorFury | Gets the amount of available Raptor Fury stacks. | beschrieben |
 | RaptorUnlocked | = DataCenter.PlayerSyncedLevel() \>= 18 | abgeleitet |
 | RiddleOfFireDueWithinPerfectBalance | Whether Riddle of Fire comes off cooldown after the current weave window, and in time to be woven before the Masterful Blitz of a Perfect Balance pressed now - the weaponskill after its stacks. | beschrieben |
-| RisingPhoenixPays(IAction, out IAction?) | Rising Phoenix raises the next weaponskill by half: its last charge waits for Phantom Rush, the hardest one. | beschrieben |
+| RisingPhoenixPays(IAction, out IAction?) | Rising Phoenix raises the next weaponskill by half: its last charge waits for Phantom Rush, the hardest one. | **verlässlich** |
 | RisingPhoenixPvEReady | = Service.GetAdjustedActionId(ActionID.MasterfulBlitzPvE) == ActionID.RisingPhoenixPvE | abgeleitet |
 | ThunderclapShields(out IAction?) | Thunderclap puts a barrier on the player who rushes to an enemy, or on the member he rushes to: it goes for whoever is attacked, within the distance the player allows for leaps. | beschrieben |
 | TornadoKickPvEReady | = Service.GetAdjustedActionId(ActionID.MasterfulBlitzPvE) == ActionID.TornadoKickPvE | abgeleitet |

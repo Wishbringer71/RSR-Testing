@@ -51,7 +51,7 @@ Emits the items of one item search category (43) and three fixed filter groups a
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddToList(Item) | Determines whether the specified item should be added to the list. True if the item should be added; otherwise, false. | beschrieben |
+| AddToList(Item) | Determines whether the specified item should be added to the list. True if the item should be added; otherwise, false. | **verlässlich** |
 | BeforeCreating() | Clears the list of added item names before creating the list of items. | beschrieben |
 | ToCode(Item) | Converts the specified item to its code representation. The code representation of the item. | beschrieben |
 

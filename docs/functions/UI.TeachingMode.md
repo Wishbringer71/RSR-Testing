@@ -26,7 +26,7 @@ Draws the teaching mode highlight: a tinted frame around every visible hotbar an
 
 ## HotbarAddonHelper
 
-Finds the game's hotbar windows (ten normal bars, cross hotbar, double cross hotbars) and matches their slots with RSR's actions and items; used by highlight, disabled tint and keybind display. (beschrieben)
+Finds the game's hotbar windows (ten normal bars, cross hotbar, double cross hotbars) and matches their slots with RSR's actions and items; used by highlight, disabled tint and keybind display. (**verlässlich**)
 
 [HotbarAddonHelper.HighQuality.cs](../../RotationSolver/UI/TeachingMode/HotbarAddonHelper.HighQuality.cs) · [HotbarAddonHelper.cs](../../RotationSolver/UI/TeachingMode/HotbarAddonHelper.cs)
 
@@ -39,7 +39,7 @@ Finds the game's hotbar windows (ten normal bars, cross hotbar, double cross hot
 | GetHotbarAddons(List\<nint\>) | Refills the list with the addresses of all hotbar windows that currently exist, hidden ones included; missing ones are left out, so positions do not match the addon index. | beschrieben |
 | GetHotbarID(IAction?) | Returns the slot type and id to look for on the hotbars: an item, a general action (categories 10 and 11) or the action's adjusted id. Null for null, other kinds, or a general action the sheet does not know. | beschrieben |
 | IsSlotMatch(uint, in HotbarSlot, HotbarID) | True if the slot holds the wanted entry: type and id must agree, high-quality items counting as their normal item; a PvP combo slot matches by the action it currently shows. | beschrieben |
-| IsVisible(AtkResNode\*) | True if the UI node and all its parents are visible; also true for a null node. | beschrieben |
+| IsVisible(AtkResNode\*) | True if the UI node and all its parents are visible; also true for a null node. | **verlässlich** |
 | IsVisible(AtkUnitBase\*) | = unit != null && unit-\>IsVisible && unit-\>VisibilityFlags != 1 && IsVisible(unit-\>RootNode) | abgeleitet |
 | SlotActionId(uint, HotbarSlotType) | The id a hotbar slot shows, comparable with RSR's: the game numbers a high-quality item apart from the normal one, RSR names both by the normal one (A1299). | beschrieben |
 | TryGetRaptureHotbarIndex(nint, int, RaptureHotbarModule\*, out int) | Translates a hotbar window into the index of the hotbar data it shows; the cross hotbars report the set they currently display. False if that index lies outside the module's hotbars. | beschrieben |

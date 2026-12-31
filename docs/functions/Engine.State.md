@@ -43,12 +43,12 @@ The signs that a mechanic needs the player's feet although nothing marks the spo
 | AnyHostile(Func\<IBattleChara, bool\>) | Over the targetable enemies; a reader that must see the untargetable helpers too walks AreaCasters (A277, A303). | beschrieben |
 | AnyHostileCasting(Func\<Action, bool\>) | = AnyHostile(h =\> h != null && h.CastActionId != 0 && TryGetCastAction(h, out var action) && check(action)) | abgeleitet |
 | AnyLiving(JobRole, bool) | A blue mage counts in the role of his Aetheric Mimicry through IsJobCategory (A526, A559). | beschrieben |
-| AnyLivingHealer(bool) | Whether a healer in the party is alive, the player counted unless excludeSelf. | beschrieben |
+| AnyLivingHealer(bool) | Whether a healer in the party is alive, the player counted unless excludeSelf. | **verlässlich** |
 | AnyLivingRaiser(bool) | Is someone alive who could raise, in the set the current raise settings draw targets from? | beschrieben |
 | AnyLivingRaiser(bool, bool) | True when someone alive in the party could raise; with a raise setting that includes the alliance, also someone there. healersOnly counts healer jobs alone, otherwise Summoner and Red Mage as well. MP and cooldowns are not checked. | beschrieben |
 | AnyMemberAttacked(float) | Whether an enemy has the player or a living party member as his target, within yalms of the player: the sign of a hit in PvP, where nothing announces one (concept 25, "PvP: Wechselwirkungen und Synergien", A1498). | beschrieben |
 | AnyMemberCritical() | Whether a living party member is in the critical class ( ObjectHelper.IsInCriticalClass(IBattleChara)): what may otherwise wait does not. | beschrieben |
-| AnyMemberToHeal() | Whether a member who takes healing lacks HP. | beschrieben |
+| AnyMemberToHeal() | Whether a member who takes healing lacks HP. | **verlässlich** |
 | AnyRecordedActionSince(DateTime, ReadOnlySpan\<ActionID\>) | True when one of the given actions was used by the player at or after the given time, as far as the limited record reaches. | beschrieben |
 | AnyRecordedActionWithin(double, ReadOnlySpan\<ActionID\>) | = AnyRecordedActionSince(DateTime.UtcNow - TimeSpan.FromSeconds(seconds), ids) | abgeleitet |
 | AreaCastCanReachPlayer(IBattleChara, Action) | Whether a listed area cast can reach the player (concept 13, A218). | beschrieben |
@@ -57,15 +57,15 @@ The signs that a mechanic needs the player's feet although nothing marks the spo
 | AreaCastReachesParty(IBattleChara, Action) | Whether a listed area cast reaches the party in the sense the area-defence flag needs: the player, or at least two living party members - more than a single target (concept 13, A218). | beschrieben |
 | AreaCastWindowLeft(IBattleChara, bool) | As above, with the window an area cast under two GCDs has of its own (IsAreaCastInWindow). | beschrieben |
 | AreaDefenseOpenFor | Seconds the area defence still stays open for the earliest announced hit (concept 08, "Rückhaltung für Schaden: der letzte Einschub gehört der Abwehr"): zero where the time of the hit is unknown or the player asked for the defence himself … | beschrieben |
-| AreaHitAnnounced | Whether area damage on the party is announced, from any source, without asking how hard it lands: an area marker on the party, a listed area cast reaching the party, a large measured one even when interruptible, or a BossMod raidwide … | beschrieben |
-| AreaHitHorizon(uint, IBattleChara?) | Seconds until the last hit of the cast: a series hits for its learned span after the cast lands, and only what stands until then counts (A460). | beschrieben |
+| AreaHitAnnounced | Whether area damage on the party is announced, from any source, without asking how hard it lands: an area marker on the party, a listed area cast reaching the party, a large measured one even when interruptible, or a BossMod raidwide … | **verlässlich** |
+| AreaHitHorizon(uint, IBattleChara?) | Seconds until the last hit of the cast: a series hits for its learned span after the cast lands, and only what stands until then counts (A460). | **verlässlich** |
 | AreaHitPending | An announced area hit that has not landed yet: the area-defense signal, or a BossMod raidwide still ahead inside the mitigation window - including the last moment before it, where the signal already lets go. | beschrieben |
 | AreaHitReachesPlayer | Whether the area hit that opens the area defence reaches the player himself - the question for the actions that protect only him (concept 13, A218). | beschrieben |
 | AreaHitReachesPlayerForDefense | The same for what the area defence spends on the player himself: under "Skip area defence for casts that missed you" a cast that missed him last time does not count, also where the flag stands for the others it hits (concept 13, A1312). | beschrieben |
 | AreaMaySparePull(bool) | Whether any area may have to spare an enemy: the guard is on, or the engage setting attacks only some enemies not fighting yet (concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen", A884). | beschrieben |
 | AreaMeasurementTally | How often each reason decided an enemy cast that hit the player, since the plugin was loaded. | beschrieben |
 | AreaMeasurementTallyText | The tally as one line for the windows. | beschrieben |
-| AreaShapeReaches(IBattleChara, Action, IBattleChara) | True when the area of an enemy's cast covers this member, by the shape, size and direction of the game's data and both hitboxes. A targeted single hit reaches only its target; an action without a radius counts as reaching everyone. | beschrieben |
+| AreaShapeReaches(IBattleChara, Action, IBattleChara) | True when the area of an enemy's cast covers this member, by the shape, size and direction of the game's data and both hitboxes. A targeted single hit reaches only its target; an action without a radius counts as reaching everyone. | **verlässlich** |
 | AreaShareCallsForMitigation(float, float) | The size rule of Skip mitigation for small area casts, for a measured share: whether a hit of this size calls for the party mitigation. | beschrieben |
 | AreaShareNow(uint, IBattleChara?, out float) | The share of maximum HP a listed area action of caster is expected to take when it lands: its stored unmitigated figure times what gets through the mitigation that still stands then - on the caster, and on the living party member it … | beschrieben |
 | AreHostilesCastingKnockback | = \_areHostilesCastingKnockback.Value | abgeleitet |
@@ -105,7 +105,7 @@ The signs that a mechanic needs the player's feet although nothing marks the spo
 | CastReachesPlayer(IBattleChara) | Whether the enemy cast h is casting reaches the player, from the shape the game data gives it - listed or not. Read by HitSeries for the first hit of a series that is announced by a cast. | beschrieben |
 | CastsBegunBetween(DateTime, DateTime) | Lists the enemy casts, untargetable helpers included, that began after the first time and up to the second, judged by how long each has been running. Each caster appears once. | beschrieben |
 | CastWindowLeft(IBattleChara, bool) | The cast recognition lets go one GCD before the cast ends (IsHostileCastingBase). Beside a prediction, or for a large interruptible cast, the defence stays open until a press no longer arrives in time. | beschrieben |
-| CheckUnnamedTankbuster(string) | A tankbuster hit the player: one the rule had given to the other tank ends that reading for the territory. Not when the mask named him in the meantime, which his defence then followed. | beschrieben |
+| CheckUnnamedTankbuster(string) | A tankbuster hit the player: one the rule had given to the other tank ends that reading for the territory. Not when the mask named him in the meantime, which his defence then followed. | **verlässlich** |
 | ClosingSpeed(IBattleChara) | Yalms per second by which the distance between the player and target shrinks, from this read and the last one; 0 on a new target or after more than a GCD without a read, negative while it grows (concept 03, "C4", A605). | beschrieben |
 | CollectMeasuredHitsOn(IBattleChara, float, List\<(float LandsIn, float Share)\>) | The announced hits of measured size that reach member within within seconds, in the order they land: a cast at him, and a listed area cast that reaches him and that nobody leaves any more. | beschrieben |
 | CombatFrame(bool, bool) | Called by ActionUpdater every frame it reads the combat state, after it did. | beschrieben |
@@ -207,7 +207,7 @@ The signs that a mechanic needs the player's feet although nothing marks the spo
 | IsHostileCastingListedTank(IBattleChara) | Whether the hostile is casting an action from the curated tankbuster list, without the target-identity fallback that IsHostileCastingTank adds on top of it. | beschrieben |
 | IsHostileCastingStop | = \_isHostileCastingStop.Value | abgeleitet |
 | IsHostileCastingStopBase(IBattleChara, Func\<Action, bool\>) | True when the character's uninterruptible cast passes the check and is within CastingStopTime of its end, or at any time with "Stop for the whole cast" on. Interruptible casts never count. | beschrieben |
-| IsHostileCastingTank(IBattleChara) | True while the enemy casts something from the tankbuster list, or anything at its own current target, within the window of IsHostileCastingBase. The second case also matches ordinary uninterruptible casts. | beschrieben |
+| IsHostileCastingTank(IBattleChara) | True while the enemy casts something from the tankbuster list, or anything at its own current target, within the window of IsHostileCastingBase. The second case also matches ordinary uninterruptible casts. | **verlässlich** |
 | IsHostileCastingTankBusterAtMe | True if a hostile is casting a tankbuster at the player specifically, whatever their role. | beschrieben |
 | IsHostileCastingToTank | = \_isHostileCastingToTank.Value | abgeleitet |
 | IsHostileStop(IBattleChara) | = IsHostileCastingStopBase(h, static act =\> OtherConfiguration.HostileCastingStop.Contains(act.RowId)) | abgeleitet |
@@ -266,7 +266,7 @@ The signs that a mechanic needs the player's feet although nothing marks the spo
 | IsInVaultOneiron | = TerritoryID == 1279 | abgeleitet |
 | IsInWindurst | = TerritoryID == 1368 | abgeleitet |
 | IsKnownTankbusterCastAt(IBattleChara?, ulong) | An enemy - a helper too - casting at the member with this id an action on the tankbuster list or one the tankbuster table has measured, in the window of the cast recognition. | beschrieben |
-| IsLakshmiCastingSpecialIndicator() | True while an attack of Lakshmi that Vril is for resolves within 3 seconds, or Alluring Embrace is to come. | beschrieben |
+| IsLakshmiCastingSpecialIndicator() | True while an attack of Lakshmi that Vril is for resolves within 3 seconds, or Alluring Embrace is to come. | **verlässlich** |
 | IsLichCastingSpecialIndicator() | True while the Lich's Alexandrian Quake (46419) or Alexandrian Thunder (46427) in the quest battle resolves within 3 seconds. | beschrieben |
 | IsListedHostileCast(uint) | Whether an untargetable enemy casting this action is read as an enemy: the action is on the area, tankbuster or knockback list, or the tankbuster table has measured it. | beschrieben |
 | IsMagicalDamageIncoming() | Determines whether any hostile is casting an action whose attack type is magical ( AttackType.RowId == 5). | beschrieben |
@@ -291,7 +291,7 @@ The signs that a mechanic needs the player's feet although nothing marks the spo
 | IsTyrantCastingSpecialIndicator2() | True from the moment the Tyrant has cast both Scythe (46115) and Axe (46114) until its next Charybdistopia (46117) finishes. | beschrieben |
 | Job | = Player.Job | abgeleitet |
 | JobRange | Returns the range in yalms at which the job fights: 3 for tanks and melee, 5 in PvP, and 25 for everyone else or without a player. | beschrieben |
-| KeptChannelRunning | Whether a channel of the player runs that another action would end and that is still of use (concept 03, "Ein Kanal, den eine weitere Aktion beendet", A380, A733): Flamethrower and Apokalypsis while their status stands, he stands still and … | beschrieben |
+| KeptChannelRunning | Whether a channel of the player runs that another action would end and that is still of use (concept 03, "Ein Kanal, den eine weitere Aktion beendet", A380, A733): Flamethrower and Apokalypsis while their status stands, he stands still and … | **verlässlich** |
 | KnownTankbusterAtATank() | True when a tankbuster is known to be aimed at a living tank of the party, the player included: by marker, by a listed or measured cast at him, or by a BossModReborn prediction that names him. | beschrieben |
 | LargeAreaCast(bool) | True in combat when a listed area cast, interruptible or not, reaches the party within the last GCD before it lands and is expected to take at least a large barrier's share of HP. Records the announced damage; sparesGazes leaves out gazes. | beschrieben |
 | LargeAreaToMitigate | The same question asked for a mitigation, which spares a gaze where the size rule is on (concept 13, "Gegen einen Blick keine Gruppenminderung"). | beschrieben |
@@ -370,7 +370,7 @@ The signs that a mechanic needs the player's feet although nothing marks the spo
 | PressReachesBeforeSnapshot(float) | Would a press made now reach the server before a hit BossModReborn predicts hitIn seconds ahead? | beschrieben |
 | PullsIfHit(IBattleChara, bool) | "Don't pull new enemies" (concept 03, A826, A832, A833; concept 23, A834): whether hitting enemy with an action - one that also heals with healsToo - would pull it: the enemy is not fighting yet ( NotFightingYet), and the guard is on … | beschrieben |
 | PvPAutomationBlocked | = IsPvP && AutoPvpSeriesGrindEnabled | abgeleitet |
-| RaidTimeRaw | Gets or sets the seconds since the fight began, 0 when none has. Setting it moves the start back by that much; a negative value clears it. | beschrieben |
+| RaidTimeRaw | Gets or sets the seconds since the fight began, 0 when none has. Setting it moves the start back by that much; a negative value clears it. | **verlässlich** |
 | RaiseLevel | The level at which a healer or a Summoner has their raise, and the one at which a Red Mage has Verraise. | beschrieben |
 | RathalosEX | = IsInTerritory(762) | abgeleitet |
 | RathalosNormal | = IsInTerritory(761) | abgeleitet |
@@ -396,7 +396,7 @@ The signs that a mechanic needs the player's feet although nothing marks the spo
 | SameAttackHits(Action) | A765: the rows that adjoin \<act\> without a gap, carry its name and have no cast time - the hits of a cast that lands as another action, such as Claw and Tail (#43132 cast as a line, #43131 hitting as a cone behind). | beschrieben |
 | SceneNamesAnotherTank(IBattleChara) | True when another living tank is in the party and a marker or known tankbuster cast is aimed at another member, or, without such a sign, enemies attack another tank and none the player. | beschrieben |
 | ScoreSmallCastHold(Action, float, int) | Every enemy hit of an action: the landing of a held cast confirms its hold, and a hit that would have called for the party mitigation refutes it when it is neither one of the held casts nor a listed action - the cast path sees those itself … | beschrieben |
-| SetSpecialTypeWithDuration(SpecialCommandType, double) | Starts a special command for the given number of seconds instead of the standard duration and tells the listeners; EndSpecial ends the current one at once. | beschrieben |
+| SetSpecialTypeWithDuration(SpecialCommandType, double) | Starts a special command for the given number of seconds instead of the standard duration and tells the listeners; EndSpecial ends the current one at once. | **verlässlich** |
 | SettleSmallCastHold(DateTime) | Closes a hold whose time is over: its cast landed and nothing larger came with it. | beschrieben |
 | ShortCastWindowLeft(IBattleChara) | = Math.Max(0f, Math.Min(DefaultGCDTotal, h.TotalCastTime) - h.CurrentCastTime) | abgeleitet |
 | SildihnSubterrane | = IsInTerritory(1069) | abgeleitet |
@@ -417,7 +417,7 @@ The signs that a mechanic needs the player's feet although nothing marks the spo
 | SylphManagementFinished() | True when the unlock or quest with id 66049 is done on this character; false when the game state cannot be read. | beschrieben |
 | TakeHostileListAsk() | Whether a service asked since the last call. Main update. | beschrieben |
 | TankbusterMarkerKey(string) | The entry of a marker in OtherConfiguration.TankbusterMarkerWithoutHit and OtherConfiguration.TankbusterMarkerHits: the area, the path and the boss of the moment (A1388: in 24 of 64 pairs of area and path, one marker came before different … | beschrieben |
-| TankbusterOpensDefence | A tankbuster, or the player, opens the single-target defence this frame: his command, a listed tankbuster cast at him, BossModReborn's imminent one, or for a tank a known tankbuster aimed at either tank. | beschrieben |
+| TankbusterOpensDefence | A tankbuster, or the player, opens the single-target defence this frame: his command, a listed tankbuster cast at him, BossModReborn's imminent one, or for a tank a known tankbuster aimed at either tank. | **verlässlich** |
 | TankbusterReserve(IBattleChara) | How often over member has what the tankbuster aimed at him takes: his HP and the barrier that stands at the hit, over the measured hit under his mitigation and the attacker's, as in the tankbuster plan. | beschrieben |
 | TargetFreelyEnabled | = ActiveIpcOverrides?.TargetFreely ?? (Service.Config.TargetFreely \|\| TargetFreelyOverride) | abgeleitet |
 | TargetingType | Returns how the target is chosen now: a set override first, then lowest HP for a Beastmaster or Blue Mage without a tank or healer, else the chosen entry of the player's list. An empty list is filled with defaults and saved. | beschrieben |

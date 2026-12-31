@@ -20,7 +20,7 @@ Represents a custom rotation for a specific job. (beschrieben)
 | ActiveDutyRotation | = Service.Config.UseDutyActions \|\| DataCenter.IsInQuestBattle ? DataCenter.CurrentDutyRotation : null | abgeleitet |
 | AddJobBuffs(Job, byte, ref bool) | Adds a job's raid buffs and debuffs to the list of tracked buffs, once per job. Radiant Finale is added once when a Bard is of the level for it. | beschrieben |
 | AdjustId(ActionID) | Treats one action as another. | beschrieben |
-| AdjustId(uint) | Treats one action as another. | beschrieben |
+| AdjustId(uint) | Returns the id of the action the game currently puts in place of the given one, or that id itself when nothing replaces it. | beschrieben |
 | After(float, List\<PlanCandidate\>, int, out float, out int) | Returns the share of maximum health a hit still takes under the chosen bundle: reduced by its mitigations, then by its barriers, never below 0. Also gives the bundle's cost and size. | beschrieben |
 | AliveOtherPartyMemberCount | Counts the party members who are alive, without the player. | beschrieben |
 | AliveTime | How long the player has been alive. WARNING: Do Not make this method the main of your rotation. | beschrieben |
@@ -73,7 +73,7 @@ Represents a custom rotation for a specific job. (beschrieben)
 | BMRDamageType | The type of the next predicted damage event (0=None, 1=Tankbuster, 2=Raidwide, 3=Shared). | beschrieben |
 | BMRDowntimeEndIn | Seconds until the boss becomes targetable again (downtime ends). Returns float.MaxValue if no downtime end is predicted. | beschrieben |
 | BMRDowntimeIn | Seconds until the boss becomes untargetable (downtime starts). Returns float.MaxValue if no downtime is predicted. | beschrieben |
-| BMRDowntimeWithin(float) | True when BMR reports downtime within the specified seconds. Always false when BMR is inactive, or when the user has UseBmrTimeline disabled. | beschrieben |
+| BMRDowntimeWithin(float) | True when BMR reports downtime within the specified seconds. Always false when BMR is inactive, or when the user has UseBmrTimeline disabled. | **verlässlich** |
 | BMRKnockbackIn | Seconds until the next knockback event according to BMR's timeline. Returns float.MaxValue if no knockback is predicted. | beschrieben |
 | BMRRaidwideIn | Seconds until the next raidwide damage event according to BMR's timeline. Returns float.MaxValue if no raidwide is predicted. | beschrieben |
 | BMRRaidwideWithin(float) | True when BMR reports a raidwide within the specified seconds. Always false when BMR is inactive, or when the user has UseBmrTimeline disabled. | beschrieben |
@@ -100,12 +100,12 @@ Represents a custom rotation for a specific job. (beschrieben)
 | CanStrikeNow | Whether you can strike now: in combat, a hostile within your job's range, BossMod neither moving you nor forbidding your spot, and no hit you dodge landing on you within a GCD. | beschrieben |
 | CanUseWhileMoving(IBaseAction, out IAction?) | The same question as CanUse for a call whose own option says it goes while the player moves: "Use them while moving", the switch for every beneficial area on the ground, does not hold it (concept 07, "Bodenflächen dort, wo die Gruppe … | beschrieben |
 | CanWeave | Safely verifies that the player is in the middle of a GCD and has enough time to weave an oGCD. | beschrieben |
-| CastStartBlocked | No spell with a cast time can start now: the player moves without the movement lock, BossMod's AI moves him, a knockback runs or no-casting is commanded, or the job's shortest cast fits neither under BossMod's cast limit nor before a … | beschrieben |
+| CastStartBlocked | True while no spell with a cast time can start and none is instant: the player moves without the movement lock, BossMod moves him or cancels casts, a knockback runs, no-casting is commanded, or the job's shortest cast meets BossMod's cast … | beschrieben |
 | CheaperHealCover(IBaseAction, IBattleChara, bool) | The share of target's maximum HP cheaper restores if it can go to him now: its smallest heal measured in this area ( DataCenter.GetObservedHealPerCast); zero when it cannot go to him or has not been measured, which leaves the last resort … | beschrieben |
 | ChooseLastResort(IBaseAction, IBattleChara?, IBaseAction, bool) | The last resort lastResort for target, or the job's cheaper instant heal cheaper in its place where its measured heal covers what is missing - Tetragrammaton for Benediction, Lustrate for Excogitation, Druochole for Taurochole, Celestial … | beschrieben |
 | CollectCriticalMembers() | The party members in the heal chain's critical class, into \_criticalMembers; their number. | beschrieben |
 | CombatElapsedLess(float) | Whether the battle lasted less than time seconds WARNING: Do Not make this method the main of your rotation. False through a fight that was on before the plugin loaded: its start is not known, and its opener is past. | beschrieben |
-| CombatElapsedLessGCD(int) | WARNING: Do Not make this method the main of your rotation. | beschrieben |
+| CombatElapsedLessGCD(int) | Returns whether the fight has lasted at most this many GCDs; true out of combat too, false through a fight that began before the plugin loaded. WARNING: Do Not make this method the main of your rotation. | beschrieben |
 | CombatTime | How long combat has been going. WARNING: Do Not make this method the main of your rotation. | beschrieben |
 | CommandedMoveBarredByBind() | Returns whether Bind keeps the player from a move they asked for: the commanded next action, or what the rotation would use for a commanded move forward or back, is barred while bound by its own tooltip. | beschrieben |
 | CommandStatus | The CMD status, which is checked from the player. | beschrieben |
@@ -118,7 +118,7 @@ Represents a custom rotation for a specific job. (beschrieben)
 | CurrentMp | Player's MP. | beschrieben |
 | CurrentTarget | The player's target, or null if no valid target. (null clears the target) | beschrieben |
 | CustomRotation() | Sets the job icon and collects the rotation's configurable options. | beschrieben |
-| DamageAreaSettled(IBaseAction, IBattleChara?) | Whether a damage area laid now would hold its enemies: around centre - or the player, where none is given - at least one enemy has been inside the area's radius throughout the last GCD, and no fewer are inside it now than, of those still … | beschrieben |
+| DamageAreaSettled(IBaseAction, IBattleChara?) | Whether a damage area laid now would hold its enemies: around centre - or the player, where none is given - at least one enemy has been inside the area's radius throughout the last GCD, and no fewer are inside it now than, of those still … | **verlässlich** |
 | DamageAreaSettled(Vector3?, float) | = centre is { } at && HostileMovement.AreaHolds(at, radius, DataCenter.AllHostileTargets) | abgeleitet |
 | DamageWindowOpen | A damage window is open: a raid buff another member was seen to set in this fight lies on the player, or one that raises the damage an enemy takes lies on the enemy you attack, or the player is under a tincture (Medicated). | beschrieben |
 | DashDamageTarget | Concept 02, "Ansturm der Tanks im Kampf" (A954): whether a tank's dash may go for damage - only at a boss, where no pack follows before it dies; in a dungeon or an alliance raid the charge is kept for the way to the next pack. | beschrieben |
@@ -195,7 +195,7 @@ Represents a custom rotation for a specific job. (beschrieben)
 | HealForResourceWaitsForAreaHit(bool) | Whether a heal spent to keep a resource from overflowing, not because anyone lacks health, should wait: area damage on the party is announced and has not landed, and the resource is not lost within the next GCD ( lostWithinGcd). | beschrieben |
 | HealingWhileDoingNothing | Whether the player is currently doing nothing (and healing). | beschrieben |
 | HealSingleAbility(IAction, out IAction?) | The ability that heals a single character. True if the ability can be used; otherwise, false. | beschrieben |
-| HealSingleGCD(out IAction?) | Attempts to use the Heal Single GCD action. True if the action can be used; otherwise, false. | beschrieben |
+| HealSingleGCD(out IAction?) | Offers the single-target heal GCD of a rotation, for a rotation to override; the base offers none and returns false. True when one can be used. | beschrieben |
 | HealthAreaAbility | = Service.Config.HealthAreaAbility | abgeleitet |
 | HealthAreaAbilityHot | = Service.Config.HealthAreaAbilityHot | abgeleitet |
 | HealthAreaSpell | = Service.Config.HealthAreaSpell | abgeleitet |
@@ -235,7 +235,7 @@ Represents a custom rotation for a specific job. (beschrieben)
 | InClearedDuty | Whether the player has cleared the duty they are in, as the game keeps it (A779): a cleared duty is farmed, one not yet cleared is learned with wipes. A rotation may weigh a tincture in the opener by it; outside an instanced duty false. | beschrieben |
 | InCombat | Is in combat. | beschrieben |
 | InCombatPause | A pause in the fight: in combat, and no hostile within 25 yalms - nothing to strike, the boss untargetable or gone. | beschrieben |
-| InRangeOfPet(float) | Counts how many party members (alive and not full HP) are within range of the pet. | beschrieben |
+| InRangeOfPet(float) | Counts how many party members (alive and not full HP) are within range of the pet. | **verlässlich** |
 | InSleepArea(IBattleChara, IBattleChara, float) | = Vector3.Distance(other.Position, centre.Position) - other.HitboxRadius \<= radius | abgeleitet |
 | InterruptAbility(IAction, out IAction?) | Determines if an interrupt ability can be used. True if the interrupt ability can be used; otherwise, false. | beschrieben |
 | Invoke(out IAction?) | Asks in this order: LimitBreakWhenAlone(), Ability(). | abgeleitet |
@@ -273,7 +273,7 @@ Represents a custom rotation for a specific job. (beschrieben)
 | IsInHighEndDuty | Is player in high-end duty, savage, extrene or ultimate. | beschrieben |
 | IsInTEA | Is player in TEA duty. | beschrieben |
 | IsInTerritory(ushort) | Is in specified territory. True if the player is in the specified territory; otherwise, false. | beschrieben |
-| IsInTOP | Is player in TOP duty. | beschrieben |
+| IsInTOP | Is player in TOP duty. | **verlässlich** |
 | IsInUCoB | Is player in UCoB duty. | beschrieben |
 | IsInUwU | Is player in UwU duty. | beschrieben |
 | IsJobstoneless | IsPGL. | beschrieben |
@@ -304,7 +304,7 @@ Represents a custom rotation for a specific job. (beschrieben)
 | LastNextGCDId | The AdjustedID of the last NextGCD action when it changed (0 if none). | beschrieben |
 | LastPullTime | Seconds the last combat in this territory lasted; 0 when the last combat was elsewhere or there was none (A779). A pull that wiped early tells a rotation that the opener of the next one may wipe early too. | beschrieben |
 | LastResortOnFigure(IBaseAction, out IAction?) | The last resort on the figure only healing defeats that misses most, while the healing the figures receive does not finish them before the end of their cast (concept 07, "Heilziele außerhalb der Gruppe", A1640). | beschrieben |
-| LastWeaponskillBefore(IBattleChara, float) | Whether the weaponskill chosen now is the last whose effect still finds target alive lands seconds after it goes off: by its time to kill, corrected by how wrong the forecast has been lately, it outlives that after the next weaponskill … | beschrieben |
+| LastWeaponskillBefore(IBattleChara, float) | Whether the weaponskill chosen now is the last whose effect still finds target alive lands seconds after it goes off: by its time to kill, corrected by how wrong the forecast has been lately, it outlives that after the next weaponskill … | **verlässlich** |
 | LastWeaponskillOnTarget | Whether the weaponskill chosen now is the last one that lands on the hostile target RSR attacks: the one after it could begin only once the target has died - by its time to kill, corrected by how wrong the forecast has been lately, and … | beschrieben |
 | LaterWeaveWithin(float) | The next weave opens after the coming GCD: its cast, where it has one, then the measured spacing of two presses, and that spacing once more for an ability that goes ahead of the defence there. | beschrieben |
 | LateWeaveWindow | The threshold (in seconds) that defines the start of a late weave window. | beschrieben |
@@ -316,14 +316,14 @@ Represents a custom rotation for a specific job. (beschrieben)
 | LimitBreak3 | = null | abgeleitet |
 | LimitBreakLevel | The level of the LB. | beschrieben |
 | LimitBreakPvP | = null | abgeleitet |
-| LimitBreakWhenAlone(out IAction?) | The job's Limit Break of the full gauge - in the duty's last fight of the bars already full, when the next one will not fill before the enemies fall (A1445) - with no other player in the party, when the player's role calls for it: a damage … | beschrieben |
-| LiveComboTime | How long is remaining on the Combo Timer. WARNING: Do not make this method the main logic of your rotation. | beschrieben |
+| LimitBreakWhenAlone(out IAction?) | Offers the job's Limit Break at full gauge (or the last fight's full bars) with no other player in the party: damage dealers without an announced hit or critical HP, tanks against one, a big pull or with no healer left, healers with … | beschrieben |
+| LiveComboTime | How long is remaining on the Combo Timer. WARNING: Do not make this method the main logic of your rotation. | **verlässlich** |
 | LoadActionSetting(ref IBaseAction) | Marks a new action as friendly or hostile from its target data and tooltip. | beschrieben |
 | LockBound(int) | = LockBounds\[Math.Clamp(level, 1, LockBounds.Length) - 1\] | abgeleitet |
 | LogErrorOnce(string) | Writes the message to the error log unless it is the same as the last one written. | beschrieben |
 | LongestRange(ActionID\[\]) | Returns the longest cast range in yalms among these actions from the game's sheet; 0 when none is found. | beschrieben |
 | LowestHealthPartyMember | Returns the living party member with the lowest health share, the player included; the player wins a tie. Null when the player is missing or nobody lives. | beschrieben |
-| LucidRefillsFrom(uint) | The MP from which one Lucid Dreaming fills the bar again, never above the player's line for it: over it MP are to spare for what heals and raises do not need (concept 18, "Wiederbelebung, Verbrauchsgüter, MP", A1482). | beschrieben |
+| LucidRefillsFrom(uint) | The MP from which one Lucid Dreaming fills the bar again, never above the player's line for it: over it MP are to spare for what heals and raises do not need (concept 18, "Wiederbelebung, Verbrauchsgüter, MP", A1482). | **verlässlich** |
 | MayHardCastRaise | Whether "Hard-cast raise" lets a raise go without Swiftcast now. | beschrieben |
 | MeasureLimitBreakDuration() | A tank's Limit Break puts a status of its own name on him; the first time it is seen from him after the use, its time left is the duration. Not seen within the window: the use did not go out. | beschrieben |
 | MeasureLimitBreakLock(LimitBreakController\*) | Once the bar has fallen after RSR chose a Limit Break, the first animation lock after its cast is its lock. | beschrieben |
@@ -419,7 +419,7 @@ Represents a custom rotation for a specific job. (beschrieben)
 | PendingStands(uint, bool, TankbusterForecast.Cast, bool) | Whether an own action whose status has not shown yet stands at the hit (concept 09, "Wann eine eigene Abwehr als stehend zählt"): gone out inside its window for this cast - from the plan, another path or by hand, as the forecast noted at … | beschrieben |
 | Pick(List\<PlanCandidate\>, int) | Returns the actions of the chosen bundle; each bit of the mask stands for one candidate. | beschrieben |
 | PlanCandidates(TankbusterForecast.Cast, float, out List\<PlanCandidate\>, out List\<PlanCandidate\>) | The own mitigations that can still act on the hit: learned, enabled, usable by their own checks (resources included), off cooldown by one GCD before the hit, lasting more than two GCD (their window has to open before the last GCD), rated … | beschrieben |
-| PlanCoversEveryHit(TankbusterPlan) | Whether the plan's tankbuster is the only one known to be coming at the player: no other cast at him, measured or not, and no BossModReborn tankbuster predicted before it. | beschrieben |
+| PlanCoversEveryHit(TankbusterPlan) | Whether the plan's tankbuster is the only one known to be coming at the player: no other cast at him, measured or not, and no BossModReborn tankbuster predicted before it. | **verlässlich** |
 | Player | This is the player. | beschrieben |
 | PlayerRegenerates() | Whether a Rehabilitation runs on the player - the regeneration of a content potion, any of the status rows of that name, read from the English sheet so the client language does not matter (A613). | beschrieben |
 | Presses(IBaseAction, bool) | Whether RSR presses action at all: learned, switched on, and where it belongs to the burst, the burst on. What only prepares it, or keeps clear of it, asks this (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1540). | beschrieben |
@@ -446,7 +446,7 @@ Represents a custom rotation for a specific job. (beschrieben)
 | Raise | = null | abgeleitet |
 | RaiseAction | The job's raise, for the MP it keeps back ( ActionBasicInfo.LeavesMpForRaise, A469). | beschrieben |
 | RaiseFollows | Whether a raise follows within a GCD, with a member to raise: Swiftcast runs and goes to it, Swiftcast is ready for it, or it may be cast without, standing (concept 01, WHM, A1603). For what is spent ahead of the raise, as Thin Air. | beschrieben |
-| RaiseGCD(out IAction?) | Attempts to use the Raise GCD action. True if the action can be used; otherwise, false. | beschrieben |
+| RaiseGCD(out IAction?) | Offers the raise GCD of a rotation, for a rotation to override; the base offers none and returns false. True when one can be used. | beschrieben |
 | RaiseGoes | Whether a raise with a cast time waits that Swiftcast would send out with the next GCD ( RaiseThatGoes). | beschrieben |
 | RaiseMPMinimum | = Service.Config.LessMPNoRaise | abgeleitet |
 | RaiseSpell(out IAction?, bool) | Asks in this order: RaiseGCD(), SwiftcastBeforeGcd(). | abgeleitet |
@@ -470,7 +470,7 @@ Represents a custom rotation for a specific job. (beschrieben)
 | SavesALife(IAction?) | Concept 03, "Zielkreis von Hand: RSR drückt nicht dazwischen" (A1204): whether action saves a life and so goes past a circle the player is placing - the emergency heal ability, the invulnerability or tankbuster means in LifeSavingAhead, or … | beschrieben |
 | SecondsSinceLastNextGCDChange | Seconds elapsed since the last NextGCD change. Returns a large value if never changed. | beschrieben |
 | SetPlan(TankbusterPlan) | Makes this the current tankbuster plan and writes it to the trace. | beschrieben |
-| ShorterStated(float, IBaseAction?) | The shorter of shortest and the duration level's effect text states; 0 counts as none. | beschrieben |
+| ShorterStated(float, IBaseAction?) | The shorter of shortest and the duration level's effect text states; 0 counts as none. | **verlässlich** |
 | ShouldDelayCommandAction(IBaseAction) | = false | abgeleitet |
 | ShouldSkipAction() | = DataCenter.CommandStatus.HasFlag(AutoStatus.Raise) && Role is JobRole.Healer && (HasSwift \|\| IsLastAction(ActionID.SwiftcastPvE)) | abgeleitet |
 | ShouldSustainMitigationDebuff(StatusID\[\]) | Whether an enemy mitigation debuff (Addle/Feint/Reprisal) is due for a proactive refresh: either BMR predicts damage landing after the debuff would have expired, or enough hostiles are in range to keep it up without a prediction to time it … | beschrieben |
@@ -535,7 +535,7 @@ Represents a custom rotation for a specific job. (beschrieben)
 | TankSwapBackAbility(out IAction?) | The other half of the swap: the enemy the swap handed to the co-tank is provoked back only after the co-tank has taken its next tankbuster, once the debuff and the critical state are over - and, while the co-tank carries no vulnerability … | beschrieben |
 | Target | The player's target. WARNING: Do not use if there is more than one target, this is not the actions target, it is the players current hard target. Try to use IBaseAction.Target or HostileTarget instead after using this. | beschrieben |
 | TerritoryContentType | Type of the content player is in. | beschrieben |
-| TimeSinceLastAction | How much time has passed since the last action was used. WARNING: Do Not make this method the main of your rotation. | beschrieben |
+| TimeSinceLastAction | How much time has passed since the last action was used. WARNING: Do Not make this method the main of your rotation. | **verlässlich** |
 | TimeSinceLastActionCapped | Returns the number of seconds since the last action was changed, capped at 10 seconds. | beschrieben |
 | TinctureAllowedHere | Whether "Tincture usage" allows a tincture in this content. | beschrieben |
 | TinctureBagsUnwritten() | Whether a reason about the bags (none held, switched off) can still be written in this pull. | beschrieben |
@@ -545,7 +545,7 @@ Represents a custom rotation for a specific job. (beschrieben)
 | TinctureWaitsForLaterBurst(float, float) | Whether the tincture of the pull's first burst waits for a later burst (concept 03, A780, A781). | beschrieben |
 | ToString() | = \_displayName ??= GetType().GetCustomAttribute\<RotationAttribute\>()?.Name ?? GetType().Name | abgeleitet |
 | TraceAreaInstead(IAction, float, float) | One line per action within a GCD; the path asks every frame until the heal goes out. | beschrieben |
-| TraceCriticalHealGcd(IAction?, string) | One line per heal and target within a GCD; the path asks every frame until the heal goes out. | beschrieben |
+| TraceCriticalHealGcd(IAction?, string) | One line per heal and target within a GCD; the path asks every frame until the heal goes out. | **verlässlich** |
 | TraceDowntimeHeal(IAction?, float) | The probe of the downtime heal (concept 07, "Die Füllheilung"): a line per heal with its target, the target's forecast health and the line, so an upload shows each one - the Praetorium case had to be read from ACT. | beschrieben |
 | TraceEmergencyHeal(IBaseAction?, IBattleChara, IAction, string?) | One trace line per heal and target, or per member left without one, and GCD: the emergency heal reported ahead of the GCD, or a member in the critical class for whom no heal ability could go. | beschrieben |
 | TraceFallAvoided(TankbusterForecast.Cast, string) | Writes to the trace, once per tankbuster, that Living Dead or Holmgang stands but its aftermath is not secured, so the plan mitigates as well. Does nothing when there is no risk. | beschrieben |
@@ -558,7 +558,7 @@ Represents a custom rotation for a specific job. (beschrieben)
 | TrueNorthDue | The seconds before the next GCD at which RSR turns to True North for a side the player does not stand on, 0 without a charge or with the automatic use off (concept 02, "Nur ein Schritt, der ankommt", A1613). | beschrieben |
 | TryChargedBarrierAtCap(IBaseAction, out IAction?) | A single-target barrier with charges that sits at its last charge: onto the member an enemy is attacking, where none of its barrier stands. | beschrieben |
 | TryHealAmounts(uint, uint, out float, out float) | What each heal restores to one member: the smallest full heal measured in this area; with only one of them measured, the other by the ratio of the potencies both tooltips state. | beschrieben |
-| TryHotAgainstDot(IBaseAction, IBaseAction?, out IAction?) | group where more than one member within its reach needs a heal over time against an enemy's damage over time - a single one covers exactly one member, so from the second on the group one saves a GCD -, else single on the lowest of them who … | beschrieben |
+| TryHotAgainstDot(IBaseAction, IBaseAction?, out IAction?) | group where more than one member within its reach needs a heal over time against an enemy's damage over time - a single one covers exactly one member, so from the second on the group one saves a GCD -, else single on the lowest of them who … | **verlässlich** |
 | TryInvoke(out IAction?, out IAction?) | As ICustomRotation.TryInvoke: Tries to use this rotation. Asks in this order: Invoke(). | abgeleitet |
 | TryPotencyPerGcd(out float, ReadOnlySpan\<IBaseAction\>) | The mean potency of the learned steps of a combo on one enemy, each by its combo potency where it has one. | beschrieben |
 | TryPullUpkeepOnTank(IBaseAction, int, int, float, IBaseAction?, StatusID\[\]?, out IAction?) | A healer's pull upkeep: an instant HoT or barrier kept on the tank through a dungeon pull and renewed as soon as it runs out or is used up. | beschrieben |
@@ -600,7 +600,7 @@ Stands for one step of the ability choice that answers with an action or false; 
 
 ## CustomRotation.Consumables
 
-Holds the tinctures, MP potions and HP potions from the game's item sheet, read once on first use. (beschrieben)
+Holds the tinctures, MP potions and HP potions from the game's item sheet, read once on first use. (**verlässlich**)
 
 [CustomRotation_Items.cs](../../RotationSolver/Rotations/Core/CustomRotation_Items.cs)
 
@@ -674,7 +674,7 @@ Lightweight potion manager focused purely on condition tracking and timing prese
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| CanUseAtTime() | Checks if potion can be used at the current combat time. Validates timing against the configured strategy and windows. True if potion can be used at this time | beschrieben |
+| CanUseAtTime() | Checks if potion can be used at the current combat time. Validates timing against the configured strategy and windows. True if potion can be used at this time | **verlässlich** |
 | GetTimingsArray() | Gets the timing array based on the current strategy. This method encapsulates the strategy-to-timings mapping to eliminate duplication. Array of timing values in seconds for the current strategy. | beschrieben |
 | IsConditionMet() | Validates current game state conditions for potion usage True if conditions are met for potion usage | beschrieben |
 | IsOpenerPotion(float) | Checks if the specified timing represents an opener potion (timing == 0) True if the timing is 0 (opener), false otherwise | beschrieben |
@@ -683,7 +683,7 @@ Lightweight potion manager focused purely on condition tracking and timing prese
 
 ## CustomRotation.Potions.CustomTimingsData
 
-Struct to hold custom potion timings (beschrieben)
+Struct to hold custom potion timings (**verlässlich**)
 
 [CustomRotation_ChurinHelpers.cs](../../RotationSolver/Rotations/Core/CustomRotation_ChurinHelpers.cs)
 
@@ -784,7 +784,7 @@ Represents a custom rotation with various properties and methods. (beschrieben)
 | CreateSystemWarning(string) | Creates a system warning to display to the end-user. | beschrieben |
 | DisplayBaseStatus() | Displays the rotation status on the window. | beschrieben |
 | DisplayRotationStatus() | Displays the rotation status on the window. | beschrieben |
-| IsInBurstWindow | Gets a value indicating whether this rotation has burst damage skills up. | beschrieben |
+| IsInBurstWindow | Gets whether the rotation reports its burst window through IsBursting. Always true for a job whose base class does not define its own window. | beschrieben |
 | IsValid | Gets a value indicating whether this rotation is valid. | beschrieben |
 | Job | Gets the job associated with this rotation. | beschrieben |
 | MaxCountOfCombatTimeUsing | Gets the maximum count of non-recommended members using this rotation during combat time. | beschrieben |

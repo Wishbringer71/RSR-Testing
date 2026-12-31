@@ -26,7 +26,7 @@
 {"k":"RedMageRotation.IsInMeleeCombo","c":"1ec4df4a9bb5","x":"True when the last combo action still has a follow-up at this level: Zwerchhau and Redoublement also need the mana or Magicked Swordplay, then Verholy or Verflare, Scorch and Resolution.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RedMageRotation.ManaHeldForEmbolden(int)","c":"f331c4f51fcd","t":"d325660e5ef8","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"RedMageRotation.ManaNeeded()","c":"6cc4e4a1d83d","t":"42e6fd513c74","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RedMageRotation.ManaNeededBlack()","c":"914941266524","t":"44bd1e525fef","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RedMageRotation.ManaNeededBlack()","c":"914941266524","t":"44bd1e525fef","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"RedMageRotation.ManaNeededNoPooling()","c":"6af1f2cae568","x":"Returns the mana per color from which the melee combo goes: its cost at the current level, or more while Embolden is still to come, up to the point where both gauges would overflow before it returns.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RedMageRotation.ManaNeededWhite()","c":"54bfa522c15f","t":"cda789869c33","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"RedMageRotation.ModifySouthernCrossPvP(ref ActionSetting)","c":"60752d45ca6b","t":"27f1e36f7967","w":"-","s":"2026-12-31T18:21Z","v":[]}

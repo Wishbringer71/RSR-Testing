@@ -13,11 +13,10 @@ public partial class CustomRotation
 	private static (IBaseAction? Action, int Level, float Window, string Reason) _limitBreakChosen;
 
 	/// <summary>
-	/// The job's Limit Break of the full gauge - in the duty's last fight of the bars already full, when the next one will not fill
-	/// before the enemies fall (A1445) - with no other player in the party, when the player's role calls for it: a damage dealer
-	/// while no announced hit on him lands within its cast and lock; a tank against an announced hit on the party or on him; a
-	/// healer with more than one member about to die, or at level 3 with a member to raise. For every role BossMod must not need to
-	/// move him within the cast and lock, and the enemies must outlive it.
+	/// Offers the job's Limit Break at full gauge (or the last fight's full bars) with no other player in the party:
+	/// damage dealers without an announced hit or critical HP, tanks against one, a big pull or with no healer left,
+	/// healers with members about to die or, at level 3, dead. BossMod must let the player stand; the enemies must
+	/// outlive it.
 	/// </summary>
 	private unsafe bool LimitBreakWhenAlone(out IAction? act)
 	{

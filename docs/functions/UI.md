@@ -73,7 +73,7 @@ Drawing helpers shared by the settings windows: command buttons, macro and event
 | DeleteHint | = \_deleteHintPerLanguage.Value | abgeleitet |
 | DisplayCommandHelp(Enum, string, Func\<Enum, string\>?, bool) | Draws a button with the chat command: a left click runs it, a right click copies it. The help text, if any, follows an arrow beside it, or below it with sameLine off. | beschrieben |
 | DisplayEvent(ActionEventInfo) | Draws the editor for the action name of an event and its macro; saves the configuration when the text field is left after an edit. | beschrieben |
-| DisplayMacro(MacroInfo) | Draws the editor for a macro number (-1 to 99) and the switch for a shared macro; saves the configuration on change. | beschrieben |
+| DisplayMacro(MacroInfo) | Draws the editor for a macro number (-1 to 99) and the switch for a shared macro; saves the configuration on change. | **verlässlich** |
 | Draw(CombatType) | Draws the names of the content types a rotation is for, PvE and PvP in their colors on one line, or a red notice when it is for neither. | beschrieben |
 | DrawActionOverlay(Vector2, float, float) | Draws the game's icon frame over an action icon. percent is the recast done: below 0 another frame, 0 to 1 the recast sweep, 1 the plain frame, above 1 the frame with the sweep of the next charge. Errors are swallowed. | beschrieben |
 | DrawHotKeys(string, Action, bool, string\[\]) | Draws one row of a context menu; a click runs the action and closes the menu. The key names go in a second column with showKeys on; a null action draws nothing. | beschrieben |
@@ -88,7 +88,7 @@ Drawing helpers shared by the settings windows: command buttons, macro and event
 | PrepareGroup(string, string, Action) | Draws the context menu under the key with the entry to reset to the default value and those to run and copy the command; throws when reset is null. | beschrieben |
 | PushOverlayStyle() | Pushes the paddings, spacing and roundings the overlay windows share; the style lasts until the returned object is disposed. | beschrieben |
 | ReactPopup(string, bool) | ExecuteHotKeysPopup(key, string.Empty, showHand); | abgeleitet |
-| ReactPopupAt(bool, string, bool) | For custom-drawn rows where the hovered area isn't the last ImGui item. | beschrieben |
+| ReactPopupAt(bool, string, bool) | For custom-drawn rows where the hovered area isn't the last ImGui item. | **verlässlich** |
 | SelectableButton(string, ImFontPtr?, Vector4?) | Draws a button without a background that is tinted only while hovered or pressed, with an optional font and text color; returns whether it was clicked. | beschrieben |
 | SelectableCombo(string, string\[\], ref int, ImFontPtr?, Vector4?) | Draws the current entry as a button: with fewer than three entries a click moves to the next, otherwise it opens a list. Returns true when index changed or an entry was picked, also when an out-of-range index was corrected. | beschrieben |
 | TextShade(Vector2, string, float) | Draws white text with a black outline at a screen position in the current window; width is the outline's offset in pixels. | beschrieben |

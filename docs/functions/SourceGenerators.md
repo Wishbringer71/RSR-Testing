@@ -58,7 +58,7 @@ Minimal JSON reader and writer for a single object of string keys and string val
 | Expect(string, ref int, char) | Moves the index past the expected character; throws FormatException when another character or the end of the text is there. | beschrieben |
 | Parse(string) | Reads a flat JSON object of strings into an ordinal dictionary. The last value of a repeated key wins and text after the closing brace is ignored; throws FormatException on any other structure. | beschrieben |
 | Peek(string, int) | = index \< text.Length ? text\[index\] : throw new FormatException("Unexpected end of JSON.") | abgeleitet |
-| ReadString(string, ref int) | Reads the quoted JSON string at the index, resolves its escapes and leaves the index behind the closing quote; throws FormatException on a missing quote, an unknown escape or the end of the text. | beschrieben |
+| ReadString(string, ref int) | Reads the quoted JSON string at the index, resolves its escapes and leaves the index behind the closing quote; throws FormatException on a missing quote, an unknown escape or the end of the text. | **verlässlich** |
 | SkipWhitespace(string, ref int) | Moves the index past whitespace and byte order marks, up to the end of the text at most. | beschrieben |
 | Write(IEnumerable\<KeyValuePair\<string, string\>\>) | Returns the entries as an indented JSON object, one per line, in the order given and with a line break at the end; no entries give an empty object. | beschrieben |
 
@@ -76,7 +76,7 @@ Source generator for fields marked with JobChoiceConfig: creates a property whos
 
 ## SourceGenerators:JobChoiceConfigGenerator.JobChoiceConfigModel
 
-Holds what the JobChoiceConfig generator needs for one marked field: namespace, enclosing types, names, type, whether it can be created with new, copied attributes, or the diagnostic to report instead. Compares by value so that unchanged fields are not generated again. (beschrieben)
+Holds what the JobChoiceConfig generator needs for one marked field: namespace, enclosing types, names, type, whether it can be created with new, copied attributes, or the diagnostic to report instead. Compares by value so that unchanged fields are not generated again. (**verlässlich**)
 
 [JobChoiceConfigGenerator.cs](../../RotationSolver.SourceGenerators/JobChoiceConfigGenerator.cs)
 
@@ -109,7 +109,7 @@ Holds what the JobConfig generator needs for one marked field: namespace, enclos
 |---|---|---|
 | Equals(JobConfigModel?) | True when all parts, including the diagnostic and both lists in order, are equal; false for null. | beschrieben |
 | Equals(object?) | = Equals(obj as JobConfigModel) | abgeleitet |
-| GetHashCode() | Combines the hashes of the same parts that Equals compares, including the contents of both lists. | beschrieben |
+| GetHashCode() | Combines the hashes of the same parts that Equals compares, including the contents of both lists. | **verlässlich** |
 | JobConfigModel(string, ImmutableArray\<TypeHierarchyPart\>, string, string, string, bool, ImmutableArray\<string\>, DiagnosticSpec?) | Stores the data of one marked field as given; with a diagnostic set, the field is only reported and no property is generated for it. | beschrieben |
 
 ## SourceGenerators:LocalizationGenerator
@@ -270,4 +270,4 @@ Helpers of the source generators: names and nesting of types, copied attributes,
 | SequenceEquals\`1(ImmutableArray\<T\>, ImmutableArray\<T\>) | True when both arrays have the same length and equal elements in the same order; throws on a default (uninitialised) array. | beschrieben |
 | StringSequenceEquals(ImmutableArray\<string\>, ImmutableArray\<string\>) | True when both arrays hold the same strings in the same order, compared ordinally; throws on a default (uninitialised) array. | beschrieben |
 | Table(string) | Indents each line of the string with four spaces. The indented string. | beschrieben |
-| ToPascalCase(string) | Converts the input string to PascalCase. The PascalCase string. | beschrieben |
+| ToPascalCase(string) | Converts the input string to PascalCase. The PascalCase string. | **verlässlich** |

@@ -333,6 +333,10 @@ internal static partial class EnemyDanger
 	}
 
 	// From the first hit to now, at least a GCD: one hit right now is no rate of its own.
+	/// <summary>
+	/// Returns the seconds from the enemy's first hit to now, or to when it was last seen or hit once it is gone from
+	/// the hostile list, at least a GCD: one hit right now is no rate of its own.
+	/// </summary>
 	private static double Elapsed(Record record)
 	{
 		return Math.Max((End(record) - record.First).TotalSeconds, DataCenter.DefaultGCDTotal);

@@ -88,7 +88,7 @@ Base class of all Paladin rotations: Oath Gauge, status and ready checks, Hallow
 | ModifySupplicationPvP(ref ActionSetting) | Settings of the action SupplicationPvP: sets StatusNeed, MPOverride. | abgeleitet |
 | ModifyTotalEclipsePvE(ref ActionSetting) | Settings of the action TotalEclipsePvE: sets CreateConfig. | abgeleitet |
 | NoRoomForAreaCombo | Every stack of Requiescat is one Confiteor blade or one stronger Holy Spirit. | beschrieben |
-| OathGauge | Gets the current level of the Oath gauge. | beschrieben |
+| OathGauge | Gets the current level of the Oath gauge. | **verlässlich** |
 | ProvokeGCD(out IAction?) | Concept 02, "Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt" (A1035). | beschrieben |
 | RequiescatStacks | Holds the remaining amount of Requiescat stacks | beschrieben |
 | SepulchreReady | = Service.GetAdjustedActionId(ActionID.AtonementPvE) == ActionID.SepulchrePvE | abgeleitet |

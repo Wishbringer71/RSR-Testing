@@ -4,7 +4,7 @@
 {"k":"CustomRotation.AbsorbedHealingFits(IBaseAction)","c":"07f71afb4f5a","t":"6d617c2e45b2","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.AddJobBuffs(Job, byte, ref bool)","c":"84f0cbc7b880","x":"Adds a job's raid buffs and debuffs to the list of tracked buffs, once per job. Radiant Finale is added once when a Bard is of the level for it.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.AdjustId(ActionID)","c":"7917e05d4c3d","t":"fc8224818850","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.AdjustId(uint)","c":"869737612863","t":"fc8224818850","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.AdjustId(uint)","c":"869737612863","t":"fc8224818850","x":"Returns the id of the action the game currently puts in place of the given one, or that id itself when nothing replaces it.","why":"It adjusts nothing, it only reads Service.GetAdjustedActionId; CustomRotation_OtherInfo.cs:960-963.","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"CustomRotation.After(float, List<PlanCandidate>, int, out float, out int)","c":"c217950eda07","t":"3c74d006e69a","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.AliveOtherPartyMemberCount","c":"ee7363791b3e","x":"Counts the party members who are alive, without the player.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.AliveTime","c":"7b3e60a2d031","t":"15209346044c","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -50,7 +50,7 @@
 {"k":"CustomRotation.BMRDamageType","c":"beab84163941","t":"7f76bafd94fa","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.BMRDowntimeEndIn","c":"2d3a5267ca1c","t":"d1204648a80f","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.BMRDowntimeIn","c":"3eff81452b2a","t":"ad5b9e196a84","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.BMRDowntimeWithin(float)","c":"5c717fd68d79","t":"a017fe0f8b40","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.BMRDowntimeWithin(float)","c":"5c717fd68d79","t":"a017fe0f8b40","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.BMRKnockbackIn","c":"aa021001448d","t":"9e4544dd34ad","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.BMRRaidwideIn","c":"b1a7735784d2","t":"2afe921225d8","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.BMRRaidwideWithin(float)","c":"0247db36fba2","t":"7dc7d9b9fc5f","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -79,17 +79,17 @@
 {"k":"CustomRotation.CanStrikeNow","c":"7da6a9f57ebe","t":"6e30102bac69","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.CanUseWhileMoving(IBaseAction, out IAction?)","c":"1059f22c1211","t":"db9fe249a1ba","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.CanWeave","c":"998842fa6868","t":"f5606a611ebd","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.CastStartBlocked","c":"7a675f9508d6","t":"46a3689e06de","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.CastStartBlocked","c":"7a675f9508d6","t":"764b4b946889","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"CustomRotation.CheaperHealCover(IBaseAction, IBattleChara, bool)","c":"806d7239b0f7","t":"855862f467a0","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.ChooseLastResort(IBaseAction, IBattleChara?, IBaseAction, bool)","c":"0ef5025c6be9","t":"ae4321ae5d32","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.CollectCriticalMembers()","c":"cf1afa3c150a","t":"4c15d22ef143","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.CombatElapsedLess(float)","c":"ec3a23333be3","t":"e54df4c964fb","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.CombatElapsedLessGCD(int)","c":"44fbe39baafb","t":"c2c514eaf3bc","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.CombatElapsedLessGCD(int)","c":"44fbe39baafb","t":"c2c514eaf3bc","x":"Returns whether the fight has lasted at most this many GCDs; true out of combat too, false through a fight that began before the plugin loaded. WARNING: Do Not make this method the main of your rotation.","why":"The text does not say what it returns, nor that it is true out of combat; CustomRotation_TerritoryInfo.cs:299-316, 330.","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"CustomRotation.CombatTime","c":"7a661050820b","t":"55f5c43cbef3","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.CommandStatus","c":"8adbcc71ed85","t":"ee6d455c4ac1","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.CommandedMoveBarredByBind()","c":"fe5c310a7bba","t":"9475aa96ca62","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.Condition","c":"6bcd1fe456ba","t":"088dd7558329","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.Consumables","c":"7cb53ac08582","x":"Holds the tinctures, MP potions and HP potions from the game's item sheet, read once on first use.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"CustomRotation.Consumables","c":"7cb53ac08582","x":"Holds the tinctures, MP potions and HP potions from the game's item sheet, read once on first use.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.Consumables.static Consumables()","c":"f8c0a390861b","x":"Collects from the item sheet every tincture with a known attribute, every MP potion, and every HP potion including the regenerating ones of special content. Later sheet rows come first.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.CostsTheTincture(BaseItem, float?)","c":"272a6dde324f","t":"db1cab69ca61","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.CountDownAction(float)","c":"d44bbd4ed9db","t":"22fc030829d0","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -99,7 +99,7 @@
 {"k":"CustomRotation.CurrentMp","c":"0c78eb6bd1f9","t":"411e52d8bf8b","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.CurrentTarget","c":"626ba4fbf2e3","t":"07cded4d5f60","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.CustomRotation()","c":"5baaffdc7035","x":"Sets the job icon and collects the rotation's configurable options.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"CustomRotation.DamageAreaSettled(IBaseAction, IBattleChara?)","c":"dbc04528495d","t":"97c9c1070aac","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.DamageAreaSettled(IBaseAction, IBattleChara?)","c":"dbc04528495d","t":"97c9c1070aac","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.DamageWindowOpen","c":"df1724f902ac","t":"e6cd8b90d9d8","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.DashDamageTarget","c":"4c4ddaedda9f","t":"127d4bcf191e","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.DeadTime","c":"3f9ed227f4d4","t":"766733fa19e8","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -165,7 +165,7 @@
 {"k":"CustomRotation.HealAtOnceForCriticalMember(IAction, out IAction?, out IBattleChara?)","c":"7c9a35aa7ce9","t":"f3e49e95e35d","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.HealForResourceWaitsForAreaHit(bool)","c":"0b8cb8bc36c5","t":"bd581a633f0c","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.HealSingleAbility(IAction, out IAction?)","c":"17ed65314b5f","t":"f6b7ca2cf661","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.HealSingleGCD(out IAction?)","c":"26c6303e485a","t":"a7ce40927e99","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.HealSingleGCD(out IAction?)","c":"26c6303e485a","t":"a7ce40927e99","x":"Offers the single-target heal GCD of a rotation, for a rotation to override; the base offers none and returns false. True when one can be used.","why":"The base picks nothing: it sets act to null and returns false; CustomRotation_GCD.cs:651-655.","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"CustomRotation.HealerLimitBreakReason(IBaseAction, float)","c":"842167d3ce3f","t":"66770dba8429","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.HealingWhileDoingNothing","c":"a22686d0348f","t":"92c499e7f523","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.HelpTakesNeededMember(IBaseAction)","c":"5a1220ac4012","t":"f5eb4e7a5e35","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -194,7 +194,7 @@
 {"k":"CustomRotation.InClearedDuty","c":"e810f8bbed81","t":"20505de3e95a","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.InCombat","c":"b4c6ee536c2b","t":"f09724f51774","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.InCombatPause","c":"507f92e8af25","t":"d9675728df29","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.InRangeOfPet(float)","c":"e664adcc6a80","t":"3c81af9e7642","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.InRangeOfPet(float)","c":"e664adcc6a80","t":"3c81af9e7642","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.InterruptAbility(IAction, out IAction?)","c":"5ef77b7e3eff","t":"1e18615656f4","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.InvokeServices()","c":"eb1c97da48bb","t":"ae8415e6eef5","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.Invulnerability","c":"a05d25f89eaa","t":"c32a78d7e6d1","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -224,7 +224,7 @@
 {"k":"CustomRotation.IsInFRU","c":"786ef792da8a","t":"f52ecde90248","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.IsInHighEndDuty","c":"6953fd915aac","t":"5f172150bb24","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.IsInTEA","c":"87ed5d2e3564","t":"4728c0f39b68","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.IsInTOP","c":"5ab37597e6cf","t":"b98ab4ffc4b3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.IsInTOP","c":"5ab37597e6cf","t":"b98ab4ffc4b3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.IsInTerritory(ushort)","c":"2120722d2ccf","t":"6a3475a80c17","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.IsInUCoB","c":"e78d10b2e907","t":"26a8052cd2fb","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.IsInUwU","c":"4ef53b5c6024","t":"3f8edb9c1850","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -254,7 +254,7 @@
 {"k":"CustomRotation.LastPullTime","c":"d31308a56b99","t":"ae8640638426","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.LastResortChoice","c":"8226ea2eeec0","t":"cb573d5ad18c","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.LastResortOnFigure(IBaseAction, out IAction?)","c":"c06800ebe3e5","t":"5832acf5cc95","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.LastWeaponskillBefore(IBattleChara, float)","c":"14bacfb88d90","t":"b5a1f59a9b50","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.LastWeaponskillBefore(IBattleChara, float)","c":"14bacfb88d90","t":"b5a1f59a9b50","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.LastWeaponskillOnTarget","c":"e54eb36ba642","t":"2f68fd83e204","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.LateWeaveWindow","c":"91b8d5110e63","t":"c0292ae95cdf","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.LaterWeaveWithin(float)","c":"d9c95c5029e2","t":"5d4bd85f373c","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -262,13 +262,13 @@
 {"k":"CustomRotation.Leaps(IBaseAction)","c":"e096b0378b08","t":"29415ff11e41","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.LeavesRaiseItsTime(IBaseAction)","c":"b665ece04f7b","t":"faba84a648cb","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.LimitBreakLevel","c":"df4141ea7b5b","t":"0b2d8769f244","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.LimitBreakWhenAlone(out IAction?)","c":"6a69823e40ea","t":"2b7b2e5ca42f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.LiveComboTime","c":"1388fe53cfbd","t":"f9a97f844c01","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.LimitBreakWhenAlone(out IAction?)","c":"6a69823e40ea","t":"602f0399c780","w":"reader-B-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
+{"k":"CustomRotation.LiveComboTime","c":"1388fe53cfbd","t":"f9a97f844c01","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.LoadActionSetting(ref IBaseAction)","c":"e67007974126","x":"Marks a new action as friendly or hostile from its target data and tooltip. An area around the player that damages enemies counts as an attack although it could be friendly; a friendly one that also delivers an attack is marked to spare what an attack spares.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.LogErrorOnce(string)","c":"4c6e7d0d0226","x":"Writes the message to the error log unless it is the same as the last one written.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.LongestRange(ActionID[])","c":"a11a4c19f685","t":"987c2f62937c","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.LowestHealthPartyMember","c":"18c259dc90d7","x":"Returns the living party member with the lowest health share, the player included; the player wins a tie. Null when the player is missing or nobody lives.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"CustomRotation.LucidRefillsFrom(uint)","c":"3cff0a9eb190","t":"71702f8cb716","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.LucidRefillsFrom(uint)","c":"3cff0a9eb190","t":"71702f8cb716","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.MayHardCastRaise","c":"06f01c2dca11","t":"ca9f72a49b68","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.MeasureLimitBreakDuration()","c":"d4652cd58593","t":"587d71ea1ff2","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.MeasureLimitBreakLock(LimitBreakController*)","c":"6add522f1bae","t":"b86e655a9483","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -326,14 +326,14 @@
 {"k":"CustomRotation.Pick(List<PlanCandidate>, int)","c":"12ea141e4af1","t":"cfba436ab634","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.PlanCandidate","c":"cd7c0bf1c50f","t":"6485693d1b82","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.PlanCandidates(TankbusterForecast.Cast, float, out List<PlanCandidate>, out List<PlanCandidate>)","c":"a68c11de4c7a","t":"0469d2cb063e","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.PlanCoversEveryHit(TankbusterPlan)","c":"5203d9701004","t":"dbf51ee28986","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.PlanCoversEveryHit(TankbusterPlan)","c":"5203d9701004","t":"dbf51ee28986","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.PlanState","c":"b3f26855814a","t":"ea81eae0c4a6","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.Player","c":"cc039f75afa3","t":"b850057da489","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.PlayerRegenerates()","c":"13324e17f8e6","t":"73b9d69e787d","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.PotionStrategy","c":"d767dc4d547e","t":"675a0081d741","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.Potions","c":"b5e0cd8a0fdc","t":"a2d6bb7775b8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.Potions.CanUseAtTime()","c":"f95c06f3155c","t":"98c1dea2acdf","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.Potions.CustomTimingsData","c":"2b98c11d4752","t":"6fd65bca6f57","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.Potions.CanUseAtTime()","c":"f95c06f3155c","t":"98c1dea2acdf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"CustomRotation.Potions.CustomTimingsData","c":"2b98c11d4752","t":"6fd65bca6f57","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.Potions.CustomTimingsData.CustomTimingsData()","c":"057080a4907c","t":"0f6c1588f7f8","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.Potions.GetTimingsArray()","c":"7b379b6a6969","t":"7943fa346def","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.Potions.IsConditionMet()","c":"6dc152139d0f","t":"b26f7a50e5e6","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -362,7 +362,7 @@
 {"k":"CustomRotation.RaidwideAfterEffectBeforeRecast(IBaseAction, float)","c":"ceb2eda77a26","t":"f9e1957cf745","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.RaiseAction","c":"fefa0037bc76","t":"3b88554554c0","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.RaiseFollows","c":"a4c840247ac4","t":"e516d8420ab3","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.RaiseGCD(out IAction?)","c":"7720e9686ab0","t":"6bd6432edaee","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.RaiseGCD(out IAction?)","c":"7720e9686ab0","t":"6bd6432edaee","x":"Offers the raise GCD of a rotation, for a rotation to override; the base offers none and returns false. True when one can be used.","why":"The base picks nothing: it sets act to null and returns false; CustomRotation_GCD.cs:582-586.","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"CustomRotation.RaiseGoes","c":"f183e268399d","t":"bd8010e3a4ae","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.RaiseThatGoes()","c":"0f8e72467c96","t":"dee2112752ed","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.RaiseYieldsTo(IAction)","c":"dd491751c664","t":"8dcb69c02bcd","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -382,7 +382,7 @@
 {"k":"CustomRotation.SavesALife(IAction?)","c":"afc742ad78d7","t":"1d20c2dce29a","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.SecondsSinceLastNextGCDChange","c":"728e0b63e844","t":"307eb42edcae","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.SetPlan(TankbusterPlan)","c":"a030078299d9","t":"c37212aeb82e","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"CustomRotation.ShorterStated(float, IBaseAction?)","c":"908866c7b3ef","t":"f7ab232c173a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.ShorterStated(float, IBaseAction?)","c":"908866c7b3ef","t":"f7ab232c173a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.ShouldSustainMitigationDebuff(StatusID[])","c":"7a64fb708ebe","t":"f58767614bb7","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.ShowStatus","c":"edbf68cac2b3","t":"5a71ca96e5c4","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.ShowsAnotherOwnAction(IBaseAction)","c":"c09f0962b51e","t":"c3c719dce42e","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -449,7 +449,7 @@
 {"k":"CustomRotation.TankbusterPlanNeeds(IBaseAction?)","c":"434d2d91feda","t":"5ebb19f600f4","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.Target","c":"218d943d534e","t":"0a8b01f7c131","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.TerritoryContentType","c":"da4453426ccb","t":"1f116c9edb0d","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.TimeSinceLastAction","c":"513a372a69d6","t":"547f573df18c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.TimeSinceLastAction","c":"513a372a69d6","t":"547f573df18c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.TimeSinceLastActionCapped","c":"dd54b4220cb5","t":"3748284814da","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.TinctureAllowedHere","c":"907423430b66","t":"9273fbd61d00","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.TinctureBagsUnwritten()","c":"a057d7d8b1a4","t":"77daf95bf438","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -459,7 +459,7 @@
 {"k":"CustomRotation.TinctureWaitsForLaterBurst(float, float)","c":"de1051eea6d4","t":"de8073778043","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.Tinctures(float, float, float, float, float)","c":"792f8de87699","t":"194abbd2ee68","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.TraceAreaInstead(IAction, float, float)","c":"242ec38ce4aa","t":"c524d34fbe08","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.TraceCriticalHealGcd(IAction?, string)","c":"624427a9ba1f","t":"f4885870d576","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.TraceCriticalHealGcd(IAction?, string)","c":"624427a9ba1f","t":"f4885870d576","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.TraceDowntimeHeal(IAction?, float)","c":"8ae579c0e4a4","t":"7fc2b0a56f01","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.TraceEmergencyHeal(IBaseAction?, IBattleChara, IAction, string?)","c":"7d57c50e73a8","t":"5bebdd185d40","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.TraceFallAvoided(TankbusterForecast.Cast, string)","c":"cc8632abb468","t":"96f504e90152","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -472,7 +472,7 @@
 {"k":"CustomRotation.TrueNorthDue","c":"b6816c83954c","t":"f773ab272ba9","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.TryChargedBarrierAtCap(IBaseAction, out IAction?)","c":"3b4214bf873b","t":"007fb243599f","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.TryHealAmounts(uint, uint, out float, out float)","c":"bc9e18d95bb6","t":"bfa10e033483","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"CustomRotation.TryHotAgainstDot(IBaseAction, IBaseAction?, out IAction?)","c":"b8cabc4110b3","t":"cf5b8fff86c7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CustomRotation.TryHotAgainstDot(IBaseAction, IBaseAction?, out IAction?)","c":"b8cabc4110b3","t":"cf5b8fff86c7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.TryPotencyPerGcd(out float, ReadOnlySpan<IBaseAction>)","c":"f33b1089953f","t":"7ceeb77736c2","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.TryPullUpkeepOnTank(IBaseAction, int, int, float, IBaseAction?, StatusID[]?, out IAction?)","c":"ff2f0ee8abde","t":"6231f717cd9a","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"CustomRotation.UpdateActions(JobRole)","c":"3814d6ac835a","x":"Fills the action properties the control window shows: heal, defence, dispel, raise, positional and movement for the given role.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -520,7 +520,7 @@
 {"k":"ICustomRotation.CreateSystemWarning(string)","c":"76c57487d854","t":"c2408304c4d3","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ICustomRotation.DisplayBaseStatus()","c":"49abf50128dd","t":"9d41514ad98c","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ICustomRotation.DisplayRotationStatus()","c":"d76f1b457a7a","t":"9d41514ad98c","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ICustomRotation.IsInBurstWindow","c":"013684c9af75","t":"b430e6b1b8a3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ICustomRotation.IsInBurstWindow","c":"013684c9af75","t":"b430e6b1b8a3","x":"Gets whether the rotation reports its burst window through IsBursting. Always true for a job whose base class does not define its own window.","why":"The default returns true, so for jobs without an override it says nothing about burst skills; CustomRotation_BasicInfo.cs:79,162-165","w":"reader-B-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"ICustomRotation.IsValid","c":"b27de68a78a3","t":"48ad95bb8a4b","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ICustomRotation.Job","c":"c1e35451d448","t":"5782e25074a6","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ICustomRotation.MaxCountOfCombatTimeUsing","c":"6c686de0357e","t":"e390a966eae6","w":"-","s":"2026-12-31T18:21Z","v":[]}

@@ -2,10 +2,10 @@
 {"k":"ActionBasicInfo.ActionBasicInfo(IBaseAction, bool)","c":"ac785f63110d","t":"585c09b0a00c","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionBasicInfo.ActionManagerStatusValid()","c":"a56137c1822d","t":"829309585e3f","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionBasicInfo.AdjustedID","c":"27382e1a738e","t":"e5393bdc789b","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ActionBasicInfo.Aspect","c":"073e663cd163","t":"378ce6eef1fb","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ActionBasicInfo.Aspect","c":"073e663cd163","t":"378ce6eef1fb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"ActionBasicInfo.Aspects","c":"04b8184285ec","t":"b6a638834991","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionBasicInfo.AttackKinds","c":"66edd0e502c1","t":"b66aa8939b7e","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ActionBasicInfo.AttackType","c":"a30c1cb4ba38","t":"795e07dfb547","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ActionBasicInfo.AttackType","c":"a30c1cb4ba38","t":"795e07dfb547","x":"Gets the attack type of the action: ActionSetting.AttackTypeOverride when set, otherwise the game data value, and 255 - no defined member, not Unknown - where the sheet names none. For multi-type actions use AttackTypes or HasAttackType.","why":"ActionBasicInfo.cs:63 returns byte.MaxValue for row 0; the enum AttackType has only 0 to 8, so a comparison with Unknown fails.","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"ActionBasicInfo.AttackTypes","c":"c491439f8588","t":"467b8dfdff7e","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionBasicInfo.BasicCheck(bool, bool, bool, bool, bool, TargetType)","c":"afc8d8ee22a0","x":"Checks everything that needs no target or cooldown: level, enabled, slot, MP, quest, status, combo, job, casting, the rotation's own checks and the holds. A refusal leaves its part in BasicRefusal; the target override is not used.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionBasicInfo.BossModCastLimitRefuses(float)","c":"ad5a8a0ad3be","t":"105efd59e38c","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -21,7 +21,7 @@
 {"k":"ActionBasicInfo.CastStartBlockedNow(bool)","c":"1bf81cd40cde","t":"2f29f20a099f","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionBasicInfo.CastTime","c":"f6f3b73c1262","t":"0fa9426fadc5","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionBasicInfo.CastType","c":"6c863160f734","t":"7cfcb7f5f4d6","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ActionBasicInfo.CastsBetweenGcds","c":"47f841e877c7","t":"336ac7c0242d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ActionBasicInfo.CastsBetweenGcds","c":"47f841e877c7","t":"336ac7c0242d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"ActionBasicInfo.CheckForCombo()","c":"5d83c57aaff0","x":"Checks the combo: false when the last combo action excludes this one, is none of those it follows, or the combo runs out before the next GCD. True when it follows no other action or the combo check is off for it.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionBasicInfo.CleanseSavesNoLife()","c":"361821b5d7be","t":"882dd4132ab1","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionBasicInfo.EffectRange","c":"d6e71f6a1084","t":"42c6c395acc7","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -86,12 +86,12 @@
 {"k":"ActionCooldownInfo.JustUsedAfter(float)","c":"7ef00751e16e","t":"07830ebd57ea","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionCooldownInfo.MaxCharges","c":"eb7989354167","t":"eb19077c66e2","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionCooldownInfo.ReadyWithin(float)","c":"691007bfe8bc","t":"7db991652418","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ActionCooldownInfo.RecastTime","c":"b1646b81f1ef","t":"b15119c7e64c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ActionCooldownInfo.RecastTime","c":"b1646b81f1ef","t":"b15119c7e64c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"ActionCooldownInfo.RecastTimeElapsed","c":"dce32b87e962","t":"a3fd972559c4","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionCooldownInfo.RecastTimeElapsedOneCharge","c":"79bf509a548a","t":"23a2572fec4c","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionCooldownInfo.RecastTimeElapsedOneChargeRaw","c":"c5393a9e4b37","t":"4519441132bc","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionCooldownInfo.RecastTimeElapsedRaw","c":"dce1f5a7a047","t":"e90ec225d3b5","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ActionCooldownInfo.RecastTimeOneChargeRaw","c":"5e5303a2a059","t":"d2347d3802e9","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ActionCooldownInfo.RecastTimeOneChargeRaw","c":"5e5303a2a059","t":"d2347d3802e9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"ActionCooldownInfo.RecastTimeRemain","c":"c16f9098c58f","t":"d755c586a5bb","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionCooldownInfo.RecastTimeRemainOneCharge","c":"88c4c684bca9","t":"6fa13b5efb3d","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionCooldownInfo.RecastTimeRemainOneChargeRaw","c":"af8084a8e357","t":"4eea29572acc","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -103,7 +103,7 @@
 {"k":"ActionCooldownInfo.WillHaveXChargesGCD(uint, uint, float)","c":"c44d51d891dd","t":"0b9d0268f6e5","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionSetting","c":"b81a71f5dc38","t":"969a6069676e","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionSetting.TargetType","c":"6908578b085a","t":"3997407d2b83","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ActionTargetInfo","c":"7425c46b1b5f","t":"2b163253e69d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ActionTargetInfo","c":"7425c46b1b5f","t":"2b163253e69d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"ActionTargetInfo.AddInvincibleTargets(List<IBattleChara>, bool, bool, Func<IBattleChara, bool>?)","c":"015ba53a068a","t":"379752bce04a","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionTargetInfo.AddOtherSide(List<IBattleChara>, bool, bool, TargetType, TargetType, Func<IBattleChara, bool>?)","c":"8d11b328709d","t":"8172949150f7","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionTargetInfo.AddSpikedAffects(List<IBattleChara>, float, bool, bool)","c":"f7806e119965","t":"7309568f3f7e","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -153,7 +153,7 @@
 {"k":"ActionTargetInfo.GroundAreaCoveringMost(float, IEnumerable<IBattleChara>, IPlayerCharacter)","c":"e8fdf77fd255","t":"dd62fd988019","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionTargetInfo.HealRatio","c":"484d93ebda89","t":"d367ce5188f8","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionTargetInfo.HitsFrom(Vector3, IBattleChara)","c":"72a3b81c512a","t":"4b1518dc6c60","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ActionTargetInfo.HitsUntouchable(IBattleChara)","c":"78d49c0d6669","t":"474b9b50dae9","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ActionTargetInfo.HitsUntouchable(IBattleChara)","c":"78d49c0d6669","t":"474b9b50dae9","x":"Returns whether this area attack, centred on centre, would catch another enemy no attack may hit, or one that turns this kind of attack back; for a cone around the player by his facing. A sleep may reach a held sleeper; the second kind does not count while a tank's area around himself fetches a loose pack back.","why":"'counts too' does not hold while RecallsLoosePack is true; ActionTargetInfo.Scoring.cs:113-116.","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"ActionTargetInfo.HostileInFacingCone(uint, float)","c":"cd8300feb57b","t":"dc989975fde7","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionTargetInfo.InCone(uint, Vector3, Vector3, float)","c":"c389a0684152","t":"7705d52aa496","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionTargetInfo.InstantHeal","c":"1b265b96a1c9","t":"e545d441e410","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -186,7 +186,7 @@
 {"k":"ActionTargetInfo.PullsAt(Vector3)","c":"34ce9a92ccfd","t":"feebcda7faf8","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionTargetInfo.RandomMagicalTarget(IEnumerable<IBattleChara>)","c":"7e852ec8fcc1","x":"Returns a random targetable figure from a fixed list of casters and healers, else from a second list of other jobs, else any; null when there is none.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionTargetInfo.RandomMeleeTarget(IEnumerable<IBattleChara>)","c":"a39503ae7461","x":"Returns a random targetable figure of the first role present: melee, caster, physical ranged, tank, healer, then any; null when there is none.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"ActionTargetInfo.RandomObject(IEnumerable<IBattleChara>)","c":"5d04877c9f71","x":"Returns a random one of the figures that can be targeted now, or null.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"ActionTargetInfo.RandomObject(IEnumerable<IBattleChara>)","c":"5d04877c9f71","x":"Returns a random one of the figures that can be targeted now, or null.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"ActionTargetInfo.RandomPhysicalTarget(IEnumerable<IBattleChara>)","c":"b9a243a5159f","x":"Returns a random targetable figure from a fixed list of mostly physical jobs (tanks included), else from a second list, else any; null when there is none.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionTargetInfo.RandomPickByJobs(IEnumerable<IBattleChara>, JobRole[])","c":"18bd2ff294d9","x":"Returns a random targetable figure of the first of the given roles that is present, in the order given; null when none is.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionTargetInfo.RandomPickByJobs(IEnumerable<IBattleChara>, Job[])","c":"ce4b79907325","x":"Returns a random targetable figure among those on one of the given jobs, whatever the order of the jobs; null when there is none.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -194,7 +194,7 @@
 {"k":"ActionTargetInfo.Range","c":"9d16b3d0b15c","t":"e9b045a4131a","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionTargetInfo.RecallsLoosePack(IBattleChara)","c":"3b34c8dd0283","t":"9cc2b46a963c","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionTargetInfo.Refused(string, bool)","c":"d1145984d366","t":"1c73330785db","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"ActionTargetInfo.Resists(IBattleChara, StatusID[])","c":"f5318e2c0842","t":"6fbc0f9254fc","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ActionTargetInfo.Resists(IBattleChara, StatusID[])","c":"f5318e2c0842","t":"6fbc0f9254fc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"ActionTargetInfo.SelfAimedShape","c":"ca0f0060d02e","t":"551c63a1e0ba","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionTargetInfo.SelfStillCarriesGrant(TargetType, bool)","c":"f8dc16468c5f","t":"8defcfb0d7f4","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"ActionTargetInfo.ShouldCheckMoveSafety()","c":"77f028ced326","t":"a63669b6a069","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -222,7 +222,7 @@
 {"k":"AreaCount.TryFigures(uint, Exchange, out Figures)","c":"99c29d7095dc","t":"4e4a08037c63","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BaseAction","c":"4619fb89181b","t":"c458eadf4941","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BaseAction.BackBefore(float)","c":"9a0e06f02aa4","t":"1bcddb6c071a","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"BaseAction.BaseAction(ActionID, bool)","c":"d7fa562ded49","t":"1b8d9d4c839c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"BaseAction.BaseAction(ActionID, bool)","c":"d7fa562ded49","t":"1b8d9d4c839c","x":"Creates the action from its id: loads the game's row and sets up target, basic and cooldown info with fresh settings; the flag marks a duty action. Throws when the sheet has no such row.","why":"Not a default constructor: it takes the id and the duty flag; BaseAction.cs:189-196","w":"reader-B-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"BaseAction.BuildDefaultConfig()","c":"97eb3a5c0859","t":"54fc250c351b","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BaseAction.DefaultConfig","c":"557920e82c4f","t":"ced32bac57fd","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BaseAction.FollowsDefault(byte, byte?)","c":"1dd3c6a56557","t":"ee3600fac8a9","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -230,7 +230,7 @@
 {"k":"BaseAction.LeavesSwiftcastAndHealsNow","c":"4362ef9f3368","t":"6878bfdd7938","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BaseAction.NoFightFollows(IBattleChara?)","c":"4fb970b7ae93","t":"a4b2d7f3bc55","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BaseAction.ReachesAny(TargetResult, List<IBattleChara>)","c":"e29c3e24c93a","t":"bc4dfbacb1d8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"BaseAction.RecordOwnPress(uint, ulong)","c":"6b22b0f3e278","t":"8408c50e297e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"BaseAction.RecordOwnPress(uint, ulong)","c":"6b22b0f3e278","t":"6184419f7432","w":"reader-B-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"BaseAction.SafetyMayEndAChannel(uint)","c":"66429c093d20","t":"2cf7eedad0b3","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BaseAction.SyncTimeToKill(ActionConfig)","c":"ecf4b34f326b","t":"ec44d695e437","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BaseAction.TimeToKillAsked","c":"41c2cc99f36e","t":"bb7adc908889","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -278,7 +278,7 @@
 {"k":"IAction.ID","c":"4f4eae348032","t":"d98e06a96f3b","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IAction.MinHPFeature","c":"6b42e642e69c","t":"c4f40d30d50d","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IAction.MinHPPercent","c":"4dd530315deb","x":"The target's health share (0..1) above which the action may be used; read only while MinHPFeature is on.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"IAction.SkipPositionSafetyCheck","c":"519e8325085e","t":"90801ce2a49f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IAction.SkipPositionSafetyCheck","c":"519e8325085e","t":"90801ce2a49f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"IAction.SortKey","c":"ad66192646ba","t":"2abb5bbca0b9","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IAction.Use()","c":"03472a3f0287","t":"3ad24fc71a50","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IBaseAction","c":"b4f7dc5b2515","t":"8da657d14b15","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -293,11 +293,11 @@
 {"k":"IBaseAction.CommandedDefenceRunning","c":"9816d5507acd","t":"78efa7a02f69","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IBaseAction.Config","c":"723536b78f0e","t":"93c340d8f47a","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IBaseAction.Cooldown","c":"6d1ff6d0d58f","t":"cda5711be1d4","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IBaseAction.CriticalHealTargets","c":"496a129cdc52","t":"d4b96c240fc7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IBaseAction.CriticalHealTargets","c":"496a129cdc52","t":"d4b96c240fc7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"IBaseAction.ForceEnable","c":"7904418709c5","x":"While true, actions count as enabled and skip the rotation's check and several holds. Set through ForceEnableScope.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"IBaseAction.HealPathRunning","c":"2685caca88f7","t":"aee85a439d27","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IBaseAction.HealRatioOverride","c":"3c02463297a6","t":"6c55721b8bea","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IBaseAction.HealsAtOnceOnly","c":"58864ab9b2c2","t":"c7353f40087b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IBaseAction.HealsAtOnceOnly","c":"58864ab9b2c2","t":"c7353f40087b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"IBaseAction.HoldDefenceOnSelf","c":"453c224c936b","t":"fa2a3bc5b47c","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IBaseAction.IgnoreClipping","c":"e27b098afb52","x":"While true, there is no GCD to delay, so abilities also pass inside the window kept free before the next GCD.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"IBaseAction.IgnoreRotationChecks","c":"f240502e8433","t":"7c73065363b8","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -306,10 +306,10 @@
 {"k":"IBaseAction.KeepDefenceForTankbusterIn","c":"2dd064ff21b5","t":"6c2910272501","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IBaseAction.LimitBreakPathRunning","c":"b945b28cf954","t":"0e5a76d8432f","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IBaseAction.PlacesWhileMoving","c":"5b41e983010a","t":"abb309ec03ed","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IBaseAction.PreviewTarget","c":"5f81011ec5b6","t":"2f3bc463e426","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IBaseAction.PreviewTarget","c":"5f81011ec5b6","t":"2f3bc463e426","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"IBaseAction.ProtectiveChoices","c":"d6e8d5c1c001","t":"29f592d224f3","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IBaseAction.ProtectivePathRunning","c":"6f46616b8323","t":"7f61923e4da2","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IBaseAction.PullPreparationOnly","c":"6f029f212921","t":"a68c2c54a767","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IBaseAction.PullPreparationOnly","c":"6f029f212921","t":"a68c2c54a767","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"IBaseAction.ResetOverrides()","c":"f72c5eddcbb1","x":"Puts the flags a rotation path sets for its actions back to their rest values, between passes of the rotation. ActionPreview and the flags of the other file part are not among them, except the heal ratio.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"IBaseAction.SelfProtectionHitsMe","c":"d17c7718b02a","t":"a3c3e8cb2d74","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IBaseAction.Setting","c":"bf62f9b87a2f","t":"e4f96206cb91","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -317,7 +317,7 @@
 {"k":"IBaseAction.Target","c":"a9f6400e1afc","t":"8a757563f79f","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IBaseAction.TargetInfo","c":"0621a0f59054","t":"ab78891115d6","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IBaseAction.TargetOverride","c":"c24efa362221","x":"The target type that replaces every action's own while a path of the rotation runs (heal, dispel, raise and others); null when none does.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"IBaseItem","c":"c499c6832247","t":"1ac76a9a0fa6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IBaseItem","c":"c499c6832247","t":"1ac76a9a0fa6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"IBaseItem.A4","c":"37a614c3a32b","x":"The extra parameter handed to the game when the item is used, 65535 for nearly every item. A Phoenix Down ignores it.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"IBaseItem.CanUse(out IAction, bool)","c":"9f3a6f9cc56a","t":"4dc0eefbd914","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IBaseItem.HasIt","c":"be7f15f33c09","t":"24500ce1edcc","w":"-","s":"2026-12-31T18:21Z","v":[]}

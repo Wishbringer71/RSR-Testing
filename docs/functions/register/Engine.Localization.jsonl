@@ -22,7 +22,7 @@
 {"k":"Phrase.Named(string, string)","c":"5351daa2c750","t":"6694d13ae35b","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"Phrase.Raw(string)","c":"c5492a418078","t":"2c636417fa17","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"Phrase.Shown","c":"8097b8e89e0e","t":"a610b4cf1035","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"Phrase.ToString()","c":"b018adc82700","t":"dd03f6bddaee","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Phrase.ToString()","c":"b018adc82700","t":"dd03f6bddaee","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"Phrase.Write(bool)","c":"5848aa8e71f6","t":"7017536c3562","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Phrase.operator +(Phrase, Phrase)","c":"307bd3cd2623","t":"ac0dca128678","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"PhraseHandler","c":"c036606eec84","t":"a7b6253b6e8a","w":"-","s":"2026-12-31T18:21Z","v":[]}

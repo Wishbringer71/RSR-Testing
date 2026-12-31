@@ -21,7 +21,7 @@ Effective animation lock reduction tweak (a-la xivalex/noclippy). The game handl
 | DelayMost | The longest delay to the server's answer measured in this zone, in seconds; 0 before the first. The lead with which RSR turns away from a gaze (concept 03, "Zeitraum und Wegdrehen", A774). | beschrieben |
 | Frame(ActionManager\*, float) | Once per frame from the action manager's update: frame time, clipping, GCD time with nothing queued, the fight's end. | beschrieben |
 | GiveBackOtherTools() | Gives the other tools their settings back, as far as RSR took them. | beschrieben |
-| HasTakenOver(string) | True when RSR has switched off the named setting of BossModReborn for this session and still has to give it back. | beschrieben |
+| HasTakenOver(string) | True when RSR has switched off the named setting of BossModReborn for this session and still has to give it back. | **verlässlich** |
 | KeptEstimate | The rest an action is expected to keep after its lock: with RSR cutting, what the current cut leaves of the zone's delays, mean plus mean deviation; else what the zone's answers kept after every tool. 0 before the first measurement. | beschrieben |
 | Learn(float) | Learns the delay of an answer to the last request and returns what may come off its lock: the zone's measured envelope of the network round trip plus the controller's extra, both from the earlier answers. | beschrieben |
 | LookForOtherTools() | Looks for another tool that shortens the animation lock, XivAlexander or NoClippy with its compensation on, and stores its name so that RSR does not shorten as well; null when there is none or RSR has taken NoClippy over. Traces a new find. | beschrieben |

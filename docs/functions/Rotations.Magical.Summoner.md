@@ -123,7 +123,7 @@ Concept 12, "Wann die Beschwörung folgen kann" (A1584): whether a big summon th
 | BurstSummonHeldElsewhere(IBaseAction) | Concept 01, "Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster", "Das Warten endet" (A952): whether the burst summon has stood ready for more than a GCD without being cast - then something else holds it (movement, a … | beschrieben |
 | CanHealSingleSpell | = base.CanHealSingleSpell && GcdHealsAllowed(GCDHeal) | abgeleitet |
 | CarbuncleStands | Whether Carbuncle stands, which every big summon needs ("Can only be executed while Carbuncle is summoned"). | beschrieben |
-| CountDownAction(float) | Returns the pre-pull action: Summon Carbuncle whenever none is out, then Ruin once the countdown is down to its cast time plus lead; else the base's choice. | beschrieben |
+| CountDownAction(float) | Returns the pre-pull action: Summon Carbuncle whenever none is out, then Ruin once the countdown is down to its cast time plus lead; else the base's choice. | **verlässlich** |
 | DefenseAreaAbility(IAction, out IAction?) | Asks in this order: RadiantAegisPvE, UseAddle(), base.DefenseAreaAbility(). | abgeleitet |
 | DefenseSingleAbility(IAction, out IAction?) | Asks in this order: RadiantAegisPvE, UseAddle(), base.DefenseSingleAbility(). | abgeleitet |
 | DemiComesNext | The next GCD can bring a big summon: ready by then, switched on, and Carbuncle stands, which Dreadwyrm Trance alone does not need. | beschrieben |
@@ -144,7 +144,7 @@ Concept 12, "Wann die Beschwörung folgen kann" (A1584): whether a big summon th
 | HealSingleAbility(IAction, out IAction?) | Asks in this order: TryRekindle(), base.HealSingleAbility(). | abgeleitet |
 | HealSingleGCD(out IAction?) | Asks in this order: PhysickPvE, base.HealSingleGCD(). | abgeleitet |
 | IfritTime(out IAction?) | Asks in this order: SummonIfritIiPvE, SummonIfritPvE, SummonRubyPvE. | abgeleitet |
-| InBurstDemi | The summon that carries the burst stands: Solar Bahamut, below its level Demi-Bahamut, below that Dreadwyrm Trance - Astral Flow is Deathflare in both, which is what InBahamut reads. | beschrieben |
+| InBurstDemi | The summon that carries the burst stands: Solar Bahamut, below its level Demi-Bahamut, below that Dreadwyrm Trance - Astral Flow is Deathflare in both, which is what InBahamut reads. | **verlässlich** |
 | LuxSolarisDecision(bool, out string) | Whether Lux Solaris should go out now - concept 01, "Wann Lux Solaris zündet", asked in its order: prohibitions, the radius, the heal landing in full, a member in danger, and the expiry of Refulgent Lux. | beschrieben |
 | Missing(IBattleChara) | = member.MaxHp \> member.CurrentHp ? member.MaxHp - member.CurrentHp : 0 | abgeleitet |
 | MoveForwardGCD(out IAction?) | Asks in this order: CrimsonCyclonePvE, base.MoveForwardGCD(). | abgeleitet |

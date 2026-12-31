@@ -20,7 +20,7 @@
 {"k":"BLM_Reborn.ShouldUseAoeThunder","c":"72da802c08a1","x":"True when enough enemies stand together for the area Thunder spell: 3 while Thunder III is the best one known, else 2.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.SpendsLastLeyLines","c":"46ef3b125b31","t":"0ce6befa90f5","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BLM_Reborn.UpdateInfo()","c":"fab1356aaa07","x":"Refreshes the base's info and stores how many enemies Flare would hit, for all area decisions of this frame.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BlackMageRotation","c":"b823e9be6f8d","x":"Base of the Black Mage rotations: exposes the job gauge, own statuses and the count of instant casts at hand, and sets the use conditions of the Black Mage actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BlackMageRotation","c":"b823e9be6f8d","x":"Base of the Black Mage rotations: exposes the job gauge, own statuses and the count of instant casts at hand, and sets the use conditions of the Black Mage actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BlackMageRotation.AstralDefecit","c":"a8df699f205d","t":"099edbdd259d","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BlackMageRotation.CanMakeInstant","c":"5495f924ca63","t":"2cf7b91cfec4","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"BlackMageRotation.DisplayBaseStatus()","c":"56c1a7ab3f10","x":"Draws instant casts at hand, Polyglot, fire and ice stacks, Umbral Hearts, Enochian time, Paradox state and the PvP stances as ImGui text.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

@@ -567,9 +567,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// A1061: whether a piece can still act in the final fight - gear while worn, an item that heals, protects or raises HP
-	/// in a fight. Not a cure or serum (one the scale gives a worth is never in the pool), a smoke bomb, the
-	/// Blessed Horn (between fights only), or an item for tokens or spoils.
+	/// True when a piece counts as able to act in the final fight: gear while worn, or an item that heals, protects,
+	/// cures a familiar or raises HP. False for a cure or serum, a smoke bomb, the Blessed Horn, an item for tokens or
+	/// spoils, a damage or buff item (never in the sale pool), and a tome, though RSR uses one in the final fight.
 	/// </summary>
 	private static bool ActsInFinalFight(ushort id, bool gear)
 		=> gear || CrucibleItems.TryGetValue(id, out var item) && item.Kind is CrucibleItemKind.Heal or CrucibleItemKind.AutoPotion

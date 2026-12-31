@@ -100,7 +100,7 @@ Represents the base class for duty rotations. (beschrieben)
 | HasDrainTouch | = StatusHelper.PlayerHasStatus(true, StatusID.DrainTouch) | abgeleitet |
 | HasFissionChamber | = StatusHelper.PlayerHasStatus(true, StatusID.FissionChamber) | abgeleitet |
 | HasGuiltyAsCharged | = StatusHelper.PlayerHasStatus(true, StatusID.GuiltyAsCharged) | abgeleitet |
-| HasHostilesInMaxRange | Is there any hostile target in 25 yalms? | beschrieben |
+| HasHostilesInMaxRange | Is there any hostile target in 25 yalms? | **verlässlich** |
 | HasHostilesInRange | Is there any hostile target in range? 25 for ranged jobs and healer, 3 for melee and tank. | beschrieben |
 | HasLockoutStatus | Has a status that is important to the main rotation and should prevent Duty Actions from being executed. | beschrieben |
 | HasPhantomJudgment | Able to execute Phantom Judgment. | beschrieben |
@@ -112,12 +112,12 @@ Represents the base class for duty rotations. (beschrieben)
 | HealAreaGCD(out IAction?) | Offers a duty GCD that heals the party, asked before the job's own. Returns false here, for a duty's rotation to override. | beschrieben |
 | HealSingleAbility(IAction, out IAction?) | Offers a duty ability that heals one member, asked before the job's own while a single heal is due. Returns false here, for a duty's rotation to override. | beschrieben |
 | HealSingleGCD(out IAction?) | Offers a duty GCD that heals one member, asked before the job's own. Returns false here, for a duty's rotation to override. | beschrieben |
-| HeavenlySwordHasVulnerabilityInCone() | Returns whether an enemy with a Vulnerability Down status stands where Heavenly Sword would strike: 6 yalms plus its hitbox, within 60 degrees of the player's facing. | beschrieben |
+| HeavenlySwordHasVulnerabilityInCone() | Returns whether an enemy with a Vulnerability Down status stands where Heavenly Sword would strike: 6 yalms plus its hitbox, within 60 degrees of the player's facing. | **verlässlich** |
 | HostileTarget | Gets the hostile target. | beschrieben |
 | InBurstWindow() | = DataCenter.CurrentRotation?.IsInBurstWindow == true | abgeleitet |
 | InCombat | Check if in combat. | beschrieben |
 | InOrbonne | = DataCenter.Orbonne | abgeleitet |
-| InterruptAbility(IAction, out IAction?) | Offers a duty ability that interrupts an enemy's cast, asked before the job's own while an interrupt is due. Returns false here, for a duty's rotation to override. | beschrieben |
+| InterruptAbility(IAction, out IAction?) | Offers a duty ability that interrupts an enemy's cast, asked before the job's own while an interrupt is due. Returns false here, for a duty's rotation to override. | **verlässlich** |
 | InVariantDungeon | = DataCenter.InVariantDungeon | abgeleitet |
 | IsAgriasCastingJudgementBlade | = DataCenter.IsAgriasCastingSpecialIndicator() | abgeleitet |
 | IsBLM | = DataCenter.Job == Job.BLM | abgeleitet |
@@ -140,7 +140,7 @@ Represents the base class for duty rotations. (beschrieben)
 | ModifyBattleBellPvE(ref ActionSetting) | Modifies the settings for Battle Bell. | beschrieben |
 | ModifyBigBurstPvE(ref ActionSetting) | Settings of the action BigBurstPvE: sets IsTransformationAction. | abgeleitet |
 | ModifyBladeblitzPvE(ref ActionSetting) | Modifies the settings for Sundering Spellblade. | beschrieben |
-| ModifyBlazingSpellbladePvE(ref ActionSetting) | Modifies the settings for Sundering Spellblade. | beschrieben |
+| ModifyBlazingSpellbladePvE(ref ActionSetting) | Modifies the settings for Blazing Spellblade. | beschrieben |
 | ModifyBlessedRainPvE(ref ActionSetting) | Modifies the settings for Weather. | beschrieben |
 | ModifyBlessingPvE(ref ActionSetting) | Modifies the settings for Blessing. | beschrieben |
 | ModifyChaosDrivePvE(ref ActionSetting) | Settings of the action ChaosDrivePvE: sets ActionCheck, IsFriendly, AspectOverride, TargetStatusNeed, StatusFromSelf, MPOverride, CreateConfig. | abgeleitet |
@@ -273,7 +273,7 @@ Represents the base class for duty rotations. (beschrieben)
 | ModifyOccultTreasuresightPvE(ref ActionSetting) | Modifies the settings for Occult Treasuresight. | beschrieben |
 | ModifyOccultUnicornPvE(ref ActionSetting) | Modifies the settings for Occult Unicorn. | beschrieben |
 | ModifyOccultWhiteWindPvE(ref ActionSetting) | Settings of the action OccultWhiteWindPvE: sets ActionCheck, IsFriendly, CreateConfig. | abgeleitet |
-| ModifyOffensiveAriaPvE(ref ActionSetting) | Modifies the settings for Offensive Aria. | beschrieben |
+| ModifyOffensiveAriaPvE(ref ActionSetting) | Modifies the settings for Offensive Aria. | **verlässlich** |
 | ModifyPhantomAimPvE(ref ActionSetting) | Modifies the settings for Phantom Aim. | beschrieben |
 | ModifyPhantomDoomPvE(ref ActionSetting) | Modifies the settings for Phantom Doom. | beschrieben |
 | ModifyPhantomFirePvE(ref ActionSetting) | Modifies the settings for Phantom Fire. | beschrieben |
@@ -283,7 +283,7 @@ Represents the base class for duty rotations. (beschrieben)
 | ModifyPhantomRejuvenationPvE(ref ActionSetting) | Modifies the settings for Phantom Rejuvenation. | beschrieben |
 | ModifyPhantomSwordDancePvE(ref ActionSetting) | Modifies the settings for Sundering Spellblade. | beschrieben |
 | ModifyPilferWeaponPvE(ref ActionSetting) | Modifies the settings for Pilfer Weapon. | beschrieben |
-| ModifyPledgePvE(ref ActionSetting) | Modifies the settings for Pledge. | beschrieben |
+| ModifyPledgePvE(ref ActionSetting) | Modifies the settings for Pledge. | **verlässlich** |
 | ModifyPrayPvE(ref ActionSetting) | Modifies the settings for Pray. | beschrieben |
 | ModifyPredictPvE(ref ActionSetting) | Modifies the settings for Predict. | beschrieben |
 | ModifyPulpFissionPvE(ref ActionSetting) | Settings of the action PulpFissionPvE: sets ActionCheck, IsFriendly, IsQuestBattleAction, StatusNeed, MPOverride, CreateConfig. | abgeleitet |
@@ -303,7 +303,7 @@ Represents the base class for duty rotations. (beschrieben)
 | ModifySilverCannonPvE(ref ActionSetting) | Modifies the settings for PhantomAimPvE. | beschrieben |
 | ModifySmokePvE(ref ActionSetting) | Settings of the action SmokePvE: sets ActionCheck, IsFriendly, StatusProvide, TargetType. | abgeleitet |
 | ModifySmokingGunPvE(ref ActionSetting) | Settings of the action SmokingGunPvE: sets IsFriendly, IsQuestBattleAction, CreateConfig. | abgeleitet |
-| ModifyStarfallPvE(ref ActionSetting) | Modifies the settings for Starfall. | beschrieben |
+| ModifyStarfallPvE(ref ActionSetting) | Modifies the settings for Starfall. | **verlässlich** |
 | ModifySteadfastStancePvE(ref ActionSetting) | Modifies the settings for Sundering Spellblade. | beschrieben |
 | ModifyStealPvE(ref ActionSetting) | Modifies the settings for Steal. | beschrieben |
 | ModifyStepForthPvE(ref ActionSetting) | Settings of the action StepForthPvE: sets ActionCheck, IsFriendly, CreateConfig. | abgeleitet |
@@ -335,7 +335,7 @@ Represents the base class for duty rotations. (beschrieben)
 | ModifyVigilancePvE(ref ActionSetting) | Modifies the settings for Vigilance. | beschrieben |
 | ModifyVoidFireIiPvE(ref ActionSetting) | Settings of the action VoidFireIiPvE: sets IsTransformationAction. | abgeleitet |
 | ModifyVrilPvE(ref ActionSetting) | Modifies the settings for Vril PvE. | beschrieben |
-| ModifyVrilPvE\_9345(ref ActionSetting) | Modifies the settings for Vril PvE with ID 9345. | beschrieben |
+| ModifyVrilPvE\_9345(ref ActionSetting) | Modifies the settings for Vril PvE with ID 9345. | **verlässlich** |
 | ModifyWeatherPvE(ref ActionSetting) | Modifies the settings for Weather. | beschrieben |
 | ModifyWisdomOnTheWindsPvE(ref ActionSetting) | Settings of the action WisdomOnTheWindsPvE: sets ActionCheck, TargetType, IsFriendly. | abgeleitet |
 | ModifyWreckingBallPvE(ref ActionSetting) | Settings of the action WreckingBallPvE: sets IsTransformationAction. | abgeleitet |

@@ -34,7 +34,7 @@ The words the Crucible's reasons share (concept 24, "Begründungen, die Fenster 
 |---|---|---|
 | ActiveBattlehorn | = Gauge-\>ActiveBattlehorn | abgeleitet |
 | ActivePet | = DataCenter.ActivePet | abgeleitet |
-| ActsInFinalFight(ushort, bool) | A1061: whether a piece can still act in the final fight - gear while worn, an item that heals, protects or raises HP in a fight. | beschrieben |
+| ActsInFinalFight(ushort, bool) | True when a piece counts as able to act in the final fight: gear while worn, or an item that heals, protects, cures a familiar or raises HP. | beschrieben |
 | AddLaggers(uint, List\<TeamCandidate\>, int, List\<TeamCandidate\>, HashSet\<BeastmasterPet\>, KinNeeds, Dictionary\<uint, int\>, int, int, TeamHealth, Dictionary\<BeastmasterPet, bool\>) | K7 (Z27, Z28, A1060): Safe win's familiars that still level - below the level limit, of known rank, the lowest first - each into a place behind \`fixedPlaces\`, from the last, kept only while the team stays measured not endangered; the size … | beschrieben |
 | AgainstAilments(InstanceContentCrucibleOfTheUnbroken\*, IBattleChara, bool, out uint, out string) | 8: the serum that names a status of the fight not yet covered in it (HarmsOf: also those that only cost safety, A1011: Guttler's Thunderbolt paralysed him with the Antiparalysis Soul Serum held, as Paralysis locks nothing for good) -, else … | beschrieben |
 | AgainstElement(InstanceContentCrucibleOfTheUnbroken\*, IBattleChara, out string) | 9: the elements of the casts in progress aimed at him, and with an area hit reaching him of all casts in progress; the absorber of such an element with the highest chance, while its status does not stand on him. | beschrieben |
@@ -54,7 +54,7 @@ The words the Crucible's reasons share (concept 24, "Begründungen, die Fenster 
 | BestFeed(BeastmasterPet, List\<(int Row, ushort Item, int Price)\>, HashSet\<int\>, List\<CrucibleFeed\>, FeedContext, bool) | K14: of the offers not yet taken that suit \<paramref name="pet"/\> and do not harm it, the one that keeps it longest on top of its feed - or, with \<paramref name="damageOnly"/\>, one that adds no HP but counted damage; at a tie more damage … | beschrieben |
 | BestHeal(InstanceContentCrucibleOfTheUnbroken\*, float, float, bool, bool) | The healing item that lifts the player to the line with the least, a potion before ash at the same heal; while none does, the largest. | beschrieben |
 | BestiaryOpen | Whether the Bestiary is open: the player may be setting the horns himself. | beschrieben |
-| Better((float Left, float Effective), (float Left, float Effective)) | Step 3 compares two values: more HP left after the stretch, at a tie more effective HP. | beschrieben |
+| Better((float Left, float Effective), (float Left, float Effective)) | Step 3 compares two values: more HP left after the stretch, at a tie more effective HP. | **verlässlich** |
 | BlockFactor(float) | A1016: the factor block strength strength puts on the damage taken - a block (share b of the hits) takes k × (1 + strength) of a hit instead of k, with b and k measured (CrucibleBoard). | beschrieben |
 | BMPet | = DataCenter.BMPet | abgeleitet |
 | BMPetAffinity | = DataCenter.BMPetAffinity | abgeleitet |
@@ -99,7 +99,7 @@ The words the Crucible's reasons share (concept 24, "Begründungen, die Fenster 
 | DamageItem(InstanceContentCrucibleOfTheUnbroken\*, bool, uint?, out int, out IBattleChara?, out string) | 13: the damage item of most worth on the player's target - its potency times the enemies within its radius of the target, each counting one plus the measured weakness bonus where the item's element is its weakness, and the added potency on … | beschrieben |
 | DamageTakenElements(string, out bool) | The elements whose "damage taken" the text lowers, a bit per Aspect; \`general\` when it lowers it without naming one. | beschrieben |
 | DescribeResting(Span\<AgentXBMPetParty.PartyEntry\>, List\<int\>, Span\<uint\>, Span\<uint\>) | Lists the familiars at the given team positions with current and maximum HP, comma-separated, for the campsite texts. | beschrieben |
-| DisplayBaseStatus() | Draws horns, familiar, TP, instincts, combo and kinship state, and the familiar's HP as ImGui text. | beschrieben |
+| DisplayBaseStatus() | Draws horns, familiar, TP, instincts, combo and kinship state, and the familiar's HP as ImGui text. | **verlässlich** |
 | EffectBasis(CrucibleGear) | A1016: what the event effects of piece rest on - the measured rates and shares -, and those of its triggers the scale does not weigh yet (crit, kill, combo, flight, evasion: stage 2), for the shop's line. | beschrieben |
 | EffectiveHealth(BeastmasterPet, uint) | K11 (A585): a familiar's HP - what it last left a fight with while the agent has not taken that fight over (it still shows what it showed then), else the agent's. | beschrieben |
 | ElementsOf(FamiliarProfile) | The weaknesses (XBMElement rows) the Trick, the Tempered Release and the auto-attack of profile hit (A586: the auto-attack carries a large part of a familiar's damage). | beschrieben |
@@ -138,7 +138,7 @@ The words the Crucible's reasons share (concept 24, "Begründungen, die Fenster 
 | FieldName(Space) | Returns the localized name of a kind of board space, or the enum name in lower case for a kind without one. | beschrieben |
 | FighterStep(uint, List\<TeamCandidate\>, int, List\<TeamCandidate\>) | Z29 (A1062): the familiars of \`picks\` the horn choice sends in (K6) - none of them, then all -, and their rank step, as the danger check counts them (TeamEndangered, CarriesLosses). | beschrieben |
 | FightStrength(TeamCandidate, int, int, TeamHealth) | K7 (A807): what a familiar adds on the horns - its HP at the rank it fights with, which the danger turns on (at one rank vitality spans 130 to 197 among familiars), or that rank while the screen shows no HP per vitality; none below the … | beschrieben |
-| FinalFightEnding(InstanceContentCrucibleOfTheUnbroken\*, out int) | A665: in the final fight, whether it could end before every item held had its GCD - by the time until the last enemy fighting falls, else the corrected time to kill of the enemy with the most HP fighting, the one it ends with; not while … | beschrieben |
+| FinalFightEnding(InstanceContentCrucibleOfTheUnbroken\*, out int) | A665: in the final fight, whether it could end before every item held had its GCD - by the time until the last enemy fighting falls, else the corrected time to kill of the enemy with the most HP fighting, the one it ends with; not while … | **verlässlich** |
 | FinalFightEndsNow | K15 (A695): the final fight's last enemy falls before the next GCD by the time-to-kill forecast - what the score counts at the end is decided now. | beschrieben |
 | FinalFightEndsWithin(int) | K15 (A908): the final fight ends within as many GCDs as healing items are held, plus one for the item to land - the window in which the spare healing fills him up for the score. | beschrieben |
 | FinalHealerShare(AgentXBMPetParty\*, out float, out float) | The final fight's healer with the least share of HP among the selected familiars, and its largest loss a use as a share of its HP (A663); 1 and 0 without a final healer. | beschrieben |
@@ -163,7 +163,7 @@ The words the Crucible's reasons share (concept 24, "Begründungen, die Fenster 
 | FollowRun() | Clears the lists of fallen, refused and kept-back familiars once the Crucible run has changed. | beschrieben |
 | FollowScore(InstanceContentCrucibleOfTheUnbroken\*) | K15: follows the run's inventory; called every frame the board's director is read. | beschrieben |
 | FollowSecondCapture(IBattleChara, CaptureWatch) | Follows a second Capture on a marked enemy: when it was pressed, and whether the mark ran from the full time again. | beschrieben |
-| FollowTeamRequest(CrucibleGoal) | Runs every frame for the Crucible team screen: refreshes the recommendation while it is open and carries out a requested team by toggling one familiar at a time. Skips familiars the game refuses and stops when the screen closes. | beschrieben |
+| FollowTeamRequest(CrucibleGoal) | Runs every frame for the Crucible team screen: refreshes the recommendation while it is open and carries out a requested team by toggling one familiar at a time. Skips familiars the game refuses and stops when the screen closes. | **verlässlich** |
 | Gambits() | Returns the score bonuses for a team of a single kin, with kin, sheet row and name; read once from the English score bonus sheet and empty when it is missing. | beschrieben |
 | GambitTeam(List\<TeamCandidate\>, int, Dictionary\<uint, int\>, KinNeeds, List\<BeastmasterPet\>, uint, List\<TeamCandidate\>, int, TeamHealth, TeamSizing) | K7 (A699): the team of one kin that hits every weakness of the board the mixed team hits, holds as many that heal or protect as the mixed one needs before a boss and its interrupter, under the same size rule - the one with the most points … | beschrieben |
 | Gauge | The gauge as ClientStructs lays it out (A621): the field offsets come from the FFXIVClientStructs that Dalamud ships, so a patch that moves them is followed with Dalamud's update instead of reading the wrong bytes until RSR is rebuilt. | beschrieben |
@@ -271,7 +271,7 @@ The words the Crucible's reasons share (concept 24, "Begründungen, die Fenster 
 | MasteredInstinct | = Gauge-\>MasteredInstinct | abgeleitet |
 | MaxMasteredInstinct() | Returns the most stacks of Mastered Instinct the player can hold: 3 with the Wild Heart III trait, else 0. | beschrieben |
 | MaxNaturalInstinct() | Returns the most stacks of Natural Instinct the player can hold: 3 with the Wild Heart IV trait, else 0. | beschrieben |
-| MaySellHere(ushort, List\<ushort\>, bool) | A1061 (concept 21, "Nichts verkaufen, was eben gekauft wurde"): whether a held copy of id may be sold in the open shop - not while every copy held was bought in it: a piece bought and sold in one visit was the wrong purchase. | beschrieben |
+| MaySellHere(ushort, List\<ushort\>, bool) | A1061 (concept 21, "Nichts verkaufen, was eben gekauft wurde"): whether a held copy of id may be sold in the open shop - not while every copy held was bought in it: a piece bought and sold in one visit was the wrong purchase. | **verlässlich** |
 | MeanStacks(double, double, int, double) | A1247: the mean number of stacks over a fight of length seconds, granted at a rate per second, none standing at its start. | beschrieben |
 | MeasuredLosses(uint, List\<TeamCandidate\>, int, TeamHealth) | K7 (A1059): the losses a team is weighed against - those the danger check reads for the familiars the horn choice sends in -, for the reason in the trace. | beschrieben |
 | MeasuredSize(uint, List\<TeamCandidate\>, int) | Z28 (A1062): whether a team of this size or a smaller one carried \`board\` in a run kept - won, none fallen, at this team's rank step or below. Safe win shrinks only to such a size; the losses alone extrapolate from larger teams. | beschrieben |
@@ -397,7 +397,7 @@ The words the Crucible's reasons share (concept 24, "Begründungen, die Fenster 
 | ReleaseRetreatsFamiliar | Whether the familiar out leaves combat with its Tempered Release (R1, concept 01, A488): false for none out or none known. | beschrieben |
 | ReplacementHornReady | Whether a horn other than the one whose familiar is out holds a familiar and is ready: one to take its place should it retreat (R1, concept 01, A488). | beschrieben |
 | ReplacementHornReadyWithin(float) | Whether such a horn ( ReplacementHornReady) is ready now or its recast runs out within seconds (R1 in a board's final fight, concept 01, A624). | beschrieben |
-| Replays(List\<int\>, List\<TeamCandidate\>, TeamHealth) | Z29 (A1062): whether \`fighters\` carry a kept run's uses - the largest first onto the one with the most HP left above it, HP kept from fight to fight, no rest. | beschrieben |
+| Replays(List\<int\>, List\<TeamCandidate\>, TeamHealth) | Z29 (A1062): whether \`fighters\` carry a kept run's uses - the largest first onto the one with the most HP left above it, HP kept from fight to fight, no rest. | **verlässlich** |
 | RequestCrucibleCamp() | The window's "Apply": the recommendation is selected, one click at a time; resting stays the player's click. | beschrieben |
 | RequestCrucibleShop() | K10: sell what the list sells (A1027), then buy the recommended rows, one at a time, each checked before the next. | beschrieben |
 | RequestCrucibleTeam(List\<BeastmasterPet\>) | K7: make the team wanted - leavers first, then joiners, one TogglePet at a time. | beschrieben |
@@ -413,7 +413,7 @@ The words the Crucible's reasons share (concept 24, "Begründungen, die Fenster 
 | ReviveNext() | The fallen familiar the next horn goes to, asked of each one in the order of their use; none while each is kept from it. | beschrieben |
 | ReviveWhy() | A1019: the shop's and the treasure's line for a Blessed Horn - what it can still do, measured. | beschrieben |
 | RichesTokens | = \_richesTokens ??= ReadRichesTokens() | abgeleitet |
-| RiskSize(uint, List\<TeamCandidate\>, int, int, int, TeamHealth, bool, out bool) | Z29 (A1062, concept 21, "Score mit Risiko"): of the sizes from the full one down to the core in Score's order, those whose odds over the runs counted exceed half, the one of the most points in a won run (TeamValue), the larger on a tie. | beschrieben |
+| RiskSize(uint, List\<TeamCandidate\>, int, int, int, TeamHealth, bool, out bool) | Z29 (A1062, concept 21, "Score mit Risiko"): of the sizes from the full one down to the core in Score's order, those whose odds over the runs counted exceed half, the one of the most points in a won run (TeamValue), the larger on a tie. | **verlässlich** |
 | RoleHolders(List\<TeamCandidate\>, KinNeeds) | K7 (A806, A807, A971): the roles in a team, counted as the order counts them (ChooseTeam) - the first two that heal or protect, and the first familiar of each kin the board asks for; a healer of such a kin holds both, and one among the … | beschrieben |
 | RunChance(uint, List\<TeamCandidate\>, int, TeamHealth) | Z29 (A1062, concept 21, "Score mit Risiko"): the team's chance over the runs kept for \`board\` at its rank step or below - a lost run without a rank step read counts for every team. | beschrieben |
 | SaleCandidates(List\<CrucibleGear\>, List\<ushort\>, HashSet\<uint\>) | A1253: every piece the search over purchases and sales may sell, and what it pays - nothing where the piece may go only for its slot (a gear piece while the bonus for gear counts, an item while an item bonus is at stake). | beschrieben |
@@ -443,7 +443,7 @@ The words the Crucible's reasons share (concept 24, "Begründungen, die Fenster 
 | SmokeBombsHeld() | A671: the smoke bombs held in the board's inventory. | beschrieben |
 | SpareHeal(InstanceContentCrucibleOfTheUnbroken\*, IBattleChara, bool, bool, bool, float, out string) | A664: healing no fight ahead needs - what the healing items held heal beyond the heaviest sum of the fights ahead up to the final one (each with its learned load, else the heaviest measured) and what the player misses now; in the final … | beschrieben |
 | SpoilsAhead() | A1009: the spoils still to come before the final fight - one after each fight on the shortest way to it but the final one (the fewest, the side that keeps fewer slots); null while the way is not read. | beschrieben |
-| SpoilsInflow() | A1009: the items, gear and healing the spoils bring before the final fight; nothing while the way is not read. | beschrieben |
+| SpoilsInflow() | A1009: the items, gear and healing the spoils bring before the final fight; nothing while the way is not read. | **verlässlich** |
 | SpoilsYield() | A1009: the mean of one fight's spoils over every run counted - items, gear, healing; null before the first. | beschrieben |
 | SquadPoints(uint, int) | K7 (A698, A807): the points \`board\` grants for the "In Unterzahl" step a team of \`count\` familiars falls in; 0 for none. | beschrieben |
 | Squads() | Returns the team size ranges that earn the three small-team score bonuses, read once from the English score bonus sheet and sorted by size; leaves out a bonus whose text does not match. | beschrieben |
@@ -478,7 +478,7 @@ The words the Crucible's reasons share (concept 24, "Begründungen, die Fenster 
 | TPRestoredByStacks(int) | TP restored by Rally / Rallying Cheer for a given number of Instinct stacks. | beschrieben |
 | TraceHeldItems(InstanceContentCrucibleOfTheUnbroken\*) | A665: at the start of each fight, once it is known, and at its end, the items held - what is left after the final fight is lost. | beschrieben |
 | TracePace(List\<ushort\>) | A830: the pace the gear held gives the team, and what it is weighed with - for the trace, once the gear changes. | beschrieben |
-| TraceWaiting(CrucibleItem, ushort, string) | A665: once per run, fight and item, that a damage item waits and for whom. | beschrieben |
+| TraceWaiting(CrucibleItem, ushort, string) | A665: once per run, fight and item, that a damage item waits and for whom. | **verlässlich** |
 | TradeFor(ushort, int, int, List\<ushort\>, List\<CrucibleGear\>, int, int, uint) | A1015 (concept 21, "Plätze über das Brett", 6): the trade that buys offer in a shop where its kind has no slot free or tokens do not pay it - the held pieces to sell: with the kind full the one of that kind worth least, then for tokens … | beschrieben |
 | TradeReason((ushort Drop, string DropName, float DropWorth, float OfferWorth, Phrase Why)) | A1009: a trade at the treasure or among the spoils - what the offer brings, what goes for it. | beschrieben |
 | TrickStopsAttackers(FamiliarProfile, IBattleChara?) | C1 of concept 01 (A1258): whether profile's Trick would stop with its Nightmare every enemy attacking you that carries none yet, by the conditions of StopsAttackers. | beschrieben |
@@ -495,7 +495,7 @@ The words the Crucible's reasons share (concept 24, "Begründungen, die Fenster 
 | WeakShare(FamiliarProfile, uint, bool, bool) | K1 over every source (concept 21, A586): the share of profile's damage whose source strikes weakness - its auto-attack, Trick and, on a horn that spends One with Nature on it ( release), Tempered Release, each with its share of familiar … | beschrieben |
 | WearsGearNamed(string) | A666: whether the gear this run wears holds a piece of the English name name ("crimson ribbon"), as an item's text names it after "When carrying". | beschrieben |
 | WeightOf(uint, float) | A1243: what a protective item is worth in a battle entered with \`hp\` of the player's HP: a battle whose deepest dip takes him below his potion line before any that does not, by that dip; one of the others by the raw damage it deals, which … | beschrieben |
-| Without(List\<(int Row, ushort Item, int Price)\>, List\<CrucibleShopPick\>) | A1011: the offers no pick has taken. | beschrieben |
+| Without(List\<(int Row, ushort Item, int Price)\>, List\<CrucibleShopPick\>) | A1011: the offers no pick has taken. | **verlässlich** |
 | WornFactors(bool) | K10 Campsite (A661): what the gear worn in this run makes of the player's defences - his maximum HP (1 + its raises), the damage he takes, and his physical and magic vulnerability with evasion, each as a factor, multiplied over the pieces … | beschrieben |
 | WornKillStack() | K8 "Auslöser" (A677): the stacking status the worn gear grants on a kill, the share of damage taken each stack takes off, and the most stacks; null without such gear. | beschrieben |
 | WornResists(string) | A673: whether the gear this run wears makes the player immune to the status named ("Petrification Resistance +100%"). | beschrieben |
@@ -523,7 +523,7 @@ What a feed does, read once from its English effect text (XBMItem, kind "Feed"):
 
 ## BeastmasterRotation.CrucibleFeedPick
 
-K14 (A631): one feed for one familiar of the final fight's plan, its price and whether the tokens the list leaves pay for it. (beschrieben)
+K14 (A631): one feed for one familiar of the final fight's plan, its price and whether the tokens the list leaves pay for it. (**verlässlich**)
 
 [BeastmasterCrucibleShop.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleShop.cs)
 
@@ -645,7 +645,7 @@ A1016: what makes a piece grant its status. (beschrieben)
 
 ## BeastmasterRotation.Resting
 
-A hurt familiar at the campsite: its HP and maximum now, the maximum a rest leaves it (without its feed, unless a Lily Simular keeps it), whether the rest fills it (Lassi Simular), whether it loses its feed there and the damage that feed takes off. (beschrieben)
+A hurt familiar at the campsite: its HP and maximum now, the maximum a rest leaves it (without its feed, unless a Lily Simular keeps it), whether the rest fills it (Lassi Simular), whether it loses its feed there and the damage that feed takes off. (**verlässlich**)
 
 [BeastmasterCrucibleCamp.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleCamp.cs)
 
@@ -685,7 +685,7 @@ One of None, Pressed, Commenced. (abgeleitet)
 
 ## BeastmasterRotation.TeamCandidate
 
-K7: a familiar the team recommendation weighs - what it hits, whether it heals or protects, its rank on this board. (beschrieben)
+K7: a familiar the team recommendation weighs - what it hits, whether it heals or protects, its rank on this board. (**verlässlich**)
 
 [BeastmasterCrucibleTeam.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleTeam.cs)
 
@@ -720,10 +720,10 @@ Concept 01, "Die Rotation als Ganzes: Wohin die TP gehen": which instinctual ski
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Alone(in State, in Rules) | Without a familiar no Trick opens or completes a combo: an axe or a finisher as soon as the TP stand, Rally where nothing of it is lost. | beschrieben |
-| AxeHeart(in State, in Rules) | The axe's own heart: the one clockwise of the standing one, else the one before the Trick's (BST\_Reborn.CompassAxe). | beschrieben |
+| AxeHeart(in State, in Rules) | The axe's own heart: the one clockwise of the standing one, else the one before the Trick's (BST\_Reborn.CompassAxe). | **verlässlich** |
 | Between(float, int, int, float, float) | Interpolates linearly from least at the needed TP to most at full TP, clamped at both ends; returns least when full is not above need. | beschrieben |
 | CheerGives(in State, in Rules) | = rules.CheerBase + (rules.CheerEach \* state.Natural) | abgeleitet |
-| Choose(in State, in Rules) | The next step for the most damage with the TP that stand now. The TP still to come, the end of the fight and the number of enemies change nothing measurable in the choice (concept 01), so none of them is asked for. | beschrieben |
+| Choose(in State, in Rules) | The next step for the most damage with the TP that stand now. The TP still to come, the end of the fight and the number of enemies change nothing measurable in the choice (concept 01), so none of them is asked for. | **verlässlich** |
 | Close(ref State, float, float, int, in Rules, bool) | The combo a skill completes, and what it leaves: a stack for its side, its heart, one more combo in the chain. | beschrieben |
 | FactorOfAxe(in State) | The axe that follows a heart clockwise completes an intentional combo; no axe follows a finisher's. | beschrieben |
 | FactorOfTrick(in State, in Rules) | = state.Heart is \>= 0 and \< Affinities && rules.TrickAffinity == (state.Heart + 1) % Affinities ? Intentional : Instinctive | abgeleitet |
@@ -733,7 +733,7 @@ Concept 01, "Die Rotation als Ganzes: Wohin die TP gehen": which instinctual ski
 | PlayForward(Way, State, in Rules, out Step) | To the end of the chain, at most until a refill is back: every skill spends its gauge and every refill goes once, so the chain runs out by itself. | beschrieben |
 | RallyGives(in State, in Rules) | = rules.RallyBase + (rules.RallyEach \* state.Mastered) | abgeleitet |
 | Ready(in State, Step, in Rules) | Whether step can go in state. | beschrieben |
-| Stacks(in State, in Rules) | For the refills: whichever side still lacks stacks completes the combo, a full side refills at once, and Rally waits for the glow that makes its finisher a Universality. | beschrieben |
+| Stacks(in State, in Rules) | For the refills: whichever side still lacks stacks completes the combo, a full side refills at once, and Rally waits for the glow that makes its finisher a Universality. | **verlässlich** |
 | TrickHeart(in Rules) | = rules.TrickAffinity == NoHeart ? FinisherHeart : rules.TrickAffinity | abgeleitet |
 
 ## BeastmasterTPPlan.Rules
@@ -806,7 +806,7 @@ Concept 01, "Bestienkönnen nach Borgen": when the Beast Mode action Borrow left
 | Finisher(bool, out IAction?) | W3 (concept 01, A486): the finisher that does not move you first. | beschrieben |
 | FirstHornForEnemiesThatCame() | B2 and B3 of concept 01: in danger a familiar that heals or protects; otherwise the one whose Trick brings least against the enemies around the target first, so the best stays last; at equal value one that heals or protects stays, of those … | beschrieben |
 | FirstPackStopperReadyHorn() | The first ready horn whose familiar's Tempered Release stops the pack coming at you, on a horn that spends One with Nature on it and with the Release coming with the call (C1 at the pull, concept 01, A542). | beschrieben |
-| FirstPartlyWardingHorn() | C4 in danger: the first ready horn that keeps off a part of the damage, while none that heals or protects is ready or back within a GCD. | beschrieben |
+| FirstPartlyWardingHorn() | C4 in danger: the first ready horn that keeps off a part of the damage, while none that heals or protects is ready or back within a GCD. | **verlässlich** |
 | FirstSafeReadyHorn() | Returns the first horn in the configured order that is ready, has a familiar and counts as safe (heals or protects); null when none does. | beschrieben |
 | FollowEnmity() | Every frame: the reach of your target, the pull under way and the check after a Snarl. | beschrieben |
 | FollowFamiliarHits(bool) | A637: \`leaving\` - the familiar out has been sent off (FamiliarLeaving); its object reads as dead until it is gone, and that is no fall. | beschrieben |
@@ -825,7 +825,7 @@ Concept 01, "Bestienkönnen nach Borgen": when the Beast Mode action Borrow left
 | HealingTrickOwed | The familiar out heals you with its Trick, and you need it: you are in danger, or without it you would fall before relief comes (A636). | beschrieben |
 | HeldForFinal(uint, List\<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)\>, bool, int, CrucibleBoard.Enemy\[\], int, HornOption, uint) | Returns the familiars to keep off this fight's horns because a use here could leave them too weak for the final fight or a later interrupt. | beschrieben |
 | Hits(float, bool, int) | The enemies an action reaches in the next fight: one for a single target or a boss, else the target and the measured share of the others (A1260). | beschrieben |
-| HoldingRate(uint, float) | A610: the HP a holder loses per second - measured while it held for at least a GCD, else the enemies' measured stream on the party (EnemyDanger, A541). | beschrieben |
+| HoldingRate(uint, float) | A610: the HP a holder loses per second - measured while it held for at least a GCD, else the enemies' measured stream on the party (EnemyDanger, A541). | **verlässlich** |
 | HornAvailable(HornOrder) | True when the player has the level and quest for the given battlehorn; false for any other horn value. | beschrieben |
 | HornIsSafe(HornOrder) | Whether the familiar on \`horn\` heals or protects you, by what the player has: its Trick, or what the horn spends One with Nature on - and that only when it comes with the call (the recast reset of Battlehorn Mastery II and III, or the … | beschrieben |
 | HostileOf(IBattleChara?) | \`target\` when it is one of the enemies in combat, else null. | beschrieben |
@@ -853,7 +853,7 @@ Concept 01, "Bestienkönnen nach Borgen": when the Beast Mode action Borrow left
 | Reach | The reach of your basic attacks (Shieldsplitter, read from the game), hitbox to hitbox. | beschrieben |
 | Reached(IBaseAction) | = Math.Max(1, action.Target.AffectedTargets?.Length ?? 0) | abgeleitet |
 | RecordFight() | What the fights in this area showed: the most enemies fighting at once in the last one, and whether you were in danger in any - B2's judgement, or dead. Both start anew in another area. | beschrieben |
-| RefreshFinalPlan() | K14 (A662): out of combat on a board, the final fight's plan again whenever what it weighs has changed - the team's HP, the feed, the largest loss of a use, a danger in this area -, so that the campsite and the shop read the plan the final … | beschrieben |
+| RefreshFinalPlan() | K14 (A662): out of combat on a board, the final fight's plan again whenever what it weighs has changed - the team's HP, the feed, the largest loss of a use, a danger in this area -, so that the campsite and the shop read the plan the final … | **verlässlich** |
 | ReliefCanFollow() | B6: whether the familiar that follows can be called as soon as the one out is gone - the retreat ends before the call window of the next GCD closes that pushes no GCD back (the GCD's rest, a whole GCD, less the horn's cast time and the … | beschrieben |
 | RetreatBeforeNextFight() | Sends the active familiar away with the Away pet command out of combat, so a horn can call one with One with Nature or, before Battlehorn Mastery, a healing one before a boss. | beschrieben |
 | SafeBy(FamiliarProfile, OneWithNatureOrder, bool, bool, bool, bool) | Whether \`familiar\` heals or protects you on a horn that spends One with Nature on \`nature\`: its Trick heals or holds the attackers off (\`trickStops\`), once the player has Trick, or the action the horn spends it on heals, protects, or holds … | beschrieben |
@@ -870,7 +870,7 @@ Concept 01, "Bestienkönnen nach Borgen": when the Beast Mode action Borrow left
 | SnarlChosen(IBattleChara?) | The enemy a Snarl was just chosen for (any rule), for the self-check of rule 6 once it goes off. | beschrieben |
 | SnarlHeld(IBattleChara, IBattleChara, IBattleChara?, out IBattleChara?) | Rule 6: whether a Snarl by the situation waits, and for which enemy. | beschrieben |
 | SnarlLine(SnarlWhy, float, float, float, float) | Returns the trace text that says why Snarl is used: HP at the floor, HP loss expected until Snarl is ready again, an arriving enemy the familiar covers, or the general situation. | beschrieben |
-| SoleInterrupterAhead(uint, List\<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)\>, uint, uint) | K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643, A1215): the only Soulkin familiar of the living team and its HP, when a horn spends One with Nature on Borrow, the battle about to start has no interrupt and a … | beschrieben |
+| SoleInterrupterAhead(uint, List\<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)\>, uint, uint) | K11 (concept 21, "Der einzige Unterbrecher für einen späteren Kampf", A643, A1215): the only Soulkin familiar of the living team and its HP, when a horn spends One with Nature on Borrow, the battle about to start has no interrupt and a … | **verlässlich** |
 | SparedForFinal(IBattleChara, bool) | K11 (concept 21, "Zähnefletschen und Campsite nach Bedarf", A590): before the final fight, no Snarl on a familiar the final fight needs to heal or protect while its HP would not keep a loss for it - under Snarl it takes all that was yours … | beschrieben |
 | SpendTP(out IAction?) | The next use of the TP: an axe or a finisher, Trick, Rally or Rallying Cheer, or none while waiting is worth more. A step that cannot go for a GCD - out of reach, a familiar kept from acting - leaves the slot to the other side. | beschrieben |
 | StartStretchWithoutFamiliar(DateTime) | A975: a stretch without a familiar starts afresh - also where the familiar fell instead of being sent off. | beschrieben |
@@ -881,16 +881,16 @@ Concept 01, "Bestienkönnen nach Borgen": when the Beast Mode action Borrow left
 | TPRules() | What the plan needs of the sheets and effect texts, read once per level and familiar. | beschrieben |
 | TPState(in BeastmasterTPPlan.Rules) | Builds the start state of the TP plan from the live game: own and familiar TP, instincts, combo count, the running heart or finisher glow with its time left, and in how many weave slots Rally, Rallying Cheer, Avalanche Axe and Trick are … | beschrieben |
 | TraceHorn(string) | One line per decision: the choice is asked every frame until the familiar is out. | beschrieben |
-| TraceLongestStand(DateTime) | A1257: beside the line of a stretch longer than a GCD, how long the player stood in one piece with a horn ready. | beschrieben |
+| TraceLongestStand(DateTime) | A1257: beside the line of a stretch longer than a GCD, how long the player stood in one piece with a horn ready. | **verlässlich** |
 | TraceState() | One line whenever that changes. On 02.11.2026 RSR called 28 horns in an hour with every rule built (b83dc3ce9) and no rule wrote a line or built the catalog; the files could not tell empty slots from a switch that was off. | beschrieben |
 | TrickHealsOnHorn(HornOrder) | Whether the familiar on \`horn\` heals you with its Trick - the one way of healing that lasts only while it is out. | beschrieben |
 | UpdateInfo() | Runs the per-frame upkeep of the Beastmaster rotation: capture, familiar hits, enmity, relief, poison and retreat tracking, Crucible items and familiar revival as far as switched on, TP recording on a board, and the fight counter. | beschrieben |
 | UpdateServices() | A576: what happens between fights, RSR on or off - "Turn off after combat ends" turned RSR off 30 s after each fight, and the Crucible's horn screen, team screen, campsite and shop came later; none of them ran. | beschrieben |
 | WaitsForNature(OneWithNatureOrder) | The familiar's Tempered Release, by whichever of its two actions the game offers (R1, B2; A624). | beschrieben |
-| WardsAttackersElement(FamiliarProfile) | In the fight: one of the enemies fighting now does. Outside the Crucible no element is known. | beschrieben |
+| WardsAttackersElement(FamiliarProfile) | In the fight: one of the enemies fighting now does. Outside the Crucible no element is known. | **verlässlich** |
 | WardsElementOf(FamiliarProfile, CrucibleBoard.Enemy\[\]?) | Before a battle: an enemy of it strikes with an element this Release takes a share off. | beschrieben |
 | WardsPartlyOnHorn(HornOrder) | C4 (A644, A1239, A1242): the horn's Release comes with the call and keeps off a part of the damage no source puts a figure on: it lowers the attackers' accuracy, where that lands, or on a board takes 15 % off an element one of them strikes … | beschrieben |
-| WatchChargeHeld() | W5 (A525, A528): Shield Charge stands ready with more than one enemy within reach and does not go - why, once per fight and kind of reason, with the values at that moment. | beschrieben |
+| WatchChargeHeld() | Traces why Shield Charge stands ready with more than one enemy within reach and does not go, with the values at that moment: a line each time the kind of reason changes, so a kind that comes back is written again. | beschrieben |
 | WatchHand() | A change of the horns that RSR did not send is his: it stays until the next fight ends. | beschrieben |
 | WeaveSlot | The plan counts in weave slots, two to a GCD. | beschrieben |
 
@@ -954,7 +954,7 @@ K7, "Ziel des Laufs" (concept 21, A804): what a Crucible run plays for - the tea
 
 ## FamiliarProfile
 
-What a familiar brings, read from the game's sheets at the player's synced level: its Trick (the instinctual skill Trick orders) and its Tempered Release, their shape and potency, and whether it heals or protects you (concept 01, "Begleiter nach Lage", A485). (beschrieben)
+What a familiar brings, read from the game's sheets at the player's synced level: its Trick (the instinctual skill Trick orders) and its Tempered Release, their shape and potency, and whether it heals or protects you (concept 01, "Begleiter nach Lage", A485). (**verlässlich**)
 
 [BeastmasterFamiliars.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BeastmasterFamiliars.cs)
 

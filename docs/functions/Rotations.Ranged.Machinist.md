@@ -189,7 +189,7 @@ Rotation "Reborn". (abgeleitet)
 | IsPreBurst | True when Wildfire is coming soon (within 15s) and we should save Heat. | beschrieben |
 | ResetQueenStep() | Sets the battery sequence back to its first step and takes over whether the robot is out now; called out of combat. | beschrieben |
 | SpreadTakesReassemble(IAction) | Whether Spread Shot or Scattergun takes Reassemble below Chain Saw: where it deals more on the enemies it reaches than the tool the charge would go to otherwise, by the tooltips (concept 17, "Entscheidung", A1603). | beschrieben |
-| ToolChargeSoon(out IAction?) | Logic for Hypercharge | beschrieben |
+| ToolChargeSoon(out IAction?) | Offers Hypercharge, without the time-to-kill check, and returns whether it can be used. | beschrieben |
 | UpdateFoundStepPair() | Checks if the current battery transition matches the current step only. | beschrieben |
 | UpdateQueenStep() | Moves the battery sequence on by one step in the frame the Automaton Queen or Rook Autoturret appears; called while in combat. | beschrieben |
 | UseQueen(out IAction?, IAction) | Asks in this order: AutomatonQueenPvE, RookAutoturretPvE, AutomatonQueenPvE, RookAutoturretPvE, AutomatonQueenPvE, RookAutoturretPvE. | abgeleitet |

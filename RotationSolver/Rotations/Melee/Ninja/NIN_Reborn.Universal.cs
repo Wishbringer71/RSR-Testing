@@ -3,6 +3,11 @@ namespace RotationSolver.Rotations.Melee.Ninja;
 public sealed partial class NIN_Reborn
 {
 	// Under Ten Chi Jin the game lets only ninjutsu through.
+	/// <summary>
+	/// True while the effect of Trick Attack or Kunai's Bane runs and no ninjutsu is being prepared, by mudra or under
+	/// Ten Chi Jin, where the game lets only ninjutsu through; a Rabbit Medium counts as none. The tincture waits for
+	/// this.
+	/// </summary>
 	protected override bool BurstMedicineWindow => InTrickAttack && NoNinjutsu;
 
 	/// <summary>

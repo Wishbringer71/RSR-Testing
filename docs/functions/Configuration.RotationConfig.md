@@ -31,7 +31,7 @@ Represents a set of rotation configurations. (beschrieben)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Configs | Gets the collection of rotation configurations. | beschrieben |
+| Configs | Gets the collection of rotation configurations. | **verlässlich** |
 
 ## RotationConfigBase
 
@@ -43,7 +43,7 @@ Base class for rotation configuration. (beschrieben)
 |---|---|---|
 | AppliedValue | The value the rotation runs with, as the enum member name or number text the store also takes. Differs from Value when the stored value is one the rotation cannot take and its default applies. | beschrieben |
 | ApplyStoredValue() | SetValue(Value); | abgeleitet |
-| ChangeType(string, Type) | Converts the stored text to the option's type; enums by member name or description, numbers with a decimal point in the invariant or the local format. Throws when the text does not fit. | beschrieben |
+| ChangeType(string, Type) | Converts the stored text to the option's type; enums by member name or description, numbers with a decimal point in the invariant or the local format. Throws when the text does not fit. | **verlässlich** |
 | DisplayName | Gets the display name of the configuration. | beschrieben |
 | DoCommand(IRotationConfigSet, string) | Executes a command. true if the command was executed; otherwise, false. | beschrieben |
 | FormerValue() | The value under a name this rotation was stored by before; the empty choice is that of the job's own default rotation. | beschrieben |
@@ -51,11 +51,11 @@ Base class for rotation configuration. (beschrieben)
 | IsCommandFor(string, string?) | True when the command text starts with exactly this option name, followed by white space or the end; case matters. | beschrieben |
 | OwnChoiceKey() | The key this rotation's settings are stored under for the player's job: the choice when it names this rotation, otherwise its full type name, which the window writes when it is chosen. | beschrieben |
 | Property | = \_property | abgeleitet |
-| ReportUnusableStoredValue(string) | Once per rotation and setting in a session: the stored value names no member of the setting's enum - a value written for another rotation before A1057, or a description upstream has since reworded - so the default applies. | beschrieben |
+| ReportUnusableStoredValue(string) | Once per rotation and setting in a session: the stored value names no member of the setting's enum - a value written for another rotation before A1057, or a description upstream has since reworded - so the default applies. | **verlässlich** |
 | RotationConfigBase(DutyRotation, PropertyInfo) | Reads name, default and display data of a duty rotation's option from its property and attribute, and applies the value stored under the rotation's present name. The property's value at this moment becomes the default. | beschrieben |
 | RotationConfigBase(ICustomRotation, PropertyInfo) | Initializes a new instance of the RotationConfigBase class. | beschrieben |
 | RunsInPvP(ICustomRotation) | True when the rotation is for PvP, or is for both and the player is in PvP; a rotation without the attribute counts as PvE. | beschrieben |
-| SetValue(string) | Sets the option on the rotation instance from its text, without storing it. An enum text that names no member, or one that cannot be converted, applies the default instead and is logged or traced. | beschrieben |
+| SetValue(string) | Sets the option on the rotation instance from its text, without storing it. An enum text that names no member, or one that cannot be converted, applies the default instead and is logged or traced. | **verlässlich** |
 | ToString() | Returns a string that represents the current object. A string that represents the current object. | beschrieben |
 | Translated(PropertyInfo, string, string) | An option's text in the language of the window, part naming the attribute's member. | beschrieben |
 | TryParseEnum(string, Type, out object?) | The enum member value names: by its member name, which the window stores, or by the text of its DescriptionAttribute, which it stored before (concept 03, "Ein gespeicherter Wert, den die Rotation nicht nehmen kann", A1071). | beschrieben |

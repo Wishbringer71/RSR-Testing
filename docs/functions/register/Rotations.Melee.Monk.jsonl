@@ -16,7 +16,7 @@
 {"k":"MNK_Reborn.CoeurlSinglesBeatArea","c":"71a1710163a6","t":"851954ffa845","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MNK_Reborn.CountDownAction(float)","c":"598b675b60b6","x":"Returns the countdown action: Thunderclap from beyond melee range right before the pull, True North, a chakra meditation until 5 chakra are open, then Form Shift if AutoFormShift is on; otherwise the base choice. remainTime is in seconds.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MNK_Reborn.FormForTheReturn(out IAction?)","c":"ecf3537d3fb5","t":"2f09e20ed054","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MNK_Reborn.FormHit(IBaseAction, bool, bool, out float)","c":"e5fd663fe945","t":"79180d100a0d","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"MNK_Reborn.FormHit(IBaseAction, bool, bool, out float)","c":"e5fd663fe945","t":"79180d100a0d","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"MNK_Reborn.OpoOpoForm(out IAction?)","c":"2711b45190fd","t":"d3f413154540","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"MNK_Reborn.OpoOpoSinglesBeatArea","c":"47deb58f3965","t":"bb1ba896e94a","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MNK_Reborn.RaptorSinglesBeatArea","c":"44b0cbcb1407","t":"3579554072b7","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -39,6 +39,6 @@
 {"k":"MonkRotation.PerfectBalanceMaxStacks","c":"b2cd8e1c79dc","t":"6eb3aa721e10","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"MonkRotation.RaptorFury","c":"084804ff22c4","t":"c0079e8e22ca","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"MonkRotation.RiddleOfFireDueWithinPerfectBalance","c":"439b20fb2280","t":"6db47b2c3b20","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"MonkRotation.RisingPhoenixPays(IAction, out IAction?)","c":"535efd0c70eb","t":"de3a44472ada","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MonkRotation.RisingPhoenixPays(IAction, out IAction?)","c":"535efd0c70eb","t":"de3a44472ada","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"MonkRotation.ThunderclapShields(out IAction?)","c":"3517a17cbeb5","t":"8cf6d463b0af","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"MonkRotation.WindsReplyPays(out IAction?)","c":"460974dc1d9a","t":"0a55a5687ef5","w":"-","s":"2026-12-31T18:21Z","v":[]}

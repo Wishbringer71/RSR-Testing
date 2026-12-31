@@ -1,4 +1,4 @@
-{"k":"AST_Reborn.BurstMedicineWindow","c":"802bfbfe0223","t":"3dccfee7f29b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"AST_Reborn.BurstMedicineWindow","c":"802bfbfe0223","t":"d28447b5038c","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"AST_Reborn.CountDownAction(float)","c":"a7f3ea8e8354","x":"Picks the pre-pull action by the seconds left: Astral Draw, Earthly Star at its configured time, the tincture, and Malefic so that it lands at the pull. Falls back to the base countdown.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"AST_Reborn.DisplayRotationStatus()","c":"911bbedd1e4c","x":"Draws as text whether Suntouched ends within one to four GCDs, and its remaining seconds.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"AST_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -9,7 +9,7 @@
 {"k":"AstrologianRotation.DrawnCrownCard","c":"fc8c7bbc0c74","t":"83622a06e8a6","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"AstrologianRotation.GroupHealOverTimeAnswers(int, float)","c":"df3368a75518","t":"13887a124a77","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"AstrologianRotation.HasCard(CardType)","c":"0cc59a1412ea","t":"dbdf58d7ba0d","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"AstrologianRotation.HasCollectiveUnconscious","c":"6d6aa26c5109","t":"9f4e2df33f21","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"AstrologianRotation.HasCollectiveUnconscious","c":"6d6aa26c5109","t":"9f4e2df33f21","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"AstrologianRotation.HasDivination","c":"77865f604058","t":"00854269d3f8","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"AstrologianRotation.HasEarthlyDominance","c":"e3b523b030e8","t":"9a91f5ded77f","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"AstrologianRotation.HasGiantDominance","c":"31902d80f0ee","t":"8a6232e5e04c","w":"-","s":"2026-12-31T18:21Z","v":[]}

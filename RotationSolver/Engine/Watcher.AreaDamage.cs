@@ -475,6 +475,11 @@ public static partial class Watcher
 
 	// The span is the time from the series' first landing to this one: how long after its first hit the series still hits.
 	// Sound: the highest sum on a member without a vulnerability, 0 without one.
+	/// <summary>
+	/// Adds the landing to its running series, or closes that and starts a new one, and returns the highest damage sum
+	/// on any member, at most 1. span: seconds from the series' first landing to this one. sound: the highest sum on a
+	/// member without a vulnerability, 0 without one.
+	/// </summary>
 	private static float SeriesShare(AreaLanding landing, out float span, out float sound)
 	{
 		var listed = landing.Listed;

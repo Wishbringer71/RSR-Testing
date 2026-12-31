@@ -38,16 +38,16 @@
 {"k":"WHM_Reborn.CountDownAction(float)","c":"5dc3c5e52408","x":"Returns the pre-pull action by the seconds left: Stone once its cast time plus lead is reached, burst medicine under 3 s, and between 5 and 3 s Regen or Divine Benison on the tank if the setting is on; else the base's choice.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"WHM_Reborn.DotGoesBeforeHoly(out IAction?)","c":"8920e8139f05","t":"a22f60ca7405","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"WHM_Reborn.HoldForSlow(string, bool)","c":"a632278ff8da","t":"99161b77f1e3","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WHM_Reborn.HolyStunLandsIn(IBaseAction)","c":"2b02794fbef4","t":"39641c546f6b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WHM_Reborn.HolyStunLandsIn(IBaseAction)","c":"2b02794fbef4","t":"39641c546f6b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"WHM_Reborn.LongestHolyStunInRadius(float, out int)","c":"435203e320f9","t":"67b40de0ca04","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WHM_Reborn.NoBurstWindowLeft","c":"3dc9ea0eb787","t":"7bae177dd1b8","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WHM_Reborn.NoBurstWindowLeft","c":"3dc9ea0eb787","t":"7bae177dd1b8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"WHM_Reborn.SecondPressWaits()","c":"be1b90dc2b6f","t":"8747f0aeeea6","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"WHM_Reborn.ShouldHoldHolyForBarrier()","c":"6ddcc7cd305b","t":"44df1ba61daa","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"WHM_Reborn.ShouldHoldHolyWhilePackSlowed()","c":"21f3bb77f598","t":"878ddf9141e0","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"WHM_Reborn.ShouldStretchHolyStun()","c":"9a81e4ab5166","t":"b4b3096ed02a","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"WHM_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"WHM_Reborn.ThinAirAheadOfRaise(IAction)","c":"1de2dd253cf1","t":"9445a579004a","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"WHM_Reborn.TraceStretch(string)","c":"e81ab89be95a","t":"0b733de0b215","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"WHM_Reborn.TraceStretch(string)","c":"e81ab89be95a","t":"0b733de0b215","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"WHM_Reborn.TrySustainRegenOnTank(out IAction?)","c":"a3f38c4db37d","t":"83ea58a132f6","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"WHM_Reborn.UnderMpPressure","c":"d3c5fe768530","t":"cf90c990dd43","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"WhiteMageRotation","c":"c37b378e466c","x":"Base of the White Mage rotations: exposes lilies, Blood Lily and Sacred Sight stacks, the lily timer and own statuses, names Raise as the resurrection, and sets the use conditions of the White Mage actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

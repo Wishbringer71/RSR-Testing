@@ -47,10 +47,10 @@ Names the copies kept beside a settings or list file and handles them: backup, s
 | BackupPath(string) | = Path.ChangeExtension(path, ".bak") | abgeleitet |
 | KeepPreStandardCopy(string) | Copies the settings file to its .pre-standard.json once, before it is converted; an existing copy is never replaced, and a failure is only logged. | beschrieben |
 | PreStandardPath(string) | = Path.Combine(Path.GetDirectoryName(path)!, $"{Path.GetFileNameWithoutExtension(path)}.pre-standard.json") | abgeleitet |
-| Quarantine(string, bool) | Sets an unreadable file aside under a .broken name with the time, by moving it or, on request, by copying. Returns the new path; null when there is no such file or it failed. | beschrieben |
+| Quarantine(string, bool) | Sets an unreadable file aside under a .broken name with the time, by moving it or, on request, by copying. Returns the new path; null when there is no such file or it failed. | **verlässlich** |
 | RecoverFromDowngrade(string, Func\<string, bool\>) | Restores a file that an older plugin version rewrote in its old format from the .standard.json copy, and returns the path the older file was moved to. Returns null when nothing needed restoring or it failed. | beschrieben |
 | StandardCopyPath(string) | = Path.Combine(Path.GetDirectoryName(path)!, $"{Path.GetFileNameWithoutExtension(path)}.standard.json") | abgeleitet |
-| WriteAtomic(string, string) | Writes a file with the state before it and a second copy of this one beside it ( FileReplace.Write). | beschrieben |
+| WriteAtomic(string, string) | Writes a file with the state before it and a second copy of this one beside it ( FileReplace.Write). | **verlässlich** |
 
 ## ConfigFileWriter
 
@@ -85,7 +85,7 @@ Holds one section of the settings file: its key, version, settings, retired keys
 | Add(ConfigSetting) | Adds a setting to the node; throws when its key or a former key is retired or already taken. | beschrieben |
 | Find(string) | = \_byKey.GetValueOrDefault(key) | abgeleitet |
 | FindFormer(string) | = \_byFormerKey.GetValueOrDefault(key) | abgeleitet |
-| Seal() | Sorts the node's settings by key once all are added; throws when a former key is also a current one. | beschrieben |
+| Seal() | Sorts the node's settings by key once all are added; throws when a former key is also a current one. | **verlässlich** |
 | Settings | = \_settings | abgeleitet |
 
 ## ConfigOverrideSlot`1
@@ -104,7 +104,7 @@ Holds the list of all settings and nodes, built once from the attributes of Conf
 |---|---|---|
 | Build() | Builds the nodes and settings from the properties of Configs, with their order and defaults; does nothing when already built. | beschrieben |
 | FindNode(string) | = NodesByKey.GetValueOrDefault(key) | abgeleitet |
-| FindPath(string?) | Returns the setting for a path of node and key, ignoring case and also accepting a former key; null when the path is null, has no node part or names nothing. | beschrieben |
+| FindPath(string?) | Returns the setting for a path of node and key, ignoring case and also accepting a former key; null when the path is null, has no node part or names nothing. | **verlässlich** |
 | ForProperty(string) | = ByProperty.GetValueOrDefault(name) | abgeleitet |
 | IsBuilt | = NodeList.Count \> 0 | abgeleitet |
 | Nodes | = NodeList | abgeleitet |
@@ -161,7 +161,7 @@ Holds the running settings with everything needed to save them: per-setting stor
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| ClearTemporary(string) | Removes every temporary override of an owner and returns how many settings it had one on. The next override or the user's own value comes back, except where the setting was changed meanwhile: that value stays. | beschrieben |
+| ClearTemporary(string) | Removes every temporary override of an owner and returns how many settings it had one on. The next override or the user's own value comes back, except where the setting was changed meanwhile: that value stays. | **verlässlich** |
 | Commit(ConfigSetting) | Takes over the value a setting has now as the user's own: drops its override entry, writes back the validated value, records it as stored, schedules a save and raises the change. | beschrieben |
 | ConfigStore(string, Configs) | Creates an empty store for a settings file path around the given settings, with one bookkeeping slot per setting of the schema, which must be built already. Reads no file. | beschrieben |
 | DetectChanges(bool, bool) | Finds settings that code changed directly by comparing their JSON with the last known one, records them as stored and, with notify, raises each change. | beschrieben |

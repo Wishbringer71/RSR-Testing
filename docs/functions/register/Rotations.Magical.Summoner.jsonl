@@ -24,7 +24,7 @@
 {"k":"SMN_Reborn.BurstSummon","c":"9f6285fe8917","t":"01c84a487349","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"SMN_Reborn.BurstSummonHeldElsewhere(IBaseAction)","c":"7a95ce2df1ae","t":"f9acd68fae52","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"SMN_Reborn.CarbuncleStands","c":"c97df2a8538e","t":"a857161c4be6","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SMN_Reborn.CountDownAction(float)","c":"4290cc880913","x":"Returns the pre-pull action: Summon Carbuncle whenever none is out, then Ruin once the countdown is down to its cast time plus lead; else the base's choice.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SMN_Reborn.CountDownAction(float)","c":"4290cc880913","x":"Returns the pre-pull action: Summon Carbuncle whenever none is out, then Ruin once the countdown is down to its cast time plus lead; else the base's choice.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"SMN_Reborn.DemiComesNext","c":"7b4798a11ab7","t":"fcd4320626d0","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"SMN_Reborn.DemiStands","c":"7989bb688b32","t":"852b2734ef57","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"SMN_Reborn.DemiWaitsForCombat","c":"becfc5d5dac2","t":"1b681bfd7af8","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -33,7 +33,7 @@
 {"k":"SMN_Reborn.FallbackBlockIsWorthIt","c":"684d0eb233ed","t":"1da51025910f","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"SMN_Reborn.HasCheaperMovementOption","c":"5c68d2ebfd06","t":"318bce5df92a","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"SMN_Reborn.HasSufficientMovement","c":"9ee01b8c23de","t":"5fa2502b94fc","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SMN_Reborn.InBurstDemi","c":"f325d59bc83c","t":"86b92c6cc187","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SMN_Reborn.InBurstDemi","c":"f325d59bc83c","t":"86b92c6cc187","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"SMN_Reborn.LuxSolarisDecision(bool, out string)","c":"c2c34ec3b4f7","t":"16046c87bf7c","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"SMN_Reborn.MovingPastGrace","c":"79013a3d4799","t":"0526160ff296","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"SMN_Reborn.NoteSummonHold(string)","c":"97067ffe18a2","t":"dc5c8c4a8626","w":"-","s":"2026-12-31T18:21Z","v":[]}

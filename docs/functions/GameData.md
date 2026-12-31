@@ -34,7 +34,7 @@ Text helpers of the GameData export: Pascal case identifiers, indentation, XML-s
 | LowerCaseNextToNumber() | Matches an ASCII lowercase letter directly behind a digit; ToPascalCase capitalises it. | beschrieben |
 | OnlyAscii(string) | Removes non-ASCII characters from the string. The string containing only ASCII characters. | beschrieben |
 | SanitizeXmlDescription(string) | Sanitizes a description string to be safe for XML documentation comments. The sanitized description safe for XML comments. | beschrieben |
-| Space(string) | Inserts spaces before each uppercase letter in the string. The modified string with spaces. | beschrieben |
+| Space(string) | Inserts a space before every character that is not a lower-case letter and follows a lower-case one, so before a digit too; a run of capitals stays together. Returns the new string. | beschrieben |
 | StartWithLowerCaseChar() | Matches an ASCII lowercase letter at the start of the text; ToPascalCase capitalises it. | beschrieben |
 | Table(string) | Indents each line of the string with four spaces. The indented string. | beschrieben |
 | ToCode(Lumina.Excel.Sheets.Action, string, string, string, bool) | Generates code for an action. The generated action code. | beschrieben |

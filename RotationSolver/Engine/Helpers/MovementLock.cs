@@ -148,8 +148,8 @@ internal static class MovementLock
 	}
 
 	/// <summary>
-	/// The ticked channel this action starts, if any (the adjusted id, as the press goes out); a pause filler is pressed only
-	/// standing and never holds the player, so it is none here.
+	/// True while the action, by its adjusted id as the press goes out, starts a ticked channel. A pause filler is
+	/// pressed only standing and never holds the player, so it counts as none.
 	/// </summary>
 	internal static bool IsTickedChannelPress(ActionID action)
 	{

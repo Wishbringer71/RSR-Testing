@@ -78,7 +78,7 @@ The helper for the action id. (beschrieben)
 |---|---|---|
 | GetCastTime(ActionID) | Gets the cast time of the action. The cast time of the action in seconds. | beschrieben |
 | GetCoolDownDetail(byte) | Gets the cooldown details. A pointer to the cooldown details. | beschrieben |
-| IsCoolingDown(ActionID) | Checks if the action is cooling down. True if the action is cooling down, otherwise false. | beschrieben |
+| IsCoolingDown(ActionID) | Checks if the action is cooling down. True if the action is cooling down, otherwise false. | **verlässlich** |
 | IsCoolingDownGroup(byte) | Checks if the action is cooling down. True if the action is cooling down, otherwise false. | beschrieben |
 
 ## ActionManagerEx
@@ -98,7 +98,7 @@ Applies the animation lock and cooldown delay tweaks to every action the client 
 | GetAnimationLockDelayEstimate() | Get animation lock delay estimate for rotation timing | beschrieben |
 | GetCooldownAdjustment() | Get current cooldown adjustment | beschrieben |
 | GetRemainingCooldown(ActionManager\*, ActionType, uint) | Returns the seconds until the action is usable again: the longer of its main group's remaining time, up to the next charge, and its additional group's; 0 when neither runs. An action's id is adjusted first, an item's is not. | beschrieben |
-| Instance | Gets the singleton instance of ActionManagerEx. | beschrieben |
+| Instance | Gets the singleton instance of ActionManagerEx. | **verlässlich** |
 | KeepsRequestLock(ActionEffectHandler.Header\*) | True for Ten, Chi and Jin (both id sets) unless the packet forces its animation lock: the game then keeps the lock of the request and ignores the one in the packet. | beschrieben |
 | ReceiveActionEffectDetour(uint, Character\*, Vector3\*, ActionEffectHandler.Header\*, ActionEffectHandler.TargetEffects\*, GameObjectId\*) | Lets the game process an arriving effect; for the answer to one of the player's own requests it then measures the round trip and shortens the animation lock by what the lock tweak returns. Ten, Chi and Jin are left out of the shortening. | beschrieben |
 | UpdateDetour(ActionManager\*) | Runs around the game's per-frame action update: with RemoveCooldownDelay on and an action queued it starts the cooldown delay adjustment before and always stops it after; it also feeds the frame time to the animation lock measurement. | beschrieben |
@@ -132,7 +132,7 @@ Reads recast times and elapsed recast in seconds from the game's ActionManager, 
 |---|---|---|
 | GetActionManager() | = ActionManager.Instance() | abgeleitet |
 | GetAdjustedRecastTime(uint) | The recast the game names for this action at the player's speed, in seconds; for a charged one the time of one charge, whatever the synced level. | beschrieben |
-| GetDefaultAdjustedRecastTime() | The length of one ordinary GCD of the player's kind at the player's speed as the game computes it now, whether or not a GCD is running: a spell (Cure, recast 2.5 s) for healers and casters, whose GCD runs on spell speed, a weaponskill … | beschrieben |
+| GetDefaultAdjustedRecastTime() | The length of one ordinary GCD of the player's kind at the player's speed as the game computes it now, whether or not a GCD is running: a spell (Cure, recast 2.5 s) for healers and casters, whose GCD runs on spell speed, a weaponskill … | **verlässlich** |
 | GetDefaultRecastTime() | Gets the default recast time. The default recast time. | beschrieben |
 | GetDefaultRecastTimeElapsed() | Gets the elapsed recast time for the default action. The elapsed recast time for the default action. | beschrieben |
 | GetRecastTime(ActionType, uint) | Gets the recast time for a specific action. The recast time for the specified action. | beschrieben |
@@ -227,8 +227,8 @@ An action's effect text as its tooltip shows it at the player's synced level: th
 | TrySecondStatedDuration(uint, out float) | The second "Duration" the text of actionId states, in seconds: the effect that follows the first one, as Moon Flute's Waning Nocturne follows its Waxing Nocturne; false when the text states fewer than two. | beschrieben |
 | TrySecondUsePotency(uint, out float) | The potency on the first enemy of the second use that ends a channel (Phantom Flurry). | beschrieben |
 | TryStackPotency(uint, out float, out float) | The potency of the last use in a chain of stacks, and the stacks it takes (Winged Reprobation). | beschrieben |
-| TryStated(uint, Regex, out float) | The figure the first match of pattern captures as "value" in the text of actionId; false when the text states none. | beschrieben |
-| TryStatedComboPotency(uint, out float) | The potency actionId deals as the next step of its combo ("Combo Potency: 160"); false when the text states none (A1426). | beschrieben |
+| TryStated(uint, Regex, out float) | The figure the first match of pattern captures as "value" in the text of actionId; false when the text states none. | **verlässlich** |
+| TryStatedComboPotency(uint, out float) | The potency actionId deals as the next step of its combo ("Combo Potency: 160"); false when the text states none (A1426). | **verlässlich** |
 | TryStatedCurePotency(uint, out float) | The healing the tooltip of actionId first states ("Cure Potency: 16,000"); in PvP one potency is one HP (concept 25, "PvP: Gemeinsame Aktionen", A756). | beschrieben |
 | TryStatedDamageOverTime(uint, out float, out float) | The potency of each tick and the seconds of the damage over time the tooltip of actionId states ("Additional Effect: Poison, Potency: 20, Duration: 45s"); false when it states none. | beschrieben |
 | TryStatedDamageUp(uint, out float) | The damage increase in percent a buff of actionId states ("increasing damage dealt by 50%"), false when it states none. | beschrieben |
@@ -239,7 +239,7 @@ An action's effect text as its tooltip shows it at the player's synced level: th
 | TryStatedHealthCost(uint, out float) | The share of the player's maximum HP the tooltip of actionId says it consumes ("Consumes 50% of your maximum HP when executed", Wild Rage), as a ratio; false when it states none (concept 01, A941). | beschrieben |
 | TryStatedHighestKept(uint, Regex, out float) | The highest figure a pattern matches in the text, kept like TryStatedKept. | beschrieben |
 | TryStatedHighestPotency(uint, out float) | The potency actionId reaches at a full gauge ("Potency increases up to 1,000 as TP nears maximum", the Beastmaster's axes and Tricks); false when the text states none (A1533). | beschrieben |
-| TryStatedKept(uint, Regex, out float) | A figure read once per action and level, for a check asked every frame (Revenge Blast's and Wild Rage's ActionCheck): the text does not change at a level, and a Match per frame allocates. | beschrieben |
+| TryStatedKept(uint, Regex, out float) | A figure read once per action and level, for a check asked every frame (Revenge Blast's and Wild Rage's ActionCheck): the text does not change at a level, and a Match per frame allocates. | **verlässlich** |
 | TryStatedManaGain(uint, out float) | The mana the text of actionId adds to a gauge of the red mage. | beschrieben |
 | TryStatedPeakHealth(uint, out float) | The share of its HP at which actionId reaches its highest potency on a target ("reaching its maximum value when the target has 50% HP or less"), as a ratio; false when it states none (concept 25, "PvP: Jobs", A1501). | beschrieben |
 | TryStatedPotency(uint, out float) | The potency the tooltip of actionId first states, without a trace line when it states none: for a reader that expects actions without potency, as a familiar's Tempered Release that only protects (B5, A522). | beschrieben |
@@ -495,11 +495,11 @@ Writes what the game does while the Master's Bestiary is open to BestiaryTrace.l
 | Disable() | Stops listening for the Bestiary, ends a running recording and disposes the hook on the client's server commands. | beschrieben |
 | Enable() | Listens for the Bestiary to open and close; nothing is written until it opens. | beschrieben |
 | ExecuteCommandDetour(int, int, int, int, int) | Passes a server command on to the game unchanged and, while a recording runs, counts it and writes its values and result to the log. | beschrieben |
-| FilePath | The trace file's full path. | beschrieben |
+| FilePath | The trace file's full path. | **verlässlich** |
 | Horns() | Returns the current battlehorn slots as text, number and familiar name each, or a note with the exception type when they cannot be read. | beschrieben |
 | Line(string) | Write($"{LocalClock.Now:HH:mm:ss.fff} {(\_inCombat ? "combat" : "peace")} {text}"); | abgeleitet |
 | ListenToCommands() | Enables the hook on GameMain.ExecuteCommand, creating it on first use, and resets the command count; when the address is unknown or hooking fails, only a line in the log says so. | beschrieben |
-| OnAddonClick(AddonEvent, AddonArgs) | Writes each input event of the Bestiary or the context menu to the log, leaving out events that only come from the pointer or the focus moving. | beschrieben |
+| OnAddonClick(AddonEvent, AddonArgs) | Writes each input event of the Bestiary or the context menu to the log, leaving out events that only come from the pointer or the focus moving. | **verlässlich** |
 | OnAgentEvent(AgentEvent, AgentArgs) | The callback a click in the Bestiary or the menu sends arrives here as the values the agent receives. | beschrieben |
 | OnBestiaryClosed(AddonEvent, AddonArgs) | Stop($"bestiary closed ({type})"); | abgeleitet |
 | OnBestiaryOpened(AddonEvent, AddonArgs) | Starts a recording when the Bestiary opens, unless one runs: opens the log file, anew on the first opening after loading and appending later, writes a header and registers the listeners. If the file cannot be opened, nothing is recorded. | beschrieben |
@@ -578,9 +578,9 @@ Cooldowns that stood ready in a fight and did not come (concept 03, "Bereit, abe
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Accepted(IBaseAction) | CanUse agreed to action; whether it was taken shows at the end of the choice. | beschrieben |
+| Accepted(IBaseAction) | CanUse agreed to action; whether it was taken shows at the end of the choice. | **verlässlich** |
 | Chosen(IAction?, IAction?) | The frame's choice is made: an action CanUse agreed to that is neither the next action nor the next GCD was dropped by a check behind it (A1452). | beschrieben |
-| Close(Watched, float) | A stretch ends and counts when it outlasted a GCD; the refusals count over all the fight's ready time. | beschrieben |
+| Close(Watched, float) | A stretch ends and counts when it outlasted a GCD; the refusals count over all the fight's ready time. | **verlässlich** |
 | EndFight() | The fight ended: one line with every action that stood ready longer than a GCD, longest first. | beschrieben |
 | Frame() | Once per frame: how long each watched action has stood ready without coming. | beschrieben |
 | Rebuild(ICustomRotation?) | Fills the watch list anew for the given rotation with the current job's PvE and PvP actions that have a recast group beside the GCD, leaving out defence, movement without damage and investigating actions; empty for null. | beschrieben |
@@ -619,7 +619,7 @@ A cleanse of others on one member: when it landed, how many dispellable statuses
 
 ## ConfigurationHelper
 
-Holds fixed tables - the positional of each melee action and the action statuses that count as refused for items and for actions - and maps modifier keys and job categories. (beschrieben)
+Holds fixed tables - the positional of each melee action and the action statuses that count as refused for items and for actions - and maps modifier keys and job categories. (**verlässlich**)
 
 [ConfigurationHelper.cs](../../RotationSolver/Engine/Helpers/ConfigurationHelper.cs)
 
@@ -669,12 +669,12 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | CurrentBoard | K15 (A695): the XBMContent row of the board the player is on - the row whose ContentFinderCondition is the current one; 0 outside the Crucible. | beschrieben |
 | DangersOf(uint) | K10 shop, step 4 (A1255): the statuses the fight in XBMBattleDetail row battleRow inflicts that take control from their target or end in death - what neither HP nor mitigation covers. | beschrieben |
 | DipLoad(uint) | K15 (A706, A709): the deepest battle took the player below its start without his own healing, as a share of his HP without gear; null before it was measured. | beschrieben |
-| ElementBit(byte) | The bit of an aspect in a set of elements; 0 for one that is none of fire to water. | beschrieben |
+| ElementBit(byte) | The bit of an aspect in a set of elements; 0 for one that is none of fire to water. | **verlässlich** |
 | ElementName(uint) | = \_elementNames.TryGetValue(element, out var name) ? name : "nothing" | abgeleitet |
 | ElementNamed(string) | The XBMElement row whose English name is name, ignoring case; 0 when none is. | beschrieben |
 | ElementsOf(uint) | The weakness (XBMElement row) an action hits: once a hit of it was seen in a Crucible fight, what that hit carried (A582); before, by the action sheet - its element (Fire to Water), else its physical attack type (Slashing, Piercing … | beschrieben |
 | ElementsOfHit(EffectEntry) | A582: the weakness a hit strikes, by what the hit carries - its aspect (fire to water) in the upper half of the effect entry's second parameter, else its attack type (slashing, piercing, blunt) in the lower -, as rows of XBMElement. | beschrieben |
-| ElementsOnSheet(Lumina.Excel.ExcelSheet\<Lumina.Excel.Sheets.XBMBattleDetailAction\>?, ushort, ushort) | The elements of up to two rows of XBMBattleDetailAction (Unknown0 its action, EXDSchema: Action). | beschrieben |
+| ElementsOnSheet(Lumina.Excel.ExcelSheet\<Lumina.Excel.Sheets.XBMBattleDetailAction\>?, ushort, ushort) | The elements of up to two rows of XBMBattleDetailAction (Unknown0 its action, EXDSchema: Action). | **verlässlich** |
 | EndFight(bool) | \`onBoard\`: the fight ended with the player still on the board (combat over), not by leaving it (A1062). | beschrieben |
 | EndStretch() | A570: a campsite, or the board's end, closes the stretch of fights since the last one. | beschrieben |
 | Enemies | The enemies of the fight in progress, as the sheet lists them. | beschrieben |
@@ -715,7 +715,7 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | HitRankOf(uint) | A729: the hit key and the familiar's rank a key of CrucibleFamiliarHitsByRank names. | beschrieben |
 | HpPointsPerHp(uint) | A1011 (concept 21, "Gerade der LP-Punkte"): the points one more HP at the end brings on board - the slope of the line through the results kept for it (least squares); null before two results with different HP. | beschrieben |
 | IsDangerous(Lumina.Excel.Sheets.Status) | Detrimental, and it takes control from its bearer or its English effect text names death (Doom, Stone Curse). | beschrieben |
-| IsFinalBattle(uint) | Whether XBMBattleDetail row battleRow is a board's final fight (A553). | beschrieben |
+| IsFinalBattle(uint) | Whether XBMBattleDetail row battleRow is a board's final fight (A553). | **verlässlich** |
 | IsFinalFight | Whether the fight in progress is the board's final one, against its boss: subrow 0 of the board's row in XBMContentBattle (A553). The board's items are lost after the run. | beschrieben |
 | IsHere(uint) | Whether an enemy of this name is here now. | beschrieben |
 | IsRankValueKey(uint) | A1050: whether a key of a store by rank holds a value, not the runs counted - the revision of the store (concept 13, "Stufe 7") revises only the values. | beschrieben |
@@ -731,14 +731,14 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | LearnFamiliarLoss() | K7 team size (A698, A703): the run's familiar loss into the board's learned heaviest - the whole under the board's row, each use under the board's row times FamiliarKeyStride plus its rank (largest first), each rank the largest seen. | beschrieben |
 | LearnLoad(bool) | A661: the damage of the fight just over, taken back to the player without his gear - his maximum HP, the damage he takes, his physical and magic vulnerability and evasion, as the shop weighs them -, in whole percent rounded up. | beschrieben |
 | LearnNetAndDip(bool) | A706, A709 (K15): the fight's net loss (start less end) and its deepest dip below the start, both without his own healing, into the learned heaviest, in whole percent of his HP without gear. | beschrieben |
-| LearnUseLoss(uint, uint) | K11 (A710): the loss of a use into the largest learned for the fight it was in. | beschrieben |
+| LearnUseLoss(uint, uint) | K11 (A710): the loss of a use into the largest learned for the fight it was in. | **verlässlich** |
 | LoadLeft() | K8 step 13 (A676): what the fight in progress can still cost the player - its learned load less what it cost him so far, both as a share of his maximum HP without his gear; null while the fight has no learned load, and once it cost him … | beschrieben |
-| Loads | K10 shop (A570): the player's load per fight - the mean and the heaviest fight - in this area, else over every board since RSR loaded ( HereOnly false); null before the first fight ended. | beschrieben |
+| Loads | K10 shop (A570): the player's load per fight - the mean and the heaviest fight - in this area, else over every board since RSR loaded ( HereOnly false); null before the first fight ended. | **verlässlich** |
 | MaxHpSeen(uint) | A672: the most HP an enemy of this name was seen with in the session; 0 before it was hit. | beschrieben |
 | MaxRank | K7 (A579): the highest beast rank - the highest board's sync rank (XBMContent's SyncRank, Lumina's Unknown36: 5, 10, 15, 20, 25). A familiar there gains nothing more from a run. | beschrieben |
 | MeanFightSeconds | A1022: the mean length of a fight in seconds, from its telling to its end; 0 before the first. | beschrieben |
 | MeasuredWeaknessBonus | K1 (A549, A582): the weakness bonus measured in this area - per action and resistance grade that hit both a weakness and an enemy of that grade without it, the mean damage per potency on the weakness against the rest, weighted by the … | beschrieben |
-| MeasureTome(Lumina.Excel.Sheets.Action, IBattleChara, EffectEntry, uint, HashSet\<uint\>) | A678: whether this hit came converted by the tome RSR took - in the tome's kind while its action has the other -, and if so its gain over the same action in its own kind on the same enemy kind, the same weakness counted on both sides. | beschrieben |
+| MeasureTome(Lumina.Excel.Sheets.Action, IBattleChara, EffectEntry, uint, HashSet\<uint\>) | True when this hit came converted by the tome RSR took, in the tome's kind while its action has the other. | beschrieben |
 | NamesCaster(string, string) | K4 (A1215): whether \`reason\` names \`name\` as a caster - "\<name\>'s" at the start of a word, in any case. | beschrieben |
 | NetLoad(uint) | K15 (A706, A709): the most HP the player lost in battle from its start to its end without his own healing, as a share of his HP without gear; null before it was measured. | beschrieben |
 | NoteElement(uint, byte) | A hit of the enemy named nameId on the player carried aspect. | beschrieben |
@@ -753,7 +753,7 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | PaceBasis | A830: what the team's pace is weighed with - the player's share of the team's damage, the physical part of his own damage and of the familiars', what a critical hit of his adds over a plain one (per action, weighted by its critical hits) … | beschrieben |
 | PetRank(AgentXBMPetParty\*, BeastmasterPet) | K7 (A803): a familiar's true rank as the game holds it - the rank above a board's sync too; 0 when the game gives none. | beschrieben |
 | PetSpan | K7 (A799): one more than the highest familiar id, so a character's familiars share one block of keys. | beschrieben |
-| PlayerCritRate | A1026: the share of the player's own hits that were critical; 0 before one. | beschrieben |
+| PlayerCritRate | A1026: the share of the player's own hits that were critical; 0 before one. | **verlässlich** |
 | PlayerDamagePerSecond | A1023: the player's own damage per second of fight; 0 before a fight was timed. | beschrieben |
 | PresentNow(uint) | A581: whether an enemy named nameId stands in the hostile list now - before a fight is told, at its pull. Read only while the list is built in this frame. | beschrieben |
 | RankKey(uint, int, RankSlot) | A729: the key of a value or of its runs at a rank in a store by rank; null where it leaves a uint. | beschrieben |
@@ -764,7 +764,7 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | Read() | Reads the Crucible's fights and their enemies from the game sheets, and on the way fills the element names, each fight's ailments and harms, each board's fights and the final fights. Returns an empty list when the battle sheet is missing. | beschrieben |
 | ReadByRank(Dictionary\<uint, int\>, Dictionary\<uint, int\>, uint, int) | A729: \<key\> of a store read for the team at \<rank\> - by rank where enough runs stand at or below it, else the heaviest over all runs. The caller holds the gate both stores share. | beschrieben |
 | ReadTeamRank() | A729: the team's ranks, where the team window shows the board of this run. | beschrieben |
-| RecommendedRank(uint) | K7 (A579): the beast rank the game recommends for a board - XBMContent's RecommendedRank (Lumina's Unknown35) as the board screen shows it; 0 when the row is missing. | beschrieben |
+| RecommendedRank(uint) | K7 (A579): the beast rank the game recommends for a board - XBMContent's RecommendedRank (Lumina's Unknown35) as the board screen shows it; 0 when the row is missing. | **verlässlich** |
 | RecordCastStopped(uint, uint, uint, uint, uint) | K4 probe (A557): the server stopped the cast of entityId (ActorControl 15). | beschrieben |
 | RecordEvaded() | A1023: a hit of an enemy on the player in a fight of the Crucible missed him. Effect handler. | beschrieben |
 | RecordFamiliarDamage(Lumina.Excel.Sheets.Action, uint) | Adds a hit of the current familiar to the damage of its source - auto-attack, Trick, Release or other - and, in a Crucible fight, a Trick or Release hit with its sheet potency to that familiar's measure. | beschrieben |
@@ -802,7 +802,7 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | StrikesWith(uint, byte) | As above, for an enemy of the fight in progress by its name row; no outside a fight on a board. | beschrieben |
 | SyncRank(uint) | A729: the sync rank of board (XBMContent's SyncRank, Lumina's Unknown36); 0 when the row is missing. | beschrieben |
 | TakeRecovery() | A1026: a gain of a recovery's size and a combo within a GCD of each other - the gain moves to the recoveries. | beschrieben |
-| TeamRank | A729: the rank step of the run's team - the mean of its familiars' ranks rounded down, each its synced rank, at most the board's sync rank and that when it stands above it; 0 while the team window did not show the board in this run. | beschrieben |
+| TeamRank | A729: the rank step of the run's team - the mean of its familiars' ranks rounded down, each its synced rank, at most the board's sync rank and that when it stands above it; 0 while the team window did not show the board in this run. | **verlässlich** |
 | TeamSize(uint) | K7 (A563): how many familiars a board's team holds - XBMContent's TeamSize (EXDSchema latest: after the 33 bonus points and ContentFinderCondition, Lumina's Unknown34); 0 when the row is missing. | beschrieben |
 | Tells(int, bool) | A1535: whether a reading may stand as the first one of a fight. | beschrieben |
 | TomeGain(bool) | A678: what a tome of this kind multiplied the damage by on this board - each converted hit against the same action in its own kind on the same enemy kind -, null until measured. | beschrieben |
@@ -888,7 +888,7 @@ A1062: the values of one run in CrucibleFamiliarRuns, each at its run's key plus
 
 ## CrucibleBoard.RunsRead
 
-A1062: the runs read per board, each held while the store is the same dictionary and nothing was written since - the team window and the learned tables read different boards in the same frame. (beschrieben)
+A1062: the runs read per board, each held while the store is the same dictionary and nothing was written since - the team window and the learned tables read different boards in the same frame. (**verlässlich**)
 
 [CrucibleBoard.Runs.cs](../../RotationSolver/Engine/Helpers/CrucibleBoard.Runs.cs)
 
@@ -913,7 +913,7 @@ K14 of the Crucible (concept 21, "K14 – Endkampf vorbereiten", A631): a board'
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AsNeed(Func\<uint, float?\>) | A load that only adds up: what a battle takes for good is also the most it takes at any moment. | beschrieben |
-| BattlesAhead() | The battles (XBMBattleDetail rows) still reachable on the board's ways after the last battle, what a random space can become included, the boss's too (concept 21, K11, "Der einzige Unterbrecher für einen späteren Kampf", A643). | beschrieben |
+| BattlesAhead() | The battles (XBMBattleDetail rows) still reachable on the board's ways after the last battle, what a random space can become included, the boss's too (concept 21, K11, "Der einzige Unterbrecher für einen späteren Kampf", A643). | **verlässlich** |
 | Boards | = \_boards ??= Read() | abgeleitet |
 | CampsiteAfterAnotherBattle() | Whether a campsite - or a random space that can become one - can still come after another battle, from the last battle on. | beschrieben |
 | CampsiteAfterShop() | Whether a campsite - or a random space that can become one - can come after a shop of the stretch from the last battle on, before the next battle: what is fed at that shop may be lost resting there. | beschrieben |
@@ -1064,7 +1064,7 @@ A625 (concept 23, "Tiefe Gewölbe: Pomander"): alone in a deep dungeon, the poma
 | Alone(InstanceContentDeepDungeon\*) | The dungeon's own party record and RSR's party list must both say alone. | beschrieben |
 | AttackedWithin(IBattleChara, float) | An enemy that is no boss, fighting, aimed at you and within the radius. | beschrieben |
 | BossInSight() | Out of combat: an enemy with a boss icon in the list of enemies (in sight, within its range), the pull still to come. | beschrieben |
-| Describe(uint) | Which of the effects an item has, and the radius of its action; -1 for none of them. Read once per item. | beschrieben |
+| Describe(uint) | Which of the effects an item has, and the radius of its action; -1 for none of them. Read once per item. | **verlässlich** |
 | Free(IBattleChara) | No animation lock and no cast: the game takes a pomander or a stone only then. | beschrieben |
 | NoteUse() | A pomander or a stone went out. | beschrieben |
 | RaisingStands(InstanceContentDeepDungeon\*, Lumina.Excel.Sheets.DeepDungeon) | Raising works on the floor: the next death is caught already. | beschrieben |
@@ -1142,7 +1142,7 @@ Enemy damage over time on the party: measured tick by tick, learned per area and
 | BearerAlive(uint) | Tells whether the party member with this entity id is alive; false when no party member has the id. | beschrieben |
 | BorneByAnother(IBattleChara, uint) | A damage over time another member bears as well is left to the heal over time, not to Esuna (concept 07, "Reinigung oder Heilung", A565) - so it does not count as one Esuna is about to clear. | beschrieben |
 | Clear() | Forgets everything followed - on leaving an area or a fight, where nothing of it carries over. | beschrieben |
-| Forget\`1(Dictionary\<uint, T\>) | Removes the entries of everyone who is not in the party as last recorded. | beschrieben |
+| Forget\`1(Dictionary\<uint, T\>) | Removes the entries of everyone who is not in the party as last recorded. | **verlässlich** |
 | HealingAreaLeft(uint) | How long the healing area ticking on the member entityId still runs, by the status on the one who laid it; 0 when none ticks on him. Concept 07, "Ein laufender HoT senkt die Heilschwellen" (A1521). | beschrieben |
 | HealsAnyone(uint, DateTime) | True while the last heal tick of this status on any party member is recent enough that it still counts as ticking. | beschrieben |
 | HotNow(uint, DateTime) | What still ticks on him, by the bound a healing area counts by, so one that counts always has its size: the aggregated tick and each ground effect's; 0 where none did. | beschrieben |
@@ -1203,7 +1203,7 @@ Concept 07, "Ein Einzel-HoT wird nach seinem letzten Tick erneuert" (A1583): how
 | OnlyHealWhileMoving(IBaseAction, IBattleChara) | The plan spares a GCD for damage. | beschrieben |
 | OwnLeft(IBattleChara, StatusID) | 0 too for a status that shows no time yet, or never will: float.MaxValue is no reading a rise can be measured from, and a time span cannot hold it (A1596). | beschrieben |
 | RenewsHealOnTicks(IBaseAction) | Whether action is a GCD that lays a heal over time on one target. The heals over time on the party are asked by the player's own status and stay with the lead of the action's settings. | beschrieben |
-| ShouldApply(IBaseAction, IBattleChara) | Decides whether to apply or renew the action's damage over time on the target now: false when it was just applied, when waiting a GCD loses no more, or when it brings less potency than the filler GCDs it replaces before the target dies. | beschrieben |
+| ShouldApply(IBaseAction, IBattleChara) | Decides whether to apply or renew the action's damage over time on the target now: false when it was just applied, when waiting a GCD loses no more, or when it brings less potency than the filler GCDs it replaces before the target dies. | **verlässlich** |
 | TicksOn(IBattleChara, float, float) | Counts the ticks that fall on the target between two moments given in seconds from now; a fraction by length when no tick on it has been seen yet, 0 for an empty span. | beschrieben |
 | WatchArrival() | Every frame: whether the status laid last stands now. | beschrieben |
 
@@ -1322,7 +1322,7 @@ Decides per encounter whether an enemy counts as immune to the player and so sho
 | IsNumberedMobImmune(IBattleChara) | True in a treasure dungeon for a numbered enemy while any living target has a lower number above its head; only with the TreasuredungeonnumberedStrict setting. Enemies without a number are never immune by it. | beschrieben |
 | IsSpikedSahaginImmune(IBattleChara) | = Service.Config.CrucibleYmir && DataCenter.IsinThirdBoard && target.NameId == 14571 && target.HasStatus(false, StatusID.ParalyzingSpikes) && IsAlive(14569) | abgeleitet |
 | IsTinyMageImmune(IBattleChara) | True in North Horn for an enemy casting Meteor that is more than 5 yalms away and whose cast does not end first, so that the one ending first is attacked; only with the NorthHornTinyMage setting. | beschrieben |
-| LogImmune(string, IBattleChara) | Writes to the debug log which encounter made the target count as immune; only with the InDebug setting on. | beschrieben |
+| LogImmune(string, IBattleChara) | Writes to the debug log which encounter made the target count as immune; only with the InDebug setting on. | **verlässlich** |
 | Matches(Rule, IBattleChara) | Tests a rule against the target and the player; true only when every part the rule states holds. The statuses count whoever laid them. | beschrieben |
 
 ## EncounterImmunity.Encounter
@@ -1351,7 +1351,7 @@ How dangerous each enemy is to the party right now, per second, and which one to
 | CanFallBeforeCastEnds(IBattleChara) | Whether the enemy can fall before the cast it runs ends, with every hit on it: only then does striking it prevent the hit it announces (A1391). Yes while no enemy has lost HP measurably. | beschrieben |
 | Clear() | Forgets every record: out of combat, or when the lists are cleared. A674: what each enemy with a hit showed stays for its kind, for the enemies of that kind still unmeasured. | beschrieben |
 | Compare(IBattleChara, IBattleChara) | The order of the target selection: the larger priority first, the fewer HP first while neither has one. | beschrieben |
-| Elapsed(Record) | From the first hit to now, at least a GCD: one hit right now is no rate of its own. | beschrieben |
+| Elapsed(Record) | Returns the seconds from the enemy's first hit to now, or to when it was last seen or hit once it is gone from the hostile list, at least a GCD: one hit right now is no rate of its own. | beschrieben |
 | End(Record) | A674: an enemy that stood in the hostile list and is gone from it has fallen (or left), and its time ends where it was last seen or hit. | beschrieben |
 | EndsSummons(IBattleChara) | = \_lastStarter != 0 && enemy.GameObjectId == \_lastStarter && (\_outlivedIn != DataCenter.TerritoryID \|\| !\_outlived.Contains(enemy.NameId)) | abgeleitet |
 | Estimate(IBattleChara, out float, out int) | The mean danger of the other enemies of the fight that have hit, each scaled in the Crucible by the sheet's rating of this enemy over its own where the sheet rates both. | beschrieben |
@@ -1364,7 +1364,7 @@ How dangerous each enemy is to the party right now, per second, and which one to
 | Nearer(IBattleChara, IBattleChara) | A660 (concept 21, K3): of two equally urgent enemies - the same danger over the same HP, as six alike wisps - the one nearer to the player: the way there is damage lost, and one running at him meets him instead of arriving first. | beschrieben |
 | NewRecord(ulong, IBattleChara?) | Starts an enemy's record at the current time and area; its name id is 0 when the enemy is neither given nor found by its id. | beschrieben |
 | NoteLead(IBattleChara?) | A line when the enemy the order puts first changes, at most once a GCD. | beschrieben |
-| OwnDanger(IBattleChara, out float) | The enemy's own danger per second for the order of the targets, with a hit its fall still prevents, and its relative uncertainty. What it dealt and one GCD of what is expected of it, over the time it fights and that GCD. | beschrieben |
+| OwnDanger(IBattleChara, out float) | The enemy's own danger per second for the order of the targets, with a hit its fall still prevents, and its relative uncertainty. What it dealt and one GCD of what is expected of it, over the time it fights and that GCD. | **verlässlich** |
 | OwnRate(ulong) | Damage per second from the enemy's own hits alone, for the gain of a heal on it. | beschrieben |
 | Priority(IBattleChara, out float) | Danger per second over HP, and its relative uncertainty: a count of n hits scatters by 1/sqrt(n); an announced hit is known; with neither there is nothing to rank by. | beschrieben |
 | Rate(IBattleChara, out int, out bool) | The enemy's danger to the party per second (HP points): its measured rate, the heal gain over the same time, and a hit it announces now. hits is the number of its measured hits; announced whether an announced hit counts in it. | beschrieben |
@@ -1374,7 +1374,7 @@ How dangerous each enemy is to the party right now, per second, and which one to
 | ReviveNote(IBattleChara) | = CanFallBeforeCastEnds(lead) && ReviveRate(lead) \> 0f ? "; it is raising a fallen enemy and can fall before that" : string.Empty | abgeleitet |
 | ReviveRate(IBattleChara) | The damage of the fallen one's second life - its danger per second, measured or its kind's, over the time its full HP take to go down - spread over the cast time left (at least a GCD). | beschrieben |
 | Seen(List\<IBattleChara\>) | A674: the hostile targets of this update - each one with a record stands in the list now. | beschrieben |
-| StartStream(Record) | The first hit or heal of an enemy that already fought without one. | beschrieben |
+| StartStream(Record) | The first hit or heal of an enemy that already fought without one. | **verlässlich** |
 | SumEnemyLoss() | Adds up the HP all hostile targets lose per second, each from its HP over its time to kill; 0 while none has a finite one. | beschrieben |
 | SummonsNote(IBattleChara) | Returns the trace text on how many summoned enemies end with this enemy's fall; empty when it is not the one whose fall ends them or no other enemy is there. | beschrieben |
 
@@ -1448,7 +1448,7 @@ Whether the health forecast of a party member has grounds: a single hit is no fa
 | Count(IBattleChara, bool) | Whether the forecast counts for member. True as well where nothing is measured - enemies, figures outside the party, a member just seen - and after it failed in this area. | beschrieben |
 | Kind(IBattleChara) | = member.IsJobCategory(JobRole.Tank) ? 0 : 1 | abgeleitet |
 | NoteHeld(IBattleChara, long) | A heal spell held: he stands at or above the single spell threshold and the forecast on every fall reads him under it. Noted where the heal is the player's own to give: on himself, and on the party as a healer. | beschrieben |
-| ReachMs | How far a heal looks ahead at most: the rest of a GCD and a full one. | beschrieben |
+| ReachMs | How far a heal looks ahead at most: the rest of a GCD and a full one. | **verlässlich** |
 | Sample(List\<IBattleChara\>, long, long) | One health sample of the party, right after DataCenter.RecordedHP took it, every interval ms. | beschrieben |
 | Update() | Every frame, after the party list: whether a member whose heal was held came near death. | beschrieben |
 
@@ -1490,7 +1490,7 @@ Concept 01, B7 (A1263): the damage over time on your familiar, read from its las
 
 ## GazeWatch
 
-Gazes that reach the player, whether an action would look into one, and turning away before one lands (concept 03, "Nicht in einen Blick drehen", "Zeitraum und Wegdrehen" and "Umkehrung und Auge zur Laufzeit", A770, A772, A774, A776). An action that needs to face its target turns the player towards it when pressed, and the player keeps that heading; a gaze hits whoever looks at its eye as it lands, an inverted gaze whoever looks away. Every gaze is an eye with a place, a sense and the seconds left, from four sources: casts: the sheet's gaze mark, BossModReborn's lists (GazeActions) and the names of either, the eye at the cast's location as BossModReborn places it, else at the caster; statuses on the player whose text names the enemy to look at or away from (Nymeia's Arcane Attraction); "look" and "no look" markers on the player (the Windurst alliance raid's last boss), the eye at the largest enemies casting; a party member whose status makes them the eye when it expires (Glassy-eyed). It works without BossModReborn running. (beschrieben)
+Gazes that reach the player, whether an action would look into one, and turning away before one lands (concept 03, "Nicht in einen Blick drehen", "Zeitraum und Wegdrehen" and "Umkehrung und Auge zur Laufzeit", A770, A772, A774, A776). An action that needs to face its target turns the player towards it when pressed, and the player keeps that heading; a gaze hits whoever looks at its eye as it lands, an inverted gaze whoever looks away. Every gaze is an eye with a place, a sense and the seconds left, from four sources: casts: the sheet's gaze mark, BossModReborn's lists (GazeActions) and the names of either, the eye at the cast's location as BossModReborn places it, else at the caster; statuses on the player whose text names the enemy to look at or away from (Nymeia's Arcane Attraction); "look" and "no look" markers on the player (the Windurst alliance raid's last boss), the eye at the largest enemies casting; a party member whose status makes them the eye when it expires (Glassy-eyed). It works without BossModReborn running. (**verlässlich**)
 
 [GazeWatch.cs](../../RotationSolver/Engine/Helpers/GazeWatch.cs)
 
@@ -1502,7 +1502,7 @@ Gazes that reach the player, whether an action would look into one, and turning 
 | AddLandings(float) | A786: a cast gaze whose bar ended stays due, at no seconds left, until its packet (Landed), its caster is gone, or the longest delay measured in this zone plus the lead has passed. | beschrieben |
 | AddMargins(IBattleChara, float) | A789: the angle by which the player's and each eye's movement over the last frame, carried over the lead and the zone's longest delay to the packet, can shift a gaze's edge; 0 while both stand. | beschrieben |
 | AddMarkers(float) | Adds the gazes of the look and no-look markers on the player: matches each marker to the largest enemies whose cast ends with it, keeps those as its eyes and drops markers past their time. | beschrieben |
-| AddMemberEyes(IBattleChara, Texts) | A party member whose status makes them the eye for everyone else when it expires (A776). | beschrieben |
+| AddMemberEyes(IBattleChara, Texts) | A party member whose status makes them the eye for everyone else when it expires (A776). | **verlässlich** |
 | AddPlayerStatuses(IBattleChara, Texts) | A status on the player whose text names the enemy to look at or away from when it expires (A776). | beschrieben |
 | AnyPending() | Whether a gaze on the player is due: walking turns the figure (concept 02, A928). | beschrieben |
 | AreaTargeted(uint) | True when the sheet marks the action as targeting a place on the ground, kept per id; false for an unknown action. | beschrieben |
@@ -1522,7 +1522,7 @@ Gazes that reach the player, whether an action would look into one, and turning 
 | Gazers() | Every gaze on the player with its eye and the seconds left, once per frame. | beschrieben |
 | Harmed(ActionEffectSet, ulong) | A harmful status on \<targetId\> in the packet - a gaze works through its status (Doom, Stone, Paralysis). | beschrieben |
 | Idle() | Each update RSR does not run (A809, eighth review): the gap between two updates, which lengthens the lead, starts anew - after a pause in the fight it was the pause's length. | beschrieben |
-| KindOf(uint) | What the action is. | beschrieben |
+| KindOf(uint) | Returns what the action is: BossModReborn's runtime-built gazes first (none), then its inverted and normal lists, the sheet's gaze mark, and, only for an action without a cast mark and a ground area, the name of a gaze or inverted gaze; a … | beschrieben |
 | Landed(ActionEffectSet, ulong, uint) | A786: a cast gaze's own packet ends its wait, and RSR writes who it hit and whether they faced the eye as RSR places it - a hit on someone who faced away says the sense or the eye is wrong, before it costs the player. | beschrieben |
 | LandsIn() | Seconds until the next gaze on the player lands; float.MaxValue without one (concept 03, A1396). | beschrieben |
 | Lead() | The lead before a gaze lands from which RSR holds actions turning into it and turns the player away: the longest delay to the server's answer measured in this zone plus a frame. | beschrieben |
@@ -1540,7 +1540,7 @@ Gazes that reach the player, whether an action would look into one, and turning 
 | NoteLandingDelay(ulong, uint) | A786: the seconds from a cast's bar end to its packet, the longest in this zone. | beschrieben |
 | NoteVfx(VfxNewData) | A visual effect created on a figure (Service.ActorVfxCreateDetour): a "look" or "no look" marker on the player is remembered here, so no frame walks the effect queue (A789). | beschrieben |
 | ObserveLanding(ActionEffectSet) | An enemy's effect packet (A783, A786). | beschrieben |
-| OthersRefuted(ActionEffectSet, ulong, ulong, uint, string, DateTime, bool, ulong) | A809: for the related cast gazes the packet is not the own packet of, it refutes only where it refutes every one of them that is still seen. | beschrieben |
+| OthersRefuted(ActionEffectSet, ulong, ulong, uint, string, DateTime, bool, ulong) | A809: for the related cast gazes the packet is not the own packet of, it refutes only where it refutes every one of them that is still seen. | **verlässlich** |
 | PrepareFacing(Vector3, float, out bool) | Right before an oriented action goes off while a gaze is within the lead (A778, as BossModReborn's smart orientation): the facing stays when the target lies within the action's cone and it looks into no gaze, else RSR turns to the middle … | beschrieben |
 | PrepareFacingFor(uint, ulong, Vector3\*, out bool) | Where the game runs an action (ActionManagerEx.UseActionLocation, A786): RSR's own press, the game's queue and the player's own press alike. For an action that faces its target, PrepareFacing; null otherwise. | beschrieben |
 | ReadTexts() | Reads the names of gaze casts and the statuses about looking from the English sheets. A name that both a normal and an inverted gaze carry is kept in neither name set, only in the list of all inverted names. | beschrieben |
@@ -1555,7 +1555,7 @@ Gazes that reach the player, whether an action would look into one, and turning 
 | Survived(Pending, string) | A gaze RSR acted on that passed without harm: avoided where RSR turned for it, held where it only held actions. | beschrieben |
 | TargetAim(IBattleChara, out float) | The direction of the player's current enemy target, which the next attacks face. | beschrieben |
 | Texts\_() | Returns the gaze texts read from the sheets, or null until they are there: the first call starts reading them in the background, and a failed read is only logged here. | beschrieben |
-| TurnAway() | Every frame in combat with RSR on: within the lead before a gaze, a player who faces into one is turned to the middle of the widest safe gap - away from a gaze, towards an inverted one. | beschrieben |
+| TurnAway() | Turns a player who faces into a gaze due within the lead: to the middle of the widest safe stretch near the running cast's or the targeted enemy's direction, else of the widest safe gap overall. | beschrieben |
 | TurnsIntoGaze(Vector3, float, float, bool, float) | Whether an action of castTime seconds that faces towards and goes off in startsIn seconds would still face into a gaze within the lead before it lands: looking at the eye of a gaze, or away from the eye of an inverted one. | beschrieben |
 | Unsafe(float, IBattleChara, Gazer, bool) | Whether facing \<rotation\> looks into \<gazer\>: at its eye for a gaze, away from it for an inverted one. With \<margin\>, the half width grows by the gaze's margin for movement (the player's own facing; not for other members). | beschrieben |
 | Watch(Gazer) | A809: a gaze RSR acted on waits for its judgement, whatever its origin and whether it is trusted or only holds - once while it is pending, so a status that comes again in the fight is watched again. | beschrieben |
@@ -1628,7 +1628,7 @@ Concept 03, "F · Über den Augenblick hinaus", K3 (A904): when the group's raid
 | AnySeen | Concept 12 (A974): whether another member has set a raid buff in this fight - the two-minute grid a buff of one's own can fall on. Without one there is no grid, and a buff fired on cooldown falls beside every burst phase. | beschrieben |
 | CollectBuffs(List\<DowntimeHold.RaidBuff\>, float, float) | Every raid buff seen in this fight, for the forecast around a downtime that ends in downtimeEnd s (concept 03, "K1, erster Schritt – Grundlagen", A1466). | beschrieben |
 | IsMember(ulong) | True when the object id belongs to a party member. | beschrieben |
-| LaysRaidBuff(ActionEffectSet, ulong, out uint, out int, out bool) | A raid buff in the effect: laid on an enemy, or on more members than the caster and one other - Standard Finish reaches the dancer and the partner, a card one member. | beschrieben |
+| LaysRaidBuff(ActionEffectSet, ulong, out uint, out int, out bool) | A raid buff in the effect: laid on an enemy, or on more members than the caster and one other - Standard Finish reaches the dancer and the partner, a card one member. | **verlässlich** |
 | NextIn | Seconds until the earliest raid buff of the group observed in this fight comes back; NaN while none is observed or none has a known recast. | beschrieben |
 | Observe(ActionEffectSet, ulong) | Every action effect: a raid buff of another member of the party, in combat. | beschrieben |
 | Sync() | A new fight starts the list anew: a lower combat time or another last pull (as BurstClock). | beschrieben |
@@ -1642,7 +1642,7 @@ One raid buff use of another member in this fight: caster, status, action, the c
 
 ## HarmfulCast
 
-What an enemy action was seen to do when it landed (concept 08, "Andere schädliche Wirkungen", A995). (beschrieben)
+What an enemy action was seen to do when it landed (concept 08, "Andere schädliche Wirkungen", A995). (**verlässlich**)
 
 [HarmfulCasts.cs](../../RotationSolver/Engine/Helpers/HarmfulCasts.cs)
 
@@ -1661,7 +1661,7 @@ The enemy actions whose landing harmed beyond an area on the party: a detrimenta
 
 ## HeadMarker
 
-The game's target markers in the order of the marking controller's array; the value is the index into it, so Attack6 to Attack8 follow the shapes. (beschrieben)
+The game's target markers in the order of the marking controller's array; the value is the index into it, so Attack6 to Attack8 follow the shapes. (**verlässlich**)
 
 [MarkingHelper.cs](../../RotationSolver/Engine/Helpers/MarkingHelper.cs)
 
@@ -1760,7 +1760,7 @@ The most HP one enemy took within one GCD - the shortest heal lead - from the pl
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Clear() | Forgets the enemies of this fight; the kinds stay for the area. | beschrieben |
-| HitsPlayerWithMagic(IBattleChara) | Whether enemy's kind has hit the player with magic in this area. | beschrieben |
+| HitsPlayerWithMagic(IBattleChara) | Whether enemy's kind has hit the player with magic in this area. | **verlässlich** |
 | Record(bool, ulong, uint, bool) | An enemy's hit on the player ( onPlayer) or on one of his own objects, for amount HP, magic when the packet marks it as magic. Effect handler. | beschrieben |
 | Sum(bool, ulong, ulong) | The sum of Worst over the hostile targets attacking holder or alsoAttacking (zero for none): what the player ( onPlayer) or his own object loses in a lead when their hits land together. | beschrieben |
 | Worst(bool, IBattleChara) | The most enemy or an enemy of its kind in this area took within one GCD from the player ( onPlayer) or from his own objects; zero while neither has hit them. | beschrieben |
@@ -1888,15 +1888,15 @@ Helper about actions. (beschrieben)
 | IsLastAction(ReadOnlySpan\<ActionID\>) | = IsActionID(DataCenter.LastAction, ids) | abgeleitet |
 | IsLastActionAbility() | Determines if the last action was an ability, i.e. | beschrieben |
 | IsLastActionCombo() | Determines if the last action was a combo action. True if the last action was a combo action, otherwise false. | beschrieben |
-| IsLastActionGCD() | Determines if the last action was a GCD. True if the last action was a GCD, otherwise false. | beschrieben |
+| IsLastActionGCD() | Determines if the last action was a GCD. True if the last action was a GCD, otherwise false. | **verlässlich** |
 | IsLastComboAction(bool, ReadOnlySpan\<IAction\>) | = IsActionMatch(DataCenter.LastComboAction, isAdjust, actions) | abgeleitet |
 | IsLastComboAction(ReadOnlySpan\<ActionID\>) | = IsActionID(DataCenter.LastComboAction, ids) | abgeleitet |
 | IsLastGCD(bool, ReadOnlySpan\<IAction\>) | = IsActionMatch(DataCenter.LastGCD, isAdjust, actions) | abgeleitet |
 | IsLastGCD(ReadOnlySpan\<ActionID\>) | = IsActionID(DataCenter.LastGCD, ids) | abgeleitet |
 | IsNoActionCombo() | = DataCenter.LastComboAction == ActionID.None | abgeleitet |
-| IsTheSameTo(IAction, bool, ReadOnlySpan\<ActionID\>) | Determines if the action is the same as any of the provided action IDs. True if the action is the same as any of the provided action IDs, otherwise false. | beschrieben |
+| IsTheSameTo(IAction, bool, ReadOnlySpan\<ActionID\>) | Determines if the action is the same as any of the provided action IDs. True if the action is the same as any of the provided action IDs, otherwise false. | **verlässlich** |
 | IsTheSameTo(IAction, bool, ReadOnlySpan\<IAction\>) | Determines if the action is the same as any of the provided actions. True if the action is the same as any of the provided actions, otherwise false. | beschrieben |
-| LastActionMovedForward() | Whether the last action carried the player onto its target within the last GCD, read from that action's movement type. | beschrieben |
+| LastActionMovedForward() | Whether the last action carried the player onto its target within the last GCD, read from that action's movement type. | **verlässlich** |
 
 ## KillOrder
 
@@ -1922,7 +1922,7 @@ Concept 03, "Tötungsregeln", rules 2 and 3 (A588), with the fights in concept 2
 | HoldTogether(int) | Rule 2: every member at or below the reserve waits while another living member stands above it, and one the player's largest hit here could fell waits while another is fuller by more than the reserve (A1386): damage comes in hits, and from … | beschrieben |
 | IsFirst(IBattleChara) | Whether a kill rule puts this enemy before every other: its fall is wanted now, because a later one harms as much as one at the wrong time (concept 03, rule 3, A675). | beschrieben |
 | IsHeld(IBattleChara) | Whether a kill rule holds this enemy back: no target of any action. | beschrieben |
-| MeasureOwnSpeed() | Called once per frame to measure the player's horizontal running speed (yalms per second): sums path and time while he moves and, when he stops, stores the average if the movement lasted at least a GCD. | beschrieben |
+| MeasureOwnSpeed() | Called once per frame to measure the player's horizontal running speed (yalms per second): sums path and time while he moves and, when he stops, stores the average if the movement lasted at least a GCD. | **verlässlich** |
 | MustNotBeHit(IBattleChara) | Whether a kill rule also keeps every area attack off this enemy. | beschrieben |
 | NameOf(uint) | Returns the display name of a living enemy with this name id, or the id as text when none is in this update's list. | beschrieben |
 | ObserveAction(uint) | An action's effect seen, from any source: the needle's Death, for the beat's place before its turn (A675). | beschrieben |
@@ -1952,7 +1952,7 @@ What the last-resort heal of every healer - Benediction, Excogitation as a heal,
 | AreaChanged() | A new area: what was learned about its hits does not hold elsewhere. | beschrieben |
 | Clear() | Forgets everything but what was learned in this area: out of a party. | beschrieben |
 | CoverFailed(uint) | Whether the cheaper heal held back the last resort healId in this area and the member still came near death. | beschrieben |
-| IsAttack(uint) | By its effect text: an action that states a damage potency. | beschrieben |
+| IsAttack(uint) | By its effect text: an action that states a damage potency. | **verlässlich** |
 | IsUnderestimated(uint) | Whether a hit by actionId left a member near death in this area although its figure said otherwise. | beschrieben |
 | NameOf(uint) | = Service.GetSheet\<Action\>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?" | abgeleitet |
 | NoteCovered(IBattleChara, uint, float, float) | The last-resort heal healId was held back for member because the cheaper heal the job has ready covers cover of his maximum HP against shortfall. | beschrieben |
@@ -2128,7 +2128,7 @@ When "Lock movement while casting" holds the character and when it yields (conce
 | EarliestCertainDodgeable() | Returns the enemy cast that ends first among those certain to reach the player and avoidable by a step, with the seconds left, or null. Looks at every casting enemy, helpers included; worked out once per frame. | beschrieben |
 | EnemyInReachAtGoal(ActionID) | Whether an enemy stands in the action's reach around the place BossMod's AI walks to, else around the player. | beschrieben |
 | HoldsForParty(in Channel) | Whether staying in danger saves a member's life (A1392): he is in the critical class, the hit lands after the mitigation that stays on him for a while anyway, and - where the hit is measured - he dies without it and lives with it. | beschrieben |
-| IsTickedChannelPress(ActionID) | The ticked channel this action starts, if any (the adjusted id, as the press goes out); a pause filler is pressed only standing and never holds the player, so it is none here. | beschrieben |
+| IsTickedChannelPress(ActionID) | True while the action, by its adjusted id as the press goes out, starts a ticked channel. A pause filler is pressed only standing and never holds the player, so it counts as none. | beschrieben |
 | LetsWalk(float) | Whether the player can walk during a spell of castTime seconds: the option is off or unlocked by hand, or the lock lets go because his spot is in danger before the spell ends. | beschrieben |
 | Note(bool, bool, string, string) | Notes what the lock did this frame for the trace, and measures whether the game's lock stops BossMod's AI: while the lock holds, the AI steers the character to a spot and the player presses no movement key, the character comes closer to … | beschrieben |
 | PauseFillerYields(float, out string) | Meditate fills a pause in which the Samurai walks to where the fight goes on: it holds only against BossMod's AI, and only while BossMod's timeline shows the pause lasting longer than the walk - never against the player's own movement. | beschrieben |
@@ -2212,12 +2212,12 @@ Get the information from object. (beschrieben)
 | CarriesResurrectionRestriction(IBattleChara) | = StatusHelper.Carries(battleChara, static id =\> StatusHelper.RestrictsResurrection(id)) | abgeleitet |
 | CastAreaReachesParty(IBattleChara) | Whether enemy is casting an area attack that reaches the party - the player or two living members, by the shape of the action ( DataCenter.AreaCastReachesParty). True for such a cast. | beschrieben |
 | CastThreatensParty(IBattleChara) | Whether stopping enemy's cast protects anyone: the enemy takes part in the fight ( IsEngaged), or its cast is an area attack that reaches the party ( CastAreaReachesParty). | beschrieben |
-| ClearTrackingCaches() | Empties the per-character caches: last positions, first-seen alive and dead times, health ratios and line-of-sight results. | beschrieben |
+| ClearTrackingCaches() | Empties the per-character caches: last positions, first-seen alive and dead times, health ratios and line-of-sight results. | **verlässlich** |
 | ComputeHealthRatio(IBattleChara) | Returns the HP share (0..1) that rules act on: 0.01 for a party member under a Doom that healing removes, else the refined figure that counts pending changes, else current over maximum HP; 0 when unreadable. | beschrieben |
 | ComputeTTK(IBattleChara, out float) | Returns the seconds a full health bar would last at a party member's rate of loss since he last stood this high, and in remaining the seconds left from now. | beschrieben |
 | CountersAttacks(IBattleChara) | A1335: whether this enemy carries a status that turns any kind of attack back on its attacker, while the spikes setting is on; each action asks whether its own kind is among them ( Actions.ActionTargetInfo). | beschrieben |
 | CoveredBy(IBattleChara, IAction, float, float) | Whether the cheaper heal the job has ready for member lifts him above the critical class's line against shortfall: its cover, a share of his maximum HP, must exceed what is missing - restoring exactly to the line leaves him at it, which is … | beschrieben |
-| DiesToNextHit(IBattleChara) | Concept 03, "Tötungsregeln", rule 1 (A588): whether the next damage kills this enemy - a status whose text says so, Stone Curse on a petrified enemy. | beschrieben |
+| DiesToNextHit(IBattleChara) | Concept 03, "Tötungsregeln", rule 1 (A588): whether the next damage kills this enemy - a status whose text says so, Stone Curse on a petrified enemy. | **verlässlich** |
 | DistanceToPet(IBattleChara) | The distance from battleChara to the player's pet | beschrieben |
 | DistanceToPlayer(IBattleChara) | The distance from battleChara to the player | beschrieben |
 | DotTicksBetween(IBattleChara, float, float) | DoT ticks on the target between two times in seconds from now. Exact once one of its ticks has been seen, otherwise one per 3 seconds on average. | beschrieben |
@@ -2247,7 +2247,7 @@ Get the information from object. (beschrieben)
 | GetForecastSurvivingShare(IBattleChara) | The share of its health a character is expected to still hold by the time a heal begun now could land: 1 when nothing says it is falling, 0 when it would be dead before then. | beschrieben |
 | GetForecastSurvivingShare(IBattleChara, bool) | GetForecastSurvivingShare(IBattleChara) for a heal of the given kind. | beschrieben |
 | GetHealLeadTime() | How far ahead the decision for a heal GCD looks: what is left of this GCD, plus one GCD - until then the healer decides once, whether the heal has a cast or lands at once (concept 08, "Der Verbraucher: vorausberechnete Gesundheit statt … | beschrieben |
-| GetHealthRatio(IBattleChara) | Get the battleChara's current HP percentage. | beschrieben |
+| GetHealthRatio(IBattleChara) | Returns the character's current HP as a share from 0 to 1, not in percent, kept for 15 ms; 0 when it is null or invalid, and 0.01 for a party member whose doom needs healing. | beschrieben |
 | GetHealthRatioIn(IBattleChara, float) | The health ratio this character is expected to hold seconds from now, at the measured net rate - every heal, barrier and mitigation already in it - with the forecast error of the time to death taken out ( GetCorrectedTTK). | beschrieben |
 | GetIncomingTethers(IGameObject) | Returns incoming tethers (where object is target). | beschrieben |
 | GetInstantHealLeadTime() | How long an off-GCD heal decided on now takes to go out: until the current animation lock and any cast in progress have ended - nothing is woven over a hard cast (concept 08, A217). | beschrieben |
@@ -2280,7 +2280,7 @@ Get the information from object. (beschrieben)
 | IsAllianceMember(ICharacter) | True in an alliance raid, a Bozjan critical engagement or the Occult Crescent for any player character the game allows Cure or Raise on; always false in PvP and elsewhere. Party members and the player himself pass too. | beschrieben |
 | IsAttackable(IBattleChara, bool) | True when RSR may choose this enemy as a target. | beschrieben |
 | IsBossFromIcon(IBattleChara) | Is target a boss depends on the icon. | beschrieben |
-| IsBossFromTTK(IBattleChara) | Whether the enemy is a boss: by its rank in the game's sheet ( IsBossFromIcon), without a boss rank by its time to kill. The estimate alone missed a boss in a third of the seconds of its fight (concept 18, A1483). | beschrieben |
+| IsBossFromTTK(IBattleChara) | Whether the enemy is a boss: by its rank in the game's sheet ( IsBossFromIcon), without a boss rank by its time to kill. The estimate alone missed a boss in a third of the seconds of its fight (concept 18, A1483). | **verlässlich** |
 | IsBozjanCEMob(IBattleChara) | True in the Bozjan field operations for an enemy that belongs to public content, which marks those of critical engagements. | beschrieben |
 | IsConditionCannotTarget(IBattleChara) | True when the character's online status is row 5 or 15; such a character is skipped as a target of friendly actions. | beschrieben |
 | IsCrucibleThirdBoardPriority(IBattleChara) | True on the third Crucible board for the piece to kill next: with CrucibleYmir a Sahagin without Paralyzing Spikes, then the Ymir shell, then Ymir; with CrucibleSiren the crawling piece while its bind holds the player. | beschrieben |
@@ -2328,7 +2328,7 @@ Get the information from object. (beschrieben)
 | IsSoloDeepDungeonSmartAttackable(IBattleChara) | Decides for the solo deep dungeon engage setting: in combat, in a group, or with an engaged enemy nearby only enemies already fighting the party; otherwise only the single nearest enemy. | beschrieben |
 | IsSpecialExceptionImmune(IBattleChara) | True for Castrum gates, which are never attacked. | beschrieben |
 | IsSpecialImmune(IBattleChara) | Checks if the target is immune due to any special mob/boss. True if the target is immune due to any special mechanic; otherwise, false. | beschrieben |
-| IsSpecialInclusionPriority(IBattleChara) | True for a few enemies hard-coded by name id, partly only in their duty or under a status, that are always killed first. No setting switches it off. The enemy must not be null. | beschrieben |
+| IsSpecialInclusionPriority(IBattleChara) | True for a few enemies hard-coded by name id, partly only in their duty or under a status, that are always killed first. No setting switches it off. The enemy must not be null. | **verlässlich** |
 | IsTargetMoving(IBattleChara) | True when the character's position changed between the last two samples, taken at a fixed short interval; every caller within an interval gets the same answer. False on first sight. | beschrieben |
 | IsTargetOnSelf(IBattleChara) | = battleChara.TargetObject?.TargetObject == battleChara | abgeleitet |
 | IsTetheredToPlayer(IBattleChara) | Returns true if the specified battleChara is tethered to the player. | beschrieben |
@@ -2480,7 +2480,7 @@ Concept 02, "Bewegung in die Seite über BossMods Bewegungsmodul" (A928): while 
 | AreaChanged() | Ends a running positional walk and clears everything learned for the area: enemies it was stopped for, their first facings, the failure count and the pending judgement. | beschrieben |
 | Close(string) | Ends the open positional walk, takes RSR's preset off BossMod, measures how far the player came and, when the GCD was pressed, marks it for judgement. Does nothing when no walk is open. | beschrieben |
 | Dispose() | = Close("RSR unloads") | abgeleitet |
-| Fail(ulong, string) | Ends the walk after a failure and blocks it for this target; the second failure blocks it for the whole area. | beschrieben |
+| Fail(ulong, string) | Ends the walk after a failure and blocks it for this target; the second failure blocks it for the whole area. | **verlässlich** |
 | Flat(Vector3) | = new Vector2(way.X, way.Z).Length() | abgeleitet |
 | HitOnPlayer(ActionEffectSet, Lumina.Excel.Sheets.Action, bool) | An enemy action other than a raidwide reached the player: while BossMod walks him for a positional, the move stops, unless the hit would have found him where he stood before (concept 02, "Welcher Treffer zählt", A1432). | beschrieben |
 | HitsOldPlaceToo(ActionEffectSet, Lumina.Excel.Sheets.Action) | What is aimed at the player follows him; a circle covers both places or not. A cone, a line and a ring hit by side and direction, and their shape is not known for every action: they count. | beschrieben |
@@ -2509,7 +2509,7 @@ Positionals as the game judges them (concept 02, "Positionals: wo stehen, wer be
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Add(Dictionary\<Key, HashSet\<byte\>\>, Key, byte) | Records a bonus percent as seen for this action, combo state and level, in the table given (hits or misses). | beschrieben |
-| AreaChanged() | A new area: another fight's turns, the band starts over. What a bonus means stays, it belongs to the action. | beschrieben |
+| AreaChanged() | A new area: another fight's turns, the band starts over. What a bonus means stays, it belongs to the action. | **verlässlich** |
 | DeepIn(float, EnemyPositional) | Deeper in the side than at its boundary: nearer to the side's centre line than to its edge. | beschrieben |
 | FromFront(IBattleChara) | Radians from the target's front to the player, 0 in front and pi behind; null with the player on its centre. | beschrieben |
 | InBand(IBattleChara, EnemyPositional) | Whether the player stands on the needed side, but within the band where the game has judged otherwise before. | beschrieben |
@@ -2517,7 +2517,7 @@ Positionals as the game judges them (concept 02, "Positionals: wo stehen, wer be
 | MarginTo(IBattleChara, EnemyPositional) | How far inside side of target the player stands, in radians around it, negative outside; null with the player on its centre. | beschrieben |
 | Pressed(ActionManager\*, uint, ulong) | A positional action left for the server ( ActionManagerEx.UseActionLocationDetour): where the player stood against the side it needs, kept until its effect arrives. | beschrieben |
 | SideAt(float) | = angle \< HalfQuarter ? EnemyPositional.Front : angle \> MathF.PI - HalfQuarter ? EnemyPositional.Rear : EnemyPositional.Flank | abgeleitet |
-| SideMargin(float, EnemyPositional) | How far inside the side the player stands, negative outside it. | beschrieben |
+| SideMargin(float, EnemyPositional) | How far inside the side the player stands, negative outside it. | **verlässlich** |
 | TrueNorthCovers(float) | Whether the player's True North still lasts time seconds from now. | beschrieben |
 
 ## PositionalWatch.Key
@@ -2562,7 +2562,7 @@ The share of a hit a PvP target takes under its statuses: 0.5 under Rampart, 1.2
 | AtItsPeak(uint, IBattleChara) | Whether actionId gains nothing more by waiting for target to lose HP: it defeats him, or he stands where its text puts its highest potency (concept 25, "PvP: Jobs", A1501). | beschrieben |
 | Changes() | Returns the PvP damage-taken table by status id, or null until it is read. The first call starts the reading in the background; if that fails, it stays null for the session. | beschrieben |
 | CounterPays(uint, float, IBattleChara) | Whether actionId is worth its counter on target: it kills him and the player outlives the counter; or nobody else it may hit stands within range, it takes more than it costs, the counter puts no mark on the player and leaves him above the … | beschrieben |
-| DamagePerPotency | The player's damage per potency, from his own hits with the target's statuses taken out; one HP a potency before the first (concept 25, "PvP: Limit Break", A759). | beschrieben |
+| DamagePerPotency | The player's damage per potency, from his own hits with the target's statuses taken out; one HP a potency before the first (concept 25, "PvP: Limit Break", A759). | **verlässlich** |
 | DamageToKill(IBattleChara, bool) | The damage that takes target down: its HP and barrier over its factor. A halved Guard is left out for an action that ignores or removes Guard ( throughGuard). | beschrieben |
 | DiesToAllHisHp(IBattleChara) | Whether damage equal to all of his maximum HP defeats target: nothing reduces it, a barrier absorbs it (Zantetsuken; concept 25, "PvP: Limit Break", A1492). | beschrieben |
 | FactorOf(IBattleChara) | The factor on the player's damage against target; 1 outside PvP. Kept for the frame: the target choice of every action asks for the same enemies. Game thread. | beschrieben |
@@ -2607,7 +2607,7 @@ What the raise protection (Transcendent, status 418) is worth right now: which a
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| FirstAfter(float, float, float) | The first announced hit on the player that lands after remaining seconds: a cast at him or reaching him that ends later, or a BossModReborn raidwide or tankbuster on him predicted later but within the window the caller reads for it. | beschrieben |
+| FirstAfter(float, float, float) | Returns an announced hit on the player that lands after remaining seconds: the first such cast in the casters' order, else a BossModReborn raidwide, else its tankbuster, these two only within the window given. | beschrieben |
 | FirstCast(float, bool) | A cast of an enemy aimed at the player, or one whose shape reaches him, listed or not. | beschrieben |
 | FirstCastWhere\`1(T, Func\<IBattleChara, ulong, float, T, bool\>) | The first enemy cast \`wanted\` takes - given the caster, the player's id and the seconds left - named for the trace. Over every caster of the enemy side, helpers and unlisted casts included (A750). | beschrieben |
 | FirstDodgeableWithin(float) | The first announced hit within remaining seconds the player could only avoid by moving: a stack or hit series marker on him, or an enemy cast whose shape reaches him and that is not aimed at him. | beschrieben |
@@ -2661,7 +2661,7 @@ One character's list. (beschrieben)
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Forget() | Drops everything known about this character's reported hits, so that the next reading starts from a new baseline. | beschrieben |
-| Land((uint Sequence, byte Index), Seen, long) | This entry has landed: its fall of the health is spent for the others still on their way. | beschrieben |
+| Land((uint Sequence, byte Index), Seen, long) | This entry has landed: its fall of the health is spent for the others still on their way. | **verlässlich** |
 | Read(IBattleChara) | Reads the game's list of hits reported on a character and sets Pending to the damage, in HP, not yet taken from his health. | beschrieben |
 | TraceFatal(IBattleChara, long) | One line when the reported damage reaches the health, one for what came of it. By job, never by name. | beschrieben |
 
@@ -2717,7 +2717,7 @@ What a Sleep or Repose aimed at an enemy's cast did, as the fight shows it: whet
 | NoteLapse(IBattleChara?, string) | The rule did not choose the sleep this time, for reason: kept for the aim it had chosen it for, the first since the choice and the last, so a choice that lapses says why (concept 08, "Protokoll"). | beschrieben |
 | ObserveEnemyAction(ulong, uint) | An enemy's action resolved: if it is the watched cast, the sleep did not stop it. Called by the effect handler for every set from the enemy side, on the game thread. | beschrieben |
 | ObserveOwnSleep(uint, IReadOnlyList\<Observation\>) | The effect of the player's Sleep or Repose arrived: measures its lag, learns a resistance from every target that refused it - whether the rule chose the sleep or the player pressed it himself - and for the enemy it was aimed at starts … | beschrieben |
-| Record(uint, Action\<SleepReading\>) | Adds one outcome to the stored table and saves it, as the area table does after each rated hit. | beschrieben |
+| Record(uint, Action\<SleepReading\>) | Adds one outcome to the stored table and saves it, as the area table does after each rated hit. | **verlässlich** |
 | RecordPress(uint, float) | The player pressed a sleep: the start of the time to its effect. Called from BaseAction.Use. | beschrieben |
 | RefuteLocks(IBattleChara, int) | A sleep that landed, from any source, refutes a lock that said it would not (concept 13, "Stufe 4", 4b): its kind stored as resistant, or a limit at or below the sleeps it had taken in this fight. | beschrieben |
 | RestNeededAtHit(uint, int) | Seconds an enemy's cast bar has to have left when actionId hits it for the stun or sleep to stop the cast: a cast stops when the status stands, not at the hit. | beschrieben |
@@ -2811,7 +2811,7 @@ The helper for the status. (beschrieben)
 | AnyStatusMatches(IBattleChara?, bool, ReadOnlySpan\<StatusID\>) | True when the character carries one of the statuses; with isFromSelf only one put on by the player or something he owns, and false without a player. | beschrieben |
 | CanBeHealed(IBattleChara) | True when the target has no NoNeedHealingStatus (an invulnerability) lasting beyond 2 GCDs. The list holds genuine invulnerabilities only; what blocks healing outright is HealingIneffectiveStatus, which upstream keeps in this list (A280). | beschrieben |
 | CanDispel(in GameStatus, float) | = status.StatusId != 0 && status.RemainingTime \> minRemaining && TryGetStatusRow(status.StatusId, out var row) && row.CanDispel | abgeleitet |
-| CanDispel(IStatus) | Check if the status can be dispelled. True if the status can be dispelled, otherwise false. | beschrieben |
+| CanDispel(IStatus) | True while the status can be dispelled and has more left than one second beyond the rest of the GCD; false for null and for one that runs out sooner. | beschrieben |
 | CanStatusOff(IStatus) | = status != null && status.GameData.IsValid && status.GameData.Value.CanStatusOff == true && status.RemainingTime \> 1 + DataCenter.DefaultGCDRemain | abgeleitet |
 | Carries(IBattleChara, Func\<uint, bool\>) | Whether battleChara carries a status for which isOfKind holds; the one loop for such questions, used by tank protection, healing targets, raise, PvP and deep dungeons (concept 24). | beschrieben |
 | CarriesDamageUp(IBattleChara) | Whether battleChara carries any damage-up status. | beschrieben |
@@ -2830,7 +2830,7 @@ The helper for the status. (beschrieben)
 | GetStatuses(IBattleChara?) | Returns the character's status slots in use, straight from game memory without a copy; empty for an invalid character. Slots can hold id 0, and the span must not be kept beyond the frame. | beschrieben |
 | GetStatusName(StatusID) | Returns a status' name in the client's language; empty when it has no row. | beschrieben |
 | HasApplyStatus(IBattleChara, ReadOnlySpan\<StatusID\>) | Checks if the specified battleChara currently has any of the statuses being applied, as tracked by DataCenter.ApplyStatus during effect time. | beschrieben |
-| HasEnemyInWeaponskillReach(IBattleChara) | Reach is the game's range for Hard Slash, his basic weaponskill, hitbox to hitbox. | beschrieben |
+| HasEnemyInWeaponskillReach(IBattleChara) | Reach is the game's range for Hard Slash, his basic weaponskill, hitbox to hitbox. | **verlässlich** |
 | HasHealerReadyFor(IBattleChara) | True when a living healer of the party, the player included, stands within Cure range of the member and can act; the player does not count while his healing is punished. | beschrieben |
 | HasInvincibleStatus(IBattleChara) | True when the character carries a status that makes it invulnerable, by the game's own text or by the player's list of invincible statuses. | beschrieben |
 | HasKnownOccultWeakness(uint) | True when the built-in table of the Occult Crescent zone the player is in lists a weakness for this enemy name id; false elsewhere. Learned weaknesses do not count here. | beschrieben |
@@ -2842,7 +2842,7 @@ The helper for the status. (beschrieben)
 | HasStatusEndedByFullHealing(IBattleChara) | A573: whether the character carries a status that ends only at full HP. | beschrieben |
 | HealOverTimeLeft(IBattleChara) | How long the heal over time running longest on battleChara lasts, from any source - the healer's, the co-healer's, a tank's own (Aurora), a ground effect's (Kerachole); float.MaxValue while an action that lays one is on its way to it, or … | beschrieben |
 | HoldsActionsUntilCleansed(StatusID) | Concept 07, "Reinigung oder Heilung" (A1366): whether this status keeps its bearer from his actions, by its own text in the English status sheet - a stun, a paralysis, a petrification, Amnesia, which takes a tank's abilities and with them … | beschrieben |
-| HoldsInPlaceUntilCleansed(StatusID) | Concept 07, "Festgesetzt vor dem nächsten Angriff" (A1642): whether this status keeps its bearer from acting and walking, by its own text in the English status sheet - a petrification, a stun, a Deep Freeze. | beschrieben |
+| HoldsInPlaceUntilCleansed(StatusID) | Concept 07, "Festgesetzt vor dem nächsten Angriff" (A1642): whether this status keeps its bearer from acting and walking, by its own text in the English status sheet - a petrification, a stun, a Deep Freeze. | **verlässlich** |
 | IconOf(StatusID) | The icon the client's status sheet gives this status; one no status has when it cannot be read. | beschrieben |
 | IdsByName(Func\<string, bool\>) | Returns the ids of all statuses whose English identifier in the code meets the condition; it looks at the names, not at the game's sheet. | beschrieben |
 | IdsByNamePrefix(string\[\]) | = IdsByName(name =\> Array.Exists(prefixes, prefix =\> name.StartsWith(prefix, StringComparison.Ordinal))) | abgeleitet |
@@ -2897,11 +2897,11 @@ The helper for the status. (beschrieben)
 | PlayerHasStatus(bool, ReadOnlySpan\<StatusID\>) | Check if the player object has any of the specified statuses. | beschrieben |
 | PlayerHealingPunished() | Whether a heal from the player would be punished or wasted right now: Scalebound (1495: "unable to heal wounds via any method save mega potions"), or Shackled Healing (4564: "Use of HP-restoring actions will inflict Shackles of Penitence … | beschrieben |
 | PlayerInDeathTriggerWindow() | True while the player is under Living Dead with time left for the death to come: more than two GCDs remain, or he is low enough that it is still likely. | beschrieben |
-| PlayerStatusStack(bool, ReadOnlySpan\<StatusID\>) | Get the stack count of the status. | beschrieben |
+| PlayerStatusStack(bool, ReadOnlySpan\<StatusID\>) | Gets the lowest stack count among the given statuses on the player; 255 while one was only just applied or shows no stack figure, 0 when he carries none of them. | beschrieben |
 | PlayerStatusTime(bool, ReadOnlySpan\<StatusID\>) | Get the remaining time of the status (raw remaining time of the earliest matching status). Returns 0 if none. NOTE: Previously this subtracted DefaultGCDRemain which caused premature refresh decisions. | beschrieben |
 | PlayerWillStatusEnd(float, bool, ReadOnlySpan\<StatusID\>) | Will any of statusIDs end after time seconds? | beschrieben |
 | PlayerWillStatusEndGCD(uint, float, bool, ReadOnlySpan\<StatusID\>) | Will any of statusIDs end after gcdCount GCDs plus offset seconds? | beschrieben |
-| RaisesDamageDealt(StatusID) | K3 (A904): whether this status raises a member's damage as a raid buff does, by its own text in the English status sheet - damage dealt, critical hit rate or direct hit rate increased. | beschrieben |
+| RaisesDamageDealt(StatusID) | K3 (A904): whether this status raises a member's damage as a raid buff does, by its own text in the English status sheet - damage dealt, critical hit rate or direct hit rate increased. | **verlässlich** |
 | RaisesDamageTaken(StatusID) | K3 (A904): whether this status on an enemy raises the damage it takes - "Damage taken is increased.", "Rate at which critical hits are taken is increased." - by its own text in the English status sheet. | beschrieben |
 | ReflectsMagic(uint) | A1223: whether this status turns magic away and nothing else - Reflect, whose rate is measured. | beschrieben |
 | RestrictsResurrection(uint) | Concept 11, "Tote, die nur die Wiederbelebung des Inhalts aufhebt" (A616): whether this status lets only the duty's own means raise its bearer, by its text in the English status sheet - "making resurrection by certain means impossible" … | beschrieben |
@@ -2996,7 +2996,7 @@ What a tankbuster now being cast at the player is expected to do to him, against
 | AttackTypeOf(uint) | = Service.GetSheet\<Lumina.Excel.Sheets.Action\>().TryGetRow(actionId, out var row) ? row.AttackType.RowId : 0u | abgeleitet |
 | BarrierAt(IBattleChara, float, float) | The barrier counts only when it still stands at the horizon; the earliest barrier's end decides, so a short one beside a long one counts none, and one without a known status counts none. | beschrieben |
 | Casts | Every known tankbuster now being cast at the player, the soonest first. | beschrieben |
-| ClosestHitsOnPlayer | The fewest seconds between two tankbuster hits on the player in this fight, the parts of one tankbuster included; positive infinity before the second. Hits within one GCD of each other count as one. | beschrieben |
+| ClosestHitsOnPlayer | The fewest seconds between two tankbuster hits on the player in this fight, the parts of one tankbuster included; positive infinity before the second. Hits within one GCD of each other count as one. | **verlässlich** |
 | FactsOfAction(uint) | The action's own statuses: where it lands, the statuses its effect text is tied to and its setting's TargetStatusProvide (The Blackest Night's barrier has no mitigation figure, only a status); on its user, its setting's StatusProvide - … | beschrieben |
 | Follow(uint, ulong, bool) | Starts the record of one of the player's own rated mitigations or barriers with a known duration, or of an invulnerability, with how long an own copy of its statuses ran at that moment; null for what is not followed - damage buffs and … | beschrieben |
 | GivesInvulnerability(StatusID\[\]) | True when one of the statuses is an invulnerability. | beschrieben |
@@ -3081,7 +3081,7 @@ Learns which tankbuster markers are not tankbusters (concept 09, "Tankbuster-Mar
 | IsOf(Watch, VfxNewData) | = watch.Target == vfx.ObjectId && watch.Seen == vfx.Time && string.Equals(watch.Path, vfx.Path, StringComparison.OrdinalIgnoreCase) | abgeleitet |
 | IsWatched(VfxNewData) | True when this marker already has an open watch. | beschrieben |
 | KeyOf(VfxNewData) | The entry the marker's watch was opened under - the boss of that moment -, else the one it would open now. | beschrieben |
-| Learn(Watch) | What hit after the marker, for the tank plan to meet the marker when no cast comes with it (concept 09, A340). | beschrieben |
+| Learn(Watch) | What hit after the marker, for the tank plan to meet the marker when no cast comes with it (concept 09, A340). | **verlässlich** |
 | LearnAs(ulong, uint, uint) | The first hit after a marker on targetId, hitId, counts in the tankbuster table under key - the id of the cast it landed from (A454): learned as that, so the plan for a marker with no cast reads the whole series the table keeps there. | beschrieben |
 | LearnedHitOn(ulong, out uint, out float, out float) | The hit learned for a tankbuster marker standing on objectId (not on the list of markers without a hit), with the seconds left until it by the shortest learned time - the marker whose hit comes first when several stand. | beschrieben |
 | LongestEnemyCastRemaining() | The targetable enemies and the untargetable helpers: a helper often casts the hit a marker announces, and read from the hostile list alone the window closed one GCD after the marker left the queue, before such a hit (A334). | beschrieben |
@@ -3112,7 +3112,7 @@ The learned tankbuster table ( OtherConfiguration.TankbusterPotential): what a t
 | DebuffCarrierOf(IBattleChara) | The enemy whose debuffs reduce the hits of attacker beside its own: for a figure nobody can target, the one enemy of its name that has been targetable in this area. | beschrieben |
 | Expire(DateTime) | Casts whose window has passed explain no further hit; a series whose window has passed is complete and stored. | beschrieben |
 | HardestVulnerabilityRatio() | The hardest a vulnerability is known to make a tankbuster: the greatest ratio of a figure under one to the same action's without; 0 while no action has both. | beschrieben |
-| HpPool(IBattleChara) | The maximum HP modifier of the member's job against White Mage's, both from the job sheet: the same hit is a smaller share of a Dragoon's pool than of a mage's. | beschrieben |
+| HpPool(IBattleChara) | The maximum HP modifier of the member's job against White Mage's, both from the job sheet: the same hit is a smaller share of a Dragoon's pool than of a mage's. | **verlässlich** |
 | IsPartyWide(uint) | Whether actionId is on the area list: it has hit every party member at least once, so it is a raidwide, whatever the table holds for it. | beschrieben |
 | KindOf(uint) | = AttackTypeKind.IsPhysical(attackType) ? DamageKind.Physical : AttackTypeKind.IsMagic(attackType) ? DamageKind.Magical : DamageKind.Other | abgeleitet |
 | Later(FollowedCast, FollowedCast, DateTime) | Whether cast a ended its bar later before the hit than b; one whose bar has ended before one still running. | beschrieben |
@@ -3128,7 +3128,7 @@ The learned tankbuster table ( OtherConfiguration.TankbusterPotential): what a t
 | PredictedAimedShare(uint, IBattleChara, IBattleChara?) | The share of target's maximum HP a cast aimed at him, a member who is no tank, is expected to take: the figure of the table of aimed hits (the one under vulnerability when he carries one and it is known) times the mitigation standing now … | beschrieben |
 | PredictedShare(uint, IBattleChara, IBattleChara?, float) | The share of target's maximum HP the tankbuster is expected to take: its stored unmitigated figure (the one under vulnerability when the target carries one and it is known) times the mitigation standing now and still standing in horizon … | beschrieben |
 | Record(Lumina.Excel.Sheets.Action, IBattleChara, IBattleChara, float, List\<uint\>, bool, int, AbsorbedDamage.Hit?) | A hit from source reached target, a player, for share of the target's maximum HP; on the game thread, from the effect handler, for a hit of the enemy side but a raidwide's that MayCount let through, once per target of an effect set. | beschrieben |
-| SeriesSpan(uint) | The longest time from the first to the last hit of actionId's series on a tank, in seconds; zero for one hit or an action not measured. | beschrieben |
+| SeriesSpan(uint) | The longest time from the first to the last hit of actionId's series on a tank, in seconds; zero for one hit or an action not measured. | **verlässlich** |
 | StatusesOf(IBattleChara, float) | A status without an end stands at any horizon, one that has counted out at none. | beschrieben |
 | Store(Series) | A series that has ended: its sum and span into the table, as highest values, when nothing made it unfit (concept 13, A454). Stored once, when it ends: until then a later hit can still spoil it, and the table only rises. | beschrieben |
 | StoreAimedHit(Series, float, string) | A series on a member who is no tank, into the table of aimed hits (A540): the same figures, under the same rules. | beschrieben |
@@ -3177,7 +3177,7 @@ What the fight shows about a tank swap after a tankbuster on the player: whether
 | AddAbsorbedToLeastShare(uint, float, float) | Adds what a barrier took of the last hit of actionId, known only after its report. A part that belongs to an earlier hit of a series is left out: the least stays too low, and the barrier stays with the plan. | beschrieben |
 | AnnouncedTankbusterIn() | Seconds until the tankbuster BossModReborn announces next; float.MaxValue without one. | beschrieben |
 | AnyAttacking(IBattleChara) | True when a living enemy of the hostile list currently targets this character. | beschrieben |
-| AttackerOf(IBattleChara, IBattleChara, out bool) | The enemy attacking the holder: the player's own target when it is one of them, otherwise the only one. Several without the player's target among them leave it open - BossModReborn names no caster for its announcement. | beschrieben |
+| AttackerOf(IBattleChara, IBattleChara, out bool) | The enemy attacking the holder: the player's own target when it is one of them, otherwise the only one. Several without the player's target among them leave it open - BossModReborn names no caster for its announcement. | **verlässlich** |
 | DangerAt(IBattleChara, IBattleChara?, float) | Why the holder is in danger at the announced tankbuster, or empty. | beschrieben |
 | DangerOf(IBattleChara) | Returns why the player is in danger after a tankbuster - a vulnerability it left is still on him, or a repeat would kill him at his present HP and barrier - or an empty text when he is not. Needs a recorded tankbuster. | beschrieben |
 | DangerSource | The source of the last tankbuster on the player while the danger holds. | beschrieben |
@@ -3208,7 +3208,7 @@ What the fight shows about a tank swap after a tankbuster on the player: whether
 | TimeToTakeOver(uint, float) | Two GCDs before the cast of the tankbuster reckoned with: earlier the healing can still lift him over the line, and from the start of the cast its target is fixed. Without a cast time its start is unknown, and it is time at once. | beschrieben |
 | TraceHeld(string) | Writes why a danger has no receiver, once per tankbuster. | beschrieben |
 | TraceReclaimHeld(string) | Writes why the enemy is not yet taken back, once per reason and swap. | beschrieben |
-| Update() | Recomputes the danger and the receiver. Called once per framework cycle. | beschrieben |
+| Update() | Recomputes the danger and the receiver. Called once per framework cycle. | **verlässlich** |
 | UpdateReclaim(IBattleChara) | Decides whether the enemy handed to the co-tank may be taken back: after he took its tankbuster and the series is over, and not while an invulnerability covers him. | beschrieben |
 | UpdateTakeOver(IBattleChara) | The other side of a swap (concept 09, "Tankwechsel nach einem Tankbuster"): an enemy attacking another tank of the party is to be taken from him when he shirked to the player (D), or when BossModReborn announces the next tankbuster and he … | beschrieben |
 

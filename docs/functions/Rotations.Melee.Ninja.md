@@ -154,7 +154,7 @@ Rotation "Reborn". (abgeleitet)
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | Defines attack abilities to use during combat, overriding the base class implementation. | beschrieben |
-| BurstMedicineWindow | Under Ten Chi Jin the game lets only ninjutsu through. | beschrieben |
+| BurstMedicineWindow | True while the effect of Trick Attack or Kunai's Bane runs and no ninjutsu is being prepared, by mudra or under Ten Chi Jin, where the game lets only ninjutsu through; a Rabbit Medium counts as none. The tincture waits for this. | beschrieben |
 | CanPrepare(IBaseAction) | = action.IsEnabled && action.Info.EnoughLevelAndQuest() | abgeleitet |
 | ChoiceNinjutsu() | Logic for choosing which ninjutsu action to set up next, based on various game state conditions. | beschrieben |
 | ClearNinjutsu() | Clears the ninjutsu action aim, effectively resetting any planned ninjutsu action. | beschrieben |
@@ -233,7 +233,7 @@ The ninjutsu of a Three Mudra and the stock of Fuma Shuriken in PvP (concept 25,
 | HyoshoRanryuPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.HyoshoRanryuPvE | abgeleitet |
 | HyotonPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.HyotonPvE | abgeleitet |
 | InMug | Determines if Mug is in its effective period. | beschrieben |
-| InTrickAttack | Determines if Trick Attack is in its effective period. | beschrieben |
+| InTrickAttack | Determines if Trick Attack is in its effective period. | **verlässlich** |
 | IsBursting() | Returns true while InTrickAttack holds, the window after Trick Attack or Kunai's Bane; read by the phantom actions as the job's burst window. | beschrieben |
 | IsExecutingMudra | = StatusHelper.PlayerHasStatus(true, StatusID.Mudra) \|\| StatusHelper.PlayerHasStatus(true, StatusID.TenChiJin) | abgeleitet |
 | IsHidden | = StatusHelper.PlayerHasStatus(true, StatusID.Hidden) | abgeleitet |
@@ -312,7 +312,7 @@ The ninjutsu of a Three Mudra and the stock of Fuma Shuriken in PvP (concept 25,
 | RabbitMediumPvEActive | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.RabbitMediumPvE | abgeleitet |
 | RaijuStacks | Holds the remaining amount of Delirium stacks | beschrieben |
 | RaitonPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.RaitonPvE | abgeleitet |
-| ShadowWalkerNeeded | Do you need to prep or currently use shadowwalker | beschrieben |
+| ShadowWalkerNeeded | Do you need to prep or currently use shadowwalker | **verlässlich** |
 | SuitonPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.SuitonPvE | abgeleitet |
 | TenriJindoPvEReady | = Service.GetAdjustedActionId(ActionID.TenChiJinPvE) == ActionID.TenriJindoPvE && !HasTenChiJin | abgeleitet |
 | ZeshoMeppoPvEReady | = Service.GetAdjustedActionId(ActionID.BhavacakraPvE) == ActionID.ZeshoMeppoPvE | abgeleitet |

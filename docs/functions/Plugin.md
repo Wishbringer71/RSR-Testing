@@ -23,7 +23,7 @@ Stands for the plugin itself: Dalamud creates, loads and disposes it, and it own
 | DutyState\_DutyWiped(IDutyStateEventArgs) | Clears all combat records after a wipe; does nothing while the player is not available. | beschrieben |
 | FollowOccasions() | Lets each window tied to an occasion - the Crucible's team, shop, camp, route, treasure and spoils, and the Masked Carnivale's spell set - open or close itself by what is happening in the game. Called once per display update. | beschrieben |
 | HasOpenWindow() | Returns whether any window of the plugin's window system is open. | beschrieben |
-| LoadAsync(CancellationToken) | Loads the settings and the other stored lists, then starts all updaters, watchers and duty hooks on the game's thread and applies the current territory. | beschrieben |
+| LoadAsync(CancellationToken) | Loads the settings and the other stored lists, then starts all updaters, watchers and duty hooks on the game's thread and applies the current territory. | **verlässlich** |
 | Name | = "Rotation Solver Reborn" | abgeleitet |
 | OnActivePluginsChanged(IActivePluginsChangedEventArgs) | Removes the temporary setting overrides another plugin held when that plugin is unloaded. | beschrieben |
 | OnDraw() | Draws the plugin's windows each frame and restores minimised ones that were asked for. Draws nothing while the game UI is hidden, and stops shortly after the last window has closed. | beschrieben |

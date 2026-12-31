@@ -71,9 +71,9 @@ internal static class RaiseProtection
 	}
 
 	/// <summary>
-	/// The first announced hit on the player that lands after <paramref name="remaining"/> seconds: a cast at him or
-	/// reaching him that ends later, or a BossModReborn raidwide or tankbuster on him predicted later but within the
-	/// window the caller reads for it. Null when none.
+	/// Returns an announced hit on the player that lands after remaining seconds: the first such cast in the casters'
+	/// order, else a BossModReborn raidwide, else its tankbuster, these two only within the window given. Not always
+	/// the earliest: a cast goes before a sooner raidwide. Null when none.
 	/// </summary>
 	internal static AnnouncedHitOnPlayer? FirstAfter(float remaining, float raidwideWindow, float tankbusterWindow)
 	{

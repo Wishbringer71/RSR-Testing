@@ -60,7 +60,7 @@ A reason for two readers: English in the log ( ToString), the language of the in
 | Raw(string) | A text without a translation: a name, a separator. | beschrieben |
 | Say(string, object?\[\]?) | = sentence.Length == 0 ? None : new(\[(sentence, values, null)\]) | abgeleitet |
 | Shown | The text in the language of the interface. | beschrieben |
-| ToString() | The text in English. | beschrieben |
+| ToString() | The text in English. | **verlässlich** |
 | Write(bool) | Joins the parts of the phrase into one text: with shown in the interface language with client names, otherwise in English. Values are put into the placeholders; phrases among them are translated along. | beschrieben |
 
 ## PhraseHandler

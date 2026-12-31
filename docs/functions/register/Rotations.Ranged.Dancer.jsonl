@@ -58,7 +58,7 @@
 {"k":"DNC_Reborn.UseStandardStep(out IAction)","c":"2dabc04bc5c0","t":"917e7c28700e","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DancerRotation","c":"875020500cca","x":"Base class of all Dancer rotations: dance steps, Esprit and Feathers gauge, dance partner, status and ready checks, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"DancerRotation.AnotherTechnicalFinishOutlastsTheDance","c":"bd24cb054112","t":"aeec52beefc3","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DancerRotation.CurrentDancePartner","c":"ebef8c50009a","x":"Returns the party member who carries the player's own Dance Partner status; null without Closed Position or when nobody in the party has it.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"DancerRotation.CurrentDancePartner","c":"ebef8c50009a","x":"Returns the party member who carries the player's own Dance Partner status; null without Closed Position or when nobody in the party has it.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DancerRotation.DanceFinishGCD(out IAction?, bool)","c":"1cc59e6bf40f","t":"b62cf35461d5","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DancerRotation.DancePartnerNeedsChange(string)","c":"2d25e4eeac03","t":"6c74d983ae33","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DancerRotation.DancePartnerRank(IBattleChara)","c":"55ec99541dc8","t":"8a7e76680919","w":"-","s":"2026-12-31T18:21Z","v":[]}
@@ -75,7 +75,7 @@
 {"k":"DancerRotation.HasHoningDance","c":"aa06d83270fb","t":"2ef0a7826542","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DancerRotation.HasLastDance","c":"e2d26d453425","t":"e9f446e7da85","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DancerRotation.HasSilkenFlow","c":"3a290cae1890","t":"621b905eb0a8","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DancerRotation.HasSilkenSymmetry","c":"33d2425c7727","t":"b747db5224a1","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DancerRotation.HasSilkenSymmetry","c":"33d2425c7727","t":"b747db5224a1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DancerRotation.HasStandardFinish","c":"5f93bfdc8e18","t":"75682e4ccbe0","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DancerRotation.HasStandardStep","c":"5dc3c9ccacf4","t":"4fd9fd6cefa8","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DancerRotation.HasTechnicalFinish","c":"d854e84017fb","t":"238890c9fc7a","w":"-","s":"2026-12-31T18:21Z","v":[]}

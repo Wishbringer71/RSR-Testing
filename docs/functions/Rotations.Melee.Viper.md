@@ -54,7 +54,7 @@ Snake Scales, Backlash and Rattling Coil in PvP (concept 25, "PvP: Jobs", A1499)
 | HindstingStrikePvEReady | = Service.GetAdjustedActionId(ActionID.SteelFangsPvE) == ActionID.HindstingStrikePvE | abgeleitet |
 | HunterOrSwiftEndsFirst | Returns which status will end first when both Hunters Instinct and Swiftscaled are active. Returns "Hunter" if Hunters Instinct ends first, "Swift" if Swiftscaled ends first, or null if not both are active. | beschrieben |
 | HuntersBitePvEReady | = Service.GetAdjustedActionId(ActionID.SteelMawPvE) == ActionID.HuntersBitePvE | abgeleitet |
-| HuntersCoilOnly | Indicates that the player has Dread Combo active and only HuntersCoil available. | beschrieben |
+| HuntersCoilOnly | True while the Dread Combo gauge reads 3, after Swiftskin's Coil, with only Hunter's Coil left, and also at 7, the first generation under Reawaken: HasFlag tests bits of a value that counts up. | beschrieben |
 | HuntersDenOnly | Indicates that the player has Pit Combo active and only HuntersDen available. | beschrieben |
 | HuntersStingPvEReady | = Service.GetAdjustedActionId(ActionID.SteelFangsPvE) == ActionID.HuntersStingPvE | abgeleitet |
 | HuntersTime | Time left on Hunters Instinct. | beschrieben |
@@ -151,7 +151,7 @@ Snake Scales, Backlash and Rattling Coil in PvP (concept 25, "PvP: Jobs", A1499)
 | ReavingMawPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingMawPvE) == ActionID.ReavingMawPvE | abgeleitet |
 | SecondGenReady | = (byte)JobGauge.DreadCombo == 8 | abgeleitet |
 | SecondLegacyReady | Indicates if base Second Legacy oGCD is ready. | beschrieben |
-| SerpentCombo | Gets current ability for Serpent's Tail. NONE = 0, DEATHRATTLE = 1, LASTLASH = 2, FIRSTLEGACY = 3, SECONDLEGACY = 4, THIRDLEGACY = 5, FOURTHLEGACY = 6, TWINSREADY = 7, THRESHREADY = 8, UNCOILEDREADY = 9 | beschrieben |
+| SerpentCombo | Gets current ability for Serpent's Tail. NONE = 0, DEATHRATTLE = 1, LASTLASH = 2, FIRSTLEGACY = 3, SECONDLEGACY = 4, THIRDLEGACY = 5, FOURTHLEGACY = 6, TWINSREADY = 7, THRESHREADY = 8, UNCOILEDREADY = 9 | **verlässlich** |
 | SerpentComboByte | = (byte)JobGauge.SerpentCombo | abgeleitet |
 | SerpentOffering | Gets Serpent Offering stacks and gauge. | beschrieben |
 | SnakeScalesPays() | Snake Scales halves the damage and strikes back around the player, and holds him in place for its 4 s: it goes while an enemy has him as his target and one stands where Backlash lands, or - with Guard gone - when his HP fall that far … | beschrieben |

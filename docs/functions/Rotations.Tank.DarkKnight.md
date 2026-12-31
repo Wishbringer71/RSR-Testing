@@ -98,7 +98,7 @@ Salted Earth and Impalement in PvP (concept 25, "PvP: Jobs", A1506). (beschriebe
 | HasDarkArts | = JobGauge.HasDarkArts | abgeleitet |
 | HasDarkArtsPvP | = Player != null && StatusHelper.PlayerHasStatus(true, StatusID.DarkArts\_3034) | abgeleitet |
 | HasDelirium | = DeliriumStacks \> 0 | abgeleitet |
-| ImpalementPays(out IAction?) | Impalement goes where the healing it absorbs fits. Under Blackblood only in the critical class: each GCD in between moves Torcleaver towards the end of the status. | beschrieben |
+| ImpalementPays(out IAction?) | Impalement goes where the healing it absorbs fits. Under Blackblood only in the critical class: each GCD in between moves Torcleaver towards the end of the status. | **verlässlich** |
 | ImpalementReady | = Service.GetAdjustedActionId(ActionID.QuietusPvE) == ActionID.ImpalementPvE | abgeleitet |
 | Invulnerability | = LivingDeadPvE | abgeleitet |
 | IsBursting() | Returns true while Darkside has time left, which is most of a fight rather than a burst window; read by the phantom actions. | beschrieben |
@@ -149,7 +149,7 @@ Salted Earth and Impalement in PvP (concept 25, "PvP: Jobs", A1506). (beschriebe
 | ModifyUnleashPvE(ref ActionSetting) | Settings of the action UnleashPvE: sets CreateConfig. | abgeleitet |
 | ModifyUnmendPvE(ref ActionSetting) | Settings of the action UnmendPvE: sets ActionCheck. | abgeleitet |
 | NoRoomForAreaCombo | Every stack of Delirium is one step of its chain or one free Bloodspiller. | beschrieben |
-| ProvokeGCD(out IAction?) | Concept 02, "Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt" (A1035). | beschrieben |
+| ProvokeGCD(out IAction?) | Offers Unmend on an enemy that attacks a party member who is no tank, while Provoke does not come back within this GCD, and returns whether it can be used. | beschrieben |
 | SaltAndDarknessPvPReady | = Service.GetAdjustedActionId(ActionID.SaltedEarthPvP) == ActionID.SaltAndDarknessPvP | abgeleitet |
 | SaltedEarthDraws | Salted Earth draws in who stands within its radius: one enemy there is enough, he need not be in melee reach already. | beschrieben |
 | ScarletDeliriumPvPReady | = Service.GetAdjustedActionId(ActionID.SouleaterPvP) == ActionID.ScarletDeliriumPvP | abgeleitet |

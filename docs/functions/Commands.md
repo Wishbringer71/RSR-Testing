@@ -26,7 +26,7 @@ Handles the plugin's chat commands and what they set off: switching state and sp
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddTargetingType(string?) | Appends the named targeting type to the list, unless it is already in it, and reports either to chat; an unknown name gives a chat error. Saving is left to the caller. | beschrieben |
+| AddTargetingType(string?) | Appends the named targeting type to the list, unless it is already in it, and reports either to chat; an unknown name gives a chat error. Saving is left to the caller. | **verlässlich** |
 | AdjustStateType(StateCommandType, ref int) | Returns the state a command really leads to while RSR runs: Off in a duty replay, for PvP already on, or where ToggleManual or ToggleAuto turns a repeated command off. | beschrieben |
 | AnyInCombatOrTargeted(List\<IBattleChara\>, HashSet\<ulong\>) | True when any of the members is in combat or has its id in the given set of targeted ids; null members are skipped. | beschrieben |
 | ApplyState(StateCommandType, JobRole, TargetingType?, IpcStateOverrides?) | Sets every state flag in DataCenter, the targeting override (lowest HP for PvP), the IPC overrides and the state text, then reports to chat and toast. | beschrieben |

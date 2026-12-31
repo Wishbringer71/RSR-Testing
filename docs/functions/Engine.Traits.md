@@ -8,7 +8,7 @@ Passive Verbesserungen eines Jobs und ihre Stufe.
 
 ## BaseTrait
 
-Represents a base trait with various properties and methods. (beschrieben)
+Represents a base trait with various properties and methods. (**verlässlich**)
 
 [BaseTrait.cs](../../RotationSolver/Engine/Traits/BaseTrait.cs)
 

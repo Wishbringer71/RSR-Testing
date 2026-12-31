@@ -71,7 +71,7 @@ The fork's learned tables in the list window, one tab per store: the value the r
 | DotOrigin(int, string, string?) | Marks a figure learned in an earlier game version than the running one (A1043); nothing while that cannot be read. | beschrieben |
 | DotTab(string?) | Builds the tab of damage over time measured on the party, per area and status: ticks and their strength, seen ends and the lifetime in seconds. Shows this game version's figures, or an earlier version's marked as such. | beschrieben |
 | DrawAbout() | Draws the About page: the intro card with warning, tutorial, changelog, Discord and Ko-fi buttons and the click count, then the sections for supporters, commands, compatibility and links. | beschrieben |
-| DrawAboutCompatibility() | Draws a card for every plugin known to conflict, whether it is installed or not, with its icon linking to its page, its load state, the kinds of conflict and a note on them. | beschrieben |
+| DrawAboutCompatibility() | Draws a card for every plugin known to conflict, whether it is installed or not, with its icon linking to its page, its load state, the kinds of conflict and a note on them. | **verlässlich** |
 | DrawAboutLinks() | Draws the buttons that open the config folder in Explorer, the GitHub page, Discord and Ko-fi. | beschrieben |
 | DrawAboutMacros() | Draws the chat commands for state, windows and timed special actions with their explanations; each is a button that runs the command. LimitBreak and Intercepting are not listed. | beschrieben |
 | DrawAboutSettingsCommands() | Draws two lines that explain the settings commands and where to find the command of a setting; it lists no commands itself. | beschrieben |
@@ -208,13 +208,13 @@ The fork's learned tables in the list window, one tab per store: the value the r
 | SleepLimitTab(string?) | Builds the tab of how many sleeps an enemy kind takes in a fight before it resists: the stored limit, the one that applies now (possibly borrowed from another kind) and the state of the lock. | beschrieben |
 | SleepOutcomeTab(string?) | Builds the tab of what sleeps did to enemy casts: how often an action was stopped, how often it went off anyway, and whether it counts as one that a sleep does not stop. | beschrieben |
 | Sort(List\<string\[\]\>) | = rows.Sort((a, b) =\> string.CompareOrdinal(a\[0\], b\[0\])) | abgeleitet |
-| SourceCells(uint) | Who used an enemy action last, and where; "-" until it comes again after a table from before A1350. | beschrieben |
+| SourceCells(uint) | Who used an enemy action last, and where; "-" until it comes again after a table from before A1350. | **verlässlich** |
 | SourceColumns | Enemy and area stand after the action in every tab of enemy actions (A1350). | beschrieben |
 | StatusLabel(uint) | Returns a status as "name (id)" in the client's language, or "#id" when the sheet has no name. Names are cached. | beschrieben |
 | StatusPopUp(string, Status\[\], ref string, Action\<Status\>, uint, float) | Draws the popup for choosing a status by name or id, sorted by how well it matches; the chosen one goes to the callback and the popup closes. Shows no icons until something is typed. One shared result cache serves all callers. | beschrieben |
 | SupportsSearch | = true | abgeleitet |
 | TankbusterTab(string?) | Builds the tab of learned tankbusters: per action the share of maximum HP unmitigated and under a vulnerability debuff, the span of a hit series in seconds, and its state, with a note when the action is also in the AoE list. | beschrieben |
-| ToCommandStr(OtherCommandType, string, string) | Builds the chat command line for a setting: plugin command, command type, name and, if given, an extra value, separated by spaces. | beschrieben |
+| ToCommandStr(OtherCommandType, string, string) | Builds the chat command line for a setting: plugin command, command type, name and, if given, an extra value, separated by spaces. | **verlässlich** |
 | WindowActions | = \_windowActions | abgeleitet |
 
 ## MainWindow.DiagInfo

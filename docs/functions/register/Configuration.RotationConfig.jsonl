@@ -8,21 +8,21 @@
 {"k":"IRotationConfig.Type","c":"6aaed18fcf56","t":"e163dc935a6c","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IRotationConfig.Value","c":"7ceb5594c8b2","t":"70d77a9b648d","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"IRotationConfigSet","c":"eb85419d8de1","t":"9c007055c904","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"IRotationConfigSet.Configs","c":"4f2be028a87b","t":"ef892d0e0d4f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IRotationConfigSet.Configs","c":"4f2be028a87b","t":"ef892d0e0d4f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"RotationConfigBase","c":"3e7516fb9a54","t":"df3a81577a7a","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"RotationConfigBase.AppliedValue","c":"e2596e80a2ca","t":"5974da7672a4","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigBase.ChangeType(string, Type)","c":"d262ca04b624","x":"Converts the stored text to the option's type; enums by member name or description, numbers with a decimal point in the invariant or the local format. Throws when the text does not fit.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"RotationConfigBase.ChangeType(string, Type)","c":"d262ca04b624","x":"Converts the stored text to the option's type; enums by member name or description, numbers with a decimal point in the invariant or the local format. Throws when the text does not fit.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"RotationConfigBase.DisplayName","c":"3751ce53d32b","t":"e1dc327e7441","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"RotationConfigBase.DoCommand(IRotationConfigSet, string)","c":"a11badcb044b","t":"1999b6c26790","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"RotationConfigBase.FormerValue()","c":"95d2b2e7b01e","t":"d5d2eb7f3980","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"RotationConfigBase.GetDutyConfigKey(DutyRotation)","c":"3e22f04df3ef","x":"Returns the full type name of the duty rotation, the key its settings are stored under.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RotationConfigBase.IsCommandFor(string, string?)","c":"b6598345254f","x":"True when the command text starts with exactly this option name, followed by white space or the end; case matters.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RotationConfigBase.OwnChoiceKey()","c":"cce5256e3b53","t":"12a06399941f","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"RotationConfigBase.ReportUnusableStoredValue(string)","c":"a16f48250234","t":"f069e3db93b7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationConfigBase.ReportUnusableStoredValue(string)","c":"a16f48250234","t":"f069e3db93b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"RotationConfigBase.RotationConfigBase(DutyRotation, PropertyInfo)","c":"10bc851a554f","x":"Reads name, default and display data of a duty rotation's option from its property and attribute, and applies the value stored under the rotation's present name. The property's value at this moment becomes the default.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RotationConfigBase.RotationConfigBase(ICustomRotation, PropertyInfo)","c":"84880116c72d","t":"560a1bd6d8c8","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"RotationConfigBase.RunsInPvP(ICustomRotation)","c":"9100fffbc29d","t":"a0f6250a9e76","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RotationConfigBase.SetValue(string)","c":"b154d8bcac71","x":"Sets the option on the rotation instance from its text, without storing it. An enum text that names no member, or one that cannot be converted, applies the default instead and is logged or traced.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"RotationConfigBase.SetValue(string)","c":"b154d8bcac71","x":"Sets the option on the rotation instance from its text, without storing it. An enum text that names no member, or one that cannot be converted, applies the default instead and is logged or traced.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"RotationConfigBase.ToString()","c":"6aa5e3c6a2c7","t":"9181983da025","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"RotationConfigBase.Translated(PropertyInfo, string, string)","c":"cdaca6697da7","t":"fdf1a6c90bd2","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"RotationConfigBase.TryParseEnum(string, Type, out object?)","c":"06d9c91acfc0","t":"d4bf17b6305b","w":"-","s":"2026-12-31T18:21Z","v":[]}

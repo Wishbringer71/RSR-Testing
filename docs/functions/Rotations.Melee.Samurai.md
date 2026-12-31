@@ -56,7 +56,7 @@ One of Hagakure, Setsugekka. (abgeleitet)
 
 ## SamuraiRotation
 
-Base class of all Samurai rotations: Sen, Kenki and Kaeshi gauge, buff times, ready checks, and the settings of every PvE and PvP action of the job. (beschrieben)
+Base class of all Samurai rotations: Sen, Kenki and Kaeshi gauge, buff times, ready checks, and the settings of every PvE and PvP action of the job. (**verlässlich**)
 
 [SamuraiRotation.PvP.cs](../../RotationSolver/Rotations/Melee/Samurai/SamuraiRotation.PvP.cs) · [SamuraiRotation.cs](../../RotationSolver/Rotations/Melee/Samurai/SamuraiRotation.cs)
 

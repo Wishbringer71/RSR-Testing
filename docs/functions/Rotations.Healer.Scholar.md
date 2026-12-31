@@ -231,7 +231,7 @@ Rotation "Reborn". (abgeleitet)
 | AttackAbility(IAction, out IAction?) | Asks in this order: BanefulImpactionPvE, ChainStratagemPvE, DissipationPvE, EnergyDrainPvE, AetherflowPvE, base.AttackAbility(). | abgeleitet |
 | BallparkAllows(IBattleChara?, float) | The ballpark estimate stands in only while no time to kill is measured for the target; a measured one the targeting already weighs against the action's own time to kill (A387). | beschrieben |
 | BanefulImpactionDue | A damage over time keeps the buffs it was applied under, so Baneful Impaction waits for the raid buffs this party has - no longer than the own Chain Stratagem lasts, and not on a target that falls before Impact Imminent ends (concept 01 … | beschrieben |
-| BurstMedicineWindow | A Chain Stratagem due in the same weave goes first: the party's buff does not wait for the own tincture. | beschrieben |
+| BurstMedicineWindow | A Chain Stratagem due in the same weave goes first: the party's buff does not wait for the own tincture. | **verlässlich** |
 | CanHealAreaSpell | = base.CanHealAreaSpell && GcdHealsAllowed(GCDHeal) | abgeleitet |
 | CanHealSingleSpell | = base.CanHealSingleSpell && GcdHealsAllowed(GCDHeal) | abgeleitet |
 | CountDownAction(float) | Picks the pre-pull action: the fairy first, then by the seconds left Recitation, Adloquium on a tank and Deployment Tactics, the tincture, and Ruin so that it lands at the pull. Falls back to the base countdown. | beschrieben |

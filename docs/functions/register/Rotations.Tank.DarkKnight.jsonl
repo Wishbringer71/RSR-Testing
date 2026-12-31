@@ -43,9 +43,9 @@
 {"k":"DarkKnightRotation.DeliriumComboStep","c":"67421b5ae107","t":"4b749c6ce607","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DarkKnightRotation.DeliriumStacks","c":"73013aff7d00","t":"6d2bd3644977","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DarkKnightRotation.DisplayBaseStatus()","c":"51609dc6e019","x":"Draws the Dark Knight's debug lines: Delirium and Blood Weapon stacks, Darkside and shadow time, Blood, Dark Arts and the Delirium combo step.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"DarkKnightRotation.ImpalementPays(out IAction?)","c":"e3a1eb022c2a","t":"ba43ad737c80","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DarkKnightRotation.ImpalementPays(out IAction?)","c":"e3a1eb022c2a","t":"ba43ad737c80","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DarkKnightRotation.IsBursting()","c":"f60dadf742de","x":"Returns true while Darkside has time left, which is most of a fight rather than a burst window; read by the phantom actions.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"DarkKnightRotation.LowDeliriumStacks","c":"dfa57fcc2393","t":"6d2bd3644977","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"DarkKnightRotation.NoRoomForAreaCombo","c":"d0ff56dddef9","t":"f13084e9314b","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"DarkKnightRotation.ProvokeGCD(out IAction?)","c":"73723104d1d3","t":"f20f2d95bcde","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DarkKnightRotation.ProvokeGCD(out IAction?)","c":"73723104d1d3","t":"732c9d958c5e","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"DarkKnightRotation.SaltedEarthDraws","c":"02acd97fc344","t":"f981aad3c02f","w":"-","s":"2026-12-31T18:21Z","v":[]}

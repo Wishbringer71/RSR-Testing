@@ -39,7 +39,7 @@ Base of the getters that export the Action sheet. Drops nameless and non-ASCII r
 |---|---|---|
 | AddToList(Action) | Determines whether the specified action should be added to the list. True if the action should be added; otherwise, false. | beschrieben |
 | BeforeCreating() | Called before creating the list of items. | beschrieben |
-| GetDesc(Action) | Gets the description of the specified action. The description of the action. | beschrieben |
+| GetDesc(Action) | Returns the action's description from the transient sheet as an XML documentation fragment: sanitized, each line wrapped in para tags and prefixed as a doc comment; an empty para element when the action has no row. | beschrieben |
 | GetName(Action) | Gets the name of the specified action. The name of the action. | beschrieben |
 | IsJobCompatible(ClassJobCategory, string) | Checks if a job is compatible with a class job category. True if compatible; otherwise, false. | beschrieben |
 | IsNonCombatJobCompatible(ClassJobCategory, string) | True when the class/job category includes the crafter or gatherer given by its English three-letter abbreviation; false for every other abbreviation, combat jobs included. | beschrieben |

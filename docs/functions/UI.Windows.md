@@ -70,7 +70,7 @@ Holds the update notes and credits read from the plugin's embedded JSON files, w
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| ChangelogData(ChangelogFile, CreditsFile) | Stores the two parsed files; only Load and Empty create instances. | beschrieben |
+| ChangelogData(ChangelogFile, CreditsFile) | Stores the two parsed files; only Load and Empty create instances. | **verlässlich** |
 | Load() | Reads update notes and credits from the embedded resources and resolves versions and icons; a missing or unreadable file counts as empty. | beschrieben |
 | ParseIcon(string?) | = !string.IsNullOrWhiteSpace(name) && Enum.TryParse\<FontAwesomeIcon\>(name, true, out var icon) ? icon : FontAwesomeIcon.None | abgeleitet |
 | ParseVersion(string?) | Parses a version text, a leading v allowed; null if it is empty or not a version number. | beschrieben |
@@ -253,7 +253,7 @@ The guided tour shown on the first start and from the About page: a list of step
 | DrawMacrosStep() | Draws the macro step: the starter macros with copy buttons and a list of commands; clicking a command copies it. | beschrieben |
 | DrawModes() | Draws the step on RSR's modes: the live state, what Auto, Manual, Target Only and Off do, and the ways to switch, with a button that opens the state window. | beschrieben |
 | DrawNote(string) | Draws an info banner with a light bulb and a small gap below; its id comes from the text, so the same note must not appear twice on a page. | beschrieben |
-| DrawOverlaysStep() | Draws the step on overlays, with switches for the control, next action and timeline windows, their hiding outside of combat areas, and teaching mode. | beschrieben |
+| DrawOverlaysStep() | Draws the step on overlays, with switches for the control, next action and timeline windows, their hiding outside of combat areas, and teaching mode. | **verlässlich** |
 | DrawPage(float) | Draws the current step in its scrollable area: header, then the step's own content, faded and slid in for a moment after a change. | beschrieben |
 | DrawPracticePopup(in M3RowInfo, string, string, Action) | Adds an imitation of the real settings' right-click menu to a practice row: "Execute" only resets the practice value, "Copy" copies a command that has no effect. | beschrieben |
 | DrawPracticeSettings() | Draws a toggle and a slider to practise on, right-click menu included; they change nothing in RSR and are kept only until the plugin is unloaded. | beschrieben |
@@ -312,7 +312,7 @@ A ready-made chat macro offered on the Macros step: title, description, icon and
 
 ## FirstStartTutorialWindow.Step
 
-One page of the tour: title, icon, chapter, summary, the method that draws its content and optional links into the settings window. (beschrieben)
+One page of the tour: title, icon, chapter, summary, the method that draws its content and optional links into the settings window. (**verlässlich**)
 
 [FirstStartTutorialWindow.cs](../../RotationSolver/UI/Windows/FirstStartTutorialWindow.cs)
 
@@ -345,7 +345,7 @@ Main control window: state and AoE switches, next actions, GCD progress, burst a
 | DrawSpecials(float) | Draws the special buttons by group at ControlWindowSpecialsScale, with as many columns as fit (one to MaxTileColumns) and buttons stretched to at most one and a half times their size. | beschrieben |
 | DrawSpecialTile(in SpecialTile, ICustomRotation?, Vector2) | Draws one special button with its icons, the seconds left while its command runs and a tooltip naming the GCD and ability it would use; a click sends the command as a chat command. The End button is disabled while no special command runs. | beschrieben |
 | DrawStatus(float) | Draws the status pane: next GCD and, if different, next ability as clickable icons, the GCD progress bar with time, the mode chips and the status lines. | beschrieben |
-| DrawStatusLines(float) | Draws the hostile-target mode in effect, marked as IPC when another plugin overrides it, and the current AutoStatus flags; labels go above the values when the width is too small. | beschrieben |
+| DrawStatusLines(float) | Draws the hostile-target mode in effect, marked as IPC when another plugin overrides it, and the current AutoStatus flags; labels go above the values when the width is too small. | **verlässlich** |
 | DrawTargetingMenu() | Draws the popup listing the configured TargetingTypes and applies the chosen one through SetTargetingIndex. No entry is marked while a targeting override is active. | beschrieben |
 | DrawTileIcons(ImDrawListPtr, FontAwesomeIcon, IAction?, IAction?, Vector2, Vector2, Vector4, float) | Draws the action icons of a special button bottom-aligned and centred: GCD and ability, only the one that has a texture, or the fallback glyph in a tinted circle when neither has. | beschrieben |
 | DrawWindowBar() | Draws the window's action bar and handles its clicks: toggles the specials pane, opens the settings, unpins, ends click-through, opens the options popup. Closing turns ShowControlWindow off and saves the settings. | beschrieben |
@@ -366,7 +366,7 @@ Main control window: state and AoE switches, next actions, GCD progress, burst a
 | PostDrawThemed() | Pops the fold's style, updates the fade suppression from the fold state and lets the base class pop its colours. | beschrieben |
 | PreDrawThemed() | Sets flags (pinned, click-through), size and size limits for the coming frame: height locked to the content measured last frame, width taken from a pending specials switch. | beschrieben |
 | PushSpecialsScale() | = M3.PushWindowScale(Service.Config.ControlWindowSpecialsScale) | abgeleitet |
-| SetState(int) | Switches RSR to Auto (0), Manual (1) or Off (any other index). If that state really became active and its link is on, sets AoEType to the linked value and saves. | beschrieben |
+| SetState(int) | Switches RSR to Auto (0), Manual (1) or Off (any other index). If that state really became active and its link is on, sets AoEType to the linked value and saves. | **verlässlich** |
 | SettingsAction | = \_settingsActionPerLanguage.Value | abgeleitet |
 | ShowSpecialsAction | = \_showSpecialsActionPerLanguage.Value | abgeleitet |
 | SmallSwitchWidth(ReadOnlySpan\<M3Segment\>) | Returns the width in pixels the state and AoE switches need in the small label font without icons, sized for the widest label of both. | beschrieben |
@@ -426,7 +426,7 @@ Small info window that shows the action press RSR last intercepted until RSR has
 | Draw() | Draws the title and the icon of DataCenter.CurrentInterceptedAction, which can be clicked to use or queue the action, or a hint when there is none; first keeps a locked window on screen. | beschrieben |
 | InterceptedActionWindow() | RespectCloseHotkey = false; | abgeleitet |
 | PostDraw() | Pops the style and font pushed by PreDraw. | beschrieben |
-| PreDraw() | Pushes font, background colour and border style and sets the window flags from IsInfoWindowNoInputs and IsInfoWindowNoMove. | beschrieben |
+| PreDraw() | Pushes font, background colour and border style and sets the window flags from IsInfoWindowNoInputs and IsInfoWindowNoMove. | **verlässlich** |
 
 ## LockedWindow
 
@@ -506,7 +506,7 @@ The one frame of RSR's recommendation windows (Crucible team, shop, treasure, sp
 | List(string, int) | A816: a list of count items, spread top to bottom over the columns chosen for the window; call ListScope.Item before each item and dispose the scope after the last. | beschrieben |
 | ListWidth(int, float) | The lists' width with this many columns of this width each. | beschrieben |
 | NextCell() | The next column of a list: its text wraps at the column's edge. | beschrieben |
-| Note(string) | A reason, a basis or a status, in the muted role; right under the line it explains. | beschrieben |
+| Note(string) | A reason, a basis or a status, in the muted role; right under the line it explains. | **verlässlich** |
 | OnClose() | A896: a close by the player goes into the trace, so an upload tells it from a window that never showed. | beschrieben |
 | PostDraw() | Pops the theme pushed by PreDraw. | beschrieben |
 | PreDraw() | Pushes the compact theme and sets size, position, limits and column count from what the last frame measured. | beschrieben |
@@ -551,7 +551,7 @@ Compact window with a switch for Auto, Manual and Off; while Manual is on, a tab
 | BackgroundBlur | { get =\> \_backgroundBlur; set =\> \_backgroundBlur = value; } | abgeleitet |
 | Brand | = M3Brand.For("RSR - Autorotation") | abgeleitet |
 | CurrentIndex() | = !DataCenter.State ? 2 : DataCenter.IsManual ? 1 : 0 | abgeleitet |
-| Draw() | Draws blur, content, window bar and options popup and handles the bar: settings, unpin, end of click-through, close, which also turns the setting off. | beschrieben |
+| Draw() | Draws blur, content, window bar and options popup and handles the bar: settings, unpin, end of click-through, close, which also turns the setting off. | **verlässlich** |
 | DrawCheck(Vector2, float, uint, float) | Draws a check mark of the given size in pixels around the centre. | beschrieben |
 | DrawConditions() | = MajorUpdater.IsValid && base.DrawConditions() | abgeleitet |
 | DrawContent() | Draws header and switch and records the minimum width and the height without the AoE tab, which constrain the window in the next frame. | beschrieben |

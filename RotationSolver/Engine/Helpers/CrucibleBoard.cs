@@ -2754,6 +2754,11 @@ internal static partial class CrucibleBoard
 
 	// A678: whether this hit came converted by the tome RSR took - in the tome's kind while its action has the other -, and
 	// if so its gain over the same action in its own kind on the same enemy kind, the same weakness counted on both sides.
+	/// <summary>
+	/// True when this hit came converted by the tome RSR took, in the tome's kind while its action has the other. Then
+	/// stores, where a comparison exists, its gain per potency over the same action in its own kind on enemies of the
+	/// same resistance, the same weakness counted on both sides; traces the first one.
+	/// </summary>
 	private static bool MeasureTome(Lumina.Excel.Sheets.Action action, IBattleChara target, EffectEntry entry, uint amount,
 		HashSet<uint> elements)
 	{

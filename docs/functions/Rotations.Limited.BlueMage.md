@@ -287,7 +287,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | Role | Gets the job role based on the current Aetheric Mimicry status. | beschrieben |
 | ShiftCarnivaleStage(int) | The window's buttons: another stage than the one read from the briefing. | beschrieben |
 | SpellName(uint, uint) | Returns the spell's name from the game sheet, or "spell" with its book number when it has none. | beschrieben |
-| SpellOf(uint) | Spellbook number -\> action, through AozActionTransient (Number) and AozAction (Action), which share their rows. | beschrieben |
+| SpellOf(uint) | Spellbook number -\> action, through AozActionTransient (Number) and AozAction (Action), which share their rows. | **verlässlich** |
 | SpellTime(IBaseAction) | The time a spell takes of the player's: its cast, or the GCD where that is longer. | beschrieben |
 | SpickAndSpanMaxStacks | The most stacks of Spick-and-span the Status sheet allows, 0 without a row (Deep Clean then never goes). | beschrieben |
 | StageEnemies(int) | The enemies of each act of a Masked Carnivale stage, from the sheets (concept 22, "Die Gegner einer Stufe stehen in den Blättern", A627, A647): the AOZContent row whose Order is the stage names per act a fight type and a row - fight type 1 … | beschrieben |

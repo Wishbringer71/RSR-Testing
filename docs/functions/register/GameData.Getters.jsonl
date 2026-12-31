@@ -11,7 +11,7 @@
 {"k":"GameData:ExcelRowGetter`1.GetCode()","c":"cba13bce6e07","t":"b236f151ded7","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"GameData:ExcelRowGetter`1.ToCode(T)","c":"d8248700bcec","t":"a5655cac68cf","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"GameData:ItemGetter","c":"194bbd06349b","x":"Emits the items of one item search category (43) and three fixed filter groups as lazily created IBaseItem properties for the generated CustomRotation class and collects their names in AddedNames for the AllItems array.","w":"writer-01-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"GameData:ItemGetter.AddToList(Item)","c":"00e52975e6cd","t":"8b527e7badeb","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GameData:ItemGetter.AddToList(Item)","c":"00e52975e6cd","t":"8b527e7badeb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"GameData:ItemGetter.BeforeCreating()","c":"2ece7c885098","t":"5a7eb1b125bf","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"GameData:ItemGetter.ToCode(Item)","c":"347204d7ec1d","t":"3c7bcbee83c6","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"GameData:RotationGetter","c":"23a45ac91dbc","x":"Builds the generated abstract rotation class of one job: namespace, Jobs attribute, job gauge, actions, PvE and PvP limit breaks and traits.","w":"writer-01-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

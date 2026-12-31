@@ -199,12 +199,12 @@ Base of the Pictomancer rotations: exposes paint, palette, canvas and creature f
 | HammerBrushPvEReady | = Service.GetAdjustedActionId(ActionID.HammerStampPvE) == ActionID.HammerBrushPvE | abgeleitet |
 | HammerMotifPvEReady | = Service.GetAdjustedActionId(ActionID.WeaponMotifPvE) == ActionID.HammerMotifPvE | abgeleitet |
 | HammerStacks | Holds the remaining amount of HammerTime stacks | beschrieben |
-| HasAetherhues | Indicates if the player has Aetherhues. | beschrieben |
+| HasAetherhues | Indicates if the player has Aetherhues. | **verlässlich** |
 | HasAetherhues2 | Indicates if the player has Aetherhues II. | beschrieben |
 | HasHammerTime | Indicates if the player has Hammer Time. | beschrieben |
 | HasHyperphantasia | Indicates if the player has Hyperphantasia. | beschrieben |
 | HasMonochromeTones | Indicates if the player has Monochrome Tones. | beschrieben |
-| HasRainbowBright | Indicates if the player has Rainbow Bright. | beschrieben |
+| HasRainbowBright | Indicates if the player has Rainbow Bright. | **verlässlich** |
 | HasStarryMuse | Indicates if the player has Starry Muse. | beschrieben |
 | HasStarstruck | Indicates if the player has Rainbow Bright. | beschrieben |
 | HasSubtractivePalette | Indicates if the player has Subtractive Palette. | beschrieben |
@@ -309,7 +309,7 @@ Base of the Pictomancer rotations: exposes paint, palette, canvas and creature f
 | StoneIiInYellowPvEReady | = Service.GetAdjustedActionId(ActionID.BlizzardIiInCyanPvE) == ActionID.StoneIiInYellowPvE && HasSubtractivePalette | abgeleitet |
 | StoneInYellowPvEReady | = Service.GetAdjustedActionId(ActionID.BlizzardInCyanPvE) == ActionID.StoneInYellowPvE && HasSubtractivePalette | abgeleitet |
 | StrikingMusePvEReady | = Service.GetAdjustedActionId(ActionID.SteelMusePvE) == ActionID.StrikingMusePvE | abgeleitet |
-| SubtractiveStacks | Holds the remaining amount of SubtractivePalette stacks | beschrieben |
+| SubtractiveStacks | Holds the remaining amount of SubtractivePalette stacks | **verlässlich** |
 | TemperaCoatEndsPvP | Whether Tempera Coat runs out within a GCD: Tempera Grassa then turns what is left of it into a new barrier. | beschrieben |
 | ThunderIiInMagentaPvEReady | = Service.GetAdjustedActionId(ActionID.BlizzardIiInCyanPvE) == ActionID.ThunderIiInMagentaPvE && HasSubtractivePalette | abgeleitet |
 | ThunderInMagentaPvEReady | = Service.GetAdjustedActionId(ActionID.BlizzardInCyanPvE) == ActionID.ThunderInMagentaPvE && HasSubtractivePalette | abgeleitet |

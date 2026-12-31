@@ -52,7 +52,7 @@
 {"k":"SCH_DefaultPVP.HealSingleAbility(IAction, out IAction?)","c":"acfff2b55d22","t":"faa53653afcd","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"SCH_Reborn.BallparkAllows(IBattleChara?, float)","c":"4bfc52e3197d","t":"df071c7cd0a5","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"SCH_Reborn.BanefulImpactionDue","c":"214962b340ad","t":"f09cb9d48b0d","w":"-","s":"2026-12-31T18:21Z","v":[]}
-{"k":"SCH_Reborn.BurstMedicineWindow","c":"55f1bdbdb077","t":"dd3d93bf1bcb","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SCH_Reborn.BurstMedicineWindow","c":"55f1bdbdb077","t":"dd3d93bf1bcb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"SCH_Reborn.CountDownAction(float)","c":"c1adbf00fa0f","x":"Picks the pre-pull action: the fairy first, then by the seconds left Recitation, Adloquium on a tank and Deployment Tactics, the tincture, and Ruin so that it lands at the pull. Falls back to the base countdown.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SCH_Reborn.DissipationDue","c":"2001e23e9d06","t":"b6c3e904f396","w":"-","s":"2026-12-31T18:21Z","v":[]}
 {"k":"SCH_Reborn.EarlyBio(float, out IAction?)","c":"89abca091115","t":"58f3b7e8aa6c","w":"-","s":"2026-12-31T18:21Z","v":[]}

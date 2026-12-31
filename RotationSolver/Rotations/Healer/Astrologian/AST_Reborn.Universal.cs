@@ -5,6 +5,10 @@ namespace RotationSolver.Rotations.Healer.Astrologian;
 public sealed partial class AST_Reborn : AstrologianRotation
 {
 	// Under Divination, not ahead of it: the party's buff does not wait for the own tincture.
+	/// <summary>
+	/// True while Divination is on the player, or in the group's burst window when RSR does not press Divination at
+	/// all. The own tincture comes under Divination, not ahead of it: the party's buff does not wait for it.
+	/// </summary>
 	protected override bool BurstMedicineWindow => HasDivination || (!Presses(DivinationPvE) && GroupBurstWindow);
 
 	/// <summary>No GCD method spends the Swiftcast kept for a raise, while the option for it is on.</summary>

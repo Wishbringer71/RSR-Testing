@@ -143,7 +143,7 @@ Base class of all Dancer rotations: dance steps, Esprit and Feathers gauge, danc
 |---|---|---|
 | AnotherTechnicalFinishOutlastsTheDance | Concept 03, "Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist" (A1581): the buff of this dance comes with its finish. | beschrieben |
 | CompletedSteps | = JobGauge.CompletedSteps | abgeleitet |
-| CurrentDancePartner | Returns the party member who carries the player's own Dance Partner status; null without Closed Position or when nobody in the party has it. | beschrieben |
+| CurrentDancePartner | Returns the party member who carries the player's own Dance Partner status; null without Closed Position or when nobody in the party has it. | **verlässlich** |
 | DanceFinishGCD(out IAction?, bool) | Finish the dance. | beschrieben |
 | DanceMayBegin | = Service.CountDownTime \> 0 \|\| FinishMayLand | abgeleitet |
 | DanceOfTheDawnPvEReady | = Service.GetAdjustedActionId(ActionID.SaberDancePvE) == ActionID.DanceOfTheDawnPvE | abgeleitet |
@@ -165,7 +165,7 @@ Base class of all Dancer rotations: dance steps, Esprit and Feathers gauge, danc
 | HasHoningDance | Has Closed Position status. | beschrieben |
 | HasLastDance | Able to execute Last Dance. | beschrieben |
 | HasSilkenFlow | Has Silken Flow status. | beschrieben |
-| HasSilkenSymmetry | Has Silken Symmetry status. | beschrieben |
+| HasSilkenSymmetry | Has Silken Symmetry status. | **verlässlich** |
 | HasStandardFinish | Has Standard Finish status. | beschrieben |
 | HasStandardStep | Has Standard Step status. | beschrieben |
 | HasTechnicalFinish | Has Technical Finish status. | beschrieben |

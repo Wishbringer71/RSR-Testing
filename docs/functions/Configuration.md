@@ -21,7 +21,7 @@ Initializes a new instance of the ConditionBoolean class. (beschrieben)
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | operator bool(ConditionBoolean) | Implicitly converts a ConditionBoolean to a bool. | beschrieben |
-| ResetValue() | Resets the value of the condition to its default value. | beschrieben |
+| ResetValue() | Resets the value of the condition to its default value. | **verlässlich** |
 | ToString() | Returns a string that represents the current object. A string that represents the current object. | beschrieben |
 
 ## Configs
@@ -91,7 +91,7 @@ What one enemy damage over time on a party member was seen to do in one area - l
 
 ## DotReading.Layer
 
-One layer of a figure: the game version it is of (empty before A1043, the oldest), how many readings, the highest. (beschrieben)
+One layer of a figure: the game version it is of (empty before A1043, the oldest), how many readings, the highest. (**verlässlich**)
 
 [DotReading.cs](../../RotationSolver/Configuration/DotReading.cs)
 
@@ -170,7 +170,7 @@ Concept 08, "Andere schädliche Wirkungen" (A995): the store of enemy actions se
 | CrucibleRevisionState | What the revisions of the Crucible's values by rank hold now, for the trace's head line. | beschrieben |
 | DropBeyondWholeHealth(Dictionary\<uint, float\>) | Removes every area share that is not finite, negative or above a whole maximum HP from the passed table and returns how many went. | beschrieben |
 | DropHarmfulCastsLearnedHidden(Dictionary\<uint, int\>) | Removes the entries learned before only shown statuses counted from the passed table and returns how many went. | beschrieben |
-| GameVersion | The running game version with its expansions, read once it can be read; null until then. For the locks of stage 4, which hold only in the version that saw them (concept 13, rule 6). | beschrieben |
+| GameVersion | The running game version with its expansions, read once it can be read; null until then. For the locks of stage 4, which hold only in the version that saw them (concept 13, rule 6). | **verlässlich** |
 | GetChangesPath(string) | Returns the path of a list's file in the ListChanges folder of the plugin's configuration directory; for an empty name the folder itself. | beschrieben |
 | GetFile(string) | Returns the store with that name, matched exactly; throws an ArgumentException when there is none. | beschrieben |
 | GetFilePath(string) | = Path.Combine(Svc.PluginInterface.ConfigDirectory.FullName, $"{name}.json") | abgeleitet |
@@ -273,7 +273,7 @@ Stores a list that ships with built-in entries: the file holds only the player's
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Apply(T, TChanges) | Returns a new list made of the built-in entries with the player's changes applied. | beschrieben |
-| Copy(T) | Returns an independent copy of the list, so that edits do not reach the built-in one. | beschrieben |
+| Copy(T) | Returns an independent copy of the list, so that edits do not reach the built-in one. | **verlässlich** |
 | Diff(T, T) | Returns the player's changes: what turns the built-in list into the current one. | beschrieben |
 | FilePath | = GetChangesPath(Name) | abgeleitet |
 | Load() | Sets the list to its built-in entries with the player's stored changes applied, taking an old whole-list file over when there are none. A file that could not be read and was kept in place is not written this session. | beschrieben |
@@ -311,7 +311,7 @@ Stands for one stored list or table with its file: base of the kinds OtherConfig
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | FilePath | The full path of the file the store reads and writes. | beschrieben |
-| Load() | Reads the store from its file into memory and marks it as loaded, unless the file is there but could not be read; only a loaded store is written later. | beschrieben |
+| Load() | Reads the store from its file into memory and marks it as loaded, unless the file is there but could not be read; only a loaded store is written later. | **verlässlich** |
 | PrepareWrite() | Takes what is to be written on the caller's thread and returns the write for a pool thread. | beschrieben |
 | Reset() | Returns the store in memory to its built-in or empty state without writing the file; learned tables ignore it. | beschrieben |
 | Serialize() | Returns the JSON to be written: the whole content, or for a list with built-in entries only the difference from them. | beschrieben |
@@ -522,7 +522,7 @@ The sleep locks under the game version (concept 13, "Stufe 4", 4b): which hold, 
 | LimitFor(Dictionary\<uint, int\>, SleepLockMarks, uint, string?, out LockState) | The sleeps an enemy of kind takes in a fight before it resists, and how that limit holds: its own, otherwise the lowest of the other kinds above any limit refuted for it. Null when none is known. | beschrieben |
 | MarkOf(Dictionary\<uint, SleepLockMark\>, uint) | Returns the mark stored for the id, adding an empty one to the dictionary when there is none. | beschrieben |
 | OwnLimit(Dictionary\<uint, int\>, SleepLockMarks, uint, string?, out int) | A kind's own limit: the one its mark learned, otherwise the file's. A refuted mark leaves none, and the count it was refuted at as the floor. | beschrieben |
-| RefuteKind(Dictionary\<uint, int\>, SleepLockMarks, uint, string?) | A sleep landed on an enemy of a kind locked as resistant: the lock is refuted. True when this refuted it. | beschrieben |
+| RefuteKind(Dictionary\<uint, int\>, SleepLockMarks, uint, string?) | A sleep landed on an enemy of a kind locked as resistant: the lock is refuted. True when this refuted it. | **verlässlich** |
 | RefuteLimit(Dictionary\<uint, int\>, SleepLockMarks, uint, int, string?) | A sleep landed on an enemy of kind after sleptBefore sleeps in this fight: a limit at or below that count is refuted. True when this refuted it. | beschrieben |
 | Standing(bool, SleepLockMark?, string?) | A lock seen in the running version holds. One that was not is a hypothesis with one try there - none while the version is unreadable, where "one per version" cannot be kept. | beschrieben |
 | Try(SleepLockMarks, IReadOnlyList\<SleepLockKey\>, string?) | A sleep was pressed on these taken-over locks: their one try in this version is spent. False when the version is unreadable and nothing was marked. | beschrieben |

@@ -21,9 +21,9 @@ public partial class BaseAction : IBaseAction
 	internal static uint OwnQueuedPress { get; set; }
 
 	/// <summary>
-	/// The press's bookkeeping, from the moment it leaves: the tankbuster plan counts its own press before the server
-	/// confirms it (concept 09, "Die Zustände je Wirken"); its round trip is measured on the request itself
-	/// (ActionManagerEx).
+	/// Records an own press when it leaves: remembers it as RSR's queued press when the game queued it, and tells the
+	/// tankbuster plan (which counts it before the server confirms), the sleep watch and the deep dungeon crowd watch.
+	/// Its round trip is measured on the request itself in ActionManagerEx.
 	/// </summary>
 	private unsafe void RecordOwnPress(uint adjustId, ulong targetId)
 	{

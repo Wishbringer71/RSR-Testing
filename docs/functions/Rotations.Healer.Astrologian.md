@@ -31,7 +31,7 @@ Rotation "Reborn". (abgeleitet)
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | Asks in this order: LordOfCrownsPvE, DivinationPvE, AstralDrawPvE, LightspeedPvE, CanUseWhileMoving(), EarthlyStarPvE, LordOfCrownsPvE, base.AttackAbility(). | abgeleitet |
-| BurstMedicineWindow | Under Divination, not ahead of it: the party's buff does not wait for the own tincture. | beschrieben |
+| BurstMedicineWindow | True while Divination is on the player, or in the group's burst window when RSR does not press Divination at all. The own tincture comes under Divination, not ahead of it: the party's buff does not wait for it. | beschrieben |
 | CanHealAreaSpell | = base.CanHealAreaSpell && GcdHealsAllowed(GCDHeal) | abgeleitet |
 | CanHealSingleSpell | = base.CanHealSingleSpell && GcdHealsAllowed(GCDHeal) | abgeleitet |
 | CountDownAction(float) | Picks the pre-pull action by the seconds left: Astral Draw, Earthly Star at its configured time, the tincture, and Malefic so that it lands at the pull. Falls back to the base countdown. | beschrieben |
@@ -78,7 +78,7 @@ Holds what every Astrologian rotation shares: the cards and draw state from the 
 | HasBalance | = HasCard(CardType.Balance) | abgeleitet |
 | HasBole | = HasCard(CardType.Bole) | abgeleitet |
 | HasCard(CardType) | Whether any of the three drawn cards is card. | beschrieben |
-| HasCollectiveUnconscious | Is holding bubble. | beschrieben |
+| HasCollectiveUnconscious | Is holding bubble. | **verlässlich** |
 | HasDivination | Has Divination. | beschrieben |
 | HasEarthlyDominance | Able to execute Earthly Dominance Stellar Detonation. | beschrieben |
 | HasEwer | = HasCard(CardType.Ewer) | abgeleitet |

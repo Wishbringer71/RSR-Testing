@@ -67,7 +67,7 @@ On/off setting control for plain bool properties of the config, among them the p
 
 ## ColorEditSearch
 
-Setting control for colours stored as a Vector4: one swatch that opens a colour picker. (beschrieben)
+Setting control for colours stored as a Vector4: one swatch that opens a colour picker. (**verlässlich**)
 
 [ColorEditSearch.cs](../../RotationSolver/UI/SearchableConfigs/ColorEditSearch.cs)
 
@@ -96,7 +96,7 @@ Setting control for a float: a slider within the limits of the property's Range 
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| DragFloatSearch(PropertyInfo) | Prepares the accessors and takes the limits from the property's Range attribute, 0 to 1 without one. | beschrieben |
+| DragFloatSearch(PropertyInfo) | Prepares the accessors and takes the limits from the property's Range attribute, 0 to 1 without one. | **verlässlich** |
 | DrawCompact(float) | Draws only the slider within the given width, without label, reset mark or job check, for the healing threshold table; writes a change to the config and keeps tooltip and right-click menu. | beschrieben |
 | DrawMain() | Draws the setting's row with its slider, percentages shown times 100, and writes a change to the config. | beschrieben |
 | FromSlider(float) | Turns the slider's shown value back into the stored one, dividing percentages by 100; settings with a Step are rounded to four decimals. | beschrieben |
@@ -167,7 +167,7 @@ Says for which jobs a setting is shown, built from roles and single jobs. Search
 |---|---|---|
 | AllJobs | Returns every job the filter names, the roles expanded into their jobs first, then the single jobs, without duplicates. Empty both for a filter that lets every job through and for one that lets none through. | beschrieben |
 | BuildDescription(Job\[\]) | Puts the client-language names of the given jobs, one per line, into the localized "not in job" text; a job without a sheet row appears with its enum name. | beschrieben |
-| CanDraw | True when the current job passes the filter: always without lists, never with only empty lists, otherwise when the current rotation's role or the current job is listed. Without a loaded rotation any role list passes. | beschrieben |
+| CanDraw | True when the current job passes the filter: always without lists, never with only empty lists, otherwise when the current rotation's role or the current job is listed. Without a loaded rotation any role list passes. | **verlässlich** |
 | Description | Returns the localized text saying which jobs the setting is for, cached per filter type and language version; a filter built without a type builds it anew on each read. | beschrieben |
 | JobFilter(JobFilterType) | Fills the role and job lists for the given filter type: None leaves both null (every job), NoJob sets an empty role list (no job). Sleep covers healers, casters and melee. | beschrieben |
 
