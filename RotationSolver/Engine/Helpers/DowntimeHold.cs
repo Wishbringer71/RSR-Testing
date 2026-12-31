@@ -185,6 +185,41 @@ internal static class DowntimeHold
 		return 0f;
 	}
 
+	/// <summary>
+	/// Whether <paramref name="action"/>, ready, does not come within the next full GCD, because it is a buff that waits for
+	/// the end of a downtime or an attack that waits with one. What only lets it go first need not wait that long (A1673). A
+	/// buff held out of reach waits one GCD at a time and never counts.
+	/// </summary>
+	internal static bool LongHeld(IBaseAction action)
+	{
+		if (_held.Count == 0)
+		{
+			return false;
+		}
+
+		var patience = DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal;
+		if (HeldFor(action) > patience)
+		{
+			return true;
+		}
+
+		if (action.Cooldown.MaxCharges > 1 || !ActionTooltip.StatesDamage(action.Info.AdjustedID))
+		{
+			return false;
+		}
+
+		var recast = action.Cooldown.RecastTimeOneChargeRaw;
+		foreach (var held in _held)
+		{
+			if (StillWaits(held) && held.Until - DataCenter.CombatTimeRaw > patience && recast >= held.Action.Cooldown.RecastTimeOneChargeRaw)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	// A rotation asks for its buff at least once per GCD while it may go; without that answer nothing waits any more.
 	private static bool StillWaits((IBaseAction Action, float At, float Until) held)
 	{

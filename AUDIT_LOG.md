@@ -45203,6 +45203,23 @@ seltene Lagen; der Schlafversuch zeigt sich an Schwarzmagier und Piktomant in de
 *Prüfgrad:* statisch, Build, Prüfskripte; die Behebungen selbst hat kein unabhängiger Leser gesehen. Stellen: `TankSwapWatch.cs`, `Watcher.cs`, `SMN_Reborn.SearingLight.cs`, `SMN_Reborn.Aetherflow.cs`, `CustomRotation_GCD.AreaDamage.cs`, `DataCenter.Universal.cs`,
 `PositionalMove.cs`, `CustomRotation_Items.BurstMedicine.cs`, `BLM_Reborn.Universal.cs`, `NIN_Reborn.Universal.cs`. Konzepte 01, 03, 07, 08, 09, 12.
 
+### A1673 · Kurze Angriffe warteten mit einem für die Pause zurückgehaltenen Verstärker; Revolverklinge ließ Abwehr für ein No Mercy frei, das nicht kommt (31.12.2026)
+
+*Anlass:* Suche nach der Klasse des Beschwörer-Befunds aus A1672: Eine Aktion wartet auf einen Buff, den RSR zurückhält. Durchgesehen: jeder Aufruf von `WaitsFor` in den Rotationen des Forks und jede direkte Frage nach der Abklingzeit eines Verstärkers.
+
+*Defekt 1:* `WaitsFor` ohne Vorlauf las nur, dass die Abklingzeit des Partners steht. Hält `DowntimeHold` ihn für eine von BossMod angekündigte Pause zurück, warteten Blasting Zone, Circle of Scorn, Expiacion, Sidewinder und Jump bis zu deren Ende mit, High Jump mit Geirskogul. Konzept 03
+sagt das Gegenteil: Aktionen mit kürzerer Abklingzeit gehen weiter. Mit Vorlauf stimmte es, weil `WillHaveOneCharge` die Pause liest.
+*Optionen:* (0) lassen; (A) an jeder Stelle `HeldFor` fragen – sieben Kopien, die nächste Rotation vergisst sie; (B) gebaut: `WaitsFor` fragt `DowntimeHold.LongHeld`, das auch die Angriffe kennt, die mit dem Verstärker warten (Imperator, Geirskogul). Bloodfest hat keinen Schadenstext und fragt über No Mercy.
+*Bilanz:* gewonnen im Mittel ein halber Einsatz je Pause (Blasting Zone 400 Potenz), verloren höchstens der Verstärker auf einem Einsatz (160). Es überwiegt (B).
+
+*Defekt 2:* `GNB_Reborn` hielt vor jedem Gnashing Fang Gruppenabwehr, eigene Abwehr, Heilung und die übrigen Angriffsfähigkeiten für No Mercy frei, sobald dessen Abklingzeit stand – auch mit „Burst automatically“ aus, mit abgewähltem No Mercy und während es für eine Pause wartet. Die Abwehr kam dann alle
+30 s einen Webplatz später, bis zum letzten Einschub vor dem Treffer. Alle vier Stellen fragen jetzt `WaitsFor(NoMercyPvE, inBurst: true)`.
+
+*Falsifikation:* (1) *Kein Defekt:* Die Rotation bindet diese Aktionen an den Verstärker – gemeint ist die Reihenfolge im selben Fenster, nicht das Warten über eine Pause. (2) *Option falsch, der Sprung geht außer Reichweite:* Dort gilt die Zurückhaltung je Bild höchstens einen GCD und löst nichts.
+(3) *Ausgeliefert, und nichts ändert sich:* ohne BossMod-Modul mit Pausenzeiten bei Defekt 1, mit Burst an bei Defekt 2.
+
+*Prüfgrad:* statisch, Build, Prüfskripte. Konzept 03, „K1, erster Schritt – Grundlagen“; Konzept 14, „Alle Jobs: warten auf eine Aktion, die RSR nicht drückt“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

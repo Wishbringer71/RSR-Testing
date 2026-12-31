@@ -18,6 +18,7 @@ public partial class CustomRotation
 	/// Whether an action held back until <paramref name="partner"/> has gone still has to wait. RSR presses a partner that is
 	/// switched off, not learned or, as part of the burst, held by the player never: waiting for it would keep the held
 	/// action back the whole fight (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1294).
+	/// The same for one held for more than a GCD until an announced downtime ends: a short recast runs on in the downtime (A1673).
 	/// </summary>
 	/// <param name="partner">The action that should go first.</param>
 	/// <param name="inBurst">Whether the rotation presses the partner only while it may burst.</param>
@@ -30,6 +31,6 @@ public partial class CustomRotation
 		}
 
 		// WillHaveOneCharge also reads a partner that stands ready but waits for the end of a pause (DowntimeHold).
-		return notWithin > 0f ? partner.Cooldown.WillHaveOneCharge(notWithin) : !partner.Cooldown.IsCoolingDown;
+		return notWithin > 0f ? partner.Cooldown.WillHaveOneCharge(notWithin) : !partner.Cooldown.IsCoolingDown && !DowntimeHold.LongHeld(partner);
 	}
 }

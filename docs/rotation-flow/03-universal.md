@@ -7876,7 +7876,14 @@ Phantom Aim“).
   „tincture held: … the burst waits for the end of a pause“.
 
   Aktionen mit kürzerer Abklingzeit und mit mehreren Ladungen gehen weiter, soweit die Rotation sie nicht selbst an den
-  Verstärker bindet. Beim Schnitter galt Arcane Circle zusätzlich als nah, sobald seine Abklingzeit nicht läuft; diese
+  Verstärker bindet. Bindet sie die Aktion daran, dass er *zuerst* geht (`WaitsFor` ohne Vorlauf: Blasting Zone auf No Mercy, Circle of Scorn und
+  Expiacion auf Fight or Flight und Imperator, Sidewinder auf Raging Strikes, Jump auf Lance Charge, High Jump auf Geirskogul), ruht das
+  Warten, solange er noch mehr als einen vollen GCD zurückgehalten wird (`DowntimeHold.LongHeld`, A1673).
+  *Im Kampf:* In 5 s verschwindet der Boss für 10 s, No Mercy wartet darauf. Blasting Zone (800, 30 s) geht jetzt und in 30 s wieder, dann noch unter
+  dem No Mercy nach der Pause; ihre Abklingzeit läuft in der Pause. Wartete sie mit, fielen alle ihre Einsätze 15 s später, im Mittel
+  ein halber Einsatz weniger im Kampf. *Preis:* Fällt der zweite Einsatz knapp hinter das Fenster, verliert er den Verstärker (No Mercy
+  20 %, 160 Potenz) gegen den gewonnenen halben Einsatz (400). *Ein GCD als Grenze:* Außer Reichweite hält RSR einen Verstärker je Bild für höchstens einen
+  GCD zurück; dafür löst sich nichts. Beim Schnitter galt Arcane Circle zusätzlich als nah, sobald seine Abklingzeit nicht läuft; diese
   zweite Frage sagt außerhalb einer Pause dasselbe wie die erste und entfällt, sonst ginge Enshroud unverstärkt vor der
   Pause.
 - *Zwei eigene Verstärker:* Liegt schon einer dieses Bursts (seine Abklingzeit läuft kürzer, als er wirkt), wartet keiner

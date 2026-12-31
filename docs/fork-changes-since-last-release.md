@@ -187,6 +187,10 @@ What this release changes in the fight. For the whole distance from upstream, se
   vnavmesh. The game itself is still asked first and needs neither.
 
 ## Rotations
+- **Short attacks no longer wait out an announced downtime with their buff.** While No Mercy, Fight or Flight, Raging Strikes or
+  Lance Charge waited for the end of a downtime BossModReborn announced, Blasting Zone, Circle of Scorn, Expiacion, Sidewinder and
+  Jump stood still with it. They now go before the boss leaves and are back when he is.
+- **Gunbreaker: with burst off, defence no longer skips the weave before Gnashing Fang** for a No Mercy that does not come.
 - **The tincture goes ahead of the attack abilities on every job.** Reaper, Samurai, Paladin, Warrior, Red Mage, Pictomancer,
   Summoner, Sage and Scholar drank only when no attack ability was left, and part of its 30 seconds fell behind the burst.
   Dragoon, Monk, Ninja, Viper, Dancer, White Mage and Astrologian drank ahead of mitigation and heals; those now go first. An

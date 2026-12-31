@@ -541,10 +541,11 @@ wartet sie nur, solange RSR die andere auch drücken wird. Hat der Spieler sie a
 gehört sie zum Burst und „Burst automatically“ ist aus, gilt sie als erledigt. Sonst bliebe die wartende Aktion den ganzen
 Kampf ungenutzt: Mit abgeschaltetem Burst drückte der Barde nie Sidewinder (400 Potenz je Minute), der Dragoon nie Jump
 und Dragonfire Dive, und mit einzeln abgeschalteten Aktionen fehlten Blasting Zone, Circle of Scorn, Expiacion,
-Senei oder Blast Arrow.
+Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine angekündigte Pause länger als einen GCD zurückhält
+(Konzept 03, „K1, erster Schritt – Grundlagen“, *Was mitwartet*, A1673).
 - *Gilt für:* Barde (Sidewinder auf Battle Voice, Radiant Finale, Raging Strikes; Blast Arrow auf Barrage), Dragoon (Jump
   auf Lance Charge, High Jump auf Geirskogul, Dragonfire Dive auf Battle Litany), Revolverklinge (Danger Zone und Blasting Zone auf No Mercy
-  und Bloodfest, Bow Shock auf Sonic Break), Paladin (Circle of Scorn, Expiacion, Spirits Within auf Fight or Flight und
+  und Bloodfest, Bow Shock auf Sonic Break; dazu der Webplatz vor Gnashing Fang, den Abwehr, Heilung und die übrigen Angriffe für No Mercy frei lassen – ohne Burst oder mit abgewähltem No Mercy für nichts, A1673), Paladin (Circle of Scorn, Expiacion, Spirits Within auf Fight or Flight und
   Imperator), Samurai (Senei, Guren auf Ikishoten).
 - *Dazu* (A1540, alle Kopplungen an die Abklingzeit einer anderen Aktion in den Rotationen des Forks und im Kern durchgesehen):
   - *Alle Jobs mit Wiederbelebung:* Ohne Spontaneität wird hart gewirkt, soweit „Hard-cast raise“ es erlaubt; sonst belebte RSR niemanden.

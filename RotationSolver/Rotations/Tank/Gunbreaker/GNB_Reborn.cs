@@ -110,7 +110,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		// Gunbreaker special rules: the weave before the No Mercy opener and the No Mercy window keep
 		// their slots for damage while a later weave is free before the hit; both yield when the party is in danger
 		// (concept 08, "Rückhaltung für Schaden: der letzte Einschub gehört der Abwehr").
-		if (HoldAreaDefenseForDamage(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
+		if (HoldAreaDefenseForDamage(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && WaitsFor(NoMercyPvE, inBurst: true),
 			"Gunbreaker: No Mercy opener next"))
 		{
 			return base.DefenseAreaAbility(nextGCD, out act);
@@ -146,7 +146,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 	{
 		// The same opener hold for the tank's own defence; it yields in the last weave before a tankbuster, and when the
 		// player or another tank is in the critical class.
-		if (HoldSingleDefenseForDamage(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
+		if (HoldSingleDefenseForDamage(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && WaitsFor(NoMercyPvE, inBurst: true),
 			"Gunbreaker: No Mercy opener next"))
 		{
 			return base.DefenseSingleAbility(nextGCD, out act);
@@ -264,7 +264,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 	{
 		// The opener hold again, for the heals on self or a tank (Heart of Corundum, Aurora); it
 		// yields when the player or a tank is in the critical class (concept 08).
-		if (HoldSingleDefense(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
+		if (HoldSingleDefense(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && WaitsFor(NoMercyPvE, inBurst: true),
 			"Gunbreaker: No Mercy opener next"))
 		{
 			return base.HealSingleAbility(nextGCD, out act);
@@ -377,7 +377,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown)
+		if (nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && WaitsFor(NoMercyPvE, inBurst: true))
 		{
 			return base.AttackAbility(nextGCD, out act);
 		}
@@ -420,7 +420,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (!WaitsFor(NoMercyPvE, inBurst: true) && !WaitsFor(BloodfestPvE) && BlastingZonePvE.CanUse(out act))
+		if (!WaitsFor(NoMercyPvE, inBurst: true) && (!WaitsFor(BloodfestPvE) || DowntimeHold.LongHeld(NoMercyPvE)) && BlastingZonePvE.CanUse(out act))
 		{
 			return true;
 		}
