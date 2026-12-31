@@ -96,38 +96,9 @@ Ort: Guard in `TryPvPEmergency`.
 Auflösung: ein ACT-Mitschnitt einer PvP-Partie mit Guard; die Vorhersage steht im Konzept.
 Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
 
-### Blickwache: Abstand aus Bewegung ohne Beobachtung · N
-
-Eine Mechanik der Blickwache greift nur in Bewegung: der Zuschlag auf jeden gesperrten Bogen aus der Bewegung von Spieler
-und Auge. Ihr Preis ist Sperre in genau dieser Lage; ob sie im Spiel je greift, ist unbelegt.
-Ort: Blickwache, gesperrte Bögen.
-Auflösung: Zeigt ein Upload mit Blicken keinen Treffer in Bewegung, wird ihr Rückbau mit Bilanz geprüft.
-Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“.
-
-### Tankwechsel: Geste des Co-Tanks als Effektsatz · N
-
-Ob Geteiltes Leid des Co-Tanks auf dich als eigener Effektsatz bei dir ankommt, ist nicht beobachtet; kommt er nicht
-an, nimmt RSR dem Co-Tank den Gegner nach seiner Geste nicht ab (Auslöser D), nur nach B oder der Rettung.
-Ort: `TankSwapWatch`.
-Auflösung: erster Mitschnitt mit Geteiltem Leid eines Co-Tanks auf ihn; Zeile „… shirked to you“ in `DefenseTrace.log`.
-Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“.
-
-### Letzter Ausweg: kleine ungelistete Würfe messen · N
-
-Ein kleiner ungelisteter Flächenwurf gibt die Vollheilung frei, wo das Mitglied unter ihrer Schwelle steht; ob das je die Benediktion (oder die teuerste Heilung eines anderen Heilers) für einen tödlichen Treffer kostete, ist unbelegt. Auflösung: ein Mitschnitt, in dem sie für einen tödlichen Treffer fehlte, weil ein kleiner ungelisteter Wurf sie verbrauchte; dann Option (b), eine eigene Tabelle. Konzept 07, „Ungelistete Flächenwürfe im letzten Ausweg“.
-
-
-### Bereit, aber nicht genutzt: Schachmatt vor dem Ende der Gruppe des Vorjobs · N
-
-Am 15.11.2026 kam Schachmatt an der Puppe nach dem Wechsel vom Dunkelritter 3,5 s, bevor seine Abklinggruppe 16
-(Salzige Erde) endete; die Ursache des späten ersten Bursts, die Gruppe des Vorjobs, erklärt das nicht. Im Kampf:
-keiner, solange es nur die Erklärung betrifft; stimmt sie für Schachmatt nicht, ist eine andere Sperre des Bursts
-unentdeckt. Auflösung: eine Puppensitzung mit Wechsel auf den Maschinisten nach einem Job, der Gruppe 16 nutzt, mit
-Messzeile. Konzept 03, „Bereit, aber nicht genutzt“.
-
-- **Weißmagier, Astrologe und Blaumagier am ersten Puppenmitschnitt gegen The Balance** (A967). *Im Kampf:* Spielt der
+- **Astrologe und Blaumagier am ersten Mitschnitt gegen The Balance** (A967). *Im Kampf:* Spielt der
   Code anders als seine Regel, fehlt Schaden, ohne dass der Regelabgleich es zeigt (viermal am 20.11.2026 bei anderen
-  Jobs). *Auflösung:* sein nächster Puppenmitschnitt mit einem dieser Jobs: GCD-Lücken, Abklinggruppen und Burstfenster
+  Jobs). *Auflösung:* sein nächster Mitschnitt mit einem dieser Jobs, an der Puppe oder im Inhalt: GCD-Lücken, Abklinggruppen und Burstfenster
   wie in A957 gegen den Guide. *Konzept:* 14, „Seine These vom 20.11.2026“.
 
 - **Ninja: Stillstand, wenn die Puppe ihn fallen lässt** (seine Meldung, 20.11.2026; Ursache A956). *Im Kampf:* Die Puppe
@@ -161,11 +132,6 @@ Messzeile. Konzept 03, „Bereit, aber nicht genutzt“.
 
 - **Nebenprojekt: Charakterwerte, Stufen und Materia-Empfehlung** (A874, A875). Konzept 26 steht; seine Angabe
   (17.11.2026): „nebenthema zuende. wird irgendwann von mir neu angesprochen“. Auflösung: sein neuer Auftrag.
-
-- **Absturz einer zweiten Installation am 11.11.2026, 21:18** (A736). Das Spiel endete als Dunkelritter in der
-  Azim-Steppe 0,5 s nach Kampfbeginn, ohne die Plugins zu entladen; Build b184ee7fc (08.11.2026). Das `DefenseTrace.log`
-  nennt keinen Fehler. Auflösung: das Dalamud-Protokoll dieser Minuten (und ein Bericht des Absturzbehandlers, falls
-  vorhanden) – zeigt es eine Ausnahme aus RSR, Loop an der Stelle; sonst Punkt schließen. *Konzept:* 19.
 
 - **Crucible: Flucht, Tötungsstapel und Zauberbücher an seinem Log nachprüfen** (A671, A677, A678; seine Vorgabe vom
   07.11.2026: „vorab im vollen kritischen loop prüfen, und auch nach einspielung der logs"). Lager, Weg, Endkampfplan
@@ -201,8 +167,6 @@ Messzeile. Konzept 03, „Bereit, aber nicht genutzt“.
   Einstellungen von BossModReborn, ReAction, MOAction, Orbwalker und installierte Splatoon-Skripte sind nicht
   hochgeladen). Konzept 03, „Zielkreis von Hand: RSR drückt nicht dazwischen“.
 
-- **Samurai nutzt Feint und Tengentsu nicht** (fremde Meldung, PR #11, unbestätigt; statisch geprüft A265). Auflösung:
-  ein Protokoll eines Samurai-Kampfs („area defence open, nothing chosen" gegen „hit you"). Konzept 13.
 - **Treffer aus einer Quelle, die die Objekttabelle nicht hält** (Verdacht). Offen ist der Treffer ohne Objekt; der
   Fall „in der Tabelle, aber keine Figur der Gegnerseite" wird gelesen.
   Auflösung: Protokollzeilen „hit you from a source the object table does not hold". Konzept 08.

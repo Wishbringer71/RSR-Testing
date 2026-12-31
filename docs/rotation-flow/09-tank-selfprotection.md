@@ -125,8 +125,10 @@ geprüft, nicht im Spiel beobachtet; „Modell“: gegen ein Modell der Regel, n
 - *Feindseligkeit (T1):* `UIState.Hate` nennt die Feindseligkeit je Mitglied relativ zur Spitze (FFXIVClientStructs,
   Gemeinschaftsquelle). Stimmt sie nicht, bewegt Geteiltes Leid den Gegner nicht; „did not move“ hebt das nötige
   Verhältnis für den Rest des Kampfs.
-- *Geste des Co-Tanks (T5, D):* Sein Geteiltes Leid auf dich kommt als eigener Effektsatz an. Nicht beobachtet; fehlt
-  die Zeile „… shirked to you“, entfällt D, B bleibt (TODO, „Tankwechsel: Geste des Co-Tanks als Effektsatz“).
+- *Geste des Co-Tanks (T5, D):* Sein Geteiltes Leid auf dich kommt als eigener Effektsatz an. Belegt an
+  fremden Spielern: In den 29 Mitschnitten vom 01. bis 24.12.2026 steht jedes der 39 Geteilten Leid als eigene Zeile mit
+  Wirkendem, einem Ziel und einem Effekt, und RSR liest dieselbe Meldung des Servers (`Watcher`). Eines auf dich selbst kam
+  darin nicht vor; dann schreibt die Spur „… shirked to you“.
 - *Linie der Rückhaltung (L1):* Unter `HealthForDyingTanks` ist der Fall auf 0 die wahrscheinliche Fortsetzung, darüber
   nicht. Stimmt sie nicht, steht der Träger nach dem Ablauf bis zu zwei GCDs ungeheilt („Grenzen der Living-Dead-Regel“,
   Absatz zum Vorlauf unter der Linie); kein Lauf zählt das.
@@ -2627,9 +2629,8 @@ gelungen. Wartet das Zurückholen, steht einmal je Wechsel „tank swap back wai
 Tankbuster genommen, Unverwundbarkeit noch nicht bereit, Herausforderung im Abklingen oder außer Reichweite); trifft der
 Tankbuster den Co-Tank, steht „tankbuster on …: … - the enemy may come back once you are safe"; holt RSR zurück, steht
 „tank swap back (…) on … -> Provoke", mit „the co-tank carries a vulnerability“, wo es nicht auf die Unverwundbarkeit
-wartet. Ob die Geste des Co-Tanks (Geteiltes Leid auf dich) als eigener Effektsatz bei dir
-ankommt, ist nicht beobachtet; fehlt die Zeile „… shirked to you", entfällt D, B bleibt (TODO,
-„Tankwechsel: Geste des Co-Tanks als Effektsatz“).
+wartet. Die Geste des Co-Tanks (Geteiltes Leid
+auf dich) kommt als eigener Effektsatz an („Tragende Annahmen“, *Geste des Co-Tanks*).
 
 Die andere Seite schreibt: „take-over from … held: …; …" einmal je Co-Tank und Grund (kein Angekündigtes, Ziel fest,
 du selbst in Gefahr …), „take over … (…)" mit der Herausforderung, „took … over from …" sobald der Gegner dich angreift,

@@ -45350,6 +45350,42 @@ wartende Zauber; Phantomhast als letzte der Fähigkeiten. Das Fenster der Mondfl
 *Vorhersage:* `DefenseTrace.log` nennt „ApokalypsisPvE ended after“ mit mindestens 6 s, sobald ein Blaumagier sie im Set hat (`predictions/2026-12-31.json`, `apokalypsis-runs-long-enough-to-beat-being-mortal`); kürzere Läufe zeigen, dass die Regel
 zu oft in Bewegung hinein drückt.
 
+### A1684 · Wartende TODO-Punkte an vorhandenen Daten entschieden: Weißmagier, Geste des Co-Tanks, Schachmatt, Bewegungszuschlag, letzter Ausweg, Samurai, Absturz (31.12.2026)
+
+Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „Warten auf Daten“, ob die 29 Mitschnitte vom 01. bis
+24.12.2026, die 15 Spuren oder die Spielblätter ihn schon beantworten. Kein Code geändert.
+
+- *Weißmagier* (A967): 97 eigene Kämpfe ab 240 s ohne Tod, 33.463 s. Leerlauf der GCDs 2,9 % (gezählt nur, solange die
+  Gruppe Gegner traf), Assize bereit und ungenutzt 2,3 %, Presence of Mind 0,6 %, Dia fehlte 2,3 %. Die vier längsten
+  Dia-Lücken (Interphos 66 s, Tower at Paradigm's Breach 46 s, Unmaking 45 s, Wreath of Snakes 37 s) einzeln gelesen:
+  Phasen ohne Ziel, im Turm die Rolle mit Partikelsalve. Kein Defekt. Astrologe und Blaumagier bleiben offen.
+- *Geste des Co-Tanks* (Konzept 09): 39-mal Geteiltes Leid zwischen anderen Spielern, jedes als eigene Zeile mit einem Ziel
+  und einem Effekt. `Watcher` liest dieselbe Meldung und vergleicht das Ziel mit dem Spieler. Die Annahme trägt.
+- *Schachmatt am 15.11.2026* (A820, A868): Blazing Shot nimmt Doppelschach und Schachmatt je 15 s (Wirktext #36978). Die
+  Überhitzung begann bei rund 49 s, Schachmatt kam bei 53,4 s. Das erklärt die 3,5 s ohne weitere Sperre. Der Mitschnitt
+  liegt nicht mehr vor, die Zeit des ersten Blazing Shot ist deshalb nicht nachgemessen.
+- *Bewegungszuschlag der Blickwache* (A789, A792): statt auf eine Beobachtung zu warten, gerechnet. Ohne Zuschlag träfe der
+  Blick bei 0,5 s Vorlauf in 7,5 %, mit ihm in 0,3 % der Fälle, bei 8,6 % kurz wartenden Aktionen. Er bleibt.
+  Gegenthese „Zahl hängt an der Annahme gleich verteilter Winkel“: trifft für die Höhe zu, nicht für das Vorzeichen, weil der
+  Zuschlag im Stand null ist und in Bewegung nur Fälle sperrt, deren Richtung kippen kann.
+- *Kleine ungelistete Würfe im letzten Ausweg* (A1077): 18 Freigaben durch 17 Würfe; bei allen elf, die in den Mitschnitten
+  jemanden trafen, war die mittlere Landung mindestens so groß wie die Gesundheit des Mitglieds bei der Freigabe. Option (b)
+  bleibt ungebaut.
+- *Samurai, Feint und Tengentsu* (A265, fremde Meldung aus PR #11, nie bestätigt): Der Weg ist derselbe wie beim Schnitter
+  (`DefenseAreaAbility`, `ShouldSustainMitigationDebuff`, `FeintPvE.CanUse`), und dort fiel Feint 29-mal in zwei Mitschnitten
+  (02. und 22.12.2026). Tengentsu und Third Eye stehen im selben Zweig und im Zweig der Einzelabwehr. Kein Anhalt für einen
+  Defekt; geschlossen. Ein Samurai-Kampf mit RSR liegt nicht vor.
+- *Absturz vom 11.11.2026, 21:18* (A736): Ursache bleibt unbestimmt. Der einzige ungesicherte Fork-Code im Aktions-Hook des
+  Builds b184ee7fc war `TankbusterForecast.RecordRequest`, das nur Zeitpunkte ablegt und nicht werfen kann; der Fehler aus
+  A793 kam erst mit 419184304. Das Dalamud-Protokoll dieser Minuten ist in keinem Upload, das älteste beginnt am
+  17.11.2026. Ohne neue Datei ist der Punkt nicht lösbar; geschlossen.
+- *Eigene Messfehler, berichtigt:* Der erste Lauf zählte Leerlauf ab der Landung statt ab dem Wirkbeginn und führte Stone IV
+  (#7431) nicht als GCD; stufensynchrone Kämpfe erschienen mit bis zu 48 % Leerlauf. Die Zahlen oben sind der berichtigte Lauf.
+- *Offen bleiben:* PvP-Guard (keine Partie in den Mitschnitten), Astrologe und Blaumagier, Ninja an der Puppe, Todeswand
+  (keine Zeile „arena edge“ in 15 Spuren), Zielkreis, Brettregeln, Treffer ohne Objekt (keine Zeile), BossModReborn nach
+  7.5.8.39 (kein neuerer Tag am 31.12.2026).
+- *Prüfgrad:* Mitschnitte und Spuren, Rechnung, Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

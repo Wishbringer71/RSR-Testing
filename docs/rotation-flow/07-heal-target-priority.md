@@ -443,13 +443,14 @@ GCD-Heilungen, „Gilt für jeden Heiler, nicht nur den Weißmagier“), der Aus
   Fall für „Lernen im Spiel“, weil ohne die Regel dasselbe geschähe. (b) Stärke: Der kleine Wurf behält die Vollheilung
   nach seinem ersten Treffer. Die Messung trüge wie die gelisteten Würfe (größter Anteil einer Landung, `highestShare`)
   und ihre Lernsperre (L5); die Abwehrregeln läsen eine eigene Tabelle nicht. Schwäche, und sie entscheidet: Sie schützt
-  vor keinem gemessenen Schaden – dass Benediktion fehlte, weil sie zuvor für einen kleinen ungelisteten Wurf ging, ist nicht
-  gemessen und konnte es in den Mitschnitten bis 13.12.2026 nicht sein, weil die Regel solche Würfe damals übersprang –,
-  kostet aber eine weitere gelernte Tabelle samt Speicher, und ihr erster Fehlgriff (ein am
+  vor keinem gemessenen Schaden: 18 Freigaben durch 17 ungelistete Würfe (Spuren und Mitschnitte vom 16. bis
+  24.12.2026). Fünfmal traf der Wurf das Mitglied, mit 64 bis 111 % seiner maximalen Gesundheit. Elf der Würfe trafen in
+  den Mitschnitten überhaupt jemanden; bei jedem war die mittlere Landung mindestens so groß wie die Gesundheit des
+  Mitglieds bei der Freigabe (kleinste: Ruf der Erde, 21 %). Die übrigen sechs trafen niemanden, ihre Größe ist unbekannt.
+  Kein bekannter Wurf war also zu klein für die Freigabe. Dagegen kostet aber eine weitere gelernte Tabelle samt Speicher, und ihr erster Fehlgriff (ein am
   Rand gemessener Wurf mit Abfall zur Mitte) ist ein Beinahe-Tod, bevor die Lernsperre greift. Ohne belegten Schaden
   ohne sie wird (b) nicht gebaut; gebaut wird sie, sobald ein Mitschnitt zeigt, dass Benediktion für einen tödlichen
-  Treffer fehlte, weil ein kleiner ungelisteter Wurf sie verbrauchte (TODO,
-  „Letzter Ausweg: kleine ungelistete Würfe messen“). (c) Stärke: frei schon vor der Zauberleiste der nächsten Welle.
+  Treffer fehlte, weil ein kleiner ungelisteter Wurf sie verbrauchte. (c) Stärke: frei schon vor der Zauberleiste der nächsten Welle.
   Schwäche, und sie entscheidet: Bevor die Zauberleiste steht, weiß niemand, wohin die Welle fällt; die Regel gäbe die
   Vollheilung für jedes Mitglied frei, das eine frühere Welle traf. (a) nimmt den Preis des Ausweichens auch hin, aber
   nur für ein Mitglied, das jetzt in der angezeigten Fläche steht; (c) für eines, das irgendwo steht. Den Fall vom

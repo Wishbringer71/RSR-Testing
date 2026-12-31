@@ -361,10 +361,14 @@ RSR von der des Guides abweicht oder der Code anders spielt, als seine Regel sag
   hinter Optionen (Paladin, Krieger, A954); Swiftcast für Wiederbelebungen. Weniger Schaden daraus ist gewollt.
 - *Im Spiel:* 19 Jobs am Puppenmitschnitt vom 20.11.2026 (A957); was dort vom Guide abwich, ist behoben – Abklinggruppen
   mit einer Ladung, Searing Light bei Abklingzeit, Wildfire nach Full Metal Field, Mana vor Embolden (A957), die Sprünge
-  des Dragoon (A961). *Ohne Mitschnitt:* Weißmagier, Astrologe, Blaumagier (TODO „Weißmagier, Astrologe und Blaumagier
-  am ersten Puppenmitschnitt gegen The Balance“).
+  des Dragoon (A961). Weißmagier an 97 eigenen Kämpfen ab
+  240 s ohne Tod (Mitschnitte vom 01. bis 24.12.2026, 33.463 s): 2,9 % Leerlauf der GCDs, solange die Gruppe Gegner traf;
+  Presence of Mind stand 0,6 %, Assize 2,3 % der Kampfzeit bereit, Dia fehlte 2,3 %. Die vier
+  längsten Lücken ohne Dia (37 bis 66 s), einzeln gelesen, sind Phasen ohne angreifbares Ziel oder eine Sonderrolle ohne
+  eigene Aktionen. *Ohne Mitschnitt:*
+  Astrologe, Blaumagier (TODO „Astrologe und Blaumagier am ersten Mitschnitt gegen The Balance“).
 - *Gegenthese:* „Gleiche Regeln auf dem Papier, anders im Spiel.“ Trifft zu – genau das fand der Mitschnitt viermal.
-  Darum gilt der Beleg je Job erst mit Mitschnitt; für die drei ohne steht er aus.
+  Darum gilt der Beleg je Job erst mit Mitschnitt; für die zwei ohne steht er aus.
 
 ### Maschinist
 

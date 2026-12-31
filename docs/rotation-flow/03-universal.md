@@ -5069,9 +5069,11 @@ liegt.
     „single defence open, nothing chosen" läuft die Wahl weiter zu `AttackAbility`. Den Laufstabilisator sperrte die
     Gruppe des Vorjobs bis 47,5 s, die Überhitzung folgte ihm (A867, A868). Doppelschach hielt seine letzte Ladung
     zurück; die Messzeile zeigte das am 20.11.2026 als „Cooldown:ChargesKept“. Seither geht jede Ladung, sobald sie bereit
-    ist (Konzept 01, „MCH“, „Doppelschach und Schachmatt gehen, sobald eine Ladung bereit ist“; A1336). Ungeklärt
-    ist Schachmatt: Es kam bei 53,4 s, 3,5 s bevor seine Gruppe 16 nach dem Dunkelritter (Salzige Erde) endete (TODO,
-    „Bereit, aber nicht genutzt: Schachmatt vor dem Ende der Gruppe des Vorjobs“).
+    ist (Konzept 01, „MCH“, „Doppelschach und Schachmatt gehen, sobald eine Ladung bereit ist“; A1336).
+    Schachmatt kam bei 53,4 s, 3,5 s bevor seine Gruppe 16 nach dem Dunkelritter (Salzige Erde, 90 s) geendet hätte. Eine
+    andere Sperre braucht es dafür nicht: Jeder Blazing Shot nimmt Doppelschach und Schachmatt 15 s Abklingzeit
+    (Wirktext #36978, xivapi, 31.12.2026), und die Überhitzung begann nach dem Laufstabilisator bei rund 49 s
+    [Schätzung: Der erste Blazing Shot gab die Gruppe frei; der Mitschnitt von damals liegt nicht mehr vor].
   - Beim Beschwörer hielt die Abwehr an der Puppe Sol-Bahamut über `RadiantAegisDueBeforeDemi` 40 s zurück. Seither
     verlangt „angegriffen“ einen Treffer eines Gegners in diesem Kampf, und allein an der Puppe bleibt jede Abwehr zu
     (A818).
@@ -7113,9 +7115,13 @@ seinen Mitschnitten und im Spiel zum Teil. Beobachtet ist am Tödlichen Strahl d
   drei dieser Blicke gingen vorbei, der vierte ist der Marker vom 16.12., der aus dem Zeitpunkt oben traf. Die Sperre
   bleibt. Wer zurückdreht, ist unbelegt; BossModReborn kann es, wenn man dort die Richtung nach einer Aktion
   wiederherstellen lässt (ab Werk aus).
-- *Abstand aus Bewegung* (B4): Im Stand ohne Wirkung; ob er im Spiel je greift, ist unbelegt. Er schützt nur in Bewegung,
-  und sein Preis ist Sperre in genau dieser Lage. Er bleibt, weil er im Stand nichts kostet; zeigt keine Aufnahme einen
-  Treffer in Bewegung, ist er ein Kandidat zum Rückbau (TODO, „Blickwache: Abstand aus Bewegung ohne Beobachtung“).
+- *Abstand aus Bewegung* (B4): Er bleibt. Wer im Vorlauf geht, verschiebt die Richtung zum Auge um den Winkel aus
+  Weg und Abstand; eine Richtung, die beim Auslösen knapp sicher war, ist es bei der Landung nicht mehr. Das ist Geometrie
+  und braucht keine Beobachtung. Gerechnet (31.12.2026; Lauftempo 6 Yalm/s, Auge in 3 bis 25 Yalm, Ziel, Gangrichtung und
+  Winkel gleich verteilt, Vorlauf samt Nachlauf 0,5 s): Ohne den Zuschlag träfe der Blick in 7,5 % der Fälle, mit ihm in
+  0,3 %; dafür wartet in 8,6 % eine Aktion höchstens bis zur Landung. Bei 1,0 s sind es 13,5 %, 1,9 % und 15,4 %. Ein Blick
+  versteinert oder tötet, eine wartende Aktion kostet unter einem GCD. Im Stand ist der Zuschlag null. *Grenze:* Die
+  Rechnung nimmt gleich verteilte Winkel an; wie oft er im Kampf greift, ist nicht gemessen.
 
 *Tragende Annahmen, je mit dem Lauf, der sie prüft:*
 
