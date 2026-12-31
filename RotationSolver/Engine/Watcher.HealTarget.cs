@@ -103,6 +103,7 @@ public static partial class Watcher
 			return;
 		}
 
+		CleanseByOthers.Note(set);
 		foreach (var (targetId, amount) in AmountsByTarget(set, ActionEffectType.Heal))
 		{
 			foreach (var member in DataCenter.PartyMembers)

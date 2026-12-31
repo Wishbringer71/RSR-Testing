@@ -80,7 +80,7 @@ internal static partial class TargetUpdater
 			UpdateAreaCasters();
 			DataCenter.UpdateTankbusterTargets();
 			DataCenter.RaisedByOthers = [];
-			DataCenter.EsunasByOthers = [];
+			CleanseByOthers.Clear();
 			// Cleared with the rest, or it keeps naming whoever was last under fire. Nothing fails
 			// when it is left behind: the set simply reports that member as threatened for as long
 			// as the party stays out of combat, and the emergency heal treats them accordingly the
@@ -614,8 +614,8 @@ internal static partial class TargetUpdater
 			_dispelPartyTargets.Delay(weakenPeople);
 
 			// The delay never outlasts the point where the cleanse could come too late (A500, A1323): a dangerous status
-			// that runs out within two GCDs - Doom and its kind - is cleansed at once. Two, because Esuna is a GCD with a
-			// cast: the next free one can be a whole GCD away, and the second is left for casting and landing.
+			// that runs out within two GCDs - Doom and its kind - is cleansed at once. Two, because Esuna is a GCD: the
+			// next free one can be a whole GCD away, and the status goes only about a second after it.
 			var dispelNow = _urgentDispel;
 			dispelNow.Clear();
 			foreach (var person in _dispelPartyTargets)
@@ -704,9 +704,9 @@ internal static partial class TargetUpdater
 		var minRemaining = 1 + DataCenter.DefaultGCDRemain;
 		foreach (var member in members)
 		{
-			// Each Esuna another player is already casting on him removes one of these; only what is
-			// left after them is ours to take (A293).
-			var leftToOthers = DataCenter.EsunasByOthers.GetValueOrDefault(member.GameObjectId);
+			// Each cleanse another player has landed on him takes one of these; only what is left after them is ours to
+			// take (A1644).
+			var leftToOthers = CleanseByOthers.Pending(member);
 			foreach (ref readonly var status in member.GetStatuses())
 			{
 				if (StatusHelper.CanDispel(status, minRemaining) && leftToOthers-- <= 0)

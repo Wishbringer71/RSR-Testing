@@ -72,8 +72,8 @@ public partial class WhiteMageRotation
 	protected static int LiturgyTriggersLeft => HitSeries.TriggersLeft();
 
 	/// <summary>Medica II, later Medica III (concept 07, "Wann der Gruppen-HoT des Jobs die Reinigung ersetzt", A1371).</summary>
-	internal override bool GroupHealOverTimeAnswers(float window)
+	internal override bool GroupHealOverTimeAnswers(int bearers, float left)
 	{
-		return GcdHotAnswers(MedicaIiiPvE.EnoughLevel ? MedicaIiiPvE : MedicaIiPvE);
+		return GcdHotAnswers(MedicaIiiPvE.EnoughLevel ? MedicaIiiPvE : MedicaIiPvE, bearers, left);
 	}
 }

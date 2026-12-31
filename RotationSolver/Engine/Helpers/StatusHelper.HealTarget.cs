@@ -30,18 +30,40 @@ public static partial class StatusHelper
 	}
 
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _holdsActions = new();
-	private static readonly System.Text.RegularExpressions.Regex HeldWording = new("unable to (execute actions|act\\b)|preventing the (execution of|use of any) actions",
+	private static readonly System.Text.RegularExpressions.Regex HeldWording = new("unable to (execute actions|act\\b)|preventing the (execution of|use of any) actions|unable to use abilities",
 		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 	private static readonly System.Text.RegularExpressions.Regex AsleepWording = new("drowsiness|sleep", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
 	/// <summary>
 	/// Concept 07, "Reinigung oder Heilung" (A1366): whether this status keeps its bearer from his actions, by its own text in
-	/// the English status sheet - a stun, a paralysis, a petrification. A sleep answers no: the next hit wakes him. A sheet
-	/// that cannot be read answers no.
+	/// the English status sheet - a stun, a paralysis, a petrification, Amnesia, which takes a tank's abilities and with them
+	/// every mitigation. A sleep answers no: the next hit wakes him. A sheet that cannot be read answers no.
 	/// </summary>
 	internal static bool HoldsActionsUntilCleansed(StatusID statusId)
 	{
-		return _holdsActions.GetOrAdd((uint)statusId, static key =>
+		return TextHolds(_holdsActions, statusId, HeldWording);
+	}
+
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _holdsInPlace = new();
+
+	// Not "sometimes preventing": a paralysed member walks out of an area.
+	private static readonly System.Text.RegularExpressions.Regex InPlaceWording = new("unable to (execute actions|act\\b)|(?<!sometimes )preventing the execution of actions",
+		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+	/// <summary>
+	/// Concept 07, "Festgesetzt vor dem nächsten Angriff" (A1642): whether this status keeps its bearer from acting and
+	/// walking, by its own text in the English status sheet - a petrification, a stun, a Deep Freeze. He stands in the next
+	/// attack everyone else leaves. A sleep answers no, and so does a sheet that cannot be read.
+	/// </summary>
+	internal static bool HoldsInPlaceUntilCleansed(StatusID statusId)
+	{
+		return TextHolds(_holdsInPlace, statusId, InPlaceWording);
+	}
+
+	private static bool TextHolds(System.Collections.Concurrent.ConcurrentDictionary<uint, bool> known, StatusID statusId,
+		System.Text.RegularExpressions.Regex wording)
+	{
+		return known.GetOrAdd((uint)statusId, static (key, wording) =>
 		{
 			try
 			{
@@ -52,13 +74,13 @@ public static partial class StatusHelper
 				}
 
 				var text = row.Description.ExtractText();
-				return HeldWording.IsMatch(text) && !AsleepWording.IsMatch(text);
+				return wording.IsMatch(text) && !AsleepWording.IsMatch(text);
 			}
 			catch (Exception)
 			{
 				return false;
 			}
-		});
+		}, wording);
 	}
 
 	/// <summary>

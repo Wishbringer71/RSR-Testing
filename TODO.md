@@ -30,21 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Reinigung: Amnesia und Kontrollverlust außerhalb des Tanks · N
-Ein Tank unter Amnesia drückt keine Minderung und wartet hinter jeder Heilung; ein Schadensausteiler im Deep Freeze
-wartet ebenso, obwohl ihn der nächste Treffer voll trifft; für Zustände außerhalb der Liste ist die Tankregel offen.
-Ort: Erkennung des Kontrollverlusts am Wirktext, Rangfolge der Reinigung.
-Nächster Schritt: Regel nach dem Zweck fassen (Zustand nimmt Aktionen oder Bewegung, während etwas trifft), je Rolle
-bilanzieren.
-Konzept 07, „Reinigung oder Heilung“.
-
-### Reinigung gegen Gruppen-HoT: Schwelle ab zwei Trägern · N
-Bei zwei oder drei Trägern eines Schadens über Zeit wählt die Regel den Gruppen-HoT; zwei Esuna nehmen den Schaden für
-weniger MP ganz.
-Ort: „Wann der Gruppen-HoT des Jobs die Reinigung ersetzt“.
-Nächster Schritt: Umschlagpunkt aus Trägerzahl, Restzeit und HoT-Dauer je Heiler rechnen.
-Konzept 07, „Reinigung oder Heilung“.
-
 ### Fremder Stern kurz vor dem Platzen: Warten bei Heilern ohne Lilien · N
 Platzt der Stern eines anderen Astrologen binnen eines GCD, kostet die eigene Flächenheilung Astrologe, Gelehrten und
 Weisen einen Schadens-GCD ohne Nutzen; gemessen ist nur der Weißmagier.

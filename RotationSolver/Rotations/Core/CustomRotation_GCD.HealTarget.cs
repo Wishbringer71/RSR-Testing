@@ -301,23 +301,32 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether the job's heal over time for the party answers a damage over time on several members within
-	/// <paramref name="window"/> seconds, so that the healer does not cleanse them one by one (concept 07, "Wann der
+	/// Whether the job's heal over time for the party answers a damage over time borne by <paramref name="bearers"/> members
+	/// for <paramref name="left"/> more seconds, so that the healer does not cleanse them one by one (concept 07, "Wann der
 	/// Gruppen-HoT des Jobs die Reinigung ersetzt", A565, A1371).
 	/// </summary>
-	internal virtual bool GroupHealOverTimeAnswers(float window) => false;
+	internal virtual bool GroupHealOverTimeAnswers(int bearers, float left) => false;
 
-	/// <summary>A GCD heal over time answers while RSR casts it against a damage over time (<see cref="HotAgainstDot"/>).</summary>
-	private protected bool GcdHotAnswers(IBaseAction hot)
+	/// <summary>
+	/// A GCD heal over time answers while RSR casts it against a damage over time (<see cref="HotAgainstDot"/>), and takes
+	/// fewer GCDs than the cleanses: one for each of its own durations the damage still runs, against one per bearer. At the
+	/// same number the cleanses win, which take all of the damage for less MP (A1643).
+	/// </summary>
+	private protected bool GcdHotAnswers(IBaseAction hot, int bearers, float left)
 	{
-		return hot.EnoughLevel && hot.IsEnabled && Service.Config.HotAgainstDot && Service.Config.AutoHeal && CanHealAreaSpell;
+		return hot.EnoughLevel && hot.IsEnabled && Service.Config.HotAgainstDot && Service.Config.AutoHeal && CanHealAreaSpell
+			&& left <= (bearers - 1) * DefensiveValues.DurationOf(hot.ID);
 	}
 
-	/// <summary>An ability answers while its heal over time runs, or once it is back within <paramref name="window"/>.</summary>
-	private protected static bool AbilityHotAnswers(IBaseAction hot, float window)
+	/// <summary>
+	/// An ability answers while its heal over time runs, or once it is back before the damage ends and before the cleanses,
+	/// one GCD per bearer, would be through. It costs no GCD.
+	/// </summary>
+	private protected static bool AbilityHotAnswers(IBaseAction hot, int bearers, float left)
 	{
 		return hot.EnoughLevel && hot.IsEnabled
-			&& (hot.Cooldown.ReadyWithin(window) || hot.Cooldown.RecastTimeElapsedRaw < DefensiveValues.DurationOf(hot.ID));
+			&& (hot.Cooldown.ReadyWithin(Math.Min(bearers * DataCenter.DefaultGCDTotal, left))
+				|| hot.Cooldown.RecastTimeElapsedRaw < DefensiveValues.DurationOf(hot.ID));
 	}
 
 	/// <summary>

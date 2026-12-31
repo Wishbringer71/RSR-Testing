@@ -83,6 +83,12 @@ What this release changes in the fight. For the whole distance from upstream, se
   nobody to raise. The threshold is 2400 by default now, the cost of a raise, instead of 2000.
 - **A member who receives less healing counts with all he lacks.** Under a status that halves healing, a member at 40% counted
   as 70% for the party heal, and it came later although he needs more. He is left out only where hardly anything arrives.
+- **Esuna for a member who can neither act nor move.** Petrified, stunned or frozen in a fight, he stands in the next attack everyone else
+  walks out of. The cleanse now goes before a heal, unless someone is about to die. In 29 recorded sessions 15 of 16 members left petrified
+  until the end took such a hit, for half their HP on average; none of the 16 freed earlier did.
+- **Esuna for a tank under Amnesia.** While enemies attack him he gets it as quickly as for a stun: Amnesia takes his mitigations.
+- **Two members with a long damage over time.** White Mage and Astrologian cleanse them where the group heal over time would take as many GCDs.
+- **No second Esuna behind another healer's.** For the second in which his cleanse has landed but the status still shows, yours leaves it to him.
 - **Shields for a member no heal reaches.** Under a status that nullifies healing, a member attacked without an announced hit got
   nothing once he was about to fall. The healer's single-target defence now goes on him.
 - **Reiryu: Benediction goes when the healing runs late.** So does the last charge of Essential Dignity, on the figure that misses

@@ -116,11 +116,6 @@ internal static partial class DataCenter
 
 	public static IBattleChara? DispelTarget { get; set; }
 
-	/// <summary>
-	/// How many Esunas other players are casting on each party member right now, by object id (A293).
-	/// </summary>
-	internal static Dictionary<ulong, int> EsunasByOthers { get; set; } = [];
-
 	public static List<IBattleChara> AllTargets { get; set; } = [];
 	public static Dictionary<float, List<IBattleChara>> TargetsByRange { get; set; } = [];
 

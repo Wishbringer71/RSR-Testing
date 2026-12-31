@@ -2266,13 +2266,15 @@ Action 18318, 17.12.2026). Ohne Aetheric Mimicry: Healer gelten für ihn die Gr�
 weil 50 Potenz keine Heilung ersetzen; mit ihr ist Exuviation eine Gruppenheilung, die nebenbei reinigt, und steht unter
 den Heilregeln.
 
-**Fremde Reinigung zählt.** RSR zählt die Esuna-Casts anderer Spieler je Mitglied (`TargetUpdater.UpdateCastsByOthers`,
-dieselbe Erhebung wie für fremde Wiederbelebungen, Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“); die
-eigene Esuna nimmt nur, was nach ihnen an entfernbaren Effekten übrig bleibt.
+**Fremde Reinigung zählt (A1644).** Esuna hat keine Wirkzeit (xivapi v2, Action 7568, 31.12.2026: 0; in 29 Mitschnitten vom 01.–24.12.2026 kein
+Wirkbeginn auf 284 Einsätze); ein Wirkbalken kündigt die fremde also nicht an. Zwischen ihrem Effekt und dem Verschwinden des Zustands vergeht aber
+im Mittel 1 s, und zwölfmal warf in dieser Zeit ein zweiter Heiler auf dasselbe Mitglied – ein GCD und 400 MP für nichts, wenn es nur einen Zustand trug. RSR liest den
+Effekt fremder Reinigungen (Esuna, Warden's Paean) und überlässt ihnen so viele Zustände, bis sie weg sind, höchstens einen GCD lang (`CleanseByOthers`); die eigene
+Esuna nimmt, was danach übrig bleibt. *Nicht zu verhindern:* zwei Heiler, die im selben Augenblick drücken.
 
 **Was gilt (A565):** Eine Reinigung geht nur dann vor jeder Heilung, wenn sie selbst ein Leben rettet. Alles andere
 reinigt RSR erst, wenn weder Heilung noch Abwehr ansteht; ein Zustand, der beim Ablauf in einen schlimmeren umschlägt,
-wartet darauf nicht (A574). Die Rücklage der Wiederbelebung gilt für alles außer einem Zustand, der am Ende tötet. Vier Arten reinigbarer Zustände, jede an den
+wartet darauf nicht (A574). Die Rücklage der Wiederbelebung gilt für alles außer einem Zustand, der am Ende tötet. Fünf Arten reinigbarer Zustände, jede an den
 eigenen Daten des Spiels erkannt:
 
 | Art | Erkannt an | Beispiele (Standardliste) | Wann RSR reinigt |
@@ -2280,7 +2282,8 @@ eigenen Daten des Spiels erkannt:
 | **tötet am Ende** | Symbol von Verhängnis (215503, sechs Doom-Zeilen) oder Wirktext mit „KO" (Necrosis 2965, Throttle 700; xivapi, 05.11.2026) | Doom (910, 3364, 4594), Necrosis (2965) | vor jeder Heilung – sie rettet ein Leben; nur der Heilung eines Mitglieds der kritischen Klasse weicht sie, solange danach noch Zeit für jede tödliche Reinigung bleibt (A1365) |
 | **schlägt beim Ablauf um** (A574) | Wirktext nennt, was beim Ablauf oder ohne Reinigung folgt: „When this effect expires …", „… when effect expires", „If not cured …", „… before it detonates" (xivapi, 05.11.2026) | Freezing 2251 (dann Deep Freeze), Half-asleep 3022 (dann Sleep), Nymian Plague 785 (Verwandlung), Aetherochemical Bomb 723 (detoniert) | vor jeder Heilung, solange kein Mitglied in der kritischen Klasse steht – dessen Heilung rettet jetzt ein Leben, die Reinigung erst beim Ablauf; läuft er innerhalb von zwei GCDs ab, ohne die eingestellte Reinigungsverzögerung (Konzept 18, „Tarnung: Zufallsverzögerungen“), der kritischen Klasse weicht er weiter; die Rücklage der Wiederbelebung bleibt |
 | **Schaden über Zeit** | Wirktext „damage over time" (derselbe Erkenner wie Konzept 08, „Schaden über Zeit: HoT gegen DoT“) | Bleeding (273), Poison (2104), Concussion (3521) | liegt er, solange ein Gegner in Reichweite ist, auf mehr als einem Mitglied und antwortet der Gruppen-HoT des Jobs rechtzeitig („Wann der Gruppen-HoT des Jobs die Reinigung ersetzt“), nie – dann antwortet die Heilung über Zeit für die Gruppe (Weißmagier, Astrologe: Konzept 08, „Schaden über Zeit: HoT gegen DoT“; Gelehrter, Weiser: ihre Fähigkeiten über die Heilschwellen); auf einem einzigen Mitglied, ohne Gegner in Reichweite oder ohne rechtzeitigen Gruppen-HoT wie die übrigen |
-| **übrige** | alles andere auf der Liste „Dispellable debuffs" | Stun, Sleep, Silence, Paralysis, Bind, Slow (561 u. a.), Blind | am angegriffenen Tank nach „Kontrollverlust am Tank“, sonst nur ohne Heil- und Abwehranlass und nur mit Mana über der Rücklage der Wiederbelebung |
+| **hält an Ort und Stelle** (A1642) | Wirktext sagt, dass der Träger nichts tun kann, ohne „sometimes“ und ohne Schlaf | Petrification 1511, Stun, Deep Freeze 3219, Terror 3942, Concussion 997 | im Kampf bei jeder Rolle wie die zweite Art, nach dieser: vor jeder Heilung, solange kein Mitglied in der kritischen Klasse steht und nach der Reinigung noch mindestens ein GCD des Zustands bliebe („Festgesetzt vor dem nächsten Angriff“) |
+| **übrige** | alles andere auf der Liste „Dispellable debuffs" | Sleep, Silence, Paralysis, Bind, Slow (561 u. a.), Blind | am angegriffenen Tank nach „Kontrollverlust am Tank“, sonst nur ohne Heil- und Abwehranlass und nur mit Mana über der Rücklage der Wiederbelebung |
 
 *Was keine Reinigung nimmt, nimmt volle Heilung (A573, A1396):* Sagt der englische Wirktext „Effect dissipates once fully
 healed", endet der Zustand erst bei vollen LP und ist nicht reinigbar (`CanDispel` nein). Dasselbe gilt für True Walking
@@ -2305,7 +2308,8 @@ auf einem Mitglied, ein anderes nach einem Raidwide in der kritischen Klasse: RS
 GCD der nächste Treffer, stirbt das zweite, obwohl die Reinigung einen GCD später noch rechtzeitig gekommen wäre.
 **Was gilt (A1365):** Der Zustand, der am Ende tötet, weicht dieser Heilung, solange die Zeit für alle reicht. Tragen n Mitglieder einen, geht die
 Reinigung vor, sobald der früheste vom nächsten GCD an gerechnet innerhalb von n + 1 GCDs abläuft: je Träger einer und
-einer als Reserve, falls ein Wurf ausfällt. Ohne Anzeige der Restzeit geht sie sofort.
+einer als Reserve, falls ein Wurf ausfällt. Ein Zustand ohne Restzeit gilt als gerade ablaufend und wird nie gereinigt; unter 523
+reinigbaren Zuständen in 29 Mitschnitten (01.–24.12.2026) nannte jeder sein Ende.
 - *Wen zuerst:* den Träger mit der kürzesten Restzeit, bei Gleichstand den nächsten. Zwei Verhängnisse mit 4 und 12 s,
   das zweite näher: Nach der Entfernung gewählt stirbt der erste.
 - *Nur, wo eine Heilung oder Abwehr ansteht:* Sonst geht die Reinigung sofort; sie wiche für nichts.
@@ -2328,6 +2332,11 @@ Die Dringlichkeit – ein Zustand, der innerhalb von zwei GCDs abläuft, geht oh
 tötet und nicht umschlägt, endet nur.
 
 **Wann der Gruppen-HoT des Jobs die Reinigung ersetzt (A1371).** Er muss antworten, bevor die Reinigungen fertig wären.
+- *Wie viele Träger (A1643):* Beim GCD-HoT entscheidet, was weniger GCDs kostet: eine Reinigung je Träger oder ein HoT je begonnener HoT-Laufzeit, die der DoT noch dauert. Der HoT antwortet nur, wenn er
+  mit weniger Würfen auskommt; bei Gleichstand reinigt RSR, weil zwei Esuna 800 MP kosten und den Schaden ganz nehmen, zwei Medica II 2.000 MP und nur einen Teil. Zwei Träger mit 30 s Gift: zwei
+  HoTs gegen zwei Reinigungen, also Esuna. Zwei Träger mit 12 s, drei mit 30 s: HoT. 
+  *Gemessen (29 Mitschnitte):* Von 29 reinigbaren DoTs auf zwei bis fünf Mitgliedern in Instanzen ticken 27 mit 4 bis 19 % der maximalen LP, einer mit 2 %, einer mit 48 %. Ein HoT-Tick (150 Potenz) gleicht die meisten davon nicht aus; die Zahl der HoTs ist also die günstige Annahme für den HoT.
+  Beim HoT aus einer Fähigkeit kostet die erste Antwort keinen GCD; dort bleibt die Regel unten ohne diese Rechnung.
 - *Weißmagier und Astrologe* – Medica II oder III, Aspected Helios oder Helios Conjunction, auf der Stufe gelernt und
   nicht abgeschaltet: solange RSR ihn gegen den DoT wirkt. Dazu stehen „Heal over time against an enemy's damage over
   time“ (ab Werk an, Konzept 08, „Schaden über Zeit: HoT gegen DoT“) und die automatische Heilung an, und die Rotation
@@ -2356,16 +2365,35 @@ Reinigung wie die zweite Art vor jeder Heilung außer der eines Mitglieds der kr
 - *Erkannt am Wirktext:* „unable to execute actions“, „unable to act“, „preventing the execution of actions“, „preventing
   the use of any actions“. Unter den reinigbaren Zuständen sind das Stun, Paralysis, Concussion 997 und 3513, Silence
   1347, Petrification 1511, Deep Freeze 3219, Terror 3942 und Miracle of Nature 3085 (xivapi v2, alle 5850 Zeilen des
-  Statusblatts, 23.12.2026). Amnesia (Status 5, reinigbar) trifft keiner der vier Texte, obwohl sie dem Tank die Fähigkeiten und damit die Minderungen
-  nimmt (TODO, „Reinigung: Amnesia und Kontrollverlust außerhalb des Tanks“). Schlaf und Nightmare zählen nicht: Den Tank, den ein Gegner schlägt, weckt der nächste Treffer.
+  Statusblatts, 23.12.2026). Dazu „unable to use abilities“: Amnesia (Status 5) nimmt dem Tank die Fähigkeiten und damit
+  jede Minderung (A1642). Pacification (nur Waffenfertigkeiten) und Bind (nur Bewegung) lassen ihm seine Minderungen und
+  zählen nicht. Schlaf und Nightmare zählen nicht: Den Tank, den ein Gegner schlägt, weckt der nächste Treffer.
+- *Gleich, ob der Zustand auf der Liste „Dispellable debuffs“ steht:* Gelesen wird der Wirktext jedes reinigbaren Zustands.
 - *Nur, wenn sie ihm etwas bringt:* Nach der Reinigung bliebe vom Zustand noch mindestens ein GCD; einen kürzeren Rest
-  sitzt er ab, und der GCD heilt.
+  sitzt er ab, und der GCD heilt. Eine Betäubung unter zwei GCDs bleibt deshalb ohne Reinigung.
 - *Die Rücklage der Wiederbelebung bleibt,* wie bei der zweiten Art.
 - *Preis:* ein GCD Heilung später für ein Mitglied unter der Heilschwelle, aber über der kritischen Linie, das einen GCD warten kann.
 - *Falsifikation:* (1) *Kein Defekt:* Die Heilung trägt den Tank durch die Betäubung; im Pull kostet jede fehlende
-  Minderung danach mehr Heilung als den einen GCD. (2) *Option falsch:* Die Reinigung für jedes Mitglied vorziehen – einem
-  Damage Dealer fehlt nur Schaden, einem Heiler hilft der andere; beide bleiben unter den übrigen. (3) *Ausgeliefert, und
+  Minderung danach mehr Heilung als den einen GCD. (2) *Option falsch:* Paralyse und Amnesia für jedes Mitglied vorziehen – einem
+  Damage Dealer fehlt nur Schaden, einem Heiler hilft der andere, und beide können laufen; diese bleiben unter den übrigen. (3) *Ausgeliefert, und
   nichts ändert sich:* bei Betäubungen unter zwei GCDs, bei nicht reinigbaren (Stun 2656) und ohne Mana über der Rücklage.
+
+**Festgesetzt vor dem nächsten Angriff (A1642).** Wer weder handeln noch laufen kann, steht im nächsten Angriff, dem alle anderen ausweichen.
+Seine Reinigung ist dann die Heilung, die er sonst einen Augenblick später braucht.
+- *Gemessen:* 32 Versteinerungen (Status 1511, 8 s) auf Mitglieder in 29 Mitschnitten (01.–24.12.2026), im ersten Weg von Jeuno und im dritten von
+  Windurst. Sechzehn standen bis kurz vor dem Ablauf versteinert: Fünfzehn traf 6 bis 8 s nach Beginn ein Angriff mit 5 bis 6 s Wirkzeit, dem man ausweichen
+  kann (Schattenhieb, Dissoziationskette), für 32 bis 69 % der maximalen LP, im Mittel 53 %. Sechzehn kamen früher frei; keinen davon traf dieser Angriff.
+- *Bilanz:* Eine Reinigung (400 MP, ein GCD) erspart im Mittel gut die Hälfte einer LP-Leiste; so viel bringt keine einzelne Heilung für denselben GCD. Sie zählt deshalb auch
+  dann, wenn eine Heilung ansteht.
+- *Warum nicht erst beim Wirkbalken:* Der Angriff begann rund 2 s nach der Versteinerung. Wer ihn abwartet, wirft bis zu einen GCD später, und der Zustand geht erst rund 1 s
+  nach dem Wurf: Zum Hinauslaufen bleibt dann kaum Zeit.
+- *Wie viele:* Die Frist begrenzt es selbst. Bei 8 s passen zwei bis drei Reinigungen hinein, danach heilt der Heiler wieder.
+- *Nicht erfasst:* Schlaf – der nächste Treffer weckt zwar erst nach dem Schaden, aber 21 Fälle in denselben Mitschnitten blieben ohne Treffer. Paralyse sperrt nur
+  zeitweise und lässt laufen (4 schwere Treffer in 31 Fällen). Bind hält nur die Füße: zwei Fälle, kein Treffer; trifft einen Gebundenen ein vermeidbarer Angriff, kostet das hier eine Heilung.
+- *Preis:* ein GCD Heilung später für ein Mitglied unter der Heilschwelle, aber über der kritischen Linie; ohne folgenden Angriff bleibt dem Befreiten nur sein Schaden als Gewinn.
+- *Falsifikation:* (1) *Kein Defekt:* Der Getroffene überlebt bei 53 % – mit voller Leiste; nach einem Raidwide nicht, und die Heilung kostet denselben GCD. (2) *Option falsch:* Den Versteinerten
+  erst heilen: hebt ihn für den Treffer, den die Reinigung ganz erspart. (3) *Ausgeliefert, und nichts ändert sich:* wo kein Heilanlass ansteht (dort reinigte RSR schon), ohne Mana über
+  der Rücklage und wo ein anderer Heiler schneller ist.
 
 **Belegt am Odin-Kampf (sein Upload vom 05.11.2026, Weißmagier, stufensynchron 50, acht Mitglieder):**
 Odin legt mit Einherjar (39 bis 41 % auf alle acht) Bleeding für 30 s auf jeden, mit anderen Angriffen Slow für 10 s.
@@ -2398,7 +2426,7 @@ am Odin-Kampf 22 Esuna für 8.800 MP, drei davon, während ein Mitglied bei 0 % 
 **Gegenthesen.**
 - *Ein Zustand, der nur Zeit kostet, darf hinter jeder Heilung warten.* Für den Tank, den ein Gegner angreift, gilt das
   nicht (Abschnitt „Kontrollverlust am Tank“): Seine fehlende Minderung nimmt der Gruppe mehr als ein GCD Heilung gibt.
-- *Ein Schaden über Zeit auf zwei Mitgliedern, und kein Gruppen-HoT des Jobs antwortet:* Zwei Reinigungen
+- *Ein Schaden über Zeit auf zwei Mitgliedern, und kein Gruppen-HoT des Jobs antwortet (oder er bräuchte so viele GCDs wie die Reinigungen):* Zwei Reinigungen
   wären billiger als das Durchheilen. Widerlegt durch die Tabelle: Ohne Gruppen-HoT gilt der DoT wie die übrigen und
   wird gereinigt, sobald nichts ansteht. Ebenso ohne Gegner in Reichweite, wo kein GCD gegen Schaden steht.
 - *Unter Mana-Not fällt die Reinigung einer Betäubung oder eines Schlafs bei einem anderen Mitglied weg.* Nicht

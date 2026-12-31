@@ -44879,6 +44879,34 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* In `DefenseTrace.log` steht bei der Entscheidung eines Heilers „no heal reaches … who is attacked and about to fall“; das Ziel der Einzelabwehr daneben ist dieses Mitglied.
 *Prüfgrad:* Mitschnitte für die Häufigkeit, Quelltext, Compile; im Spiel nicht beobachtet.
 
+### A1642 · Reinigung: festgesetzte Mitglieder jeder Rolle, Amnesia am Tank (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Gemessen (29 Mitschnitte, 01.–24.12.2026):* 32 Versteinerungen (Status 1511, 8 s) auf Mitglieder. 16 standen mindestens 6,8 s: 15 davon traf nach 6 bis 8 s ein ausweichbarer Angriff für 32 bis 69 % der maximalen LP (Mittel 53 %). 16 kamen früher frei: 0 davon. Übrige reinigbare Sperren: Paralyse 31 Fälle mit 4 schweren Treffern, Schlaf 21 ohne Treffer, Bind 2 ohne Treffer; Amnesia kam nicht vor.
+*Umgesetzt:* `StatusHelper.HoldsInPlaceUntilCleansed` liest am Wirktext, wer weder handeln noch laufen kann; im Kampf steht seine Reinigung nach den umschlagenden Zuständen vor jeder Heilung, außer der eines Mitglieds der kritischen Klasse. Am angegriffenen Tank zählt nun auch „Unable to use abilities“ (Amnesia).
+*Offene Teilfrage geschlossen:* Die Tankregel gilt schon für Zustände außerhalb der Liste, weil sie den Wirktext liest.
+*Falsifikation:* Konzept 07, „Festgesetzt vor dem nächsten Angriff“.
+*Vorhersage:* In einem ACT-Mitschnitt mit RSR als Heiler im ersten Weg von Jeuno oder im dritten von Windurst fällt Esuna (7568) binnen eines GCD auf einen Versteinerten, solange kein Mitglied in der kritischen Klasse steht und das Mana über der Rücklage liegt.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1643 · Reinigung gegen Gruppen-HoT nach der Zahl der GCDs (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Gemessen (dieselben Mitschnitte):* 29 reinigbare DoTs mit Ticks auf zwei bis fünf Mitgliedern in Instanzen, Laufzeit 12 bis 30 s, je Tick 4 bis 19 % der maximalen LP (einer 2 %, einer 48 %).
+*Entschieden:* Beim GCD-HoT (Weißmagier, Astrologe) antwortet der HoT nur, wenn er weniger GCDs braucht als eine Reinigung je Träger: ein HoT je begonnener HoT-Laufzeit. Gleichstand geht an Esuna (400 MP je Wurf gegen 1.000 für Medica II, xivapi v2). Gelehrter und Weiser antworten ohne GCD; dort bleibt die Regel.
+*Verworfen:* die Tickstärke mitrechnen – sie verlangt eine Heilmenge je Potenz, die RSR nicht misst; ohne sie irrt die Regel zugunsten des HoT.
+*Vorhersage:* Zwei Träger mit 30 s Gift, Weißmagier, kein Heilanlass: zwei Esuna statt Medica II.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1644 · Fremde Reinigung am Effekt statt am Wirkbalken (31.12.2026)
+
+*Anlass:* beim Prüfen von A1642 gefunden.
+*Befund:* Esuna hat keine Wirkzeit (xivapi v2, Action 7568: `Cast100ms` 0; 0 Wirkbeginne auf 284 Einsätze). Die Zählung fremder Reinigungen (A293) las den Wirkbalken und zählte deshalb nie. Konzept 07 und 18 sowie ein Code-Kommentar nannten eine Wirkzeit; Konzept 07 nannte eine sofortige Reinigung tödlicher Zustände ohne Restzeit, die `CanDispel` nie zulässt.
+*Gemessen:* Der Zustand geht im Mittel 1 s nach dem Effekt; 12 von 284 Reinigungen fielen in diese Zeit hinter die eines anderen Heilers. 523 reinigbare Zustände auf Mitgliedern, alle mit Restzeit.
+*Umgesetzt:* `CleanseByOthers` liest den Effekt von Esuna und Warden's Paean anderer Spieler und überlässt ihnen den Zustand, bis er weg ist, höchstens einen GCD. Die Zählung am Wirkbalken entfällt.
+*Preis:* Ging die fremde Reinigung ins Leere, wartet die eigene höchstens einen GCD.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
