@@ -15,6 +15,17 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: `IBaseAction.CanUse` of a party damage buff asks the other members too
+
+The signature stays. An ability that gives the party a damage buff and heeds the buff of others (`StatusFromSelf = false`:
+Searing Light, Arcane Circle, Battle Litany and the like) is now also refused while a living member within its radius carries
+that buff from somebody else. `skipStatusProvideCheck: true` fires it anyway.
+
+### Changed in RotationSolver: `SummonerRotation.AllSearingPhasesHeld` judges a phase when it ends
+
+The signatures stay. A burst phase counts as taken when another's Searing Light stood in it at any time, not only on entering
+it, and is judged once it is over.
+
 ## 7.5.8.33+wsh1
 
 ### Changed in RotationSolver: when `IBaseAction.CanUse` renews a single-target heal over time

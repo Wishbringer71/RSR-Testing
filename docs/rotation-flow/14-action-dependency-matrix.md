@@ -448,9 +448,9 @@ Die Regeln zur Rücklage des Aetherflow und zur Gunst stehen in Konzept 01, SMN,
 | Punkt | The Balance | RSR | Stand |
 |---|---|---|---|
 | Opener | Titan zuerst; Ruin III vorab gewirkt | Ruin III im Countdown, Reihenfolge ab Werk Titan, Garuda, Ifrit | deckt sich |
-| Searing Light | „on cooldown to align with all other two minute party buffs" | im Solar-Fenster; als einziger Beschwörer bei schnellerem GCD bei Abklingzeit, wo andere Mitglieder in diesem Kampf Raidbuffs setzen, sonst in der nächsten Burstphase (A957, A974); Sonderfälle mehrerer Beschwörer | Konzept 12 |
+| Searing Light | „on cooldown to align with all other two minute party buffs" | hinter der Solar-Beschwörung; als einziger Beschwörer bei schnellerem GCD bei Abklingzeit, wo andere Mitglieder in diesem Kampf Raidbuffs setzen, sonst in der nächsten Burstphase (A957, A974); Sonderfälle mehrerer Beschwörer | Konzept 12 |
 | Energy Drain | früh in der Demi | in jeder großen Beschwörung, sobald der Aetherflow leer ist; unter dem eigenen Searing Light außerhalb einer Demi auf einen sterbenden Boss (Upstream 33cd2a99b, A458); zwischen zwei Demis auf Abklingzeit, wenn die nächste weiter als einen GCD entfernt ist (Konzept 01, SMN, *Energy Drain auch zwischen zwei Demis*) | deckt sich |
-| Sunflare, Exodus, Akh Morn, Revelation | unter Buffs | sofort in der großen Beschwörung, nach Searing Light | deckt sich |
+| Sunflare, Exodus, Akh Morn, Revelation | unter Buffs | sofort in der großen Beschwörung, nach Searing Light; kommt er erst in der laufenden Demi zurück, warten sie auf ihn | deckt sich |
 | Mountain Buster | jede Gunst sofort einweben | nach Searing Light und Lux Solaris, vor dem Aetherflow | deckt sich |
 | Ruin IV | eine je Zyklus, nie in einer Demi; „any time between demi-primal phases (except during the 1-2 melee combo during Ifrit phase)" (abgerufen am 29.10.2026) | außerhalb der Demi am Ende einer Phase (`UseFillers`) und in der Ifrit-Phase, wenn kein Ruby Rite geht – etwa in Bewegung –, nach Crimson Strike (Upstream 33cd2a99b, A458) | deckt sich |
 | Ruin III | so selten wie möglich, Demis nicht verzögern | nur als letzter Füller | deckt sich |
@@ -458,7 +458,7 @@ Die Regeln zur Rücklage des Aetherflow und zur Gunst stehen in Konzept 01, SMN,
 | Swiftcast | Wiederbelebung zuerst, Slipstream nur situativ | Wiederbelebung (Einstellung an), alle Rotationsoptionen dafür ab Werk aus, auch Upstreams „Swiftcast for movement uptime" (444388102) | deckt sich mit seiner Regel |
 | Lux Solaris | für einen Raidwide halten, vor Ablauf nutzen | eigene Entscheidung (Konzept 01, „Wann Lux Solaris zündet“) | deckt sich |
 | Rekindle | immer nutzen | niedrigster Anteil, sonst er selbst; spätestens drei GCDs vor Phasenende | deckt sich |
-| Trank | Opener spät eingewebt, danach im Sechs-Minuten-Fenster | unter dem eigenen Searing Light, sobald nutzbar und vorhanden, nach „Tincture usage" (ab Werk nur in High-End-Inhalten); nach 300 s Wiederverwendung (Item 44165) ist das nächste eigene Fenster das der sechsten Minute; die Stelle bleibt `GeneralAbility` (A497) | deckt sich |
+| Trank | Opener spät eingewebt, danach im Sechs-Minuten-Fenster | in der Burst-Demi, sobald nutzbar und vorhanden, nach „Tincture usage" (ab Werk nur in High-End-Inhalten); nach 300 s Wiederverwendung (Item 44165) ist das nächste eigene Fenster das der sechsten Minute; die Stelle bleibt `GeneralAbility` (A497) | deckt sich |
 | Lucid Dreaming | bei rund 70 % MP | Schwelle in MP, ab Werk 6400 von 10000 | weicht ab: Bindung an MP und Höhe sind seine Entscheidung, damit nichts über die volle Leiste läuft (Konzept 18, „Wiederbelebung, Verbrauchsgüter, MP“) |
 | Physick | kein Einsatz im Endgame | nur mit „Use Physick above level 30" (ab Werk aus) | deckt sich |
 

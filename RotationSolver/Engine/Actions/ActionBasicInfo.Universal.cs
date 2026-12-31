@@ -413,6 +413,38 @@ public readonly partial struct ActionBasicInfo
 	}
 
 	/// <summary>
+	/// Concept 03, "Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist": whether a living member this action
+	/// reaches carries the same damage buff from another, or is about to. The player does not carry it when he was dead or out of
+	/// range as it went out, and his own copy would replace it on everyone else. By the same lead as on the player himself.
+	/// </summary>
+	private readonly bool ReplacesBuffOnMember()
+	{
+		var setting = _action.Setting;
+		if (setting.StatusFromSelf || IsRealGCD || !GivesDamageBuff(setting) || !ActionTooltip.ReachesParty(AdjustedID))
+		{
+			return false;
+		}
+
+		var members = DataCenter.PartyMembers;
+		if (members == null)
+		{
+			return false;
+		}
+
+		foreach (var member in members)
+		{
+			if (member != null && !member.IsDead && !member.IsPlayer() && member.DistanceToPlayer() <= _action.TargetInfo.EffectRange
+				&& (ArrivingStatuses.Blocks(false, member, setting.StatusProvide)
+					|| !member.WillStatusEndGCD(_action.Config.StatusRefreshGcdCount, 0, false, setting.StatusProvide)))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// The kinds of attack this action is (concept 03, "Gegner mit Stacheln", A1335): magic where the sheet says 5; physical
 	/// where it names a weapon's kind or the weapon itself (1 to 4, -1); the job's own where it says none (0, breath, limit
 	/// break). None for an action whose text states no damage, such as Provoke, Reprisal or Interject. Measured in 27 logs:
@@ -446,7 +478,7 @@ public readonly partial struct ActionBasicInfo
 
 	/// <summary>
 	/// Whether the game refuses the action now for a reason other than its recast or a running cast, which it names first and
-	/// which hide every reason behind them (concept 12, "Ein Beschwörer: Zündung vor der Burst-Beschwörung", A1584).
+	/// which hide every reason behind them (concept 12, "Ein Beschwörer: Zündung hinter der Burst-Beschwörung", A1584).
 	/// </summary>
 	internal readonly unsafe bool RefusedByGame
 	{

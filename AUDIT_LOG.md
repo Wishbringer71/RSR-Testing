@@ -44657,6 +44657,40 @@ die Fläche und für das Zurückholen an Gegnern mit Stacheln (`LoosePack.IsLoos
 *Vorhersage:* `pick-up-enmity-percent`: Jede Spurzeile „tank ranged pick-up“ nennt die eigene Feindseligkeit zwischen 0 und 99 % oder „none yet“. Widerlegt ist die Deutung als Prozentzahl,
 wenn dort ein anderer Wert steht.
 
+### A1621 · Searing Light: Platz hinter der Beschwörung, keine Beschwörung wartet (31.12.2026)
+
+*Anlass:* vier TODO-Punkte zu Searing Light (Platz vor der Beschwörung, 60 s Takt und schnellerer GCD, Gruppe, Tinktur und Stufe 66 bis 69), Konzept 12.
+*Research:* FFLogs, 30.12.2026, 62 Spitzenkämpfe gegen sieben Bosse: sechs Impulse in 519 von 542 Demis (Solar 284 von 296, Bahamut 128 von 132, Phoenix 107 von 114), der erste im Median
+2,495 s, der letzte 14,901 s nach der Beschwörung. Searing Light gegen Solar im Median +3,2 s (293 Einsätze, einer davor, 72 vor dem ersten Impuls). Solar bis Solar Median 120,7 s
+(5/25/75/95 %: 119,9/120,3/121,5/125,8). Das Phasenmodell zählte fünf Demi-GCDs; es sind sechs und die Beschwörung (Solar 7300, Bahamut 5700, Phoenix 5680, Primal 3675 je 17,5 s, Zyklus 31 240).
+*Rechnung über ganze Kämpfe (120 bis 720 s), dahinter gegen davor, Potenz je Sekunde:* +1,28 (2,50 s GCD), +2,94 (2,45), +0,70 (2,40), +0,80 (2,35), +1,00 (2,30). Die Beschwörung bis zum Buff
+aufhalten: −2,7 bis −6,8. Auch mit stets belegtem ersten Platz nicht schlechter als die alte Regel.
+*Optionen:* Nullvariante (davor, Beschwörung wartet); dahinter mit Warten; dahinter ohne Warten (gewählt).
+*Umgesetzt:* `SMN_Reborn.SearingLight.cs`: Zündfenster als eine Regel (`SearingLightWindowOpen`), nur mit Burst; Abschlüsse warten auf einen Buff, der in der laufenden Demi zurückkommt
+(`SearingLightComesInThisDemi`); auf 66 bis 69 trägt die Dreadwyrm Trance den Burst; Aetherflow unter jedem laufenden Buff; Tinktur in der Burst-Demi. Entfallen: der Platz vor der Beschwörung,
+`searingSettled`, `searingBackSoon`, `SearingLightOnCooldownAlone`, `SearingLightInAnyDemi`, `NoteSearingAhead`.
+*Titan-Block vor Ifrit:* bleibt offen, gerechnet; auf Ifrit warten bringt 39 Potenz je Zündung und kostet 12,5 s, in denen ein anderer zuvorkommt.
+*Feste Zahl:* zwei GCDs hinter dem zurückkehrenden Buff: vier Plätze für drei Aktionen.
+*Vorhersage:* `searing-light-behind-its-summon` (eine Ladung, die seit mindestens 3 s bereit ist, fällt in Solar vor dem ersten Demi-GCD) und `searing-light-never-ahead-of-a-summon`. Widerlegt, wenn die Zeile
+„AFTER the first demi GCD“ oder in keiner Phase „before the summon“ nennt. `searing-light-right-before-its-summon` (A1584) ist mit seiner Zeile entfallen, ohne je beurteilt worden zu sein.
+*Prüfgrad:* FFLogs, Modelle mit Selbsttest, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1622 · Phasenbuch über das ganze Fenster (31.12.2026)
+
+*Anlass:* Hinter der Beschwörung gezündet, steht ein fremder Searing Light beim Betreten der Phase nie; das Buch, das dort urteilte, sähe ihn nicht mehr.
+*Umgesetzt:* `UpdateSearingPhaseBook` urteilt beim Verlassen: fremder Buff irgendwann gesehen – belegt, auch wenn der eigene folgte; nur der eigene – ungewertet; keiner – frei.
+*Gerechnet (`searing_light_coverage.py`):* Gegenspieler in jeder Demi, synchron, drei Beschwörer 54,4 % des eigenen Schadens unter einem Buff gegen 51,9 % beim Blick auf das Betreten. Die erste Fassung wertete eine
+Phase mit eigenem Buff nie und fiel bei fünf voll versetzten Beschwörern auf 63 % Burst-Abdeckung; der Selbsttest hielt sie an. Zählen nur mit bereiter eigener Ladung verlöre bis 15 Punkte.
+*Prüfgrad:* Modell mit Selbsttest, Compile.
+
+### A1623 · Gruppen-Schadensbuff wartet auch auf den Buff an den Mitgliedern (31.12.2026)
+
+*Anlass:* TODO, Buff nicht am eigenen Körper. War der Spieler beim Einsatz des anderen tot oder außer Reichweite, überschrieb sein Buff den laufenden an allen übrigen.
+*Umgesetzt:* `ActionBasicInfo.ReplacesBuffOnMember`, gerufen aus `IsStatusProvided`: lebendes Mitglied im Wirkradius trägt denselben Buff eines anderen, oder er ist dorthin unterwegs. Alle Jobs, nur Fähigkeiten, deren
+Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buffs auf dem Gegner prüft schon `TargetStatusProvide`.
+*Preis:* bis zu 20 s, in denen der Spieler selbst ohne Buff bleibt.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

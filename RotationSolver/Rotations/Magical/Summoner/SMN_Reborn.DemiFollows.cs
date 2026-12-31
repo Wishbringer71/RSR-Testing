@@ -1,13 +1,10 @@
 namespace RotationSolver.Rotations.Magical.Summoner;
 
 /// <summary>
-/// Concept 12, "Ein Beschwörer: Zündung vor der Burst-Beschwörung", point 4 (A1584): Searing Light goes ahead of a big summon
-/// only where that summon can follow.
+/// Concept 12, "Wann die Beschwörung folgen kann" (A1584): whether a big summon that is ready can also go.
 /// </summary>
 public sealed partial class SMN_Reborn
 {
-	private DateTime _searingAheadAt = DateTime.MinValue;
-
 	/// <summary>
 	/// Whether Carbuncle stands, which every big summon needs ("Can only be executed while Carbuncle is summoned"). A primal
 	/// sends it away and it is back 5.6 to 8.0 s later (259 summons); until then the summon's recast can stand ready and the
@@ -24,24 +21,35 @@ public sealed partial class SMN_Reborn
 		&& SummonBahamutPvE.Info.EnoughLevelAndQuest() && CarbuncleStands
 		&& SummonBahamutPvE.Cooldown.ReadyWithin(WeaponRemain);
 
-	private void NoteSearingAhead(bool aheadOfSummon)
+	private bool UseSummonsAndTrances(out IAction? act)
 	{
-		_searingAheadAt = aheadOfSummon ? DateTime.Now : DateTime.MinValue;
-	}
-
-	/// <summary>Writes how long Searing Light ran before the summon it was fired for, once per summon.</summary>
-	private void TraceSearingAhead()
-	{
-		if (_searingAheadAt == DateTime.MinValue || !(InBahamut || InPhoenix || InSolarBahamut))
+		if (SummonCarbunclePvE.CanUse(out act))
 		{
-			return;
+			return true;
 		}
 
-		if (HasSearingLight)
+		// A due shield holds every demi, and nothing else does (concept 12, "Die Beschwörung wartet nie auf den
+		// Buff"): once the demi stands, Radiant Aegis cannot be cast for 15 s (RadiantAegisDueBeforeDemi). The
+		// wait ends as soon as the shield is out or no longer due. Dreadwyrm Trance below keeps Carbuncle out
+		// and is not held.
+		var aegisFirst = RadiantAegisDueBeforeDemi;
+		NoteSummonHold(aegisFirst ? "Radiant Aegis" : string.Empty);
+
+		if (!aegisFirst && SummonBahamutPvE.CanUse(out act))
 		{
-			DefenseTrace.Line($"Searing Light ahead of the summon: {(DateTime.Now - _searingAheadAt).TotalSeconds:F1} s");
+			return true;
+		}
+		if (!SummonBahamutPvE.Info.EnoughLevelAndQuest() && DreadwyrmTrancePvE.CanUse(out act))
+		{
+			return true;
 		}
 
-		_searingAheadAt = DateTime.MinValue;
+		if (!aegisFirst && IsBurst && SummonSolarBahamutPvE.CanUse(out act))
+		{
+			return true;
+		}
+
+		act = null;
+		return false;
 	}
 }

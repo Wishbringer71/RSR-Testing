@@ -1,0 +1,16 @@
+[
+ {
+  "id": "searing-light-behind-its-summon",
+  "archive": "A1621",
+  "kind": "each",
+  "situation": "Searing Light in Solar, ready for ([3-9]|[1-9][0-9]+)[.,][0-9] s",
+  "match": "before the first demi GCD"
+ },
+ {
+  "id": "searing-light-never-ahead-of-a-summon",
+  "archive": "A1621",
+  "kind": "absent",
+  "situation": "Searing Light in ",
+  "match": "Searing Light in None.* s before the summon"
+ }
+]

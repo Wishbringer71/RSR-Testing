@@ -267,7 +267,7 @@ public partial class SummonerRotation
 	/// </summary>
 	public static bool HasSearingLight => StatusHelper.PlayerHasStatus(true, StatusID.SearingLight);
 
-	// Per phase, two answers from the last two entries: was it found occupied by a foreign Searing
+	// Per phase, two answers from its last two times: was it occupied by a foreign Searing
 	// Light last time, and is it held - occupied last time AND this time. One Summoner getting
 	// there first is chance and must not cost a phase; only the same Summoner standing there
 	// again after his recast is a pattern. "Again" is the whole
@@ -288,49 +288,6 @@ public partial class SummonerRotation
 	/// 
 	/// </summary>
 	public static bool SummonPhoenixPvEReady => Service.GetAdjustedActionId(ActionID.SummonBahamutPvE) == ActionID.SummonPhoenixPvE;
-	/// <summary>
-	/// Is the next big summon the burst one - Solar Bahamut where it exists, Demi-Bahamut below?
-	/// A cooldown cannot answer this: every big summon comes round on the same 60 s beat.
-	///
-	/// The game names the next demi twice: on the gauge ("The type of Demi is also indicated and
-	/// changes upon summon", The Balance) and on the summon button ("Summon Bahamut changes to Summon
-	/// Solar Bahamut when requirements for execution are met"). Neither source says whether the name
-	/// is current in the slot ahead of the summon, while its cooldown still runs - and that is where
-	/// Searing Light is decided. So each is held against the demi that actually came
-	/// (<see cref="UpdateSearingPhaseBook"/>), and one that named the wrong demi there is not asked
-	/// again this session: gauge first, then button, then the order (the burst summon follows every
-	/// other one, and a fight starts with it).
-	///
-	/// Either reading used to be enough, so the order overrode the game. It cannot see the game set the
-	/// order back, nor a demi summoned while the rotation was not running, and a wrong "yes" is the
-	/// costly error: Searing Light goes ahead of a weaker demi and is still cooling down when the burst
-	/// summon comes a minute later, which then goes without it. A wrong "no" only lets the buff follow
-	/// in the burst phase itself (burstInSolar), a GCD late.
-	/// </summary>
-	protected bool NextBigSummonIsBurst
-	{
-		get
-		{
-			SearingPhase burst;
-			if (SummonSolarBahamutPvE.EnoughLevel)
-			{
-				burst = SearingPhase.Solar;
-			}
-			else if (SummonPhoenixPvE.EnoughLevel)
-			{
-				burst = SearingPhase.Bahamut;
-			}
-			else
-			{
-				return true;
-			}
-
-			var next = !_gaugeMisnamedDemi ? BigSummonOnGauge
-				: !_buttonMisnamedDemi ? BigSummonOnButton
-				: SearingPhase.None;
-			return next != SearingPhase.None ? next == burst : _lastBigSummon != burst;
-		}
-	}
 
 	private SearingPhase _lastBigSummon = SearingPhase.None;
 

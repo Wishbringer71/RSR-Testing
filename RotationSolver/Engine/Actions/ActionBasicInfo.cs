@@ -674,7 +674,8 @@ public readonly partial struct ActionBasicInfo
 
 		return !skipStatusProvideCheck && _action.Setting.StatusProvide != null && _action.Config.ShouldCheckStatus
 			&& (ArrivingStatuses.Blocks(_action.Setting.StatusFromSelf, Player.Object, _action.Setting.StatusProvide)
-				|| !Player.Object.WillStatusEndGCD(_action.Config.StatusRefreshGcdCount, 0, _action.Setting.StatusFromSelf, _action.Setting.StatusProvide));
+				|| !Player.Object.WillStatusEndGCD(_action.Config.StatusRefreshGcdCount, 0, _action.Setting.StatusFromSelf, _action.Setting.StatusProvide)
+				|| ReplacesBuffOnMember());
 	}
 
 	private bool IsComboValid(bool skipComboCheck)

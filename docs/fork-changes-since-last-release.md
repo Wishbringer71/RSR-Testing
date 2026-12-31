@@ -62,6 +62,17 @@ What this release changes in the fight. For the whole distance from upstream, se
   decides on True North, or before the weaponskill without a charge. A later one moved you for nothing.
 
 ## Rotations
+- **Summoner: Searing Light goes right behind the summon, and no summon waits for it.** It went ahead of Solar Bahamut and lay over
+  the summon's own GCD, which deals no damage. Now it is up before the first Umbral Impulse and covers a second primal GCD
+  behind the demi. With a faster GCD the summons keep their pace; when the buff comes back while the demi stands, Enkindle
+  and the finisher wait for it.
+- **Summoner: no Searing Light with burst off**, as the party buffs of every other job.
+- **Summoner: Painflare, Necrotize and Fester go under any running Searing Light**, not only while Solar Bahamut stands, and
+  the tincture goes in the burst phase even when another Summoner's buff stands there.
+- **A second Summoner no longer keeps a loose Searing Light from the raid buffs of the others.** While one of them runs and
+  nobody holds the Solar phase, it goes at once.
+- **Party damage buffs do not replace the same buff on other members.** If you were dead or out of range when another
+  player of your job buffed the party, RSR now waits until his buff has run out on the members around you too.
 - **Red Mage: Dualcast raises before it sleeps.** With a member down, Sleep on an enemy's cast or on a further attacker in a
   deep dungeon took the running Dualcast, and the raise came two GCDs later. Sleep still goes first when the cast is
   measured to bring a living member near death.

@@ -1265,7 +1265,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     Viper ab 5 s vor Serpent's Ire, Revolverklinge unter No Mercy, Paladin unter Fight or Flight, Krieger unter Inner
     Release oder Berserk und mit Primal Rend bereit, Dunkelritter im Zwei-Minuten-Fenster (`InTwoMIsBurst`, unter Stufe 80
     unter Delirium oder Blood Weapon), Barde unter seinen Buffs (`InBurstStatus`), Maschinist unter Wildfire, Tänzer ab 5 s
-    vor der Komplexen Choreographie, solange sie bereitsteht und unter Devilment, Beschwörer unter Searing Light, Rotmagier
+    vor der Komplexen Choreographie, solange sie bereitsteht und unter Devilment, Beschwörer in der Burst-Demi, Rotmagier
     unter Embolden, Piktomant unter Starry Muse, Schwarzmagier unter Ley Lines, Weißmagier vor und unter Presence of Mind,
     Astrologe vor und unter Divination, Gelehrter unter seinem Chain Stratagem. Wo die Tinktur vor dem Verstärker geht
     (Viper, Tänzer, Weißmagier, Astrologe), verlangt sie erlaubten Burst („Burst automatically“); sonst ginge sie ohne ihn.
@@ -7191,8 +7191,7 @@ Wiederbelebung, die Trankregel der Lernphase), fällt nicht darunter: Weniger Sc
   gegen The Balance gerechnet, hielt Searing Light am 20.11.2026 in einem Kampf, in dem andere Mitglieder Raidbuffs
   setzten, den Buff zurück, sobald die Zeitgeber auseinanderliefen. Bei Abklingzeit ohne Raidbuff eines anderen fiel er
   am 23.11.2026 in Pilgers Pfad fünfmal 17 bis 32 s vor Sol-Bahamut, und ein Buff von 20 s deckte die Phase von 15 s
-  höchstens 3 s oder gar nicht (Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Absatz
-  „Läuft Solar dem Buff davon“).
+  höchstens 3 s oder gar nicht (Konzept 12, „Läuft Solar dem Buff davon“).
 - *Abgleich je Job gegen das Raster:* Konzept 14, „Seine These vom 20.11.2026“ (A967).
 - *Gegenthese („ausgeliefert, und nichts ändert sich“):* Ohne Abgleich je Job bliebe jede weitere Bindung ungeprüft;
   deshalb gilt die Regel für jede neue und jede angefasste Bindung, nicht nur für Searing Light.
@@ -7420,6 +7419,12 @@ wenn der eines anderen auf null steht. Der allgemeine Vorlauf von `StatusRefresh
   3.105 Empfänger in zehn Mitschnitten vom Dezember 2026). RSR merkt sich deshalb je Ziel und Status, was eine fremde Aktion gerade gelegt hat, für einen GCD
   (`ArrivingStatuses`). Das gilt für *jede* Aktion mit `StatusFromSelf = false`, auch für Minderungen: Zwei Barden legen sonst Troubadour übereinander, und
   dem nächsten Treffer fehlt eine.
+- *Auch der Buff an den anderen zählt.* War der Spieler beim Einsatz des anderen tot oder außer Reichweite, trägt er den Buff nicht, die übrigen
+  aber doch, und sein eigener überschriebe ihn bei jedem von ihnen. Ein Buff, der nach seinem Text die Gruppe erreicht (`ActionTooltip.ReachesParty`), wartet deshalb auch auf den
+  Buff eines lebenden Mitglieds in seinem Wirkradius, mit demselben Vorlauf und einschließlich dessen, was unterwegs ist (`ReplacesBuffOnMember`). *Bilanz:* Fünf Sekunden Rest an sieben
+  Mitgliedern sind 35 Buff-Sekunden; der Preis ist, dass der Spieler selbst bis zu 20 s länger ohne Buff bleibt, höchstens 20. *Gegenthese (ein einziger Träger hält den
+  Buff für sieben andere auf):* Trifft nur zu, wenn der erste fast alle verfehlte; er steht dann meist abseits und außerhalb des Wirkradius. Das Warten kostet
+  auch dann keinen Einsatz, nur bis zu 20 s Aufschub. *Verworfen:* zählen, ob mehr Mitglieder den Buff tragen als nicht – überschneidet wieder, gegen seine Vorgabe.
 - *Nur diese Sperre liest es.* `HasStatus` und `StatusTime` sehen den ankommenden Status nicht: Sonst fiele etwa Necrotize, bevor der Buff wirkt.
 - *Embolden und Starry Muse:* Beide nannten den Status, den die anderen tragen, nicht (Embolden 1297, der Wirkende trägt 1239; Starry Muse 3685). Der Buff eines zweiten Rotmagiers
   oder Piktomanten war für RSR unsichtbar und wurde in voller Länge überschrieben. Beide stehen jetzt in `StatusProvide`.
@@ -7971,7 +7976,7 @@ Einsatz. Ein Verstärker von 20 % auf einen GCD sind bei No Mercy rund 90 Potenz
   Aktion selbst mehr als eine Ladung hat (`MaxCharges` des Spiels für Stufe und Aktion). Grund: Ohne diese Grenze las
   die Ladungsprüfung die Gruppe samt der Gesamtdauer der Aktion, die sie zuletzt gefüllt hatte: Nach Ley-Linien (zwei
   Ladungen, 240 s Gesamtdauer) hielt sie Gleißender Schein – eine Ladung – noch 120 s, nachdem das Spiel ihn freigab,
-  und die Sol-Bahamut-Beschwörung wartete 29 s auf ihn (die Beschwörung wartet auf einen bereiten Buff, Konzept 12, „Die Beschwörung wartet nur, wo sie den Burst nicht verschiebt“). *Im
+  und die Sol-Bahamut-Beschwörung wartete 29 s auf ihn (keine Beschwörung wartet auf den Buff, Konzept 12, „Die Beschwörung wartet nie auf den Buff“). *Im
   Kampf:* Nach einem Jobwechsel kommt jede Abklingzeit mit einer Ladung, sobald das Spiel sie freigibt. *Gegenthese:*
   „Eine Aktion mit einer Ladung, die frei ist, steht nie in der Prüfung.“ Ohne fremde Füllung der Gruppe trifft das zu
   (die Restzeit ist dann 0); die Grenze ist dort ohne Wirkung und nur nach dem Wechsel wirksam.
@@ -8040,7 +8045,7 @@ Einsatz. Ein Verstärker von 20 % auf einen GCD sind bei No Mercy rund 90 Potenz
   Gewinn beträgt 0,05 und 0,13 s eigenen Schadens je Einsatz, der Verlust an Einsätzen (0,2 % und 0,6 %, wenn der erwartete
   Buff ausbleibt) 0,03 und 0,10 s. Es bleiben 0,02 bis 0,03 s je zwei Minuten, und jede Regel dafür setzte auf das
   Verhalten der anderen. Die Beobachtung bleibt: Sie sagt, *ob* Gruppen-Buffs kommen; ihre Leser sind der Beschwörer
-  (`GroupBurstWatch.AnySeen`; Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, A974: Searing Light bei Abklingzeit nur dann). *Gegenthese (feste Gruppe, Savage):*
+  (`GroupBurstWatch.AnySeen`; Konzept 12, „Läuft Solar dem Buff davon“, A974: Searing Light bei Abklingzeit nur dann). *Gegenthese (feste Gruppe, Savage):*
   Dort hielte der Takt. Nicht widerlegt, aber nicht sein Profil; diese Messung ist das Werkzeug, mit dem ein späterer
   Upload aus einer festen Gruppe das zeigen würde (Skript im Archiv A977).
 

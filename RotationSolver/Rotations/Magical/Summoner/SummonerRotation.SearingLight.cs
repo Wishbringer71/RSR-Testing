@@ -11,9 +11,8 @@ public partial class SummonerRotation
 	/// The narrow rule moves to Bahamut or Phoenix only when another Summoner got there first
 	/// (concept 12, points 2 to 4); without that, a charge that comes free in a minor phase waits for the
 	/// next Solar instead of drifting onto the minor phases for the rest of the fight. Observed over the
-	/// whole window rather than on entering it: the phase book judges on entry, and a buff cast a moment
-	/// later went unseen - in the model that cost up to ten points in a synchronised pull
-	/// (searing_light_coverage.py, 'plugin_narrow').
+	/// whole window rather than on entering it: every Searing Light goes behind a summon, so a look on
+	/// entering finds none (searing_light_coverage.py, 'plugin_narrow').
 	/// </summary>
 	protected bool BurstPhaseHeldByAnother => _burstHeldLastWindow || _burstHeldThisWindow;
 
@@ -53,12 +52,12 @@ public partial class SummonerRotation
 	}
 
 	/// <summary>
-	/// Was this phase found occupied by a foreign Searing Light on the last two entries?
+	/// Was this phase occupied by a foreign Searing Light the last two times?
 	/// </summary>
 	protected bool SearingPhaseHeld(SearingPhase phase) => _searingPhaseHeld[(int)BookSlot(phase)];
 
 	/// <summary>
-	/// Was this phase found occupied on the last entry - one sighting, not yet a pattern? For the
+	/// Was this phase occupied the last time - one sighting, not yet a pattern? For the
 	/// rotation status, so the tester can see what the rule decides from.
 	/// </summary>
 	protected bool SearingPhaseSeen(SearingPhase phase) => _searingPhaseSeen[(int)BookSlot(phase)];
@@ -77,10 +76,10 @@ public partial class SummonerRotation
 			: phase;
 
 	/// <summary>
-	/// Keeps the phase book, once per window entered rather than once per frame.
+	/// Keeps the phase book, watching each phase over its whole length and judging it once, on leaving it.
 	///
-	/// Entering a burst phase while somebody else's Searing Light is running marks it seen, and held
-	/// if it was seen the time before as well; entering it and finding no foreign buff clears both. That is
+	/// A phase in which somebody else's Searing Light stood at any time is marked seen, and held
+	/// if it was seen the time before as well; one without a foreign buff clears both. That is
 	/// what makes the book self-healing without a clock: a Summoner who stops casting - died,
 	/// left, switched job - stops being found there, and his phase comes back on the next pass. No
 	/// grace period has to be guessed, and no reset point beyond leaving combat is needed.
@@ -94,7 +93,7 @@ public partial class SummonerRotation
 			_lastSearingPhase = SearingPhase.None;
 			_lastBigSummon = SearingPhase.None;
 			_demiNamesTaken = false;
-			_searingPhaseBooked = false;
+			_searingPhaseForeign = _searingPhaseOwn = false;
 			_inBurstWindow = _burstHeldThisWindow = _burstHeldLastWindow = false;
 			return;
 		}
@@ -122,33 +121,28 @@ public partial class SummonerRotation
 
 		if (phase != _lastSearingPhase)
 		{
+			// The own buff alone kept the others off and says nothing about whether anyone claims this
+			// phase, so the window is left unjudged; behind a foreign one the foreign one counts.
+			if (_lastSearingPhase != SearingPhase.None && (_searingPhaseForeign || !_searingPhaseOwn))
+			{
+				var slot = (int)BookSlot(_lastSearingPhase);
+				_searingPhaseHeld[slot] = _searingPhaseForeign && _searingPhaseSeen[slot];
+				_searingPhaseSeen[slot] = _searingPhaseForeign;
+			}
+
+			_searingPhaseForeign = _searingPhaseOwn = false;
 			_lastSearingPhase = phase;
-			_searingPhaseBooked = false;
 			if (phase != SearingPhase.None)
 			{
 				_lastBigSummon = phase;
 			}
 		}
 
-		if (phase == SearingPhase.None || _searingPhaseBooked)
+		if (phase != SearingPhase.None && HasAnySearingLight)
 		{
-			return;
+			_searingPhaseOwn |= HasSearingLight;
+			_searingPhaseForeign |= !HasSearingLight;
 		}
-
-		// The player's own buff says nothing about whether anyone else holds this phase, so it
-		// neither books nor clears - the window is simply left unjudged and asked again later in the
-		// same phase. Without this a charge spent in Solar would clear the Bahamut entry on entry,
-		// on the strength of a buff the player cast himself.
-		if (HasSearingLight)
-		{
-			return;
-		}
-
-		_searingPhaseBooked = true;
-		var slot = (int)BookSlot(phase);
-		var occupied = HasAnySearingLight;
-		_searingPhaseHeld[slot] = occupied && _searingPhaseSeen[slot];
-		_searingPhaseSeen[slot] = occupied;
 	}
 
 	/// <inheritdoc/>
@@ -249,6 +243,49 @@ public partial class SummonerRotation
 			_gaugeMisnamedDemi |= _gaugeNamed != phase;
 			_buttonMisnamedDemi |= _buttonNamed != SearingPhase.None && _buttonNamed != phase;
 			_demiNamesTaken = false;
+		}
+	}
+
+	/// <summary>
+	/// Is the next big summon the burst one - Solar Bahamut where it exists, Demi-Bahamut below?
+	/// A cooldown cannot answer this: every big summon comes round on the same 60 s beat.
+	///
+	/// The game names the next demi twice: on the gauge ("The type of Demi is also indicated and
+	/// changes upon summon", The Balance) and on the summon button ("Summon Bahamut changes to Summon
+	/// Solar Bahamut when requirements for execution are met"). Neither source says whether the name
+	/// is current in the slot ahead of the summon, while its cooldown still runs - and that is where
+	/// the opener and the saved Aetherflow ask. So each is held against the demi that actually came
+	/// (<see cref="UpdateSearingPhaseBook"/>), and one that named the wrong demi there is not asked
+	/// again this session: gauge first, then button, then the order (the burst summon follows every
+	/// other one, and a fight starts with it).
+	///
+	/// Either reading used to be enough, so the order overrode the game. It cannot see the game set the
+	/// order back, nor a demi summoned while the rotation was not running, and a wrong "yes" is the
+	/// costly error: the saved Aetherflow waits for a phase that does not come. A wrong "no" spends it
+	/// a few GCDs ahead of the burst.
+	/// </summary>
+	protected bool NextBigSummonIsBurst
+	{
+		get
+		{
+			SearingPhase burst;
+			if (SummonSolarBahamutPvE.EnoughLevel)
+			{
+				burst = SearingPhase.Solar;
+			}
+			else if (SummonPhoenixPvE.EnoughLevel)
+			{
+				burst = SearingPhase.Bahamut;
+			}
+			else
+			{
+				return true;
+			}
+
+			var next = !_gaugeMisnamedDemi ? BigSummonOnGauge
+				: !_buttonMisnamedDemi ? BigSummonOnButton
+				: SearingPhase.None;
+			return next != SearingPhase.None ? next == burst : _lastBigSummon != burst;
 		}
 	}
 }

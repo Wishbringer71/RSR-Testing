@@ -1,6 +1,6 @@
 # SMN — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `SummonerRotation`
 - Rotation: `RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs`
@@ -269,6 +269,7 @@ direkt: 73 · nur gelesen: 1 · ungenutzt: 9 · über andere Aktion: 3
 | Painflare | Regel sperrt vorher | Searing Flash |
 | Painflare | Regel sperrt vorher | Summon Bahamut |
 | Painflare | Regel sperrt vorher | Sunflare |
+| Radiant Aegis | Regel prüft | Summon Bahamut |
 | Ruby Rite | Regel sperrt vorher | Deathflare |
 | Ruby Rite | Regel sperrt vorher | Energy Drain |
 | Ruby Rite | Regel sperrt vorher | Energy Siphon |

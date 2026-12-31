@@ -30,43 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Searing Light: Platz vor der Beschwörung, Zahl der Demi-GCDs, Burst aus · N
-Der Buff fällt im Einschiebeplatz vor der Burst-Beschwörung und läuft über deren GCD ohne Schaden; The Balance zündet
-danach. Das Phasenmodell zählt fünf Demi-GCDs je Fenster, der Zyklus daraus füllt 116 statt 120 s, xivanalysis erwartet
-sechs: Phasenwerte, Anteile und Restzeit-Tabellen hängen daran. Mit Burst aus zündet der Buff nach dem Text trotzdem
-einen GCD später in der Solar-Phase.
-Ort: `SMN_Reborn`, `smn_phase_potency.py`, `burstInSolar`.
-Nächster Schritt: Demi-GCDs am Mitschnitt zählen, Modell und Tabellen neu rechnen, beide Plätze bilanzieren, die
-Zündung für beide Stellungen des Burst-Schalters regeln.
-Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“ und „Was eine Phase wert ist“.
-
-### Searing Light allein: 60 s Takt, schnellerer GCD, Schwelle aus Nennwerten · N
-Beim einzigen Beschwörer mit 2,50 s GCD bleibt eine lose Ladung dauerhaft in Bahamut und Phoenix statt in Solar. Bei
-seinem GCD von 2,35 s kommt der Buff im zweiten und dritten Zyklus 6 und 11 s nach der Beschwörung, also nach dem
-ersten Burstschaden, gegen seine Vorgabe ohne Einschränkung. Die Bedingung für den schnelleren GCD vergleicht
-Nennwerte, der Bereich knapp unter 60 s Takt ist nicht gerechnet.
-Ort: `SolarOutrunsSearingLight`, Zündfenster in `SMN_Reborn`.
-Nächster Schritt: die drei Lagen im Loop rechnen (kurzer und langer Kampf), Bedingung am beobachteten Abstand prüfen.
-Konzept 12, „Ein Beschwörer: Zündung vor der Burst-Beschwörung“.
-
-### Searing Light in der Gruppe: zweiter Beschwörer, Buff nicht am eigenen Körper, fünf Beschwörer · N
-Mit einem zweiten Beschwörer folgt die lose Ladung den Raidbuffs der anderen nicht mehr. War der Beschwörer beim
-Einsatz des anderen tot oder außer Reichweite, trägt er den Buff nicht und überschreibt ihn bei allen nahen
-Mitgliedern. Bei fünf Beschwörern, voll versetzt, liegt die gebaute Regel 10,8 Punkte unter dem Modellbuch. Der
-Gruppennutzen der offenen Regel ist mit gleichmäßigem Schaden der anderen gerechnet.
-Ort: Sperre gegen Überschreiben, Phasenbuch, `searing_light_coverage.py`.
-Nächster Schritt: je Lage im Loop Bilanz und Regel; die Sperre am Buff naher Gruppenmitglieder prüfen.
-Konzept 12, „Mehrere Beschwörer: das Zündfenster“ und „Der Schutz gegen Überschreiben“.
-
-### Searing Light: Tinktur außerhalb von Solar, Stufe 66 bis 69, Titan-Block vor Ifrit · N
-Die Tinktur hängt am eigenen Buff mit der Begründung, er liege im Solar-Fenster; hält ein anderer Solar, liegt er in
-Bahamut, Phoenix oder einem Primal-Block. Zwischen Stufe 66 und 69 gibt es Searing Light ohne Demi-Bahamut; welche
-Beschwörung den Burst trägt, ist nicht geregelt. Der Titan-Block öffnet das Zündfenster immer, auch wo der Ifrit-Block
-12,5 s später 780 Potenz mehr trüge.
-Ort: Zündfenster und Tinkturregel in `SMN_Reborn`.
-Nächster Schritt: je Lage im Loop rechnen und regeln.
-Konzept 12, „Der fremde Buff als Buff-Fenster“ und „Mehrere Beschwörer: das Zündfenster“.
-
 ### Barriere neben dem Plan des gemessenen Tankbusters: zwei seiner Angaben · N
 Seine Klarstellung zur Barriere sagt, beim Tankbuster soll sie kommen; seine Regel für den gemessenen Tankbuster sagt,
 es gilt das geringste notwendige Mittel. Der Plan hält die Barriere zurück, wo der Tank ohne sie übersteht: Bei jedem
