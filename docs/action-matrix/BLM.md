@@ -100,6 +100,22 @@ direkt: 40
 | Fire | Regel prüft | Fire III |
 | Fire | Regel sperrt vorher | Fire III |
 | Foul | Regel prüft | Xenoglossy |
+| Ley Lines | Regel sperrt vorher | Blizzard III |
+| Ley Lines | Regel sperrt vorher | Despair |
+| Ley Lines | Regel sperrt vorher | Fire II |
+| Ley Lines | Regel sperrt vorher | Fire III |
+| Ley Lines | Regel sperrt vorher | Fire IV |
+| Ley Lines | Regel sperrt vorher | Fire |
+| Ley Lines | Regel sperrt vorher | Flare |
+| Ley Lines | Regel sperrt vorher | Flare Star |
+| Ley Lines | Regel sperrt vorher | Freeze |
+| Ley Lines | Regel sperrt vorher | High Thunder II |
+| Ley Lines | Regel sperrt vorher | High Thunder |
+| Ley Lines | Regel sperrt vorher | Paradox |
+| Ley Lines | Regel sperrt vorher | Thunder II |
+| Ley Lines | Regel sperrt vorher | Thunder III |
+| Ley Lines | Regel sperrt vorher | Thunder IV |
+| Ley Lines | Regel sperrt vorher | Thunder |
 | Lucid Dreaming | Regel prüft | Blizzard III |
 | Retrace | Regel prüft | Ley Lines |
 | Retrace | StatusNeed LeyLines | Ley Lines |

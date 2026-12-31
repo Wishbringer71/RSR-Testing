@@ -4,6 +4,8 @@ namespace RotationSolver.Rotations.Melee.Samurai;
 
 public sealed partial class SAM_Reborn : SamuraiRotation
 {
+	protected override bool BurstMedicineWindow => HasOgiNamikiri || HasZanshinReady || (!OgiNamikiriPvE.EnoughLevel && GroupBurstWindow);
+
 	[RotationDesc(ActionID.HissatsuYatenPvE)]
 	protected override bool MoveBackAbility(IAction nextGCD, out IAction? act)
 	{

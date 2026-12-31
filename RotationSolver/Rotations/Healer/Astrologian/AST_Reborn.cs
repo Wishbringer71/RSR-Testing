@@ -181,8 +181,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 		}
 
 		// "Prioritize Microcosmos over all other healing when available" holds the heals below while Macrocosmos runs.
-		// Oracle above and the potion are no healing: held with them, Oracle slipped out of Divination and the potion lost
-		// its window, which closes once Divination is pressed (A404).
+		// Oracle above is no healing: held with them, it slipped out of Divination (A404).
 		var healsHeld = MicroPrio && HasMacrocosmos;
 
 		if (!healsHeld && nextGCD.IsTheSameTo(false, HeliosConjunctionPvE, AspectedHeliosPvE))
@@ -209,11 +208,6 @@ public sealed partial class AST_Reborn : AstrologianRotation
 			{
 				return true;
 			}
-		}
-
-		if (InCombat && ((IsBurst && DivinationPvE.CanUse(out _)) || HasDivination) && UseBurstMedicine(out act))
-		{
-			return true;
 		}
 
 		if (!healsHeld && StellarNow && HasGiantDominance && StellarDetonationPvE.CanUse(out act))

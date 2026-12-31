@@ -2,6 +2,8 @@ namespace RotationSolver.Rotations.Melee.Ninja;
 
 public sealed partial class NIN_Reborn
 {
+	protected override bool BurstMedicineWindow => InTrickAttack;
+
 	/// <summary>
 	/// Whether RSR opens the window at all: Trick Attack or Kunai's Bane learned, switched on and the burst on, and a
 	/// Ninjutsu that grants the Shadow Walker they need. What waits for the window or prepares it goes without it otherwise

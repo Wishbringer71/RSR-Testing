@@ -107,6 +107,12 @@ direkt: 46 · ungenutzt: 3 · über andere Aktion: 2
 | Biolysis | Regel prüft | Broil IV |
 | Broil II | Regel prüft | Broil III |
 | Broil III | Regel prüft | Broil IV |
+| Chain Stratagem | Regel sperrt vorher | Excogitation |
+| Chain Stratagem | Regel sperrt vorher | Expedient |
+| Chain Stratagem | Regel sperrt vorher | Fey Illumination |
+| Chain Stratagem | Regel sperrt vorher | Indomitability |
+| Chain Stratagem | Regel sperrt vorher | Recitation |
+| Chain Stratagem | Regel sperrt vorher | Sacred Soil |
 | Deployment Tactics | Regel prüft | Recitation |
 | Emergency Tactics | Regel prüft | Accession |
 | Emergency Tactics | Regel prüft | Concitation |

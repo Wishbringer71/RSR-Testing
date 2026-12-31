@@ -3,7 +3,7 @@
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Tank/Paladin/PLD_Reborn.cs")]
 
-public sealed class PLD_Reborn : PaladinRotation
+public sealed partial class PLD_Reborn : PaladinRotation
 {
 	#region Config Options
 	[RotationConfig(CombatType.PvE, Name = "Use Arm's Length on a pull for its Slow",
@@ -325,11 +325,6 @@ public sealed class PLD_Reborn : PaladinRotation
 	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
 	{
 		if (InCombat && OathGauge >= WhenToSheltron && WhenToSheltron > 0 && UseOath(out act))
-		{
-			return true;
-		}
-
-		if (HasFightOrFlight && InCombat && UseBurstMedicine(out act))
 		{
 			return true;
 		}

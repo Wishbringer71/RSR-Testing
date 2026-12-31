@@ -62,6 +62,10 @@ What this release changes in the fight. For the whole distance from upstream, se
   decides on True North, or before the weaponskill without a charge. A later one moved you for nothing.
 
 ## Rotations
+- **The tincture goes ahead of the attack abilities on every job.** Reaper, Samurai, Paladin, Warrior, Red Mage, Pictomancer,
+  Summoner, Sage and Scholar drank only when no attack ability was left, and part of its 30 seconds fell behind the burst.
+  Dragoon, Monk, Ninja, Viper, Dancer, White Mage and Astrologian drank ahead of mitigation and heals; those now go first. An
+  own damage buff due in the same weave also goes first: Riddle of Fire, Chain Stratagem, Ley Lines, Divination.
 - **Summoner: Searing Light goes right behind the summon, and no summon waits for it.** It went ahead of Solar Bahamut and lay over
   the summon's own GCD, which deals no damage. Now it is up before the first Umbral Impulse and covers a second primal GCD
   behind the demi. With a faster GCD the summons keep their pace; when the buff comes back while the demi stands, Enkindle

@@ -665,14 +665,6 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 			}
 		}
 
-		if (InCombat && InAstralFire && (GroupBurstWindow || HasLeyLines || CombatElapsedLess(10)))
-		{
-			if (UseBurstMedicine(out act))
-			{
-				return true;
-			}
-		}
-
 		if (UseRetrace && InCombat && !IsLastAction(ActionID.LeyLinesPvE) && RetracePvE.CanUse(out act))
 		{
 			return true;

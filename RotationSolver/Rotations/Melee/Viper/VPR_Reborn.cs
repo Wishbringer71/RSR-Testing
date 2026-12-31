@@ -198,16 +198,6 @@ public sealed partial class VPR_Reborn : ViperRotation
 			return true;
 		}
 
-		// The tincture from 5 seconds before Serpent's Ire comes off cooldown on, and while it stands ready - the opener's
-		// Serpent's Ire (A342). Whenever it is usable and at hand, with the burst allowed; where is "Tincture usage" alone
-		// (A500). Its switch, "Experimental Pot Usage", was off by default, and the viper never drank one.
-		// In combat only: out of it Serpent's Ire stands ready too, and the tincture went before the pull.
-		if (InCombat && NoAbilityReady && (SerpentsIrePvE.EnoughLevel ? IsBurst && SerpentsIrePvE.Cooldown.WillHaveOneCharge(5) : GroupBurstWindow)
-			&& UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		return base.EmergencyAbility(nextGCD, out act);
 	}
 

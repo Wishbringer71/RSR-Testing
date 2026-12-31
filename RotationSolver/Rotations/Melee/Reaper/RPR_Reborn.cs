@@ -3,7 +3,7 @@ namespace RotationSolver.Rotations.Melee.Reaper;
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Melee/Reaper/RPR_Reborn.cs")]
 
-public sealed class RPR_Reborn : ReaperRotation
+public sealed partial class RPR_Reborn : ReaperRotation
 {
 	#region Config Options
 	public enum PoolingType
@@ -287,22 +287,6 @@ public sealed class RPR_Reborn : ReaperRotation
 		}
 
 		return base.AttackAbility(nextGCD, out act);
-	}
-
-	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
-    {
-	var prePot = Pooling == PoolingType.Invasive && RefreshDDBeforeArcaneCircle;
-        var potWindow = HasArcaneCircle || (!ArcaneCirclePvE.EnoughLevel && GroupBurstWindow)
-	    || (prePot && IsBurst && AttackTarget != null && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(3));
-
-	// A780 (concept 03, "In der Lernphase"): when the tincture goes is the universal rule's, as for every job; upstream's
-	// "Use potion" and "First Potion timing" (6462f8a90) asked it a second time.
-	if (InCombat && potWindow && UseBurstMedicine(out act))
-        {
-	    return true;
-        }
-
-		return base.GeneralAbility(nextGCD, out act);
 	}
 	#endregion
 

@@ -251,15 +251,6 @@ public sealed partial class RDM_Reborn : RedMageRotation
 		return base.AttackAbility(nextGCD, out act);
 	}
 
-	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
-	{
-		if (HasEmbolden && InCombat && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
-		return base.GeneralAbility(nextGCD, out act);
-	}
 	#endregion
 
 	#region GCD Logic

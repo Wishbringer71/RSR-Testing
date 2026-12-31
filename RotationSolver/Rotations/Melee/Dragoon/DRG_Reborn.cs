@@ -151,11 +151,6 @@ public sealed partial class DRG_Reborn : DragoonRotation
 			}
 		}
 
-		if (HasBattleLitany && InCombat && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		return base.EmergencyAbility(nextGCD, out act);
 	}
 

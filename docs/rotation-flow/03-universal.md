@@ -1266,9 +1266,9 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     Release oder Berserk und mit Primal Rend bereit, Dunkelritter im Zwei-Minuten-Fenster (`InTwoMIsBurst`, unter Stufe 80
     unter Delirium oder Blood Weapon), Barde unter seinen Buffs (`InBurstStatus`), Maschinist unter Wildfire, Tänzer ab 5 s
     vor der Komplexen Choreographie, solange sie bereitsteht und unter Devilment, Beschwörer in der Burst-Demi, Rotmagier
-    unter Embolden, Piktomant unter Starry Muse, Schwarzmagier unter Ley Lines, Weißmagier vor und unter Presence of Mind,
-    Astrologe vor und unter Divination, Gelehrter unter seinem Chain Stratagem. Wo die Tinktur vor dem Verstärker geht
-    (Viper, Tänzer, Weißmagier, Astrologe), verlangt sie erlaubten Burst („Burst automatically“); sonst ginge sie ohne ihn.
+    unter Embolden, Piktomant unter Starry Muse, Schwarzmagier unter Ley Lines, Weißmagier unter Presence of Mind,
+    Astrologe unter Divination, Gelehrter unter seinem Chain Stratagem. Wo die Tinktur vor dem Verstärker geht
+    (Viper, Tänzer), verlangt sie erlaubten Burst („Burst automatically“); sonst ginge sie ohne ihn.
   - *Kein eigenes Fenster:* Weiser immer, auf synchronisierter Stufe Samurai unter 90, Viper unter 86 und Schnitter unter 72
     (Ultimates der Stufen 70 und 80). Sie rufen im Fenster der Gruppe (`GroupBurstWindow`): Ein Verstärker eines anderen
     liegt auf dem Spieler oder am Gegner; bringt niemand in der Gruppe einen mit, ist jeder Zeitpunkt gleich gut, und sie
@@ -1280,6 +1280,39 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   - *Preis:* Beginnt der erste Verstärker sehr früh, deckt die Tinktur das Ende des letzten nicht. Ohne eigenes Fenster und
     ohne Verstärker in der Gruppe hat die Burst-Uhr keinen Takt; dann bleibt die Tinktur beim Lernen eines Kampfs aus
     („In der Lernphase“), weil es keinen zweiten Burst gibt.
+  - *Platz in der Kette* (`BurstMedicineWindow`, alle Jobs): Die Rotation sagt nur, *wann* ihr Fenster offen ist; *wo* in der
+    Reihenfolge der Fähigkeiten die Tinktur geht, steht einmal in der Kette (`CustomRotation.Ability`): nach Notfall, Abwehr,
+    Heilung, Heiltrank und Phönixfeder, vor jeder Angriffsfähigkeit.
+    - *Grund:* Die Tinktur wirkt 30 s, die Verstärker 15 bis 20 s, und im Burst liegen die meisten Angriffsfähigkeiten bereit.
+      Geht sie hinter ihnen, wartet sie, bis keine mehr bereit ist, und deckt die stärksten GCDs nicht; ihr Rest liegt
+      hinter dem Burst. Eine Angriffsfähigkeit, die ihr einen Webplatz abgibt, geht einen Platz später unter denselben
+      Verstärkern und dann mit Tinktur. Vor Abwehr und Heilung geht sie nicht: Ein Schutz, der einen Webplatz später
+      kommt, kann einen Toten kosten, die Tinktur einen Platz später kostet einen GCD ihrer Wirkung.
+    - *Erst der eigene Verstärker, dann die Tinktur:* Ist ein eigener Verstärker im selben Webfenster fällig, geht er vor;
+      jede Verspätung schöbe ihn über den ganzen Kampf, und die Tinktur deckt ihn mit 30 s auch einen Platz später.
+      Deshalb wartet sie beim Mönch auf Riddle of Fire hinter Brotherhood, beim Gelehrten auf ein bereites Chain
+      Stratagem, beim Schwarzmagier auf bereite Ley Lines, und Weißmagier und Astrologe trinken unter Presence of Mind und
+      Divination, nicht davor. Ausgenommen sind Viper und Tänzer: Serpent's Ire hebt den Schaden nicht, und im Tanz
+      der Komplexen Choreographie gibt es keinen Platz zum Trinken; beide trinken bis 5 s davor.
+    - *Optionen:* (0) Je Rotation ein eigener Aufruf: Acht Jobs riefen erst nach allen Angriffsfähigkeiten (Schnitter, Samurai,
+      Paladin, Krieger, Rotmagier, Piktomant, Beschwörer, Weiser), der Gelehrte am Ende seiner eigenen, sieben schon vor Abwehr und Heilung (Dragoon,
+      Mönch, Ninja, Viper, Tänzer, Weißmagier, Astrologe); richtig standen nur die übrigen. (A) Jeden Aufruf an den Anfang
+      der Angriffsfähigkeiten seiner Rotation setzen: dieselbe Wirkung, aber die nächste neue Rotation wählt den Platz
+      wieder frei. (B) Die Kette fragt den allgemeinen Zweig der Rotation vorab und nimmt nur eine Arznei an: Jede
+      Frage dort wählt Ziele und schreibt in die Spur, und der Zweig antwortet mit seiner ersten Fähigkeit, nicht mit
+      der Tinktur dahinter. (C) Gebaut: Fenster je Job, Platz einmal.
+    - *Abwägung im Kampf:* Stärke – die Tinktur steht ab dem Webfenster nach dem Verstärker. Beim Beschwörer lag sie sonst rund
+      10 s dahinter *[Schätzung: 500 bis 600 Potenz je Tinktur]*. Schwäche – eine Angriffsfähigkeit geht einen Platz später;
+      sie bleibt im Burst. Der Trank sperrt 1,1 s, das Webfenster fasst neben ihm meist nichts Zweites. Chance – eine neue
+      Rotation gibt nur ihr Fenster an. Bedrohung – bei Dragoon, Mönch, Ninja, Viper, Tänzer, Weißmagier und Astrologe rückt die Tinktur hinter
+      Abwehr und Heilung: Fällt beides in ein Webfenster, kommt sie einen Platz später. Es überwiegt (C).
+    - *Falsifikation:* (1) *Kein Defekt, 30 s decken das Fenster auch später:* Sie decken seinen Rest; die GCDs und
+      Fähigkeiten davor sind ohne Tinktur, und die gewonnene Zeit am Ende liegt außerhalb der Verstärker. (2) *Option
+      falsch, die Abwehr außerhalb der Abwehrdurchläufe rückt nach hinten:* Der allgemeine Zweig (Radiant Aegis, Third
+      Eye, Sheltron, Raw Intuition) steht ohnehin hinter allen Angriffsfähigkeiten; die Tinktur nimmt ihm einmal je 270 s einen
+      Platz, und Radiant Aegis braucht Karfunkel, der in der Demi fehlt. (3) *Ausgeliefert, und nichts ändert
+      sich:* ab Werk außerhalb schwieriger Kämpfe („Tincture usage“), in den fremden Rotationen, die selbst rufen, und bei
+      Jobs, die nach ihrem Verstärker keine Angriffsfähigkeit bereit haben.
   - Die Tinktur im Countdown steht, wo die Rotation sie hat, bei allen nur unter „Burst automatically“: Wer seinen Burst
     selbst setzt, verlöre sie sonst am Pull. Blaumagier und Beastmaster rufen keine, auch nicht unter „überall“.
 - *Begriffe* (sein Hinweis, 03.11.2026): Im Spiel heißen Heiltränke „Potion" (Kategorie „Medicine"), die Schadensbuffs

@@ -2,6 +2,8 @@ namespace RotationSolver.Rotations.Magical.RedMage;
 
 public sealed partial class RDM_Reborn : RedMageRotation
 {
+	protected override bool BurstMedicineWindow => HasEmbolden;
+
 	/// <inheritdoc/>
 	protected override bool SwiftcastForDamage => SwiftcastDamage || base.SwiftcastForDamage;
 

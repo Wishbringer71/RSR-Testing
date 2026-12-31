@@ -546,11 +546,6 @@ public sealed partial class SGE_Reborn : SageRotation
 			return true;
 		}
 
-		if (GroupBurstWindow && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		return base.GeneralAbility(nextGCD, out act);
 	}
 	#endregion

@@ -4,6 +4,8 @@ namespace RotationSolver.Rotations.Tank.Gunbreaker;
 
 public sealed partial class GNB_Reborn : GunbreakerRotation
 {
+	protected override bool BurstMedicineWindow => HasNoMercy;
+
 	protected override bool HasOwnArmsLengthPullRule => true;
 
 	// The enemies around the gunbreaker, where Fated Circle and the Demon Slice combo strike: counted by Demon Slice,

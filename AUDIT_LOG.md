@@ -44698,6 +44698,16 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Berichtigt:* Die entfernte Zeile zählt auch, wenn der Upstream-Stand des letzten Releases sie nicht hatte; der Dateivergleich folgt keinen Umbenennungen. Drei Regressionsfälle (Entfernung, Umzug, von Upstream entfernt). Seit 7.5.8.33+wsh1 ergibt der Lauf keine ungemeldete Entfernung.
 *Prüfgrad:* Selbsttest, Lauf am Branch.
 
+### A1625 · Tinktur: ein Platz in der Fähigkeitenkette für alle Jobs (31.12.2026)
+
+*Anlass:* Beim Umbau von Searing Light gefunden: Die Tinktur des Beschwörers stand hinter allen Angriffsfähigkeiten und kam rund 10 s nach Beginn der Burst-Demi.
+*Erhebung aller 21 Rotationen:* Acht riefen in `GeneralAbility` (RPR, SAM, PLD, WAR, RDM, PCT, SMN, SGE), das erst nach `AttackAbility` gefragt wird; SCH am Ende seiner Angriffsfähigkeiten; sieben in `EmergencyAbility` vor Abwehr und Heilung (DRG, MNK, NIN, VPR, DNC, WHM, AST); BRD, MCH, DRK, GNB am Anfang und BLM hinter Ley Lines.
+*Widerlegt:* A497 hielt den früheren Platz für wertlos, weil 30 s das Fenster von 20 s auch später decken. Sie decken nur seinen Rest (C305). Der andere Grund von A497, Abwehr vor Arznei, trägt und gilt jetzt für alle.
+*Umgesetzt:* `BurstMedicineWindow` je Rotation, ein Aufruf in `CustomRotation.Ability` hinter der Phönixfeder und vor den Angriffsfähigkeiten. Ein eigener Verstärker desselben Webfensters geht vor: MNK Riddle of Fire (ging sonst einen GCD hinter Brotherhood), SCH Chain Stratagem, BLM Ley Lines, WHM und AST unter statt vor dem Buff; ohne diese Aktion (Stufe, abgeschaltet) das Fenster der Gruppe.
+*Bilanz:* Eine Angriffsfähigkeit geht einen Webplatz später, bleibt im Burst; die Tinktur weicht Abwehr und Heilung um einen Webplatz.
+*Vorhersage:* In einem ACT-Mitschnitt eines schwierigen Kampfs liegt „Medicated“ höchstens zwei GCDs hinter dem eigenen Verstärker, wenn dazwischen weder Abwehr noch Heilung ging. Liegt es bei Schnitter, Rotmagier oder Beschwörer weiter dahinter, wirkt der Platz nicht.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -45157,3 +45167,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C302 | Nach dem Doppeltreffer vom 22.12.2026, 14:36:56, stand die Gruppe bei 69 % (A1397; Konzept 08: „ohne Minderung“) | Widerrufen in A1587: 69 % war die Gesundheit eines einzelnen Heilziels 0,9 s danach, und Vollkommener Ablass lag seit 4,2 s | A1587 |
 | C303 | Benediktion wäre beim Tod des Tanks am 13.12.2026 nur bis etwa 53,43 rechtzeitig gewesen; ob der Heiler weben konnte, ist unbelegt (A1099, Konzept 07) | Widerrufen in A1588: Der Schaden wurde 0,49 s nach der Trefferzeile abgezogen, 0,27 s nach der Heilung des um 53,65 gedrückten Tetragrammaton; eine Benediktion in diesem Moment hätte den Tank gehalten | A1588 |
 | C304 | A1598 und Konzept 24, „Speicher“ (Stand 0082529d2): Der Speicher der Fensterschriften „wächst nicht mit der Spielzeit; es ist ein Sockel, kein Leck“ | Widerrufen in A1600: nur am Quelltext hergeleitet, nicht gemessen; Upstream nennt die Stelle ein Leck und berichtet von steigendem Verbrauch. Damit entfällt das zweite Argument gegen RSR als Ursache des Einfrierens; das erste (so seit dem 14.12.2026) bleibt. |
+| C305 | Die Arznei gewinnt an früherer Stelle der Kette nichts, was zählt: 30 s decken das 20-s-Fenster auch einige Einwebungen später (A497) | Widerrufen in A1625: Sie decken nur den Rest des Fensters; die GCDs davor bleiben ohne Tinktur, und die Zeit am Ende liegt außerhalb der Verstärker. |

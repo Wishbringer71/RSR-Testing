@@ -478,6 +478,11 @@ public partial class CustomRotation
 			return true;
 		}
 
+		if (BurstMedicineAheadOfAttacks(out act))
+		{
+			return true;
+		}
+
 		if (HasHostilesInRange && ActiveDutyRotation?.AttackAbility(nextGCD, out act) == true)
 		{
 			return true;

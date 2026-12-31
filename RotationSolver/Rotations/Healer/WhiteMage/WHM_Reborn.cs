@@ -252,13 +252,6 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			return true;
 		}
 
-		// The tincture when Presence of Mind is about to go, whenever it is usable and at hand; where is "Tincture usage"
-		// alone (A500) - the rotation's own switch asked it a second time.
-		if (InCombat && ((IsBurst && !PresenceOfMindPvE.Cooldown.IsCoolingDown) || HasPresenceOfMind) && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		if (nextGCD.IsTheSameTo(true, AfflatusRapturePvE, MedicaPvE, MedicaIiPvE, CureIiiPvE)
 			&& (MergedStatus.HasFlag(AutoStatus.HealAreaSpell) || MergedStatus.HasFlag(AutoStatus.HealSingleSpell)))
 		{

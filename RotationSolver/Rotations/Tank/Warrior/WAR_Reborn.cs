@@ -241,10 +241,6 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			}
 		}
 
-		if (StatusHelper.PlayerHasStatus(true, StatusID.PrimalRendReady, StatusID.InnerRelease, StatusID.Berserk) && InCombat && UseBurstMedicine(out act))
-		{
-			return true;
-		}
 		return base.GeneralAbility(nextGCD, out act);
 	}
 

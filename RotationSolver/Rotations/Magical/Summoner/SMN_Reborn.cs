@@ -448,14 +448,6 @@ public sealed partial class SMN_Reborn : SummonerRotation
 			return true;
 		}
 
-		// The tincture in the burst demi, whoever's Searing Light stands there, and behind an own one still to come in it
-		// (concept 12, "Aetherflow, Abschlüsse und Tinktur unter dem Buff"): 30 s on the strongest phase. Where is "Tincture
-		// usage" alone.
-		if (IsBurst && InBurstDemi && InCombat && !SearingLightComesInThisDemi && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		return base.GeneralAbility(nextGCD, out act);
 	}
 

@@ -256,12 +256,6 @@ public sealed partial class MCH_Reborn : MachinistRotation
 			return base.AttackAbility(nextGCD, out act);
 		}
 
-		// The tincture in the burst whenever it is usable and at hand; where is "Tincture usage" alone (A500). Before, only in the countdown and only with a switch that was off.
-		if (HasWildfire && InCombat && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		// Reassemble Logic
 		// Check next GCD action and conditions for Reassemble.
 		var isReassembleUsable =

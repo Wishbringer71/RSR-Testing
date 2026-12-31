@@ -30,6 +30,15 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
+### Eigene Heilung und Abwehr im allgemeinen Zweig stehen hinter den Angriffsfähigkeiten · N
+Equilibrium, Thrill of Battle und Raw Intuition nach ihrer Schwelle, Sheltron, Third Eye und Radiant Aegis vor einem
+gemeldeten Raidwide gehen erst, wenn keine Angriffsfähigkeit mehr bereit ist; im Burst sind das mehrere Webplätze, in denen
+ein Tank unter der Schwelle weiter fällt.
+Ort: `GeneralAbility` der Rotationen, `CustomRotation.Ability`.
+Nächster Schritt: je Job am Code messen, welche dieser Aktionen auch über die Heil- und Abwehrdurchläufe gehen; für den Rest
+im Loop den Platz vor den Angriffsfähigkeiten prüfen.
+Konzept 03, „Im Kampf trinken“ (*Platz in der Kette*).
+
 ### Barriere neben dem Plan des gemessenen Tankbusters: zwei seiner Angaben · N
 Seine Klarstellung zur Barriere sagt, beim Tankbuster soll sie kommen; seine Regel für den gemessenen Tankbuster sagt,
 es gilt das geringste notwendige Mittel. Der Plan hält die Barriere zurück, wo der Tank ohne sie übersteht: Bei jedem

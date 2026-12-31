@@ -15,6 +15,12 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Added to RotationSolver: `CustomRotation.BurstMedicineWindow`
+
+A rotation overrides it to say when its burst window for a tincture is open in the fight. The ability chain then calls
+`UseBurstMedicine` itself, behind defence and heals and ahead of `AttackAbility`; the rotation needs no call of its own except
+in the countdown. The default is `false`, so a rotation that calls `UseBurstMedicine` itself keeps its own place.
+
 ### Changed in RotationSolver: `IBaseAction.CanUse` of a party damage buff asks the other members too
 
 The signature stays. An ability that gives the party a damage buff and heeds the buff of others (`StatusFromSelf = false`:

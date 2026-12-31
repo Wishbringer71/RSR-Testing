@@ -332,12 +332,6 @@ public sealed partial class BRD_Reborn : BardRotation
 			return true;
 		}
 
-		// The tincture in the burst whenever it is usable and at hand; where is "Tincture usage" alone (A500). Before, only in the countdown.
-		if (InBurstStatus && InCombat && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		if (IsBurst && Song != Song.None && MagesBalladPvE.Info.EnoughLevelAndQuest())
 		{
 			if (((!Presses(RadiantFinalePvE) && !RagingStrikesPvE.Cooldown.IsCoolingDown)

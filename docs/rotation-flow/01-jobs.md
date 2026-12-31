@@ -1876,8 +1876,8 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
 - *Upstreams „Swiftcast for movement uptime"* bleibt ab Werk aus: Es verbraucht Swiftcast in der Rotation, und seine
   Regel hält Swiftcast für Wiederbelebungen. Eingeschaltet setzt es die übrigen Swiftcast-Optionen der Rotation außer
   Kraft.
-- *Die Tinktur* steht im Fork in `GeneralAbility`, wie in jeder anderen Rotation, nach den Heil- und Abwehrdurchläufen
-  und nach Radiant Aegis vor einem Raidwide (A497), in der Burst-Demi (Konzept 12, „Aetherflow, Abschlüsse und Tinktur unter dem Buff“), sobald sie nutzbar und vorhanden
+- *Die Tinktur* geht wie bei jedem Job nach den Heil- und Abwehrdurchläufen und vor den Angriffsfähigkeiten (Konzept 03,
+  „Im Kampf trinken“, *Platz in der Kette*), in der Burst-Demi (Konzept 12, „Aetherflow, Abschlüsse und Tinktur unter dem Buff“), sobald sie nutzbar und vorhanden
   ist (seine Vorgabe, A500, Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“). Upstreams „Use potion", „Potion timing" und
   „Only use potion during a big summon" (444388102) sind entfernt: In welchen Inhalten, entscheidet „Tincture usage";
   warum die übrigen fielen, steht in Konzept 18, „Beschwörer: Upstreams Optionen (444388102) nach dem Nachteil“.

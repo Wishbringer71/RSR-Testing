@@ -568,11 +568,6 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return true;
 		}
 
-		if ((GroupBurstWindow || AttackTarget?.HasStatus(true, StatusID.ChainStratagem) == true) && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		return base.AttackAbility(nextGCD, out act);
 	}
 	#endregion
