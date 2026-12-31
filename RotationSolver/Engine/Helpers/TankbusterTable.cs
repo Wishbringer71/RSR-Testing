@@ -148,7 +148,7 @@ internal static class TankbusterTable
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var least = LeastSeriesWindow;
 		for (var i = 0; i < casters.Count; i++)
 		{
@@ -253,7 +253,7 @@ internal static class TankbusterTable
 	{
 		if (!_names.TryGetValue(action.RowId, out var name))
 		{
-			name = action.Name.ExtractText();
+			name = action.Name.ToString();
 			_names[action.RowId] = name;
 		}
 
@@ -368,7 +368,7 @@ internal static class TankbusterTable
 			return true;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var cast = CastOf(source, targetId, hit, false, now);
 		_checked = (source.GameObjectId, targetId, hit.RowId, now, cast);
 		if (cast != null)
@@ -411,7 +411,7 @@ internal static class TankbusterTable
 		// MayCount was asked about this very hit just before, unless list or marker name it.
 		var known = !listedOrMarked && _checked.Source == source.GameObjectId && _checked.Target == target.GameObjectId
 			&& _checked.Hit == hit.RowId;
-		var now = known ? _checked.At : DateTime.Now;
+		var now = known ? _checked.At : DateTime.UtcNow;
 		var cast = known ? _checked.Cast : CastOf(source, target.GameObjectId, hit, listedOrMarked, now);
 		_checked = default;
 		Expire(now);
@@ -721,6 +721,41 @@ internal static class TankbusterTable
 			? reading.UnderVulnerability
 			: reading.Unmitigated;
 		return unmitigated * MitigationFactor(actionId, target, attacker, horizon) / (1f + MaxHpRaise(target, horizon));
+	}
+
+	/// <summary>
+	/// Whether <paramref name="actionId"/> is measured only without a vulnerability on the one it struck: what it takes from
+	/// a tank who carries one is then not known (concept 09, "Tankwechsel nach einem Tankbuster", A1612).
+	/// </summary>
+	internal static bool OnlyMeasuredWithoutVulnerability(uint actionId)
+	{
+		lock (OtherConfiguration.TankbusterPotentialGate)
+		{
+			return OtherConfiguration.TankbusterPotential.TryGetValue(actionId, out var reading)
+				&& reading is { Unmitigated: > 0f, UnderVulnerability: <= 0f };
+		}
+	}
+
+	/// <summary>
+	/// The hardest a vulnerability is known to make a tankbuster: the greatest ratio of a figure under one to the same
+	/// action's without; 0 while no action has both. It compares highest figures of different fights and so reads high
+	/// rather than low (concept 09, "Der zweite Treffer unter Verwundbarkeit", A1615).
+	/// </summary>
+	internal static float HardestVulnerabilityRatio()
+	{
+		var hardest = 0f;
+		lock (OtherConfiguration.TankbusterPotentialGate)
+		{
+			foreach (var pair in OtherConfiguration.TankbusterPotential)
+			{
+				if (pair.Value is { Unmitigated: > 0f, UnderVulnerability: > 0f } reading)
+				{
+					hardest = Math.Max(hardest, Math.Max(1f, reading.UnderVulnerability / reading.Unmitigated));
+				}
+			}
+		}
+
+		return hardest;
 	}
 
 	/// <summary>How many tankbusters are measured; with it a list made from them knows when it is out of date.</summary>

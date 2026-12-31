@@ -49,7 +49,7 @@ public static partial class StatusHelper
 				return false;
 			}
 
-			var text = row.Description.ExtractText();
+			var text = row.Description.ToString();
 			foreach (var phrase in phrases)
 			{
 				if (text.Contains(phrase, StringComparison.OrdinalIgnoreCase))

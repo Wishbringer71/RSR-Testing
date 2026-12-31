@@ -307,7 +307,7 @@ internal static class OwnHitWatch
 	/// repeated use (Lightheaded): a hit without it says this enemy is immune for now, not its kind.
 	/// </summary>
 	internal static void Landed(ulong targetId, uint actionId, bool statusApplied)
-		=> _lastLanded[(targetId, actionId)] = (statusApplied, DateTime.Now);
+		=> _lastLanded[(targetId, actionId)] = (statusApplied, DateTime.UtcNow);
 
 	/// <summary>
 	/// Whether the spell put a status on this target when it last hit it; null when it has not hit it in this fight, or so
@@ -316,7 +316,7 @@ internal static class OwnHitWatch
 	/// </summary>
 	public static bool? LastLanded(IBattleChara? target, uint actionId)
 		=> target != null && _lastLanded.TryGetValue((target.GameObjectId, actionId), out var last)
-			&& (DateTime.Now - last.At).TotalSeconds <= StunWatch.SecondsUntilFresh ? last.Applied : null;
+			&& (DateTime.UtcNow - last.At).TotalSeconds <= StunWatch.SecondsUntilFresh ? last.Applied : null;
 
 	/// <summary>Forgets what the last hits put on each enemy, at the end of a fight.</summary>
 	internal static void EndFight() => _lastLanded.Clear();

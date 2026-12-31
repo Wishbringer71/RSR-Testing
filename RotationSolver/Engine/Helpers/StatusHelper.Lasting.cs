@@ -32,7 +32,7 @@ public static partial class StatusHelper
 		}
 
 		var laid = new Laid(bearer.GameObjectId, status.StatusId, status.SourceObject.ObjectId);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (left > 0f)
 		{
 			if (!_runsOut.ContainsKey(laid))

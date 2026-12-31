@@ -20,7 +20,7 @@ public static partial class StatusHelper
 			try
 			{
 				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				return sheet != null && sheet.TryGetRow(key, out var row) && WorseOnExpiry.IsMatch(row.Description.ExtractText());
+				return sheet != null && sheet.TryGetRow(key, out var row) && WorseOnExpiry.IsMatch(row.Description.ToString());
 			}
 			catch (Exception)
 			{
@@ -30,18 +30,54 @@ public static partial class StatusHelper
 	}
 
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _holdsActions = new();
-	private static readonly System.Text.RegularExpressions.Regex HeldWording = new("unable to (execute actions|act\\b)|preventing the (execution of|use of any) actions",
+	private static readonly System.Text.RegularExpressions.Regex HeldWording = new("unable to (execute actions|act\\b)|preventing the (execution of|use of any) actions|unable to use abilities",
 		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 	private static readonly System.Text.RegularExpressions.Regex AsleepWording = new("drowsiness|sleep", System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
 	/// <summary>
 	/// Concept 07, "Reinigung oder Heilung" (A1366): whether this status keeps its bearer from his actions, by its own text in
-	/// the English status sheet - a stun, a paralysis, a petrification. A sleep answers no: the next hit wakes him. A sheet
-	/// that cannot be read answers no.
+	/// the English status sheet - a stun, a paralysis, a petrification, Amnesia, which takes a tank's abilities and with them
+	/// every mitigation. A sleep answers no: the next hit wakes him. A sheet that cannot be read answers no.
 	/// </summary>
 	internal static bool HoldsActionsUntilCleansed(StatusID statusId)
 	{
-		return _holdsActions.GetOrAdd((uint)statusId, static key =>
+		return TextHolds(_holdsActions, statusId, HeldWording);
+	}
+
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _holdsInPlace = new();
+
+	// Not "sometimes preventing": a paralysed member walks out of an area.
+	private static readonly System.Text.RegularExpressions.Regex InPlaceWording = new("unable to (execute actions|act\\b)|(?<!sometimes )preventing the execution of actions",
+		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+	/// <summary>
+	/// Concept 07, "Festgesetzt vor dem nächsten Angriff" (A1642): whether this status keeps its bearer from acting and
+	/// walking, by its own text in the English status sheet - a petrification, a stun, a Deep Freeze. He stands in the next
+	/// attack everyone else leaves. A sleep answers no, and so does a sheet that cannot be read.
+	/// </summary>
+	internal static bool HoldsInPlaceUntilCleansed(StatusID statusId)
+	{
+		return TextHolds(_holdsInPlace, statusId, InPlaceWording);
+	}
+
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _stopsRegeneration = new();
+
+	private static readonly System.Text.RegularExpressions.Regex NoRegenerationWording = new("HP regeneration (has (also )?stopped|is nullified)",
+		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+
+	/// <summary>
+	/// Concept 07, "Heilung außerhalb des Kampfes" (A1647): whether this status turns the natural regeneration off, by its own
+	/// text in the English status sheet - the Auto-heal Penalty of deep dungeon floors. A sheet that cannot be read answers no.
+	/// </summary>
+	internal static bool StopsRegeneration(uint statusId)
+	{
+		return TextHolds(_stopsRegeneration, (StatusID)statusId, NoRegenerationWording);
+	}
+
+	private static bool TextHolds(System.Collections.Concurrent.ConcurrentDictionary<uint, bool> known, StatusID statusId,
+		System.Text.RegularExpressions.Regex wording)
+	{
+		return known.GetOrAdd((uint)statusId, static (key, wording) =>
 		{
 			try
 			{
@@ -51,14 +87,14 @@ public static partial class StatusHelper
 					return false;
 				}
 
-				var text = row.Description.ExtractText();
-				return HeldWording.IsMatch(text) && !AsleepWording.IsMatch(text);
+				var text = row.Description.ToString();
+				return wording.IsMatch(text) && !AsleepWording.IsMatch(text);
 			}
 			catch (Exception)
 			{
 				return false;
 			}
-		});
+		}, wording);
 	}
 
 	/// <summary>
@@ -80,7 +116,7 @@ public static partial class StatusHelper
 				}
 
 				// "KO" as the game writes it, in capitals; "death" in any case.
-				var text = row.Description.ExtractText();
+				var text = row.Description.ToString();
 				return text.Contains("KO", StringComparison.Ordinal) || text.Contains("death", StringComparison.OrdinalIgnoreCase);
 			}
 			catch (Exception)
@@ -182,7 +218,7 @@ public static partial class StatusHelper
 			{
 				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
 				return sheet != null && sheet.TryGetRow(key, out var row)
-					&& row.Description.ExtractText().Contains(phrase, StringComparison.OrdinalIgnoreCase);
+					&& row.Description.ToString().Contains(phrase, StringComparison.OrdinalIgnoreCase);
 			}
 			catch (Exception)
 			{
@@ -306,7 +342,7 @@ public static partial class StatusHelper
 					return false;
 				}
 
-				var text = row.Description.ExtractText();
+				var text = row.Description.ToString();
 				return text.Contains("dissipates once fully healed", StringComparison.OrdinalIgnoreCase)
 					|| text.Contains("dissipates upon being healed", StringComparison.OrdinalIgnoreCase);
 			}
@@ -345,7 +381,7 @@ public static partial class StatusHelper
 				return _deathCounter[statusId] = false;
 			}
 
-			var text = row.Description.ExtractText();
+			var text = row.Description.ToString();
 			// Review A990: a counter Esuna ends goes to the healers' cleanse; walking for it would follow any goal zone of the
 			// module, the cure's or another mechanic's.
 			return _deathCounter[statusId] = text.Contains("death when", StringComparison.OrdinalIgnoreCase)
@@ -362,6 +398,25 @@ public static partial class StatusHelper
 	private static bool HasStatusEndedByFullHealing(IBattleChara character)
 	{
 		return Carries(character, static id => EndsWhenFullyHealed(id));
+	}
+
+	/// <summary>
+	/// Seconds until <paramref name="character"/> dies of a status only full HP ends - Doom 1769 and 5473, True Walking Dead -;
+	/// <see cref="float.MaxValue"/> without one (concept 07, "Der letzte Ausweg", A1646).
+	/// </summary>
+	internal static float FullHealingDeadline(IBattleChara character)
+	{
+		var soonest = float.MaxValue;
+		foreach (ref readonly var status in character.GetStatuses())
+		{
+			if (status.StatusId != 0 && status.RemainingTime > 0f && status.RemainingTime < soonest
+				&& EndsWhenFullyHealed(status.StatusId) && EndsInDeath((StatusID)status.StatusId))
+			{
+				soonest = status.RemainingTime;
+			}
+		}
+
+		return soonest;
 	}
 
 	private static ulong _playerOwnedFor;

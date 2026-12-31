@@ -1,5 +1,6 @@
 using Dalamud.Game.ClientState.Objects.Enums;
 using ECommons.GameFunctions;
+using ECommons.GameHelpers;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
@@ -11,12 +12,14 @@ namespace RotationSolver.Engine.Helpers;
 /// <para>Recognition, per frame after the target lists: a battle figure that is neither a party nor an alliance member,
 /// no pet, chocobo or NPC party member, that the game does not let the player attack, alive and below full health -
 /// and that carries one of two signs: it was first seen at 1 HP, the least a living figure holds, or it tethers a party
-/// member (the tether sits in its own effect list). A heal of the player's that lands for 0 takes the figure's kind out
-/// for the session. The list is the figures' own: party values, area thresholds and mitigation do not read it.</para>
+/// member (the tether sits in its own effect list). A heal of the player's that lands for 0 on one that has gained nothing
+/// takes that figure out, a second one its kind for this area; a gain seen on one of them later brings the kind back once
+/// (A1640). The list is the figures' own: party values, area thresholds and mitigation do not read it.</para>
 ///
 /// <para>The deadline for non-healers: the remaining time of a cast on a figure; the need, the health the figures still
-/// miss; the rate, the health they gained since the wave began over the time it has run. Behind when the rate does not
-/// cover the need within the deadline. Before the first cast there is no deadline and nobody is behind.</para>
+/// miss; the rate, the health they gained over the time since the healing began - a GCD before the first gain. Behind when
+/// the rate does not cover the need within the deadline. Before the first cast there is no deadline and nobody is behind,
+/// nor before a GCD has passed since the first gain or, without one, since the cast began (A1608).</para>
 /// </remarks>
 internal static class HealToDefeat
 {
@@ -33,20 +36,44 @@ internal static class HealToDefeat
 
 	private static readonly Dictionary<ulong, Figure> _figures = [];
 	private static readonly HashSet<ulong> _seen = [];
-	private static readonly HashSet<uint> _refusedKinds = [];
+	// Figures seen first at 1 HP and not full since.
+	private static readonly HashSet<ulong> _appearedAtOne = [];
+	// Per kind the figures a heal did nothing to, with the health they stood at.
+	private static readonly Dictionary<uint, Dictionary<ulong, uint>> _refused = [];
+	private static readonly HashSet<uint> _restoredKinds = [];
+	private static ulong _neediest;
 	private static uint _territory;
 	private static DateTime _waveStart;
 	private static int _waveFigures;
 	private static int _waveHeals;
 	private static double _waveGained;
+	private static DateTime _waveFirstGain;
 	private static bool _behindTraced;
 
 	/// <summary>Whether the healing the figures receive does not finish them within the deadline of a cast on one.</summary>
 	internal static bool Behind { get; private set; }
 
-	/// <summary>Whether this player, not a healer, is to help: the option is on and the healers are behind.</summary>
+	/// <summary>
+	/// Whether the healing they receive finishes them within the deadline of a cast on one even with a GCD of it going
+	/// elsewhere: then a healer or tank under fire and below his threshold comes before them. False until it is measured.
+	/// </summary>
+	internal static bool InTime { get; private set; }
+
+	/// <summary>
+	/// Whether <paramref name="chara"/> is the figure that misses most: the one a last resort - Benediction, the last charge
+	/// of Essential Dignity - goes to while the healing is behind (A1640).
+	/// </summary>
+	internal static bool IsNeediest(IBattleChara chara) => _neediest != 0 && chara.GameObjectId == _neediest;
+
+	/// <summary>
+	/// Whether this player, not a healer, is to help: the option is on, the healers are behind, and he can spare the attack.
+	/// Under the curse of a figure's tether no heal reaches him and only his own attacks give him HP back, so below the
+	/// single heal threshold he attacks and helps again once he stands above it (A1608).
+	/// </summary>
 	internal static bool CallsForNonHealer => Behind && Service.Config.HealToDefeatAsNonHealer
-		&& DataCenter.Role != JobRole.Healer;
+		&& DataCenter.Role != JobRole.Healer
+		&& (Player.Object is not { } player || !player.HealingDoesNothing()
+			|| ObjectHelper.GetForecastPlayerHealthRatio() > Service.Config.HealthSingleSpell);
 
 	/// <summary>Whether the player is to heal the figures now: a healer whenever one stands, anyone else when called.</summary>
 	internal static bool CallsForPlayer => DataCenter.HealToDefeatTargets.Count > 0
@@ -67,7 +94,9 @@ internal static class HealToDefeat
 			_territory = DataCenter.TerritoryID;
 			_figures.Clear();
 			_seen.Clear();
-			_refusedKinds.Clear();
+			_appearedAtOne.Clear();
+			_refused.Clear();
+			_restoredKinds.Clear();
 			ResetWave();
 		}
 
@@ -101,12 +130,23 @@ internal static class HealToDefeat
 		var firstSight = _seen.Add(id);
 		if (chara.IsDead || chara.CurrentHp == 0 || chara.CurrentHp >= chara.MaxHp)
 		{
+			_ = _appearedAtOne.Remove(id);
+			return;
+		}
+
+		if (firstSight && chara.CurrentHp == 1)
+		{
+			_ = _appearedAtOne.Add(id);
+		}
+
+		if (TakesNoHealing(chara))
+		{
 			return;
 		}
 
 		if (!_figures.TryGetValue(id, out var figure))
 		{
-			string? sign = firstSight && chara.CurrentHp == 1 ? "appeared at 1 HP" : null;
+			string? sign = _appearedAtOne.Contains(id) ? "appeared at 1 HP" : null;
 			if (sign == null && TetheredMember(chara) is { } member)
 			{
 				sign = $"tethers {member.Name.TextValue}";
@@ -121,7 +161,7 @@ internal static class HealToDefeat
 			_figures[id] = figure;
 			if (_waveFigures == 0)
 			{
-				_waveStart = DateTime.Now;
+				_waveStart = DateTime.UtcNow;
 			}
 
 			_waveFigures++;
@@ -134,17 +174,48 @@ internal static class HealToDefeat
 		figure.MaxHp = chara.MaxHp;
 		if (chara.IsCasting)
 		{
-			figure.CastEnds = DateTime.Now.AddSeconds(Math.Max(0f, chara.TotalCastTime - chara.CurrentCastTime));
+			figure.CastEnds = DateTime.UtcNow.AddSeconds(Math.Max(0f, chara.TotalCastTime - chara.CurrentCastTime));
 		}
 
 		list.Add(chara);
+	}
+
+	// Whether heals did nothing to this figure or to two of its kind. A figure among them that gains health after all takes
+	// healing: its kind comes back, once per area, since a figure that merely regenerates would cost a wasted heal each time.
+	private static bool TakesNoHealing(IBattleChara chara)
+	{
+		if (!_refused.TryGetValue(chara.BaseId, out var figures))
+		{
+			return false;
+		}
+
+		if (!figures.TryGetValue(chara.GameObjectId, out var stoodAt))
+		{
+			if (figures.Count <= 1)
+			{
+				return false;
+			}
+
+			figures[chara.GameObjectId] = chara.CurrentHp;
+			return true;
+		}
+
+		if (chara.CurrentHp <= stoodAt || !_restoredKinds.Add(chara.BaseId))
+		{
+			return true;
+		}
+
+		_ = _refused.Remove(chara.BaseId);
+		DefenseTrace.Line($"figure only healing defeats: {chara.Name.TextValue} (kind {chara.BaseId}) gained health after all "
+			+ "- single heals go to its kind again");
+		return false;
 	}
 
 	// A battle figure on the party's side that is not in it: no party or alliance member, pet, chocobo or NPC party member,
 	// and the game does not let the player attack it.
 	private static bool IsFriendlyFigure(IBattleChara chara)
 	{
-		if (chara == null || chara.ObjectKind != ObjectKind.BattleNpc || _refusedKinds.Contains(chara.BaseId))
+		if (chara == null || chara.ObjectKind != ObjectKind.BattleNpc)
 		{
 			return false;
 		}
@@ -202,7 +273,7 @@ internal static class HealToDefeat
 		}
 
 		List<string>? unhealed = null;
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		foreach (var id in gone)
 		{
 			var figure = _figures[id];
@@ -212,16 +283,17 @@ internal static class HealToDefeat
 				(unhealed ??= []).Add($"{figure.Name} at {(float)figure.LastHp / figure.MaxHp:P0}");
 			}
 
-			// Its gain stays in the wave's rate: gone before its cast ended it was healed to full - all it missed -, else
-			// what it had gained when last seen (A726).
-			var reached = outlivedCast ? figure.LastHp : figure.MaxHp;
+			// Its gain stays in the wave's rate: gone before its cast ended it was healed to full - all it missed -, else, and
+			// for one given up, what it had gained when last seen (A726).
+			var givenUp = _refused.TryGetValue(figure.Kind, out var refused) && refused.ContainsKey(id);
+			var reached = outlivedCast || givenUp ? figure.LastHp : figure.MaxHp;
 			_waveGained += reached > figure.FirstHp ? reached - figure.FirstHp : 0;
 			_ = _figures.Remove(id);
 		}
 
 		if (_figures.Count == 0 && _waveFigures > 0)
 		{
-			DefenseTrace.Line($"figures only healing defeats: {_waveFigures} gone after {(DateTime.Now - _waveStart).TotalSeconds:F1} s, "
+			DefenseTrace.Line($"figures only healing defeats: {_waveFigures} gone after {(DateTime.UtcNow - _waveStart).TotalSeconds:F1} s, "
 				+ $"{_waveHeals} heal(s) of yours on them, "
 				+ (unhealed == null ? "none outlived its cast" : $"outlived its cast, unhealed: {string.Join(", ", unhealed)}"));
 			ResetWave();
@@ -231,20 +303,25 @@ internal static class HealToDefeat
 	private static void UpdateDeadline(List<IBattleChara> list)
 	{
 		var deadline = float.MaxValue;
+		var castFor = 0f;
 		uint missing = 0;
+		uint most = 0;
+		_neediest = 0;
 		foreach (var chara in list)
 		{
-			missing += chara.MaxHp - chara.CurrentHp;
+			var lacks = chara.MaxHp - chara.CurrentHp;
+			missing += lacks;
+			if (lacks > most)
+			{
+				most = lacks;
+				_neediest = chara.GameObjectId;
+			}
+
 			if (chara.IsCasting)
 			{
 				deadline = Math.Min(deadline, Math.Max(0f, chara.TotalCastTime - chara.CurrentCastTime));
+				castFor = Math.Max(castFor, chara.CurrentCastTime);
 			}
-		}
-
-		if (list.Count == 0 || deadline == float.MaxValue)
-		{
-			Behind = false;
-			return;
 		}
 
 		// What the wave's figures have gained since it began, those already healed to full included.
@@ -254,9 +331,26 @@ internal static class HealToDefeat
 			gained += figure.LastHp > figure.FirstHp ? figure.LastHp - figure.FirstHp : 0;
 		}
 
-		var elapsed = (DateTime.Now - _waveStart).TotalSeconds;
-		var rate = elapsed > 0 ? gained / elapsed : 0;
+		// The first heal was under way for a GCD before it landed, so the healing began that long before the first gain.
+		var now = DateTime.UtcNow;
+		if (gained > 0 && _waveFirstGain == default)
+		{
+			_waveFirstGain = now;
+		}
+
+		var gcd = DataCenter.DefaultGCDTotal;
+		var sinceGain = _waveFirstGain == default ? 0 : (now - _waveFirstGain).TotalSeconds;
+		if (list.Count == 0 || deadline == float.MaxValue || (gained > 0 ? sinceGain : castFor) < gcd)
+		{
+			Behind = false;
+			InTime = false;
+			return;
+		}
+
+		var elapsed = sinceGain + gcd;
+		var rate = gained / elapsed;
 		Behind = rate <= 0 || missing > rate * deadline;
+		InTime = !Behind && missing <= rate * (deadline - gcd);
 		if (Behind && !_behindTraced)
 		{
 			_behindTraced = true;
@@ -266,8 +360,8 @@ internal static class HealToDefeat
 	}
 
 	/// <summary>
-	/// Records the heals of one own action: a heal on a figure counts for the wave's line, and a heal that lands on one
-	/// for 0 takes its kind out for the session - it takes no healing, whatever it looked like.
+	/// Records the heals of one own action: a heal on a figure counts for the wave's line, and a heal that lands for 0 on one
+	/// that has gained nothing since it appeared takes it out, and the second such figure its kind for this area.
 	/// </summary>
 	internal static void NoteOwnHeals(IReadOnlyDictionary<ulong, uint>? amounts)
 	{
@@ -289,10 +383,21 @@ internal static class HealToDefeat
 				continue;
 			}
 
-			if (_refusedKinds.Add(figure.Kind))
+			// One that has gained health takes healing: this one came too late or was nullified for a moment.
+			if (figure.LastHp > figure.FirstHp)
+			{
+				continue;
+			}
+
+			if (!_refused.TryGetValue(figure.Kind, out var refused))
+			{
+				_refused[figure.Kind] = refused = [];
+			}
+
+			if (refused.TryAdd(id, figure.LastHp))
 			{
 				DefenseTrace.Line($"figure only healing defeats: a heal of yours did nothing to {figure.Name} (kind {figure.Kind}) "
-					+ "- no more single heals on this kind in this area");
+					+ (refused.Count > 1 ? "- no more single heals on this kind in this area" : "- no more single heals on this one"));
 			}
 		}
 	}
@@ -302,7 +407,9 @@ internal static class HealToDefeat
 		_waveFigures = 0;
 		_waveHeals = 0;
 		_waveGained = 0;
+		_waveFirstGain = default;
 		_behindTraced = false;
 		Behind = false;
+		InTime = false;
 	}
 }

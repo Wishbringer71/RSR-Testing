@@ -26,6 +26,24 @@ namespace RotationSolver.Engine.State;
 internal static partial class DataCenter
 {
 	/// <summary>
+	/// Whether a member who takes healing lacks HP. The party figures count one under a strong heal-lowering status as full,
+	/// because an area heal brings him nothing; a single heal may still (concept 07, "Heilung, die nur geschwächt ankommt", A1672).
+	/// </summary>
+	private static bool AnyMemberToHeal()
+	{
+		foreach (var member in PartyMembers)
+		{
+			if (member != null && member.IsValid() && member.GameObjectId != 0
+				&& GetPartyMemberHPRatio(member) is > 0f and < 1f && !member.HealingDoesNothing())
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// Drops a command for <paramref name="actionId"/> (its row id or the id it is adjusted to); whether there was one. A
 	/// ground-target circle the player cancels takes with it the command RSR made from the same intercepted press, which
 	/// RSR would otherwise place itself (concept 03, "Zielkreis von Hand: RSR drückt nicht dazwischen", A1204).
@@ -107,20 +125,30 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// The party's first living tank, or null if there is none.
+	/// The party's living tank: with two of them the one in tank stance, who holds the pack, otherwise the first; null if
+	/// there is none (concept 02, "Lagen: kein Tank, zwei Tanks, NPC-Tank", A1618).
 	/// </summary>
 	public static IBattleChara? PartyTank
 	{
 		get
 		{
+			IBattleChara? first = null;
 			foreach (var member in PartyMembers)
 			{
-				if (member.IsJobCategory(JobRole.Tank) && !member.IsDead)
+				if (!member.IsJobCategory(JobRole.Tank) || member.IsDead)
+				{
+					continue;
+				}
+
+				if (member.HasStatus(false, StatusHelper.TankStanceStatus))
 				{
 					return member;
 				}
+
+				first ??= member;
 			}
-			return null;
+
+			return first;
 		}
 	}
 
@@ -200,7 +228,7 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static float ClosingSpeed(IBattleChara target)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var distance = target.DistanceToPlayer();
 		var since = (float)(now - _closingLastRead).TotalSeconds;
 		if (target.GameObjectId != _closingTargetId || since > DefaultGCDTotal)
@@ -281,6 +309,19 @@ internal static partial class DataCenter
 			}
 		}
 
+		// "Heal and raise party NPCs" says whether the player heals his companions, not whether their healer heals him or
+		// their tank holds the enemy: with it off they are no party members here, and still at his side (A1661).
+		if (!FriendlyPartyNpcHealRaiseEnabled)
+		{
+			foreach (var figure in AllTargets)
+			{
+				if (figure != null && !figure.IsDead && figure.IsJobCategory(role) && figure.IsNpcPartyMember())
+				{
+					return true;
+				}
+			}
+		}
+
 		return false;
 	}
 
@@ -355,6 +396,16 @@ internal static partial class DataCenter
 	{
 		return AnyLivingRaiser(excludeSelf, healersOnly: false);
 	}
+
+	/// <summary>
+	/// Whether anyone is with the player whom he could raise, dead or alive: another party member, or someone "Who to raise"
+	/// adds. Alone nothing is kept for a raise, neither Swiftcast nor mana (concept 11, "Zustand von Spontaneität", A1629).
+	/// Strangers outside duties are not counted, only allowed for: they come and go.
+	/// </summary>
+	internal static bool SomeoneToRaise => PartyMembers.Count > 1
+		|| Service.Config.RaiseType == RaiseType.AllOutOfDuty
+		|| (Service.Config.RaiseType is RaiseType.PartyAndAllianceSupports or RaiseType.PartyAndAllianceHealers or RaiseType.All
+			&& AllianceMembers.Count > 0);
 
 	/// <inheritdoc cref="AnyLivingRaiser(bool)"/>
 	/// <param name="excludeSelf">Skip the player, for callers asking whether anyone *else* can.</param>
@@ -450,7 +501,7 @@ internal static partial class DataCenter
 	private static byte? _raiseLevel;
 
 	/// <summary>
-	/// Whether the tank's interrupt takes this cast: it lies within the interrupt's limits
+	/// Whether the tank's interrupt takes this cast: it can be interrupted
 	/// (<see cref="ObjectHelper.CanInterrupt"/>, which includes "Interrupt enemy casts"), and Interject is learned at the
 	/// player's level and off cooldown. Every other threatening cast is Low Blow's (concept 08, "Entscheidung").
 	/// </summary>
@@ -538,7 +589,7 @@ internal static partial class DataCenter
 			var hp = GetPartyMemberHPRatio(member);
 			if (hp > 0)
 			{
-				_forecastHpBuffer[count++] = HealReduction.Restorable(member, hp * member.GetForecastSurvivingShare(instant));
+				_forecastHpBuffer[count++] = HealReduction.AreaHealRatio(member, hp * member.GetForecastSurvivingShare(instant));
 			}
 		}
 
@@ -692,7 +743,7 @@ internal static partial class DataCenter
 	{
 		return _sameAttackHits.GetOrAdd(act.RowId, static (id, cast) =>
 		{
-			var name = cast.Name.ExtractText();
+			var name = cast.Name.ToString();
 			if (string.IsNullOrEmpty(name))
 			{
 				return [];
@@ -704,7 +755,7 @@ internal static partial class DataCenter
 			{
 				for (var row = (long)id + step; row > 0 && row <= uint.MaxValue; row += step)
 				{
-					if (sheet.GetRowOrDefault((uint)row) is not { } other || other.Name.ExtractText() != name)
+					if (sheet.GetRowOrDefault((uint)row) is not { } other || other.Name.ToString() != name)
 					{
 						break;
 					}
@@ -943,7 +994,7 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static void NoteBmrRaidwide(float raidwideIn)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var frame = Svc.Framework.UpdateDelta;
 		var previousRead = _bmrRaidwideReadAt;
 		var previousFrame = _bmrRaidwideReadFrame;

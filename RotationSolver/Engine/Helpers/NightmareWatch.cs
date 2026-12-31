@@ -26,7 +26,7 @@ internal static class NightmareWatch
 
 		if (landed)
 		{
-			_held[target] = (DateTime.Now, 0f);
+			_held[target] = (DateTime.UtcNow, 0f);
 		}
 
 		Learn(enemy, landed, landed ? "landed" : "fully resisted");
@@ -56,7 +56,7 @@ internal static class NightmareWatch
 			}
 
 			// Not in the status list yet: the effect comes ahead of it.
-			if (seen.Left <= 0f && (DateTime.Now - seen.Landed).TotalSeconds < DataCenter.DefaultGCDTotal)
+			if (seen.Left <= 0f && (DateTime.UtcNow - seen.Landed).TotalSeconds < DataCenter.DefaultGCDTotal)
 			{
 				continue;
 			}

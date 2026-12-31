@@ -84,7 +84,7 @@ internal static class Approach
 			_goal = goal.GameObjectId;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		_present.Clear();
 		foreach (var enemy in hostiles)
 		{

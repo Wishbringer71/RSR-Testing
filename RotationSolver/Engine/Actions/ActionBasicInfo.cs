@@ -394,7 +394,7 @@ public readonly partial struct ActionBasicInfo
 	public ActionBasicInfo(IBaseAction action, bool isDutyAction)
 	{
 		_action = action;
-		Name = _action.Action.Name.ExtractText();
+		Name = _action.Action.Name.ToString();
 		IsGeneralGCD = _action.Action.IsGeneralGCD();
 		IsRealGCD = _action.Action.IsRealGCD();
 		IsLimitBreak = (ActionCate?)_action.Action.ActionCategory.Value.RowId
@@ -574,7 +574,7 @@ public readonly partial struct ActionBasicInfo
 			return false;
 		}
 
-		if (CastTime <= 0f)
+		if (CastTime <= 0f || IBaseAction.AsWithSwiftcast)
 		{
 			return false;
 		}
@@ -662,7 +662,7 @@ public readonly partial struct ActionBasicInfo
 		// provides ("GCDs left on the DoT or status when it is reapplied"); read here it locked
 		// every consumer out of the last GCDs of its own window, and any "use it before it runs out"
 		// rule with it.
-		return !skipStatusNeed && _action.Setting.StatusNeed != null && Player.Object.WillStatusEnd(NeededStatusMargin, _action.Setting.StatusFromSelf, _action.Setting.StatusNeed);
+		return !skipStatusNeed && _action.Setting.StatusNeed != null && !(IBaseAction.AsWithSwiftcast && NeedsInstantCast) && Player.Object.WillStatusEnd(NeededStatusMargin, _action.Setting.StatusFromSelf, _action.Setting.StatusNeed);
 	}
 
 	private bool IsStatusProvided(bool skipStatusProvideCheck)
@@ -674,7 +674,8 @@ public readonly partial struct ActionBasicInfo
 
 		return !skipStatusProvideCheck && _action.Setting.StatusProvide != null && _action.Config.ShouldCheckStatus
 			&& (ArrivingStatuses.Blocks(_action.Setting.StatusFromSelf, Player.Object, _action.Setting.StatusProvide)
-				|| !Player.Object.WillStatusEndGCD(_action.Config.StatusRefreshGcdCount, 0, _action.Setting.StatusFromSelf, _action.Setting.StatusProvide));
+				|| !Player.Object.WillStatusEndGCD(_action.Config.StatusRefreshGcdCount, 0, _action.Setting.StatusFromSelf, _action.Setting.StatusProvide)
+				|| ReplacesBuffOnMember());
 	}
 
 	private bool IsComboValid(bool skipComboCheck)

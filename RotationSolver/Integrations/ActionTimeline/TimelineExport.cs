@@ -39,7 +39,7 @@ public class SessionInfo
 	public string Duty { get; set; } = string.Empty;
 
 	[JsonProperty("exportedAt")]
-	public DateTime ExportedAt { get; set; } = DateTime.Now;
+	public DateTime ExportedAt { get; set; } = DateTime.UtcNow;
 }
 
 /// <summary>

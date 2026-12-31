@@ -12,7 +12,7 @@ namespace RotationSolver.Engine.Helpers;
 /// <para>After one large hit the forecast's correction stands at its limit and reads the hit as a stream that runs on:
 /// of the seconds in which it read a member other than a tank under 65 % who stood above it, 8 % came true. It counts
 /// with either ground: the falls repeat within the reach of a heal, or one more hit of the largest size a member of his
-/// kind took lately would leave him at the single spell threshold or under it. So only a hit whose like would not bring him
+/// kind took lately would leave him at the threshold of the heal that asks or under it. So only a hit whose like would not bring him
 /// to be healed either is left alone. A lower line spares more heals and loses members in the heal model wherever a large
 /// hit comes without a cast bar.</para>
 /// <para>Learning (<c>code.md</c>, "Entscheidung zur Laufzeit"): a member whose heal was held is watched for the reach of a
@@ -115,11 +115,13 @@ internal static class FallGrounds
 
 	/// <summary>
 	/// Whether the forecast counts for <paramref name="member"/>. True as well where nothing is measured - enemies, figures outside
-	/// the party, a member just seen -, in PvP, where the rule is not measured, and after it failed in this area.
+	/// the party, a member just seen - and after it failed in this area.
 	/// </summary>
-	internal static bool Count(IBattleChara member)
+	/// <param name="member">The member.</param>
+	/// <param name="instant">True for a heal that lands at the next weave: abilities have thresholds of their own (A1669).</param>
+	internal static bool Count(IBattleChara member, bool instant)
 	{
-		if (_off || DataCenter.IsPvP || !_courses.TryGetValue(member.GameObjectId, out var course))
+		if (_off || !_courses.TryGetValue(member.GameObjectId, out var course))
 		{
 			return true;
 		}
@@ -131,7 +133,10 @@ internal static class FallGrounds
 			return true;
 		}
 
-		return member.GetHealthRatio() - _largest[Kind(member)] <= Service.Config.HealthSingleSpell;
+		var line = instant
+			? MathF.Max(Service.Config.HealthSingleAbility, Service.Config.HealthAreaAbility)
+			: MathF.Max(Service.Config.HealthSingleSpell, Service.Config.HealthAreaSpell);
+		return member.GetHealthRatio() - _largest[Kind(member)] <= line;
 	}
 
 	/// <summary>Every frame, after the party list: whether a member whose heal was held came near death.</summary>
@@ -200,14 +205,14 @@ internal static class FallGrounds
 
 	private static int Kind(IBattleChara member) => member.IsJobCategory(JobRole.Tank) ? 0 : 1;
 
-	// A heal held: he stands at or above the single spell threshold and the forecast on every fall reads him under it. Noted
+	// A heal spell held: he stands at or above the single spell threshold and the forecast on every fall reads him under it. Noted
 	// where the heal is the player's own to give: on himself, and on the party as a healer.
 	private static void NoteHeld(IBattleChara member, long now)
 	{
 		var ratio = member.GetHealthRatio();
 		var threshold = Service.Config.HealthSingleSpell;
 		if (!Service.Config.HealAheadOfDamage || !DataCenter.InCombat || ratio < threshold
-			|| (DataCenter.Role != JobRole.Healer && member.GameObjectId != Player.Object?.GameObjectId) || Count(member))
+			|| (DataCenter.Role != JobRole.Healer && member.GameObjectId != Player.Object?.GameObjectId) || Count(member, false))
 		{
 			return;
 		}

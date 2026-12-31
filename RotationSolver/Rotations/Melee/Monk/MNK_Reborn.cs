@@ -138,7 +138,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 			&& !HasRiddleOfFire
 			&& (!BlitzGetsRiddleOfFire || (RiddleOfFireDueWithinPerfectBalance
 				&& (HasBrotherhood || BrotherhoodPvE.Cooldown.WillHaveOneCharge(RiddleOfFirePvE.Cooldown.RecastTimeRemainOneCharge))))
-			&& IsLastGCD(true, DragonKickPvE, LeapingOpoPvE, BootshinePvE)) // PB must follow an Opo
+			&& IsLastGCDOpo) // PB must follow an Opo
 		{
 			if (PerfectBalancePvE.CanUse(out act, usedUp: true))
 			{
@@ -146,11 +146,6 @@ public sealed partial class MNK_Reborn : MonkRotation
 			}
 		}
 		//if (CombatElapsedLessGCD(1) && TheForbiddenChakraPvE.CanUse(out act)) return true; // if it weaves one day in the future...
-
-		if (HasBrotherhood && InCombat && UseBurstMedicine(out act))
-		{
-			return true;
-		}
 
 		return base.EmergencyAbility(nextGCD, out act);
 	}
@@ -310,15 +305,11 @@ public sealed partial class MNK_Reborn : MonkRotation
 
 	private bool IsLastGCDOpo => IsLastGCD(true, DragonKickPvE, LeapingOpoPvE, BootshinePvE, ArmOfTheDestroyerPvE);
 
+	// The five chakras go into the area where it deals more than the single hit on the enemies it reaches, by the tooltips
+	// (concept 01, "Chakra in die Fläche, wo sie mehr bringt", A1603).
 	private bool SpendChakra(out IAction? act)
 	{
-		if (EnlightenmentPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if (!EnlightenmentPvE.EnoughLevel && HowlingFistPvE.CanUse(out act)
-			&& (!TheForbiddenChakraPvE.Info.EnoughLevelAndQuest() || HowlingFistPvE.Target.AffectedTargets.Length >= 5))
+		if (ChakraIntoArea(EnlightenmentPvE.Info.EnoughLevelAndQuest() ? EnlightenmentPvE : HowlingFistPvE, out act))
 		{
 			return true;
 		}

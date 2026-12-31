@@ -159,7 +159,7 @@ public partial class BeastmasterRotation
 				_ = _fallenHealers.Remove(_reviveTried.Pet);
 				DefenseTrace.Line($"crucible horn: revived {_reviveTried.Pet} - the horn is gone from slot {_reviveTried.Slot}");
 			}
-			else if ((DateTime.Now - _reviveTried.At).TotalSeconds < ReviveAnswerSeconds)
+			else if ((DateTime.UtcNow - _reviveTried.At).TotalSeconds < ReviveAnswerSeconds)
 			{
 				return;
 			}
@@ -205,7 +205,7 @@ public partial class BeastmasterRotation
 				continue;
 			}
 
-			_reviveTried = (slot, crucible->Inventory[slot].ItemId, pet, DateTime.Now);
+			_reviveTried = (slot, crucible->Inventory[slot].ItemId, pet, DateTime.UtcNow);
 			crucible->UseItem((uint)slot, (int)pet);
 			DefenseTrace.Line($"crucible horn: used on {pet}, fallen in this run{(FinalTeam.Contains(pet) ? ", in the final fight's plan" : string.Empty)}");
 			return;

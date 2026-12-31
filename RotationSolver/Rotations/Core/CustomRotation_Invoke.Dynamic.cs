@@ -93,10 +93,10 @@ public partial class CustomRotation
 			IBaseAction.IgnoreRotationChecks = false;
 		}
 
-		if (best != null && (best.ID != _dynamicTraced || (DateTime.Now - _dynamicTracedAt).TotalSeconds >= DataCenter.DefaultGCDTotal))
+		if (best != null && (best.ID != _dynamicTraced || (DateTime.UtcNow - _dynamicTracedAt).TotalSeconds >= DataCenter.DefaultGCDTotal))
 		{
 			_dynamicTraced = best.ID;
-			_dynamicTracedAt = DateTime.Now;
+			_dynamicTracedAt = DateTime.UtcNow;
 			DefenseTrace.Line($"dynamic rotation: {best.Name} instead of none - no GCD for {GcdIdleWatch.IdleSeconds:F1} s");
 		}
 

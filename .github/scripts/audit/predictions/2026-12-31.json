@@ -1,0 +1,100 @@
+[
+ {
+  "id": "searing-light-behind-its-summon",
+  "archive": "A1621",
+  "kind": "each",
+  "situation": "Searing Light in Solar, ready for ([3-9]|[1-9][0-9]+)[.,][0-9] s",
+  "match": "before the first demi GCD"
+ },
+ {
+  "id": "searing-light-never-ahead-of-a-summon",
+  "archive": "A1621",
+  "kind": "absent",
+  "situation": "Searing Light in ",
+  "match": "Searing Light in None.* s before the summon"
+ },
+ {
+  "id": "barrier-beside-the-plan-only-where-every-hit-breaks-it",
+  "archive": "A1627",
+  "kind": "absent",
+  "situation": "the barrier goes beside the plan, every hit of it this fight took",
+  "match": "took at least (?:1?\\d|2[0-4])(?:[.,]\\d+)?\\D{0,2}% of max HP"
+ },
+ {
+  "id": "no-raise-protection-kept-for-a-missing-prediction",
+  "archive": "A1631",
+  "kind": "absent",
+  "situation": "raise protection (kept|given up)",
+  "match": "raise protection kept .* a BossModReborn .*34028"
+ },
+ {
+  "id": "holmgang-without-healer-takes-the-surviving-set",
+  "archive": "A1633",
+  "kind": "present",
+  "situation": "Holmgang stands, but ",
+  "match": "tankbuster #[0-9]+: Holmgang stands, but no healer lives to fill him up again - the plan keeps him above zero$"
+ },
+ {
+  "id": "gunbreaker-heart-on-himself-in-a-pull",
+  "archive": "A1636",
+  "kind": "present",
+  "situation": "single defence -> .*pull on you: at least",
+  "match": "single defence -> (Herz des Korunds|Heart of Corundum) #25758, game status"
+ },
+ {
+  "id": "no-invulnerability-that-comes-too-late",
+  "archive": "A1638",
+  "kind": "absent",
+  "situation": "reported damage [0-9]+ reaches your ",
+  "match": "HP before it lands -> (Heiliger Boden|Hallowed Ground|Meteoritenfall|Superbolide) #"
+ },
+ {
+  "id": "emergency-heal-follows-the-cancelled-attack-spell",
+  "archive": "A1649",
+  "kind": "present",
+  "situation": "cast cancelled by RSR: .* for a member about to die",
+  "match": "emergency heal ahead of the queue: .* executed"
+ },
+ {
+  "id": "held-single-defence-goes-before-a-deadly-tankbuster",
+  "archive": "A1659",
+  "kind": "each",
+  "situation": "held single defences released: tankbuster",
+  "match": "takes \\d+\\s?%, leaves the tank (?:-\\d+|\\d|1[0-5])\\s?%"
+ },
+ {
+  "id": "crescent-raidwides-of-bossmod-modules-are-listed",
+  "archive": "A1682",
+  "kind": "present",
+  "situation": "area cast landed: .* from .*, reached you",
+  "match": "area cast landed: .* #(?:2347|5532|41166|41174|41425|41528|47079|47147|47171|47182|47209|47231|47296|47386|47436|47452|47482|47544|47606|47735|47739|47757|48277|48284|48298|48329|48415|49617|49675|50366|50375|50426|50450) from "
+ },
+ {
+  "id": "apokalypsis-runs-long-enough-to-beat-being-mortal",
+  "archive": "A1683",
+  "kind": "present",
+  "situation": "ApokalypsisPvE ended after",
+  "match": "ApokalypsisPvE ended after (?:[6-9]|10)[.,]\\d s"
+ },
+ {
+  "id": "holy-to-stop-a-cast-counts-the-way-to-its-stun",
+  "archive": "A1686",
+  "kind": "each",
+  "situation": "stop a cast -> Sanct",
+  "match": "needs (?:3[.,][2-9]|[4-9][.,]\\d|\\d\\d[.,]\\d) s"
+ },
+ {
+  "id": "heal-over-time-waits-behind-the-defence",
+  "archive": "A1687",
+  "kind": "present",
+  "situation": "area defence -> ",
+  "match": "heal over time waits a weave: .+ #\\d+ behind .+ #\\d+"
+ },
+ {
+  "id": "no-heal-over-time-as-emergency-heal",
+  "archive": "A1687",
+  "kind": "absent",
+  "situation": "emergency heal ahead of .+ -> ",
+  "match": "emergency heal ahead of .+ -> .+ #(?:3569|16151|16537|16014|24288|24302|7437) "
+ }
+]

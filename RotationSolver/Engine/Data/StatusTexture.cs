@@ -12,7 +12,7 @@ internal class StatusTexture(Status status) : ITexture
 
 	public string Name => $"{_status.Name} ({_status.RowId})";
 
-	public string Description => _status.Description.ExtractText() ?? string.Empty;
+	public string Description => _status.Description.ToString() ?? string.Empty;
 
 	public bool IsEnabled { get; set; } = true;
 

@@ -23,6 +23,54 @@ namespace RotationSolver.Engine.State;
 
 internal static partial class DataCenter
 {
+	/// <summary>
+	/// Whether the party is in a fight: the player is (<see cref="InCombat"/>), or an enemy already aims at a member. The
+	/// game sets the combat state per character, and the tank takes hits before the healer behind him has it (measured in
+	/// 299 pulls, concept 07, "Heilung außerhalb des Kampfes", A1651).
+	/// </summary>
+	internal static bool PartyFights => InCombat || TargetedPartyMembers.Count > 0;
+
+	/// <summary>
+	/// Whether the cast of <paramref name="enemy"/> is measured and would leave a living member it reaches at or below the line
+	/// of the critical class: his forecast effective health less what the area table or the table of aimed hits gives for it
+	/// under the mitigation standing. False for a cast without a figure; it is a detection, and the reader decides (concept 08,
+	/// "Ein gegnerisches Wirken stoppen", A1605).
+	/// </summary>
+	internal static bool CastLeavesMemberNearDeath(IBattleChara enemy)
+	{
+		var actionId = enemy.CastActionId;
+		if (actionId == 0)
+		{
+			return false;
+		}
+
+		var toParty = 0f;
+		var onParty = enemy.CastAreaReachesParty() && AreaShareNow(actionId, enemy, out toParty);
+		var line = Service.Config.HealthForDyingTanks;
+		foreach (var member in PartyMembers)
+		{
+			if (member == null || member.IsDead || member.MaxHp == 0 || !member.IsUnprotectedForHealing())
+			{
+				continue;
+			}
+
+			var share = onParty ? toParty : 0f;
+			if (enemy.CastTargetObjectId == member.GameObjectId)
+			{
+				share = Math.Max(share, member.IsJobCategory(JobRole.Tank)
+					? TankbusterTable.PredictedShare(actionId, member, enemy, enemy.TotalCastTime - enemy.CurrentCastTime)
+					: TankbusterTable.PredictedAimedShare(actionId, member, enemy));
+			}
+
+			if (share > 0f && (member.GetForecastEffectiveHp() / (float)member.MaxHp) - share <= line)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private static readonly FrameCached<float> _areaDefenseOpenFor = new(FindAreaDefenseOpenFor);
 	private static readonly FrameCached<float> _singleDefenseOpenFor = new(FindSingleDefenseOpenFor);
 
@@ -112,8 +160,8 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// Whether to heal before the announced area hit lands: it would leave an unprotected member in the critical
-	/// class (<see cref="AnnouncedHitDropsUnprotectedBelow"/> at <c>HealthForDyingTanks</c>), and that member has
-	/// health a heal can restore. <paramref name="who"/> names the first such member.
+	/// class (<see cref="AnnouncedHitDropsUnprotectedBelow"/> at <c>HealthForDyingTanks</c>), and full health would keep him
+	/// out of it, or alive where the hit kills him now. <paramref name="who"/> names the first such member.
 	/// </summary>
 	/// <remarks>
 	/// <para>The second stage: where the current health is below the size of the hit, a heal up to full health
@@ -122,7 +170,8 @@ internal static partial class DataCenter
 	/// barrier of the holds is (A159, A283): a member the hit leaves at a few percent is lost to the next tick, so
 	/// the safe direction is to heal him first. The member is then missing at least one minus the hit's share minus
 	/// that line of his health - forty percent before a 45 % hit at the default line - so the heal lands on health
-	/// he lacks. Only a hit near his whole health leaves little to restore.</para>
+	/// he lacks. Before a hit near his whole health a heal that changes neither line nor survival waits for the
+	/// mitigation, which would lose the first weave to it (A1662).</para>
 	///
 	/// <para>This was asked at the area heal threshold before. A 45 % raidwide crosses 65 % from full health, so
 	/// every area heal went out before it on a full party and healed nobody, direct heals included (A292).</para>
@@ -175,6 +224,8 @@ internal static partial class DataCenter
 	/// helper; an unlisted one has no size, and the whole deficit stands (<see cref="LastResortUnlisted"/>; concept 07,
 	/// "Ungelistete Flächenwürfe im letzten Ausweg", A1077). One without an area counts unless it was seen to only aid an
 	/// enemy. A cast that freed the last resort keeps it free for the member until a GCD after its cast bar ends.</para>
+	/// <para>A Doom that only full health ends counts once its end is within the reach of a heal GCD, with all that is missing
+	/// to full health (A1646).</para>
 	/// <para><see cref="LastResortRelied"/> lists every measured hit the member survives by their sum, with the seconds until
 	/// it lands: what a hold rests on, for <see cref="LastResortHeal.NoteHeld"/>. All of them, as any one can be the hit
 	/// that proves larger than its figure (concept 07, "Lernen im Spiel").</para>
@@ -227,6 +278,30 @@ internal static partial class DataCenter
 		return marks.HasFlag(HarmfulCast.AidsEnemy) && !marks.HasFlag(HarmfulCast.HarmsMember);
 	}
 
+	/// <summary>
+	/// Whether a hit on <paramref name="member"/> is due within <paramref name="seconds"/>: an enemy targets him, whose next
+	/// attack has no announced time, or a cast on screen that is aimed at him or whose area reaches him ends by then
+	/// (concept 07, "Ein Angriffszauber weicht der Notfallheilung", A1649).
+	/// </summary>
+	internal static bool HitDueWithin(IBattleChara member, float seconds)
+	{
+		if (TargetedPartyMembers.Contains(member.GameObjectId))
+		{
+			return true;
+		}
+
+		foreach (var h in CastingEnemies)
+		{
+			if (h != null && h.IsValid() && h.IsCasting && h.TotalCastTime - h.CurrentCastTime <= seconds && TryGetCastAction(h, out var act)
+				&& !OnlyAidsEnemy(h.CastActionId) && (h.CastTargetObjectId == member.GameObjectId || AreaCastReaches(h, act, member)))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	// The question at this frame; castLandsIn: when the cast that made the answer true lands, -1 when no cast on screen did.
 	private static bool LastResortDeficitNow(IBattleChara member, float raiseWindowLeft, out float deficit, float horizon,
 		out float castLandsIn)
@@ -248,6 +323,15 @@ internal static partial class DataCenter
 		}
 
 		var reach = DefaultGCDRemain + DefaultGCDTotal;
+
+		// A Doom only full health ends kills at its end whatever he has left: past the reach of a heal GCD all that is missing
+		// counts (concept 07, "Der letzte Ausweg", A1646).
+		if (StatusHelper.FullHealingDeadline(member) <= reach && member.CurrentHp < member.MaxHp)
+		{
+			deficit = 1f - (member.CurrentHp / (float)member.MaxHp);
+			return true;
+		}
+
 		horizon = Math.Max(horizon, reach);
 		if (raiseWindowLeft >= horizon)
 		{
@@ -518,15 +602,36 @@ internal static partial class DataCenter
 		return false;
 	}
 
-	private static bool AnnouncedHitDropsBelow(float threshold, bool unprotectedOnly, bool needsRoom, out string who)
+	/// <summary>
+	/// Whether a living party member is in the critical class (<see cref="ObjectHelper.IsInCriticalClass(IBattleChara)"/>):
+	/// what may otherwise wait does not.
+	/// </summary>
+	internal static bool AnyMemberCritical()
 	{
-		return HitDropsBelow(AnnouncedAreaShare, threshold, unprotectedOnly, needsRoom, out who);
+		var party = PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			if (party[i] is { IsDead: false, MaxHp: > 0 } member && member.IsInCriticalClass())
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static bool AnnouncedHitDropsBelow(float threshold, bool unprotectedOnly, bool healHelps, out string who)
+	{
+		return HitDropsBelow(AnnouncedAreaShare, threshold, unprotectedOnly, healHelps, out who);
 	}
 
 	// Whether a hit of that share would put a living party member below the threshold. The barrier counts here though it does
 	// not in the healing thresholds (A85): against the one hit being cast it is spent and absorbs, while a member at 40 %
 	// behind a shield is still at 40 % once it runs out unspent.
-	private static bool HitDropsBelow(float share, float threshold, bool unprotectedOnly, bool needsRoom, out string who)
+	//
+	// healHelps: only a member whom full health would keep above the threshold, or alive where the hit kills him now. Where
+	// it does neither, the mitigation is the answer, and once it stands the smaller hit is asked again (A1662).
+	private static bool HitDropsBelow(float share, float threshold, bool unprotectedOnly, bool healHelps, out string who)
 	{
 		who = string.Empty;
 		if (share <= 0f)
@@ -539,8 +644,7 @@ internal static partial class DataCenter
 		{
 			var member = party[i];
 			if (member == null || member.IsDead || member.MaxHp == 0
-				|| (unprotectedOnly && !member.IsUnprotectedForHealing())
-				|| (needsRoom && member.CurrentHp >= member.MaxHp))
+				|| (unprotectedOnly && !member.IsUnprotectedForHealing()))
 			{
 				continue;
 			}
@@ -548,10 +652,15 @@ internal static partial class DataCenter
 			// The unprotected reading is the critical class's own footing (IsInCriticalClass): the
 			// forecast effective health, at or below the threshold. The other keeps its original form
 			// for its original readers.
-			if (unprotectedOnly
-				? member.GetForecastEffectiveHp() / (float)member.MaxHp - share <= threshold
-				: member.GetEffectiveHp() / (float)member.MaxHp - share < threshold)
+			var left = ((unprotectedOnly ? member.GetForecastEffectiveHp() : member.GetEffectiveHp()) / (float)member.MaxHp) - share;
+			if (unprotectedOnly ? left <= threshold : left < threshold)
 			{
+				var healed = left + ((member.MaxHp - member.CurrentHp) / (float)member.MaxHp);
+				if (healHelps && healed <= threshold && (left > 0f || healed <= 0f))
+				{
+					continue;
+				}
+
 				who = member.Name.TextValue;
 				return true;
 			}
@@ -613,7 +722,7 @@ internal static partial class DataCenter
 					if (isTank && IsHostileCastingTank(h))
 					{
 						var aimed = Svc.Objects.SearchById(h.CastTargetObjectId);
-						parts.Add($"cast {sheet?.GetRowOrDefault(id)?.Name.ExtractText() ?? "?"} #{id} by {h.Name.TextValue} at "
+						parts.Add($"cast {sheet?.GetRowOrDefault(id)?.Name.ToString() ?? "?"} #{id} by {h.Name.TextValue} at "
 							+ $"{(player != null && h.CastTargetObjectId == player.GameObjectId ? "you" : aimed?.Name.TextValue ?? "?")}"
 							+ $" (unlisted, cast at its target) {h.TotalCastTime - h.CurrentCastTime:F1} s left");
 					}
@@ -623,7 +732,7 @@ internal static partial class DataCenter
 
 				var act = sheet?.GetRowOrDefault(id);
 				var target = Svc.Objects.SearchById(h.CastTargetObjectId);
-				var text = $"cast {act?.Name.ExtractText() ?? "?"} #{id} by {h.Name.TextValue}"
+				var text = $"cast {act?.Name.ToString() ?? "?"} #{id} by {h.Name.TextValue}"
 					+ $"{(AreaCastHelperIds.Contains(h.GameObjectId) ? " (untargetable)" : string.Empty)} at {target?.Name.TextValue ?? "?"}"
 					+ $" ({(listedArea ? "area list" : string.Empty)}{(listedArea && listedTank ? ", " : string.Empty)}{(listedTank ? "tankbuster list" : string.Empty)})"
 					+ $" {h.TotalCastTime - h.CurrentCastTime:F1} s left";
@@ -689,6 +798,11 @@ internal static partial class DataCenter
 			if (party[i] is { } member && TankbusterHelp.AimedHitCallsForDefence(member, out var aimed))
 			{
 				parts.Add(aimed);
+			}
+
+			if (party[i] is { IsDead: false } exposed && TankbusterHelp.OnlyProtectionHelps(exposed))
+			{
+				parts.Add($"no heal reaches {exposed.Name.TextValue}, who is attacked and about to fall");
 			}
 		}
 

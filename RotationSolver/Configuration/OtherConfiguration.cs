@@ -887,7 +887,7 @@ internal sealed partial class OtherConfiguration
 				: failed ? $"file unreadable, {aside}, no readable backup"
 				: $"{read} {noun} " + (revision != null ? "in the file" : "from file")
 					+ (pruned > 0 ? $", {pruned} left out by the table's own rule (invalid, above a whole max HP, or learned under an older rule)" : string.Empty);
-			report($"{(failed ? "LOAD FAILED" : "loaded")} {DateTime.Now:HH:mm:ss}: {file}"
+			report($"{(failed ? "LOAD FAILED" : "loaded")} {LocalClock.Now:HH:mm:ss}: {file}"
 				+ (revision != null ? $"; the readers see {value.Count} {noun} from the revisions"
 					: (failed && !fromBackup) || !existed ? ", started empty" : string.Empty));
 		}
@@ -1002,8 +1002,8 @@ internal sealed partial class OtherConfiguration
 		new OrderList(nameof(AdloquiumTankPriority), JobPriorityLists.AdloquiumTankPriority, () => AdloquiumTankPriority, v => AdloquiumTankPriority = v),
 		new MapList<string>(nameof(NoHostileNames), TerritoryLists.NoHostileNames, () => NoHostileNames, v => NoHostileNames = v),
 		new MapList<string>(nameof(NoProvokeNames), TerritoryLists.NoProvokeNames, () => NoProvokeNames, v => NoProvokeNames = v),
-		// Upstream's list and the casts cactbot announces (concept 13, "Die mitgelieferten Listen", A620).
-		new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),
+		// Upstream's list, the casts cactbot announces and those BossModReborn's modules name (concept 13, "Die mitgelieferten Listen", A620, A1682).
+		new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea, .. BossModCasts.HostileCastingArea], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),
 		// The game thread is the only writer of this table, and the copy is taken there.
 		new LearnedFile<float>(nameof(HostileCastingAreaPotential),
 			() => new Dictionary<uint, float>(HostileCastingAreaPotential), v => HostileCastingAreaPotential = v,
@@ -1103,7 +1103,7 @@ internal sealed partial class OtherConfiguration
 		new LearnedFile<uint>(nameof(ActionPenaltyCasts), CopyActionPenaltyCasts,
 			v => { lock (ActionPenaltyGate) { ActionPenaltyCasts = v; } },
 			Math.Max, state => ActionPenaltyStoreState = state, "enemy action(s) laying a status that damages every action"),
-		new SetList(nameof(HostileCastingTank), [.. ActionLists.HostileCastingTank, .. CactbotCasts.HostileCastingTank], () => HostileCastingTank, v => HostileCastingTank = v,
+		new SetList(nameof(HostileCastingTank), [.. ActionLists.HostileCastingTank, .. CactbotCasts.HostileCastingTank, .. BossModCasts.HostileCastingTank], () => HostileCastingTank, v => HostileCastingTank = v,
 			13364, 13365, 13367, 13371, 13375, 13385, 13388, 13438, 13444, 13452, 13454, 13462, 13475),
 		new MapList<Vector3>(nameof(BeneficialPositions), TerritoryLists.BeneficialPositions, () => BeneficialPositions, v => BeneficialPositions = v),
 		new LocalFile<RotationSolverRecord>(nameof(RotationSolverRecord), () => RotationSolverRecord, v => RotationSolverRecord = v),
@@ -1474,7 +1474,7 @@ internal sealed partial class OtherConfiguration
 	{
 		if (!WasLoaded(name))
 		{
-			report($"NOT SAVED {DateTime.Now:HH:mm:ss}: the table was never loaded this session, file left as it is");
+			report($"NOT SAVED {LocalClock.Now:HH:mm:ss}: the table was never loaded this session, file left as it is");
 			return;
 		}
 
@@ -1492,7 +1492,7 @@ internal sealed partial class OtherConfiguration
 				// A file that is there but cannot be read now - locked by another program, or broken -
 				// is not overwritten by a save that could not merge with it. The reading stays in
 				// memory and goes out with the next save.
-				report($"NOT SAVED {DateTime.Now:HH:mm:ss}: the file could not be read to merge with, left as it is - see the log");
+				report($"NOT SAVED {LocalClock.Now:HH:mm:ss}: the file could not be read to merge with, left as it is - see the log");
 				return;
 			}
 
@@ -1531,10 +1531,10 @@ internal sealed partial class OtherConfiguration
 			}
 
 			report(ok && readBack == snapshot.Count
-				? $"saved {DateTime.Now:HH:mm:ss}: {snapshot.Count} {noun} written and read back"
+				? $"saved {LocalClock.Now:HH:mm:ss}: {snapshot.Count} {noun} written and read back"
 				: !ok
-					? $"SAVE FAILED {DateTime.Now:HH:mm:ss}: {snapshot.Count} in memory, file unchanged - see the log"
-					: $"SAVE MISMATCH {DateTime.Now:HH:mm:ss}: {snapshot.Count} written, {readBack} read back");
+					? $"SAVE FAILED {LocalClock.Now:HH:mm:ss}: {snapshot.Count} in memory, file unchanged - see the log"
+					: $"SAVE MISMATCH {LocalClock.Now:HH:mm:ss}: {snapshot.Count} written, {readBack} read back");
 		}
 	}
 

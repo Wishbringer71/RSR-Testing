@@ -18,10 +18,14 @@ BossModReborn renames or drops only stops answering - its prediction is gone and
 binds must be registered on BossModReborn's main branch, under a prefix `BossModIpc` knows. The presets are the one
 exception: main has none any more, and RSR asks for them only while the former prefix answers.
 
+Fourth, the settings of BossModReborn's AI that RSR sets for the time of a move (concept 03, "BossModReborn nach 7.5.8.39:
+RSR schaltet die KI für das Fenster ein"): a renamed one is refused only in the fight, and the move is gone. Every name and
+every value of the movement mode RSR writes must stand in BossModReborn's AIConfig.
+
 The files come from raw.githubusercontent.com (main branch), each tried three times. Unreachable, the check fails with
 that reason rather than passing: a silent pass would look like an unchanged contract.
 
-Usage: python3 .github/scripts/audit/check_bmr_contract.py [path-to-AIHints.cs [path-to-BST.cs [folder-of-IPCProvider*.cs]]]
+Usage: python3 .github/scripts/audit/check_bmr_contract.py [path-to-AIHints.cs [path-to-BST.cs [folder-of-IPCProvider*.cs-and-AIConfig.cs]]]
 Exit code 1 when the ordinals differ, a member or a function is missing, or a file cannot be read.
 """
 import re
@@ -34,11 +38,14 @@ from pathlib import Path
 BMR_RAW = 'https://raw.githubusercontent.com/FFXIV-CombatReborn/BossmodReborn/main/'
 AIHINTS = 'BossMod/Encounters/AIHints.cs'
 BST = 'BossMod/Automation/Actions/Definitions/Melee/BST.cs'
+AICONFIG = 'BossMod/Automation/Movement/AIConfig.cs'
 PROVIDERS = tuple(f'BossMod/Integrations/IPCProvider{part}.cs' for part in
                   ('', '.Configuration', '.Hints', '.Modules', '.Movement', '.Plans', '.Timeline'))
 
 RSR_IPC = Path('RotationSolver/Integrations/IPC')
 FORMER_ONLY = 'Presets.'
+AI_MOVES = tuple(Path('RotationSolver/Engine/Helpers') / name for name in ('PositionalMove.cs', 'DeathCounterMove.cs'))
+AI_SETTING = re.compile(r'\("([A-Z]\w+)", (?:"(\w+)"|[^")]+(?:\(\))?)\)')
 
 
 def same(member):
@@ -138,6 +145,24 @@ def compare_functions(sources, names, provider):
     return problems
 
 
+def ai_settings(sources):
+    """What RSR writes into BossModReborn's AI settings: every ("Name", value) pair; a computed value counts as None."""
+    return [(name, value or None) for source in sources for name, value in AI_SETTING.findall(COMMENT.sub('', source))]
+
+
+def compare_ai_settings(sources, config):
+    """Every setting RSR writes that BossModReborn's AIConfig does not have, and an unknown movement mode, as lines."""
+    config = COMMENT.sub('', config)
+    fields = set(re.findall(r'\bpublic\s+(?!override|const|static)[\w.\[\]<>]+\s+(\w+)\s*=(?!>)', config))
+    modes = members(config, 'AIMovementMode') or {}
+    written = ai_settings(sources)
+    if not written:
+        return ['no AI setting RSR writes was found - the moves changed their form']
+    problems = [f'ai.{name}: RSR writes it, BossModReborn has no such setting' for name in sorted({n for n, _ in written} - fields)]
+    return problems + [f'ai.MovementMode = {value}: BossModReborn has no such mode'
+                       for name, value in written if name == 'MovementMode' and value not in modes]
+
+
 def fetch(path):
     last = None
     for attempt in range(3):
@@ -191,6 +216,18 @@ def self_test():
         'a prefix RSR does not know is reported'
     assert compare_functions([''], '', good) != [], 'finding nothing on our side is a finding, not a pass'
     assert compare_functions(['[EzIPC("PresetsOther.A", true)]'], names, good) != [], 'only the presets are exempt'
+    moves = ['Take(P, [("MovementMode", "Full"), ("Side", side.ToString())], [("Follow", "false")]);']
+    config = 'enum AIMovementMode { Full, Side }\nclass C {\n public AIMovementMode MovementMode = AIMovementMode.Full;\n' \
+             ' public bool Follow = true;\n public Positional Side = Positional.Any;\n}'
+    assert compare_ai_settings(moves, config) == [], 'written settings BossModReborn has pass'
+    assert ai_settings(moves) == [('MovementMode', 'Full'), ('Side', None), ('Follow', 'false')], 'a computed value is read too'
+    for name in ('Follow', 'Side'):
+        found = compare_ai_settings(moves, config.replace(f' {name} =', f' {name}2 ='))
+        assert len(found) == 1 and f'ai.{name}:' in found[0], f'a renamed setting is reported: {name}'
+    assert compare_ai_settings(moves, config.replace('{ Full,', '{ Whole,')) != [], 'a renamed movement mode is reported'
+    assert compare_ai_settings(moves, config.replace(' public bool Follow', ' // public bool Follow')) != [], \
+        'a setting in a comment does not count'
+    assert compare_ai_settings([''], config) != [], 'finding no written setting is a finding, not a pass'
     print('self-test ok: implicit and explicit ordinals, an inserted member, a dropped member and a missing enum; '
           'kinships matched with the ending "kin", a shifted and a misnamed one reported')
 
@@ -199,7 +236,7 @@ def main():
     self_test()
     given = dict(zip((AIHINTS, BST), sys.argv[1:]))
     if len(sys.argv) > 3:
-        given |= {path: Path(sys.argv[3]) / Path(path).name for path in PROVIDERS}
+        given |= {path: Path(sys.argv[3]) / Path(path).name for path in (*PROVIDERS, AICONFIG)}
     bmr_sources = {}
     problems = []
     counts = []
@@ -211,18 +248,22 @@ def main():
         problems += compare_enum(rsr_source, rsr_name, bmr_sources[bmr_file], bmr_name, rename)
         counts.append(f'{rsr_name} {len(members(rsr_source, rsr_name) or {})}')
     with ThreadPoolExecutor() as pool:
-        provider = '\n'.join(pool.map(
-            lambda path: Path(given[path]).read_text(encoding='utf-8-sig') if path in given else fetch(path), PROVIDERS))
+        *parts, ai_config = pool.map(
+            lambda path: Path(given[path]).read_text(encoding='utf-8-sig') if path in given else fetch(path), (*PROVIDERS, AICONFIG))
+    provider = '\n'.join(parts)
     sources = [path.read_text(encoding='utf-8-sig') for path in sorted(RSR_IPC.glob('BMR*_IPCSubscriber*.cs'))]
     names = (RSR_IPC / 'BossModIpc.cs').read_text(encoding='utf-8-sig')
     problems += compare_functions(sources, names, provider)
+    moves = [path.read_text(encoding='utf-8-sig') for path in AI_MOVES]
+    problems += compare_ai_settings(moves, ai_config)
     if problems:
         print("RSR no longer matches BossModReborn - an IPC cast reads the wrong member, or a function does not answer:")
         for problem in problems:
             print(f'  {problem}')
         sys.exit(1)
     print(f'BossModReborn contract holds: {", ".join(counts)} members, same names and ordinals; '
-          f'{len(bound_functions(sources, names))} functions bound, all registered but its former presets')
+          f'{len(bound_functions(sources, names))} functions bound, all registered but its former presets; '
+          f'{len(set(name for name, _ in ai_settings(moves)))} AI settings written, all there')
 
 
 if __name__ == '__main__':

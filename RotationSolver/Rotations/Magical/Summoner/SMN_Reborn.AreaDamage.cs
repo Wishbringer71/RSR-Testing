@@ -57,7 +57,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	// usually can. The slot analysis had missed it; the effect text is the evidence.
 	//
 	// Due means the two ways the rotation asks for it anyway, read the way those branches read them:
-	// a raidwide BMR announces (GeneralAbility, above), or the defence flag standing (DefenseArea- and
+	// a raidwide BMR announces (ProtectiveAbility), or the defence flag standing (DefenseArea- and
 	// DefenseSingleAbility, which the dispatch reaches under the area flag) with no shield of ours up.
 	// Castable means level, the option, Carbuncle and a charge - so a disabled, spent or impossible
 	// shield never holds a summon back. Without a BMR module the first way is silent, and only a cast

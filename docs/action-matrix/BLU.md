@@ -1,6 +1,6 @@
 # BLU — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `BlueMageRotation`
 - Rotation: `RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs`
@@ -8,7 +8,7 @@ Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nic
 
 ## Nutzung
 
-direkt: 102 · nur gelesen: 23 · ungenutzt: 12
+direkt: 103 · nur gelesen: 23 · ungenutzt: 11
 
 | Stufe | Aktion | Id | Art | Nutzung |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ direkt: 102 · nur gelesen: 23 · ungenutzt: 12
 | Job | Alpine Draft (`AlpineDraftPvE`) | 18295 | Spell | nur gelesen |
 | Job | Angel Whisper (`AngelWhisperPvE`) | 18317 | Spell | direkt |
 | Job | Angel's Snack (`AngelsSnackPvE`) | 23272 | Spell | direkt |
-| Job | Apokalypsis (`ApokalypsisPvE`) | 34581 | Ability | ungenutzt |
+| Job | Apokalypsis (`ApokalypsisPvE`) | 34581 | Ability | direkt |
 | Job | Aqua Breath (`AquaBreathPvE`) | 11390 | Spell | nur gelesen |
 | Job | Avail (`AvailPvE`) | 18306 | Spell | ungenutzt |
 | Job | Bad Breath (`BadBreathPvE`) | 11388 | Spell | direkt |
@@ -209,8 +209,6 @@ direkt: 102 · nur gelesen: 23 · ungenutzt: 12
 | Drill Cannons | StatusNeed Petrification_1511 | Status Petrification_1511 |
 | Drill Cannons | StatusNeed Petrification_3007 | Status Petrification_3007 |
 | Drill Cannons | StatusNeed Petrification_4445 | Status Petrification_4445 |
-| Eerie Soundwave | StatusNeed CriticalStrikes_1797 | Status CriticalStrikes_1797 |
-| Eerie Soundwave | StatusNeed VulnerabilityDown | Status VulnerabilityDown |
 | Faze | Regel prüft | Sharpened Knife |
 | Goblin Punch | StatusNeed MightyGuard | Mighty Guard |
 | High Voltage | StatusNeed Dropsy_1736 | Aqua Breath |
@@ -315,7 +313,6 @@ Maschinelle Liste; die Bewertung je Eintrag steht im Konzept.
 - Aetheric Mimicry (`AethericMimicryPvE_19239`, Spell): ungenutzt
 - Aetheric Mimicry (`AethericMimicryPvE_19240`, Spell): ungenutzt
 - Alpine Draft (`AlpineDraftPvE`, Spell): nur gelesen
-- Apokalypsis (`ApokalypsisPvE`, Ability): ungenutzt
 - Aqua Breath (`AquaBreathPvE`, Spell): nur gelesen
 - Avail (`AvailPvE`, Spell): ungenutzt
 - Blaze (`BlazePvE`, Spell): nur gelesen

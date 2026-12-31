@@ -61,7 +61,7 @@ internal static class HitBurst
 			_magicKinds.Add(record.Kind);
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		while (record.Recent.Count > 0 && (now - record.Recent.Peek().At).TotalSeconds >= window)
 		{
 			record.InWindow -= record.Recent.Dequeue().Amount;

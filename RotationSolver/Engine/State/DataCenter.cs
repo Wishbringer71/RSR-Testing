@@ -116,11 +116,6 @@ internal static partial class DataCenter
 
 	public static IBattleChara? DispelTarget { get; set; }
 
-	/// <summary>
-	/// How many Esunas other players are casting on each party member right now, by object id (A293).
-	/// </summary>
-	internal static Dictionary<ulong, int> EsunasByOthers { get; set; } = [];
-
 	public static List<IBattleChara> AllTargets { get; set; } = [];
 	public static Dictionary<float, List<IBattleChara>> TargetsByRange { get; set; } = [];
 
@@ -354,7 +349,7 @@ internal static partial class DataCenter
 				}
 
 				while (next != null && NextActs.Count > 0 &&
-					   (next.DeadTime < DateTime.Now || IActionHelper.IsLastAction(false, next.Act)))
+					   (next.DeadTime < DateTime.UtcNow || IActionHelper.IsLastAction(false, next.Act)))
 				{
 					NextActs.RemoveAt(0);
 					next = NextActs.Count > 0 ? NextActs[0] : null;
@@ -372,7 +367,7 @@ internal static partial class DataCenter
 			for (var i = 0; i < NextActs.Count; i++)
 			{
 				var next = NextActs[i];
-				if (next.Act.ID == act.ID && next.DeadTime >= DateTime.Now)
+				if (next.Act.ID == act.ID && next.DeadTime >= DateTime.UtcNow)
 				{
 					return next.Target;
 				}
@@ -396,7 +391,7 @@ internal static partial class DataCenter
 				}
 			}
 
-			NextAct newItem = new(act, DateTime.Now.AddSeconds(time), target);
+			NextAct newItem = new(act, DateTime.UtcNow.AddSeconds(time), target);
 			if (index < 0)
 			{
 				NextActs.Add(newItem);
@@ -583,7 +578,7 @@ internal static partial class DataCenter
 				return 0;
 			}
 
-			return (float)(DateTime.Now - _startRaidTime).TotalSeconds;
+			return (float)(DateTime.UtcNow - _startRaidTime).TotalSeconds;
 		}
 		set
 		{
@@ -593,7 +588,7 @@ internal static partial class DataCenter
 			}
 			else
 			{
-				_startRaidTime = DateTime.Now - TimeSpan.FromSeconds(value);
+				_startRaidTime = DateTime.UtcNow - TimeSpan.FromSeconds(value);
 			}
 		}
 	}

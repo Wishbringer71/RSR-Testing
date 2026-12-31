@@ -13,6 +13,96 @@ the public surface has nowhere to show up under Semantic Versioning's rules. Tha
 Entries below the unreleased section start with the first release that carries one; earlier releases
 are not reconstructed here.
 
+## 7.5.8.36+wsh1
+
+### Changed in RotationSolver: every time the plugin hands out is universal time
+
+`CustomRotation.LastNextGCDChange`, `ActionRec.UsedTime`, `DamageRec.ReceiveTime`, `NextAct.DeadTime`, `TimelineExport.ExportedAt` and every other `DateTime` carry
+UTC. `CustomRotation.SecondsSinceLastNextGCDChange` returns what it did. Compare a time with `DateTime.UtcNow`; the build bans `DateTime.Now`, `DateTime.Today` and `DateTimeOffset.Now`.
+
+### Changed in RotationSolver: `ApokalypsisPvE` asks for a player who stands
+
+`BlueMageRotation.ApokalypsisPvE` cannot be used while the player moves, as `PhantomFlurryPvE`: a step ends the channel. It is not offered again
+while its own effect runs.
+
+### Changed in RotationSolver: a dispel asks the game which benefit can be removed
+
+`OccultDispelPvE`, `QuellingWavePvE` and `EerieSoundwavePvE` go to an enemy carrying a benefit the status sheet marks as removable. They no longer
+carry a `TargetStatusNeed`, and `StatusHelper.PhantomDispellable` is no longer read. `skipTargetStatusNeedCheck` on `CanUse` skips the new condition too.
+
+### Changed in RotationSolver: a friendly action without a target type goes to the member most in danger
+
+`TargetType.Big`, the default of `ActionSetting.TargetType`, picked the ally with the largest hitbox and then the most HP. For a
+friendly action it now picks by the heal target order; hostile actions are unchanged. An action meant for the player or a tank
+names it: `TargetType.Self`, `TargetType.Tank`.
+
+### Changed in RotationSolver: `CustomRotation.HelpTankbusterTarget` lost `tanksOnly`, `CustomRotation.NeedsHelpHimself` is new
+
+`HelpTankbusterTarget` takes any other member a tankbuster is aimed at; a `targetFilter` of your own on `CanUse` narrows it.
+`NeedsHelpHimself(help, own, usedInDefence)` tells whether a tank needs for himself what help on another would take.
+
+### Added to RotationSolver: `CustomRotation.BigMitigationForTankbuster` and `CustomRotation.MitigationSparesNothing`
+
+The first presses the tank's big mitigation, or Rampart while that one is spent, for a predicted, marked or cast tankbuster on the
+player; ask it ahead of the short ones. The second is true while the player cannot lose anything a mitigation would spare: under
+Hallowed Ground or Superbolide, or kept above zero at the health his invulnerability goes at.
+
+### Changed in RotationSolver: the invulnerability against damage already reported
+
+The ability chain presses it only for Warrior and Dark Knight. Hallowed Ground and Superbolide let a hit through that was reported
+before their press.
+
+### Changed in RotationSolver: `SwiftcastKeptForRaise`, `VerraisePvE` and when Swiftcast goes for a raise
+
+`CustomRotation.SwiftcastKeptForRaise` is false, and so `SwiftcastForDamage` true by default, while nobody is with the player
+whom he could raise. `VerraisePvE.CanUse` accepts Swiftcast and every other status that makes a spell instant, not only
+Dualcast. Before it presses Swiftcast for a raise, the base class asks the rotation's own `RaiseGCD` for a raise that would be
+instant: a rotation that returns none there, as in its burst, keeps Swiftcast too.
+`ActionBasicInfo.NeededStatusMargin` leaves the cast time out where the needed status makes the action instant.
+
+### Added to RotationSolver: `CustomRotation.ProtectiveAbility` and `DutyRotation.ProtectiveAbility`
+
+The ability chain asks both behind every flagged heal and defence and ahead of the tincture and `AttackAbility`. A rotation puts
+protection there that hangs on a condition of its own, such as the player's health under a threshold. Both default to `false`;
+what a rotation keeps in `GeneralAbility` still goes behind the attack abilities.
+
+### Added to RotationSolver: `CustomRotation.BurstMedicineWindow`
+
+A rotation overrides it to say when its burst window for a tincture is open in the fight. The ability chain then calls
+`UseBurstMedicine` itself, behind defence and heals and ahead of `AttackAbility`; the rotation needs no call of its own except
+in the countdown. The default is `false`, so a rotation that calls `UseBurstMedicine` itself keeps its own place.
+
+### Changed in RotationSolver: `IBaseAction.CanUse` of a party damage buff asks the other members too
+
+The signature stays. An ability that gives the party a damage buff and heeds the buff of others (`StatusFromSelf = false`:
+Searing Light, Arcane Circle, Battle Litany and the like) is now also refused while a living member within its radius carries
+that buff from somebody else. `skipStatusProvideCheck: true` fires it anyway.
+
+### Changed in RotationSolver: `SummonerRotation.AllSearingPhasesHeld` judges a phase when it ends
+
+The signatures stay. A burst phase counts as taken when another's Searing Light stood in it at any time, not only on entering
+it, and is judged once it is over.
+
+### Changed in RotationSolver: `IBaseAction.CanUse` of Leg Sweep and Low Blow
+
+Both are refused on an enemy whose stun resistance is worn out, Leg Sweep on a boss as well; Low Blow also when it would land after
+the cast it is meant to stop.
+
+### Changed in RotationSolver: tank mitigations no longer ask for an enemy on the player
+
+`CanUse` of Vengeance, Raw Intuition, Equilibrium, Shadow Wall and Dark Missionary asked `ObjectHelper.PlayerIsTargetOnSelf`. A
+rotation that relied on it asks it itself.
+
+### Changed in RotationSolver: `CustomRotation.HoldSingleDefense` ends for a measured tankbuster
+
+The signature stays. A hold no longer applies while a tankbuster aimed at a tank would, as measured, leave that tank at or under
+`HealthForDyingTanks`.
+
+### Changed in RotationSolver: some charges go before a boss dies
+
+`IBaseAction.CanUse` no longer keeps a charge of Ley Lines, Life Surge, Meikyo Shisui or Ten back for later when the fight ends
+first.
+
 ## 7.5.8.33+wsh1
 
 ### Changed in RotationSolver: when `IBaseAction.CanUse` renews a single-target heal over time

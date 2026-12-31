@@ -167,7 +167,7 @@ internal static class OwnSpeed
 
 			var share = highQuality ? value.ValueHQ : value.Value;
 			var cap = highQuality ? value.MaxHQ : value.Max;
-			_ = text.Append($", {value.BaseParam.Value.Name.ExtractText()} +{share}{(value.IsRelative ? $" % (max {cap})" : string.Empty)}");
+			_ = text.Append($", {value.BaseParam.Value.Name.ToString()} +{share}{(value.IsRelative ? $" % (max {cap})" : string.Empty)}");
 			Watch((int)value.BaseParam.RowId);
 		}
 	}
@@ -228,7 +228,7 @@ internal static class OwnSpeed
 				continue;
 			}
 
-			var name = Service.GetSheet<BaseParam>().GetRowOrDefault((uint)param) is { } row ? row.Name.ExtractText() : param.ToString();
+			var name = Service.GetSheet<BaseParam>().GetRowOrDefault((uint)param) is { } row ? row.Name.ToString() : param.ToString();
 			_ = text.Append($"; {name} {start} -> {after}");
 		}
 

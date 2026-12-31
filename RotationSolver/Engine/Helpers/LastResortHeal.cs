@@ -1,4 +1,5 @@
 using ECommons.GameFunctions;
+using ECommons.Hooks.ActionEffectTypes;
 using Action = Lumina.Excel.Sheets.Action;
 
 namespace RotationSolver.Engine.Helpers;
@@ -10,8 +11,9 @@ namespace RotationSolver.Engine.Helpers;
 /// </summary>
 /// <remarks>
 /// <para>The raise protection (Transcendent, status 418) ends with the first action its bearer begins. What lands before
-/// its natural end is covered, or lost by his own early attack, which the last resort does not answer. So the window is kept from the status, until its original end, even after the
-/// status fell.</para>
+/// its natural end is covered, or lost by his own early attack, which the last resort does not answer: the window is then
+/// kept until its original end, even after the status fell. Ended by anything but an attack - a heal, a raise, a pet - it is
+/// over with the status, and hits count again (A1653).</para>
 /// <para>Learning: when the rule held the heal back because measured hits looked survivable, each of them is noted; is the
 /// member dead or near death as he stands (<see cref="ObjectHelper.StandsNearDeath"/>) at any frame from a hit's landing
 /// until a GCD after it, that action counts as unmeasured in this area from then on, which is the behaviour without the
@@ -27,6 +29,7 @@ internal static class LastResortHeal
 	private readonly record struct Hold(uint ActionId, DateTime LandsAt, uint HealId);
 
 	private static readonly Dictionary<ulong, DateTime> _raiseWindowEnds = [];
+	private static readonly HashSet<ulong> _attackedEarly = [];
 	private static readonly Dictionary<(ulong Member, uint Action), Hold> _holds = [];
 	private static readonly HashSet<uint> _underestimated = [];
 	private static readonly HashSet<uint> _coverFailed = [];
@@ -37,12 +40,32 @@ internal static class LastResortHeal
 	/// <summary>Once per frame, after the party list: the raise windows, and the holds whose hit has landed.</summary>
 	internal static void Update()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var party = DataCenter.PartyMembers;
 		for (var i = 0; i < party.Count; i++)
 		{
 			var member = party[i];
-			if (member != null && !member.IsDead && member.HasStatus(false, StatusID.Transcendent))
+			if (member == null || member.IsDead)
+			{
+				continue;
+			}
+
+			if (!member.HasStatus(false, StatusID.Transcendent))
+			{
+				// The protection fell with the first action begun: an attack being cast shows here, an instant one came as its effect.
+				if (_raiseWindowEnds.ContainsKey(member.GameObjectId) && !_attackedEarly.Contains(member.GameObjectId))
+				{
+					if (member.IsCasting && IsAttack(member.CastActionId))
+					{
+						_ = _attackedEarly.Add(member.GameObjectId);
+					}
+					else
+					{
+						_ = _raiseWindowEnds.Remove(member.GameObjectId);
+					}
+				}
+			}
+			else
 			{
 				_raiseWindowEnds[member.GameObjectId] = now.AddSeconds(StatusHelper.TimedStatusLeft(member, (uint)StatusID.Transcendent));
 			}
@@ -60,6 +83,7 @@ internal static class LastResortHeal
 		foreach (var id in _ended)
 		{
 			_ = _raiseWindowEnds.Remove(id);
+			_ = _attackedEarly.Remove(id);
 		}
 
 		// Out of combat no hit is coming. A hold whose hit has landed is scored on the member's death - he may have died of it
@@ -78,9 +102,23 @@ internal static class LastResortHeal
 	internal static void Clear()
 	{
 		_raiseWindowEnds.Clear();
+		_attackedEarly.Clear();
 		_holds.Clear();
 		_freed.Clear();
 	}
+
+	/// <summary>Whether a member under the raise protection attacked: his own action, landing while its window is kept.</summary>
+	internal static void ObserveAction(ActionEffectSet set)
+	{
+		if (_raiseWindowEnds.Count > 0 && set.Source is { } source && set.Action is { } action
+			&& _raiseWindowEnds.ContainsKey(source.GameObjectId) && IsAttack(action.RowId))
+		{
+			_ = _attackedEarly.Add(source.GameObjectId);
+		}
+	}
+
+	// By its effect text: an action that states a damage potency.
+	private static bool IsAttack(uint actionId) => ActionTooltip.TryStatedPotency(actionId, out _);
 
 	/// <summary>
 	/// The last-resort heal <paramref name="healId"/> is free for <paramref name="member"/> because the unlisted area cast
@@ -108,12 +146,12 @@ internal static class LastResortHeal
 
 	/// <summary>
 	/// Seconds until <paramref name="member"/>'s raise protection would end by itself; zero when he was not raised within
-	/// it. Kept after an early action ended the status.
+	/// it. Kept after an early attack of his ended the status, not after another action.
 	/// </summary>
 	internal static float RaiseWindowLeft(IBattleChara member)
 	{
 		return member != null && _raiseWindowEnds.TryGetValue(member.GameObjectId, out var end)
-			? Math.Max(0f, (float)(end - DateTime.Now).TotalSeconds)
+			? Math.Max(0f, (float)(end - DateTime.UtcNow).TotalSeconds)
 			: 0f;
 	}
 
@@ -136,7 +174,7 @@ internal static class LastResortHeal
 			return;
 		}
 
-		_holds[key] = new Hold(0, DateTime.Now.AddSeconds(DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal), healId);
+		_holds[key] = new Hold(0, DateTime.UtcNow.AddSeconds(DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal), healId);
 		DefenseTrace.Line($"last-resort heal covered: {NameOf(healId)} for {member.Name.TextValue} at {member.GetHealthRatio():P0},"
 			+ $" the cheaper heal covers {cover:P0} of {shortfall:P0} missing");
 	}
@@ -154,7 +192,7 @@ internal static class LastResortHeal
 			return;
 		}
 
-		_holds[key] = new Hold(actionId, DateTime.Now.AddSeconds(landsIn), healId);
+		_holds[key] = new Hold(actionId, DateTime.UtcNow.AddSeconds(landsIn), healId);
 		DefenseTrace.Line($"last-resort heal held: {NameOf(healId)} for {member.Name.TextValue} at {member.GetHealthRatio():P0},"
 			+ $" {NameOf(actionId)} #{actionId} in {landsIn:F1} s measured survivable");
 	}
@@ -223,5 +261,5 @@ internal static class LastResortHeal
 	}
 
 	private static string NameOf(uint actionId)
-		=> Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
+		=> Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?";
 }

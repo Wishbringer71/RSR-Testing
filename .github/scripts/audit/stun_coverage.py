@@ -14,7 +14,11 @@ The last point decides what the insertion is worth. The delay differs from enemy
 (2.14 to 2.93 s between the 5th and 95th percentile), so a second Holy one recast after the first always meets
 some enemies before their stun has landed.
 
-Usage: python3 .github/scripts/audit/stun_coverage.py [gcd_seconds] [cast_seconds]
+--slow weighs waiting out a slow on the pack (Arm's Length, 15 s, a sixth fewer attacks) against stunning at once, per
+remaining life of an enemy: a second stunned in the slow counts 1/1.2, and the held GCDs cost the White Mage a fifth of
+its share of the party's damage (18 %), which keeps the pack alive longer.
+
+Usage: python3 .github/scripts/audit/stun_coverage.py [--slow] [gcd_seconds] [cast_seconds]
        Holy's own values: 2.5 1.5, under Presence of Mind 2.0 1.2 (sheet Action, A849).
 """
 import sys
@@ -85,6 +89,30 @@ def expected(gcd, cast, insert, until):
     return sum(covered(replay(holy_hits(gcd, cast, d, insert), d)[1], until) for d in DELAYS) / len(DELAYS)
 
 
+SLOW = 15.0
+SLOWED = 1 / 1.2
+HOLD_COST = 0.2 * 0.18
+
+
+def slow_gain(gcd, cast, life):
+    """Seconds of full damage prevented per enemy by waiting until the first stun lands at the end of the slow, over
+    stunning at once, for an enemy that lives `life` seconds from the slow's beginning."""
+    held = SLOW - cast - min(DELAYS)
+    longer = HOLD_COST * min(held, life)
+
+    def prevented(start, until):
+        total = 0.0
+        for d in DELAYS:
+            for a, b in replay(holy_hits(gcd, cast, d, True), d)[1]:
+                a, b = a + start, min(b + start, until)
+                if b > a:
+                    inside = max(0.0, min(b, SLOW) - a)
+                    total += inside * SLOWED + (b - a - inside)
+        return total / len(DELAYS)
+
+    return prevented(held, life + longer) - prevented(0.0, life) - longer
+
+
 def self_test():
     # Sequences as the logs hold them: hit times, delay, reported effects.
     seen = [
@@ -111,6 +139,8 @@ def self_test():
         same = [covered(replay(holy_hits(2.5, 1.5, 2.27, i), 2.27)[1], until) for i in (False, True)]
         assert abs(same[0] - same[1]) < 1e-6, (until, same)
     assert expected(2.5, 1.5, True, 30) > expected(2.5, 1.5, False, 30) + 0.5
+    # Waiting out a slow loses the stun on an enemy that dies in it and gains on one that outlives the chain after it.
+    assert slow_gain(2.5, 1.5, 15) < -4 and slow_gain(2.5, 1.5, 24) < 0 < slow_gain(2.5, 1.5, 26) < 1.2
     # It costs one Holy.
     assert len(holy_hits(2.5, 1.5, 2.41, False)) - len(holy_hits(2.5, 1.5, 2.41, True)) == 1
     print('self-test ok: logged sequences, no effect, hits before the landing, immunity, insertion\n')
@@ -118,8 +148,14 @@ def self_test():
 
 if __name__ == '__main__':
     self_test()
-    gcd = float(sys.argv[1]) if len(sys.argv) > 1 else 2.5
-    cast = float(sys.argv[2]) if len(sys.argv) > 2 else 1.5
+    numbers = [float(a) for a in sys.argv[1:] if a != '--slow']
+    gcd = numbers[0] if numbers else 2.5
+    cast = numbers[1] if len(numbers) > 1 else 1.5
+    if '--slow' in sys.argv:
+        print('remaining life from the slow on: seconds of full damage prevented by waiting, over stunning at once')
+        for life in (10, 15, 18, 20, 22, 24, 26, 28, 30, 35, 40):
+            print(f'{life:>5}s  {slow_gain(gcd, cast, life):+6.2f}s')
+        sys.exit()
     print(f'GCD {gcd:.2f} s, cast {cast:.2f} s: seconds stunned per enemy up to a time after the first cast begins\n')
     print(f'{"until":>6}  {"Holy after Holy":>15}  {"one spell between":>17}')
     for until in (6, 8, 10, 12, 14, 16, 20, 30):

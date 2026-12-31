@@ -3,7 +3,7 @@
 [Rotation("Reborn", CombatType.PvE, GameVersion = "7.58", RotationType = RotationType.Reborn)]
 [SourceCode(Path = "main/Rotations/Tank/Paladin/PLD_Reborn.cs")]
 
-public sealed class PLD_Reborn : PaladinRotation
+public sealed partial class PLD_Reborn : PaladinRotation
 {
 	#region Config Options
 	[RotationConfig(CombatType.PvE, Name = "Use Arm's Length on a pull for its Slow",
@@ -46,9 +46,9 @@ public sealed class PLD_Reborn : PaladinRotation
 	[RotationConfig(CombatType.PvE, Name = "Health threshold for Intervention (Set to 0 to disable)")]
 	private float InterventionRatio { get; set; } = 0.6f;
 
-	[RotationConfig(CombatType.PvE, Name = "Use Intervention on CoTank during tankbusters",
-		Tooltip = "Intervention goes on the other tank when a tankbuster is aimed at him: a tankbuster marker on him, "
-			+ "or an enemy casting a tankbuster at him. It costs 50 Oath Gauge, which Holy Sheltron also needs.")]
+	[RotationConfig(CombatType.PvE, Name = "Use Intervention on another party member a tankbuster is aimed at",
+		Tooltip = "In a fight: Intervention goes on the member a tankbuster is aimed at, mostly the other tank.\nIt costs "
+			+ "50 Oath Gauge, which Holy Sheltron also needs; your own defence goes first.")]
 	private bool InterventionTank { get; set; } = true;
 
 	[Range(0, 1, ConfigUnitType.Percent)]
@@ -120,12 +120,9 @@ public sealed class PLD_Reborn : PaladinRotation
 
 		if (StatusHelper.PlayerHasStatus(true, StatusID.Rampart, StatusID.Sentinel, StatusID.Guardian))
 		{
-			if (InterventionPvE.CanUse(out act, skipTargetStatusNeedCheck: true))
+			if (InterventionBelow(InterventionClutch, true, out act))
 			{
-				if (InterventionPvE.Target.Target?.GetHealthRatio() < InterventionClutch)
-				{
-					return true;
-				}
+				return true;
 			}
 		}
 
@@ -255,21 +252,10 @@ public sealed class PLD_Reborn : PaladinRotation
 			return true;
 		}
 
-		// If the player has the Hallowed Ground status, don't use any abilities.
-		if (!StatusHelper.PlayerHasStatus(true, StatusID.HallowedGround))
+		// Under Hallowed Ground his own defence waits for its last GCD, and then covers the time after it.
+		if (!MitigationSparesNothing())
 		{
-			// A predicted tankbuster on the player gets its big mitigation first - or Rampart while that one is
-			// spent - ahead of the short ones: the window opens a few seconds before the hit, and with the cheap ones
-			// ahead the big one landed last (trace of 01.10.2026: Damnation 0.7 s before the hit, A241, A243).
-			if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(GuardianPvE.EnoughLevel ? GuardianPvE.ID : SentinelPvE.ID), true, null, GuardianPvE.EnoughLevel ? StatusID.Guardian : StatusID.Sentinel)
-				&& (GuardianPvE.EnoughLevel ? GuardianPvE.CanUse(out act, skipStatusProvideCheck: true) : SentinelPvE.CanUse(out act, skipStatusProvideCheck: true)))
-			{
-				return true;
-			}
-
-			if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf((uint)ActionID.RampartPvE), true, null, StatusID.Rampart)
-				&& RampartTakesPredictedTankbuster(GuardianPvE.EnoughLevel ? GuardianPvE : SentinelPvE, GuardianPvE.EnoughLevel ? StatusID.Guardian : StatusID.Sentinel)
-				&& RampartPvE.CanUse(out act, skipStatusProvideCheck: true))
+			if (BigMitigationForTankbuster(SentinelPvE, StatusID.Sentinel, GuardianPvE, StatusID.Guardian, out act))
 			{
 				return true;
 			}
@@ -305,12 +291,10 @@ public sealed class PLD_Reborn : PaladinRotation
 			}
 		}
 
-		// On the other tank a tankbuster is aimed at, as the setting says, after his own defence: what protects only
-		// him is refused when the hit misses him (A233), so for a tankbuster on the other tank alone this comes at
-		// once. Until A328 Intervention went to whoever his own target attacks whenever this path opened, a pull
-		// included, and only to a tank in stance - its own status condition, a stand-in for "a tank" that the
-		// off-tank taking a swap tankbuster rarely meets.
-		if (InterventionTank && HelpTankbusterTarget(InterventionPvE, out act, tanksOnly: true, skipTargetStatusNeedCheck: true))
+		// On another member a tankbuster is aimed at, after his own defence: what protects only him is refused when the hit
+		// misses him (A233), so for a tankbuster on someone else alone this comes at once. The action's own condition, a tank
+		// in stance, is skipped: the off-tank taking a swap tankbuster rarely meets it (concept 09, A328, A1636).
+		if (InterventionTank && HelpTankbusterTarget(InterventionPvE, out act, skipTargetStatusNeedCheck: true))
 		{
 			return true;
 		}
@@ -325,11 +309,6 @@ public sealed class PLD_Reborn : PaladinRotation
 	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
 	{
 		if (InCombat && OathGauge >= WhenToSheltron && WhenToSheltron > 0 && UseOath(out act))
-		{
-			return true;
-		}
-
-		if (HasFightOrFlight && InCombat && UseBurstMedicine(out act))
 		{
 			return true;
 		}
@@ -428,7 +407,7 @@ public sealed class PLD_Reborn : PaladinRotation
 			 (HasAtonementReady && !HasDivineMight)) &&
 			!StatusHelper.PlayerHasStatus(true, StatusID.Medicated) && !HasFightOrFlight && !RageOfHalonePvE.CanUse(out _, skipComboCheck: false))
 		{
-			if (!TotalEclipsePvE.CanUse(out _) && (RiotBladePvE.CanUse(out act) || FastBladePvE.CanUse(out act)))
+			if (!(TotalEclipsePvE.CanUse(out _) && AreaComboPays) && (RiotBladePvE.CanUse(out act) || FastBladePvE.CanUse(out act)))
 			{
 				return true;
 			}
@@ -459,7 +438,7 @@ public sealed class PLD_Reborn : PaladinRotation
 			return true;
 		}
 
-		if (TotalEclipsePvE.CanUse(out act))
+		if (TotalEclipsePvE.CanUse(out act) && AreaComboPays)
 		{
 			return true;
 		}
@@ -514,12 +493,9 @@ public sealed class PLD_Reborn : PaladinRotation
 
 	private bool UseOath(out IAction? act)
 	{
-		if (InterventionPvE.CanUse(out act))
+		if (InterventionBelow(InterventionRatio, false, out act))
 		{
-			if ((InterventionPvE.Target.Target?.GetHealthRatio() <= InterventionRatio))
-			{
-				return true;
-			}
+			return true;
 		}
 
 		if (HolySheltronPvE.CanUse(out act) && HolySheltronPvE.EnoughLevel)

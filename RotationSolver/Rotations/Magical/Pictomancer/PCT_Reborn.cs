@@ -244,11 +244,6 @@ public sealed partial class PCT_Reborn : PictomancerRotation
 			return true;
 		}
 
-		if (HasStarryMuse && InCombat && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		return base.GeneralAbility(nextGCD, out act);
 	}
 	#endregion

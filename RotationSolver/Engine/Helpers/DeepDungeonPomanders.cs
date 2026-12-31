@@ -91,7 +91,7 @@ internal static class DeepDungeonPomanders
 			{
 				_pending = (-1, 0, DateTime.MinValue, string.Empty);
 			}
-			else if ((DateTime.Now - _pending.At).TotalSeconds < DataCenter.DefaultGCDTotal)
+			else if ((DateTime.UtcNow - _pending.At).TotalSeconds < DataCenter.DefaultGCDTotal)
 			{
 				return true;
 			}
@@ -149,10 +149,10 @@ internal static class DeepDungeonPomanders
 				_witchingArmed &= when != Moment.AgainstAttacker;
 
 				var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonItem>(ClientLanguage.English)?
-					.GetRowOrDefault(slots[slot].RowId)?.Name.ExtractText() ?? slots[slot].RowId.ToString();
+					.GetRowOrDefault(slots[slot].RowId)?.Name.ToString() ?? slots[slot].RowId.ToString();
 				dungeon->UsePomander((uint)slot);
 				NoteUse();
-				_pending = (slot, held.Count, DateTime.Now, name);
+				_pending = (slot, held.Count, DateTime.UtcNow, name);
 				DefenseTrace.Line($"deep dungeon: {name} (slot {slot}, {held.Count} held) - "
 					+ (when == Moment.AgainstBoss ? (DataCenter.InCombat ? "a boss is fighting" : "a boss stands in sight before the pull")
 						: when == Moment.BeforeDeath
@@ -198,11 +198,11 @@ internal static class DeepDungeonPomanders
 	{
 		return !DataCenter.InCombat
 			|| (DataCenter.DefaultGCDRemain <= 0f && !DataCenter.HasHostilesInMaxRange)
-			|| (_firstFreeAfterGcd && DateTime.Now - _usedAt > DataCenter.TimeSinceLastAction);
+			|| (_firstFreeAfterGcd && DateTime.UtcNow - _usedAt > DataCenter.TimeSinceLastAction);
 	}
 
 	/// <summary>A pomander or a stone went out.</summary>
-	internal static void NoteUse() => _usedAt = DateTime.Now;
+	internal static void NoteUse() => _usedAt = DateTime.UtcNow;
 
 	// Which of the effects an item has, and the radius of its action; -1 for none of them. Read once per item.
 	private static (int Effect, float Radius) Describe(uint itemId)
@@ -216,7 +216,7 @@ internal static class DeepDungeonPomanders
 		if (Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonItem>(ClientLanguage.English)?.GetRowOrDefault(itemId)
 			is { } row)
 		{
-			var tooltip = row.Tooltip.ExtractText();
+			var tooltip = row.Tooltip.ToString();
 			for (var effect = 0; effect < Effects.Length; effect++)
 			{
 				if (tooltip.Contains(Effects[effect].Tooltip, StringComparison.OrdinalIgnoreCase))

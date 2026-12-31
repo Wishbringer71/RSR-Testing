@@ -170,6 +170,17 @@ Einen zweiten Kurzschluss über Thin Air + Raise → `RaiseGCD` gibt es nicht: E
 Blackest Night (Konzept 08, „Die Aussetzregeln des Sanctus (Weißmagier)“). Gegen ein gegnerisches Wirken wirkt der
 Weißmagier Sanctga vor dem Schlaf (Konzept 08, „Ein gegnerisches Wirken stoppen“).
 
+**Thin Air für die Wiederbelebung nur, wo sie folgt** (A1603). Liegt jemand tot, setzt der Weißmagier Thin Air, wenn der nächste GCD
+Raise ist oder Raise danach kommt: Swiftcast ist bereit oder läuft schon, oder „Hard-cast raise“ lässt das Hartwirken zu und er steht.
+Nur dann gibt er auch die letzte Ladung her („Reserve the last charge for raise“). In welchem Webfenster sie geht: Konzept 11, „Thin Air vor der
+Wiederbelebung, wo es ihr keine Zeit nimmt“. *Ohne diese Bedingung* ging bei jedem Toten eine Ladung hinaus,
+auch während Swiftcast noch bis zu 40 s abklang und das Hartwirken gesperrt war: Der nächste Angriff verbrauchte Thin Air, und die
+Wiederbelebung danach kostete 2400 MP. Die letzte Ladung fiel dagegen erst, wenn Raise schon als nächster GCD feststand, also nie im
+Einschub vor Swiftcast. *Verworfen:* Upstreams Fassung (7.5.8.36), die Thin Air an Swiftcast als nächsten GCD bindet: Swiftcast steht
+hier erst im letzten Einschub vor dem GCD fest (Konzept 11, „Im späten Webfenster, nicht im ersten“); Thin Air nähme ihm dann den Platz,
+und die Wiederbelebung käme einen GCD später. Übernommen ist ihr Gedanke, die Folge zu fragen statt nur den Toten. *Preis:* Wird das Mitglied
+im letzten Augenblick von einem anderen Heiler wiederbelebt, ist die Ladung wie bisher für den nächsten Zauber verbraucht.
+
 **Eine Lilie statt einer frühen Dia im Laufen** (A933; allgemeine Regel: Konzept 03,
 „C6 · Zaubernde, wenn kein Zauber startbar ist“). Was gilt: Kann im Laufen kein Zauber starten, nimmt der Weißmagier
 eine Heilungslilie (Rapture vor Solace) statt einer Dia vor ihrer Zeit, solange mindestens zwei Lilien bereitliegen
@@ -215,7 +226,7 @@ Hook-Profil
 GeneralGCD
   ├ 0  Kurzschluss    Swift + Raise → base
   ├ 1  Abwehr         Macrocosmos in eine gelernte Trefferserie, auch ohne Flag der Flächenabwehr
-                      (Konzept 08, A468; Einstellungen MultiHitRestrict, MacrocosmosOnSeries)
+                      (Konzept 08, A468, A1606; Einstellung MacrocosmosOnSeries)
   ├ 2  Sustain        TrySustainAspectedBeneficOnTank
   ├ 3  AoE            Gravity II → Gravity          (Level-Kette);
                       fälliger DoT zuerst, wo er mehr bringt (Konzept 03, „Fälliger DoT vor dem Flächenzauber“)
@@ -233,7 +244,13 @@ Barriere, auf diesen 125 % der Heilung für 30 s. Der Wirktext der Endstufe nenn
 Aspected Helios (consolegameswiki „Neutral Sect“, wörtlich gelesen am 24.12.2026). RSR wirkt deshalb in der Flächenabwehr unter Neutral Sect
 bis Stufe 95 Aspected Helios, sonst träfe der angekündigte Flächentreffer die Gruppe ohne Barriere, und die 120 s Abklingzeit brächten nur den
 Heilbonus. Ebenso geht Horoscope (Stufe 76) vor Aspected Helios: Dessen Wirkung hebt es von 200 auf 400 Potenz, wie die von Helios und Helios Conjunction.
-Preis: ein Heilzauber statt eines Angriffs je angekündigtem Treffer unter Neutral Sect, wie ab Stufe 96.
+Preis: ein Heilzauber statt eines Angriffs je angekündigtem Treffer unter Neutral Sect, wie ab Stufe 96. Aspected Helios fragt dabei wie
+Helios Conjunction nicht nach zwei Mitgliedern in Reichweite: Die Barriere trägt auch der Astrologe allein.
+
+**Divination auch im Laufen** (A1603). Divination ist eine Fähigkeit ohne Wirkzeit und legt 6 % auf jeden im Umkreis von 30 y. Sie geht mit
+eingeschaltetem Burst, sobald sie bereit ist, auch in Bewegung. Eine Sperre im Laufen schob sie hinter das Ende des Wegs und damit
+aus dem Fenster der Gruppe, und mit ihr Oracle, Lord of Crowns und die Karten. *Preis:* keiner; der Umkreis reicht über jede Arena, in der
+die Gruppe zusammen kämpft.
 
 **Collective Unconscious ohne Sperre ab Werk** (`AstlockCasting`, ab Werk aus). Die Minderung (−10 %, 10 s) vergibt das
 Spiel beim Wirken; sie bleibt nach dem Abbruch, der Kanal verlängert nur das Regen. Eine Sperre bis zum Treffer hielte
@@ -253,7 +270,7 @@ GeneralGCD
   ├ 0  Kurzschluss    Swift + Raise → base
   ├ 1  Reaktiv        DoEukrasianPrognosis II / Prognosis / Diagnosis
   ├ 2  Zustand        Party-/Tank-Scan (Pneuma)
-  ├ 3  Ressource      Phlegma (Ladungs-Overcap, in Bewegung auch die letzte), nicht unter Eukrasia
+  ├ 3  Ressource      Phlegma (Ladungs-Overcap, in Bewegung und im Rudel auch die letzte), nicht unter Eukrasia
   ├ 4  Bewegung       Toxikon bei IsMoving; Eukrasian Dosis vor ihrer Zeit als Eukrasia-Ziel, wenn kein Zauber startbar ist (A603)
   ├ 5  AoE            Eukrasian Dyskrasia → Toxikon, wo es mehr bringt → Dyskrasia;
                       fälliger DoT zuerst, wo er mehr bringt (Konzept 03, „Fälliger DoT vor dem Flächenzauber“)
@@ -319,6 +336,14 @@ Countdown wartet auch die Barriere des Pulls (`PullBarrierDue`) diesen einen GCD
 Eukrasia-Ziel bis zur Eukrasian Dosis festhält; sie gilt einem Rudel am Tank, und ein Countdown geht meist einem Boss
 voraus.
 
+*Im Rudel geht auch die letzte Ladung (A1603):* Sobald Dyskrasia genug Gegner trifft, bleibt keine Ladung für die Bewegung zurück. Dyskrasia
+ist selbst sofort; im Rudel läuft der Weise ohne leeren GCD, und die Rücklage hat dort keinen Zweck. Bei drei Gegnern bringt die Ladung
+1380 statt 510 Potenz, bei fünf 2070 statt 850. *Preis:* Beginnt der Boss, bevor die Ladung zurück ist (40 s), fehlt ihm eine: höchstens ein
+Phlegma statt eines Dosis III, 310 Potenz, gegen 870 im Rudel. *Verworfen:* Upstreams Weg (7.5.8.36), Phlegma und Toxikon ein zweites Mal vor
+Dyskrasia abzufragen: Phlegma steht hier schon davor, und Toxikon entscheidet der Vergleich der Potenzen („Toxikon, wo es mehr
+bringt als der Füllzauber“). Ebenso die letzte Ladung unter allen Raidbuffs der Gruppe (Konzept 03, „Eine zurückgehaltene Ladung im Fenster
+der Gruppe, wenn der eigene Verstärker fehlt“).
+
 Unter Eukrasia geht keiner der Grundzauber, die Eukrasia umwandelt (Dosis I–III, Diagnosis, Prognosis, Dyskrasia I–II;
 `ActionCheck`, Upstream 7.5.8.11, 38afb1730; A971): Das Spiel macht aus dem gedrückten Grundzauber die eukrasische
 Fassung, ein Dosis III unter einem Eukrasia, das für eine Barriere gesetzt war, legte also Eukrasian Dosis statt der
@@ -382,14 +407,15 @@ Schadensrate.
   Defekt mit der Liste:* widerlegt im *Im Kampf*-Beispiel. (2) *Option falsch:* *Gegenthese 1*, Preis benannt. (3)
   *Ausgeliefert, und nichts ändert sich?* Allein, und solange die Gegner beim Träger bleiben.
 
-**Druochole vor der vierten Ladung Addersgall** (A203). Bei drei Stapeln und dem nächsten innerhalb eines GCD fällt
-Druochole (7 % MP und eine Heilung, Wirktext) — kein Zielkonflikt, weil der Stapel sonst verloren ginge und nach dem
-Nachwachsen wieder drei für Notfälle stehen. Die Uhr des Weisen zählt die verstrichene Zeit (Dalamud); `AddersgallTime`
-rechnet sie in die Restzeit um. Prämisse: Die Uhr läuft bei drei Stapeln weiter. Der Job-Guide sagt dazu nichts
-(„alle zwanzig Sekunden, höchstens 3, lädt auch außerhalb des Kampfes"); belegt ist sie nur mittelbar durch The Balance
-(„be sure to not let it overcap" — ein Überlaufen setzt die laufende Uhr voraus). Stimmt sie nicht, steht die Uhr bei
-vollem Vorrat, `AddersgallEndAfterGCD(1)` wird nie wahr, und Druochole fällt nur nach Heilbedarf — kein Schaden, nur
-kein Gewinn. Gleiche Klasse: Die Lilien des Weißmagiers haben ihren eigenen Überlaufschutz (`LilyAfterGCD`); die übrigen
+**Druochole bei drei Stapeln Addersgall** (A1650). Bei drei Stapeln steht die Uhr des nächsten: Jede Sekunde dort verschiebt alle
+weiteren Stapel, je 20 s einen, also 7 % MP und eine Heilung mit 600 Potenz (Wirktext 24296). Im Kampf fällt Druochole deshalb, sobald drei Stapel stehen, auf das
+Heilziel, sonst auf den Weisen – das zweite nur, solange ihm MP fehlen. Ist niemand verletzt und das MP voll, bleiben die drei stehen: Dann brächte der Einsatz
+nichts. Vor einem angekündigten Flächentreffer wartet er bis nach dem Treffer (Konzept 08, „Eine Heilung, die nur gegen Ressourcenüberlauf fällt“).
+*Gemessen* (29 Mitschnitte): Der Leistenwert des Weißmagiers, dessen Lilien gleich gebaut sind, zeigt nach dem Einsatz der dritten Lilie in 183 von 183 Fällen eine Uhr bei 0, auch
+nach 236 s Wartezeit; beim Weisen kam in 3083 Einsatzfolgen nach voller Leiste keine früher, als es mit stehender Uhr geht. *Preis:* Im Notfall stehen für höchstens 20 s
+zwei Stapel statt drei; Rhizomata gibt bei höchstens einem Stapel einen dazu. The Balance (Sage Basic Guide, 29.09.2026) rät zu freizügigem Einsatz ohne zwingenden Bedarf. *Verworfen:* erst ausgeben, wenn der nächste innerhalb eines
+GCD kommt – die Bedingung tritt bei stehender Uhr nie ein, und der Weise ließ seine Stapel liegen; schon bei zwei Stapeln kurz vor dem dritten – gleicher Ertrag, aber für einen
+Moment nur ein Stapel. Die Lilien des Weißmagiers haben ihren eigenen Überlaufschutz (`LilyAfterGCD`); die übrigen
 Heiler haben keine selbst nachwachsenden Stapel.
 
 ### SCH
@@ -418,12 +444,18 @@ Raidwide verbreiten“).
 sie auf. Energy Drain beginnt deshalb so viele GCDs vorher, wie Ladungen übrig sind – je GCD ein Einschub. Zwei feste GCDs
 für jede Zahl ließen bei drei Ladungen keinen Platz für eine andere Fähigkeit und gaben die letzte Ladung einen GCD zu
 früh her, in dem sie noch heilen kann.
+Vor Dissipation leert er die Leiste nur, wenn Dissipation dann auch geht (`DissipationDue`, A1603): Burst an, Aetherflow abgeklungen,
+und die Feenfähigkeiten sind alle verbraucht, der Boss stirbt, oder Chain Stratagem liegt auf dem Ziel. *Ohne diese Bedingung* genügte
+es, dass Dissipation bereit war: Wartete es auf Chain Stratagem, ging bis dahin jede Ladung sofort in Energy Drain (100 Potenz), und Lustrate,
+Indomitability und Excogitation hatten keine. Beide Zweige lesen dieselbe Bedingung. *Preis:* Dissipation wartet unter Chain Stratagem, bis die
+restlichen Ladungen verbraucht sind, höchstens drei GCDs seiner 20 s. *Verworfen:* Upstreams Fassung (7.5.8.36), die nur Chain Stratagem
+gelten lässt: Dissipation nach verbrauchten Feenfähigkeiten und am sterbenden Boss fände die Leiste dann voll und ginge nicht.
 
-Einziger Heiler mit `SpeedAbility`. `GeneralAbility` setzt Seraphism (180 s Abklingzeit) in eine gelernte Serie von
+Einziger Heiler mit `SpeedAbility`. `ProtectiveAbility` setzt Seraphism (180 s Abklingzeit) in eine gelernte Serie von
 Flächentreffern, auch wenn die Flagge der Flächenabwehr nicht steht – dieselbe Regel wie für Macrocosmos des Astrologen,
-Panhaima des Weisen und die Glocke des Weißmagiers, mit derselben Beschränkung und denselben zwei Unteroptionen (Konzept
+Panhaima des Weisen und die Glocke des Weißmagiers, mit derselben Beschränkung und denselben zwei Optionen (Konzept
 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“, Punkt
-„Dieselben zwei Unteroptionen bei den anderen Heilern“). Als einziger Heiler ohne Pflege auf dem Tank im Pull: Er hat
+„Dieselben zwei Optionen bei den anderen Heilern“). Als einziger Heiler ohne Pflege auf dem Tank im Pull: Er hat
 keinen Sofortschild (Adloquium hat Wirkzeit), und Stehenbleiben ist erst am Ende des Wall-to-Wall vorgesehen (Konzept
 02, „Eine Regel für alle Heiler“).
 
@@ -567,7 +599,8 @@ Hook-Profil
 
 Kein `EmergencyAbility`-Override in der Reborn-Datei; Holmgang liegt in der Basisschicht
 (`WarriorRotation.EmergencyAbility`, Konzept 05, „Zwei Ebenen der Dispatch-Overrides“). Die Selbstheilungen
-(Bloodwhetting, Thrill of Battle, Equilibrium) laufen über `HealSingleAbility`; die Abwehr steht in Konzept 09.
+(Bloodwhetting, Thrill of Battle, Equilibrium) laufen nach ihrer Schwelle über `ProtectiveAbility`, vor den Angriffsfähigkeiten
+(Konzept 03, „Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden“); die Abwehr steht in Konzept 09.
 
 **Orogeny im Pull ab Surging Tempest** (A1359). Die ersten vier GCDs hält die Rotation die Webeplätze für den Opener frei; Upheaval
 und Onslaught warten bis dahin. Orogeny wartet nicht, wo es mehr bringt als Upheaval (ab drei Gegnern): In dieser Zeit
@@ -581,6 +614,9 @@ geht es, sobald Surging Tempest liegt (10 % mehr Schaden); danach wie bisher ohn
   Angriffsfähigkeiten gefragt und verliert keinen Platz; Inner Release steht im selben Durchlauf davor. (3) *Ausgeliefert, und nichts ändert
   sich:* wenn Orogeny beim Pull noch abklingt. Kein Mitschnitt als Krieger liegt vor. Die gleiche Lage beim Dunkelritter: Konzept 10,
   „Der MP-Haushalt: Edge und Flood of Shadow“.
+
+**Thrill of Battle zur Heilung nur im Kampf** (A1603). Unter der eingestellten Gesundheit geht Thrill of Battle nur, solange gekämpft wird.
+Außerhalb heilt der Krieger von selbst, und die 90 s Abklingzeit fehlten dem nächsten Pull.
 
 ### DRK
 
@@ -597,7 +633,14 @@ Konzept 10.
 **Abyssal Drain statt Carve and Spit** (A342; allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Der
 Dunkelritter nimmt Abyssal Drain, sobald es drei Gegner um sein Ziel trifft (3 × 240 gegen Carve and Spit 540; zwei
 genügen nicht, 2 × 240 = 480; Job-Guide Dark Knight, 16.12.2026; `ActionTooltip.AreaOutdamagesSingle`, ab Werk ab 3);
-eine zweite Zählung um ihn selbst gibt es nicht.
+eine zweite Zählung um ihn selbst gibt es nicht. Auf Stufe 56 bis 59 gibt es Carve and Spit noch nicht, das die Abklingzeit teilt: Dort geht
+Abyssal Drain auch auf einen Gegner, 240 Potenz und Heilung statt nichts (A1603). Ebenso Flood of Darkness auf Stufe 30 bis 39, bevor Edge of
+Darkness gelernt ist: Sonst läge am einzelnen Gegner nie Darkside (10 % Schaden), und die MP liefen über.
+
+**Das Fenster unter Stufe 80** (A1603). Ohne Living Shadow gilt als Burst, was in den 15 s nach Delirium liegt. Zählte die ganze
+Abklingzeit von Delirium, gingen Blut und MP ohne Sammeln hinaus. Die Ausgabe der MP im Burst fragt nach Living Shadow und nach den Ladungen von
+Shadowbringer nur, wo sie gelernt sind (Stufe 80 und 90). Fragte sie immer danach, ginge Edge darunter nur vor dem Überlaufen und vor dem Ende
+von Darkside.
 
 **Blut für den Burst** (A197). Bloodspiller und Quietus fallen unter Delirium, im Zwei-Minuten-Fenster (`InTwoMIsBurst`)
 oder über 70 Blut; sonst wird Blut aufgespart (`UseBlood`). Unterhalb der Stufe von Delirium und mit Delirium-Stapeln
@@ -673,8 +716,9 @@ des laufenden Patches, bei Gleichstand die Fläche; bei 7.5:
 - Burst Strike (420) steht gegen 390 bei drei und 520 bei vier Gegnern: bis drei. Bei mehr bleibt die Patrone für das Ende des Rudels.
 - Sonic Break (ab 54) fällt wie ab Stufe 72 (`SonicBreakWorthIn`).
 
-*Preis:* Bei vollem Patronenvorrat verfällt die Patrone aus Demon Slaughter; im Rudel ab vier Gegnern bringt jeder GCD der
-Flächen-Combo trotzdem mehr als Burst Strike.
+*Volle Leiste (A1603):* Ist sie voll und folgt Demon Slaughter, geht zuvor Burst Strike, solange es mehr trifft als die Flächen-Combo (bis drei
+Gegner); sonst verfiele die Patrone aus Demon Slaughter. *Preis:* Ab vier Gegnern verfällt sie weiter; dort bringt jeder GCD der Flächen-Combo
+mehr als Burst Strike.
 
 *No Mercy im Rudel, Stufe 90 bis 99 (A1538):* Beginnt Gnashing Fang im Rudel nicht, geht No Mercy vor Fated Circle. Double Down verlangt
 No Mercy und kann es deshalb nicht auslösen; Stufe 100 hängt an Bloodfest und ist nicht betroffen. *Im Kampf ohne diese Regel:* Ab
@@ -802,6 +846,20 @@ ab drei, Four-point Fury und Rockbreaker ab vier.
 
 Die 3 Yalm für die Stellung in der Mitte bleiben davon getrennt.
 
+**Chakra in die Fläche, wo sie mehr bringt** (`MNK_Reborn.SpendChakra`, A1603; allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“).
+Fünf Chakren gehen in Enlightenment (160 je Gegner in einer Linie) oder Howling Fist (100 je Gegner), wenn das auf den getroffenen Gegnern mehr
+bringt als The Forbidden Chakra (400), darunter Steel Peak (180). Die Texte des laufenden Patches entscheiden, die Zahl aus der
+Aktionsliste (ab Werk 3) bleibt die Untergrenze: Enlightenment ab drei, Howling Fist ab fünf, vor The Forbidden Chakra (Stufe 40 bis 53) ab drei.
+- *Im Kampf:* Ohne den Vergleich ging im Rudel immer The Forbidden Chakra auf einen Gegner, weil es zuerst gefragt wurde und dieselben Chakren
+  braucht: bei fünf Gegnern 400 statt 800 Potenz je fünf Chakren, im Rudel alle paar GCDs.
+- *Optionen:* (0) Nullvariante. (A) Upstreams feste Zahl (7.5.8.36: Enlightenment immer, Howling Fist ab fünf): dieselben Schwellen heute,
+  falsch nach dem nächsten Patch. (B) Vergleich der Wirktexte, gebaut.
+- *Gegenthese:* Der einzelne Gegner fällt später. Er fällt höchstens um 400 Potenz je fünf Chakren später, die Gruppe der Gegner früher.
+- „Use Howling Fist/Enlightenment as a ranged attack verses single target enemies“ gilt weiter außerhalb der Nahkampfreichweite.
+
+Perfect Balance folgt einer Opo-opo-Waffenfertigkeit, auch Arm of the Destroyer und Shadow of the Destroyer: Sonst zählte im Rudel kein
+GCD als solche, und Fire's Reply lag dort bis kurz vor seinem Ablauf. Fire's Reply geht kurz vor dem Ablauf seiner Bereitschaft auch dann, wenn Formless Fist schon liegt; sonst verfiele es.
+
 **Six-sided Star als letzte Waffenfertigkeit** auf dem Ziel (A413; Erkennung: Konzept 03,
 „Der letzte Schlag auf ein Ziel“; Option
 „Use Six-sided Star as the last weaponskill before the target dies or goes untargetable", ab Werk an). Job-Guide 7.5:
@@ -896,6 +954,14 @@ Der Mudra-Zustandsautomat ist die einzige Stelle im Repo, an der ein GCD über m
 **Phantom Kamaitachi fällt vor dem Ende seiner Bereitschaft** (Baustein: Konzept 03, „Rückfälle vor Ablauf“). Phantom
 Kamaitachi wartet auf das Trick-Attack- oder Mug-Fenster; Bunshin läuft auf eigener Abklingzeit. Öffnet sich kein
 Fenster vor Ablauf, fällt es im letzten GCD, nicht während einer Mudra-Ausführung.
+
+**Ninki vor dem Überlauf** (A1603). Bhavacakra oder Hellfrog Medium gehen außerhalb ihres Fensters, sobald der nächste GCD die Leiste über 100
+höbe: gemessen am Zuwachs, den sein Wirktext nennt (5 bis 15), nicht erst bei 100. Bei 100 war der Überlauf schon geschehen, je Fall bis zu 15
+von 50 Ninki. *Verworfen:* Upstreams feste 90 (7.5.8.36): Vor Spinning Edge (5) gäbe sie Ninki her, das noch ins Fenster passte. Der
+Zuwachs durch Bunshin (5 je Treffer des Schattens) steht in keinem Text der nächsten Aktion; unter Bunshin kann ein Rest überlaufen.
+
+**Doton gilt als gewirkt, sobald es liegt** (A1603). Bleibt Doton als Ziel der Mudra stehen, obwohl die Fläche schon liegt und keine Mudra
+läuft, wird das Ziel gelöscht; sonst plante der Ninja kein weiteres Ninjutsu.
 
 **Flächenwahl nach Potenz** (A345; Abgleich: Konzept 14, „AoE-Schwellen aller Jobs“). The Balance steht dort auf 7.05;
 seither sind die Potenzen geändert, gerechnet ist mit 7.5. `NIN_Reborn` schaltet seine AoE-Wahl an der AoE-Zahl von
@@ -999,6 +1065,16 @@ angekündigtem Treffer auf ihn oder eigener niedriger Gesundheit. Sicherheit vor
 Es verlangt einen Gegner in Nahkampfreichweite (Konzept 02, „Bloodbath nur, wo getroffen wird“).
 - *Preis:* Läuft der Samurai im Kampf aus 25 Yalm heraus, ohne dass eine Pause ist, fällt Meditate, sobald er steht. Es
   bricht bei der ersten Bewegung und kostet dann einen GCD-Takt.
+
+**Ein bereites Kaeshi und Tendo gehen im Rudel zuerst** (A1603). Reicht die Flächenkombo, gehen Tendo Kaeshi Setsugekka und Kaeshi Setsugekka
+vor der Flächenkombo, und unter Tendo geht Tendo Setsugekka statt Hagakure. Beide Kaeshi kosten nichts und verfallen nach 30 s; vorher kamen sie erst hinter der
+Flächenkombo an die Reihe, die im Rudel jeden GCD nimmt. Unter Tendo ist Midare Setsugekka durch die Tendo-Fassung ersetzt, deshalb
+ging mit drei Sen weder Midare noch Hagakure, und die Kombo lief mit voller Leiste weiter. *Im Kampf:* 1100 Potenz mit sicherem kritischem
+Treffer (Kaeshi Setsugekka 680) auf einen Gegner statt 100 bis 120 je Gegner aus der Kombo; die Kombo läuft danach weiter. In sehr großen Rudeln brächte
+sie im selben GCD mehr, doch der Kaeshi verfiele. Fehlen Fugetsu oder Fuka unter
+Meikyo Shisui, geht Mangetsu oder Oka ohne ihren ersten Schritt.
+Shoha geht auch, solange Ogi Namikiri bereitliegt: Ogi gibt selbst einen Stapel Meditation, bei drei Stapeln verfiele er. Ob Ogi bereitliegt,
+sagt der Status Ogi Namikiri Ready.
 
 **Ogi Namikiri fällt in der letzten Gelegenheit, wenn Higanbana ausbleibt** (Baustein: Konzept 03,
 „Rückfälle vor Ablauf“). Ogi Namikiri wartet auf einem Boss auf Higanbana. Kommt Higanbana nicht — abgeschaltet, oder
@@ -1138,6 +1214,16 @@ verfallen so rund 33 Punkte, bei 7 Potenz je Punkt (Apex Arrow 140 bei 20 bis 70
 treffen Apex Arrow (700) und Blast Arrow (700) unter Raging Strikes (+15 %), Radiant Finale (bis +6 %) und Battle Voice
 (+20 % direkter Treffer [Schätzung: rund +5 % Schaden]) – rund 28 % auf 1400, rund 390 Potenz. Halten gewinnt rund 160
 Potenz je Burst [Schätzung: die Ticks und der Wert des direkten Treffers sind nicht aus Wirktexten].
+
+**Apex Arrow und Battle Voice ohne DoT** (A1603). Apex Arrow wartet auf Iron Jaws nur, wenn ein eigener DoT auf dem Ziel liegt und mit dem
+nächsten GCD endet. Fehlt er ganz – im Rudel, nach einem Zielwechsel, mit „DoT nur auf Bosse“ –, geht Apex Arrow; die Abfrage der
+Restzeit nannte einen fehlenden DoT „endet gleich“ und hielt den Pfeil dort für immer (700 Potenz auf das Ziel, dazu Blast Arrow, und
+die Leiste lief über). Battle Voice, und mit ihm Radiant Finale und Raging Strikes, wartet auf beide DoTs nur, wo sie gelegt werden: nicht im Rudel,
+in dem Quick Nock oder Ladonsbite geht, und nicht auf einen Gegner, den die Einstellung ausnimmt (`DotsReadyForBurst`). Sonst fiel in einem
+Rudel ohne DoTs kein Burst. *Preis:* Beginnt der Burst im Rudel, fehlt er einem Boss, der binnen zwei Minuten folgt – wie bei jedem
+anderen Job, dessen Burst mit „Burst automatically“ auch im Rudel fällt.
+Vor Mage's Ballad (Stufe 30) geht Raging Strikes auch vor Quick Nock und Wide Volley. Ob ein Lied oder eine Fähigkeit gelernt
+ist, fragt der Barde samt ihrem Auftrag.
 
 **Empyreal Arrow auf Abklingzeit.** Empyreal Arrow geht, sobald er bereit ist und ein Lied läuft; er wartet nicht auf
 Raging Strikes.
@@ -1641,6 +1727,10 @@ während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem S
   beiden Necrotize, zwei Einwebungen später (rund ein GCD). Der Takt verschiebt sich dadurch einmal um diese zwei
   Einwebungen und bleibt dann, weil Energy Drain und der Demi-Takt dieselben 60 s haben; das Fenster der Demi (15 s)
   fasst Energy Drain weiter.
+- *Auch gegen einen fremden Buff in Bahamut oder Phoenix:* Läuft dort der Searing Light eines anderen, während Solar und der
+  eigene Buff vor dem nächsten Energy Drain zurückkommen, bleibt der Vorrat für Solar: Beide Buffs heben um dieselben 5 %, bei Solar
+  kommen die Raidbuffs der übrigen dazu. Sonst fallen die Stapel unter jedem laufenden Searing Light (Konzept 12,
+  „Aetherflow, Abschlüsse und Tinktur unter dem Buff“).
 - *Der Überlaufschutz* rechnet eine Einwebung je Ladung (`WillHaveOneChargeGCD(AetherflowStacks)`): Jede Ladung braucht
   einen Platz.
 - *Im Kampf:* je zwei Minuten zwei Necrotize unter Searing Light (5 %) und den übrigen Buffs der Gruppe statt davor. Der
@@ -1663,7 +1753,8 @@ während der Demi-Takt 60 s beträgt. Gäbe RSR den Aetherflow allein nach dem S
   (Bewegung, ein Gegner außer Reichweite, eine andere Regel), und die Ladungen gehen. Ohne dieses Ende wartete die
   Leiste unbegrenzt: Energy Drain verlangt sie leer, also stünden Miasma-Nova (Necrotize), Schwäre (Fester) und Energy
   Drain zugleich still. *Im Kampf:* höchstens ein GCD Warten über die Bereitschaft der Beschwörung hinaus, danach zwei
-  Miasma-Nova und Energy Drain wie ohne Rücklage.
+  Miasma-Nova und Energy Drain wie ohne Rücklage. Gezählt wird ab Kampfbeginn (A1672): Eine Beschwörung, die durch die Pause bereitstand,
+  gälte sonst schon beim Pull als zurückgehalten, und Searing Light ginge ihr dort voraus.
   *Optionen:* (0) Nullvariante: kein Ende – die Leiste wartet, bis das Fenster kommt, und Miasma-Nova, Schwäre und
   Energy Drain stehen still. (A) Gebaut: ein GCD nach der Bereitschaft der Burst-Beschwörung. (B) Ein Ende erst mit der
   Bereitschaft von Energy Drain: Bis dahin stünden dieselben drei Aktionen still, und Energy Drain fiele um so viel
@@ -1737,8 +1828,8 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
   Fork entfernt* (A500, nach seinem Maßstab, Konzept 18, „Maßstab“: die Entscheidung im Spiel ohne ihn hat keinen Nachteil). Die
   Folgeaktionen stehen in der GCD-Folge vor der nächsten Beschwörung (`UsePrimalFollowUps` vor `SummonPrimals`); der
   Schalter wirkte nur, wo Bewegung oder die Reichweite eine Folgeaktion zurückhält, und ließ den Beschwörer dann warten.
-  Gerechnet in `smn_phase_potency.py` (Frage 3): mit Ifrits Gunst und dem Ziel jenseits der Zyklon-Reichweite 2040
-  Potenz weniger je Runde, mit Garudas Gunst in Bewegung 280 bis 1080 weniger, mit Ifrits Attunement in Bewegung nur bei
+  Gerechnet in `smn_phase_potency.py` (Frage 3): mit Ifrits Gunst und dem Ziel jenseits der Zyklon-Reichweite 1640
+  Potenz weniger je Runde, mit Garudas Gunst in Bewegung 280 bis 1300 weniger, mit Ifrits Attunement in Bewegung nur bei
   genau einem GCD 40 mehr.
 - *Titan in Bewegung zuerst* (`PreferTitanWhileMoving`, ab Werk an: der im Kampf sinnvollere Wert, seine Vorgabe vom
   29.09.2026). `SummonPrimals` zieht Titan bei Bewegung vor, unabhängig von der eingestellten Reihenfolge: Seine Riten
@@ -1761,8 +1852,8 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
     durch Slipstream, weil Garuda dann zuletzt kommt; Bilanz +686. An jenem Abend hätte sie in 7 von 33 Runden
     gegriffen.
   - *Nicht unter Searing Light:* Im Rest des Buffs nach der Demi hält Titan mit seinen Sofortzaubern die Webfenster
-    frei; Ifrit wirkt dort zweimal Ruby Rite (2,8 s). Der Vorteil Ifrits in diesem Rest wäre 60 Potenz unter 5 % (Frage
-    2), also nichts.
+    frei; Ifrit wirkt dort zweimal Ruby Rite (2,8 s). Der Vorteil Ifrits in diesem Rest wäre 220 Potenz unter 5 % (Frage
+    2), also elf Potenz.
   - *Nicht mit „Use Crimson Cyclone at any range":* Dann darf der Zyklon immer, und die Reihenfolge verliert ihn nie.
   - *Sicherheit:* unverändert. Der Zyklon springt nur innerhalb der Reichweite, die er selbst einstellt; die Regel
     ordnet nur die Beschwörungen. Kein Swiftcast.
@@ -1772,7 +1863,7 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
   - *Optionen:* (0) Nullvariante: die eingestellte Reihenfolge – Ifrit als letzte verlor den Zyklon in 21 von 22 Fällen
     an die Demi. (A) Gebaut: Ifrit vor, wenn er steht und das Ziel in Zyklon-Reichweite liegt, nicht unter Searing
     Light. (B) Ifrit immer zuerst: Garuda käme auch dort zuletzt und verlöre Slipstream an die Demi, wo Ifrit den Zyklon
-    nicht sofort wirken könnte. (C) Keine Beschwörung, solange eine Gunst offen ist (Upstreams Schalter, entfernt): 2040
+    nicht sofort wirken könnte. (C) Keine Beschwörung, solange eine Gunst offen ist (Upstreams Schalter, entfernt): 1640
     Potenz weniger je Runde, wenn das Ziel jenseits der Zyklon-Reichweite steht. *Abwägung im Kampf:* (A) stärkt: +686
     Potenz je Runde, in der sie greift. Schwäche: Bewegt er sich nach der Beschwörung, fehlt der Zyklon wie ohne Regel.
     Chance: Mit seiner größeren Zyklon-Reichweite greift sie öfter (*Vorbehalt*). Bedrohung: Slipstream verliert 49 je
@@ -1788,8 +1879,8 @@ Primal- oder Demi-Beschwörung. Bei ihm (26.10.2026, Dungeons) verfiel Slipstrea
 - *Upstreams „Swiftcast for movement uptime"* bleibt ab Werk aus: Es verbraucht Swiftcast in der Rotation, und seine
   Regel hält Swiftcast für Wiederbelebungen. Eingeschaltet setzt es die übrigen Swiftcast-Optionen der Rotation außer
   Kraft.
-- *Die Tinktur* steht im Fork in `GeneralAbility`, wie in jeder anderen Rotation, nach den Heil- und Abwehrdurchläufen
-  und nach Radiant Aegis vor einem Raidwide (A497), unter dem eigenen Searing Light, sobald sie nutzbar und vorhanden
+- *Die Tinktur* geht wie bei jedem Job nach den Heil- und Abwehrdurchläufen und vor den Angriffsfähigkeiten (Konzept 03,
+  „Im Kampf trinken“, *Platz in der Kette*), in der Burst-Demi (Konzept 12, „Aetherflow, Abschlüsse und Tinktur unter dem Buff“), sobald sie nutzbar und vorhanden
   ist (seine Vorgabe, A500, Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“). Upstreams „Use potion", „Potion timing" und
   „Only use potion during a big summon" (444388102) sind entfernt: In welchen Inhalten, entscheidet „Tincture usage";
   warum die übrigen fielen, steht in Konzept 18, „Beschwörer: Upstreams Optionen (444388102) nach dem Nachteil“.
@@ -2073,6 +2164,13 @@ ihn unter ihn, sobald er außerhalb steht, ohne die Dauer zurückzusetzen; seine
 Ley Lines und dient nichts anderem. *Schwäche:* Geht er danach an die alte Stelle zurück, steht er wieder außerhalb; der
 Kreis ist dann so verloren wie ohne Retrace. *Überwiegt:* der Gewinn, ein Einsatz kostet nur einen Webplatz.
 
+*Ley Lines, zweite Ladung (A1603):* Sie bleibt für das Fenster der Gruppe: ein Raidbuff eines anderen liegt auf ihm oder am Ziel
+(`GroupBurstWindow`), oder niemand in der Gruppe bringt einen; dazu die ersten 15 s. „Use all Ley Lines charges on cooldown“ gibt sie sofort frei. Gäbe
+sie auch jeder eingeschaltete Burst frei, also immer, fielen beide Ladungen hintereinander, und die Einstellung bewirkte nichts, gegen
+ihren Text („instead of pooling a charge for raid buffs“). *Verworfen:* Upstreams Fassung (7.5.8.36), die alle Raidbuffs der Gruppe zugleich
+verlangt; sie überlappen nur in 37 % der Burstphasen. *Preis:* Kommt vor dem Ende kein Raidbuff mehr, läge eine Ladung brach; am Ende eines Bosses
+gibt die Regel für Ladungen am Kampfende sie frei (Konzept 03, „K2 – Kampfende: Grundlagen“).
+
 *Ley Lines:* *Stärke:* der Haste-Kreis fällt, wo The Balance ihn setzt, statt nie. *Schwäche:* muss er den Kreis
 verlassen, ist die Ladung vertan; das kostet Schaden, keine Sicherheit – RSR hält ihn nicht im Kreis. *Bedrohung:* Ein
 Spieler, der Ley Lines selbst setzt, findet die Ladung verbraucht; dann schaltet er die Einstellung ab.
@@ -2286,16 +2384,8 @@ Abklingzeiten aus dem Blatt (xivapi v2, 20.11.2026).
   - Eichelbombe (11392): Schlaf auf Ziel und Umgebung; der erste Treffer weckt, und RSR plant keine Kontrolle (Konzept
     14, „Antwort“, Zeile „Hilfsaktionen“). Schlaf (25880) dagegen nutzt RSR zentral, um einen gegnerischen Zauber zu
     stoppen (`StopEnemyCast`, A944).
-- *Offen:* Apokalypsis (34581), ein Kanal für 140 Schaden über Zeit in einer Linie, 10 s, 120 s Abklingzeit, teilt sie
-  mit Sterblichkeit (34582, 800 auf das erste Ziel, ohne Wirkzeit; RSR nutzt sie). Der Preis ist deshalb ein Einsatz von
-  Sterblichkeit und die GCDs des Kanals. Auf ein Ziel außerhalb des Mondflöten-Fensters schlägt er Sterblichkeit mit
-  vier Füllzaubern (800 + 4 × 210 = 1640) selbst bei einem Tick je Sekunde nicht (10 × 140 = 1400). Offen sind nur der
-  Einsatz als letzte Aktion in Waxing, wenn der Kanal in Waning weiterläuft und die GCDs nichts kosten (Blue Academy:
-  Phantomhast in geraden, Apokalypsis in ungeraden Fenstern), und eine Linie mit mehreren Gegnern. Beides hängt an
-  seinem Tickabstand, den weder Text noch Blatt nennen (weiß nicht; der Simulator XIV in the Shell, 573e6ac, rechnet 140
-  je Sekunde, eine Werkzeugquelle, am Spiel unbelegt, A1005); RSR drückt ihn nicht, hält ihn aber, wenn der Spieler ihn
-  drückt (Konzept 03, „Kanäle halten, solange sie nützen“). Warten auf einen Mitschnitt: TODO,
-  „Blaumagier: Apokalypsis“.
+- *Apokalypsis und Sterblichkeit* teilen 120 s Abklingzeit; welche der beiden geht, steht unter „Kanäle: Phantomhast und
+  Apokalypsis“.
 - *Gemeinsame Abklingzeit mit Drachenkraft und Engelspeise:* Matra-Magie bringt unter Tank- und Heiler-Mimikry 8 × 50 =
   400 statt 210, also 190 Potenz je 120 s, knapp 2 % des Füllschadens dieser Zeit (48 GCDs × 210). Dafür fehlten dem Tank
   bis zu 120 s die 40 % der Drachenkraft und dem Heiler die Engelspeise (400 auf alle, dazu 200 je Tick über 15 s). Sie
@@ -2491,6 +2581,9 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     +360 gegen 210). Nicht vor dem Gesang der Gemarterten, einem magischen Zauber.
   - Kribbeln vor dem Dreizack, ohne Bedingung an den letzten GCD: Kribbelns eigener Status sperrt es sonst (D8).
   - Reihenfolge Pfeife, Kribbeln, Dreizack, sobald der Dreizack in so vielen GCDs bereit ist, wie Verstärker fehlen.
+  - Beide nur, wenn ein Gegner in der Reichweite des Dreizacks steht (3 y, A1603). Wer aus der Ferne wirkt, legte sie sonst in jeder
+    Wirkdauer neu, ohne dass der Dreizack folgte: je Mal zwei GCDs für 100 Potenz statt zweimal 210. Das gilt auch vor der Mondflöte. *Preis:* Beim
+    Herankommen beginnen die Verstärker erst am Ziel; der Dreizack fällt bis zu zwei GCDs später, aber nie unverstärkt.
   - Borstigkeit bleibt vor dem Gesang (550 über die Dauer, +50 %: +275 gegen 210). Der Gesang wartet nur auf den Status
     der Borstigkeit, nicht auf den der Pfeife.
 - *Tatami-gaeshi (D9):* Laut Blatt setzt es Stun für 3 s; die Rotation führt es als Stun-Zauber mit Stun als Zustand auf
@@ -2505,8 +2598,9 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     dem Ende von Waxing bereit ist, dazu Zauberatem, Gesang der Gemarterten und Ewige Flammen, wo sie dort gelegt würden.
     Gezählt wird die ganze Potenz aus dem Wirktext: jeder Treffer (Dreizack 3 × 150, dazu Pfeife und Kribbeln im Set;
     Matra-Magie 8 × 100 unter DPS-Mimikry), die volle Surpanakha-Kette (nur mit allen Ladungen), der Schaden über Zeit
-    bis zum Ablauf oder Tod, Pitsche, patsche mit 1000 bei Regen, Schauer oder Gewitter. Phantomhast zählt nur
-    mit seiner ersten Potenz (200): Wie oft der Kanal in 5 s trifft, nennt der Wirktext nicht. Teilen sich zwei die
+    bis zum Ablauf oder Tod, Pitsche, patsche mit 1000 bei Regen, Schauer oder Gewitter. Phantomhast und
+    Apokalypsis zählen mit allen Ticks und ohne GCD, weil sie über das Ende von Waxing hinaus laufen („Kanäle: Phantomhast
+    und Apokalypsis“). Teilen sich zwei die
     Abklingzeit (Gewissenstritt und Quasar, Federregen und Eruption, Monddämmerung und Beide Enden, Schockschlag und
     Bergsprenger; Wirktexte), zählt nur der stärkere.
   - Zauber mit Wirkzeit zählen nach Potenz je GCD, bis die GCDs von Waxing voll sind; für die übrigen der Füllzauber.
@@ -2520,9 +2614,9 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     Zuschlag mal ihre Abklingzeit (bei 60 s also 30 s, bei 30 s 15 s) und sie das vor dem Tod des Ziels keinen Einsatz
     kostet (`HoldCostsUse`). Sonst geht sie sofort.
   - *Modell* (`moon_flute_model.py`, 60 bis 600 s Kampf, ein Ziel, ohne kritische Treffer und Bewegung): gegen das erste
-    lohnende Fenster im Mittel 5,9 % mehr Schaden mit ganzem Set, 2,1 % ohne 120-s-Zauber, 1,3 % mit drei Zaubern, in
-    keiner gerechneten Kampflänge weniger. Für den Träger von Zauberatem 7,6 bis 13,4 % im Mittel, im schlechtesten Kampf
-    0,6 % weniger: Dort fällt die letzte Erneuerung kurz vor das Kampfende. Mit Zauberatem kommt die Flöte so jede Minute, wie Blue
+    lohnende Fenster im Mittel 4,8 % mehr Schaden mit ganzem Set, 2,1 % ohne 120-s-Zauber, 1,3 % mit drei Zaubern, in
+    keiner gerechneten Kampflänge weniger. Für den Träger von Zauberatem 4,7 bis 13,4 % im Mittel, im schlechtesten Kampf
+    2,9 % weniger: Dort fällt die letzte Erneuerung kurz vor das Kampfende. Mit Zauberatem kommt die Flöte so jede Minute, wie Blue
     Academy es verlangt.
   - Kampfende: Ist der Gegner, den RSR angreift (`HostileTarget`, wie `HoldCostsUse`), der letzte in Reichweite und
     seine korrigierte Restzeit bekannt, zählt nur die Zeit bis dahin. Eine Mondflöte kurz vor dem Ende kostet dann nur
@@ -2556,6 +2650,53 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   - Verworfen: „allein nur unter Kampfinstinkt und mit voller Gesundheit". Kampfinstinkt wirkt laut Wirktext nur in
     Inhalten für mehrere Spieler; die Bedingung sperrte die Flöte im Masked Carnivale ganz. Volle Gesundheit sagt nicht,
     ob in Waning Schaden kommt; das sagt der Verlauf, allein wie in der Gruppe.
+- *Kanäle: Phantomhast und Apokalypsis.* Beide sind Fähigkeiten, die der Spieler im Stehen kanalisiert; jede weitere Aktion,
+  jeder Schritt und jede Drehung beendet sie.
+  - *Was sie bringen:* Beide treffen jede Sekunde einmal, jeden Gegner vor dem Spieler gleich hart. Phantomhast: fünfmal 200 in
+    5 s, dazu 600 (50 % weniger ab dem zweiten Gegner) durch den zweiten Druck vor dem Ende. Apokalypsis: im Mittel zehnmal
+    140 in 10 s, also 1400 je Gegner in der Linie. Den Tickabstand nennt kein Wirktext; gemessen an öffentlichen
+    FFLogs-Berichten (31.12.2026): Ticks von Phantomhast bei 0,5, 1,5, 2,4, 3,5 und 4,5 s nach dem Druck, von Apokalypsis im
+    Sekundentakt, neun bis elf je vollem Kanal. Die Höhe eines Ticks passt zu 140 (Median ohne kritische Treffer 1.743 gegen 2.467 der
+    Schallwelle mit 210). XIV in the Shell rechnet ebenso.
+  - *Über das Ende von Waxing:* Ein Kanal, der in Waxing beginnt, läuft in Waning weiter und behält den Zuschlag bis zum
+    letzten Tick. Gemessen: von 20 Läufen von Apokalypsis, die Waning erreichten, liefen elf die vollen 10 s; bei
+    Phantomhast, 1,6 bis 2,5 s vor Waning gedrückt, fällt in keinem der sechs Läufe mit Ticks auf beiden Seiten die Höhe
+    nach dem Wechsel um das Drittel, das der Zuschlag ausmacht. Blue Academy sagt dasselbe („the damage buff snapshots“). Am Ende von Waxing kostet ein Kanal deshalb
+    keinen GCD: In Waning wirkt der Spieler ohnehin nichts.
+  - *Regel in Waxing:* Als letzte Aktion, sobald der nächste Füllzauber und danach ein Webplatz (gemessen, `WeaveLimit`) nicht mehr vor
+    das Ende von Waxing passen, geht Apokalypsis, sonst Phantomhast. Der Webplatz gehört dazu, weil ein Kanal, der den letzten Augenblick
+    verpasst, ganz ausfällt (2100), ein Füllzauber weniger dagegen 315 kostet. Früher geht nur Phantomhast, und nur wenn der zweite Druck noch in Waxing fällt, mehr
+    bringt als die Füllzauber der Kanalzeit (600 gegen zweimal 210) und bis dahin nichts Stärkeres bereit wird. Sind
+    beide bereit, trägt so ein Fenster beide.
+  - *Regel ohne Fenster:* Phantomhast geht als letzte der Fähigkeiten, weil er alle anderen 5 s aufhält. Apokalypsis
+    geht, wenn seine Ticks über die Gegner der Linie mehr bringen als alles, was er verdrängt: Sterblichkeit im Set, die
+    Füllzauber der 10 s und was in dieser Zeit bereit wäre, je mit seiner Potenz durch seine Abklingzeit mal der Wartezeit.
+    Auf einen Gegner heißt das: mit Sterblichkeit im Set nein (1400 gegen 800 + 840), ohne sie ja (1400 gegen 840), wenn
+    nichts anderes bereitliegt; ab zwei Gegnern in der Linie meist ja.
+  - *Sterblichkeit* geht in Waxing erst als letzte Aktion, wenn Apokalypsis im Set liegt und mehr bringt: Steht der Spieler
+    dann nicht, geht sie, mit demselben Zuschlag. Sie ist eine Fähigkeit und steht bei den Fähigkeiten, nicht unter den
+    Zaubern mit GCD, wo sie jeden Einsatz auf den Platz eines GCDs legte.
+  - *Sicherheit:* Apokalypsis beginnt nicht, während ein Flächenangriff angekündigt ist (`AreaHitAnnounced`), nicht auf ein
+    laufendes Rudel (`DamageAreaSettled`) und zählt nur die Ticks, die die Gegner nach ihrer geschätzten Restzeit erleben. Muss der
+    Spieler weg, geht er; der Kanal endet, und der Verlust sind die restlichen Ticks. RSR hält ihn dafür nicht fest: Heilung,
+    Abwehr, Unterbrechung und Wiederbelebung gehen durch (Konzept 03, „Kanäle halten, solange sie nützen“), und
+    die Bewegungssperre gilt nur mit der Einstellung dafür.
+  - *Option* „Use Apokalypsis where it deals more than what it holds back“, ab Werk an: Der Wert ist gerechnet und am Spiel
+    gemessen; wer nie 10 s stehen will, schaltet sie aus und behält Sterblichkeit.
+  - *Optionen, abgewogen:* (0) Apokalypsis nie wirken: Wer sie statt Sterblichkeit im Set hat, verschenkt 120 s lang
+    560 Potenz auf einen Gegner, am Ende eines Fensters 2100. (A) Immer auf Abklingzeit: verliert mit Sterblichkeit im Set
+    240 auf einen Gegner und hält bis zu zehn Fähigkeiten auf. (B) Nur am Ende von Waxing: verschenkt das Rudel. (C) gewählt:
+    Wert gegen Verdrängtes, in Waxing am Ende. Phantomhast sofort bei Bereitschaft (D) blockiert ein Drittel von Waxing für
+    jede andere Fähigkeit.
+  - *Gegenthesen:* *Blue Academy nennt Sterblichkeit den sichereren Zauber.* Der Grund dort ist das Stehen; die Regel prüft
+    Ansage und Bewegung vor dem Druck, und unterbrochen schlägt Apokalypsis am Ende von Waxing Sterblichkeit ab dem
+    sechsten Tick (6 × 140 gegen 800). *Kein Defekt* – widerlegt: RSR drückte Apokalypsis nie, und Phantomhast fiel als
+    dritte Fähigkeit mitten in Waxing. *Ausgeliefert, und nichts ändert sich* – trifft zu, wo Apokalypsis nicht im Set
+    liegt oder der Spieler ständig läuft; die Folge von Phantomhast wirkt in jedem Set mit ihm. Wie lange ein Kanal lief, steht für
+    Apokalypsis in `DefenseTrace.log`.
+  - *Preis:* Am Ende von Waxing geht der Kanal vor einer Fähigkeit, die in denselben letzten Augenblicken bereit ist; sie
+    wartet dann Waning ab. Bei Phantomhast und Apokalypsis im Set geht im 60-s-Takt je Fenster eine, wie Blue Academy es
+    beschreibt.
 - *Diamantrücken (D7):* Laut Wirktext wechselt er aus Waxing sofort in Waning und macht 10 s unbeweglich, bei −90 %
   Schaden. RSR nimmt ihn am Ende von Waxing nur, wenn die eigene Gesundheit über Waning fortgeschrieben in die kritische
   Klasse fiele (`WaxingNocturneWillEnd`, `PlayerFallsInWaning`); dann wiegt der Schaden schwerer als die Bewegung. Sonst
@@ -4395,7 +4536,7 @@ endet, bevor der GCD frei wird.
   - *Gezieferpanzer* (Vilekin, etwa Vespula) nur gegen einen Rückstoß, *Läuternde Asche* (Ashkin) nur zum Reinigen.
     *Wolkenstreich* (Cloudkin, etwa Fledermaus) drückt RSR nie („Die 50 Begleiter“, Borrow nach Familie).
   - *Brechende Welle* (Wavekin, etwa Pugil; Status Innerer Wogling, 4606; A558): zuerst gegen ein Ziel mit einer
-    Stärkung, die sie entfernt (+50 TP; die Stacheln, Konzept 03, „Gegner mit Stacheln“). Als Schaden: Sie ist ein
+    Stärkung, die sie entfernt (+50 TP; welche das sind, sagt das Statusblatt: Konzept 03, „Vorteile bannen: welche das Spiel entfernen lässt“). Als Schaden: Sie ist ein
     sofortiger Zauber mit 350 Potenz, +10 TP und 30 Yalm Reichweite und erhält die Kombo (Blatt `Action` 44900,
     `PreservesCombo`); die Axtkombo (Smash Axe, Axeblade Bite, Shieldsplitter) hat Nahkampfreichweite und bringt ab
     Stufe 38 160, 500 und 600 Potenz in drei GCDs, im Mittel 420 und etwa 9 TP je GCD (Wirktexte und Blatt `Action`

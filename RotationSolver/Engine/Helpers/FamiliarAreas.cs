@@ -38,7 +38,7 @@ internal static class FamiliarAreas
 		{
 			if (action.RowId is (uint)ActionID.TemperedReleasePvE or (uint)ActionID.TemperedReleasePvE_47092)
 			{
-				_releasedAt = DateTime.Now;
+				_releasedAt = DateTime.UtcNow;
 			}
 
 			return;
@@ -52,7 +52,7 @@ internal static class FamiliarAreas
 
 		if (action.RowId == familiar.ReleaseId && _releasedAt != DateTime.MinValue)
 		{
-			LongestReleaseDelay = Math.Max(LongestReleaseDelay, (float)(DateTime.Now - _releasedAt).TotalSeconds);
+			LongestReleaseDelay = Math.Max(LongestReleaseDelay, (float)(DateTime.UtcNow - _releasedAt).TotalSeconds);
 			_releasedAt = DateTime.MinValue;
 		}
 
@@ -86,7 +86,7 @@ internal static class FamiliarAreas
 		_byRadius[radius] = seen;
 		_all.Others += others;
 		_all.Reached += hits - 1;
-		DefenseTrace.Line($"familiar area {action.Name.ExtractText()} in {radius:F0} y: {hits} of {others + 1} enemies - share of the "
+		DefenseTrace.Line($"familiar area {action.Name.ToString()} in {radius:F0} y: {hits} of {others + 1} enemies - share of the "
 			+ $"others counted now {ShareOfOthers(radius):P0}");
 	}
 

@@ -19,7 +19,7 @@ internal static partial class StateUpdater
 		// in reach, so neither a dying enemy nor the end of combat holds them back.
 		&& (DataCenter.IsPvP || ((!DataCenter.InCombat || CustomRotation.IsLongerThan(Service.Config.AutoHealTimeToKill)
 				|| CustomRotation.AreaDefenseDanger(out _))
-			&& (DataCenter.InCombat || Service.Config.HealOutOfCombat)));
+			&& (DataCenter.PartyFights || Service.Config.HealOutOfCombat)));
 
 	public static void UpdateState()
 	{
@@ -203,7 +203,7 @@ internal static partial class StateUpdater
 			var answered = DataCenter.AnnouncedAreaAction;
 			if (answered != 0)
 			{
-				DataCenter.MitigatedInterruptibleCast[answered] = DateTime.Now;
+				DataCenter.MitigatedInterruptibleCast[answered] = DateTime.UtcNow;
 			}
 			return true;
 		}
@@ -272,6 +272,12 @@ internal static partial class StateUpdater
 			if (DataCenter.IsHostileCastingToTank
 				&& !(Service.Config.HoldMitigationUnderInvulnerability && TankbusterTargetsAllImpervious())
 				&& HealersTankHelpIsDue())
+			{
+				return true;
+			}
+
+			// A member under attack and about to fall whom no heal reaches: only a barrier or mitigation keeps him up (A1641).
+			if (TankbusterHelp.OnlyProtectionHelpsSomeone())
 			{
 				return true;
 			}
@@ -460,10 +466,10 @@ internal static partial class StateUpdater
 		var announced = healAheadOfHit ? DataCenter.AnnouncedAreaAction : 0u;
 		if (announced != 0)
 		{
-			DataCenter.HealedAheadOfAreaCast[announced] = DateTime.Now;
+			DataCenter.HealedAheadOfAreaCast[announced] = DateTime.UtcNow;
 			if (announced != _healAheadTraced)
 			{
-				var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(announced)?.Name.ExtractText() ?? "?";
+				var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(announced)?.Name.ToString() ?? "?";
 				DefenseTrace.Line($"heal ahead of {name} #{announced}: it would leave {endangered} in danger, "
 					+ $"hit {DataCenter.AnnouncedAreaShare:P0} of max HP");
 			}
@@ -473,7 +479,7 @@ internal static partial class StateUpdater
 
 		if (!onlyHealSelf)
 		{
-			// The counts that call for an area heal take the deficit healing can close on each member (concept 07, A544).
+			// The counts that call for an area heal leave out a member an area heal brings nothing (concept 07, A544, A1609).
 			var areaAbilityCount = ShouldHealSingle(Service.Config.HealthSingleAbility, Service.Config.HealthSingleAbilityHot, true, true);
 			var areaSpellCount = canUseHealSpell
 				? ShouldHealSingle(Service.Config.HealthSingleSpell, Service.Config.HealthSingleSpellHot, false, true)
@@ -576,7 +582,7 @@ internal static partial class StateUpdater
 		if (DataCenter.InCombat && Service.Config.UseKnockback && DataCenter.AreHostilesCastingKnockback)
 		{
 			return DataCenter.KnockbackReachingPlayer is { } cast
-				? $"{cast.Action.Name.ExtractText()} #{cast.Action.RowId} by {cast.Caster.Name.TextValue} reaches you, listed knockback"
+				? $"{cast.Action.Name.ToString()} #{cast.Action.RowId} by {cast.Caster.Name.TextValue} reaches you, listed knockback"
 				: "a listed knockback reaches you";
 		}
 
@@ -727,8 +733,7 @@ internal static partial class StateUpdater
 		return true;
 	}
 
-	// restorable: counted for the area heal, with the deficit healing can close on him (concept 07, A544); a single heal
-	// counts his true deficit.
+	// restorable: counted for the area heal, unless one brings him nothing (concept 07, A544, A1609).
 	private static bool ShouldHealSingle(IBattleChara target, float healSingle, float healSingleHot, bool instant,
 		bool restorable = false, bool leaveToHot = true, float without = 0f)
 	{
@@ -750,7 +755,7 @@ internal static partial class StateUpdater
 		var h = target.GetForecastHealthRatio(instant);
 		if (restorable)
 		{
-			h = HealReduction.Restorable(target, h);
+			h = HealReduction.AreaHealRatio(target, h);
 		}
 
 		// Healing that lands for nothing is still excluded outright - NoNeedHealingStatus mixes

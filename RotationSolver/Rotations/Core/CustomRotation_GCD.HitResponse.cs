@@ -36,8 +36,8 @@ public partial class CustomRotation
 			return false;
 		}
 
-		// Swiftcast stays for raises, and a stop under it would spend it. Dualcast and Triplecast are
-		// spent on whatever spell comes next, so a stop may take them.
+		// Swiftcast stays for raises, and a stop under it would spend it. Triplecast is spent on whatever spell comes next, so a
+		// stop may take it, and Dualcast too unless a raise takes it now (below).
 		if (StatusHelper.PlayerHasStatus(true, StatusID.Swiftcast))
 		{
 			SleepInterruptWatch.NoteLapse(null, "Swiftcast stands, kept for a raise");
@@ -65,25 +65,28 @@ public partial class CustomRotation
 		casts.Sort((a, b) => a.Left.CompareTo(b.Left));
 
 		// A healer's GCD belongs to the member about to die.
-		if (role == JobRole.Healer)
+		if (role == JobRole.Healer && DataCenter.AnyMemberCritical())
 		{
-			foreach (var member in DataCenter.PartyMembers)
-			{
-				if (member != null && !member.IsDead && member.IsInCriticalClass())
-				{
-					SleepInterruptWatch.NoteLapse(null, "a party member in the critical class takes the GCD");
-					return false;
-				}
-			}
+			SleepInterruptWatch.NoteLapse(null, "a party member in the critical class takes the GCD");
+			return false;
 		}
 
 		var sleep = role == JobRole.Healer ? ReposePvE : SleepPvE;
 
 		// What a sleep needs of the enemy's cast: its own cast and the GCD still running, the time to its effect, and
-		// what has to be left of the cast when it lands, learned from sleeps that came too late.
-		var needed = sleep.Info.NeededStatusMargin + lag + SleepInterruptWatch.LandingMargin;
+		// from there until the sleep holds.
+		var needed = SleepInterruptWatch.ControlTakesHoldIn(sleep, lag);
+		var raiseTakesDualcast = RunningSwiftHeldForRaise(false);
 		foreach (var (enemy, left) in casts)
 		{
+			// The raise goes first, unless the cast would take a second member to the line of the critical class (concept 08,
+			// "Ein gegnerisches Wirken stoppen", A1605).
+			if (raiseTakesDualcast && !DataCenter.CastLeavesMemberNearDeath(enemy))
+			{
+				SleepInterruptWatch.NoteLapse(enemy, "Dualcast goes to the raise first");
+				continue;
+			}
+
 			if (StopEnemyCastByJob(enemy, left, lag, out act))
 			{
 				SleepInterruptWatch.NoteLapse(null, $"the job's own stopper went instead, at {enemy.Name.TextValue} ({act?.Name})");
@@ -100,14 +103,15 @@ public partial class CustomRotation
 
 			// The stored locks - its kind resisted, the fight's sleeps reached the limit, a sleep did not stop the action -
 			// hold in the game version that saw them. One from an earlier version is a hypothesis with one try in this one,
-			// and only on a GCD no heal needs (concept 13, "Stufe 4", 4b).
+			// and only on a GCD no heal needs (concept 13, "Stufe 4", 4b). The same for a cast no sleep is proven to stop (A1666).
 			var locks = SleepInterruptWatch.LocksOn(enemy, _sleepTries);
 			var busy = string.Empty;
-			if (locks == LockState.Holds || (locks == LockState.TakenOver && !SleepTryAllowed(out busy)))
+			var isTry = locks == LockState.TakenOver || !SleepInterruptWatch.IsProvenStoppable(enemy);
+			if (locks == LockState.Holds || (isTry && !SleepTryAllowed(out busy)))
 			{
 				SleepInterruptWatch.NoteLapse(enemy, locks == LockState.Holds
 					? "a stored lock holds: its kind resisted, the sleeps in this fight reached its limit, or a sleep did not stop the action"
-					: $"a lock from an earlier game version is tried only on a GCD no heal needs, and {busy}");
+					: $"a cast no sleep is proven to stop is tried only on a GCD no heal needs, and {busy}");
 				continue;
 			}
 
@@ -131,7 +135,8 @@ public partial class CustomRotation
 	/// Concept 23, "Tiefe Gewölbe: Gegnerkontrolle" (A834, A836): in a deep dungeon, a healer or caster whose party two
 	/// or more awake enemies attack puts one that is not fought (the player's target, a party tank's) to sleep - not
 	/// one about to die, not one taking damage over time, not one a sleep cannot reach - so the player fights one at a
-	/// time. Not while a party member is about to die (a healer's GCD is theirs) or Swiftcast stands (kept for raises).
+	/// time. Not while a party member is about to die (a healer's GCD is theirs), Swiftcast stands (kept for raises) or a
+	/// raise takes the Dualcast running (A1605).
 	/// The sleeper is spared by RSR's areas and attacked last; whether its kind sleeps is learned by
 	/// SleepInterruptWatch from the game's answer.
 	/// </summary>
@@ -140,7 +145,7 @@ public partial class CustomRotation
 		act = null;
 		var role = DataCenter.Role;
 		if (!DeepDungeonCrowd.Enabled || !DataCenter.InCombat || role is not (JobRole.Healer or JobRole.RangedMagical)
-			|| Player == null || StatusHelper.PlayerHasStatus(true, StatusID.Swiftcast))
+			|| Player == null || StatusHelper.PlayerHasStatus(true, StatusID.Swiftcast) || RunningSwiftHeldForRaise(false))
 		{
 			return false;
 		}
@@ -160,7 +165,8 @@ public partial class CustomRotation
 		// earlier, a renewal holds shorter than the sleep it replaces. Only while an awake enemy attacks the party; without
 		// one the sleeper is the next target anyway.
 		var lag = SleepInterruptWatch.Lag >= 0f ? SleepInterruptWatch.Lag : Math.Max(0f, TankbusterForecast.RoundTrip);
-		var renewBy = sleep.Info.NeededStatusMargin + lag + DataCenter.DefaultGCDTotal;
+		// Until the status stands, not until the hit: the old sleep has to last that long, and no cast's tail counts here.
+		var renewBy = SleepInterruptWatch.ControlTakesHoldIn(sleep, lag) + SleepInterruptWatch.CastTail + DataCenter.DefaultGCDTotal;
 		IBattleChara? renew = null;
 		var renewLeft = float.MaxValue;
 		if (DeepDungeonCrowd.Sleepers.Count > 0 && AnyAwakeAttacker())

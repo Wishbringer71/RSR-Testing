@@ -325,7 +325,7 @@ internal static unsafe class ReportedDamage
 				return;
 			}
 
-			var job = who.ClassJob.Value.Abbreviation.ExtractText();
+			var job = who.ClassJob.Value.Abbreviation.ToString();
 			if (fatal)
 			{
 				_fatalSince = now;

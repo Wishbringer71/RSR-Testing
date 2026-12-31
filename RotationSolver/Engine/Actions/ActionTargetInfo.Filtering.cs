@@ -68,7 +68,8 @@ public partial struct ActionTargetInfo
 
 		switch (actionType)
 		{
-			case SpecialActionType.MeleeRangedAttack:
+			// An enemy to be taken from a member is taken at any distance (concept 02, A1620).
+			case SpecialActionType.MeleeRangedAttack when type != TargetType.Provoke:
 				{
 					var filtered = new List<IBattleChara>();
 					foreach (var t in battleChara)
@@ -232,6 +233,9 @@ public partial struct ActionTargetInfo
 				TargetType.TheBalance => FindTheBalance(),
 				TargetType.Kardia => FindKardia(),
 				TargetType.Deployment => FindDeploymentTacticsTarget(),
+				// The default type sorts by hitbox and most HP, for enemies. A friendly action without a type of its own or of
+				// its path goes to the member most in danger (concept 07, "Verbündete ohne eigenen Zieltyp", A1636).
+				TargetType.Big when isFriendly && !commandTargeting.HasValue => FindHealTarget(healRatio),
 				_ => isFriendly ? FindFriendly() : FindHostile(),
 			};
 		}
@@ -680,10 +684,13 @@ public partial struct ActionTargetInfo
 			}
 
 			// A member about to die first, then the figures only healing defeats, then everyone else (concept 07, A516):
-			// failing them hits all eight, and a member they curse is helped by nothing but their death.
+			// failing them hits all eight, and a member they curse is helped by nothing but their death. While the healing they
+			// receive is measured to be in time with a GCD to spare, a healer or tank of class 2 comes before them (A1640).
 			if (figures != null)
 			{
-				return CriticalMember(partyMembers, instantHeal) ?? PickFigure(figures, instantHeal);
+				return CriticalMember(partyMembers, instantHeal)
+					?? (HealToDefeat.InTime && Service.Config.HealTargetByDanger ? PressedAmong(partyMembers, instantHeal) : null)
+					?? PickFigure(figures, instantHeal);
 			}
 
 			var result = GeneralHealTarget(partyMembers, instantHeal);
@@ -857,12 +864,18 @@ public partial struct ActionTargetInfo
 				// others, Nascent Flash for one, returned the player here and so was never cast. A protected player stays out
 				// as the role passes keep protected members out: under Superbolide at 1 HP he would come before every member
 				// about to die (concept 07, "Die Rangfolge der Zielwahl").
+				//
+				// With the target chosen by danger, a member of class 2 who stands lower comes before the player: he
+				// takes the next hit, the player does not, unless an area hit is announced (A1607).
 				var player = Player.Object;
 				if (player != null
 					&& player.IsUnprotectedForHealing()
 					&& !player.HealingDoesNothing()
 					&& !ObjectHelper.PlayerIsHeldForDeathTrigger()
-					&& ObjectHelper.GetForecastPlayerHealthRatio(instant) <= Service.Config.HealthSelfRatio)
+					&& ObjectHelper.GetForecastPlayerHealthRatio(instant) <= Service.Config.HealthSelfRatio
+					&& !(Service.Config.HealTargetByDanger && !DataCenter.AreaHitAnnounced
+						&& PressedMember(ranked, out var pressedHealth) != null 
+						&& pressedHealth < ObjectHelper.GetForecastPlayerHealthRatio(instant)))
 				{
 					foreach (var o in objs)
 					{
@@ -900,10 +913,13 @@ public partial struct ActionTargetInfo
 
 		// Classes 2 and 3 of the triage (concept 07), below class 1 and the self short-cut.
 		//
-		// Class 2: a healer or tank under their role threshold who is also being attacked. The
+		// Class 2: a member under his role's threshold who is also being attacked. The
 		// threshold says "low enough", the aggro "and actually taking damage" - without it a tank would
 		// sit in this class for good, since he always wears his stance. Lowest health first, a healer
-		// before a tank at equal health.
+		// before a tank at equal health. While area damage is announced, a member of class 3 who stands lower and has
+		// fewer effective points comes before him: the hit takes the same from both and kills that one first. Measured in
+		// 29 recordings: 17 of 677 unattacked damage dealers at 15 to 30 % died to an announced hit within five seconds, none of
+		// 173 attacked tanks at 30 to 45 %; without a cast bar both died equally often (A1648).
 		//
 		// Class 3: everyone else unprotected. While area damage is announced, fewest effective hit
 		// points first, because a raidwide takes the same number from everybody and a small pool dies
@@ -915,78 +931,20 @@ public partial struct ActionTargetInfo
 		// "is anyone hurt at all" check.
 		static IBattleChara? DangerClassTarget(List<(IBattleChara Obj, bool Unprotected, float Health)> ranked, bool instant)
 		{
-			IBattleChara? pressed = null;
-			var pressedHealth = float.MaxValue;
-			var pressedRole = int.MaxValue;
-			foreach (var r in ranked)
-			{
-				if (!r.Unprotected || !DataCenter.TargetedPartyMembers.Contains(r.Obj.GameObjectId))
-				{
-					continue;
-				}
-
-				var isHealer = r.Obj.IsJobCategory(JobRole.Healer);
-				if (!isHealer && !r.Obj.IsJobCategory(JobRole.Tank))
-				{
-					continue;
-				}
-
-				if (r.Health > (isHealer ? Service.Config.HealthHealerRatio : Service.Config.HealthTankRatio))
-				{
-					continue;
-				}
-
-				var role = isHealer ? 0 : 1;
-				if (pressed == null || r.Health < pressedHealth || (r.Health == pressedHealth && role < pressedRole))
-				{
-					pressed = r.Obj;
-					pressedHealth = r.Health;
-					pressedRole = role;
-				}
-			}
-
-			if (pressed != null)
-			{
-				// The role thresholds differ (tank 0.45, healer 0.40 by default), and they stand in for the damage
-				// rate: the tank takes the hits, the healer stands still. In this class both are being attacked, so
-				// that reason does not hold, and a healer at 42 % lost to a tank at 44 % - against the
-				// triage, the one most likely to die first and a healer before a tank at equal health (concept 07).
-				// A threshold says when a role is low enough to come first, not that a lower member of the other
-				// role must wait: whoever is being attacked and stands as low as the pick or lower joins it (A283).
-				foreach (var r in ranked)
-				{
-					if (!r.Unprotected || r.Health > pressedHealth || !DataCenter.TargetedPartyMembers.Contains(r.Obj.GameObjectId))
-					{
-						continue;
-					}
-
-					var isHealer = r.Obj.IsJobCategory(JobRole.Healer);
-					if (!isHealer && !r.Obj.IsJobCategory(JobRole.Tank))
-					{
-						continue;
-					}
-
-					var role = isHealer ? 0 : 1;
-					if (r.Health < pressedHealth || (r.Health == pressedHealth && role < pressedRole))
-					{
-						pressed = r.Obj;
-						pressedHealth = r.Health;
-						pressedRole = role;
-					}
-				}
-
-				return pressed;
-			}
-
 			var byPoints = DataCenter.AreaHitAnnounced;
-			IBattleChara? rest = null;
-			var restKey = float.MaxValue;
-			var restRole = int.MaxValue;
+			var rest = PressedMember(ranked, out var below);
+			if (rest != null && !byPoints)
+			{
+				return rest;
+			}
+
+			var restKey = rest != null ? rest.GetForecastEffectiveHp(instant) : float.MaxValue;
+			var restRole = rest != null ? TieBreakRank(rest) : int.MaxValue;
 			foreach (var r in ranked)
 			{
 				// Only the hurt: ranked by points, a damage dealer at full health has the smallest pool,
 				// won the class, and the check below then healed nobody while the tank was at half.
-				if (!r.Unprotected || r.Obj.GetHealthRatio() >= 1)
+				if (!r.Unprotected || r.Health >= below || r.Obj.GetHealthRatio() >= 1)
 				{
 					continue;
 				}
@@ -1003,6 +961,42 @@ public partial struct ActionTargetInfo
 
 			rest ??= ranked.Count > 0 ? ranked[0].Obj : null;
 			return rest != null && rest.GetHealthRatio() < 1 ? rest : null;
+		}
+
+		// The member of class 2 who comes first, and his health; null while nobody stands in it: the lowest of those being
+		// attacked, once one of them is under his role's threshold - everyone but a tank under the healer's, as he has no
+		// mitigations of a tank either. A threshold says when a role is low enough to come first, not that a lower member of
+		// another role must wait (concept 07, A283, A1648). Role decides a tie.
+		static IBattleChara? PressedMember(List<(IBattleChara Obj, bool Unprotected, float Health)> ranked, out float pressedHealth)
+		{
+			IBattleChara? pressed = null;
+			pressedHealth = float.MaxValue;
+			var pressedRole = int.MaxValue;
+			var anyLowEnough = false;
+			foreach (var r in ranked)
+			{
+				if (!r.Unprotected || !DataCenter.TargetedPartyMembers.Contains(r.Obj.GameObjectId))
+				{
+					continue;
+				}
+
+				anyLowEnough |= r.Health <= (r.Obj.IsJobCategory(JobRole.Tank) ? Service.Config.HealthTankRatio : Service.Config.HealthHealerRatio);
+				var role = TieBreakRank(r.Obj);
+				if (pressed == null || r.Health < pressedHealth || (r.Health == pressedHealth && role < pressedRole))
+				{
+					pressed = r.Obj;
+					pressedHealth = r.Health;
+					pressedRole = role;
+				}
+			}
+
+			if (!anyLowEnough)
+			{
+				pressedHealth = float.MaxValue;
+				return null;
+			}
+
+			return pressed;
 		}
 
 		// Among equal points, a healer first, then a tank, then everyone else (concept 07).
@@ -1039,6 +1033,21 @@ public partial struct ActionTargetInfo
 			}
 
 			return critical;
+		}
+
+		// The member of class 2 among them who comes first, or null.
+		static IBattleChara? PressedAmong(List<IBattleChara> objs, bool instant)
+		{
+			List<(IBattleChara Obj, bool Unprotected, float Health)> ranked = [];
+			foreach (var o in objs)
+			{
+				if (!o.IsDead && !o.HealingDoesNothing())
+				{
+					ranked.Add((o, o.IsUnprotectedForHealing(), o.GetForecastHealthRatio(instant)));
+				}
+			}
+
+			return PressedMember(ranked, out _);
 		}
 
 		// Which figure only healing defeats is healed first (concept 07, A516): the one tethering a member whom healing no
@@ -1207,8 +1216,10 @@ public partial struct ActionTargetInfo
 			List<IBattleChara> attachedT = [];
 			foreach (var t in battleChara)
 			{
-				// So does a measured cast aimed at a member who is no tank, when it calls for a defence (A540).
-				if (TankbusterHelp.IsTargetToProtect(t) || TankbusterHelp.AimedHitCallsForDefence(t, out _))
+				// So does a measured cast aimed at a member who is no tank, when it calls for a defence (A540), and an attack on
+				// one about to fall whom no heal reaches (A1641).
+				if (TankbusterHelp.IsTargetToProtect(t) || TankbusterHelp.AimedHitCallsForDefence(t, out _)
+					|| TankbusterHelp.OnlyProtectionHelps(t))
 				{
 					attachedT.Add(t);
 				}

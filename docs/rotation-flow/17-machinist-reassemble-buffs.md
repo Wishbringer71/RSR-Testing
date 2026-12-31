@@ -14,6 +14,18 @@ Ziel, oder steht er unter der eigenen Tinktur (`DamageWindowOpen`, Konzept 03, �
 und ist nur ein Gegner in Reichweite, nimmt Reassemble das nächste der vier Werkzeuge, Drill eingeschlossen. Eine Ladung für
 das eigene Trankfenster hält RSR nicht („Die zwei Fälle ohne fremdes Verhalten“).
 
+**Im Rudel vor Stufe 90 nimmt die Fläche es nur, wo sie mehr bringt als das Werkzeug, das es sonst bekäme** (A1603). Reassemble macht jeden
+Treffer der nächsten Waffenfertigkeit sicher kritisch und direkt, hebt also beide gleich; es entscheidet die Potenz aus den Wirktexten:
+- Ab Stufe 76 ist das Air Anchor (660, alle 40 s, öfter als eine Ladung nachkommt), auf Stufe 58 bis 71 Drill (660, alle 20 s): Spread Shot (110 je
+  Gegner) ab sieben, Scattergun (130) ab sechs Gegnern.
+- Auf Stufe 72 bis 75 geht die Ladung von Drill im Rudel in Bioblaster, den Reassemble nicht nutzt, und vor Drill kommt höchstens
+  Clean Shot (270 in der Kombo): dort jede Fläche ab ihrer Gegnerzahl (ab Werk drei, 330).
+- Ab Stufe 90 tragen Chain Saw und Excavator den sicheren Treffer zu allen Gegnern in ihrer Fläche und bleiben vorn.
+*Ohne den Vergleich* galten feste Zahlen (fünf, mit Scattergun vier): bei vier Gegnern 520 statt 660 Potenz, auf Stufe 72 bis 75 dagegen lag
+Reassemble bei drei und vier Gegnern das ganze Rudel über brach. *Verworfen:* Upstreams dritte feste Zahl (7.5.8.36, drei ohne Drill oder mit
+Bioblaster ohne Air Anchor); ihr Gedanke, das verbleibende Werkzeug zu fragen, trägt die Regel. *Preis:* Stirbt das Rudel, bevor Air Anchor
+wiederkommt, fällt Reassemble erst im nächsten; die Ladung geht nicht verloren, solange die Leiste nicht voll ist.
+
 **Sein Auftrag (01.10.2026):** prüfen, „wer alles in der gruppe ist und gruppenbuffs liefern kann, wie häufig diese
 gecasted werden könnten und wie die abklingzeit wäre, und welcher der gerade möglichen gruppenbuffs den größten
 effekt hat … wie optimaler schaden erzielt werden kann vs. den nachteilen eines zurückhaltens."

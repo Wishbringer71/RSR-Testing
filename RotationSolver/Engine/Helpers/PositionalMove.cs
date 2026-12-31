@@ -11,7 +11,8 @@ namespace RotationSolver.Engine.Helpers;
 /// player is not on and True North does not cover it, BossMod's "Automatic movement" with "Goes to specified positional"
 /// walks him into that side - BossMod's pathfinding, danger map, special modes and input handling, no hook of RSR's own.
 /// RSR switches its own preset on only for that window and off when the GCD is pressed or a condition falls, and never
-/// while BossMod's AI steers or another preset is active. The step is short (A1432): at most an eighth of a turn around the
+/// while BossMod's AI steers or another preset is active; a BossMod without presets has its AI switched on for the window
+/// instead (A1614). The step is short (A1432): at most an eighth of a turn around the
 /// target, and without a BossMod module of the fight only over an edge the player already stands at. It judges itself: a
 /// press from a reported place on the side that the game still judges a miss, or an enemy hit the step may have caused,
 /// stops it for that target, a second one for the area.
@@ -27,7 +28,11 @@ internal static class PositionalMove
 		+ "\"BossMod.Autorotation.MiscAI.NormalMovement\":[{\"Track\":\"Destination\",\"Option\":\"Pathfind\"}],"
 		+ "\"" + PositionalModule + "\":[{\"Track\":\"EdgeBuffer\",\"Option\":\"Small\"}]}}";
 
-	// The buffer of "Small" and one cell of BossMod's map (ArenaBounds, 0.5 y): where the last step into the other side ends.
+	// How far inside the side "Small" ends the step.
+	private const float EdgeBuffer = 0.5f;
+
+	// The buffer and one cell of BossMod's map, as wide as the buffer (ArenaBounds): where the last step into the other side
+	// ends.
 	private const float EdgeReach = 1f;
 
 	private static bool _created, _refused, _active, _leftoverChecked;
@@ -46,6 +51,9 @@ internal static class PositionalMove
 	private static Vector3? _closedAt;
 	private static DateTime _closedTime;
 	private static bool _ownKeys;
+
+	// How far he came from the place the window opened at.
+	private static float _walked;
 
 	// The window that ended with its GCD pressed, judged when the game's answer arrives (PositionalWatch.Landed).
 	private static uint _judgeAction;
@@ -118,7 +126,7 @@ internal static class PositionalMove
 			return;
 		}
 
-		var name = action.Name.ExtractText();
+		var name = action.Name.ToString();
 		if (marked || HitsOldPlaceToo(set, action))
 		{
 			DefenseTrace.Line($"positional move: {name} hit you, it would have at the old place too - not counted");
@@ -204,14 +212,15 @@ internal static class PositionalMove
 			: _stoppedTargets.Contains(target.GameObjectId) ? "a failure at this target"
 			: TurnsWithPlayer(target, player) ? "the target turns with you"
 			: !BMRInfo_IPCSubscriber.IsEnabled ? "BossMod is not running"
-			: !BossModIpc.HasPresets ? "BossMod has no presets any more, its own AI only"
 			: _refused ? "BossMod refused the preset"
 			: DeathCounterMove.Active ? "a death counter runs"
 			: BossModMove.AiWalks() ? "BossMod's AI walks you in this fight"
 			: GazeWatch.AnyPending() ? "a gaze is due"
 			: FacingHold.Pending() ? "a forced march is due"
 			: BossModMove.ForeignPreset() is { } other ? $"your BossMod preset {other} is active"
-			: TooFar(target, player, side);
+			: BossModMove.MovementPaused ? "BossMod's movement is paused"
+			: Svc.Targets.Target?.GameObjectId != target.GameObjectId ? "the weaponskill goes at another enemy than your target"
+			: TooFar(target, player, side, keep);
 		if (why.Length > 0)
 		{
 			TraceWhyNot(why);
@@ -222,8 +231,10 @@ internal static class PositionalMove
 	}
 
 	// Concept 02, "Höchstweg" and "Ohne laufendes BossMod-Modul" (A1432): the edge of the needed side is the nearest one, or
-	// the player would be led around the target; without a module BossMod's map only knows areas with a cast bar.
-	private static string TooFar(IBattleChara target, IGameObject player, EnemyPositional side)
+	// the player would be led around the target; without a module BossMod's map only knows areas with a cast bar. "Nur ein
+	// Schritt, der ankommt" (A1613): a step that is not over when RSR decides on True North, or when the server last hears
+	// of the place before the GCD, moves the player for nothing; a step that runs already is not taken back.
+	private static string TooFar(IBattleChara target, IGameObject player, EnemyPositional side, bool keep)
 	{
 		if (PositionalWatch.MarginTo(target, side) is not { } margin || margin >= 0f)
 		{
@@ -236,8 +247,14 @@ internal static class PositionalMove
 		}
 
 		var toEdge = Flat(player.Position - target.Position) * MathF.Sin(-margin);
-		return DataCenter.BMRHasActiveModule || toEdge <= EdgeReach ? string.Empty
-			: "no BossMod module runs and you do not stand at the edge";
+		if (!DataCenter.BMRHasActiveModule && toEdge > EdgeReach)
+		{
+			return "no BossMod module runs and you do not stand at the edge";
+		}
+
+		var due = MathF.Max(PositionalWatch.ReportStep, CustomRotation.TrueNorthDue);
+		return !keep && KillOrder.OwnSpeed is > 0f and var speed && (toEdge + EdgeBuffer) / speed > DataCenter.DefaultGCDRemain - due
+			? "the step would come too late for the GCD" : string.Empty;
 	}
 
 	private static bool TurnsWithPlayer(IBattleChara target, IGameObject player)
@@ -248,7 +265,7 @@ internal static class PositionalMove
 
 	private static void Open(Window window)
 	{
-		if (!_created)
+		if (BossModIpc.HasPresets && !_created)
 		{
 			// Without BossMod's preset interface (an older BossMod) nothing is decided; it is asked again next time.
 			if (BMRInfo_IPCSubscriber.PresetsCreate?.Invoke(PresetJson, true) is not { } created)
@@ -271,10 +288,17 @@ internal static class PositionalMove
 			return;
 		}
 
-		if (BMRInfo_IPCSubscriber.PresetsAddTransientStrategy?.Invoke(PresetName, PositionalModule, "Positional", window.Side.ToString()) != true
-			|| (!_active && BMRInfo_IPCSubscriber.PresetsSetActive?.Invoke(PresetName) != true))
+		if (!Walks(window.Side))
 		{
+			// Without presets a refusal takes the AI back and stands until BossMod names its settings otherwise; asked every
+			// frame, each time setting and clearing the others, it would also fill the trace.
+			Close("BossMod did not take the side");
 			TraceWhyNot("BossMod did not take the side");
+			if (!BossModIpc.HasPresets)
+			{
+				_ = _stoppedTargets.Add(window.Target);
+			}
+
 			return;
 		}
 
@@ -289,6 +313,19 @@ internal static class PositionalMove
 		DefenseTrace.Line($"positional move: BossMod walks you to the {window.Side.ToString().ToLowerInvariant()} for {window.Name}");
 	}
 
+	// Without presets the AI walks in the mode that only goes to the side: no dodging, no following, no target of its own.
+	private static bool Walks(EnemyPositional side)
+	{
+		if (!BossModIpc.HasPresets)
+		{
+			return BossModMove.TakeAi(PresetName, [("MovementMode", "PositionalOnly"), ("FollowRSRDesiredPositional", "false"), ("DesiredPositional", side.ToString())],
+				[("AllowActions", "false")]);
+		}
+
+		return BMRInfo_IPCSubscriber.PresetsAddTransientStrategy?.Invoke(PresetName, PositionalModule, "Positional", side.ToString()) == true
+			&& (_active || BMRInfo_IPCSubscriber.PresetsSetActive?.Invoke(PresetName) == true);
+	}
+
 	private static void Close(string why)
 	{
 		if (!_active)
@@ -297,7 +334,8 @@ internal static class PositionalMove
 		}
 
 		_active = false;
-		(_closedAt, _closedTime, _ownKeys) = (Player.Object?.Position, DateTime.Now, false);
+		(_closedAt, _closedTime, _ownKeys) = (Player.Object?.Position, DateTime.UtcNow, false);
+		_walked = _closedAt is { } at ? Flat(at - _windowFrom) : 0f;
 		BossModMove.Clear(PresetName, "positional move");
 
 		// Pressed: the next GCD is another one now; its answer judges the move.
@@ -322,10 +360,10 @@ internal static class PositionalMove
 		{
 			_closedAt = null;
 		}
-		else if ((DateTime.Now - _closedTime).TotalSeconds >= PositionalWatch.ReportStep)
+		else if ((DateTime.UtcNow - _closedTime).TotalSeconds >= PositionalWatch.ReportStep)
 		{
 			_closedAt = null;
-			DefenseTrace.Line($"positional move: {Flat(player.Position - from):F1} y further after the window, your own keys {(_ownKeys ? "yes" : "no")}");
+			DefenseTrace.Line($"positional move: {Flat(player.Position - from):F1} y further after the window, your own keys {(_ownKeys ? "yes" : "no")}, {_walked:F1} y in it");
 		}
 	}
 

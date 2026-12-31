@@ -182,8 +182,8 @@ public partial class BeastmasterRotation
 		var texts = new Dictionary<ushort, string>();
 		foreach (var row in sheet)
 		{
-			var text = row.Unknown3.ExtractText();
-			var name = row.Unknown2.ExtractText();
+			var text = row.Unknown3.ToString();
+			var name = row.Unknown2.ToString();
 			var id = (ushort)row.RowId;
 			texts[id] = text;
 			if (HealsShare.Match(text) is { Success: true } heal && Share(heal, out var healed))
@@ -435,7 +435,7 @@ public partial class BeastmasterRotation
 	{
 		if (!_statusNames.TryGetValue(statusId, out var name))
 		{
-			name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English)?.GetRowOrDefault(statusId)?.Name.ExtractText()
+			name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English)?.GetRowOrDefault(statusId)?.Name.ToString()
 				?? string.Empty;
 			_statusNames[statusId] = name;
 		}
@@ -536,7 +536,7 @@ public partial class BeastmasterRotation
 			{
 				_crucibleItemUsed = (-1, 0, DateTime.MinValue, 0, false);
 			}
-			else if ((DateTime.Now - _crucibleItemUsed.At).TotalSeconds < DataCenter.DefaultGCDTotal)
+			else if ((DateTime.UtcNow - _crucibleItemUsed.At).TotalSeconds < DataCenter.DefaultGCDTotal)
 			{
 				return;
 			}
@@ -882,7 +882,7 @@ public partial class BeastmasterRotation
 		var item = CrucibleItems[used];
 		if (item.Kind == CrucibleItemKind.Convert)
 		{
-			_tomeUntil = DateTime.Now.AddSeconds(item.Duration);
+			_tomeUntil = DateTime.UtcNow.AddSeconds(item.Duration);
 			CrucibleBoard.TomeUsed(item.ToMagic, item.Duration);
 		}
 
@@ -893,7 +893,7 @@ public partial class BeastmasterRotation
 
 		var endHeal = item.Kind == CrucibleItemKind.Heal && InCombat && CrucibleBoard.IsFinalFight
 			&& FinalFightEndsWithin(HeldCount(crucible, CrucibleItemKind.Heal));
-		_crucibleItemUsed = (slot, used, DateTime.Now, covers, endHeal);
+		_crucibleItemUsed = (slot, used, DateTime.UtcNow, covers, endHeal);
 		DefenseTrace.Line($"crucible item: {item.Name} {why}");
 	}
 
@@ -1119,9 +1119,9 @@ public partial class BeastmasterRotation
 
 			if (!_ailmentUnderRemedySince.TryGetValue(ailment, out var since))
 			{
-				_ailmentUnderRemedySince[ailment] = DateTime.Now;
+				_ailmentUnderRemedySince[ailment] = DateTime.UtcNow;
 			}
-			else if ((DateTime.Now - since).TotalSeconds > DataCenter.DefaultGCDTotal && _notCuredByRemedy.Add(ailment))
+			else if ((DateTime.UtcNow - since).TotalSeconds > DataCenter.DefaultGCDTotal && _notCuredByRemedy.Add(ailment))
 			{
 				DefenseTrace.Line($"crucible item: {StatusName(ailment)} stayed under Auto-remedy - the Beast Remedy Kit is not "
 					+ "used against it again");
@@ -1554,7 +1554,7 @@ public partial class BeastmasterRotation
 			if (id != 0)
 			{
 				names.Add(CrucibleItems.TryGetValue(id, out var item) ? item.Name
-					: sheet?.GetRowOrDefault(id)?.Unknown2.ExtractText() ?? $"item {id}");
+					: sheet?.GetRowOrDefault(id)?.Unknown2.ToString() ?? $"item {id}");
 			}
 		}
 
@@ -1706,7 +1706,7 @@ public partial class BeastmasterRotation
 	// A678: until when the tome RSR took stands - one at a time.
 	private static DateTime _tomeUntil = DateTime.MinValue;
 
-	private static bool TomeStands => DateTime.Now < _tomeUntil;
+	private static bool TomeStands => DateTime.UtcNow < _tomeUntil;
 
 	private static readonly Dictionary<uint, float> _itemPotencyOfAction = [];
 
@@ -1722,7 +1722,7 @@ public partial class BeastmasterRotation
 		}
 
 		var potency = 0f;
-		var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(ClientLanguage.English)?.GetRowOrDefault(actionId)?.Name.ExtractText();
+		var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(ClientLanguage.English)?.GetRowOrDefault(actionId)?.Name.ToString();
 		if (!string.IsNullOrEmpty(name))
 		{
 			foreach (var item in CrucibleItems.Values)
@@ -2011,7 +2011,7 @@ public partial class BeastmasterRotation
 
 		// Weighed only once the fight's dip and the ways are known; until then not planned, and asked again at most once a GCD
 		// (A832: the search allocates, and this runs in every frame an enemy attacks him).
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (battle == 0 || held == 0 || (now - _protectionPlanAsked).TotalSeconds < DataCenter.DefaultGCDTotal
 			|| Player is not { MaxHp: > 0 } player || WeightOf(battle, CrucibleBoard.FightEntryHp ?? player.CurrentHp / (float)player.MaxHp) is not { } here)
 		{
@@ -2167,7 +2167,7 @@ public partial class BeastmasterRotation
 	internal static void FollowReraise()
 	{
 		var player = Player;
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var watching = DataCenter.IsInCrucible && player != null && !CrucibleBoard.FinalFightOver;
 		var stands = DataCenter.IsInCrucible && player != null && PlayerHasStatusNamed(player, "Reraise");
 		if (!watching || _reraiseRun != CrucibleBoard.Run || (now - _reraiseWatched).TotalSeconds > DataCenter.DefaultGCDTotal)

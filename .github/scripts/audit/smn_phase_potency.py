@@ -121,18 +121,27 @@ def pot(name):
 
 
 # --- phases --------------------------------------------------------------
-# A demi window holds DEMI_DURATION / GCD casts.  Whether the summon itself
-# eats one of those slots is not in the tooltip: the text of
-# all three demi summons says the action "does not share a recast timer with
-# any other actions" and, unlike Slipstream, does not add the sentence that
-# applies its recast to every other spell, which reads as off-GCD; but
-# RotationSolver dispatches the summons from GeneralGCD, and the Action sheet
-# lists the GCD group as their additional cooldown group.  The report takes them
-# as a GCD.
+# The summon costs a GCD (the Action sheet lists the GCD group as its additional
+# cooldown group) and the 15 s start with it, so the demi casts begin one GCD
+# later and the last one may begin on the 15th second.  Measured in 62 fights of
+# the public rankings (FFLogs, seven bosses, 30.12.2026): six casts in 519 of 542
+# demis, the first 2.5 s and the last 14.9 s behind the summon (median, at most
+# 15.0).  A demi therefore holds the GCD for the summon and its casts, 17.5 s at
+# a 2.50 s GCD, not for 15 s.
+
+def demi_casts(gcd=GCD):
+    """Casts of a demi behind its summon."""
+    return int(DEMI_DURATION / gcd + 1e-6)
+
+
+def demi_slots(gcd=GCD):
+    """GCDs a demi holds, the summon included."""
+    return demi_casts(gcd) + 1
+
 
 def demi_window(filler, pet, flow, enkindle, summon_costs_gcd):
-    slots = int(round(DEMI_DURATION / GCD))
-    casts = slots - 1 if summon_costs_gcd else slots
+    casts = demi_casts()
+    slots = casts + 1 if summon_costs_gcd else casts
     total = casts * pot(filler) + casts * pot(pet) + pot(flow) + pot(enkindle)
     return {'gcds': slots, 'casts': casts, 'potency': total}
 
@@ -214,7 +223,7 @@ def primal_sequence(order):
 # of a summon whenever they can (GeneralGCD: UsePrimalFollowUps before SummonPrimals), so the block only acts while
 # one is held back: by movement, or by the Crimson Cyclone distance kept from a safe position. Movement and distance
 # are assumptions of the case, not measured; Ruin IV is taken as still available for the block (its one instant).
-ROUND_AFTER_DEMI = 60.0 - DEMI_DURATION
+ROUND_AFTER_DEMI = 60.0 - demi_slots() * GCD
 
 
 def run_timeline(steps, budget):
@@ -289,8 +298,14 @@ def ifrit_ahead_case(log=LOG_20261026):
     return gain, cost, gain - cost
 
 
+# Where the buff begins against the summon GCD: woven behind it, before the first
+# demi cast, or in the slot ahead of it.
+BEHIND_SUMMON = WEAVE_DELAY
+AHEAD_OF_SUMMON = -WEAVE_DELAY
+
+
 def tail_window(order, gcd=GCD, swiftcast=False, after_demi=True, blocks=None,
-                unknown_cast='instant'):
+                unknown_cast='instant', buff_at=BEHIND_SUMMON):
     """Everything that still snapshots inside Searing Light after the demi.
 
     The swiftcast argument is a comparison, not a recommendation: this fork's
@@ -298,17 +313,14 @@ def tail_window(order, gcd=GCD, swiftcast=False, after_demi=True, blocks=None,
     the branch that makes a cast instant is there to show what the cast time
     costs, not to propose paying for it.
 
-    The demi holds the GCD from the pull until its 15 s are up; the buff runs
-    20 s from the same moment, which is the assumption this makes -- Searing
-    Light is woven into the summon, not cast seconds later.  From there the
-    primal blocks take over, one action per gcd, and an action counts only if
-    it snapshots strictly before the buff ends.
+    The summon holds the GCD at 0 s, its demi casts follow, and the buff runs
+    20 s from buff_at.  From there the primal blocks take over, one action per
+    gcd, and an action counts only if it snapshots strictly before the buff ends.
+    Outside a demi the buff begins with the block.
     """
-    demi_casts = 0
-    if after_demi:
-        while demi_casts * gcd < DEMI_DURATION:
-            demi_casts += 1
-    t = demi_casts * gcd
+    slots = demi_slots(gcd) if after_demi else 0
+    ends = SEARING_LIGHT + (buff_at if after_demi else 0.0)
+    t = slots * gcd
 
     hits = []
     unknown = []
@@ -318,10 +330,10 @@ def tail_window(order, gcd=GCD, swiftcast=False, after_demi=True, blocks=None,
         for name, costs_gcd in block:
             if not costs_gcd:
                 # Woven behind the GCD that granted it; without that GCD there is nothing to weave.
-                if began is not None and began + WEAVE_DELAY < SEARING_LIGHT:
+                if began is not None and began + WEAVE_DELAY < ends - 1e-9:
                     hits.append((name, began + WEAVE_DELAY, pot(name)))
                 continue
-            if t >= SEARING_LIGHT:
+            if t >= ends:
                 break
             cast = cast_time(name)
             if cast is None:
@@ -332,13 +344,13 @@ def tail_window(order, gcd=GCD, swiftcast=False, after_demi=True, blocks=None,
                 cast = 0.0 if unknown_cast == 'instant' else gcd
             elif swiftcast and cast > 0.0:
                 cast = 0.0
-            if t + cast < SEARING_LIGHT:
+            if t + cast < ends:
                 hits.append((name, t + cast, pot(name)))
             began = t + cast
             t += recast(name, gcd)
-        if t >= SEARING_LIGHT:
+        if t >= ends:
             break
-    return {'demi_casts': demi_casts, 'start': demi_casts * gcd,
+    return {'slots': slots, 'start': slots * gcd, 'ends': ends,
             'hits': hits, 'potency': sum(p for _, _, p in hits),
             'unknown_cast': unknown}
 
@@ -392,11 +404,10 @@ def cycle_potency(summon_costs_gcd):
     per_round = phases['Solar Bahamut']['potency']
     second = phases['Bahamut']['potency']
     primal = sum(block_potency(b) for b in PRIMAL_BLOCKS.values())
-    gcds_per_round = int(round(60.0 / GCD))
-    demi_slots = int(round(DEMI_DURATION / GCD))
     primal_time = sum(block_time(b) for b in PRIMAL_BLOCKS.values())
-    spare = 60.0 - DEMI_DURATION - primal_time
-    filler = max(int(spare // GCD), 0) * pot('Ruin III')
+    # What is left of a round goes to the filler; a round that ends between two GCDs hands the rest to the next one.
+    spare = ROUND_AFTER_DEMI - primal_time
+    filler = max(spare / GCD, 0.0) * pot('Ruin III')
     return per_round + second + 2 * primal + 2 * filler
 
 
@@ -404,9 +415,8 @@ def cycle_potency(summon_costs_gcd):
 
 def report():
     for summon_costs_gcd in (True,):
-        label = ('summon off the GCD (6 filler casts per demi)'
-                 if not summon_costs_gcd
-                 else 'summon on the GCD (5 filler casts per demi)')
+        label = '%s the GCD (%d filler casts per demi)' % (
+            'summon on' if summon_costs_gcd else 'summon off', demi_casts())
         print('== %s ==' % label)
         phases = demi_phases(summon_costs_gcd)
         ref = phases['Solar Bahamut']['potency']
@@ -415,7 +425,7 @@ def report():
                   for n, b in PRIMAL_BLOCKS.items()}
         primal_total = sum(p for p, _ in blocks.values())
         primal_gcds = sum(g for _, g in blocks.values())
-        window_slots = int(round(DEMI_DURATION / GCD))
+        window_slots = demi_slots()
         primal_window = primal_total / primal_gcds * window_slots
 
         print('  phase                potency   per GCD   vs Solar   vs primal window')
@@ -425,7 +435,7 @@ def report():
                      100.0 * d['potency'] / ref,
                      d['potency'] / primal_window))
         print('  %-18s %8.0f %9.0f %9.0f%% %14.2fx'
-              % ('primal (%d s avg)' % DEMI_DURATION, primal_window,
+              % ('primal (%.1f s avg)' % (window_slots * GCD), primal_window,
                  primal_total / primal_gcds,
                  100.0 * primal_window / ref, 1.0))
         print()
@@ -487,11 +497,11 @@ def report():
                 continue
             note = ' (Swiftcast on the cast)' if swiftcast else ''
             first = tail_window(('Ifrit', 'Titan', 'Garuda'), gcd, swiftcast)
-            print('  GCD %.2f s%s: the demi takes %d casts and gives the GCD '
-                  'back at %.2f s,' % (gcd, note, first['demi_casts'],
+            print('  GCD %.2f s%s: the demi takes %d GCDs and gives the GCD '
+                  'back at %.2f s,' % (gcd, note, first['slots'],
                                        first['start']))
             print('  leaving %.2f s of the %.0f s buff.'
-                  % (SEARING_LIGHT - first['start'], SEARING_LIGHT))
+                  % (first['ends'] - first['start'], SEARING_LIGHT))
             for lead in ('Ifrit', 'Titan', 'Garuda'):
                 order = tuple([lead] + [x for x in ('Ifrit', 'Titan', 'Garuda')
                                         if x != lead])
@@ -504,6 +514,10 @@ def report():
                           'not established: %s' % ', '.join(w['unknown_cast']))
             print()
 
+    for lead in ('Ifrit', 'Titan', 'Garuda'):
+        order = tuple([lead] + [x for x in ('Ifrit', 'Titan', 'Garuda') if x != lead])
+        print('    %-7s first, buff in the slot ahead of the summon: %d potency, behind it: %d'
+              % (lead, tail_window(order, buff_at=AHEAD_OF_SUMMON)['potency'], tail_window(order)['potency']))
     rites = tail_window(('Garuda', 'Titan', 'Ifrit'), blocks=PRIMAL_BLOCKS_RITES_FIRST)
     print('    Garuda  first, two rites ahead of Slipstream, GCD 2.50 s: %d potency' % rites['potency'])
     print()
@@ -543,8 +557,8 @@ def report():
     print()
 
     # What RotationSolver additionally parks in the Solar Bahamut window.
-    # SMN_Reborn.cs holds Necrotize and Fester behind "inSolarUnique &&
-    # HasSearingLight", and Searing Flash only exists because Searing Light
+    # SMN_Reborn.cs holds Necrotize and Fester for a running Searing Light, and
+    # Searing Flash only exists because Searing Light
     # granted Ruby's Glimmer, so none of this survives a comparison that
     # switches Searing Light off. Four Necrotizes: the two of the odd-minute
     # Energy Drain wait for this window (aetherflowWaitsForBurst, A375), then
@@ -594,14 +608,14 @@ def self_test():
             if name not in POTENCY:
                 raise AssertionError('%s has no potency entry' % name)
 
-    # the GCD budget has to add up: a 60 s round holds 24 GCDs, of which the
-    # demi window takes 6 and the three primal blocks 16
-    gcds_per_round = int(round(60.0 / GCD))
-    demi_slots = int(round(DEMI_DURATION / GCD))
+    # the GCD budget has to add up: summon, six demi casts and the three primal
+    # blocks fit a 60 s round, and less than two fillers are left over
     primal_time = sum(block_time(b) for b in PRIMAL_BLOCKS.values())
-    if DEMI_DURATION + primal_time > 60.0:
-        raise AssertionError('phase model overbooks the 60 s round: %.1f + %.1f > 60'
-                             % (DEMI_DURATION, primal_time))
+    if not 0.0 <= ROUND_AFTER_DEMI - primal_time < 2 * GCD:
+        raise AssertionError('phase model misses the 60 s round: %.1f s are left for the fillers'
+                             % (ROUND_AFTER_DEMI - primal_time))
+    if (demi_casts(2.5), demi_casts(2.35), demi_casts(2.1)) != (6, 6, 7):
+        raise AssertionError('the demi does not hold the casts that begin within its 15 s')
 
     # reordering must not change the raw potency of a cycle -- if it did, the
     # buff-coverage argument below would be measuring the wrong thing
@@ -627,6 +641,8 @@ def self_test():
     expect = pot('Inferno') + pot('Crimson Cyclone')
     if tail_window(('Ifrit', 'Titan', 'Garuda'))['potency'] != expect:
         raise AssertionError('the tail did not match the Ifrit opening')
+    if tail_window(('Ifrit', 'Titan', 'Garuda'), buff_at=AHEAD_OF_SUMMON)['potency'] != pot('Inferno'):
+        raise AssertionError('a buff ahead of the summon did not lose the second GCD of the tail')
 
     # every Topaz Rite grants a Mountain Buster of its own: four a block, and in
     # the tail exactly as many as rites fit - neither the one after a rite that
@@ -634,7 +650,7 @@ def self_test():
     if [n for n, _ in PRIMAL_BLOCKS['Titan']].count('Mountain Buster') != 4 or block_potency(PRIMAL_BLOCKS['Titan']) != 2800:
         raise AssertionError('the Titan block does not carry a Mountain Buster per Topaz Rite')
     for free in (False, True):
-        names = [n for n, _, _ in tail_window(('Titan', 'Garuda', 'Ifrit'), after_demi=not free)['hits']]
+        names = [n for n, _, _ in tail_window(('Titan', 'Garuda', 'Ifrit'), 2.4, after_demi=not free)['hits']]
         if names.count('Mountain Buster') != names.count('Topaz Rite') or 'Mountain Buster' not in names:
             raise AssertionError('the abilities of the Titan block do not follow its rites')
 
@@ -657,8 +673,8 @@ def self_test():
     # the rites ahead of Slipstream: the same block, more of it inside the buff
     rites = tail_window(('Garuda', 'Titan', 'Ifrit'), blocks=PRIMAL_BLOCKS_RITES_FIRST)['potency']
     if block_potency(PRIMAL_BLOCKS_RITES_FIRST['Garuda']) != block_potency(PRIMAL_BLOCKS['Garuda']) \
-            or rites != pot('Aerial Blast') + 2 * pot('Emerald Rite'):
-        raise AssertionError('two rites ahead of Slipstream did not land in the buff')
+            or rites != pot('Aerial Blast') + pot('Emerald Rite') or rites <= plain['potency']:
+        raise AssertionError('the rite ahead of Slipstream did not land in the buff')
 
     # an action of unproven cast time must be named when it reaches the window,
     # so that a silent zero cannot pass for a measured one

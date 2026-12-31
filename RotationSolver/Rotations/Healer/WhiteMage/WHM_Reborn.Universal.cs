@@ -4,16 +4,36 @@ namespace RotationSolver.Rotations.Healer.WhiteMage;
 
 public sealed partial class WHM_Reborn : WhiteMageRotation
 {
-	/// <summary>A raise is pending with Swiftcast up for it, so no GCD method spends the cast - only while the raise takes
-	/// the running Swiftcast; otherwise the next spell spends it, and it does not run out unused (A504).</summary>
-	private bool SwiftRaisePending =>
-		(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) && SwiftLogic && MergedStatus.HasFlag(AutoStatus.Raise)
-		&& RunningSwiftGoesToRaise;
+	protected override bool ProtectiveAbility(IAction nextGCD, out IAction? act)
+	{
+		// The bell into a series already hitting, or just before its first hit when a cast announces it: every further
+		// hit of it triggers the bell (A349, A365).
+		// Only into a series heavy enough to take the party under the area threshold (concept 08, "Die Menge der Serie").
+		if (LiturgyOnSeries && LiturgyTriggersLeft > 0
+			&& LiturgyOfTheBellPvE.CanUse(out act, skipAoeCheck: true) && HitSeries.CallsForPartyHeal(out var why))
+		{
+			DefenseTrace.Decision($"bell into a hit series, {why}", act);
+			return true;
+		}
+
+		return base.ProtectiveAbility(nextGCD, out act);
+	}
+
+	protected override bool BurstMedicineWindow => HasPresenceOfMind || (!Presses(PresenceOfMindPvE) && GroupBurstWindow);
+
+	/// <summary>No GCD method spends the Swiftcast kept for a raise, while the option for it is on.</summary>
+	private bool SwiftRaisePending => SwiftLogic && RunningSwiftKeptForRaise;
 
 	/// <summary>The target falls before Presence of Mind is back, so no window comes that Afflatus Misery could wait for
 	/// (concept 01, "Afflatus Misery am Ende eines Kampfs", A1298). False while no time to kill is measured.</summary>
 	private bool NoBurstWindowLeft =>
 		HostileTarget is { } target && target.GetTTK() < PresenceOfMindPvE.Cooldown.RecastTimeRemainOneCharge;
+
+	/// <summary>Thin Air for the raise that follows: where it costs the raise no time, or where the MP do not pay for this
+	/// raise and another one - then the charge is worth the animation lock the raise comes later by (concept 11, "Thin Air vor
+	/// der Wiederbelebung, wo es ihr keine Zeit nimmt", A1617).</summary>
+	private bool ThinAirAheadOfRaise(IAction nextGCD) =>
+		!RaiseYieldsTo(nextGCD) && (LeavesRaiseItsTime(ThinAirPvE) || CurrentMp < RaisePvE.Info.MPNeed + ActionBasicInfo.RaiseReserve(RaisePvE));
 
 	[RotationDesc(ActionID.AetherialShiftPvE)]
 	protected override bool MoveForwardAbility(IAction nextGCD, out IAction? act)
@@ -160,7 +180,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	// the trace of 16.10.2026 holds about ten such lines a second, over half the file (A297).
 	private void TraceStretch(string outcome)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var kind = StretchFigures.Replace(outcome, "#");
 		if (kind == _lastStretchTrace && (now - _lastStretchTraceAt).TotalSeconds < DataCenter.DefaultGCDTotal)
 		{

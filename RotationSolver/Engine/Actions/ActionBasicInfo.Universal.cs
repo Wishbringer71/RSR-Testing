@@ -14,7 +14,11 @@ public readonly partial struct ActionBasicInfo
 	/// when the GCD rolls, so the time left on it counts; the cast time is the adjusted one, zero under
 	/// Swiftcast or Dualcast.
 	/// </summary>
-	public readonly float NeededStatusMargin => CastTime + (IsRealGCD ? DataCenter.DefaultGCDRemain : 0f);
+	public readonly float NeededStatusMargin => (NeedsInstantCast ? 0f : CastTime) + (IsRealGCD ? DataCenter.DefaultGCDRemain : 0f);
+
+	// Whether the action needs one of the statuses that take its cast time away (Verraise): with it there is no cast to
+	// outlast, and Swiftcast's 10 s would never cover the 10 s cast (concept 11, A1630).
+	private readonly bool NeedsInstantCast => ReferenceEquals(_action.Setting.StatusNeed, StatusHelper.SwiftcastStatus);
 
 	/// <summary>
 	/// Whether a cast of this action could begin now as far as its cast time decides: the player is not walking without the
@@ -140,7 +144,7 @@ public readonly partial struct ActionBasicInfo
 	/// </summary>
 	internal static bool CastStartBlockedNow(bool skipCastingCheck)
 		=> DataCenter.SpecialType == SpecialCommandType.NoCasting
-			|| (DateTime.Now > DataCenter.KnockbackStart && DateTime.Now < DataCenter.KnockbackFinished)
+			|| (DateTime.UtcNow > DataCenter.KnockbackStart && DateTime.UtcNow < DataCenter.KnockbackFinished)
 			|| (DataCenter.NoPoslock && (DataCenter.IsMoving || DataCenter.BMRMoveRequested) && !skipCastingCheck)
 			|| DataCenter.BMRForceCancelCast || DataCenter.BMRForceCancelCastAI || DataCenter.BMRIsMoving
 			|| DeathCounterMove.HoldsCasts;
@@ -224,7 +228,7 @@ public readonly partial struct ActionBasicInfo
 	// One line per hold: the next one for this action only after the time the hold lasts at most.
 	private void TraceHold(string line, float seconds)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (!_downtimeHoldTracedUntil.TryGetValue(AdjustedID, out var until) || now > until)
 		{
 			_downtimeHoldTracedUntil[AdjustedID] = now.AddSeconds(seconds);
@@ -253,24 +257,35 @@ public readonly partial struct ActionBasicInfo
 	// trace until the next fight, so a teleport into a city after a hold outside showed no sanctuary line.
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<(uint Id, bool Danger), bool> _outOfCombatHealTraced = new();
 
+	// The pull upkeep asked for in this frame: a heal over time or a barrier on the tank walking into a pack.
+	private static (uint Id, long Frame) _pullUpkeep;
+
+	/// <summary>
+	/// Lets this action pass the out-of-combat hold for the running frame. Only the healers' pull upkeep asks for it, after
+	/// its own conditions - enemies around the tank, MP above the raise's reserve - are met: it costs no cooldown and no
+	/// gauge, and its barrier is meant for the first hit (concept 02, "Eine Regel für alle Heiler", A1651).
+	/// </summary>
+	internal readonly void PullUpkeepDue() => _pullUpkeep = (AdjustedID, DataCenter.Frame);
+
 	/// <summary>
 	/// Concept 07, "Heilung außerhalb des Kampfes" (A915, A1010): out of combat the natural regeneration gives 10 % of max HP per tick, so whatever heals or protects waits
 	/// for the fight - where enemies can attack, in a duty or the open world, but a heal over time cast as a GCD without a
 	/// recast of its own and paid with MP or nothing, and a barrier or less damage taken while a countdown runs (before the
 	/// pull); in a sanctuary (a city, an inn, a residential area: no enemy attacks there) everything. Not while a member
-	/// carries damage over time or Doom, not in the Crucible, where the familiars carry their losses, and never for an
+	/// carries damage over time or Doom, and where a status turns the regeneration off not for a heal that is a GCD without a
+	/// recast of its own and costs MP (A1647), nor the pull upkeep on the tank (<see cref="PullUpkeepDue"/>); not in the Crucible, where the familiars carry their losses, and never for an
 	/// action that deals damage.
 	/// </summary>
 	private bool OutOfCombatHealHeld()
 	{
-		if (DataCenter.InCombat)
+		if (DataCenter.PartyFights)
 		{
 			_outOfCombatHealTraced.Clear();
 			return false;
 		}
 
 		var care = ActionTooltip.CareOf(AdjustedID);
-		if (DataCenter.IsPvP || DataCenter.IsInCrucible || DotOnParty.AnyDot || care == ActionTooltip.CareKind.None
+		if (DataCenter.IsPvP || DataCenter.IsInCrucible || DotOnParty.AnyDot || _pullUpkeep == (AdjustedID, DataCenter.Frame) || care == ActionTooltip.CareKind.None
 			|| ActionTooltip.TryStatedPotency(AdjustedID, out _))
 		{
 			return false;
@@ -278,8 +293,10 @@ public readonly partial struct ActionBasicInfo
 
 		var danger = !InSanctuary();
 		var plainHealOverTime = danger && IsGeneralGCD && (MPNeed > 0 || _action.Action.PrimaryCostValue == 0) && GrantsHealOverTime();
+		// Nothing fills the party up between two fights there; a cooldown or a gauge would be missing in the pull.
+		var onlyHealingFills = danger && IsGeneralGCD && MPNeed > 0 && care == ActionTooltip.CareKind.Heal && AnyMemberWithoutRegeneration();
 		var beforePull = danger && care is ActionTooltip.CareKind.Protect or ActionTooltip.CareKind.Amplify && Service.CountDownTime > 0f;
-		if (plainHealOverTime || beforePull || AnyMemberDoomed())
+		if (plainHealOverTime || onlyHealingFills || beforePull || AnyMemberDoomed())
 		{
 			return false;
 		}
@@ -300,6 +317,19 @@ public readonly partial struct ActionBasicInfo
 		{
 			var territory = FFXIVClientStructs.FFXIV.Client.Game.UI.TerritoryInfo.Instance();
 			return territory != null && territory->InSanctuary;
+		}
+
+		static bool AnyMemberWithoutRegeneration()
+		{
+			foreach (var member in DataCenter.PartyMembers)
+			{
+				if (StatusHelper.Carries(member, StatusHelper.StopsRegeneration))
+				{
+					return true;
+				}
+			}
+
+			return false;
 		}
 
 		static bool AnyMemberDoomed()
@@ -413,6 +443,38 @@ public readonly partial struct ActionBasicInfo
 	}
 
 	/// <summary>
+	/// Concept 03, "Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist": whether a living member this action
+	/// reaches carries the same damage buff from another, or is about to. The player does not carry it when he was dead or out of
+	/// range as it went out, and his own copy would replace it on everyone else. By the same lead as on the player himself.
+	/// </summary>
+	internal readonly bool ReplacesBuffOnMember()
+	{
+		var setting = _action.Setting;
+		if (setting.StatusFromSelf || IsRealGCD || !GivesDamageBuff(setting) || !ActionTooltip.ReachesParty(AdjustedID))
+		{
+			return false;
+		}
+
+		var members = DataCenter.PartyMembers;
+		if (members == null)
+		{
+			return false;
+		}
+
+		foreach (var member in members)
+		{
+			if (member != null && !member.IsDead && !member.IsPlayer() && member.DistanceToPlayer() <= _action.TargetInfo.EffectRange
+				&& (ArrivingStatuses.Blocks(false, member, setting.StatusProvide)
+					|| !member.WillStatusEndGCD(_action.Config.StatusRefreshGcdCount, 0, false, setting.StatusProvide)))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// The kinds of attack this action is (concept 03, "Gegner mit Stacheln", A1335): magic where the sheet says 5; physical
 	/// where it names a weapon's kind or the weapon itself (1 to 4, -1); the job's own where it says none (0, breath, limit
 	/// break). None for an action whose text states no damage, such as Provoke, Reprisal or Interject. Measured in 27 logs:
@@ -446,7 +508,7 @@ public readonly partial struct ActionBasicInfo
 
 	/// <summary>
 	/// Whether the game refuses the action now for a reason other than its recast or a running cast, which it names first and
-	/// which hide every reason behind them (concept 12, "Ein Beschwörer: Zündung vor der Burst-Beschwörung", A1584).
+	/// which hide every reason behind them (concept 12, "Ein Beschwörer: Zündung hinter der Burst-Beschwörung", A1584).
 	/// </summary>
 	internal readonly unsafe bool RefusedByGame
 	{

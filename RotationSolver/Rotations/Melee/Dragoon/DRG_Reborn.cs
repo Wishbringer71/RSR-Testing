@@ -151,11 +151,6 @@ public sealed partial class DRG_Reborn : DragoonRotation
 			}
 		}
 
-		if (HasBattleLitany && InCombat && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		return base.EmergencyAbility(nextGCD, out act);
 	}
 
@@ -166,9 +161,10 @@ public sealed partial class DRG_Reborn : DragoonRotation
 			return base.AttackAbility(nextGCD, out act);
 		}
 
+		// Until Sonic Thrust is learned nothing in a pack grants Power Surge (concept 01, A1538).
 		if (DisembowelPvE.EnoughLevel && (SonicThrustPvE.EnoughLevel || !nextGCD.IsTheSameTo(true, DoomSpikePvE)))
 		{
-			if (!HasPowerSurge && !PackGivesNoPowerSurge(nextGCD))
+			if (!HasPowerSurge)
 			{
 				return base.AttackAbility(nextGCD, out act);
 			}
@@ -201,7 +197,7 @@ public sealed partial class DRG_Reborn : DragoonRotation
 				 HasBattleLitany && HasLanceCharge && LOTDTime > 0 &&
 				 nextGCD.IsTheSameTo(true, ChaosThrustPvE, ChaoticSpringPvE, LanceBarragePvE, WheelingThrustPvE, FangAndClawPvE));
 
-			var lifeSurgeReady = lsOnBigHit || lsOnAltFinishersDuringBuff || lsLowLevel || IsLastPackStep(nextGCD);
+			var lifeSurgeReady = lsOnBigHit || lsOnAltFinishersDuringBuff || lsLowLevel;
 
 			// Hold Lance Charge briefly so it lines up with Battle Litany.
 			if ((!BattleLitanyPvE.EnoughLevel || !BattleLitanyPvE.Cooldown.IsCoolingDown || !BattleLitanyPvE.Cooldown.WillHaveOneCharge(10))

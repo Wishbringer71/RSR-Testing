@@ -1,6 +1,6 @@
 # RDM — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `RedMageRotation`
 - Rotation: `RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs`
@@ -234,11 +234,9 @@ direkt: 45 · nur gelesen: 5 · über andere Aktion: 2
 | Verraise | Regel sperrt vorher | Enchanted Riposte |
 | Verraise | Regel sperrt vorher | Enchanted Zwerchhau |
 | Verraise | Regel sperrt vorher | Enchanted Zwerchhau |
-| Verraise | StatusNeed Dualcast | Jolt |
 | Verraise | Regel sperrt vorher | Resolution |
 | Verraise | Regel sperrt vorher | Riposte |
 | Verraise | Regel sperrt vorher | Scorch |
-| Verraise | StatusNeed Dualcast | Vercure |
 | Verraise | Regel sperrt vorher | Zwerchhau |
 | Verstone | StatusNeed VerstoneReady | Veraero III |
 | Verstone | StatusNeed VerstoneReady | Veraero |

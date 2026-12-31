@@ -44,7 +44,7 @@ internal static class PullGuard
 		switch (message.LogMessageId)
 		{
 			case ReadyCheckCommenced or ReadyCheckInitiated:
-				_openSince = DateTime.Now;
+				_openSince = DateTime.UtcNow;
 				_heldWritten = false;
 				break;
 			case ReadyCheckComplete:
@@ -57,7 +57,7 @@ internal static class PullGuard
 	private static void OnTerritoryChanged(uint territory) => _openSince = null;
 
 	// "pull: RSR opened" names whether a check was open, and for how long.
-	private static string OpenText => _openSince is { } since ? $"open {(DateTime.Now - since).TotalSeconds:F0} s" : "none";
+	private static string OpenText => _openSince is { } since ? $"open {(DateTime.UtcNow - since).TotalSeconds:F0} s" : "none";
 
 	/// <summary>
 	/// Whether attacking <paramref name="enemy"/> would open a fight while the party still answers a ready check: out of

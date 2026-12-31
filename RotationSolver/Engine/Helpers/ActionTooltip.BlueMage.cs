@@ -18,7 +18,12 @@ internal static partial class ActionTooltip
 	private static readonly Regex StatedNextSpellShare = new(@"potency of the next [a-z ]*spell cast by (?<value>\d{1,3})%", RegexOptions.Compiled);
 	private static readonly Regex StatedNextSpellPotency = new(@"potency of the next [a-z ]*spell cast by (?<value>\d{1,4})(?![\d%])", RegexOptions.Compiled);
 
+	private static readonly Regex StatedSecondUse = new(@"again before its effect expires[^\n]*?potency of (?<value>\d[\d,]*)", RegexOptions.Compiled);
+
 	private static readonly Dictionary<uint, int> _hits = [];
+
+	/// <summary>The potency on the first enemy of the second use that ends a channel (Phantom Flurry).</summary>
+	public static bool TrySecondUsePotency(uint actionId, out float potency) => TryStatedKept(actionId, StatedSecondUse, out potency);
 
 	/// <summary>
 	/// How many hits one use of <paramref name="actionId"/> lands on its target: three for "a threefold attack, each hit

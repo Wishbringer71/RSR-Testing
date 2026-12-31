@@ -1,6 +1,6 @@
 # BST — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `BeastmasterRotation`
 - Rotation: `RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs`
@@ -160,12 +160,6 @@ direkt: 33 · nur gelesen: 1 · ungenutzt: 6 · über andere Aktion: 8
 | Hawkish Talons | StatusNeed Sunstrider | Risen Fall |
 | Mistral Axe | StatusNeed RampantHeart | Avalanche Axe |
 | Parting Blow | Regel prüft | Trick |
-| Quelling Wave | StatusNeed BlazeSpikes_5465 | Status BlazeSpikes_5465 |
-| Quelling Wave | StatusNeed DamageUp_1225 | Status DamageUp_1225 |
-| Quelling Wave | StatusNeed MagicDamageUp_5020 | Status MagicDamageUp_5020 |
-| Quelling Wave | StatusNeed NeedlesOut | Status NeedlesOut |
-| Quelling Wave | StatusNeed PhysicalDamageUp_2074 | Status PhysicalDamageUp_2074 |
-| Quelling Wave | StatusNeed PopotoSkin | Status PopotoSkin |
 | Quelling Wave | StatusNeed WaveKinship | Status WaveKinship |
 | Quelling Wave | StatusNeed WaveKinship_4648 | Status WaveKinship_4648 |
 | Risen Fall | Regel prüft | Brutal Rage |

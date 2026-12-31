@@ -51,12 +51,12 @@ namespace RotationSolver.Commands
 				}
 			}
 
-			if (DateTime.Now - _lastClickTime < _clickDelay)
+			if (DateTime.UtcNow - _lastClickTime < _clickDelay)
 			{
 				return false;
 			}
 
-			_lastClickTime = DateTime.Now;
+			_lastClickTime = DateTime.UtcNow;
 			_clickDelay = RandomSeconds(Service.Config.ClickingDelay.X, Service.Config.ClickingDelay.Y);
 
 			return true;

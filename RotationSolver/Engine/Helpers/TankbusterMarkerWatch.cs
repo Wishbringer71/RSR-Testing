@@ -16,8 +16,8 @@ namespace RotationSolver.Engine.Helpers;
 /// <para>The watch keeps running for listed paths: a later hit after the same marker takes the path off
 /// the list again. A wrong entry therefore costs one missed mitigation, on the next occurrence, and
 /// then corrects itself. That is the reason a single observation is enough where no hit has followed the marker in the
-/// area yet. Where one has, the first miss is only noted and a second in a row lists it (A1322): 39 of 522 markers in 30
-/// recorded evenings brought no hit, nearly all of paths that usually bring one.</para>
+/// area yet. Where one has, the first miss is only noted and a second in a row lists it (A1322): in 29 recordings 5 of 497
+/// markers brought no hit while the enemy lived, all of paths that usually bring one.</para>
 ///
 /// <para>When a watch closes: once the marker has left the VFX queue - the queue decides how long a
 /// marker counts as announcing a hit, and the decision reads the same queue - and every enemy cast that
@@ -27,7 +27,8 @@ namespace RotationSolver.Engine.Helpers;
 /// does not open a second one (A340).</para>
 ///
 /// <para>Inconclusive, and dropped without a verdict: the marked member dead or gone when the window
-/// closes, and the fight ending first.</para>
+/// closes, the fight ending first, and an enemy of the marker's moment dead or no longer targetable: its hit did not come
+/// because it fell, which says nothing about the marker (A1632; 32 of the 39 markers without a hit).</para>
 ///
 /// <para>Detection and decision are kept apart: this records what the fight showed; the readers of the
 /// list decide what to do about it.</para>
@@ -42,6 +43,9 @@ internal static partial class TankbusterMarkerWatch
 		// The list entry: the area the marker appeared in, its path and the boss then (DataCenter.TankbusterMarkerKey).
 		public required string Key { get; init; }
 		public required DateTime Seen { get; init; }
+
+		// The attackable enemies of that moment; which of them set the marker the effect does not say.
+		public required ulong[] Enemies { get; init; }
 
 		// The seconds the marker's own path names until its hit, zero where it names none.
 		public required float Named { get; init; }
@@ -71,7 +75,7 @@ internal static partial class TankbusterMarkerWatch
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var queue = DataCenter.VfxDataQueue;
 
 		foreach (var vfx in queue)
@@ -92,6 +96,7 @@ internal static partial class TankbusterMarkerWatch
 				Path = vfx.Path.ToLowerInvariant(),
 				Key = DataCenter.TankbusterMarkerKey(vfx.Path),
 				Seen = vfx.Time,
+				Enemies = EnemiesNow(),
 				Named = NamedSeconds(vfx.Path),
 				CastEnds = now + TimeSpan.FromSeconds(LongestEnemyCastRemaining()),
 			});
@@ -155,7 +160,8 @@ internal static partial class TankbusterMarkerWatch
 			}
 
 			_open.RemoveAt(i);
-			if (Svc.Objects.SearchById(watch.Target) is IBattleChara target && !target.IsDead && target.IsParty())
+			if (Svc.Objects.SearchById(watch.Target) is IBattleChara target && !target.IsDead && target.IsParty()
+				&& AllStillStand(watch.Enemies))
 			{
 				// A marker a hit has followed here before: the first miss is noted, the second in a row lists it (A1322).
 				if (DataCenter.TryGetMarkerHit(watch.Key, out var before) && !before.Missed)
@@ -301,7 +307,7 @@ internal static partial class TankbusterMarkerWatch
 			return false;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		foreach (var vfx in queue)
 		{
 			if (vfx.ObjectId != objectId || string.IsNullOrEmpty(vfx.Path) || !DataCenter.IsTankbusterMarkerPath(vfx.Path))
@@ -351,7 +357,7 @@ internal static partial class TankbusterMarkerWatch
 				if (!partyWide && watch.HitAction == 0)
 				{
 					watch.HitAction = actionId;
-					watch.HitDelay = (float)(DateTime.Now - watch.Seen).TotalSeconds;
+					watch.HitDelay = (float)(DateTime.UtcNow - watch.Seen).TotalSeconds;
 				}
 			}
 		}
@@ -399,6 +405,31 @@ internal static partial class TankbusterMarkerWatch
 		}
 
 		return false;
+	}
+
+	private static ulong[] EnemiesNow()
+	{
+		var enemies = DataCenter.AllHostileTargets;
+		var ids = new ulong[enemies.Count];
+		for (var i = 0; i < ids.Length; i++)
+		{
+			ids[i] = enemies[i].GameObjectId;
+		}
+
+		return ids;
+	}
+
+	private static bool AllStillStand(ulong[] enemies)
+	{
+		foreach (var id in enemies)
+		{
+			if (Svc.Objects.SearchById(id) is not IBattleChara { IsDead: false, IsTargetable: true })
+			{
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	// The targetable enemies and the untargetable helpers: a helper often casts the hit a marker announces, and read

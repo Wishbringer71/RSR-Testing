@@ -3,3 +3,12 @@ T:System.Linq.Enumerable;Do not use LINQ - use manual loops or span-based altern
 T:System.Linq.Queryable;Do not use LINQ - use manual loops or span-based alternatives
 T:System.Linq.ParallelEnumerable;Do not use LINQ - use manual loops or span-based alternatives
 T:System.Linq.ImmutableArrayExtensions;Do not use LINQ - use manual loops or span-based alternatives
+
+## Local time jumps by an hour when the clocks change - measure with DateTime.UtcNow, show with LocalClock.Now
+P:System.DateTime.Now;Use DateTime.UtcNow for a delay or duration, LocalClock.Now for a time a person reads
+P:System.DateTime.Today;Use DateTime.UtcNow for a delay or duration, LocalClock.Now for a time a person reads
+P:System.DateTimeOffset.Now;Use DateTime.UtcNow for a delay or duration, LocalClock.Now for a time a person reads
+
+## Obsolete in Lumina from 88c106d on; ToString() returns the same text
+M:Lumina.Text.ReadOnly.ReadOnlySeString.ExtractText;Use ToString()
+M:Lumina.Text.ReadOnly.ReadOnlySeStringSpan.ExtractText;Use ToString()

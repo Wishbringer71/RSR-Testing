@@ -11,9 +11,9 @@ internal static partial class TargetUpdater
 	/// A healer's cleanse (concept 07, "Reinigung oder Heilung", A565): one that saves a life - a status that kills when it
 	/// runs out - goes before every heal, except that it yields to a member of the critical class while every such cleanse
 	/// still fits in after that heal (A1365); one that turns into something worse when it runs out (A574) before every heal
-	/// while no member stands in the critical class, and so does one that keeps an attacked tank from his actions (A1366). Anything else only while no heal or defence is asked for, the listed (dangerous)
-	/// first; and a damage over time borne by more than one member, while an enemy is in reach and the job's heal over time
-	/// for the party comes before the cleanses would be through, not at all - that heal answers it (A1371). The MP a raise needs is kept in the
+	/// while no member stands in the critical class, and so does one that keeps an attacked tank from his actions (A1366); after those one that holds a member of any role in
+	/// place in a fight (A1642). Anything else only while no heal or defence is asked for, the listed (dangerous) first; and a damage over time borne by more than one member, while an enemy is in reach and the job's heal over time
+	/// for the party answers it in time (A1371) and for fewer GCDs (A1643), not at all. The MP a raise needs is kept in the
 	/// action's own check (ActionBasicInfo.LeavesMpForRaise).
 	/// </summary>
 	private static IBattleChara? HealerDispelTarget(List<IBattleChara> candidates, bool nothingAsked)
@@ -40,12 +40,12 @@ internal static partial class TargetUpdater
 			}
 		}
 
-		IBattleChara? lethal = null, worse = null, listed = null, other = null;
-		float lethalDist = float.MaxValue, lethalLeft = float.MaxValue, worseDist = float.MaxValue, listedDist = float.MaxValue, otherDist = float.MaxValue;
+		IBattleChara? lethal = null, worse = null, held = null, listed = null, other = null;
+		float lethalDist = float.MaxValue, lethalLeft = float.MaxValue, worseDist = float.MaxValue, heldDist = float.MaxValue, listedDist = float.MaxValue, otherDist = float.MaxValue;
 		var lethalCount = 0;
 		foreach (var person in candidates)
 		{
-			bool kills = false, turnsWorse = false, isListed = false, any = false;
+			bool kills = false, turnsWorse = false, holds = false, isListed = false, any = false;
 			var killsIn = float.MaxValue;
 			var attackedTank = person.IsJobCategory(JobRole.Tank) && TankSwapWatch.AnyAttacking(person);
 			foreach (ref readonly var status in person.GetStatuses())
@@ -57,16 +57,13 @@ internal static partial class TargetUpdater
 
 				if (StatusHelper.EndsInDeath((StatusID)status.StatusId))
 				{
-					// A status that shows no time left may end at any moment.
 					kills = true;
-					killsIn = Math.Min(killsIn, Math.Max(0f, status.RemainingTime));
+					killsIn = Math.Min(killsIn, status.RemainingTime);
 					continue;
 				}
 
-				// One GCD per bearer is what the cleanses would take; a status that shows no time left has no end.
 				var bearers = _dotBearers.GetValueOrDefault(status.StatusId);
-				if (bearers > 1 && rotation!.GroupHealOverTimeAnswers(Math.Min(bearers * DataCenter.DefaultGCDTotal,
-					status.RemainingTime > 0f ? status.RemainingTime : float.MaxValue)))
+				if (bearers > 1 && rotation!.GroupHealOverTimeAnswers(bearers, status.RemainingTime))
 				{
 					continue;
 				}
@@ -74,9 +71,10 @@ internal static partial class TargetUpdater
 				any = true;
 				isListed |= StatusHelper.IsDangerous(status, minRemaining);
 				// Worth the GCD only where at least one GCD of the status is left once the cleanse has landed.
+				var outlasts = status.RemainingTime >= minRemaining + DataCenter.DefaultGCDTotal;
 				turnsWorse |= StatusHelper.TurnsWorseOnExpiry((StatusID)status.StatusId)
-					|| (attackedTank && status.RemainingTime >= minRemaining + DataCenter.DefaultGCDTotal
-						&& StatusHelper.HoldsActionsUntilCleansed((StatusID)status.StatusId));
+					|| (attackedTank && outlasts && StatusHelper.HoldsActionsUntilCleansed((StatusID)status.StatusId));
+				holds |= outlasts && DataCenter.InCombat && StatusHelper.HoldsInPlaceUntilCleansed((StatusID)status.StatusId);
 			}
 
 			var dist = ObjectHelper.DistanceToPlayer(person);
@@ -90,17 +88,22 @@ internal static partial class TargetUpdater
 					lethalDist = dist;
 				}
 			}
-			else if (!kills && turnsWorse && dist < worseDist)
+			else if (turnsWorse && dist < worseDist)
 			{
 				worse = person;
 				worseDist = dist;
 			}
-			else if (!kills && isListed && dist < listedDist)
+			else if (holds && dist < heldDist)
+			{
+				held = person;
+				heldDist = dist;
+			}
+			else if (isListed && dist < listedDist)
 			{
 				listed = person;
 				listedDist = dist;
 			}
-			else if (!kills && any && dist < otherDist)
+			else if (any && dist < otherDist)
 			{
 				other = person;
 				otherDist = dist;
@@ -109,7 +112,7 @@ internal static partial class TargetUpdater
 
 		// A574, A1365: the heal of a member about to die saves a life now, the cleanse only when the status runs out. One
 		// GCD per bearer and one in reserve have to be left for the cleanses that save a life.
-		if (lethal != null && (nothingAsked || !AnyMemberCritical()
+		if (lethal != null && (nothingAsked || !DataCenter.AnyMemberCritical()
 			|| lethalLeft - DataCenter.DefaultGCDRemain <= (lethalCount + 1) * DataCenter.DefaultGCDTotal))
 		{
 			return lethal;
@@ -120,25 +123,12 @@ internal static partial class TargetUpdater
 			return null;
 		}
 
-		if (worse != null && !AnyMemberCritical())
+		if ((worse ?? held) is { } urgent && !DataCenter.AnyMemberCritical())
 		{
-			return worse;
+			return urgent;
 		}
 
-		return nothingAsked ? listed ?? worse ?? other : null;
-	}
-
-	private static bool AnyMemberCritical()
-	{
-		foreach (var member in DataCenter.PartyMembers)
-		{
-			if (member != null && !member.IsDead && member.IsInCriticalClass())
-			{
-				return true;
-			}
-		}
-
-		return false;
+		return nothingAsked ? listed ?? worse ?? held ?? other : null;
 	}
 
 	private static void TraceSpiked(IBattleChara enemy)

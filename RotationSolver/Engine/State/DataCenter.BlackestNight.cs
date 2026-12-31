@@ -41,7 +41,7 @@ internal static partial class DataCenter
 				_ = _streamHits.Dequeue();
 			}
 
-			_streamHits.Enqueue((DateTime.Now, share, source));
+			_streamHits.Enqueue((DateTime.UtcNow, share, source));
 		}
 	}
 
@@ -60,7 +60,7 @@ internal static partial class DataCenter
 			return 0f;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var ahead = 0f;
 		lock (_damagesLock)
 		{
@@ -74,6 +74,50 @@ internal static partial class DataCenter
 		}
 
 		return ahead;
+	}
+
+	/// <summary>
+	/// What the enemies took from the player over the last <paramref name="seconds"/>, as a share of his maximum HP, with what
+	/// barriers took of it. <paramref name="struck"/>: whether the enemy of name row <paramref name="enemy"/> was among them.
+	/// </summary>
+	internal static float StreamTaken(float seconds, uint enemy, out bool struck)
+	{
+		struck = false;
+		var now = DateTime.UtcNow;
+		var taken = 0f;
+		lock (_damagesLock)
+		{
+			foreach (var hit in _streamHits)
+			{
+				if ((now - hit.At).TotalSeconds <= seconds)
+				{
+					taken += hit.Share;
+					struck |= Svc.Objects.SearchById(hit.Source) is IBattleChara source && source.NameId == enemy;
+				}
+			}
+		}
+
+		return taken;
+	}
+
+	/// <summary>
+	/// Whether an enemy of boss rank is in the fight. By the rank of the game's sheet, not by the estimated time to kill,
+	/// which takes a tough pack enemy for a boss too.
+	/// </summary>
+	internal static bool BossInFight
+	{
+		get
+		{
+			foreach (var hostile in AllHostileTargets)
+			{
+				if (hostile != null && hostile.InCombat() && hostile.IsBossFromIcon())
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
 	}
 
 	// How much of the coming seconds the enemy still strikes: none once it is dead or gone, all of them without an estimate.
@@ -130,6 +174,9 @@ internal static partial class DataCenter
 	// The name row of the attackable enemy with the most maximum HP, 0 with none: whose fight the marker belongs to. Not the
 	// one who hits - a helper often does - and not the one attacking the marked member, whom nobody may be attacking.
 	private static readonly FrameCached<uint> _markerBoss = new(FindMarkerBoss);
+
+	/// <summary>The name row of the attackable enemy with the most maximum HP - the boss, where one stands there -, 0 with none.</summary>
+	internal static uint StrongestEnemyName => _markerBoss.Value;
 
 	private static uint FindMarkerBoss()
 	{

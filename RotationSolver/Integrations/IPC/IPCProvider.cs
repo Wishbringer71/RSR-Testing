@@ -198,7 +198,7 @@ namespace RotationSolver.Integrations.IPC
 		{
 			if (!DataCenter.IsPvP)
 			{
-				RSCommands.DoOtherCommand(otherType, str);
+				RSCommands.DoOtherCommand(otherType, str ?? string.Empty);
 			}
 			PluginLog.Debug($"IPC DoOtherCommand was called. OtherCommandType:{otherType}, String:{str},");
 		}

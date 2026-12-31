@@ -100,7 +100,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 			+ $", radius {LuxSolarisPvE.TargetInfo.EffectRange:F1} y");
 		if (landing is { } l)
 		{
-			ImGui.Text($"  last landed ({l.At:HH:mm:ss}): {l.Confirmed} target(s) confirmed by their health rise, {l.Unconfirmed} not"
+			ImGui.Text($"  last landed ({l.At.ToLocalTime():HH:mm:ss}): {l.Confirmed} target(s) confirmed by their health rise, {l.Unconfirmed} not"
 				+ (l.Confirmed > 0
 					? $"; {l.EffectiveShare:P0} met missing health, overheal {(l.GrossReported ? "is" : "not seen")} reported"
 					: " - not measured"));
@@ -118,55 +118,6 @@ public sealed partial class SMN_Reborn : SummonerRotation
 			+ $" - {SummonHeldSecondsNow:F1} s this fight");
 	}
 
-	// Where the last Searing Light landed against the last big summon, from the actions the server
-	// confirmed. "Before the first demi GCD" is what the rule is for; after it, the first Umbral
-	// Impulse went out unbuffed - a buff too far behind for the summon to wait for.
-	private static string SearingLightAgainstSummon()
-	{
-		// Newest first, so the first match of each is the latest.
-		ActionRec? summon = null;
-		ActionRec? searing = null;
-		var records = DataCenter.RecordActions;
-		foreach (var rec in records)
-		{
-			var id = (ActionID)rec.Action.RowId;
-			if (summon == null
-				&& id is ActionID.SummonSolarBahamutPvE or ActionID.SummonBahamutPvE or ActionID.SummonPhoenixPvE)
-			{
-				summon = rec;
-			}
-			else if (searing == null && id == ActionID.SearingLightPvE)
-			{
-				searing = rec;
-			}
-		}
-
-		if (summon == null || searing == null)
-		{
-			return "not seen yet";
-		}
-
-		var offset = (searing.UsedTime - summon.UsedTime).TotalSeconds;
-		if (offset < 0)
-		{
-			return $"{-offset:F1} s before the summon";
-		}
-
-		var gcdBetween = false;
-		foreach (var rec in records)
-		{
-			if (rec.UsedTime > summon.UsedTime && rec.UsedTime < searing.UsedTime
-				&& rec.Action.GetActionCate() is ActionCate.Spell or ActionCate.Weaponskill)
-			{
-				gcdBetween = true;
-				break;
-			}
-		}
-
-		return $"{offset:F1} s after the summon, "
-			+ (gcdBetween ? "AFTER the first demi GCD" : "before the first demi GCD");
-	}
-
 	private string _summonHeldFor = string.Empty;
 	private DateTime _summonHeldSince = DateTime.MinValue;
 
@@ -175,7 +126,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	// has to be judged - a pause in the GCD evaluation neither adds nor loses time.
 	private void NoteSummonHold(string reason)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var summonDue = SummonBahamutPvE.EnoughLevel
 			&& !InBahamut && !InPhoenix && !InSolarBahamut
 			&& SummonTime <= WeaponRemain
@@ -297,7 +248,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 			return false;
 		}
 
-		_luxLastChoice = $"{_luxWhy} ({DateTime.Now:HH:mm:ss})";
+		_luxLastChoice = $"{_luxWhy} ({LocalClock.Now:HH:mm:ss})";
 		return true;
 	}
 
@@ -490,162 +441,21 @@ public sealed partial class SMN_Reborn : SummonerRotation
 			}
 		}
 
-		if (RadiantAegisAheadOfRaidwide
-			&& RadiantAegisPvE.CanUse(out act, usedUp: true, skipStatusProvideCheck: true))
-		{
-			DefenseTrace.Decision("BMR raidwide", act);
-			return true;
-		}
-
-		// The tincture under the own Searing Light whenever it is usable and at hand (A500), here as in every
-		// other rotation of the fork: after the heal and defence passes and the shield ahead of a raidwide (A497). Where
-		// is "Tincture usage" alone; upstream's three potion switches (444388102) asked it again and are gone.
-		if (HasSearingLight && InCombat && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		return base.GeneralAbility(nextGCD, out act);
 	}
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
 		var inBigInvocation = !SummonBahamutPvE.EnoughLevel || InBahamut || InPhoenix || InSolarBahamut;
-		var inSolarUnique = SummonSolarBahamutPvE.EnoughLevel ? !InBahamut && !InPhoenix && InSolarBahamut : InBahamut && !InPhoenix;
-		var burstInSolar = (SummonSolarBahamutPvE.EnoughLevel && InSolarBahamut) || (!SummonSolarBahamutPvE.EnoughLevel && InBahamut) || !SummonBahamutPvE.EnoughLevel;
-
-		// Searing Light overwrites, it does not stack, and it comes back exactly as often as the
-		// Solar Bahamut window it is tied to. With one Summoner that tie is right. With a second one
-		// whose buff lands in the same window all but one charge is wasted, so once another Summoner's
-		// Searing Light has stood in our Solar window the firing window widens - to any big summon, not
-		// just Solar, because the minor windows carry 78% of a Solar window and are the natural place for
-		// a second caster. Until then the charge stays with Solar (BurstPhaseHeldByAnother),
-		// unless a faster GCD brings Solar round before the buff (SolarOutrunsSearingLight).
-		//
-		// Outside a summon the charge goes out only when every burst phase is held by somebody who
-		// keeps coming back, and then into a primal block: one carries at best 632 potency per GCD
-		// against 825 to 1083 inside a demi, so leaving a burst phase costs more than firing early
-		// gains. Which primal block is the question below. Skipping a chance costs nothing by comparison - the charge stays up,
-		// its recast only starts when it is spent, and the next burst phase is at most one minor
-		// window away.
-		//
-		// The condition this replaces was `!HasAnySearingLight` - fire as soon as the buff is gone,
-		// with no books at all. Measured, that is the blind version of the same move: it wins where
-		// every phase happens to be taken and loses where they are not, including below today's
-		// narrow rule with two Summoners on fully drifted rotations. The book decides the same thing
-		// from the situation instead of from the buff timer.
-		//
-		// Which block to fall back into, and the answer is not fixed: it depends on where the player
-		// is standing. Ifrit is the strongest on paper - 632 potency per GCD against Titan's 560 -
-		// but that figure includes Crimson Cyclone, which is a gap closer into melee range. Run into
-		// a burst phase for it and the block is bought with a position risk: the dash leaves a safe spot.
-		// Without it Ifrit has two Ruby Rites in 6 s, and the rest of the 20 s belongs to what follows: with
-		// another primal still to come this round the buff carries 4200 to 4480 potency against 3320 to 3420
-		// from Titan's block on; with Ifrit last only fillers follow until the demi, 3360 against 3420 to 3880
-		// (smn_phase_potency.py, question 5; concept 12).
-		//
-		// So Ifrit's block is open with another primal still to come, or where the full block is free - the
-		// player stands at the target anyway, so there is nothing to run into. Standing at the
-		// target means 0 yalms, hitbox to hitbox, the distance the game shows: a Summoner already
-		// standing at the boss moves nowhere, so the gap closer is damage and no risk there. Crimson
-		// Strike's reach (3 yalms) was used here before, and Crimson
-		// Cyclone pulls the player across exactly that distance. The movement safety check reads the
-		// same measure (ActionTargetInfo.StandsAtTarget), so both places answer "does the gap closer
-		// move him" alike. CrimsonCycloneDistance stays the player's limit for the gap closer itself.
-		// Otherwise Titan: the charge stays up while it waits, and its recast only starts when it is spent.
-		//
-		// Outside a demi only onto an expired buff, not into the last seconds of a running one. The
-		// guard lets a charge refresh a buff that is about to end, which pays inside a burst phase and
-		// wastes the rest of somebody else's buff outside one - the reason concept 12 gives for V7's
-		// second condition. Measured with the plugin's own book: without it the fallback gives away
-		// 1.3 points of damage under a buff at three Summoners (searing_light_coverage.py, "guard").
-		var standingAtTheTarget = HostileTarget != null && ActionTargetInfo.StandsAtTarget(HostileTarget);
-		var fallbackBlockIsWorthIt = TitanActive || (IfritActive && (standingAtTheTarget || AnyPrimalReady));
-
-		// The phase is entered with the buff already up, not a weave slot later. `burstInSolar` only
-		// turns true once the demi stands, so the earliest slot it can offer is the one AFTER the
-		// summon GCD - and if that slot is taken, the charge falls somewhere inside the phase instead
-		// of at its start. Reported from play twice. Searing Light runs 20s against a 15s demi, so
-		// firing it in the slot BEFORE the summon covers the whole phase and keeps the overhang the
-		// rotation already plans for; the summon itself is not delayed, because its condition accepts
-		// a running buff as readiness.
-		//
-		// Read from the summon's own readiness, NOT from nextGCD. The summon waits for the buff (see
-		// UseSummonsAndTrances), so asking "is the summon the next GCD" would be the chicken-and-egg
-		// that kept raising broken for a year: the buff waits to be announced, the announcement waits
-		// for the buff, and neither happens. Concept 11 has that case written out.
-		//
-		// No probe and no later analysis either: cooldown and burst flag are both readable here and
-		// now, so the decision stays in the code where it falls.
-		//
-		// "Ready by the next GCD", not "ready now". Asking for a finished cooldown opened the window
-		// only once the summon was already available - and its cooldown runs out ON the GCD grid,
-		// because the previous summon was itself a GCD and 60 s is a whole number of GCDs. The weave
-		// slot ahead of that GCD had passed by then, so the summon waited one GCD for the buff, then
-		// fired late, and its next cooldown - and the buff's - started late with it. One GCD per
-		// cycle, every cycle: reported from play as Searing Light slipping further back the longer
-		// the fight ran, with no second Summoner in the party. Opening the window in the slot before
-		// the summon's cooldown ends lets the buff go first and the summon land on time.
-		//
-		// If the buff cannot fire there - still cooling down itself, or no weave room because the GCD
-		// before the summon is a cast - the summon may wait for it (searingSettled in
-		// UseSummonsAndTrances), and this branch fires it in the first weave slot of the GCD spent
-		// waiting. Further out, or with a second Summoner in the party, the summon goes without it and
-		// the charge takes the next window that opens.
-		var bigSummonReady = SummonSolarBahamutPvE.EnoughLevel
-			? SummonSolarBahamutPvE.Cooldown.ReadyWithin(WeaponRemain)
-			: SummonBahamutPvE.Cooldown.ReadyWithin(WeaponRemain);
-		// Only ahead of the summon that opens the burst - Solar Bahamut, or Demi-Bahamut below its
-		// level - unless another Summoner took that phase from us, which opens the minor summons as well
-		// (concept 12: try the next burst phase when another Summoner got there first). Without the condition, a Summoner whose charge had come loose from Solar fired it
-		// ahead of Bahamut or Phoenix and stayed off Solar for the rest of the fight.
-		var minorSummonsOpen = AnotherSummonerInParty && BurstPhaseHeldByAnother;
-		var burstAboutToStart = IsBurst && bigSummonReady && CarbuncleStands
-			&& (NextBigSummonIsBurst || minorSummonsOpen);
-
-		var demiAboutToStart = !inBigInvocation && CarbuncleStands
-			&& (SummonBahamutPvE.Cooldown.ReadyWithin(WeaponRemain)
-				|| (SummonSolarBahamutPvE.EnoughLevel
-					&& SummonSolarBahamutPvE.Cooldown.ReadyWithin(WeaponRemain)));
-
-		// Solar, Bahamut and Phoenix share one recast (cooldown group 10): "a big summon ready" holds before each of them, and
-		// only the one that opens the burst leaves the decision to the burst rule (concept 12, "Läuft Solar dem Buff davon").
-		var burstSummonReady = bigSummonReady && NextBigSummonIsBurst;
-		var mayFireSearingLight = burstInSolar
-			|| burstAboutToStart
-			|| SearingLightOnCooldownAlone(burstSummonReady)
-			|| SearingLightInAnyDemi(burstSummonReady, inBigInvocation || demiAboutToStart)
-			|| (AnotherSummonerInParty
-				&& ((inBigInvocation && BurstPhaseHeldByAnother)
-					|| (AllSearingPhasesHeld && fallbackBlockIsWorthIt && !HasAnySearingLight)));
-
-		// The shield first, in the slot ahead of the summon. The flag-driven shield already comes before
-		// this branch in the dispatch; the one BMR announces sits in GeneralAbility, after it, so without
-		// this Searing Light took the only slot before the demi and the shield was locked out for the
-		// phase (RadiantAegisDueBeforeDemi). Any demi, not only the burst one, and with burst switched
-		// off as well: every demi replaces Carbuncle.
-		if (demiAboutToStart && RadiantAegisAheadOfRaidwide
-			&& RadiantAegisPvE.CanUse(out act, usedUp: true, skipStatusProvideCheck: true))
-		{
-			DefenseTrace.Decision("BMR raidwide before a demi", act);
-			return true;
-		}
 
 		// Not while the next GCD is a raise or a heal. Both come ahead of the summon in the dispatch, and
-		// a hard-cast Resurrection takes eight seconds: the buff fired now would run while the summon
-		// waits, and the last GCDs of the Solar phase would fall outside its 20 s. This asks what the
-		// next GCD IS NOT, so it is not the chicken-and-egg above - the summon still does not have to be
-		// announced first. The raise keeps its priority, as a living member deals more than the buff adds,
-		// and the buff stays with Solar (concept 12) (A206).
+		// a hard-cast Resurrection takes eight seconds the buff would run without damage. The raise keeps its
+		// priority, as a living member deals more than the buff adds (concept 12, A206).
 		var higherGcdFirst = nextGCD.IsTheSameTo(false, ResurrectionPvE, PhysickPvE);
 
-		if (mayFireSearingLight && !higherGcdFirst)
+		if (!higherGcdFirst && SearingLightWindowOpen && SearingLightPvE.CanUse(out act))
 		{
-			if (SearingLightPvE.CanUse(out act))
-			{
-				NoteSearingAhead(burstAboutToStart && !inBigInvocation);
-				return true;
-			}
+			return true;
 		}
 
 		// Lux Solaris is asked here, after Searing Light and ahead of the damage abilities: the heal
@@ -660,6 +470,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// Under the own Searing Light as well (upstream 33cd2a99b). Outside a demi the checks below still ask for a running
 		// summon, so there it lets only a dying boss take Energy Drain or Siphon before the buff runs out (concept 14,
 		// "Beschwörer").
+		var waitsForSearing = SearingLightComesInThisDemi;
 		if (inBigInvocation || HasSearingLight)
 		{
 			if (EnergySiphonPvE.CanUse(out act))
@@ -686,7 +497,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 				}
 			}
 
-			if (EnkindleBahamutPvE.CanUse(out act))
+			if (!waitsForSearing && EnkindleBahamutPvE.CanUse(out act))
 			{
 				if ((EnkindleBahamutPvE.Target.Target.IsBossFromTTK() || EnkindleBahamutPvE.Target.Target.IsBossFromIcon()) && EnkindleBahamutPvE.Target.Target.IsDying())
 				{
@@ -698,7 +509,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 				}
 			}
 
-			if (EnkindleSolarBahamutPvE.CanUse(out act))
+			if (!waitsForSearing && EnkindleSolarBahamutPvE.CanUse(out act))
 			{
 				if ((EnkindleSolarBahamutPvE.Target.Target.IsBossFromTTK() || EnkindleSolarBahamutPvE.Target.Target.IsBossFromIcon()) && EnkindleSolarBahamutPvE.Target.Target.IsDying())
 				{
@@ -710,7 +521,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 				}
 			}
 
-			if (EnkindlePhoenixPvE.CanUse(out act))
+			if (!waitsForSearing && EnkindlePhoenixPvE.CanUse(out act))
 			{
 				if ((EnkindlePhoenixPvE.Target.Target.IsBossFromTTK() || EnkindlePhoenixPvE.Target.Target.IsBossFromIcon()) && EnkindlePhoenixPvE.Target.Target.IsDying())
 				{
@@ -722,7 +533,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 				}
 			}
 
-			if (DeathflarePvE.CanUse(out act))
+			if (!waitsForSearing && DeathflarePvE.CanUse(out act))
 			{
 				if ((DeathflarePvE.Target.Target.IsBossFromTTK() || DeathflarePvE.Target.Target.IsBossFromIcon()) && DeathflarePvE.Target.Target.IsDying())
 				{
@@ -734,7 +545,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 				}
 			}
 
-			if (SunflarePvE.CanUse(out act))
+			if (!waitsForSearing && SunflarePvE.CanUse(out act))
 			{
 				if ((SunflarePvE.Target.Target.IsBossFromTTK() || SunflarePvE.Target.Target.IsBossFromIcon()) && SunflarePvE.Target.Target.IsDying())
 				{
@@ -772,7 +583,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// window branch spends it there, and Energy Drain, which needs it empty, follows a weave later. Its time to spend
 		// the gauge otherwise is one GCD a stack, a weave slot each (A375).
 		var drainIn = EnergyDrainPvE.Cooldown.RecastTimeRemainOneCharge;
-		var burstSummon = SummonSolarBahamutPvE.EnoughLevel ? SummonSolarBahamutPvE : SummonBahamutPvE;
+		var burstSummon = BurstSummon;
 		// Asked every pass, outside the chain below, so the time the summon stands ready is never left over from an earlier
 		// window: the wait ends when the summon stood ready for a GCD and the window did not open (A952).
 		var burstSummonHeld = BurstSummonHeldElsewhere(burstSummon);
@@ -781,7 +592,8 @@ public sealed partial class SMN_Reborn : SummonerRotation
 			return true;
 		}
 
-		var aetherflowWaitsForBurst = !inBigInvocation && IsBurst && NextBigSummonIsBurst && Presses(SearingLightPvE)
+		// In Bahamut or Phoenix as well, under a buff of another: Solar brings the same 5% and the raid buffs of the rest.
+		var aetherflowWaitsForBurst = !InBurstDemi && IsBurst && NextBigSummonIsBurst && Presses(SearingLightPvE)
 			&& burstSummon.Cooldown.WillHaveOneCharge(drainIn) && SearingLightPvE.Cooldown.WillHaveOneCharge(drainIn)
 			&& !burstSummonHeld;
 
@@ -791,7 +603,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 			// running, and a second Summoner's Searing Light raises this player's damage by the same
 			// 5%. Asking only about the own buff held the Aetherflow spenders back while standing in
 			// someone else's window.
-			if ((inSolarUnique && HasAnySearingLight) || !SearingLightPvE.EnoughLevel)
+			if ((HasAnySearingLight && !aetherflowWaitsForBurst) || !SearingLightPvE.EnoughLevel)
 			{
 				return true;
 			}
@@ -810,7 +622,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 
 		if (NecrotizePvE.CanUse(out act))
 		{
-			if ((inSolarUnique && HasAnySearingLight) || !SearingLightPvE.EnoughLevel)
+			if ((HasAnySearingLight && !aetherflowWaitsForBurst) || !SearingLightPvE.EnoughLevel)
 			{
 				return true;
 			}
@@ -826,7 +638,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 
 		if (FesterPvE.CanUse(out act))
 		{
-			if ((inSolarUnique && HasAnySearingLight) || !SearingLightPvE.EnoughLevel)
+			if ((HasAnySearingLight && !aetherflowWaitsForBurst) || !SearingLightPvE.EnoughLevel)
 			{
 				return true;
 			}
@@ -950,123 +762,6 @@ public sealed partial class SMN_Reborn : SummonerRotation
 			|| SummonPrimals(out act)
 			|| UseFillers(out act)
 			|| base.GeneralGCD(out act);
-	}
-
-	private bool UseSummonsAndTrances(out IAction? act)
-	{
-		if (SummonCarbunclePvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		// The big summon waits for Searing Light, because the buff has to be up BEFORE the burst deals
-		// its first damage. Read from the effect texts (ActionId.resx): the summon itself states no
-		// potency at all - it enters Lightwyrm Trance and Solar Bahamut then "executes Luxwave
-		// automatically on the targets attacked by you". So the first damage of the phase is the first
-		// GCD after the summon, Umbral Impulse at 640 plus its automatic Luxwave at 160.
-		//
-		// That is why a short wait is the cheaper error. For a lone Summoner the wait moves Solar and
-		// the buff together - he sets his own burst, so nothing is lost but the schedule of the later
-		// demis, which only shows at the end of a fight. Going without the wait is dearer than it
-		// looks: the weave slots behind the summon also lie before the first damage, but if both are
-		// taken (Lux Solaris, Addle, a potion) the buff lands behind the first Umbral Impulse - and
-		// since both cooldowns run from use, it then stays behind in every later Solar phase, the
-		// first Umbral Impulse unbuffed each time: Searing Light's cooldown is not back when a later burst
-		// phase runs. The wait pulls it back each cycle. The trance runs 15s inside a 20s buff, so the phase still fits whole.
-		//
-		// Three arms, and the last two are what keep the wait from costing the phase itself: a charge
-		// that is already spent is not coming back inside this window, and below level 66 there is no
-		// Searing Light at all. Waiting in either case would trade a 5% buff for the whole burst.
-		//
-		// The summon is asked once, with this condition: a second, unconditional call before it would make
-		// the wait unreachable.
-		//
-		// Waiting is also the smaller risk here, and naming the branches of THIS job rather than the
-		// generic categories is what shows it. Ahead of the summon the Summoner's own heal branches
-		// cannot fire at all: Lux Solaris requires the Refulgent Lux status and Rekindle checks
-		// InPhoenix, and both of those come FROM a demi phase that has not started yet. What is left
-		// ahead of the summon is Radiant Aegis and Addle, and only while a defence flag stands.
-		//
-		// After the summon it reverses, and that is the more likely reason the buff kept landing inside
-		// the phase rather than at its head: the summon's own effect text grants Refulgent Lux, so the
-		// moment it resolves Lux Solaris becomes castable, and HealAreaAbility - which the dispatch asks
-		// ahead of AttackAbility - can take the very weave slot Searing Light needed, as soon as the
-		// heal-area flag stands. The summon creates its own competitor for the slot behind it; the slot
-		// ahead of it has no such competitor. (Inference from the dispatch order and the effect text,
-		// not observed in play.)
-		//
-		// The residual risk of waiting is therefore a defence flag standing while the charge is up.
-		// Guarding against it with a CanUse probe would be the "CanUse as a question, with targeting as
-		// a side effect" pattern - the probe chooses a target and leaves it standing - so it is not done.
-		// Settled means: the summon has nothing left to wait for. Four ways to get there.
-		//
-		// The buff is up. Or it does not exist at this level. Or the player has switched it off -
-		// without that arm a disabled Searing Light never goes on cooldown, never counts as settled,
-		// and the summon waits for ever.
-		//
-		// Or it will not be back in time for a single waiting GCD to carry it. A buff a second or two
-		// short of ready used to count as settled: the summon went without it, the buff followed inside
-		// the phase, and its next cooldown ended later still.
-		//
-		// The bound: a delay of a second or two at the start moves the demi to when Searing Light is
-		// ready, and the primal rotation need not be finished for it (concept 12). The summon waits only for a buff that can still be woven into the GCD spent waiting - back
-		// before that GCD's weave window closes, which is one GCD from now less the action-ahead
-		// margin that ends every weave window. A buff back any later would miss that window too and
-		// cost a second waiting GCD. What the waiting GCD is, is not chosen here: the primal branches
-		// decide, and a cast without weave room behind it (Ruby Rite) cannot carry the buff, so the
-		// summon then waits one more GCD. Every GCD waited shifts every later demi with it.
-		//
-		// With another Summoner in the party the charge is
-		// not tied to this summon: the firing window above widens to every big summon and, when all of
-		// them are held, to the strongest primal block. So the summon does not wait for a cooling buff
-		// there at all; the charge goes out in the first window that rule opens once it is back.
-		//
-		// Two arms close waits that never end, and both are the same question: will the buff this
-		// summon waits for actually be cast ahead of it?
-		// - Any Searing Light, not only our own. The buff does not stack and ours cannot be cast over a
-		//   running one (StatusProvide with StatusFromSelf = false). With a second Summoner's buff up,
-		//   ours was ready, could not go out, and the summon waited for his buff to run out - every
-		//   demi of the fight.
-		// - Burst switched off. The slot ahead of the summon is opened by burstAboutToStart, which reads
-		//   IsBurst; with burst off the buff never goes there, and a ready buff held the summon for good.
-		// - A summon that is not the burst one, unless another Summoner took the burst phase from us.
-		//   burstAboutToStart does not open the slot ahead of it then, so the buff would never come.
-		var searingBackSoon = AnotherSummonerInParty
-			? SearingLightPvE.Cooldown.ReadyWithin(WeaponRemain)
-			: SearingLightPvE.Cooldown.ReadyWithin(
-				WeaponRemain + WeaponTotal - DataCenter.CalculatedActionAhead);
-		var searingSettled = !SearingLightPvE.EnoughLevel
-			|| !SearingLightPvE.IsEnabled
-			|| !IsBurst
-			|| (!NextBigSummonIsBurst && !(AnotherSummonerInParty && BurstPhaseHeldByAnother))
-			|| HasAnySearingLight
-			|| SearingLightPvE.HeldForTheNextFight(null)
-			|| !searingBackSoon;
-
-		// A due shield holds every demi, whatever Searing Light does: once the demi stands, Radiant
-		// Aegis cannot be cast for 15 s (RadiantAegisDueBeforeDemi). This is the one wait that is not
-		// about damage, and it ends as soon as the shield is out or no longer due. Dreadwyrm Trance
-		// below keeps Carbuncle out and is not held.
-		var aegisFirst = RadiantAegisDueBeforeDemi;
-		TraceSearingAhead();
-		NoteSummonHold(aegisFirst ? "Radiant Aegis" : !searingSettled ? "Searing Light" : string.Empty);
-
-		if (!aegisFirst && searingSettled && SummonBahamutPvE.CanUse(out act))
-		{
-			return true;
-		}
-		if (!SummonBahamutPvE.Info.EnoughLevelAndQuest() && DreadwyrmTrancePvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if (!aegisFirst && IsBurst && searingSettled && SummonSolarBahamutPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		act = null;
-		return false;
 	}
 
 	private bool UsePrimalFollowUps(out IAction? act)

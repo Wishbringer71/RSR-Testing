@@ -374,7 +374,7 @@ internal static class MajorUpdater
 	{
 		if (DataCenter.SystemWarnings.Count > 0)
 		{
-			var expiry = DateTime.Now - TimeSpan.FromMinutes(10);
+			var expiry = DateTime.UtcNow - TimeSpan.FromMinutes(10);
 			_expiredWarnings.Clear();
 			foreach (var kvp in DataCenter.SystemWarnings)
 			{

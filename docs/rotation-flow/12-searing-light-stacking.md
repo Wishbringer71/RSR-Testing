@@ -10,21 +10,21 @@ Angabe. Das Dokument benutzt den englischen Bezeichner, weil der Code ihn trägt
 
 ## Antwort
 
-- **Ein Beschwörer:** Searing Light fällt im Einschiebeplatz **vor** der Burst-Beschwörung (Solar Bahamut,
-  unterhalb seiner Stufe Demi-Bahamut), und die Beschwörung wartet dafür, wenn der Buff bereit ist oder in den
-  Platz des Warte-GCDs zurückkehrt. So steht der Buff vor dem ersten Burstschaden, und sein Takt bleibt an
-  Solar gebunden. Läuft Solar dem Buff davon (schnellerer GCD), geht er bei Abklingzeit, wenn andere Mitglieder
-  in diesem Kampf Raidbuffs setzen, sonst in der nächsten Demi-Phase (A957, A974).
+- **Ein Beschwörer:** Searing Light fällt im ersten Einschiebeplatz **hinter** der Burst-Beschwörung (Solar Bahamut,
+  unterhalb seiner Stufe Demi-Bahamut, darunter die Dreadwyrm Trance). Der erste Umbral Impulse folgt erst einen GCD nach
+  ihr; der Buff steht also vor dem ersten Burstschaden und deckt hinten zwei statt eines Primal-GCDs. Keine Beschwörung
+  wartet auf ihn. Wird er frei, wenn Solar nicht steht, geht er bei Abklingzeit, wo andere Mitglieder in diesem Kampf
+  Raidbuffs setzen, sonst in der nächsten Demi.
 - **Mehrere Beschwörer:** Die Ladung bleibt bei Solar, bis ein anderer dort zuvorkommt. Stand im letzten
   eigenen Solar-Fenster ein fremder Searing Light oder läuft Solar dem Buff bei schnellerem GCD davon, ist jede große
-  Beschwörung ein Zündfenster. Sind alle
+  Beschwörung ein Zündfenster; eine lose Ladung geht auch außerhalb, solange ein Raidbuff der Gruppe läuft. Sind alle
   Burstphasen dauerhaft von anderen belegt, weicht die Ladung in den Titan-Block aus, in den Ifrit-Block,
-  wenn der Spieler ohnehin am Ziel steht oder in dieser Runde noch eine Primal folgt. Die Beschwörung wartet auf keinen abkühlenden Buff, nur auf einen,
-  der bis zum nächsten GCD bereit ist.
+  wenn der Spieler ohnehin am Ziel steht oder in dieser Runde noch eine Primal folgt.
 - **Immer:** Ein fremder Searing Light zählt als Buff-Fenster für die eigenen Aetherflow-Ausgaben. Über einen
-  laufenden Buff gleich welcher Herkunft zündet RSR nicht, auch nicht in seinen letzten Sekunden. Ein fälliger
-  Schimmerschild geht vor jeder Demi vor, und vor einer Wiederbelebung oder Heilung als nächstem GCD
-  wartet der Buff.
+  laufenden Buff gleich welcher Herkunft zündet RSR nicht, auch nicht in seinen letzten Sekunden und auch nicht, wenn
+  ihn nur andere Mitglieder in Reichweite tragen. Kommt der eigene Buff erst in der laufenden Demi zurück, warten Astral
+  Flow und Enkindle auf ihn. Ein fälliger Schimmerschild geht vor jeder Demi vor, vor einer Wiederbelebung oder Heilung
+  als nächstem GCD wartet der Buff, und mit ausgeschaltetem Burst zündet er gar nicht.
 
 ## Seine Vorgabe: eine Regel, die sich der Lage anpasst
 
@@ -81,21 +81,22 @@ geht vor“ und unter „Ausgeschlossen“ den Punkt zu Addle.
 
 **Sein Prüfvorschlag zu mehreren Beschwörern:** „die prüfung der abklingzeit darf aber nicht dazu führen, dass alle
 demis verzögert werden (siehe mehrere Beschwörer in gruppe), da erfolgt ein ausweichen auf den nächsten demi bzw. im
-negativfall auf den stärksten primal." Er gilt („Die Beschwörung wartet nur, wo sie den Burst nicht verschiebt“).
+negativfall auf den stärksten primal." Er gilt ohne Ausnahme: Keine Beschwörung wartet auf den Buff („Die Beschwörung wartet nie auf den Buff“).
 
 ## Anforderungen und tragende Annahmen
 
 | Nr. | Vorgabe | prüfbares Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|---|
-| S1 | Searing Light ist aktiv, bevor der erste Burstschaden entsteht (seine Vorgabe, A115) | Beim einzigen Beschwörer mit 2,50 s GCD steht der Buff vor dem ersten Umbral Impulse jeder Solar-Phase | „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Punkte 1 und 2 | Wirktext von Summon Solar Bahamut ohne Potenz („Der erste Burstschaden kommt nach der Beschwörung“) | ACT-Mitschnitt: Searing Light an (Zeile 26) vor dem ersten Umbral Impulse (Zeile 21) der Phase |
-| S2 | Die Regel passt sich der Lage an; Zurückhalten nur für die Phase, in der ein anderer zuvorkam (seine Vorgabe, Punkte 1 bis 5) | Die Ladung bleibt bei Solar, bis ein anderer im eigenen Solar-Fenster zündet oder Solar ihr bei schnellerem GCD davonläuft; danach öffnet jede große Beschwörung | „Mehrere Beschwörer: das Zündfenster“ | A70, Modell V8 | `searing_light_coverage.py`, Abschnitt „V8"; ACT: Zündzeitpunkte beider Beschwörer |
-| S3 | Ausweichen in eine Zwischenphase erst, wenn ein anderer wiederholt zuvorkommt (seine Vorgabe, Punkt 6) | Außerhalb einer Burstphase nur bei dauerhaft belegten Phasenarten, in den Titan-Block, in den Ifrit-Block am Ziel oder solange noch eine Primal folgt, nur auf einen abgelaufenen Buff | „Das Phasenbuch“, „Welcher Block beim Ausweichen“ | Modell: Gegenspieler in jeder Phasenart; nur der Titan-Block, weil das Modell keinen Standort kennt („Grenzen“) | `searing_light_coverage.py`, Spalte „plugin" (Modus `plugin_narrow`) |
-| S4 | Die Prüfung der Abklingzeit verzögert nicht alle Demis (sein Prüfvorschlag) | Die Beschwörung wartet nur auf einen Buff, der bis zum nächsten GCD bereit ist, nie auf einen laufenden fremden | „Die Beschwörung wartet nur, wo sie den Burst nicht verschiebt“ | Rechnung: ein verschobenes Fenster kostet 1450 Potenz | ACT: Abstand der großen Beschwörungen gegen ihre Abklingzeit |
-| S5 | Schimmerschild vor der Demi, wenn er nötig ist (sein Hinweis) | Ein fälliger und wirkbarer Schild nimmt den Platz vor jeder Demi vor Searing Light | „Der Schimmerschild geht vor“ | Wirktext „Can only be executed while Carbuncle is summoned", A129 | ACT: Radiant Aegis (Zeile 21) vor der Beschwörung bei angekündigtem Raidwide |
-| S6 | Sicherheit der Gruppe vor Schaden (Spielweise) | Vor einer Wiederbelebung oder Heilung als nächstem GCD wartet der Buff; Swiftcast bleibt für Wiederbelebungen | „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Punkt 3; „Was in die Restzeit von Searing Light noch hineingeht“ | A206 | ACT: Resurrection oder Physick vor der Beschwörung, Searing Light danach |
-| S7 | Ohne Gruppen-Buffs gehört der Buff in eine Burstphase (seine Meldung vom 26.11.2026) | Ohne beobachteten Raidbuff eines anderen zündet der einzige Beschwörer nur in einer großen Beschwörung oder im Platz davor | „Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Absatz „Läuft Solar dem Buff davon“ | A974 | ACT: Abstand des Buffs zur nächsten großen Beschwörung in Inhalten ohne fremden Raidbuff |
-| S9 | „jede einzelne überschnittene sekunde ist eine zuviel“ (seine Vorgabe, 25.12.2026) | RSR zündet erst, wenn der Buff eines anderen auf null steht, und nicht, solange einer unterwegs ist | „Der Schutz gegen Überschreiben“; Konzept 03, „Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist“ | Modell mit Vorlauf 0 gegen zwei GCDs | `DefenseTrace.log`, „own group buff: …“; ACT: zweiter Einsatz nie vor dem Ende des ersten |
+| S1 | Searing Light ist aktiv, bevor der erste Burstschaden entsteht (seine Vorgabe, A115) | Bei 2,50 s GCD fällt der Buff in jeder Solar-Phase zwischen der Beschwörung und dem ersten Umbral Impulse | „Ein Beschwörer: Zündung hinter der Burst-Beschwörung“, Punkt 1 | Wirktext von Summon Solar Bahamut ohne Potenz; gemessen folgt der erste Umbral Impulse im Median 2,5 s nach ihr | `DefenseTrace.log`, Zeile „Searing Light in …“; ACT-Mitschnitt: Searing Light (Zeile 21) vor dem ersten Umbral Impulse der Phase |
+| S2 | Die Regel passt sich der Lage an; Zurückhalten nur für die Phase, in der ein anderer zuvorkam (seine Vorgabe, Punkte 1 bis 5) | Die Ladung bleibt bei Solar, bis ein anderer im eigenen Solar-Fenster zündet oder Solar ihr bei schnellerem GCD davonläuft; danach öffnet jede große Beschwörung, und der Raidbuff eines anderen, solange niemand Solar hält | „Mehrere Beschwörer: das Zündfenster“ | A70, Modell V8 | `searing_light_coverage.py`, Abschnitt „V8"; ACT: Zündzeitpunkte beider Beschwörer |
+| S3 | Ausweichen in eine Zwischenphase erst, wenn ein anderer wiederholt zuvorkommt (seine Vorgabe, Punkt 6) | Außerhalb einer Burstphase für den Block nur bei dauerhaft belegten Phasenarten, in den Titan-Block, in den Ifrit-Block am Ziel oder solange noch eine Primal folgt, nur auf einen abgelaufenen Buff | „Das Phasenbuch“, „Welcher Block beim Ausweichen“ | Modell: Gegenspieler in jeder Phasenart; nur der Titan-Block, weil das Modell keinen Standort kennt („Grenzen“) | `searing_light_coverage.py`, Spalte „plugin" (Modus `plugin_narrow`) |
+| S4 | Die Prüfung der Abklingzeit verzögert nicht alle Demis (sein Prüfvorschlag) | Keine Beschwörung wartet auf Searing Light | „Die Beschwörung wartet nie auf den Buff“ | Rechnung über ganze Kämpfe: Warten kostet 1 bis 3 % des eigenen Schadens | ACT: Abstand der großen Beschwörungen gegen ihre Abklingzeit |
+| S5 | Schimmerschild vor der Demi, wenn er nötig ist (sein Hinweis) | Ein fälliger und wirkbarer Schild nimmt den Platz vor jeder Demi | „Der Schimmerschild geht vor“ | Wirktext „Can only be executed while Carbuncle is summoned", A129 | ACT: Radiant Aegis (Zeile 21) vor der Beschwörung bei angekündigtem Raidwide |
+| S6 | Sicherheit der Gruppe vor Schaden (Spielweise) | Vor einer Wiederbelebung oder Heilung als nächstem GCD wartet der Buff; Swiftcast bleibt für Wiederbelebungen | „Ein Beschwörer: Zündung hinter der Burst-Beschwörung“, Punkt 3; „Was in die Restzeit von Searing Light noch hineingeht“ | A206 | ACT: Resurrection oder Physick vor der Beschwörung, Searing Light danach |
+| S7 | Ohne Gruppen-Buffs gehört der Buff in eine Burstphase (seine Meldung vom 26.11.2026) | Ohne beobachteten Raidbuff eines anderen zündet der einzige Beschwörer nur, während eine große Beschwörung steht | „Läuft Solar dem Buff davon“ | A974 | ACT: Abstand des Buffs zur nächsten großen Beschwörung in Inhalten ohne fremden Raidbuff |
+| S9 | „jede einzelne überschnittene sekunde ist eine zuviel“ (seine Vorgabe, 25.12.2026) | RSR zündet erst, wenn der Buff eines anderen bei ihm und jedem Mitglied in Reichweite auf null steht, und nicht, solange einer unterwegs ist | „Der Schutz gegen Überschreiben“; Konzept 03, „Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist“ | Modell mit Vorlauf 0 gegen zwei GCDs | `DefenseTrace.log`, „own group buff: …“; ACT: zweiter Einsatz nie vor dem Ende des ersten |
 | S8 | Vorrang haben die regulären Gruppen (seine Vorgabe) | Entschieden wird an eins bis fünf Beschwörern | „Der maßgebliche Bereich ist eins bis fünf“ | Modell | `searing_light_coverage.py`; `--all` für sechs bis acht |
+| S10 | Mit ausgeschaltetem Burst hält RSR die Burst-Fähigkeiten zurück (Bedeutung des Schalters; jeder andere Job bindet seinen Gruppenbuff daran) | Kein Searing Light bei ausgeschaltetem Burst; die Beschwörungen laufen weiter | „Ein Beschwörer: Zündung hinter der Burst-Beschwörung“, Punkt 1 | `IsBurst` im Zündfenster | ACT: kein Searing Light, solange der Schalter aus ist |
 
 Die Zündung bei Abklingzeit, wo andere Mitglieder Raidbuffs setzen, ist meine Ableitung aus The Balance („on cooldown")
 unter S2: Die Lage bestimmt die Wahl, und mit Gruppen-Buffs ist ihr Zwei-Minuten-Raster die Lage.
@@ -107,10 +108,14 @@ unter S2: Die Lage bestimmt die Wahl, und mit Gruppen-Buffs ist ihr Zwei-Minuten
   könnten. Ginge er verloren, ohne zu erneuern, ändert sich nichts, weil RSR nie in einen laufenden Buff zündet. *Vorhersage:* In einem
   ACT-Mitschnitt mit zwei Beschwörern zeigt eine Zeile 26 für Searing Light auf einem Spieler, dessen erster Buff noch
   läuft, die Dauer 20 s und keine zweite gleichzeitige Instanz; zwei gleichzeitige Instanzen widerlegen die Annahme.
-- *Jobanzeige oder Beschwörungstaste nennen im Platz vor der Beschwörung schon die nächste Demi* (keine Quelle sagt es).
-  Stimmt es nicht, gibt die Regel diese Quelle auf und fällt auf die Reihenfolge zurück
-  („Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Punkt 1); ein falsches „ja“ kostet eine Minute Buff vor einer
-  schwächeren Demi. Lauf: die Regel selbst, die jede genannte Demi gegen die gekommene hält.
+- *Der Platz hinter der Beschwörung ist meist frei* (gemessen am Verhalten von 62 Spitzenkämpfen nur, dass er benutzt wird: 72 von
+  293 Einsätzen fielen dort). Stimmt es nicht – Lux Solaris und Addle nehmen beide Plätze –, fällt der Buff hinter den
+  ersten Umbral Impulse; auch wenn das in jeder Solar-Phase geschähe, bleibt die Regel in der Rechnung mindestens so gut
+  wie der Platz vor der Beschwörung („Der Platz hinter der Beschwörung“). Lauf: `DefenseTrace.log`, Zeile „Searing Light in …“.
+- *Jobanzeige oder Beschwörungstaste nennen vor der Beschwörung schon die nächste Demi* (keine Quelle sagt es). Daran
+  hängen nur die aufgehobenen Necrotize (Konzept 01, SMN) und der Kampfbeginn. Stimmt es nicht, gibt die Regel diese
+  Quelle auf und fällt auf die Reihenfolge zurück („Welche Demi als nächste kommt“). Lauf: die Regel selbst, die jede
+  genannte Demi gegen die gekommene hält.
 - *Ein Buff in einer Demi-Phase bringt je Sekunde mehr als einer außerhalb* [Schätzung: nicht gemessen; die Demi-Phase
   trägt Beschwörung, Enkindle und Astral Flow, außerhalb nur Füller und Searing Flash]. Stimmt es nicht, kostet das
   Warten auf die nächste Demi ohne Gruppen-Buffs Buffzeit ohne Gegenwert. Lauf: Schaden unter dem Buff je Phase im
@@ -122,22 +127,22 @@ unter S2: Die Lage bestimmt die Wahl, und mit Gruppen-Buffs ist ihr Zwei-Minuten
 
 **Falsifikation je Regelgruppe**, wo sie nicht schon beim Abschnitt steht (ohne Gruppen-Buffs: Absatz
 „Läuft Solar dem Buff davon“; die übrigen Fassungen unter „Ausgeschlossen“):
-- *Zündung vor der Burst-Beschwörung und Warten.* Nullvariante: Zündung in der Phase ohne Warten – der Buff fällt hinter
-  den ersten Umbral Impulse und bleibt dort in jeder Solar-Phase
-  („Warum die Beschwörung wartet: sonst bleibt ein Rückstand für immer“). Kein Defekt? Widerlegt durch seine Meldung
-  „cooldown von searing light ist später nicht fertig, wenn burst phase läuft." Option falsch? Das Warten innerhalb der
-  Demi kostet mehr, als es bringt („Auch das Warten innerhalb der Demi ist teurer als sein Ertrag“). Ausgeliefert, und
-  nichts ändert sich? Wo der Platz vor der Beschwörung frei ist, fiel der Buff schon dort; die Regel wirkt nur, wo
-  Schild, Addle oder Ruby Rite ihn nehmen.
+- *Zündung hinter der Burst-Beschwörung ohne Warten.* Nullvariante: Zündung im Platz davor, und die Beschwörung wartet
+  auf den Buff – der Buff läuft über den GCD der Beschwörung, der keinen Schaden macht, und jedes Warten verschiebt alle
+  folgenden Demis („Der Platz hinter der Beschwörung“). Kein Defekt? Widerlegt in der Rechnung: 0,7 bis 2,9 Potenz je
+  Sekunde mehr bei jedem GCD von 2,30 bis 2,50 s. Option falsch, weil der Buff wieder je Zyklus weiter nach hinten rutscht (seine
+  Meldung „cooldown von searing light ist später nicht fertig, wenn burst phase läuft")? Widerlegt an der Messung: Solar
+  kommt im Median 120,7 s nach der vorigen, der Buff ist nach 120 s zurück; er holt je Zyklus 0,7 s auf. Ausgeliefert,
+  und nichts ändert sich? Die Zeile „Searing Light in …“ nennt je Einsatz den Abstand zur Beschwörung.
 - *Das Zündfenster mehrerer Beschwörer.* Kein Defekt? Widerlegt im Modell: Gegen Gegenspieler auf Solar bringt nur Solar
-  im synchronen Pull 24,7 % gegen 43,2 % mit V8 (drei Beschwörer). Option falsch? Die weite Fassung verliert bis zu 4,1
+  im synchronen Pull 25,2 % gegen 43,8 % mit V8 (drei Beschwörer). Option falsch? Die weite Fassung verliert bis zu 4,2
   Punkte, wo die eigene Ladung mitten im Zyklus frei wird („Gemessen: was im Kampf ankommt“). Ausgeliefert, und nichts
   ändert sich? Bei auseinandergelaufenen Rotationen liegen alle Fassungen gleichauf; sie wirkt im synchronen Fall.
-- *Das Phasenbuch.* Nullvariante: kein Ausweichen (V2) – gegen Gegenspieler in jeder Phasenart 44,6 % gegen 51,2 % (drei
+- *Das Phasenbuch.* Nullvariante: kein Ausweichen (V2) – gegen Gegenspieler in jeder Phasenart 45,2 % gegen 54,4 % (drei
   Beschwörer, synchron). Option falsch? Ausweichen ohne Buch (V7) gibt die eigene Burstphase ohne Kollision auf
   („Ausgeschlossen“). Ausgeliefert, und nichts ändert sich? Es greift erst ab drei Beschwörern, deren andere jede Phase
   belegen, und frühestens nach drei Minuten; in den übrigen Gruppen gewollt nie.
-- *Der Schimmerschild.* Nullvariante: Searing Light nimmt den einzigen Platz vor der Demi, und der Schild bleibt die
+- *Der Schimmerschild.* Nullvariante: Die Beschwörung fällt, bevor der Schild gewirkt ist, und er bleibt die
   ganze Phase aus („Warum so“). Kein Defekt? Der Wirktext schließt den Schild unter der Demi aus. Option falsch? Den
   Schild hinter die Demi zu legen geht nicht. Ausgeliefert, und nichts ändert sich? Ohne Modul von BossModReborn wirkt
   er nur auf einen laufenden Cast; das ist die Grenze des reaktiven Wegs.
@@ -145,128 +150,119 @@ unter S2: Die Lage bestimmt die Wahl, und mit Gruppen-Buffs ist ihr Zwei-Minuten
 ## Die Regel
 
 
-### Ein Beschwörer: Zündung vor der Burst-Beschwörung
+### Ein Beschwörer: Zündung hinter der Burst-Beschwörung
 
-1. **Zündung.** Im Einschiebeplatz **vor** der Burst-Beschwörung — Solar Bahamut, unterhalb seiner
-   Stufe Demi-Bahamut —, sobald deren Abklingzeit bis zum nächsten GCD abläuft (`burstAboutToStart`:
-   Burst an, Beschwörung bis zum nächsten GCD bereit, und sie ist die Burst-Demi laut
-   `NextBigSummonIsBurst`); sonst in der Phase (`burstInSolar`).
-
-   Welche Demi als nächste kommt, nennt das Spiel zweimal: in der Jobanzeige („The type of Demi is also
-   indicated and changes upon summon", The Balance) und auf der Beschwörungstaste. Ob einer der beiden
-   Namen im Einschiebeplatz vor der Beschwörung schon gilt, während ihre Abklingzeit noch läuft, sagt
-   keine Quelle. Die Regel steuert deshalb selbst nach (A317): Sie hält fest, was Anzeige und Taste
-   nannten, als die Beschwörung zum ersten Mal bis zum nächsten GCD bereit war, und vergleicht es beim
-   Betreten der Demi mit der, die kam. Eine Quelle, die dort einmal eine andere Demi nannte, fragt sie in
-   dieser Sitzung nicht mehr – zuerst die Anzeige, dann die Taste, zuletzt die Reihenfolge (die
-   Burst-Demi folgt auf jede andere, und ein Kampf beginnt mit ihr). Die Reihenfolge allein sieht nicht,
-   wenn das Spiel sie zurücksetzt, und keine Demi, die beschworen wurde, während die Rotation nicht lief.
-   Ein falsches „ja" ist der teure Fehler: Der Buff ginge vor eine schwächere Demi und kühlte noch ab,
-   wenn eine Minute später die Burst-Demi kommt; ein falsches „nein" lässt ihn nur einen GCD später in der
-   Phase selbst folgen.
-2. **Die Beschwörung wartet** (`searingSettled`), wenn der Buff bereit ist oder so früh zurückkehrt, dass
-   er noch in den Einschiebeplatz des GCDs passt, den das Warten kostet. Sie wartet nicht bei laufendem
-   Buff gleich welcher Herkunft, bei ausgeschaltetem Burst oder Searing Light, vor einer Beschwörung, die
-   nicht die Burst-Demi ist, und unterhalb der Stufe von Searing Light.
+1. **Zündung.** Mit eingeschaltetem Burst im ersten freien Einschiebeplatz hinter der Burst-Beschwörung
+   (`SearingLightWindowOpen`): Solar Bahamut, unterhalb seiner Stufe Demi-Bahamut. Auf den Stufen 66 bis 69 gibt es
+   Searing Light, aber noch keinen Demi-Bahamut; dort trägt die Dreadwyrm Trance den Burst (15 s, Astral Impulse sofort,
+   Deathflare als Abschluss). Solange die nächste große Beschwörung bis zum nächsten GCD bereitsteht und folgen kann,
+   wartet eine freie Ladung den einen GCD und fällt hinter sie statt davor – vor jeder Demi, nicht nur vor Solar.
+2. **Keine Beschwörung wartet** auf den Buff („Die Beschwörung wartet nie auf den Buff“).
 3. **Nicht vor einer Wiederbelebung oder Heilung als nächstem GCD** (`higherGcdFirst`: Resurrection,
-   Physick; A206). Beide stehen im Dispatch vor der Beschwörung, und eine hart gewirkte Wiederbelebung
-   dauert acht Sekunden: Ein jetzt gezündeter Buff liefe, während die Beschwörung wartet, und die letzten
-   GCDs der Solar-Phase fielen aus seinen 20 s. Die Wiederbelebung behält ihren Vorrang (seine
-   Sicherheitsregel), und der Buff bleibt bei Solar. Die Regel fragt, was der nächste GCD **nicht** ist,
-   und gerät darum nicht in das Henne-Ei-Problem der Ankündigung (Konzept 11, „Der Abbruch eines laufenden Zaubers trifft keine Wiederbelebung“).
+   Physick; A206). Eine hart gewirkte Wiederbelebung dauert acht Sekunden; ein jetzt gezündeter Buff liefe so lange ohne
+   Schaden. Die Wiederbelebung behält ihren Vorrang (seine Sicherheitsregel). Die Regel fragt, was der nächste GCD **nicht**
+   ist, und gerät darum nicht in das Henne-Ei-Problem der Ankündigung (Konzept 11, „Der Abbruch eines laufenden Zaubers trifft keine Wiederbelebung“).
+4. **Kommt der Buff erst in der laufenden Demi zurück, warten Astral Flow und Enkindle auf ihn**
+   („Kommt der Buff erst in der laufenden Demi zurück“).
 
-4. **Nur vor einer Beschwörung, die wirklich folgt** (A1584). Drei Lagen, in denen die Abklingzeit bereit ist und die Beschwörung trotzdem nicht kommt:
-   - *Karfunkel ist fort.* Jede große Beschwörung verlangt es („Can only be executed while Carbuncle is summoned“), und eine Primal schickt es weg („Current pet will leave the battlefield while Topaz Titan is present, and return once gone“). Es steht
-     5,6 bis 8,0 s nach der Primal wieder da, im Median 5,9 s (259 Beschwörungen in den Mitschnitten vom 02. bis 25.12.2026). Der Platz vor der Beschwörung öffnet deshalb nur, solange Karfunkel steht und das Spiel die Beschwörung nicht ablehnt (`CarbuncleStands`).
-   - *Der Kampf hat noch nicht begonnen.* RSR beschwört eine Demi erst im Kampf. Eine Primal ging davor als erster Schlag hinaus und hielt die bereite Demi 6 bis 8 s auf (viermal in diesen Mitschnitten). Steht Karfunkel und ist die Demi zum nächsten GCD bereit, eröffnet der Füller – Ruin IV mit Rand
-     des Ruins, sonst Ruin III oder Tri-disaster –, und die Demi folgt (`DemiWaitsForCombat`). In Bewegung, wo kein Füller geht, schlägt weiter die Primal zuerst zu; Searing Light wartet dann auf Karfunkel.
-   - *Die Gegner fallen vorher.* Searing Light trägt wie die übrigen Gruppen-Schadensbuffs eine Restzeit-Schwelle von 10 s (Konzept 03, „Das Ende der Gruppe“) und bleibt für das nächste Rudel. Die Beschwörung wartet nicht auf den zurückgehaltenen Buff: Ihre Abklingzeit ist halb so lang, und ihre stärksten Treffer
-     fallen in den ersten GCDs.
+**Im Kampf:** Die Beschwörung selbst macht keinen Schaden, der erste Umbral Impulse folgt 2,5 s später. Der Buff fällt
+dazwischen, deckt alle sechs Umbral Impulse und danach zwei GCDs des ersten Primals. Die gewebten Abschlüsse kommen
+hinter ihm, weil er im Angriffszweig zuerst gefragt wird.
 
-   *Gemessen* (Mitschnitt vom 25.12.2026, vier von 21 eigenen Einsätzen lagen 4,1 bis 7,5 s vor der Beschwörung): zweimal eine Primal am Kampfbeginn (7,5 und 6,4 s), einmal ein Gegner mit 1 % LP, der vor der Beschwörung fiel (6,9 s), einmal die Abfrage der Abklingzeit (4,1 s, „Bereit bis zum nächsten GCD“ unten).
-   *Bilanz:* 20 s Buff decken eine Phase von 15 s ganz, wenn er höchstens 5 s vor ihr beginnt; bei 6,4 bis 7,5 s fehlen die letzten 1,4 bis 2,5 s, und auf einem fallenden Rudel fast alles. Die Demi am Kampfbeginn kommt rund 5 s früher und mit ihr jede weitere; der Preis ist
-   der stärkere erste Treffer der Primal (800 gegen 400 Potenz), deren Phase nach der Demi wiederkommt. *Gegenthese (die übrige Primal verfällt mit der Demi):* Trifft zu, weil die Demi alle drei neu gibt; ein Kampf reiht aber dieselben Phasen nur in anderer Folge, und der Füller am Anfang kostet einen GCD.
-   *Gegenthese (wartet der Buff auf Karfunkel, kann er den Platz verpassen):* Dann kommt die Demi einen GCD später – nur nach einer Primal in Bewegung. *Nicht geändert:* eine Primal im Kampf kurz vor der bereiten Demi (acht Fälle in diesen Mitschnitten); sie bringt 800 Potenz und ihre Riten gegen eine um wenige Sekunden spätere Demi.
+**Wann die Beschwörung folgen kann.** Drei Lagen, in denen die Abklingzeit bereit ist und die Beschwörung trotzdem nicht kommt:
+- *Karfunkel ist fort.* Jede große Beschwörung verlangt es („Can only be executed while Carbuncle is summoned“), und eine Primal schickt es weg („Current pet will leave the battlefield while Topaz Titan is present, and return once gone“). Es steht
+  5,6 bis 8,0 s nach der Primal wieder da, im Median 5,9 s (259 Beschwörungen in den Mitschnitten vom 02. bis 25.12.2026). „Die nächste Demi steht an“ heißt deshalb: Abklingzeit bis zum nächsten GCD bereit, Karfunkel da, und das Spiel lehnt die Beschwörung nicht ab (`CarbuncleStands`).
+- *Der Kampf hat noch nicht begonnen.* RSR beschwört eine Demi erst im Kampf. Eine Primal ging davor als erster Schlag hinaus und hielt die bereite Demi 6 bis 8 s auf (viermal in diesen Mitschnitten). Steht Karfunkel und ist die Demi zum nächsten GCD bereit, eröffnet der Füller – Ruin IV mit Rand
+  des Ruins, sonst Ruin III oder Tri-disaster –, und die Demi folgt (`DemiWaitsForCombat`). In Bewegung, wo kein Füller geht, schlägt weiter die Primal zuerst zu. *Bilanz:* Die erste Demi kommt rund 5 s früher und mit ihr jede weitere; der Preis ist der stärkere erste Treffer der Primal (800 gegen 400 Potenz), deren Phase nach der Demi wiederkommt.
+- *Die Gegner fallen vorher.* Searing Light trägt wie die übrigen Gruppen-Schadensbuffs eine Restzeit-Schwelle von 10 s (Konzept 03, „Das Ende der Gruppe“) und bleibt für das nächste Rudel. Die Beschwörung geht: Ihre Abklingzeit ist halb so lang, und ihre stärksten Treffer fallen in den ersten GCDs.
 
-**Im Kampf:** Searing Light steht vor dem ersten Umbral Impulse jeder Solar-Phase. Kann es vor der
-Beschwörung nicht fallen — etwa weil davor Ruby Rite gewirkt wird —, kommt Solar einen GCD später, und
-Searing Light geht in den Platz dieses GCDs. Solar und der Buff verschieben sich dabei gemeinsam; der
-Burst bleibt geschlossen, weil der einzige Beschwörer ihn selbst setzt.
+Weil der Buff erst hinter der Beschwörung fällt, läuft er in keiner dieser Lagen ins Leere. Vor ihr gezündet tat er es: Vier von 21 eigenen Einsätzen lagen 4,1 bis 7,5 s vor der Beschwörung (Mitschnitt vom 25.12.2026).
 
-**Gelesen wird die Bereitschaft der Beschwörung, nicht der nächste GCD.** Andernfalls entstünde dasselbe
-Henne-Ei-Problem wie bei der Wiederbelebung (Konzept 11, „Der Abbruch eines laufenden Zaubers trifft keine Wiederbelebung“): Der Buff wartete darauf, angekündigt zu
-werden, und die Ankündigung auf den Buff.
+**„Bereit bis zum nächsten GCD" zählt in Sekunden ab jetzt** (`ActionCooldownInfo.ReadyWithin`). `WillHaveOneCharge` zählt ab dem nächsten GCD; mit dem Rest des laufenden GCDs als Spanne zählte es ihn doppelt (A1584).
 
-**„Bereit bis zum nächsten GCD", nicht „bereit".** Fragte die Regel nach abgelaufener Abklingzeit, wäre der Platz davor
-schon vorbei, wo die Abklingzeit auf einem GCD-Wechsel endet, und ebenso, wo sie mitten in einem GCD endet (A126).
-Auf dem GCD-Raster endet sie nicht sicher: Zwischen zwei Beschwörungen laufen GCDs mit anderer Wiederholzeit
-(Emerald Rite 1,5 s, Ruby Rite 3,0 s, Slipstream 3,5 s), die den Takt gegen die Abklingzeit verschieben.
-Gefragt wird in Sekunden ab jetzt (`ActionCooldownInfo.ReadyWithin`). `WillHaveOneCharge` zählt ab dem nächsten GCD; mit dem Rest des laufenden GCDs als Spanne zählte es ihn doppelt und öffnete den Platz bis zu einen GCD zu früh (A1584).
+**Welche Demi als nächste kommt** (`NextBigSummonIsBurst`), fragen der Kampfbeginn und die aufgehobenen Necrotize; die
+Zündung braucht es nicht. Das Spiel nennt sie zweimal: in der Jobanzeige („The type of Demi is also indicated and changes upon
+summon", The Balance) und auf der Beschwörungstaste. Ob einer der beiden Namen vor der Beschwörung schon gilt, während
+ihre Abklingzeit noch läuft, sagt keine Quelle. Die Regel steuert deshalb selbst nach (A317): Sie hält fest, was Anzeige
+und Taste nannten, als die Beschwörung zum ersten Mal bis zum nächsten GCD bereit war, und vergleicht es beim Betreten der
+Demi mit der, die kam. Eine Quelle, die einmal eine andere nannte, fragt sie in dieser Sitzung nicht mehr – zuerst die
+Anzeige, dann die Taste, zuletzt die Reihenfolge (die Burst-Demi folgt auf jede andere, und ein Kampf beginnt mit ihr).
 
-**Läuft Solar dem Buff davon.** Ist die Burst-Beschwörung nicht bis zum nächsten GCD bereit und der Buff frei (Solar, Bahamut und Phoenix teilen eine Abklingzeit, Gruppe 10 des Aktionsblatts; bereit ist also vor jeder großen Beschwörung eine, und gemeint ist nur die, die den Burst eröffnet, `NextBigSummonIsBurst`), zündet
-der einzige Beschwörer mit Burst so: Hat in diesem Kampf ein anderes Mitglied einen Raidbuff gesetzt
-(`GroupBurstWatch.AnySeen`, Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“), bei Abklingzeit
-(`SearingLightOnCooldownAlone`); sonst nur in einer großen Beschwörung (Solar, Bahamut, Phoenix) oder im Platz
-unmittelbar davor (`SearingLightInAnyDemi`), mit Solar als erster Wahl. Die Burst-Beschwörung wartet in beiden
-Fällen höchstens einen GCD auf ihn (`searingSettled`). In einer Gruppe mit Buffs folgt er seiner eigenen Abklingzeit,
-nicht einer vorhergesagten Uhr der Gruppe. (A957, A974) Mit einem zweiten Beschwörer gilt die zweite Hälfte, solange Solar
-öfter wiederkommt als der Buff – zweimal die Wiederholzeit der Demi ist kürzer als die von Searing Light, also bei jedem
-GCD unter 2,50 s (`SolarOutrunsSearingLight`): Die lose Ladung zündet in der nächsten großen Beschwörung oder im Platz
-davor, auch wenn niemand bei Solar zuvorkam. Bei Abklingzeit zündet sie dort nicht, weil sie außerhalb einer Burstphase
-erst ausweicht, wenn alle belegt sind (S3). Bei 2,50 s GCD bleibt sie bei Solar, bis ein anderer dort zuvorkommt
-(„Mehrere Beschwörer: das Zündfenster“) (A1330).
-*Grund:* Die Abklingzeit der Demi-Beschwörungen verkürzt sich mit dem Zaubertempo, die von Searing Light nicht (The
-Balance, Summoner Basic Guide, Patch 7.55, gelesen 21.11.2026:
-„the summon demi-primal abilities also scale with spell speed“;
-„With higher spell speed, subsequent Summon Solar Bahamuts will become available before Searing Light“). Bei 2,50 s GCD
-fallen Buff und Solar zusammen; darunter beginnt jede Solar-Phase früher gegenüber dem Buff, und ohne die Regel wartete
-er je dritten Zyklus rund 95 s seiner 120 s auf die nächste Solar. Wo andere Mitglieder Zwei-Minuten-Buffs setzen,
-verlangt The Balance die Abklingzeit:
-„Searing Light should be used on cooldown to align with all other two minute party buffs“;
-„Aligning with other party buffs should be prioritized over aligning with your own burst phases“. Ohne sie gibt es kein
-Raster, auf das der Buff fallen könnte, und bei Abklingzeit fiele er neben jede Burstphase; die Bindung an eine
-Burstphase folgt aus seiner Meldung vom 26.11.2026 („beschwörer abweichung searing light von burstphase"). Dass Bahamut
-und Phoenix dabei als Burstphasen gelten, übertrage ich aus Punkt 3 seiner Vorgabe, der den Fall eines zuvorkommenden
-Beschwörers regelt („nächste anstehende Burstphase (Bahamut oder Phoenix)"). The Balance verzögert eine Demi gar nicht,
-auch nicht, um Lücken zu füllen („do not delay your demi-primals by inserting additional Ruin III casts“); der eine GCD
-ist eine eigene Abwägung: Er stellt den Buff vor den ersten Burstschaden (S1) und kostet keine Demi-Nutzung, solange der
-Kampf nicht in diesem GCD endet.
-*Gemessen:* Bei seinem GCD von 2,35 s kam eine Demi alle 57 s, Solar Bahamut alle 114 s, Searing Light alle 120 s
-(Upload 20.11.2026): 18:48:58 Solar, Buff 6 s später; 18:50:53 Solar, Buff 11 s später; im nächsten Zyklus wäre er erst
-nach dem Ende der 15-s-Phase frei geworden (Solar um 18:52:47, Buff um 18:53:04, gerechnet; der Kampf endete 18:54:07).
-Ohne die Bindung an eine Burstphase (seine Mitschnitte vom 20. bis 25.11.2026, 63 eigene Searing Lights) fiel er in
-Pilgers Pfad (ohne Raidbuff eines anderen) fünfmal 17 bis 32 s **vor** Solar Bahamut – bei 20 s Buff und 15 s Phase
-deckt er die Phase dann zu höchstens 3 s oder gar nicht –; in Mistwake (Gruppe mit Barde) 3 bis 14 s nach Solar, danach
-17 bis 25 s vor Phoenix und Bahamut, also höchstens in deren ersten 3 s, und 10 bis 13 s hinter den Buffs des Barden; in
-Edens Tor bei Battle Litany des Dragoons (+1 bis +2 s), während Bahamut 8 bis 15 s davor lag – dort trug
-„bei Abklingzeit“.
-*Im Kampf:* Pilgers Pfad, 23.11.2026 20:40:46: Der Buff ging 27,6 s vor Solar und lief 7,6 s vor ihrem Beginn aus; mit
-der Regel wartet er bis in den Platz vor Solar. In Mistwake gilt „bei Abklingzeit“, weil der Barde Raidbuffs setzte. Zündet
-ein zweiter Beschwörer nicht im eigenen Solar-Fenster, blieben Bahamut und Phoenix ohne diese Regel zu, und der Buff
-wartete je dritten Zyklus rund 95 s auf Solar.
-*Gerechnet für zwei Beschwörer* (Notizrechnung am 23.12.2026: Demi-Takte von 54 bis 59,5 s, je 500 Kämpfe von 3 bis
-12 min, der andere zündet nie, bei Solar, bei Abklingzeit oder in jeder Demi, zufällig versetzt; 32 Lagen): Die offene
-Regel hebt die Zeit unter Searing Light in jeder Lage, um 0,3 bis 2,3 Punkte (Standardfehler bis 0,11). Der eigene
+### Läuft Solar dem Buff davon
+
+**Die Lage.** Die Abklingzeit der Demi-Beschwörungen verkürzt sich mit dem Zaubertempo, die von Searing Light nicht (The
+Balance, Summoner Basic Guide, Patch 7.55, gelesen 21.11.2026: „the summon demi-primal abilities also scale with spell
+speed“; „With higher spell speed, subsequent Summon Solar Bahamuts will become available before Searing Light“). Bei
+2,50 s GCD fallen Buff und Solar zusammen; darunter beginnt jede Solar-Phase früher gegenüber dem Buff. *Gemessen* bei
+2,35 s: eine Demi alle 57 s, Solar alle 114 s, der Buff alle 120 s (20.11.2026); er kommt im ersten Zyklus 0,7 s, im
+zweiten 6 bis 8 s, im dritten 11 bis 15 s nach Solar und danach nicht mehr in ihr. Eine Ladung kann auch durch Tod oder eine
+Phase ohne Ziel lose werden.
+
+**Die Regel für eine Ladung, die frei ist, während Solar nicht steht:**
+
+| Lage | Wann sie fällt | Grund |
+|---|---|---|
+| Allein, ein anderes Mitglied hat in diesem Kampf einen Raidbuff gesetzt (`GroupBurstWatch.AnySeen`) | sofort | Das Zwei-Minuten-Raster der anderen ist das, worauf „on cooldown“ ausrichtet (The Balance: „Aligning with other party buffs should be prioritized over aligning with your own burst phases“) |
+| Allein, ohne fremden Raidbuff | in der nächsten großen Beschwörung, gleich welcher | Ohne Raster fiele sie neben jede Burstphase (seine Meldung vom 26.11.2026: „beschwörer abweichung searing light von burstphase“) |
+| Mit einem zweiten Beschwörer, Solar läuft dem Buff davon (`SolarOutrunsSearingLight`) | in der nächsten großen Beschwörung | Solar wandert auf die Ladung zu; warten kostete je drittem Zyklus rund 95 s Buff |
+| Mit einem zweiten Beschwörer, niemand hält Solar, ein fremder Raidbuff wirkt gerade | sofort | Dasselbe Raster wie allein; der Buff des anderen steht nicht im Weg |
+| Mit einem zweiten Beschwörer sonst | bei Solar, oder wo das Zündfenster öffnet („Mehrere Beschwörer: das Zündfenster“) | Bei genau 60 s Takt kehrte sie sonst nie zu Solar zurück |
+
+In jeder Zeile wartet sie den einen GCD, wenn die nächste Beschwörung ansteht, und fällt hinter sie.
+
+**Allein bei genau 2,50 s GCD bleibt eine lose Ladung in Bahamut und Phoenix, und das ist richtig.** Auf Solar zu warten
+kostet einmal 60 s, einen halben Einsatz; der Gewinn ist je Zyklus der Unterschied der Phasen, 1600 Potenz mal 5 %, also 80
+Potenz. Ein halber Einsatz in Bahamut trägt mit den mitwandernden Aetherflow-Ausgaben und Searing Flash rund 250 Potenz
+eigenen Schaden; die Wartezeit hätte sich also nach drei bis vier Zyklen gelohnt, sechs bis acht Minuten, und für jedes Mitglied der
+Gruppe kommt ein halber Buff als Preis dazu. Ohne fremden Raidbuff sind es Kämpfe allein, in kleiner Gruppe oder in Dungeons, und
+die sind kürzer.
+
+**Mit einem zweiten Beschwörer** *gerechnet* (Notizrechnung am 23.12.2026: Demi-Takte von 54 bis 59,5 s, je 500 Kämpfe
+von 3 bis 12 min, der andere zündet nie, bei Solar, bei Abklingzeit oder in jeder Demi, zufällig versetzt; 32 Lagen): Die
+offene Regel hebt die Zeit unter Searing Light in jeder Lage, um 0,3 bis 2,3 Punkte (Standardfehler bis 0,11). Der eigene
 Schaden unter dem Buff ändert sich um −0,24 bis +1,6 Punkte; der Verlust entsteht bei Takten ab 58 s, wo die Ladung nach
-einer Störung länger in den schwächeren Phasen bleibt. Weil der Buff die ganze Gruppe verstärkt, überwiegt die Zeit
-schon in der Vierergruppe in jeder Lage (+0,2 bis +2,1 Punkte, wenn die anderen drei gleichmäßig Schaden machen). Bei
-genau 60 s Takt gilt sie nicht: Dort kehrte die lose Ladung nie von selbst zu Solar zurück („Gemessen: was im Kampf
-ankommt“); bei kürzerem Takt wandert Solar auf sie zu. *Preis:* Zündet der andere in dieselbe Lücke, hält die Sperre
-gegen das Überschreiben die eigene Ladung zurück, bis sein Buff ausläuft; das ist in der Rechnung enthalten.
-*Gegenthese 1 (ein Buff vor Bahamut oder Phoenix ist schwächer als in Solar):* Trifft für die Phase zu; das Warten auf
-Solar kostet aber bis zu 95 s Buff, das Warten auf die nächste Demi höchstens den Abstand bis zu ihr (rund 57 s bei
-2,35 s GCD). Die Annahme, Buff und Solar fielen beim einzigen Beschwörer ohnehin zusammen, ist für GCDs unter 2,50 s
-widerlegt. *Gegenthese 2 (Gruppe ohne beobachteten Buff):* Am Pull kennt die Uhr noch keinen Gruppen-Buff. Dort geht der
-Buff ohnehin mit Solar; danach zählen die beobachteten. Ein Mitglied, das seinen Buff in einem Rudel nicht setzt, zählt
-in diesem Rudel nicht – der Buff folgt dann der eigenen Burstphase. *Gegenthese 3 (ausgeliefert, und nichts ändert
-sich):* Läge der Buff schon in einer Demi-Phase, änderte sich nichts; gemessen lag er in Pilgers Pfad außerhalb;
-Mistwake belegt es nicht, weil dort „bei Abklingzeit“ galt. *Gegenthese 4 (auf die vorhergesagte Gruppe warten):*
-gemessen verworfen; ihre Bursts kamen in seinen Inhalten zu selten zur vorhergesagten Zeit (Konzept 03,
-„K3 – Fenster der Gruppe am Spiel messen“, A977).
+einer Störung länger in den schwächeren Phasen bleibt. Weil der Buff die ganze Gruppe verstärkt, überwiegt die Zeit schon
+in der Vierergruppe in jeder Lage (+0,2 bis +2,1 Punkte, wenn die anderen drei gleichmäßig Schaden machen; bündeln sie ihn
+unter ihren Raidbuffs, gewinnt die Zeile „ein fremder Raidbuff wirkt gerade“ dazu). Der Vergleich `SolarOutrunsSearingLight`
+liest Nennwerte: zweimal die Wiederholzeit der Demi gegen die von Searing Light. Knapp unter 60 s Takt – bis 59,5 s
+gerechnet – trägt er; ein Takt dazwischen entsteht nicht, weil Zaubertempo die Wiederholzeit in Hundertsteln der GCD-Länge kürzt
+und schon 2,49 s einen Takt von 59,76 s geben, der sich je Zyklus um eine halbe Sekunde verschiebt.
 
-**Keine Sonde:** Die Entscheidung fällt im Code, aus der Bereitschaft der Beschwörung und des Buffs, die
-beide hier und jetzt lesbar sind. Eine Messung, deren Auswertung über das Modell liefe, kostete je Wert
-einen Kampf, eine Ablesung, einen Bericht und eine Runde (seine Vorgabe).
+*Gemessen, was ohne die Bindung geschah* (seine Mitschnitte vom 20. bis 25.11.2026, 63 eigene Searing Lights): In
+Pilgers Pfad (ohne Raidbuff eines anderen) fiel der Buff fünfmal 17 bis 32 s vor Solar Bahamut und deckte die Phase
+höchstens 3 s oder gar nicht; in Edens Tor bei Battle Litany des Dragoons (+1 bis +2 s), während Bahamut 8 bis 15 s davor
+lag – dort trug „bei Abklingzeit“.
+- *Gegenthese (ein Buff vor Bahamut oder Phoenix ist schwächer als in Solar):* Trifft für die Phase zu; das Warten auf
+  Solar kostet aber bis zu 95 s Buff, das Warten auf die nächste Demi höchstens den Abstand bis zu ihr (rund 57 s bei
+  2,35 s GCD).
+- *Gegenthese (Gruppe ohne beobachteten Buff):* Am Pull kennt die Uhr noch keinen Gruppen-Buff. Dort geht der
+  Buff ohnehin mit Solar; danach zählen die beobachteten.
+- *Gegenthese (auf die vorhergesagte Gruppe warten):* gemessen verworfen; ihre Bursts kamen in seinen Inhalten zu selten
+  zur vorhergesagten Zeit (Konzept 03, „K3 – Fenster der Gruppe am Spiel messen“, A977). Die vierte Zeile fragt deshalb
+  den Buff, der jetzt wirkt, nicht den erwarteten.
+
+### Kommt der Buff erst in der laufenden Demi zurück
+
+Bei schnellerem GCD steht Solar 6 bis 8 s, bevor der Buff wieder bereit ist. Exodus (1500) und Sunflare (1000) fielen
+dann sofort, vor dem Buff; dasselbe gilt in Bahamut und Phoenix, wo die lose Ladung zündet. Beide Aktionen gehören zur
+Phase und verfallen erst mit ihr, ihre Abklingzeit hängt an der Beschwörung. Deshalb warten Enkindle und Astral Flow
+(Exodus, Akh Morn, Revelation; Sunflare, Deathflare), wenn alles zutrifft (`SearingLightComesInThisDemi`):
+- Burst ist an, Searing Light ist eingeschaltet, kein Searing Light läuft, und diese Demi ist ein Zündfenster;
+- der Buff kommt so zurück, dass danach noch zwei GCDs der Demi bleiben – vier Einschiebeplätze für ihn, Enkindle und
+  Astral Flow, einer als Reserve;
+- der Gegner überlebt die Rückkehr und diese zwei GCDs, und der Buff wird nicht für den nächsten Kampf aufgehoben;
+- der Buff wird nicht länger zurückgehalten, als die Demi Platz lässt (A1672). Hält RSR ihn für eine angekündigte Pause (Konzept 03, „K1,
+  erster Schritt – Grundlagen“, `DowntimeHold.HeldFor`), zählt deren Ende als Rückkehr: Der Boss verschwindet 5 s nach Solar, der Buff geht
+  erst danach, und Exodus und Sunflare fielen sonst mit der Demi aus – 2500 Potenz für 125. Steht der Buff eines anderen Beschwörers auf
+  einem Mitglied, ohne dich erreicht zu haben, kommt deiner ebenso wenig; die Abschlüsse und die Tinktur gehen gleich.
+
+*Bilanz:* In Solar 2500 Potenz unter 5 %, also 125 Potenz eigener Schaden je solcher Phase, in Bahamut 90, in Phoenix 65. *Preis:* Stirbt
+der Beschwörer oder verliert er das Ziel in den Sekunden des Wartens, verfallen beide Abschlüsse; das Warten dauert
+höchstens 10 der 15 s. *Verworfen:* die Beschwörung selbst bis zum Buff aufzuhalten – 1 bis 3 % des eigenen Schadens
+(„Die Beschwörung wartet nie auf den Buff“). *Falsifikation:* Kein Defekt? Gemessen kam der Buff bei 2,35 s GCD im
+zweiten Zyklus 6 s nach Solar, und die Abschlüsse sind ab dem ersten Platz wirkbar. Option falsch? Kommt der Buff doch
+nicht – eine Wiederbelebung geht vor –, endet das Warten zwei GCDs vor dem Ende der Demi von selbst. Ausgeliefert, und nichts
+ändert sich? Bei 2,50 s GCD gewollt nie.
 
 ### Der Schimmerschild geht vor
 
@@ -279,29 +275,29 @@ BossModReborn angekündigter Raidwide innerhalb der Wirkdauer des Schilds (aus s
 `DefensiveValues.DurationOf`) oder die stehende Verteidigungsflagge ohne eigenen Schild, wenn der Treffer den Beschwörer
 selbst erreicht (Konzept 13, „Wen ein gelisteter Flächencast erreicht“, Punkt „Selbstschutz fragt nach dem Spieler“: die
 Flagge fragt nach der Gruppe, der Schild schützt nur ihn). Wirkbar heißt Stufe, Option, Carbuncle und eine Ladung. Der
-Schild nimmt den Platz vor der Beschwörung **vor** Searing Light, und jede Beschwörung wartet, solange er fällig und
+Schild nimmt den Platz vor der Beschwörung **vor** jeder Angriffsfähigkeit, und jede Beschwörung wartet, solange er fällig und
 wirkbar ist — auch eine, die nicht die Burst-Demi ist, und bei ausgeschaltetem Burst. Ohne BossModReborn-Modul bleibt
 nur die Flagge, also ein Cast, der schon läuft; das ist die Grenze des reaktiven Wegs. Nach der Beschwörung bleibt der
 Schild für RSR der eigene, obwohl das Karfunkel, das ihn gelegt hat, ersetzt ist (Konzept 03, „„Vom Spieler" heißt auch:
 von einem Objekt, das ihm gehörte“, A514). Gälte er als fremd, zündete die nächste Abwehr die zweite Ladung auf den
 stehenden Schild.
 
-**Warum so:** Der angekündigte Schild steht in `GeneralAbility`, das die Kette erst **nach** dem
-Angriffszweig fragt. Ohne den Vorrang nähme Searing Light den einzigen Platz vor der Demi, und der Schild
-bliebe die ganze Phase aus.
+**Warum so:** Nähme Energy Drain oder Mountain Buster den einzigen Platz vor der Demi, bliebe der Schild die ganze Phase
+aus. Den angekündigten Schild fragt die Kette deshalb im Schutzplatz vor jeder Angriffsfähigkeit, der für alle Jobs gilt (Konzept
+03, „Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden“, `ProtectiveAbility`). Er ist das Einzige, worauf eine Beschwörung wartet.
 
 ### Mehrere Beschwörer: das Zündfenster
 
-**Das Zündfenster** (`SMN_Reborn.AttackAbility`):
+**Das Zündfenster** (`SearingLightWindowOpen`, `SMN_Reborn.SearingLight.cs`), nur mit eingeschaltetem Burst:
 
-`burstInSolar || burstAboutToStart || SearingLightOnCooldownAlone(burstSummonReady) || SearingLightInAnyDemi(burstSummonReady, inBigInvocation || demiAboutToStart) || (AnotherSummonerInParty && ((inBigInvocation && BurstPhaseHeldByAnother) || (AllSearingPhasesHeld && (TitanActive || (IfritActive && (am Ziel stehend || AnyPrimalReady))) && !HasAnySearingLight)))`
+| Lage | offen |
+|---|---|
+| Solar steht (unterhalb seiner Stufe Bahamut) | immer |
+| Bahamut oder Phoenix steht | allein immer; mit zweitem Beschwörer, wenn ein anderer Solar hält (`BurstPhaseHeldByAnother`) oder Solar öfter wiederkommt als der Buff (`SolarOutrunsSearingLight`) |
+| Die nächste große Beschwörung geht mit dem nächsten GCD | nie – der Buff fällt hinter sie |
+| Zwischen zwei Demis | allein, wenn in diesem Kampf Raidbuffs anderer kamen; mit zweitem Beschwörer, wenn ein fremder Raidbuff jetzt wirkt und niemand Solar hält, oder im Ausweichblock |
 
-Die beiden mittleren Glieder (`SMN_Reborn.Aetherflow.cs`) gelten mit Burst: das erste nur dem einzigen Beschwörer, das
-zweite auch mit einem zweiten, solange Solar öfter wiederkommt als der Buff. Wann welches greift, steht unter „Ein
-Beschwörer: Zündung vor der Burst-Beschwörung“, Absatz „Läuft Solar dem Buff davon“.
-
-`burstAboutToStart` öffnet den Platz vor der Burst-Beschwörung und, unter `AnotherSummonerInParty &&
-BurstPhaseHeldByAnother`, auch den vor Bahamut und Phoenix.
+Die Zeilen für die lose Ladung begründet „Läuft Solar dem Buff davon“.
 
 - **Gruppenprüfung als Schalter** (`AnotherSummonerInParty`): ein lebender Beschwörer in der Gruppe, der
   die Stufe von Searing Light hat (`SearingLightPvE.Level`, aus den Aktionsdaten). Tote zählen nicht, denn
@@ -312,12 +308,11 @@ BurstPhaseHeldByAnother`, auch den vor Bahamut und Phoenix.
 - **Bahamut und Phoenix öffnen bei 2,50 s GCD erst, wenn ein anderer bei Solar zuvorgekommen ist**
   (`SummonerRotation.BurstPhaseHeldByAnother`, Punkte 2 bis 4 seiner Vorgabe): Stand im letzten eigenen
   Solar-Fenster zu irgendeinem Zeitpunkt ein fremder Searing Light, oder steht er im laufenden, öffnet
-  jede große Beschwörung das Fenster. Sonst bleibt die Ladung bei Solar wie beim einzelnen Beschwörer.
+  jede große Beschwörung das Fenster. Sonst bleibt die Ladung bei Solar.
   Unterhalb der Stufe von Solar Bahamut ist Demi-Bahamut das beobachtete Fenster.
-- **Beobachtet wird das ganze Fenster, nicht sein Betreten.** Das Phasenbuch urteilt beim Betreten; ein fremder Buff,
-  der einen Augenblick später fällt, bliebe dort ungesehen, und im synchronen Pull bliebe die Ladung bei Solar, das der
-  andere schon hält. Ein früherer Lauf des Modells bezifferte das mit bis zu zehn Punkten; die Ausgabe vom 18.12.2026
-  weist diese Fassung nicht aus, die Zahl ist am heutigen Stand unbelegt.
+- **Beobachtet wird das ganze Fenster, nicht sein Betreten.** Jeder Buff fällt hinter einer Beschwörung, bei gemeinsamem
+  Kampfbeginn also kurz **nach** dem Betreten der eigenen Phase; ein Blick beim Betreten sähe ihn nie. Dieselbe
+  Beobachtung führt das Phasenbuch.
 - **Ausweichen** (Punkt 6 seiner Vorgabe): außerhalb einer Burstphase nur, wenn **alle** Phasenarten
   dauerhaft belegt sind (`AllSearingPhasesHeld`), dann in den Titan-Block, in den Ifrit-Block am Ziel
   stehend oder solange in dieser Runde noch eine Primal folgt (`AnyPrimalReady`), und nur auf einen vollständig
@@ -327,7 +322,7 @@ BurstPhaseHeldByAnother`, auch den vor Bahamut und Phoenix.
 Light, hat es abgeschaltet oder liegt mit seinem Takt daneben —, und wird die eigene Ladung erst nach
 diesem Fenster frei, hält RSR sie bis zur nächsten Solar-Phase: einmalig, höchstens 60 s länger, als sie
 bis Bahamut oder Phoenix gewartet hätte. Ohne diese Bedingung zündete es dort und bliebe für den Rest des
-Kampfes im Takt der schwächeren Phasen: 842 und 825 Potenz je GCD gegen 1083 bei Solar. Hält der andere
+Kampfes im Takt der schwächeren Phasen: 814 und 811 Potenz je GCD gegen 1043 bei Solar. Hält der andere
 Solar, ändert sich nichts: Sein Buff steht im eigenen Solar-Fenster, und Bahamut und Phoenix sind offen.
 
 **Was die Gruppenprüfung nicht leisten kann:** Sie sieht nicht, ob der andere Beschwörer RSR benutzt, ob
@@ -343,9 +338,9 @@ Blocks landet, ohne Anlauf, je eingestellter Reihenfolge (`smn_phase_potency.py`
 
 | Reihenfolge | Titan-Block | Ifrit-Block |
 |---|---|---|
-| Titan, Garuda, Ifrit (Voreinstellung) | **3880** | 3360 |
+| Titan, Garuda, Ifrit (Voreinstellung) | **3880** | 2960 |
 | Titan, Ifrit, Garuda | 3420 | **4200** |
-| Garuda, Titan, Ifrit | **3420** | 3360 |
+| Garuda, Titan, Ifrit | **3420** | 2960 |
 | Ifrit, Garuda, Titan | 3320 | **4480** |
 
 Folgt noch eine Primal, trägt der Ifrit-Block in jeder Reihenfolge mehr als der Titan-Block; ist Ifrit die letzte, folgen
@@ -354,16 +349,21 @@ Schaden am größten ist, Ifrit oder Titan.
 - *Nullvariante* (Ifrit nur am Ziel stehend): In zwei der vier Reihenfolgen wartet die Ladung auf den schwächeren Block,
   780 bis 1160 Potenz unter dem Buff weniger, also 39 bis 58 Potenz je Zündung, und die Gruppe bekommt den Buff bis zu
   zwei Blöcke später.
-- *Ifrit immer öffnen:* In der Voreinstellung 520 Potenz weniger unter dem Buff bei jeder weiteren Zündung, weil die
+- *Ifrit immer öffnen:* In der Voreinstellung 920 Potenz weniger unter dem Buff bei jeder weiteren Zündung, weil die
   Ladung nach 120 s in denselben Block zurückkehrt; dafür fiele die erste bis zu 36 s früher. Verworfen: Es
   widerspräche Punkt 6.
 - *Garuda-Block:* nicht geöffnet, weil Punkt 6 Ifrit oder Titan nennt.
+- *Im Titan-Block auf Ifrit warten, wo er der nächste ist* (Reihenfolge Titan, Ifrit, Garuda): 780 Potenz mehr unter dem
+  Buff, 39 Potenz eigener Schaden je Zündung. Verworfen: Der Preis sind 12,5 s, in denen einer der anderen – es sind
+  mindestens zwei, sonst griffe das Ausweichen nicht – seinen Buff legen kann; dann wartet die eigene Ladung bis zu 20 s
+  länger, und mit ihr rund ein Sechstel eines Einsatzes für die ganze Gruppe.
 - *Falsifikation.* Kein Defekt? In der Voreinstellung gab es keinen; der Unterschied liegt in den Reihenfolgen mit einer
   Primal nach Ifrit und dort, wo RSR Ifrit wegen des nahen Ziels vorzieht („Summon Ifrit first while Crimson Cyclone can
   follow“). Falsch gewählt? Wird die Ladung erst am Ende des Ifrit-Blocks frei, trägt der Buff die nächste Primal ganz,
   also mindestens deren Block. Ausgeliefert, und nichts ändert sich? Bei höchstens zwei Beschwörern gewollt nie: Das
   Ausweichen verlangt, dass andere jede Burstphase belegen.
 - *Preis:* keiner im Schaden gefunden; das Modell rechnet ohne Bewegung.
+
 **Am Ziel steht, wer 0 Yalm Abstand hat** — seine Präzisierung: „wenn der beschwörer bereits beim boss steht
 (0 yalm), dann wäre der gapcloser nur noch damage und kein risiko." Gemessen wird von Trefferfläche zu
 Trefferfläche (`ActionTargetInfo.StandsAtTarget`, A138): Die Trefferflächen berühren sich. Ob das Spiel
@@ -386,26 +386,25 @@ welche Phase anzustreben ist — angestrebt wird immer jede freie Burstphase, di
 Unterschied zwischen „für diese Phase zurückhalten" und „diese Phase aufgeben"; die Vorgabe sagt
 ausdrücklich das Erste, und ihr Punkt 5 versucht Solar in der nächsten Runde erneut.
 
-**Wie es bucht** (`SummonerRotation.UpdateSearingPhaseBook`, je Phasenwechsel einmal, fortgeschrieben in
+**Wie es bucht** (`SummonerRotation.UpdateSearingPhaseBook`, je Phase einmal beim Verlassen, fortgeschrieben in
 `UpdateInfo`):
-- Beim Betreten einer Phase mit fremdem Searing Light ist sie *gesehen*; war sie es schon beim letzten
-  Betreten, ist sie *belegt*. Ein Betreten ohne fremden Buff löscht beides.
-- Läuft der eigene Buff, bleibt das Fenster ungewertet und wird später in derselben Phase erneut gefragt —
-  sonst löschte eine in Solar gesetzte Ladung beim Betreten von Bahamut dessen Eintrag auf die Kraft eines
-  selbst gewirkten Buffs hin.
+- Stand irgendwann in der Phase ein fremder Searing Light, ist sie *gesehen*; war sie es schon beim letzten
+  Mal, ist sie *belegt*. Eine Phase ohne fremden Buff löscht beides.
+- Stand in ihr nur der eigene, bleibt sie ungewertet: Die eigene Ladung hielt die anderen fern und sagt nicht, ob
+  jemand die Phase beansprucht. Kam der eigene nach einem fremden, zählt der fremde.
 - **Bahamut und Phoenix buchen gemeinsam, wo Solar existiert** (`BookSlot`). Searing Light kommt nach
   120 Sekunden wieder, bei 2,50 s GCD ein Beschwörungsfenster alle 60 — ein Zünder trifft dann stets Fenster
   gleicher Parität. Bei schnellerem GCD kommt die Demi früher (57 s bei 2,35 s), und ein fremder Zünder wandert je
-  Zyklus um den Unterschied durch die Fenster; das Buch trifft ihn beim Betreten seltener an, „belegt“ entsteht
-  seltener, und die Ausweichklausel greift seltener (im Modell nicht abgebildet, „Grenzen“). Ein fremder Cast in einem Solar-Fenster heißt: Er nimmt dauerhaft Solar; einer in Bahamut oder
+  Zyklus um den Unterschied durch die Fenster; „belegt“ entsteht dann seltener, und die Ausweichklausel greift seltener
+  (im Modell nicht abgebildet, „Grenzen“). Ein fremder Cast in einem Solar-Fenster heißt: Er nimmt dauerhaft Solar; einer in Bahamut oder
   Phoenix: Er wechselt zwischen beiden, beide sind vergeben. Unterhalb von Solar wechseln Bahamut und
   Phoenix jedes Fenster, und ein Zünder kehrt in dasselbe zurück; dort buchen sie getrennt.
 - **„Alle belegt" fragt nur die Phasen, die die Stufe hat.** Unterhalb von Solar oder Phoenix wäre die
   Klausel sonst in jedem stufensynchronisierten Inhalt unerreichbar.
 - **Außerhalb des Kampfes wird das Buch geleert.** Ein neuer Kampf beginnt beim Verhalten ohne Ausweichen
   und erreicht die Klausel erst, wenn jede Phase zweimal mit fremdem Buff angetroffen wurde — auf Stufe 100
-  frühestens nach drei Minuten: Solar ist beim zweiten Betreten nach 120 s belegt, das gemeinsam gebuchte Paar
-  Bahamut und Phoenix nach 180 s.
+  mit dem Ende der vierten Demi, frühestens nach 195 s: Solar ist dann seit 135 s belegt, das gemeinsam gebuchte Paar
+  Bahamut und Phoenix seit eben. Der Titan-Block danach ist der erste, in den ausgewichen wird.
 
 **Warum ohne Zeitwert und ohne Urheber:** Die Rücksetzung geschieht durch die Beobachtung selbst — wer
 aufhört zu zünden (gestorben, gegangen, Job gewechselt), wird beim nächsten Durchgang nicht mehr
@@ -415,37 +414,43 @@ diese Phase für mich zu haben? Was der Merker braucht, beobachtet der Client oh
 nennt den Urheber des laufenden Buffs. Abfragen fremder Abklingzeiten, die es nicht gibt, braucht die
 Regel nicht.
 
-### Die Beschwörung wartet nur, wo sie den Burst nicht verschiebt
+### Die Beschwörung wartet nie auf den Buff
 
-Mit einem zweiten Beschwörer wartet die Beschwörung auf keinen abkühlenden Buff, nur auf einen, der bis
-zum nächsten GCD bereit ist, und bei einem laufenden fremden Buff auf gar keinen. Wer außerhalb des
-Solar-Fensters zündet, setzt Searing Light zu einem anderen Zeitpunkt auf Abklingzeit; wartete die
-Solar-Beschwörung dann auf den Buff, verschöbe die Ausweichregel die teuerste Phase des Zyklus — eine
-Verschiebung um ein Fenster kostete 1450 Potenz (Solar gegen Bahamut), mehr als der gesamte Zugewinn an Buffzeit. Das ist sein
-Prüfvorschlag: kein Verzögern aller Demis, stattdessen Ausweichen auf die nächste Demi oder den stärksten
-Primal. Vor Bahamut und Phoenix wartet die Beschwörung nur, solange sie offen sind
-(`BurstPhaseHeldByAnother`); sonst fällt dort kein Buff, und das Warten bliebe vergeblich.
+Weder allein noch mit einem zweiten Beschwörer hält Searing Light eine große Beschwörung auf. Hinter ihr liegen zwei
+Einschiebeplätze vor dem ersten Schaden; ein bereiter Buff fällt dort, ohne dass jemand wartet, und ein noch abkühlender
+fällt, sobald er kommt. Ein Warten verschöbe diese Demi und jede folgende:
+- *Einen GCD warten:* rund 1000 Potenz am Ende des Kampfes, wenn die letzte Demi dadurch kürzer ausfällt, gegen 17 bis 28 Potenz, die der
+  Buff an einem GCD gewinnt.
+- *Bis zum Buff warten* (bei schnellerem GCD): in der Rechnung über Kämpfe von 2 bis 12 Minuten 1 bis 3 % des eigenen
+  Schadens weniger, bei jedem GCD.
+- *Eine Verschiebung um ein ganzes Fenster* kostete 1600 Potenz (Solar gegen Bahamut).
+
+Das ist sein Prüfvorschlag: kein Verzögern der Demis, stattdessen Ausweichen auf die nächste Demi oder den stärksten Primal.
 
 **Die drei großen Beschwörungen teilen eine Abklingzeit.** Ihre Wirktexte sagen „does not share a recast
 timer with any other actions"; die Action-Tabelle des Spiels führt alle drei samt Aethercharge in
 derselben Abklingzeitgruppe 10, dazu die GCD-Gruppe als zweite (xivapi, `CooldownGroup` und
-`AdditionalCooldownGroup`, 12.10.2026). `burstAboutToStart` liest auf Stufe 100 die Abklingzeit von Solar
-und damit die gemeinsame.
+`AdditionalCooldownGroup`, 12.10.2026). Wer die Abklingzeit einer von ihnen liest, liest die gemeinsame.
 
-### Der fremde Buff als Buff-Fenster
+### Aetherflow, Abschlüsse und Tinktur unter dem Buff
 
-Painflare, Necrotize und Fester fallen in der Solar-Phase unter `inSolarUnique && HasAnySearingLight`
-(`SMN_Reborn.AttackAbility`, dreimal). `HasAnySearingLight` fragt `PlayerHasStatus(false, …)`, also den
-Buff gleich welcher Herkunft; `HasSearingLight` zählt nur den eigenen. Im Kampf: Ab zwei Beschwörern
-landen die Aetherflow-Ausgaben im laufenden fremden Fenster statt daneben; bei einem Beschwörer fallen
-beide Prüfungen zusammen. Ein Nachteil ist nicht erkennbar: Der Buff wirkt multiplikativ, unabhängig von
-seiner Herkunft. Eine Defektbehebung: Die Bedingung soll „im Buff-Fenster" heißen und sagte „in meinem
-Buff-Fenster"; der Auftraggeber hat das bestätigt.
+**Painflare, Necrotize und Fester fallen unter jedem laufenden Searing Light**, dem eigenen wie dem fremden, in jeder
+Phase (`HasAnySearingLight`; `HasSearingLight` zählt nur den eigenen). Der Buff wirkt multiplikativ, gleich woher er
+kommt; der Auftraggeber hat bestätigt, dass die Bedingung „im Buff-Fenster“ heißen soll, nicht „in meinem Buff-Fenster“.
+Ausgenommen ist die ungerade Minute: Kommen Burst-Beschwörung und eigener Buff vor dem nächsten Energy Drain zurück, bleibt der
+Vorrat für Solar, auch wenn in Bahamut oder Phoenix ein fremder Buff läuft (Konzept 01, SMN, „Die Necrotize der ungeraden Minute
+warten auf das Zwei-Minuten-Fenster“) – dort liegen neben Searing Light die Raidbuffs der anderen.
+- *Bilanz:* Gebunden an die Solar-Phase allein gingen die Stapel an jedem Buff vorbei, der in Bahamut, Phoenix oder einem
+  Primal-Block fällt: zweimal 500 Potenz, 50 Potenz Schaden je Einsatz. Preis: keiner; außerhalb eines Buffs gehen sie weiter
+  rechtzeitig vor dem nächsten Energy Drain.
 
-**Die Burst-Medizin bleibt beim eigenen Buff** (`UseBurstMedicine` unter `HasSearingLight`): Sie ist knapp
-(Wiederverwendung 300 s, HQ 270 s; Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“) und gehört unter den eigenen
-Buff, der bei 2,50 s GCD im Solar-Fenster liegt, dem stärksten des Zyklus; an einen
-fremden Buff gehängt landete sie irgendwo.
+**Die Tinktur fällt in der Burst-Demi**, nicht irgendwo unter dem eigenen Buff: Burst an, Solar (unterhalb seiner Stufe Bahamut, auf 66
+bis 69 die Dreadwyrm Trance) steht, und Searing Light kommt in dieser Demi nicht erst noch. Sie wirkt 30 s auf den eigenen
+Schaden, ist knapp (Wiederverwendung 300 s, HQ 270 s; Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“) und gehört in die
+stärkste Phase. Am eigenen Buff hängend fiele sie in Bahamut, Phoenix oder einen Primal-Block, sobald die Ladung nicht in
+Solar geht, und ohne eigenen Buff – weil ein anderer Solar hält – gar nicht.
+- *Bilanz:* In Solar liegen in 17,5 s 7300 Potenz und die Aetherflow-Ausgaben, in einem Primal-Block 3675. Preis: Wer Solar wegen
+  Tod oder fehlendem Ziel auslässt, trinkt eine Demi später.
 
 ### Der Schutz gegen Überschreiben
 
@@ -479,7 +484,10 @@ dort steht:
 - *Andere Allianzgruppe:* Searing Light erreicht nur die eigene Gruppe, gleich wie nah der andere steht. Der zweite trägt den Buff dann nicht, und
   seine Zündung ist richtig, weil seine Gruppe sonst keinen hätte. In zehn seiner Mitschnitte vom Dezember 2026 liegen 85 Paare
   verschiedener Beschwörer unter 19 s auseinander. In 68 hatte der erste Buff den zweiten nicht erreicht, obwohl beide höchstens 30 y voneinander standen.
-- *Gleiche Gruppe, aber beim ersten Einsatz tot oder weiter als 30 y entfernt:* wie oben, der Buff steht nicht auf ihm.
+- *Gleiche Gruppe, aber beim ersten Einsatz tot oder weiter als 30 y entfernt:* Der Buff steht nicht auf ihm, aber auf den
+  anderen, und die eigene Zündung überschriebe ihn dort. Die Sperre fragt deshalb auch die lebenden Mitglieder im
+  Wirkradius (Konzept 03, „Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist“). Preis: bis zu 20 s, in denen er selbst ohne
+  Buff bleibt, 5 % seines Schadens; Gewinn: der Rest des fremden Buffs auf jedem anderen Mitglied.
 - *Von Hand gedrückt:* Ein Tastendruck, auch ein abgefangener („Intercept your action presses“), geht ohne die Sperre, weil der Spieler ihn will.
 - *Einstellung der Aktion geändert:* Prüfung des Status aus oder ein Vorlauf über 0 GCDs erlaubt.
 - *Im selben Augenblick:* Drücken beide, bevor die Aktion des anderen sie erreicht, geht einer verloren. Das trägt nur die Laufzeit
@@ -497,10 +505,11 @@ nach dem Ablauf. Die fünf überschnittenen verloren zusammen rund 50 s Buff.
 
 | Ort | Was dort steht |
 |---|---|
-| `SummonerRotation.cs` mit den Teildateien `.SearingLight.cs` und `.Universal.cs` (A746) | `HasAnySearingLight` (Buff gleich welcher Herkunft), `AnotherSummonerInParty`, `NextBigSummonIsBurst` (nächste große Beschwörung ist die Burst-Demi: Jobanzeige, dann Beschwörungstaste, dann Reihenfolge, jede gegen die gekommene Demi gehalten, `CheckDemiNames`), Phasenbuch (`UpdateSearingPhaseBook`, `AllSearingPhasesHeld`, `BookSlot`), Beobachtung des Burst-Fensters (`BurstPhaseHeldByAnother`, in `UpdateSearingPhaseBook` fortgeschrieben) |
-| `SMN_Reborn.AttackAbility` | Zündfenster, Platz vor der Beschwörung (`burstAboutToStart`), Schild vor der Demi, Rückhalt vor Wiederbelebung und Heilung (`higherGcdFirst`), Aetherflow-Ausgaben unter `HasAnySearingLight` |
-| `SMN_Reborn.DemiFollows.cs` | ob die Beschwörung folgen kann (`CarbuncleStands`), die Eröffnung mit dem Füller (`DemiWaitsForCombat`), Zeile „Searing Light ahead of the summon“ in `DefenseTrace.log` |
-| `SMN_Reborn.UseSummonsAndTrances` | Warten der Beschwörung (`searingSettled`, `RadiantAegisDueBeforeDemi`) |
+| `SummonerRotation.cs` mit den Teildateien `.SearingLight.cs` und `.Universal.cs` (A746) | `HasAnySearingLight` (Buff gleich welcher Herkunft), `AnotherSummonerInParty`, `NextBigSummonIsBurst` (nächste große Beschwörung ist die Burst-Demi, `CheckDemiNames`), Phasenbuch (`UpdateSearingPhaseBook`, `AllSearingPhasesHeld`, `BookSlot`), Beobachtung des Burst-Fensters (`BurstPhaseHeldByAnother`) |
+| `SMN_Reborn.SearingLight.cs` | Zündfenster (`SearingLightWindowOpen`), die Burst-Demi (`InBurstDemi`), das Warten der Abschlüsse (`SearingLightComesInThisDemi`), `SolarOutrunsSearingLight`, Zeile „Searing Light in …“ in `DefenseTrace.log` |
+| `SMN_Reborn.AttackAbility` | Schild vor der Demi, Searing Light, Rückhalt vor Wiederbelebung und Heilung (`higherGcdFirst`), Abschlüsse, Aetherflow-Ausgaben |
+| `SMN_Reborn.DemiFollows.cs` | ob die Beschwörung folgen kann (`CarbuncleStands`), die Eröffnung mit dem Füller (`DemiWaitsForCombat`) |
+| `SMN_Reborn.UseSummonsAndTrances` | die Beschwörungen, gehalten nur vom Schild (`RadiantAegisDueBeforeDemi`) |
 
 Betroffen sind Endnutzer als Beschwörer und, über die geschützten Eigenschaften der Basisklasse, Autoren
 abgeleiteter Beschwörer-Rotationen — additiv, ohne geänderte Signatur. Der Vorlauf der
@@ -508,71 +517,41 @@ Sperre gilt für alle Gruppen-Schadensbuffs (Konzept 03).
 
 ## Begründung
 
-### Der erste Burstschaden kommt nach der Beschwörung
+### Der Platz hinter der Beschwörung
 
-`Summon Solar Bahamut` (`ActionId.resx`, 36992) nennt **keine Potenz**: „Enters Lightwyrm Trance and summons
-Solar Bahamut to fight your target. Solar Bahamut will execute Luxwave automatically on the targets
-attacked by you after summoning.“ Der Beschwörungs-GCD richtet also nichts aus; Luxwave (160) folgt den
-**eigenen** Angriffen. Der erste Schaden der Phase ist der erste GCD danach — Umbral Impulse (640) samt
-automatischem Luxwave, zusammen 800 Potenz.
+**Der erste Burstschaden kommt einen GCD nach der Beschwörung.** `Summon Solar Bahamut` (`ActionId.resx`, 36992) nennt
+**keine Potenz**: „Enters Lightwyrm Trance and summons Solar Bahamut to fight your target. Solar Bahamut will execute
+Luxwave automatically on the targets attacked by you after summoning.“ Luxwave (160) folgt den **eigenen** Angriffen. Der
+erste Schaden der Phase ist der erste Umbral Impulse (640) samt Luxwave, zusammen 800 Potenz. *Gemessen* (FFLogs,
+30.12.2026, die besten Beschwörer in 62 Kämpfen gegen sieben Bosse): Der erste der sechs Umbral, Astral Impulse oder
+Fountain of Fire kommt im Median 2,5 s nach der Beschwörung, der letzte nach 14,9 s; sechs waren es in 519 von 542 Demis.
 
-**Der Platz hinter der Beschwörung ist umkämpft, der davor nicht. Preis des Platzes davor: Der Buff läuft über den GCD der Beschwörung, der keinen Schaden macht; The Balance zündet nach diesem GCD (TODO, „Searing Light: Platz vor der Beschwörung, Zahl der Demi-GCDs, Burst aus“).** Der Wirktext der Beschwörung gewährt selbst
-Refulgent Lux („Additional Effect: Grants Refulgent Lux Duration: 30s“). Sobald sie aufgeht, wird Lux Solaris wirkbar,
-und `HealAreaAbility` fragt die Kette **vor** `AttackAbility` (in `CustomRotation.Ability` stehen die Heilzweige vor dem
-Angriffszweig); er kann den Platz dahinter nehmen, sobald die Flächenheilungsflagge steht und die Zündregel von Lux
-Solaris sie freigibt (`LuxSolarisDecision`, Konzept 01, „Wann Lux Solaris zündet“). Dazu kommen dort Addle und ein
-Trank. Schluss aus Wirktext und Zweigreihenfolge, keine Spielbeobachtung.
+**Davor gegen dahinter.** Der Buff wirkt 20 s, die Phase braucht ihn ab 2,5 s nach der Beschwörung.
+- *Davor* läuft er über deren GCD, der keinen Schaden macht, und reicht hinten für einen Primal-GCD (800 Potenz).
+- *Dahinter* deckt er dieselben sechs Impulse und hinten zwei GCDs (1140 mit Titan, 1360 mit Ifrit).
 
-**Vor der Beschwörung kommen aus Heilung und Verteidigung nur Schild und Addle in Betracht.** Die Zweigkette des Fähigkeitenpfads (Konzept 03, „B · Die Slot-Kette (identisch für jeden Job)“) stellt Notfall, Unterbrechung, Reinigung, Rettungsrückgriff, Haltung, Rückstoßschutz,
-Positionierung, Flächen- und Einzelheilung, Tempo, Spott, Flächen- und Einzelverteidigung, Bewegung,
-Trank und Phönixfeder vor den Angriffszweig, in dem Searing Light an erster Stelle steht. „Heilung oder
-Verteidigung“ heißt beim Beschwörer Schimmerschild und Addle; seine einzige nennenswerte Heilung ist die
-Flächenheilung aus einer laufenden Demi, und die kann **vor** der Beschwörung nicht feuern:
-`ModifyLuxSolarisPvE` setzt `StatusNeed = [StatusID.RefulgentLux]`, `ModifyRekindlePvE` prüft `InPhoenix`
-— beides entsteht **aus** der Phase. Addle fällt bei gesetzter Verteidigungsflagge; der Schild geht dort
-absichtlich vor. Nimmt einer davon den Platz, wartet die Beschwörung einen GCD, und der Buff fällt in dessen
-Platz. Eine Absicherung über `CanUse` als Prüfung scheidet aus: `CanUse` weist der Aktion ihr Ziel zu, eine Prüfung damit verändert die Wahl (A415).
+Über ganze Kämpfe gerechnet (Notizrechnung am 30.12.2026, 120 bis 720 s, ein Beschwörer, der Buff auf der Uhr mit seiner
+Abklingzeit) bringt der Platz dahinter je Sekunde 1,3 Potenz mehr bei 2,50 s GCD, 2,9 bei 2,45 s, 0,7 bei 2,40 s, 0,8 bei 2,35 s
+und 1,0 bei 2,30 s; der Vorsprung bei schnellerem GCD kommt daher, dass keine Demi wartet. The Balance zündet nach der
+Beschwörung, und die gemessenen Spieler tun es: 292 von 293 Einsätzen, im Median 3,2 s nach ihr.
+- *Gegenthese (dort drängen sich andere Fähigkeiten):* Der Platz ist umkämpft. Die Beschwörung gewährt Refulgent Lux
+  („Additional Effect: Grants Refulgent Lux Duration: 30s“), und `HealAreaAbility` fragt die Kette vor `AttackAbility`; dazu
+  Addle. Zwei Plätze liegen vor dem ersten Schaden; nehmen beide etwas anderes, fällt der Buff hinter den ersten Umbral
+  Impulse und kostet 15 bis 23 Potenz. Auch wenn das in jeder Solar-Phase geschieht, bleibt die Rechnung mindestens gleichauf.
+- *Gegenthese (ein Rückstand bleibt für immer):* Seine Meldung „cooldown von searing light ist später nicht fertig, wenn burst
+  phase läuft“ beschreibt ihn: Beide Abklingzeiten laufen ab der Nutzung. Er wächst aber nicht: Zwischen zwei Solar
+  liegen gemessen im Median 120,7 s (5 % unter 119,9, 95 % unter 125,8), zwischen zwei möglichen Zündungen 120. Der Buff holt je
+  Zyklus 0,7 s auf, und hinter der Beschwörung liegen 2,5 s Spielraum. Der Buff fiel damals zurück, weil die Zündung erst
+  öffnete, als die Beschwörung schon bereit war, und diese dann auf ihn wartete (A126); beides gibt es nicht mehr.
+- *Gegenthese (Raidbuffs der anderen fallen vor der Beschwörung):* Am Pull setzt eine Gruppe ihre Buffs nach dem ersten bis
+  dritten GCD; der Platz dahinter liegt näher daran als der davor.
 
-**Warum die Beschwörung wartet: sonst bleibt ein Rückstand für immer.** Gemeldet: „cooldown von searing
-light ist später nicht fertig, wenn burst phase läuft." Die Abklingzeiten der Beschwörung und des Buffs
-laufen ab ihrer **Nutzung**; fällt der Buff einmal hinter die Beschwörung, ist er in der nächsten
-Solar-Phase um denselben Betrag zu spät bereit, und in jeder weiteren.
-- **Ohne Warten:** Sind beide Plätze hinter der Beschwörung belegt, fällt der Buff hinter den ersten
-  Umbral Impulse, und weil nichts ihn zurückholt, bleibt er dort in jeder folgenden Solar-Phase: 15 bis
-  23 Potenz eigener Schaden je Zwei-Minuten-Zyklus, mehr mit jedem weiteren solchen Fall.
-- **Mit Warten** wird der Rückstand jede Solar-Phase eingeholt. Die Beschwörung kommt einen GCD später,
-  Searing Light geht in den Platz dieses GCDs. Der einzige Beschwörer setzt den Burst selbst: Solar und
-  der Buff verschieben sich gemeinsam, und im Kampf ändert sich dadurch nur der Zeitplan der späteren
-  Demis — spürbar erst am Kampfende, wo die letzte Demi-Phase knapper ausfallen kann.
-
-*Dass hinter Ruby Rite kein Platz bleibt, folgt aus Code und Spieldaten: 2,8 s Gießzeit, 3,0 s
-Wiederholzeit (xivapi, 12.10.2026).*
-
-**Auch das Warten innerhalb der Demi ist teurer als sein Ertrag.** Hält man statt der Beschwörung den
-ersten GCD der Phase an, bis die offenen Fähigkeiten gewoben sind, verschiebt sich keine Demi — die
-Abklingzeit läuft ab der Beschwörung —, aber jeder folgende GCD. Der Zyklus verliert dadurch den
-billigsten GCD anteilig: 0,2 bis 0,7 Sekunden kosten 32 bis 112 Potenz, gerechnet mit Ruin III
-(400 je 2,5 s). Bei einem GCD unter 2,5 Sekunden kommt ein zweiter Verlust hinzu:
-`smn_phase_potency.py` zählt dann sieben statt sechs Würfe in der Phase, der letzte Umbral Impulse
-liegt nur 0,12 bis 0,6 Sekunden vor dem Ende der 15 Sekunden, und ein Clip darüber kostet ihn, rund
-400 Potenz. Der Ertrag ist, was ein verpasster erster Platz überhaupt kostet: Der Buff fällt dann einen GCD
-später, der erste Umbral Impulse (800 Potenz samt Luxwave) läuft ohne die 5 %, und das Buffende
-rückt um denselben GCD nach hinten und trägt einen Primal-GCD mehr — mit Titan zuerst Topaz Rite 340,
-mit Mountain Buster 500. Netto sind das 15 bis 23 Potenz eigener Schaden, 0,05 bis 0,08 Prozent des
-Zwei-Minuten-Zyklus; die Aetherflow-Ausgaben der Phase warten ohnehin auf den Buff und verlieren
-nichts. Für die Gruppe verschiebt sich das Fenster um denselben GCD; das ist nicht beziffert. Die übrigen
-Fähigkeiten der Phase — Energy Drain, viermal Necrotize (zwei aufgehobene, zwei neue; A375), Exodus,
-Sunflare, Searing Flash, Lux Solaris — brauchen kein Warten: rund zehn auf zwölf Einschiebeplätze. *Clipdauer aus Ausführungssperre
-und Latenz, beide nicht im Repository, der Code liest sie erst zur Laufzeit.*
-
-**Warum Verzug Schaden kostet** (`ActionId.resx`, beides dort wörtlich): Searing Light wirkt
-**20 Sekunden**, Summon Solar Bahamut dauert **15 Sekunden**. Zu Beginn gezündet deckt der Buff die ganze
-Phase ab und läuft fünf Sekunden darüber hinaus — dieser Überhang ist eingeplant und harmlos. Jede
-Sekunde Verzug tauscht dagegen eine gebuffte Sekunde **innerhalb** der Phase gegen eine **danach**: Die
-Demi-GCDs tragen 825 bis 1083 Potenz, die Zwischenblöcke höchstens 632, und die fünf Prozent wirken auf
-den jeweils darunterliegenden Wert. Ein Verzug von zwei bis drei GCDs verschiebt damit rund 10 bis 25 Potenz je
-GCD von der starken in die schwache Phase. Der Verlust trifft zudem nicht ihn allein: Der Buff gilt für
-die nahen Gruppenmitglieder mit.
+**Auch das Warten innerhalb der Demi ist teurer als sein Ertrag.** Hält man den ersten GCD der Phase an, bis die offenen
+Fähigkeiten gewoben sind, verschiebt sich keine Demi, aber jeder folgende GCD: 0,2 bis 0,7 Sekunden kosten 32 bis 112
+Potenz, gerechnet mit Ruin III (400 je 2,5 s). Der sechste Impuls muss zudem vor dem Ende der 15 Sekunden fertig sein, und
+gemessen liegt er bei 14,9 s: Jedes Anhalten kostet bei 2,50 s GCD diesen Impuls, rund 400 Potenz gegen den Füller. Der Ertrag
+ist, was ein verpasster erster Platz kostet: 15 bis 23 Potenz, 0,05 bis 0,07 Prozent des Zwei-Minuten-Zyklus. *Clipdauer aus
+Ausführungssperre und Latenz, beide nicht im Repository, der Code liest sie erst zur Laufzeit.*
 
 ### Die Zeitstruktur
 
@@ -589,7 +568,7 @@ Spiels (siehe „Grenzen").
 | Reihenfolge der großen Beschwörungen | Solar Bahamut → Bahamut → Solar Bahamut → Phoenix |
 
 Daraus folgt die entscheidende Asymmetrie: **Pro 120 Sekunden gibt es zwei Beschwörungsfenster, aber
-nur eines davon ist Solar Bahamut.** Hinge die Zündung allein an `burstInSolar` — die Ausgangslage
+nur eines davon ist Solar Bahamut.** Hinge die Zündung allein an der Solar-Phase — die Ausgangslage
 „nur Solar" aller Messungen in „Gemessen: was im Kampf ankommt“ —, hätte ein Beschwörer genau **eine** Gelegenheit pro Wiederholzeit,
 und sie läge bei allen Beschwörern einer synchron gestarteten Gruppe zur selben Zeit. Für lückenlose
 Abdeckung wären sechs Zündungen pro 120 Sekunden nötig (6 × 20 s).
@@ -611,35 +590,35 @@ acht nicht gemessen, weil der maßgebliche Bereich bei fünf endet.
 
 ### Was eine Phase wert ist
 
-**Ein Solar-Bahamut-Fenster trägt 6500 Potenz, ein Bahamut- oder Phoenix-Fenster 76 bis 78 Prozent davon und ein gleich
-langes Primalfenster 48 Prozent.** Der Zwei-Minuten-Zyklus ist damit nicht annähernd gleichmäßig: Auf ein Viertel der
-Zeit – die beiden Demi-Fenster – entfallen 39 Prozent des Schadens (11 550 von 29 950 Potenz je Zyklus aus Solar,
-Bahamut, zweimal jedem Primal-Block und vier Füllern), mit den Fähigkeiten, die RSR zusätzlich in Solar legt, 44
-Prozent. Gerechnet bei 2,50 s GCD mit der Beschwörung als GCD (fünf Füller je Demi), vier Mountain Buster je
-Titan-Block, Einzelziel, Stufe 100, ohne Searing Light; Aufbau der Phasen aus der Dispatch-Reihenfolge in
-`SMN_Reborn.cs`, Dauer 15 s aus dem Tooltip-Text der drei Beschwörungen in `ActionId.resx`. So rechnet
-`.github/scripts/audit/smn_phase_potency.py`: ein Mountain Buster hinter jedem Topaz Rite, weil jeder Ritus Titan's
+**Ein Solar-Bahamut-Fenster trägt 7300 Potenz, ein Bahamut- oder Phoenix-Fenster 78 Prozent davon und ein gleich
+langes Primalfenster 50 Prozent.** Der Zwei-Minuten-Zyklus ist damit nicht gleichmäßig: Auf 29 Prozent der
+Zeit – die beiden Demi-Fenster mit je sieben GCDs – entfallen 42 Prozent des Schadens (13 000 von 31 240 Potenz je Zyklus
+aus Solar, Bahamut, zweimal jedem Primal-Block und Füllern), mit den Fähigkeiten, die RSR zusätzlich in Solar legt, 47
+Prozent. Gerechnet bei 2,50 s GCD mit der Beschwörung als GCD und sechs Impulsen je Demi (gemessen, „Der Platz hinter der
+Beschwörung“), vier Mountain Buster je Titan-Block, Einzelziel, Stufe 100, ohne Searing Light; Aufbau der Phasen aus der
+Dispatch-Reihenfolge in `SMN_Reborn.cs`, Dauer 15 s aus dem Tooltip-Text der drei Beschwörungen in `ActionId.resx`. So
+rechnet `.github/scripts/audit/smn_phase_potency.py`: ein Mountain Buster hinter jedem Topaz Rite, weil jeder Ritus Titan's
 Favor für einen gewährt, eine Ausführungssperre (0,6 s) nach ihm. `searing_light_coverage.py` liest die Phasenwerte
 daraus.
 
-| Fenster (15 s) | Potenz | je GCD | gegen Solar | gegen Primalfenster |
+| Fenster (7 GCDs, 17,5 s) | Potenz | je GCD | gegen Solar | gegen Primalfenster |
 |---|---|---|---|---|
-| Solar Bahamut | 6500 | 1083 | 100 % | 2,06× |
-| Bahamut | 5050 | 842 | 78 % | 1,60× |
-| Phoenix | 4950 | 825 | 76 % | 1,57× |
-| Primal (Mittel) | 3150 | 525 | 48 % | 1,00× |
+| Solar Bahamut | 7300 | 1043 | 100 % | 1,99× |
+| Bahamut | 5700 | 814 | 78 % | 1,55× |
+| Phoenix | 5680 | 811 | 78 % | 1,55× |
+| Primal (Mittel) | 3675 | 525 | 50 % | 1,00× |
 
 **Bahamut und Phoenix sind fast gleichwertig**, obwohl sie verschieden aussehen: Phoenix' stärkerer Füller
-(580 gegen 500, fünfmal je Fenster) gleicht bis auf 100 Potenz aus, dass seine Astral-Flow-Aktion Rekindle heilt statt zu schaden,
+(580 gegen 500, sechsmal je Fenster) gleicht bis auf 20 Potenz aus, dass seine Astral-Flow-Aktion Rekindle heilt statt zu schaden,
 während Bahamut dort Deathflare mit 500 Potenz hat. Der Vorsprung von Solar Bahamut kommt aus drei
 Quellen zugleich: stärkerer Füller (640), stärkerer Begleitangriff (Luxwave 160 gegen 150) und vor
 allem die beiden Abschlüsse Sunflare 1000 und Exodus 1500 gegen Deathflare 500 und Akh Morn 1300.
 
 **Der Abstand zur Zwischenphase ist noch größer als die Tabelle zeigt.** RSR legt zusätzlich Energy
 Drain, viermal Necrotize und Searing Flash ins Solar-Fenster — Necrotize und Fester unter
-`inSolarUnique && HasAnySearingLight`, die zwei aus dem Energy Drain der ungeraden Minute aufgehoben bis
+dem laufenden Buff, die zwei aus dem Energy Drain der ungeraden Minute aufgehoben bis
 dorthin (A375), Searing Flash, weil es erst durch Searing Light entsteht. Das sind 2900 Potenz obendrauf,
-45 Prozent mehr; sie stehen nicht in der Tabelle, weil der Vergleich ohne Searing Light geführt ist.
+40 Prozent mehr; sie stehen nicht in der Tabelle, weil der Vergleich ohne Searing Light geführt ist.
 
 **Die Beschwörung selbst kostet einen GCD.** Die Action-Tabelle führt bei den Demi-Beschwörungen die
 GCD-Gruppe als zweite Abklingzeitgruppe (A247), und RSR ruft sie aus `GeneralGCD` auf. Das Skript rechnet
@@ -664,25 +643,25 @@ GCDs), Garuda 407.
 
 ### Was in die Restzeit von Searing Light noch hineingeht
 
-**Zwei bis drei Attacken, zusammen 1300 bis 1360 Potenz — und welche es sind, entscheidet nicht die
-Potenz, sondern die Gießzeit.** Searing Light deckt 20 Sekunden, das Solar-Fenster 15; nach dem
-letzten Beschwörungs-GCD bleiben bei 2,50 s Wiederholzeit 5,0 Sekunden Buff, also zwei GCD-Plätze und
-die daran gewebten Fähigkeiten. Gezählt wird nicht nach Plätzen, sondern auf der Uhr: Ein Zauber, der
-innerhalb des Buffs beginnt und nach seinem Ende fertig wird, bekommt ihn nicht.
+**Zwei Attacken, zusammen 1080 bis 1360 Potenz — und welche es sind, entscheidet nicht die
+Potenz, sondern die Gießzeit.** Hinter der Beschwörung gezündet, bleiben nach den sieben Demi-GCDs bei 2,50 s
+Wiederholzeit 3,1 Sekunden Buff: der GCD, mit dem der Primal kommt, und der nächste. Gezählt wird nicht nach Plätzen,
+sondern auf der Uhr: Ein Zauber, der innerhalb des Buffs beginnt und nach seinem Ende fertig wird, bekommt ihn nicht.
 
 | Zuerst gerufen | Attacken im Buff | Potenz | was hineingeht |
 |---|---|---|---|
 | **Ifrit** | 2 | **1360** | Inferno 800, Crimson Cyclone 560 |
-| Titan (Voreinstellung) | 3 | 1300 | Earthen Fury 800, Topaz Rite 340, Mountain Buster 160 |
+| Titan (Voreinstellung) | 2 | 1140 | Earthen Fury 800, Topaz Rite 340 |
 | Garuda, Slipstream zuerst | 1 | 800 | Aerial Blast 800 — **Slipstream fällt heraus** |
-| Garuda, Emerald Rite zuerst (gebaut) | 3 | **1360** | Aerial Blast 800, zweimal Emerald Rite 280 |
+| Garuda, Emerald Rite zuerst (gebaut) | 2 | 1080 | Aerial Blast 800, Emerald Rite 280 |
 
-**Garuda wäre der Ausreißer, stünde Slipstream dort zuerst.** Er beginnt auf dem zweiten Platz bei 17,5 Sekunden
+**Garuda wäre der Ausreißer, stünde Slipstream dort zuerst.** Er beginnt auf dem zweiten Platz, eine halbe Sekunde vor dem Buffende,
 und ist mit seiner Gießzeit erst nach dem Buffende fertig; der Buff greift beim Fertigwerden, nicht
 beim Anfangen. Deshalb gehen die Emerald Rites voran, wenn der Buff noch den nächsten GCD deckt, Slipstream aber erst
-nach seinem Ende fertig würde (`SlipstreamMissesSearingLight`): Zwei Emerald Rite (sofort, 1,5 s Wiederholzeit) fallen
-bei 17,5 und 19,0 s in den Buff, 1360 Potenz, so viel wie Ifrit; Slipstream folgt, sobald der Buff vorbei ist. Es zählt
-jeder Searing Light, auch ein fremder, und jeder Garuda-Block, in dem er ausläuft, nicht nur der erste nach einer Demi.
+nach seinem Ende fertig würde (`SlipstreamMissesSearingLight`): Ein Emerald Rite, sofort wirksam, fällt noch in den Buff,
+1080 Potenz statt 800; Slipstream folgt, sobald der Buff vorbei ist. Es zählt
+jeder Searing Light, auch ein fremder, und jeder Garuda-Block, in dem er ausläuft, nicht nur der erste nach einer Demi –
+dort passen bis zu zwei Ritus (1,5 s Wiederholzeit).
 In der Voreinstellung steht nach der Demi Titan; dort greift die Regel nur bei einem Buff, der außerhalb einer Demi fiel.
 - *Bilanz:* Gewinn 280 bis 560 Potenz unter dem Buff, also 14 bis 28 Potenz je Fall. Preis: Slipstream fällt 1,5 bis
   3 s später und geht damit öfter an Bewegung oder die nächste Beschwörung verloren. Gemessen gingen 7 von 33 verloren,
@@ -702,37 +681,36 @@ Rechnerisch käme Slipstream mit Swiftcast auf 1320, und RSR hat dafür die Opti
 Wiederbelebungen zurückhält. Titan verliert dagegen nichts: Seine GCDs sind sofort wirksam, und Mountain
 Buster wird gewebt — deshalb liefert Titan die meisten Attacken bei fast derselben Potenz.
 
-**Bei schnellerer Wiederholzeit ändert sich die Rangfolge nicht.** Bei 2,45 s und 2,40 s trägt das
-Beschwörungsfenster sieben statt sechs Zauber, die Restzeit schrumpft auf 2,85 beziehungsweise 3,20
-Sekunden — es bleiben dieselben zwei Plätze. Bei 2,45 s fällt nur der Mountain Buster hinter dem ersten Topaz Rite aus
-dem Buff (Titan 1140 statt 1300), weil er frühestens eine Ausführungssperre nach dem Ritus geht.
+**Bei schnellerer Wiederholzeit ändert sich die Rangfolge nicht.** Bei 2,45 s und 2,40 s ist die Demi früher vorbei; vom
+Buff bleiben 3,45 beziehungsweise 3,80 Sekunden, dieselben zwei Plätze. Nur der Mountain Buster hinter dem ersten Topaz
+Rite geht dann noch hinein (Titan 1300 statt 1140), weil er frühestens eine Ausführungssperre nach dem Ritus fällt.
 
 **Wer nicht heranspringt, verliert bei Ifrit doppelt.** Crimson Strike entsteht erst aus Crimson
 Cyclone („Grants Crimson Strike Ready", `ActionId.resx`); wird der Anlauf aus Sicherheitsgründen
 ausgelassen, fällt der Ifrit-Block von 3160 Potenz über fünf GCDs auf 2040 über drei, und die beiden
 frei werdenden Plätze gehen an den Füller zurück — 568 Potenz je GCD statt 632. Im Bufffenster ist der
 Rückschlag größer, weil der Ersatz auf dem zweiten Platz Ruby Rite ist und Ruby Rite 2,8 s Gießzeit hat:
-Bei 17,5 s begonnen, landet es nach dem Buffende.
+Es landet nach dem Buffende.
 
 | Zuerst gerufen, ohne Anlauf | Attacken im Buff | Potenz |
 |---|---|---|
-| Titan | 3 | 1300 |
+| Titan | 2 | **1140** |
 | Ifrit | 1 | 800 |
-| Garuda, Emerald Rite zuerst (gebaut) | 3 | **1360** |
+| Garuda, Emerald Rite zuerst (gebaut) | 2 | 1080 |
 
-**Titan ist der einzige Block, dessen Wert nicht an der Position hängt.** The Balance empfiehlt Titan nach
+**Titans Wert hängt nicht an der Position und nicht am Stehen.** The Balance empfiehlt Titan nach
 der Beschwörung ebenso: „Titan first after the demi-primal phase should generally be prioritized" (Summoner
 Basic Guide, abgerufen 02.10.2026).
 
 **Die Reihenfolge der Primals bleibt, und das ist die Entscheidung des Auftraggebers.** Zwischen der besten
-und der schlechtesten Reihenfolge liegen nach einer Demi 60 Potenz innerhalb des Buffs, ohne Anlauf 560 (Ifrit
-zuerst); der Buff steigert um 5 Prozent, also höchstens 28 Potenz gegen 29 950 Potenz Zyklusleistung — 0,09 Prozent. Zwischen Ifrit und der Voreinstellung
-Titan sind es 60 Potenz, drei Potenz Schaden, 0,01 Prozent. Liegt der Buff ganz außerhalb eines
+und der schlechtesten Reihenfolge liegen nach einer Demi 280 Potenz innerhalb des Buffs, ohne Anlauf 340 (Ifrit
+zuerst am schlechtesten); der Buff steigert um 5 Prozent, also höchstens 17 Potenz gegen 31 240 Potenz Zyklusleistung — 0,05 Prozent.
+Zwischen Ifrit und der Voreinstellung Titan sind es 220 Potenz, elf Potenz Schaden, 0,04 Prozent. Liegt der Buff ganz außerhalb eines
 Beschwörungsfensters — im Ausweichblock —, füllen ihn 20 s Primalblock: Ifrit zuerst 4960 Potenz, Titan
 zuerst 4400, Garuda zuerst 4580 (4740, falls der dritte Mountain Buster bei rund 20 s noch in den Buff fällt); zwischen bester
 und schlechtester Reihenfolge liegen dann 560 Potenz, 28 Potenz Buffwert, 0,09 Prozent des Zyklus. Ifrit zuerst lohnt nur, wenn man ohnehin am Ziel steht; der
-Anlauf von Crimson Cyclone in eine Burstphase hinein ist ein Positionsrisiko, das 0,01 Prozent Schaden
-nicht rechtfertigen. Titan ist sicher, erlaubt Bewegung und kostet drei Potenz Schaden je Zyklus.
+Anlauf von Crimson Cyclone in eine Burstphase hinein ist ein Positionsrisiko, das 0,04 Prozent Schaden
+nicht rechtfertigen. Titan ist sicher, erlaubt Bewegung und kostet elf Potenz Schaden je Zyklus.
 
 **Die Reihenfolge der Primals stellen Einstellungen** (Konzept 01, SMN,
 „Eine offene Gunst verfällt mit der nächsten Beschwörung“, Punkte „Titan in Bewegung zuerst“,
@@ -742,7 +720,7 @@ Sofortzauber die Webplätze frei lassen; Crimson Cyclone springt nur innerhalb d
 
 **Gieß- und Wiederholzeiten** (Action-Tabelle über xivapi, 12.10.2026, und Job-Guide, 02.10.2026): Ruby Rite
 2,8 s / 3,0 s, Slipstream 3,0 s / 3,5 s, Ruin III 1,5 s / 2,5 s; Emerald Rite, Topaz Rite und Ruin IV
-sofort, Emerald Rite mit 1,5 s Wiederholzeit. Die Demi-Beschwörungen kosten einen GCD („Ein Beschwörer: Zündung vor der Burst-Beschwörung“). Das Modell
+sofort, Emerald Rite mit 1,5 s Wiederholzeit. Die Demi-Beschwörungen kosten einen GCD. Das Modell
 rechnet damit (`smn_phase_potency.py`).
 
 **Woher die Potenzen kommen.** Ohne Merkmalsaufwertung aus `ActionId.resx` in diesem Repository: Umbral
@@ -757,20 +735,19 @@ Slipstream 520, Mountain Buster 160, Inferno 800, Earthen Fury 800, Aerial Blast
 **The Balance** (Summoner Basic Guide, 02.10.2026): „Searing Light should be used on cooldown to align with all other
 two minute party buffs, unless a specific buff delay is agreed upon by the entire party. Aligning with other party buffs
 should be prioritized over aligning with your own burst phases." Für einen einzelnen Beschwörer folgt RSR dem, soweit
-andere Mitglieder Raidbuffs setzen („Ein Beschwörer: Zündung vor der Burst-Beschwörung“, Absatz „Läuft Solar dem Buff
-davon“). Mehrere Beschwörer behandelt The Balance nicht; dort gilt seine Vorgabe. Swiftcast auf Slipstream nennt The
+andere Mitglieder Raidbuffs setzen („Läuft Solar dem Buff davon“). Mehrere Beschwörer behandelt The Balance nicht; dort gilt seine Vorgabe. Swiftcast auf Slipstream nennt The
 Balance als situativen Gewinn; RSR nutzt ihn dafür nicht („Was in die Restzeit von Searing Light noch hineingeht“).
 
 ### Gemessen: was im Kampf ankommt
 
 **Das Maß ist der Anteil des eigenen Schadens, der unter einem Buff fällt** — nicht die Zahl der
 Sekunden mit Buff. Searing Light hebt den Schaden um 5 %, eine Sekunde ist also wert, was sie
-produziert, und eine Solar-Sekunde trägt 1083 Potenz je GCD gegen 407 bis 632 in einem Primal-Block.
+produziert, und eine Solar-Sekunde trägt 1043 Potenz je GCD gegen 407 bis 632 in einem Primal-Block.
 Sekunden zu zählen beantwortet eine andere Frage als „wo zahlt sich die Ladung aus"; die
 Abdeckungstabellen in „Abdeckung in Sekunden, ein bis fünf Beschwörer“ sind Zwischengröße.
 
 **Die Gruppe, die tatsächlich vorkommt, ist die gemischte:** Ein Beschwörer folgt dieser Regel, die anderen sind fremde
-Spieler mit eigener Rotation. Gemessen mit `searing_light_coverage.py` (Abschnitt „V8", Lauf am 25.12.2026), drei Beschwörer, über alle Reihenfolgen gemittelt, wer bei gleichzeitiger Gelegenheit zuerst zündet.
+Spieler mit eigener Rotation. Gemessen mit `searing_light_coverage.py` (Abschnitt „V8", Lauf am 31.12.2026), drei Beschwörer, über alle Reihenfolgen gemittelt, wer bei gleichzeitiger Gelegenheit zuerst zündet.
 Zwischen den Demis laufen die drei Primals in der voreingestellten Reihenfolge Titan, Garuda, Ifrit; ausgewichen wird in
 den Titan-Block. „V2" ist die Regel ohne Ausweichklausel (jede große Beschwörung mit zweitem Beschwörer), „V8" die
 gebaute mit ihr; „V8 (Plugin)" bildet das Buch nach, das `SummonerRotation` führt (von Hand, „Grenzen“),
@@ -782,71 +759,71 @@ jede große Beschwörung öffnet.
 
 | Lage | nur Solar | V2 | V8 (Plugin) | V8 (Modellbuch) |
 |---|---|---|---|---|
-| synchroner Pull | 24,7 % | 43,2 % | 43,2 % | 43,2 % |
-| halb versetzt | 52,2 % | 52,2 % | 52,2 % | 52,2 % |
-| voll versetzt | 56,5 % | 56,5 % | 56,5 % | 56,5 % |
+| synchroner Pull | 25,2 % | 43,8 % | 43,8 % | 43,8 % |
+| halb versetzt | 52,4 % | 52,4 % | 52,4 % | 52,4 % |
+| voll versetzt | 57,0 % | 57,0 % | 57,0 % | 57,0 % |
 
 **Gegenspieler, die jede Phasenart belegen** — die Lage, für die Punkt 6 gemacht ist:
 
 | Lage | nur Solar | V2 | **V8 (Plugin)** | V8 (Modellbuch) |
 |---|---|---|---|---|
-| synchroner Pull | 44,6 % | 44,6 % | **51,2 %** | 55,3 % |
-| halb versetzt | 52,2 % | 52,2 % | 52,2 % | 52,2 % |
-| voll versetzt | 56,5 % | 56,5 % | 56,5 % | 56,5 % |
+| synchroner Pull | 45,2 % | 45,2 % | **54,4 %** | 56,1 % |
+| halb versetzt | 52,4 % | 52,4 % | 52,4 % | 52,4 % |
+| voll versetzt | 57,0 % | 57,0 % | 57,0 % | 57,0 % |
 
-(Bei vier und fünf Beschwörern liegt V8 im Plugin bei 54,3 und 54,6 %, das Modellbuch bei 55,8 und
-56,1 %; bei zwei greift die Klausel mangels Belegung nicht. Bei fünf, voll versetzt, liegt das Plugin mit 69,9 %
-gleichauf mit V2, das Modellbuch bei 80,7 %.)
+(Bei vier und fünf Beschwörern liegt V8 im Plugin bei 55,0 und 55,3 %, das Modellbuch bei 56,6 und
+56,8 %; bei zwei greift die Klausel mangels Belegung nicht. Folgen alle derselben Regel, erreicht das Plugin im synchronen
+Pull 56,5 % bei drei, 65,4 % bei vier und 66,8 % bei fünf Beschwörern gegen 45,2 % bei V2.)
 
-**V8 ist nirgends schlechter als V2** und in der einen Lage, für die seine Klausel gebaut ist, um 6,6
+**V8 ist nirgends schlechter als V2** und in der einen Lage, für die seine Klausel gebaut ist, um 9,2
 Prozentpunkte besser. Das ist die Bedingung, die eine Anpassung erfüllen muss — sie darf keine Lage
 verschlechtern, um eine andere zu gewinnen; der Selbsttest des Modells hält sie für das Buch des
-Plugins fest. **Sobald die Rotationen auseinanderlaufen, ist bis vier Beschwörer schon die reine Solar-Regel optimal** (bei fünf, voll
-versetzt, liegt sie bei 66 % gegen 83 % Obergrenze; TODO, „Searing Light in der Gruppe: zweiter Beschwörer, Buff nicht am eigenen Körper, fünf Beschwörer“) — jeder
+Plugins fest. **Sobald die Rotationen auseinanderlaufen, ist bis vier Beschwörer schon die reine Solar-Regel optimal** — jeder
 Beschwörer setzt seinen Buff in seine stärkste Phase, und die Streuung schließt die Lücken von selbst.
 Bis vier Beschwörer entstehen alle Unterschiede im synchronen Fall.
+
+**Fünf Beschwörer, voll versetzt, bleibt eine Lage mit Preis.** Belegen die vier anderen jede Demi, liegt das Plugin bei 70,6 %
+des eigenen Schadens unter einem Buff, das Modellbuch bei 79,6 %; folgen alle fünf der Regel des Plugins, sind es 84,2 %.
+Der Abstand entsteht gegen Spieler, die ihren Buff in jede Demi legen, und kostet 9 Punkte mal 5 %, 0,45 % des Schadens. Schließen ließe
+er sich nur, wenn der Merker seine Rücksetzung verlöre; die ist die Selbstheilung, wenn jemand ausfällt. Er bleibt, weil fünf
+Beschwörer mit gleichmäßig verteiltem Versatz selten sind und der Ausfall eines Spielers häufig ist.
 
 **Der Abstand zwischen Plugin und Modellbuch ist gemessen und zerlegt:**
 
 | Unterschied | Wirkung bei drei Beschwörern | Stand |
 |---|---|---|
-| Bahamut und Phoenix als ein Paar buchen | +4,5 Punkte | gebaut |
-| Beim Betreten der Phase buchen statt während des ganzen Fensters | Beobachtung über das ganze Fenster **kostet** 2,7 Punkte | Plugin bucht beim Betreten |
-| Keine Rücksetzung, wenn eine Phase ohne fremden Buff betreten wird | +2,1 Punkte | nicht übernommen: Die Rücksetzung ist die Selbstheilung ohne Uhr — wer ausfällt, gibt seine Phase beim nächsten Durchgang frei |
+| Bahamut und Phoenix als ein Paar buchen | +6,7 Punkte (47,7 gegen 54,4 %) | gebaut |
+| Die ganze Phase beobachten statt nur ihr Betreten | +2,5 Punkte (51,9 gegen 54,4 %), 5,0 wenn alle derselben Regel folgen | gebaut |
+| Keine Rücksetzung, wenn eine Phase ohne fremden Buff vergeht | höchstens der Rest zum Modellbuch, 1,7 Punkte | nicht übernommen: Die Rücksetzung ist die Selbstheilung ohne Uhr — wer ausfällt, gibt seine Phase beim nächsten Durchgang frei |
 
-Die erste Zeile gibt der Lauf vom 25.12.2026 aus (Spalten „kinds" 46,7 %, „plugin" 51,2 %):
-Ohne die Paarbuchung erreichte das Plugin 46,7 % — 2,1 Punkte über V2. Die beiden letzten Zeilen
-stammen aus einem Lauf mit älteren Phasenwerten; die heutige Ausgabe weist diese Fassungen nicht aus, ihre Zahlen sind am heutigen Stand
-unbelegt. Das Modellbuch führt je Phasenart den zuletzt beobachteten fremden Zünder samt Zeitstempel und lässt den
-Eintrag nach Wiederholzeit plus Nachfrist verfallen; das Plugin bleibt beim Merker ohne Uhr und Urheber (Begründung
-unter „Das Phasenbuch").
+Auch die Behandlung des eigenen Buffs in der Phase ist gerechnet: Zählt ein fremder, der vor dem eigenen stand, gewinnt das
+bei fünf Beschwörern auf derselben Regel 1,3 bis 6,2 Punkte und verliert nirgends. Zählte ein fremder nur, solange die
+eigene Ladung bereit ist, verlöre das bis zu 15 Punkte. Das Modellbuch führt je Phasenart den zuletzt beobachteten fremden Zünder samt
+Zeitstempel und lässt den Eintrag nach Wiederholzeit plus Nachfrist verfallen; das Plugin bleibt beim Merker ohne Uhr
+und Urheber (Begründung unter „Das Phasenbuch").
 
 **Wird die eigene Ladung mitten im Zyklus frei, entscheidet die Bedingung für Bahamut und Phoenix.**
 Gemessen im Abschnitt „Own charge free mid-cycle" (eigene Ladung nach 30 oder 65 s frei, die der anderen
-sofort; 20-Minuten-Kampf; 25.12.2026). „Weit" öffnet mit zweitem Beschwörer jede große Beschwörung, „eng"
+sofort; 20-Minuten-Kampf; 31.12.2026). „Weit" öffnet mit zweitem Beschwörer jede große Beschwörung, „eng"
 ist die gebaute:
 
 | Lage | weit | eng (gebaut) |
 |---|---|---|
-| zwei Beschwörer, der andere zündet nie, Ladung nach 65 s | 18,1 % | 22,1 % |
-| zwei Beschwörer, der andere bei Solar oder in jeder Demi, halb versetzt, Ladung nach 65 s | 30,1 % | 34,2 % |
-| drei Beschwörer, Gegenspieler in jeder Demi, synchron | 49,2 und 48,3 % | gleich |
-| drei Beschwörer, Gegenspieler bei Solar oder in jeder Demi, halb versetzt, Ladung nach 30 s | 46,9 % | 49,7 % |
+| zwei Beschwörer, der andere zündet nie, Ladung nach 65 s | 18,4 % | 22,5 % |
+| zwei Beschwörer, der andere bei Solar oder in jeder Demi, halb versetzt, Ladung nach 65 s | 30,3 % | 34,5 % |
+| drei Beschwörer, Gegenspieler in jeder Demi, synchron, Ladung nach 30 und 65 s | 51,9 und 55,6 % | gleich |
+| drei Beschwörer, Gegenspieler bei Solar oder in jeder Demi, halb versetzt, Ladung nach 30 s | 48,1 % | 50,0 % |
 
-Die enge Fassung gewinnt bei zwei Beschwörern bis zu 4,1 Punkte, wo kein anderer Solar hält: Die weite zündet die frei
+Die enge Fassung gewinnt bei zwei Beschwörern bis zu 4,2 Punkte, wo kein anderer Solar hält: Die weite zündet die frei
 gewordene Ladung in Bahamut oder Phoenix und bleibt für den Rest des Kampfes dort. Hält ein anderer Solar,
-sind beide gleich. Bei drei Beschwörern, halb versetzt, gewinnt sie über alle gerechneten Kampflängen von 18 bis 22 Minuten 2,5 bis
-6,7 Punkte; verloren hat sie in keiner. Entschieden ist die
+sind beide gleich. Bei drei Beschwörern, halb versetzt, gewinnt sie über alle gerechneten Kampflängen von 18 bis 22 Minuten 1,5 bis
+5,5 Punkte; verloren hat sie in keiner. Entschieden ist die
 Fassung durch seine Vorgabe — Punkte 2 bis 4 rücken erst weiter, wenn ein anderer zuvorgekommen ist —, und das
 Modell bestätigt sie. Der Selbsttest hält fest, dass keine Fassung unter
 V2 fällt und dass die enge den Fall gewinnt, für den sie gebaut ist.
 
-Beim Phasenbuch misst das Modell die umgekehrte Wahl als besser (Tabelle zum Abstand zwischen Plugin und Modellbuch: Buchen beim Betreten). Beide
-Wahlen sind je für sich gemessen; das Buch fragt, ob eine Phase dauerhaft vergeben ist, die Beobachtung
-des Burst-Fensters, ob dort überhaupt ein fremder Buff stand.
-
-**Warum die Klausel nicht früher greifen darf, ist die Potenzdichte.** Solar trägt 1083 je GCD,
-Bahamut 842, Phoenix 825; ein Primal-Block 407 bis 632. Eine ausgelassene Gelegenheit kostet dabei
+**Warum die Klausel nicht früher greifen darf, ist die Potenzdichte.** Solar trägt 1043 je GCD,
+Bahamut 814, Phoenix 811; ein Primal-Block 407 bis 632. Eine ausgelassene Gelegenheit kostet dabei
 wenig: Die Ladung bleibt liegen, ihre Wiederholzeit beginnt erst mit der Zündung, und die nächste
 Burstphase kommt in höchstens 60 Sekunden. Erst wenn **keine** Burstphase mehr zu bekommen ist, ist
 der Primal-Block besser als gar nichts — und dann ist er es deutlich.
@@ -860,7 +837,7 @@ regulären Spiels; sie bleiben im Modell abrufbar (`--all`), bestimmen aber kein
 Aus `.github/scripts/audit/searing_light_coverage.py`, das die Regeln durchrechnet: 20 s Wirkung, 120 s Wiederholzeit ab
 Zündung, Überschreiben statt Stapeln, Beschwörungen 15 s alle 60 s in der Reihenfolge Solar, Bahamut, Solar, Phoenix,
 und die Sperre, die mit dem Ende des Buffs öffnet. Gemessen wird der Anteil der Kampfzeit mit laufendem Buff (Lauf
-am 25.12.2026; die Spalte V4 aus der Ausgabe `--csv`). Die Spalte „Obergrenze" ist, was die Ladungen überhaupt hergeben:
+am 31.12.2026; die Spalte V4 aus der Ausgabe `--csv`). Die Spalte „Obergrenze" ist, was die Ladungen überhaupt hergeben:
 *n* × 20 s je 120 s. V4 und V7 sind ausgeschlossene Regeln („Ausgeschlossen“).
 
 **Synchrone Rotationen — der saubere Pull:**
@@ -973,9 +950,9 @@ Verlust, aber der Pfad gibt das nicht her: `AttackAbility` wird in `CustomRotati
 - **V4 — Zündung ganz von der Beschwörung lösen** (zünden, sobald kein Buff steht, die eigene Wiederholzeit
   frei ist und ein Ziel im Kampf vorliegt; nach diesem Ansatz jenseits der Beschwörungsfenster hat der
   Auftraggeber ausdrücklich gefragt). In Sekunden erreicht sie in jeder gerechneten Lage die Obergrenze. **Im eigenen Schaden ist sie im
-  tatsächlichen Nutzungsprofil schlechter:** Bei zwei Beschwörern synchron deckt sie 35,9 statt 42,5 % des eigenen Schadens, wenn der andere nur Solar nutzt, und 37,1 statt 44,4 %, wenn beide ihr
+  tatsächlichen Nutzungsprofil schlechter:** Bei zwei Beschwörern synchron deckt sie 36,5 statt 43,1 % des eigenen Schadens, wenn der andere nur Solar nutzt, und 37,7 statt 45,1 %, wenn beide ihr
   folgen: Der zweite Buff geht direkt nach dem ersten in den Primal-Block statt in die nächste große Beschwörung. Allein, mit einer
-  Ladung, die nach 30 s frei wird, sind es 12,1 statt 22,1 %. Vorn liegt sie erst ab drei Beschwörern, wenn die anderen jede Phase belegen (56,1 gegen 51,2 %) (Lauf am 25.12.2026).
+  Ladung, die nach 30 s frei wird, sind es 11,9 statt 22,5 %. Vorn liegt sie erst ab drei Beschwörern, wenn die anderen jede Phase belegen (56,9 gegen 54,4 %) (Lauf am 31.12.2026).
 - **V7 — außerhalb eines Fensters zünden, sobald der Buff abgelaufen ist, ohne Buchführung.** In Sekunden
   trifft es beim synchronen Pull die Obergrenze; im eigenen Schaden gewinnt es eine Lage und verliert zwei:
   gegen Gegenspieler, die jede Phase belegen, vorn, gegen Gegenspieler auf Solar und bei zwei Beschwörern
@@ -997,19 +974,19 @@ Verlust, aber der Pfad gibt das nicht her: `AttackAbility` wird in `CustomRotati
 - **Einem Beschwörer, der in der Gruppe steht, aber nie zündet, die stärkste Phase überlassen.** Gemessen
   beim synchronen Pull ein Prozentpunkt Gewinn, bei halbem Versatz zwei Punkte Verlust: Die Regel kann
   „durch mich blockiert" nicht von „diesen Zyklus still" trennen.
-- **`BahamutBurst` der Basisklasse statt des eigenen Zündausdrucks.** Die kleinste Textänderung, aber mit
-  zweiter Verhaltensänderung: `BahamutBurst` ist an `CanBurst` gebunden, also an `AutoStatus.Burst`, der nur
-  gesetzt ist, wenn der Nutzer den Burst-Befehl gibt oder `Service.Config.AutoBurst` an ist
-  (`StatusFromCmdOrCondition` in `StateUpdater.cs`); `burstInSolar` prüft das nicht. `SMN_Reborn` benutzt
-  `BahamutBurst` nicht.
+- **`BahamutBurst` der Basisklasse statt des eigenen Zündausdrucks.** Es prüft denselben Schalter (`CanBurst` liest
+  `AutoStatus.Burst`), kennt aber weder den zweiten Beschwörer noch die Raidbuffs der anderen noch die Beschwörung, die
+  ansteht. `SMN_Reborn` benutzt `BahamutBurst` nicht.
+- **Zündung im Platz vor der Beschwörung, und die Beschwörung wartet auf den Buff.** Verschenkt einen GCD des Buffs an die
+  Beschwörung und verschiebt bei jedem Warten alle folgenden Demis („Der Platz hinter der Beschwörung“, „Die Beschwörung wartet nie
+  auf den Buff“).
 - **Nullvariante (nur Solar).** Für einen Beschwörer nur bei 2,50 s GCD richtig, weil Buff und Solar dort
-  zusammenfallen; bei schnellerem GCD läuft Solar dem Buff davon („Ein Beschwörer: Zündung vor der Burst-Beschwörung“,
-  Absatz „Läuft Solar dem Buff davon“). Mit weiteren Beschwörern bleibt die Ladung bei Solar, solange keiner von ihnen
+  zusammenfallen; bei schnellerem GCD läuft Solar dem Buff davon („Läuft Solar dem Buff davon“). Mit weiteren Beschwörern bleibt die Ladung bei Solar, solange keiner von ihnen
   Solar hält. Als feste Regel ab zwei nicht tragfähig, weil zwei Beschwörer in einer Gruppe gewöhnlich sind und die
   Ladungen dann kollidieren.
 - **Jede große Beschwörung öffnet mit zweitem Beschwörer das Zündfenster, ohne Beobachtung** (die weite Fassung). Wo
   alle mit freier Ladung beginnen, gleich; wird die eigene Ladung mitten im Zyklus frei, ohne dass ein anderer Solar
-  hält, bis zu 6,7 Punkte weniger, weil sie dann für den Rest des Kampfes in Bahamut und Phoenix bleibt
+  hält, bis zu 5,5 Punkte weniger, weil sie dann für den Rest des Kampfes in Bahamut und Phoenix bleibt
   („Gemessen: was im Kampf ankommt“). Sie rückte zudem weiter, ohne dass jemand zuvorgekommen ist, was Punkt 2 seiner
   Vorgabe nicht vorsieht.
 - **Upstreams Schalter „Restrict Searing Light with (Solar) Bahamut" und „Opener/Burst open window"** (33cd2a99b,
@@ -1018,12 +995,11 @@ Verlust, aber der Pfad gibt das nicht her: `AttackAbility` wird in `CustomRotati
   richtet Searing Light nach den anderen aus – eine Annahme über sie, die nach seiner Spielweise kein tragender Grund
   ist; die Bindung an die Lage ist seine Vorgabe („Seine Vorgabe: eine Regel, die sich der Lage anpasst“). „On cooldown"
   fällt für einen Beschwörer nur bei 2,50 s GCD mit dem Solar-Fenster zusammen; darunter gilt der Absatz
-  „Läuft Solar dem Buff davon“ („Ein Beschwörer: Zündung vor der Burst-Beschwörung“). Die 5 s sind zudem ein fester Wert
+  „Läuft Solar dem Buff davon“. Die 5 s sind zudem ein fester Wert
   ohne Herleitung. Übernommen sind aus demselben Commit Energy Drain unter dem eigenen Searing Light – außerhalb einer
   Demi wirkt dieser Zweig nur auf einen sterbenden Boss – und Ruin IV in der Ifrit-Phase (Konzept 14, „Beschwörer").
-- **Das Solar-Fenster nur beim Betreten beobachten**, wie das Phasenbuch bucht: Ein fremder Buff, der einen Augenblick
-  nach dem Betreten fällt, bliebe ungesehen („Mehrere Beschwörer: das Zündfenster“, Punkt
-  „Beobachtet wird das ganze Fenster, nicht sein Betreten“).
+- **Die Phasen nur beim Betreten beobachten:** Ein Buff, der hinter der Beschwörung fällt, bliebe ungesehen
+  („Mehrere Beschwörer: das Zündfenster“, Punkt „Beobachtet wird das ganze Fenster, nicht sein Betreten“).
 - **Addle hinter Searing Light zurücktreten lassen**, solange er vor dem Castende des Gegners liegt (sein
   Hinweis: sein Wert hängt nur daran, dass er vor dem Treffer steht). Nicht gebaut: Es beträfe nur den
   seltenen Fall, dass beide Plätze hinter der Beschwörung belegt sind, und gewönne dort 15 bis 23 Potenz;
@@ -1066,7 +1042,7 @@ mit Selbsttest; wann es läuft: Konzept 24, „Kosten der CI“). Das Modell:
   (*Technische Schuld*, TODO, „Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“).
 
 **Der Burst-Anteil ist eine Annahme;** der Schaden außerhalb des Bursts ist als gleichmäßig modelliert, was
-er nicht ist — die Beschwörungsfenster sind selbst Spitzen (das Zwei- bis Zweieinhalbfache eines gleich
+er nicht ist — die Beschwörungsfenster sind selbst Spitzen (das Anderthalb- bis Zweifache eines gleich
 langen Primalfensters). Weil die Regel gerade diese Fenster mit abdeckt, wird ihr Vorsprung unterschätzt,
 nicht überschätzt.
 

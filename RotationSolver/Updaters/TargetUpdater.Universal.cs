@@ -16,6 +16,32 @@ internal static partial class TargetUpdater
 		Watcher.CloseEndedAreaSeries();
 	}
 
+	// A corpse another player is already raising goes last: while one nobody cares for lies there, the own raise is that one's,
+	// and both stand up (concept 11, "Zeitlicher Ablauf: Wirken, Landen, Annehmen", A1630). Not the tank without whom nobody of
+	// the party holds the enemy: he comes first, and up to seven seconds sooner than by the other's cast.
+	private static void DropCaredFor(List<IBattleChara> corpses)
+	{
+		var uncared = false;
+		foreach (var corpse in corpses)
+		{
+			uncared |= !DataCenter.RaisedByOthers.ContainsKey(corpse.GameObjectId);
+		}
+
+		if (!uncared)
+		{
+			return;
+		}
+
+		_ = NoTankHoldsForTheParty(corpses, out var tank);
+		for (var i = corpses.Count - 1; i >= 0; i--)
+		{
+			if (!ReferenceEquals(corpses[i], tank) && DataCenter.RaisedByOthers.ContainsKey(corpses[i].GameObjectId))
+			{
+				corpses.RemoveAt(i);
+			}
+		}
+	}
+
 	// Per enemy the provoke waits for: the member it turned to, and since when (A500). Per enemy since every action chooses
 	// among all of them (A612); one shared record would restart with each enemy read and never see a strike.
 	private static readonly Dictionary<ulong, (ulong Member, DateTime Since)> _provokeTurns = [];
@@ -34,7 +60,7 @@ internal static partial class TargetUpdater
 
 		if (!_provokeTurns.TryGetValue(enemy.GameObjectId, out var turn) || turn.Member != member.GameObjectId)
 		{
-			turn = (member.GameObjectId, DateTime.Now);
+			turn = (member.GameObjectId, DateTime.UtcNow);
 			_provokeTurns[enemy.GameObjectId] = turn;
 		}
 
@@ -82,7 +108,7 @@ internal static partial class TargetUpdater
 	// Concept 11, "Vorgabe des Auftraggebers (25.09.2026)" (A1278): a tank of the own party lies and none stands to hold the
 	// enemy, so he is raised ahead of a healer. One already raised, who has only to accept, stands. Dead tanks of other
 	// alliance groups say nothing here: a tank of some group holds the enemy, and the list does not name their group.
-	private static bool NoTankHoldsForTheParty(List<IBattleChara> deadTanks, out IBattleChara? own)
+	private static bool NoTankHoldsForTheParty(List<IBattleChara> dead, out IBattleChara? own)
 	{
 		own = null;
 		var party = DataCenter.PartyMembers;
@@ -96,11 +122,11 @@ internal static partial class TargetUpdater
 			}
 		}
 
-		foreach (var tank in deadTanks)
+		foreach (var corpse in dead)
 		{
-			if (tank.IsParty())
+			if (corpse.IsJobCategory(JobRole.Tank) && corpse.IsParty())
 			{
-				own = tank;
+				own = corpse;
 				return true;
 			}
 		}

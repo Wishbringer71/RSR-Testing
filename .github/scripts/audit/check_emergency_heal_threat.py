@@ -838,7 +838,7 @@ def self_test():
                 return true;
             }
             var threshold = Service.Config.HealthAreaSpell;
-            AreaMitigationSkipped[actionId] = DateTime.Now;
+            AreaMitigationSkipped[actionId] = DateTime.UtcNow;
             return false;
         }
     '''
@@ -860,11 +860,11 @@ def self_test():
         raise AssertionError('the comparison back on the dying threshold went unnoticed')
 
     if not any('no longer records that it withheld' in p for p in check_area_worth(
-            good_area.replace('AreaMitigationSkipped[actionId] = DateTime.Now;\n', ''))):
+            good_area.replace('AreaMitigationSkipped[actionId] = DateTime.UtcNow;\n', ''))):
         raise AssertionError('a decision that withholds mitigation unobservably went unnoticed')
 
     helper_area = good_area.replace(
-        'AreaMitigationSkipped[actionId] = DateTime.Now;', 'NoteMitigationSkipped(actionId, "small");').replace(
+        'AreaMitigationSkipped[actionId] = DateTime.UtcNow;', 'NoteMitigationSkipped(actionId, "small");').replace(
         "var threshold", """if (IsGaze(actionId))
             {
                 NoteMitigationSkipped(actionId, "gaze");
@@ -873,14 +873,14 @@ def self_test():
             var threshold""") + '''
         private static void NoteMitigationSkipped(uint actionId, string why)
         {
-            AreaMitigationSkipped[actionId] = DateTime.Now;
+            AreaMitigationSkipped[actionId] = DateTime.UtcNow;
         }
     '''
     if check_area_worth(helper_area):
         raise AssertionError('two withholding branches recording through the helper were rejected: %s'
                              % check_area_worth(helper_area))
     for defect in ('NoteMitigationSkipped(actionId, "gaze");', 'NoteMitigationSkipped(actionId, "small");',
-                   'AreaMitigationSkipped[actionId] = DateTime.Now;'):
+                   'AreaMitigationSkipped[actionId] = DateTime.UtcNow;'):
         if not any('no longer records that it withheld' in p for p in check_area_worth(helper_area.replace(defect, ''))):
             raise AssertionError('a withholding branch without its record went unnoticed: %s' % defect)
 
@@ -920,7 +920,7 @@ def self_test():
             {
                 return true;
             }
-            AreaMitigationSkipped[actionId] = DateTime.Now;
+            AreaMitigationSkipped[actionId] = DateTime.UtcNow;
             return false;
         }
 

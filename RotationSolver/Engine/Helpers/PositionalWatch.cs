@@ -116,7 +116,7 @@ internal static class PositionalWatch
 		// A928 (concept 02): the press after BossMod walked the player into the side judges that move.
 		PositionalMove.Judged(actionId, targetId, press.Margin, hit, miss, press.TrueNorth, press.Reported);
 
-		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? actionId.ToString();
+		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? actionId.ToString();
 		DefenseTrace.Line($"positional: {name} needs {press.Needed}{(press.Key.Comboed ? " in combo" : string.Empty)}, "
 			+ $"{float.RadiansToDegrees(press.Margin):F1}° inside its side, true north {(press.TrueNorth ? "yes" : "no")} - "
 			+ $"{(hit == miss ? "unknown" : hit ? "hit" : "miss")} (bonus {bonus}%), band {float.RadiansToDegrees(Band):F1}°");

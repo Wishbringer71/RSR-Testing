@@ -256,7 +256,7 @@ public readonly partial struct ActionCooldownInfo : ICooldown
 	{
 		if (DataCenter.LastUseOf(_action.ID, _action.Info.AdjustedID) is { } used)
 		{
-			return (DateTime.Now - used).TotalSeconds + DataCenter.DefaultGCDRemain < time;
+			return (DateTime.UtcNow - used).TotalSeconds + DataCenter.DefaultGCDRemain < time;
 		}
 
 		if (!ActionIdHelper.IsCoolingDownGroup(CoolDownGroup))

@@ -108,15 +108,6 @@ public sealed partial class DNC_Reborn : DancerRotation
 			}
 		}
 
-		// Use burst medicine if cooldown for Technical Step has elapsed sufficiently, while it stands ready - the opener's -
-		// and under Devilment, so the burst whose weave before the dance was taken still gets it (A1454).
-		if (InCombat && (TechnicalStepPvE.Cooldown.ElapsedAfter(115) || InBurstStatus
-				|| WaitsFor(TechnicalStepPvE, inBurst: true))
-			&& UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		return base.EmergencyAbility(nextGCD, out act);
 	}
 

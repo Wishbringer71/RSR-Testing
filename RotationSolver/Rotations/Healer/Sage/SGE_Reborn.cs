@@ -21,13 +21,14 @@ public sealed partial class SGE_Reborn : SageRotation
 	[RotationConfig(CombatType.PvE, Name = "Limit Panhaima to multihit party stacks")]
 	public bool MultiHitRestrict { get; set; } = false;
 
-	// The bell's two cases for every healer with such a limit (concept 08, "Glockenspiel", A468).
+	// The bell's two cases for every healer (concept 08, "Glockenspiel", A468). The series is no exception from the limit:
+	// Panhaima pays there with or without it, and no area defence is called for most series (A1606).
 	[RotationConfig(CombatType.PvE, Name = "Also before a hit that would put a party member in danger", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: Panhaima also goes before an announced area hit that would leave an unprotected "
 			+ "member in danger; its barrier takes part of the hit.")]
 	public bool PanhaimaBeforeDanger { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
+	[RotationConfig(CombatType.PvE, Name = "Panhaima into an enemy attack that hits in a series",
 		Tooltip = "In a fight: Panhaima also goes into an attack learned to hit the party several times in a "
 			+ "row; its barrier forms anew after each hit.\nWith \"Keep the party heal tools out of a light hit "
 			+ "series\", only if its remaining damage drops the party below the area ability threshold.")]
@@ -174,7 +175,7 @@ public sealed partial class SGE_Reborn : SageRotation
 			{
 				_EukrasiaActionAim = dosisAim;
 				_countdownEukrasia = true;
-				_lastCountdownEukrasia = DateTime.Now;
+				_lastCountdownEukrasia = DateTime.UtcNow;
 
 				if (!HasEukrasia && EukrasiaPvE.CanUse(out act))
 				{
@@ -196,7 +197,7 @@ public sealed partial class SGE_Reborn : SageRotation
 
 		if (_countdownEukrasia)
 		{
-			var countdownCancelled = !InCombat && DateTime.Now - _lastCountdownEukrasia > TimeSpan.FromSeconds(3);
+			var countdownCancelled = !InCombat && DateTime.UtcNow - _lastCountdownEukrasia > TimeSpan.FromSeconds(3);
 			if (countdownCancelled || (InCombat && !HasEukrasia))
 			{
 				_countdownEukrasia = false;
@@ -493,20 +494,13 @@ public sealed partial class SGE_Reborn : SageRotation
 	[RotationDesc(ActionID.KardiaPvE, ActionID.RhizomataPvE, ActionID.SoteriaPvE)]
 	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
 	{
-		// Into a learned series also outside the area-defence flag, where Kerachole is not asked either: most series are
-		// instant attacks without a cast, and the barrier forms anew after each hit (concept 08, A468).
-		if (MultiHitRestrict && PanhaimaOnSeries && HitSeriesHitsLeft > 0 && PanhaimaPvE.CanUse(out act)
-			&& HitSeries.CallsForPartyHeal(out _))
-		{
-			return true;
-		}
-
-		// A fourth stack is lost at three. Spending one just before the next arrives keeps three for
-		// the emergencies once it has, and Druochole returns 7% MP whether or not anyone needs the
-		// heal - The Balance: "use them liberally even if not necessarily needed" (A203). On whoever
-		// the heal finds, else on the sage.
-		if (InCombat && Addersgall >= 3 && AddersgallEndAfterGCD(1)
-			&& (DruocholePvE.CanUse(out act) || DruocholePvE.CanUse(out act, targetOverride: TargetType.Self)))
+		// At three stacks the clock of the next one stands still (measured, A1650), so every second there delays all further
+		// ones. Spent as soon as three stand, on whoever the heal finds, else on the sage for the 7% MP - The Balance: "use
+		// them liberally even if not necessarily needed". Kept while nobody is hurt and the MP is full, and until an
+		// announced area hit has landed (concept 01, "Druochole bei drei Stapeln Addersgall").
+		if (InCombat && Addersgall >= 3 && !HealForResourceWaitsForAreaHit(false)
+			&& (DruocholePvE.CanUse(out act)
+				|| (Player is { } sage && sage.CurrentMp < sage.MaxMp && DruocholePvE.CanUse(out act, targetOverride: TargetType.Self))))
 		{
 			return true;
 		}
@@ -540,11 +534,6 @@ public sealed partial class SGE_Reborn : SageRotation
 		}
 
 		if (SoteriaPvE.CanUse(out act) && found)
-		{
-			return true;
-		}
-
-		if (GroupBurstWindow && UseBurstMedicine(out act))
 		{
 			return true;
 		}

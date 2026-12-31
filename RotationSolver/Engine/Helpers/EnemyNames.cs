@@ -15,7 +15,7 @@ internal static class EnemyNames
 	/// </summary>
 	internal static string Shown(BNpcName row)
 	{
-		var name = row.Singular.ExtractText();
+		var name = row.Singular.ToString();
 		return Svc.ClientState.ClientLanguage == ClientLanguage.German ? Nominative(name, row.Pronoun) : name;
 	}
 

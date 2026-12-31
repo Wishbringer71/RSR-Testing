@@ -22,6 +22,8 @@ run() {
 	shift 2
 	mkdir -p "$dir/tmp"
 	cp "$here/revtest.csproj" "$here/Stubs.cs" "$here/Program.cs" "$here/Locks.cs" "$here/Dot.cs" "$here/Markers.cs" "$here/Passthrough.cs" "$dir/"
+	# The clock its report lines read, as the plugin has it (concept 24, "Uhren: Dauern in Weltzeit, Anzeigen in Ortszeit").
+	cp "$here/../../../../RotationSolver/Engine/Helpers/LocalClock.cs" "$dir/"
 	python3 "$here/prepare.py" "$dir" "$@" || return 2
 	dotnet build "$dir/revtest.csproj" -c Release -v q -o "$dir/bin" >"$dir/build.log" 2>&1 || { cat "$dir/build.log"; return 2; }
 	TMPDIR="$dir/tmp" dotnet "$dir/bin/revtest.dll" "$runs"

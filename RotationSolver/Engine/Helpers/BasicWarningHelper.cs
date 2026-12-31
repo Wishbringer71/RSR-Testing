@@ -17,7 +17,7 @@ namespace RotationSolver.Engine.Helpers
 			{
 				try
 				{
-					if (systemWarnings.TryAdd(warning, DateTime.Now))
+					if (systemWarnings.TryAdd(warning, DateTime.UtcNow))
 					{
 						return true;
 					}

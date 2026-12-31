@@ -143,7 +143,7 @@ public sealed partial class BST_Reborn
 	// `once`: a state that lasts (a Snarl held back) is written once per subject, until ForgetEnmityNote.
 	private static bool EnmityNoteDue(EnmityNote note, ulong subject, bool once = false)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var slot = (int)note;
 		if (subject == _noteSubject[slot] && (once || (now - _noteAt[slot]).TotalSeconds < DataCenter.DefaultGCDTotal))
 		{
@@ -194,7 +194,7 @@ public sealed partial class BST_Reborn
 		}
 
 		// RSR was off for more than a GCD: what was measured before belongs to another moment.
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if ((now - _followedAt).TotalSeconds > DataCenter.DefaultGCDTotal)
 		{
 			if (_pullTarget != 0)
@@ -241,7 +241,7 @@ public sealed partial class BST_Reborn
 
 	private void FollowReach(IBattleChara player, IBattleChara target)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var distance = ObjectHelper.EdgeDistance(player, target);
 		_reachDistance = distance;
 
@@ -301,7 +301,7 @@ public sealed partial class BST_Reborn
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (!_pullConfirmed)
 		{
 			if (DataCenter.LastUseOf(ChallengePvE.ID, ChallengePvE.AdjustedID) is { } used && used >= _pullAt)
@@ -420,7 +420,7 @@ public sealed partial class BST_Reborn
 	// was in pauses the span. One that does not shows that its kind stays where it is: rule 6 no longer holds for it here.
 	private void FollowSnarl(IBattleChara? player)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var familiar = Familiar;
 		if (DataCenter.LastUseOf(SnarlPvE.ID, SnarlPvE.AdjustedID) is { } used && used > _snarlSeen)
 		{
@@ -635,7 +635,7 @@ public sealed partial class BST_Reborn
 			_pullTarget = target.GameObjectId;
 			_pullKind = target.NameId;
 			_pullName = target.Name.TextValue;
-			_pullAt = DateTime.Now;
+			_pullAt = DateTime.UtcNow;
 			_pullConfirmed = false;
 			if (EnmityNoteDue(EnmityNote.Pull, target.GameObjectId, once: true))
 			{

@@ -41988,7 +41988,7 @@ Tanks. Gelehrter und Weiser strecken jetzt mit. Damit tut die Tank-Option, was i
 
 **Grenzen:** Das Modell führt die LP zwischen den Treffern nicht und nimmt Barrieren mit 8 % an; kein epischer Raid.
 
-*Vorhersage:* `stretched-area-defense-spares-large-hits`.
+*Vorhersage:* `stretched-area-defense-spares-large-hits`. Ausgang 31.12.2026: ein FAIL ohne Fehlverhalten, nicht widerlegt (A1688).
 
 **Prüfgrad:** Messung mit Modell, Compile, Prüfskripte. Im Spiel nicht beobachtet.
 
@@ -43378,7 +43378,7 @@ spart aber nichts mehr ein.
 des Verfahrens entwertet sie ohnehin.
 *Preis:* je Aktion eine Landung mit vollem Schutz, bis der Wert neu bestätigt ist. Ein kleiner Treffer, der nichts Sichtbares von der Barriere nimmt,
 bleibt bis zur Frist offen; fällt die Barriere in dieser Zeit durch einen anderen, zählt sie bei ihm mit.
-*Vorhersage:* `barrier-share-read-after-its-fall`.
+*Vorhersage:* `barrier-share-read-after-its-fall`. Ausgang 31.12.2026: ein FAIL ohne Fehlverhalten, nicht widerlegt (A1688).
 *Prüfgrad:* Mitschnitt gegen Spur je Treffer, Code, Compile; die Behebung im Spiel nicht beobachtet.
 
 ### A1552 · Auswertung des Uploads vom 24.12.2026; Vorhersagen und Spurzeilen berichtigt (24.12.2026)
@@ -44267,6 +44267,1229 @@ Aufgezeichnet mit `--record`.
 
 *Prüfgrad:* Selbsttest, Prüflauf hier; der Code des Plugins ist unverändert.
 
+### A1595 · Release 7.5.8.33+wsh1 und neuer Arbeits-Branch (27.12.2026)
+
+- *Auftrag:* „sync mit upstream, analyse im vollen loop auf synergieeffekte, branch zu main, compile, release, neuer branch. das alles vorziehen“ (27.12.2026). Sync und Analyse: A1580, A1585, A1593, A1594.
+- *CI:* `build.yaml` per `workflow_dispatch` an 553fc6d01 rot (Lauf 52084240291, Ursache und Behebung A1594), am neuen Kopf ee6b383a8 grün (Lauf 52085013472, 103 von 103 Schritten). Das Fertigmelden des PR löste am selben Kopf einen weiteren Lauf aus (52085490703); er ist abgebrochen, weil er nichts Neues geprüft hätte.
+- *main:* PR #34 gemergt (e5aab686f); der Baum ist gleich dem geprüften Kopf. Upstream 7.5.8.33 war davor ganz enthalten, 0 Commits ausstehend.
+- *Release:* `publish.yaml` per `workflow_dispatch` mit 7.5.8.33+wsh1 grün (Lauf 52085529208). Das Release zeigt auf e5aab686f und trägt `latest.zip` (5.424.250 Bytes); heruntergeladen und geprüft: genau die fünf Dateien des Plugins, `AssemblyVersion` 7.5.8.33. Der Text ist gleich `fork-changes-since-last-release.md`.
+- *Neuer Branch:* `claude/fixes-after-7.5.8.33` von `main`. `fork-changes-in-play.md` übernimmt die 16 Einträge des Release-Texts nach Thema; `fork-changes-since-last-release.md` beginnt neu bei 7.5.8.33+wsh1, `CHANGELOG.md` hat wieder einen Abschnitt „Unreleased“.
+- *Löschfall:* `claude/fixes-after-7.5.8.30` ist vollständig gemergt; das Löschen von Refs ist dieser Sitzung gesperrt.
+- *Prüfgrad:* Workflow-Läufe über die API, das Paket am Inhalt; es ist nicht im Spiel geladen.
+
+### A1596 · Ein Status ohne Restzeit bricht die Messung der Ankunft und den HoT-Planer ab (27.12.2026)
+
+*Anlass:* seine Protokollzeilen vom 27.12.2026, 15:31:26: `System.OverflowException` in `DotPlanner.WatchArrival`, aufgerufen aus `TargetUpdater.UpdateTargetsForAutoOn`.
+
+*Ursache:* `StatusHelper.LeftOrLasting` liefert `float.MaxValue` für einen Status, der 0 s zeigt und dessen Ende RSR nicht gesehen hat (A1542). `DotPlanner.WatchArrival` (A1583) rechnete damit `TimeSpan.FromSeconds(left - Before)`; eine Zeitspanne fasst den Wert nicht. Auslöser ist ein eigener GCD, dessen Status keine Restzeit zeigt. Welcher es war, nennt das Protokoll nicht.
+
+*Folge:* Die Ausnahme kommt in jedem Bild, das den Status so liest, höchstens einen Servertick (3 s) je Einsatz; das Protokoll nennt sie nur einmal. Zielliste und Schildmessung sind davor fertig. Es entfallen der Abschluss gemessener Flächenserien, den das erste Bild danach nachholt, und außerhalb des Kampfes die Drosselung der Zielsuche. Die Wahl der Aktionen betrifft diese Stelle nicht.
+
+*Klasse:* alle Umrechnungen von Sekunden in Zeitspannen und Uhrzeiten (`TimeSpan.FromSeconds`, `AddSeconds`) mit nicht festem Wert durchgesehen. Ein zweiter Defekt: `DotPlanner.HealDue` rechnete dieselbe Restzeit eines HoTs um; zeigte er 0 s ohne gesehenes Ende, brach die Zielprüfung der Heilung ab. Die übrigen lesen Restzeiten über `TimedStatusLeft`, Wirkzeiten oder schließen „nie“ vorher aus.
+
+*Behoben:* `OwnLeft` wertet einen Status ohne Restzeit als 0; die Messung wartet auf die erste Restzeit und verwirft einen endlosen nach einem Tick. `HealDue` hält einen HoT ohne Restzeit für nicht fällig, wie `ShouldApply` einen DoT.
+
+*Verworfen:* nur die Umrechnung durch einen Vergleich in Sekunden ersetzen – ein eben abgelaufener Status, der als endlos gelesen wird, gälte dann als Ankunft des neuen, und die zu kurze Messung bliebe, weil die kürzeste gilt.
+
+*Vorhersage:* In `DefenseTrace.log` steht keine Zeile „exception: “ mit `DotPlanner` (`dot-planner-no-exception`).
+
+*Prüfgrad:* Stapel des Protokolls, Code, Compile und Prüfungen; im Spiel nicht beobachtet.
+
+### A1597 · Escape schaltet kein Anzeigefenster mehr dauerhaft ab (27.12.2026)
+
+*Anlass:* seine Meldung vom 27.12.2026: „manchmal geht das zustandsfenster nicht auf, obwohl ich es als standard auf in den einstellungen gesetzt habe. wird anscheinend mit default off immer mal wieder überschrieben“; sein Auftrag danach: „Fenster beheben“.
+
+*Ursache:* Dalamud schließt mit Escape und mit der Zurück-Taste des Gamepads das Fenster, das den Fokus hat (`WindowHost`, c55be22, gelesen 27.12.2026). `StateControlWindow.PreOpenCheck` schrieb jedes Schließen als „Show State window“ aus in die Einstellungen. Ein Zurücksetzen auf die Voreinstellung im laufenden Betrieb wurde nicht gefunden. Dass es bei ihm jedes Mal Escape war, belegt kein Protokoll.
+
+*Klasse:* alle Fenster, die an einer Einstellung hängen. Kontrollfenster und Diagnose schrieben Escape ebenso in ihre Einstellung (`WindowCloseButton`, A143); nächste und abgefangene Aktion öffneten sich wieder, hielten Escape aber vom Spiel fern, solange sie den Fokus hatten. Die Zeitleiste hört schon nicht auf Escape. Fenster zum Lesen (Einstellungen, Neuigkeiten, Einführung) hören weiter darauf.
+
+*Behoben:* Die fünf Fenster melden sich von Escape ab und nehmen beim Erscheinen keinen Fokus. Beim Zustandsfenster führt die Einstellung: Sie ändern nur das X, `/rotation Control`, die Einführung und das Einstellungsfenster (`RotationSolverPlugin.ShowStateControlWindow`). Das Kontrollfenster schreibt sie nur noch an seinem eigenen X, die Diagnose an dem der Titelleiste; die Zurück-Taste ist dort ausgenommen.
+
+*Berichtigt:* A143 nannte das Abschalten mit Escape gewollt, weil es dieselbe Geste wie das X sei. Das war eine Ableitung ohne seine Vorgabe; seine Meldung widerlegt sie.
+
+*Falsifikation:* „Kein Defekt“ – widerlegt am Code, das Schließen landet in der gespeicherten Datei. „Option falsch“: Escape nur bis zum nächsten Start gelten lassen nähme mitten im Kampf den Schalter für Aus weg. „Ausgeliefert, und nichts ändert sich“: Das Fenster bliebe nur weg, wenn etwas anderes die Einstellung schreibt; übrig sind die vier genannten Wege, das Zurücksetzen aller Einstellungen, das Einspielen einer Sicherung und der Einstellungsbefehl im Chat.
+
+*Preis:* Kein Tastendruck schließt diese Fenster mehr.
+
+*Prüfgrad:* Code, Quelltext von Dalamud, Compile und Prüfungen; im Spiel nicht beobachtet.
+
+### A1598 · Upstream 7.5.8.35: eine Zusatzschrift je Größe statt vier, ungenutzte Texte entfernt (28.12.2026)
+
+*Commits:* 0c4535801 (Tag 7.5.8.35 auf dem Merge 0575b935d), 54f9fb84c (Merge 86c8ff3fa, ohne Tag). `main` gemergt und gepusht (66677750d, Fork-Version fa71253e6, 7c49a6f1b), dann hier. Konflikte in `Configs.CombatAndTarget.cs` und `RotationSolver.csproj`: die Optionen und der Compiler-Block des Forks bleiben.
+
+*Je Änderung, im Spiel und gegen den Fork:*
+- *RebornMaterial 7.5.8.30:* Bis 7.5.8.29 las jede Schriftgröße der Fenster die Datei Noto Sans CJK (19.484.784 Byte) viermal ein, auf jedem Client, weil die Sprachauswahl vier Sprachen in ihrer eigenen Schrift nennt; so seit 14.12.2026 (33ba1debd). Jetzt einmal. Rechnung für die sieben Größen des Einstellungsfensters: 546 auf 136 MB, für Zustands- und Kontrollfenster 234 auf 58 MB, beim Neuaufbau kurz bis zum Doppelten. Übernommen; Konzept 24, „Speicher“. `refscan`: ECommons 1175, RebornMaterial 433, RotationSolver 1859 Verweise, 0 ungelöst.
+- *„Use AoE on marked targets“ entfernt:* Kein Code las die Einstellung seit ee3dd5127 (17.04.2024); ausgeschaltet änderte sie nichts. Übernommen statt neu verdrahtet, weil sie früher jede Flächenaktion sperrte, solange irgendein Gegner markiert war.
+- *`NotLocalized` je Member, 124 Schlüssel aus `en.json`, `CanUseOption`:* kein Leser im Fork (Build ohne Fehler). Die Übersetzungen des Forks zu diesen Texten sind entfernt, 113 Einträge je Sprache, vereinfachtes Chinesisch 2; RS008 meldet weder fehlende noch verwaiste.
+- *Leerer Einstellungspfad:* `ConfigSchema.FindPath` antwortet mit „nicht gefunden“ statt mit einer Ausnahme.
+
+*Befund an der Release-Beschreibung:* Sie nannte „Move Forward“ und „Move Back“, die Knöpfe heißen „Forward“ und „Back“, die Befehle `MoveForward` und `MoveBack`. `check_setting_names.py` nahm den Namen bis dahin aus einem Fenstertext, den kein Fenster zeigte. Berichtigt.
+
+*Eigener Fehler:* Die Antwort vom 27.12.2026 auf die Frage, welches Plugin Speicher zieht, bis das Spiel einfriert, nannte Ariadne als sehr wahrscheinlich und RSR nicht als Kandidaten. RSR hielt nach der Rechnung oben selbst mehrere hundert MB. Als alleinige Ursache trägt das nicht: Der Sockel besteht seit dem 14.12. und wächst nicht mit der Spielzeit. Auf dem betroffenen Rechner ist beides nicht gemessen; das Protokoll enthält keine Zeilen zum Schriftaufbau, weil Dalamud sie nur auf Stufe Verbose schreibt.
+
+*Prüfgrad:* Compile, Prüfskripte, `refscan`; Speicher am Quelltext von RebornMaterial und Dalamud (c55be22) hergeleitet, im Spiel nicht gemessen.
+
+### A1599 · Quellen auf neue Stände geprüft: acht bewegt, keine ändert eine Regel (28.12.2026)
+
+Umfang: 52 Quellen gemessen, 8 bewegt, 43 unverändert, 1 nicht erreichbar (`Landelor/XelsCombatAI`). Gelesen am Diff:
+- *BossMod (Original), dfc735144:* Im fatalen Kampf UMAD, Phase 3, hebt das Radar den nächsten der angekündigten Schläge farbig hervor. Vorhersagen und Zeitpunkte sind unverändert.
+- *BossModReborn, e651fade0:* nur koreanische Übersetzungen.
+- *Dalamud, 3a67935f0:* neuer Dienst, mit dem Plugins eigene Klänge abspielen (`IAudioProvider`). RSR spielt an einer Stelle einen Klang des Spiels (`MiscUpdater`) und braucht keinen eigenen; kein Nutzen im Kampf.
+- *RebornMaterial, 664c99a:* bewertet in A1598; der letzte Commit ändert nur die Projektdatei.
+- *LalaLazy, e42fe151b:* ein Fenster-Baukasten, dessen Fenster sich dem Ausblenden durch das Spiel entziehen können. RSR nutzt ihn nicht.
+- *Daedalus, 96470a604, und t3knical, 936b075c5:* nur Paketlisten. *Sapphire, 356dcb66b:* nur dessen CI.
+
+*Prüfgrad:* am Diff gelesen.
+
+### A1600 · Loop des Upstream-Syncs nachgeholt: eigene Schrift für die Sprachauswahl, leere IPC-Werte (28.12.2026)
+
+*Seine Frage:* „wurde alles im loop geprüft?“ *Antwort:* nein. *Seine Vorgabe dazu:* „du sollst es abarbeiten und nicht in todo eintragen, da todo gerade gestoppt ist“. Es fehlten bei A1598 Optionen zu den Schriften (Stufe 2) und die drei Hypothesen je Teil (Stufe 6); die Aussage „wächst nicht mit der Spielzeit“ war unbelegt (C304).
+
+*Schriften, voller Loop* (Konzept 24, „Speicher“):
+- *Befund:* Die Zusatzschrift dient auf einem Client in Deutsch, Englisch oder Französisch nur den vier Sprachnamen in einer Zeile des Einstellungsfensters. Sie lag trotzdem in jeder Größe jedes Fensters, rechnerisch 136 MB (Einstellungen) und 58 MB (Zustand und Kontrolle).
+- *Messung:* `NotoSansCJK-Regular.ttc` aus DalamudAssets, 19.484.784 Byte; jede der zehn Teilschriften enthält alle Zeichen der vier Namen.
+- *Gewählt:* eine eigene Schrift in einem eigenen Atlas, geladen beim ersten Zeichnen der Sprachauswahl (`Loc.LanguageNames.cs`). Die am selben Tag erwogene Bauart „mit dem ersten Öffnen der Einstellungen in jede Größe laden und behalten“ ist verworfen: Sie spart nur bis zum ersten Öffnen und wechselt dann in jedem Fenster kurz die Schrift.
+- *Bleibt:* Ob der Speicher bei geladener Zusatzschrift mit der Zeit wächst, ist nicht gemessen; es betrifft jetzt nur noch Oberflächen in Chinesisch, Japanisch oder Koreanisch.
+
+*Die übrigen Teile aus A1598, je drei Hypothesen* (kein Defekt · falsche Option · ausgeliefert, und nichts ändert sich):
+- *„Use AoE on marked targets“ entfernt:* (1) Widerlegt: Im Stand vor dem Commit nennt keine Codestelle außer der Deklaration die Einstellung. (2) Widerlegt: Neu verdrahtet sperrte sie jede Flächenaktion, solange irgendein Gegner markiert ist; den Zweck trägt `AoEType.Off` (`ActionTargetInfo.AreaDamage.cs`). (3) Trifft zu und ist gewollt: Im Kampf ändert sich nichts, nur das Fenster verspricht nichts mehr. Der gespeicherte Wert bleibt als unbekannter Eintrag in der Datei (`ConfigStore`, `_unknownValues`) und stört das Laden nicht.
+- *`NotLocalized` und entfernte Texte:* (1) Kein Defekt im Kampf; der Nutzen liegt in der Pflege. (2) Der Gegenfall wäre ein Text, den ein Fenster doch zeigt und der nun englisch bleibt. Umfang: alle 14 markierten Hinweise außer den Sprachnamen geprüft, dazu die Kacheln des Kontrollfensters und die Befehlsliste der Einstellungen. Zehn Befehle und Zustände zeigt kein Fenster; die vier übrigen gehören zum Debug-Reiter. (3) Widerlegt: Der Generator liest die Markierung am Member, RS008 meldet weder fehlende noch verwaiste Einträge.
+- *Leerer Einstellungspfad:* (1) Widerlegt: Ein anderes Plugin kann über IPC einen leeren Text übergeben, und die Ausnahme liefe in dessen Aufruf. (2) Zu eng: Derselbe Aufruf mit leerem *Wert* warf weiter (`ConfigValues.TryParse`), ebenso `OtherCommand` ohne Text. Beide behoben. (3) Widerlegt am Code: `Config.Set` und `Config.SetTemporary` antworten mit „nicht gesetzt“.
+
+*Folge für die Frage vom 27.12.2026,* welches Plugin den Speicher füllt: RSR hielt bis 7.5.8.33+wsh1 selbst mehrere hundert MB in Schriften und bleibt Kandidat. Dagegen spricht nur noch, dass es seit dem 14.12.2026 so war und das Einfrieren später begann.
+
+*Prüfgrad:* Compile, Prüfskripte; am Quelltext von Dalamud (c55be22) und RebornMaterial (664c99a) gelesen. Im Spiel nicht gesehen, der Speicher nicht gemessen.
+
+### A1601 · Upstream 89130b830: fünf Übersetzungen um die ungenutzten Texte bereinigt (28.12.2026)
+
+*Commits:* a351baed8, fda5cdd52, 99419d3cc, 56b9717c2, 3dbd49757 (Merge 89130b830, ohne Tag). `main` c5ccb972a, dann hier; keine Konflikte. Jede der fünf Dateien (Deutsch, Japanisch, Koreanisch, beide chinesischen) verliert dieselben 124 Schlüssel wie `en.json` mit 54f9fb84c (Schlüssellisten verglichen). Danach fehlt gegen `en.json` kein Text und keiner ist verwaist. `fr.json` trägt die 124 noch; das ändert nichts, weil keine Stelle sie liest.
+
+*Hypothesen:* (1) Ein Fenster zeigt einen der gelöschten Texte und fiele ins Englische – widerlegt in A1600 an den Lesern. (2) Eine Übersetzung des Forks geht verloren – widerlegt: Sie liegen unter `Localization/Fork/` und sind unberührt. (3) Nichts ändert sich im Spiel – trifft zu.
+
+*Prüfgrad:* Dateien verglichen, Prüfskripte.
+
+### A1602 · Upstream f82cb09ab: 105 japanische Texte, Französisch bereinigt, README (28.12.2026)
+
+*Seine Frage:* „Upstream ist wieder weiter. Gibt es synergieeffekte?“ *Antwort:* keine für den Kampf, keine für den deutschen Client; der Vergleich bestätigt die Übersetzungen des Forks.
+
+*Commits:* 4fe8b3bef, 0fb76a7f9, f82cb09ab (Merges d4d1c4d5f, f04e8cd82; ohne Tag). `main` fda0e8efc, dann hier; keine Konflikte. Umfang: 3 von 3 Dateien, 105 von 105 geänderten japanischen Texten (84 verschiedene) gegen den englischen Text und den des Forks gelesen.
+- *Japanisch:* Alle 105 waren vorher englisch, für alle hat der Fork einen eigenen Text, und der geht vor; im Fenster ändert sich nichts. Übernommen wird keiner: 15 wortgleich, der Rest gleichwertig oder falsch. Falsch sind unter anderem „Last resort (keep for raise)“ (昇給, Gehaltserhöhung), `BMRTankbusterMitWindow` (Hinweis für gruppenweiten Schaden), „Adloquium on both tanks“ (nur der Haupttank), „2 GCD (5.0s)“ (2.5s), „Auto before healing Pneuma“ (automatischer Angriff), „Blind“ (Fesseln).
+- *Gegenprobe zugunsten Upstreams:* Upstream nennt den Begleiter des Bestienbändigers 魔獣, der Fork ペット. In den ersten 100 Wirktexten mit „familiar“ (xivapi v2, `ActionTransient`, `language=ja`, weitere vorhanden) steht 100-mal ペット, keinmal 魔獣. Der Fork bleibt.
+- *Französisch:* verliert die 124 verwaisten Schlüssel, die A1601 noch nannte; kein Wert geändert.
+- *README:* veraltete Verweise entfernt, Einladung zu Crowdin neu. Der Kopf des Forks nennt dazu, dass hier die eigenen Übersetzungen vorgehen.
+
+*Hypothesen:* (1) Die Lieferung verbessert Texte, die der Fork verdeckt – widerlegt am Vergleich jedes Texts. (2) Der Vorrang des Forks ist falsch, sobald Upstream selbst übersetzt – gilt nur für bessere Texte; dafür der Vergleich je Lieferung (Konzept 24, „Übersetzungen“). (3) Ausgeliefert, und nichts ändert sich – trifft zu.
+
+*Prüfgrad:* Dateien und Texte verglichen, Spielblätter gelesen, Prüfskripte. Kein Muttersprachler hat gelesen.
+
+### A1603 · Upstream 7.5.8.36: 18 Jobs, wer es besser gelöst hat, und die Mischlösungen (30.12.2026)
+
+*Sein Auftrag:* „Synch upstream im vollen Loop mit Analyse auf synergieeffekte und Auswirkungen“, dazu „Prüfen wer was besser gelöst hat, Vorteile nehmen, Nachteile weglassen. Hybrid ist möglich. Vollständiger kritischer Loop mit Antithese, swot-Analyse, audit, codereview, fehlerbeseitigung. Bis Plateau optimieren“.
+
+*Commits:* 58c0a2b5f (Merge c5e482b0a, Tag 7.5.8.36). `main` a0a7e18d4, Branch cd53d9a87; 17 Dateien mit Konflikt. Umfang: 24 von 24 Dateien, 18 von 18 Jobs; je Änderung Ziel, Weg des Forks, Synergie und Gegenargument im Register (`upstream_reviews.json`).
+
+| Wer war besser | Jobs | Ergebnis |
+|---|---|---|
+| Upstream, übernommen | Dragoon, Schnitter, Viper | Dragoon: gleiche Wirkung, Teildatei des Forks entfernt |
+| Upstream im Befund, der Fork im Weg | Weiser, Gelehrter, Weißmagier, Blaumagier, Schwarzmagier, Mönch, Ninja, Maschinist, Barde, Dunkelritter, Revolverklinge | Mischlösung: Upstreams Frage, beantwortet mit den Messungen des Forks statt fester Zahlen |
+| Upstream in einem Teil | Astrologe, Samurai, Krieger, Fenster zum Zurücksetzen | übernommen neben der Regel des Forks |
+| Fork | Piktomant, Beschwörer | unverändert; Upstream kommt zum selben Befund |
+
+- *Mischlösungen* (Regel, Wirkung, Preis je Job im Konzept 01 und 17): Phlegma ohne Rücklage im Rudel; `DissipationDue` für Energy Drain und Dissipation; `RaiseFollows` für Thin Air; Pfeife und Kribbeln nur in der Reichweite des Dreizacks; zweite Ley-Lines-Ladung nach `GroupBurstWindow`; Chakra, Reassemble nach dem Vergleich der Wirktexte; Ninki nach dem Zuwachs des nächsten GCD; Apex Arrow nur hinter einem DoT, der liegt; Darkside und MP unter Stufe 80 und 90; Patrone vor Demon Slaughter.
+- *Im Audit gefunden, eigener Entwurf falsch:* Der Preis der Ley-Lines-Regel – eine ungenutzte Ladung am Boss – war im Konzept mit der Freigabe am Kampfende (K2, A916) abgetan. K2 nimmt freundliche Aktionen aus, und Ley Lines ist eine. Dieselbe Lücke hatten Life Surge, Meikyo Shisui und Ten, obwohl K2 zwei davon als Beispiel nennt. Behoben für alle vier (`RaisesOwnDamage`).
+- *Klassensuche:* „fehlender Status gilt als endend“ in allen `_Reborn`-Dateien gelesen: nur Apex Arrow las es falsch, die übrigen meinen „fehlt oder endet“. `HasBuffs` (alle Raidbuffs zugleich) lesen danach nur noch Baneful Impaction, das einen zweiten Weg hat, und zwei fremde Rotationen.
+- *SWOT:* *Stärke:* Die Schwellen folgen dem Patch und der Stufe. *Schwäche:* Der Vergleich liest englische Wirktexte; ohne lesbare Potenz gilt die Gegnerzahl der Aktionsliste. *Chance:* Dieselben Helfer tragen den nächsten Job ohne neue Zahl. *Bedrohung:* Upstream ändert dieselben Zeilen weiter; die eigene Logik liegt deshalb in Teildateien, in Upstreams Zeilen steht nur der Aufruf.
+
+*Hypothesen:* (1) Kein Defekt, der Fork war überall besser – widerlegt an 16 von 18 Jobs. (2) Upstream wörtlich zu übernehmen genügt – widerlegt: Seine Bedingung für Ley Lines und Phlegma trifft nur zu, wenn alle Raidbuffs zugleich liegen (37 % der Burstphasen, A1454), seine für Thin Air nähme Swiftcast den Platz. (3) Ausgeliefert, und nichts ändert sich – möglich, wo ein Schalter die Regel schließt: „Burst automatically“ aus, eine Aktion abgeschaltet, `ShouldDissipate` aus.
+
+*Vorhersage:* ACT-Mitschnitt, Schwarzmagier mit zwei Ladungen Ley Lines in einer Gruppe mit Raidbuff: Zwischen der ersten und zweiten Ley Lines nach den ersten 15 s liegt der Beginn eines Raidbuffs; folgen sie im Abstand der Wirkdauer ohne ihn, wirkt die Regel nicht. Mönch in einem Rudel ab drei Gegnern ab Stufe 74: Enlightenment statt The Forbidden Chakra. Weißmagier: kein Thin Air zwischen einem Tod und Raise, solange Swiftcast abklingt und Hartwirken gesperrt ist. `DefenseTrace.log`, am Ende eines Bosses: „fight end: … charges released“ mit Ley-Linien, Vitalwallung, Meikyo Shisui oder Ten (`fight-end-own-damage-charges`; offen, solange die Zeile fehlt).
+
+*Quellen am Auftragsende:* zehn neue Stände am Diff gelesen (BossMod, BossmodReborn, Dalamud, RebornMaterial, lalalazy, Daedalus, DalamudPlugins, BLUnion, xivanalysis, vnavmesh). Keiner ändert eine Kampfregel. RebornMaterial macht den Dialog undurchsichtig, auch bei durchscheinenden Fenstern; das steckt schon in 7.5.8.32 und trifft das Fenster zum Zurücksetzen. lalalazy behebt, dass seine eigene Tastenersetzung Helios Conjunction in Helios verwandelte; RSR ersetzt eigene Drücke nicht. XelsCombatAI ist nicht mehr abrufbar.
+
+*Prüfgrad:* Wirkkette am Code, Zahlen aus den Wirktexten (xivapi v2, 30.12.2026), Build, Prüfskripte. Nicht im Spiel beobachtet.
+
+### A1604 · Gruppenminderung wartet in der Einzelabwehr auf den angesagten Raidwide, wie Reflexion (30.12.2026)
+
+- *Anlass:* TODO-Defekt. Troubadour, Tactician und Shield Samba gingen vor einem Einzeltreffer hinaus und fehlten 90 bis 120 s
+  lang am nächsten Raidwide.
+- *Messung am Code:* Die Einzelabwehr eines Fernkämpfers öffnet nur für einen Treffer auf ihn selbst
+  (`StateUpdater.ShouldAddDefenseSingle`: gezielter gemessener Zauber, Tankbuster auf ihn, BossModReborn nennt ihn, kein lebender
+  Tank) oder ohne lebenden Heiler. Der Fall ist damit enger als im TODO, die Lage besteht.
+- *Behebung:* Die eine Stelle für Gegner-Debuffs (`CustomRotation.KeepsPartyHelpForRaidwide`, zuvor
+  `KeepsEnemyDebuffForRaidwide`) nimmt jede Aktion auf Mitglieder mit Umkreis und genannter Dauer auf. Damit gilt sie auch für
+  Kerachole, Holos und Panhaima in der Einzelabwehr des Weisen.
+- *Verworfen:* Die drei Mittel aus der Einzelabwehr streichen: Ohne Modul und bei einem Treffer, der ihn in Gefahr bringt, ist
+  es das einzige Mittel des Fernkämpfers. Eine Sperre je Rotation: dieselbe Regel an vier Stellen.
+- *Gegenthese:* Der Raidwide bleibt aus; dann fehlen 10 bis 15 % an einem Treffer, den der Getroffene über der kritischen Linie
+  übersteht.
+- *Nebenbei:* Zwei Beschreibungen in `DataCenter.AreaDamage.cs` standen über dem falschen Member; sie stehen jetzt bei ihrem.
+- *Vorhersage:* „holding: … kept for the announced raidwide“ nennt auch eines der sechs Mittel, und „BMR raidwide in“ liegt dabei
+  über dessen Dauer (`enemy-debuff-kept-for-raidwide`).
+- *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
+### A1605 · Dualcast geht in die Wiederbelebung vor dem Schlaf (30.12.2026)
+
+- *Anlass:* TODO-Defekt. `StopEnemyCast` und `SleepFurtherAttacker` stehen im GCD-Pfad vor der Wiederbelebung und sperrten nur
+  Swiftcast. Beim Rotmagier ging Dualcast in den Schlaf, und der Tote lag zwei GCDs länger.
+- *Behebung:* Beide fragen `RunningSwiftHeldForRaise`, dieselbe Sperre wie die GCD-Heilung. Vor geht der Stopp nur, wenn das
+  Wirken gemessen ein lebendes Mitglied an die Linie der kritischen Klasse brächte (`DataCenter.CastLeavesMemberNearDeath`,
+  Flächentabelle, Tankbuster-Tabelle, Tabelle der gezielten Treffer).
+- *Gegenthese:* Ein ungemessenes Wirken eines Nicht-Bosses tötet ein zweites Mitglied. Der Tote ist gewiss, der tödliche
+  Treffer beim ersten Mal selten; danach steht der Wert in der Tabelle.
+- *Vorhersage:* ACT-Mitschnitt eines Rotmagiers mit einem Toten unter Dualcast und einem stoppenswerten Wirken: Verraise vor
+  Schlaf. Die Spurzeile „sleep not cast on … Dualcast goes to the raise first“ erscheint nur, wenn der Schlaf vorher schon
+  gewählt war.
+- *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
+### A1606 · Große Heilwerkzeuge in eine Trefferserie, ohne die Beschränkung auf mehrere Treffer (30.12.2026)
+
+- *Anlass:* TODO-Defekt. Liturgy of the Bell, Seraphism, Panhaima und Macrocosmos fielen in eine Trefferserie nur mit „Multi hit
+  restrict“, das ab Werk aus ist. Die Serienregel ruhte also genau dort, wo die Optionen selbst an waren.
+- *Behebung:* Die Serienoptionen hängen an keiner Oberoption mehr und tragen einen Namen, der ohne sie verständlich ist. Die vier
+  Heiler schreiben dieselbe Spurzeile mit dem Grund.
+- *Gegenthese:* Das Werkzeug fehlt danach für eine angekündigte Fläche. Die Regel verlangt, dass die Serie die Gruppenheilung
+  schon ruft (`HitSeries.CallsForPartyHeal`); wer dann wartet, heilt mit GCDs.
+- *Vorhersage:* „… into a hit series, …“ in `DefenseTrace.log` bei einem Heiler ab Werk (`hit-series-tool`).
+- *Prüfgrad:* Wirkkette am Code, Compile, Prüfskripte; im Spiel nicht beobachtet.
+
+### A1607 · Heilziel: ein beschossener Tank oder Heiler vor dem Spieler selbst (30.12.2026)
+
+- *Anlass:* TODO-Defekt. „Heal yourself first below this HP“ schnitt die Zielwahl ab, bevor die Gefährdung gefragt war: Der Heiler
+  bei 35 % heilte sich, der angegriffene Tank bei 25 % wartete.
+- *Behebung:* Mit „Choose the heal target by danger“ und ohne angekündigte Fläche weicht der Selbst-Vorrang einem Mitglied der
+  Klasse 2, das tiefer steht. Der Text der Einstellung nennt die Ausnahme.
+- *Gegenthese:* Stirbt der Heiler, stirbt die Gruppe. Ihn greift in dieser Lage niemand an; kommt eine Fläche, gilt sein
+  Vorrang weiter.
+- *Prüfgrad:* Wirkkette am Code, Compile; im Spiel nicht beobachtet. Keine eigene Spurzeile: Das Ziel jeder Heilung steht im
+  ACT-Mitschnitt.
+
+### A1608 · Reiryu: Nichtheiler unter dem Fluch und die Frist vor der ersten Heilung (30.12.2026)
+
+- *Anlass:* TODO-Defekt. Ein Angeleinter bekommt keine fremde Heilung, nur eigene Angriffe geben ihm LP; als Helfer heilte er die
+  Figur und verlor sie. Dazu galt die Gruppe vor der ersten Heilung als im Rückstand, weil die Rate null war.
+- *Behebung:* Wer keine Heilung empfangen kann und unter der Einzelheilschwelle steht, greift an und hilft darüber wieder. Das Urteil
+  „im Rückstand“ fällt frühestens einen GCD nach dem ersten Gewinn, ohne Gewinn einen GCD nach Wirkbeginn.
+- *Gegenthese:* Der eine GCD fehlt der Figur. Vor ihm ist die Rate nicht messbar, und jeder Nichtheiler hülfe bei jeder Welle.
+- *Vorhersage:* „figures only healing defeats: behind“ nicht mehr mit einer Rate von null unmittelbar zum Wirkbeginn.
+- *Prüfgrad:* Wirkkette am Code, Compile; im Spiel nicht beobachtet.
+
+### A1609 · Verminderte Heilwirkung: das ganze Defizit, solange etwas ankommt (30.12.2026)
+
+- *Anlass:* TODO-Defekt. Kam nur die Hälfte der Heilung an, zählte die Gruppenheilung nur das halbe Defizit: Ein Träger bei
+  40 % stand für sie bei 70 %, und sie fiel später, obwohl er mehr Heilung braucht.
+- *Behebung:* Er zählt mit seinem wahren Stand, solange die stärkste eigene Flächenheilung mehr als einen Tick natürlicher
+  Regeneration bringt, sonst gar nicht. Beim Vergleich von Flächen- und Einzelheilung zählt, was ankommt.
+- *Gegenthese:* Die Gruppenheilung fällt öfter für jemanden, den sie kaum hebt. Unter dem Tick zählt er nicht, darüber
+  entscheidet die Zahl der Bedürftigen wie bei allen.
+- *Vorhersage:* „heal reduction: … area heals count its bearers only while …“ (`heal-reduction-text`).
+- *Prüfgrad:* Wirkkette am Code, Compile; im Spiel nicht beobachtet.
+
+### A1610 · Sofort-Heilung für einen Sterbenden neben laufender Spontaneität (30.12.2026)
+
+- *Anlass:* TODO-Defekt. Alle Heil-GCDs der vier Heiler warteten, solange Spontaneität für eine Wiederbelebung lief, auch die
+  ohne Wirkzeit.
+- *Messung:* Mitschnitt vom 24.12.2026: Nach Afflatus Solace und nach Regen lief Spontaneität je über 2 s weiter (ein Fall je Aktion).
+- *Behebung:* `CriticalHealGcd` fragt ein zweites Mal mit `IBaseAction.InstantHealOnly`; `BaseAction.CanUse` lässt nur GCDs ohne
+  Wirkzeit im Spielblatt durch, die sofort heilen, und nur, solange Spontaneität den nächsten GCD noch erreicht.
+- *Gegenthese:* Der Tote steht einen GCD später. Der Sterbende wäre sonst der zweite Tote.
+- *Vorhersage:* „critical heal GCD beside the Swiftcast kept for the raise -> …“, danach die Wiederbelebung (`instant-heal-beside-swift`).
+- *Prüfgrad:* Wirkkette am Code, Messung des Status, Compile; die Regel im Spiel nicht beobachtet.
+
+### A1611 · Abwehr auch als zweiter Tank (30.12.2026)
+
+- *Anlass:* TODO-Defekt zu Urimpuls; die Suche nach der Klasse fand fünf Aktionen mit derselben Prüfung „mein Ziel sieht mich an“
+  (Upstream 292826fad): Vengeance, Raw Intuition samt Bloodwhetting, Equilibrium, Shadow Wall, Dark Missionary.
+- *Wirkung:* Als zweiter Tank kein Urimpuls auf den eigenen Marker, keine Eigenheilung unter der Schwelle, und Dark Missionary fehlte
+  der Gruppe an jeder Fläche.
+- *Behebung:* Prüfung entfernt. Ob der Treffer den Tank erreicht, fragt der Dispatch für jede Selbstabwehr (`SingleHitReachesPlayer`).
+  Die Zurückhaltung von Urflackern fragt das Ziel nur noch, wo BossModReborn keinen Getroffenen nennt.
+- *Gegenthese:* Fremde Rotationen rufen diese Aktionen nun auch als zweiter Tank; Einzel- und Flächenabwehr prüfen dort denselben Treffer.
+- *Vorhersage:* „single defence -> …“ mit Urimpuls bei einem Marker auf dem Krieger, den der Boss nicht ansieht; nur am
+  ACT-Mitschnitt zu prüfen, weil die Spur das Ziel des Bosses nicht nennt.
+- *Prüfgrad:* Wirkkette am Code, Compile; im Spiel nicht beobachtet.
+
+### A1612 · Tankwechsel: Zurückholen ohne Warten, Unverwundbarkeit zugesagt (30.12.2026)
+
+- *Anlass:* TODO-Defekt. Sein „am besten, wenn auch unverwundbarkeit wieder bereitsteht“ war als Bedingung gebaut; der Co-Tank nahm bis dahin
+  jeden Tankbuster mit der Verwundbarkeit des vorigen. Umgekehrt hielt der Wechsel wegen der bereiten Unverwundbarkeit, ohne dass
+  der Plan sie zog, weil der Wert unter Verwundbarkeit fehlt.
+- *Behebung:* Trägt der Co-Tank eine Verwundbarkeit und der Spieler keine, geht der Gegner ohne Warten zurück. Trägt der Spieler beim
+  Einschlag noch die des letzten Tankbusters und ist die Aktion nur ohne sie gemessen, zieht der Plan die bereite Unverwundbarkeit.
+  Ohne die Erlaubnis „Use the invulnerability before a tankbuster nothing less survives“ hält sie den Wechsel nicht mehr.
+- *Gegenthese:* Die Unverwundbarkeit geht auf einen Treffer, den ein Bündel getragen hätte. Ob es trägt, ist unbekannt; danach
+  trägt der Wechsel, bis sie zurück ist.
+- *Vorhersage:* „tank swap back (… the co-tank carries a vulnerability) …“ und „invulnerability, not measured under your vulnerability for …“
+  (`swap-back-vulnerable-holder`, `invulnerability-unmeasured-vulnerable`).
+- *Prüfgrad:* Wirkkette am Code, Compile; im Spiel nicht beobachtet.
+
+### A1613 · Positionsbewegung: nur ein Schritt, der vor True North oder dem GCD ankommt (30.12.2026)
+
+*Auftrag:* offene Arbeit „Positionsbewegung: Höchstweg als Winkel, vier von sechs Schritten ohne Treffer“. *Gemessen* (Spur 25.12.2026, Schnitter,
+Build mit A1432): acht Fenster; fünf GCDs ohne True North nach 1,8 bis 2,5 s, alle fünf Treffer (16,1, 35,1, 29,0, 35,2, 22,1° tief); eines öffnete 0,1 s vor
+dem GCD und blieb 8,6° außerhalb; eines kam in 1,3 s nur 5° voran, dann ging True North; eines endete nach 1,5 s ohne GCD. Kein Treffer eines Gegners im
+Fenster, höchstens 0,3 y Nachlauf, keine Zeile „stopped“. Die Fehlschläge der Spur vom 22.12. bei 90 und 115° schließt der Höchstweg seit A1432 aus.
+*Vorgabe, gelesen in A819 und A926:* „minimalste bewegungen in die richtige position“. *Optionen:* nur an der Kante (1 y auch mit Modul: aus der Mitte
+der Flanke käme er nie hin, von den fünf Treffern oben begannen mindestens zwei gut 20° neben der Kante); feste Strecke (hängt an der Größe des Gegners); Winkel allein (wächst mit dem Abstand);
+Winkel und Ankunftszeit – gewählt. *Regel:* Das Fenster öffnet nur, wenn Strecke bis 0,5 y hinter die Grenze durch gemessene Laufgeschwindigkeit in die Zeit passt,
+die bis zur Entscheidung über True North (mit Ladung, 1,35 s vor dem GCD) oder bis einen Meldetakt vor dem GCD bleibt. Jeder Schritt, der damit entfällt, hätte
+nichts gebracht: True North ginge ohnehin, oder der GCD verfehlte im Laufen. *Falsifikation:* kein Defekt – widerlegt am Fenster 0,1 s vor dem GCD; Option falsch –
+ein ausgelassener Schritt stünde für den folgenden GCD bereit: der öffnet mit seinem eigenen Fenster; nichts ändert sich – die Laufgeschwindigkeit fehlt (dann gilt nur der Winkel).
+*Geblieben:* Warum er am 22.12. bei 27° nicht ankam und am 25.12. in 1,3 s nur 5° vorankam, sagen die Spuren nicht; die Zeile nach dem Fenster nennt jetzt die
+Strecke im Fenster (nahe 0: BossMod hielt ihn an). *Prüfgrad:* Spur, Compile, Prüfskripte. *Vorhersage:* `positional-step-arrives`.
+
+### A1614 · BossMod ohne Voreinstellungen: RSR schaltet seine KI für das Fenster ein (30.12.2026)
+
+*Auftrag:* offene Arbeit „Bewegung über BossMods KI-Einstellungen“. *Quelle:* BossModReborn Hauptzweig 5fba58d03 (28.12.2026), gelesen: `IPCProvider.Movement`,
+`.Configuration`, `AIConfig`, `AIManager`, `AIBehaviour`, `AutomovementStrategies`, `ConfigRoot.SetTemporary`/`ClearTemporary`. Nicht veröffentlicht.
+*Optionen:* nichts (beide Bewegungen fallen mit der nächsten Fassung weg); KI dauernd an (Wahl des Spielers); „Full“ für beide (weicht im Positional-Fenster
+aus und folgt dem Ziel); je Bewegung die passende Bewegungsart – gewählt. *Regel:* Konzept 03, „Bewegung über BossMods Voreinstellungen“. RSR hält die KI nur, wenn
+sie aus war, setzt seine Werte befristet unter seinem Plugin-Namen und nimmt beides beim Schließen zurück.
+*Eigener Fehler im Entwurf, vor dem Code gefunden:* Der erste Entwurf schaltete für den Zähler nur „Follow during boss fights“ ab. Ohne laufendes Modul oder nach mehr
+als 10 y Laufweg hätte die KI dennoch das Ziel verfolgt, und ein eingestellter fester Platz hätte sie von der Kachel ferngehalten; jetzt sind alle
+Einstellungen, die einen anderen Ort nennen, für die Dauer aus. *Dazu gefunden:* BossMod führt um das Ziel des Clients, RSR rechnet mit dem Ziel des GCD; bei zwei
+verschiedenen Gegnern ginge der Schritt um den falschen. Das Fenster verlangt jetzt dasselbe Ziel, auch bis 7.5.8.39.
+*Prüfmittel:* `check_bmr_contract.py` hält die Namen der geschriebenen KI-Einstellungen gegen `AIConfig` (13 Namen; Regressionsfälle: umbenannte Einstellung, umbenannte
+Bewegungsart, Einstellung nur im Kommentar, nichts gefunden).
+*Falsifikation:* Konzept. *Prüfgrad:* Quelltext, Compile, Prüfskripte; im Spiel erst mit der nächsten Fassung zu sehen, keine unabhängige Prüfung (die Anforderungen
+D1 bis D5 sind unverändert). *Vorhersage:* `bossmod-ai-settings-taken`: Nach „BossMod interface: answers as BossModReborn“ steht keine Zeile „BossMod refused ai.…“.
+
+### A1615 · Tankwechsel und zweiter Treffer unter Verwundbarkeit: Befunde der unabhängigen Prüfung (30.12.2026)
+
+*Anlass:* die unabhängige Prüfung des Konzepts 09 nach A1612 (ein Hilfsagent, ein LLM; jede Aussage hier am Code geprüft): drei Befunde hoher, vier mittlerer,
+vier niedriger Schwere. *Ursache am Vorgehen:* A1612 beantwortete „der Wert ist unbekannt“ mit einer Ja/Nein-Regel (Unverwundbarkeit) statt mit einer Abschätzung;
+die Lagen „nicht bereit“, „kleiner Treffer“ und „Totenerweckung“ waren nicht durchgespielt.
+*Hoch, zutreffend, berichtigt:*
+- „In Gefahr“ erlosch nie, wenn die Tabelle für den Tankbuster 100 % oder mehr ohne Minderung führt: kein Zurückholen, keine Rettung des Co-Tanks, ein voller Co-Tank fiel als
+  Empfänger aus. Der Defekt bestand vor A1612. Jetzt zählt nur eine Linie, die Heilung erreicht (Konzept 09, „Eine Linie, die Heilung erreicht“).
+- War die Unverwundbarkeit nicht bereit, nahm der Plan das billigste Bündel nach dem Wert ohne Verwundbarkeit und hielt den Rest zurück. Jetzt rechnet er mit der
+  härtesten bekannten Verstärkung und hält nichts zurück.
+- Totenerweckung ging für den unbekannten Wert auch ohne gesicherte Heilung. Jetzt geht dann alles andere.
+*Mittel, zutreffend, berichtigt:* Unverwundbarkeit vor einem Tankbuster jeder Größe; Zurückholen von einem unverwundbaren Co-Tank und mitten in einer Serie; ein
+Folgetreffer ohne Status ließ die stehende Verwundbarkeit vergessen; T3 verlangte „alle drei Bedingungen“ gegen A1612, und die Eile galt auch einer Verwundbarkeit, die vor
+dem angekündigten Tankbuster endet.
+*Niedrig:* Haltung vor dem Zurückholen: gebaut. Status-Id statt Herkunft der Verwundbarkeit, doppelter Tankbuster ohne Marker, Wirken und Modul: Preis im Konzept.
+Equilibrium zwischen zwei Pulls: kein Defekt; es heilt unter der eingestellten Schwelle, 60 s Abklingzeit, und kostet keine Abwehr.
+*Messung:* 15 Fassungen seiner Tankbuster-Tabelle: 61 von 198 Aktionen tragen einen Wert unter Verwundbarkeit; Verhältnis zum Wert ohne sie meist unter 2, höchstens 7,7.
+*Optionen für den unbekannten Wert:* Unverwundbarkeit immer (A1612; ein 25-%-Treffer kostet sie); mittleres Verhältnis (stirbt an jeder stärkeren); festes Maß (ohne Beleg);
+härtestes gemessenes Verhältnis – gewählt.
+*Prüfmittel:* `tankbuster_model.py`: drei Szenarien mit Verwundbarkeit, zwei Defektvarianten (Wert ohne sie → O1, O9; Unverwundbarkeit immer → O3); alle 72 Szenarien ohne Verstoß.
+*Prüfgrad:* Quelltext, Modell, Compile; die Berichtigungen selbst hat kein unabhängiger Prüfer gesehen (die Anforderungen T1 bis T5 und P1 bis P9 sind in der Sache unverändert).
+*Vorhersage:* `invulnerability-unmeasured-vulnerable`: Jede Plan-Zeile mit „not measured under the vulnerability you carry“ nennt ein Bündel ohne Zurückhalten, die Unverwundbarkeit
+oder „everything goes“. `swap-reclaim-reachable`: „a repeat of … would kill you“ nennt nie einen Anteil von 100 % oder mehr.
+
+### A1616 · Tankwechsel: Heilung vor dem Abgeben, Maß für den Co-Tank, zwei Haltungen, Helfer, Tod (30.12.2026)
+
+*Anlass:* TODO „Tankwechsel: Maß für die Gefahr des Co-Tanks, zwei Haltungen, Allianz, Helfer, Tod“ (Konzept 09, „Tankwechsel nach einem Tankbuster“).
+*Befunde und Regeln:*
+- *Zeitpunkt auf der eigenen Seite.* Geteiltes Leid ging gleich nach jedem Tankbuster, der unter die Linie führte, auch wenn der nächste 25 s später angekündigt war und die Heiler den
+  Tank bis dahin füllen. Jetzt: mit Ankündigung zwei GCDs vor dem Wirkbeginn, bei Verwundbarkeit sofort, aber nur, wenn sie dann noch steht; ohne Ankündigung gleich.
+- *Maß für den Co-Tank.* Der ungeminderte Tabellenwert nannte ihn in Gefahr, obwohl er seine Abwehr erst während des Wirkens drückt. Jetzt zählt, was die Aktion ihm in diesem Kampf
+  nahm; vorher der Tabellenwert; ab vollen LP die Sterbe-Schwelle.
+- *Zwei Haltungen.* Springt der Gegner vor dem Tankbuster des Co-Tanks zurück, verlangt der nächste Wechsel mehr als das Verhältnis, das nicht hielt. Ausgenommen: sein Geteiltes Leid, die
+  eigene Herausforderung, ein laufendes Wirken des Gegners (sein Ziel ist dann das des Wirkens).
+- *Helfer.* Ein Tankbuster einer unsichtbaren Figur hatte keine Feindseligkeitsliste, die Regel griff nie. Jetzt zählt der eine anvisierbare Gegner ihres Namens.
+- *Tod.* Stirbt der Spieler oder der Co-Tank, ist der Wechsel vorbei. *Allianzraid:* kein anderer Tank in der Gruppe, Regel still.
+*Optionen zum Zeitpunkt:* gleich (Nullvariante; Boss dreht nach jedem großen Tankbuster), feste Wartezeit (ohne Beleg), bis zur letzten sinnvollen Zeit – gewählt, dieselbe Zeit wie auf
+der Seite der Übernahme.
+*Preis:* Kommt der Tankbuster vor der Ansage, bliebst du dafür stehen; ohne Ansage wechselt der Boss einmal zu oft.
+*Prüfmittel:* `tankbuster_model.py` rechnet Szenarien und Defektvarianten jetzt in Prozessen nebeneinander, mit denselben Saaten, Läufen und Grenzen: 20 Defekte gefunden, 72 Szenarien ohne
+Verstoß, 2 min 56 s neben einem zweiten Lauf statt über 7 min.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen (die Runde des Konzepts ist verbraucht, T1 bis T5 in der Sache unverändert).
+*Vorhersage:* `swap-waits-for-healing`: Mit einem Modul und einem Tankbuster, der unter die Linie führt, steht „healing can still lift you …“ in der Spur. `swap-undone-once`: Jede Zeile „tank
+swap undone“ nennt das neue Mindestverhältnis; folgt im selben Kampf ein zweites Zurückspringen beim selben Verhältnis, wirkt die Regel nicht.
+
+### A1617 · Thin Air vor der Wiederbelebung in jedem Webfenster, das ihr keine Zeit nimmt (30.12.2026)
+
+*Anlass:* TODO „Thin Air vor der Wiederbelebung nach einem anderen oGCD“; Upstreams Lösung der ersten Lage in `BeirutaWHM` (8745ec786).
+*Messung* (Mitschnitt vom 24.12.2026, der einzige vorhandene mit dem Weißmagier): 26 Wiederbelebungen, 13 mit Thin Air. Von den 13 ohne lag bei 8 eine Ladung bereit: dreimal belegte
+Assize oder Tetragrammaton das erste Fenster, viermal war es die letzte Ladung (seit A1603 freigegeben), einmal ging nur Spontaneität voraus. Nach Zaubern mit Wirkzeit blieb vor dem GCD
+Platz für eine Fähigkeit.
+*Regel:* Thin Air geht vor einer Wiederbelebung, die folgt, wenn Spontaneität schon läuft, abklingt oder nicht im Spiel ist, wenn beide vor den GCD passen, oder wenn die MP nicht für
+diese und eine weitere Wiederbelebung reichen. Nicht vor einer Heilung, die ein Leben rettet (A1368).
+*Optionen:* nur erstes Fenster (Nullvariante); jedes Fenster (verzögert die Wiederbelebung um rund 0,6 s auch bei vollen MP); Platz und MP entscheiden – gewählt.
+*Ort:* `LeavesRaiseItsTime`, `RaiseYieldsTo` (für Spontaneität mitgenutzt), `WHM_Reborn.ThinAirAheadOfRaise`.
+*Preis:* Bei vollen MP kostet eine Wiederbelebung nach einem Zauber mit Wirkzeit 2400 MP, wo vorher Thin Air Spontaneität den Platz nahm.
+*Prüfgrad:* Mitschnitt für den Bedarf, Quelltext, Compile; die Regel selbst im Spiel nicht beobachtet.
+*Vorhersage:* `thin-air-ahead-of-raise`: Die Spur eines Weißmagiers mit Toten trägt „ahead of the raise, … MP“. Widerlegt, wenn im Mitschnitt eine Wiederbelebung mit bereiter Ladung und
+laufender oder abklingender Spontaneität ohne Thin Air bleibt.
+
+### A1618 · Pflege auf dem Tank im Pull: Lagen, Whispering Dawn, Addersting, Rücklage (30.12.2026)
+
+*Anlass:* TODO „Pflege auf dem Tank im Pull: Lagen, Whispering Dawn, Addersting, Reserve“ (Konzept 02).
+*Befunde:*
+- *Zwei Tanks.* Gezählt wurden die Gegner um den ersten Tank der Gruppenliste, gelegt wurde auf den mit Haltung. Sammelte der zweite, blieb die Pflege aus oder ging auf den falschen.
+  Jetzt nimmt `DataCenter.PartyTank` den mit Haltung, sonst den ersten; erreicht der Heiler ihn nicht, ruht sie. Alle übrigen Leser fragen nur, ob es einen Tank gibt.
+- *Ohne Tank, NPC-Tank:* im Konzept geregelt, kein Code nötig.
+- *Rücklage.* Die Schadens-GCDs hält seit A469 „Keep MP for a raise“; der TODO-Punkt nahm das nicht auf. Offen war, dass die Pflege nur den Preis zurückließ, nicht „Don't raise below
+  this MP“, wo das höher steht. Beide lesen jetzt `ActionBasicInfo.RaiseReserve`.
+- *Gelehrter, Schwelle 2000* (Upstream 770e96e10, 12.05.2025, ohne Begründung): unter dem Preis der Wiederbelebung. Ab Werk 2400. Nebenbefund: Allein griff er unter der Schwelle gar
+  nicht mehr an, obwohl es niemanden wiederzubeleben gibt; jetzt nur noch in der Gruppe.
+- *Addersting:* Jede aufgezehrte Barriere gibt einen Stich; bei drei Gegnern bleiben netto 260 statt 510 Potenz Preis.
+- *Whispering Dawn als Vorab-HoT:* geprüft, nicht gebaut: kostet nie einen GCD, vorab heilt es einen vollen Tank und fehlt dann 60 s.
+- *Verworfene Option:* Adloquium steht jetzt mit dem Grund, der trägt (sein Kriterium „im Laufen“; im Stehen teurer als beim Weisen), nicht mit einer Lesart.
+*Prüfgrad:* Quelltext, Wirktexte (xivapi v2, 30.12.2026), Compile. *Keine Vorhersage:* Zwei Tanks außerhalb von Raids kommen in seinen Spuren nur in Kreszentia vor; die Pflege schreibt keine
+Zeile.
+
+### A1619 · Flächen-Combo der Tanks ab zwei: Stufen, Regel F4, allein und ohne Haltung (30.12.2026)
+
+*Anlass:* TODO „Flächen-Combo der Tanks ab zwei: Stufen, Regel F4, allein und ohne Haltung“ (Konzept 02).
+*Research:* `ActionTooltip.Text` wertet den Wirktext mit der eigenen, auch angeglichenen Stufe aus und hält ihn je Stufe; die Lohn-Schwelle rechnete also schon richtig, nur die Tabelle
+im Konzept galt für Stufe 100. Potenzen unter 94: Merkmalstexte 504 bis 507, 650, 654, 663, 667 (xivapi v2) und consolegameswiki (wörtlich, 30.12.2026). Fell Cleave 520 bis Stufe 93, damit
+lohnt Decimate dort ab drei.
+*Ergebnis der Tabelle:* Gegen zwei Gegner kostet die Flächen-Combo je Füll-GCD ab 94 78 bis 120 Potenz, von 84 bis 93 7 bis 63, darunter nur beim Krieger 10. Beim Paladin war die
+Atonement-Kette ausgelassen; mit ihr ist die Fläche ab 84 auch bei ihm unterlegen (vorher stand dort 340 gegen 337).
+*Optionen neu geführt:* In der Gruppe mit Haltung bleibt die Zwei; über F4 hinaus trägt sie die Treffer ab dem dritten (Verluste 11 von 770 nach zwei, 2 von 617 nach vier Treffern).
+Allein und ohne Haltung entfällt der Nutzen: dort entscheidet der Schaden je GCD.
+*Ort:* `CustomRotation.AreaComboPays`, `HoldsForOthersOrOutdamages`, `TryPotencyPerGcd` (für die Revolverklinge mitgenutzt).
+*Prüfgrad:* Wirktexte, Rechnung, Quelltext, Compile; im Spiel nicht beobachtet. Die fremde Rotation ChurinDRK fragt `AreaComboPays` nicht und bleibt bei zwei.
+
+### A1620 · Fernangriff des Tanks auf einen Gegner am Nicht-Tank: jeder Abstand, Rangfolge, Ende (30.12.2026)
+
+*Anlass:* TODO „Fernangriff des Tanks auf einen Gegner am Nicht-Tank: unter 3 y und ohne Aufgabe“ (Konzept 02).
+*Research:* Der Mindestabstand von 3 y sitzt in der Zielwahl (`MeleeRangedAttack`) und galt auch, wo der Gegner einem Mitglied abgenommen werden soll; Unmend trägt den Typ nicht. Der
+Fernangriff lief vor der Regel für einmal getroffene Gegner und nahm ihr den GCD ab. Eine feste Zahl von Versuchen trennt nicht zwischen „noch nicht genug“ und „folgt einer Mechanik“; das Spiel
+liefert die Trennung: `UIState.Hater` führt die eigene Feindseligkeit je Gegner in Prozent der höchsten (Werkzeugquellen: BossModReborn `PacketDecoder`, WrathCombo `Hate.cs`).
+*Regel:* erst die Flächen-Combo, wo sie ihn erreicht, höchstens zweimal; sonst der Fernangriff in jedem Abstand; keines, sobald der Tank die Feindseligkeit anführt. Das Ende gilt auch für
+die Fläche und für das Zurückholen an Gegnern mit Stacheln (`LoosePack.IsLoose`).
+*Optionen:* Nullvariante; Mindestabstand auch für die drei streichen (nimmt den Lückenfüller mit); feste Zahl von Versuchen; gewählt.
+*Gegenprobe:* Eigene 100 % und der Gegner braucht einen Moment zum Drehen: Ein ausgelassener GCD kostet nichts, weil er ohnehin kommt.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet.
+*Vorhersage:* `pick-up-enmity-percent`: Jede Spurzeile „tank ranged pick-up“ nennt die eigene Feindseligkeit zwischen 0 und 99 % oder „none yet“. Widerlegt ist die Deutung als Prozentzahl,
+wenn dort ein anderer Wert steht.
+
+### A1621 · Searing Light: Platz hinter der Beschwörung, keine Beschwörung wartet (31.12.2026)
+
+*Anlass:* vier TODO-Punkte zu Searing Light (Platz vor der Beschwörung, 60 s Takt und schnellerer GCD, Gruppe, Tinktur und Stufe 66 bis 69), Konzept 12.
+*Research:* FFLogs, 30.12.2026, 62 Spitzenkämpfe gegen sieben Bosse: sechs Impulse in 519 von 542 Demis (Solar 284 von 296, Bahamut 128 von 132, Phoenix 107 von 114), der erste im Median
+2,495 s, der letzte 14,901 s nach der Beschwörung. Searing Light gegen Solar im Median +3,2 s (293 Einsätze, einer davor, 72 vor dem ersten Impuls). Solar bis Solar Median 120,7 s
+(5/25/75/95 %: 119,9/120,3/121,5/125,8). Das Phasenmodell zählte fünf Demi-GCDs; es sind sechs und die Beschwörung (Solar 7300, Bahamut 5700, Phoenix 5680, Primal 3675 je 17,5 s, Zyklus 31 240).
+*Rechnung über ganze Kämpfe (120 bis 720 s), dahinter gegen davor, Potenz je Sekunde:* +1,28 (2,50 s GCD), +2,94 (2,45), +0,70 (2,40), +0,80 (2,35), +1,00 (2,30). Die Beschwörung bis zum Buff
+aufhalten: −2,7 bis −6,8. Auch mit stets belegtem ersten Platz nicht schlechter als die alte Regel.
+*Optionen:* Nullvariante (davor, Beschwörung wartet); dahinter mit Warten; dahinter ohne Warten (gewählt).
+*Umgesetzt:* `SMN_Reborn.SearingLight.cs`: Zündfenster als eine Regel (`SearingLightWindowOpen`), nur mit Burst; Abschlüsse warten auf einen Buff, der in der laufenden Demi zurückkommt
+(`SearingLightComesInThisDemi`); auf 66 bis 69 trägt die Dreadwyrm Trance den Burst; Aetherflow unter jedem laufenden Buff; Tinktur in der Burst-Demi. Entfallen: der Platz vor der Beschwörung,
+`searingSettled`, `searingBackSoon`, `SearingLightOnCooldownAlone`, `SearingLightInAnyDemi`, `NoteSearingAhead`.
+*Titan-Block vor Ifrit:* bleibt offen, gerechnet; auf Ifrit warten bringt 39 Potenz je Zündung und kostet 12,5 s, in denen ein anderer zuvorkommt.
+*Feste Zahl:* zwei GCDs hinter dem zurückkehrenden Buff: vier Plätze für drei Aktionen.
+*Vorhersage:* `searing-light-behind-its-summon` (eine Ladung, die seit mindestens 3 s bereit ist, fällt in Solar vor dem ersten Demi-GCD) und `searing-light-never-ahead-of-a-summon`. Widerlegt, wenn die Zeile
+„AFTER the first demi GCD“ oder in keiner Phase „before the summon“ nennt. `searing-light-right-before-its-summon` (A1584) ist mit seiner Zeile entfallen, ohne je beurteilt worden zu sein.
+*Prüfgrad:* FFLogs, Modelle mit Selbsttest, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1622 · Phasenbuch über das ganze Fenster (31.12.2026)
+
+*Anlass:* Hinter der Beschwörung gezündet, steht ein fremder Searing Light beim Betreten der Phase nie; das Buch, das dort urteilte, sähe ihn nicht mehr.
+*Umgesetzt:* `UpdateSearingPhaseBook` urteilt beim Verlassen: fremder Buff irgendwann gesehen – belegt, auch wenn der eigene folgte; nur der eigene – ungewertet; keiner – frei.
+*Gerechnet (`searing_light_coverage.py`):* Gegenspieler in jeder Demi, synchron, drei Beschwörer 54,4 % des eigenen Schadens unter einem Buff gegen 51,9 % beim Blick auf das Betreten. Die erste Fassung wertete eine
+Phase mit eigenem Buff nie und fiel bei fünf voll versetzten Beschwörern auf 63 % Burst-Abdeckung; der Selbsttest hielt sie an. Zählen nur mit bereiter eigener Ladung verlöre bis 15 Punkte.
+*Prüfgrad:* Modell mit Selbsttest, Compile.
+
+### A1623 · Gruppen-Schadensbuff wartet auch auf den Buff an den Mitgliedern (31.12.2026)
+
+*Anlass:* TODO, Buff nicht am eigenen Körper. War der Spieler beim Einsatz des anderen tot oder außer Reichweite, überschrieb sein Buff den laufenden an allen übrigen.
+*Umgesetzt:* `ActionBasicInfo.ReplacesBuffOnMember`, gerufen aus `IsStatusProvided`: lebendes Mitglied im Wirkradius trägt denselben Buff eines anderen, oder er ist dorthin unterwegs. Alle Jobs, nur Fähigkeiten, deren
+Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buffs auf dem Gegner prüft schon `TargetStatusProvide`.
+*Preis:* bis zu 20 s, in denen der Spieler selbst ohne Buff bleibt.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1624 · Changelog-Prüfung: eigener Member des Forks verschoben oder entfernt (31.12.2026)
+
+*Anlass:* `check_changelog_surface.py` hielt den Push von A1621 an: `NextBigSummonIsBurst` galt als neu, obwohl er nur in eine Teildatei umgezogen war.
+*Ursache:* Eine entfernte Zeile zählte nur, wenn der gemergte Upstream-Stand sie noch führt. Einen Member, den nur der Fork je hatte, zählte die Prüfung beim Entfernen nie: Ein Umzug erschien als reine Ergänzung, eine echte Entfernung blieb ungemeldet.
+*Berichtigt:* Die entfernte Zeile zählt auch, wenn der Upstream-Stand des letzten Releases sie nicht hatte; der Dateivergleich folgt keinen Umbenennungen. Drei Regressionsfälle (Entfernung, Umzug, von Upstream entfernt). Seit 7.5.8.33+wsh1 ergibt der Lauf keine ungemeldete Entfernung.
+*Prüfgrad:* Selbsttest, Lauf am Branch.
+
+### A1625 · Tinktur: ein Platz in der Fähigkeitenkette für alle Jobs (31.12.2026)
+
+*Anlass:* Beim Umbau von Searing Light gefunden: Die Tinktur des Beschwörers stand hinter allen Angriffsfähigkeiten und kam rund 10 s nach Beginn der Burst-Demi.
+*Erhebung aller 21 Rotationen:* Acht riefen in `GeneralAbility` (RPR, SAM, PLD, WAR, RDM, PCT, SMN, SGE), das erst nach `AttackAbility` gefragt wird; SCH am Ende seiner Angriffsfähigkeiten; sieben in `EmergencyAbility` vor Abwehr und Heilung (DRG, MNK, NIN, VPR, DNC, WHM, AST); BRD, MCH, DRK, GNB am Anfang und BLM hinter Ley Lines.
+*Widerlegt:* A497 hielt den früheren Platz für wertlos, weil 30 s das Fenster von 20 s auch später decken. Sie decken nur seinen Rest (C305). Der andere Grund von A497, Abwehr vor Arznei, trägt und gilt jetzt für alle.
+*Umgesetzt:* `BurstMedicineWindow` je Rotation, ein Aufruf in `CustomRotation.Ability` hinter der Phönixfeder und vor den Angriffsfähigkeiten. Ein eigener Verstärker desselben Webfensters geht vor: MNK Riddle of Fire (ging sonst einen GCD hinter Brotherhood), SCH Chain Stratagem, BLM Ley Lines, WHM und AST unter statt vor dem Buff; ohne diese Aktion (Stufe, abgeschaltet) das Fenster der Gruppe.
+*Bilanz:* Eine Angriffsfähigkeit geht einen Webplatz später, bleibt im Burst; die Tinktur weicht Abwehr und Heilung um einen Webplatz.
+*Vorhersage:* In einem ACT-Mitschnitt eines schwierigen Kampfs liegt „Medicated“ höchstens zwei GCDs hinter dem eigenen Verstärker, wenn dazwischen weder Abwehr noch Heilung ging. Liegt es bei Schnitter, Rotmagier oder Beschwörer weiter dahinter, wirkt der Platz nicht.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1626 · Schutz nach eigener Schwelle geht vor die Angriffsfähigkeiten (31.12.2026)
+
+*Anlass:* Beim Platz der Tinktur (A1625) gefunden: `GeneralAbility` steht hinter `AttackAbility`, und mehrere Rotationen führten dort Schutz.
+*Erhebung:* alle Rotationen und Sonderinhalte mit `GeneralAbility`. Schutz ohne anderen Weg: WAR Raw Intuition und Bloodwhetting, Thrill of Battle, Equilibrium unter ihrer Schwelle (der Heilpfad kennt nur Shake It Off und Nascent Flash), SAM Tengentsu und Third Eye, SMN Radiant Aegis vor einem gemeldeten Raidwide, WHM Glocke, SCH Seraphism, SGE Panhaima in eine Serie, der Mega-Heiltrank der Monster-Hunter-Prüfungen. Alles übrige dort ist Pflege oder Verbrauch vor dem Verfall und bleibt.
+*Umgesetzt:* `ProtectiveAbility` in `CustomRotation` und `DutyRotation`, gefragt hinter der Phönixfeder und vor der Tinktur. Die Sonderstelle des Beschwörers vor einer Demi entfiel; der neue Platz leistet dasselbe, auch ohne Gegner in Reichweite.
+*Berichtigt:* Konzept 01 nannte `HealSingleAbility` als Weg der Selbstheilungen des Kriegers; der Code hatte sie dort nie. Der Eintrag ging vor dem Lesen von einem Tank aus; Sheltron (Paladin) gehört nicht dazu, es leert nur die volle Leiste.
+*Bilanz:* Eine Angriffsfähigkeit geht je Schutz einen Webplatz später; die Zahl der Drücke bleibt.
+*Vorhersage:* In einem Mitschnitt als Krieger liegt Equilibrium höchstens zwei GCDs hinter dem Unterschreiten seiner Schwelle, auch unter Inner Release, wenn es bereit ist. Liegt es dort regelmäßig später, wirkt der Platz nicht.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1627 · The Blackest Night: neben dem Plan, allein im Pull, Sperre, Countdown, Sanctus (31.12.2026)
+
+*Anlass:* fünf offene Punkte im TODO zu Konzept 10.
+*Messung:* 80 eigene Barrieren im Pull (ab vier Angreifern) aus 28 Mitschnitten; 45 brachen, 35 liefen aus. Eigene Minderung beim Drücken: keine 32 von 49 gebrochen, schwache 7 von 15, große 6 von 16; mit Vorhersage ab 25 %: 23 von 32, 6 von 11, 6 von 8. Betäubung des halben Rudels unter der noch stehenden Barriere: 14 von 23 gebrochen, nach Vergleich mit Barrieren gleichen Alters erwartet 11,4; getrennt nach Dauer 3 von 9 (4 s) und 11 von 14 (2 s und 1 s). Die Zählung 16 von 25 im TODO enthielt Barrieren, die vor der Betäubung schon gebrochen waren. Schild kurz vor dem Ablauf der ausgelaufenen: Median 13 % der Maximalgesundheit.
+*Umgesetzt:* (1) Neben dem Plan des gemessenen Tankbusters geht die Barriere, sobald jeder Treffer desselben Tankbusters in diesem Kampf mindestens ihren Anteil brachte, den geschluckten Teil eingerechnet (`TankSwapWatch.LeastShareOnPlayer`, `BarrierThatPaysForItself`). (2) Sanctus wartet nicht, während ein Mitglied fällt, bevor eine Heilung ankommt; die Zeile je Barriere nennt die Betäubung darunter. (3) Im Pull geht die Barriere vor Oblation, Abtausch und Reflexion und wartet auf eine eigene schwache Minderung, außer bei Gefahr oder ohne lebenden Heiler. (4) Die Sperre entfällt mit einem Boss im Kampf, ohne Heiler und für einen fremden Träger, den das Rudel nicht schlägt. (5) Der Countdown merkt sich den Boss statt des Gebiets, zählt nur Eröffnungen, in denen er zuschlug, und hebt die Sperre auf, wenn er 25 % erreicht.
+*Unabhängige Prüfung* (31.12.2026, vor der Auslieferung, zehn Befunde, jeder am Code nachgelesen). *Hoch:* Die Freigabe neben dem Plan nahm bei zwei gleichzeitigen Tankbustern dem gefährdeten zweiten Tank die Barriere, weil der eigene Pfad vor der Hilfe steht; sie unterbleibt jetzt, solange die Hilfe jemanden schützen würde. *Mittel, verletzte eine Anforderung, behoben:* Freigabe auch bei Tankbustern dichter als die 15 s Abklingzeit (`ClosestHitsOnPlayer`); die Schranke der Sperre rechnete die Barriere selbst als Gesundheit (jetzt endet sie auch an der Linie ohne Schilde); Weißmagier und Dunkelritter grenzten den Bosskampf verschieden ab (jetzt beide `DataCenter.BossInFight`); große Minderung und Rampart fielen mit ausgeschalteter Pull-Rückhaltung unter der Barriere. *Dazu berichtigt:* Der Notfall und der Tankbuster ohne Plan standen hinter Oblation und Abtausch, obwohl das Konzept „wartet auf nichts“ sagte; die eigene Barriere sperrte auch, wenn das Rudel den zweiten Tank schlug; die Sperre galt gegen seine Klarstellung auch bei einem Tankbuster im Rudel. *Als Preis im Konzept:* Sanctus geht kurz nach dem Drücken früher, als nötig; bis rund 20 s Wartezeit hinter mehreren schwachen Minderungen; ein knapper Countdown kann einmal als zu schwach gelesen werden. Die Berichtigungen hat kein unabhängiger Prüfer gesehen.
+*Verworfen:* Freigabe neben dem Plan nach dem angesagten Rest (von sechs Ansagen ab 28 % brachten drei 19 %); schwache Minderungen im Pull nicht zählen (widerspricht dem Text der Option); auch bei Gefahr auf sie warten.
+*Preis:* Der erste Tankbuster jeder Art geht weiter ohne die Barriere, soweit der Plan sie nicht braucht; über der Notfallschwelle wartet sie bis zu 15 s unter eigener Reflexion.
+*Vorhersage:* In `DefenseTrace.log` steht vor dem zweiten Einschlag eines Tankbusters, der beim ersten mindestens 25 % brachte, „the barrier goes beside the plan“, und danach „The Blackest Night on you broke“; folgt dort „ran out unbroken“ häufiger als jedes dritte Mal, trägt die Annahme nicht. Im Pull steht „ran out unbroken“ seltener als in der Hälfte der Zeilen mit „pack stunned for 0.0 s“.
+*Prüfgrad:* Messung an Mitschnitten, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1628 · Wiederbelebung: Spontaneität im Laufen, Abwehr-GCD, Umfang der Reihenfolge (31.12.2026)
+
+*Anlass:* offener Punkt im TODO zu Konzept 11 (Umfang hinter der Heilung, Abwehr-GCD, spätes Webfenster); beim Lesen des Codes dazu gefunden: das Laufen.
+*Defekt:* Vor dem Druck auf Spontaneität fragte RSR die Wiederbelebung mit ihrer Wirkzeit. Im Laufen, unter Rückstoß, an BossMods Wirkzeitgrenze und vor einer Fläche, die innerhalb der 8 s landet, scheiterte die Frage, und Spontaneität blieb liegen, obwohl die Wiederbelebung danach sofort wirkt. Konzept 11 behauptete das Gegenteil (C306). Upstream hat dieselbe Bauart.
+*Messung* (29 ACT-Mitschnitte, Spontaneität mit folgender Wiederbelebung): unter RSR 2 von 189 im Laufen gedrückt, andere Wiederbeleber 63 von 352. Bis 0,5 s Laufen zwischen Tod und Druck Median 1,4 s (101 Fälle), ab 1 s Laufen 9,6 s (45 Fälle); darin steckt auch der Weg in die Reichweite.
+*Umgesetzt:* `RaiseThatGoes` fragt die Wiederbelebung, die der Verteiler nähme – des Inhalts oder der Rotation –, als liefe Spontaneität schon (`IBaseAction.AsWithSwiftcast`); Fähigkeitenpfad und GCD-Pfad stellen dieselbe Frage. Die vier Prädikate der Heiler sind eines in der Basisklasse (`RunningSwiftKeptForRaise`); beim Astrologen gilt es jetzt auch für die Abwehr-GCDs, und die Sperre fällt, sobald die Wiederbelebung nicht hinausginge. Umfang und Preis des späten Webfensters stehen im Konzept.
+*Zweiter Defekt, durch die unabhängige Prüfung gefunden (hoch):* Zwischen verketteten Heilzaubern von 2 s Wirkzeit öffnet sich kein Webfenster, und die Frage im GCD-Pfad stand mit der Vorgabe hinter Heilung und Abwehr; solange ein Lebender unter der Heilschwelle stand, blieb Spontaneität liegen. Mein Konzept behauptete, sie gehe dort jeder Heilung vor außer der, die ein Leben rettet. Jetzt fragt der GCD-Pfad vor dem Heilblock, hinter der Heilung der kritischen Klasse (`SwiftcastBeforeGcd`). Messung (159 eigene Wiederbelebungen): 146 ohne solchen Zauber zwischen Tod und Druck, Median 3,0 s; 13 mit, davon 10 mit einem (10,5 s).
+*Übrige Befunde:* mittel, übernommen: `DropCaredFor` stellte auch den einzigen Tank zurück (→ A1630). Mittel, als Preis im Konzept: Abwehr ohne Wirkzeit wartet mit, weil der Text der Option nur die Wiederbelebung zulässt; Spontaneität im Laufen, danach außer Reichweite, geht an den nächsten Zauber. Niedrig, nicht geändert: `RaiseProtection.FirstWithin` zählt in den wenigen Bildern ohne Restzeit jede BossMod-Vorhersage als Treffer im Fenster, das hält den Schutz nur diese Bilder länger; Lost Cure und Lost Stoneskin (Bozja, 2 s) verbrauchen eine laufende Spontaneität. Die Berichtigungen hat kein unabhängiger Prüfer gesehen.
+*Verworfen:* nur die Bewegungsprüfung überspringen (Rückstoß, Wirkzeitgrenze und ankommende Fläche blieben); Heil- oder Abwehrfähigkeit vor Spontaneität (der Tote wartete einen ganzen GCD).
+*Vorhersage:* In einem ACT-Mitschnitt mit diesem Build drückt RSR Spontaneität vor einer Wiederbelebung auch im Laufen (über 2 Yalm je Sekunde davor und danach) in mehr als 5 % der Fälle; bleiben es höchstens 2 von 189, wirkt die Regel nicht.
+*Prüfgrad:* Messung an Mitschnitten, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1629 · Rücklagen für die Wiederbelebung: allein keine, Mana und Phönixfeder gemessen (31.12.2026)
+
+*Anlass:* offener Punkt im TODO zu Konzept 11.
+*Umgesetzt:* `DataCenter.SomeoneToRaise` entscheidet für Swiftcast und Mana gemeinsam, ob jemand da ist, den er aufheben könnte; allein geht beides in den Schaden. Der Text der Option „Use Swiftcast for damage“ (Rotmagier) nennt es, in allen Übersetzungen.
+*Gemessen, Regel bleibt:* Phönixfeder: 364 Aufstände von Wiederbelebern, 2400 MP nach 3,0 s im Median, meist binnen 9 s; die Feder wirkt 8 s. Manarücklage: Tod eines anderen Mitglieds binnen 6 s in 10,6 % der Proben unter 2400 MP, 13,1 % zwischen 2400 und 2800, 5,3 % über 7000; knappes Mana ist selbst das Maß der Wahrscheinlichkeit, und die Rücklage bindet in rund 0,4 % der Kampfzeit.
+*Prüfgrad:* Messung an 29 Mitschnitten, Quelltext, Compile.
+
+### A1630 · Wiederbelebung: Rotmagier mit Swiftcast, Zurückhalten im Burst, versorgter Toter zuletzt (31.12.2026)
+
+*Anlass:* offener Punkt im TODO zu Konzept 11.
+*Defekte:* (1) Verraise verlangte Dualcast; RSR hielt Swiftcast dafür zurück und drückte ihn nie, und mit „Raise with Swiftcast or Dualcast“ aus wirkte der Rotmagier Verraise entgegen dem Text von „Hard-cast raise“ nie hart. (2) Hielt die Rotation die Wiederbelebung für ihren Burst zurück („Prevent raising during burst combos“ an, „Raise while in solar bahamut“ aus), fiel Swiftcast trotzdem. (3) Mit laufendem Swiftcast ging die Wiederbelebung auch an einen Toten, den ein anderer schon aufhebt, während daneben ein unversorgter lag.
+*Messung* (andere Rotmagier in 29 Mitschnitten): 68 Verraise unter Dualcast, Median 8,6 s nach dem Tod; 19 unter Swiftcast, 6,6 s; 2 unter beiden; 1 ohne, 34,9 s.
+*Umgesetzt:* Verraise nimmt jeden Sofortzauber-Status; seine Restzeit zählt ohne die 10 s Wirkzeit (`NeededStatusMargin`). `RaiseThatGoes` fragt die Wiederbelebung der Rotation. `TargetUpdater.DropCaredFor` stellt versorgte Tote zurück, solange ein unversorgter Kandidat ist; nicht den Tank, ohne den in der Gruppe keiner den Gegner hält. Die Voreinstellungen der beiden Schalter bleiben: sofort beleben.
+*Vorhersage:* In einem Mitschnitt mit ihm als Rotmagier steht vor Verraise ohne laufenden Dualcast Swiftcast.
+*Prüfgrad:* Messung an Mitschnitten, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1631 · Schutz nach der Wiederbelebung: Rate je Schutzzeit, Spuren, fehlende Vorhersage (31.12.2026)
+
+*Anlass:* offener Punkt im TODO zu Konzept 11.
+*Messung:* 896 Fenster aus 29 Mitschnitten, davon 272 ganz abgelaufen, 624 früh beendet; 2596 s geschützt, 1883 s ungeschützter Rest. Unangekündigte Treffer im Schutz 35, angekündigte 98. Im Rest der früh beendeten: unangekündigt 21 von 624 (3,4 %), angekündigt 51; tödlich unangekündigt 2 (0,3 %). Die frühere Zählung 7 von 208 mischte volle und früh beendete Fenster.
+*Spuren* (6. bis 16.12.2026): elfmal aufgegeben, siebenmal für ein Mitglied in der kritischen Klasse (viermal ihn selbst), viermal vor einem angekündigten Treffer danach; einmal starb er 3 s nach dem Heiltrank. Fünfmal gehalten.
+*Defekt:* Eine der gehaltenen Zeilen nannte einen Raidwide in 3,4E38 s: Restzeit des Status und fehlende BossMod-Vorhersage lesen beide als `float.MaxValue`, und der Vergleich nahm das als Treffer im Fenster. `RaiseProtection.FirstWithin` nimmt eine fehlende Vorhersage nicht mehr als Treffer.
+*Ergebnis:* Die Regel (A539) trägt; Zahlen in Konzept und Kommentar ersetzt.
+*Vorhersage:* In `DefenseTrace.log` steht keine Zeile „raise protection kept“ mit einer BossMod-Vorhersage in 34028… s.
+*Prüfgrad:* Messung an Mitschnitten und Spuren, Quelltext, Compile.
+
+### A1632 · Negativliste der Marker: der Tod des Gegners ist kein Fehlschlag (31.12.2026)
+
+*Anlass:* offener Punkt im TODO: ob einer der Marker ohne Treffer von einem Pfad stammt, dem bei diesem Boss nie einer folgt.
+*Messung* (29 ACT-Mitschnitte, Tankbustermarker auf Spielern, erste gegnerische Aktion ohne Auto-Attacke binnen 20 s): 497 Marker, 458 mit Treffer, 39 ohne; davon 32 nach dem Tod des Gegners, 2 mit dem Gebiet beendet, 5 bei lebendem Gegner, alle fünf nach Markern, denen sonst einer folgt. Von 104 Schlüsseln aus Gebiet, Boss und Pfad blieben vier ganz ohne Treffer (elf Marker), jedes Mal nach dem Tod des Gegners; acht davon die Eiskalte Hand in „the Minstrel's Ballad: Necron's Embrace“, deren Marker einen echten Tankbuster ankündigt.
+*Defekt:* Die Beobachtung nahm den Tod des Gegners als Beleg, dass der Marker kein Tankbuster ist. Seine Liste vom Dezember führt 16 Einträge aus der Zeit vor dem Boss im Schlüssel, darunter Necron (Gebiet 1296) und sechs aus den Gebieten 1340 bis 1343; sie wirken nicht mehr, zeigen aber, wie die Liste sich mit echten Tankbustern füllt.
+*Umgesetzt:* `TankbusterMarkerWatch` merkt sich die angreifbaren Gegner beim Erscheinen des Markers; ist einer beim Ende tot oder nicht mehr angreifbar, gibt es kein Urteil.
+*Ergebnis zur Liste:* In den Mitschnitten spart sie keine Abwehr. Sie bleibt nach seiner Vorgabe vom 27.09.2026 für Kämpfe, die dort fehlen, und trägt das Risiko eines gelisteten echten Tankbusters nur noch, wo ein Treffer bei lebenden Gegnern ausbleibt.
+*Verworfen:* nur den Gegner mit den meisten LP zu fragen (in Necron hat jeder Spieler eine eigene Hand; welche den Marker setzt, sagt der Effekt nicht); die Liste zu entfernen (seine Vorgabe).
+*Vorhersage:* Im nächsten Upload trägt `TankbusterMarkerWithoutHit.json` keinen neuen Eintrag aus Gebiet 1296 und keinen für einen Marker, dem im Mitschnitt desselben Abends ein Treffer folgt.
+*Prüfgrad:* Messung an Mitschnitten, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1633 · Holmgang ohne Heiler, Übernahme der Hilfe, Phase 2 der Totenerweckung (31.12.2026)
+
+*Anlass:* offener Punkt im TODO: Holmgang hielt die Minderung zurück, obwohl er den Tankbuster nicht abhält; Totenerweckung zählte an einer Stelle als Deckung, an einer anderen als sicherer Tod.
+*Befund und Umsetzung:*
+1. *Holmgang ohne lebenden Heiler* galt als Deckung wie Heiliger Boden: Ein Tankbuster, den Schutzwall überstehen ließ, brachte den Krieger auf 1 LP, und nach Holmgang tötete ihn die nächste Autoattacke. Jetzt drückt der Plan wie unter Totenerweckung ohne gesicherte Heilmenge das billigste Bündel, das den Treffer übersteht (`StandingFallRisk`, `FallRisk`). Mit lebendem Heiler bleibt es bei der Deckung.
+2. *Übernahme bei Hilfe für andere:* Die Hilfe durfte ein gebrauchtes Glied nehmen, wenn die Unverwundbarkeit übernehmen konnte, auch wenn danach niemand den Tank wieder füllte: Totenerweckung ohne gesicherte Heilmenge für einen anderen Tank, Holmgang ohne Heiler. Jetzt übernimmt nur, was ihn danach stehen lässt; das gilt auch für Abschütteln gegen einen Raidwide.
+3. *Zwei Maßstäbe:* Die Übernahme für einen Schadensausteiler bleibt Totenerweckung verwehrt, auch mit gesicherter Heilmenge. Steht sie schon, ist der Weg über den Fall gewählt; die Hilfe wählte ihn erst und tauschte ein sicheres Bündel gegen vier Treffer in zehn Sekunden ohne Reserve (D3).
+4. *Walking Dead:* Ein betäubter Dunkelritter galt als von seinen Angriffen getragen, bis der Kurs es widerlegte; jetzt setzt die volle Unterstützung sofort ein.
+5. *Auszeit vor dem Druck:* Vor dem Druck von Totenerweckung las die Prüfung ihre Restzeit als 0 und übersah eine Auszeit, die erst in Walking Dead beginnt; jetzt zählt ihre ganze Dauer.
+*Geprüft und nicht geändert:* Der Netto-Verlauf der LP statt der Summe der Heilungen (gibt nie zu spät frei, nur zu früh); Hard Slash statt Unmend als Reichweite (Unmend bleibt Reserve).
+*Falsifikation:* (1) Kein Defekt: hält nicht, der Krieger ohne Heiler hat Urimpuls und Äquilibrium nach dem Zug meist verbraucht. (2) Option falsch: Ist der Treffer höher als gemessen, fängt Holmgang ihn wie zuvor; verloren ist die Abklingzeit des Bündels. (3) Nichts ändert sich: Ohne gemessenen Tankbuster gibt es keinen Plan.
+*Vorhersage:* Wirkt ein gemessener Tankbuster auf den Krieger unter Holmgang ohne lebenden Heiler, den ein Bündel übersteht, steht in `DefenseTrace.log` „Holmgang stands, but no healer lives to fill him up again - the plan keeps him above zero“; die Zeile „the invulnerability already covers it“ steht dann nicht da.
+*Prüfgrad:* Quelltext, Modell des Plans (Prüfung O13 führt den Fall allgemein), Compile; im Spiel nicht beobachtet.
+
+### A1634 · Pull-Linie: 25 statt 30 %, gepaart gerechnet (31.12.2026)
+
+*Anlass:* offener Punkt im TODO: Die Voreinstellung 30 % war gegen 20 % nur an zwei Summen verglichen, und drei Vergleiche des Abschnitts stammten aus älteren Modellständen.
+*Umgesetzt:* `tank_pull_defense_model.py --paired` rechnet jede Regel und jede Linie auf denselben Zufallsfolgen, mit Standardfehler der Differenz. „Health your mitigation waits for“ steht ab Werk auf 25 %. Alle Tabellen in Konzept 09, „Die Abwehr im Pull“ und „Ohne Heiler: der Tank“, stammen aus diesem Stand.
+*Gemessen (Modell, mit Netz, 4000 Läufe je Zelle, vier Fälle zusammen, je 100 Läufe):* 30 % kostet gegen 25 % 3,9 ± 0,8 Tote mehr, gegen 20 % 4,6 ± 0,8, gegen 15 % 3,0 ± 0,9. 40 % kostet gegen 25 % 14,1 ± 1,7 (1500 Läufe). Unter 25 % ist kein Unterschied der Tode belegt, der Heiler wirkt aber mehr GCD-Heilungen.
+*Preis:* 1,6 bis 2,6 % mehr GCD-Heilungen als bei 30 %.
+*Ohne Heiler:* Im großen Pull rettet die Regel nur noch 1 von 400 (bei 30 % waren es 7), verliert keinen; am Boss bleibt der Gewinn von 28 und 37 %.
+*Eigener Fehler:* 30 % war meine Setzung (A359), gewählt an ungepaarten Summen, in denen der Unterschied in der Streuung verschwand.
+*Falsifikation:* (1) Kein Defekt: hält nicht, der Unterschied liegt bei knapp fünf Standardfehlern. (2) Option falsch: 20 % tötet nicht seltener und kostet den Heiler 1,6 bis 2,2 % mehr GCDs. (3) Nichts ändert sich: bei einem selbst gesetzten Wert; die Einstellungsdatei speichert nur, was von der Voreinstellung abweicht, also wirkt 25 % bei allen anderen.
+*Prüfgrad:* Modell mit Selbsttest, Compile; im Spiel nicht beobachtet.
+
+### A1635 · Plan und Pull-Abwehr in jeder Schalterstellung, niedrige Stufen, Bilanzen (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Defekt:* Mit „Spend only the mitigation a measured tankbuster needs“ aus und „Use the invulnerability before a tankbuster nothing less survives“ an zog der Plan die Unverwundbarkeit in ihrem ersten Fenster, auch wo die bereite Abwehr den Treffer überstanden hätte; der Einstellungstext sagt das Gegenteil.
+*Umgesetzt:* Überstünde ein Bündel der bereiten Abwehr den Treffer, wartet sie bis zum letzten GCD (`TankbusterPlan.Waits`). Das Modell des Plans prüft es (O14, konstruierter Defekt `invul_rushes`).
+*Text berichtigt:* Die Beschreibung von „Hold mitigation in a pull until your health needs it“ nannte für Aus die Abstände 60 und 30 s, die seit A1519 entfallen sind; jetzt „the big one and Rampart in turn“, in allen sechs Übersetzungen.
+*Gemessen (Modell):* Unter der Stufe der kurzen Minderung bleibt die Rückhaltung besser als alles sofort, mit und ohne große Minderung (Tabelle in Konzept 09, „Die Abwehr im Pull“).
+*Geführt, nicht geändert:* Schwelle der Zeit bis zum Tod (ab Werk 0 bei allen vier Unverwundbarkeiten; wer sie setzt, wählt den Zustand „alles“); Bilanz eines zu niedrig gespeicherten Treffers; Preis des Heiler-Vorrangs in der Triage.
+*Falsifikation:* (1) Kein Defekt: hält nur mit beiden Schaltern an, der Werkstellung. (2) Option falsch: Eine Betäubung im letzten GCD nimmt die Unverwundbarkeit; dasselbe Risiko trägt das letzte Glied eines Bündels. (3) Nichts ändert sich: richtig in der Werkstellung; die Regel gilt der anderen Stellung.
+*Vorhersage:* Mit „Spend only …“ aus steht vor einem Tankbuster, den die bereite Abwehr übersteht, in `DefenseTrace.log` „the ready defence would survive it, the invulnerability waits for it until the last GCD“.
+*Prüfgrad:* Modell, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1636 · Hilfe der Tanks für andere: Herz im Pull, Intervention, Oblation, Zieltyp freundlicher Aktionen (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Defekte, am Code belegt:* (1) Herz des Korunds stand ab Werk auf „Only use on tankbuster targets prioritizing self“ (Upstream b6a5451dc). Ein Pull hat kein Tankbuster-Ziel, die 25-s-Minderung der Revolverklinge fiel dort nie; Aurora im Heilpfad ebenso. (2) Die Intervention nach Schwelle hatte keinen Zieltyp und nahm den Vorgabetyp `Big`: größter Trefferkreis, dann die meisten LP. Sie sah den Gesündesten an und rettete fast nie. (3) Dieselbe Klasse traf freundliche Aktionen außerhalb der Heil- und Abwehrpfade: Afflatus solatii an der Lilienkappe, Vercure außerhalb des Kampfes, im Countdown Göttlicher Segen und die Barriere des Dunkelritters, in PvP Herz des Korunds des Sterbenden. (4) Intervention fragte nicht, ob der Paladin den Eidbalken selbst braucht, und half vor einem Tankbuster nur einem Tank. (5) Oblation half nicht, wo The Blackest Night nicht geht.
+*Umgesetzt:* „Full target usage“ ab Werk für Herz und Aurora; darin die Reihenfolge Tankbuster-Ziel, Sterbender nach Triage, er selbst bei Treffer auf ihn, Heilzielwahl. Der Vorgabetyp geht bei freundlichen Aktionen an die Heilzielwahl. `NeedsHelpHimself` ist die eine Stelle für den eigenen Bedarf (vorher nur beim Krieger); Intervention und Herz nutzen sie mit. Intervention auf jedes Tankbuster-Ziel. Neue Option „Use Oblation on another party member a tankbuster is aimed at“, ab Werk an, nur mit beiden Ladungen.
+*Quellen:* xivapi v2 vom 31.12.2026 (Wirktexte; Intervention 50 Eidbalken, 10 s; Afflatus solatii 800 Potenz). In 29 Mitschnitten ging Intervention 33-mal auf Mitglieder, die keine Tanks sind (Median 69 % LP, 11 unter 60 %), und 10-mal auf Tanks; Oblation 14-mal auf andere, 147-mal auf den Wirkenden. Diese Aktionen stammen von allen Spielern der Mitschnitte.
+*Eigene Fehler:* A1372 ließ die Werkstellung des Herzens stehen, ohne zu sehen, dass es damit im Pull nie fällt. A305 beschrieb die Notfall-Intervention als „an den Co-Tank“; ihr Zieltyp wählte die meisten LP.
+*Verworfen:* „Only use on self“ ab Werk; den Pull in die Stufe „nur Tankbuster-Ziele“ einbauen (gegen ihren Text); je Aktion ein eigener Zieltyp statt der Klasse.
+*Falsifikation:* Konzept 09, „Hilfe für das Ziel eines Tankbusters“, und Konzept 07, „Verbündete ohne eigenen Zieltyp“.
+*Vorhersage:* Mit der Revolverklinge steht im Pull „single defence -> Herz des Korunds #25758“ ohne Namen dahinter, also auf ihm selbst. Nie steht es dort, wenn die Einstellung gespeichert auf „Only use on tankbuster targets …“ steht.
+*Prüfgrad:* Quelltext, Compile, für den Wert der kurzen Minderung das Pull-Modell; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
+### A1637 · Große Minderung zuerst bei jedem bekannten Tankbuster; Minderung wartet, solange der Tank nicht sterben kann (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Befund:* (1) Nur eine Vorhersage von BossModReborn stellte die große Minderung vor die kurzen. Kündigte eine Markierung oder ein gelistetes Wirken den Tankbuster an, ging sie bei allen vier Tanks hinter die kurzen, wie vor A241. (2) Die Sperre unter Holmgang gab es nur beim Krieger. Der Paladin sperrte seine Abwehr unter Heiligem Boden bis zum Ablauf, ohne Freigabe im letzten GCD: Der erste Schlag danach traf ihn ohne Minderung. Dunkelritter und Revolverklinge drückten unter Totenerweckung nach dem Fall und Meteoritenfall weiter Minderungen, die nichts verschonten.
+*Umgesetzt:* `BigMitigationForTankbuster` ersetzt die vier kopierten Zweige und gilt auch für Markierung und Wirken. `MitigationSparesNothing` ist die eine Sperre für alle vier, frei im letzten GCD. Hilfe für ein anderes Mitglied geht währenddessen weiter (`NascentFlashForOther`, `HelpForTankbusterTarget`).
+*Beantwortet, nicht geändert:* Die Abwehrtabelle zählt die Zusatzwirkung der ersten 4 s nicht; das steht in Konzept 09 und rechnet zu wenig Schutz, also die sichere Richtung. Die kurze Minderung eigens auf die letzten 4 s zu legen, ist verworfen: Der Gewinn betrifft nur das erste, ungemessene Wirken, und eine Sperre im letzten Einschub nähme die ganze Minderung.
+*Falsifikation:* Konzept 09, „Die große Minderung zuerst“ und „Solange er nicht sterben kann, wartet die Minderung“.
+*Vorhersage:* Vor einem gelisteten Tankbuster ohne BossModReborn-Modul steht die große Minderung in `DefenseTrace.log` vor Urimpuls, Heiligem Schiltron oder Herz des Korunds. Unter Heiligem Boden steht außer im letzten GCD keine Einzelabwehr des Paladins auf sich.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
+### A1638 · Gemeldeter tödlicher Treffer: nur Holmgang und Totenerweckung halten ihn auf (31.12.2026)
+
+*Anlass:* offener Punkt im TODO: Dass alle vier Unverwundbarkeiten einen schon gemeldeten Treffer abfangen, stand als Tatsache da und war an anderer Stelle desselben Konzepts unbelegt.
+*Gemessen (29 Mitschnitte, 01.–24.12.2026, jeder Treffer mit Meldung vor und Abzug nach dem Druck):* Holmgang ließ bei zwei tödlichen Treffern 1 LP stehen. Heiliger Boden (2) und Meteoritenfall (4) ließen jeden Treffer durch, fünf davon messbar genau um den gemeldeten Wert, der größte 165.954. Für Totenerweckung gibt es keinen tödlichen Fall; ihr Wirktext sagt es.
+*Defekt:* RSR verbrauchte beim Paladin 420 s und bei der Revolverklinge 360 s Abklingzeit für einen Tank, der trotzdem fiel.
+*Umgesetzt:* Die Regel gilt nur noch für Holmgang und Totenerweckung; Einstellungstext und sechs Übersetzungen sagen es.
+*Lage ohne Unverwundbarkeit:* Die Heilschwellen lesen die Gesundheit schon nach Abzug des gemeldeten Schadens; Kampfrausch, Äquilibrium und die sofortigen Heilungen der Heiler gehen also mit der Meldung. Von 71 tödlich gemeldeten Treffern auf Tanks kam der Abzug in 49 später als die 0,62 s, die eine Heilung braucht. Eine weitere Regel ist nicht nötig.
+*Eigener Fehler:* A617 kannte BossModReborns Einteilung (nur Holmgang und Totenerweckung) und verwarf sie ohne Messung (C307).
+*Falsifikation:* Konzept 09, „Ein gemeldeter Treffer, der tötet“.
+*Vorhersage:* Beim Paladin und der Revolverklinge steht in `DefenseTrace.log` keine Entscheidung „reported damage … reaches your … HP before it lands“ mehr; beim Krieger folgt auf sie im Mitschnitt 1 LP statt eines Todes.
+*Prüfgrad:* Messung an Mitschnitten, Quelltext, Compile; die neue Fassung im Spiel nicht beobachtet.
+
+### A1639 · Abschütteln im Pull, Waffengang in der Abwechslung (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Defekt:* Wirkte ein Gegner im Rudel einen Flächenzauber, nahm Abschütteln dem Krieger die laufende Verdammnis oder den Urimpuls, die der Verlauf des Pulls gerufen hatte. Nur ein Tankbuster hielt es zurück.
+*Umgesetzt:* In einem Pull ohne Boss wartet es, solange eine der Minderungen noch länger als einen GCD läuft; Reflexion geht. Bei Gefahr für ein Mitglied weicht die Rückhaltung.
+*Widerlegt:* „Waffengang zählt mit 18 s, obwohl er mit der nächsten Aktion endet“: Die Abwechslung liest den Status des Spielers mit dem Namen der Aktion (Status 1175) und endet einen GCD nach dem Druck, sobald er fehlt. Konzept 09 sagt es jetzt.
+*Falsifikation:* Konzept 09, „Krieger: die übrige Abwehr“, Punkt 6.
+*Vorhersage:* In einem Pull als Krieger steht keine Entscheidung mit Abschütteln, solange Verdammnis noch länger als einen GCD läuft, außer nach einer Zeile, dass ein Mitglied in Gefahr ist.
+*Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
+### A1640 · Reiryu: letzter Ausweg bei Rückstand, Klasse 2 mit Zeitvorrat, Selbstkorrektur mit Rückweg (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Befund:* (1) Lagen die Heilungen hinter der Frist, rief RSR Nichtheiler, hielt aber Benediktion zurück, die drei bis vier Heilungen ersetzt. (2) Ein beschossener Tank unter seiner Schwelle wartete auf alle Figuren, auch wo die gemessene Rate sie längst rechtzeitig voll machte. (3) Eine einzige Heilung mit 0 LP nahm die Art für das ganze Gebiet heraus, und eine so aufgegebene Figur zählte in der Rate der Welle als voll geheilt.
+*Umgesetzt:* `LastResortOnFigure` (Benediktion, letzte Ladung Essenzielle Würde) bei Rückstand auf die Figur, der am meisten fehlt. `HealToDefeat.InTime`: Klasse 2 vor den Figuren, wenn die Rate auch mit einem abgegebenen GCD reicht. Selbstkorrektur je Figur, ab der zweiten je Art, nur ohne eigenen LP-Gewinn, mit einmaligem Rückweg je Gebiet.
+*Verworfen:* eine Sonderregel für Gruppen von vier (die Rate misst, ob ein zweiter Heiler hilft); Benediktion schon beim Erscheinen; Klasse 2 ohne Bedingung zuerst.
+*Falsifikation:* Konzept 07, „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“.
+*Vorhersage:* Als Weißmagier in Shinryu (Unreal) folgt in `DefenseTrace.log` auf „figures only healing defeats: behind“ im Mitschnitt Benediktion auf eine Reiryu, sofern sie bereit ist; ohne diese Zeile geht keine auf eine Reiryu, außer „Benediction needs a threat“ ist aus.
+*Prüfgrad:* Quelltext, Compile; der Heilerpfad ist im Spiel nicht beobachtet, und kein unabhängiger Prüfer hat ihn gesehen.
+
+### A1641 · Kein Heilziel: Schutz für ein Mitglied, bei dem keine Heilung ankommt (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Am Code gemessen:* Die Einzelschilde der Heiler laufen in der Einzelabwehr über die Zielwahl des Beschossenen, nicht über die Heilzielwahl; Tankbuster, gemessene Einzelzauber und Flächentreffer erreichen das Mitglied also mit Schutz. Lücke war der Beschuss ohne Ansage.
+*An 29 Mitschnitten (01.–24.12.2026):* 182 Träger von „Fluch des Drachen“ (72) oder „Heilung -“ (110), 1 873 s, fünf direkte Treffer auf sie, kein Tod.
+*Umgesetzt:* `TankbusterHelp.OnlyProtectionHelps` öffnet die Einzelabwehr des Heilers und nennt ihr Ziel. Zustandsfrei, ohne neue Option.
+*Falsifikation:* Konzept 07, „Heilung, die nur geschwächt ankommt“.
+*Vorhersage:* In `DefenseTrace.log` steht bei der Entscheidung eines Heilers „no heal reaches … who is attacked and about to fall“; das Ziel der Einzelabwehr daneben ist dieses Mitglied.
+*Prüfgrad:* Mitschnitte für die Häufigkeit, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1642 · Reinigung: festgesetzte Mitglieder jeder Rolle, Amnesia am Tank (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Gemessen (29 Mitschnitte, 01.–24.12.2026):* 32 Versteinerungen (Status 1511, 8 s) auf Mitglieder. 16 standen mindestens 6,8 s: 15 davon traf nach 6 bis 8 s ein ausweichbarer Angriff für 32 bis 69 % der maximalen LP (Mittel 53 %). 16 kamen früher frei: 0 davon. Übrige reinigbare Sperren: Paralyse 31 Fälle mit 4 schweren Treffern, Schlaf 21 ohne Treffer, Bind 2 ohne Treffer; Amnesia kam nicht vor.
+*Umgesetzt:* `StatusHelper.HoldsInPlaceUntilCleansed` liest am Wirktext, wer weder handeln noch laufen kann; im Kampf steht seine Reinigung nach den umschlagenden Zuständen vor jeder Heilung, außer der eines Mitglieds der kritischen Klasse. Am angegriffenen Tank zählt nun auch „Unable to use abilities“ (Amnesia).
+*Offene Teilfrage geschlossen:* Die Tankregel gilt schon für Zustände außerhalb der Liste, weil sie den Wirktext liest.
+*Falsifikation:* Konzept 07, „Festgesetzt vor dem nächsten Angriff“.
+*Vorhersage:* In einem ACT-Mitschnitt mit RSR als Heiler im ersten Weg von Jeuno oder im dritten von Windurst fällt Esuna (7568) binnen eines GCD auf einen Versteinerten, solange kein Mitglied in der kritischen Klasse steht und das Mana über der Rücklage liegt.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1643 · Reinigung gegen Gruppen-HoT nach der Zahl der GCDs (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Gemessen (dieselben Mitschnitte):* 29 reinigbare DoTs mit Ticks auf zwei bis fünf Mitgliedern in Instanzen, Laufzeit 12 bis 30 s, je Tick 4 bis 19 % der maximalen LP (einer 2 %, einer 48 %).
+*Entschieden:* Beim GCD-HoT (Weißmagier, Astrologe) antwortet der HoT nur, wenn er weniger GCDs braucht als eine Reinigung je Träger: ein HoT je begonnener HoT-Laufzeit. Gleichstand geht an Esuna (400 MP je Wurf gegen 1.000 für Medica II, xivapi v2). Gelehrter und Weiser antworten ohne GCD; dort bleibt die Regel.
+*Verworfen:* die Tickstärke mitrechnen – sie verlangt eine Heilmenge je Potenz, die RSR nicht misst; ohne sie irrt die Regel zugunsten des HoT.
+*Vorhersage:* Zwei Träger mit 30 s Gift, Weißmagier, kein Heilanlass: zwei Esuna statt Medica II.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1644 · Fremde Reinigung am Effekt statt am Wirkbalken (31.12.2026)
+
+*Anlass:* beim Prüfen von A1642 gefunden.
+*Befund:* Esuna hat keine Wirkzeit (xivapi v2, Action 7568: `Cast100ms` 0; 0 Wirkbeginne auf 284 Einsätze). Die Zählung fremder Reinigungen (A293) las den Wirkbalken und zählte deshalb nie. Konzept 07 und 18 sowie ein Code-Kommentar nannten eine Wirkzeit; Konzept 07 nannte eine sofortige Reinigung tödlicher Zustände ohne Restzeit, die `CanDispel` nie zulässt.
+*Gemessen:* Der Zustand geht im Mittel 1 s nach dem Effekt; 12 von 284 Reinigungen fielen in diese Zeit hinter die eines anderen Heilers. 523 reinigbare Zustände auf Mitgliedern, alle mit Restzeit.
+*Umgesetzt:* `CleanseByOthers` liest den Effekt von Esuna und Warden's Paean anderer Spieler und überlässt ihnen den Zustand, bis er weg ist, höchstens einen GCD. Die Zählung am Wirkbalken entfällt.
+*Preis:* Ging die fremde Reinigung ins Leere, wartet die eigene höchstens einen GCD.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1645 · Kein Warten auf den fremden Stern, auch für Heiler ohne Lilien (31.12.2026)
+
+*Anlass:* offener Punkt im TODO; gemessen war nur der eigene Weißmagier.
+*Gemessen (29 Mitschnitte, 01.–24.12.2026, Stellar Burst 7440 und Stellar Explosion 7441):* 259 Sterne. Höchstens 2,5 s davor heilte ein anderer Heiler dieselben Mitglieder 15-mal mit einem Flächen-GCD: Weiser 10 (bei 66 gemeinsamen Sternen), Gelehrter 3 (15), Weißmagier 2 (32), zweiter Astrologe 0.
+*Entschieden:* keine Wartebedingung. Die 13 Fälle der Barriereheiler legen einen Schild, den der Stern nicht ersetzt; es bleiben zwei GCDs. Eine Bedingung an jeder Flächenheilung hielte sie vor einem Raidwide in dieser Sekunde zurück.
+*Prüfgrad:* Mitschnitte.
+
+### A1646 · Letzter Ausweg: Verhängnis; unangekündigter Schaden und Untergrenze gemessen (31.12.2026)
+
+*Anlass:* offener Punkt im TODO mit drei Lagen.
+*Verhängnis – Defekt:* `LastResortDeficit` kannte nur Treffer, Aggro und fallenden Verlauf. Ein Verhängnis, das erst volle Gesundheit löst, gab die Vollheilung nicht frei, auch nicht kurz vor seinem Ende. Gemessen: 63 Fälle von Status 1769, meist nach 5 bis 7 s gelöst, einmal nach 11,9 von 15 s; zwei Träger ohne Heilung.
+*Umgesetzt:* `StatusHelper.FullHealingDeadline`; liegt das Ende in der Reichweite des Heil-GCD, fehlt alles bis zur vollen Gesundheit.
+*Unangekündigter Schaden – kein Defekt:* 983 Tiefstände ohne Aggro bei 15 bis 30 %, zehn Tode ein bis vier Sekunden später an einem Treffer ohne Wirkbalken. Die Freigabe widerspräche seiner Vorgabe eines anstehenden Schadensereignisses.
+*Untergrenze je Gebiet – kein Defekt:* Neubeginn am Boss ändert nichts, weil vor dessen erstem Treffer niemand seinetwegen tief steht. Unter 22.296 Treffern ohne Wirkbalken auf Mitglieder ohne Aggro kam einer vor, der über die Untergrenze hinaus unter die kritische Linie führte und nicht auch bei voller Gesundheit tödlich war; ohne Tod.
+*Umfang der Messung:* Aggro ist am letzten Autoangriff (5 s) genähert, die LP am Stand des Treffers.
+*Vorhersage:* Steht ein Mitglied unter Status 1769 mit höchstens zwei GCDs Restzeit unter voller Gesundheit und ist Benediktion bereit, geht sie auf dieses Mitglied; mit mehr Restzeit und ohne Treffer oder Aggro nicht.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1647 · Heilung außerhalb des Kampfes, wo die Regeneration abgestellt ist (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Gemessen:* Status 1097 (Auto-heal Penalty, 9.999 s) kommt in den 29 Mitschnitten in Pilgrim's Traverse (Steine 71–80, 21 Zeilen) und auf vier Brettern des Crucible vor. Wirktexte mit demselben Inhalt: 1087 und 1419, beide mit Schaden über Zeit und deshalb schon ausgenommen (xivapi v2, Status). Der Code kannte keinen davon.
+*Wirkung ohne Änderung:* Zwischen zwei Kämpfen füllt dort nichts auf; Weißmagier und Astrologe legten nur ihren HoT, Gelehrter und Weiser heilten nicht.
+*Umgesetzt:* `StatusHelper.StopsRegeneration` am Wirktext; außerhalb des Kampfes geht dort jede Heilung, die als GCD ohne eigene Abklingzeit MP kostet. Fähigkeiten und Leisten warten weiter.
+*Voreinstellung:* „Heal party members out of combat“ steht ab Werk an (von Upstream seit 2024 aus). Aus sperrte sie auch den HoT, den seine Vorgabe vom 19.11.2026 nennt; gegen Verschwendung schützt die Sperre aus A915 und A1010. Eine gespeicherte Einstellung bleibt.
+*Vorhersage:* In Pilgrim's Traverse unter Status 1097 wirkt RSR als Heiler außerhalb des Kampfes Cure II, Physick, Diagnosis oder Benefic II auf ein Mitglied unter der Schwelle, wenn die Option an ist; die Spur meldet dort keine gehaltene Heilung dieser vier.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1648 · Klasse 2 der Heilzielwahl: jede beschossene Rolle; Ausnahme bei angekündigtem Flächenschaden (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Gemessen (29 Mitschnitte; Tod ein bis fünf Sekunden nach dem Treffer, der das Mitglied in das Band brachte; Beschuss = Autoangriff in den letzten 5 s; angekündigt = Wirkbalken derselben Aktion in den letzten 15 s):*
+
+| Mitglied | Band | Fälle | Tod angekündigt | Tod ohne Balken |
+|---|---|---|---|---|
+| Tank, beschossen | 30–45 % | 173 | 0 | 2 |
+| Tank, beschossen | 15–30 % | 43 | 0 | 4 |
+| Schadensausteiler, beschossen | 15–30 % | 24 | 0 | 3 |
+| Schadensausteiler, unbeschossen | 15–30 % | 677 | 17 | 8 |
+| Schadensausteiler, unbeschossen | 30–45 % | 1.648 | 46 | 10 |
+
+*Entschieden:* Ohne angekündigten Flächenschaden bleibt Klasse 2 vor Klasse 3 (gleiche Gefahr, Vorgabe zur Aggro). Mit ihm geht vor, wer tiefer steht und weniger effektive Punkte hat. Klasse 2 nimmt jede beschossene Rolle auf, Schadensausteiler mit der Heilerschwelle.
+*Umgesetzt:* `DangerClassTarget`, `PressedMember` (eine Schleife statt zwei); Text von „Choose the heal target by danger“ und Übersetzungen.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet, die Zielwahl schreibt keine Spurzeile.
+
+### A1649 · Ein Angriffszauber weicht der Notfallheilung (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Gemessen (29 Mitschnitte, alle Heiler der Gruppe):* 92 Tode nach einem Fall auf höchstens 15 % LP; 5 davon in dem Fenster, das nur ein Abbruch des laufenden Angriffszaubers öffnet (Treffer 3, 10, 25, 61 und 103 % der maximalen LP; Benediktion in 4 von 5 Fällen seit mehr als 180 s nicht benutzt). Abbruch bei fälligem Treffer: 35 Fälle, 18 s Wirkzeit, 4 der 5 Fälle getroffen; ohne diese Bedingung 210 Fälle, 118 s. Für die Figur des Auftraggebers kein rettbarer Fall.
+*Entschieden:* Abbruch nur eines Angriffszaubers, nur bei fälligem Treffer und bereiter Heilfähigkeit, die das Mitglied erreicht; Heilung und Wiederbelebung laufen zu Ende. Ging die Fähigkeit danach nicht hinaus, kein weiterer Abbruch für sie bis zu ihrem Einsatz oder Kampfende.
+*Umgesetzt:* `AttackSpellMayYield`, `EmergencyHealOverCast`, `DataCenter.HitDueWithin`; Einstellung `StopAttackSpellForEmergency`, ab Werk an. Dazu der Text von „Heal yourself first below this HP“, der seit A1648 noch „a healer or tank“ nannte.
+*Berichtigt (Konzept 07, Fassung A1646):* Dort stand, von den zehn Toten ohne Wirkbalken wären mehrere auch an voller Gesundheit gestorben. Die Treffer lagen bei 7 bis 90 % der maximalen LP; die Aussage war falsch, die Entscheidung stützt sich auf die Seltenheit (10 Tode auf 983 Tiefstände) und bleibt.
+*Vorhersage:* In `DefenseTrace.log` folgt auf „cast cancelled by RSR: … for a member about to die“ die Zeile „emergency heal ahead of the queue: … executed“; fehlt sie, nimmt das Spiel die Fähigkeit nach dem Abbruch nicht an.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet. Kein unabhängiger Prüfer.
+
+### A1650 · Addersgall: Die Uhr steht bei drei Stapeln; Überlaufschutz des Weisen wirkte nie (31.12.2026)
+
+*Anlass:* TODO-Punkt zu Addersgall außerhalb des Kampfes; dabei die in A203 offen gelassene Prämisse gemessen.
+*Gemessen (29 Mitschnitte):*
+- Weißmagier, Zeile 31 (Leistenwert): 183 Wechsel von drei auf zwei Lilien, jedes Mal Uhr 0, auch nach 236 s an der Kappe.
+- Weiser (andere Spieler): 3.083 Einsatzfolgen ab vollem Vorrat (65 s ohne Einsatz, ohne Rhizomata); keine früher als (k − 3) × 20 s für den k-ten Einsatz, acht binnen 2 s danach.
+- MP ohne Kampf: 600 je 3-s-Tick (934 Ticks der eigenen Figur).
+
+*Defekt:* `SGE_Reborn` gab den dritten Stapel nur aus, wenn „der nächste innerhalb eines GCD“ kam. Bei stehender Uhr tritt das nie ein; im Kampf blieben drei Stapel liegen, bis jemand unter eine Heilschwelle fiel. A203 nannte das „in beiden Fällen richtig“; das war falsch (C308).
+*Umgesetzt:* Druochole im Kampf ab drei Stapeln, auf den Verletzten, sonst auf den Weisen, solange ihm MP fehlen; nach einem angekündigten Flächentreffer. Weißmagier: die wirkungslose Bedingung „Lilie geht im nächsten GCD verloren“ entfernt, Verhalten gleich.
+*Entschieden, ohne Kampf:* Druochole und Kerachole warten weiter; ein Einsatz sparte rund 3,5 s Regeneration und kostet den Stapel, wenn der Pull binnen 20 s kommt.
+*Vorhersage:* Im nächsten Mitschnitt mit der eigenen Figur als Weiser steht die Leiste im Kampf außer vor Flächentreffern nicht länger als wenige GCDs auf drei Stapeln, solange MP fehlen (Zeile 31, Job 28).
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1651 · Heilung ab dem ersten Treffer auf den Tank; Pull-Pflege mit Barriere vor dem Kampfbeginn (31.12.2026)
+
+*Anlass:* TODO-Punkt: Konzept 02 verlangt die Barriere des Weisen in der Annäherung, die Sperre aus Konzept 07 (A915) hielt sie bis zum Kampfbeginn.
+*Am Code:* Der Weise wählte die Barriere über `PullBarrierDue` auch vor dem Kampf, `BasicCheck` wies sie ab; Regen und Aspected Benefic gingen als HoT durch. Die Pflege des Weisen vor dem Pull hatte seit A915 keine Wirkung.
+*Gemessen (29 Mitschnitte, eigene Figur als Heiler):* 299 Pulls, erster Treffer auf den Tank vor dem Kampfzustand des Heilers (Zeile 260): Median 0,7 s, 120-mal ≥ 1 s, 42-mal ≥ 2,5 s, zehnmal > 20 s (nicht geklärt); zweimal stand der Tank in der Zeit bei ≤ 30 %. Bis dahin hielt die Sperre jede Heilfähigkeit zurück.
+*Umgesetzt:* `DataCenter.PartyFights` (eigener Kampfzustand oder ein Gegner zielt auf ein Mitglied) öffnet Sperre und Heilflagge; `ActionBasicInfo.PullUpkeepDue` lässt die Aktion der Pull-Pflege in dem Frame durch, in dem ihre Bedingungen gelten. Eine Stelle für alle Heiler.
+*Falsifikation:* kein Defekt – widerlegt am Code; Option falsch – die Barriere verfällt, wenn der Tank vorbeiläuft: 30 s und MP, begrenzt durch die Rücklage; ausgeliefert ohne Änderung – beim Weisen mit weniger als der Zählvorgabe an Gegnern um den Tank oder ohne Gegner in Reichweite.
+*Vorhersage:* Mitschnitt mit der eigenen Figur als Weiser im Dungeon: Zeile 21 der Eukrasian Diagnosis auf den Tank vor der Zeile 260, die den Kampf beginnt.
+*Prüfgrad:* statisch, Mitschnitte, Compile; im Spiel nicht beobachtet.
+
+### A1652 · Astrologe im Laufen: Aspected Benefic wartet nicht mehr auf den Tickplan (31.12.2026)
+
+*Lage:* Der Tickplan (A1583) erneuert einen Einzel-HoT erst nach seinem letzten Tick, weil jeder frühere Einsatz einen Schadens-GCD kostet. Im Laufen hat der Astrologe keinen solchen Zauber und keine andere GCD-Heilung (Benefic II hat Wirkzeit); ein Mitglied unter der Schwelle mit laufendem Aspected Benefic wartete im ungünstigen Fall rund 13 s, nicht 2 s, wie der TODO-Eintrag sagte.
+*Umgesetzt:* `DotPlanner.OnlyHealWhileMoving`: im Kampf, kein Zauber mit Wirkzeit möglich, Aktion ohne Wirkzeit mit sofortiger Heilung laut Wirktext, Mitglied unter der Einzelschwelle und nicht seinem HoT überlassen → fällig. Gilt auf jedem Pfad, auch für die Pull-Pflege.
+*Verworfen:* den Tickplan im Laufen für jeden HoT aufheben – Regen heilt nicht sofort, ein neuer brächte bis zum nächsten Tick nichts; eine Zeile nur beim Astrologen – die Frage stellt sich am Wirktext.
+*Falsifikation:* kein Defekt – widerlegt am Code (`NeedsTargetStatus`); Option falsch – MP: 400 je Einsatz, nur solange jemand unter der Schwelle steht; ausgeliefert ohne Änderung – unter Lightspeed oder Spontaneität, dann geht Benefic II.
+*Vorhersage:* Mitschnitt des Astrologen: Aspected Benefic auf ein Mitglied, das ihn noch über 3 s trägt, nur im Laufen und unter der Schwelle.
+*Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
+
+### A1653 · Nach der Wiederbelebung: nur ein früher Angriff ist selbst verschuldet (31.12.2026)
+
+*Defekt:* Der letzte Ausweg behielt das Fenster der Temporären Unverwundbarkeit nach jeder frühen Aktion bis zu seinem ursprünglichen Ende und zählte Treffer darin nicht. Seine Vorgabe nimmt nur den „selbst verschuldeten frühzeitigen angriff“ aus; ein Wiederbelebter, der mit einer Heilung oder Beschwörung begann, bekam die Vollheilung so auch nicht.
+*Gemessen (29 Mitschnitte, Status 418):* 604 Fenster endeten vorzeitig, 248 mit einem Angriff, 356 mit etwas anderem (meist Karfunkel-Beschwörung, Chakra, Klartraum, Spontaneität, Benediktion). Treffer im Rest des Fensters: 88 und 106; Tode bis 3 s dahinter: 5 und 13.
+*Umgesetzt:* `LastResortHeal`: Fällt der Status, bleibt das Fenster nur, wenn das Mitglied einen Angriff wirkt (Wirktext nennt Schaden) oder einer von ihm gelandet ist (`ObserveAction` am Effektereignis); sonst endet es mit dem Status.
+*Falsifikation:* kein Defekt – widerlegt am Code und an der Messung; Option falsch – mehr Vollheilungen auf Wiederbelebte: nur bei anstehendem Treffer, den er nicht überlebt; ausgeliefert ohne Änderung – wo der Heiler selbst der Wiederbelebte ist und seine Benediktion den Schutz beendet, ist die Heilung schon gefallen.
+*Vorhersage:* Mitschnitt des Weißmagiers: Benediktion auf ein Mitglied, dessen Status 418 weniger als 5 s zuvor mit einer Heilung oder Beschwörung endete, wenn ein Wirken auf es läuft.
+*Prüfgrad:* statisch, Mitschnitte, Compile; im Spiel nicht beobachtet.
+
+### A1654 · Fläche statt Einzelheilung greift auch bei Weisem und Gelehrtem; Überheilung bilanziert (31.12.2026)
+
+*Anlass:* TODO-Punkt „ohne Wirkung bei Gelehrtem und Weisem“. *Ergebnis:* Der Punkt war falsch. Er stützte sich auf eine Vermutung im Konzept (Weiser beginnt mit Eukrasia), die dort als möglich stand.
+*Am Code:* Der Weise wirkt ab Werk Diagnosis und Prognosis ohne Eukrasia; beide Wirktexte beginnen mit der sofortigen Heilung (450 und 300). Beim Gelehrten stehen Adloquium 300 und Concitation 200, Barriere je 180 %, das Verhältnis ist mit und ohne Barriere gleich. `AreaHealBeatsSingle` rechnet für beide.
+*Modell:* `heal_policy_model.py --barrier-healers` neu, 6000 Kämpfe je Lage: weniger Tote in jeder Lage mit Treffern ohne Vorwarnung (Weiser Leichtgruppe 17,5 auf 6,8; Gelehrter Raid 20,6 auf 14,2), Heilzauber gleich oder weniger, im Dungeon 0,4 bis 1,0 mehr. Überheilung bis 24 Punkte höher (Dungeon). Keine Änderung am Plugin.
+*Prüfgrad:* Code gelesen, Modell; im Spiel nicht beobachtet.
+
+### A1655 · Bodenflächen in Bewegung: gelegt, wo der Kampf bleibt (31.12.2026)
+
+*Lage:* „Use them while moving“ stand ab Werk aus; `FindTargetArea` gab im Laufen nichts zurück. Eine Ausweichbewegung verschob so jedes Asylum, Glockenspiel und jeden Irdischen Stern, auch bei einer Gruppe unter der Schwelle. Eingeschaltet unterschied der Schalter nicht zwischen Ausweichen und Weiterziehen.
+*Umgesetzt:* ab Werk an, mit Beschreibung und Übersetzungen; im Laufen nur gegen einen Gegner mit Bossrang (`BossInFight`) oder wo die Gegner seit einem GCD in der Fläche stehen (`DamageAreaSettled`). Aus bleibt aus. Aufrufe, deren eigene Option die Bewegung nennt, gehen wie bisher.
+*Verworfen:* aus lassen, an ohne Prüfung, Schalter streichen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
+*Falsifikation:* kein Defekt – widerlegt am Code; Option falsch, weil die Fläche den Laufenden verfehlt – sie richtet sich nach der Gruppe; ausgeliefert ohne Änderung – wo „aus“ gespeichert ist, bleibt es dabei.
+*Vorhersage:* Mitschnitt eines Heilers mit eingeschaltetem Schalter: Asylum oder Irdischer Stern im Bosskampf, während die eigene Position sich ändert; keine auf dem Weg zwischen zwei Rudeln.
+*Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
+
+### A1656 · „Ein einzelner Treffer ist noch kein Fall“ gilt auch in PvP (31.12.2026)
+
+*Lage:* `FallGrounds.Count` gab in PvP immer frei, mit „nicht gemessen“ als Grund. Damit las jede Heilschwelle und Guard nach einem leichten Treffer die Gesundheit für Sekunden gegen 0; Guard ging bei fast voller Gesundheit und fehlte 30 s.
+*Geprüft:* Keiner der 29 Mitschnitte enthält ein PvP-Gebiet (Zeile 01, alle Gebiete gelesen); messbar ist es also nicht. Der Mechanismus braucht nichts, was PvP nicht hat: Verlauf der Gruppe, Art, größter Treffer der letzten 30 s.
+*Umgesetzt:* Ausnahme entfernt. *Preis:* Beginnt ein Burst mit einem leichten Treffer, öffnet die Vorausschau einen Treffer später; steht danach jemand dem Tod nahe, schaltet die Regel sich für das Gebiet ab.
+*Vorhersage:* `DefenseTrace.log` aus einem PvP-Kampf: Zeilen „forecast held -> …“, und keine Zeile „off in this area“ in der ersten Minute.
+*Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
+
+### A1657 · Einschub nach dem Sanctus: Tabelle nachgerechnet und an den Statuszeilen bestätigt (31.12.2026)
+
+*Anlass:* TODO-Punkt, die Deckungstabelle folge nicht aus den vier gemessenen Sätzen. *Ergebnis:* Sie folgt daraus; der Punkt war falsch.
+*Nachgerechnet je Verzug* (`stun_coverage.py`, GCD 2,5 s): Verzug bis 2,41 s beide Folgen 7,0 s zu denselben Zeiten; ab 2,54 s ohne Einschub 7,0 s am Stück und dann Immunität, mit Einschub 9,0 s. Der Punkt hatte nur den ersten Fall gerechnet.
+*Gegenprobe an den Meldungen der Betäubung (Zeilen 26 und 30, 29 Mitschnitte):* 651 Ketten mit Einschub (zweiter Treffer 4,4 bis 5,4 s nach dem ersten), betäubt bis 8, 10, 12, 14 s 3,9, 5,1, 6,0, 6,5 s; Modell 3,9, 5,1, 6,1, 6,9 s. Bei mindestens vier Treffern (280 Ketten) bis 14 s 6,93 s. Sofort gefolgt nur 36-mal; kein Vergleich möglich.
+*Folge:* Regel bleibt; Konzept 08, „Ein einziger Einschub genügt“, nennt die Fälle getrennt und die Gegenprobe.
+*Prüfgrad:* Modell und Mitschnitte.
+
+### A1658 · Sanctus wartet unter Verlangsamung nur noch, wenn das Rudel sie überlebt (31.12.2026)
+
+*Lage:* Die Rückhaltung (A90, A178) hielt Sanctus, solange mehr als die Hälfte des Rudels Gemach trug. Für Reprisal war die Bilanz gerechnet und das Warten verworfen, für die Verlangsamung nicht.
+*Gemessen (29 Mitschnitte, 50 Rudel ab drei Gegnern, 240 Gegner):* Restleben ab Beginn der Verlangsamung im Median 19,9 s, 10. bis 90. Perzentil 7,9 bis 35,1 s; 67 % leben länger als 15 s, 35 % länger als 25 s.
+*Gerechnet:* `stun_coverage.py --slow`: Warten lohnt ab rund 25 s Restleben (+0,9 s vollen Schadens je Gegner ab 26 s), darunter kostet es bis 6,7 s. An den 50 Rudeln Zug um Zug mit nachgebildeter Restzeitschätzung simuliert: sofort 5,36, immer halten 2,94, mit Überlebensbedingung 5,34 s je Gegner; Zuschlag von 3 bis 20 s ändert höchstens 0,15 s, ein Orakel mit dem wahren Tod kommt auf 5,34.
+*Umgesetzt:* Als verlangsamt zählt nur, wer Rest der Verlangsamung, verbleibende Betäubungssekunden (`StunWatch.StunSecondsLeft`) und einen GCD überlebt; unbekannte Restzeit zählt nicht. Das folgt aus seiner Bedingung über allem (A90): Ausgesetzt wird nur, solange die Gegner noch betäubt werden können. Einstellungstext und Übersetzungen nachgezogen; die ungenutzte Fassung von `SurveyHostileStatus` mit Restzeit entfernt.
+*Deckel 300 in seiner Konfiguration:* hebt die Rückhaltung ab vier Gegnern weiter auf; das kostet nur bei zähen Rudeln (rund 0,9 s je Gegner). Keine Vorlage nötig: Der Wert ist seine Wahl, und die Regel ohne ihn ist jetzt gleich gut.
+*Falsifikation:* kein Defekt – widerlegt durch die Messung; Option falsch, weil die Schätzung früh im Pull irrt – die Simulation benutzt sie; ausgeliefert ohne Änderung – bei Deckel 300 ab vier Gegnern, sonst fällt Sanctus sichtbar früher.
+*Vorhersage:* `DefenseTrace.log`: „Holy and the slow: held - pack slowed“ nur in Rudeln, die ab da noch über 20 s stehen.
+*Prüfgrad:* Mitschnitte, Simulation, Compile; im Spiel nicht beobachtet.
+
+### A1659 · Die Schranke der Einzelabwehr liest den gemessenen Tankbuster (31.12.2026)
+
+*Lage:* Jede strategische Rückhaltung der Einzelabwehr (Wasserschleier neben Göttlichem Segen, Rückhaltungen für Schaden) wich nur, wenn der Spieler oder ein Tank schon in der kritischen Klasse stand. Die Flächenabwehr wich in derselben Lage auch, wenn der gemessene Treffer ein Mitglied dorthin brächte.
+*Ursache:* `SingleDefenseDanger` nannte im Kommentar, ein Tankbuster habe keine gemessene Größe. Das galt vor der Tankbuster-Tabelle; `AimedTankbusterLeaves` (A373) rechnet seither, was er dem Tank lässt.
+*Gemessen:* 188 Tankbuster der gelernten Tabelle vom 25.12.2026: ohne Minderung 33 % im Median, 68 % beim 90. Perzentil, vier ab 85 %. Ein voller Tank löst die Freigabe fast nie aus, ein angeschlagener oft.
+*Umgesetzt:* Bleiben dem Tank nach dem Treffer höchstens `HealthForDyingTanks`, Barriere und Minderung beim Einschlag eingerechnet, weicht die Rückhaltung. Unverwundbare zählen nicht. Die Antwort gilt je Bild.
+*Optionen:* nichts tun (verworfen: das zweite Mittel kam nach dem Treffer, der es brauchte); jeder Tankbuster löst (verworfen: löste jede Streckung auf); gemessen und gefährlich (gewählt).
+*Falsifikation:* kein Defekt – die Flächenabwehr behandelt dieselbe Lage anders; Option falsch, weil eine Heilung noch käme – sie ist nicht sicher, und der Irrtum kostet ein Mittel, kein Leben; ausgeliefert ohne Wirkung – bei nie gemessenen Tankbustern und bei zweien zugleich auf denselben Tank.
+*Vorhersage:* `DefenseTrace.log`: „held single defences released: tankbuster #… takes …, leaves the tank …“ mit höchstens der eingestellten Linie, beim Weißmagier danach Wasserschleier vor dem Treffer.
+*Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
+### A1660 · Auswahl der Flächenbarrieren der Heiler nach Treffergröße: gerechnet, ohne Nutzen (31.12.2026)
+
+*Frage:* Weiser, Gelehrter und Weißmagier halten Flächenbarrieren verschiedener Größe; brächte eine Wahl nach der Größe des Treffers mehr?
+*Gemessen:* Heilung je 100 Potenz in Prozent der LP des Ziels, 29 Mitschnitte: 4 % im Median (Afflatus Rapture 17.225 Werte, Celestial Opposition 835, Ixochole 2.559, Indomitability 547, Holos 1.009), 10. bis 90. Perzentil 3 bis 5 %, beim Astrologen 6 %. Barrieren also 8 % (Panhaima) bis 16 % (Göttliche Umarmung). 583 gemessene Flächentreffer der Tabelle vom 25.12.2026: unter 7 % der LP 4 %, unter 12 % 7 %, unter 25 % 22 %.
+*Ergebnis:* Eine Barriere kleiner als der Treffer geht ganz auf, gleich in welcher Reihenfolge; nur unter 12 % kann die Wahl etwas ändern, und dort bleibt der Rest stehen und öffnet die Abwehr meist gar nicht. Keine Regel, kein Code. Punkt geschlossen.
+*Gegenthese:* Eine Reihe kleiner Treffer könnte die große Barriere verbrauchen, bevor der große kommt. Dafür streckt die Regel aus A1409, und vor dem großen gehen alle.
+*Grenze:* Die Barrieren sind aus der Heilung gleicher Potenz geschlossen, weil der Mitschnitt keine Schildgröße nennt.
+*Prüfgrad:* Mitschnitte und Rechnung.
+
+### A1661 · Ohne Heiler: Begleitgruppe, Rückkehrer, Rückhaltung für Schaden (31.12.2026)
+
+*Drei offene Lagen aus Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“.*
+*Begleitgruppe (Defekt):* Mit „Heal and raise party NPCs“ aus stehen die Begleiter nicht in `PartyMembers`; `AnyLivingHealer` meldete keinen Heiler, und der Tank gab Pull-Rückhaltung, Staffel und Plan-Reserve auf. `AnyLiving` zählt sie jetzt für jede Rolle auch dann. Upstreams eigene Schleife `AnyLivingHealerInParty` (HP-Tränke „nur ohne Heiler“) trug dieselbe Lücke und ruft jetzt dieselbe Stelle.
+*Rückkehrer (kein Fall):* 29 Mitschnitte, 1.043 Tode von Spielern im Kampf: kein Heiler ohne Wiederbelebung, Schwäche oder kurze Unverwundbarkeit wieder am Leben, bevor der Kampf endete; einmal ein Damage Dealer nach 35 s (18.12.2026, 14:16), dessen Status für einen Rückkehrer sprechen kann. Zwei weitere wurden mit neuer Kämpferzeile geführt, keine Heiler. Keine Regel.
+*Rückhaltung für Schaden (bleibt):* höchstens rund 8 s gegen 90 bis 120 s Abklingzeit; die Abwehr verschiebt sich und fällt nicht aus.
+*Grenze:* Begleitgruppen kommen in den Mitschnitten nicht ausgewertet vor; dass ihr Heiler heilt, folgt aus dem Spielprinzip der Begleitgruppen, die Rolle der Figur aus ihrer Klasse im Spiel, wie mit eingeschaltetem Schalter.
+*Vorhersage:* In einem Inhalt mit Begleitgruppe und ausgeschaltetem Schalter steht in `DefenseTrace.log` keine Öffnung der Einzelabwehr mit dem Grund „kein Heiler“, solange der begleitende Heiler lebt.
+*Prüfgrad:* Mitschnitte, statisch, Compile; im Spiel nicht beobachtet.
+
+### A1662 · Vorausheilung nur, wo volle Gesundheit etwas ändert (31.12.2026)
+
+*Lage:* Vor einem angekündigten Treffer ab 85 % der maximalen Gesundheit löste jedes Mitglied unter voller Gesundheit die Vorausheilung aus, auch wenn es voll geheilt ebenso in der kritischen Klasse gelandet wäre. Die Heil-oGCD nahm den ersten Einschub vor der Minderung.
+*Regel:* `AnnouncedHitCallsForHealFirst` fragt zusätzlich, ob volle Gesundheit das Mitglied über der Linie hielte oder einen Treffer überleben ließe, der es jetzt tötet. Sonst geht die Minderung zuerst; danach rechnet die Regel mit dem kleineren Treffer neu.
+*Verworfen:* ein Mindestmaß fehlender Gesundheit (eine feste Zahl ohne Beleg; die neue Bedingung lässt ein fast volles Mitglied nur noch in einem entsprechend schmalen Band auslösen). Minderung immer vor Heilung (nimmt dem Mitglied bei 85 % vor einem Treffer von 90 % den Einschub, der es rettet, wenn nur einer bleibt).
+*Umfang:* 583 gemessene Flächentreffer der gelernten Tabelle (Stand 25.12.2026), 6,9 % ab 85 %.
+*Prüfgrad:* Rechnung, statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+*Vorhersage:* Eine Zeile der Vorausheilung in `DefenseTrace.log` mit einem Trefferanteil ab 85 % nennt ein Mitglied, das ohne Heilung gestorben wäre oder mit voller Gesundheit über 15 % bliebe.
+
+### A1663 · Glockenspiel: der zweite Druck wartet auf den Rest der Serie (31.12.2026)
+
+*Frage:* Unter der Flächenschwelle löst der zweite Druck die übrigen Stapel zu je 200 aus, obwohl jeder weitere Treffer einer laufenden Serie mit 400 je Stapel heilt.
+*Messung:* `bell.py` (Notizordner) über alle 29 Mitschnitte vom 01. bis 24.12.2026, 238 Glocken, 93 zweite Drücke aller Weißmagier darin. Nach 17 Drücken traf dieselbe Gegneraktion weiter (54 Treffer mit mindestens 1 s Abstand); ab dem 19.12. nach 4 von 23 (7 Treffer). Die Drücke bis zum 16.12. kamen überwiegend aus der erneuten Wahl der Glocke, die Konzept 03 schon ausschließt; der verbleibende Nutzen ist deshalb der kleinere der beiden Werte.
+*Regel:* `WHM_Reborn.SecondPressWaits`: warten, solange `HitSeries.TriggersLeft` Auslösungen nennt, außer ein Mitglied steht in der kritischen Klasse oder fällt vor der nächsten Heilung. Das Warten endet mit dem gelernten Serienabstand von selbst.
+*Verworfen:* eine eigene Option (die Wartezeit ist auf den Serienabstand begrenzt und fällt bei Gefahr weg); nur bei mindestens zwei ausstehenden Treffern warten (schon einer heilt doppelt).
+*Preis:* Refugium geht während der Serie auf dem Weg der Flächenheilung früher.
+*Nebenbei:* Die Frage „steht ein Mitglied in der kritischen Klasse“ stand als eigene Schleife an vier Stellen; sie lesen jetzt `DataCenter.AnyMemberCritical`.
+*Vorhersage:* Die Zeile „second press of the bell waits“ steht in `DefenseTrace.log` nur, wenn danach derselbe Angriff wieder trifft oder binnen des Serienabstands der Druck folgt.
+*Prüfgrad:* Mitschnitte, statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
+### A1664 · HP-Trank vor einem Tankbuster nur bei Gefahr (31.12.2026)
+
+*Lage:* Mit „Use HP potions“ an ließ der Notfallzweig bei jedem Tankbuster auf den Spieler die HP-Schwelle fallen; es genügte, dass die Heilmenge des Tranks fehlte. Ein Tank bei 70 % trank vor einem Treffer, der ihn bei 37 % ließ, und sperrte Tinktur, weitere Tränke und Phönixfeder für 75 s.
+*Regel:* `TankbusterCallsForPotion`: Ist der Treffer gemessen, geht der Trank über der Schwelle nur, wenn er den Tank in die kritische Klasse brächte (`AimedTankbusterLeaves` ≤ `HealthForDyingTanks`). Ungemessen, von BossModReborn vorhergesagt oder auf jemanden, der kein Tank ist: wie zuvor.
+*Unverändert:* Unter der eigenen Schwelle trinkt RSR weiter ohne Rücksicht auf Phönixfeder und Tinktur, sobald ein Tankbuster auf dem Weg ist.
+*Zahlen:* 188 gemessene Tankbuster, Median 33 %, 90. Perzentil 68 %, vier ab 85 %.
+*Verworfen:* den Zweig streichen (nimmt dem Tank vor dem schweren Treffer eine Heilung, die sonst niemand mehr einschiebt); fragen, ob der Trank ihn sicher rettet (der Messwert ist ein Höchstwert, der Preis eines Irrtums der Tod).
+*Vorhersage:* Eine Trankzeile mit dem Notfallzweig steht in `DefenseTrace.log` bei einem gemessenen Tankbuster nur mit einem Rest von höchstens 15 %.
+*Prüfgrad:* Rechnung, statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
+### A1665 · Trefferserie ohne Treffer auf den Heiler: gemessen, keine Regel (31.12.2026)
+
+*Frage:* Makrokosmos, Panhaima und Seraphenlehre brauchen den Treffer auf den Heiler nicht; eine Serie auf die Gruppe ohne ihn lernt RSR nicht.
+*Messung:* `ser.py` (Notizordner) über alle 29 Mitschnitte vom 01. bis 24.12.2026: Treffer derselben Gegneraktion auf mindestens zwei Gruppenmitglieder, mindestens zweimal binnen 20 s, der Aufzeichnende als Heiler: 282 Serien, 85 davon mit mindestens 25 % mittlerem Restschaden je Mitglied nach dem ersten Treffer. Den Heiler trafen 76 der 85 mehrfach, fünf einmal, vier nicht.
+*Entscheidung:* keine Zählung an der Gruppe. Sie lernte auch Folgen, in denen andere stehen blieben, und legte ein Werkzeug mit 120 bis 180 s Abklingzeit vor eine Folge, der beim nächsten Mal alle ausweichen.
+*Grenze:* Alle 282 Serien stammen von einem Weißmagier; die anderen Heiler stehen im Kampf an denselben Orten [Schätzung: gleiche Verteilung].
+*Prüfgrad:* Mitschnitte.
+
+### A1666 · Wirken stoppen: nur ein erwiesener Schlaf geht vor eine fällige Heilung (31.12.2026)
+
+*Lage:* Betäubung und Schlaf gegen ein gegnerisches Wirken gingen vor jeder Heilung, außer ein Mitglied stand in der kritischen Klasse; wie oft sie gelangen, stand nicht im Konzept.
+*Messung:* alle Stoppzeilen des Weißmagiers in den Spuren vom 06. bis 22.12.2026 (`stp.py`, Notizordner), je Wirken am Mitschnitt verfolgt. Sanctus und Sanctga trafen 12 Wirkende vor dem Ende und stoppten 8; Schlummer traf 5 und stoppte 1. Gewählt wurden mehr, als trafen: Das Wirken endete vorher (andere betäubten, der Gegner fiel) oder der GCD ging anders. Gelernte Tabellen vom 25.12.2026: 31 widerstehende Arten, 13 gestoppte Aktionen (17 Abbrüche, 1 Fehlschlag).
+*Regel:* Ein Schlaf auf ein Wirken, das noch kein Schlaf gestoppt hat, geht nur auf einen GCD, den keine Heilung braucht (`SleepTryAllowed`, wie bei übernommenen Sperren). Betäubung und erwiesener Schlaf behalten den Vorrang; die verlassbare Fläche zählt weiter wie ein sicherer Treffer.
+*Verworfen:* den Vorrang ganz streichen (nimmt Sanctus zwei von drei gelungenen Stopps); den Schlaf ganz streichen (13 Aktionen hat er gestoppt); an der Gegnerart statt an der Aktion messen (eine Tabelle, die es nicht gibt, für denselben Entscheid); ein unterbrechbares Wirken als erwiesen führen (das Merkmal sagt nichts über die Immunität der Art gegen Schlaf).
+*Vorhersage:* Folgt in `DefenseTrace.log` auf „sleep to stop a cast“ ein Schlaf auf eine Aktion ohne früheren Abbruch, war in diesem Moment keine Heilung fällig; sonst nennt „sleep not cast on“ die Heilung als Grund.
+*Prüfgrad:* Spuren und Mitschnitte, statisch, Compile; die Regel ist im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
+### A1667 · Unterbrechung: jede Form und Länge, Stolperfalle nie auf einen Boss (31.12.2026)
+
+*Lage:* `ObjectHelper.CanInterrupt` nahm kein Wirken unter 2 s, keinen Kegel, keinen Ring und keine Fläche unter 8 y. Einen unterbrechbaren Kegel eines Bosses unterbrach deshalb niemand: Haarscharfer Schuss und Zwischenruf blieben bereit, und Tiefschlag geht nicht auf Bosse.
+*Herkunft:* RotationSolver 990293271 (31.01.2023), damals hinter „Interrupt the action with action type check.“; aus hieß: ohne Formprüfung. Upstream ließ später „aus“ die ganze Unterbrechung abschalten und benannte die Einstellung in „Interrupt enemy casts“ um; die Grenzen blieben ohne Schalter und ohne Text.
+*Regel:* Jedes unterbrechbare Wirken, das jemanden bedroht (A612), solange mehr davon übrig ist als die Laufzeit des Drucks (`CanStillBeStopped`). Stolperfalle (`ModifyLegSweepPvE`) und Tiefschlag nur auf Nicht-Bosse, die eine Betäubung noch trifft; Tiefschlag nur, solange der Druck noch rechtzeitig kommt.
+*Verworfen:* Grenzen nur für Fernkämpfer aufheben (dieselbe Lage beim Tank); Formen nur, wenn sie dich oder zwei Mitglieder erreichen (der Kegel auf den Tank träfe).
+*Preis:* 30 s Abklingzeit für ein Wirken, dem man hätte ausweichen können; ein zweites unterbrechbares in dieser Zeit landet dann, wenn kein anderer Unterbrecher bereit ist.
+*Grenze:* In den Spuren vom 05. bis 25.12.2026 führt eine einzige Zeile ein unterbrechbares Wirken (Stimme des Drachen, #13395); unterbrechbare Wirken von Nicht-Bossen sind in seinem Inhalt selten, wie viele davon Kegel sind, ist unbelegt.
+*Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
+### A1668 · Gruppenminderung in eine Trefferreihe ohne Wirkbalken: Bilanz mit dem nächsten Raidwide, nicht gebaut (31.12.2026)
+
+*Frage:* Neun Reihen ohne Wirkbalken nahmen je 28 bis 36 % nach dem ersten Treffer; soll der Rest einer gelernten Reihe die Flächenabwehr nach der Größenregel öffnen? A1433 lehnte das ab, weil die Minderung dann beim nächsten Raidwide fehlt, ohne diesen zu messen.
+*Messung:* `serw.py` und `serl.py` (Notizordner), 29 Mitschnitte vom 01. bis 24.12.2026: 75 Reihen ab drei Treffern auf mindestens die halbe Gruppe mit mindestens 10 % Restschaden, 38 davon ohne endenden Wirkbalken in den 6 s davor. Summe des mittleren Gruppenschadens in 15 s ab dem ersten Treffer: 12,6 Maximalgesundheiten über die 38; schwerstes 15-s-Fenster danach in 60, 90 und 120 s: 10,6, 11,9, 11,9. Später mehr: 14, 15, 15 Reihen; später nichts: 9, 8, 8.
+*Überleben:* 54 Reihen ohne eigenen Wirkbalken; ein Tod an einem Folgetreffer, den auch 15 % nicht verhindert hätten.
+*Entscheidung:* Nullvariante; der Grund ist der schwerere einzelne Schlag danach, nicht weniger Schaden insgesamt.
+*Grenze:* Das spätere Fenster ist das beste mögliche, also eine Obergrenze für den Preis; schon stehende Minderungen sind im gemessenen Schaden enthalten.
+*Prüfgrad:* Mitschnitte; kein Code geändert.
+
+### A1669 · Vorausschau: eigene Linie für Fähigkeiten, Text der Einstellung nennt beide Vorläufe und den zweiten Grund (31.12.2026)
+
+*Anlass:* TODO „Vorausschau: Text der Einstellung gegen Regel, Linie und GCD-Vorlauf“. Drei Abweichungen: „While HP holds steady, nothing changes“ galt nach einem mittleren Treffer nicht; die Linie der Gründe hing für jede Heilart an `HealthSingleSpell`; der Text nannte die Landung einer jetzt begonnenen Heilung, die Zauberschwellen lesen einen vollen GCD weiter.
+*Erst der Code, dann der Text:* Der Text einer Einstellung bindet, deshalb wurde zuerst gerechnet, ob der Code ihm folgen kann, also der zweite Grund mit dem letzten Abfall des Mitglieds endet (Heilmodell mit einer Zusatzbedingung im Notizordner, 6000 Kämpfe je Lage). Nach 5 s +3,77 (0,56) und +2,23 (0,50) Tote je 100 Kämpfe (Treffer auf zwei bis sechs; große ohne Vorwarnung), nach 7,5 s +0,95 (0,34) und +0,15 (0,21), nach 10 s +0,18 (0,10) und −0,03 (0,12) bei gleich vielen Heilzaubern; Raid, Leichtgruppe und Dungeon ohne Unterschied. An 29 Mitschnitten (`fresh.py`, alle Mitglieder in der Aufzeichnung) trifft die Warnung bei Nicht-Tanks nach über 10 s in 9,2 % von 2.496 Sekunden ein, bis 5 s in 5,5 % von 20.348. Der Code kann dem Text nur um den Preis von Mitgliedern folgen; Sicherheit der Gruppe geht vor. Der Text behält seinen Satz und nennt die Ausnahme.
+*Linie:* Fähigkeiten fragen jetzt gegen die höhere ihrer beiden Schwellen, Zauber gegen die höhere der Zauberschwellen (`FallGrounds.Count(member, instant)`). Im Modell ab Werk und bei 90/65 % kein Unterschied; bei 75/50 % −4,83 (0,76) Tote bei großen Treffern ohne Vorwarnung für 0,17 Heilzauber mehr, sonst Rauschen: −0,07 (0,10), 0,00 (0,04), +0,20 (0,36).
+*GCD-Vorlauf:* bleibt ein voller GCD, weil der Heiler erst dann wieder entscheidet; der Text sagt es jetzt.
+*Prüfgrad:* Modell, Mitschnitte, Compile. Die eigene Linie hat kein unabhängiger Prüfer gesehen; im Spiel nicht beobachtet.
+*Vorhersage:* keine Zeile in `DefenseTrace.log`, weil die Fähigkeiten bei Voreinstellungen gleich fallen; `forecast-held-with-reason` gilt für die Zauber unverändert.
+*Dazu:* `CHANGELOG.md` nennt vier geänderte Verhalten der Basisklassen (Leg Sweep und Low Blow, Abwehr ohne Gegner am Spieler, `HoldSingleDefense`, Ladungen vor dem Tod eines Bosses). Im Release-Text stehen Abwehr und Angriff der Tanks nicht mehr unter „Healing“.
+
+### A1670 · Bodenprüfung von Sprüngen: MappingTheRealm neben vnavmesh gefragt (31.12.2026)
+
+*Anlass:* Quellenabgleich am 31.12.2026. vnavmesh 1.2.3.16 (awgil/ffxiv_navmesh 3db649f43) erklärt sich beim Laden für ersetzt und bietet MappingTheRealm an.
+*Defekt:* RSR fragte das Netz nur, wenn ein Plugin namens „vnavmesh“ geladen ist, und nur über `Query.Mesh.IsPointOnMesh`. Nach dem Wechsel fragt es kein Netz mehr, ohne Meldung. Im Kampf: Ein Loch im Boden, das Kollision hat und das der Strahl des Clients deshalb für Boden hält, ist für einen Rück- oder Vorwärtssprung nicht mehr bekannt. Abgründe und weggebrochenen Boden kennt der Client weiter.
+*Gelesen:* PunishXIV/MappingTheRealm ef0706ecf (31.12.2026), dazu die Zeichenketten der ausgelieferten 2.0.0.7. Die Brücke für vnavmeshs Schnittstelle ist an, sobald vnavmesh fehlt, meldet `IsPointOnMesh` aber nicht an. Eigene Abfrage `MappingTheRealm.GetFloor`.
+*Behoben:* `MappingTheRealm_IPCSubscriber`, `DataCenter.FloorAt` fragt Client, vnavmesh, dann MappingTheRealm. „Kein Boden“ gilt nur, wenn die zweite Abfrage mit einer Weite bis zum Spieler Boden anderswo findet; findet sie nichts, hat sich die Arena dort geändert, und der Client entscheidet. Einstellungstext und Knopftext nennen beide, in sechs Sprachen.
+*Verworfen:* `GetNearestPointOnMesh` (am Hang seitlich versetzt); die alte Schnittstelle über die Brücke (dieselbe Frage nur, solange vnavmesh fehlt und die Brücke an ist).
+*Falsifikation:* (1) kein Defekt – für Abgründe richtig, für Löcher mit Kollision nicht. (2) Option falsch – ändert sich die Schnittstelle, schlägt die Gegenprobe am eigenen Standort fehl, und es gilt der Client. (3) nichts ändert sich – ohne eines der beiden Plugins, so der zuletzt gemeldete Stand vom 27.12.2026; dann trägt der Client allein.
+*Prüfgrad:* Quelltext beider Plugins, Compile. Im Spiel nicht beobachtet, kein unabhängiger Prüfer.
+*Vorhersage:* „movement check: … held - it lands where there is no floor“ mit MappingTheRealm statt vnavmesh, wo ein Rück- oder Vorwärtssprung über einem Loch endet; keine solche Zeile, wo Boden liegt. Welche Quelle ablehnte, zeigt die Zeile nicht.
+*Quellen vom selben Tag ohne Nutzen für den Kampf:* awgil/ffxiv_bossmod 40a496c9d (Anzeige eines Kampfs), dajoey/lalalazy 8d41ddab1 (Markt, Jagd), ofnature/Daedalus 43ec8f5df (Versionsangaben), t3knical/DalamudPlugins 800931cfa (Downloadzähler), priestkos/KosHome a155fbede (Bilder), xiv-gear-planner/gear-planner 8ab2cea71 (Ladezeiten).
+
+### A1671 · Heilmodell: jede Tabelle am Stand der heutigen Regel, vier Entscheidungen gehalten (31.12.2026)
+
+*Anlass:* TODO „Heilmodell: zwei Ausgangswerte für dieselbe Lage“. Die Tabellen der Vorausschau führten für dieselbe Lage 1,3 und 5,1 Tote je 100 Kämpfe.
+*Ursache:* Konstanten, Vorlauf, Gründe und Probe-Kappe verglichen ihre Varianten an der Regel `THRESH` des Modells. Das Plugin folgt seit A1481 `YIELD`, der Fläche statt der Einzelheilung, wo sie mehr heilt; die vollen Proben waren schon daran gerechnet. Kein Vergleich war in sich falsch, aber vier Entscheidungen ruhten auf einer Regel, die das Plugin nicht mehr hat.
+*Berichtigt:* `heal_policy_model.py` nennt die Regel des Plugins einmal (`PLUGIN`), und jeder Vergleich einer einzelnen Mechanik läuft an ihr, mit der eigenen Linie der Fähigkeiten aus A1669. Alle Tabellen neu gerechnet, je 6000 Kämpfe je Lage; Zahlen in Konzept 07, 08 und 18.
+*Ergebnis:* Alle vier Entscheidungen halten – Grenze 4 der Berichtigung, volle Proben zählen, beide Gründe, ein voller GCD Vorlauf. Eine Obergrenze von 2 mit 4 Punkte höheren Schwellen wäre im Modell bei großen Treffern sicherer (−4,40 ± 1,08 Tote bei einem Heilzauber weniger), warnt an 29 Mitschnitten bei gleich vielen Warnsekunden aber gleich oft vor den Toden; deshalb nicht übernommen. Ein Gedächtnis von 15, 60 oder 240 s statt 30 s bringt nichts.
+*Regelvergleich:* Reihenfolge der Regeln unverändert. Neu ist eine kleine Wirkung der Fähigkeiten bei vollen Ladungen neben der Flächenregel (24.000 Kämpfe): 1,2 ± 0,5 Tote weniger von 74 bei Treffern auf zwei bis sechs Mitglieder, im Raid 0,3 Heilzauber weniger, sonst nichts. Nicht gebaut, weil die Heilung über der eingestellten Schwelle ginge.
+*Prüfgrad:* Modell (Selbsttest), eine Gegenprobe an Mitschnitten. Kein Code des Plugins geändert, im Kampf ändert sich nichts.
+
+### A1672 · Code-Review der Etappe seit 7.5.8.33+wsh1 durch drei unabhängige Leser: neun Befunde behoben (31.12.2026)
+
+*Umfang:* C#-Diff 4753f6ab9..569bf15ef, geteilt in Heilregeln, Tankregeln, Schaden und Kern; jeder Hunk jedes Teils gelesen, nur lesend, ohne Zwischenstand. Jeder Befund danach am Code nachgelesen. Nicht verfolgt: im Teil „Schaden und
+Kern“ die Aufrufer der Dateien, die zu den Tankregeln gehören (im Teil „Tankregeln“ gelesen), und bei den Jobs außer Beschwörer, Schwarzmagier, Ninja, Tänzer, Mönch, Dragoon, Viper und Schnitter mehr als Hunk und Tinkturfenster.
+A1671 ändert keinen Plugin-Code.
+
+*Behoben, nach Wirkung im Kampf:*
+- *Tankwechsel vergessen (mittel, seit A1616):* `ProvokeLanded` fragte nicht, wen die Herausforderung traf. Nach dem Wechsel schlägt ein neuer Gegner einen Heiler, RSR provoziert ihn, und der Boss kam nie mehr von selbst zurück; der Co-Tank nahm jeden weiteren
+  Tankbuster. Jetzt zählt nur eine Herausforderung an den abgegebenen Gegner.
+- *Beschwörer verliert Exodus und Sunflare (mittel):* Hielt RSR Searing Light für eine von BossMod angekündigte Pause zurück, stand seine Abklingzeit auf null, und beide Abschlüsse warteten auf einen Buff, der erst nach der Pause kam: 2500 Potenz verfallen.
+  Das Ende der Pause zählt jetzt als Rückkehr. Dasselbe, wo die Kopie eines anderen Beschwörers auf einem Mitglied steht, ohne den Spieler erreicht zu haben.
+- *Schlafversuch ohne eigene Heilung gesperrt (mittel, seit A1666):* Schwarzmagier und Piktomant schläferten ein ungeprüftes Wirken nicht mehr ein, solange jemand Heilung brauchte, obwohl sie keine wirken. Außer beim Heiler entscheidet jetzt,
+  ob die Rotation in diesem GCD eine Heilung wirkte.
+- *Tinktur vor der letzten Ladung Ley Lines (niedrig bis mittel):* Das Fenster fragte ohne die Freigabe der letzten Ladung, mit der die Rotation drückt.
+- *Tinktur ohne Gegner (niedrig):* Der gemeinsame Platz in der Kette fragte nicht, ob ein Gegner in Reichweite steht; Schwarzmagier, Gelehrter, Barde, Maschinist, Dunkelritter und Revolverklinge hatten das vorher über ihren Angriffszweig. Jetzt gilt es für alle, an der größten Reichweite des Jobs.
+- *Einziger Verletzter unter starker Heilminderung (niedrig, seit A1609):* `HPNotFull` las die Gruppenwerte der Flächenheilung, die ihn voll zählen; auch die Einzelheilung blieb aus.
+- *Abgelehnte BossMod-Einstellung (niedrig):* Die Bewegung in die Seite fragte in jedem Bild erneut und schrieb jedes Mal in die Spur. Eine Ablehnung beendet sie für dieses Ziel. Ob eine Fassung von BossMod einen der drei Namen ablehnt, ist unbelegt.
+- *Tinktur unter Ten Chi Jin (niedrig):* die Sperre des alten Platzes wiederhergestellt; der Wirktext (xivapi, 31.12.2026) lässt dort nur Ninjutsu zu.
+- *Beschwörung „zurückgehalten“ beim Pull (niedrig):* Die Uhr lief durch die Pause; sie beginnt jetzt mit dem Kampf.
+
+*Geprüft, kein Defekt:* Göttlicher Segen im Countdown ohne Tank – `FindTankTarget` findet dann niemanden, und beide Zauber bleiben aus; ohne Tank ist vor dem Pull nicht bestimmt, wen der erste Treffer trifft.
+
+*Falsifikation:* (1) *Kein Defekt:* für keinen der neun haltbar; jeder Pfad ist am Code gelesen. (2) *Behebung falsch:* Die Tinktur wartet auf einen Gegner und verpasste das Fenster – ohne Gegner gibt es keins zu treffen; die Reichweite ist die größte
+des Jobs, ein ausweichender Nahkämpfer trinkt weiter. `OwnHealGcdGoes` fragt die Rotation vorab und wählt Ziele; der Heilpfad fragt danach erneut und überschreibt sie. (3) *Ausgeliefert, und nichts ändert sich:* Tankwechsel und Pause sind
+seltene Lagen; der Schlafversuch zeigt sich an Schwarzmagier und Piktomant in den Tiefen Gewölben.
+
+*Prüfgrad:* statisch, Build, Prüfskripte; die Behebungen selbst hat kein unabhängiger Leser gesehen. Stellen: `TankSwapWatch.cs`, `Watcher.cs`, `SMN_Reborn.SearingLight.cs`, `SMN_Reborn.Aetherflow.cs`, `CustomRotation_GCD.AreaDamage.cs`, `DataCenter.Universal.cs`,
+`PositionalMove.cs`, `CustomRotation_Items.BurstMedicine.cs`, `BLM_Reborn.Universal.cs`, `NIN_Reborn.Universal.cs`. Konzepte 01, 03, 07, 08, 09, 12.
+
+### A1673 · Kurze Angriffe warteten mit einem für die Pause zurückgehaltenen Verstärker; Revolverklinge ließ Abwehr für ein No Mercy frei, das nicht kommt (31.12.2026)
+
+*Anlass:* Suche nach der Klasse des Beschwörer-Befunds aus A1672: Eine Aktion wartet auf einen Buff, den RSR zurückhält. Durchgesehen: jeder Aufruf von `WaitsFor` in den Rotationen des Forks und jede direkte Frage nach der Abklingzeit eines Verstärkers.
+
+*Defekt 1:* `WaitsFor` ohne Vorlauf las nur, dass die Abklingzeit des Partners steht. Hält `DowntimeHold` ihn für eine von BossMod angekündigte Pause zurück, warteten Blasting Zone, Circle of Scorn, Expiacion, Sidewinder und Jump bis zu deren Ende mit, High Jump mit Geirskogul. Konzept 03
+sagt das Gegenteil: Aktionen mit kürzerer Abklingzeit gehen weiter. Mit Vorlauf stimmte es, weil `WillHaveOneCharge` die Pause liest.
+*Optionen:* (0) lassen; (A) an jeder Stelle `HeldFor` fragen – sieben Kopien, die nächste Rotation vergisst sie; (B) gebaut: `WaitsFor` fragt `DowntimeHold.LongHeld`, das auch die Angriffe kennt, die mit dem Verstärker warten (Imperator, Geirskogul). Bloodfest hat keinen Schadenstext und fragt über No Mercy.
+*Bilanz:* gewonnen im Mittel ein halber Einsatz je Pause (Blasting Zone 400 Potenz), verloren höchstens der Verstärker auf einem Einsatz (160). Es überwiegt (B).
+
+*Defekt 2:* `GNB_Reborn` hielt vor jedem Gnashing Fang Gruppenabwehr, eigene Abwehr, Heilung und die übrigen Angriffsfähigkeiten für No Mercy frei, sobald dessen Abklingzeit stand – auch mit „Burst automatically“ aus, mit abgewähltem No Mercy und während es für eine Pause wartet. Die Abwehr kam dann alle
+30 s einen Webplatz später, bis zum letzten Einschub vor dem Treffer. Alle vier Stellen fragen jetzt `WaitsFor(NoMercyPvE, inBurst: true)`.
+
+*Falsifikation:* (1) *Kein Defekt:* Die Rotation bindet diese Aktionen an den Verstärker – gemeint ist die Reihenfolge im selben Fenster, nicht das Warten über eine Pause. (2) *Option falsch, der Sprung geht außer Reichweite:* Dort gilt die Zurückhaltung je Bild höchstens einen GCD und löst nichts.
+(3) *Ausgeliefert, und nichts ändert sich:* ohne BossMod-Modul mit Pausenzeiten bei Defekt 1, mit Burst an bei Defekt 2.
+
+*Prüfgrad:* statisch, Build, Prüfskripte. Konzept 03, „K1, erster Schritt – Grundlagen“; Konzept 14, „Alle Jobs: warten auf eine Aktion, die RSR nicht drückt“.
+
+### A1674 · Klassensuche zu den Befunden aus A1672: kein weiterer Defekt (31.12.2026)
+
+*Umfang:* C#-Stand 22c5ec76d. Je Befund aus A1672 die gleichen Stellen gesucht:
+- *Merker, der eine Pause überdauert:* alle Felder für Zeit, Zahl und Zustand, die der Diff seit 7.5.8.33+wsh1 hinzufügt, mit ihren Schreibstellen. Jedes wird mit Kampf, Wirken, Status oder Phase zurückgesetzt, oder es ist eine Uhrzeit, die von selbst abläuft.
+- *Ereignis ohne Blick auf das Ziel:* die beiden Meldungen an den Tankwechsel. Geteiltes Leid geht nur nach einem Plan, der seinen Empfänger führt; die Herausforderung fragt seit A1672 nach dem Ziel.
+- *Abfrage ohne die Freigabe der letzten Ladung:* jedes `CanUse(out _)` in den Rotationen des Forks. Wo die Rotation mit Freigabe drückt, fragt sie auch mit Freigabe, oder die Aktion hat eine Ladung.
+  Eine Ausnahme: `RDM_Reborn` fragt im Laufen vor Enchanted Reprise Acceleration ohne Freigabe, drückt es unter Embolden aber mit der letzten Ladung. Im Kampf ändert das nichts, solange ein Webplatz frei ist: Acceleration geht dort vor dem GCD und nimmt Reprise den Grund.
+  Nur wenn Heilung oder Abwehr diesen Platz nimmt, geht Reprise zuerst. Nicht geändert.
+- *Warten auf einen zurückgehaltenen Verstärker:* A1673.
+
+*Plateau:* Diese Runde brachte keinen Befund hoher oder mittlerer Schwere.
+*Prüfgrad:* statisch, vom Autor der Behebungen gelesen.
+
+### A1675 · Fristen laufen in Weltzeit; die Zeitumstellung verlängert keine Sperre mehr (31.12.2026)
+
+*Anlass:* Auftrag vom 31.12.2026, das TODO im vollen Loop abzuarbeiten; Eintrag „Fristen im Kampf laufen nach der Ortszeit des Rechners“. Er wartete auf Upstream. Die Bedingung trug nicht: Gemessen an upstream/main stehen dort 51 Aufrufe in 22 Dateien, und das genannte Risiko – eine übersehene Mischung – nimmt der Compiler ab, wenn er die alte Form sperrt.
+
+*Umfang:* 362 Aufrufe von `DateTime.Now` in 121 Dateien, alle umgestellt: 331 auf `DateTime.UtcNow`, 30 auf `LocalClock.Now` (Uhrzeiten in Fenstern, Protokollen, Dateinamen), ein Kommentar entfiel. Dazu eine Anzeige des Beschwörers, die eine gespeicherte Zeit zeigt.
+*Von außen kommende Zeiten:* BossMods Aktivierung verbotener Flächen steht auf dessen eigener Uhr (Ortszeit beim Laden plus Leistungszähler); RSR liest jetzt diese Uhr. In der Nacht der Umstellung lag RSR hier auch bisher eine Stunde daneben. Der Stempel der BossMod-Einstellungen und `Framework.LastUpdate` werden nur auf Gleichheit geprüft.
+*Gespeicherte Zeiten:* keine Tabelle und keine Einstellung führt einen Zeitpunkt.
+*Gegenprobe:* `LocalClock` mit `DateTime.Now` bricht den Build (RS0030).
+*Upstream:* 5fba58d03 von BossmodReborn und der gelesene Stand 078172423 führen `_ws` und `CurrentTime`; der Zugriff fällt auf `LocalClock.Now` zurück, wenn eines fehlt.
+*Prüfgrad:* Build, Prüfskripte, Gegenprobe; die Umstellung selbst ist nicht im Spiel beobachtet. Konzept 24, „Uhren: Dauern in Weltzeit, Anzeigen in Ortszeit“.
+
+### A1676 · Texte der Spielblätter mit `ToString()`; der angekündigte Bruch des Builds entfällt (31.12.2026)
+
+*Anlass:* Auftrag vom 31.12.2026, das TODO im vollen Loop abzuarbeiten; Eintrag „Lumina: `ExtractText` veraltet“ (A971). Er wartete auf die Dalamud-Fassung mit Lumina ab 88c106d, weil unbelegt war, ob `ToString()` heute dasselbe liefert.
+
+*Befund:* Der Quelltext beantwortet es. In Lumina 7.7.0 (b92c0cb), das die geladene Dalamud-Verteilung enthält, gibt `ReadOnlySeStringSpan.ToString()` ohne Format `ExtractText()` zurück; in 3c3ef0b (25.11.2026) `ExtractText( false )`, denselben Aufruf. `ReadOnlySeString` reicht beide Methoden an dieselbe Spanne weiter. Eine Stichprobe von Texten ist damit unnötig.
+*Umfang:* 152 Aufrufe in 70 Dateien, alle vom Compiler gemeldet und umgestellt; `BannedSymbols.txt` sperrt die alte Form.
+*Prüfskript nachgezogen:* `check_sheet_language.py` suchte wörtlich nach `ExtractText` und hätte nach der Umstellung nichts mehr gesehen. Es liest jetzt beide Schreibweisen; sein Regressionsfall geht mit dem alten Muster ungesehen durch.
+*Zu A1675:* Zwei Pushs wies das Gate ab. Der erste nannte `ExportedAt` und `SecondsSinceLastNextGCDChange` nicht im `CHANGELOG.md`; beim zweiten baute das Testprogramm des Speichers (`revision_harness`) nicht, weil es `OtherConfiguration.Revision.cs` ohne `LocalClock` übersetzt. Es nimmt jetzt die Datei des Plugins mit; 32 von 32 Defekten seines Selbsttests werden erkannt. Beide Stände gehen in einem Push hinaus.
+*Prüfgrad:* Quelltext, Build, Prüfskripte. Konzept 24, „Texte der Spielblätter: `ToString()`, nicht `ExtractText()`“.
+
+### A1677 · Unverwundbare Gegner: Das Symbol im Vergleich gab es nicht mehr; Occult Dispel öffnet den Guardian Knight (31.12.2026)
+
+*Anlass:* Auftrag vom 31.12.2026, das TODO im vollen Loop abzuarbeiten; Eintrag „Occult Crescent: welche Status Occult Dispel entfernt“. Er wartete auf einen eigenen Mitschnitt; öffentliche FFLogs-Berichte beantworteten ihn, und der Zugang dazu besteht seit dem 07.11.2026.
+
+*Befund 1 (hoch, Upstream):* `StatusHelper.IsInvincibleStatus` verglich das Symbol mit 15024. Kein Zustand des heutigen Statusblatts trägt es (xivapi v2, 5850 Zeilen); die 23 Zustände der Unverwundbarkeit tragen 215024. Die Zahl steht seit 2023 im Code (`git log -S`); seit wann sie nichts mehr trifft, ist unbelegt. Solange erkennt nur die Liste. Ihr fehlen 4539 (Guardian Knight, King Ahriman piece) und 2207 (Ruby Weapon, extrem), dazu 1444 und 4723 mit eigenem Symbol: Ihre Träger galten als angreifbar.
+*Befund 2 (mittel):* Der Eintrag von 4539 in die Bannliste hätte allein nichts bewirkt, sobald Befund 1 behoben ist: Ein unverwundbarer Gegner fällt vor der Zielwahl aus der Gegnerliste.
+*Befund 3 (niedrig, eigener Code, A588):* Im manuellen Modus durfte Quelling Wave einen Gegner mit Stacheln wählen, der nicht das Ziel des Spielers war.
+*Messung:* 12 Berichte aus dem Südhorn: 38 Einsätze auf den Guardian Knight, 10 davon unter 4539, alle 10 nahmen es. 29 eigene Mitschnitte: jeder unverwundbare Gegner darin stand in der Liste (325, 671, 775, 2267, 4410); 4539 kam nicht vor.
+*Gebaut:* `TellsInvulnerability` (Symbol aus dem Blatt gegen Invincibility 325, Wirktext; Zustände der eingebauten Liste entscheidet weiter die Liste); `ActionSetting.LiftsInvulnerability`, `DataCenter.InvincibleHostiles`, `ActionTargetInfo.AddInvincibleTargets`.
+*Befund 4 (hoch, Upstream):* `IsDangerous` nahm ein Verhängnis mit höchstens 3 s Restzeit aus. Heiler erkennen es vorher am Wirktext (`EndsInDeath`); Barde und Blaumagier reinigten es neben laufender Heilung oder Abwehr nicht mehr, obwohl die Reinigung noch angekommen wäre. `IsDangerous` fragt jetzt `EndsInDeath`; ob sie rechtzeitig ankommt, prüft `CanDispel`.
+*Eigener Entwurfsfehler, vor dem Commit behoben:* Der erste Entwurf ließ Symbol und Text auch über Zustände urteilen, die ein Spieler aus der Liste gestrichen hat.
+*Vorhersage:* Auf Brett 5 des Crucible trifft kein Angriff den King Ahriman piece, solange er Invincibility (4539, hex 11BB) trägt, außer Flächen um ein anderes Ziel (ACT-Zeilen 26/30 gegen 21); Angriffe auf ihn in dieser Zeit zeigten, dass die Erkennung nicht wirkt.
+*Prüfgrad:* Messung an Berichten, Statusblatt, Build, Prüfskripte; im Spiel nicht gesehen. Konzept 03, „Unverwundbare Gegner: erkennen und bannen“.
+
+### A1678 · Schatzkarten-Dungeons: Flächen fällen keine höhere Nummer mehr vor der kleineren; Beutegegner der Aquapolis zuerst (31.12.2026)
+
+*Anlass:* TODO-Eintrag „Die Aquapolis fehlt in der Zielpriorisierung der Schatzkarten-Dungeons“ samt seinem Nebensatz zu den nummerierten Gegnern. Der Eintrag stand als „Außerhalb seines Profils“; seine Mitschnitte vom 06. und 21.12.2026 enthalten sechs der Dungeons und zwei vollständige Fünfersätze. Der Nebensatz traf also sein Spiel.
+
+*Befund (mittel, Upstream 55fe30203 vom 22.12.2026):* Die strenge Reihenfolge nimmt höhere Nummern aus der Zielwahl, nicht aus den Flächen. Ein Flächentreffer um die kleinste Nummer konnte die angeschlagene höhere zuerst fällen.
+*Messung:* Satz vom 06.12. (Geheimes, je 25.185 LP) und vom 21.12. (Tresor, je 197.715 LP) fielen in der Reihenfolge 1 bis 5, in 42 und 34 s vom Erscheinen bis zum letzten Tod. Größter Treffer dort: Afflatus Misery 186.330.
+*Gebaut:* `KillOrder.Update` sperrt für höhere Nummern jede Fläche, sobald ihre LP höchstens deinem größten Treffer in diesem Gebiet entsprechen (derselbe Grenzwert wie A1217, jetzt eine gemeinsame Methode). Goblin Treasure Hunter 5058 und Arges 5059 in der Liste der Beutegegner.
+*Verworfen:* gar keine Fläche auf höhere Nummern; Fläche nur bei Vorsprung der LP; eine Rücklage für den Schaden der Mitspieler (ihr Verhalten ist kein tragender Grund).
+*Eigener Fehler, vor dem Commit berichtigt:* Der erste Konzepttext schrieb den Zustand der Nummern 3 und 5 überwiegend den Flächen zu; die Zeilen je Treffer zeigten Einzeltreffer und Schaden über Zeit.
+*Vorhersage:* In einem Satz nummerierter Gegner steht „kill rule: … - no area: … under your largest hit here“ für eine höhere Nummer, und danach trifft sie keine Fläche des Spielers (ACT-Zeile 22), solange die kleinere lebt.
+*Prüfgrad:* zwei Mitschnitte, Build, Prüfskripte; im Spiel nicht gesehen. Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“.
+
+### A1679 · Welche Vorteile sich bannen lassen, sagt das Statusblatt (31.12.2026)
+
+*Anlass:* `TODO.md`, Occult Dispel im Nordhorn sowie Quelling Wave und Eerie Soundwave: Alle drei Bannaktionen gingen nach Listen von Hand.
+*Befund:* Die im Schema unbenannte Spalte `Unknown8` des Statusblatts trennt bannbare Vorteile von anderen. Sie steht bei 591 von 5850 Zeilen, alle `StatusCategory` 1. „Ja“ steht
+bei allen fünf in FFLogs-Berichten gebannten Status (61, 1706, 2556, 4355, 4539) und bei zehn der elf, die BossModReborn (078172423) als zu bannen führt; „nein“ bei 2550, von dem Upstreams Kommentar
+sagt, ein Kampf lasse es nicht bannen. Die Listen waren in beiden Richtungen falsch: Needles Out 5145 stand seit A588 darin, obwohl das Spiel es nicht entfernt; Ice Spikes 2528, Physical und Magic
+Vulnerability Down 4963 und 4964, Fire Resistance Up 4997 und Life Siphon 4123 der Bretter fehlten (die letzten vier 62-mal in den 29 Mitschnitten).
+*Geändert:* `StatusHelper.IsRemovableBenefit` liest die Spalte; `ActionSetting.RemovesBenefit` ersetzt die Listen der drei Aktionen; `LiftsInvulnerability` ist ein Schalter statt einer Liste, weil
+unter den Zuständen der Unverwundbarkeit nur 4539 bannbar ist. Eine Bannaktion ohne Schaden verlangt, dass Vorteil und Gegner auch den GCD überdauern, den sie kostet. Quelling Wave als reiner Schaden wählt einen
+Gegner mit Stacheln nur noch wie jeder andere Angriff (er ist schon Ziel, kein anderer in Reichweite). Eine Aktion, die nur einen Status am Ziel verlangt, galt dort als Bannaktion; das ist entfallen.
+*Bilanz:* Der Beastmaster nimmt auf den Brettern jeden bannbaren Vorteil und bekommt je Welle 50 TP. Preis: Legt ein Gegner den Vorteil laufend neu an, zahlt der Zeitmagier oder Blaumagier den GCD erneut.
+*Verworfen:* Listen ergänzen (altern mit jedem Inhalt); `CanDispel` (gilt für Esuna); Quelling Wave für den King Ahriman piece öffnen (seine Helfer legen die Unverwundbarkeit an).
+*Hygiene:* `StatusHelper.PhantomDispellable` gehört Upstream und bleibt in Upstreams Fassung stehen, ohne Leser im Plugin; die Löschung brächte bei jedem Sync einen Konflikt.
+*Prüfmittel:* `check_source_updates.py --record` wies den Commit einer Quelle im SHA-256-Format von git ab (64 Zeichen, PunishXIV/MappingTheRealm); es nimmt jetzt 40 oder 64 Zeichen, mit Regressionsfall. Damit aufgenommen:
+MappingTheRealm 7c5dd95 und t3knical/DalamudPlugins 0e3c498, beide gelesen, ohne Bezug zu RSR.
+*Prüfgrad:* Statusblatt, BossMod-Quelltext, FFLogs, Compile; im Spiel nicht beobachtet.
+*Vorhersage:* Auf einem Brett fällt im ACT-Mitschnitt nach einer Quelling Wave auf einen Gegner mit 4963, 4964, 4997, 4123 oder 2528 binnen 1,5 s dessen Zeile 30 (Status ab). Bleibt der Status, liegt die Spalte falsch.
+
+### A1680 · Unlimited, Earthen Accord und Resonant sperren den Spieler wirklich (31.12.2026)
+
+*Anlass:* `TODO.md`: Unter den drei Status hält RSR alle Aktionen zurück, weil das Statusblatt `LockActions` führt; ihre Texte nennen keine Sperre. Der Punkt wartete auf einen Mitschnitt.
+*Befund:* Das Blatt entscheidet es ohne Mitschnitt. 778, 1438 und 2781 tragen neben `LockActions` auch `LockMovement` wie Betäubung und „Down for the Count“, 778 dazu `LockControl`. Der textgleiche Zwilling
+Resonant 780, unter dem ein Gegner kämpft (BossModReborn, Modul „The Resonant“), trägt keine Sperre: Die Spalten sind je Zeile gesetzt, nicht mitkopiert.
+*Falsifikation:* (1) *Die Spalte sperrt nicht wirklich:* Dann handelte ein Betäubter; dieselben Spalten. (2) *Eine Verwandlung mit eigenen Aktionen fiele darunter:* Transfiguration (565) trägt keine der Spalten.
+(3) *Der Status liegt gar nicht auf dem Spieler:* Dann ändert die Regel nichts; Earthen Accord steht bei BossModReborn an Gegnern des Auftrags „Naadam“.
+*Ergebnis:* Kein Code geändert, Eintrag geschlossen, Konzept 03, „Status, die die eigenen Aktionen sperren“ trägt den Beleg. Die Spurzeile „actions held by a status without an end“ bleibt für einen künftigen Status.
+*Nachgelesen:* Die Abfrage zu A1679 endete bei Zeile 5800 des Statusblatts; die Zeilen 5801 bis 5850 tragen keinen bannbaren Vorteil. Die Zahl 591 gilt damit für das ganze Blatt. Der Commit zu diesem Eintrag hatte die Blattgröße fälschlich auf 5801 gesetzt.
+*Prüfgrad:* Blatt und Werkzeugquelle; im Spiel nicht beobachtet.
+
+### A1681 · Energiefeld: Wer in Nahkampfreichweite steht, darf wieder angreifen (31.12.2026)
+
+*Anlass:* `TODO.md`: RSR hielt ab 20 Yalm Reichweite jede Aktion auf einen Gegner unter Energy Field (584) zurück, auch Zauber; ob Zauber treffen, war offen und wartete auf einen Mitschnitt.
+*Befund:* Die Frage war falsch gestellt. Zauber treffen das Feld nicht (consolegameswiki und ffxivinfo zu Turn 11, wörtlich gelesen), aber das Feld fällt für jeden, der in Nahkampfreichweite steht: Er bekommt Energy Field Down
+(585, „Energy field is no longer deflecting ranged attacks.“). Diesen Status las RSR nicht. Ein Magier, Heiler oder Fernkämpfer, der richtig am Gegner stand, blieb still, an Kaliya von 59 % bis zum Ende. Dazu
+sperrte die Regel Aktionen ohne Schaden, auch die Herausforderung (25 Yalm), und jeden Sprung zum Gegner hin.
+*Geändert:* `ActionTargetInfo.EnergyFieldDeflects`: Gesperrt sind nur Aktionen mit Schaden, die kein Sprung sind, solange der Spieler 585 nicht trägt. Die Regel stammt von Upstream (4396020de, 31.07.2023).
+*Bilanz und Verworfenes:* Konzept 03, „Gegner hinter einem Energiefeld“.
+*Gemessen (FFLogs, fünf Berichte, Knoten unter 584):* mit 585 trafen 2.116 Wirkungen, 4 blieben ohne Schaden; ohne 585 blieben 140 ohne Schaden, darunter die Zauber von sechs Heiler- und Magierjobs, 9 eines Begleiters trafen.
+*Prüfgrad:* Statusblatt, Leitfäden, FFLogs-Messung, Compile; die Regel selbst nicht im Spiel beobachtet.
+*Vorhersage:* In einem ACT-Mitschnitt von Turn 11 fällt ein Zauber auf Kaliya unter 584 nur, solange der Spieler 585 trägt (Zeilen 26 und 30), und dann mit Schaden.
+
+### A1682 · Die Raidwides und Tankbuster aus BossModReborns Modulen stehen in der mitgelieferten Liste (31.12.2026)
+
+*Anlass:* `TODO.md`, „Occult Crescent: Aufnahme in die Flächenliste ungeprüft“: Aus Kreszentia kam nie ein Cast in die Flächenliste; der Punkt wartete auf einen Upload.
+*Befund:* Die Aufnahme verlangt eine Vierergruppe (`Watcher`), und die hat dort selten jemand; ein Upload hätte daran nichts geändert. Die Lücke liegt in der mitgelieferten Liste: Von 1.318 Wirken, die
+BossModReborns Module (5fba58d03) als Raidwide führen, standen 594 in keiner der beiden Listen, von 503 Tankbustern 208; in Kreszentia 25 von 39 der Critical Encounters, 4 von 9 der FATEs, 4 von 11 des Blutturms und alle 7 des
+Magieturms, im Crucible alle 31. Dazu ein Prüfdefekt: `CactbotCasts.g.cs` stammte aus e79ea7f, ausgewertet war 3b179f895, und keine Prüfung meldete es.
+*Geändert:* `BossModCasts.g.cs`, erzeugt von `bossmod_casts.py` (Selbsttest und `--check` in der CI); `OtherConfiguration` führt sie als dritte Quelle beider Listen. `cactbot_casts.py --check` verlangt jetzt den ausgewerteten Stand,
+schlug am alten an, und die Datei ist neu erzeugt, mit denselben Ids.
+*Gemessen (29 ACT-Mitschnitte):* 80 neue Raidwide-Ids mit 495 Wirken und 256 Landungen, davon 24 auf genau einen Spieler (allein auf dem Brett oder übrig); 40 neue Tankbuster-Ids mit 299 Landungen auf einen bis drei Spieler. Stone (970), in
+einem Modul Tankbuster und in sechs Kleinvieh, traf 238-mal; er blieb deshalb draußen (Mehrheitsregel).
+*Bilanz und Verworfenes:* Konzept 13, „Die mitgelieferten Listen: Upstream, cactbot und BossModReborn“.
+*Prüfgrad:* Selbsttest, Aktionsblatt, Mitschnitte, Compile; die Abwehr auf einen der neuen Einträge ist im Spiel nicht beobachtet.
+*Vorhersage:* In einem Lauf in Kreszentia nennt `DefenseTrace.log` „area cast landed“ mit einer der neuen Ids (`predictions/2026-12-31.json`, `crescent-raidwides-of-bossmod-modules-are-listed`).
+
+### A1683 · Blaumagier: Apokalypsis nach Wert, Phantomhast am Ende von Waxing (31.12.2026)
+
+*Anlass:* `TODO.md`, „Blaumagier: Apokalypsis“: Der Punkt wartete seit A944 auf einen Mitschnitt für den Tickabstand.
+*Gemessen (öffentliche FFLogs-Berichte):* Beide Kanäle treffen im Sekundentakt: Phantomhast fünfmal in 5 s, Apokalypsis neun- bis elfmal in 10 s, jeden Gegner gleich (Median ohne kritische Treffer 1.743 gegen 2.467 der Schallwelle: 140 zu 210).
+Von 20 Läufen von Apokalypsis, die Waning erreichten, liefen elf die vollen 10 s. Bei Phantomhast über das Ende von Waxing fiel in keinem von sechs Läufen die Höhe der Ticks um das Drittel, das der Zuschlag ausmacht.
+*Defekte:* RSR drückte Apokalypsis nie. Phantomhast ging als dritte Fähigkeit und hielt mitten in Waxing 5 s alle anderen auf. Der zweite Druck stand hinter Surpanakha und Pitsche, patsche, die den Kanal vorher beenden konnten. Sterblichkeit,
+eine Fähigkeit, stand unter den Zaubern mit GCD und verschob je Einsatz den nächsten.
+*Geändert:* `BlueMageRotation.Channels.cs` und `BLU_Reborn.Channels.cs`: am Ende von Waxing Apokalypsis, sonst Sterblichkeit und Phantomhast; außerhalb Apokalypsis nur, wo ihre Ticks mehr bringen als Sterblichkeit, Füllzauber und
+wartende Zauber; Phantomhast als letzte der Fähigkeiten. Das Fenster der Mondflöte und der Setverbesserer zählen beide mit ihren Ticks. Option „Use Apokalypsis where it deals more than what it holds back“, ab Werk an.
+*Modell:* `moon_flute_model.py` mit den Ticks von Phantomhast: geplantes gegen erstes lohnendes Fenster 4,8 % statt 5,9 % im Mittel mit ganzem Set, weil auch das erste Fenster nun mehr enthält; gegen keine Flöte 16,1 % statt 14,9 %.
+*Abwägung, Gegenthesen, Preis:* Konzept 01, „Kanäle: Phantomhast und Apokalypsis“.
+*Prüfgrad:* Messung an FFLogs, Modell, Compile; RSRs eigener Einsatz ist im Spiel nicht beobachtet.
+*Vorhersage:* `DefenseTrace.log` nennt „ApokalypsisPvE ended after“ mit mindestens 6 s, sobald ein Blaumagier sie im Set hat (`predictions/2026-12-31.json`, `apokalypsis-runs-long-enough-to-beat-being-mortal`); kürzere Läufe zeigen, dass die Regel
+zu oft in Bewegung hinein drückt.
+
+### A1684 · Wartende TODO-Punkte an vorhandenen Daten entschieden: Weißmagier, Geste des Co-Tanks, Schachmatt, Bewegungszuschlag, letzter Ausweg, Samurai, Absturz (31.12.2026)
+
+Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „Warten auf Daten“, ob die 29 Mitschnitte vom 01. bis
+24.12.2026, die 15 Spuren oder die Spielblätter ihn schon beantworten. Kein Code geändert.
+
+- *Weißmagier* (A967): 97 eigene Kämpfe ab 240 s ohne Tod, 33.463 s. Leerlauf der GCDs 2,9 % (gezählt nur, solange die
+  Gruppe Gegner traf), Assize bereit und ungenutzt 2,3 %, Presence of Mind 0,6 %, Dia fehlte 2,3 %. Die vier längsten
+  Dia-Lücken (Interphos 66 s, Tower at Paradigm's Breach 46 s, Unmaking 45 s, Wreath of Snakes 37 s) einzeln gelesen:
+  Phasen ohne Ziel, im Turm die Rolle mit Partikelsalve. Kein Defekt. Astrologe und Blaumagier bleiben offen.
+- *Geste des Co-Tanks* (Konzept 09): 39-mal Geteiltes Leid zwischen anderen Spielern, jedes als eigene Zeile mit einem Ziel
+  und einem Effekt. `Watcher` liest dieselbe Meldung und vergleicht das Ziel mit dem Spieler. Die Annahme trägt.
+- *Schachmatt am 15.11.2026* (A820, A868): Blazing Shot nimmt Doppelschach und Schachmatt je 15 s (Wirktext #36978). Die
+  Überhitzung begann bei rund 49 s, Schachmatt kam bei 53,4 s. Das erklärt die 3,5 s ohne weitere Sperre. Der Mitschnitt
+  liegt nicht mehr vor, die Zeit des ersten Blazing Shot ist deshalb nicht nachgemessen.
+- *Bewegungszuschlag der Blickwache* (A789, A792): statt auf eine Beobachtung zu warten, gerechnet. Ohne Zuschlag träfe der
+  Blick bei 0,5 s Vorlauf in 7,5 %, mit ihm in 0,3 % der Fälle, bei 8,6 % kurz wartenden Aktionen. Er bleibt.
+  Gegenthese „Zahl hängt an der Annahme gleich verteilter Winkel“: trifft für die Höhe zu, nicht für das Vorzeichen, weil der
+  Zuschlag im Stand null ist und in Bewegung nur Fälle sperrt, deren Richtung kippen kann.
+- *Kleine ungelistete Würfe im letzten Ausweg* (A1077): 18 Freigaben durch 17 Würfe; bei allen elf, die in den Mitschnitten
+  jemanden trafen, war die mittlere Landung mindestens so groß wie die Gesundheit des Mitglieds bei der Freigabe. Option (b)
+  bleibt ungebaut.
+- *Samurai, Feint und Tengentsu* (A265, fremde Meldung aus PR #11, nie bestätigt): Der Weg ist derselbe wie beim Schnitter
+  (`DefenseAreaAbility`, `ShouldSustainMitigationDebuff`, `FeintPvE.CanUse`), und dort fiel Feint 29-mal in zwei Mitschnitten
+  (02. und 22.12.2026). Tengentsu und Third Eye stehen im selben Zweig und im Zweig der Einzelabwehr. Kein Anhalt für einen
+  Defekt; geschlossen. Ein Samurai-Kampf mit RSR liegt nicht vor.
+- *Absturz vom 11.11.2026, 21:18* (A736): Ursache bleibt unbestimmt. Der einzige ungesicherte Fork-Code im Aktions-Hook des
+  Builds b184ee7fc war `TankbusterForecast.RecordRequest`, das nur Zeitpunkte ablegt und nicht werfen kann; der Fehler aus
+  A793 kam erst mit 419184304. Das Dalamud-Protokoll dieser Minuten ist in keinem Upload, das älteste beginnt am
+  17.11.2026. Ohne neue Datei ist der Punkt nicht lösbar; geschlossen.
+- *Eigene Messfehler, berichtigt:* Der erste Lauf zählte Leerlauf ab der Landung statt ab dem Wirkbeginn und führte Stone IV
+  (#7431) nicht als GCD; stufensynchrone Kämpfe erschienen mit bis zu 48 % Leerlauf. Die Zahlen oben sind der berichtigte Lauf.
+- *Offen bleiben:* PvP-Guard (keine Partie in den Mitschnitten), Astrologe und Blaumagier, Ninja an der Puppe, Todeswand
+  (keine Zeile „arena edge“ in 15 Spuren), Zielkreis, Brettregeln, Treffer ohne Objekt (keine Zeile), BossModReborn nach
+  7.5.8.39 (kein neuerer Tag am 31.12.2026).
+- *Prüfgrad:* Mitschnitte und Spuren, Rechnung, Code gelesen.
+
+### A1685 · Technische Schuld gegen ihre Auflösungsbedingung gemessen; vier Jobs im Inhalt gemessen (31.12.2026)
+
+- *Technische Schuld, je Bedingung:* Kein Eintrag ist fällig.
+  - Modelle von Hand: `MCH_Reborn`, `SAM_Reborn` und `MNK_Reborn` änderten sich am 30. und 31.12. nach dem letzten Stand
+    ihrer Modelle. Verglichen Zeile für Zeile: Betroffen sind Flächenzweige, niedrige Stufen, die Tinktur und Reassemble auf
+    Drill unter fremden Raidbuffs, die das Modell ausdrücklich ausnimmt. Ruf der Königin, GCD-Folge am Einzelziel und
+    Meikyo-Zweig sind gleich; die Ergebnisse gelten weiter.
+  - Minderungsbilanz: einziger Leser von `GetCurrentMitigationPercent` und `IsPhysicalDamageIncoming` ist weiter das
+    Debug-Fenster.
+  - Werte des Dunkelritters: weiter der einzige Fall, in dem ein Wert zu zwei Strategien gehört.
+  - Zustandskommandos, Swiftskin's Bite, Fork-Member, Plugin-Identität, Phasenbuchung: Bedingung unverändert nicht erfüllt.
+- *Burstfolgen:* „Die 13“ im TODO meinte die Churin- und Beiruta-Rotationen (A936); der Eintrag nennt sie jetzt.
+- *Gemessen* (Mitschnitte vom 02. bis 24.12.2026, 13 eigene Kämpfe ab 150 s ohne Tod; bereit und ungenutzt, solange die
+  Gruppe traf): Dunkelritter höchstens 5 s je Aktion und Kampf, Maschinist höchstens 24 s in 769 s, Schnitter Arcane Circle
+  höchstens 8 s, Beschwörer Searing Light höchstens 2 s. Energy Drain des Beschwörers stand in einem Kampf 35 s bereit, vor
+  A1576.
+- *Schnitter:* Gluttony 31 bis 48 s je Kampf (620 bis 658 s). Jede Verspätung über 3 s einzeln gelesen: doppelter Enshroud
+  im Zwei-Minuten-Burst (rund 20 bis 29 s), Enshroud kurz vor der Bereitschaft, sonst Phasen ohne Ziel. Die Lücke vor
+  Communio bei rund 142 s in zwei Kämpfen: Der Spieler lief während „Keraunisches Feld“ aus der Reichweite oder brach
+  Communio durch Gehen ab. Kein Defekt.
+- *Prüfgrad:* Mitschnitte, Codevergleich.
+
+### A1686 · Ein Wirken stoppen: Die Betäubung greift erst nach dem Treffer (31.12.2026)
+
+- *Anlass:* TODO „Ein gegnerisches Wirken stoppen“, gemessen an 29 Mitschnitten (01. bis 24.12.2026) und 15 Spuren.
+- *Fehlerbild:* Sanctga traf den Wirkenden rechtzeitig vor dem Balkenende, die Fläche ging trotzdem los (Donnerkeil, 1,69 s Rest; Kiesschauer, 1,56 s).
+- *Ursache:* Ein Wirken bricht ab, wenn der Status steht, nicht beim Treffer. Die Regel zog für jede Kontrolle nur den an Schlafen gelernten Rest ab
+  (0,47 s). Die Verzögerung des Sanctus steht seit A1267 im Konzept 08 bei der Streckung; die Stopp-Regel las sie nicht.
+- *Gemessen:* Sanctus und Sanctga 2,13 s, je weiterem Getroffenen 0,134 s mehr; Schlaf 1,16 s; Schlummer 0,76 s; Tiefschlag und Stolperfalle 0,62 s.
+  Ein Wirken läuft nach dem Balkenende 0,3 s weiter (36.705 Wirken, 99,5 %). Gegenprobe an 227 Wirken mit genau einem Treffer: mit genug Rest 154 von 158
+  gestoppt, mit zu wenig 10 von 69; bei Sanctus kamen diese Abbrüche 0 bis 0,7 s nach dem Treffer, also von einer früheren Betäubung.
+- *Klasse:* fünf Bedarfsrechnungen (Schlaf, Sanctus, Bad Breath, Betäubungen des Blaumagiers, Stolperfalle), dazu Tiefschlag und die Unterbrechung mit
+  Stolperfalle, die nur die Laufzeit des Drucks zählten, und das Verlängern eines Schlafs. Alle lesen jetzt `SleepInterruptWatch.RestNeededAtHit`. Echte Unterbrecher bleiben ohne Zuschlag.
+- *Wirkung im Kampf:* 14 der 21 Sanctus-Stopps in den Spuren wären nicht mehr gewählt worden; der GCD geht als Blendga oder als Schlummer, wo dieser noch reicht.
+  Von 13 Schlummer-Wahlen bliebe jede.
+  Sanctus als Flächenschaden ab drei Gegnern ist unberührt. Streckung und Rückhaltung des Sanctus rechnen schon beim ersten Wurf einer Sitzung mit 2,13 s statt null.
+- *Verworfen:* Rest je Aktion aus Fehlschlägen lernen (kostet Fehlschläge für eine feste Größe); den ersten Getroffenen annehmen (bei sechs Gegnern einmal von sechs richtig).
+- *Beantwortet:* Ein Schlaf bricht das Wirken ab, sobald er steht, an fünf Gegnerarten ohne Gegenfall. *Offen:* die Zahl der Schlafe bis zur Immunität; ein Stopp nach
+  einer gelernten schädlichen Wirkung (keine Gelegenheit in den Mitschnitten).
+- *Vorhersage:* In `DefenseTrace.log` nennt jede Zeile „stop a cast -> Sanctus“ oder „Sanctga“ einen Bedarf ab 3,2 s, und das Wirken bricht ab. Geht es trotz angenommener
+  Betäubung los, ist die Rechnung widerlegt.
+- *Prüfgrad:* Mitschnitte, Rechnung an den vorhandenen Wahlen, Compile, Prüfskripte. Im Spiel nicht beobachtet.
+
+### A1687 · Reine Heilung über Zeit wartet hinter der Abwehr und schiebt im Notfall keinen GCD auf (31.12.2026)
+
+- *Anlass:* Upload vom 31.12.2026; Tod eines Tänzers in Sigmascape V3.0, 29.12.2026, 14:40:19.
+- *Fehlerbild:* Hauptkanone (2,7 s Wirkzeit) auf die Gruppe: Refugium im ersten Einschub, Tetragrammaton im zweiten, Vollkommener Ablass 0,05 s vor dem Treffer und
+  damit ohne Wirkung. 1.782 LP blieben, der nächste DoT-Tick nahm 2.561.
+- *Ursache:* In `Ability()` steht jeder automatische Heilpfad vor der Abwehr, ohne zu fragen, ob die gewählte Heilung bis zum Treffer etwas bringt. Dieselbe Klasse im
+  Notfallzweig (`EmergencyHealAheadOfGcd`): Er schob einen GCD auch für Refugium auf.
+- *Gemessen:* 36 Mitschnitte vom Dezember 2026: 70-mal Refugium in einen laufenden Cast, der danach mindestens drei Spieler traf; in 14 folgte die Minderung erst danach, einmal zu spät.
+  16 Spuren vom 05. bis 31.12.2026: 31 Notfälle, in denen Refugium einen GCD aufschob; in 11 ging Tetragrammaton erst danach.
+- *Behebung:* `ActionTooltip.HealsOnlyOverTime` liest die Art der Heilung aus dem Wirktext. Im Notfall lehnt `CanUse` solche Fähigkeiten ab
+  (`IBaseAction.HealsAtOnceOnly`), und der Heilpfad nimmt die nächste; im gewöhnlichen Einschub geht für ein Mitglied in Klasse 1 zuerst, was sofort wirkt. Sonst wartet
+  eine reine Heilung über Zeit hinter der offenen Abwehr und geht, wenn diese nichts hat. Ein Befehl des Spielers geht wie bisher sofort.
+- *Klasse:* alle Jobs, weil die Einstufung aus dem Text kommt: Asylum, Aurora, Whispering Dawn, Physis, Physis II, Aetherpact, Improvisation. An 59 Wirktexten gegengerechnet.
+- *Bilanz:* höchstens ein Tick Heilung je Fall gegen die ganze Minderung, wo nur ein Einschub bleibt.
+- *Verworfen:* einen GCD im Laufen für einen Heilzauber freihalten (Fall Copperbell Mines, Stufe 20): 373 Sofort-Angriffe im Laufen neben einem Mitglied unter 50 %, nur in 15 folgte ein Heilzauber.
+  Sein Hinweis dazu (keine Spontanheilung auf niedriger Stufe, ein weiterlaufender Tank ist zu weit weg) steht in Konzept 07.
+- *Berichtigt:* Der erste Stand dieses Eintrags im Gespräch nannte 15 statt 14 Fälle.
+- *Vorhersage:* In `DefenseTrace.log` steht „heal over time waits a weave: … behind …“, wo die Abwehr und eine reine Heilung über Zeit zugleich anstehen; keine Zeile „emergency heal ahead of … ->“
+  nennt mehr Refugium oder eine andere reine Heilung über Zeit.
+- *Prüfgrad:* Mitschnitte, Spuren, Wirktexte, Compile, Prüfskripte. Im Spiel nicht beobachtet; keine unabhängige Prüfrunde (für Konzept 07 und 08 sind die Anforderungen unverändert).
+
+### A1688 · Upload vom 31.12.2026: Kämpfe vom 25. bis 31.12.2026 gegen Konzepte und Vorhersagen (31.12.2026)
+
+- *Umfang:* vier Archive, sieben neue Mitschnitte (25. bis 30.12.2026) und eine Spur mit 14 Sitzungen und 12.602 Zeilen (25. bis 31.12.2026); für den 31.12. gibt es nur die Spur.
+  Neuester gespielter Build: 4753f6ab9 (A1603). A1604 bis A1687 liefen in keinem Kampf.
+- *Kämpfe:* Schnitter (The Clyteum, Jagd), Beschwörer (Vault Oneiron, Cenote Ja Ja Gural, Hells' Kier (Extreme), P1T6 Extreme), Maschinist (Shinryu (Unreal), zweimal), sonst Weißmagier
+  in Dungeons, Raids, Allianzraids und Pilgers Pfad.
+- *Behoben:* A1687 (Tod des Tänzers in Sigmascape V3.0).
+- *Tode:* 19, einer davon seiner. Einer der übrigen 18 ist ein Defekt (A1687). Void Ark sieben: sechs durch Einmaltreffer von Sägezahn und Cuchulainn, dazu ein Maschinist einer anderen Gruppe der
+  Allianz. M4 Leichtschwergewicht und Schwergewicht je einer durch mehrere Treffer zugleich auf volle LP, Abyssos zwei (Lodernde Schlange 135.000; Glutfeuer mit Flare), Shinryu (Unreal) einer durch
+  mehrere Meteoreinschläge, Qarn (schwer) zwei, P1T6 einer durch Absturz, Living Memory ein Fremder. Copperbell Mines: der weiterlaufende Tank auf Stufe 20 (Konzept 07).
+- *Sein Tod in Pilgers Pfad (29.12.2026, 15:31:16):* Eine Falle verwandelte ihn für 30 s (Status 4586); so lange lässt das Spiel keine Aktion zu, und die maximalen LP sind halbiert. Baldachin nahm 19.432 bei
+  18.675 LP. Der Treffer kam um 15:31:16,08, der Status endete um 15:31:16,57, Tetragrammaton
+  fiel 0,13 s danach und damit zu spät. Solange die Verwandlung lief, gab es nichts zu drücken; nur Ausweichen hätte geholfen.
+- *Seine Meldungen vom 25.12.2026:* HoT-Erneuerung: 377 Erneuerungen, keine verlor einen Tick. Gleißender Schein: Seit der Behebung (A1584) legte er ihn nie über den eines anderen; die einzige Überschneidung
+  von seiner Seite stammt vom 25.12.2026, 12:33, aus dem Build davor.
+- *Vorhersagen:* 93 bestätigt, 158 ohne Gelegenheit, 24 nicht im gespielten Build, 7 mit FAIL. Kein FAIL widerlegt eine Regel:
+  - `exception-none`: `ReportedDamage` im Build f22a744f8, seit A1582 behoben. Die Überläufe in `DotPlanner.WatchArrival` stehen in den folgenden Builds bis zur Behebung in A1596; ab 1bee2cfeb keine Ausnahme.
+  - `series-revisions-head`, `crucible-revisions-head`: Der Kopf wurde vor dem Einloggen geschrieben, dort ist die Spielversion noch nicht lesbar (Konzept 13); sie wird bei der ersten Messung nachgelesen.
+  - `stretched-area-defense-spares-large-hits`: Biora mit 41 % am 31.12.2026. Die Halte-Notiz bleibt einen GCD stehen; sie fiel im ersten Augenblick, in dem die Größe noch nicht gelesen war. Vollkommener Ablass
+    und Linderung waren in Abklingzeit, es ging nichts verloren.
+  - `barrier-share-read-after-its-fall`: Todesurteil am 29.12.2026, 16:04:02. Der Tank trug 2 % Barriere, die in derselben Zehntelsekunde ein anderer Treffer aufbrauchte. Der Anteil rundet auf null, der gespeicherte
+    Wert blieb bei 80 %.
+  - `out-of-combat-heal-line-form`, `party-reported-death-seen`: neue Form der Zeile und ein Tod außerhalb der eigenen Gruppe; kein Fehlverhalten.
+- *Stopp-Regel:* sieben Wahlen. An den sieben Mitschnitten bestätigt sich die Rechnung aus A1686: 23 von 24 Wirken mit genug Rest gestoppt, keines von neun mit zu wenig. Atemsequenz (#39003, #39004) des
+  S-Rang-Gegners Atticus wählte RSR zweimal, beide Male bevor das Wirken als schädlich gelernt war: Gegen Schlaf war der Gegner immun, das zweite Mal wirkte schon Blendga, und Sanctga ging nicht hinaus. Ein Stopp
+  nach dem Lernen fehlt weiter (TODO).
+- *Schadensjobs:* leere GCDs beim Maschinisten 0,9 und 1,0 %, Schnitter 0, Beschwörer in Hells' Kier 1,2 %, in Vault Oneiron 3,1 und 14,0 %. Die 14 % sind zwei Lücken, in denen er lief (drei abgebrochene Ruinga)
+  und zeitweise kein Ziel in Reichweite war; ein Sofortzauber stand nicht bereit. Fähigkeiten mit langer Abklingzeit höchstens 15 s verspätet über einen Kampf von 583 s.
+- *Leerlauf des Weißmagiers:* 16 Lücken über 2 s ohne GCD; die 9 und 10 s vom 31.12.2026 (16:02:51 und 16:03:37) liegen im 10-s-Wirken „Versuchung“ der Rubinprinzessin; das Spiel lehnte
+  Angriffe in diesem Zustand ab (Meldung 579). 178 durch eigenes Gehen abgebrochene Zauber kosteten
+  88 s von 13.930 s Kampf (0,6 %).
+- *Gelernte Tabellen:* 75 Dateien gegen den Stand vom 25.12.2026: nichts weggefallen, kein Wert gesenkt, 9 neue Flächen, 7 neue Tankbuster, 45 neue schädliche Wirken. Die neuen und geänderten Flächen- und Tankbusterwerte
+  sind am Mitschnitt gegengelesen, soweit das Wirken darin steht. Wo der Treffer dort viel kleiner ist (Arm-Hammer 5 % gegen 41 %), hatte eine Barriere ihn geschluckt, und die Spur nennt ihren Anteil.
+  Die Werte aus Kämpfen vom 31.12.2026 sind ohne Mitschnitt nicht gegengelesen. `BestiaryTrace.log` enthält acht Zeilen (Bestiarium geöffnet und geschlossen), kein Befund.
+- *Heilzauber auf die Vorausschau:* 178 von 993 Zeilen nennen eine Vorausschau über der Schwelle. Die 53 Regena passen zur Pflege des Tanks im Pull, die Flächenheilungen zu mehr als zwei Mitgliedern unter der
+  Einzelschwelle oder einem angekündigten Treffer; je Zeile ist der Grund nicht zugeordnet, weil die Spur ihn nicht nennt.
+- *Wartende TODO-Punkte:* Keine Zeile zu Todeswand, Treffer ohne Objekt, Limit Break eines Magiers von Hand, PvP oder Crucible; sie warten weiter.
+- *Fehler im Vorgehen:* Eine Werkzeugausgabe zeigte unmaskierte Spielernamen; im Repository steht keiner.
+- *Prüfgrad:* Laufzeitbeobachtung bis Build 4753f6ab9.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -44725,3 +45948,9 @@ geben den Stand vom 14.10.2026 wieder.
 | C301 | RSR zündet Gleißender Schein frühestens rund 12 s nach dem eines anderen (Konzept 12, A1579) | Widerrufen in A1581: Der Code gab bei höchstens 5 s Restzeit frei, also ab rund 15 s; seit A1581 erst nach dem Ablauf | A1581 |
 | C302 | Nach dem Doppeltreffer vom 22.12.2026, 14:36:56, stand die Gruppe bei 69 % (A1397; Konzept 08: „ohne Minderung“) | Widerrufen in A1587: 69 % war die Gesundheit eines einzelnen Heilziels 0,9 s danach, und Vollkommener Ablass lag seit 4,2 s | A1587 |
 | C303 | Benediktion wäre beim Tod des Tanks am 13.12.2026 nur bis etwa 53,43 rechtzeitig gewesen; ob der Heiler weben konnte, ist unbelegt (A1099, Konzept 07) | Widerrufen in A1588: Der Schaden wurde 0,49 s nach der Trefferzeile abgezogen, 0,27 s nach der Heilung des um 53,65 gedrückten Tetragrammaton; eine Benediktion in diesem Moment hätte den Tank gehalten | A1588 |
+| C304 | A1598 und Konzept 24, „Speicher“ (Stand 0082529d2): Der Speicher der Fensterschriften „wächst nicht mit der Spielzeit; es ist ein Sockel, kein Leck“ | Widerrufen in A1600: nur am Quelltext hergeleitet, nicht gemessen; Upstream nennt die Stelle ein Leck und berichtet von steigendem Verbrauch. Damit entfällt das zweite Argument gegen RSR als Ursache des Einfrierens; das erste (so seit dem 14.12.2026) bleibt. |
+| C305 | Die Arznei gewinnt an früherer Stelle der Kette nichts, was zählt: 30 s decken das 20-s-Fenster auch einige Einwebungen später (A497) | Widerrufen in A1625: Sie decken nur den Rest des Fensters; die GCDs davor bleiben ohne Tinktur, und die Zeit am Ende liegt außerhalb der Verstärker. |
+| C306 | Bewegung spielt für die Wiederbelebung mit Spontaneität keine Rolle; Verraise geht mit zurückgelegtem Swiftcast auch im Laufen (Konzept 11) | Widerrufen in A1628 und A1630: RSR fragte die Wiederbelebung vor dem Druck mit ihrer Wirkzeit, und die Frage scheiterte im Laufen; Verraise verlangte Dualcast. |
+| C307 | Holmgang, Living Dead, Hallowed Ground und Superbolide fangen einen Treffer ab, den das Spiel schon gemeldet hat (A617, Konzept 09) | Widerrufen in A1638: An sechs Treffern gemessen, lassen Heiliger Boden und Meteoritenfall ihn durch; Holmgang hält ihn (zwei Treffer), Totenerweckung nach ihrem Wirktext |
+| C308 | Steht die Uhr des Addersgall bei drei Stapeln, ist es richtig, dass nichts ausgegeben wird (A203) | Widerrufen in A1650: Die Uhr steht, und jede Sekunde an der Kappe verschiebt alle weiteren Stapel |
+| C309 | Quelling Wave entfernt Needles Out 5145, weil es ein positiver Zustand ist (A588, Konzept 03) | Widerrufen in A1679: Die Spalte des Statusblatts, die bannbare Vorteile nennt, steht dort auf nein, und BossModReborns Modul zum selben Kampf führt nur Blaze Spikes als zu bannen |

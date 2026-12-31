@@ -61,6 +61,7 @@ public static partial class Watcher
 		hit.Then(taken =>
 		{
 			TankSwapWatch.RaiseHardestShare(tankbusterId, hitShare + taken.Share);
+			TankSwapWatch.AddAbsorbedToLeastShare(tankbusterId, hitShare, taken.Share);
 			if (others)
 			{
 				HitSeries.AddAbsorbed(actionId, taken.Share * scale);

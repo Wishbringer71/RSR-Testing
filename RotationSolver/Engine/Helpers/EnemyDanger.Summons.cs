@@ -33,7 +33,7 @@ internal static partial class EnemyDanger
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (_fightBegan == DateTime.MinValue)
 		{
 			_fightBegan = now;

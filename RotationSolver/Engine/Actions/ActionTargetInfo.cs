@@ -141,6 +141,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 
 		AddOtherSide(validTargets, skipStatusProvideCheck, skipTargetStatusNeedCheck, type, targetOverride, targetFilter);
 		AddSpikedTargets(validTargets, skipStatusProvideCheck, skipTargetStatusNeedCheck, targetFilter);
+		AddInvincibleTargets(validTargets, skipStatusProvideCheck, skipTargetStatusNeedCheck, targetFilter);
 		LeaveParrying(validTargets);
 
 		PreferMortalTargets(validTargets);
@@ -355,7 +356,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 			// Concept 03, "Gegner mit Stacheln": an enemy left alone for its spikes is not in the hostile list; an action
 			// they do not turn back still reaches it, and one they do leaves an enemy of the list alone (A1335).
 			return tar.GameObjectId == Player.Object.GameObjectId
-				|| ((DataCenter.AllHostileTargetIds.Contains(tar.GameObjectId) || DataCenter.SpikedHostiles.Contains(tar)) && !TurnedBackBy(tar));
+				|| ((DataCenter.AllHostileTargetIds.Contains(tar.GameObjectId) || DataCenter.SpikedHostiles.Contains(tar) || OpensInvincible(tar)) && !TurnedBackBy(tar));
 		}
 		else
 		{
@@ -399,7 +400,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 
 	private readonly bool CheckStatus(IBattleChara battleChara, bool skipStatusProvideCheck, bool skipTargetStatusNeedCheck)
 	{
-		if (battleChara == null)
+		if (battleChara == null || !FindsBenefit(battleChara, skipTargetStatusNeedCheck))
 		{
 			return false;
 		}
@@ -653,7 +654,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 			}
 			if (range >= 20) // Range
 			{
-				if (battleChara.HasStatus(false, StatusID.EnergyField))
+				if (EnergyFieldDeflects(battleChara))
 				{
 					return false;
 				}

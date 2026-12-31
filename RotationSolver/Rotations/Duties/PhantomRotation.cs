@@ -383,7 +383,8 @@ public partial class DutyRotation
 	static partial void ModifyOccultDispelPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => TimeMageLevel >= 4;
-		setting.CanTarget = tar => tar.HasStatus(false, StatusHelper.PhantomDispellable);
+		setting.RemovesBenefit = true;
+		setting.LiftsInvulnerability = true; // 10 of 10 casts opened the Guardian Knight (A1677)
 	}
 
 	/// <summary>

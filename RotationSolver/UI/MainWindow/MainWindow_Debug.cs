@@ -493,7 +493,7 @@ public partial class MainWindow
 				? $"{lastShare * 100f:F0}%"
 				: "--";
 			ImGui.Text($"Area mitigation last withheld: {skippedName} at {measuredShare},"
-				+ $" {(DateTime.Now - newestAt).TotalSeconds:F0}s ago");
+				+ $" {(DateTime.UtcNow - newestAt).TotalSeconds:F0}s ago");
 		}
 		ImGui.Text($"CurrentRotation: {DataCenter.CurrentRotation}");
 		ImGui.Text($"Job: {DataCenter.Job}");

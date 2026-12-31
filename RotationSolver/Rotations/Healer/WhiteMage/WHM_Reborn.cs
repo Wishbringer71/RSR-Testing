@@ -12,15 +12,16 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	[RotationConfig(CombatType.PvE, Name = "Limit Liturgy Of The Bell to multihit party stacks")]
 	public bool MultiHitRestrict { get; set; } = false;
 
-	// Concept 08, "Glockenspiel": beside the stacks, the bell also goes before a hit
-	// the measured size says would put a member in danger, and into an attack that hits in a series without a marker.
+	// Concept 08, "Glockenspiel": beside the stacks, the limited bell also goes before a hit
+	// the measured size says would put a member in danger. Into an attack that hits in a series without a marker it goes
+	// with or without the limit: no area defence is called for most series (A1606).
 	[RotationConfig(CombatType.PvE, Name = "Also before a hit that would put a party member in danger", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: the bell also goes before an announced area hit that would leave an unprotected "
 			+ "member in danger, after the abilities that lessen the hit.\nThe next multihit stack in three "
 			+ "minutes then goes without it.")]
 	public bool LiturgyBeforeDanger { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
+	[RotationConfig(CombatType.PvE, Name = "Liturgy of the Bell into an enemy attack that hits in a series",
 		Tooltip = "In a fight: the bell also goes at the first hit of an attack learned to hit the party several "
 			+ "times in a row, healing after each hit.\nWith \"Keep the party heal tools out of a light hit series\", "
 			+ "only if its remaining damage drops the party below the area ability threshold.")]
@@ -28,7 +29,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Press Liturgy of the Bell a second time when the party needs an area heal",
 		Tooltip = "In a fight: once the party is below your area-heal thresholds, Liturgy of the Bell is pressed "
-			+ "again, healing with every stack left at once, before Asylum.\nOff: the stacks heal only when the "
+			+ "again, healing with every stack left at once, before Asylum.\nIt waits while more hits of a series are to "
+			+ "come, unless a member is about to fall.\nOff: the stacks heal only when the "
 			+ "bell runs out.")]
 	public bool LiturgySecondPress { get; set; } = true;
 
@@ -109,7 +111,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	// On by default: a Benediction spent on a member the heals would have kept alive is missing for the next hit
 	// that would kill. Whoever wants the upstream behaviour back turns it off.
 	[RotationConfig(CombatType.PvE, Name = "Benediction only as the last resort",
-		Tooltip = "In a fight: Benediction only for a member the next hit would leave near death; Tetragrammaton first where it covers.\n"
+		Tooltip = "In a fight: only when the next hit leaves a member near death or a heal figure runs late; Tetragrammaton first where it covers.\n"
 			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool BenedictionNeedsThreat { get; set; } = true;
 
@@ -142,7 +144,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Hold Holy while a tank carries The Blackest Night",
 		Tooltip = "In a fight: on a group pull, Holy waits while a tank carries The Blackest Night, so the hits "
-			+ "break it and he gets his mana back.\nOnly while stun headroom is left.")]
+			+ "break it and he gets his mana back.\nOnly while stun headroom is left, and not while a member is about to fall.")]
 	public bool HoldHolyForBlackestNight { get; set; } = true;
 
 	[Range(2, 8, ConfigUnitType.None, 1)]
@@ -155,8 +157,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	// replacement guarantee: the held GCDs go to DoTs and then Glare (A178).
 	[RotationConfig(CombatType.PvE, Name = "Hold Holy while the pack is slowed",
 		Tooltip = "In a fight: Holy waits while the pack is already slowed, typically by the tank's Arm's "
-			+ "Length, so its stun is there once the Slow runs out.\nIt goes as soon as anyone would die in the "
-			+ "GCD it costs.\nOff: Holy goes into the slowed pack.")]
+			+ "Length, so its stun is there once the Slow runs out.\nIt goes at once when the pack would not live "
+			+ "to be stunned after it, or anyone would die in the GCD it costs.\nOff: Holy goes into the slowed pack.")]
 	public bool HoldHolyWhilePackSlowed { get; set; } = true;
 
 	[Range(2, 8, ConfigUnitType.None, 1)]
@@ -217,7 +219,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 				return act;
 			}
 
-			if (DivineBenisonPvE.CanUse(out act))
+			if (DivineBenisonPvE.CanUse(out act, targetOverride: TargetType.Tank))
 			{
 				return act;
 			}
@@ -231,21 +233,22 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? act)
 	{
-		var useLastThinAirCharge = ThinAirLastChargeUsage == ThinAirUsageStrategy.UseAllCharges || (ThinAirLastChargeUsage == ThinAirUsageStrategy.ReserveLastChargeForRaise && nextGCD == RaisePvE);
-		if (((nextGCD is IBaseAction action && action.Info.MPNeed >= ThinAirNeed && (!ThinAirOnMpPressureOnly || UnderMpPressure) && IActionHelper.IsLastActionGCD()) || ((MergedStatus.HasFlag(AutoStatus.Raise) || (nextGCD == RaisePvE)) && IActionHelper.IsLastActionGCD())) &&
+		// For a raise only where one follows: a charge at every death went into the next attack while Swiftcast recast (A1603).
+		var raiseNext = nextGCD == RaisePvE || (MergedStatus.HasFlag(AutoStatus.Raise) && RaiseFollows);
+		var useLastThinAirCharge = ThinAirLastChargeUsage == ThinAirUsageStrategy.UseAllCharges || (ThinAirLastChargeUsage == ThinAirUsageStrategy.ReserveLastChargeForRaise && raiseNext);
+		var forRaise = raiseNext && ThinAirAheadOfRaise(nextGCD);
+		if (((nextGCD is IBaseAction action && action != RaisePvE && action.Info.MPNeed >= ThinAirNeed && (!ThinAirOnMpPressureOnly || UnderMpPressure) && IActionHelper.IsLastActionGCD()) || forRaise) &&
 			ThinAirPvE.CanUse(out act, usedUp: useLastThinAirCharge))
 		{
+			if (forRaise)
+			{
+				DefenseTrace.Decision($"ahead of the raise, {CurrentMp} MP", act);
+			}
+
 			return true;
 		}
 
 		if (StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.DivineGrace) && DivineCaressPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		// The tincture when Presence of Mind is about to go, whenever it is usable and at hand; where is "Tincture usage"
-		// alone (A500) - the rotation's own switch asked it a second time.
-		if (InCombat && ((IsBurst && !PresenceOfMindPvE.Cooldown.IsCoolingDown) || HasPresenceOfMind) && UseBurstMedicine(out act))
 		{
 			return true;
 		}
@@ -264,16 +267,6 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
 	{
-		// The bell into a series already hitting, or just before its first hit when a cast announces it: every further
-		// hit of it triggers the bell (A349, A365).
-		// Only into a series heavy enough to take the party under the area threshold (concept 08, "Die Menge der Serie").
-		if (MultiHitRestrict && LiturgyOnSeries && LiturgyTriggersLeft > 0
-			&& LiturgyOfTheBellPvE.CanUse(out act, skipAoeCheck: true) && HitSeries.CallsForPartyHeal(out var why))
-		{
-			DefenseTrace.Decision($"bell into a hit series, {why}", act);
-			return true;
-		}
-
 		if (UseDivine && DivineCaressPvE.CanUse(out act))
 		{
 			return true;
@@ -365,7 +358,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		// Concept 08: the rest of the bell's stacks pays only while the party lacks that much - read here by the area-heal
 		// path opening at the player's thresholds -, and after a hit that drops the
 		// party it heals at once instead of when the bell runs out. A free oGCD heal ahead of the ones that cost.
-		if (LiturgySecondPress && LiturgyOfTheBellPvE_28509.CanUse(out act, skipAoeCheck: true))
+		if (LiturgySecondPress && LiturgyOfTheBellPvE_28509.CanUse(out act, skipAoeCheck: true) && !SecondPressWaits())
 		{
 			return true;
 		}
@@ -397,6 +390,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 				case LastResortChoice.Cheaper when TetragrammatonPvE.CanUse(out act, usedUp: true):
 					return true;
 			}
+		}
+
+		if (BenedictionNeedsThreat && LastResortOnFigure(BenedictionPvE, out act))
+		{
+			return true;
 		}
 
 		if (IsLastAction(ActionID.BenedictionPvE))
@@ -612,8 +610,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		if (AfflatusMiseryPvE.EnoughLevel && UseLilyWhenFull && (!IsInHighEndDuty || !UseOpenerHighEnd || (IsInHighEndDuty && UseOpenerHighEnd && !CombatElapsedLessGCD(13))) && (liliesNearlyFull || liliesFullNoBlood) && AfflatusMiseryPvE.EnoughLevel && BloodLily < 3)
 		{
-			// After an announced raidwide, not before it, unless a lily would be lost first (A292).
-			if (!HealForResourceWaitsForAreaHit(liliesFullNoBlood && LilyAfterGCD(1)))
+			// After an announced raidwide, not before it (A292). No lily is lost meanwhile: at three the clock stands still (A1650).
+			if (!HealForResourceWaitsForAreaHit(false))
 			{
 				if (AfflatusRapturePvE.CanUse(out act, skipAoeCheck: true))
 				{

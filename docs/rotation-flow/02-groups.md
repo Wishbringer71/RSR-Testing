@@ -35,7 +35,8 @@ flowchart TD
 
 1. **Raise-Kurzschluss ganz oben.** `SwiftRaisePending` ist je Datei privat und gleichlautend definiert, weil
    `SwiftLogic` eine Einstellung jeder Rotation ist; jeder Heiler prüft ihn zusätzlich in `HealSingleGCD` und
-   `HealAreaGCD`. Der einzige Zweig, der die Methode verlässt, bevor irgendeine Rotationsentscheidung fällt.
+   `HealAreaGCD`. Ausgenommen ist eine Sofort-Heilung für ein kritisches Mitglied (Konzept 11, „Die Regel“, *Läuft
+   Spontaneität schon*). Der einzige Zweig, der die Methode verlässt, bevor irgendeine Rotationsentscheidung fällt.
 2. **Filler ist immer eine Level-Kette** (Glare/Malefic/Dosis/Broil).
 3. **`CanHealSingleSpell`/`CanHealAreaSpell`** lesen dieselbe Methode, `base && GcdHealsAllowed(GCDHeal)`: Mit
    „Use GCDs to heal" aus gehen GCD-Heilungen, wenn kein anderer Heiler lebt oder ein Mitglied in der kritischen Klasse
@@ -60,9 +61,12 @@ flowchart TD
 Zu den Zeilen:
 - *Kurzschluss:* Jeder Heiler hat den einen, Raise mit Swiftcast; über das Hartwirken entscheidet allein der zentrale
   Pfad (Konzept 11, „`HardCastRaiseType`“). Der Gelehrte hat einen zweiten: Unter seiner MP-Schwelle („Minimum MP before
-  prioritizing emergency healing and rezzing“, ab Werk 2000) greift er nicht mehr an, und der GCD geht an die Heilung
-  und Wiederbelebung der Basis. Im Kampf: Bei einem Beinahe-Wipe wirkt er keinen Broil, der das MP für die nächste
-  Wiederbelebung kostete.
+  prioritizing emergency healing and rezzing“, ab Werk 2400, der Preis einer Wiederbelebung) greift er in der Gruppe nicht
+  mehr an, und der GCD geht an die Heilung und Wiederbelebung der Basis; Seraphism wartet dann nicht mehr auf Seraph. Im
+  Kampf: Bei einem Beinahe-Wipe wirkt er keinen Broil, der das MP für die nächste Wiederbelebung kostete. Mit der
+  Manarücklage aller Rezzer (Konzept 11, „Das Mana für die Wiederbelebung“, ab Werk an) hören seine Angriffe schon 2400 MP
+  plus ihren Preis vorher auf; die Schwelle trägt nur noch, wenn sie aus ist. Allein greift er weiter an: Es gibt niemanden
+  wiederzubeleben, und ohne Angriff stünde der Kampf.
 - *Reihenfolge der Angriffe:* Weißmagier, Astrologe und Weiser prüfen erst den Flächenangriff, dann den DoT, dann den
   Filler. Der Gelehrte prüft je Stufe erst den DoT, und zwar nur, solange weniger Gegner nahe stehen, als Art of War
   braucht, um ihn aufzuwiegen (`GetAoWBreakevenTargets`, verschoben um „Number of fewer mobs required to favor AoW spam
@@ -128,8 +132,10 @@ sich einer Gruppe nähert oder sie bindet (`TankApproachingMobGroup`: genug Gegn
 Zählvorgabe wie beim Weißmagier-Regen, seine Vorgabe „gleiche bedingungen wie bei whm hot“ –, nicht in Prüfungen und
 Raids), und erneuert sie, sobald der Status fehlt oder innerhalb der Auffrischfrist endet. Eine verbrauchte Barriere
 nimmt das Spiel vom Ziel; dieselbe Prüfung erneuert deshalb bei Ablauf wie bei Verbrauch. Nur die Aktion ist je Job
-verschieden. Die Regel gibt nie das MP aus, das die eigene Wiederbelebung braucht (Wirkkosten beider Aktionen aus den
-Aktionsdaten) — meine Ableitung aus seiner Vorgabe, Swiftcast für Wiederbelebungen zu halten: Die Pflege ist vorbeugend;
+verschieden. Sie gilt auch vor dem Kampfbeginn: Die Sperre für Heilungen außerhalb des Kampfes (Konzept 07, „Heilung außerhalb des Kampfes“) lässt
+genau diese Aktion durch, solange die Pflege sie verlangt (A1651). Die Regel gibt nie das MP aus, das die eigene Wiederbelebung braucht: Nach der Pflege bleibt die Rücklage aus Konzept 11,
+„Das Mana für die Wiederbelebung“, also ihr Preis oder „Don't raise below this MP“, wo das höher steht. Dieselbe Rücklage hält
+die Schadens-GCDs danach; beide zusammen lassen den Preis der Wiederbelebung stehen — meine Ableitung aus seiner Vorgabe, Swiftcast für Wiederbelebungen zu halten: Die Pflege ist vorbeugend;
 fällt sie aus, heilen die übrigen Pfade den Treffer, wenn er kommt. Ein Toter, den der Heiler mangels MP nicht aufheben
 kann, fehlt dagegen sicher für den Rest des Kampfes, mit seinem Schaden und seiner Heilung.
 
@@ -138,7 +144,19 @@ kann, fehlt dagegen sicher für den Rest des Kampfes, mit seinem Schaden und sei
 | Weißmagier | Regen, auch im Countdown | „Keep Regen on the tank through a pull", über die gemeinsame Regel |
 | Astrologe | Aspected Benefic | „Keep Aspected Benefic on the tank through a pull", über die gemeinsame Regel |
 | Weiser | Eukrasia + Eukrasian Diagnosis, beide sofort | „Keep Eukrasian Diagnosis on the tank through a pull", ab Werk **an** (A251: Er hat die Erneuerung bei Ablauf und Verfall ausdrücklich verlangt, Wortlaut unter „Seine Angaben zur Pflege“). Rang in der Eukrasia-Wahl: nach Flächen- und Einzelabwehr, vor den DoTs. Nicht gelegt, solange der Tank Galvanize oder Eukrasian Prognosis trägt (laut Wirktext nicht stapelbar): Der Tank trägt dann schon eine Barriere, und die Pflege hält eine, nicht die größte. Die Einzelabwehr dagegen sperrt nur Eukrasian Diagnosis und Galvanize (Upstream) und legt über eine Eukrasian Prognosis hinweg — richtig, weil die neuere Barriere des Weisen die ältere ganz ersetzt (Wiki „Eukrasian Diagnosis", Community-Quelle, nicht offiziell) und die der Diagnose größer ist (Heilung 300 × 180 % gegen 100 × 320–360 %, Job-Guide); vor einem Tankbuster ist das Zugewinn, kein verschenkter GCD. Keine Gesundheitsuntergrenze: Anders als Regen ist Eukrasian Diagnosis selbst der beste Sofort-GCD im Notfall. Außerhalb des Kampfs erst, wenn ein Gegner in Reichweite des Weisen ist — sonst nimmt die bestehende Eukrasia-Bereinigung den Status wieder ab. |
-| Gelehrter | kein Sofortschild (Adloquium 2 s Wirkzeit; Manifestation erst unter Seraphism, also erst im Kampf) | nicht gebaut: Stehenbleiben erst am Ende des Wall-to-Wall (seine Präzisierung). Sein Vorschlag Aetherpact/Fey Union als Vorab-HoT ist geprüft und nicht gebaut (A283): Aetherpact ist ein sofortiger oGCD, beim ersten Schaden kostet er im Pull keinen GCD, anders als Regen und Aspected Benefic, deren Vorab-Wirkung genau den GCD spart; vorab gewirkt verbraucht Fey Union je Takt 10 Feenäther an einem vollen Tank (Job-Guide: „Faerie Gauge is depleted by 10 periodically while HP is restored.“), während die Fee ohnehin mit Embrace auf Schaden antwortet. Weitere Gegenargumente: Jede andere Feenaktion (Whispering Dawn, Fey Illumination, Fey Blessing) beendet die Verbindung; Nachschub an Feenäther gibt es nur über Aetherflow-Aktionen, je +10. Die 30-y-Grenze zählt nicht, der Heiler folgt dem Tank (sein Hinweis). Ob die Fee während Fey Union Embrace aussetzt, ist nicht belegt. Er kollidiert zudem mit zwei bestehenden Einstellungstexten („Remove Aetherpact if … above 90 %", „Do not start Aetherpact if … above 80 %"), deren Zweck genau dieser Verbrauch an einem gesunden Ziel ist. |
+| Gelehrter | kein Sofortschild (Adloquium 2 s Wirkzeit; Manifestation erst unter Seraphism, also erst im Kampf) | nicht gebaut: Sein Kriterium ist das Wirken im Laufen, und Adloquium geht nur im Stehen; am Ende des Wall-to-Wall, wo der Gelehrte steht, kostete jede Erneuerung einen Flächen-GCD wie beim Weisen, aber 900 statt 800 MP und ohne Addersting, der einen Teil zurückgibt, und Heilung ohne GCD hat er dort genug (Lustrate, Sacred Soil, Excogitation, Fee). *Whispering Dawn als Vorab-HoT* (oGCD, Gruppen-HoT 21 s, 60 s Abklingzeit) ist geprüft und nicht gebaut: Es kostet auch beim ersten Schaden keinen GCD, vorab spart es also nichts; vor dem ersten Treffer heilen seine Ticks einen vollen Tank, und im Pull fehlt es dann 60 s, wenn er sinkt. RSR wirkt es, sobald jemand Heilung braucht, vor jeder GCD-Heilung. Sein Vorschlag Aetherpact/Fey Union als Vorab-HoT ist geprüft und nicht gebaut (A283): Aetherpact ist ein sofortiger oGCD, beim ersten Schaden kostet er im Pull keinen GCD, anders als Regen und Aspected Benefic, deren Vorab-Wirkung genau den GCD spart; vorab gewirkt verbraucht Fey Union je Takt 10 Feenäther an einem vollen Tank (Job-Guide: „Faerie Gauge is depleted by 10 periodically while HP is restored.“), während die Fee ohnehin mit Embrace auf Schaden antwortet. Weitere Gegenargumente: Jede andere Feenaktion (Whispering Dawn, Fey Illumination, Fey Blessing) beendet die Verbindung; Nachschub an Feenäther gibt es nur über Aetherflow-Aktionen, je +10. Die 30-y-Grenze zählt nicht, der Heiler folgt dem Tank (sein Hinweis). Ob die Fee während Fey Union Embrace aussetzt, ist nicht belegt. Er kollidiert zudem mit zwei bestehenden Einstellungstexten („Remove Aetherpact if … above 90 %", „Do not start Aetherpact if … above 80 %"), deren Zweck genau dieser Verbrauch an einem gesunden Ziel ist. |
+
+#### Lagen: kein Tank, zwei Tanks, NPC-Tank
+
+- *Kein Tank lebt oder keiner ist in der Gruppe:* Die Pflege ruht. Sie bereitet den vor, der ein Rudel sammelt; ohne Tank
+  verteilen sich die Gegner auf mehrere Mitglieder, und jeder Schlag bringt eines davon rasch unter die Heilschwelle.
+  Dort heilt der GCD, den die Pflege vorab ausgäbe, sofort und den Richtigen.
+- *Zwei Tanks* (Kreszentia, Schatzkarten, Tiefe Gewölbe): Es zählt der mit Haltung, um ihn werden die Gegner gezählt und auf ihn geht
+  die Pflege (`DataCenter.PartyTank`). Tragen beide oder keiner eine, der erste der Gruppenliste. Erreicht der Heiler ihn
+  nicht, ruht sie, statt auf den Tank ohne Rudel zu gehen. *Preis:* Tragen beide Haltung und sammelt der zweite, steht die
+  Pflege auf dem falschen; die Heilschwellen gelten für beide.
+- *NPC-Tank* (Gemeinschaft, Trust): Die Rolle kommt aus der Gruppenliste und gilt für NPCs wie für Spieler; ohne erkannte Haltung
+  trägt der zweite Teil der Regel. Er sammelt kleinere Gruppen; unter der eingestellten Gegnerzahl ruht die Pflege.
 
 #### Was die Erneuerung im Kampf kostet
 
@@ -156,7 +174,10 @@ MP-Preis an.
   die Barriere bricht am häufigsten, und jede Erneuerung verdrängt einen Schadens-GCD: Dyskrasia II (Fläche um den
   Weisen, 170 Potenz je Gegner, dazu 170 Heilung auf das Kardion-Ziel, Wirktext) oder Dosis III. Der Tank bekommt eine
   Barriere von 540 (300 × 180 %) und 300 Heilung statt 170 Heilung; die Gruppe verliert je Erneuerung einen
-  Flächenschaden, und der Pull dauert länger. Die Barriere bricht nur, wenn der Tank ihren Wert an Schaden genommen
+  Flächenschaden, und der Pull dauert länger. Jede ganz aufgezehrte Barriere gibt dafür einen Addersting, und Toxikon II
+  (380 am ersten Ziel, 190 an jedem weiteren) ersetzt ein Dyskrasia II: Bei drei Gegnern kostet die Erneuerung 510 und
+  bringt 250 zurück, bei fünf 850 gegen 290, bei acht 1360 gegen 350 (Konzept 01, „Toxikon, wo es mehr bringt als der
+  Füllzauber“). Netto bleiben bei drei Gegnern 260 Potenz für eine Barriere von 540. Die Barriere bricht nur, wenn der Tank ihren Wert an Schaden genommen
   hat: Die Erneuerung folgt gemessenem Schaden, nicht einer Annahme. Wie lange das geht, begrenzt die MP-Reserve für
   die Wiederbelebung.
 
@@ -235,7 +256,9 @@ flowchart TD
 2. **Ranged-Pull-Fallback am Ende von `GeneralGCD`**, direkt vor `base`, nur
    durch das eigene `CanUse` gegated: Tomahawk (WAR), Lightning Shot (GNB),
    Shield Lob (PLD), Unmend (DRK). Vier strukturgleiche Zeilen.
-3. **Flächen-Combo ab zwei Gegnern**: `AoeCount = 2` für Overpower, Unleash, Total Eclipse und Demon Slice, bei
+3. **Flächen-Combo ab zwei Gegnern, wo der Tank Gegner für andere hält** (eigene Haltung, ein weiteres Mitglied in der
+   Gruppe); allein oder ohne Haltung ab der Zahl, bei der sie je GCD mindestens so viel bringt wie die Einzelziel-Combo
+   („Allein und ohne Haltung: die Flächen-Combo nach ihrem Schaden“): `AoeCount = 2` für Overpower, Unleash, Total Eclipse und Demon Slice, bei
    allen vier ausdrücklich gesetzt (allgemeine Voreinstellung 3); je Aktion einstellbar über „Targets needed to use
    this action“. Die Zahl ist eine Sicherheitsregel mit Preis:
    - *Nutzen:* Jeder Füll-GCD trifft beide Gegner, und die Flächen-Aktionen tragen laut Wirktext zusätzliche
@@ -244,12 +267,22 @@ flowchart TD
      ihn). Weil die Ausgaben unter ihrer Lohn-Schwelle auf dem Ziel bleiben
      („Ausgaben in der Fläche erst, wo sie mindestens so viel bringen“), ist die Combo bei zwei und drei Gegnern die
      GCD-Quelle für Feindseligkeit am zweiten Gegner.
-   - *Preis gegen genau zwei Gegner*, Potenz je Füll-GCD nach den Wirktexten, Leisten und Folgeaktionen ungerechnet:
-     Krieger 250 statt 360 (Overpower 110 und Mythril Tempest 140 je Gegner gegen Heavy Swing 240, Maim 340, Storm's
-     Path 500), Dunkelritter 280 statt 387 (Unleash 120, Stalwart Soul 160 gegen Hard Slash 300, Syphon Strike 380,
-     Souleater 480), Revolverklinge 260 statt 380 (Demon Slice 100, Demon Slaughter 160 gegen Keen Edge 300, Brutal
-     Shell 380, Solid Barrel 460), Paladin 340 gegen 337 (Total Eclipse 120, Prominence 220 gegen Fast Blade 220, Riot
-     Blade 330, Royal Authority 460; die Atonement-Kette, die nur aus Royal Authority entsteht, ungerechnet).
+   - *Preis gegen genau zwei Gegner*, Potenz je Füll-GCD, Fläche gegen Einzelziel, Leisten ungerechnet. Unter Stufe 84
+     zahlt ihn nur der Krieger mit 10 Potenz, darüber wächst er mit den Merkmalen der Stufen 84 und 94, die nur die Einzelziel-Combo stärken:
+
+     | Tank | ab 94 | 84 bis 93 | darunter, mit beiden Schritten der Flächen-Combo |
+     |---|---|---|---|
+     | Krieger | 250 gegen 360 | 250 gegen 313 | 250 gegen 260 |
+     | Dunkelritter | 280 gegen 387 | 260 gegen 267 | 260 gegen 237 |
+     | Revolverklinge | 260 gegen 380 | 260 gegen 287 | 260 gegen 237 |
+     | Paladin, mit der Atonement-Kette (ab Stufe 76) | 340 gegen 418 | 340 gegen 360 | 340 gegen 318, ohne sie 340 gegen 257 |
+
+     Summanden ab 94: Overpower 110 und Mythril Tempest 140 gegen Heavy Swing 240, Maim 340, Storm's Path 500; Unleash
+     120 und Stalwart Soul 160 gegen Hard Slash 300, Syphon Strike 380, Souleater 480; Demon Slice 100 und Demon
+     Slaughter 160 gegen Keen Edge 300, Brutal Shell 380, Solid Barrel 460; Total Eclipse 120 und Prominence 220 gegen
+     Fast Blade 220, Riot Blade 330, Royal Authority 460, Atonement 460, Supplication 500, Sepulchre 540 (Wirktexte,
+     Merkmalstexte der Stufen 84 und 94 in xivapi v2; die Combo-Potenzen unter Stufe 94 aus dem Community-Wiki
+     consolegameswiki, wörtlich gelesen 30.12.2026).
    - *Abweichung von der Referenz:* The Balance setzt die Flächen-Combo erst ab drei Zielen an (Warrior Basic Guide,
      Zusammenfassung der Zielzahlen: bei zwei oder weniger Zielen Storm's Eye und Storm's Path; Gunbreaker Basic Guide:
      Demon-Slaughter-Combo ab drei; beide Stand Patch 7.4, wörtlich gelesen 17.12.2026). Die Referenz rechnet auf
@@ -260,7 +293,7 @@ flowchart TD
      dort; sie bleibt aus den Gründen dieser Bilanz.
 4. **Kein Raise.** Die GCD-Heilung des Paladins steht unter „Wo die Gruppe auseinanderläuft“.
 5. **Reflexion in Flächen- und Einzelabwehr** nach der zentralen Regel für Gegner-Debuffs
-   (`ShouldSustainMitigationDebuff`), bei allen vier. Am Tankbuster wartet sie (`KeepsEnemyDebuffForRaidwide`, für jede Rolle), wenn
+   (`ShouldSustainMitigationDebuff`), bei allen vier. Am Tankbuster wartet sie (`KeepsPartyHelpForRaidwide`, für jede Rolle), wenn
    jeder Getroffene gedeckt ist und ein Raidwide nach ihrem Ende und vor ihrer neuen Bereitschaft
    angesagt ist; sie weicht bei Gefährdungsklasse 1 (Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“; A244).
 6. **Abtausch (Arm’s Length) im Pull für seine Verlangsamung, nie auf einen Boss** (`ArmsLengthSlowsPull`, A194, A236):
@@ -333,20 +366,23 @@ die Feindseligkeit („Identisch in allen vier").
 
 | Paar (Wirktext, Patch 7.5) | Lohnt ab |
 |---|---|
-| Krieger: Decimate 180 gegen Fell Cleave 580 | 4 |
+| Krieger: Decimate 180 gegen Fell Cleave 580 (ab Stufe 94) | 4 |
+| Krieger: Decimate 180 gegen Fell Cleave 520 (Stufe 60–93) | 3 |
 | Krieger: Chaotic Cyclone 200 gegen Inner Chaos 700 (beide kritisch direkt) | 4 |
 | Krieger: Orogeny 150 gegen Upheaval 420 | 3 |
-| Krieger: Chaotic Cyclone 200 (kritisch direkt) gegen Fell Cleave 580 (Stufe 72–79, vor Inner Chaos) | 2 |
-| Krieger: Steel Cyclone 160 gegen Fell Cleave 580 (Stufe 54–59) | 4 |
+| Krieger: Chaotic Cyclone 200 (kritisch direkt) gegen Fell Cleave 520 (Stufe 72–79, vor Inner Chaos) | 2 |
+| Krieger: Steel Cyclone 160 gegen Fell Cleave 520 (Stufe 54–59) | 4 |
 | Krieger: Steel Cyclone 160 gegen Inner Beast 330 (Stufe 45–53) | 3 |
-| Dunkelritter: Quietus 240 gegen Bloodspiller 600 | 3 |
+| Dunkelritter: Quietus 240 gegen Bloodspiller 600 (unter Stufe 94 200 gegen 500) | 3 |
 | Dunkelritter: Flood of Shadow 160 gegen Edge of Shadow 460 (darunter Flood/Edge of Darkness 100/300) | 3 |
 | Dunkelritter: Impalement 300 gegen Torcleaver 820 (der stärkste Schritt der Delirium-Combo) | 3 |
 
 Die Stufen der Krieger-Zeilen folgen dem Job-Guide: Inner Beast wird mit Stufe 54 zu Fell Cleave, Steel Cyclone mit 60
-zu Decimate, Chaotic Cyclone kommt mit 72, Inner Chaos mit 80. Zwischen 72 und 79 steht ein sicher kritischer
+zu Decimate, Chaotic Cyclone kommt mit 72, Inner Chaos mit 80; Fell Cleave steigt mit 94 von 520 auf 580. Der Code
+liest den Wirktext in der Fassung der eigenen, auch der angeglichenen Stufe (`ActionTooltip.Text`) und rechnet deshalb in
+jedem Stufenbereich mit den dort geltenden Zahlen. Zwischen 72 und 79 steht ein sicher kritischer
 Direkttreffer gegen einen gewöhnlichen Treffer. [Schätzung: Er bringt rund das 1,6- bis 1,75-Fache eines Durchschnittstreffers; bei zwei
-Gegnern genügt das 1,45-Fache (580 gegen 400).] Deshalb geht Chaotic Cyclone dort ab der Gegnerzahl der Aktion (ab Werk 2), ohne
+Gegnern genügt das 1,3-Fache (520 gegen 400).] Deshalb geht Chaotic Cyclone dort ab der Gegnerzahl der Aktion (ab Werk 2), ohne
 Vergleich der bloßen Potenz, und trifft dabei beide Gegner (A1427). Bereit ist die Aktion, sobald sich Decimate in sie verwandelt; Fell
 Cleave verwandelt sich erst ab Stufe 80 in Inner Chaos und sagt darunter nichts über sie.
 
@@ -386,19 +422,46 @@ die Abwehr (Punkt 6). *Abwägung im Kampf:* (A) stärkt: Jeder Füll-GCD trägt 
 Damage Dealer sie zieht. Schwäche: der *Preis gegen genau zwei Gegner* (110, 107 und 120 Potenz je Füll-GCD). Chance:
 Die Gegnerzahl ist je Aktion einstellbar. Bedrohung: Zwei Gegner, die beide schon den Tank angreifen, kosten denselben
 Preis ohne Nutzen. (0) und (B) lassen den zweiten Gegner beim Krieger und beim Dunkelritter ohne Feindseligkeit aus
-GCDs. (C) zahlt den Preis nur, wo ein Gegner nicht auf dem Tank steht; ihr Preis: Wendet sich der zweite Gegner einem
-Damage Dealer zu, trifft er ihn, bis der nächste GCD des Tanks die Flächen-Combo wirkt. *Messung (27 Mitschnitte, Gruppen aus vier):*
+GCDs. (C) deckt sich mit der Regel für einmal getroffene Gegner, die auch bei einer höheren Gegnerzahl zwei Treffer auf
+jeden legt und einen abgewandten zurückholt; über sie hinaus trägt (A) also die Treffer ab dem dritten. Der Preis von
+(C): Wendet sich der zweite Gegner einem Damage Dealer zu, trifft er ihn, bis der nächste GCD des Tanks die
+Flächen-Combo wirkt. Diese Treffer senken die Verluste noch einmal: nach zwei Treffern verlor der Tank 11 von 770
+Gegnern, nach vier 2 von 617. *Messung (27 Mitschnitte, Gruppen aus vier):*
 Genau zwei Gegner traf die Flächen-Combo in 4 bis 14 % der Combo-GCDs eines Tanks (Revolverklinge 45 von 1.109, Dunkelritter unter RSR
 51 von 766, Krieger 147 von 1.890, Paladin 98 von 694). (C) brächte dem Dunkelritter dort 107 Potenz je GCD, [Schätzung: rund ein Prozent
 seines Schadens, zwei Promille des Schadens der Gruppe]. Dafür endeten nach dem zweiten Treffer alle weiteren auf dem zweiten Gegner,
 und das Risiko, ihn zu verlieren, sinkt mit jedem Treffer weiter („Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den
-Einzelzielketten“, Tabelle). Es überwiegt (A).
+Einzelzielketten“, Tabelle). Es überwiegt (A), solange der Tank für andere hält; ohne diesen Nutzen bleibt nur ihr Preis.
+
+### Allein und ohne Haltung: die Flächen-Combo nach ihrem Schaden
+
+**Was gilt (A1619):** Der Grund der Zwei ist die Feindseligkeit auf dem zweiten Gegner. Allein greift jeder Gegner den Tank
+ohnehin an; ohne Haltung hält er keinen, und zusätzliche Feindseligkeit nützt niemandem. In beiden Lagen beginnt die
+Flächen-Combo deshalb erst, wo sie je GCD mindestens so viel bringt wie die Einzelziel-Combo, gerechnet aus den
+Wirktexten der eigenen Stufe über alle gelernten Schritte beider Combos, beim Paladin samt Atonement-Kette
+(`AreaComboPays`). Ab Stufe 94 sind das drei Gegner bei allen vier; unter 84 bleiben es zwei beim Dunkelritter, bei der
+Revolverklinge und beim Paladin. Eine begonnene Flächen-Combo läuft zu Ende: Ihr zweiter Schritt
+trifft zwei Gegner mit 280 bis 440, der erste Einzelziel-Schritt bringt 220 bis 300. Die Gegnerzahl der Aktion bleibt
+die Untergrenze. Unter Delirium geht der Dunkelritter wie sonst ab zwei in die Fläche, wenn keine Delirium-Aktion
+möglich ist, weil seine Einzelziel-Combo dort ruht.
+
+*Im Kampf:* Allein gegen zwei Gegner fallen sie mit 360 statt 250 Potenz je Füll-GCD (Krieger, Stufe 100) früher, und der
+Tank nimmt kürzer Schaden; zuerst fällt der angegriffene und mit ihm die Hälfte der Schläge. Der zweite Tank einer
+Achtergruppe gegen Boss und Begleiter verliert keine Potenz an eine Feindseligkeit, die der Haupttank halten soll.
+*Optionen:* (0) Nullvariante: der Preis ohne Nutzen. (A) Ab drei als feste Zahl in beiden Lagen: unter Stufe 84 bei drei
+Tanks zu hoch. (B) Gebaut. (C) Dasselbe auch in der Gruppe mit Haltung: „Optionen, Flächen-Combo ab zwei Gegnern“.
+*Gegenthese:* Ohne Haltung, weil er sie vergaß, verlöre der Tank Gegner an andere. RSR setzt die Haltung selbst, wenn kein
+anderer Tank sie trägt („Use tank stance“, ab Werk an); ohne sie hält auch die Flächen-Combo nicht (A1390).
+*Preis:* Der zweite Tank steht ohne Haltung schlechter da, wenn der erste stirbt: Bis er sie annimmt, hat der zweite Gegner
+bis zu zwei Treffer weniger von ihm. Danach gilt „Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den
+Einzelzielketten“.
 
 ### Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten
 
 **Was gilt (A1426):** Droht ein Gegner im Kampf dem Tank zu entgleiten und würde die gewählte Aktion ihn verfehlen, wirkt der
 Tank stattdessen seine Flächen-Combo, wenn sie ihn erreicht. Ein Gegner droht zu entgleiten, wenn
-- er ein Mitglied der Gruppe angreift, das kein Tank ist, solange nicht schon zwei Flächen des Tanks ihn ohne Wirkung trafen, oder
+- er ein Mitglied der Gruppe angreift, das kein Tank ist, solange der Tank seine Feindseligkeit nicht schon anführt und nicht
+  schon zwei Flächen des Tanks ihn ohne Wirkung trafen, oder
 - er den Tank angreift und dieser ihn in diesem Kampf höchstens einmal getroffen hat (Autoangriffe nicht mitgezählt).
 
 Ein Gegner auf einem anderen Tank zählt nicht. Die Regel gilt für alle vier Tanks und jede Rotation, nur mit der eigenen Haltung und
@@ -446,7 +509,7 @@ Protokolldatei schreibt jeden Eingriff und jeden solchen Verlust.
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
-| F1 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“); die Regel ist meine Ableitung | Gegen zwei und mehr Gegner in Reichweite der Flächen-Combo wirken alle vier Tanks sie als Füll-GCD | „Identisch in allen vier“, Punkt 3 | Wirktexte (Feindseligkeit als Zusatzeffekt) | Mitschnitt eines Pulls: Zeile 22 der Flächen-Combo mit zwei Zielen, keine Zeile 21 der Einzelziel-Combo, solange zwei Gegner stehen |
+| F1 | Sicherheit vor Schaden (CLAUDE.md, „Spielweise“); die Regel ist meine Ableitung | In der Gruppe und mit eigener Haltung wirken alle vier Tanks gegen zwei und mehr Gegner in Reichweite die Flächen-Combo als Füll-GCD; allein oder ohne Haltung erst, wo sie je GCD mindestens die Einzelziel-Combo bringt | „Identisch in allen vier“, Punkt 3 | Wirktexte (Feindseligkeit als Zusatzeffekt) | Mitschnitt eines Pulls: Zeile 22 der Flächen-Combo mit zwei Zielen, keine Zeile 21 der Einzelziel-Combo, solange zwei Gegner stehen |
 | F2 | Schaden, wo die Sicherheit es zulässt; die Regel ist meine Ableitung (A473) | Eine Ausgabe geht in die Fläche ab der Gegnerzahl der Tabelle, darunter auf das Ziel | dieser Abschnitt | Wirktexte des laufenden Patches | Mitschnitt: Zeile 22 der Flächenversion mit mindestens der Zahl der Tabelle als Ziele, Zeile 21 der Einzelversion bei weniger |
 | F3 | Sein Hinweis vom 31.10.2026 (Feindseligkeit der Revolverklinge im Pull) | Ab Stufe 72 geht eine Patrone gegen zwei Gegner auf Fated Circle, Gnashing Fang beginnt gegen drei nicht | Konzept 01, „GNB“, „Feindseligkeit im Pull: Patronen in der Fläche“ | The Balance, Wirktexte | Mitschnitt eines Pulls der Revolverklinge: Zeile 22 von Fated Circle, keine Zeile 21 von Gnashing Fang bei drei und mehr Gegnern |
 | F4 | Sein Hinweis vom 31.10.2026, auf alle Tanks übertragen; Sicherheit vor Schaden | Jeder Gegner in Reichweite der Flächen-Combo, der auf dem Tank steht, hat zwei Treffer von ihm, bevor eine Einzelzielaktion ihn auslässt | „Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten“ | Messung an 27 Mitschnitten | Protokollzeile „enmity: area first“, danach keine Zeile „turned to a member“ für diesen Gegner |
@@ -469,13 +532,25 @@ mit „AoE usage“ auf Off oder wenn die Gegnerzahl einer Aktion über ihrer Lo
 (`DataCenter.ProvokeCandidates`, Konzept 03, „Unterbrechen, Betäuben, Provozieren: welcher Gegner“), während
 Herausforderung (Provoke) in diesem GCD nicht bereit wird, nimmt der Tank ihn mit seinem Fernangriff: Shield Lob
 (Paladin), Tomahawk (Krieger), Unmend (Dunkelritter), Lightning Shot (Revolverklinge). Ein Gegner, den RSR einem Co-Tank
-abnehmen soll (`TakesEnemyFromCoTank`), bleibt Herausforderung vorbehalten. Shield Lob, Tomahawk und Lightning Shot
-nehmen nur Ziele ab 3 y (`MeleeRangedAttack`); ein Gegner neben diesen Tanks bleibt ihren Nahkampf-GCDs. Unmend trägt
-den Typ nicht, damit die gewählte Eröffnung mit Unmend 1 s vor dem Pull auch aus der Nahkampfreichweite fällt (Upstream
-94f91a16e, 31.05.2026). Der Dunkelritter nimmt deshalb auch einen Gegner neben sich mit Unmend statt mit dem fälligen GCD.
-Das bleibt: Die erhöhte Feindschaft holt genau diesen Gegner vom Mitglied, während der fällige GCD einem anderen Ziel
-gelten kann; der Preis ist einmal der Unterschied zwischen 150 Potenz und diesem GCD. Die Bedingung sitzt einmal für die Rolle
+abnehmen soll (`TakesEnemyFromCoTank`), bleibt Herausforderung vorbehalten. Die Bedingung sitzt einmal für die Rolle
 (`CustomRotation.TankRangedPickUp`); jeder Tank nennt nur seinen Fernangriff (`ProvokeGCD`).
+
+*Rangfolge und Ende, für alle vier Tanks gleich (A1620):*
+1. Erreicht die Flächen-Combo den Gegner – 5 y um den Tank, mindestens so viele Gegner, wie ihre Aktion verlangt –, geht
+   sie vor, höchstens zweimal: Sie trägt dieselbe erhöhte Feindseligkeit und trifft alle übrigen mit („Ein Gegner, den der
+   Tank erst einmal getroffen hat, geht vor den Einzelzielketten“). Wo sie wartet, weil sonst eine Ladung verfiele, geht
+   der Fernangriff.
+2. Sonst der Fernangriff, in jedem Abstand. Der allgemeine Mindestabstand von 3 y (`MeleeRangedAttack`) hält ihn als
+   Lückenfüller zurück, wo ein Nahkampf-GCD dasselbe Ziel träfe; hier gilt der Nahkampf-GCD einem anderen. Mit dem
+   Mindestabstand blieb ein Gegner neben Paladin, Krieger und Revolverklinge beim Mitglied, sobald die Flächen-Combo nicht
+   ging: sie allein in 5 y neben einem Ziel weiter weg, oder nach zwei Flächen.
+3. Keines von beiden, sobald der Tank die Feindseligkeit des Gegners schon anführt (100 % in der Gegnerliste des Spiels) und
+   der Gegner trotzdem das Mitglied angreift: Dann folgt er einer Mechanik, und kein Treffer dreht ihn. Unter 100 % bringt
+   jeder Treffer ihn dem Wechsel näher, und der Fernangriff geht weiter. Die Spur nennt einen solchen Gegner nach einem GCD.
+
+Die Prozentzahl steht je Gegner in `UIState.Hater` (FFXIVClientStructs); dass sie der Anteil an der höchsten Feindseligkeit
+ist und 100 die Spitze heißt, belegen zwei Werkzeugquellen: BossModReborn schreibt die Einträge der Liste mit „%“ aus, und
+WrathCombo liest 100 als „hat die Feindseligkeit“. Fehlt der Tank auf der Liste, gilt der Gegner als holbar.
 *Spieldaten (xivapi v2, 09.12.2026, wörtlich gelesen):* alle vier Waffenfertigkeit oder Zauber mit 20 y Reichweite und
 `PreservesCombo` (die Kombo bricht nicht); Tomahawk:
 „Delivers a ranged attack with a potency of 150. Additional Effect: Increased enmity“.
@@ -489,15 +564,18 @@ ihn auf 20 y nicht, und der Tank müsste das Rudel verlassen.
 *Abwägung im Kampf:* Ein Rudel im Dungeon, einer der Gegner wendet sich dem Heiler zu, Herausforderung lief vor 10 s auf
 einen anderen. Mit (a) trifft ihn im nächsten GCD der Fernangriff mit erhöhter Feindschaft, und die Kombo läuft danach
 weiter. Der Fernangriff geht in jedem GCD erneut auf den Gegner, solange er einen Nicht-Tank angreift, unter den
-Provozieren-Zielen steht und Herausforderung in diesem GCD nicht bereit wird; die Spur schreibt je Gegner eine Zeile.
+Provozieren-Zielen steht, der Tank ihn nicht schon anführt und Herausforderung in diesem GCD nicht bereit wird; die Spur
+schreibt je Gegner eine Zeile.
 Preis je GCD: ein GCD von 100 (Shield Lob) oder 150 Potenz (Tomahawk, Unmend, Lightning Shot; xivapi v2, 16.12.2026)
 statt des fälligen GCD – im Rudel statt eines Flächen-GCD auf alle Gegner, der auch deren Feindschaft hält; höchstens 12
-GCDs (30 s Abklingzeit von Herausforderung bei 2,5 s GCD). Nicht gewählt: nur ein Versuch je Gegner – hält der erste
-Treffer ihn nicht, bliebe er bis zu 30 s auf dem Heiler. Sicherheit vor Schaden: Der Heiler nimmt die Schläge eines
+GCDs (30 s Abklingzeit von Herausforderung bei 2,5 s GCD). Nicht gewählt: ein oder zwei Versuche je Gegner als feste
+Grenze – hält der Treffer ihn nur noch nicht, bliebe er bis zu 30 s auf dem Heiler; die Feindseligkeit des Spiels trennt
+diesen Fall von dem eines Gegners, den nichts dreht. Sicherheit vor Schaden: Der Heiler nimmt die Schläge eines
 Gegners bis 30 s lang, in der Wahrscheinlichkeit, dass er angegriffen wird – die misst die Liste selbst.
 *Gegenthesen:*
 - (1) „Ein Treffer holt den Gegner nicht zurück.“ Unbelegt in Zahlen; die Feindschaft eines Tanks in Haltung ist höher
-  als die der Heilung, und der Fernangriff kommt jeden GCD wieder, solange der Gegner auf dem Nicht-Tank steht. Die Spur
+  als die der Heilung, und der Fernangriff kommt jeden GCD wieder, solange der Gegner auf dem Nicht-Tank steht und der Tank
+  noch nicht führt. Die Spur
   zeigt, ob er wechselt („tank ranged pick-up: …“, dann kein weiterer für ihn, bis er nicht mehr zu provozieren ist oder
   die Frage einen GCD lang ruhte).
 - (2) „Der Tank verliert sein Rudel.“ Nein: Der Fernangriff bewegt ihn nicht, und die Kombo bleibt.
@@ -596,7 +674,7 @@ Anzeige des Spiels.
   holen. Zum Pull hat der Gegner noch nichts gewirkt, und die Position eines Nahkämpfers ist dann am Ziel (sein
   Hinweis). Wer zum Pull bewusst Abstand hält – ein Gegner, der zum Kampfbeginn springt oder zurückstößt –, schaltet die
   Einstellung ab. Vor dem Sprung prüft „Check where movement actions land" (ab Werk an) den Landepunkt gegen die
-  Gefahrenzonen von BossModReborn und den Boden von vnavmesh (Konzept 03, „Sicherheit des Landepunkts“, A934).
+  Gefahrenzonen von BossModReborn und den Boden (Konzept 03, „Sicherheit des Landepunkts“, A934).
 - *Landeseite:* Der Sprung endet am Trefferkreis des Ziels auf der Seite, von der er kommt, am Pull also vor dem Boss, bis
   der Tank ihn dreht. Zu Fuß kommt er an derselben Stelle an, 0,4 bis 2,8 s später; ein Frontalangriff als erste Aktion
   träfe ihn dort ebenso. Den Unterschied macht nur ein Angriff in genau dieser Zeitspanne, und kein Weg des Spielers führt in ihr auf
@@ -774,10 +852,17 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
 - *Höchstweg (A1432):* Das Fenster öffnet und bleibt nur, solange die Grenze zur gebrauchten Seite höchstens eine
   Achteldrehung um das Ziel entfernt ist, also näher als jede andere Grenze: aus dem Rücken in die Flanke immer, aus der
   Flanke in den Rücken nur aus ihrer hinteren Hälfte. Bei 5 y Abstand sind das höchstens 3,5 y bis zur Grenze und 0,5 y
-  Puffer, bei 6 y/s 0,7 s; der Weg wächst mit dem Abstand zum Ziel (bei 10 y bis 7,1 y), die Grenze ist ein Winkel, keine Strecke
-  (TODO, „Positionsbewegung: Höchstweg als Winkel, vier von sechs Schritten ohne Treffer“). Von vorn oder aus der vorderen Hälfte der Flanke in den Rücken geht er nicht: Das wäre ein Lauf
+  Puffer, bei 6 y/s 0,7 s; der Weg wächst mit dem Abstand zum Ziel (bei 10 y bis 7,1 y), seine Länge begrenzt die nächste
+  Regel. Von vorn oder aus der vorderen Hälfte der Flanke in den Rücken geht er nicht: Das wäre ein Lauf
   um das Ziel (von der Mitte vorn 11,8 y Weg), kein Zittern an der Kante; dort deckt True North, oder der GCD verfehlt.
   Dreht sich das Ziel im Fenster weiter weg, endet es.
+- *Nur ein Schritt, der ankommt:* Das Fenster öffnet nur, wenn er die Strecke bis 0,5 y hinter die Grenze mit seiner
+  gemessenen Laufgeschwindigkeit rechtzeitig schafft: bevor RSR über True North entscheidet (letztes Webfenster vor dem
+  GCD), solange eine Ladung bereit ist, sonst einen Meldetakt vor dem GCD („Wann geurteilt wird“). Ein längerer Weg brächte
+  nichts: Mit Ladung ginge True North, während er noch läuft, und die Ladung wäre trotz des Schritts weg; ohne Ladung
+  verfehlte er im Laufen. Die Regel begrenzt damit auch die Strecke an großen Gegnern: Beim Schnitter (GCD 2,5 s) bleiben
+  mit Ladung rund 1,1 s, beim Mönch mit 1,95 s rund 0,5 s, also 3 y samt Puffer. Ohne bekannte Geschwindigkeit gilt nur
+  die Achteldrehung. Geprüft wird beim Öffnen; ein laufender Schritt wird nicht mehr zurückgenommen.
 - *Ohne laufendes BossMod-Modul des Kampfes (A1432)* öffnet es nur, wo er schon an der Kante steht: höchstens 1 y bis zur
   Grenze, der Puffer und ein Feld der BossMod-Karte (0,5 y), auf dem der vorige Schritt geendet haben kann. So zittert er
   an der Trainingspuppe und in Kämpfen ohne Modul zwischen den Seiten, sobald er sich selbst an die Kante gestellt hat.
@@ -795,13 +880,15 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
   - kein Blick steht an (Konzept 03, „Anforderungen und tragende Annahmen (Blickwache)“, B6: im Standardmodus dreht
     Gehen die Figur; ob BossMods Bewegung die Blickrichtung hält, ist unbelegt);
   - kein Zwangsmarsch steht an (Konzept 03, „Blickrichtung halten vor einem Zwangsmarsch“);
-  - keine andere Voreinstellung von ihm ist aktiv.
+  - keine andere Voreinstellung von ihm ist aktiv, und BossMods Bewegung ist nicht angehalten;
+  - der GCD gilt seinem gewählten Ziel: BossMod führt um das Ziel des Clients.
 - *Im Fenster:* RSR legt einmal je Sitzung die Voreinstellung „RSR Positionals“ an („Automatic movement“: Ziel Pathfind;
   „Goes to specified positional“: Kantenpuffer 0,5 y), setzt deren Seite als vorübergehende Strategie auf die des GCD
   und aktiviert sie; am Ende des Fensters deaktiviert RSR sie wieder. Er bleibt danach stehen, wo er ist. Ab
   BossModReborn 7.5.8.16 führt BossMods KI die Voreinstellung aus und schaltet sich dafür selbst ein, nur für das
   Fenster; ihr Ziel zählt dann nicht als „die KI geht“ (Konzept 03, „Bewegung über BossMods Voreinstellungen“,
-  „BossModReborn ab 7.5.8.16“, A1054). Mit BossMods „Use Rotation Solver Reborn's positional“
+  „BossModReborn ab 7.5.8.16“, A1054); nach 7.5.8.39 gibt es keine Voreinstellung mehr, und RSR schaltet die KI in der
+  Bewegungsart „Positional only“ für das Fenster ein (ebenda, „BossModReborn nach 7.5.8.39“). Mit BossMods „Use Rotation Solver Reborn's positional“
   (`AIConfig.FollowRSRDesiredPositional`, ab Werk an; BossModReborn 7a157cc, 13.12.2026) nimmt das Modul statt der
   Strategie RSRs gemeldete Seite (`GoToPositional.Execute`); beide sind dieselbe, denn das Fenster nimmt seine Seite aus
   `ActionUpdater.DesiredPositional`. Die Strategie trägt die Seite, wo er den Schalter abstellt. Ohne das Ereignis
@@ -948,7 +1035,7 @@ Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
 
 | Gegenthese | Antwort |
 |---|---|
-| E1 Weg unbegrenzt | BossMods Ziel ist die nächste Stelle der Seite; Weg und Ort prüft seine Wegsuche. Weiter als eine Achteldrehung geht er nicht („Was gilt“, „Höchstweg“) |
+| E1 Weg unbegrenzt | BossMods Ziel ist die nächste Stelle der Seite; Weg und Ort prüft seine Wegsuche. Weiter als eine Achteldrehung geht er nicht, und nur einen Schritt, der vor dem GCD ankommt („Was gilt“, „Höchstweg“) |
 | E2 schädlicher Fehlschlag nicht erkannt | Ein Treffer im Fenster, den der Schritt verursacht haben kann, zählt als Fehlschlag (Selbstkontrolle) |
 | E3 Stillstand, Fehlleitung fehlen | BossMods „Special“ und sein Hook decken sie |
 | E4 nur Endpunkt geprüft | BossMods Wegsuche plant über die Karte |
@@ -980,7 +1067,7 @@ Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
 
 | # | Vorgabe | prüfbares Kriterium | Ort | Beleg | Messweg |
 |---|---|---|---|---|---|
-| P1 | Minimale Bewegung in die richtige Stellung (15.11., 19.11.) | Ziel ist die nächste Stelle der Seite mit 0,5 y Puffer, höchstens eine Achteldrehung weit; nach dem Fenster keine Bewegung | „Was gilt“, Fenster, Höchstweg | BossMod-Quelltext, Code | „positional move: … pressed …° inside its side, true north no - hit“; „positional move: … y further after the window“ |
+| P1 | Minimale Bewegung in die richtige Stellung (15.11., 19.11.) | Ziel ist die nächste Stelle der Seite mit 0,5 y Puffer, höchstens eine Achteldrehung weit und nur, wenn er vor der Entscheidung über True North oder dem GCD ankommt; nach dem Fenster keine Bewegung | „Was gilt“, Fenster, Höchstweg, „Nur ein Schritt, der ankommt“ | BossMod-Quelltext, Code | „positional move: … pressed …° inside its side, true north no - hit“; „positional move: … y further after the window, …, … y in it“ |
 | P2 | Sicherheit vor Schaden | Weg und Ziel aus BossMods Gefahrenkarte; kein Fenster unter seiner KI oder fremden Voreinstellung | Voraussetzungen | BossMod-Quelltext | „positional move: not now - <Grund>“ mit „BossMod's AI walks you in this fight“ oder „your BossMod preset <Name> is active“ |
 | P3 | Kein Supergau, im Spiel lernen (14.11.) | nach einem Fehlschlag kein Fenster für das Ziel, nach dem zweiten im Gebiet keines | Selbstkontrolle | statisch | „positional move: stopped for this target/area - …“ |
 | P4 | Seine Taste geht vor (Spielweise) | Eingabe von ihm überstimmt BossMods Bewegung | BossMods Hook | BossMod-Quelltext (e124067, `MovementOverride`: Die Richtung des Moduls gilt nur, solange die eigene Eingabe null ist) | nicht nötig: Der Vorrang steht in der einen Bedingung, durch die jede Bewegung des Moduls läuft |
@@ -1004,14 +1091,21 @@ Rückbau von B3: nichts wird gespeichert; ohne die Teile gilt N.
 
 *Gemessen* (Spur vom 22.12.2026, Schnitter): sechs Schritte. In zweien stand er beim Druck in der Seite (15 und 43°
 tief), beide trafen. Bei vieren verfehlte er sie um 4, 27, 90 und 115°; bei den letzten beiden hatte sich das Ziel
-weggedreht, und ein Weg dorthin hätte um den Gegner geführt. Warum er bei 27° in 1,8 s nicht ankam, sagt die Spur nicht;
-die neue Zeile nach dem Fenster nennt seine eigene Taste. Eine Zeile „stopped“ kam nicht vor: Die Abstellung durch fremde
-Treffer ist am Code begründet, nicht beobachtet.
+weggedreht, und ein Weg dorthin hätte um den Gegner geführt; diese Fenster öffnen mit dem Höchstweg nicht mehr. Warum er
+bei 27° in 1,8 s nicht ankam, sagt die Spur nicht. Mit dem Höchstweg (Spur vom 25.12.2026, Schnitter): acht Fenster, zwei in
+den Rücken, sechs in die Flanke. In fünfen kam der GCD ohne True North nach 1,8 bis 2,5 s; alle fünf trafen, 16 bis 35° tief
+in der Seite. Eines öffnete 0,1 s vor dem GCD, der ohne Bonus blieb, weil 9° fehlten; ein solches öffnet nach „Nur ein Schritt,
+der ankommt“ nicht mehr. In einem kam er in 1,3 s nur 5° der nötigen 18° voran, dann ging True North; ob BossMod ihn vor einer
+Fläche anhielt oder das Ziel mitdrehte, sagt die Spur nicht. Eines endete nach 1,5 s ohne GCD. Nach dem Fenster ging er höchstens 0,3 y weiter, einen Treffer im Fenster gab es nicht.
+Wie weit er im Fenster lief, stand nicht in der Spur; die Zeile nach dem Fenster nennt es jetzt. Eine Zeile „stopped“ kam
+nicht vor: Die Abstellung durch fremde Treffer ist am Code begründet, nicht beobachtet.
 
 *Verworfen:* Höchstweg nur 1 y auch mit Modul – aus der Mitte der Flanke käme er nie an die Kante, und jedes zweite
 Positional verfehlte weiter; ohne Modul gar kein Schritt – an der Puppe und in Kämpfen ohne Modul verfehlte wieder jedes
-zweite Positional ohne Ladung („Messung an der Puppe“), bei einem Weg von höchstens 1,5 y; Höchstweg nach der Zeit bis
-zum GCD – 2,5 s erlauben 15 y, also jeden Weg um das Ziel.
+zweite Positional ohne Ladung („Messung an der Puppe“), bei einem Weg von höchstens 1,5 y; ein Höchstweg allein nach der
+Zeit bis zum GCD – ohne Ladung erlauben 2,2 s 13 y, also jeden Weg um das Ziel; deshalb gelten Achteldrehung und Zeit
+zusammen; eine feste Strecke (1, 3 oder 5 y) – was ein kurzer Schritt ist, hängt an der Größe des Gegners: Um einen Gegner
+mit 10 y Radius liegt schon der Schritt aus der Mitte der Flanke darüber, um eine Puppe reichten 3 y um das halbe Ziel.
 
 **Wechselwirkungen**
 - *Bewegungssperre beim Wirken (Konzept 03, „Bewegungssperre beim Wirken und die KI von BossMod“):* BossMods Gehen für

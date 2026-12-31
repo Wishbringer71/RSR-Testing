@@ -56,17 +56,17 @@
   "match": "cut 0[.,]0 tick"
  },
  {
-  "id": "searing-light-right-before-its-summon",
-  "archive": "A1584",
-  "kind": "each",
-  "situation": "Searing Light ahead of the summon: \\d+[.,]\\d s",
-  "match": "summon: ([0-2][.,]\\d|3[.,][0-4]) s"
- },
- {
   "id": "bossmod-interface-renamed",
   "archive": "A1593",
   "kind": "absent",
   "situation": "BossMod interface: answers as BossModReborn",
   "match": "BossMod interface: answers as BossMod,"
+ },
+ {
+  "id": "dot-planner-no-exception",
+  "archive": "A1596",
+  "kind": "each",
+  "situation": "exception: ",
+  "match": "^(?!.*DotPlanner)"
  }
 ]

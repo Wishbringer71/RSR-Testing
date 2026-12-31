@@ -153,8 +153,8 @@ internal static class LateBuff
 			return known;
 		}
 
-		var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(Dalamud.Game.ClientLanguage.English)?.GetRowOrDefault(actionId)?.Name.ExtractText();
-		var status = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English)?.GetRowOrDefault(statusId)?.Name.ExtractText();
+		var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(Dalamud.Game.ClientLanguage.English)?.GetRowOrDefault(actionId)?.Name.ToString();
+		var status = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English)?.GetRowOrDefault(statusId)?.Name.ToString();
 		return _named[(actionId, statusId)] = !string.IsNullOrEmpty(name) && name == status && StatusHelper.RaisesDamageDealt((StatusID)statusId);
 	}
 }

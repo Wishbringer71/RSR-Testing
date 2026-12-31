@@ -111,7 +111,7 @@ internal static class TraitDurations
 				var actions = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(ClientLanguage.English);
 				if (actions != null && actions.TryGetRow(actionId, out var row))
 				{
-					_ = (shares ? _sharesByName : _byName).TryGetValue(row.Name.ExtractText(), out found);
+					_ = (shares ? _sharesByName : _byName).TryGetValue(row.Name.ToString(), out found);
 				}
 			}
 			catch (Exception)
@@ -144,7 +144,7 @@ internal static class TraitDurations
 				continue;
 			}
 
-			var description = text.Description.ExtractText();
+			var description = text.Description.ToString();
 			var match = Extends.Match(description);
 			if (match.Success)
 			{

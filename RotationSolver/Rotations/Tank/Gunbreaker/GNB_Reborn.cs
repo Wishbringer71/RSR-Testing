@@ -14,10 +14,10 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 	public bool UseArmsLengthOnPull { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "How to use Aurora")]
-	public AuroraUsageStrategy AuroraUsage { get; set; } = AuroraUsageStrategy.TankbusterTarget;
+	public AuroraUsageStrategy AuroraUsage { get; set; } = AuroraUsageStrategy.Fullusage;
 
 	[RotationConfig(CombatType.PvE, Name = "How to use Heart Of Stone/Heart Of Corundum")]
-	public HeartOfStoneStrategy HeartOfStoneUsage { get; set; } = HeartOfStoneStrategy.TankbusterTarget;
+	public HeartOfStoneStrategy HeartOfStoneUsage { get; set; } = HeartOfStoneStrategy.Fullusage;
 
 	public enum HeartOfStoneStrategy : byte
 	{
@@ -110,7 +110,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		// Gunbreaker special rules: the weave before the No Mercy opener and the No Mercy window keep
 		// their slots for damage while a later weave is free before the hit; both yield when the party is in danger
 		// (concept 08, "Rückhaltung für Schaden: der letzte Einschub gehört der Abwehr").
-		if (HoldAreaDefenseForDamage(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
+		if (HoldAreaDefenseForDamage(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && WaitsFor(NoMercyPvE, inBurst: true),
 			"Gunbreaker: No Mercy opener next"))
 		{
 			return base.DefenseAreaAbility(nextGCD, out act);
@@ -146,24 +146,21 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 	{
 		// The same opener hold for the tank's own defence; it yields in the last weave before a tankbuster, and when the
 		// player or another tank is in the critical class.
-		if (HoldSingleDefenseForDamage(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
+		if (HoldSingleDefenseForDamage(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && WaitsFor(NoMercyPvE, inBurst: true),
 			"Gunbreaker: No Mercy opener next"))
 		{
 			return base.DefenseSingleAbility(nextGCD, out act);
 		}
 
-		// A predicted tankbuster on the player gets its big mitigation first - or Rampart while that one is
-		// spent - ahead of the short ones: the window opens a few seconds before the hit, and with the cheap ones
-		// ahead the big one landed last (trace of 01.10.2026: Damnation 0.7 s before the hit, A241, A243).
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(GreatNebulaPvE.EnoughLevel ? GreatNebulaPvE.ID : NebulaPvE.ID), true, null, GreatNebulaPvE.EnoughLevel ? StatusID.GreatNebula : StatusID.Nebula)
-			&& (GreatNebulaPvE.EnoughLevel ? GreatNebulaPvE.CanUse(out act, skipStatusProvideCheck: true) : NebulaPvE.CanUse(out act, skipStatusProvideCheck: true)))
+		// Under Superbolide a mitigation spares nothing; help for another member goes on.
+		if (MitigationSparesNothing())
 		{
-			return true;
+			act = null;
+			return HeartOfStoneUsage != HeartOfStoneStrategy.SelfOnly
+				&& HelpTankbusterTarget(HeartOfCorundumPvE.EnoughLevel ? HeartOfCorundumPvE : HeartOfStonePvE, out act);
 		}
 
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf((uint)ActionID.RampartPvE), true, null, StatusID.Rampart)
-			&& RampartTakesPredictedTankbuster(GreatNebulaPvE.EnoughLevel ? GreatNebulaPvE : NebulaPvE, GreatNebulaPvE.EnoughLevel ? StatusID.GreatNebula : StatusID.Nebula)
-			&& RampartPvE.CanUse(out act, skipStatusProvideCheck: true))
+		if (BigMitigationForTankbuster(NebulaPvE, StatusID.Nebula, GreatNebulaPvE, StatusID.GreatNebula, out act))
 		{
 			return true;
 		}
@@ -210,18 +207,27 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				case HeartOfStoneStrategy.Fullusage:
 				default:
 				{
-					// "Full target usage": the tankbuster target first, the player before others; otherwise the member the
-					// heal target order puts first (critical class, under the action's heal ratio; concept 07). It took the
-					// member with the fewest health points, most often a caster at full health while the gunbreaker took
-					// the hit. With a tankbuster on him before the heart is back, another member gets it only by winning
-					// the triage, as Nascent Flash does (concept 09, A467).
+					// "Full target usage" (concept 09, "Hilfe für das Ziel eines Tankbusters", A467, A1636): the tankbuster
+					// target first, the player before others; then a member about to die who wins the triage; then the
+					// player himself while the hit that opened this defence reaches him - a pull has no tankbuster, and
+					// every enemy hits into it; otherwise the member the heal target order puts first (concept 07).
 					var heart = HeartOfCorundumPvE.EnoughLevel ? HeartOfCorundumPvE : HeartOfStonePvE;
 					if (heart.CanUse(out act, targetOverride: TargetType.Tankbuster))
 					{
 						return true;
 					}
 
-					var ownNeed = TankbusterOnMeWithin(heart.Cooldown.RecastTimeOneChargeRaw);
+					if (HeartForCriticalMember(out act))
+					{
+						return true;
+					}
+
+					if (DataCenter.SingleHitReachesPlayer && heart.CanUse(out act, targetOverride: TargetType.Self))
+					{
+						return true;
+					}
+
+					var ownNeed = NeedsHelpHimself(heart, heart);
 					if (heart.CanUse(out act, targetOverride: TargetType.Heal)
 						&& (!ownNeed || heart.Target.Target is not { } member || member.GameObjectId == Player?.GameObjectId
 							|| HelpWinsTriage(member)))
@@ -258,7 +264,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 	{
 		// The opener hold again, for the heals on self or a tank (Heart of Corundum, Aurora); it
 		// yields when the player or a tank is in the critical class (concept 08).
-		if (HoldSingleDefense(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown,
+		if (HoldSingleDefense(nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && WaitsFor(NoMercyPvE, inBurst: true),
 			"Gunbreaker: No Mercy opener next"))
 		{
 			return base.HealSingleAbility(nextGCD, out act);
@@ -305,12 +311,6 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
-		// The tincture in the burst whenever it is usable and at hand; where is "Tincture usage" alone (A500). Before, only in the countdown.
-		if (HasNoMercy && InCombat && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		// ST No Mercy Logic
 		if (IsBurst && NoMercyPvE.CanUse(out act))
 		{
@@ -377,7 +377,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && !NoMercyPvE.Cooldown.IsCoolingDown)
+		if (nextGCD.IsTheSameTo(false, (ActionID)GnashingFangPvE.ID) && WaitsFor(NoMercyPvE, inBurst: true))
 		{
 			return base.AttackAbility(nextGCD, out act);
 		}
@@ -420,7 +420,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (!WaitsFor(NoMercyPvE, inBurst: true) && !WaitsFor(BloodfestPvE) && BlastingZonePvE.CanUse(out act))
+		if (!WaitsFor(NoMercyPvE, inBurst: true) && (!WaitsFor(BloodfestPvE) || DowntimeHold.LongHeld(NoMercyPvE)) && BlastingZonePvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -553,6 +553,9 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				// - Gnashing Fang is available and No Mercy is active
 				(IsAmmoCapped && (IsLastGCD(ActionID.BrutalShellPvE) || (HasReadyToReign && IsLastComboAction(false, KeenEdgePvE)) || (GnashingFangPvE.EnoughLevel && HasNoMercy))) ||
 
+				// Below Fated Circle Demon Slaughter's cartridge is lost to a full gauge (A1603).
+				(IsAmmoCapped && !FatedCirclePvE.EnoughLevel && IsLastComboAction(false, DemonSlicePvE)) ||
+
 				// Condition 4: No Mercy comes back only after the last boss falls. The cartridges go, but the one Gnashing
 				// Fang needs stays while it still comes back in time.
 				(AmmoComboStep == 0 && SavedForNothing(NoMercyPvE)
@@ -575,7 +578,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (DemonSlicePvE.CanUse(out act))
+			if (DemonSlicePvE.CanUse(out act) && AreaComboPays)
 			{
 				return true;
 			}

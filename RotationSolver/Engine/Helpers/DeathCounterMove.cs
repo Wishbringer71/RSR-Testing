@@ -21,6 +21,14 @@ internal static class DeathCounterMove
 	private const string PresetJson = "{\"Name\":\"" + PresetName + "\",\"Modules\":{"
 		+ "\"BossMod.Autorotation.MiscAI.NormalMovement\":[{\"Track\":\"Destination\",\"Option\":\"Pathfind\"}]}}";
 
+	// Without presets BossMod's AI walks him (A1614): the fight's module alone says where he stands, so nothing else in the AI's
+	// settings may draw him elsewhere, and it neither targets nor acts.
+	private static readonly (string Name, string Value)[] _moduleAlone =
+	[
+		("AllowActions", "false"), ("FollowSlot", "0"), ("FollowTarget", "false"), ("StayNearTarget", "false"), ("StayNearRole", "None"),
+		("LooseFollow", "false"), ("StayInLeylines", "false"), ("AlwaysGoToPositional", "false"), ("MoveToFixedSpot", "false"), ("UptimeRange", "Any"),
+	];
+
 	private static bool _created, _refused, _leftoverChecked;
 	private static uint _status;
 	private static string _statusName = string.Empty;
@@ -76,7 +84,11 @@ internal static class DeathCounterMove
 
 	internal static void Update()
 	{
-		_ = BossModMove.AiWalks();
+		if (BossModIpc.HasPresets)
+		{
+			_ = BossModMove.AiWalks();
+		}
+
 		if (!_leftoverChecked && BMRInfo_IPCSubscriber.IsEnabled)
 		{
 			_leftoverChecked = true;
@@ -104,15 +116,15 @@ internal static class DeathCounterMove
 			}
 			else
 			{
-				Failed(_status, _statusName, (float)(DateTime.Now - _openedAt).TotalSeconds);
+				Failed(_status, _statusName, (float)(DateTime.UtcNow - _openedAt).TotalSeconds);
 			}
 
 			Stop("you died");
 		}
 		else if (Acting && StatusHelper.TimedStatusLeft(player!, _status) <= 0f)
 		{
-			_verdictDue = (_status, _statusName, _left, (float)(DateTime.Now - _openedAt).TotalSeconds,
-				DateTime.Now.AddSeconds(_left + DataCenter.DefaultGCDTotal));
+			_verdictDue = (_status, _statusName, _left, (float)(DateTime.UtcNow - _openedAt).TotalSeconds,
+				DateTime.UtcNow.AddSeconds(_left + DataCenter.DefaultGCDTotal));
 			Stop("the counter ended");
 		}
 		else if (Acting)
@@ -143,9 +155,10 @@ internal static class DeathCounterMove
 		}
 
 		// With the mode lent, the AI walks him: RSR's preset gives way to it and to the player's, the mode stays.
-		var lent = LendFullMovement(status, left);
-		why = BossModMove.AiWalks() ? "BossMod's AI walks you in this fight"
-			: !BossModIpc.HasPresets ? "BossMod has no presets any more, its own AI only"
+		var aiWalks = BossModMove.AiWalks();
+		var lent = (BossModIpc.HasPresets || aiWalks) && LendFullMovement(status, left);
+		why = aiWalks ? "BossMod's AI walks you in this fight"
+			: BossModMove.MovementPaused ? "BossMod's movement is paused"
 			: _refused ? "BossMod refused the preset"
 			: BossModMove.ForeignPreset() is { } other ? $"your BossMod preset {other} is active"
 			: string.Empty;
@@ -259,7 +272,7 @@ internal static class DeathCounterMove
 			_verdictDue = null;
 			Failed(due.Status, due.Name, due.Walked);
 		}
-		else if (DateTime.Now > due.Until)
+		else if (DateTime.UtcNow > due.Until)
 		{
 			_verdictDue = null;
 			DefenseTrace.Line($"death counter move: {due.Name} ended after {due.Walked:F1} s, {due.Left:F1} s left (cleansed)");
@@ -285,7 +298,7 @@ internal static class DeathCounterMove
 			return;
 		}
 
-		if (!_created)
+		if (BossModIpc.HasPresets && !_created)
 		{
 			// Without BossMod's preset interface (an older BossMod) nothing is decided; it is asked again next time.
 			if (BMRInfo_IPCSubscriber.PresetsCreate?.Invoke(PresetJson, true) is not { } created)
@@ -308,7 +321,8 @@ internal static class DeathCounterMove
 			return;
 		}
 
-		if (BMRInfo_IPCSubscriber.PresetsSetActive?.Invoke(PresetName) != true)
+		if (!(BossModIpc.HasPresets ? BMRInfo_IPCSubscriber.PresetsSetActive?.Invoke(PresetName) == true
+			: BossModMove.TakeAi(PresetName, [("MovementMode", "Full")], _moduleAlone)))
 		{
 			_notTakenFor = status;
 			TraceWhyNot("BossMod did not take the preset");
@@ -326,7 +340,7 @@ internal static class DeathCounterMove
 	{
 		if (!Acting)
 		{
-			(_status, _statusName, _left, _openedAt) = (status, StatusHelper.StatusNameOf(status), left, DateTime.Now);
+			(_status, _statusName, _left, _openedAt) = (status, StatusHelper.StatusNameOf(status), left, DateTime.UtcNow);
 			// What BossMod last answered was asked before RSR acted.
 			(_castFree, _wayLeft) = (0, 0f);
 			_tracedWhyNot = null;

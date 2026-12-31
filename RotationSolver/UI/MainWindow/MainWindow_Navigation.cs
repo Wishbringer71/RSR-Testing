@@ -55,7 +55,7 @@ public partial class MainWindow
 	{
 		return Loc.Current == PluginLanguage.English
 			? Player.Job.ToString()
-			: Player.ClassJob.ValueNullable?.Name.ExtractText() ?? Player.Job.ToString();
+			: Player.ClassJob.ValueNullable?.Name.ToString() ?? Player.Job.ToString();
 	}
 
 	private static string GetDutyRotationTabName()

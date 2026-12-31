@@ -66,7 +66,7 @@ internal static class HarmfulCasts
 	internal static void Learn(Lumina.Excel.Sheets.Action action, string sourceName, HarmfulCast marks, uint status, HarmfulCast reached)
 	{
 		var game = OtherConfiguration.GameVersion;
-		var name = action.Name.ExtractText();
+		var name = action.Name.ToString();
 		if (marks == HarmfulCast.None)
 		{
 			if (reached != HarmfulCast.None && game != null)
@@ -105,7 +105,7 @@ internal static class HarmfulCasts
 		_ = OtherConfiguration.SaveHarmfulEnemyCasts();
 
 		var shown = status == 0 ? "a heal"
-			: $"{Service.GetSheet<Lumina.Excel.Sheets.Status>().GetRowOrDefault(status)?.Name.ExtractText()} #{status}";
+			: $"{Service.GetSheet<Lumina.Excel.Sheets.Status>().GetRowOrDefault(status)?.Name.ToString()} #{status}";
 		var what = added switch
 		{
 			HarmfulCast.HarmsMember => "lays a harmful status on a member",

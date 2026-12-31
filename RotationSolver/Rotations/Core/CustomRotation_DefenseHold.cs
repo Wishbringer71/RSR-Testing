@@ -355,10 +355,10 @@ public partial class CustomRotation
 		var statuses = ECommons.DalamudServices.Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
 		if (actions.TryGetRow(actionId, out var action))
 		{
-			var name = action.Name.ExtractText();
+			var name = action.Name.ToString();
 			foreach (var row in statuses)
 			{
-				if (row.StatusCategory == (byte)StatusCategory.Beneficial && row.Name.ExtractText() == name)
+				if (row.StatusCategory == (byte)StatusCategory.Beneficial && row.Name.ToString() == name)
 				{
 					found.Add((StatusID)row.RowId);
 				}
@@ -374,7 +374,7 @@ public partial class CustomRotation
 	// than the window. It is cleared with the fight, and so is every stretch.
 	private static bool UsedWithin(uint actionId, float seconds)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		foreach (var record in DataCenter.RecordActions)
 		{
 			if ((now - record.UsedTime).TotalSeconds >= seconds)
@@ -396,7 +396,7 @@ public partial class CustomRotation
 	private static bool Record(string scope, string rule, bool held, string why)
 	{
 		var name = $"{rule} ({scope})";
-		DataCenter.DefenseHolds[name] = new(name, held, held ? string.Empty : why, DateTime.Now);
+		DataCenter.DefenseHolds[name] = new(name, held, held ? string.Empty : why, DateTime.UtcNow);
 		return held;
 	}
 
@@ -447,7 +447,7 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Whether a single-target defense must not wait: the player or a tank stands in the critical
-	/// class.
+	/// class, or the tankbuster aimed at a tank, as measured, would put him there.
 	/// </summary>
 	/// <remarks>
 	/// <para>Only the player and the tanks, because they are who a single-target defense reaches: the
@@ -456,12 +456,26 @@ public partial class CustomRotation
 	/// arena gains nothing from it; the heal chain answers for them.</para>
 	/// <para>An announced tankbuster is deliberately not a reason by itself. It is the very signal that
 	/// opens the single-target defense, so yielding to it would dissolve every hold at the moment it is
-	/// asked - two busters in a row would both lose the stretch. A buster has no measured size to weigh
-	/// as the area cast does; the test left is the one that needs none.</para>
+	/// asked - two busters in a row would both lose the stretch. Its measured size is what counts, as for the
+	/// area cast (<see cref="DataCenter.AimedTankbusterLeaves"/>, concept 08, A1659); one never measured answers only
+	/// through the class test.</para>
+	/// <para>The answer is kept for one frame, like the area's.</para>
 	/// </remarks>
 	/// <param name="why">Who is in danger, or empty.</param>
 	/// <returns>True when a hold of a single-target defense must yield.</returns>
 	internal static bool SingleDefenseDanger(out string why)
+	{
+		(var danger, why) = _singleDanger.Value;
+		return danger;
+	}
+
+	private static readonly FrameCached<(bool Danger, string Why)> _singleDanger =
+		new(static () => (FindSingleDanger(out var why), why));
+
+	// The tankbuster the trace has named, so one cast writes one line; the next one without danger clears it.
+	private static uint _releasedForBuster;
+
+	private static bool FindSingleDanger(out string why)
 	{
 		foreach (var member in PartyMembers)
 		{
@@ -476,8 +490,23 @@ public partial class CustomRotation
 				why = $"{member.Name} is in the critical class";
 				return true;
 			}
+
+			// The rating covers tanks alone, and an invulnerable one is not in danger from the hit.
+			if (DataCenter.AimedTankbusterLeaves(member, out var actionId, out var share, out var left)
+				&& left <= HealthForDyingTanks && member.IsUnprotectedForHealing())
+			{
+				why = $"the tankbuster ({share:P0} of max HP as measured) would put {member.Name} into the critical class";
+				if (_releasedForBuster != actionId)
+				{
+					_releasedForBuster = actionId;
+					DefenseTrace.Line($"held single defences released: tankbuster #{actionId} takes {share:P0}, leaves the tank {left:P0}");
+				}
+
+				return true;
+			}
 		}
 
+		_releasedForBuster = 0;
 		why = string.Empty;
 		return false;
 	}
@@ -494,8 +523,8 @@ public partial class CustomRotation
 	/// the recognition (<see cref="DataCenter.AreaHitAnnounced"/>), not from the mitigation verdict: any area
 	/// hit leaves health to restore. Not a strategic hold of the kind above, so it does not yield to danger;
 	/// a member in danger is healed through the heal flags, where the same action is the first choice.
-	/// The other healers have no such heal on the area: the Sage's Druochole spends its stack only one GCD
-	/// before it is lost, and the Astrologian's third Essential Dignity asks for health.
+	/// The Sage's Druochole at three stacks of Addersgall asks it too; the Astrologian's third Essential Dignity asks for
+	/// health. Lilies and Addersgall lose nothing at the cap but the time their clock stands still (A1650).
 	/// </remarks>
 	protected static bool HealForResourceWaitsForAreaHit(bool lostWithinGcd)
 	{
@@ -512,8 +541,8 @@ public partial class CustomRotation
 	/// No healer alive, with "Without a living healer, spend your defence to stay alive longer" on: nothing restores what
 	/// the player loses, so neither the pull hold below nor the fixed spacing of the big mitigation and Rampart keeps
 	/// anything - a tool goes once it is back before the next tankbuster on him is due (BaseAction,
-	/// "KeptForTheNextTankbuster"). In the model the tank lives through 7 of 400 big pulls he died in before, and none
-	/// the other way (A361, tank_pull_defense_model.py).
+	/// "KeptForTheNextTankbuster"). In the model he lives a quarter to a third longer against a boss after the
+	/// healer's death; in a big pull it changes almost nothing (A361, A1634, tank_pull_defense_model.py).
 	/// </summary>
 	private static bool DefenceSpentWithoutHealer =>
 		Service.Config.SpendDefenceWithoutHealer && !DataCenter.AnyLivingHealer(false);
@@ -544,14 +573,13 @@ public partial class CustomRotation
 			return false;
 		}
 
-		var heading = Player.GetHealthRatioIn(lasts > 0f ? lasts : DebuffDurationOfAction(mitigation.ID));
+		var heading = Player.GetHealthRatioIn(lasts > 0f ? lasts : EffectDurationOfAction(mitigation.ID));
 		return HoldSingleDefense(heading >= Service.Config.HoldBigTankMitigationBelow, "pull: mitigation waits for the measured fall");
 	}
 
 	/// <summary>
 	/// The same hold for a debuff that lowers what the enemies deal, Reprisal. Asked in <c>CanUse</c>, not where a rotation
-	/// presses it: The Blackest Night waits for a Reprisal that would go now, and a held one must not keep the barrier
-	/// out of the pull (concept 10, "Reprisal zuerst").
+	/// presses it, so that every rotation follows it.
 	/// </summary>
 	internal static bool EnemyDebuffHeldInPull(IBaseAction action)
 		=> OnlyLowersWhatEnemiesDeal(action) && BigMitigationHeldInPull(action);
@@ -583,5 +611,52 @@ public partial class CustomRotation
 
 		act = null;
 		return false;
+	}
+
+	/// <summary>
+	/// The big mitigation, or Rampart while that one is spent, first on a tankbuster aimed at the player: one BossModReborn
+	/// predicts, a marker on him or a listed cast at him. Its window opens a few seconds before the hit; behind the short
+	/// ones the big one landed last, 0.7 s before the hit in the trace of 01.10.2026 (concept 09, "Die große Minderung
+	/// zuerst", A241, A243, A1637).
+	/// </summary>
+	/// <param name="big">The job's big mitigation.</param>
+	/// <param name="bigStatus">Its status.</param>
+	/// <param name="upgraded">Its upgrade.</param>
+	/// <param name="upgradedStatus">The status of the upgrade.</param>
+	/// <param name="act">The action to use.</param>
+	/// <returns>True when one goes.</returns>
+	protected bool BigMitigationForTankbuster(IBaseAction big, StatusID bigStatus, IBaseAction upgraded, StatusID upgradedStatus, out IAction? act)
+	{
+		var (current, status) = upgraded.EnoughLevel ? (upgraded, upgradedStatus) : (big, bigStatus);
+		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(current.ID), true, null, status)
+			&& current.CanUse(out act, skipStatusProvideCheck: true))
+		{
+			return true;
+		}
+
+		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(RampartPvE.ID), true, null, StatusID.Rampart)
+			&& RampartTakesPredictedTankbuster(current, status)
+			&& RampartPvE.CanUse(out act, skipStatusProvideCheck: true))
+		{
+			return true;
+		}
+
+		act = null;
+		return DataCenter.IsHostileCastingTankBusterAtMe && StaggeredBigMitigation(big, upgraded, out act);
+	}
+
+	/// <summary>
+	/// Whether a mitigation on the tank would spare nothing now: Hallowed Ground or Superbolide keeps every hit off him, or
+	/// Holmgang, Walking Dead or Undead Rebirth keeps him above zero while he stands at the line his invulnerability goes at.
+	/// It ends one GCD before the protection does, so that the mitigation lies over the time after it (concept 09, "Solange
+	/// er nicht sterben kann, wartet die Minderung", A1374, A1637).
+	/// </summary>
+	protected static bool MitigationSparesNothing()
+	{
+		return Player is { } player
+			&& (player.ImperviousThrough(DataCenter.DefaultGCDTotal)
+				|| (player.GetHealthRatio() <= Service.Config.HealthForDyingTanks
+					&& !StatusHelper.PlayerHasStatus(true, StatusID.LivingDead)
+					&& player.InvulnerableThrough(DataCenter.DefaultGCDTotal)));
 	}
 }

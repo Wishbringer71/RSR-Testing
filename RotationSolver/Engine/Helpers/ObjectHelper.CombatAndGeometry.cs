@@ -217,8 +217,8 @@ public static partial class ObjectHelper
 
 	private static float SecondsSinceFirstSeen(ConcurrentDictionary<ulong, DateTime> startTimes, ulong id)
 	{
-		var start = startTimes.GetOrAdd(id, static _ => DateTime.Now);
-		return MathF.Min(30, (float)(DateTime.Now - start).TotalSeconds);
+		var start = startTimes.GetOrAdd(id, static _ => DateTime.UtcNow);
+		return MathF.Min(30, (float)(DateTime.UtcNow - start).TotalSeconds);
 	}
 
 	internal static bool IsEngagedByPlayer(this IBattleChara battleChara)
@@ -228,7 +228,7 @@ public static partial class ObjectHelper
 			return false;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var targetId = battleChara.GameObjectId;
 		lock (DataCenter._attackedTargetsLock)
 		{

@@ -21,8 +21,8 @@
   },
   {
    "repo": "awgil/ffxiv_bossmod",
-   "commit": "9b2682e75e32faa1e7db22b41967c0a8aed8e6d2",
-   "date": "2026-12-27",
+   "commit": "40a496c9df9a3dc9a6cab566a2adefb4640d30cb",
+   "date": "2026-12-31",
    "use": "BossMod (Original)"
   },
   {
@@ -33,15 +33,15 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "b4f3204e6d05c0247f61c14f1f326d169fe9732d",
-   "date": "2026-12-27",
+   "commit": "8d41ddab10bc08c90cb632d3c5908ac6cba0caf4",
+   "date": "2026-12-31",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "510443df2d394956ff9c69004f64c6da05e208a8",
-   "date": "2026-12-27",
-   "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
+   "commit": "5fba58d03872988513fbb9e96e6d4f7a9c628daa",
+   "date": "2026-12-30",
+   "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs und Wirkliste BossModCasts.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
    "repo": "FFXIV-CombatReborn/NoSillyReborn",
@@ -57,8 +57,8 @@
   },
   {
    "repo": "goatcorp/Dalamud",
-   "commit": "c55be22c6a93166b6b234d20a465e26eb595ddf6",
-   "date": "2026-12-27",
+   "commit": "6dd7165977055b6ef4f1dd336d927b746ad469c8",
+   "date": "2026-12-30",
    "use": "Client-API"
   },
   {
@@ -99,8 +99,8 @@
   },
   {
    "repo": "letsI-MA/BLUnion",
-   "commit": "48997e2eaa4cf05109dbc2489125ec2b4ec42be6",
-   "date": "2026-12-24",
+   "commit": "395de5af45b455fe83ef764d01860c0ef46f9dfe",
+   "date": "2026-12-30",
    "use": "Blaumagier"
   },
   {
@@ -111,8 +111,8 @@
   },
   {
    "repo": "LTS-FFXIV/RebornMaterial",
-   "commit": "52af22ac94c40deb6e529baead5682cc87af991a",
-   "date": "2026-12-26",
+   "commit": "4afa6631a256a818154adeb3e25bc3b581bf43a9",
+   "date": "2026-12-30",
    "use": "Oberfläche (Hilfsfenster)"
   },
   {
@@ -129,15 +129,15 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "f11f3912030917f2da5ae4e76712780b037bc42e",
-   "date": "2026-12-27",
+   "commit": "43ec8f5df893fa068c1d7919f4d037ad9ffd9e55",
+   "date": "2026-12-31",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
    "repo": "OverlayPlugin/cactbot",
    "commit": "3b179f895b994fdd7c40fb3643b0b7dd1778b68d",
    "date": "2026-12-24",
-   "use": "Mitschnittformat, Zeitleisten"
+   "use": "Mitschnittformat, Zeitleisten, Wirkliste CactbotCasts.g.cs (Konzept 13)"
   },
   {
    "repo": "OverlayPlugin/OverlayPlugin",
@@ -189,14 +189,14 @@
   },
   {
    "repo": "SapphireServer/Sapphire",
-   "commit": "620aed104",
-   "date": "2026-11-27",
+   "commit": "356dcb66b75da8b13cde923cc62fca0c2b1fdf3c",
+   "date": "2026-12-28",
    "use": "Server-Nachbau (Mechanik)"
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "2be72249559e6cb616a44af95c8e48040e49b93b",
-   "date": "2026-12-26",
+   "commit": "0e3c49848754eb019789d6efa6dc8e9bf141b592",
+   "date": "2026-12-31",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
@@ -213,8 +213,8 @@
   },
   {
    "repo": "xivanalysis/xivanalysis",
-   "commit": "449ae54a6296c66d513c56b3e93de522b8dcddf9",
-   "date": "2026-12-24",
+   "commit": "9b6ba6abdd06a6a00efadc4baac86ee14c69c571",
+   "date": "2026-12-30",
    "use": "Bewertung je Job (konzepte.md)"
   },
   {
@@ -249,8 +249,8 @@
   },
   {
    "repo": "priestkos/KosHome",
-   "commit": "4ee99abae0d02e053560a3b3a9b75a34629792c8",
-   "date": "2026-12-27",
+   "commit": "a155fbede6f73380f271771fe962a717a420c5a2",
+   "date": "2026-12-31",
    "use": "PvP: Frontline-Strategie, FrontlineAdvisor als App darin (Konzept 25, Quellen; A1005)"
   },
   {
@@ -260,9 +260,15 @@
    "use": "Projection, IPC, Einstellungen der Projection (Konzept 13, A920, A921)"
   },
   {
+   "repo": "PunishXIV/MappingTheRealm",
+   "commit": "7c5dd95e59cf1b16abc9e6d158a03ef015d8f2ad2f2ac47e71bd58aa114cefdd",
+   "date": "2026-12-31",
+   "use": "Nachfolger von vnavmesh: Boden unter dem Landepunkt (IPC GetFloor), Konzept 03, A1670"
+  },
+  {
    "repo": "awgil/ffxiv_navmesh",
-   "commit": "38d2a24",
-   "date": "2026-11-06",
+   "commit": "3db649f435de33443e37c7c06fd0c7cd0d8d42af",
+   "date": "2026-12-31",
    "use": "vnavmesh: floor under a landing point (IPC), concept 03, A934"
   },
   {
@@ -291,8 +297,8 @@
   },
   {
    "repo": "xiv-gear-planner/gear-planner",
-   "commit": "bbb59d0cc459382577bb807c4930a5ddb0778f99",
-   "date": "2026-12-24",
+   "commit": "8ab2cea71bf87ba29722c7b0d272c0c4bf45fef9",
+   "date": "2026-12-31",
    "use": "Formeln der Charakterwerte, Grenze je Gegenstand, Kappe bei Synchronisation, Materia-Löser (Konzept 26, A1171)"
   },
   {

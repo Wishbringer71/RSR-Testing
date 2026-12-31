@@ -3739,7 +3739,7 @@
      "synergy": "Energy Drain unter Searing Light außerhalb der Demi übernimmt der Fork nur am sterbenden Boss; sonst wartet Necrotize auf das eigene Fenster.",
      "counter": "Das beste Argument ist die Gruppe, die zwei GCDs später drückt; dort verliert die Regel des Forks einen Teil der Überdeckung, gewinnt sie bei der eigenen Beschwörung aber zurück.",
      "concepts": [
-      "12 „Ein Beschwörer: Zündung vor der Burst-Beschwörung“"
+      "12 „Ein Beschwörer: Zündung hinter der Burst-Beschwörung“"
      ],
      "verdict": "Fork bleibt",
      "where": "A458"
@@ -4495,7 +4495,7 @@
      "synergy": "Eingebaute Listen sind eine feste Grundlage, auf die der Fork erzeugte und gelernte Einträge stapelt, ohne sie zu vermischen.",
      "counter": "Nach einem Patch hilft erst eine neue Plugin-Fassung; der frühere Download konnte einen neuen Tankbuster am selben Tag nachliefern.",
      "concepts": [
-      "13 „Die mitgelieferten Listen: Upstream und cactbot“"
+      "13 „Die mitgelieferten Listen: Upstream, cactbot und BossModReborn“"
      ],
      "verdict": "verbessert",
      "where": "A1303"
@@ -4626,7 +4626,7 @@
      "synergy": "Das Wissen aus cactbot nützt ohne laufendes Overlay jedem Spieler; der Fork holt den Nutzen, den Upstreams Anbindung nie lieferte.",
      "counter": "Eine Live-Anbindung wüsste, welche Phase gerade läuft, was eine Tabelle nach Aktionsnummern nicht sagt.",
      "concepts": [
-      "13 „Die mitgelieferten Listen: Upstream und cactbot“"
+      "13 „Die mitgelieferten Listen: Upstream, cactbot und BossModReborn“"
      ],
      "verdict": "verbessert",
      "where": "A1303"
@@ -8784,7 +8784,7 @@
       "RotationSolver/Updaters/MovingUpdater.cs"
      ],
      "goal": "Dauern sollen mit einer Uhr gemessen werden, die nur vorwärts läuft und billiger zu lesen ist, statt mit Datum und Uhrzeit des Rechners.",
-     "fork": "Vor der Neubewertung: Upstreams Stellen sind am HEAD umgestellt. Die Regeln des Forks messen ihre Dauern weiter mit DateTime.Now: am 23.12.2026 319 Zeilen im Quelltext ohne fremde Rotationen gegen 50 bei Upstream. Jetzt: Der Umbau steht als technische Schuld im TODO; er wirkt nur in dem Augenblick, in dem die Uhr des Rechners springt.",
+     "fork": "Vor der Neubewertung: Upstreams Stellen sind am HEAD umgestellt. Die Regeln des Forks messen ihre Dauern weiter mit DateTime.Now: am 23.12.2026 319 Zeilen im Quelltext ohne fremde Rotationen gegen 50 bei Upstream. Jetzt (31.12.2026): Jede Dauer im ganzen Projekt, auch an Upstreams Stellen, rechnet mit DateTime.UtcNow; der Build sperrt DateTime.Now.",
      "better": "DateTime.Now ist die Ortszeit: Bei der Umstellung auf Winterzeit springt sie eine Stunde zurück, und jede Frist, die gerade läuft, gilt eine Stunde länger; ein Abgleich der Rechneruhr verschiebt sie im Kleinen. Upstreams Uhr kennt beides nicht.",
      "synergy": "Die Zeitvergleiche des Forks liegen in Regeln über Leben und Tod – Trefferserien, Tötungsreihenfolge, Statusstopp, Blickwache – und in der gemeinsamen Abfrage „gerade benutzt“. Eine einzige Zeitquelle für sie löst die ganze Klasse, statt sie Stelle für Stelle wie Upstream umzubauen.",
      "counter": "Die Lage ist selten: Es braucht einen Kampf genau über die Umstellung in der Nacht zum Sonntag oder einen Sprung der Rechneruhr, und beobachtet ist kein Fall. Dafür ist der Umbau fast rein mechanisch.",
@@ -8792,8 +8792,8 @@
       "24 „Ein Ergebnis gilt, bis sich seine Grundlage ändert“",
       "24 „Prüfungen der Struktur und Messung im Kampf“"
      ],
-     "verdict": "offen im TODO",
-     "where": "Fristen im Kampf laufen nach der Ortszeit des Rechners"
+     "verdict": "verbessert",
+     "where": "A1675"
     },
     {
      "files": [
@@ -9197,8 +9197,8 @@
       "11 „Die Regel“",
       "01 „WHM“"
      ],
-     "verdict": "offen im TODO",
-     "where": "Thin Air vor der Wiederbelebung nach einem anderen oGCD · N"
+     "verdict": "verbessert",
+     "where": "A1617"
     },
     {
      "files": [
@@ -9373,6 +9373,495 @@
       "RotationSolver/packages.lock.json"
      ],
      "mechanical": "RebornMaterial 7.5.8.28 auf 7.5.8.29; `refscan` gegen die aktuelle Dalamud-Verteilung ohne ungelösten Verweis."
+    }
+   ]
+  },
+  "0c4535801426e28c908b137989f9dd7f42567754": {
+   "units": [
+    {
+     "files": [
+      "RotationSolver/RotationSolver.csproj",
+      "RotationSolver/packages.lock.json",
+      "RotationSolver/Changelog/changelog.json"
+     ],
+     "goal": "Die Fenster sollen je Schriftgröße nur noch eine Zusatzschrift mit allen ostasiatischen Zeichen laden statt vier; auf chinesischen Clients fror das Spiel beim Laden ein und der Speicher stieg.",
+     "fork": "Der Fork übernahm Schriften und Sprachnamen unverändert und hatte die Speicherkosten nicht erhoben; sie trafen jeden Client, weil die Sprachauswahl vier Sprachen in ihrer eigenen Schrift nennt.",
+     "better": "Eine Kopie je Größe statt vier: rechnerisch ein Viertel des Speichers (19,5 statt 78 MB je Größe), bei gleichem Bild auf dem deutschen Client.",
+     "synergy": "Der Fork hält mehr Fenster im Kampf offen (Zustand, Kontrolle, Diagnose) und zeichnet damit dieselben Größen dauerhaft; die Ersparnis gilt bei ihm über die ganze Sitzung.",
+     "counter": "Auch die eine Kopie je Größe dient auf einem Client in Deutsch, Englisch oder Französisch keinem Text außer den vier Sprachnamen. Der Fork gibt der Sprachauswahl deshalb eine eigene Schrift; die übrigen Fenster laden dort keine Kopie mehr (A1600).",
+     "concepts": [
+      "24 „Speicher“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1600"
+    }
+   ]
+  },
+  "54f9fb84c9069f96bd79839060f7ddecc4c2dfbb": {
+   "units": [
+    {
+     "files": [
+      "RotationSolver/Configuration/Configs.CombatAndTarget.cs"
+     ],
+     "goal": "Die Einstellung „Use AoE on marked targets“ soll weg, weil keine Regel sie liest.",
+     "fork": "Der Fork führte sie samt Übersetzungen weiter; wer sie ausschaltete, bekam trotzdem Flächenaktionen auf markierte Gegner.",
+     "better": "Ein Schalter ohne Wirkung verspricht dem Spieler etwas, das im Kampf nicht geschieht; ohne ihn stimmt das Fenster.",
+     "synergy": "Der Vorrang markierter Ziele (`ChooseAttackMark`) bleibt und ist davon unberührt; Flächenaktionen schaltet die Einstellung zur Flächenwirkung ab.",
+     "counter": "Der Text eines Schalters bindet den Code, also wäre er neu zu verdrahten: Ausgeschaltet nahm er bis 17.04.2024 jede Flächenaktion, solange irgendein Gegner markiert war, und kostete ab drei Gegnern Schaden ohne Schutz dafür.",
+     "concepts": [
+      "03 „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1598"
+    },
+    {
+     "files": [
+      "Localization/en.json",
+      "RotationSolver.SourceGenerators/LocalizationKeys.cs",
+      "RotationSolver/Engine/Data/UiString.cs",
+      "RotationSolver/Engine/Data/CanUseOption.cs",
+      "RotationSolver/Engine/Data/RSCommandType.cs",
+      "RotationSolver/UI/MainWindow/MainWindowTab.cs"
+     ],
+     "goal": "Texte, die kein Fenster zeigt, sollen nicht mehr übersetzt werden müssen.",
+     "fork": "Der Fork hatte jeden davon in sechs Sprachen übersetzt, weil RS008 für jeden gesammelten Text einen Eintrag verlangt.",
+     "better": "Der Generator achtet jetzt an jedem Member auf `NotLocalized`; bisher galt es nur für die Hinweise der Aufzählungen.",
+     "synergy": "RS008 zählt verwaiste Einträge und hat das Aufräumen der sechs Sprachdateien des Forks geprüft; jeder künftige Text ohne Fenster lässt sich an einer Stelle abmelden.",
+     "counter": "Der Debug-Reiter und seine Schalter stehen damit auf deutschem Client wieder englisch; sein ganzer Inhalt war es immer, und die Zeilen des Forks dagegen wären bei jedem Merge zu halten.",
+     "concepts": [
+      "24 „Übersetzungen: jeder heutige Text in jeder Sprache“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1598"
+    },
+    {
+     "files": [
+      "RotationSolver/Configuration/Settings/ConfigSetting.cs"
+     ],
+     "goal": "Ein leerer Einstellungspfad von einem anderen Plugin soll keinen Fehler mehr werfen.",
+     "fork": "Der Fork ändert die Schnittstelle `ConfigIpc` nicht; ein fremder Aufruf ohne Pfad endete in einer Ausnahme beim Aufrufer.",
+     "better": "Der Abfang sitzt in der einen Funktion, durch die alle Aufrufer gehen, und antwortet wie bei einem unbekannten Pfad.",
+     "synergy": "Passt zur Regel des Forks, dass Code, den das Spiel oder ein anderes Plugin aufruft, keinen Fehler weitergibt.",
+     "counter": "Ein stilles „nicht gefunden“ verdeckt den Fehler des Aufrufers; der sieht ihn aber an der leeren Antwort, und im Kampf zählt, dass nichts abbricht.",
+     "concepts": [
+      "24 „Fehlertoleranz: Code, den das Spiel aufruft“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1598"
+    }
+   ]
+  },
+  "a351baed8f55b28c6c750a3528de7cb4068ae9d5": {
+   "units": [
+    {
+     "files": [
+      "Localization/de.json"
+     ],
+     "mechanical": "Lieferung des Übersetzungsdienstes: verliert genau die 124 Schlüssel, die 54f9fb84c aus en.json nahm (Schlüssellisten verglichen); danach fehlt gegen en.json kein Text und keiner ist verwaist (A1601)."
+    }
+   ]
+  },
+  "fda5cdd523c59c7344cfca4fbd75c104857b17df": {
+   "units": [
+    {
+     "files": [
+      "Localization/ja.json"
+     ],
+     "mechanical": "Lieferung des Übersetzungsdienstes: verliert genau die 124 Schlüssel, die 54f9fb84c aus en.json nahm (Schlüssellisten verglichen); danach fehlt gegen en.json kein Text und keiner ist verwaist (A1601)."
+    }
+   ]
+  },
+  "99419d3cc60a9c10013ad420f2a92b8797372add": {
+   "units": [
+    {
+     "files": [
+      "Localization/ko.json"
+     ],
+     "mechanical": "Lieferung des Übersetzungsdienstes: verliert genau die 124 Schlüssel, die 54f9fb84c aus en.json nahm (Schlüssellisten verglichen); danach fehlt gegen en.json kein Text und keiner ist verwaist (A1601)."
+    }
+   ]
+  },
+  "56b9717c29f4774db6435e52c7153f24e6cb93c1": {
+   "units": [
+    {
+     "files": [
+      "Localization/zh-Hans.json"
+     ],
+     "mechanical": "Lieferung des Übersetzungsdienstes: verliert genau die 124 Schlüssel, die 54f9fb84c aus en.json nahm (Schlüssellisten verglichen); danach fehlt gegen en.json kein Text und keiner ist verwaist (A1601)."
+    }
+   ]
+  },
+  "3dbd49757261e0e52de4aa4cb1ab0bc1ebf42e9f": {
+   "units": [
+    {
+     "files": [
+      "Localization/zh-Hant.json"
+     ],
+     "mechanical": "Lieferung des Übersetzungsdienstes: verliert genau die 124 Schlüssel, die 54f9fb84c aus en.json nahm (Schlüssellisten verglichen); danach fehlt gegen en.json kein Text und keiner ist verwaist (A1601)."
+    }
+   ]
+  },
+  "0fb76a7f998d2683666dee45e9c09d026ce7a8e8": {
+   "units": [
+    {
+     "files": [
+      "Localization/fr.json"
+     ],
+     "mechanical": "Lieferung des Übersetzungsdienstes: verliert die letzten 124 verwaisten Schlüssel aus 54f9fb84c, kein anderer Wert geändert; danach fehlt gegen en.json kein Text und keiner ist verwaist (A1602)."
+    }
+   ]
+  },
+  "4fe8b3befa79e68295a0ce9cf06e8bd40a9d0675": {
+   "units": [
+    {
+     "files": [
+      "Localization/ja.json"
+     ],
+     "goal": "105 Texte, die auf Japanisch noch englisch waren, sollen japanisch erscheinen, die meisten davon Auswahlwerte der Beiruta-Rotationen.",
+     "fork": "Der Fork führt für jeden dieser Texte schon einen japanischen Eintrag in `Localization/Fork/ja.json`, und seiner geht vor.",
+     "better": "Keiner der 105 ist besser: 15 von 84 verschiedenen Texten sind wortgleich, die übrigen gleichwertig oder falsch, darunter vertauschte Bedeutungen und Aktionsnamen, die der Client nicht kennt.",
+     "synergy": "Der Vergleich prüft die Texte des Forks an einer zweiten Fassung: Sein Wort für den Begleiter des Bestienbändigers steht in 100 von 100 gelesenen japanischen Wirktexten, Upstreams in keinem.",
+     "counter": "Eine Fassung von Muttersprachlern über Crowdin wäre der des Forks vorzuziehen und bliebe hinter ihr unsichtbar; deshalb wird jede Lieferung verglichen und ein besserer Text übernommen.",
+     "concepts": [
+      "24 „Übersetzungen: jeder heutige Text in jeder Sprache“"
+     ],
+     "verdict": "Fork bleibt",
+     "where": "A1602"
+    }
+   ]
+  },
+  "f82cb09ab60e16dc0fab63a9bcef5c72b925e307": {
+   "units": [
+    {
+     "files": [
+      "README.md"
+     ],
+     "goal": "Veraltete Verweise auf alte Spielversionen und den früheren Rotationsordner sollen weg, dafür eine Einladung zum Übersetzen auf Crowdin hinein.",
+     "fork": "Der Fork führt Upstreams README unverändert unter seinem eigenen Kopf; die beiden entfernten Verweise standen dort veraltet mit.",
+     "better": "Der Verweis auf den Rotationsordner zeigte auf einen Pfad, den es seit der Zusammenlegung nicht mehr gibt; ohne ihn führt das README niemanden ins Leere.",
+     "synergy": "Der Kopf des Forks sagt jetzt dazu, dass hier die eigenen Übersetzungen vor denen von Crowdin erscheinen, sonst sähe ein Übersetzer seine Arbeit in diesem Build nicht.",
+     "counter": "Der Fork könnte seine sechs vollständigen Sprachen selbst zu Crowdin geben; Upstream lehnt mit KI-Hilfe erstellte Beiträge zum Code ab, und für Texte ist dort keine Ausnahme genannt.",
+     "concepts": [
+      "24 „Übersetzungen: jeder heutige Text in jeder Sprache“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1602"
+    }
+   ]
+  },
+  "58c0a2b5f15a278a7292b4111ef3b374269046e2": {
+   "units": [
+    {
+     "files": [
+      "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs"
+     ],
+     "goal": "Unter Neutral Sect soll unter Stufe 96 Aspected Helios die Barriere geben, Horoscope vorher gehen und Divination auch im Laufen fallen.",
+     "fork": "Horoscope vor dem Gruppen-HoT und die Barriere unter Stufe 96 hatte der Fork schon (A1549), Aspected Helios aber nur ab zwei Mitgliedern in Reichweite.",
+     "better": "Divination ohne die Sperre im Laufen und Aspected Helios auch für den Astrologen allein sind besser als der Fork.",
+     "synergy": "Beides steht jetzt in der einen Zeile des Forks, die auch die Sperre für aufgeschobene Heilungen trägt.",
+     "counter": "Divination im Laufen könnte Mitglieder verfehlen; ihr Umkreis von 30 y reicht über jede Arena, in der die Gruppe zusammen steht.",
+     "concepts": [
+      "01 „AST“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs"
+     ],
+     "goal": "Im Rudel sollen Phlegma und Toxikon vor Dyskrasia gehen, die letzte Ladung unter den Raidbuffs der Gruppe.",
+     "fork": "Phlegma steht vor Dyskrasia, hielt im Rudel aber eine Ladung für die Bewegung; Toxikon entscheidet ein Vergleich der Potenzen.",
+     "better": "Der Gedanke, die Ladung im Rudel auszugeben, ist besser; ihn an alle Raidbuffs zugleich zu binden, trifft kaum je zu.",
+     "synergy": "Die letzte Ladung geht jetzt, sobald Dyskrasia genug Gegner trifft: 870 Potenz mehr bei drei Gegnern.",
+     "counter": "Die Ladung fehlt am Boss, der gleich darauf beginnt: höchstens 310 Potenz gegen 870 im Rudel.",
+     "concepts": [
+      "01 „SGE“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Healer/Scholar/SCH_Reborn.cs"
+     ],
+     "goal": "Energy Drain soll die Leiste vor Dissipation nur leeren, wenn Chain Stratagem auf dem Ziel liegt.",
+     "fork": "Der Fork staffelte das Leeren nach der Zahl der Ladungen, fragte aber nicht, ob Dissipation danach auch geht.",
+     "better": "Upstream sieht den Defekt: Ohne die Frage verbrannte jede Ladung sofort, solange Dissipation auf Chain Stratagem wartete.",
+     "synergy": "Beide Zweige lesen eine gemeinsame Bedingung, die auch verbrauchte Feenfähigkeiten und den sterbenden Boss kennt.",
+     "counter": "Upstreams engere Fassung wäre einfacher, ließe Dissipation in den beiden anderen Fällen aber an der vollen Leiste scheitern.",
+     "concepts": [
+      "01 „SCH“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs"
+     ],
+     "goal": "Thin Air soll nur vor einer Wiederbelebung fallen, die wirklich folgt, und dann auch die letzte Ladung geben.",
+     "fork": "Der Fork gab bei jedem Toten eine Ladung aus, auch wenn Swiftcast noch abklang und Hartwirken gesperrt war.",
+     "better": "Die Frage nach der Folge ist besser als die Frage nach dem Toten; die gesparte Ladung zahlt die nächste Wiederbelebung.",
+     "synergy": "Die Antwort steht jetzt an der Stelle, die auch über Swiftcast und Hartwirken entscheidet, für jeden Job lesbar.",
+     "counter": "Swiftcast als nächster GCD, wie Upstream fragt, steht im Fork erst im letzten Einschub fest; Thin Air nähme ihm den Platz.",
+     "concepts": [
+      "01 „WHM“",
+      "11 „Zustand von Spontaneität“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs"
+     ],
+     "goal": "Der Dreizack soll nach Tingle nur vorbereitet werden, wenn ein Gegner im Nahkampf steht.",
+     "fork": "Pfeife und Kribbeln gehen im Fork nach der Zahl der fehlenden Verstärker, auch wenn kein Gegner in Reichweite steht.",
+     "better": "Die Frage nach der Reichweite fehlte dem Fork; aus der Ferne liefen beide Verstärker immer wieder ungenutzt ab.",
+     "synergy": "Die Reichweite kommt aus der Aktion statt aus einer Zahl und gilt auch für die Vorbereitung vor der Mondflöte.",
+     "counter": "Wer gerade heranläuft, bereitet nicht mehr vor und wirkt den Dreizack bis zu zwei GCDs später, dafür verstärkt.",
+     "concepts": [
+      "01 „BLU“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.cs"
+     ],
+     "goal": "Die zweite Ladung Ley Lines soll nicht in jedem eingeschalteten Burst fallen, sondern unter Raidbuffs.",
+     "fork": "Der Fork trug Upstreams alte Zeile weiter: Beide Ladungen fielen sofort, und die Einstellung dazu bewirkte nichts.",
+     "better": "Upstream behebt den toten Schalter; alle Raidbuffs zugleich zu verlangen, trifft aber nur in 37 % der Burstphasen zu.",
+     "synergy": "Das Fenster der Gruppe misst der Fork schon für die Tinktur; dieselbe Messung gibt jetzt die Ladung frei.",
+     "counter": "Am Boss konnte die gehaltene Ladung ungenutzt bleiben, weil die Regel für das Kampfende Ley Lines ausnahm; auch das ist behoben.",
+     "concepts": [
+      "01 „BLM“",
+      "03 „K2 – Kampfende: Grundlagen“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Magical/Pictomancer/PCT_Reborn.cs"
+     ],
+     "goal": "Holy in White soll auch über der eingestellten Grenze gehen, nicht nur genau bei ihr.",
+     "fork": "Dieselbe Änderung trägt der Fork seit A1337, dazu die Ausnahme unter Hyperphantasia, die der Text der Einstellung zusagt.",
+     "better": "Nichts ist besser: Upstreams Fassung ignoriert die Grenze unter Hyperphantasia nicht und widerspricht ihrem Text.",
+     "synergy": "Upstream kommt unabhängig zum selben Befund und bestätigt die Regel; eine Zeile bleibt als Unterschied.",
+     "counter": "Die einfachere Zeile sparte einen Konflikt je Merge, kostete aber einen schnelleren Zauber unter den Stapeln.",
+     "concepts": [
+      "01 „PCT“"
+     ],
+     "verdict": "Fork bleibt",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs"
+     ],
+     "goal": "Painflare soll vor der Rückkehr von Energy Drain gehen, damit die Leiste im Rudel leer wird.",
+     "fork": "Der Fork löst das seit A952 je Ladung und hält sie, wenn der Burst der geraden Minute früher kommt.",
+     "better": "Nichts ist besser: Zwei feste GCDs geben die Ladungen Sekunden vor Searing Light aus.",
+     "synergy": "Die Übereinstimmung stützt die Regel des Forks im Rudel; sein Halten für das Fenster geht darüber hinaus.",
+     "counter": "Eine feste Vorlaufzeit ist einfacher zu lesen; sie verschenkt dafür in jeder zweiten Minute zwei Necrotize vor dem Fenster.",
+     "concepts": [
+      "01 „SMN“"
+     ],
+     "verdict": "Fork bleibt",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Melee/Dragoon/DRG_Reborn.cs"
+     ],
+     "goal": "Vor Sonic Thrust sollen Fähigkeiten im Rudel nicht auf Power Surge warten, und Life Surge soll auf den letzten Flächenschritt fallen.",
+     "fork": "Der Fork hatte dasselbe in einer eigenen Teildatei gelöst (A1538), mit derselben Wirkung im Rudel.",
+     "better": "Upstreams Zeilen stehen am selben Ort wie die übrigen Bedingungen und brauchen keine Teildatei.",
+     "synergy": "Die Teildatei ist entfernt; künftige Merges an dieser Stelle laufen ohne Konflikt.",
+     "counter": "Der Fork ließ Life Surge auf Coerthan Torment ohne weitere Bedingung zu; Upstream verlangt einen Verstärker oder dessen Abklingzeit, was im Burst zutrifft.",
+     "concepts": [
+      "01 „DRG“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Melee/Monk/MNK_Reborn.cs"
+     ],
+     "goal": "Im Rudel sollen die Chakren in die Fläche gehen, und Arm of the Destroyer soll als Opo-opo-Waffenfertigkeit zählen.",
+     "fork": "Der Fork fragte zuerst The Forbidden Chakra; die Fläche kam nur, wenn der Einzelschlag nicht ging.",
+     "better": "Fläche zuerst ist besser: bei fünf Gegnern 800 statt 400 Potenz je fünf Chakren.",
+     "synergy": "Statt der festen Zahl entscheidet der Vergleich der Wirktexte, den der Fork für andere Jobs schon führt.",
+     "counter": "Feste Zahlen sind durchschaubarer; sie stimmen nach dem nächsten Patch aber nicht mehr, und niemand sähe es.",
+     "concepts": [
+      "01 „MNK“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs"
+     ],
+     "goal": "Ninki soll vor dem Überlaufen ausgegeben werden, und ein liegendes Doton soll die Planung nicht blockieren.",
+     "fork": "Der Fork gab erst bei 100 Ninki aus, also nach dem Überlauf, und trug den Rest des Doton-Ziels mit.",
+     "better": "Beide Befunde sind richtig; das Löschen des Ziels ist wörtlich übernommen.",
+     "synergy": "Die Schwelle folgt jetzt dem Zuwachs, den der Wirktext des nächsten GCD nennt, statt fest bei 90 zu liegen.",
+     "counter": "Unter Bunshin kommen je Treffer Punkte dazu, die der Text der nächsten Aktion nicht nennt; dort kann ein Rest überlaufen.",
+     "concepts": [
+      "01 „NIN“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs"
+     ],
+     "goal": "Shadow of Death soll im Laufen auch auf ein Ziel gehen, das Death's Design schon trägt.",
+     "fork": "Der Fork trug den Tippfehler weiter: Ausgelassen war die Zahl der Gegner statt der Frage nach dem Status.",
+     "better": "Die Korrektur gibt im Laufen einen Treffer, wo vorher keiner kam.",
+     "synergy": "Keine weitere Rotation des Forks trägt denselben vertauschten Schalter an dieser Aktion.",
+     "counter": "Der Debuff wird im Laufen früher verlängert als nötig; die Verlängerung addiert sich bis 60 s und geht nicht verloren.",
+     "concepts": [
+      "01 „RPR“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Melee/Samurai/SAM_Reborn.cs",
+      "RotationSolver/Rotations/Melee/Samurai/SamuraiRotation.cs"
+     ],
+     "goal": "Bereite Kaeshi und Tendo sollen im Rudel zuerst gehen, Shoha nicht auf Ogi Namikiri warten, und der Status dazu soll der richtige sein.",
+     "fork": "Der Fork entscheidet Higanbana über eine eigene Regel, fragte sonst aber denselben falschen Status und ließ Kaeshi hinter der Flächenkombo.",
+     "better": "Alle vier Korrekturen sind besser; ein kostenloser Treffer von 680 bis 1100 Potenz verfiel sonst im Rudel.",
+     "synergy": "Mit dem richtigen Status trinkt der Samurai seine Tinktur jetzt auch zwischen Stufe 90 und 95 im Burst.",
+     "counter": "In sehr großen Rudeln trifft die Kombo zusammen mehr; der Kaeshi verfiele dafür, und die Kombo läuft danach weiter.",
+     "concepts": [
+      "01 „SAM“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Melee/Viper/VPR_Reborn.cs"
+     ],
+     "goal": "Vor Jagged Maw und Reaving Maw soll die Flächenkombo auf niedriger Stufe weiterlaufen.",
+     "fork": "Der Fork ändert diese Stelle nicht und hatte dieselbe Lücke in stufensynchronen Dungeons.",
+     "better": "Ohne die Korrektur stockte die Flächenkombo nach dem zweiten Schritt und fiel auf Einzelschläge zurück.",
+     "synergy": "Die Stufenprüfung des Forks über alle Rotationen meldet nach dem Merge keinen unerreichbaren Zweig.",
+     "counter": "Der Zweig wirkt nur unter Stufe 50 und berührt die Rotation der höchsten Stufe nicht.",
+     "concepts": [
+      "01 „VPR“"
+     ],
+     "verdict": "übernommen",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs",
+      "RotationSolver/Rotations/Ranged/Bard/BardRotation.cs"
+     ],
+     "goal": "Der Burst des Barden soll auch ohne DoT beginnen, wo keiner gelegt wird, Raging Strikes auch vor Flächenschüssen gehen und Barrage Wide Volley freigeben.",
+     "fork": "Der Fork verlangte beide DoTs für Battle Voice und hielt Apex Arrow, wenn das Ziel gar keinen trug.",
+     "better": "Im Rudel und auf Gegnern, die die Einstellung ausnimmt, fiel sonst kein Burst.",
+     "synergy": "Der Fork fragt das Ziel, das RSR angreift, statt des angewählten; die Regel gilt damit auch, wenn ein Mitglied angewählt ist.",
+     "counter": "Empyreal Arrow, das Upstream für den Burst hält, bleibt auf Abklingzeit: The Balance nennt jedes Halten einen Verlust.",
+     "concepts": [
+      "01 „BRD“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Ranged/Machinist/MCH_Reborn.cs"
+     ],
+     "goal": "Reassemble soll auf Spread Shot schon bei drei Gegnern fallen, wo kein Werkzeug es nimmt.",
+     "fork": "Der Fork trug die festen Zahlen fünf und vier und prüfte nicht, welches Werkzeug die Ladung sonst bekäme.",
+     "better": "Der Gedanke, das verbleibende Werkzeug zu fragen, ist besser als eine Zahl je Stufe.",
+     "synergy": "Jetzt vergleicht RSR die Potenz der Fläche mit der des Werkzeugs; bei vier Gegnern bleibt Air Anchor vorn, 660 gegen 520.",
+     "counter": "Der Vergleich setzt voraus, dass das Werkzeug im Rudel noch fällt; stirbt es vorher, wartet die Ladung aufs nächste.",
+     "concepts": [
+      "17 „Entscheidung“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.cs"
+     ],
+     "goal": "Flood of Darkness und Abyssal Drain sollen auf ein Ziel gehen, solange Edge und Carve and Spit fehlen, und der Burst soll unter Stufe 80 stimmen.",
+     "fork": "Der Fork vergleicht Fläche und Einzelziel nach Potenz, ließ auf niedriger Stufe aber beide am einzelnen Gegner aus.",
+     "better": "Ohne die Korrektur lag auf Stufe 30 bis 39 am Boss nie Darkside, zehn Prozent Schaden.",
+     "synergy": "Der Vergleich des Forks bleibt ab der Stufe, auf der es beide Aktionen gibt; darunter gilt Upstreams Zeile.",
+     "counter": "Abyssal Drain auf einen Gegner fehlt dem nächsten Rudel bis zu 60 s; auf vier Stufen und gegen 240 Potenz sofort.",
+     "concepts": [
+      "01 „DRK“",
+      "10 „Der MP-Haushalt: Edge und Flood of Shadow“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs"
+     ],
+     "goal": "Ein voller Patronenvorrat soll vor Demon Slaughter ausgegeben werden, und eine Patrone soll im Rudel in Fated Circle gehen.",
+     "fork": "Fated Circle wählt der Fork schon zentral (A1426); die volle Leiste vor Demon Slaughter fehlte ihm.",
+     "better": "Die zusätzliche Bedingung verhindert eine verlorene Patrone je Flächenkombo bei zwei und drei Gegnern.",
+     "synergy": "Die Zahl der Gegner steckt schon im Schadensvergleich des Forks; Upstreams feste Drei entfällt.",
+     "counter": "Ab vier Gegnern verfällt die Patrone weiter; dort trifft die Flächenkombo zusammen mehr als Burst Strike.",
+     "concepts": [
+      "01 „GNB“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/Rotations/Tank/Warrior/WAR_Reborn.cs"
+     ],
+     "goal": "Thrill of Battle zur Heilung soll nur im Kampf gehen.",
+     "fork": "Der Fork rechnet mit der vorhergesagten Gesundheit, prüfte den Kampf aber nur im zweiten Teil der Bedingung.",
+     "better": "Die Bedingung gehört vor beide Teile; außerhalb des Kampfes heilt der Krieger von selbst.",
+     "synergy": "Sie steht jetzt einmal vor der Vorhersage des Forks statt zweimal darin.",
+     "counter": "Wer verletzt in den nächsten Pull läuft, hat Thrill of Battle bereit, muss es dort aber erst drücken.",
+     "concepts": [
+      "01 „WAR“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/UI/MainWindow/MainWindow.cs"
+     ],
+     "goal": "Der Dialog zum Zurücksetzen aller Einstellungen soll sich wieder öffnen und wie die übrigen Fenster aussehen.",
+     "fork": "Der Fork legt vor dem Zurücksetzen eine Sicherung an und führte dafür Upstreams alten Dialog weiter.",
+     "better": "Der Dialog der Bibliothek ersetzt rund vierzig eigene Zeilen und folgt ihrem Aussehen, auch nach einer Änderung dort.",
+     "synergy": "Die Sicherung des Forks läuft unverändert beim Bestätigen; ein Text je Sprache ist überflüssig und entfernt.",
+     "counter": "Ein eigener Dialog hinge nicht an der Bibliothek; ihn zu pflegen kostet mehr, als er im Spiel bringt.",
+     "concepts": [
+      "13 „Die Werte und ihr Schutz“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1603"
+    },
+    {
+     "files": [
+      "RotationSolver/RotationSolver.csproj",
+      "RotationSolver/packages.lock.json"
+     ],
+     "mechanical": "RebornMaterial 7.5.8.32 statt 7.5.8.30, dazu die Sperrdatei; das Compilerpaket des Forks bleibt. Die Referenzen gegen das aktuelle Dalamud prüft refscan im Gate (A1603)."
     }
    ]
   }

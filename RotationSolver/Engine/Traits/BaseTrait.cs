@@ -62,7 +62,7 @@ public class BaseTrait : IBaseTrait
 	{
 		ID = traitId;
 		_trait = Service.GetSheet<Trait>().GetRow(traitId);
-		Name = _trait?.Name.ExtractText() ?? string.Empty;
+		Name = _trait?.Name.ToString() ?? string.Empty;
 		IconID = (uint)(_trait?.Icon ?? 0);
 	}
 }

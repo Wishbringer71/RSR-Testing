@@ -153,7 +153,7 @@ internal class ActionTimelineWindow : Window
 		var right = origin.X + width;
 		var secondWidth = SecondWidth * scale;
 		var future = MathF.Min(FutureSeconds, width / secondWidth * 0.3f);
-		var axis = new Axis(DateTime.Now, right - (future * secondWidth), secondWidth, origin.X, right);
+		var axis = new Axis(DateTime.UtcNow, right - (future * secondWidth), secondWidth, origin.X, right);
 
 		_items.Clear();
 		ActionTimelineManager.Current?.CollectItems(axis.Now.AddSeconds(-(axis.NowX - axis.Left) / secondWidth), _items);

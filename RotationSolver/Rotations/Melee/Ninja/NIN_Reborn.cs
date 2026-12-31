@@ -60,7 +60,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			return false;
 		}
 
-		var dispatchTime = DateTime.Now;
+		var dispatchTime = DateTime.UtcNow;
 		var dispatchedId = (ActionID)action.AdjustedID;
 		if (!action.Use())
 		{
@@ -303,11 +303,6 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			}
 		}
 
-		if (InTrickAttack && InCombat && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		// If none of the specific conditions are met, falls back to the base class's emergency ability logic.
 		return base.EmergencyAbility(nextGCD, out act);
 	}
@@ -387,7 +382,8 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			}
 		}
 
-		if (Ninki >= 90)
+		// Before the next GCD puts the gauge over 100, by the gain its tooltip states (concept 01, A1603).
+		if (Ninki == 100 || Ninki + ActionTooltip.GaugeGain(nextGCD.AdjustedID) > 100)
 		{
 			if (HellfrogMediumPvE.CanUse(out act, skipAoeCheck: !BhavacakraPvE.EnoughLevel)
 				&& (!BhavacakraPvE.EnoughLevel || HellfrogOutdamagesBhavacakra(HellfrogMediumPvE.Target.AffectedTargets.Length)))

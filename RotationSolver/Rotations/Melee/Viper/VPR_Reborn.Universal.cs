@@ -2,6 +2,10 @@ namespace RotationSolver.Rotations.Melee.Viper;
 
 public sealed partial class VPR_Reborn : ViperRotation
 {
+	// From 5 seconds before Serpent's Ire comes off cooldown on, and while it stands ready (A342).
+	protected override bool BurstMedicineWindow => NoAbilityReady
+		&& (SerpentsIrePvE.EnoughLevel ? IsBurst && SerpentsIrePvE.Cooldown.WillHaveOneCharge(5) : GroupBurstWindow);
+
 	// The Balance's opener dashes with Slither at -0.5 s; only from beyond melee range (A347).
 	protected override IAction? CountDownAction(float remainTime)
 	{

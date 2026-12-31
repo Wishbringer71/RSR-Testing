@@ -657,16 +657,7 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 
 		if (UseLeyLines && InCombat && !HasLeyLines)
 		{
-			var useCharge = UseBothLeyLinesCharges || HasBuffs || Buffs.Count == 0 || CombatElapsedLess(15);
-			if (LeyLinesPvE.CanUse(out act, usedUp: useCharge))
-			{
-				return true;
-			}
-		}
-
-		if (InCombat && InAstralFire && (GroupBurstWindow || HasLeyLines || CombatElapsedLess(10)))
-		{
-			if (UseBurstMedicine(out act))
+			if (LeyLinesPvE.CanUse(out act, usedUp: SpendsLastLeyLines))
 			{
 				return true;
 			}

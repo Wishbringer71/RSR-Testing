@@ -146,7 +146,7 @@ public partial struct ActionTargetInfo
 			var required = skipAoeCheck ? 1 : Math.Max(1, (int)action.Config.AoeCount);
 			if (inRadius.Count < required)
 			{
-				DataCenter.LastSelfCentredHeal = new(action.Name, inRadius.Count, required, false, DateTime.Now);
+				DataCenter.LastSelfCentredHeal = new(action.Name, inRadius.Count, required, false, DateTime.UtcNow);
 				return null;
 			}
 
@@ -158,11 +158,10 @@ public partial struct ActionTargetInfo
 					continue;
 				}
 
-				// The deficit healing can close on him: a member under a status that lowers it is no reason for an area heal
-				// it barely reaches (concept 07, A544).
+				// A member an area heal brings nothing, under a status that lowers healing, is no reason for one (concept 07, A544).
 				// A member left to his heal over time is none, outside the downtime heal (concept 07, A1041).
 				if (!IBaseAction.AutoHealCheck
-					|| (HealReduction.Restorable(member, member.GetForecastHealthRatio(InstantHeal)) < HealRatio
+					|| (HealReduction.AreaHealRatio(member, member.GetForecastHealthRatio(InstantHeal)) < HealRatio
 						&& (IBaseAction.HealRatioOverride != null || !HotCarry.CarriesOutOfDanger(member))))
 				{
 					anyInNeed = true;
@@ -170,7 +169,7 @@ public partial struct ActionTargetInfo
 				}
 			}
 
-			DataCenter.LastSelfCentredHeal = new(action.Name, inRadius.Count, required, anyInNeed, DateTime.Now);
+			DataCenter.LastSelfCentredHeal = new(action.Name, inRadius.Count, required, anyInNeed, DateTime.UtcNow);
 			return anyInNeed ? new TargetResult(Player.Object, [.. inRadius], Player.Object.Position) : null;
 		}
 
@@ -319,7 +318,11 @@ public partial struct ActionTargetInfo
 					}
 					else
 					{
-						return FindTargetAreaFriend(range, canAffects, player, targetOverride);
+						// While the player moves, only where the fight stays: against a boss, or on enemies that have stayed in the
+						// area (concept 07, "Bodenflächen dort, wo die Gruppe steht", A1655) - not on the way to the next pack.
+						var place = FindTargetAreaFriend(range, canAffects, player, targetOverride);
+						return !DataCenter.IsMoving || IBaseAction.PlacesWhileMoving || DataCenter.BossInFight
+							|| CustomRotation.DamageAreaSettled(place?.Position, EffectRange) ? place : null;
 					}
 				}
 			}
@@ -623,26 +626,6 @@ public partial struct ActionTargetInfo
 		}
 	}
 
-	/// <summary>Whether this action grants its target a heal over time (<see cref="StatusHelper.IsAnyHealOverTime"/>).</summary>
-	private readonly bool GrantsSingleHot()
-	{
-		var provides = action.Setting.TargetStatusProvide;
-		if (provides == null)
-		{
-			return false;
-		}
-
-		foreach (var status in provides)
-		{
-			if (StatusHelper.IsAnyHealOverTime(status))
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
-
 	/// <summary>
 	/// Whether the player stands at <paramref name="target"/>: 0 yalms hitbox to hitbox, the distance
 	/// the game shows. A gap closer onto such a target does not move the player.
@@ -657,7 +640,7 @@ public partial struct ActionTargetInfo
 	{
 		// Kept apart: a refusal without a target can repeat every frame and
 		// would otherwise hide the refusal of a dash that was actually measured.
-		var refusal = new DataCenter.MoveSafetyRefusal(action.Name, why, DateTime.Now);
+		var refusal = new DataCenter.MoveSafetyRefusal(action.Name, why, DateTime.UtcNow);
 
 		TraceRefusal(action.Name, why);
 

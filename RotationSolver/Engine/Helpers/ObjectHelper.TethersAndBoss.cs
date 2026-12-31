@@ -339,8 +339,6 @@ public static partial class ObjectHelper
 		return false;
 	}
 
-	private static readonly ConcurrentDictionary<uint, bool> _effectRangeCheck = [];
-
 	internal static bool CanInterrupt(this IBattleChara battleChara)
 	{
 		if (battleChara == null)
@@ -356,7 +354,9 @@ public static partial class ObjectHelper
 			}
 		}
 
-		var baseCheck = battleChara.IsCasting && battleChara.IsCastInterruptible && battleChara.TotalCastTime >= 2;
+		// Any shape and length the press still catches (concept 03, "Unterbrechen, Betäuben, Provozieren: welcher Gegner",
+		// A1667): a cone lands as hard as a raidwide on whoever stands in it, and an interrupt has no other use.
+		var baseCheck = battleChara.IsCasting && battleChara.IsCastInterruptible && battleChara.CanStillBeStopped();
 		if (!baseCheck)
 		{
 			return false;
@@ -369,22 +369,7 @@ public static partial class ObjectHelper
 
 		// Concept 03, "Unterbrechen, Betäuben, Provozieren: welcher Gegner" (A612): an enemy outside the fight aims its
 		// cast at nobody; stopping it protects no one and pulls it.
-		if (!battleChara.CastThreatensParty())
-		{
-			return false;
-		}
-
-		if (_effectRangeCheck.TryGetValue(battleChara.CastActionId, out var check))
-		{
-			return check;
-		}
-
-		var act = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(battleChara.CastActionId) ?? default;
-		return act.RowId == 0
-			? (_effectRangeCheck[battleChara.CastActionId] = false)
-			: (CastType)act.CastType == CastType.Cone || (CastType)act.CastType == CastType.Donut || (act.EffectRange > 0 && act.EffectRange < 8)
-			? (_effectRangeCheck[battleChara.CastActionId] = false)
-			: (_effectRangeCheck[battleChara.CastActionId] = true);
+		return battleChara.CastThreatensParty();
 	}
 
 	internal static bool IsDummy(this IBattleChara battleChara)

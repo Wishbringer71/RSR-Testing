@@ -16,8 +16,11 @@ public partial class CustomRotation
 	/// (K6).</param>
 	/// <param name="PressesLeft">The presses that fit before the deadline, when a set that survives did not fit into
 	/// them; -1 otherwise.</param>
+	/// <param name="VulnerabilityUnmeasured">The cast is not measured under the vulnerability the player carries: the plan
+	/// reckons with the hardest one known, or holds nothing beside itself.</param>
 	private sealed record TankbusterPlan(TankbusterForecast.Cast Cast, IBaseAction[] Mitigations, bool Invulnerability,
-		bool Survivable, float After, bool Covered = false, bool ReprisalKept = false, int PressesLeft = -1);
+		bool Survivable, float After, bool Covered = false, bool ReprisalKept = false, int PressesLeft = -1,
+		bool VulnerabilityUnmeasured = false, bool Waits = false);
 
 	// Reserved: a member another rule keeps for something else - Reprisal for the raidwide announced after its effect
 	// and before its recast (K6). It goes only when no bundle without it survives.
@@ -67,7 +70,9 @@ public partial class CustomRotation
 
 	// The cast for which the line "no healer alive, nothing held" was written.
 	private static int _unhealedTraced;
-	private static int _livingDeadLeftTraced;
+
+	private static int _barrierBesidePlanTraced;
+	private static int _fallAvoidedTraced;
 	private static int _unconfirmedTraced;
 
 
@@ -146,10 +151,10 @@ public partial class CustomRotation
 
 		// Z1 (concept 09, "Die Zustände je Wirken"): an invulnerability over the hit - its status, or the
 		// own press of it - and for this cast no mitigation goes out on top of it (invariant 2).
-		// Living Dead lets the tank fall to zero: with the healing after it not secured, it covers only a hit no bundle
-		// survives (concept 09, "Totenerweckung als Deckung").
+		// Living Dead and Holmgang let the hit through and only keep the health above zero: with nothing to fill the tank up
+		// after it, they cover only a hit no bundle survives (concept 09, "Totenerweckung und Holmgang als Deckung").
 		var covered = InvulnerabilityCovers(cast, true);
-		var fallRisk = covered ? LivingDeadRisk() : string.Empty;
+		var fallRisk = covered ? StandingFallRisk() : string.Empty;
 		if (covered && fallRisk.Length == 0)
 		{
 			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, Covered: true));
@@ -185,18 +190,28 @@ public partial class CustomRotation
 
 		var candidates = PlanCandidates(cast, gcd, out var pending, out var standing);
 
-		// Without the plan option nothing presses a bundle for the player; hoping the rotation will is not
-		// risk-free, so only what already stands or went out counts.
-		if (!Service.Config.HoldMitigationUnderInvulnerability)
-		{
-			candidates.Clear();
-		}
-
 		// What went out on the player and lasts until the hit, its status not on yet, counts as standing.
-		var predicted = cast.Predicted;
+		var plain = cast.Predicted;
 		foreach (var done in pending)
 		{
-			predicted = Math.Max(0f, (predicted * done.Factor) - done.Barrier);
+			plain = Math.Max(0f, (plain * done.Factor) - done.Barrier);
+		}
+
+		// Under a vulnerability, with the cast measured only without one, the hit is harder than the figure. One a tankbuster
+		// laid: reckoned with the hardest known; with none known no bundle counts as safe. One of a failed mechanic draws no
+		// invulnerability, but nothing is held beside the plan (concept 09, "Der zweite Treffer unter Verwundbarkeit", A1615).
+		var vulnerabilityUnmeasured = TankbusterTable.OnlyMeasuredWithoutVulnerability(cast.ActionId)
+			&& Player is { } carrier && carrier.TankbusterVulnerabilityRemaining() > cast.Remaining;
+		var hardened = vulnerabilityUnmeasured && TankSwapWatch.TankbusterLeavesPlayerVulnerableIn(cast.Remaining);
+		var ratio = hardened ? TankbusterTable.HardestVulnerabilityRatio() : 1f;
+		var predicted = plain;
+		if (hardened)
+		{
+			predicted = ratio > 0f ? cast.Predicted * ratio : float.MaxValue;
+			foreach (var done in pending)
+			{
+				predicted = Math.Max(0f, (predicted * done.Factor) - done.Barrier);
+			}
 		}
 
 		// Every subset, the cheapest that survives; a tank's rated actions are few, so this stays small. A bundle
@@ -211,6 +226,17 @@ public partial class CustomRotation
 		// draws the invulnerability right after the hit anyway, so both are spent - and in the meantime he stands
 		// in front of the next auto-attack with almost nothing (A304). At the line 0 this is the old reckoning.
 		var budget = cast.Budget - Math.Max(0f, HealthForDyingTanks);
+
+		// Without the plan option nothing presses a bundle for the player; hoping the rotation will is not
+		// risk-free, so only what already stands or went out counts. Where a bundle would survive, the invulnerability waits
+		// until the last GCD, so that the rotation can press it first (concept 09, "Die Optionen im Einzelnen", A1635).
+		var rotationMaySurvive = false;
+		if (!Service.Config.HoldMitigationUnderInvulnerability)
+		{
+			rotationMaySurvive = BestBundle(candidates, predicted, budget, true, true, slots, out _) >= 0;
+			candidates.Clear();
+		}
+
 		var reprisalKept = false;
 		var bestMask = BestBundle(candidates, predicted, budget, false, false, slots, out var bestAfter);
 		if (bestMask >= 0)
@@ -239,12 +265,26 @@ public partial class CustomRotation
 		// What RSR knows beforehand is availability (InvulnerabilityReadyBy), not a refusal.
 		var invulnerabilityAvailable = Service.Config.InvulnerabilityBeforeLethalTankbuster && invulnerability != null
 			&& InvulnerabilityReadyBy(cast.Remaining - gcd);
+
+		// Living Dead for a figure only reckoned: with the healing after the fall not secured the fall kills for certain, the
+		// hit only at the hardest vulnerability, where a bundle survives the plain figure - everything goes then.
+		// Covered here means an invulnerability standing that lets him fall with nothing to fill him up (StandingFallRisk).
+		if (hardened && bestMask < 0
+			&& (covered || (invulnerabilityAvailable && invulnerability!.ID == (uint)ActionID.LivingDeadPvE
+				&& Player is { } darkKnight && StatusHelper.WalkingDeadRisk(darkKnight).Length > 0))
+			&& BestBundle(candidates, plain, budget, true, true, slots, out _) >= 0)
+		{
+			covered = false;
+			invulnerabilityAvailable = false;
+		}
+
 		if (bestMask >= 0)
 		{
-			TraceLivingDeadLeft(cast, fallRisk);
-			SetPlan(new TankbusterPlan(cast, Pick(candidates, bestMask), false, true, bestAfter, ReprisalKept: reprisalKept));
+			TraceFallAvoided(cast, fallRisk);
+			SetPlan(new TankbusterPlan(cast, Pick(candidates, bestMask), false, true, bestAfter, ReprisalKept: reprisalKept,
+				VulnerabilityUnmeasured: vulnerabilityUnmeasured));
 			FindNeeded(candidates, bestMask, pending, standing, predicted, budget, slots);
-			_invulnerabilityCanTakeOver = invulnerabilityAvailable;
+			_invulnerabilityCanTakeOver = invulnerabilityAvailable && FallRisk(invulnerability!.ID).Length == 0;
 		}
 		else if (covered)
 		{
@@ -252,7 +292,8 @@ public partial class CustomRotation
 		}
 		else if (invulnerabilityAvailable)
 		{
-			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, PressesLeft: pressesLeft));
+			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, PressesLeft: pressesLeft, VulnerabilityUnmeasured: hardened,
+				Waits: rotationMaySurvive));
 		}
 		else
 		{
@@ -260,8 +301,9 @@ public partial class CustomRotation
 			// out takes the most off the hit (rule 5).
 			candidates.Sort((a, b) => Value(b, predicted).CompareTo(Value(a, predicted)));
 			var all = (1 << candidates.Count) - 1;
-			SetPlan(new TankbusterPlan(cast, Pick(candidates, all), false, false, After(predicted, candidates, all, out _, out _),
-				PressesLeft: pressesLeft));
+			SetPlan(new TankbusterPlan(cast, Pick(candidates, all), false, false,
+				After(ratio > 0f ? predicted : plain, candidates, all, out _, out _),
+				PressesLeft: pressesLeft, VulnerabilityUnmeasured: hardened));
 
 			// Everything goes, in the hope of someone else's help: every member and every
 			// own mitigation that stands is needed.
@@ -423,13 +465,13 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The triage for every help of a tank that takes a member what he needs himself - Nascent Flash, Heart of Corundum
+	/// The triage for every help of a tank that takes a member what he needs himself - Nascent Flash, Heart of Corundum, Intervention
 	/// (concept 09, "Die Triage: wer verzichtet, wenn beide es brauchen"): a healer in the critical class wins, as the
 	/// party falls with its healer. Against an unmeasured tankbuster, any other member in the critical class wins while
 	/// you are not critical yourself: his death is certain, yours only possible. Against a measured one (K2-K4) any
 	/// other member wins only while your invulnerability can take over and you are not critical - then both live; without
-	/// it your death without the member is measured and certain (D3). Living Dead takes over only against another tank: it
-	/// drops you to 1 HP and kills you unless your full HP is healed after it. When the help goes,
+	/// it your death without the member is measured and certain (D3). It takes over only where you stand after it
+	/// (<see cref="FallRisk"/>), Living Dead only for another tank besides: its way over the fall has no reserve. When the help goes,
 	/// the plan reckons without the member and draws the invulnerability if nothing less survives.
 	/// </summary>
 	internal static bool HelpWinsTriage(IBattleChara member)
@@ -454,6 +496,64 @@ public partial class CustomRotation
 			&& (member.IsJobCategory(JobRole.Tank) || !TargetFilter.PlayerIsJobs(ECommons.ExcelServices.Job.DRK));
 	}
 
+	/// <summary>
+	/// Whether a tank needs for himself what <paramref name="help"/> on another member would take - the same button, recast
+	/// group or gauge (concept 09, "Die Triage: wer verzichtet, wenn beide es brauchen"): he is about to die, a pull is on
+	/// him, or a tankbuster on him lands before it is back; for the last two only while his single defence would use it.
+	/// </summary>
+	/// <remarks>
+	/// How hard an unmeasured tankbuster hits is not known (BossModReborn gives no amount), so an announced one on him counts
+	/// as possibly lethal, unless an invulnerability covers him until it lands. Beyond the window in which BossModReborn names
+	/// who is hit, it is taken to be his while his target has him targeted (an inference: some hit the second in enmity).
+	/// </remarks>
+	/// <param name="help">The action on another member.</param>
+	/// <param name="own">What he would use on himself instead; the same action where it can go on either.</param>
+	/// <param name="usedInDefence">Whether his single defence would use it for the hit.</param>
+	protected static bool NeedsHelpHimself(IBaseAction help, IBaseAction own, bool usedInDefence = true)
+	{
+		var player = Player;
+		if (player == null)
+		{
+			return false;
+		}
+
+		if (player.IsInCriticalClass())
+		{
+			return true;
+		}
+
+		// A pull on him: every enemy hits into the mitigation, and given away it is gone for a whole cooldown. Not under an
+		// invulnerability that outlasts it.
+		if (usedInDefence && DataCenter.TankPullOnPlayer
+			&& !TankbusterForecast.PlayerInvulnerableThrough(DefensiveValues.DurationOf(own.ID)))
+		{
+			return true;
+		}
+
+		// A measured tankbuster answers with figures: the plan needs it when no surviving bundle does without it (K2-K4).
+		if (TankbusterPlanActive)
+		{
+			return HelpTakesNeededMember(help);
+		}
+
+		// Where the defence would not use it, holding it keeps the help from the member for nothing.
+		if (!usedInDefence)
+		{
+			return false;
+		}
+
+		if (DataCenter.IsHostileCastingTankBusterAtMe)
+		{
+			return !TankbusterForecast.PlayerInvulnerableThroughEveryCast();
+		}
+
+		// An invulnerability that lasts until the hit lands, a GCD after its cast at most as in the plan, already decides it
+		// (concept 09, "Ist er mit Bestehendem wegsteckbar?").
+		return BMRTankbusterWithin(help.Cooldown.RecastTimeOneChargeRaw)
+			&& (DataCenter.BMRTankbusterHitsPlayer ?? ObjectHelper.PlayerIsTargetOnSelf())
+			&& !TankbusterForecast.PlayerInvulnerableThrough(BMRTankbusterIn + DataCenter.DefaultGCDTotal);
+	}
+
 	/// <summary>Whether your invulnerability can take the measured tankbuster over from a member the plan loses.</summary>
 	private static bool InvulnerabilityTakesOver => TankbusterPlanActive && _invulnerabilityCanTakeOver;
 
@@ -465,16 +565,15 @@ public partial class CustomRotation
 	/// </summary>
 	/// <param name="help">The action that protects another member.</param>
 	/// <param name="act">The action, when it can be used.</param>
-	/// <param name="tanksOnly">Only another tank, where the setting text says co-tank.</param>
 	/// <param name="alsoTakes">A further condition of the rotation on the member, such as its own triage.</param>
 	/// <param name="skipTargetStatusNeedCheck">Skip the action's own status condition on the target.</param>
-	protected static bool HelpTankbusterTarget(IBaseAction help, out IAction? act, bool tanksOnly = false,
+	protected static bool HelpTankbusterTarget(IBaseAction help, out IAction? act,
 		Func<IBattleChara, bool>? alsoTakes = null, bool skipTargetStatusNeedCheck = false)
 	{
 		// The conditions go in as this call's target filter, on top of the action's own CanTarget (concept 24, A971).
 		var playerId = Player?.GameObjectId ?? 0;
 		return help.CanUse(out act, skipTargetStatusNeedCheck: skipTargetStatusNeedCheck, targetOverride: TargetType.Tankbuster,
-			targetFilter: t => t.GameObjectId != playerId && (!tanksOnly || t.IsJobCategory(JobRole.Tank)) && (alsoTakes == null || alsoTakes(t)));
+			targetFilter: t => t.GameObjectId != playerId && (alsoTakes == null || alsoTakes(t)));
 	}
 
 	/// <summary>Whether a plan stands for a measured tankbuster cast at you (any state).</summary>
@@ -770,25 +869,43 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Living Dead alone keeps the player alive - no Walking Dead, Undead Rebirth or another tank's invulnerability beside
-	/// it - and the healing Walking Dead would ask for is not secured: why not. Empty otherwise.
+	/// What leaves the tank dead or near it after a hit under the invulnerability that stands on him: Living Dead, or
+	/// Holmgang, with nothing to fill him up after the fall (<see cref="FallRisk"/>). Empty when he is safe, and under
+	/// Walking Dead or Undead Rebirth, where the fall is behind him.
 	/// </summary>
-	private static string LivingDeadRisk()
+	private static string StandingFallRisk()
 	{
-		return Player is { } player && StatusHelper.PlayerHasStatus(false, StatusHelper.DeathTriggeredStatus)
-			? StatusHelper.WalkingDeadRisk(player)
+		return StatusHelper.PlayerHasStatus(false, StatusHelper.DeathTriggeredStatus)
+			? FallRisk((uint)ActionID.LivingDeadPvE)
+			: StatusHelper.PlayerHasStatus(false, StatusID.Holmgang_409)
+			? FallRisk((uint)ActionID.HolmgangPvE)
 			: string.Empty;
 	}
 
-	private static void TraceLivingDeadLeft(TankbusterForecast.Cast cast, string risk)
+	/// <summary>
+	/// Hallowed Ground and Superbolide keep the hit off. Living Dead and Holmgang let it through and hold the health above
+	/// zero: Living Dead kills unless the full health comes back in ten seconds, Holmgang leaves 1 HP for the next
+	/// auto-attack. Why nothing secures the healing after it; empty when something does.
+	/// </summary>
+	private static string FallRisk(uint invulnerabilityId)
 	{
-		if (risk.Length == 0 || _livingDeadLeftTraced == cast.Serial)
+		return (ActionID)invulnerabilityId switch
+		{
+			ActionID.LivingDeadPvE => Player is { } player ? StatusHelper.WalkingDeadRisk(player) : string.Empty,
+			ActionID.HolmgangPvE => DataCenter.AnyLivingHealer(false) ? string.Empty : "no healer lives to fill him up again",
+			_ => string.Empty,
+		};
+	}
+
+	private static void TraceFallAvoided(TankbusterForecast.Cast cast, string risk)
+	{
+		if (risk.Length == 0 || _fallAvoidedTraced == cast.Serial)
 		{
 			return;
 		}
 
-		_livingDeadLeftTraced = cast.Serial;
-		DefenseTrace.Line($"tankbuster #{cast.ActionId}: Living Dead stands, but {risk} - the plan keeps him above zero");
+		_fallAvoidedTraced = cast.Serial;
+		DefenseTrace.Line($"tankbuster #{cast.ActionId}: {(StatusHelper.PlayerHasStatus(false, StatusID.Holmgang_409) ? "Holmgang" : "Living Dead")} stands, but {risk} - the plan keeps him above zero");
 	}
 
 	/// <summary>
@@ -871,12 +988,17 @@ public partial class CustomRotation
 		var summary = plan.Covered
 			? "the invulnerability already covers it, nothing else"
 			: plan.Invulnerability
-				? "nothing less survives it: the invulnerability"
+				? plan.VulnerabilityUnmeasured
+					? "not measured under the vulnerability you carry, nothing less survives the hardest known: the invulnerability"
+					: plan.Waits
+						? "the ready defence would survive it, the invulnerability waits for it until the last GCD"
+						: "nothing less survives it: the invulnerability"
 				: !plan.Survivable
-					? $"nothing survives it and no invulnerability, everything goes ({Names(plan.Mitigations)})"
+					? $"{(plan.VulnerabilityUnmeasured ? "not measured under the vulnerability you carry" : "nothing survives it")} and no invulnerability, everything goes ({Names(plan.Mitigations)})"
 					: plan.Mitigations.Length == 0
 						? "survivable as it stands, nothing spent"
-						: Names(plan.Mitigations) + (plan.ReprisalKept ? " (Reprisal kept for the announced raidwide)" : string.Empty);
+						: Names(plan.Mitigations) + (plan.ReprisalKept ? " (Reprisal kept for the announced raidwide)" : string.Empty)
+							+ (plan.VulnerabilityUnmeasured ? " (nothing held beside it: not measured under the vulnerability you carry)" : string.Empty);
 		if (plan.PressesLeft >= 0)
 		{
 			summary += $" (a set that survives needs more than the {plan.PressesLeft} press(es) left before the snapshot)";
@@ -916,13 +1038,13 @@ public partial class CustomRotation
 		if (plan.Invulnerability)
 		{
 			var invulnerability = Invulnerability;
-			if (invulnerability == null || InvulnerabilityCovers(plan.Cast, true))
+			if (invulnerability == null || InvulnerabilityCovers(plan.Cast, true) || (plan.Waits && plan.Cast.Remaining > gcd))
 			{
 				return false;
 			}
 
 			// Retried every cycle: a refusal here is a block on every ability (stun, amnesia), no answer about it.
-			return PressForTankbuster(invulnerability, plan, gcd, "invulnerability, nothing less survives", out act, notesRefusal: false,
+			return PressForTankbuster(invulnerability, plan, gcd, plan.VulnerabilityUnmeasured ? "invulnerability, not measured under your vulnerability" : "invulnerability, nothing less survives", out act, notesRefusal: false,
 				isInvulnerability: true);
 		}
 
@@ -1120,6 +1242,12 @@ public partial class CustomRotation
 			return false;
 		}
 
+		// Nor does a figure measured without the vulnerability he carries (concept 09, "Das Zurückhalten", A1615).
+		if (plan.VulnerabilityUnmeasured)
+		{
+			return false;
+		}
+
 		// No healer alive: what the hit takes beyond the cheapest set is lost for good, and the next tankbuster meets
 		// the tank with that much less - the reserve kept for it buys nothing then. The rest goes on this one too, where
 		// it also covers the auto-attacks after it; the plan's own set still goes first. In the model he lives 28 %
@@ -1160,7 +1288,31 @@ public partial class CustomRotation
 			}
 		}
 
+		// Beside the plan the barrier that a break pays for, where every hit of this tankbuster would have broken it this
+		// fight: it costs nothing then, so it is no greater means - unless tankbusters of this fight came closer than its
+		// recast, and it would be missing for the next (concept 10, "Neben dem Plan geht die Barriere", A1627).
+		if (BarrierThatPaysForItself is { } barrier && !_allowedNow.Contains(barrier.ID)
+			&& DefensiveValues.For(barrier.ID).Barrier is var takes and > 0f
+			&& plan.Cast.Remaining <= WindowOpensAt(DefensiveValues.DurationOf(barrier.ID), plan.Cast, gcd, false)
+			&& TankSwapWatch.LeastShareOnPlayer(plan.Cast.ActionId) is var least && least >= takes
+			&& TankbusterForecast.ClosestHitsOnPlayer > barrier.Cooldown.RecastTimeOneChargeRaw)
+		{
+			_ = _allowedNow.Add(barrier.ID);
+			_ = _allowedNow.Add(barrier.AdjustedID);
+			if (_barrierBesidePlanTraced != plan.Cast.Serial)
+			{
+				_barrierBesidePlanTraced = plan.Cast.Serial;
+				DefenseTrace.Line($"tankbuster #{plan.Cast.ActionId}: the barrier goes beside the plan, every hit of it this fight took at least {least:P0} of max HP");
+			}
+		}
+
 		IBaseAction.AllowedDefenceOnSelf = _allowedNow;
 		return true;
 	}
+
+	/// <summary>
+	/// The job's barrier that refunds its cost once a hit has spent it, if it has one: The Blackest Night's Dark Arts. Null
+	/// for every other tank; their barriers and mitigations are gone for the next tankbuster once pressed.
+	/// </summary>
+	private protected virtual IBaseAction? BarrierThatPaysForItself => null;
 }

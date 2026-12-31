@@ -164,7 +164,7 @@ internal static class TankbusterHelp
 		}
 
 		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId) is { } row
-			? row.Name.ExtractText()
+			? row.Name.ToString()
 			: string.Empty;
 		what = $"aimed cast {name} #{actionId} by {caster?.Name.TextValue} at {member.Name.TextValue}: {share:P0} of max HP"
 			+ $" for a non-tank, leaves {left:P0}" + (confirmed ? string.Empty : ", not confirmed in this game version");
@@ -193,6 +193,33 @@ internal static class TankbusterHelp
 		{
 			var member = party[i];
 			if (member != null && member.GameObjectId != player?.GameObjectId && AimedHitCallsForDefence(member, out _))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
+	/// Whether nothing but a barrier or mitigation keeps <paramref name="member"/> alive: an enemy attacks him, he is in the
+	/// critical class, and no heal reaches him (concept 07, "Heilung, die nur geschwächt ankommt", A1641). An announced hit
+	/// opens the defence without this; it stands for the attacks nothing announces.
+	/// </summary>
+	internal static bool OnlyProtectionHelps(IBattleChara member)
+	{
+		return DataCenter.TargetedPartyMembers.Contains(member.GameObjectId)
+			&& member.HealingDoesNothing()
+			&& member.IsInCriticalClass();
+	}
+
+	/// <summary>Whether a party member stands whom <see cref="OnlyProtectionHelps"/>.</summary>
+	internal static bool OnlyProtectionHelpsSomeone()
+	{
+		var party = DataCenter.PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			if (party[i] is { IsDead: false } member && OnlyProtectionHelps(member))
 			{
 				return true;
 			}

@@ -77,7 +77,7 @@ internal static class ActionPenaltyWatch
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		_seen.Clear();
 		lock (OtherConfiguration.ActionPenaltyGate)
 		{
@@ -255,7 +255,7 @@ internal static class ActionPenaltyWatch
 		_ = OtherConfiguration.SaveActionPenaltySightings();
 		if (lifted)
 		{
-			DefenseTrace.Line($"{action.Name.ExtractText()} #{action.RowId} laid status #{status} again: no longer refuted"
+			DefenseTrace.Line($"{action.Name.ToString()} #{action.RowId} laid status #{status} again: no longer refuted"
 				+ " - no action under way when it lands from now on");
 		}
 
@@ -265,7 +265,7 @@ internal static class ActionPenaltyWatch
 		}
 
 		_ = OtherConfiguration.SaveActionPenaltyCasts();
-		DefenseTrace.Line($"learned: {action.Name.ExtractText()} #{action.RowId} lays status #{status}, which damages every action"
+		DefenseTrace.Line($"learned: {action.Name.ToString()} #{action.RowId} lays status #{status}, which damages every action"
 			+ " - no action under way when it lands from now on");
 	}
 
@@ -302,7 +302,7 @@ internal static class ActionPenaltyWatch
 		}
 
 		_ = OtherConfiguration.SaveActionPenaltySightings();
-		DefenseTrace.Line($"{action.Name.ExtractText()} #{action.RowId} hit its target without status #{status}: {sighting.Without} landing(s) without,"
+		DefenseTrace.Line($"{action.Name.ToString()} #{action.RowId} hit its target without status #{status}: {sighting.Without} landing(s) without,"
 			+ $" {sighting.With} with it in game version {game}, {sighting.Before} with it before"
 			+ (refuted ? " - refuted: it holds no spells until it lays the status again" : string.Empty));
 	}
@@ -314,7 +314,7 @@ internal static class ActionPenaltyWatch
 	/// </summary>
 	internal static float LandsOnPlayerIn()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var best = float.MaxValue;
 		foreach (var cast in _casting.Values)
 		{
@@ -387,8 +387,8 @@ internal static class ActionPenaltyWatch
 			return;
 		}
 
-		// A989: the landing only after "none" is out - DateTime.Now.AddSeconds(float.MaxValue) throws.
-		var landing = DateTime.Now.AddSeconds(landsIn);
+		// A989: the landing only after "none" is out - DateTime.UtcNow.AddSeconds(float.MaxValue) throws.
+		var landing = DateTime.UtcNow.AddSeconds(landsIn);
 		if (Math.Abs((landing - _tracedLanding).TotalSeconds) < DataCenter.DefaultGCDTotal)
 		{
 			return;

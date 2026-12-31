@@ -1,6 +1,6 @@
 # PLD — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `PaladinRotation`
 - Rotation: `RotationSolver/Rotations/Tank/Paladin/PLD_Reborn.cs`
@@ -8,7 +8,7 @@ Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nic
 
 ## Nutzung
 
-direkt: 43 · ungenutzt: 1 · über andere Aktion: 3
+direkt: 41 · nur gelesen: 2 · ungenutzt: 1 · über andere Aktion: 3
 
 | Stufe | Aktion | Id | Art | Nutzung |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ direkt: 43 · ungenutzt: 1 · über andere Aktion: 3
 | Job | Fast Blade (`FastBladePvE`) | 9 | Weaponskill | direkt |
 | Job | Fight or Flight (`FightOrFlightPvE`) | 20 | Ability | direkt |
 | Job | Goring Blade (`GoringBladePvE`) | 3538 | Weaponskill | direkt |
-| Job | Guardian (`GuardianPvE`) | 36920 | Ability | direkt |
+| Job | Guardian (`GuardianPvE`) | 36920 | Ability | nur gelesen |
 | Job | Hallowed Ground (`HallowedGroundPvE`) | 30 | Ability | direkt |
 | Job | Holy Circle (`HolyCirclePvE`) | 16458 | Spell | direkt |
 | Job | Holy Sheltron (`HolySheltronPvE`) | 25746 | Ability | direkt |
@@ -51,7 +51,7 @@ direkt: 43 · ungenutzt: 1 · über andere Aktion: 3
 | Job | Requiescat (`RequiescatPvE`) | 7383 | Ability | direkt |
 | Job | Riot Blade (`RiotBladePvE`) | 15 | Weaponskill | direkt |
 | Job | Royal Authority (`RoyalAuthorityPvE`) | 3539 | Weaponskill | direkt |
-| Job | Sentinel (`SentinelPvE`) | 17 | Ability | direkt |
+| Job | Sentinel (`SentinelPvE`) | 17 | Ability | nur gelesen |
 | Job | Sepulchre (`SepulchrePvE`) | 36919 | Weaponskill | direkt |
 | Job | Sheltron (`SheltronPvE`) | 3542 | Ability | direkt |
 | Job | Shield Bash (`ShieldBashPvE`) | 16 | Weaponskill | direkt |
@@ -105,7 +105,6 @@ direkt: 43 · ungenutzt: 1 · über andere Aktion: 3
 | Circle of Scorn | Regel prüft | Imperator |
 | Confiteor | ActionCheck liest | Imperator |
 | Confiteor | ActionCheck liest | Requiescat |
-| Cover | Regel sperrt vorher | Intervention |
 | Divine Veil | Regel sperrt vorher | Passage of Arms |
 | Expiacion | Regel prüft | Fight or Flight |
 | Expiacion | Regel prüft | Imperator |
@@ -114,18 +113,14 @@ direkt: 43 · ungenutzt: 1 · über andere Aktion: 3
 | Fast Blade | Regel prüft | Total Eclipse |
 | Fight or Flight | Regel prüft | Atonement |
 | Fight or Flight | Regel prüft | Fast Blade |
-| Fight or Flight | Regel sperrt vorher | Intervention |
 | Fight or Flight | Regel prüft | Prominence |
 | Fight or Flight | Regel prüft | Rage of Halone |
 | Fight or Flight | Regel prüft | Riot Blade |
 | Fight or Flight | Regel prüft | Royal Authority |
 | Fight or Flight | Regel prüft | Total Eclipse |
 | Goring Blade | StatusNeed GoringBladeReady | Fight or Flight |
-| Guardian | Regel prüft | Sentinel |
-| Holy Sheltron | Regel sperrt vorher | Intervention |
 | Holy Spirit | Regel prüft | Supplication |
 | Imperator | Regel prüft | Fight or Flight |
-| Imperator | Regel sperrt vorher | Intervention |
 | Intervention | StatusNeed Defiance | Status Defiance |
 | Intervention | StatusNeed Grit | Status Grit |
 | Intervention | StatusNeed IronWill | Status IronWill |
@@ -136,22 +131,17 @@ direkt: 43 · ungenutzt: 1 · über andere Aktion: 3
 | Rage of Halone | Regel prüft | Royal Authority |
 | Rage of Halone | Regel prüft | Sepulchre |
 | Rage of Halone | Regel prüft | Supplication |
-| Rampart | Regel prüft | Guardian |
-| Rampart | Regel prüft | Sentinel |
 | Reprisal | Regel sperrt vorher | Divine Veil |
 | Reprisal | Regel sperrt vorher | Passage of Arms |
 | Requiescat | Regel prüft | Fight or Flight |
 | Requiescat | Regel prüft | Holy Circle |
-| Requiescat | Regel sperrt vorher | Intervention |
 | Riot Blade | ComboIds | Fast Blade |
 | Riot Blade | Regel prüft | Fast Blade |
 | Riot Blade | Regel prüft | Rage of Halone |
 | Riot Blade | Regel prüft | Total Eclipse |
 | Royal Authority | ComboIds | Riot Blade |
-| Sentinel | Regel prüft | Guardian |
 | Sepulchre | Regel prüft | Rage of Halone |
 | Sheltron | Regel prüft | Holy Sheltron |
-| Sheltron | Regel sperrt vorher | Intervention |
 | Shield Bash | Regel prüft | Low Blow |
 | Spirits Within | Regel prüft | Expiacion |
 | Spirits Within | Regel prüft | Fight or Flight |
@@ -208,4 +198,6 @@ Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der
 
 Maschinelle Liste; die Bewertung je Eintrag steht im Konzept.
 
+- Guardian (`GuardianPvE`, Ability): nur gelesen
 - Release Iron Will (`ReleaseIronWillPvE`, Ability): ungenutzt
+- Sentinel (`SentinelPvE`, Ability): nur gelesen

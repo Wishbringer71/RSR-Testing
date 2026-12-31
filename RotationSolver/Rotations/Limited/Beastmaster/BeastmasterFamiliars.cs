@@ -542,7 +542,7 @@ public partial class BeastmasterRotation
 	private static CaptureWatch FollowSecondCapture(IBattleChara hostile, CaptureWatch watch)
 	{
 		var left = hostile.StatusTime(true, StatusID.InterestCaptured);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var pressed = CapturePressedWithinGcd() ? now.AddSeconds(-DataCenter.DefaultGCDElapsed) : default;
 		if (!watch.Marked)
 		{
@@ -596,7 +596,7 @@ public partial class BeastmasterRotation
 	public static void CaptureAimed(IBattleChara target)
 	{
 		var pet = CapturableFamiliar(target);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		_captureWatch[target.GameObjectId] = _captureWatch.TryGetValue(target.GameObjectId, out var known)
 			? known with { Aimed = true, AimedAt = now }
 			: new CaptureWatch(target.Name.TextValue, pet, true, now, false, target.GetCorrectedTTK());
@@ -666,7 +666,7 @@ public partial class BeastmasterRotation
 			{
 				_captureLanding = DataCenter.DefaultGCDElapsed;
 				// By RSR when it chose Capture on this enemy within a weaponskill before the press.
-				var pressedAt = DateTime.Now.AddSeconds(-DataCenter.DefaultGCDElapsed);
+				var pressedAt = DateTime.UtcNow.AddSeconds(-DataCenter.DefaultGCDElapsed);
 				var byRsr = watch.Aimed && watch.AimedAt >= pressedAt.AddSeconds(-DataCenter.DefaultGCDTotal);
 				DefenseTrace.Line($"Capture: mark on {watch.Name} ({watch.Pet}) {_captureLanding:F2} s after the press "
 					+ (byRsr ? "by RSR" : "by hand") + $", {hostile.GetHealthRatio():P1} HP - the next Capture counts "
@@ -714,7 +714,7 @@ public partial class BeastmasterRotation
 			return false;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		foreach (var record in DataCenter.RecordActions)
 		{
 			if (record.Action.RowId == (uint)ActionID.CapturePvE)
@@ -1022,7 +1022,7 @@ public partial class BeastmasterRotation
 	{
 		_assignAwaited = [(byte)first, (byte)second, (byte)third];
 		_assignLast = _assignAwaited;
-		_assignSentAt = DateTime.Now;
+		_assignSentAt = DateTime.UtcNow;
 		var answer = GameMain.ExecuteCommand(AssignBattlehornsCommand, (byte)first, (byte)second, (byte)third, 0);
 		DefenseTrace.Line($"battlehorn assignment sent: {first}, {second}, {third} - the client answered {answer}");
 	}
@@ -1041,7 +1041,7 @@ public partial class BeastmasterRotation
 				return false;
 			}
 
-			var waited = (DateTime.Now - _assignSentAt).TotalSeconds;
+			var waited = (DateTime.UtcNow - _assignSentAt).TotalSeconds;
 			var shown = SlotsShow(_assignAwaited);
 			if (!shown && waited <= DataCenter.DefaultGCDTotal)
 			{

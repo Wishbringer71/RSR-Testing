@@ -49,7 +49,7 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The party's first living tank, or null if there is none.
+	/// The party's living tank, the one in stance where there are two; null if there is none.
 	/// </summary>
 	protected static IBattleChara? PartyTank => DataCenter.PartyTank;
 
@@ -248,19 +248,21 @@ public partial class CustomRotation
 			return false;
 		}
 
-		if (raise != null && raise.EnoughLevel && CurrentMp < action.Info.MPNeed + raise.Info.MPNeed)
+		if (CurrentMp < action.Info.MPNeed + ActionBasicInfo.RaiseReserve(raise))
 		{
 			return false;
 		}
 
+		action.Info.PullUpkeepDue();
 		if (!action.CanUse(out act, targetOverride: TargetType.Tank))
 		{
 			act = null;
 			return false;
 		}
 
+		// Out of reach, the choice falls on the other tank, who holds no pack: then nobody gets it (A1618).
 		var tank = action.Target.Target;
-		if (tank != null && tank.GetForecastHealthRatio() > floorHealthRatio
+		if (tank != null && tank.GameObjectId == PartyTank?.GameObjectId && tank.GetForecastHealthRatio() > floorHealthRatio
 			&& (heldBy == null && DotPlanner.RenewsHealOnTicks(action)
 				? DotPlanner.HealDue(action, tank)
 				: tank.WillStatusEndGCD(action.Config.StatusRefreshGcdCount, 0, action.Setting.StatusFromSelf, heldBy ?? action.Setting.TargetStatusProvide ?? [])))
@@ -374,21 +376,28 @@ public partial class CustomRotation
 			&& BMRRaidwideIn <= tool.Cooldown.RecastTimeOneChargeRaw;
 
 	/// <summary>
-	/// Whether a debuff that lowers what the enemy deals - Reprisal, Feint, Addle, Dismantle - stays back in the single
-	/// defence for the raidwide BossModReborn announces, for every role.
+	/// Whether what helps every member at a raidwide and only the one struck at a tankbuster stays back in the single
+	/// defence for the raidwide BossModReborn announces, for every role: a debuff that lowers what the enemy deals - Reprisal,
+	/// Feint, Addle, Dismantle - or a timed protection around the player, as Troubadour, Shield Samba or Holos.
 	/// </summary>
 	/// <remarks>
-	/// It lies on the enemy and lowers every hit he deals while it lasts, the tankbuster and the raidwide alike. Only when
-	/// the raidwide lands after it has run out and before it is back does using it now cost every member its share there.
+	/// It lowers every hit while it lasts, the tankbuster and the raidwide alike. Only when the raidwide lands after it has
+	/// run out and before it is back does using it now cost every member its share there.
 	/// Then the criterion decides: who is in serious danger without it. A member who takes the tankbuster covered
 	/// (<see cref="TankbusterHelp.EveryTankbusterIsCovered"/>) is not, while the party has no personal tool of that size. It
 	/// yields when the player or a tank is in the critical class (concept 08, "Gegner-Debuffs am Tankbuster und am Raidwide",
-	/// A244, A1319).
+	/// A244, A1319, A1604).
 	/// </remarks>
-	internal static bool KeepsEnemyDebuffForRaidwide(IBaseAction action)
+	internal static bool KeepsPartyHelpForRaidwide(IBaseAction action)
 	{
-		return OnlyLowersWhatEnemiesDeal(action)
-			&& RaidwideAfterEffectBeforeRecast(action, DebuffDurationOfAction(action.ID))
+		if (!OnlyLowersWhatEnemiesDeal(action) && !(action.Setting.IsFriendly && action.Info.EffectRange > 0))
+		{
+			return false;
+		}
+
+		// Without a stated duration it is unknown whether one use would cover both hits, and it goes.
+		var lasts = EffectDurationOfAction(action.ID);
+		return lasts > 0f && RaidwideAfterEffectBeforeRecast(action, lasts)
 			&& TankbusterHelp.EveryTankbusterIsCovered()
 			&& HoldSingleDefense(true, $"{action.Name} kept for the announced raidwide");
 	}

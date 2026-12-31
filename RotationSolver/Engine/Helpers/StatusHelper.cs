@@ -607,8 +607,7 @@ public static partial class StatusHelper
 
 	internal static bool IsInvincibleStatus(uint statusId)
 	{
-		return (TryGetStatusRow(statusId, out var row) && row.Icon == 15024)
-			|| IsListedInvincible(statusId);
+		return TellsInvulnerability(statusId) || IsListedInvincible(statusId);
 	}
 
 	internal static bool HasInvincibleStatus(this IBattleChara battleChara)
@@ -656,7 +655,7 @@ public static partial class StatusHelper
 			return false;
 		}
 
-		return (status.RemainingTime > 3 && TryGetStatusRow(status.StatusId, out var row) && row.Icon == 215503)
+		return EndsInDeath((StatusID)status.StatusId)
 			|| status.Param > 2
 			|| status.RemainingTime > 20
 			|| OtherConfiguration.DangerousStatus?.Contains(status.StatusId) == true;
@@ -716,7 +715,7 @@ public static partial class StatusHelper
 			return false;
 		}
 
-		if (status.GameData.IsValid && status.GameData.Value.Icon == 215503 && status.RemainingTime > 3)
+		if (EndsInDeath((StatusID)status.StatusId))
 		{
 			return true;
 		}

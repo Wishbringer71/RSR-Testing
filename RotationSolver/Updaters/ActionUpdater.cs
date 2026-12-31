@@ -146,7 +146,7 @@ internal static partial class ActionUpdater
 		UpdateMoving(now);
 		UpdateLifetime(now);
 		BurstWatch.Frame();
-		OwnSpeed.Frame(DateTime.Now);
+		OwnSpeed.Frame(DateTime.UtcNow);
 	}
 
 	private static long _startCombatTick;
@@ -194,7 +194,7 @@ internal static partial class ActionUpdater
 			DefenseTrace.Line($"combat started; ordinary GCD {ordinary:F2} s "
 				+ $"({(spellJob ? "spell" : "weaponskill")}), weaponskill "
 				+ $"{ActionManager.GetAdjustedRecastTime(ActionType.Action, (uint)ActionID.HeatedSplitShotPvE) / 1000f:F2} s; "
-				+ OwnSpeed.CombatStarted(DateTime.Now, ordinary));
+				+ OwnSpeed.CombatStarted(DateTime.UtcNow, ordinary));
 		}
 		else if (ends)
 		{

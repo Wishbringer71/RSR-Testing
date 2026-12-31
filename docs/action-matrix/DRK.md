@@ -1,6 +1,6 @@
 # DRK — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `DarkKnightRotation`
 - Rotation: `RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.cs`
@@ -8,7 +8,7 @@ Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nic
 
 ## Nutzung
 
-direkt: 40 · ungenutzt: 1 · über andere Aktion: 2
+direkt: 38 · nur gelesen: 2 · ungenutzt: 1 · über andere Aktion: 2
 
 | Stufe | Aktion | Id | Art | Nutzung |
 |---|---|---|---|---|
@@ -44,9 +44,9 @@ direkt: 40 · ungenutzt: 1 · über andere Aktion: 2
 | Job | Salt and Darkness (`SaltAndDarknessPvE`) | 25755 | Ability | direkt |
 | Job | Salted Earth (`SaltedEarthPvE`) | 3639 | Ability | direkt |
 | Job | Scarlet Delirium (`ScarletDeliriumPvE`) | 36928 | Weaponskill | direkt |
-| Job | Shadow Wall (`ShadowWallPvE`) | 3636 | Ability | direkt |
+| Job | Shadow Wall (`ShadowWallPvE`) | 3636 | Ability | nur gelesen |
 | Job | Shadowbringer (`ShadowbringerPvE`) | 25757 | Ability | direkt |
-| Job | Shadowed Vigil (`ShadowedVigilPvE`) | 36927 | Ability | direkt |
+| Job | Shadowed Vigil (`ShadowedVigilPvE`) | 36927 | Ability | nur gelesen |
 | Job | Shadowstride (`ShadowstridePvE`) | 36926 | Ability | direkt |
 | Job | Souleater (`SouleaterPvE`) | 3632 | Weaponskill | direkt |
 | Job | Stalwart Soul (`StalwartSoulPvE`) | 16468 | Spell | direkt |
@@ -109,12 +109,8 @@ direkt: 40 · ungenutzt: 1 · über andere Aktion: 2
 | Impalement | Regel prüft | Torcleaver |
 | Living Shadow | Regel prüft | Hard Slash |
 | Quietus | Regel prüft | Bloodspiller |
-| Rampart | Regel prüft | Shadow Wall |
-| Rampart | Regel prüft | Shadowed Vigil |
 | Reprisal | Regel sperrt vorher | Oblation |
 | Salt and Darkness | StatusNeed SaltedEarth | Status SaltedEarth |
-| Shadow Wall | Regel prüft | Shadowed Vigil |
-| Shadowed Vigil | Regel prüft | Shadow Wall |
 | Souleater | ComboIds | Syphon Strike |
 | Stalwart Soul | ComboIds | Unleash |
 | Syphon Strike | ComboIds | Hard Slash |
@@ -171,3 +167,5 @@ Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der
 Maschinelle Liste; die Bewertung je Eintrag steht im Konzept.
 
 - Release Grit (`ReleaseGritPvE`, Ability): ungenutzt
+- Shadow Wall (`ShadowWallPvE`, Ability): nur gelesen
+- Shadowed Vigil (`ShadowedVigilPvE`, Ability): nur gelesen

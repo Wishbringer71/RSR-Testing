@@ -88,6 +88,12 @@ public partial class CustomRotation
 			return true;
 		}
 
+		// An attack spell yields to the emergency heal while a hit is due on the member (concept 07, A1649).
+		if (AttackSpellMayYield())
+		{
+			return EmergencyHealAheadOfGcd(nextGCD, out act);
+		}
+
 		if (!Service.Config.UseAbility || Player.TotalCastTime > 0 || (StatusHelper.PlayerHasStatus(false, StatusID.ShackledAbilities) && DataCenter.NumberOfPartyMembersInRangeOf(8) > 1))
 		{
 			act = null;
@@ -241,9 +247,26 @@ public partial class CustomRotation
 			IBaseAction.ShouldEndSpecial = false;
 		}
 
-		if (AutoHealAreaAbility(nextGCD, out act))
+		// For a member in the critical class first what heals or protects at once, then the heal path as it stands (A1687).
+		if (HealAtOnceForCriticalMember(nextGCD, out act, out _))
 		{
 			return true;
+		}
+
+		IBaseAction.TargetOverride = TargetType.Heal;
+		IBaseAction.HealPathRunning = true;
+
+		// A heal over time alone waits for the open defence and goes behind it when that has nothing (concept 08, A1687).
+		IAction? waitingHeal = null;
+		if (AutoHealAreaAbility(nextGCD, out act))
+		{
+			if (!WaitsBehindDefence(act))
+			{
+				return true;
+			}
+
+			waitingHeal = act;
+			IBaseAction.AutoHealCheck = false;
 		}
 
 		if (DataCenter.CommandStatus.HasFlag(AutoStatus.HealSingleAbility))
@@ -265,9 +288,15 @@ public partial class CustomRotation
 			IBaseAction.ShouldEndSpecial = false;
 		}
 
-		if (AutoHealSingleAbility(nextGCD, out act))
+		if (waitingHeal == null && AutoHealSingleAbility(nextGCD, out act))
 		{
-			return true;
+			if (!WaitsBehindDefence(act))
+			{
+				return true;
+			}
+
+			waitingHeal = act;
+			IBaseAction.AutoHealCheck = false;
 		}
 
 		IBaseAction.TargetOverride = null;
@@ -341,6 +370,7 @@ public partial class CustomRotation
 				IBaseAction.SelfProtectionHitsMe = null;
 				IBaseAction.AreaDefenceRunning = false;
 				DefenseTrace.Decision("area defence (duty)", act);
+				TraceHealBehindDefence(waitingHeal, act);
 				return true;
 			}
 			// A damage dealer's single-target defence protects only himself, so under the area flag -
@@ -351,6 +381,7 @@ public partial class CustomRotation
 				IBaseAction.SelfProtectionHitsMe = null;
 				IBaseAction.AreaDefenceRunning = false;
 				DefenseTrace.Decision("area defence", act);
+				TraceHealBehindDefence(waitingHeal, act);
 				return true;
 			}
 			DefenseTrace.NothingChosen("area defence");
@@ -377,6 +408,7 @@ public partial class CustomRotation
 				{
 					IBaseAction.SelfProtectionHitsMe = null;
 					DefenseTrace.Decision("single defence (duty)", act);
+					TraceHealBehindDefence(waitingHeal, act);
 					return true;
 				}
 				if (DefenseSingleAbility(nextGCD, out act)
@@ -388,6 +420,7 @@ public partial class CustomRotation
 				{
 					IBaseAction.SelfProtectionHitsMe = null;
 					DefenseTrace.Decision("single defence", act);
+					TraceHealBehindDefence(waitingHeal, act);
 					return true;
 				}
 			}
@@ -401,6 +434,12 @@ public partial class CustomRotation
 		IBaseAction.ShouldEndSpecial = false;
 
 		IBaseAction.TargetOverride = null;
+
+		if (waitingHeal != null)
+		{
+			act = waitingHeal;
+			return true;
+		}
 
 		if (DataCenter.CommandStatus.HasFlag(AutoStatus.MoveForward))
 		{
@@ -474,6 +513,16 @@ public partial class CustomRotation
 		// It sits behind healing on purpose: keeping someone alive beats picking someone up, and a
 		// feather only costs a weave window. It was written long ago and never called at all.
 		if (DataCenter.MergedStatus.HasFlag(AutoStatus.Raise) && UsePhoenixDown(nextGCD, out act))
+		{
+			return true;
+		}
+
+		if (ActiveDutyRotation?.ProtectiveAbility(nextGCD, out act) == true || ProtectiveAbility(nextGCD, out act))
+		{
+			return true;
+		}
+
+		if (BurstMedicineAheadOfAttacks(out act))
 		{
 			return true;
 		}
@@ -552,7 +601,7 @@ public partial class CustomRotation
 	{
 		var target = heal?.Target.Target;
 		var key = (heal?.ID ?? 0u, heal != null ? target?.GameObjectId ?? 0ul : critical.GameObjectId);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var gcd = TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal);
 		if (_emergencyHealTraced.TryGetValue(key, out var last) && now - last < gcd)
 		{
@@ -807,12 +856,12 @@ public partial class CustomRotation
 		// A1368 (concept 11): not ahead of a heal that saves a member about to die - with Swiftcast up the healers hold that
 		// very heal back for the raise. The player's own raise command and "raise first" keep it.
 		if (Service.Config.RaisePlayerBySwift && DataCenter.CanRaise() && CanLateWeave
-			&& (Service.Config.RaisePlayerFirst || DataCenter.CommandStatus.HasFlag(AutoStatus.Raise) || !SavesALife(nextGCD))
+			&& !RaiseYieldsTo(nextGCD)
 			&& ((((Raise != null && nextGCD.IsTheSameTo(true, Raise))
 				// Upstream c79f584a5: a raise of the content (Variant, Bozja, Occult Crescent) takes Swiftcast as well.
 				|| nextGCD.IsTheSameTo(true, ActionID.VariantRaisePvE, ActionID.VariantRaiseIiPvE, ActionID.LostArisePvE, ActionID.OccultRaisePvE))
 					&& nextGCD is IBaseAction nextRaise && nextRaise.Info.CastTime > 0)
-				|| RaisePendingAndCastable()))
+				|| RaiseGoes))
 		{
 			if (SwiftcastPvE.CanUse(out act))
 			{

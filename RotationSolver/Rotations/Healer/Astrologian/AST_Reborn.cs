@@ -9,13 +9,14 @@ public sealed partial class AST_Reborn : AstrologianRotation
 	[RotationConfig(CombatType.PvE, Name = "Limit Macrocosmos to multihit party stacks")]
 	public bool MultiHitRestrict { get; set; } = false;
 
-	// The bell's two cases for every healer with such a limit (concept 08, "Glockenspiel", A468).
+	// The bell's two cases for every healer (concept 08, "Glockenspiel", A468). The series is no exception from the limit:
+	// Macrocosmos pays there with or without it, and no area defence is called for most series (A1606).
 	[RotationConfig(CombatType.PvE, Name = "Also before a hit that would put a party member in danger", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: Macrocosmos also goes before an announced area hit that would leave an "
 			+ "unprotected member in danger, and heals half of it back when it ends.")]
 	public bool MacrocosmosBeforeDanger { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
+	[RotationConfig(CombatType.PvE, Name = "Macrocosmos into an enemy attack that hits in a series",
 		Tooltip = "In a fight: Macrocosmos also goes into an attack learned to hit the party several times in a "
 			+ "row, and heals the series back when it ends.\nWith \"Keep the party heal tools out of a light hit "
 			+ "series\", only if its remaining damage drops the party below the area ability threshold.")]
@@ -101,7 +102,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 	// smaller heals in the time left would not keep the member alive, and the cheaper instant heal in its place where it
 	// covers that (concept 07, "Der letzte Ausweg", A1040, A1045).
 	[RotationConfig(CombatType.PvE, Name = "Last charge of Essential Dignity only as the last resort",
-		Tooltip = "In a fight: the last charge of Essential Dignity only for a member the next hit would leave near death; Celestial Intersection first where it covers.\n"
+		Tooltip = "In a fight: only when the next hit leaves a member near death or a heal figure runs late; Celestial Intersection first where it covers.\n"
 			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool EssentialDignityNeedsThreat { get; set; } = true;
 
@@ -180,8 +181,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 		}
 
 		// "Prioritize Microcosmos over all other healing when available" holds the heals below while Macrocosmos runs.
-		// Oracle above and the potion are no healing: held with them, Oracle slipped out of Divination and the potion lost
-		// its window, which closes once Divination is pressed (A404).
+		// Oracle above is no healing: held with them, it slipped out of Divination (A404).
 		var healsHeld = MicroPrio && HasMacrocosmos;
 
 		if (!healsHeld && nextGCD.IsTheSameTo(false, HeliosConjunctionPvE, AspectedHeliosPvE))
@@ -208,11 +208,6 @@ public sealed partial class AST_Reborn : AstrologianRotation
 			{
 				return true;
 			}
-		}
-
-		if (InCombat && ((IsBurst && DivinationPvE.CanUse(out _)) || HasDivination) && UseBurstMedicine(out act))
-		{
-			return true;
 		}
 
 		if (!healsHeld && StellarNow && HasGiantDominance && StellarDetonationPvE.CanUse(out act))
@@ -338,6 +333,11 @@ public sealed partial class AST_Reborn : AstrologianRotation
 						return true;
 				}
 			}
+		}
+
+		if (EssentialDignityNeedsThreat && LastResortOnFigure(EssentialDignityPvE, out act))
+		{
+			return true;
 		}
 
 		if (CelestialIntersectionPvE.CanUse(out act, usedUp: true))
@@ -519,6 +519,11 @@ public sealed partial class AST_Reborn : AstrologianRotation
 
 	protected override bool DefenseSingleGCD(out IAction? act)
 	{
+		if (SwiftRaisePending)
+		{
+			return base.DefenseSingleGCD(out act);
+		}
+
 		// The same triggers hold the single-target barrier too (an Astrologian special rule), for a target that carries
 		// their effect; it yields when the player or a tank is in the critical class.
 		if ((NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAction(false, NeutralSectPvE)) && AspectedBeneficPvE.CanUse(out act)
@@ -534,6 +539,11 @@ public sealed partial class AST_Reborn : AstrologianRotation
 	[RotationDesc(ActionID.MacrocosmosPvE)]
 	protected override bool DefenseAreaGCD(out IAction? act)
 	{
+		if (SwiftRaisePending)
+		{
+			return base.DefenseAreaGCD(out act);
+		}
+
 		// Astrologian special rule on the universal stretch (concept 08, "Die Abwehrsperren"): after
 		// Macrocosmos or Collective Unconscious the rest waits until that effect runs out, unless the
 		// party is in danger. Formerly the recast less a written-in 30 and 20 s, which matched no
@@ -676,9 +686,10 @@ public sealed partial class AST_Reborn : AstrologianRotation
 
 		// Into a learned series also outside the area-defence flag: most series are instant attacks without a cast, and
 		// every further hit is compiled (concept 08, A468).
-		if (MultiHitRestrict && MacrocosmosOnSeries && HitSeriesHitsLeft > 0 && MacrocosmosPvE.CanUse(out act, skipAoeCheck: true)
-			&& HitSeries.CallsForPartyHeal(out _))
+		if (MacrocosmosOnSeries && HitSeriesHitsLeft > 0 && MacrocosmosPvE.CanUse(out act, skipAoeCheck: true)
+			&& HitSeries.CallsForPartyHeal(out var why))
 		{
+			DefenseTrace.Decision($"Macrocosmos into a hit series, {why}", act);
 			return true;
 		}
 

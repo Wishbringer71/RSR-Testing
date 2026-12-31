@@ -72,11 +72,16 @@ stands for Camouflage (10 % and half the attacks parried, 20 s every 90 s), Bulw
 of 15 % for 15 s every 90 s. Tank self-heals and barriers are not modelled.
 
 Usage: python3 .github/scripts/audit/tank_pull_defense_model.py [runs]
+       python3 .github/scripts/audit/tank_pull_defense_model.py --paired [runs]
+--paired holds the rules and the hold lines against the shipped ones on the same random runs: the difference of deaths,
+seconds below 30 %, GCD heals and invulnerabilities run by run, with its standard error. Two sums over a hundred runs
+differ by several deaths through chance alone; only the paired difference says which line is better.
 """
 import itertools
 import math
 import random
 import sys
+from multiprocessing import Pool
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -93,7 +98,7 @@ OGCD_RECAST = 20.0
 ANIMATION_LOCK = 0.6
 WEAVE = 1.25
 AUTO_DEFENSE_NUMBER = 2
-HOLD_LINE = 0.30  # the shipped default of "Health your mitigation waits for" (A359)
+HOLD_LINE = 0.25  # the shipped default of "Health your mitigation waits for" (A1634)
 
 TOOLS = {
     # name: (reduction, duration, recast)
@@ -467,6 +472,47 @@ def total(rule, runs, **case):
     return out
 
 
+def paired(ours, theirs):
+    """Per 100 runs: the mean of ours minus theirs over the same seeds, and its standard error."""
+    diff = [a - b for a, b in zip(ours, theirs, strict=True)]
+    mean = sum(diff) / len(diff)
+    spread = math.sqrt(sum((x - mean) ** 2 for x in diff) / (len(diff) - 1) / len(diff))
+    return 100 * mean, 100 * spread
+
+
+def _runs_of(job):
+    rule, line, net, case, first, last = job
+    return job, [simulate(rule, seed, line=line, net=net, **CASES[case][1]) for seed in range(first, last)]
+
+
+def compare(variants, base, net, runs):
+    """Every (rule, line) of variants against base on the same runs, case by case and over all of them."""
+    step = 50
+    jobs = [(rule, line, net, case, first, min(first + step, runs))
+            for case in range(len(CASES)) for rule, line in variants for first in range(0, runs, step)]
+    out = {}
+    with Pool(3) as pool:
+        for (rule, line, _, case, first, _), results in pool.imap_unordered(_runs_of, jobs):
+            for k, result in enumerate(results):
+                out[rule, line, case, first + k] = result
+    columns = ((0, "deaths"), (1, "s<30%"), (4, "GCD heals"), (5, "invulnerable"))
+    print(f"\n{'with' if net else 'without'} the net, {runs} runs of 20 pulls a cell; per 100 runs, then the difference to "
+          f"{base[0]} at {base[1]:.0%} on the same runs")
+    for case, (name, _) in enumerate(CASES):
+        print(f"{name}")
+        for variant in variants:
+            cells = []
+            for column, title in columns:
+                ours = [out[(*variant, case, s)][column] for s in range(runs)]
+                mean, error = paired(ours, [out[(*base, case, s)][column] for s in range(runs)])
+                cells.append(f"{title} {100 * sum(ours) / runs:7.1f} ({mean:+7.1f} ±{error:4.1f})")
+            print(f"  {variant[0]:8s} {variant[1]:4.0%}  " + "  ".join(cells))
+    for variant in variants:
+        ours, theirs = ([sum(out[(*v, case, s)][0] for case in range(len(CASES))) for s in range(runs)] for v in (variant, base))
+        mean, error = paired(ours, theirs)
+        print(f"all cases  {variant[0]:8s} {variant[1]:4.0%}  deaths {100 * sum(ours) / runs:6.1f} ({mean:+6.1f} ±{error:4.1f})")
+
+
 CASES = [
     ("base", {}),
     ("25 % more damage", {"scale": 1.25}),
@@ -538,6 +584,10 @@ def self_test():
     doubled = [sum(boss_fight(r, seed, double=True) for seed in range(40)) for r in ("EACH", "BUILT", "KNOW")]
     assert doubled[0] < doubled[1] and abs(doubled[1] - doubled[2]) < 0.05 * doubled[2], \
         "a second hit seconds after the first is no gap: read as one, the mitigation no longer waits for the next tankbuster"
+    assert paired([1, 2, 3], [1, 2, 3]) == (0.0, 0.0), "the same runs differ by nothing"
+    assert paired([2, 3, 4], [1, 2, 3]) == (100.0, 0.0), "a difference that is the same in every run has no spread"
+    mean, error = paired([1, 0, 1, 0], [0, 1, 0, 1])
+    assert mean == 0.0 and error > 50.0, "runs that cancel out show their spread, not a certain zero"
     times = measured_hits(random.Random(1))
     assert times == sorted(times) and times[-1] > 600.0, "the measured fights follow one another"
     print("self-test ok: the old rule spends a big mitigation on a steady pull of two and the hold none; a fall that "
@@ -564,6 +614,13 @@ def main():
         return
     if "--limits" in sys.argv:
         limits(int(sys.argv[-1]) if sys.argv[-1].isdigit() else 300)
+        return
+    if "--paired" in sys.argv:
+        runs = int(sys.argv[-1]) if sys.argv[-1].isdigit() else 200
+        shipped = ("HOLDALL", HOLD_LINE)
+        compare([(rule, HOLD_LINE) for rule in RULES], shipped, False, runs)
+        compare([("HOLDNS", HOLD_LINE), ("HOLDSHRT", HOLD_LINE)] + [("HOLDALL", line) for line in (0.10, 0.15, 0.20, 0.25, 0.30, 0.40)],
+                shipped, True, runs)
         return
     runs = int(sys.argv[1]) if len(sys.argv) > 1 else 100
     header = f"  {'rule':8s} {'deaths':>6s} {'s<30%':>8s} {'open':>6s} {'big+rampart':>12s} {'GCD heals':>10s}"

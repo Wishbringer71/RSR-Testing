@@ -79,7 +79,7 @@ public static partial class StatusHelper
 				return _facingBound[statusId] = FacingBound.None;
 			}
 
-			var text = row.Description.ExtractText();
+			var text = row.Description.ToString();
 			return _facingBound[statusId] = MarchOrder.IsMatch(text) || AlongFacing.IsMatch(text) ? FacingBound.Order
 				: Marching.IsMatch(text) ? FacingBound.March : FacingBound.None;
 		}

@@ -4,7 +4,8 @@ This repository is a fork of
 [FFXIV-CombatReborn/RotationSolverReborn](https://github.com/FFXIV-CombatReborn/RotationSolverReborn).
 It tracks upstream `main` and carries patches that were not offered upstream. **Everything
 below the horizontal rule is the upstream README, taken over unchanged** — its badges, its
-install instructions and its release links all refer to upstream, not to this repository.
+install instructions and its links all refer to upstream, not to this repository. That includes the
+invitation to translate: this fork shows its own translations (`Localization/Fork`) before those from Crowdin.
 
 **Releases** are tagged `<upstream version>+wsh<n>` and publish a `latest.zip` asset. Each
 release describes what *changed* in the fight since the one before it — that text is

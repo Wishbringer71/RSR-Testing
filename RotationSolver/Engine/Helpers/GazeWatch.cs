@@ -395,7 +395,7 @@ internal static partial class GazeWatch
 
 		// A791: the server keeps an action's facing for a while after it (concept 03, "Richtung einer Aktion"), so the safe
 		// facing is chosen against every gaze landing within the lead plus this action's lock.
-		_lastOrientedAction = DateTime.Now;
+		_lastOrientedAction = DateTime.UtcNow;
 		var horizon = ActionManagerEx.CurrentLockTweak?.AbilityWindow(actionId) ?? 0f;
 		if (action.TargetArea)
 		{
@@ -499,7 +499,7 @@ internal static partial class GazeWatch
 	{
 		var lead = Lead();
 		var window = _landingMost + (float.IsInfinity(lead) ? AnimationLockTweak.MeanFrameTime : lead);
-		return !_failedAt.TryGetValue(learned, out var first) || (DateTime.Now - first).TotalSeconds > window;
+		return !_failedAt.TryGetValue(learned, out var first) || (DateTime.UtcNow - first).TotalSeconds > window;
 	}
 
 	// A783 (concept 03, "Lernen und gestufter Rückfall"): every gaze within the reach when RSR turned, chose a facing or
@@ -529,7 +529,7 @@ internal static partial class GazeWatch
 
 		var cast = gazer.From == Origin.Cast;
 		_pending.Add(new Pending(gazer.Key, LearnKey(gazer), cast ? ActionName(gazer.Id) : null, gazer.Who,
-			cast ? gazer.Id : 0u, DateTime.Now.AddSeconds(gazer.Left), Describe(gazer)));
+			cast ? gazer.Id : 0u, DateTime.UtcNow.AddSeconds(gazer.Left), Describe(gazer)));
 	}
 
 	/// <summary>
@@ -556,7 +556,7 @@ internal static partial class GazeWatch
 			return;
 		}
 
-		var name = action.Name.ExtractText();
+		var name = action.Name.ToString();
 		if (!Harmed(set, player.GameObjectId))
 		{
 			for (var i = _pending.Count - 1; i >= 0; i--)
@@ -576,7 +576,7 @@ internal static partial class GazeWatch
 
 		// A809 (sixth review, M2): whether the packet refutes RSR's eye and sense is judged once, against the gaze whose
 		// packet it is - not against each pending gaze of the same name, whose eye may stand elsewhere.
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var landedLearn = landed is { } own ? LearnKey(own) : 0UL;
 		var landedRefuted = landed is { } judged && Refuted(set, judged, player.GameObjectId);
 		var othersRefuted = OthersRefuted(set, player.GameObjectId, sourceId, actionId, name, now, landed != null, landedLearn);
@@ -643,7 +643,7 @@ internal static partial class GazeWatch
 		if (!_distrusted.TryGetValue(pending.Learn, out var holdOnly))
 		{
 			_distrusted[pending.Learn] = !refuted;
-			_failedAt[pending.Learn] = DateTime.Now;
+			_failedAt[pending.Learn] = DateTime.UtcNow;
 			DefenseTrace.Line($"gaze: hit despite RSR's facing by {pending.Text} ({name}) - "
 				+ (refuted ? "others it hit faced away from the eye as RSR places it, so RSR leaves this gaze to you until it is loaded again"
 					: "the packet does not refute RSR's eye and sense, so RSR only holds actions for it until it is loaded again"));
@@ -694,7 +694,7 @@ internal static partial class GazeWatch
 		var finished = (float.IsInfinity(lead) ? AnimationLockTweak.MeanFrameTime : lead) + _updateGap;
 		if (_barEnds.Remove(sourceId, out var cast) && cast.Action == actionId && cast.Left <= finished)
 		{
-			var delay = (float)(DateTime.Now - cast.BarEnd).TotalSeconds;
+			var delay = (float)(DateTime.UtcNow - cast.BarEnd).TotalSeconds;
 			if (delay >= 0f && delay > _landingMost)
 			{
 				_landingMost = delay;
@@ -748,7 +748,7 @@ internal static partial class GazeWatch
 
 		DefenseTrace.Line($"gaze: landed {Describe(landed)}: hit {hitFacing + hitAway} ({hitAway} looking the safe way by RSR's eye), "
 			+ $"spared {sparedFacing + sparedAway} ({sparedFacing} looking the wrong way); RSR's last oriented action "
-			+ (_lastOrientedAction == DateTime.MinValue ? "none" : $"{(DateTime.Now - _lastOrientedAction).TotalSeconds:F2} s before"));
+			+ (_lastOrientedAction == DateTime.MinValue ? "none" : $"{(DateTime.UtcNow - _lastOrientedAction).TotalSeconds:F2} s before"));
 		return landed;
 	}
 
@@ -810,7 +810,7 @@ internal static partial class GazeWatch
 	{
 		// A809 (seventh review, M3): without a delay measured in this zone yet, the lead alone, else a frame - left open, any
 		// later harmful packet in the fight read as the gaze failing.
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var window = CloseWindow(lead);
 		for (var i = _pending.Count - 1; i >= 0; i--)
 		{
@@ -864,7 +864,7 @@ internal static partial class GazeWatch
 	{
 		if (!_actionNames.TryGetValue(actionId, out var name))
 		{
-			name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? string.Empty;
+			name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? string.Empty;
 			_actionNames[actionId] = name;
 		}
 
@@ -1279,7 +1279,7 @@ internal static partial class GazeWatch
 
 	private static void AddCasts()
 	{
-		var at = DateTime.Now;
+		var at = DateTime.UtcNow;
 		foreach (var caster in DataCenter.CastingEnemies)
 		{
 			if (caster == null || !caster.IsCasting)
@@ -1306,7 +1306,7 @@ internal static partial class GazeWatch
 	// was cut off, not finished.
 	private static void AddLandings(float lead)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		// A791: plus the time since the last update - with a longer update interval the last bar seen had more left.
 		var finished = (float.IsInfinity(lead) ? AnimationLockTweak.MeanFrameTime : lead) + _updateGap;
 		foreach (var before in _castsBefore)
@@ -1411,7 +1411,7 @@ internal static partial class GazeWatch
 			return;
 		}
 
-		_markers.Add(new MarkerWatch { Seen = DateTime.Now, Inverted = !match.Groups["no"].Success, Duration = seconds });
+		_markers.Add(new MarkerWatch { Seen = DateTime.UtcNow, Inverted = !match.Groups["no"].Success, Duration = seconds });
 	}
 
 	// How long before it resolves this cast's bar ends: the zone's longest delay from a bar's end to its packet, and before
@@ -1430,7 +1430,7 @@ internal static partial class GazeWatch
 
 	private static void AddMarkers(float lead)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var finite = float.IsInfinity(lead) ? 0f : lead;
 
 		// A789: a marker stays due past its duration by the zone's longest delay to the packet, as its cast's bar ends
@@ -1579,7 +1579,7 @@ internal static partial class GazeWatch
 	{
 		if (!_englishNames.TryGetValue(nameId, out var name))
 		{
-			name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BNpcName>(ClientLanguage.English)?.GetRowOrDefault(nameId)?.Singular.ExtractText() ?? string.Empty;
+			name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BNpcName>(ClientLanguage.English)?.GetRowOrDefault(nameId)?.Singular.ToString() ?? string.Empty;
 			_englishNames[nameId] = name;
 		}
 
@@ -1621,7 +1621,7 @@ internal static partial class GazeWatch
 		var kind = Kind.None;
 		if (row is { } action && !action.IsPlayerAction)
 		{
-			var name = action.Name.ExtractText();
+			var name = action.Name.ToString();
 			// A846: the name speaks only for a namesake without a cast mark of its own, as a helper's is. One with another
 			// mark is a different attack - Mortal Ray (#48143) is a raidwide with Doom to both BossMods, not a gaze. A1265: nor
 			// does it speak for one that draws its area on the ground (Omen).
@@ -1668,7 +1668,7 @@ internal static partial class GazeWatch
 		var invertedNames = new HashSet<string>(StringComparer.Ordinal);
 		foreach (var action in actions)
 		{
-			if (action.IsPlayerAction || GazeActions.Unsure.Contains(action.RowId) || action.Name.ExtractText() is not { Length: > 0 } name)
+			if (action.IsPlayerAction || GazeActions.Unsure.Contains(action.RowId) || action.Name.ToString() is not { Length: > 0 } name)
 			{
 				continue;
 			}
@@ -1699,7 +1699,7 @@ internal static partial class GazeWatch
 
 		foreach (var status in Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English)!)
 		{
-			var text = status.Description.ExtractText().Replace('\n', ' ');
+			var text = status.Description.ToString().Replace('\n', ' ');
 			if (LookAwayText().Match(text) is { Success: true } away)
 			{
 				playerStatuses[status.RowId] = (away.Groups["name"].Value.Trim(), true);
@@ -1726,7 +1726,7 @@ internal static partial class GazeWatch
 		{
 			if (!action.IsPlayerAction && !GazeActions.Inverted.Contains(action.RowId) && !GazeActions.Unsure.Contains(action.RowId)
 				&& (action.VFX.RowId == GazeCastVfx || GazeActions.Gazes.Contains(action.RowId))
-				&& action.Name.ExtractText() is { Length: > 0 } name && invertedNames.Contains(name))
+				&& action.Name.ToString() is { Length: > 0 } name && invertedNames.Contains(name))
 			{
 				_ = both.Add(name);
 			}

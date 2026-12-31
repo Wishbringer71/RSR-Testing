@@ -24,7 +24,7 @@ namespace RotationSolver.Engine.Helpers;
 /// attacks. A Shirk that did not move it raises the margin the next one needs, for the rest of the
 /// fight, by exactly the margin that failed.</para>
 /// </remarks>
-internal static class TankSwapWatch
+internal static partial class TankSwapWatch
 {
 	/// <summary>Forgets a swap target or source that is no longer the figure of its slot (A827), at the start of each pass.</summary>
 	internal static void PruneStale()
@@ -50,7 +50,6 @@ internal static class TankSwapWatch
 		public required string Name { get; init; }
 		public required float Share { get; init; }
 		public required DateTime At { get; init; }
-		public required uint[] Vulnerabilities { get; init; }
 	}
 
 	private sealed class Pending
@@ -80,8 +79,14 @@ internal static class TankSwapWatch
 	private static Pending? _swappedAway;
 	// Whether the enemy's next tankbuster has gone to the tank holding it since the swap.
 	private static bool _holderTookBuster;
+	// When the last hit of that tankbuster's series is due: a further one goes to whoever the enemy attacks then.
+	private static DateTime _holderSeriesEnds;
 	private static string _reclaimHeldWritten = string.Empty;
 	private static readonly Dictionary<uint, float> _hardestShare = [];
+	// What each tankbuster took of another tank this fight, as it arrived: his own mitigation is in it.
+	private static readonly Dictionary<(ulong Tank, uint Action), float> _hardestOnOther = [];
+	// Every vulnerability a tankbuster of this fight laid on the player: a later one without a status does not end the first.
+	private static readonly HashSet<uint> _laidOnPlayer = [];
 	// The after-transfer ratio receiver/player that last failed to move the source; a swap needs more.
 	private static float _failedRatio = 1f;
 	private static DateTime _heldWritten = DateTime.MinValue;
@@ -128,8 +133,48 @@ internal static class TankSwapWatch
 	/// </summary>
 	public static IBattleChara? ReclaimSource { get; private set; }
 
+	/// <summary>
+	/// Beside <see cref="ReclaimSource"/>: the tank it now attacks carries a vulnerability and the player none, so the next
+	/// tankbuster is safer with the player (concept 09, "Tankwechsel nach einem Tankbuster", A1612).
+	/// </summary>
+	public static bool HolderVulnerable { get; private set; }
+
+	/// <summary>
+	/// Whether a vulnerability a tankbuster of this fight laid on the player still stands in <paramref name="seconds"/> - one of a
+	/// failed mechanic does not count (concept 09, "Tankwechsel nach einem Tankbuster", A1612).
+	/// </summary>
+	internal static bool TankbusterLeavesPlayerVulnerableIn(float seconds)
+	{
+		lock (_gate)
+		{
+			if (Player.Object is not { } player)
+			{
+				return false;
+			}
+
+			foreach (var status in _laidOnPlayer)
+			{
+				if (player.StatusTime(false, (StatusID)status) > seconds)
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+	}
+
 	/// <summary>The source of the last tankbuster on the player while the danger holds.</summary>
 	public static ulong DangerSource => Danger.Length > 0 && _last != null ? _last.Source : 0;
+
+	/// <summary>
+	/// The enemy whose enmity list decides where the tankbuster of <paramref name="source"/> goes: for a helper nobody can
+	/// target the one enemy of its name (A1616), otherwise the figure itself.
+	/// </summary>
+	internal static ulong HolderOfEnmity(IBattleChara source)
+	{
+		return (TankbusterTable.DebuffCarrierOf(source) ?? source).GameObjectId;
+	}
 
 	/// <summary>
 	/// An enemy action that is not an auto-attack reached the player. Called from the effect handler,
@@ -157,6 +202,7 @@ internal static class TankSwapWatch
 				if (StatusHelper.IsTankbusterVulnerability(status))
 				{
 					vulnerabilities.Add(status);
+					_ = _laidOnPlayer.Add(status);
 				}
 			}
 
@@ -166,8 +212,7 @@ internal static class TankSwapWatch
 				ActionId = actionId,
 				Name = name,
 				Share = share,
-				At = DateTime.Now,
-				Vulnerabilities = [.. vulnerabilities],
+				At = DateTime.UtcNow,
 			};
 
 			if (!_hardestShare.TryGetValue(actionId, out var hardest) || share > hardest)
@@ -175,6 +220,7 @@ internal static class TankSwapWatch
 				_hardestShare[actionId] = share;
 			}
 
+			NoteLeastShare(actionId, share);
 			DefenseTrace.Line($"tankbuster on you: {name} #{actionId} for {share:P0} of max HP"
 				+ (vulnerabilities.Count > 0 ? $", vulnerability {Describe(vulnerabilities)}" : string.Empty));
 		}
@@ -225,12 +271,18 @@ internal static class TankSwapWatch
 	/// A tankbuster from <paramref name="source"/> reached <paramref name="target"/>, someone other than
 	/// the player. After a swap this is the moment the enemy may come back: the swap follows the
 	/// rhythm of the busters, and taking it back before the holder's buster would hand the player the
-	/// next one himself and leave the co-tank's cooldowns unspent.
+	/// next one himself and leave the co-tank's cooldowns unspent. <paramref name="share"/>: what it took of his maximum HP,
+	/// kept as the measure of the next one on him.
 	/// </summary>
-	public static void RecordBusterOnOther(ulong source, ulong target, string name, uint actionId)
+	public static void RecordBusterOnOther(ulong source, ulong target, string name, uint actionId, float share)
 	{
 		lock (_gate)
 		{
+			if (share > 0f && (!_hardestOnOther.TryGetValue((target, actionId), out var hardest) || share > hardest))
+			{
+				_hardestOnOther[(target, actionId)] = share;
+			}
+
 			_lastActionBySource[source] = actionId;
 			SettleTakeOver(source, target, name);
 
@@ -239,6 +291,7 @@ internal static class TankSwapWatch
 				&& (target == away.Receiver || Svc.Objects.SearchById(source) is IBattleChara enemy && enemy.TargetObjectId == target))
 			{
 				_holderTookBuster = true;
+				_holderSeriesEnds = DateTime.UtcNow.AddSeconds(TankbusterTable.SeriesSpan(actionId));
 				var holder = Svc.Objects.SearchById(target)?.Name.TextValue ?? "the co-tank";
 				DefenseTrace.Line($"tankbuster on {holder}: {name} - the enemy may come back once you are safe");
 			}
@@ -337,6 +390,22 @@ internal static class TankSwapWatch
 		}
 	}
 
+	/// <summary>
+	/// The player's Provoke reached <paramref name="target"/>. On the enemy handed over, before the co-tank took his
+	/// tankbuster, it is the player's own choice, not an enemy the swap failed to move (A1616). On any other the swap goes on:
+	/// forgotten there, the boss never came back by itself (A1672).
+	/// </summary>
+	public static void ProvokeLanded(ulong target)
+	{
+		lock (_gate)
+		{
+			if (!_holderTookBuster && _swappedAway?.Source == target)
+			{
+				_swappedAway = null;
+			}
+		}
+	}
+
 	/// <summary>Writes why a danger has no receiver, once per tankbuster.</summary>
 	public static void TraceHeld(string why)
 	{
@@ -362,6 +431,7 @@ internal static class TankSwapWatch
 			Detail = string.Empty;
 			PlayerInDanger = false;
 			ReclaimSource = null;
+			HolderVulnerable = false;
 			TakeOverSourceId = 0;
 			TakeOverReason = string.Empty;
 
@@ -372,6 +442,9 @@ internal static class TankSwapWatch
 				_pending = null;
 				_swappedAway = null;
 				_hardestShare.Clear();
+				_leastShare.Clear();
+				_laidOnPlayer.Clear();
+				_hardestOnOther.Clear();
 				_failedRatio = 1f;
 				_lastActionBySource.Clear();
 				_shirkFrom = 0;
@@ -382,10 +455,19 @@ internal static class TankSwapWatch
 			}
 
 			var player = Player.Object;
-			if (player == null || player.IsDead)
+			if (player == null)
 			{
 				return;
 			}
+
+			// Raised, he carries Weakness and the co-tank stands: the swap ended with his death (A1616).
+			if (player.IsDead)
+			{
+				_planned = _pending = _swappedAway = null;
+				return;
+			}
+
+			SettleSwapHeld(player);
 
 			// The same reading as below, needed before it for the take-over: nothing goes to a player in danger.
 			if (_last != null && Svc.Objects.SearchById(_last.Source) is IBattleChara lastSource && !lastSource.IsDead
@@ -428,6 +510,23 @@ internal static class TankSwapWatch
 			if (!PlayerInDanger)
 			{
 				UpdateReclaim(player);
+
+				// Out of danger by his health, and still a repeat no health would meet: reason to hand the enemy over, none to
+				// leave it with a co-tank who dies (concept 09, "Eine Linie, die Heilung erreicht", A1615).
+				if (source.TargetObjectId != player.GameObjectId || !LethalAtFullHealth(player, source))
+				{
+					return;
+				}
+
+				Danger = $"only an invulnerability or a barrier met {_last.Name}";
+			}
+
+			// With the next tankbuster announced healing has until its cast begins, and a vulnerability counts only when it
+			// lasts until then (concept 09, "Erst abgeben, wenn die Heilung es nicht mehr richtet", A1616).
+			var hitIn = AnnouncedTankbusterIn();
+			if (hitIn < float.MaxValue && !TankbusterLeavesPlayerVulnerableIn(hitIn) && !TimeToTakeOver(_last.ActionId, hitIn))
+			{
+				Detail = $"healing can still lift you, the next tankbuster is announced in {hitIn:F0} s";
 				return;
 			}
 
@@ -559,6 +658,35 @@ internal static class TankSwapWatch
 	/// <summary>The after-transfer ratio of the current <see cref="Target"/>.</summary>
 	public static float Ratio { get; private set; }
 
+	// The enemy a swap moved is back on the player before the co-tank took its tankbuster, and he did not hand it back: the
+	// margin was too small, the next swap needs more. While it casts, its target is the cast's, not its enmity's. A co-tank
+	// who died ends the swap; the rule for an enemy on a non-tank takes over (concept 09, "Tankwechsel nach einem
+	// Tankbuster", A1616).
+	private static void SettleSwapHeld(IBattleChara player)
+	{
+		if (_swappedAway is not { } away)
+		{
+			return;
+		}
+
+		if (Svc.Objects.SearchById(away.Receiver) is IBattleChara { IsDead: true })
+		{
+			_swappedAway = null;
+			return;
+		}
+
+		if (_holderTookBuster || _shirkFrom == away.Receiver || Svc.Objects.SearchById(away.Source) is not IBattleChara source
+			|| source.IsDead || source.IsCasting || source.TargetObjectId != player.GameObjectId)
+		{
+			return;
+		}
+
+		_swappedAway = null;
+		_failedRatio = Math.Max(_failedRatio, away.Ratio);
+		DefenseTrace.Line($"tank swap undone: {source.Name.TextValue} came back to you before its next tankbuster; the next one"
+			+ $" needs more than {_failedRatio:F2} of your enmity after the transfer");
+	}
+
 	private static void UpdateReclaim(IBattleChara player)
 	{
 		if (_swappedAway is not { } away)
@@ -574,7 +702,11 @@ internal static class TankSwapWatch
 
 		if (source.TargetObjectId == player.GameObjectId)
 		{
-			_swappedAway = null;
+			if (!source.IsCasting)
+			{
+				_swappedAway = null;
+			}
+
 			return;
 		}
 
@@ -584,8 +716,27 @@ internal static class TankSwapWatch
 			return;
 		}
 
+		var holder = Svc.Objects.SearchById(source.TargetObjectId) as IBattleChara;
+
+		// His invulnerability takes the next hit; taken back, it would run out unused.
+		if (holder != null && holder.ImperviousThrough(DataCenter.DefaultGCDTotal))
+		{
+			TraceReclaimHeld($"{holder.Name.TextValue} is impervious");
+			return;
+		}
+
+		// The rest of a series goes to whoever the enemy attacks at each hit.
+		if (DateTime.UtcNow < _holderSeriesEnds)
+		{
+			TraceReclaimHeld($"the series on {away.ReceiverName} is not over");
+			return;
+		}
+
 		ReclaimSource = source;
-		_reclaimId = source?.GameObjectId ?? 0;
+		_reclaimId = source.GameObjectId;
+		var announced = AnnouncedTankbusterIn();
+		HolderVulnerable = !player.CarriesTankbusterVulnerability() && holder != null
+			&& holder.TankbusterVulnerabilityRemaining() > (announced == float.MaxValue ? 0f : announced);
 	}
 
 	/// <summary>
@@ -636,9 +787,7 @@ internal static class TankSwapWatch
 			}
 		}
 
-		var hitIn = Service.Config.UseBmrTimeline && DataCenter.BMRNextTankbusterIn is > 0f and < float.MaxValue
-			? DataCenter.BMRNextTankbusterIn
-			: float.MaxValue;
+		var hitIn = AnnouncedTankbusterIn();
 
 		var anyHeld = false;
 		foreach (var member in DataCenter.PartyMembers)
@@ -698,6 +847,14 @@ internal static class TankSwapWatch
 		}
 	}
 
+	// Seconds until the tankbuster BossModReborn announces next; float.MaxValue without one.
+	private static float AnnouncedTankbusterIn()
+	{
+		return Service.Config.UseBmrTimeline && DataCenter.BMRNextTankbusterIn is > 0f and < float.MaxValue
+			? DataCenter.BMRNextTankbusterIn
+			: float.MaxValue;
+	}
+
 	// The enemy attacking the holder: the player's own target when it is one of them, otherwise the only one. Several
 	// without the player's target among them leave it open - BossModReborn names no caster for its announcement.
 	private static IBattleChara? AttackerOf(IBattleChara holder, IBattleChara player, out bool several)
@@ -746,13 +903,13 @@ internal static class TankSwapWatch
 		var hardest = 0f;
 		if (_lastActionBySource.TryGetValue(source.GameObjectId, out var last))
 		{
-			hardest = TankbusterTable.PredictedShare(last, target, source);
+			hardest = ShareToMeet(last, target, source);
 			action = last;
 		}
 
 		foreach (var known in LearnedSources.TankbustersOf(source))
 		{
-			var share = TankbusterTable.PredictedShare(known, target, source);
+			var share = ShareToMeet(known, target, source);
 			if (share > hardest)
 			{
 				hardest = share;
@@ -761,6 +918,22 @@ internal static class TankSwapWatch
 		}
 
 		return hardest;
+	}
+
+	// What one action is expected to take of him: as it arrived on him this fight, his mitigation in it, which he mostly
+	// presses during the cast; before that the table's figure. One his whole health does not meet tells nothing about his
+	// health: the line at which RSR takes a tank for dying then (A1616). Zero for an action not measured.
+	private static float ShareToMeet(uint action, IBattleChara target, IBattleChara? source)
+	{
+		if (!(target.GameObjectId == Player.Object?.GameObjectId
+				? _hardestShare.TryGetValue(action, out var measured)
+				: _hardestOnOther.TryGetValue((target.GameObjectId, action), out measured))
+			|| measured <= 0f)
+		{
+			measured = TankbusterTable.PredictedShare(action, target, source);
+		}
+
+		return measured < 1f ? measured : Service.Config.HealthForDyingTanks;
 	}
 
 	// Two GCDs before the cast of the tankbuster reckoned with: earlier the healing can still lift him over the line, and
@@ -903,22 +1076,40 @@ internal static class TankSwapWatch
 	/// What a repeat of the last tankbuster is expected to take from <paramref name="target"/>: the higher
 	/// of the hardest share measured on the player this fight and the learned table's prediction for this
 	/// target under the mitigation standing now (<see cref="TankbusterTable"/>, carried across sessions
-	/// and learned from every player hit).
+	/// and learned from every player hit). Only a share below his whole health counts, one healing can lift him over; where
+	/// one reaches it, the line at which RSR takes a tank for dying is the least (concept 09, "Eine Linie, die Heilung
+	/// erreicht", A1615).
 	/// </summary>
 	private static float ExpectedShare(IBattleChara target, IBattleChara? source)
 	{
-		return Math.Max(HardestShare(), TankbusterTable.PredictedShare(_last!.ActionId, target, source));
+		if (_hardestOnOther.ContainsKey((target.GameObjectId, _last!.ActionId)))
+		{
+			return ShareToMeet(_last.ActionId, target, source);
+		}
+
+		var measured = HardestShare();
+		var predicted = TankbusterTable.PredictedShare(_last.ActionId, target, source);
+		return measured < 1f && predicted < 1f
+			? Math.Max(measured, predicted)
+			: Math.Max(Service.Config.HealthForDyingTanks, measured < 1f ? measured : predicted < 1f ? predicted : 0f);
+	}
+
+	// A repeat takes his whole health whatever he stands at: nothing but an invulnerability or a barrier carried the last one.
+	private static bool LethalAtFullHealth(IBattleChara player, IBattleChara source)
+	{
+		var measured = HardestShare();
+		return measured >= 1f || (measured <= 0f && TankbusterTable.PredictedShare(_last!.ActionId, player, source) >= 1f);
 	}
 
 	private static string DangerOf(IBattleChara player)
 	{
 		var last = _last!;
 
-		foreach (var status in last.Vulnerabilities)
+		foreach (var status in _laidOnPlayer)
 		{
 			if (player.HasStatus(false, (StatusID)status))
 			{
-				return $"{last.Name} left you with {Describe([status])}";
+				return $"a tankbuster left you with {Describe([status])}";
 			}
 		}
 
@@ -939,7 +1130,7 @@ internal static class TankSwapWatch
 		var names = new List<string>(statuses.Count);
 		foreach (var id in statuses)
 		{
-			names.Add(sheet.TryGetRow(id, out var row) ? $"{row.Name.ExtractText()} #{id}" : $"#{id}");
+			names.Add(sheet.TryGetRow(id, out var row) ? $"{row.Name.ToString()} #{id}" : $"#{id}");
 		}
 
 		return string.Join(", ", names);

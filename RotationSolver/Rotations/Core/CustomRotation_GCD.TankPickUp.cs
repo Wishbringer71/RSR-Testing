@@ -12,19 +12,21 @@ public partial class CustomRotation
 
 	// Kept as one delegate: CanUse runs every frame.
 	private static readonly Func<IBattleChara, bool> AttacksMemberNoTank = static enemy =>
-		Svc.Objects.SearchById(enemy.TargetObjectId) is IBattleChara victim && !victim.IsJobCategory(JobRole.Tank);
+		Svc.Objects.SearchById(enemy.TargetObjectId) is IBattleChara victim && !victim.IsJobCategory(JobRole.Tank)
+		&& !LoosePack.IsLedInVain(enemy);
 
 	/// <summary>
 	/// Concept 02, "Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt" (A1035): a tank's ranged attack
 	/// on an enemy that attacks a member who is no tank, while Provoke does not come back within this GCD. The tank's
 	/// own <c>ProvokeGCD</c> names its ranged attack; the target is the first provoke candidate in its reach that
 	/// attacks such a member - an enemy to be taken from a co-tank stays Provoke's. The ranged attacks keep the combo
-	/// (sheet <c>PreservesCombo</c>).
+	/// (sheet <c>PreservesCombo</c>). Where the area combo reaches the enemy it goes first, twice at most; an enemy whose
+	/// enmity the tank leads already gets neither (A1620).
 	/// </summary>
 	protected bool TankRangedPickUp(IBaseAction ranged, out IAction? act)
 	{
 		act = null;
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (_pickUpTraced != 0 && (!IsProvokeCandidate(_pickUpTraced) || (now - _pickUpAskedAt).TotalSeconds > DataCenter.DefaultGCDTotal))
 		{
 			_pickUpTraced = 0;
@@ -54,10 +56,21 @@ public partial class CustomRotation
 			return false;
 		}
 
-		if (ranged.Target.Target is { } enemy && enemy.GameObjectId != _pickUpTraced)
+		if (ranged.Target.Target is not { } enemy)
+		{
+			return true;
+		}
+
+		if (AreaFetches(enemy))
+		{
+			act = null;
+			return false;
+		}
+
+		if (enemy.GameObjectId != _pickUpTraced)
 		{
 			_pickUpTraced = enemy.GameObjectId;
-			DefenseTrace.Line($"tank ranged pick-up: {ranged.Name} on {enemy.Name.TextValue} - it attacks a member who is no tank, "
+			DefenseTrace.Line($"tank ranged pick-up: {ranged.Name} on {enemy.Name.TextValue} - it attacks a member who is no tank, your enmity {(enemy.OwnEnmity() is { } own ? $"{own} %" : "none yet")}, "
 				+ $"Provoke ready in {(Presses(ProvokePvE) ? ProvokePvE.Cooldown.RecastTimeRemainOneCharge : 0f):F0} s");
 		}
 

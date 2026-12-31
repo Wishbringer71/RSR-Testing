@@ -281,6 +281,7 @@ internal partial class Configs
 	[ConditionBool, UI("Use HP potions",
 	Description = "In a fight: HP potions, tinctures, MP potions and Phoenix Down share one recast. An HP potion blocks "
 		+ "the next tincture for its recast; a tincture drunk in a burst blocks HP potions for 5 minutes.\n"
+		+ "Before a tankbuster on you that would leave you about to fall, or whose size is not known, one goes above the threshold too.\n"
 		+ "Enable individual potions in Actions > Items.",
 	Filter = AutoItemUsage, Section = 1, PvPFilter = JobFilterType.NoJob)]
 	private static readonly bool _useHpPotions = false;
@@ -718,6 +719,14 @@ internal partial class Configs
 	[ConditionBool, UI("Stop single-target GCD heals once the target is above the threshold (Experimental)", Filter = HealingActionCondition, Description = "If another healer's healing puts the target above the healing threshold while you're casting, the cast is interrupted so you don't waste MP.")]
 	private static readonly bool _stopHealingAfterThresholdExperimental2 = false;
 
+	// Concept 07, "Ein Angriffszauber weicht der Notfallheilung" (A1649): on by default, as the cast lost costs about half a
+	// second and the member may otherwise die with the heal ready.
+	[Node("healing")]
+	[UI("Stop your attack spell for an emergency heal", Filter = HealingActionCondition,
+		Description = "In a fight: when a party member about to die will be hit before your cast ends and a heal ability is ready, "
+			+ "the cast stops.\nHeals and raises you are casting are never interrupted for this.")]
+	public bool StopAttackSpellForEmergency { get; set; } = true;
+
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Use oGCD abilities", Filter = AutoActionUsage)]
 	private static readonly bool _useAbility = true;
@@ -758,7 +767,7 @@ internal partial class Configs
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Check where movement actions land",
 		Description = "In a fight: before RSR moves you with an action, it asks BossModReborn for danger zones, "
-			+ "and the game and vnavmesh for the floor.\nA jump into a zone or over an abyss stays out.\nOff: it jumps unchecked.",
+			+ "and the game, vnavmesh or MappingTheRealm for the floor.\nA jump into a zone or over an abyss stays out.\nOff: it jumps unchecked.",
 		Filter = AutoActionUsage)]
 	private static readonly bool _bmrSafetyCheckAuto = true;
 
@@ -828,7 +837,7 @@ internal partial class Configs
 	[ConditionBool, UI("Hold mitigation in a pull until your health needs it",
 		Description = "In a fight: in a pull, every mitigation but your short one waits until your falling HP needs it, "
 			+ "Reprisal and Arm's Length included.\nNot while you or a tank is in danger.\nOff: all of it goes at "
-			+ "the start of every pull, Rampart and the big one 60 and 30 s apart.",
+			+ "the start of every pull, the big one and Rampart in turn.",
 		Parent = nameof(UseDefenseAbility), PvEFilter = JobFilterType.Tank)]
 	private static readonly bool _holdBigTankMitigationInPull = true;
 
@@ -836,7 +845,7 @@ internal partial class Configs
 	[UI("Health your mitigation waits for", Parent = nameof(HoldBigTankMitigationInPull),
 		PvEFilter = JobFilterType.Tank)]
 	[Range(0, 1, ConfigUnitType.Percent, 0.01f)]
-	public float HoldBigTankMitigationBelow { get; set; } = 0.3f;
+	public float HoldBigTankMitigationBelow { get; set; } = 0.25f;
 
 	// With no healer alive nothing restores what the player loses until the fight ends - a dead player returns to the
 	// start only once nobody is in combat -, and the time he stays alive is the time left for a Phoenix Down or a raise
@@ -880,17 +889,17 @@ internal partial class Configs
 
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Use the invulnerability before a tankbuster nothing less survives",
-		Description = "In a fight: before a measured tankbuster that none of your ready mitigations would let you "
-			+ "survive, your invulnerability goes, timed so it lasts through the hit.\nAn unmeasured cast or a "
+		Description = "In a fight: your invulnerability covers a measured tankbuster nothing else ready survives, or one never "
+			+ "measured under the vulnerability the last tankbuster left.\nAn unmeasured cast or a "
 			+ "first-seen marker gets nothing.\nOff: the invulnerability waits for the HP threshold.",
 		Parent = nameof(UseAbility), PvEFilter = JobFilterType.Tank)]
 	private static readonly bool _invulnerabilityBeforeLethalTankbuster = true;
 
 	[Node("auto.actionusage")]
 	[ConditionBool, UI("Use the invulnerability when damage already reported would kill you",
-		Description = "In a fight: when damage the game has already reported on you would kill you, your "
-			+ "invulnerability goes at once, whatever your HP threshold.\nHeals on their way are not counted, so "
-			+ "it can be spent where a heal would have saved you.\nOff: only the HP threshold fires it.",
+		Description = "In a fight: when damage the game has already reported on you would kill you, a Warrior's or Dark "
+			+ "Knight's invulnerability goes at once, whatever your HP threshold.\nA Paladin's and a Gunbreaker's cannot "
+			+ "stop a hit already reported and stay ready.\nOff: only the HP threshold fires it.",
 		Parent = nameof(UseAbility), PvEFilter = JobFilterType.Tank)]
 	private static readonly bool _invulnerabilityAgainstReportedDeath = true;
 
@@ -931,7 +940,7 @@ internal partial class Configs
 	[ConditionBool, UI("Move to end a death counter through BossMod",
 		Description = "In a fight: while Doom or another counter that kills at zero runs on you, BossMod walks you to the "
 			+ "cure its module knows, such as a tile.\nNeeds BossMod; not while its AI walks you or another preset "
-			+ "is active. Adds the preset \"RSR Death Counter\".\nOff: you walk to the cure yourself.",
+			+ "is active. Uses the preset \"RSR Death Counter\" or BossMod's AI.\nOff: you walk to the cure yourself.",
 		Parent = nameof(UseAbility))]
 	private static readonly bool _moveToEndDeathCounter = true;
 
@@ -952,8 +961,10 @@ internal partial class Configs
 	private static readonly bool _useGroundBeneficialAbility = true;
 
 	[Node("healing")]
-	[JobConfig, UI("Use them while moving", Parent = nameof(UseGroundBeneficialAbility))]
-	private static readonly bool _useGroundBeneficialAbilityWhenMoving = false;
+	[JobConfig, UI("Use them while moving",
+		Description = "In a fight: while you move, an area still goes against a boss, or where the enemies stay in it.\nOff: none is placed until you stand still.",
+		Parent = nameof(UseGroundBeneficialAbility))]
+	private static readonly bool _useGroundBeneficialAbilityWhenMoving = true;
 
 	[Node("healing")]
 	[JobConfig, UI("Always place them on yourself", Description = "Skips RSR's usual placement logic.", Parent = nameof(UseGroundBeneficialAbility))]
@@ -1136,6 +1147,8 @@ internal partial class Configs
 
 	[Node("healing")]
 	[UI("Heal yourself first below this HP",
+		Description = "With \"Choose the heal target by danger\" and no area damage announced, a member who is "
+			+ "being attacked, under the tank or healer threshold and lower than you comes first.",
 		Filter = HealingActionCondition, Section = 1)]
 	[Range(0, 1, ConfigUnitType.Percent, 0.02f)]
 	public float HealthSelfRatio { get; set; } = 0.4f;
@@ -1150,14 +1163,18 @@ internal partial class Configs
 	// It changes nothing while a party is held steady. The trend is measured net of every
 	// mitigation, barrier and foreign heal, so health that is not falling on balance yields no
 	// look-ahead at all; it appears when the net trend turns downward and grows as it steepens.
+	// After a hit it goes on for a while where another one of the size lately seen would bring the member to the
+	// threshold of the heal that asks (FallGrounds): ending it with the fall loses members in the heal model (concept 08, A1669).
+	// A spell is read one GCD past the next one, as that is when the healer decides again.
 	//
 	// On by default: with the health held steady it is exactly the old behaviour, so it can only
 	// act where health falls. The effect is not proven in play.
 	[Node("healing")]
 	[UI("Heal ahead of incoming damage",
-		Description = "In a fight: heal thresholds read the HP a member will have when a heal started now lands, so "
-			+ "a falling tank is healed a GCD earlier.\nWhile HP holds steady, nothing changes.\nOff: thresholds "
-			+ "read the HP shown now.",
+		Description = "In a fight: spell thresholds read the HP a member will have after the coming GCD, ability "
+			+ "thresholds the HP at the next weave.\nWhile HP holds steady, nothing changes, unless another hit like the "
+			+ "largest of the last 30 s would bring the member to your heal threshold.\nA falling tank is healed a GCD "
+			+ "earlier. Off: thresholds read the HP shown now.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HealAheadOfDamage { get; set; } = true;
 
@@ -1200,8 +1217,8 @@ internal partial class Configs
 	// concept 07 sets; that it keeps more people alive is not shown in play.
 	[Node("healing")]
 	[UI("Choose the heal target by danger",
-		Description = "In a fight: a healer or tank under their threshold and being attacked is healed first, the "
-			+ "lowest HP first.\nDuring an announced area cast, whoever has the fewest HP left comes next.\nOff: "
+		Description = "In a fight: whoever is being attacked and stands under the tank or healer threshold is healed first, "
+			+ "the lowest HP first.\nDuring an announced area cast, a lower member with fewer HP left comes before him.\nOff: "
 			+ "the role thresholds decide alone.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HealTargetByDanger { get; set; } = true;
@@ -1249,8 +1266,8 @@ internal partial class Configs
 	// On by default: nothing changes for an action whose size has never been measured.
 	[Node("healing")]
 	[UI("Heal ahead of an announced area cast",
-		Description = "In a fight: when an announced area cast would leave a member about to fall, area healing goes "
-			+ "out before it lands.\nIt uses the cast's measured size and counts barriers; an unmeasured cast "
+		Description = "In a fight: area healing goes out before an announced area cast that would leave a member about "
+			+ "to fall, if full health prevents that.\nIt uses the cast's measured size and counts barriers; an unmeasured cast "
 			+ "changes nothing.\nOff: the heal comes after the hit.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HealAheadOfAnnouncedHit { get; set; } = true;
@@ -1401,9 +1418,9 @@ internal partial class Configs
 
 	[Node("healing")]
 	[ConditionBool, UI("Heal party members out of combat",
-		Description = "In PvP members are always healed: its heals cost no MP and are ready again within seconds.",
+		Description = "Between fights only a heal over time without a cooldown goes, and healing spells where HP does not regenerate; in a city nothing.\nIn PvP members are always healed: its heals cost no MP and are ready again within seconds.",
 		Filter = HealingActionCondition, Section = 2)]
-	private static readonly bool _healOutOfCombat = false;
+	private static readonly bool _healOutOfCombat = true;
 
 	[Node("healing")]
 	[ConditionBool, UI("Heal solo instance NPCs (Experimental)", Description = "Only enable as needed.",

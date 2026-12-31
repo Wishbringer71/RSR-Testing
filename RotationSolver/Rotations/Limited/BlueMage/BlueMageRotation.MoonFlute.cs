@@ -243,6 +243,12 @@ public partial class BlueMageRotation
 			return false;
 		}
 
+		if (IsDamageChannel(action))
+		{
+			potency = ChannelPotency(action);
+			return potency > 0f;
+		}
+
 		if (action.ID == MatraMagicPvE.ID)
 		{
 			potency = MatraPotency;
@@ -322,7 +328,7 @@ public partial class BlueMageRotation
 			{
 				_weatherId = id;
 				_weatherName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Weather>(Dalamud.Game.ClientLanguage.English)
-					.TryGetRow(id, out var row) ? row.Name.ExtractText() : string.Empty;
+					.TryGetRow(id, out var row) ? row.Name.ToString() : string.Empty;
 			}
 
 			return _weatherName;

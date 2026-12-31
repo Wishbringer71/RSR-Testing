@@ -1,6 +1,6 @@
 # AST — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `AstrologianRotation`
 - Rotation: `RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs`
@@ -111,10 +111,6 @@ direkt: 50 · ungenutzt: 5
 | Collective Unconscious | Regel sperrt vorher | Macrocosmos |
 | Combust II | Regel prüft | Combust III |
 | Combust | Regel prüft | Combust II |
-| Divination | Regel sperrt vorher | Aspected Benefic |
-| Divination | Regel sperrt vorher | Benefic II |
-| Divination | Regel sperrt vorher | Benefic |
-| Divination | Regel sperrt vorher | Synastry |
 | Gravity | Regel prüft | Gravity II |
 | Horoscope | Regel prüft | Aspected Helios |
 | Horoscope | Regel prüft | Helios Conjunction |

@@ -18,7 +18,7 @@ public partial struct ActionTargetInfo
 	/// <summary>
 	/// Concept 03, "Gegner mit Stacheln" (A571, A1335): whether hitting this enemy with this action turns back on the player -
 	/// a status of the enemy counters the action's own kind of attack and the action does not remove it (Quelling Wave on
-	/// Blaze Spikes and Needles Out does). Never for an action without damage.
+	/// Blaze Spikes does). Never for an action without damage.
 	/// </summary>
 	private readonly bool TurnedBackBy(IBattleChara tar)
 	{
@@ -39,11 +39,11 @@ public partial struct ActionTargetInfo
 			return false;
 		}
 
-		var removes = action.Setting.TargetStatusNeed ?? [];
+		var removes = action.Setting.RemovesBenefit;
 		foreach (ref readonly var status in tar.GetStatuses())
 		{
 			if (status.StatusId != 0 && (StatusHelper.CounteredAttacks(status.StatusId) & kinds) != AttackKinds.None
-				&& Array.IndexOf(removes, (StatusID)status.StatusId) < 0)
+				&& !(removes && StatusHelper.IsRemovableBenefit(status.StatusId)))
 			{
 				return true;
 			}
@@ -65,7 +65,8 @@ public partial struct ActionTargetInfo
 			return;
 		}
 
-		var removes = action.Setting.TargetStatusNeed is { Length: > 0 };
+		// Asked for its damage alone, it is an attack like any other: it only gets here when there was nothing to remove.
+		var removes = action.Setting.RemovesBenefit && !skipTargetStatusNeedCheck;
 		var free = removes || !ActionTooltip.StatesDamage(action.ID);
 		if (!free && validTargets.Count > 0)
 		{
@@ -76,13 +77,13 @@ public partial struct ActionTargetInfo
 		var config = action.Config;
 		foreach (var spiked in DataCenter.SpikedHostiles.GetObjectInRadius(range))
 		{
+			if ((!free || DataCenter.IsManual) && spiked.GameObjectId != Svc.Targets.Target?.GameObjectId)
+			{
+				continue;
+			}
+
 			if (!removes)
 			{
-				if ((!free || DataCenter.IsManual) && spiked.GameObjectId != Svc.Targets.Target?.GameObjectId)
-				{
-					continue;
-				}
-
 				if (!CheckTimeToKill(spiked, action.TimeToKillAsked) || !CheckResistance(spiked, range) || !TargetOnScreen(spiked)
 					|| (config.IsRestrictedDOT && DataCenter.RestrictedDotNameIds.Contains(spiked.NameId))
 					|| (config.MinHPFeature && spiked.GetHealthRatio() <= config.MinHPPercent))
@@ -98,6 +99,17 @@ public partial struct ActionTargetInfo
 			}
 		}
 	}
+
+	/// <summary>
+	/// Whether this enemy's energy field turns the action's damage away (concept 03, "Gegner hinter einem Energiefeld", A1681):
+	/// it does until the player stands in melee range and carries Energy Field Down, for spells as well. An action without
+	/// damage is no attack, and a leap brings the player to where the field falls.
+	/// </summary>
+	private readonly bool EnergyFieldDeflects(IBattleChara battleChara)
+		=> battleChara.HasStatus(false, StatusID.EnergyField)
+			&& !StatusHelper.PlayerHasStatus(false, StatusID.EnergyFieldDown)
+			&& ActionTooltip.StatesDamage(action.ID)
+			&& !IsMovingSpecialType(action.Setting.SpecialType);
 
 	/// <summary>
 	/// A1335: whether the enemy carries one of these resistances. The lists hold spikes and reflections beside immunities (Ice
@@ -132,5 +144,25 @@ public partial struct ActionTargetInfo
 				validTargets.Add(spiked);
 			}
 		}
+	}
+
+	/// <summary>Whether this action grants its target a heal over time (<see cref="StatusHelper.IsAnyHealOverTime"/>).</summary>
+	internal readonly bool GrantsSingleHot()
+	{
+		var provides = action.Setting.TargetStatusProvide;
+		if (provides == null)
+		{
+			return false;
+		}
+
+		foreach (var status in provides)
+		{
+			if (StatusHelper.IsAnyHealOverTime(status))
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 }

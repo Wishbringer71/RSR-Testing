@@ -104,7 +104,8 @@ public sealed partial class BLU_Reborn
 
 		// Whistle, then Tingle, then Triple Trident: each enhancer as many GCDs ahead as enhancers are still missing. The old
 		// condition asked for Tingle as the last GCD, which Tingle's own status never let happen (D8, A507).
-		if (TripleTridentPvE.Info.IsOnSlot && Presses(TripleTridentPvE) && !WaitsForFlute(TripleTridentPvE))
+		// Only with an enemy in the Trident's reach: from afar both ran out unused, again and again (A1603).
+		if (TripleTridentPvE.Info.IsOnSlot && Presses(TripleTridentPvE) && TridentReaches && !WaitsForFlute(TripleTridentPvE))
 		{
 			var tingleMissing = TinglePvE.Info.IsOnSlot && !StatusHelper.PlayerHasStatus(true, StatusID.Tingling);
 			if (TripleTridentPvE.Cooldown.WillHaveOneChargeGCD((uint)((tingleMissing ? 1 : 0) + 1)) && WhistlePvE.CanUse(out act))
@@ -162,11 +163,6 @@ public sealed partial class BLU_Reborn
 		// A chain once begun runs on; only its first throw waits for a planned flute.
 		if ((StatusHelper.PlayerHasStatus(true, StatusID.WingedReprobation) || !WaitsForFlute(WingedReprobationPvE))
 			&& WingedReprobationPvE.CanUse(out act, skipStatusProvideCheck: true, usedUp: true))
-		{
-			return true;
-		}
-
-		if (!WaitsForFlute(BeingMortalPvE) && BeingMortalPvE.CanUse(out act))
 		{
 			return true;
 		}

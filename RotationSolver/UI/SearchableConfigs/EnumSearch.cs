@@ -131,6 +131,7 @@ internal class EnumSearch(PropertyInfo property) : Searchable(property)
 			return;
 		}
 
+		using var languageNames = _property.PropertyType == typeof(PluginLanguage) ? Loc.PushLanguageNames() : null;
 		var currentIndex = Math.Max(0, Array.IndexOf(enumKeys, Value));
 		var comboWidth = MathF.Min(
 			MathF.Max(M3Widgets.ComboWidthFor(displayNames[currentIndex]), DRAG_WIDTH * Scale),

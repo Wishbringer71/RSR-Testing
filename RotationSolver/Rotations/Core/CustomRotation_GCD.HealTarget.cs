@@ -11,7 +11,7 @@ public partial class CustomRotation
 	{
 		var target = (act as IBaseAction)?.Target.Target;
 		var key = (act?.ID ?? 0u, target?.GameObjectId ?? 0ul);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		_downtimeHealAsked = ((act as IBaseAction)?.AdjustedID ?? key.Item1, key.Item2, now);
 		if (key != _downtimeHealTraced || (now - _downtimeHealTracedAt).TotalSeconds >= DataCenter.DefaultGCDTotal)
 		{
@@ -35,7 +35,7 @@ public partial class CustomRotation
 	/// </summary>
 	internal static bool IsDowntimeHeal(uint castActionId, ulong target)
 		=> _downtimeHealAsked.Action == castActionId && _downtimeHealAsked.Target == target
-			&& (DateTime.Now - _downtimeHealAsked.At).TotalSeconds < DataCenter.DefaultGCDTotal;
+			&& (DateTime.UtcNow - _downtimeHealAsked.At).TotalSeconds < DataCenter.DefaultGCDTotal;
 
 	private static (uint Action, ulong Target) _forecastHealTraced;
 	private static DateTime _forecastHealTracedAt;
@@ -74,7 +74,7 @@ public partial class CustomRotation
 		}
 
 		var key = (act?.ID ?? 0u, area ? 0ul : target!.GameObjectId);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (key == _forecastHealTraced && (now - _forecastHealTracedAt).TotalSeconds < DataCenter.DefaultGCDTotal)
 		{
 			return act;
@@ -121,9 +121,23 @@ public partial class CustomRotation
 				TraceCriticalHealGcd(act);
 				return true;
 			}
+
+			// The healers hold their heals back for the raise a running Swiftcast goes to. One without a cast time leaves it
+			// to the raise, which follows while the Swiftcast still reaches the GCD after this one (concept 11, A1610).
+			if (DataCenter.Role == JobRole.Healer && HasSwift && MergedStatus.HasFlag(AutoStatus.Raise)
+				&& StatusHelper.PlayerStatusTime(true, StatusHelper.SwiftcastStatus) > WeaponRemain + WeaponTotal)
+			{
+				IBaseAction.InstantHealOnly = true;
+				if ((area && HealAreaGCD(out act)) || (single && HealSingleGCD(out act)))
+				{
+					TraceCriticalHealGcd(act, " beside the Swiftcast kept for the raise");
+					return true;
+				}
+			}
 		}
 		finally
 		{
+			IBaseAction.InstantHealOnly = false;
 			IBaseAction.CriticalHealTargets = null;
 			IBaseAction.AutoHealCheck = false;
 		}
@@ -136,11 +150,11 @@ public partial class CustomRotation
 	private static DateTime _criticalHealTracedAt;
 
 	// One line per heal and target within a GCD; the path asks every frame until the heal goes out.
-	private static void TraceCriticalHealGcd(IAction? act)
+	private static void TraceCriticalHealGcd(IAction? act, string beside = "")
 	{
 		var target = (act as IBaseAction)?.Target.Target;
 		var key = (act?.ID ?? 0u, target?.GameObjectId ?? 0ul);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (key == _criticalHealTraced && (now - _criticalHealTracedAt).TotalSeconds < DataCenter.DefaultGCDTotal)
 		{
 			return;
@@ -151,7 +165,7 @@ public partial class CustomRotation
 		// The critical member's health now and the correction factor beside the forecast: a forecast far under the health
 		// with the factor at its limit is the forecast after one large hit (concept 07, "Heilungen über der Schwelle").
 		var critical = _criticalMembers.Count > 0 ? _criticalMembers[0] : null;
-		DefenseTrace.Line($"critical heal GCD -> {act?.Name ?? "?"} #{key.Item1}"
+		DefenseTrace.Line($"critical heal GCD{beside} -> {act?.Name ?? "?"} #{key.Item1}"
 			+ (target != null ? $" on {target.Name.TextValue} at {target.GetHealthRatio():P0}" : string.Empty)
 			+ (critical != null ? $", critical {critical.Name.TextValue} (now {critical.GetHealthRatio():P0}, factor "
 				+ $"{critical.GetTtkBias():0.00}) at {critical.GetForecastEffectiveHpPercent()}% forecast" : string.Empty));
@@ -168,24 +182,14 @@ public partial class CustomRotation
 	/// <param name="critical">Whether the heal is for a member in the critical class.</param>
 	private bool RunningSwiftHeldForRaise(bool critical)
 	{
-		if (DataCenter.Role == JobRole.Healer || Raise == null || !DataCenter.MergedStatus.HasFlag(AutoStatus.Raise)
-			|| !(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) || !RunningSwiftGoesToRaise
-			|| (critical && DataCenter.Job == Job.RDM) || HealToDefeat.CallsForNonHealer || !DataCenter.CanRaise())
+		if (DataCenter.Role == JobRole.Healer || Raise == null || !(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) || !RunningSwiftGoesToRaise
+			|| (critical && DataCenter.Job == Job.RDM) || HealToDefeat.CallsForNonHealer)
 		{
 			return false;
 		}
 
 		// Whether the rotation would raise now: it may hold the raise back in its burst, and then the heal is free.
-		var target = IBaseAction.TargetOverride;
-		IBaseAction.TargetOverride = TargetType.Death;
-		try
-		{
-			return RaiseGCD(out var act) && act != null && act.ID == Raise.ID;
-		}
-		finally
-		{
-			IBaseAction.TargetOverride = target;
-		}
+		return RaiseThatGoes() != null;
 	}
 
 	/// <summary>
@@ -235,6 +239,45 @@ public partial class CustomRotation
 			&& Raise.Info.CastTime < SwiftcastPvE.Cooldown.RecastTimeRemainOneCharge);
 
 	/// <summary>
+	/// Whether "Hard-cast raise" lets a raise go without Swiftcast now. The two "only healer" modes are the two others plus
+	/// "the other healers are dead"; the plain one inherits the Swiftcast reservation of HardCastNormal - every mode's text
+	/// starts "Raise while Swiftcast is on cooldown".
+	/// </summary>
+	private bool MayHardCastRaise => Service.Config.HardCastRaiseType switch
+	{
+		HardCastRaiseType.HardCastNormal => !SwiftcastComingForRaise,
+		HardCastRaiseType.HardCastSwiftCooldown => HardCastBeatsWaitingForSwiftcast,
+		HardCastRaiseType.HardCastOnlyHealer => !SwiftcastComingForRaise && !AnyOtherLivingRaiser(),
+		HardCastRaiseType.HardCastOnlyHealerSwiftCooldown => HardCastBeatsWaitingForSwiftcast && !AnyOtherLivingRaiser(),
+		_ => false,
+	};
+
+	/// <summary>
+	/// Whether a raise follows within a GCD, with a member to raise: Swiftcast runs and goes to it, Swiftcast is ready for
+	/// it, or it may be cast without, standing (concept 01, WHM, A1603). For what is spent ahead of the raise, as Thin Air.
+	/// </summary>
+	private protected bool RaiseFollows => HasSwift
+		? RunningSwiftGoesToRaise
+		: SwiftcastComingForRaise || (MayHardCastRaise && !IsMoving);
+
+	/// <summary>
+	/// Whether <paramref name="ability"/>, spent for a raise that follows, leaves the raise its time (concept 11, "Thin Air vor
+	/// der Wiederbelebung, wo es ihr keine Zeit nimmt", A1617): Swiftcast is out already or not wanted, or both still go
+	/// before the GCD.
+	/// </summary>
+	private protected bool LeavesRaiseItsTime(IBaseAction ability) => HasSwift || IsLastAction(ActionID.SwiftcastPvE)
+		|| !SwiftcastComingForRaise || WeaponRemain > ActionHelper.AbilityWindowFor(ability.AdjustedID)
+			+ ActionHelper.AbilityWindowFor((uint)ActionID.SwiftcastPvE);
+
+	/// <summary>
+	/// Whether the raise lets <paramref name="nextGCD"/> go first: a heal that saves a life, unless "raise first" or the
+	/// player's own raise command keeps the raise ahead (concept 11, A1368). Swiftcast waits for it, and so does what the
+	/// next spell would spend.
+	/// </summary>
+	private protected static bool RaiseYieldsTo(IAction nextGCD) => !Service.Config.RaisePlayerFirst
+		&& !DataCenter.CommandStatus.HasFlag(AutoStatus.Raise) && SavesALife(nextGCD);
+
+	/// <summary>
 	/// Whether a raise takes the Swiftcast or Dualcast already running. With "Raise with Swiftcast or Dualcast" on, always.
 	/// Off, the setting's text holds and the next spells spend it - until it would run out unused: when the next GCD is
 	/// its last chance, it goes into the raise: what would be wasted is used first, as the
@@ -258,23 +301,32 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether the job's heal over time for the party answers a damage over time on several members within
-	/// <paramref name="window"/> seconds, so that the healer does not cleanse them one by one (concept 07, "Wann der
+	/// Whether the job's heal over time for the party answers a damage over time borne by <paramref name="bearers"/> members
+	/// for <paramref name="left"/> more seconds, so that the healer does not cleanse them one by one (concept 07, "Wann der
 	/// Gruppen-HoT des Jobs die Reinigung ersetzt", A565, A1371).
 	/// </summary>
-	internal virtual bool GroupHealOverTimeAnswers(float window) => false;
+	internal virtual bool GroupHealOverTimeAnswers(int bearers, float left) => false;
 
-	/// <summary>A GCD heal over time answers while RSR casts it against a damage over time (<see cref="HotAgainstDot"/>).</summary>
-	private protected bool GcdHotAnswers(IBaseAction hot)
+	/// <summary>
+	/// A GCD heal over time answers while RSR casts it against a damage over time (<see cref="HotAgainstDot"/>), and takes
+	/// fewer GCDs than the cleanses: one for each of its own durations the damage still runs, against one per bearer. At the
+	/// same number the cleanses win, which take all of the damage for less MP (A1643).
+	/// </summary>
+	private protected bool GcdHotAnswers(IBaseAction hot, int bearers, float left)
 	{
-		return hot.EnoughLevel && hot.IsEnabled && Service.Config.HotAgainstDot && Service.Config.AutoHeal && CanHealAreaSpell;
+		return hot.EnoughLevel && hot.IsEnabled && Service.Config.HotAgainstDot && Service.Config.AutoHeal && CanHealAreaSpell
+			&& left <= (bearers - 1) * DefensiveValues.DurationOf(hot.ID);
 	}
 
-	/// <summary>An ability answers while its heal over time runs, or once it is back within <paramref name="window"/>.</summary>
-	private protected static bool AbilityHotAnswers(IBaseAction hot, float window)
+	/// <summary>
+	/// An ability answers while its heal over time runs, or once it is back before the damage ends and before the cleanses,
+	/// one GCD per bearer, would be through. It costs no GCD.
+	/// </summary>
+	private protected static bool AbilityHotAnswers(IBaseAction hot, int bearers, float left)
 	{
 		return hot.EnoughLevel && hot.IsEnabled
-			&& (hot.Cooldown.ReadyWithin(window) || hot.Cooldown.RecastTimeElapsedRaw < DefensiveValues.DurationOf(hot.ID));
+			&& (hot.Cooldown.ReadyWithin(Math.Min(bearers * DataCenter.DefaultGCDTotal, left))
+				|| hot.Cooldown.RecastTimeElapsedRaw < DefensiveValues.DurationOf(hot.ID));
 	}
 
 	/// <summary>
@@ -353,7 +405,7 @@ public partial class CustomRotation
 	// for the member, not his name.
 	private static void TraceHotAgainstDot(IBaseAction action, IBattleChara? target)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var targetId = target?.GameObjectId ?? 0;
 		if (_hotAgainstDotTraced.Action == action.ID && _hotAgainstDotTraced.Target == targetId
 			&& (now - _hotAgainstDotTraced.At).TotalSeconds < DataCenter.DefaultGCDTotal)

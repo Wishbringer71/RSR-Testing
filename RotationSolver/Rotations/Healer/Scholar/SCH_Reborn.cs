@@ -9,13 +9,14 @@ public sealed partial class SCH_Reborn : ScholarRotation
 	[RotationConfig(CombatType.PvE, Name = "Limit Seraphism to multihit party stacks")]
 	public bool MultiHitRestrict { get; set; } = false;
 
-	// The bell's two cases for every healer with such a limit (concept 08, "Glockenspiel", A468).
+	// The bell's two cases for every healer (concept 08, "Glockenspiel", A468). The series is no exception from the limit:
+	// Seraphism pays there with or without it, and no area defence is called for most series (A1606).
 	[RotationConfig(CombatType.PvE, Name = "Also before a hit that would put a party member in danger", Parent = nameof(MultiHitRestrict),
 		Tooltip = "In a fight: Seraphism also goes before an announced area hit that would leave an unprotected "
 			+ "member in danger, healing the party over the next twenty seconds.")]
 	public bool SeraphismBeforeDanger { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Also into an enemy attack that hits in a series", Parent = nameof(MultiHitRestrict),
+	[RotationConfig(CombatType.PvE, Name = "Seraphism into an enemy attack that hits in a series",
 		Tooltip = "In a fight: Seraphism also goes into an attack learned to hit the party several times in a "
 			+ "row, healing between its hits.\nWith \"Keep the party heal tools out of a light hit series\", "
 			+ "only if its remaining damage drops the party below the area ability threshold.")]
@@ -69,7 +70,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 	[Range(0, 10000, ConfigUnitType.None)]
 	[RotationConfig(CombatType.PvE, Name = "Minimum MP before prioritizing emergency healing and rezzing (willing to use Seraphism sooner)")]
-	public int EmergencyHealingMPThreshold { get; set; } = 2000;
+	public int EmergencyHealingMPThreshold { get; set; } = 2400;
 
 	[Range(0, 2, ConfigUnitType.None)]
 	[RotationConfig(CombatType.PvE, Name = "Number of fewer mobs required to favor AoW spam over Bio (0 = use Bio if break-even below 30s)")]
@@ -547,18 +548,14 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			}
 
 			// We could likely make better decisions for both this and energy drain if JobGauge.Aetherflow was available
-			if (!HasAetherflow && AetherflowPvE.Cooldown.IsCoolingDown && // No Aether and aetherflow is on cooldown
-				((!WaitsFor(SummonSeraphPvE) && SeraphTime <= 0 && !WaitsFor(WhisperingDawnPvE) && !WaitsFor(FeyBlessingPvE)) // And all our fairy abilities on are cooldown
-				|| (AttackTarget is { } boss && boss.IsBossFromTTK() && boss.IsDying()) // Or the boss is dying and we can snag some aether to carry forward
-				|| (ShouldDissipate && (AttackTarget?.HasStatus(true, StatusID.ChainStratagem) ?? false))) // Or we've marked dissipation as part of our burst phase and we're in 2 minute cycle
-				&& DissipationPvE.CanUse(out act))
+			if (!HasAetherflow && DissipationDue && DissipationPvE.CanUse(out act))
 			{
 				return true;
 			}
 		}
 
 		// One GCD ahead per stack left, a weave for each: Aetherflow and Dissipation need the gauge empty (A1298).
-		if ((ShouldDissipate && DissipationPvE.EnoughLevel && DissipationPvE.Cooldown.WillHaveOneChargeGCD(SCHAetherFlowStacks) && DissipationPvE.IsEnabled) || AetherflowPvE.Cooldown.WillHaveOneChargeGCD(SCHAetherFlowStacks))
+		if ((ShouldDissipate && DissipationPvE.EnoughLevel && DissipationPvE.Cooldown.WillHaveOneChargeGCD(SCHAetherFlowStacks) && DissipationPvE.IsEnabled && DissipationDue) || AetherflowPvE.Cooldown.WillHaveOneChargeGCD(SCHAetherFlowStacks))
 		{
 			if (EnergyDrainPvE.CanUse(out act, usedUp: true))
 			{
@@ -567,11 +564,6 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		}
 
 		if (!HasAetherflow && AetherflowPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if ((GroupBurstWindow || AttackTarget?.HasStatus(true, StatusID.ChainStratagem) == true) && UseBurstMedicine(out act))
 		{
 			return true;
 		}
@@ -701,8 +693,9 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return true;
 		}
 
-		// Don't use attacks if we're in a wipe scenario spamming rezzes and heals
-		if (CurrentMp < EmergencyHealingMPThreshold)
+		// Don't use attacks if we're in a wipe scenario spamming rezzes and heals; alone there is nobody to raise, and a
+		// fight without attacks does not end (concept 02, "Ähnlich, aber abweichend", A1618).
+		if (CurrentMp < EmergencyHealingMPThreshold && DataCenter.PartyMembers.Count > 1)
 		{
 			return base.GeneralGCD(out act);
 		}

@@ -63,7 +63,7 @@ internal static class DefenseTrace
 				_started = true;
 				_writer = Open();
 				_writer.WriteLine();
-				_writer.WriteLine($"==== {DateTime.Now:yyyy-MM-dd HH:mm:ss} trace started");
+				_writer.WriteLine($"==== {LocalClock.Now:yyyy-MM-dd HH:mm:ss} trace started");
 				_writer.WriteLine(header);
 			}
 			catch (Exception ex)
@@ -93,7 +93,7 @@ internal static class DefenseTrace
 		var tail = EndPath();
 
 		// Checked and set under the lock: the trace of 30.09.2026 holds the same choice twice, 21 ms apart.
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		lock (_lock)
 		{
 			if (act.ID == _lastDecision && (now - _lastDecisionWritten).TotalSeconds < DataCenter.DefaultGCDTotal)
@@ -167,7 +167,7 @@ internal static class DefenseTrace
 			_collecting = false;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		List<string> held = [];
 		foreach (var hold in DataCenter.DefenseHolds.Values)
 		{
@@ -191,7 +191,7 @@ internal static class DefenseTrace
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		lock (_lock)
 		{
 			if (potion.ID == _lastPotion && (now - _lastPotionWritten).TotalSeconds < DataCenter.DefaultGCDTotal)
@@ -265,7 +265,7 @@ internal static class DefenseTrace
 		}
 
 		var tail = EndPath();
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		lock (_lock)
 		{
 			if (_lastNothingChosen.TryGetValue(path, out var last) && (now - last).TotalSeconds < DataCenter.DefaultGCDTotal)
@@ -290,7 +290,7 @@ internal static class DefenseTrace
 	{
 		lock (_lock)
 		{
-			var line = $"{DateTime.Now:HH:mm:ss.fff} {text}";
+			var line = $"{LocalClock.Now:HH:mm:ss.fff} {text}";
 			try
 			{
 				_writer?.WriteLine(line);
@@ -337,7 +337,7 @@ internal static class DefenseTrace
 		try
 		{
 			_writer = Open();
-			_writer.WriteLine($"{DateTime.Now:HH:mm:ss.fff} trace reopened: {reason}");
+			_writer.WriteLine($"{LocalClock.Now:HH:mm:ss.fff} trace reopened: {reason}");
 			return true;
 		}
 		catch (Exception ex)
@@ -378,8 +378,8 @@ internal static class DefenseTrace
 		{
 			try
 			{
-				_writer?.WriteLine($"{DateTime.Now:HH:mm:ss.fff} {footer}");
-				_writer?.WriteLine($"{DateTime.Now:yyyy-MM-dd HH:mm:ss} trace ended");
+				_writer?.WriteLine($"{LocalClock.Now:HH:mm:ss.fff} {footer}");
+				_writer?.WriteLine($"{LocalClock.Now:yyyy-MM-dd HH:mm:ss} trace ended");
 			}
 			catch (Exception ex)
 			{

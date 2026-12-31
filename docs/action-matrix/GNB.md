@@ -1,6 +1,6 @@
 # GNB — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `GunbreakerRotation`
 - Rotation: `RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs`
@@ -8,7 +8,7 @@ Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-30; nic
 
 ## Nutzung
 
-direkt: 44 · nur gelesen: 1 · ungenutzt: 1
+direkt: 42 · nur gelesen: 3 · ungenutzt: 1
 
 | Stufe | Aktion | Id | Art | Nutzung |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Job | Fated Brand (`FatedBrandPvE`) | 36936 | Ability | direkt |
 | Job | Fated Circle (`FatedCirclePvE`) | 16163 | Weaponskill | direkt |
 | Job | Gnashing Fang (`GnashingFangPvE`) | 16146 | Weaponskill | direkt |
-| Job | Great Nebula (`GreatNebulaPvE`) | 36935 | Ability | direkt |
+| Job | Great Nebula (`GreatNebulaPvE`) | 36935 | Ability | nur gelesen |
 | Job | Heart of Corundum (`HeartOfCorundumPvE`) | 25758 | Ability | direkt |
 | Job | Heart of Light (`HeartOfLightPvE`) | 16160 | Ability | direkt |
 | Job | Heart of Stone (`HeartOfStonePvE`) | 16161 | Ability | direkt |
@@ -46,7 +46,7 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Job | Keen Edge (`KeenEdgePvE`) | 16137 | Weaponskill | direkt |
 | Job | Lightning Shot (`LightningShotPvE`) | 16143 | Weaponskill | direkt |
 | Job | Lion Heart (`LionHeartPvE`) | 36939 | Weaponskill | direkt |
-| Job | Nebula (`NebulaPvE`) | 16148 | Ability | direkt |
+| Job | Nebula (`NebulaPvE`) | 16148 | Ability | nur gelesen |
 | Job | No Mercy (`NoMercyPvE`) | 16138 | Ability | direkt |
 | Job | Noble Blood (`NobleBloodPvE`) | 36938 | Weaponskill | direkt |
 | Job | Reign of Beasts (`ReignOfBeastsPvE`) | 36937 | Weaponskill | direkt |
@@ -147,6 +147,8 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Bow Shock | Regel sperrt vorher | Reign of Beasts |
 | Bow Shock | Regel sperrt vorher | Solid Barrel |
 | Brutal Shell | Regel sperrt vorher | Bloodfest |
+| Brutal Shell | Regel sperrt vorher | Demon Slice |
+| Brutal Shell | Regel sperrt vorher | Fated Circle |
 | Brutal Shell | Regel sperrt vorher | Gnashing Fang |
 | Brutal Shell | Regel sperrt vorher | Keen Edge |
 | Brutal Shell | Regel sperrt vorher | No Mercy |
@@ -167,6 +169,8 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Danger Zone | Regel sperrt vorher | Solid Barrel |
 | Demon Slaughter | Regel sperrt vorher | Bloodfest |
 | Demon Slaughter | Regel sperrt vorher | Brutal Shell |
+| Demon Slaughter | Regel sperrt vorher | Demon Slice |
+| Demon Slaughter | Regel sperrt vorher | Fated Circle |
 | Demon Slaughter | Regel sperrt vorher | Gnashing Fang |
 | Demon Slaughter | Regel sperrt vorher | Keen Edge |
 | Demon Slaughter | Regel sperrt vorher | No Mercy |
@@ -190,14 +194,12 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Eye Gouge | StatusNeed ReadyToGouge | Status ReadyToGouge |
 | Fated Circle | Regel sperrt vorher | Bloodfest |
 | Fated Circle | Regel sperrt vorher | Brutal Shell |
+| Fated Circle | Regel sperrt vorher | Demon Slice |
 | Fated Circle | Regel sperrt vorher | Gnashing Fang |
 | Fated Circle | Regel sperrt vorher | Keen Edge |
 | Fated Circle | Regel sperrt vorher | No Mercy |
 | Gnashing Fang | Regel sperrt vorher | Bloodfest |
 | Gnashing Fang | Regel sperrt vorher | No Mercy |
-| Great Nebula | Regel sperrt vorher | Gnashing Fang |
-| Great Nebula | Regel prüft | Nebula |
-| Great Nebula | Regel sperrt vorher | No Mercy |
 | Heart of Corundum | Regel sperrt vorher | Gnashing Fang |
 | Heart of Corundum | Regel prüft | Heart of Stone |
 | Heart of Corundum | Regel sperrt vorher | No Mercy |
@@ -210,10 +212,14 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Jugular Rip | StatusNeed ReadyToRip | Status ReadyToRip |
 | Keen Edge | Regel sperrt vorher | Bloodfest |
 | Keen Edge | Regel sperrt vorher | Brutal Shell |
+| Keen Edge | Regel sperrt vorher | Demon Slice |
+| Keen Edge | Regel sperrt vorher | Fated Circle |
 | Keen Edge | Regel sperrt vorher | Gnashing Fang |
 | Keen Edge | Regel sperrt vorher | No Mercy |
 | Lightning Shot | Regel sperrt vorher | Bloodfest |
 | Lightning Shot | Regel sperrt vorher | Brutal Shell |
+| Lightning Shot | Regel sperrt vorher | Demon Slice |
+| Lightning Shot | Regel sperrt vorher | Fated Circle |
 | Lightning Shot | Regel sperrt vorher | Gnashing Fang |
 | Lightning Shot | Regel sperrt vorher | Keen Edge |
 | Lightning Shot | Regel sperrt vorher | No Mercy |
@@ -221,9 +227,6 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Lion Heart | Regel prüft | Double Down |
 | Lion Heart | Regel prüft | Gnashing Fang |
 | Lion Heart | Regel sperrt vorher | No Mercy |
-| Nebula | Regel sperrt vorher | Gnashing Fang |
-| Nebula | Regel prüft | Great Nebula |
-| Nebula | Regel sperrt vorher | No Mercy |
 | No Mercy | Regel sperrt vorher | Bloodfest |
 | No Mercy | Regel sperrt vorher | Brutal Shell |
 | No Mercy | Regel sperrt vorher | Burst Strike |
@@ -235,10 +238,6 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Noble Blood | Regel prüft | Double Down |
 | Noble Blood | Regel prüft | Gnashing Fang |
 | Noble Blood | Regel sperrt vorher | No Mercy |
-| Rampart | Regel sperrt vorher | Gnashing Fang |
-| Rampart | Regel prüft | Great Nebula |
-| Rampart | Regel prüft | Nebula |
-| Rampart | Regel sperrt vorher | No Mercy |
 | Reign of Beasts | Regel sperrt vorher | Bloodfest |
 | Reign of Beasts | StatusNeed ReadyToReign | Bloodfest |
 | Reign of Beasts | Regel prüft | Double Down |
@@ -250,6 +249,8 @@ direkt: 44 · nur gelesen: 1 · ungenutzt: 1
 | Savage Claw | Regel sperrt vorher | No Mercy |
 | Solid Barrel | Regel sperrt vorher | Bloodfest |
 | Solid Barrel | Regel sperrt vorher | Brutal Shell |
+| Solid Barrel | Regel sperrt vorher | Demon Slice |
+| Solid Barrel | Regel sperrt vorher | Fated Circle |
 | Solid Barrel | Regel sperrt vorher | Gnashing Fang |
 | Solid Barrel | Regel sperrt vorher | Keen Edge |
 | Solid Barrel | Regel sperrt vorher | No Mercy |
@@ -300,4 +301,6 @@ Ohne Eintrag in `ActionId.resx` und ohne Wirktext; RSR wirkt den Limit Break der
 Maschinelle Liste; die Bewertung je Eintrag steht im Konzept.
 
 - Continuation (`ContinuationPvE`, Ability): nur gelesen — Behälter: der Knopf wird zu anderen Aktionen
+- Great Nebula (`GreatNebulaPvE`, Ability): nur gelesen
+- Nebula (`NebulaPvE`, Ability): nur gelesen
 - Release Royal Guard (`ReleaseRoyalGuardPvE`, Ability): ungenutzt

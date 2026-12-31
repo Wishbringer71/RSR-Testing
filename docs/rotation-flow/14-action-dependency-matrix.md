@@ -361,10 +361,17 @@ RSR von der des Guides abweicht oder der Code anders spielt, als seine Regel sag
   hinter Optionen (Paladin, Krieger, A954); Swiftcast für Wiederbelebungen. Weniger Schaden daraus ist gewollt.
 - *Im Spiel:* 19 Jobs am Puppenmitschnitt vom 20.11.2026 (A957); was dort vom Guide abwich, ist behoben – Abklinggruppen
   mit einer Ladung, Searing Light bei Abklingzeit, Wildfire nach Full Metal Field, Mana vor Embolden (A957), die Sprünge
-  des Dragoon (A961). *Ohne Mitschnitt:* Weißmagier, Astrologe, Blaumagier (TODO „Weißmagier, Astrologe und Blaumagier
-  am ersten Puppenmitschnitt gegen The Balance“).
+  des Dragoon (A961). Weißmagier an 97 eigenen Kämpfen ab
+  240 s ohne Tod (Mitschnitte vom 01. bis 24.12.2026, 33.463 s): 2,9 % Leerlauf der GCDs, solange die Gruppe Gegner traf;
+  Presence of Mind stand 0,6 %, Assize 2,3 % der Kampfzeit bereit, Dia fehlte 2,3 %. Die vier
+  längsten Lücken ohne Dia (37 bis 66 s), einzeln gelesen, sind Phasen ohne angreifbares Ziel oder eine Sonderrolle ohne
+  eigene Aktionen. Im Inhalt gemessen sind außerdem 13 eigene Kämpfe ab 150 s ohne Tod (Mitschnitte vom 02. bis
+  24.12.2026): Dunkelritter, Maschinist und Beschwörer setzen ihre Aktionen mit 40 bis 120 s Abklingzeit im Takt ein, der
+  Schnitter Arcane Circle ebenso. Gluttony stand beim Schnitter je Kampf 31 bis 48 s bereit; es wartet im Burst auf das
+  Ende des doppelten Enshroud, wie oben gewollt, oder das Ziel war außer Reichweite. *Ohne Mitschnitt:*
+  Astrologe, Blaumagier (TODO „Astrologe und Blaumagier am ersten Mitschnitt gegen The Balance“).
 - *Gegenthese:* „Gleiche Regeln auf dem Papier, anders im Spiel.“ Trifft zu – genau das fand der Mitschnitt viermal.
-  Darum gilt der Beleg je Job erst mit Mitschnitt; für die drei ohne steht er aus.
+  Darum gilt der Beleg je Job erst mit Mitschnitt; für die zwei ohne steht er aus.
 
 ### Maschinist
 
@@ -448,9 +455,9 @@ Die Regeln zur Rücklage des Aetherflow und zur Gunst stehen in Konzept 01, SMN,
 | Punkt | The Balance | RSR | Stand |
 |---|---|---|---|
 | Opener | Titan zuerst; Ruin III vorab gewirkt | Ruin III im Countdown, Reihenfolge ab Werk Titan, Garuda, Ifrit | deckt sich |
-| Searing Light | „on cooldown to align with all other two minute party buffs" | im Solar-Fenster; als einziger Beschwörer bei schnellerem GCD bei Abklingzeit, wo andere Mitglieder in diesem Kampf Raidbuffs setzen, sonst in der nächsten Burstphase (A957, A974); Sonderfälle mehrerer Beschwörer | Konzept 12 |
+| Searing Light | „on cooldown to align with all other two minute party buffs" | hinter der Solar-Beschwörung; als einziger Beschwörer bei schnellerem GCD bei Abklingzeit, wo andere Mitglieder in diesem Kampf Raidbuffs setzen, sonst in der nächsten Burstphase (A957, A974); Sonderfälle mehrerer Beschwörer | Konzept 12 |
 | Energy Drain | früh in der Demi | in jeder großen Beschwörung, sobald der Aetherflow leer ist; unter dem eigenen Searing Light außerhalb einer Demi auf einen sterbenden Boss (Upstream 33cd2a99b, A458); zwischen zwei Demis auf Abklingzeit, wenn die nächste weiter als einen GCD entfernt ist (Konzept 01, SMN, *Energy Drain auch zwischen zwei Demis*) | deckt sich |
-| Sunflare, Exodus, Akh Morn, Revelation | unter Buffs | sofort in der großen Beschwörung, nach Searing Light | deckt sich |
+| Sunflare, Exodus, Akh Morn, Revelation | unter Buffs | sofort in der großen Beschwörung, nach Searing Light; kommt er erst in der laufenden Demi zurück, warten sie auf ihn | deckt sich |
 | Mountain Buster | jede Gunst sofort einweben | nach Searing Light und Lux Solaris, vor dem Aetherflow | deckt sich |
 | Ruin IV | eine je Zyklus, nie in einer Demi; „any time between demi-primal phases (except during the 1-2 melee combo during Ifrit phase)" (abgerufen am 29.10.2026) | außerhalb der Demi am Ende einer Phase (`UseFillers`) und in der Ifrit-Phase, wenn kein Ruby Rite geht – etwa in Bewegung –, nach Crimson Strike (Upstream 33cd2a99b, A458) | deckt sich |
 | Ruin III | so selten wie möglich, Demis nicht verzögern | nur als letzter Füller | deckt sich |
@@ -458,7 +465,7 @@ Die Regeln zur Rücklage des Aetherflow und zur Gunst stehen in Konzept 01, SMN,
 | Swiftcast | Wiederbelebung zuerst, Slipstream nur situativ | Wiederbelebung (Einstellung an), alle Rotationsoptionen dafür ab Werk aus, auch Upstreams „Swiftcast for movement uptime" (444388102) | deckt sich mit seiner Regel |
 | Lux Solaris | für einen Raidwide halten, vor Ablauf nutzen | eigene Entscheidung (Konzept 01, „Wann Lux Solaris zündet“) | deckt sich |
 | Rekindle | immer nutzen | niedrigster Anteil, sonst er selbst; spätestens drei GCDs vor Phasenende | deckt sich |
-| Trank | Opener spät eingewebt, danach im Sechs-Minuten-Fenster | unter dem eigenen Searing Light, sobald nutzbar und vorhanden, nach „Tincture usage" (ab Werk nur in High-End-Inhalten); nach 300 s Wiederverwendung (Item 44165) ist das nächste eigene Fenster das der sechsten Minute; die Stelle bleibt `GeneralAbility` (A497) | deckt sich |
+| Trank | Opener spät eingewebt, danach im Sechs-Minuten-Fenster | in der Burst-Demi, sobald nutzbar und vorhanden, nach „Tincture usage" (ab Werk nur in High-End-Inhalten); nach 300 s Wiederverwendung (Item 44165) ist das nächste eigene Fenster das der sechsten Minute; die Stelle bleibt `GeneralAbility` (A497) | deckt sich |
 | Lucid Dreaming | bei rund 70 % MP | Schwelle in MP, ab Werk 6400 von 10000 | weicht ab: Bindung an MP und Höhe sind seine Entscheidung, damit nichts über die volle Leiste läuft (Konzept 18, „Wiederbelebung, Verbrauchsgüter, MP“) |
 | Physick | kein Einsatz im Endgame | nur mit „Use Physick above level 30" (ab Werk aus) | deckt sich |
 
@@ -473,7 +480,7 @@ Heilung sagt, prüft RSR an seinen Sicherheitsregeln, nicht am Schaden.
 | Punkt | The Balance | RSR | Stand |
 |---|---|---|---|
 | Opener | Glare III bei −2,3 s, Trank nach dem Pull, Presence of Mind nach dem dritten, Assize nach dem vierten GCD | Glare im Countdown; mit „Use the balance Opener in High-End Duties" Presence of Mind ab dem dritten, Assize ab dem vierten GCD | deckt sich |
-| Trank im Opener | nach dem Pull | bei unter 3 s im Countdown, im Kampf, sobald Presence of Mind bereit ist, nach „Tincture usage" und der Tinkturregel aller Jobs (Konzept 03, A780, A781) | weicht um rund drei Sekunden ab: Der Trank endet so viel früher; der letzte Glare seines Fensters fällt ohne ihn, bei 2,5 s GCD in einem von fünf Fällen auch der vorletzte (3 s durch 2,5 s). Nicht geändert – die Trankwirkung auf einem, selten zwei GCDs je Trank, Promillebereich; das Fenster der Gruppe ist eine Annahme über sie |
+| Trank im Opener | nach dem Pull | bei unter 3 s im Countdown, im Kampf unter Presence of Mind, nach „Tincture usage" und der Tinkturregel aller Jobs (Konzept 03, A780, A781) | weicht um rund drei Sekunden ab: Der Trank endet so viel früher; der letzte Glare seines Fensters fällt ohne ihn, bei 2,5 s GCD in einem von fünf Fällen auch der vorletzte (3 s durch 2,5 s). Nicht geändert – die Trankwirkung auf einem, selten zwei GCDs je Trank, Promillebereich; das Fenster der Gruppe ist eine Annahme über sie |
 | Dia | dauerhaft, außer das Ziel stirbt in unter 15 s | DoT-Regel nach Zeit bis zum Tod gegen den Füller (`DotEffect`) | deckt sich, genauer: rechnet die Gewinnschwelle statt fester 15 s |
 | Glare IV | drei Einsätze unter Presence of Mind | sobald verfügbar | deckt sich |
 | Bewegung | Lilien decken „the majority of movement requirements“; Dia vor seiner Zeit nur „for when you are truly out of options“ (Basic Guide 7.3, gelesen 19.11.2026) | ab zwei Lilien eine Lilie vor Dia vor seiner Zeit, eine bleibt (Konzept 01, „WHM“, „Eine Lilie statt einer frühen Dia im Laufen“) | deckt sich (A933) |
@@ -522,14 +529,14 @@ Gelehrter (7.4, 27.12.2025), Weiser (7.3, 07.08.2025). Keine Änderung außer de
 
 | Job | Punkt | The Balance | RSR | Stand |
 |---|---|---|---|---|
-| Astrologe | Divination | auf Abklingzeit, auch in Dungeon-Pulls; Oracle darunter | mit automatischem Burst im Stand; Oracle, sobald bereit | deckt sich |
+| Astrologe | Divination | auf Abklingzeit, auch in Dungeon-Pulls; Oracle darunter | mit automatischem Burst, auch im Laufen; Oracle, sobald bereit | deckt sich |
 | Astrologe | Karten | The Balance und Lord of Crowns aus dem Ziehen der ersten Minute bis Divination halten | The Balance und The Spear halten, solange Divination in 66 s zurückkommt; Lord of Crowns, solange in 45 s, außer das nächste Ziehen steht an | deckt sich |
 | Astrologe | Earthly Star | auf Abklingzeit, bei voller Stärke zünden | auf Abklingzeit (Option „Use Earthly Star as an attack while moving"), Zündung bei Giant Dominance | deckt sich |
 | Astrologe | Celestial Intersection | Barriere auf ein Ziel | Abwehr- und Heilpfad, an der Ladungsgrenze auf den Angegriffenen (A376) | deckt sich |
 | Gelehrter | Aetherflow, Dissipation | nicht mit Ladungen übrig | Aetherflow nur ohne Ladung (`ActionCheck`); Energy Drain leert sie zwei GCDs vor der Rückkehr | deckt sich |
 | Gelehrter | Ruin II | nur für Bewegung, 25 % schwächer als Broil | nur nach einer Bewegungszeit ohne DoT-Ziel | deckt sich |
 | Gelehrter | Heilordnung | frei vor Aetherflow vor GCD | Feenfähigkeiten und Aetherflow-Heilungen vor GCD-Heilungen; GCD-Heilungen nach „Use GCDs to heal" | deckt sich |
-| Weiser | Addersgall | großzügig nutzen, nicht überlaufen | Druochole kurz vor der vierten Ladung (A203), Rhizomata bei höchstens einer | deckt sich |
+| Weiser | Addersgall | großzügig nutzen, nicht überlaufen | Druochole, sobald drei Stapel stehen (A1650), Rhizomata bei höchstens einer | deckt sich |
 | Weiser | Kardia, Psyche | Kardia immer auf jemandem; Psyche auf Abklingzeit | beides so | deckt sich |
 | Weiser | Phlegma | Ladungen in die Buffs der Gruppe nach der zweiten Minute | eine Ladung vor dem Überlauf oder in Bewegung | weicht ab: Der Weise hat keinen eigenen Gruppenbuff; das Fenster der anderen ist eine Annahme über sie, kein tragender Grund (seine Regel) |
 | alle | Swiftcast | für Wiederbelebung aufheben | Swiftcast bleibt für Wiederbelebungen (seine Regel) | deckt sich |
@@ -541,10 +548,11 @@ wartet sie nur, solange RSR die andere auch drücken wird. Hat der Spieler sie a
 gehört sie zum Burst und „Burst automatically“ ist aus, gilt sie als erledigt. Sonst bliebe die wartende Aktion den ganzen
 Kampf ungenutzt: Mit abgeschaltetem Burst drückte der Barde nie Sidewinder (400 Potenz je Minute), der Dragoon nie Jump
 und Dragonfire Dive, und mit einzeln abgeschalteten Aktionen fehlten Blasting Zone, Circle of Scorn, Expiacion,
-Senei oder Blast Arrow.
+Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine angekündigte Pause länger als einen GCD zurückhält
+(Konzept 03, „K1, erster Schritt – Grundlagen“, *Was mitwartet*, A1673).
 - *Gilt für:* Barde (Sidewinder auf Battle Voice, Radiant Finale, Raging Strikes; Blast Arrow auf Barrage), Dragoon (Jump
   auf Lance Charge, High Jump auf Geirskogul, Dragonfire Dive auf Battle Litany), Revolverklinge (Danger Zone und Blasting Zone auf No Mercy
-  und Bloodfest, Bow Shock auf Sonic Break), Paladin (Circle of Scorn, Expiacion, Spirits Within auf Fight or Flight und
+  und Bloodfest, Bow Shock auf Sonic Break; dazu der Webplatz vor Gnashing Fang, den Abwehr, Heilung und die übrigen Angriffe für No Mercy frei lassen – ohne Burst oder mit abgewähltem No Mercy für nichts, A1673), Paladin (Circle of Scorn, Expiacion, Spirits Within auf Fight or Flight und
   Imperator), Samurai (Senei, Guren auf Ikishoten).
 - *Dazu* (A1540, alle Kopplungen an die Abklingzeit einer anderen Aktion in den Rotationen des Forks und im Kern durchgesehen):
   - *Alle Jobs mit Wiederbelebung:* Ohne Spontaneität wird hart gewirkt, soweit „Hard-cast raise“ es erlaubt; sonst belebte RSR niemanden.
@@ -645,7 +653,7 @@ Kunai's Bane auf einer sterbenden Gruppe (A606).
 | Kassatsu, Ten Chi Jin, Tenri Jindo | ein Ninjutsu mehr je Minute (Hyosho Ranryu); Ten Chi Jin und Tenri Jindo im geraden Fenster | Kassatsu nach Suiton; Hyosho Ranryu wartet, solange Kunai's Bane bereit ist oder vor dem Ende von Kassatsu bereit wird, fällt also ins Fenster; Ten Chi Jin in Kunai's Bane ohne Shadow Walker; Tenri Jindo, sobald bereit | deckt sich |
 | Bunshin | auf Abklingzeit, nicht für Kunai's Bane halten | ab 5 s Kampfzeit auf Abklingzeit | deckt sich |
 | Kunai's Bane auf sterbender Gruppe | – (Daedalus' Feldnotiz: Trick Attack auf Gegnern unter 10 % am Ende des Kampfes vertat die 60 s) | Mug, Dokumori, Trick Attack und Kunai's Bane (ab Stufe 92 sein Nachfolger mit denselben 60 s und denselben +10 % für 15 s) tragen die Schwelle „Time to kill" 10 s, gemessen an der Zeit bis zum Fall der Gruppe und des Ziels (Konzept 03, „Das Ende der Gruppe“, A1292); ohne Messung zu Beginn eines Pulls gehen sie ohne sie. Hält sie Kunai's Bane zurück, fallen auch Suiton für Shadow Walker und Kassatsu nicht: Shadow Walker (20 s) verfiele vor dem nächsten Rudel, und Kassatsu (60 s) ginge ohne das Fenster | eigene Regel (A606, A1292) |
-| Ninki, Kazematoi | Bhavacakra/Zesho Meppo auf einem oder zwei Zielen, Deathfrog Medium ab drei; Aeolian Edge nur mit Kazematoi | Ausgabe im Fenster, vor Bunshin oder bei vollem Ninki; Wahl zwischen Hellfrog und Bhavacakra aus den Tooltips (A345); Armor Crush nur bei höchstens 3 Kazematoi, sonst Aeolian Edge (Konzept 01, NIN, „Armor Crush nur bei höchstens 3 Kazematoi“) | deckt sich |
+| Ninki, Kazematoi | Bhavacakra/Zesho Meppo auf einem oder zwei Zielen, Deathfrog Medium ab drei; Aeolian Edge nur mit Kazematoi | Ausgabe im Fenster, vor Bunshin oder vor dem Überlauf; Wahl zwischen Hellfrog und Bhavacakra aus den Tooltips (A345); Armor Crush nur bei höchstens 3 Kazematoi, sonst Aeolian Edge (Konzept 01, NIN, „Armor Crush nur bei höchstens 3 Kazematoi“) | deckt sich |
 
 ### Pictomancer: Motive und Starry Muse
 
@@ -676,7 +684,7 @@ ersetzt (A983); `RabbsBLM` ist fremd und trägt nur die Regeln der Basis (`Black
 | High Thunder | erneuern, wenn unter 3 s übrig | unter 3 s Restdauer auf einem Ziel, das länger lebt (`NeedsThunderRefreshSoon`), sonst auf dem letzten GCD ohne Tickverlust („Blitz: welches Ziel, wann, und wann nicht mehr“) | deckt sich |
 | Amplifier, Xenoglossy | Amplifier etwa auf Abklingzeit ohne Polyglot-Überlauf; keine Xenoglossy verschenken | Amplifier nur ohne vollen Polyglot; Xenoglossy am Überlauf (vor dem Ende von Enochian oder vor Amplifier) und im Burst (`TryUsePolyglot`) | deckt sich |
 | Triplecast, Swiftcast | seit 7.2 „primarily used for movement/weaving“; Blizzard III beim Eintritt ins Eis „ideally in Umbral Ice I“ (nach Transpose), „made instant via Swiftcast or Triplecast“ | Swiftcast vor Transpose am Ende von Astral Fire, damit Blizzard III in Umbral Ice sofort fällt (Einstellung, ab Werk an); Triplecast dafür nur mit eigener Einstellung, ab Werk aus; im Laufen vor einem Zauber mit Wirkzeit erst Triplecast, dann Swiftcast (zwei Einstellungen, ab Werk an) | deckt sich; Triplecast bleibt ab Werk dem Laufen vorbehalten, wie The Balance ihn seit 7.2 vor allem nutzt. `BLM_Reborn` regelt es mit eigenen Einstellungen (`UseSwiftcastForB3`, `UseTriplecastForB3`, `UseTriplecastForMovement`, `UseSwiftcastForMovement`; A983) |
-| Ley Lines | „roughly off cooldown at the next available weaving window", die zweite Ladung für ein Fenster, das man durchstehen kann | im Kampf im Stehen, ab Werk an; die zweite Ladung bleibt zurück, außer mit „Use all Ley Lines charges on cooldown", unter Gruppenbuffs, im Burst und in den ersten 15 s; nicht, während ein Gegner einen Flächenangriff wirkt (`ModifyLeyLinesPvE`, für jede Schwarzmagier-Rotation) | deckt sich |
+| Ley Lines | „roughly off cooldown at the next available weaving window", die zweite Ladung für ein Fenster, das man durchstehen kann | im Kampf im Stehen, ab Werk an; die zweite Ladung bleibt zurück, außer mit „Use all Ley Lines charges on cooldown", unter einem Raidbuff eines anderen, wenn niemand einen bringt, und in den ersten 15 s (Konzept 01, BLM); nicht, während ein Gegner einen Flächenangriff wirkt (`ModifyLeyLinesPvE`, für jede Schwarzmagier-Rotation) | deckt sich |
 | Laufen | „utilizing polyglot stacks for Xenoglossy for movement/weaving/damage as needed"; Triplecast und Swiftcast vor allem fürs Laufen | im Laufen oder wenn kein Zauber startbar ist (Konzept 03, „C6 · Zaubernde, wenn kein Zauber startbar ist“): Paradox, Xenoglossy oder Foul, Thunder, Triplecast oder Swiftcast, Firestarter in Astral Fire (`TryMovementFallbackGCD`); Scathe zuletzt und nur mit „Use Scathe as last-resort movement filler" (ab Werk aus) nach anhaltender Bewegung (`SustainedMovementSeconds`); Foul nur, wo es nach den Potenzen der Wirktexte mehr trifft als Xenoglossy (A344) | deckt sich (A602, auf `BLM_Reborn` A983) |
 | Retrace | „If you need to move out of your Ley Lines for a longer duration … Retrace … once per Ley Lines duration" | im Kampf, im Stand außerhalb des Kreises, solange er noch einen GCD hält, nicht direkt nach Ley Lines; „Use Retrace when outside Ley Lines", ab Werk an | deckt sich (A602, auf `BLM_Reborn` A983) |
 
@@ -761,7 +769,7 @@ des Reaper unter „Schnitter: Enshroud", die Mudra-Planung des Ninja unter „N
 
 | Job | The Balance | RSR | Stand |
 |---|---|---|---|
-| Ninja | Ninki nie überlaufen lassen; Kazematoi nie überlaufen | Ausgabe bei 100 Ninki; Armor Crush nur bei höchstens 3 Kazematoi | deckt sich |
+| Ninja | Ninki nie überlaufen lassen; Kazematoi nie überlaufen | Ausgabe, bevor der nächste GCD die Leiste über 100 hebt; Armor Crush nur bei höchstens 3 Kazematoi | deckt sich |
 | Reaper | Soul Slice ohne Überlauf; Gluttony mit beiden Executioner; Arcane Circle auf Abklingzeit | Soul Slice bis 50 Soul, Gluttony ab 50 (`ActionCheck`); Arcane Circle ab 3,5 s Kampfzeit | deckt sich |
 | Viper | Vicewinder vor der zweiten Ladung; eine Rattling Coil zurück, vor Serpent's Ire ausgeben | Vicewinder mit allen Ladungen; Uncoiled Fury am Höchststand oder an seiner Einstellung, vor dem Tod des Ziels | deckt sich |
 | Samurai | Kenki und Meditation nicht überlaufen | Shoha bei voller Meditation; Kenki-Ausgaben ab 25 bzw. 50 | deckt sich |

@@ -28,7 +28,12 @@ Checked per run, against the true world state:
       sized for the sum of the series and standing until H_S = H + its span, the invulnerability pressed late enough
       to stand until H_S where it can and counted as covering only until H_I (concept 09, "H_S").
   O13 a tank under Living Dead whose healing after the fall is not secured does not fall where a bundle survived the hit
-      (concept 09, "Totenerweckung als Deckung").
+      (concept 09, "Totenerweckung und Holmgang als Deckung").
+  O14 without "Spend only ..." the invulnerability does not go ahead of a ready defence that survives the hit: it waits
+      until the last GCD (concept 09, "Die Optionen im Einzelnen").
+A tank who carries a tankbuster's vulnerability meets a cast measured only without one: the plan reckons with the
+hardest ratio known (A1615), the world hits with any ratio up to it; O1 catches a bundle sized for the plain figure, O3
+an invulnerability drawn where a bundle survives even the hardest.
 
 Impact follows the snapshot: a mitigation counts when the server has applied it by the end of the cast there,
 which the client sees half a round trip later; Holmgang's floor counts when the damage is dealt, after that. A later
@@ -41,6 +46,9 @@ have found them before the code either.
 Run from the repository root:  python3 .github/scripts/audit/tankbuster_model.py
 """
 import itertools
+import math
+import multiprocessing
+import os
 import random
 import sys
 from dataclasses import dataclass, field
@@ -108,6 +116,9 @@ class Defects:
     invul_early: bool = False     # the invulnerability pressed once it covers the first hit, its window without the span
     z1_first_hit: bool = False    # an invulnerability counts as covering the cast once it lasts until the first hit
     z1_series_only: bool = False  # ... only once it lasts until the series' last hit, even where none can reach that far
+    plain_figure: bool = False    # a vulnerability the cast was not measured under is left out of the figure
+    vulnerable_draws: bool = False  # ... draws the invulnerability whatever the size of the hit
+    invul_rushes: bool = False    # without the plan option the invulnerability goes ahead of the ready defence that survives the hit
     fall_covers: bool = False     # Living Dead covers the cast though the healing Walking Dead asks for is not secured
 
 
@@ -148,6 +159,8 @@ class World:
     offsets: list = field(default_factory=lambda: [0.0])   # each hit's snapshot after the cast's (series, A454);
                                                            # its damage follows apply_delay later
     shares: list = field(default_factory=lambda: [1.0])    # each hit's part of the series' sum
+    ratio: float = 1.0            # what the vulnerability carried makes of the hit: hit = figure * ratio
+    ratio_known: float = 1.0      # the hardest ratio the table knows
 
     @property
     def span(self):
@@ -206,7 +219,8 @@ def span_of(w, d):
 
 def predicted_of(w, d):
     """What the table holds for the series: its sum, or its largest hit in the defect variant (before A454)."""
-    return w.hit * (max(w.shares) if d.per_hit else 1.0)
+    hardened = 1.0 if d.plain_figure else w.ratio_known
+    return w.hit / w.ratio * hardened * (max(w.shares) if d.per_hit else 1.0)
 
 
 def invul_horizon(w, d, R, H, span):
@@ -289,6 +303,7 @@ def plan(w, d, t, read_t, R_read, H_read, P_read, B_read):
             continue
         cands.append((act, refused_left > 0))
 
+    ready = cands
     if not w.opt_b:
         cands = []
 
@@ -308,6 +323,12 @@ def plan(w, d, t, read_t, R_read, H_read, P_read, B_read):
     if free >= R and not d.no_slots:
         return 'Z0', [], R, H
 
+    # Without the plan option the rotation presses what it wants: where a bundle of the ready defence would survive, the
+    # invulnerability waits for it until the last GCD.
+    plan.waits = not w.opt_b and any(
+        predicted * math.prod(a.factor for a, _ in combo) < budget + sum(a.barrier for a, _ in combo) - w.line
+        for k in range(min(len(ready), slots) + 1) for combo in itertools.combinations(ready, k))
+
     best = None
     for k in range(min(len(cands), slots) + 1):
         for combo in itertools.combinations(cands, k):
@@ -324,7 +345,7 @@ def plan(w, d, t, read_t, R_read, H_read, P_read, B_read):
                     best = (key, [a for a, _ in combo])
     plan.counted = {a.name for a in pending}
     plan.double = {a.name for a in pending} & plan.in_reading
-    if best is not None:
+    if best is not None and not (d.vulnerable_draws and w.ratio_known > 1.0):
         return 'Z2', best[1], R, H
     if covers:
         return 'Z1', [], R, H
@@ -385,7 +406,7 @@ def bundle_exists_true(w, t):
             for a in list(combo) + standing:
                 f *= a.factor
                 b += a.barrier
-            if w.hit * f < b - w.line:
+            if w.hit / w.ratio * w.ratio_known * f < b - w.line:
                 return True
     return False
 
@@ -446,6 +467,11 @@ def run(w, d):
         elif t >= w.lock_until:
             for act in members:
                 if act.invul and state == 'Z3':
+                    if plan.waits and R > GCD:
+                        if not d.invul_rushes:
+                            continue
+                        if R <= invul_window(w, d, act):
+                            violations.append(('O14', w.seed, t, 'the invulnerability went ahead of a defence that survives the hit'))
                     if R <= invul_window(w, d, act):
                         if w.refuse_at is not None and abs(t - w.refuse_at) < dt and act.name not in w.refused_until:
                             # in the game only a block on every ability refuses it (stun, amnesia): nothing goes
@@ -583,6 +609,12 @@ def world(seed, scenario):
         # a short stun at the first press of the invulnerability, the refusal's GCD running into the last GCD;
         # nothing less survives
         hit = rng.uniform(3.0, 4.0)
+    ratio, ratio_known = 1.0, 1.0
+    if scenario.get('vulnerable'):
+        # the figure without the vulnerability, small or large, and the hit under it by any ratio up to the hardest known
+        ratio_known = rng.uniform(1.2, 7.7)
+        ratio = rng.uniform(1.0, ratio_known)
+        hit = rng.uniform(0.15, 0.9) * ratio
     cast_time = rng.choice([4.0, 4.5]) if late else rng.choice([6.0, 8.0, 10.0, 12.0]) if scenario.get('tight') \
         else rng.choice([4.0, 5.0, 6.0, 8.0, 10.0, 12.0])
     stun_at, stun_len = None, 0.0
@@ -653,6 +685,8 @@ def world(seed, scenario):
         falls=bool(scenario.get('falls')),
         offsets=offsets,
         shares=shares,
+        ratio=ratio,
+        ratio_known=ratio_known,
     )
 
 
@@ -686,6 +720,8 @@ SCENARIOS = [
     {'series': 'random', 'invul_standing': True},
     # Living Dead stands and the healing Walking Dead asks for is not secured
     {'falls': True}, {'falls': True, 'tight': True}, {'falls': True, 'line': 0.15},
+    # a vulnerability the cast was not measured under (A1615)
+    {'vulnerable': True}, {'vulnerable': True, 'line': 0.15}, {'vulnerable': True, 'invul': False},
     # Left out: a long stun before the spacing of presses has been measured. Until then the plan does not count
     # presses, as before the deadline was built, and a set that no longer fits after the stun kills (O1, O11). The
     # measurement comes from any instant press without a lock running, so it stands from the first press after the
@@ -693,12 +729,12 @@ SCENARIOS = [
 ]
 
 
-def check(defects, runs_per_scenario=300, seed0=1, first=False, key=None):
-    """Every violation over all scenarios, or over those that set key; with first, stop at the first one (enough for the
-    self-test)."""
+def check(defects, runs_per_scenario=300, seed0=1, first=False, key=None, only=None):
+    """Every violation over all scenarios, over those that set key, or over the one with the index only; with first, stop
+    at the first one (enough for the self-test)."""
     found = {}
     for si, sc in enumerate(SCENARIOS):
-        if key and key not in sc:
+        if (key and key not in sc) or (only is not None and si != only):
             continue
         for i in range(runs_per_scenario):
             if first and found:
@@ -719,7 +755,20 @@ def check(defects, runs_per_scenario=300, seed0=1, first=False, key=None):
     return found
 
 
-def self_test():
+def caught(d):
+    """Whether a constructed defect is found; run in a process of its own."""
+    # a defect that acts only under Living Dead or a vulnerability is sought there; elsewhere the runs are those of
+    # the rules
+    key = 'opt_b' if d.invul_rushes else 'falls' if d.fall_covers else 'vulnerable' if d.plain_figure or d.vulnerable_draws else None
+    return bool(check(d, runs_per_scenario=120, first=True, key=key))
+
+
+def check_scenario(index):
+    """The rules over one scenario, with the seeds the whole run gives it."""
+    return check(Defects(), only=index)
+
+
+def self_test(pool):
     variants = {
         'clock': Defects(clock=True),
         'order': Defects(order=True),
@@ -739,12 +788,11 @@ def self_test():
         'z1_first_hit': Defects(z1_first_hit=True),
         'z1_series_only': Defects(z1_series_only=True),
         'fall_covers': Defects(fall_covers=True),
+        'plain_figure': Defects(plain_figure=True),
+        'vulnerable_draws': Defects(vulnerable_draws=True),
+        'invul_rushes': Defects(invul_rushes=True),
     }
-    missed = []
-    for name, d in variants.items():
-        # a defect that acts only under Living Dead is sought there; elsewhere the runs are those of the rules
-        if not check(d, runs_per_scenario=120, first=True, key='falls' if d.fall_covers else None):
-            missed.append(name)
+    missed = [name for name, found in zip(variants, pool.map(caught, variants.values(), chunksize=1)) if not found]
     if missed:
         print('SELF-TEST FAILED: the model does not catch the constructed defect(s):', ', '.join(missed))
         return False
@@ -754,9 +802,19 @@ def self_test():
 
 
 def main():
-    if not self_test():
+    # every run is independent of the others: seeded by scenario and number, so the processes change nothing about them
+    with multiprocessing.Pool(max(1, (os.cpu_count() or 2) - 1)) as pool:
+        if not self_test(pool):
+            return 2
+        found = {}
+        scenarios = 0
+        for part in pool.imap(check_scenario, range(len(SCENARIOS))):
+            scenarios += 1
+            for name, items in part.items():
+                found.setdefault(name, []).extend(items)
+    if scenarios != len(SCENARIOS):
+        print(f'only {scenarios} of {len(SCENARIOS)} scenarios ran')
         return 2
-    found = check(Defects())
     if found:
         print('the concept\'s rules violate:')
         for key, items in sorted(found.items()):

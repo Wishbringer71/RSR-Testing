@@ -100,31 +100,6 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 	#region oGCD Logic
 	private const string ZanshinHoldRule = "Samurai: Zanshin ready";
 
-	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
-	{
-		// The threshold is Tengentsu's and Third Eye's, as its text says. Feint protects the party and goes on the
-		// defence paths, for an announced or measured hit, as for every other job; spent here on the samurai's own low
-		// health, it was gone for the next raidwide (A408).
-		if (Player?.GetHealthRatio() <= TengentsuHealth && !HoldSingleDefenseForDamage(HasZanshinReady, ZanshinHoldRule))
-		{
-			if (TengentsuPvE.CanUse(out act))
-			{
-				return true;
-			}
-			if (ThirdEyePvE.CanUse(out act))
-			{
-				return true;
-			}
-		}
-
-		if ((HasOgiNamikiri || HasZanshinReady || (!OgiNamikiriPvE.EnoughLevel && GroupBurstWindow)) && InCombat && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
-		return base.GeneralAbility(nextGCD, out act);
-	}
-
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
 		var MeleeMeditationcheck = nextGCD.IsTheSameTo(true, ActionID.OgiNamikiriPvE, ActionID.HiganbanaPvE, ActionID.TenkaGokenPvE, ActionID.MidareSetsugekkaPvE, ActionID.TendoGokenPvE, ActionID.TendoSetsugekkaPvE, ActionID.TendoGokenPvE);

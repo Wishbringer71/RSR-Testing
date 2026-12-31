@@ -2,6 +2,26 @@
  "comment": "Every numeric literal on a C# line the fork added against upstream/main. 'exception': a loop found it cannot be derived from the game, recorded in AUDIT_LOG.md under 'loop'. 'open': no loop yet - the owner's rule says derive it or run the loop. Checked by check_fixed_values.py.",
  "entries": [
   {
+   "file": "RotationSolver/Engine/Helpers/SleepInterruptWatch.cs",
+   "code": "internal const float CastTail = 0.3f;",
+   "values": [
+    "0.3"
+   ],
+   "status": "exception",
+   "loop": "A1686",
+   "reason": "The game states nowhere how long a cast runs on after its bar. 36,705 enemy casts in 29 recordings: 99.5% took effect 0.3 s after the end of the bar, the rest 0.4 s."
+  },
+  {
+   "file": "RotationSolver/Updaters/MajorUpdater.cs",
+   "code": "var expiry = DateTime.UtcNow - TimeSpan.FromMinutes(10);",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1675",
+   "reason": "Upstream's number, unchanged; the line only reads universal instead of local time."
+  },
+  {
    "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Filtering.cs",
    "code": ": 2;",
    "values": [
@@ -104,6 +124,16 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/ObjectHelper.Universal.cs",
+   "code": "private const int LeadingEnmityPercent = 100;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1620",
+   "reason": "the whole of a percentage: the game's enemy list gives the own enmity in percent of the highest"
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ObjectHelper.Universal.cs",
    "code": "&& holder.GetEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f",
    "values": [
     "100"
@@ -122,6 +152,16 @@
    "status": "exception",
    "loop": "A340",
    "reason": "Bounds of the TTK self-correction against a runaway ratio when a long forecast meets a burst; they limit how far the learned bias may move, the bias itself is measured. No figure of the game (A340)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ObjectHelper.CombatAndGeometry.cs",
+   "code": "return MathF.Min(30, (float)(DateTime.UtcNow - start).TotalSeconds);",
+   "values": [
+    "30"
+   ],
+   "status": "exception",
+   "loop": "A1675",
+   "reason": "Upstream's number, unchanged; the line only reads universal instead of local time."
   },
   {
    "file": "RotationSolver/Engine/Helpers/ObjectHelper.CombatAndGeometry.cs",
@@ -383,8 +423,8 @@
    "reason": "Upper slider bound of an enemy count the owner sets ('Hostiles that make a pull big enough for The Blackest Night'), as AutoDefenseNumber's; bounds of a setting, not a figure of the game (A340)."
   },
   {
-   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.cs",
-   "code": "if (stunned >= 2 && stunned * 2 >= inRange)",
+   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.BlackestNight.cs",
+   "code": "private static bool IsGroupStun(int stunned, int inRange) => stunned >= 2 && stunned * 2 >= inRange;",
    "values": [
     "2",
     "2"
@@ -557,6 +597,16 @@
   },
   {
    "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
+   "code": "var countdownCancelled = !InCombat && DateTime.UtcNow - _lastCountdownEukrasia > TimeSpan.FromSeconds(3);",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1675",
+   "reason": "Upstream's number, unchanged; the line only reads universal instead of local time."
+  },
+  {
+   "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
    "code": "[Range(1, 8, ConfigUnitType.None, 1)]",
    "values": [
     "8"
@@ -627,7 +677,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
-   "code": "if (InCombat && Addersgall >= 3 && AddersgallEndAfterGCD(1)",
+   "code": "if (InCombat && Addersgall >= 3 && !HealForResourceWaitsForAreaHit(false)",
    "values": [
     "3"
    ],
@@ -797,8 +847,8 @@
    "reason": "Unit conversion, not a game value: the tooltip states the falloff in percent (\"30% less for all remaining enemies\"), the potency of a further enemy is the share left (A342, A344)."
   },
   {
-   "file": "RotationSolver/Rotations/Melee/Viper/VPR_Reborn.cs",
-   "code": "if (InCombat && NoAbilityReady && (SerpentsIrePvE.EnoughLevel ? IsBurst && SerpentsIrePvE.Cooldown.WillHaveOneCharge(5) : GroupBurstWindow)",
+   "file": "RotationSolver/Rotations/Melee/Viper/VPR_Reborn.Universal.cs",
+   "code": "&& (SerpentsIrePvE.EnoughLevel ? IsBurst && SerpentsIrePvE.Cooldown.WillHaveOneCharge(5) : GroupBurstWindow);",
    "values": [
     "5"
    ],
@@ -858,13 +908,13 @@
   },
   {
    "file": "RotationSolver/Configuration/Configs.CombatAndTarget.cs",
-   "code": "public float HoldBigTankMitigationBelow { get; set; } = 0.3f;",
+   "code": "public float HoldBigTankMitigationBelow { get; set; } = 0.25f;",
    "values": [
-    "0.3"
+    "0.25"
    ],
    "status": "exception",
-   "loop": "A359",
-   "reason": "Default of the line a tank's big mitigation waits for in a pull - the owner's posture, which the setting leaves to him. No sheet states it; chosen in tank_pull_defense_model.py with the critical class and the invulnerability in play: from 15 to 30 % the deaths lie together, 40 % costs more in every case, and a deeper line costs the healer more GCD heals (A359, A1332)."
+   "loop": "A1634",
+   "reason": "Default of \"Health your mitigation waits for\": in the pull model on the same random runs (4000 a cell) 30 % costs 3.9 +/- 0.8 more deaths per 100 runs than 25 %; below 25 % no fewer deaths, but more healing GCDs (A1634)."
   },
   {
    "file": "RotationSolver/Configuration/Configs.Migration.cs",
@@ -1639,7 +1689,7 @@
   },
   {
    "file": "RotationSolver/Configuration/OtherConfiguration.cs",
-   "code": "new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),",
+   "code": "new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea, .. BossModCasts.HostileCastingArea], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),",
    "values": [
     "41147",
     "41763"
@@ -3303,6 +3353,56 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "ActionID.LowBlowPvE or ActionID.LegSweepPvE => 0.62f,",
+   "values": [
+    "0.62"
+   ],
+   "status": "exception",
+   "loop": "A1686",
+   "reason": "No sheet names the time from an action's effect to its status; it belongs to the animation. 29 recordings of December 2026: 0.62 to 0.67 s in 53 Low Blows and 24 Leg Sweeps. Only the start; the session measures its own."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "ActionID.ReposePvE => 0.76f,",
+   "values": [
+    "0.76"
+   ],
+   "status": "exception",
+   "loop": "A1686",
+   "reason": "No sheet names the time from an action's effect to its status; it belongs to the animation. 29 recordings of December 2026: 0.75 to 0.80 s in 9 cases. The margin learned from sleeps that came too late raises it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "ActionID.SleepPvE => 1.16f,",
+   "values": [
+    "1.16"
+   ],
+   "status": "exception",
+   "loop": "A1686",
+   "reason": "No sheet names the time from an action's effect to its status; it belongs to the animation. 29 recordings of December 2026: 1.16 s on the first enemy hit, few cases. The margin learned from sleeps that came too late raises it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "ActionID.HolyPvE or ActionID.HolyIiiPvE => 2.13f,",
+   "values": [
+    "2.13"
+   ],
+   "status": "exception",
+   "loop": "A1686",
+   "reason": "No sheet names the time from an action's effect to its status; it belongs to the animation. 29 recordings of December 2026: 2.13 to 2.15 s on the first enemy hit. Only the start; the session measures its own."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "internal const float LandingStep = 0.134f;",
+   "values": [
+    "0.134"
+   ],
+   "status": "exception",
+   "loop": "A1686",
+   "reason": "No sheet names the time from an action's effect to its status; it belongs to the animation. 29 recordings of December 2026: each further enemy one Holy hits is stunned 0.134 s later, from the first to the thirteenth."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
    "code": "private const int StunsUntilImmune = 3;",
    "values": [
     "3"
@@ -3895,6 +3995,16 @@
    "reason": "Living Dead's effect text (action 3638): \"Walking Dead Duration: 10s\". Before the status is up the game reports no length for it."
   },
   {
+   "file": "RotationSolver/Rotations/Healer/Scholar/SCH_Reborn.cs",
+   "code": "public int EmergencyHealingMPThreshold { get; set; } = 2400;",
+   "values": [
+    "2400"
+   ],
+   "status": "exception",
+   "loop": "A1618",
+   "reason": "default of a setting the player sets, written before any sheet is read: the MP cost of Resurrection (Action 173)"
+  },
+  {
    "file": "RotationSolver/Rotations/Healer/Scholar/SCH_Reborn.HealTarget.cs",
    "code": "private const float ExcogitationHealsAtOnce = 0.5f;",
    "values": [
@@ -3905,8 +4015,8 @@
    "reason": "Excogitation's effect text: restoring HP when member's HP falls to 50% or below (ActionTransient 7434)"
   },
   {
-   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
-   "code": "|| (prePot && IsBurst && AttackTarget != null && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(3));",
+   "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.Universal.cs",
+   "code": "&& ArcaneCirclePvE.Cooldown.WillHaveOneCharge(3));",
    "values": [
     "3"
    ],
@@ -4223,8 +4333,8 @@
    "reason": "Zwei GCDs enthalten mindestens einen Schlag jedes Angreifers; an 80 Barrieren sagten 5 s mit Restlebenszeit den Bruch in 68 % richtig voraus, 7 s in 60 %, die Nullvariante in 55 %."
   },
   {
-   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.cs",
-   "code": "if (remainTime <= 3f && BarrierPaysInOpener && TheBlackestNightPvE.CanUse(out act))",
+   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.BlackestNight.cs",
+   "code": "private const float BarrierBeforePull = 3f;",
    "values": [
     "3"
    ],
@@ -4303,8 +4413,8 @@
    "reason": "Upstream's moment of the pre-pull tincture before the opener's cast, unchanged; only the rotation's own potion switch was removed from the condition."
   },
   {
-   "file": "RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.cs",
-   "code": "if (InCombat && InAstralFire && (GroupBurstWindow || HasLeyLines || CombatElapsedLess(10)))",
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.Universal.cs",
+   "code": "protected override bool BurstMedicineWindow => InAstralFire && (GroupBurstWindow || HasLeyLines || CombatElapsedLess(10))",
    "values": [
     "10"
    ],
@@ -4313,8 +4423,8 @@
    "reason": "Upstream's opener window of the black mage, unchanged; the raid-buff condition beside it was replaced."
   },
   {
-   "file": "RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.cs",
-   "code": "if (InCombat && (TechnicalStepPvE.Cooldown.ElapsedAfter(115) || InBurstStatus",
+   "file": "RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.Universal.cs",
+   "code": "protected override bool BurstMedicineWindow => TechnicalStepPvE.Cooldown.ElapsedAfter(115) || InBurstStatus",
    "values": [
     "115"
    ],
@@ -5858,6 +5968,37 @@
    "status": "exception",
    "loop": "A1584",
    "reason": "The threshold every other party damage buff of 20 s already carries (Battle Litany, Embolden, Divination, Brotherhood, Chain Stratagem): half its duration. Below it the buff covers less than half of its window here and a whole one in the next fight. The player can change it per action."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.Universal.cs",
+   "code": "private bool SpendsLastLeyLines => UseBothLeyLinesCharges || GroupBurstWindow || CombatElapsedLess(15);",
+   "values": [
+    "15"
+   ],
+   "status": "exception",
+   "loop": "A1603",
+   "reason": "Upstream's opening seconds in which both charges go; only the window beside it is new."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "if (Ninki == 100 || Ninki + ActionTooltip.GaugeGain(nextGCD.AdjustedID) > 100)",
+   "values": [
+    "100",
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1603",
+   "reason": "The capacity of the Ninki gauge, a constant of the game; the threshold itself follows from the next weaponskill's tooltip."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/PositionalMove.cs",
+   "code": "private const float EdgeBuffer = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1613",
+   "reason": "The width of BossMod's option \"Small\" (GoToPositional, 0.5 y), which RSR's preset names; BossMod does not report it."
   }
  ]
 }

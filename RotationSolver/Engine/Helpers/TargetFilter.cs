@@ -128,7 +128,7 @@ public static class TargetFilter
 			// Swiftcast already runs and the other's lands later than his next GCD and a whole GCD after it.
 			if (DataCenter.RaisedByOthers.TryGetValue(item.GameObjectId, out var other)
 				&& !(StatusHelper.PlayerHasStatus(true, StatusHelper.SwiftcastStatus)
-					&& other.LandsAt > DateTime.Now.AddSeconds(DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal)))
+					&& other.LandsAt > DateTime.UtcNow.AddSeconds(DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal)))
 			{
 				NoteDeath(item, "left to another raise that lands first");
 				continue;
@@ -169,7 +169,7 @@ public static class TargetFilter
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var note = _deathNotes.TryGetValue(item.GameObjectId, out var known) ? known : (now, string.Empty);
 		if (note.Item2 == reason)
 		{

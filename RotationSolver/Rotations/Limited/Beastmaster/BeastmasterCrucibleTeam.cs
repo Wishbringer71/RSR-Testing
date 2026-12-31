@@ -99,10 +99,10 @@ public partial class BeastmasterRotation
 		foreach (var bonus in new[] { CrucibleBoard.ScoreBonus.SquadI, CrucibleBoard.ScoreBonus.SquadII, CrucibleBoard.ScoreBonus.SquadIII })
 		{
 			if (sheet?.GetRowOrDefault((uint)bonus) is { } row
-				&& SquadSizes.Match(row.Unknown1.ExtractText()) is { Success: true } size)
+				&& SquadSizes.Match(row.Unknown1.ToString()) is { Success: true } size)
 			{
 				squads.Add((int.Parse(size.Groups["min"].Value, System.Globalization.CultureInfo.InvariantCulture),
-					int.Parse(size.Groups["max"].Value, System.Globalization.CultureInfo.InvariantCulture), bonus, row.Unknown0.ExtractText()));
+					int.Parse(size.Groups["max"].Value, System.Globalization.CultureInfo.InvariantCulture), bonus, row.Unknown0.ToString()));
 			}
 		}
 
@@ -1489,10 +1489,10 @@ public partial class BeastmasterRotation
 		{
 			foreach (var row in sheet)
 			{
-				if (OnlyKin.Match(row.Unknown1.ExtractText()) is { Success: true } only
+				if (OnlyKin.Match(row.Unknown1.ToString()) is { Success: true } only
 					&& Enum.TryParse<BeastmasterKinType>(only.Groups["kin"].Value, true, out var kin) && kin != BeastmasterKinType.None)
 				{
-					gambits.Add((kin, row.RowId, row.Unknown0.ExtractText()));
+					gambits.Add((kin, row.RowId, row.Unknown0.ToString()));
 				}
 			}
 		}
@@ -1789,7 +1789,7 @@ public partial class BeastmasterRotation
 		if (_teamLastToggle is { } last)
 		{
 			var took = team.Contains(last.Pet) == last.Add;
-			if (!took && (DateTime.Now - last.At).TotalSeconds < DataCenter.DefaultGCDTotal)
+			if (!took && (DateTime.UtcNow - last.At).TotalSeconds < DataCenter.DefaultGCDTotal)
 			{
 				return;
 			}
@@ -1853,7 +1853,7 @@ public partial class BeastmasterRotation
 			party->TogglePet((uint)pet);
 		}
 
-		_teamLastToggle = (pet, leave == null, DateTime.Now);
+		_teamLastToggle = (pet, leave == null, DateTime.UtcNow);
 		CrucibleTeamStatus = leave == null ? Loc.Say($"Adding {PetWords(pet)}...") : Loc.Say($"Removing {PetWords(pet)}...");
 		DefenseTrace.Line($"crucible team: {(leave == null ? "adding" : "removing")} {pet}");
 	}

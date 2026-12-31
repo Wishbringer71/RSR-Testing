@@ -33,9 +33,9 @@ public partial class SageRotation
 
 		if (_kardiaAggro.Member != holding.GameObjectId)
 		{
-			_kardiaAggro = (holding.GameObjectId, DateTime.Now);
+			_kardiaAggro = (holding.GameObjectId, DateTime.UtcNow);
 		}
 
-		return (DateTime.Now - _kardiaAggro.Since).TotalSeconds >= DataCenter.DefaultGCDTotal;
+		return (DateTime.UtcNow - _kardiaAggro.Since).TotalSeconds >= DataCenter.DefaultGCDTotal;
 	}
 }

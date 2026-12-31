@@ -53,7 +53,7 @@ internal static class MoveForecast
 			return false;
 		}
 
-		if (_inPhase && !_wasMoving && _pauses.Count > 0 && StartCostsMore(_pauses, (float)(DateTime.Now - _stoppedAt).TotalSeconds, 1f, castTime))
+		if (_inPhase && !_wasMoving && _pauses.Count > 0 && StartCostsMore(_pauses, (float)(DateTime.UtcNow - _stoppedAt).TotalSeconds, 1f, castTime))
 		{
 			return true;
 		}
@@ -137,7 +137,7 @@ internal static class MoveForecast
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var moving = Player.IsMoving || DataCenter.BMRMoveRequested;
 		// Read only where the spell start uses it: in combat (the reads walk BossMod's zones).
 		_mustLeaveIn = DataCenter.InCombat ? MustLeaveIn() : float.MaxValue;

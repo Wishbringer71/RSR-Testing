@@ -88,7 +88,7 @@ internal static class KillOrder
 
 	private static void MeasureOwnSpeed()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (Player.Object is not { } player)
 		{
 			_lastPosition = null;
@@ -195,7 +195,7 @@ internal static class KillOrder
 	{
 		if (actionId == NeedleDeath)
 		{
-			_deathSeen = DateTime.Now;
+			_deathSeen = DateTime.UtcNow;
 		}
 	}
 
@@ -258,6 +258,19 @@ internal static class KillOrder
 
 			HoldOutsidePuddles(all);
 			HoldAgainstTheNeedle(all);
+		}
+
+		if (!DataCenter.IsPvP && DataCenter.IsInTreasureHunt)
+		{
+			// Concept 03, "Tötungsregeln", rule 3 (A1678): a numbered mob whose turn has not come is no target; an area may
+			// lower it, never fell it.
+			foreach (var battleChara in all)
+			{
+				if (EncounterImmunity.IsNumberedMobImmune(battleChara))
+				{
+					HoldAreaUnderOwnHit(battleChara);
+				}
+			}
 		}
 
 		Trace();
@@ -503,7 +516,7 @@ internal static class KillOrder
 		}
 
 		var quarter = QuarterOf(needle.Rotation);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (needle.GameObjectId != _needleId || _needleQuarter < 0)
 		{
 			_needleId = needle.GameObjectId;
@@ -554,7 +567,7 @@ internal static class KillOrder
 			return 0d;
 		}
 
-		var since = (DateTime.Now - _needleTurned).TotalSeconds;
+		var since = (DateTime.UtcNow - _needleTurned).TotalSeconds;
 		for (var k = 0; k <= Quarters + 1; k++)
 		{
 			var start = -since - BeatBeforeTurn + (k * Beat) - lag;
@@ -579,7 +592,7 @@ internal static class KillOrder
 	private static bool PressAims(double x, float lag, Vector3 needle, Vector3 player, float reach)
 	{
 		var beat = Beat;
-		var since = (DateTime.Now - _needleTurned).TotalSeconds;
+		var since = (DateTime.UtcNow - _needleTurned).TotalSeconds;
 		var earliest = x + lag;
 		var latest = earliest + beat;
 		for (var k = 1; k <= Quarters * Quarters; k++)
@@ -617,7 +630,7 @@ internal static class KillOrder
 	// Gear that makes the player immune to Death's Doom: the hourglass then falls as soon as it can.
 	private static bool DoomResisted()
 	{
-		_doomName ??= Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English)?.GetRowOrDefault(DeathDoom)?.Name.ExtractText() ?? string.Empty;
+		_doomName ??= Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English)?.GetRowOrDefault(DeathDoom)?.Name.ToString() ?? string.Empty;
 		return _doomName.Length > 0 && BeastmasterRotation.WornResists(_doomName);
 	}
 
@@ -635,25 +648,27 @@ internal static class KillOrder
 	// A1217: no area on a held enemy whose HP one of the player's hits could take - the largest in this area.
 	private static void HoldAreaUnderOwnHit(List<IBattleChara> all, uint nameId)
 	{
+		foreach (var battleChara in all)
+		{
+			if (battleChara.NameId == nameId && _held.Contains(battleChara.GameObjectId))
+			{
+				HoldAreaUnderOwnHit(battleChara);
+			}
+		}
+	}
+
+	private static void HoldAreaUnderOwnHit(IBattleChara battleChara)
+	{
 		var largest = CrucibleBoard.LargestOwnHit;
-		if (largest == 0u)
+		if (battleChara.CurrentHp == 0 || battleChara.CurrentHp > largest)
 		{
 			return;
 		}
 
-		foreach (var battleChara in all)
+		_ = _noArea.Add(battleChara.GameObjectId);
+		if (_areaTraced.Add(battleChara.GameObjectId))
 		{
-			if (battleChara.NameId != nameId || battleChara.CurrentHp == 0 || battleChara.CurrentHp > largest
-				|| !_held.Contains(battleChara.GameObjectId))
-			{
-				continue;
-			}
-
-			_ = _noArea.Add(battleChara.GameObjectId);
-			if (_areaTraced.Add(battleChara.GameObjectId))
-			{
-				DefenseTrace.Line($"kill rule: {battleChara.Name.TextValue} - no area: {battleChara.CurrentHp} HP, under your largest hit here {largest}");
-			}
+			DefenseTrace.Line($"kill rule: {battleChara.Name.TextValue} - no area: {battleChara.CurrentHp} HP, under your largest hit here {largest}");
 		}
 	}
 
@@ -697,7 +712,7 @@ internal static class KillOrder
 	// One line when an enemy is held and one when it is released, at most once a GCD per enemy.
 	private static void Trace()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		foreach (var (id, reason) in _reasons)
 		{
 			if (_traced.ContainsKey(id))

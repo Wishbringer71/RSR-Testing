@@ -156,14 +156,14 @@ public partial class CustomRotation
 					continue;
 				}
 
-				return DebuffDurationOfAction(actionId);
+				return EffectDurationOfAction(actionId);
 			}
 		}
 
 		return 0f;
 	}
 
-	private static float DebuffDurationOfAction(uint actionId)
+	private static float EffectDurationOfAction(uint actionId)
 	{
 		var seconds = DefensiveValues.DurationOf(actionId);
 		return seconds > 0f
@@ -365,6 +365,17 @@ public partial class CustomRotation
 		return target.CoveredBy(lastResort, shortfall, CheaperHealCover(cheaper, target, cheaperUsedUp))
 			? LastResortChoice.Cheaper
 			: LastResortChoice.LastResort;
+	}
+
+	/// <summary>
+	/// The last resort on the figure only healing defeats that misses most, while the healing the figures receive does not
+	/// finish them before the end of their cast (concept 07, "Heilziele außerhalb der Gruppe", A1640). Asked behind the
+	/// member it is kept for.
+	/// </summary>
+	internal static bool LastResortOnFigure(IBaseAction lastResort, out IAction? act)
+	{
+		act = null;
+		return HealToDefeat.Behind && lastResort.CanUse(out act, usedUp: true, targetFilter: HealToDefeat.IsNeediest);
 	}
 
 	/// <summary>

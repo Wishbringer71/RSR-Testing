@@ -125,8 +125,8 @@ internal static partial class DataCenter
 				var hp = GetPartyMemberHPRatio(member);
 				if (hp > 0)
 				{
-					// What healing can close on him, for a member under a status that lowers it (concept 07, A544).
-					_hpBuffer[hpCount++] = HealReduction.Restorable(member, hp);
+					// Full for a member an area heal brings nothing (concept 07, A544, A1609).
+					_hpBuffer[hpCount++] = HealReduction.AreaHealRatio(member, hp);
 				}
 			}
 		}
@@ -270,7 +270,7 @@ internal static partial class DataCenter
 		}
 	}
 
-	public static bool HPNotFull => PartyMembersMinHP < 1;
+	public static bool HPNotFull => PartyMembersMinHP < 1 || AnyMemberToHeal();
 
 	public static uint CurrentMp
 	{
@@ -298,7 +298,7 @@ internal static partial class DataCenter
 			{
 				lock (_damagesLock)
 				{
-					var now = DateTime.Now;
+					var now = DateTime.UtcNow;
 					float damages = 0;
 					DateTime? first = null, last = null;
 					foreach (var rec in _damages)
@@ -370,11 +370,11 @@ internal static partial class DataCenter
 
 	internal static bool AnyRecordedActionWithin(double seconds, ReadOnlySpan<ActionID> ids)
 	{
-		return AnyRecordedActionSince(DateTime.Now - TimeSpan.FromSeconds(seconds), ids);
+		return AnyRecordedActionSince(DateTime.UtcNow - TimeSpan.FromSeconds(seconds), ids);
 	}
 
-	private static DateTime _timeLastActionUsed = DateTime.Now;
-	public static TimeSpan TimeSinceLastAction => DateTime.Now - _timeLastActionUsed;
+	private static DateTime _timeLastActionUsed = DateTime.UtcNow;
+	public static TimeSpan TimeSinceLastAction => DateTime.UtcNow - _timeLastActionUsed;
 
 	public static ActionID LastAction { get; private set; } = 0;
 
@@ -406,7 +406,7 @@ internal static partial class DataCenter
 				_ = _actions.Dequeue();
 			}
 
-			_timeLastActionUsed = DateTime.Now;
+			_timeLastActionUsed = DateTime.UtcNow;
 			_actions.Enqueue(new ActionRec(_timeLastActionUsed, act));
 		}
 	}
@@ -459,7 +459,7 @@ internal static partial class DataCenter
 		ApplyStatus.Clear();
 		MPGain = 0;
 		_effectEndTick = long.MinValue;
-		_timeLastActionUsed = DateTime.Now;
+		_timeLastActionUsed = DateTime.UtcNow;
 		lock (_actionsLock)
 		{
 			_actions.Clear();
@@ -519,7 +519,7 @@ internal static partial class DataCenter
 				_ = _damages.Dequeue();
 			}
 
-			_damages.Enqueue(new DamageRec(DateTime.Now, damageRatio));
+			_damages.Enqueue(new DamageRec(DateTime.UtcNow, damageRatio));
 		}
 	}
 

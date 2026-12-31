@@ -58,7 +58,31 @@ public partial class CustomRotation
 	/// </summary>
 	private bool EmergencyHealAheadOfGcd(IAction nextGCD, out IAction? act)
 	{
+		if (HealAtOnceForCriticalMember(nextGCD, out act, out var reached))
+		{
+			TraceEmergencyHeal(act as IBaseAction, reached!, nextGCD);
+			EmergencyHealAhead = act;
+			return true;
+		}
+
+		foreach (var member in _criticalMembers)
+		{
+			// A531: for the player, what each potion in the bag waits for - the configuration the upload lacks.
+			TraceEmergencyHeal(null, member, nextGCD, member.GameObjectId == Player?.GameObjectId ? DescribeHpPotionsHeld() : null);
+		}
+		return false;
+	}
+
+	/// <summary>
+	/// The heal ability that heals or protects a party member in the critical class the moment it lands, from the job's own
+	/// automatic heal paths. A heal over time alone is refused there (<see cref="IBaseAction.HealsAtOnceOnly"/>): Asylum
+	/// brings 100 potency every three seconds to a member who falls before the next heal lands (concept 07, "Die
+	/// Notfallheilung zwischen zwei Zaubern", A1687). Asked ahead of the GCD that is due, and first in the ordinary weave.
+	/// </summary>
+	private bool HealAtOnceForCriticalMember(IAction nextGCD, out IAction? act, out IBattleChara? reached)
+	{
 		act = null;
+		reached = null;
 		if (CollectCriticalMembers() == 0)
 		{
 			return false;
@@ -66,15 +90,13 @@ public partial class CustomRotation
 
 		IBaseAction.TargetOverride = TargetType.Heal;
 		IBaseAction.HealPathRunning = true;
+		IBaseAction.HealsAtOnceOnly = true;
 		try
 		{
 			// The area heal first, as in the heal path; one that misses the member leaves the single heal its turn.
-			if ((AutoHealAreaAbility(nextGCD, out act) && act is IBaseAction area && ReachedCriticalMember(area) is { } byArea
-					&& TraceEmergencyHeal(area, byArea, nextGCD))
-				|| (AutoHealSingleAbility(nextGCD, out act) && act is IBaseAction single && ReachedCriticalMember(single) is { } bySingle
-					&& TraceEmergencyHeal(single, bySingle, nextGCD)))
+			if ((AutoHealAreaAbility(nextGCD, out act) && act is IBaseAction area && (reached = ReachedCriticalMember(area)) != null)
+				|| (AutoHealSingleAbility(nextGCD, out act) && act is IBaseAction single && (reached = ReachedCriticalMember(single)) != null))
 			{
-				EmergencyHealAhead = act;
 				return true;
 			}
 		}
@@ -83,16 +105,84 @@ public partial class CustomRotation
 			IBaseAction.TargetOverride = null;
 			IBaseAction.HealPathRunning = false;
 			IBaseAction.AutoHealCheck = false;
+			IBaseAction.HealsAtOnceOnly = false;
 		}
 
 		act = null;
-		foreach (var member in _criticalMembers)
-		{
-			// A531: for the player, what each potion in the bag waits for - the configuration the upload lacks.
-			TraceEmergencyHeal(null, member, nextGCD, member.GameObjectId == Player?.GameObjectId ? DescribeHpPotionsHeld() : null);
-		}
 		return false;
 	}
+
+	private static (uint Heal, uint Defence) _healWaitTraced;
+	private static DateTime _healWaitTracedAt;
+
+	/// <summary>
+	/// Whether <paramref name="act"/>, chosen by an automatic heal path, heals only over time and waits a weave for the open
+	/// defence: the mitigation has a deadline, the heal over time has none (concept 08, "Heilung vor dem angekündigten
+	/// Treffer", A1687). <see cref="Ability"/> returns it once the defence has nothing.
+	/// </summary>
+	private static bool WaitsBehindDefence(IAction? act)
+		=> (DataCenter.MergedStatus & (AutoStatus.DefenseArea | AutoStatus.DefenseSingle)) != 0
+			&& act is IBaseAction heal && ActionTooltip.HealsOnlyOverTime(heal.AdjustedID);
+
+	/// <summary>Traces, once per pair and GCD, that <paramref name="defence"/> took the weave of <paramref name="heal"/>.</summary>
+	private static void TraceHealBehindDefence(IAction? heal, IAction? defence)
+	{
+		if (heal == null || defence == null)
+		{
+			return;
+		}
+
+		var now = DateTime.UtcNow;
+		if (_healWaitTraced == (heal.ID, defence.ID) && (now - _healWaitTracedAt).TotalSeconds < DataCenter.DefaultGCDTotal)
+		{
+			return;
+		}
+
+		_healWaitTraced = (heal.ID, defence.ID);
+		_healWaitTracedAt = now;
+		DefenseTrace.Line($"heal over time waits a weave: {heal.Name} #{heal.ID} behind {defence.Name} #{defence.ID}");
+	}
+
+	/// <summary>
+	/// Whether the player is casting an attack spell that may be broken off for an emergency heal ability: more of it left
+	/// than the action lead, and a member in the critical class whom a hit reaches before the ability could follow the cast
+	/// (concept 07, "Ein Angriffszauber weicht der Notfallheilung", A1649). A heal or a raise under way is kept, and so is
+	/// the spell under a status that harms the members around whoever uses an ability.
+	/// </summary>
+	private static bool AttackSpellMayYield()
+	{
+		if (!Service.Config.StopAttackSpellForEmergency || !Service.Config.UseAbility || !DataCenter.InCombat
+			|| StatusHelper.PlayerHasStatus(false, StatusID.ShackledAbilities) || Player is not { IsCasting: true } player
+			|| player.TotalCastTime - player.CurrentCastTime <= DataCenter.CalculatedActionAhead
+			|| ((ActionID)player.CastActionId).GetActionFromID(true, Updaters.RotationUpdater.CurrentRotationActions,
+				Updaters.RotationUpdater.CurrentDutyRotationActions) is not IBaseAction { Setting.IsFriendly: false }
+			|| CollectCriticalMembers() == 0)
+		{
+			return false;
+		}
+
+		foreach (var member in _criticalMembers)
+		{
+			if (HitDueBeforeCastEnds(member))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static bool HitDueBeforeCastEnds(IBattleChara member)
+		=> Player is { } player
+			&& DataCenter.HitDueWithin(member, player.TotalCastTime - player.CurrentCastTime + ActionHelper.AbilityClipWindow);
+
+	/// <summary>
+	/// The emergency heal ability the running attack spell is broken off for, or null: reported in this update, with a
+	/// charge, and reaching the member on whom the hit is due.
+	/// </summary>
+	internal static IBaseAction? EmergencyHealOverCast()
+		=> EmergencyHealAhead is IBaseAction heal && heal.Cooldown.HasOneCharge && AttackSpellMayYield()
+			&& ReachedCriticalMember(heal) is { } member && HitDueBeforeCastEnds(member) ? heal : null;
 
 	/// <summary>The party members in the heal chain's critical class, into <see cref="_criticalMembers"/>; their number.</summary>
 	private static int CollectCriticalMembers()
@@ -169,10 +259,11 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Swiftcast is held for this job's raise: the raise and Swiftcast are learned at the current level, and the player
-	/// raises with Swiftcast ("Raise with Swiftcast or Dualcast"). A503: damage comes far more often
+	/// raises with Swiftcast ("Raise with Swiftcast or Dualcast") and has someone to raise. A503: damage comes far more often
 	/// than a raise, so a Swiftcast spent on damage is rarely there when someone dies.
 	/// </summary>
-	protected bool SwiftcastKeptForRaise => Service.Config.RaisePlayerBySwift && Raise is { EnoughLevel: true } && SwiftcastPvE.EnoughLevel;
+	protected bool SwiftcastKeptForRaise => Service.Config.RaisePlayerBySwift && Raise is { EnoughLevel: true } && SwiftcastPvE.EnoughLevel
+		&& DataCenter.SomeoneToRaise;
 
 	/// <summary>
 	/// Whether damage may take Swiftcast: where nothing is held for a raise, or where the player chose it explicitly.
@@ -182,37 +273,68 @@ public partial class CustomRotation
 	protected virtual bool SwiftcastForDamage => !SwiftcastKeptForRaise;
 
 	/// <summary>
-	/// Is a raise waiting, and would it actually go out once the cast time is gone?
-	///
-	/// Both halves matter. Without the pending check Swiftcast would be spent whenever it happens
-	/// to be ready; without the castable check it would be spent on a raise that then fails on MP,
-	/// range or level, and the charge is gone for nothing.
+	/// The raise that would go out now if Swiftcast ran, the content's or the rotation's, whichever the dispatch asks
+	/// first; null when none would. Asked before Swiftcast is spent for it and before a running one is kept for it: a raise
+	/// that fails on MP, range or level, or that the rotation holds back in its burst, takes no Swiftcast (concept 11, "Im
+	/// Laufen und vor einer Fläche: gefragt wird die sofortige Wiederbelebung", A1628, A1630).
 	///
 	/// The target override is not decoration. Raise actions declare no target type of their own -
 	/// they are merely IsFriendly - and their target comes from TargetType.Death, which only the
 	/// GCD path sets. Asking CanUse here without it would search the wrong set, and CanUse assigns
 	/// Target as a side effect, so a stray call would also leave the action pointing somewhere
-	/// else. The previous value is restored rather than cleared, because this runs inside the
-	/// ability dispatcher, which sets overrides of its own around its branches.
+	/// else. The previous values are restored rather than cleared, because this runs inside the
+	/// ability and heal dispatchers, which set overrides of their own around their branches.
 	/// </summary>
-	private bool RaisePendingAndCastable()
+	private IBaseAction? RaiseThatGoes()
 	{
-		if (Raise == null || Raise.Info.CastTime <= 0 || !DataCenter.MergedStatus.HasFlag(AutoStatus.Raise) || HasSwift)
+		if (!DataCenter.MergedStatus.HasFlag(AutoStatus.Raise) || !DataCenter.CanRaise())
 		{
-			return false;
+			return null;
 		}
 
-		var previousOverride = IBaseAction.TargetOverride;
+		var (target, critical, healCheck) = (IBaseAction.TargetOverride, IBaseAction.CriticalHealTargets, IBaseAction.AutoHealCheck);
 		IBaseAction.TargetOverride = TargetType.Death;
+		IBaseAction.CriticalHealTargets = null;
+		IBaseAction.AutoHealCheck = false;
+		IBaseAction.AsWithSwiftcast = true;
 		try
 		{
-			return Raise.CanUse(out _);
+			return (ActiveDutyRotation?.RaiseGCD(out var act) == true || RaiseGCD(out act))
+				&& act is IBaseAction raise && raise.Info.RaiseAction ? raise : null;
 		}
 		finally
 		{
-			IBaseAction.TargetOverride = previousOverride;
+			IBaseAction.AsWithSwiftcast = false;
+			IBaseAction.TargetOverride = target;
+			IBaseAction.CriticalHealTargets = critical;
+			IBaseAction.AutoHealCheck = healCheck;
 		}
 	}
+
+	/// <summary>Whether a raise with a cast time waits that Swiftcast would send out with the next GCD (<see cref="RaiseThatGoes"/>).</summary>
+	private bool RaiseGoes => !HasSwift && RaiseThatGoes() is { Info.CastTime: > 0 };
+
+	/// <summary>
+	/// Swiftcast for a waiting raise, named by the GCD path only once no ability fits before the GCD any more (concept 11,
+	/// "Im späten Webfenster, nicht im ersten"): named earlier, it would be the next GCD for every ability that reads it, and
+	/// go in the first weave window instead of the late one kept for it. Upstream names it from the death on, having no such
+	/// window.
+	/// </summary>
+	private bool SwiftcastBeforeGcd(out IAction? act)
+	{
+		act = null;
+		return Service.Config.RaisePlayerBySwift && !SwiftcastPvE.Cooldown.IsCoolingDown && WeaponRemain <= ActionHelper.AbilityClipWindow
+			&& RaiseGoes && SwiftcastPvE.CanUse(out act);
+	}
+
+	/// <summary>
+	/// Whether a running Swiftcast is kept for a raise that would go now, so no heal, defence or damage GCD spends it - only
+	/// while the raise takes it; otherwise the next spell spends it, and it does not run out unused (A504). An instant heal for
+	/// a member about to die leaves it to the raise and goes (A1610). The healers' rotations join it with their option
+	/// (concept 11, "Abwehr-GCDs warten wie die Heilung, solange Spontaneität für den Toten läuft", A1628).
+	/// </summary>
+	private protected bool RunningSwiftKeptForRaise => (HasSwift || IsLastAction(ActionID.SwiftcastPvE))
+		&& RunningSwiftGoesToRaise && !IBaseAction.InstantHealOnly && RaiseThatGoes() != null;
 
 	/// <summary>
 	/// The tank's own invulnerability - Hallowed Ground, Holmgang, Living Dead, Superbolide - for the

@@ -43,10 +43,6 @@
   },
   {
    "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Result.cs",
-   "member": "private readonly bool GrantsSingleHot()"
-  },
-  {
-   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Result.cs",
    "member": "internal static bool StandsAtTarget(IBattleChara target) => target.DistanceToPlayer() <= 0;"
   },
   {
@@ -354,10 +350,6 @@
    "member": "protected static bool SoulsowFitsThePause => InCombatPause"
   },
   {
-   "file": "RotationSolver/Rotations/Magical/Summoner/SummonerRotation.cs",
-   "member": "protected bool NextBigSummonIsBurst"
-  },
-  {
    "file": "RotationSolver/Rotations/Tank/Warrior/WarriorRotation.cs",
    "member": "protected override IBaseAction? Invulnerability => HolmgangPvE;"
   },
@@ -463,10 +455,6 @@
   },
   {
    "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
-   "member": "private static string SearingLightAgainstSummon()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
    "member": "private void NoteSummonHold(string reason)"
   },
   {
@@ -480,10 +468,6 @@
   {
    "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
    "member": "private bool LuxSolarisDecision(bool manual, out string why)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
-   "member": "private bool UseSummonsAndTrances(out IAction? act)"
   },
   {
    "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",

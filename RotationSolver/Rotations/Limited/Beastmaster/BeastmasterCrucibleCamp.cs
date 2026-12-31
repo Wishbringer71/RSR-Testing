@@ -142,7 +142,7 @@ public partial class BeastmasterRotation
 		}
 
 		var selection = string.Join(",", selected);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 
 		// The selection flickers to the whole team as the window opens (Daedalus, in the field): RSR acts once it has
 		// stood unchanged for a GCD, and only then takes a change it did not make as his.

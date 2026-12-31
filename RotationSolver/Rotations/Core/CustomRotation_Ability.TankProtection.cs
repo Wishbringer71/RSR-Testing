@@ -25,7 +25,9 @@ public partial class CustomRotation
 			return false;
 		}
 
-		if (InvulnerabilityUsable(out var invulnerability) && invulnerability!.Cooldown.HasOneCharge)
+		// Without the leave to use it before a lethal tankbuster it would answer only below its threshold, after the hit.
+		if (Service.Config.InvulnerabilityBeforeLethalTankbuster && InvulnerabilityUsable(out var invulnerability)
+			&& invulnerability!.Cooldown.HasOneCharge)
 		{
 			TankSwapWatch.TraceHeld($"{invulnerability.Name} is ready");
 			return false;
@@ -65,12 +67,15 @@ public partial class CustomRotation
 	/// Concept 09, "Ein gemeldeter Treffer, der tötet" (A617): the damage the game has reported on the tank and not yet
 	/// taken (<see cref="ReportedDamage"/>), which is what his barrier leaves of it, reaches his HP - his invulnerability goes now, in the moment between
 	/// the report and the damage, ahead of every other emergency action. Heals on their way are not counted: a heal that
-	/// lands after the hit saves nobody.
+	/// lands after the hit saves nobody. Only Holmgang and Living Dead, which keep the health above zero when the damage lands:
+	/// Hallowed Ground and Superbolide let every hit through that was reported before their press (measured on six hits,
+	/// A1638) and would be spent on a tank who falls all the same.
 	/// </summary>
 	private bool InvulnerabilityAgainstReportedDeath(out IAction? act)
 	{
 		act = null;
 		if (!Service.Config.InvulnerabilityAgainstReportedDeath || DataCenter.Role != JobRole.Tank || Invulnerability is not { } invulnerability
+			|| (ActionID)invulnerability.ID is not (ActionID.HolmgangPvE or ActionID.LivingDeadPvE)
 			|| Player is not { } player || player.IsDead)
 		{
 			return false;
@@ -104,8 +109,9 @@ public partial class CustomRotation
 	/// <summary>
 	/// The other half of the swap: the enemy the swap handed to the co-tank is provoked back only
 	/// after the co-tank has taken its next tankbuster, once the debuff and the critical state are
-	/// over - and once the invulnerability is ready again. Where RSR would not use an invulnerability at
-	/// all (not learned at this level, disabled, threshold zero) there is nothing to wait for.
+	/// over - and, while the co-tank carries no vulnerability, once the invulnerability is ready again. With one he would
+	/// take the next tankbuster harder while the player stands safe: then nothing is waited for (A1612). Where RSR would
+	/// not use an invulnerability at all (not learned at this level, disabled, threshold zero) there is nothing to wait for either.
 	/// </summary>
 	private bool TankSwapBackAbility(out IAction? act)
 	{
@@ -116,10 +122,16 @@ public partial class CustomRotation
 			return false;
 		}
 
-		if (InvulnerabilityUsable(out var invulnerability) && !invulnerability!.Cooldown.HasOneCharge)
+		if (!TankSwapWatch.HolderVulnerable && InvulnerabilityUsable(out var invulnerability) && !invulnerability!.Cooldown.HasOneCharge)
 		{
 			TankSwapWatch.TraceReclaimHeld($"{invulnerability.Name} is not ready yet");
 			return false;
+		}
+
+		// As before every automatic Provoke: without the stance the enemy would not stay.
+		if (!HasTankStance && ProvokePvE.Cooldown.HasOneCharge && (TankStance?.CanUse(out act) ?? false))
+		{
+			return true;
 		}
 
 		var previous = IBaseAction.TargetOverride;
@@ -140,7 +152,7 @@ public partial class CustomRotation
 			IBaseAction.TargetOverride = previous;
 		}
 
-		DefenseTrace.Decision($"tank swap back (the co-tank took the next tankbuster, your debuff and danger are over) on {source.Name.TextValue}", act);
+		DefenseTrace.Decision($"tank swap back (the co-tank took the next tankbuster, your debuff and danger are over{(TankSwapWatch.HolderVulnerable ? ", the co-tank carries a vulnerability" : string.Empty)}) on {source.Name.TextValue}", act);
 		return true;
 	}
 }

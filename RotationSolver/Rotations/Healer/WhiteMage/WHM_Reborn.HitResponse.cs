@@ -62,19 +62,22 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		// Counted at the moment the stun would land, not now: it comes more than two seconds after the cast
 		// ends, so a Holy begun in the slow's last seconds stuns right behind it (concept 08, A1267).
-		var inRange = SurveyHostileStatus(radius, StatusHelper.SlowStatus, HolyStunLandsIn(holy), out var slowed);
+		// And only enemies that outlive the slow by the stuns they still take: a pack that dies in it is never stunned at all
+		// (measured in 50 slowed packs: half the enemies were dead 20 s after the slow began, A1658).
+		var inRange = SurveyStunnableAfter(radius, StatusHelper.SlowStatus, HolyStunLandsIn(holy),
+			DefensiveValues.DurationOf(holy.ID), out var slowed);
 
 		// Nothing in radius says nothing at all - not "no slow".
 		if (inRange == 0 || slowed < HoldHolyMinSlowedHostiles)
 		{
-			return HoldForSlow("not held - too few slowed in radius when the stun lands", false);
+			return HoldForSlow("not held - too few slowed in radius that outlive the slow", false);
 		}
 
 		// Strictly more than half, so a slow on exactly half the pack is not enough: 3 of 5 holds,
 		// 3 of 6 does not, 4 of 6 does.
 		if (slowed * 2 <= inRange)
 		{
-			return HoldForSlow("not held - half or fewer slowed in radius when the stun lands", false);
+			return HoldForSlow("not held - half or fewer slowed in radius that outlive the slow", false);
 		}
 
 		// The condition on every hold: only suspend Holy while some enemy in radius can be stunned once
@@ -120,6 +123,27 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		return HoldForSlow("held - pack slowed", true);
 	}
 
+	/// <summary>
+	/// Whether the second press of Liturgy of the Bell waits: more hits of a learned series are to come, and each heals with
+	/// its stack for twice what the press gives for it (concept 08, "Der zweite Druck wartet", A1663). Not while a member is
+	/// in the critical class or falling before a heal reaches him.
+	/// </summary>
+	/// <remarks>Ends by itself: a series whose next hit stays away longer than its learned gap is over, and the press goes.</remarks>
+	private bool SecondPressWaits()
+	{
+		var left = LiturgyTriggersLeft;
+		var waits = left > 0 && !DataCenter.AnyMemberCritical() && !ObjectHelper.AnyPartyMemberFallingWithinHealWindow();
+		if (waits && !_secondPressWaits)
+		{
+			DefenseTrace.Line($"second press of the bell waits: {left} trigger(s) of the series to come");
+		}
+
+		_secondPressWaits = waits;
+		return waits;
+	}
+
+	private bool _secondPressWaits;
+
 	// The time until a Holy begun with the next GCD has its stun on the enemies: the GCD, the cast, and the delay the
 	// session has measured between the hit and the stun.
 	private static float HolyStunLandsIn(IBaseAction holy) => holy.Info.NeededStatusMargin + StunWatch.LandingDelay(holy.ID);
@@ -131,7 +155,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	{
 		if (outcome != _holySlowHold)
 		{
-			var now = DateTime.Now;
+			var now = DateTime.UtcNow;
 			if ((hold || _holdsForSlow || outcome.StartsWith("released", StringComparison.Ordinal)) && outcome != _slowTraced
 				&& (outcome != _slowTracedBefore || (now - _slowTracedAt).TotalSeconds > DataCenter.DefaultGCDTotal))
 			{
@@ -175,13 +199,15 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	/// - so neither side can hold the other indefinitely. They yield to whichever landed first, and
 	/// when neither is up both simply go.
 	///
-	/// Two limits keep the cost bounded, and the cost is real: Holy is the only area spell this job
+	/// Limits keep the cost bounded, and the cost is real: Holy is the only area spell this job
 	/// has, so a held GCD falls through to single-target damage. Once every enemy in radius is
 	/// immune the cast can no longer interrupt anything and goes out normally, which ends the hold
 	/// for the rest of the pull; and a barrier that is over before this cast lands is not worth
 	/// waiting for.
 	///
-	/// A third limit is the tank role. The barrier can sit on anyone - the action reads "self or
+	/// Another is danger: the hold ends while a member is about to fall before a heal arrives.
+	///
+	/// The last is the tank role. The barrier can sit on anyone - the action reads "self or
 	/// target party member", and the dark knight's party branch aims it at the lowest HP - but the
 	/// case this rule exists for is the one where the barrier and the stun protect the same person:
 	/// the pull is on the tank, so the damage is too. On a damage dealer carrying the barrier, the
@@ -190,11 +216,15 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	/// </remarks>
 	private bool ShouldHoldHolyForBarrier()
 	{
-		var hold = HoldHolyForBlackestNight && BarrierOutlastsHolyStun();
+		// A stun is four seconds without any damage. While a member is about to fall before a heal arrives it is worth more
+		// than the barrier's reward, as under the Slow.
+		var due = HoldHolyForBlackestNight && BarrierOutlastsHolyStun();
+		var falling = due && ObjectHelper.AnyPartyMemberFallingWithinHealWindow();
+		var hold = due && !falling;
 		if (hold != _holdsForBarrier)
 		{
 			DefenseTrace.Line("White Mage, Holy and The Blackest Night: "
-				+ (hold ? "held - the barrier outlasts the landing of the stun" : "free again"));
+				+ (hold ? "held - the barrier outlasts the landing of the stun" : falling ? "released - a party member is falling" : "free again"));
 			_holdsForBarrier = hold;
 		}
 
@@ -208,11 +238,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		// Group pulls only: in a boss fight the rule does not apply.
 		// There the damage arrives as scripted single hits that break the barrier on their own
 		// whatever the stun does, so holding Holy would give up its damage for a reward that is not
-		// at risk. Counted in Holy's radius, as the setting states: the stun reaches only what the
+		// at risk; with companions in the radius the boss's rank tells. Counted in Holy's radius, as the setting states: the stun reaches only what the
 		// cast hits, and enemies beyond it are no pack whose stream it would cut.
 		var holy = HolyIiiPvE.EnoughLevel ? HolyIiiPvE : HolyPvE;
 		var inRadius = SurveyStuns(holy.Info.EffectRange, out _, out _, out var headroom);
-		if (inRadius < StretchHolyMinHostiles || !headroom)
+		if (inRadius < StretchHolyMinHostiles || !headroom || DataCenter.BossInFight)
 		{
 			return false;
 		}

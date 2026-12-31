@@ -50,7 +50,7 @@ public static partial class Watcher
 	{
 		// The action that landed, and the listed one its reading goes to: another one for the follow-up of an empty landing.
 		public uint ActionId { get; } = action.RowId;
-		public string Name { get; } = action.Name.ExtractText();
+		public string Name { get; } = action.Name.ToString();
 		public uint Listed { get; } = listed;
 		public bool IsFollowUp => Listed != ActionId;
 
@@ -58,7 +58,7 @@ public static partial class Watcher
 		public string CasterName { get; } = caster?.Name.TextValue ?? "?";
 		public bool CasterTargetable { get; } = caster is { IsTargetable: true };
 		public bool Strengthened { get; } = caster?.CarriesDamageUp() == true;
-		public DateTime At { get; } = DateTime.Now;
+		public DateTime At { get; } = DateTime.UtcNow;
 		public bool OutOfSync { get; } = DataCenter.OutOfContentSync;
 
 		public Dictionary<ulong, float> Shares { get; } = [];
@@ -311,7 +311,7 @@ public static partial class Watcher
 		}
 
 		OtherConfiguration.MeasureAreaSeriesSpan(actionId, span, false);
-		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
+		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?";
 		DefenseTrace.Line($"area series {name} #{actionId}: hits {span:F1} s after its first landing - stored");
 	}
 
@@ -431,7 +431,7 @@ public static partial class Watcher
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var cut = !DataCenter.InCombat || !DataCenter.PartyMembers.Exists(static member => member is { IsDead: false });
 		foreach (var (listed, series) in _areaSeries)
 		{
@@ -530,7 +530,7 @@ public static partial class Watcher
 
 	private static void NoteFirstPart(ActionEffectSet set, Lumina.Excel.Sheets.Action action)
 	{
-		var name = action.Name.ExtractText();
+		var name = action.Name.ToString();
 		if (DamagedPartyMembers(set) < 2)
 		{
 			_ = _firstPartByName.Remove(name);
@@ -543,7 +543,7 @@ public static partial class Watcher
 		}
 
 		part.Listed = action.RowId;
-		part.Last = DateTime.Now;
+		part.Last = DateTime.UtcNow;
 		part.CastSeconds = action.CastSeconds();
 		part.Members.Clear();
 		foreach (var effect in set.TargetEffects)
@@ -565,7 +565,7 @@ public static partial class Watcher
 	private static bool IsSecondPart(ActionEffectSet set, string name, out uint listed)
 	{
 		listed = 0;
-		if (!_firstPartByName.TryGetValue(name, out var part) || (DateTime.Now - part.Last).TotalSeconds > part.CastSeconds)
+		if (!_firstPartByName.TryGetValue(name, out var part) || (DateTime.UtcNow - part.Last).TotalSeconds > part.CastSeconds)
 		{
 			return false;
 		}
@@ -599,7 +599,7 @@ public static partial class Watcher
 			return false;
 		}
 
-		part.Last = DateTime.Now;
+		part.Last = DateTime.UtcNow;
 		listed = part.Listed;
 		return true;
 	}
@@ -645,7 +645,7 @@ public static partial class Watcher
 				return;
 			}
 
-			var name = action.Name.ExtractText();
+			var name = action.Name.ToString();
 			if (!_emptyLandingByName.TryGetValue(name, out listed) && !IsSecondPart(set, name, out listed))
 			{
 				return;

@@ -31,7 +31,7 @@ internal static partial class DotPlanner
 			return;
 		}
 
-		_applied = new Applied(action.RowId, action.Name.ExtractText(), receiver, (StatusID)status,
+		_applied = new Applied(action.RowId, action.Name.ToString(), receiver, (StatusID)status,
 			OwnLeft(receiver, (StatusID)status), Environment.TickCount64);
 	}
 
@@ -74,9 +74,11 @@ internal static partial class DotPlanner
 		}
 	}
 
+	// 0 too for a status that shows no time yet, or never will: float.MaxValue is no reading a rise can be measured from, and
+	// a time span cannot hold it (A1596).
 	private static float OwnLeft(IBattleChara target, StatusID status)
 	{
 		var left = StatusHelper.MinStatusRemainingTime(target, true, [status], out var found);
-		return found ? Math.Max(left, 0f) : 0f;
+		return found && left < float.MaxValue ? Math.Max(left, 0f) : 0f;
 	}
 }

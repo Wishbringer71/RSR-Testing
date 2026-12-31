@@ -320,7 +320,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 
 		// A610: the holder's loss and time; a pause longer than a GCD between reads is no holding time.
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var since = (float)(now - _heldLastRead).TotalSeconds;
 		_heldLastRead = now;
 		var playerHp = Player?.CurrentHp ?? 0u;
@@ -354,7 +354,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		if (_familiarWatched != familiar.GameObjectId)
 		{
 			CloseFamiliarUse();
-			_familiarSince = DateTime.Now;
+			_familiarSince = DateTime.UtcNow;
 			_usePet = IsInCrucible ? CurrentPet : BeastmasterPet.None;
 			_useStartHp = hp;
 			_useLastHp = hp;
@@ -1163,7 +1163,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	// until the next one is called; one trace line per relief.
 	private void FollowRelief()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var leaving = ActiveBattlehorn != 0 && FamiliarLeaving;
 		if (leaving && !_wasLeaving)
 		{
@@ -1220,7 +1220,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	{
 		var horn = FirstBattlehornPvE;
 		var why = string.Empty;
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var missesWindow = _leaveSeconds > 0f && WeaponRemain > 0f
 			&& _leaveSeconds > WeaponRemain + WeaponTotal - horn.Info.CastTime - ActionHelper.AbilityClipWindow;
 		if (!missesWindow)
@@ -1259,7 +1259,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	// One line per decision: the choice is asked every frame until the familiar is out.
 	private static void TraceHorn(string line)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (line == _lastHornTrace && (now - _lastHornTraceAt).TotalSeconds < DataCenter.DefaultGCDTotal)
 		{
 			return;
@@ -1574,7 +1574,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 	private void CountFight()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (InCombat)
 		{
 			if (!_counting)
@@ -1938,7 +1938,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 		_hornScreenReady = true;
 		var selection = string.Join(",", selected);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var clickPending = _hornScreenClicks > 0 && (now - _hornScreenClickAt).TotalSeconds < DataCenter.DefaultGCDTotal;
 		// Emptied before RSR's first click is still the game clearing the last battle's horns, not a choice.
 		var gameCleared = selection.Length == 0 && _hornScreenClicks == 0;
@@ -2385,7 +2385,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			// A530: the choice repeats every frame until the weaponskill goes and its figures move with it; one line per
 			// enemy and weaponskill, not one per frame.
 			var chosen = CapturePvE.Target.Target?.GameObjectId ?? 0;
-			var now = DateTime.Now;
+			var now = DateTime.UtcNow;
 			if (chosen != _captureTracedId || (now - _captureTracedAt).TotalSeconds >= DataCenter.DefaultGCDTotal)
 			{
 				_captureTracedId = chosen;

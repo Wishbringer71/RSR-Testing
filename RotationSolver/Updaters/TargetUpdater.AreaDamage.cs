@@ -92,14 +92,13 @@ internal static partial class TargetUpdater
 	}
 
 	/// <summary>
-	/// Whom other players are casting a raise or an Esuna on right now (A293).
+	/// Whom other players are casting a raise on right now (A293).
 	/// </summary>
 	/// <remarks>
 	/// A raise shows on its target as <c>StatusID.Raise</c> only once it lands. During another healer's
 	/// eight-second hard cast the corpse was still a candidate, and RSR without Swiftcast started a raise of its
 	/// own on it: two casts for one corpse, and whichever finished second was lost.
-	/// The other player's cast and its target are on screen the whole time; BossModReborn reads them the same way
-	/// to leave a member to another healer's Esuna (<c>PartyHealth.Update</c>). A raise is recognised by game data,
+	/// The other player's cast and its target are on screen the whole time. A raise is recognised by game data,
 	/// as the player's own (<c>ActionBasicInfo.RaiseAction</c>: <c>DeadTargetBehaviour</c> 1), so every job's and
 	/// every duty's raise counts. A cast that is broken off is gone at the next update and its target is a
 	/// candidate again; a raise that lands is then excluded by its status. Kept per body is the raise that
@@ -108,8 +107,7 @@ internal static partial class TargetUpdater
 	private static void UpdateCastsByOthers()
 	{
 		Dictionary<ulong, (string Caster, DateTime LandsAt)> raised = [];
-		var now = DateTime.Now;
-		Dictionary<ulong, int> esunas = [];
+		var now = DateTime.UtcNow;
 		var playerId = Player.Object?.GameObjectId ?? 0;
 		var sheet = Service.GetSheet<Lumina.Excel.Sheets.Action>();
 
@@ -127,11 +125,7 @@ internal static partial class TargetUpdater
 				continue;
 			}
 
-			if (chara.CastActionId == (uint)ActionID.EsunaPvE)
-			{
-				esunas[targetId] = esunas.GetValueOrDefault(targetId) + 1;
-			}
-			else if (sheet.GetRowOrDefault(chara.CastActionId) is { DeadTargetBehaviour: 1 })
+			if (sheet.GetRowOrDefault(chara.CastActionId) is { DeadTargetBehaviour: 1 })
 			{
 				var left = Math.Max(0f, chara.TotalCastTime - chara.CurrentCastTime);
 				var landsAt = now.AddSeconds(left);
@@ -151,7 +145,6 @@ internal static partial class TargetUpdater
 		}
 
 		DataCenter.RaisedByOthers = raised;
-		DataCenter.EsunasByOthers = esunas;
 	}
 
 	private static ulong _dutyOnlyCorpse;

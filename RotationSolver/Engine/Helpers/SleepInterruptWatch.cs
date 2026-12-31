@@ -122,6 +122,41 @@ public static class SleepInterruptWatch
 		}
 	}
 
+	/// <summary>
+	/// Seconds an enemy's cast still runs after its bar has ended: until then a stun or a sleep that takes hold stops it.
+	/// 36,705 casts in 29 recordings, 99.5% of them exactly this long (concept 08, "Wann eine Kontrolle greift", A1686).
+	/// </summary>
+	internal const float CastTail = 0.3f;
+
+	/// <summary>
+	/// Seconds from now that have to be left on an enemy's cast bar for <paramref name="action"/>, a stun or a sleep, to stop
+	/// the cast: the GCD still running, its own cast, the way to its effect and the time from there until the status stands,
+	/// less what the cast runs on after its bar (<see cref="RestNeededAtHit"/>).
+	/// </summary>
+	/// <param name="action">The stun or the sleep.</param>
+	/// <param name="lag">Seconds from the end of an own cast to its effect, as measured.</param>
+	/// <param name="hits">How many enemies it hits: the status stands later on each, and which place the caster has is not known.</param>
+	/// <returns>Seconds.</returns>
+	internal static float ControlTakesHoldIn(IBaseAction action, float lag, int hits = 1)
+		=> action.Info.NeededStatusMargin + lag + RestNeededAtHit(action.ID, hits);
+
+	/// <summary>
+	/// Seconds an enemy's cast bar has to have left when <paramref name="actionId"/> hits it for the stun or sleep to stop the
+	/// cast: a cast stops when the status stands, not at the hit. An action whose delay is not known takes the margin learned
+	/// from sleeps, and a sleep never less than that margin.
+	/// </summary>
+	/// <param name="actionId">The stun or the sleep.</param>
+	/// <param name="hits">How many enemies it hits.</param>
+	/// <returns>Seconds.</returns>
+	internal static float RestNeededAtHit(uint actionId, int hits = 1)
+	{
+		var delay = StunWatch.LandingDelay(actionId);
+		var rest = delay > 0f
+			? Math.Max(0f, delay + (StunWatch.LandingStep * (Math.Max(1, hits) - 1)) - CastTail)
+			: LandingMargin;
+		return IsSleepAction(actionId) ? Math.Max(rest, LandingMargin) : rest;
+	}
+
 	/// <summary>Whether <paramref name="actionId"/> is the casters' Sleep or the healers' Repose.</summary>
 	/// <param name="actionId">The action.</param>
 	/// <returns>True for either.</returns>
@@ -347,9 +382,8 @@ public static class SleepInterruptWatch
 	/// area attacks (concept 08, "Ein gegnerisches Wirken stoppen").
 	/// </summary>
 	/// <remarks>
-	/// The interruptible cast is taken as the game marks it, without the melee interrupt's limits (ObjectHelper.CanInterrupt:
-	/// at least 2 s, no cone, no ring, no area under 8 y, and its setting "Interrupt enemy casts", which casters never see):
-	/// the decision checks the time, and the shape does not make a stopped cast less stopped. Whether sleeps have failed on
+	/// The interruptible cast is taken as the game marks it, without the interrupt's setting "Interrupt enemy casts", which
+	/// casters never see (ObjectHelper.CanInterrupt); the decision checks the time. Whether sleeps have failed on
 	/// the action is not read here: a stun stops what a sleep may not.
 	/// The interruptible and the known stoppable cast count only from an enemy in the fight, as for the melee interrupt
 	/// (concept 03, "Unterbrechen, Betäuben, Provozieren: welcher Gegner", A612): an idle enemy aims its cast at nobody, and
@@ -382,13 +416,20 @@ public static class SleepInterruptWatch
 	}
 
 	// A cast on a single target - a debuff on one member - that a sleep has stopped before: known to be stoppable.
-	private static bool IsKnownStoppedOnOne(uint actionId)
-	{
-		if (!IsOnOneTarget(actionId))
-		{
-			return false;
-		}
+	private static bool IsKnownStoppedOnOne(uint actionId) => IsOnOneTarget(actionId) && HasStopped(actionId);
 
+	/// <summary>
+	/// Whether a sleep is proven to stop this enemy's cast: one has stopped the action before. The game's interruptible mark
+	/// proves nothing here, it does not tell whether the kind resists sleep. Only a proven sleep goes ahead of a heal that is
+	/// due (concept 08, "Ein gegnerisches Wirken stoppen", A1666): in the tables of 25.12.2026 31 kinds had resisted, 13
+	/// actions had been stopped.
+	/// </summary>
+	/// <param name="enemy">The casting enemy.</param>
+	/// <returns>True for such a cast.</returns>
+	internal static bool IsProvenStoppable(IBattleChara enemy) => HasStopped(enemy.CastActionId);
+
+	private static bool HasStopped(uint actionId)
+	{
 		lock (OtherConfiguration.SleepStoreGate)
 		{
 			return OtherConfiguration.SleepOutcomes.TryGetValue(actionId, out var reading) && reading.Stopped > 0;
@@ -443,7 +484,7 @@ public static class SleepInterruptWatch
 		}
 
 		_jobStopTraced = cast;
-		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(enemy.CastActionId)?.Name.ExtractText() ?? "?";
+		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(enemy.CastActionId)?.Name.ToString() ?? "?";
 		DefenseTrace.Line($"stop a cast -> {action.Name} #{action.ID} on {enemy.Name.TextValue} (kind {enemy.BaseId}), casting {name} #{enemy.CastActionId}"
 			+ $", {remaining:F1} s left, interruptible {enemy.IsCastInterruptible}, needs {needed:F1} s");
 	}
@@ -473,7 +514,7 @@ public static class SleepInterruptWatch
 		}
 
 		// A sleep already cast for the current aim keeps it until its effect arrives, which is matched against it.
-		if (_aim is { Cast: true } && DateTime.Now <= _castEnd.AddSeconds(DataCenter.DefaultGCDTotal))
+		if (_aim is { Cast: true } && DateTime.UtcNow <= _castEnd.AddSeconds(DataCenter.DefaultGCDTotal))
 		{
 			return;
 		}
@@ -486,8 +527,8 @@ public static class SleepInterruptWatch
 		TraceNotCast(_aim);
 		_lapse = null;
 		_lastLapse = null;
-		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
-		_aim = new Aim(enemy.GameObjectId, enemy.Name.TextValue, enemy.BaseId, actionId, name, DateTime.Now.AddSeconds(remaining),
+		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?";
+		_aim = new Aim(enemy.GameObjectId, enemy.Name.TextValue, enemy.BaseId, actionId, name, DateTime.UtcNow.AddSeconds(remaining),
 			enemy.IsCastInterruptible) { Tries = [.. tries] };
 		DefenseTrace.Line($"sleep to stop a cast -> {sleep.Name} #{sleep.ID} on {enemy.Name.TextValue} (kind {enemy.BaseId}), casting {name} #{actionId}"
 			+ $", {remaining:F1} s left, interruptible {enemy.IsCastInterruptible}, needs {needed:F1} s"
@@ -505,7 +546,7 @@ public static class SleepInterruptWatch
 		}
 
 		_pressedAction = actionId;
-		_pressedAt = DateTime.Now;
+		_pressedAt = DateTime.UtcNow;
 		_pressedCastTime = castTime;
 
 		// The GCD is spent now: the one try in this game version on each lock taken over that the aim tries (concept 13,
@@ -540,7 +581,7 @@ public static class SleepInterruptWatch
 		// From the end of the cast the client showed, within one GCD of it, as everywhere a cast's effect is timed. A
 		// sleep without a cast bar (Swiftcast, Dualcast) is timed from its press. The press alone gave no reading in
 		// four days of traces (A334): the cast is what can be seen to have happened.
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		DateTime? castEnded = _castAction == actionId && Math.Abs((now - _castEnd).TotalSeconds) <= DataCenter.DefaultGCDTotal
 			? _castEnd
 			: _pressedAction == actionId && (now - _pressedAt).TotalSeconds <= _pressedCastTime + DataCenter.DefaultGCDTotal
@@ -677,7 +718,7 @@ public static class SleepInterruptWatch
 		});
 
 		var line = $"sleep did not stop {watch.Aim.ActionName} #{actionId} of {watch.Aim.EnemyName}: it went off"
-			+ $" {(DateTime.Now - watch.AppliedAt).TotalSeconds:F1} s after the sleep landed, {watch.LeftAtLanding:F1} s before its end"
+			+ $" {(DateTime.UtcNow - watch.AppliedAt).TotalSeconds:F1} s after the sleep landed, {watch.LeftAtLanding:F1} s before its end"
 			+ (watch.CastGone && watch.EndedEarlyBy > 0f ? $", its cast bar gone {watch.EndedEarlyBy:F1} s early" : string.Empty);
 
 		// A sleep in time that did not stop it holds the lock in the running game version (concept 13, "Stufe 4", 4b); one
@@ -705,7 +746,7 @@ public static class SleepInterruptWatch
 		if (ECommons.GameHelpers.Player.Object is { IsCasting: true } player && IsSleepAction(player.CastActionId))
 		{
 			_castAction = player.CastActionId;
-			_castEnd = DateTime.Now.AddSeconds(Math.Max(0f, player.TotalCastTime - player.CurrentCastTime));
+			_castEnd = DateTime.UtcNow.AddSeconds(Math.Max(0f, player.TotalCastTime - player.CurrentCastTime));
 			if (_aim is { Cast: false } cast && player.CastTargetObjectId == cast.EnemyId)
 			{
 				_aim = cast with { Cast = true };
@@ -724,7 +765,7 @@ public static class SleepInterruptWatch
 					until = _pressedAt.AddSeconds(_pressedCastTime);
 				}
 
-				if (DateTime.Now > until.AddSeconds(DataCenter.DefaultGCDTotal))
+				if (DateTime.UtcNow > until.AddSeconds(DataCenter.DefaultGCDTotal))
 				{
 					TraceNotCast(aim);
 					_aim = null;
@@ -736,7 +777,7 @@ public static class SleepInterruptWatch
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var enemy = ECommons.DalamudServices.Svc.Objects.SearchById(watch.Aim.EnemyId) as IBattleChara;
 		if (enemy == null || enemy.IsDead || enemy.CurrentHp == 0)
 		{

@@ -223,18 +223,6 @@ public partial class CustomRotation
 
 	internal static HpPotionItem[] HpPotions => Consumables.HpPotions;
 
-	private static bool AnyLivingHealerInParty()
-	{
-		foreach (var member in DataCenter.PartyMembers)
-		{
-			if (member.IsJobCategory(JobRole.Healer) && !member.IsDead)
-			{
-				return true;
-			}
-		}
-		return false;
-	}
-
 	private static bool UseHpPotion(IAction nextGCD, float? tinctureDue, out IAction? act)
 	{
 		act = null;
@@ -255,7 +243,7 @@ public partial class CustomRotation
 			return false;
 		}
 
-		if (Service.Config.UseHpPotionsOnlyWhenNoHealer && DataCenter.Role != JobRole.Healer && AnyLivingHealerInParty())
+		if (Service.Config.UseHpPotionsOnlyWhenNoHealer && DataCenter.Role != JobRole.Healer && DataCenter.AnyLivingHealer(false))
 		{
 			return false;
 		}
@@ -269,6 +257,7 @@ public partial class CustomRotation
 		var featherFirst = DataCenter.MergedStatus.HasFlag(AutoStatus.Raise) && PhoenixDowns.Length > 0
 			&& PhoenixDowns[0].RaisePending && PhoenixDowns[0].PlayerOutlivesTheCast;
 		var bestIsOrdinary = false;
+		var emergency = TankbusterCallsForPotion();
 
 		foreach (var a in HpPotions)
 		{
@@ -306,8 +295,9 @@ public partial class CustomRotation
 			// that reaches him, can exceed current HP even above the normal reactive threshold - any role, not
 			// just tanks, can be caught under-margin. CanUseEmergency drops the HP% gate but keeps the same
 			// missing-HP guard against wasting the potion via overheal. The BMR half used to ask only whether a
-			// tankbuster comes, so a healer at 60 % drank for one on the tank (A284).
-			if ((DataCenter.IsHostileCastingTankBusterAtMe || DataCenter.BMRTankbusterReachesPlayer) && !a.IsContentRegeneration && a.CanUseEmergency(out _))
+			// tankbuster comes, so a healer at 60 % drank for one on the tank (A284). One measured to leave the player out of
+			// danger does not call for it (A1664).
+			if (emergency && !a.IsContentRegeneration && a.CanUseEmergency(out _))
 			{
 				if (best == null || a.MaxHp > best.MaxHp || (a.MaxHp == best.MaxHp && a.ItemLevel < best.ItemLevel))
 				{

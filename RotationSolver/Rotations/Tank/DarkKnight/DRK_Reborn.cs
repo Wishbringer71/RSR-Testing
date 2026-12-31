@@ -24,6 +24,11 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			+ "tank; the hit breaks it and returns its MP.\nYour own barrier goes first.")]
 	public bool BlackestNightOnTankbusterTarget { get; set; } = true;
 
+	[RotationConfig(CombatType.PvE, Name = "Use Oblation on another party member a tankbuster is aimed at",
+		Tooltip = "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, "
+			+ "or beside it.\nOnly with both charges up; the last one stays yours.")]
+	public bool OblationOnTankbusterTarget { get; set; } = true;
+
 	[RotationConfig(CombatType.PvE, Name = "Use Oblation on lowest HP party member during AOE scenarios")]
 	public bool OblationLantern { get; set; } = false;
 
@@ -102,7 +107,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return act;
 		}
 
-		if (remainTime <= 3f && BarrierPaysInOpener && TheBlackestNightPvE.CanUse(out act))
+		if (remainTime <= BarrierBeforePull && BarrierPaysInOpener && TheBlackestNightPvE.CanUse(out act, targetOverride: TargetType.Self))
 		{
 			return act;
 		}
@@ -275,8 +280,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return false;
 		}
 
-		var now = DateTime.Now;
-		if (stunned >= 2 && stunned * 2 >= inRange)
+		var now = DateTime.UtcNow;
+		if (IsGroupStun(stunned, inRange))
 		{
 			_lastGroupStunSeen = now;
 			return true;
@@ -345,18 +350,23 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	[RotationDesc(ActionID.OblationPvE, ActionID.ArmsLengthPvE, ActionID.TheBlackestNightPvE, ActionID.DarkMindPvE, ActionID.ShadowWallPvE, ActionID.ShadowedVigilPvE, ActionID.RampartPvE, ActionID.ReprisalPvE)]
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		// A predicted tankbuster on the player gets its big mitigation first - or Rampart while that one is
-		// spent - ahead of the short ones: the window opens a few seconds before the hit, and with the cheap ones
-		// ahead the big one landed last (trace of 01.10.2026: Damnation 0.7 s before the hit, A241, A243).
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(ShadowedVigilPvE.EnoughLevel ? ShadowedVigilPvE.ID : ShadowWallPvE.ID), true, null, ShadowedVigilPvE.EnoughLevel ? StatusID.ShadowedVigil : StatusID.ShadowWall)
-			&& (ShadowedVigilPvE.EnoughLevel ? ShadowedVigilPvE.CanUse(out act, skipStatusProvideCheck: true) : ShadowWallPvE.CanUse(out act, skipStatusProvideCheck: true)))
+		// Under Walking Dead at the line a mitigation spares nothing; help for another member goes on.
+		if (MitigationSparesNothing())
+		{
+			return HelpForTankbusterTarget(out act);
+		}
+
+		if (BigMitigationForTankbuster(ShadowWallPvE, StatusID.ShadowWall, ShadowedVigilPvE, StatusID.ShadowedVigil, out act))
 		{
 			return true;
 		}
 
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf((uint)ActionID.RampartPvE), true, null, StatusID.Rampart)
-			&& RampartTakesPredictedTankbuster(ShadowedVigilPvE.EnoughLevel ? ShadowedVigilPvE : ShadowWallPvE, ShadowedVigilPvE.EnoughLevel ? StatusID.ShadowedVigil : StatusID.ShadowWall)
-			&& RampartPvE.CanUse(out act, skipStatusProvideCheck: true))
+		// The trigger that opens this path says "defending is warranted", not "damage worth 25% of
+		// maximum HP is coming" - it fires on two enemies in melee range, or on any uninterruptible
+		// cast aimed at its own target. Rampart and Reprisal cost nothing but their cooldown; this
+		// costs 3000 MP and only repays it as Dark Arts when the barrier is absorbed in full.
+		// On a pull that breaks it the barrier costs nothing, and it takes more than any other short action, so it goes first.
+		if ((BarrierBreaksInPull || BarrierAnswersDanger()) && TheBlackestNightPvE.CanUse(out act, targetOverride: TargetType.Self))
 		{
 			return true;
 		}
@@ -371,8 +381,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			}
 		}
 
-		// Arm's Length before the barrier, for the same reason Reprisal goes before it: it costs
-		// nothing but its cooldown. Its Slow +20% lands on every enemy that strikes, and the slow
+		// Arm's Length costs nothing but its cooldown. Its Slow +20% lands on every enemy that strikes, and the slow
 		// delays auto-attacks as well as casts, so in a standing pack it throttles the whole stream
 		// for 15s. In a pull it waits for the measured fall (ArmsLengthSlowsPull).
 		if (ShouldUseArmsLengthOnPull() && ArmsLengthPvE.CanUse(out act))
@@ -380,11 +389,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 
-		// The trigger that opens this path says "defending is warranted", not "damage worth 25% of
-		// maximum HP is coming" - it fires on two enemies in melee range, or on any uninterruptible
-		// cast aimed at its own target. Rampart and Reprisal cost nothing but their cooldown; this
-		// costs 3000 MP and only repays it as Dark Arts when the barrier is absorbed in full.
-		if (ShouldUseBlackestNightOnSelf() && TheBlackestNightPvE.CanUse(out act, targetOverride: TargetType.Self))
+		// Chosen without a condition, the barrier keeps its place behind the two above.
+		if (BlackestNightUsage == BlackestNightStrategy.WheneverDefensesOpen && TheBlackestNightPvE.CanUse(out act, targetOverride: TargetType.Self))
 		{
 			return true;
 		}
@@ -397,7 +403,9 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		}
 
 		// The big mitigation and Rampart, spaced, or in a pull held until the measured fall needs them (A359).
-		if (StaggeredBigMitigation(ShadowWallPvE, ShadowedVigilPvE, out act))
+		// With that hold off nothing asks whether survival needs them, and the barrier holds them like the rest.
+		if ((Service.Config.HoldBigTankMitigationInPull || !HoldMitigationForBarrier(false, true))
+			&& StaggeredBigMitigation(ShadowWallPvE, ShadowedVigilPvE, out act))
 		{
 			return true;
 		}
@@ -417,10 +425,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 
-		// On another member a tankbuster is aimed at, after his own defence and the barrier on himself (concept 09,
-		// "Hilfe für das Ziel eines Tankbusters"). The Balance: a tankbuster in a raid or trial almost never fails to
-		// break it, and the break refunds the MP as Dark Arts.
-		if (BlackestNightOnTankbusterTarget && HelpTankbusterTarget(TheBlackestNightPvE, out act))
+		if (HelpForTankbusterTarget(out act))
 		{
 			return true;
 		}
@@ -430,12 +435,6 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
-		// The tincture in the burst whenever it is usable and at hand; where is "Tincture usage" alone (A500). Before, only in the countdown.
-		if ((Presses(LivingShadowPvE) ? InTwoMIsBurst : HasDelirium || StatusHelper.PlayerHasStatus(true, StatusID.BloodWeapon)) && InCombat && UseBurstMedicine(out act))
-		{
-			return true;
-		}
-
 		if (IsBurst)
 		{
 			if (InCombat && (IsLastGCD(false, SouleaterPvE) || !CombatElapsedLessGCD(4)))
@@ -484,8 +483,10 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 		// Abyssal Drain shares its recast with Carve and Spit: it goes where it out-damages it on the enemies it reaches,
 		// by their tooltips (A391), its AoE count the lower bound.
-		if (AbyssalDrainPvE.CanUse(out act)
-			&& ActionTooltip.AreaOutdamagesSingle(AbyssalDrainPvE.ID, AbyssalDrainPvE.Target.AffectedTargets.Length, CarveAndSpitPvE.ID))
+		// Before Carve and Spit is learned it goes on one enemy too (A1603).
+		var carve = CarveAndSpitPvE.Info.EnoughLevelAndQuest();
+		if (AbyssalDrainPvE.CanUse(out act, skipAoeCheck: !carve)
+			&& (!carve || ActionTooltip.AreaOutdamagesSingle(AbyssalDrainPvE.ID, AbyssalDrainPvE.Target.AffectedTargets.Length, CarveAndSpitPvE.ID)))
 		{
 			return true;
 		}
@@ -578,7 +579,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 
-		if (UnleashPvE.CanUse(out act))
+		// Under Delirium the single-target combo rests, so the area one stays the filler (A1619).
+		if (UnleashPvE.CanUse(out act) && (HasDelirium || AreaComboPays))
 		{
 			return true;
 		}
@@ -639,7 +641,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 				return true;
 			}
 
-			if (InTwoMIsBurst && BloodWeaponPvE.Cooldown.IsCoolingDown && LivingShadowPvE.Cooldown.IsCoolingDown && SaltedEarthPvE.Cooldown.IsCoolingDown && ShadowbringerPvE.Cooldown.CurrentCharges == 0 && CarveAndSpitPvE.Cooldown.IsCoolingDown
+			if (InTwoMIsBurst && SaltedEarthPvE.Cooldown.IsCoolingDown && (!ShadowbringerPvE.EnoughLevel || ShadowbringerPvE.Cooldown.CurrentCharges == 0) && CarveAndSpitPvE.Cooldown.IsCoolingDown
 				&& EdgeKeepsBlackestNightMp)
 			{
 				return true;

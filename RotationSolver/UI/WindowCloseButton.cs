@@ -11,14 +11,15 @@ namespace RotationSolver.UI;
 /// false for the X, Escape and the gamepad back button while it draws the window, and calls
 /// PostDraw after that in the same frame (WindowHost.Draw). The plugin closes windows from the
 /// framework update instead, and a closed window is not drawn, so PostDraw never sees that case.
-/// A window found closed in its own PostDraw was therefore closed by the player, and the setting
-/// follows.
+/// The window does not listen to Escape (RespectCloseHotkey is false), and the back button, which
+/// has no such switch, is left out here: what remains is the X, and the setting follows it. The
+/// other two belong to the game and only have to hit a window that still has the focus (A1597).
 /// </remarks>
 internal static class WindowCloseButton
 {
-	public static void TurnOffIfClosedByPlayer(Window window, ConditionBoolean showSetting)
+	public static void TurnOffIfCloseButtonPressed(Window window, ConditionBoolean showSetting)
 	{
-		if (window.IsOpen || !showSetting.Value)
+		if (window.IsOpen || !showSetting.Value || ImGui.IsKeyPressed(ImGuiKey.GamepadFaceRight))
 		{
 			return;
 		}

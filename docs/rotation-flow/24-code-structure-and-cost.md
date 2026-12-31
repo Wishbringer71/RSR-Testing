@@ -476,6 +476,53 @@ einige KB über eine lange Sitzung: unverändert, kein Nutzen im Kampf gegen ein
 wirkenden Gegner (`TargetUpdater.UpdateAreaCasters`: `AreaCasters`, `AreaCastHelperIds`, `CastingEnemies`) werden je
 Bild geleert und neu gefüllt, nicht neu angelegt (A750). Ihre Leser lesen sie nur im selben Bild.
 
+*Schriften der Fenster* (A1598, A1600). Ostasiatische Zeichen, die der Spielschrift fehlen, holt RSR aus der Datei Noto
+Sans CJK: 19,5 MB (Größe der Datei in DalamudAssets, gemessen 28.12.2026), je Schriftgröße eine eigene Kopie, solange die
+Größe geladen ist. Zwei Texte brauchen sie: die Oberfläche in Chinesisch, Japanisch oder Koreanisch und die
+Sprachauswahl, die jede Sprache in deren eigener Schrift nennt.
+- *Regel:* Die Fenster tragen die Zusatzschrift nur, wenn die Oberfläche selbst in einer dieser Sprachen steht
+  (`Loc.ApplyFonts`). Die Sprachauswahl hat eine eigene Schrift in einem eigenen Atlas (`Loc.PushLanguageNames`),
+  geladen, sobald die Zeile zum ersten Mal gezeichnet wird, und behalten bis zum Entladen des Plugins.
+- *Mechanik* (Dalamud c55be22, Werkzeugquelle): Jede Zusatzschrift wird je Größe neu in den Speicher des Spiels gelesen
+  und gehört dem Schriftatlas bis zu dessen Ende. Ein Neuaufbau – nach dem ersten Gebrauch einer Größe, bei geänderter
+  Textgröße – baut den neuen Atlas, während der alte noch steht; so lange liegt beides im Speicher. Ein eigener Atlas
+  baut nur seine eigene Schrift, die Schriften der übrigen Fenster bleiben unberührt; Dalamud baut ihn bei geänderter
+  Standardschrift selbst neu und gibt ihn mit dem Plugin frei.
+- *Rechnung, nicht gemessen,* für einen Client in Deutsch, Englisch oder Französisch:
+
+  | Stand | Einstellungsfenster (11, 12, 14, 16, 19, 22 px und Fließtext) | Zustands- und Kontrollfenster (drei Größen) |
+  |---|---|---|
+  | RebornMaterial bis 7.5.8.29, vier Kopien je Größe | 546 MB | 234 MB |
+  | ab 7.5.8.30, eine Kopie je Größe | 136 MB | 58 MB |
+  | eigene Schrift der Sprachauswahl | 0 MB, 19,5 MB ab dem ersten Blick auf die Zeile | 0 MB |
+
+  Steht die Oberfläche in Chinesisch, Japanisch oder Koreanisch, bleibt die zweite Zeile, dazu 19,5 MB nach dem ersten
+  Blick auf die Sprachauswahl.
+- *Ob der Speicher darüber hinaus wächst, ist unbelegt.* Am Quelltext gibt Dalamud einen abgelösten Atlas frei, sobald ihn
+  niemand mehr hält; Upstream nennt dieselbe Stelle ein Leck (Nachricht des Commits 0c4535801) und berichtet von
+  steigendem Verbrauch und Abstürzen, vor allem auf chinesischen Clients. Gemessen ist beides nicht. Wo keine
+  Zusatzschrift geladen wird, trifft es den Spieler in keinem der beiden Fälle.
+- *Eine Kopie reicht für alle vier Namen:* Jede Teilschrift der Datei enthält alle ihre Zeichen (Zeichentabellen gelesen,
+  28.12.2026). Ein Zeichen, das in Japan, China und Korea verschieden aussieht, erscheint in der Form der gewählten
+  Teilschrift; bei den Namen ist das die erste, japanische, dieselbe Form wie bei den Zeichen, die die Spielschrift
+  selbst mitbringt.
+- *Bilanz:* Besser wird der Speicher über die ganze Sitzung, in der im Kampf nur Zustands- und Kontrollfenster offen
+  sind. Schlechter: Beim ersten Blick auf die Sprachauswahl fehlen einzelne Zeichen in „简体中文“, „繁體中文“ und „한국어“,
+  bis die Schrift im Hintergrund fertig ist. Der Fließtext steht in Dalamuds Standardschrift statt in einer auf ganze
+  Pixel gerundeten Kopie davon, ein Unterschied unter einem halben Pixel.
+- *Verworfen:*
+  - *Die Namen in jeder Größe (Nullvariante):* sieben Kopien für eine Zeile, die der Spieler einmal einstellt.
+  - *Die Namen mit dem ersten Öffnen des Einstellungsfensters in jede Größe laden und behalten:* spart nur bis dahin und
+    verwirft in diesem Moment alle Schriften, sodass jedes Fenster kurz in einer anderen steht.
+  - *Mit jedem Öffnen laden, beim Schließen entladen:* derselbe Schriftwechsel bei jedem Öffnen.
+  - *Die Namen lateinisch schreiben,* wie Dalamud „Korean“: ganz ohne Kopie, aber wer die Sprache verstellt hat, findet
+    seine eigene nicht wieder.
+- *Falsifikation:* (1) Kein Defekt, weil der Rechner genug Speicher hat – die Kopien nützen keinem Text, den der Spieler
+  liest, und verlängern jeden Schriftaufbau. (2) Falsche Option – jede andere lädt mehr oder nimmt der Auswahl ihre
+  Lesbarkeit. (3) Ausgeliefert, und nichts ändert sich – nur wenn eine zweite Stelle die Zusatzschrift verlangt;
+  `M3Fonts.SetExtraGlyphs` ruft allein `Loc.ApplyFonts`, und die Fenster zeigen die Sprachnamen nur in der Zeile
+  `UiLanguage` (Suche nach dem Typ, 28.12.2026).
+
 ### Fehlertoleranz: Code, den das Spiel aufruft
 
 *Anforderung (A794).* Kein Fehler in RSR beendet das Spiel. Geschützt wird der Spieler und, in einem Inhalt mit Gruppe,
@@ -575,6 +622,12 @@ Protokoll, 29.11.2026): NoSillyReborn liegt in der Hook-Kette von `UseAction` hi
 (`FieldAccessException`), und RSR meldete das als eigenen Fehler. RSRs eigenes ECommons liegt in RSRs Kontext; eine
 Ausnahme dort, die RSR auslöst, bleibt gemeldet, ebenso eine in RSRs IPC-Anbietern, die ein fremdes Plugin ruft.
 
+*Leere Angaben eines fremden Plugins* sind kein Fehler von RSR, sondern eine Antwort „nicht gesetzt“: `Config.Get`,
+`Config.Set`, `Config.SetTemporary` und `Config.Reset` antworten auf einen leeren Pfad mit „nicht gefunden“ (Upstream
+54f9fb84c) und auf einen leeren Wert mit „nicht gesetzt“ (`ConfigValues.TryParse`, A1600); `OtherCommand` und
+`ActionCommand` behandeln einen leeren Text wie einen Befehl ohne Angabe. Eine Ausnahme liefe sonst durch
+den Aufruf in das fremde Plugin und bräche dort ab, was es gerade tut, etwa das Umstellen von RSR vor einem Kampf.
+
 *Optionen:* (0) Nullvariante – Ursachen bleiben unsichtbar. (1) Jede der 154 Fangstellen umbauen – Merge-Logistik in
 Upstreams Dateien, und eine neue Fangstelle fällt wieder heraus. (2) Gewählt: eine Stelle für alle, auch künftige.
 *Kosten:* ein Stapel je geworfener Ausnahme im Prozess (alle Plugins teilen ihn), auch einer fremden, die der Melder
@@ -634,6 +687,40 @@ das leistet Upstreams Fassung (ab85a41d0, 30.11.2026) ohne Fork-Zeile (A998).
   Anfragen (`AnimationLockTweak.NoteAnswer`) ist so groß wie die gesendeten Anfragen ohne Antwort.
 - *Threads, Hooks beim Entladen, Arithmetik mit Startwerten:* ohne Befund (WarmUp-Thread in `try`, Abbruch über Token;
   jeder Hook wird beim Entladen freigegeben; `AddMargins` war die einzige ungeprüfte Rechnung mit einem Startwert).
+
+### Texte der Spielblätter: `ToString()`, nicht `ExtractText()`
+
+Luminas `ExtractText()` gilt ab 88c106d (24.11.2026) als veraltet, und der Prüfbau (`cloud_build.sh`) behandelt veraltete Aufrufe als Fehler: Mit der
+Dalamud-Fassung, die sie mitbringt, bräche er an jedem Aufruf. RSR liest den Text eines Blatts deshalb mit `ToString()`. In der Fassung, die Dalamud
+heute liefert (7.7.0, b92c0cb), ruft `ToString()` selbst `ExtractText()` auf (`ReadOnlySeStringSpan`): derselbe Text, Zeichen für Zeichen, auch mit Makros.
+Der Build sperrt `ExtractText()` (`BannedSymbols.txt`), damit ein Sync keine neue Stelle hereinbringt (A1676).
+
+### Uhren: Dauern in Weltzeit, Anzeigen in Ortszeit
+
+*Anforderung:* Eine Dauer im Kampf hängt nicht daran, was Windows mit der Ortszeit tut. *Gegen:* die Umstellung auf Winterzeit
+um 3 Uhr (Ortszeit springt eine Stunde zurück) und auf Sommerzeit um 2 Uhr (eine Stunde vor). *Für:* jeden, der in
+diesen Nächten spielt. *Schaden ohne sie:* Nach dem Rücksprung gilt jede Sperre und jedes „gerade benutzt“ bis zu eine
+Stunde zu lange – eine zurückgehaltene Abwehr oder Heilung bleibt zurückgehalten –, nach dem Vorsprung ist jede Frist
+sofort um.
+
+*Was gilt (A1675):*
+- Jede Frist und jede Dauer rechnet mit `DateTime.UtcNow`. Sie springt an keiner Zeitumstellung.
+- Was jemand liest – Uhrzeit in Fenstern und Protokollen, Dateinamen –, kommt aus `LocalClock.Now`. Kein Vergleich nutzt sie.
+- `DateTime.Now`, `DateTime.Today` und `DateTimeOffset.Now` sperrt der Build (`BannedSymbols.txt`). Eine Mischung wäre
+  ganzjährig um ein bis zwei Stunden falsch; bringt ein Sync eine neue Stelle mit Ortszeit, bricht der Build genau dort.
+- BossMods verbotene Flächen tragen ihre Aktivierung auf BossMods eigener Uhr: Ortszeit beim Laden plus Leistungszähler
+  (`WorldStateGameSync`, 078172423). RSR liest dieselbe Uhr (`WorldState.CurrentTime`) statt der laufenden Ortszeit; ist
+  sie nicht lesbar, gilt `LocalClock.Now`, das bis zur nächsten Umstellung dasselbe zeigt.
+- Zeiten, die Basisklassen abgeleiteten Rotationen geben (`LastNextGCDChange`, `ActionRec.UsedTime`, `NextAct.DeadTime`),
+  sind Weltzeit; `CHANGELOG.md` nennt es.
+
+*Verworfen:* (0) warten, bis Upstream umstellt – seine Stellen sind wenige Dutzend, und der Fehler bliebe bis dahin; (B) eine eigene Uhr aus dem
+Leistungszähler – sie überstünde auch eine von Hand verstellte Uhr, aber jede neue Stelle müsste sie kennen, und `UtcNow` kennt jeder. *Preis:* Jede
+umgestellte Zeile in Upstreams Dateien kann einen Merge berühren.
+*Falsifikation:* (1) *Kein Defekt:* `DateTime.Now` liefert die Ortszeit ohne Versatz; die Differenz zweier Werte über die
+Umstellung enthält die Stunde. (2) *Option falsch, eine Stelle bleibt übersehen:* Der Compiler zählt sie, nicht die Suche. Von außen kommen nur
+BossMods Aktivierung (oben), der Stempel seiner Einstellungen (nur auf Gleichheit geprüft) und `Framework.LastUpdate` (ebenso). (3) *Ausgeliefert, und
+nichts ändert sich:* an jedem anderen Tag gewollt.
 
 ### Schreiben von Dateien: verweigert ist kein Fehler
 
@@ -833,11 +920,20 @@ die englische Kopie außerdem 20 vom Fork geänderte Texte.
 - Darüber legt er den Eintrag des Forks, dessen Schlüssel der heutige englische Text ist. Ändert sich der Text, passt der
   Eintrag nicht mehr, und die Prüfung verlangt einen neuen; eine alte Übersetzung kann nicht stehen bleiben. Derselbe Text
   an mehreren Stellen braucht einen Eintrag.
+- *Der Text des Forks geht vor, auch wenn Upstream später selbst übersetzt.* Eine Lieferung von Crowdin wird Text für Text
+  verglichen; ist dort einer besser, wandert er in die Datei des Forks. Grund: Crowdin liefert auch ungeprüfte
+  Maschinentexte. Von den 105 japanischen vom 28.12.2026 war keiner besser, mehrere sind falsch (A1602): „für die
+  Wiederbelebung aufheben“ wurde „für die Gehaltserhöhung aufheben“, die Vorlaufzeit vor einem Tankbuster trägt den
+  Hinweis für gruppenweiten Schaden, „auf beide Tanks“ heißt „auf den Haupttank“, und Aktionen tragen Namen, die der
+  japanische Client nicht kennt.
 - Die Warnung RS008 nennt je Sprache, wie viele Texte keine Übersetzung haben, wie viele Einträge zu keinem Text mehr
   gehören und wo Platzhalter (`{0}`) oder Zeilenumbrüche abweichen. `cloud_build.sh` macht sie zum Fehler und lässt davor
   ihren Selbsttest laufen (`Localization/Fork/SelfTest.cs`); ausgenommen ist `main`, das Upstreams neue Texte erst
   aufnimmt (`RSR_TEXTS_MAY_LACK_TRANSLATION`, gesetzt vom Pre-Push-Gate und von `build.yaml`). Ob eine Übersetzung den
   Text richtig wiedergibt, prüft sie nicht; das leistet nur das Gegenlesen.
+- Ein Text mit `NotLocalized` bleibt englisch und braucht keinen Eintrag. Upstream setzt es an den Debug-Reiter mit seinen
+  Einstellungen und an Befehle, deren Hinweis kein Fenster zeigt (A1598). Der Debug-Reiter schreibt seinen ganzen Inhalt
+  englisch; eine übersetzte Überschrift darüber hülfe niemandem.
 - Optionen der Rotationen (`RotationConfig`, Name und Hinweis) sind Texte wie jede Einstellung, mit dem Schlüssel aus Typ
   und Eigenschaft. Eine Rotation aus einer fremden Bibliothek zeigt ihren eigenen Text, weil eine gleichnamige sonst eine
   Übersetzung bekäme, die nicht zu ihr gehört.

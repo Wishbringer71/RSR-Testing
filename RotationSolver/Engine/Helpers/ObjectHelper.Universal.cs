@@ -449,7 +449,7 @@ public static partial class ObjectHelper
 			}
 		}
 
-		if (startTime == DateTime.MinValue || (DateTime.Now - startTime) < CheckSpan)
+		if (startTime == DateTime.MinValue || (DateTime.UtcNow - startTime) < CheckSpan)
 		{
 			return float.NaN;
 		}
@@ -474,7 +474,7 @@ public static partial class ObjectHelper
 			return float.NaN;
 		}
 
-		var elapsedTime = (float)(DateTime.Now - startTime).TotalSeconds;
+		var elapsedTime = (float)(DateTime.UtcNow - startTime).TotalSeconds;
 		var whole = elapsedTime / hpRatioDifference;
 		remaining = whole * currentHealthRatio;
 		return whole;
@@ -526,7 +526,7 @@ public static partial class ObjectHelper
 		if (battleChara == null
 			|| !_ttkForecast.TryGetValue(battleChara.GameObjectId, out var last)
 			|| float.IsNaN(last.Ttk)
-			|| DateTime.Now - last.At > ForecastFreshness)
+			|| DateTime.UtcNow - last.At > ForecastFreshness)
 		{
 			return float.NaN;
 		}
@@ -534,7 +534,7 @@ public static partial class ObjectHelper
 		// Filed once per history sample, so up to a second old: counted from now, not from when it was filed (A523).
 		var bias = battleChara.GetTtkBias();
 		var filed = bias > 0f ? last.Ttk / bias : last.Ttk;
-		return Math.Max(0f, filed - (float)(DateTime.Now - last.At).TotalSeconds);
+		return Math.Max(0f, filed - (float)(DateTime.UtcNow - last.At).TotalSeconds);
 	}
 
 	/// <summary>
@@ -576,8 +576,8 @@ public static partial class ObjectHelper
 	/// <param name="battleChara">The member.</param>
 	/// <param name="instant">True for an off-GCD heal, which lands as soon as the current animation
 	/// lock and any cast in progress let it go out; false for a GCD heal, which needs the rest of this GCD and its cast. The
-	/// setting's text promises the health "by the time a heal started now would land", and for an
-	/// instant heal that is now: read with the GCD lead, Benediction or Essential Dignity went out up
+	/// setting's text promises the health "after the coming GCD" for a spell and "at the next weave"
+	/// for an ability: read with the GCD lead, Benediction or Essential Dignity went out up
 	/// to a GCD before they were needed (A213). An off-GCD action that heals only with the next GCD
 	/// (Synastry, Krasis, Soteria, Emergency Tactics) passes false (A221).</param>
 	internal static float GetForecastSurvivingShare(this IBattleChara battleChara, bool instant)
@@ -588,7 +588,7 @@ public static partial class ObjectHelper
 		}
 
 		var share = battleChara.GetMeasuredSurvivingShare(instant);
-		return share >= 1f || FallGrounds.Count(battleChara) ? share : 1f;
+		return share >= 1f || FallGrounds.Count(battleChara, instant) ? share : 1f;
 	}
 
 	/// <summary>
@@ -782,13 +782,27 @@ public static partial class ObjectHelper
 	/// another). Outside a duty that flag holds for enemies fighting strangers too, so there only target and enemy list
 	/// count. A pack not fighting yet has none of them, so nothing new is pulled.
 	/// </summary>
-	internal static unsafe bool IsEngagedWithParty(this IBattleChara battleChara)
+	internal static bool IsEngagedWithParty(this IBattleChara battleChara)
 	{
 		if (battleChara.TargetObject is not null)
 		{
 			return true;
 		}
 
+		if (battleChara.OwnEnmity() is not null)
+		{
+			return true;
+		}
+
+		return (Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BoundByDuty56]) && battleChara.IsEngaged();
+	}
+
+	/// <summary>
+	/// The player's enmity on this enemy in percent of the highest on its list, as the game's enemy list holds it; null when
+	/// the player is not on that list.
+	/// </summary>
+	internal static unsafe int? OwnEnmity(this IBattleChara battleChara)
+	{
 		var state = FFXIVClientStructs.FFXIV.Client.Game.UI.UIState.Instance();
 		if (state != null)
 		{
@@ -797,13 +811,18 @@ public static partial class ObjectHelper
 			{
 				if (haters[i].EntityId == battleChara.EntityId)
 				{
-					return true;
+					return haters[i].Enmity;
 				}
 			}
 		}
 
-		return (Svc.Condition[ConditionFlag.BoundByDuty] || Svc.Condition[ConditionFlag.BoundByDuty56]) && battleChara.IsEngaged();
+		return null;
 	}
+
+	/// <summary>Whether the player leads this enemy's enmity: whom it then attacks, another hit of his does not decide.</summary>
+	internal static bool LeadsEnmityOn(this IBattleChara battleChara) => battleChara.OwnEnmity() >= LeadingEnmityPercent;
+
+	private const int LeadingEnmityPercent = 100;
 
 	/// <summary>
 	/// The setting "Take the enemy from a co-tank in danger" (concept 09, "Tankwechsel nach einem Tankbuster").

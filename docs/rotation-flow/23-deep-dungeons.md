@@ -411,7 +411,7 @@ dort mit Flächen ziehen will, schaltet die Option ab.
   nicht bekämpft wird (nicht das Ziel des Spielers, nicht das Ziel eines Tanks der Gruppe; als Ziel des Spielers zählt
   nicht, was RSR selbst für den Schlaf anvisierte, Konzept 08, „Das Ziel des Schlafs“), nicht stirbt (`IsDying`), keinen
   Schaden über Zeit trägt (der nächste Tick weckte ihn) und schlafen kann (`CanStillBeSlept`) – nicht, solange ein
-  Gruppenmitglied in der kritischen Klasse ist (Heiler), und nicht unter Swiftcast (seine Regel: für die
+  Gruppenmitglied in der kritischen Klasse ist (Heiler), und nicht unter Swiftcast oder unter einem Dualcast, das jetzt in eine Wiederbelebung geht (Konzept 11, „Zustand von Spontaneität“; für Swiftcast seine Regel: für die
   Wiederbelebung). Von mehreren schläft der mit den meisten LP zuerst – der Gegner, der am längsten gegen die Gruppe
   stünde; bei Gleichstand der mit der kleineren Id. Grund für die zweite Stufe: Gegner einer Art erscheinen mit gleichen
   LP, und die Reihenfolge der Gegnerliste wechselt von Frame zu Frame; ohne feste Reihenfolge spränge die Wahl je Frame
@@ -433,7 +433,7 @@ dort mit Flächen ziehen will, schaltet die Option ab.
   Randgegner, allein; so schläft der mittlere der drei und mit ihm die beiden anderen. Für den Weißmagier ändert sich
   nichts, Schlummer trifft nur sein Ziel.
 - *Verlängern (G5):* Vor einem neuen Schläfer prüft die Regel die Schlafenden. Liefe ein Schlaf aus, bevor ein Schlaf im
-  nächsten GCD noch landen könnte – Restdauer höchstens Wirkzeit, laufender GCD, gemessene Verzögerung bis zur Wirkung
+  nächsten GCD noch landen könnte – Restdauer höchstens Wirkzeit, laufender GCD, gemessene Zeit bis der Status greift (Konzept 08, „Wann eine Kontrolle greift“)
   und ein GCD –, legt sie ihn erneut schlafen, den mit der kürzesten Restdauer zuerst, bei gleicher Restdauer – ein
   Schlaf des Magiers trifft mehrere zugleich – den mit der kleineren Id; vorher nicht, denn jede Verlängerung kostet vom
   Rest des alten Schlafs und hält kürzer. Nur solange ein wacher Gegner die Gruppe angreift: Ist keiner mehr da, wird

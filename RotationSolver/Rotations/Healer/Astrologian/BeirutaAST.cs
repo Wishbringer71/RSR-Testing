@@ -1662,7 +1662,7 @@ public sealed class BeirutaAST : AstrologianRotation
 		var up = HasNeutralSect;
 		if (up && !_neutralSectWasUp)
 		{
-			_neutralSectStartedAt = DateTime.Now;
+			_neutralSectStartedAt = DateTime.UtcNow;
 		}
 
 		_neutralSectWasUp = up;

@@ -14,7 +14,7 @@ What it models, all of it taken from the code or from the sources the concept ci
   therefore comes around every 120s.
 - Cast window, one mode per rule (see in_window): Solar only, any demi, any time, and the book
   rules ('informed', 'adaptive', 'simple', 'plugin') that decide which demi a charge aims at when
-  other Summoners take phases. The plugin fires in the weave slot ahead of the burst summon when
+  other Summoners take phases. The plugin fires in the first weave slot behind the burst summon when
   alone; with another Summoner in the party its phase book decides (SMN_Reborn, concept 12).
 - The guard: a cast is refused while a Searing Light is running and more than `GUARD_LEAD` seconds
   remain on it - ActionBasicInfo.IsStatusProvided with StatusRefreshGcdCount = 0, the default of
@@ -39,6 +39,9 @@ import smn_phase_potency
 BUFF = 20.0
 RECAST = 120.0
 DEMI_STAND = 15.0
+# How long a demi holds the GCD: the summon and the casts that begin within its 15 s (smn_phase_potency.py). A charge may go
+# out while the demi stands; the primal blocks begin only behind its last GCD.
+DEMI_HOLDS = smn_phase_potency.demi_slots() * smn_phase_potency.GCD
 DEMI_EVERY = 60.0
 GUARD_LEAD = 0.0
 # Two GCDs, the lead of every other status. Only the self-test runs it, as the rule the zero lead is measured against.
@@ -88,7 +91,7 @@ PHASE_POTENCY = {0: _DEMIS['Solar Bahamut'], 1: _DEMIS['Bahamut'], 2: _DEMIS['So
 PRIMAL_POTENCY = {name.lower(): smn_phase_potency.block_potency(block) / smn_phase_potency.block_gcds(block)
                   for name, block in smn_phase_potency.PRIMAL_BLOCKS.items()}
 PRIMAL_ORDER = ('titan', 'garuda', 'ifrit')
-PRIMAL_BLOCK = (DEMI_EVERY - DEMI_STAND) / len(PRIMAL_ORDER)
+PRIMAL_BLOCK = (DEMI_EVERY - DEMI_HOLDS) / len(PRIMAL_ORDER)
 
 
 def primal_block(t, offset):
@@ -97,9 +100,9 @@ def primal_block(t, offset):
     if local < 0:
         return PRIMAL_ORDER[0]
     since = local % DEMI_EVERY
-    if since < DEMI_STAND:
+    if since < DEMI_HOLDS:
         return None
-    return PRIMAL_ORDER[min(len(PRIMAL_ORDER) - 1, int((since - DEMI_STAND) // PRIMAL_BLOCK))]
+    return PRIMAL_ORDER[min(len(PRIMAL_ORDER) - 1, int((since - DEMI_HOLDS) // PRIMAL_BLOCK))]
 
 
 # The block a charge falls back into once every burst phase is held. SMN_Reborn takes Titan, and
@@ -119,7 +122,7 @@ def own_potency(t, offset):
     where to spend a charge of one's own.
     """
     local = t - offset
-    if local >= 0 and local % DEMI_EVERY < DEMI_STAND:
+    if local >= 0 and local % DEMI_EVERY < DEMI_HOLDS:
         return PHASE_POTENCY[int(local // DEMI_EVERY) % 4]
     return PRIMAL_POTENCY[primal_block(t, offset)]
 
@@ -207,9 +210,8 @@ def best_possible(n, burst_share):
 
 # 'plugin_expired' is the broad firing window: with another Summoner every big summon opens it. 'plugin_narrow'
 # is the plugin's rule: Bahamut and Phoenix open it only when somebody else's Searing Light was seen at any
-# time during the own last Solar window (SummonerRotation.BurstPhaseHeldByAnother). Booking that on entering
-# the window, as the phase book does, missed a buff cast a moment later and cost up to ten points in a
-# synchronised pull; observed over the whole window it never falls below the broad rule (self-test).
+# time during the own last Solar window (SummonerRotation.BurstPhaseHeldByAnother). The phase book looks at the
+# whole window as well: every buff goes out behind a summon, so a look on entering it finds none.
 PLUGIN_MODES = ('plugin_kinds', 'plugin_expired', 'plugin_narrow')
 # SummonerRotation.SearingPhaseHeldAfter
 PLUGIN_HELD_AFTER = 2
@@ -291,12 +293,13 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
 
 
     # The book as SummonerRotation keeps it, for the 'plugin' modes: one counter per slot, judged once
-    # per window on entering it - a foreign buff running raises it, none clears it, one's own running
-    # buff leaves the window unjudged. 'plugin' books Bahamut and Phoenix as one slot, as the plugin
-    # does where Solar exists; 'plugin_kinds' books the three kinds apart, as it did before.
+    # per window on leaving it - a foreign buff seen at any time in it raises the counter, even where the own
+    # followed; the own alone leaves the window unjudged; none clears it. 'plugin' books Bahamut and Phoenix as one slot, as
+    # the plugin does where Solar exists; 'plugin_kinds' books the three kinds apart.
     plugin_counts = [dict() for _ in range(n)]
     plugin_instance = [None] * n
-    plugin_booked = [False] * n
+    plugin_seen = [False] * n
+    plugin_own = [False] * n
     # For 'plugin_narrow': was somebody else's buff seen at any time during the own last Solar window.
     solar_held_last = [False] * n
     solar_held_now = [False] * n
@@ -321,7 +324,7 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
             if by_potency:
                 # Weight every instant by the damage actually being produced in it, so the figure
                 # answers "how much of the own damage was buffed" instead of "how many seconds carried a
-                # buff". The two differ by a factor of 2.46 between a Solar second and a primal one.
+                # buff". A Solar second carries about twice what a primal one does.
                 w = own_potency(t, offsets[mine or 0])
             elif burst_only:
                 w = 1.0 if in_burst else 0.0
@@ -458,7 +461,7 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
                             # every phase still free, and that was an addition to the model rather than
                             # the rule being modelled: the rule steps outside a burst phase only
                             # when all of them are held (its point 6). An intermediate block carries
-                            # 632 potency per GCD at best against 947 to 1217 in a burst phase, so
+                            # 632 potency per GCD at best against 811 to 1043 in a burst phase, so
                             # filling a gap is not free just because the charge returns in time.
                             allowed = idx is not None
                         else:
@@ -507,7 +510,7 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
                         # All three burst phases taken every cycle, so the charge goes where this
                         # Summoner's own damage is highest instead - and that is a specific primal
                         # block, not merely "outside a demi". Ifrit carries 632 potency per GCD
-                        # against Titan's 464 and Garuda's 407, so aiming at the strongest one is
+                        # against Titan's 560 and Garuda's 407, so aiming at the strongest one is
                         # the difference between spending the charge well and spending it anywhere.
                         allowed = primal_block(t, offsets[i]) == STRONGEST_BLOCK
                 elif mine_mode in PLUGIN_MODES:
@@ -573,26 +576,23 @@ def simulate(n, mode, drift, fight=None, window=None, dropout=None, burst_share=
                 solar_held_now[i] = True
                 solar_held_last[i] = True
 
-        # The plugin judges a window on entering it, after its own summon, so a charge cast in the
-        # slot ahead of that summon - anybody's - is already running when it looks.
         for i in range(n):
             if per[i] not in PLUGIN_MODES:
                 continue
             idx = demi_index(t, offsets[i])
             instance = int((t - offsets[i]) // DEMI_EVERY) if idx is not None else None
             if instance != plugin_instance[i]:
+                left = plugin_instance[i]
+                if left is not None and (plugin_seen[i] or not plugin_own[i]):
+                    slot = plugin_slot(left % 4, per[i])
+                    plugin_counts[i][slot] = plugin_counts[i].get(slot, 0) + 1 if plugin_seen[i] else 0
                 plugin_instance[i] = instance
-                plugin_booked[i] = False
-            if idx is None or plugin_booked[i]:
-                continue
-            if buff_until > t and buff_owner == i:
-                continue
-            plugin_booked[i] = True
-            slot = plugin_slot(idx, per[i])
-            if buff_until > t:
-                plugin_counts[i][slot] = plugin_counts[i].get(slot, 0) + 1
-            else:
-                plugin_counts[i][slot] = 0
+                plugin_seen[i] = plugin_own[i] = False
+            if idx is not None and buff_until > t:
+                if buff_owner == i:
+                    plugin_own[i] = True
+                else:
+                    plugin_seen[i] = True
 
         t += STEP
 

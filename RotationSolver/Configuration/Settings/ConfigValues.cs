@@ -34,9 +34,15 @@ internal static class ConfigValues
 		_ => ToJson(value),
 	};
 
-	public static bool TryParse(ConfigSetting setting, string text, out object? value, out string error)
+	public static bool TryParse(ConfigSetting setting, string? text, out object? value, out string error)
 	{
 		value = null;
+		if (text == null)
+		{
+			error = "No value was given.";
+			return false;
+		}
+
 		error = string.Empty;
 		var type = Nullable.GetUnderlyingType(setting.ValueType) ?? setting.ValueType;
 		var trimmed = text.Trim();

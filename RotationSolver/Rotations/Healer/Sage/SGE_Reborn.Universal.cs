@@ -4,11 +4,24 @@ namespace RotationSolver.Rotations.Healer.Sage;
 
 public sealed partial class SGE_Reborn : SageRotation
 {
-	/// <summary>A raise is pending with Swiftcast up for it, so no GCD method spends the cast - only while the raise takes
-	/// the running Swiftcast; otherwise the next spell spends it, and it does not run out unused (A504).</summary>
-	private bool SwiftRaisePending =>
-		(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) && SwiftLogic && MergedStatus.HasFlag(AutoStatus.Raise)
-		&& RunningSwiftGoesToRaise;
+	protected override bool ProtectiveAbility(IAction nextGCD, out IAction? act)
+	{
+		// Into a learned series also outside the area-defence flag, where Kerachole is not asked either: most series are
+		// instant attacks without a cast, and the barrier forms anew after each hit (concept 08, A468).
+		if (PanhaimaOnSeries && HitSeriesHitsLeft > 0 && PanhaimaPvE.CanUse(out act)
+			&& HitSeries.CallsForPartyHeal(out var why))
+		{
+			DefenseTrace.Decision($"Panhaima into a hit series, {why}", act);
+			return true;
+		}
+
+		return base.ProtectiveAbility(nextGCD, out act);
+	}
+
+	protected override bool BurstMedicineWindow => GroupBurstWindow;
+
+	/// <summary>No GCD method spends the Swiftcast kept for a raise, while the option for it is on.</summary>
+	private bool SwiftRaisePending => SwiftLogic && RunningSwiftKeptForRaise;
 
 	// Whom the barrier goes on while the aim is the pull upkeep or a pause in the fight; default leaves it to the
 	// action's own targeting.

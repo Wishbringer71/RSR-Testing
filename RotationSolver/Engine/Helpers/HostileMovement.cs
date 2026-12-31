@@ -63,7 +63,7 @@ internal static class HostileMovement
 	/// <summary>Takes the positions of this update's enemies, and when each came into combat.</summary>
 	internal static void Update(List<IBattleChara> hostiles)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var window = Window;
 		var start = now - window;
 		_present.Clear();
@@ -140,7 +140,7 @@ internal static class HostileMovement
 	/// </summary>
 	internal static void TrackIdle(List<IBattleChara> figures)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (now > _idleAskedUntil)
 		{
 			_idleTracks.Clear();
@@ -192,7 +192,7 @@ internal static class HostileMovement
 	/// </summary>
 	internal static float IdleArrival(Vector3 centre, float radius, bool healsToo, out bool inside, out float gap)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var window = Window;
 		_idleAskedUntil = now + window;
 		inside = false;
@@ -243,7 +243,7 @@ internal static class HostileMovement
 	/// </summary>
 	internal static bool IdleWalkedIn(Vector3 centre, float radius, bool healsToo, out float walked)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var start = now - Window;
 		var middle = start + (now - start).Divide(2);
 		foreach (var (id, track) in _idleTracks)
@@ -308,7 +308,7 @@ internal static class HostileMovement
 	/// </summary>
 	internal static bool AreaHolds(Vector3 centre, float radius, List<IBattleChara> hostiles)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var start = now - Window;
 		var pullsEveryEnemy = PullsEveryEnemy;
 		var stayed = false;
@@ -380,7 +380,7 @@ internal static class HostileMovement
 				return;
 			}
 
-			var now = DateTime.Now;
+			var now = DateTime.UtcNow;
 			var laid = new LaidArea(name, centre, radius, duration, now);
 			foreach (var enemy in hostiles)
 			{

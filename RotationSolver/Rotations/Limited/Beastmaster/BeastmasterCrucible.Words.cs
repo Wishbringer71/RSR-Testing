@@ -36,13 +36,13 @@ public partial class BeastmasterRotation
 
 	/// <summary>A bonus of the score, as the client names it.</summary>
 	private static Phrase BonusWords(CrucibleBoard.ScoreBonus bonus)
-		=> Phrase.Raw(Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMScoreBonus>()?.GetRowOrDefault((uint)bonus)?.Unknown0.ExtractText()
+		=> Phrase.Raw(Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMScoreBonus>()?.GetRowOrDefault((uint)bonus)?.Unknown0.ToString()
 			is { Length: > 0 } name ? name : bonus.ToString());
 
 	/// <summary>A weakness of the Crucible, as the client names it.</summary>
 	private static Phrase ElementWords(uint element)
 		=> Phrase.Named(CrucibleBoard.ElementName(element),
-			Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMElement>()?.GetRowOrDefault(element)?.Unknown0.ExtractText().Trim()
+			Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMElement>()?.GetRowOrDefault(element)?.Unknown0.ToString().Trim()
 				is { Length: > 0 } name ? name : CrucibleBoard.ElementName(element));
 
 	/// <summary>An item or a piece of gear an effect text names in English; as it stands where the text names no single one.</summary>
@@ -80,9 +80,9 @@ public partial class BeastmasterRotation
 		{
 			foreach (var row in sheet)
 			{
-				if (string.Equals(row.Name.ExtractText(), english, StringComparison.OrdinalIgnoreCase))
+				if (string.Equals(row.Name.ToString(), english, StringComparison.OrdinalIgnoreCase))
 				{
-					words = Phrase.Named(english, Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>()?.GetRowOrDefault(row.RowId)?.Name.ExtractText()
+					words = Phrase.Named(english, Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>()?.GetRowOrDefault(row.RowId)?.Name.ToString()
 						is { Length: > 0 } name ? name : english);
 					break;
 				}

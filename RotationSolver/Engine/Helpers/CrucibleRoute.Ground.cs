@@ -76,7 +76,7 @@ internal static partial class CrucibleRoute
 		var none = (board, (Vector2?[]?)null, 0f);
 		try
 		{
-			var bg = Svc.Data.GetExcelSheet<TerritoryType>().GetRowOrDefault(Svc.ClientState.TerritoryType)?.Bg.ExtractText() ?? string.Empty;
+			var bg = Svc.Data.GetExcelSheet<TerritoryType>().GetRowOrDefault(Svc.ClientState.TerritoryType)?.Bg.ToString() ?? string.Empty;
 			var level = bg.IndexOf("/level/", StringComparison.Ordinal);
 			if (level < 0 || Svc.Data.GetFile<LgbFile>($"bg/{bg[..level]}/level/planmap.lgb") is not { } file)
 			{

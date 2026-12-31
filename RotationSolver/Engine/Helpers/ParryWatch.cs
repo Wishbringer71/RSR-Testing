@@ -70,7 +70,7 @@ internal static class ParryWatch
 	internal static void Update(List<IBattleChara> hostiles)
 	{
 		_parrying.Clear();
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		foreach (var enemy in hostiles)
 		{
 			if (!enemy.HasStatus(false, StatusID.DirectionalParry))
@@ -138,7 +138,7 @@ internal static class ParryWatch
 			return;
 		}
 
-		if (amount == 0 || state.Since == default || (DateTime.Now - state.Since).TotalSeconds < DataCenter.DefaultGCDTotal
+		if (amount == 0 || state.Since == default || (DateTime.UtcNow - state.Since).TotalSeconds < DataCenter.DefaultGCDTotal
 			|| ++state.FullHits < RefutingHits)
 		{
 			return;

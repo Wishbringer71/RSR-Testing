@@ -25,6 +25,8 @@ internal class NextActionWindow : Window
 	public NextActionWindow()
 		: base(nameof(NextActionWindow), BaseFlags)
 	{
+		// Escape belongs to the game, not to a display that is meant to stay (A1597).
+		RespectCloseHotkey = false;
 	}
 
 	public override void PreDraw()

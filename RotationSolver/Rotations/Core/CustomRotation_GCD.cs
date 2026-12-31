@@ -8,7 +8,7 @@ public partial class CustomRotation
 	/// Whether the player is currently doing nothing (and healing).
 	/// </summary>
 	public static bool HealingWhileDoingNothing =>
-		_nextTimeToHeal + TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal) > DateTime.Now;
+		_nextTimeToHeal + TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal) > DateTime.UtcNow;
 
 	private static DateTime _nextTimeToHeal = DateTime.MinValue;
 	private static readonly Random _random = new();
@@ -193,6 +193,13 @@ public partial class CustomRotation
 				return act;
 			}
 
+			// Between chained 2-s heals no ability window opens; there Swiftcast goes ahead of the next heal, as in a weave
+			// window (concept 11, "Zwischen verketteten Heilzaubern", A1628).
+			if (SwiftcastBeforeGcd(out act))
+			{
+				return act;
+			}
+
 			if (DataCenter.CommandStatus.HasFlag(AutoStatus.HealAreaSpell))
 			{
 				IBaseAction.AllEmpty = true;
@@ -352,15 +359,15 @@ public partial class CustomRotation
 
 			if (Service.Config.HealWhenNothingTodo && InCombat)
 			{
-				if (DateTime.Now - _nextTimeToHeal > TimeSpan.FromSeconds(1))
+				if (DateTime.UtcNow - _nextTimeToHeal > TimeSpan.FromSeconds(1))
 				{
 					var min = Service.Config.HealWhenNothingTodoDelay.X;
 					var max = Service.Config.HealWhenNothingTodoDelay.Y;
-					_nextTimeToHeal = DateTime.Now + TimeSpan.FromSeconds((_random.NextDouble() * (max - min)) + min);
+					_nextTimeToHeal = DateTime.UtcNow + TimeSpan.FromSeconds((_random.NextDouble() * (max - min)) + min);
 				}
-				else if (_nextTimeToHeal < DateTime.Now)
+				else if (_nextTimeToHeal < DateTime.UtcNow)
 				{
-					_nextTimeToHeal = DateTime.Now;
+					_nextTimeToHeal = DateTime.UtcNow;
 
 					// A healing threshold, so it reads the health heading for the moment the heal lands, as "Heal ahead of
 					// incoming damage" states for every one - and so does the spread weighed with it, as in the area
@@ -449,18 +456,7 @@ public partial class CustomRotation
 			return true;
 		}
 
-		// The two "only healer" modes are the two others plus "the other healers are dead"; the plain one inherits
-		// the Swiftcast reservation of HardCastNormal - every mode's text starts "Raise while Swiftcast is on cooldown".
-		var mayHardCast = Service.Config.HardCastRaiseType switch
-		{
-			HardCastRaiseType.HardCastNormal => !SwiftcastComingForRaise,
-			HardCastRaiseType.HardCastSwiftCooldown => HardCastBeatsWaitingForSwiftcast,
-			HardCastRaiseType.HardCastOnlyHealer => !SwiftcastComingForRaise && !AnyOtherLivingRaiser(),
-			HardCastRaiseType.HardCastOnlyHealerSwiftCooldown => HardCastBeatsWaitingForSwiftcast && !AnyOtherLivingRaiser(),
-			_ => false,
-		};
-
-		if (mayHardCast && RaiseSpell(out act, true))
+		if (MayHardCastRaise && RaiseSpell(out act, true))
 		{
 			return true;
 		}
@@ -526,8 +522,10 @@ public partial class CustomRotation
 					return true;
 				}
 
-				if (RaiseGCD(out act))
+				var castable = RaiseGCD(out var raise);
+				if (castable)
 				{
+					act = raise;
 					if (HasSwift || IsLastAction(ActionID.SwiftcastPvE))
 					{
 						if (RunningSwiftGoesToRaise)
@@ -540,19 +538,18 @@ public partial class CustomRotation
 						act = null;
 						return false;
 					}
+				}
 
-					// Only once no ability fits before the GCD any more (concept 11, "Im späten Webfenster, nicht im ersten"): named earlier, Swiftcast
-					// would be the next GCD for every ability that reads it, and go in the first weave window instead of the late
-					// one kept for it. Upstream names it from the death on, having no such window.
-					if (Service.Config.RaisePlayerBySwift && !SwiftcastPvE.Cooldown.IsCoolingDown && WeaponRemain <= ActionHelper.AbilityClipWindow && SwiftcastPvE.CanUse(out act))
-					{
-						return true;
-					}
+				// Also while a cast could not start - walking, a hit that lands first -: with Swiftcast the raise has none (A1628).
+				if (SwiftcastBeforeGcd(out act))
+				{
+					return true;
+				}
 
-					if (mustUse && !IsMoving)
-					{
-						return true;
-					}
+				act = raise;
+				if (castable && mustUse && !IsMoving)
+				{
+					return true;
 				}
 			}
 

@@ -39,7 +39,9 @@ public partial class SummonerRotation
 		: InSolarBahamut ? SearingPhase.Solar
 		: SearingPhase.None;
 
-	private bool _searingPhaseBooked;
+	// Whether another's Searing Light, and whether the own, has stood in the phase that runs.
+	private bool _searingPhaseForeign;
+	private bool _searingPhaseOwn;
 
 	private bool _inBurstWindow;
 
