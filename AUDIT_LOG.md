@@ -45220,6 +45220,17 @@ sagt das Gegenteil: Aktionen mit kürzerer Abklingzeit gehen weiter. Mit Vorlauf
 
 *Prüfgrad:* statisch, Build, Prüfskripte. Konzept 03, „K1, erster Schritt – Grundlagen“; Konzept 14, „Alle Jobs: warten auf eine Aktion, die RSR nicht drückt“.
 
+### A1674 · Klassensuche zu den Befunden aus A1672: kein weiterer Defekt (31.12.2026)
+
+*Umfang:* C#-Stand 22c5ec76d. Je Befund aus A1672 die gleichen Stellen gesucht:
+- *Merker, der eine Pause überdauert:* alle Felder für Zeit, Zahl und Zustand, die der Diff seit 7.5.8.33+wsh1 hinzufügt, mit ihren Schreibstellen. Jedes wird mit Kampf, Wirken, Status oder Phase zurückgesetzt, oder es ist eine Uhrzeit, die von selbst abläuft.
+- *Ereignis ohne Blick auf das Ziel:* die beiden Meldungen an den Tankwechsel. Geteiltes Leid geht nur nach einem Plan, der seinen Empfänger führt; die Herausforderung fragt seit A1672 nach dem Ziel.
+- *Abfrage ohne die Freigabe der letzten Ladung:* jedes `CanUse(out _)` in den Rotationen des Forks. Wo die Rotation mit Freigabe drückt, fragt sie auch mit Freigabe, oder die Aktion hat eine Ladung.
+- *Warten auf einen zurückgehaltenen Verstärker:* A1673.
+
+*Plateau:* Diese Runde brachte keinen Befund hoher oder mittlerer Schwere.
+*Prüfgrad:* statisch, vom Autor der Behebungen gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
