@@ -468,6 +468,23 @@ Concept 03, "Tödlicher Zähler" (A990): what RSR's moves through BossMod share 
 | SetForMove(string, ReadOnlySpan\<(string Name, string Value)\>) | Sets the given BossMod AI settings temporarily under RSR's name and remembers each accepted one for giving back. False when any was refused, which is traced; the accepted ones stay set. | beschrieben |
 | TakeAi(string, ReadOnlySpan\<(string Name, string Value)\>, ReadOnlySpan\<(string Name, string Value)\>) | Switches BossMod's AI on for move with these settings; ends the hold of another RSR move first, and for a move that holds it already changes only the settings. | beschrieben |
 
+## BossModOrder
+
+Concept 03, "BossModReborns Reihenfolge und Sperren" (A1702): the rank BossModReborn's module gives each enemy, read into DataCenter.BMRTargets. Among the enemies an action reaches the highest rank goes first; the lowest, which it calls likely to wipe the party, is no target of any attack. (beschrieben)
+
+[BossModOrder.cs](../../RotationSolver/Engine/Helpers/BossModOrder.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Bars(IBattleChara) | Where the rank only holds BossModReborn's own automation back, or RSR judges the enemy itself, it orders but does not bar. | beschrieben |
+| HighestRanked(IEnumerable\<IBattleChara\>, bool) | The candidates with the highest rank, one the module does not name counting as 0; the same candidates when the order does not apply or all rank alike. spreading: a damage over time being spread takes every rank above 0 as 0. | beschrieben |
+| IsForbidden(IBattleChara) | Whether the module's rank bars every attack on this enemy now. | beschrieben |
+| RankOf(IBattleChara, bool) | The rank BossModReborn's module gives this enemy, 0 when it names none; with spreading, a rank above 0 counts as 0. | beschrieben |
+| ShouldBeInterrupted(IBattleChara) | Whether BossModReborn's module says to interrupt this enemy's cast. No setting is read here. | beschrieben |
+| ShouldBeStunned(IBattleChara) | Whether BossModReborn's module says to stun this enemy's cast. No setting is read here. | beschrieben |
+| Trace(int) | Writes to the trace which forbidden enemies are free again or gone, and which enemies go first with which rank (highest), each only when it changes. | beschrieben |
+| Update(List\<IBattleChara\>) | Works out the forbidden enemies from the last reading and writes every change to the trace; called once per target update, before the lists of targets are built. all holds every targetable battle character. | beschrieben |
+
 ## BurstClock
 
 Concept 03, "Der Burst des Jobs als Uhr" (A885): when the rotation's own burst begins, read from its asks for the burst medicine - every rotation asks for the tincture in its burst, so the asks are the one job-independent signal of it. For a buff of gap seconds a burst begins with an ask after a gap longer than that: what lasts that long no longer covers the asks before. The cadence is the median gap between two beginnings in the same fight, per job over the session. The asks are kept once, as windows of asks no more than a GCD apart, per fight of this job's session; each clock reads its beginnings from them when an ask opened a new window, so a clock made late misses nothing. (1× bestätigt)
@@ -2239,6 +2256,7 @@ What a stun on each enemy still does, as the fight has shown it: how often a stu
 | StunLeft(IBattleChara) | How long until enemy moves again: the stun in its status list, or one that hit it and is not listed yet, with the time it takes to land and the length the halving gives it. | 1× bestätigt |
 | StunLeftBy(IBattleChara, uint, uint) | As StunLeft, but only a stun that first or second put on. Seconds. | 1× bestätigt |
 | StunSecondsLeft(IBattleChara, float) | How long the stuns enemy still takes would hold it in sum, the next one at the length the halving gives it. Seconds; zero when none can land any more. | 1× bestätigt |
+| TakesStun(IBattleChara) | Whether a stun is worth a try on enemy: one can still land, and it is no boss - or one whose cast BossModReborn's module says to stun (concept 08, "Ausgeschlossen", A1702). True for such an enemy. | beschrieben |
 | Update() | Watches stuns in flight until they land, and forgets everything once the fight is over. Called once per framework cycle. | 1× bestätigt |
 
 ## StunWatch.Flight

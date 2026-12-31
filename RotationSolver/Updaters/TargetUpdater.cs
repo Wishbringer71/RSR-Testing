@@ -173,6 +173,7 @@ internal static partial class TargetUpdater
 		CollectTargets(DataCenter.SpikedHostiles, _interruptQualified, ObjectHelper.CanInterrupt);
 		FillReady(DataCenter.InterruptCandidates, _interruptQualified, _interruptDelay.Delay(_interruptQualified.Count > 0),
 			caster => caster.TotalCastTime - caster.CurrentCastTime <= DataCenter.DefaultGCDTotal);
+		NamedInterruptsFirst(DataCenter.InterruptCandidates);
 		DataCenter.InterruptTarget = DataCenter.InterruptCandidates.Count > 0 ? DataCenter.InterruptCandidates[0] : null;
 
 		if (DataCenter.IsInOccultCrescentOp && Service.Config.ElementalWeaknessTracking)
@@ -210,6 +211,7 @@ internal static partial class TargetUpdater
 		// Concept 03, "Tötungsregeln" (A588): which enemies a kill rule holds back, from every battle character - a held
 		// one leaves the list below, so the rules cannot read it.
 		KillOrder.Update(allTargets);
+		BossModOrder.Update(allTargets);
 		// Concept 23, "Tiefe Gewölbe: Gegnerkontrolle" (A836): the party and the enemies it fights, before a sleeper is
 		// held back.
 		DeepDungeonCrowd.Update(allTargets);
@@ -255,7 +257,7 @@ internal static partial class TargetUpdater
 							continue;
 						}
 
-						if (member.IsGuardedZuEgg() || KillOrder.IsHeld(member))
+						if (member.IsHeldBack())
 						{
 							continue;
 						}

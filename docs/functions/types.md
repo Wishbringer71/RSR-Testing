@@ -124,6 +124,7 @@
 | BMRPlanUpdater | A planned action leaves the queue with its window (concept 03, "Eine geplante Aktion von BossMod verfällt mit ihrem Plan"). | [Updaters](Updaters.md#bmrplanupdater) |
 | BMRPreferredKinship | A familiar's kinship, as BossModReborn's number, that is recommended against a Crucible opponent, with the reason to show. | [Engine.Data](Engine.Data.md#bmrpreferredkinship) |
 | DataCenter.BmrRaidwideCast | One enemy cast a BossModReborn raidwide prediction came with (A301). | [Engine.State](Engine.State.md#datacenterbmrraidwidecast) |
+| DataCenter.BmrTarget | One enemy: its rank (above 0 first, 0 as any, -1 to -3 only when no other is in reach, -4 never) and whether its cast is to be interrupted or stunned. | [Engine.State](Engine.State.md#datacenterbmrtarget) |
 | BMRTimeline\_IPCSubscriber | What BossModReborn sends as lists since 7.5.8.40 (concept 08, "Die ganze Trefferliste"). | [Integrations.IPC](Integrations.IPC.md#bmrtimeline_ipcsubscriber) |
 | BMRZones\_Reflection | BossModReborn's forbidden zones with their activation, read from its hints object (concept 03, "Bewegungssperre beim Wirken und die KI von BossMod", A652). | [Integrations.IPC](Integrations.IPC.md#bmrzones_reflection) |
 | GameData:BNpcNameGetter | Turns the BNpcName sheet into the members of the NPCName enum, named after the singular name; the XML comment holds only the row id. | [GameData.Getters](GameData.Getters.md#gamedatabnpcnamegetter) |
@@ -131,6 +132,7 @@
 | BossModActions | Concept 13, "Flächenanzeige: eine richtige Anzeige je Wirken" (A1479): the actions the running BossMod module knows. | [Engine.Helpers](Engine.Helpers.md#bossmodactions) |
 | BossModIpc | Concept 03, "Bewegungssperre beim Wirken und die KI von BossMod", interface under a new name (A1593): BossModReborn renames every function after 7.5.8.39 from … | [Integrations.IPC](Integrations.IPC.md#bossmodipc) |
 | BossModMove | Concept 03, "Tödlicher Zähler" (A990): what RSR's moves through BossMod share - the move into a positional's side ( PositionalMove) and the move to end a death … | [Engine.Helpers](Engine.Helpers.md#bossmodmove) |
+| BossModOrder | Concept 03, "BossModReborns Reihenfolge und Sperren" (A1702): the rank BossModReborn's module gives each enemy, read into DataCenter.BMRTargets. | [Engine.Helpers](Engine.Helpers.md#bossmodorder) |
 | BossModUpdater | Reads BossModReborn's predicted hits into DataCenter.BMRHits (concept 08, "Die ganze Trefferliste"). | [Updaters](Updaters.md#bossmodupdater) |
 | BozjaReborn | Rotation "Bozja Reborn", a BozjaRotation. | [Rotations.Duties](Rotations.Duties.md#bozjareborn) |
 | BozjaRotation | Serves as the empty base class of the duty rotations for the Bozjan Southern Front, Delubrum Reginae and Zadnor; it adds nothing to DutyRotation but those … | [Rotations.Duties](Rotations.Duties.md#bozjarotation) |
@@ -788,6 +790,7 @@
 | TankbusterTable | Learns what each tankbuster does unmitigated - all hits of one cast on one tank and their span - and forecasts its share on a target now. | [Engine.Helpers](Engine.Helpers.md#tankbustertable) |
 | BST\_Reborn.TankSwapMode | One of Thresholds, Dynamic. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#bst_reborntankswapmode) |
 | TankSwapWatch | What the fight shows about a tank swap after a tankbuster on the player: whether a repeat of that buster would kill him, and which other tank in the party … | [Engine.Helpers](Engine.Helpers.md#tankswapwatch) |
+| BMRTimeline\_IPCSubscriber.Target | One enemy of Hints.GetTargets, the fields RSR reads (concept 03, "BossModReborns Reihenfolge und Sperren"). | [Integrations.IPC](Integrations.IPC.md#bmrtimeline_ipcsubscribertarget) |
 | TargetFilter | The filter for target. | [Engine.Helpers](Engine.Helpers.md#targetfilter) |
 | TargetHelper | Target helper to get calculated targets within range with additional caching within a data refresh interval. | [Engine.Helpers](Engine.Helpers.md#targethelper) |
 | NextActionWindow.TargetHint | Target of the next action as shown under its icon: the figure, its name, and whether it is the player himself or already the game's current target. | [UI.Windows](UI.Windows.md#nextactionwindowtargethint) |

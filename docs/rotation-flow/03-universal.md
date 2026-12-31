@@ -3543,9 +3543,8 @@ bei Gegnern, die gemeinsam fallen sollen, dazu Rücklage, Strom, Fenster und Weg
 nur mit dem Grund – die Regel hält ihn nicht mehr, oder er ist gefallen –, frühestens einen GCD nach der Zeile des
 Zurückhaltens. Ein Halt, der kürzer als ein GCD dauert, steht so mit seiner Freigabe einen GCD später in der Spur.
 
-*Verworfen:* (a) BossModReborns Zielvorrang übernehmen: BossModReborn gibt ihn über keine IPC heraus
-(`IPCProvider.cs`, 27be42256: nur Hinweise zu Zaubern, Flächen, Wegen, keine Gegner-Prioritäten), und eine Regel ohne
-Weg ohne BossModReborn wäre keine. (b) Die Rücklage als feste Spanne der LP (Daedalus, BossModReborn): ohne Bezug zum
+*Verworfen:* (a) Statt eigener Regeln nur BossModReborns Rang nehmen („BossModReborns Reihenfolge und Sperren“): Er kennt weder das
+Fenster des Überlebenden noch deinen Schaden, und ohne Modul gäbe es keine Regel. (b) Die Rücklage als feste Spanne der LP (Daedalus, BossModReborn): ohne Bezug zum
 Fenster und zum eigenen Schaden. (c) Eine Gruppe nur über die Zielart „das vollere zuerst" ordnen: Flächen träfen beide
 weiter, und das zurückgehaltene Mitglied fiele mit ihnen. (d) Der Strom als Summe über die angreifbaren Mitglieder: Beim
 ersten Zurückhalten fiele er auf den Verlust des anderen, das bis dahin nicht geschlagen wurde, die Rücklage auf null,
@@ -3589,6 +3588,75 @@ Die Rücklage ist W/2 des Höchstwerts; der Überlebende liegt dann auch bei ein
 wahren Strom noch innerhalb von W. Dass sich ein Fit über 30 s durch einen Burst nicht verdoppelt, ist ein Schluss aus
 der Fensterlänge, nicht gemessen. Preis: ein früherer Halt, der den Kampf um wenige Sekunden verlängert.
 
+### BossModReborns Reihenfolge und Sperren
+
+**Was gilt (A1702).** Läuft ein Kampfmodul von BossModReborn (ab 7.5.8.40, `Hints.GetTargets`), nennt es zu jedem Gegner eine Rangzahl. RSR nutzt sie
+zweifach, in PvE, für jeden Job und jede Rolle:
+- *Reihenfolge:* Unter den Gegnern, die eine Aktion erreicht, wählt RSR nur noch unter denen mit dem höchsten Rang; dort entscheidet wie sonst die
+  Zielart. Ein Gegner, den das Modul nicht nennt, hat Rang 0. Weil nur zwischen erreichbaren Gegnern verglichen wird, steht RSR deshalb nie still:
+  Ist der niedrigste Rang der einzige in Reichweite, greift RSR ihn an.
+- *Sperre:* Rang −4 heißt bei BossModReborn „attacking this enemy will probably lead to a wipe“. Ein solcher Gegner ist kein Ziel, keine Fläche
+  trifft ihn, und steht er im Ziel, ruht dein Auto-Angriff, bis die Sperre fällt.
+
+| Rang | Bedeutung bei BossModReborn | Was RSR daraus macht |
+|---|---|---|
+| 1 und höher | zuerst: Adds vor dem Boss, unter ihnen nach Dringlichkeit | geht vor |
+| 0 | im Kampf mit dir oder der Gruppe | wie jeder |
+| −1 | stirbt schon am Treffer, der unterwegs ist, oder bringt nichts | nur, wenn sonst keiner erreichbar ist |
+| −2 | nimmt keinen Schaden; steht über 12 Yalm höher oder tiefer; gehört zu einer fremden FATE | ebenso |
+| −3 | kämpft nicht oder gegen eine fremde Gruppe; in wenigen Kämpfen der falsche Gegner für deine Rolle | ebenso |
+| −4 | Treffer schadet der Gruppe | nie, solange der Rang gilt |
+
+*Im Kampf:*
+- Leviathan (Extrem): Sahagin und Boss stehen zugleich im Feld, und der Boss wirft Schüsse zurück (Veil of the Whorl 478, „Reflecting damage dealt by
+  ranged attacks“). Ein Barde mit der Zielart „meiste LP“ schösse auf den Boss; mit der Reihenfolge fällt zuerst der Sahagin.
+- Be Gu (Pharos Sirius, schwer) wirkt Shocking Counter: Wer schlägt, wird getroffen. RSR hält an, bis der Zustand weg ist, auch den Auto-Angriff.
+- Shinryu (Extrem, Unreal): Die Reiryu müssen voll geheilt werden. Ohne Sperre griffe RSR sie an, und die Heiler heilten dagegen.
+- Suzaku (Extrem): Die Vögel sollen außerhalb der Flächen fallen, die ihre Federn legen („Kill birds outside of AOEs!“). RSR schlägt einen Vogel erst,
+  wenn er draußen steht.
+
+*Wer vorgeht:* die Stopp-Markierung, dann RSRs eigene Gegner mit Vorrang (Regel 1, die Zeitregel aus 3, Beutegegner), dann diese Reihenfolge, dann
+die Zielart. Ein ausgesprochener Befehl für eine Zielart übergeht die Reihenfolge, nicht die Sperre. Beim Verteilen eines Schadens über Zeit
+zählen Ränge über 0 wie 0: Der Boss lebt am längsten, und sein DoT soll nicht warten, bis die Adds liegen.
+
+*Wo die Sperre nicht gilt* (der Rang ordnet dort weiter, er sperrt nicht):
+- *Kämpfe einer Quest:* Dort hält BossModReborn mit −4 nur seine eigene Automatik zurück (Naadam, The Rematch, Uldah's Most Wanted und andere). RSR
+  stünde still, obwohl Schaden gebraucht wird.
+- *Trainingspuppen:* In der Halle der Neulinge trägt jede Puppe −4, weil die Automatik dort eine Übung vorführt.
+- *Gegner mit Directional Parry:* Welche Seite pariert, misst RSR selbst und lässt den Gegner nur aus, wo ein anderer steht („Gegner, die deine Seite
+  pariert“).
+Im Crucible gilt beides nicht: Dort ordnen die gemessene Gefahr und die Tötungsregeln der Bretter (Konzept 21, K12), die aus denselben Modulen stammen
+und dazu den eigenen Schaden kennen.
+
+*Ohne BossModReborn*, ohne Modul oder mit einer älteren Fassung wählt RSR nach Zielart und eigenen Regeln.
+
+*Geprüft (BossModReborn 7.5.8.40, 4be471545 vom 31.12.2026, Werkzeugquelle):* Rund 600 Moduldateien aller Erweiterungen setzen Ränge. Alle Stellen mit
+−4 sind einzeln gelesen. Außerhalb von Quests, Puppen und Crucible steht hinter jeder ein Schaden für die Gruppe oder ein Gegner, den dein Angriff nicht
+erreicht. Zwei hängen an der Aufgabenverteilung im Fatal (Garudas Federn, Ifrits Nägel im UWU); der Boss bleibt dort angreifbar.
+
+*Einstellung* „Follow BossModReborn's target order“, ab Werk an, weil Adds, die zu spät fallen, und Gegner, die niemand treffen darf, die Gruppe töten;
+aus gilt weder Reihenfolge noch Sperre.
+
+*Spur:* „bossmod order: … first (rank n)“ bei jedem Wechsel der vorderen Gegner, „bossmod order: X forbidden“, „… free again“ und, ist er tot oder fort, „… gone“ je Sperre.
+
+*Kosten:* Lesen der Liste je Aktualisierung 5 µs bei einem Gegner, 19 µs bei zwölf (gemessen 31.12.2026, .NET 10), nur solange ein Modul läuft.
+
+*Optionen im Kampf:*
+- (0) Nichts übernehmen: Die Zielart entscheidet. „Meiste LP“ lässt Adds stehen, „wenigste LP“ greift Gegner an, die leben müssen.
+- (A) Gebaut: Reihenfolge weich, Sperre hart. *Stärken:* jeder Kampf mit Modul, ohne eigene Liste. *Schwächen:* gilt nur mit Modul; ein Fehler darin
+  lenkt RSR um. *Chancen:* Neue Kämpfe kommen mit BossModReborns Modulen. *Bedrohungen:* eine Sperre, die nur seine Automatik meint – ausgenommen,
+  wo gefunden, und jede steht in der Spur.
+- (B) Auch −1 bis −3 sperren: Ein Boss, den gerade eine andere Gruppe hält, trägt −3; RSR stünde still.
+- (C) Nur sperren, nicht ordnen: ließe den häufigeren Fall liegen, das Add, das zuerst fallen muss.
+Es überwiegt (A).
+
+*Gegenthese 1 – RSR verlässt mit einem Tank den Boss:* Ein Tank schlägt das Add in seiner Reichweite. Seine Bedrohung am Boss trägt die Haltung, und
+eine Fläche trifft beide; wo eine Rolle beim Boss bleiben soll, setzen die Module den Rang nach Rolle (Leviathan).
+*Gegenthese 2 – Der Burst geht in ein Add:* Das Add liegt schneller, und dafür nennt das Modul es zuerst. Preis: Wo der Boss mehr gebracht hätte, fehlt
+Schaden am Boss, nicht Sicherheit.
+*Gegenthese 3 (ausgeliefert, und nichts ändert sich):* In Kämpfen ohne Adds und ohne Modul ändert sich nichts. Es ändert sich, wo mehrere Gegner in
+Reichweite stehen und ihr Rang verschieden ist.
+
 ## Unterbrechen, Betäuben, Provozieren: welcher Gegner
 
 *Was gilt (A612):*
@@ -3602,6 +3670,11 @@ der Fensterlänge, nicht gemessen. Preis: ein früherer Halt, der den Kampf um w
   Kegel, ein Ring, eine kleine Fläche und ein kurzes Wirken, solange mehr davon übrig ist als die Laufzeit des Drucks
   (`ObjectHelper.CanStillBeStopped`), bei einer Betäubung dazu die Zeit, bis sie greift (Konzept 08, „Wann eine Kontrolle greift“). Stolperfalle geht dabei nur auf einen Nicht-Boss, den eine Betäubung noch trifft;
   das unterbrechbare Wirken eines Bosses stoppen Zwischenruf, Haarscharfer Schuss und die übrigen echten Unterbrecher.
+- **BossModReborn nennt, was sonst erst der erste Treffer lehrt (A1702).** Sagt sein Modul, dass ein Wirken zu betäuben ist
+  (`ShouldBeStunned`), stoppt RSR es wie ein bekannt schädliches, auch wenn es weder unterbrechbar ist noch je gesehen wurde, und auch bei einem Boss:
+  Teratotaur (Qarn) legt mit Mortal Ray Doom, und eine Betäubung bricht es ab (Konzept 08, „Erkennung“). Wirken zwei Gegner zugleich unterbrechbar, geht der vor, dessen Wirken das Modul
+  zu unterbrechen nennt (`ShouldBeInterrupted`): Zwischenruf ist erst nach 30 s wieder bereit. Eine Unterbrechung, die RSR sonst ausließe, bringt
+  diese Meldung nicht, weil RSR jedes unterbrechbare Wirken eines kämpfenden Gegners schon stoppt.
 - **Das Ziel wählt jede Aktion selbst.** RSR führt alle Gegner, deren Wirken eine Unterbrechung stoppen soll
   (`DataCenter.InterruptCandidates`), und alle, die ein Tank provozieren soll (`DataCenter.ProvokeCandidates`), in je
   einer Liste. Jede Aktion nimmt den ersten davon, der unter ihren eigenen Zielen steht: in ihrer Reichweite und nach
@@ -3897,6 +3970,7 @@ nichts ändert sich?* In jedem Gebiet, dessen Blatt eine Zeile nennt.
 | Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | Während einer offenen Bereitschaftsanfrage ohne Countdown greift RSR außerhalb des Kampfes keinen Gegner an, der noch nicht kämpft; die Anfrage endet an Abschlussmeldung, Gebietswechsel oder Kampf | „Den Kampf eröffnen: Bereitschaftsanfrage und Countdown“ | A877, A879, A1036; Mitschnitte 17.11. und 09.12.2026 | `DefenseTrace.log` „pull: held“ und „pull: RSR opened“; *Vorhersage* im Abschnitt |
 | keine eigene; die Opener von The Balance (A346) | Am Pull ohne Countdown geht die Vorbereitung des Countdown-Pfads ohne Schaden und ohne Bewegung vor dem ersten GCD | „Den Kampf eröffnen“, *Pull ohne Countdown* | A924; Mitschnitt 19.11.2026 (Samurai) | `DefenseTrace.log` „pull prepared“ |
 | keine eigene; Gegner, die eine Reihenfolge verlangen | Ein Gegner, dessen Fall schadet, ist in dieser Lage kein Ziel und trifft keine Fläche; einer, der am nächsten Treffer stirbt, geht vor | „Tötungsregeln: zuerst, gemeinsam, erst danach“ | A588, A683, A687, A730 | `DefenseTrace.log`, je Gegner eine Zeile beim Zurückhalten und Freigeben |
+| Sicherheit der Gruppe vor Schaden | Mit Modul fällt unter den erreichbaren Gegnern zuerst der mit dem höchsten Rang; einen mit Rang −4 trifft keine Aktion von dir | „BossModReborns Reihenfolge und Sperren“ | A1702; BossModReborn 7.5.8.40 | `DefenseTrace.log` „bossmod order: …“; ACT: keine Zeile 21 oder 22 des Spielers auf den Gegner zwischen „forbidden“ und „free again“ |
 | Sicherheit der Gruppe vor Schaden | Unterbrochen und betäubt wird nur, wer im Kampf ist oder dessen Fläche dich oder zwei Mitglieder erreicht; jede Aktion nimmt den ersten Kandidaten in ihrer Reichweite | „Unterbrechen, Betäuben, Provozieren: welcher Gegner“ | A612; Mitschnitt 26.10.2026 (A427) | ACT: jede Zeile 21 einer Unterbrechung oder Betäubung des Spielers trifft einen Gegner, der vorher ein Mitglied traf oder getroffen wurde oder dessen Wirken (Zeile 20) ein Mitglied als Ziel hat; sonst liegt der Ort des Wirkens (Zeile 263) so, dass seine Fläche dich oder zwei Mitglieder erreicht |
 | Der Text einer Einstellung bindet (`code.md`): „party member“ | Kein Provozieren eines Gegners, der einen Spieler außerhalb der Gruppe oder dessen Begleiter angreift | „Provoziert wird nur für die eigene Gruppe“ | A1055 | ACT: keine Zeile 21 einer Provokation des Spielers auf einen Gegner, dessen letzte Zeile 21 einen Spieler außerhalb der Gruppe (Zeile 11) oder dessen Begleiter traf |
 | Was das Spiel zur Laufzeit liefert, hat Vorrang (seine Vorgabe, 12.10.2026) | Ein befreundetes Ziel erreicht eine Aktion, wenn das Spiel es so beurteilt | „Sichtlinie: das Urteil des Spiels zuerst“ | A621 | `DefenseTrace.log` „line of sight: …“ |
@@ -5871,7 +5945,7 @@ party member in danger before an announced hit and no other party mitigation is 
     den BossMods Weg abbräche; ohne Aussage entscheidet RSRs eigene Erkennung wie ohne BossMod. (3) *Ausgeliefert, und nichts
     ändert sich:* richtig, solange beide Funktionen da sind.
 - *Schnittstelle unter neuem Namen* (A1593): BossModReborn benennt nach 7.5.8.39 jede seiner Funktionen um, von `BossMod.…` in
-  `BossModReborn.…` (2d5577afa vom 26.12.2026, auf seinem Hauptzweig, am 27.12.2026 in keiner veröffentlichten Fassung), damit sie sich nicht
+  `BossModReborn.…` (2d5577afa vom 26.12.2026, veröffentlicht mit 7.5.8.40), damit sie sich nicht
   mehr mit dem ursprünglichen BossMod überschneiden. Was RSR liest, bleibt unter dem neuen Namen mit gleicher Bedeutung; nur die
   Voreinstellungen entfallen („Bewegung über BossMods Voreinstellungen“).
   - *Im Kampf ohne Anpassung:* RSR verlöre mit der nächsten Fassung alle Vorhersagen auf einmal: Raidwides und Tankbuster erst ab ihrem
@@ -6190,7 +6264,7 @@ gilt die KI ab ihrem ersten Ziel im Kampf bis zu seinem Ende als gehend, für be
 später wieder (seine Spur vom 23.11.2026, 17:37:20). Preis: Schaltet er sie mitten im Kampf ab, bewegt RSR erst im
 nächsten.
 
-**BossModReborn nach 7.5.8.39: RSR schaltet die KI für das Fenster ein** (2d5577afa vom 26.12.2026, noch nicht veröffentlicht; A1593, A1614).
+**BossModReborn nach 7.5.8.39: RSR schaltet die KI für das Fenster ein** (2d5577afa vom 26.12.2026, veröffentlicht mit 7.5.8.40; A1593, A1614).
 BossMod ersetzt seine Voreinstellungen durch Einstellungen seiner KI (`AIConfig`) und streicht alle Funktionen `Presets.…`. Dafür sagt es,
 ob die KI eingeschaltet ist (`AI.IsEnabled`), lässt sie schalten (`AI.SetEnabled`) und nimmt Einstellungen befristet an, je Plugin
 einzeln und nie gespeichert (`Config.SetTemporary`, `Config.ClearTemporarySetting`).

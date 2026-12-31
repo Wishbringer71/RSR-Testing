@@ -26,6 +26,9 @@ Fifth, the lists BossModReborn sends as JSON (concept 08, "Die ganze Trefferlist
 BossModReborn's, and a renamed or retyped field arrives empty without an error - a hit that names nobody. Every field of
 such a record must stand in BossModReborn's record of the same name with a type JSON carries alike.
 
+Sixth, the rank no attack may hit (concept 03, "BossModReborns Reihenfolge und Sperren"): RSR compares it as a number, and
+a shifted one lets RSR strike what BossModReborn calls likely to wipe the party.
+
 The files come from raw.githubusercontent.com (main branch), each tried three times. Unreachable, the check fails with
 that reason rather than passing: a silent pass would look like an unchanged contract.
 
@@ -48,6 +51,7 @@ PROVIDERS = tuple(f'BossMod/Integrations/IPCProvider{part}.cs' for part in
 
 RSR_IPC = Path('RotationSolver/Integrations/IPC')
 FORMER_ONLY = 'Presets.'
+ORDER = Path('RotationSolver/Engine/Helpers/BossModOrder.cs')
 AI_MOVES = tuple(Path('RotationSolver/Engine/Helpers') / name for name in ('PositionalMove.cs', 'DeathCounterMove.cs'))
 AI_SETTING = re.compile(r'\("([A-Z]\w+)", (?:"(\w+)"|[^")]+(?:\(\))?)\)')
 
@@ -190,6 +194,15 @@ def compare_records(source, provider):
     return problems
 
 
+def compare_rank(order, aihints):
+    """The rank RSR never attacks (BossModOrder.Forbidden) against BossModReborn's PriorityForbidden, as lines."""
+    ours = re.search(r'const int Forbidden = (-?\d+);', order)
+    theirs = re.search(r'const int PriorityForbidden = (-?\d+);', aihints)
+    if not ours or not theirs:
+        return [f'the forbidden rank was not found in {"RSR" if not ours else "BossModReborn"}']
+    return [] if ours[1] == theirs[1] else [f'the forbidden rank is {theirs[1]} in BossModReborn, {ours[1]} in RSR']
+
+
 def ai_settings(sources):
     """What RSR writes into BossModReborn's AI settings: every ("Name", value) pair; a computed value counts as None."""
     return [(name, value or None) for source in sources for name, value in AI_SETTING.findall(COMMENT.sub('', source))]
@@ -279,6 +292,9 @@ def self_test():
     for old, new in ((' In,', ' Soon,'), ('float In', 'bool In'), ('List<ulong>', 'List<string>'), ('struct Hit', 'struct Blow')):
         assert len(compare_records(ours, theirs.replace(old, new))) == 1, f'a changed field or record is reported: {new}'
     assert compare_records('', theirs) != [], 'finding no record on our side is a finding, not a pass'
+    assert compare_rank('const int Forbidden = -4;', 'public const int PriorityForbidden = -4; // wipe') == [], 'the same rank'
+    assert len(compare_rank('const int Forbidden = -4;', 'public const int PriorityForbidden = -5;')) == 1, 'a shifted rank is reported'
+    assert compare_rank('const int Forbidden = -4;', '') != [], 'a rank that is gone is a finding, not a pass'
     print('self-test ok: implicit and explicit ordinals, an inserted member, a dropped member and a missing enum; '
           'kinships matched with the ending "kin", a shifted and a misnamed one reported')
 
@@ -307,6 +323,7 @@ def main():
     problems += compare_functions(sources, names, provider)
     lists = (RSR_IPC / 'BMRTimeline_IPCSubscriber.Hints.cs').read_text(encoding='utf-8-sig')
     problems += compare_records(lists, provider)
+    problems += compare_rank(ORDER.read_text(encoding='utf-8-sig'), bmr_sources[AIHINTS])
     moves = [path.read_text(encoding='utf-8-sig') for path in AI_MOVES]
     problems += compare_ai_settings(moves, ai_config)
     if problems:

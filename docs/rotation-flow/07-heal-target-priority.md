@@ -2411,6 +2411,10 @@ im Mittel 1 s, und zwölfmal warf in dieser Zeit ein zweiter Heiler auf dasselbe
 Effekt fremder Reinigungen (Esuna, Warden's Paean) und überlässt ihnen so viele Zustände, bis sie weg sind, höchstens einen GCD lang (`CleanseByOthers`); die eigene
 Esuna nimmt, was danach übrig bleibt. *Nicht zu verhindern:* zwei Heiler, die im selben Augenblick drücken.
 
+**BossModReborns Reinigungsliste bringt nichts dazu (A1702).** `Hints.GetCleanseTargets` nennt in acht Modulen (7.5.8.40, alle gelesen) Mitglieder mit
+Doom (dreimal), Paralysis (zweimal), Heavy, Burns oder Poison und in einem Quest-Kampf eine Begleiterin. Doom geht hier ohnehin vor jede Heilung, die
+übrigen führt die Tabelle unten. Sie wegen der Meldung vor eine Heilung zu ziehen kostete einen GCD Heilung für Zustände, die niemanden töten. RSR liest sie nicht.
+
 **Was gilt (A565):** Eine Reinigung geht nur dann vor jeder Heilung, wenn sie selbst ein Leben rettet. Alles andere
 reinigt RSR erst, wenn weder Heilung noch Abwehr ansteht; ein Zustand, der beim Ablauf in einen schlimmeren umschlägt,
 wartet darauf nicht (A574). Die Rücklage der Wiederbelebung gilt für alles außer einem Zustand, der am Ende tötet. Fünf Arten reinigbarer Zustände, jede an den

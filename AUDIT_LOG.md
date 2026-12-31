@@ -45668,6 +45668,23 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Prüfgrad:* statisch, Vertragsprüfung, Compile. Im Spiel nicht beobachtet; kein zweiter Prüfer (die Prüfrunde zu Konzept 08 und 09 ist verbraucht).
 - *Vorhersage:* Mit BossModReborn ab 7.5.8.40 steht in `DefenseTrace.log` in einer Zeile „single defence“ mit einem Raidwide „by hints“ und einem Tankbuster unter 3 s „hits you True“ oder „False“. „unknown“ in jeder solchen Zeile widerlegt es.
 
+### A1702 · BossModReborn 7.5.8.40: Reihenfolge, Sperre und Betäubung aus dem Kampfmodul (31.12.2026)
+- *Anlass:* TODO „BossMods neue Vorhersagen“, zweite Meldung: `Hints.GetTargets` (Rang, zu unterbrechen, zu betäuben je Gegner).
+- *Lage im Kampf:* RSR wählte allein nach Zielart. „Meiste LP“ ließ das Add stehen, das zuerst fallen muss, „wenigste LP“ griff Gegner an, deren Treffer der Gruppe schadet. Ein Wirken, das RSR nie gesehen hatte und das nicht als unterbrechbar geführt ist, lief durch, auch wo eine Betäubung es abbricht.
+- *Jetzt:* `BossModOrder` wählt unter den erreichbaren Gegnern den höchsten Rang; Rang −4 ist kein Ziel, auch nicht für Flächen und Auto-Angriff. `StunWatch.TakesStun` lässt die Betäubung auf einen Boss zu, wenn das Modul sie nennt; `IsCastWorthStopping` nimmt dieselbe Meldung; von mehreren unterbrechbaren Wirken geht das genannte vor. Die drei Regeln, die einen Gegner aus der Zielliste nehmen, standen an zwei Stellen und stehen jetzt in `ObjectHelper.IsHeldBack`.
+- *Ausgenommen von der Sperre:* Kämpfe einer Quest, Trainingspuppen, Directional Parry (dort hält −4 nur BossModReborns Automatik zurück, oder RSR misst selbst); Crucible und PvP ganz.
+- *Verworfen:* auch −1 bis −3 sperren (Stillstand, wo eine andere Gruppe den Boss hält); nur sperren ohne Reihenfolge; die Reinigungsliste (`ShouldCleanse`): In 8 Modulen gesetzt, jeder Fall ist durch RSRs eigene Reinigung gedeckt (Konzept 07).
+- *Erhoben:* alle Stellen mit −4 einzeln gelesen (7.5.8.40, 4be471545); rund 600 Moduldateien setzen Ränge.
+- *Eigene Fehler im Entwurf, vor dem Commit berichtigt:* drei Kampfbeispiele ohne ausreichenden Beleg (Leviathans Mantel statt Schleier, eine Wiederbelebung bei Suzaku, die Wirkung von Tail Screw); ersetzt durch das, was Modul und Statusblatt sagen. Die Bosssperre der Betäubung hätte die neue Meldung bei Teratotaur und Karlabos wirkungslos gemacht; sie trägt jetzt die Ausnahme.
+- *Vertrag:* `check_bmr_contract.py` hält die Felder der Liste und den Sperrrang gegen den Quelltext von BossModReborn; Selbsttest: verschobener und fehlender Rang.
+- *Prüfgrad:* statisch, Vertragsprüfung, Compile. Im Spiel nicht beobachtet; kein zweiter Prüfer (die Prüfrunden zu Konzept 03 und 08 sind verbraucht).
+- *Vorhersage:* Mit BossModReborn ab 7.5.8.40 steht in einem Kampf mit Modul und Adds „bossmod order: … first (rank n)“ in `DefenseTrace.log`, und die nächste Angriffsaktion geht auf einen der Genannten, wenn er in Reichweite steht. Schlägt RSR einen anderen, ist es widerlegt.
+
+### A1703 · Funktionsregister: Das Eintragen eines Textes in den Code setzte fremde Zeitstempel neu (31.12.2026)
+- *Fehlerbild:* Nach `function_docs.py apply` fehlten 412 Einträge im Register, `check` meldete sie, und `pages` schrieb sie mit neuer Zeit. Damit galten unveränderte Funktionen als jünger als der Text ihrer Aufrufer (`SUSPECT`).
+- *Ursache:* Schreibt `apply` in den Code, liest es ihn danach neu ein; der Auszug der Stufenmethoden wurde dabei nicht neu gebildet, und `settle` hielt sie für unbeschrieben.
+- *Behebung:* `settle` bildet den Auszug selbst, sodass kein Aufrufer ihn vergessen kann. Die Zeiten sind auf den vorigen Stand zurückgesetzt. Regressionsfall „a stage read anew from the code keeps its stamp“ schlägt am alten Stand fehl.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

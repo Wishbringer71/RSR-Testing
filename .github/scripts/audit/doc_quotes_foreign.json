@@ -400,5 +400,8 @@
   "Invulnerable to ranged attacks.": "Statusblatt 584, xivapi v2 (Konzept 03, Energiefeld)",
   "allows you to attack it": "ffxivinfo, Final Coil Turn 2 (Konzept 03, Energiefeld)",
   "prevents all damage to it unless you are in melee range": "ffxivinfo, Final Coil Turn 2 (Konzept 03, Energiefeld)",
-  "take 0 damage from players unless they are in melee range": "consolegameswiki, The Final Coil of Bahamut - Turn 2 (Konzept 03, Energiefeld)"
+  "take 0 damage from players unless they are in melee range": "consolegameswiki, The Final Coil of Bahamut - Turn 2 (Konzept 03, Energiefeld)",
+  "attacking this enemy will probably lead to a wipe": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), BossMod/Encounters/AIHints.cs",
+  "Kill birds outside of AOEs!": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), BossMod/Modules/Stormblood/Extreme/Ex7Suzaku/Feathers.cs",
+  "Cast is vulnerable to stun, but not interrupt": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), BossMod/Modules/RealmReborn/Dungeon/D27SastashaHard/D271Karlabos.cs"
 }

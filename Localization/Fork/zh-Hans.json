@@ -411,6 +411,8 @@
   "Keep the MP a raise needs": "保留复活所需的 MP",
   "Keep the party heal tools out of a light hit series": "不将团队治疗大技能用于较轻的连续攻击",
   "Keep your facing before a forced march": "强制移动前保持面向",
+  "Follow BossModReborn's target order": "遵循 BossModReborn 的目标顺序",
+  "In a fight BossModReborn knows: RSR attacks the enemies it puts first before the others in reach.\nIt never attacks one it calls dangerous to hit; your auto-attack stops on such a target too.\nOff: your targeting type alone decides.": "在 BossModReborn 支持的战斗中：RSR 会先攻击它列为优先的敌人，再攻击范围内的其他敌人。\n绝不攻击它标为危险的敌人；选中这样的目标时，自动攻击也会停止。\n关闭：仅由你的目标选择类型决定。",
   "Kill rules of known fights": "已知战斗的击杀规则",
   "Last charge of Essential Dignity only as the last resort": "先天禀赋的最后一层充能只作为最后手段",
   "Last resort: only when no instant option is available. First: before the instant options.": "最后手段：仅在没有瞬发选项可用时使用。最高优先：先于其他瞬发选项使用。",

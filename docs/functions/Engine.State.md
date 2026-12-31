@@ -32,6 +32,12 @@ One enemy cast a BossModReborn raidwide prediction came with (A301). (1× bestä
 
 [DataCenter.Universal.cs](../../RotationSolver/Engine/State/DataCenter.Universal.cs)
 
+## DataCenter.BmrTarget
+
+One enemy: its rank (above 0 first, 0 as any, -1 to -3 only when no other is in reach, -4 never) and whether its cast is to be interrupted or stunned. (beschrieben)
+
+[DataCenter.BmrTargets.cs](../../RotationSolver/Engine/State/DataCenter.BmrTargets.cs)
+
 ## DataCenter.DefenseHoldDecision
 
 One decision of a defense hold. (1× bestätigt)

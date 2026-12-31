@@ -224,5 +224,5 @@
 {"k":"WhiteMageRotation.Raise","c":"464722788a90","s":"2026-12-31T18:00Z"}
 {"k":"WhiteMageRotation.SacredSightStacks","c":"1ae6c2f57aea","t":"eac5eb39e1a2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WhiteMageRotation.SingleTargetFiller()","c":"b451765fb4fe","t":"b0a334f1b36f","x":"Returns the potency of the best single-target filler at the player's current level (Stone up to Glare III), for DoT break-even checks.","why":"It returns a potency (140 to 350), not the filler action; WhiteMageRotation.cs:101-112","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"WhiteMageRotation.StopEnemyCastByJob(IBattleChara, float, float, out IAction?)","c":"074414747d1b","t":"1a06739d0b23","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WhiteMageRotation.StopEnemyCastByJob(IBattleChara, float, float, out IAction?)","c":"17a2cc0b4c1b","t":"70f180b6bb40","w":"session-1705","s":"2026-12-31T21:02Z","v":[]}
 {"k":"WhiteMageRotation.ThinAirState()","c":"af8ffb99bb41","x":"True while the player has Thin Air or used it as the last action, so the time until the status appears is covered.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

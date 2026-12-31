@@ -729,6 +729,8 @@
   "Keep the party heal tools out of a light hit series": "Gruppen-Heilfähigkeiten aus leichten Trefferserien heraushalten",
   "Keep your facing before a forced march": "Blickrichtung vor einem Zwangsmarsch beibehalten",
   "Keep your mitigation and shield cooldowns on your own keybinds in case RSR fails at a crucial moment in {0}.": "Behalte deine Cooldowns für Schadensminderung und Schilde auf eigenen Tasten, falls RSR in {0} in einem entscheidenden Moment versagt.",
+  "Follow BossModReborn's target order": "Zielreihenfolge von BossModReborn folgen",
+  "In a fight BossModReborn knows: RSR attacks the enemies it puts first before the others in reach.\nIt never attacks one it calls dangerous to hit; your auto-attack stops on such a target too.\nOff: your targeting type alone decides.": "In einem Kampf, den BossModReborn kennt: RSR greift die Gegner, die es voranstellt, vor den anderen in Reichweite an.\nEinen, den zu treffen es gefährlich nennt, greift RSR nie an; auch dein Auto-Angriff ruht auf einem solchen Ziel.\nAus: Allein dein Zieltyp entscheidet.",
   "Kill rules of known fights": "Tötungsregeln bekannter Kämpfe",
   "Knockback": "Rückstoß",
   "Language": "Sprache",

@@ -1158,6 +1158,12 @@ public partial struct ActionTargetInfo
 				battleChara = highPriorityHostiles;
 			}
 
+			// Concept 03, "BossModReborns Reihenfolge und Sperren" (A1702): an explicit command chooses past it.
+			if (commandTargeting == null)
+			{
+				battleChara = BossModOrder.HighestRanked(battleChara, hostileOrder != null);
+			}
+
 			return FindHostileRaw();
 		}
 

@@ -729,6 +729,8 @@
   "Keep the party heal tools out of a light hit series": "輕微的連續攻擊不使用小隊大型治療技能",
   "Keep your facing before a forced march": "強制移動前保持面向",
   "Keep your mitigation and shield cooldowns on your own keybinds in case RSR fails at a crucial moment in {0}.": "請把減傷與護盾技能放在你自己的按鍵上，以防 RSR 在{0}的關鍵時刻失靈。",
+  "Follow BossModReborn's target order": "遵循 BossModReborn 的目標順序",
+  "In a fight BossModReborn knows: RSR attacks the enemies it puts first before the others in reach.\nIt never attacks one it calls dangerous to hit; your auto-attack stops on such a target too.\nOff: your targeting type alone decides.": "在 BossModReborn 支援的戰鬥中：RSR 會先攻擊它列為優先的敵人，再攻擊範圍內的其他敵人。\n絕不攻擊它標為危險的敵人；選中這樣的目標時，自動攻擊也會停止。\n關閉：僅由你的目標選擇類型決定。",
   "Kill rules of known fights": "已知戰鬥的擊殺規則",
   "Knockback": "擊退",
   "Language": "語言",

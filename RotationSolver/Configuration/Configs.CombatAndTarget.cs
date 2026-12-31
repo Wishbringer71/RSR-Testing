@@ -1679,6 +1679,16 @@ internal partial class Configs
 	Filter = TargetConfig, Section = 1)]
 	private static readonly bool _killRules = true;
 
+	// Concept 03, "BossModReborns Reihenfolge und Sperren" (A1702). On by default: adds that fall too late and enemies no one may
+	// hit kill the party.
+	[Node("target")]
+	[ConditionBool, UI("Follow BossModReborn's target order",
+	Description = "In a fight BossModReborn knows: RSR attacks the enemies it puts first before the others in reach.\nIt never "
+		+ "attacks one it calls dangerous to hit; your auto-attack stops on such a target too.\nOff: "
+		+ "your targeting type alone decides.",
+	Filter = TargetConfig, Section = 1)]
+	private static readonly bool _followBossModTargetOrder = true;
+
 	[Node("target")]
 	[ConditionBool, UI("Never attack targets with stop markers",
 	Filter = TargetConfig, Section = 1)]

@@ -396,7 +396,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | RemoveCommandAction(uint) | Drops a command for actionId (its row id or the id it is adjusted to); whether there was one. | 1× bestätigt |
 | RemovePlannedActions(IAction?) | Takes the actions BossMod planned out of the queue of commanded actions, or only only; a press of the player's own that the planned one replaced comes back while its time has not run out. | beschrieben |
 | ResetAllRecords() | Clears the combat records and the lists of targets, hostiles, party and alliance. The list of enemies whose casts are read (AreaCasters) stays until the next target update. | beschrieben |
-| ResetBmrData() | Sets everything read from BossModReborn back to "nothing known": no module, times at float.MaxValue, position and dash safety null. The planned actions of its cooldown planner stay. | beschrieben |
+| ResetBmrData() | Sets everything read from BossModReborn back to "nothing known": no module, times at float.MaxValue, position and dash safety null, the lists of hits and of enemy ranks empty. The planned actions of its cooldown planner stay. | beschrieben |
 | ResetBmrPlanData() | Clears any cached Cooldown Planner data (called when the feature is disabled or BMR becomes unavailable). | 1× bestätigt |
 | ResetCombatRecords() | Clears everything recorded during a fight: last actions, health and damage records, projected heals, markers, tankbuster targets, holds and the caches built on them. | beschrieben |
 | ResetHealMeasurements() | Clears the measured heals. | 1× bestätigt |

@@ -77,5 +77,5 @@ Base of the White Mage rotations: exposes lilies, Blood Lily and Sacred Sight st
 | Raise | = RaisePvE | abgeleitet |
 | SacredSightStacks | Gets the remaining number of Sacred Sight stacks. | 1× bestätigt |
 | SingleTargetFiller() | Returns the potency of the best single-target filler at the player's current level (Stone up to Glare III), for DoT break-even checks. | beschrieben |
-| StopEnemyCastByJob(IBattleChara, float, float, out IAction?) | Holy or Holy III stops an enemy's cast by stunning it - and every other enemy in its radius that can still be stunned. | 1× bestätigt |
+| StopEnemyCastByJob(IBattleChara, float, float, out IAction?) | Holy or Holy III stops an enemy's cast by stunning it - and every other enemy in its radius that can still be stunned. | beschrieben |
 | ThinAirState() | True while the player has Thin Air or used it as the last action, so the time until the status appears is covered. | beschrieben |

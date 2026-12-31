@@ -378,7 +378,8 @@ public static class SleepInterruptWatch
 	/// <summary>
 	/// Returns whether an enemy's cast is worth stopping by any means: an area attack that reaches the party, from any
 	/// enemy and even if sleeps failed on it; or, from an enemy in the fight, a cast marked interruptible, a
-	/// single-target cast a sleep stopped before, or one known to harm beyond the hit. Remaining time is not checked.
+	/// single-target cast a sleep stopped before, one known to harm beyond the hit, or one BossModReborn's module says to
+	/// stun. Remaining time is not checked.
 	/// </summary>
 	/// <param name="enemy">The enemy.</param>
 	public static bool IsCastWorthStopping(IBattleChara enemy)
@@ -386,7 +387,7 @@ public static class SleepInterruptWatch
 		return enemy != null && enemy.IsCasting && enemy.CastActionId != 0
 			&& (enemy.CastAreaReachesParty()
 				|| (enemy.IsEngaged() && (enemy.IsCastInterruptible || IsKnownStoppedOnOne(enemy.CastActionId)
-					|| IsKnownHarmful(enemy.CastActionId))));
+					|| IsKnownHarmful(enemy.CastActionId) || BossModOrder.ShouldBeStunned(enemy))));
 	}
 
 	// An action on a single target: an area cast counts only while it reaches the party, and stopping one that reaches

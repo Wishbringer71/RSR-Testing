@@ -50,6 +50,11 @@ What this release changes in the fight. For the whole distance from upstream, se
 
 ## All jobs
 
+- **RSR follows BossModReborn's target order** (7.5.8.40 or later). In a fight BossModReborn knows, RSR attacks the enemies it puts first before the
+  others in reach. It never attacks one that BossModReborn calls dangerous to hit, and your auto-attack stops on it. In The Weapon's Refrain
+  (Ultimate), for instance, the spiny plume without a tether stays with the off tank. Your targeting type decides among enemies of the same rank. "Follow BossModReborn's target order" is on by default.
+- **Casts BossModReborn says to stun are stunned**, on a boss too, for instance Mortal Ray in the Sunken Temple of Qarn. Of several casts to
+  interrupt, the one BossModReborn names goes first.
 - **Stacks get party mitigation as soon as BossModReborn announces them** (7.5.8.40 or later), like a raidwide, also where no marker shows. A tower on
   another player no longer hides the raidwide behind it.
 - **Raises follow the party list you see**, from the top. With "Raise non-healers from the bottom of the party list up" they start at the bottom.

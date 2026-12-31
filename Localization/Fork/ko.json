@@ -729,6 +729,8 @@
   "Keep the party heal tools out of a light hit series": "약한 연속 공격에는 파티 회복기를 사용하지 않음",
   "Keep your facing before a forced march": "강제 이동 전에 바라보는 방향 유지",
   "Keep your mitigation and shield cooldowns on your own keybinds in case RSR fails at a crucial moment in {0}.": "{0}에서는 결정적인 순간에 RSR이 실패할 경우에 대비해, 피해 감소 기술과 보호막 기술을 자신의 단축키에 등록해 두십시오.",
+  "Follow BossModReborn's target order": "BossModReborn의 대상 순서 따르기",
+  "In a fight BossModReborn knows: RSR attacks the enemies it puts first before the others in reach.\nIt never attacks one it calls dangerous to hit; your auto-attack stops on such a target too.\nOff: your targeting type alone decides.": "BossModReborn이 지원하는 전투: RSR은 BossModReborn이 우선하는 적을 사거리 안의 다른 적보다 먼저 공격합니다.\n공격하면 위험하다고 표시한 적은 공격하지 않습니다. 그런 대상에게는 자동 공격도 멈춥니다.\n꺼짐: 대상 지정 유형만으로 결정합니다.",
   "Kill rules of known fights": "알려진 전투의 처치 규칙",
   "Knockback": "넉백",
   "Language": "언어",

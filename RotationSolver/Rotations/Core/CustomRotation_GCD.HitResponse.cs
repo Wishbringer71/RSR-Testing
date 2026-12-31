@@ -18,9 +18,9 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Stops the cast of an enemy that is not a boss - an area attack reaching the party, any cast the game marks
-	/// interruptible, a cast on one target a sleep has stopped before, or a cast seen to lay a harmful status on a member or
-	/// to strengthen or heal an enemy (SleepInterruptWatch.IsCastWorthStopping) - while
+	/// Stops the cast of an enemy that is not a boss, or of one BossModReborn's module says to stun - an area attack reaching the party, any cast the game marks
+	/// interruptible, a cast on one target a sleep has stopped before, a cast seen to lay a harmful status on a member or
+	/// to strengthen or heal an enemy, or one that module names (SleepInterruptWatch.IsCastWorthStopping) - while
 	/// enough of it is left: first with the job's own stopper (<see cref="StopEnemyCastByJob"/>),
 	/// otherwise with Sleep or Repose. The stop is the melee interrupt's counterpart, and a job's own stun - Holy's -
 	/// goes before a sleep (concept 08, "Ein gegnerisches Wirken stoppen"). Healers and casters together: the
@@ -50,7 +50,7 @@ public partial class CustomRotation
 		List<(IBattleChara Enemy, float Left)> casts = [];
 		foreach (var enemy in DataCenter.AllHostileTargets)
 		{
-			if (enemy != null && enemy.IsCasting && !enemy.IsBossFromIcon() && SleepInterruptWatch.IsCastWorthStopping(enemy))
+			if (enemy != null && enemy.IsCasting && (!enemy.IsBossFromIcon() || BossModOrder.ShouldBeStunned(enemy)) && SleepInterruptWatch.IsCastWorthStopping(enemy))
 			{
 				casts.Add((enemy, enemy.TotalCastTime - enemy.CurrentCastTime));
 			}

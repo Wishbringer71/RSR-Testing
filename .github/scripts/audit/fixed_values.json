@@ -6142,6 +6142,16 @@
    "status": "exception",
    "loop": "A1696",
    "reason": "How often the tip banner thanks a supporter, upstream's cadence, now named once; no quantity of the game."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/BossModOrder.cs",
+   "code": "private const int Forbidden = -4;",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1702",
+   "reason": "BossModReborn's own rank for an enemy whose hit is likely to wipe the party (AIHints.Enemy, PriorityForbidden), sent as a number over its interface. Not a figure of the game; check_bmr_contract.py holds it against BossModReborn's source."
   }
  ]
 }

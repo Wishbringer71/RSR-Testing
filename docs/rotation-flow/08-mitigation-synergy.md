@@ -2276,7 +2276,7 @@ Belege abgerufen 18.10.2026 (xivapi v2, Blätter `Action` und `Status`, englisch
 | Wiederbelebung, Swiftcast | der GCD, Spontanzauber | Swiftcast wird nie für den Stopp verbraucht (seine Vorgabe). |
 | Wiederbelebung ohne Swiftcast | derselbe GCD | Der Stopp geht vor: Er verhindert einen Treffer jetzt; die Wiederbelebung verschiebt sich um einen GCD, ihr Ergebnis nicht. |
 | Unterbrechung und Betäubung anderer Spieler | dasselbe Wirken | Annahme über fremde Spieler, kein Grund zu warten; bei unterbrechbarem Wirken sagt die Protokollzeile, dass ein anderer es gewesen sein kann. |
-| BossModReborn | – | Seine Module markieren Wirken zum Unterbrechen oder Betäuben, geben das aber nicht über IPC heraus (Stand 20.10.2026). |
+| BossModReborn | dasselbe Wirken | Nennt sein Modul das Wirken zu betäuben, gilt es als stoppenswert, auch bei einem Boss („Erkennung“, A1702). Seine eigene Automatik drückt nur, wenn sie läuft; dann hält RSR nicht dagegen, denn ein gestopptes Wirken ist weg. |
 
 ### Erkennung
 
@@ -2297,6 +2297,9 @@ Belege abgerufen 18.10.2026 (xivapi v2, Blätter `Action` und `Status`, englisch
   - **oder**, ebenso nur von einem kämpfenden Gegner, ein Wirken, das bei einer früheren Landung einem Mitglied einen
     schädlichen Status legte (dann nur auf ein einzelnes Ziel, aus demselben Grund) oder einen Gegner stärkte oder
     heilte (in jeder Form) – gelernt in `HarmfulEnemyCasts` („Andere schädliche Wirkungen");
+  - **oder**, ebenso nur von einem kämpfenden Gegner, ein Wirken, das BossModReborns Modul zu betäuben nennt (`ShouldBeStunned` in `Hints.GetTargets`,
+    ab 7.5.8.40; A1702): bekannt, bevor es zum ersten Mal landet. In dieser Fassung sind das unter anderem Mortal Ray (Teratotaur, Qarn: legt Doom), Tail
+    Screw (Karlabos, schwere Sastasha), Dreadwash (Leviathan, Extrem) und Winds of Winter (Albus Griffin, Lapis Manalis);
 - für den Schlaf: ohne Sleep Resistance, nicht von einer gespeicherten widerstehenden Art, in diesem Kampf seltener
   eingeschläfert, als seine Art vor einem Widerstand vertrug, und nicht gerade von einem Schlaf
   getroffen (sein Status zeigt sich erst später; am 21.10.2026 gingen zwei Schlafe auf dasselbe Wirken). Gezählt wird
@@ -2313,7 +2316,7 @@ Reinigung, Herausforderung, Wiederbelebung und Heilung. Unter mehreren das Wirke
 
 1. *Der eigene Stopper des Jobs* (`CustomRotation.StopEnemyCastByJob`; Stufe „Job", weil unter Heilern und Magiern nur
    Weißmagier und Blaumagier eine Betäubung haben). Blaumagier: „Der Blaumagier stoppt mit eigenen Zaubern“. Weißmagier: Sanctga, wenn der Gegner im Umkreis steht, sich noch betäuben lässt
-   (`StunWatch.CanStillBeStunned`, kein Boss) und die Zeit reicht.
+   (`StunWatch.TakesStun`) und die Zeit reicht.
 2. *Sonst der Schlaf*, wenn die Zeit reicht. Vor eine fällige Heilung geht er nur, wo der Abbruch erwiesen ist: Ein Schlaf hat diese Aktion schon einmal gestoppt (`SleepInterruptWatch.IsProvenStoppable`, A1666).
    Dass das Spiel ein Wirken als unterbrechbar führt, belegt das nicht: Es sagt nichts über die Immunität der Art gegen Schlaf. Jedes andere Wirken testet er auf einem GCD, den keine Heilung braucht.
    Braucht heißt beim Heiler: Eine Heilung ist fällig, oder jemand steht in der kritischen Klasse. Bei jedem anderen Job: Seine Rotation wirkte in diesem GCD tatsächlich eine Heilung (`OwnHealGcdGoes`, A1672) – Vercure, Physick, eine Phantomheilung.
@@ -2369,11 +2372,11 @@ Wirken ist mehr übrig, als die Betäubung bis zum Greifen braucht („Wann eine
 Reichweite der Stolperfalle (unter mehreren das Wirken, das zuerst endet, unter denen, die sie erreicht, damit ein
 ferner Wirker den nahen nicht verdeckt, A1001), und es ist Zeit zum Weben (`EnoughWeaveTime`, die Torbedingung, mit der
 Schnitter und Viper Stolperfalle auch in der Unterbrechung wirken); nie unter Mudra. Jedes unterbrechbare Wirken nimmt
-die Unterbrechung der Nahkämpfer selbst mit Stolperfalle. Auf jedem Weg geht Stolperfalle nur auf einen Nicht-Boss, den
-eine Betäubung noch trifft (`ModifyLegSweepPvE`, A1667): Einen Boss stoppt sie nicht, und ihre 40 s fehlten dem nächsten
-Gegner.
+die Unterbrechung der Nahkämpfer selbst mit Stolperfalle. Auf jedem Weg geht Stolperfalle nur auf einen Gegner, den
+eine Betäubung noch trifft (`ModifyLegSweepPvE`, A1667), auf einen Boss nur nach „Ausgeschlossen“, *Ausnahme*: Einen anderen stoppt sie nicht, und
+ihre 40 s fehlten dem nächsten Gegner.
 
-Der Tank betäubt mit Tiefschlag (`ModifyLowBlowPvE`) jedes Wirken eines Nicht-Bosses, das jemanden bedroht
+Der Tank betäubt mit Tiefschlag (`ModifyLowBlowPvE`) jedes Wirken eines Nicht-Bosses oder eines Bosses nach „Ausgeschlossen“, *Ausnahme*, das jemanden bedroht
 (`ObjectHelper.CastThreatensParty`: er kämpft, oder seine Fläche erreicht die Gruppe), solange er selbst steht und
 Zwischenruf es nicht nimmt: Es ist nicht unterbrechbar, „Interrupt enemy casts“ ist aus, oder Zwischenruf
 klingt ab oder ist auf dieser Stufe noch nicht gelernt (`DataCenter.InterjectTakes`). Die Stoppenswert-Prüfung der
@@ -2584,7 +2587,9 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
 - Bosse: Betäubung wirkt auf sie fast nie (consolegameswiki, „Stun“, über die API wörtlich gelesen 18.12.2026:
   „Some bosses up until The Sunken Temple of Qarn can be stunned“), Schlaf auf Gegner in Inhalten der Inhaltssuche
   oberhalb Stufe 50 ebenso wenig („Mechanik“, Punkt „Abnutzung“). Ein Versuch kostete den GCD ohne Wirkung; der Rang im
-  Blatt BNpcBase erkennt einen Boss ohne Versuch.
+  Blatt BNpcBase erkennt einen Boss ohne Versuch. *Ausnahme (A1702):* ein Boss, dessen Wirken BossModReborns Modul zu betäuben nennt
+  (`StunWatch.TakesStun`). Das Modul zu Karlabos sagt dazu „Cast is vulnerable to stun, but not interrupt“. Widersteht er trotzdem, gilt er ab dem
+  ersten Versuch als immun wie jeder Gegner, und RSR lässt ihn in diesem Kampf. Schlaf bleibt für Bosse ausgeschlossen, weil die Meldung nur Betäubung nennt.
 
 ### Grenzen und Lagen
 

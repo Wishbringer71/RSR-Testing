@@ -110,5 +110,12 @@
   "kind": "present",
   "situation": "single defence.*BMR raidwide in .*by hints.*BMR tankbuster in [0-2][.,]\\d s",
   "match": "BMR tankbuster in [^|]*hits you (?:True|False)"
+ },
+ {
+  "id": "bossmod-order-first-named",
+  "archive": "A1702",
+  "kind": "present",
+  "situation": "bossmod order: ",
+  "match": "bossmod order: .+ first \\(rank [1-9]\\d*\\)"
  }
 ]

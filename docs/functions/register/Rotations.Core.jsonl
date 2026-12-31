@@ -347,8 +347,8 @@
 {"k":"CustomRotation.ModifyGuardPvP(ref ActionSetting)","c":"2b0837867781","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.ModifyHaelanPvP(ref ActionSetting)","c":"3e29845ba6e5","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.ModifyIsleSprintPvE(ref ActionSetting)","c":"185ccc537cd2","s":"2026-12-31T18:00Z"}
-{"k":"CustomRotation.ModifyLegSweepPvE(ref ActionSetting)","c":"bb152084d19c","t":"ff45aedc5b2e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.ModifyLowBlowPvE(ref ActionSetting)","c":"c62a064924eb","s":"2026-12-31T18:00Z"}
+{"k":"CustomRotation.ModifyLegSweepPvE(ref ActionSetting)","c":"3240213547f8","t":"ca6994fcbf06","w":"session-1705","s":"2026-12-31T21:02Z","v":[]}
+{"k":"CustomRotation.ModifyLowBlowPvE(ref ActionSetting)","c":"cf9effc8d0c8","s":"2026-12-31T21:01Z"}
 {"k":"CustomRotation.ModifyLucidDreamingPvE(ref ActionSetting)","c":"90d78c94e6fc","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.ModifyPelotonPvE(ref ActionSetting)","c":"9a478df00fd8","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.ModifyPhantomDartPvP(ref ActionSetting)","c":"ff18aa2c021b","s":"2026-12-31T18:00Z"}
@@ -516,9 +516,9 @@
 {"k":"CustomRotation.StatusType","c":"8a6cb9478746","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.StaysAsleep(IBattleChara)","c":"defd77f4425f","t":"0b3ca50aeaff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.StoneskinPvPPays()","c":"2c51ace8a299","t":"76895cdc0549","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"CustomRotation.StopEnemyCast(out IAction?)","c":"f75d696ff2d4","t":"2f51a3f8b0b6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.StopEnemyCast(out IAction?)","c":"f3a5ec1b9b92","t":"4c998811b9ff","w":"session-1705","s":"2026-12-31T21:02Z","v":[]}
 {"k":"CustomRotation.StopEnemyCastByJob(IBattleChara, float, float, out IAction?)","c":"3ac9e1f1431d","t":"ece7a674d3c4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.StopEnemyCastByStun(out IAction?)","c":"d0f9d79b8cad","t":"b8a33c4f7e85","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.StopEnemyCastByStun(out IAction?)","c":"33e9dd9c1d37","t":"d4d0962e0123","w":"session-1705","s":"2026-12-31T21:01Z","v":[]}
 {"k":"CustomRotation.StopLag()","c":"bd40eb49bf06","t":"eeb65448e5ae","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.StopMovingElapsedLess(float)","c":"8d193b6b7033","t":"c2c514eaf3bc","x":"True while the player moves or has stood still, counted to the next GCD, for at most time seconds. WARNING: Do Not make this method the main of your rotation.","why":"The text does not say what is tested, and it is true while moving, RotationSolver/Rotations/Core/CustomRotation_TerritoryInfo.cs:371-381","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CustomRotation.StopMovingElapsedLessGCD(int)","c":"49a52d20ffcb","t":"c2c514eaf3bc","x":"True while the player moves or has stood still, counted to the next GCD, for at most this many GCDs. WARNING: Do Not make this method the main of your rotation.","why":"The text does not say what is tested, and it is true while moving, RotationSolver/Rotations/Core/CustomRotation_TerritoryInfo.cs:361-381","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}

@@ -169,6 +169,7 @@ internal static partial class BossModUpdater
 			// their soakers, baits on the baited, a charge on whoever stands in its line. Each entry names whom it hits; one that
 			// reaches neither the player nor more than one of the party is no area hit on this party (A273). A stack is one
 			// like a raidwide (A1701).
+			ReadTargets();
 			ReadHits(damageIn, DataCenter.BMRNextDamageType,
 				SafeCall(BMRTimeline_IPCSubscriber.PredictedDamagePlayers, 0ul, "Hints.PredictedDamagePlayers"));
 			var areaHit = DataCenter.BMRNextAreaHit;

@@ -132,13 +132,22 @@ public static partial class ObjectHelper
 	/// Concept 03, "Gegner, die keine Fläche treffen darf" (A572, A588): an enemy no attack may hit, not even an area one -
 	/// a stop marker while "Never attack targets with stop markers" is on, a guarded zu egg, an enemy a kill rule holds where
 	/// its fall would harm, a sleeping enemy in a deep dungeon (concept 23, A834). Spikes depend on the action's kind and are
-	/// asked per action (<see cref="CountersAttacks"/>, A1335).
+	/// asked per action (<see cref="CountersAttacks"/>, A1335). An enemy BossModReborn's module forbids (A1702) as well.
 	/// </summary>
 	internal static bool MustNotBeHit(this IBattleChara battleChara, ICollection<long> stopTargets)
 	{
-		return battleChara.IsGuardedZuEgg() || KillOrder.MustNotBeHit(battleChara)
+		return battleChara.IsGuardedZuEgg() || KillOrder.MustNotBeHit(battleChara) || BossModOrder.IsForbidden(battleChara)
 			|| DeepDungeonCrowd.IsHeldAsleep(battleChara)
 			|| (Service.Config.FilterStopMark2 && stopTargets.Contains((long)battleChara.GameObjectId));
+	}
+
+	/// <summary>
+	/// Whether a rule of the fight keeps this enemy from being a target now: a guarded zu egg, one a kill rule holds, one
+	/// BossModReborn's module forbids (concept 03, "Tötungsregeln").
+	/// </summary>
+	internal static bool IsHeldBack(this IBattleChara battleChara)
+	{
+		return battleChara.IsGuardedZuEgg() || KillOrder.IsHeld(battleChara) || BossModOrder.IsForbidden(battleChara);
 	}
 
 	/// <summary>

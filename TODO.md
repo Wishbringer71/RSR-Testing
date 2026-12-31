@@ -30,6 +30,12 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
+### Konzepte und Code nacheinander weiter optimieren · N, R, U
+Sein Auftrag, 31.12.2026: „Code und Konzepte weiter optimieren. Gesamtheitlich, kausal, strukturiert, modular, objektorientiert, doppelungen auflösen,
+synergieeffekte nutzen. […] Durchläuft alle hintereinander bis zum Plateau“. *Im Kampf:* Eine Regel, die an zwei Stellen steht oder eine andere nicht
+kennt, wirkt in derselben Lage verschieden. *Nächster Schritt:* nach den übrigen Einträgen dieser Liste je Konzept zuerst das Konzept in sich, dann das
+Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README.md`).
+
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.
@@ -81,11 +87,10 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
 ## Warten auf Daten oder Fremde
 
 ### BossMods neue Vorhersagen: geteilter Schaden, alle Treffer, Unterbrechungsziele · N
-Die nächste Fassung meldet mehr: den nächsten geteilten Treffer, alle vorhergesagten Treffer mit Zeit und Getroffenen, die verbotenen
-Blickrichtungen und welcher Gegner zu tanken, zu unterbrechen oder zu betäuben ist. RSR kennt die Getroffenen heute nur beim allerersten
-Treffer; ein Tankbuster kurz nach einem Raidwide nennt nicht, wen er trifft.
-Ort: `BossModUpdater`, Blickwache, Wahl des Unterbrechungsziels.
-Auflösungsbedingung: BossModReborn veröffentlicht eine Fassung nach 7.5.8.39; dann je Meldung im Loop prüfen, welche Regel sie verbessert.
+BossModReborn 7.5.8.40 meldet mehr als zuvor. Offen sind die verbotenen Blickrichtungen (`Hints.GetForbiddenDirections`: Ein Marsch oder Köder, den nur
+das Modul kennt, dreht dich heute in den Schaden) und die Sicherheit einer Stelle (`Hints.PositionSafeFor` statt des Lesens fremder Felder).
+Ort: Blickwache, `MovementLock`.
+Nächster Schritt: je Meldung im Loop prüfen, welche Regel sie verbessert.
 Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
 
 ### PvP: Guard-Vorhersage an einer PvP-Partie prüfen · N

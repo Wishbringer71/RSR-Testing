@@ -318,7 +318,7 @@ public static partial class ObjectHelper
 			return false;
 		}
 
-		if ((!despiteSpikes && battleChara.HasSpikes()) || battleChara.IsGuardedZuEgg() || KillOrder.IsHeld(battleChara))
+		if ((!despiteSpikes && battleChara.HasSpikes()) || battleChara.IsHeldBack())
 		{
 			return false;
 		}

@@ -64,6 +64,12 @@ One entry of Hints.GetPredictedDamage, named as BossModReborn names its fields: 
 
 [BMRTimeline_IPCSubscriber.Hints.cs](../../RotationSolver/Integrations/IPC/BMRTimeline_IPCSubscriber.Hints.cs)
 
+## BMRTimeline_IPCSubscriber.Target
+
+One enemy of Hints.GetTargets, the fields RSR reads (concept 03, "BossModReborns Reihenfolge und Sperren"). (beschrieben)
+
+[BMRTimeline_IPCSubscriber.Hints.cs](../../RotationSolver/Integrations/IPC/BMRTimeline_IPCSubscriber.Hints.cs)
+
 ## BMRZones_Reflection
 
 BossModReborn's forbidden zones with their activation, read from its hints object (concept 03, "Bewegungssperre beim Wirken und die KI von BossMod", A652). The IPC names only the earliest zone anywhere ( Hints.ForbiddenZonesNextActivation), so a channel ended for a zone elsewhere; the hints carry each zone's shape and activation ( AIHints.ForbiddenZones, BossmodReborn 27be422). Any failure - BossMod absent, a field renamed, a shape that throws - gives null until BossMod is loaded anew, and the caller falls back to the IPC, which only lets go earlier, never later. (1× bestätigt)

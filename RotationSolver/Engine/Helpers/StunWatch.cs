@@ -367,6 +367,15 @@ public static class StunWatch
 	}
 
 	/// <summary>
+	/// Whether a stun is worth a try on <paramref name="enemy"/>: one can still land, and it is no boss - or one whose cast
+	/// BossModReborn's module says to stun (concept 08, "Ausgeschlossen", A1702).
+	/// </summary>
+	/// <param name="enemy">The enemy.</param>
+	/// <returns>True for such an enemy.</returns>
+	internal static bool TakesStun(IBattleChara enemy)
+		=> CanStillBeStunned(enemy) && (!enemy.IsBossFromIcon() || BossModOrder.ShouldBeStunned(enemy));
+
+	/// <summary>
 	/// How long the stuns <paramref name="enemy"/> still takes would hold it in sum, the next one at the length the halving gives it.
 	/// </summary>
 	/// <param name="enemy">The enemy.</param>

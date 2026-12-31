@@ -228,7 +228,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | StageNames() | The stage names in the client's language: the Masked Carnivale's duties, ordered by their content. | 1× bestätigt |
 | StandIn(CarnivaleSets.Kind, uint, Dictionary\<uint, IBaseAction\>, uint\[\]) | A learned spell that does what the example does (concept 22, "Ersatz derselben Art", A1354), the most of it first and one in the set before any other. None puts the player down (Self-destruct, Final Sting). | 1× bestätigt |
 | StopEnemyCastByJob(IBattleChara, float, float, out IAction?) | Flying Sardine stops a cast the game marks interruptible, at once and with "Interrupt enemy casts" on; else Bad Breath or a stun of the set that can land in time (concept 08, "Der Blaumagier stoppt mit eigenen Zaubern", A1356). | 1× bestätigt |
-| StunStopsCast(IBattleChara, float, float, out IAction?) | A stun of the set that ends the enemy's cast before it goes off: those that deal damage first, Sticky Tongue last, as it draws the enemy in. | 1× bestätigt |
+| StunStopsCast(IBattleChara, float, float, out IAction?) | A stun of the set that ends the enemy's cast before it goes off: those that deal damage first, Sticky Tongue last, as it draws the enemy in. | beschrieben |
 | TankStance | = MightyGuardPvE | abgeleitet |
 | TicksAhead(IBattleChara) | The ticks of a damage over time until the enemy's estimated death; without an estimate the enemy counts as long-lived. | 1× bestätigt |
 | TicksIn(float) | = MathF.Floor(seconds / (float)TimeSpan.FromMilliseconds(DotTickTracker.TickMs).TotalSeconds) | abgeleitet |

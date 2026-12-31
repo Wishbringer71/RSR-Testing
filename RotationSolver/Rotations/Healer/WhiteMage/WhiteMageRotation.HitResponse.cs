@@ -17,8 +17,8 @@ public partial class WhiteMageRotation
 	/// group (concept 08, "Ein gegnerisches Wirken stoppen").
 	/// </summary>
 	/// <remarks>
-	/// It goes where the enemy stands in the radius, can still be stunned (StunWatch: no Stun Resistance, not worn
-	/// down by repeated stuns) and enough of its cast is left: Holy's own cast, the GCD still running, the time to its
+	/// It goes where the enemy stands in the radius, takes a stun (StunWatch.TakesStun: no Stun Resistance, not worn
+	/// down, no boss but one BossModReborn names) and enough of its cast is left: Holy's own cast, the GCD still running, the time to its
 	/// effect and from there until the stun holds, over two seconds, on the last of the enemies in the radius
 	/// (SleepInterruptWatch.ControlTakesHoldIn). Holy's area count does not apply here, the stop is the reason; neither do the White Mage
 	/// rotation's holds for the stun stretch, the Dark Knight's barrier or a slowed pack, which weigh later or
@@ -28,7 +28,7 @@ public partial class WhiteMageRotation
 	{
 		act = null;
 		var holy = HolyIiiPvE.EnoughLevel ? HolyIiiPvE : HolyPvE;
-		if (!holy.EnoughLevel || !StunWatch.CanStillBeStunned(enemy) || enemy.DistanceToPlayer() > holy.Info.EffectRange
+		if (!holy.EnoughLevel || !StunWatch.TakesStun(enemy) || enemy.DistanceToPlayer() > holy.Info.EffectRange
 			|| Player is not { } player)
 		{
 			return false;

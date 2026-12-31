@@ -274,7 +274,7 @@
 {"k":"BlueMageRotation.StageNames()","c":"506f474fb90d","t":"54f62b0b7e44","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.StandIn(CarnivaleSets.Kind, uint, Dictionary<uint, IBaseAction>, uint[])","c":"6456f345bfac","t":"51f62adb061f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.StopEnemyCastByJob(IBattleChara, float, float, out IAction?)","c":"4c6b2529f72c","t":"3444070178ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BlueMageRotation.StunStopsCast(IBattleChara, float, float, out IAction?)","c":"93c3f79a3aaa","t":"9918c7e5c8cd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.StunStopsCast(IBattleChara, float, float, out IAction?)","c":"e8a6503269e9","t":"a5730e72777a","w":"session-1705","s":"2026-12-31T21:02Z","v":[]}
 {"k":"BlueMageRotation.TankStance","c":"57925644d778","s":"2026-12-31T18:00Z"}
 {"k":"BlueMageRotation.TicksAhead(IBattleChara)","c":"2d37e7d43f80","t":"f7e0bec10830","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.TicksIn(float)","c":"d743f7b89fd9","s":"2026-12-31T18:00Z"}

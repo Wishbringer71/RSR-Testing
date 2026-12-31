@@ -17,6 +17,12 @@ internal static partial class BMRTimeline_IPCSubscriber
 	[EzIPC("Hints.GetPredictedDamage", true)]
 	internal static Func<string>? GetPredictedDamage;
 
+	/// <summary>One enemy of <c>Hints.GetTargets</c>, the fields RSR reads (concept 03, "BossModReborns Reihenfolge und Sperren").</summary>
+	internal sealed record Target(ulong ID, int Priority, bool ShouldBeInterrupted, bool ShouldBeStunned);
+
+	[EzIPC("Hints.GetTargets", true)]
+	internal static Func<string>? GetTargets;
+
 	// BossModReborn writes with the same setting: an infinite time is a named literal.
 	private static readonly System.Text.Json.JsonSerializerOptions _listFormat = new() { NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals };
 

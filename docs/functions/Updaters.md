@@ -72,15 +72,16 @@ Asks the current rotation for the next action each frame, tracks combat, movemen
 
 Keeps the player's auto-attacks off while acting would do harm: hooks the game's auto-attack switch to refuse switching on, and switches running auto-attacks off. (beschrieben)
 
-[AutoAttackUpdater.cs](../../RotationSolver/Updaters/AutoAttackUpdater.cs)
+[AutoAttackUpdater.Target.cs](../../RotationSolver/Updaters/AutoAttackUpdater.Target.cs) · [AutoAttackUpdater.cs](../../RotationSolver/Updaters/AutoAttackUpdater.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Disable() | Disables and releases the auto-attack hook; a failure is only logged. | beschrieben |
 | Enable() | Creates and enables the auto-attack hook; a failure is only logged. | beschrieben |
+| MustNotAutoAttack() | Whether no auto-attack may run now: a status forbids every action, or BossModReborn's module forbids hitting the player's target (concept 03, "BossModReborns Reihenfolge und Sperren"). | beschrieben |
 | PlayerHasNoCastingStatus() | Returns whether an auto-attack now would do harm: under Motion Tracker, or when ActionPenaltyWatch sees a penalty for acting that is active or lands before the attack does. False on an error or without a player. | beschrieben |
-| SetAutoAttackStateDetour(AutoAttackState\*, bool, bool, bool) | Suppresses switching auto-attacks on, reporting success to the game, while RSR is on and PlayerHasNoCastingStatus holds; passes every other call on to the game. | beschrieben |
-| Update() | Switches running auto-attacks off with the game's own toggle while PlayerHasNoCastingStatus holds, at most every ToggleCooldownMs milliseconds. | beschrieben |
+| SetAutoAttackStateDetour(AutoAttackState\*, bool, bool, bool) | Suppresses switching auto-attacks on, reporting success to the game, while RSR is on and MustNotAutoAttack holds; passes every other call on to the game. | beschrieben |
+| Update() | Switches running auto-attacks off with the game's own toggle while MustNotAutoAttack holds, at most every ToggleCooldownMs milliseconds. | beschrieben |
 
 ## AutoAttackUpdater.SetAutoAttackStateDelegate
 
@@ -123,7 +124,7 @@ A planned action leaves the queue with its window (concept 03, "Eine geplante Ak
 
 Reads BossModReborn's predicted hits into DataCenter.BMRHits (concept 08, "Die ganze Trefferliste"). (beschrieben)
 
-[BossModUpdater.Hits.cs](../../RotationSolver/Updaters/BossModUpdater.Hits.cs) · [BossModUpdater.cs](../../RotationSolver/Updaters/BossModUpdater.cs)
+[BossModUpdater.Hits.cs](../../RotationSolver/Updaters/BossModUpdater.Hits.cs) · [BossModUpdater.Targets.cs](../../RotationSolver/Updaters/BossModUpdater.Targets.cs) · [BossModUpdater.cs](../../RotationSolver/Updaters/BossModUpdater.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -135,8 +136,9 @@ Reads BossModReborn's predicted hits into DataCenter.BMRHits (concept 08, "Die g
 | LogIpcError(string, Exception) | Logs a failed BossModReborn call at debug level, at most once per ErrorLogIntervalMs for each endpoint. | beschrieben |
 | NormalizeTimer(float) | = float.IsFinite(value) && value \> 0f ? value : float.MaxValue | abgeleitet |
 | ReadHits(float, PredictedDamageType, ulong) | Fills DataCenter.BMRHits: every predicted hit with those it names, or, from a BossModReborn before 7.5.8.40, what its single values tell. nextIn, nextType and nextPlayers describe its soonest hit; hits already due are left out. | beschrieben |
+| ReadTargets() | Fills DataCenter.BMRTargets; leaves it empty without an active module, with a BossModReborn before 7.5.8.40 and when the call fails. | beschrieben |
 | SafeCall\`1(Func\<T\>?, T, string) | Calls a BossModReborn function and returns its result, or the fallback when the function is not bound or throws; a failure is logged. | beschrieben |
-| Update() | Refreshes all BossModReborn values in DataCenter, or resets them when it is not available. | beschrieben |
+| Update() | Refreshes all BossModReborn values in DataCenter, the ranks of the enemies among them, or resets them when it is not available. | beschrieben |
 
 ## CancelCastUpdater
 
@@ -378,10 +380,11 @@ Builds each cycle the lists everything else reads - party, alliance, hostiles an
 | GetDispelTarget() | Returns the party member to cleanse, after the Esuna delay, which a dangerous status about to run out skips. | beschrieben |
 | GetPriorityDeathTarget(List\<IBattleChara\>, RaiseType) | Picks from the dead: a tank first if no tank of the own party stands, else healer, tank, Summoner or Red Mage if set, then the rest, each group in the order of the party list shown; H2 turns that order except for the healers. | beschrieben |
 | HealerDispelTarget(List\<IBattleChara\>, bool) | A healer's cleanse (concept 07, "Reinigung oder Heilung", A565): one that saves a life - a status that kills when it runs out - goes before every heal, except that it yields to a member of the critical class while every such cleanse still … | 1× bestätigt |
+| NamedInterruptsFirst(List\<IBattleChara\>) | Of several casts an interrupt could take, the one BossModReborn's module names goes first; the others keep their order. | beschrieben |
 | NoTankHoldsForTheParty(List\<IBattleChara\>, out IBattleChara?) | Concept 11, "Vorgabe des Auftraggebers (25.09.2026)" (A1278): a tank of the own party lies and none stands to hold the enemy, so he is raised ahead of a healer. | 1× bestätigt |
 | PartyListPlace(IBattleChara) | The place of a member in the party list as the player sees it, 0 at the top; null for whoever is not in it. The client keeps the player himself first in its own array, so the place is the entry's index, not its position there. | beschrieben |
 | ProvokeCannotWait(IBattleChara) | Whether the provoke on enemy must go now, whatever its delay says: the enemy attacks a tank (the provoke takes it from a co-tank, where waiting risks him) or nobody, or it has already struck the member it turned to since it turned. | 1× bestätigt |
-| RefreshTargets() | Rebuilds all target lists and the watches that depend on them in a fixed order and chooses the raise, cleanse, provoke and interrupt targets, the last two with their delays. When no character can be targeted, it clears most of this instead. | beschrieben |
+| RefreshTargets() | Rebuilds all target lists and the watches that depend on them in a fixed order and chooses the raise, cleanse, provoke and interrupt targets, the last two with their delays; of several interrupts the one BossModReborn names goes first. | beschrieben |
 | SortByPartyList(List\<IBattleChara\>, bool) | Puts the corpses into the order of the party list the player sees, from its top or its bottom. | beschrieben |
 | TraceDutyOnlyRaise() | Concept 11, "Tote, die nur die Wiederbelebung des Inhalts aufhebt" (A616): one line per change in DefenseTrace.log - the corpse RSR picked is one only the duty's own raises bring back, and the mana kept for the job's raise is free here. | 1× bestätigt |
 | TraceSpiked(IBattleChara) | Writes one trace line when an enemy is left out of the targets for its spikes, once per enemy until no spiked enemy is left in reach. | beschrieben |

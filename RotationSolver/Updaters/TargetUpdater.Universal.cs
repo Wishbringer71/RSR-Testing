@@ -216,4 +216,19 @@ internal static partial class TargetUpdater
 			}
 		}
 	}
+
+	// Of several casts an interrupt could take, the one BossModReborn's module names goes first; the others keep their order.
+	private static void NamedInterruptsFirst(List<IBattleChara> casters)
+	{
+		var named = 0;
+		for (var i = 0; i < casters.Count; i++)
+		{
+			var caster = casters[i];
+			if (BossModOrder.ShouldBeInterrupted(caster))
+			{
+				casters.RemoveAt(i);
+				casters.Insert(named++, caster);
+			}
+		}
+	}
 }

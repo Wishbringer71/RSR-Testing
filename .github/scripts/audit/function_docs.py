@@ -199,6 +199,7 @@ def settle(items, register, writer, now):
     rewritten comment is a new text of the writer - without one it stays open -, and what is derived is stamped with the
     time since when the code is what it is. A function whose code changed under the same text stays open, and so does one whose
     comment changed under a correction in the register."""
+    extract(items, register)
     result = {}
     gone = defaultdict(list)
     for key, entry in register.items():
@@ -647,6 +648,11 @@ def self_test():
     expect('but not twice', answer(items, register, up, [{'k': 'A.F()', 'ok': True}], 'r1', '3', True)[1])
     answer(items, register, up, [{'k': 'A.F()', 'ok': True}], 'r2', '3', True)
     expect('two readers make it reliable', state_of(items['A.F()'], register['A.F()']) == 'reliable')
+    staged = tree(item('CustomRotation.G()', 'c1', text='Heals.'), item('X_Reborn.G()', 'c2', order='Asks for A.', above=['CustomRotation.G()']))
+    extract(staged, {})
+    held = settle(staged, {}, 'w', '1')
+    staged['X_Reborn.G()'].pop('Extract')
+    expect('a stage read anew from the code keeps its stamp', 'X_Reborn.G()' in held and settle(staged, held, 'w', '9') == held)
     expect('a called text or stamped code that is younger makes it suspect', suspects(register['A.F()'], ['B.G()', 'B.H()', 'B.I()'], {'B.G()': {'s': '4'}, 'B.H()': {'s': '1'}, 'B.I()': {'k': 'B.I()', 'c': 'x', 's': '5'}}) == ['B.G()', 'B.I()'])
     expect('a register written by hand cannot hold one reader twice', any('twice' in p for p in problems(items, {'A.F()': dict(register['A.F()'], v=[['r1', '2'], ['r1', '3']])}, up)))
     corrected = {'A.F()': dict(register['A.F()'], v=[*register['A.F()']['v']])}
