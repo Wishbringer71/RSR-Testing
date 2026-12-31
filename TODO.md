@@ -36,6 +36,24 @@ synergieeffekte nutzen. […] Durchläuft alle hintereinander bis zum Plateau“
 kennt, wirkt in derselben Lage verschieden. *Nächster Schritt:* nach den übrigen Einträgen dieser Liste je Konzept zuerst das Konzept in sich, dann das
 Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README.md`).
 
+### Im Konzept entschieden, im Code zu bauen · N, R
+Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
+- *Tankbuster-Tabelle:* Eine gelistete Aktion gilt wieder als Tankbuster, sobald eine Landung nur den Tank traf, während ein anderes lebendes Mitglied in
+  Reichweite stand. Ohne das schützt sich der Tank nicht (`TankbusterTable.IsPartyWide`). Konzept 13.
+- *Flächenabwehr:* gezielte Treffer auf zwei oder mehr Mitglieder im selben GCD öffnen sie; die Flagge bleibt im letzten GCD offen, wenn kein Webplatz war. Konzept 13.
+- *Rückstoß:* Surecast und Arm's Length ab zwei GCDs vor dem Treffer bis zum letzten möglichen Druck; Vorlauf mindestens die Restwirkzeit des laufenden Zaubers. Konzept 13, 18.
+- *Provokation:* keine gewählte Verzögerung, sobald der Gegner das andere Mitglied schlagen kann. Konzept 18.
+- *Form der Fläche:* Kreuz als zwei Rechtecke, Ansturm als Rechteck zum Ziel des Wirkens. Konzept 13.
+- *Gelernte Werte:* Folgetreffer anderen Namens nach leerer Landung, „ungelistet und unausweichlich“ nach einem Fehltreffer, offene Welt über der Stufe des
+  Wirkenden, Serie mit Tankwechsel oder Tod des Wirkenden, „sauber“ ohne Block und Parade, jüngste bestätigende Version statt Summe. Konzept 13.
+- *Pyretisch, schädliches Wirken, Elementarschwächen, Markertreffer:* die Bedingungen des Konzepts. Konzept 13.
+- *GCD-Heilungen überlassen:* nur, solange ein Heiler lebt. *Flächenheilung abbrechen:* dieselbe Einstellung wie für Einzelheilungen. Konzept 18.
+- *Vom Spieler selbst gedrückter Burst:* Abhängige Aktionen warten wieder auf eine abgewählte, die er in diesem Kampf schon wirkte (`WaitsFor`). Konzept 14.
+- *Maschinist:* Detonator vor dem Tod des Ziels, begonnene Kombination auf genau drei Gegnern zu Ende, Bioblaster hinter Chain Saw und Excavator, hinter Air Anchor
+  bis drei Gegner. *Barde:* DoTs im Rudel nach Restleben. *Tanks:* Fläche auf zwei Gegnern nur, wo er den zweiten halten soll. *Schnitter:* Grim Swathe und Guillotine nach
+  Potenzvergleich. *Schwarzmagier:* Flächenblitz über den Planer. Konzept 14.
+- *Heilmodell:* die Lagen auf die gemessene Häufigkeit unangekündigter Treffer stellen (`heal_policy_model.py`). Konzept 18.
+
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

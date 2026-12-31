@@ -15,8 +15,10 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
 - **Jede Heilschwelle der Heiler-Rotationen liest die Vorausschau** von „Heal ahead of incoming damage", auch die auf den
   Gruppendurchschnitt und die Füllheilung („Heilung").
 - **„Use GCDs to heal" weicht der Gefahr.** Aus, überlässt die Einstellung GCD-Heilungen dem anderen Heiler (bei
-  Paladin, Rotmagier und Beschwörer den Heilern), außer ein Mitglied steht in der kritischen Klasse
-  („Rotationseinstellungen"; A360). Unter den Heilern ist sie ab Werk überall an. Ihr
+  Paladin, Rotmagier und Beschwörer den Heilern), solange einer lebt, außer ein Mitglied steht in der kritischen Klasse
+  („Rotationseinstellungen"; A360). Lebt kein Heiler, heilt jeder der sieben Jobs nach den gewöhnlichen Schwellen: Dann ist niemand da, dem
+  sie es überlässt. Bei Paladin, Rotmagier und Beschwörer ist sie ab Werk aus, weil der Preis ein anderer ist: Ihr Heilzauber
+  heilt weniger als der eines Heilers und verdrängt einen ganzen GCD ihrer Rotation, und Heilen ist nicht ihre Aufgabe, solange ein Heiler steht. Unter den Heilern ist sie ab Werk überall an. Ihr
   einziger Grund, aus zu sein – der andere Heiler heilt schon –, ist das Verhalten eines anderen Spielers und trägt keine
   Voreinstellung. Aus wartet ein Mitglied unter den Heilschwellen neben einem zweiten Heiler, bis es in der kritischen Klasse steht;
   im Heilmodell sterben umso mehr, je später geheilt wird („Heilung“). An kostet je solchem GCD einen Schadenszauber und überheilt, wo der andere
@@ -69,16 +71,15 @@ mit ihr mehr Zauber und Überheilung (Abschnitt „Heilung").
 | Vorgabe | Kriterium | Konzeptstelle | Beleg | Messweg |
 |---|---|---|---|---|
 | Voreinstellung ist der Wert, der im Spielgeschehen sinnvoller ist (`.claude/rules/code.md`, „Option und Beobachtbarkeit“) | Eine Tarnung, deren Warten im Kampf etwas kostet, wartet ab Werk nicht | „Tarnung: Zufallsverzögerungen“ | A338, A358, A500 | unbelegt |
-| Eine Verzögerung ist wählbar nur unter der Schwelle, an der sie zu spät käme (seine Vorgabe, 03.11.2026) | Unterbrechung bei einem GCD Rest sofort; Provokation beim Gegner eines Mit-Tanks in Gefahr ohne Verzögerung, sonst höchstens bis zum ersten Treffer auf ein anderes Mitglied; Reinigung eines Zustands, der innerhalb von zwei GCDs abläuft, sofort | „Tarnung: Zufallsverzögerungen“, „Unterbrechung und Provokation“ | A500, A1323 | unbelegt |
+| Eine Verzögerung ist wählbar nur unter der Schwelle, an der sie zu spät käme (seine Vorgabe, 03.11.2026) | Unterbrechung bei einem GCD Rest sofort; Provokation beim Gegner eines Mit-Tanks in Gefahr ohne Verzögerung, sonst höchstens, bis der Gegner das andere Mitglied schlagen kann; Reinigung eines gefährlichen Zustands, der innerhalb von zwei GCDs abläuft, sofort | „Tarnung: Zufallsverzögerungen“, „Unterbrechung und Provokation“ | A500, A1323 | unbelegt |
 | „es soll ja nicht großartig überheilt werden, die spieler sollen nie richtig in gefahr geraten“; Einstellungen belassen, wenn das neue Modell Probleme bereiten könnte (31.10.2026) | Keine Messregel ersetzt eine Heilschwelle, wenn sie in einer Lage Leben kostet oder eine höhere Sicherheit erzwingt, als er wählt | „Heilung“, *Im Modell* | A470 | `heal_policy_model.py` |
 | Der Text einer Einstellung bindet (`.claude/rules/code.md`, „Kausalität“) | Mit „Heal ahead of incoming damage“ an liest jede Heilschwelle der Heiler-Rotationen die Vorausschau | „Heilung“ | A182, A358 | `check_heal_threshold_forecast.py` in der CI |
 | Swiftcast bleibt für Wiederbelebungen bereit (CLAUDE.md, „Spielweise“; 03.11.2026) | Bei jedem Job, der mit Swiftcast wiederbelebt, nimmt Schaden ihn nur auf ausdrückliche Wahl; jede solche Wahl ist ab Werk aus | „Swiftcast: Wiederbelebung oder Schaden“; Konzept 11 | A503 | Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit“ |
 | Sicherheit der Gruppe vor Schaden (CLAUDE.md, „Spielweise“) | „Engage settings“ bleibt seine Wahl, ab Werk die vorsichtige; keine Fläche zieht, was er nicht gezogen hat | „Ziele“ | A357, A358 | unbelegt |
 
 **Tragende Annahmen**
-- Treffer ohne Vorwarnung kommen so oft, wie das Modell sie zieht. Unbelegt; davon hängt ab, ob die festen Schwellen
-  oder um 10 bis 20 Punkte höhere die bessere Voreinstellung wären. Prüft: nichts; deshalb bleibt die Wahl seine
-  („Heilung“).
+- Treffer ohne Vorwarnung kommen so selten, wie gemessen („Heilung“, *Wie oft Treffer ohne Vorwarnung kommen*); davon hängt ab, ob die
+  festen Schwellen oder höhere die bessere Voreinstellung sind. Prüft: jeder neue Mitschnitt aus schwerem Inhalt.
 
 Optionen und Falsifikation stehen bei ihrem Gegenstand: „Tarnung: Zufallsverzögerungen“, *Optionen und Falsifikation*;
 „Heilung“, *Im Modell*; „Ziele“, „Wiederbelebung, Verbrauchsgüter, MP“ und „Takt“ führen sie bei der Einstellung.
@@ -159,27 +160,28 @@ dort nicht, wo Warten etwas kostet:
 |---|---|---|
 | „Interrupt delay range", „Provoke delay range" | 0 bis 0 s; Upstreams alte Vorgabe 0,5 bis 1 s wird beim Laden auf 0 gekürzt (A500) | eine wartende Unterbrechung verpasst ihr Wirken; eine wartende Provokation lässt den Gegner länger beim Falschen. Beide warten nie über die Schwelle, an der sie zu spät kämen (Absatz „Unterbrechung und Provokation“ unter der Tabelle) |
 | „Raise delay range" | 0 bis 0 s; Upstreams Vorgabe 3 bis 3 s wird ebenso auf 0 gesetzt (A1484) | der Gefallene liegt länger; er nimmt selbst an, wann er aufsteht (Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“) |
-| „Dispel delay range", „Auto-target delay range" | 0 bis 0 s | schon so. Die Reinigung wartet nie über die Schwelle, an der sie zu spät käme: Ein gefährlicher Zustand, der innerhalb von zwei GCDs abläuft (Verhängnis und ähnliche), wird beim nächsten freien GCD gereinigt (A500, A1323, Klasse zu seiner Vorgabe für Unterbrechung und Provokation). Zwei, weil Esuna ein GCD ist: Der nächste freie GCD kann einen ganzen GCD entfernt sein, und der Zustand geht erst rund 1 s nach dem Wurf (Konzept 07, „Reinigung oder Heilung“). Endete das Warten erst bei einem GCD Rest, käme die Reinigung nur noch, wenn der nächste GCD innerhalb von 1,5 s frei wird; sonst ließe RSR den Zustand als nicht mehr erreichbar laufen, und Verhängnis tötet. Preis: Mit einer gewählten Verzögerung wartet die Reinigung bei solchen Zuständen einen GCD kürzer, als gewählt |
+| „Dispel delay range", „Auto-target delay range" | 0 bis 0 s | schon so. Die Reinigung wartet nie über die Schwelle, an der sie zu spät käme: Ein gefährlicher Zustand, der innerhalb von zwei GCDs abläuft (Verhängnis und ähnliche), wird beim nächsten freien GCD gereinigt (A500, A1323, Klasse zu seiner Vorgabe für Unterbrechung und Provokation). Zwei, weil Esuna ein GCD ist: Der nächste freie GCD kann einen ganzen GCD entfernt sein, und der Zustand geht erst rund 1 s nach dem Wurf (Konzept 07, „Reinigung oder Heilung“). Endete das Warten erst bei einem GCD Rest, käme die Reinigung nur noch, wenn der nächste GCD innerhalb von 1,5 s frei wird; sonst ließe RSR den Zustand als nicht mehr erreichbar laufen, und Verhängnis tötet. Preis: Von einer gewählten Verzögerung bleibt bei solchen Zuständen nur, was vor den letzten zwei GCDs liegt |
 | „Downtime healing delay range" | 0,5 bis 1 s, bleibt | sie entprellt „nichts zu tun": Ein Augenblick ohne Ziel – ein Rudel stirbt, das nächste ist noch nicht gewählt – löste sonst eine Füllheilung statt des nächsten Angriffs aus (Upstream 5b16e58ed, „fix: add delay for heal when nothing to do"). Der Wert liegt auf einem flachen Stück (Absatz unter der Tabelle) |
 | „Out of combat delay range" | 0 bis 0 s; Upstreams Vorgabe 2 bis 3 s wird beim Einlesen einer alten Datei auf 0 gesetzt (A1484) | Sprint und Peloton nach dem Kampf: Warten kostet Weg und erspart nichts (Absatz unter der Tabelle) |
-| „Stop casting delay range" | 0,5 bis 1 s, bleibt | nur mit „Stop casting when the target dies" (ab Werk aus); beide ohne Wirkung: Stirbt das Ziel mitten im Wirken, bricht das Spiel den Zauber selbst ab, im Median 0,1 s nach dem Tod (134 von 134 Zaubern, deren Ziel mehr als 0,7 s vor dem Ende starb; 26 Mitschnitte, 22.12.2026). In den letzten 0,7 s geht der Zauber noch durch. Eine Verzögerung von mindestens 0,5 s läuft damit immer hinter dem Abbruch des Spiels her. Beide stammen von Upstream und bleiben, weil sie im Kampf nichts kosten |
+| „Stop casting delay range" | 0,5 bis 1 s, bleibt | nur mit „Stop casting when the target dies" (ab Werk aus); beide ohne Wirkung: Stirbt das Ziel mitten im Wirken, bricht das Spiel den Zauber selbst ab, im Median 0,1 s nach dem Tod (134 von 134 Zaubern, deren Ziel mehr als 0,7 s vor dem Ende starb; 26 Mitschnitte, 22.12.2026). In den letzten 0,7 s geht der Zauber noch durch. Eine Verzögerung von mindestens 0,5 s läuft damit immer hinter dem Abbruch des Spiels her. Kürzer gestellt, bräche RSR höchstens in den letzten 0,7 s ab, in denen der Zauber sonst noch auf ein totes Ziel liefe, und gäbe den GCD um diese Spanne früher frei. Beide stammen von Upstream und bleiben: Anders als die entfernten Optionen des Beschwörers schaden sie in keiner Stellung, und jede entfernte Zeile ist eine Merge-Stelle |
 | „Delay between clicks" | 0,1 bis 0,2 s, bleibt | kürzer als die Animationssperre jeder Aktion (das Spiel sperrt nach einer Aktion länger, als die Spanne höchstens erlaubt, 0,25 s): kein Preis im Kampf |
 | Tastendrücke je Aktion | fest 2 bis 3 | simulierte Tastendrücke auf der Leiste, kein Einfluss auf die Aktion; die Einstellung „Presses per action" hat Upstream entfernt (f1ef35ea1) |
 
 **Die beiden Entprellungen** („Downtime healing delay range“, „Out of combat delay range“; A1484) sind keine Tarnung: Sie
 warten ab, ob der Kampf gleich weitergeht. Ihr Wert hätte eine Größe zur Laufzeit, wenn eine Lücke eine erkennbare Länge
-hätte – wenn also das Weiterkämpfen nach einer bestimmten Zeit unwahrscheinlicher würde. *Gemessen* (27 Mitschnitte):
+hätte – wenn also das Weiterkämpfen nach einer bestimmten Zeit unwahrscheinlicher würde. *Gemessen* (27 Mitschnitte, 24.12.2026):
 - *Kampfzustand* (858 Lücken innerhalb eines Gebiets): Je Sekunde Warten kehrt der Kampf in den ersten fünf Sekunden
   gleichbleibend in 2 bis 3 % der Fälle zurück (13, 27, 19, 19 und 22 Lücken je Sekunde); neun Lücken waren kürzer als
   0,5 s. 93 % dauerten über 3 s, mehr als die Hälfte über 20 s. Warten sagt also nichts darüber, ob der Weg beginnt. Bei 2 bis 3 s
-  geht der Heiler oder Tank jeden Weg zum nächsten Rudel um rund 0,75 s später zu Ende (2,5 s ohne die 30 % des
-  Sprints). Peloton hat keinen Preis: Es endet mit dem nächsten Kampf und steht nach 5 s wieder bereit. Ab Werk 0.
+  kommt der Heiler oder Tank auf Wegen, die kürzer sind als der Sprint (20 s außerhalb des Kampfes, danach Trab), um bis zu 0,6 s später an
+  (2,5 s ohne die 30 % des Sprints, aufgeholt im Sprinttempo; die 30 % nennt kein Wirktext, unbelegt). Peloton hat keinen Preis: Es endet mit dem nächsten Kampf und steht nach 5 s wieder bereit. Ab Werk 0.
   *Preis:* In 7 % der Lücken beginnt der Kampf binnen 3 s wieder, und Sprint fehlt ihm für höchstens eine Minute.
 - *Füllheilung* (leere GCDs der Heiler anderer Spieler im Kampf, 13.048 ab 0,5 s): Ob seit 0,3, 0,5, 1 oder 2 s nichts
   ging, der nächste Angriff folgt in 22, 19, 16 und 13 % der Fälle binnen einer halben Sekunde. Auch hier gibt es
-  keine Länge, nach der die Lücke „echt“ ist. Kürzer warten heißt mehr Heilung und je begonnener Heilung höchstens ihre
-  Wirkzeit später angreifen; länger warten umgekehrt. Beides hält sich in etwa die Waage, deshalb bleibt der Wert und
-  bleibt wählbar. Wer unter einer Heilschwelle steht, wartet nie: Die regulären Heilpfade laufen davor.
+  keine Länge, nach der die Lücke „echt“ ist. Kürzer warten heißt mehr Heilung, und je begonnener Heilung fällt der nächste Angriff bis zu einem
+  GCD später (Cure wirkt 1,5 s, sperrt aber 2,5 s); länger warten umgekehrt. Bei 0,5 s kostet jede fünfte Füllheilung einen Teil dieses GCDs, vier von
+  fünf fallen in eine Lücke, die ohnehin leer bliebe; das Messmaß sind leere GCDs anderer Heiler, die auch aus Bewegung entstehen, ein Ersatzmaß also. Der Wert
+  bleibt und bleibt wählbar. Wer unter einer Heilschwelle steht, wartet nie: Die regulären Heilpfade laufen davor.
 
 *Optionen und Falsifikation* für die Voreinstellungen der Tarnung (A338, A358, A500):
 - (0) Nullvariante, Upstreams Vorgaben (Unterbrechung und Provokation 0,5 bis 1 s, Wiederbelebung 3 s): Eine
@@ -203,11 +205,10 @@ Verzögerung nur unter der Schwelle, an der sie zu spät käme (seine Vorgabe, 0
 - *Unterbrechung:* Bleibt dem Zauber nur noch ein GCD, geht sie sofort (`TargetUpdater`).
 - *Provokation beim Gegner eines anderen Tanks* (in Gefahr oder vor einem Tankbuster, „Take the enemy from a co-tank in
   danger"): keine Verzögerung. Hier ist jeder Augenblick der, in dem der Tankbuster auf den Falschen fallen kann.
-- *Provokation eines Gegners, der sich einem anderen Mitglied zuwandte:* Sie wartet höchstens bis zu dessen erstem
-  Treffer auf dieses Mitglied (`DataCenter.LastStrikeByEnemy` aus dem Effekt-Handler, `TargetUpdater.ProvokeCannotWait`).
-  Im Kampf: Ein Gegner läuft auf den Heiler zu; solange er ihn nicht getroffen hat, darf die Provokation warten; mit
-  dem ersten Treffer geht sie. Ein zweiter Treffer durch die Verzögerung ist damit ausgeschlossen, ein erster nicht –
-  er wäre auch ohne Verzögerung oft gefallen, weil eine Provokation als Fähigkeit auf ihr Webfenster wartet.
+- *Provokation eines Gegners, der sich einem anderen Mitglied zuwandte:* Sie wartet höchstens, bis er dieses Mitglied schlagen kann, also bis er in
+  seiner Angriffsreichweite steht oder es schon getroffen hat (`TargetUpdater.ProvokeCannotWait`). Im Kampf: Ein Gegner läuft auf den Heiler
+  zu; unterwegs darf die Provokation warten, bei der Ankunft geht sie. Bis zum ersten Treffer zu warten, wäre zu spät: Nach dem Tod des Tanks
+  wendet sich ein Boss dem Heiler zu, der oft schon in Reichweite steht, und in schwerem Inhalt kann sein erster Schlag töten.
 - *Alte Werte:* Gespeicherte Konfigurationen mit genau Upstreams alter Vorgabe (0,5 bis 1 s) werden beim Laden auf 0
   gesetzt (`Configs.Migrate`, eigene Zählung `ForkVersion`, damit ein Versionssprung von Upstream sie weder überspringt
   noch wiederholt). Andere Werte bleiben; die Schwellen begrenzen sie im Kampf.
@@ -230,9 +231,12 @@ Sichtkegel, Übungspuppen: Absichten, die das Spiel nicht kennt.
   „Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen“).
 - **„Boss time to kill" (90 s)** entscheidet nur noch über Gegner, denen das Spiel keinen Bossrang gibt (A1483). Der Rang
   im Blatt `BNpcBase` (2 oder 6, `IsBossFromIcon`) sagt, ob ein Gegner ein Boss ist, und er geht der Schätzung vor.
-  *Gemessen* (27 Mitschnitte, 435 gefallene Bosse, 2.506 gewöhnliche Gegner, Schätzung über 30 s wie im Code): Die 90 s
+  *Gemessen* (27 Mitschnitte, 24.12.2026, 435 gefallene Bosse, 2.506 gewöhnliche Gegner, Schätzung über 30 s wie im Code): Die 90 s
   erkannten einen Boss in 66 % seiner Kampfsekunden, 153 von 435 nie; einen gewöhnlichen Gegner hielten sie in 11 % der
-  Sekunden für einen Boss, die Rudelgegner der Dungeons (Rang 3) in den ersten acht Sekunden in 22 %. *Folge:*
+  Sekunden für einen Boss, die Rudelgegner der Dungeons (Rang 3) in den ersten acht Sekunden in 22 %. Boss heißt hier: mit Bossrang im Blatt;
+  dass der Rang trägt, was die Verbraucher brauchen, zeigt die Gegenprobe an Abtausch: 42 Gegner mit Bossrang schlugen in ihn, keiner nahm Gemach
+  an, von 265 Rudelgegnern mit Rang 3 taten es 222 (A1483). *Schwäche:* Ein Boss, der stufensynchron in Sekunden fällt, zählt ebenfalls sofort als Boss; Regeln
+  mit eigener Restzeit (DoT, Burst) fragen sie zusätzlich. *Folge:*
   `IsBossFromTTK` nennt jeden Gegner mit Bossrang einen Boss, sofort und in jeder Phase; ohne Rang gilt weiter die Zahl
   (langlebige Gegner der offenen Welt). Wo ein falscher Boss schadet, zählt der Rang allein: bei der Zahl der Gegner für
   Abtausch und beim Ansturm der Tanks als Schaden (Konzept 02).
@@ -274,7 +278,7 @@ Prüfung).
 - **Die natürliche Regeneration** gibt je 3-s-Tick 1 % der maximalen HP im Kampf und 10 % außerhalb (Konzept 07,
   „Heilung außerhalb des Kampfes“, *Die natürliche Regeneration*). Sie wirkt bei jeder Gesundheit unter voll gleich –
   „knapp darunter" nutzt sie nicht besser als „deutlich darunter"; voll geheilt verfällt sie. Die Heilungen nach den
-  Schwellen überheilen wenig: Afflatus solatii und Tetragrammaton je etwa 8 %, Vitra 18 %, Resega bis 35 %, Resedra 48 %
+  Schwellen überheilen am Einzelziel wenig, in der Fläche bis zur Hälfte (seine Mitschnitte vom 25. und 26.10.2026): Afflatus solatii und Tetragrammaton je etwa 8 %, Vitra 18 %, Resega bis 35 %, Resedra 48 %
   (eine Fläche über alle acht; ihre Flagge liest bei mehr als vier Mitgliedern die vier niedrigsten). Die große
   Überheilung kommt von Aktionen, die unabhängig vom Bedarf fallen: Afflatus laetitiae am Lilien-Überlauf (62–67 %,
   bezahlt von Afflatus miseriae) und Assise, eine Schadensfähigkeit auf ihrer Abklingzeit (84–97 %).
@@ -305,15 +309,23 @@ Prüfung).
   - Eine aus den bisherigen Treffern je Mitglied gelernte Startschwelle ist im Raid sicherer, in der Leichtgruppe
     gefährlicher: Bis zum ersten großen Treffer setzt sie zu tief an. Nur bei Gefahr zu heilen kostet überall Tote.
   - Aufstocken nur mit kostenlosen Mitteln – Fähigkeiten und Lilien, wo sie ganz treffen – ist in der Leichtgruppe und im Raid sicherer als die festen
-    Schwellen, bei Treffern auf einen Teil nicht, und kostet außerhalb des Dungeons trotzdem 1 bis 3 Heilzauber: Was früh fällt, fehlt später und wird mit Zaubern ersetzt. In keiner
-    Lage ist es so sicher wie um 10 Punkte höhere Schwellen. Fähigkeiten schon
+    Schwellen, bei Treffern auf einen Teil nicht, und kostet außerhalb des Dungeons trotzdem 1 bis 3 Heilzauber: Was früh fällt, fehlt später und wird mit Zaubern ersetzt. In der Leichtgruppe und bei
+    Treffern auf einen Teil ist es weniger sicher als um 10 Punkte höhere Schwellen, im Raid gleich innerhalb der Streuung. Fähigkeiten schon
     bei vollen Ladungen zu verbrauchen, bringt neben der Flächenregel fast nichts (Raid und Treffer auf einen Teil je 24.000 Kämpfe,
     die übrigen Lagen 6000): bei Treffern auf einen Teil 1,2 ± 0,5 Tote weniger von 74 bei gleich vielen Heilzaubern, im Raid 0,3
     Heilzauber weniger bei gleich vielen Toten, sonst kein Unterschied. Dafür fiele eine Heilung über der Schwelle, die der Spieler
     für sie eingestellt hat; deshalb nicht gebaut.
   - Die festen Schwellen mit der Regel „Die Fläche statt der Einzelheilung, wo sie mehr heilt“ (Konzept 07, A1481) sind in
-    jeder Lage mindestens so sicher wie ohne sie und kosten außerhalb des Dungeons weniger Heilzauber (im Dungeon 0,2 mehr). So gelten sie im
+    jeder Lage mindestens so sicher wie ohne sie und kosten außerhalb des Dungeons weniger Heilzauber (im Dungeon 0,2 mehr). *Preis:* 4 bis 7 Punkte
+    mehr Überheilung, bezahlt mit Heilung, die niemand braucht, nicht mit Leben oder Zaubern. So gelten sie im
     Plugin; die erste Zeile der Tabelle ist der Vergleich ohne diese Regel.
+  - *Wie oft Treffer ohne Vorwarnung kommen* (34 Mitschnitte vom 01. bis 30.12.2026, Treffer auf Mitglieder außer Tanks ab 15 % ihrer LP;
+    angekündigt heißt: dieselbe Aktion wirkte ein Gegner binnen 10 s, oder ihre Quelle beendete binnen 2,5 s ein Wirken): je 180 s Kampf in der
+    Leichtgruppe 0,8 (658 Kampfminuten), in der Vollgruppe 5,5 (439), in der Allianz über alle 24 Mitglieder 6,6 (571); ab 40 % der LP 0,1, 1,6 und 2,3.
+    Die Lagen oben ziehen in der Leichtgruppe rund 10 je 180 s, im Raid 8, also 12-mal und 1,5-mal so viele. Mit den gemessenen Häufigkeiten
+    (3000 Kämpfe je Lage) sterben im Modell unter den Schwellen ab Werk, um 10 Punkte höheren und um 10 Punkte tieferen je 100 Kämpfe in der
+    Leichtgruppe 0,03, 0,03 und 0,6, im Raid 2,1, 1,8 (Standardfehler 0,16) und 2,9 bei 15, 18 und 12 sowie 23, 28 und 16 Heilzaubern. *Schluss:* Die
+    Schwellen ab Werk stehen am Knick: Höher bringt nichts Messbares und kostet Heilzauber, tiefer kostet Leben. Sie bleiben die Voreinstellung.
   Als Ersatz der Schwellen ist keine Messregel gebaut: Die gelernte Startschwelle und das Heilen nur bei Gefahr kosten in
   einer Lage Leben; „Heilen, wo die Heilung ganz trifft“ zwänge jedem Spieler die höhere Sicherheit auf, die er sonst mit
   den Schwellen selbst wählt (seine Vorgabe, die Einstellungen zu belassen).
@@ -334,16 +346,18 @@ Prüfung).
   Ziel (Konzept 07, „Die Rangfolge der Zielwahl“). „When the lowest party HP is below" setzt dieselbe Haltung für die
   Füllheilung, wo kein Ziel angreifbar ist, und begrenzt sie auf die Mitglieder darunter (Konzept 07, „Die Füllheilung:
   heilen, wenn nichts anderes zu tun ist“).
+- **Flächenheilung, die im Wirken überflüssig wird:** Von 430 eigenen Flächen-Heilzaubern, bei deren Beginn jemand unter 75 % stand, landeten 105 (24 %), als
+  niemand mehr darunter stand (34 Mitschnitte vom 01. bis 30.12.2026; bei anderen Heilern 351 von 767). Jeder kostet MP und den Rest eines GCDs.
+  *Regel:* Dieselbe Einstellung, die Einzelheilungen abbricht, gilt auch für sie, mit denselben fünf Bedingungen je Mitglied (Konzept 07, „Einen Heilzauber
+  abbrechen, den andere überflüssig gemacht haben“): Abbruch erst, wenn kein getroffenes Mitglied sie noch braucht und die Heilung anderer es dorthin brachte. Sie
+  bleibt ab Werk aus: Ein abgebrochener Zauber fehlt als Polster gegen den nächsten Treffer.
 - **Nicht gebaut, zu klein:** Die Lilie am Überlauf auf Afflatus solatii statt laetitiae, wo sie mehr heilt, hätte an
   seinen Abenden bis zum 31.10.2026 (A470) 0 und höchstens 4 % mehr wirksame Lilienheilung gebracht (nicht jede fiel am
-  Überlauf). Eine Flächenheilung abzubrechen, wenn die Gruppe während des Wirkens anderweitig hochgeheilt wird, wie es
-  „Stop single-target GCD heals once the target is above the threshold" für Einzelheilungen tut (Konzept 07, „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“), hätte 2
-  von 15 Flächenheilungen betroffen.
-- **Wenn er die Gruppe voller halten will:** Um 10 Punkte höhere Schwellen senken im Modell die Tote in der Leichtgruppe
-  mit Treffern ohne Vorwarnung von 5,1 auf 0,4 je 100 Kämpfe und die Zeit unter 30 % auf gut ein Drittel, im Raid von 3,8 auf
-  2,6 und auf zwei Drittel – für rund 2 bis 3 Heilzauber mehr je Heiler und 180 s (2 bis 4 % seiner GCDs), 4 bis 5 Punkte mehr
-  Überheilung und 3 bis 9 Punkte weniger genutzte Regeneration. 20 Punkte höher ist sein Bild (*Im Modell*). Wie oft
-  Treffer ohne Vorwarnung kommen, ist die Annahme des Modells; deshalb bleibt die Wahl seine.
+  Überlauf).
+- **Wenn er die Gruppe voller halten will:** Um 10 Punkte höhere Schwellen halbieren bei gemessener Trefferhäufigkeit in der Leichtgruppe die Zeit unter 30 % (0,4 auf 0,2 s je
+  180 s) und senken sie im Raid um ein Sechstel; Leben retten sie dort nicht messbar. Preis: 3 Heilzauber je Kampf in der Leichtgruppe, 5 im Raid über beide Heiler
+  (3 bis 4 % ihrer GCDs) und 4 bis 5 Punkte Überheilung. Nur wo Treffer ohne Vorwarnung zwölfmal so oft kämen, senkten sie die Toten von 1,3 auf 0,2 je 100
+  Kämpfe – in blindem Fortschritt, wenn die Gruppe Mechaniken noch verpatzt. 20 Punkte höher ist sein Bild (*Im Modell*).
 
 - **Die Schwellen auf den Gruppendurchschnitt.** Horoscope und Lady of Crowns (Astrologe), Holos und Pneuma (Weiser),
   Fey Blessing und Indomitability unter der Notfallschwelle sowie Recitation mit Indomitability (Gelehrter) vergleichen
@@ -352,15 +366,14 @@ Prüfung).
   zum Eintreffen verliert; bei den Fähigkeiten reicht die Vorausschau nur über die Animationssperre, dort ändert sich
   fast nichts. Mit der Vorausschau aus lesen die Schwellen den Stand.
 
-- **Schutzschwellen der Tanks lesen die Gesundheit ohne Vorausschau** (Cover, Intervention, The Blackest Night,
+- **Schutzschwellen der Rotationen lesen die Gesundheit ohne Vorausschau** (Cover, Intervention, The Blackest Night,
   Tengentsu des Samurai). Keine Lücke: Die Vorausschau einer sofort wirkenden Fähigkeit reicht nur über die
   Animationssperre (`GetForecastHealthRatio(instant)`), und der Text von „Heal ahead of incoming damage" nennt
   Heilschwellen, nicht Schutz.
 - **„AoE heal HP spread"** wählt zwischen Flächen- und Einzelheilung über die Streuung der Gesundheit. Die Rechnung über
   die wirksame Heilmenge – Fläche, wo sie mehr von dem heilt, was fehlt, als die Einzelheilung auf dem, dem am meisten
-  fehlt – ändert im Modell höchstens 2 von 104 Toten je 100 Kämpfe (Standardfehler 0,9), bei Treffern auf zwei bis sechs
-  Mitglieder, und in den übrigen Lagen nichts über dem Rauschen; sie bräuchte die
-  gemessene Heilmenge beider Aktionen und vor der ersten Landung im Gebiet doch die Streuung. Nicht geändert.
+  fehlt – gilt daneben als eigene Regel (Konzept 07, „Die Fläche statt der Einzelheilung, wo sie mehr heilt“; Gewinn im Modell oben). Die
+  Streuung bleibt für die Flächenflagge: Vor der ersten Landung im Gebiet ist keine Heilmenge gemessen.
 - **„Stop healing when enemies will die within"** gilt für jede Rolle, wie ihr Text sagt („In combat, automatic healing
   stops when the enemies' average time to kill is below this“): Sterben die Gegner im Mittel früher, heilt niemand mehr
   automatisch (`StateUpdater.CanUseHealAction`, `PackTimeToKill`). Sie weicht wie jede strategische Rückhaltung bei
@@ -370,7 +383,8 @@ Prüfung).
   gemeldet hat – der Weißmagier wirkte Sanctus, während der Tank unter 20 % stand, weil die mittlere Zeit bis zum Tod
   des Rudels unter 8 s lag. Der Fork hatte die Heiler deshalb ausgenommen; das nahm dem Heiler die Ersparnis ganz und
   widersprach dem Text. Preis: Ein Mitglied, das am Ende eines Rudels knapp über Gefährdungsklasse 1 steht, bekommt
-  keine Heilung, bis es hineinfällt oder die Gegner sterben.
+  keine Heilung, bis es hineinfällt oder die Gegner sterben. Folgt das nächste Rudel sofort, geht es so in den nächsten Kampf; dort öffnen die
+  Heilschwellen mit dem ersten GCD wieder.
 - **„Heal a target under an invulnerability only below this HP"** ist eine Haltung (wie tief ein Tank unter
   Unverwundbarkeit fallen darf); Living Dead folgt eigenen Regeln (Konzept 09, „Living Dead ist ein Zeitproblem, kein Zustandsproblem“).
 
@@ -402,7 +416,10 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
   vor ihm ablaufen (ihre Wirkdauer, die die Jobregeln über `BMRShouldRefreshBefore` schon lesen). Bei einem Tank mit
   sofort wirkenden GCDs ist das die Ausführungssperre, bei einem Heiler mitten in einem Zauber dessen Restwirkzeit; 3 s
   für Tankbuster und Rückstoß und 5 s für Flächen decken beides, solange die Restwirkzeit darunter liegt. Eine
-  Wiederbelebung ohne Swiftcast mit längerer Wirkzeit deckt kein Vorlauf. Eine Untergrenze aus dem GCD änderte nur einen Wert, den er selbst unter einen GCD setzt – gegen den Text
+  Wiederbelebung ohne Swiftcast mit längerer Wirkzeit deckt kein Vorlauf, ebenso wenig Rainbow Drip (4 s), Creature Motif und Slipstream (je 3 s) vor
+  einem Rückstoß: Beginnt einer davon kurz vor dem Vorlauf, kommt Surecast zu spät, und der Magier wird gestoßen. *Regel:* Der Vorlauf für den
+  Rückstoß ist mindestens die Restwirkzeit des laufenden Zaubers samt Ausführungssperre; ein Zauber, der über den letzten möglichen Druck
+  hinausliefe, beginnt nicht, bevor Surecast liegt. Eine Untergrenze aus dem GCD änderte nur einen Wert, den er selbst unter einen GCD setzt – gegen den Text
   der Einstellung, die ihm die Wahl gibt. Die Ungenauigkeit der Vorhersage von BossModReborn ist nicht gemessen; sie
   wäre der eigentliche Grund für einen Spielraum. Nicht geändert.
 
@@ -456,11 +473,11 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
 „Countdown lead time" (`CountDownAhead`, 0 bis 0,7 s, ab Werk 0,4 s) legt fest, wie lange vor dem Ende des Countdowns
 der erste Angriff fällt: Ein Vorabzauber beginnt seine Wirkzeit plus diese Spanne vor dem Ende und endet um sie zu früh
 (Rotmagier Veraero, Piktomant, Beschwörer, Schnitter Harpe, Paladin Holy Spirit); eine Sofortaktion fällt um sie vor dem
-Ende (Ninja, die Provokation des Dunkelritters). Die 0,4 s treffen den Augenblick, in dem auch die anderen zuschlagen
-(A1484): An 24 Countdowns aus 27 Mitschnitten lag der erste Treffer eines anderen Spielers im Median 0,85 s vor dem Ende des mitgeschriebenen Countdowns, der erste eigene, wo
+Ende (Ninja, die Provokation des Dunkelritters). Der Wert ist eine Haltung – wie früh vor der Null der Spieler zuschlagen will –, kein Ergebnis; geeicht
+sind die 0,4 s so (A1484, 24.12.2026; der Wert seiner Konfiguration ist nicht bekannt): An 24 Countdowns aus 27 Mitschnitten lag der erste Treffer eines anderen Spielers im Median 0,85 s vor dem Ende des mitgeschriebenen Countdowns, der erste eigene, wo
 seine Figur den Kampf begann, 0,63 bis 0,86 s davor. Eine Automatik hätte nichts, woran sie sich hielte: Wann eine
 Gruppe zuschlägt, ist ihre Gewohnheit, und schlägt jemand früher zu, beginnt der Kampf ohnehin, und die Rotation läuft
-sofort. Ein kleinerer Wert ließe ihn nach der Gruppe beginnen, ein größerer zöge vor dem Tank. „Minimum update
+sofort. Ein kleinerer Wert ließe ihn nach der Gruppe beginnen, ein größerer träfe häufiger vor dem Tank. „Minimum update
 interval“ (`MinUpdatingTime`, je Job, ab Werk 0) ist die Aktualisierung: RSR lässt die Durchläufe aus, bis seit dem
 letzten diese Spanne vergangen ist (`MajorUpdater.OnUpdate`); bei 0 entscheidet es jeden Frame. Die Gruppe „Takt“ der
 Tabelle zählt den Bestand vom 25.10.2026; am Code sind es heute (gezählt am 19.12.2026) diese drei – „Countdown lead
@@ -524,7 +541,7 @@ gegen jede Stelle, die sie liest, auch über eine abgeleitete Eigenschaft.
   während des Kampfes die gespeicherten Einstellungen `AddCrimsonCyclone` und `SummonOrder` um und setzt sie danach
   nicht zurück; nach dem Kampf gelten die Werte der Vorgabe weiter. Ob das gewollt ist, entscheidet sein Autor.
 - *Nach der Änderung des Forks:* „Uses Swiftcast or Acceleration“ (BeirutaRDM) gilt weiter – Acceleration immer,
-  Swiftcast ohne Rücklage für die Wiederbelebung (Konzept 11, „Zustand von Spontaneität“, A936).
+  Swiftcast nur, wo die Rücklage für die Wiederbelebung ihn freigibt (Konzept 11, „Zustand von Spontaneität“, A936).
 
 **Swiftcast: Wiederbelebung oder Schaden** (sein Vorschlag, dann seine Vorgabe, 03.11.2026:
 „schaden wird häufiger generiert als rezz, also muss verhindert werden, dass swiftcast für rezz nicht bereitsteht, außer spieler will explizit nicht mit swiftcast rezzen";
@@ -596,7 +613,7 @@ des Masked Carnivale, 13 von 13 des Blaumagiers, 23 von 23 des Beastmasters.
 | PvP, Xenoglossy (untere und obere LP-Schwelle) | Haltung mit Laufzeiturteil: Zwischen den Schwellen geht es, wenn beide Ladungen voll sind oder der Schlag tötet |
 | PvP, Shadowbringer (LP-Schwelle) | Haltung mit Laufzeiturteil: Seine 12.000 LP Kosten fallen nicht an, solange dich der gemessene Verlauf in die kritische Klasse führt |
 | Masked Carnivale: zehn Sperren je Kontrolle, Element, Schwäche | Notausschalter; Grund und Voreinstellung: Konzept 22, „Die Kontrollfelder bedeuten Immunität“ |
-| Blaumagier: Kampfinstinkt, Totalabwehr, Gobhaut, Transfusion, Bestialischer Zorn, sichere Mondflöte, Set verbessern | seine Entscheidung |
+| Blaumagier: Kampfinstinkt, Totalabwehr, Gobhaut, Assimilation, Bestialischer Zorn, sichere Mondflöte, Set verbessern | seine Entscheidung |
 | Blaumagier: Schlechter Atem als Minderung | seine Entscheidung, ab Werk an |
 | Blaumagier: Zauber mit geringer Chance | Notausschalter, ab Werk an: Welcher Zauber lohnt, misst der Kampf |
 | Blaumagier: LP-Schwelle der Rakete, LP-Schwelle für Verschlingen, MP-Schwelle, Nieser zum Unterbrechen | entfernt (A1513) |
@@ -619,7 +636,8 @@ Chance“ und „MP, Minderung und Unterbrechung“):
 belassen: Der beste Wert wechselt mit LP, Stufe und Set. (B) Gebaut: Zahlen durch die Messung ersetzt, Haltungen
 belassen. *Falsifikation:* (1) *Kein Defekt:* am Wirktext und an den Abklingzeiten widerlegt. (2) *Option falsch:* Gegen
 eine immune Art kosten die Zauber mit geringer Chance einen GCD, ohne Rakete im Set mehrere, begrenzt durch den
-halbierten Wert je Fehlversuch; ein Treffer auf eine anfällige nimmt die Hälfte bis alle ihrer LP. (3) *Ausgeliefert, und nichts ändert sich?* Wo jeder
+halbierten Wert je Fehlversuch; ein Treffer auf eine anfällige nimmt die Hälfte bis alle ihrer LP, ein Vielfaches des verdrängten Füllzaubers. Widerlegt: Der Verlust ist begrenzt, der
+Gewinn nicht (Rechnung: Konzept 01, BLU). (3) *Ausgeliefert, und nichts ändert sich?* Wo jeder
 Gegner immun oder höherer Stufe ist, ändert sich nur die Minderung.
 
 ## Bilanz im Kampf
@@ -633,8 +651,9 @@ Vorausschau nur über die Animationssperre. *Chance:*
 `PartyMembersForecastAverHP` steht jeder Rotation offen. *Bedrohung:* keine neue – mit der Vorausschau aus lesen die
 Schwellen den Stand. *Überwiegt:* der Nutzen, klein, und die Schwellen einer Rotation meinen denselben Zeitpunkt.
 
-**Verzögerung der Wiederbelebung.** *Stärke:* Ein Gefallener steht bis zu 3 s früher auf. *Schwäche:* keine im Kampf;
-zwei Wiederbeleber auf denselben Leichnam verhindert der Ausschluss, sobald einer wirkt (Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“). *Bedrohung:*
+**Verzögerung der Wiederbelebung.** *Stärke:* Ein Gefallener steht bis zu 3 s früher auf. *Schwäche:* Zwei Wiederbeleber auf denselben Leichnam verhindert der Ausschluss erst, sobald einer wirkt (Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“); wer mit
+Spontaneität wirkt, zeigt kein Wirken, und bis sein Status landet, kann ein zweiter seine Spontaneität auf denselben verbrauchen. Eine gewählte Spanne streut das, Upstreams feste
+3 s nicht. *Bedrohung:*
 RSR wirkt sichtbar schneller als ein Mensch – das ist die Abwägung, die der Spieler mit der Einstellung trifft.
 *Überwiegt:* der Nutzen; seine eigene Einstellung stand ohnehin auf 0 (C35).
 
@@ -643,4 +662,5 @@ RSR wirkt sichtbar schneller als ein Mensch – das ist die Abwägung, die der S
 - Seine Konfiguration ist nicht messbar; bekannt ist nur, dass er die Verzögerung der Wiederbelebung auf 0 gesetzt
   hatte (C35). Eine Aussage über eine Voreinstellung sagt nichts über seinen Wert.
 - *Prüfgrad:* statisch am Code (jeder Leser der genannten Einstellungen, 25.10.2026), Versionsgeschichte für die
-  Herkunft, Compile; die Heilschwellen dazu im Modell `heal_policy_model.py` (31.10.2026).
+  Herkunft, Compile; die Heilschwellen dazu im Modell `heal_policy_model.py` (31.12.2026); Verzögerungen, Boss-Schätzung, Klartraum-Linien und
+  Countdown an den ACT-Mitschnitten, die bei jeder Messung stehen (22. bis 31.12.2026). Im Spiel nicht eigens beobachtet.

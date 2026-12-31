@@ -850,8 +850,9 @@ nicht, weil Füller und Fläche auf verschiedenen Stufen steigen:
   Gravity II und Ladonsbite, drei für Holy III, Dyskrasia II und Impact, vier für die Fläche des Ninja und drei im Doton,
   zwei für Impact unter Acceleration. Beim Schnitter nennt es drei; nach den Wirktexten bringt die Fläche dort 480
   gegen 507 je GCD, RSR folgt dem Wirktext.
-- *Leisten:* Füllt das Einzelziel seine Leiste schneller, hebt der Vergleich die Zahl nur an und senkt sie nicht: Kein Wirktext nennt,
-  was ein Punkt wert ist. Das trifft den Maschinisten ab Clean Shot (Batterie) und den Ninja.
+- *Leisten:* Füllt das Einzelziel seine Leiste schneller, hebt der Vergleich die Zahl nur an und senkt sie nicht. Das trifft den
+  Maschinisten ab Clean Shot (Batterie; ihr Wert aus den Texten der Automaton Queen: Konzept 14, „Maschinist“) und den Ninja, für dessen
+  Ninki kein Wirktext einen Wert nennt.
 - *Lagen aus Wirktexten:* Barrage lässt Refulgent Arrow dreimal treffen und hebt Shadowbite auf den genannten Wert;
   Acceleration hebt Impact; Hollow Nozuchi trifft mit Hakke Mujinsatsu jeden Gegner im Doton.
 - *Eigene Zahl des Spielers:* Wer „Targets needed to use this action“ ändert, bekommt seine Zahl. Das Feld zeigt sonst die geltende; auf den Wert ab

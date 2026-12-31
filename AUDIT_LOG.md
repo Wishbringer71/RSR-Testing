@@ -45764,6 +45764,22 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
   zum Gegner statt zur mitwandernden Arenamitte und endet ab 40 Yalm. In RSR war nichts zu ändern.
 - *Prüfgrad:* statisch, Compile, Prüfskripte, Mitschnitte vor der Änderung; die Wirkung danach ist im Spiel nicht gesehen, kein zweiter Prüfer.
 
+### A1709 · Konzepte 13, 14 und 18 in sich geprüft: Flächen, Aktionsmatrix, Einstellungen (31.12.2026)
+
+- *Anlass:* sein Auftrag vom 31.12.2026, Konzepte und Code nacheinander zu optimieren; Schritt 1 (Konzept in sich). Vier Einheiten von Konzept 13, dazu die offenen Befunde zu 14 und 18.
+- *Befund, je Klasse:* Aussage weiter als ihr Beleg (Matrix „jede Kampfaktion“ gegen Blaumagier und Beastmaster), Regel mit unbenanntem Preis (Tanks: Fläche ab zwei
+  Gegnern kostet auf genau zweien rund 30 % der Füller), offene Frage, die eine Quelle beantwortet (Wert der Batterie), Annahme statt Messung (Treffer ohne Vorwarnung).
+- *Wildfire beim Tod des Ziels:* 509 Wildfire in 34 Mitschnitten, 48 Ziele starben unter ihm, keines nahm den Schaden. Detonator lohnt also vor dem Tod des
+  Ziels; das Konzept schloss ihn aus, weil keine Quelle die Frage beantwortete, ohne sie am Mitschnitt zu messen.
+- *Treffer ohne Vorwarnung:* ab 15 % der LP auf Mitglieder außer Tanks 0,8 je 180 s in der Leichtgruppe, 5,5 in der Vollgruppe, 6,6 in der Allianz. `heal_policy_model.py` zieht
+  12-mal und 1,5-mal so viele. Mit der gemessenen Häufigkeit stehen die Heilschwellen ab Werk am Knick: 10 Punkte höher rettet nichts Messbares, 10 tiefer kostet Leben. Die Voreinstellung ist
+  damit begründet, nicht mehr offen.
+- *Flächenheilung:* 105 von 430 eigenen landeten, als niemand mehr unter 75 % stand. „Zu klein“ (2 von 15, A470) hielt nicht.
+- *Perfectio:* Ein Enshroud gibt nicht jedes Mal eines, nur das nach Plentiful Harvest; 56 von 344 fielen unter Arcane Circle, Median 23,5 s danach.
+- *Entschieden, Code offen:* TODO „Im Konzept entschieden, im Code zu bauen“.
+- *Eigene Fehler:* Die Annahme zur Trefferhäufigkeit stand als unbelegt da, obwohl die Mitschnitte vorlagen; der Rat zu höheren Schwellen rechnete gegen einen Stand ohne die Flächenregel.
+- *Prüfgrad:* Mitschnitte, Modell, Wirktexte (Job-Guide, xivapi v2), Dokumentprüfungen; kein Code geändert, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
