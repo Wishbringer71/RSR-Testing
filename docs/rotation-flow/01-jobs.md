@@ -3520,13 +3520,13 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
     - War er im Dungeon schon in Gefahr, kommen vor dem Boss Pugil, Schleim und Fledermaus.
   - *Gerechnet* (`bst_assign_model.py` auf dem Zyklus von `bst_horn_model.py`, 04.11.2026; Annahmen dort benannt: die bis
     Stufe 22 fangbaren Begleiter, seine darunter, drei Rudel zu fünf je 45 s, ein Boss 150 s mit Gefahr ab 30 s):
-    - Gegenüber seinen festen Hörnern auf den Rudeln +20,0 % Attacke-Wert, wenn jede Fläche alle fünf Gegner trifft, +16,6 %, wenn sie drei trifft
-      (rund der gemessene Anteil, „Flächen treffen nicht das ganze Rudel“); die Belegung ist dieselbe. Am Boss +1,2 %, die Gefahr dort wie zuvor
+    - Gegenüber seinen festen Hörnern auf den Rudeln +20,8 % Attacke-Wert, wenn jede Fläche alle fünf Gegner trifft, +17,4 %, wenn sie drei trifft
+      (rund der gemessene Anteil, „Flächen treffen nicht das ganze Rudel“); die Belegung ist dieselbe. Am Boss +1,5 %, die Gefahr dort wie zuvor
       zu 100 % gedeckt. „Gedeckt“ heißt: Mit Beginn der Gefahr ist ein Begleiter bereit oder draußen, der heilt oder
       schützt; ob seine Heilung reicht, sagt es nicht.
     - Über 324 Fälle (Rudel 15 bis 90 s mit 2 bis 8 Gegnern, Boss 60 bis 300 s, Gefahr ab 2, 30 oder 100 s, vier
-      Hornsätze): auf den Rudeln nie weniger. Ohne Gefahr am Boss −2,5 % schlimmstenfalls, −0,3 % im Mittel; mit
-      Gefahr bis −15,2 %, weil B2 den heilenden Begleiter draußen hält (Preis von B2, „B2 – Gefahr zuerst“). Die Gefahr nie schlechter
+      Hornsätze): auf den Rudeln nie weniger, im Mittel 20,6 % mehr. Ohne Gefahr am Boss −5,9 % schlimmstenfalls, −1,6 % im Mittel; mit
+      Gefahr bis −16,9 %, weil B2 den heilenden Begleiter draußen hält (Preis von B2, „B2 – Gefahr zuerst“). Die Gefahr nie schlechter
       gedeckt als mit seinen Hörnern, im Mittel um 0,29 des Anteils besser.
   - *Lagen:* In der offenen Welt und in FATEs ebenso: Ein Rudel ist, was zuletzt zugleich kämpfte; ein FATE-Boss mit
     Symbol gilt als Boss. In der Gruppe mit Heiler sieht RSR seltener eine Gefahr; die Rudel bleiben dann reiner Schaden.
@@ -3546,14 +3546,15 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
     - Entfesseln, die schwächen oder stärken (Verwundbarkeit, Gruppenstärkung), zählen nicht als Schaden, wie in B1 bis
       B3.
   - *Verworfen:*
-    - Nichts setzen: auf den Rudeln 14,2 bis 16,7 % weniger als mit B5 (Gerechnet).
+    - Nichts setzen: auf den Rudeln 14,9 bis 17,2 % weniger als mit B5 (Gerechnet).
     - Nur nach dem letzten Kampf: Vor dem Boss stünde die Rudel-Belegung.
     - Feste Vorlagen je Inhaltsart wie bei Daedalus: Sie kennen weder seine Begleiter noch seine Stufe, und im Dungeon
       gälte „Rudel" auch für den Boss.
     - Einer statt zwei vor dem Boss: unter „Antithesen“ gerechnet und nach seiner Gewichtung verworfen; das Horn des
       einen heilenden Begleiters klingt dann ab.
-    - Nur die Dressur werten: Das wählte Schutz statt Schaden aus Entfesseln (Pugil statt Raptor) und
-      brachte die Fledermaus nicht zurück; auf den Rudeln −0,6 %, die Gefahr am Boss zu 23 % statt 100 % gedeckt.
+    - Nur die Dressur werten: Das setzt vor ein Rudel Gespenst und Pugil, deren Entfesseln keinen Schaden macht, statt Büffel
+      und Raptor; auf den Rudeln 23 % weniger als mit B5 und 7 % weniger als mit seinen festen Hörnern, die Gefahr am Boss
+      ebenso gedeckt.
     - Das Horn des Begleiters draußen mit umsetzen: Was mit ihm geschieht, ist nicht gemessen. Der Rückzug vor dem
       nächsten Kampf („Rückzug vor dem nächsten Kampf“, A681) macht das Horn frei, ohne darauf angewiesen zu sein.
     - Einen Heiler in der Gruppe auch vor einem Rudel eigens zählen: Dort entscheidet allein die gemessene Gefahr, und die enthält ihn schon.
@@ -3563,11 +3564,11 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
       gegen 1.250; xivapi 44963 und weitere, 16.12.2026). Vor dem Boss wählt B5 nach Sicherheit, und das Entfesseln
       zählt anders: Büffels Betäubung wirkt gegen die oft immunen Bosse nicht, sein Entfesseln zählt dort nur mit seinem
       Schaden (Aufhalten nach C1 zählt nur vor einem Rudel). Hält als Einschränkung: Der Gewinn am Boss liegt in der
-      gedeckten Gefahr, nicht im Schaden (+1,2 %).
+      gedeckten Gefahr, nicht im Schaden (+1,5 %).
     - „Zwei sichere vor jedem Boss kosten Schaden, auch wo keine Gefahr kommt": Gegenüber einem kosten sie im Mittel
-      5,7 % Schaden am Boss, wo keine Gefahr kommt; mit einem ist dafür in 36 von 324 Fällen (11 %) eine spätere Gefahr
+      7 % Schaden am Boss, wo keine Gefahr kommt; mit einem ist dafür in 36 von 324 Fällen (11 %) eine spätere Gefahr
       schlechter gedeckt, im Grenzfall gar nicht. Gegenüber seinen festen Hörnern, die schon zwei heilende tragen, sind
-      es −0,3 % im Mittel, −2,5 % schlimmstenfalls. Nicht widerlegt; nach seiner Gewichtung – Sicherheit vor Schaden –
+      es −1,6 % im Mittel, −5,9 % schlimmstenfalls. Nicht widerlegt; nach seiner Gewichtung – Sicherheit vor Schaden –
       überwiegt die Deckung.
     - „Die Gefahr bis zum Gebietswechsel hält nach einem einzelnen Fehler einen sicheren Begleiter": trifft zu. Mit
       einem, der zugleich Fläche hat und aufhält (Büffel, Ziz, Chimäre) oder heilt (Gespenst), bleibt die Fläche der Dressur;
@@ -4049,11 +4050,31 @@ situation" ordnet die bereiten Hörner nach Lage.
       kommt Lamb; um 17:33:45 wartet RSR die 1,2 s auf Lamb, Morbols Horn bleibt für später.
     - *Preis:* Bis zu einem GCD ohne Begleiter, wo sonst einer eine Sekunde dastünde.
 - *B3 – Der Begleiter, der bleibt, zuletzt.* Ohne Gefahr ruft RSR unter mehreren bereiten Hörnern zuerst den, dessen
-  Dressur gegen die Gegner um das Ziel am wenigsten bringt.
+  Dressur gegen die Gegner um das Ziel am wenigsten bringt – außer die Leiste trägt beim Ruf schon eine Dressur (100
+  Begleiter-TP): Dann kommt zuerst der, dessen Dressur am meisten bringt.
+  - *Warum die Ausnahme:* Die Begleiter-TP sind eine gemeinsame Leiste („Was der Beastmaster hat“). Ein kurzer Kampf hat
+    deshalb nur eine Dressur, und sie gehört dem, der gerade draußen steht. Gerechnet (`bst_horn_model.py`, Rudel aus vier,
+    ein Flächenbegleiter unter dreien): in 8 s 28 % mehr Attacke-Wert als mit dem Flächenbegleiter zuletzt, in 11 bis 20 s
+    5 bis 6 % mehr. *Preis:* In Rudelkämpfen von 45 bis 90 s 4 bis 9 % weniger, weil der lange Einsatz dann einem anderen
+    gehört. Die kurzen überwiegen: Außerhalb des Crucible dauern seine Kämpfe im Median 11 s, 88 % unter 60 s; auf dem Brett
+    beginnt jeder Kampf mit leerer Leiste, und die Ausnahme greift am Pull nicht. *Verworfen:* den schwachen seine Dressur
+    für den stärkeren aufheben zu lassen – ab 11 s gleich gut, ab 60 s 4 bis 5 % besser, aber fällt das Rudel vor dem dritten
+    Ruf, fällt gar keine Dressur (8 s: −3 %), und wie lange ein Rudel lebt, ist am Pull nicht gemessen.
   - Der zuletzt gerufene bleibt, bis das erste Horn zurück ist (der lange Einsatz). Die anderen gehen nach Entfesseln oder
     Borrow und Scheidender Schlag.
   - Wert der Dressur = Treffer × Attacke-Wert; Treffer: 1 bei Einzelziel, sonst die Gegner im Kampf im Wirkradius um
     das Ziel, mindestens das Ziel. Eine ungezogene Gruppe daneben zählt nicht.
+  - *Rückstoß zählt nur am Ziel.* Die Dressur der Fliegenfalle (Sour Sough) wirft jeden Getroffenen 15 y zurück, ebenso die
+    Entfesseln Tail Chase, Silkscreen und Arboreal Storm (Wirktexte 44973, 44962, 44950, 45006; xivapi v2, 31.12.2026). Im
+    Rudel stehen die Gegner danach außerhalb deiner Nahkampfreichweite, der 6 y von Schildansturm, Abschluss und
+    Scouring Ash und außerhalb der Flächen der anderen; der Tank verliert sie aus seiner Reichweite. Gegen mehr als einen Gegner
+    zählt eine solche Aktion in B3 und B5 deshalb nur einen Treffer, und ein Entfesseln mit Rückstoß geht nur gegen einen
+    einzelnen Gegner; gegen ein Rudel verbraucht Borrow oder der Scheidende Schlag den Einsatz. *Preis:* bis zu 750 je weiterem
+    Gegner. *Tragende Annahme:* Gewöhnliche Gegner wehren den Rückstoß nicht ab; wehren sie ihn ab, kostet die Regel diesen Schaden.
+  - *Tiefkühlung hebt die Dressur der Chimäre.* The Lion's Breath bringt 450, dazu 1.000 an jedem tiefgekühlten Gegner; die
+    Tiefkühlung legt The Ram's Voice, das Entfesseln desselben Begleiters, 20 s auf alle um ihn (Wirktexte 45009, 45010).
+    Solange Gegner sie tragen, zählt seine Dressur 1.450 je tiefgekühltem Gegner und geht mit 100 Begleiter-TP vor Axt und
+    Abschluss; Rallying Cheer füllt sie auf, wo TP fehlen. Bei vier Gegnern sind das bis zu 4.000 Attacke-Wert mehr.
   - Bei gleichem Wert behält ein Begleiter, der heilt oder schützt, den langen Einsatz; danach die eingestellte
     Reihenfolge. Von zweien, die beide heilen oder schützen, bleibt der, dessen Dressur heilt (A1238): Seine Heilung wirkt
     nur, solange er draußen ist, der Schutz aus Entfesseln oder Borrow auch nach dem Rückzug (B2). Gegen einen Gegner
@@ -4067,7 +4088,7 @@ situation" ordnet die bereiten Hörner nach Lage.
       Minuten kommen drei Rufe statt fünf (auf dem Brett vier statt sieben, Erholung dort rund 66 s), beim Pull zwei
       statt drei, und der Begleiter draußen bleibt jedes Mal bis zu
       90 s. Gerechnet (`bst_horn_model.py`, Regel RESERVE, ohne Gefahr; Annahmen dort, darunter 200 Potenz je Sekunde
-      eigener Schaden): 8 bis 10 % weniger Schaden über drei Minuten gegen ein Ziel, 20 bis 39 % weniger in einem
+      eigener Schaden): 8 bis 11 % weniger Schaden über drei Minuten gegen ein Ziel, 23 bis 34 % weniger in einem
       Rudelkampf von 30 bis 60 s – dort fehlt ein Scheidender Schlag auf vier Gegner.
     - *Was er bringt:* Ein Nachfolger hilft in drei Lagen – in der Gefahr (B2), wenn der Begleiter draußen fällt, und
       wenn Gegner nachkommen, die ein anderer an ihrer Schwäche trifft (K2). In der Gefahr nur, wenn er heilt oder
@@ -4126,35 +4147,38 @@ situation" ordnet die bereiten Hörner nach Lage.
         allen drei Begleitern.
       - *Sein Takt* (EVEN, jeder eine halbe Erholung): auf lange Sicht ebenso zwei Rufe je Erholung, aber beim Pull nur
         einer. Ein Nachfolger steht 22 bis 75 % der Zeit bereit (je länger der Kampf, desto weniger: 100 % gelten nur,
-        solange das dritte Horn noch nie gerufen war). Kosten: in 30 s 41 % (ein Ziel) bis 58 % (Rudel aus vier)
-        weniger Schaden, in 60 s 9 bis 38 %, in zwei bis fünf Minuten 3 bis 16 % – die Entfesseln und Scheidenden
+        solange das dritte Horn noch nie gerufen war). Kosten in einem einzelnen Kampf, der mit drei bereiten Hörnern beginnt: in
+        30 s 43 % (ein Ziel) bis 56 % (Rudel aus vier) weniger Schaden, in 60 s 11 bis 29 %, in zwei bis fünf Minuten 4 bis
+        33 % – die Entfesseln und Scheidenden
         Schläge des Pulls fehlen, und im Rudel bleibt die Flächendressur nur ein Drittel der Zeit draußen.
       - *Mischform* (SPREAD, beim Pull wie im Zyklus, danach geht der Begleiter in der Mitte bis zur Rückkehr des
         übernächsten Horns statt bei der des nächsten – 45 und 45 s statt 5 und 85 s): gleich viele Rufe beim Pull, auf
         lange Sicht dieselbe Rate; ein Nachfolger steht 13 bis 32 % der Zeit bereit. Endet der Kampf mitten in einem
-        solchen Abschnitt, fehlt der zweite Ruf: −3 bis −8 %, in anderen Längen ±0 bis +4 %.
-      - *Nachfolger auf Vorrat* (RESERVE, „Kein Nachfolger auf Vorrat“): immer ein Nachfolger, ein Ruf je Erholung, 9 bis 37 % weniger.
+        solchen Abschnitt, fehlt der zweite Ruf: −2 bis −10 %, in anderen Längen ±0 bis +1 %.
+      - *Nachfolger auf Vorrat* (RESERVE, „Kein Nachfolger auf Vorrat“): immer ein Nachfolger, ein Ruf je Erholung, 11 bis 32 % weniger.
     - *Bewertet im Kampf:* Der Nachfolger zählt nur, wenn er heilt oder schützt und die Gefahr dann kommt, wenn der
       Begleiter draußen fällt, oder wenn Gegner nachkommen. Vor einem Boss lösen, wo B5 zwei heilende setzt (ohne lebenden Heiler), beide
       einander ohnehin ab (B2, „Danach wieder einer, der heilt").
       - *Seine Kämpfe* (Kampfstatus des Spiels in seinen Mitschnitten vom 02. bis 06.11.2026, Kämpfe mit einem Hornruf):
-        außerhalb des Crucible 225, im Median 11 s, 88 % unter 60 s – dort ändert die Mischform nichts, und sein Takt
-        kostet den Pull; auf Brett 1 20 Kämpfe, im Median 91 s (82 bis 127 s).
-      - *Auf dem Brett* (Erholung 66 s, Kämpfe von 80 bis 150 s gemittelt): die Mischform 3,7 % (ein Ziel) bis 4,5 %
-        (Rudel) weniger, ein Nachfolger in 29 statt 9 % der Zeit; sein Takt 9,5 bis 21,5 % weniger, Nachfolger 60 %; der
-        Vorrat 14 bis 35 % weniger.
+        außerhalb des Crucible 225, im Median 11 s, 88 % unter 60 s. Dort folgt Kampf auf Kampf, und die Erholung eines im
+        Kampf gegangenen Begleiters läuft über die Pausen weiter: Drei bereite Hörner hat nur der erste. Als Kette gerechnet
+        (zwanzig Rudelkämpfe zu 11 s, 7 s Pause): Zyklus und Mischform je 28 Rufe, die Mischform 4 % mehr Schaden, sein Takt
+        20 Rufe und 19 % weniger, der Vorrat 24 Rufe und 3 % weniger; bei Kämpfen von 30 s −7, −28 und −17 %. Auf Brett 1 20 Kämpfe, im Median 91 s (82 bis 127 s).
+      - *Auf dem Brett* (Erholung 66 s, Kämpfe von 80 bis 150 s gemittelt): die Mischform 4,3 % (ein Ziel) bis 5,6 %
+        (Rudel) weniger, ein Nachfolger in 29 statt 9 % der Zeit; sein Takt 10,8 bis 19 % weniger, Nachfolger 60 %; der
+        Vorrat 15 bis 29 % weniger.
       - Der Preis ist sicher, der Gewinn hängt an seltenen Lagen: Begleiter fielen in 3,6 % der Kämpfe
         („Was er bringt“), und die Gefahr im fünften Kampf auf Brett 1 stand das Schaf (Lamb) bereit, als B2 rief. Gegen
-        den Vorrat (14 bis 35 % Preis in jedem Kampf) wiegt das nicht auf *[Schätzung]*; für die Mischform (3,7 bis 4,5
+        den Vorrat (15 bis 29 % Preis in jedem Kampf) wiegt das nicht auf *[Schätzung]*; für die Mischform (4,3 bis 5,6
         %) auch nicht: Ein Nachfolger steht in 20 Prozentpunkten der Zeit mehr bereit, bei 3,6 % Stürzen je Kampf also in
         0,7 % der Kämpfe zusätzlich. Selbst wenn er jedes Mal den ganzen Schaden der Begleiter rettete (gemessen gut ein
-        Drittel des Gesamtschadens, W1), brächte das rund 0,3 % gegen 3,7 bis 4,5 % sicheren Verlust. Nicht gebaut.
+        Drittel des Gesamtschadens, W1), brächte das rund 0,3 % gegen 4,3 bis 5,6 % sicheren Verlust. Nicht gebaut.
     - *Gegenthesen:* Kein Gewinn durch den Takt – gerechnet bestätigt. Option falsch – die Mischform ist die einzige
       Verteilung ohne Verlust beim Pull; ihr Nutzen liegt in den Lagen, die B2 und B5 abdecken. Ausgeliefert, und nichts
       ändert sich: entfällt, nichts ausgeliefert.
 - *Nutzen jenseits von Schaden, Heilung und Schutz* (A491). Die Wirktexte aller 50 Begleiter (xivapi v2, 02.11.2026)
-  legen diesen Nutzen fast ganz ins Entfesseln. Die Dressur trägt nur Blind (Dodo, Riesenwurm), Gift, Albtraum
-  (Baumschrat) und eine kleine Chance auf Verhängnis (Geist). Was davon die Wahl ändert:
+  legen diesen Nutzen fast ganz ins Entfesseln. Die Dressur trägt nur Blind (Dodo, Riesenwurm), Gift, Rückstoß
+  (Fliegenfalle; B3, „Rückstoß zählt nur am Ziel“), Albtraum (Baumschrat) und eine kleine Chance auf Verhängnis (Geist). Was davon die Wahl ändert:
   - *C1 – Aufhalten zählt als Schutz gegen ein Rudel.* Ein Entfesseln, das die Gegner um das Ziel aufhält, zählt in B2
     und B3 wie eines, das schützt: Betäubung (War Cry, Büffel, 15 s um den Begleiter), Versteinerung (Petribreath, Ziz,
     21 s im Kegel), Tiefkühlung (The Ram's Voice, Chimäre, 20 s). Das Statusblatt trägt bei allen drei `LockActions`
@@ -4199,9 +4223,10 @@ situation" ordnet die bereiten Hörner nach Lage.
       Rückstoß, Heranziehen – sie halten keinen Gegner auf, der schon an dir steht. Verhängnis und einstellige LP – nur
       eine Chance. Stone Gaze (Kobra) – trifft nur das Ziel, also nie ein Rudel. Albtraum trägt
       eine Dressur und zählt nach einer eigenen Regel („Albtraum der Dressur“).
-    - *Albtraum der Dressur zählt als Aufhalten* (Acorn Bomb, Baumschrat; A1258). Die Dressur legt bei jedem Einsatz ab
+    - *Albtraum der Dressur zählt als Aufhalten, wo er sofort kommt* (Acorn Bomb, Baumschrat; A1258). Die Dressur legt bei jedem Einsatz ab
       100 Begleiter-TP auf das Ziel und alle Gegner um es Albtraum (Status 423, handlungsunfähig, 30 s laut Wirktext). Sie ist
-      das einzige Aufhalten, das nicht an One with Nature hängt, also rund alle 7,5 s wieder bereit statt alle 90 s.
+      das einzige Aufhalten, das nicht an One with Nature hängt: Mit einem Begleiter draußen füllt sich die Leiste in rund 22 s
+      für die nächste Dressur, kürzer als der Albtraum dauert, statt einmal je 90 s.
       - *Belege:* Ein Treffer beendet ihn nicht: Am 20.12.2026 lag er 24,1 s auf zwei Trainingspuppen und lief dort ab,
         eine davon nahm in dieser Zeit 14 Treffer. Wen er trifft, sagt auf den Brettern das Gegnerblatt: Einen eigenen Widerstand
         führt es nicht, aber das Begleiterblatt (`XBMPet`) führt den Baumschrat in derselben Zustandsspalte wie das
@@ -4212,20 +4237,28 @@ situation" ordnet die bereiten Hörner nach Lage.
       - *Gilt:* In B2, B3 und B5 zählt der Baumschrat als schützend, wo seine Dressur jeden Angreifer erreicht, der noch
         keinen Albtraum trägt, unter den Bedingungen von C1: kein Boss-Symbol, kein bekannter Widerstand (Blatt oder in
         dieser Sitzung abgewehrt), mindestens zwei Angreifer oder einer, bei dem er belegt trifft (Blatt oder in dieser
-        Sitzung gelandet). In der Gefahr geht seine Dressur dann zuerst, wie eine heilende: vor Äxten und Abschluss, mit
+        Sitzung gelandet). Dazu muss die Dressur sofort fallen können: Die Leiste trägt 100 Begleiter-TP, oder Rallying Cheer bringt sie
+        dorthin. Sonst vergehen nach dem Ruf bis zu 22 s ohne Schutz, und ein Begleiter, dessen Entfesseln mit dem Ruf
+        schützt, geht vor. Solange an seiner Gegnerart noch kein Albtraum gelandet ist, steht der Baumschrat zwischen
+        „schützt“ und „schützt nicht“ (Rang der gesenkten Treffsicherheit, C4): Belegt ist er bisher nur an der Puppe. In der
+        Gefahr geht seine Dressur dann zuerst, wie eine heilende: vor Äxten und Abschluss, mit
         Anfeuern, wenn dessen TP fehlen, und der Scheidende Schlag wartet auf sie. Tragen alle Angreifer Albtraum, zählt
         er nicht mehr als schützend, und ein heilender Begleiter löst ihn ab, während sie stillstehen.
       - *Im Kampf:* Zwei Gremlin-Ebenbilder schlagen auf dich ein, du fällst unter die Heilschwelle: Der Baumschrat
         kommt, seine Dressur hält beide bis zu 30 s, und du schlägst weiter auf sie ein. *Bilanz:* Besser: kein Schaden
         von ihnen in dieser Zeit, mehr als jede Betäubung (15 s) und je Einsatz erneuerbar. Schlechter: In der Gefahr
         geht der Baumschrat vor einem Begleiter mit stärkerer Dressur; die Dressur wartet nicht auf die Kombo. Es
-        überwiegt der verhinderte Schaden, sicher auf den Brettern, wo das Blatt den Widerstand nennt.
+        überwiegt der verhinderte Schaden, wenn der Albtraum auf gewöhnlichen Gegnern so hält wie auf der Puppe; bis dahin
+        kostet der Rang hinter den belegt schützenden keinen Ruf, der sicher geholfen hätte.
       - *Optionen:* (0) nicht zählen: verschenkt das längste Aufhalten im Spiel des Beastmasters. (A) auch am Pull ohne
-        Gefahr zuerst rufen: Die Dressur braucht 100 Begleiter-TP, die nach dem Ruf erst wachsen; bis dahin schlägt das
-        Rudel zu, und die Umstellung der Reihenfolge kostet Schaden. (B) gebaut.
-      - *Falsifikation:* (1) *Kein Defekt:* widerlegt, 17 Gegnerarten der Bretter und jedes gewöhnliche Rudel draußen
-        lassen sich so halten. (2) *Option falsch:* Endet er auf einem gewöhnlichen Gegner doch mit dem Treffer, kostet
-        die Regel einen Ruf und eine vorgezogene Dressur mit vollem Schaden; tragende Annahme, bisher nur an der
+        Gefahr zuerst rufen: Mit 100 Begleiter-TP aus dem vorigen Kampf hielte er das Rudel vom ersten Augenblick, aber nur
+        unter der Annahme, die an gewöhnlichen Gegnern unbelegt ist; die Betäubung nach C1 ist belegt und geht dort vor.
+        (B) gilt.
+      - *Falsifikation:* (1) *Kein Defekt:* offen, keiner der 34 Mitschnitte vom 01. bis 30.12.2026 trägt einen Albtraum auf
+        einem gewöhnlichen Gegner; dass ihn 17 Gegnerarten der Bretter und Rudel draußen annehmen, ist aus der Schlafspalte
+        geschlossen. (2) *Option falsch:* Endet er auf einem gewöhnlichen Gegner doch mit dem Treffer, kostet
+        die Regel einen Ruf, in der Gefahr also den Platz eines anderen Schutzes, und eine vorgezogene Dressur mit vollem
+        Schaden; tragende Annahme, bisher nur an der
         Trainingspuppe belegt. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Baumschrat auf einem Horn, gegen Bosse
         und gegen die 99 übrigen Arten.
       - *Nachsteuerung:* Jede Abwehr und jeder Treffer lernt je Gegnerart für die Sitzung (`NightmareWatch`) und schlägt
@@ -4238,8 +4271,9 @@ situation" ordnet die bereiten Hörner nach Lage.
     Aktionen jedes Gegners; dort zählen sie, wo eine davon ihr Element trägt, im Rang der gesenkten Treffsicherheit (C4;
     Konzept 21, „K5 – Zustände“, Stufe 3). „damage taken" zählt nur, wenn der Satz kein Element
     nennt. Smoldering Scales (magische Verwundbarkeit −20 %) und Beastskin (physischer Schaden −25 %) bleiben Schutz.
-  - *C3 – Kein Schaden für dich in der Gefahr.* Hypodermic Hustle (Kaktor) gibt der Gruppe +20 % Schaden, „but inflicts
-    damage over time"; wie viel, nennt kein Text. Solange du in Gefahr bist, wartet dieses Entfesseln. Der Kaktor bleibt
+  - *C3 – Kein Schaden für die Gruppe in der Gefahr.* Hypodermic Hustle (Kaktor) gibt jedem Gruppenmitglied in 20 y, den
+    Begleitern nicht, 21 s lang +20 % Schaden, „but inflicts damage over time"; wie viel, nennt kein Text. Solange du in
+    Gefahr bist oder ein lebendes Mitglied in diesem Umkreis unter seiner Heilschwelle steht, wartet dieses Entfesseln. Der Kaktor bleibt
     dann draußen, oder B2 schickt ihn für einen sicheren Begleiter weg. Preis: der Schadensbonus kommt später.
   - *C4 – Gesenkte Treffsicherheit zählt als Schutz, wo sie beziffert ist* (A644). Zwei Entfesseln nennen eine Zahl:
     Sticky Tongue (Karpfenkröte, „Reduces target's accuracy by 10%", 44996) und Ultrasonics (Fledermaus,
@@ -4263,7 +4297,7 @@ situation" ordnet die bereiten Hörner nach Lage.
       ändert sich?* Ohne Karpfenkröte und Fledermaus; die Fledermaus zählt ab Stufe 8 über ihre heilende Dressur.
   - *Unverändert, mit Grund:*
     - Gruppenstärkung (King's Will, Frozen Heart, Scamper) und Verwundbarkeit oder Resistenz am Gegner: zeitlich
-      ausrichten bringt zwischen −1,8 und +1,3 % (B4, verworfen).
+      ausrichten bringt gegen B3 zwischen −8,4 und ±0 % (B4, verworfen).
     - Reinigen (Ultrasonics, Fledermaus): Die Fledermaus zählt schon über ihre heilende Dressur.
     - Stärkung entfernen (Bloodcurdling Caw, Kapgeier): Welche Stärkung eines Gegners zählt, liest RSR nirgends.
     - Belegungen nach Inhalt wie bei Daedalus: Das ist die Wahl der drei Begleiter (B5, „Belegung der Hörner in der
@@ -4288,16 +4322,17 @@ situation" ordnet die bereiten Hörner nach Lage.
       überwiegt (A); (C) zählte einen Schutz, den der nächste eigene Treffer aufhebt.
     - *C2:* (0) Nullvariante: „damage taken“ zählt immer – Dodo und Treiberameise gälten als Schutz gegen physischen und
       nicht-elementaren Schaden, und das Horn stünde in der Gefahr ohne Schutz. (A) Gebaut: Es zählt nur, wo der Satz
-      kein Element nennt. (B) Im Crucible nach den Aktionen des Blatts (Konzept 21, K5, offen). Stärke von (A): keine
-      Scheinsicherheit. Schwäche: Gegen Erd-, Wasser- oder Eisschaden zählt ein wirksamer Schutz nicht. Chance: Im
-      Crucible nennt das Blatt die Aktionen. Bedrohung: ein Gegner, der nur mit diesem Element trifft. Es überwiegt (A).
+      kein Element nennt. (B) Im Crucible zusätzlich nach den Aktionen des Blatts (gebaut, Konzept 21, K5, Stufe 3). Stärke von (A): keine
+      Scheinsicherheit. Schwäche: Außerhalb des Crucible zählt gegen Erd-, Wasser- oder Eisschaden ein wirksamer Schutz
+      nicht. Bedrohung: ein Gegner, der nur mit diesem Element trifft. Es überwiegt (A).
       *Falsifikation:* (2) *Option falsch:* der Fall der Bedrohung; außerhalb des Crucible sagt kein Blatt das Element
       voraus. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Dodo und Treiberameise auf einem Horn.
     - *C3:* (0) Nullvariante: Hypodermic Hustle auch in der Gefahr – +20 % Schaden der Gruppe, dazu Schaden über Zeit
-      auf dich, dessen Höhe kein Text nennt, während du ohnehin fällst. (A) Gebaut: Es wartet, solange du in Gefahr
-      bist. (B) Nach der Höhe des Schadens über Zeit: Keine Quelle nennt sie. Stärke von (A): kein zusätzlicher Schaden
+      auf jedes Mitglied im Umkreis, dessen Höhe kein Text nennt, während eines davon ohnehin fällt. (A) Es wartet, solange du
+      oder ein Mitglied im Umkreis in Gefahr ist. (B) Nach der Höhe des Schadens über Zeit: Keine Quelle nennt sie. Stärke von (A): kein zusätzlicher Schaden
       in der Gefahr. Schwäche: Der Schadensbonus kommt später. Chance: B2 kann den Kaktor für einen sicheren Begleiter
-      wegschicken. Bedrohung: keine für die Sicherheit. Es überwiegt (A) nach „Spielweise“ (CLAUDE.md): Der
+      wegschicken. Bedrohung: ein Mitglied, das erst nach dem Entfesseln in Gefahr gerät; es trägt den Schaden bis zu 21 s.
+      Es überwiegt (A) nach „Spielweise“ (CLAUDE.md): Der
       Zusatzschaden trifft sicher, der Bonus wartet nur. *Falsifikation:* (1) *Kein Defekt ohne C3:* unbelegt, solange
       die Höhe fehlt; tragende Annahme mit Messweg: die Ticks des Status aus Hypodermic Hustle auf dir im
       ACT-Mitschnitt. (2) *Option falsch:* bei einem kleinen Schaden über Zeit verschenkte (A) den Bonus; dieselbe
@@ -4433,7 +4468,7 @@ situation" ordnet die bereiten Hörner nach Lage.
   - *Über alle 65 Einsätze mit solchen Ticks gerechnet:* Die Regel greift in sechs. Vier davon sind die vier Gefallenen;
     die zwei übrigen gingen ohnehin 5 und 9 s später im Zyklus, mit einem Tick Rest. Kein Begleiter ginge, der sonst
     länger gekämpft hätte.
-  - *Warum:* Ein gefallener Begleiter fehlt in jedem weiteren Kampf des Bretts, bis eine Segenshupe ihn zurückholt, und
+  - *Warum:* Ein gefallener Begleiter fehlt in jedem weiteren Kampf des Bretts, bis ein Horn der Rückkehr ihn zurückholt, und
     kostet den Bonus dafür, dass keiner fiel; ein abgetretener schlägt zum Abschied noch zu und kommt mit seinen LP
     wieder. Fort ist er in beiden Fällen, nur wenige Sekunden früher.
   - *Optionen:* (0) Nullvariante: er fällt. (A) gebaut. (B) Ein fester LP-Anteil, unter dem er geht – ein vergifteter mit
@@ -4450,8 +4485,6 @@ situation" ordnet die bereiten Hörner nach Lage.
     29 Abgetretene lebten. *Ausgeliefert, und nichts ändert sich:* Der Schlag kann nicht fallen, weil kein Ziel in
     Reichweite ist; dann fällt er wie bisher. *Annahme:* Während des Abtretens (rund 2,1 s) tickt das Gift weiter; stimmt
     sie nicht, geht er höchstens einen Tick zu früh.
-  - *Nachsteuerung:* Zeigt die Kaderliste nach dem Abtreten 0 LP, kam der Schlag zu spät; RSR rechnet dann für den Rest
-    der Sitzung einen GCD mehr Vorlauf.
   - *Ebene:* Begleiter hat nur der Beastmaster; Brett und Außenwelt gleich.
 - Jede Wahl und jeder Wechsel aus Gefahr schreibt eine Zeile ins `DefenseTrace.log`: Horn, Begleiter, Grund.
 - *Zustandszeile* (A489): Sobald sich ändert, was diese Regeln und das Anfreunden lesen, schreibt RSR eine Zeile
@@ -4466,10 +4499,12 @@ situation" ordnet die bereiten Hörner nach Lage.
   die Zeile „rotation“ (Konzept 03, „Einstellungen je Job und je Rotation“, *Welche Rotation läuft*). Fehlt dann die
   Zustandszeile, obwohl BST_Reborn genannt ist, erreicht die Rotation `GeneralGCD` nicht.
 
-*Gerechnet* (`bst_horn_model.py`, Annahmen dort benannt: Dressur alle 7,5 s, kurzer Einsatz 5 s, eigener Schaden 200 je
+*Gerechnet* (`bst_horn_model.py`: eine gemeinsame TP-Leiste, eine Dressur je 22 s mit Begleiter draußen – gemessen 2,5 je 90 s
+Kampf, in denen 61 % der Zeit einer draußen stand –; Annahmen dort benannt: kurzer Einsatz 5 s, eigener Schaden 200 je
 Sekunde, alle Gegner eines Rudels im Wirkradius):
-- Ohne Gefahr verliert die Wahl nach B1 und B3 gegen die feste Reihenfolge nie Schaden. Bei einem Rudel, wenn der
-  Flächenbegleiter sonst nicht zuletzt käme, sind es 4,7 % (Rudel für 40 s) bis 12,9 % (Rudel durchgehend) mehr.
+- Ohne Gefahr verliert die Wahl nach B1 und B3 gegen die feste Reihenfolge über drei Minuten nie Schaden, wenn die Leiste
+  leer beginnt. Bei einem Rudel, wenn der Flächenbegleiter sonst nicht zuletzt käme, sind es bis zu 1,1 % (Rudel für 40 s)
+  und 3,5 bis 6,5 % (Rudel durchgehend) mehr. Trägt die Leiste am Pull schon eine Dressur, gilt die Ausnahme unter B3.
 - In einer Gefahr ab 40 s ist der heilende Begleiter sofort draußen; mit der festen Reihenfolge nach 55 s, wenn er zuerst
   dran war. Beginnt die Gefahr erst, nachdem sein Horn in die Abklingzeit ging (im Modell ab 100 s), hilft keine
   Reihenfolge.
@@ -4516,7 +4551,7 @@ kurzen Einsätze der anderen (Entfesseln, Scheidender Schlag).
 - Eine feste Drei als Schwelle (sein Vorschlag): Die Dressur trifft je Gegner gleich stark; schon ab zwei Gegnern im
   Wirkradius bringt die Flächendressur mehr. Die Drei bleibt als sein Beispiel.
 - *B4, Schwächung oder Stärkung zuerst* (Entfesseln, das die Dressur eines anderen trifft oder dich stärkt): gerechnet
-  zwischen −1,8 % (ein Gegner) und +1,3 %. Die geänderte Reihenfolge verschiebt den Zyklus der Hörner mehr, als die 20 % auf
+  gegen B3 zwischen −8,4 % (Rudel durchgehend) und ±0 %, gegen einen Gegner −3,3 %. Die geänderte Reihenfolge verschiebt den Zyklus der Hörner mehr, als die 20 % auf
   eine Dressur bringen.
 - Jeden Begleiter, der heilt oder schützt, in der Gefahr draußen halten: Ein Schutz aus
   Entfesseln läuft nach 48 s ab, und solange er draußen bleibt, kommt kein anderer (Gerechnet).
@@ -4582,15 +4617,18 @@ endet, bevor der GCD frei wird.
   10 y, geht Risen Fall aus 25 y; nur Hawkish Talons wartet dann auf die Grenze aus W2.
 - *W4 – Soul Crush unterbricht.* Er bringt 300, beim Unterbrechen 1.000 und 100 TP („Potency increases to 1,000 … upon
   interruption"). *Gilt:* zuerst im Unterbrechungspfad auf einen Wirker, dessen Wirken sich unterbrechen lässt; sonst
-  in `AttackAbility` auf das Ziel. Zurückgehalten für eine Unterbrechung wird er nicht:
-  Wie oft in 30 s eine kommt, hängt am Inhalt, und jede verpasste Abklingzeit kostet 300.
+  in `AttackAbility` auf das Ziel. *Zurückgehalten* wird er, solange im laufenden Kampf ein Gegner lebt, dessen Art als
+  unterbrechbarer Wirker bekannt ist (Konzept 21, K4: gelernt oder von BossModReborn genannt). *Im Kampf:* Der Administrator
+  auf Brett 4 beginnt Confound; ging Seelenschmerz kurz davor als Schaden, ist die einzige Unterbrechung auf Abklingzeit, und
+  12 s Verwirrung folgen, die meist töten. *Preis:* höchstens 300 je 30 s, nur in diesen Kämpfen. In jedem anderen Kampf geht er
+  sofort: Dort nennt keine Quelle eine Unterbrechung, und jede verpasste Abklingzeit kostet 300.
 - *W5 – Schildansturm auf ein Rudel vorn* (seine Beobachtung vom 04.11.2026: „schildansturm wird anscheinend nicht als
   aoe genutzt. selbst wenn man in der gegnergruppe steht"; seine Vorgabe vom selben Tag: „ansturm unter 3y nutzen, auf
   den gegner in der mitte der gruppe, so dass großmöglichster schaden auf die höchste gegnerzahl gewirkt werden kann";
   A524, A525). Schildansturm (Action 44893, ab Stufe 24, 60 s, ab Stufe 36 drei Ladungen) trifft das Ziel und jeden
   Gegner bis 6 y darum mit 300. *Gilt:*
-  - Trifft er mehr als einen Gegner, kommt er nach dem Abschluss und vor Dressur und Äxten; auf einen Gegner bleibt er
-    zuletzt.
+  - Trifft er mehr als einen Gegner, kommt er nach den TP-Aktionen und vor Entfesseln, Borrow und Scheidendem Schlag; auf
+    einen Gegner bleibt er zuletzt. Die TP gehen vor, weil ein Herz nur 7 s steht („Rang unter den übrigen Aktionen“).
   - *Eine Ladung bleibt für den Weg.* Von mehreren Ladungen geht die letzte nicht als Schaden, damit der Ansturm zum
     nächsten Rudel bereitsteht, sobald dieses liegt; der Beastmaster zieht allein von Rudel zu Rudel. Alle Ladungen gehen,
     wo bis zum Ende des Kampfes kein Weg folgt: im Crucible und solange ein Boss nach Rang kämpft (`BossInCombat`).
@@ -4622,9 +4660,8 @@ endet, bevor der GCD frei wird.
     (BossModReborn), bei 0 y nicht.
   - Die Einengung der Sprungziele auf die zentrale Grenze (Konzept 03, „Abstand für Sprungangriffe“) gilt für ihn nicht:
     Auch mit der Einstellung 0 y wählt er unter allen bis 3 y (A1340).
-  - *Warum vorn:* Er stand als letzte Angriffsfähigkeit hinter allem, was nach Sekunden wiederkommt: Dressur (3 s),
-    Äxte (5 s), Entfesseln, Borgen, Scheidender Schlag. In den Trash-Kämpfen seines Laufs (5 bis 15 s) blieb ihm kaum
-    ein Platz (Schluss aus dem Code).
+  - *Warum nicht zuletzt:* Hinter Entfesseln, Borgen und Scheidendem Schlag bliebe ihm in einem Rudelkampf von 5 bis 15 s
+    kaum ein Platz (Schluss aus dem Code).
   - *Entscheidung B* (04.11.2026, A529): Seine Einstellung steht auf 0,0 y, seine Vorgabe verlangt den Ansturm bis 3 y;
     der Schildansturm folgt deshalb der eigenen Grenze („Gilt“ unter W5), alle anderen Anstürme der Einstellung.
     Verworfen (A): die Einstellung auf 3 y – sie gäbe jeden Ansturm aller Jobs bis 3 y frei. Anlass: Am 04.11.2026 lag
@@ -4637,8 +4674,7 @@ endet, bevor der GCD frei wird.
     Kampf und Art des Grundes (nicht je Wortlaut, weil der den Abstand nennt, der sich jeden Frame ändert; A528), woran es
     liegt – ausgeschaltet, AoE-Einstellung, die gehaltene Ladung, kein erlaubtes Ziel (mit Abstand zum nächsten
     Gegner, Nahkampfreichweite, Abstandseinstellung und „Don't pull new enemies with AoE"), oder das Ziel erreicht nur einen Gegner.
-  - *Preis:* Dressur oder Axt kommen dann einen Platz später; ihre Abklingzeiten sind kurz, die 60 s des Ansturms laufen
-    früher an. Steht er weiter als 3 y vom nächsten Gegner, kommt der Ansturm nicht, auch nicht als Einzelziel innerhalb
+  - *Preis:* Entfesseln, Borgen oder Scheidender Schlag kommen dann einen Platz später; die 60 s des Ansturms laufen früher an. Steht er weiter als 3 y vom nächsten Gegner, kommt der Ansturm nicht, auch nicht als Einzelziel innerhalb
     der Abstandseinstellung.
 - *Bestienkönnen nach Borgen* (seine Beobachtung vom 04.11.2026: „das jeweilige bestienkönnen habe ich auch nicht
   gesehen"; A524). Borgen gibt die Kinship der Familie des Begleiters; Bestienkönnen wird dann zur Aktion dieser Familie
@@ -4730,13 +4766,13 @@ W2 nichts; die Wahl von W3 schreibt keine Zeile, sie ist ohne Bewegung gleichwer
   Brutal Rage und Hawkish Talons tragen „Rushes forward“. (2) *Option falsch:* widerlegt, der Wert ist gleich. (3) unter
   „Gegenhypothesen“.
 - *W4:* (0) Nullvariante: Soul Crush nur als Schaden auf das Ziel – 300 statt 1.000, kein Unterbrechen. (A) Gebaut:
-  zuerst auf einen unterbrechbaren Wirker, sonst als Schaden. (B) Für eine Unterbrechung zurückhalten: Jede verpasste
-  Abklingzeit kostet 300, und wie oft in 30 s eine kommt, hängt am Inhalt. Stärke von (A): 1.000 und 100 TP mit
-  Unterbrechen, wo ein Wirker ist. Schwäche: Ein Wirken kurz nach dem Einsatz findet ihn auf Abklingzeit. Chance:
-  Inhalte mit vielen unterbrechbaren Wirkern. Bedrohung: ein unterbrechbares Wirken mit Gefahr, das dann ungestoppt
-  kommt. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt:* widerlegt – der Wirktext nennt 1.000 beim Unterbrechen.
-  (2) *Option falsch:* die Bedrohung; ob (B) in einem Inhalt mehr bringt, ist unbelegt und hängt an der Zahl
-  unterbrechbarer Wirken. (3) *Ausgeliefert, und nichts ändert sich?* Vor der Stufe von Soul Crush und ohne
+  zuerst auf einen unterbrechbaren Wirker, sonst als Schaden, außer in einem Kampf mit einem bekannten unterbrechbaren Wirker,
+  solange er lebt. (B) In jedem Kampf für eine Unterbrechung zurückhalten: Jede verpasste Abklingzeit kostet 300, auch wo nie
+  eine kommt. (C) Nie zurückhalten: Ein Wirken kurz nach dem Einsatz findet ihn auf Abklingzeit, auch das bekannte tödliche.
+  Stärke von (A): 1.000 und 100 TP mit Unterbrechen, und die bekannte Gefahr findet ihn bereit. Schwäche: Der erste Kampf
+  gegen eine unbekannte Art lernt nur. Chance: Inhalte mit vielen unterbrechbaren Wirkern. Bedrohung: ein unterbrechbares
+  Wirken, das weder gelernt noch genannt ist. Es überwiegt (A). *Falsifikation:* (1) *Kein Defekt:* widerlegt – der Wirktext nennt 1.000 beim Unterbrechen.
+  (2) *Option falsch:* die Bedrohung; ob (B) in einem Inhalt ohne bekannten Wirker mehr bringt, ist unbelegt. (3) *Ausgeliefert, und nichts ändert sich?* Vor der Stufe von Soul Crush und ohne
   unterbrechbare Wirker.
 
 **Kompass: Dressur und Axt im Uhrzeigersinn** (A487).
@@ -4793,7 +4829,7 @@ Ziel allein.
 *Folge für die Reihenfolge:* Von zwei Fertigkeiten, die eine Kombo bilden, eröffnet die schwächere, und die stärkere
 schließt. Beispiel mit 100 eigenen TP (Axt 400) und 200 Begleiter-TP (Dressur rund 1.000): Axt, dann Dressur bringt
 400 + 1.000 + 1,5 · 1.000 = 2.900; Dressur, dann Axt 1.000 + 400 + 1,5 · 400 = 2.000 *[Schätzung: Dressur zwischen 500
-und 1.250 linear]*. Gemessen lag die schwächere Fertigkeit in 74 % der Paare auf der Seite der Axt.
+und 1.250 linear]*. Ohne diese Ordnung schloss in 74 % der gemessenen Paare die schwächere.
 
 **Die Rotation als Ganzes: Wohin die TP gehen** (A1533; seine Vorgabe vom 18.11.2026: „aufbau einer richtigen
 umfassenden schadensrotation so wie bei anderen jobs“).
@@ -4819,7 +4855,10 @@ Schritt ist Axt, Abschluss, Dressur, Rally, Rallying Cheer oder Warten.
   Kampfes, den TP-Gewinn je Sekunde, die Zahl der Gegner um das Ziel und wie viel mehr Schaden ein Begleiter je Potenz
   macht (gemessen rund 1,36- bis 1,4-mal so viel).
 - *Rang unter den übrigen Aktionen:* Die TP gehen zuerst, dann Schildansturm auf ein Rudel, Entfesseln, Borrow und
-  Scheidender Schlag. Ein Herz steht 7 s; die übrigen verlieren durch einen Webeplatz Verzug nichts.
+  Scheidender Schlag. Ein Herz steht 7 s; die übrigen verlieren als Schaden durch einen Webeplatz Verzug nichts. *Ausnahme:*
+  In der Gefahr und am Pull nach C1 geht ein Entfesseln oder Bestienkönnen, das schützt oder die Angreifer aufhält, vor allen
+  TP-Aktionen. Kämen erst Axt, Dressur und das Warten auf das Herz, fiele die Betäubung ein bis zwei GCDs später, und das Rudel
+  schlüge so lange zu.
 
 *Keine Option:* Das Gesetz ist gemessen, und die Rechnung enthält beide früheren Entscheidungen – wann die Auffüller
 warten und wann ein Abschluss lohnt – als Ergebnis. Ein Schalter könnte nur die schlechtere Seite wählen.
@@ -4834,6 +4873,12 @@ bei einem, zwei und drei Gegnern:
 | 30 | +6 % | +6 % | +5 % | 9 bis 11 % |
 | 45 | +25 % | +26 % | +26 % | 6 bis 7 % |
 | 50 | +23 % | +20 % | +12 % | 8, 19 und 30 % |
+
+*Kurze Kämpfe* (dasselbe Werkzeug, je zwölf Rudelkämpfe hintereinander mit 7 s Pause; außerhalb des Crucible dauert seiner im
+Median 11 s): Bleiben die TP über die Pausen stehen, bringt die Rechnung bei 6, 11, 20 und 35 s auf Stufe 16 +12 bis +18 %,
+auf 30 −3 bis +2 %, auf 45 −2 bis +24 %, auf 50 +7 bis +17 %. Verfielen sie jedes Mal, käme unter 35 s keine der beiden Regeln
+auf 100 TP, und bei 35 s sind es ±0 bis +9 %. Das Warten auf die andere Seite kostet auch dort nichts, weil der nächste Kampf
+ausgibt, was dieser übrig lässt; eine Ausnahme nach der Fallzeit braucht es nicht.
 
 *Gewicht:* Äxte, Dressuren, Abschlüsse und Kombos machten 17,6 % des Schadens von Beastmaster und Begleiter aus (27
 Mitschnitte bis 22.12.2026, nur Abschnitte als Beastmaster, Stufe 50). Auf Stufe 50 sind +12 bis +23 % davon 2 bis 4 %
@@ -4864,7 +4909,7 @@ des Gesamtschadens *[Schätzung]*.
 - Stärke: Die stärkere Fertigkeit schließt; ab Stufe 45 stehen auch mehr Kombos auf dem zweiten Platz der Kette (im
   Modell auf Stufe 50 rund 1,8-mal so viele).
 - Schwäche: Ein Paar beginnt erst, wenn beide Seiten 100 TP haben. Fällt der letzte Gegner davor, bleiben bis zu 100 TP
-  ungenutzt; das steckt in der Rechnung ab 35 s.
+  für den nächsten stehen; mit dem Gebietswechsel verfallen sie. Beides steckt in der Rechnung.
 - Chance: Begleiter mit Dressuren von 450 bis 1.500 schließen noch stärker.
 - Bedrohung: Bewegung und Mechanik nehmen Webeplätze. Das Modell nimmt ein Fünftel an *[Schätzung]*; dazu der Rückfall
   auf die andere Seite.

@@ -1668,10 +1668,10 @@ statt die Rufe ein zweites Mal zu zählen.
   erwarteten nächsten Burst w s später, wenn das im Kampf keinen Einsatz kostet: Die Zählung ist die allgemeine (`HoldCostsUse`, „Eine Abklingzeit wartet auf einen Buff
 nur, wo das keinen Einsatz kostet“): Bei R s bis zum Fall des Gegners und Wiederverwendung r bringt Drücken jetzt
 ⌊R/r⌋ + 1 Einsätze, Warten ⌊(R − w)/r⌋ + 1. Sind beide gleich, liegt jeder Einsatz im Burst, und es fallen nicht
-weniger. Kostet es einen, geht Aim jetzt. Mit weiteren Gegnern in Reichweite oder ohne Messung wartet Aim, weil der
-Kampf nach dem einen Gegner weitergeht oder sein Ende unbekannt ist. Im Kampf: In einem FATE mit mehreren Gegnern
-wartet Aim auf den Burst, auch wenn der angegriffene gleich fällt; am letzten Gegner zählt die Prüfung, und kostet
-das Warten dort einen Einsatz, geht Aim. *Die Wirkdauer
+weniger. Kostet es einen, geht Aim jetzt. R ist die längste geschätzte Zeit bis zum Fall unter den kämpfenden Gegnern in
+Reichweite, weil der Kampf so lange weitergeht; fehlt sie bei einem, wartet Aim, bis seine LP sie nach einigen Sekunden
+hergeben. Im Kampf: In einem FATE, in dem der angegriffene Gegner gleich fällt und ein zweiter noch zwei Minuten steht,
+wartet Aim auf den Burst; fällt das ganze Rudel vorher, geht Aim. *Die Wirkdauer
   zählt mit* (A1293): Gezählt werden nur Einsätze, die ihre d = 30 s vor dem Fall ausschöpfen – Drücken jetzt
   ⌊(R − d)/r⌋ + 1, Warten ⌊(R − w − d)/r⌋ + 1, unter null keiner –, und bleibt nach dem Warten keiner, geht Aim jetzt.
   Ohne das fiele bei R = 300 s und w = 60 s der dritte gehaltene Aim auf den Fall des Ziels: zwei volle Fenster im Burst
@@ -1701,7 +1701,7 @@ das Warten dort einen Einsatz, geht Aim. *Die Wirkdauer
   | alle vier | 1,81 | 2,65 | 1,90 | 6 |
 
   RSR wartet deshalb auch hier nach derselben Zählung. Schlechter ist das nur mit hohen eigenen Raten in den beiden
-  letzten Zeilen, 22 von 5.768 Fenstern: Dort kostet jeder gehaltene Aim höchstens den Schaden von rund 3 s
+  letzten Zeilen, 28 von 5.768 Fenstern: Dort kostet jeder gehaltene Aim höchstens den Schaden von rund 4 s
   *[Schätzung]*. Eine eigene Rechnung über Raten und erwartete Gruppenbuffs ist dafür nicht gebaut; sie brächte über alle
   Kämpfe weniger als ein Zehntausendstel Schaden. Tragende Annahme: Eine Trefferchance über 100 % wirkt bei gewöhnlichen
   Treffern wie 100 %; wirkte der Überschuss, lohnte das Warten noch mehr. Ebenso angenommen: Das Verhältnis gilt in
@@ -1746,13 +1746,23 @@ letzten 15 s, obwohl ihr Text es verspricht.
 *Regel.* Ein Burstfenster ist kurz: Steht es länger offen, als eine Tinktur wirkt, ist es keines
 (`PhantomDefault.OwnWindowIsShort`). Dann entscheidet die Burst-Uhr, die auch die Tinktur führt: Ein bereiter Angriff
 wartet auf den nächsten Burst, wenn er selbst dadurch keinen Einsatz verliert, solange das Ziel lebt
-(⌊R/r⌋ = ⌊(R − w)/r⌋ mit seiner Wiederverwendung r). Jeder Angriff urteilt für sich. Ein GCD-Angriff verliert bei jedem
-Warten über einen GCD einen Einsatz und wartet deshalb nie. Läuft das eigene Fenster kürzer, gehen die Angriffe wie bei
+(⌊R/r⌋ = ⌊(R − w)/r⌋ mit seiner Wiederverwendung r). Jeder Angriff urteilt für sich. Ein GCD-Angriff wartet nie: Er
+belegt einen GCD, und im Burst stehen dort die stärksten des Jobs. Mit 210 bis 600 Potenz (Cannons, Iainuki, Occult Comet,
+Bladeblitz) verdrängte er dort mehr, als er außerhalb kostet; nur Zeninage (1.500 Potenz, 120 s) gewänne, rund den Zuschlag des
+Bursts auf den Überschuss über den verdrängten GCD, also 100 bis 150 Potenz je Einsatz *[Schätzung]*, gegen das Risiko, dass
+das Ziel vorher fällt. Läuft das eigene Fenster kürzer, gehen die Angriffe wie bei
 Upstream sofort darin.
 
 *Was wartet und was nicht* (Wirktexte und Wiederverwendung: Aktionsblatt, xivapi v2, 23.12.2026). Warten dürfen nur
-reine Treffer: Drain Touch (40 s), Lance (30 s), Fuma Shuriken, Lightning Scroll und Flame Scroll (je 60 s). Nicht warten,
-auch nicht unter Upstreams Fenster des Ninja, vier Fähigkeiten, deren Wert mit dem Warten schwindet:
+reine Treffer: Fuma Shuriken, Lightning Scroll und Flame Scroll (je 60 s). Nicht warten,
+auch nicht unter Upstreams Fenster des Ninja, sechs Fähigkeiten, deren Wert mit dem Warten schwindet:
+- Drain Touch (40 s, wirkt 6 s): Es hebt Deep Freeze, Hell Wind und Chaos Drive von 300 auf 400 Potenz, Doomsday von 350 auf 500,
+  lässt die LP nicht unter 1 fallen und gibt Deep Freeze die Zeitstarre (Wirktexte 49097 bis 49101, xivapi v2, 31.12.2026). Es
+  gehört unmittelbar vor den nächsten dieser Zauber, nicht in den Burst: Die ersten drei teilen sich dieselben 40 s, und jeder von
+  ihnen kostet 10 % der LP und belegt den Wirkenden 10 s mit Verhängnis, das erst volle LP lösen. Fehlt Drain Touch höchstens ein
+  GCD, wartet der Zauber darauf.
+- Lance (30 s): heilt um einen Teil des Schadens und legt, was über die vollen LP hinausgeht, 60 s als Barriere (Wirktext 49079).
+  Sie geht bereit sofort: Auf vollen LP bleibt die Barriere, die jeden Einsatz überdauert.
 - Occult Libra (5 s, wirkt 120 s): schadet selbst nicht, sie hebt jeden Elementarangriff danach von 150 auf 195 oder von
   300 auf 390 Potenz.
 - Mesmerize (90 s, wirkt 100 s): Der Gegner teilt 10 % weniger aus und erleidet 5 % mehr; jede Sekunde ohne kostet beides.
@@ -1763,14 +1773,14 @@ nach 40 s ohne Tritt fallen die Stapel; unter dem kurzen Fenster des Ninja bleib
 Position (Sprung an das Ziel) mit dem Burst zusammenfällt.
 
 *Im Kampf:* Dunkelritter als Phantom-Ninja im Gefecht von 3 min, nächster Burst in 35 s, Ziel fällt in 110 s: Fuma
-Shuriken (60 s) ist jetzt bereit, geht mit und ohne Warten zweimal und fällt deshalb in den Burst; Drain Touch beim
-Phantom-Nekromanten (40 s) ginge jetzt dreimal, mit Warten zweimal, und fällt sofort.
+Shuriken (60 s) ist jetzt bereit, geht mit und ohne Warten zweimal und fällt deshalb in den Burst. Fiele das Ziel in 80 s,
+ginge es jetzt zweimal, mit Warten einmal, und fällt sofort.
 
 *Optionen.* (0) Upstream: hält nur beim Ninja wirklich. (A) Ein gemeinsames Urteil über alle bereiten Angriffe: Der eine
 mit kurzer Wiederverwendung hebt das Warten der anderen auf. (B) Jeder Angriff urteilt für sich, Jobs mit eigenem Fenster
 ausgenommen: Fünf Jobs bleiben ohne Halten, weil ihr Fenster fast immer offen steht. (C) Gebaut: wie (B), und die Länge
 des Fensters entscheidet, ob es eines ist. (D) Eine Liste der Jobs mit echtem Fenster: veraltet mit der nächsten
-geänderten Rotation. *Bilanz:* Der Gewinn je gehaltenem Angriff ist der Zuschlag des Bursts auf 150 bis 300 Potenz, also
+geänderten Rotation. *Bilanz:* Der Gewinn je gehaltenem Angriff ist der Zuschlag des Bursts auf einige hundert Potenz, also
 klein; der Preis ist eine Vorhersage, die irren kann – fällt das Ziel früher, geht der Angriff verloren. Größer ist der
 Gewinn daraus, dass Libra, Mesmerize, Pilfer Weapon und Occult Counter nicht mehr zurückstehen.
 
@@ -1786,7 +1796,7 @@ Eine gelernte Schwäche ist so sicher wie eine eingetragene, denn der Status ers
 Schwäche ohne sichtbaren Status die höhere Potenz bringt, ist für beide Quellen unbelegt; gilt es nicht, bleibt allein
 die Reihenfolge der Elemente, und die kostet nichts. „Occult Crescent - Track elemental weaknesses“ ist deshalb ab Werk an.
 
-**Occult Ether geht an den, dem die MP fehlen** (A1293). Mit „Only use Occult Ether on self“ aus sucht der Chemiker unter
+**Occult Ether geht an den, dem die MP fehlen** (A1293). Mit „Only use Occult Ether on self“ aus sucht der Phantom-Alchemist unter
 den Mitgliedern, deren MP unter der eingestellten Schwelle liegen. Wer zuerst ein Ziel wählt und dann dessen MP prüft,
 trifft auf den Tank mit vollen MP, und der leergelaufene Heiler bekommt nichts.
 
@@ -1807,8 +1817,8 @@ Potenz für 100. Allein ändert sich nichts, weil beide Status zugleich ablaufen
 
 **Sternenregen vor einer laufenden Phantom-Genesung** (A885). *Mechanik* (Action 41640 und 41643, xivapi v2,
 18.11.2026): Sternenregen (Starfall) des Phantom-Sehers (Phantom Oracle) trifft den Wirkenden selbst mit bis zu 90 %
-seiner maximalen LP und die Gegner mit 1.000 Potenz; RSR setzt ihn nur über 90 % LP, unter Unverwundbarkeit oder nicht
-vor einer Fläche. Phantom-Genesung (Phantom Rejuvenation) heilt ihn und die Gruppe in 30 Yalm mit 90.000 Potenz, wenn
+seiner maximalen LP und die Gegner mit 1.000 Potenz; wann RSR ihn setzt, steht unter „Sternenregen nur, wo er dich nicht
+umbringt“. Phantom-Genesung (Phantom Rejuvenation) heilt ihn und die Gruppe in 30 Yalm mit 90.000 Potenz, wenn
 sie nach 20 s abläuft; RSR setzt sie vor einer angekündigten Fläche (Abwehr der Gruppe). Die Prophezeiung hält 30 s,
 ihre Karten wechseln darin (Prophezeien, Action 41636; deutsche Namen xivapi v2, `language=de`, 17.12.2026). *Regel:*
 Läuft eine Genesung auf ihm, die später als in einem GCD abläuft, und hält die Sternenregen-Karte länger als sie, wartet
@@ -1823,11 +1833,34 @@ früher endet. Ausgeschlossen: Gewartet wird nur, solange die Karte die Heilung 
 schreibt „starfall: waits for phantom rejuvenation …“. *Herkunft:* Anlass Daedalus 3189316, v0.1.124,
 „Rejuvenation is timed for Starfall“ (Werkzeugquelle).
 
-**Sternenregen abgewählt** (A1700). *Mechanik:* Geht keine der vier Karten, folgt auf die Prophezeiung ein Schaden über Zeit mit 50.000
-Potenz auf den Seher (Action 41636, xivapi v2, 31.12.2026); die letzte Karte geht deshalb immer. *Regel:* Ist „Use Starfall“ aus und liegen
-noch die laufende Karte und Sternenregen im Stapel, geht die laufende. *Ohne das im Kampf:* RSR ließ sie über 90 % LP verfallen, um
-Sternenregen als letzte zu haben, und spielte ihn dann zwingend: bis zu 90 % der LP für den, der ihn abgewählt hat. *Preis:* keiner für den,
-der ihn nutzt; wer ihn abwählt, spielt die dritte Karte statt der vierten.
+**Sternenregen nur, wo er dich nicht umbringt.** *Mechanik:* Die Prophezeiung zeigt nacheinander vier Karten, jede einmal und einige
+Sekunden lang; eine davon wird gespielt. Geht keine, folgt ein Schaden über Zeit mit 50.000 Potenz auf den Seher, 30 s (Action
+41636, xivapi v2, 31.12.2026). Das Jüngste Gericht trifft mit 400 Potenz und heilt 40.000, Kosmischer Kollaps trifft mit 500 und friert ein Wirken
+4 s ein, Segen heilt 70.000 (41637 bis 41639, englisch Phantom Judgment, Cleansing und Blessing). Sternenregen trifft mit 1.000 und
+tötet den Seher, wenn er unter 90 % LP steht (consolegameswiki, „Starfall“, 31.12.2026); den Schaden mindert nur Unverwundbarkeit.
+- *Regel:* Sternenregen geht, wenn der Seher ihn überlebt und danach nicht am nächsten Treffer fällt. Das gilt
+  1. unter Unverwundbarkeit, oder
+  2. über 90 % LP, wenn eine Phantom-Genesung binnen eines GCD heilt, oder
+  3. über 90 % LP, wenn ihn kein Gegner angreift, kein Schaden über Zeit auf ihm liegt, bis zur nächsten Heilung kein Treffer auf die
+     Gruppe angekündigt ist und ein anderer Heiler oder eine eigene bereite Heilung ihn binnen zweier GCDs auffüllt.
+- *Welche Karte:* Die dritte Karte verfällt nur dann für Sternenregen, wenn die Einstellung „Use Starfall“ an ist und einer der drei Fälle
+  gilt. Sonst geht spätestens sie, und Sternenregen wird nie zur letzten Karte.
+- *Ist er doch die letzte* (Fälle 1 bis 3 gelten nicht mehr, oder er kam als vierte, weil vorher kein GCD frei war): zuerst Unverwundbarkeit
+  des Sehers (41644) auf sich, dann Sternenregen; ist sie nicht bereit und steht er über 90 % LP, geht er, weil danach ein lebender Seher
+  mit wenigen LP bleibt statt des Schadens über Zeit. Darunter verfällt die Karte: Sternenregen tötet sofort und sicher, der Schaden über Zeit
+  läuft 30 s und lässt sich gegenheilen. Wie viele LP 50.000 Potenz dort sind, nennt kein Blatt *[unbelegt]*; Segen heilt 70.000,
+  die Genesung 90.000 Potenz.
+- *Im Kampf:* Der Seher steht bei 100 %, hat Sternenregen als letzte Karte behalten, und ein Flächenangriff trifft ihn auf 60 %. Mit
+  „die letzte Karte geht immer“ stirbt er an der eigenen Karte.
+- *Bilanz:* Gegen Kosmischen Kollaps bringt Sternenregen 500 Potenz je Gegner mehr, einmal je 60 s. Dafür steht der Seher danach bei 1 bis 10 % LP, und
+  jeder unangekündigte Treffer tötet ihn; ein Tod kostet mit Schwäche weit mehr als 500 Potenz. Die drei Fälle behalten den Schaden dort, wo die
+  Lücke höchstens zwei GCDs lang und niemand auf ihm ist. *Verworfen:* (0) ihn über 90 % LP immer spielen – der Preis oben; (B) ihn nur
+  unter Unverwundbarkeit spielen – sie steht alle 180 s, zwei von drei Einsätzen fielen auch dort weg, wo nichts zuschlägt; (C) die
+  Einstellung ab Werk aus – unnötig, wenn die Regel selbst den sicheren Augenblick wählt.
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt am Wirktext und am Wiki. (2) *Option falsch:* wenn die 90 % aus der Schadensmischung doch kleiner
+  ausfallen; dann bleibt Schaden liegen, niemand stirbt. (3) *Ausgeliefert, und nichts ändert sich:* ohne Phantom-Seher.
+- *„Use Starfall“ aus* (A1700): Liegen noch die laufende Karte und Sternenregen im Stapel, geht die laufende; wer ihn abwählt, spielt nie
+  Sternenregen, außer als letzte Karte über 90 % LP oder unter Unverwundbarkeit, um dem Schaden über Zeit zu entgehen.
 
 ## Einstellungen je Job und je Rotation
 
@@ -2135,8 +2168,9 @@ Gruppe. Endet der Burst, lebt der Gegner länger als geschätzt. *Gemessen* in s
     „Time DoT refreshes from DoT ticks and time to kill (Experimental)“.
 
 **Wann DoTs überhaupt auf mehreren Gegnern fallen** (sein Hinweis, 16.10.2026): im Wall-to-Wall, solange der Tank zieht;
-in der Stun-Streckung des Weißmagiers zwischendurch; unter der AoE-Zahl der Fläche, dann auf alle. Ab ihr stehen
-Flächenangriffe an (Konzept 02, „Heiler (WHM · AST · SGE · SCH)“, „Identisch in allen vier“: Fläche vor DoT). The
+in der Stun-Streckung des Weißmagiers zwischendurch; unter der AoE-Zahl der Fläche, dann auf alle. Ab ihr geht die
+Fläche vor, außer ein fälliger DoT bringt mehr („Fälliger DoT vor dem Flächenzauber“; Reihenfolge je Job: Konzept 02,
+„Heiler (WHM · AST · SGE · SCH)“). The
 Balance deckt sich damit:
 „When doing trash pulls, Aero the mobs as your tank moves to gather everything up and use Stone when they stop", und auf
 Stufe 94 gilt „holy is still only a gain on 3+ targets" (White Mage Leveling Guide, abgerufen 16.10.2026).
@@ -2156,8 +2190,9 @@ längsten auf dem, der am längsten lebt. Beides ergänzt sich.
 Gegner): Der Gegner mit der höchsten Gesundheit ist in 1.345 Fällen (91 %) der, der am längsten lebt (± 3 s) – die
 Reihenfolge trägt. Ein DoT an der Stelle des Sanctus hätte selbst bei bekanntem Todeszeitpunkt nur in 149 Fällen mehr
 gebracht, zusammen 27.000 Potenz gegen 1,13 Millionen aus dem Sanctus (2,4 %), und nur 18 davon lagen hinter der
-Betäubungskette; vorher kostete er Betäubung. Im Rudel fällt der DoT deshalb nur in den GCDs, in denen keine Fläche fällt:
-beim Laufen, im Einschub, in einer Rückhaltung. Der Boss mit Gegnern um ihn ist der andere Fall (Konzept 08, „Aktionen mit
+Betäubungskette; vorher kostete er Betäubung. Im Rudel fällt der DoT deshalb fast nur in den GCDs, in denen keine Fläche fällt –
+beim Laufen, im Einschub, in einer Rückhaltung –, und statt der Fläche nur, wo er nach „Fälliger DoT vor dem Flächenzauber“ mehr
+bringt. Der Boss mit Gegnern um ihn ist der andere Fall (Konzept 08, „Aktionen mit
 doppelter Wirkung“).
 
 **Prüfgrad:** statisch (Code, Statustexte über xivapi v2); Compile. Im Kampf: Bei mehreren Gegnern zeigt sich die Regel
@@ -2186,6 +2221,11 @@ Gesundheit in Punkten, solange genug Gegner für einen eigenen Flächenangriff b
 eingeschalteten Flächen-GCD, und in seinem Radius um einen kämpfenden Gegner in Reichweite stehen so viele, wie er nach
 seiner Einstellung verlangt. Gegner, die noch nicht kämpfen, zählen nicht. Sind Flächenangriffe abgeschaltet oder auf Cleave
 gestellt, gilt immer die niedrigste.
+- *Boss mit Begleitern:* Steht im Rudel ein Boss neben gewöhnlichen Gegnern, gilt die höchste Gesundheit unter den Begleitern; der Boss
+  ist erst dran, wenn sie gefallen sind. *Warum:* Ginge jeder Einzelangriff auf ihn, fiele er nach demselben Modell bei Gesundheit
+  20 : 1 : 1 um 4 % früher, die Begleiter lebten aber zusammen 2,0 statt 1,25 Einheiten und teilten so lange aus – 60 % mehr –, und eine
+  Verstärkung, die bis zu einem Zeitpunkt fallen muss, bliebe stehen. *Preis:* 4 % spätere Entlastung vom Boss; schlägt er mehr
+  als doppelt so hart wie ein Begleiter, nimmt der Tank bis dahin mehr Schaden. Zwei Bosse ohne Begleiter bleiben ein Rudel.
 - *Ort:* die Zielart, in der zentralen Gegnerwahl, für alle Jobs. DoTs ordnet weiter „Wahl des DoT-Ziels“, Beastmaster und
   Blaumagier ohne Tank und Heiler weiter „Zielart ohne Tank und Heiler“, in PvP gilt weiter „Low HP".
 - *Zielart statt Schalter:* Für Einzelangriffe gilt die gewählte Zielart (seine Präzisierung vom 16.10.2026). Eine Regel, die
@@ -2437,15 +2477,22 @@ Ziel eines Angriffs, den der Zustand trifft, solange er steht. Der Text nennt be
   und „counter damage" (Gegenangriff), „sustained damage back to its source" (Rückgabe), „reflected back" oder
   „Reflecting …" mit „attacks", „magic", „caster" oder „dealer" (Rückwurf). „Doom … counter reaches zero" ist kein
   Gegenangriff und zählt nicht.
+- *Von welcher Seite:* „Attacks from the sides and rear are turned back on the attacker." (Status 2538 „Strong of Shield“ und 2539
+  „Stronger Together“, Hänsel und Gretel in „Der Turm, Paradigmenbrecher“; xivapi v2, 31.12.2026) wirft nur Angriffe von Seite und
+  Rücken zurück, „for high damage“ (consolegameswiki, „The Tower at Paradigm's Breach“, wörtlich gelesen 31.12.2026). Von vorn bleibt
+  der Gegner Ziel. Stehst du neben oder hinter ihm, geht kein Angriff auf ihn, auch keiner ohne Abklingzeit – anders als bei
+  „Gegner, die deine Seite pariert“, wo der Schlag nur verpufft. *Preis:* Ein Nahkämpfer an seinem Rücken macht nichts, bis er
+  vor ihm steht; er behält dafür seine LP.
 - *Welche Angriffe:* Nennt der Satz „physical", trifft er physische Angriffe; „magic" oder „-aspected" magische;
   „ranged" Angriffe aus der Ferne; sonst jeden.
 - *Welche Art ein Angriff ist*, entscheidet jede Aktion für sich (A1335), nach dem Wert `AttackType` des Aktionsblatts:
   5 ist magisch; 1 bis 4 und −1 (die Art der Waffe) sind physisch; 0, 6 und 8 sagen es nicht, dann gilt die Art des
   Jobs. Der Blaumagier ebenso, nach der Art jedes Zaubers. Eine Aktion, deren Wirktext keinen Schaden nennt
-  (Provokation, Reflexion, Stumpfsinn, Zermürben, Unterbrechung, Betäubung), ist kein Angriff.
+  (Herausforderung, Reflexion, Stumpfsinn, Zermürben, Unterbrechung, Betäubung), ist kein Angriff.
 - *Die Art des Jobs* (`ClassJob`): Kriegerdisziplinen (`ClassJobCategory` 30, auch der Beastmaster) greifen physisch an,
-  Magierdisziplinen (31) magisch. *Aus der Ferne* ist jeder physische Angriff eines Jobs mit der Rolle 3: Barde,
-  Maschinist, Tänzer, und die physischen Aktionen von Rotmagier und Blaumagier. Bei Tanks und Nahkämpfern ist es ihr
+  Magierdisziplinen (31) magisch. *Aus der Ferne* ist jeder physische Angriff von Barde, Maschinist und Tänzer, dazu die
+  physischen Aktionen von Rotmagier und Blaumagier mit mehr als Nahkampfreichweite; Engagement (Nahkampfreichweite, Aktionsblatt
+  16527) ist keiner. Bei Tanks und Nahkämpfern ist es ihr
   physischer Fernangriff (A1424, das Kennzeichen `MeleeRangedAttack` der Aktion): Shield Lob, Tomahawk, Lightning Shot,
   Piercing Talon, Throwing Dagger, Enpi, Writhing Snap; Harpe und Unmend sind magisch. Magier und Heiler greifen mit Zaubern
   nicht „aus der Ferne“ an.
@@ -2851,10 +2898,9 @@ dann einen Kegel, den er nicht träfe. Widerlegt: Wie bei den Zielen der Fläche
 Kegel steht.
 *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Der Gegner steht in keiner Liste, die die Fläche liest.
 Widerlegt: Die Liste `DataCenter.UntouchableHostiles` baut der Zielabgleich jeden Takt aus denselben Gegnern, aus denen
-er die Gegnerliste baut – bis 48 Yalm, in Sichtlinie von deiner Augenhöhe, nicht unverwundbar –, auch aus denen, die die
-Gegnerliste danach ausschließt. Ein Gegner hinter einer Wand oder unter einem Zustand der Unverwundbarkeit fehlt in
-beiden Listen; ob eine Fläche ihn trifft und ob ein unverwundbarer Gegner mit Stacheln zurückwirft, ist unbelegt. Preis,
-wenn ja: ein Rückwurf, so selten wie ein solcher Gegner im Radius.
+er die Gegnerliste baut – bis 48 Yalm, in Sichtlinie von deiner Augenhöhe –, auch aus denen, die die
+Gegnerliste danach ausschließt, unverwundbare eingeschlossen (A1550). Ein Gegner hinter einer Wand fehlt in
+beiden Listen; ob eine Fläche ihn dort trifft, ist unbelegt. Preis, wenn ja: ein Rückwurf, so selten wie ein solcher Gegner im Radius.
 
 ## Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen
 
@@ -2993,16 +3039,17 @@ die Zielwahl und die Schlafregel gleich (`DataCenter.NotFightingYet`).
   In den Tiefen Gewölben nicht eigens gemessen.
 - *Was RSR prüft:* genau diesen Fall – „Don't pull new enemies with AoE" lässt Assise warten, solange ein Gegner in
   ihren 20 y nicht kämpft; sonst geht sie (Weißmagier: als Angriffsfähigkeit im Kampf). Kein Gegner im Radius: Assise
-  geht nicht, weil sie als Angriff mindestens einen Gegner verlangt – sie wird in RSRs Rotation nur als Angriff
-  gedrückt, die Heilung entgeht nicht.
+  geht nicht, weil sie als Angriff mindestens einen Gegner verlangt. Ihre Heilung (400) entgeht der Gruppe dann. *Warum das
+  überwiegt:* Ohne Gegner kostet ein Heilzauber keinen Schaden, die GCDs dieser Pause heilen also; Assise bleibt für den Augenblick,
+  in dem der Gegner zurückkommt und sie Heilung, Schaden (400) und MP zugleich bringt.
 - *Übervorsichtig wäre:* einen kämpfenden Gegner ohne Ziel als „kämpft noch nicht“ zu zählen (Gegenthese 2, A833).
 - *„AoE usage: Off":* sperrt Assise, sobald sie einen ruhenden Gegner träfe – das fragte seine Meldung
   („zählt nicht zu den aoes, die man ausschalten kann"). Gegner, die das Spiel aneinander bindet (sie greifen gemeinsam
   an), zieht ein Treffer auf einen von ihnen mit, auch außerhalb der 20 y – das erkennt RSR nicht.
 *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Der Wirktext einer betroffenen Aktion lautet anders. Für die
-genannten mit „Deals …“ widerlegt am Blatt. Nicht widerlegt für Aktionen mit anderem Wortlaut: Einfaches Finale,
-Komplexes Finale, Tillana, Finalschritt und Tenka Goken beginnen mit „Delivers an attack“ (*Ursache*, *Offen, mit
-Preis*); ein anders formulierter Text bleibt bei der Einstufung nach Ziel und Reichweite.
+genannten mit „Deals …“ widerlegt am Blatt. Einfaches Finale, Komplexes Finale, Tillana, Finalschritt und Tenka Goken
+beginnen mit „Delivers an attack“: Für die ersten vier gilt „Tanzabschlüsse“ in diesem Abschnitt, Tenka Goken ist als Angriff
+eingestellt. Ein weiterer Wortlaut bliebe bei der Einstufung nach Ziel und Reichweite; am 23.12.2026 gab es keinen.
 *Gegenthese 4 (eine Heilung wird zum Angriff, A832):* Eine Aktion, deren Schaden an einem gelegten Objekt entsteht,
 enthält ebenfalls „deals" – so die Stellare Detonation. Widerlegt mit der Regel „der Satz beginnt mit Deals"; geprüft an
 allen Job-Aktionen dieser Einstufung (A832): Sie trifft dieselben wie jedes „deals", nur die Stellare Detonation nicht.
@@ -3181,8 +3228,8 @@ Wirkung auf den Angriff: RSR hebt es nach 0,14 s wieder auf („Use Unhide“), 
   („Gegner mit Stacheln“, *Im Kampf*).
 - Jeder Zustand, der Angreifer trifft, trägt eines der Textmuster. Geprüft am ganzen Statusblatt (23.12.2026, A1335):
   Kein Zustand dieser Art fehlt.
-- Ein ruhender Gegner hält kein Ziel und trägt das Kampfkennzeichen nicht. Prüft: Spur und Mitschnitt eines Pulls mit
-  wartender Fläche; nicht ausgewertet.
+- Ein ruhender Gegner hält kein Ziel und trägt das Kampfkennzeichen nicht. Was es kostet, wenn das nicht stimmt, steht unter
+  „Anforderungen und tragende Annahmen (Kampferöffnung, Tötungsregeln, Unterbrechen, Sichtlinie, Gebiet)“.
 
 ## Schadensflächen erst, wo die Gegner bleiben
 
@@ -3198,8 +3245,8 @@ danach bewertet sich die Fläche selbst, *Selbstbewertung*); geprüft wird sie, 
 Standardrotationen Salted Earth (Dunkelritter, um die eigenen Füße), Doton (Ninja, um die eigenen Füße) und Slipstream
 (Beschwörer, Sturm um das Ziel). Radius ist der Wirkbereich aus dem Aktionsblatt (je 5 y), gemessen wie die
 Flächenprüfung des Spiels: Trefferkreis im Radius. Einstellung „Lay damage areas only where the enemies stay", ab Werk
-an: Die Bedingung ist seine, das Maß „ein GCD in der Fläche" meine Ableitung, im Kampf nicht beobachtet (Stand
-18.12.2026; die Zeile der *Selbstbewertung* misst es); ausgeschaltet fällt die Fläche, sobald er selbst steht.
+an: Die Bedingung ist seine, das Maß „ein GCD in der Fläche" meine Ableitung, im Kampf bestätigt (*Selbstbewertung*,
+*Gemessen im Kampf*); ausgeschaltet fällt die Fläche, sobald er selbst steht.
 
 - *Seine Angaben (25.10.2026):* „Wichtig bei allen Klassen mit Schadensflächen: erst dann, wenn Bewegung nach
   walltowall stoppt. Prüfen im Loop" – Hinweis (eine Fläche bleibt liegen, ein Rudel, das seinem Tank folgt, läuft
@@ -3304,6 +3351,11 @@ an: Die Bedingung ist seine, das Maß „ein GCD in der Fläche" meine Ableitung
   Weiterziehen noch als Pause gilt. Im Modell verließ das Rudel die Fläche meist erst mehr als einen GCD nach dem
   Legen; ein so langer Zeitraum hielte auch ein Rudel, das nach 10 s Kampf weitergezogen wird, für eine Pause und ließe
   danach jede Fläche so lange warten. Diese Grenze ist eine Abwägung ohne Beleg.
+- *Gemessen im Kampf* (Zeilen der Selbstbewertung aus 16 Spuren vom 06. bis 31.12.2026, 102 Flächen zu 15 s): In Slipstream (62)
+  standen Gegner im Mittel 13,7 s, in Salted Earth (40) 13,2 s; der Rest ist fast nur Zeit nach dem Tod des Rudels. Von den 42 Flächen
+  auf zwei und mehr Gegnern verließ ein Rudel eine (3,8 s lang), Salted Earth keines. Von den 60 auf einem einzelnen Gegner verließ er vier,
+  5 bis 8 s lang; einen Boss, der sich nach dem Legen bewegt, sagt keine Spur voraus. Ein ungezogenes Rudel oder ein Aggro-Halt ist darin
+  nicht eigens ausgezählt.
 - *Wo entschieden wird:* Jede Aktion auf einer Leiste, deren eigener Wirktext die Fläche legt
   (`ActionTooltip.LaysDamageArea`, so Salted Earth und Doton: der Text enthält „enemies who enter“, aber nicht als
   „Additional Effect: Creates …“ eines Treffers), in `BaseAction.CanUse` für jede Rotation, die sie drückt. Doton beim
@@ -3375,7 +3427,9 @@ außerhalb des Kampfes in Bewegung, die Einstellung „Use movement speed abilit
 
 *Wer drückte:* unbelegt; die Spur dieses Builds schrieb keinen Angriff außerhalb des Kampfes (die Zeile dafür kam mit
 A879). *Sein Hinweis (18.11.2026):*
-„normal habe ich eigentlich eingestellt, dass kein eigenständiger angriff auf nicht im kampf begriffene gegner erfolgt (no-tank)“ – die Einstellung „Previously engaged targets (non-tanks)“ (`TargetHostileType.TargetsHaveTarget`). Am Code (`ObjectHelper.IsAttackable`): Damit ist ein Gegner ohne Ziel nur angreifbar, wenn ein Countdown läuft, im PvP, als Black Star oder Mythic Idol, wenn er dich anvisiert, im Modus „Henched“, wenn ein anderes Plugin über IPC die Einstellung oder einen Namensvorrang setzt, oder über eine Vorrangregel (`IsTopPriorityHostile`): ein Status „stirbt durch jeden Treffer“, eine Tötungsregel des Crucible, Schatzgewölbe, die Verlorene im FATE, M9/M10 (episch), das dritte Crucible-Brett, drei Objekte in Verliesen, Ereignisgegner in Kreszentia, das Ziel des eigenen Wildfeuers (Wildfire). Keine davon traf das Herz. Aktionsziele kommen nur über `TargetHelper.GetTargetsByRange`, das `IsAttackable` liest; die Wege am Spielerziel vorbei sind Sprünge (`HostileMovingForward`, nur mit Countdown oder seinem Befehl) und freundliche Flächen. *Schluss:* Mit seiner Einstellung hat RSR das Herz sehr wahrscheinlich nicht gewählt; er oder ein anderes Werkzeug drückte. Die Zeile „pull: RSR opened“ entscheidet das beim nächsten Fall.
+„normal habe ich eigentlich eingestellt, dass kein eigenständiger angriff auf nicht im kampf begriffene gegner erfolgt (no-tank)“ – die Einstellung „Previously engaged targets (non-tanks)“ (`TargetHostileType.TargetsHaveTarget`). Am Code (`ObjectHelper.IsAttackable`): Damit ist ein Gegner ohne Ziel nur angreifbar, wenn ein Countdown läuft, im PvP, als Black Star oder Mythic Idol, wenn er dich anvisiert, im Modus „Henched“, wenn ein anderes Plugin über IPC die Einstellung oder einen Namensvorrang setzt, oder über eine Vorrangregel (`IsTopPriorityHostile`): ein Status „stirbt durch jeden Treffer“, eine Tötungsregel des Crucible, Schatzgewölbe, die Verlorene im FATE, M9/M10 (episch), das dritte Crucible-Brett, drei Objekte in Verliesen, Ereignisgegner in Kreszentia, das Ziel des eigenen Wildfeuers (Wildfire). Keine davon traf das Herz. Aktionsziele kommen nur über `TargetHelper.GetTargetsByRange`, das `IsAttackable` liest; die Wege am Spielerziel vorbei sind Sprünge (`HostileMovingForward`, nur mit Countdown oder seinem Befehl) und freundliche Flächen. *Schluss:* Mit seiner Einstellung hat RSR das Herz sehr wahrscheinlich nicht gewählt; er oder ein anderes Werkzeug drückte. Shinryu eröffnete RSR in den Spuren seither nur mit Countdown (05. bis 31.12.2026).
+
+*RSR eröffnet mit seiner Einstellung trotzdem, in der offenen Welt* (dieselben Spuren): gut zwanzig Zeilen „pull: RSR opened …“ mit Countdown 0, ohne Vorrangregel, allein oder zu zweit, an Hochwild wie Ouzelum, Chupacabra oder Kurma. Von den Wegen oben bleiben dafür der Modus „Henched“ und ein Namensvorrang über IPC [Schätzung: „Henched“, denn das Plugin Henchman, das diese Jagden führt, ist bei ihm eingerichtet]. Beides ist gewollt: Ein anderes Werkzeug hat den Gegner für ihn gewählt. Damit die Zeile das künftig selbst sagt, nennt sie den Modus und, ob ein Name über IPC Vorrang hatte.
 
 *Warum trotzdem eine Sperre:* Mit „All targets that are in range for any abilities (Tanks/Autoduty)“ – die Einstellung,
 die der Text Tanks empfiehlt, und er spielt alle Kampfjobs – zieht RSR jeden Gegner in Reichweite, auch während die
@@ -3747,7 +3801,6 @@ Reichweite stehen und ihr Rang verschieden ist.
   der Gruppe ebenso, wenn der vordere ein noch nicht gezogener Gegner ist, den die Zielart ausschließt.
 - Ein Gegner 30 y entfernt greift einen Magier an, ein zweiter 10 y entfernt den Heiler. Der Tank provoziert den nahen,
   statt auf den fernen zu warten.
-
 - Ein Boss wirkt einen unterbrechbaren Kegel auf den Tank. Der Barde unterbricht ihn mit Haarscharfem Schuss, der Tank
   mit Zwischenruf. Mit einer Sperre für Kegel hielte der Barde seinen Schuss bereit und sähe zu, und der Tank hätte
   keinen Stopper: Tiefschlag geht nicht auf Bosse.
@@ -3863,8 +3916,8 @@ lehnt sie ab, und RSR wählt sie im nächsten Bild wieder – der GCD bleibt lee
 sieht das Spiel es, der Strahl nicht, geht die Heilung an einen anderen oder gar nicht, während das Mitglied fällt. In
 den ACT-Mitschnitten vom 25.10. bis 05.11.2026 (A621) steht die Meldung 562 kein einziges Mal; ob das Spiel sie auch für
 die Aktionen eines Plugins in den Chat schreibt, ist unbelegt, und den zweiten Fall zeigt kein Mitschnitt. Wie oft beide
-Urteile auseinanderliegen, misst die Protokollzeile: Für Lebende steht sie in zwölf Spuren vom 05.12. bis 22.12.2026
-kein einziges Mal.
+Urteile auseinanderliegen, misst die Protokollzeile: Für Lebende steht sie in 16 Spuren vom 05. bis 31.12.2026
+kein einziges Mal. Der Server lehnte in denselben Spuren 14 Aktionen mit 562 ab („Was das Spiel hier ablehnt“).
 
 *Tote:* Dieselben Spuren führen zehn Tote der Gruppe als verdeckt, weil der Strahl sie nicht sah; drei davon lagen
 anfangs höchstens 6 Yalm entfernt, einer 0,1 Yalm; er blieb 15 s lang verdeckt. Ob das Spiel sie sah, sagen die Spuren
@@ -3945,8 +3998,30 @@ kann der Server noch ablehnen; er meldet das mit ActorControl 0x2BC, der Aktions
 geht sie 5 s lang auf den Wirker selbst (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“). Die Dynamische Rotation
 (D1, „Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative“) liest dagegen, was der Client beim Drücken
 ablehnt, und lässt Bodenziele aus. Beides ergänzt sich ohne Doppelung. RSR schreibt jede Serverablehnung einmal je
-Aktion, Meldung und Gebiet ins `DefenseTrace.log` („the server rejected …“). Ob ein solcher Fall auch bei Aktionen auf
-ein Ziel vorkommt und eine Regel braucht, zeigt erst diese Zeile; ohne sie ist die Lage unbelegt.
+Aktion, Meldung und Gebiet ins `DefenseTrace.log` („the server rejected …“).
+
+*Gemessen* (228 solche Zeilen in 16 Spuren vom 05. bis 31.12.2026, gegen die Mitschnitte derselben Abende):
+- 563 „Invalid target.“, 128-mal: Bei 100 der 126 mit Mitschnitt starb ein Gegner zwischen 2 s davor und 3,5 s danach. Für den Server war das
+  Ziel schon tot, der Client zeigte es noch. Die nächste eigene Aktion fiel im Median 1,2 s später. Keine Regel: Vor der Meldung
+  weiß der Client es nicht.
+- 579 „Cannot execute at this time.“ 26-mal, 565 und 566 „Target is not in range.“ 33-mal, 562 „Target not in line of sight.“ 14-mal, auch
+  für Regena und Tetragrammaton auf Mitglieder, 606 achtmal; je einmal 564, 581 und 9401. Je Gebiet einzelne Fälle ohne gemeinsame Ursache;
+  RSR wählt im nächsten Bild neu.
+- 582 „Not yet ready.“, 16-mal, davon elfmal Refugium (Asylum), sonst je einmal Glockenspiel, Regena, Tetragrammaton, Göttlicher Segen
+  und Klingenbiss. Hier gibt es eine Ursache und eine Regel.
+
+*Bodenaktionen und Notfallheilungen erst, wenn sie ganz bereit sind.* Der Client meldet eine Aktion schon als bereit, wenn ihre Restzeit höchstens
+0,5 s beträgt (`ActionManager.IsActionOffCooldown`, am Client vom 19.12.2026 disassembliert); er rechnet damit, dass der Druck in der Warteschlange
+auf den Ablauf wartet. Ein Druck über `UseAction` tut das. Eine Bodenaktion geht aber über `UseActionLocation` sofort hinaus, ebenso eine
+Notfallheilung, die RSR an der Warteschlange vorbei schickt; der Server lehnt beide ab.
+- *Im Kampf:* Das Refugium des Weißmagiers fällt aus, sein Webfenster ist verbraucht, und der nächste Versuch kam 0,9 bis 2,9 s später, einmal 7,4 s.
+  Bei einer Notfallheilung ist das die Zeit, in der das Mitglied stirbt.
+- *Regel:* Was RSR unmittelbar sendet, sendet es erst mit Restzeit null (`BaseAction.Use` für Bodenziele, `UseAheadOfQueue`); alles andere läuft weiter
+  über die Warteschlange des Clients. *Preis:* höchstens 0,5 s späterer Druck, der vorher keine Wirkung hatte.
+- *Offen:* Einzelne Ablehnungen lagen nach dem Protokoll mehr als 0,5 s vor dem Ablauf (Glockenspiel 1,42 s, Göttlicher Segen 1,08 s, Refugium bis 2,2 s). Die
+  Protokollzeit läuft nicht auf der Uhr des Clients; das Ablehnungspaket selbst trägt die Restzeit des Servers. Die Spurzeile nennt sie, damit
+  der nächste Lauf entscheidet, ob ein Vorlauf bleibt.
+- *Verworfen:* den Druck nach einer Ablehnung sofort wiederholen – das Webfenster ist dann schon verbraucht.
 
 *Bodenziele auf Gegner* (A1300): Ob ein Gegner in Reichweite ist, misst RSR bis zu seinem Trefferkreis; ein Bodenziel
 misst das Spiel bis zu dem Punkt, den es bekommt *[Schätzung: so gebaut ist auch Upstreams Prüfung für Heilflächen]*.
@@ -3978,7 +4053,8 @@ Gebieten gewählt, jeder Versuch ein Webfenster. (A) Gebaut: die Ortsgründe des
 (B) Eine eigene Liste der Gegenstände je Inhalt: Sie veraltete mit jedem Patch und wüsste nichts, was das Spiel nicht
 schon sagt. (C) Jede Ablehnung beim Drücken eine Weile sperren: Ein Grund des Augenblicks sperrte einen Trank, der
 gleich wieder ginge. Stärke von (A): Das Webfenster bleibt für einen anderen Trank oder eine Abwehr frei. Schwäche: Ein
-Code, den das Spiel erst beim Einsatz liefert, fängt sie nicht. Chance: Die Messzeile nennt jeden solchen Code.
+Code, den das Spiel erst beim Einsatz liefert, fängt sie nicht; in 16 Spuren (05. bis 31.12.2026) war unter 23 abgelehnten
+Gegenständen keiner mit einem Ortsgrund. Chance: Die Messzeile nennt jeden solchen Code.
 Bedrohung: ein Ortsgrund, der doch vorübergehend ist; keine der fünf Meldungen nennt etwas Vorübergehendes. (0)
 verschwendet Webfenster bis zum Tod, (B) veraltet, (C) sperrt zu viel. Es überwiegt (A).
 
@@ -4036,12 +4112,15 @@ nichts ändert sich?* In jedem Gebiet, dessen Blatt eine Zeile nennt.
   (`damage_area_model.py`) und die *Selbstbewertung* der Flächen; die Marge ist klein
   („Schadensflächen erst, wo die Gegner bleiben“, *Gemessen*).
 - Ein Gegner außerhalb des Kampfes trägt das Kampfkennzeichen nicht und hat kein Ziel; belegt durch WrathCombo, nicht
-  durch eine Spielquelle. Prüft: die *Selbstbewertung*; nicht ausgewertet.
+  durch eine Spielquelle. Ein Mitschnitt entscheidet es nicht: ACT schreibt das Ziel eines Gegners mit, sein Kampfkennzeichen nicht. Stimmt
+  es nicht, gilt ein ruhender Gegner als kämpfend, und eine Fläche zieht ihn wie ohne die Regel.
 - Eine Bereitschaftsanfrage endet mit Abschlussmeldung, Gebietswechsel oder Kampf. Prüft: die Zeile „pull: held“ nennt
   die Zeit seit der Meldung.
 - Die Sichtlinie hängt nur von Quelle und Ziel ab, nicht von der Aktion. Prüft: die Zeile „line of sight: …“.
 - Die Ortsgründe 593, 2651, 639, 656 und 663 hängen am Gebiet, nicht am Augenblick. Prüft: die Zeile
-  „item refused by the game“ mit beiden Codes.
+  „item refused by the game“ mit beiden Codes; keine der 23 Zeilen in 16 Spuren trägt einen Ortsgrund.
+- Der Schaden, den du je Sekunde nimmst, bleibt nach einem Zielwechsel etwa gleich („Tötungsregeln“, Regel 2). Prüft: die Zeile „kill rule: … released“ gegen
+  die LP danach; in 16 Spuren kam keine vor.
 
 ## Limit Break allein
 
@@ -8104,8 +8183,9 @@ Treffer, den schwächeren Anfang –, während der Schaden am Ende in großen Tr
 Einsätze der Abklingzeit in die Zeit bis zum Tod des Ziels als ohne, kostet das Warten einen. Gelesen wird die
 korrigierte Zeit bis zum Tod (Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“) des Gegners, den RSR
 angreift (`HostileTarget`), nicht des Ziels im Spiel: Beim Heiler steht dort oft das Gruppenmitglied, das er zuletzt
-geheilt hat, und ohne Gegner gälte jedes Warten als kostenlos. Gezählt wird nur, solange dieser Gegner der letzte in
-Reichweite ist – sonst geht der Kampf nach ihm weiter. Ohne Messung – ein Boss vor dem ersten Schaden, eine Phase, in
+geheilt hat, und ohne Gegner gälte jedes Warten als kostenlos. Stehen mehrere kämpfende Gegner in Reichweite, zählt die
+längste geschätzte Zeit unter ihnen, denn so lange geht der Kampf weiter: Ein Rudel, das in 20 s fällt, hält keine Abklingzeit
+für einen Burst in 60 s zurück. Ohne Messung – ein Boss vor dem ersten Schaden, eine Phase, in
 der er nicht fällt – wartet die Abklingzeit auf den Buff. Leser: Manafication beim Rotmagier, die Abklingzeiten vor der
 Mondflöte beim Blaumagier, die eigenen Verstärker vor einer Pause (K1) und Phantom Aim („Ein Verstärker, der ihm folgt:
 Phantom Aim“).

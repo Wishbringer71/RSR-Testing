@@ -49,7 +49,7 @@ flowchart TD
 | | WHM | AST | SGE | SCH |
 |---|---|---|---|---|
 | Kurzschlüsse | 1 (Raise mit Swiftcast) | 1 | 1 | 2 (dazu MP unter der Schwelle) |
-| Reihenfolge der Angriffe | AoE → DoT → Filler | AoE → DoT → Filler | AoE → DoT → Filler | DoT → Art of War → Filler |
+| Reihenfolge der Angriffe | AoE → DoT → Filler¹ | AoE → DoT → Filler¹ | AoE → DoT → Filler¹ | DoT → Art of War → Filler |
 | Sustain-Zweig in `GeneralGCD` | Regen | Aspected Benefic | **keiner** | **keiner** |
 | Pflege auf dem Tank im Pull (`TryPullUpkeepOnTank`) | Regen | Aspected Benefic | Eukr. Diagnosis | **keine** (verworfen) |
 | Untergrenze der Pflege (nur darüber) | `RegenHeal` 0.3 | `AspectedBeneficHeal` 0.4 | keine | – |
@@ -68,7 +68,8 @@ Zu den Zeilen:
   plus ihren Preis vorher auf; die Schwelle trägt nur noch, wenn sie aus ist. Allein greift er weiter an: Es gibt niemanden
   wiederzubeleben, und ohne Angriff stünde der Kampf.
 - *Reihenfolge der Angriffe:* Weißmagier, Astrologe und Weiser prüfen erst den Flächenangriff, dann den DoT, dann den
-  Filler. Der Gelehrte prüft je Stufe erst den DoT, und zwar nur, solange weniger Gegner nahe stehen, als Art of War
+  Filler. ¹ Ein fälliger DoT, der mehr bringt als die Fläche auf alle Getroffenen, geht vor ihr (Konzept 03, „Fälliger DoT
+  vor dem Flächenzauber“). Der Gelehrte prüft je Stufe erst den DoT, und zwar nur, solange weniger Gegner nahe stehen, als Art of War
   braucht, um ihn aufzuwiegen (`GetAoWBreakevenTargets`, verschoben um „Number of fewer mobs required to favor AoW spam
   over Bio“); dann Art of War, dann den Filler. Im Kampf: Gegen ein Rudel unter dieser Zahl liegt Biolysis auf dem
   Ziel, bevor Art of War fällt; ab ihr fällt nur Art of War.

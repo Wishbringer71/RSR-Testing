@@ -5089,6 +5089,49 @@
    "loop": "A1533",
    "reason": "Two weave slots to a GCD: the plan counts in them."
   },
+ {
+  "file": ".github/tools/tpplan/TPPlan.cs",
+  "code": "const int pack = 3;",
+  "values": [
+   "3"
+  ],
+  "status": "exception",
+  "loop": "A1713",
+  "reason": "The model's world, not a rule of the plugin: chains of short fights as measured outside the boards - median fight 11 s, 88 % under 60 s, median pause 7 s (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+ },
+ {
+  "file": ".github/tools/tpplan/TPPlan.cs",
+  "code": "const float pause = 7f; // the median pause between two fights outside the boards",
+  "values": [
+   "7"
+  ],
+  "status": "exception",
+  "loop": "A1713",
+  "reason": "The model's world, not a rule of the plugin: chains of short fights as measured outside the boards - median fight 11 s, 88 % under 60 s, median pause 7 s (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+ },
+ {
+  "file": ".github/tools/tpplan/TPPlan.cs",
+  "code": "foreach (var seconds in new[] { 6, 11, 20, 35 })",
+  "values": [
+   "6",
+   "11",
+   "20",
+   "35"
+  ],
+  "status": "exception",
+  "loop": "A1713",
+  "reason": "The model's world, not a rule of the plugin: chains of short fights as measured outside the boards - median fight 11 s, 88 % under 60 s, median pause 7 s (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+ },
+ {
+  "file": ".github/tools/tpplan/TPPlan.cs",
+  "code": "for (var fight = 0; fight < 12; fight++)",
+  "values": [
+   "12"
+  ],
+  "status": "exception",
+  "loop": "A1713",
+  "reason": "The model's world, not a rule of the plugin: chains of short fights as measured outside the boards - median fight 11 s, 88 % under 60 s, median pause 7 s (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+ },
   {
    "file": ".github/tools/tpplan/TPPlan.cs",
    "code": "const float Slot = 1.25f;",

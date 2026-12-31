@@ -45828,6 +45828,28 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Offen:* Der Code zu den geänderten Regeln steht im TODO unter „Im Konzept entschieden, im Code zu bauen“.
 - *Prüfgrad:* Wirktexte, Blätter, Quellen, Modelle, Dokumentprüfungen; kein Plugin-Code geändert, kein zweiter Prüfer über die Korrekturen.
 
+### A1713 · Konzepte 03 (Kreszentia, Rudel, Stacheln, Unterbrechen, Sichtlinie, Gebiet) und 01 (Beastmaster Teil 2) in sich geprüft; Hornmodell berichtigt (31.12.2026)
+
+- *Umfang:* Konzept 03, Zeilen 1641 bis 4066 des Stands A1711, und Konzept 01, Zeilen 3900 bis Ende. Zwei lesende Hilfsagenten; ihre tragenden Wirktexte sind an xivapi v2 und consolegameswiki
+  nachgelesen, die Zahlen nachgerechnet, ihre Folgerungen einzeln entschieden.
+- *Defekt, Phantom-Seher:* „Die letzte Karte geht immer“ (A1700) tötet ihn, wenn sie Sternenregen ist und er unter 90 % LP steht. Neue Regel: Sternenregen nur unter Unverwundbarkeit, vor einer
+  Phantom-Genesung oder wo niemand auf ihm ist und eine Heilung folgt; als letzte Karte unter 90 % LP verfällt er. Bau offen (TODO, Defekte).
+- *Defekt, Serverablehnung:* 228 Zeilen „the server rejected“ in 16 Spuren gegen 34 Mitschnitte. 582 „Not yet ready.“ 16-mal, davon elfmal Refugium: `ActionManager.IsActionOffCooldown` meldet schon
+  bei höchstens 0,5 s Restzeit bereit (Client vom 19.12.2026, disassembliert), und Bodenaktionen gehen ohne Warteschlange hinaus. 563 „Invalid target.“ 128-mal, bei 100 von 126 starb ein Gegner
+  zur selben Zeit; keine Regel nötig. Bau offen (TODO, Defekte).
+- *Konzept 03 geändert:* gehaltene Abklingzeiten rechnen mit dem Gegner, der am längsten lebt, statt „weitere Gegner, also warten“; Drain Touch und Lance waren als reine Treffer geführt; die Begründung, warum
+  Phantom-GCDs nie warten, war falsch (sie haben eigene Wiederverwendungen), die Regel bleibt aus einem anderen Grund; Rückwurf von Seite und Rücken (2538, 2539) fehlte; „High HP in packs“ neben einem Boss
+  zuerst auf dessen Begleiter; DoT und Fläche im Rudel an zwei Stellen gegen die geltende Regel; „Chemiker“ und „Provokation“ waren selbst gebildete Namen.
+- *Konzept 01 geändert:* Seelenschmerz bleibt bereit, wo ein bekannter unterbrechbarer Wirker lebt; schützendes Entfesseln vor allen TP-Aktionen; Schildansturm hinter den TP-Aktionen (zwei Stellen
+  widersprachen sich); Rückstoß zählt nur am Ziel; Tiefkühlung hebt die Dressur der Chimäre auf 1.450; Hypodermic Hustle schadet der ganzen Gruppe; Albtraum auf gewöhnlichen Gegnern ist unbelegt (in 34
+  Mitschnitten vom 01. bis 30.12.2026 nur zweimal, an Puppen).
+- *Rechenmodelle:* `bst_horn_model.py` gab jedem gerufenen Begleiter sofort eine eigene Dressur und rechnete eine je 7,5 s; gemessen teilen sie eine Leiste, die eine je rund 22 s bringt. Der Vorteil der Hornwahl
+  im Rudel fällt damit von 4,7 bis 12,9 % auf 0 bis 6,5 %, und in kurzen Kämpfen mit stehender Dressur kehrt sich die Reihenfolge um (neue Ausnahme in B3). Die Schwelle „> 5 %“ des Selbsttests beruhte
+  auf dem falschen Takt; an ihrer Stelle stehen „> 0“, vier Fälle zur neuen Regel und einer zur gemeinsamen Leiste. `bst_assign_model.py` zählte das Entfesseln eines borgenden Horns; Fall im Selbsttest, der am
+  alten Stand fehlschlägt. Belegung vor Rudeln jetzt +20,8 %, am Boss +1,5 %. `TPPlan.cs` rechnet Ketten kurzer Kämpfe (Median draußen 11 s): kein Grund für eine Ausnahme.
+- *`tank_pull_defense_model.py`, `tankbuster_model.py`:* zwei Läufe mit verschiedenem Hash-Startwert sind gleich; damit ist jedes Modell reproduzierbar.
+- *Prüfgrad:* Wirktexte, Blätter, Client, Mitschnitte und Spuren, Modelle, Dokumentprüfungen; kein Plugin-Code geändert, kein zweiter Prüfer über die Korrekturen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

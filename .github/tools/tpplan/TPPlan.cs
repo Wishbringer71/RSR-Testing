@@ -22,6 +22,7 @@ var selfTest = Array.IndexOf(args, "--self-test") >= 0;
 var fights = args.Length > 0 && int.TryParse(args[0], out var n) ? n : 40;
 var failures = Law();
 failures += Judge("plan", static (in State s, in Rules r) => BeastmasterTPPlan.Choose(s, r), fights, true);
+Chains("plan", static (in State s, in Rules r) => BeastmasterTPPlan.Choose(s, r), fights);
 if (selfTest)
 {
     Expect("the rule before", static (in State s, in Rules r) => Old(s, r, false));
@@ -120,6 +121,58 @@ static int Judge(string name, Rule rule, int fights, bool print)
     return bad + (refused ? 1 : 0);
 }
 
+// Short fights one after another, most of the fights outside the boards: the TP stay from one to the next (measured: at
+// least part of them), so what a fight leaves unspent the next one spends; `kept` is the share that stays.
+static void Chains(string name, Rule rule, int runs)
+{
+    const int pack = 3;
+    const float pause = 7f; // the median pause between two fights outside the boards
+    foreach (var kept in new[] { 1f, 0f })
+    {
+        foreach (var level in new[] { 16, 30, 45, 50 })
+        {
+            var line = $"{name}, level {level}, short fights in a row, {kept:P0} of the TP stay, {pack} enemies:";
+            foreach (var seconds in new[] { 6, 11, 20, 35 })
+            {
+                double before = 0, now = 0;
+                for (var k = 0; k < runs; k++)
+                {
+                    var r = new Random((level * 100000) + (seconds * 100) + k);
+                    var world = World(level, r, out var own, out var pet);
+                    var known = world with { TrickLeast = world.TrickLeast / 1.35f, TrickMost = world.TrickMost / 1.35f };
+                    var seed = r.Next();
+                    State a = new() { Heart = BeastmasterTPPlan.NoHeart }, b = a;
+                    for (var fight = 0; fight < 12; fight++)
+                    {
+                        var steps = (int)(seconds / Slot);
+                        before += FightFrom(ref a, world, own, pet, steps, seed + fight, pack, (st, left) =>
+                            Old(st, world, world.HasFinisher && left * own > world.Full - st.Own));
+                        now += FightFrom(ref b, world, own, pet, steps, seed + fight, pack, (st, _) => rule(st, known));
+                        Between(ref a, world, kept);
+                        Between(ref b, world, kept);
+                    }
+                }
+
+                line += before > 0 ? $" {seconds} s {now / before:F3}" : $" {seconds} s no TP spent";
+            }
+
+            Console.WriteLine(line);
+        }
+    }
+
+    static void Between(ref State s, in Rules w, float kept)
+    {
+        // Hearts and chains end in the pause, the recasts run on.
+        for (var i = 0; i < (int)(pause / Slot); i++)
+        {
+            BeastmasterTPPlan.Play(ref s, Step.Wait, w);
+        }
+
+        s.Own *= kept;
+        s.Familiar *= kept;
+    }
+}
+
 static Rules World(int level, Random r, out float own, out float pet)
 {
     float U(double a, double b) => (float)(a + (b - a) * r.NextDouble());
@@ -137,8 +190,14 @@ static Rules World(int level, Random r, out float own, out float pet)
 
 static float Fight(in Rules w, float own, float pet, int steps, int seed, int enemies, Func<State, int, Step> rule)
 {
+    var st = new State { Heart = BeastmasterTPPlan.NoHeart };
+    return FightFrom(ref st, w, own, pet, steps, seed, enemies, rule);
+}
+
+static float FightFrom(ref State st, in Rules w, float own, float pet, int steps, int seed, int enemies, Func<State, int, Step> rule)
+{
     var reach = enemies == 1 ? 1f : enemies == 2 ? 1.4f : 1.85f;
-    var r = new Random(seed); var st = new State { Heart = BeastmasterTPPlan.NoHeart }; var sum = 0f;
+    var r = new Random(seed); var sum = 0f;
     for (var i = 0; i < steps; i++)
     {
         var step = r.NextDouble() < 0.2 ? Step.Wait : rule(st, steps - i);

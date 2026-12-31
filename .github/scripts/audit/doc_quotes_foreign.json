@@ -416,5 +416,8 @@
   "Additional Effect: Interrupts target": "Bad Breath effect text, action 11388",
   "Why Doom Instead of Missile?": "Blue Academy, solo page (31.12.2026)",
   "pairing each with Whistle and Tingle is a gain over using Sonic Boom between Reprobations": "Blue Academy, DPS page (31.12.2026)",
-  "Snapshots all active buffs": "Blue Academy, FAQ, Mortal Flame (0f5aaf1)"
+  "Snapshots all active buffs": "Blue Academy, FAQ, Mortal Flame (0f5aaf1)",
+  "for high damage": "consolegameswiki, The Tower at Paradigm's Breach, read 31.12.2026",
+  "Target is not in range.": "LogMessage 565 and 566, xivapi v2, 31.12.2026",
+  "Target not in line of sight.": "LogMessage 562, xivapi v2, 31.12.2026"
 }

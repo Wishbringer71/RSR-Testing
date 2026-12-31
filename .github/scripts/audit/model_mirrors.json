@@ -71,7 +71,7 @@
    "BST_Reborn.SafeBy(FamiliarProfile, OneWithNatureOrder, bool, bool, bool, bool)": "13b20222eddf"
   },
   "compared": "2026-12-31",
-  "found": "As in the code: danger first, then the least Trick value, a successor in reserve. Not in the model: a familiar that only weakens the hit when none protects, a Trick that puts the pack to sleep, and the finer order of what is kept at equal value."
+  "found": "Danger first, then the least Trick value, a successor in reserve, as in the code. The model leads the code in one clause: with a Trick standing ready at the call, the familiar with the best Trick comes first (concept 01, B3; open in TODO.md). Not in the model: a familiar that only weakens the hit when none protects, a Trick that puts the pack to sleep, and the finer order of what is kept at equal value."
  },
  "burst_downtime_model": {
   "functions": {

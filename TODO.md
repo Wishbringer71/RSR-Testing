@@ -28,6 +28,12 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
+- *Bodenaktionen und Notfallheilungen zu früh gesendet* · N: Ein Refugium des Weißmagiers fällt aus, und der nächste Versuch kommt 1 bis 3 s später, weil RSR
+  es bis zu 0,5 s vor Ablauf seiner Abklingzeit sendet und der Server ablehnt. Ort: `BaseAction.Use` bei Bodenzielen, `UseAheadOfQueue`; dazu die Restzeit des
+  Servers in die Spurzeile „the server rejected“. Konzept 03, „Was das Spiel hier ablehnt“.
+- *Phantom-Seher: Sternenregen als letzte Karte* · N: Unter 90 % LP tötet er den Seher. Ort: `HandleOraclePrediction`. Regel: Konzept 03, „Sternenregen nur, wo er
+  dich nicht umbringt“.
+
 ## Offene Arbeit
 
 ### Konzepte und Code nacheinander weiter optimieren · N, R, U
@@ -73,8 +79,18 @@ Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz
 - *Blaumagier, Schaden:* Pfeife und Kribbeln vor jeder Schwinge; Gesang und Ätherfunken nur bis zur Monddämmerung gerechnet, im Fenster nur der stärkste; Eisiger Nebel vor einem Treffer auf
   ihn; Rubin-Dynamo ab zwei Gegnern vor Zermalmendem Geist; Kette aus Widder und Ultravibration vor Todesstufe 5; Verhängnis vor Rakete in langen Kämpfen; Ewige Flammen und Zauberatem
   nicht unter Totalabwehr neben einem anderen Blaumagier. Konzept 01.
+- *Phantom-Jobs:* Phantom-Zielen und jede andere gehaltene Abklingzeit rechnen mit dem Gegner, der am längsten lebt (`HoldCostsFullUse`); Drain Touch vor den nächsten
+  Zauber des Nekromanten, Lance sofort. Konzept 03.
+- *Gegner, die Angriffe von Seite und Rücken zurückwerfen* (Hänsel und Gretel): kein Angriff aus dieser Richtung. *Zielart „High HP in packs“:* neben einem Boss zuerst
+  dessen Begleiter. *Rückwurf:* Engagement zählt nicht als Fernangriff. Konzept 03.
+- *Beastmaster, Sicherheit:* Seelenschmerz bereithalten, solange ein bekannter unterbrechbarer Wirker lebt; schützendes oder aufhaltendes Entfesseln in Gefahr und am Pull vor allen
+  TP-Aktionen; Baumschrat nur mit 100 Begleiter-TP als Schutz und hinter belegtem Schutz; Hypodermic Hustle nicht, solange ein Mitglied im Umkreis in Gefahr ist; Rückstoß nur gegen
+  einen einzelnen Gegner. Konzept 01.
+- *Beastmaster, Schaden:* Steht beim Ruf eine Dressur bereit, zuerst der Begleiter mit der stärksten; Schildansturm hinter den TP-Aktionen; Dressur der Chimäre vor den Äxten, solange
+  Gegner tiefgekühlt sind. Konzept 01.
 - *Beastmaster:* mit lebendem Heiler ein sicherer Begleiter vor einem Boss statt zwei; zweites Anfreunden auch nach dem Einbruch seit der Markierung; Scheidender Schlag im Endkampf wie
   Schlussstich. Konzept 01.
+- *Spurzeile „pull: RSR opened“:* nennt den Modus (Henched) und einen Namensvorrang über IPC. Konzept 03.
 - *Heilmodell:* die Lagen auf die gemessene Häufigkeit unangekündigter Treffer stellen (`heal_policy_model.py`). Konzept 18.
 
 ## Technische Schuld

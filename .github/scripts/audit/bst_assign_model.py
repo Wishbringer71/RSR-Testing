@@ -120,6 +120,12 @@ def install(n):
 
 def fight(trio, seconds, n, danger_from=None):
     install(n)
+    # A horn that spends One with Nature on Borrow brings no Tempered Release, as `score` counts it.
+    for name, nature in zip(trio, NATURES):
+        if nature != "tempered":
+            familiar = horn.FAMILIARS[name]
+            horn.FAMILIARS[name] = dict(familiar, release=("none", 0, None, 0),
+                                        safe=None if familiar["safe"] == "release" else familiar["safe"])
     measure = {}
     total, _ = horn.play(trio, "RULES", lambda t: n, danger_from=danger_from, measure=measure, fight=seconds)
     return total, measure
@@ -205,6 +211,9 @@ def self_test():
     # and every pull is played as long as the boss.
     lengths = [fight(HIS_HORNS, seconds, 1)[0] for seconds in (PULL, BOSS, 2 * BOSS)]
     assert lengths[0] < lengths[1] < lengths[2], lengths
+    # The horn that borrows brings no Release: which of two familiars alike but for it stands there changes nothing.
+    assert fight(["Buffalo", "Raptor", "Opo-opo"], PULL, PULL_SIZE)[0] \
+        == fight(["Buffalo", "Raptor", "Flying Trap"], PULL, PULL_SIZE)[0]
     # A pack: three area Tricks when he has three.
     trio = choose(pool, HIS_HORNS, None, True, PULL_SIZE, False)
     assert all(POOL[name][0][1] for name in trio), trio
