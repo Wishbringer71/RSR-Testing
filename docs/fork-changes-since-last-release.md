@@ -185,6 +185,12 @@ What this release changes in the fight. For the whole distance from upstream, se
   and took the first weave from the mitigation. It now heals first only where full health keeps the member out of danger or alive.
 - **Interrupts stop every interruptible cast that threatens you.** Interject, Head Graze, Leg Sweep and the phantom interrupts skipped cones, rings, small areas and casts under 2 seconds.
   Now they stop them while there is time. Leg Sweep and Low Blow no longer go on an enemy a stun cannot hold; Leg Sweep never goes on a boss.
+- **Mitigation before a hit goes ahead of a heal over time.** Asylum, Whispering Dawn, Physis, Aurora and other abilities that only heal over time took the last weave
+  before an area attack, and the mitigation came too late to count. They now wait until the open defence has gone. A member about to die gets a heal
+  that works at once, and no weaponskill or spell is put off for a heal over time any more.
+- **A stun to stop a cast goes only while it can still take hold in time.** Holy stuns about two seconds after its hit, a sleep one second, Low Blow and Leg Sweep
+  half a second, and RSR did not count that. 14 of 21 Holies meant to stop a cast in the recorded fights came too late. White Mage now uses Repose
+  where that still arrives and attacks on otherwise. Holy as an area attack is unchanged.
 - **Shields for a member no heal reaches.** Under a status that nullifies healing, a member attacked without an announced hit got
   nothing once he was about to fall. The healer's single-target defence now goes on him.
 
