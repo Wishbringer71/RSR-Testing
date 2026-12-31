@@ -110,7 +110,7 @@ internal static class EncounterGuard
 	{
 		if (set.Action is { RowId: Jagadishwari } && (DataCenter.Emanation || DataCenter.EmanationEX))
 		{
-			_embraceAnnounced = DateTime.Now;
+			_embraceAnnounced = DateTime.UtcNow;
 			DefenseTrace.Line("vril against Alluring Embrace: Jagadishwari landed");
 		}
 	}
@@ -126,7 +126,7 @@ internal static class EncounterGuard
 		}
 
 		if (StatusHelper.PlayerHasStatus(false, StatusID.Vril)
-			|| (DateTime.Now - _embraceAnnounced).TotalSeconds > DataCenter.CombatTimeRaw)
+			|| (DateTime.UtcNow - _embraceAnnounced).TotalSeconds > DataCenter.CombatTimeRaw)
 		{
 			_embraceAnnounced = DateTime.MinValue;
 			return false;

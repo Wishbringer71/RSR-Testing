@@ -146,7 +146,7 @@ public partial struct ActionTargetInfo
 			var required = skipAoeCheck ? 1 : Math.Max(1, (int)action.Config.AoeCount);
 			if (inRadius.Count < required)
 			{
-				DataCenter.LastSelfCentredHeal = new(action.Name, inRadius.Count, required, false, DateTime.Now);
+				DataCenter.LastSelfCentredHeal = new(action.Name, inRadius.Count, required, false, DateTime.UtcNow);
 				return null;
 			}
 
@@ -169,7 +169,7 @@ public partial struct ActionTargetInfo
 				}
 			}
 
-			DataCenter.LastSelfCentredHeal = new(action.Name, inRadius.Count, required, anyInNeed, DateTime.Now);
+			DataCenter.LastSelfCentredHeal = new(action.Name, inRadius.Count, required, anyInNeed, DateTime.UtcNow);
 			return anyInNeed ? new TargetResult(Player.Object, [.. inRadius], Player.Object.Position) : null;
 		}
 
@@ -640,7 +640,7 @@ public partial struct ActionTargetInfo
 	{
 		// Kept apart: a refusal without a target can repeat every frame and
 		// would otherwise hide the refusal of a dash that was actually measured.
-		var refusal = new DataCenter.MoveSafetyRefusal(action.Name, why, DateTime.Now);
+		var refusal = new DataCenter.MoveSafetyRefusal(action.Name, why, DateTime.UtcNow);
 
 		TraceRefusal(action.Name, why);
 

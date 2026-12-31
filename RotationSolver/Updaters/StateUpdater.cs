@@ -203,7 +203,7 @@ internal static partial class StateUpdater
 			var answered = DataCenter.AnnouncedAreaAction;
 			if (answered != 0)
 			{
-				DataCenter.MitigatedInterruptibleCast[answered] = DateTime.Now;
+				DataCenter.MitigatedInterruptibleCast[answered] = DateTime.UtcNow;
 			}
 			return true;
 		}
@@ -466,7 +466,7 @@ internal static partial class StateUpdater
 		var announced = healAheadOfHit ? DataCenter.AnnouncedAreaAction : 0u;
 		if (announced != 0)
 		{
-			DataCenter.HealedAheadOfAreaCast[announced] = DateTime.Now;
+			DataCenter.HealedAheadOfAreaCast[announced] = DateTime.UtcNow;
 			if (announced != _healAheadTraced)
 			{
 				var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(announced)?.Name.ExtractText() ?? "?";

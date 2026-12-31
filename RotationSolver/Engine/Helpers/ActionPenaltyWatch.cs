@@ -77,7 +77,7 @@ internal static class ActionPenaltyWatch
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		_seen.Clear();
 		lock (OtherConfiguration.ActionPenaltyGate)
 		{
@@ -314,7 +314,7 @@ internal static class ActionPenaltyWatch
 	/// </summary>
 	internal static float LandsOnPlayerIn()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var best = float.MaxValue;
 		foreach (var cast in _casting.Values)
 		{
@@ -387,8 +387,8 @@ internal static class ActionPenaltyWatch
 			return;
 		}
 
-		// A989: the landing only after "none" is out - DateTime.Now.AddSeconds(float.MaxValue) throws.
-		var landing = DateTime.Now.AddSeconds(landsIn);
+		// A989: the landing only after "none" is out - DateTime.UtcNow.AddSeconds(float.MaxValue) throws.
+		var landing = DateTime.UtcNow.AddSeconds(landsIn);
 		if (Math.Abs((landing - _tracedLanding).TotalSeconds) < DataCenter.DefaultGCDTotal)
 		{
 			return;

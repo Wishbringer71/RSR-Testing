@@ -154,7 +154,7 @@ internal static partial class NoCastingStatusHelper
 		}
 
 		NoteEnded();
-		_ownAction = DateTime.Now - DataCenter.TimeSinceLastAction;
+		_ownAction = DateTime.UtcNow - DataCenter.TimeSinceLastAction;
 		return new StopTimes(harm, window);
 	}
 
@@ -178,8 +178,8 @@ internal static partial class NoCastingStatusHelper
 				continue;
 			}
 
-			_lastMoment = (id, DateTime.Now, _ownAction);
-			DefenseTrace.Line($"stop moment passed: status #{id} ended, last own action {SecondsBefore(_ownAction, DateTime.Now):F1} s before");
+			_lastMoment = (id, DateTime.UtcNow, _ownAction);
+			DefenseTrace.Line($"stop moment passed: status #{id} ended, last own action {SecondsBefore(_ownAction, DateTime.UtcNow):F1} s before");
 			Judge();
 		}
 	}
@@ -205,7 +205,7 @@ internal static partial class NoCastingStatusHelper
 
 		if (hurt)
 		{
-			_lastSelfHit = (DateTime.Now, _ownAction);
+			_lastSelfHit = (DateTime.UtcNow, _ownAction);
 			Judge();
 		}
 	}

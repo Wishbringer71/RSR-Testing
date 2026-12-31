@@ -79,7 +79,7 @@ internal static class BurstWatch
 	/// <summary>Once per frame: how long each watched action has stood ready without coming.</summary>
 	internal static void Frame()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var delta = _lastFrame == DateTime.MinValue ? 0f : (float)(now - _lastFrame).TotalSeconds;
 		_lastFrame = now;
 

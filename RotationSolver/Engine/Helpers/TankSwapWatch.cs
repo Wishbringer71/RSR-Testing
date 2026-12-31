@@ -212,7 +212,7 @@ internal static partial class TankSwapWatch
 				ActionId = actionId,
 				Name = name,
 				Share = share,
-				At = DateTime.Now,
+				At = DateTime.UtcNow,
 			};
 
 			if (!_hardestShare.TryGetValue(actionId, out var hardest) || share > hardest)
@@ -291,7 +291,7 @@ internal static partial class TankSwapWatch
 				&& (target == away.Receiver || Svc.Objects.SearchById(source) is IBattleChara enemy && enemy.TargetObjectId == target))
 			{
 				_holderTookBuster = true;
-				_holderSeriesEnds = DateTime.Now.AddSeconds(TankbusterTable.SeriesSpan(actionId));
+				_holderSeriesEnds = DateTime.UtcNow.AddSeconds(TankbusterTable.SeriesSpan(actionId));
 				var holder = Svc.Objects.SearchById(target)?.Name.TextValue ?? "the co-tank";
 				DefenseTrace.Line($"tankbuster on {holder}: {name} - the enemy may come back once you are safe");
 			}
@@ -726,7 +726,7 @@ internal static partial class TankSwapWatch
 		}
 
 		// The rest of a series goes to whoever the enemy attacks at each hit.
-		if (DateTime.Now < _holderSeriesEnds)
+		if (DateTime.UtcNow < _holderSeriesEnds)
 		{
 			TraceReclaimHeld($"the series on {away.ReceiverName} is not over");
 			return;

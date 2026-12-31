@@ -38,7 +38,7 @@ internal static class FamiliarAreas
 		{
 			if (action.RowId is (uint)ActionID.TemperedReleasePvE or (uint)ActionID.TemperedReleasePvE_47092)
 			{
-				_releasedAt = DateTime.Now;
+				_releasedAt = DateTime.UtcNow;
 			}
 
 			return;
@@ -52,7 +52,7 @@ internal static class FamiliarAreas
 
 		if (action.RowId == familiar.ReleaseId && _releasedAt != DateTime.MinValue)
 		{
-			LongestReleaseDelay = Math.Max(LongestReleaseDelay, (float)(DateTime.Now - _releasedAt).TotalSeconds);
+			LongestReleaseDelay = Math.Max(LongestReleaseDelay, (float)(DateTime.UtcNow - _releasedAt).TotalSeconds);
 			_releasedAt = DateTime.MinValue;
 		}
 

@@ -479,7 +479,7 @@ public static class SleepInterruptWatch
 		}
 
 		// A sleep already cast for the current aim keeps it until its effect arrives, which is matched against it.
-		if (_aim is { Cast: true } && DateTime.Now <= _castEnd.AddSeconds(DataCenter.DefaultGCDTotal))
+		if (_aim is { Cast: true } && DateTime.UtcNow <= _castEnd.AddSeconds(DataCenter.DefaultGCDTotal))
 		{
 			return;
 		}
@@ -493,7 +493,7 @@ public static class SleepInterruptWatch
 		_lapse = null;
 		_lastLapse = null;
 		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
-		_aim = new Aim(enemy.GameObjectId, enemy.Name.TextValue, enemy.BaseId, actionId, name, DateTime.Now.AddSeconds(remaining),
+		_aim = new Aim(enemy.GameObjectId, enemy.Name.TextValue, enemy.BaseId, actionId, name, DateTime.UtcNow.AddSeconds(remaining),
 			enemy.IsCastInterruptible) { Tries = [.. tries] };
 		DefenseTrace.Line($"sleep to stop a cast -> {sleep.Name} #{sleep.ID} on {enemy.Name.TextValue} (kind {enemy.BaseId}), casting {name} #{actionId}"
 			+ $", {remaining:F1} s left, interruptible {enemy.IsCastInterruptible}, needs {needed:F1} s"
@@ -511,7 +511,7 @@ public static class SleepInterruptWatch
 		}
 
 		_pressedAction = actionId;
-		_pressedAt = DateTime.Now;
+		_pressedAt = DateTime.UtcNow;
 		_pressedCastTime = castTime;
 
 		// The GCD is spent now: the one try in this game version on each lock taken over that the aim tries (concept 13,
@@ -546,7 +546,7 @@ public static class SleepInterruptWatch
 		// From the end of the cast the client showed, within one GCD of it, as everywhere a cast's effect is timed. A
 		// sleep without a cast bar (Swiftcast, Dualcast) is timed from its press. The press alone gave no reading in
 		// four days of traces (A334): the cast is what can be seen to have happened.
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		DateTime? castEnded = _castAction == actionId && Math.Abs((now - _castEnd).TotalSeconds) <= DataCenter.DefaultGCDTotal
 			? _castEnd
 			: _pressedAction == actionId && (now - _pressedAt).TotalSeconds <= _pressedCastTime + DataCenter.DefaultGCDTotal
@@ -683,7 +683,7 @@ public static class SleepInterruptWatch
 		});
 
 		var line = $"sleep did not stop {watch.Aim.ActionName} #{actionId} of {watch.Aim.EnemyName}: it went off"
-			+ $" {(DateTime.Now - watch.AppliedAt).TotalSeconds:F1} s after the sleep landed, {watch.LeftAtLanding:F1} s before its end"
+			+ $" {(DateTime.UtcNow - watch.AppliedAt).TotalSeconds:F1} s after the sleep landed, {watch.LeftAtLanding:F1} s before its end"
 			+ (watch.CastGone && watch.EndedEarlyBy > 0f ? $", its cast bar gone {watch.EndedEarlyBy:F1} s early" : string.Empty);
 
 		// A sleep in time that did not stop it holds the lock in the running game version (concept 13, "Stufe 4", 4b); one
@@ -711,7 +711,7 @@ public static class SleepInterruptWatch
 		if (ECommons.GameHelpers.Player.Object is { IsCasting: true } player && IsSleepAction(player.CastActionId))
 		{
 			_castAction = player.CastActionId;
-			_castEnd = DateTime.Now.AddSeconds(Math.Max(0f, player.TotalCastTime - player.CurrentCastTime));
+			_castEnd = DateTime.UtcNow.AddSeconds(Math.Max(0f, player.TotalCastTime - player.CurrentCastTime));
 			if (_aim is { Cast: false } cast && player.CastTargetObjectId == cast.EnemyId)
 			{
 				_aim = cast with { Cast = true };
@@ -730,7 +730,7 @@ public static class SleepInterruptWatch
 					until = _pressedAt.AddSeconds(_pressedCastTime);
 				}
 
-				if (DateTime.Now > until.AddSeconds(DataCenter.DefaultGCDTotal))
+				if (DateTime.UtcNow > until.AddSeconds(DataCenter.DefaultGCDTotal))
 				{
 					TraceNotCast(aim);
 					_aim = null;
@@ -742,7 +742,7 @@ public static class SleepInterruptWatch
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var enemy = ECommons.DalamudServices.Svc.Objects.SearchById(watch.Aim.EnemyId) as IBattleChara;
 		if (enemy == null || enemy.IsDead || enemy.CurrentHp == 0)
 		{

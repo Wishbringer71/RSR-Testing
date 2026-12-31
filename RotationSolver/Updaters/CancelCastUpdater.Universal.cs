@@ -59,13 +59,13 @@ internal static partial class CancelCastUpdater
 		var id = heal.AdjustedID;
 		var last = _emergencyCancel;
 		var sameCast = last.Cast == player.CastActionId && player.CurrentCastTime >= last.Elapsed
-			&& (DateTime.Now - last.At).TotalSeconds < player.TotalCastTime;
-		if (last.Ability == id && !sameCast && (DateTime.Now - last.At).TotalSeconds < DataCenter.CombatTimeRaw)
+			&& (DateTime.UtcNow - last.At).TotalSeconds < player.TotalCastTime;
+		if (last.Ability == id && !sameCast && (DateTime.UtcNow - last.At).TotalSeconds < DataCenter.CombatTimeRaw)
 		{
 			return null;
 		}
 
-		_emergencyCancel = (id, player.CastActionId, player.CurrentCastTime, sameCast ? last.At : DateTime.Now);
+		_emergencyCancel = (id, player.CastActionId, player.CurrentCastTime, sameCast ? last.At : DateTime.UtcNow);
 		return heal;
 	}
 
@@ -102,7 +102,7 @@ internal static partial class CancelCastUpdater
 			return false;
 		}
 
-		var ownLandsAt = DateTime.Now.AddSeconds(Math.Max(0f, player.TotalCastTime - player.CurrentCastTime));
+		var ownLandsAt = DateTime.UtcNow.AddSeconds(Math.Max(0f, player.TotalCastTime - player.CurrentCastTime));
 		if (other.LandsAt >= ownLandsAt)
 		{
 			return false;

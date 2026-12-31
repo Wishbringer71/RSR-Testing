@@ -34,7 +34,7 @@ internal static class StatusCountdown
 	{
 		_ = _followed.Value;
 		return _hurried.TryGetValue(new Laid(status.StatusId, status.SourceObject.ObjectId), out var hurried)
-			? Math.Min(status.RemainingTime, Math.Max(0f, (float)(hurried.Due - DateTime.Now).TotalSeconds))
+			? Math.Min(status.RemainingTime, Math.Max(0f, (float)(hurried.Due - DateTime.UtcNow).TotalSeconds))
 			: status.RemainingTime;
 	}
 
@@ -43,7 +43,7 @@ internal static class StatusCountdown
 
 	private static bool Follow()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		_worn.Clear();
 		foreach (ref readonly var status in Player.Object.GetStatuses())
 		{

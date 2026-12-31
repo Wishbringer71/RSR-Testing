@@ -116,15 +116,15 @@ internal static class DeathCounterMove
 			}
 			else
 			{
-				Failed(_status, _statusName, (float)(DateTime.Now - _openedAt).TotalSeconds);
+				Failed(_status, _statusName, (float)(DateTime.UtcNow - _openedAt).TotalSeconds);
 			}
 
 			Stop("you died");
 		}
 		else if (Acting && StatusHelper.TimedStatusLeft(player!, _status) <= 0f)
 		{
-			_verdictDue = (_status, _statusName, _left, (float)(DateTime.Now - _openedAt).TotalSeconds,
-				DateTime.Now.AddSeconds(_left + DataCenter.DefaultGCDTotal));
+			_verdictDue = (_status, _statusName, _left, (float)(DateTime.UtcNow - _openedAt).TotalSeconds,
+				DateTime.UtcNow.AddSeconds(_left + DataCenter.DefaultGCDTotal));
 			Stop("the counter ended");
 		}
 		else if (Acting)
@@ -272,7 +272,7 @@ internal static class DeathCounterMove
 			_verdictDue = null;
 			Failed(due.Status, due.Name, due.Walked);
 		}
-		else if (DateTime.Now > due.Until)
+		else if (DateTime.UtcNow > due.Until)
 		{
 			_verdictDue = null;
 			DefenseTrace.Line($"death counter move: {due.Name} ended after {due.Walked:F1} s, {due.Left:F1} s left (cleansed)");
@@ -340,7 +340,7 @@ internal static class DeathCounterMove
 	{
 		if (!Acting)
 		{
-			(_status, _statusName, _left, _openedAt) = (status, StatusHelper.StatusNameOf(status), left, DateTime.Now);
+			(_status, _statusName, _left, _openedAt) = (status, StatusHelper.StatusNameOf(status), left, DateTime.UtcNow);
 			// What BossMod last answered was asked before RSR acted.
 			(_castFree, _wayLeft) = (0, 0f);
 			_tracedWhyNot = null;

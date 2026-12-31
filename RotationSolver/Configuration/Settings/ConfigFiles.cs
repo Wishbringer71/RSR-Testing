@@ -33,7 +33,7 @@ internal static class ConfigFiles
 			return null;
 		}
 
-		var target = Path.Combine(Path.GetDirectoryName(path)!, $"{Path.GetFileNameWithoutExtension(path)}.downgrade-{DateTime.Now:yyyyMMdd-HHmmss}.json");
+		var target = Path.Combine(Path.GetDirectoryName(path)!, $"{Path.GetFileNameWithoutExtension(path)}.downgrade-{LocalClock.Now:yyyyMMdd-HHmmss}.json");
 		try
 		{
 			File.Move(path, target, true);
@@ -62,7 +62,7 @@ internal static class ConfigFiles
 		}
 
 		var target = Path.Combine(Path.GetDirectoryName(path)!,
-			$"{Path.GetFileNameWithoutExtension(path)}.broken-{DateTime.Now:yyyyMMdd-HHmmss}.json");
+			$"{Path.GetFileNameWithoutExtension(path)}.broken-{LocalClock.Now:yyyyMMdd-HHmmss}.json");
 		try
 		{
 			if (keepOriginal)

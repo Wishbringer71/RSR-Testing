@@ -109,7 +109,7 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static void NoteBmrRaidwideHeld(float share, uint actionId)
 	{
-		AreaMitigationSkipped[actionId] = DateTime.Now;
+		AreaMitigationSkipped[actionId] = DateTime.UtcNow;
 		NoteSmallCastHold("area defence", share, actionId, ref _bmrRaidwideHeldTracedFor);
 	}
 
@@ -119,13 +119,13 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static void NoteProactiveMitigationHeld(float share, uint actionId)
 	{
-		ProactiveMitigationHeld[actionId] = DateTime.Now;
+		ProactiveMitigationHeld[actionId] = DateTime.UtcNow;
 		NoteSmallCastHold("predicted mitigation", share, actionId, ref _proactiveHeldTracedFor);
 	}
 
 	private static void NoteSmallCastHold(string what, float share, uint actionId, ref DateTime tracedFor)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (_heldCasts != _bmrRaidwideCasts)
 		{
 			// A hold before this one closed with its last cast; what is still to come belongs to this one.
@@ -187,7 +187,7 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>Whether a mitigation waits on a small cast, or did within the last GCD.</summary>
-	internal static bool SmallCastHeld => SmallCastHoldOpen(DateTime.Now);
+	internal static bool SmallCastHeld => SmallCastHoldOpen(DateTime.UtcNow);
 
 	// Open while the mitigation waits and one GCD past it: in that time the defence, open again, is sure of a weave slot.
 	private static bool SmallCastHoldOpen(DateTime now) =>

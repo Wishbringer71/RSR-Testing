@@ -568,7 +568,7 @@ public partial class CustomRotation
 	{
 		var target = heal?.Target.Target;
 		var key = (heal?.ID ?? 0u, heal != null ? target?.GameObjectId ?? 0ul : critical.GameObjectId);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var gcd = TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal);
 		if (_emergencyHealTraced.TryGetValue(key, out var last) && now - last < gcd)
 		{

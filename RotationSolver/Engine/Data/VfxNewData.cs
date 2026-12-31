@@ -40,7 +40,7 @@ public readonly record struct VfxNewData
 	{
 		ObjectId = objectId;
 		Path = path;
-		Time = DateTime.Now;
+		Time = DateTime.UtcNow;
 		_createdTimestamp = Stopwatch.GetTimestamp();
 		Duration = duration;
 	}

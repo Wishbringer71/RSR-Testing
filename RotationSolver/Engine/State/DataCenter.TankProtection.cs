@@ -622,7 +622,7 @@ internal static partial class DataCenter
 	internal static void NoteTankbusterHelpHeld(IBattleChara member, uint actionId, float share, float left, float line)
 	{
 		var key = (member.GameObjectId, actionId);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (_tankbusterHelpHeld.TryGetValue(key, out var last) && (now - last).TotalSeconds <= DefaultGCDTotal)
 		{
 			_tankbusterHelpHeld[key] = now;

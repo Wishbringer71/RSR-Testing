@@ -144,7 +144,7 @@ public readonly partial struct ActionBasicInfo
 	/// </summary>
 	internal static bool CastStartBlockedNow(bool skipCastingCheck)
 		=> DataCenter.SpecialType == SpecialCommandType.NoCasting
-			|| (DateTime.Now > DataCenter.KnockbackStart && DateTime.Now < DataCenter.KnockbackFinished)
+			|| (DateTime.UtcNow > DataCenter.KnockbackStart && DateTime.UtcNow < DataCenter.KnockbackFinished)
 			|| (DataCenter.NoPoslock && (DataCenter.IsMoving || DataCenter.BMRMoveRequested) && !skipCastingCheck)
 			|| DataCenter.BMRForceCancelCast || DataCenter.BMRForceCancelCastAI || DataCenter.BMRIsMoving
 			|| DeathCounterMove.HoldsCasts;
@@ -228,7 +228,7 @@ public readonly partial struct ActionBasicInfo
 	// One line per hold: the next one for this action only after the time the hold lasts at most.
 	private void TraceHold(string line, float seconds)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (!_downtimeHoldTracedUntil.TryGetValue(AdjustedID, out var until) || now > until)
 		{
 			_downtimeHoldTracedUntil[AdjustedID] = now.AddSeconds(seconds);

@@ -44,7 +44,7 @@ public sealed partial class BST_Reborn
 		// before it would complete nothing, or the combo Trick was to complete.
 		if ((state.Heart == BeastmasterTPPlan.NoHeart || state.Heart != rules.TrickAffinity)
 			&& DataCenter.LastUseOf(TrickPvE.ID, TrickPvE.AdjustedID) is { } used
-			&& (DateTime.Now - used).TotalSeconds < DataCenter.DefaultGCDTotal)
+			&& (DateTime.UtcNow - used).TotalSeconds < DataCenter.DefaultGCDTotal)
 		{
 			return false;
 		}

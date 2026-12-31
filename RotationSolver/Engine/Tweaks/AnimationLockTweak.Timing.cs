@@ -466,7 +466,7 @@ public sealed unsafe partial class AnimationLockTweak
 		{
 			// A765: what went, and how long after the last answer, for the line of a request without an answer.
 			_instantRequests.Add(((ushort)manager->LastUsedActionSequence, actionId, isGcd,
-				(float)(DateTime.Now - _lastAnswerAt).TotalSeconds));
+				(float)(DateTime.UtcNow - _lastAnswerAt).TotalSeconds));
 		}
 		if (!DataCenter.InCombat || isCast && !isGcd)
 		{
@@ -534,7 +534,7 @@ public sealed unsafe partial class AnimationLockTweak
 		}
 
 		_lastAnswered = sequence;
-		_lastAnswerAt = DateTime.Now;
+		_lastAnswerAt = DateTime.UtcNow;
 	}
 
 	private readonly List<ushort> _castSequences = [];

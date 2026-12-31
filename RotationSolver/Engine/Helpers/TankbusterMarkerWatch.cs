@@ -75,7 +75,7 @@ internal static partial class TankbusterMarkerWatch
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var queue = DataCenter.VfxDataQueue;
 
 		foreach (var vfx in queue)
@@ -307,7 +307,7 @@ internal static partial class TankbusterMarkerWatch
 			return false;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		foreach (var vfx in queue)
 		{
 			if (vfx.ObjectId != objectId || string.IsNullOrEmpty(vfx.Path) || !DataCenter.IsTankbusterMarkerPath(vfx.Path))
@@ -357,7 +357,7 @@ internal static partial class TankbusterMarkerWatch
 				if (!partyWide && watch.HitAction == 0)
 				{
 					watch.HitAction = actionId;
-					watch.HitDelay = (float)(DateTime.Now - watch.Seen).TotalSeconds;
+					watch.HitDelay = (float)(DateTime.UtcNow - watch.Seen).TotalSeconds;
 				}
 			}
 		}

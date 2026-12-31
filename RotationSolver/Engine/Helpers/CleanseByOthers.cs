@@ -32,7 +32,7 @@ internal static class CleanseByOthers
 				}
 
 				var pending = Pending(member);
-				_landed[member.GameObjectId] = new Landed(DateTime.Now, Dispellable(member), pending + 1);
+				_landed[member.GameObjectId] = new Landed(DateTime.UtcNow, Dispellable(member), pending + 1);
 				break;
 			}
 		}
@@ -50,7 +50,7 @@ internal static class CleanseByOthers
 		}
 
 		var pending = landed.Count - Math.Max(0, landed.Before - Dispellable(member));
-		if (pending > 0 && (DateTime.Now - landed.At).TotalSeconds < DataCenter.DefaultGCDTotal)
+		if (pending > 0 && (DateTime.UtcNow - landed.At).TotalSeconds < DataCenter.DefaultGCDTotal)
 		{
 			return pending;
 		}

@@ -559,7 +559,7 @@ public partial class BeastmasterRotation
 		}
 
 		// Weighed again at most once a GCD: the way ahead is walked anew each time.
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if ((now - _scoreKeepAt).TotalSeconds < DataCenter.DefaultGCDTotal)
 		{
 			return _scoreKeep;

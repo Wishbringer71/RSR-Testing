@@ -88,7 +88,7 @@ internal static class KillOrder
 
 	private static void MeasureOwnSpeed()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (Player.Object is not { } player)
 		{
 			_lastPosition = null;
@@ -195,7 +195,7 @@ internal static class KillOrder
 	{
 		if (actionId == NeedleDeath)
 		{
-			_deathSeen = DateTime.Now;
+			_deathSeen = DateTime.UtcNow;
 		}
 	}
 
@@ -503,7 +503,7 @@ internal static class KillOrder
 		}
 
 		var quarter = QuarterOf(needle.Rotation);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (needle.GameObjectId != _needleId || _needleQuarter < 0)
 		{
 			_needleId = needle.GameObjectId;
@@ -554,7 +554,7 @@ internal static class KillOrder
 			return 0d;
 		}
 
-		var since = (DateTime.Now - _needleTurned).TotalSeconds;
+		var since = (DateTime.UtcNow - _needleTurned).TotalSeconds;
 		for (var k = 0; k <= Quarters + 1; k++)
 		{
 			var start = -since - BeatBeforeTurn + (k * Beat) - lag;
@@ -579,7 +579,7 @@ internal static class KillOrder
 	private static bool PressAims(double x, float lag, Vector3 needle, Vector3 player, float reach)
 	{
 		var beat = Beat;
-		var since = (DateTime.Now - _needleTurned).TotalSeconds;
+		var since = (DateTime.UtcNow - _needleTurned).TotalSeconds;
 		var earliest = x + lag;
 		var latest = earliest + beat;
 		for (var k = 1; k <= Quarters * Quarters; k++)
@@ -697,7 +697,7 @@ internal static class KillOrder
 	// One line when an enemy is held and one when it is released, at most once a GCD per enemy.
 	private static void Trace()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		foreach (var (id, reason) in _reasons)
 		{
 			if (_traced.ContainsKey(id))

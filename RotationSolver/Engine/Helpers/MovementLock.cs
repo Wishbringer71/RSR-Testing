@@ -516,7 +516,7 @@ internal static class MovementLock
 	{
 		if (held && DataCenter.BMRIsNavigating && DataCenter.BMRNaviTargetPos is { } spot && Player.Object is { } player)
 		{
-			var now = DateTime.Now;
+			var now = DateTime.UtcNow;
 			var way = Vector3.Distance(player.Position, spot);
 			if (_steeredSince == DateTime.MinValue)
 			{

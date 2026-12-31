@@ -2034,7 +2034,7 @@ public sealed class BeirutaSCH : ScholarRotation
 		if (signal && CanStartDeploymentChain())
 		{
 			_deploymentChainStartedAtMs = Environment.TickCount64;
-			_deploymentChainStartedAt = DateTime.Now;
+			_deploymentChainStartedAt = DateTime.UtcNow;
 			_deploymentTarget = null;
 			_deploymentChainUsesRecitation = DeploymentChainWantsRecitation && RecitationReadyForChain;
 			ECommons.DalamudServices.Svc.Toasts.ShowQuest("Preparing Deployment Tactics");
@@ -2113,7 +2113,7 @@ public sealed class BeirutaSCH : ScholarRotation
 				return null;
 			}
 
-			var minRemain = GalvanizeDuration - (float)(DateTime.Now - usedAt).TotalSeconds - GalvanizeFreshSlackSeconds;
+			var minRemain = GalvanizeDuration - (float)(DateTime.UtcNow - usedAt).TotalSeconds - GalvanizeFreshSlackSeconds;
 
 			bool Fresh(IBattleChara? m) =>
 				m != null &&

@@ -20,7 +20,7 @@ internal static class FamiliarDot
 		{
 			_entity = entityId;
 			_amount = amount;
-			_at = DateTime.Now;
+			_at = DateTime.UtcNow;
 		}
 	}
 
@@ -31,7 +31,7 @@ internal static class FamiliarDot
 	internal static uint Ahead(IBattleChara? familiar, float seconds)
 	{
 		if (familiar == null || familiar.EntityId != _entity || _amount == 0u
-			|| (DateTime.Now - _at).TotalMilliseconds > DotTickTracker.TickMs + DotTickTracker.TickMs)
+			|| (DateTime.UtcNow - _at).TotalMilliseconds > DotTickTracker.TickMs + DotTickTracker.TickMs)
 		{
 			return 0u;
 		}

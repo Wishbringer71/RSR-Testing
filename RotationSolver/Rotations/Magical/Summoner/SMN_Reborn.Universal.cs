@@ -27,7 +27,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 
 	// The time held this fight, including a hold that is still running.
 	private double SummonHeldSecondsNow => _summonHeldSeconds
-		+ (_summonHeldSince == DateTime.MinValue ? 0 : (DateTime.Now - _summonHeldSince).TotalSeconds);
+		+ (_summonHeldSince == DateTime.MinValue ? 0 : (DateTime.UtcNow - _summonHeldSince).TotalSeconds);
 
 	private static uint Missing(IBattleChara member) =>
 		member.MaxHp > member.CurrentHp ? member.MaxHp - member.CurrentHp : 0;

@@ -111,7 +111,7 @@ public partial class CustomRotation
 	// One line per action within a GCD; the path asks every frame until the heal goes out.
 	private static void TraceAreaInstead(IAction area, float areaSum, float singleSum)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (area.ID == _areaInsteadTraced && (now - _areaInsteadTracedAt).TotalSeconds < DataCenter.DefaultGCDTotal)
 		{
 			return;

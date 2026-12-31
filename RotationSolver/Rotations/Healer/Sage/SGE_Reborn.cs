@@ -175,7 +175,7 @@ public sealed partial class SGE_Reborn : SageRotation
 			{
 				_EukrasiaActionAim = dosisAim;
 				_countdownEukrasia = true;
-				_lastCountdownEukrasia = DateTime.Now;
+				_lastCountdownEukrasia = DateTime.UtcNow;
 
 				if (!HasEukrasia && EukrasiaPvE.CanUse(out act))
 				{
@@ -197,7 +197,7 @@ public sealed partial class SGE_Reborn : SageRotation
 
 		if (_countdownEukrasia)
 		{
-			var countdownCancelled = !InCombat && DateTime.Now - _lastCountdownEukrasia > TimeSpan.FromSeconds(3);
+			var countdownCancelled = !InCombat && DateTime.UtcNow - _lastCountdownEukrasia > TimeSpan.FromSeconds(3);
 			if (countdownCancelled || (InCombat && !HasEukrasia))
 			{
 				_countdownEukrasia = false;

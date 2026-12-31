@@ -45233,6 +45233,17 @@ sagt das Gegenteil: Aktionen mit kürzerer Abklingzeit gehen weiter. Mit Vorlauf
 *Plateau:* Diese Runde brachte keinen Befund hoher oder mittlerer Schwere.
 *Prüfgrad:* statisch, vom Autor der Behebungen gelesen.
 
+### A1675 · Fristen laufen in Weltzeit; die Zeitumstellung verlängert keine Sperre mehr (31.12.2026)
+
+*Anlass:* Auftrag vom 31.12.2026, das TODO im vollen Loop abzuarbeiten; Eintrag „Fristen im Kampf laufen nach der Ortszeit des Rechners“. Er wartete auf Upstream. Die Bedingung trug nicht: Gemessen an upstream/main stehen dort 51 Aufrufe in 22 Dateien, und das genannte Risiko – eine übersehene Mischung – nimmt der Compiler ab, wenn er die alte Form sperrt.
+
+*Umfang:* 362 Aufrufe von `DateTime.Now` in 121 Dateien, alle umgestellt: 331 auf `DateTime.UtcNow`, 30 auf `LocalClock.Now` (Uhrzeiten in Fenstern, Protokollen, Dateinamen), ein Kommentar entfiel. Dazu eine Anzeige des Beschwörers, die eine gespeicherte Zeit zeigt.
+*Von außen kommende Zeiten:* BossMods Aktivierung verbotener Flächen steht auf dessen eigener Uhr (Ortszeit beim Laden plus Leistungszähler); RSR liest jetzt diese Uhr. In der Nacht der Umstellung lag RSR hier auch bisher eine Stunde daneben. Der Stempel der BossMod-Einstellungen und `Framework.LastUpdate` werden nur auf Gleichheit geprüft.
+*Gespeicherte Zeiten:* keine Tabelle und keine Einstellung führt einen Zeitpunkt.
+*Gegenprobe:* `LocalClock` mit `DateTime.Now` bricht den Build (RS0030).
+*Upstream:* 5fba58d03 von BossmodReborn und der gelesene Stand 078172423 führen `_ws` und `CurrentTime`; der Zugriff fällt auf `LocalClock.Now` zurück, wenn eines fehlt.
+*Prüfgrad:* Build, Prüfskripte, Gegenprobe; die Umstellung selbst ist nicht im Spiel beobachtet. Konzept 24, „Uhren: Dauern in Weltzeit, Anzeigen in Ortszeit“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

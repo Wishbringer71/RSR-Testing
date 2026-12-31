@@ -27,7 +27,7 @@ public partial class AstrologianRotation
 	{
 		act = null;
 		var star = OwnStar();
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (star == null)
 		{
 			// Gone since it was last looked at, within a GCD, with a spared enemy inside: the burst reached it - the case

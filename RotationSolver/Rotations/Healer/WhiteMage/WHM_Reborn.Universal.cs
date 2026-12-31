@@ -180,7 +180,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	// the trace of 16.10.2026 holds about ten such lines a second, over half the file (A297).
 	private void TraceStretch(string outcome)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var kind = StretchFigures.Replace(outcome, "#");
 		if (kind == _lastStretchTrace && (now - _lastStretchTraceAt).TotalSeconds < DataCenter.DefaultGCDTotal)
 		{

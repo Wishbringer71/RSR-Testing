@@ -89,7 +89,7 @@ internal sealed class DiagnosticsWindow : Window
 				? "too few in the radius who can take it"
 				: heal.InNeed ? "someone in the radius is under its heal ratio - it may go" : "nobody in the radius under its heal ratio";
 			ImGui.Text($"{heal.Action}: {heal.HurtInRadius} in the radius who can take it (hurt, alive, without its effect), {heal.Required} asked for - {verdict}"
-				+ $" ({(DateTime.Now - heal.At).TotalSeconds:F0} s ago)");
+				+ $" ({(DateTime.UtcNow - heal.At).TotalSeconds:F0} s ago)");
 		}
 		else
 		{
@@ -104,7 +104,7 @@ internal sealed class DiagnosticsWindow : Window
 			ImGui.TextColored(ImGuiColors.DalamudViolet, "Defense hold");
 			foreach (var hold in DataCenter.DefenseHolds.Values)
 			{
-				ImGui.Text($"{hold.Rule}: {(hold.Held ? "held" : "gave way - " + hold.Why)} ({(DateTime.Now - hold.At).TotalSeconds:F0} s ago)");
+				ImGui.Text($"{hold.Rule}: {(hold.Held ? "held" : "gave way - " + hold.Why)} ({(DateTime.UtcNow - hold.At).TotalSeconds:F0} s ago)");
 			}
 			ImGui.Separator();
 		}
@@ -133,7 +133,7 @@ internal sealed class DiagnosticsWindow : Window
 		ImGui.TextColored(ImGuiColors.DalamudViolet, "Movement safety");
 		if (DataCenter.LastMoveSafetyRefusal is { } refusal)
 		{
-			ImGui.Text($"Last withheld: {refusal.Action} - {refusal.Why} ({(DateTime.Now - refusal.At).TotalSeconds:F0} s ago)");
+			ImGui.Text($"Last withheld: {refusal.Action} - {refusal.Why} ({(DateTime.UtcNow - refusal.At).TotalSeconds:F0} s ago)");
 		}
 		else
 		{
@@ -144,7 +144,7 @@ internal sealed class DiagnosticsWindow : Window
 
 		if (DataCenter.LastMoveSafetyUnmeasured is { } unmeasured)
 		{
-			ImGui.Text($"Withheld without a target to measure: {unmeasured.Action} ({(DateTime.Now - unmeasured.At).TotalSeconds:F0} s ago)");
+			ImGui.Text($"Withheld without a target to measure: {unmeasured.Action} ({(DateTime.UtcNow - unmeasured.At).TotalSeconds:F0} s ago)");
 		}
 		ImGui.Separator();
 

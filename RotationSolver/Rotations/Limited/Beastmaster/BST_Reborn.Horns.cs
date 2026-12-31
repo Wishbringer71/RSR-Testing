@@ -85,7 +85,7 @@ public sealed partial class BST_Reborn
 		{
 			if (ActiveBattlehorn != _awayHorn)
 			{
-				TraceHorn($"beastmaster: Away retreated the familiar of {(HornOrder)_awayHorn} after {(DateTime.Now - _awaySentAt).TotalSeconds:F2} s");
+				TraceHorn($"beastmaster: Away retreated the familiar of {(HornOrder)_awayHorn} after {(DateTime.UtcNow - _awaySentAt).TotalSeconds:F2} s");
 				_awayHorn = 0;
 			}
 			else if (InCombat)
@@ -93,7 +93,7 @@ public sealed partial class BST_Reborn
 				// A pull right after the command: the fight, not the command, may have kept the familiar; no verdict.
 				_awayHorn = 0;
 			}
-			else if ((DateTime.Now - _awaySentAt).TotalSeconds >= DataCenter.DefaultGCDTotal)
+			else if ((DateTime.UtcNow - _awaySentAt).TotalSeconds >= DataCenter.DefaultGCDTotal)
 			{
 				_awayFailed = true;
 				DefenseTrace.Line($"beastmaster: Away did not retreat {CurrentPet} ({(HornOrder)_awayHorn}) within a GCD - RSR does not send it again this session; it leaves by Parting Blow at the next pull");
@@ -131,7 +131,7 @@ public sealed partial class BST_Reborn
 		if (SendAway())
 		{
 			_awayHorn = ActiveBattlehorn;
-			_awaySentAt = DateTime.Now;
+			_awaySentAt = DateTime.UtcNow;
 			_awayForHealer = forHealer;
 			TraceHorn($"{(HornOrder)_awayHorn} ({CurrentPet}) retreats before the next fight (Away): "
 				+ (forHealer ? "a boss comes and a familiar whose Trick heals takes its place"

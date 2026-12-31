@@ -452,7 +452,7 @@ internal partial class OtherConfiguration
 					}
 				}
 
-				_loaded = $"loaded {DateTime.Now:HH:mm:ss} {source}"
+				_loaded = $"loaded {LocalClock.Now:HH:mm:ss} {source}"
 					+ (takenOver > 0 ? $", {takenOver} taken over from the old file" : string.Empty)
 					+ (moved > 0 ? $", {moved} moved to taken-over at a new game version or method" : string.Empty)
 					+ (setAside > 0 ? $", {setAside} invalid value(s) of the old file set aside" : string.Empty)
@@ -566,7 +566,7 @@ internal partial class OtherConfiguration
 		{
 			if (!_writable)
 			{
-				_saved = $"NOT SAVED {DateTime.Now:HH:mm:ss}: " + (_loaded == NotLoaded
+				_saved = $"NOT SAVED {LocalClock.Now:HH:mm:ss}: " + (_loaded == NotLoaded
 					? "the table was never loaded this session, revision file left as it is"
 					: "the revision file is of a newer form or could not be read at load, left as it is");
 				return;
@@ -582,7 +582,7 @@ internal partial class OtherConfiguration
 
 				if (!TryReadOnDisk(out var onDisk))
 				{
-					_saved = $"NOT SAVED {DateTime.Now:HH:mm:ss}: the revision file could not be read to merge with, left as it is";
+					_saved = $"NOT SAVED {LocalClock.Now:HH:mm:ss}: the revision file could not be read to merge with, left as it is";
 					return;
 				}
 
@@ -594,7 +594,7 @@ internal partial class OtherConfiguration
 				var merged = Merge(entries, onDisk);
 				if (Broken(merged, onDisk) is { } broken)
 				{
-					_saved = $"SAVE INVARIANT {DateTime.Now:HH:mm:ss}: {broken} - not written, kept in memory";
+					_saved = $"SAVE INVARIANT {LocalClock.Now:HH:mm:ss}: {broken} - not written, kept in memory";
 					PluginLog.Warning($"{name}: {_saved}");
 					DefenseTrace.Line($"{noun}: {_saved}");
 					return;
@@ -615,13 +615,13 @@ internal partial class OtherConfiguration
 						PluginLog.Warning($"Could not copy {path} as its backup: {ex.Message}");
 					}
 
-					_saved = $"saved {DateTime.Now:HH:mm:ss}: {merged.Count} {noun} entries written and read back";
+					_saved = $"saved {LocalClock.Now:HH:mm:ss}: {merged.Count} {noun} entries written and read back";
 				}
 				else
 				{
 					_saved = !ok
-						? $"SAVE FAILED {DateTime.Now:HH:mm:ss}: {merged.Count} in memory, revision file unchanged - see the log"
-						: $"SAVE MISMATCH {DateTime.Now:HH:mm:ss}: {merged.Count} written, {readBack} read back";
+						? $"SAVE FAILED {LocalClock.Now:HH:mm:ss}: {merged.Count} in memory, revision file unchanged - see the log"
+						: $"SAVE MISMATCH {LocalClock.Now:HH:mm:ss}: {merged.Count} written, {readBack} read back";
 				}
 			}
 		}

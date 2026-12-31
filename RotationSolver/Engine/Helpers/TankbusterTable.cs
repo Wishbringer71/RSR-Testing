@@ -148,7 +148,7 @@ internal static class TankbusterTable
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var least = LeastSeriesWindow;
 		for (var i = 0; i < casters.Count; i++)
 		{
@@ -368,7 +368,7 @@ internal static class TankbusterTable
 			return true;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var cast = CastOf(source, targetId, hit, false, now);
 		_checked = (source.GameObjectId, targetId, hit.RowId, now, cast);
 		if (cast != null)
@@ -411,7 +411,7 @@ internal static class TankbusterTable
 		// MayCount was asked about this very hit just before, unless list or marker name it.
 		var known = !listedOrMarked && _checked.Source == source.GameObjectId && _checked.Target == target.GameObjectId
 			&& _checked.Hit == hit.RowId;
-		var now = known ? _checked.At : DateTime.Now;
+		var now = known ? _checked.At : DateTime.UtcNow;
 		var cast = known ? _checked.Cast : CastOf(source, target.GameObjectId, hit, listedOrMarked, now);
 		_checked = default;
 		Expire(now);

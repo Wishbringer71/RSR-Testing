@@ -51,7 +51,7 @@ public sealed partial class BLU_Reborn
 		var coming = plan.Delay <= 0f;
 		if (coming && !_moonFluteWasComing)
 		{
-			_moonFluteComingSince = DateTime.Now;
+			_moonFluteComingSince = DateTime.UtcNow;
 			var worth = Worth(plan);
 			DefenseTrace.Line($"moon flute comes: {worth}");
 		}
@@ -76,7 +76,7 @@ public sealed partial class BLU_Reborn
 
 	private bool WaitsForFlute(float recast)
 		=> FlutePlan is { } plan && plan.WaxingIn < plan.Raise * recast
-			&& (!_moonFluteWasComing || (float)(DateTime.Now - _moonFluteComingSince).TotalSeconds * plan.HoldCostPerSecond < plan.Net);
+			&& (!_moonFluteWasComing || (float)(DateTime.UtcNow - _moonFluteComingSince).TotalSeconds * plan.HoldCostPerSecond < plan.Net);
 
 	/// <summary>
 	/// Whether Triple Trident is ready within Waxing Nocturne and reaches an enemy, so Whistle and Tingle go before the flute.

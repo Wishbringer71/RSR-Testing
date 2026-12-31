@@ -124,7 +124,7 @@ internal static class DeepDungeonCrowd
 	/// </summary>
 	internal static bool IsPending(IBattleChara enemy)
 	{
-		return (enemy.GameObjectId == _pendingId && DateTime.Now <= _pendingUntil)
+		return (enemy.GameObjectId == _pendingId && DateTime.UtcNow <= _pendingUntil)
 			|| (Player.Object is { IsCasting: true } player && player.CastTargetObjectId == enemy.GameObjectId
 				&& SleepInterruptWatch.IsSleepAction(player.CastActionId));
 	}
@@ -143,7 +143,7 @@ internal static class DeepDungeonCrowd
 		}
 
 		_pendingId = targetId;
-		_pendingUntil = DateTime.Now.AddSeconds(castTime + DataCenter.DefaultGCDTotal);
+		_pendingUntil = DateTime.UtcNow.AddSeconds(castTime + DataCenter.DefaultGCDTotal);
 		if (Enabled && Svc.Objects.SearchById(targetId) is IBattleChara enemy)
 		{
 			DefenseTrace.Line($"deep dungeon: sleep pressed on {enemy.Name.TextValue} (kind {enemy.BaseId})");
@@ -186,7 +186,7 @@ internal static class DeepDungeonCrowd
 			}
 
 			_chosenTraced = 0;
-			_landed[id] = (DateTime.Now, left);
+			_landed[id] = (DateTime.UtcNow, left);
 			DefenseTrace.Line($"deep dungeon: sleep landed on {enemy.Name.TextValue} (kind {enemy.BaseId})");
 		}
 
@@ -210,7 +210,7 @@ internal static class DeepDungeonCrowd
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (target != _pendingId || now > _pendingUntil)
 		{
 			_pendingId = target;
@@ -257,7 +257,7 @@ internal static class DeepDungeonCrowd
 
 			_ = _woken.Add(id);
 			DefenseTrace.Line($"deep dungeon: sleep broken on {enemy.Name.TextValue} (kind {enemy.BaseId}) after "
-				+ $"{(DateTime.Now - at).TotalSeconds:F1} s - not slept again in this fight");
+				+ $"{(DateTime.UtcNow - at).TotalSeconds:F1} s - not slept again in this fight");
 		}
 
 		foreach (var (id, left) in _judged)

@@ -26,7 +26,7 @@ public partial class CustomRotation
 	protected bool TankRangedPickUp(IBaseAction ranged, out IAction? act)
 	{
 		act = null;
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (_pickUpTraced != 0 && (!IsProvokeCandidate(_pickUpTraced) || (now - _pickUpAskedAt).TotalSeconds > DataCenter.DefaultGCDTotal))
 		{
 			_pickUpTraced = 0;

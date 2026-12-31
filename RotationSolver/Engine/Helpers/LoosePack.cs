@@ -35,9 +35,9 @@ internal static class LoosePack
 
 		if (!_ledInVain.TryGetValue(id, out var since))
 		{
-			_ledInVain[id] = DateTime.Now;
+			_ledInVain[id] = DateTime.UtcNow;
 		}
-		else if (since is { } start && (DateTime.Now - start).TotalSeconds > DataCenter.DefaultGCDTotal)
+		else if (since is { } start && (DateTime.UtcNow - start).TotalSeconds > DataCenter.DefaultGCDTotal)
 		{
 			_ledInVain[id] = null;
 			DefenseTrace.Line($"enmity: {enemy.Name.TextValue} attacks a member although you lead its enmity - no hit goes to it for that");

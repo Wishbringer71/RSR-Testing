@@ -100,7 +100,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 			+ $", radius {LuxSolarisPvE.TargetInfo.EffectRange:F1} y");
 		if (landing is { } l)
 		{
-			ImGui.Text($"  last landed ({l.At:HH:mm:ss}): {l.Confirmed} target(s) confirmed by their health rise, {l.Unconfirmed} not"
+			ImGui.Text($"  last landed ({l.At.ToLocalTime():HH:mm:ss}): {l.Confirmed} target(s) confirmed by their health rise, {l.Unconfirmed} not"
 				+ (l.Confirmed > 0
 					? $"; {l.EffectiveShare:P0} met missing health, overheal {(l.GrossReported ? "is" : "not seen")} reported"
 					: " - not measured"));
@@ -126,7 +126,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	// has to be judged - a pause in the GCD evaluation neither adds nor loses time.
 	private void NoteSummonHold(string reason)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var summonDue = SummonBahamutPvE.EnoughLevel
 			&& !InBahamut && !InPhoenix && !InSolarBahamut
 			&& SummonTime <= WeaponRemain
@@ -248,7 +248,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 			return false;
 		}
 
-		_luxLastChoice = $"{_luxWhy} ({DateTime.Now:HH:mm:ss})";
+		_luxLastChoice = $"{_luxWhy} ({LocalClock.Now:HH:mm:ss})";
 		return true;
 	}
 

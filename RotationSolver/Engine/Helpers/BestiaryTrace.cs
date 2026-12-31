@@ -95,7 +95,7 @@ internal static class BestiaryTrace
 		_horns = Horns();
 		_inCombat = Svc.Condition[ConditionFlag.InCombat];
 		Write(string.Empty);
-		Write($"==== {DateTime.Now:yyyy-MM-dd HH:mm:ss} bestiary opened ({type}) | version {Version()} | commit {SourceCommit()}"
+		Write($"==== {LocalClock.Now:yyyy-MM-dd HH:mm:ss} bestiary opened ({type}) | version {Version()} | commit {SourceCommit()}"
 			+ $" | level {Player.Level} | territory {Svc.ClientState.TerritoryType}");
 		Line($"horns {_horns}");
 
@@ -167,7 +167,7 @@ internal static class BestiaryTrace
 		Svc.AddonLifecycle.UnregisterListener(OnAddonClick, OnMenu);
 		Line($"horns {Horns()}");
 		Line($"execute commands while open: {_commands}");
-		Write($"==== {DateTime.Now:yyyy-MM-dd HH:mm:ss} {why}");
+		Write($"==== {LocalClock.Now:yyyy-MM-dd HH:mm:ss} {why}");
 
 		lock (_lock)
 		{
@@ -394,7 +394,7 @@ internal static class BestiaryTrace
 
 	private static void Line(string text)
 	{
-		Write($"{DateTime.Now:HH:mm:ss.fff} {(_inCombat ? "combat" : "peace")} {text}");
+		Write($"{LocalClock.Now:HH:mm:ss.fff} {(_inCombat ? "combat" : "peace")} {text}");
 	}
 
 	private static void Write(string text)

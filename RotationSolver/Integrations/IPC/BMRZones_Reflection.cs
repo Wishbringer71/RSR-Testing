@@ -22,6 +22,8 @@ internal static class BMRZones_Reflection
 	private static FieldInfo? _zones;
 	private static FieldInfo? _shape;
 	private static FieldInfo? _activation;
+	private static FieldInfo? _world;
+	private static PropertyInfo? _worldTime;
 	private static ConstructorInfo? _position;
 	private static MethodInfo? _contains;
 
@@ -50,7 +52,8 @@ internal static class BMRZones_Reflection
 			}
 
 			object?[] at = [_position!.Invoke([position.X, position.Z])];
-			var now = DateTime.Now;
+			// The activations stand on BossMod's own clock: local time when it was loaded, run on from there (A1675).
+			var now = _world?.GetValue(plugin) is { } world && _worldTime?.GetValue(world) is DateTime time ? time : LocalClock.Now;
 			var earliest = float.MaxValue;
 			for (var i = 0; i < zones.Count; i++)
 			{
@@ -60,7 +63,6 @@ internal static class BMRZones_Reflection
 					continue;
 				}
 
-				// BossMod measures its own IPC the same way: activation minus DateTime.Now.
 				var seconds = (float)(((DateTime)_activation!.GetValue(zone)!) - now).TotalSeconds;
 				if (seconds < earliest)
 				{
@@ -85,6 +87,8 @@ internal static class BMRZones_Reflection
 		var zoneType = _zones?.FieldType.IsGenericType == true ? _zones.FieldType.GetGenericArguments()[0] : null;
 		_shape = zoneType?.GetField("Item1");
 		_activation = zoneType?.GetField("Item2");
+		_world = plugin.GetType().GetField("_ws", Instance);
+		_worldTime = _world?.FieldType.GetProperty("CurrentTime", typeof(DateTime));
 		var assembly = plugin.GetType().Assembly;
 		var positionType = assembly.GetType("BossMod.WPos");
 		_position = positionType?.GetConstructor([typeof(float), typeof(float)]);

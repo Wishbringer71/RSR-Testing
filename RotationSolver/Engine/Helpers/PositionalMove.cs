@@ -334,7 +334,7 @@ internal static class PositionalMove
 		}
 
 		_active = false;
-		(_closedAt, _closedTime, _ownKeys) = (Player.Object?.Position, DateTime.Now, false);
+		(_closedAt, _closedTime, _ownKeys) = (Player.Object?.Position, DateTime.UtcNow, false);
 		_walked = _closedAt is { } at ? Flat(at - _windowFrom) : 0f;
 		BossModMove.Clear(PresetName, "positional move");
 
@@ -360,7 +360,7 @@ internal static class PositionalMove
 		{
 			_closedAt = null;
 		}
-		else if ((DateTime.Now - _closedTime).TotalSeconds >= PositionalWatch.ReportStep)
+		else if ((DateTime.UtcNow - _closedTime).TotalSeconds >= PositionalWatch.ReportStep)
 		{
 			_closedAt = null;
 			DefenseTrace.Line($"positional move: {Flat(player.Position - from):F1} y further after the window, your own keys {(_ownKeys ? "yes" : "no")}, {_walked:F1} y in it");

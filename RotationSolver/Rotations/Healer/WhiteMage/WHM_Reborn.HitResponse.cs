@@ -155,7 +155,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	{
 		if (outcome != _holySlowHold)
 		{
-			var now = DateTime.Now;
+			var now = DateTime.UtcNow;
 			if ((hold || _holdsForSlow || outcome.StartsWith("released", StringComparison.Ordinal)) && outcome != _slowTraced
 				&& (outcome != _slowTracedBefore || (now - _slowTracedAt).TotalSeconds > DataCenter.DefaultGCDTotal))
 			{

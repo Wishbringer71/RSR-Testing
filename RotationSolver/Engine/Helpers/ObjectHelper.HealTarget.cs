@@ -95,7 +95,7 @@ public static partial class ObjectHelper
 		}
 
 		var id = battleChara.GameObjectId;
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var ratio = battleChara.GetHealthRatio();
 		var ttk = battleChara.GetTTK();
 
@@ -147,7 +147,7 @@ public static partial class ObjectHelper
 	{
 		// Runs once per history sample over a table about the size of the party; a size below which the
 		// scan was skipped only kept stale entries longer (A340).
-		var cutoff = DateTime.Now - TtkForecastLifetime;
+		var cutoff = DateTime.UtcNow - TtkForecastLifetime;
 		foreach ((var id, var entry) in _ttkForecast)
 		{
 			if (entry.At < cutoff)

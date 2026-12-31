@@ -395,7 +395,7 @@ internal static partial class CrucibleBoard
 	/// <summary>A1026: the player's TP gauge, every frame on the board - a rise in a fight is a gain, or a recovery.</summary>
 	internal static void RecordPlayerTP(int tp)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (_fight != 0 && _tpLast >= 0 && tp > _tpLast && (now - _tpLastAt).TotalSeconds <= DataCenter.DefaultGCDTotal)
 		{
 			// A recovery is the exact amount with the accumulation worn - Rally's 110 and 180 are not -, within a GCD of an
@@ -598,7 +598,7 @@ internal static partial class CrucibleBoard
 		var hp = player.CurrentHp;
 		if (_fightStartHp == 0)
 		{
-			_fightToldAt = DateTime.Now;
+			_fightToldAt = DateTime.UtcNow;
 			_fightStartHp = Math.Max(1u, hp);
 			_fightPrevHp = hp;
 			_fightLowHp = hp;
@@ -607,7 +607,7 @@ internal static partial class CrucibleBoard
 
 		// A720: what did not show as a rise within a GCD of its report - a hit at the same moment took it - is gone; kept,
 		// it took a familiar's later healing for his own.
-		if (_fightOwnPending > 0 && (DateTime.Now - _fightOwnReported).TotalSeconds > DataCenter.DefaultGCDTotal)
+		if (_fightOwnPending > 0 && (DateTime.UtcNow - _fightOwnReported).TotalSeconds > DataCenter.DefaultGCDTotal)
 		{
 			_fightOwnPending = 0;
 		}
@@ -1630,7 +1630,7 @@ internal static partial class CrucibleBoard
 	{
 		if (_fight != 0 && targetId != 0)
 		{
-			_lastOwnAction[targetId] = (actionId, kinds, DateTime.Now);
+			_lastOwnAction[targetId] = (actionId, kinds, DateTime.UtcNow);
 		}
 	}
 
@@ -1647,7 +1647,7 @@ internal static partial class CrucibleBoard
 		}
 
 		var last = _lastOwnAction.TryGetValue(entityId, out var own)
-			? $"last own action on it {own.Action} (entry kinds {string.Join(" ", own.Kinds)}) {(DateTime.Now - own.At).TotalSeconds:F2} s before"
+			? $"last own action on it {own.Action} (entry kinds {string.Join(" ", own.Kinds)}) {(DateTime.UtcNow - own.At).TotalSeconds:F2} s before"
 			: "no own action on it in this fight";
 		DefenseTrace.Line($"crucible: {enemy.Name} stopped its cast (control {p1} {p2} {p3} {p4}); {last}");
 	}
@@ -1812,7 +1812,7 @@ internal static partial class CrucibleBoard
 		// A677: an item's hit, for whether a kill by an item grants a kill stack.
 		if (!byFamiliar && Rotations.Limited.Beastmaster.BeastmasterRotation.ItemPotencyOfAction(action.RowId) > 0f)
 		{
-			_itemHits[target.GameObjectId] = DateTime.Now;
+			_itemHits[target.GameObjectId] = DateTime.UtcNow;
 		}
 
 		if (!byFamiliar && Rotations.Limited.Beastmaster.BeastmasterRotation.ItemPotencyOfAction(action.RowId) is var itemPotency && itemPotency > 0f
@@ -2357,7 +2357,7 @@ internal static partial class CrucibleBoard
 		var critical = (entry.param0 & CriticalHitMark) != 0;
 		_playerCrits += critical ? 1 : 0;
 		_playerHits++;
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var used = _ownUses.GetValueOrDefault(action);
 		if ((now - used.Last).TotalSeconds > DataCenter.DefaultGCDTotal)
 		{
@@ -2693,7 +2693,7 @@ internal static partial class CrucibleBoard
 		{
 			_fightLoad = _fightLoad with { Healed = _fightLoad.Healed + amount };
 			_fightOwnPending += amount;
-			_fightOwnReported = DateTime.Now;
+			_fightOwnReported = DateTime.UtcNow;
 		}
 	}
 
@@ -2719,7 +2719,7 @@ internal static partial class CrucibleBoard
 	{
 		if (seconds > 0f)
 		{
-			_tome = (toMagic, DateTime.Now.AddSeconds(seconds));
+			_tome = (toMagic, DateTime.UtcNow.AddSeconds(seconds));
 			_tomeTraced = false;
 		}
 	}
@@ -2739,7 +2739,7 @@ internal static partial class CrucibleBoard
 	private static bool MeasureTome(Lumina.Excel.Sheets.Action action, IBattleChara target, EffectEntry entry, uint amount,
 		HashSet<uint> elements)
 	{
-		if (_tome is not { } tome || DateTime.Now > tome.Until)
+		if (_tome is not { } tome || DateTime.UtcNow > tome.Until)
 		{
 			return false;
 		}
@@ -2807,7 +2807,7 @@ internal static partial class CrucibleBoard
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var gcd = DataCenter.DefaultGCDTotal;
 		if (Rotations.Limited.Beastmaster.BeastmasterRotation.WornKillStack() is not { } stack || Player.Object is not { } player)
 		{
@@ -2899,7 +2899,7 @@ internal static partial class CrucibleBoard
 		// A1022: the fight's length, from its telling.
 		if (_fightToldAt != DateTime.MinValue)
 		{
-			_foughtSeconds += (DateTime.Now - _fightToldAt).TotalSeconds;
+			_foughtSeconds += (DateTime.UtcNow - _fightToldAt).TotalSeconds;
 			_fightsTimed++;
 			_paceHits++;
 			_fightToldAt = DateTime.MinValue;

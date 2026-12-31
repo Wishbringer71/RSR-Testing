@@ -8,7 +8,7 @@ public partial class CustomRotation
 	/// Whether the player is currently doing nothing (and healing).
 	/// </summary>
 	public static bool HealingWhileDoingNothing =>
-		_nextTimeToHeal + TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal) > DateTime.Now;
+		_nextTimeToHeal + TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal) > DateTime.UtcNow;
 
 	private static DateTime _nextTimeToHeal = DateTime.MinValue;
 	private static readonly Random _random = new();
@@ -359,15 +359,15 @@ public partial class CustomRotation
 
 			if (Service.Config.HealWhenNothingTodo && InCombat)
 			{
-				if (DateTime.Now - _nextTimeToHeal > TimeSpan.FromSeconds(1))
+				if (DateTime.UtcNow - _nextTimeToHeal > TimeSpan.FromSeconds(1))
 				{
 					var min = Service.Config.HealWhenNothingTodoDelay.X;
 					var max = Service.Config.HealWhenNothingTodoDelay.Y;
-					_nextTimeToHeal = DateTime.Now + TimeSpan.FromSeconds((_random.NextDouble() * (max - min)) + min);
+					_nextTimeToHeal = DateTime.UtcNow + TimeSpan.FromSeconds((_random.NextDouble() * (max - min)) + min);
 				}
-				else if (_nextTimeToHeal < DateTime.Now)
+				else if (_nextTimeToHeal < DateTime.UtcNow)
 				{
-					_nextTimeToHeal = DateTime.Now;
+					_nextTimeToHeal = DateTime.UtcNow;
 
 					// A healing threshold, so it reads the health heading for the moment the heal lands, as "Heal ahead of
 					// incoming damage" states for every one - and so does the spread weighed with it, as in the area

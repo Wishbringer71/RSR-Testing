@@ -1789,7 +1789,7 @@ public partial class BeastmasterRotation
 		if (_teamLastToggle is { } last)
 		{
 			var took = team.Contains(last.Pet) == last.Add;
-			if (!took && (DateTime.Now - last.At).TotalSeconds < DataCenter.DefaultGCDTotal)
+			if (!took && (DateTime.UtcNow - last.At).TotalSeconds < DataCenter.DefaultGCDTotal)
 			{
 				return;
 			}
@@ -1853,7 +1853,7 @@ public partial class BeastmasterRotation
 			party->TogglePet((uint)pet);
 		}
 
-		_teamLastToggle = (pet, leave == null, DateTime.Now);
+		_teamLastToggle = (pet, leave == null, DateTime.UtcNow);
 		CrucibleTeamStatus = leave == null ? Loc.Say($"Adding {PetWords(pet)}...") : Loc.Say($"Removing {PetWords(pet)}...");
 		DefenseTrace.Line($"crucible team: {(leave == null ? "adding" : "removing")} {pet}");
 	}

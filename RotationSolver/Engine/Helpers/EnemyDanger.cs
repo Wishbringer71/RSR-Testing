@@ -50,7 +50,7 @@ internal static partial class EnemyDanger
 
 	private static Record NewRecord(ulong source, IBattleChara? known = null)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		return new Record
 		{
 			First = now,
@@ -79,7 +79,7 @@ internal static partial class EnemyDanger
 		StartStream(record);
 		record.Damage += amount;
 		record.Hits++;
-		record.Last = DateTime.Now;
+		record.Last = DateTime.UtcNow;
 	}
 
 	/// <summary>
@@ -116,7 +116,7 @@ internal static partial class EnemyDanger
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var stillFighting = fighting;
 		foreach (var hostile in hostiles)
 		{
@@ -326,7 +326,7 @@ internal static partial class EnemyDanger
 	// last seen or hit.
 	private static DateTime End(Record record)
 	{
-		return record.Listed && !DataCenter.AllHostileTargetIds.Contains(record.Source) ? record.Last : DateTime.Now;
+		return record.Listed && !DataCenter.AllHostileTargetIds.Contains(record.Source) ? record.Last : DateTime.UtcNow;
 	}
 
 	// The first hit or heal of an enemy that already fought without one.
@@ -334,7 +334,7 @@ internal static partial class EnemyDanger
 	{
 		if (record.Hits == 0 && record.Healed <= 0d)
 		{
-			record.First = DateTime.Now;
+			record.First = DateTime.UtcNow;
 		}
 	}
 
@@ -450,13 +450,13 @@ internal static partial class EnemyDanger
 	internal static void NoteLead(IBattleChara? lead)
 	{
 		if (lead == null || lead.GameObjectId == _lead
-			|| (DateTime.Now - _leadTraced).TotalSeconds < DataCenter.DefaultGCDTotal)
+			|| (DateTime.UtcNow - _leadTraced).TotalSeconds < DataCenter.DefaultGCDTotal)
 		{
 			return;
 		}
 
 		_lead = lead.GameObjectId;
-		_leadTraced = DateTime.Now;
+		_leadTraced = DateTime.UtcNow;
 		var rate = OwnDanger(lead, out _);
 		var expected = Expected(lead, out _, out var basis, out var ofKind);
 		_ = _bySource.TryGetValue(lead.GameObjectId, out var record);

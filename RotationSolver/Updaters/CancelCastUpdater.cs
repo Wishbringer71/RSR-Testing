@@ -77,7 +77,7 @@ internal static partial class CancelCastUpdater
 			if (uiState != null)
 			{
 				uiState->Hotbar.CancelCast();
-				OwnCancelAt = DateTime.Now;
+				OwnCancelAt = DateTime.UtcNow;
 				TraceCancel(player, stopForDeadTarget ? "target dead"
 					: castMeetsPenalty ? "acting does harm before it ends" : tarHasRaise ? "target already raised"
 					: raiseLandsFirstElsewhere ? "another raise lands first" : tarHasGuard ? "target under Guard"
@@ -90,12 +90,12 @@ internal static partial class CancelCastUpdater
 	// One line per cast RSR cancels, with the reason, so an upload tells RSR's cancels from BossMod's and the game's (A629).
 	private static void TraceCancel(IBattleChara player, string reason)
 	{
-		if (_cancelTraced.Action == player.CastActionId && (DateTime.Now - _cancelTraced.At).TotalSeconds < player.TotalCastTime)
+		if (_cancelTraced.Action == player.CastActionId && (DateTime.UtcNow - _cancelTraced.At).TotalSeconds < player.TotalCastTime)
 		{
 			return;
 		}
 
-		_cancelTraced = (player.CastActionId, DateTime.Now);
+		_cancelTraced = (player.CastActionId, DateTime.UtcNow);
 		DefenseTrace.Line($"cast cancelled by RSR: #{player.CastActionId} after {player.CurrentCastTime:F1} of {player.TotalCastTime:F1} s - {reason}");
 	}
 
@@ -132,7 +132,7 @@ internal static partial class CancelCastUpdater
 		{
 			var downtime = CustomRotation.IsDowntimeHeal(player.CastActionId, castTarget.GameObjectId);
 			_singleHealCast = (player.CastActionId, castTarget.GameObjectId, player.CurrentCastTime, NeedsHeal(castTarget, downtime), castTarget.CurrentHp,
-				DateTime.Now.AddSeconds(-player.CurrentCastTime), false, false, HealFromOthers.LandedTotal(castTarget.GameObjectId), downtime);
+				DateTime.UtcNow.AddSeconds(-player.CurrentCastTime), false, false, HealFromOthers.LandedTotal(castTarget.GameObjectId), downtime);
 			return false;
 		}
 

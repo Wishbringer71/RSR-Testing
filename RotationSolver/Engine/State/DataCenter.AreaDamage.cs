@@ -274,7 +274,7 @@ internal static partial class DataCenter
 		}
 
 		_lastHealLanding[pending.ActionId] = new HealLanding(
-			restored > 0 ? (float)(met / restored) : 0f, gross, confirmed, unconfirmed, DateTime.Now);
+			restored > 0 ? (float)(met / restored) : 0f, gross, confirmed, unconfirmed, DateTime.UtcNow);
 	}
 
 	/// <summary>
@@ -585,7 +585,7 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static void NoteUnconfirmedReading(string what, uint actionId, float figure)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var key = (what, actionId);
 		var due = !_unconfirmedNoted.TryGetValue(key, out var last) || (now - last).TotalSeconds > DefaultGCDTotal;
 		_unconfirmedNoted[key] = now;
@@ -620,7 +620,7 @@ internal static partial class DataCenter
 	/// when none is announced or its size has not been measured yet. 0 means "unknown", never "harmless".
 	/// </summary>
 	public static float AnnouncedAreaShare =>
-		DateTime.Now - _announcedAreaShareTime <= AnnouncedAreaShareLifetime ? _announcedAreaShare : 0f;
+		DateTime.UtcNow - _announcedAreaShareTime <= AnnouncedAreaShareLifetime ? _announcedAreaShare : 0f;
 
 	/// <summary>
 	/// What the effect handler received since loading: every effect set, those from enemies, those
@@ -680,7 +680,7 @@ internal static partial class DataCenter
 	/// </summary>
 	public static void RecordAreaMeasurementOutcome(uint actionId, string reason, string detail = "")
 	{
-		AreaMeasurementLastOutcome = $"{DateTime.Now:HH:mm:ss} #{actionId}: {reason}{detail}";
+		AreaMeasurementLastOutcome = $"{LocalClock.Now:HH:mm:ss} #{actionId}: {reason}{detail}";
 		_areaMeasurementTally[reason] = _areaMeasurementTally.TryGetValue(reason, out var count) ? count + 1 : 1;
 	}
 
@@ -719,7 +719,7 @@ internal static partial class DataCenter
 	/// The action id the currently recorded area share belongs to, or 0 when none is recorded.
 	/// </summary>
 	public static uint AnnouncedAreaAction =>
-		DateTime.Now - _announcedAreaShareTime <= AnnouncedAreaShareLifetime ? _lastAnnouncedAreaAction : 0u;
+		DateTime.UtcNow - _announcedAreaShareTime <= AnnouncedAreaShareLifetime ? _lastAnnouncedAreaAction : 0u;
 
 	/// <summary>
 	/// Whether the announced area cast would put a living party member below the given share of maximum health, his barrier
@@ -831,7 +831,7 @@ internal static partial class DataCenter
 		// One trace line per cast, as the BossModReborn path writes one per prediction (NoteBmrRaidwideHeld): the
 		// predicate is asked every frame, so a skip less than a GCD after the last is the same cast. Without it a cast
 		// the size rule let through and one the recognition never saw looked alike in the trace of 18.-22.10.2026 (A334).
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (!AreaMitigationSkipped.TryGetValue(actionId, out var last) || (now - last).TotalSeconds > DefaultGCDTotal)
 		{
 			var name = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
@@ -1235,7 +1235,7 @@ internal static partial class DataCenter
 
 		_announcedAreaShareFrame = Frame;
 		_announcedAreaShare = share;
-		_announcedAreaShareTime = DateTime.Now;
+		_announcedAreaShareTime = DateTime.UtcNow;
 		_lastAnnouncedAreaAction = actionId;
 	}
 
@@ -1336,7 +1336,7 @@ internal static partial class DataCenter
 	// One trace line per cast; asked every frame, a note less than a GCD after the last is the same cast.
 	private static void NoteCastsBeside(uint actionId, float share, float beside)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (!_besideNoted.TryGetValue(actionId, out var last) || (now - last).TotalSeconds > DefaultGCDTotal)
 		{
 			DefenseTrace.Line($"area hits together: {ActionName(actionId)} at {share:P0}, and {beside:P0} from other casts landing with it");

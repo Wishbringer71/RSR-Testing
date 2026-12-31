@@ -60,7 +60,7 @@ internal static class DotOnParty
 			return;
 		}
 
-		_dot[entityId] = new Tick(DateTime.Now, amount);
+		_dot[entityId] = new Tick(DateTime.UtcNow, amount);
 
 		// Only a tick one instance of one status dealt alone can teach that status, and one a barrier swallowed whole
 		// teaches nothing. Above the level the content syncs to or in an unrestricted party (A466), a tick is smaller than in sync and would rate the damage
@@ -91,7 +91,7 @@ internal static class DotOnParty
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (StatusHelper.IsHealingArea((StatusID)statusId) && !HealsAnyone(statusId, now))
 		{
 			// Its first tick arrives before the status list that carries it: written once a member carries it (TraceAreaBegan).
@@ -107,7 +107,7 @@ internal static class DotOnParty
 	/// </summary>
 	internal static float HealingAreaLeft(uint entityId)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var longest = 0f;
 		foreach (var (key, tick) in _hot)
 		{
@@ -126,7 +126,7 @@ internal static class DotOnParty
 	/// </summary>
 	internal static bool StandsOutside(uint entityId, uint statusId)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		return HealsAnyone(statusId, now) && !(_hot.TryGetValue((entityId, statusId), out var own) && StillTicks(own, now));
 	}
 
@@ -195,7 +195,7 @@ internal static class DotOnParty
 	/// </summary>
 	internal static void Update()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var area = DataCenter.TerritoryID;
 		_party.Clear();
 		_present.Clear();
@@ -299,7 +299,7 @@ internal static class DotOnParty
 		}
 
 		var area = DataCenter.TerritoryID;
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		foreach (var member in DataCenter.PartyMembers)
 		{
 			if (!member.IsAlive() || member.MaxHp == 0

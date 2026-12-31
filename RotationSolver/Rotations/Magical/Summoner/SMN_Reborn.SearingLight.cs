@@ -131,7 +131,7 @@ public sealed partial class SMN_Reborn
 	/// </summary>
 	private void TraceSearingLight()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (!HasSearingLight)
 		{
 			_searingUpSince = DateTime.MinValue;

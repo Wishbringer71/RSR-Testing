@@ -15,6 +15,11 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: every time the plugin hands out is universal time
+
+`CustomRotation.LastNextGCDChange`, `ActionRec.UsedTime`, `DamageRec.ReceiveTime`, `NextAct.DeadTime`, `TimelineExport.ExportedAt` and every other `DateTime` carry
+UTC. `CustomRotation.SecondsSinceLastNextGCDChange` returns what it did. Compare a time with `DateTime.UtcNow`; the build bans `DateTime.Now`, `DateTime.Today` and `DateTimeOffset.Now`.
+
 ### Changed in RotationSolver: a friendly action without a target type goes to the member most in danger
 
 `TargetType.Big`, the default of `ActionSetting.TargetType`, picked the ally with the largest hitbox and then the most HP. For a

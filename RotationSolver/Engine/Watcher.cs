@@ -115,7 +115,7 @@ public static partial class Watcher
 			}
 			else if (category == CancelAbilityCategory && entityId == Player.Object?.EntityId)
 			{
-				ActionTimelineManager.Current?.CancelInterruptedCast(DateTime.Now);
+				ActionTimelineManager.Current?.CancelInterruptedCast(DateTime.UtcNow);
 			}
 			else if (category == CancelAbilityCategory && DataCenter.IsInCrucible)
 			{
@@ -269,7 +269,7 @@ public static partial class Watcher
 				{
 					if (ReachedTarget(effect))
 					{
-						DataCenter.LastStrikeByEnemy[striker.GameObjectId] = (effect.TargetID, DateTime.Now);
+						DataCenter.LastStrikeByEnemy[striker.GameObjectId] = (effect.TargetID, DateTime.UtcNow);
 						break;
 					}
 				}
@@ -464,10 +464,10 @@ public static partial class Watcher
 				{
 					if (Svc.Data.GetExcelSheet<Knockback>().TryGetRow(entry.value, out var knock))
 					{
-						DataCenter.KnockbackStart = DateTime.Now;
+						DataCenter.KnockbackStart = DateTime.UtcNow;
 						if (knock.Speed > 0)
 						{
-							DataCenter.KnockbackFinished = DateTime.Now + TimeSpan.FromSeconds(knock.Distance / (float)knock.Speed);
+							DataCenter.KnockbackFinished = DateTime.UtcNow + TimeSpan.FromSeconds(knock.Distance / (float)knock.Speed);
 						}
 						else
 						{
@@ -865,7 +865,7 @@ public static partial class Watcher
 							_ = attackedTargets.Dequeue();
 						}
 
-						attackedTargets.Enqueue((effect.TargetID, DateTime.Now));
+						attackedTargets.Enqueue((effect.TargetID, DateTime.UtcNow));
 					}
 				}
 			}

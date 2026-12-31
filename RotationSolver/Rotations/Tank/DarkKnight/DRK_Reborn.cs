@@ -280,7 +280,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return false;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (IsGroupStun(stunned, inRange))
 		{
 			_lastGroupStunSeen = now;

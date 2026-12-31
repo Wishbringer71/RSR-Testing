@@ -77,7 +77,7 @@ public sealed class ActionTimelineManager : IDisposable
 
 	public void Update()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		UpdateCasting(now);
 		DropOverdueCasts(now);
 		UpdateCombatState(now);
@@ -142,7 +142,7 @@ public sealed class ActionTimelineManager : IDisposable
 				return;
 			}
 
-			var now = DateTime.Now;
+			var now = DateTime.UtcNow;
 			var actionId = set.Header.ActionID;
 			var type = GetActionType(actionId, set.Action);
 
@@ -396,7 +396,7 @@ public sealed class ActionTimelineManager : IDisposable
 			PlayerJob = Player.Available ? Player.Job.ToString() : "Unknown",
 			Territory = !string.IsNullOrWhiteSpace(DataCenter.Territory?.Name) ? DataCenter.Territory.Name : "Unknown",
 			Duty = !string.IsNullOrWhiteSpace(DataCenter.Territory?.ContentFinderName) ? DataCenter.Territory.ContentFinderName : "Unknown",
-			ExportedAt = DateTime.Now
+			ExportedAt = DateTime.UtcNow
 		};
 
 		foreach (var item in items)
@@ -421,7 +421,7 @@ public sealed class ActionTimelineManager : IDisposable
 
 	private static string GetSuggestedFilename()
 	{
-		var timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+		var timestamp = LocalClock.Now.ToString("yyyyMMdd_HHmmss");
 		var jobName = Player.Available ? Player.Job.ToString() : "Unknown";
 		var dutyName = !string.IsNullOrWhiteSpace(DataCenter.Territory?.ContentFinderName)
 			? DataCenter.Territory.ContentFinderName

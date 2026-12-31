@@ -78,7 +78,7 @@ internal static class HitSeries
 			return;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		CloseEnded(now, window);
 		var share = Math.Clamp(unmitigatedShare, 0f, 1f);
 		if (_open.TryGetValue(actionId, out var series))
@@ -188,7 +188,7 @@ internal static class HitSeries
 	/// </summary>
 	internal static void CutShort()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		lock (OtherConfiguration.HitSeriesGate)
 		{
 			foreach (var (id, series) in _open)
@@ -257,7 +257,7 @@ internal static class HitSeries
 			return 0;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var left = 0;
 		lock (OtherConfiguration.HitSeriesGate)
 		{
@@ -374,7 +374,7 @@ internal static class HitSeries
 			return true;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var left = DamageLeft(now, window, out var unknown);
 		if (unknown)
 		{
@@ -426,7 +426,7 @@ internal static class HitSeries
 	internal static void Update()
 	{
 		var window = Window;
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (window > 0f && _open.Count > 0)
 		{
 			if (Player.Object?.IsDead == true)

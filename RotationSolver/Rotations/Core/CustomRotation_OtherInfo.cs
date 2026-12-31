@@ -929,7 +929,7 @@ public partial class CustomRotation
 	/// <summary>
 	/// Seconds elapsed since the last NextGCD change. Returns a large value if never changed.
 	/// </summary>
-	public static float SecondsSinceLastNextGCDChange => _lastNextGCDChange == DateTime.MinValue ? float.MaxValue : (float)(DateTime.Now - _lastNextGCDChange).TotalSeconds;
+	public static float SecondsSinceLastNextGCDChange => _lastNextGCDChange == DateTime.MinValue ? float.MaxValue : (float)(DateTime.UtcNow - _lastNextGCDChange).TotalSeconds;
 
 	/// <summary>
 	/// 

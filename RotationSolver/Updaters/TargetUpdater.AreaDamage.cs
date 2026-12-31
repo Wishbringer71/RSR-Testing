@@ -107,7 +107,7 @@ internal static partial class TargetUpdater
 	private static void UpdateCastsByOthers()
 	{
 		Dictionary<ulong, (string Caster, DateTime LandsAt)> raised = [];
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var playerId = Player.Object?.GameObjectId ?? 0;
 		var sheet = Service.GetSheet<Lumina.Excel.Sheets.Action>();
 

@@ -40,7 +40,7 @@ internal static class LastResortHeal
 	/// <summary>Once per frame, after the party list: the raise windows, and the holds whose hit has landed.</summary>
 	internal static void Update()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var party = DataCenter.PartyMembers;
 		for (var i = 0; i < party.Count; i++)
 		{
@@ -151,7 +151,7 @@ internal static class LastResortHeal
 	internal static float RaiseWindowLeft(IBattleChara member)
 	{
 		return member != null && _raiseWindowEnds.TryGetValue(member.GameObjectId, out var end)
-			? Math.Max(0f, (float)(end - DateTime.Now).TotalSeconds)
+			? Math.Max(0f, (float)(end - DateTime.UtcNow).TotalSeconds)
 			: 0f;
 	}
 
@@ -174,7 +174,7 @@ internal static class LastResortHeal
 			return;
 		}
 
-		_holds[key] = new Hold(0, DateTime.Now.AddSeconds(DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal), healId);
+		_holds[key] = new Hold(0, DateTime.UtcNow.AddSeconds(DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal), healId);
 		DefenseTrace.Line($"last-resort heal covered: {NameOf(healId)} for {member.Name.TextValue} at {member.GetHealthRatio():P0},"
 			+ $" the cheaper heal covers {cover:P0} of {shortfall:P0} missing");
 	}
@@ -192,7 +192,7 @@ internal static class LastResortHeal
 			return;
 		}
 
-		_holds[key] = new Hold(actionId, DateTime.Now.AddSeconds(landsIn), healId);
+		_holds[key] = new Hold(actionId, DateTime.UtcNow.AddSeconds(landsIn), healId);
 		DefenseTrace.Line($"last-resort heal held: {NameOf(healId)} for {member.Name.TextValue} at {member.GetHealthRatio():P0},"
 			+ $" {NameOf(actionId)} #{actionId} in {landsIn:F1} s measured survivable");
 	}

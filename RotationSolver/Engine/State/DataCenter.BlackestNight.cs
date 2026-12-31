@@ -41,7 +41,7 @@ internal static partial class DataCenter
 				_ = _streamHits.Dequeue();
 			}
 
-			_streamHits.Enqueue((DateTime.Now, share, source));
+			_streamHits.Enqueue((DateTime.UtcNow, share, source));
 		}
 	}
 
@@ -60,7 +60,7 @@ internal static partial class DataCenter
 			return 0f;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var ahead = 0f;
 		lock (_damagesLock)
 		{
@@ -83,7 +83,7 @@ internal static partial class DataCenter
 	internal static float StreamTaken(float seconds, uint enemy, out bool struck)
 	{
 		struck = false;
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var taken = 0f;
 		lock (_damagesLock)
 		{

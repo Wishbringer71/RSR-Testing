@@ -186,6 +186,10 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Movement actions know holes in the floor with MappingTheRealm too.** vnavmesh is being replaced by it, and RSR asked only
   vnavmesh. The game itself is still asked first and needs neither.
 
+## Clock change
+- **The night the clocks change no longer breaks timers.** Every delay and "just used" ran on local time, so after the change to
+  winter time they held for up to an hour. They now run on universal time; clock times on screen and in logs stay local.
+
 ## Rotations
 - **Short attacks no longer wait out an announced downtime with their buff.** While No Mercy, Fight or Flight, Raging Strikes or
   Lance Charge waited for the end of a downtime BossModReborn announced, Blasting Zone, Circle of Scorn, Expiacion, Sidewinder and

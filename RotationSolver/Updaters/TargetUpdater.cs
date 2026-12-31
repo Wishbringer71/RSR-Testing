@@ -772,7 +772,7 @@ internal static partial class TargetUpdater
 			}
 		}
 
-		DataCenter.RecordedHP.Enqueue((DateTime.Now, currentHPs));
+		DataCenter.RecordedHP.Enqueue((DateTime.UtcNow, currentHPs));
 		// Answers given earlier in this frame read the history without this sample.
 		ObjectHelper.ForgetTimeToKill();
 

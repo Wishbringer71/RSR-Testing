@@ -109,7 +109,7 @@ public partial class CustomRotation
 
 		if (units > last)
 		{
-			var now = DateTime.Now;
+			var now = DateTime.UtcNow;
 			_limitBreakFill = firstAt == DateTime.MinValue ? (bars, units, units, now, now) : (bars, first, units, firstAt, now);
 		}
 	}
@@ -152,16 +152,16 @@ public partial class CustomRotation
 		}
 
 		var controller = &UIState.Instance()->LimitBreakController;
-		if (_limitBreakUsed.Action != limitBreak.ID || (DateTime.Now - _limitBreakUsed.At).TotalSeconds > window)
+		if (_limitBreakUsed.Action != limitBreak.ID || (DateTime.UtcNow - _limitBreakUsed.At).TotalSeconds > window)
 		{
 			DefenseTrace.Line($"limit break: {limitBreak.Name} (level {level}, {DataCenter.Role}) - {reason}; no other player, "
 				+ $"window {window:F1} s");
 		}
 
-		_limitBreakUsed = (limitBreak.ID, controller->CurrentUnits, DateTime.Now);
+		_limitBreakUsed = (limitBreak.ID, controller->CurrentUnits, DateTime.UtcNow);
 		if (DataCenter.Role == JobRole.Tank && !_limitBreakDuration.ContainsKey(limitBreak.ID))
 		{
-			_limitBreakStatusPending = (limitBreak.ID, limitBreak.Action.Name.ExtractText(), window, DateTime.Now);
+			_limitBreakStatusPending = (limitBreak.ID, limitBreak.Action.Name.ExtractText(), window, DateTime.UtcNow);
 		}
 	}
 
@@ -286,7 +286,7 @@ public partial class CustomRotation
 		if (player == null || actions == null || controller->CurrentUnits >= _limitBreakUsed.Units || player.IsCasting
 			|| actions->AnimationLock <= 0f)
 		{
-			if ((DateTime.Now - _limitBreakUsed.At).TotalSeconds > DataCenter.DefaultGCDTotal
+			if ((DateTime.UtcNow - _limitBreakUsed.At).TotalSeconds > DataCenter.DefaultGCDTotal
 				&& controller->CurrentUnits >= _limitBreakUsed.Units)
 			{
 				_limitBreakUsed = (0, 0, DateTime.MinValue);
@@ -326,7 +326,7 @@ public partial class CustomRotation
 			return;
 		}
 
-		if ((DateTime.Now - at).TotalSeconds > window)
+		if ((DateTime.UtcNow - at).TotalSeconds > window)
 		{
 			_limitBreakStatusPending = (0, string.Empty, 0f, DateTime.MinValue);
 		}

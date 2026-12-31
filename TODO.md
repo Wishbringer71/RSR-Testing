@@ -34,13 +34,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.
 
-### Fristen im Kampf laufen nach der Ortszeit des Rechners · N, U
-Beide, Upstream und Fork, messen Dauern mit `DateTime.Now`. Stellt Windows im Herbst um 3 Uhr zurück, während du kämpfst,
-gelten Sperren und „gerade benutzt“ bis zu einer Stunde zu lange. *Kosten der Behebung:* jede Stelle zugleich umstellen
-und die alte Form im Build sperren – eine übersehene Mischung wäre ganzjährig um ein bis zwei Stunden falsch –, dazu jede
-Stelle in Upstreams Dateien, die jeder Merge wieder berührt. *Auflösung:* wenn Upstream seine Stellen umstellt (begonnen
-mit 5c0ae7580), im selben Zug alle des Forks. *Konzept:* 24.
-
 ### Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach · R
 *Kosten:* Ändert sich die Buchung in `UpdateSearingPhaseBook`, `AllSearingPhasesHeld` oder `BurstPhaseHeldByAnother`,
 rechnet `searing_light_coverage.py` weiter die alte Regel, und Konzept 12 argumentiert mit ihren Zahlen. *Auflösung:*

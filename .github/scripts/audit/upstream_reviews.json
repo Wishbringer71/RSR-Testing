@@ -8784,7 +8784,7 @@
       "RotationSolver/Updaters/MovingUpdater.cs"
      ],
      "goal": "Dauern sollen mit einer Uhr gemessen werden, die nur vorwärts läuft und billiger zu lesen ist, statt mit Datum und Uhrzeit des Rechners.",
-     "fork": "Vor der Neubewertung: Upstreams Stellen sind am HEAD umgestellt. Die Regeln des Forks messen ihre Dauern weiter mit DateTime.Now: am 23.12.2026 319 Zeilen im Quelltext ohne fremde Rotationen gegen 50 bei Upstream. Jetzt: Der Umbau steht als technische Schuld im TODO; er wirkt nur in dem Augenblick, in dem die Uhr des Rechners springt.",
+     "fork": "Vor der Neubewertung: Upstreams Stellen sind am HEAD umgestellt. Die Regeln des Forks messen ihre Dauern weiter mit DateTime.Now: am 23.12.2026 319 Zeilen im Quelltext ohne fremde Rotationen gegen 50 bei Upstream. Jetzt (31.12.2026): Jede Dauer im ganzen Projekt, auch an Upstreams Stellen, rechnet mit DateTime.UtcNow; der Build sperrt DateTime.Now.",
      "better": "DateTime.Now ist die Ortszeit: Bei der Umstellung auf Winterzeit springt sie eine Stunde zurück, und jede Frist, die gerade läuft, gilt eine Stunde länger; ein Abgleich der Rechneruhr verschiebt sie im Kleinen. Upstreams Uhr kennt beides nicht.",
      "synergy": "Die Zeitvergleiche des Forks liegen in Regeln über Leben und Tod – Trefferserien, Tötungsreihenfolge, Statusstopp, Blickwache – und in der gemeinsamen Abfrage „gerade benutzt“. Eine einzige Zeitquelle für sie löst die ganze Klasse, statt sie Stelle für Stelle wie Upstream umzubauen.",
      "counter": "Die Lage ist selten: Es braucht einen Kampf genau über die Umstellung in der Nacht zum Sonntag oder einen Sprung der Rechneruhr, und beobachtet ist kein Fall. Dafür ist der Umbau fast rein mechanisch.",
@@ -8792,8 +8792,8 @@
       "24 „Ein Ergebnis gilt, bis sich seine Grundlage ändert“",
       "24 „Prüfungen der Struktur und Messung im Kampf“"
      ],
-     "verdict": "offen im TODO",
-     "where": "Fristen im Kampf laufen nach der Ortszeit des Rechners"
+     "verdict": "verbessert",
+     "where": "A1675"
     },
     {
      "files": [

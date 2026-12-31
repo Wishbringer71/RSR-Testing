@@ -673,7 +673,7 @@ public partial class BeastmasterRotation
 				// The game asks: the player's answer decides. The wait for the row starts once the prompt has closed.
 				if (_shopLastBuy is { } last)
 				{
-					_shopLastBuy = (last.Row, DateTime.Now);
+					_shopLastBuy = (last.Row, DateTime.UtcNow);
 				}
 
 				CrucibleShopStatus = Loc.Say("the game asks - Yes buys on, No stops");
@@ -681,7 +681,7 @@ public partial class BeastmasterRotation
 				// A1027: a sale - the game must name the piece RSR sent; another one stops everything, and his No ends it.
 				if (_shopLastSell is { } sale)
 				{
-					_shopLastSell = sale with { At = DateTime.Now };
+					_shopLastSell = sale with { At = DateTime.UtcNow };
 					var asked = prompt->PromptText != null ? prompt->PromptText->NodeText.ToString() : string.Empty;
 					if (!NamesPiece(asked, sale.Name))
 					{
@@ -775,7 +775,7 @@ public partial class BeastmasterRotation
 				_sellWanted?.RemoveAt(0);
 				DefenseTrace.Line($"crucible shop: sold {last.Name}");
 			}
-			else if ((DateTime.Now - last.At).TotalSeconds >= DataCenter.DefaultGCDTotal)
+			else if ((DateTime.UtcNow - last.At).TotalSeconds >= DataCenter.DefaultGCDTotal)
 			{
 				StopShop(Loc.Say($"{last.Name} was not sold - stopped"), $"crucible shop: {last.Name} not sold after the click - stopped");
 			}
@@ -805,7 +805,7 @@ public partial class BeastmasterRotation
 			values[i].Int = sent[i];
 		}
 
-		_shopLastSell = (id, gear, name, HeldCount(id, gear, reader), DateTime.Now);
+		_shopLastSell = (id, gear, name, HeldCount(id, gear, reader), DateTime.UtcNow);
 		shop->FireCallback((uint)sent.Length, values, true);
 		CrucibleShopStatus = Loc.Say($"selling {name}...");
 		DefenseTrace.Line($"crucible shop: selling {name} (slot {slot} of the {(gear ? "gear" : "items")})");
@@ -883,7 +883,7 @@ public partial class BeastmasterRotation
 		if (_shopLastBuy is { } last)
 		{
 			var bought = last.Row < stock.Count && stock[last.Row].Bought;
-			if (!bought && (DateTime.Now - last.At).TotalSeconds < DataCenter.DefaultGCDTotal)
+			if (!bought && (DateTime.UtcNow - last.At).TotalSeconds < DataCenter.DefaultGCDTotal)
 			{
 				return;
 			}
@@ -975,7 +975,7 @@ public partial class BeastmasterRotation
 		}
 
 		shop->FireCallback((uint)sent.Length, values, true);
-		_shopLastBuy = (row, DateTime.Now);
+		_shopLastBuy = (row, DateTime.UtcNow);
 	}
 
 	/// <summary>

@@ -374,7 +374,7 @@ public partial class CustomRotation
 	// than the window. It is cleared with the fight, and so is every stretch.
 	private static bool UsedWithin(uint actionId, float seconds)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		foreach (var record in DataCenter.RecordActions)
 		{
 			if ((now - record.UsedTime).TotalSeconds >= seconds)
@@ -396,7 +396,7 @@ public partial class CustomRotation
 	private static bool Record(string scope, string rule, bool held, string why)
 	{
 		var name = $"{rule} ({scope})";
-		DataCenter.DefenseHolds[name] = new(name, held, held ? string.Empty : why, DateTime.Now);
+		DataCenter.DefenseHolds[name] = new(name, held, held ? string.Empty : why, DateTime.UtcNow);
 		return held;
 	}
 

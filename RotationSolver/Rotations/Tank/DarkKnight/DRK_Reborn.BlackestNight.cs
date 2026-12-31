@@ -55,7 +55,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		base.UpdateInfo();
 		var on = Player != null && Player.HasStatus(true, StatusHelper.FullAbsorbRewardStatus);
 		var lasts = DefensiveValues.DurationOf(TheBlackestNightPvE.ID);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (on && !_barrierOnSelf)
 		{
 			_darkArtsBeforeBarrier = HasDarkArts;

@@ -25,7 +25,7 @@ internal static class HealFromOthers
 	// taken by a hit at the same moment; kept, a later rise by another heal would pass for it (A1548).
 	private readonly record struct Held(uint Expected, uint Lowest, DateTime At)
 	{
-		public bool Lost => (DateTime.Now - At).TotalSeconds > DataCenter.DefaultGCDTotal;
+		public bool Lost => (DateTime.UtcNow - At).TotalSeconds > DataCenter.DefaultGCDTotal;
 	}
 
 	private static readonly Dictionary<ulong, Held> _held = [];
@@ -50,11 +50,11 @@ internal static class HealFromOthers
 		{
 			// A second heal before the first showed: both rise from the lowest health, together at most to the maximum.
 			var lowest = Math.Min(held.Lowest, hp);
-			_held[id] = new Held(Math.Min(held.Expected + expected, max > lowest ? max - lowest : 0u), lowest, DateTime.Now);
+			_held[id] = new Held(Math.Min(held.Expected + expected, max > lowest ? max - lowest : 0u), lowest, DateTime.UtcNow);
 		}
 		else
 		{
-			_held[id] = new Held(expected, hp, DateTime.Now);
+			_held[id] = new Held(expected, hp, DateTime.UtcNow);
 		}
 	}
 
@@ -182,7 +182,7 @@ internal static class HealFromOthers
 
 	private static void Land(ulong id, uint amount)
 	{
-		_landed[id] = (DateTime.Now, LandedTotal(id) + amount);
+		_landed[id] = (DateTime.UtcNow, LandedTotal(id) + amount);
 	}
 
 	/// <summary>Forgets every held and landed heal: at the end of a fight and on a change of area.</summary>

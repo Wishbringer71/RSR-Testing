@@ -35,7 +35,7 @@ internal static class GcdIdleWatch
 	/// <summary>Once per frame after the rotation chose: <paramref name="nextGcd"/> is its GCD, if any.</summary>
 	internal static void Frame(IBaseAction? nextGcd)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var delta = _lastFrame == DateTime.MinValue ? 0f : (float)(now - _lastFrame).TotalSeconds;
 		_lastFrame = now;
 

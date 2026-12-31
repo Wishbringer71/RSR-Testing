@@ -449,7 +449,7 @@ public static partial class ObjectHelper
 			}
 		}
 
-		if (startTime == DateTime.MinValue || (DateTime.Now - startTime) < CheckSpan)
+		if (startTime == DateTime.MinValue || (DateTime.UtcNow - startTime) < CheckSpan)
 		{
 			return float.NaN;
 		}
@@ -474,7 +474,7 @@ public static partial class ObjectHelper
 			return float.NaN;
 		}
 
-		var elapsedTime = (float)(DateTime.Now - startTime).TotalSeconds;
+		var elapsedTime = (float)(DateTime.UtcNow - startTime).TotalSeconds;
 		var whole = elapsedTime / hpRatioDifference;
 		remaining = whole * currentHealthRatio;
 		return whole;
@@ -526,7 +526,7 @@ public static partial class ObjectHelper
 		if (battleChara == null
 			|| !_ttkForecast.TryGetValue(battleChara.GameObjectId, out var last)
 			|| float.IsNaN(last.Ttk)
-			|| DateTime.Now - last.At > ForecastFreshness)
+			|| DateTime.UtcNow - last.At > ForecastFreshness)
 		{
 			return float.NaN;
 		}
@@ -534,7 +534,7 @@ public static partial class ObjectHelper
 		// Filed once per history sample, so up to a second old: counted from now, not from when it was filed (A523).
 		var bias = battleChara.GetTtkBias();
 		var filed = bias > 0f ? last.Ttk / bias : last.Ttk;
-		return Math.Max(0f, filed - (float)(DateTime.Now - last.At).TotalSeconds);
+		return Math.Max(0f, filed - (float)(DateTime.UtcNow - last.At).TotalSeconds);
 	}
 
 	/// <summary>

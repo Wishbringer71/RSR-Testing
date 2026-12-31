@@ -60,7 +60,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			return false;
 		}
 
-		var dispatchTime = DateTime.Now;
+		var dispatchTime = DateTime.UtcNow;
 		var dispatchedId = (ActionID)action.AdjustedID;
 		if (!action.Use())
 		{

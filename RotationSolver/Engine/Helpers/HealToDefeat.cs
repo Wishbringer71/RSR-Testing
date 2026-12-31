@@ -161,7 +161,7 @@ internal static class HealToDefeat
 			_figures[id] = figure;
 			if (_waveFigures == 0)
 			{
-				_waveStart = DateTime.Now;
+				_waveStart = DateTime.UtcNow;
 			}
 
 			_waveFigures++;
@@ -174,7 +174,7 @@ internal static class HealToDefeat
 		figure.MaxHp = chara.MaxHp;
 		if (chara.IsCasting)
 		{
-			figure.CastEnds = DateTime.Now.AddSeconds(Math.Max(0f, chara.TotalCastTime - chara.CurrentCastTime));
+			figure.CastEnds = DateTime.UtcNow.AddSeconds(Math.Max(0f, chara.TotalCastTime - chara.CurrentCastTime));
 		}
 
 		list.Add(chara);
@@ -273,7 +273,7 @@ internal static class HealToDefeat
 		}
 
 		List<string>? unhealed = null;
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		foreach (var id in gone)
 		{
 			var figure = _figures[id];
@@ -293,7 +293,7 @@ internal static class HealToDefeat
 
 		if (_figures.Count == 0 && _waveFigures > 0)
 		{
-			DefenseTrace.Line($"figures only healing defeats: {_waveFigures} gone after {(DateTime.Now - _waveStart).TotalSeconds:F1} s, "
+			DefenseTrace.Line($"figures only healing defeats: {_waveFigures} gone after {(DateTime.UtcNow - _waveStart).TotalSeconds:F1} s, "
 				+ $"{_waveHeals} heal(s) of yours on them, "
 				+ (unhealed == null ? "none outlived its cast" : $"outlived its cast, unhealed: {string.Join(", ", unhealed)}"));
 			ResetWave();
@@ -332,7 +332,7 @@ internal static class HealToDefeat
 		}
 
 		// The first heal was under way for a GCD before it landed, so the healing began that long before the first gain.
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (gained > 0 && _waveFirstGain == default)
 		{
 			_waveFirstGain = now;

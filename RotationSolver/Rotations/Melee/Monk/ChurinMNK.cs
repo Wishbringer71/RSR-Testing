@@ -255,7 +255,7 @@ public sealed class ChurinMNK : MonkRotation
 		ImGui.TableSetColumnIndex(0);
 		ImGui.TextUnformatted("Rotation Snapshot");
 		ImGui.TableSetColumnIndex(1);
-		ImGui.TextDisabled($"Updated: {DateTime.Now:T}");
+		ImGui.TextDisabled($"Updated: {LocalClock.Now:T}");
 
 		ImGui.TableNextRow();
 		ImGui.TableSetColumnIndex(0);

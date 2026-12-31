@@ -688,6 +688,33 @@ das leistet Upstreams Fassung (ab85a41d0, 30.11.2026) ohne Fork-Zeile (A998).
 - *Threads, Hooks beim Entladen, Arithmetik mit Startwerten:* ohne Befund (WarmUp-Thread in `try`, Abbruch über Token;
   jeder Hook wird beim Entladen freigegeben; `AddMargins` war die einzige ungeprüfte Rechnung mit einem Startwert).
 
+### Uhren: Dauern in Weltzeit, Anzeigen in Ortszeit
+
+*Anforderung:* Eine Dauer im Kampf hängt nicht daran, was Windows mit der Ortszeit tut. *Gegen:* die Umstellung auf Winterzeit
+um 3 Uhr (Ortszeit springt eine Stunde zurück) und auf Sommerzeit um 2 Uhr (eine Stunde vor). *Für:* jeden, der in
+diesen Nächten spielt. *Schaden ohne sie:* Nach dem Rücksprung gilt jede Sperre und jedes „gerade benutzt“ bis zu eine
+Stunde zu lange – eine zurückgehaltene Abwehr oder Heilung bleibt zurückgehalten –, nach dem Vorsprung ist jede Frist
+sofort um.
+
+*Was gilt (A1675):*
+- Jede Frist und jede Dauer rechnet mit `DateTime.UtcNow`. Sie springt an keiner Zeitumstellung.
+- Was jemand liest – Uhrzeit in Fenstern und Protokollen, Dateinamen –, kommt aus `LocalClock.Now`. Kein Vergleich nutzt sie.
+- `DateTime.Now`, `DateTime.Today` und `DateTimeOffset.Now` sperrt der Build (`BannedSymbols.txt`). Eine Mischung wäre
+  ganzjährig um ein bis zwei Stunden falsch; bringt ein Sync eine neue Stelle mit Ortszeit, bricht der Build genau dort.
+- BossMods verbotene Flächen tragen ihre Aktivierung auf BossMods eigener Uhr: Ortszeit beim Laden plus Leistungszähler
+  (`WorldStateGameSync`, 078172423). RSR liest dieselbe Uhr (`WorldState.CurrentTime`) statt der laufenden Ortszeit; ist
+  sie nicht lesbar, gilt `LocalClock.Now`, das bis zur nächsten Umstellung dasselbe zeigt.
+- Zeiten, die Basisklassen abgeleiteten Rotationen geben (`LastNextGCDChange`, `ActionRec.UsedTime`, `NextAct.DeadTime`),
+  sind Weltzeit; `CHANGELOG.md` nennt es.
+
+*Verworfen:* (0) warten, bis Upstream umstellt – seine Stellen sind wenige Dutzend, und der Fehler bliebe bis dahin; (B) eine eigene Uhr aus dem
+Leistungszähler – sie überstünde auch eine von Hand verstellte Uhr, aber jede neue Stelle müsste sie kennen, und `UtcNow` kennt jeder. *Preis:* Jede
+umgestellte Zeile in Upstreams Dateien kann einen Merge berühren.
+*Falsifikation:* (1) *Kein Defekt:* `DateTime.Now` liefert die Ortszeit ohne Versatz; die Differenz zweier Werte über die
+Umstellung enthält die Stunde. (2) *Option falsch, eine Stelle bleibt übersehen:* Der Compiler zählt sie, nicht die Suche. Von außen kommen nur
+BossMods Aktivierung (oben), der Stempel seiner Einstellungen (nur auf Gleichheit geprüft) und `Framework.LastUpdate` (ebenso). (3) *Ausgeliefert, und
+nichts ändert sich:* an jedem anderen Tag gewollt.
+
 ### Schreiben von Dateien: verweigert ist kein Fehler
 
 *Lage:* RSR schreibt eine Datei zuerst neben die alte und legt sie dann darüber. Hält ein anderes Programm die alte oder

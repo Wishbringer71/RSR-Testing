@@ -11,7 +11,7 @@ public partial class CustomRotation
 	{
 		var target = (act as IBaseAction)?.Target.Target;
 		var key = (act?.ID ?? 0u, target?.GameObjectId ?? 0ul);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		_downtimeHealAsked = ((act as IBaseAction)?.AdjustedID ?? key.Item1, key.Item2, now);
 		if (key != _downtimeHealTraced || (now - _downtimeHealTracedAt).TotalSeconds >= DataCenter.DefaultGCDTotal)
 		{
@@ -35,7 +35,7 @@ public partial class CustomRotation
 	/// </summary>
 	internal static bool IsDowntimeHeal(uint castActionId, ulong target)
 		=> _downtimeHealAsked.Action == castActionId && _downtimeHealAsked.Target == target
-			&& (DateTime.Now - _downtimeHealAsked.At).TotalSeconds < DataCenter.DefaultGCDTotal;
+			&& (DateTime.UtcNow - _downtimeHealAsked.At).TotalSeconds < DataCenter.DefaultGCDTotal;
 
 	private static (uint Action, ulong Target) _forecastHealTraced;
 	private static DateTime _forecastHealTracedAt;
@@ -74,7 +74,7 @@ public partial class CustomRotation
 		}
 
 		var key = (act?.ID ?? 0u, area ? 0ul : target!.GameObjectId);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (key == _forecastHealTraced && (now - _forecastHealTracedAt).TotalSeconds < DataCenter.DefaultGCDTotal)
 		{
 			return act;
@@ -154,7 +154,7 @@ public partial class CustomRotation
 	{
 		var target = (act as IBaseAction)?.Target.Target;
 		var key = (act?.ID ?? 0u, target?.GameObjectId ?? 0ul);
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (key == _criticalHealTraced && (now - _criticalHealTracedAt).TotalSeconds < DataCenter.DefaultGCDTotal)
 		{
 			return;
@@ -405,7 +405,7 @@ public partial class CustomRotation
 	// for the member, not his name.
 	private static void TraceHotAgainstDot(IBaseAction action, IBattleChara? target)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var targetId = target?.GameObjectId ?? 0;
 		if (_hotAgainstDotTraced.Action == action.ID && _hotAgainstDotTraced.Target == targetId
 			&& (now - _hotAgainstDotTraced.At).TotalSeconds < DataCenter.DefaultGCDTotal)

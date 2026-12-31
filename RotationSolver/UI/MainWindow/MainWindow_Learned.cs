@@ -30,7 +30,7 @@ public partial class MainWindow
 	private static void DrawListLearned()
 	{
 		// Rebuilt from copies of the stores at most once a second, and only while this section is drawn.
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (_learnedTabs == null || (now - _learnedBuilt).TotalSeconds >= 1)
 		{
 			_learnedTabs = BuildLearnedTabs();

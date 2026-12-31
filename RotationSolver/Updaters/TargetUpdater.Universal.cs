@@ -60,7 +60,7 @@ internal static partial class TargetUpdater
 
 		if (!_provokeTurns.TryGetValue(enemy.GameObjectId, out var turn) || turn.Member != member.GameObjectId)
 		{
-			turn = (member.GameObjectId, DateTime.Now);
+			turn = (member.GameObjectId, DateTime.UtcNow);
 			_provokeTurns[enemy.GameObjectId] = turn;
 		}
 

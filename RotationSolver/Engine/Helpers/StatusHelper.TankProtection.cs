@@ -48,7 +48,7 @@ public static partial class StatusHelper
 			return false;
 		}
 
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var remaining = battleChara.StatusTime(false, StatusID.WalkingDead);
 		var ratio = battleChara.GetHealthRatio();
 

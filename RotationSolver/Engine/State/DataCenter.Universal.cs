@@ -228,7 +228,7 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static float ClosingSpeed(IBattleChara target)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var distance = target.DistanceToPlayer();
 		var since = (float)(now - _closingLastRead).TotalSeconds;
 		if (target.GameObjectId != _closingTargetId || since > DefaultGCDTotal)
@@ -994,7 +994,7 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static void NoteBmrRaidwide(float raidwideIn)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var frame = Svc.Framework.UpdateDelta;
 		var previousRead = _bmrRaidwideReadAt;
 		var previousFrame = _bmrRaidwideReadFrame;

@@ -133,7 +133,7 @@ internal static partial class DataCenter
 
 	private static bool ReadKeptChannel()
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		var kept = false;
 		for (var i = 0; i < KeptChannels.Length; i++)
 		{

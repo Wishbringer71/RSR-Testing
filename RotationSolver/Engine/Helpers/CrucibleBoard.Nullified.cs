@@ -49,7 +49,7 @@ internal static partial class CrucibleBoard
 
 	private static void AddFightHit(float amount, HitKind kind, bool blocked, byte aspect)
 	{
-		var now = DateTime.Now;
+		var now = DateTime.UtcNow;
 		if (_fightHits.Count == 0)
 		{
 			_fightFirstHit = now;

@@ -682,7 +682,7 @@ public partial class BlueMageRotation
 			{
 				_carnivaleWrite = (-1, 0, DateTime.MinValue);
 			}
-			else if ((DateTime.Now - _carnivaleWrite.At).TotalSeconds < DataCenter.DefaultGCDTotal)
+			else if ((DateTime.UtcNow - _carnivaleWrite.At).TotalSeconds < DataCenter.DefaultGCDTotal)
 			{
 				return;
 			}
@@ -726,7 +726,7 @@ public partial class BlueMageRotation
 
 		var old = slots[slot];
 		manager->AssignBlueMageActionToSlot(slot, spell);
-		_carnivaleWrite = (slot, spell, DateTime.Now);
+		_carnivaleWrite = (slot, spell, DateTime.UtcNow);
 		DefenseTrace.Line($"carnivale set: stage {CarnivaleStage}, slot {slot + 1} #{old} -> {SpellName(spell, 0)} #{spell} (on the player's click)");
 		if (_carnivaleQueue.Count == 0)
 		{

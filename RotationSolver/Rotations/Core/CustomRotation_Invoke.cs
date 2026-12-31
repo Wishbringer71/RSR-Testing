@@ -66,7 +66,7 @@ public partial class CustomRotation
 				if (gcdId != _lastNextGCDId)
 				{
 					_lastNextGCDId = gcdId;
-					_lastNextGCDChange = DateTime.Now;
+					_lastNextGCDChange = DateTime.UtcNow;
 				}
 			}
 			catch

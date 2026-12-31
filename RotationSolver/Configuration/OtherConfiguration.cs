@@ -887,7 +887,7 @@ internal sealed partial class OtherConfiguration
 				: failed ? $"file unreadable, {aside}, no readable backup"
 				: $"{read} {noun} " + (revision != null ? "in the file" : "from file")
 					+ (pruned > 0 ? $", {pruned} left out by the table's own rule (invalid, above a whole max HP, or learned under an older rule)" : string.Empty);
-			report($"{(failed ? "LOAD FAILED" : "loaded")} {DateTime.Now:HH:mm:ss}: {file}"
+			report($"{(failed ? "LOAD FAILED" : "loaded")} {LocalClock.Now:HH:mm:ss}: {file}"
 				+ (revision != null ? $"; the readers see {value.Count} {noun} from the revisions"
 					: (failed && !fromBackup) || !existed ? ", started empty" : string.Empty));
 		}
@@ -1474,7 +1474,7 @@ internal sealed partial class OtherConfiguration
 	{
 		if (!WasLoaded(name))
 		{
-			report($"NOT SAVED {DateTime.Now:HH:mm:ss}: the table was never loaded this session, file left as it is");
+			report($"NOT SAVED {LocalClock.Now:HH:mm:ss}: the table was never loaded this session, file left as it is");
 			return;
 		}
 
@@ -1492,7 +1492,7 @@ internal sealed partial class OtherConfiguration
 				// A file that is there but cannot be read now - locked by another program, or broken -
 				// is not overwritten by a save that could not merge with it. The reading stays in
 				// memory and goes out with the next save.
-				report($"NOT SAVED {DateTime.Now:HH:mm:ss}: the file could not be read to merge with, left as it is - see the log");
+				report($"NOT SAVED {LocalClock.Now:HH:mm:ss}: the file could not be read to merge with, left as it is - see the log");
 				return;
 			}
 
@@ -1531,10 +1531,10 @@ internal sealed partial class OtherConfiguration
 			}
 
 			report(ok && readBack == snapshot.Count
-				? $"saved {DateTime.Now:HH:mm:ss}: {snapshot.Count} {noun} written and read back"
+				? $"saved {LocalClock.Now:HH:mm:ss}: {snapshot.Count} {noun} written and read back"
 				: !ok
-					? $"SAVE FAILED {DateTime.Now:HH:mm:ss}: {snapshot.Count} in memory, file unchanged - see the log"
-					: $"SAVE MISMATCH {DateTime.Now:HH:mm:ss}: {snapshot.Count} written, {readBack} read back");
+					? $"SAVE FAILED {LocalClock.Now:HH:mm:ss}: {snapshot.Count} in memory, file unchanged - see the log"
+					: $"SAVE MISMATCH {LocalClock.Now:HH:mm:ss}: {snapshot.Count} written, {readBack} read back");
 		}
 	}
 
