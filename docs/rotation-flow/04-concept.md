@@ -189,8 +189,8 @@ den Slots zu.
 13 wortgleiche Kopien (gezählt am 20.08.2026) von
 `(HasSwift || IsLastAction(SwiftcastPvE)) && SwiftLogic && MergedStatus.HasFlag(AutoStatus.Raise)` in vier Dateien →
 eine private Eigenschaft `SwiftRaisePending` je Heilerdatei (ae51e6c3); wo sie gelesen wird, steht in Konzept 02,
-„Heiler (WHM · AST · SGE · SCH)“. Sie liegt nicht auf `CustomRotation`: Sie liest `SwiftLogic`, eine Option jeder
-Heilerrotation, und eine zentrale Fassung müsste diese Option mitziehen. Die Option ist als Name in der gespeicherten
+„Heiler (WHM · AST · SGE · SCH)“. Was sie fragt, liegt auf `CustomRotation` (`RunningSwiftKeptForRaise`); je Datei bleibt nur
+die Verknüpfung mit `SwiftLogic`, einer Option jeder Heilerrotation, die eine zentrale Fassung mitziehen müsste. Die Option ist als Name in der gespeicherten
 Konfiguration ein Vertrag.
 
 ### B3 · Tanks — Reprisal-Platzierung · umgesetzt

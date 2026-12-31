@@ -13,9 +13,8 @@ internal readonly record struct AnnouncedHitOnPlayer(string Name, float LandsIn)
 /// </summary>
 /// <remarks>
 /// <para>The protection ends with the first action the player begins - a cast at its start, an instant, an item, the mount
-/// (measured in 208 windows over ten days of logs) - so it is worth something only against hits that land before he
-/// acts. In 31 of those windows an enemy action reached the bearer while it lasted, 24 of them announced by a cast of the
-/// same action.</para>
+/// - so it is worth something only against hits that land before he acts. Measured in 896 windows of 29 fight logs: an enemy
+/// action reached the bearer in 133 while it lasted, 98 of them announced by a cast of the same action.</para>
 ///
 /// <para>Detection only: no option, no threshold. Whether the protection is spent is the dispatch's decision.</para>
 /// </remarks>
@@ -55,12 +54,14 @@ internal static class RaiseProtection
 
 		if (Service.Config.UseBmrTimeline)
 		{
-			if (RaidwideHitsPlayer && DataCenter.BMRNextRaidwideIn <= remaining)
+			// No prediction reads as float.MaxValue, and so does the remaining time in the frames the status was only just
+			// taken from the action effect: that is no hit within it (A1631).
+			if (RaidwideHitsPlayer && DataCenter.BMRNextRaidwideIn is < float.MaxValue and var raidwide && raidwide <= remaining)
 			{
 				return new("a BossModReborn raidwide", DataCenter.BMRNextRaidwideIn);
 			}
 
-			if (TankbusterHitsPlayer && DataCenter.BMRNextTankbusterIn <= remaining)
+			if (TankbusterHitsPlayer && DataCenter.BMRNextTankbusterIn is < float.MaxValue and var tankbuster && tankbuster <= remaining)
 			{
 				return new("a BossModReborn tankbuster", DataCenter.BMRNextTankbusterIn);
 			}

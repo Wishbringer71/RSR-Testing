@@ -21,12 +21,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	protected override bool BurstMedicineWindow => HasPresenceOfMind || (!Presses(PresenceOfMindPvE) && GroupBurstWindow);
 
-	/// <summary>A raise is pending with Swiftcast up for it, so no GCD method spends the cast - only while the raise takes
-	/// the running Swiftcast; otherwise the next spell spends it, and it does not run out unused (A504). An instant heal
-	/// for a member about to die leaves it to the raise and goes (A1610).</summary>
-	private bool SwiftRaisePending =>
-		(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) && SwiftLogic && MergedStatus.HasFlag(AutoStatus.Raise)
-		&& RunningSwiftGoesToRaise && !IBaseAction.InstantHealOnly;
+	/// <summary>No GCD method spends the Swiftcast kept for a raise, while the option for it is on.</summary>
+	private bool SwiftRaisePending => SwiftLogic && RunningSwiftKeptForRaise;
 
 	/// <summary>The target falls before Presence of Mind is back, so no window comes that Afflatus Misery could wait for
 	/// (concept 01, "Afflatus Misery am Ende eines Kampfs", A1298). False while no time to kill is measured.</summary>

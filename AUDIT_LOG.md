@@ -44729,6 +44729,44 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* In `DefenseTrace.log` steht vor dem zweiten Einschlag eines Tankbusters, der beim ersten mindestens 25 % brachte, „the barrier goes beside the plan“, und danach „The Blackest Night on you broke“; folgt dort „ran out unbroken“ häufiger als jedes dritte Mal, trägt die Annahme nicht. Im Pull steht „ran out unbroken“ seltener als in der Hälfte der Zeilen mit „pack stunned for 0.0 s“.
 *Prüfgrad:* Messung an Mitschnitten, Quelltext, Compile; im Spiel nicht beobachtet.
 
+### A1628 · Wiederbelebung: Spontaneität im Laufen, Abwehr-GCD, Umfang der Reihenfolge (31.12.2026)
+
+*Anlass:* offener Punkt im TODO zu Konzept 11 (Umfang hinter der Heilung, Abwehr-GCD, spätes Webfenster); beim Lesen des Codes dazu gefunden: das Laufen.
+*Defekt:* Vor dem Druck auf Spontaneität fragte RSR die Wiederbelebung mit ihrer Wirkzeit. Im Laufen, unter Rückstoß, an BossMods Wirkzeitgrenze und vor einer Fläche, die innerhalb der 8 s landet, scheiterte die Frage, und Spontaneität blieb liegen, obwohl die Wiederbelebung danach sofort wirkt. Konzept 11 behauptete das Gegenteil (C306). Upstream hat dieselbe Bauart.
+*Messung* (29 ACT-Mitschnitte, Spontaneität mit folgender Wiederbelebung): unter RSR 2 von 189 im Laufen gedrückt, andere Wiederbeleber 63 von 352. Bis 0,5 s Laufen zwischen Tod und Druck Median 1,4 s (101 Fälle), ab 1 s Laufen 9,6 s (45 Fälle); darin steckt auch der Weg in die Reichweite.
+*Umgesetzt:* `RaiseThatGoes` fragt die Wiederbelebung, die der Verteiler nähme – des Inhalts oder der Rotation –, als liefe Spontaneität schon (`IBaseAction.AsWithSwiftcast`); Fähigkeitenpfad und GCD-Pfad stellen dieselbe Frage. Die vier Prädikate der Heiler sind eines in der Basisklasse (`RunningSwiftKeptForRaise`); beim Astrologen gilt es jetzt auch für die Abwehr-GCDs, und die Sperre fällt, sobald die Wiederbelebung nicht hinausginge. Umfang und Preis des späten Webfensters stehen im Konzept.
+*Zweiter Defekt, durch die unabhängige Prüfung gefunden (hoch):* Zwischen verketteten Heilzaubern von 2 s Wirkzeit öffnet sich kein Webfenster, und die Frage im GCD-Pfad stand mit der Vorgabe hinter Heilung und Abwehr; solange ein Lebender unter der Heilschwelle stand, blieb Spontaneität liegen. Mein Konzept behauptete, sie gehe dort jeder Heilung vor außer der, die ein Leben rettet. Jetzt fragt der GCD-Pfad vor dem Heilblock, hinter der Heilung der kritischen Klasse (`SwiftcastBeforeGcd`). Messung (159 eigene Wiederbelebungen): 146 ohne solchen Zauber zwischen Tod und Druck, Median 3,0 s; 13 mit, davon 10 mit einem (10,5 s).
+*Übrige Befunde:* mittel, übernommen: `DropCaredFor` stellte auch den einzigen Tank zurück (→ A1630). Mittel, als Preis im Konzept: Abwehr ohne Wirkzeit wartet mit, weil der Text der Option nur die Wiederbelebung zulässt; Spontaneität im Laufen, danach außer Reichweite, geht an den nächsten Zauber. Niedrig, nicht geändert: `RaiseProtection.FirstWithin` zählt in den wenigen Bildern ohne Restzeit jede BossMod-Vorhersage als Treffer im Fenster, das hält den Schutz nur diese Bilder länger; Lost Cure und Lost Stoneskin (Bozja, 2 s) verbrauchen eine laufende Spontaneität. Die Berichtigungen hat kein unabhängiger Prüfer gesehen.
+*Verworfen:* nur die Bewegungsprüfung überspringen (Rückstoß, Wirkzeitgrenze und ankommende Fläche blieben); Heil- oder Abwehrfähigkeit vor Spontaneität (der Tote wartete einen ganzen GCD).
+*Vorhersage:* In einem ACT-Mitschnitt mit diesem Build drückt RSR Spontaneität vor einer Wiederbelebung auch im Laufen (über 2 Yalm je Sekunde davor und danach) in mehr als 5 % der Fälle; bleiben es höchstens 2 von 189, wirkt die Regel nicht.
+*Prüfgrad:* Messung an Mitschnitten, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1629 · Rücklagen für die Wiederbelebung: allein keine, Mana und Phönixfeder gemessen (31.12.2026)
+
+*Anlass:* offener Punkt im TODO zu Konzept 11.
+*Umgesetzt:* `DataCenter.SomeoneToRaise` entscheidet für Swiftcast und Mana gemeinsam, ob jemand da ist, den er aufheben könnte; allein geht beides in den Schaden. Der Text der Option „Use Swiftcast for damage“ (Rotmagier) nennt es, in allen Übersetzungen.
+*Gemessen, Regel bleibt:* Phönixfeder: 364 Aufstände von Wiederbelebern, 2400 MP nach 3,0 s im Median, meist binnen 9 s; die Feder wirkt 8 s. Manarücklage: Tod eines anderen Mitglieds binnen 6 s in 10,6 % der Proben unter 2400 MP, 13,1 % zwischen 2400 und 2800, 5,3 % über 7000; knappes Mana ist selbst das Maß der Wahrscheinlichkeit, und die Rücklage bindet in rund 0,4 % der Kampfzeit.
+*Prüfgrad:* Messung an 29 Mitschnitten, Quelltext, Compile.
+
+### A1630 · Wiederbelebung: Rotmagier mit Swiftcast, Zurückhalten im Burst, versorgter Toter zuletzt (31.12.2026)
+
+*Anlass:* offener Punkt im TODO zu Konzept 11.
+*Defekte:* (1) Verraise verlangte Dualcast; RSR hielt Swiftcast dafür zurück und drückte ihn nie, und mit „Raise with Swiftcast or Dualcast“ aus wirkte der Rotmagier Verraise entgegen dem Text von „Hard-cast raise“ nie hart. (2) Hielt die Rotation die Wiederbelebung für ihren Burst zurück („Prevent raising during burst combos“ an, „Raise while in solar bahamut“ aus), fiel Swiftcast trotzdem. (3) Mit laufendem Swiftcast ging die Wiederbelebung auch an einen Toten, den ein anderer schon aufhebt, während daneben ein unversorgter lag.
+*Messung* (andere Rotmagier in 29 Mitschnitten): 68 Verraise unter Dualcast, Median 8,6 s nach dem Tod; 19 unter Swiftcast, 6,6 s; 2 unter beiden; 1 ohne, 34,9 s.
+*Umgesetzt:* Verraise nimmt jeden Sofortzauber-Status; seine Restzeit zählt ohne die 10 s Wirkzeit (`NeededStatusMargin`). `RaiseThatGoes` fragt die Wiederbelebung der Rotation. `TargetUpdater.DropCaredFor` stellt versorgte Tote zurück, solange ein unversorgter Kandidat ist; nicht den Tank, ohne den in der Gruppe keiner den Gegner hält. Die Voreinstellungen der beiden Schalter bleiben: sofort beleben.
+*Vorhersage:* In einem Mitschnitt mit ihm als Rotmagier steht vor Verraise ohne laufenden Dualcast Swiftcast.
+*Prüfgrad:* Messung an Mitschnitten, Quelltext, Compile; im Spiel nicht beobachtet.
+
+### A1631 · Schutz nach der Wiederbelebung: Rate je Schutzzeit, Spuren, fehlende Vorhersage (31.12.2026)
+
+*Anlass:* offener Punkt im TODO zu Konzept 11.
+*Messung:* 896 Fenster aus 29 Mitschnitten, davon 272 ganz abgelaufen, 624 früh beendet; 2596 s geschützt, 1883 s ungeschützter Rest. Unangekündigte Treffer im Schutz 35, angekündigte 98. Im Rest der früh beendeten: unangekündigt 21 von 624 (3,4 %), angekündigt 51; tödlich unangekündigt 2 (0,3 %). Die frühere Zählung 7 von 208 mischte volle und früh beendete Fenster.
+*Spuren* (6. bis 16.12.2026): elfmal aufgegeben, siebenmal für ein Mitglied in der kritischen Klasse (viermal ihn selbst), viermal vor einem angekündigten Treffer danach; einmal starb er 3 s nach dem Heiltrank. Fünfmal gehalten.
+*Defekt:* Eine der gehaltenen Zeilen nannte einen Raidwide in 3,4E38 s: Restzeit des Status und fehlende BossMod-Vorhersage lesen beide als `float.MaxValue`, und der Vergleich nahm das als Treffer im Fenster. `RaiseProtection.FirstWithin` nimmt eine fehlende Vorhersage nicht mehr als Treffer.
+*Ergebnis:* Die Regel (A539) trägt; Zahlen in Konzept und Kommentar ersetzt.
+*Vorhersage:* In `DefenseTrace.log` steht keine Zeile „raise protection kept“ mit einer BossMod-Vorhersage in 34028… s.
+*Prüfgrad:* Messung an Mitschnitten und Spuren, Quelltext, Compile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -45189,3 +45227,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C303 | Benediktion wäre beim Tod des Tanks am 13.12.2026 nur bis etwa 53,43 rechtzeitig gewesen; ob der Heiler weben konnte, ist unbelegt (A1099, Konzept 07) | Widerrufen in A1588: Der Schaden wurde 0,49 s nach der Trefferzeile abgezogen, 0,27 s nach der Heilung des um 53,65 gedrückten Tetragrammaton; eine Benediktion in diesem Moment hätte den Tank gehalten | A1588 |
 | C304 | A1598 und Konzept 24, „Speicher“ (Stand 0082529d2): Der Speicher der Fensterschriften „wächst nicht mit der Spielzeit; es ist ein Sockel, kein Leck“ | Widerrufen in A1600: nur am Quelltext hergeleitet, nicht gemessen; Upstream nennt die Stelle ein Leck und berichtet von steigendem Verbrauch. Damit entfällt das zweite Argument gegen RSR als Ursache des Einfrierens; das erste (so seit dem 14.12.2026) bleibt. |
 | C305 | Die Arznei gewinnt an früherer Stelle der Kette nichts, was zählt: 30 s decken das 20-s-Fenster auch einige Einwebungen später (A497) | Widerrufen in A1625: Sie decken nur den Rest des Fensters; die GCDs davor bleiben ohne Tinktur, und die Zeit am Ende liegt außerhalb der Verstärker. |
+| C306 | Bewegung spielt für die Wiederbelebung mit Spontaneität keine Rolle; Verraise geht mit zurückgelegtem Swiftcast auch im Laufen (Konzept 11) | Widerrufen in A1628 und A1630: RSR fragte die Wiederbelebung vor dem Druck mit ihrer Wirkzeit, und die Frage scheiterte im Laufen; Verraise verlangte Dualcast. |

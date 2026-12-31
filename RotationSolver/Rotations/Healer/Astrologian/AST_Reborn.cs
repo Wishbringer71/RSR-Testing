@@ -514,6 +514,11 @@ public sealed partial class AST_Reborn : AstrologianRotation
 
 	protected override bool DefenseSingleGCD(out IAction? act)
 	{
+		if (SwiftRaisePending)
+		{
+			return base.DefenseSingleGCD(out act);
+		}
+
 		// The same triggers hold the single-target barrier too (an Astrologian special rule), for a target that carries
 		// their effect; it yields when the player or a tank is in the critical class.
 		if ((NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAction(false, NeutralSectPvE)) && AspectedBeneficPvE.CanUse(out act)
@@ -529,6 +534,11 @@ public sealed partial class AST_Reborn : AstrologianRotation
 	[RotationDesc(ActionID.MacrocosmosPvE)]
 	protected override bool DefenseAreaGCD(out IAction? act)
 	{
+		if (SwiftRaisePending)
+		{
+			return base.DefenseAreaGCD(out act);
+		}
+
 		// Astrologian special rule on the universal stretch (concept 08, "Die Abwehrsperren"): after
 		// Macrocosmos or Collective Unconscious the rest waits until that effect runs out, unless the
 		// party is in danger. Formerly the recast less a written-in 30 and 20 s, which matched no

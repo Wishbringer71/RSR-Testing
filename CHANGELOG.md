@@ -15,6 +15,13 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: `SwiftcastKeptForRaise`, `VerraisePvE` and when Swiftcast goes for a raise
+
+`CustomRotation.SwiftcastKeptForRaise` is false, and so `SwiftcastForDamage` true by default, while nobody is with the player
+whom he could raise. `VerraisePvE.CanUse` accepts Swiftcast and every other status that makes a spell instant, not only
+Dualcast. Before it presses Swiftcast for a raise, the base class asks the rotation's own `RaiseGCD` for a raise that would be
+instant: a rotation that returns none there, as in its burst, keeps Swiftcast too.
+
 ### Added to RotationSolver: `CustomRotation.ProtectiveAbility` and `DutyRotation.ProtectiveAbility`
 
 The ability chain asks both behind every flagged heal and defence and ahead of the tincture and `AttackAbility`. A rotation puts

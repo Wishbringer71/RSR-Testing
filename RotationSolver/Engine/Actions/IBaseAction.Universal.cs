@@ -22,6 +22,11 @@ public partial interface IBaseAction : IAction
 	// answers, as it leaves the Swiftcast to the raise (concept 11, "Die Regel", A1610).
 	internal static bool InstantHealOnly { get; set; }
 
+	// Set while the raise path asks whether a raise goes once Swiftcast runs: what keeps only a cast back - walking, a
+	// knockback, a hit that lands first - does not count, and a needed instant-cast status counts as there (concept 11,
+	// "Im Laufen und vor einer Fläche: gefragt wird die sofortige Wiederbelebung", A1628).
+	internal static bool AsWithSwiftcast { get; set; }
+
 	// Set while the way out of a GCD stall asks the rotation's damage GCDs without the rotation's own conditions (ActionCheck,
 	// RotationCheck); every central check stays (concept 03, "Dynamische Rotation", D2, A930).
 	internal static bool IgnoreRotationChecks { get; set; }

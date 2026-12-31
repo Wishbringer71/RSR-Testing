@@ -30,10 +30,6 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 	public override bool CanHealAreaSpell => base.CanHealAreaSpell && GcdHealsAllowed(GCDHeal);
 
-	/// <summary>A raise is pending with Swiftcast up for it, so no GCD method spends the cast - only while the raise takes
-	/// the running Swiftcast; otherwise the next spell spends it, and it does not run out unused (A504). An instant heal
-	/// for a member about to die leaves it to the raise and goes (A1610).</summary>
-	private bool SwiftRaisePending =>
-		(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) && SwiftLogic && MergedStatus.HasFlag(AutoStatus.Raise)
-		&& RunningSwiftGoesToRaise && !IBaseAction.InstantHealOnly;
+	/// <summary>No GCD method spends the Swiftcast kept for a raise, while the option for it is on.</summary>
+	private bool SwiftRaisePending => SwiftLogic && RunningSwiftKeptForRaise;
 }

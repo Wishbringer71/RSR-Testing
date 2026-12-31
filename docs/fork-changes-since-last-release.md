@@ -18,6 +18,25 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **An instant heal goes to a dying member while Swiftcast waits for a raise.** Afflatus Solace and Rapture, Aspected
   Benefic, Eukrasia with its barrier and the Seraphism heals leave Swiftcast running, so the raise follows one GCD later.
   Before, every heal GCD waited for the raise.
+- **Swiftcast goes for a raise while you walk.** RSR asked beforehand whether the raise could be cast, and a cast cannot start
+  on the move, before an area that lands within its 8 s or under BossMod's cast limit; so Swiftcast stayed unused until you
+  stood. In 29 fight logs RSR pressed it on the move in 2 of 189 raises, other players in 63 of 352. The raises of Variant
+  Dungeons and Bozja follow the same rule.
+- **Swiftcast goes for a raise between chained heals.** After a heal with a cast of about 2 s no ability fits before the next
+  GCD, and the raise stood behind every heal: while anyone living was under the heal threshold, the dead player lay there with
+  Swiftcast ready. Swiftcast now goes before the next heal, except one that saves a member about to die.
+- **Red Mage: Swiftcast raises too.** Verraise went only with Dualcast, although Swiftcast was kept for it. Now it goes with
+  either, which brings the dead player up sooner when no Dualcast runs, also on the move. With "Raise with Swiftcast or
+  Dualcast" off, Verraise is hard-cast as "Hard-cast raise" says.
+- **No Swiftcast for a raise your rotation holds back.** With Red Mage's "Prevent raising during burst combos" on or Summoner's
+  "Raise while in solar bahamut" off, Swiftcast went at once and was gone when the burst ended.
+- **Astrologian: barriers wait too while Swiftcast runs for a raise.** Helios Conjunction under Neutral Sect could take it, and
+  every barrier put the raise off by a GCD. All four healers stop waiting once that raise could not go: too far, out of sight, too
+  little MP.
+- **Two dead, one already being raised: yours goes to the other.** With Swiftcast running, RSR could pick the one another
+  player was raising. The only tank of your party still comes first.
+- **Alone, neither Swiftcast nor MP are kept for a raise.** Without another member, and without an alliance "Who to raise"
+  includes, both go into damage.
 - **White Mage: Thin Air for a raise in any weave window where it costs no time.** It went only in the first window after a
   GCD: with Assize already in it, Raise cost 2400 MP; after a spell with a cast time it took the one place Swiftcast needed.
   Now it goes whenever Swiftcast is already out or on cooldown, when both still fit, or when your MP do not pay for this

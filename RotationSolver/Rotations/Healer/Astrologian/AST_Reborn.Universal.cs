@@ -7,12 +7,8 @@ public sealed partial class AST_Reborn : AstrologianRotation
 	// Under Divination, not ahead of it: the party's buff does not wait for the own tincture.
 	protected override bool BurstMedicineWindow => HasDivination || (!Presses(DivinationPvE) && GroupBurstWindow);
 
-	/// <summary>A raise is pending with Swiftcast up for it, so no GCD method spends the cast - only while the raise takes
-	/// the running Swiftcast; otherwise the next spell spends it, and it does not run out unused (A504). An instant heal
-	/// for a member about to die leaves it to the raise and goes (A1610).</summary>
-	private bool SwiftRaisePending =>
-		(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) && SwiftLogic && MergedStatus.HasFlag(AutoStatus.Raise)
-		&& RunningSwiftGoesToRaise && !IBaseAction.InstantHealOnly;
+	/// <summary>No GCD method spends the Swiftcast kept for a raise, while the option for it is on.</summary>
+	private bool SwiftRaisePending => SwiftLogic && RunningSwiftKeptForRaise;
 
 	/// <summary>
 	/// Proactive wall-to-wall sustain: keep Aspected Benefic up on the tank as they commit to a pull.

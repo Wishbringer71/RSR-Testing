@@ -14,7 +14,11 @@ public readonly partial struct ActionBasicInfo
 	/// when the GCD rolls, so the time left on it counts; the cast time is the adjusted one, zero under
 	/// Swiftcast or Dualcast.
 	/// </summary>
-	public readonly float NeededStatusMargin => CastTime + (IsRealGCD ? DataCenter.DefaultGCDRemain : 0f);
+	public readonly float NeededStatusMargin => (NeedsInstantCast ? 0f : CastTime) + (IsRealGCD ? DataCenter.DefaultGCDRemain : 0f);
+
+	// Whether the action needs one of the statuses that take its cast time away (Verraise): with it there is no cast to
+	// outlast, and Swiftcast's 10 s would never cover the 10 s cast (concept 11, A1630).
+	private readonly bool NeedsInstantCast => ReferenceEquals(_action.Setting.StatusNeed, StatusHelper.SwiftcastStatus);
 
 	/// <summary>
 	/// Whether a cast of this action could begin now as far as its cast time decides: the player is not walking without the

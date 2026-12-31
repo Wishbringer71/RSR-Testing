@@ -169,10 +169,11 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Swiftcast is held for this job's raise: the raise and Swiftcast are learned at the current level, and the player
-	/// raises with Swiftcast ("Raise with Swiftcast or Dualcast"). A503: damage comes far more often
+	/// raises with Swiftcast ("Raise with Swiftcast or Dualcast") and has someone to raise. A503: damage comes far more often
 	/// than a raise, so a Swiftcast spent on damage is rarely there when someone dies.
 	/// </summary>
-	protected bool SwiftcastKeptForRaise => Service.Config.RaisePlayerBySwift && Raise is { EnoughLevel: true } && SwiftcastPvE.EnoughLevel;
+	protected bool SwiftcastKeptForRaise => Service.Config.RaisePlayerBySwift && Raise is { EnoughLevel: true } && SwiftcastPvE.EnoughLevel
+		&& DataCenter.SomeoneToRaise;
 
 	/// <summary>
 	/// Whether damage may take Swiftcast: where nothing is held for a raise, or where the player chose it explicitly.
@@ -182,37 +183,68 @@ public partial class CustomRotation
 	protected virtual bool SwiftcastForDamage => !SwiftcastKeptForRaise;
 
 	/// <summary>
-	/// Is a raise waiting, and would it actually go out once the cast time is gone?
-	///
-	/// Both halves matter. Without the pending check Swiftcast would be spent whenever it happens
-	/// to be ready; without the castable check it would be spent on a raise that then fails on MP,
-	/// range or level, and the charge is gone for nothing.
+	/// The raise that would go out now if Swiftcast ran, the content's or the rotation's, whichever the dispatch asks
+	/// first; null when none would. Asked before Swiftcast is spent for it and before a running one is kept for it: a raise
+	/// that fails on MP, range or level, or that the rotation holds back in its burst, takes no Swiftcast (concept 11, "Im
+	/// Laufen und vor einer Fläche: gefragt wird die sofortige Wiederbelebung", A1628, A1630).
 	///
 	/// The target override is not decoration. Raise actions declare no target type of their own -
 	/// they are merely IsFriendly - and their target comes from TargetType.Death, which only the
 	/// GCD path sets. Asking CanUse here without it would search the wrong set, and CanUse assigns
 	/// Target as a side effect, so a stray call would also leave the action pointing somewhere
-	/// else. The previous value is restored rather than cleared, because this runs inside the
-	/// ability dispatcher, which sets overrides of its own around its branches.
+	/// else. The previous values are restored rather than cleared, because this runs inside the
+	/// ability and heal dispatchers, which set overrides of their own around their branches.
 	/// </summary>
-	private bool RaisePendingAndCastable()
+	private IBaseAction? RaiseThatGoes()
 	{
-		if (Raise == null || Raise.Info.CastTime <= 0 || !DataCenter.MergedStatus.HasFlag(AutoStatus.Raise) || HasSwift)
+		if (!DataCenter.MergedStatus.HasFlag(AutoStatus.Raise) || !DataCenter.CanRaise())
 		{
-			return false;
+			return null;
 		}
 
-		var previousOverride = IBaseAction.TargetOverride;
+		var (target, critical, healCheck) = (IBaseAction.TargetOverride, IBaseAction.CriticalHealTargets, IBaseAction.AutoHealCheck);
 		IBaseAction.TargetOverride = TargetType.Death;
+		IBaseAction.CriticalHealTargets = null;
+		IBaseAction.AutoHealCheck = false;
+		IBaseAction.AsWithSwiftcast = true;
 		try
 		{
-			return Raise.CanUse(out _);
+			return (ActiveDutyRotation?.RaiseGCD(out var act) == true || RaiseGCD(out act))
+				&& act is IBaseAction raise && raise.Info.RaiseAction ? raise : null;
 		}
 		finally
 		{
-			IBaseAction.TargetOverride = previousOverride;
+			IBaseAction.AsWithSwiftcast = false;
+			IBaseAction.TargetOverride = target;
+			IBaseAction.CriticalHealTargets = critical;
+			IBaseAction.AutoHealCheck = healCheck;
 		}
 	}
+
+	/// <summary>Whether a raise with a cast time waits that Swiftcast would send out with the next GCD (<see cref="RaiseThatGoes"/>).</summary>
+	private bool RaiseGoes => !HasSwift && RaiseThatGoes() is { Info.CastTime: > 0 };
+
+	/// <summary>
+	/// Swiftcast for a waiting raise, named by the GCD path only once no ability fits before the GCD any more (concept 11,
+	/// "Im späten Webfenster, nicht im ersten"): named earlier, it would be the next GCD for every ability that reads it, and
+	/// go in the first weave window instead of the late one kept for it. Upstream names it from the death on, having no such
+	/// window.
+	/// </summary>
+	private bool SwiftcastBeforeGcd(out IAction? act)
+	{
+		act = null;
+		return Service.Config.RaisePlayerBySwift && !SwiftcastPvE.Cooldown.IsCoolingDown && WeaponRemain <= ActionHelper.AbilityClipWindow
+			&& RaiseGoes && SwiftcastPvE.CanUse(out act);
+	}
+
+	/// <summary>
+	/// Whether a running Swiftcast is kept for a raise that would go now, so no heal, defence or damage GCD spends it - only
+	/// while the raise takes it; otherwise the next spell spends it, and it does not run out unused (A504). An instant heal for
+	/// a member about to die leaves it to the raise and goes (A1610). The healers' rotations join it with their option
+	/// (concept 11, "Abwehr-GCDs warten wie die Heilung, solange Spontaneität für den Toten läuft", A1628).
+	/// </summary>
+	private protected bool RunningSwiftKeptForRaise => (HasSwift || IsLastAction(ActionID.SwiftcastPvE))
+		&& RunningSwiftGoesToRaise && !IBaseAction.InstantHealOnly && RaiseThatGoes() != null;
 
 	/// <summary>
 	/// The tank's own invulnerability - Hallowed Ground, Holmgang, Living Dead, Superbolide - for the

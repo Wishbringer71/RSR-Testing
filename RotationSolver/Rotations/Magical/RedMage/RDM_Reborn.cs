@@ -30,9 +30,9 @@ public sealed partial class RDM_Reborn : RedMageRotation
 
 	// Swiftcast stays ready for the raise unless the player chooses otherwise (A503): damage comes far more often than a raise.
 	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast for damage",
-		Tooltip = "In a fight: on, Swiftcast also turns a hard-cast Jolt into an instant Verthunder or Veraero. "
-			+ "Off, it stays ready for Verraise while that is learned.\nOff costs a little damage; on makes "
-			+ "Verraise wait for Dualcast.")]
+		Tooltip = "In a fight, on: Swiftcast also turns a hard-cast Jolt into an instant Verthunder or Veraero; Verraise then waits "
+			+ "for Dualcast while it recovers.\nOff: it stays ready for Verraise, once learned and with someone to raise, "
+			+ "at the cost of a little damage.")]
 	public bool SwiftcastDamage { get; set; } = false;
 
 	[RotationConfig(CombatType.PvE, Name = "Use Vercure for Dualcast when out of combat.")]
@@ -295,12 +295,13 @@ public sealed partial class RDM_Reborn : RedMageRotation
 			}
 		}
 
-		if (VerraisePvE.CanUse(out act))
+		// With "Raise with Swiftcast or Dualcast" off it is cast, as "Hard-cast raise" says (concept 11, A1630).
+		if (VerraisePvE.CanUse(out act, skipStatusNeed: !Service.Config.RaisePlayerBySwift))
 		{
 			return true;
 		}
 
-		// Concept 11, "Wiederbelebung ohne Swiftcast" (A615): Verraise needs Dualcast, which in a fight the next Jolt hands
+		// Concept 11, "Wiederbelebung ohne Swiftcast" (A615): Verraise needs Swiftcast or Dualcast, which in a fight the next Jolt hands
 		// out. With no enemy to cast it on - between pulls, the boss untargetable - no spell did, and the raise waited for
 		// Swiftcast up to its whole recast. Vercure needs no enemy and brings Dualcast in one cast; on the player, who need
 		// not be hurt. The raise path offers it where it would offer a hard cast, so the hard cast setting still decides.

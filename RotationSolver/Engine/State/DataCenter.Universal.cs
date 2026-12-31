@@ -366,6 +366,16 @@ internal static partial class DataCenter
 		return AnyLivingRaiser(excludeSelf, healersOnly: false);
 	}
 
+	/// <summary>
+	/// Whether anyone is with the player whom he could raise, dead or alive: another party member, or someone "Who to raise"
+	/// adds. Alone nothing is kept for a raise, neither Swiftcast nor mana (concept 11, "Zustand von Spontaneität", A1629).
+	/// Strangers outside duties are not counted, only allowed for: they come and go.
+	/// </summary>
+	internal static bool SomeoneToRaise => PartyMembers.Count > 1
+		|| Service.Config.RaiseType == RaiseType.AllOutOfDuty
+		|| (Service.Config.RaiseType is RaiseType.PartyAndAllianceSupports or RaiseType.PartyAndAllianceHealers or RaiseType.All
+			&& AllianceMembers.Count > 0);
+
 	/// <inheritdoc cref="AnyLivingRaiser(bool)"/>
 	/// <param name="excludeSelf">Skip the player, for callers asking whether anyone *else* can.</param>
 	/// <param name="healersOnly">

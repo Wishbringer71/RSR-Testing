@@ -234,11 +234,9 @@ direkt: 45 · nur gelesen: 5 · über andere Aktion: 2
 | Verraise | Regel sperrt vorher | Enchanted Riposte |
 | Verraise | Regel sperrt vorher | Enchanted Zwerchhau |
 | Verraise | Regel sperrt vorher | Enchanted Zwerchhau |
-| Verraise | StatusNeed Dualcast | Jolt |
 | Verraise | Regel sperrt vorher | Resolution |
 | Verraise | Regel sperrt vorher | Riposte |
 | Verraise | Regel sperrt vorher | Scorch |
-| Verraise | StatusNeed Dualcast | Vercure |
 | Verraise | Regel sperrt vorher | Zwerchhau |
 | Verstone | StatusNeed VerstoneReady | Veraero III |
 | Verstone | StatusNeed VerstoneReady | Veraero |

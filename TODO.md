@@ -30,40 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Wiederbelebung hinter der Heilung: Umfang, Abwehr-GCD, spätes Webfenster · N
-Der Sachstand sagt, die Wiederbelebung stehe hinter jeder Heilung; bei bereitem Swiftcast gilt das nur für eine Heilung
-der kritischen Klasse. Ein Abwehr-GCD mit Wirkzeit vor einem angekündigten Raidwide ist bei anstehender Spontaneität
-nicht geregelt. Spontaneität im späten Webfenster nimmt einer späten Heil- oder Abwehrfähigkeit den Platz; der Preis
-steht nicht da.
-Ort: Wiederbelebungsblock und `EmergencyAbility`.
-Nächster Schritt: Umfang am Code lesen, die drei Lagen im Loop regeln, Abgleich mit dem Text von `RaisePlayerFirst`.
-Konzept 11, „Die Regel“ und „Die zwei Einhängepunkte“.
-
-### Phönixfeder und Rücklagen: Rezzer ohne Mana, Manarücklage ohne Maß, Swiftcast allein · N
-Die Feder wartet, solange ein Rezzer lebt, auch wenn er mit 2 255 MP aufgestanden ist und nicht wiederbeleben kann.
-Die Manarücklage hält Schadenszauber immer zurück, ohne Maß für die Wahrscheinlichkeit einer Wiederbelebung. Die
-Swiftcast-Rücklage nennt keine Gruppenbedingung: Allein verzichtet ein Rotmagier oder Beschwörer auf Swiftcast für
-niemanden.
-Ort: `AnyLivingRaiser`, Manarücklage, `SwiftcastKeptForRaise`.
-Nächster Schritt: je Rücklage im Loop das Maß bestimmen und die Lage allein regeln.
-Konzept 11, „Die Phönixfeder“, „Das Mana für die Wiederbelebung“ und „Zustand von Spontaneität“.
-
-### Wiederbelebung: fremder Wirker, Schalter für Schaden, Rotmagier ohne die Einstellung · N
-Bei laufendem Swiftcast nimmt RSR einen Toten, den ein anderer schon hart wiederbelebt, auch wenn daneben ein
-unversorgter liegt. `PreventRaising` und `SBRaise` halten die Wiederbelebung für Schaden zurück und stehen in keinem
-Konzept. Mit „Raise with Swiftcast or Dualcast“ aus belebt der Rotmagier fast nie wieder; der Text verspricht es.
-Ort: `GetDeathTarget`, `RDM_Reborn`, `SMN_Reborn`.
-Nächster Schritt: Voreinstellungen und Verhalten am Code lesen, gegen seine Vorgabe zu Swiftcast halten, im Loop regeln.
-Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“ und „Zustand von Spontaneität“.
-
-### Schutz nach der Wiederbelebung: Rate je Schutzzeit, neuere Spuren · N
-Die Rate unangekündigter Treffer (7 von 208) zählt Fenster mit, in denen der Schutz vorzeitig endete; je vollem Fenster
-sind es 7 von 79. Die Spuren seit dem späten Webfenster sind auf die Zeilen der Wiederbelebung und des Schutzes nicht
-ausgewertet.
-Ort: Auswertung der Mitschnitte und Spuren.
-Nächster Schritt: Rate auf die beobachtete Schutzzeit beziehen, die Spuren auswerten, Bilanz der Regel danach prüfen.
-Konzept 11, „Nach der eigenen Wiederbelebung“.
-
 ### Pull-Linie: 30 % gegen 20 % nicht geprüft · N
 Die Tabelle der Linien nennt über vier Fälle 14,0 Tote je 100 Läufe bei 20 % und 18,6 bei 30 %; der Vergleich ist nicht
 gepaart gerechnet, und zwei Vergleiche der ausgeschlossenen Optionen sowie die Boss-Tabelle stammen aus älteren

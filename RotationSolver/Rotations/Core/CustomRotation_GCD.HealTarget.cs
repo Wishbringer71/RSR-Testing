@@ -182,24 +182,14 @@ public partial class CustomRotation
 	/// <param name="critical">Whether the heal is for a member in the critical class.</param>
 	private bool RunningSwiftHeldForRaise(bool critical)
 	{
-		if (DataCenter.Role == JobRole.Healer || Raise == null || !DataCenter.MergedStatus.HasFlag(AutoStatus.Raise)
-			|| !(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) || !RunningSwiftGoesToRaise
-			|| (critical && DataCenter.Job == Job.RDM) || HealToDefeat.CallsForNonHealer || !DataCenter.CanRaise())
+		if (DataCenter.Role == JobRole.Healer || Raise == null || !(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) || !RunningSwiftGoesToRaise
+			|| (critical && DataCenter.Job == Job.RDM) || HealToDefeat.CallsForNonHealer)
 		{
 			return false;
 		}
 
 		// Whether the rotation would raise now: it may hold the raise back in its burst, and then the heal is free.
-		var target = IBaseAction.TargetOverride;
-		IBaseAction.TargetOverride = TargetType.Death;
-		try
-		{
-			return RaiseGCD(out var act) && act != null && act.ID == Raise.ID;
-		}
-		finally
-		{
-			IBaseAction.TargetOverride = target;
-		}
+		return RaiseThatGoes() != null;
 	}
 
 	/// <summary>

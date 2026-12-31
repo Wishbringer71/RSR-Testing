@@ -522,6 +522,7 @@ internal static partial class TargetUpdater
 				}
 			}
 
+			DropCaredFor(validRaiseTargets);
 			return GetPriorityDeathTarget(validRaiseTargets, raisetype);
 		}
 		catch (Exception ex)

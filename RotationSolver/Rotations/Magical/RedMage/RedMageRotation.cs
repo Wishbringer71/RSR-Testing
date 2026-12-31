@@ -525,7 +525,8 @@ public partial class RedMageRotation
 
 	static partial void ModifyVerraisePvE(ref ActionSetting setting)
 	{
-		setting.StatusNeed = [StatusID.Dualcast];
+		// Swiftcast makes it instant as well as Dualcast does (concept 11, A1630).
+		setting.StatusNeed = StatusHelper.SwiftcastStatus;
 		setting.ActionCheck = () => Player?.CurrentMp >= RaiseMPMinimum;
 	}
 

@@ -574,7 +574,7 @@ public readonly partial struct ActionBasicInfo
 			return false;
 		}
 
-		if (CastTime <= 0f)
+		if (CastTime <= 0f || IBaseAction.AsWithSwiftcast)
 		{
 			return false;
 		}
@@ -662,7 +662,7 @@ public readonly partial struct ActionBasicInfo
 		// provides ("GCDs left on the DoT or status when it is reapplied"); read here it locked
 		// every consumer out of the last GCDs of its own window, and any "use it before it runs out"
 		// rule with it.
-		return !skipStatusNeed && _action.Setting.StatusNeed != null && Player.Object.WillStatusEnd(NeededStatusMargin, _action.Setting.StatusFromSelf, _action.Setting.StatusNeed);
+		return !skipStatusNeed && _action.Setting.StatusNeed != null && !(IBaseAction.AsWithSwiftcast && NeedsInstantCast) && Player.Object.WillStatusEnd(NeededStatusMargin, _action.Setting.StatusFromSelf, _action.Setting.StatusNeed);
 	}
 
 	private bool IsStatusProvided(bool skipStatusProvideCheck)

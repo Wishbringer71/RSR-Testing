@@ -822,7 +822,7 @@ public partial class CustomRotation
 				// Upstream c79f584a5: a raise of the content (Variant, Bozja, Occult Crescent) takes Swiftcast as well.
 				|| nextGCD.IsTheSameTo(true, ActionID.VariantRaisePvE, ActionID.VariantRaiseIiPvE, ActionID.LostArisePvE, ActionID.OccultRaisePvE))
 					&& nextGCD is IBaseAction nextRaise && nextRaise.Info.CastTime > 0)
-				|| RaisePendingAndCastable()))
+				|| RaiseGoes))
 		{
 			if (SwiftcastPvE.CanUse(out act))
 			{

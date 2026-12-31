@@ -193,6 +193,13 @@ public partial class CustomRotation
 				return act;
 			}
 
+			// Between chained 2-s heals no ability window opens; there Swiftcast goes ahead of the next heal, as in a weave
+			// window (concept 11, "Zwischen verketteten Heilzaubern", A1628).
+			if (SwiftcastBeforeGcd(out act))
+			{
+				return act;
+			}
+
 			if (DataCenter.CommandStatus.HasFlag(AutoStatus.HealAreaSpell))
 			{
 				IBaseAction.AllEmpty = true;
@@ -515,8 +522,10 @@ public partial class CustomRotation
 					return true;
 				}
 
-				if (RaiseGCD(out act))
+				var castable = RaiseGCD(out var raise);
+				if (castable)
 				{
+					act = raise;
 					if (HasSwift || IsLastAction(ActionID.SwiftcastPvE))
 					{
 						if (RunningSwiftGoesToRaise)
@@ -529,19 +538,18 @@ public partial class CustomRotation
 						act = null;
 						return false;
 					}
+				}
 
-					// Only once no ability fits before the GCD any more (concept 11, "Im späten Webfenster, nicht im ersten"): named earlier, Swiftcast
-					// would be the next GCD for every ability that reads it, and go in the first weave window instead of the late
-					// one kept for it. Upstream names it from the death on, having no such window.
-					if (Service.Config.RaisePlayerBySwift && !SwiftcastPvE.Cooldown.IsCoolingDown && WeaponRemain <= ActionHelper.AbilityClipWindow && SwiftcastPvE.CanUse(out act))
-					{
-						return true;
-					}
+				// Also while a cast could not start - walking, a hit that lands first -: with Swiftcast the raise has none (A1628).
+				if (SwiftcastBeforeGcd(out act))
+				{
+					return true;
+				}
 
-					if (mustUse && !IsMoving)
-					{
-						return true;
-					}
+				act = raise;
+				if (castable && mustUse && !IsMoving)
+				{
+					return true;
 				}
 			}
 

@@ -19,5 +19,12 @@
   "kind": "absent",
   "situation": "the barrier goes beside the plan, every hit of it this fight took",
   "match": "took at least (?:1?\\d|2[0-4])(?:[.,]\\d+)?\\D{0,2}% of max HP"
+ },
+ {
+  "id": "no-raise-protection-kept-for-a-missing-prediction",
+  "archive": "A1631",
+  "kind": "absent",
+  "situation": "raise protection (kept|given up)",
+  "match": "raise protection kept .* a BossModReborn .*34028"
  }
 ]
