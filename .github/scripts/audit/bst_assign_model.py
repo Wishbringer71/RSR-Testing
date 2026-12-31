@@ -120,9 +120,8 @@ def install(n):
 
 def fight(trio, seconds, n, danger_from=None):
     install(n)
-    horn.FIGHT = seconds
     measure = {}
-    total, _ = horn.play(trio, "RULES", lambda t: n, danger_from=danger_from, measure=measure)
+    total, _ = horn.play(trio, "RULES", lambda t: n, danger_from=danger_from, measure=measure, fight=seconds)
     return total, measure
 
 
@@ -202,6 +201,10 @@ def report():
 
 def self_test():
     pool = list(POOL)
+    # A fight lasts as long as it is given: play() binds its default length once, so a length set anywhere else is lost
+    # and every pull is played as long as the boss.
+    lengths = [fight(HIS_HORNS, seconds, 1)[0] for seconds in (PULL, BOSS, 2 * BOSS)]
+    assert lengths[0] < lengths[1] < lengths[2], lengths
     # A pack: three area Tricks when he has three.
     trio = choose(pool, HIS_HORNS, None, True, PULL_SIZE, False)
     assert all(POOL[name][0][1] for name in trio), trio

@@ -245,8 +245,8 @@ im selben Bild vor). Option
 
 *Im Kampf:* Allein in der Himmelssäule auf Stockwerk 23 fällt der Spieler unter die Schwelle der kritischen Klasse, drei
 Gegner greifen an; RSR setzt Inferno-Magicite, alle Gegner des Stockwerks fallen, und er steht 10 s unverwundbar. In
-Pilgers Pfad betritt er die Arena auf Stockwerk 30, RSR brennt Barkbalm, bevor er angreift, und er geht mit doppelten LP
-in den Bosskampf. In Eureka Orthos kommt Unei zu Beginn des Bosskampfs und heilt mit.
+Pilgers Pfad betritt er die Arena auf Stockwerk 30, RSR brennt Barkbalm, bevor er angreift, und er geht mit doppelten maximalen LP
+in den Bosskampf (ob die aktuellen LP mitwachsen, ist unbelegt). In Eureka Orthos kommt Unei zu Beginn des Bosskampfs und heilt mit.
 
 *Nicht gebaut, mit Grund:*
 - Poisonfruit oder ein Primal-Magicite gegen den Boss ohne Gefahr: Schaden am Boss gegen die Rettung auf einem späteren
@@ -475,7 +475,7 @@ dort mit Flächen ziehen will, schaltet die Option ab.
     aus jeder Quelle, `Watcher`; Schaden wie überall in RSR samt geblocktem und pariertem,
     `ActionEffectReading.IsDamage`), schläft er nicht: Die Gruppe bekämpft ihn, und ihr nächster Treffer weckte ihn.
     Eigene Treffer zählen nicht; RSRs Flächen sparen gehaltene Schläfer ohnehin aus. Ein Begleiter oder eine Beschwörung
-    eines Mitglieds (Egi, Königin, Chocobo) zählt wie das Mitglied: Sein Treffer weckt ebenso (A1001). Die GCD-Länge ist
+    eines Mitglieds (Egi, Automaton Queen, Chocobo) zählt wie das Mitglied: Sein Treffer weckt ebenso (A1001). Die GCD-Länge ist
     der Takt, in dem ein Tank mit Flächen dieselben Gegner wieder trifft. *Am Mitschnitt vom 29.11.2026:* Von den 24
     begonnenen Schlummer lagen 16 auf einem Gegner, den ein Mitspieler höchstens 2,3 s vorher getroffen hatte; der
     Schlaf, der 30 s hielt, nicht (2,7 s).

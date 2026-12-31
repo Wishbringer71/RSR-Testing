@@ -45809,6 +45809,25 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Prüfgrad:* Wirktexte, Job-Guide, garlandtools.org, The Balance, consolegameswiki, Rechnung und Modelle, Dokumentprüfungen; am Code nur zwei Verweise in Kommentaren geändert, kein zweiter
   Prüfer. Die Codeänderungen stehen im TODO („Im Konzept entschieden, im Code zu bauen“).
 
+### A1712 · Konzepte 01 (Blaumagier, Beastmaster Teil 1), 22 bis 27 in sich geprüft; zwei Rechenmodelle berichtigt (31.12.2026)
+
+- *Umfang:* Konzept 01, Zeilen 2233 bis 3900 des Stands A1711 (Blaumagier ganz, Beastmaster bis A642), dazu 22, 23, 24, 25, 26 und 27 ganz. Zwei lesende Hilfsagenten für 01; ihre Befunde
+  sind am Wirktext, Blatt, Wiki und an Blue Academy (0f5aaf1) nachgelesen.
+- *Blaumagier, Konzept geändert:* Gesang, Ätherfunken und Monddämmerung setzen denselben Zustand und löschen einander; das Konzept zählte sie voll nebeneinander. Pfeife und Kribbeln fehlten vor
+  der Schwinge (+480 Potenz je 90 s). Weißer Wind stand immer vorn, auch wo er nur die 30 % LP des Wirkers heilt. Todesstufe 5 sperrt Ultravibration 180 s. Raketenwerfer (2.500 MP) leerte die MP der
+  Wiederbelebung. Bestialischer Zorn ging aus 51 % LP. Rubin-Dynamo hat keinen Abschlag und stand trotzdem hinter Zermalmendem Geist. Verhängnis schlägt Rakete in langen Kämpfen. Weißer Tod geht bis
+  sechsmal je Eisigem Nebel. Die Mondflöte wartete auf jede Raidwide im Fenster, ohne deren Größe zu wägen. Reihenfolge der Unterbrechung nur noch in Konzept 08, mit Schlechtem Atem an zweiter Stelle,
+  wie im Code.
+- *Beastmaster, Konzept geändert:* zwei sichere Begleiter vor einem Boss nur ohne lebenden Heiler (mit ihm einer; +5,7 % Schaden am Boss); zweites Anfreunden auch bei weit unterlegenen Bestien;
+  Scheidender Schlag im Endkampf. Preis des sicheren Begleiters am Rudel berichtigt (er war als null geführt). „Ätherstoß“ war ein selbst gebildeter Name, es heißt „Ätherschub“.
+- *Zurückgewiesen:* Die Zahl „4,7 bis 13,4 %“ zur Mondflöte stimmt; der abweichende Lauf des Hilfsagenten (4,99 %) kam aus dem Modell selbst (nächster Punkt).
+- *Rechenmodelle:* `bst_assign_model.py` setzte die Kampfdauer an `bst_horn_model.FIGHT`; seit e76b3836d bindet `play` sie als Vorgabewert, und jeder Kampf dauerte 180 s (Rudel +12,2 statt +20,0 %).
+  Der Selbsttest blieb grün; jetzt verlangt er, dass ein längerer Kampf mehr Potenz bringt, und schlägt am alten Stand fehl (dreimal 56.950). Dieselbe Klasse in keinem anderen Skript (Syntaxbaum aller
+  Prüfskripte). `moon_flute_model.py` hielt die Zauber in Mengen; bei Gleichstand entschied die Reihenfolge des Laufs, die Mittel schwankten zwischen 4,71 und 4,99 %. Jetzt Listen.
+- *Kleineres:* Konzept 22 (Stufe 24, Kette nach dem Blatt), 24 (`refscan` läuft im Gate), 25 (Primal Scream, Falsifikation benannt), 27 (Zahlen).
+- *Offen:* Der Code zu den geänderten Regeln steht im TODO unter „Im Konzept entschieden, im Code zu bauen“.
+- *Prüfgrad:* Wirktexte, Blätter, Quellen, Modelle, Dokumentprüfungen; kein Plugin-Code geändert, kein zweiter Prüfer über die Korrekturen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

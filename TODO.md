@@ -66,6 +66,15 @@ Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz
   Tanzpartner wählbar (Tänzer). Konzept 01.
 - *Magier:* letztes freies Webfenster statt drei GCDs für Lux Solaris (Beschwörer); Manafication zählt nur ganze Einsätze (Rotmagier); Musen 20 s vor Starry Muse, Holy in White am einzelnen
   Ziel nur im Laufen, samt Einstellungstext (Piktomant); Feuerphase außerhalb des Kampfs halten, Retrace nach einem GCD (Schwarzmagier). Konzept 01.
+- *Masked Carnivale:* Stimme des Widders mit Ultravibration auch nach dem Feld Petrifikation vorschlagen, wo der Führer schweigt (Stufe 24); prüfen, ob „immun gegen Tod“ Ultravibration
+  sperrt, obwohl Kreios und die Mantikore daran fallen (`BlueMageCarnivaleSet.AddChains`). Konzept 22.
+- *Blaumagier, Sicherheit:* Weißer Wind nur vorn, wo er reicht, sonst Engelspeise; Raketenwerfer und Todesstufe 5 lassen die MP für die Wiederbelebung; Bestialischer Zorn nur mit
+  LP über der kritischen Klasse danach. Mondflöte: Raidwide sperrt nur nach dem größten Flächentreffer dieses Kampfs, Mimikry nur in einer Gruppe (samt Einstellungstext). Konzept 01.
+- *Blaumagier, Schaden:* Pfeife und Kribbeln vor jeder Schwinge; Gesang und Ätherfunken nur bis zur Monddämmerung gerechnet, im Fenster nur der stärkste; Eisiger Nebel vor einem Treffer auf
+  ihn; Rubin-Dynamo ab zwei Gegnern vor Zermalmendem Geist; Kette aus Widder und Ultravibration vor Todesstufe 5; Verhängnis vor Rakete in langen Kämpfen; Ewige Flammen und Zauberatem
+  nicht unter Totalabwehr neben einem anderen Blaumagier. Konzept 01.
+- *Beastmaster:* mit lebendem Heiler ein sicherer Begleiter vor einem Boss statt zwei; zweites Anfreunden auch nach dem Einbruch seit der Markierung; Scheidender Schlag im Endkampf wie
+  Schlussstich. Konzept 01.
 - *Heilmodell:* die Lagen auf die gemessene Häufigkeit unangekündigter Treffer stellen (`heal_policy_model.py`). Konzept 18.
 
 ## Technische Schuld

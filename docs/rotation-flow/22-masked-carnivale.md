@@ -128,7 +128,8 @@ oder empfohlen nennt, und schreibt sie auf „Apply" ins aktive Set (A627).
   je Wurf; er ist der letzte.
 - *Was weicht:* Bei jedem Punkt, den „Apply“ hinzufügt, nennt das Fenster vorher den Zauber, den er ersetzt, mit dem Platz;
   gerechnet mit derselben Platzsuche, die dann schreibt. Platz bleibt immer: Die Führer nennen je Stufe höchstens zehn
-  verschiedene Zauber (Stufe 32), dazu kommen höchstens sechs Elemente und fünf Arten des Grundsets, bei 24 Plätzen.
+  verschiedene Zauber (Stufe 32), dazu kommen höchstens sechs Elemente und fünf Arten des Grundsets, bei 24 Plätzen. Abdeckungs- und Kettenpunkte (höchstens zwei Zauber je Kette) stehen nur auf Stufen, deren Führer
+  höchstens einen Punkt nennt („Kontrollketten im Satz“).
 - *Abdeckung am Vorschlag gemessen* (`AddCoverageFillers`): Ein Gegner gilt nur als getroffen, wenn ein Zauber des Vorschlags ihn verletzt,
   nicht irgendeiner im Set, denn den kann „Apply“ ersetzen. Verletzt ihn einer, der schon im Set steht, wird er der Punkt und
   bleibt; sonst der beste gelernte.
@@ -370,15 +371,20 @@ beiden Rösselsprünge (Bind und Slow im Wechsel). Gegen die Bosse stehen sie ni
 Bind und Slow anfällig, keiner für Tod oder festen Schaden („Übersicht der Stufen“). Gegen die übrigen Gegner (A1514):
 
 - *Der Führer löst sie selbst.* Mit Stimme des Widders und Ultravibration, die als Punkte aus dem Fließtext im Satz
-  stehen: Stufen 1, 2, 4, 5, 6 (außer den Katoblepas), 8, 13, 17 und 21. Mit einem nötigen Punkt: Spitze Zunge zieht auf
+  stehen: Stufen 1, 2, 4, 5, 6 (außer den Katoblepas), 8, 13, 17, 18 und 21. Mit einem nötigen Punkt: Spitze Zunge zieht auf
   Stufe 7 den lava slime heran, der die ice sprites mit seiner Explosion tötet (xivapi v2 `Action` 11412); Eisstachel
   tötet auf Stufe 12 die Roselets. Quelle: Blue Academy 0f5aaf1. Dort kommt nichts dazu.
-- *Rakete, Stufen 22 und 24:* Die Granaten (Stufe 22) und der Viking (Stufe 24) sind für Tod oder festen Schaden
-  anfällig, und kein Punkt des Führers nutzt es. Rakete bekommt einen empfohlenen Punkt, wo ein Gegner so anfällig und
+- *Stimme des Widders mit Ultravibration nach dem Blatt, Stufe 24:* Ob die Kette einen Gegner tötet, sagt das Feld Petrifikation, nicht das Feld Tod: Bei jedem Gegner, den die Führer so
+  töten lassen (zehn Stufen, darunter Kreios, Progenitrix und die Mantikore mit gesetztem Feld Tod; ohne die Fässer der Stufe 18), ist Petrifikation leer; bei den Katoblepas, für die der Führer sie ausschließt, ist es
+  gesetzt. Der Viking (Stufe 24, Akt 1) hat beide Felder leer, und der Führer nennt ihn „only vulnerable to magical spells“, ohne die Kette zu erwähnen. Beide Zauber bekommen deshalb einen
+  empfohlenen Punkt, wo ein Gegner im Feld Petrifikation leer ist und die Stufe weder Ultravibration noch einen nötigen Punkt nennt; er fiele nach zwei GCDs. *Gegenargument:* Die
+  Grundlagenseite sagt, wo die Kette geht, stehe es im Führer. Gefriert er nicht, hat Stimme des Widders mit 220 Potenz so viel getroffen wie ein Füllzauber, und Ultravibration geht nur auf
+  Gefrorene: Der Irrtum kostet zwei Plätze, keinen GCD.
+- *Rakete, Stufe 22:* Die Granaten sind für Tod oder festen Schaden
+  anfällig, für Petrifikation nicht, und kein Punkt des Führers nutzt es. Rakete bekommt einen empfohlenen Punkt, wo ein Gegner so anfällig und
   gegen ihre Angriffsart nicht immun ist und die Stufe weder Ultravibration noch einen nötigen Punkt nennt. Sie trifft
   in 67 % der Fälle (Konzept 01, BLU, „Zauber mit geringer Chance“) und nimmt dann die Hälfte der LP; gegen einen
-  Gegner mit den LP von zehn Füllzaubern spart der erste Zauber im Mittel mehr als zwei GCDs. Der Magus ist gegen Magie
-  immun; Rakete geht nicht gegen ihn.
+  Gegner mit den LP von zehn Füllzaubern spart der erste Zauber im Mittel mehr als zwei GCDs.
 - *Rösselsprünge, Stufe 6:* Die Katoblepas sind für Bind und Slow anfällig und für Tod nicht. Beide Sprünge bekommen
   einen empfohlenen Punkt, wo ein Gegner genau so anfällig ist und beide gelernt sind. Der erste Sprung macht 200, jeder
   weitere 400 statt der 210 der Schallwelle: Ein Gegner mit den LP von vier Füllzaubern fällt einen GCD früher, einer

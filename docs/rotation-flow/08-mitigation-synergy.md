@@ -2130,10 +2130,12 @@ Der Blaumagier ist Magier und trägt neben Schlaf eine echte Unterbrechung, die 
 Jedes Wirken, das zu stoppen lohnt, stoppt RSR in dieser Reihenfolge:
 
 1. *Spucksardine*, wo das Spiel das Wirken als unterbrechbar meldet: sofort, 25 y, ohne Abklingzeit. „Interrupt enemy casts“ aus sperrt sie.
-2. *Eine Betäubung aus dem Set*, wo sie landen kann: Der Gegner ist nach dem Blatt der Maskerade nicht immun, seine Betäubungen sind
+2. *Schlechter Atem* (2 s, Kegel), ebenfalls nur auf unterbrechbares Wirken und nur, wenn er davor landet: „Additional Effect: Interrupts target“ (Wirktext
+   11388). Er steht vor den Betäubungen, weil er auch betäubungsimmune Gegner stoppt und den Schaden der Getroffenen 15 s um 10 % senkt (A1513).
+3. *Eine Betäubung aus dem Set*, wo sie landen kann: Der Gegner ist nach dem Blatt der Maskerade nicht immun, seine Betäubungen sind
    nicht verbraucht (`StunWatch.CanStillBeStunned`), und das Wirken läuft noch, wenn die Betäubung greift („Wann eine Kontrolle greift“). Zuerst die mit Schaden: Tatami-gaeshi, Perpetueller Strahl (3 s Wirkzeit, betäubt 1 s), Bombenwurf, dann Verwirrung;
    zuletzt Spitze Zunge, weil sie den Gegner heranzieht.
-3. *Schlaf*, wie bei jedem Magier.
+4. *Schlaf*, wie bei jedem Magier.
 
 - *Im Kampf:* Im Masked Carnivale sind 17 der 27 unterbrechbaren Gegner gegen Betäubung immun. Mit Bombenwurf im Set begann RSR
   dort 2 s Wirkzeit gegen einen immunen Gegner, während Spucksardine das Wirken sofort beendet hätte; es geht durch (am Code gelesen). Außerhalb

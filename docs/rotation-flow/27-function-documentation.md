@@ -135,7 +135,7 @@ neue Funktionen, in sechs von sieben Schritten zusammen unter 90. Ein verlegter 
 
 | Option | Stärke, Chance | Schwäche, Bedrohung | Urteil |
 |---|---|---|---|
-| 0 · Nichts ändern | kein Aufwand | Zu rund 2 200 Funktionen steht nirgends, was sie tun; ein vorhandener Kommentar sagt nicht, ob er noch stimmt | verworfen |
+| 0 · Nichts ändern | kein Aufwand | Zu 2 968 Funktionen und Typen steht nirgends, was sie tun („Bestand“); ein vorhandener Kommentar sagt nicht, ob er noch stimmt | verworfen |
 | A · Kommentar über jede Funktion, der Compiler meldet fehlende | steht beim Code, jede Entwicklungsumgebung zeigt ihn | tausende Zeilen in Upstreams Dateien, jede künftig ein möglicher Konflikt; ein veralteter Text fällt nicht auf | verworfen für Upstreams Funktionen, gewählt für die des Forks |
 | B · Erzeugte Webseite (DocFX, Doxygen) | fertiges Werkzeug, Suche | zeigt dieselben fehlenden und veralteten Texte schöner; braucht einen Ort zum Veröffentlichen | verworfen |
 | C · Ein geschriebenes Übersichtsdokument | kurz, schnell gelesen | beantwortet nichts über die einzelne Funktion | als Kopf des Inhaltsverzeichnisses übernommen |
