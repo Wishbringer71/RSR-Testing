@@ -1,6 +1,6 @@
 # What this fork does differently in a fight
 
-The whole distance from upstream **7.5.8.33**, as of release `7.5.8.33+wsh1`. What a single release changed is in
+The whole distance from upstream **7.5.8.36**, as of release `7.5.8.36+wsh1`. What a single release changed is in
 [`fork-changes-since-last-release.md`](fork-changes-since-last-release.md), which is the text of the release
 description; this document is the standing picture and takes each release's text over once it has shipped.
 
@@ -91,12 +91,11 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   hits from one area attack runs - Bodyweight Exorcism's four towers land over 9 s - and counts a party mitigation only
   where it lasts until the last hit. A mitigation that ran out after the first towers no longer counts for all of them,
   and `Skip mitigation for small area casts` no longer leaves yours out while the last towers land unmitigated.
-- **Astrologian, Scholar, Sage: the limit to multihit stacks also covers series and dangerous hits.** Each of
+- **Astrologian, Scholar, Sage: the limit to multihit stacks leaves out neither series nor dangerous hits.** Each of
   "Limit Macrocosmos to multihit party stacks", "Limit Seraphism to multihit party stacks" and "Limit Panhaima to
-  multihit party stacks" is off by default; switched on, it let the tool go into the attacks that hit the party
-  several times only with a marker. As for the White Mage's bell, a setting for an enemy attack that hits
-  in a series and the sub-setting `Also before a hit that would put a party member in danger`, both **on by default**, let it go into
-  a learned series and before an area hit that would put a member in danger.
+  multihit party stacks" is off by default. Switched on, its sub-setting `Also before a hit that would put a party
+  member in danger`, **on by default**, still lets the tool go before an area hit that would put a member in danger.
+  An enemy attack that hits in a series has a setting of its own, also on by default.
 - **An area series of a pack ends with the pack's round.** A listed area cast that lands several times in a row is rated
   by what the whole series takes from a member, whoever cast each landing - a mechanic's helpers and a pack land on the
   party together. In a big pull of like enemies the series ran on as long as any of them filled the gap, and its sum
@@ -245,11 +244,11 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **White Mage: Liturgy of the Bell heals when the party needs it.** Its second press (`Press Liturgy of
   the Bell a second time when the party needs an area heal`, **on by default**) releases the stacks left
   at once, once the bell has healed and the party is below your area-heal thresholds. Under `Limit
-  Liturgy Of The Bell to multihit party stacks` (off by default) two sub-options, both **on by
-  default**, add the cases where it heals: before an announced hit that by its measured size would put a
-  member in danger and that reaches you (`Also before a hit that would put a party member in danger`),
-  and into an enemy attack learned to hit you and the party several times in a row — at its first hit, or just before it when an enemy cast of it reaching
-  you lands within the next GCD. An attack teaches the first time it is met. Hits a barrier swallowed whole count
+  Liturgy Of The Bell to multihit party stacks` (off by default) the sub-option `Also before a hit that would put a
+  party member in danger`, **on by default**, still lets it go before an announced hit that by its measured size
+  would put a member in danger and that reaches you. Into an enemy attack learned to hit you and the party several
+  times in a row it goes at the first hit, or just before it when an enemy cast of it reaching you lands within the
+  next GCD. An attack teaches the first time it is met. Hits a barrier swallowed whole count
   too, so the bell, Macrocosmos, Panhaima and Seraphism do not go into a series that is already over.
 - **Every running heal over time counts.** The heal thresholds for "Targets with Heal-over-Time" applied only to the
   heals over time on two fixed lists, so under Kerachole, Celestial Opposition, Aurora or Knight's Benediction RSR
@@ -260,12 +259,12 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   for these thresholds and for the option that cancels a heal another healer made needless.
 - **The emergency heal now gets out between two hard casts.** After a 2.0 s heal (Cure II, Medica II, Cure III,
   Adloquium, Succor, Prognosis) at most half a second is left before the next GCD, and abilities are never woven into
-  that last half second, so a healer chaining Cure II never reached Benediction: a tank under a whole pack fell to 43 HP
-  with Benediction ready. When a party member would die before a GCD heal begun now could land (the critical class), the job's heal ability for that member now goes as soon as its own animation lock allows -
-  also when RSR has already queued the next GCD in the game - and the GCD follows after it, a fraction of a second
-  later. Which ability goes, and on whom, still follow each job's own thresholds and
-  danger checks - Benediction stays the absolute emergency. Each such heal, and each critical member left without one,
-  writes a line to `DefenseTrace.log`.
+  that last half second, so a healer chaining Cure II never reached Benediction: a tank under a whole pack fell to 43
+  HP with Benediction ready. When a party member would die before a GCD heal begun now could land (the critical
+  class), the job's heal ability for that member now goes as soon as its own animation lock allows - also when RSR has
+  already queued the next GCD in the game - and the GCD follows after it, a fraction of a second later. Which ability
+  goes, and on whom, still follow each job's own thresholds and danger checks - Benediction stays the absolute
+  emergency. Each such heal, and each critical member left without one, writes a line to `DefenseTrace.log`.
 - **A member out of danger is left to his heal over time.** `Leave a member out of danger to his heal over time`, **on
   by default**: in a fight outside PvP, a member under a heal over time who is unhurt and unattacked gets no GCD heal
   while he stands well above the critical line. Aggro, a hit, falling health or a dangerous announced hit end it at
@@ -331,7 +330,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **Out of combat, a heal over time is all.** With "Heal party members out of combat" on, RSR healed between fights as
   in a fight, with cooldowns, lilies and charges. Out of combat your natural regeneration gives 10% of your HP every
   tick, so now only a heal over time cast as a GCD without its own cooldown goes (Regen, Aspected Benefic, Medica II
-  and III); everything else waits for the fight. Not while someone carries damage over time or Doom, not in the
+  and III); everything else waits for the fight, except where HP does not
+  regenerate, as on deep dungeon floors with the Auto-heal Penalty. Not while someone carries damage over time or Doom, not in the
   Crucible. Actions that only strengthen a heal wait with it: Zoe, Krasis, Soteria, Synastry, Recitation, Emergency
   Tactics, the Arrow and Mantra. During a countdown they still go.
 - **No healing spree after a job change.** Out of danger, RSR no longer spends heals,
@@ -357,6 +357,56 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **Occult Ether goes to whoever is short of MP** when it is not restricted to yourself.
 - **A status that has just run out does not read as lasting forever** in its last second. The client shows 0 s until
   the server takes it away, so healing for a tank coming out of Hallowed Ground or Walking Dead starts in time.
+- **The big heals go into a hit series by default.** Liturgy of the Bell, Seraphism, Panhaima and Macrocosmos go into an
+  enemy attack that hits in a series when that series calls for a party heal. The rule was on, but slept behind the
+  limits to "multihit party stacks", which are off by default. The options are now called "… into an enemy attack that hits in a series" and stand
+  on their own.
+- **A stunned Dark Knight under Walking Dead is healed at once.** Before, RSR waited for his own attacks.
+- **A member who receives less healing counts with all he lacks.** Under a status that halves healing, a member at 40% counted
+  as 70% for the party heal, and it came later although he needs more. He is left out only where hardly anything arrives.
+- **Benediction for a Doom that only full HP ends.** With `Benediction only as the last resort` on, Benediction waited
+  for a hit and let such a Doom run out. It now goes when the Doom is about to end and he is still not full; before
+  that the other heals do the work. The same goes for the strongest single heals of the other healers.
+- **Healers react from the first hit on the tank.** The game puts you into combat later than the tank, often by a second or more, and heals
+  and barriers waited for that. They now go as soon as an enemy aims at a party member.
+- **The Astrologian heals on the run.** While you move, Aspected Benefic goes on a member below the heal threshold even if yours is still
+  running on them; it is the only GCD heal you have there. Standing still it is renewed after its last tick, as before.
+- **Full heals for the freshly raised.** Benediction and the like skip a raised member who gave up the raise protection by attacking early. One who
+  only healed, summoned a pet or sprinted is no longer skipped when a hit that would kill them is coming.
+- **Ground areas while you move.** "Use them while moving" is now on by default, and it asks whether the fight stays put: against a boss, or where the
+  enemies stay in the area, Asylum, Liturgy of the Bell or Earthly Star go down while you dodge. On the way to the next pack they wait. If you
+  saved this setting as off, it stays off.
+- **Doom is cleansed to the last moment by every job.** While heals or defence were due, a Bard or Blue Mage took a
+  Doom with 3 seconds or less left for harmless, though the cleanse would still have landed. Necrosis and Throttle
+  count as deadly for them now too.
+- **The second press of Liturgy of the Bell waits for the rest of a series.** Pressed between two hits, the bell gave
+  200 per stack instead of the 400 each further hit would have healed. It still goes at once when a member is about to
+  fall.
+- **An HP potion no longer goes before every tankbuster.** With "Use HP potions" on, a tank drank before any
+  tankbuster once enough HP was missing, and blocked his next tincture. A measured tankbuster now calls for one only
+  if it would leave him about to fall.
+- **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there
+  loses stacks for good. In a fight Druochole now goes out as soon as three stand: on the most hurt member, or on yourself while
+  you are short of MP. Before an announced area attack it waits until the hit has landed.
+- **An attack spell gives way to an emergency heal.** If a member is about to die, a hit on them is due before your cast ends and a heal
+  ability is ready, your cast is broken off and the heal goes out. Heals and raises you are casting run on. New option
+  `Stop your attack spell for an emergency heal`, on by default.
+- **Healing between fights where HP does not regenerate.** On deep dungeon floors with the Auto-heal Penalty, healing spells that cost only MP
+  now go out of combat too: Cure II, Physick, Diagnosis, Benefic II, Vercure, Clemency. Cooldowns, lilies and gauges still wait for the fight.
+  Before, only a heal over time went there, so a Scholar or Sage healed nobody between two fights. `Heal party members out of combat` is now on
+  by default: it opens this and the heal over time between two pulls, and no cooldown.
+- **Esuna for a member who can neither act nor move.** Petrified, stunned or frozen in a fight, he stands in the next attack everyone else
+  walks out of. The cleanse now goes before a heal, unless someone is about to die. In 29 recorded sessions 15 of 16 members left petrified
+  until the end took such a hit, for half their HP on average; none of the 16 freed earlier did.
+- **Esuna for a tank under Amnesia.** While enemies attack him he gets it as quickly as for a stun: Amnesia takes his mitigations.
+- **Two members with a long damage over time.** White Mage and Astrologian cleanse them where the group heal over time would take as many GCDs.
+- **No second Esuna behind another healer's.** For the second in which his cleanse has landed but the status still shows, yours leaves it to him.
+- **Heal abilities look ahead by their own thresholds.** "Heal ahead of incoming damage" went on after a hit only where another
+  hit of that size would bring the member to your spell threshold. Abilities now ask the same against the ability thresholds, so
+  with those set well above the spell ones they react earlier. The text of the setting names what it reads.
+- **Before a huge raidwide, mitigation goes ahead of a heal that would change nothing.** "Heal ahead of an announced
+  area cast" healed a member at 95 % before a 90 % hit and took the first weave from the mitigation. It now heals
+  first only where full health keeps the member out of danger or alive.
 
 ## Healing — who it picks
 
@@ -429,10 +479,11 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **No area heals spent on members whom healing barely reaches.** A status that lowers HP recovery (HP Recovery Down -
   that of The Third Walk in Windurst included -, Infirmity, Healing Magic Down and the like: every status whose text
   says so) is measured on your own heals: how much reached its bearer against a member without one in the same cast.
-  Area heals then count a bearer only with the part of his missing HP that healing can still close, so after a
-  mechanic that puts three members on 10 % under HP Recovery Down the first area heal measures it and the next go into
-  damage instead of bringing 1 to 2 % each. A weak area heal alone does not drop a member as a heal target. Single
-  heals, emergency heals and members about to die are unchanged: a member whom healing reaches less needs more of it.
+  Area heals then leave a bearer out only where hardly anything arrives, so after a mechanic that puts three members
+  on 10 % under such an HP Recovery Down the first area heal measures it and the next go into damage instead of
+  bringing 1 to 2 % each; anyone else counts with all he lacks. A weak area heal alone does not drop a member as a
+  heal target. Single heals, emergency heals and members about to die are unchanged: a member whom healing reaches
+  less needs more of it.
 - **No heals on players whom healing cannot reach.** The Worm's Curse (the Reiryu's tether), Primordial Crust and
   Mounted nullify all healing. Such a bearer would stay the lowest of the party and take heal after heal while someone
   else went without. RSR reads these debuffs from their text and measures the rest: when less than natural
@@ -452,6 +503,21 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   Respite are not pressed at a tank out of reach.
 - **Duty Support companions are recognised by role.** If a companion does not carry its job itself, RSR reads it from
   the game's party list, so a companion tank counts as the tank and is healed as one.
+- **An attacked tank below you is healed before you.** With "Choose the heal target by danger" on and no area damage
+  announced, "Heal yourself first below this HP" gives way to a healer or tank who is being attacked, under their threshold
+  and lower than you.
+- **Regen, Aspected Benefic or Eukrasian Diagnosis through a pull goes to the tank who holds the pack.** With two tanks, as in
+  Occult Crescent, the enemies were counted around the first in the party list and the spell went to the one in stance.
+- **Who is healed first when an area attack is coming.** A damage dealer at 20 % now comes before a tank at 44 %, although enemies attack the
+  tank. Without an announced area attack the tank still comes first. A damage dealer whom enemies attack is now ranked like an attacked healer,
+  which counts in a group without a tank. Part of `Choose the heal target by danger`.
+- **Reiryu: Benediction goes when the healing runs late.** So does the last charge of Essential Dignity, on the figure that misses
+  most. While the healing is in time, both stay ready for the party, and a tank or healer under fire and low is healed before the
+  figures. One heal that did nothing no longer stops the healing of every Reiryu in the duty.
+- **Reiryu: non-healers help at the right time.** One who is cursed and low attacks for his own HP instead of healing the
+  figure, and whether the healers fall behind is judged a GCD after the healing began, not before the first heal.
+- **A heal outside the healing rules goes to the hurt member.** Afflatus Solace against full lilies, or Vercure out of combat,
+  went to the member with the most HP.
 
 ## Shields and barriers
 
@@ -488,6 +554,10 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   announced hit, and Horoscope goes before Aspected Helios.
 - **A familiar you replace while RSR is off is remembered as yours.** Turned on again, RSR does not put a second
   Radiant Aegis over the one your earlier Carbuncle laid. This holds for all jobs.
+- **The Sage's pull barrier is there for the first hit.** "Keep Eukrasian Diagnosis on the tank through a pull" now also works while the
+  tank is still walking up to the first pack.
+- **Shields for a member no heal reaches.** Under a status that nullifies healing, a member attacked without an announced hit got
+  nothing once he was about to fall. The healer's single-target defence now goes on him.
 
 ## Raising
 
@@ -542,8 +612,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   out unused. Before, the raise took it at once: a Summoner who pressed Swiftcast for Slipstream while moving lost it
   to Resurrection. The healers' "Swiftcast restriction" holds their other GCDs only while the raise takes it, so a
   healer who presses Swiftcast by hand at a corpse keeps casting.
-- **Red Mage raises with no enemy around.** Verraise needs Dualcast, which in a fight the next Jolt
-  gives. Between two packs or while the boss cannot be targeted no spell gave it, and without
+- **Red Mage raises with no enemy around.** Verraise needs Dualcast or Swiftcast; in a fight the next Jolt
+  gives Dualcast. Between two packs or while the boss cannot be targeted no spell gave it, and without
   Swiftcast the raise waited up to Swiftcast's whole recast. RSR now casts Vercure on you there (no
   enemy needed, also at full HP) and Verraise with the Dualcast it brings - where `Hard-cast raise`
   allows a hard cast, and standing.
@@ -600,6 +670,34 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **Red Mage, Summoner:** a running Swiftcast or Dualcast goes to the pending raise instead of Vercure or Physick. A
   Red Mage still heals a party member about to die first, because Dualcast comes back with the next spell.
 - **Criterion dungeons (normal):** RSR uses Variant Raise II there, on every job.
+- **An instant heal goes to a dying member while Swiftcast waits for a raise.** Afflatus Solace and Rapture, Aspected
+  Benefic, Eukrasia with its barrier and the Seraphism heals leave Swiftcast running, so the raise follows one GCD later.
+  Before, every heal GCD waited for the raise.
+- **Swiftcast goes for a raise while you walk.** RSR asked beforehand whether the raise could be cast, and a cast cannot start
+  on the move, before an area that lands within its 8 s or under BossMod's cast limit; so Swiftcast stayed unused until you
+  stood. In 29 fight logs RSR pressed it on the move in 2 of 189 raises, other players in 63 of 352. The raises of Variant
+  Dungeons and Bozja follow the same rule.
+- **Swiftcast goes for a raise between chained heals.** After a heal with a cast of about 2 s no ability fits before the next
+  GCD, and the raise stood behind every heal: while anyone living was under the heal threshold, the dead player lay there with
+  Swiftcast ready. Swiftcast now goes before the next heal, except one that saves a member about to die.
+- **Red Mage: Swiftcast raises too.** Verraise went only with Dualcast, although Swiftcast was kept for it. Now it goes with
+  either, which brings the dead player up sooner when no Dualcast runs, also on the move. With "Raise with Swiftcast or
+  Dualcast" off, Verraise is hard-cast as "Hard-cast raise" says.
+- **No Swiftcast for a raise your rotation holds back.** With Red Mage's "Prevent raising during burst combos" on or Summoner's
+  "Raise while in solar bahamut" off, Swiftcast went at once and was gone when the burst ended.
+- **Astrologian: barriers wait too while Swiftcast runs for a raise.** Helios Conjunction under Neutral Sect could take it, and
+  every barrier put the raise off by a GCD. All four healers stop waiting once that raise could not go: too far, out of sight, too
+  little MP.
+- **Two dead, one already being raised: yours goes to the other.** With Swiftcast running, RSR could pick the one another
+  player was raising. The only tank of your party still comes first.
+- **Alone, neither Swiftcast nor MP are kept for a raise.** Without another member, and without an alliance "Who to raise"
+  includes, both go into damage.
+- **White Mage: Thin Air for a raise in any weave window where it costs no time.** It went only in the first window after a
+  GCD: with Assize already in it, Raise cost 2400 MP; after a spell with a cast time it took the one place Swiftcast needed.
+  Now it goes whenever Swiftcast is already out or on cooldown, when both still fit, or when your MP do not pay for this
+  raise and another one.
+- **Scholar: no attack stop when you are alone.** Below the MP threshold for emergency healing he stopped attacking even with
+  nobody to raise. The threshold is 2400 by default now, the cost of a raise, instead of 2000.
 
 ## Mitigation and defensives
 
@@ -657,8 +755,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   predicted hit gets none.
 - **An enemy's cast is stopped by the job's stun first (experimental)** — `Stop an enemy's cast with the job's stun or
   a sleep (experimental)`, **on by default**. Healers and casters stop an area attack of an enemy that is not a boss
-  reaching you or two party members, any cast the game marks interruptible — cones, rings and small areas included,
-  which the melee interrupt leaves alone —, and a single-target cast, such as a debuff on you, that a sleep has
+  reaching you or two party members, any cast the game marks interruptible — cones, rings and small areas
+  included —, and a single-target cast, such as a debuff on you, that a sleep has
   stopped before, when enough of it is left to land in time. An enemy that fully resists a sleep you cast yourself is
   remembered as immune too. A White Mage uses Holy when the caster stands in its radius and can still be stunned;
   otherwise Repose or Sleep goes on the enemy. Swiftcast is never spent on it, a healer does not use it while a member
@@ -666,8 +764,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   sleeps show is kept over every session: enemy kinds that resist are not slept again, nor an enemy slept as often as
   its kind takes before it resists, nor an attack that went off although the sleep landed in time; one that landed too
   late makes the next land earlier. A stop counts only when no effect follows within a GCD. `DefenseTrace.log` records
-  every stop and sleep and what came of it. Low Blow and Leg Sweep stop the casts an interrupt cannot take: an
-  interruptible cast under 2 seconds, a cone, a ring or a small area, or any cast with `Interrupt enemy casts` off.
+  every stop and sleep and what came of it. Low Blow and Leg Sweep stop the casts an interrupt cannot take, and
+  every cast with `Interrupt enemy casts` off.
   Low Blow also covers casts while Interject is not yet learned. An enemy worn out by stuns can be stunned again 60
   seconds after the last one landed.
 - **Without a living healer, your defence keeps you alive** — `Without a living healer, spend your defence to stay
@@ -708,11 +806,11 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   barrier after Macrocosmos or Collective Unconscious, wait for each other only on a target that still carries the
   other's effect. Under a tankbuster on both tanks, Aquaveil goes on the tank without Divine Benison at once instead of
   waiting 15 s, and a tank whose barrier the last hit took gets the next help for the next hit.
-- **Gunbreaker: Heart of Corundum on "Full target usage" goes to who needs it.** It goes to the tankbuster's target
-  first, the gunbreaker before others, otherwise to the member the heal target order puts first - not to the member
-  with the fewest hit points, most often a caster at full health with a small pool. With "How to use Heart Of
-  Stone/Heart Of Corundum" on "Full target usage" it also goes to a member in the critical class without waiting for a
-  tankbuster; below half health it heals at once.
+- **Gunbreaker: Heart of Corundum on "Full target usage" goes to who needs it.** This is the default. It goes to the
+  tankbuster's target first, then to a member about to die, then to the gunbreaker while enemies hit him, otherwise to
+  the member the heal target order puts first - not to the member with the fewest hit points, most often a caster at
+  full health with a small pool. With "How to use Heart Of Stone/Heart Of Corundum" on "Full target usage" it also
+  goes to a member in the critical class without waiting for a tankbuster; below half health it heals at once.
 - **Delays never make an action too late.** The provoke delay does not apply when taking an enemy from a co-tank, and
   otherwise ends with the enemy's first hit on the party member it turned to. The dispel delay ("Dispel delay range")
   ends two GCDs before a dangerous status would run out, so Esuna still lands before Doom does. The interrupt delay
@@ -762,7 +860,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   another one 30 yalms away attacks a mage. `Interrupt delay range` and `Provoke delay range` work as
   before.
 - **The ranged attack takes an enemy off a non-tank.** While Provoke recovers, a tank uses Tomahawk, Shield Lob,
-  Unmend or Lightning Shot on an enemy that attacks a member who is no tank, from 3 y to 20 y (Unmend also closer). It
+  Unmend or Lightning Shot on an enemy that attacks a member who is no tank, at any distance up to 20 y. It
   costs one GCD of a combo step, which the ranged attack keeps. It needs your tank stance; without it a second tank
   would keep throwing for GCDs and never pull the enemy off.
 - **No interrupt, stun or sleep on an enemy that is not fighting.** An enemy that has not been pulled -
@@ -823,6 +921,33 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
     before Alluring Embrace, which kills without it.
 - **Heavenly Shield ends with your step.** After a step has ended it, RSR acts again at once instead of holding
   everything until the cast lands.
+- **A companion healer counts as a healer even if you do not heal the companions.** With "Heal and raise party NPCs"
+  off, a tank in a duty with NPC companions spent his defence as if nobody healed him.
+- **An untested sleep no longer goes ahead of a heal.** To stop an enemy's cast, a healer or caster slept it before a
+  heal that was due, even where nobody knew whether sleep works on it. Now only a cast a sleep has stopped before goes
+  ahead of the heal; others are tried on a free GCD. Holy's stun keeps its place. A job without a heal of its own, as
+  Black Mage or Pictomancer, tries it at once.
+- **Own healing and barriers no longer wait for the attack abilities.** The Warrior's Bloodwhetting, Thrill of Battle and
+  Equilibrium below their thresholds, the Samurai's Tengentsu, the Summoner's Radiant Aegis ahead of a raidwide, and Liturgy of the Bell,
+  Seraphism and Panhaima into a series of hits went only when no attack ability was ready, several GCDs later in a burst.
+- **Party mitigation waits for the announced raidwide.** Troubadour, Tactician, Shield Samba, Kerachole, Holos and Panhaima no
+  longer go on a hit at one member who takes it covered, when BossModReborn announces a raidwide after they have run out and
+  before they are back. Reprisal, Feint, Addle and Dismantle already waited.
+- **Held single-target defences go out before a tankbuster that would leave the tank nearly dead.** The White Mage
+  keeps Aquaveil back while Divine Benison still stands on the tank, and other jobs hold a defence for their damage.
+  That now ends when the measured tankbuster would drop him to "Use invulnerability below this HP" or below. It used
+  to end only once he was already that low.
+- **Interrupts stop every interruptible cast that threatens you.** Interject, Head Graze, Leg Sweep and the phantom
+  interrupts skipped cones, rings, small areas and casts under 2 seconds. Now they stop them while there is time. Leg
+  Sweep and Low Blow no longer go on an enemy a stun cannot hold; Leg Sweep never goes on a boss.
+- **Mitigation before a hit goes ahead of a heal over time.** Asylum, Whispering Dawn, Physis, Aurora and other
+  abilities that only heal over time took the last weave before an area attack, and the mitigation came too late to
+  count. They now wait until the open defence has gone. A member about to die gets a heal that works at once, and no
+  weaponskill or spell is put off for a heal over time any more.
+- **A stun to stop a cast goes only while it can still take hold in time.** Holy stuns about two seconds after its
+  hit, a sleep one second, Low Blow and Leg Sweep half a second, and RSR did not count that. 14 of 21 Holies meant to
+  stop a cast in the recorded fights came too late. White Mage now uses Repose where that still arrives and attacks on
+  otherwise. Holy as an area attack is unchanged.
 
 ## Tank self-protection
 
@@ -875,7 +1000,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   opens the pull defence whenever that many enemies within 3 yalms target you and you have attacked one of
   them; unpulled packs nearby, casters at range or the other tank's adds no longer keep it shut.
 - **Healing before mitigation in a pull** — `Hold mitigation in a pull until your health needs it`, **on by default**,
-  with `Health your mitigation waits for` (30 %). Your short mitigation goes at once; the big mitigation and Rampart,
+  with `Health your mitigation waits for` (25 %). Your short mitigation goes at once; the big mitigation and Rampart,
   Reprisal, Arm's Length for its Slow, Camouflage, Bulwark, Dark Mind and Oblation on yourself wait until your health,
   at the rate measured net of every heal and mitigation, would fall below that line within their duration, and then
   each goes as soon as it is needed. In the model the tank dies about a fifth to a quarter less often when a pull
@@ -900,15 +1025,17 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   again in that duty.
 - **Shirk hands the boss to your co-tank when the next tankbuster would kill you** — `Shirk the co-tank after a
   tankbuster that leaves you in danger`, **on by default**. With another tank in the party, RSR Shirks that tank after
-  a tankbuster on you when the buster left you with a vulnerability debuff or so low that a repeat of the hardest
+  a tankbuster on you - with the next one announced by BossModReborn not before two GCDs ahead of its cast, so healing
+  can answer first - when the buster left you with a vulnerability debuff or so low that a repeat of the hardest
   buster measured would kill you, and your invulnerability is not ready. It does so only when the party's enmity on
   the boss shows the co-tank will take it over: Shirk moves a quarter of your enmity, so below half of yours nothing
   would change. A co-tank in danger themselves gets nothing; of several candidates it picks the one the fewest enemies
   are attacking, then the one with the most HP. Once your co-tank has taken the next tankbuster, your debuff has run
-  out, you are above that line again and your invulnerability is ready, RSR provokes the boss back; while you are
-  still in danger, the automatic Provoke no longer takes the boss off a co-tank who drops low. A Shirk that did not
-  move the boss raises the bar for the rest of the fight. The manual Shirk command no longer targets you yourself. A
-  lowered resistance counts like a vulnerability, for this and for taking the enemy over, once a tankbuster has laid
+  out, you are above that line again and your invulnerability is ready, RSR provokes the boss back - without waiting
+  for the invulnerability when he would take his next tankbuster still vulnerable while you carry nothing; while you
+  are still in danger, the automatic Provoke no longer takes the boss off a co-tank who drops low. A Shirk that did
+  not move the boss raises the bar for the rest of the fight. The manual Shirk command no longer targets you yourself.
+  A lowered resistance counts like a vulnerability, for this and for taking the enemy over, once a tankbuster has laid
   it in the current area: some bosses mark the swap that way.
 - **The Blackest Night** repays its 3000 MP only when the barrier is fully absorbed. `When to use The Blackest Night
   on yourself` defaults to a tankbuster, a big pull with no other mitigation, or below the health threshold; in a pull
@@ -924,7 +1051,7 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   Dark Mind and Arm's Length for its slow for one on you. It does not go on a pack that is about to die, as each
   attacker's recent damage counts only for as long as that enemy still lives; in the measured fights this drops 13 of
   29 barriers that ran out unbroken, at the cost of 3 of 38 that broke. Before a pull it goes only with your tank
-  stance on, and is left out of later countdowns in an area where it ran out unbroken once.
+  stance on, and not at a boss whose first seconds have not broken it.
 - **Dark Knight: `Keep at least 3000 MP` also when Darkside runs out.** Edge of Shadow keeps what The
   Blackest Night costs, unless Dark Arts makes it free; with little MP, Darkside may lapse until there is
   enough.
@@ -985,8 +1112,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   no longer holds the rest of your defence back. A tankbuster of one hit is planned as before.
 - **The invulnerability against a hit already on its way.** The game reports a hit some tenths of a second before it
   takes the HP (0.58 s in the median in the owner's logs). Once the damage reported on a tank and not yet taken
-  reaches his HP - the game reports what a barrier leaves of a hit, so HP alone count -, Holmgang, Living Dead,
-  Hallowed Ground or Superbolide goes out at once, ahead of every other emergency action, instead of waiting for an HP
+  reaches his HP - the game reports what a barrier leaves of a hit, so HP alone count -, Holmgang or Living Dead
+  goes out at once, ahead of every other emergency action, instead of waiting for an HP
   under the threshold that never shows. Option `Use the invulnerability when damage already reported would kill you`,
   on by default. Heals on their way are not counted. Several hits on their way are all counted, for the
   invulnerability and for the priority of a heal; when one lands, the smaller ones still to come stay counted.
@@ -1000,18 +1127,78 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   Actions that hit it anyway stay, and a running Gnashing Fang chain or expiring stacks of Inner Release, Delirium or
   Requiescat are not interrupted. Below level 72 the Gunbreaker also uses the Gnashing Fang chain and Burst Strike in
   a pack only where they deal more than the Demon Slice combo.
+- **Warrior and Dark Knight defend themselves as the second tank too.** Bloodwhetting, Raw Intuition, Vengeance and Shadow Wall
+  went only while the boss looked at you - not on a tankbuster marker of your own beside the other tank. Equilibrium was
+  missing below its threshold and Dark Missionary at every raidwide for the same reason.
+- **The enemy comes back from a vulnerable co-tank at once.** After a swap RSR provokes it back as soon as the co-tank has
+  taken his tankbuster and would take the next one still vulnerable while you carry nothing. Before, it always waited for
+  your invulnerability, up to seven minutes. It waits while he is invulnerable and until a series of hits on him is over.
+- **A swap after a tankbuster worth more than your whole health ends.** You counted as in danger for the rest of the fight:
+  the enemy never came back, a full co-tank was no receiver, and a dying co-tank kept his enemy. Now the line is what the hit
+  took through your mitigation.
+- **The enemy goes to the co-tank only when healing cannot answer.** With the next tankbuster announced by BossModReborn, Shirk
+  waits until two GCDs before its cast: healed by then, you keep the enemy. Before, it went right after every tankbuster that
+  left you low. What the co-tank would take is read from the hits he took this fight, with his own mitigation in them; an
+  enemy that jumps back to you raises the margin for the next swap; and bosses whose tankbuster comes from an unseen helper
+  can now be swapped too.
+- **The second tankbuster under a vulnerability is reckoned harder.** When a tankbuster still leaves you vulnerable and the
+  next one was never measured under that, RSR reckons with the hardest vulnerability it knows: a set of mitigation where that
+  is enough, otherwise the invulnerability, otherwise everything. It holds nothing back beside it.
+- **Dark Knight: The Blackest Night goes on a measured tankbuster that breaks it.** Once every hit of the same tankbuster took at
+  least a quarter of your health this fight, the barrier goes up beside the planned mitigation: it breaks, and Dark Arts
+  returns its cost. Before, it stayed back when you survived without it. A tankbuster on another member at the same time keeps
+  it for them.
+- **Dark Knight: in a pull the barrier goes first and alone.** It came behind Reprisal, Oblation and Arm's Length and stood under
+  them, where fewer barriers break. Now they follow it. It waits for one of your own still running, unless you are in
+  danger or no healer lives. Low health and an unmeasured tankbuster also bring the barrier ahead of the smaller mitigations.
+- **Dark Knight: a barrier holds mitigation back only where that pays.** Not with a boss in the fight, not under a tankbuster on you,
+  not without a living healer, and only while your pack attacks whoever carries it.
+- **Dark Knight: The Blackest Night in the countdown is judged per boss.** One barrier that ran out kept it out of every later
+  countdown in the area. Now the first seconds of each fight count, and a boss who opens harder brings it back.
+- **Warrior: Holmgang without a living healer no longer holds the mitigation back.** Holmgang lets the tankbuster through and
+  leaves 1 HP, and nobody heals him after it. RSR now presses the cheapest mitigation the hit is survived with, as it already
+  does for Living Dead.
+- **A tank gives a needed mitigation away only if he stands after it.** His invulnerability takes the tankbuster over for a
+  member about to fall. With Holmgang that needs a living healer, with Living Dead an enemy in reach and a healer.
+- **Gunbreaker: Heart of Corundum and Heart of Stone go on yourself in a pull.** By default they went only on the target of a
+  tankbuster, and a pull has none, so the 25 s mitigation stayed unused there. "How to use Heart Of Stone/Heart Of Corundum"
+  and "How to use Aurora" now start on "Full target usage": the target of a tankbuster, then a member about to die, then you while enemies hit
+  you, then whoever needs healing most. A choice you have saved stays.
+- **Paladin: Intervention goes to who needs it.** The rule for saving someone looked at the member with the most HP and so almost
+  never fired. It now takes the member most in danger, keeps the gauge while you need Holy Sheltron yourself, and helps any
+  member a tankbuster is aimed at, not only the other tank.
+- **Dark Knight: Oblation helps the target of a tankbuster** when The Blackest Night cannot, or beside it. Only with both charges
+  up; "Use Oblation on another party member a tankbuster is aimed at" turns it off.
+- **In a pull your big mitigation waits a little longer.** `Health your mitigation waits for` is 25% by default instead of 30%: in
+  a model on the same random runs fewer tanks die, for about 2% more healing GCDs. A value you set yourself stays.
+- **The big mitigation goes first on every tankbuster RSR sees coming.** Without a BossModReborn module, a marker or a listed cast got
+  the short mitigation first and the big one a weave later, sometimes after the hit.
+- **No mitigation while you cannot die.** Under Hallowed Ground and Superbolide, and low under Holmgang or Walking Dead, your own
+  defence waits until the last GCD of it and then covers the hits after it.
+- **Paladin and Gunbreaker keep their invulnerability when it comes too late.** Hallowed Ground and Superbolide do not stop a hit
+  the game has already reported; RSR spent them on it and you fell all the same. Holmgang and Living Dead still go.
+- **Warrior: Shake It Off no longer strips Damnation or Bloodwhetting in a pull** for an area cast that endangers nobody; Reprisal
+  goes instead.
+- **The invulnerability waits for the rest of your defence.** With "Spend only the mitigation a measured tankbuster needs" off,
+  it was drawn ahead of a ready mitigation that survives the hit. It now waits until the last GCD before the hit.
+- **Tanks: an enemy on a healer or damage dealer is fetched at any distance while Provoke is on cooldown.** Shield Lob,
+  Tomahawk and Lightning Shot skipped an enemy within 3 yalms. The area combo now goes first where it reaches that enemy,
+  and nothing more goes to it once you lead its enmity: then a mechanic holds it, not enmity.
+- **Tanks: the area combo against two enemies only where you hold them for others.** Alone, or without your stance, it now
+  starts where it deals at least as much per GCD as the single-target combo at your level: three enemies from level 94.
+  In a party with your stance it stays at two, for the enmity on the second enemy.
 
 ## Movement safety
 
 With `Check where movement actions land`, **on by default** (it was off and named after BossModReborn alone), RSR asks
 before every action that moves you on its own - Elusive Jump, Hell's Ingress and Egress, Hissatsu: Yaten, Displacement,
-Repelling Shot, En Avant, Smudge, Aetherial Shift, Shukuchi - BossModReborn's danger zones and, with vnavmesh running,
-whether there is floor where you land:
+Repelling Shot, En Avant, Smudge, Aetherial Shift, Shukuchi - BossModReborn's danger zones and, with vnavmesh or MappingTheRealm
+running, whether there is floor where you land:
 - **Jumps and fixed dashes land outside danger and on floor.** The landing point is computed from the distance in the
   effect text; Repelling Shot jumps away from the enemy. A jump over an abyss or into a hole in the arena stays out,
-  with or without a BossMod module; where vnavmesh has no mesh for the place you stand, nothing changes. The game
+  with or without a BossMod module; where neither has a mesh for the place you stand, nothing changes. The game
   itself is asked for floor too: leaps onto a target, dashes and backsteps stay out over an arena section that broke
-  away, without vnavmesh and right up to the edge. On `/rotation MoveForward` or `MoveBack` a fixed dash waits while its
+  away, without either plugin and right up to the edge. On `/rotation MoveForward` or `MoveBack` a fixed dash waits while its
   landing point lies in a danger zone, for as long as the command lasts ("Special state duration", 3 s by default),
   like every dash onto a target. "Skip the check where this movement action lands (BossModReborn, vnavmesh or MappingTheRealm)" in the
   action's settings turns it off for that action. The trace writes "movement check: ... held - ...". When a nameless
@@ -1121,6 +1308,7 @@ off.
   reach the enemy you selected; Thunderclap and Slither reach party members in PvE and enemies in PvP. No leap goes to
   an enemy that is not fighting yet unless you selected it.
 
+
 ### Gaze attacks
 
 - **RSR turns away from a gaze just before it lands.** A gaze is an action with the sheet's gaze mark, an enemy action
@@ -1184,14 +1372,16 @@ off.
   counter moves keep working, and a plan suspension set while RSR's preset ran is set again after clearing it.
 - **Ready for BossModReborn's next version.** After 7.5.8.39 it renames everything other plugins read from it. RSR follows the
   name by itself, also when BossModReborn is updated while the game runs, so predicted raidwides, tankbusters and safe
-  spots stay. That version drops its presets: "Move into positionals through BossMod" pauses there, and "Move to end a
-  death counter through BossMod" needs BossMod's AI switched on.
+  spots stay. That version drops its presets; RSR's two moves through BossMod do not need them.
 - **Your facing holds before a march or about-face order.** Actions that turn you or jump get no target while such an
   order is about to run out. This covers the time to reach the target, the cast, the lock and the measured lead. "Keep
   your facing before a forced march" also covers throws and attacks that go off along your facing when a debuff ends,
   for instance Wingmark, Flesh Forward, Forward with Thee or Eye of the Gorgon. Only actions that turn you wait;
   healing and protecting yourself go on. If you move by hand, the wait starts one GCD earlier, so you have time to
   turn.
+- **RSR's two moves through BossMod work without presets too.** The next BossModReborn drops presets. RSR then switches BossMod's
+  AI on only while it walks you into a positional's side or to the cure of a death counter, and off again; an AI you switched on
+  stays yours.
 
 ## The learned lists
 
@@ -1320,6 +1510,14 @@ off.
 - **Special cases are read as they are:** a single hit announced on a member who carries a resistance down, a hit
   survived behind a barrier, a tankbuster marker followed by a raidwide, the tankbusters known of an enemy, the order
   of a Monk's Solar sequence, and a member who has just left a healing area.
+- **594 more raidwides and 208 more tankbusters are known before they first hit you.** RSR's lists now also carry the
+  casts BossModReborn's fight modules treat as one, so mitigation opens for the first of them without a module
+  running, and each one's size is learned from then on. That covers the Occult Crescent, where RSR never learned a
+  raidwide by itself because it takes a party of four, all five Crucible boards, the Masked Carnivale and many older
+  fights.
+- **A tankbuster marker is not struck off when its enemy dies.** RSR learns markers no hit follows and then no longer defends
+  against them. An enemy killed before its tankbuster landed counted as such, as the hands in the Necron extreme do. In 29
+  fight logs 32 of 39 markers without a hit were of that kind.
 
 ## Damage and rotation
 
@@ -1345,10 +1543,9 @@ off.
   that area where True North goes only at full charges.
 - **Black Mage: Manafont does not wait for Thunderhead.** Upstream refuses it for the 30 s Thunderhead runs after
   every Fire III: two uses in seven minutes instead of four.
-- **Summoner: Searing Light stays with the burst.** It is released as soon as the summon will be ready by the next
-  GCD, and the summon waits for it when it cannot go out ahead; a buff that fell behind is pulled back. As the only
-  Summoner the slot ahead opens only for the burst demi (Solar Bahamut; Demi-Bahamut below level 100), and only that
-  summon is asked for, so its window before Bahamut or Phoenix is not missed. With other Summoners the charge stays
+- **Summoner: Searing Light stays with the burst.** It goes in the weave behind the burst summon (Solar Bahamut;
+  Demi-Bahamut below level 100), and no summon waits for it. As the only Summoner it also goes in Bahamut or Phoenix
+  when it comes back there, and between two summons in a fight in which raid buffs of others were seen. With other Summoners the charge stays
   with Solar Bahamut until another Summoner takes it: Bahamut and Phoenix open only after another Summoner's Searing
   Light stood in your last Solar Bahamut window, or stands in the current one; otherwise the charge waits for the next
   Solar Bahamut, at most one demi longer - unless your GCD is faster than 2.50 s, where that would take up to a minute
@@ -1358,9 +1555,7 @@ off.
   brings Titan forward while you are moving. Which demi comes next is read from the job gauge first, then the summon
   button, then the order seen, each checked against the demi that actually comes; a source that named the wrong one is
   not asked again for the session.
-- **Summoner: Searing Light goes only when the summon can follow.** Carbuncle is there, the summon is ready by the next GCD, and
-  the enemies live long enough; it could go up to 7.5 s early before, and the end of the summon phase ran without it.
-  With less than 10 s left on a pack, it is saved for the next one.
+- **Summoner: Searing Light is saved for the next pack** when less than 10 s are left on this one.
 - **Summoner: the fight opens with the big summon when it is ready.** A filler spell lands the first hit and the summon
   follows, instead of a primal that sends Carbuncle away and holds the big summon back for 6 to 8 s. While you are
   moving, a primal still opens.
@@ -1463,7 +1658,6 @@ off.
   when its 5-second cast would not finish before the predicted end of the pause.
 - **Dark Knight:** Blood is pooled for the burst — Bloodspiller and Quietus under Delirium, in the
   two-minute window or above 70 Blood.
-- **Sage:** Addersgall is spent on Druochole just before it overflows.
 - **Dancer:** when the dance partner dies or carries a raise's weakness, Closed Position picks a partner within range;
   a partner chosen by name is replaced only for death or weakness. Changing a living partner waits until the next
   Standard Step, Finishing Move or Technical Step is due: ending takes Standard Finish and Devilment from the old
@@ -1610,10 +1804,10 @@ off.
   back from an enemy that reflects magic and keep using their weaponskills; casters and healers attack Leviathan's
   head, whose reflection of ranged attacks does not concern spells. The ranged attack of tanks and melee jobs
   (Lightning Shot, Tomahawk, Enpi and the like) is held against such a reflection. Provoke, interrupts, stuns,
-  Reprisal, Feint and Addle reach such an enemy, so a tank can pull it off the healer. Quelling Wave, a spell, may
-  also strip Needles Out. `Do not attack enemies whose spikes damage their attackers`, **on by default**; off, RSR
-  attacks them, as a spike status of the built-in list does not count as invulnerability; one you add yourself does.
-  `DefenseTrace.log` names each enemy left alone and which attacks it turns back.
+  Reprisal, Feint and Addle reach such an enemy, so a tank can pull it off the healer. `Do not attack enemies whose
+  spikes damage their attackers`, **on by default**; off, RSR attacks them, as a spike status of the built-in list
+  does not count as invulnerability; one you add yourself does. `DefenseTrace.log` names each enemy left alone and
+  which attacks it turns back.
 - **An enemy the next hit kills comes first.** A petrified enemy whose status says that taking damage
   means instant death (Stone Curse - the cyclops piece under Medusa's gaze) is taken off the field with
   one hit before it recovers, for every job.
@@ -1964,6 +2158,74 @@ off.
 - **With "Burst automatically" off, the actions behind a buff still go.** Paladin, Red Mage, Dancer, Bard, Reaper,
   Gunbreaker, Scholar and Blue Mage: actions do not wait the whole fight for one you switched off or for the buff you
   press yourself; Paladin uses Imperator and its Confiteor chain then.
+- **White Mage: Holy no longer waits for The Blackest Night while a member is about to fall,** nor with a boss in the fight.
+- **BossMod walks you into a positional's side only when you get there in time.** The step starts only when it fits before RSR
+  decides on True North, or before the weaponskill without a charge. A later one moved you for nothing.
+- **White Mage: Holy goes into a slowed pack that will not outlive the slow.** "Hold Holy while the pack is slowed"
+  now counts only enemies that live long enough to be stunned afterwards. In 50 recorded pulls half the enemies were
+  dead 20 seconds after Arm's Length, and waiting lost almost half of what the stun prevents. A pack that stands
+  longer is still kept waiting.
+- **Invulnerable enemies are recognised again by their status.** RSR compared the status icon with a number the game no longer uses, so an enemy
+  whose Invincibility was missing from the built-in list was attacked for nothing - the Guardian Knight in the Forked Tower: Blood, the King Ahriman
+  piece on the fifth board of the Crucible while its helpers live. It now reads the icon and the text from the game.
+- **Numbered treasure mobs keep their order under area attacks.** With `Treasure dungeons - Strict numbered mob order`
+  on, a higher number is no target while a lower one lives, but area attacks could still kill it early. They now leave
+  it alone once your largest hit there could kill it.
+- **Bonus mobs of the Aquapolis are attacked first,** like those of the later treasure dungeons.
+- **Occult Dispel opens the Guardian Knight.** A Phantom Time Mage of level 4 takes his Invincibility off as soon as he is in range; before, RSR never
+  used the spell on him.
+- **Dispels take every benefit the game lets them take.** Quelling Wave, Occult Dispel and Eerie Soundwave went by
+  short hand-kept lists. They now ask the game which statuses can be removed. On the Crucible boards a beastmaster
+  with a wavekin familiar also strips Physical and Magic Vulnerability Down, Fire Resistance Up, Life Siphon and Ice
+  Spikes, for 50 TP each. Quelling Wave no longer tries to remove Needles Out, which cannot be removed. Occult Dispel
+  and Eerie Soundwave deal no damage, so they skip a benefit or an enemy that ends within the next weaponskill.
+- **An enemy behind an energy field can be hit again once you stand close.** In the Final Coil of Bahamut, Turn 2, the
+  nodes and Kaliya turn away ranged attacks and spells; standing in melee range lifts that for you. RSR did not
+  notice, so healers, casters and ranged damage dealers who stood right did nothing from 59 % on. Provoke, interrupts
+  and dashes are no longer held back by the field at all.
+- **Short attacks no longer wait out an announced downtime with their buff.** While No Mercy, Fight or Flight, Raging Strikes or
+  Lance Charge waited for the end of a downtime BossModReborn announced, Blasting Zone, Circle of Scorn, Expiacion, Sidewinder and
+  Jump stood still with it. They now go before the boss leaves and are back when he is.
+- **Gunbreaker: with burst off, defence no longer skips the weave before Gnashing Fang** for a No Mercy that does not come.
+- **The tincture goes ahead of the attack abilities on every job.** Reaper, Samurai, Paladin, Warrior, Red Mage, Pictomancer,
+  Summoner, Sage and Scholar drank only when no attack ability was left, and part of its 30 seconds fell behind the burst.
+  Dragoon, Monk, Ninja, Viper, Dancer, White Mage and Astrologian drank ahead of mitigation and heals; those now go first. An
+  own damage buff due in the same weave also goes first: Riddle of Fire, Chain Stratagem, Ley Lines, Divination.
+  With no enemy in reach it waits.
+- **Summoner: Searing Light goes right behind the summon, and no summon waits for it.** It went ahead of Solar Bahamut and lay over
+  the summon's own GCD, which deals no damage. Now it is up before the first Umbral Impulse and covers a second primal GCD
+  behind the demi. With a faster GCD the summons keep their pace; when the buff comes back while the demi stands, Enkindle
+  and the finisher wait for it.
+- **Summoner: no Searing Light with burst off**, as the party buffs of every other job.
+- **Summoner: Painflare, Necrotize and Fester go under any running Searing Light**, not only while Solar Bahamut stands, and
+  the tincture goes in the burst phase even when another Summoner's buff stands there.
+- **A second Summoner no longer keeps a loose Searing Light from the raid buffs of the others.** While one of them runs and
+  nobody holds the Solar phase, it goes at once.
+- **Party damage buffs do not replace the same buff on other members.** If you were dead or out of range when another
+  player of your job buffed the party, RSR now waits until his buff has run out on the members around you too.
+- **Red Mage: Dualcast raises before it sleeps.** With a member down, Sleep on an enemy's cast or on a further attacker in a
+  deep dungeon took the running Dualcast, and the raise came two GCDs later. Sleep still goes first when the cast is
+  measured to bring a living member near death.
+- **Damage charges are no longer left over when a boss dies.** RSR releases charges kept for a burst once no such burst comes
+  before the boss falls. Ley Lines, Life Surge, Meikyo Shisui and Ten counted as friendly actions and were left out.
+- **Black Mage: the second Ley Lines charge waits for a raid buff.** One raid buff of another member on you or the target
+  releases it, as do the first 15 seconds and a party without raid buffs. Before, both charges went at once, whatever "Use
+  all Ley Lines charges on cooldown" said.
+- **White Mage: Thin Air before a raise only when the raise follows.** It goes with Swiftcast ready or running, or where a
+  hard cast is allowed and you stand still, and then gives the last charge too. Before, a charge went with every death,
+  mostly into the next attack.
+- **Scholar: Energy Drain empties the gauge for Dissipation only when Dissipation goes.** While Dissipation waited for Chain
+  Stratagem, every Aetherflow stack went into Energy Drain at once and none was left to heal with.
+- **Sage: in a pack the last Phlegma charge goes too.** Dyskrasia is instant, so nothing has to be kept for moving: 1,380
+  against 510 potency on three enemies.
+- **Monk: five chakras go into Enlightenment or Howling Fist where that deals more**, by the tooltips: from three and five
+  enemies on.
+- **Ninja: Ninki is spent before the next weaponskill would overfill the gauge**, by the gain its tooltip states.
+- **Machinist: below level 90 Reassemble goes to Spread Shot or Scattergun only where that deals more than the tool it would
+  go to otherwise** - from six or seven enemies on, and in any pack at the levels where no tool takes it.
+- **Bard: Apex Arrow no longer waits for a damage over time that is not there**, as in a pack or after a change of target.
+- **Dark Knight below level 90: Edge of Shadow or Darkness is used in the burst.** The condition asked for Shadowbringer and
+  Living Shadow at levels that do not have them.
 
 ## PvP
 
@@ -2061,6 +2323,8 @@ off.
   and shields whoever is about to fall. Scholar casts Biolysis between two Expedients, spreads his barrier with
   Deployment Tactics, and calls Seraph for a single hurt member. Astrologian keeps a charge of Double Cast for
   healing. Sage moves Kardia to the member under attack.
+- **PvP: one light hit no longer triggers Guard.** The look-ahead behind Guard, Recuperate and the heal thresholds now reacts to repeated hits, or
+  to one that would leave you to be healed if it came again, as it already does in PvE.
 
 ## Beastmaster and the Crucible
 
@@ -2826,6 +3090,14 @@ off.
   announced hits on the party by default and interrupts casts when Flying Sardine cannot. Blood Drain and Divination
   Rune wait until the MP for Angel Whisper or White Wind run short. Devour, Missile and MP have no thresholds of their
   own, and Snort is not used as an interrupt, which it is not.
+- **Blue Mage: Whistle and Tingle go only with an enemy in Triple Trident's reach.** From afar both ran out unused.
+- **Blue Mage: Apokalypsis is used, and Phantom Flurry no longer blocks your burst.** Both hit once a second while you
+  stand, and one begun in Waxing Nocturne keeps its raised damage to the last tick. One of them now closes the Moon
+  Flute window and runs on into Waning, where nothing else could go. Outside the window Apokalypsis goes where it
+  deals more than Being Mortal and the spells it holds back, mostly on two or more enemies in a line. Phantom Flurry
+  goes after your other abilities instead of among the first. New option, on by default: `Use Apokalypsis where it
+  deals more than what it holds back`.
+- **Blue Mage: Being Mortal no longer delays a spell.** RSR pressed this ability in place of a GCD; now it goes between two.
 
 ## Deep dungeons
 
@@ -2873,8 +3145,8 @@ off.
 - **Diagnostics window** — Settings → UI → Windows → **Show Diagnostics Window** (off by default):
   the rotation's status, the damage table's store state and last rated hit, the last area heal
   weighed, the last movement action withheld, why each HP potion is or is not used, and per hold
-  whether it last held or gave way. Its close button, Escape and the gamepad back button turn it off;
-  Escape and the back button turn the Control window off the same way.
+  whether it last held or gave way. Its close button turns it off; Escape and the gamepad back button
+  turn off neither it nor the Control window.
 - **`DefenseTrace.log`** in the plugin's config folder records every action the defensive chain chose,
   with every source standing at that moment and the game's status for that action, and every enemy hit
   on you. It keeps every session; each starts with its date and time and the commit the plugin was built
@@ -2993,6 +3265,11 @@ off.
   uses its own values.
 - **Restoring the settings backup keeps your settings when it cannot be read,** instead of putting every default in
   place. A restore and a reset of all settings also act on the running rotation at once.
+- **Escape no longer turns RSR's display windows off for good.** With the focus on the State, Control or Diagnostics
+  window - after a click on Auto or Manual, say - the next Escape closed it and switched its setting off, so it was
+  missing after the next start; the gamepad back button did the same. Now only its close button, `/rotation Control` for
+  the State window and the settings do that. Escape goes to the game instead, also with the Next Action or Intercepted
+  Action window focused, and none of these windows takes the focus when it appears.
 
 ## Frame time and stability
 
@@ -3043,6 +3320,14 @@ control window. RSR uses a RebornMaterial (7.5.7.5 or later) that keeps each fon
   are renewed every frame; kept for 15 ms, above about 66 frames per second a rule could act on the previous frame.
 - **With no RSR window open, nothing is drawn,** which saves a little time each frame.
 - **Your own key press handed on to the game is not sent twice** when another plugin fails while handling it.
+- **The night the clocks change no longer breaks timers.** Every delay and "just used" ran on local time, so after the change to
+  winter time they held for up to an hour. They now run on universal time; clock times on screen and in logs stay local.
+- **RSR's windows no longer load the East Asian font for the language list.** Every text size of every window held its own
+  copy of a 19.5 MB font file, only so that the Language setting can name Chinese, Japanese and Korean in their own
+  script. The list now has one font of its own, loaded when the setting is first shown; its names may miss a character
+  for a moment then. With RSR in English, French or German no other window loads the file: by calculation 136 MB less with
+  the settings open and 58 MB less with the State and Control windows. In Chinese, Japanese and Korean the windows still
+  need it.
 
 ## Defects of the original
 
@@ -3102,3 +3387,6 @@ public or protected member added, changed or removed, or behaviour of the base c
   `StatusHelper.PvPGuardStatuses` and `StatusHelper.GuardWastedStatuses`.
 - `BeastmasterRotation.RallyingCheerTPRestore` gives 30 TP plus 70 per stack of Natural Instinct, as Rallying Cheer's
   effect text states (it gave Rally's 40 before); it and `RallyTPRestore` read their figures from the effect text.
+- **An empty value from another plugin is answered, not thrown back.** `Config.Set`, `Config.SetTemporary` and
+  `OtherCommand` raised an exception in the calling plugin when it passed no text; the settings calls now answer "not
+  set", and the command acts like one typed without a parameter.
