@@ -275,6 +275,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | IsKnownTankbusterCastAt(IBattleChara?, ulong) | An enemy - a helper too - casting at the member with this id an action on the tankbuster list or one the tankbuster table has measured, in the window of the cast recognition. | 1× bestätigt |
 | IsLakshmiCastingSpecialIndicator() | True while an attack of Lakshmi that Vril is for resolves within 3 seconds, or Alluring Embrace is to come. | **verlässlich** |
 | IsLichCastingSpecialIndicator() | True while the Lich's Alexandrian Quake (46419) or Alexandrian Thunder (46427) in the quest battle resolves within 3 seconds. | 1× bestätigt |
+| IsLineCastType(byte) | Whether a cast type of the Action sheet is a line from the caster: type 4, or 12, which the enum does not name. | beschrieben |
 | IsListedHostileCast(uint) | Whether an untargetable enemy casting this action is read as an enemy: the action is on the area, tankbuster or knockback list, or the tankbuster table has measured it. | 1× bestätigt |
 | IsMagicalDamageIncoming() | Determines whether any hostile is casting an action whose attack type is magical ( AttackType.RowId == 5). | 1× bestätigt |
 | IsMovementDestinationSafe(Vector3) | Returns true if the destination is safe to move to, or if BossModReborn IPC is unavailable. | 1× bestätigt |

@@ -65,6 +65,11 @@ public partial struct ActionTargetInfo
 
 		if (Range == 0 && EffectRange == 0)
 		{
+			if (OrderHitsSpared(Player.Object))
+			{
+				return null;
+			}
+
 			return new TargetResult(Player.Object, [], Player.Object.Position);
 		}
 

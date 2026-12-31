@@ -124,5 +124,19 @@
   "kind": "present",
   "situation": "a direction BossModReborn forbids",
   "match": "gaze: (?:holding actions that turn towards|turned|refused).*a direction BossModReborn forbids"
+ },
+ {
+  "id": "familiar-spares-the-zu-eggs",
+  "archive": "A1708",
+  "kind": "absent",
+  "situation": "order held: ",
+  "match": "order missed: "
+ },
+ {
+  "id": "horn-does-not-wait-for-a-held-release",
+  "archive": "A1708",
+  "kind": "present",
+  "situation": "order held: TemperedReleasePvE",
+  "match": "does not wait for its Release, which would hit an enemy no attack may"
  }
 ]

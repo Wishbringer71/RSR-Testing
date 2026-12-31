@@ -6152,6 +6152,66 @@
    "status": "exception",
    "loop": "A1702",
    "reason": "BossModReborn's own rank for an enemy whose hit is likely to wipe the party (AIHints.Enemy, PriorityForbidden), sent as a number over its interface. Not a figure of the game; check_bmr_contract.py holds it against BossModReborn's source."
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.OrderedArea.cs",
+   "code": "private const uint InfernoOfIfrit = 25852;",
+   "values": [
+    "25852"
+   ],
+   "status": "exception",
+   "loop": "A1708",
+   "reason": "row of the Action sheet: Inferno, executed on Summon Ifrit II. A figure executes it, so ActionID has no name for it, and the sheet of the order does not name what it triggers"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.OrderedArea.cs",
+   "code": "private const uint EarthenFuryOfTitan = 25853;",
+   "values": [
+    "25853"
+   ],
+   "status": "exception",
+   "loop": "A1708",
+   "reason": "row of the Action sheet: Earthen Fury, executed on Summon Titan II. A figure executes it, so ActionID has no name for it, and the sheet of the order does not name what it triggers"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.OrderedArea.cs",
+   "code": "private const uint AerialBlastOfGaruda = 25854;",
+   "values": [
+    "25854"
+   ],
+   "status": "exception",
+   "loop": "A1708",
+   "reason": "row of the Action sheet: Aerial Blast, executed on Summon Garuda II. A figure executes it, so ActionID has no name for it, and the sheet of the order does not name what it triggers"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.OrderedArea.cs",
+   "code": "private const uint KamaitachiOfShadow = 25775;",
+   "values": [
+    "25775"
+   ],
+   "status": "exception",
+   "loop": "A1708",
+   "reason": "row of the Action sheet: Phantom Kamaitachi as the shadow executes it. A figure executes it, so ActionID has no name for it, and the sheet of the order does not name what it triggers"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.OrderedArea.cs",
+   "code": "private const uint AethericBurst = 44934;",
+   "values": [
+    "44934"
+   ],
+   "status": "exception",
+   "loop": "A1708",
+   "reason": "row of the Action sheet: Aetheric Burst, executed on Parting Blow. A figure executes it, so ActionID has no name for it, and the sheet of the order does not name what it triggers"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.OrderedArea.cs",
+   "code": "&& Vector3.Cross(axis, toEnemy).Length() - enemy.HitboxRadius <= row.XAxisModifier / 2f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1708",
+   "reason": "XAxisModifier is a line's full width; half of it is the distance to either edge, geometry rather than a claim about the game"
   }
  ]
 }

@@ -114,9 +114,8 @@ Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
   nach ihrer gemessenen Gefahr. Brett 3 lief am 21., 22. und 23.11.2026 (A973), ohne eine der Regeln unten zu
   brauchen; auf Brett 2 fielen die Taurus-Ebenbilder am 21.11. gemeinsam („kill rule … held/released“). Gebaut, aber an keinem seiner Läufe gesehen, sind diese Regeln (Quellen: Blätter,
   BossMod-Module, Daedalus' Feldnotizen, GluttonyCombos Aufzeichnungen):
-  - Tötungsregeln für Lamien, Morpho und Abaddon, Myconid in der Pfütze und die Sanduhr des Todes beim
-    Königs-Ahriman-Ebenbild (A675);
-  - die Eier des Zu.
+  - Tötungsregeln für Lamien, Morpho und Abaddon, Myconid in der Pfütze (deutsch: Fliegerpilz-Ebenbild) und die Sanduhr des
+    Todes beim Königs-Ahriman-Ebenbild (A675): in keinem der Mitschnitte vom 01. bis 30.12.2026 (A1708).
 
   Auflösung: `DefenseTrace.log` und ACT-Mitschnitt seines ersten Laufs auf einem dieser Bretter, mit den Zeilen
   „kill rule: … held/released" (auch „a break now could fire Death", „roulette needle"), „left alone", „crucible route"
@@ -135,8 +134,6 @@ Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
 - **Treffer aus einer Quelle, die die Objekttabelle nicht hält** (Verdacht). Offen ist der Treffer ohne Objekt; der
   Fall „in der Tabelle, aber keine Figur der Gegnerseite" wird gelesen.
   Auflösung: Protokollzeilen „hit you from a source the object table does not hold". Konzept 08.
-- **BossModReborn: FATE-Modul in Occult Crescent läuft nach dem Weggang weiter** (am Quelltext `be8ff77` gefolgert).
-  Adressat BossModReborn. Konzept 08, „Wann eine BossModReborn-Vorhersage ihn betrifft".
 - **Ein gegnerisches Wirken stoppen: was die gespeicherten Tabellen lernen** (experimentell, seine Vorgaben 18.10.,
   23.10. und 27.10.2026). Offen: welche Anzahl bis zur Immunität die Regel
   lernt; ob ein als schädlich gelerntes Wirken („learned: … worth stopping", A995) danach

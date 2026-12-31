@@ -187,7 +187,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 				brings = "keeps off a part of the damage";
 			}
 			// Not in danger yet, so the familiar out first spends its One with Nature - unless its Release is the retreat.
-			else if ((!WaitsForNature(EffectiveNature((HornOrder)ActiveBattlehorn))
+			else if ((!WaitsForNature(NatureNow)
 					|| (ReleaseRetreatsFamiliar && EffectiveNature((HornOrder)ActiveBattlehorn) == OneWithNatureOrder.Tempered))
 				&& HealingHornWhileFalling(out var fallsIn) is { } healing)
 			{
@@ -662,7 +662,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		WatchChargeHeld();
 
 		// B0: what the active horn spends One with Nature on, as far as the player has it.
-		var nature = EffectiveNature((HornOrder)ActiveBattlehorn);
+		var nature = NatureNow;
 		// R1 (concept 01, A488): a Release after which the familiar leaves (Wespe's Final Sting) waits for a familiar to
 		// take its place; the horn of the familiar out starts its 90 s only with the retreat.
 		// C3 (A491): a Release that deals damage over time to the party (Hypodermic Hustle) waits while you are in danger.

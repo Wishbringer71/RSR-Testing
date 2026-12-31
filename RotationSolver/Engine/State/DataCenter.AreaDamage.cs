@@ -1350,6 +1350,11 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
+	/// Whether a cast type of the Action sheet is a line from the caster: type 4, or 12, which the enum does not name.
+	/// </summary>
+	internal static bool IsLineCastType(byte castType) => castType is (byte)CastType.StraightLine or LineFromCasterCastType;
+
+	/// <summary>
 	/// A731 (concept 13, "Wen die Form erreicht"): the angle of a cone and the inner radius of a ring as the action's omen
 	/// names them - "gl_fan060_1bf" a cone of 60 degrees, "gl_sircle_2010bf" a ring with the figures 20 and 10, as
 	/// BossModReborn's analysis reads them. The ring's figures hold as the inner radius itself or as its share of the sheet's

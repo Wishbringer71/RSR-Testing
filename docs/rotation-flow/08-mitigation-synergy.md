@@ -1312,8 +1312,8 @@ Protokoll vom 04.–10.10.2026 öffnete allein BossModReborn die Abwehr bei 174 
 vorhergesagten Zeitpunkt), bei den meisten ohne Treffer auf ihn (A272, A275). Belegte Ursachen:
 - Türme, Köder und Spreads auf andere; dafür liest die Abwehr die Maske der Getroffenen („Wen sie trifft“ oben in diesem
   Abschnitt).
-- Ein FATE-Modul in Occult Crescent, das nach seinem Weggang weiterläuft (am Quelltext gefolgert; `TODO.md`, Adressat
-  BossModReborn).
+- Ein FATE-Modul, das nach seinem Weggang weiterlief: Es maß die Entfernung zu einer Arenamitte, die mit dem Spieler wanderte. In
+  BossModReborn 7.5.8.40 misst es zum Gegner und endet ab 40 Yalm (`OpenWorldFate`, Quelltext 4be471545, 31.12.2026).
 - Treffer aus Figuren, die RSR nicht als Gegner las: Alle 47 Treffer des Dungeonbosses Hammerschädel (Protokoll vom
   18.10.2026) kamen aus Figuren in der Objekttabelle, die nur Kämpfer als Gegner zählte; ebenso fielen Teile eines
   Gegners, Figuren ohne Unterart und die Helfer von Prüfungen, Raids und Dungeons mit Unterart 11 heraus (Protokolle vom
@@ -1377,7 +1377,8 @@ gelistete Casts mit 1 bis 23 %.
   Crescent werden die Module der Critical Engagements (30 von 30) und des Forked Tower: Magic (4 von 4) nur aktiv, wenn
   er beim Pull in der Arena steht (`CheckPull`), und die Arena eines FATE-Moduls (24 von 24, `OpenWorldFate`) wandert
   mit dem Spieler (gezählt am 13.10.2026 in BossModReborn be8ff77, A275). Den Fall, den sie fangen sollte — ein Kampf,
-  den er verlassen hat —, sieht die Arena deshalb gerade beim FATE nicht.
+  den er verlassen hat —, sieht die Arena deshalb gerade beim FATE nicht; BossModReborn 7.5.8.40 beendet dort das Modul selbst, sobald der
+  Spieler mehr als 40 Yalm vom Gegner entfernt ist.
 
 **Grenzen:**
 - Mit einer Fassung vor 7.5.8.40 ist ein Raidwide hinter einem Einzelmechanismus auf einen anderen bis zu dessen Auflösung

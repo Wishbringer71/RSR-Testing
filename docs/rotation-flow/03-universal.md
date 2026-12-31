@@ -2752,6 +2752,41 @@ Gegner sind:
 - Im Crucible die Eier des Zu, solange der Zu lebt (Konzept 21, K12).
 - Gegner, die eine Tötungsregel zurückhält („Tötungsregeln: zuerst, gemeinsam, erst danach“), wo die Regel es sagt: Eine Fläche ließe sie zu
   früh oder am falschen Ort fallen.
+
+*Flächen, die eine Figur auf deinen Befehl wirkt (A1708):* Manche Taste führt das Spielblatt als Einzelziel ohne Radius, und
+eine Figur auf deiner Seite wirkt darauf eine Fläche. Für diese Regel und für „Don't pull new enemies with AoE“ zählt die
+Fläche, die im Kampf wirkt, nicht die Taste. Vollständig geprüft an jedem Wirktext, der Gegner in der Mehrzahl oder alle
+Ziele nennt (xivapi v2, 31.12.2026); es sind diese:
+
+| Taste | was wirkt, und wo |
+|---|---|
+| Enkindle Bahamut, Enkindle Phoenix, Enkindle Solar Bahamut | Akh Morn, Revelation, Exodus – 5 Yalm um das Ziel |
+| Summon Ifrit II, Summon Titan II, Summon Garuda II | Inferno, Earthen Fury, Aerial Blast – 5 Yalm um das Ziel |
+| Phantom Kamaitachi | der Schatten, 5 Yalm um das Ziel |
+| Parting Blow | Aetheric Burst des Begleiters, 8 Yalm um das Ziel |
+| Trick, Tempered Release | die Aktion des Begleiters auf dem Horn: Kreis um das Ziel, Kreis um den Begleiter, Kegel oder Linie von ihm zum Ziel |
+
+Form, Radius, Reichweite und Breite nennt das Blatt der gewirkten Aktion. Ein Kegel oder eine Linie beginnt, wo die Figur
+steht; steht sie weiter vom Ziel als die Reichweite, beginnt er am Rand der Reichweite, denn so weit läuft sie vorher. Eine
+Fläche, deren Text keine Gegner nennt (Schutz für die Gruppe), ist keine. Fängt sie an einem Ziel einen solchen Gegner, nimmt
+die Taste ein anderes Ziel in Reichweite oder wartet. „AoE usage: Off" sperrt diese Tasten nicht: Ohne sie ruft der
+Beschwörer keine Primae und der Beastmaster wechselt kein Horn. Gegner mit Stacheln zählen hier nicht: Der Rückwurf trifft
+den Angreifer, und das ist die Figur, nicht du.
+*Ausnahme:* Steht der Beastmaster in der kritischen Klasse, gehen Trick und Tempered Release, die heilen, schützen oder das Rudel
+aufhalten, und Parting Blow, der dem nächsten Begleiter Platz macht. Was es kostet, kommt später; der Tod kommt jetzt.
+*Selbstkontrolle:* Trifft eine freigegebene Fläche doch einen solchen Gegner, schreibt die Protokolldatei „order missed“, und die Aktion
+zählt für den Rest der Sitzung als voller Kreis um die Figur und um das Ziel. Den Winkel eines Kegels nennt das Blatt bei Begleitern nicht; es
+zählt alles, was nicht hinter der Figur steht. Gemessen an 33 Einsätzen mit mindestens zwei Getroffenen, die mehr als 2,5 Yalm entfernt standen (34 Mitschnitte
+vom 01. bis 30.12.2026): In 9 stand, welches Ziel man auch als Mitte nimmt, einer mehr als 60 Grad daneben, in 3 mehr als 90 Grad; die 120 Grad der
+eigenen Kegel wären zu schmal. Der Preis ist ein Trick, der öfter wartet. Wartet eine Taste oder wechselt sie das Ziel, steht dort „order held“.
+*Preis:* Der Beschwörer ruft an einem Gegner, neben dem ein noch nicht kämpfender steht, keine Primae und kein Enkindle, solange „Don't
+pull new enemies with AoE“ an ist – wie jede Fläche.
+*Selbstständige Figuren* (Automaton Queen, Living Shadow, die automatischen Angriffe eines Begleiters) lenkt keine Taste; ihre
+Flächen bleiben.
+
+*Beleg:* In allen acht Kämpfen gegen den Zu (05. bis 07.12.2026) traf keine Aktion des Spielers ein Ei, und in jedem
+zerschlugen Aktionen des Begleiters welche, zusammen 30 (Konzept 21, K12).
+
 Gegner, die nur unverwundbar sind, gehören nicht dazu: Sie zu treffen kostet nichts. Trägt ein unverwundbarer Gegner zugleich eine
 Stopp-Markierung, ist er ein Ei des Zu, hält ihn eine Tötungsregel zurück oder wirft er Angriffe zurück, gilt die Regel auch für ihn (A1550);
 ob das im Kampf zusammen vorkommt, ist unbelegt.
@@ -2792,9 +2827,18 @@ Rudel, dessen Fläche um ihn keinen anderen Mittelpunkt hat. (0) löst den Rück
 (B) verliert auch die Flächen weit weg. Für Schadensklassen und Heiler überwiegt (A); für den Tank überwiegt (A) mit
 der Ausnahme (C).
 
+*Optionen für Flächen einer Figur auf Befehl:* (0) Nullvariante: Die Taste gilt als Einzelziel – der Begleiter zerschlägt Eier, ein
+Enkindle weckt den gehaltenen Schläfer neben dem Ziel. (A) Gebaut: Die gewirkte Fläche wird geprüft wie eine eigene. (B) Diese Tasten
+sperren, solange ein solcher Gegner lebt: Auch Flächen weit weg von ihm entfallen, und der Beastmaster wechselt im ganzen Kampf kein
+Horn. (C) Nur in der Rotation des Beastmasters prüfen: Beschwörer, Ninja und jede fremde Rotation behielten den Fehler. (D) Den Boss von
+den Eiern wegführen: eine Bewegung für Schaden, ausgeschlossen. Stärke von (A): dieselbe Liste, dieselbe Folge bei jedem Job. Schwäche: Ein
+Entfesseln, das am Ziel nie frei wird, bleibt liegen. Chance: Steht ein zweites Ziel frei, geht nichts verloren. Bedrohung: ein Horn, das auf
+sein Entfesseln wartet, blockierte den Wechsel; das löst Konzept 01, B0. Es überwiegt (A).
+
 *Gegenthese 1:* Ein Gegner wandert in die Fläche, nachdem sie ausgelöst ist. Nicht abwendbar: RSR prüft beim Auslösen;
 eine Fläche mit Wirkzeit trifft, wer bei ihrem Ende darin steht. Preis: ein Treffer, so selten wie ein Gegner, der in der
-Wirkzeit in den Kreis läuft.
+Wirkzeit in den Kreis läuft. Bei einer Figur auf Befehl ist die Zeit länger (Bottomless Desert 3 bis 4 s, sonst meist 0,1 s), und die Figur
+bewegt sich mit ihrem Ziel; Eier und Schläfer stehen.
 *Gegenthese 2:* Die Kegelprüfung um dich nimmt die Blickrichtung erst nach der Entfernung; ein Gegner hinter dir sperrt
 dann einen Kegel, den er nicht träfe. Widerlegt: Wie bei den Zielen der Fläche zählt `FilterAffectsByFacing` nur, wer im
 Kegel steht.
@@ -3574,9 +3618,9 @@ Es überwiegt (A).
   Die Spur nennt den Halt mit Grund, und von Hand geht es weiter. Ein solches Mitglied nennt keine Quelle, und sein
   Überlebender begänne seine Aktion ohnehin. Ein Mitglied, das nie anwählbar war, zählt nicht („Wer lebt"); ein
   echtes, das erst spät anwählbar wird, zählt ab dann – vorher hält es kein anderes zurück.
-*Gegenthese 2 – Eine Fläche des Begleiters oder ein DoT trifft das zurückgehaltene Mitglied:* Die Flächensperre gilt für
-deine Aktionen; ein Trick deines Begleiters oder ein laufender DoT schlägt weiter. Preis: Das zurückgehaltene Mitglied
-verliert weiter LP. Reicht das bis zu seinem Fall, bevor das andere bei L steht, beginnt die Aktion des Überlebenden
+*Gegenthese 2 – Der Begleiter oder ein DoT trifft das zurückgehaltene Mitglied:* Die Flächensperre gilt für
+deine Aktionen und die Flächen, die dein Begleiter auf deinen Befehl wirkt („Gegner, die keine Fläche treffen darf“); seine automatischen
+Angriffe und ein laufender DoT schlagen weiter. Preis: Das zurückgehaltene Mitglied verliert weiter LP. Reicht das bis zu seinem Fall, bevor das andere bei L steht, beginnt die Aktion des Überlebenden
 doch – so selten wie ein Begleiter, der eine Rücklage von W/2 des ganzen Stroms allein abträgt.
 *Gegenthese 3 – Die Gruppe steht weit auseinander:* Liegt der Weg zum Überlebenden über W/2, reichte eine Rücklage von
 r × W / 2 nicht. Abgedeckt durch den Weg T („Weg T“, A730): Die Rücklage schrumpft um den Weg, und beide fallen näher

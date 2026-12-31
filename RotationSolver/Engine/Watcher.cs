@@ -212,6 +212,7 @@ public static partial class Watcher
 			// every filter below.
 			ObserveStuns(set);
 			FamiliarAreas.Observe(set, playerObject.GameObjectId);
+			ActionTargetInfo.ObserveOrder(set, playerObject.GameObjectId);
 			ObserveSleep(set, playerObject.GameObjectId);
 			// Concept 23, G7 (A994): which enemies the party hits, for the deep dungeons' sleep.
 			DeepDungeonCrowd.ObservePartyHit(set, playerObject.GameObjectId);

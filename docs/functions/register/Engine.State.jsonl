@@ -264,6 +264,7 @@
 {"k":"DataCenter.IsKnownTankbusterCastAt(IBattleChara?, ulong)","c":"6a73c9897499","t":"bbc0165315bd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsLakshmiCastingSpecialIndicator()","c":"6011520d609b","t":"d8ce26dca7e9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DataCenter.IsLichCastingSpecialIndicator()","c":"bc6065f21bce","t":"fb40212b8751","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.IsLineCastType(byte)","c":"9c4a6aaa7466","t":"68ff3ac2ac8d","w":"session-1708","s":"2026-12-31T21:45Z","v":[]}
 {"k":"DataCenter.IsListedHostileCast(uint)","c":"4118c9de3ad2","t":"6f84d9d1e9cf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsMagicalDamageIncoming()","c":"32277926543b","t":"bc60fabcdafa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsMovementDestinationSafe(Vector3)","c":"e6c190206678","t":"572cea6020aa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

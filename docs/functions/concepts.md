@@ -86,6 +86,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [BST\_Reborn.HornIsSafe(HornOrder)](Rotations.Limited.Beastmaster.BST_Reborn.md#bst_reborn)
 - [BST\_Reborn.HornPlanScore](Rotations.Limited.Beastmaster.md#bst_rebornhornplanscore)
 - [BST\_Reborn.InterruptAbility(IAction, out IAction?)](Rotations.Limited.Beastmaster.BST_Reborn.md#bst_reborn)
+- [BST\_Reborn.NatureNow](Rotations.Limited.Beastmaster.BST_Reborn.md#bst_reborn)
 - [BST\_Reborn.RecordFight()](Rotations.Limited.Beastmaster.BST_Reborn.md#bst_reborn)
 - [BST\_Reborn.SafeHornReadyWithin(float)](Rotations.Limited.Beastmaster.BST_Reborn.md#bst_reborn)
 - [CustomRotation.BuffReturnsAfterDeath(IBaseAction)](Rotations.Core.CustomRotation.md#customrotation)

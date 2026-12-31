@@ -28,7 +28,11 @@ public partial struct ActionTargetInfo
 		{
 			foreach (var target in canTargets)
 			{
-				yield return target;
+				// Concept 03 (A1708): an order on which a figure makes an area is judged by that area.
+				if (!OrderHitsSpared(target))
+				{
+					yield return target;
+				}
 			}
 
 			yield break;
@@ -92,7 +96,9 @@ public partial struct ActionTargetInfo
 	{
 		var untouchable = DataCenter.UntouchableHostiles;
 		var countering = DataCenter.CounteringHostiles;
-		if ((untouchable.Count == 0 && countering.Count == 0) || IsSingleTarget || EffectRange <= 0 || action.Setting.IsFriendly || centre == null)
+		var ordered = OrderedActionId != 0;
+		if ((untouchable.Count == 0 && countering.Count == 0) || (!ordered && (IsSingleTarget || EffectRange <= 0))
+			|| action.Setting.IsFriendly || centre == null)
 		{
 			return false;
 		}
@@ -103,10 +109,22 @@ public partial struct ActionTargetInfo
 		foreach (var enemy in untouchable)
 		{
 			if (enemy != null && enemy.GameObjectId != centre.GameObjectId && !(sleeps && DeepDungeonCrowd.IsHeldAsleep(enemy))
-				&& GetCanTarget(centre, enemy))
+				&& Reaches(centre, enemy))
 			{
+				if (ordered)
+				{
+					TraceOrderHeld(enemy);
+					return true;
+				}
+
 				caught.Add(enemy);
 			}
+		}
+
+		// What turns an attack back strikes the figure that made it, not the player.
+		if (ordered)
+		{
+			return false;
 		}
 
 		// A1423: a tank's area around himself may take the spikes along to fetch a loose pack back.

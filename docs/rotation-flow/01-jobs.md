@@ -3606,7 +3606,7 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
   Abklingzeit des Beast Mode je Familie: Beastskin, Vileskin, Seedsower, Scaleskin 90 s; Scouring Ash 60 s; Soul Crush
   30 s; Cloud Skim 3 s; Quelling Wave ist ein Zauber im GCD (2,5 s; xivapi 44896 bis 44903, 16.12.2026).
   Was Entfesseln auf die Gruppe legt (Lebensentzug 21 s, −20 % Verwundbarkeit 48 s), läuft nach dem Rückzug weiter.
-- *Scheidender Schlag* (10 s): Ätherstoß des Begleiters auf Ziel und Umstehende (8 Yalm), danach Rückzug.
+- *Scheidender Schlag* (10 s): Ätherschub des Begleiters auf Ziel und Umstehende (8 Yalm), danach Rückzug.
 - *Shield Charge* (ab Stufe 24, 60 s, ab Stufe 36 drei Ladungen): Ansturm, Fläche 300 ab Stufe 38 (Merkmal
   Beastmastery), darunter weniger.
 - *Stufen* (`Action.ClassJobLevel`, Trait; xivapi v2, 02.11.2026): Kampfhorn I ab 1, Scheidender Schlag 6, Dressur 8,
@@ -3692,6 +3692,14 @@ situation" ordnet die bereiten Hörner nach Lage.
     bereit ist, bliebe One with Nature stehen und hielte Entfesseln bereit, also käme kein Scheidender Schlag: Der
     Begleiter bliebe draußen, die anderen Hörner ruhten (ab Werk das dritte Horn auf Stufe 20 und 21; auf „Neither" auf
     jeder Stufe ab 18). Das ist ein Defekt, keine Wahl; deshalb steht die Regel nicht hinter der Option.
+  - *Ein Entfesseln, das nicht gehen darf, hält kein Horn auf (A1708).* Fängt die Fläche des Entfesselns einen Gegner, den keine Fläche
+    treffen darf (Konzept 03, „Gegner, die keine Fläche treffen darf“), wartet es. Solange kein anderes Horn bereit ist, kostet das nichts:
+    Der Begleiter bliebe ohnehin, und das Ziel kann sich bewegen. Ist eines bereit, nimmt das Horn Borrow, wenn keine Kinship läuft
+    (Borrow gibt die Kinship und Lingering Vantage ohne Treffer), sonst tritt der Begleiter ohne Entfesseln ab. *Abwägung:* Weiter
+    zu warten hielte den Begleiter bis zum Ende des Kampfs draußen und die anderen Hörner still; das kostet mehr als ein Entfesseln
+    (450 bis 800 Attacke-Wert gegen 1.000 bis 1.500 des Scheidenden Schlags und das Entfesseln des nächsten). *Gegenthese:* Borrow verdrängt
+    eine laufende Kinship, die ein anderes Horn bringen soll. Deshalb nur, wenn keine läuft. Preis: Das Entfesseln, das auch schützt
+    oder aufhält, entfällt außerhalb der kritischen Klasse mit.
   - *R1 – Abtreten nur mit Ersatz* (A488). Zwei Aktionen lassen den Begleiter abtreten: Scheidender Schlag immer;
     Entfesseln bei einem Begleiter, dessen Entfesseln es laut Wirktext tut
     („Familiar retreats from combat upon execution"; heute nur Schlussstich der Vespula, xivapi v2 Action 44954,

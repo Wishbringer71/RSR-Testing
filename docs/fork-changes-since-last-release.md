@@ -42,6 +42,11 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Beastmaster, gear from a treasure** that you sell later frees its slot in RSR's count. A treasure with full item slots no longer recommends
   a damage item you cannot take.
 
+- **Beastmaster: your familiar no longer breaks the zu's eggs.** Parting Blow, Trick and Tempered Release go to an enemy with no egg in
+  the familiar's area, or wait. A horn whose release cannot go uses Borrow or leaves without it. In critical danger the protecting ones still go.
+- **Summoner, Ninja and Beastmaster: areas made by a summon count as areas.** Enkindle, the level 90 primals, Phantom Kamaitachi and the
+  familiar's actions spare sleeping, marked and held enemies, and follow "Don't pull new enemies with AoE".
+
 - **Bard: in the burst, Rain of Death goes on a pack**, and Heartbreak Shot on a single enemy.
 - **Black Mage on the move** uses up every instant spell, Paradox and Firestarter among them, before Triplecast or Swiftcast. With "Keep one Polyglot stack for
   movement" on, waiting for Transpose no longer spends the last stack.

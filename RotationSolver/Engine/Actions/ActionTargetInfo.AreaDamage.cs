@@ -91,7 +91,8 @@ public partial struct ActionTargetInfo
 	private static ulong _sparedByFinish;
 
 	/// <summary>
-	/// True when the attack's area around the centre (or around the player, by his facing) would hit another enemy that
+	/// True when the attack's area around the centre (or around the player, by his facing) - its own or, for an order, that of
+	/// the figure carrying it out - would hit another enemy that
 	/// is not fighting yet, while the settings spare such enemies. Always false for friendly actions; writes the wait
 	/// to the trace.
 	/// </summary>
@@ -117,7 +118,7 @@ public partial struct ActionTargetInfo
 
 			if (!aroundPlayer)
 			{
-				if (GetCanTarget(centre, t))
+				if (Reaches(centre, t))
 				{
 					DeepDungeonCrowd.TraceWait(action.ID, t);
 					return true;

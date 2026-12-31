@@ -6,7 +6,7 @@
 {"k":"BST_Reborn.ApproachSpeed(uint)","c":"501ded24910f","t":"387a77f9ef84","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.ArrivalPending(IBattleChara, out IBattleChara?)","c":"28d4ec0911a4","t":"6b3980a9f4a4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.AssignBetweenFights()","c":"645b0a776813","t":"1eaa72934d37","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BST_Reborn.AttackAbility(IAction, out IAction?)","c":"6e85d65ca44b","s":"2026-12-31T20:24Z"}
+{"k":"BST_Reborn.AttackAbility(IAction, out IAction?)","c":"ecc3df316b35","s":"2026-12-31T21:45Z"}
 {"k":"BST_Reborn.BeastmasterState","c":"38399131af5e","t":"d36eb27d362d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.BeastskinReaches","c":"d02383f30eb3","t":"60eaf6f9f169","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.BeforeTheCall(out IAction?)","c":"a06665cafcc5","t":"f6bd5bea3d09","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -28,7 +28,7 @@
 {"k":"BST_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"cf5191c66c53","s":"2026-12-31T20:24Z"}
 {"k":"BST_Reborn.DispelAbility(IAction, out IAction?)","c":"61807628c1de","s":"2026-12-31T20:24Z"}
 {"k":"BST_Reborn.EffectiveNature(HornOrder)","c":"f7e027cbd8c2","x":"Returns what the given horn spends One with Nature on: its setting, with Borrow falling back to Tempered Release and that to Neither when the action is disabled or not learned. Neither for any other horn value.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BST_Reborn.EmergencyAbility(IAction, out IAction?)","c":"0b47ebc54930","s":"2026-12-31T20:24Z"}
+{"k":"BST_Reborn.EmergencyAbility(IAction, out IAction?)","c":"4e43dbfecab6","s":"2026-12-31T21:45Z"}
 {"k":"BST_Reborn.EndPull()","c":"bbbf16676e0e","t":"2460b864136b","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BST_Reborn.EnmityNote","c":"374308b96855","t":"367d6c888e17","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BST_Reborn.EnmityNoteDue(EnmityNote, ulong, bool)","c":"1b09e781c4bb","t":"4835c9da3e8f","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -77,6 +77,7 @@
 {"k":"BST_Reborn.MeasuredPart(BeastmasterPet, HornOrder, CrucibleBoard.Enemy[])","c":"4208d9833ed0","t":"267ffb185150","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"7631d243e209","s":"2026-12-31T18:00Z"}
 {"k":"BST_Reborn.MoveForwardGCD(out IAction?)","c":"2cdf986afa67","s":"2026-12-31T18:00Z"}
+{"k":"BST_Reborn.NatureNow","c":"e2e7813274cc","t":"85fb4653922f","w":"session-1708","s":"2026-12-31T21:45Z","v":[]}
 {"k":"BST_Reborn.NoteFamiliarOut()","c":"f63e626eba52","t":"31c4847dd53c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.OpenTo(CrucibleBoard.Enemy[]?, CrucibleBoard.Ailment)","c":"f58297ead794","t":"141baa13e8e0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.OpenToStop(FamiliarProfile, CrucibleBoard.Enemy[]?)","c":"8b7d32f5b54d","t":"c469643432bf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -92,6 +93,7 @@
 {"k":"BST_Reborn.Reached(IBaseAction)","c":"131a90dfd6bc","s":"2026-12-31T18:00Z"}
 {"k":"BST_Reborn.RecordFight()","c":"9cb42424e9d8","t":"04667a457f4b","x":"Records what the fights in this area showed: the most enemies fighting at once in the last one, and whether you were in danger in any or dead. Another area starts both anew, but a danger is stored with your level and counts there again in later sessions. A fight's end also releases horns held by hand.","why":"The danger does not simply start anew: it is saved in DangerousAreas and set again on entering at that level or below; BST_Reborn.cs:1499-1513, 1526-1543","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BST_Reborn.RefreshFinalPlan()","c":"f20efcfc65a9","t":"4e04b87885d8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"BST_Reborn.ReleaseHeldByArea","c":"59644184a7fd","t":"7a73ab7a9c15","w":"session-1708","s":"2026-12-31T21:45Z","v":[]}
 {"k":"BST_Reborn.ReliefCanFollow()","c":"475e66f40d9b","t":"42b56dc4ece9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.RetreatBeforeNextFight()","c":"18dd5d0b04c5","t":"4afc7e08f641","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BST_Reborn.SafeBy(FamiliarProfile, OneWithNatureOrder, bool, bool, bool, bool)","c":"13b20222eddf","t":"d57230e30112","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}

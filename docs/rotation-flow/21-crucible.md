@@ -4267,18 +4267,26 @@ jedem Kampf, der es werden kann; Preis: ein Serum oder ein Unterbrecher bleibt f
 (A572, A588; die Regeln selbst: Konzept 03, „Tötungsregeln: zuerst, gemeinsam, erst danach“; Einstellungen
 „Crucible of the Unbroken - Zu logic" und „Kill rules of known fights", ab Werk an). Quelle der Kämpfe: BossModReborn
 27be42256 (05.11.2026, Werkzeugquelle, Module „Contributed" oder „WIP"), Daedalus 74659a6 (Feldnotizen), GluttonyCombo
-1.0.4.305 (15.10.2026, Mitschnitte), die Blätter (xivapi v2, 05.11.2026). Im Spiel gesehen ist nur die Regel der
-Tablitauren; die übrigen stehen auf Blättern, Modulen und fremden Feldnotizen (TODO,
+1.0.4.305 (15.10.2026, Mitschnitte), die Blätter (xivapi v2, 05.11.2026). Im Spiel gesehen sind die Regeln der
+Tablitauren und der Eier des Zu; die übrigen stehen auf Blättern, Modulen und fremden Feldnotizen (TODO,
 „Beastmaster: Brettregeln, die noch kein Lauf brauchte“).
 - *Die Eier des Zu, Brett 3 – erst danach* (A572, aus Daedalus 74659a6, v0.1.112:
   „Every egg broken before it hatches makes the Zu stronger, and a run died there after three were broken: a weaponskill went straight into an egg, Shield Charge (it hits everything within 6 yalms of its target) broke the two beside a hatched Cockerel, and Tempered Release went out at a Pullet").
   Der zu piece (Namensblatt 14572) ist ein Elitegegner des dritten Bretts; seine Eier sind „zu egg" (14575, 14576).
   *Was gilt:* Solange ein zu piece lebt, ist ein zu egg kein Ziel und trifft keine Fläche (Konzept 03,
-  „Gegner, die keine Fläche treffen darf") – Schildansturm, Parting Blow und jede andere Fläche suchen einen
-  Mittelpunkt ohne Ei oder warten. Die Einstellung steht neben Upstreams Ymir- und Siren-Regel. *Verworfen:* Daedalus'
+  „Gegner, die keine Fläche treffen darf") – Schildansturm, jede andere eigene Fläche und die Flächen, die dein
+  Begleiter auf Parting Blow, Trick und Tempered Release wirkt, suchen einen Mittelpunkt ohne Ei oder warten. Die Einstellung steht neben Upstreams Ymir- und Siren-Regel. *Verworfen:* Daedalus'
   Freigabe der Flächen, sobald der Zu unter 15 % fällt: eine Zahl ohne Herleitung; ob ein Ei dann noch schadet, belegt
   nichts. *Gegenthese:* Ohne Flächen dauert der Kampf länger. Widerlegt im Sinne seiner Spielweise: Ein stärkerer Zu
   kostet LP, die längere Dauer Schaden.
+  *Gesehen (acht Kämpfe vom 05. bis 07.12.2026, alle gewonnen; A1708):* 16 Eier stehen im Ring, die meisten 9 bis 16 Yalm vom Zu. In zwei
+  Wellen schlüpfen je zwei (9,7 s) zu Hahn und Henne. Der Zu bekommt je zerschlagenem Ei einen Stapel Brutrage (Status 5433, höchstens 16,
+  bis zum Kampfende). Sein ungeblockter Autoangriff traf im Mittel mit 101 ohne Stapel (20 Treffer), 130 bei einem oder zwei, 152 bei drei,
+  176 bei vier (11 Treffer), 203 bei fünf (4 Treffer): etwa ein Fünftel mehr je Stapel. Eigene Aktionen trafen kein Ei; Aktionen des Begleiters
+  zerschlugen je Kampf eines bis fünf, zusammen 30: Ätherschub auf Hahn oder Henne zwischen den Eiern, Entfesseln mit 12 bis 20 Yalm um den Zu
+  und Dressur auf die Henne. *Gegenthese:* Ein Ei, das beim Schlüpfen zerbricht, erspart einen Gegner (zweimal). Sie trägt
+  nicht: Hahn und Henne fallen, die Brutrage bleibt. *Preis:* Ein Entfesseln mit 12 Yalm und mehr um den Zu ist kaum je frei; das Horn nimmt dann
+  Borrow oder wechselt ohne es (Konzept 01, B0).
 - *Tablitauren, Brett 2 – gemeinsam:* younger und elder tablitaur piece (14556, 14555). Fällt einer, beginnt der
   andere Endless Slashes (48214, 9 s Wirkzeit laut Blatt), danach trifft eine Linie von 80 × 70 Yalm die Arena (48216;
   BossModReborn: „Enrage – if one dies before the other too early"). Daedalus im Feld (25.10.2026): ein Stier fiel,
@@ -4313,8 +4321,8 @@ Tablitauren; die übrigen stehen auf Blättern, Modulen und fremden Feldnotizen 
   *Abwägung im Kampf:* (B) stärkt: Er fällt nicht vor dem letzten Morpho durch eine deiner Flächen, und solange er
   viele LP hat, treffen deine Flächen das Rudel um ihn wie bisher. Schwäche: Darunter warten deine Flächen auf die
   Gegner bei ihm, und der Kampf dauert länger. Chance: Seine Regeneration hebt seine LP wieder über das Maß, dann sind
-  Flächen wieder erlaubt. Bedrohung: ein Treffer größer als jeder gemessene in diesem Gebiet; die Flächen deines
-  Begleiters (Entfesseln, Tempered Release) lenkt RSR nicht über diese Sperre. (0) kostet Verwirrung je weiteren Morpho,
+  Flächen wieder erlaubt. Bedrohung: ein Treffer größer als jeder gemessene in diesem Gebiet; die automatischen Angriffe
+  deines Begleiters lenkt RSR nicht; seine Flächen auf Befehl gehen über dieselbe Sperre (Konzept 03). (0) kostet Verwirrung je weiteren Morpho,
   (A) Schaden im ganzen Kampf. Es überwiegt (B).
   *Falsifikation:* (1) *Kein Defekt:* Er hat so viele LP, dass eine Fläche ihn nie tötet – widerlegt, wo er durch
   Treffer, die ihm gelten (Flächen um das Rudel, dein Begleiter), unter einen Treffer sinkt; seine Regeneration hebt ihn

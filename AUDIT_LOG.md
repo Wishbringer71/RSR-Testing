@@ -45738,6 +45738,32 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
   Installationen nebeneinander braucht.
 - *Prüfgrad:* statisch, Compile, Prüfskripte; im Spiel nicht zu beobachten außer im Fenster der Optionen.
 
+### A1708 · Flächen, die eine Figur auf Befehl wirkt: der Begleiter zerschlug die Eier des Zu (31.12.2026)
+
+- *Anlass:* Gegenprobe der wartenden TODO-Einträge an allen Mitschnitten (34 verschiedene, 01. bis 30.12.2026) und 16 Spuren.
+- *Befund:* Der Zu lief achtmal (05., 06. und 07.12.2026). Aktionen des Spielers trafen kein Ei; Aktionen des Begleiters zerschlugen in jedem Kampf
+  eines bis fünf, zusammen 30. Je Ei bekam der Zu einen Stapel Brutrage; sein ungeblockter Autoangriff stieg im Mittel von 101 auf 203 bei fünf Stapeln.
+- *Ursache:* Das Blatt führt Parting Blow, Trick und Tempered Release als Einzelziel ohne Fläche. Die Sperre für Gegner, die keine Fläche treffen
+  darf, prüfte nur Aktionen mit eigener Fläche. Dieselbe Klasse: drei Enkindle, drei Primae ab Stufe 90, Phantom Kamaitachi (gesucht in 244 Wirktexten,
+  die mehrere Gegner nennen, gegen die Form im Blatt).
+- *Jetzt:* Die Fläche der gewirkten Aktion entscheidet (`ActionTargetInfo.OrderedArea.cs`), für diese Sperre und für „Don't pull new enemies with AoE“. Ein Horn, dessen
+  Entfesseln nicht gehen darf, nimmt Borrow oder wechselt ohne es (`BST_Reborn.OrderedArea.cs`). In der kritischen Klasse gehen heilende, schützende und
+  aufhaltende Befehle trotzdem.
+- *Eigener Fehler:* Frühere Auswertungen nannten den Kampf ungesehen, weil sie nach „Zu“ suchten; der deutsche Name ist Montisaurus-Ebenbild (BNpcName 14572),
+  das Ei Montisaurus-Ei (14575, 14576). Ein Nullbefund ohne belegten deutschen Namen war keiner.
+- *Zugschutz:* In 1.243 Flächen des Begleiters und 393 der Beschwörer-Figuren kam außerhalb des Crucible kein Rudel hinzu, das noch nicht kämpfte, bis auf höchstens
+  einen Fall auf offener Welt; die Regel folgt dort dem Text der Einstellung, nicht einem gesehenen Schaden.
+- *Kegel der Begleiter:* Der Winkel steht in keinem Blatt. In 9 von 33 Einsätzen mit mehreren fernen Getroffenen stand, welches Ziel man auch als Mitte nimmt, einer mehr als 60 Grad daneben
+  (Thunderbolt bis 111, Bubble Shower bis 115, Heave bis 138 Grad); die 120 Grad der eigenen Kegel sind widerlegt. Es zählt der Halbkreis vor der Figur, nach einem Fehltreffer der volle Kreis.
+- *Übrige Wartepunkte, an 34 Mitschnitten und 16 Spuren:* Todeswand: 71 Paare aus Gebiet und Ringaktion trafen einen Spieler, keine davon namenlos, zu den sieben ohne eigenes Wirken führt
+  BossModReborn 7.5.8.40 ein Modul. Stopp eines Wirkens: 44 Versuche an 34 Wirken, ein Abbruch durch Schlaf (Megaschlag, Nebeltrift-Coeurl), kein Gegner nach mehreren Schlafen immun geworden, keines
+  der als lohnend gelernten Wirken danach versucht. PvP, Astrologe, Blaumagier, Zielkreis von Hand, Treffer ohne Objekt, Flucht, Tötungsstapel und Zauberbuch: kein Fall. Diese Einträge bleiben.
+- *Vorhersage:* Im nächsten Kampf gegen den Zu steht „order held: …“ in `DefenseTrace.log`, keine Zeile „order missed: …“, und im Mitschnitt kein Stapel
+  Brutrage nach einer Aktion des Begleiters. „order missed“ zeigt, dass Form oder Ort falsch angenommen sind.
+- *Dabei geschlossen:* Der Wartepunkt „FATE-Modul in Occult Crescent läuft nach dem Weggang weiter“: In BossModReborn 7.5.8.40 (4be471545) misst `OpenWorldFate.CheckReset`
+  zum Gegner statt zur mitwandernden Arenamitte und endet ab 40 Yalm. In RSR war nichts zu ändern.
+- *Prüfgrad:* statisch, Compile, Prüfskripte, Mitschnitte vor der Änderung; die Wirkung danach ist im Spiel nicht gesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
