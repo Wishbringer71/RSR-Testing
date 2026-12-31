@@ -34,6 +34,7 @@ zweites Mal und würde altern.
 | [`24-code-structure-and-cost.md`](24-code-structure-and-cost.md) | Wo kann der Code modularer, allgemeiner, sparsamer an Rechenzeit und Speicher und robuster gegen eigene Fehler werden, ohne dass sich im Kampf etwas verschlechtert – woran wird das gemessen, und was halten und kosten die Prüfmittel des Repositorys (Build, Abhängigkeiten, CI, Sitzungsbrief, Prüferrunden)? |
 | [`25-pvp.md`](25-pvp.md) | Was tut RSR in PvP, wo PvP eigene Aktionen, eigene Zustände und andere Gegner hat, und wo holt es dort dasselbe Optimum heraus wie in PvE? |
 | [`26-character-stats.md`](26-character-stats.md) | Welcher Charakterwert bringt wann welchen Bonus, ab welchem Wert tritt erst wieder eine Verbesserung ein, und welche Materia gehört für den meisten Schaden in ein angelegtes Ausrüstungsset? |
+| [`27-function-documentation.md`](27-function-documentation.md) | Was tut eine Funktion des Codes, wo steht sie, wer ruft sie – und wie oft ist ihre Beschreibung am heutigen Code bestätigt, sodass eine Aussage sich auf sie stützen darf? |
 
 **Ebenen** (seine Vorgabe „Universell zuerst“, Ordnung in `20`): Eine Regel steht auf der höchsten Ebene, auf der sie
 für alle gleich gilt.

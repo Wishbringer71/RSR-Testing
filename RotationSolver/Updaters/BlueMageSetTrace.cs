@@ -131,6 +131,9 @@ internal static class BlueMageSetTrace
 		DefenseTrace.Line(text.ToString());
 	}
 
+	/// <summary>
+	/// Returns the action's name in the client's language, "empty" for id 0 and "unknown" for an id without a row.
+	/// </summary>
 	private static string Name(uint id)
 	{
 		if (id == 0)

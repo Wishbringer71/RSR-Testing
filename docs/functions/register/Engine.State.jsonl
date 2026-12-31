@@ -1,0 +1,313 @@
+{"k":"DataCenter","c":"2f0ad32c66ec","t":"aa635be906ed","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AboveContentLevel","c":"97a9290f1108","t":"281416ebfb8e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.ActivePet","c":"6bbc40a2eecf","x":"Returns the game's data on the player's summoned pet, or null when there is none.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.AddActionRec(Action)","c":"b347c6519df7","x":"Records an own spell, weaponskill or ability: sets LastAction and LastGCD or LastAbility, the time of the last action, and adds it to the record, whose oldest entry drops out when full. Other categories are ignored.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.AddCommandAction(IAction, double, CommandTarget?)","c":"d2ab3ab9d187","x":"Queues an action asked for by command for the given number of seconds, optionally with a target. The same action replaces its earlier entry; the one that expires first stands first.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.AddDamageRec(float)","c":"1058f817edc4","x":"Records damage an enemy action did to the player as a share of maximum HP; zero is ignored and the oldest entry drops out when the queue is full. DPSTaken reads it.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.AddStreamHit(float, ulong)","c":"b40b8be3802b","t":"b5c3beeb83fc","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.AffinityOf(BeastmasterPet)","c":"1c8bb68f2029","x":"Returns the affinity of a Beastmaster pet from the built-in table; None for an id outside it.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.AimedHitLeaves(IBattleChara, out uint, out float, out float, out IBattleChara?)","c":"120b4a99f83a","t":"261ec61eeb18","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AimedTankbusterLeaves(IBattleChara, out uint, out float, out float)","c":"e441094185f9","t":"d3686cffbfe7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AimedTankbustersLandWithin(IBattleChara)","c":"81ce174e3990","t":"cee49c509fd7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnimationLock","c":"9d3879a6016d","t":"e09e3de125b0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnnounceAreaShare(uint, float)","c":"16b5da136041","t":"6904ffe49e18","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnnouncedAreaAction","c":"fa5503d076f1","t":"cf75e80bf4cd","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnnouncedAreaShare","c":"4a482edabd6e","t":"1fd7071c5504","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnnouncedAreaShareLifetime","c":"5db4184b870a","t":"d3544fb5d83a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnnouncedHitCallsForHealFirst(out string)","c":"be6519990e36","t":"1f48a98f5641","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnnouncedHitDropsUnprotectedBelow(float, out string)","c":"ab9a7991552f","t":"66aa8e289934","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnnouncedHitIsLarge","c":"93e30962f3c8","t":"341063d59489","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnnouncedHitKills(out bool)","c":"ba2d49300657","t":"9d07d2b699b6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnnouncedShareOf(uint, IBattleChara, out float)","c":"aa837104b9ec","t":"1618d7f5b451","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnyEnemyFightsParty()","c":"a1c1d03f76e7","t":"835d78ec03e6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnyHostile(Func<IBattleChara, bool>)","c":"7af36dc79fe8","t":"ebec74272545","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnyLiving(JobRole, bool)","c":"c1d52fa1f41f","t":"c08e4cdfcb53","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnyLivingHealer(bool)","c":"d16f9b7431b4","t":"9095cb7e5cea","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnyLivingRaiser(bool)","c":"dcbc638d4cfc","t":"eff0fa24d302","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnyLivingRaiser(bool, bool)","c":"9c97823194df","t":"bdf5001864e0","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.AnyMemberAttacked(float)","c":"7b93769acf23","t":"2d8ab7b67457","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnyMemberCritical()","c":"f53ec7053f17","t":"1330abe43d25","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnyMemberToHeal()","c":"e6aef7d06102","t":"2a1580f2e658","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AnyRecordedActionSince(DateTime, ReadOnlySpan<ActionID>)","c":"bfe03ea0bca2","x":"True when one of the given actions was used by the player at or after the given time, as far as the limited record reaches.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.AreaCastCanReachPlayer(IBattleChara, Action)","c":"9784ed61e8d8","t":"5b7317062be3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaCastIsWorthMitigating(uint, IBattleChara)","c":"fa5150cb0072","t":"a24b35bd4f17","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaCastReaches(IBattleChara, Action, IBattleChara)","c":"44badf3b9de2","t":"8af7e7e66b64","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaCastReachesParty(IBattleChara, Action)","c":"83397e324399","t":"20b00548eb8c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaCastWindowLeft(IBattleChara, bool)","c":"13495fe8b415","t":"3bc524854ddc","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaDefenseOpenFor","c":"66019f2d20a9","t":"9b486a8097ca","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaHitAnnounced","c":"0faf5602830b","t":"02acada28533","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaHitHorizon(uint, IBattleChara?)","c":"6e711074dfce","t":"eec6844aeae7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaHitPending","c":"69f6e3cb278b","t":"d82354da72a4","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaHitReachesPlayer","c":"16f6d99849b4","t":"994558c3d62a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaHitReachesPlayerForDefense","c":"dbbeca621627","t":"56f2d36186ce","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaMaySparePull(bool)","c":"e0ab153565a3","t":"2b76e5a961e9","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaMeasurementTally","c":"3cb95ffa8d95","t":"dc6cdcca91d6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaMeasurementTallyText","c":"21a6d913552b","t":"679b3329f782","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaShape","c":"af8ce9b39029","t":"0f3b84dff23a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaShape.Reaches(IBattleChara)","c":"5881a04a663e","t":"17a9aebf6ea9","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.AreaShapeReaches(IBattleChara, Action, IBattleChara)","c":"f8f8e55e3e3f","t":"4b11eef69b17","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.AreaShareCallsForMitigation(float, float)","c":"3c83f505b67e","t":"deca46e5133a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AreaShareNow(uint, IBattleChara?, out float)","c":"6ebb9425d98f","t":"b2ec18e40726","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AskForHostileList()","c":"16b6b0f87573","t":"4d95bc1aac79","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.AverageTTK","c":"6c0eba3aa7f0","x":"Returns the mean of the estimated seconds until each hostile target dies, over those with an estimate; positive infinity while none has one. Kept for a short time.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.BMPet","c":"b739dd52800d","x":"True while the player's summoned pet is one of the Beastmaster's.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.BMPetAffinity","c":"447919308305","x":"Returns the affinity of the summoned Beastmaster pet; None without one.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.BMPetKinType","c":"39485661ded4","x":"Returns the kind of the summoned Beastmaster pet, such as Beastkin or Cloudkin; None without one or for an unknown kind.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.BMRActiveModuleType","c":"7985b82f11ea","x":"Returns the name of BossModReborn's running module type, asked again at most once a second; null when there is none, the interface is missing or the call fails.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.BMRCrucibleOpponents","c":"120fdf3f0fc0","x":"Returns the opponents BossModReborn names for the Crucible, asked again at most every ten seconds; empty while that interface is not available.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.BMRRaidwideCasts","c":"41a30032d489","t":"babfb7bf3fb8","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.BMRTankbusterHitsPlayer","c":"2efc7e8adb90","t":"bb59b212c8cd","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.BMRTankbusterImminent","c":"f9e5ab43a28f","t":"3a7a1bc9a531","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.BMRTankbusterNames(IBattleChara)","c":"07a6cd495e38","t":"3bd58ce61bf2","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.BMRTankbusterNamesEveryOtherTank","c":"d71ee219829b","t":"3e637e1995c9","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.BMRTankbusterReachesPlayer","c":"ec6efafa1c81","t":"ff9c1fdcf600","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.BaseClass()","c":"4fd166be044c","x":"True when the player is a starting class without a job stone, such as Gladiator or Arcanist. False without a player.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.BmrRaidwideCast","c":"cf7055f305c1","t":"ba9db2930db8","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.BmrRaidwideIsSmallListedCast(out float, out uint)","c":"80e506bd41f7","t":"2bbf890bbe99","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.BossInCombat","c":"ec4d1afd74a9","t":"80f5c3a4b00b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.BossInFight","c":"c7dd71bb50fd","t":"508a63f2e593","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CalculatedActionAhead","c":"9ce25a15c748","t":"39dd01145f48","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CanRaise()","c":"355ceceb3232","x":"True when the player has any means to raise: a Phoenix Down allowed by its setting, a healer, Summoner or Red Mage at the raise level, or a raise from a phantom job or a Variant or Criterion dungeon. False in PvP and for Arcanist. MP and cooldowns are not checked.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.CastAimedAt(IBattleChara)","c":"4c9e2565e4a6","t":"6e0f9be31271","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CastCannotBeLeft(IBattleChara, float)","c":"f39d409c5d22","t":"fae7d3dfa3e1","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CastCertainlyDodgeable(IBattleChara)","c":"cca589b35c10","t":"d048eef3ada6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CastDirection(IBattleChara)","c":"96aba64593fb","t":"2817c9755dd6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CastLeavesMemberNearDeath(IBattleChara)","c":"35f6e7b66709","t":"ab32df49c0cd","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CastLocation(IBattleChara)","c":"df40f0cd84d3","t":"1ea4112c9ee7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CastReachesPlayer(IBattleChara)","c":"ece6d5cc29bc","t":"5f8a74b589b6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CastWindowLeft(IBattleChara, bool)","c":"5af02f4e5da9","t":"69415a21613a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CasterRadius(IBattleChara, Action)","c":"853ee517dcc3","t":"b1240607d43e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CastsBegunBetween(DateTime, DateTime)","c":"d0be19f184ed","t":"d4a4d15bcfe6","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.CheckUnnamedTankbuster(string)","c":"31255fb49f36","t":"6ccf28080ae6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.ClosingSpeed(IBattleChara)","c":"7ea52f919ab5","t":"2d558e8caadd","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CollectMeasuredHitsOn(IBattleChara, float, List<(float LandsIn, float Share)>)","c":"6634f8c62646","t":"a73e66461d0a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CombatFrame(bool, bool)","c":"b68de64941ba","t":"7306ace36fac","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.ComboTime","c":"4ac971818c0d","x":"Returns the seconds left to continue the current combo; 0 when none runs.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.CommandNextAction","c":"9dfde72059fe","x":"Returns the next action asked for by command or another plugin, or null. Entries that have expired or were just carried out are removed on the way.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.ComputeForecastAreaStats(bool, out float, out float, out float, out float)","c":"e0e0ff09afe8","t":"3bbb695a9978","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.ComputePartyHpStats(out float, out float, out float, out float, out float)","c":"da044c63a1e1","x":"Computes lowest, average and standard deviation of the party's health ratios, and average and deviation of the four lowest. Members at 0 are left out, those an area heal cannot help count as full; all 0 when nobody is left. Cached for a few milliseconds.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.ConfirmPendingHeal(IBattleChara)","c":"ff30538508be","t":"2af166b8ce2c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CopyBlacklistedNameIds(HashSet<uint>)","c":"1113444dcd57","x":"Adds the name ids of all blacklisted enemies to the given set, which is not cleared first. Safe to call from another thread.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.CopyTankbusterTargetIds(List<ulong>)","c":"bf7b0663c7be","x":"Replaces the content of the list with the ids of everyone a tankbuster marker sits on. Safe to call from another thread.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.CountedBefore(int, uint, float, IBattleChara)","c":"e946d08af83d","t":"7645c28fea8b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.CountsBeside((IBattleChara Caster, Action Action, float Share, float LandsIn), uint, float)","c":"a27d1439f434","t":"542c453a7123","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.CurrentMp","c":"1ca866b1627c","x":"Returns the player's MP plus what the last own action restores while its effect is still on the way, at most 10000. Without a player only that gain.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.DPSTaken","c":"353e7585989a","x":"Returns the damage the player took from enemies per second, as a share of maximum HP, over the hits of the last five seconds; 2.5 seconds are added to their span, so one hit does not count as endless. 0 without hits.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.DangerFirstAlone","c":"215a98a4e0d1","t":"20638a394a8d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.DefaultGCDElapsed","c":"68eb3f950740","t":"efaa6d33d753","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.DefaultGCDRemain","c":"5e3ef521690d","t":"73503a4558c8","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.DefaultGCDTotal","c":"920b13ac6be4","t":"68c483a728b4","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.DefenseHoldDecision","c":"1b57026c5e39","t":"a0771467f2d7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.DescribeDefenseSources()","c":"85bd402d83c4","t":"a5cd781297ae","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.DigitsAfter(string, string, out int)","c":"6c3f23d56bc7","t":"036452f4ec1c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.EnemiesAttackAnotherTankOnly(ulong)","c":"092a17a01049","t":"ebc2cf408243","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.EngageSparesUnengaged","c":"c6b0b3587f81","t":"e0241468bfc7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.FanAngle(string)","c":"edc0bf81fdf1","t":"0642222b8272","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.FindAreaDefenseOpenFor()","c":"8be91d69b199","t":"1c76137640e9","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.FindAreaHitOnPlayer(bool)","c":"eafb02652741","t":"b31d152883aa","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.FindMarkerBoss()","c":"e3b83638f34f","t":"051d0c4c318b","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.FindPackForAreaAttacks()","c":"475391b9ce91","t":"c9bc8533eb21","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.FindSingleDefenseOpenFor()","c":"85944821a51b","t":"a554998a3629","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.FindUnnamedTankbusterForAnotherTank()","c":"976b8a00c6df","t":"7968e99faafe","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.FloorAt(Vector3, float)","c":"21f28c4af3b3","t":"76ebb80abbef","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.ForecastMinHp(bool)","c":"5b35ec51d7d9","t":"49ffd4eeb98a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.ForgetSmallCastHold()","c":"f0f02bf3fd16","t":"a5f2cc27f77b","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.GCDTime(uint, float)","c":"d094b38cd50c","t":"0cecc2118f7d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.GetActivePlannedAction(uint)","c":"24c8f5de1d95","t":"1395ee018d96","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.GetCommandTarget(IAction)","c":"5592ad1df3d7","x":"Returns the target given with a commanded action, compared by action id; null when the command has none, has expired or does not exist.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.GetCompanion()","c":"ddc47e076c41","x":"Returns the game object of the player's companion chocobo, or null without one or without a player.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.GetLastHealLanding(uint)","c":"5b1ff4fe2e59","t":"184872af9bc3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.GetObservedHealPerCast(uint)","c":"eb4c85b2be86","t":"c656038bb317","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.GetPartyMemberHPRatio(IBattleChara)","c":"57f4231b95b4","x":"Returns a member's health ratio (0..1) with an own heal on its way added and reported damage taken off; 0 without maximum HP. Also confirms the pending heal, follows others' heals and drops the projected heal once it has landed.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.GetPet()","c":"76acc238a3f7","t":"e47d8c9b9279","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.GuardsAgainstPull(bool)","c":"11d49ad8ca34","t":"870583f34eee","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.HasAttackedTargets","c":"34875ef7e7bd","x":"True when the list of enemies the player has damaged since the last reset is not empty.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.HasCompanion","c":"f818ad2e25d6","x":"True while the player's companion chocobo is out.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.HasLivingRaiser(IEnumerable<IBattleChara>?, bool, bool)","c":"cad1e53cfbcb","t":"2ae3a6762cbc","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.HealLanding","c":"7296133b9e1d","t":"93e7c3109099","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.HitDropsBelow(float, float, bool, bool, out string)","c":"5647eab0b3c6","t":"f1ceb7ca00eb","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.HitDueWithin(IBattleChara, float)","c":"2e105be0be4e","t":"6bcc1fb14d00","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.HorizontalDistance(Vector3, Vector3)","c":"cddbc71feae3","t":"7adcb10a1ae8","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.HostileTarget","c":"7317a1553bb3","x":"Gets or sets the enemy RSR attacks. Only its id is kept and looked up again at each read, first at its last place in the object table; null when none is set or it is gone.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.ImperviousPastAimedTankbuster(IBattleChara)","c":"84724f4d4899","t":"c1e639d692a4","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.InCone(Vector3, Vector3, float, float, IBattleChara)","c":"798e8624ee4f","t":"d0ab5918696d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.InUnrestrictedParty","c":"0e8aa6df4d1f","t":"cf3eef521c6b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.InterjectTakes(IBattleChara)","c":"d07286935218","t":"48c843a2a051","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsAgriasCastingSpecialIndicator()","c":"5b7a81f52283","t":"79201040cb45","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsAnyHostileCastingArea()","c":"c08f49951c87","t":"8f46d81f9a6a","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsAnyHostileCastingAreaForMyDefense()","c":"e4af0976eaf2","t":"ea00f2b6f638","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsAnyHostileCastingAtPlayer(ulong)","c":"6ff6550349d4","t":"db6b4b112336","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsAnyHostileCastingKnockback()","c":"aebd85deb304","t":"697faa702eb0","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsAnyHostileCastingListedTankBusterAtMe()","c":"a77e92ad3c68","t":"356f22058b3d","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsAnyHostileCastingTank()","c":"20e5d2fca371","t":"e037b862cf16","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsAreaCastEnemy(IBattleChara)","c":"cf853ac8355c","t":"ea6f5b3c303c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsAreaCastInWindow(IBattleChara, Func<Action, bool>)","c":"fea0f250fff6","t":"138ceae865ab","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsAreaVfxReachingPlayer()","c":"38cf8faf6182","t":"2813e640db9b","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsAverageTTKKnown","c":"a1eb169e7893","t":"f3e1f5d8aaad","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsBmrRaidwide(float)","c":"a6d4d37711e1","t":"edd0e29ef2da","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsCastResolving(IBattleChara?, float, string, ReadOnlySpan<uint>)","c":"0dd36b6e75f1","x":"True when the enemy casts one of the given actions and at most the given seconds are left. The source name only appears in the debug log.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsCastingAreaVfx()","c":"9f28fe3cd0d7","t":"4a15d682f735","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsCastingMultiHit()","c":"e7501f92043c","t":"ac021f3aa074","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsCastingTankVfx()","c":"278e52b456ae","t":"987f4b16d884","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsCastingTankbuster(IBattleChara)","c":"ac02d9289b51","t":"68854233de74","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsCastingVfx(ConcurrentQueue<VfxNewData>, Func<VfxNewData, bool>)","c":"a07015254edc","t":"974348b53ce1","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsDashSafe(Vector3, Vector3)","c":"0a783031c119","t":"209e828085e5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsExtremeCastingSpecialIndicator()","c":"973c2cfc59ce","t":"bb621bcfdc9b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsFalsifiedTankbusterMarker(string)","c":"edb19835f39f","t":"83e6b8665a63","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsFixedDashSafe(float, bool)","c":"a9241012090d","t":"a700d11c823e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsFollowUpOfKeptChannel(uint)","c":"7899fa7cf719","t":"e5f9d4812ba3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsHostileCastingAOEForMyDefense","c":"e1118c85ab54","t":"613768d332b5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsHostileCastingArea(IBattleChara)","c":"177e88b069ce","t":"308eeea32347","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsHostileCastingAreaUnrated","c":"0acfb1746f07","t":"4d662d973217","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsHostileCastingBase(IBattleChara, Func<Action, bool>)","c":"2f5c47eb5ec2","x":"True when an enemy's uninterruptible cast, longer than a GCD, has between one and two GCDs left and its action passes the check. The last GCD before the hit is not covered, as a press would hardly arrive in time.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsHostileCastingLargeArea","c":"a82e198b953a","t":"f7f57ce3cb88","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsHostileCastingListedTank(IBattleChara)","c":"e73006aa7425","t":"d4d5e80f7e04","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsHostileCastingStopBase(IBattleChara, Func<Action, bool>)","c":"3e0ff729b6b0","x":"True when the character's uninterruptible cast passes the check and is within CastingStopTime of its end, or at any time with \"Stop for the whole cast\" on. Interruptible casts never count.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsHostileCastingTank(IBattleChara)","c":"cc3f32d46e88","t":"37ed0bf8104c","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsHostileCastingTankBusterAtMe","c":"4bc0e83e346d","t":"147e87a32ffe","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsInAllianceRaid","c":"45e204340043","x":"True in one of the listed alliance raid areas. The Cloud of Darkness (Chaotic) is not in the list.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsInDelubrumNormal","c":"fccf7f6309a4","x":"True in Delubrum Reginae in its normal version.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsInDelubrumSavage","c":"ae7635f16007","x":"True in Delubrum Reginae in its savage version.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsInDutyReplay()","c":"21ce4f51a018","x":"True while a duty recording is being played back; false without a player.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsInPalaceOfTheDead","c":"2e96f4e70d42","x":"True on any floor of the Palace of the Dead, by area id.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsInPilgrimsTraverse","c":"909688b5018a","x":"True in one of the ten listed areas of Pilgrim's Traverse, by area id.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsKnownTankbusterCastAt(IBattleChara?, ulong)","c":"6a73c9897499","t":"bbc0165315bd","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsLakshmiCastingSpecialIndicator()","c":"6011520d609b","t":"d8ce26dca7e9","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsLichCastingSpecialIndicator()","c":"bc6065f21bce","t":"fb40212b8751","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsListedHostileCast(uint)","c":"4118c9de3ad2","t":"6f84d9d1e9cf","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsMagicalDamageIncoming()","c":"32277926543b","t":"bc60fabcdafa","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsMovementDestinationSafe(Vector3)","c":"e6c190206678","t":"572cea6020aa","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsOnStaging()","c":"136d728e6cfc","x":"True when Dalamud does not run on its release track, a track it does not name included; false when the version cannot be read. Stores the answer in DalamudStagingEnabled.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsOtherPartyMember(ulong, ulong)","c":"6d9059b05305","t":"d83765edc377","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsOwnPartyMarker(ulong)","c":"2f9e3c90fb51","t":"36cdb4a8f99b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsPackTimeToKillKnown","c":"4f5170410e15","t":"6b8311c8464a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsPhysicalDamageIncoming()","c":"882eaecea40d","t":"fc7a194c59d0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsPluginLoaded(string, string)","c":"b797c66177c2","x":"True when an installed plugin with this display name or internal name is loaded; case is ignored.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsRotationTypeAllowed(Job, RotationType)","c":"95aaace46078","x":"True when a rotation of this type may be used on the job: always for Blue Mage and Beastmaster, otherwise only the player's type, or Evolved for jobs that have no other. That list of jobs is empty, so the type has to be Reborn.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsShortCast(IBattleChara?)","c":"c10030a0f8e9","t":"0e4d12f3d44a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsTankbusterAimedAt(IBattleChara)","c":"5132354c3972","t":"96f126515e08","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsTankbusterMarkerPath(string)","c":"9a5902341d2d","t":"8eed3e34f48b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsTankbusterVfxOn(ulong)","c":"7fe6878f42ac","t":"89e90050ce48","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsTankbusterVfxOnPlayer()","c":"206e510ac59e","t":"ae67442f2953","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsTrackedVfxPath(string)","c":"8da3b79c7a50","x":"True for the path of a marker effect: anything in the lock-on folder, and two duty-specific stack markers that lie elsewhere. Case is ignored.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsTyrantCastingSpecialIndicator()","c":"06a829a9c151","t":"8dec081da327","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.IsTyrantCastingSpecialIndicator2()","c":"5f215a2e52aa","t":"7dd6bcce8dfd","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.JobRange","c":"8ac7e8726d50","x":"Returns the range in yalms at which the job fights: 3 for tanks and melee, 5 in PvP, and 25 for everyone else or without a player.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.KeptChannelRunning","c":"0c0e4cec1ee0","t":"b6b0438956af","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.KnownTankbusterAtATank()","c":"b89e4052e9d0","t":"026a97bc27f4","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.LargeAreaCast(bool)","c":"2c28168d08fc","t":"ec1c878da2c6","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.LargeAreaToMitigate","c":"b18ac5cf5ffd","t":"261738c16c96","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.LargeShieldShare","c":"280960cc7eea","t":"168c9d04a5da","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.LargestPack(float)","c":"8b05cbdecc91","t":"006933ffc4eb","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.LastComboAction","c":"94a9794cd172","x":"Returns the action the game's combo stands on; None when the combo has run out or that action is neither a weaponskill nor a spell.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.LastLandingMissedPlayer(IBattleChara)","c":"f2f9fb41b76b","t":"41e443eb280c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.LastResortDeficit(IBattleChara, float, out float, float)","c":"7b567d218ec4","t":"2c750a94974f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.LastResortDeficitNow(IBattleChara, float, out float, float, out float)","c":"917286f07dba","t":"774b041ad354","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.LastResortRelied","c":"48b7c7148f12","t":"d491333d8425","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.LastResortUnlisted","c":"d71aa7f4d5be","t":"171895477ebd","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.LastTankbusterCastLandsWithin(ulong, bool)","c":"20b40293003c","t":"8b2a72d416d3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.LastUseOf(uint, uint)","c":"4f4ed82308cc","t":"70d7f3850959","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.LearnedAreaShare(uint)","c":"3f1d40495204","t":"1f243e1c01dd","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.LeastBarrierAt(float)","c":"989597818799","t":"e8d4f1eb9890","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.LevelOf(ActionID)","c":"4fc4975a3488","t":"94d68a2f0a24","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.LowestPartyMembersAverHP","c":"dceb54e37d71","x":"Returns the average expected health ratio (0..1) of the four lowest living party members, or of all when there are fewer. 0 when there is nobody.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.LowestPartyMembersDifferHP","c":"c02934422246","x":"Returns the standard deviation of the expected health ratios of the four lowest living party members, or of all when there are fewer. 0 when there is nobody.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.MarkerLockHolds(string, bool)","c":"f6f813e01a4c","t":"71ce73de6fde","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.MechanicNeedsFeet(float, out string)","c":"235b5a5696ec","t":"52352d056bbb","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.MitigationDecidesLife(IBattleChara, IBattleChara, StatusID, float)","c":"c9c8a5088ce6","t":"65ba64a45d5a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.MobsTime","c":"f93a059bde94","x":"True when at least as many visible enemies stand within job range as the setting for automatic defence asks for.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.MoveSafetyRefusal","c":"2c82085eaf7d","t":"ddaef4a9335d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NavmeshDescribesArena()","c":"565d2b6f35c9","t":"f0a8049da257","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.NavmeshFloorAt(Vector3, float)","c":"aa179b88a42b","t":"1e8b2d7d1da2","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.NextAbilityToNextGCD","c":"9c484e0cf950","t":"91fb437142be","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NoFightFollowsInThisDuty","c":"7c2372e6f596","t":"2a984472509a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NoPoslock","c":"92180848e9fe","x":"True while the movement lock must not hold: it is switched off, the player is in an event, the unlock key or R1 on the gamepad is held, or both mouse buttons with that option on.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.NoTankBeside","c":"addc58b1ecf0","t":"733802749dc3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NoTankNoHealerBeside","c":"7bdfb8200123","t":"69956104c2c0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NotFightingYet(IBattleChara)","c":"251fdfbbb151","t":"b1c200f1e798","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NoteBmrRaidwide(float)","c":"64345601d625","t":"41f731003c92","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NoteBmrRaidwideHeld(float, uint)","c":"c4ec2703cef1","t":"fdc8c39d51ee","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NoteCastsBeside(uint, float, float)","c":"0ea05813b276","t":"2c498bb176c0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NoteMitigationSkipped(uint, string, float)","c":"c0165e8054c8","t":"f52c42ac0449","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.NoteOwnMarker(VfxNewData)","c":"5ad5dd14f384","t":"ad11441733d5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NoteOwnMarkerHit()","c":"d85c70b3db52","t":"ff148fde68ee","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NoteProactiveMitigationHeld(float, uint)","c":"1ed89286535a","t":"bda43aaee8fe","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NoteSmallCastHold(string, float, uint, ref DateTime)","c":"139752b05ba8","t":"5b7bf262abd7","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.NoteTankbusterHelpHeld(IBattleChara, uint, float, float, float)","c":"4d7f8d38d5c5","t":"8097801dd8bc","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NoteUnconfirmedReading(string, uint, float)","c":"e06dfcbb5be4","t":"1657078758ff","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.NumberOfHostilesInMaxRange","c":"3aac3ab6a207","x":"Counts the hostile targets within 25 yalms of the player, whatever the job.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.NumberOfHostilesInRange","c":"05c16cdc6de7","x":"Counts the hostile targets closer to the player than the job's own range (JobRange).","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.NumberOfHostilesInRangeOf(float)","c":"a249e399cf16","x":"Counts the hostile targets closer to the player than the given range in yalms.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.NumberOfPartyMembersInRangeOf(float)","c":"359e7204e284","x":"Counts the party members closer than the given range in yalms, the player himself included.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.OmenShape(Action)","c":"1ba639d7aed4","t":"cbb22f61b749","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.OnlyAidsEnemy(uint)","c":"8a54c9dba983","t":"3b402866fada","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.OutOfContentSync","c":"1bd2c670bc23","t":"d4b3f048b77c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.OutOfContentSyncReason","c":"325ac3574701","t":"7418d7bd8246","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.PackForAreaAttacks","c":"22be09bdc4de","t":"3ce64c66db3d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.PackTimeToKill","c":"a6004cc601d8","t":"1c38229905de","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.PackTimeToKillCorrected","c":"6987aad2f36d","t":"2cd858d39b02","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.PartyFights","c":"1867f08819d2","t":"92f964d79f40","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.PartyMembersAverHP","c":"b385f809b1dc","x":"Returns the average expected health ratio (0..1) of the living party members; those an area heal cannot help count as full. 0 when there is nobody.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.PartyMembersDifferHP","c":"563aa24c5ee1","x":"Returns the standard deviation of the living party members' expected health ratios, on the 0..1 scale: how unevenly the party is hurt. 0 when there is nobody.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.PartyMembersHP","c":"7d99cb92e693","x":"Yields the expected health ratio (0..1) of each valid party member above 0, computed at each enumeration. Unlike the party averages it does not count members an area heal cannot help as full.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.PartyMembersMinHP","c":"46eb4bead6fa","x":"Returns the lowest expected health ratio (0..1) among living party members; those an area heal cannot help count as full. 0 when there is nobody.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.PartyTank","c":"b2bd7e8dbe37","t":"5855e023e3bc","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.PartyThroughMitigation(uint, IBattleChara?, float)","c":"c859dfcd62c8","t":"66611377c8bc","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.PendingHealTarget","c":"8d279914e046","t":"a8be23712553","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.PlainAreaShape(IBattleChara, Action)","c":"2b6a3af67d27","t":"dea04b1bbb49","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.PlainAreaShape(IBattleChara, Action, IBattleChara?, float, float)","c":"b0b6e528d3fc","t":"c878156786f1","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.PlayerCurrentLevel","c":"a99fb2b49259","x":"Returns the current job's own level as the game state holds it, 0 when that cannot be read.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.PlayerFateId","c":"e7fa39317954","x":"Returns the id of the FATE the player is in, 0 when there is none or his level is above its maximum, so that he would have to sync first.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.PlayerSyncedLevel()","c":"ed8bc95fb57a","x":"Returns the level the player's actions are limited to: the synced level under level sync, otherwise his own, capped at the maximum level of his account.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.PressReachesBeforeSnapshot(float)","c":"094821e1fa5d","t":"b2cd05a80c6d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.PullsIfHit(IBattleChara, bool)","c":"c80d6f2aa43c","t":"056f33fad3bc","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.RaidTimeRaw","c":"2ae10c4033f7","x":"Gets or sets the seconds since the fight began, 0 when none has. Setting it moves the start back by that much; a negative value clears it.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.RaiseLevel","c":"b2661dc211d5","t":"aa6ae488afc4","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.ReadCastsBeside()","c":"03f29d769dbd","t":"6f59ef1d2b77","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.ReadKeptChannel()","c":"d580cfbfb40b","t":"04d088b03c48","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.RealmDescribesArena()","c":"b0dad5de3621","t":"7a305bdbea44","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.RealmFloorAt(Vector3, float)","c":"985bf7dfe356","t":"e488a9874ec7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.RealmFloorBelow(Vector3, float, float)","c":"102b427bcbcc","t":"746295f7a95b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.RecordActions","c":"d5dc6095decb","x":"Returns a copy of the player's recorded actions, newest first.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.RecordAnnouncedAreaShare(uint, IBattleChara)","c":"66b0fd323c09","t":"074add22a369","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.RecordAreaMeasurementOutcome(uint, string, string)","c":"4719df7f4758","t":"6ab73f798b91","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.RecordHealEffect(uint, IReadOnlyList<(ulong Id, uint Amount, uint Hp, uint MaxHp)>)","c":"85d638c1e26a","t":"1b8129815095","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.RefinedHP","c":"c9cb85a6c586","x":"Returns the expected health ratio (0..1) of each valid party member by object id, with heals on their way added and reported damage taken off. Kept for a few milliseconds; the same dictionary is refilled, so callers must not keep it.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.ReliedOnBefore(uint)","c":"3e8a1f197e91","t":"ee21101c8c53","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.RemoveCommandAction(uint)","c":"04a6981e89c1","t":"7c7164c98d43","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.ResetAllRecords()","c":"49d326970041","x":"Clears the combat records and the lists of targets, hostiles, party and alliance. The list of enemies whose casts are read (AreaCasters) stays until the next target update.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.ResetBmrData()","c":"93db9ce05153","x":"Sets everything read from BossModReborn back to \"nothing known\": no module, times at float.MaxValue, position and dash safety null. The planned actions of its cooldown planner stay.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.ResetBmrPlanData()","c":"6d6c635d6e5c","t":"2a258d090608","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.ResetCombatRecords()","c":"75bd29dcdf9d","x":"Clears everything recorded during a fight: last actions, health and damage records, projected heals, markers, tankbuster targets, holds and the caches built on them. The time of the last action is set to now, and unread deaths are learned first.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.ResetHealMeasurements()","c":"b2e4362a4680","t":"ba258e47ef9a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.ResolvePendingHeal(bool)","c":"b5d170337a90","t":"bbe1edeb0e0f","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.Role","c":"d12801ba004b","x":"Returns the player's role from the job sheet, for Blue Mage the one its Aetheric Mimicry gives; None for a job without one. Kept until the job changes.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.SameAttackHits(Action)","c":"74c8904579a2","t":"21ed836fdb11","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.SceneNamesAnotherTank(IBattleChara)","c":"62d0f0b8bfef","t":"9383ee23db71","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.ScoreSmallCastHold(Action, float, int)","c":"cc4c6067d6d1","t":"020cd74f3321","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.SelfCentredHealWeighing","c":"0c92f7e688e4","t":"6c99c9ed2b0e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.SetSpecialTypeWithDuration(SpecialCommandType, double)","c":"5d2de9ac0505","x":"Starts a special command for the given number of seconds instead of the standard duration and tells the listeners; EndSpecial ends the current one at once.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.SettleSmallCastHold(DateTime)","c":"4b67c0711752","t":"63eb8f1500e5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.SingleDefenseOpenFor","c":"0c51db82d2d5","t":"02b69442ee45","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.SingleHitReachesPlayer","c":"c1f559dae8fc","t":"bcac7f033a99","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.SmallCastHeld","c":"4b8e64a999c3","t":"895866be84e4","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.SmallCastHoldOpen(DateTime)","c":"d52f527a3ad4","t":"2388529bc608","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.SomeoneToRaise","c":"5f65ffbe0835","t":"805503c6b579","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.SpecialType","c":"1e10089c0790","x":"Gets the special command that is active, EndSpecial once its time is over. Setting it starts its time with the standard duration and tells the listeners.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.StartsWithAny(string, FrozenSet<string>)","c":"f433c8d2e51e","t":"63a31bf08f97","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.StreamAhead(float)","c":"8a865fc9ff4e","t":"c35f71e4d806","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.StreamTaken(float, uint, out bool)","c":"3cf48a5337d6","t":"f279cd70e68f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.StrikesFor(ulong, float)","c":"a82b3a9ca17e","t":"0c60daa7b541","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.StrongestEnemyName","c":"f5dfcc224ac4","t":"c164c2907ad7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.SylphManagementFinished()","c":"5414ce926169","x":"True when the unlock or quest with id 66049 is done on this character; false when the game state cannot be read.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.TakeHostileListAsk()","c":"937662ba286d","t":"a96c8dbc531e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.TankbusterMarkerKey(string)","c":"139c6103a5b0","t":"904295d868d4","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.TankbusterOpensDefence","c":"8cebfa45c05d","t":"2f538614a81c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.TankbusterReserve(IBattleChara)","c":"4eecef4d6cb0","t":"09da0d69a554","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.TargetingType","c":"4fafc9fc0fd8","x":"Returns how the target is chosen now: a set override first, then lowest HP for a Beastmaster or Blue Mage without a tank or healer, else the chosen entry of the player's list. An empty list is filled with defaults and saved.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.TryGetAimedTankbuster(IBattleChara, out uint, out IBattleChara?, out float)","c":"4290f749a18f","t":"73f966a57637","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.TryGetCastAction(IBattleChara, out Action)","c":"815453b0a609","t":"eb70a69a2e17","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.TryGetMarkerHit(string, out TankbusterMarkerHit?)","c":"06f0b88c94f0","t":"6eca8cade7ed","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.UnnamedTankbusterIsForAnotherTank","c":"25f26d71de7d","t":"b7939fcbb364","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.UpdateTankbusterTargets()","c":"385dba808a66","t":"1b87525fa3d6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DataCenter.XbmPetByDataId","c":"6edaab2b1835","x":"Returns the Beastmaster pets of the game sheet by the data id of the summoned creature; read once and kept.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}

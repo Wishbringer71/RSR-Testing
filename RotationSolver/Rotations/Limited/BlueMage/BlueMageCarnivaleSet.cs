@@ -61,13 +61,19 @@ public partial class BlueMageRotation
 		CarnivaleStatus = _carnivaleQueue.Count == 0 ? Loc.Say("Every learned spell of the guide is in the set.") : Loc.Say("Writing the set...");
 	}
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Runs the base's per-frame services and then refreshes the Masked Carnivale spell set proposal.
+	/// </summary>
 	protected override void UpdateServices()
 	{
 		base.UpdateServices();
 		UpdateCarnivaleSet();
 	}
 
+	/// <summary>
+	/// While the Masked Carnivale briefing window is open, follows the selected stage, builds the spell proposal for it
+	/// and writes queued spells into the active set. Clears everything when the window is closed.
+	/// </summary>
 	private unsafe void UpdateCarnivaleSet()
 	{
 		var agent = AgentAozContentBriefing.Instance();
@@ -409,6 +415,10 @@ public partial class BlueMageRotation
 		return false;
 	}
 
+	/// <summary>
+	/// True when the spell has a stated potency above 0 and the enemy kind is not immune to it; an unknown resistance
+	/// counts as no immunity.
+	/// </summary>
 	private static bool HurtsWith(uint nameId, uint spell)
 	{
 		return ActionTooltip.TryPotencyOn(spell, 1, out var potency) && potency > 0f
@@ -524,6 +534,10 @@ public partial class BlueMageRotation
 		};
 	}
 
+	/// <summary>
+	/// Returns a note naming the enemies of the stage, with their act, that are immune to the spell. Empty when none
+	/// is, for a spell that states no damage, and for one that interrupts.
+	/// </summary>
 	private static Phrase ImmuneNote(int stage, uint spell)
 	{
 		if (spell == 0 || Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(spell) is not { } row
@@ -548,6 +562,7 @@ public partial class BlueMageRotation
 		return immune.Count == 0 ? Phrase.None : Loc.Say($" - immune: {Phrase.Join(", ", immune)}");
 	}
 
+	/// <summary>Returns the enemy's display name, or "enemy" with its id when the sheet has none.</summary>
 	private static string EnemyName(Lumina.Excel.Sheets.AOZContentBriefingBNpc enemy)
 	{
 		return enemy.BNpcName.ValueNullable is { } row && EnemyNames.Shown(row) is { Length: > 0 } name ? name : $"enemy {enemy.BNpcName.RowId}";
@@ -734,6 +749,10 @@ public partial class BlueMageRotation
 		}
 	}
 
+	/// <summary>
+	/// Returns the index of a spell set slot to write to: an empty one, else the last whose spell neither the stage's
+	/// stored sets nor the proposal use; -1 when every slot is needed.
+	/// </summary>
 	private static int FreeSlot(uint[] slots)
 	{
 		var empty = Array.IndexOf(slots, 0u);
@@ -789,6 +808,9 @@ public partial class BlueMageRotation
 		return _spellByNumber.TryGetValue(number, out var id) ? id : 0;
 	}
 
+	/// <summary>
+	/// Returns the spell's name from the game sheet, or "spell" with its book number when it has none.
+	/// </summary>
 	private static string SpellName(uint id, uint number)
 	{
 		return Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(id)?.Name.ToString() is { Length: > 0 } name

@@ -158,6 +158,9 @@ public readonly partial struct ActionBasicInfo
 
 	// Set at the start of BasicCheck and by each named refusal.
 
+	/// <summary>
+	/// Records which part of the basic check refused, for the reason CanUse reports, and always returns false.
+	/// </summary>
 	private static bool RefuseBasic(string part)
 	{
 		BasicRefusal = part;
@@ -520,6 +523,10 @@ public readonly partial struct ActionBasicInfo
 		}
 	}
 
+	/// <summary>
+	/// Maps an attack type of the game's sheet to attack kinds: magic for magic, the player's job's own kinds for
+	/// unknown, darkness and limit breaks, the job's physical kinds for the rest.
+	/// </summary>
 	private static AttackKinds KindsOf(uint attackType)
 	{
 		return attackType switch

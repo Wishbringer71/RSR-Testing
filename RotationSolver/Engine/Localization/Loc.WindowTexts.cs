@@ -29,6 +29,10 @@ internal sealed class PerLanguage<T>(Func<T> build)
 	private T _value = default!;
 	private int _version = -1;
 
+	/// <summary>
+	/// Returns the built value, building it on the first read and again whenever the interface language has changed
+	/// since; otherwise the kept one.
+	/// </summary>
 	public T Value
 	{
 		get

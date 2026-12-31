@@ -344,6 +344,11 @@ internal static class MovementLock
 	internal static float SpotDangerIn()
 		=> SpotZoneActivation() ?? (BossModSpotSafe() ? float.MaxValue : DataCenter.BMRForbiddenZonesNextActivation);
 
+	/// <summary>
+	/// True when the player's spot is in danger within the window (seconds): BossMod forbids it now, a dodgeable hit
+	/// lands in time, or a shown mechanic may need his feet. The reason names the first that applies and is empty when
+	/// none does.
+	/// </summary>
 	private static bool Danger(float window, out string reason)
 	{
 		if (!BossModSpotSafe())
@@ -462,6 +467,10 @@ internal static class MovementLock
 		return _spotActivation;
 	}
 
+	/// <summary>
+	/// Returns the enemy cast that ends first among those certain to reach the player and avoidable by a step, with the
+	/// seconds left, or null. Looks at every casting enemy, helpers included; worked out once per frame.
+	/// </summary>
 	private static AnnouncedHitOnPlayer? EarliestCertainDodgeable()
 	{
 		var frame = Svc.Framework.LastUpdate;

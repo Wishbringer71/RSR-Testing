@@ -35,6 +35,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static partial class TankbusterMarkerWatch
 {
+	/// <summary>
+	/// A tankbuster marker seen on a party member and followed until its hit comes or stays out: who, marker path,
+	/// when, the enemies then, the end of running casts, and what hit after which delay.
+	/// </summary>
 	private sealed class Watch
 	{
 		public required ulong Target { get; init; }
@@ -225,6 +229,7 @@ internal static partial class TankbusterMarkerWatch
 	[System.Text.RegularExpressions.GeneratedRegex(@"(?<=[a-z_])(?<seconds>\d{1,2})s(?:ec|k\d|_)", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
 	private static partial System.Text.RegularExpressions.Regex SecondsInPath();
 
+	/// <summary>Returns the seconds a marker's effect path names until its hit; 0 when it names none.</summary>
 	private static float NamedSeconds(string path)
 		=> SecondsInPath().Match(path) is { Success: true } match
 			&& float.TryParse(match.Groups["seconds"].Value, System.Globalization.CultureInfo.InvariantCulture, out var seconds)
@@ -277,6 +282,9 @@ internal static partial class TankbusterMarkerWatch
 		return DataCenter.TankbusterMarkerKey(vfx.Path);
 	}
 
+	/// <summary>
+	/// True when the hit announced by this marker has arrived; false when it has not or the marker is not watched.
+	/// </summary>
 	private static bool HasLanded(VfxNewData vfx)
 	{
 		foreach (var watch in _open)
@@ -381,6 +389,7 @@ internal static partial class TankbusterMarkerWatch
 		}
 	}
 
+	/// <summary>True when this marker already has an open watch.</summary>
 	private static bool IsWatched(VfxNewData vfx)
 	{
 		foreach (var watch in _open)
@@ -394,6 +403,7 @@ internal static partial class TankbusterMarkerWatch
 		return false;
 	}
 
+	/// <summary>True when the watch's marker is still in the queue of effects given.</summary>
 	private static bool InQueue(IEnumerable<VfxNewData> queue, Watch watch)
 	{
 		foreach (var vfx in queue)
@@ -407,6 +417,7 @@ internal static partial class TankbusterMarkerWatch
 		return false;
 	}
 
+	/// <summary>Returns the object ids of all enemies in the hostile list at this moment.</summary>
 	private static ulong[] EnemiesNow()
 	{
 		var enemies = DataCenter.AllHostileTargets;
@@ -419,6 +430,9 @@ internal static partial class TankbusterMarkerWatch
 		return ids;
 	}
 
+	/// <summary>
+	/// True when every one of these enemies still exists, lives and can be targeted; true for an empty list.
+	/// </summary>
 	private static bool AllStillStand(ulong[] enemies)
 	{
 		foreach (var id in enemies)

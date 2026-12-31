@@ -1,0 +1,34 @@
+{"k":"GNB_DefaultPvP.ReadyToRock()","c":"64f339b6c2fb","x":"Returns true while a stronger PvP follow-up is waiting (Savage Claw, Wicked Talon or Hypervelocity), so that Burst Strike and the basic combo hold.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"GNB_DefaultPvP.ReadyToRoll()","c":"64d2470af216","x":"Returns true while a PvP Continuation ability of the gnashing combo or Fated Circle is waiting, so that the gnashing combo and Fated Circle hold until it is spent.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"GNB_Reborn.CartridgeSpender(int, out IAction?)","c":"0e4e2822deb6","t":"2d654ef1b38f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GNB_Reborn.ChainOutdamagesAreaCombo(int)","c":"7a8bdd58be2a","t":"fb29b724b442","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GNB_Reborn.CountDownAction(float)","c":"da785d4ebb43","x":"Returns Lightning Shot at the very end of the countdown, the burst medicine shortly before that, otherwise the base choice. remainTime is in seconds.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"GNB_Reborn.EnemiesAroundMe()","c":"11770de44855","t":"7cb0abae3ce9","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GNB_Reborn.GnashingFangStartsIn(int)","c":"eb2823082087","t":"e81501ec5b78","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GNB_Reborn.HeartForCriticalMember(out IAction?)","c":"8619b6087bb9","t":"63c9e514e8b1","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GNB_Reborn.OutdamagesAreaCombo(int, float, ReadOnlySpan<ActionID>)","c":"c3e9528d5614","t":"5cd8f3d8d0b5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GNB_Reborn.SonicBreakWorthIn(int)","c":"d0af95249e66","t":"4f769ff3fa1a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation","c":"62ef4e0f2656","x":"Base class of all Gunbreaker rotations: cartridge gauge, Continuation and combo checks, Superbolide as an emergency at low health, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"GunbreakerRotation.Ammo","c":"7d5547283541","t":"f839d5038543","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.DisplayBaseStatus()","c":"abf83d6f0f90","x":"Draws the Gunbreaker's debug lines: status flags, cartridges, combo step and which PvE and PvP follow-up actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"GunbreakerRotation.HasBloodfest","c":"a70403fa974b","t":"cfbe17beac40","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.HasNoMercy","c":"014a90696e35","t":"cfbe17beac40","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.HasReadyToBlast","c":"429d10e23305","t":"7c6080b50f07","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.HasReadyToBreak","c":"f468387963bd","t":"f3fd90e336f7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.HasReadyToGouge","c":"d1da33ee8822","t":"270c3d525fb0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.HasReadyToRaze","c":"06cc02383877","t":"ccdcec1bf01f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.HasReadyToReign","c":"d10efe47af51","t":"5ad800551911","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.HasReadyToRip","c":"8c4b043e9e1e","t":"cabadbf397e6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.HasReadyToTear","c":"63a0d74be4c1","t":"399c488675cb","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.InGnashingFang","c":"254d1e10bb9c","t":"7d207c37bc01","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.InReignCombo","c":"e71fd20dae6d","t":"f87498264b60","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.IsAmmoCapped","c":"00f16776a936","t":"f85cc21fd2bd","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.IsBursting()","c":"3c00b564cffb","x":"Returns true while No Mercy is up or still more than 15 seconds from being ready; false only shortly before it returns and while it stands ready unused. Read by the phantom actions.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"GunbreakerRotation.MaxAmmo()","c":"6eeca552d828","t":"a06b995e8b07","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.MaxTimerDuration","c":"4d8cec449519","t":"10932d2e9a85","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.NoRoomForAreaCombo","c":"1d985248703a","t":"ead18ecda2be","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.NormalMaxAmmo()","c":"1d7924e5b124","t":"ed423e08460d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.ProvokeGCD(out IAction?)","c":"9402beb20cca","t":"f20f2d95bcde","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.RoughDividePays(IAction, out IAction?)","c":"d42c8b6a2e68","t":"5788487945da","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.SavageClawPvPReady","c":"bf78768fe3ef","t":"9e290ad64ad4","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"GunbreakerRotation.WickedTalonPvPReady","c":"daa7c381c5f3","t":"b4938b0a8bf0","w":"-","s":"2026-12-31T18:21Z","v":[]}

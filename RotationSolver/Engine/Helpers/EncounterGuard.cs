@@ -87,6 +87,7 @@ internal static class EncounterGuard
 		return false;
 	}
 
+	/// <summary>True while Heavenly Shield was the last action and its recast has not run out since.</summary>
 	private static bool JustPressedShield()
 		=> IActionHelper.IsLastAction(ActionID.HeavenlyShieldPvE)
 			&& Service.GetSheet<Lumina.Excel.Sheets.Action>()?.GetRowOrDefault((uint)ActionID.HeavenlyShieldPvE) is { } shield

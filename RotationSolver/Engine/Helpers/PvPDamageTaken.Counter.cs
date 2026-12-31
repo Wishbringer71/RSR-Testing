@@ -36,6 +36,10 @@ internal static partial class PvPDamageTaken
 		}
 	}
 
+	/// <summary>
+	/// Looks for the PvP action that states a countering status' figure and stores its counter potency and whether it
+	/// also marks the attacker; stores nothing when the status counters no attack or no text states a figure.
+	/// </summary>
 	private static void ReadCounter(uint statusId, string name, List<(uint Id, string Name, string Text)> pvp)
 	{
 		if (name.Length == 0 || StatusHelper.CounteredAttacks(statusId) == AttackKinds.None)
@@ -136,6 +140,10 @@ internal static partial class PvPDamageTaken
 		return target.GetEffectiveHp() <= target.MaxHp;
 	}
 
+	/// <summary>
+	/// True when an enemy other than the target stands within the range (yalms) that the player could hit instead: it
+	/// counters no attack and is not under a full Guard.
+	/// </summary>
 	private static bool AnotherWithin(float range, IBattleChara target)
 	{
 		foreach (var other in DataCenter.AllHostileTargets)

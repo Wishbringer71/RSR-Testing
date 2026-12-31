@@ -14,6 +14,10 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static bool PackForAreaAttacks => _packForAreaAttacks.Value;
 
+	/// <summary>
+	/// True when, for one of the player's enabled and learned area GCDs, enough fighting enemies stand within its
+	/// radius around one of them that is in job range. False unless area actions are set to Full.
+	/// </summary>
 	private static bool FindPackForAreaAttacks()
 	{
 		var actions = CurrentRotation?.AllBaseActions;

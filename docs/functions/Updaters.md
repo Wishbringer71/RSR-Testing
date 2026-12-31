@@ -1,0 +1,413 @@
+# Updaters
+
+<!-- Written by function_docs.py; changes here are overwritten. -->
+
+Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus.
+
+[Inhaltsverzeichnis](README.md) · [Typen von A bis Z](types.md)
+
+## ActionQueueManager
+
+Hooks the game's UseAction, so that action presses in combat are caught and queued for RSR's rotation instead of being executed at once, depending on the Intercept settings. (beschrieben)
+
+[ActionQueueManager.Universal.cs](../../RotationSolver/Updaters/ActionQueueManager.Universal.cs) · [ActionQueueManager.cs](../../RotationSolver/Updaters/ActionQueueManager.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| BlackListedInterceptActionsContains(ActionID) | Returns whether the action is on the list of presses never intercepted: Ninja mudras, dance steps and finishes, and the Eukrasia actions. | beschrieben |
+| CanInterceptAction(IAction) | Returns whether the action's cooldown allows queuing it: always with InterceptCooldown on, else only with a charge ready or one coming within InterceptActionTime seconds. | beschrieben |
+| Disable() | DisposeActionHooks(); | abgeleitet |
+| DisposeActionHooks() | Disables and releases the UseAction hook; a failure is only logged. | beschrieben |
+| Enable() | InitializeActionHooks(); | abgeleitet |
+| HandleInterceptedAction(IAction, uint, CommandTarget?) | Records the action as the current intercepted one, starts the Intercepting special command and queues the action with its target for InterceptActionTime seconds; does not execute it. Errors are logged, not thrown. | beschrieben |
+| InitializeActionHooks() | Creates and enables the UseAction hook; a failure is only logged, and interception then stays off for the session. | beschrieben |
+| PressedFriendlyTarget(IAction, ulong) | The party member the game was given with a press of a friendly action (concept 03, "Ein abgefangener Tastendruck auf einen Verbündeten behält sein Ziel"); null where RSR picks: a hostile action, no member, or - under "Hard target for all … | beschrieben |
+| ShouldInterceptAction(uint) | Returns whether a press may be intercepted by kind: false for RSR's own next action, auto-attacks, limit breaks, the common PvP actions, unknown ids and the spell, weaponskill or ability kinds switched off in the settings. | beschrieben |
+| UseActionDetour(ActionManager\*, uint, uint, ulong, uint, uint, int, bool\*) | Handles every UseAction call. In combat with RSR and InterceptAction3 on, a press the rotation can take over is queued and swallowed (false), or also passed on with InterceptPassing. All other calls go to the game and return its answer. | beschrieben |
+
+## ActionQueueManager.UseActionDelegate
+
+Signature of the game's ActionManager.UseAction for the hook; returns whether the game accepted the action. (beschrieben)
+
+[ActionQueueManager.cs](../../RotationSolver/Updaters/ActionQueueManager.cs)
+
+## ActionUpdater
+
+Asks the current rotation for the next action each frame, tracks combat, movement and life times and Blue Mage and duty slots, and decides whether RSR may press now. Publishes changes of the next action over IPC. (beschrieben)
+
+[ActionUpdater.Cost.cs](../../RotationSolver/Updaters/ActionUpdater.Cost.cs) · [ActionUpdater.Universal.cs](../../RotationSolver/Updaters/ActionUpdater.Universal.cs) · [ActionUpdater.cs](../../RotationSolver/Updaters/ActionUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| CalculateDesiredPositional() | Returns the positional of the next GCD, from its settings or the positional table; None without a GCD, while True North lasts past the current GCD or when the target has no positionals. | beschrieben |
+| CanDoAction() | Returns whether RSR may press NextAction in this frame: player alive and free to act, no lock, cast or manual ground placement in the way, and the click delay over. A true result starts the next click delay. | beschrieben |
+| ClearNextAction() | Clears the next action, the next GCD and the desired positional, raising their IPC events where they change. | beschrieben |
+| DesiredPositional | The side of the enemy the next GCD wants the player on; None when standing there would gain nothing. A change raises the DesiredPositionalChanged IPC event. | beschrieben |
+| Dispose() | = IPCSubscriber\_Common.DisposeAll(\_disposalTokens) | abgeleitet |
+| DropGoneTargets() | Drops the next action and its GCD when the figure chosen for it has left the object table (concept 03, "Dritte Invariante"): True North and the windows read that target before the rotation chooses again. | beschrieben |
+| GateClosedByCastOrLock() | Whether the cast or the animation lock keeps the next action from being pressed (A744, concept 24): more of the running cast left than the lead, or the lock still running. | beschrieben |
+| HoldForManualPlacement(bool) | Concept 03, "Zielkreis von Hand: RSR drückt nicht dazwischen" (A1203, A1204): whether RSR holds its press because the game shows the circle of a ground-targeted action placed by hand. | beschrieben |
+| IsPlayerOccupied() | Returns whether the game keeps the player from acting: untargetable or missing, cutscene, mounted, swimming, unconscious and the like, or another action already queued in the game, which only the emergency heal ability may pass. | beschrieben |
+| LogError(string, Exception) | Reports a failure both in the plugin's system warnings and in the log. | beschrieben |
+| ManualPlacementOpen(ActionManager\*) | Whether a circle is open, with one trace line when it opens and one when it closes. | beschrieben |
+| MarkAreaChange() | \_changedArea = true; | abgeleitet |
+| NextAction | The action RSR would press next, GCD or ability, or null. A change raises the NextActionChanged IPC event with the unadjusted action id, 0 for none. | beschrieben |
+| NextGCDAction | The next GCD the rotation chose, or null. A change raises the NextGCDActionChanged IPC event with the adjusted action id (0 for none) and recomputes DesiredPositional. | beschrieben |
+| PlacementOutcome(ActionManager\*) | What closed the circle. | beschrieben |
+| PlayerHasLockActions(bool) | Returns whether a status keeps the player from acting for more than one second beyond the remaining GCD; statuses without an end count as lasting. Always false in PvP. trace notes an endless status in the trace file. | beschrieben |
+| static ActionUpdater() | \_disposalTokens = EzIPC.Init(typeof(ActionUpdater), "RotationSolverReborn.ActionUpdater"); | abgeleitet |
+| UpdateCombatInfo() | Refreshes per frame what the rotation reads about the fight: combat time, Blue Mage and duty slots, movement and life times, and the burst and speed records. | beschrieben |
+| UpdateCombatTime(long) | Follows the game's combat flag, notes start and end of a fight in the trace and the learning records, and sets DataCenter.CombatTimeRaw in seconds (0 out of combat). | beschrieben |
+| UpdateLifetime(long) | Sets the seconds the player has been dead or alive in DataCenter, each capped at 10 and 0 while the other applies; both are 0 without a player. A change of area restarts the alive time. | beschrieben |
+| UpdateMoving(long) | Sets how long the player has been moving or standing still in DataCenter, in seconds, each capped at 10 and 0 while the other applies. | beschrieben |
+| UpdateNextAction() | Runs the current rotation and stores its next action and next GCD; both become null without a player or rotation, with no result or on an exception, which is logged. Afterwards feeds the action trace and the idle and burst watches. | beschrieben |
+| UpdateSlots() | Reads the active Blue Mage spells and the duty actions into DataCenter; clears each list once the player leaves the job or the duty. | beschrieben |
+
+## AutoAttackUpdater
+
+Keeps the player's auto-attacks off while acting would do harm: hooks the game's auto-attack switch to refuse switching on, and switches running auto-attacks off. (beschrieben)
+
+[AutoAttackUpdater.cs](../../RotationSolver/Updaters/AutoAttackUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Disable() | Disables and releases the auto-attack hook; a failure is only logged. | beschrieben |
+| Enable() | Creates and enables the auto-attack hook; a failure is only logged. | beschrieben |
+| PlayerHasNoCastingStatus() | Returns whether an auto-attack now would do harm: under Motion Tracker, or when ActionPenaltyWatch sees a penalty for acting that is active or lands before the attack does. False on an error or without a player. | beschrieben |
+| SetAutoAttackStateDetour(AutoAttackState\*, bool, bool, bool) | Suppresses switching auto-attacks on, reporting success to the game, while RSR is on and PlayerHasNoCastingStatus holds; passes every other call on to the game. | beschrieben |
+| Update() | Switches running auto-attacks off with the game's own toggle while PlayerHasNoCastingStatus holds, at most every ToggleCooldownMs milliseconds. | beschrieben |
+
+## AutoAttackUpdater.SetAutoAttackStateDelegate
+
+Signature of the game function that switches auto-attacks on or off, for the hook. (beschrieben)
+
+[AutoAttackUpdater.cs](../../RotationSolver/Updaters/AutoAttackUpdater.cs)
+
+## BlueMageSetTrace
+
+Writes the Blue Mage's active set to DefenseTrace.log whenever it changes, and every own Blue Mage spell that lands although it is not in the set read that frame (concept 01, "Blaumagier", stage 0, A506). 1000 Needles was cast although it was not in the active set. RSR's basic check refuses every Blue Mage spell outside the set it reads ( ActionBasicInfo.IsOnSlot), and nothing in the repository writes the set. Which of the three readings holds - the active set does hold it, the read gives something else, or a path goes past the check - only a client in play can show; these two lines show it. (beschrieben)
+
+[BlueMageSetTrace.cs](../../RotationSolver/Updaters/BlueMageSetTrace.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| BriefingRead() | Writes the stage the Masked Carnivale briefing shows and, per act, the enemy ids it holds with the briefing sheet's name for each, once per stage chosen (concept 22, "Masked Carnivale", A510). | beschrieben |
+| Landed(Lumina.Excel.Sheets.Action) | Called when an own action lands. A Blue Mage spell not in the set is written, unless a set spell turns into it right now (White Death on Cold Fog, Divine Cataract on Chelonian Gate) - read through the game's adjusted id. | beschrieben |
+| Name(uint) | Returns the action's name in the client's language, "empty" for id 0 and "unknown" for an id without a row. | beschrieben |
+| SlotsRead(uint\[\]) | Called after the slots were read; writes the set when it differs from the last one written. | beschrieben |
+
+## BMRPlanUpdater
+
+Reads the planned actions of BossModReborn's cooldown plan and queues each as a command action while its time window is open, if UseBmrPlan is on. (beschrieben)
+
+[BMRPlanUpdater.cs](../../RotationSolver/Updaters/BMRPlanUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Disable() | Unsubscribes from the plan-changed event and resets the state; does nothing if not subscribed. | beschrieben |
+| Enable() | Subscribes to BossModReborn's plan-changed event; does nothing if already subscribed, and logs a failure, so that the next call tries again. | beschrieben |
+| IsActive(in BMRPlannedAction, float, out float) | Returns whether the planned entry is a normal action whose window is open now, corrected by the seconds since the plan was read; windowEndIn is the time left in the window in seconds. | beschrieben |
+| OnActionsChanged() | Marks the plan as changed, so the next update reads it again and may queue its actions once more. | beschrieben |
+| QueueActiveActions(long) | Queues every planned action whose window is open, once per window and until the window ends. An action the current rotation does not have, under its own or its adjusted id, is skipped and tried again next frame. | beschrieben |
+| Reset() | Forgets which planned actions were queued and when the plan was read, so the next update reads it anew; the plan stored in DataCenter stays. | beschrieben |
+| Update() | Reads the plan from BossModReborn after a change or when FallbackPollIntervalSeconds have passed, then queues the actions whose window is open. Clears the plan when UseBmrPlan is off or BossModReborn is not available. | beschrieben |
+
+## BossModUpdater
+
+Copies BossModReborn's predictions and state (raidwides, tankbusters, knockbacks, downtime, movement, safe positions) into DataCenter each update. (beschrieben)
+
+[BossModUpdater.cs](../../RotationSolver/Updaters/BossModUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| DiscardPastEvent(float) | Normalises a reading for an upcoming damage event to "no prediction". | beschrieben |
+| LogIpcError(string, Exception) | Logs a failed BossModReborn call at debug level, at most once per ErrorLogIntervalMs for each endpoint. | beschrieben |
+| NormalizeTimer(float) | = float.IsFinite(value) && value \> 0f ? value : float.MaxValue | abgeleitet |
+| SafeCall\`1(Func\<T\>?, T, string) | Calls a BossModReborn function and returns its result, or the fallback when the function is not bound or throws; a failure is logged. | beschrieben |
+| Update() | Refreshes all BossModReborn values in DataCenter, or resets them when it is not available. | beschrieben |
+
+## CancelCastUpdater
+
+Cancels the player's running cast when it has become useless or harmful, such as a dead target, a raise already done or a penalty for acting. (beschrieben)
+
+[CancelCastUpdater.Universal.cs](../../RotationSolver/Updaters/CancelCastUpdater.Universal.cs) · [CancelCastUpdater.cs](../../RotationSolver/Updaters/CancelCastUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| EmergencyHealOverCast(IPlayerCharacter) | The heal ability the running attack spell is broken off for, or null (concept 07, "Ein Angriffszauber weicht der Notfallheilung", A1649). | beschrieben |
+| NeedsHeal(IBattleChara, bool, float) | Whether the target calls for the heal being cast: under the healing threshold, or for a downtime heal under that heal's own line - its line may lie above the threshold, and by the threshold alone every such cast would be needless from its … | beschrieben |
+| OthersMadeItNeedless(IBattleChara) | Whether the target would still need the heal without what others brought it since the cast began - at most its whole rise, as a heal beyond the maximum raises nothing (concept 07, "Einen Heilzauber abbrechen, den andere überflüssig gemacht … | beschrieben |
+| RaiseLandsFirstElsewhere(IPlayerCharacter, IBattleChara?) | Whether the player is casting a raise on a body another player's raise lands on first. | beschrieben |
+| SettleEmergencyCancel() | Forgets the cancel once its ability has gone out, asked each frame: the record of own actions holds only the latest. | beschrieben |
+| ShouldStopHealing(IPlayerCharacter, IBattleChara?) | "Stop single-target GCD heals once the target is above the threshold": the target of the heal being cast needed it when the cast began, healing by another has landed on him since, his health is above what it was then, and he no longer … | beschrieben |
+| TraceCancel(IBattleChara, string) | One line per cast RSR cancels, with the reason, so an upload tells RSR's cancels from BossMod's and the game's (A629). | beschrieben |
+| UpdateCancelCast() | Cancels the running cast, with RSR on, if the target died, is already raised or guards in PvP, another's raise lands first, acting does harm before it ends, BossModReborn asks for it, an emergency heal needs the slot or the heal is no … | beschrieben |
+
+## MacroUpdater
+
+Runs the macros queued in DataCenter.Macros one after the other. (beschrieben)
+
+[MacroUpdater.cs](../../RotationSolver/Updaters/MacroUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Clear() | Forgets the current macro and empties the queue; a macro the game already runs is not stopped, and its original target is not restored. | beschrieben |
+| UpdateMacro() | Takes the next queued macro when none is held, starts it as soon as the game runs no other macro, and drops it once it has finished; called every frame. | beschrieben |
+
+## MajorUpdater
+
+The plugin's per-frame handler: loads the rotations, runs the updaters in their fixed order (targets, state, next action, press, watches, display) and cleans up when the player is not available. One updater's exception does not stop the others. (beschrieben)
+
+[MajorUpdater.cs](../../RotationSolver/Updaters/MajorUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| ActivatedCoreUpdate(bool, bool) | Builds the target lists when RSR is on, or when auto-on or another reader needs them. | beschrieben |
+| ActivatedHighlightUpdate(bool) | Marks the next action on the hotbars in teaching mode and tints the disabled actions if that setting is on. With RSR off it removes both. | beschrieben |
+| CleanupUpdate() | Removes system warnings older than ten minutes and visual effects past their duration (5 s for those without one) from the queue. A tankbuster marker whose hit is still due stays longer. | beschrieben |
+| CommonUpdate() | Runs what every valid cycle needs whether RSR is on or off: the fall damage setting, the macros, the display windows and the hotbar key binds. | beschrieben |
+| Dispose() | Detaches the frame handler on unload, unlocks movement, releases Wrath and disposes duty rotation, macros, server bar entry, BossMod plan and auto-attack handling. | beschrieben |
+| Enable() | Svc.Framework.Update += OnUpdate; | abgeleitet |
+| InvalidUpdate() | Runs instead of the normal cycle while the player is loading: drops the next action, unlocks movement, releases Wrath and the BossMod data if they were in use, marks an area change and lets the state switch itself off. | beschrieben |
+| IsValid | True while the player is loaded and neither changes area nor logs out. | beschrieben |
+| LogOnce(string, Exception) | Logs an exception as an error the first time this context, type and message occur; in debug mode it also shows a system warning. Forgets all known ones when 256 are stored. | beschrieben |
+| MiscAndTargetFreelyUpdate() | Updates the server bar entry and the cast cancelling. Then, with the setting to target freely, RSR on and in PvE combat with neither target nor next action, it targets the nearest enemy of the hostile list, delayed if so configured. | beschrieben |
+| OnUpdate(IFramework) | Runs one whole update cycle on each framework tick, unless MinUpdatingTime has not passed yet. While the player is loading or changing area only the reset part and the rotation's services run. | beschrieben |
+| ResetBmrDataIfLive() | Clears the values taken from BossMod and its plan once after they were last filled; does nothing when none are held. | beschrieben |
+| RotationServices() | A576: the rotation's services, every frame the player is loaded - RSR on or off, between areas too, where the Crucible's screens may open. Each service guards what it needs itself. | beschrieben |
+| Run(string, Action) | Runs an updater and catches any exception, which is logged once under the given context. | beschrieben |
+| ShouldRunThisCycle(IFramework, out bool) | Decides whether this frame gets an update cycle: false until MinUpdatingTime (seconds) has passed since the last one, or after an exception. | beschrieben |
+| StateUpdate() | Updates RSR's on/off state by its automatic rules and, in teaching mode, the highlight settings. | beschrieben |
+
+## MiscUpdater
+
+Keeps the entry in the server info bar and finds or pulses the hotbar slots of an action for the simulated key press. (beschrieben)
+
+[MiscUpdater.cs](../../RotationSolver/Updaters/MiscUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Dispose() | Removes the server bar entry and forgets its text and click handler, so that a later update creates it anew. | beschrieben |
+| FindActionBarSlots(uint, List\<ActionBarSlotRef\>) | Fills the list, cleared first, with every hotbar slot that shows the action with this adjusted id, over all hotbar windows that exist. The list stays empty when the game's hotbar data cannot be read. | beschrieben |
+| GetJobIcon(Job) | Returns the text icon of a job, class or crafter; an exclamation mark for an unknown one. | beschrieben |
+| HideEntry() | Hides the server bar entry if it exists and is shown; it is not removed. | beschrieben |
+| IsActionSlotRight(ActionBarSlot, RaptureHotbarModule.HotbarSlot?, uint) | True when the slot holds the action: its id, adjusted by the game, equals actionID. A PvP combo slot is compared by the action it currently shows; slots with items, macros and the like never match. | beschrieben |
+| PulseActionBarSlots(List\<ActionBarSlotRef\>) | Plays the press animation and its sound on each listed slot whose icon is visible. Slots of a missing window or past its end are skipped. | beschrieben |
+| UpdateEntry() | Shows job icon, state and running special command in the server info bar and sets the click action chosen in DTRType. Hides the entry when ShowInfoOnDtr is off or there is no text; text and handler are written only on a change. | beschrieben |
+| UpdateMisc() | Updates the server bar entry and then checks whether the running cast should be cancelled. | beschrieben |
+
+## MiscUpdater.ActionBarSlotRef
+
+One slot on a hotbar window, by the window's index in HotbarAddonHelper and the slot's position in it. Kept between searching for the slots and pulsing them. (beschrieben)
+
+[MiscUpdater.cs](../../RotationSolver/Updaters/MiscUpdater.cs)
+
+## MovingUpdater
+
+Decides each cycle, while RSR presses, whether the game may move the player: locked during a spell or ticked channel and just before RSR starts one, unless MovementLock yields. Also feeds MoveForecast. (beschrieben)
+
+[MovingUpdater.cs](../../RotationSolver/Updaters/MovingUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Settle(bool, string, string) | The lock holds unless it yields; the trace notes a release only while the option is on and not unlocked by hand. | beschrieben |
+| UpdateCanMove(bool) | Sets the game's movement lock for "Lock movement while casting": during a spell, during a ticked channel and before RSR presses either - each time unless MovementLock says it yields (concept 03, "Bewegungssperre beim Wirken und die KI von … | beschrieben |
+
+## NoFallDamageUpdater
+
+"No fall damage": the game's fall damage function returns zero while the setting is on. (beschrieben)
+
+[NoFallDamageUpdater.cs](../../RotationSolver/Updaters/NoFallDamageUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Disable() | Switches the fall damage hook off and disposes it when the plugin unloads; a failure is logged. | beschrieben |
+| Enable() | Creates the hook on the game's fall damage function without switching it on; Update does that. If the signature is not found, it logs an error and no hook exists. | beschrieben |
+| FallDamageDetour(nint, uint) | = 0 | abgeleitet |
+| Update() | Follows the setting, once per framework cycle. | beschrieben |
+
+## NoFallDamageUpdater.FallDamageDelegate
+
+Signature of the game's hooked fall damage function: takes the address of the falling actor and a flag word, returns the damage. (beschrieben)
+
+[NoFallDamageUpdater.cs](../../RotationSolver/Updaters/NoFallDamageUpdater.cs)
+
+## RotationUpdater
+
+Finds the rotation classes of this library, creates them per job on demand, picks the job and duty rotation that run, and holds their actions. Also groups the actions for the settings window. (beschrieben)
+
+[RotationUpdater.Universal.cs](../../RotationSolver/Updaters/RotationUpdater.Universal.cs) · [RotationUpdater.cs](../../RotationSolver/Updaters/RotationUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| AllGroupedActions | The actions of the current job and duty rotation, grouped for the settings window. Rebuilt when rotation, PvP state or job changes, otherwise once a second. | beschrieben |
+| ApplyStoredOptions() | Reads the stored options into the rotations that run now. A rotation keeps them in its own properties and takes them over when it is chosen, so settings replaced as a whole acted on it only after a change of job (A1562). | beschrieben |
+| ChangeRotation(ICustomRotation) | Makes this the current rotation: loads its stored options, tells it about the territory, takes over its actions and compiles it in the background. Does not save the choice. | beschrieben |
+| CompiledAhead(Job, out bool) | Whether the game's thread may build the rotations of job now (concept 24, "Der erste Aufbau der Rotationen eines Jobs", A1071): once their group is compiled on a background thread, or in a fight after waiting one GCD - longer, and the … | beschrieben |
+| Fallback(List\<ICustomRotation\>) | The rotation that runs when none of rotations is the chosen one: the first that is no extra rotation, else the first. | beschrieben |
+| FormerlyNamed\`1(IEnumerable\<KeyValuePair\<string, TSettings\>\>, Type, bool, string) | The value of the setting name stored under a name type had before, or null: the same class in another namespace, a listed former name, and with unchosen the empty choice (concept 03, "Jede Rotation ihre eigenen Werte", A1296). | beschrieben |
+| GetChosenType(Type\[\], string) | Returns the first type that goes by the stored name, else the first of the list; null only for an empty list. | beschrieben |
+| GetRotation(Type, bool) | Creates a rotation from its type; null when the constructor fails, which is shown and logged only with reportFailure. | beschrieben |
+| GetRotations(Job, CombatType) | Returns the rotations of a job for PvE or PvP, creating them on the calling thread if that has not happened yet. Empty without a player or when there are none. | beschrieben |
+| GroupActions(IEnumerable\<IAction\>) | Groups actions by kind (GCD or oGCD with friend or foe, role, limit break, duty, system, item) and sorts the groups by name. | beschrieben |
+| InitReferenceDict(Job) | Creates the enabled, allowed rotations of every job in the group this job belongs to and stores them by PvE and PvP; failures go on the retry list. A job without a group gets an empty entry. | beschrieben |
+| LoadBuiltInRotations() | Finds the duty and job rotation classes in this library and registers them. Creates none of them, and drops the job rotations created before. | beschrieben |
+| LoadCustomRotationGroup(List\<Assembly\>) | Collects the rotation classes with an empty constructor and groups them by the first job of their Jobs attribute, by name and extra rotations last. Also clears the rotations created so far and the list of failed ones. | beschrieben |
+| LoadDutyRotationGroup(List\<Assembly\>) | Returns the duty rotation classes with an empty constructor, grouped by the territory ids of their DutyTerritory attribute. One without that attribute is left out. | beschrieben |
+| MatchesRotationName(Type, string?) | True when a stored name means this rotation: its full name, its class name alone, or the same class name in another namespace. A name on the renamed list matches only the type listed there; an empty name never matches. | beschrieben |
+| OwnsUnchosenValues(ICustomRotation, CombatType) | Whether the values a player who never chose a rotation stored under the empty choice belong to rotation: the first registered for the player's job and the combat type that is no extra rotation. | beschrieben |
+| RefreshActions() | Reads the action lists of the current job and duty rotation again, at most once a second unless a new duty rotation has reset the timer. | beschrieben |
+| RetryFailedRotations() | Tries every five seconds to create the rotations whose constructor failed before and puts each back in its place in the list. True when at least one now works. | beschrieben |
+| TryGetTypes(Assembly) | Returns the types of an assembly, or an empty array with a warning in the log if any of them cannot be loaded. | beschrieben |
+| UnchosenOwner(Job, CombatType) | Returns the first registered rotation type of the job for this combat type that is neither disabled, nor of a type not allowed for the job, nor an extra rotation; null if there is none. Creates no rotation. | beschrieben |
+| UpdateCustomRotation() | Picks the job rotation on a change of job or of PvE/PvP, or after a failed one was recovered: the stored choice, else the first that is no extra rotation. | beschrieben |
+| UpdateDutyRotation() | Creates the duty rotation of the current territory: the one stored in DutyRotationChoice, else the first registered. Disposes the old one on a change; in a territory without one there is none. | beschrieben |
+| UpdateRotation() | Runs once per cycle: picks the job rotation, then the duty rotation, then refreshes their action lists. | beschrieben |
+| UpdateRotationFrame() | Lets the current job rotation work out its frame; nothing without a player or rotation. | beschrieben |
+
+## RotationUpdater.CustomRotationGroup
+
+All rotation classes of one job, extra ones last, with the jobs and classes that use them (such as PLD and GLA). (beschrieben)
+
+[RotationUpdater.cs](../../RotationSolver/Updaters/RotationUpdater.cs)
+
+## RotationUpdater.FailedRotation
+
+A rotation whose constructor failed, kept so that it can be tried again. GroupOrder is the order it has to be put back into. (beschrieben)
+
+[RotationUpdater.cs](../../RotationSolver/Updaters/RotationUpdater.cs)
+
+## RotationUpdater.RotationBuild
+
+One build of a job's rotations on the game's thread, for the line that names what it cost there and how much of it was compiling (concept 24, "Der erste Aufbau der Rotationen eines Jobs", A1071). (beschrieben)
+
+[RotationUpdater.Universal.cs](../../RotationSolver/Updaters/RotationUpdater.Universal.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Report(int) | Writes one line to DefenseTrace.log: how many rotations the build created, how many fit the combat type, its time in ms, the share spent compiling and whether they were compiled ahead. | beschrieben |
+
+## RotationUpdater.SimpleGrouping`2
+
+A key with its elements as an IGrouping; carries the action groups GroupActions returns. (beschrieben)
+
+[RotationUpdater.cs](../../RotationSolver/Updaters/RotationUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| GetEnumerator() | = \_elements.GetEnumerator() | abgeleitet |
+| System.Collections.IEnumerable.GetEnumerator() | = \_elements.GetEnumerator() | abgeleitet |
+
+## StateUpdater
+
+Works out each cycle what RSR should do next beside damage - heal, defend, raise, cleanse, interrupt, provoke, sprint - and writes it as flags to DataCenter.AutoStatus and CommandStatus. (beschrieben)
+
+[StateUpdater.AreaDamage.cs](../../RotationSolver/Updaters/StateUpdater.AreaDamage.cs) · [StateUpdater.HealTarget.cs](../../RotationSolver/Updaters/StateUpdater.HealTarget.cs) · [StateUpdater.Universal.cs](../../RotationSolver/Updaters/StateUpdater.Universal.cs) · [StateUpdater.cs](../../RotationSolver/Updaters/StateUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| AnnouncedAreaCastIsUpForHealing() | Second stage: where the current health is below the size of the hit, a heal up to full health comes first. | beschrieben |
+| AntiKnockbackReason() | The way that calls for the anti-knockback actions now, in words; null for none. | beschrieben |
+| AnyBelowNotCarried(float, bool) | Whether some member below the area threshold is not left to his heal over time: the area heal is for him. | beschrieben |
+| AnyOtherPartyTankWithStance() | True when a living party tank other than the player has his tank stance on. | beschrieben |
+| AnyPartyTankSprinting() | True when any tank of the party, the player included, has Sprint. | beschrieben |
+| AreaAbilityThreshold() | The threshold under which the party calls for an area heal ability now: the area ability threshold, lowered toward its value under heals over time by how far the party carries them, as the area ability flag reads it - for the readers that … | beschrieben |
+| AreaHotRatio(int) | How far the party carries heals over time, for the area thresholds: none below upstream's gate of area healing, more than two members - the same as ShouldHealArea's own partyCount \<= 2 (A442). | beschrieben |
+| Below(IBattleChara?, float, bool) | = member != null && !member.IsDead && member.MaxHp \> 0 && member.GetForecastHealthRatio(instant) \< threshold | abgeleitet |
+| CanUseHealAction | True while automatic healing is allowed: AutoHeal is on and the player is a healer or may heal as another role. | beschrieben |
+| CountPartyTanks() | Counts the tanks of the party, dead ones and the player included. | beschrieben |
+| EnemyAttacksPlayer() | An enemy holding the player as its target: it attacks him, or is on its way to. | beschrieben |
+| GetHealingOfTimeRatio(IBattleChara) | Returns how far the character is covered by a heal over time: 0 without one, 1 from fifteen seconds left, in proportion between. | beschrieben |
+| HealersTankHelpIsDue() | Whether a healer's single-target defence has a hit to cover (concept 09, "Wann die Einzelabwehr der Heiler öffnet"): a known tankbuster aimed at a member who needs help, however many enemies attack him; or an unlisted cast at whom the … | beschrieben |
+| Lerp(float, float, float) | = a + ((b - a) \* ratio) | abgeleitet |
+| NeedsSingleHealSpell(IBattleChara, float) | Whether member calls for a single-target heal spell, by the decision that sets AutoStatus.HealSingleSpell for him - for a reader that weighs one cast against its target. | beschrieben |
+| NonHealerHealLogic() | False when a non-healer should leave the healing to others: OnlyHealAsNonHealIfNoHealers is on and a healer of the party lives. True in every other case. | beschrieben |
+| PartyHealingOfTimeRatio() | How far the party is under heals over time, for the area thresholds: the mean over the living members of each one's own ratio. | beschrieben |
+| ShouldAddAntiKnockback() | True when a listed knockback, BossMod's timeline or the Windurst winds call for an anti-knockback action. Writes one trace line each time this starts. | beschrieben |
+| ShouldAddDefenseArea() | True in combat, with area defence on, when an enemy's area cast calls for mitigation, a large interruptible one does, or BossMod predicts a raidwide the press still reaches. | beschrieben |
+| ShouldAddDefenseSingle() | True in combat, with single-target defence on, when a tankbuster or aimed hit calls for protection as the player's role sees it, a tank holds a pull, or he is attacked with no healer alive. | beschrieben |
+| ShouldAddDispel() | True while DataCenter.DispelTarget names someone to cleanse. | beschrieben |
+| ShouldAddInterrupt() | = DataCenter.InCombat && DataCenter.InterruptTarget != null && Service.Config.InterruptibleMoreCheck | abgeleitet |
+| ShouldAddNoCasting() | = DataCenter.IsHostileCastingStop | abgeleitet |
+| ShouldAddPositional() | True when a melee's next GCD needs a side or the rear, its target has one and the player stands wrong, so True North is worth it; false for a dying target. | beschrieben |
+| ShouldAddProvoke() | True when an enemy to provoke is chosen, in combat or with ProvokeAnything set, for a tank or a player holding the Variant Ultimatum. | beschrieben |
+| ShouldAddRaise() | = DataCenter.DeathTarget != null | abgeleitet |
+| ShouldAddSpeed() | True when a speed action such as Sprint is wanted while moving: in PvP without a target, out of combat as set for in and outside duties, or for a non-tank while a tank of the party sprints. | beschrieben |
+| ShouldAddTankStance() | = Service.Config.AutoTankStance && DataCenter.Role == JobRole.Tank && !CustomRotation.HasTankStance && !AnyOtherPartyTankWithStance() | abgeleitet |
+| ShouldHealArea(int, float, float, float, bool) | True when the forecast mean health lies below the area threshold, the spread below HealthDifference, and someone below it is not safely carried by his heal over time. Above four members only the four lowest count; never with two or fewer. | beschrieben |
+| ShouldHealSelf(float, float, bool) | True when the player himself needs a single-target heal by the same threshold rules as a member. False when dead, mounted in PvP, or left to his heal over time while out of danger. | beschrieben |
+| ShouldHealSingle(float, float, bool, bool) | Counts the party members below their single-target heal threshold. The thresholds are health shares without and with a heal over time; with restorable, a member an area heal brings nothing is left out. | beschrieben |
+| ShouldHealSingle(IBattleChara, float, float, bool, bool, bool, float) | restorable: counted for the area heal, unless one brings him nothing (concept 07, A544, A1609). | beschrieben |
+| StatusFromAutomatic() | Asks each automatic rule in turn and returns all flags that apply together; None when nothing is called for. | beschrieben |
+| StatusFromCmdOrCondition() | Translates the running special command into its flags and adds Burst whenever AutoBurst is on. A command without flags here, such as LimitBreak, yields nothing more. | beschrieben |
+| StatusFromHealing() | Returns which heals are called for now, area or single and ability or spell each on its own, from forecast health, Doom, heals over time and an announced area hit. | beschrieben |
+| StatusFromHealToDefeat() | Figures only healing defeats (concept 07, A516): a reason to heal of their own, apart from the party's health and from the settings that let a non-healer heal the party - a healer whenever one stands, anyone else when the option and the … | beschrieben |
+| TankbusterTargetsAllImpervious() | Whether every member a tankbuster is now being cast at stands under Hallowed Ground or Superbolide past the hit. | beschrieben |
+| UpdateState() | Sets the flags from the player's command and from the automatic rules. Once a fight has ended, or five seconds after the last action if attacked targets are still on record out of combat, it clears the combat records. | beschrieben |
+
+## TargetUpdater
+
+Builds each cycle the lists everything else reads - party, alliance, hostiles and the enemies held back - and picks whom to raise, cleanse, interrupt and provoke. Also samples health once a second. (beschrieben)
+
+[TargetUpdater.AreaDamage.cs](../../RotationSolver/Updaters/TargetUpdater.AreaDamage.cs) · [TargetUpdater.HealTarget.cs](../../RotationSolver/Updaters/TargetUpdater.HealTarget.cs) · [TargetUpdater.Universal.cs](../../RotationSolver/Updaters/TargetUpdater.Universal.cs) · [TargetUpdater.cs](../../RotationSolver/Updaters/TargetUpdater.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| AddDispelTargets(List\<IBattleChara\>?, List\<IBattleChara\>) | Adds the members with a removable status that lasts long enough to be cleansed, unless cleanses already landed by other players will take all of them. | beschrieben |
+| CollectHostileTargets(List\<IBattleChara\>, Func\<IBattleChara, bool\>) | Every hostile target that satisfies the predicate, in the order of the hostile list. | beschrieben |
+| CollectTargets(List\<IBattleChara\>?, List\<IBattleChara\>, Func\<IBattleChara, bool\>) | A1335: Provoke and an interrupt deal no damage, so they also take the enemies spikes keep out of the hostile list. | beschrieben |
+| DangerousStatusEndsWithin(IBattleChara, float) | Whether a status on the member that kills when it runs out does so within the given seconds (A500; A565: only those - a status that does not kill just ends, and cleansing it then gains nothing). | beschrieben |
+| DropCaredFor(List\<IBattleChara\>) | A corpse another player is already raising goes last: while one nobody cares for lies there, the own raise is that one's, and both stand up (concept 11, "Zeitlicher Ablauf: Wirken, Landen, Annehmen", A1630). | beschrieben |
+| FillReady(List\<IBattleChara\>, List\<IBattleChara\>, bool, Func\<IBattleChara, bool\>) | The qualifying enemies that may be acted on now: all of them once the delay has run, otherwise those that cannot wait. | beschrieben |
+| ForgetProvokeTurns() | Keeps the turn of each enemy that still qualifies for a provoke and drops the others, so an enemy that qualifies again later starts a new turn. | beschrieben |
+| GetAllTargets() | Returns the targetable characters of the object table without the player's own pet and, if set, without target dummies. The list is one shared instance, refilled on each call. | beschrieben |
+| GetDeathTarget() | Returns the dead character to raise: those RaiseType allows, after the raise delay. | beschrieben |
+| GetDispelTarget() | Returns the party member to cleanse, after the Esuna delay, which a dangerous status about to run out skips. | beschrieben |
+| GetPriorityDeathTarget(List\<IBattleChara\>, RaiseType) | Picks from the dead: a tank first if no tank of the own party stands, else healer, tank, Summoner or Red Mage if set, then the rest. The H2 setting turns the order within each group except the healers. Null for an empty list. | beschrieben |
+| HealerDispelTarget(List\<IBattleChara\>, bool) | A healer's cleanse (concept 07, "Reinigung oder Heilung", A565): one that saves a life - a status that kills when it runs out - goes before every heal, except that it yields to a member of the critical class while every such cleanse still … | beschrieben |
+| NoTankHoldsForTheParty(List\<IBattleChara\>, out IBattleChara?) | Concept 11, "Vorgabe des Auftraggebers (25.09.2026)" (A1278): a tank of the own party lies and none stands to hold the enemy, so he is raised ahead of a healer. | beschrieben |
+| ProvokeCannotWait(IBattleChara) | Whether the provoke on enemy must go now, whatever its delay says: the enemy attacks a tank (the provoke takes it from a co-tank, where waiting risks him) or nobody, or it has already struck the member it turned to since it turned. | beschrieben |
+| RefreshTargets() | Rebuilds all target lists and the watches that depend on them in a fixed order and chooses the raise, cleanse, provoke and interrupt targets, the last two with their delays. When no character can be targeted, it clears most of this instead. | beschrieben |
+| TraceDutyOnlyRaise() | Concept 11, "Tote, die nur die Wiederbelebung des Inhalts aufhebt" (A616): one line per change in DefenseTrace.log - the corpse RSR picked is one only the duty's own raises bring back, and the mana kept for the job's raise is free here. | beschrieben |
+| TraceSpiked(IBattleChara) | Writes one trace line when an enemy is left out of the targets for its spikes, once per enemy until no spiked enemy is left in reach. | beschrieben |
+| UpdateAbsorbedDamage() | What barriers took of the hits applied since the last frame (concept 13, "Der geschluckte Teil eines Treffers", A1281), after the damage on its way was read. | beschrieben |
+| UpdateAreaCasters() | The enemies whose casts the cast recognition reads: the hostile list, and every untargetable enemy casting an action on the area list (A277), on the tankbuster or knockback list, or a tankbuster the table has measured (A303 … | beschrieben |
+| UpdateCastsByOthers() | Whom other players are casting a raise on right now (A293). | beschrieben |
+| UpdatedThisFrame | = \_lastTargetFrame == Svc.Framework.LastUpdateUTC | abgeleitet |
+| UpdateLists() | Sorts all characters into party, alliance, hostiles and players outside the duty. | beschrieben |
+| UpdateOccultWeaknesses() | Records in Occult Crescent the elemental weakness an enemy shows by status, unless the enemy is already in the built-in table, and saves the records of the current horn when something was new. | beschrieben |
+| UpdateTargets() | Builds the target lists and dependent choices anew every cycle while RSR is on, then books the damage absorbed by barriers. | beschrieben |
+| UpdateTargetsForAutoOn() | Builds the lists while RSR is off but auto-on or a reader needs them: every cycle in combat, otherwise every 200 ms. In the cycles between, only reported and absorbed damage are updated. | beschrieben |
+| UpdateTimeToKill() | Once a second, records the health of hostiles and party for the time-to-kill estimates and scores the earlier forecasts against it. The party is recorded only in combat or while an enemy is listed. | beschrieben |
+
+## UpdateCost
+
+What one RSR update cycle costs, measured from the start of the framework handler to its end on the same frame, and written to DefenseTrace.log once a fight ends. It answers in play whether what walks the party or the hostiles on every read costs enough to be felt (A286, H2). Only fights are counted, because that is where the hot paths run. The share is of the frame time of the frames RSR ran on, so a throttle ( MinUpdatingTime) does not dilute it. (beschrieben)
+
+[UpdateCost.cs](../../RotationSolver/Updaters/UpdateCost.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Begin() | Called when a cycle that runs begins. | beschrieben |
+| CloseStep(long) | Adds the time since the running step began, in ms, to that step's sum for the cycle; nothing when no step runs. | beschrieben |
+| End(IFramework) | Called when the same cycle ends. | beschrieben |
+| NoteGateClosed(bool) | Before the rotation step: whether the gate that presses would refuse this cycle anyway (a cast running past the lead, or the animation lock), read the way ActionUpdater.CanDoAction reads it. | beschrieben |
+| Step(string) | A step of the cycle begins; the time since the previous one began is booked to that one. Called by the handlers and between the larger updaters inside them. | beschrieben |
+| Steps\`1(Dictionary\<string, T\>, Func\<T, double\>, int, Func\<T, double\>?) | The steps, the most expensive first: the value divided by the count, and the second value beside it when given. | beschrieben |
+
+## WarmUp
+
+Compiles methods ahead of their first call, on a background thread (A739, concept 24, "Der erste Pull"). .NET compiles a method on its first call. The first fight of a session calls hundreds of rules for the first time on the game's thread, and the frame waits: the stalls of 21 to 64 ms in the traces fell into the first fight or onto a new path, never with a garbage collection. Here the core - everything but the windows and the rotations - is compiled once the plugin has loaded, and a rotation with its base classes when it is chosen; the game's thread then finds them compiled. The cost line after each fight names the compile time that was left on the game's thread. (beschrieben)
+
+[WarmUp.cs](../../RotationSolver/Updaters/WarmUp.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Core() | The core: every type of this library outside the windows and the rotations. | beschrieben |
+| Dispose() | Stops the threads still compiling; called when the plugin unloads. | beschrieben |
+| Group(string, Type\[\], out long) | The rotations of a job before the game's thread builds them: every rotation of the group with the classes it derives from (concept 24, "Der erste Aufbau der Rotationen eines Jobs", A1071). | beschrieben |
+| Prepare(MethodBase, ref int, ref int) | Compiles one method ahead of its first call and counts it as compiled or refused. Abstract, open generic and native methods are skipped uncounted. | beschrieben |
+| Rotation(Type) | A rotation when it is chosen: its class and the classes it derives from, with their nested types. | beschrieben |
+| Run(string, Func\<List\<Type\>\>, CancellationToken, Action?) | Compiles the methods of the selected types and their nested types, each type only once per session, until done or cancelled, and writes the count and time to the trace. Calls done in every case. | beschrieben |
+| Start(string, Func\<List\<Type\>\>, Action?) | Starts a background thread of low priority that compiles the types the selector returns; done runs when it ends, also after a failure or cancellation. | beschrieben |
+| TypesOf(Assembly) | Returns the types of an assembly; when some cannot be loaded, those that can. | beschrieben |

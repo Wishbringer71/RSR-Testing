@@ -119,6 +119,10 @@ public static partial class MaskedCarnivaleHelper
 		return target != null && MobDataByNameId.TryGetValue(target.NameId, out var data) && !ImmuneFlag(data, control);
 	}
 
+	/// <summary>
+	/// Returns the briefing field for this control effect; true means the enemy is immune to it, although the fields
+	/// are named "...Vuln". False for an unknown effect.
+	/// </summary>
 	private static bool ImmuneFlag(MobData data, CarnivaleControl control)
 	{
 		return control switch

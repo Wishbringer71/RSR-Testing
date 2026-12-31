@@ -366,6 +366,9 @@ public partial class BeastmasterRotation
 		return heaviest;
 	}
 
+	/// <summary>
+	/// Converts a damage share measured without gear into the share of maximum HP it costs with the gear worn now.
+	/// </summary>
 	private static float WornShare(float bare)
 	{
 		var (hp, taken, _, _) = WornFactors();
@@ -419,6 +422,10 @@ public partial class BeastmasterRotation
 		return !_scoreGearTaken;
 	}
 
+	/// <summary>
+	/// Records that a campsite was offered in this run, which ends the no-rest score bonus, and writes it to the trace.
+	/// Does nothing once the bonus is already gone.
+	/// </summary>
 	private static void NoteRestOffered()
 	{
 		if (NoRestBonusStands)
@@ -665,6 +672,10 @@ public partial class BeastmasterRotation
 	private static int RichesTokens => _richesTokens ??= ReadRichesTokens();
 	private static int? _richesTokens;
 
+	/// <summary>
+	/// Reads the number of territory tokens the Rolling in Riches bonus requires from its English condition text; 0
+	/// when the sheet or the number is missing.
+	/// </summary>
 	private static int ReadRichesTokens()
 	{
 		var text = ECommons.DalamudServices.Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMScoreBonus>(Dalamud.Game.ClientLanguage.English)

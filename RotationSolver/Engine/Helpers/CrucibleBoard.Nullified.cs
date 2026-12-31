@@ -37,6 +37,10 @@ internal static partial class CrucibleBoard
 		: AttackTypeKind.IsMagic(attackType) ? HitKind.Magic
 		: HitKind.Other;
 
+	/// <summary>
+	/// Adds the amount to the running fight's damage load of its kind, physical, magic or other; a negative amount
+	/// corrects it.
+	/// </summary>
 	private static void AddLoad(HitKind kind, double amount)
 	{
 		_fightLoad = kind switch
@@ -47,6 +51,9 @@ internal static partial class CrucibleBoard
 		};
 	}
 
+	/// <summary>
+	/// Appends a hit on the player to the running fight's hits, timed in seconds since the first of them.
+	/// </summary>
 	private static void AddFightHit(float amount, HitKind kind, bool blocked, byte aspect)
 	{
 		var now = DateTime.UtcNow;
@@ -109,6 +116,10 @@ internal static partial class CrucibleBoard
 		}
 	}
 
+	/// <summary>
+	/// Returns the trace text on how many magic hits Reflect turned away since RSR loaded; empty while none was seen
+	/// under it.
+	/// </summary>
 	private static string ReflectNote() => _reflected.Turned + _reflected.Landed == 0 ? string.Empty
 		: $"; reflect turned {_reflected.Turned} of {_reflected.Turned + _reflected.Landed} magic hits under it since RSR loaded";
 
@@ -134,6 +145,10 @@ internal static partial class CrucibleBoard
 
 	// A1221: the mean of the landed hits of this action and outcome in this fight, else of this action, else of this kind;
 	// 0 without any.
+	/// <summary>
+	/// Estimates what a nullified hit would have dealt in HP: the mean of this fight's landed hits of the same action
+	/// and outcome, else of the action, else of the kind; 0 without any.
+	/// </summary>
 	private static float NullifiedEstimate(uint action, HitOutcome outcome, HitKind kind)
 	{
 		if (_landedByAction.TryGetValue((action, outcome), out var same) && same.Hits > 0)
@@ -197,6 +212,10 @@ internal static partial class CrucibleBoard
 		: $"; {_nullifiedSettled.Hits} hits on you nullified in this fight, {_nullifiedSettled.Counted} counted with {_nullifiedSettled.Amount:F0} HP estimated")
 		+ ReflectNote();
 
+	/// <summary>
+	/// Empties what the fight gathered for estimating nullified hits, the summary of the last fight included; the
+	/// Reflect count stays.
+	/// </summary>
 	private static void ClearNullified()
 	{
 		_landedByAction.Clear();

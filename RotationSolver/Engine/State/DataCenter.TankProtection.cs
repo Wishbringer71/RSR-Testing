@@ -55,6 +55,9 @@ internal static partial class DataCenter
 		return IsHostileCastingStopBase(h, static act => OtherConfiguration.HostileCastingStop.Contains(act.RowId));
 	}
 
+	/// <summary>
+	/// Gets the sheet row of the action the character is casting; false, with an empty row, when there is none.
+	/// </summary>
 	private static bool TryGetCastAction(IBattleChara h, out Action action)
 	{
 		var row = Service.GetSheet<Action>().GetRowOrDefault(h.CastActionId);
@@ -62,6 +65,7 @@ internal static partial class DataCenter
 		return row is { RowId: not 0 };
 	}
 
+	/// <summary>True when any queued visual effect passes the given check; false for an empty queue.</summary>
 	public static bool IsCastingVfx(ConcurrentQueue<VfxNewData> vfxData, Func<VfxNewData, bool> isVfx)
 	{
 		if (vfxData == null || vfxData.IsEmpty)
@@ -79,6 +83,10 @@ internal static partial class DataCenter
 		return false;
 	}
 
+	/// <summary>
+	/// True while a stack marker for several hits in a row is queued, on anyone, the player's own party or not. False
+	/// without a player.
+	/// </summary>
 	public static bool IsCastingMultiHit()
 	{
 		return IsCastingVfx(VfxDataQueue, s =>
@@ -283,6 +291,11 @@ internal static partial class DataCenter
 	/// </summary>
 	private static bool UnnamedTankbusterIsForAnotherTank => _unnamedTankbusterIsForAnotherTank.Value;
 
+	/// <summary>
+	/// True when BossModReborn predicts a tankbuster without a usable target and the scene points to another tank.
+	/// Remembers when it lands, so a hit on the player after all is noticed, and stays false in an area where that has
+	/// happened.
+	/// </summary>
 	private static bool FindUnnamedTankbusterForAnotherTank()
 	{
 		if (Player.Object is not { } player || !BMRTankbusterImminent || BMRTankbusterHitsPlayer != null
@@ -301,6 +314,11 @@ internal static partial class DataCenter
 		return true;
 	}
 
+	/// <summary>
+	/// True when another living tank is in the party and a marker or known tankbuster cast is aimed at another member,
+	/// or, without such a sign, enemies attack another tank and none the player. False once a tankbuster is cast at the
+	/// player or reaches him.
+	/// </summary>
 	private static bool SceneNamesAnotherTank(IBattleChara player)
 	{
 		if (IsHostileCastingTankBusterAtMe)
@@ -342,6 +360,10 @@ internal static partial class DataCenter
 		return otherTank && (aimedAtOther || EnemiesAttackAnotherTankOnly(player.GameObjectId));
 	}
 
+	/// <summary>
+	/// True when an enemy attacks another living tank of the party and none attacks the player. Enemies on other
+	/// members do not matter.
+	/// </summary>
 	private static bool EnemiesAttackAnotherTankOnly(ulong playerId)
 	{
 		var attacked = false;

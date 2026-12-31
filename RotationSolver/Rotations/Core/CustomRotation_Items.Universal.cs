@@ -42,6 +42,9 @@ public partial class CustomRotation
 		return _tinctureHoldWritten is not (TinctureHold.NoneHeld or TinctureHold.SwitchedOff);
 	}
 
+	/// <summary>
+	/// Forgets which reason for a missing tincture was last written to the trace, when a new pull has begun.
+	/// </summary>
 	private static void ResetTinctureHoldOnNewPull()
 	{
 		var now = DataCenter.CombatTimeRaw;

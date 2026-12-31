@@ -86,6 +86,11 @@ internal static class KillOrder
 	/// </summary>
 	internal static float OwnSpeed => DataCenter.BMRPlayerSpeed > 0f ? DataCenter.BMRPlayerSpeed : _measuredSpeed;
 
+	/// <summary>
+	/// Called once per frame to measure the player's horizontal running speed (yalms per second): sums path and time
+	/// while he moves and, when he stops, stores the average if the movement lasted at least a GCD. Without a player it
+	/// only resets the running sums.
+	/// </summary>
 	private static void MeasureOwnSpeed()
 	{
 		var now = DateTime.UtcNow;
@@ -551,6 +556,7 @@ internal static class KillOrder
 		return needle;
 	}
 
+	/// <summary>Rounds a rotation in radians to the nearest quarter turn and returns it as 0 to 3.</summary>
 	private static int QuarterOf(float rotation)
 	{
 		var quarter = (int)Math.Round(rotation / (Math.Tau / Quarters));
@@ -634,6 +640,10 @@ internal static class KillOrder
 		return _doomName.Length > 0 && BeastmasterRotation.WornResists(_doomName);
 	}
 
+	/// <summary>
+	/// Puts every living enemy with the given name id on the held list with this reason and, with noArea set, also on
+	/// the list no area attack may hit.
+	/// </summary>
 	private static void Hold(List<IBattleChara> all, uint nameId, bool noArea, string reason)
 	{
 		foreach (var battleChara in all)
@@ -657,6 +667,10 @@ internal static class KillOrder
 		}
 	}
 
+	/// <summary>
+	/// Forbids area attacks on the enemy while its HP are no more than the largest hit the player has landed in this
+	/// area; does nothing for a dead or healthier enemy. Traces it once per enemy and area.
+	/// </summary>
 	private static void HoldAreaUnderOwnHit(IBattleChara battleChara)
 	{
 		var largest = CrucibleBoard.LargestOwnHit;
@@ -672,6 +686,10 @@ internal static class KillOrder
 		}
 	}
 
+	/// <summary>
+	/// Marks one enemy as held (no target) with the reason, and with noArea set also as one no area attack may hit; a
+	/// later reason overwrites the earlier one.
+	/// </summary>
 	private static void Add(IBattleChara battleChara, bool noArea, string reason)
 	{
 		_ = _held.Add(battleChara.GameObjectId);
@@ -683,6 +701,7 @@ internal static class KillOrder
 		_reasons[battleChara.GameObjectId] = reason;
 	}
 
+	/// <summary>True when an enemy with this name id is in this update's list of living ones.</summary>
 	private static bool AnyLiving(uint nameId)
 	{
 		foreach (var battleChara in _living)
@@ -696,6 +715,10 @@ internal static class KillOrder
 		return false;
 	}
 
+	/// <summary>
+	/// Returns the display name of a living enemy with this name id, or the id as text when none is in this update's
+	/// list.
+	/// </summary>
 	private static string NameOf(uint nameId)
 	{
 		foreach (var battleChara in _living)

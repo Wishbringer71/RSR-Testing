@@ -35,6 +35,10 @@ public sealed partial class SGE_Reborn : SageRotation
 	private IBaseAction EukrasianDosisAtLevel => EukrasianDosisIiiPvE.EnoughLevel ? EukrasianDosisIiiPvE
 		: EukrasianDosisIiPvE.EnoughLevel ? EukrasianDosisIiPvE : EukrasianDosisPvE;
 
+	/// <summary>
+	/// Returns whether renewing the level's Eukrasian Dosis before it is due pays now, because no spell with a cast
+	/// time can start.
+	/// </summary>
 	private bool DosisWhileCastBlocked()
 	{
 		var dosis = EukrasianDosisAtLevel;

@@ -61,6 +61,10 @@ internal static class BestiaryTrace
 		Svc.AddonLifecycle.RegisterListener(AddonEvent.PostHide, Bestiary, OnBestiaryClosed);
 	}
 
+	/// <summary>
+	/// Stops listening for the Bestiary, ends a running recording and disposes the hook on the client's server
+	/// commands.
+	/// </summary>
 	public static void Disable()
 	{
 		Svc.AddonLifecycle.UnregisterListener(OnBestiaryOpened, OnBestiaryClosed);
@@ -69,6 +73,11 @@ internal static class BestiaryTrace
 		_executeCommandHook = null;
 	}
 
+	/// <summary>
+	/// Starts a recording when the Bestiary opens, unless one runs: opens the log file, anew on the first opening after
+	/// loading and appending later, writes a header and registers the listeners. If the file cannot be opened, nothing
+	/// is recorded.
+	/// </summary>
 	private static void OnBestiaryOpened(AddonEvent type, AddonArgs args)
 	{
 		lock (_lock)
@@ -108,6 +117,10 @@ internal static class BestiaryTrace
 		ListenToCommands();
 	}
 
+	/// <summary>
+	/// Enables the hook on GameMain.ExecuteCommand, creating it on first use, and resets the command count; when the
+	/// address is unknown or hooking fails, only a line in the log says so.
+	/// </summary>
 	private static unsafe void ListenToCommands()
 	{
 		_commands = 0;
@@ -129,6 +142,10 @@ internal static class BestiaryTrace
 		}
 	}
 
+	/// <summary>
+	/// Passes a server command on to the game unchanged and, while a recording runs, counts it and writes its values
+	/// and result to the log.
+	/// </summary>
 	private static byte ExecuteCommandDetour(int command, int param1, int param2, int param3, int param4)
 	{
 		var result = _executeCommandHook!.Original(command, param1, param2, param3, param4);
@@ -153,6 +170,10 @@ internal static class BestiaryTrace
 		Stop($"bestiary closed ({type})");
 	}
 
+	/// <summary>
+	/// Ends the running recording: disables the command hook, removes the listeners, writes the final battlehorn slots,
+	/// the command count and the reason, and closes the file. Does nothing when none runs.
+	/// </summary>
 	private static void Stop(string why)
 	{
 		if (!_listening)
@@ -221,6 +242,10 @@ internal static class BestiaryTrace
 		=> type is AtkEventType.MouseOver or AtkEventType.MouseOut or AtkEventType.MouseMove or AtkEventType.MouseWheel
 			or AtkEventType.FocusStart or AtkEventType.FocusStop or AtkEventType.ListItemRollOver or AtkEventType.ListItemRollOut;
 
+	/// <summary>
+	/// Writes each input event of the Bestiary or the context menu to the log, leaving out events that only come from
+	/// the pointer or the focus moving.
+	/// </summary>
 	private static void OnAddonClick(AddonEvent type, AddonArgs args)
 	{
 		if (args is AddonReceiveEventArgs click && !PointerOnly((AtkEventType)click.AtkEventType))
@@ -229,6 +254,7 @@ internal static class BestiaryTrace
 		}
 	}
 
+	/// <summary>Writes the values of a context menu to the log when it is set up or refreshed.</summary>
 	private static unsafe void OnMenu(AddonEvent type, AddonArgs args)
 	{
 		var (count, values) = args switch
@@ -240,6 +266,10 @@ internal static class BestiaryTrace
 		Line($"menu {args.AddonName} {type}: {Values((AtkValue*)values, count)}");
 	}
 
+	/// <summary>
+	/// Returns the current battlehorn slots as text, number and familiar name each, or a note with the exception type
+	/// when they cannot be read.
+	/// </summary>
 	private static string Horns()
 	{
 		try
@@ -280,6 +310,11 @@ internal static class BestiaryTrace
 		return Enum.IsDefined(value.Type);
 	}
 
+	/// <summary>
+	/// Returns a window's values as one line of numbered entries, read through SafeMemory so a bad pointer cannot crash
+	/// the game. Values without a type are only counted, and the text ends at the first one that is unreadable or of an
+	/// unknown type.
+	/// </summary>
 	internal static unsafe string Values(AtkValue* values, uint count)
 	{
 		if (values == null || count == 0)
@@ -397,6 +432,10 @@ internal static class BestiaryTrace
 		Write($"{LocalClock.Now:HH:mm:ss.fff} {(_inCombat ? "combat" : "peace")} {text}");
 	}
 
+	/// <summary>
+	/// Appends a line to the open log; does nothing without one. If writing fails, it logs a warning and closes the
+	/// file for the rest of the recording.
+	/// </summary>
 	private static void Write(string text)
 	{
 		lock (_lock)
@@ -429,6 +468,10 @@ internal static class BestiaryTrace
 
 	private static string Version() => typeof(BestiaryTrace).Assembly.GetName().Version?.ToString() ?? "unknown";
 
+	/// <summary>
+	/// Returns the commit the plugin was built from, taken from the assembly metadata, or "unknown" when it is not
+	/// there.
+	/// </summary>
 	private static string SourceCommit()
 	{
 		foreach (var attribute in typeof(BestiaryTrace).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>())

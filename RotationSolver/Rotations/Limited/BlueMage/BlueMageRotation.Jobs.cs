@@ -359,6 +359,11 @@ public partial class BlueMageRotation
 		DefenseTrace.Line($"blue mage set: slot {slot + 1} #{old} -> {add.Name} #{add.ID} ({why})");
 	}
 
+	/// <summary>
+	/// Finds the next single change that improves the active Blue Mage spell set: a missing filler, chain partner or
+	/// damage cooldown, and the slot it goes to. Uses only empty slots or fillers RSR would not cast; false when
+	/// nothing improves.
+	/// </summary>
 	private bool TryPlanSetChange(uint[] slots, out int slot, out IBaseAction add, out string why)
 	{
 		slot = -1;

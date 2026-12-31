@@ -1,0 +1,565 @@
+# Configuration
+
+<!-- Written by function_docs.py; changes here are overwritten. -->
+
+Einstellungen, ihre Speicherung und Übernahme alter Namen, dazu die gelernten Tabellen auf der Platte.
+
+[Inhaltsverzeichnis](README.md) · [Typen von A bis Z](types.md)
+
+## ActionEventInfo
+
+Represents information about a special action event. (beschrieben)
+
+[ActionEventInfo.cs](../../RotationSolver/Configuration/ActionEventInfo.cs)
+
+## ConditionBoolean
+
+Initializes a new instance of the ConditionBoolean class. (beschrieben)
+
+[ConditionBoolean.cs](../../RotationSolver/Configuration/ConditionBoolean.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| operator bool(ConditionBoolean) | Implicitly converts a ConditionBoolean to a bool. | beschrieben |
+| ResetValue() | Resets the value of the condition to its default value. | beschrieben |
+| ToString() | Returns a string that represents the current object. A string that represents the current object. | beschrieben |
+
+## Configs
+
+Holds every plugin setting, each assigned to a node of the settings file by attribute; job settings come from fields the source generator turns into properties. The live instance is Service.Config, stored by ConfigStore. (beschrieben)
+
+[Configs.Migration.cs](../../RotationSolver/Configuration/Configs.Migration.cs) · [Configs.RotationOptions.cs](../../RotationSolver/Configuration/Configs.RotationOptions.cs) · [Configs.SafetySave.cs](../../RotationSolver/Configuration/Configs.SafetySave.cs) · [Configs.cs](../../RotationSolver/Configuration/Configs.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Backup() | Writes the settings held in memory to RotationSolver\_Backup.json beside the settings file and tells the result in a toast; replaces an earlier backup. | beschrieben |
+| FormerRotationConfiguration(Type, bool, string) | The value of the setting under a name type had before ( Updaters.RotationUpdater.FormerlyNamed). | beschrieben |
+| IM3Settings.UiDescriptionTooltips | = !UiInlineDescriptions | abgeleitet |
+| IsSettingsFile(string?) | Whether a text holds settings, in the present format or the one before it. | beschrieben |
+| Migrate(Configs) | Carries the settings of a file of the format before nodes over field by field, whatever its Version: the stored values were read into today's type by name, so a setting that still exists keeps its value, a new one takes its default and a … | beschrieben |
+| NormalizeWindowAppearance() | Replaces the stored opacity and blur per window with the values RebornMaterial normalizes them to, after settings are loaded. | beschrieben |
+| ResetAllWithCopy() | Resets every setting once their copy is written; without the copy nothing changes (A1299). | beschrieben |
+| Restore() | Replaces the settings with RotationSolver\_Backup.json, after saving the present ones as RotationSolver\_SafetySave.json, and hands the options to the running rotation. | beschrieben |
+| Save() | Marks the settings as changed so that ConfigStore writes them later; does nothing on an instance other than the one the store holds. | beschrieben |
+| StoredRotationConfiguration(string, string) | The stored value of the rotation setting name under the choice choiceKey for the job whose settings are read, or null; adds no entry. | beschrieben |
+| StoreRotationConfiguration(string, string, string) | Stores value for the rotation setting name under the choice choiceKey for that job. | beschrieben |
+| UpdateSpacingDefault() | Moves a UI spacing still at the former default to the present one, once per settings file; a flag in the settings records that it ran. | beschrieben |
+| WriteSafetySave(ConfigStore) | Copies the current settings beside the settings file, before something replaces all of them. | beschrieben |
+
+## ConfigTypes
+
+Contains various types used in the configuration. (beschrieben)
+
+[ConfigTypes.cs](../../RotationSolver/Configuration/ConfigTypes.cs)
+
+## ConfigTypes.AoEType
+
+The type of AoE actions to use. (beschrieben)
+
+[ConfigTypes.cs](../../RotationSolver/Configuration/ConfigTypes.cs)
+
+## DotArea
+
+The enemy damage over time learned in one area, by status id. (beschrieben)
+
+[DotReading.cs](../../RotationSolver/Configuration/DotReading.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Copy() | A deep copy, for a save that writes off the game thread. | beschrieben |
+| Merge(DotArea, DotArea) | Every status of both, each by DotReading.Higher - the merge a save applies with the file. | beschrieben |
+
+## DotReading
+
+What one enemy damage over time on a party member was seen to do in one area - learned in play over every session (concept 08, "Schaden über Zeit: HoT gegen DoT", A432). The strength is an amount of HP per tick, not a share of the member's maximum: a tank loses the same amount and a smaller share, so the share is taken per member when it is read. Both figures keep the highest seen within a game version, like the other learned tables: a tick a barrier swallowed in part, a tank's mitigation or a status cut short by its mechanic would pull a mean below what the damage over time can do, and the reading is the one that decides before the first tick has been measured - the party's safety first (A432). Per game version (concept 08, "Spielversion", A1043): each figure has two layers, each with its version - the running one and the version before's. The first tick, or end, measured in a new version moves that figure's running layer to the place before, where it holds any, and starts a new one; until it holds a reading, the one before counts. A patch that weakened the damage over time would otherwise keep laying a heal over time before its first tick on every application, for good - learned data must not stand unchallenged (concept 13, rule 5). A figure too low costs no more than the lead before the first tick: the measured tick decides from then on, and the heal thresholds hold throughout. The fields of before A1043 are the running layers, so an older RSR reads and writes them as before. (beschrieben)
+
+[DotReading.cs](../../RotationSolver/Configuration/DotReading.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Add(Layer, Layer, float, string?) | A reading in another version than the running layer's moves it to the place before, where it holds any; an unreadable version moves nothing, and its reading joins the running layer. | beschrieben |
+| AddEnd(float, string?) | One more end, seen in game (null while the version cannot be read). | beschrieben |
+| AddTick(float, string?) | One more tick, measured in game (null while the version cannot be read). | beschrieben |
+| Copy() | A copy, for a save that writes off the game thread. | beschrieben |
+| EndRead() | The lifetime that counts, with its version: the running layer once it saw an end, else the one before. | beschrieben |
+| Higher(DotReading, DotReading) | The merge a save applies with the file, per figure: running is the layer of the newest version, before it the newest older layer that holds readings; layers of one version join at their higher values. | beschrieben |
+| Join(Layer, Layer) | Two layers of one version: the readings counted as the larger count, the higher value kept. | beschrieben |
+| Merge(Layer, Layer, Layer, Layer) | Joins the two layers of two readings: the newest game version becomes the running layer and the newest older version with readings the one before. Layers of one version keep the higher count and the higher value. | beschrieben |
+| SetEnd(Layer, Layer) | Writes the running and the previous layer of the status lifetime into the stored properties. | beschrieben |
+| SetTick(Layer, Layer) | Writes the running and the previous layer of the tick strength into the stored properties. | beschrieben |
+| TickRead() | The strength that counts, with its version: the running layer once it measured a tick, else the one before. | beschrieben |
+
+## DotReading.Layer
+
+One layer of a figure: the game version it is of (empty before A1043, the oldest), how many readings, the highest. (beschrieben)
+
+[DotReading.cs](../../RotationSolver/Configuration/DotReading.cs)
+
+## FileReplace
+
+Concept 24, "Schreiben von Dateien: verweigert ist kein Fehler" (A1233): writes a file beside the old one and puts it in its place. On Windows a virus scanner or the indexer that holds either file has the replacement refused for a moment. File.Move(string, string, bool) throws then, and ExceptionTrace reports every exception of RSR as an error; MoveFileEx answers with an error code, so a refusal that the next attempt cures stays no error. The one way of every file RSR keeps: settings, lists and learned tables. (beschrieben)
+
+[FileReplace.cs](../../RotationSolver/Configuration/FileReplace.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| CopyFile(string, string, bool) | Copies a file through the Windows API; returns false on refusal instead of throwing, or when the target exists and overwriting is ruled out. | beschrieben |
+| MoveFileEx(string, string, uint) | Moves or renames a file through the Windows API; returns false on refusal instead of throwing, with the reason in the last system error. | beschrieben |
+| ReadText(string) | The content of a file, or none where there is none. | beschrieben |
+| TraceRefused(string, int, string) | The trace line of a refused attempt, and of the one that ended it. | beschrieben |
+| TraceWritten(string, int) | = DefenseTrace.Line($"save: {Path.GetFileName(path)} written on attempt {attempt} of {Attempts}") | abgeleitet |
+| TryWrite(string, string, out string) | Writes text to path in one attempt. Whether the file holds the text now; if not, it is as it was. | beschrieben |
+| Write(string, string, bool) | Writes a file, an attempt refused by another program made again after a pause: only on a pool thread, where the pause holds no frame. | beschrieben |
+
+## LearnedSource
+
+Who used an enemy action last, and where (concept 13, "Stufe 5: Anzeige", A1350). For the display only; no rule reads it. (beschrieben)
+
+[LearnedSource.cs](../../RotationSolver/Configuration/LearnedSource.cs)
+
+## LockState
+
+What a learned lock does in the running game version (concept 13, "Stufe 4"). (beschrieben)
+
+[LearnedLocks.cs](../../RotationSolver/Configuration/LearnedLocks.cs)
+
+## MacroInfo
+
+Names an individual or shared game macro by its index, for the duty start and end settings and, as a base class, for the action events. (beschrieben)
+
+[MacroInfo.cs](../../RotationSolver/Configuration/MacroInfo.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| AddMacro(IGameObject?) | Queues the macro for the macro updater to run, with an optional target. Returns false when the index is outside 0 to 99, the game's macro module is not available or reading the macro fails. | beschrieben |
+| MacroInfo() | Creates a reference to no macro: index -1, individual page. | beschrieben |
+
+## OtherConfiguration
+
+Concept 08, "Andere schädliche Wirkungen" (A995): the store of enemy actions seen to harm beyond the hit. (beschrieben)
+
+[OtherConfiguration.CastStop.cs](../../RotationSolver/Configuration/OtherConfiguration.CastStop.cs) · [OtherConfiguration.Crucible.cs](../../RotationSolver/Configuration/OtherConfiguration.Crucible.cs) · [OtherConfiguration.LearnedSources.cs](../../RotationSolver/Configuration/OtherConfiguration.LearnedSources.cs) · [OtherConfiguration.ListFiles.cs](../../RotationSolver/Configuration/OtherConfiguration.ListFiles.cs) · [OtherConfiguration.Revision.cs](../../RotationSolver/Configuration/OtherConfiguration.Revision.cs) · [OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| AimedHitConfirmed(uint) | The same for the table of aimed hits on non-tanks ( AreaShareConfirmed). | beschrieben |
+| AimedHitRevisionSnapshot() | A copy of the revisions of the table of aimed hits on non-tanks, as AreaRevisionSnapshot. | beschrieben |
+| AreaRevisionSnapshot() | A copy of the area table's revisions and the running game version, for the list window (concept 13, "Stufe 5"). | beschrieben |
+| AreaRevisionState | What the area table's revisions hold now, for the trace's head line. | beschrieben |
+| AreaShareConfirmed(uint) | Whether the running game version has confirmed the area table's figure for actionId: one clean reading at least in the running layer. | beschrieben |
+| CopyActionPenaltyCasts() | Returns a copy of the enemy casts seen to lay a status that damages every action, with that status, taken under their lock, for saving. | beschrieben |
+| CopyAimedHitPotential() | Returns a copy of the learned table of aimed hits on members who are no tanks, taken under its lock, for saving. | beschrieben |
+| CopyCrucibleCampPools() | Returns a copy of the healing a campsite rest shares out per Crucible board, in percent of maximum HP, taken under its lock, for saving. | beschrieben |
+| CopyCrucibleFamiliarHits() | Returns a copy of the damage and potency of the hits Crucible familiars dealt, summed over all sessions, taken under its lock, for saving. | beschrieben |
+| CopyCrucibleFamiliarLoss() | Returns a copy of the learned HP losses of Crucible familiars, taken under its lock, for saving. | beschrieben |
+| CopyCrucibleFightLoads() | Returns a copy of the heaviest damage the player took per Crucible fight, in percent of maximum HP, taken under its lock, for saving. | beschrieben |
+| CopyCrucibleFightNet() | Returns a copy of the learned net HP losses of the player in Crucible fights, taken under its lock, for saving. | beschrieben |
+| CopyDangerousAreas() | Returns a copy of the highest player level at which each area proved dangerous, taken under its lock, for saving. | beschrieben |
+| CopyDotStore() | Deep, under the gate: the readings change on the game thread while the save writes off it. | beschrieben |
+| CopyHarmfulCasts() | Returns a copy of the learned harmful enemy casts, taken under their lock, for a save off the game thread. | beschrieben |
+| CopyHarmfulCastSightings() | Returns a deep copy of the sightings of harmful enemy casts, taken under their lock, for a save off the game thread. | beschrieben |
+| CopyHitSeries() | Returns a copy of the learned number of hits per enemy hit series, taken under its lock, for saving. | beschrieben |
+| CopyInterruptibleKinds() | Returns a copy of the enemy kinds seen to cast something interruptible, taken under its lock, for saving. | beschrieben |
+| CopyLearnedActionSources() | Returns a copy of the enemy and area recorded for each learned action, taken under its lock, for a save off the game thread. | beschrieben |
+| CopyPenaltySightings() | Returns a deep copy of the sightings of casts that lay an action-punishing status, taken under their lock, for saving. | beschrieben |
+| CopySleepLocks() | Returns a copy of the marks on learned sleep limits and actions, taken under the lock of the sleep tables, for saving. | beschrieben |
+| CopySleepStore\`1(Dictionary\<uint, T\>) | Returns a copy of one of the sleep tables, taken under their common lock; the entries themselves are not copied. | beschrieben |
+| CopyTankbusterPotential() | Returns a copy of the learned tankbuster table, taken under its lock, for saving. | beschrieben |
+| CopyUnder\`1(object, Dictionary\<uint, T\>) | A copy of a learned store taken under its lock, for the save that runs beside the game thread. | beschrieben |
+| CountEntriesOnDisk\`1(string) | Returns how many entries the named table's file holds, read fresh from disk to check a save; -1 when the file is missing or unreadable. | beschrieben |
+| CrucibleRevisionState | What the revisions of the Crucible's values by rank hold now, for the trace's head line. | beschrieben |
+| DropBeyondWholeHealth(Dictionary\<uint, float\>) | Removes every area share that is not finite, negative or above a whole maximum HP from the passed table and returns how many went. | beschrieben |
+| DropHarmfulCastsLearnedHidden(Dictionary\<uint, int\>) | Removes the entries learned before only shown statuses counted from the passed table and returns how many went. | beschrieben |
+| GameVersion | The running game version with its expansions, read once it can be read; null until then. For the locks of stage 4, which hold only in the version that saw them (concept 13, rule 6). | beschrieben |
+| GetChangesPath(string) | Returns the path of a list's file in the ListChanges folder of the plugin's configuration directory; for an empty name the folder itself. | beschrieben |
+| GetFile(string) | Returns the store with that name, matched exactly; throws an ArgumentException when there is none. | beschrieben |
+| GetFilePath(string) | = Path.Combine(Svc.PluginInterface.ConfigDirectory.FullName, $"{name}.json") | abgeleitet |
+| HitSeriesShareConfirmed(uint) | Whether the running game version has confirmed the learned damage of a series of actionId with a whole series, as AreaShareConfirmed: asked before the figure holds a party heal tool back. | beschrieben |
+| InitAsync(CancellationToken) | Loads every stored list and learned table in parallel on pool threads and creates the folder for the list changes; ends when all are loaded. | beschrieben |
+| IsLearnedAction(uint) | Whether one of the stores whose key is an enemy action holds action. | beschrieben |
+| IsListEnvelope(string) | True when the text is a JSON object with exactly an integer Version and a Data field, the wrapped list format. Throws when the text is no JSON. | beschrieben |
+| IsValidAreaShare(float) | Whether an area share is one the table can hold: finite, not negative, at most a whole maximum HP (A298). | beschrieben |
+| IsVersionText(string?) | True for a text of ASCII digits and dots with at least one digit; false for null or empty. | beschrieben |
+| IsWithinWholeHealth(float) | Whether a learned area share is one the measurement stores: at most the member's whole maximum HP. | beschrieben |
+| KeptUnread(string, string, bool, object?) | A file that was there when the load began and is still there unread: held by another program, or unreadable and not set aside. | beschrieben |
+| MarkLoaded(string) | \_loadedStores\[name\] = true; | abgeleitet |
+| MeasureAimedHit(uint, TankbusterReading, bool) | One stored series of a cast aimed at a non-tank into its table's revisions (A540). | beschrieben |
+| MeasureAreaSeriesSpan(uint, float, bool) | One reading of how long a listed area series hit after its first landing, in seconds, into its revisions; clean for a whole series, at its end, as MeasureHitSeries. | beschrieben |
+| MeasureAreaShare(uint, float, bool) | One area reading - the share a landing measured, or the rating 0 of an action without a value - into the table's revisions; the table the readers see takes the highest valid reading, as before (concept 13, "Stufe 1"). | beschrieben |
+| MeasureCrucibleByRank(CrucibleRankStore, uint, int, bool) | One reading of a value at a rank (its key from CrucibleBoard.RankKey, slot Value) into the revision of its store (concept 13, "Stufe 7", A1050); the store sets the table and saves it. | beschrieben |
+| MeasureHitSeries(uint, int, int, float, bool) | One reading of a series of hits on the player into its revisions (concept 13, "Stufe 6"): how many hits it counted, the longest gap between two of them in milliseconds, and the damage all its hits did to him, unmitigated (concept 08, "Die … | beschrieben |
+| MeasureMarkerHit(string, uint, float, out string?) | One hit of actionId delay seconds after the tankbuster marker of key into TankbusterMarkerHits (concept 09, A340; concept 13, "Stufe 6", Markertreffer). | beschrieben |
+| MeasureTankbuster(uint, TankbusterReading, bool) | One stored tankbuster series into the table's revisions; the entry is set under TankbusterPotentialGate. | beschrieben |
+| ParseList\`1(string) | The content of a list file, in upstream's envelope or, as before 7.5.8.29 and in the learned tables, without. | beschrieben |
+| ReadFile\`1(string) | Reads and parses a list file, wrapped or not. Returns null when it is missing, held by another program or unreadable; an unreadable one is renamed to .corrupt and reported as a system warning. | beschrieben |
+| ReadGameVersion() | Returns the client's game version joined with its expansion versions by slashes, or null while the main version cannot be read. Expansion slots without a valid version are left out; a failure is logged once per session. | beschrieben |
+| ReadList\`1(string, string, out bool) | Reads a list in upstream's format (7.5.8.29): the data in an envelope, the last written state beside it and the state before that as .bak (concept 24, "Schreiben von Dateien: verweigert ist kein Fehler"). | beschrieben |
+| RecordOccultWeakness(uint, StatusID) | Records a weakness seen on an enemy in the table of the present Occult Crescent zone, in memory only. Returns true when it was new; false for id 0, an enemy with a built-in weakness, or outside both zones. | beschrieben |
+| ResetAdloquiumTankPriority() | = ResetFile(nameof(AdloquiumTankPriority)) | abgeleitet |
+| ResetDancePartnerPriority() | = ResetFile(nameof(DancePartnerPriority)) | abgeleitet |
+| ResetDangerousStatus() | = ResetFile(nameof(DangerousStatus)) | abgeleitet |
+| ResetFile(string) | Returns the list to its built-in or empty state and saves it in the background, even when its load had failed this session. | beschrieben |
+| ResetHostileCastingArea() | = ResetFile(nameof(HostileCastingArea)) | abgeleitet |
+| ResetHostileCastingKnockback() | = ResetFile(nameof(HostileCastingKnockback)) | abgeleitet |
+| ResetHostileCastingStop() | = ResetFile(nameof(HostileCastingStop)) | abgeleitet |
+| ResetHostileCastingTank() | = ResetFile(nameof(HostileCastingTank)) | abgeleitet |
+| ResetInvincibleStatus() | = ResetFile(nameof(InvincibleStatus)) | abgeleitet |
+| ResetKardiaTankPriority() | = ResetFile(nameof(KardiaTankPriority)) | abgeleitet |
+| ResetNoCastingStatus() | = ResetFile(nameof(NoCastingStatus)) | abgeleitet |
+| ResetOccultWeaknessRecords() | Empties the weaknesses recorded for enemies of both Occult Crescent zones and saves the empty tables. If their files were not loaded this session, only memory is emptied. | beschrieben |
+| ResetPriorityStatus() | = ResetFile(nameof(PriorityStatus)) | abgeleitet |
+| ResetTheBalancePriority() | = ResetFile(nameof(TheBalancePriority)) | abgeleitet |
+| ResetTheSpearPriority() | = ResetFile(nameof(TheSpearPriority)) | abgeleitet |
+| Save() | Writes every stored list and learned table: takes the content on the calling thread, then writes one after another on a pool thread. A failed write is logged and does not stop the others; stores that were not loaded are left out. | beschrieben |
+| SaveActionPenaltyCasts() | = SaveList(nameof(ActionPenaltyCasts)) | abgeleitet |
+| SaveActionPenaltySightings() | = SaveList(nameof(ActionPenaltySightings)) | abgeleitet |
+| SaveAdloquiumTankPriority() | = SaveList(nameof(AdloquiumTankPriority)) | abgeleitet |
+| SaveAreaPotentialUnmitigated() | = SaveList(nameof(AreaPotentialUnmitigated)) | abgeleitet |
+| SaveBeneficialPositions() | = SaveList(nameof(BeneficialPositions)) | abgeleitet |
+| SaveCrucibleCampPools() | = SaveList(nameof(CrucibleCampPools)) | abgeleitet |
+| SaveCrucibleFamiliarHits() | = SaveList(nameof(CrucibleFamiliarHits)) | abgeleitet |
+| SaveCrucibleFamiliarHitsByRank() | = SaveList(nameof(CrucibleFamiliarHitsByRank)) | abgeleitet |
+| SaveCrucibleFamiliarLoss() | = SaveList(nameof(CrucibleFamiliarLoss)) | abgeleitet |
+| SaveCrucibleFamiliarLossByRank() | = SaveList(nameof(CrucibleFamiliarLossByRank)) | abgeleitet |
+| SaveCrucibleFamiliarRank() | K7 of the Crucible (concept 21, "Leveln", A799): writes the familiars' true ranks. | beschrieben |
+| SaveCrucibleFamiliarRuns() | Z29 of the Crucible (concept 21, "Score mit Risiko", A1062): writes the runs kept per board. | beschrieben |
+| SaveCrucibleFightLoads() | = SaveList(nameof(CrucibleFightLoads)) | abgeleitet |
+| SaveCrucibleFightLoadsByRank() | = SaveList(nameof(CrucibleFightLoadsByRank)) | abgeleitet |
+| SaveCrucibleFightNet() | = SaveList(nameof(CrucibleFightNet)) | abgeleitet |
+| SaveCrucibleFightNetByRank() | = SaveList(nameof(CrucibleFightNetByRank)) | abgeleitet |
+| SaveCrucibleHpPoints() | A1011 of the Crucible (concept 21, "Gerade der LP-Punkte"): writes what a board's result gave for the HP at the end. | beschrieben |
+| SaveCrucibleSpoilsYield() | K13 of the Crucible (concept 21, "Plätze über das Brett", A1009): writes what the spoils of a fight brought. | beschrieben |
+| SaveDancePartnerPriority() | = SaveList(nameof(DancePartnerPriority)) | abgeleitet |
+| SaveDangerousAreas() | = SaveList(nameof(DangerousAreas)) | abgeleitet |
+| SaveDotOnParty() | = SaveList(nameof(DotOnParty)) | abgeleitet |
+| SaveHarmfulCastSightings() | = SaveList(nameof(HarmfulCastSightings)) | abgeleitet |
+| SaveHarmfulEnemyCasts() | = SaveList(nameof(HarmfulEnemyCasts)) | abgeleitet |
+| SaveHostileCastingArea() | = SaveList(nameof(HostileCastingArea)) | abgeleitet |
+| SaveHostileCastingKnockback() | = SaveList(nameof(HostileCastingKnockback)) | abgeleitet |
+| SaveHostileCastingTank() | = SaveList(nameof(HostileCastingTank)) | abgeleitet |
+| SaveInterruptibleCasterKinds() | = SaveList(nameof(InterruptibleCasterKinds)) | abgeleitet |
+| SaveKardiaTankPriority() | = SaveList(nameof(KardiaTankPriority)) | abgeleitet |
+| SaveLearnedActionSources() | = SaveList(nameof(LearnedActionSources)) | abgeleitet |
+| SaveList(string) | Writes the store with that name: takes its content on the calling thread and writes on a pool thread. Throws for an unknown name; a store not loaded this session is not written. | beschrieben |
+| SaveNoHostileNames() | = SaveList(nameof(NoHostileNames)) | abgeleitet |
+| SaveNoProvokeNames() | = SaveList(nameof(NoProvokeNames)) | abgeleitet |
+| SaveNorthHornWeaknessRecords() | = SaveList(nameof(NorthHornWeaknessRecords)) | abgeleitet |
+| SaveRotationSolverRecord() | = SaveList(nameof(RotationSolverRecord)) | abgeleitet |
+| SaveSleepDiminishing() | = SaveList(nameof(SleepDiminishing)) | abgeleitet |
+| SaveSleepLocks() | = SaveList(nameof(SleepLocks)) | abgeleitet |
+| SaveSleepOutcomes() | = SaveList(nameof(SleepOutcomes)) | abgeleitet |
+| SaveSleepResistantKinds() | = SaveList(nameof(SleepResistantKinds)) | abgeleitet |
+| SaveSouthHornWeaknessRecords() | = SaveList(nameof(SouthHornWeaknessRecords)) | abgeleitet |
+| SaveTankbusterMarkerHits() | = SaveList(nameof(TankbusterMarkerHits)) | abgeleitet |
+| SaveTankbusterMarkerWithoutHit() | = Task.WhenAll(SaveList(nameof(TankbusterMarkerWithoutHit)), SaveList(nameof(TankbusterMarkerWithoutHitGame))) | abgeleitet |
+| SaveTheBalancePriority() | = SaveList(nameof(TheBalancePriority)) | abgeleitet |
+| SaveTheSpearPriority() | = SaveList(nameof(TheSpearPriority)) | abgeleitet |
+| SaveTracked\`1(Dictionary\<uint, T\>, string, Func\<T, T, T\>, Action\<string\>, object, string, Func\<T, bool\>?) | The guarded save of a table learned in play. | beschrieben |
+| SeriesRevisionState | What the revisions of the hit series, their gaps and the area series spans hold now, for the trace's head line. | beschrieben |
+| TankbusterConfirmed(uint) | The same for the tankbuster table ( AreaShareConfirmed). | beschrieben |
+| TankbusterRevisionSnapshot() | A copy of the tankbuster table's revisions, as AreaRevisionSnapshot. | beschrieben |
+| TankbusterRevisionState | What the tankbuster table's revisions hold now, for the trace's head line. | beschrieben |
+| TryReadEntriesOnDisk\`1(string, out Dictionary\<uint, T\>?) | False when the file exists but could not be read; true with null when there is none. | beschrieben |
+| WasLoaded(string) | True when the store finished loading in this session; otherwise logs that it will not be saved and returns false. | beschrieben |
+| WriteFile(string, string, bool) | Writes a file with one writer at a time per path, retrying refused attempts with a pause, so only for pool threads. Returns whether the file holds the text; on request it also keeps the previous state and a second copy beside it. | beschrieben |
+| WriteList(string, string) | Writes a list in upstream's format, with the state before it and a second copy of this one beside it. | beschrieben |
+
+## OtherConfiguration.BuiltInList`2
+
+Stores a list that ships with built-in entries: the file holds only the player's changes, so new built-in entries reach him on an update. Base of the set, map and order lists. (beschrieben)
+
+[OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Apply(T, TChanges) | Returns a new list made of the built-in entries with the player's changes applied. | beschrieben |
+| Copy(T) | Returns an independent copy of the list, so that edits do not reach the built-in one. | beschrieben |
+| Diff(T, T) | Returns the player's changes: what turns the built-in list into the current one. | beschrieben |
+| FilePath | = GetChangesPath(Name) | abgeleitet |
+| Load() | Sets the list to its built-in entries with the player's stored changes applied, taking an old whole-list file over when there are none. A file that could not be read and was kept in place is not written this session. | beschrieben |
+| Migrate(T, T) | = null | abgeleitet |
+| MigrateLegacyFile() | Turns an old file holding the whole list into a file of changes, then deletes it, and returns the changes. Returns null when there is no readable old file or nothing is taken over; the old file stays if the new one was not written. | beschrieben |
+| Reset() | = set(Copy(BuiltIn)) | abgeleitet |
+| Serialize() | = JsonConvert.SerializeObject(Diff(BuiltIn, get()), Formatting.Indented, SerializerSettings) | abgeleitet |
+
+## OtherConfiguration.CrucibleRankStore
+
+The Crucible's stores by rank whose values revise over game versions (concept 13, "Stufe 7", A1050). (beschrieben)
+
+[OtherConfiguration.Crucible.cs](../../RotationSolver/Configuration/OtherConfiguration.Crucible.cs)
+
+## OtherConfiguration.LearnedFile`1
+
+A table learned in play: nothing to download, merged with its file on every save ( SaveTracked{T}), and its load and save reported in words for the list window. prune removes what the table's own measurement would not store, and returns how many it removed; it runs in the same step as the load, because the loads run in parallel. With revision, the table the readers see is set from the revisions alone, and the old file goes on being written beside them (concept 13, "Stufe 1"). (beschrieben)
+
+[OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| FilePath | = GetFilePath(Name) | abgeleitet |
+| Load() | Reads a learned table from its file, or from its .bak copy when the file is there but unreadable, drops the entries its rule rejects and, where the table keeps revisions, sets it from those. | beschrieben |
+| PrepareWrite() | As ListFile.PrepareWrite: Takes what is to be written on the caller's thread and returns the write for a pool thread.  | abgeleitet |
+| Reset() | Learned in play, never reset: there is no built-in table to return to, and no button discards it. | beschrieben |
+| Serialize() | = JsonConvert.SerializeObject(copy(), Formatting.Indented, SerializerSettings) | abgeleitet |
+
+## OtherConfiguration.ListFile
+
+Stands for one stored list or table with its file: base of the kinds OtherConfiguration loads, resets and saves by name. (beschrieben)
+
+[OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| FilePath | The full path of the file the store reads and writes. | beschrieben |
+| Load() | Reads the store from its file into memory and marks it as loaded, unless the file is there but could not be read; only a loaded store is written later. | beschrieben |
+| PrepareWrite() | Takes what is to be written on the caller's thread and returns the write for a pool thread. | beschrieben |
+| Reset() | Returns the store in memory to its built-in or empty state without writing the file; learned tables ignore it. | beschrieben |
+| Serialize() | Returns the JSON to be written: the whole content, or for a list with built-in entries only the difference from them. | beschrieben |
+
+## OtherConfiguration.LocalFile`1
+
+Stores a list or table that has no built-in entries as one whole JSON file; resetting it leaves it empty. (beschrieben)
+
+[OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| FilePath | = GetFilePath(Name) | abgeleitet |
+| Load() | Reads the whole value from its file or, if that is unreadable, from a copy beside it; without either it starts empty. A file that is there but held by another program keeps the store from being saved this session. | beschrieben |
+| Reset() | = set(new T()) | abgeleitet |
+| Serialize() | = JsonConvert.SerializeObject(get(), Formatting.Indented, SerializerSettings) | abgeleitet |
+
+## OtherConfiguration.MapChanges`1
+
+Holds what a player added to and removed from a built-in map, as items per key. (beschrieben)
+
+[OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
+
+## OtherConfiguration.MapList`1
+
+Stores a built-in map from an id, such as a territory, to several items, as the items the player added and removed per key. Used for the enemy name lists and the beneficial positions. (beschrieben)
+
+[OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Apply(Dictionary\<uint, TItem\[\]\>, MapChanges\<TItem\>) | Returns the built-in map without the removed and with the added items per key. Blank and duplicate additions are left out; a key whose items are all removed stays with an empty array. | beschrieben |
+| Copy(Dictionary\<uint, TItem\[\]\>) | Returns a copy of the map with arrays of its own; a null array becomes an empty one. | beschrieben |
+| Diff(Dictionary\<uint, TItem\[\]\>, Dictionary\<uint, TItem\[\]\>) | Returns the items per key that only one of the two maps holds, as added or removed. Blank items are ignored, and keys without a difference are left out. | beschrieben |
+| Except(TItem\[\], TItem\[\]?, bool) | Returns the items that are not in the other array, each once and in order; on request without null and empty strings. A null other array excludes nothing. | beschrieben |
+| Migrate(Dictionary\<uint, TItem\[\]\>, Dictionary\<uint, TItem\[\]\>) | Returns only the items an old file has beyond the built-in map; what is missing from the old file does not count as removed. | beschrieben |
+
+## OtherConfiguration.OrderList
+
+Stores a job priority order. The file holds the whole order once the player changed it, and an empty list while it equals the built-in one. (beschrieben)
+
+[OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Apply(List\<Job\>, List\<Job\>) | Returns the stored order cut to the jobs the built-in order knows, without duplicates, and puts the missing built-in jobs at the end. | beschrieben |
+| Copy(List\<Job\>) | = \[.. value\] | abgeleitet |
+| Diff(List\<Job\>, List\<Job\>) | Returns the whole current order, or an empty list when it equals the built-in one. | beschrieben |
+| Migrate(List\<Job\>, List\<Job\>) | = Diff(builtIn, Apply(builtIn, legacy)) | abgeleitet |
+
+## OtherConfiguration.RevisedStore`1
+
+A learned table with revisions (concept 13, "Stufe 1: Speicher, Übernahme, Sicherung"): per entry a running layer - the readings of the game version and measuring method that run - and a taken-over one - the readings before, the old file's values, and those taken while the version could not be read. The table the readers see is set from it alone: per entry the higher of the two layers. Stage 2 lets a saving reader use only a confirmed entry; stage 3 moves a taken-over layer the running version refuted (rules 5 and 5b, the steady drop) to a refuted place that is kept and never read. Saved in "\<name\>.rev.json" beside the old file, which LearnedFile{TValue} goes on writing as before - an older RSR finds everything in it, and it is the second store when the new file and its backup fail. Every way in which this could lose a reading - a version change, the merge with the file, the old file taken over again, the backup, an unreadable version - is played through in learned\_store\_model.py, and against this code in revision\_harness/run.sh, refutations included. With revised, only the keys it accepts have layers; the others pass from the old file to the table as they are - the run counts beside the values in the Crucible's stores by rank (concept 13, "Stufe 7", A1050), written by their own code. (beschrieben)
+
+[OtherConfiguration.Revision.cs](../../RotationSolver/Configuration/OtherConfiguration.Revision.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Add(RevisionLayer\<TValue\>, TValue, bool) | Adds one reading to the layer: raises its value and count and, for a clean reading with a figure to compare, its clean count and its lowest and highest clean figure. | beschrieben |
+| Broken(Dictionary\<uint, RevisionEntry\<TValue\>\>, Dictionary\<uint, RevisionEntry\<TValue\>\>) | What a save may not do against the file it replaces (concept 13, rule 7): lose an entry, a layer, a set-aside value or a reading, or lower the highest value. | beschrieben |
+| Combine(RevisionLayer\<TValue\>?, RevisionLayer\<TValue\>, bool) | Readings of another history: counted together. The label is the younger one's at a version change, and the layer's own when the old file's values join it. | beschrieben |
+| Confirmed(uint) | The game version, the entries per state, and how the last load and save went. | beschrieben |
+| FilePath | = GetFilePath(name + ".rev") | abgeleitet |
+| Load(Dictionary\<uint, TValue\>) | Builds the layers from the new file - or its backup, when the file is there but cannot be read - and takes over what the old file adds to them. Returns the table for the readers. | beschrieben |
+| Measure(uint, TValue, bool) | One reading. Its validity, the layer it goes to and the table the readers see are settled here. | beschrieben |
+| Merge(Dictionary\<uint, RevisionEntry\<TValue\>\>, Dictionary\<uint, RevisionEntry\<TValue\>\>) | Merges the entries on disk into those of memory and returns the memory dictionary, changed in place. The same history keeps the higher counts, different ones are added up; a taken-over layer this session refuted joins the refuted place. | beschrieben |
+| MergeSame(RevisionLayer\<TValue\>, RevisionLayer\<TValue\>) | The same history seen from memory and from the file: the higher of each count, since a sum would count twice. | beschrieben |
+| Quarantine(RevisionEntry\<TValue\>, TValue) | Sets an invalid value aside in the entry as text, replacing the one set aside before, and counts it. | beschrieben |
+| RaiseToKnown(Dictionary\<uint, TValue\>) | Raises table - the old file's snapshot - to everything the entries know, the refuted place included: the old file stays the highest of all valid readings (concept 13, rule 7), so a lost revision file falls back to the old values, which … | beschrieben |
+| Readings(RevisionEntry\<TValue\>) | Returns the number of readings in an entry over its running, taken-over, refuted and set-aside parts. | beschrieben |
+| Refute(uint, RevisionEntry\<TValue\>) | Stage 3 (concept 13, rules 5 and 5b, the steady drop for old-file layers): the running layer of the running version refutes the taken-over one, which moves to the refuted place - kept, never read. Returns the trace line. | beschrieben |
+| Same(TValue, TValue) | = Text(first) == Text(second) | abgeleitet |
+| SameHistory(RevisionLayer\<TValue\>, RevisionLayer\<TValue\>) | = first.Game == second.Game && first.Method == second.Method | abgeleitet |
+| Sanitize(Dictionary\<uint, RevisionEntry\<TValue\>\>) | A layer without a value or with one no reader may take - a file edited by hand - is set aside, on both sides of a merge alike, so the invariants compare like with like. | beschrieben |
+| Save((Dictionary\<uint, RevisionEntry\<TValue\>\> Entries, string? Game)) | Merged with the file, checked against it, written, read back, and only then copied as the backup. Nothing is written that would lose an entry, a layer or a reading the file holds. | beschrieben |
+| Snapshot() | The layers as they are now, for a save off this thread; values are shared, never changed in place. | beschrieben |
+| Spread(RevisionLayer\<TValue\>) | Highest clean reading over the lowest; 1 with fewer than two. | beschrieben |
+| Spread(RevisionLayer\<TValue\>, RevisionLayer\<TValue\>) | Called before the clean counts are joined: a side without a clean reading has no figures to give. | beschrieben |
+| Summary() | Returns a status line on the table: game version, method, the number of entries measured, confirmed, known only from earlier versions, refuted and set aside, and how the last load and save went. | beschrieben |
+| TakeOver(Dictionary\<uint, RevisionEntry\<TValue\>\>, uint, TValue) | A value of the old file that adds to what the layers hold - unknown to them, or above their highest - joins the taken-over layer as one clean reading without spread. | beschrieben |
+| Text(TValue) | = JsonConvert.SerializeObject(value, SerializerSettings) | abgeleitet |
+| Transition(RevisionEntry\<TValue\>, string?) | A version or method other than the running layer's: its readings join the taken-over layer. Not while the version cannot be read - the running layer may well belong to the version that runs. | beschrieben |
+| TryKnown(RevisionEntry\<TValue\>, out TValue) | Everything the entry knows, the refuted place included: what the old file may not bring back, and what a save may not lose. | beschrieben |
+| TryReadOnDisk(out Dictionary\<uint, RevisionEntry\<TValue\>\>) | False when the file is there but cannot be read, or is of a newer form; true with nothing when there is none. | beschrieben |
+| TryShow(RevisionEntry\<TValue\>, out TValue) | What the readers see: the higher of the two layers. The set-aside value never. | beschrieben |
+
+## OtherConfiguration.RevisedStore`1.TakenOver
+
+One of Nothing, Value, SetAside. (abgeleitet)
+
+[OtherConfiguration.Revision.cs](../../RotationSolver/Configuration/OtherConfiguration.Revision.cs)
+
+## OtherConfiguration.SetChanges
+
+Holds the ids a player added to and removed from a built-in id list, as stored in its file. (beschrieben)
+
+[OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
+
+## OtherConfiguration.SetList
+
+Stores a built-in list of status or action ids as the ids the player added and removed. Ids named as retired are left out when an old whole-list file is taken over. (beschrieben)
+
+[OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Apply(HashSet\<uint\>, SetChanges) | Returns the built-in ids without the removed and with the added ones; an id in both sets stays in. | beschrieben |
+| Copy(HashSet\<uint\>) | = \[.. value\] | abgeleitet |
+| Diff(HashSet\<uint\>, HashSet\<uint\>) | Returns the ids only the current list has as added and those only the built-in list has as removed. | beschrieben |
+| Migrate(HashSet\<uint\>, HashSet\<uint\>) | Returns only the ids an old file has beyond the built-in list, without the retired ones; ids missing from the old file do not count as removed. | beschrieben |
+
+## RevisionEntry`1
+
+One learned entry: the readings of the running revision, those of the ones before, and the invalid ones. (beschrieben)
+
+[LearnedRevision.cs](../../RotationSolver/Configuration/LearnedRevision.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Copy() | Returns a copy of the entry with its own layers and quarantine record; the values inside the layers are shared. | beschrieben |
+
+## RevisionFile`1
+
+The file of a learned table with revisions (concept 13, "Stufe 1: Speicher, Übernahme, Sicherung"): per entry a running and a taken-over layer, and what was set aside as invalid. Written beside the table's old file, which goes on holding the highest value alone. (beschrieben)
+
+[LearnedRevision.cs](../../RotationSolver/Configuration/LearnedRevision.cs)
+
+## RevisionLayer`1
+
+The readings of one revision - or of several, in the taken-over layer - of one entry. Value is never changed in place: a reading replaces it with a new value, so a copy may share it. (beschrieben)
+
+[LearnedRevision.cs](../../RotationSolver/Configuration/LearnedRevision.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Copy() | Returns a copy of the layer; its value is shared, as a reading replaces the value rather than changing it. | beschrieben |
+
+## RevisionQuarantine
+
+An invalid value, as text: a value that is not finite does not survive every JSON reader as a number. (beschrieben)
+
+[LearnedRevision.cs](../../RotationSolver/Configuration/LearnedRevision.cs)
+
+## RotationSolverRecord
+
+Records usage statistics for the Rotation Solver. (beschrieben)
+
+[RotationSolverRecord.cs](../../RotationSolver/Configuration/RotationSolverRecord.cs)
+
+## Sighting
+
+What the landings of one learned enemy action showed about the property it was learned for, kept beside a learned list that only rises (concept 13, "Stufe 4", 4c, and "Stufe 7"): a status that damages every action ( OtherConfiguration.ActionPenaltyCasts), or harm worth stopping the cast ( OtherConfiguration.HarmfulEnemyCasts). (beschrieben)
+
+[LearnedLocks.cs](../../RotationSolver/Configuration/LearnedLocks.cs)
+
+## SightingRules
+
+When a learned enemy action is refuted (concept 13, rule 6, "Pyretisch-Wirken", and "Stufe 7"): only after the running version saw it land without its property at least twice, more often than it was seen with the property before, and never with it. What counts as a landing without the property is the caller's: it must have reached where the property would show. Pure, as SleepLockRules. (beschrieben)
+
+[LearnedLocks.cs](../../RotationSolver/Configuration/LearnedLocks.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Copy(Dictionary\<uint, Sighting\>) | A deep copy, for a save off the game thread. | beschrieben |
+| IsRefuted(Dictionary\<uint, Sighting\>, uint) | Whether the running version refuted the action. | beschrieben |
+| Running(Dictionary\<uint, Sighting\>, uint, bool, string) | The sighting of the running version: the counts of an earlier one move to Before. | beschrieben |
+| SeenWith(Dictionary\<uint, Sighting\>, uint, bool, string?) | A landing of action showed the property. True when this lifted a refutation. | beschrieben |
+| SeenWithout(Dictionary\<uint, Sighting\>, uint, string?) | A landing of a learned action reached where the property would show, and did not show it. True when this refuted it. | beschrieben |
+| Whole(Dictionary\<uint, Sighting\>?) | The sightings as read, with what a broken or hand-edited file can leave null dropped or emptied. | beschrieben |
+
+## SleepLockKey
+
+One sleep lock: its type and the enemy kind (base id) or action it is about. (beschrieben)
+
+[LearnedLocks.cs](../../RotationSolver/Configuration/LearnedLocks.cs)
+
+## SleepLockMark
+
+One sleep lock's latest decisive observation, kept beside the learned file, which only rises or falls (concept 13, "Stufe 4", 4b). (beschrieben)
+
+[LearnedLocks.cs](../../RotationSolver/Configuration/LearnedLocks.cs)
+
+## SleepLockMarks
+
+The marks of the three sleep locks, stored as SleepLocks.json. (beschrieben)
+
+[LearnedLocks.cs](../../RotationSolver/Configuration/LearnedLocks.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Copy() | A deep copy, for a save off the game thread. | beschrieben |
+| Of(SleepLockType) | The marks of one lock type. | beschrieben |
+| Whole() | This, with what a broken or hand-edited file can leave null dropped or emptied, as read. | beschrieben |
+
+## SleepLockRules
+
+The sleep locks under the game version (concept 13, "Stufe 4", 4b): which hold, which are a hypothesis with one try, and what an observation confirms or refutes. Pure: the learned files and the marks are passed in, so the logic runs outside the game (revision\_harness). (beschrieben)
+
+[LearnedLocks.cs](../../RotationSolver/Configuration/LearnedLocks.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| ActionState(bool, SleepLockMarks, uint, string?) | Whether an enemy action is locked as one a sleep does not stop. | beschrieben |
+| ConfirmAction(SleepLockMarks, uint, string?) | A cast of action went off although a sleep landed in time: the lock holds in this version. | beschrieben |
+| ConfirmKind(Dictionary\<uint, int\>, SleepLockMarks, uint, string?) | An enemy of kind resisted a first sleep, counted in the file: the lock holds in this version. | beschrieben |
+| ConfirmLimit(SleepLockMarks, uint, int, string?) | An enemy of kind resisted after slept sleeps in this fight: the limit holds in this version, the lowest seen in it. | beschrieben |
+| KindState(Dictionary\<uint, int\>, SleepLockMarks, uint, string?) | Whether an enemy kind is locked as resistant. | beschrieben |
+| LimitFor(Dictionary\<uint, int\>, SleepLockMarks, uint, string?, out LockState) | The sleeps an enemy of kind takes in a fight before it resists, and how that limit holds: its own, otherwise the lowest of the other kinds above any limit refuted for it. Null when none is known. | beschrieben |
+| MarkOf(Dictionary\<uint, SleepLockMark\>, uint) | Returns the mark stored for the id, adding an empty one to the dictionary when there is none. | beschrieben |
+| OwnLimit(Dictionary\<uint, int\>, SleepLockMarks, uint, string?, out int) | A kind's own limit: the one its mark learned, otherwise the file's. A refuted mark leaves none, and the count it was refuted at as the floor. | beschrieben |
+| RefuteKind(Dictionary\<uint, int\>, SleepLockMarks, uint, string?) | A sleep landed on an enemy of a kind locked as resistant: the lock is refuted. True when this refuted it. | beschrieben |
+| RefuteLimit(Dictionary\<uint, int\>, SleepLockMarks, uint, int, string?) | A sleep landed on an enemy of kind after sleptBefore sleeps in this fight: a limit at or below that count is refuted. True when this refuted it. | beschrieben |
+| Standing(bool, SleepLockMark?, string?) | A lock seen in the running version holds. One that was not is a hypothesis with one try there - none while the version is unreadable, where "one per version" cannot be kept. | beschrieben |
+| Try(SleepLockMarks, IReadOnlyList\<SleepLockKey\>, string?) | A sleep was pressed on these taken-over locks: their one try in this version is spent. False when the version is unreadable and nothing was marked. | beschrieben |
+
+## SleepLockType
+
+Which of the three sleep locks a key names. (beschrieben)
+
+[LearnedLocks.cs](../../RotationSolver/Configuration/LearnedLocks.cs)
+
+## SleepReading
+
+What sleeps did to one enemy action in OtherConfiguration.SleepOutcomes, over every session (concept 08, "Ein gegnerisches Wirken stoppen"). Raw observations only; what follows from them - how long a sleep takes to stop a cast, how much of a cast it has to leave, which action it cannot stop - Helpers.SleepInterruptWatch works out at each decision, so a later observation corrects an earlier conclusion instead of being shut out by it. (beschrieben)
+
+[SleepReading.cs](../../RotationSolver/Configuration/SleepReading.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Higher(SleepReading, SleepReading) | Every figure at its higher value - the merge a save applies with the file. | beschrieben |
+
+## TankbusterMarkerHit
+
+What followed a tankbuster marker in OtherConfiguration.TankbusterMarkerHits: the action whose hit confirmed the marker and the time from the marker to that hit (concept 09, A340). (beschrieben)
+
+[TankbusterMarkerHit.cs](../../RotationSolver/Configuration/TankbusterMarkerHit.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Latest | Seconds after the marker until which its hit can still come: never before Delay. | beschrieben |
+
+## TankbusterReading
+
+One tankbuster's learned figures in OtherConfiguration.TankbusterPotential, each a share of the maximum HP of the one it hit, scaled back to what it would have done unmitigated: what one cast's hits took together on one tank, a series of hits summed (A454). Its figures are set once, when it is made: the table's revisions share one value between their layers, their saves and the table the readers see, so a change in place would change all of them unseen (concept 13, "Stufe 1"). (beschrieben)
+
+[TankbusterReading.cs](../../RotationSolver/Configuration/TankbusterReading.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Higher(TankbusterReading, TankbusterReading) | Every figure at its higher value, aimed only while both are - the merge a save applies with the file. | beschrieben |
+| IsValid(TankbusterReading) | Whether every figure is one the table can hold: finite and not negative. Above a whole maximum HP is valid here - the hit that only an invulnerability survives is what the table is for (concept 13, rule 7). | beschrieben |

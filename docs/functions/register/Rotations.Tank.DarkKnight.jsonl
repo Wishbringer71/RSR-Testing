@@ -1,0 +1,51 @@
+{"k":"ChurinDRK.ChurinDRKPotions","c":"2ed7acea0fc9","t":"2c63f99d0ec1","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ChurinDRK.ChurinDRKPotions.NextPotionTime","c":"979a8fb96252","x":"Returns the seconds until the next planned potion of the chosen strategy, opener excluded. 0 means none: potions are off or all planned times have passed.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDRK.CountDownAction(float)","c":"ea971c406c43","t":"9455fc883700","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ChurinDRK.CurrentParty","c":"382d47a6ed61","x":"Holds a list of party members. Setting it stores the given list, then refills that same list from the live party if the two differ, with the player alone as the last resort. Nothing in the plugin uses it.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDRK.DisplayRotationStatus()","c":"9cfc34ee36e4","x":"Draws the status tab: Disesteem, burst and odd-minute window, potion state, combo and Delirium stacks, seconds until the next planned potion and whether this is high-end content.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDRK.FirstPotionTiming","c":"4dc1f7e13269","x":"First custom potion time in seconds of combat; 0 means the opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDRK.MpStrategy","c":"c581c912c3e3","x":"Player option for when MP goes into Edge or Flood of Darkness: by burst timing, at a fixed MP amount, only near the cap, or whenever affordable. ShouldUseMp reads it, and it also gates The Blackest Night.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDRK.OpenerPotionTime","c":"770598e92793","x":"Seconds before the pull for the opener potion, kept in the shared potion manager. At 0 the potion goes within the first 5 GCDs of the fight instead, before Darkside is up.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDRK.SecondPotionTiming","c":"247985604244","x":"Second custom potion time in seconds of combat; 0 is treated as an opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDRK.ShouldUseBlood(BloodStrategy, IBattleChara?)","c":"2ada662902eb","x":"Decides whether Bloodspiller or Quietus may go now. Automatic wants a target in melee range, Darkside, no open combo, and Delirium far off, party buffs or nearly full Blood; Conserve only the buffs or full Blood, Asap only enough Blood.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDRK.ShouldUseMp(MpStrategy)","c":"99e5ad015095","x":"Decides whether MP may be spent now on Edge or Flood of Darkness, and in this rotation also on The Blackest Night. Optimal goes by MP, Delirium and burst window, the others by a fixed amount. Always false below Flood of Shadow's level.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDRK.ThirdPotionTiming","c":"8041f4351cdf","x":"Third custom potion time in seconds of combat; 0 is treated as an opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DRK_Reborn.AreaStunBeingCastOnPack(int)","c":"02df08de0b0d","t":"36a6c67fff36","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.BarrierAnswersDanger()","c":"c143b5d840a9","t":"d1837280fa2a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.BarrierBreaksInPull","c":"b9c9335724f7","t":"5aa64164a48e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.BarrierPaysInOpener","c":"2a2fb25e9a87","t":"9653ea44f338","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.BarrierThatPaysForItself","c":"21faeef336e5","t":"e5e0c5a33f74","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.BarrierWaitsToBeSpent(bool)","c":"32e7e1b42743","t":"02a708dfcc42","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"DRK_Reborn.CanHealSingleAbility","c":"d4ec99dcde53","t":"01e35acf8243","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.CanUseOnLowestBelow(IBaseAction, float, bool, out IAction?)","c":"3ab1eb936852","t":"d990acfd3161","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.CheckDarkSide","c":"dac0cef45a9b","t":"8d9efd98fe20","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.CountDownAction(float)","c":"ce93df637543","t":"9455fc883700","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.DarksideOrMpRunsOut","c":"4cac6e12c4a0","t":"256a648f329e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.EdgeKeepsBlackestNightMp","c":"4cf21f937d7d","t":"b74a34550cab","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.EdgeOrFlood(out IAction?)","c":"87e59877b1c0","t":"8afd106906b2","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.EmergencyAbility(IAction, out IAction?)","c":"31ec04d0125b","t":"361ef84e9c91","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.GroupStunRunning()","c":"19773720c901","t":"2b8b97b9b15e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.HelpForTankbusterTarget(out IAction?)","c":"d9a4e85c996b","t":"9a8c9910eb1d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.HoldMitigationForBarrier(bool, bool)","c":"5885a2dfa3fe","t":"f9f684a772f3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.InTwoMIsBurst","c":"d5726a98757b","t":"98b6d017b9fe","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.MpOverflowsNextGcd","c":"c339354b8f87","t":"6331c0ca10c1","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.OwnLesserMitigationRuns","c":"97124789029d","t":"2348ce4ae7ae","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.PackStrikes(IBattleChara)","c":"3d6460466010","t":"54d25d2db4a0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.ReadOpening(float)","c":"fcb8619fb917","t":"524f138b2aca","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.ShouldUseArmsLengthOnPull()","c":"e25948f9e2c9","t":"c19122fa929d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.StreamWouldBreakBarrier()","c":"b2f968ffcbe8","t":"02e71bb11a80","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.StunsAroundCaster(Lumina.Excel.Sheets.Action)","c":"a42e07690210","x":"Returns whether an action has a cast time, stuns by its text and hits an area not aimed at a spot on the ground, as Holy does; remembered per action id.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"DRK_Reborn.UpdateInfo()","c":"b6740eecefd8","t":"383e396d1ee2","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.UseBlood","c":"008cf5514856","t":"fd2fcf59d9cd","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DRK_Reborn.WaitsForOwnMitigation","c":"08216d7b35c7","t":"5ab1d30dcdef","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DarkKnightRotation","c":"944177c8db8f","t":"9a3549d7b31f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DarkKnightRotation.BloodWeaponStacks","c":"e2e5e9871efe","t":"3e5a8bfc3389","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DarkKnightRotation.DeliriumComboStep","c":"67421b5ae107","t":"4b749c6ce607","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DarkKnightRotation.DeliriumStacks","c":"73013aff7d00","t":"6d2bd3644977","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DarkKnightRotation.DisplayBaseStatus()","c":"51609dc6e019","x":"Draws the Dark Knight's debug lines: Delirium and Blood Weapon stacks, Darkside and shadow time, Blood, Dark Arts and the Delirium combo step.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"DarkKnightRotation.ImpalementPays(out IAction?)","c":"e3a1eb022c2a","t":"ba43ad737c80","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DarkKnightRotation.IsBursting()","c":"f60dadf742de","x":"Returns true while Darkside has time left, which is most of a fight rather than a burst window; read by the phantom actions.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"DarkKnightRotation.LowDeliriumStacks","c":"dfa57fcc2393","t":"6d2bd3644977","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DarkKnightRotation.NoRoomForAreaCombo","c":"d0ff56dddef9","t":"f13084e9314b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DarkKnightRotation.ProvokeGCD(out IAction?)","c":"73723104d1d3","t":"f20f2d95bcde","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DarkKnightRotation.SaltedEarthDraws","c":"02acd97fc344","t":"f981aad3c02f","w":"-","s":"2026-12-31T18:21Z","v":[]}

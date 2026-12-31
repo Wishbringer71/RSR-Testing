@@ -99,6 +99,10 @@ public partial class BeastmasterRotation
 		Recommend(offers);
 	}
 
+	/// <summary>
+	/// Clicks the given offer in the Crucible treasure window and remembers it as taken; a piece of beast gear counts
+	/// as held from then on.
+	/// </summary>
 	private static unsafe void Take(AtkUnitBase* treasure, int row, List<(int Row, ushort Item, int Price)> offers)
 	{
 		ReadOnlySpan<int> sent = [TreasureTakeCallback, row];
@@ -185,6 +189,11 @@ public partial class BeastmasterRotation
 			? stages->ContentId : 0;
 	}
 
+	/// <summary>
+	/// Picks the best offer of an open Crucible treasure and writes a verdict for every offer weighed. Falls back to a
+	/// damage item, buff or harmless gear when none adds safety, or to a trade when slots are full; recomputes only
+	/// when offers or holdings change.
+	/// </summary>
 	private static void Recommend(List<(int Row, ushort Item, int Price)> offers)
 	{
 		ReadHoldings(out var heldItems, out var itemSlots, out var owned, out var gearSlots, out var board);

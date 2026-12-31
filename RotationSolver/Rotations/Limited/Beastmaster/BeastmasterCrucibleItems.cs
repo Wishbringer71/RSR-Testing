@@ -19,6 +19,10 @@ namespace RotationSolver.Rotations.Limited.Beastmaster;
 /// </summary>
 public partial class BeastmasterRotation
 {
+	/// <summary>
+	/// The kinds of Crucible items by what their text does, from healing and mitigation to damage, escape and token or
+	/// loot boosts; decides when RSR uses, buys or keeps one.
+	/// </summary>
 	private enum CrucibleItemKind : byte
 	{
 		Heal,
@@ -170,6 +174,11 @@ public partial class BeastmasterRotation
 
 	private static Dictionary<ushort, CrucibleItem> CrucibleItems => _crucibleItems ??= ReadCrucibleItems();
 
+	/// <summary>
+	/// Reads every Crucible item from the English XBMItem sheet and sorts it by its effect text into a kind with
+	/// shares, element, duration and stacks. Leaves out items whose text fits no pattern; empty when the sheet is
+	/// missing.
+	/// </summary>
 	private static Dictionary<ushort, CrucibleItem> ReadCrucibleItems()
 	{
 		var items = new Dictionary<ushort, CrucibleItem>();
@@ -418,6 +427,7 @@ public partial class BeastmasterRotation
 	// the protections and Auto-remedy.
 	private static readonly Dictionary<uint, string> _statusNames = [];
 
+	/// <summary>True when the English name of any status on the player contains the given text, case ignored.</summary>
 	private static bool PlayerHasStatusNamed(IBattleChara player, string fragment)
 	{
 		foreach (ref readonly var status in player.GetStatuses())
@@ -431,6 +441,9 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
+	/// <summary>
+	/// Returns the English name of the status from the game sheet, cached per id; an empty string for an unknown id.
+	/// </summary>
 	internal static string StatusName(uint statusId)
 	{
 		if (!_statusNames.TryGetValue(statusId, out var name))
@@ -443,6 +456,7 @@ public partial class BeastmasterRotation
 		return name;
 	}
 
+	/// <summary>True when the character carries the status with this id, whoever applied it.</summary>
 	private static bool HasStatusId(IBattleChara chara, uint statusId)
 	{
 		foreach (ref readonly var status in chara.GetStatuses())
@@ -956,6 +970,7 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
+	/// <summary>True when a living enemy in combat has the given character as its target.</summary>
 	private protected static bool EnemyAttacks(IBattleChara chara)
 	{
 		foreach (var hostile in DataCenter.AllHostileTargets)
@@ -2056,6 +2071,10 @@ public partial class BeastmasterRotation
 		|| (weight.Dangerous != _protectionPlanWeight.Dangerous ? weight.Dangerous : weight.Weight > _protectionPlanWeight.Weight);
 	private static bool _protectionPlanned;
 
+	/// <summary>
+	/// Returns the first Crucible inventory slot whose item can be used as the given kind, -1 when none can. Skips
+	/// slots the game refused and items that would inflict a status the worn gear does not resist.
+	/// </summary>
 	private static unsafe int FirstOf(InstanceContentCrucibleOfTheUnbroken* crucible, CrucibleItemKind kind)
 	{
 		for (var slot = 0; slot < crucible->Inventory.Length; slot++)
@@ -2069,6 +2088,10 @@ public partial class BeastmasterRotation
 		return -1;
 	}
 
+	/// <summary>
+	/// Returns the Crucible inventory slot with the usable item of the given kind that has the highest value, the first
+	/// of equals; -1 when none can be used.
+	/// </summary>
 	private static unsafe int MostOf(InstanceContentCrucibleOfTheUnbroken* crucible, CrucibleItemKind kind)
 	{
 		var best = -1;

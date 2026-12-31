@@ -109,6 +109,10 @@ internal static class TankbusterHelp
 		return any;
 	}
 
+	/// <summary>
+	/// True when a tankbuster on this member needs no help: the learned figure is confirmed and leaves him above the
+	/// dying line or, for a tank, Rampart lasts until every hit has landed. False when he would fall below that line.
+	/// </summary>
 	private static bool TakesTankbusterCovered(IBattleChara member, bool predictedOnPlayer)
 	{
 		var isTank = member.IsJobCategory(JobRole.Tank);

@@ -32,6 +32,10 @@ public sealed partial class MNK_Reborn
 		return act != null;
 	}
 
+	/// <summary>
+	/// Replaces act and least with the candidate when none is chosen yet or its tooltip potency is lower than least; a
+	/// null candidate changes nothing, and one without a stated potency counts as float.MaxValue.
+	/// </summary>
 	private static void TakeIfWeaker(IAction? candidate, bool fury, ref IAction? act, ref float least)
 	{
 		if (candidate == null)

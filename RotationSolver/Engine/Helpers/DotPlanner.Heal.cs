@@ -71,6 +71,10 @@ internal static partial class DotPlanner
 			&& ActionTooltip.TryStatedDirectHeal(action.AdjustedID, out var potency) && potency > 0f
 			&& StateUpdater.NeedsSingleHealSpell(target) && !HotCarry.CarriesOutOfDanger(target);
 
+	/// <summary>
+	/// Counts the ticks that fall on the target between two moments given in seconds from now; a fraction by length
+	/// when no tick on it has been seen yet, 0 for an empty span.
+	/// </summary>
 	private static float TicksOn(IBattleChara target, float from, float to)
 	{
 		var now = Environment.TickCount64;

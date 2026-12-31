@@ -14,6 +14,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static class HitBurst
 {
+	/// <summary>
+	/// The hits of one enemy on one holder within the last GCD with their sum in HP, the largest such sum so far and
+	/// the enemy's name id.
+	/// </summary>
 	private sealed class Source
 	{
 		public readonly Queue<(DateTime At, uint Amount)> Recent = new();

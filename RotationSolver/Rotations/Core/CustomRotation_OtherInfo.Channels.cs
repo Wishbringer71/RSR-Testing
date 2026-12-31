@@ -62,6 +62,9 @@ public partial class CustomRotation
 
 	private static float? _tankGapCloserRange;
 
+	/// <summary>
+	/// Returns the longest cast range in yalms among these actions from the game's sheet; 0 when none is found.
+	/// </summary>
 	private static float LongestRange(params ActionID[] actions)
 	{
 		var sheet = Service.GetSheet<Lumina.Excel.Sheets.Action>();

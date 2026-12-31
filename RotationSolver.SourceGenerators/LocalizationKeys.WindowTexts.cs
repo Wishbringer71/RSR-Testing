@@ -93,6 +93,10 @@ public static partial class LocalizationKeys
 		return false;
 	}
 
+	/// <summary>
+	/// Adds the text of every Loc.Text and Loc.Say call in the compilation, as its own key; silently skips calls whose
+	/// text cannot be read at compile time or has no words.
+	/// </summary>
 	private static void CollectWindowTexts(Compilation compilation, List<KeyValuePair<string, string>> output)
 	{
 		foreach (var tree in compilation.SyntaxTrees)

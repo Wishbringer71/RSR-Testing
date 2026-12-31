@@ -1,0 +1,6 @@
+{"k":"DRG_Reborn.CountDownAction(float)","c":"296896cd387b","t":"f88b90c1c9e6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DragoonRotation","c":"099968c47348","t":"a871665b9d23","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DragoonRotation.DisplayBaseStatus()","c":"708ef6fde49d","x":"Draws the Dragoon's eye and focus count, Life of the Dragon time and which combo button replacements are active as ImGui text.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"DragoonRotation.FocusCount","c":"914b775defc1","t":"5d87c8b0b107","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DragoonRotation.HorridRoarPays()","c":"dfcac2a3f5a8","t":"c9e754f3f0ff","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DragoonRotation.NastrondPays()","c":"412f5f94535c","t":"3d1a6323c2b6","w":"-","s":"2026-12-31T18:21Z","v":[]}

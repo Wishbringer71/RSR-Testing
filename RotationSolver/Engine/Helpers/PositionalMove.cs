@@ -70,6 +70,10 @@ internal static class PositionalMove
 	private static bool _failedInArea, _offInArea;
 	private static string? _tracedWhyNot;
 
+	/// <summary>
+	/// Runs the walk into a positional each frame: turns RSR's own BossMod preset off if an earlier session left it on,
+	/// measures the time after a closed window, then opens the window the next GCD needs or closes the open one.
+	/// </summary>
 	internal static void Update()
 	{
 		// RSR's own preset left active by a session that ended without closing it (a crash) is switched off once.
@@ -162,6 +166,10 @@ internal static class PositionalMove
 
 	private static float Flat(Vector3 way) => new Vector2(way.X, way.Z).Length();
 
+	/// <summary>
+	/// Ends a running positional walk and clears everything learned for the area: enemies it was stopped for, their
+	/// first facings, the failure count and the pending judgement.
+	/// </summary>
 	internal static void AreaChanged()
 	{
 		Close("area changed");
@@ -175,8 +183,16 @@ internal static class PositionalMove
 
 	internal static void Dispose() => Close("RSR unloads");
 
+	/// <summary>
+	/// One occasion for a positional walk: the GCD, its target, the side it needs and the action's name.
+	/// </summary>
 	private readonly record struct Window(uint Action, ulong Target, EnemyPositional Side, string Name);
 
+	/// <summary>
+	/// Returns the positional walk the next GCD calls for, or null with the reason in why. Needs MoveIntoPositionals, a
+	/// melee job in PvE combat, BossMod free to walk and a side near enough to reach in time; an open window stays
+	/// while its GCD and side hold.
+	/// </summary>
 	private static Window? Wanted(out string why)
 	{
 		why = string.Empty;
@@ -263,6 +279,11 @@ internal static class PositionalMove
 			&& _firstFacing.TryGetValue(target.GameObjectId, out var first) && target.Rotation != first;
 	}
 
+	/// <summary>
+	/// Starts the walk for this window: creates RSR's BossMod preset on first use and hands BossMod the side to go to.
+	/// Does nothing when the window is open already; a refusal is traced and, without preset support, blocks the target
+	/// for this area.
+	/// </summary>
 	private static void Open(Window window)
 	{
 		if (BossModIpc.HasPresets && !_created)
@@ -326,6 +347,10 @@ internal static class PositionalMove
 			&& (_active || BMRInfo_IPCSubscriber.PresetsSetActive?.Invoke(PresetName) == true);
 	}
 
+	/// <summary>
+	/// Ends the open positional walk, takes RSR's preset off BossMod, measures how far the player came and, when the
+	/// GCD was pressed, marks it for judgement. Does nothing when no walk is open.
+	/// </summary>
 	private static void Close(string why)
 	{
 		if (!_active)
@@ -367,6 +392,9 @@ internal static class PositionalMove
 		}
 	}
 
+	/// <summary>
+	/// Ends the walk after a failure and blocks it for this target; the second failure blocks it for the whole area.
+	/// </summary>
 	private static void Fail(ulong targetId, string why)
 	{
 		Close(why);
@@ -378,6 +406,9 @@ internal static class PositionalMove
 			: $"positional move: stopped for this target - {why}");
 	}
 
+	/// <summary>
+	/// Writes why no positional walk starts to the trace, only when the reason differs from the last one written.
+	/// </summary>
 	private static void TraceWhyNot(string why)
 	{
 		if (_tracedWhyNot != why)

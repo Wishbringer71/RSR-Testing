@@ -92,6 +92,10 @@ public sealed unsafe partial class AnimationLockTweak
 		}
 	}
 
+	/// <summary>
+	/// Starts the lock and delay measurements anew when the area has changed and looks for other lock tools again. What
+	/// an action kept after its lock is carried over as an estimate until the first answer.
+	/// </summary>
 	private void ResetOnZoneChange()
 	{
 		var zone = Svc.ClientState.TerritoryType;
@@ -136,6 +140,11 @@ public sealed unsafe partial class AnimationLockTweak
 		});
 	}
 
+	/// <summary>
+	/// Looks for another tool that shortens the animation lock, XivAlexander or NoClippy with its compensation on, and
+	/// stores its name so that RSR does not shorten as well; null when there is none or RSR has taken NoClippy over.
+	/// Traces a new find.
+	/// </summary>
 	private void LookForOtherTools()
 	{
 		try
@@ -158,6 +167,9 @@ public sealed unsafe partial class AnimationLockTweak
 		}
 	}
 
+	/// <summary>
+	/// True when XivAlexander is loaded into the game's process; false also when the list of modules cannot be read.
+	/// </summary>
 	private static bool XivAlexanderLoaded()
 	{
 		try
@@ -367,6 +379,10 @@ public sealed unsafe partial class AnimationLockTweak
 		}
 	}
 
+	/// <summary>
+	/// True when RSR has switched off the named setting of BossModReborn for this session and still has to give it
+	/// back.
+	/// </summary>
 	private bool HasTakenOver(string field)
 	{
 		foreach (var (taken, _) in _bossModTakenOver)
@@ -438,6 +454,11 @@ public sealed unsafe partial class AnimationLockTweak
 	// ---- The fight's line: GCDs, weaves, GCDs a lock held back (NoClippy's measure), GCD time with nothing queued, and
 	// requests the server did not answer.
 
+	/// <summary>
+	/// The sums of one fight's action timing: answers, delays and rest after the lock in seconds, how often and by how
+	/// much the lock was shortened, GCDs and abilities, GCDs a lock held back, idle time and requests without an
+	/// answer. Written out by TraceFight.
+	/// </summary>
 	private struct FightTiming
 	{
 		public int Answers, Reduced, Gcds, Abilities, Clips, Unanswered, Unseen;
@@ -541,6 +562,10 @@ public sealed unsafe partial class AnimationLockTweak
 	private readonly List<(ushort Sequence, uint Action, bool Gcd, float SinceAnswer)> _instantRequests = [];
 	private DateTime _lastAnswerAt = DateTime.MinValue;
 
+	/// <summary>
+	/// True when a request of the player with this sequence number, instant or cast, was recorded and not yet cleared;
+	/// a false answer means an action ran past RSR's hook.
+	/// </summary>
 	private bool SawRequest(ushort sequence)
 	{
 		foreach (var request in _instantRequests)
@@ -621,6 +646,10 @@ public sealed unsafe partial class AnimationLockTweak
 		_wasInCombat = inCombat;
 	}
 
+	/// <summary>
+	/// Writes one trace line on the action timing of the fight that ended, with delays, weave window, shortened locks
+	/// and GCDs held back, and resets the sums. Writes nothing for a fight without actions.
+	/// </summary>
 	private void TraceFight()
 	{
 		var f = _fight;

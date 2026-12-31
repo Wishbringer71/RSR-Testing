@@ -11,6 +11,10 @@ namespace RotationSolver.UI.Windows;
 /// </summary>
 internal sealed class CrucibleShopWindow : RecommendationWindow
 {
+	/// <summary>
+	/// Creates the Crucible shop window under its fixed title; it opens and closes with DrawConditions, asked by
+	/// RecommendationWindow.
+	/// </summary>
 	public CrucibleShopWindow() : base("RSR - Crucible shop")
 	{
 	}

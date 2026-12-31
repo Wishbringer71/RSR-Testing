@@ -8,6 +8,10 @@ public sealed partial class PhantomDefault
 {
 	private bool _starfallWaitWritten;
 
+	/// <summary>
+	/// Returns whether Starfall should wait because a running Phantom Rejuvenation will heal the player later than the
+	/// next GCD and before the Starfall card runs out. Writes one trace line per wait.
+	/// </summary>
 	private bool StarfallWaitsForRejuvenation()
 	{
 		var heal = StatusHelper.PlayerStatusTime(false, StatusID.PhantomRejuvenation);

@@ -11,6 +11,10 @@ internal static partial class DataCenter
 	// initializer's order across the partial files is not fixed.
 	private static FrameCached<bool>? _navmeshDescribesArena;
 
+	/// <summary>
+	/// True when vnavmesh is ready and the player himself stands on its mesh, so its answers can be trusted for this
+	/// arena. False when the plugin is missing or the call fails.
+	/// </summary>
 	private static bool NavmeshDescribesArena()
 	{
 		try
@@ -63,6 +67,10 @@ internal static partial class DataCenter
 		return RealmFloorBelow(point, reach, 0) ?? RealmFloorBelow(point, reach, MathF.Max(away.X, away.Z));
 	}
 
+	/// <summary>
+	/// Returns whether vnavmesh has floor at the point within the given reach in yalms; null when it does not describe
+	/// the arena, is missing or fails, so the caller has to ask elsewhere.
+	/// </summary>
 	private static bool? NavmeshFloorAt(Vector3 point, float reach)
 	{
 		if (!(_navmeshDescribesArena ??= new(NavmeshDescribesArena)).Value || Navmesh_IPCSubscriber.IsPointOnMesh is not { } onMesh)

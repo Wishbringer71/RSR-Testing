@@ -57,6 +57,10 @@ public partial class BeastmasterRotation
 			=> new() { Hp = 1f, Taken = 1f, Physical = 1f, Magic = 1f, _player = 1f, _familiar = 1f, FamiliarFeed = feed,
 				_share = basis.Share, _auto = basis.Auto };
 
+		/// <summary>
+		/// Multiplies one piece of beast gear into the running factors for maximum HP, damage taken and damage dealt by
+		/// player and familiar; recovery and curing are added up.
+		/// </summary>
 		public void Add(CrucibleGear piece, (float Share, float Physical, float FamiliarPhysical, float CritGain, float Auto) basis)
 		{
 			Hp *= 1f + piece.MaxHp;
@@ -622,6 +626,11 @@ public partial class BeastmasterRotation
 	private const int ShopStockFirstValue = 3;
 	private const int ShopStockRowValues = 5;
 
+	/// <summary>
+	/// Runs every frame for the Crucible shop window: keeps the purchase recommendation current and carries on a
+	/// requested purchase or sale one step at a time, waiting while the game asks for confirmation. Clears everything
+	/// when the shop is closed, in combat or with recommendations off.
+	/// </summary>
 	internal static unsafe void FollowCrucibleShop(bool recommend)
 	{
 		var shop = (AtkUnitBase*)Svc.GameGui.GetAddonByName("XBMContentsItemShop").Address;
@@ -878,6 +887,10 @@ public partial class BeastmasterRotation
 			: null;
 	}
 
+	/// <summary>
+	/// Takes the next step of the requested purchases: confirms the last one or stops when it did not go through, drops
+	/// rows no longer recommended, stops when something must be sold first, else sends the buy click for one row.
+	/// </summary>
 	private static unsafe void BuyNext(AtkUnitBase* shop, List<ReaderXBMContentsItemShop.StockEntry> stock, List<int> wanted)
 	{
 		if (_shopLastBuy is { } last)
@@ -2110,6 +2123,10 @@ public partial class BeastmasterRotation
 		return value.Left > than.Left || (value.Left == than.Left && value.Effective > than.Effective);
 	}
 
+	/// <summary>
+	/// True when the gear piece makes immune to the ailment; the names match when either contains the other, case
+	/// ignored.
+	/// </summary>
 	private static bool GearResistsAilment(CrucibleGear piece, string ailment)
 	{
 		foreach (var resisted in piece.Resists)
@@ -2590,6 +2607,7 @@ public partial class BeastmasterRotation
 		}) ?? 0f;
 	}
 
+	/// <summary>True when a worn piece of gear or a held resistance item protects against poison.</summary>
 	private static bool CoversPoison(List<CrucibleGear> gear, List<ushort> heldItems)
 	{
 		foreach (var piece in gear)
@@ -2612,6 +2630,7 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
+	/// <summary>True when any of the held items is of the given kind.</summary>
 	private static bool HoldsKind(List<ushort> heldItems, CrucibleItemKind kind)
 	{
 		foreach (var id in heldItems)
@@ -2779,6 +2798,10 @@ public partial class BeastmasterRotation
 			: ClientItemName(id, $"#{id}");
 	}
 
+	/// <summary>
+	/// Rates a gear set against a board load: the share of HP left at the end of the stretch between rests, which can
+	/// be negative, and an effective HP factor against the heaviest hits, or in general when none is measured.
+	/// </summary>
 	private static (float Left, float Effective) ShopValue(List<CrucibleGear> gear, ShopLoad load)
 	{
 		var fold = Fold(gear);
@@ -3003,6 +3026,10 @@ public partial class BeastmasterRotation
 	private readonly record struct FeedContext(float Physical, float Magic, float Other, Dictionary<BeastmasterPet, float> Shares,
 		Dictionary<BeastmasterPet, string> Health);
 
+	/// <summary>
+	/// Collects what choosing feed needs: the physical and magic share of the final fight's enemies, or all as other
+	/// damage when they are unknown, and each team familiar's current HP share.
+	/// </summary>
 	private static unsafe FeedContext ReadFeedContext()
 	{
 		float strength = 0f, intelligence = 0f;
@@ -3162,6 +3189,7 @@ public partial class BeastmasterRotation
 		return best;
 	}
 
+	/// <summary>True when the list of eaten feeds already contains one with exactly this name.</summary>
 	private static bool AteAlready(List<CrucibleFeed> eaten, string name)
 	{
 		foreach (var feed in eaten)
@@ -3308,6 +3336,11 @@ public partial class BeastmasterRotation
 			: Loc.Say($"Feed {name}: it adds no HP or counted damage to a familiar of the final fight's plan with a free feed slot.");
 	}
 
+	/// <summary>
+	/// Reads every familiar feed from the English XBMItem sheet: stat changes as shares, HP restored, self-harm,
+	/// special effects and the kins it suits. Reductions of damage taken count as positive; empty when a sheet is
+	/// missing.
+	/// </summary>
 	private static Dictionary<ushort, CrucibleFeed> ReadCrucibleFeed()
 	{
 		var feeds = new Dictionary<ushort, CrucibleFeed>();
@@ -3389,6 +3422,11 @@ public partial class BeastmasterRotation
 
 	private static Dictionary<ushort, CrucibleGear> CrucibleGearTable => _crucibleGear ??= ReadCrucibleGear();
 
+	/// <summary>
+	/// Reads every piece of beast gear from the English XBMItem sheet: stat changes as shares, resisted ailments,
+	/// revival, statuses granted on events and other effects. Reductions of damage taken count as positive; empty when
+	/// a sheet is missing.
+	/// </summary>
 	private static Dictionary<ushort, CrucibleGear> ReadCrucibleGear()
 	{
 		var gear = new Dictionary<ushort, CrucibleGear>();

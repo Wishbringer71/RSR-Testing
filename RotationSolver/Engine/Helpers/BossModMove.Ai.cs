@@ -39,6 +39,10 @@ internal static partial class BossModMove
 		return true;
 	}
 
+	/// <summary>
+	/// Sets the given BossMod AI settings temporarily under RSR's name and remembers each accepted one for giving back.
+	/// False when any was refused, which is traced; the accepted ones stay set.
+	/// </summary>
 	private static bool SetForMove(string move, ReadOnlySpan<(string Name, string Value)> settings)
 	{
 		var all = true;
@@ -59,6 +63,9 @@ internal static partial class BossModMove
 		return all;
 	}
 
+	/// <summary>
+	/// Switches BossMod's AI off if a move of RSR had taken it, and clears every temporary AI setting RSR had made.
+	/// </summary>
 	private static void GiveAiBack()
 	{
 		if (_aiHeldFor != null)

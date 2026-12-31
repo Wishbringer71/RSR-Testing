@@ -15,6 +15,10 @@ internal static class ParryWatch
 	// a free side just before the player crossed the diagonal.
 	private const int RefutingHits = 2;
 
+	/// <summary>
+	/// What is known about one enemy with Directional Parry: since when it guards the player's side, when it was last
+	/// seen, the full hits landed against that reading, and whether they refuted it or a parry confirmed it.
+	/// </summary>
 	private sealed class State
 	{
 		internal DateTime Since;

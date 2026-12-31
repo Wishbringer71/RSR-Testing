@@ -11,10 +11,18 @@ namespace RotationSolver.UI.Windows;
 /// </summary>
 internal sealed class CrucibleCampWindow : RecommendationWindow
 {
+	/// <summary>
+	/// Creates the Crucible campsite window under its fixed title; it opens and closes with DrawConditions, asked by
+	/// RecommendationWindow.
+	/// </summary>
 	public CrucibleCampWindow() : base("RSR - Crucible campsite")
 	{
 	}
 
+	/// <summary>
+	/// True while the player is logged in with a Beastmaster rotation and either a Crucible campsite is open or a
+	/// familiar is being picked for a feed.
+	/// </summary>
 	public override bool DrawConditions()
 	{
 		return Svc.ClientState.IsLoggedIn && DataCenter.CurrentRotation is BeastmasterRotation

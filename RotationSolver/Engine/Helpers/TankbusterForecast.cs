@@ -354,6 +354,7 @@ internal static class TankbusterForecast
 		return new Pending(Math.Max(0f, lasts - since), latest.Tick, prior < 0f ? -1f : prior - since, latest.CoveredSerial);
 	}
 
+	/// <summary>True when one of the statuses is an invulnerability.</summary>
 	private static bool GivesInvulnerability(StatusID[] statuses)
 	{
 		foreach (var status in statuses)
@@ -389,6 +390,11 @@ internal static class TankbusterForecast
 	// The longest an own copy of the statuses still runs where the action lands: on the player when he
 	// is the target, on the target when it is someone else, on any enemy for an effect around the player;
 	// -1 when there is none. Stops at the first copy above <paramref name="enough"/>.
+	/// <summary>
+	/// Returns the seconds left on the player's longest own copy of the statuses where the action lands: on himself, on
+	/// the target, or with outward on any battle NPC. -1 when there is none; the search stops at the first above
+	/// enough.
+	/// </summary>
 	private static float LongestOwnCopy(IBattleChara player, ulong targetId, StatusID[] statuses, bool outward, float enough)
 	{
 		if (!outward)
@@ -930,6 +936,10 @@ internal static class TankbusterForecast
 		return false;
 	}
 
+	/// <summary>
+	/// True when the learned table knows this action as a tankbuster; false for actions known as party-wide and for
+	/// figures learned only from casts at the enemy's own target.
+	/// </summary>
 	internal static bool IsLearned(uint actionId)
 	{
 		// A raidwide the table took in before A337 stays in the file - a save merges with it and never removes -

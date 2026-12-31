@@ -2,6 +2,10 @@ using ECommons.GameHelpers;
 
 namespace RotationSolver.Commands;
 
+/// <summary>
+/// Handles the plugin's chat commands and what they set off: switching state and special windows, changing settings,
+/// queueing actions, pressing the next action, setting the target, and turning RSR on and off by itself.
+/// </summary>
 public static partial class RSCommands
 {
 	// The raise protection (Transcendent) ends with the first action begun - a cast at its start, an instant, an item

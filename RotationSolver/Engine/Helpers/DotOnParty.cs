@@ -19,6 +19,7 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static class DotOnParty
 {
+	/// <summary>One damage or heal over time tick: when it came and how many HP it changed.</summary>
 	private readonly record struct Tick(DateTime At, uint Amount);
 
 	// One instance of a status: the same status from two enemies is two. Late: first seen on a member the update before
@@ -26,6 +27,10 @@ internal static class DotOnParty
 	// Last: the last update that still saw it.
 	private readonly record struct Instance(uint Member, uint Status, uint Source);
 
+	/// <summary>
+	/// What is known of one enemy damage over time on a member: since when and until when it was seen, whether the game
+	/// states no end for it, the area, and whether its beginning was missed.
+	/// </summary>
 	private readonly record struct Seen(DateTime Since, DateTime Last, bool StatesNoEnd, uint Area, bool Late);
 
 	/// <summary>How one member's damage ahead was weighed, for the trace of a decision.</summary>
@@ -150,6 +155,10 @@ internal static class DotOnParty
 		}
 	}
 
+	/// <summary>
+	/// True while the last heal tick of this status on any party member is recent enough that it still counts as
+	/// ticking.
+	/// </summary>
 	private static bool HealsAnyone(uint statusId, DateTime now)
 	{
 		foreach (var (key, tick) in _hot)
@@ -170,6 +179,9 @@ internal static class DotOnParty
 		return (now - tick.At).TotalMilliseconds * 2 <= DotTickTracker.TickMs * 3;
 	}
 
+	/// <summary>
+	/// Returns the longest remaining time in seconds of this status on any party member; 0 when nobody carries it.
+	/// </summary>
 	private static float LongestCarried(uint statusId)
 	{
 		var longest = 0f;
@@ -534,6 +546,10 @@ internal static class DotOnParty
 		return tick > 0f;
 	}
 
+	/// <summary>
+	/// Returns what was learned of a status in an area: the count and strength of its ticks and the count and length of
+	/// its observed lifetimes, by the current game version once that has measured one; all 0 when unknown.
+	/// </summary>
 	private static (int Ticks, float Strength, int Ends, float Lifetime) Learned(uint area, uint status)
 	{
 		lock (OtherConfiguration.DotStoreGate)
@@ -614,6 +630,9 @@ internal static class DotOnParty
 		return count == 1;
 	}
 
+	/// <summary>
+	/// Tells whether the party member with this entity id is alive; false when no party member has the id.
+	/// </summary>
 	private static bool BearerAlive(uint entityId)
 	{
 		foreach (var member in DataCenter.PartyMembers)
@@ -643,6 +662,7 @@ internal static class DotOnParty
 		return reading;
 	}
 
+	/// <summary>Removes the entries of everyone who is not in the party as last recorded.</summary>
 	private static void Forget<T>(Dictionary<uint, T> byMember)
 	{
 		List<uint>? stale = null;

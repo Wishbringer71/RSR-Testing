@@ -35,6 +35,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 public static class StunWatch
 {
+	/// <summary>
+	/// What is known about the stuns on one enemy: how many landed since it was last immune, those still in flight,
+	/// whether it is immune now, and since when the wear is counted.
+	/// </summary>
 	private sealed class Record
 	{
 		// Stuns on it since it was last immune, as its latest stun's length told.
@@ -273,6 +277,10 @@ public static class StunWatch
 		return true;
 	}
 
+	/// <summary>
+	/// Stores the seconds between a stun action's hit and the first enemy showing its stun; of the enemies hit together
+	/// the shortest counts, and a newer hit replaces the older figure.
+	/// </summary>
 	private static void NoteDelay(Flight flight, float delay)
 	{
 		if (!_landingDelays.TryGetValue(flight.ActionId, out var known) || known.Hit != flight.Hit || delay < known.Delay)
@@ -394,6 +402,10 @@ public static class StunWatch
 			? record.Applications
 			: 0;
 
+	/// <summary>
+	/// Returns the seconds left on the enemy's longest listed stun; 0 without one or when the status list cannot be
+	/// read. A stun without a timer is left out.
+	/// </summary>
 	private static float ListedStunLeft(IBattleChara enemy)
 	{
 		var longest = 0f;

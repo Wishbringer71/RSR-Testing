@@ -21,12 +21,16 @@ internal static partial class PvPDamageTaken
 	// Targets whose Guard an own hit halved, until that Guard runs out (Environment.TickCount64).
 	private static readonly Dictionary<ulong, long> _halvedByOwnHit = [];
 
+	/// <summary>Returns the first duration a text states ("Duration: 10s") in seconds; 0 when it states none.</summary>
 	private static float Seconds(string text)
 	{
 		var match = StatedSeconds.Match(text);
 		return match.Success ? Figure(match) : 0f;
 	}
 
+	/// <summary>
+	/// Returns the seconds left on the target's PvP Guard, the longest of its statuses; 0 without one.
+	/// </summary>
 	private static float GuardLeft(IBattleChara target)
 	{
 		var left = 0f;

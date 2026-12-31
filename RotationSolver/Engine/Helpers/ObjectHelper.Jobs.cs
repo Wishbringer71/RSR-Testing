@@ -92,6 +92,10 @@ public static partial class ObjectHelper
 		return tie ? null : best;
 	}
 
+	/// <summary>
+	/// True for a battle NPC of the enemy side - combatants, their parts and the invisible helpers that cast for bosses
+	/// - whether or not it can be targeted. Pets, chocobos and party NPCs are not.
+	/// </summary>
 	internal static bool IsEnemySideFigure(this IBattleChara battleChara)
 	{
 		return battleChara != null

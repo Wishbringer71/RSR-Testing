@@ -24,6 +24,10 @@ internal static class FallGrounds
 	// How long a hit says what the next one may take (concept 08, A1574).
 	private const long MemoryMs = 30_000;
 
+	/// <summary>
+	/// The latest health sample of a party member as a 0..1 ratio, with the times in milliseconds of that sample and of
+	/// his last two drops.
+	/// </summary>
 	private struct Course
 	{
 		public float Ratio;

@@ -144,6 +144,10 @@ public static partial class Watcher
 		});
 	}
 
+	/// <summary>
+	/// Enters what an area hit took from a member, scaled to an unmitigated hit and capped at his whole health; the
+	/// highest value per member stays. Also marks him as vulnerable or as a tank. A share of zero is ignored.
+	/// </summary>
 	private static void AddAreaShare(AreaLanding landing, ulong member, float share, float scale, bool vulnerable, bool tank)
 	{
 		if (share <= 0f)
@@ -163,6 +167,10 @@ public static partial class Watcher
 		}
 	}
 
+	/// <summary>
+	/// Queues a landing of an area action for measurement and processes every one whose absorbed damage is known by
+	/// now.
+	/// </summary>
 	private static void SubmitAreaLanding(AreaLanding landing)
 	{
 		_areaLandings.Add(landing);
@@ -400,6 +408,10 @@ public static partial class Watcher
 		return clean && !series.Owed;
 	}
 
+	/// <summary>
+	/// Stores what a finished series of area hits shows: its span in seconds and, if every landing was clean and it was
+	/// not cut short, its summed damage as a clean reading. Does nothing for a series that was never measured.
+	/// </summary>
 	private static void CloseAreaSeries(uint listed, AreaSeries series)
 	{
 		if (!series.Measured)
@@ -444,6 +456,10 @@ public static partial class Watcher
 		}
 	}
 
+	/// <summary>
+	/// True while a landing of this listed action still waits for its measurement, so its series must not be closed
+	/// yet.
+	/// </summary>
 	private static bool HasOpenLanding(uint listed)
 	{
 		foreach (var landing in _areaLandings)
@@ -528,6 +544,10 @@ public static partial class Watcher
 		}
 	}
 
+	/// <summary>
+	/// Remembers which party members a listed area cast has just reached, under its name, so that a later action of the
+	/// same name can be recognised as its next part. Forgets the name when it reached fewer than two.
+	/// </summary>
 	private static void NoteFirstPart(ActionEffectSet set, Lumina.Excel.Sheets.Action action)
 	{
 		var name = action.Name.ToString();
@@ -711,6 +731,10 @@ public static partial class Watcher
 		DataCenter.ScoreSmallCastHold(action, most, DamagedPartyMembers(set));
 	}
 
+	/// <summary>
+	/// Returns the damage an action did to one target as a share of the given maximum HP, all its hits summed; barriers
+	/// are not included. 0 when it was not hit; can exceed 1.
+	/// </summary>
 	private static float DamageShareOn(ActionEffectSet set, ulong targetId, uint denom)
 	{
 		float share = 0;

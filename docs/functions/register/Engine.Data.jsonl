@@ -1,0 +1,121 @@
+{"k":"ActionRec","c":"686bd4fe45c2","t":"ae6ee2e394f6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ActionStatus","c":"43eb8936ba9a","t":"9e883d772122","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Aspect","c":"6c744c002188","t":"1c4efbad1710","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"AttackType","c":"8998be6b51a9","t":"ed1dea97c2c5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"AttackTypeKind","c":"dc131eeb67ce","t":"655ee202ead7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"AttackTypeKind.IsMagic(uint)","c":"cee78df57e3b","t":"208060e6c3b2","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"AttackTypeKind.IsPhysical(uint)","c":"df1271eae6e3","t":"f270ae497750","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"AutoStatus","c":"9bc642e30cfc","t":"b6814e110595","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"BMRCrucibleOpponent","c":"6c8e04439af4","x":"One opponent of the Beastmaster's Crucible as BossModReborn reports it, with its board, order, module and the kinships it prefers. Read from JSON, so the member names are bound to that plugin.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BMRPlannedAction","c":"e4df7b47f1e2","t":"356006867ee2","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"BMRPreferredKinship","c":"c336dc0ed967","x":"A familiar's kinship, as BossModReborn's number, that is recommended against a Crucible opponent, with the reason to show.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"CastType","c":"aa6c29b5277e","t":"ed1dea97c2c5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CombatRole","c":"35301cfdc1da","t":"d1f2deb2e3da","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CombatType","c":"f3b46d0fd88a","t":"3a43afc20dab","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CombatTypeExtension","c":"46b384ce6bd8","x":"Holds the icon lookup for combat types; nothing in the plugin calls it.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"CombatTypeExtension.GetIcon(CombatType)","c":"0b3356256a36","t":"1a9fd543a0a5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CommandTarget","c":"39194100c2c3","t":"5e7f850b86d0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CommandTarget.FromObject(ulong)","c":"a995e1443c68","t":"af8a231adbf3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CommandTarget.FromTargetingType(TargetingType)","c":"c419c829662f","t":"dfaf527ba03c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CompatibleType","c":"1f6f2187b47d","t":"cc4e57ec9437","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Countdown","c":"a9b7f3f14fe3","t":"f2a10e1326e5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Countdown.CountdownActive","c":"dba72773a0ee","x":"True while a party countdown runs, by the game's countdown dialog.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"Countdown.TimeRemaining","c":"f8f266121c63","t":"adff94cf2650","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"CycleType","c":"43fc4070ffd6","t":"e5b8e582611e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DTRType","c":"1917c7436026","t":"e5b8e582611e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DamageRec","c":"c709af9346dd","t":"085b46552370","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"DescType","c":"b3835d4fd865","t":"d2668b26df45","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"EnemyPositional","c":"c215813c4105","t":"a58327cc91ab","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"EnumExtensions","c":"c0144fe449b1","x":"Gives enum values their display text from the Description attribute in the current language, cached until the localization version changes.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"EnumExtensions.Describe(Enum)","c":"a6d26bbe00e9","x":"Looks up the text of an enum value uncached: its English Description, or the member name without one, translated unless the member is marked NotLocalized. A value without a member of its own gives its plain ToString.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"EnumExtensions.DescriptionCache`1","c":"fec3ef4011e9","x":"Holds the display texts of one enum type, so the generic GetDescription looks them up without boxing the value.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"EnumExtensions.DescriptionCache`1.Get(T)","c":"394a6f9c020e","x":"Returns the localized text of the value; refreshes the localization first and empties the cache when its version has changed.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"EnumExtensions.GetDescription(Enum)","c":"dc97b3c9586d","x":"Returns the localized text of an enum value whose type is only known at run time, from a cache shared by all enums and emptied when the localization version changes.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"FrameCached`1","c":"525c483442a6","t":"b1d999458f12","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"FrameCached`1.Value","c":"520db66c6c6b","x":"Returns the value, computed at most once per frame, or once per the given milliseconds when a time to live is set. Always computed on first use and after a reset.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"HardCastRaiseType","c":"353983367120","t":"e5b8e582611e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IEnoughLevel","c":"2536d3cb91a5","t":"9a1c08963eb3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IEnoughLevel.EnoughLevel","c":"c464a1d14ec5","t":"75776941451e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IEnoughLevel.Level","c":"c1edaf7309b9","t":"c4dbf1cc6318","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ITexture","c":"57161337d192","t":"71e16d076971","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ITexture.Description","c":"5c40fc0d18bf","t":"7db49545b2b9","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ITexture.IconID","c":"6dd9c93d195b","t":"51b5032a6c1b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ITexture.IsEnabled","c":"c851a713b06b","t":"6484d5051b2e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ITexture.IsIntercepted","c":"6c69499ea2a5","x":"Whether the player's own press of the action is caught and queued into the rotation while interception is on.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"ITexture.IsRestrictedDOT","c":"fa25e6f9b388","x":"Whether the action is kept off enemies on the list of those not worth damage over time.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"ITexture.Name","c":"e9048d72d242","t":"a7eabd979704","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IconSet","c":"b84d3594e281","t":"0680b66fe902","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IconSet.GetJobIcon(Job)","c":"0095908d0a06","t":"bff97451159b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IconSet.GetJobIcon(Job, IconType)","c":"2b65547fa462","t":"fefcd2d08c6d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IconSet.GetJobIcon(JobRole, Job)","c":"a324880116ef","t":"1e28d4992827","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IconSet.GetJobPixelArtIcon()","c":"6c256a3240ea","t":"c9829f9ef3fa","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IconSet.GetOccultIcon()","c":"e8d0da0e4fce","t":"f2b4b631240f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IconSet.GetTexture(ActionID, out IDalamudTextureWrap)","c":"cefee6ba8a6c","t":"51ca05e11b4a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IconSet.GetTexture(IAction?, out IDalamudTextureWrap, bool)","c":"3592eb4d2e11","t":"0a7e5fa99b97","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IconSet.GetTexture(ITexture, out IDalamudTextureWrap)","c":"0f4c30037f31","t":"5f760102bdac","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IconSet.GetTexture(string, out IDalamudTextureWrap, bool)","c":"77cfa6ce790c","t":"77ff67a32f3a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IconSet.GetTexture(uint, out IDalamudTextureWrap, uint)","c":"d8a646c9a7b0","t":"9e040856f47b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IconSet.JobToPixel(Job)","c":"ee43567043fa","x":"Returns a job's index in the pixel art icon table, the base class sharing its job's in most cases; -1 for jobs without one.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"IconType","c":"ca6394341da5","t":"4b20bc9041d2","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IncompatiblePlugin","c":"d2c36b8ebed8","t":"b9893d15b67a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IncompatiblePlugin.IsEnabled","c":"e9e31c411fcd","t":"b1a43f2737e3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IncompatiblePlugin.IsInstalled","c":"e122dfedf91a","t":"6097c59dcf72","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"IpcStateOverrides","c":"e9f0289bec53","t":"df5784ce0ecb","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"JobGaugeManager","c":"f5935bdeba0b","t":"0289b88b53d6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"JobGaugeManager.GetJobGauge`1()","c":"ca7e7639def0","t":"7f76260de43f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"JobRole","c":"4a97c2e1186b","t":"4fea95225a8a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"JobRoleExtension","c":"c961efae051d","t":"3d2443c71d46","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"JobRoleExtension.GetJobRole(ClassJob)","c":"47646040c71d","t":"a3b2469f5352","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"JobRoleExtension.ToJobs(JobRole)","c":"be0c0059e2d1","t":"7ffcd944d95e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MacroItem","c":"69f8e8a01b26","t":"e94c4f1ea4ac","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MacroItem.EndUseMacro()","c":"618b890688e0","t":"ad75622576fc","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MacroItem.StartUseMacro()","c":"5d4d324be44e","t":"e97b799489a9","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"MacroItem.Target","c":"a5f6cbc85fcc","t":"3d337b54b696","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"NextAct","c":"abdc434fc2ac","t":"438ec8f02206","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ObjectListDelay`1","c":"278995f9b9e1","t":"a5f1afeeac6e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ObjectListDelay`1.Delay(IEnumerable<T>)","c":"8fb891df0273","t":"92b387eaf4ca","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ObjectListDelay`1.GetEnumerator()","c":"b5e6a623e268","t":"ef052d49f076","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ObjectListDelay`1.ObjectListDelay(Func<Vector2>)","c":"684b05328f04","t":"475592eef8b3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"OtherCommandType","c":"d7ada4b98b29","t":"e172c2c7dc94","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PluginCompatibility","c":"bcf1543317d2","x":"Lists the plugins known to conflict and answers whether a plugin is installed or running, by display or internal name in any case, from a list refreshed at most once a second.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"PluginCompatibility.EnsureCache()","c":"2475431a5002","x":"Rereads the names of installed and loaded plugins when the last reading is a second old. The caller must hold the cache lock.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"PluginCompatibility.IsPluginEnabled(string)","c":"8ba16fe98140","x":"Checks whether a plugin is loaded now, by display or internal name in any case; up to a second old. False for an empty name.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"PluginCompatibility.IsPluginInstalled(string)","c":"1f65b1a2e621","x":"Checks whether a plugin is installed, loaded or not, by display or internal name in any case; up to a second old. False for an empty name.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"PredictedDamageType","c":"3e6bb76805cc","t":"3af8e9ee193f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RaidLangs","c":"bdd3507811ef","x":"Describes a JSON file of per-language replacements for sync and text entries. Nothing in the plugin uses it.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"RaidLangs.Lang","c":"f60d718a3c66","t":"95422b608978","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RaiseType","c":"2f42d3ebe93b","t":"91ccb3f0aa88","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RandomDelay","c":"d72ce92b78f2","t":"2aaff3ae8624","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RandomDelay.Delay(bool)","c":"17096f730c65","t":"a692297ed26e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RandomDelay.Delay`1(T?)","c":"5ac009b6b560","t":"7f584e0d799f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RandomDelay.RandomDelay(Func<Vector2>)","c":"802b5c539743","t":"f2c373ac8aae","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RotationType","c":"23074bdff706","t":"1d52fd3f7749","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SettingOverride","c":"c42526d485ae","t":"3bcaf587dc81","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SpecialCommandType","c":"36e731d84d24","t":"3bc715a0bd08","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SpecialMode","c":"7bba061d559c","t":"b1a5a6cd91bd","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"StateCommandType","c":"139187fbddd6","t":"c569efc8c6af","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"StateCommandTypeExtensions","c":"fbead73f1f23","t":"4a081e59a204","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"StateCommandTypeExtensions.CNString(StateCommandType)","c":"a90b195e20b1","x":"Returns the Chinese name of the states Off, Auto and Manual, for any other its English name. Nothing in the plugin calls it.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"StatusCategory","c":"f879d5e64088","t":"fa536b0a6afc","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"StatusTexture","c":"0092a496eec0","x":"Wraps a status of the game's sheet for display as an icon with name, id and description. Nothing in the plugin creates one.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"StatusTexture.StatusTexture(StatusID)","c":"d1e74b187226","x":"Creates the display entry for a status given by its named id.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"StatusTexture.StatusTexture(uint)","c":"cfbd6c1e2050","x":"Creates the display entry for a status given by its row number; an unknown row throws.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"TargetHostileType","c":"bd577385dcaf","t":"e5b8e582611e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"TargetingType","c":"c205d65b3505","t":"7f3e3690d140","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"TerritoryInfo","c":"b61afbd6719b","t":"affbab4d226f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"TerritoryInfo.AsksForTheRunningTier()","c":"31de0cf236e4","t":"a4135336dd4c","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"TerritoryInfo.ContentOf(TerritoryType)","c":"bf455a60b3dd","t":"a9189dae904b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"TerritoryInfo.HardToday()","c":"5fad9600ef0a","t":"8253cafb2a31","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"TerritoryInfo.IsHardForNow","c":"6a586a00c55c","t":"d4df9e72e57e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"TerritoryInfo.TerritoryInfo(TerritoryType)","c":"f4da2a1eb07e","t":"5bb2422e8470","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"TinctureUseType","c":"d87fbb6db843","t":"c8372a7311cc","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"UiString","c":"fee907f30b2f","x":"Keys of the window texts: each member carries its English text in a Description attribute, which GetDescription returns translated by member name.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"UsageHint","c":"ad2333e9f37a","x":"The usage tips the main window shows among its notices; each member carries its English text in a Description attribute.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"Vector2Int","c":"7dfb9e7d2d72","t":"91641b1a9ce3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Vector2Int.Vector2Int(int, int)","c":"456bac517619","t":"885cb814d7b7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Vector2Int.WithX(int)","c":"28be04f3ea27","t":"687da76e0c7e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Vector2Int.WithY(int)","c":"3f446dec4c3e","t":"b08ef38cc644","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"VfxNewData","c":"5363df8c7f84","t":"2a3baa7caf4b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"VfxNewData.TimeDuration","c":"1c69ae66b70d","t":"94ea55ae7aff","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"VfxNewData.ToString()","c":"d7c724e000ee","t":"9181983da025","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"VfxNewData.VfxNewData(ulong, string, float)","c":"6c04f8622730","t":"35fc517eb42a","w":"-","s":"2026-12-31T18:21Z","v":[]}

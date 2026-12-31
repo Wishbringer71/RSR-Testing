@@ -81,6 +81,10 @@ public partial class BeastmasterRotation
 		return _familiarRows.TryGetValue((byte)pet, out var row) ? row.Kin : 0;
 	}
 
+	/// <summary>
+	/// Returns what the familiar's Trick, Release and Borrow do at the player's synced level, cached until that level
+	/// changes; null for None or a familiar missing from the game data.
+	/// </summary>
 	public static FamiliarProfile? FamiliarOf(BeastmasterPet pet)
 	{
 		if (pet == BeastmasterPet.None)
@@ -325,6 +329,10 @@ public partial class BeastmasterRotation
 		return StopsPack(profile, target, DataCenter.NoTankBeside, true);
 	}
 
+	/// <summary>
+	/// True when the familiar's Release or Trick would stop every relevant enemy: all in radius around the target, none
+	/// a boss or known to resist, and enough of them, or fewer if the stop is known to land and it is not the pull.
+	/// </summary>
 	private static bool StopsPack(FamiliarProfile profile, IBattleChara? target, bool anyInCombat, bool atPull, bool byTrick = false)
 	{
 		var player = Player;
@@ -935,6 +943,7 @@ public partial class BeastmasterRotation
 	// elements are known, and there they count for those (concept 21, K5 stage 3, A1242). In the order of Aspect, from Fire.
 	private static readonly string[] Elements = ["fire", "ice", "wind", "earth", "lightning", "water"];
 
+	/// <summary>True when the effect text lowers damage taken in general, not only that of single elements.</summary>
 	private static bool LowersAllDamageTaken(string text)
 	{
 		_ = DamageTakenElements(text, out var general);
@@ -994,6 +1003,10 @@ public partial class BeastmasterRotation
 	private static byte[] _assignLast = [];
 	private static DateTime _assignSentAt;
 
+	/// <summary>
+	/// True when the game's battlehorn slots hold exactly the awaited familiars, in order; false when fewer slots are
+	/// readable.
+	/// </summary>
 	private static bool SlotsShow(byte[] awaited)
 	{
 		var slots = CurrentPets;

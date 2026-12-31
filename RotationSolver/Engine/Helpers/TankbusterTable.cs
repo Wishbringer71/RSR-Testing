@@ -912,6 +912,10 @@ internal static class TankbusterTable
 		return carrier;
 	}
 
+	/// <summary>
+	/// True when the target carried a tankbuster vulnerability before this hit, leaving out the statuses the hit itself
+	/// applied.
+	/// </summary>
 	private static bool CarriedVulnerability(IBattleChara target, List<uint> appliedByHit)
 	{
 		foreach (var status in StatusesOf(target))

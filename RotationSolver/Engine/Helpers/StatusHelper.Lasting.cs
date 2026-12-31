@@ -5,6 +5,9 @@ namespace RotationSolver.Engine.Helpers;
 
 public static partial class StatusHelper
 {
+	/// <summary>
+	/// One status as laid: its bearer, its id and the object that put it on. Key for remembered end times.
+	/// </summary>
 	private readonly record struct Laid(ulong Bearer, uint Status, uint Source);
 
 	// When a status read within its last GCD runs out, by the client's own countdown.
@@ -50,6 +53,7 @@ public static partial class StatusHelper
 			: float.MaxValue;
 	}
 
+	/// <summary>Forgets remembered status ends that lie more than one GCD in the past.</summary>
 	private static void ForgetRunOut(DateTime now, float gcd)
 	{
 		_runOut.Clear();

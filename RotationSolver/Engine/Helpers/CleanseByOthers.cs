@@ -9,6 +9,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </summary>
 internal static class CleanseByOthers
 {
+	/// <summary>
+	/// A cleanse of others on one member: when it landed, how many dispellable statuses the member had then and how
+	/// many of them are awaited to go.
+	/// </summary>
 	private readonly record struct Landed(DateTime At, int Before, int Count);
 
 	private static readonly Dictionary<ulong, Landed> _landed = [];
@@ -65,6 +69,10 @@ internal static class CleanseByOthers
 		_landed.Clear();
 	}
 
+	/// <summary>
+	/// Counts the statuses on the member that the game marks as dispellable and that still have time left; one that
+	/// shows no remaining time is not counted.
+	/// </summary>
 	private static int Dispellable(IBattleChara member)
 	{
 		var count = 0;

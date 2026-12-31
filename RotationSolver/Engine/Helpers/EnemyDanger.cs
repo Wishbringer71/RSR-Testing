@@ -19,6 +19,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static partial class EnemyDanger
 {
+	/// <summary>
+	/// What one enemy did to the party in this fight: damage and hits, healing of other enemies and what it gained
+	/// them, and the moments its rate per second is counted from.
+	/// </summary>
 	private sealed class Record
 	{
 		// Its first hit or heal; the stream it deals counts from here.
@@ -48,6 +52,10 @@ internal static partial class EnemyDanger
 	private static uint _byKindIn;
 	private static uint _recordsIn;
 
+	/// <summary>
+	/// Starts an enemy's record at the current time and area; its name id is 0 when the enemy is neither given nor
+	/// found by its id.
+	/// </summary>
 	private static Record NewRecord(ulong source, IBattleChara? known = null)
 	{
 		var now = DateTime.UtcNow;
@@ -206,6 +214,10 @@ internal static partial class EnemyDanger
 		_lead = 0;
 	}
 
+	/// <summary>
+	/// Adds the enemy's danger per second and its hits to the figures kept for its kind, which hold for one area only;
+	/// skips one that never hit, has no name or never stood among the hostile targets.
+	/// </summary>
 	private static void Keep(Record record)
 	{
 		if (record.Hits == 0 || record.NameId == 0u || !record.Listed)
@@ -287,6 +299,10 @@ internal static partial class EnemyDanger
 	// counts on everyone it hits, so this is rather above what one enemy would lose with every hit on it.
 	private static readonly FrameCached<float> _enemyLoss = new(SumEnemyLoss);
 
+	/// <summary>
+	/// Adds up the HP all hostile targets lose per second, each from its HP over its time to kill; 0 while none has a
+	/// finite one.
+	/// </summary>
 	private static float SumEnemyLoss()
 	{
 		var sum = 0f;

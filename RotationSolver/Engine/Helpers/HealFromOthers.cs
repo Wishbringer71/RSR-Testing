@@ -87,6 +87,10 @@ internal static class HealFromOthers
 		}
 	}
 
+	/// <summary>
+	/// True when a heal over time tick on the member can come from someone else: he carries the status - any heal over
+	/// time for id 0 - from another than the player, or he carries none and only others' copies are in the party.
+	/// </summary>
 	private static bool CarriesHealOverTimeOfOthers(IBattleChara member, uint statusId, ulong playerId)
 	{
 		var carried = false;

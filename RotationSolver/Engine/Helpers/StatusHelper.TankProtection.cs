@@ -180,6 +180,10 @@ public static partial class StatusHelper
 			: DefensiveValues.DurationOf((uint)ActionID.LivingDeadPvE);
 	}
 
+	/// <summary>
+	/// True when a living healer of the party, the player included, stands within Cure range of the member and can act;
+	/// the player does not count while his healing is punished.
+	/// </summary>
 	private static bool HasHealerReadyFor(IBattleChara member)
 	{
 		var reach = FFXIVClientStructs.FFXIV.Client.Game.ActionManager.GetActionRange((uint)ActionID.CurePvE);
@@ -197,6 +201,7 @@ public static partial class StatusHelper
 		return false;
 	}
 
+	/// <summary>True when the character carries a status that locks its actions, however long it lasts.</summary>
 	private static bool IsKeptFromActing(IBattleChara member)
 	{
 		foreach (ref readonly var status in member.GetStatuses())
@@ -371,6 +376,10 @@ public static partial class StatusHelper
 		return IdsByName(name => Array.Exists(prefixes, prefix => name.StartsWith(prefix, StringComparison.Ordinal)));
 	}
 
+	/// <summary>
+	/// Returns the ids of all statuses whose English identifier in the code meets the condition; it looks at the names,
+	/// not at the game's sheet.
+	/// </summary>
 	private static HashSet<uint> IdsByName(Func<string, bool> wanted)
 	{
 		HashSet<uint> ids = [];

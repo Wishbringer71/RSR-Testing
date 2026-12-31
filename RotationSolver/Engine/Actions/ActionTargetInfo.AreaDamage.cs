@@ -96,6 +96,11 @@ public partial struct ActionTargetInfo
 	// The enemy last written to the trace, so that one waiting dance is one line.
 	private static ulong _sparedByFinish;
 
+	/// <summary>
+	/// True when the attack's area around the centre (or around the player, by his facing) would hit another enemy that
+	/// is not fighting yet, while the settings spare such enemies. Always false for friendly actions; writes the wait
+	/// to the trace.
+	/// </summary>
 	private readonly bool PullsAround(IBattleChara centre, bool aroundPlayer)
 	{
 		var healsToo = ActionTooltip.HealsToo(action.ID);

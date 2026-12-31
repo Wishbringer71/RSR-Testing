@@ -43,6 +43,9 @@ public partial class BeastmasterRotation
 		}
 	}
 
+	/// <summary>
+	/// Clears the lists of fallen, refused and kept-back familiars once the Crucible run has changed.
+	/// </summary>
 	private static void FollowRun()
 	{
 		if (_fallenRun != CrucibleBoard.Run)
@@ -81,6 +84,10 @@ public partial class BeastmasterRotation
 		return BeastmasterPet.None;
 	}
 
+	/// <summary>
+	/// Counts the familiars of the selected Crucible team that have not fallen in this run; 0 when the game's pet party
+	/// agent is missing.
+	/// </summary>
 	private static unsafe int TeamAlive()
 	{
 		var party = AgentXBMPetParty.Instance();

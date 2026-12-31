@@ -83,6 +83,10 @@ internal sealed class DeepDungeonDefault : DeepDungeonRotation
 		_wasTransformed = transformed;
 	}
 
+	/// <summary>
+	/// Returns whether the player carries a Transfiguration status and so has a deep dungeon form's own attacks. The
+	/// status ids are read once from the English status sheet.
+	/// </summary>
 	private static bool PlayerIsTransformed()
 	{
 		if (_transfigurationIds == null)

@@ -177,6 +177,9 @@ public partial class CustomRotation
 			|| ActionTooltip.Text(limitBreak.AdjustedID).Contains("limit gauge is full", StringComparison.Ordinal);
 	}
 
+	/// <summary>
+	/// Returns the radius of an action's area in yalms from the game's sheet; 0 when the row is missing.
+	/// </summary>
 	private protected static float EffectRangeOf(uint row)
 	{
 		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>();

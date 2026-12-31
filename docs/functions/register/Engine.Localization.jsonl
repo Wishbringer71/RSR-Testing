@@ -1,0 +1,30 @@
+{"k":"Loc","c":"ec67af2e76e0","t":"e1cf899c3997","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Loc.AddLanguageNames(IFontAtlasBuildToolkitPreBuild, float, ushort[])","c":"6ae6004b62f5","t":"8da88b6bf8db","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Loc.ApplyFonts()","c":"fa659bf38c76","x":"Hands the interface fonts the extra characters the current language's texts need, only for Chinese, Japanese and Korean; other languages clear them. Does nothing until the language changes again.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Loc.Code(PluginLanguage)","c":"be9b78ab10e8","x":"Returns the language code under which the text table is stored; \"en\" for English, Auto and anything unknown.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Loc.FromDalamud(string?)","c":"441fcb0d67ce","x":"Maps Dalamud's language code to an interface language, ignoring case. An unknown or missing code gives Simplified Chinese on a Chinese game client and English elsewhere.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Loc.Get(string, string)","c":"569d54c8ad6a","x":"Returns the text for the key in the current interface language, or the English text given when there is no table or no entry. Picks up a changed language first.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Loc.GetDalamudLanguage()","c":"7a53791ee3a3","x":"Returns Dalamud's interface language code, or null when the plugin interface is missing or cannot be read.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Loc.LanguageNameGlyphs()","c":"5d937b9f002e","t":"d31454777899","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Loc.Name`1(T)","c":"ef225d05bac0","x":"Returns the translated display name of an enum value, or the member's identifier when there is no translation.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Loc.PushLanguageNames()","c":"7deedd883d8b","t":"e0381e329e8b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Loc.Refresh()","c":"0a8a064acb56","x":"Checks whether the language setting or Dalamud's language has changed and, if so, loads the matching text table, sets Current and raises Version, by which readers notice the change. Cheap when nothing changed.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Loc.Say(string)","c":"fab1e6769e69","t":"a439b02bc94f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Loc.Script(PluginLanguage)","c":"1d06685887ae","x":"Returns the CJK script whose extra glyphs a language needs; null for languages the default font covers.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Loc.Text(string)","c":"8de531220e71","t":"cc699f582b95","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Loc.Text(string, object?[])","c":"68a7dcb44a1d","t":"d6e0ed54129e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PerLanguage`1","c":"cf3fd57f8ae2","t":"bc1dad59c09b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PerLanguage`1.Value","c":"32d2d485905b","t":"b1328684044e","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Phrase","c":"159410b8c9be","t":"99a1b60aaac8","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Phrase.InLanguage(object?)","c":"3582827e2c45","t":"1c5d1d6fb89d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Phrase.IsEmpty","c":"3cf881b77ce3","t":"c774ed0b63fb","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Phrase.Join(string, IEnumerable<Phrase>)","c":"60d4aaca33f8","t":"94278f292539","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Phrase.Named(string, string)","c":"5351daa2c750","t":"6694d13ae35b","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Phrase.Raw(string)","c":"c5492a418078","t":"2c636417fa17","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Phrase.Shown","c":"8097b8e89e0e","t":"a610b4cf1035","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Phrase.ToString()","c":"b018adc82700","t":"dd03f6bddaee","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"Phrase.Write(bool)","c":"5848aa8e71f6","t":"7017536c3562","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Phrase.operator +(Phrase, Phrase)","c":"307bd3cd2623","t":"ac0dca128678","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PhraseHandler","c":"c036606eec84","t":"a7b6253b6e8a","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PhraseHandler.Append(object?, string)","c":"2fb637692212","t":"521e5886ad50","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"PluginLanguage","c":"07baf1740fd7","x":"The languages the interface can be shown in; Auto follows Dalamud's own language setting. The descriptions are the names shown in the settings.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}

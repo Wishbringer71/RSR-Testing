@@ -62,6 +62,10 @@ internal static partial class HealReduction
 		RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
 	private static partial Regex NullifiesHealingReceived();
 
+	/// <summary>
+	/// Collects the ids of all statuses whose English text says the healing received is reduced or nullified, and adds
+	/// the nullifying ones to their own set as well; empty when the sheet is missing.
+	/// </summary>
 	private static HashSet<uint> BuildReducing()
 	{
 		var result = new HashSet<uint>();

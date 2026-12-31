@@ -42,6 +42,11 @@ public partial class CustomRotation
 		return true;
 	}
 
+	/// <summary>
+	/// Returns whether the area heal restores more in total than the single heal, counted without overhealing, while it
+	/// also reaches the single heal's target and lifts them out of need. False when a target is missing or neither
+	/// heal's amount is known.
+	/// </summary>
 	private static bool AreaHealBeatsSingle(IBaseAction? area, IBaseAction? single, out float areaSum, out float singleSum)
 	{
 		areaSum = 0f;

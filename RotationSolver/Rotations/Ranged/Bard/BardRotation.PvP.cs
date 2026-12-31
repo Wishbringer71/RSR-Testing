@@ -31,6 +31,10 @@ public partial class BardRotation
 			&& TheWardensPaeanPvP.CanUse(out act, skipTargetStatusNeedCheck: true, targetOverride: TargetType.Self);
 	}
 
+	/// <summary>
+	/// Returns the total potency Harmonic Arrow deals with that many charges, from the per-strike potencies its tooltip
+	/// states; the potency stated first when that count is not listed, 0 when none is stated.
+	/// </summary>
 	private static float StrikesPotency(int charges)
 	{
 		foreach (Match match in StrikesStated.Matches(ActionTooltip.Text((uint)ActionID.HarmonicArrowPvP)))

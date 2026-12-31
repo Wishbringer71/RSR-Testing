@@ -26,6 +26,9 @@ internal sealed class DiagnosticsWindow : Window
 		RespectCloseHotkey = false;
 	}
 
+	/// <summary>
+	/// Sets the window's background color and its flags from the settings for no mouse input and no moving.
+	/// </summary>
 	public override void PreDraw()
 	{
 		ImGui.PushStyleColor(ImGuiCol.WindowBg, Service.Config.InfoWindowBg);
@@ -42,6 +45,10 @@ internal sealed class DiagnosticsWindow : Window
 		base.PreDraw();
 	}
 
+	/// <summary>
+	/// Restores the background color and turns the ShowDiagnosticsWindow setting off when the player closed the window
+	/// by its button.
+	/// </summary>
 	public override void PostDraw()
 	{
 		ImGui.PopStyleColor();
@@ -49,6 +56,10 @@ internal sealed class DiagnosticsWindow : Window
 		WindowCloseButton.TurnOffIfCloseButtonPressed(this, Service.Config.ShowDiagnosticsWindow);
 	}
 
+	/// <summary>
+	/// Draws the live diagnostics: the rotation's own status, the area damage table, the last area heal weighed, held
+	/// defenses, Walking Dead, withheld movement actions and why each enabled HP potion does not go.
+	/// </summary>
 	public override void Draw()
 	{
 		LockedWindow.KeepInSight(Service.Config.IsInfoWindowNoMove);

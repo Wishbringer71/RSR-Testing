@@ -17,6 +17,10 @@ internal static partial class BMRPlan_IPCSubscriber
 		}
 	}
 
+	/// <summary>
+	/// Writes the number and names of the planned actions to the debug log, only when the text differs from the last
+	/// line logged.
+	/// </summary>
 	private static void LogPlan(List<BMRPlannedAction> plan)
 	{
 		List<string> actions = new(plan.Count);

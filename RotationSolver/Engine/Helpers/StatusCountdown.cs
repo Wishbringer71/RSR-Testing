@@ -17,6 +17,9 @@ internal static class StatusCountdown
 	// By its source too: the same status laid by two enemies stands twice, each with its own parameter and time.
 	private readonly record struct Laid(uint Status, uint Source);
 
+	/// <summary>
+	/// A status whose countdown the game has sped up: since when, the seconds shown then, and when it really runs out.
+	/// </summary>
 	private readonly record struct Hurried(DateTime From, float Shown, DateTime Due);
 
 	private static readonly Dictionary<Laid, (ushort Param, float Shown)> _before = [];
@@ -41,6 +44,10 @@ internal static class StatusCountdown
 	/// <summary>Once per update, asked or not: the change shows only against the reading before it.</summary>
 	internal static void Update() => _ = _followed.Value;
 
+	/// <summary>
+	/// Compares the player's statuses with the previous reading to find a countdown the game has sped up, and works out
+	/// its real end; one that outlasts it is read as shown from then on. Run once per frame; always returns true.
+	/// </summary>
 	private static bool Follow()
 	{
 		var now = DateTime.UtcNow;

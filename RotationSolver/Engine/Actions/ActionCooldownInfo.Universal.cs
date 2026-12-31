@@ -27,6 +27,9 @@ public readonly partial struct ActionCooldownInfo
 	// above it, which never come there; with them a charge ready since long reads as one still missing.
 	private float RemainToFull => RecastTimeRemain - ((FullCharges - MaxCharges) * RecastTimeOneChargeRaw);
 
+	/// <summary>
+	/// Records which part of the cooldown check refused, for the reason CanUse reports, and always returns false.
+	/// </summary>
 	private static bool RefuseCooldown(string part)
 	{
 		CooldownRefusal = part;

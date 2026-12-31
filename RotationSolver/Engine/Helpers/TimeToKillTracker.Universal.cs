@@ -45,6 +45,10 @@ internal static partial class TimeToKillTracker
 		}
 	}
 
+	/// <summary>
+	/// Counts an enemy's death as a fall to zero HP for what the group's damage can take in a time, once per enemy;
+	/// does nothing for an untracked one.
+	/// </summary>
 	private static void LearnDeath(ulong id, long now)
 	{
 		if (_histories.TryGetValue(id, out var history) && !history.Ended)
@@ -54,6 +58,10 @@ internal static partial class TimeToKillTracker
 		}
 	}
 
+	/// <summary>
+	/// Keeps the largest HP loss seen in this area over a time span, indexed by the number of sampling intervals it
+	/// covers; ignores spans and losses of zero or less.
+	/// </summary>
 	private static void LearnAreaFall(long distance, float fall)
 	{
 		if (fall <= 0f || distance <= 0 || _sampleGap <= 0)

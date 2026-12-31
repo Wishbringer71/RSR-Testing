@@ -43,6 +43,10 @@ internal static partial class TankSwapWatch
 	// A832: the ids of the figures above, read when they were set - a figure that takes over a freed slot keeps the address.
 	private static ulong _targetId, _reclaimId;
 
+	/// <summary>
+	/// The last tankbuster that hit the player: its source, action and name, the share of his maximum HP it took, and
+	/// when.
+	/// </summary>
 	private sealed class Buster
 	{
 		public required ulong Source { get; init; }
@@ -52,6 +56,10 @@ internal static partial class TankSwapWatch
 		public required DateTime At { get; init; }
 	}
 
+	/// <summary>
+	/// A tank swap by Shirk: the enemy, the tank it should go to, and the receiver's enmity after the transfer relative
+	/// to the player's.
+	/// </summary>
 	private sealed class Pending
 	{
 		public required ulong Source { get; init; }
@@ -60,6 +68,10 @@ internal static partial class TankSwapWatch
 		public required float Ratio { get; init; }
 	}
 
+	/// <summary>
+	/// An enemy to take from another tank with Provoke: source, the tank holding it, why, and whether that tank handed
+	/// it over with Shirk.
+	/// </summary>
 	private sealed class TakeOver
 	{
 		public required ulong Source { get; init; }
@@ -259,6 +271,10 @@ internal static partial class TankSwapWatch
 		}
 	}
 
+	/// <summary>
+	/// Records that a Shirk moved the enemy to the other tank, so that taking it back can be judged from here on, and
+	/// traces it. Called with the lock held.
+	/// </summary>
 	private static void Moved(Pending pending)
 	{
 		_swappedAway = pending;
@@ -687,6 +703,11 @@ internal static partial class TankSwapWatch
 			+ $" needs more than {_failedRatio:F2} of your enmity after the transfer");
 	}
 
+	/// <summary>
+	/// Decides whether the enemy handed to the co-tank may be taken back: after he took its tankbuster and the series
+	/// is over, and not while an invulnerability covers him. Sets ReclaimSource and HolderVulnerable; forgets the swap
+	/// when the enemy is gone or back.
+	/// </summary>
 	private static void UpdateReclaim(IBattleChara player)
 	{
 		if (_swappedAway is not { } away)
@@ -882,6 +903,7 @@ internal static partial class TankSwapWatch
 		return count == 1 ? only : null;
 	}
 
+	/// <summary>True when a living enemy of the hostile list currently targets this character.</summary>
 	internal static bool AnyAttacking(IBattleChara holder)
 	{
 		foreach (var hostile in DataCenter.AllHostileTargets)
@@ -1051,6 +1073,10 @@ internal static partial class TankSwapWatch
 		return string.Empty;
 	}
 
+	/// <summary>
+	/// Returns the hardest share of maximum HP (0..1 and above) the last tankbuster's action took from the player this
+	/// fight, else that of the last hit. Needs a recorded tankbuster.
+	/// </summary>
 	private static float HardestShare()
 	{
 		var last = _last!;
@@ -1101,6 +1127,10 @@ internal static partial class TankSwapWatch
 		return measured >= 1f || (measured <= 0f && TankbusterTable.PredictedShare(_last!.ActionId, player, source) >= 1f);
 	}
 
+	/// <summary>
+	/// Returns why the player is in danger after a tankbuster - a vulnerability it left is still on him, or a repeat
+	/// would kill him at his present HP and barrier - or an empty text when he is not. Needs a recorded tankbuster.
+	/// </summary>
 	private static string DangerOf(IBattleChara player)
 	{
 		var last = _last!;
@@ -1124,6 +1154,9 @@ internal static partial class TankSwapWatch
 		return string.Empty;
 	}
 
+	/// <summary>
+	/// Lists statuses for the trace as "name #id", separated by commas; only the id when the sheet has no row.
+	/// </summary>
 	private static string Describe(List<uint> statuses)
 	{
 		var sheet = Service.GetSheet<Lumina.Excel.Sheets.Status>();

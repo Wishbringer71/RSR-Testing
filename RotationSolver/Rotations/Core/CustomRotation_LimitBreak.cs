@@ -97,6 +97,10 @@ public partial class CustomRotation
 	// count as a gauge that stands still.
 	private static (int Bars, int First, int Last, DateTime FirstAt, DateTime LastAt) _limitBreakFill;
 
+	/// <summary>
+	/// Follows how fast the limit break gauge fills in this fight, by its first and latest rise. Starts over outside
+	/// combat, when the number of bars changes or when the gauge drops.
+	/// </summary>
 	private static unsafe void NoteLimitBreakFill(LimitBreakController* controller)
 	{
 		var (bars, first, last, firstAt, lastAt) = _limitBreakFill;
@@ -332,6 +336,9 @@ public partial class CustomRotation
 		}
 	}
 
+	/// <summary>
+	/// Returns whether the party holds a real player other than this one; NPC companions do not count.
+	/// </summary>
 	private static bool OtherPlayerInParty(IBattleChara player)
 	{
 		foreach (var member in DataCenter.PartyMembers)

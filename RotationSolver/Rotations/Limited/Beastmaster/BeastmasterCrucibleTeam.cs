@@ -87,6 +87,10 @@ public partial class BeastmasterRotation
 	private static readonly System.Text.RegularExpressions.Regex SquadSizes =
 		new(@"team of (?<min>\d+) (?:or|to) (?<max>\d+) familiars", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
+	/// <summary>
+	/// Returns the team size ranges that earn the three small-team score bonuses, read once from the English score
+	/// bonus sheet and sorted by size; leaves out a bonus whose text does not match.
+	/// </summary>
 	private static List<(int Min, int Max, CrucibleBoard.ScoreBonus Bonus, string Name)> Squads()
 	{
 		if (_squads != null)
@@ -458,6 +462,10 @@ public partial class BeastmasterRotation
 		return below;
 	}
 
+	/// <summary>
+	/// Builds the Crucible team for leveling: low-rank familiars and role holders first, stronger ones where the team
+	/// would be in danger. Fills learning with those below maximum rank; returns an empty list when nobody lags behind.
+	/// </summary>
 	private static List<TeamCandidate> LevelTeam(uint board, int size, List<TeamCandidate> all, Dictionary<uint, int> weight,
 		KinNeeds needs, List<BeastmasterPet> team, TeamHealth health, Dictionary<BeastmasterPet, bool> learning, out Phrase note,
 		out int laggers)
@@ -734,6 +742,10 @@ public partial class BeastmasterRotation
 	// `Swapped` the stronger ones taken into the full team; `Fixed` the leading places that carry the weaknesses, the roles
 	// and the losses (the core, or the fewest that carry), which a familiar that still levels never takes (Safe win).
 	// `Odds` (Z29, A1062): the odds over the runs counted that chose the size under Score; null where the losses' envelope did.
+	/// <summary>
+	/// A team chosen for score, with the smallest size that carries the measured losses, how many stronger familiars
+	/// were swapped in, how many leading places are fixed, and the run odds that decided the size, if any.
+	/// </summary>
 	private readonly record struct ScorePick(List<TeamCandidate> Team, int Fewest, int Swapped, int Fixed, RunOdds? Odds);
 
 	// K7 (Z28, Z29, Z32; concept 21, "Angebotene Ziele"): how a team's size is chosen. Odds - Score with a familiar at the
@@ -1302,6 +1314,11 @@ public partial class BeastmasterRotation
 	// at equal worth one above the board's rank first, then below it the higher rank, then one in the team already. `core`
 	// counts up to the last pick that covers a weakness anew or fills a role the team needs - one of the heals or
 	// protections B5 wants before a boss, or the role of a kin (A698).
+	/// <summary>
+	/// Picks familiars one by one into a team, removing them from the candidates: first enough that heal or protect,
+	/// then the kins needed, then by weakness coverage, or by lowest or highest rank. The out value core counts the
+	/// picks up to the last needed one.
+	/// </summary>
 	private static List<TeamCandidate> ChooseTeam(List<TeamCandidate> candidates, int size, Dictionary<uint, int> weight,
 		KinNeeds needs, List<BeastmasterPet> team, out int core, int lowFirstFrom = 0, int fightsFrom = 0,
 		HashSet<BeastmasterPet>? levelFirst = null, TeamHealth? health = null)
@@ -1476,6 +1493,10 @@ public partial class BeastmasterRotation
 	private static readonly System.Text.RegularExpressions.Regex OnlyKin =
 		new(@"team of only (?<kin>\w+)\.", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
+	/// <summary>
+	/// Returns the score bonuses for a team of a single kin, with kin, sheet row and name; read once from the English
+	/// score bonus sheet and empty when it is missing.
+	/// </summary>
 	private static List<(BeastmasterKinType Kin, uint Row, string Name)> Gambits()
 	{
 		if (_gambits != null)
@@ -1514,6 +1535,9 @@ public partial class BeastmasterRotation
 		return 0;
 	}
 
+	/// <summary>
+	/// A team made up to earn a single-kin score bonus: its members, the kin and the note shown to the player.
+	/// </summary>
 	private readonly record struct GambitPick(List<TeamCandidate> Team, BeastmasterKinType Kin, Phrase Note);
 
 	// K7 (A699): the team of one kin that hits every weakness of the board the mixed team hits, holds as many that heal or
@@ -1634,6 +1658,7 @@ public partial class BeastmasterRotation
 	{
 		internal static readonly KinNeeds None = new([], []);
 
+		/// <summary>Stores the kins a board asks for and the reason given for each.</summary>
 		internal KinNeeds(List<BeastmasterKinType> kins, Dictionary<BeastmasterKinType, Phrase> reasons)
 		{
 			Kins = kins;
@@ -1648,6 +1673,10 @@ public partial class BeastmasterRotation
 
 		internal bool Asks(BeastmasterKinType kin) => kin != BeastmasterKinType.None && Reasons.ContainsKey(kin);
 
+		/// <summary>
+		/// Collects which kins the board's enemies call for from BossMod's opponent data, most often named first, each
+		/// with a reason. Leaves out Vilekin and adds Soulkin when an interruptible cast was seen on the board.
+		/// </summary>
 		internal static KinNeeds Of(uint board, bool interruptibleSeen)
 		{
 			var count = new Dictionary<BeastmasterKinType, int>();
@@ -1729,6 +1758,11 @@ public partial class BeastmasterRotation
 
 	private static string _sizeTraced = string.Empty;
 
+	/// <summary>
+	/// Runs every frame for the Crucible team screen: refreshes the recommendation while it is open and carries out a
+	/// requested team by toggling one familiar at a time. Skips familiars the game refuses and stops when the screen
+	/// closes.
+	/// </summary>
 	internal static void FollowTeamRequest(CrucibleGoal goal)
 	{
 		// A806: the team the screen showed when it opened - the last run's - for the turns among equals; after an Apply the

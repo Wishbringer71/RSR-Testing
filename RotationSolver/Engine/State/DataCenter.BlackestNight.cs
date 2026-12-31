@@ -27,6 +27,10 @@ internal static partial class DataCenter
 	// names no source. Guarded by _damagesLock like it.
 	private static readonly Queue<(DateTime At, float Share, ulong Source)> _streamHits = new(QUEUECAPACITY);
 
+	/// <summary>
+	/// Records a hit on the player as a share of maximum HP, with time and attacker, for the damage stream; hits of
+	/// zero are ignored and the oldest entry drops out when the queue is full.
+	/// </summary>
 	internal static void AddStreamHit(float share, ulong source)
 	{
 		if (share <= 0f)
@@ -178,6 +182,10 @@ internal static partial class DataCenter
 	/// <summary>The name row of the attackable enemy with the most maximum HP - the boss, where one stands there -, 0 with none.</summary>
 	internal static uint StrongestEnemyName => _markerBoss.Value;
 
+	/// <summary>
+	/// Returns the name id of the living hostile target with the most maximum HP, 0 without one. Used to tell markers
+	/// of different bosses apart.
+	/// </summary>
 	private static uint FindMarkerBoss()
 	{
 		var name = 0u;
@@ -217,6 +225,10 @@ internal static partial class DataCenter
 
 	public static bool AreHostilesCastingKnockback => _areHostilesCastingKnockback.Value;
 
+	/// <summary>
+	/// True while a marker announces an area hit on the player: a stack or shared marker on him or his party, or a
+	/// spread marker on himself. A spread on another member does not count.
+	/// </summary>
 	internal static bool IsAreaVfxReachingPlayer()
 	{
 		var player = Player.Object;
@@ -258,6 +270,10 @@ internal static partial class DataCenter
 			? IsHostileCastingAOE
 			: InCombat && (IsCastingAreaVfx() || (AllHostileTargets != null && IsAnyHostileCastingAreaForMyDefense()));
 
+	/// <summary>
+	/// True while an enemy casts an area hit worth mitigating, leaving out casts that missed the player last time
+	/// without hitting two others. Used in place of the plain check when casts that missed him are skipped.
+	/// </summary>
 	private static bool IsAnyHostileCastingAreaForMyDefense()
 	{
 		var casters = AreaCasters;
@@ -322,6 +338,11 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static bool LargeAreaToMitigate => LargeAreaCast(Service.Config.SkipMitigationForSmallAreaCasts);
 
+	/// <summary>
+	/// True in combat when a listed area cast, interruptible or not, reaches the party within the last GCD before it
+	/// lands and is expected to take at least a large barrier's share of HP. Records the announced damage; sparesGazes
+	/// leaves out gazes.
+	/// </summary>
 	private static bool LargeAreaCast(bool sparesGazes)
 	{
 		if (!InCombat)
@@ -448,6 +469,10 @@ internal static partial class DataCenter
 		}
 	}
 
+	/// <summary>
+	/// True while any enemy, untargetable helpers included, casts a listed area hit in its window that reaches the
+	/// party and is worth mitigating.
+	/// </summary>
 	private static bool IsAnyHostileCastingArea()
 	{
 		var casters = AreaCasters;
@@ -466,6 +491,10 @@ internal static partial class DataCenter
 		return false;
 	}
 
+	/// <summary>
+	/// True while any enemy casts a tankbuster in its window: a listed one, or for a targetable enemy also any cast at
+	/// its own target. Untargetable helpers count only with a listed one.
+	/// </summary>
 	private static bool IsAnyHostileCastingTank()
 	{
 		// The helpers too (A303): a tankbuster resolved by an untargetable helper is cast at the tank by it. For a
@@ -508,6 +537,10 @@ internal static partial class DataCenter
 		InCombat && Player.Object != null
 		&& (IsTankbusterVfxOnPlayer() || (AllHostileTargets != null && IsAnyHostileCastingListedTankBusterAtMe()));
 
+	/// <summary>
+	/// True while an enemy, helpers included, casts an action from the tankbuster list at the player in its window.
+	/// False without a player.
+	/// </summary>
 	private static bool IsAnyHostileCastingListedTankBusterAtMe()
 	{
 		// Over the helpers too (A303).

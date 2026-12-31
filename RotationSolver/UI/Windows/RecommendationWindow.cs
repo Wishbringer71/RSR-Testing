@@ -112,6 +112,9 @@ internal abstract class RecommendationWindow : Window
 		}
 	}
 
+	/// <summary>
+	/// Pushes the compact theme and sets size, position, limits and column count from what the last frame measured.
+	/// </summary>
 	public override void PreDraw()
 	{
 		_theme = M3Style.Push(M3Density.Tight);
@@ -119,6 +122,7 @@ internal abstract class RecommendationWindow : Window
 		Fit();
 	}
 
+	/// <summary>Pops the theme pushed by PreDraw.</summary>
 	public override void PostDraw()
 	{
 		base.PostDraw();
@@ -126,6 +130,11 @@ internal abstract class RecommendationWindow : Window
 		_theme = default;
 	}
 
+	/// <summary>
+	/// Draws the window's content in a scrolling body with the footer below it, and measures the needed height and
+	/// widths and the window's place, from which the next frame derives its size and columns. Derived windows fill
+	/// DrawContent instead.
+	/// </summary>
 	public sealed override void Draw()
 	{
 		_minWidth = 0f;
@@ -560,6 +569,10 @@ internal abstract class RecommendationWindow : Window
 	/// <summary>A list of the window (A816): <see cref="Item"/> before each item moves to the next column where due.</summary>
 	protected readonly struct ListScope(RecommendationWindow window, bool tabled) : IDisposable
 	{
+		/// <summary>
+		/// Moves to the next column when the item with this index starts one; must be called before each item. Does
+		/// nothing for the first item or in a list drawn without columns.
+		/// </summary>
 		public void Item(int index)
 		{
 			if (tabled && index > 0 && index % window._listPerColumn == 0)
@@ -576,6 +589,9 @@ internal abstract class RecommendationWindow : Window
 	/// <summary>A card of the window; closing it closes the card and ends its spacing.</summary>
 	protected readonly struct SectionScope(M3Card.Scope card, RecommendationWindow window) : IDisposable
 	{
+		/// <summary>
+		/// Closes the card and ends its spacing state in the window, so later content is laid out as outside a card.
+		/// </summary>
 		public void Dispose()
 		{
 			card.Dispose();

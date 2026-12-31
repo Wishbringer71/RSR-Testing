@@ -14,6 +14,7 @@ public partial class BeastmasterRotation
 	/// <summary>A familiar: its English name in the log, the client's in a window once a screen showed it.</summary>
 	private static Phrase PetWords(BeastmasterPet pet) => Phrase.Named(pet.ToString(), FamiliarName(pet));
 
+	/// <summary>Returns the localized names of the familiars joined by commas.</summary>
 	private static Phrase PetWords(IEnumerable<BeastmasterPet> pets)
 	{
 		var words = new List<Phrase>();
@@ -27,6 +28,9 @@ public partial class BeastmasterRotation
 
 	private static Phrase KinWords(BeastmasterKinType kin) => Phrase.Named(kin.ToString(), Loc.Name(kin));
 
+	/// <summary>
+	/// Returns the localized name of the Crucible goal; anything but Level and Score reads as Safe win.
+	/// </summary>
 	private static Phrase GoalWords(CrucibleGoal goal) => Phrase.Named(goal.ToString(), goal switch
 	{
 		CrucibleGoal.Level => Loc.Text("Level"),

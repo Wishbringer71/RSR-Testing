@@ -144,6 +144,10 @@ public partial class CustomRotation
 			&& AreaCombo(out var area) && Strikes(area as IBaseAction, enemy);
 	}
 
+	/// <summary>
+	/// Returns whether this action would hit the enemy, as its target or among its affected targets; false without an
+	/// action.
+	/// </summary>
 	private static bool Strikes(IBaseAction? action, IBattleChara enemy)
 	{
 		if (action == null)

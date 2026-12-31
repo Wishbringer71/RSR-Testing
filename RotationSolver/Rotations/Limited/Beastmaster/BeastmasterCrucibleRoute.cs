@@ -521,6 +521,7 @@ public partial class BeastmasterRotation
 		}
 	}
 
+	/// <summary>Empties the route recommendation of the Crucible map with its reason and its basis.</summary>
 	private static void ClearRouteHint()
 	{
 		CrucibleRouteHint = [];
@@ -528,6 +529,10 @@ public partial class BeastmasterRotation
 		CrucibleRouteBasis = Phrase.None;
 	}
 
+	/// <summary>
+	/// Returns the localized word for the side a path turns to: left for a positive turn, right for a negative one,
+	/// straight on for 0, and an empty phrase when the turn is unknown.
+	/// </summary>
 	private static Phrase SideName(float? turn, bool heading) => turn switch
 	{
 		null => Phrase.None,
@@ -536,10 +541,17 @@ public partial class BeastmasterRotation
 		_ => heading ? Loc.Say("Straight on") : Loc.Say("straight on"),
 	};
 
+	/// <summary>
+	/// Returns the localized name of a board space; for a random space also the kinds it may turn into, separated by
+	/// slashes.
+	/// </summary>
 	private static Phrase FieldName(CrucibleRoute.Node node) => node.Kind == Space.Random
 		? Loc.Say($"random ({Phrase.Join(" / ", node.Options.ConvertAll(static o => FieldName(o.Kind)))})")
 		: FieldName(node.Kind);
 
+	/// <summary>
+	/// Returns the localized name of a kind of board space, or the enum name in lower case for a kind without one.
+	/// </summary>
 	private static Phrase FieldName(Space kind) => kind switch
 	{
 		Space.Start => Loc.Say("start"),

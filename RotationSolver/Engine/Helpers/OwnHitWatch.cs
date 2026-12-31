@@ -176,6 +176,10 @@ internal static class OwnHitWatch
 	private static readonly Dictionary<uint, (double Damage, int Count)> _unstated = [];
 	private static (int Level, uint Territory) _unstatedAt;
 
+	/// <summary>
+	/// Adds the damage of an own hit whose effect text states no potency to a sum and count per action; starts over
+	/// when the synced level or the area has changed.
+	/// </summary>
 	private static void NoteUnstated(uint actionId, uint amount)
 	{
 		var at = (DataCenter.PlayerSyncedLevel(), DataCenter.TerritoryID);

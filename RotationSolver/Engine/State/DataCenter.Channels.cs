@@ -131,6 +131,11 @@ internal static partial class DataCenter
 
 	private static readonly DateTime[] _channelSeen = new DateTime[KeptChannels.Length];
 
+	/// <summary>
+	/// True while a channel runs that another action would end and that is still of use: the player stands still and,
+	/// for the cone channels, an enemy stands in the cone. Also tracks when each one began and traces its end,
+	/// Improvisation only for the trace.
+	/// </summary>
 	private static bool ReadKeptChannel()
 	{
 		var now = DateTime.UtcNow;

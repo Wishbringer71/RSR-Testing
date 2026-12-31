@@ -426,6 +426,7 @@ public partial class CustomRotation
 		}
 	}
 
+	/// <summary>Returns a copy of the list without the candidate at this index.</summary>
 	private static List<PlanCandidate> Without(List<PlanCandidate> candidates, int index)
 	{
 		List<PlanCandidate> rest = [];
@@ -625,6 +626,10 @@ public partial class CustomRotation
 		return false;
 	}
 
+	/// <summary>
+	/// Returns whether the bundle holds a mitigation that another rule keeps back for something else. Each bit of the
+	/// mask stands for one candidate.
+	/// </summary>
 	private static bool HasReserved(List<PlanCandidate> candidates, int mask)
 	{
 		for (var i = 0; i < candidates.Count; i++)
@@ -638,6 +643,9 @@ public partial class CustomRotation
 		return false;
 	}
 
+	/// <summary>
+	/// Returns whether the bundle holds a mitigation marked as refused. Each bit of the mask stands for one candidate.
+	/// </summary>
 	private static bool HasRefused(List<PlanCandidate> candidates, int mask)
 	{
 		for (var i = 0; i < candidates.Count; i++)
@@ -651,6 +659,7 @@ public partial class CustomRotation
 		return false;
 	}
 
+	/// <summary>Makes this the current tankbuster plan and writes it to the trace.</summary>
 	private static void SetPlan(TankbusterPlan plan)
 	{
 		_tankbusterPlan = plan;
@@ -795,6 +804,10 @@ public partial class CustomRotation
 					&& TankbusterForecast.LongestCopy(carrier, statuses, false) >= cast.Horizon)));
 	}
 
+	/// <summary>
+	/// Returns the share of maximum health a hit still takes under the chosen bundle: reduced by its mitigations, then
+	/// by its barriers, never below 0. Also gives the bundle's cost and size.
+	/// </summary>
 	private static float After(float predicted, List<PlanCandidate> candidates, int mask, out float cost, out int count)
 	{
 		var share = predicted;
@@ -817,6 +830,7 @@ public partial class CustomRotation
 		return Math.Max(0f, share - barriers);
 	}
 
+	/// <summary>Returns the actions of the chosen bundle; each bit of the mask stands for one candidate.</summary>
 	private static IBaseAction[] Pick(List<PlanCandidate> candidates, int mask)
 	{
 		List<IBaseAction> picked = [];
@@ -860,6 +874,10 @@ public partial class CustomRotation
 		return InvulnerabilityCovers(cast, InvulnerabilityHorizon(cast, DataCenter.DefaultGCDTotal), windowCounts);
 	}
 
+	/// <summary>
+	/// Returns whether an invulnerability protects the player for the given number of seconds, by its status or by a
+	/// use whose status has not shown yet.
+	/// </summary>
 	private bool InvulnerabilityCovers(TankbusterForecast.Cast cast, float horizon, bool windowCounts)
 	{
 		var invulnerability = Invulnerability;
@@ -897,6 +915,10 @@ public partial class CustomRotation
 		};
 	}
 
+	/// <summary>
+	/// Writes to the trace, once per tankbuster, that Living Dead or Holmgang stands but its aftermath is not secured,
+	/// so the plan mitigates as well. Does nothing when there is no risk.
+	/// </summary>
 	private static void TraceFallAvoided(TankbusterForecast.Cast cast, string risk)
 	{
 		if (risk.Length == 0 || _fallAvoidedTraced == cast.Serial)
@@ -1009,6 +1031,9 @@ public partial class CustomRotation
 				+ $" with the invulnerability line at {HealthForDyingTanks:P0}"));
 	}
 
+	/// <summary>
+	/// Joins the names of the actions with a plus sign for the trace; "nothing left" when there are none.
+	/// </summary>
 	private static string Names(IBaseAction[] actions)
 	{
 		List<string> names = [];

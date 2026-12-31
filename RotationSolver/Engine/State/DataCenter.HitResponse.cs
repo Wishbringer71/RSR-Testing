@@ -87,6 +87,10 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static float SingleDefenseOpenFor => _singleDefenseOpenFor.Value;
 
+	/// <summary>
+	/// Returns the seconds until the open area defence closes for the earliest announced hit; 0 when that time is
+	/// unknown, for a marker or a command, and float.MaxValue while the defence is not open.
+	/// </summary>
 	private static float FindAreaDefenseOpenFor()
 	{
 		if (!MergedStatus.HasFlag(AutoStatus.DefenseArea))
@@ -116,6 +120,11 @@ internal static partial class DataCenter
 		return open == float.MaxValue ? 0f : open;
 	}
 
+	/// <summary>
+	/// Returns the seconds until the open single-target defence closes for the earliest announced tankbuster; 0 for a
+	/// marker, a command or an unknown reason. float.MaxValue while it is closed or stands open only for a pull or
+	/// because no healer lives.
+	/// </summary>
 	private static float FindSingleDefenseOpenFor()
 	{
 		if (!MergedStatus.HasFlag(AutoStatus.DefenseSingle))
@@ -589,6 +598,10 @@ internal static partial class DataCenter
 		return killed;
 	}
 
+	/// <summary>
+	/// True when the running last-resort calculation has already counted a hit of this enemy action; the list it reads
+	/// is emptied at the start of each calculation.
+	/// </summary>
 	private static bool ReliedOnBefore(uint actionId)
 	{
 		foreach (var (action, _) in _lastResortRelied)

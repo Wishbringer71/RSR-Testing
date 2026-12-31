@@ -81,6 +81,10 @@ internal static partial class GazeWatch
 	// A786: a cast gaze whose bar ended: the server resolves it about 0.3 s later, so it stays due until its packet.
 	private readonly record struct Landing(Gazer Gazer, DateTime Ended);
 
+	/// <summary>
+	/// What the English game sheets say about gazes: the names of normal and inverted gaze casts, the statuses on the
+	/// player that name an enemy to look at or away from, and the statuses that make a party member an eye.
+	/// </summary>
 	private sealed class Texts
 	{
 		public required HashSet<string> GazeNames { get; init; }
@@ -141,12 +145,24 @@ internal static partial class GazeWatch
 	private static volatile Texts? _texts;
 	private static int _textsRequested;
 
+	/// <summary>
+	/// Matches a status text that punishes looking at a named enemy when the effect expires - a normal gaze - and
+	/// captures the enemy's name.
+	/// </summary>
 	[GeneratedRegex(@"if (?:gazing at|looking at|facing) (?<name>.+?) when this effect expires", RegexOptions.IgnoreCase)]
 	private static partial Regex LookAtText();
 
+	/// <summary>
+	/// Matches a status text that punishes looking away from a named enemy when the effect expires - an inverted gaze -
+	/// and captures the enemy's name.
+	/// </summary>
 	[GeneratedRegex(@"if (?:looking|turning|facing) away from (?<name>.+?) when this effect expires", RegexOptions.IgnoreCase)]
 	private static partial Regex LookAwayText();
 
+	/// <summary>
+	/// Matches the text of a status that makes its bearer send out a petrifying attack in all directions, so the bearer
+	/// is an eye.
+	/// </summary>
 	[GeneratedRegex(@"petrifying attack in all directions", RegexOptions.IgnoreCase)]
 	private static partial Regex MemberEyeText();
 
@@ -860,6 +876,9 @@ internal static partial class GazeWatch
 			&& (!_distrusted.TryGetValue(LearnKey(Origin.Cast, actionId), out var holdOnly) || holdOnly);
 	}
 
+	/// <summary>
+	/// Returns the action's name in the client's language, kept per id; empty when the sheet has no such row.
+	/// </summary>
 	private static string ActionName(uint actionId)
 	{
 		if (!_actionNames.TryGetValue(actionId, out var name))
@@ -907,6 +926,10 @@ internal static partial class GazeWatch
 		return true;
 	}
 
+	/// <summary>
+	/// Returns the trace text on where a gaze comes from: a cast, a status on the player, a status on a party member or
+	/// a head marker. The name stays empty when the figure is gone.
+	/// </summary>
 	private static string Describe(Gazer gazer) => gazer.From switch
 	{
 		Origin.Cast => $"#{gazer.Id} of {Live(gazer.Who)?.Name}",
@@ -988,6 +1011,10 @@ internal static partial class GazeWatch
 
 	// The middle of the widest safe stretch within <half> around <center>, against the gazes landing within <maxLeft>;
 	// null when the stretch holds none. Arcs are laid out around <center> + π, so the stretch never wraps.
+	/// <summary>
+	/// Returns the rotation in radians at the middle of the widest safe stretch within the half width around the
+	/// centre, against every gaze that lands within the given seconds; null when no safe rotation lies there.
+	/// </summary>
 	private static float? SafeNear(IBattleChara player, float center, float half, float maxLeft)
 	{
 		var gazeHalf = float.DegreesToRadians(DangerHalfAngleDegrees);
@@ -1079,6 +1106,10 @@ internal static partial class GazeWatch
 		return true;
 	}
 
+	/// <summary>
+	/// True when a player facing this rotation is safe from every gaze that lands within the given seconds, movement
+	/// margin included.
+	/// </summary>
 	private static bool SafeFor(float rotation, IBattleChara player, float lead)
 	{
 		foreach (var gazer in _gazers)
@@ -1277,6 +1308,10 @@ internal static partial class GazeWatch
 		_movedTick = now;
 	}
 
+	/// <summary>
+	/// Adds each enemy cast that is a gaze and reaches the player to this frame's gazes, with its eye at the cast's
+	/// place if ground-targeted, else at the caster. Also notes when the bar of every enemy cast ends, gaze or not.
+	/// </summary>
 	private static void AddCasts()
 	{
 		var at = DateTime.UtcNow;
@@ -1344,6 +1379,10 @@ internal static partial class GazeWatch
 		}
 	}
 
+	/// <summary>
+	/// True when the sheet marks the action as targeting a place on the ground, kept per id; false for an unknown
+	/// action.
+	/// </summary>
 	private static bool AreaTargeted(uint actionId)
 	{
 		if (!_areaTargeted.TryGetValue(actionId, out var area))
@@ -1428,6 +1467,11 @@ internal static partial class GazeWatch
 			: 0f;
 	}
 
+	/// <summary>
+	/// Adds the gazes of the look and no-look markers on the player: matches each marker to the largest enemies whose
+	/// cast ends with it, keeps those as its eyes and drops markers past their time. A marker without a matching cast
+	/// adds none and is traced once.
+	/// </summary>
 	private static void AddMarkers(float lead)
 	{
 		var now = DateTime.UtcNow;
@@ -1541,6 +1585,9 @@ internal static partial class GazeWatch
 	// Invariante").
 	private static IBattleChara? Live(ulong id) => id == 0 ? null : Svc.Objects.SearchById(id) as IBattleChara;
 
+	/// <summary>
+	/// Returns the names of the given figures with the action id each is casting, separated by commas, for the trace.
+	/// </summary>
 	private static string EyeNames(List<IBattleChara> eyes)
 	{
 		var text = new System.Text.StringBuilder();
@@ -1552,6 +1599,10 @@ internal static partial class GazeWatch
 		return text.ToString();
 	}
 
+	/// <summary>
+	/// Finds the living enemy-side figure with this English name, ignoring case, that is nearest to the player; null
+	/// when none is there.
+	/// </summary>
 	private static IBattleChara? NearestNamed(IBattleChara player, string englishName)
 	{
 		IBattleChara? nearest = null;
@@ -1575,6 +1626,9 @@ internal static partial class GazeWatch
 		return nearest;
 	}
 
+	/// <summary>
+	/// Returns the English singular name of an enemy name id, kept per id; empty when the sheet has no such row.
+	/// </summary>
 	private static string EnglishName(uint nameId)
 	{
 		if (!_englishNames.TryGetValue(nameId, out var name))
@@ -1640,6 +1694,10 @@ internal static partial class GazeWatch
 		return kind;
 	}
 
+	/// <summary>
+	/// Returns the gaze texts read from the sheets, or null until they are there: the first call starts reading them in
+	/// the background, and a failed read is only logged here.
+	/// </summary>
 	private static Texts? Texts_()
 	{
 		if (_texts == null && Interlocked.Exchange(ref _textsRequested, 1) == 0)
@@ -1661,6 +1719,10 @@ internal static partial class GazeWatch
 		return _texts;
 	}
 
+	/// <summary>
+	/// Reads the names of gaze casts and the statuses about looking from the English sheets. A name that both a normal
+	/// and an inverted gaze carry is kept in neither name set, only in the list of all inverted names.
+	/// </summary>
 	private static Texts ReadTexts()
 	{
 		var actions = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(ClientLanguage.English)!;

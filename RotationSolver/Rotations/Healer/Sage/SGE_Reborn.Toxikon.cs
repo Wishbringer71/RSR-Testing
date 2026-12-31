@@ -35,6 +35,7 @@ public sealed partial class SGE_Reborn : SageRotation
 	private static int TargetsHit(IBaseAction action) =>
 		action.Target.AffectedTargets is { Length: > 0 } hit ? hit.Length : 1;
 
+	/// <summary>Counts the party members who carry an Eukrasian Diagnosis barrier from the player.</summary>
 	private static int OwnBarriers()
 	{
 		var standing = 0;

@@ -122,6 +122,10 @@ internal static partial class CrucibleBoard
 
 	// A1062: a run that ends without its final fight's end on the board - the player fell or left - written as lost, once;
 	// nothing without a use.
+	/// <summary>
+	/// Writes the current Crucible run as lost if it has entries and was not written yet; called when a run ends
+	/// without its final fight having ended.
+	/// </summary>
 	private static void CloseRunRecord()
 	{
 		if (_runRecordedRun != _run && _runEntries.Count > 0)

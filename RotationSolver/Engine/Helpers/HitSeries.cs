@@ -21,6 +21,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static class HitSeries
 {
+	/// <summary>
+	/// A run of hits of one enemy action on the player that is still going on: start, counted hits, longest gap and
+	/// total damage as an unmitigated share of his maximum HP.
+	/// </summary>
 	private sealed class Series
 	{
 		public DateTime First;
@@ -167,6 +171,10 @@ internal static class HitSeries
 		}
 	}
 
+	/// <summary>
+	/// Stores a finished series - hits, longest gap and damage share - in the learned figures and traces it; one that
+	/// was cut short only counts as an unclean reading. A single hit or a series without damage is dropped.
+	/// </summary>
 	private static void Close(uint actionId, Series series)
 	{
 		if (series.Counted > 1 && series.Share > 0f)

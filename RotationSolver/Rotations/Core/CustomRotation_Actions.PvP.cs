@@ -150,6 +150,10 @@ public partial class CustomRotation
 		return PurifyPvP.CanUse(out act);
 	}
 
+	/// <summary>
+	/// Returns whether Bind keeps the player from a move they asked for: the commanded next action, or what the
+	/// rotation would use for a commanded move forward or back, is barred while bound by its own tooltip.
+	/// </summary>
 	private bool CommandedMoveBarredByBind()
 	{
 		if (DataCenter.CommandNextAction is IBaseAction pressed && ActionTooltip.IsBarredWhileBound(pressed.AdjustedID))

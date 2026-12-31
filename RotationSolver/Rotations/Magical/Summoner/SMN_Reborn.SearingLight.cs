@@ -118,7 +118,7 @@ public sealed partial class SMN_Reborn
 	private DateTime _searingUpSince = DateTime.MinValue;
 	private string _searingLine = string.Empty;
 
-	/// <inheritdoc/>
+	/// <summary>Runs the base's update and then writes the player's own uses of Searing Light to the trace.</summary>
 	protected override void UpdateInfo()
 	{
 		base.UpdateInfo();

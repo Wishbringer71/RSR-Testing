@@ -74,6 +74,11 @@ public sealed partial class BST_Reborn
 	private byte _awayHorn;
 	private DateTime _awaySentAt;
 
+	/// <summary>
+	/// Sends the active familiar away with the Away pet command out of combat, so a horn can call one with One with
+	/// Nature or, before Battlehorn Mastery, a healing one before a boss. Checks within a GCD that it left and stops
+	/// for the session if not.
+	/// </summary>
 	private void RetreatBeforeNextFight()
 	{
 		if (InCombat)
@@ -345,6 +350,11 @@ public sealed partial class BST_Reborn
 	// Trick does not heal, and another of yours has one that does. Once between two fights.
 	private bool _awayForHealer;
 
+	/// <summary>
+	/// True when the next enemy is a boss, the current familiar's Trick does not heal and an unlocked familiar has one
+	/// that does. Needs horn changes between fights to be on and Trick learned; false after such a retreat until combat
+	/// starts.
+	/// </summary>
 	private bool GivesWayToHealer()
 	{
 		if (_awayForHealer || !HornsBetweenFights || NextEnemy() is not { } next || !next.IsBossFromIcon()

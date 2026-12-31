@@ -227,6 +227,7 @@ internal static class DowntimeHold
 		return since >= 0f && since <= DataCenter.DefaultGCDTotal && NearlyReady(held.Action);
 	}
 
+	/// <summary>Counts the living party members other than the player.</summary>
 	private static int OtherLivingMembers()
 	{
 		var others = 0;
@@ -330,6 +331,10 @@ internal static class DowntimeHold
 		return sum;
 	}
 
+	/// <summary>
+	/// Counts how often an action is used from its first use until the target falls, one recast apart; a use due during
+	/// the downtime waits for its end. All times in seconds from now.
+	/// </summary>
 	private static int Uses(float use, float start, float end, float fall, float recast)
 	{
 		var uses = 0;
@@ -346,6 +351,10 @@ internal static class DowntimeHold
 		return at >= start && at < end ? end : at;
 	}
 
+	/// <summary>
+	/// Returns the seconds of a span that can hit the target: from now on, before it falls and without the part inside
+	/// the downtime; 0 when nothing is left.
+	/// </summary>
 	private static float OnTarget(float from, float to, float start, float end, float fall)
 	{
 		from = Math.Max(from, 0f);

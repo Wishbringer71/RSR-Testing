@@ -1,0 +1,72 @@
+{"k":"BeirutaPCT.AdjustForStarryEntry(IAction)","c":"44e84673dce7","x":"Swaps the chosen GCD when it would block Starry Muse: a subtractive spell for Holy, a too long cast for a white combo spell that leaves room, else Holy. Returns the action unchanged when Starry Muse is not due or nothing fits.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.BurstPrepLeadTime","c":"ed9c21f13b13","x":"Returns the seconds needed to use up the hammers and repaint before a burst: remaining stacks, missing motifs including the weapon, and a two-GCD margin.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.Can112Start","c":"25a57cecfe98","x":"True when the 112 sequence may start: setting and burst on, Starry Muse far away, a fresh Subtractive Palette on a single target, not used within two minutes, and enough filler to outlast the combo buff.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.CountDownAction(float)","c":"2920f40bdf9e","x":"Returns Rainbow Drip timed to the pull, Fire in Red below level 92, or opener Starry Muse. Null for short countdowns started by others while that setting is on, else the base action.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.Estimate112FillerSeconds()","c":"68e157d23827","x":"Estimates the seconds of GCDs outside the combo that hammers, paintings, Comet and the allowed Holy can fill. Counts one extra Living Muse when it is already at full charges.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.FillerCombo","c":"94e6723a3bd9","x":"Holds the basic combo spells in order of preference: area versions before single target, and within each the subtractive before the normal colours. Built once on first use.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.HasCheaperMovementOption","c":"5cc394873eca","x":"True when something other than a swiftcast motif can cover movement: hammers not reserved for burst, Rainbow Bright, Starstruck, or Comet or Holy without touching the paint reserve.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.HasHealerGroundMit","c":"0af48d3774ba","x":"True while the player stands under a Sage's Kerachole or a Scholar's Sacred Soil from anyone.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.HoldPaletteForStarry","c":"af039d92e277","x":"True when Subtractive Palette should wait because Starry Muse comes up within the time of three subtractive spells plus the motifs still to paint.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.InLongRecastWeaveWindow","c":"71c2efe2f022","x":"True during the extra weave time after a GCD with a recast longer than normal, until the point at which a standard GCD would send the next action. False out of combat.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.IsMovementPreferredNextGCD(IAction)","c":"9f63343b144f","x":"True when the next GCD is Holy, Comet, a hammer, Star Prism or Rainbow Drip, for which Swiftcast for movement would be wasted. False for null.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.LeavesWeaveSlotFor(IBaseAction, float)","c":"eb749a7d6370","x":"True when, after the given GCD, Starry Muse (ready in the given seconds) still fits before the next one, counting the spell's cast time unless it would be instant.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.MotifReadyForSwift(Func<bool>)","c":"16b14c99783a","x":"Runs the given motif check with the stand-still requirement switched off, as if Swiftcast were up, and returns its result.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.MotifsToPaintBeforeStarry","c":"f63966f2fa1e","x":"Returns how many motifs (0 to 3) still have to be painted before Starry Muse: landscape, weapon unless hammers are up, and creature only if a Living Muse charge will be ready by then.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.NeedsStrikingMovementRescue(IAction)","c":"a7ac6483383c","x":"True when Striking Muse should be used for instant hammers on the move: sustained movement, no hammers or Swiftcast up, next GCD not Holy or Comet, and neither the charge nor the hammers are needed for the coming burst.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.PottedCreatureMotifWanted","c":"6d63d1f6ffe3","x":"True when the creature motif should be painted under a potion outside burst: past the opener, no creature drawn, and a Living Muse charge ready by the time the painting is done.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.PreserveStrikingForStarry","c":"5b8c36832174","x":"True when the only Striking Muse charge must be kept because the next one would return too late for the coming Starry Muse. Never true where Striking Muse has a single charge at most.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.RainbowDripFinisherDue","c":"d0952440f37c","x":"True when the finisher setting is on and the hostile target is a boss whose estimated time to kill is under about two seconds. False without an estimate.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.RainbowDripSwiftPending","c":"a971c8357f75","x":"True when Swiftcast must come before a Rainbow Drip in combat, because the player queued one with the always-Swiftcast setting or the boss finisher is due. False with Rainbow Bright or Swiftcast already up.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.ShouldDumpHammers","c":"e3592c86b342","x":"True when hammers should be spent outside Starry Muse: under a potion unless reserved, before their time or the next Striking Muse charge is lost, or when they cannot last to the coming burst.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.ShouldHoldGcdForStarry()","c":"08d60e76fef8","x":"True when no GCD should be sent so that Starry Muse can go first: it is ready or nearly so and the GCD is about to roll. Gives up after about a second of idling, tracked in a field.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.ShouldSpendBlackForPalette","c":"234c6632def5","x":"True when Comet should be cast to clear Monochrome Tones so that Subtractive Palette can be used: enough gauge, outside Starry Muse, and near a burst only when the gauge would overflow.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.ShouldSwiftcastForMovement(IAction)","c":"e18b2de1c227","x":"True when Swiftcast should go on a motif while moving: outside Starry Muse, a motif is needed, and the next GCD does not already cover the movement. Last resort also requires that no cheaper option exists.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.ShouldUseStrikingOutsideBurst(IAction)","c":"92110660f5b0","x":"True when Striking Muse should go without waiting for a burst: charges about to cap outside Starry Muse, filler needed in the 112 sequence, or instant hammers needed while moving.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.SwiftcastReadyForMovement","c":"2634e2653573","x":"True when Swiftcast is enabled for movement, off cooldown and not already up, and the player has been moving long enough.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.TimeToChargeCap(IBaseAction, int)","c":"edc7dbae3975","x":"Returns the seconds until the muse has the given number of charges, 0 when it already has them.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.TrackCountdown()","c":"9255d81fe8b6","x":"Reads the game's countdown window, keeps the length it started with, and marks it as short and foreign when it was started by someone else with about five seconds or less. Resets when no countdown runs.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.TrackStarryBursts()","c":"7dabe62b768e","x":"Counts how many times Starry Muse has come up in this fight, read by the potion timing; resets out of combat.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.TryOpenerStarry(float, out IAction?)","c":"3933907d45a0","x":"Offers Starry Muse on the player in the last moments of the countdown if the zero-second opener is chosen and burst is on. On success stamps its use and starts the opener weave hold.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.UpdateInfo()","c":"e58b47da1a3b","x":"Runs the per-update tracking of Starry Muse bursts and of the countdown, then the base update.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaPCT.WeaponMotifWanted","c":"5275bc54a07b","x":"True when the hammer motif is worth painting: Steel Muse has or will have a charge when the cast ends, or Starry Muse is within the burst preparation window.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"PCT_Reborn.CountDownAction(float)","c":"f79aac5a565f","t":"6de7a6ef02d3","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PCT_Reborn.CreaturesWaitForStarry","c":"5ee0040a1796","t":"614020c0fa39","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation","c":"9bd63b86f140","x":"Base of the Pictomancer rotations: exposes paint, palette, canvas and creature flags, own statuses and button replacements, and sets the use conditions of the Pictomancer actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"PictomancerRotation.CanvasFlags","c":"f47e424c1b01","t":"7b2deb3be380","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.CreatureFlags","c":"6a90396f4988","t":"8aff296f3863","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.CreatureMotifDrawn","c":"a2785fc67558","t":"43a03cfc7e5e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.DisplayBaseStatus()","c":"8b3643233791","x":"Draws the Pictomancer gauge, motif and muse flags, statuses and stacks, and which button replacements are active, as ImGui text.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"PictomancerRotation.HammerStacks","c":"b2a95c991de7","t":"d91b6f2a6d6f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasAetherhues","c":"50220d326c0e","t":"966881366312","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasAetherhues2","c":"3e6f376437c9","t":"18be46ee3808","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasHammerTime","c":"d9ec618645d6","t":"912fbc761492","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasHyperphantasia","c":"f213ea9a636c","t":"22fd6e1e6576","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasMonochromeTones","c":"bcf93a2175a5","t":"365ca483839c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasRainbowBright","c":"fd20ca4d54e3","t":"81fa7f82eab5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasStarryMuse","c":"85395758049d","t":"aee1dba69fe7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasStarstruck","c":"6458446424ba","t":"81fa7f82eab5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasSubtractivePalette","c":"6fe71d302f67","t":"b92af4a12b51","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HasSubtractiveSpectrum","c":"6f765128561c","t":"ff1993e36536","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.HolyHealsPvP","c":"05c15712490b","t":"64f7ed56965f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.IsClawMotifReady","c":"fab9907e7968","t":"60c940cd20d2","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.IsClawMuseReady","c":"78e04ca044f0","t":"a15ca21eec88","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.IsHammerMuseReady","c":"f00beeef331b","t":"c16c40e19f4c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.IsMawMotifReady","c":"745e9986b169","t":"d32629989b91","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.IsMawMuseReady","c":"8cfa0635af42","t":"a903f7638a40","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.IsPomMotifReady","c":"295400e1f1de","t":"49845ee01ebc","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.IsPomMuseReady","c":"c88ea42b1215","t":"329afa2ccb9c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.IsStarryMuseReady","c":"6d5395647900","t":"131d5963c555","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.IsWingMotifReady","c":"5b8b17034577","t":"63915e0cb71e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.IsWingMuseReady","c":"81e4fc0625b3","t":"98fc6ce4fdba","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.LandscapeMotifDrawn","c":"3197ada8c244","t":"dcd129ebe954","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.Level100","c":"7fbf2a6c93e7","t":"cee362a176e0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.MadeenPortraitReady","c":"5889c8814f9b","t":"cff26460978f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.MaxStrikingMuse","c":"7693c9aede56","t":"1813ec55c567","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.MooglePortraitReady","c":"58bf1978ec66","t":"3a372668dee2","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.OtherMemberAttackedPvP","c":"24423c42c5ed","t":"7308940294d1","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.Paint","c":"cc3d738b5566","t":"daa9f36cfba4","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.PaletteGauge","c":"62d7d13f1e45","t":"76dd78a79576","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.PaletteWantedPvP","c":"afe53e4d0905","t":"044934f765b8","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.SubtractiveStacks","c":"6638e90a461e","t":"2d239c0ee117","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.TemperaCoatEndsPvP","c":"fa05f6daf291","t":"cd0b80cd2509","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PictomancerRotation.WeaponMotifDrawn","c":"075a967971f0","t":"2d66a0894897","w":"-","s":"2026-12-31T18:21Z","v":[]}

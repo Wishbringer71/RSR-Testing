@@ -64,6 +64,11 @@ dotnet run .github/tools/levelgates/LevelGates.cs RotationSolver/Rotations .gith
 	.github/tools/levelgates/known.json || [ -n "${RSR_TEXTS_MAY_LACK_TRANSLATION:-}" ]
 # The Beastmaster's TP plan against the rule it replaced (concept 01, "Die Rotation als Ganzes: Wohin die TP gehen").
 dotnet run .github/tools/tpplan/TPPlan.cs --self-test
+
+# Every function has a description that is no older than its code (concept 27). main takes upstream in first.
+dotnet run .github/tools/funcdocs/FuncDocs.cs --self-test
+python3 .github/scripts/audit/function_docs.py --self-test
+python3 .github/scripts/audit/function_docs.py check ${RSR_TEXTS_MAY_LACK_TRANSLATION:+--report}
 translations=",RS008"
 [ -n "${RSR_TEXTS_MAY_LACK_TRANSLATION:-}" ] && translations=""
 dotnet build -c Release RotationSolver/RotationSolver.csproj "-p:SolutionDir=$root/" -nologo -v q \

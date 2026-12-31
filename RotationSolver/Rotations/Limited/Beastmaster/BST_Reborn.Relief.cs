@@ -123,6 +123,7 @@ public sealed partial class BST_Reborn
 		}
 	}
 
+	/// <summary>True when any of the three battlehorns is ready and has a familiar assigned.</summary>
 	private static bool AnyHornReadyWithFamiliar()
 	{
 		foreach (var horn in ThreeHorns)

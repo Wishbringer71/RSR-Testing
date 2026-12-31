@@ -79,6 +79,10 @@ internal static class BMRZones_Reflection
 		}
 	}
 
+	/// <summary>
+	/// Looks up by reflection the BossMod fields and methods needed to read its forbidden zones and stores them.
+	/// Returns false when one the zone query needs is missing or has another type; BossMod's own clock is optional.
+	/// </summary>
 	private static bool Resolve(object plugin)
 	{
 		const BindingFlags Instance = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;

@@ -4,6 +4,10 @@ internal partial class OtherConfiguration
 {
 	internal static Task SaveLearnedActionSources() => SaveList(nameof(LearnedActionSources));
 
+	/// <summary>
+	/// Returns a copy of the enemy and area recorded for each learned action, taken under its lock, for a save off the
+	/// game thread.
+	/// </summary>
 	private static Dictionary<uint, LearnedSource> CopyLearnedActionSources()
 	{
 		lock (LearnedSourcesGate)

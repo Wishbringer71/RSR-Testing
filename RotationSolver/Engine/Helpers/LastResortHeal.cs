@@ -26,6 +26,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static class LastResortHeal
 {
+	/// <summary>
+	/// One occasion on which a last-resort heal was held back: the enemy action expected (0 when a cheaper heal was
+	/// trusted to cover the gap), when it lands, and the heal kept back. Scored after the landing.
+	/// </summary>
 	private readonly record struct Hold(uint ActionId, DateTime LandsAt, uint HealId);
 
 	private static readonly Dictionary<ulong, DateTime> _raiseWindowEnds = [];
@@ -197,6 +201,11 @@ internal static class LastResortHeal
 			+ $" {NameOf(actionId)} #{actionId} in {landsIn:F1} s measured survivable");
 	}
 
+	/// <summary>
+	/// Judges each held-back last-resort heal from its hit's landing until a GCD later: if the member is dead or near
+	/// death (after combat only dead counts), its action counts as underestimated, or the cheaper heal as failed cover,
+	/// for this area. Drops every judged hold.
+	/// </summary>
 	private static void ScoreHolds(DateTime now, IReadOnlyList<IBattleChara> party, bool ended)
 	{
 		if (_holds.Count == 0)

@@ -62,6 +62,10 @@ internal static class AbsorbedDamage
 		/// <summary>Calls <paramref name="reader"/> once the absorbed part is known; always, at the latest when the wait is over.</summary>
 		internal void Then(Action<Hit> reader) => _readers.Add(reader);
 
+		/// <summary>
+		/// Stores the absorbed part, given in percent of maximum HP and kept as a 0..1 share, with whether it is exact,
+		/// then calls every reader registered through Then.
+		/// </summary>
 		internal void Settle(int absorbed, bool exact)
 		{
 			Share = absorbed / 100f;
@@ -137,6 +141,10 @@ internal static class AbsorbedDamage
 		}
 	}
 
+	/// <summary>
+	/// Closes every open hit that has waited longer than the longest wait for a report, with the barrier loss seen so
+	/// far; it counts as exact only for a hit too small to move the displayed barrier.
+	/// </summary>
 	private static void Expire()
 	{
 		var now = Environment.TickCount64;
@@ -154,6 +162,11 @@ internal static class AbsorbedDamage
 		}
 	}
 
+	/// <summary>
+	/// Updates the barrier readings of one open hit and settles it once the game has applied it and its barrier has
+	/// moved, or once the member is gone or the wait is over. Returns whether the hit was settled and so removed from
+	/// the open list.
+	/// </summary>
 	private static bool TrySettle(Hit hit, int index)
 	{
 		if (!hit.Member.IsValid() || hit.Member.GameObjectId != hit.Id || Environment.TickCount64 - hit.Since > ReportedDamage.LongestWaitMs)
@@ -193,6 +206,10 @@ internal static class AbsorbedDamage
 		return true;
 	}
 
+	/// <summary>
+	/// Removes the hit from the open list, takes its absorbed percent (at least 0) off the starting barrier of every
+	/// other open hit on the same member and reports the result to the hit's readers.
+	/// </summary>
 	private static void Settle(Hit hit, int index, int absorbed, bool exact)
 	{
 		absorbed = Math.Max(0, absorbed);

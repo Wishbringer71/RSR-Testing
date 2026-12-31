@@ -232,6 +232,7 @@ internal static class MoveForecast
 		_wasMoving = moving;
 	}
 
+	/// <summary>Adds a measured value in seconds to the samples, traces it and returns the new median.</summary>
 	private static float Learn(List<float> samples, float value, string what)
 	{
 		samples.Add(value);
@@ -240,6 +241,10 @@ internal static class MoveForecast
 		return median;
 	}
 
+	/// <summary>
+	/// Returns the median of the samples without reordering the list; with an even count the mean of the middle two.
+	/// The list must not be empty.
+	/// </summary>
 	private static float Median(List<float> samples)
 	{
 		var sorted = samples.ToArray();

@@ -21,6 +21,11 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static partial class PvPDamageTaken
 {
+	/// <summary>
+	/// How a status changes the damage its bearer takes in PvP: share per stack (positive for more damage), most
+	/// stacks, whether only its caster's hits count, the granting action, whether it halves Guard, and its duration in
+	/// seconds.
+	/// </summary>
 	private readonly record struct Change(float PerStack, int MaxStacks, bool OwnOnly, uint ActionId, bool HalvesGuard, float Seconds);
 
 	// Where an action states what a status does; the first named place wins.
@@ -28,6 +33,10 @@ internal static partial class PvPDamageTaken
 
 	private const string EffectHeading = " Effect: ";
 
+	/// <summary>
+	/// What one action text says about a status: how reliable the place is where it stands, the stated percent, the
+	/// most stacks, the action and its whole text.
+	/// </summary>
 	private readonly record struct Grant(Place Place, float Percent, int MaxStacks, uint ActionId, string Text);
 
 	private static readonly Regex Increased = new(@"[Dd]amage taken (?:is|are) (?:also )?increased|damage taken are increased", RegexOptions.Compiled);
@@ -99,6 +108,10 @@ internal static partial class PvPDamageTaken
 		return factor > 0f ? target.GetEffectiveHp() / factor : float.MaxValue;
 	}
 
+	/// <summary>
+	/// Returns the PvP damage-taken table by status id, or null until it is read. The first call starts the reading in
+	/// the background; if that fails, it stays null for the session.
+	/// </summary>
 	private static Dictionary<uint, Change>? Changes()
 	{
 		if (_changes == null && Interlocked.Exchange(ref _requested, 1) == 0)
@@ -122,6 +135,11 @@ internal static partial class PvPDamageTaken
 		return Volatile.Read(ref _changes);
 	}
 
+	/// <summary>
+	/// Builds the PvP damage-taken table from the client's English action and status texts, joined by the status name;
+	/// statuses without a stated figure are left out. Also stores Guard's share and duration and the counter figures.
+	/// Empty when a sheet is missing.
+	/// </summary>
 	private static Dictionary<uint, Change> Read()
 	{
 		Dictionary<uint, Change> changes = [];
@@ -238,6 +256,9 @@ internal static partial class PvPDamageTaken
 		return actionName == status || actionName.EndsWith(": " + status, StringComparison.Ordinal);
 	}
 
+	/// <summary>
+	/// Returns the position of a part in the text from the given index on, or the text's length when it does not occur.
+	/// </summary>
 	private static int IndexOrEnd(string text, string part, int from)
 	{
 		var index = text.IndexOf(part, from, StringComparison.Ordinal);

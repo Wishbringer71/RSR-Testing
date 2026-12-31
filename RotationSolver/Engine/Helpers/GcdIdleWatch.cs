@@ -63,6 +63,10 @@ internal static class GcdIdleWatch
 		}
 	}
 
+	/// <summary>
+	/// Ends the current stretch without a GCD and forgets what was gathered; if it lasted longer than a GCD, a trace
+	/// line names its length, the GCDs chosen in it and those refused with their reasons.
+	/// </summary>
 	private static void Close()
 	{
 		if (_idle > DataCenter.DefaultGCDTotal && DataCenter.DefaultGCDTotal > 0f)

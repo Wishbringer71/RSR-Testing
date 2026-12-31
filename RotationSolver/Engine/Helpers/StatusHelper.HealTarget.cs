@@ -74,6 +74,10 @@ public static partial class StatusHelper
 		return TextHolds(_stopsRegeneration, (StatusID)statusId, NoRegenerationWording);
 	}
 
+	/// <summary>
+	/// True when the status' English effect text matches the wording and does not describe a sleep; false when the
+	/// sheet cannot be read. Answers are kept in the table given, failures included.
+	/// </summary>
 	private static bool TextHolds(System.Collections.Concurrent.ConcurrentDictionary<uint, bool> known, StatusID statusId,
 		System.Text.RegularExpressions.Regex wording)
 	{
@@ -248,6 +252,7 @@ public static partial class StatusHelper
 			&& !battleChara.WillStatusEnd(seconds, false, ImperviousStatus);
 	}
 
+	/// <summary>Returns the first list without the statuses of the second, in the same order.</summary>
 	private static StatusID[] Without(StatusID[] list, StatusID[] removed)
 	{
 		List<StatusID> kept = [];
@@ -299,7 +304,10 @@ public static partial class StatusHelper
 				|| !battleChara.WillStatusEndGCD(DeathTriggerLeadGCDs, 0, false, DeathTriggeredStatus));
 	}
 
-	/// <inheritdoc cref="InDeathTriggerWindow(IBattleChara)"/>
+	/// <summary>
+	/// True while the player is under Living Dead with time left for the death to come: more than two GCDs remain, or
+	/// he is low enough that it is still likely.
+	/// </summary>
 	public static bool PlayerInDeathTriggerWindow()
 	{
 		return PlayerHasStatus(false, DeathTriggeredStatus)

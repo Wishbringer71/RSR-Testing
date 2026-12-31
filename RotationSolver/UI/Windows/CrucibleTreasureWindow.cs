@@ -10,6 +10,10 @@ namespace RotationSolver.UI.Windows;
 /// </summary>
 internal sealed class CrucibleTreasureWindow : RecommendationWindow
 {
+	/// <summary>
+	/// Creates the Crucible treasure window under its fixed title; it opens and closes with DrawConditions, asked by
+	/// RecommendationWindow.
+	/// </summary>
 	public CrucibleTreasureWindow() : base("RSR - Crucible treasure")
 	{
 	}

@@ -231,6 +231,10 @@ internal static class BeastmasterTPPlan
 		return rules.TrickAffinity == NoHeart ? FinisherHeart : (rules.TrickAffinity + Affinities - 1) % Affinities;
 	}
 
+	/// <summary>
+	/// Interpolates linearly from least at the needed TP to most at full TP, clamped at both ends; returns least when
+	/// full is not above need.
+	/// </summary>
 	private static float Between(float tp, int need, int full, float least, float most)
 	{
 		return full > need ? least + ((most - least) * Math.Clamp((tp - need) / (full - need), 0f, 1f)) : least;
@@ -242,6 +246,10 @@ internal static class BeastmasterTPPlan
 
 	private enum Way { Stacks, Pairs, Alone }
 
+	/// <summary>
+	/// Returns the next step of the TP plan under the given strategy (stacks, pairs or alone), or Wait when that step
+	/// is not ready in this state.
+	/// </summary>
 	private static Step Next(Way way, in State state, in Rules rules)
 	{
 		var step = way switch

@@ -7,6 +7,10 @@ public partial class PaladinRotation
 		return ProminencePvE.CanUse(out act) || TotalEclipsePvE.CanUse(out act);
 	}
 
+	/// <summary>
+	/// True when Total Eclipse and Prominence should be used: always in tank stance with a party, else when their mean
+	/// potency on the enemies hit is at least that of the single-target weaponskills, or a potency is not stated.
+	/// </summary>
 	private protected sealed override bool AreaComboPays => HoldsForOthersOrOutdamages(TotalEclipsePvE, ProminencePvE,
 		FastBladePvE, RiotBladePvE, RoyalAuthorityPvE.EnoughLevel ? RoyalAuthorityPvE : RageOfHalonePvE,
 		AtonementPvE, SupplicationPvE, SepulchrePvE);

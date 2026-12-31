@@ -236,6 +236,10 @@ internal static class ActionPenaltyWatch
 		}
 	}
 
+	/// <summary>
+	/// Stores that an enemy action lays a status that damages every action, and notes the sighting for the current game
+	/// version, which lifts an earlier refutation. The trace names only a new or changed entry and a lifted refutation.
+	/// </summary>
 	private static void Learn(Lumina.Excel.Sheets.Action action, uint status)
 	{
 		var game = OtherConfiguration.GameVersion;
@@ -402,6 +406,7 @@ internal static class ActionPenaltyWatch
 			+ $" (round trip {Math.Max(0f, TankbusterForecast.RoundTrip):F2} s)");
 	}
 
+	/// <summary>Forgets the casts and awaited landings being watched; what was learned stays.</summary>
 	internal static void Clear()
 	{
 		_casting.Clear();

@@ -147,6 +147,10 @@ internal static class WarmUp
 		}
 	}
 
+	/// <summary>
+	/// Starts a background thread of low priority that compiles the types the selector returns; done runs when it ends,
+	/// also after a failure or cancellation.
+	/// </summary>
 	private static void Start(string what, Func<List<Type>> select, Action? done = null)
 	{
 		CancellationToken token;
@@ -171,6 +175,10 @@ internal static class WarmUp
 		thread.Start();
 	}
 
+	/// <summary>
+	/// Compiles the methods of the selected types and their nested types, each type only once per session, until done
+	/// or cancelled, and writes the count and time to the trace. Calls done in every case.
+	/// </summary>
 	private static void Run(string what, Func<List<Type>> select, CancellationToken token, Action? done)
 	{
 		try
@@ -240,6 +248,10 @@ internal static class WarmUp
 		}
 	}
 
+	/// <summary>
+	/// Compiles one method ahead of its first call and counts it as compiled or refused. Abstract, open generic and
+	/// native methods are skipped uncounted.
+	/// </summary>
 	private static void Prepare(MethodBase method, ref int methods, ref int refused)
 	{
 		if (method.IsAbstract || method.ContainsGenericParameters
@@ -262,6 +274,7 @@ internal static class WarmUp
 		}
 	}
 
+	/// <summary>Returns the types of an assembly; when some cannot be loaded, those that can.</summary>
 	private static Type[] TypesOf(Assembly assembly)
 	{
 		try

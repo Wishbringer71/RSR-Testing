@@ -38,6 +38,11 @@ public static class SleepInterruptWatch
 	/// nothing about the kind outside that moment.</param>
 	internal readonly record struct Observation(ulong Target, bool Applied, bool StatusResisted, bool Unaffected);
 
+	/// <summary>
+	/// The enemy cast the player's sleep is meant to stop: enemy, its kind, the action, when it ends and whether it can
+	/// be interrupted; plus whether the sleep's cast has begun and which locks of an earlier game version it puts to
+	/// the test.
+	/// </summary>
 	private sealed record Aim(ulong EnemyId, string EnemyName, uint BaseId, uint ActionId, string ActionName, DateTime CastEnd,
 		bool Interruptible)
 	{
@@ -48,6 +53,10 @@ public static class SleepInterruptWatch
 		public IReadOnlyList<SleepLockKey> Tries { get; init; } = [];
 	}
 
+	/// <summary>
+	/// A sleep that landed on an aimed enemy, followed to see whether it stops the cast: when it landed, how much of
+	/// the cast was left, the expected end, and how early and under what the cast bar vanished.
+	/// </summary>
 	private sealed class Watch
 	{
 		public required Aim Aim;
@@ -428,6 +437,7 @@ public static class SleepInterruptWatch
 	/// <returns>True for such a cast.</returns>
 	internal static bool IsProvenStoppable(IBattleChara enemy) => HasStopped(enemy.CastActionId);
 
+	/// <summary>True when a sleep has stopped this enemy action at least once, in this or an earlier session.</summary>
 	private static bool HasStopped(uint actionId)
 	{
 		lock (OtherConfiguration.SleepStoreGate)
@@ -648,6 +658,10 @@ public static class SleepInterruptWatch
 	// A sleep that did not take on an enemy: resisted after earlier sleeps in this fight is the halving running out, which
 	// says how many it takes, not that the kind cannot be slept; resisted at the first is an immunity of the kind, stored;
 	// invulnerable says nothing about the kind outside that moment and holds for the session.
+	/// <summary>
+	/// Learns from a sleep that did not take. Resisted after earlier sleeps of the fight: stores the kind's sleep
+	/// limit; resisted at the first: stores the kind as immune; otherwise the kind is not tried again this session.
+	/// </summary>
 	private static void LearnRefusal(ulong enemyId, string enemyName, uint baseId, Observation hit)
 	{
 		var slept = _sleptThisFight.GetValueOrDefault(enemyId);

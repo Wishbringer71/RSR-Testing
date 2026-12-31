@@ -1,0 +1,10 @@
+{"k":"PLD_Reborn.CountDownAction(float)","c":"8f48f849fb5c","x":"Returns Holy Spirit once the seconds left fall below its cast time plus CountDownAhead, before that Divine Veil with DivineVeilCountdown on, otherwise the base choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"PLD_Reborn.InterventionBelow(float, bool, out IAction?)","c":"875839bc0554","t":"eb9e000222ee","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PaladinRotation","c":"54ca3c145682","x":"Base class of all Paladin rotations: Oath Gauge, status and ready checks, Hallowed Ground as invulnerability, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"PaladinRotation.AreaComboPays","c":"09ce9302f60d","t":"c1b7bab6e843","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"PaladinRotation.DisplayBaseStatus()","c":"572c730f54d5","x":"Draws the Paladin's debug lines: Requiescat stacks, Oath Gauge, status flags and which steps of the Confiteor and Atonement combos are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"PaladinRotation.IsBursting()","c":"bd6419a75d59","x":"Returns true while Fight or Flight is up or still more than 15 seconds from being ready; false only shortly before it returns and while it stands ready unused. Read by the phantom actions.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"PaladinRotation.NoRoomForAreaCombo","c":"5fb868aa7517","t":"6001d9f53dc7","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PaladinRotation.OathGauge","c":"04d94f4d48fb","t":"5f93a5404ce6","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PaladinRotation.ProvokeGCD(out IAction?)","c":"238936b77303","t":"f20f2d95bcde","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"PaladinRotation.RequiescatStacks","c":"d115cbcee009","t":"9f587a07bdee","w":"-","s":"2026-12-31T18:21Z","v":[]}

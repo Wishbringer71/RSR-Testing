@@ -333,6 +333,7 @@ internal static class SleepLockRules
 		return keys.Count > 0;
 	}
 
+	/// <summary>Returns the mark stored for the id, adding an empty one to the dictionary when there is none.</summary>
 	private static SleepLockMark MarkOf(Dictionary<uint, SleepLockMark> marks, uint id)
 	{
 		if (!marks.TryGetValue(id, out var mark))

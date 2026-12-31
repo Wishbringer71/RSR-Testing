@@ -125,6 +125,10 @@ internal static partial class EnemyDanger
 		uncertainty = rate > 0f ? MathF.Sqrt(squares) / rate : 0f;
 	}
 
+	/// <summary>
+	/// Returns the trace text on how many summoned enemies end with this enemy's fall; empty when it is not the one
+	/// whose fall ends them or no other enemy is there.
+	/// </summary>
 	private static string SummonsNote(IBattleChara lead)
 	{
 		var summoned = DataCenter.AllHostileTargets.Count - 1;

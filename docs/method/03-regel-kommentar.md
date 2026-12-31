@@ -186,6 +186,11 @@ auswerten: Fall A855, A856 (die Messzeile wurde umgebaut, statt die vorliegende 
 ## .claude/rules/code.md
 
 - Möglichkeitssinn: Die ersten vier Fälle brachte er ein, nicht der Loop (A97).
+- Funktionen nachschlagen: sein Auftrag vom 31.12.2026: „der code für alle funktionen kann mitunter sehr unübersichtlich
+  sein. daher ist eine gute dokumentation der funktionen notwendig, auf die du dich irgendwann nach mehrfacher bestätigung
+  berufen kannst. diese muss aber auch bei codeänderungen regelmäßig aktualisiert werden. ebenso muss ein index bzw.
+  inhaltsverzeichnis existieren zum nachschlagen.“ Wer bestätigen darf, die Zahl der Bestätigungen und die Pflicht, sie
+  bei der Arbeit nachzutragen, sind meine Ableitung (A1691, Konzept 27).
 - Keine festen Werte, jede Größe aus der aktuellen Lage: seine Präzisierung vom 12.11.2026 in Retainer-Repricer. Vorrang
   des Spiels: seine Vorgabe vom 12.10.2026; Vorrang als Gewichtung: seine Präzisierung.
 - Struktur und Kosten: sein Auftrag vom 13.11.2026; Umbau nur auf dem heißen Pfad: A310. Einstellungen bleiben in

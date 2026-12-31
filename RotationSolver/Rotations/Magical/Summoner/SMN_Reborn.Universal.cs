@@ -32,6 +32,10 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	private static uint Missing(IBattleChara member) =>
 		member.MaxHp > member.CurrentHp ? member.MaxHp - member.CurrentHp : 0;
 
+	/// <summary>
+	/// True when the player has the status from himself and it ends in less than the given seconds; false when he does
+	/// not have it.
+	/// </summary>
 	private static bool StatusEndsBefore(StatusID status, float seconds)
 	{
 		var left = StatusHelper.PlayerStatusTime(true, status);

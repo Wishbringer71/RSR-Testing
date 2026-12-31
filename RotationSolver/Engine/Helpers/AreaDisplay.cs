@@ -30,6 +30,11 @@ internal static class AreaDisplay
 	private static DateTime _bossModStamp;
 	private static bool _bossModRead, _bossModInWorld, _bossModUnreadableTraced;
 
+	/// <summary>
+	/// Goes through the enemy casts that are new and settles who shows each area: the game's marker, BossMod,
+	/// Splatoon's projection, or a shape RSR draws through Splatoon until the cast ends. Does nothing beyond releasing
+	/// blocks when DrawAreasWithoutMarker is off or Splatoon is not connected.
+	/// </summary>
 	internal static void Update()
 	{
 		if (!Service.Config.DrawAreasWithoutMarker)
@@ -209,6 +214,10 @@ internal static class AreaDisplay
 		return _bossModInWorld;
 	}
 
+	/// <summary>
+	/// Writes which source draws the areas to the trace when it differs from the last one written. Compares by
+	/// reference, so callers must pass constant strings.
+	/// </summary>
 	private static void TraceSource(string source)
 	{
 		if (!ReferenceEquals(_tracedSource, source))
@@ -218,6 +227,10 @@ internal static class AreaDisplay
 		}
 	}
 
+	/// <summary>
+	/// Turns an area shape into a filled Splatoon element: a line with its half width, a circle that follows an actor,
+	/// or a circle at a fixed place. The lifetime is set by the caller.
+	/// </summary>
 	private static Element Build(DataCenter.AreaShape shape)
 	{
 		Element element;

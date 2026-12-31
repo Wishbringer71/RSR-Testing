@@ -131,6 +131,10 @@ internal static partial class TargetUpdater
 		return nothingAsked ? listed ?? worse ?? held ?? other : null;
 	}
 
+	/// <summary>
+	/// Writes one trace line when an enemy is left out of the targets for its spikes, once per enemy until no spiked
+	/// enemy is left in reach.
+	/// </summary>
 	private static void TraceSpiked(IBattleChara enemy)
 	{
 		if (!_spikedTraced.Add(enemy.GameObjectId))

@@ -6,6 +6,9 @@
 
 namespace RotationSolver.Rotations.Duties;
 
+/// <summary>
+/// Marks the base for duty rotations that run in the deep dungeons; its territories are listed in its attribute.
+/// </summary>
 [DutyTerritory(561, 562, 563, 564, 565, 593, 594, 595, 596, 597, 598, 599, 600, 601, 602, 603, 604, 605, 606, 607,
 	770, 771, 772, 773, 774, 775, 782, 783, 784, 785,
 	1099, 1100, 1101, 1102, 1103, 1104, 1105, 1106, 1107, 1108,

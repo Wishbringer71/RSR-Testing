@@ -195,6 +195,7 @@ internal static class DeepDungeonStones
 		}
 	}
 
+	/// <summary>Counts the stone slots that hold this slot value, which names a kind of stone.</summary>
 	private static unsafe int Copies(InstanceContentDeepDungeon* dungeon, byte value)
 	{
 		var copies = 0;
@@ -259,6 +260,10 @@ internal static class DeepDungeonStones
 		};
 	}
 
+	/// <summary>
+	/// Returns the index of the first stone kind whose name occurs in the given English stone name, ignoring case; -1
+	/// when none does, as for an empty slot.
+	/// </summary>
 	private static int KindOf(string name)
 	{
 		for (var kind = 0; kind < Kinds.Length; kind++)

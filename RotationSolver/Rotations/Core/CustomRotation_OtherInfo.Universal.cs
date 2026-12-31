@@ -158,6 +158,11 @@ public partial class CustomRotation
 			&& ActionTooltip.TryStatedPotency(instant.Info.AdjustedID, out var instantPotency)
 			&& gain * fillerPotency > instantPotency;
 
+	/// <summary>
+	/// Returns whether renewing a damage over time before it is due gains anything while no cast can start, and the
+	/// share of its duration gained (0..1). False when a filler heal is due, the target is missing or it dies before
+	/// the running effect ends.
+	/// </summary>
 	private static bool EarlyDotGains(IBaseAction dot, IBattleChara? target, out float gain)
 	{
 		gain = 0f;
@@ -240,6 +245,7 @@ public partial class CustomRotation
 	/// <summary>One question asked of each hostile inside the radius of <see cref="SurveyHostiles{T}"/>.</summary>
 	private interface IHostileTally
 	{
+		/// <summary>Takes one hostile inside the surveyed radius into the tally.</summary>
 		void Count(IBattleChara hostile);
 	}
 
@@ -287,10 +293,12 @@ public partial class CustomRotation
 		return inRange;
 	}
 
+	/// <summary>Counts how many hostiles in the surveyed radius carry a stun, from any source.</summary>
 	private struct LandedStunTally : IHostileTally
 	{
 		public int Landed;
 
+		/// <summary>Adds one when the hostile carries a stun from any source.</summary>
 		public void Count(IBattleChara hostile)
 		{
 			if (hostile.HasStatus(false, StatusHelper.StunStatus))
@@ -300,11 +308,19 @@ public partial class CustomRotation
 		}
 	}
 
+	/// <summary>
+	/// Counts the hostiles in the surveyed radius that are stunned or about to be, and notes whether any of them can
+	/// still be stunned.
+	/// </summary>
 	private struct StunTally : IHostileTally
 	{
 		public int Stunned;
 		public bool Headroom;
 
+		/// <summary>
+		/// Counts the hostile when it is stunned or a stun that has hit is about to land, and notes whether it can
+		/// still be stunned.
+		/// </summary>
 		public void Count(IBattleChara hostile)
 		{
 			// Any source counts: a stun applied by the tank protects just as well as our own.
@@ -318,6 +334,10 @@ public partial class CustomRotation
 		}
 	}
 
+	/// <summary>
+	/// Adds up the damage output in percent of the hostiles in the surveyed radius, 100 for an enemy that is not
+	/// weakened.
+	/// </summary>
 	private struct OutputTally : IHostileTally
 	{
 		public int Output;
@@ -325,10 +345,14 @@ public partial class CustomRotation
 		public void Count(IBattleChara hostile) => Output += HostileOutputPercent(hostile);
 	}
 
+	/// <summary>
+	/// Counts how many hostiles in the surveyed radius carry one of the given statuses, from any source.
+	/// </summary>
 	private struct StatusTally(StatusID[] statuses) : IHostileTally
 	{
 		public int Carrying;
 
+		/// <summary>Adds one when the hostile carries one of the given statuses from any source.</summary>
 		public void Count(IBattleChara hostile)
 		{
 			// Any source counts, as with stuns: what matters is the state of the enemy, not who put it there.
@@ -345,6 +369,10 @@ public partial class CustomRotation
 	{
 		public int Carrying;
 
+		/// <summary>
+		/// Counts the hostile when it carries the status past the given time and lives long enough after it for the
+		/// stuns it still takes and one more GCD. An enemy whose time to kill is unknown does not count.
+		/// </summary>
 		public void Count(IBattleChara hostile)
 		{
 			if (hostile.HasStatus(false, statuses) && !hostile.WillStatusEnd(outlasts, false, statuses)
@@ -394,6 +422,9 @@ public partial class CustomRotation
 
 	private static float? _armsLengthSlowSeconds;
 
+	/// <summary>
+	/// Returns the slow an action's tooltip states as a share (0..1); 0 when the text cannot be read.
+	/// </summary>
 	private static float StatedSlow(ActionID action)
 	{
 		if (ActionTooltip.TryStated((uint)action, StatedSlowPercent, out var percent))

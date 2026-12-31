@@ -273,6 +273,10 @@ public partial class CustomRotation
 		return false;
 	}
 
+	/// <summary>
+	/// Returns whether the player's use of this mitigation is still running: used within its stated effect duration,
+	/// with no charge back yet. False when its duration is unknown or the level is too low.
+	/// </summary>
 	private static bool TriggerInEffect(IBaseAction trigger)
 	{
 		var duration = DefensiveValues.DurationOf(trigger.ID);
@@ -424,6 +428,10 @@ public partial class CustomRotation
 	private static readonly FrameCached<(bool Danger, string Why)> _areaDanger =
 		new(static () => (FindAreaDanger(out var why), why));
 
+	/// <summary>
+	/// Returns whether a living party member is in the critical health class, or the announced area hit would put an
+	/// unprotected one there. Gives the reason as text for the trace, empty when there is no danger.
+	/// </summary>
 	private static bool FindAreaDanger(out string why)
 	{
 		foreach (var member in PartyMembers)
@@ -475,6 +483,11 @@ public partial class CustomRotation
 	// The tankbuster the trace has named, so one cast writes one line; the next one without danger clears it.
 	private static uint _releasedForBuster;
 
+	/// <summary>
+	/// Returns whether the player or a tank in the party is in the critical health class, or a measured tankbuster
+	/// aimed at an unprotected tank would put them there. Gives the reason as text and writes one trace line per
+	/// tankbuster.
+	/// </summary>
 	private static bool FindSingleDanger(out string why)
 	{
 		foreach (var member in PartyMembers)

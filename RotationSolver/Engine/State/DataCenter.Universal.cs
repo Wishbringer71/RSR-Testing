@@ -345,6 +345,10 @@ internal static partial class DataCenter
 	// and PartyMembers is set in another part file; the body runs only when called, after the type initializer (concept 24).
 	private static readonly FrameCached<bool> _knownTankbusterAtATank = new(KnownTankbusterAtATank);
 
+	/// <summary>
+	/// True when a tankbuster is known to be aimed at a living tank of the party, the player included: by marker, by a
+	/// listed or measured cast at him, or by a BossModReborn prediction that names him.
+	/// </summary>
 	private static bool KnownTankbusterAtATank()
 	{
 		var party = PartyMembers;
@@ -407,23 +411,11 @@ internal static partial class DataCenter
 		|| (Service.Config.RaiseType is RaiseType.PartyAndAllianceSupports or RaiseType.PartyAndAllianceHealers or RaiseType.All
 			&& AllianceMembers.Count > 0);
 
-	/// <inheritdoc cref="AnyLivingRaiser(bool)"/>
-	/// <param name="excludeSelf">Skip the player, for callers asking whether anyone *else* can.</param>
-	/// <param name="healersOnly">
-	/// Count only the healer jobs, leaving Summoner and Red Mage out.
-	///
-	/// The two "only healer" hard cast modes ask for this, because their option text does: "Raise
-	/// while Swiftcast is on cooldown and other <i>healers</i> are dead". The wider question - can
-	/// anybody raise - would hold the hard cast back on the strength of a living Summoner, that is
-	/// on an assumption about what another player is going to do. The option text binds: those
-	/// modes wait for healers and for nobody else.
-	///
-	/// The feather keeps the wide set, because its option text is the opposite one and says
-	/// raiser: a Phoenix Down goes out when nobody left can raise at all.
-	///
-	/// The level check applies either way - a healer below <see cref="RaiseLevel"/> has no raise to
-	/// wait for.
-	/// </param>
+	/// <summary>
+	/// True when someone alive in the party could raise; with a raise setting that includes the alliance, also someone
+	/// there. healersOnly counts healer jobs alone, otherwise Summoner and Red Mage as well. MP and cooldowns are not
+	/// checked.
+	/// </summary>
 	public static bool AnyLivingRaiser(bool excludeSelf, bool healersOnly)
 	{
 		if (HasLivingRaiser(PartyMembers, excludeSelf, healersOnly))
@@ -438,6 +430,10 @@ internal static partial class DataCenter
 			&& HasLivingRaiser(AllianceMembers, excludeSelf, healersOnly);
 	}
 
+	/// <summary>
+	/// True when the list holds a living healer, or without healersOnly a Summoner or Red Mage, whose level has the
+	/// raise. excludeSelf leaves out the player; Arcanists do not count. False for a missing list.
+	/// </summary>
 	private static bool HasLivingRaiser(IEnumerable<IBattleChara>? members, bool excludeSelf, bool healersOnly)
 	{
 		if (members == null)
@@ -772,6 +768,11 @@ internal static partial class DataCenter
 		}, act);
 	}
 
+	/// <summary>
+	/// True when the area of an enemy's cast covers this member, by the shape, size and direction of the game's data
+	/// and both hitboxes. A targeted single hit reaches only its target; an action without a radius counts as reaching
+	/// everyone.
+	/// </summary>
 	private static bool AreaShapeReaches(IBattleChara h, Action act, IBattleChara member)
 	{
 		if ((CastType)act.CastType == CastType.Targeted && act.Range > 0)
@@ -830,6 +831,10 @@ internal static partial class DataCenter
 	/// </summary>
 	internal readonly record struct AreaShape(bool Line, Vector3 Centre, Vector3 Direction, float Reach, float HalfWidth, ulong Follows)
 	{
+		/// <summary>
+		/// True when the member's hitbox touches the circle or line. A circle that follows a target is measured from
+		/// where that target stands now.
+		/// </summary>
 		internal bool Reaches(IBattleChara member)
 		{
 			if (!Line)
@@ -846,12 +851,21 @@ internal static partial class DataCenter
 		}
 	}
 
+	/// <summary>
+	/// Returns the circle or line an enemy's cast will cover, in yalms and world position; null for a cone or a ring,
+	/// which cannot be described that way.
+	/// </summary>
 	internal static AreaShape? PlainAreaShape(IBattleChara h, Action act)
 	{
 		var (degrees, inner) = OmenShape(act);
 		return PlainAreaShape(h, act, CastAimedAt(h), degrees, inner);
 	}
 
+	/// <summary>
+	/// Returns the circle or line of a cast: around its target and moving with it, along the caster's direction, at the
+	/// chosen place or around the caster. Null for a cone or ring whose shape is known; an unknown one counts as a full
+	/// circle.
+	/// </summary>
 	private static AreaShape? PlainAreaShape(IBattleChara h, Action act, IBattleChara? aimedAt, float degrees, float inner)
 	{
 		if ((CastType)act.CastType == CastType.Circle && act.Range > 0 && !act.CanTargetSelf && !act.TargetArea && aimedAt != null)
@@ -1021,6 +1035,10 @@ internal static partial class DataCenter
 		_bmrRaidwideCasts = previousRead == DateTime.MinValue ? [] : CastsBegunBetween(previousRead - lag, now);
 	}
 
+	/// <summary>
+	/// Lists the enemy casts, untargetable helpers included, that began after the first time and up to the second,
+	/// judged by how long each has been running. Each caster appears once.
+	/// </summary>
 	private static List<BmrRaidwideCast> CastsBegunBetween(DateTime after, DateTime until)
 	{
 		List<BmrRaidwideCast> begun = [];

@@ -1,0 +1,22 @@
+{"k":"RPR_Reborn.AntiKnockbackAbility(IAction, out IAction?)","c":"c1c35bd9ae4c","t":"17c6ccbf5df8","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RPR_Reborn.AtIdealPositional","c":"279e7ee03d92","x":"True when the player stands where the next Gibbet or Gallows hits its positional: the rear with Enhanced Gallows, the flank with Enhanced Gibbet, either one without both. Also true without a target.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"RPR_Reborn.BurstMedicineWindow","c":"2e1091da9a5b","t":"daaff71f5f7f","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RPR_Reborn.CountDownAction(float)","c":"a7b45c806eb1","x":"Returns Harpe once the seconds left fall below its cast time plus CountDownAhead, before that Soulsow if usable, otherwise the base choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"RPR_Reborn.IsPartyBurst","c":"e03bd01c4549","t":"eb316b5499c0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"RPR_Reborn.ShouldUsePerfectio()","c":"1644e813b6ef","x":"Returns whether Perfectio may go now: always with HoldPerfectio off, else in Arcane Circle, before Perfectio Parata runs out, when the target is beyond 3 yalms, or under raid buffs, medicine or a dying target as their options allow.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"ReaperRotation","c":"a13eba7d94da","x":"Base class of all Reaper rotations: soul gauges, status and ready checks, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"ReaperRotation.AreaFiller()","c":"d7d01d05de63","t":"10bfb2af7c21","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReaperRotation.BridgesToCommunio(out IAction?)","c":"5086bcc8ff4c","t":"c76b1aef8274","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReaperRotation.DisplayBaseStatus()","c":"9e72e07cdf8d","x":"Draws the Reaper's debug lines: Enshroud time, soul gauges, status flags and which replaced actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"ReaperRotation.HarvestMoonPays(out IAction?)","c":"9e6e0f64a9a2","t":"19d664f98dad","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReaperRotation.HasBloodsownCircleOther","c":"84d044945fea","t":"3733e6b6ca6e","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReaperRotation.HasBloodsownCircleSelf","c":"cfa8156f4f76","t":"edb89968c533","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReaperRotation.HasIdealHost","c":"9f97ea6a64e9","t":"bb5e00ce5e7c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReaperRotation.HasImmortalSacrifice","c":"62f674256f2b","t":"94b58fafb825","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReaperRotation.HasImmortalSacrificePvP","c":"e1be4cd1e1f3","t":"12b1b375231d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReaperRotation.HoldsLimitBreakPvP","c":"fedd869c57f9","t":"2fb44082077c","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReaperRotation.PerfectioRunsOut","c":"877b5384254a","t":"54c73ae5caf4","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReaperRotation.PlentifulHarvestPays(out IAction?)","c":"5f8f81e93d1e","t":"4af0ab335c45","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReaperRotation.SingleTargetFiller()","c":"5e691a044cb2","t":"e97d0dfff0f0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReaperRotation.SoulsowFitsThePause","c":"ddb1b2d37abf","t":"e4be2b4844b9","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"ReaperRotation.WaitsForDeathWarrant()","c":"615671f599a1","t":"74f6ead8f3e6","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}

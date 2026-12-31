@@ -2,6 +2,7 @@
  "A14ShadowLord": "BossModReborn 7a157cc (13.12.2026), BossMod/Modules/Dawntrail/Alliance/A14ShadowLord/GigaSlash.cs",
  "A22Forgall": "BossModReborn 7a157cc (13.12.2026), BossMod/Modules/Heavensward/Alliance/A22Forgall/A22ForgallStates.cs",
  "A31AngraMainyu": "BossModReborn 7a157cc (13.12.2026), BossMod/Modules/RealmReborn/Alliance/A31AngraMainyu/A31AngraMainyu.cs",
+ "A32AgriasEnums": "BossModReborn 5fba58d03 (30.12.2026), BossMod/Modules/Stormblood/Alliance/A32Agrias/A32AgriasEnums.cs",
  "A35ShinryuParadox": "BossModReborn 7a157cc (13.12.2026), BossMod/Modules/Dawntrail/Alliance/A35ShinryuParadox/A35ShinryParadoxStates.cs",
  "A36DiabolosHollow": "BossModReborn 7a157cc (13.12.2026), BossMod/Modules/Heavensward/Alliance/A36DiabolosHollow/A36DiabolosHollowEnums.cs",
  "AI.PauseMovement": "BossModReborn 7a157cc (13.12.2026), BossMod/Integrations/IPCProvider.Movement.cs",

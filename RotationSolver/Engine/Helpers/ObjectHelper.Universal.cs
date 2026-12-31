@@ -407,6 +407,11 @@ public static partial class ObjectHelper
 		_ttkCache.Clear();
 	}
 
+	/// <summary>
+	/// Returns the seconds a full health bar would last at a party member's rate of loss since he last stood this high,
+	/// and in remaining the seconds left from now. Both NaN while the loss is too recent or there is none. Walks the
+	/// whole recorded history.
+	/// </summary>
 	private static float ComputeTTK(IBattleChara battleChara, out float remaining)
 	{
 		remaining = float.NaN;
@@ -685,7 +690,10 @@ public static partial class ObjectHelper
 			&& StatusHelper.WalkingDeadIsSecured(battleChara);
 	}
 
-	/// <inheritdoc cref="IsHeldForDeathTrigger(IBattleChara)"/>
+	/// <summary>
+	/// True while the player's healing is held back so that Living Dead can trigger: WithholdHealingForLivingDead is
+	/// on, he is in that window and the healing Walking Dead needs is secured.
+	/// </summary>
 	public static bool PlayerIsHeldForDeathTrigger()
 	{
 		return Service.Config != null
@@ -761,7 +769,10 @@ public static partial class ObjectHelper
 			&& (!Service.Config.WithholdHealingForLivingDead
 				|| (battleChara.HasStatus(false, StatusHelper.DeathTriggeredStatus) && !StatusHelper.WalkingDeadIsSecured(battleChara)));
 
-	/// <inheritdoc cref="IsUnprotectedForHealing(IBattleChara)"/>
+	/// <summary>
+	/// True when the player counts as unprotected for healing: no invulnerability that lasts, or only Living Dead while
+	/// no healing is held back for it. False without a player.
+	/// </summary>
 	public static bool PlayerIsUnprotectedForHealing()
 	{
 		if (Player.Object == null)

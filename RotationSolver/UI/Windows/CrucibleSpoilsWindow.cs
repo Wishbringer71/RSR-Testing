@@ -10,6 +10,10 @@ namespace RotationSolver.UI.Windows;
 /// </summary>
 internal sealed class CrucibleSpoilsWindow : RecommendationWindow
 {
+	/// <summary>
+	/// Creates the Crucible spoils window under its fixed title; it opens and closes with DrawConditions, asked by
+	/// RecommendationWindow.
+	/// </summary>
 	public CrucibleSpoilsWindow() : base("RSR - Crucible spoils")
 	{
 	}

@@ -14,6 +14,10 @@ internal static class ArenaEdgeWatch
 {
 	private static readonly HashSet<uint> _traced = [];
 
+	/// <summary>
+	/// Writes one trace line per action and area when an enemy ring without a name and without a cast time hits a party
+	/// member: the member's distance to the source and the ring's range in yalms. Nothing decides on it.
+	/// </summary>
 	internal static void ObserveLanding(ActionEffectSet set)
 	{
 		if (set.Action is not { } action || action.CastType != (byte)CastType.Donut || action.Cast100ms != 0

@@ -209,6 +209,9 @@ internal static class HotCarry
 		}
 	}
 
+	/// <summary>
+	/// True when a hit on this member was recorded within the last 3 s tick of heals and damage over time.
+	/// </summary>
 	private static bool HitWithinTick(ulong id)
 	{
 		lock (_hitGate)
@@ -236,6 +239,10 @@ internal static class HotCarry
 		return false;
 	}
 
+	/// <summary>
+	/// Records the member's HP whenever it changes and keeps the changes of the last 3 s tick plus the level that tick
+	/// began with. Time in milliseconds.
+	/// </summary>
 	private static void Follow(IBattleChara member, long now)
 	{
 		if (!_course.TryGetValue(member.GameObjectId, out var course))

@@ -13,6 +13,11 @@ public partial class LocalizationGenerator
 		DiagnosticSeverity.Error,
 		true);
 
+	/// <summary>
+	/// Collects the texts of all Loc.Text and Loc.Say calls as entries that are their own key, leaving out texts
+	/// without words. Reports error RS009 for each call whose text is neither a constant nor, for Loc.Say, an
+	/// interpolated string.
+	/// </summary>
 	private static IncrementalValueProvider<ImmutableArray<EntryList>> WindowTexts(IncrementalGeneratorInitializationContext context)
 	{
 		var calls = context.SyntaxProvider.CreateSyntaxProvider(
@@ -80,6 +85,10 @@ public partial class LocalizationGenerator
 		}
 	}
 
+	/// <summary>
+	/// Returns a comparison key of a text: its placeholders with format, sorted, followed by the number of line breaks.
+	/// Two texts with the same key use the same values and lines in any order.
+	/// </summary>
 	private static string Shape(string text)
 	{
 		List<string> placeholders = [];

@@ -10,12 +10,27 @@ public sealed partial class MNK_Reborn
 	private static readonly Regex GuaranteedCritical = new("Form Bonus: Guarantees a critical hit", RegexOptions.Compiled);
 	private static readonly Regex FormPotency = new(@"Form Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
 
+	/// <summary>
+	/// True while the opo-opo single-target weaponskills (mean of Dragon Kick and its Fury spender) deal more than Arm
+	/// of the Destroyer on the enemies it would hit now; false when a potency is not stated or no single-target one can
+	/// go.
+	/// </summary>
 	private bool OpoOpoSinglesBeatArea => SinglesBeat(ArmOfTheDestroyerPvE,
 		LeapingOpoPvE.EnoughLevel ? LeapingOpoPvE : BootshinePvE, DragonKickPvE, OpoOpoFury, EnemyPositional.None, EnemyPositional.None);
 
+	/// <summary>
+	/// True while the raptor single-target weaponskills (mean of Twin Snakes and its Fury spender) deal more than
+	/// Four-point Fury on the enemies it would hit now; false when a potency is not stated or no single-target one can
+	/// go.
+	/// </summary>
 	private bool RaptorSinglesBeatArea => SinglesBeat(FourpointFuryPvE,
 		RisingRaptorPvE.EnoughLevel ? RisingRaptorPvE : TrueStrikePvE, TwinSnakesPvE, RaptorFury, EnemyPositional.None, EnemyPositional.None);
 
+	/// <summary>
+	/// True while the coeurl single-target weaponskills (mean of Demolish and its Fury spender, flank or rear
+	/// considered) deal more than Rockbreaker on the enemies it would hit now; false when a potency is not stated or
+	/// none can go.
+	/// </summary>
 	private bool CoeurlSinglesBeatArea => SinglesBeat(RockbreakerPvE,
 		PouncingCoeurlPvE.EnoughLevel ? PouncingCoeurlPvE : SnapPunchPvE, DemolishPvE, CoeurlFury, EnemyPositional.Flank, EnemyPositional.Rear);
 
@@ -56,6 +71,11 @@ public sealed partial class MNK_Reborn
 		return single > each * (area.Target.AffectedTargets?.Length ?? 1);
 	}
 
+	/// <summary>
+	/// Reads the potency one hit of the action has in its form from the tooltip, taking the higher Form Potency if
+	/// stated and multiplying by the least critical factor where the form guarantees a critical hit. False when no
+	/// potency is stated.
+	/// </summary>
 	private static bool FormHit(IBaseAction action, bool fury, bool sideMet, out float potency)
 	{
 		var id = action.AdjustedID;

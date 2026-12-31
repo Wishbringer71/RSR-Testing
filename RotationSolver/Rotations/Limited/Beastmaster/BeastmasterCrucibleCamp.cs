@@ -455,6 +455,10 @@ public partial class BeastmasterRotation
 		return SmallerNeed(CrucibleRoute.WorstAhead(from, true, true, LoadNow), CrucibleRoute.WorstNeedAhead(from, true, true, NeedNow));
 	}
 
+	/// <summary>
+	/// Returns the smaller of the raw damage load and the healed need plus the potion HP threshold, as a share of
+	/// maximum HP. Returns the raw load, null included, when either is unknown.
+	/// </summary>
 	private static float? SmallerNeed(float? raw, float? healed)
 	{
 		return raw is { } load && healed is { } need ? Math.Min(load, need + Service.Config.UseHpPotionsPercent) : raw;
@@ -478,6 +482,10 @@ public partial class BeastmasterRotation
 		return need is { } stretch && stretch < 1f ? after > stretch : after >= 1f;
 	}
 
+	/// <summary>
+	/// Returns the text for the HP the player leaves a campsite with: full, or the share reached against what the
+	/// heaviest way to the next rest asks for.
+	/// </summary>
 	private static Phrase Outcome(float after, float? need)
 	{
 		return after >= 1f
@@ -485,6 +493,10 @@ public partial class BeastmasterRotation
 			: Loc.Say($"you come out at {after:P0}, above the {need ?? 1f:P0} the heaviest way to the next rest asks for");
 	}
 
+	/// <summary>
+	/// Returns the text that says why resting with a familiar would not leave the player enough HP: below what the way
+	/// asks for, a fight there never measured, or a full bar needed.
+	/// </summary>
 	private static Phrase Shortfall(float self, float? need)
 	{
 		var one = Math.Min(1f, self + RestShare(1));
@@ -505,6 +517,10 @@ public partial class BeastmasterRotation
 		return Math.Min(1f, RestPool() / (1 + familiars));
 	}
 
+	/// <summary>
+	/// Returns the share of maximum HP the current campsite restores in all: the value read here this session, else the
+	/// one stored for the board, else a default constant.
+	/// </summary>
 	private static float RestPool()
 	{
 		var board = CrucibleRoute.LastBattle.Board;
@@ -639,6 +655,10 @@ public partial class BeastmasterRotation
 		CrucibleFeedTarget = item == 0 ? Loc.Say("Feeding: no feed read in the window") : FeedTargetText(item);
 	}
 
+	/// <summary>
+	/// Lists the familiars at the given team positions with current and maximum HP, comma-separated, for the campsite
+	/// texts.
+	/// </summary>
 	private static string DescribeResting(Span<AgentXBMPetParty.PartyEntry> pets, List<int> wanted, Span<uint> current, Span<uint> max)
 	{
 		var parts = new List<string>();

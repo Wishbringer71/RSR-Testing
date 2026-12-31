@@ -215,6 +215,11 @@ internal static partial class DataCenter
 		ResolvePendingHeal(force: false);
 	}
 
+	/// <summary>
+	/// Closes the measurement of the own heal waiting for confirmation once every target that could rise has, the
+	/// effect window is over, or force is set. Keeps the smallest full amount seen per action, in HP, and records how
+	/// that cast landed.
+	/// </summary>
 	private static void ResolvePendingHeal(bool force)
 	{
 		if (_pendingHeal is not { } pending)
@@ -495,6 +500,10 @@ internal static partial class DataCenter
 		return false;
 	}
 
+	/// <summary>
+	/// True while a queued stack, shared or spread marker sits on the player or a member of the own party, NPC members
+	/// included. Markers on other groups do not count.
+	/// </summary>
 	public static bool IsCastingAreaVfx()
 	{
 		return IsCastingVfx(VfxDataQueue, s =>
@@ -523,6 +532,10 @@ internal static partial class DataCenter
 		});
 	}
 
+	/// <summary>
+	/// True while the enemy casts something from the tankbuster list, or anything at its own current target, within the
+	/// window of IsHostileCastingBase. The second case also matches ordinary uninterruptible casts.
+	/// </summary>
 	public static bool IsHostileCastingTank(IBattleChara h)
 	{
 		return h != null && IsHostileCastingBase(h, act => OtherConfiguration.HostileCastingTank.Contains(act.RowId)
@@ -554,6 +567,11 @@ internal static partial class DataCenter
 	private static float ShortCastWindowLeft(IBattleChara h) =>
 		Math.Max(0f, Math.Min(DefaultGCDTotal, h.TotalCastTime) - h.CurrentCastTime);
 
+	/// <summary>
+	/// True while the enemy casts an action from the area list that reaches the player or two party members and is
+	/// large enough to mitigate, within the cast window for area casts. Asking also records the announced damage and
+	/// traces a skipped cast.
+	/// </summary>
 	public static bool IsHostileCastingArea(IBattleChara h)
 	{
 		return h != null && IsAreaCastInWindow(h, (act) =>
@@ -826,6 +844,10 @@ internal static partial class DataCenter
 		return false;
 	}
 
+	/// <summary>
+	/// Notes that no area mitigation goes out for this cast, with the time, and writes one trace line per cast: a
+	/// repeat within a GCD of the last note counts as the same cast. A given share is written as the expected damage.
+	/// </summary>
 	private static void NoteMitigationSkipped(uint actionId, string why, float share = float.NaN)
 	{
 		// One trace line per cast, as the BossModReborn path writes one per prediction (NoteBmrRaidwideHeld): the
@@ -1013,6 +1035,11 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static bool AreaHitReachesPlayerForDefense => FindAreaHitOnPlayer(Service.Config.SkipAreaCastsThatMissedMe);
 
+	/// <summary>
+	/// True when an area hit is about to reach the player: a marker, a predicted raidwide in the mitigation window
+	/// unless it leaves him out, or a listed area cast that reaches him, large interruptible ones included by setting.
+	/// skipMissed drops casts that missed him last time.
+	/// </summary>
 	private static bool FindAreaHitOnPlayer(bool skipMissed)
 	{
 		if (!InCombat || Player.Object == null)
@@ -1246,6 +1273,10 @@ internal static partial class DataCenter
 
 	private static long _announcedAreaShareFrame = long.MinValue;
 
+	/// <summary>
+	/// Collects once per frame the running casts from the area list with a known damage share above zero, with caster,
+	/// action, share and seconds until they land. Gazes are left out; interruptible casts count only in their last GCD.
+	/// </summary>
 	private static void ReadCastsBeside()
 	{
 		if (_castsBesideFrame == Frame)
@@ -1345,6 +1376,9 @@ internal static partial class DataCenter
 		_besideNoted[actionId] = now;
 	}
 
+	/// <summary>
+	/// True when the other cast is a different action and lands within one GCD of the given time, so both hits add up.
+	/// </summary>
 	private static bool CountsBeside((IBattleChara Caster, Action Action, float Share, float LandsIn) other, uint actionId, float landsIn)
 		=> other.Action.RowId != actionId && Math.Abs(other.LandsIn - landsIn) <= DefaultGCDTotal;
 
@@ -1420,6 +1454,7 @@ internal static partial class DataCenter
 		return numbersTheDrawing || isLength ? 0 : angle;
 	}
 
+	/// <summary>Returns the distance between two points in yalms, ignoring height.</summary>
 	private static float HorizontalDistance(Vector3 a, Vector3 b)
 	{
 		var dx = a.X - b.X;
@@ -1427,6 +1462,10 @@ internal static partial class DataCenter
 		return MathF.Sqrt((dx * dx) + (dz * dz));
 	}
 
+	/// <summary>
+	/// True while an enemy, untargetable helpers included, casts a listed knockback that can reach the player; stores
+	/// that caster and action in KnockbackReachingPlayer, or null when there is none.
+	/// </summary>
 	private static bool IsAnyHostileCastingKnockback()
 	{
 		// Over the helpers too (A303): a listed knockback resolved by an untargetable helper is the knockback

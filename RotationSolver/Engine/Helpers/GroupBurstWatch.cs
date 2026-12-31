@@ -13,6 +13,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </summary>
 internal static partial class GroupBurstWatch
 {
+	/// <summary>
+	/// One raid buff use of another member in this fight: caster, status, action, the combat second it was used, its
+	/// recast in seconds and whether it lies on an enemy.
+	/// </summary>
 	private sealed class Use
 	{
 		internal ulong Caster;
@@ -183,6 +187,7 @@ internal static partial class GroupBurstWatch
 		return true;
 	}
 
+	/// <summary>True when the object id belongs to a party member.</summary>
 	private static bool IsMember(ulong id)
 	{
 		foreach (var member in DataCenter.PartyMembers)

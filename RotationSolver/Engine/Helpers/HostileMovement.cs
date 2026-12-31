@@ -394,6 +394,11 @@ internal static class HostileMovement
 		}
 	}
 
+	/// <summary>
+	/// Adds the time since the last look to the player's laid area, as held while an enemy is in it or as left while
+	/// those it was laid on live outside it, and reports it when it ends. After a gap longer than a GCD the area is
+	/// dropped ungraded.
+	/// </summary>
 	private static void Grade(List<IBattleChara> hostiles, DateTime now)
 	{
 		lock (_gradeGate)
@@ -448,6 +453,10 @@ internal static class HostileMovement
 	}
 
 	// Under _gradeGate.
+	/// <summary>
+	/// Ends the watch on the laid area and traces how many seconds enemies were in it and how many they were alive
+	/// outside it; does nothing without one.
+	/// </summary>
 	private static void Finish()
 	{
 		if (_laid is not { } laid)
@@ -482,6 +491,9 @@ internal static class HostileMovement
 		}
 	}
 
+	/// <summary>
+	/// True when the position, with the enemy's hitbox radius, is within reach of a living tank of the party.
+	/// </summary>
 	private static bool NearTank(Vector3 pos, float hitbox)
 	{
 		var reach = TankReach;
@@ -497,6 +509,9 @@ internal static class HostileMovement
 		return false;
 	}
 
+	/// <summary>
+	/// Returns the largest effect range in yalms among the actions, from the sheet; 0 when none is found.
+	/// </summary>
 	private static float LongestEffectRange(params ActionID[] actions)
 	{
 		var sheet = Service.GetSheet<Lumina.Excel.Sheets.Action>();
@@ -515,6 +530,10 @@ internal static class HostileMovement
 	private static bool Inside(Vector3 pos, Vector3 centre, float radius, float hitbox)
 		=> Vector3.Distance(centre, pos) - hitbox <= radius;
 
+	/// <summary>
+	/// A damage area the player laid, with its place, size and duration, the enemies it was laid on and the seconds
+	/// measured so far with enemies in it and with those enemies outside it.
+	/// </summary>
 	private sealed class LaidArea(string name, Vector3 centre, float radius, float duration, DateTime at)
 	{
 		public string Name { get; } = name;

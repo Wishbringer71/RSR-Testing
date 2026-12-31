@@ -37,6 +37,10 @@ public partial struct ActionTargetInfo
 	// ActionCostType of the action sheet: 3 is MP; every other kind but 0 is a job gauge or a status used up.
 	private const byte MpCost = 3;
 
+	/// <summary>
+	/// True when an enemy that does not parry stands within the largest of the action's range, its effect range and the
+	/// job's ranged attack. Always false in manual mode, where the target is the player's choice.
+	/// </summary>
 	private readonly bool OtherEnemyInReach()
 	{
 		if (DataCenter.IsManual)

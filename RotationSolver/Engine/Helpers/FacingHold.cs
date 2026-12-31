@@ -13,6 +13,9 @@ namespace RotationSolver.Engine.Helpers;
 /// </summary>
 internal static class FacingHold
 {
+	/// <summary>
+	/// The name of a status that binds the player's facing and his rotation in radians when the hold began.
+	/// </summary>
 	private readonly record struct Hold(string Name, float Rotation);
 
 	// Status id -> the facing when the hold began; written by the frame update, read only there.
@@ -144,6 +147,7 @@ internal static class FacingHold
 
 	internal static void AreaChanged() => _held.Clear();
 
+	/// <summary>True when the player still has the status, whatever time is left.</summary>
 	private static bool Carries(IBattleChara player, uint statusId)
 	{
 		foreach (ref readonly var status in player.GetStatuses())

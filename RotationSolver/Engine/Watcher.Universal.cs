@@ -176,6 +176,10 @@ public static partial class Watcher
 		return false;
 	}
 
+	/// <summary>
+	/// Gets the first damage entry an action has on a target; false, with an empty entry, when it did no damage there.
+	/// Further damage entries are not returned.
+	/// </summary>
 	private static bool TryGetDamageEntry(TargetEffect effect, out EffectEntry entry)
 	{
 		var found = false;
@@ -242,6 +246,10 @@ public static partial class Watcher
 		}
 	}
 
+	/// <summary>
+	/// True when the action comes from an enemy, or from an enemy-side figure that is untargetable or whose action
+	/// reached a party member.
+	/// </summary>
 	private static bool IsHostileSource(ActionEffectSet set)
 	{
 		return set.Source is IBattleChara source

@@ -16,6 +16,10 @@ public partial class TerritoryInfo
 	/// </summary>
 	internal bool IsHardForNow => _isHardForNow ??= IsHighEndDuty || AsksForTheRunningTier();
 
+	/// <summary>
+	/// True when the duty requires at least the item level of the running Savage tier and belongs to a duty finder
+	/// group with high-end fights, or is a variant or criterion dungeon. False outside duties.
+	/// </summary>
 	private bool AsksForTheRunningTier()
 	{
 		if (ContentFinderConditionId == 0

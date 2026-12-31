@@ -57,6 +57,10 @@ public partial class BeastmasterRotation
 	// A1222: the evasion a granted status adds ("... and evasion by 4%"), a chance to escape a physical hit as the stat's.
 	private static readonly Regex EffectEvasion = new(@"evasion by (?<share>\d+)%", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 
+	/// <summary>
+	/// Returns the number captured by the pattern's share group as it stands, not divided by 100; 0 when the text does
+	/// not match.
+	/// </summary>
 	private static float PotencyOf(Regex regex, string text)
 		=> regex.Match(text) is { Success: true } match ? float.Parse(match.Groups["share"].Value, CultureInfo.InvariantCulture) : 0f;
 
@@ -75,6 +79,9 @@ public partial class BeastmasterRotation
 	// Unproven for this status (concept 21); its healing counts one tick per this many seconds of its duration.
 	private const float RegenTickSeconds = 3f;
 
+	/// <summary>
+	/// Sums all Block Strength bonuses in an English gear text as a share (0.1 for 10%); 0 when there is none.
+	/// </summary>
 	private static float ReadBlockStrength(string text)
 	{
 		var strength = 0f;
@@ -86,6 +93,10 @@ public partial class BeastmasterRotation
 		return strength;
 	}
 
+	/// <summary>
+	/// Reads from an English gear text the chance (0..1) to absorb an element's damage as HP and that element; zero for
+	/// both when the text has none or names an unknown element.
+	/// </summary>
 	private static (float Chance, byte Aspect) ReadAbsorb(string text)
 	{
 		return GearAbsorb.Match(text) is { Success: true } absorb
@@ -94,6 +105,11 @@ public partial class BeastmasterRotation
 			: (0f, (byte)0);
 	}
 
+	/// <summary>
+	/// Reads the statuses a piece of beast gear grants on an event from its English text: trigger, chance, effect kind
+	/// and share, duration in seconds and stacks. Skips events it does not know; an effect it does not know becomes
+	/// Other.
+	/// </summary>
 	private static List<CrucibleProc> ReadProcs(string text)
 	{
 		var procs = new List<CrucibleProc>();
@@ -143,6 +159,7 @@ public partial class BeastmasterRotation
 		return procs;
 	}
 
+	/// <summary>Turns a whole percent number into a share (0.25 for 25); 0 when the text is no whole number.</summary>
 	private static float Share(string digits)
 	{
 		_ = float.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out var percent);

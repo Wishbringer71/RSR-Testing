@@ -23,6 +23,10 @@ internal static class ExceptionTrace
 	[ThreadStatic]
 	private static bool _inside;
 
+	/// <summary>
+	/// Starts reporting every exception that arises in RSR's code, caught or not, once per place and session; does
+	/// nothing if it already runs.
+	/// </summary>
 	internal static void Enable()
 	{
 		if (!_enabled)
@@ -32,6 +36,7 @@ internal static class ExceptionTrace
 		}
 	}
 
+	/// <summary>Stops reporting exceptions; what was already reported stays known for the session.</summary>
 	internal static void Disable()
 	{
 		if (_enabled)

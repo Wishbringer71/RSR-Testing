@@ -17,6 +17,10 @@ public partial class CustomRotation
 	// rotation's conditions refused every GCD (A1541).
 	private bool _gcdHeldOnPurpose;
 
+	/// <summary>
+	/// Returns the rotation's own GCD and notes it as one the rotation uses; without one it returns the fallback GCD,
+	/// which may be null. An action the player queued is passed on without being noted.
+	/// </summary>
 	private IAction? OwnGcdOrFallback(IAction? own)
 	{
 		if (own == null)
@@ -139,6 +143,10 @@ public partial class CustomRotation
 			_ => true,
 		};
 
+	/// <summary>
+	/// Returns whether the game itself would accept this action now on its chosen target, or on the player when it has
+	/// none.
+	/// </summary>
 	private static unsafe bool GameTakes(IBaseAction action, IPlayerCharacter player)
 	{
 		var manager = ActionManager.Instance();

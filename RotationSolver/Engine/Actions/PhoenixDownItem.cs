@@ -3,6 +3,10 @@ using Lumina.Excel.Sheets;
 
 namespace RotationSolver.Engine.Actions;
 
+/// <summary>
+/// The Phoenix Down as an item that raises the picked dead member. Goes with the setting on, optionally only while no
+/// raiser lives, when the game accepts the body and nothing is expected to break the feather's cast.
+/// </summary>
 internal sealed class PhoenixDownItem : BaseItem
 {
 	// The feather's cast from the Item sheet: 8 s (CastTimeSeconds of item 4570, read 26.10.2026). Since patch 7.3 it can be
@@ -11,6 +15,10 @@ internal sealed class PhoenixDownItem : BaseItem
 
 	private string _lastWait = string.Empty;
 
+	/// <summary>
+	/// Reads the feather's cast time in seconds and sets its check: a dead member the game accepts it on, and a cast
+	/// that can run to its end.
+	/// </summary>
 	public PhoenixDownItem(Item item) : base(item)
 	{
 		_castTime = item.CastTimeSeconds;

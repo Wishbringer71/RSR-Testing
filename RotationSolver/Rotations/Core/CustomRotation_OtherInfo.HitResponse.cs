@@ -163,6 +163,10 @@ public partial class CustomRotation
 		return 0f;
 	}
 
+	/// <summary>
+	/// Returns how many seconds an action's defensive effect lasts, by the action itself or else by its trait; 0 when
+	/// neither is known.
+	/// </summary>
 	private static float EffectDurationOfAction(uint actionId)
 	{
 		var seconds = DefensiveValues.DurationOf(actionId);

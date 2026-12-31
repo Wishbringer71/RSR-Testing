@@ -17,6 +17,7 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static partial class CrucibleRoute
 {
+	/// <summary>The kinds of space on a Crucible board, numbered as in the game's sheets.</summary>
 	internal enum Space : byte
 	{
 		None = 0,
@@ -832,6 +833,10 @@ internal static partial class CrucibleRoute
 
 	private static (Board? Route, int Current, bool Done, bool Answer) _campsiteAhead;
 
+	/// <summary>
+	/// True when a campsite, or a random space that can become one, lies on any way onward from the given space; the
+	/// space itself is not asked.
+	/// </summary>
 	private static bool CampsiteReachable(Board route, int from)
 	{
 		var reachable = false;
@@ -846,6 +851,10 @@ internal static partial class CrucibleRoute
 	// The stretch from the last battle ends at a space that may be a fight or the boss.
 	private static bool StretchEnds(Node node) => node.MayBeBattle || node.Kind == Space.Boss;
 
+	/// <summary>
+	/// Gives the board and the space of the last battle, from which the ways onward are walked. False with an empty
+	/// board when no battle was placed yet.
+	/// </summary>
 	private static bool TryStart(out Board route, out int start)
 	{
 		start = _lastBattle.Node;
@@ -898,6 +907,11 @@ internal static partial class CrucibleRoute
 		return battle != 0 && (_heavyBattles.Contains(battle) || CrucibleBoard.IsFinalBattle(battle));
 	}
 
+	/// <summary>
+	/// Builds every Crucible board from the raw game sheets: its spaces, what random ones can become, the ways between
+	/// them, their grid places and the rest counts of its campsites. On an error it traces it and returns the boards
+	/// read so far.
+	/// </summary>
 	private static Dictionary<uint, Board> Read()
 	{
 		var boards = new Dictionary<uint, Board>();

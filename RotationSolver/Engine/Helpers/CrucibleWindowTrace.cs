@@ -18,6 +18,10 @@ internal static class CrucibleWindowTrace
 	private static readonly HashSet<string> _seen = [];
 	private static int _run = -1;
 
+	/// <summary>
+	/// Registers the listeners for the Crucible's windows, for input on the windows that may start a board and for
+	/// territory changes.
+	/// </summary>
 	public static void Enable()
 	{
 		Svc.AddonLifecycle.RegisterListener(AddonEvent.PostSetup, OnWindow);
@@ -40,6 +44,10 @@ internal static class CrucibleWindowTrace
 		_crucibleEventSeen = false;
 	}
 
+	/// <summary>
+	/// Traces each click or input on the windows that may start a Crucible board, with event type, parameter and node.
+	/// The duty confirmation counts only after a Crucible window had an event in this territory.
+	/// </summary>
 	private static unsafe void OnTeamWindowEvent(AddonEvent type, AddonArgs args)
 	{
 		try
@@ -151,6 +159,10 @@ internal static class CrucibleWindowTrace
 	private const int GearPlaceValues = 5;
 	private const int GearRowValue = 3;
 
+	/// <summary>
+	/// Returns the index of the first value of the held-gear list in the named Crucible window, or -1 for a window
+	/// without one.
+	/// </summary>
 	private static int GearListStart(string addon) => addon switch
 	{
 		"XBMContentsMainHUD" => HudGearFirst,
@@ -195,6 +207,7 @@ internal static class CrucibleWindowTrace
 		BeastmasterRotation.NoteGearHeld(gear, GearPlaces);
 	}
 
+	/// <summary>Removes the window listeners and the territory handler; what was seen stays in memory.</summary>
 	public static void Disable()
 	{
 		Svc.AddonLifecycle.UnregisterListener(OnWindow);
@@ -202,6 +215,11 @@ internal static class CrucibleWindowTrace
 		Svc.ClientState.TerritoryChanged -= OnTerritoryChanged;
 	}
 
+	/// <summary>
+	/// Writes the values of each Crucible window to the trace once per run, the shop and the team screen at every
+	/// opening. Also takes the familiar ranks and HP points from the result window and the held gear from the windows
+	/// that list it.
+	/// </summary>
 	private static unsafe void OnWindow(AddonEvent type, AddonArgs args)
 	{
 		// A796: also the team screen before a board - since 7.58 it shows the true rank beside the synced one, which no

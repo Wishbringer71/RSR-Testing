@@ -72,6 +72,10 @@ internal static partial class NoCastingStatusHelper
 	internal static bool TakenOffTheList(uint statusId)
 		=> !OtherConfiguration.NoCastingStatus.Contains(statusId) && Array.IndexOf(StatusLists.NoCastingStatus, statusId) >= 0;
 
+	/// <summary>
+	/// Classifies a status by its English effect text: every action does harm, acting at one moment does harm, or
+	/// neither. Kept per status; an unreadable sheet counts as neither for the rest of the session.
+	/// </summary>
 	private static StopKind KindOf(uint statusId)
 	{
 		if (_kinds.TryGetValue(statusId, out var known))
@@ -100,6 +104,11 @@ internal static partial class NoCastingStatusHelper
 		return kind;
 	}
 
+	/// <summary>
+	/// Reads the player's statuses for the seconds until acting harms him: Harm is 0 under a status that hurts with
+	/// every action, else the next harmful moment; Window is the start of the last stretch of any other listed status.
+	/// MaxValue for none. Also notes statuses that ended.
+	/// </summary>
 	private static StopTimes Read()
 	{
 		var harm = float.MaxValue;

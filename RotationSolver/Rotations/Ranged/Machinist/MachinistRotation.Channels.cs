@@ -24,7 +24,11 @@ public partial class MachinistRotation
 	/// </summary>
 	public static bool BatteryKeptBetweenFights => _batteryKept == true;
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Updates the base state and measures whether the Battery stays between two fights: compares its value at the end
+	/// of one with that at the start of the next in the same territory, once per session, and writes the result to the
+	/// trace.
+	/// </summary>
 	protected override void UpdateServices()
 	{
 		base.UpdateServices();

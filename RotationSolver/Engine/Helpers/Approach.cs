@@ -25,6 +25,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static class Approach
 {
+	/// <summary>
+	/// What is known of one enemy that may be running to the goal enemy: its distances over time in yalms, and whether
+	/// it has a target, has looked at the player's side or has already acted.
+	/// </summary>
 	private sealed class Track
 	{
 		public uint NameId;
@@ -225,6 +229,10 @@ internal static class Approach
 		return seconds > 0f && closed > 0f ? Math.Max(0f, track.Now - arrival) * seconds / closed : null;
 	}
 
+	/// <summary>
+	/// Records the enemy's distance to the goal and moves the marks for its closing rate on once per GCD. Whether it
+	/// has looked at the player's side is kept for good once true; until then its having a target is read anew.
+	/// </summary>
 	private static void Follow(Track track, IBattleChara enemy, float distance, DateTime now)
 	{
 		track.At = now;

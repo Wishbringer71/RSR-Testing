@@ -74,6 +74,10 @@ public sealed partial class BLU_Reborn
 		return WaitsForFlute(recast) && FlutePlan is { } plan && !HoldCostsUse(action, plan.WaxingIn);
 	}
 
+	/// <summary>
+	/// True when Moon Flute comes soon enough that holding a spell with this recast (seconds) pays off. False without a
+	/// flute plan, or once waiting for a due flute has cost as much as its window gains.
+	/// </summary>
 	private bool WaitsForFlute(float recast)
 		=> FlutePlan is { } plan && plan.WaxingIn < plan.Raise * recast
 			&& (!_moonFluteWasComing || (float)(DateTime.UtcNow - _moonFluteComingSince).TotalSeconds * plan.HoldCostPerSecond < plan.Net);

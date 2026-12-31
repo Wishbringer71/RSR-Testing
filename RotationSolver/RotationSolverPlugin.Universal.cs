@@ -46,6 +46,11 @@ public sealed partial class RotationSolverPlugin : IAsyncDalamudPlugin
 		Service.Config.Save();
 	}
 
+	/// <summary>
+	/// Lets each window tied to an occasion - the Crucible's team, shop, camp, route, treasure and spoils, and the
+	/// Masked Carnivale's spell set - open or close itself by what is happening in the game. Called once per display
+	/// update.
+	/// </summary>
 	private static void FollowOccasions()
 	{
 		_crucibleTeamWindow?.FollowOccasion();

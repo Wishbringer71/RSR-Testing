@@ -174,6 +174,10 @@ internal static unsafe class ReportedDamage
 
 		internal uint Pending { get; private set; }
 
+		/// <summary>
+		/// Drops everything known about this character's reported hits, so that the next reading starts from a new
+		/// baseline.
+		/// </summary>
 		internal void Forget()
 		{
 			Pending = 0;
@@ -183,6 +187,11 @@ internal static unsafe class ReportedDamage
 			_fatalSince = 0;
 		}
 
+		/// <summary>
+		/// Reads the game's list of hits reported on a character and sets Pending to the damage, in HP, not yet taken
+		/// from his health. The first call only sets the baseline; an entry counts until confirmed, until the health
+		/// fell by it, or until its longest wait has passed.
+		/// </summary>
 		internal void Read(IBattleChara who)
 		{
 			Pending = 0;
@@ -339,6 +348,10 @@ internal static unsafe class ReportedDamage
 		}
 	}
 
+	/// <summary>
+	/// Raises the longest wait between a hit's report and its damage (milliseconds) seen this session, and traces a new
+	/// maximum.
+	/// </summary>
 	private static void MeasureWait(long waitMs)
 	{
 		if (waitMs > _longestWaitMs)
@@ -348,6 +361,7 @@ internal static unsafe class ReportedDamage
 		}
 	}
 
+	/// <summary>Returns the damage of all effects one action has on a target, in HP; 0 when it does none.</summary>
 	private static uint DamageOf(FFXIVClientStructs.FFXIV.Client.Game.Character.ActionEffectHandler.TargetEffects effects)
 	{
 		uint sum = 0;

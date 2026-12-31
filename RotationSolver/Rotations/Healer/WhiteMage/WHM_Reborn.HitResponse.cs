@@ -233,6 +233,10 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	private bool _holdsForBarrier;
 
+	/// <summary>
+	/// True when a tank's full-absorb barrier will still stand when the next Holy's stun lands, with at least the
+	/// configured number of enemies in Holy's radius, one of them still stunnable. Always false in a boss fight.
+	/// </summary>
 	private bool BarrierOutlastsHolyStun()
 	{
 		// Group pulls only: in a boss fight the rule does not apply.

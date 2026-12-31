@@ -65,6 +65,10 @@ public sealed class Phrase
 
 	internal static Phrase Say(string sentence, object?[]? values) => sentence.Length == 0 ? None : new([(sentence, values, null)]);
 
+	/// <summary>
+	/// Joins the parts of the phrase into one text: with shown in the interface language with client names, otherwise
+	/// in English. Values are put into the placeholders; phrases among them are translated along.
+	/// </summary>
 	private string Write(bool shown)
 	{
 		var text = string.Empty;

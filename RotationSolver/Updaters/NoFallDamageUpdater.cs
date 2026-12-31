@@ -18,11 +18,19 @@ internal static class NoFallDamageUpdater
 	// actor and a flag word and returning the damage.
 	private const string FallDamageSignature = "E8 ?? ?? ?? ?? 48 ?? ?? ?? ?? 48 ?? ?? C6 05 ?? ?? ?? ?? ?? 48 ?? ?? ??";
 
+	/// <summary>
+	/// Signature of the game's hooked fall damage function: takes the address of the falling actor and a flag word,
+	/// returns the damage.
+	/// </summary>
 	private delegate int FallDamageDelegate(nint actor, uint flags);
 
 	private static Hook<FallDamageDelegate>? _fallDamageHook;
 	private static bool _unavailableReported;
 
+	/// <summary>
+	/// Creates the hook on the game's fall damage function without switching it on; Update does that. If the signature
+	/// is not found, it logs an error and no hook exists.
+	/// </summary>
 	public static void Enable()
 	{
 		try
@@ -73,6 +81,9 @@ internal static class NoFallDamageUpdater
 		}
 	}
 
+	/// <summary>
+	/// Switches the fall damage hook off and disposes it when the plugin unloads; a failure is logged.
+	/// </summary>
 	public static void Disable()
 	{
 		try

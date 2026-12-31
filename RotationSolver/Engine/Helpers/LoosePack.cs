@@ -58,6 +58,10 @@ internal static class LoosePack
 		return DataCenter.Role == JobRole.Tank && !DataCenter.IsPvP && CustomRotation.HasTankStance && !player.IsInCriticalClass();
 	}
 
+	/// <summary>
+	/// Clears what was gathered on the loose enemies of a pull: area hits, own hits, held enemies and those whose
+	/// enmity the player leads in vain.
+	/// </summary>
 	private static void Forget()
 	{
 		_areasOn.Clear();
@@ -179,6 +183,10 @@ internal static class LoosePack
 		}
 	}
 
+	/// <summary>
+	/// True when the enemy's target is a living party member who is no tank; false without a target or when it attacks
+	/// anyone outside the party list.
+	/// </summary>
 	private static bool AttacksNoTank(IBattleChara enemy)
 	{
 		if (enemy.TargetObjectId == 0)

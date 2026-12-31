@@ -23,12 +23,14 @@ internal static class PullGuard
 	private static bool _heldWritten;
 	private static bool _openedWritten;
 
+	/// <summary>Starts listening for ready checks in the game's log and for area changes.</summary>
 	internal static void Enable()
 	{
 		Svc.Chat.LogMessage += OnLogMessage;
 		Svc.ClientState.TerritoryChanged += OnTerritoryChanged;
 	}
 
+	/// <summary>Stops listening for ready checks and area changes and forgets an open ready check.</summary>
 	internal static void Disable()
 	{
 		Svc.Chat.LogMessage -= OnLogMessage;
@@ -39,6 +41,10 @@ internal static class PullGuard
 	/// <summary>Whether a ready check is open: begun, and not yet complete, left behind in another area or ended by a fight.</summary>
 	internal static bool ReadyCheckOpen => _openSince != null;
 
+	/// <summary>
+	/// Tracks the ready check from the game's log messages: one begun by anyone opens it, its completion closes it.
+	/// Works in every client language.
+	/// </summary>
 	private static void OnLogMessage(ILogMessage message)
 	{
 		switch (message.LogMessageId)

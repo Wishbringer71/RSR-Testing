@@ -31,6 +31,7 @@ Diese Datei gilt in jeder Lage. Die übrigen Regeln stehen je genau einmal im Re
 | Release-Text, `CHANGELOG.md` | `.claude/rules/release-texte.md` | ebenso |
 | `CLAUDE.md` oder `.claude/` ändern | `.claude/rules/regeldateien.md` | ebenso |
 | Eine Regel ändern, den Zweck einer Regel in einer Lage ohne Wortlaut bestimmen | `docs/method/03-regel-kommentar.md`: Herkunft, Wortlaut, Fälle je Regel (die Kommentierung) | Read, unter dem Titel der Regel |
+| Was eine Funktion tut, wo sie steht, wer sie ruft | `docs/functions/README.md`; `python3 .github/scripts/audit/function_docs.py find <Wort>`, `show <Name>` | nie die ganze Seite eines Ordners lesen; wie weit der Text trägt, sagt sein Stand (Konzept 27) |
 | Upstream-Sync | `.claude/skills/upstream-sync/SKILL.md` | Skill aufrufen, sonst die Datei lesen |
 | Er lädt Dateien hoch | `.claude/skills/upload-auswertung/SKILL.md` | ebenso |
 | Neue FFXIV-Version (Patchnotes in den Lodestone-Nachrichten) | `.claude/skills/spielpatch/SKILL.md` | ebenso |

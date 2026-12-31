@@ -241,6 +241,10 @@ internal partial class OtherConfiguration
 	/// </summary>
 	internal static string? GameVersion => _gameVersion ??= ReadGameVersion();
 
+	/// <summary>
+	/// Returns the client's game version joined with its expansion versions by slashes, or null while the main version
+	/// cannot be read. Expansion slots without a valid version are left out; a failure is logged once per session.
+	/// </summary>
 	private static unsafe string? ReadGameVersion()
 	{
 		try
@@ -284,6 +288,7 @@ internal partial class OtherConfiguration
 
 	private static bool _gameVersionFailureLogged;
 
+	/// <summary>True for a text of ASCII digits and dots with at least one digit; false for null or empty.</summary>
 	private static bool IsVersionText(string? text)
 	{
 		if (string.IsNullOrEmpty(text))
@@ -641,6 +646,11 @@ internal partial class OtherConfiguration
 			}
 		}
 
+		/// <summary>
+		/// Returns a status line on the table: game version, method, the number of entries measured, confirmed, known
+		/// only from earlier versions, refuted and set aside, and how the last load and save went. Reads the game
+		/// version again if it was missing.
+		/// </summary>
 		public string Summary()
 		{
 			lock (_memory)
@@ -781,6 +791,10 @@ internal partial class OtherConfiguration
 			SetAside,
 		}
 
+		/// <summary>
+		/// Adds one reading to the layer: raises its value and count and, for a clean reading with a figure to compare,
+		/// its clean count and its lowest and highest clean figure.
+		/// </summary>
 		private void Add(RevisionLayer<TValue> layer, TValue value, bool clean)
 		{
 			layer.Value = layer.Count == 0 ? value : higher(layer.Value!, value);
@@ -848,6 +862,11 @@ internal partial class OtherConfiguration
 			into.High = Math.Max(into.High, other.High);
 		}
 
+		/// <summary>
+		/// Merges the entries on disk into those of memory and returns the memory dictionary, changed in place. The
+		/// same history keeps the higher counts, different ones are added up; a taken-over layer this session refuted
+		/// joins the refuted place.
+		/// </summary>
 		private Dictionary<uint, RevisionEntry<TValue>> Merge(Dictionary<uint, RevisionEntry<TValue>> mine,
 			Dictionary<uint, RevisionEntry<TValue>> onDisk)
 		{
@@ -946,6 +965,9 @@ internal partial class OtherConfiguration
 			return null;
 		}
 
+		/// <summary>
+		/// Returns the number of readings in an entry over its running, taken-over, refuted and set-aside parts.
+		/// </summary>
 		private static int Readings(RevisionEntry<TValue> entry)
 			=> (entry.Current?.Count ?? 0) + (entry.Inherited?.Count ?? 0) + (entry.Refuted?.Count ?? 0)
 				+ (entry.Quarantined?.Count ?? 0);
@@ -1040,6 +1062,9 @@ internal partial class OtherConfiguration
 			return setAside;
 		}
 
+		/// <summary>
+		/// Sets an invalid value aside in the entry as text, replacing the one set aside before, and counts it.
+		/// </summary>
 		private static void Quarantine(RevisionEntry<TValue> entry, TValue value)
 		{
 			entry.Quarantined ??= new RevisionQuarantine();

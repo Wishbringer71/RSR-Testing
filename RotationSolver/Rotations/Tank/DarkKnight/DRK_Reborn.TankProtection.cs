@@ -65,6 +65,11 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			: HoldSingleDefense(BarrierWaitsToBeSpent(onPlayerOnly), "Dark Knight: a barrier waits to be spent");
 	}
 
+	/// <summary>
+	/// Returns whether damage mitigation should wait so that a barrier of The Blackest Night breaks: a pack strikes its
+	/// bearer, a healer lives, no boss or tankbuster is there and he is above HealthForDyingTanks. onPlayerOnly asks
+	/// for the player's barrier alone.
+	/// </summary>
 	private bool BarrierWaitsToBeSpent(bool onPlayerOnly)
 	{
 		if (NumberOfHostilesInRange < BlackestNightMinHostiles)

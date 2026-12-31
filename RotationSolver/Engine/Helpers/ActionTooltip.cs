@@ -270,6 +270,10 @@ internal static partial class ActionTooltip
 			&& !text.StartsWith("Restores", StringComparison.Ordinal) && !text.Contains("Changes ", StringComparison.Ordinal));
 	}
 
+	/// <summary>
+	/// Tests the action's English tooltip text against the pattern; false when the sheet or the row is missing or
+	/// reading it throws.
+	/// </summary>
 	private static bool TextMatches(uint actionId, Regex wording)
 	{
 		try
@@ -887,6 +891,10 @@ internal static partial class ActionTooltip
 		return CompareAreaToSingle(area, targets, single, tieToArea: true);
 	}
 
+	/// <summary>
+	/// Compares the total tooltip potency of an area action on the given number of enemies with that of a single-target
+	/// action on one; true when either potency cannot be read, and on a tie only with tieToArea.
+	/// </summary>
 	private static bool CompareAreaToSingle(uint area, int targets, uint single, bool tieToArea)
 	{
 		if (!TryPotencyOn(area, targets, out var areaTotal) || !TryPotencyOn(single, 1, out var singleTotal))

@@ -1,0 +1,10 @@
+{"k":"SAM_Reborn.AoeComboReaches","c":"d5afa6f6fdd3","t":"1975a7b68ce5","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SAM_Reborn.CountDownAction(float)","c":"47b9731b01c9","x":"Returns Meikyo Shisui once the seconds left reach the MeikyoShisuiCountdown setting, then True North in the last seconds, otherwise the base choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"SAM_Reborn.HiganbanaComes","c":"412e15fff2a1","t":"df11277829b0","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SAM_Reborn.UseMeditateInPause(out IAction?)","c":"15163fa0d046","t":"b2a609d7420d","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SamuraiRotation","c":"7549a0bb0638","x":"Base class of all Samurai rotations: Sen, Kenki and Kaeshi gauge, buff times, ready checks, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"SamuraiRotation.ChitenPays()","c":"5634dc01492d","t":"6ba396f34ec1","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SamuraiRotation.DisplayBaseStatus()","c":"68f14fde8cfd","x":"Draws the Samurai's debug lines: Sen, Kenki, meditation stacks, Kaeshi, the two buffs and which Iaijutsu and Tsubame-gaeshi actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"SamuraiRotation.FugetsuOrFukaEndsFirst","c":"d36ef924fb1e","x":"Names the buff with less time left, \"Fugetsu\" or \"Fuka\", or \"Equal\"; null unless both are up. The Samurai area combo renews the named one first.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"SamuraiRotation.MineuchiIsBackForChiten()","c":"f0ab5ad3ce10","t":"32d9ef431761","w":"-","s":"2026-12-31T18:21Z","v":[]}
+{"k":"SamuraiRotation.SenCount","c":"d01fdcae8787","x":"Returns how many of the three Sen (Getsu, Setsu, Ka) are held, 0 to 3.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}

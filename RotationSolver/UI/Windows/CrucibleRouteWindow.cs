@@ -10,6 +10,10 @@ namespace RotationSolver.UI.Windows;
 /// </summary>
 internal sealed class CrucibleRouteWindow : RecommendationWindow
 {
+	/// <summary>
+	/// Creates the Crucible route window under its fixed title; it opens and closes with DrawConditions, asked by
+	/// RecommendationWindow.
+	/// </summary>
 	public CrucibleRouteWindow() : base("RSR - Crucible route")
 	{
 	}

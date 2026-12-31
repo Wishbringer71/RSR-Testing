@@ -713,6 +713,10 @@ internal static partial class CrucibleBoard
 		}
 	}
 
+	/// <summary>
+	/// Returns the heaviest damage the player was measured to take in this battle, as a share of his maximum HP without
+	/// Crucible gear, read for the team's rank where that is known; null before it was measured.
+	/// </summary>
 	private static float? LearnedLoad(uint battle)
 	{
 		lock (OtherConfiguration.CrucibleFightLoadsGate)
@@ -1030,6 +1034,11 @@ internal static partial class CrucibleBoard
 		return 0;
 	}
 
+	/// <summary>
+	/// Reads the Crucible's fights and their enemies from the game sheets, and on the way fills the element names, each
+	/// fight's ailments and harms, each board's fights and the final fights. Returns an empty list when the battle
+	/// sheet is missing.
+	/// </summary>
 	private static List<(uint Row, Enemy[] Enemies)> Read()
 	{
 		var fights = new List<(uint Row, Enemy[] Enemies)>();
@@ -2430,6 +2439,11 @@ internal static partial class CrucibleBoard
 		return (gain, weight);
 	}
 
+	/// <summary>
+	/// Weighs the damage seen since RSR loaded: the player's share of it, the physical share of his and of the
+	/// familiars' damage, the mean gain of a critical hit and the auto-attack share of the damage taken. Shares lean on
+	/// start values that count less with each fight.
+	/// </summary>
 	private static (float Share, float Physical, float FamiliarPhysical, float CritGain, float Auto) WeighPace()
 	{
 		var familiarTyped = _familiarPhysical + _familiarMagic;
@@ -2450,6 +2464,10 @@ internal static partial class CrucibleBoard
 		return (float)(((measured * fights) + (start * ShareStartFights)) / (fights + ShareStartFights));
 	}
 
+	/// <summary>
+	/// Adds a hit of the current familiar to the damage of its source - auto-attack, Trick, Release or other - and, in
+	/// a Crucible fight, a Trick or Release hit with its sheet potency to that familiar's measure.
+	/// </summary>
 	private static void RecordFamiliarDamage(Lumina.Excel.Sheets.Action action, uint amount)
 	{
 		var pet = BeastmasterRotation.CurrentPet;
@@ -3462,6 +3480,9 @@ internal static partial class CrucibleBoard
 		return 1f + (bonus * (float)(dealt / _ownDamage));
 	}
 
+	/// <summary>
+	/// Returns the enemy's name as EnemyNames shows it, or "#" and the id when the sheet has no such row.
+	/// </summary>
 	internal static string EnemyName(uint nameId)
 	{
 		return Service.GetSheet<Lumina.Excel.Sheets.BNpcName>()?.GetRowOrDefault(nameId) is { } row

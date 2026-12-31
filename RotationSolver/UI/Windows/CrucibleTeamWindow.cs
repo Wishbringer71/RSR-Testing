@@ -10,6 +10,10 @@ namespace RotationSolver.UI.Windows;
 /// </summary>
 internal sealed class CrucibleTeamWindow : RecommendationWindow
 {
+	/// <summary>
+	/// Creates the Crucible team window under its fixed title; it opens and closes with DrawConditions, asked by
+	/// RecommendationWindow.
+	/// </summary>
 	public CrucibleTeamWindow() : base("RSR - Crucible team")
 	{
 	}

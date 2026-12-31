@@ -122,6 +122,11 @@ public sealed partial class BST_Reborn
 		};
 	}
 
+	/// <summary>
+	/// Builds the start state of the TP plan from the live game: own and familiar TP, instincts, combo count, the
+	/// running heart or finisher glow with its time left, and in how many weave slots Rally, Rallying Cheer, Avalanche
+	/// Axe and Trick are ready.
+	/// </summary>
 	private BeastmasterTPPlan.State TPState(in BeastmasterTPPlan.Rules rules)
 	{
 		var heart = BeastmasterTPPlan.NoHeart;

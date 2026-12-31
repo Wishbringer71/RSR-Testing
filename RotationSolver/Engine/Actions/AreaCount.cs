@@ -124,6 +124,10 @@ internal static class AreaCount
 		return count;
 	}
 
+	/// <summary>
+	/// Gets the potency per GCD of an area attack and of the single target one it replaces at the synced level, cached
+	/// per action and level. False when either side has no learned step or a tooltip states no potency.
+	/// </summary>
 	private static bool TryFigures(uint id, Exchange exchange, out Figures figures)
 	{
 		var key = (id, DataCenter.PlayerSyncedLevel());
@@ -177,6 +181,10 @@ internal static class AreaCount
 		return true;
 	}
 
+	/// <summary>
+	/// Returns the last action of a list, ordered by level, that the player's synced level has, or null when none is
+	/// learned.
+	/// </summary>
 	private static ActionID? Learned(ActionID[] versions)
 	{
 		var level = DataCenter.PlayerSyncedLevel();
@@ -225,6 +233,10 @@ internal static class AreaCount
 	// "Upon execution, Refulgent Arrow will strike the selected target three times" (Barrage).
 	private const float BarrageHits = 3f;
 
+	/// <summary>
+	/// Writes the required number of enemies and its potencies to the trace, once per action until the level or the
+	/// number changes.
+	/// </summary>
 	private static void Tell(IBaseAction action, int count, float first, float further, float single)
 	{
 		var told = (DataCenter.PlayerSyncedLevel(), count);
@@ -237,6 +249,9 @@ internal static class AreaCount
 		DefenseTrace.Line($"area count of {action.Name} at level {told.Item1}: {count} (per GCD {first:F0} and {further:F0} for each further enemy, against {single:F0})");
 	}
 
+	/// <summary>
+	/// Builds the lookup from every area action id, in all its versions and combo steps, to the exchange it belongs to.
+	/// </summary>
 	private static Dictionary<uint, Exchange> Index()
 	{
 		Dictionary<uint, Exchange> index = [];

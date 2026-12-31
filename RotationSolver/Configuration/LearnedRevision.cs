@@ -34,6 +34,9 @@ internal sealed class RevisionEntry<TValue>
 	/// </summary>
 	public RevisionLayer<TValue>? Refuted { get; set; }
 
+	/// <summary>
+	/// Returns a copy of the entry with its own layers and quarantine record; the values inside the layers are shared.
+	/// </summary>
 	public RevisionEntry<TValue> Copy()
 	{
 		return new RevisionEntry<TValue>
@@ -76,6 +79,9 @@ internal sealed class RevisionLayer<TValue>
 	/// </summary>
 	public bool OldFile { get; set; }
 
+	/// <summary>
+	/// Returns a copy of the layer; its value is shared, as a reading replaces the value rather than changing it.
+	/// </summary>
 	public RevisionLayer<TValue> Copy()
 	{
 		return new RevisionLayer<TValue>

@@ -137,6 +137,10 @@ public partial class BlueMageRotation
 		return burst;
 	}
 
+	/// <summary>
+	/// Fills the list of spells worth casting in a Moon Flute window: ready time, recast, casts needed and potency
+	/// beyond the filler, best per GCD first. Covers slotted damage spells on longer recasts and damage over time.
+	/// </summary>
 	private void CollectWindowSpells(float filler)
 	{
 		_windowSpells.Clear();
@@ -171,6 +175,10 @@ public partial class BlueMageRotation
 		_windowSpells.Sort(static (a, b) => b.PerGcd.CompareTo(a.PerGcd));
 	}
 
+	/// <summary>
+	/// Adds a spell to the Moon Flute window list; of several in the same recast group only the one with the highest
+	/// potency stays.
+	/// </summary>
 	private void AddWindowSpell(WindowSpell spell)
 	{
 		for (var i = 0; i < _windowSpells.Count; i++)

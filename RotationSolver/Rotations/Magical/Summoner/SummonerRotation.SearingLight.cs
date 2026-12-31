@@ -145,7 +145,10 @@ public partial class SummonerRotation
 		}
 	}
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Runs the base's update and then the record of the summon phases in which another Summoner's Searing Light was
+	/// up.
+	/// </summary>
 	protected override void UpdateInfo()
 	{
 		base.UpdateInfo();
@@ -205,6 +208,10 @@ public partial class SummonerRotation
 		: JobGauge.IsPhoenixReady ? SearingPhase.Phoenix
 		: SearingPhase.Bahamut;
 
+	/// <summary>
+	/// Returns the phase the big summon button currently stands for: Solar Bahamut, Phoenix or Bahamut; None when it
+	/// shows anything else.
+	/// </summary>
 	private static SearingPhase BigSummonOnButton => Service.GetAdjustedActionId(ActionID.SummonBahamutPvE) switch
 	{
 		ActionID.SummonSolarBahamutPvE => SearingPhase.Solar,

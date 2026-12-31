@@ -140,6 +140,10 @@ internal static class OwnSpeed
 		_endsAt = DateTime.MaxValue;
 	}
 
+	/// <summary>
+	/// Appends the active meal to the trace text - its row, quality, seconds left and each bonus - or "no food". Also
+	/// remembers when it ends and starts watching the attributes it raises.
+	/// </summary>
 	private static void AppendMeal(StringBuilder text, DateTime now)
 	{
 		if (!TryReadMeal(out var param, out var remaining))
@@ -215,6 +219,10 @@ internal static class OwnSpeed
 		}
 	}
 
+	/// <summary>
+	/// Writes the trace line for a meal that ran out in combat, with every watched attribute that changed and the GCD
+	/// before and after, and clears the pending state.
+	/// </summary>
 	private static void WriteEnd()
 	{
 		_endPending = false;
@@ -236,6 +244,7 @@ internal static class OwnSpeed
 		DefenseTrace.Line(text.ToString());
 	}
 
+	/// <summary>True when any watched attribute differs from its value when watching began.</summary>
 	private static bool AnyWatchedMoved()
 	{
 		foreach (var (param, start) in _watched)
@@ -249,6 +258,9 @@ internal static class OwnSpeed
 		return false;
 	}
 
+	/// <summary>
+	/// Starts watching an attribute (BaseParam row) with its present value; does nothing when it is watched already.
+	/// </summary>
 	private static void Watch(int param)
 	{
 		foreach (var (watched, _) in _watched)
@@ -262,6 +274,10 @@ internal static class OwnSpeed
 		_watched.Add((param, Attribute(param)));
 	}
 
+	/// <summary>
+	/// Finds the player's running Well Fed status and returns its meal parameter and the seconds left; false with both
+	/// 0 when he has none.
+	/// </summary>
 	private static bool TryReadMeal(out ushort param, out float remaining)
 	{
 		foreach (ref readonly var status in Player.Object.GetStatuses())
@@ -279,6 +295,10 @@ internal static class OwnSpeed
 		return false;
 	}
 
+	/// <summary>
+	/// Returns the player's current value of an attribute by its BaseParam row; 0 for an unknown row or before the
+	/// character is loaded.
+	/// </summary>
 	private static unsafe int Attribute(int param)
 	{
 		var state = PlayerState.Instance();

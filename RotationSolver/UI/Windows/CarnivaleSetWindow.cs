@@ -11,6 +11,10 @@ namespace RotationSolver.UI.Windows;
 /// </summary>
 internal sealed class CarnivaleSetWindow : RecommendationWindow
 {
+	/// <summary>
+	/// Creates the Masked Carnivale window under its fixed title; it opens and closes with DrawConditions, asked by
+	/// RecommendationWindow.
+	/// </summary>
 	public CarnivaleSetWindow() : base("RSR - Masked Carnivale set")
 	{
 	}
