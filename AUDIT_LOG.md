@@ -45107,6 +45107,23 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* Eine Trankzeile mit dem Notfallzweig steht in `DefenseTrace.log` bei einem gemessenen Tankbuster nur mit einem Rest von höchstens 15 %.
 *Prüfgrad:* Rechnung, statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
 
+### A1665 · Trefferserie ohne Treffer auf den Heiler: gemessen, keine Regel (31.12.2026)
+
+*Frage:* Makrokosmos, Panhaima und Seraphenlehre brauchen den Treffer auf den Heiler nicht; eine Serie auf die Gruppe ohne ihn lernt RSR nicht.
+*Messung:* `ser.py` (Notizordner) über alle 29 Mitschnitte vom 01. bis 24.12.2026: Treffer derselben Gegneraktion auf mindestens zwei Gruppenmitglieder, mindestens zweimal binnen 20 s, der Aufzeichnende als Heiler: 282 Serien, 85 davon mit mindestens 25 % mittlerem Restschaden je Mitglied nach dem ersten Treffer. Den Heiler trafen 76 der 85 mehrfach, fünf einmal, vier nicht.
+*Entscheidung:* keine Zählung an der Gruppe. Sie lernte auch Folgen, in denen andere stehen blieben, und legte ein Werkzeug mit 120 bis 180 s Abklingzeit vor eine Folge, der beim nächsten Mal alle ausweichen.
+*Grenze:* Alle 282 Serien stammen von einem Weißmagier; die anderen Heiler stehen im Kampf an denselben Orten [Schätzung: gleiche Verteilung].
+*Prüfgrad:* Mitschnitte.
+
+### A1666 · Wirken stoppen: nur ein erwiesener Schlaf geht vor eine fällige Heilung (31.12.2026)
+
+*Lage:* Betäubung und Schlaf gegen ein gegnerisches Wirken gingen vor jeder Heilung, außer ein Mitglied stand in der kritischen Klasse; wie oft sie gelangen, stand nicht im Konzept.
+*Messung:* alle Stoppzeilen des Weißmagiers in den Spuren vom 06. bis 22.12.2026 (`stp.py`, Notizordner), je Wirken am Mitschnitt verfolgt. Sanctus und Sanctga trafen 12 Wirkende vor dem Ende und stoppten 8; Schlummer traf 5 und stoppte 1. Gewählt wurden mehr, als trafen: Das Wirken endete vorher (andere betäubten, der Gegner fiel) oder der GCD ging anders. Gelernte Tabellen vom 25.12.2026: 31 widerstehende Arten, 13 gestoppte Aktionen (17 Abbrüche, 1 Fehlschlag).
+*Regel:* Ein Schlaf auf ein Wirken, das noch kein Schlaf gestoppt hat, geht nur auf einen GCD, den keine Heilung braucht (`SleepTryAllowed`, wie bei übernommenen Sperren). Betäubung und erwiesener Schlaf behalten den Vorrang; die verlassbare Fläche zählt weiter wie ein sicherer Treffer.
+*Verworfen:* den Vorrang ganz streichen (nimmt Sanctus zwei von drei gelungenen Stopps); den Schlaf ganz streichen (13 Aktionen hat er gestoppt); an der Gegnerart statt an der Aktion messen (eine Tabelle, die es nicht gibt, für denselben Entscheid); ein unterbrechbares Wirken als erwiesen führen (das Merkmal sagt nichts über die Immunität der Art gegen Schlaf).
+*Vorhersage:* Folgt in `DefenseTrace.log` auf „sleep to stop a cast“ ein Schlaf auf eine Aktion ohne früheren Abbruch, war in diesem Moment keine Heilung fällig; sonst nennt „sleep not cast on“ die Heilung als Grund.
+*Prüfgrad:* Spuren und Mitschnitte, statisch, Compile; die Regel ist im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

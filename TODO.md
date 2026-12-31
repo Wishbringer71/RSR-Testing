@@ -46,22 +46,6 @@ Ort: `HealAheadOfDamage`, Gründe der Vorausschau, Vorlauf.
 Nächster Schritt: je Punkt im Loop Text oder Regel angleichen; die Linie für abweichende Schwellen durchspielen.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### Trefferserie zählt nur mit Treffer auf den Heiler · N
-Eine Serie, die die Gruppe trifft und den Heiler nicht, lernt RSR nicht; Makrokosmos, Panhaima und Seraphenlehre bleiben
-dort liegen, obwohl sie den Treffer auf den Heiler nicht brauchen.
-Ort: `HitSeries`, `CustomRotation.HitSeriesHitsLeft`.
-Nächster Schritt: am Code messen, wie die Serie für die drei Heiler zählt; Zählung an der Gruppe im Loop prüfen.
-Konzept 08, „Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“.
-
-### Stopp eines gegnerischen Wirkens: Bilanz ohne Erfolgsquote · N
-Die Regel stellt den Schlaf vor eine fällige Heilung und zählt eine verlassbare Fläche wie einen sicheren Treffer; wie
-oft ein Schlaf ein Wirken nach dem strengen Maß gestoppt hat, steht nicht im Konzept. Scheitert er, kam die Heilung einen
-GCD später.
-Ort: `CustomRotation.StopEnemyCast`, `SleepInterruptWatch`.
-Nächster Schritt: aus allen Mitschnitten und Spuren Versuche, Abbrüche, Widerstände und zu späte Schlafe zählen; daran
-im Loop den Vorrang vor der Heilung und die verlassbare Fläche entscheiden.
-Konzept 08, „Ein gegnerisches Wirken stoppen“.
-
 ### Unterbrechung außerhalb ihrer Grenzen: Fernkämpfer und Zwischenruf · N
 Ein unterbrechbarer Kegel auf die Gruppe wird vom Barden mit bereitem Haarscharfem Schuss nicht unterbrochen, vom Tank
 mit Tiefschlag statt Zwischenruf beantwortet (wirkungslos gegen betäubungsimmune Gegner); Heiler, Magier und Nahkämpfer

@@ -790,6 +790,10 @@ Abklingzeit 180 s.
   vor den vier Türmen von Ersticken des Fleisches statt gar nicht. Haima (die
   Einzelfassung) bleibt, wie sie ist: Die Serien auf einem Tank misst die Tankbuster-Tabelle (Konzept 13,
   „Die Tankbuster-Tabelle“), und der Weise setzt Haima schon auf jede Einzelabwehr.
+  *Eine Serie, die die Gruppe trifft und den Heiler nicht, zählt auch für diese drei nicht* (A1665), obwohl Makrokosmos, Panhaima und Seraphenlehre den Treffer auf ihn nicht brauchen. In den Mitschnitten vom 01. bis 24.12.2026 stehen
+  282 Serien auf die Gruppe eines Heilers (mindestens zwei Treffer auf mindestens zwei Mitglieder binnen 20 s). 85 davon nahmen der Gruppe nach dem ersten Treffer im Mittel noch 25 % und mehr; 76 dieser schweren Serien trafen den Heiler
+  mehrfach, fünf einmal, vier gar nicht. Eine der vier traf sechs bis sieben von acht Mitgliedern (Retter des Arkadions, 12 s Abstand), die anderen zwei bis fünf. Gelernt werden solche Folgen auch, wo andere stehen bleiben, statt auszuweichen; beim nächsten Mal läge das Werkzeug
+  mit 120 bis 180 s Abklingzeit vor einer Folge, der alle ausweichen. *Preis:* In vier Serien in 24 Tagen antworten nur die Heilungen nach den Schwellen.
 - *Die Menge der Serie* (seine Vorgabe vom 16.12.2026, Heilungen nach Schwelle und Umfang, Konzept 07,
   „Heilungen über der Schwelle“; Option „Keep the party heal tools out of a light hit series“, ab Werk an): In eine
   Serie geht das Werkzeug – Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre, bei jedem Heiler dieselbe Prüfung – nur,
@@ -2170,6 +2174,7 @@ Belege abgerufen 18.10.2026 (xivapi v2, Blätter `Action` und `Status`, englisch
 | Sanctus-Streckung (A50, A272) | dieselbe Betäubung | Ein wirkender Gegner ist nicht betäubt; liegt die Betäubung des letzten Sanctga schon auf ihm, ist sein Wirken ohnehin gestoppt. Kein Konflikt. |
 | Sanctus-Zurückhaltung für die Barriere des Dunkelritters und bei verlangsamter Gruppe | hält Sanctus zurück | Der Stopp geht vor: Ein laufender Angriff ist sicher, die Gründe der Zurückhaltung sind spätere oder Ressourcen-Gründe (seine Spielweise). |
 | Heilung, Notfall | der GCD des Heilers | Steht ein Mitglied in der kritischen Klasse, gehört der GCD der Heilung. |
+| Fällige Heilung ohne Notfall | derselbe GCD | Betäubung und erwiesener Schlaf gehen vor, ein ungeprüfter Schlaf wartet („Entscheidung“, A1666). |
 | Wiederbelebung, Swiftcast | der GCD, Spontanzauber | Swiftcast wird nie für den Stopp verbraucht (seine Vorgabe). |
 | Wiederbelebung ohne Swiftcast | derselbe GCD | Der Stopp geht vor: Er verhindert einen Treffer jetzt; die Wiederbelebung verschiebt sich um einen GCD, ihr Ergebnis nicht. |
 | Unterbrechung und Betäubung anderer Spieler | dasselbe Wirken | Annahme über fremde Spieler, kein Grund zu warten; bei unterbrechbarem Wirken sagt die Protokollzeile, dass ein anderer es gewesen sein kann. |
@@ -2212,7 +2217,22 @@ Reinigung, Herausforderung, Wiederbelebung und Heilung. Unter mehreren das Wirke
 1. *Der eigene Stopper des Jobs* (`CustomRotation.StopEnemyCastByJob`; Stufe „Job", weil unter Heilern und Magiern nur
    Weißmagier und Blaumagier eine Betäubung haben). Blaumagier: „Der Blaumagier stoppt mit eigenen Zaubern“. Weißmagier: Sanctga, wenn der Gegner im Umkreis steht, sich noch betäuben lässt
    (`StunWatch.CanStillBeStunned`, kein Boss) und die Zeit reicht.
-2. *Sonst der Schlaf*, wenn die Zeit reicht.
+2. *Sonst der Schlaf*, wenn die Zeit reicht. Vor eine fällige Heilung geht er nur, wo der Abbruch erwiesen ist: Ein Schlaf hat diese Aktion schon einmal gestoppt (`SleepInterruptWatch.IsProvenStoppable`, A1666).
+   Dass das Spiel ein Wirken als unterbrechbar führt, belegt das nicht: Es sagt nichts über die Immunität der Art gegen Schlaf. Jedes andere Wirken testet er auf einem GCD, den keine Heilung braucht.
+
+**Warum die Betäubung vor der Heilung bleibt und der ungeprüfte Schlaf nicht (A1666).** Ausgang aller Stoppversuche des Weißmagiers in den Spuren vom 06. bis 22.12.2026, an den Mitschnitten bestimmt:
+
+| Stopper | gewählt für | traf den Wirkenden vor dem Ende | davon gestoppt | ging trotzdem los |
+|---|---|---|---|---|
+| Sanctus, Sanctga | 21 Wirken | 12 | 8 | 3 (eines unklar: der Gegner fiel) |
+| Schlummer | 13 Wirken | 5 | 1 | 3 (ein weiteres stoppte erst die Betäubung danach) |
+
+Vier der fünf Arten, die Schlummer traf, waren immun; drei davon standen aus einer älteren Spielversion gesperrt und bekamen ihren einen neuen Versuch. Über alle Sitzungen (gelernte Tabellen, Stand 25.12.2026) stehen 31 widerstehende Arten
+13 Aktionen gegenüber, die ein Schlaf gestoppt hat, zusammen 17-mal. Der Schlaf gegen eine unbekannte Art misslingt also öfter, als er gelingt; gegen eine Aktion, die er schon gestoppt hat, gelangen vier weitere Schlafe bei höchstens einem Fehlschlag.
+- *Im Kampf:* Ein Mitglied steht bei 45 %, niemand in der kritischen Klasse, ein neuer Gegner beginnt eine Fläche von 4 s. Die Heilung geht zuerst; reicht die Zeit danach noch, testet der nächste GCD den Schlaf. Hat ein Schlaf diese Fläche
+  schon gestoppt, geht er zuerst, und die Heilung folgt einen GCD später auf ein Mitglied, das nichts abbekam.
+- *Verlassbare Fläche:* Sie zählt weiter wie ein sicherer Treffer. Ein erwiesener Stopp kostet höchstens den Schaden eines GCD und erspart allen das Ausweichen; ein unerwiesener nimmt keiner Heilung mehr den GCD.
+- *Gegenthese – so lernt die Regel seltener, was ein Schlaf stoppt:* Nur während einer fälligen Heilung. Seine Vorgabe, bei Flächen weiter zu testen, bleibt erfüllt, weil jeder freie GCD testet.
 
 „Die Zeit reicht" heißt für beide: Vom Wirken ist mehr übrig als die eigene Wirkzeit (null unter Dualcast oder
 Triplecast), der laufende GCD, die gemessene Zeit vom Ende des eigenen Wirkens bis zur Wirkung (vor der ersten Messung

@@ -103,14 +103,15 @@ public partial class CustomRotation
 
 			// The stored locks - its kind resisted, the fight's sleeps reached the limit, a sleep did not stop the action -
 			// hold in the game version that saw them. One from an earlier version is a hypothesis with one try in this one,
-			// and only on a GCD no heal needs (concept 13, "Stufe 4", 4b).
+			// and only on a GCD no heal needs (concept 13, "Stufe 4", 4b). The same for a cast no sleep is proven to stop (A1666).
 			var locks = SleepInterruptWatch.LocksOn(enemy, _sleepTries);
 			var busy = string.Empty;
-			if (locks == LockState.Holds || (locks == LockState.TakenOver && !SleepTryAllowed(out busy)))
+			var isTry = locks == LockState.TakenOver || !SleepInterruptWatch.IsProvenStoppable(enemy);
+			if (locks == LockState.Holds || (isTry && !SleepTryAllowed(out busy)))
 			{
 				SleepInterruptWatch.NoteLapse(enemy, locks == LockState.Holds
 					? "a stored lock holds: its kind resisted, the sleeps in this fight reached its limit, or a sleep did not stop the action"
-					: $"a lock from an earlier game version is tried only on a GCD no heal needs, and {busy}");
+					: $"a cast no sleep is proven to stop is tried only on a GCD no heal needs, and {busy}");
 				continue;
 			}
 

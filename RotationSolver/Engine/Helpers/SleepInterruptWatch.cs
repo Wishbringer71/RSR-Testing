@@ -382,13 +382,20 @@ public static class SleepInterruptWatch
 	}
 
 	// A cast on a single target - a debuff on one member - that a sleep has stopped before: known to be stoppable.
-	private static bool IsKnownStoppedOnOne(uint actionId)
-	{
-		if (!IsOnOneTarget(actionId))
-		{
-			return false;
-		}
+	private static bool IsKnownStoppedOnOne(uint actionId) => IsOnOneTarget(actionId) && HasStopped(actionId);
 
+	/// <summary>
+	/// Whether a sleep is proven to stop this enemy's cast: one has stopped the action before. The game's interruptible mark
+	/// proves nothing here, it does not tell whether the kind resists sleep. Only a proven sleep goes ahead of a heal that is
+	/// due (concept 08, "Ein gegnerisches Wirken stoppen", A1666): in the tables of 25.12.2026 31 kinds had resisted, 13
+	/// actions had been stopped.
+	/// </summary>
+	/// <param name="enemy">The casting enemy.</param>
+	/// <returns>True for such a cast.</returns>
+	internal static bool IsProvenStoppable(IBattleChara enemy) => HasStopped(enemy.CastActionId);
+
+	private static bool HasStopped(uint actionId)
+	{
 		lock (OtherConfiguration.SleepStoreGate)
 		{
 			return OtherConfiguration.SleepOutcomes.TryGetValue(actionId, out var reading) && reading.Stopped > 0;

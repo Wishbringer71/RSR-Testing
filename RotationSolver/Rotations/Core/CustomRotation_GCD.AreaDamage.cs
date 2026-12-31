@@ -5,7 +5,8 @@ namespace RotationSolver.Rotations;
 public partial class CustomRotation
 {
 	/// <summary>
-	/// Whether a try on a sleep lock taken over from an earlier game version may take this GCD (concept 13, rule 6): no heal
+	/// Whether a sleep that is only a try - on a lock taken over from an earlier game version (concept 13, rule 6) or on a
+	/// cast no sleep is proven to stop (concept 08, A1666) - may take this GCD: no heal
 	/// spell is due and nobody stands in the critical class. The sleep comes before the heals in the GCD path, and a try on a
 	/// kind that most likely still resists must not cost a heal - for healers and casters alike, both heal with the GCD.
 	/// </summary>
