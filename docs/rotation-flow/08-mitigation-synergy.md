@@ -1074,13 +1074,22 @@ Efflux (O12S), Dispersivity (Tsukuyomi), Exalted Wing (Innocence), Radiate Heat 
 von Savage, Extreme und Ultimate ist keiner ohne Modul dabei.
 - *Was RSR dort schon tut:* Eine solche Reihe zählt `HitSeries` von selbst mit; ab der zweiten Begegnung öffnet der erste
   Treffer die großen Gruppenheilungen für die übrigen („Die Menge der Serie“). Es fehlt nur die Gruppenminderung.
-- *Was sie brächte:* In seinen 27 Mitschnitten stehen 70 Reihen ab drei Treffern auf mehrere Mitglieder. Bei denen, die
-  nach dem ersten Treffer noch mindestens 25 % seiner Maximalgesundheit nahmen, ging außer bei neun ein Wirkbalken voraus, auch bei den
-  schweren (Ultimative Illusion: 21,7 s). Die neun nahmen nach dem ersten Treffer zusammen 28 bis 36 %; eine
-  Gruppenminderung von 10 bis 15 % hätte davon 3 bis 5 % verhindert und wäre dem nächsten großen Raidwide für ihre
-  Abklingzeit entzogen (Reflexion 60 s, die übrigen 90 bis 120 s).
-- *Verworfen:* die Gruppenminderung für eine laufende gelernte Reihe öffnen – sie gibt das Mittel für den kleineren
-  Treffer aus; die nächste Spitze aus gleichen Abständen vorhersagen – sie käme ab dem vierten von vier bis acht Treffern.
+- *Was sie brächte (A1668):* In seinen 29 Mitschnitten vom 01. bis 24.12.2026 stehen 75 Reihen ab drei Treffern auf
+  mindestens die halbe Gruppe, die nach dem ersten Treffer noch mindestens 10 % der Maximalgesundheit nahmen, im Mittel
+  über die Gruppe. Bei 38 ging in den 6 s davor kein Wirkbalken zu Ende. In den 15 s nach dem ersten Treffer, der Dauer
+  einer Gruppenminderung, nahm die Gruppe dort im Mittel 33 %; eine Minderung von 10 bis 15 % hätte davon 3 bis 5 % verhindert.
+  - *Preis:* Dieselbe Minderung fehlt danach für ihre Abklingzeit (Reflexion 60 s, die übrigen 90 bis 120 s). Das
+    schwerste Fenster von 15 s in dieser Zeit brachte im Mittel 28 % (60 s) bis 31 % (90 und 120 s). Bei 14 bis 15 der 38 kam
+    danach mehr als in der Reihe, bei acht bis neun gar nichts. Über alle hebt sich der verhinderte Schaden fast auf.
+  - *Überleben:* In 54 dieser Reihen ohne eigenen Wirkbalken starb an einem Folgetreffer ein Mitglied (Knallender Impakt,
+    ein Treffer über 26 %, 5 % zu viel); 15 % Minderung hätten es nicht gerettet. Kein anderes fiel unter 18 %.
+- *Entschieden:* Nullvariante. Der verhinderte Schaden ist gleich, aber die Reihe kommt in kleinen Treffern, zwischen
+  denen die Heilung greift, und was danach kommt, ist in gut einem Drittel der Fälle schwerer und fällt in einem Schlag. Dort
+  entscheidet die Minderung eher über Leben und Tod. Mit Wirkbalken öffnet dieselbe Größe die Abwehr, weil sie dann auch
+  den ersten Treffer mindert.
+- *Verworfen:* die Gruppenminderung für jede laufende gelernte Reihe öffnen – sie verschiebt den Schutz ohne Gewinn vom
+  schwereren Schlag auf die Reihe; sie nur öffnen, wenn der Rest ein Mitglied in die kritische Klasse brächte – sie hätte in keiner der
+  Reihen jemanden gerettet, und die Heilung geht dort schon vor; die nächste Spitze aus gleichen Abständen vorhersagen – sie käme ab dem vierten von vier bis acht Treffern.
 - *Grenze:* cactbot führt keine Zeitleisten für Tiefe Gewölbe unterhalb der Bosse, Jagdziele und FATEs; eine Reihe, die
   an Lebenspunkten statt an der Zeit hängt, hat keinen gleichen Abstand.
 

@@ -45134,6 +45134,15 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Grenze:* In den Spuren vom 05. bis 25.12.2026 führt eine einzige Zeile ein unterbrechbares Wirken (Stimme des Drachen, #13395); unterbrechbare Wirken von Nicht-Bossen sind in seinem Inhalt selten, wie viele davon Kegel sind, ist unbelegt.
 *Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
 
+### A1668 · Gruppenminderung in eine Trefferreihe ohne Wirkbalken: Bilanz mit dem nächsten Raidwide, nicht gebaut (31.12.2026)
+
+*Frage:* Neun Reihen ohne Wirkbalken nahmen je 28 bis 36 % nach dem ersten Treffer; soll der Rest einer gelernten Reihe die Flächenabwehr nach der Größenregel öffnen? A1433 lehnte das ab, weil die Minderung dann beim nächsten Raidwide fehlt, ohne diesen zu messen.
+*Messung:* `serw.py` und `serl.py` (Notizordner), 29 Mitschnitte vom 01. bis 24.12.2026: 75 Reihen ab drei Treffern auf mindestens die halbe Gruppe mit mindestens 10 % Restschaden, 38 davon ohne endenden Wirkbalken in den 6 s davor. Summe des mittleren Gruppenschadens in 15 s ab dem ersten Treffer: 12,6 Maximalgesundheiten über die 38; schwerstes 15-s-Fenster danach in 60, 90 und 120 s: 10,6, 11,9, 11,9. Später mehr: 14, 15, 15 Reihen; später nichts: 9, 8, 8.
+*Überleben:* 54 Reihen ohne eigenen Wirkbalken; ein Tod an einem Folgetreffer, den auch 15 % nicht verhindert hätten.
+*Entscheidung:* Nullvariante; der Grund ist der schwerere einzelne Schlag danach, nicht weniger Schaden insgesamt.
+*Grenze:* Das spätere Fenster ist das beste mögliche, also eine Obergrenze für den Preis; schon stehende Minderungen sind im gemessenen Schaden enthalten.
+*Prüfgrad:* Mitschnitte; kein Code geändert.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

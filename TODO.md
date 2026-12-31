@@ -46,14 +46,6 @@ Ort: `HealAheadOfDamage`, Gründe der Vorausschau, Vorlauf.
 Nächster Schritt: je Punkt im Loop Text oder Regel angleichen; die Linie für abweichende Schwellen durchspielen.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### Gruppenminderung in eine gelernte Trefferreihe ohne Wirkbalken · N
-Neun Reihen ohne Wirkbalken nahmen nach dem ersten Treffer zusammen 28 bis 36 %; die Gruppenminderung bleibt dort
-aus. Eine Serie derselben Größe mit Wirkbalken bekäme sie nach der Größenregel.
-Ort: `HitSeries`, Flächenabwehr.
-Nächster Schritt: je Reihe Abstand der Treffer und nächsten Raidwide in der Abklingzeit erheben; dann im Loop
-entscheiden, ob der Rest einer laufenden gelernten Reihe die Flächenabwehr nach derselben Größenregel öffnet.
-Konzept 08, „Die eigene Messung ersetzt BossModReborn dort, wo sie es kann“.
-
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.
