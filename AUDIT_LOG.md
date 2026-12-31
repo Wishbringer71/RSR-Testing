@@ -45386,6 +45386,28 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
   7.5.8.39 (kein neuerer Tag am 31.12.2026).
 - *Prüfgrad:* Mitschnitte und Spuren, Rechnung, Code gelesen.
 
+### A1685 · Technische Schuld gegen ihre Auflösungsbedingung gemessen; vier Jobs im Inhalt gemessen (31.12.2026)
+
+- *Technische Schuld, je Bedingung:* Kein Eintrag ist fällig.
+  - Modelle von Hand: `MCH_Reborn`, `SAM_Reborn` und `MNK_Reborn` änderten sich am 30. und 31.12. nach dem letzten Stand
+    ihrer Modelle. Verglichen Zeile für Zeile: Betroffen sind Flächenzweige, niedrige Stufen, die Tinktur und Reassemble auf
+    Drill unter fremden Raidbuffs, die das Modell ausdrücklich ausnimmt. Ruf der Königin, GCD-Folge am Einzelziel und
+    Meikyo-Zweig sind gleich; die Ergebnisse gelten weiter.
+  - Minderungsbilanz: einziger Leser von `GetCurrentMitigationPercent` und `IsPhysicalDamageIncoming` ist weiter das
+    Debug-Fenster.
+  - Werte des Dunkelritters: weiter der einzige Fall, in dem ein Wert zu zwei Strategien gehört.
+  - Zustandskommandos, Swiftskin's Bite, Fork-Member, Plugin-Identität, Phasenbuchung: Bedingung unverändert nicht erfüllt.
+- *Burstfolgen:* „Die 13“ im TODO meinte die Churin- und Beiruta-Rotationen (A936); der Eintrag nennt sie jetzt.
+- *Gemessen* (Mitschnitte vom 02. bis 24.12.2026, 13 eigene Kämpfe ab 150 s ohne Tod; bereit und ungenutzt, solange die
+  Gruppe traf): Dunkelritter höchstens 5 s je Aktion und Kampf, Maschinist höchstens 24 s in 769 s, Schnitter Arcane Circle
+  höchstens 8 s, Beschwörer Searing Light höchstens 2 s. Energy Drain des Beschwörers stand in einem Kampf 35 s bereit, vor
+  A1576.
+- *Schnitter:* Gluttony 31 bis 48 s je Kampf (620 bis 658 s). Jede Verspätung über 3 s einzeln gelesen: doppelter Enshroud
+  im Zwei-Minuten-Burst (rund 20 bis 29 s), Enshroud kurz vor der Bereitschaft, sonst Phasen ohne Ziel. Die Lücke vor
+  Communio bei rund 142 s in zwei Kämpfen: Der Spieler lief während „Keraunisches Feld“ aus der Reichweite oder brach
+  Communio durch Gehen ab. Kein Defekt.
+- *Prüfgrad:* Mitschnitte, Codevergleich.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

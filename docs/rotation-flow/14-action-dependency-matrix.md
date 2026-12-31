@@ -365,7 +365,10 @@ RSR von der des Guides abweicht oder der Code anders spielt, als seine Regel sag
   240 s ohne Tod (Mitschnitte vom 01. bis 24.12.2026, 33.463 s): 2,9 % Leerlauf der GCDs, solange die Gruppe Gegner traf;
   Presence of Mind stand 0,6 %, Assize 2,3 % der Kampfzeit bereit, Dia fehlte 2,3 %. Die vier
   längsten Lücken ohne Dia (37 bis 66 s), einzeln gelesen, sind Phasen ohne angreifbares Ziel oder eine Sonderrolle ohne
-  eigene Aktionen. *Ohne Mitschnitt:*
+  eigene Aktionen. Im Inhalt gemessen sind außerdem 13 eigene Kämpfe ab 150 s ohne Tod (Mitschnitte vom 02. bis
+  24.12.2026): Dunkelritter, Maschinist und Beschwörer setzen ihre Aktionen mit 40 bis 120 s Abklingzeit im Takt ein, der
+  Schnitter Arcane Circle ebenso. Gluttony stand beim Schnitter je Kampf 31 bis 48 s bereit; es wartet im Burst auf das
+  Ende des doppelten Enshroud, wie oben gewollt, oder das Ziel war außer Reichweite. *Ohne Mitschnitt:*
   Astrologe, Blaumagier (TODO „Astrologe und Blaumagier am ersten Mitschnitt gegen The Balance“).
 - *Gegenthese:* „Gleiche Regeln auf dem Papier, anders im Spiel.“ Trifft zu – genau das fand der Mitschnitt viermal.
   Darum gilt der Beleg je Job erst mit Mitschnitt; für die zwei ohne steht er aus.
