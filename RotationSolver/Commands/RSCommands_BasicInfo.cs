@@ -120,7 +120,7 @@ namespace RotationSolver.Commands
 			}
 			else
 			{
-				RotationSolverPlugin.OpenConfigWindow();
+				RotationSolverPlugin.ShowConfigWindow();
 			}
 		}
 

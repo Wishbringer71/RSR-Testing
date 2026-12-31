@@ -51,21 +51,21 @@ public partial class WhiteMageRotation
 	public static float LilyTime => LilyTimeRaw - DataCenter.DefaultGCDRemain;
 
 	/// <summary>
-	/// Determines if the Lily timer will expire after the specified time.
+	/// Determines if the next lily comes within the specified time.
 	/// </summary>
 	/// <param name="time">The time in seconds to check against the Lily timer.</param>
-	/// <returns>True if the Lily timer will expire after the specified time; otherwise, false.</returns>
+	/// <returns>True if the next lily comes within the specified time; otherwise, false.</returns>
 	protected static bool LilyAfter(float time)
 	{
 		return LilyTime <= time;
 	}
 
 	/// <summary>
-	/// Determines if the Lily timer will expire after a specified number of GCDs and an optional offset.
+	/// Determines if the next lily comes within a specified number of GCDs and an optional offset.
 	/// </summary>
 	/// <param name="gcdCount">The number of GCDs to check against the Lily timer.</param>
 	/// <param name="offset">An optional offset in seconds to add to the GCD time.</param>
-	/// <returns>True if the Lily timer will expire after the specified number of GCDs and offset; otherwise, false.</returns>
+	/// <returns>True if the next lily comes within the specified number of GCDs and offset; otherwise, false.</returns>
 	protected static bool LilyAfterGCD(uint gcdCount = 0, float offset = 0)
 	{
 		return LilyAfter(GCDTime(gcdCount, offset));

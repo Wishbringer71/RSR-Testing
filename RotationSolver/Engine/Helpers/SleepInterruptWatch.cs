@@ -375,18 +375,6 @@ public static class SleepInterruptWatch
 	}
 
 	/// <summary>
-	/// Whether <paramref name="enemy"/> is casting an area attack that reaches the party - the player or two living
-	/// members, by the shape of the action - and that is not known to go on under a sleep.
-	/// </summary>
-	/// <param name="enemy">The enemy.</param>
-	/// <returns>True for such a cast.</returns>
-	public static bool IsAreaCastToStop(IBattleChara enemy)
-	{
-		return enemy != null && enemy.IsCasting && enemy.CastActionId != 0 && !IsUnstoppable(enemy.CastActionId)
-			&& enemy.CastAreaReachesParty();
-	}
-
-	/// <summary>
 	/// Returns whether an enemy's cast is worth stopping by any means: an area attack that reaches the party, from any
 	/// enemy and even if sleeps failed on it; or, from an enemy in the fight, a cast marked interruptible, a
 	/// single-target cast a sleep stopped before, or one known to harm beyond the hit. Remaining time is not checked.

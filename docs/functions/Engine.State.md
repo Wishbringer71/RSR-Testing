@@ -192,6 +192,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | IsCastingTankVfx() | Whether a tankbuster marker stands on a member of the party ( TankbusterTargetIds). | 1× bestätigt |
 | IsCastingVfx(ConcurrentQueue\<VfxNewData\>, Func\<VfxNewData, bool\>) | True when any queued visual effect passes the given check; false for an empty queue. | beschrieben |
 | IsCastResolving(IBattleChara?, float, string, ReadOnlySpan\<uint\>) | True when the enemy casts one of the given actions and at most the given seconds are left. The source name only appears in the debug log. | beschrieben |
+| IsCommanded(IAction) | Whether a command for this action still waits in the queue and its time has not run out. | beschrieben |
 | IsConeCastType(byte) | = castType == (byte)CastType.Cone \|\| castType == ConeFromCentreCastType | abgeleitet |
 | IsDashSafe(Vector3, Vector3) | Returns true if the dash from from to to is safe, or if BossModReborn IPC is unavailable. | 1× bestätigt |
 | IsExtremeCastingSpecialIndicator() | True if any hostile in M10S is currently casting action 46553 or 46554. | 1× bestätigt |

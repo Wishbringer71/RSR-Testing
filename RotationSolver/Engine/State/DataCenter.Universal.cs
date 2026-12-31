@@ -66,6 +66,23 @@ internal static partial class DataCenter
 		}
 	}
 
+	/// <summary>Whether a command for this action still waits in the queue and its time has not run out.</summary>
+	internal static bool IsCommanded(IAction action)
+	{
+		lock (_nextActsLock)
+		{
+			foreach (var next in NextActs)
+			{
+				if (next.Act.ID == action.ID && next.DeadTime >= DateTime.UtcNow)
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+	}
+
 	// A779: the length of the last combat and the territory it was fought in, so a rotation can tell whether the pull
 	// before this one here reached a later burst (set by ActionUpdater when combat ends).
 	internal static float LastPullSeconds { get; set; }

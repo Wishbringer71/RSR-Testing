@@ -334,6 +334,7 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 		{
 			case 0:
 			config.ShowControlWindowSpecials.Value = !specials;
+			config.Save();
 			break;
 
 			case 1:
@@ -718,6 +719,7 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 			Loc.Text("Allow the rotation to spend its burst cooldowns.")))
 		{
 			config.AutoBurst.Value = !burst;
+			config.Save();
 		}
 
 		var targeting = DataCenter.TargetingType.GetDescription();
@@ -750,7 +752,7 @@ internal class FullControlWindow : FullCtrlWindow, IM3BackgroundBlur
 		}
 
 		var types = Service.Config.TargetingTypes;
-		var current = DataCenter.TargetingTypeOverride.HasValue || types.Count == 0 ? -1 : Service.Config.TargetingIndex % types.Count;
+		var current = DataCenter.TargetingTypeOverride.HasValue || DataCenter.DangerFirstAlone || types.Count == 0 ? -1 : Service.Config.TargetingIndex % types.Count;
 
 		for (var i = 0; i < types.Count; i++)
 		{

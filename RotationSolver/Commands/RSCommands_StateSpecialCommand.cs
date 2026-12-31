@@ -182,6 +182,10 @@ namespace RotationSolver.Commands
 					UpdateTargetingIndex(ref index);
 				}
 			}
+			else if (stateType == StateCommandType.TargetOnly && index != -1)
+			{
+				UpdateTargetingIndex(ref index);
+			}
 			return stateType;
 		}
 

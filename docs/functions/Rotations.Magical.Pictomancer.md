@@ -211,15 +211,15 @@ Base of the Pictomancer rotations: exposes paint, palette, canvas and creature f
 | HasSubtractiveSpectrum | Indicates if the player has Subtractive Spectrum. | 1× bestätigt |
 | HolyHealsPvP | Whether a charge of Holy in White and Comet in Black, which they share, goes to the healing: at least the cure Holy in White states is missing (concept 25, "PvP: Jobs", A1508). | 1× bestätigt |
 | IsClawMotifReady | Is Claw Motif ready | 1× bestätigt |
-| IsClawMuseReady | True while the canvas holds the Claw motif, so Clawed Muse can be used. | beschrieben |
+| IsClawMuseReady | Is Claw ready | beschrieben |
 | IsHammerMuseReady | Is Hammer ready | 1× bestätigt |
 | IsMawMotifReady | Is Maw Motif ready | 1× bestätigt |
 | IsMawMuseReady | Is Maw ready | 1× bestätigt |
 | IsPomMotifReady | Is Pom Motif ready | 1× bestätigt |
-| IsPomMuseReady | True while the canvas holds the Pom motif, so Pom Muse can be used. | beschrieben |
+| IsPomMuseReady | Is Pom ready | beschrieben |
 | IsStarryMuseReady | Is Starry ready | 1× bestätigt |
 | IsWingMotifReady | Is Wing Motif ready | 1× bestätigt |
-| IsWingMuseReady | True while the canvas holds the Wing motif, so Winged Muse can be used. | beschrieben |
+| IsWingMuseReady | Is Wing ready | beschrieben |
 | LandscapeMotifDrawn | True while the landscape motif is drawn on the canvas. | beschrieben |
 | Level100 | Determines if player is max level or not | 1× bestätigt |
 | MadeenPortraitReady | True while the Madeen portrait is ready to use. | beschrieben |

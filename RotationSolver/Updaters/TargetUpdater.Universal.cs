@@ -21,6 +21,54 @@ internal static partial class TargetUpdater
 		Watcher.CloseEndedAreaSeries();
 	}
 
+	/// <summary>
+	/// Puts the corpses into the order of the party list the player sees, from its top or its bottom. Whoever is not in it
+	/// (the alliance, players outside the party) follows in the order given; without a list everybody does (concept 11,
+	/// "Die Reihenfolge ist die der angezeigten Gruppenliste").
+	/// </summary>
+	private static void SortByPartyList(List<IBattleChara> corpses, bool fromBottom)
+	{
+		// Stable and in place: a handful of corpses at most.
+		for (var i = 1; i < corpses.Count; i++)
+		{
+			var corpse = corpses[i];
+			var place = Place(corpse);
+			var j = i - 1;
+			for (; j >= 0 && Place(corpses[j]) > place; j--)
+			{
+				corpses[j + 1] = corpses[j];
+			}
+
+			corpses[j + 1] = corpse;
+		}
+
+		int Place(IBattleChara corpse) => PartyListPlace(corpse) is { } shown ? fromBottom ? -shown : shown : int.MaxValue;
+	}
+
+	/// <summary>
+	/// The place of a member in the party list as the player sees it, 0 at the top; null for whoever is not in it. The
+	/// client keeps the player himself first in its own array, so the place is the entry's index, not its position there.
+	/// </summary>
+	private static unsafe int? PartyListPlace(IBattleChara member)
+	{
+		var hud = FFXIVClientStructs.FFXIV.Client.UI.Agent.AgentHUD.Instance();
+		if (hud == null)
+		{
+			return null;
+		}
+
+		for (var i = 0; i < hud->PartyMemberCount && i < hud->PartyMembers.Length; i++)
+		{
+			ref var entry = ref hud->PartyMembers[i];
+			if (entry.EntityId == member.EntityId)
+			{
+				return entry.Index;
+			}
+		}
+
+		return null;
+	}
+
 	// A corpse another player is already raising goes last: while one nobody cares for lies there, the own raise is that one's,
 	// and both stand up (concept 11, "Zeitlicher Ablauf: Wirken, Landen, Annehmen", A1630). Not the tank without whom nobody of
 	// the party holds the enemy: he comes first, and up to seven seconds sooner than by the other's cast.

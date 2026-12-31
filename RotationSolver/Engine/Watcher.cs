@@ -836,7 +836,7 @@ public static partial class Watcher
 				{
 					foreach (var effect in set.TargetEffects)
 					{
-						if (!effect.GetSpecificTypeEffect(ActionEffectType.Damage, out _))
+						if (!HasDamage(effect))
 						{
 							continue;
 						}

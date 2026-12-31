@@ -177,8 +177,8 @@ Base of the White Mage rotations: exposes lilies, Blood Lily and Sacred Sight st
 | HotAgainstDotByJob(out IAction?) | Regen against an enemy's damage over time on one member; Medica III, below its level Medica II, on more than one (concept 08, "Schaden über Zeit: HoT gegen DoT", A432). | 1× bestätigt |
 | IsBursting() | True while Presence of Mind is active or still more than 15 s from ready; false when it is about to be ready or is ready and unused. | beschrieben |
 | Lily | Represents the number of Lily stacks. | 1× bestätigt |
-| LilyAfter(float) | Returns whether the next lily comes within the given seconds after the current GCD. | beschrieben |
-| LilyAfterGCD(uint, float) | Returns whether the next lily comes within the given number of GCDs plus the offset in seconds, counted after the current GCD. | beschrieben |
+| LilyAfter(float) | Determines if the next lily comes within the specified time. True if the next lily comes within the specified time; otherwise, false. | beschrieben |
+| LilyAfterGCD(uint, float) | Determines if the next lily comes within a specified number of GCDs and an optional offset. True if the next lily comes within the specified number of GCDs and offset; otherwise, false. | beschrieben |
 | LilyTime | Gets the Lily timer value adjusted by the default GCD remain. Returns the time remaining until the next lily is generated. | 1× bestätigt |
 | LilyTimeRaw | Gets the raw Lily timer value in seconds remaining until the next lily. Lily timer counts up from 0 to 20000ms, so we subtract from 20 to get remaining time. | 1× bestätigt |
 | LiturgyMaxStacks | How many stacks the bell starts with, from the game's status sheet; zero when the sheet does not say. | 1× bestätigt |

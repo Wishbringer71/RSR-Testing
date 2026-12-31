@@ -1025,7 +1025,7 @@ internal sealed partial class OtherConfiguration
 			v => { lock (AimedHitPotentialGate) { AimedHitPotential = v; } },
 			TankbusterReading.Higher, state => AimedHitStoreState = state, "rated aimed hit(s) on non-tanks", TankbusterReading.IsValid,
 			revision: AimedHitRevision),
-		new LearnedFile<SleepReading>(nameof(SleepOutcomes), () => CopySleepStore(SleepOutcomes),
+		new LearnedFile<SleepReading>(nameof(SleepOutcomes), CopySleepOutcomes,
 			v => { lock (SleepStoreGate) { SleepOutcomes = v; } },
 			SleepReading.Higher, state => SleepStoreState = state, "slept action(s)"),
 		new LearnedFile<int>(nameof(SleepResistantKinds), () => CopySleepStore(SleepResistantKinds),
@@ -1635,10 +1635,8 @@ internal sealed partial class OtherConfiguration
 
 	public static void ResetOccultWeaknessRecords()
 	{
-		NorthHornWeaknessRecords = [];
-		SouthHornWeaknessRecords = [];
-		_ = SaveNorthHornWeaknessRecords();
-		_ = SaveSouthHornWeaknessRecords();
+		ResetFile(nameof(NorthHornWeaknessRecords));
+		ResetFile(nameof(SouthHornWeaknessRecords));
 	}
 
 	public static bool RecordOccultWeakness(uint nameId, StatusID weakness)

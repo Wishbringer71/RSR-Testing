@@ -59,8 +59,8 @@
 {"k":"WhiteMageRotation.HotAgainstDotByJob(out IAction?)","c":"e4c1b2bd0311","t":"99396e3c214f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WhiteMageRotation.IsBursting()","c":"6f65f2597dc5","x":"True while Presence of Mind is active or still more than 15 s from ready; false when it is about to be ready or is ready and unused.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"WhiteMageRotation.Lily","c":"c0a5b72ee6ce","t":"301f9fd776e0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"WhiteMageRotation.LilyAfter(float)","c":"4f325578090d","t":"8aa402c344c5","x":"Returns whether the next lily comes within the given seconds after the current GCD.","why":"The direction is reversed: LilyTime <= time is true when the timer ends within the time, not after it; WhiteMageRotation.cs:60","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"WhiteMageRotation.LilyAfterGCD(uint, float)","c":"0d44a571e4cc","t":"6534535423b6","x":"Returns whether the next lily comes within the given number of GCDs plus the offset in seconds, counted after the current GCD.","why":"The direction is reversed: it is true when the timer ends within that time, not after it; WhiteMageRotation.cs:71 and :60","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"WhiteMageRotation.LilyAfter(float)","c":"4f325578090d","t":"6defc720500d","w":"-","s":"2026-12-31T19:36Z","v":[]}
+{"k":"WhiteMageRotation.LilyAfterGCD(uint, float)","c":"0d44a571e4cc","t":"4b7694c5a0ec","w":"-","s":"2026-12-31T19:36Z","v":[]}
 {"k":"WhiteMageRotation.LilyTime","c":"b0d78c781542","t":"e9fb059d2005","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WhiteMageRotation.LilyTimeRaw","c":"6f104f034ee9","t":"9e40beddb7ba","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WhiteMageRotation.LiturgyMaxStacks","c":"a96035d9c54f","t":"8c95ec1d0d4a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}

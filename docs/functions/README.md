@@ -15,8 +15,8 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 
 | Seite | Was dort steht | Einträge | verlässlich | 1× bestätigt | beschrieben | abgeleitet |
 |---|---|---|---|---|---|---|
-| [Commands](Commands.md) | Chatbefehle und Ausführung der gewählten Aktion je Frame. | 68 | 1 | 3 | 58 | 6 |
-| [Configuration](Configuration.md) | Einstellungen, ihre Speicherung und Übernahme alter Namen, dazu die gelernten Tabellen auf der Platte. | 289 | 6 | 114 | 96 | 73 |
+| [Commands](Commands.md) | Chatbefehle und Ausführung der gewählten Aktion je Frame. | 69 | 1 | 3 | 59 | 6 |
+| [Configuration](Configuration.md) | Einstellungen, ihre Speicherung und Übernahme alter Namen, dazu die gelernten Tabellen auf der Platte. | 292 | 6 | 114 | 99 | 73 |
 | [Configuration.RotationConfig](Configuration.RotationConfig.md) | Die Optionen einer Rotation: Typen, Anzeigegrenzen, Speichern je Rotation. | 68 | 4 | 42 | 20 | 2 |
 | [Configuration.Settings](Configuration.Settings.md) | Speicher der Einstellungen mit den Ebenen Allgemein, Rolle und Job, Dateien und Chatbefehl zum Setzen. | 158 | 5 | 1 | 92 | 60 |
 | [Engine](Engine.md) | Dienste des Plugins und der Beobachter der Kampfereignisse (Treffer, Wirkungen, Zustände). | 82 | 2 | 38 | 39 | 3 |
@@ -24,9 +24,9 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Engine.Attributes](Engine.Attributes.md) | Attribute an Rotationen, Einstellungen und Aktionen, die Fenster und Auswahl lesen. | 42 | 0 | 17 | 20 | 5 |
 | [Engine.Data](Engine.Data.md) | Datentypen und Aufzählungen, die Zielwahl, Automatik und Fenster teilen. | 128 | 3 | 78 | 40 | 7 |
 | [Engine.Data.Resources](Engine.Data.Resources.md) | Eingebaute Listen: Aktionen, Zustände, Gebiete, Reihenfolge der Jobs. | 4 | 0 | 0 | 4 | 0 |
-| [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1909 | 59 | 1125 | 606 | 119 |
+| [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1909 | 59 | 1122 | 609 | 119 |
 | [Engine.Localization](Engine.Localization.md) | Übersetzung der Texte im Fenster. | 43 | 1 | 13 | 16 | 13 |
-| [Engine.State](Engine.State.md) | Zustand des Kampfes je Frame: Gruppe, Gegner, angekündigte Treffer, Zeiten, Schutz. | 433 | 12 | 163 | 141 | 117 |
+| [Engine.State](Engine.State.md) | Zustand des Kampfes je Frame: Gruppe, Gegner, angekündigte Treffer, Zeiten, Schutz. | 434 | 12 | 163 | 142 | 117 |
 | [Engine.Traits](Engine.Traits.md) | Passive Verbesserungen eines Jobs und ihre Stufe. | 7 | 1 | 5 | 1 | 0 |
 | [Engine.Tweaks](Engine.Tweaks.md) | Ausgleich von Animationssperre und Abklingzeit gegen Verzögerung und Bildrate. | 35 | 1 | 21 | 12 | 1 |
 | [GameData](GameData.md) | Hilfsprogramm, das Aktionen, Zustände und Rotationsgerüste aus den Spieldaten erzeugt. | 20 | 0 | 8 | 12 | 0 |
@@ -41,7 +41,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Healer.Sage](Rotations.Healer.Sage.md) | Basisklasse des Jobs Sage mit seinen Aktionen und die Rotationen für ihn. | 271 | 0 | 15 | 71 | 185 |
 | [Rotations.Healer.Scholar](Rotations.Healer.Scholar.md) | Basisklasse des Jobs Scholar mit seinen Aktionen und die Rotationen für ihn. | 274 | 1 | 18 | 56 | 199 |
 | [Rotations.Healer.WhiteMage](Rotations.Healer.WhiteMage.md) | Basisklasse des Jobs White Mage mit seinen Aktionen und die Rotationen für ihn. | 226 | 3 | 23 | 46 | 154 |
-| [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md) | Basisklasse des Jobs Beastmaster mit seinen Aktionen und die Rotationen für ihn. | 677 | 23 | 350 | 146 | 158 |
+| [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md) | Basisklasse des Jobs Beastmaster mit seinen Aktionen und die Rotationen für ihn. | 678 | 23 | 349 | 148 | 158 |
 | [Rotations.Limited.BlueMage](Rotations.Limited.BlueMage.md) | Basisklasse des Jobs Blue Mage mit seinen Aktionen und die Rotationen für ihn. | 300 | 1 | 83 | 33 | 183 |
 | [Rotations.Magical.BlackMage](Rotations.Magical.BlackMage.md) | Basisklasse des Jobs Black Mage mit seinen Aktionen und die Rotationen für ihn. | 200 | 1 | 12 | 39 | 148 |
 | [Rotations.Magical.Pictomancer](Rotations.Magical.Pictomancer.md) | Basisklasse des Jobs Pictomancer mit seinen Aktionen und die Rotationen für ihn. | 261 | 3 | 26 | 43 | 189 |
@@ -62,10 +62,10 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Tank.Warrior](Rotations.Tank.Warrior.md) | Basisklasse des Jobs Warrior mit seinen Aktionen und die Rotationen für ihn. | 90 | 0 | 10 | 6 | 74 |
 | [SourceGenerators](SourceGenerators.md) | Codeerzeuger im Bau: Einstellungen, Übersetzungen, eingebettete Rotationsdaten, Prüfung der Startreihenfolge. | 130 | 4 | 15 | 86 | 25 |
 | [UI](UI.md) | Bausteine der Fenster: Symbole, Kopfzeilen, Tooltips, lesbarer Text. | 70 | 2 | 9 | 51 | 8 |
-| [UI.MainWindow](UI.MainWindow.md) | Das Hauptfenster und seine Seiten. | 204 | 3 | 22 | 133 | 46 |
+| [UI.MainWindow](UI.MainWindow.md) | Das Hauptfenster und seine Seiten. | 205 | 3 | 22 | 134 | 46 |
 | [UI.SearchableConfigs](UI.SearchableConfigs.md) | Bedienelemente der Einstellungen im Hauptfenster, je Art eines. | 101 | 3 | 1 | 80 | 17 |
 | [UI.TeachingMode](UI.TeachingMode.md) | Hervorhebung der nächsten Aktion auf der Kommandoleiste. | 58 | 2 | 1 | 49 | 6 |
 | [UI.TeachingMode.ElementSpecial](UI.TeachingMode.ElementSpecial.md) | Grundlage der gezeichneten Hervorhebung. | 8 | 0 | 0 | 6 | 2 |
-| [UI.Windows](UI.Windows.md) | Alle übrigen Fenster: nächste Aktion, Steuerung, Zeitleiste, Bestiarium, Overlay. | 340 | 8 | 40 | 208 | 84 |
-| [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 227 | 4 | 55 | 151 | 17 |
-| Zusammen | | 11087 | 207 | 3308 | 3216 | 4356 |
+| [UI.Windows](UI.Windows.md) | Alle übrigen Fenster: nächste Aktion, Steuerung, Zeitleiste, Bestiarium, Overlay. | 340 | 8 | 38 | 210 | 84 |
+| [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 229 | 4 | 55 | 153 | 17 |
+| Zusammen | | 11096 | 207 | 3302 | 3231 | 4356 |

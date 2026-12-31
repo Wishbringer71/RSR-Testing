@@ -262,6 +262,7 @@ internal class ActionTimelineWindow : Window
 		if (pressed == 0)
 		{
 			config.IsActionTimelineLock.Value = !locked;
+			config.Save();
 		}
 		else if (pressed == 1)
 		{

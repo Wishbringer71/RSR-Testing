@@ -138,7 +138,7 @@ Names an individual or shared game macro by its index, for the duty start and en
 
 Holds the lists and learned tables kept in files beside the settings - action, status and territory lists, job orders, everything learned in play - and loads, merges, saves and resets them. (beschrieben)
 
-[OtherConfiguration.CastStop.cs](../../RotationSolver/Configuration/OtherConfiguration.CastStop.cs) · [OtherConfiguration.Crucible.cs](../../RotationSolver/Configuration/OtherConfiguration.Crucible.cs) · [OtherConfiguration.LearnedSources.cs](../../RotationSolver/Configuration/OtherConfiguration.LearnedSources.cs) · [OtherConfiguration.ListFiles.cs](../../RotationSolver/Configuration/OtherConfiguration.ListFiles.cs) · [OtherConfiguration.Revision.cs](../../RotationSolver/Configuration/OtherConfiguration.Revision.cs) · [OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
+[OtherConfiguration.CastStop.cs](../../RotationSolver/Configuration/OtherConfiguration.CastStop.cs) · [OtherConfiguration.Crucible.cs](../../RotationSolver/Configuration/OtherConfiguration.Crucible.cs) · [OtherConfiguration.LearnedSources.cs](../../RotationSolver/Configuration/OtherConfiguration.LearnedSources.cs) · [OtherConfiguration.ListFiles.cs](../../RotationSolver/Configuration/OtherConfiguration.ListFiles.cs) · [OtherConfiguration.Revision.cs](../../RotationSolver/Configuration/OtherConfiguration.Revision.cs) · [OtherConfiguration.SleepOutcomes.cs](../../RotationSolver/Configuration/OtherConfiguration.SleepOutcomes.cs) · [OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -163,6 +163,7 @@ Holds the lists and learned tables kept in files beside the settings - action, s
 | CopyLearnedActionSources() | Returns a copy of the enemy and area recorded for each learned action, taken under its lock, for a save off the game thread. | beschrieben |
 | CopyPenaltySightings() | Returns a deep copy of the sightings of casts that lay an action-punishing status, taken under their lock, for saving. | beschrieben |
 | CopySleepLocks() | Returns a copy of the marks on learned sleep limits and actions, taken under the lock of the sleep tables, for saving. | beschrieben |
+| CopySleepOutcomes() | Returns a deep copy of the sleep outcomes, taken under their lock: the readings change on the game thread while the save writes off it. | beschrieben |
 | CopySleepStore\`1(Dictionary\<uint, T\>) | Returns a copy of one of the sleep tables, taken under their common lock; the entries themselves are not copied. | beschrieben |
 | CopyTankbusterPotential() | Returns a copy of the learned tankbuster table, taken under its lock, for saving. | beschrieben |
 | CopyUnder\`1(object, Dictionary\<uint, T\>) | A copy of a learned store taken under its lock, for the save that runs beside the game thread. | 1× bestätigt |
@@ -206,7 +207,7 @@ Holds the lists and learned tables kept in files beside the settings - action, s
 | ResetInvincibleStatus() | = ResetFile(nameof(InvincibleStatus)) | abgeleitet |
 | ResetKardiaTankPriority() | = ResetFile(nameof(KardiaTankPriority)) | abgeleitet |
 | ResetNoCastingStatus() | = ResetFile(nameof(NoCastingStatus)) | abgeleitet |
-| ResetOccultWeaknessRecords() | Empties the weaknesses recorded for enemies of both Occult Crescent zones and saves the empty tables. If their files were not loaded this session, only memory is emptied. | beschrieben |
+| ResetOccultWeaknessRecords() | Empties the weaknesses recorded for enemies of both Occult Crescent zones, in memory and in their files, whether the files were loaded in this session or not. | beschrieben |
 | ResetPriorityStatus() | = ResetFile(nameof(PriorityStatus)) | abgeleitet |
 | ResetTheBalancePriority() | = ResetFile(nameof(TheBalancePriority)) | abgeleitet |
 | ResetTheSpearPriority() | = ResetFile(nameof(TheSpearPriority)) | abgeleitet |
@@ -542,6 +543,16 @@ What sleeps did to one enemy action in OtherConfiguration.SleepOutcomes, over ev
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Higher(SleepReading, SleepReading) | Every figure at its higher value - the merge a save applies with the file. | 1× bestätigt |
+
+## SwitchText
+
+The value of a switch in a chat command (concept 03, "Chatbefehle: was RSR nicht versteht, ändert nichts"). (beschrieben)
+
+[SwitchText.cs](../../RotationSolver/Configuration/SwitchText.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| TryRead(string?, bool, out bool) | Reads what a command sets a switch to: true, false, on or off, and the opposite of current without a text. False for any other text: a macro that means "off" must never turn a switch on. | beschrieben |
 
 ## TankbusterMarkerHit
 

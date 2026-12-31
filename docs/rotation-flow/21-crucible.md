@@ -2704,6 +2704,9 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
          Talerregen (*Nichts verkaufen, was eben gekauft wurde, und nichts ohne Ertrag*). Ausgenommen sind die Stücke
          unter *Nie verkauft*.
          - Gilt auch, während Geizhals steht: Ein Verkauf gibt keine Marke aus.
+         - Im Endkampf wirken auch die Grimoires der Zauberschmiede und des Stahlstachels (A1697): RSR nimmt sie dort, wo sie
+           deinen Schaden heben (K8, „Zauberbücher“). Ohne sie in der Reihe der wirkenden Stücke verkaufte der letzte Laden,
+           was der Endkampf eine Minute später gebraucht hätte.
        - *Ausführung („Sell and buy“, sobald die Liste verkauft, sonst „Buy“):*
          - Zuerst die Verkäufe der Liste: der Vorrat, die Stücke eines Tauschs und die für die Beute.
          - Je Stück sucht RSR seinen Platz: beim Gegenstand im Inventar des Bretts, bei der Ausrüstung in der Liste
@@ -3558,7 +3561,8 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   (`XBMContentsBooty`, ab 78) und der Laden (`XBMContentsItemShop`, ab 205) – gelesen in seinen Spuren vom 11. bis
   14.11.2026, je Fenster derselbe Opferring auf Platz 1. Mit jeder Auffrischung eines dieser Fenster gilt seine Liste;
   was RSR aus einem Schatz nimmt, zählt dazu, bis ein Fenster es listet (eine Auffrischung kann noch die Liste von
-  vorher zeigen). Jede Änderung geht in die Spur („crucible gear held: …"). *Warum:* Ohne diese Fenster kennt RSR nur,
+  vorher zeigen); danach gilt allein das Fenster (A1697), sonst belegte ein später verkauftes Stück für den Rest des Laufs einen
+  Platz, und der Laden riete zu einem Tausch, wo einer frei ist. Jede Änderung geht in die Spur („crucible gear held: …"). *Warum:* Ohne diese Fenster kennt RSR nur,
   was der letzte Laden zeigte und was es selbst aus Schätzen nahm; Ausrüstung aus der Beute, aus einem von Hand
   genommenen Schatz oder von Hand gekauft nach dem letzten Lesen fehlt. Am 14.11.2026 um 14:43 (Lauf seiner Meldung
   „es wurde ein equipment gegenstand vorgeschlagen, der bereits vorhanden war") und um 17:33 empfahl der Schatz den

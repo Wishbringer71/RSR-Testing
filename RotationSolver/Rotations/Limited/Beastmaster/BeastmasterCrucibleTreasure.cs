@@ -129,7 +129,7 @@ public partial class BeastmasterRotation
 				taken.Gear.Add(offer.Item);
 				_gearTaken = taken;
 				var known = _gearSeen is { } seen && seen.Run == CrucibleBoard.Run;
-				NoteGearHeld(known ? new List<ushort>(_gearSeen!.Value.Gear) : [], known ? _gearSeen!.Value.Slots : 0);
+				StoreGearHeld(known ? new List<ushort>(_gearSeen!.Value.Gear) : [], known ? _gearSeen!.Value.Slots : 0);
 			}
 		}
 
@@ -190,9 +190,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// Picks the best offer of an open Crucible treasure and writes a verdict for every offer weighed. Falls back to a
-	/// damage item, buff or harmless gear when none adds safety, or to a trade when slots are full; recomputes only
-	/// when offers or holdings change.
+	/// Picks the best offer of an open Crucible treasure and writes a verdict for every offer weighed. When none adds
+	/// safety it takes a damage item or buff while an item slot is free, else harmless gear, or a trade when slots are
+	/// full; recomputes only when offers or holdings change.
 	/// </summary>
 	private static void Recommend(List<(int Row, ushort Item, int Price)> offers)
 	{
@@ -228,7 +228,7 @@ public partial class BeastmasterRotation
 			var items = CrucibleItems;
 			foreach (var (row, id, _) in offers)
 			{
-				if (items.TryGetValue(id, out var item) && item.Kind is CrucibleItemKind.Damage or CrucibleItemKind.Buff)
+				if (heldItems.Count < itemSlots && items.TryGetValue(id, out var item) && item.Kind is CrucibleItemKind.Damage or CrucibleItemKind.Buff)
 				{
 					pick = new CrucibleShopPick(row, ClientItemName(id, item.Name), 0, Loc.Say("nothing here adds safety; for damage in the final fight"));
 					break;

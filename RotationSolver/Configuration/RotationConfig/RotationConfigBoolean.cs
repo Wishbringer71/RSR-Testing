@@ -39,22 +39,12 @@ internal class RotationConfigBoolean : RotationConfigBase
 
 		var numStr = str[Name.Length..].Trim();
 
-		if (bool.TryParse(numStr, out var result))
+		if (!SwitchText.TryRead(numStr, bool.TryParse(Value, out var current) && current, out var result))
 		{
-			Value = result.ToString();
+			return false;
 		}
-		else
-		{
-			try
-			{
-				Value = (!bool.Parse(Value)).ToString();
-			}
-			catch (Exception ex)
-			{
-				PluginLog.Error($"Failed to parse boolean value: {ex.Message}");
-				return false;
-			}
-		}
+
+		Value = result.ToString();
 		return true;
 	}
 }

@@ -321,8 +321,9 @@ public partial class BeastmasterRotation
 
 			if (run.Falls > 0 || !run.Complete)
 			{
-				// Won with a larger or unknown team: a fall's use is kept only up to the fall, and an incomplete run lacks
-				// uses - neither tells what this team would have done.
+				// Won with a larger or unknown team. One fell: its use is kept only up to the fall, and with fewer familiars it
+				// would not have been lighter, so the run counts as not won. None fell but uses are missing: it says nothing
+				// about this team and is left out.
 				if (run.Falls > 0)
 				{
 					runs++;

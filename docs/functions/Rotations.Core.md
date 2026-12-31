@@ -89,7 +89,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | BurstMedicineAheadOfAttacks(out IAction?) | Asks in this order: UseBurstMedicine(). | abgeleitet |
 | BurstMedicineWindow | Whether the rotation's burst window for a tincture is open in the running fight. | 1× bestätigt |
 | CanCastHeals | = !StatusHelper.PlayerHealingPunished() | abgeleitet |
-| CanEarlyWeave | True while an ability still fits (CanWeave) and more of the GCD is left than LateWeaveWindow. | beschrieben |
+| CanEarlyWeave | Indicates whether the player can currently execute an early weave, i.e. | beschrieben |
 | CanHealAreaAbility | Whether or not the player can use AOE heal oGCDs. | 1× bestätigt |
 | CanHealAreaSpell | Whether or not the player can use AOE heal GCDs. | 1× bestätigt |
 | CanHealSingleAbility | Whether or not the player can use ST heal oGCDs. | 1× bestätigt |

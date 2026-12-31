@@ -239,7 +239,7 @@ public partial class BeastmasterRotation
 		}
 
 		return ahead > 0
-			? Loc.Say($"kept: {ahead} fight(s) before the final fight, {CrucibleBoard.FallsPerFight:P1} of the fights felled a familiar "
+			? Loc.Say($"kept: {ahead} fight(s) before the final fight, {CrucibleBoard.FallsPerFight:0.00} familiar falls per fight "
 				+ $"({CrucibleBoard.FallsMeasured}) - ~{ahead * CrucibleBoard.FallsPerFight:0.00} falls expected")
 			: Loc.Say("no fight before the final fight and no familiar down: it cannot be used in a fight - nothing left to do");
 	}

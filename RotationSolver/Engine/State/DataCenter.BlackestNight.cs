@@ -342,7 +342,7 @@ internal static partial class DataCenter
 				continue;
 			}
 
-			// The same one-GCD window IsHostileCastingBase uses at its far end, and for the
+			// The last GCD before the hit, right after the one IsHostileCastingBase answers in, and for the
 			// same reason: answer shortly before the hit, not at the start of the cast. It
 			// also leaves the interrupt its chance - by this point it has happened or it will
 			// not happen at all.

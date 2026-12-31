@@ -773,6 +773,7 @@
 | BeirutaSGE.SwiftcastMovementPriority | One of LastResort, First. | [Rotations.Healer.Sage](Rotations.Healer.Sage.md#beirutasgeswiftcastmovementpriority) |
 | BeirutaWHM.SwiftcastMovementPriority | One of LastResort, First, HealOnly. | [Rotations.Healer.WhiteMage](Rotations.Healer.WhiteMage.md#beirutawhmswiftcastmovementpriority) |
 | SMN\_Reborn.SwiftcastMovementPriority | One of LastResort, First. | [Rotations.Magical.Summoner](Rotations.Magical.Summoner.md#smn_rebornswiftcastmovementpriority) |
+| SwitchText | The value of a switch in a chat command (concept 03, "Chatbefehle: was RSR nicht versteht, ändert nichts"). | [Configuration](Configuration.md#switchtext) |
 | TabSkipAttribute | Marks a MainWindowTab value that stays out of the navigation. | [UI.MainWindow](UI.MainWindow.md#tabskipattribute) |
 | OtherConfiguration.RevisedStore\`1.TakenOver | One of Nothing, Value, SetAside. | [Configuration](Configuration.md#otherconfigurationrevisedstore1takenover) |
 | TankSwapWatch.TakeOver | An enemy to take from another tank with Provoke: source, the tank holding it, why, and whether that tank handed it over with Shirk. | [Engine.Helpers](Engine.Helpers.md#tankswapwatchtakeover) |

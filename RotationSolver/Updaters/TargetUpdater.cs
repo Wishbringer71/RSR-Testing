@@ -581,13 +581,11 @@ internal static partial class TargetUpdater
 		}
 
 		// H2 as its option text states it: "Raise non-healers from the bottom of the party list up".
-		// Healers keep the list order; the tank, off-healer and remaining lists turn.
-		if (Service.Config.H2)
-		{
-			deathTanks.Reverse();
-			deathOffHealers.Reverse();
-			deathOthers.Reverse();
-		}
+		// Healers go from the top in any case.
+		SortByPartyList(deathHealers, false);
+		SortByPartyList(deathTanks, Service.Config.H2);
+		SortByPartyList(deathOffHealers, Service.Config.H2);
+		SortByPartyList(deathOthers, Service.Config.H2);
 
 		if (raiseType == RaiseType.PartyAndAllianceHealers && deathHealers.Count > 0)
 		{

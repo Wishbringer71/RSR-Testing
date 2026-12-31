@@ -148,7 +148,7 @@ public class StaticCodeGenerator : IIncrementalGenerator
 			namespace RotationSolver.Engine.Data;
 
 			/// <summary>
-			/// The id of the status.
+			/// The id of the action.
 			/// </summary>
 			public enum ActionID : uint
 			{

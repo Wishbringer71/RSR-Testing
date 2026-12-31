@@ -49,15 +49,15 @@
 {"k":"PictomancerRotation.HasSubtractiveSpectrum","c":"6f765128561c","t":"ff1993e36536","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"PictomancerRotation.HolyHealsPvP","c":"05c15712490b","t":"64f7ed56965f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"PictomancerRotation.IsClawMotifReady","c":"fab9907e7968","t":"60c940cd20d2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"PictomancerRotation.IsClawMuseReady","c":"78e04ca044f0","t":"a15ca21eec88","x":"True while the canvas holds the Claw motif, so Clawed Muse can be used.","why":"Says Pom; it tests canvas bit 4, Claw, PictomancerRotation.cs:91","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"PictomancerRotation.IsClawMuseReady","c":"78e04ca044f0","t":"98fc6ce4fdba","w":"-","s":"2026-12-31T19:36Z","v":[]}
 {"k":"PictomancerRotation.IsHammerMuseReady","c":"f00beeef331b","t":"c16c40e19f4c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"PictomancerRotation.IsMawMotifReady","c":"745e9986b169","t":"d32629989b91","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"PictomancerRotation.IsMawMuseReady","c":"8cfa0635af42","t":"a903f7638a40","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"PictomancerRotation.IsPomMotifReady","c":"295400e1f1de","t":"49845ee01ebc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"PictomancerRotation.IsPomMuseReady","c":"c88ea42b1215","t":"329afa2ccb9c","x":"True while the canvas holds the Pom motif, so Pom Muse can be used.","why":"Says Wing; it tests canvas bit 1, Pom, PictomancerRotation.cs:81","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"PictomancerRotation.IsPomMuseReady","c":"c88ea42b1215","t":"a15ca21eec88","w":"-","s":"2026-12-31T19:36Z","v":[]}
 {"k":"PictomancerRotation.IsStarryMuseReady","c":"6d5395647900","t":"131d5963c555","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"PictomancerRotation.IsWingMotifReady","c":"5b8b17034577","t":"63915e0cb71e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"PictomancerRotation.IsWingMuseReady","c":"81e4fc0625b3","t":"98fc6ce4fdba","x":"True while the canvas holds the Wing motif, so Winged Muse can be used.","why":"Says Claw; it tests canvas bit 2, Wing, PictomancerRotation.cs:86","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"PictomancerRotation.IsWingMuseReady","c":"81e4fc0625b3","t":"329afa2ccb9c","w":"-","s":"2026-12-31T19:36Z","v":[]}
 {"k":"PictomancerRotation.LandscapeMotifDrawn","c":"3197ada8c244","t":"dcd129ebe954","x":"True while the landscape motif is drawn on the canvas.","why":"Called a stack; it is a bool from the gauge, PictomancerRotation.cs:34","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"PictomancerRotation.Level100","c":"7fbf2a6c93e7","t":"cee362a176e0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"PictomancerRotation.MadeenPortraitReady","c":"5889c8814f9b","t":"cff26460978f","x":"True while the Madeen portrait is ready to use.","why":"Called a stack; it is a bool from the gauge, PictomancerRotation.cs:44","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}

@@ -843,8 +843,8 @@ public partial class BeastmasterRotation
 	public static bool FinisherReady => InstinctualMasteryTrait.EnoughLevel
 		&& MasteredInstinct >= 2
 		&& NaturalInstinct >= 1
-		&& TPCount >= 100
-		&& PetTPCount >= 100
+		&& TPCount >= GaugeFullTP
+		&& PetTPCount >= GaugeFullTP
 		&& RallyReady
 		&& RallyingCheerReady;
 

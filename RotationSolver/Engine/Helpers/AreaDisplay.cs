@@ -32,14 +32,15 @@ internal static class AreaDisplay
 
 	/// <summary>
 	/// Goes through the enemy casts that are new and settles who shows each area: the game's marker, BossMod,
-	/// Splatoon's projection, or a shape RSR draws through Splatoon until the cast ends. Does nothing beyond releasing
-	/// blocks when DrawAreasWithoutMarker is off or Splatoon is not connected.
+	/// Splatoon's projection, or a shape RSR draws through Splatoon until the cast ends. With DrawAreasWithoutMarker
+	/// off or Splatoon not connected it only releases what it drew and forgets the casts settled.
 	/// </summary>
 	internal static void Update()
 	{
 		if (!Service.Config.DrawAreasWithoutMarker)
 		{
 			SplatoonProjection.ReleaseEnded(null);
+			_drawn.Clear();
 			return;
 		}
 

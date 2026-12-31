@@ -32,8 +32,14 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Dancer: your named partner comes first in combat too.** Once the partner from "Dance Partner Name" is back without Weakness, he takes over
   again before the next Standard Finish.
 
+- **Beastmaster, last shop of the Crucible.** RSR no longer sells the grimoires that turn your damage to another kind. They work in the final fight.
+- **Beastmaster, gear from a treasure** that you sell later frees its slot in RSR's count. A treasure with full item slots no longer recommends
+  a damage item you cannot take.
+
 ## All jobs
 
+- **Raises follow the party list you see**, from the top. With "Raise non-healers from the bottom of the party list up" they start at the bottom.
+  Healers go from the top either way.
 - **A move you press is checked, whatever kind of move it is.** With "Check intercepted movement actions with BossModReborn (Experimental)" on, RSR
   asks about every dash, leap and backstep you press, not only about moves to a placed object. An unsafe one does not go. It works
   even with "Check where movement actions land" off.
@@ -46,3 +52,12 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **An Arcanist can raise**, so RSR counts an Arcanist in the party like a Summoner.
 - **Flamethrower** counts the enemies in the cone in front of you.
 - **Enemies that resist physical attacks** are left alone by weaponskills too, not only by actions the game marks as physical.
+
+## Commands and windows
+
+- **A chat command RSR does not understand changes nothing** and says so in chat. That covers a value it cannot read, an action nobody has and an
+  option the rotation does not know. Before, such a command switched the setting over. `on` and `off` work beside `true` and `false`.
+- **`/rotation TargetOnly` with a number** sets the targeting type while RSR is running too.
+- **A choice in the control windows is saved at once**: burst, the specials pane, the lock of the timeline, and the AoE choice for Manual.
+- **The window for intercepted actions** shows only what still waits.
+- **"Reset" for a choice from a list** now also offers to reset it for all jobs.

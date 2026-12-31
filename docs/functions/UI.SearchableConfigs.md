@@ -140,7 +140,7 @@ Setting control for enums: a combo box of their translated descriptions, with a 
 | DrawMain() | Draws the setting's row with its combo box and writes the choice to the config. A stored value the enum does not know shows as the first entry. Draws nothing for an enum without values. | beschrieben |
 | DrawPopupItem(string, Action) | Draws one line of the right-click menu; a click runs the action and closes the menu. | beschrieben |
 | EnsureEnumCache() | Fills the lists of enum values and their translated names on first use and again after a change of the plugin language. Names that share a value collapse into one entry. | beschrieben |
-| PreparePopup() | Draws the right-click menu while it is open: reset to default and, for each enum value, running or copying the chat command that sets it. | beschrieben |
+| PreparePopup() | Draws the right-click menu while it is open: reset to default, reset for all jobs where the setting is kept per job, and, for each enum value, running or copying the chat command that sets it. | beschrieben |
 | Value | Reads or writes the enum setting in the current config as its int value; the accessors are built on first use. | beschrieben |
 
 ## ISearchable
@@ -188,7 +188,7 @@ Base of the settings rows: binds one property of Configs to its name, descriptio
 | Draw() | Draws the whole row: control, side button and popup. If the job filter for the current mode (PvE or PvP) excludes the job, it draws a struck-through row instead, and nothing if the filter names no job at all. | beschrieben |
 | DrawGutter() | Draws the small button beside the row: a plug with the owner's note while the setting is overridden, else, if it has a stored value, an undo arrow that resets it and offers Undo in a snackbar. | beschrieben |
 | DrawMain() | Draws the setting's row with its control; each subclass supplies it and must call RecordRow, directly or through RowInteractions, for the reset button to appear. | beschrieben |
-| DrawUnavailable(JobFilter, bool) | Draws the setting as a disabled, struck-through row that names the allowed jobs on hover. That text is kept per mode from the first hover on, also after a language change. | beschrieben |
+| DrawUnavailable(JobFilter, bool) | Draws the setting as a disabled, struck-through row that names the allowed jobs on hover. | beschrieben |
 | Filter | = \_ui?.Filter ?? string.Empty | abgeleitet |
 | GutterSize | = 22f \* Scale | abgeleitet |
 | ID | = \_property.Name | abgeleitet |
@@ -207,7 +207,7 @@ Base of the settings rows: binds one property of Configs to its name, descriptio
 | RowIcon | = IsJob ? FontAwesomeIcon.UserCog : FontAwesomeIcon.None | abgeleitet |
 | RowInteractions(in M3RowInfo) | Adds the common behaviour to a drawn row: records its button position, shows the tooltip on hover and opens the popup on right-click. | beschrieben |
 | RowLabel | Returns the setting's name, for a job-specific setting with the job appended whose value is being edited; cached per job, name and language version. | beschrieben |
-| RowTooltip(in M3RowInfo, string) | Shows the description and the hint as tooltip of a hovered row, but not when the setting has no description or the row already carries any text below its name, a mere override note included. | beschrieben |
+| RowTooltip(in M3RowInfo, string) | Shows the description and the hint as tooltip of a hovered row, but not when the setting has no description or UiInlineDescriptions already shows it below the name. | beschrieben |
 | Scale | = M3.Scale | abgeleitet |
 | SearchingKeys | Returns the name and description joined by a space, which the settings search is matched against; cached until the language version changes. | beschrieben |
 | Setting | Returns the config schema's entry for this property, or null if it has none. Looked up on every read until the schema is built, then kept, a null included. | beschrieben |

@@ -740,7 +740,13 @@ schreibt nur einer.
 - *Listen, die Upstream auch führt oder die ihnen gleichen* (`SetList`, `OrderList`, `LocalFile`): Upstreams Format, eine
   Hülle aus Formatnummer und Daten; vor jedem Ersetzen bleibt der vorige Stand als `.bak`, der neue liegt zusätzlich als
   `.standard.json`. Schreibt eine Fassung vor 7.5.8.29 die Datei neu, erkennt das nächste Laden das an der fehlenden
-  Hülle, holt den eigenen letzten Stand zurück und hebt die fremde Datei auf.
+  Hülle, holt den eigenen letzten Stand zurück und hebt die fremde Datei auf. Die fremde wird dafür kopiert, nicht verschoben
+  (A1696): Scheitert das Zurückholen, liegt weiter eine Datei an ihrem Platz. Fehlte sie, gälte die Liste als gelöscht, und
+  das nächste Speichern legte die leere über die letzte gute Kopie.
+- *Ein Stand, der abseits des Spielthreads geschrieben wird, ist eine ganze Kopie:* Trägt eine Tabelle veränderliche Werte (Schlaf, DoT, Sichtungen), werden
+  auch die Werte kopiert; sonst schriebe der Pool-Thread Zahlen, die sich beim Schreiben ändern.
+- *Ein Zurücksetzen gilt als geladen* (`MarkLoaded`), auch wo die Datei beim Laden gehalten wurde: Es ist ein eigener Stand. Sonst
+  käme das Zurückgesetzte mit der nächsten Sitzung wieder.
 - *Gelernte Tabellen* (`LearnedFile`, `RevisedStore`): das eigene Format ohne Hülle (Konzept 13, „Stufe 1: Speicher,
   Übernahme, Sicherung“). Sie gibt es nur im Fork, sie tragen ihre Formatnummer selbst, und eine ältere Fassung liest
   darin alles Gelernte; mit der Hülle begänne sie leer.

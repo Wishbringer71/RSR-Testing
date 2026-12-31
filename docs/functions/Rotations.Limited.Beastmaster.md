@@ -34,7 +34,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 |---|---|---|
 | ActiveBattlehorn | = Gauge-\>ActiveBattlehorn | abgeleitet |
 | ActivePet | = DataCenter.ActivePet | abgeleitet |
-| ActsInFinalFight(ushort, bool) | True when a piece counts as able to act in the final fight: gear while worn, or an item that heals, protects, cures a familiar or raises HP. | beschrieben |
+| ActsInFinalFight(ushort, bool) | True when a piece counts as able to act in the final fight: gear while worn, an item that heals, protects, cures a familiar or raises HP, or a tome that turns the damage to another kind. | beschrieben |
 | AddLaggers(uint, List\<TeamCandidate\>, int, List\<TeamCandidate\>, HashSet\<BeastmasterPet\>, KinNeeds, Dictionary\<uint, int\>, int, int, TeamHealth, Dictionary\<BeastmasterPet, bool\>) | K7 (Z27, Z28, A1060): Safe win's familiars that still level - below the level limit, of known rank, the lowest first - each into a place behind \`fixedPlaces\`, from the last, kept only while the team stays measured not endangered; the size … | 1× bestätigt |
 | AgainstAilments(InstanceContentCrucibleOfTheUnbroken\*, IBattleChara, bool, out uint, out string) | 8: the serum that names a status of the fight not yet covered in it (HarmsOf: also those that only cost safety, A1011: Guttler's Thunderbolt paralysed him with the Antiparalysis Soul Serum held, as Paralysis locks nothing for good) -, else … | 1× bestätigt |
 | AgainstElement(InstanceContentCrucibleOfTheUnbroken\*, IBattleChara, out string) | 9: the elements of the casts in progress aimed at him, and with an area hit reaching him of all casts in progress; the absorber of such an element with the highest chance, while its status does not stand on him. | 1× bestätigt |
@@ -144,7 +144,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | FinalHealerShare(AgentXBMPetParty\*, out float, out float) | The final fight's healer with the least share of HP among the selected familiars, and its largest loss a use as a share of its HP (A663); 1 and 0 without a final healer. | 1× bestätigt |
 | FinalRole(BeastmasterPet) | K14: what a familiar does in the final fight. | 1× bestätigt |
 | FindBoardStart(AtkUnitBase\*) | The board choice's button that carries the measured start event, when it is visible and enabled; its event list is read, not its text or place, which the trace does not give. | 1× bestätigt |
-| FinisherReady | True when the finisher trait is known, both TP gauges hold at least 100, both Rally cooldowns are ready and at least two Mastered and one Natural Instinct stacks are banked; the gauges need not be full. | beschrieben |
+| FinisherReady | True when the finisher trait is known, both TP gauges hold what Brutal Rage costs, both Rally cooldowns are ready and at least two Mastered and one Natural Instinct stacks are banked. | beschrieben |
 | FirstBattleHornReady | = ActionManager.Instance()-\>GetActionStatus(ActionType.Action, (uint)ActionID.FirstBattlehornPvE) == 0 | abgeleitet |
 | FirstOf(InstanceContentCrucibleOfTheUnbroken\*, CrucibleItemKind) | Returns the first Crucible inventory slot whose item can be used as the given kind, -1 when none can. Skips slots the game refused and items that would inflict a status the worn gear does not resist. | beschrieben |
 | FleeShare(CrucibleProc) | A1222 (concept 21, "Guerrilla Tactics nach einer Flucht"): the share of the fights a status granted on fleeing stands in, one stack. | 1× bestätigt |
@@ -343,7 +343,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | NoteEndHeal(bool) | A1226: counts a heal of the final fight's end window as arrived or late, and writes the quote to the trace. | 1× bestätigt |
 | NoteFamiliarFell(BeastmasterPet) | A1019: pet fell in its use - counted for the rate, held until a horn revives it. | 1× bestätigt |
 | NoteFeedSlots(AgentXBMPetParty\*, AtkUnitBase\*) | K14 (A657): while the familiar window shows - at a horn screen, a campsite, a feeding - each familiar's feed slots, read only where the window's rows are the team's (same count, same HP at each position, as at the campsite). | 1× bestätigt |
-| NoteGearHeld(List\<ushort\>, int) | Stores the gear a window of the board (shop, or after a treasure pick) shows held, with its slots, adding every piece RSR took from a treasure in this run; sets the worn block, TP, recast and critical values and ends the no-gear bonus. | beschrieben |
+| NoteGearHeld(List\<ushort\>, int) | Stores the gear a window of the board shows held, with its slots, adding every piece RSR took from a treasure in this run that no window has listed yet; sets the worn block, TP, recast and critical values and ends the no-gear bonus. | beschrieben |
 | NoteRestOffered() | Records that a campsite was offered in this run, which ends the no-rest score bonus, and writes it to the trace. Does nothing once the bonus is already gone. | beschrieben |
 | NoteSpoilsYield(List\<ushort\>?) | Counts one fight's spoils into the stored yield and saves it, once a window, at the first read that shows a piece. Null (the window closed) clears the mark; an empty list does nothing. | beschrieben |
 | OfferName(ushort) | A683: the name of an offer of the shop, gear or item, as the client shows it. | 1× bestätigt |
@@ -411,7 +411,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | ReviveFallenFamiliar() | A1019: on the board, out of a fight, a held Blessed Horn on a fallen familiar of the team. The use is checked: the horn still in its slot a second later counts as refused, and that familiar is not tried again in this run. | 1× bestätigt |
 | ReviveGoes(IBattleChara, BeastmasterPet) | A1235 (concept 21, "Horn der Rückkehr", rule 1): whether a horn goes to pet. | 1× bestätigt |
 | ReviveNext() | The fallen familiar the next horn goes to, asked of each one in the order of their use; none while each is kept from it. | 1× bestätigt |
-| ReviveWhy() | A1019: the shop's and the treasure's line for a Blessed Horn - what it can still do, measured. | 1× bestätigt |
+| ReviveWhy() | A1019: the shop's and the treasure's line for a Blessed Horn - what it can still do, measured. | beschrieben |
 | RichesTokens | = \_richesTokens ??= ReadRichesTokens() | abgeleitet |
 | RiskSize(uint, List\<TeamCandidate\>, int, int, int, TeamHealth, bool, out bool) | Z29 (A1062, concept 21, "Score mit Risiko"): of the sizes from the full one down to the core in Score's order, those whose odds over the runs counted exceed half, the one of the most points in a won run (TeamValue), the larger on a tie. | **verlässlich** |
 | RoleHolders(List\<TeamCandidate\>, KinNeeds) | K7 (A806, A807, A971): the roles in a team, counted as the order counts them (ChooseTeam) - the first two that heal or protect, and the first familiar of each kin the board asks for; a healer of such a kin holds both, and one among the … | 1× bestätigt |
@@ -458,6 +458,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | StopShop(Phrase, string) | A1027: ends the purchases and sales asked for, with the window's status and a trace line. | 1× bestätigt |
 | StopsPack(FamiliarProfile, IBattleChara?, bool, bool, bool) | True when the familiar's Release or Trick would stop every relevant enemy: all in radius around the target, none a boss or known to resist, and enough of them, or fewer if the stop is known to land and it is not the pull. | beschrieben |
 | StopsPackComingAtYou(FamiliarProfile, IBattleChara?) | StopsAttackers at the pull: with no tank alive beside the player, every enemy in combat counts, whomever it targets in the first moments - it turns to him, nobody else holds it (concept 01, C1, A542). | 1× bestätigt |
+| StoreGearHeld(List\<ushort\>, int) | Stores the gear held, with every piece RSR took from a treasure in this run that no window has listed yet, and what follows from it. Does nothing outside the Crucible; traces each change. | beschrieben |
 | Strengthen(uint, List\<TeamCandidate\>, List\<TeamCandidate\>, KinNeeds, int, int, TeamHealth, bool) | Swaps the team's weakest places one at a time for the first of outside, in the order given, that is stronger, while the team is endangered (with unknownEndangers also while unmeasured); a place that holds a role only goes to one that holds … | beschrieben |
 | StretchNeed() | K10 (A661, A1240): the HP the heaviest way from where the run stands to the next campsite asks for - the final fight included on a way without one. | 1× bestätigt |
 | StretchNeed(int) | As StretchNeed(), from the finished space from of the board, for the way ahead. | 1× bestätigt |

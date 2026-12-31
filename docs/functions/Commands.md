@@ -22,7 +22,7 @@ Gives the display texts of state and special commands in the chosen language, fo
 
 Handles the plugin's chat commands and what they set off: switching state and special windows, changing settings, queueing actions, pressing the next action, setting the target, and turning RSR on and off by itself. (beschrieben)
 
-[RSCommands_Actions.Raise.cs](../../RotationSolver/Commands/RSCommands_Actions.Raise.cs) · [RSCommands_Actions.cs](../../RotationSolver/Commands/RSCommands_Actions.cs) · [RSCommands_BasicInfo.cs](../../RotationSolver/Commands/RSCommands_BasicInfo.cs) · [RSCommands_OtherCommand.cs](../../RotationSolver/Commands/RSCommands_OtherCommand.cs) · [RSCommands_StateSpecialCommand.Language.cs](../../RotationSolver/Commands/RSCommands_StateSpecialCommand.Language.cs) · [RSCommands_StateSpecialCommand.cs](../../RotationSolver/Commands/RSCommands_StateSpecialCommand.cs)
+[RSCommands_Actions.Raise.cs](../../RotationSolver/Commands/RSCommands_Actions.Raise.cs) · [RSCommands_Actions.cs](../../RotationSolver/Commands/RSCommands_Actions.cs) · [RSCommands_BasicInfo.cs](../../RotationSolver/Commands/RSCommands_BasicInfo.cs) · [RSCommands_OtherCommand.Refusals.cs](../../RotationSolver/Commands/RSCommands_OtherCommand.Refusals.cs) · [RSCommands_OtherCommand.cs](../../RotationSolver/Commands/RSCommands_OtherCommand.cs) · [RSCommands_StateSpecialCommand.Language.cs](../../RotationSolver/Commands/RSCommands_StateSpecialCommand.Language.cs) · [RSCommands_StateSpecialCommand.cs](../../RotationSolver/Commands/RSCommands_StateSpecialCommand.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -51,15 +51,15 @@ Handles the plugin's chat commands and what they set off: switching state and sp
 | DoOneCommand(string) | Runs one command line: cfg commands, a state (optionally with targeting type or index), a special command or another command, in this order. | beschrieben |
 | DoOneCommandType(Action\<JobRole\>, bool) | Runs the action with the player's job role. Without a player, or with a job that has no role, it does nothing unless allowed to, and then passes the role last held in DataCenter. | beschrieben |
 | DoOtherCommand(OtherCommandType, string) | Runs one of the commands that are neither a state nor a special window, with the rest of the line as its argument; an unknown type does nothing. | beschrieben |
-| DoRotationCommand(ICustomRotation, string) | Offers the text to each option of the rotation until one recognises its name at the start (case-sensitive) and applies it; prints the change to chat only with ShowToggledSettingInChat. Text no option recognises is ignored without a message. | beschrieben |
-| DoSettingCommand(string) | Changes a setting from chat: the first word is its name, the rest the value. TargetingTypes is handled as a list; without a name an error is printed to chat. | beschrieben |
+| DoRotationCommand(ICustomRotation, string) | Offers the text to each option of the rotation until one recognises its name at the start (case-sensitive) and applies it; prints the change to chat only with ShowToggledSettingInChat. | beschrieben |
+| DoSettingCommand(string) | Changes a setting from chat: the first word is its name, the rest the value. TargetingTypes is handled as a list; without a name the settings window opens. | beschrieben |
 | DoSpecialCommandType(SpecialCommandType, bool) | Starts a special command such as a healing or defence window, or ends the running one with EndSpecial, and sets its text; the last argument only decides whether a toast follows. Without a player only EndSpecial gets through. | beschrieben |
 | DoStateCommandType(StateCommandType, int) | Applies a state command the way a typed command does: a mode already on may toggle off or move to the next targeting type, a duty replay forces Off, and with PvpStateControl a PvP area switches to the PvP state or, if that is on, to Off. | beschrieben |
 | Enable() | Registers the two chat commands with their help text, allows delayed work to run and links the display text to changes of the special state. | beschrieben |
 | EntryString | Returns the state text shown in the server info bar and the State window, with the running special command and its remaining seconds appended; the state alone once that time is up. | beschrieben |
 | ExecuteCycleCommand() | Moves to the next state in the way the CycleType setting prescribes. | beschrieben |
-| ExecuteDutyRotationCommand(string) | Passes the text to the options of the current duty rotation; does nothing when there is none. | beschrieben |
-| ExecuteRotationCommand(string) | Passes the text to the options of the current rotation; does nothing when there is none. | beschrieben |
+| ExecuteDutyRotationCommand(string) | Passes the text to the options of the current duty rotation; without text it opens the duty rotation page of the settings. Does nothing when there is no duty rotation. | beschrieben |
+| ExecuteRotationCommand(string) | Passes the text to the options of the current rotation; without text it opens the Job page of the settings. Does nothing when there is no rotation. | beschrieben |
 | FormatSettingValue(object?) | Returns the value as text that the settings command can read back, with vectors and floats in invariant notation; null for null. | beschrieben |
 | GetCommandableActions() | Returns the actions of the current rotation, then those of the duty rotation, without duplicates; only PvP actions in PvP and only PvE actions outside it, while items are always included. | beschrieben |
 | GetCommandStr(Enum, string) | Returns the chat line that runs the command: the plugin's command, the enum name and, if given, the extra text. | beschrieben |
@@ -71,6 +71,7 @@ Handles the plugin's chat commands and what they set off: switching state and sp
 | RaisesAnother(IAction) | A raise, the feather, or the Swiftcast pressed for a raise. | 1× bestätigt |
 | RandomSeconds(float, float) | = TimeSpan.FromSeconds(Math.Min(min, max) + (random.NextDouble() \* Math.Abs(max - min))) | abgeleitet |
 | RemoveTargetingType(string?) | Removes the named targeting type from the list and reports to chat, also when it was not in it; an unknown name gives a chat error. Saving is left to the caller. | beschrieben |
+| ReportRefusedOption(IRotationConfigSet, string) | Says in chat why a command for an option of the rotation changed nothing: an option of that name refused the value, or none has the name (concept 03, "Chatbefehle: was RSR nicht versteht, ändert nichts"). | beschrieben |
 | ResetSpecial() | DoSpecialCommandType(SpecialCommandType.EndSpecial, false); | abgeleitet |
 | ResolveCommandTarget(string) | Turns a tag into a target: first as the name of a targeting type, else as a macro placeholder such as t, f, mo or 2, resolved to the object it means now. Returns null when it stands for nothing, and RSR then picks the target. | beschrieben |
 | SetStateCommandType(StateCommandType) | Switches to exactly the given state, without toggling or changing the targeting type; a duty replay turns it into Off and a PvP area with PvpStateControl into PvP. | beschrieben |
@@ -78,13 +79,13 @@ Handles the plugin's chat commands and what they set off: switching state and sp
 | SetTargetWithDelay(IBattleChara?) | Makes the candidate the target, at once or after a random time from TargetDelay in seconds. | beschrieben |
 | State() | Returns the text of the current state, or the name of Off in the language of the moment while no change of state has set one yet; never empty. | beschrieben |
 | SwitchTargetForAction(IAction?) | Makes the action's target the player's target, except for sleeps and the player himself; friends only with SwitchTargetFriendly2. | beschrieben |
-| ToggleActionCommand(string) | Enables or disables an action or item by its name, longest names tried first; a following true or false sets it, anything else toggles. An unknown name does nothing and gives no message. | beschrieben |
+| ToggleActionCommand(string) | Enables or disables an action or item by its name, longest names tried first: true, false, on or off sets it, no value toggles it. Any other value, and a name no action has, changes nothing and gives a chat error. | beschrieben |
 | TryConvertValue(Type, string?, out object?) | Converts chat text to the type of a setting: enum by name or number, vectors, finite floats in invariant or local notation, everything else through Convert.ChangeType. False, never an exception, when it cannot. | beschrieben |
 | TryGetOneEnum\`1(string, out T) | Reads the first word of the command as a member name of the enum, ignoring case. False for numbers, comma lists and unknown names. | beschrieben |
 | TryParseNumbers(string, char\[\], CultureInfo, Span\<float\>) | Fills the span with the numbers in the text; false when their count differs from its length or one is not a finite number, in which case the span may be partly filled. | beschrieben |
 | TryParseVector(Type, string?, out object?) | Reads a Vector2, Vector2Int (rounded) or Vector4 from numbers separated by commas, semicolons or spaces, with or without brackets, in invariant or else local notation; a Vector4 also from a hex color. | beschrieben |
 | UpdateRotationState() | Turns RSR on and off by itself, as set: off on logout, zone change, death, cutscene, job change, match end, a cancelled countdown or some time after combat; on after a raise, at a match start or countdown, or when party, alliance or others … | beschrieben |
-| UpdateSetting(string, string?) | Finds the setting by key, ignoring case, and sets it to the given text; a bool without a readable value is toggled. | beschrieben |
+| UpdateSetting(string, string?) | Finds the setting by key, ignoring case, and sets it to the given text; a bool without a value is toggled and takes true, false, on or off. | beschrieben |
 | UpdateState(StateCommandType, JobRole, IpcStateOverrides?) | ApplyState(stateType, role, null, ipcOverrides); | abgeleitet |
 | UpdateTargetFromNextAction() | Switches the target to that of the next action without pressing it, for Target Only and teaching mode; does nothing without a player. | beschrieben |
 | UpdateTargetingIndex(ref int) | Stores the targeting index in the settings and in the passed index: -1 stands for the entry after the current one, any other value wraps into the TargetingTypes list, and an empty list gives 0. | beschrieben |

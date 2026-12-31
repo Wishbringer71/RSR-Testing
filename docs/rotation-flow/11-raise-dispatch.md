@@ -904,6 +904,15 @@ jede Bedingung einmal aus und begründet mit demselben Wert.
 Vorgabe des
 Auftraggebers: Die Regeln der Einstellungstexte sind einzuhalten.
 
+*Die Reihenfolge ist die der angezeigten Gruppenliste (A1696),* für `H2` von unten, sonst von oben: `AgentHUD.PartyMembers`
+nennt je Mitglied den Platz, den der Spieler sieht (`Index`; FFXIVClientStructs c98ed9a8, 15.12.2026, Werkzeugquelle). Die
+Liste, aus der RSR die Toten nimmt, folgt dagegen der Objekttabelle des Clients, und die sagt nichts über die Gruppenliste.
+Im Kampf: Liegen zwei Schadensausteiler, soll der zweite Heiler unten beginnen, damit nicht beide Heiler denselben
+aufheben und eine Wirkzeit mit ihrem Mana verfällt. In der Objekttabelle rückwärts begann er bei einem beliebigen. Wer nicht in der
+Gruppenliste steht (Allianz, Fremde außerhalb), folgt danach in der bisherigen Reihenfolge. *Tragende Annahme:* Der andere Heiler
+beginnt oben; sein Verhalten kennt RSR nicht, und `H2` ist deshalb ab Werk aus. *Fällt der Platz aus* (Agent nicht da),
+bleibt die bisherige Reihenfolge.
+
 **Der Einschiebezweig für Swiftcast erkennt die Wiederbelebung des Jobs an `Raise` (A141)**, nicht an einer Liste
 von Ids: Eine solche Liste (vier Ids, ohne Verraise und Angel Whisper) war dieselbe Alterungsursache wie die
 Hauptursache des Wiederbelebungsdefekts; ein künftiger Rezzer-Job fällt so nicht still heraus. Ist eine

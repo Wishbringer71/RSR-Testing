@@ -149,7 +149,7 @@ Base class of all Dancer rotations: dance steps, Esprit and Feathers gauge, danc
 | DanceOfTheDawnPvEReady | = Service.GetAdjustedActionId(ActionID.SaberDancePvE) == ActionID.DanceOfTheDawnPvE | abgeleitet |
 | DancePartnerNeedsChange(string) | Whether the current dance partnership should be ended so Closed Position can pick again (concept 01, DNC, "Tanzpartner neu wählen"): the partner is dead or gone; or Closed Position is ready, the partner loses nothing by it … | beschrieben |
 | DancePartnerRank(IBattleChara, string) | A member's place in the dance partner priority: the index of the first job of theirs in the list. The partner named in the settings stands before all of them (concept 01, DNC, "Tanzpartner neu wählen", A1695). | beschrieben |
-| DisplayBaseStatus() | Draws the Dancer's debug lines: gauge, ready finishers and every proc and dance status; the TechnicalFinishPvE line shows the action itself, not whether it is ready. | beschrieben |
+| DisplayBaseStatus() | Draws the Dancer's debug lines: gauge, ready finishers and every proc and dance status. | beschrieben |
 | Esprit | = JobGauge.Esprit | abgeleitet |
 | ExecuteStepGCD(out IAction?) | Do the dancing steps. | 1× bestätigt |
 | Feathers | = JobGauge.Feathers | abgeleitet |

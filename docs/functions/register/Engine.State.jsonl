@@ -152,6 +152,7 @@
 {"k":"DataCenter.IsCastingTankVfx()","c":"278e52b456ae","t":"987f4b16d884","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsCastingTankbuster(IBattleChara)","c":"ac02d9289b51","t":"e5786b8cccd1","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DataCenter.IsCastingVfx(ConcurrentQueue<VfxNewData>, Func<VfxNewData, bool>)","c":"a07015254edc","t":"974348b53ce1","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsCommanded(IAction)","c":"850a809e5e09","t":"2f291779fb2b","w":"-","s":"2026-12-31T19:36Z","v":[]}
 {"k":"DataCenter.IsDashSafe(Vector3, Vector3)","c":"0a783031c119","t":"209e828085e5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsExtremeCastingSpecialIndicator()","c":"973c2cfc59ce","t":"bb621bcfdc9b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsFalsifiedTankbusterMarker(string)","c":"edb19835f39f","t":"f20d8c3ddcc5","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}

@@ -45583,6 +45583,46 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Prüfgrad:* statisch und Compile. Im Spiel nicht beobachtet.
 - *Vorhersage:* keine eigene Spurzeile; die Vorausschau misst sich über `FallGrounds` selbst.
 
+### A1696 · Funktionslesung, Gruppe Befehle, Fenster, Konfiguration, Raise-Reihenfolge: Defekte behoben (31.12.2026)
+- *Anlass:* Befunde aus der Lesung aller Funktionen (A1693, Konzept 27).
+- *Chatbefehle (Konzept 03, „Chatbefehle: was RSR nicht versteht, ändert nichts“):* Ein nicht lesbarer Wert schaltete einen Schalter um, bei einer Auswahl die nächste Wahl;
+  „off“ schaltete deshalb bei ausgeschaltetem Schalter ein. Eine unbekannte Aktion oder Option blieb stumm. Jetzt gelten true, false, on, off; ohne Wert wird umgeschaltet; alles andere ändert nichts und
+  meldet sich im Chat (`SwitchText`, `ReportRefusedOption`). Leere Befehle für Einstellungen, Rotation und Inhaltsrotation öffnen ihre Seite; ein unbekannter Befehl öffnet das Fenster, statt ein offenes zu schließen.
+  `TargetOnly` mit Zahl setzt die Zielart auch bei laufendem RSR.
+- *Raise (Konzept 11, „Die Reihenfolge ist die der angezeigten Gruppenliste“):* Sortiert wurde nach der Reihenfolge der Mitglieder im Client, der Text der Einstellung H2 nennt die Gruppenliste. Jetzt zählt `AgentHUD.PartyMembers`, Feld `Index`;
+  Tote außerhalb der Liste folgen. Heiler gehen immer von oben.
+- *Speichern:* Burst, Sonderbefehle, Sperre der Zeitleiste und die AoE-Wahl für Manual überlebten einen Absturz nicht; sie werden sofort gespeichert.
+- *Konfiguration:* Beim Wiederherstellen nach einer älteren Plugin-Fassung wurde die Datei verschoben; scheiterte der zweite Schritt, galt sie als gelöscht und der nächste Speichervorgang überschrieb auch die gute Kopie. Jetzt wird kopiert.
+  `ResetOccultWeaknessRecords` leerte nur den Speicher, wenn die Dateien nicht geladen waren. Die Schlafausgänge gingen flach in das Speichern außerhalb des Spielthreads; jetzt tief kopiert.
+- *Watcher:* Eigene Treffer zählten nur mit der Trefferart `Damage`; geblockte und parierte Treffer fehlten.
+- *Anzeige:* Fenster zur abgefangenen Aktion zeigte Abgelaufenes; Henched erschien als Manual; Zielmenü markierte bei „Gefahr allein“ eine Zielart; Filtertext blieb nach Sprachwechsel alt; jeder fünfte Hinweis war unerreichbar (der Takt der Danksagungen, 5, stammt von Upstream und ist keine Spielgröße; Ausnahme in `fixed_values.json`);
+  Beschreibung fehlte im Tooltip, wenn nur ein Zusatz unter dem Namen stand; Auswahl ließ sich nicht für alle Jobs zurücksetzen; vergessene Flächen nach dem Ausschalten der Anzeige.
+- *Geprüft und nicht geändert:* `LeaseCancelled` von Wrath (ohne Wirkung, der nächste Aufruf holt einen neuen Lease); `NextActionChanged` mit unangepasster Id (Vertrag nach außen, Upstream); Wettlauf beim Aufwärmen (kostet einen Ruckler);
+  Text „The Void Ark - Irminsul and Sawtooth logic“ (Text von Upstream, der Code prüft das Richtige); Absturzliste der Plugins (der Diagnoseknopf zeigt sie).
+- *Prüfgrad:* statisch und Compile. Im Spiel nicht beobachtet.
+- *Vorhersage:* keine Spurzeile betroffen; ob `AgentHUD.PartyMembers` in der Reihenfolge der angezeigten Liste steht, belegt nur FFXIVClientStructs. Stimmt es nicht, ändert sich nur, welcher von zwei gleichrangigen Toten zuerst aufsteht.
+
+### A1697 · Funktionslesung, Gruppe Crucible: 7 Befunde behoben, 1 widerlegt (31.12.2026)
+- *Anlass:* Befunde aus der Lesung aller Funktionen (A1693, Konzept 27).
+- *Verkauftes Schatzstück:* Was RSR aus einem Schatz nahm, blieb für den ganzen Lauf als getragen gezählt, auch nach dem Verkauf: ein belegter Platz zu viel, falsche Blockwerte. Listet ein Fenster das Stück, gilt danach allein das Fenster (Konzept 21, *Woher RSR weiß, was du trägst*).
+- *Grimoires im letzten Laden:* Die Grimoires der Zauberschmiede und des Stahlstachels fehlten unter den im Endkampf wirkenden Stücken und gingen zum Verkauf.
+- *Schatz:* Ein Schadens- oder Stärkungsgegenstand wurde auch bei vollen Plätzen empfohlen.
+- *Anzeige und Spur:* „% der Kämpfe“ war die Zahl der Stürze je Kampf; der Spurgrund der freien Heilung im Endkampf nannte immer das Kampfende.
+- *`FinisherReady`:* feste 100 durch die Kosten von Brutal Rage aus dem Spiel ersetzt (Upstream).
+- *Widerlegt:* `RunChance` zählt einen Sieg mit größerem Kader und Sturz zu Recht als nicht gewonnen (Konzept 21, „Gewinnchance eines Kaders“); falsch war der Kommentar im Code.
+- *Prüfgrad:* statisch und Compile. Im Spiel nicht beobachtet.
+
+### A1698 · Funktionslesung, Rest: Blickspur, tote Funktion, falsche Kommentare; fremde Rotationen erfasst (31.12.2026)
+- *Anlass:* Befunde aus der Lesung aller Funktionen (A1693, Konzept 27).
+- *Blickspur:* „avoided“ stand auch bei Blicken, für die RSR nicht gedreht hatte, und die Zeile „turned“ kam je Gegner und Aktion nur einmal im Kampf. Jetzt heißt „avoided“, dass RSR für diesen Blick gedreht hat, sonst „held“; jeder neue Blick bekommt seine Zeile (Konzept 03).
+  Bis hierher aufgezeichnete Spuren belegen mit „avoided“ keine Drehung.
+- *Entfernt:* `IsAreaCastToStop`, ohne Aufrufer; `IsCastToStop` trägt dieselbe Frage für alle Wirken.
+- *Kommentare berichtigt:* Piktomant (drei vertauschte Musen), Weißmagier (`LilyAfter`), Schwarzmagier (`IsBursting`), `ActionID`, Fenster vor dem Treffer in `DataCenter`, BossMod-Prüfwerte, Tänzer-Anzeige.
+- *Stehen gelassen:* ungenutzte Upstream-Teile ohne Wirkung im Kampf (`RaidLangs`, `BestiaryHelper`, `CombatType.GetIcon` und gleichartige). Preis: Sie bleiben im Index. Grund: Jede Zeile, die der Fork in Upstreams Datei entfernt, ist Merge-Logistik.
+- *Fremde Rotationen:* Befunde an Beiruta-, Churin- und Rabbs-Rotationen stehen in Konzept 19, „Abweichungen in fremden Rotationen“; nicht geändert.
+- *Prüfgrad:* statisch und Compile.
+- *Vorhersage:* `gaze-3499-avoided` bleibt gültig; sie verlangt vor „avoided“ eine Drehung, was die Spur jetzt selbst sicherstellt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -585,7 +585,7 @@ internal static partial class GazeWatch
 					|| (!string.IsNullOrEmpty(name) && string.Equals(pending.Name, name, StringComparison.Ordinal) && Find(pending.Key) == null)))
 				{
 					Survived(pending, string.Empty);
-					_pending.RemoveAt(i);
+					Close(i);
 				}
 			}
 
@@ -604,7 +604,7 @@ internal static partial class GazeWatch
 			if (Related(pending, sourceId, actionId, name, now))
 			{
 				Learn(pending, name, landed != null && pending.Learn == landedLearn ? landedRefuted : othersRefuted);
-				_pending.RemoveAt(i);
+				Close(i);
 			}
 		}
 	}
@@ -673,16 +673,23 @@ internal static partial class GazeWatch
 		}
 	}
 
+	/// <summary>
+	/// Ends the wait of a judged gaze, and with it that RSR turned for it: the enemy's next cast of the same gaze is a new one.
+	/// </summary>
+	private static void Close(int index)
+	{
+		_ = _turnTraced.Remove(_pending[index].Key);
+		_pending.RemoveAt(index);
+	}
+
 	// A gaze RSR acted on that passed without harm: avoided where RSR turned for it, held where it only held actions.
 	/// <summary>
-	/// Writes the trace line for a gaze RSR acted on that passed without harm: 'held' where an earlier failure had
-	/// reduced RSR to holding actions for it, else 'avoided' - also where RSR did not turn, as with turning off or no
-	/// measured lead.
+	/// Writes the trace line for a gaze RSR acted on that passed without harm: 'avoided' where RSR turned for it, else
+	/// 'held' - after an earlier failure, with turning off, without a measured lead or with no turn needed.
 	/// </summary>
 	private static void Survived(Pending pending, string why)
 	{
-		var held = _distrusted.TryGetValue(pending.Learn, out var holdOnly) && holdOnly;
-		DefenseTrace.Line($"gaze: {(held ? "held" : "avoided")} {pending.Text}{why}");
+		DefenseTrace.Line($"gaze: {(_turnTraced.Contains(pending.Key) ? "avoided" : "held")} {pending.Text}{why}");
 	}
 
 	// A harmful status on <targetId> in the packet - a gaze works through its status (Doom, Stone, Paralysis). A801: damage
@@ -858,7 +865,7 @@ internal static partial class GazeWatch
 			else if ((now - pending.Due).TotalSeconds > window)
 			{
 				Survived(pending, ", no harm seen from any enemy");
-				_pending.RemoveAt(i);
+				Close(i);
 			}
 		}
 

@@ -215,11 +215,26 @@ public partial class BeastmasterRotation
 	private static (int Run, List<ushort> Gear)? _gearTaken;
 
 	/// <summary>
-	/// Stores the gear a window of the board (shop, or after a treasure pick) shows held, with its slots, adding every
-	/// piece RSR took from a treasure in this run; sets the worn block, TP, recast and critical values and ends the
-	/// no-gear bonus. Does nothing outside the Crucible; traces each change.
+	/// Stores the gear a window of the board shows held, with its slots, adding every
+	/// piece RSR took from a treasure in this run that no window has listed yet; sets the worn block, TP, recast and
+	/// critical values and ends the no-gear bonus. Does nothing outside the Crucible; traces each change.
 	/// </summary>
 	internal static void NoteGearHeld(List<ushort> gear, int slots)
+	{
+		// From here on the windows alone say whether a listed piece is still worn: it may be sold.
+		if (_gearTaken is { } listed && listed.Run == CrucibleBoard.Run)
+		{
+			_ = listed.Gear.RemoveAll(gear.Contains);
+		}
+
+		StoreGearHeld(gear, slots);
+	}
+
+	/// <summary>
+	/// Stores the gear held, with every piece RSR took from a treasure in this run that no window has listed yet, and what
+	/// follows from it. Does nothing outside the Crucible; traces each change.
+	/// </summary>
+	private static void StoreGearHeld(List<ushort> gear, int slots)
 	{
 		if (!DataCenter.IsInCrucible)
 		{
@@ -570,14 +585,15 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// True when a piece counts as able to act in the final fight: gear while worn, or an item that heals, protects,
-	/// cures a familiar or raises HP. False for a cure or serum, a smoke bomb, the Blessed Horn, an item for tokens or
-	/// spoils, a damage or buff item (never in the sale pool), and a tome, though RSR uses one in the final fight.
+	/// True when a piece counts as able to act in the final fight: gear while worn, an item that heals, protects,
+	/// cures a familiar or raises HP, or a tome that turns the damage to another kind. False for a cure or serum, a smoke
+	/// bomb, the Blessed Horn, an item for tokens or spoils, and a damage or buff item (never in the sale pool).
 	/// </summary>
 	private static bool ActsInFinalFight(ushort id, bool gear)
 		=> gear || CrucibleItems.TryGetValue(id, out var item) && item.Kind is CrucibleItemKind.Heal or CrucibleItemKind.AutoPotion
 			or CrucibleItemKind.Mitigate or CrucibleItemKind.NullifyPhysical or CrucibleItemKind.ReflectMagic
-			or CrucibleItemKind.AbsorbElement or CrucibleItemKind.CureFamiliar or CrucibleItemKind.MaxHp;
+			or CrucibleItemKind.AbsorbElement or CrucibleItemKind.CureFamiliar or CrucibleItemKind.MaxHp
+			or CrucibleItemKind.Convert;
 
 	/// <summary>K10: sell what the list sells (A1027), then buy the recommended rows, one at a time, each checked before the next.</summary>
 	public static void RequestCrucibleShop()

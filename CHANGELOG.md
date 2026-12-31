@@ -43,6 +43,11 @@ the spell takes no target, and without the member in reach it does nothing for h
 `ObjectHelper.GetAllTethers`, `GetTethersFor`, `GetOutgoingTethers`, `GetIncomingTethers`, `IsTetheredToPlayer` and `IsTetheredToSpecificTarget` read the tethers
 from the game. Before, they looked for members the library does not have, so the lists were always empty and the checks always false.
 
+### Changed in RotationSolver: `IsAreaCastToStop` is gone, `FinisherReady` follows the gauge
+
+`SleepInterruptWatch.IsAreaCastToStop` had no reader left; ask `SleepInterruptWatch.IsCastToStop` before a sleep and `SleepInterruptWatch.IsCastWorthStopping`
+before any other stop. `BeastmasterRotation.FinisherReady` asks both gauges for what Brutal Rage costs, read from the game, instead of a fixed 100.
+
 ## 7.5.8.36+wsh1
 
 ### Changed in RotationSolver: every time the plugin hands out is universal time

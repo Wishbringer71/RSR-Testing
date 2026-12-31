@@ -6132,6 +6132,16 @@
    "status": "exception",
    "loop": "A1695",
    "reason": "Upstream's lead, unchanged in length: a heal is held while the protection covers the next GCD and the one after it, the GCD in which a cast heal lands. A1695 changed only which of several protections it is measured against."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow.Hints.cs",
+   "code": "private const int ThanksEvery = 5;",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1696",
+   "reason": "How often the tip banner thanks a supporter, upstream's cadence, now named once; no quantity of the game."
   }
  ]
 }

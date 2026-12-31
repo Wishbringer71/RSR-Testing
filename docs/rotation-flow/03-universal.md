@@ -1962,6 +1962,25 @@ schreibt „starfall: waits for phantom rejuvenation …“. *Herkunft:* Anlass 
   `DefenseTrace.log`: Name, Bibliothek, Job und PvE oder PvP. Daran zeigt die Spur, ob eine Rotation aus einer geladenen
   Bibliothek statt der Standardrotation lief.
 
+### Chatbefehle: was RSR nicht versteht, ändert nichts
+
+*Was gilt (A1696), für jeden Befehl hinter `/rotation`:*
+
+- *Ein Schalter ohne Wert schaltet um, mit Wert nimmt er ihn.* Verstanden werden `true`, `false`, `on` und `off`, für
+  Einstellungen (`Settings`), Optionen der Rotation (`Rotations`, `DutyRotations`) und Aktionen (`ToggleActions`) gleich
+  (`SwitchText`).
+- *Ein Wert, den RSR nicht versteht, ändert nichts* und wird im Chat gemeldet, ebenso ein unbekannter Name. Eine Auswahl
+  ohne Wert geht zur nächsten Wahl, mit einer unbekannten bleibt sie stehen.
+- *Ein unbekannter Befehl öffnet das Einstellungsfenster,* er schließt es nie. Nur `/rotation` ohne Zusatz schaltet es um.
+- *`Settings`, `Rotations` und `DutyRotations` ohne Zusatz öffnen ihre Seite,* wie ihr Text es sagt.
+- *`TargetOnly` mit einer Nummer* wählt diese Zielart auch, wenn RSR schon läuft, wie `Auto`.
+
+*Grund im Kampf:* Ein Makro mit `off` soll den Burst vor einer Phase sicher ausschalten. Las RSR das Wort nicht und
+schaltete um, hing die Wirkung vom Stand des Schalters ab: Beim zweiten Druck lief der Burst in die Phase, für die er
+gespart werden sollte. *Gegenthese:* Jemand verlässt sich auf das Umschalten mit einem beliebigen Wort. Der Text dafür
+steht nirgends, und ohne Wort schaltet der Befehl weiter um. *Preis:* Ein solches Makro meldet einen Fehler, statt still
+umzuschalten.
+
 ## Wahl des DoT-Ziels
 
 **Vorgabe des Auftraggebers (16.10.2026), wörtlich:** „bei der dot-verteilung sollte immer geschaut werden, welcher
@@ -4245,6 +4264,11 @@ allgemeinen Regeln, nicht die Vorgaben einer Bibliothek:
   setzt sie zurück, sobald ein Klick Manual verlässt oder nach einem Chatbefehl der nächste Klick kommt; eine Änderung
   von „AoE usage“, die der Spieler währenddessen trifft, bleibt stehen. Ausgeschlossen: „Full“ als Bedeutung von Auto –
   der Text der Einstellung nennt keinen Modus.
+- *Eine Wahl in einem Fenster ist sofort gespeichert* (A1696). Jeder Klick, der eine Einstellung ändert, meldet sie dem Speicher
+  (`Configs.Save`). Ohne die Meldung steht der Wert bis zur nächsten fremden Änderung nur im Speicher des Spiels und ist
+  nach einem Absturz weg: Wer im Kontrollfenster Burst ausschaltet und abstürzt, zieht den nächsten Boss mit Burst.
+- *Das Fenster zur abgefangenen Aktion zeigt nur, was noch wartet* (A1696). Verfällt der Druck, ohne dass RSR ihn ausführen
+  konnte, ist er auch im Fenster vorbei. Gefragt wird die Warteschlange der Befehle, kein zweiter Merker.
 - *Ein Anzeigefenster schaltet nur der Spieler ab, und nur ausdrücklich* (A1597). Zustandsfenster, Kontrollfenster,
   nächste Aktion, abgefangene Aktion, Zeitleiste und Diagnose stehen offen, solange ihre Einstellung an ist. Die
   Einstellung ändern das X im Fenster, beim Zustandsfenster `/rotation Control` und das Einstellungsfenster, sonst nichts.
@@ -6743,7 +6767,8 @@ Omen, keine Blicke (A773).
       von Helfern ohne Wirken: Nymeia über #31316 und #31317, Lapis Manalis über #31385 (BossModReborns Enums,
       „Helper->self, no cast“); die Wirken in Windurst (#49121, #49161) sind laut BossModReborn nur Bild. Zählte nur das
       Paket des Auges, gäbe es nie einen Fehlschlag, und RSR schriebe „avoided“ ohne Beleg (A791). Ohne schädlichen
-      Status schreibt es „avoided“, oder „held“, wo RSR für diesen Blick nur noch Aktionen zurückhält statt zu drehen,
+      Status schreibt es „avoided“, wo RSR für diesen Blick gedreht hat, sonst „held“ – nach einem Fehlschlag, bei
+      ausgeschalteter Drehung, ohne gemessenen Vorlauf oder weil der Spieler schon richtig stand –,
       und vermerkt, dass kein Schaden zu sehen war (`GazeWatch.Survived`). *Preis:* Eine gleichzeitige Fläche mit
       schädlichem Status zählt als
       Fehlschlag, und RSR dreht für diesen Blick nicht mehr.

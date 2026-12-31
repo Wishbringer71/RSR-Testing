@@ -74,6 +74,7 @@
 {"k":"OtherConfiguration.CopyLearnedActionSources()","c":"ae292f120190","t":"3ab283beb49f","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopyPenaltySightings()","c":"2c2c26f06b20","x":"Returns a deep copy of the sightings of casts that lay an action-punishing status, taken under their lock, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopySleepLocks()","c":"c7078579d449","x":"Returns a copy of the marks on learned sleep limits and actions, taken under the lock of the sleep tables, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.CopySleepOutcomes()","c":"b183e93c5a88","t":"d49cda5a8b56","w":"-","s":"2026-12-31T19:47Z","v":[]}
 {"k":"OtherConfiguration.CopySleepStore`1(Dictionary<uint, T>)","c":"baba534abc36","x":"Returns a copy of one of the sleep tables, taken under their common lock; the entries themselves are not copied.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopyTankbusterPotential()","c":"80e9774b8750","x":"Returns a copy of the learned tankbuster table, taken under its lock, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopyUnder`1(object, Dictionary<uint, T>)","c":"6da08b22dcf4","t":"6695a056e5ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
@@ -127,7 +128,7 @@
 {"k":"OtherConfiguration.ReadList`1(string, string, out bool)","c":"2f7cad53a7b3","t":"fa155849d233","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RecordOccultWeakness(uint, StatusID)","c":"1de7d9a3041f","x":"Records a weakness seen on an enemy in the table of the present Occult Crescent zone, in memory only. Returns true when it was new; false for id 0, an enemy with a built-in weakness, or outside both zones.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.ResetFile(string)","c":"4949287472a2","x":"Returns the list to its built-in or empty state and saves it in the background, even when its load had failed this session.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.ResetOccultWeaknessRecords()","c":"e3f8230e36cf","x":"Empties the weaknesses recorded for enemies of both Occult Crescent zones and saves the empty tables. If their files were not loaded this session, only memory is emptied.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.ResetOccultWeaknessRecords()","c":"1eca2a1f0e86","x":"Empties the weaknesses recorded for enemies of both Occult Crescent zones, in memory and in their files, whether the files were loaded in this session or not.","w":"session-1701","s":"2026-12-31T19:39Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1","c":"bf84f533e360","t":"e148f8d4451e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Add(RevisionLayer<TValue>, TValue, bool)","c":"62b0bcc4fe57","t":"243b036f92ab","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.Broken(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)","c":"d389a1ffac29","t":"eb98c270b532","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -209,6 +210,8 @@
 {"k":"SleepLockType","c":"19c5f8993d68","t":"fec22d91d563","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SleepReading","c":"9042ddfa104a","t":"445ba3b4c81e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SleepReading.Higher(SleepReading, SleepReading)","c":"c7f59d0f8e63","t":"225e63318015","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SwitchText","c":"ec29e6fa7c94","t":"5d7a437c0add","w":"-","s":"2026-12-31T19:36Z","v":[]}
+{"k":"SwitchText.TryRead(string?, bool, out bool)","c":"8a1ddc199ad0","t":"cfe9c41efe76","w":"-","s":"2026-12-31T19:36Z","v":[]}
 {"k":"TankbusterMarkerHit","c":"8b67bb1e30b0","t":"5c16e9fb6e26","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterMarkerHit.Latest","c":"9f9bd9f1dfc5","t":"676ff3913979","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterReading","c":"0a639d58d7fd","t":"760aa391f00a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}

@@ -48,7 +48,7 @@ Names the copies kept beside a settings or list file and handles them: backup, s
 | KeepPreStandardCopy(string) | Copies the settings file to its .pre-standard.json once, before it is converted; an existing copy is never replaced, and a failure is only logged. | beschrieben |
 | PreStandardPath(string) | = Path.Combine(Path.GetDirectoryName(path)!, $"{Path.GetFileNameWithoutExtension(path)}.pre-standard.json") | abgeleitet |
 | Quarantine(string, bool) | Sets an unreadable file aside under a .broken name with the time, by moving it or, on request, by copying. Returns the new path; null when there is no such file or it failed. | **verlässlich** |
-| RecoverFromDowngrade(string, Func\<string, bool\>) | Restores a file that an older plugin version rewrote in its old format from the .standard.json copy, and returns the path the older file was moved to. Returns null when nothing needed restoring or it failed. | beschrieben |
+| RecoverFromDowngrade(string, Func\<string, bool\>) | Restores a file that an older plugin version rewrote in its old format from the .standard.json copy, and returns the path the older file was copied to first. | beschrieben |
 | StandardCopyPath(string) | = Path.Combine(Path.GetDirectoryName(path)!, $"{Path.GetFileNameWithoutExtension(path)}.standard.json") | abgeleitet |
 | WriteAtomic(string, string) | Writes a file with the state before it and a second copy of this one beside it ( FileReplace.Write). | **verlässlich** |
 

@@ -575,9 +575,9 @@ internal static partial class DataCenter
 			// is O(1). The area list ships with 850 entries and grows in play, so the cost of the
 			// question grew with the list while it could have been constant.
 			//
-			// Not a hot-path emergency: IsHostileCastingBase only reaches this predicate while an
-			// enemy is casting something uninterruptible that is longer than a GCD and sits in a
-			// one-GCD window before it lands, so a trash pull barely gets here. It is simply wrong
+			// Not a hot-path emergency: this predicate is only reached while an enemy casts something
+			// uninterruptible, one to two GCDs before it lands or, for a cast under two GCDs in all,
+			// in its first GCD, so a trash pull barely gets here. It is simply wrong
 			// as built, and it is the reason the list cannot be allowed to grow freely - see
 			// docs/rotation-flow/13-aoe-damage-classification.md.
 			return OtherConfiguration.HostileCastingArea.Contains(act.RowId)

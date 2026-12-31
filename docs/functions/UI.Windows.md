@@ -29,7 +29,7 @@ Overlay window that scrolls the player's recent actions along a time axis: a lan
 | DrawLock(ImDrawListPtr, TimelineItem, in Axis, float, float) | Draws the animation lock as a thin line that begins where the cast ends; nothing for a cancelled action or one without a lock. | beschrieben |
 | DrawNowLine(ImDrawListPtr, in Axis, float, float, float) | Draws the vertical line at the present moment with a dot on top and the label "now", which is kept inside the right edge. | beschrieben |
 | DrawOgcd(ImDrawListPtr, TimelineItem, in Axis, float, float, out Vector2, out Vector2) | Draws an oGCD as an icon with its animation lock as a line below; the returned rectangle spans the longer of the two. Returns false if it lies outside the axis. | beschrieben |
-| DrawPill(Vector2) | Draws the button bar at the top right: lock or unlock the timeline, open the Windows settings page, or hide the timeline, which turns its setting off and saves. The lock change itself does not trigger a save. | beschrieben |
+| DrawPill(Vector2) | Draws the button bar at the top right: lock or unlock the timeline, open the Windows settings page, or hide the timeline, which turns its setting off. Locking and hiding are saved at once. | beschrieben |
 | DrawTooltip(TimelineItem, DateTime) | Writes an action's tooltip: name, details, and either that it is being cast or how many seconds ago it started. | beschrieben |
 | EmptyText | = Loc.Text("Actions show up here as you use them.") | abgeleitet |
 | FillFrom(ImDrawListPtr, Vector2, Vector2, float, Vector4, float) | Fills a block from its left edge to the given x, rounding the right corners only when the fill nearly reaches the block's end; nothing if the end is left of the block. | beschrieben |
@@ -229,7 +229,7 @@ The guided tour shown on the first start and from the About page: a list of step
 | ChapterName(Chapter) | Returns the localized chapter name; every value other than GettingStarted and Configure counts as the wrap-up. | beschrieben |
 | Commands | = \_commandsPerLanguage.Value | abgeleitet |
 | CopyToClipboard(string, string) | Copies the text to the clipboard and shows the confirmation as a snackbar; a failure is only logged. | beschrieben |
-| CurrentState() | Returns the name and color of RSR's current state for the live display, with the targeting rule for Auto and Target Only. The Henched state shows as Manual. | beschrieben |
+| CurrentState() | Returns the name and color of RSR's current state for the live display, with the targeting rule for Auto and Target Only. Henched shows as Henched, although it runs with Manual on. | beschrieben |
 | Draw() | Lays out the window: banner and title, the step list on the left (only numbers if the window is narrow), the page beside it, the footer buttons and snackbar messages. | beschrieben |
 | DrawAccentPicker() | Draws the preset accent colors plus a custom choice; picking one changes UiAccentColor at once. | beschrieben |
 | DrawActionsStep() | Draws the step on the Actions page: enabling, tuning and intercepting actions. Explanations only, nothing to change here. | beschrieben |
@@ -341,14 +341,14 @@ Main control window: state and AoE switches, next actions, GCD progress, burst a
 | DrawHeader(float) | Draws the state switch, the link buttons and the AoE switch and applies clicks on them; also decides how many bar actions fit. Returns the header's smallest usable width and the width it needs with icons, in pixels. | beschrieben |
 | DrawIAction(IAction?, float, float, bool) | Draws a clickable action icon that uses or queues the action, with cooldown, seconds and charges if ShowCooldownsAlways is on. Returns its position and size, or defaults when no texture is found. The percent parameter has no effect. | beschrieben |
 | DrawLinks(Vector2, float) | Draws the two link buttons between the state and AoE switches (Auto with Full, Manual with Cleave), plus an AOE caption where there is room, and toggles a link on click. | beschrieben |
-| DrawModeChips(float) | Draws the burst chip, which toggles AutoBurst, and the targeting chip, which shows the targeting type in effect and opens the targeting menu. The targeting chip wraps to a second row when the width is too small. | beschrieben |
+| DrawModeChips(float) | Draws the burst chip, which toggles AutoBurst and saves it, and the targeting chip, which shows the targeting type in effect and opens the targeting menu. The targeting chip wraps to a second row when the width is too small. | beschrieben |
 | DrawSpecials(float) | Draws the special buttons by group at ControlWindowSpecialsScale, with as many columns as fit (one to MaxTileColumns) and buttons stretched to at most one and a half times their size. | beschrieben |
 | DrawSpecialTile(in SpecialTile, ICustomRotation?, Vector2) | Draws one special button with its icons, the seconds left while its command runs and a tooltip naming the GCD and ability it would use; a click sends the command as a chat command. The End button is disabled while no special command runs. | beschrieben |
 | DrawStatus(float) | Draws the status pane: next GCD and, if different, next ability as clickable icons, the GCD progress bar with time, the mode chips and the status lines. | beschrieben |
 | DrawStatusLines(float) | Draws the hostile-target mode in effect, marked as IPC when another plugin overrides it, and the current AutoStatus flags; labels go above the values when the width is too small. | **verlässlich** |
-| DrawTargetingMenu() | Draws the popup listing the configured TargetingTypes and applies the chosen one through SetTargetingIndex. No entry is marked while a targeting override is active. | beschrieben |
+| DrawTargetingMenu() | Draws the popup listing the configured TargetingTypes and applies the chosen one through SetTargetingIndex. No entry is marked while a targeting override or danger alone picks the target. | beschrieben |
 | DrawTileIcons(ImDrawListPtr, FontAwesomeIcon, IAction?, IAction?, Vector2, Vector2, Vector4, float) | Draws the action icons of a special button bottom-aligned and centred: GCD and ability, only the one that has a texture, or the fallback glyph in a tinted circle when neither has. | beschrieben |
-| DrawWindowBar() | Draws the window's action bar and handles its clicks: toggles the specials pane, opens the settings, unpins, ends click-through, opens the options popup. Closing turns ShowControlWindow off and saves the settings. | beschrieben |
+| DrawWindowBar() | Draws the window's action bar and handles its clicks: toggles the specials pane, opens the settings, unpins, ends click-through, opens the options popup. Closing turns ShowControlWindow off; the pane and the closing are saved at once. | beschrieben |
 | EndPane(string, Vector2) | Closes the group opened by BeginPane and returns the pane's height in pixels, which is also stored under the id for the background of the next frame. | beschrieben |
 | FullControlWindow() | Creates the control window with pinning and click-through allowed and the close hotkey ignored. | beschrieben |
 | HideSpecialsAction | = \_hideSpecialsActionPerLanguage.Value | abgeleitet |
@@ -423,7 +423,7 @@ Small info window that shows the action press RSR last intercepted until RSR has
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Draw() | Draws the title and the icon of DataCenter.CurrentInterceptedAction, which can be clicked to use or queue the action, or a hint when there is none; first keeps a locked window on screen. | beschrieben |
+| Draw() | Draws the title and the icon of the intercepted action, which can be clicked to use or queue it, while its command still waits; otherwise a hint that none is queued. First keeps a locked window on screen. | beschrieben |
 | InterceptedActionWindow() | RespectCloseHotkey = false; | abgeleitet |
 | PostDraw() | Pops the style and font pushed by PreDraw. | beschrieben |
 | PreDraw() | Pushes font, background colour and border style and sets the window flags from IsInfoWindowNoInputs and IsInfoWindowNoMove. | **verlässlich** |
@@ -560,9 +560,9 @@ Compact window with a switch for Auto, Manual and Off; while Manual is on, a tab
 | DrawTabChoices(ImDrawListPtr, Vector2, Vector2, float, float, float, int, int) | Draws the Cleave and Full choices with their sliding marker, clipped to the tab and faded in as it opens; painting only, clicks are handled by the caller. | beschrieben |
 | DrawTabSurface(ImDrawListPtr, Vector2, Vector2, float, float, uint, uint) | Paints the tab's background and outline, with rounded upper corners and curved transitions into the switch below it. | beschrieben |
 | Ease(float) | = t \< 0.5f ? 4f \* t \* t \* t : 1f - (MathF.Pow((-2f \* t) + 2f, 3f) \* 0.5f) | abgeleitet |
-| EnterManualAoe(AoEType) | Puts the switch's own AoE choice for Manual in place of "AoE usage" and keeps what the player had there (concept 03, "Hilfsfenster", A1299). | 1× bestätigt |
+| EnterManualAoe(AoEType) | Puts the switch's own AoE choice for Manual in place of "AoE usage", keeps what the player had there and saves both. | beschrieben |
 | IsMinimized | = \_fold.IsMinimized | abgeleitet |
-| LeaveManualAoe() | Gives "AoE usage" back, unless the player has set it to something else in the meantime. | 1× bestätigt |
+| LeaveManualAoe() | Gives "AoE usage" back, unless the player has set it to something else in the meantime, and saves it. | beschrieben |
 | ManualAoeIndex() | = Service.Config.StateWindowManualAoEType == AoEType.Full ? 1 : 0 | abgeleitet |
 | OnClose() | Restores a minimised window and ends the fold's suppression of the fade animation. | beschrieben |
 | OnOpen() | Resets the switch animations, so that the window appears in its final position with the AoE tab already open in Manual. | beschrieben |

@@ -76,17 +76,17 @@ public partial class PictomancerRotation
 	public static bool IsMawMotifReady => (byte)JobGauge.CreatureFlags is 23 or 7;
 
 	/// <summary>
-	/// Is Wing ready
+	/// Is Pom ready
 	/// </summary>
 	public static bool IsPomMuseReady => ((byte)JobGauge.CanvasFlags & 1) == 1 || ((byte)JobGauge.CanvasFlags & 17) == 17 || ((byte)JobGauge.CanvasFlags & 33) == 33 || ((byte)JobGauge.CanvasFlags & 49) == 49;
 
 	/// <summary>
-	/// Is Claw ready
+	/// Is Wing ready
 	/// </summary>
 	public static bool IsWingMuseReady => ((byte)JobGauge.CanvasFlags & 2) == 2 || ((byte)JobGauge.CanvasFlags & 18) == 18 || ((byte)JobGauge.CanvasFlags & 34) == 34 || ((byte)JobGauge.CanvasFlags & 50) == 50;
 
 	/// <summary>
-	/// Is Pom ready
+	/// Is Claw ready
 	/// </summary>
 	public static bool IsClawMuseReady => ((byte)JobGauge.CanvasFlags & 4) == 4 || ((byte)JobGauge.CanvasFlags & 20) == 20 || ((byte)JobGauge.CanvasFlags & 36) == 36 || ((byte)JobGauge.CanvasFlags & 52) == 52;
 

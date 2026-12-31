@@ -1864,8 +1864,8 @@ public partial class BeastmasterRotation
 		if (best >= 0)
 		{
 			why = finalFight
-				? $"the final fight ends in {DataCenter.PackTimeToKill:F1} s, it heals {value:P0} of the {missing:P0} you miss - "
-					+ "nothing is worth anything after it"
+				? $"in the final fight, {DataCenter.PackTimeToKill:F1} s before its end by the forecast, it heals {value:P0} of the {missing:P0} you miss - "
+					+ "the fight is about to end, or a hit it has dealt you before would take you below your potion line"
 				: $"it heals {value:P0} of the {missing:P0} you miss, from {spare:P0} healing no fight ahead needs";
 			return best;
 		}

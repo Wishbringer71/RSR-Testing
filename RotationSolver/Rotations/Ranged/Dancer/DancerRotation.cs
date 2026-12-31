@@ -183,7 +183,7 @@ public partial class DancerRotation
 		ImGui.Text("CompletedSteps: " + CompletedSteps.ToString());
 		ImGui.TextColored(ImGuiColors.DalamudViolet, "PvE Actions");
 		ImGui.Text("StandardFinishPvEReady: " + StandardFinishPvEReady.ToString());
-		ImGui.Text("TechnicalFinishPvE: " + TechnicalFinishPvE.ToString());
+		ImGui.Text("TechnicalFinishPvEReady: " + TechnicalFinishPvEReady.ToString());
 		ImGui.Text("ImprovisedFinishPvEReady: " + ImprovisedFinishPvEReady.ToString());
 		ImGui.Text("TillanaPvEReady: " + TillanaPvEReady.ToString());
 		ImGui.Text("FinishingMovePvEReady: " + FinishingMovePvEReady.ToString());

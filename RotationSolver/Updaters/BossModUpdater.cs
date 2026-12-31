@@ -149,7 +149,8 @@ internal static class BossModUpdater
 			DataCenter.BMRNextVulnerableEndIn = SafeCall(BMRTimeline_IPCSubscriber.NextVulnerableEndIn, float.MaxValue, "Timeline.NextVulnerableEndIn");
 			// Downtime and vulnerability as BossModReborn gives them: their readers take 0 as "now" (StatusHelper.TankProtection);
 			// upstream c79f584a5 reads them through NormalizeTimer, which would turn it into "never".
-			// Debug values keep the raw reading; the merge below works on the normalised ones.
+			// The timeline's debug values keep the raw reading, those of the hints the normalised one; the merge below works
+			// on the normalised ones.
 			DataCenter.BMRDebugTimelineRaidwide = timelineRaidwide;
 			DataCenter.BMRDebugTimelineTankbuster = timelineTankbuster;
 			timelineRaidwide = DiscardPastEvent(timelineRaidwide);

@@ -69,7 +69,7 @@ Represents an on/off option of a rotation. As a command it takes true or false; 
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| DoCommand(IRotationConfigSet, string) | Sets the boolean setting to the true or false after its name; with no or any other text there, such as on or off, it switches the setting over. False when the text does not begin with the setting's name. | beschrieben |
+| DoCommand(IRotationConfigSet, string) | Sets the boolean setting to the true, false, on or off after its name; with nothing there it switches the setting over. False when the text does not begin with the setting's name or its value cannot be read; then nothing changes. | beschrieben |
 | RotationConfigBoolean(DutyRotation, PropertyInfo) | Initializes a new instance of the RotationConfigBoolean class. | 1× bestätigt |
 | RotationConfigBoolean(ICustomRotation, PropertyInfo) | Initializes a new instance of the RotationConfigBoolean class. | 1× bestätigt |
 
@@ -82,11 +82,11 @@ Represents a rotation option with the members of an enum as choices, shown as a 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | BuildOptions(PropertyInfo) | Builds the shown texts, member names and segments of an enum option; the text is the member's description, else its name. | beschrieben |
-| DoCommand(IRotationConfigSet, string) | Sets the choice named after the setting's name, by its shown text, member name or number from 0, which wraps around; with no or an unknown text it moves on to the next choice. False when the text does not begin with the setting's name. | beschrieben |
+| DoCommand(IRotationConfigSet, string) | Sets the choice named after the setting's name, by its shown text, member name or number from 0, which wraps around; with nothing there it moves on to the next choice. | beschrieben |
 | FindIndex(string?) | Returns the index of the choice with that shown text or member name, matching case; -1 when there is none. | beschrieben |
 | MatchesValue(string?, object?) | True when both values are the same text or name the same choice, one by its shown text and the other by its member name. | beschrieben |
 | OffersSegments | Few enough choices for a row of buttons, the number upstream allows for IsSegmented. | 1× bestätigt |
-| ResolveIndex(string\[\], string\[\], string, string) | Returns the index of the choice a command argument names, by number (wrapped into range) or by shown text or member name, ignoring case. Any other argument gives the choice after the current one; 0 when there are none. | beschrieben |
+| ResolveIndex(string\[\], string\[\], string, string) | Returns the index of the choice a command argument names, by number (wrapped into range) or by shown text or member name, ignoring case. | beschrieben |
 | RotationConfigCombo(DutyRotation, PropertyInfo) | Initializes a new instance of the RotationConfigCombo class. | 1× bestätigt |
 | RotationConfigCombo(ICustomRotation, PropertyInfo) | Initializes a new instance of the RotationConfigCombo class. | 1× bestätigt |
 | Shown | The choices as the window shows them, in its language. DisplayValues stays English, because a stored value and a command are recognised by it (concept 18, "Rotationseinstellungen"). A rotation of another assembly shows its own texts. | 1× bestätigt |
