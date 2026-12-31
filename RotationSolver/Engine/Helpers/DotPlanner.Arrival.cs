@@ -31,7 +31,7 @@ internal static partial class DotPlanner
 			return;
 		}
 
-		_applied = new Applied(action.RowId, action.Name.ExtractText(), receiver, (StatusID)status,
+		_applied = new Applied(action.RowId, action.Name.ToString(), receiver, (StatusID)status,
 			OwnLeft(receiver, (StatusID)status), Environment.TickCount64);
 	}
 

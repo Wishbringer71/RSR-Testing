@@ -84,11 +84,11 @@ public partial class TerritoryInfo
 	public TerritoryInfo(TerritoryType sheetType)
 	{
 		Id = sheetType.RowId;
-		Name = sheetType.PlaceName.Value.Name.ExtractText();
+		Name = sheetType.PlaceName.Value.Name.ToString();
 		IsPvP = sheetType.IsPvpZone;
 
 		var contentFinder = ContentOf(sheetType);
-		ContentFinderName = contentFinder.Name.ExtractText();
+		ContentFinderName = contentFinder.Name.ToString();
 		IsHighEndDuty = contentFinder.HighEndDuty;
 		ContentType = (TerritoryContentType)contentFinder.ContentType.RowId;
 		ContentFinderIcon = contentFinder.Icon;

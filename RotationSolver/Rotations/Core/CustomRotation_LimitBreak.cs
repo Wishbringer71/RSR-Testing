@@ -161,7 +161,7 @@ public partial class CustomRotation
 		_limitBreakUsed = (limitBreak.ID, controller->CurrentUnits, DateTime.UtcNow);
 		if (DataCenter.Role == JobRole.Tank && !_limitBreakDuration.ContainsKey(limitBreak.ID))
 		{
-			_limitBreakStatusPending = (limitBreak.ID, limitBreak.Action.Name.ExtractText(), window, DateTime.UtcNow);
+			_limitBreakStatusPending = (limitBreak.ID, limitBreak.Action.Name.ToString(), window, DateTime.UtcNow);
 		}
 	}
 
@@ -315,7 +315,7 @@ public partial class CustomRotation
 		{
 			if (status.StatusId == 0 || status.SourceObject.ObjectId != player.GameObjectId || status.RemainingTime <= 0f
 				|| !Service.GetSheet<Lumina.Excel.Sheets.Status>().TryGetRow(status.StatusId, out var row)
-				|| row.Name.ExtractText() != name)
+				|| row.Name.ToString() != name)
 			{
 				continue;
 			}

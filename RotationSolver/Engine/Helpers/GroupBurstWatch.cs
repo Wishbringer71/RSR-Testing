@@ -143,8 +143,8 @@ internal static partial class GroupBurstWatch
 		known.OnEnemy = onEnemy;
 
 		var next = NextIn;
-		var job = source.ClassJob.Value.Abbreviation.ExtractText();
-		DefenseTrace.Line($"group burst: {(job.Length > 0 ? job : "NPC")} used {action.Name.ExtractText()}, status #{status} "
+		var job = source.ClassJob.Value.Abbreviation.ToString();
+		DefenseTrace.Line($"group burst: {(job.Length > 0 ? job : "NPC")} used {action.Name.ToString()}, status #{status} "
 			+ (onEnemy ? "on the enemy" : $"on {members} members")
 			+ $", recast {(known.Recast > 0f ? $"{known.Recast:F0} s" : "unknown")} - next group buff in "
 			+ (float.IsNaN(next) ? "unknown" : $"{next:F0} s"));

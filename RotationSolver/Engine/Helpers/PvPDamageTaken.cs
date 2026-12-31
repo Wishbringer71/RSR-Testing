@@ -138,10 +138,10 @@ internal static partial class PvPDamageTaken
 		{
 			if (row.IsPvP && texts.TryGetRow(row.RowId, out var text))
 			{
-				var plain = Whitespace.Replace(text.Description.ExtractText(), " ");
+				var plain = Whitespace.Replace(text.Description.ToString(), " ");
 				if (StatedShare.IsMatch(plain) || StatedOwnShare.IsMatch(plain) || StatedCounter.IsMatch(plain))
 				{
-					var action = row.Name.ExtractText();
+					var action = row.Name.ToString();
 					pvp.Add((row.RowId, action, plain));
 					if (action == "Guard")
 					{
@@ -154,8 +154,8 @@ internal static partial class PvPDamageTaken
 
 		foreach (var row in statuses)
 		{
-			ReadCounter(row.RowId, row.Name.ExtractText(), pvp);
-			var text = Whitespace.Replace(row.Description.ExtractText(), " ");
+			ReadCounter(row.RowId, row.Name.ToString(), pvp);
+			var text = Whitespace.Replace(row.Description.ToString(), " ");
 			var ownOnly = IncreasedForItsCaster.IsMatch(text);
 			var increased = ownOnly || Increased.IsMatch(text);
 			if (!increased && !Reduced.IsMatch(text))
@@ -163,7 +163,7 @@ internal static partial class PvPDamageTaken
 				continue;
 			}
 
-			var name = row.Name.ExtractText();
+			var name = row.Name.ToString();
 			if (name.Length == 0 || name == "Guard")
 			{
 				continue;

@@ -890,7 +890,7 @@ internal static class TankbusterForecast
 	private static void Trace(Cast cast)
 	{
 		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().TryGetRow(cast.ActionId, out var row)
-			? row.Name.ExtractText()
+			? row.Name.ToString()
 			: $"#{cast.ActionId}";
 		DefenseTrace.Line($"tankbuster coming at you{(cast.Learned ? " (learned from the marker on you)" : cast.ByMarker ? " (by the marker on you)" : !cast.Announced ? " (known only as a cast at you, nothing else held)" : string.Empty)}:"
 			+ $" {name} #{cast.ActionId} in {cast.Remaining:F1} s - "

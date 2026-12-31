@@ -479,5 +479,5 @@ internal static class HitSeries
 	}
 
 	private static string ActionName(uint actionId)
-		=> Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
+		=> Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?";
 }

@@ -105,7 +105,7 @@ internal static class AreaDisplay
 			return;
 		}
 
-		DefenseTrace.Line($"area display: {act.Name.ExtractText()} #{act.RowId} blocked in Splatoon's projection - it draws {ring.Inner}-{ring.Outer} from the marker's name, the game lays the marker to {act.EffectRange}");
+		DefenseTrace.Line($"area display: {act.Name.ToString()} #{act.RowId} blocked in Splatoon's projection - it draws {ring.Inner}-{ring.Outer} from the marker's name, the game lays the marker to {act.EffectRange}");
 	}
 
 	// Concept 13 (A1480): the same for a cone the projection draws as a half circle over the game's marker.
@@ -114,7 +114,7 @@ internal static class AreaDisplay
 		var territory = DataCenter.TerritoryID;
 		if (SplatoonProjection.HalfCone(act) && SplatoonProjection.DrawsIn(territory) && SplatoonProjection.Block(h, act.RowId, territory))
 		{
-			DefenseTrace.Line($"area display: {act.Name.ExtractText()} #{act.RowId} kept out of Splatoon's projection - it draws a half circle, the marker's name gives it no angle");
+			DefenseTrace.Line($"area display: {act.Name.ToString()} #{act.RowId} kept out of Splatoon's projection - it draws a half circle, the marker's name gives it no angle");
 		}
 	}
 

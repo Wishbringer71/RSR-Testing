@@ -45,7 +45,7 @@ public static partial class StatusHelper
 	/// <summary>The name of a status in the client's language, empty without a row (A864: the sheet's row read safely, as every
 	/// other status reader does).</summary>
 	internal static string StatusNameOf(uint statusId)
-		=> TryGetStatusRow(statusId, out var row) ? row.Name.ExtractText() : string.Empty;
+		=> TryGetStatusRow(statusId, out var row) ? row.Name.ToString() : string.Empty;
 
 	/// <summary>
 	/// Which attacks this status turns back on whoever makes them, by its own text in the English status sheet: spikes,
@@ -65,7 +65,7 @@ public static partial class StatusHelper
 					return AttackKinds.None;
 				}
 
-				var text = row.Description.ExtractText();
+				var text = row.Description.ToString();
 				if (!HitsAttackers.IsMatch(text) && !(Reflects.IsMatch(text) && ReflectsAttacks.IsMatch(text)))
 				{
 					return AttackKinds.None;
@@ -121,7 +121,7 @@ public static partial class StatusHelper
 			{
 				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
 				return sheet != null && sheet.TryGetRow(key, out var row)
-					&& row.Description.ExtractText().Contains("Taking damage results in instant death", StringComparison.OrdinalIgnoreCase);
+					&& row.Description.ToString().Contains("Taking damage results in instant death", StringComparison.OrdinalIgnoreCase);
 			}
 			catch (Exception)
 			{
@@ -150,7 +150,7 @@ public static partial class StatusHelper
 					return AttackKinds.None;
 				}
 
-				var text = row.Description.ExtractText();
+				var text = row.Description.ToString();
 				return text.Contains("Impervious to most physical attacks", StringComparison.Ordinal) ? AttackKinds.Physical
 					: text.Contains("Impervious to most attacks", StringComparison.Ordinal) ? AttackKinds.Any
 					: text.Contains("Reflecting magic", StringComparison.Ordinal) ? AttackKinds.Magic

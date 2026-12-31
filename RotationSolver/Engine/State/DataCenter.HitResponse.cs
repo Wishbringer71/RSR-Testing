@@ -722,7 +722,7 @@ internal static partial class DataCenter
 					if (isTank && IsHostileCastingTank(h))
 					{
 						var aimed = Svc.Objects.SearchById(h.CastTargetObjectId);
-						parts.Add($"cast {sheet?.GetRowOrDefault(id)?.Name.ExtractText() ?? "?"} #{id} by {h.Name.TextValue} at "
+						parts.Add($"cast {sheet?.GetRowOrDefault(id)?.Name.ToString() ?? "?"} #{id} by {h.Name.TextValue} at "
 							+ $"{(player != null && h.CastTargetObjectId == player.GameObjectId ? "you" : aimed?.Name.TextValue ?? "?")}"
 							+ $" (unlisted, cast at its target) {h.TotalCastTime - h.CurrentCastTime:F1} s left");
 					}
@@ -732,7 +732,7 @@ internal static partial class DataCenter
 
 				var act = sheet?.GetRowOrDefault(id);
 				var target = Svc.Objects.SearchById(h.CastTargetObjectId);
-				var text = $"cast {act?.Name.ExtractText() ?? "?"} #{id} by {h.Name.TextValue}"
+				var text = $"cast {act?.Name.ToString() ?? "?"} #{id} by {h.Name.TextValue}"
 					+ $"{(AreaCastHelperIds.Contains(h.GameObjectId) ? " (untargetable)" : string.Empty)} at {target?.Name.TextValue ?? "?"}"
 					+ $" ({(listedArea ? "area list" : string.Empty)}{(listedArea && listedTank ? ", " : string.Empty)}{(listedTank ? "tankbuster list" : string.Empty)})"
 					+ $" {h.TotalCastTime - h.CurrentCastTime:F1} s left";

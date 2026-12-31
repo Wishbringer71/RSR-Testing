@@ -743,7 +743,7 @@ internal static partial class DataCenter
 	{
 		return _sameAttackHits.GetOrAdd(act.RowId, static (id, cast) =>
 		{
-			var name = cast.Name.ExtractText();
+			var name = cast.Name.ToString();
 			if (string.IsNullOrEmpty(name))
 			{
 				return [];
@@ -755,7 +755,7 @@ internal static partial class DataCenter
 			{
 				for (var row = (long)id + step; row > 0 && row <= uint.MaxValue; row += step)
 				{
-					if (sheet.GetRowOrDefault((uint)row) is not { } other || other.Name.ExtractText() != name)
+					if (sheet.GetRowOrDefault((uint)row) is not { } other || other.Name.ToString() != name)
 					{
 						break;
 					}

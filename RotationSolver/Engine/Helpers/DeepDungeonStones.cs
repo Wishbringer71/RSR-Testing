@@ -252,9 +252,9 @@ internal static class DeepDungeonStones
 		return SheetOf(definition, index) switch
 		{
 			StoneSheet.MagicStone => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonMagicStone>(ClientLanguage.English)?
-				.GetRowOrDefault(row)?.Name.ExtractText() ?? string.Empty,
+				.GetRowOrDefault(row)?.Name.ToString() ?? string.Empty,
 			StoneSheet.Demiclone => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonDemiclone>(ClientLanguage.English)?
-				.GetRowOrDefault(row)?.TitleCase.ExtractText() ?? string.Empty,
+				.GetRowOrDefault(row)?.TitleCase.ToString() ?? string.Empty,
 			_ => string.Empty,
 		};
 	}

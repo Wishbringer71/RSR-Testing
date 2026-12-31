@@ -320,7 +320,7 @@ public partial class BeastmasterRotation
 		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English);
 		foreach (var id in seen.Gear)
 		{
-			if (sheet?.GetRowOrDefault(id) is { } row && string.Equals(row.Unknown2.ExtractText(), name, StringComparison.OrdinalIgnoreCase))
+			if (sheet?.GetRowOrDefault(id) is { } row && string.Equals(row.Unknown2.ToString(), name, StringComparison.OrdinalIgnoreCase))
 			{
 				return true;
 			}
@@ -725,7 +725,7 @@ public partial class BeastmasterRotation
 
 		foreach (var row in sheet)
 		{
-			var other = row.Unknown2.ExtractText();
+			var other = row.Unknown2.ToString();
 			if (other.Length > name.Length && other.Contains(name, StringComparison.OrdinalIgnoreCase)
 				&& asked.Contains(other, StringComparison.OrdinalIgnoreCase))
 			{
@@ -2630,7 +2630,7 @@ public partial class BeastmasterRotation
 	// accumulation, rapid recast, movement) and the resistances steps 2 and 4 weigh.
 	private static string UncountedEffects(ushort id)
 	{
-		var text = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English)?.GetRowOrDefault(id)?.Unknown3.ExtractText();
+		var text = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English)?.GetRowOrDefault(id)?.Unknown3.ToString();
 		if (string.IsNullOrEmpty(text))
 		{
 			return string.Empty;
@@ -2716,7 +2716,7 @@ public partial class BeastmasterRotation
 	/// <summary>An item's name as the game shows it, in the client's language (A656); the English name where the sheet has none.</summary>
 	private static string ClientItemName(ushort id, string english)
 	{
-		var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>()?.GetRowOrDefault(id)?.Unknown2.ExtractText();
+		var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>()?.GetRowOrDefault(id)?.Unknown2.ToString();
 		return string.IsNullOrEmpty(name) ? english : name;
 	}
 
@@ -3321,7 +3321,7 @@ public partial class BeastmasterRotation
 		var feedKind = uint.MaxValue;
 		foreach (var kind in kinds)
 		{
-			if (kind.Unknown0.ExtractText() == "Feed")
+			if (kind.Unknown0.ToString() == "Feed")
 			{
 				feedKind = kind.RowId;
 			}
@@ -3334,7 +3334,7 @@ public partial class BeastmasterRotation
 				continue;
 			}
 
-			var text = row.Unknown3.ExtractText();
+			var text = row.Unknown3.ToString();
 			float maxHp = 0f, taken = 0f, physical = 0f, magic = 0f, evasion = 0f, damage = 0f;
 			float physicalDealt = 0f, magicDealt = 0f, crit = 0f, haste = 0f;
 			foreach (Match stat in GearStat.Matches(text))
@@ -3371,7 +3371,7 @@ public partial class BeastmasterRotation
 				}
 			}
 
-			feeds[(ushort)row.RowId] = new CrucibleFeed(row.Unknown2.ExtractText(), maxHp, taken, physical, magic, evasion,
+			feeds[(ushort)row.RowId] = new CrucibleFeed(row.Unknown2.ToString(), maxHp, taken, physical, magic, evasion,
 				FeedRestore.Match(text) is { Success: true } restore ? Percent(restore.Groups["share"].Value) : 0f, damage,
 				GearSelfHarm.IsMatch(text) || text.Contains("on self", StringComparison.Ordinal),
 				text.Contains(FeedPreservesText, StringComparison.Ordinal), kins,
@@ -3403,7 +3403,7 @@ public partial class BeastmasterRotation
 		var gearKind = uint.MaxValue;
 		foreach (var kind in kinds)
 		{
-			if (kind.Unknown0.ExtractText() == "Beast Gear")
+			if (kind.Unknown0.ToString() == "Beast Gear")
 			{
 				gearKind = kind.RowId;
 			}
@@ -3416,7 +3416,7 @@ public partial class BeastmasterRotation
 				continue;
 			}
 
-			var text = row.Unknown3.ExtractText();
+			var text = row.Unknown3.ToString();
 			float maxHp = 0f, taken = 0f, physical = 0f, magic = 0f, evasion = 0f, movement = 0f, slow = 0f;
 			float dealt = 0f, physicalDealt = 0f, magicDealt = 0f, crit = 0f, haste = 0f;
 			foreach (Match stat in GearStat.Matches(text))
@@ -3448,7 +3448,7 @@ public partial class BeastmasterRotation
 			var kill = GearKillStack.Match(text);
 			var absorb = ReadAbsorb(text);
 			var procs = ReadProcs(text);
-			gear[(ushort)row.RowId] = new CrucibleGear(row.Unknown2.ExtractText(), maxHp, taken, physical, magic, evasion, movement, slow,
+			gear[(ushort)row.RowId] = new CrucibleGear(row.Unknown2.ToString(), maxHp, taken, physical, magic, evasion, movement, slow,
 				GearRecovery.Match(text) is { Success: true } recovery ? Percent(recovery.Groups["share"].Value) : 0f,
 				GearCuring.Match(text) is { Success: true } curing ? Percent(curing.Groups["share"].Value) : 0f,
 				text.StartsWith("Revives beastmaster upon KO", StringComparison.Ordinal), GearSelfHarm.IsMatch(text), resists,

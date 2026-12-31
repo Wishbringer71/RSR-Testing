@@ -322,7 +322,7 @@ public partial class BlueMageRotation
 			{
 				_weatherId = id;
 				_weatherName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Weather>(Dalamud.Game.ClientLanguage.English)
-					.TryGetRow(id, out var row) ? row.Name.ExtractText() : string.Empty;
+					.TryGetRow(id, out var row) ? row.Name.ToString() : string.Empty;
 			}
 
 			return _weatherName;

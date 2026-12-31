@@ -149,7 +149,7 @@ internal static class DeepDungeonPomanders
 				_witchingArmed &= when != Moment.AgainstAttacker;
 
 				var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonItem>(ClientLanguage.English)?
-					.GetRowOrDefault(slots[slot].RowId)?.Name.ExtractText() ?? slots[slot].RowId.ToString();
+					.GetRowOrDefault(slots[slot].RowId)?.Name.ToString() ?? slots[slot].RowId.ToString();
 				dungeon->UsePomander((uint)slot);
 				NoteUse();
 				_pending = (slot, held.Count, DateTime.UtcNow, name);
@@ -216,7 +216,7 @@ internal static class DeepDungeonPomanders
 		if (Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonItem>(ClientLanguage.English)?.GetRowOrDefault(itemId)
 			is { } row)
 		{
-			var tooltip = row.Tooltip.ExtractText();
+			var tooltip = row.Tooltip.ToString();
 			for (var effect = 0; effect < Effects.Length; effect++)
 			{
 				if (tooltip.Contains(Effects[effect].Tooltip, StringComparison.OrdinalIgnoreCase))

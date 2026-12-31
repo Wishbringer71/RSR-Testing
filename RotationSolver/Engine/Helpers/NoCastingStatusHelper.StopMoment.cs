@@ -85,7 +85,7 @@ internal static partial class NoCastingStatusHelper
 			if (Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English) is { } sheet
 				&& sheet.TryGetRow(statusId, out var row))
 			{
-				var text = row.Description.ExtractText();
+				var text = row.Description.ToString();
 				kind = EveryActionWording.IsMatch(text) ? StopKind.EveryAction
 					: MomentWording.IsMatch(text) ? StopKind.Moment : StopKind.None;
 			}

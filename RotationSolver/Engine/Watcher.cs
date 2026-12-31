@@ -186,7 +186,7 @@ public static partial class Watcher
 						: $"{source.Name.TextValue}, not read as an enemy ({source.ObjectKind}"
 							+ (source is IBattleChara figure ? $", {figure.GetBattleNPCSubKind()}{(figure.IsTargetable ? string.Empty : ", untargetable")}" : string.Empty)
 							+ ")")
-					+ $": {action.Name.ExtractText()} #{action.RowId} for {DamageShareOn(set, player.GameObjectId, Math.Max(1u, player.MaxHp)):P0}"
+					+ $": {action.Name.ToString()} #{action.RowId} for {DamageShareOn(set, player.GameObjectId, Math.Max(1u, player.MaxHp)):P0}"
 					+ $" of max HP, {set.TargetEffects.Length} targets");
 				return;
 			}
@@ -373,7 +373,7 @@ public static partial class Watcher
 						}
 						else if (isTankbuster)
 						{
-							TankSwapWatch.RecordBusterOnOther(TankSwapWatch.HolderOfEnmity(source), effect.TargetID, marked.Name.ExtractText(),
+							TankSwapWatch.RecordBusterOnOther(TankSwapWatch.HolderOfEnmity(source), effect.TargetID, marked.Name.ToString(),
 								counted != 0 ? counted : marked.RowId,
 								Svc.Objects.SearchById(effect.TargetID) is IBattleChara hit ? DamageShareOn(set, effect.TargetID, Math.Max(1u, hit.MaxHp)) : 0f);
 						}
@@ -396,7 +396,7 @@ public static partial class Watcher
 				if (hitPlayer)
 				{
 					RaiseProtection.NoteHitOnPlayer(marked.RowId, hitShare);
-					DefenseTrace.Line($"hit you: {marked.Name.ExtractText()} #{marked.RowId} from {source.Name.TextValue}"
+					DefenseTrace.Line($"hit you: {marked.Name.ToString()} #{marked.RowId} from {source.Name.TextValue}"
 						+ $" for {hitShare:P0} of max HP, {set.TargetEffects.Length} targets"
 						+ (!markedForPlayer ? string.Empty
 							: DataCenter.Role != JobRole.Tank || TankbusterForecast.TookCastFor(tankbusterForPlayer != 0 ? tankbusterForPlayer : marked.RowId)
@@ -409,7 +409,7 @@ public static partial class Watcher
 						PositionalMove.HitOnPlayer(set, marked, markedForPlayer);
 					}
 
-					TankSwapWatch.RecordHitOnPlayer(tankbusterForPlayer != 0 ? tankbusterForPlayer : marked.RowId, marked.Name.ExtractText(),
+					TankSwapWatch.RecordHitOnPlayer(tankbusterForPlayer != 0 ? tankbusterForPlayer : marked.RowId, marked.Name.ToString(),
 						TankSwapWatch.HolderOfEnmity(source), hitShare, markedForPlayer, !partyWide && OtherConfiguration.HostileCastingTank.Contains(marked.RowId),
 						StatusesAppliedTo(set, playerObject.GameObjectId));
 
@@ -417,7 +417,7 @@ public static partial class Watcher
 					if (markedForPlayer || (!partyWide && OtherConfiguration.HostileCastingTank.Contains(marked.RowId)))
 					{
 						TankbusterForecast.RecordHitOnPlayer();
-						DataCenter.CheckUnnamedTankbuster(marked.Name.ExtractText());
+						DataCenter.CheckUnnamedTankbuster(marked.Name.ToString());
 					}
 					HitSeries.RecordHit(marked.RowId, hitShare > 0f || AbsorbedDamage.Follow(set, playerObject) != null, UnmitigatedShare(hitShare, marked.RowId, playerObject, source),
 						DamagedPartyMembers(set) > 1);
@@ -624,7 +624,7 @@ public static partial class Watcher
 						var damagedMembers = DamagedPartyMembers(set);
 						NoteReachedOthers(set.Action!.Value.RowId, reachedPlayer, damagedMembers);
 						NoteFirstPart(set, set.Action!.Value);
-						var landedName = set.Action!.Value.Name.ExtractText();
+						var landedName = set.Action!.Value.Name.ToString();
 						lock (_emptyLandingByName)
 						{
 							if (damagedMembers == 0 && !reachedPlayer)
@@ -697,7 +697,7 @@ public static partial class Watcher
 				&& ActionTooltip.TryStatedDuration(set.Action.Value.RowId, out var areaDuration)
 				&& (set.Action.Value.Range > 0 ? set.Target?.Position : playerObject.Position) is { } areaCentre)
 			{
-				HostileMovement.AreaLaid(set.Action.Value.Name.ExtractText(), areaCentre, set.Action.Value.EffectRange,
+				HostileMovement.AreaLaid(set.Action.Value.Name.ToString(), areaCentre, set.Action.Value.EffectRange,
 					areaDuration, DataCenter.AllHostileTargets);
 			}
 
@@ -726,7 +726,7 @@ public static partial class Watcher
 			}
 
 			// The trace writes what the defence chose; this line says that it went out.
-			DefenseTrace.Executed(action.Value.RowId, action.Value.Name.ExtractText());
+			DefenseTrace.Executed(action.Value.RowId, action.Value.Name.ToString());
 			GroupBurstWatch.TraceOwn(set, playerObject);
 			Updaters.BlueMageSetTrace.Landed(action.Value);
 			ObserveOwnHits(set, action.Value);
@@ -872,7 +872,7 @@ public static partial class Watcher
 
 			var regexOptions = RegexOptions.IgnoreCase;
 			var eventsList = Service.Config.Events ?? [];
-			var actionName = action.Value.Name.ExtractText() ?? string.Empty;
+			var actionName = action.Value.Name.ToString() ?? string.Empty;
 			if (!string.IsNullOrEmpty(actionName))
 			{
 				foreach (var item in eventsList)

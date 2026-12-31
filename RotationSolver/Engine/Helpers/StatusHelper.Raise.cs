@@ -26,7 +26,7 @@ public static partial class StatusHelper
 					return false;
 				}
 
-				var text = row.Description.ExtractText();
+				var text = row.Description.ToString();
 				return text.Contains("resurrection", StringComparison.OrdinalIgnoreCase)
 					&& text.Contains("by certain means", StringComparison.OrdinalIgnoreCase);
 			}

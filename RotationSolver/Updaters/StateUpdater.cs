@@ -469,7 +469,7 @@ internal static partial class StateUpdater
 			DataCenter.HealedAheadOfAreaCast[announced] = DateTime.UtcNow;
 			if (announced != _healAheadTraced)
 			{
-				var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(announced)?.Name.ExtractText() ?? "?";
+				var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(announced)?.Name.ToString() ?? "?";
 				DefenseTrace.Line($"heal ahead of {name} #{announced}: it would leave {endangered} in danger, "
 					+ $"hit {DataCenter.AnnouncedAreaShare:P0} of max HP");
 			}
@@ -582,7 +582,7 @@ internal static partial class StateUpdater
 		if (DataCenter.InCombat && Service.Config.UseKnockback && DataCenter.AreHostilesCastingKnockback)
 		{
 			return DataCenter.KnockbackReachingPlayer is { } cast
-				? $"{cast.Action.Name.ExtractText()} #{cast.Action.RowId} by {cast.Caster.Name.TextValue} reaches you, listed knockback"
+				? $"{cast.Action.Name.ToString()} #{cast.Action.RowId} by {cast.Caster.Name.TextValue} reaches you, listed knockback"
 				: "a listed knockback reaches you";
 		}
 

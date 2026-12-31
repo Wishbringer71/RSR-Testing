@@ -1038,7 +1038,7 @@ internal static partial class CrucibleBoard
 		{
 			foreach (var element in elements)
 			{
-				var name = element.Unknown0.ExtractText().Trim();
+				var name = element.Unknown0.ToString().Trim();
 				if (name.Length > 0)
 				{
 					_elementNames[element.RowId] = name;
@@ -1139,7 +1139,7 @@ internal static partial class CrucibleBoard
 	{
 		return status.StatusCategory == (byte)StatusCategory.Detrimental
 			&& (status.LockActions || status.LockControl
-				|| status.Description.ExtractText().Contains("death", StringComparison.OrdinalIgnoreCase));
+				|| status.Description.ToString().Contains("death", StringComparison.OrdinalIgnoreCase));
 	}
 
 	// A570: detrimental, and by its English effect text it prevents actions, if only sometimes (Paralysis: "sometimes
@@ -1152,7 +1152,7 @@ internal static partial class CrucibleBoard
 			return false;
 		}
 
-		var text = status.Description.ExtractText();
+		var text = status.Description.ToString();
 		return text.Contains("execution of actions", StringComparison.OrdinalIgnoreCase)
 			|| text.Contains("damage over time", StringComparison.OrdinalIgnoreCase);
 	}
@@ -1305,7 +1305,7 @@ internal static partial class CrucibleBoard
 				{
 					foreach (var enemy in EnemiesOf(fight))
 					{
-						var name = names?.GetRowOrDefault(enemy.NameId)?.Singular.ExtractText();
+						var name = names?.GetRowOrDefault(enemy.NameId)?.Singular.ToString();
 						if (!string.IsNullOrEmpty(name)
 							&& (namesCaster ? NamesCaster(reason, name) : string.Equals(name, opponent.Opponent, StringComparison.OrdinalIgnoreCase)))
 						{

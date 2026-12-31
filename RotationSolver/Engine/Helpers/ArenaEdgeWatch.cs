@@ -31,7 +31,7 @@ internal static class ArenaEdgeWatch
 			}
 
 			_ = _traced.Add(action.RowId);
-			var who = member.GameObjectId == Player.Object?.GameObjectId ? "you" : member.ClassJob.Value.Abbreviation.ExtractText();
+			var who = member.GameObjectId == Player.Object?.GameObjectId ? "you" : member.ClassJob.Value.Abbreviation.ToString();
 			DefenseTrace.Line($"arena edge: nameless ring #{action.RowId} without cast reached {who} "
 				+ $"{Vector3.Distance(member.Position, source.Position):F1} y from its source, which reaches {action.EffectRange} y");
 			return;

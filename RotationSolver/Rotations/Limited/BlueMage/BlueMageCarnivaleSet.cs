@@ -791,7 +791,7 @@ public partial class BlueMageRotation
 
 	private static string SpellName(uint id, uint number)
 	{
-		return Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(id)?.Name.ExtractText() is { Length: > 0 } name
+		return Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(id)?.Name.ToString() is { Length: > 0 } name
 			? name
 			: $"spell {number}";
 	}
@@ -809,7 +809,7 @@ public partial class BlueMageRotation
 		{
 			if (row.ContentType.RowId == (uint)TerritoryContentType.TheMaskedCarnivale)
 			{
-				duties.Add((row.Content.RowId, row.Name.ExtractText()));
+				duties.Add((row.Content.RowId, row.Name.ToString()));
 			}
 		}
 

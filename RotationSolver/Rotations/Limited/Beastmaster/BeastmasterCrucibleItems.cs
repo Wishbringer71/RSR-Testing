@@ -182,8 +182,8 @@ public partial class BeastmasterRotation
 		var texts = new Dictionary<ushort, string>();
 		foreach (var row in sheet)
 		{
-			var text = row.Unknown3.ExtractText();
-			var name = row.Unknown2.ExtractText();
+			var text = row.Unknown3.ToString();
+			var name = row.Unknown2.ToString();
 			var id = (ushort)row.RowId;
 			texts[id] = text;
 			if (HealsShare.Match(text) is { Success: true } heal && Share(heal, out var healed))
@@ -435,7 +435,7 @@ public partial class BeastmasterRotation
 	{
 		if (!_statusNames.TryGetValue(statusId, out var name))
 		{
-			name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English)?.GetRowOrDefault(statusId)?.Name.ExtractText()
+			name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English)?.GetRowOrDefault(statusId)?.Name.ToString()
 				?? string.Empty;
 			_statusNames[statusId] = name;
 		}
@@ -1554,7 +1554,7 @@ public partial class BeastmasterRotation
 			if (id != 0)
 			{
 				names.Add(CrucibleItems.TryGetValue(id, out var item) ? item.Name
-					: sheet?.GetRowOrDefault(id)?.Unknown2.ExtractText() ?? $"item {id}");
+					: sheet?.GetRowOrDefault(id)?.Unknown2.ToString() ?? $"item {id}");
 			}
 		}
 
@@ -1722,7 +1722,7 @@ public partial class BeastmasterRotation
 		}
 
 		var potency = 0f;
-		var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(ClientLanguage.English)?.GetRowOrDefault(actionId)?.Name.ExtractText();
+		var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(ClientLanguage.English)?.GetRowOrDefault(actionId)?.Name.ToString();
 		if (!string.IsNullOrEmpty(name))
 		{
 			foreach (var item in CrucibleItems.Values)

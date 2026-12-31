@@ -384,7 +384,7 @@ internal static class BestiaryTrace
 	{
 		try
 		{
-			return new ReadOnlySeStringSpan(bytes.ToArray()).ExtractText();
+			return new ReadOnlySeStringSpan(bytes.ToArray()).ToString();
 		}
 		catch (Exception ex)
 		{

@@ -668,7 +668,7 @@ public partial class BeastmasterRotation
 	private static int ReadRichesTokens()
 	{
 		var text = ECommons.DalamudServices.Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMScoreBonus>(Dalamud.Game.ClientLanguage.English)
-			?.GetRowOrDefault((uint)CrucibleBoard.ScoreBonus.RollingInRiches)?.Unknown1.ExtractText() ?? string.Empty;
+			?.GetRowOrDefault((uint)CrucibleBoard.ScoreBonus.RollingInRiches)?.Unknown1.ToString() ?? string.Empty;
 		var start = 0;
 		while (start < text.Length && !char.IsAsciiDigit(text[start]))
 		{

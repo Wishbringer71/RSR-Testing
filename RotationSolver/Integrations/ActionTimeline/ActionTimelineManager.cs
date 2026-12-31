@@ -267,7 +267,7 @@ public sealed class ActionTimelineManager : IDisposable
 			CastingTime = player.TotalCastTime,
 			GCDTime = GCD,
 			Type = TimelineItemType.GCD,
-			Name = action.Name.ExtractText(),
+			Name = action.Name.ToString(),
 			Icon = action.Icon,
 			State = TimelineItemState.Casting,
 		};

@@ -93,7 +93,7 @@ internal sealed class DeepDungeonDefault : DeepDungeonRotation
 			{
 				foreach (var row in sheet)
 				{
-					if (row.Name.ExtractText() == "Transfiguration")
+					if (row.Name.ToString() == "Transfiguration")
 					{
 						_ = ids.Add(row.RowId);
 					}

@@ -75,7 +75,7 @@ internal static partial class HealReduction
 
 		foreach (var row in sheet)
 		{
-			var text = row.Description.ExtractText();
+			var text = row.Description.ToString();
 			if (text.Length == 0)
 			{
 				continue;
@@ -319,7 +319,7 @@ internal static partial class HealReduction
 		}
 
 		var name = Service.GetSheet<Lumina.Excel.Sheets.Status>()?.GetRowOrDefault(status) is { } row
-			? row.Name.ExtractText()
+			? row.Name.ToString()
 			: string.Empty;
 		DefenseTrace.Line($"heal reduction: {name} #{status} on {member.Name.TextValue} lets {factor:P0} of own heals through"
 			+ " - area heals count its bearers only while more than a tick of natural regeneration arrives");

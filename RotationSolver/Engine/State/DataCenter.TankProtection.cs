@@ -641,7 +641,7 @@ internal static partial class DataCenter
 			}
 		}
 
-		var name = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
+		var name = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?";
 		DefenseTrace.Line($"tankbuster help held: {name} #{actionId} on {member.Name.TextValue} takes {share:P0} of max HP"
 			+ $" and leaves {left:P0}, above the single heal line {line:P0} and under a large shield");
 	}

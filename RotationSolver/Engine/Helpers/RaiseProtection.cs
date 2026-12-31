@@ -181,7 +181,7 @@ internal static class RaiseProtection
 			}
 
 			var action = Service.GetSheet<Action>().GetRowOrDefault(h.CastActionId);
-			var name = action.HasValue ? action.Value.Name.ExtractText() : string.Empty;
+			var name = action.HasValue ? action.Value.Name.ToString() : string.Empty;
 			return new($"{name} #{h.CastActionId} from {h.Name.TextValue}", left);
 		}
 

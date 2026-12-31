@@ -27,7 +27,7 @@ internal static partial class GroupBurstWatch
 		}
 
 		var arrives = holder != null && ArrivingStatuses.Arrives(holder, (StatusID)status);
-		DefenseTrace.Line($"own group buff: {action.Name.ExtractText()}, status #{status} - "
+		DefenseTrace.Line($"own group buff: {action.Name.ToString()}, status #{status} - "
 			+ (arrives ? "another's on its way" : left > 0f ? $"another's had {left:F1} s left" : "no other standing"));
 	}
 }

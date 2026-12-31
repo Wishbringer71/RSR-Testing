@@ -270,7 +270,7 @@ public static partial class StatusHelper
 			try
 			{
 				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English);
-				result = sheet != null && sheet.TryGetRow(statusId, out var row) && UnableWording.IsMatch(row.Description.ExtractText());
+				result = sheet != null && sheet.TryGetRow(statusId, out var row) && UnableWording.IsMatch(row.Description.ToString());
 			}
 			catch (Exception)
 			{

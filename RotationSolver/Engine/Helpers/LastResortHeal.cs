@@ -261,5 +261,5 @@ internal static class LastResortHeal
 	}
 
 	private static string NameOf(uint actionId)
-		=> Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
+		=> Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?";
 }

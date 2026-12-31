@@ -253,7 +253,7 @@ internal static class TankbusterTable
 	{
 		if (!_names.TryGetValue(action.RowId, out var name))
 		{
-			name = action.Name.ExtractText();
+			name = action.Name.ToString();
 			_names[action.RowId] = name;
 		}
 

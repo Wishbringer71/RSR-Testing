@@ -556,7 +556,7 @@ internal static partial class GazeWatch
 			return;
 		}
 
-		var name = action.Name.ExtractText();
+		var name = action.Name.ToString();
 		if (!Harmed(set, player.GameObjectId))
 		{
 			for (var i = _pending.Count - 1; i >= 0; i--)
@@ -864,7 +864,7 @@ internal static partial class GazeWatch
 	{
 		if (!_actionNames.TryGetValue(actionId, out var name))
 		{
-			name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? string.Empty;
+			name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? string.Empty;
 			_actionNames[actionId] = name;
 		}
 
@@ -1579,7 +1579,7 @@ internal static partial class GazeWatch
 	{
 		if (!_englishNames.TryGetValue(nameId, out var name))
 		{
-			name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BNpcName>(ClientLanguage.English)?.GetRowOrDefault(nameId)?.Singular.ExtractText() ?? string.Empty;
+			name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BNpcName>(ClientLanguage.English)?.GetRowOrDefault(nameId)?.Singular.ToString() ?? string.Empty;
 			_englishNames[nameId] = name;
 		}
 
@@ -1621,7 +1621,7 @@ internal static partial class GazeWatch
 		var kind = Kind.None;
 		if (row is { } action && !action.IsPlayerAction)
 		{
-			var name = action.Name.ExtractText();
+			var name = action.Name.ToString();
 			// A846: the name speaks only for a namesake without a cast mark of its own, as a helper's is. One with another
 			// mark is a different attack - Mortal Ray (#48143) is a raidwide with Doom to both BossMods, not a gaze. A1265: nor
 			// does it speak for one that draws its area on the ground (Omen).
@@ -1668,7 +1668,7 @@ internal static partial class GazeWatch
 		var invertedNames = new HashSet<string>(StringComparer.Ordinal);
 		foreach (var action in actions)
 		{
-			if (action.IsPlayerAction || GazeActions.Unsure.Contains(action.RowId) || action.Name.ExtractText() is not { Length: > 0 } name)
+			if (action.IsPlayerAction || GazeActions.Unsure.Contains(action.RowId) || action.Name.ToString() is not { Length: > 0 } name)
 			{
 				continue;
 			}
@@ -1699,7 +1699,7 @@ internal static partial class GazeWatch
 
 		foreach (var status in Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English)!)
 		{
-			var text = status.Description.ExtractText().Replace('\n', ' ');
+			var text = status.Description.ToString().Replace('\n', ' ');
 			if (LookAwayText().Match(text) is { Success: true } away)
 			{
 				playerStatuses[status.RowId] = (away.Groups["name"].Value.Trim(), true);
@@ -1726,7 +1726,7 @@ internal static partial class GazeWatch
 		{
 			if (!action.IsPlayerAction && !GazeActions.Inverted.Contains(action.RowId) && !GazeActions.Unsure.Contains(action.RowId)
 				&& (action.VFX.RowId == GazeCastVfx || GazeActions.Gazes.Contains(action.RowId))
-				&& action.Name.ExtractText() is { Length: > 0 } name && invertedNames.Contains(name))
+				&& action.Name.ToString() is { Length: > 0 } name && invertedNames.Contains(name))
 			{
 				_ = both.Add(name);
 			}

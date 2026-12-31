@@ -337,7 +337,7 @@ public partial class CustomRotation
 			{
 				foreach (var row in sheet)
 				{
-					if (row.Name.ExtractText() == "Rehabilitation")
+					if (row.Name.ToString() == "Rehabilitation")
 					{
 						_ = ids.Add(row.RowId);
 					}

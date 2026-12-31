@@ -1130,7 +1130,7 @@ internal static partial class TankSwapWatch
 		var names = new List<string>(statuses.Count);
 		foreach (var id in statuses)
 		{
-			names.Add(sheet.TryGetRow(id, out var row) ? $"{row.Name.ExtractText()} #{id}" : $"#{id}");
+			names.Add(sheet.TryGetRow(id, out var row) ? $"{row.Name.ToString()} #{id}" : $"#{id}");
 		}
 
 		return string.Join(", ", names);

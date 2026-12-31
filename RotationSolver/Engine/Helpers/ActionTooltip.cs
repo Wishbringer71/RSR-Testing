@@ -100,7 +100,7 @@ internal static partial class ActionTooltip
 				var sheet = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English);
 				if (sheet != null && sheet.TryGetRow(actionId, out var row))
 				{
-					text = Svc.SeStringEvaluator.Evaluate(row.Description, default, ClientLanguage.English).ExtractText();
+					text = Svc.SeStringEvaluator.Evaluate(row.Description, default, ClientLanguage.English).ToString();
 				}
 			}
 			catch (Exception)
@@ -134,7 +134,7 @@ internal static partial class ActionTooltip
 		try
 		{
 			var sheet = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English);
-			heals = sheet != null && sheet.TryGetRow(actionId, out var row) && HealsParty(row.Description.ExtractText());
+			heals = sheet != null && sheet.TryGetRow(actionId, out var row) && HealsParty(row.Description.ToString());
 		}
 		catch (Exception)
 		{
@@ -199,7 +199,7 @@ internal static partial class ActionTooltip
 				return CareKind.None;
 			}
 
-			var text = sheet.TryGetRow(actionId, out var row) ? row.Description.ExtractText() : string.Empty;
+			var text = sheet.TryGetRow(actionId, out var row) ? row.Description.ToString() : string.Empty;
 			kind = ProtectsText.IsMatch(text) ? CareKind.Protect
 				: RestoresAnyHp.IsMatch(text) || KeepsHpText.IsMatch(text) ? CareKind.Heal
 				: AmplifiesText.IsMatch(text) && !LastsUntilReuse.IsMatch(text) ? CareKind.Amplify : CareKind.None;
@@ -244,7 +244,7 @@ internal static partial class ActionTooltip
 		try
 		{
 			var sheet = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English);
-			return sheet != null && sheet.TryGetRow(actionId, out var row) && wording.IsMatch(row.Description.ExtractText());
+			return sheet != null && sheet.TryGetRow(actionId, out var row) && wording.IsMatch(row.Description.ToString());
 		}
 		catch (Exception)
 		{

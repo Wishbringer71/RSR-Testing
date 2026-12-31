@@ -9,7 +9,7 @@ The rest of the code asks for ClientLanguage.English or goes through ActionToolt
 
 Checked, in every C# file outside .github/, bin/ and obj/, method by method (a method is the text from one member
 signature to the next): a method that gets a sheet without a language (GetSheet< or GetExcelSheet< on a line without
-ClientLanguage), reads a row's text (.Description or .Name with ExtractText) and compares a string with a literal
+ClientLanguage), reads a row's text (.Description or .Name with ToString or ExtractText) and compares a string with a literal
 (.Contains(" ... ")) is a finding.
 NOT SEEN: a text handed from such a method to another that compares it - the check reads one method at a time.
 
@@ -24,7 +24,7 @@ SKIPPED = ('.github', 'bin', 'obj')
 SIGNATURE = re.compile(r'^\t(?:(?:public|private|internal|protected|static|unsafe|override|virtual|async|partial|sealed|new)\s+)+'
                        r'[\w<>\[\],?. ]+\s+\w+\s*(?:<[^>]*>)?\s*\(')
 SHEET = re.compile(r'\b(?:GetSheet|GetExcelSheet|GetSubrowExcelSheet)\s*<')
-TEXT = re.compile(r'\.(?:Description|Name)\b[^;]*ExtractText\s*\(')
+TEXT = re.compile(r'\.(?:Description|Name)\b[^;]*(?:ExtractText|ToString)\s*\(')
 LITERAL_COMPARE = re.compile(r'\.Contains\s*\(\s*"')
 
 
@@ -82,7 +82,9 @@ def self_test():
     commented = defect.replace("text.Contains(\"hp recovery\")", "true) { } // text.Contains(\"hp recovery\"")
     cases = [
         (defect, 1, 'a German client reads its own texts against an English phrase'),
+        (defect.replace('ExtractText', 'ToString'), 1, 'the same text read with ToString, as the code does since A1676'),
         (fixed, 0, 'the English sheet'),
+        (fixed.replace('ExtractText', 'ToString'), 0, 'the English sheet read with ToString'),
         (search, 0, 'a search with the player\'s own text'),
         (commented, 0, 'a phrase only in a comment'),
     ]

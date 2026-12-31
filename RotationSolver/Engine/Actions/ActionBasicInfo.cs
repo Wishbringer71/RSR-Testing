@@ -394,7 +394,7 @@ public readonly partial struct ActionBasicInfo
 	public ActionBasicInfo(IBaseAction action, bool isDutyAction)
 	{
 		_action = action;
-		Name = _action.Action.Name.ExtractText();
+		Name = _action.Action.Name.ToString();
 		IsGeneralGCD = _action.Action.IsGeneralGCD();
 		IsRealGCD = _action.Action.IsRealGCD();
 		IsLimitBreak = (ActionCate?)_action.Action.ActionCategory.Value.RowId

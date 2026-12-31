@@ -591,7 +591,7 @@ internal static partial class DataCenter
 		_unconfirmedNoted[key] = now;
 		if (due)
 		{
-			var name = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
+			var name = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?";
 			DefenseTrace.Line($"learned figure not confirmed in this game version: {name} #{actionId} at {figure:P0} - {what}");
 		}
 	}
@@ -834,7 +834,7 @@ internal static partial class DataCenter
 		var now = DateTime.UtcNow;
 		if (!AreaMitigationSkipped.TryGetValue(actionId, out var last) || (now - last).TotalSeconds > DefaultGCDTotal)
 		{
-			var name = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
+			var name = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?";
 			DefenseTrace.Line($"area defence skipped: {name} #{actionId}, "
 				+ (float.IsNaN(share) ? why : $"expected at {share:P0} {why}"));
 		}
@@ -1375,7 +1375,7 @@ internal static partial class DataCenter
 	{
 		return _omenShapes.GetOrAdd(act.RowId, _ =>
 		{
-			var path = act.Omen.ValueNullable?.Path.ExtractText() ?? string.Empty;
+			var path = act.Omen.ValueNullable?.Path.ToString() ?? string.Empty;
 			var degrees = FanAngle(path);
 			var inner = 0f;
 			foreach (var key in RingKeys)

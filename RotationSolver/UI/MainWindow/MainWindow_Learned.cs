@@ -434,7 +434,7 @@ public partial class MainWindow
 		var sheet = ECommons.DalamudServices.Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.TerritoryType>();
 		foreach (var (area, level) in areas)
 		{
-			var name = sheet?.GetRowOrDefault(area) is { } row ? row.PlaceName.ValueNullable?.Name.ExtractText() ?? string.Empty : string.Empty;
+			var name = sheet?.GetRowOrDefault(area) is { } row ? row.PlaceName.ValueNullable?.Name.ToString() ?? string.Empty : string.Empty;
 			rows.Add([name.Length > 0 ? $"{name} ({area})" : Loc.Text("area {0}", area), level.ToString()]);
 		}
 
@@ -828,7 +828,7 @@ public partial class MainWindow
 	{
 		if (!_learnedActionNames.TryGetValue(id, out var name))
 		{
-			name = Service.GetSheet<GAction>().GetRowOrDefault(id)?.Name.ExtractText() ?? string.Empty;
+			name = Service.GetSheet<GAction>().GetRowOrDefault(id)?.Name.ToString() ?? string.Empty;
 			_learnedActionNames[id] = name;
 		}
 
@@ -851,7 +851,7 @@ public partial class MainWindow
 	{
 		if (!_learnedStatusNames.TryGetValue(id, out var name))
 		{
-			name = Service.GetSheet<Status>().GetRowOrDefault(id)?.Name.ExtractText() ?? string.Empty;
+			name = Service.GetSheet<Status>().GetRowOrDefault(id)?.Name.ToString() ?? string.Empty;
 			_learnedStatusNames[id] = name;
 		}
 
@@ -862,7 +862,7 @@ public partial class MainWindow
 	{
 		if (!_learnedAreaNames.TryGetValue(id, out var name))
 		{
-			name = Service.GetSheet<TerritoryType>().GetRowOrDefault(id)?.PlaceName.ValueNullable?.Name.ExtractText() ?? string.Empty;
+			name = Service.GetSheet<TerritoryType>().GetRowOrDefault(id)?.PlaceName.ValueNullable?.Name.ToString() ?? string.Empty;
 			_learnedAreaNames[id] = name;
 		}
 

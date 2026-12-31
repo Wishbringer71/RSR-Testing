@@ -45244,6 +45244,16 @@ sagt das Gegenteil: Aktionen mit kürzerer Abklingzeit gehen weiter. Mit Vorlauf
 *Upstream:* 5fba58d03 von BossmodReborn und der gelesene Stand 078172423 führen `_ws` und `CurrentTime`; der Zugriff fällt auf `LocalClock.Now` zurück, wenn eines fehlt.
 *Prüfgrad:* Build, Prüfskripte, Gegenprobe; die Umstellung selbst ist nicht im Spiel beobachtet. Konzept 24, „Uhren: Dauern in Weltzeit, Anzeigen in Ortszeit“.
 
+### A1676 · Texte der Spielblätter mit `ToString()`; der angekündigte Bruch des Builds entfällt (31.12.2026)
+
+*Anlass:* Auftrag vom 31.12.2026, das TODO im vollen Loop abzuarbeiten; Eintrag „Lumina: `ExtractText` veraltet“ (A971). Er wartete auf die Dalamud-Fassung mit Lumina ab 88c106d, weil unbelegt war, ob `ToString()` heute dasselbe liefert.
+
+*Befund:* Der Quelltext beantwortet es. In Lumina 7.7.0 (b92c0cb), das die geladene Dalamud-Verteilung enthält, gibt `ReadOnlySeStringSpan.ToString()` ohne Format `ExtractText()` zurück; in 3c3ef0b (25.11.2026) `ExtractText( false )`, denselben Aufruf. `ReadOnlySeString` reicht beide Methoden an dieselbe Spanne weiter. Eine Stichprobe von Texten ist damit unnötig.
+*Umfang:* 152 Aufrufe in 70 Dateien, alle vom Compiler gemeldet und umgestellt; `BannedSymbols.txt` sperrt die alte Form.
+*Prüfskript nachgezogen:* `check_sheet_language.py` suchte wörtlich nach `ExtractText` und hätte nach der Umstellung nichts mehr gesehen. Es liest jetzt beide Schreibweisen; sein Regressionsfall geht mit dem alten Muster ungesehen durch.
+*Zu A1675:* Zwei Pushs wies das Gate ab. Der erste nannte `ExportedAt` und `SecondsSinceLastNextGCDChange` nicht im `CHANGELOG.md`; beim zweiten baute das Testprogramm des Speichers (`revision_harness`) nicht, weil es `OtherConfiguration.Revision.cs` ohne `LocalClock` übersetzt. Es nimmt jetzt die Datei des Plugins mit; 32 von 32 Defekten seines Selbsttests werden erkannt. Beide Stände gehen in einem Push hinaus.
+*Prüfgrad:* Quelltext, Build, Prüfskripte. Konzept 24, „Texte der Spielblätter: `ToString()`, nicht `ExtractText()`“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

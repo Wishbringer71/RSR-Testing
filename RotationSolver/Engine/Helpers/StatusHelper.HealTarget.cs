@@ -20,7 +20,7 @@ public static partial class StatusHelper
 			try
 			{
 				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				return sheet != null && sheet.TryGetRow(key, out var row) && WorseOnExpiry.IsMatch(row.Description.ExtractText());
+				return sheet != null && sheet.TryGetRow(key, out var row) && WorseOnExpiry.IsMatch(row.Description.ToString());
 			}
 			catch (Exception)
 			{
@@ -87,7 +87,7 @@ public static partial class StatusHelper
 					return false;
 				}
 
-				var text = row.Description.ExtractText();
+				var text = row.Description.ToString();
 				return wording.IsMatch(text) && !AsleepWording.IsMatch(text);
 			}
 			catch (Exception)
@@ -116,7 +116,7 @@ public static partial class StatusHelper
 				}
 
 				// "KO" as the game writes it, in capitals; "death" in any case.
-				var text = row.Description.ExtractText();
+				var text = row.Description.ToString();
 				return text.Contains("KO", StringComparison.Ordinal) || text.Contains("death", StringComparison.OrdinalIgnoreCase);
 			}
 			catch (Exception)
@@ -218,7 +218,7 @@ public static partial class StatusHelper
 			{
 				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
 				return sheet != null && sheet.TryGetRow(key, out var row)
-					&& row.Description.ExtractText().Contains(phrase, StringComparison.OrdinalIgnoreCase);
+					&& row.Description.ToString().Contains(phrase, StringComparison.OrdinalIgnoreCase);
 			}
 			catch (Exception)
 			{
@@ -342,7 +342,7 @@ public static partial class StatusHelper
 					return false;
 				}
 
-				var text = row.Description.ExtractText();
+				var text = row.Description.ToString();
 				return text.Contains("dissipates once fully healed", StringComparison.OrdinalIgnoreCase)
 					|| text.Contains("dissipates upon being healed", StringComparison.OrdinalIgnoreCase);
 			}
@@ -381,7 +381,7 @@ public static partial class StatusHelper
 				return _deathCounter[statusId] = false;
 			}
 
-			var text = row.Description.ExtractText();
+			var text = row.Description.ToString();
 			// Review A990: a counter Esuna ends goes to the healers' cleanse; walking for it would follow any goal zone of the
 			// module, the cure's or another mechanic's.
 			return _deathCounter[statusId] = text.Contains("death when", StringComparison.OrdinalIgnoreCase)

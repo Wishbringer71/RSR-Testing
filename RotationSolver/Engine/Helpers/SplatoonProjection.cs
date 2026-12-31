@@ -78,7 +78,7 @@ internal static class SplatoonProjection
 		}
 
 		(float Inner, float Outer)? ring = null;
-		if ((CastType)act.CastType == CastType.Donut && act.Omen.ValueNullable?.Path.ExtractText() is { Length: > 0 } path)
+		if ((CastType)act.CastType == CastType.Donut && act.Omen.ValueNullable?.Path.ToString() is { Length: > 0 } path)
 		{
 			var width = RingDigits.Length;
 			for (var at = path.IndexOf(RingKey, StringComparison.Ordinal); at >= 0; at = path.IndexOf(RingKey, at + 1, StringComparison.Ordinal))
@@ -109,7 +109,7 @@ internal static class SplatoonProjection
 	/// </summary>
 	internal static bool HalfCone(Lumina.Excel.Sheets.Action act)
 	{
-		if (!DataCenter.IsConeCastType(act.CastType) || act.Omen.ValueNullable?.Path.ExtractText() is not { Length: > 0 } path)
+		if (!DataCenter.IsConeCastType(act.CastType) || act.Omen.ValueNullable?.Path.ToString() is not { Length: > 0 } path)
 		{
 			return false;
 		}

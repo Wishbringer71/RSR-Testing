@@ -449,7 +449,7 @@ public static class SleepInterruptWatch
 		}
 
 		_jobStopTraced = cast;
-		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(enemy.CastActionId)?.Name.ExtractText() ?? "?";
+		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(enemy.CastActionId)?.Name.ToString() ?? "?";
 		DefenseTrace.Line($"stop a cast -> {action.Name} #{action.ID} on {enemy.Name.TextValue} (kind {enemy.BaseId}), casting {name} #{enemy.CastActionId}"
 			+ $", {remaining:F1} s left, interruptible {enemy.IsCastInterruptible}, needs {needed:F1} s");
 	}
@@ -492,7 +492,7 @@ public static class SleepInterruptWatch
 		TraceNotCast(_aim);
 		_lapse = null;
 		_lastLapse = null;
-		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
+		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?";
 		_aim = new Aim(enemy.GameObjectId, enemy.Name.TextValue, enemy.BaseId, actionId, name, DateTime.UtcNow.AddSeconds(remaining),
 			enemy.IsCastInterruptible) { Tries = [.. tries] };
 		DefenseTrace.Line($"sleep to stop a cast -> {sleep.Name} #{sleep.ID} on {enemy.Name.TextValue} (kind {enemy.BaseId}), casting {name} #{actionId}"

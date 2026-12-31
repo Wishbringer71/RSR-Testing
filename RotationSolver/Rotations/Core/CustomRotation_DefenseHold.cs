@@ -355,10 +355,10 @@ public partial class CustomRotation
 		var statuses = ECommons.DalamudServices.Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
 		if (actions.TryGetRow(actionId, out var action))
 		{
-			var name = action.Name.ExtractText();
+			var name = action.Name.ToString();
 			foreach (var row in statuses)
 			{
-				if (row.StatusCategory == (byte)StatusCategory.Beneficial && row.Name.ExtractText() == name)
+				if (row.StatusCategory == (byte)StatusCategory.Beneficial && row.Name.ToString() == name)
 				{
 					found.Add((StatusID)row.RowId);
 				}

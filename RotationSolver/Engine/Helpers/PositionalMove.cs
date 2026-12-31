@@ -126,7 +126,7 @@ internal static class PositionalMove
 			return;
 		}
 
-		var name = action.Name.ExtractText();
+		var name = action.Name.ToString();
 		if (marked || HitsOldPlaceToo(set, action))
 		{
 			DefenseTrace.Line($"positional move: {name} hit you, it would have at the old place too - not counted");

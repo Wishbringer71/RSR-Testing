@@ -255,7 +255,7 @@ internal static class ActionPenaltyWatch
 		_ = OtherConfiguration.SaveActionPenaltySightings();
 		if (lifted)
 		{
-			DefenseTrace.Line($"{action.Name.ExtractText()} #{action.RowId} laid status #{status} again: no longer refuted"
+			DefenseTrace.Line($"{action.Name.ToString()} #{action.RowId} laid status #{status} again: no longer refuted"
 				+ " - no action under way when it lands from now on");
 		}
 
@@ -265,7 +265,7 @@ internal static class ActionPenaltyWatch
 		}
 
 		_ = OtherConfiguration.SaveActionPenaltyCasts();
-		DefenseTrace.Line($"learned: {action.Name.ExtractText()} #{action.RowId} lays status #{status}, which damages every action"
+		DefenseTrace.Line($"learned: {action.Name.ToString()} #{action.RowId} lays status #{status}, which damages every action"
 			+ " - no action under way when it lands from now on");
 	}
 
@@ -302,7 +302,7 @@ internal static class ActionPenaltyWatch
 		}
 
 		_ = OtherConfiguration.SaveActionPenaltySightings();
-		DefenseTrace.Line($"{action.Name.ExtractText()} #{action.RowId} hit its target without status #{status}: {sighting.Without} landing(s) without,"
+		DefenseTrace.Line($"{action.Name.ToString()} #{action.RowId} hit its target without status #{status}: {sighting.Without} landing(s) without,"
 			+ $" {sighting.With} with it in game version {game}, {sighting.Before} with it before"
 			+ (refuted ? " - refuted: it holds no spells until it lays the status again" : string.Empty));
 	}

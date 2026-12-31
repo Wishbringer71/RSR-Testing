@@ -164,7 +164,7 @@ internal static class TankbusterHelp
 		}
 
 		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId) is { } row
-			? row.Name.ExtractText()
+			? row.Name.ToString()
 			: string.Empty;
 		what = $"aimed cast {name} #{actionId} by {caster?.Name.TextValue} at {member.Name.TextValue}: {share:P0} of max HP"
 			+ $" for a non-tank, leaves {left:P0}" + (confirmed ? string.Empty : ", not confirmed in this game version");

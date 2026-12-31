@@ -217,5 +217,5 @@ internal static partial class DataCenter
 	}
 
 	internal static string ActionName(uint actionId)
-		=> $"{Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?"} #{actionId}";
+		=> $"{Service.GetSheet<Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?"} #{actionId}";
 }

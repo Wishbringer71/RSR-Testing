@@ -81,7 +81,7 @@ public static partial class StatusHelper
 					return false;
 				}
 
-				var text = row.Description.ExtractText();
+				var text = row.Description.ToString();
 				return Nullifies.IsMatch(text) && CrowdControlNamed.IsMatch(text);
 			}
 			catch (Exception)

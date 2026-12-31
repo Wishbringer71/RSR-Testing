@@ -688,6 +688,13 @@ das leistet Upstreams Fassung (ab85a41d0, 30.11.2026) ohne Fork-Zeile (A998).
 - *Threads, Hooks beim Entladen, Arithmetik mit Startwerten:* ohne Befund (WarmUp-Thread in `try`, Abbruch über Token;
   jeder Hook wird beim Entladen freigegeben; `AddMargins` war die einzige ungeprüfte Rechnung mit einem Startwert).
 
+### Texte der Spielblätter: `ToString()`, nicht `ExtractText()`
+
+Luminas `ExtractText()` gilt ab 88c106d (24.11.2026) als veraltet, und der Prüfbau (`cloud_build.sh`) behandelt veraltete Aufrufe als Fehler: Mit der
+Dalamud-Fassung, die sie mitbringt, bräche er an jedem Aufruf. RSR liest den Text eines Blatts deshalb mit `ToString()`. In der Fassung, die Dalamud
+heute liefert (7.7.0, b92c0cb), ruft `ToString()` selbst `ExtractText()` auf (`ReadOnlySeStringSpan`): derselbe Text, Zeichen für Zeichen, auch mit Makros.
+Der Build sperrt `ExtractText()` (`BannedSymbols.txt`), damit ein Sync keine neue Stelle hereinbringt (A1676).
+
 ### Uhren: Dauern in Weltzeit, Anzeigen in Ortszeit
 
 *Anforderung:* Eine Dauer im Kampf hängt nicht daran, was Windows mit der Ortszeit tut. *Gegen:* die Umstellung auf Winterzeit

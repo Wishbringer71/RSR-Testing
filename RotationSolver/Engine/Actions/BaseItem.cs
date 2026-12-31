@@ -215,7 +215,7 @@ public partial class BaseItem : IBaseItem
 	public unsafe BaseItem(Item item)
 	{
 		_item = item;
-		Name = _item.Name.ExtractText();
+		Name = _item.Name.ToString();
 		IconID = _item.Icon;
 		A4 = item.RowId switch
 		{

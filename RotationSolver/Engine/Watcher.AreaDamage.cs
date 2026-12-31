@@ -50,7 +50,7 @@ public static partial class Watcher
 	{
 		// The action that landed, and the listed one its reading goes to: another one for the follow-up of an empty landing.
 		public uint ActionId { get; } = action.RowId;
-		public string Name { get; } = action.Name.ExtractText();
+		public string Name { get; } = action.Name.ToString();
 		public uint Listed { get; } = listed;
 		public bool IsFollowUp => Listed != ActionId;
 
@@ -311,7 +311,7 @@ public static partial class Watcher
 		}
 
 		OtherConfiguration.MeasureAreaSeriesSpan(actionId, span, false);
-		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ExtractText() ?? "?";
+		var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?";
 		DefenseTrace.Line($"area series {name} #{actionId}: hits {span:F1} s after its first landing - stored");
 	}
 
@@ -530,7 +530,7 @@ public static partial class Watcher
 
 	private static void NoteFirstPart(ActionEffectSet set, Lumina.Excel.Sheets.Action action)
 	{
-		var name = action.Name.ExtractText();
+		var name = action.Name.ToString();
 		if (DamagedPartyMembers(set) < 2)
 		{
 			_ = _firstPartByName.Remove(name);
@@ -645,7 +645,7 @@ public static partial class Watcher
 				return;
 			}
 
-			var name = action.Name.ExtractText();
+			var name = action.Name.ToString();
 			if (!_emptyLandingByName.TryGetValue(name, out listed) && !IsSecondPart(set, name, out listed))
 			{
 				return;

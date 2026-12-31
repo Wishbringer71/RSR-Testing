@@ -71,7 +71,7 @@ internal static class BlueMageSetTrace
 			}
 		}
 
-		DefenseTrace.Line($"blue mage spell outside the active set: {action.Name.ExtractText()} #{action.RowId}"
+		DefenseTrace.Line($"blue mage spell outside the active set: {action.Name.ToString()} #{action.RowId}"
 			+ " (a follow-up whose set spell has already turned back shows here as well)");
 	}
 
@@ -110,7 +110,7 @@ internal static class BlueMageSetTrace
 			for (var i = 0; i < arrangement.Count && i < arrangement.Enemies.Length; i++)
 			{
 				var id = arrangement.Enemies[i];
-				var name = sheet.GetRowOrDefault(id) is { } row ? row.BNpcName.Value.Singular.ExtractText() : "not in the briefing sheet";
+				var name = sheet.GetRowOrDefault(id) is { } row ? row.BNpcName.Value.Singular.ToString() : "not in the briefing sheet";
 				text.Append($" #{id} {name}");
 			}
 		}
@@ -124,7 +124,7 @@ internal static class BlueMageSetTrace
 			text.Append($" act {i + 1}:");
 			foreach (var enemy in sheetActs[i])
 			{
-				text.Append($" #{enemy.RowId} {enemy.BNpcName.ValueNullable?.Singular.ExtractText()}");
+				text.Append($" #{enemy.RowId} {enemy.BNpcName.ValueNullable?.Singular.ToString()}");
 			}
 		}
 
@@ -138,6 +138,6 @@ internal static class BlueMageSetTrace
 			return "empty";
 		}
 
-		return Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(id)?.Name.ExtractText() ?? "unknown";
+		return Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(id)?.Name.ToString() ?? "unknown";
 	}
 }

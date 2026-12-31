@@ -86,7 +86,7 @@ internal static class FamiliarAreas
 		_byRadius[radius] = seen;
 		_all.Others += others;
 		_all.Reached += hits - 1;
-		DefenseTrace.Line($"familiar area {action.Name.ExtractText()} in {radius:F0} y: {hits} of {others + 1} enemies - share of the "
+		DefenseTrace.Line($"familiar area {action.Name.ToString()} in {radius:F0} y: {hits} of {others + 1} enemies - share of the "
 			+ $"others counted now {ShareOfOthers(radius):P0}");
 	}
 
