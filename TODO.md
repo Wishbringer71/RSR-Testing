@@ -39,16 +39,6 @@ Nächster Schritt: gepaart mit denselben Zufallsfolgen rechnen, Voreinstellung n
 Abschnitts aus einem Stand.
 Konzept 09, „Die Abwehr im Pull“ und „Ohne Heiler: der Tank“.
 
-### Holmgang ohne Heiler und die zwei Maßstäbe der Totenerweckung · N
-Holmgang hält den Tankbuster nicht ab, die Rückhaltung der Minderung unter ihm ist nur für Heiligen Boden und
-Meteoritenfall begründet. Totenerweckung zählt an einer Stelle als Deckung bei gesicherter Heilmenge, an einer anderen
-als sicherer Tod. Die Heilsumme von Walking Dead misst der Netto-Verlauf der LP, nicht die Summe der Heilungen; die
-Reichweite prüft Hard Slash, nicht Unmend; ein handlungsunfähiger Träger löst in Phase 2 nichts aus.
-Ort: Plan des gemessenen Tankbusters, `InDeathTriggerWindow`, Living-Dead-Rückhaltung.
-Nächster Schritt: je Unverwundbarkeit im Loop festlegen, was unter ihr zurückgehalten wird, und die Heilsumme am
-Ereignis prüfen.
-Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ und „Schutzmechaniken mit Auslöser und die Heilung“.
-
 ### Plan und Pull-Abwehr: Stellungen der Schalter, Stufensynchronisation, Bilanz · N
 Nicht beschrieben ist, was mit „Hold mitigation in a pull until your health needs it“ aus gilt, was mit „Spend only“
 aus und Unverwundbarkeit an geschieht (sie fiele, wo die Staffel genügt), und was ein Tank unter der Stufe seiner

@@ -72,7 +72,7 @@ public partial class CustomRotation
 	private static int _unhealedTraced;
 
 	private static int _barrierBesidePlanTraced;
-	private static int _livingDeadLeftTraced;
+	private static int _fallAvoidedTraced;
 	private static int _unconfirmedTraced;
 
 
@@ -151,10 +151,10 @@ public partial class CustomRotation
 
 		// Z1 (concept 09, "Die Zustände je Wirken"): an invulnerability over the hit - its status, or the
 		// own press of it - and for this cast no mitigation goes out on top of it (invariant 2).
-		// Living Dead lets the tank fall to zero: with the healing after it not secured, it covers only a hit no bundle
-		// survives (concept 09, "Totenerweckung als Deckung").
+		// Living Dead and Holmgang let the hit through and only keep the health above zero: with nothing to fill the tank up
+		// after it, they cover only a hit no bundle survives (concept 09, "Totenerweckung und Holmgang als Deckung").
 		var covered = InvulnerabilityCovers(cast, true);
-		var fallRisk = covered ? LivingDeadRisk() : string.Empty;
+		var fallRisk = covered ? StandingFallRisk() : string.Empty;
 		if (covered && fallRisk.Length == 0)
 		{
 			SetPlan(new TankbusterPlan(cast, [], true, true, 0f, Covered: true));
@@ -264,7 +264,7 @@ public partial class CustomRotation
 
 		// Living Dead for a figure only reckoned: with the healing after the fall not secured the fall kills for certain, the
 		// hit only at the hardest vulnerability, where a bundle survives the plain figure - everything goes then.
-		// Covered here means Living Dead standing with that healing not secured.
+		// Covered here means an invulnerability standing that lets him fall with nothing to fill him up (StandingFallRisk).
 		if (hardened && bestMask < 0
 			&& (covered || (invulnerabilityAvailable && invulnerability!.ID == (uint)ActionID.LivingDeadPvE
 				&& Player is { } darkKnight && StatusHelper.WalkingDeadRisk(darkKnight).Length > 0))
@@ -276,11 +276,11 @@ public partial class CustomRotation
 
 		if (bestMask >= 0)
 		{
-			TraceLivingDeadLeft(cast, fallRisk);
+			TraceFallAvoided(cast, fallRisk);
 			SetPlan(new TankbusterPlan(cast, Pick(candidates, bestMask), false, true, bestAfter, ReprisalKept: reprisalKept,
 				VulnerabilityUnmeasured: vulnerabilityUnmeasured));
 			FindNeeded(candidates, bestMask, pending, standing, predicted, budget, slots);
-			_invulnerabilityCanTakeOver = invulnerabilityAvailable;
+			_invulnerabilityCanTakeOver = invulnerabilityAvailable && FallRisk(invulnerability!.ID).Length == 0;
 		}
 		else if (covered)
 		{
@@ -465,8 +465,8 @@ public partial class CustomRotation
 	/// party falls with its healer. Against an unmeasured tankbuster, any other member in the critical class wins while
 	/// you are not critical yourself: his death is certain, yours only possible. Against a measured one (K2-K4) any
 	/// other member wins only while your invulnerability can take over and you are not critical - then both live; without
-	/// it your death without the member is measured and certain (D3). Living Dead takes over only against another tank: it
-	/// drops you to 1 HP and kills you unless your full HP is healed after it. When the help goes,
+	/// it your death without the member is measured and certain (D3). It takes over only where you stand after it
+	/// (<see cref="FallRisk"/>), Living Dead only for another tank besides: its way over the fall has no reserve. When the help goes,
 	/// the plan reckons without the member and draws the invulnerability if nothing less survives.
 	/// </summary>
 	internal static bool HelpWinsTriage(IBattleChara member)
@@ -807,25 +807,43 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Living Dead alone keeps the player alive - no Walking Dead, Undead Rebirth or another tank's invulnerability beside
-	/// it - and the healing Walking Dead would ask for is not secured: why not. Empty otherwise.
+	/// What leaves the tank dead or near it after a hit under the invulnerability that stands on him: Living Dead, or
+	/// Holmgang, with nothing to fill him up after the fall (<see cref="FallRisk"/>). Empty when he is safe, and under
+	/// Walking Dead or Undead Rebirth, where the fall is behind him.
 	/// </summary>
-	private static string LivingDeadRisk()
+	private static string StandingFallRisk()
 	{
-		return Player is { } player && StatusHelper.PlayerHasStatus(false, StatusHelper.DeathTriggeredStatus)
-			? StatusHelper.WalkingDeadRisk(player)
+		return StatusHelper.PlayerHasStatus(false, StatusHelper.DeathTriggeredStatus)
+			? FallRisk((uint)ActionID.LivingDeadPvE)
+			: StatusHelper.PlayerHasStatus(false, StatusID.Holmgang_409)
+			? FallRisk((uint)ActionID.HolmgangPvE)
 			: string.Empty;
 	}
 
-	private static void TraceLivingDeadLeft(TankbusterForecast.Cast cast, string risk)
+	/// <summary>
+	/// Hallowed Ground and Superbolide keep the hit off. Living Dead and Holmgang let it through and hold the health above
+	/// zero: Living Dead kills unless the full health comes back in ten seconds, Holmgang leaves 1 HP for the next
+	/// auto-attack. Why nothing secures the healing after it; empty when something does.
+	/// </summary>
+	private static string FallRisk(uint invulnerabilityId)
 	{
-		if (risk.Length == 0 || _livingDeadLeftTraced == cast.Serial)
+		return (ActionID)invulnerabilityId switch
+		{
+			ActionID.LivingDeadPvE => Player is { } player ? StatusHelper.WalkingDeadRisk(player) : string.Empty,
+			ActionID.HolmgangPvE => DataCenter.AnyLivingHealer(false) ? string.Empty : "no healer lives to fill him up again",
+			_ => string.Empty,
+		};
+	}
+
+	private static void TraceFallAvoided(TankbusterForecast.Cast cast, string risk)
+	{
+		if (risk.Length == 0 || _fallAvoidedTraced == cast.Serial)
 		{
 			return;
 		}
 
-		_livingDeadLeftTraced = cast.Serial;
-		DefenseTrace.Line($"tankbuster #{cast.ActionId}: Living Dead stands, but {risk} - the plan keeps him above zero");
+		_fallAvoidedTraced = cast.Serial;
+		DefenseTrace.Line($"tankbuster #{cast.ActionId}: {(StatusHelper.PlayerHasStatus(false, StatusID.Holmgang_409) ? "Holmgang" : "Living Dead")} stands, but {risk} - the plan keeps him above zero");
 	}
 
 	/// <summary>

@@ -26,5 +26,12 @@
   "kind": "absent",
   "situation": "raise protection (kept|given up)",
   "match": "raise protection kept .* a BossModReborn .*34028"
+ },
+ {
+  "id": "holmgang-without-healer-takes-the-surviving-set",
+  "archive": "A1633",
+  "kind": "present",
+  "situation": "Holmgang stands, but ",
+  "match": "tankbuster #[0-9]+: Holmgang stands, but no healer lives to fill him up again - the plan keeps him above zero$"
  }
 ]

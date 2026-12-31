@@ -18,7 +18,7 @@ public static partial class StatusHelper
 	/// has not reached his maximum HP when the timer runs out is he KO'd (Living Dead's effect text,
 	/// ActionId.resx 3638). So at first the party trusts him to heal himself by fighting and supports
 	/// him only lightly, with a HoT. Full support comes once the timer is running out, or once it is
-	/// clear he will not make it in the time left - no enemy in reach, or an event ahead during which
+	/// clear he will not make it in the time left - he cannot act, no enemy in reach, or an event ahead during which
 	/// he cannot attack.
 	/// </para>
 	/// <para>
@@ -62,6 +62,12 @@ public static partial class StatusHelper
 		if (battleChara.WillStatusEndGCD(DeathTriggerLeadGCDs, 0, false, StatusID.WalkingDead))
 		{
 			why = "the timer is running out - full support";
+			return false;
+		}
+
+		if (IsKeptFromActing(battleChara))
+		{
+			why = "he cannot act - full support";
 			return false;
 		}
 
@@ -159,11 +165,19 @@ public static partial class StatusHelper
 			? "no enemy in reach of his weaponskills"
 			: IsKeptFromActing(darkKnight)
 			? "he cannot act"
-			: DataCenter.BMRNextDowntimeIn < darkKnight.StatusTime(false, DeathTriggeredStatus) + WalkingDeadSeconds
+			: DataCenter.BMRNextDowntimeIn < LivingDeadLeft(darkKnight) + WalkingDeadSeconds
 			? "a downtime is announced before Walking Dead could end"
 			: !HasHealerReadyFor(darkKnight)
 			? "no healer in reach who can act"
 			: string.Empty;
+	}
+
+	// Not pressed yet, all of it lies ahead: the plan asks before it draws Living Dead.
+	private static float LivingDeadLeft(IBattleChara darkKnight)
+	{
+		return darkKnight.HasStatus(false, DeathTriggeredStatus)
+			? darkKnight.StatusTime(false, DeathTriggeredStatus)
+			: DefensiveValues.DurationOf((uint)ActionID.LivingDeadPvE);
 	}
 
 	private static bool HasHealerReadyFor(IBattleChara member)

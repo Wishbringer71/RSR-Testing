@@ -35,6 +35,12 @@ What this release changes in the fight. For the whole distance from upstream, se
   little MP.
 - **Two dead, one already being raised: yours goes to the other.** With Swiftcast running, RSR could pick the one another
   player was raising. The only tank of your party still comes first.
+- **Warrior: Holmgang without a living healer no longer holds the mitigation back.** Holmgang lets the tankbuster through and
+  leaves 1 HP, and nobody heals him after it. RSR now presses the cheapest mitigation the hit is survived with, as it already
+  does for Living Dead.
+- **A tank gives a needed mitigation away only if he stands after it.** His invulnerability takes the tankbuster over for a
+  member about to fall. With Holmgang that needs a living healer, with Living Dead an enemy in reach and a healer.
+- **A stunned Dark Knight under Walking Dead is healed at once.** Before, RSR waited for his own attacks.
 - **A tankbuster marker is not struck off when its enemy dies.** RSR learns markers no hit follows and then no longer defends
   against them. An enemy killed before its tankbuster landed counted as such, as the hands in the Necron extreme do. In 29
   fight logs 32 of 39 markers without a hit were of that kind.

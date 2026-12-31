@@ -44778,6 +44778,20 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* Im nächsten Upload trägt `TankbusterMarkerWithoutHit.json` keinen neuen Eintrag aus Gebiet 1296 und keinen für einen Marker, dem im Mitschnitt desselben Abends ein Treffer folgt.
 *Prüfgrad:* Messung an Mitschnitten, Quelltext, Compile; im Spiel nicht beobachtet.
 
+### A1633 · Holmgang ohne Heiler, Übernahme der Hilfe, Phase 2 der Totenerweckung (31.12.2026)
+
+*Anlass:* offener Punkt im TODO: Holmgang hielt die Minderung zurück, obwohl er den Tankbuster nicht abhält; Totenerweckung zählte an einer Stelle als Deckung, an einer anderen als sicherer Tod.
+*Befund und Umsetzung:*
+1. *Holmgang ohne lebenden Heiler* galt als Deckung wie Heiliger Boden: Ein Tankbuster, den Schutzwall überstehen ließ, brachte den Krieger auf 1 LP, und nach Holmgang tötete ihn die nächste Autoattacke. Jetzt drückt der Plan wie unter Totenerweckung ohne gesicherte Heilmenge das billigste Bündel, das den Treffer übersteht (`StandingFallRisk`, `FallRisk`). Mit lebendem Heiler bleibt es bei der Deckung.
+2. *Übernahme bei Hilfe für andere:* Die Hilfe durfte ein gebrauchtes Glied nehmen, wenn die Unverwundbarkeit übernehmen konnte, auch wenn danach niemand den Tank wieder füllte: Totenerweckung ohne gesicherte Heilmenge für einen anderen Tank, Holmgang ohne Heiler. Jetzt übernimmt nur, was ihn danach stehen lässt; das gilt auch für Abschütteln gegen einen Raidwide.
+3. *Zwei Maßstäbe:* Die Übernahme für einen Schadensausteiler bleibt Totenerweckung verwehrt, auch mit gesicherter Heilmenge. Steht sie schon, ist der Weg über den Fall gewählt; die Hilfe wählte ihn erst und tauschte ein sicheres Bündel gegen vier Treffer in zehn Sekunden ohne Reserve (D3).
+4. *Walking Dead:* Ein betäubter Dunkelritter galt als von seinen Angriffen getragen, bis der Kurs es widerlegte; jetzt setzt die volle Unterstützung sofort ein.
+5. *Auszeit vor dem Druck:* Vor dem Druck von Totenerweckung las die Prüfung ihre Restzeit als 0 und übersah eine Auszeit, die erst in Walking Dead beginnt; jetzt zählt ihre ganze Dauer.
+*Geprüft und nicht geändert:* Der Netto-Verlauf der LP statt der Summe der Heilungen (gibt nie zu spät frei, nur zu früh); Hard Slash statt Unmend als Reichweite (Unmend bleibt Reserve).
+*Falsifikation:* (1) Kein Defekt: hält nicht, der Krieger ohne Heiler hat Urimpuls und Äquilibrium nach dem Zug meist verbraucht. (2) Option falsch: Ist der Treffer höher als gemessen, fängt Holmgang ihn wie zuvor; verloren ist die Abklingzeit des Bündels. (3) Nichts ändert sich: Ohne gemessenen Tankbuster gibt es keinen Plan.
+*Vorhersage:* Wirkt ein gemessener Tankbuster auf den Krieger unter Holmgang ohne lebenden Heiler, den ein Bündel übersteht, steht in `DefenseTrace.log` „Holmgang stands, but no healer lives to fill him up again - the plan keeps him above zero“; die Zeile „the invulnerability already covers it“ steht dann nicht da.
+*Prüfgrad:* Quelltext, Modell des Plans (Prüfung O13 führt den Fall allgemein), Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

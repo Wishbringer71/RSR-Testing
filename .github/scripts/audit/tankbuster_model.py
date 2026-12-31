@@ -28,7 +28,7 @@ Checked per run, against the true world state:
       sized for the sum of the series and standing until H_S = H + its span, the invulnerability pressed late enough
       to stand until H_S where it can and counted as covering only until H_I (concept 09, "H_S").
   O13 a tank under Living Dead whose healing after the fall is not secured does not fall where a bundle survived the hit
-      (concept 09, "Totenerweckung als Deckung").
+      (concept 09, "Totenerweckung und Holmgang als Deckung").
 A tank who carries a tankbuster's vulnerability meets a cast measured only without one: the plan reckons with the
 hardest ratio known (A1615), the world hits with any ratio up to it; O1 catches a bundle sized for the plain figure, O3
 an invulnerability drawn where a bundle survives even the hardest.
