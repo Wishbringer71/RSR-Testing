@@ -44767,6 +44767,17 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* In `DefenseTrace.log` steht keine Zeile „raise protection kept“ mit einer BossMod-Vorhersage in 34028… s.
 *Prüfgrad:* Messung an Mitschnitten und Spuren, Quelltext, Compile.
 
+### A1632 · Negativliste der Marker: der Tod des Gegners ist kein Fehlschlag (31.12.2026)
+
+*Anlass:* offener Punkt im TODO: ob einer der Marker ohne Treffer von einem Pfad stammt, dem bei diesem Boss nie einer folgt.
+*Messung* (29 ACT-Mitschnitte, Tankbustermarker auf Spielern, erste gegnerische Aktion ohne Auto-Attacke binnen 20 s): 497 Marker, 458 mit Treffer, 39 ohne; davon 32 nach dem Tod des Gegners, 2 mit dem Gebiet beendet, 5 bei lebendem Gegner, alle fünf nach Markern, denen sonst einer folgt. Von 104 Schlüsseln aus Gebiet, Boss und Pfad blieben vier ganz ohne Treffer (elf Marker), jedes Mal nach dem Tod des Gegners; acht davon die Eiskalte Hand in „the Minstrel's Ballad: Necron's Embrace“, deren Marker einen echten Tankbuster ankündigt.
+*Defekt:* Die Beobachtung nahm den Tod des Gegners als Beleg, dass der Marker kein Tankbuster ist. Seine Liste vom Dezember führt 16 Einträge aus der Zeit vor dem Boss im Schlüssel, darunter Necron (Gebiet 1296) und sechs aus den Gebieten 1340 bis 1343; sie wirken nicht mehr, zeigen aber, wie die Liste sich mit echten Tankbustern füllt.
+*Umgesetzt:* `TankbusterMarkerWatch` merkt sich die angreifbaren Gegner beim Erscheinen des Markers; ist einer beim Ende tot oder nicht mehr angreifbar, gibt es kein Urteil.
+*Ergebnis zur Liste:* In den Mitschnitten spart sie keine Abwehr. Sie bleibt nach seiner Vorgabe vom 27.09.2026 für Kämpfe, die dort fehlen, und trägt das Risiko eines gelisteten echten Tankbusters nur noch, wo ein Treffer bei lebenden Gegnern ausbleibt.
+*Verworfen:* nur den Gegner mit den meisten LP zu fragen (in Necron hat jeder Spieler eine eigene Hand; welche den Marker setzt, sagt der Effekt nicht); die Liste zu entfernen (seine Vorgabe).
+*Vorhersage:* Im nächsten Upload trägt `TankbusterMarkerWithoutHit.json` keinen neuen Eintrag aus Gebiet 1296 und keinen für einen Marker, dem im Mitschnitt desselben Abends ein Treffer folgt.
+*Prüfgrad:* Messung an Mitschnitten, Quelltext, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -35,6 +35,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   little MP.
 - **Two dead, one already being raised: yours goes to the other.** With Swiftcast running, RSR could pick the one another
   player was raising. The only tank of your party still comes first.
+- **A tankbuster marker is not struck off when its enemy dies.** RSR learns markers no hit follows and then no longer defends
+  against them. An enemy killed before its tankbuster landed counted as such, as the hands in the Necron extreme do. In 29
+  fight logs 32 of 39 markers without a hit were of that kind.
 - **Alone, neither Swiftcast nor MP are kept for a raise.** Without another member, and without an alliance "Who to raise"
   includes, both go into damage.
 - **White Mage: Thin Air for a raise in any weave window where it costs no time.** It went only in the first window after a

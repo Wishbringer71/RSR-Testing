@@ -193,10 +193,10 @@ falsch* (eine andere wäre besser), *ausgeliefert, und nichts ändert sich – w
   selbst trägt (seine Vorgabe). Option falsch: der Kurs unterschätzt die Heilung; die Freigabe kommt eher zu früh, die
   sichere Richtung. Nichts ändert sich: Rotationen, die ihr Heilziel selbst wählen, sehen die Sperre nicht („Grenzen“
   unter „Phase 2: Walking Dead“).
-- *Negativliste der Marker.* Kein Defekt: offen – ob ein Marker ohne folgenden Tankbuster vorkommt, für den die Liste
-  eine Abwehr spart, zeigt kein Lauf; ohne Liste kostete jeder solche Marker bei jedem Auftreten eine Abwehr. Option
-  falsch: widerlegt – ein einmaliger Fehlschlag listet keinen Marker mehr, dem im Gebiet schon ein Treffer folgte
-  (A1322). Nichts ändert sich: Wo jeder
+- *Negativliste der Marker.* Kein Defekt: hält für die Mitschnitte – in 29 Mitschnitten gibt es keinen Marker ohne
+  Tankbuster, für den die Liste eine Abwehr spart („Was die Mitschnitte zeigen“); sie bleibt für Kämpfe, die dort fehlen
+  (seine Vorgabe). Option falsch: widerlegt – ein echter Tankbuster käme nur auf die Liste, wenn sein Treffer bei lebenden
+  Gegnern ausbleibt, und bei einem Marker, dem im Gebiet schon einer folgte, erst nach zweimal in Folge (A1322, A1632). Nichts ändert sich: Wo jeder
   Marker einen Treffer ins Fenster bringt, bleibt die Liste leer; einen Tankbuster ohne Marker berührt sie nicht.
 
 ## Rangordnung
@@ -853,8 +853,8 @@ kommen `share_1` und der Sammelmarker aus San d'Oria: The Second Walk dazu. Die 
   Treffer folgte. Das gilt nur, wo der nächste Treffer wieder ins Fenster fällt („Wie lange ein Marker gilt“ in diesem
   Abschnitt, *Restrisiko*). Hat RSR dagegen schon gelernt, welcher Treffer dem Marker im Gebiet folgt, listet ihn erst
   ein zweiter Fehlschlag in Folge (A1322): Der erste wird am gelernten Treffer vermerkt, und jeder Treffer löscht den
-  Vermerk, auch einer, der als Angriff auf alle nicht als Treffer des Markers gelernt wird. Grund: Von 460 Tankbustermarkern in 27 Mitschnitten blieben 39 ohne Treffer, fast alle von Pfaden, denen
-  sonst einer folgt [Schätzung: Phasenwechsel, abgebrochener Zauber, Tod des Bosses]; listete schon einer, bekäme der Markierte
+  Vermerk, auch einer, der als Angriff auf alle nicht als Treffer des Markers gelernt wird. Grund: In 29 Mitschnitten blieb fünfmal
+  der Treffer aus, obwohl der Gegner lebte, jedes Mal nach einem Marker, dem sonst einer folgt; listete schon einer, bekäme der Markierte
   beim nächsten Auftreten keine Abwehr, die nur am Marker hängt, in Savage oder Extreme ein ungeminderter Tankbuster.
   *Verworfen:* einen einmal bestätigten Pfad nie zu listen – fremder Schaden im Fenster hielte einen Marker ohne
   Tankbuster dann für immer in der Erkennung; mit dem zweiten Fehlschlag kostet er eine überflüssige Abwehr, dann ist er
@@ -872,7 +872,16 @@ kommen `share_1` und der Sammelmarker aus San d'Oria: The Second Walk dazu. Die 
   Treffer des unsichtbaren Helfers kommt 8,3 s nach dem Marker. Ein Fenster aus fünf Sekunden plus einem GCD
   schlösse die Beobachtung vorher, und ein echter Tankbuster würde widerlegt; sein Pfad nennt „8sec“.
 - **Ohne Urteil verworfen:** Das markierte Mitglied ist beim Ende tot oder nicht mehr in der Gruppe; der Kampf
-  endet vorher.
+  endet vorher; ein Gegner, der beim Erscheinen des Markers angreifbar war, ist beim Ende tot oder nicht mehr angreifbar
+  (A1632). Sein Treffer kam nicht, weil er fiel oder die Phase wechselte, und das sagt über den Marker nichts. Es zählt
+  jeder Gegner, nicht nur der mit den meisten LP: Welcher den Marker setzt, sagt der Effekt nicht. *Preis:* Fällt bei jedem
+  Auftreten ein Gegner, wird ein Marker ohne Tankbuster nie gelistet und kostet jedes Mal eine Abwehr.
+- **Was die Mitschnitte zeigen** (29 ACT-Mitschnitte, 497 Tankbustermarker, Fenster 20 s): 458 mit Treffer, 39 ohne. In 32 war
+  der Gegner vorher gefallen, 2 endeten mit dem Gebiet, in 5 lebte er. Von 104 Schlüsseln aus Gebiet, Boss und Pfad blieben vier
+  ganz ohne Treffer, mit elf Markern, jedes Mal nach dem Tod des Gegners. Acht davon in Necron (Extrem, Gebiet 1296):
+  Der Marker kündigt dort einen echten Tankbuster an (BossModReborn führt den Griff der Hand als solchen, 5 s Wirkzeit; Werkzeugquelle), und die Gruppe tötet
+  die Eiskalte Hand vor dem Treffer. Zählte das als Fehlschlag, stünde er auf der Liste, und der Tank, dessen Hand einmal nicht rechtzeitig
+  fällt, bekäme den Treffer ohne die Abwehr, die nur am Marker hängt.
 - **Speicherung:** `TankbusterMarkerWithoutHit.json` im Konfigurationsordner, kein Download. Die frühere Datei
   `TankbusterMarkerFalsified.json` wird nicht gelesen: Ihre Einträge entstanden unter dem fehlerhaften Kriterium
   (geblockt, pariert oder abgewiesen galt als kein Treffer, A211). Ein zu Unrecht gelisteter echter Tankbuster hätte

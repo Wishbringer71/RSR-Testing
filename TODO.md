@@ -59,14 +59,6 @@ Ort: `BigMitigationHeldInPull`, `InvulnerabilityReadyBy`, Zustände Z1 bis Z4 de
 Nächster Schritt: jede Stellung am Code lesen, im Konzept führen, Lücken im Loop schließen.
 Konzept 09, „Gemessener Tankbuster: das geringste Mittel“ und „Die Abwehr im Pull“.
 
-### Negativliste der Marker: Nutzen aus der Erhebung nicht ausgewertet · N
-Von 460 Tankbustermarkern blieben 39 ohne Treffer; ob einer davon von einem Pfad stammt, dem bei diesem Boss nie ein
-Treffer folgt, ist nicht ausgezählt. Nur dann spart die Liste eine Abwehr; sonst trägt sie allein das Risiko eines
-gelisteten echten Tankbusters.
-Ort: `DataCenter.TankbusterMarkerKey`, Auswertung der Mitschnitte.
-Nächster Schritt: die 39 je Gebiet, Boss und Pfad auszählen und danach über die Liste im Loop urteilen.
-Konzept 09, „Tankbuster-Marker: Erkennung und Negativliste“.
-
 ### Hilfe der Tanks für andere: Herz des Korunds ab Werk, Intervention, Oblation · N
 Das Herz des Korunds für ein Mitglied der kritischen Klasse läuft nur unter einer Wahl, die ab Werk nicht steht; der
 Paladin hilft nur einem anderen Tank, die drei anderen Tanks jedem Ziel eines Tankbusters; Oblation ist als Hilfe
