@@ -22,6 +22,10 @@ public partial interface IBaseAction : IAction
 	// answers, as it leaves the Swiftcast to the raise (concept 11, "Die Regel", A1610).
 	internal static bool InstantHealOnly { get; set; }
 
+	// Set while the heal abilities are asked for a member in the critical class: one that heals only with its ticks to come
+	// is refused, and the job's heal path goes on to its next (concept 07, "Die Notfallheilung zwischen zwei Zaubern", A1687).
+	internal static bool HealsAtOnceOnly { get; set; }
+
 	// Set while the raise path asks whether a raise goes once Swiftcast runs: what keeps only a cast back - walking, a
 	// knockback, a hit that lands first - does not count, and a needed instant-cast status counts as there (concept 11,
 	// "Im Laufen und vor einer Fläche: gefragt wird die sofortige Wiederbelebung", A1628).

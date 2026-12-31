@@ -239,6 +239,37 @@ internal static partial class ActionTooltip
 	/// </summary>
 	internal static bool OnlyInvestigates(uint actionId) => TextMatches(actionId, Investigates);
 
+	// The ways the texts name a heal over time: "healing over time", "Regen", "Gradually restores". One that also makes the next
+	// heal spell instant ("Changes Adloquium to ...", Seraphism) does more at once than its ticks.
+	private static readonly Regex OverTimeText = new(@"healing over time|\bRegen\b|\bgradually restores\b",
+		RegexOptions.Compiled | RegexOptions.IgnoreCase);
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _onlyOverTime = new();
+
+	/// <summary>
+	/// Whether <paramref name="actionId"/> heals and does so only with its ticks to come: Asylum, Aurora, Whispering Dawn,
+	/// Physis, Aetherpact, Improvisation. A text that opens with "Restores" heals at once, one with a barrier or less damage
+	/// taken protects at once (concept 07, "Die Notfallheilung zwischen zwei Zaubern", A1687). Kept per action once the sheet
+	/// is read; game thread not needed.
+	/// </summary>
+	public static bool HealsOnlyOverTime(uint actionId)
+	{
+		if (_onlyOverTime.TryGetValue(actionId, out var known))
+		{
+			return known;
+		}
+
+		var kind = CareOf(actionId);
+		if (kind != CareKind.Heal)
+		{
+			// None also stands for a sheet not read yet, and is not kept.
+			return false;
+		}
+
+		var text = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English)?.GetRowOrDefault(actionId)?.Description.ToString();
+		return text != null && (_onlyOverTime[actionId] = OverTimeText.IsMatch(text)
+			&& !text.StartsWith("Restores", StringComparison.Ordinal) && !text.Contains("Changes ", StringComparison.Ordinal));
+	}
+
 	private static bool TextMatches(uint actionId, Regex wording)
 	{
 		try

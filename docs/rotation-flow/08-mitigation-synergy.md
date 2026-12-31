@@ -718,9 +718,37 @@ gilt dem laufenden Strom, nicht dem angekündigten Treffer, vor dem gemindert we
 („Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“). Die Minderung eines großen Treffers
 verliert dabei keinen Weg, nur einen Platz: Ein angekündigter Cast läuft in der Regel über mehrere GCDs, also über
 mehrere Einschiebeplätze. **Verdrängt** wird sie nur, wenn die Ankündigung kürzer ist als ein GCD; für diese Lage steht
-die BossModReborn-Vorhersage bereit, die vor dem Cast mindert. Schluss aus Zweigreihenfolge und Castdauer, im Spiel
-nicht beobachtet. Ob ein Treffer je ohne Minderung einschlug, weil der letzte Platz an eine Heilung ging, zeigt keine
-Anzeige; das ist eine benannte Grenze dieses Abschnitts, kein geändertes Verhalten.
+die BossModReborn-Vorhersage bereit, die vor dem Cast mindert. Schluss aus Zweigreihenfolge und Castdauer.
+
+**Eine reine Heilung über Zeit nimmt der Abwehr den Platz nicht** (A1687; Ebene alle, meine Ableitung). Wählt der
+automatische Heilpfad eine Fähigkeit, die nur über Zeit heilt, und ist die Abwehr offen, geht zuerst die Abwehr und die
+Heilung im nächsten Einschub. Hat die Abwehr nichts bereit, geht die Heilung sofort. Grund: Die Minderung hat eine Frist,
+die Heilung über Zeit nicht. Vor dem Treffer bringt sie höchstens die Ticks bis dahin, nach ihm alle übrigen; ein
+Einschub später gewirkt verliert sie höchstens einen Tick. Reine Heilung über Zeit ist, was nach dem englischen Wirktext
+heilt, aber weder sofort noch mit Minderung oder Barriere (`ActionTooltip.HealsOnlyOverTime`): Asylum, Aurora, Whispering
+Dawn, Physis und Physis II, Aetherpact, Improvisation. Seraphism zählt nicht dazu, weil es dem nächsten Heilzauber die
+Wirkzeit nimmt; Kerachole, Sacred Soil und Collective Unconscious zählen nicht dazu, weil sie selbst mindern.
+- *Der Fall (Sigmascape V3.0, 29.12.2026, 14:40:16 bis 14:40:19):* Hauptkanone mit 2,7 s Wirkzeit, ein Mitglied mit einem
+  laufenden DoT bei 57 %. Der erste Einschub ging an Asylum, der zweite an Tetragrammaton, Plenary Indulgence kam 0,05 s
+  vor dem Treffer und zählte nicht mehr. Der Treffer ließ dem Mitglied 1.782 LP, der nächste DoT-Tick nahm 2.561. Asylum
+  hatte bis dahin einen Tick von 1.056 gebracht; Plenary Indulgence hätte 10 % von 16.859 abgezogen, das Mitglied stünde
+  bei rund 900 LP.
+- *Wie oft* (36 Mitschnitte vom Dezember 2026, sein Weißmagier): Asylum ging 70-mal in einen laufenden Cast, der
+  danach mindestens drei Spieler traf; in 14 davon folgte die Minderung erst danach, in 13 noch rechtzeitig, einmal nicht.
+- *Optionen:* (0) Reihenfolge lassen: Der erste Platz geht an die Heilung, die am wenigsten eilt. (A) Heilung über Zeit
+  hinter jede offene Abwehr (gebaut). (B) Jede Heilfähigkeit hinter die Abwehr: Tetragrammaton käme zu spät, wo volle
+  Gesundheit über das Überleben entscheidet. (C) Asylum vor einem Treffer ganz halten: Seine Ticks danach fehlten.
+- *Bilanz:* (A) verliert höchstens einen Tick von 80 bis 130 Potenz je Mitglied und gewinnt die Minderung, wo nur ein Platz
+  bleibt. Wo zwei Plätze bleiben, tauscht sie nur die Reihenfolge. Es überwiegt (A).
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt am Fall. (2) *Option falsch,* weil die Abwehr offen ist, ohne dass ein
+  Treffer eine Frist setzt, etwa in einem Pull mit vielen Gegnern: Dort mindert sie ab sofort, und die Heilung folgt
+  einen Einschub später; der Tausch kostet denselben einen Tick. (3) *Ausgeliefert, und nichts ändert sich:* Ist die
+  Abwehr gestreckt oder in Abklingzeit, wählt sie nichts, und die Heilung geht wie ohne die Regel.
+- *Befehl:* Eine von dir befohlene Flächenheilung geht sofort; die Regel gilt nur der automatischen.
+- *Spur:* „heal over time waits a weave: <Fähigkeit> behind <Abwehr>“.
+
+*Grenze:* Eine sofort wirkende Heilfähigkeit nimmt den ersten Platz weiter vor der Minderung. Bleibt nur ein Platz bis zum
+Treffer, fehlt dann die Minderung; das ist gewollt, weil diese Heilung dort über das Überleben entscheidet.
 
 ## Reaktive Gruppenheilung in eine Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre
 

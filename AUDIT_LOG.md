@@ -45429,6 +45429,27 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
   Betäubung los, ist die Rechnung widerlegt.
 - *Prüfgrad:* Mitschnitte, Rechnung an den vorhandenen Wahlen, Compile, Prüfskripte. Im Spiel nicht beobachtet.
 
+### A1687 · Reine Heilung über Zeit wartet hinter der Abwehr und schiebt im Notfall keinen GCD auf (31.12.2026)
+
+- *Anlass:* Upload vom 31.12.2026; Tod eines Tänzers in Sigmascape V3.0, 29.12.2026, 14:40:19.
+- *Fehlerbild:* Hauptkanone (2,7 s Wirkzeit) auf die Gruppe: Refugium im ersten Einschub, Tetragrammaton im zweiten, Vollkommener Ablass 0,05 s vor dem Treffer und
+  damit ohne Wirkung. 1.782 LP blieben, der nächste DoT-Tick nahm 2.561.
+- *Ursache:* In `Ability()` steht jeder automatische Heilpfad vor der Abwehr, ohne zu fragen, ob die gewählte Heilung bis zum Treffer etwas bringt. Dieselbe Klasse im
+  Notfallzweig (`EmergencyHealAheadOfGcd`): Er schob einen GCD auch für Refugium auf.
+- *Gemessen:* 36 Mitschnitte vom Dezember 2026: 70-mal Refugium in einen laufenden Cast, der danach mindestens drei Spieler traf; in 14 folgte die Minderung erst danach, einmal zu spät.
+  16 Spuren vom 05. bis 31.12.2026: 31 Notfälle, in denen Refugium einen GCD aufschob; in 11 ging Tetragrammaton erst danach.
+- *Behebung:* `ActionTooltip.HealsOnlyOverTime` liest die Art der Heilung aus dem Wirktext. Im Notfall lehnt `CanUse` solche Fähigkeiten ab
+  (`IBaseAction.HealsAtOnceOnly`), und der Heilpfad nimmt die nächste; im gewöhnlichen Einschub geht für ein Mitglied in Klasse 1 zuerst, was sofort wirkt. Sonst wartet
+  eine reine Heilung über Zeit hinter der offenen Abwehr und geht, wenn diese nichts hat. Ein Befehl des Spielers geht wie bisher sofort.
+- *Klasse:* alle Jobs, weil die Einstufung aus dem Text kommt: Asylum, Aurora, Whispering Dawn, Physis, Physis II, Aetherpact, Improvisation. An 59 Wirktexten gegengerechnet.
+- *Bilanz:* höchstens ein Tick Heilung je Fall gegen die ganze Minderung, wo nur ein Einschub bleibt.
+- *Verworfen:* einen GCD im Laufen für einen Heilzauber freihalten (Fall Copperbell Mines, Stufe 20): 373 Sofort-Angriffe im Laufen neben einem Mitglied unter 50 %, nur in 15 folgte ein Heilzauber.
+  Sein Hinweis dazu (keine Spontanheilung auf niedriger Stufe, ein weiterlaufender Tank ist zu weit weg) steht in Konzept 07.
+- *Berichtigt:* Der erste Stand dieses Eintrags im Gespräch nannte 15 statt 14 Fälle.
+- *Vorhersage:* In `DefenseTrace.log` steht „heal over time waits a weave: … behind …“, wo die Abwehr und eine reine Heilung über Zeit zugleich anstehen; keine Zeile „emergency heal ahead of … ->“
+  nennt mehr Refugium oder eine andere reine Heilung über Zeit.
+- *Prüfgrad:* Mitschnitte, Spuren, Wirktexte, Compile, Prüfskripte. Im Spiel nicht beobachtet; keine unabhängige Prüfrunde (für Konzept 07 und 08 sind die Anforderungen unverändert).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

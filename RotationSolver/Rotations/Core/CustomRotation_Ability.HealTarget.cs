@@ -58,7 +58,31 @@ public partial class CustomRotation
 	/// </summary>
 	private bool EmergencyHealAheadOfGcd(IAction nextGCD, out IAction? act)
 	{
+		if (HealAtOnceForCriticalMember(nextGCD, out act, out var reached))
+		{
+			TraceEmergencyHeal(act as IBaseAction, reached!, nextGCD);
+			EmergencyHealAhead = act;
+			return true;
+		}
+
+		foreach (var member in _criticalMembers)
+		{
+			// A531: for the player, what each potion in the bag waits for - the configuration the upload lacks.
+			TraceEmergencyHeal(null, member, nextGCD, member.GameObjectId == Player?.GameObjectId ? DescribeHpPotionsHeld() : null);
+		}
+		return false;
+	}
+
+	/// <summary>
+	/// The heal ability that heals or protects a party member in the critical class the moment it lands, from the job's own
+	/// automatic heal paths. A heal over time alone is refused there (<see cref="IBaseAction.HealsAtOnceOnly"/>): Asylum
+	/// brings 100 potency every three seconds to a member who falls before the next heal lands (concept 07, "Die
+	/// Notfallheilung zwischen zwei Zaubern", A1687). Asked ahead of the GCD that is due, and first in the ordinary weave.
+	/// </summary>
+	private bool HealAtOnceForCriticalMember(IAction nextGCD, out IAction? act, out IBattleChara? reached)
+	{
 		act = null;
+		reached = null;
 		if (CollectCriticalMembers() == 0)
 		{
 			return false;
@@ -66,15 +90,13 @@ public partial class CustomRotation
 
 		IBaseAction.TargetOverride = TargetType.Heal;
 		IBaseAction.HealPathRunning = true;
+		IBaseAction.HealsAtOnceOnly = true;
 		try
 		{
 			// The area heal first, as in the heal path; one that misses the member leaves the single heal its turn.
-			if ((AutoHealAreaAbility(nextGCD, out act) && act is IBaseAction area && ReachedCriticalMember(area) is { } byArea
-					&& TraceEmergencyHeal(area, byArea, nextGCD))
-				|| (AutoHealSingleAbility(nextGCD, out act) && act is IBaseAction single && ReachedCriticalMember(single) is { } bySingle
-					&& TraceEmergencyHeal(single, bySingle, nextGCD)))
+			if ((AutoHealAreaAbility(nextGCD, out act) && act is IBaseAction area && (reached = ReachedCriticalMember(area)) != null)
+				|| (AutoHealSingleAbility(nextGCD, out act) && act is IBaseAction single && (reached = ReachedCriticalMember(single)) != null))
 			{
-				EmergencyHealAhead = act;
 				return true;
 			}
 		}
@@ -83,15 +105,42 @@ public partial class CustomRotation
 			IBaseAction.TargetOverride = null;
 			IBaseAction.HealPathRunning = false;
 			IBaseAction.AutoHealCheck = false;
+			IBaseAction.HealsAtOnceOnly = false;
 		}
 
 		act = null;
-		foreach (var member in _criticalMembers)
-		{
-			// A531: for the player, what each potion in the bag waits for - the configuration the upload lacks.
-			TraceEmergencyHeal(null, member, nextGCD, member.GameObjectId == Player?.GameObjectId ? DescribeHpPotionsHeld() : null);
-		}
 		return false;
+	}
+
+	private static (uint Heal, uint Defence) _healWaitTraced;
+	private static DateTime _healWaitTracedAt;
+
+	/// <summary>
+	/// Whether <paramref name="act"/>, chosen by an automatic heal path, heals only over time and waits a weave for the open
+	/// defence: the mitigation has a deadline, the heal over time has none (concept 08, "Heilung vor dem angekündigten
+	/// Treffer", A1687). <see cref="Ability"/> returns it once the defence has nothing.
+	/// </summary>
+	private static bool WaitsBehindDefence(IAction? act)
+		=> (DataCenter.MergedStatus & (AutoStatus.DefenseArea | AutoStatus.DefenseSingle)) != 0
+			&& act is IBaseAction heal && ActionTooltip.HealsOnlyOverTime(heal.AdjustedID);
+
+	/// <summary>Traces, once per pair and GCD, that <paramref name="defence"/> took the weave of <paramref name="heal"/>.</summary>
+	private static void TraceHealBehindDefence(IAction? heal, IAction? defence)
+	{
+		if (heal == null || defence == null)
+		{
+			return;
+		}
+
+		var now = DateTime.UtcNow;
+		if (_healWaitTraced == (heal.ID, defence.ID) && (now - _healWaitTracedAt).TotalSeconds < DataCenter.DefaultGCDTotal)
+		{
+			return;
+		}
+
+		_healWaitTraced = (heal.ID, defence.ID);
+		_healWaitTracedAt = now;
+		DefenseTrace.Line($"heal over time waits a weave: {heal.Name} #{heal.ID} behind {defence.Name} #{defence.ID}");
 	}
 
 	/// <summary>

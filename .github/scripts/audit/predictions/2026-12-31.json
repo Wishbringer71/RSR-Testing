@@ -82,5 +82,19 @@
   "kind": "each",
   "situation": "stop a cast -> Sanct",
   "match": "needs (?:3[.,][2-9]|[4-9][.,]\\d|\\d\\d[.,]\\d) s"
+ },
+ {
+  "id": "heal-over-time-waits-behind-the-defence",
+  "archive": "A1687",
+  "kind": "present",
+  "situation": "area defence -> ",
+  "match": "heal over time waits a weave: .+ #\\d+ behind .+ #\\d+"
+ },
+ {
+  "id": "no-heal-over-time-as-emergency-heal",
+  "archive": "A1687",
+  "kind": "absent",
+  "situation": "emergency heal ahead of .+ -> ",
+  "match": "emergency heal ahead of .+ -> .+ #(?:3569|16151|16537|16014|24288|24302|7437) "
  }
 ]

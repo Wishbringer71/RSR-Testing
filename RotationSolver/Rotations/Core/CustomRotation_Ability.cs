@@ -247,9 +247,26 @@ public partial class CustomRotation
 			IBaseAction.ShouldEndSpecial = false;
 		}
 
-		if (AutoHealAreaAbility(nextGCD, out act))
+		// For a member in the critical class first what heals or protects at once, then the heal path as it stands (A1687).
+		if (HealAtOnceForCriticalMember(nextGCD, out act, out _))
 		{
 			return true;
+		}
+
+		IBaseAction.TargetOverride = TargetType.Heal;
+		IBaseAction.HealPathRunning = true;
+
+		// A heal over time alone waits for the open defence and goes behind it when that has nothing (concept 08, A1687).
+		IAction? waitingHeal = null;
+		if (AutoHealAreaAbility(nextGCD, out act))
+		{
+			if (!WaitsBehindDefence(act))
+			{
+				return true;
+			}
+
+			waitingHeal = act;
+			IBaseAction.AutoHealCheck = false;
 		}
 
 		if (DataCenter.CommandStatus.HasFlag(AutoStatus.HealSingleAbility))
@@ -271,9 +288,15 @@ public partial class CustomRotation
 			IBaseAction.ShouldEndSpecial = false;
 		}
 
-		if (AutoHealSingleAbility(nextGCD, out act))
+		if (waitingHeal == null && AutoHealSingleAbility(nextGCD, out act))
 		{
-			return true;
+			if (!WaitsBehindDefence(act))
+			{
+				return true;
+			}
+
+			waitingHeal = act;
+			IBaseAction.AutoHealCheck = false;
 		}
 
 		IBaseAction.TargetOverride = null;
@@ -347,6 +370,7 @@ public partial class CustomRotation
 				IBaseAction.SelfProtectionHitsMe = null;
 				IBaseAction.AreaDefenceRunning = false;
 				DefenseTrace.Decision("area defence (duty)", act);
+				TraceHealBehindDefence(waitingHeal, act);
 				return true;
 			}
 			// A damage dealer's single-target defence protects only himself, so under the area flag -
@@ -357,6 +381,7 @@ public partial class CustomRotation
 				IBaseAction.SelfProtectionHitsMe = null;
 				IBaseAction.AreaDefenceRunning = false;
 				DefenseTrace.Decision("area defence", act);
+				TraceHealBehindDefence(waitingHeal, act);
 				return true;
 			}
 			DefenseTrace.NothingChosen("area defence");
@@ -383,6 +408,7 @@ public partial class CustomRotation
 				{
 					IBaseAction.SelfProtectionHitsMe = null;
 					DefenseTrace.Decision("single defence (duty)", act);
+					TraceHealBehindDefence(waitingHeal, act);
 					return true;
 				}
 				if (DefenseSingleAbility(nextGCD, out act)
@@ -394,6 +420,7 @@ public partial class CustomRotation
 				{
 					IBaseAction.SelfProtectionHitsMe = null;
 					DefenseTrace.Decision("single defence", act);
+					TraceHealBehindDefence(waitingHeal, act);
 					return true;
 				}
 			}
@@ -407,6 +434,12 @@ public partial class CustomRotation
 		IBaseAction.ShouldEndSpecial = false;
 
 		IBaseAction.TargetOverride = null;
+
+		if (waitingHeal != null)
+		{
+			act = waitingHeal;
+			return true;
+		}
 
 		if (DataCenter.CommandStatus.HasFlag(AutoStatus.MoveForward))
 		{

@@ -294,6 +294,12 @@ public partial class BaseAction : IBaseAction
 			return ActionTracer.Reject(this, "SpendsTheSwiftcastKeptForTheRaise");
 		}
 
+		// A1687 (concept 07): for a member who falls before a heal lands, no heal over time alone.
+		if (IBaseAction.HealsAtOnceOnly && ActionTooltip.HealsOnlyOverTime(AdjustedID))
+		{
+			return ActionTracer.Reject(this, "HealsOnlyOverTime");
+		}
+
 		// A defence that protects only the player is spent only on a hit that reaches him. "Only the
 		// player" is read from the game data and the target: it lands on him and has no effect radius -
 		// Rampart, Damnation, Arm's Length, a barrier aimed at himself - while Reprisal, Shake It Off or

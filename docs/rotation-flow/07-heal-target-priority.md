@@ -1283,6 +1283,20 @@ nicht vorgezogen. Andere Fähigkeiten – Angriff, Unterbrechung, Abwehr – ble
 Heilung schreibt eine Zeile ins `DefenseTrace.log`; steht ein Mitglied in Klasse 1 und geht keine Heilfähigkeit für es,
 einmal je Mitglied und GCD eine Zeile mit diesem Befund.
 
+*Im Notfall zählt, was sofort wirkt* (A1687; Ebene alle, meine Ableitung). Eine Fähigkeit, die nur über Zeit heilt –
+Asylum, Whispering Dawn, Physis, Aurora –, schiebt keinen GCD auf und bricht keinen Angriffszauber ab; `CanUse` lehnt sie
+in diesem Durchgang ab (`IBaseAction.HealsAtOnceOnly`), und der Heilpfad des Jobs fragt seine nächste Fähigkeit. Dieselbe
+Frage geht im gewöhnlichen Einschub voran: Steht ein Mitglied in Klasse 1, kommt zuerst, was es sofort heilt oder schützt,
+und erst danach der Heilpfad ohne diese Vorgabe. Grund: Klasse 1 heißt, dass das Mitglied fällt, bevor eine jetzt begonnene
+GCD-Heilung landet; Asylum heilt je Tick 100 Potenz alle 3 s, Tetragrammaton 700 sofort.
+- *Gemessen* (16 Spuren vom 05. bis 31.12.2026): Asylum schob in 31 verschiedenen Notfällen einen GCD auf. In 11 davon ging
+  Tetragrammaton erst danach, in 9 um 0,6 bis 0,8 s später; in 16 folgte keine andere Notfallfähigkeit, dort kam nur die
+  GCD-Heilung um eine Ausführungssperre später.
+- *Option verworfen:* Asylum im Notfall als letzte Wahl zulassen, wo nichts Sofortiges bereit ist. Es verzögerte dann genau
+  die GCD-Heilung, die das Mitglied trägt: 0,6 s einer Cure II sind rund 190 Potenz, Asylum bringt sie erst nach 6 s wieder ein.
+- *Preis:* In einer Kette aus Zaubern mit 2,0 s Wirkzeit bleibt kein Einschub, und Asylum wartet bis zu ihrem Ende. Unter 6 s
+  Kette ist das ein Gewinn, darüber fehlen dem Mitglied rund 33 Potenz je Sekunde gegen 320 der Kette.
+
 *Benediktion bleibt der absolute Notfall* (seine Worte, 02.11.2026:
 „benediktion soll ja erst als absoluter notfall gelten“ – seine Vorgabe in
 „Das Mittel richtet sich nach der Gefahr, nicht nach dem Gesundheitsstand“, nicht eine neue Linie). Die Regel macht sie
@@ -1522,6 +1536,18 @@ Mitglied (Reichweite, Bewegung) – dann gilt der Heilpfad ohne Vorgabe, und die
 *Vorhersage (A929):* Steht ein Mitglied in der kritischen Klasse, folgt eine Zeile „critical heal GCD -> … on <dieses
 Mitglied>“ oder keine; nie zwei Regen hintereinander auf andere, solange eine Heilung dieses Mitglied erreichen kann
 (nicht in Bewegung, in Reichweite, MP genug).
+
+**Im Laufen, auf niedriger Stufe: kein GCD wird für die Heilung freigehalten** (A1687). Sein Hinweis (31.12.2026): In
+Dungeons niedriger Stufe gibt es keine Spontanheilung, Heilung braucht Zeit; rennt der Tank weiter, ist er meist zu weit
+weg, wenn der Heiler stehen bleibt, und manche Lage entsteht durch die Spielweise anderer. Der Fall dazu: Copperbell Mines,
+Stufe 20, 28.12.2026 – der Tank zog weiter und fiel in 8 s von 65 % auf null; der Weißmagier lief hinterher, gab einen GCD
+an Aero und begann Cure 2,5 s später.
+- *Geprüft:* den GCD leer zu lassen, solange ein Mitglied in Klasse 1 steht, nur ein Heilzauber mit Wirkzeit es erreicht und
+  der Heiler läuft, damit die Heilung mit dem Stehenbleiben beginnt.
+- *Gemessen* (36 Mitschnitte vom Dezember 2026, sein Weißmagier): 373 Sofort-Angriffe im Laufen, während ein Mitglied unter 50 % stand. In 15
+  folgte ein Heilzauber, dreimal fiel das Mitglied trotzdem. In den übrigen lief er weiter, heilte sofort wirkend, oder
+  die Heilung war nicht mehr nötig.
+- *Verworfen:* Das Halten kostete rund 25 GCDs je Heilung, die es um höchstens einen GCD vorzöge.
 
 ### Die Fläche statt der Einzelheilung, wo sie mehr heilt
 
