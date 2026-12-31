@@ -46,13 +46,6 @@ Ort: `HealAheadOfDamage`, Gründe der Vorausschau, Vorlauf.
 Nächster Schritt: je Punkt im Loop Text oder Regel angleichen; die Linie für abweichende Schwellen durchspielen.
 Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
 
-### HP-Trank vor jedem Tankbuster · N
-Mit „Use HP potions“ an trinkt der Notfallzweig vor jedem Tankbuster, der den Spieler erreicht, sobald die Heilmenge
-fehlt, gleich wie groß der Treffer ist; der Trank sperrt Tinktur und Phönixfeder für seine Abklingzeit.
-Ort: `CustomRotation.UseHpPotion`, Notfallzweig.
-Nächster Schritt: Bedingung an den gemessenen Tankbuster im Loop prüfen, Bilanz mit der Sperre rechnen.
-Konzept 08, „HP-Trank im Notfall“.
-
 ### Trefferserie zählt nur mit Treffer auf den Heiler · N
 Eine Serie, die die Gruppe trifft und den Heiler nicht, lernt RSR nicht; Makrokosmos, Panhaima und Seraphenlehre bleiben
 dort liegen, obwohl sie den Treffer auf den Heiler nicht brauchen.

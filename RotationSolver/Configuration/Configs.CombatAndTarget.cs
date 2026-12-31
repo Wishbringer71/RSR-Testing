@@ -281,6 +281,7 @@ internal partial class Configs
 	[ConditionBool, UI("Use HP potions",
 	Description = "In a fight: HP potions, tinctures, MP potions and Phoenix Down share one recast. An HP potion blocks "
 		+ "the next tincture for its recast; a tincture drunk in a burst blocks HP potions for 5 minutes.\n"
+		+ "Before a tankbuster on you that would leave you about to fall, or whose size is not known, one goes above the threshold too.\n"
 		+ "Enable individual potions in Actions > Items.",
 	Filter = AutoItemUsage, Section = 1, PvPFilter = JobFilterType.NoJob)]
 	private static readonly bool _useHpPotions = false;

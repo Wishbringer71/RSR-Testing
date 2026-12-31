@@ -290,6 +290,26 @@ public partial class CustomRotation
 		return null;
 	}
 
+	/// <summary>
+	/// Whether a tankbuster on its way to the player calls for a potion above the potion's own threshold (concept 08,
+	/// "HP-Trank im Notfall", A1664): one the tankbuster table measured only when it would leave the player in the critical
+	/// class; one it cannot rate - never measured, predicted by BossModReborn, or on a player who is no tank - always.
+	/// </summary>
+	/// <remarks>
+	/// The potion heals a quarter of the maximum HP at best and blocks every other medicine and Phoenix Down for its recast;
+	/// the median of 188 measured tankbusters takes 33 %, which a healer restores.
+	/// </remarks>
+	private static bool TankbusterCallsForPotion()
+	{
+		if (!DataCenter.IsHostileCastingTankBusterAtMe && !DataCenter.BMRTankbusterReachesPlayer)
+		{
+			return false;
+		}
+
+		return Player is not { } player || !DataCenter.AimedTankbusterLeaves(player, out _, out _, out var left)
+			|| left <= HealthForDyingTanks;
+	}
+
 	/// <summary>Whether an HP potion would still be on its recast when the tincture's burst begins; not while that is not known.</summary>
 	private static bool CostsTheTincture(BaseItem potion, float? tinctureDue)
 		=> tinctureDue is { } due && !float.IsNaN(due) && potion.RecastSeconds > due;

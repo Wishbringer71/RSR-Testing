@@ -45097,6 +45097,16 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* Die Zeile „second press of the bell waits“ steht in `DefenseTrace.log` nur, wenn danach derselbe Angriff wieder trifft oder binnen des Serienabstands der Druck folgt.
 *Prüfgrad:* Mitschnitte, statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
 
+### A1664 · HP-Trank vor einem Tankbuster nur bei Gefahr (31.12.2026)
+
+*Lage:* Mit „Use HP potions“ an ließ der Notfallzweig bei jedem Tankbuster auf den Spieler die HP-Schwelle fallen; es genügte, dass die Heilmenge des Tranks fehlte. Ein Tank bei 70 % trank vor einem Treffer, der ihn bei 37 % ließ, und sperrte Tinktur, weitere Tränke und Phönixfeder für 75 s.
+*Regel:* `TankbusterCallsForPotion`: Ist der Treffer gemessen, geht der Trank über der Schwelle nur, wenn er den Tank in die kritische Klasse brächte (`AimedTankbusterLeaves` ≤ `HealthForDyingTanks`). Ungemessen, von BossModReborn vorhergesagt oder auf jemanden, der kein Tank ist: wie zuvor.
+*Unverändert:* Unter der eigenen Schwelle trinkt RSR weiter ohne Rücksicht auf Phönixfeder und Tinktur, sobald ein Tankbuster auf dem Weg ist.
+*Zahlen:* 188 gemessene Tankbuster, Median 33 %, 90. Perzentil 68 %, vier ab 85 %.
+*Verworfen:* den Zweig streichen (nimmt dem Tank vor dem schweren Treffer eine Heilung, die sonst niemand mehr einschiebt); fragen, ob der Trank ihn sicher rettet (der Messwert ist ein Höchstwert, der Preis eines Irrtums der Tod).
+*Vorhersage:* Eine Trankzeile mit dem Notfallzweig steht in `DefenseTrace.log` bei einem gemessenen Tankbuster nur mit einem Rest von höchstens 15 %.
+*Prüfgrad:* Rechnung, statisch, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -965,7 +965,18 @@ Ein HP-Trank geht unter seiner eigenen HP-Schwelle aus (`CustomRotation.UseHpPot
 Schwelle fallen und behält nur die Prüfung, dass genug HP fehlen, damit der Trank nicht verpufft. Er gilt für einen
 Tankbuster, der den Spieler erreicht: ein Tankbuster-Cast auf ihn, oder ein von BossModReborn vorhergesagter, dessen
 Maske ihn nennt; ohne Maske für einen Tank oder ohne lebenden Tank in der Gruppe
-(`DataCenter.BMRTankbusterReachesPlayer`, dieselbe Regel wie die Einzelabwehr, A220). Grund (A284): Fragte der
+(`DataCenter.BMRTankbusterReachesPlayer`, dieselbe Regel wie die Einzelabwehr, A220).
+
+**Ist der Tankbuster gemessen, gilt der Notfallzweig nur, wenn er den Tank in die kritische Klasse brächte** (`CustomRotation.TankbusterCallsForPotion`, A1664): Es zählt, was der höchste gemessene Treffer unter der Minderung und
+Barriere lässt, die beim Einschlag stehen (`DataCenter.AimedTankbusterLeaves`), gegen „Use invulnerability below this HP“. Sonst wartet der Trank auf seine eigene Schwelle. Ein ungemessener Treffer, ein von BossModReborn
+vorhergesagter und einer auf jemanden, der kein Tank ist, öffnen den Zweig weiter ohne diese Frage.
+- *Im Kampf:* Der mittlere von 188 gemessenen Tankbustern nimmt 33 %. Ein Tank bei 70 % steht danach bei 37 %, und sein Heiler füllt ihn; ein Trank davor heilte höchstens 25 % und sperrte jeden weiteren Trank, die Tinktur und Phönixfeder für
+  75 s. Dieselbe Lage vor einem Treffer von 68 % (jeder zehnte nimmt so viel) endet bei 2 %: Dort geht der Trank.
+- *Gegenthese – der Heiler ist beschäftigt oder tot:* Dann fällt der Tank nach dem Treffer unter die Schwelle des Tranks (Voreinstellung 50 %), und der Trank ist noch bereit. Ohne lebenden Heiler liest die Schwelle zusätzlich die
+  Gesundheit des nächsten Einschubs (Konzept 03, „Die Schwelle nach der Vorhersage, wo kein Heiler lebt“).
+- *Gegenthese – der Messwert ist zu klein:* Er ist der höchste je gesehene; ein größerer Treffer hebt ihn sofort. Die Linie liegt bei 15 % statt bei null.
+
+Der Treffer muss den Spieler erreichen (A284): Fragte der
 BossModReborn-Teil nur, ob ein Tankbuster kommt, tränke ein Weißmagier bei 60 % für einen Tankbuster auf den Tank — 40 %
 fehlen, der Ultratrank heilt in hoher Qualität 25 %, höchstens 39 500 LP, die Prüfung auf fehlende HP ist erfüllt. `DefenseTrace.log` schreibt jeden gewählten
 Trank mit dem Zweig, der ihn freigab, und den HP.

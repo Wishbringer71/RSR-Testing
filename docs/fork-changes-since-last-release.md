@@ -114,6 +114,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   and took the first weave from the mitigation. It now heals first only where full health keeps the member out of danger or alive.
 - **The second press of Liturgy of the Bell waits for the rest of a series.** Pressed between two hits, the bell gave 200 per stack instead of the 400 each
   further hit would have healed. It still goes at once when a member is about to fall.
+- **An HP potion no longer goes before every tankbuster.** With "Use HP potions" on, a tank drank before any tankbuster once enough HP was missing, and blocked his next tincture.
+  A measured tankbuster now calls for one only if it would leave him about to fall.
 - **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there
   loses stacks for good. In a fight Druochole now goes out as soon as three stand: on the most hurt member, or on yourself while
   you are short of MP. Before an announced area attack it waits until the hit has landed.
