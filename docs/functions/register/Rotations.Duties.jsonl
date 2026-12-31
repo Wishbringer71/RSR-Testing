@@ -110,7 +110,7 @@
 {"k":"DutyRotation.ModifyPredictPvE(ref ActionSetting)","c":"23615577a0b6","t":"802f9507f44d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DutyRotation.ModifyQuickstepPvE(ref ActionSetting)","c":"ae9609a8453c","t":"cd7fc9dedb97","x":"Modifies the settings for Quickstep.","why":"The text names Sundering Spellblade, the function sets Quickstep, RotationSolver/Rotations/Duties/PhantomRotation.cs:998","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DutyRotation.ModifyRagePvE(ref ActionSetting)","c":"e242f3448826","t":"2943adc8c2d8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DutyRotation.ModifyRecuperationPvE(ref ActionSetting)","c":"9196eae30919","t":"ccb58273de87","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DutyRotation.ModifyRecuperationPvE(ref ActionSetting)","c":"b1c6a9ba27df","t":"5ac3e37b6fa4","w":"-","s":"2026-12-31T19:16Z","v":[]}
 {"k":"DutyRotation.ModifyRevivePvE(ref ActionSetting)","c":"b260f5dd5546","t":"150edad5a8c4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DutyRotation.ModifyRingingRespitePvE(ref ActionSetting)","c":"c4f1787ef6b1","t":"5ac8d3e3802b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DutyRotation.ModifyRomeosBalladPvE(ref ActionSetting)","c":"3726b7be31a5","t":"f1d27d197b30","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
@@ -152,6 +152,7 @@
 {"k":"DutyRotation.ProvokeGCD(out IAction?)","c":"6b1331aec98d","x":"Offers a duty GCD that takes an enemy's attention, asked before the job's own while provoking is due. Returns false here, for a duty's rotation to override.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DutyRotation.QuestBattleActionIds","c":"b871491ca17e","t":"ab15d5d5f4b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DutyRotation.RaiseGCD(out IAction?)","c":"d81a3a834ece","x":"Offers a duty GCD that raises a fallen player, asked before the job's own raise. Returns false here, for a duty's rotation to override.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"DutyRotation.RecuperationCleanses(IBattleChara)","c":"27eadd83bffb","t":"e6bdfc7b7e29","w":"-","s":"2026-12-31T19:15Z","v":[]}
 {"k":"DutyRotation.RefreshPhantomLevels()","c":"9a844f4c2fcf","x":"Reads the active phantom job and its level from the player's own statuses, at most about once per frame. Outside the Occult Crescent all levels become 0 and the job None.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DutyRotation.SpeedAbility(IAction, out IAction?)","c":"acb84beb7dde","x":"Offers a duty ability that speeds up movement, asked before the job's own. Returns false here, for a duty's rotation to override.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"EmanationDefault.DisplayDutyStatus()","c":"3771beb280f8","x":"Draws as text whether the two Vril actions are on a slot and how many charges they have.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

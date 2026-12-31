@@ -29,8 +29,8 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// True in combat when a mechanic may need the player to walk: a head marker on him whose hit has not come; any
-	/// marker but a tankbuster's still queued on the party, his own included; or a harmful status on him that runs out
-	/// within the window in seconds. reason names which.
+	/// marker but a tankbuster's still queued on another party member; or a harmful status on him that runs out within
+	/// the window in seconds. reason names which.
 	/// </summary>
 	internal static bool MechanicNeedsFeet(float window, out string reason)
 	{
@@ -54,7 +54,7 @@ internal static partial class DataCenter
 
 		foreach (var vfx in VfxDataQueue)
 		{
-			if (!string.IsNullOrEmpty(vfx.Path) && !IsTankbusterMarkerPath(vfx.Path) && IsOwnPartyMarker(vfx.ObjectId))
+			if (!string.IsNullOrEmpty(vfx.Path) && !IsTankbusterMarkerPath(vfx.Path) && vfx.ObjectId != player.GameObjectId && IsOwnPartyMarker(vfx.ObjectId))
 			{
 				reason = "a marker stands on the party";
 				return true;

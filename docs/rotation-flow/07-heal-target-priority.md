@@ -158,7 +158,8 @@ kein Heil-GCD mehr erreicht, Gesundheit fehlt.
   (`HealthForDyingTanks`) – dieselbe Grundlage wie die Heilung vor dem Treffer (Konzept 08,
   „Heilung vor dem angekündigten Treffer“): Wer nach dem Treffer bei wenigen Prozent steht, fällt am nächsten Tick.
   Erwarteter Anteil: bei einem gelisteten Flächenzauber, der ihn erreicht, der Wert der Flächentabelle unter der
-  Minderung, die dann steht (`AreaShareNow`); bei einem Zauber auf ihn der Wert der Tankbuster- oder Zieltreffertabelle
+  Minderung, die dann steht (`AreaShareNow`); bei einem Zauber auf ihn der Wert der Tankbuster- oder Zieltreffertabelle, ebenso
+  unter der Minderung, die beim Einschlag noch steht
   (`TankbusterTable.PredictedShare`, `PredictedAimedShare`); bei einem Flächenschaden aus BossModReborn der gemessene
   angekündigte Anteil (`AnnouncedAreaShare`; nicht ein zweites Mal, wenn derselbe Zauber schon auf dem Schirm gezählt
   ist). Ohne Treffer kein Fehlbetrag aus Treffern: Wer nur durch den eigenen frühen Angriff tief steht, bekommt Heilung
@@ -2371,6 +2372,10 @@ Abbruch führte das Spiel aber nur einmal aus.
 
 
 
+**Wer reinigt:** jeder Job mit einer Reinigung (`DataCenter.CanCleanse`, A1694): die Heiler, der Druide, der Barde, der Blaumagier, der
+Beastmaster und in Kreszentia jeder Job als Phantom-Orakel. RSR sucht nur für sie ein Ziel; fehlt ein Job in der Aufzählung, geht seine
+Reinigung nie.
+
 **Wen es betrifft:** die Heiler (Weißmagier, Gelehrter, Astrologe, Weiser) und der Druide als Klasse vor dem Weißmagier:
 Ihre Reinigung Esuna ist ein GCD und kostet 400 MP, sie steht also gegen eine Heilung und gegen deren Mana. Der Barde
 reinigt mit Warden's Paean, einer Fähigkeit ohne Mana, die keinem GCD den Platz nimmt; für ihn gelten die Gründe dieses
@@ -2379,7 +2384,16 @@ Abschnitts nicht, nur die Dringlichkeit eines Zustands, der innerhalb von zwei G
 Nähe heilt (50 Potenz, 300 unter Aetheric Mimicry: Healer) und bei jedem einen schädlichen Effekt entfernt (xivapi v2,
 Action 18318, 17.12.2026). Ohne Aetheric Mimicry: Healer gelten für ihn die Gründe dieses Abschnitts wie für die Heiler,
 weil 50 Potenz keine Heilung ersetzen; mit ihr ist Exuviation eine Gruppenheilung, die nebenbei reinigt, und steht unter
-den Heilregeln.
+den Heilregeln. Exuviation wirkt um ihn, 6 Yalm weit: RSR wirkt sie als Reinigung nur, wenn das Mitglied, dem sie gilt, darin steht –
+sonst liefe sie ins Leere und begänne danach von vorn.
+
+*Beastmaster:* Scouring Ash (44903) ist eine Fähigkeit auf ein Mitglied in 30 Yalm, unter Ash Kinship; nimmt sie einen Zustand, heilt sie
+10 % und bringt 100 TP (xivapi v2, 31.12.2026). Sie kostet keinen GCD und keine Heilung; für sie gilt dasselbe wie für den Barden.
+
+*Phantom-Orakel:* Recuperation (41641) reinigt nicht sofort. Sie legt 20 s einen Status auf ein Mitglied, und erst sein Ende nimmt ihm und
+den Umstehenden je einen Zustand; fehlt dann einer, wartet sie noch 3 s auf einen. Sie teilt ihre Abklingzeit von 30 s mit Phantom Doom
+(xivapi v2, 31.12.2026). RSR gibt sie deshalb nur, wenn ein Zustand des Ziels länger läuft als ihre 20 s und der eigene Job nicht selbst
+reinigt: Ein Heiler nähme denselben Zustand mit dem nächsten GCD, und die Recuperation liefe leer. *Preis:* ein Phantom Doom später.
 
 **Fremde Reinigung zählt (A1644).** Esuna hat keine Wirkzeit (xivapi v2, Action 7568, 31.12.2026: 0; in 29 Mitschnitten vom 01.–24.12.2026 kein
 Wirkbeginn auf 284 Einsätze); ein Wirkbalken kündigt die fremde also nicht an. Zwischen ihrem Effekt und dem Verschwinden des Zustands vergeht aber

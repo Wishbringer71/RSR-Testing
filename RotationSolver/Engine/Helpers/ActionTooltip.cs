@@ -122,7 +122,8 @@ internal static partial class ActionTooltip
 	/// <summary>
 	/// A834: whether the effect text of <paramref name="actionId"/> also heals the party - Assize, Macrocosmos, Pneuma -, kept
 	/// per action. A heal of the player alone or of the Kardion target (Holy Circle, Dyskrasia, Abyssal Drain) is a side
-	/// effect of an attack and does not count. Game thread. False when the sheet has no row.
+	/// effect of an attack and does not count. Game thread. False when the sheet has no row; a sheet that cannot be read
+	/// answers no for this call only.
 	/// </summary>
 	public static bool HealsToo(uint actionId)
 	{
@@ -138,7 +139,7 @@ internal static partial class ActionTooltip
 		}
 		catch (Exception)
 		{
-			heals = false;
+			return false;
 		}
 
 		_healsToo[actionId] = heals;

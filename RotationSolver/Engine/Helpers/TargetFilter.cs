@@ -181,7 +181,7 @@ public static class TargetFilter
 	}
 
 	/// <summary>
-	/// Get the specific roles members.
+	/// The members of the given roles; a blue mage counts in the role of his Aetheric Mimicry (<see cref="IsJobCategory"/>).
 	/// </summary>
 	/// <param name="objects">The list of objects.</param>
 	/// <param name="roles">The roles to filter by.</param>
@@ -193,25 +193,17 @@ public static class TargetFilter
 			return [];
 		}
 
-		var map = GetRoleMap();
-		HashSet<byte> validJobs = [];
-		foreach (var role in roles)
-		{
-			if (map.TryGetValue(role, out var set) && set != null)
-			{
-				foreach (var j in set)
-				{
-					validJobs.Add(j);
-				}
-			}
-		}
-
+		// Through the one question for a role, so a blue mage counts in the role of his Aetheric Mimicry here too (A1694).
 		List<IBattleChara> result = [];
 		foreach (var obj in objects)
 		{
-			if (obj != null && obj.IsJobs(validJobs))
+			foreach (var role in roles)
 			{
-				result.Add(obj);
+				if (obj != null && obj.IsJobCategory(role))
+				{
+					result.Add(obj);
+					break;
+				}
 			}
 		}
 
@@ -219,19 +211,13 @@ public static class TargetFilter
 	}
 
 	/// <summary>
-	/// Is the target the role.
+	/// Is the player the role; a blue mage counts in the role of his Aetheric Mimicry (<see cref="IsJobCategory"/>).
 	/// </summary>
 	/// <param name="role">The role to check.</param>
 	/// <returns>True if the object is of the specified role, otherwise false.</returns>
 	public static bool PlayerJobCategory(JobRole role)
 	{
-		if (ECommons.GameHelpers.Player.Object == null)
-		{
-			return false;
-		}
-
-		var map = GetRoleMap();
-		return map.TryGetValue(role, out var set) && PlayerIsJobs(set);
+		return ECommons.GameHelpers.Player.Object is { } player && player.IsJobCategory(role);
 	}
 
 	/// <summary>
@@ -304,20 +290,6 @@ public static class TargetFilter
 			{
 				return true;
 			}
-		}
-		return false;
-	}
-
-	private static bool PlayerIsJobs(HashSet<byte> validJobs)
-	{
-		if (ECommons.GameHelpers.Player.Object == null || validJobs == null)
-		{
-			return false;
-		}
-
-		if (ECommons.GameHelpers.Player.Object is IBattleChara b && validJobs != null)
-		{
-			return validJobs.TryGetValue(b.JobInParty(), out _);
 		}
 		return false;
 	}

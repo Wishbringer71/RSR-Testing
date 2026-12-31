@@ -171,7 +171,7 @@ The target info (**verlässlich**)
 | BarredByAoEOff | True while "AoE usage" is Off and this is an attack that does not also heal the party (Assize, Macrocosmos, Pneuma do; they go where they hit no enemy not fighting yet). | beschrieben |
 | CanUseTo(IBattleChara) | Asks the game whether the action can be used on a figure, a few listed actions excepted. An enemy must also be on the hostile lists and not turn this attack back; an ally must be in sight. | beschrieben |
 | CheckMovementSafety(Vector3, IBattleChara?) | Checks whether a movement action may land where it would. A refusal is recorded with its reason for the diagnostics and the trace; false without a player. | beschrieben |
-| CheckResistance(IBattleChara, float) | False when the target would ignore the attack: Blue Mage immunities and level rules, Guard in PvP, magic or physical resistance, or a field against ranged attacks (from 20 yalms). | beschrieben |
+| CheckResistance(IBattleChara, float) | False when the target would ignore the attack: Blue Mage immunities and level rules, Guard in PvP, magic or physical resistance by the action's attack kinds, or a field against ranged attacks (from 20 yalms). | beschrieben |
 | CheckStatus(IBattleChara, bool, bool) | Checks the target's statuses: one the action needs must last until it goes off, and one it applies must be missing or due for renewal, with room below the status cap. Also false when the action would bring the target nothing. | beschrieben |
 | CheckTimeToKill(IBattleChara, float) | Checks whether an enemy is expected to live at least the given seconds. True for friendly actions, without a threshold or an estimate, and when no fight follows this enemy. | beschrieben |
 | CompareHitboxThenHp(IBattleChara, IBattleChara, bool, bool) | Compares two figures by hitbox radius, smaller or larger first, and between equal ones by current HP, lower or higher first. | beschrieben |
@@ -203,7 +203,7 @@ The target info (**verlässlich**)
 | GetAffectsTarget(IBattleChara, IEnumerable\<IBattleChara\>) | Returns the figures the action would hit when used on the given target, by its shape. | beschrieben |
 | GetAffectsVector(Vector3?, IEnumerable\<IBattleChara\>) | Returns the figures whose hitbox lies within the action's effect range around a point; none for a null point. | beschrieben |
 | GetCanAffects(bool, bool, TargetType, TargetType) | Retrieves a list of battle characters that can be affected based on the specified criteria. A List{IBattleChara} containing the valid targets. | 1× bestätigt |
-| GetCanTarget(IBattleChara, IBattleChara) | Checks whether the action used on one target also reaches another figure, by the sheet's circle, cone, line or ring and hitbox sizes. | beschrieben |
+| GetCanTarget(IBattleChara, IBattleChara) | Checks whether the action used on one target also reaches another figure, by the shape it works in - the sheet's circle, cone, line or ring, or the cone its text states for a channel aimed by the facing - and by hitbox sizes. | beschrieben |
 | GetCanTargetCount(IBattleChara, IEnumerable\<IBattleChara\>) | Counts the figures the action would hit when used on a target, the target itself included if it is among them. -1 when the area would pull an enemy that is not fighting yet, 0 for null input. | beschrieben |
 | GetCanTargets(bool, bool, TargetType, TargetType, Func\<IBattleChara, bool\>?) | Retrieves a collection of valid battle characters that can be targeted based on the specified criteria. A List{IBattleChara} containing the valid targets. | 1× bestätigt |
 | GetMostCanTargetObjects(IEnumerable\<IBattleChara\>, IEnumerable\<IBattleChara\>, int) | Returns the targets whose area hits the most figures, all of them when tied, and none below the required count. Drops centres that would hit forbidden or idle enemies; the AoE settings can leave none. For a single target action all pass. | beschrieben |
@@ -217,6 +217,7 @@ The target info (**verlässlich**)
 | HpPercent(IBattleChara) | = c.MaxHp == 0 ? 0 : (float)c.CurrentHp / c.MaxHp | abgeleitet |
 | InCone(uint, Vector3, Vector3, float) | Whether the cone of \<actionId\> along \<axis\> (unit length) touches a hitbox of \<radius\> at \<toEnemy\>: the apex moves back until the edge of the cone lies one radius further out. | 1× bestätigt |
 | InstantHeal | An off-GCD heal lands as soon as the animation lock lets it go out, so its heal-ahead reading looks no further than that; a GCD heal looks ahead by the rest of the GCD and its cast (A213). | 1× bestätigt |
+| IsCheckedPress | Whether this action is a press RSR has taken over and still holds, and "Check intercepted movement actions with BossModReborn" asks for its landing point whatever the setting for RSR's own moves says (concept 03, "Was mit einem … | beschrieben |
 | IsForwardMovingSpecialType(SpecialActionType) | True while the movement type leaves the player at an enemy or ahead of where he stood: a dash to an enemy, one to friend or foe, a movement attack, a dash forward. | beschrieben |
 | IsInCandidates(IEnumerable\<IBattleChara\>?, IBattleChara?) | Checks by object id whether a figure is among the candidates; false when either is null. | beschrieben |
 | IsInPvPPlayerRange(IBattleChara) | Checks the shorter range that applies in PvP between players: the player's own hitbox counts against the range. True outside PvP, for areas, and for targets that are no other player. | beschrieben |
@@ -231,6 +232,7 @@ The target info (**verlässlich**)
 | KeepBraveryTarget(List\<IBattleChara\>) | Bravery adds a quarter to what its bearer deals and takes a quarter off what each attacker deals to him: it goes on whom the most enemies have as their target, equal ones by who falls first, and on the player while nobody is attacked. | 1× bestätigt |
 | KeepVulnerabilityTarget(List\<IBattleChara\>) | Chain Stratagem and Phantom Dart raise what everyone deals to their target: only the one where the most of it lands stays, by the members that attack it, equal ones by who falls first; none where nothing is added, so the action waits … | 1× bestätigt |
 | LeaveParrying(List\<IBattleChara\>) | Takes the enemies whose Directional Parry nullifies this attack out of its candidates while another enemy stands in reach of it or of the job's ranged attack, for a Beastmaster too. | beschrieben |
+| LineReachesBehind | Whether the effect text lets this line reach "before and behind you" (Eventide, concept 25, A1497). | beschrieben |
 | LivesUntilItLands(IBattleChara) | Concept 03, "F · Über den Augenblick hinaus", K5 (A917): whether an enemy in an area attack's reach still lives when the hit lands - its estimated time to kill against the cast time plus, for a GCD, the rest of the running GCD. | 1× bestätigt |
 | MinBy(IEnumerable\<IBattleChara\>, Comparison\<IBattleChara\>, Func\<IBattleChara, bool\>?) | Returns the candidate that comes first in the given order, the earliest among equals, optionally only of those the filter accepts; null when none is left. | beschrieben |
 | MostAttacked(IEnumerable\<IBattleChara\>) | Whom a protection goes to in PvP: the member the most enemies have as their target, equal ones by who falls first; no one under Guard or whom no hit kills. | 1× bestätigt |
@@ -258,7 +260,7 @@ The target info (**verlässlich**)
 | Resists(IBattleChara, StatusID\[\]) | A1335: whether the enemy carries one of these resistances. The lists hold spikes and reflections beside immunities (Ice Spikes, Repelling Spray, Magitek Field); those answer to the spikes setting, so with it off they bar no attack. | **verlässlich** |
 | SelfAimedShape | A channel aimed by the player's facing - Flamethrower, Apokalypsis - is typed in the sheet as aimed at the caster (cast type 1, range 0, an effect range); its effect text names the shape before him. Read only for that form (A380). | 1× bestätigt |
 | SelfStillCarriesGrant(TargetType, bool) | Whether the action goes to the player - its own target type, or the caller's targetOverride - and the status it gives its target still stands there. | 1× bestätigt |
-| ShouldCheckMoveSafety() | Determines whether the movement safety check should be performed for the current action. true if the movement safety check should be performed; otherwise, false. | 1× bestätigt |
+| ShouldCheckMoveSafety() | Determines whether the movement safety check should be performed for the current action: one that moves the player and is not exempt, with the check for RSR's own moves on, or pressed by the player with the check for intercepted moves on. | beschrieben |
 | StandsAtTarget(IBattleChara) | Whether the player stands at target: 0 yalms hitbox to hitbox, the distance the game shows. A gap closer onto such a target does not move the player. | 1× bestätigt |
 | TargetOnScreen(IBattleChara) | Checks whether a figure passes the settings "only attack in view" and "in vision cone", with the answer kept for 15 ms per figure. True when both are off. | beschrieben |
 | ToTargetType(TargetingType) | Translates the player's targeting mode into a target type. "High HP in packs" becomes highest HP while there is a pack for area attacks, otherwise lowest HP; unknown modes become Big. | beschrieben |
@@ -548,13 +550,15 @@ The type of the medicine (1× bestätigt)
 
 An MP potion. Usable with the setting on, when the player's MP is below the set share and at least as much MP is missing as the potion's stated amount. (beschrieben)
 
-[MpPotionItem.cs](../../RotationSolver/Engine/Actions/MpPotionItem.cs)
+[MpPotionItem.Universal.cs](../../RotationSolver/Engine/Actions/MpPotionItem.Universal.cs) · [MpPotionItem.cs](../../RotationSolver/Engine/Actions/MpPotionItem.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | CanUse(out IAction, bool) | As BaseItem.CanUse: Can Use this item. Asks in this order: base. | abgeleitet |
 | CanUseThis | = Service.Config.UseMpPotions | abgeleitet |
-| MpPotionItem(Item) | Reads the potion's MP amount from the item's action, the high quality figure whenever there is one, whatever quality is in the bag. | beschrieben |
+| HasHq | Whether the bag holds the HQ form, which UseItem prefers. | beschrieben |
+| MaxMp | The MP this potion restores in the form that will be drunk: UseItem takes the HQ one whenever the bag holds one, else the NQ one (concept 03, "Die Menge der Fassung, die er trinkt", A1694). | beschrieben |
+| MpPotionItem(Item) | Reads the potion's MP amounts of both qualities from the item's action. | beschrieben |
 | SwitchForAllJobs | = true | abgeleitet |
 
 ## PhoenixDownItem

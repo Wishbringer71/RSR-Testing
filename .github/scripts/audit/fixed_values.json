@@ -6101,6 +6101,27 @@
    "status": "exception",
    "loop": "A1691",
    "reason": "A constructed case of the self-test, not a value of the game."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterImmunity.cs",
+   "code": "new(\"Resistance statuses\", static () => DataCenter.TerritoryID is 281 or 359,",
+   "values": [
+    "281",
+    "359"
+   ],
+   "status": "exception",
+   "loop": "A1694",
+   "reason": "Identities of the Whorleater, Hard and Extreme (TerritoryType, xivapi v2, 31.12.2026); no tunables. The Void Ark has its own entry behind its own setting."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.HealTarget.cs",
+   "code": "internal static bool CanCleanse => JobCleanses || Rotations.Duties.DutyRotation.OracleLevel >= 2;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1694",
+   "reason": "The phantom level at which the Oracle has Recuperation, the figure its own action check uses (upstream, DutyRotation.ModifyRecuperationPvE); without the rotation of the duty there is no action to read it from."
   }
  ]
 }

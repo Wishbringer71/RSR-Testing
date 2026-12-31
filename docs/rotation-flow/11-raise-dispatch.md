@@ -680,7 +680,8 @@ zählen nie — sie sind keine Reserve, und sie mitzuzählen blockierte beides p
 7.5.7.5 in einer eigenen Liste (`TargetUpdater._outOfDutyPlayers`, A332).
 
 **Die Stufe gehört zur Rezzereigenschaft.** `CanRaise()` prüft sie für den Spieler, `AnyLivingRaiser` für jedes
-Mitglied: 12 für Heiler und Beschwörer, 64 für den Rotmagier. Ohne sie zählte ein Rotmagier unter 64 — jeder
+Mitglied: 12 für Heiler, Beschwörer und Hermetiker (die Klasse vor dem Beschwörer, mit derselben Wiederbelebung, A1694), 64 für den
+Rotmagier. Ohne sie zählte ein Rotmagier unter 64 — jeder
 stufensynchronisierte Durchgang durch ältere Inhalte — als lebender Rezzer und hielte die Feder zurück, die dort der
 einzige Weg ist. Beide Stellen teilen sich dieselben zwei Stufen aus dem Aktionsblatt (`DataCenter.RaiseLevel`,
 `VerraiseLevel` über `LevelOf`; im Aktionsblatt 12 und 64); beide lesen dieselbe Quelle. Die Stufe eines

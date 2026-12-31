@@ -539,13 +539,14 @@ public partial class DutyRotation
 	}
 
 	/// <summary>
-	/// Modifies the settings for Recuperation.
+	/// Settings for Recuperation: from Phantom Oracle level 2, not on a member who carries it, and only on one it cleanses.
 	/// </summary>
 	/// <param name="setting">The action setting to modify.</param>
 	static partial void ModifyRecuperationPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => OracleLevel >= 2;
 		setting.StatusProvide = [StatusID.Recuperation_4271, StatusID.FortifiedRecuperation];
+		setting.CanTarget = RecuperationCleanses;
 	}
 
 	/// <summary>

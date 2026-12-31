@@ -45,6 +45,7 @@
 {"k":"BlueMageRotation.CurrentWeather","c":"9baf06906f4e","t":"d15a6cd3e263","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.ElementName(Aspect)","c":"ffaec6cef25f","t":"905036c5b401","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BlueMageRotation.EnemyName(Lumina.Excel.Sheets.AOZContentBriefingBNpc)","c":"ddca3ecf1a81","t":"a1c657f26571","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BlueMageRotation.ExuviationReachesDispelTarget","c":"1a73ecf3f11f","t":"37bc66cd3764","w":"-","s":"2026-12-31T19:16Z","v":[]}
 {"k":"BlueMageRotation.FillerDamageOver(float)","c":"72e57350fae2","t":"3658946195fa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.FillerFactorOn(IBaseAction)","c":"fdcf7df8c267","t":"327ddffc42be","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.FillerRate(IBaseAction)","c":"1bd281d64f27","t":"3555b10e65b8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}

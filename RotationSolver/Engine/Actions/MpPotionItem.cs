@@ -3,10 +3,8 @@ using Lumina.Excel.Sheets;
 
 namespace RotationSolver.Engine.Actions;
 
-internal class MpPotionItem : BaseItem
+internal partial class MpPotionItem : BaseItem
 {
-	public uint MaxMp { get; }
-
 	protected override bool CanUseThis => Service.Config.UseMpPotions;
 
 	/// <inheritdoc/>
@@ -15,8 +13,8 @@ internal class MpPotionItem : BaseItem
 	public MpPotionItem(Item item) : base(item)
 	{
 		var action = _item.ItemAction.Value;
-		var data = action.DataHQ[1] > 0 ? action.DataHQ : action.Data;
-		MaxMp = data[1];
+		_maxMpNq = action.Data[1];
+		_maxMpHq = action.DataHQ[1];
 	}
 
 	public override bool CanUse(out IAction item, bool clippingCheck)

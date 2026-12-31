@@ -45546,6 +45546,26 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
   Mitglied mit zwei Unverwundbarkeiten gilt nach der kürzeren als verwundbar. Die Behebung folgt im nächsten Eintrag.
 - *Prüfgrad:* Lesen am Code durch LLMs, die Befunde am Code nachgeprüft; keine Laufzeitbeobachtung.
 
+### A1694 · Funktionslesung, Gruppe Reinigung, Rollen, Tastendruck, Trank: 17 Defekte behoben (31.12.2026)
+
+- *Anlass:* Die Volllesung (A1693) fand Verhalten, das Name, Kommentar, Konzept oder Einstellungstext widerspricht. Dieser Eintrag trägt die erste Gruppe; das Konzept stand je Punkt vor dem Code.
+- *Reinigung:* RSR suchte ein Ziel nur für Heiler, Druide und Barde. Beastmaster (Scouring Ash 44903), Blaumagier (Exuviation 18318) und Phantom-Orakel (Recuperation 41641) hatten die Aktion verdrahtet, aber nie ein
+  Ziel (`DataCenter.CanCleanse`). Exuviation fand außerdem nur ein Mitglied, dessen Trefferkreis den Blaumagier berührt; sie geht jetzt auf den Spieler, sobald das Mitglied in ihren 6 Yalm steht. Recuperation nur
+  bei einem Job ohne eigene Reinigung und auf einen Zustand, der länger läuft als sie.
+- *Rollen:* `GetJobCategory` und `PlayerJobCategory` zählten den Blaumagier nach seinem Job statt nach der Mimikry; der Hermetiker zählte nicht als Wiederbeleber; der Beastmaster fehlte unter den Nahkämpfern.
+- *Tastendruck:* „Check intercepted movement actions with BossModReborn“ prüfte nur Bewegungen zu einem abgelegten Objekt und nur, wenn auch „Check where movement actions land“ an war. Jetzt jede Bewegungsart, beim Druck und
+  erneut vor der Ausführung (`PressedMoveIsUnsafe`, `IsCheckedPress`). Eine geprüfte Bewegung überging „Also pass your press to the game“. Ein Druck, den RSR nicht übernehmen kann, ging schon vorher
+  an das Spiel; der Code sagt es jetzt ohne den wirkungslosen Schalter.
+- *Schaden voraus:* Zauber auf ein Mitglied lasen die Minderung von jetzt statt die beim Einschlag (Tank und Nicht-Tank, sechs Stellen). `HardestVulnerabilityRatio` zählte Aktionen mit, die inzwischen als Fläche gelistet sind.
+- *Übrige:* Trankmenge der falschen Qualität (Äther); Kegel von Flammenwerfer und Apokalypsis sowie Linien nach hinten in `GetCanTarget`; Resistenz gegen physische Angriffe erkannte nur Aktionen mit Angriffsart im Blatt;
+  der Schalter für Irminsul und Sawtooth blieb ohne Wirkung, weil die Resistenzregel ohne Schalter das Void Ark (Gebiet 508) mitführte; ein eigener Marker galt als Marker auf einem anderen Mitglied; Planaktionen ohne Prüfung des Aktionstyps; Stachel-, Unverwundbar- und Konterlisten blieben
+  ohne Figuren stehen; eine gescheiterte Rotation des Inhalts wurde jeden Durchlauf neu gebaut und gewarnt; `HealsToo` merkte sich einen Lesefehler.
+- *Kein Defekt:* Die Paraderegel nimmt den Beastmaster nur beim Punkt „Kein anderer Gegner erreichbar“ aus, wie Konzept 03 es sagt.
+- *Bilanz:* Es kommt Reinigung hinzu, wo keine war; Preis je ein GCD (Blaumagier) oder ein späteres Phantom Doom (Orakel). Läuft eine Minderung vor dem Einschlag ab, geht die Heilung früher.
+- *Vorhersage:* In einem ACT-Mitschnitt mit Beastmaster (Ash Kinship), Blaumagier (Exuviation im Satz) oder Phantom-Orakel ab Stufe 2 steht nach einem reinigbaren Zustand auf einem Mitglied die Aktion 44903, 18318 oder 41641 mit
+  diesem Mitglied als Ziel oder in Reichweite; bleibt sie bei freiem GCD aus, obwohl die Bedingungen gelten, wirkt es nicht. Mit der Prüfung an trägt `DefenseTrace.log` bei einem unsicheren Druck „press: … held“.
+- *Prüfgrad:* kompiliert, Wirkkette am Code; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

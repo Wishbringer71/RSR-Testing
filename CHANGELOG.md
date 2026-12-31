@@ -15,6 +15,15 @@ are not reconstructed here.
 
 ## Unreleased
 
+### New in RotationSolver: `BlueMageRotation.ExuviationReachesDispelTarget`
+
+True while the member to cleanse stands within Exuviation's reach. Ask it before using Exuviation as a cleanse, with `targetOverride: TargetType.Self`:
+the spell takes no target, and without the member in reach it does nothing for him.
+
+### Changed in RotationSolver: roles read Aetheric Mimicry in a list too
+
+`TargetFilter.GetJobCategory` and `TargetFilter.PlayerJobCategory` count a blue mage in the role of his Aetheric Mimicry, as `IsJobCategory` does.
+
 ### Changed in RotationSolver: tethers are found
 
 `ObjectHelper.GetAllTethers`, `GetTethersFor`, `GetOutgoingTethers`, `GetIncomingTethers`, `IsTetheredToPlayer` and `IsTetheredToSpecificTarget` read the tethers

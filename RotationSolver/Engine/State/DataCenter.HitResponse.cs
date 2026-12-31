@@ -33,7 +33,7 @@ internal static partial class DataCenter
 	/// <summary>
 	/// Whether the cast of <paramref name="enemy"/> is measured and would leave a living member it reaches at or below the line
 	/// of the critical class: his forecast effective health less what the area table or the table of aimed hits gives for it
-	/// under the mitigation standing. False for a cast without a figure; it is a detection, and the reader decides (concept 08,
+	/// under the mitigation that still stands when it lands. False for a cast without a figure; it is a detection, and the reader decides (concept 08,
 	/// "Ein gegnerisches Wirken stoppen", A1605).
 	/// </summary>
 	internal static bool CastLeavesMemberNearDeath(IBattleChara enemy)
@@ -59,7 +59,7 @@ internal static partial class DataCenter
 			{
 				share = Math.Max(share, member.IsJobCategory(JobRole.Tank)
 					? TankbusterTable.PredictedShare(actionId, member, enemy, enemy.TotalCastTime - enemy.CurrentCastTime)
-					: TankbusterTable.PredictedAimedShare(actionId, member, enemy));
+					: TankbusterTable.PredictedAimedShare(actionId, member, enemy, enemy.TotalCastTime - enemy.CurrentCastTime));
 			}
 
 			if (share > 0f && (member.GetForecastEffectiveHp() / (float)member.MaxHp) - share <= line)
@@ -411,8 +411,8 @@ internal static partial class DataCenter
 			var measured = listed
 				? AreaShareNow(id, h, out share)
 				: (share = member.IsJobCategory(JobRole.Tank)
-					? TankbusterTable.PredictedShare(id, member, h)
-					: TankbusterTable.PredictedAimedShare(id, member, h)) > 0f;
+					? TankbusterTable.PredictedShare(id, member, h, landsIn)
+					: TankbusterTable.PredictedAimedShare(id, member, h, landsIn)) > 0f;
 			if (!measured || LastResortHeal.IsUnderestimated(id))
 			{
 				castLandsIn = landsIn;
@@ -494,8 +494,8 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// Fills the list with the measured hits that reach the member within the given seconds, in landing order: casts at
-	/// him, and listed area casts that reach him and cannot be left. Area hits count the mitigation standing when they
-	/// land, aimed casts the one standing now; one barrier is spent across all. No BossModReborn predictions.
+	/// him, and listed area casts that reach him and cannot be left. All count the mitigation standing when they
+	/// land; one barrier is spent across all. No BossModReborn predictions.
 	/// </summary>
 	internal static void CollectMeasuredHitsOn(IBattleChara member, float within, List<(float LandsIn, float Share)> hits)
 	{
@@ -529,8 +529,8 @@ internal static partial class DataCenter
 			else if (h.CastTargetObjectId == member.GameObjectId)
 			{
 				share = member.IsJobCategory(JobRole.Tank)
-					? TankbusterTable.PredictedShare(id, member, h)
-					: TankbusterTable.PredictedAimedShare(id, member, h);
+					? TankbusterTable.PredictedShare(id, member, h, landsIn)
+					: TankbusterTable.PredictedAimedShare(id, member, h, landsIn);
 			}
 			else
 			{

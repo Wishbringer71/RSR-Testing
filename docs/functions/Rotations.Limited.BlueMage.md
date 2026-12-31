@@ -105,6 +105,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | DisplayBaseStatus() | ImGui.TextWrapped($"Aetheric Mimicry Role: {BlueId}"); | abgeleitet |
 | ElementName(Aspect) | Returns the word for an element in the window's text: fire, ice, wind, earth, lightning or water; for any other aspect the enum's own name. | beschrieben |
 | EnemyName(Lumina.Excel.Sheets.AOZContentBriefingBNpc) | Returns the enemy's display name, or "enemy" with its id when the sheet has none. | beschrieben |
+| ExuviationReachesDispelTarget | Whether the member to cleanse stands in Exuviation's reach around the player: the spell takes no target, so it goes out on the player, and without the member in reach it does nothing for him (concept 07, "Wer reinigt", A1694). | beschrieben |
 | FillerDamageOver(float) | The damage the filler would deal in seconds, by the damage per potency measured on the player's own hits ( OwnHitWatch.DamagePerPotency); NaN while nothing is measured. | 1× bestätigt |
 | FillerFactorOn(IBaseAction) | The filler's factor on the target a fixed or percentage spell would hit: Sonic Boom's or Water Cannon's; against an enemy immune to it another filler goes at the plain rate (A647). | 1× bestätigt |
 | FillerRate(IBaseAction) | The potency per second action brings over the enemies its CanUse chose, 0 where its text states none: the order among the fillers. | 1× bestätigt |

@@ -2591,7 +2591,8 @@ Leid sofort und festigt den Wechsel, wie es die Referenz vorsieht.
   nur, wenn der Plan den zweiten mit seiner wirklichen Größe rechnet. Trägst du beim Einschlag eines gemessenen Wirkens
   noch eine Verwundbarkeit und liegt zu dieser Aktion kein Wert unter ihr vor, gilt deshalb (A1615):
   - *Gerechnet wird mit der härtesten Verstärkung, die die Tankbuster-Tabelle kennt:* dem größten Verhältnis eines Werts unter
-    Verwundbarkeit zum Wert derselben Aktion ohne sie (`TankbusterTable.HardestVulnerabilityRatio`). Reicht ein Bündel auch
+    Verwundbarkeit zum Wert derselben Aktion ohne sie (`TankbusterTable.HardestVulnerabilityRatio`). Eine Aktion, die inzwischen als
+    Flächenschaden gelistet ist, zählt nicht mit: Ihre Werte sind Treffer auf die Gruppe, nicht auf den Tank (A1694). Reicht ein Bündel auch
     dagegen, geht das Bündel; sonst die Unverwundbarkeit; ist sie nicht bereit, alles. Kennt die Tabelle kein Verhältnis,
     gilt kein Bündel als sicher.
   - *Neben einem solchen Plan hält RSR keine Abwehr zurück,* wie bei einem nicht bestätigten Wert; nur unter der

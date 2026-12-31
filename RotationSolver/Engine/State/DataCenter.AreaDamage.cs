@@ -430,7 +430,7 @@ internal static partial class DataCenter
 	/// <summary>
 	/// Whether an enemy casts a measured hit at <paramref name="member"/>, a member who is no tank, within the flag's landing
 	/// window (<see cref="IsHostileCastingBase"/>), and what it takes and leaves him: the share of his maximum HP the table
-	/// of aimed hits forecasts under the mitigation standing now, and his forecast effective health less that share. The
+	/// of aimed hits forecasts under the mitigation that still stands when it lands, and his forecast effective health less that share. The
 	/// largest such cast counts (concept 13, "Auf einen Nicht-Tank gezielt", A540). Detection only: whether it calls for
 	/// a defence is <see cref="TankbusterHelp.AimedHitCallsForDefence"/>'s question.
 	/// </summary>
@@ -461,7 +461,7 @@ internal static partial class DataCenter
 				continue;
 			}
 
-			var predicted = TankbusterTable.PredictedAimedShare(h.CastActionId, member, h);
+			var predicted = TankbusterTable.PredictedAimedShare(h.CastActionId, member, h, h.TotalCastTime - h.CurrentCastTime);
 			if (predicted > share)
 			{
 				share = predicted;

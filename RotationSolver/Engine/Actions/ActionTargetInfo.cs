@@ -638,19 +638,15 @@ public partial struct ActionTargetInfo(IBaseAction action)
 					return false;
 				}
 			}
-			if (action.Info.HasAttackType(AttackType.Magic))
+			// By the kinds the spikes rule reads: most weaponskills carry no attack type in the sheet, only their job's (A1694).
+			var kinds = action.Info.AttackKinds;
+			if ((kinds & AttackKinds.Magic) != AttackKinds.None && Resists(battleChara, StatusHelper.MagicResistance))
 			{
-				if (Resists(battleChara, StatusHelper.MagicResistance))
-				{
-					return false;
-				}
+				return false;
 			}
-			if (action.Info.HasAttackType(AttackType.Physical) || action.Info.HasAttackType(AttackType.Slashing) || action.Info.HasAttackType(AttackType.Piercing) || action.Info.HasAttackType(AttackType.Blunt)) // Physical
+			if ((kinds & AttackKinds.Physical) != AttackKinds.None && Resists(battleChara, StatusHelper.PhysicalResistance))
 			{
-				if (Resists(battleChara, StatusHelper.PhysicalResistance))
-				{
-					return false;
-				}
+				return false;
 			}
 			if (range >= 20) // Range
 			{

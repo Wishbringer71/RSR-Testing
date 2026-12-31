@@ -82,7 +82,7 @@
 {"k":"ActionTooltip.HandlesGuard(uint)","c":"e20301a1033c","t":"e3fec2252877","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.HasLowChance(uint)","c":"bf6d15d994f6","t":"bb970cb4d9ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.HealsOnlyOverTime(uint)","c":"0082867b06eb","t":"33fad5aea01d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.HealsToo(uint)","c":"2695e20a41f5","t":"071279640d37","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.HealsToo(uint)","c":"f24873311fca","t":"87357741c615","w":"-","s":"2026-12-31T19:15Z","v":[]}
 {"k":"ActionTooltip.HitsOf(uint)","c":"6d5fd80c269c","t":"7e2f7b90baa7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.IgnoresHigherLevel(uint)","c":"150d1a5e1279","t":"fba29b9cc45f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.IgnoresStunResistance(uint)","c":"f45cbc080258","t":"62ee48f84d7a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
@@ -709,7 +709,7 @@
 {"k":"EnemyDanger","c":"5a2fc1b2b9d3","t":"4d66521e725b","w":"reader-05-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"EnemyDanger.AddAbsorbed(ulong, uint, bool)","c":"d4e7a0864439","t":"f29e39eaa5c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EnemyDanger.AddSummons(IBattleChara, ref float, ref float)","c":"223c9a3de4b0","t":"8492d9c9c6ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"EnemyDanger.AnnouncedRate(IBattleChara)","c":"906012a14985","t":"aa7499d6b781","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"EnemyDanger.AnnouncedRate(IBattleChara)","c":"e8357febd407","t":"1f4b221027ac","w":"main","s":"2026-12-31T19:16Z","v":[]}
 {"k":"EnemyDanger.CanFallBeforeCastEnds(IBattleChara)","c":"6bf72393d82b","t":"37c0baaf96de","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EnemyDanger.Clear()","c":"623f5b4bfb6d","t":"2ae4128c60ce","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EnemyDanger.Compare(IBattleChara, IBattleChara)","c":"f9b419ac7f73","t":"3a0f9a732d9c","w":"reader-05-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -1730,7 +1730,7 @@
 {"k":"TankbusterTable.DebuffCarrierOf(IBattleChara)","c":"5e079439159f","t":"c8ac0c5d9c7d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterTable.Expire(DateTime)","c":"722de3b37a2f","t":"da8fa79196bd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterTable.FollowedCast","c":"8f1e9b9fbbf6","t":"8b9f89e7dd80","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TankbusterTable.HardestVulnerabilityRatio()","c":"c719107e217e","t":"95a3bb70337f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterTable.HardestVulnerabilityRatio()","c":"aa4ac70b7969","t":"01a60bcbb34c","w":"-","s":"2026-12-31T19:15Z","v":[]}
 {"k":"TankbusterTable.HpPool(IBattleChara)","c":"8fb7ba95ef06","t":"c40587a03f01","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"TankbusterTable.IsPartyWide(uint)","c":"02092c944af1","t":"86a988931359","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"TankbusterTable.Later(FollowedCast, FollowedCast, DateTime)","c":"972e0fa678b0","t":"1e2e6ae61566","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1743,7 +1743,7 @@
 {"k":"TankbusterTable.NameOf(Lumina.Excel.Sheets.Action)","c":"9fa828566bd2","t":"b9689757a6d9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterTable.OnlyMeasuredWithoutVulnerability(uint)","c":"eb4504aa6b02","t":"43ce01612d71","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterTable.OpenSeries(ulong, FollowedCast?, Lumina.Excel.Sheets.Action, IBattleChara, bool, DateTime)","c":"03c0aa7b861b","t":"c19dd0bde360","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TankbusterTable.PredictedAimedShare(uint, IBattleChara, IBattleChara?)","c":"eb844725e461","t":"ef60816a511d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterTable.PredictedAimedShare(uint, IBattleChara, IBattleChara?, float)","c":"059675c335b6","t":"99b7eb4ea537","w":"-","s":"2026-12-31T19:15Z","v":[]}
 {"k":"TankbusterTable.PredictedShare(uint, IBattleChara, IBattleChara?, float)","c":"0da242357d7b","t":"565646d3ac74","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterTable.Record(Lumina.Excel.Sheets.Action, IBattleChara, IBattleChara, float, List<uint>, bool, int, AbsorbedDamage.Hit?)","c":"15575409d4f8","t":"ae062840d91b","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"TankbusterTable.Series","c":"a8295e08ff7a","t":"49b46fc17d4d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1754,16 +1754,15 @@
 {"k":"TankbusterTable.UpdateCasts()","c":"03120823e311","t":"147387221442","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TargetFilter","c":"53dc4ec375c4","t":"0a18b21f90ae","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TargetFilter.GetDeath(IEnumerable<IBattleChara>)","c":"ccaf28895b96","t":"0a2d3b9ab4af","x":"Yields the dead characters a raise can go to now: party members, and alliance members or, under the out-of-duty setting, strangers, within 30 yalms, in sight, not moving, not raised already nor left to another's raise, and not barred by status or setting. Traces for party members why one is or is not a candidate.","why":"TargetFilter.cs:79-156 filters far beyond 'dead', so an empty result does not mean nobody is dead.","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"TargetFilter.GetJobCategory(IEnumerable<IBattleChara>, JobRole[])","c":"c128e343acb8","t":"fa76a2c85a72","x":"Returns the objects whose job belongs to one of the roles by the job sheet; an empty list without objects or roles. A blue mage counts by his own job, not by his Aetheric Mimicry as in IsJobCategory.","why":"TargetFilter.cs:196-212 asks the job sheet only, while IsJobCategory :252-258 follows Aetheric Mimicry.","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"TargetFilter.GetJobCategory(IEnumerable<IBattleChara>, JobRole[])","c":"05a1c2680c0a","t":"b81557d1ec0d","w":"-","s":"2026-12-31T19:16Z","v":[]}
 {"k":"TargetFilter.GetObjectInRadius`1(IEnumerable<T>, float)","c":"993438354242","t":"cb3a0a594f3f","x":"Returns the objects within the radius in yalms around the player, measured by their distance to him.","why":"The centre is the player, which the text did not say, TargetFilter.cs:351.","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"TargetFilter.GetRoleMap()","c":"9d6d3a3d0915","x":"Returns the job ids of each role from the game's job sheet, read once and then shared; empty when the sheet is missing.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TargetFilter.IsJobCategory(IBattleChara, JobRole)","c":"f147dd8da178","t":"e929a576c382","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TargetFilter.IsJobs(IBattleChara, HashSet<byte>)","c":"f5c49b5bd1db","x":"True when the character's job is one of the given job ids; for a party NPC without a job of its own the one the party list names counts.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TargetFilter.IsJobs(IBattleChara, ReadOnlySpan<Job>)","c":"d716749fa4d4","t":"82e1800765ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TargetFilter.NoteDeath(IBattleChara, string)","c":"7608d2e33442","x":"Traces why a dead party member is or is not a raise candidate, only when the reason changes, with the seconds since he was first seen dead and his distance. Does nothing for others.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"TargetFilter.PlayerIsJobs(HashSet<byte>)","c":"670453dc72ec","x":"True when the player's job is one of the given job ids; false without a player.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TargetFilter.PlayerIsJobs(ReadOnlySpan<Job>)","c":"a0cef4b24844","t":"5d82f4ff966d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TargetFilter.PlayerJobCategory(JobRole)","c":"3dd656b71372","t":"e929a576c382","x":"True while the player's own job belongs to the role by the job sheet; a blue mage counts by his job, not by his Aetheric Mimicry. False without a player.","why":"It tests the player, not a target, TargetFilter.cs:226-235.","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"TargetFilter.PlayerJobCategory(JobRole)","c":"33b944e8dae0","t":"341ee2b14bc6","w":"-","s":"2026-12-31T19:16Z","v":[]}
 {"k":"TargetHelper","c":"c4f9152fee15","t":"30878ae4554d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TargetHelper.GetBlacklisted()","c":"66f4e6c7ad72","x":"Returns the name ids that must not be targeted. One shared set, refilled on each call, so it must not be kept.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TargetHelper.GetTargetsByRange(float, bool?)","c":"d5c3859a31ee","t":"47b41fbdaebb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

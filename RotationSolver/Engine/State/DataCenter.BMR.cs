@@ -228,7 +228,7 @@ internal static partial class DataCenter
 		for (var i = 0; i < actions.Count; i++)
 		{
 			var action = actions[i];
-			if (action.ActionId == actionId && action.ActivationIn <= 0f && action.WindowEndIn > 0f)
+			if (action.ActionType == 1 && action.ActionId == actionId && action.ActivationIn <= 0f && action.WindowEndIn > 0f)
 			{
 				if (Service.Config.InDebug)
 				{

@@ -22,8 +22,9 @@ Hooks the game's UseAction, so that action presses in combat are caught and queu
 | HandleInterceptedAction(IAction, uint, CommandTarget?) | Records the action as the current intercepted one, starts the Intercepting special command and queues the action with its target for InterceptActionTime seconds; does not execute it. Errors are logged, not thrown. | beschrieben |
 | InitializeActionHooks() | Creates and enables the UseAction hook; a failure is only logged, and interception then stays off for the session. | beschrieben |
 | PressedFriendlyTarget(IAction, ulong) | The party member the game was given with a press of a friendly action (concept 03, "Ein abgefangener Tastendruck auf einen Verbündeten behält sein Ziel"); null where RSR picks: a hostile action, no member, or - under "Hard target for all … | 1× bestätigt |
+| PressedMoveIsUnsafe(IBaseAction, ulong) | Whether "Check intercepted movement actions with BossModReborn" keeps this press from going anywhere: the action moves the player, and the landing point measured now - against the pressed target, else the hard target, or at the placed … | beschrieben |
 | ShouldInterceptAction(uint) | Returns whether a press may be intercepted by kind: false for RSR's own next action, auto-attacks, limit breaks, the common PvP actions, unknown ids and the spell, weaponskill or ability kinds switched off in the settings. | beschrieben |
-| UseActionDetour(ActionManager\*, uint, uint, ulong, uint, uint, int, bool\*) | Handles every UseAction call. In combat with RSR and InterceptAction3 on, a press the rotation can take over is queued and swallowed (false), or also passed on with InterceptPassing. All other calls go to the game and return its answer. | beschrieben |
+| UseActionDetour(ActionManager\*, uint, uint, ulong, uint, uint, int, bool\*) | Handles every UseAction call. | beschrieben |
 
 ## ActionQueueManager.UseActionDelegate
 
@@ -263,7 +264,7 @@ Finds the rotation classes of this library, creates them per job on demand, pick
 | TryGetTypes(Assembly) | Returns the types of an assembly, or an empty array with a warning in the log if any of them cannot be loaded. | beschrieben |
 | UnchosenOwner(Job, CombatType) | Returns the first registered rotation type of the job for this combat type that is neither disabled, nor of a type not allowed for the job, nor an extra rotation; null if there is none. Creates no rotation. | beschrieben |
 | UpdateCustomRotation() | Picks the job rotation on a change of job or of PvE/PvP, or after a failed one was recovered: the stored choice, else the first that is no extra rotation. | beschrieben |
-| UpdateDutyRotation() | Creates the duty rotation of the current territory: the one stored in DutyRotationChoice, else the first registered. Disposes the old one on a change; in a territory without one there is none. | beschrieben |
+| UpdateDutyRotation() | Creates the duty rotation of the current territory: the one stored in DutyRotationChoice, else the first registered. | beschrieben |
 | UpdateRotation() | Runs once per cycle: picks the job rotation, then the duty rotation, then refreshes their action lists. | beschrieben |
 | UpdateRotationFrame() | Lets the current job rotation work out its frame; nothing without a player or rotation. | beschrieben |
 

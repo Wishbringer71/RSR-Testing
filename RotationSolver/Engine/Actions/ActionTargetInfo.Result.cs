@@ -461,12 +461,13 @@ public partial struct ActionTargetInfo
 	private readonly bool InstantHeal => !action.Info.IsRealGCD && !action.Setting.HealsWithNextGcd;
 
 	/// <summary>
-	/// Determines whether the movement safety check should be performed for the current action.
+	/// Determines whether the movement safety check should be performed for the current action: one that moves the player and is not
+	/// exempt, with the check for RSR's own moves on, or pressed by the player with the check for intercepted moves on.
 	/// </summary>
 	/// <returns><c>true</c> if the movement safety check should be performed; otherwise, <c>false</c>.</returns>
 	public readonly bool ShouldCheckMoveSafety()
 		=> (IsMovingSpecialType(action.Setting.SpecialType))
-		   && !action.Config.SkipPositionSafetyCheck && Service.Config.BmrSafetyCheckAuto;
+		   && !action.Config.SkipPositionSafetyCheck && (Service.Config.BmrSafetyCheckAuto || IsCheckedPress);
 
 	/// <summary>
 	/// Returns true for any <see cref="SpecialActionType"/> that physically moves the character,
@@ -998,7 +999,7 @@ public partial struct ActionTargetInfo
 			{
 				// A line "before and behind you" reaches both ways (Eventide, concept 25, A1497).
 				if (Vector3.Dot(faceVec, toTarget) < 0
-					&& !ActionTooltip.Text(action.ID).Contains("before and behind you", StringComparison.Ordinal))
+					&& !LineReachesBehind)
 				{
 					continue;
 				}

@@ -422,7 +422,7 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// True when someone alive in the party could raise; with a raise setting that includes the alliance, also someone
-	/// there. healersOnly counts healer jobs alone, otherwise Summoner and Red Mage as well. MP and cooldowns are not
+	/// there. healersOnly counts healer jobs alone, otherwise Summoner, Arcanist and Red Mage as well. MP and cooldowns are not
 	/// checked.
 	/// </summary>
 	public static bool AnyLivingRaiser(bool excludeSelf, bool healersOnly)
@@ -440,8 +440,8 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// True when the list holds a living healer, or without healersOnly a Summoner or Red Mage, whose level has the
-	/// raise. excludeSelf leaves out the player; Arcanists do not count. False for a missing list.
+	/// True when the list holds a living healer, or without healersOnly a Summoner, Arcanist or Red Mage, whose level
+	/// has the raise. excludeSelf leaves out the player. False for a missing list.
 	/// </summary>
 	private static bool HasLivingRaiser(IEnumerable<IBattleChara>? members, bool excludeSelf, bool healersOnly)
 	{
@@ -463,7 +463,7 @@ internal static partial class DataCenter
 			}
 
 			if (member.IsJobCategory(JobRole.Healer)
-				|| (!healersOnly && member.IsJobs(ECommons.ExcelServices.Job.SMN)))
+				|| (!healersOnly && member.IsJobs(ECommons.ExcelServices.Job.SMN, ECommons.ExcelServices.Job.ACN)))
 			{
 				if (member.Level >= RaiseLevel)
 				{

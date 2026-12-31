@@ -1,4 +1,5 @@
 using ECommons.DalamudServices;
+using ECommons.GameHelpers;
 
 namespace RotationSolver.Updaters;
 
@@ -19,5 +20,37 @@ public static partial class ActionQueueManager
 		}
 
 		return CommandTarget.FromObject(targetObjectId);
+	}
+
+	/// <summary>
+	/// Whether "Check intercepted movement actions with BossModReborn" keeps this press from going anywhere: the action moves
+	/// the player, and the landing point measured now - against the pressed target, else the hard target, or at the placed
+	/// object - is unsafe. What cannot be measured without a target is not held here; RSR measures again before it uses the
+	/// action (<see cref="ActionTargetInfo.ShouldCheckMoveSafety"/>).
+	/// </summary>
+	private static bool PressedMoveIsUnsafe(IBaseAction pressed, ulong targetObjectId)
+	{
+		if (!Service.Config.BmrSafetyCheckIntercept || pressed.Config.SkipPositionSafetyCheck
+			|| !ActionTargetInfo.IsMovingSpecialType(pressed.Setting.SpecialType) || Player.Object == null)
+		{
+			return false;
+		}
+
+		var destination = Player.Object.Position;
+		if (pressed.Setting.ObjectBasedMovementObjectOID != 0
+			&& !ObjectHelper.TryGetOwnedObjectPosition(pressed.Setting.ObjectBasedMovementObjectOID, out destination))
+		{
+			return false;
+		}
+
+		var target = (Svc.Objects.SearchById(targetObjectId) ?? Svc.Targets.Target) as IBattleChara;
+		var (safe, reason, measured) = pressed.TargetInfo.MovementSafety(destination, target);
+		if (safe || !measured)
+		{
+			return false;
+		}
+
+		DefenseTrace.Line($"press: {pressed.Name} held, {reason}");
+		return true;
 	}
 }

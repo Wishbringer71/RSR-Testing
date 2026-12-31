@@ -163,7 +163,7 @@ public partial struct ActionTargetInfo
 		var subPos = subTarget.Position;
 		var subRadius = subTarget.HitboxRadius;
 		var effectRange = EffectRange;
-		var castType = (CastType)action.Action.CastType;
+		var castType = SelfAimedShape ?? (CastType)action.Action.CastType;
 		var dir = targetPos - pPos;
 		var tdir = subPos - pPos;
 
@@ -206,7 +206,7 @@ public partial struct ActionTargetInfo
 						Vector3 tdirXZ2 = new(tdir.X, 0, tdir.Z);
 						var perp2 = Vector3.Cross(lineDir2, tdirXZ2).Length();
 						var halfWidth2 = action.Action.XAxisModifier > 0 ? action.Action.XAxisModifier / 2f : 2f;
-						return perp2 <= halfWidth2 + subRadius && Vector3.Dot(lineDir2, tdirXZ2) >= 0;
+						return perp2 <= halfWidth2 + subRadius && (Vector3.Dot(lineDir2, tdirXZ2) >= 0 || LineReachesBehind);
 					}
 
 				case CastType.Donut:

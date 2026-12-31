@@ -615,9 +615,10 @@ internal static class TankbusterTable
 	/// <summary>
 	/// The share of <paramref name="target"/>'s maximum HP a cast aimed at him, a member who is no tank, is expected to
 	/// take: the figure of the table of aimed hits (the one under vulnerability when he carries one and it is known) times
-	/// the mitigation standing now, as a share of his maximum HP now. Zero when the action has not been measured (A540).
+	/// the mitigation standing now and still standing in <paramref name="horizon"/> seconds, as a share of the maximum HP he
+	/// has then. Zero when the action has not been measured (A540).
 	/// </summary>
-	public static float PredictedAimedShare(uint actionId, IBattleChara target, IBattleChara? attacker)
+	public static float PredictedAimedShare(uint actionId, IBattleChara target, IBattleChara? attacker, float horizon = 0f)
 	{
 		if (IsPartyWide(actionId))
 		{
@@ -639,7 +640,7 @@ internal static class TankbusterTable
 		var unmitigated = target.CarriesTankbusterVulnerability() && reading.UnderVulnerability > 0f
 			? reading.UnderVulnerability
 			: reading.Unmitigated;
-		return unmitigated * MitigationFactor(actionId, target, attacker) / ((1f + MaxHpRaise(target)) * HpPool(target));
+		return unmitigated * MitigationFactor(actionId, target, attacker, horizon) / ((1f + MaxHpRaise(target, horizon)) * HpPool(target));
 	}
 
 	// The maximum HP modifier of the member's job against White Mage's, both from the job sheet: the same hit is a smaller
@@ -721,7 +722,8 @@ internal static class TankbusterTable
 	/// <summary>
 	/// The hardest a vulnerability is known to make a tankbuster: the greatest ratio of a figure under one to the same
 	/// action's without; 0 while no action has both. It compares highest figures of different fights and so reads high
-	/// rather than low (concept 09, "Der zweite Treffer unter Verwundbarkeit", A1615).
+	/// rather than low (concept 09, "Der zweite Treffer unter Verwundbarkeit", A1615). An action listed as an area since is
+	/// left out: its figures are hits on the party (A1694).
 	/// </summary>
 	internal static float HardestVulnerabilityRatio()
 	{
@@ -730,7 +732,7 @@ internal static class TankbusterTable
 		{
 			foreach (var pair in OtherConfiguration.TankbusterPotential)
 			{
-				if (pair.Value is { Unmitigated: > 0f, UnderVulnerability: > 0f } reading)
+				if (pair.Value is { Unmitigated: > 0f, UnderVulnerability: > 0f } reading && !IsPartyWide(pair.Key))
 				{
 					hardest = Math.Max(hardest, Math.Max(1f, reading.UnderVulnerability / reading.Unmitigated));
 				}

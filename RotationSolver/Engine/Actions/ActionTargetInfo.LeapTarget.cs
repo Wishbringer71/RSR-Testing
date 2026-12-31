@@ -185,4 +185,12 @@ public partial struct ActionTargetInfo
 
 		return narrowed;
 	}
+
+	/// <summary>
+	/// Whether this action is a press RSR has taken over and still holds, and "Check intercepted movement actions with
+	/// BossModReborn" asks for its landing point whatever the setting for RSR's own moves says (concept 03, "Was mit einem
+	/// abgefangenen Tastendruck geschieht", A1694).
+	/// </summary>
+	private readonly bool IsCheckedPress => Service.Config.BmrSafetyCheckIntercept
+		&& DataCenter.CurrentInterceptedAction?.ID == action.ID && DataCenter.CommandNextAction?.ID == action.ID;
 }

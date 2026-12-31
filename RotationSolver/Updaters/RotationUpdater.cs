@@ -371,16 +371,18 @@ internal static partial class RotationUpdater
 
 		_ = Service.Config.DutyRotationChoice.TryGetValue(territory, out var value);
 		var name = value ?? string.Empty;
-		if (territory == _curDutyTerritory && name == _curDutyRotationName && DataCenter.CurrentDutyRotation != null)
+		if (territory == _curDutyTerritory && name == _curDutyRotationName && (DataCenter.CurrentDutyRotation != null || _failedDutyRotation != null))
 		{
 			return;
 		}
 
+		_failedDutyRotation = null;
 		var type = GetChosenType(rotations, name);
 		if (type != DataCenter.CurrentDutyRotation?.GetType())
 		{
 			DataCenter.CurrentDutyRotation?.Dispose();
 			DataCenter.CurrentDutyRotation = GetRotation(type);
+			_failedDutyRotation = DataCenter.CurrentDutyRotation == null ? type : null;
 			_actionsRefreshTick = long.MinValue;
 		}
 

@@ -187,7 +187,7 @@ An action's effect text as its tooltip shows it at the player's synced level: th
 | HasLowChance(uint) | Whether the text of actionId calls its chance to land low. | 1× bestätigt |
 | HealsOnlyOverTime(uint) | Whether actionId heals and does so only with its ticks to come: Asylum, Aurora, Whispering Dawn, Physis, Aetherpact, Improvisation. | 1× bestätigt |
 | HealsParty(string) | = RestoresHp.IsMatch(text) && text.Contains("party members", StringComparison.Ordinal) | abgeleitet |
-| HealsToo(uint) | A834: whether the effect text of actionId also heals the party - Assize, Macrocosmos, Pneuma -, kept per action. | 1× bestätigt |
+| HealsToo(uint) | A834: whether the effect text of actionId also heals the party - Assize, Macrocosmos, Pneuma -, kept per action. | beschrieben |
 | HitsOf(uint) | How many hits one use of actionId lands on its target: three for "a threefold attack, each hit with a potency of 150", one where the text names no such count. | 1× bestätigt |
 | IgnoresHigherLevel(uint) | Whether the text of actionId says it has no effect on enemies of higher level than the player: the Blue Mage's class of fixed, percentage and lethal spells (Missile, Launcher, Dimensional Shift, Tail Screw, Doom, Level 5 Death … | 1× bestätigt |
 | IgnoresStunResistance(uint) | Whether the text says the action's stun lands on a target that resists stuns (Perpetual Ray). | 1× bestätigt |
@@ -1347,7 +1347,7 @@ Rates how dangerous each enemy is to the party a second and orders targets by it
 |---|---|---|
 | AddAbsorbed(ulong, uint, bool) | What a barrier took of a hit already recorded, or the whole of one it swallowed ( swallowed), which the game reported as zero (concept 13, "Der geschluckte Teil eines Treffers", A1281). | 1× bestätigt |
 | AddSummons(IBattleChara, ref float, ref float) | The danger of every summoned enemy on top of the last starter's; the uncertainties of independent counts add in squares. | 1× bestätigt |
-| AnnouncedRate(IBattleChara) | A hit the enemy announces by its cast now: at the player, or reaching him, with the share the learned tables give it, over the cast time left (at least a GCD). Zero when it casts nothing measured at him. | 1× bestätigt |
+| AnnouncedRate(IBattleChara) | A hit the enemy announces by its cast now: at the player, or reaching him, with the share the learned tables give it - an aimed one under the mitigation still standing when it lands -, over the cast time left (at least a GCD). | beschrieben |
 | CanFallBeforeCastEnds(IBattleChara) | Whether the enemy can fall before the cast it runs ends, with every hit on it: only then does striking it prevent the hit it announces (A1391). Yes while no enemy has lost HP measurably. | 1× bestätigt |
 | Clear() | Forgets every record: out of combat, or when the lists are cleared. A674: what each enemy with a hit showed stays for its kind, for the enemies of that kind still unmeasured. | 1× bestätigt |
 | Compare(IBattleChara, IBattleChara) | Compares for the target selection: the larger priority first; while neither has one, the Crucible sheet's strength over HP where it rates both, else the fewer HP first. | beschrieben |
@@ -3111,7 +3111,7 @@ Learns what each tankbuster does unmitigated - all hits of one cast on one tank 
 | CopyMeasured(List\<uint\>) | The actions of all measured tankbusters. | 1× bestätigt |
 | DebuffCarrierOf(IBattleChara) | The enemy whose debuffs reduce the hits of attacker beside its own: for a figure nobody can target, the one enemy of its name that has been targetable in this area. | 1× bestätigt |
 | Expire(DateTime) | Casts whose window has passed explain no further hit; a series whose window has passed is complete and stored. | 1× bestätigt |
-| HardestVulnerabilityRatio() | The hardest a vulnerability is known to make a tankbuster: the greatest ratio of a figure under one to the same action's without; 0 while no action has both. | 1× bestätigt |
+| HardestVulnerabilityRatio() | The hardest a vulnerability is known to make a tankbuster: the greatest ratio of a figure under one to the same action's without; 0 while no action has both. | beschrieben |
 | HpPool(IBattleChara) | The maximum HP modifier of the member's job against White Mage's, both from the job sheet: the same hit is a smaller share of a Dragoon's pool than of a mage's. | **verlässlich** |
 | IsPartyWide(uint) | True when the action is on the area list: it has hit every party member at least once, so it is a raidwide, whatever the table holds for it. | beschrieben |
 | KindOf(uint) | = AttackTypeKind.IsPhysical(attackType) ? DamageKind.Physical : AttackTypeKind.IsMagic(attackType) ? DamageKind.Magical : DamageKind.Other | abgeleitet |
@@ -3125,7 +3125,7 @@ Learns what each tankbuster does unmitigated - all hits of one cast on one tank 
 | NameOf(Lumina.Excel.Sheets.Action) | An action's name, read once: every hit on a player compares it. | 1× bestätigt |
 | OnlyMeasuredWithoutVulnerability(uint) | Whether actionId is measured only without a vulnerability on the one it struck: what it takes from a tank who carries one is then not known (concept 09, "Tankwechsel nach einem Tankbuster", A1612). | 1× bestätigt |
 | OpenSeries(ulong, FollowedCast?, Lumina.Excel.Sheets.Action, IBattleChara, bool, DateTime) | The series a hit continues on the struck tank: its cast's, while open; without a cast, an open one of the hit's id or name from the same source or a helper, or for a hit list or marker names, the open series of a tankbuster cast. | 1× bestätigt |
-| PredictedAimedShare(uint, IBattleChara, IBattleChara?) | The share of target's maximum HP a cast aimed at him, a member who is no tank, is expected to take: the figure of the table of aimed hits (the one under vulnerability when he carries one and it is known) times the mitigation standing now … | 1× bestätigt |
+| PredictedAimedShare(uint, IBattleChara, IBattleChara?, float) | The share of target's maximum HP a cast aimed at him, a member who is no tank, is expected to take: the figure of the table of aimed hits (the one under vulnerability when he carries one and it is known) times the mitigation standing now … | beschrieben |
 | PredictedShare(uint, IBattleChara, IBattleChara?, float) | The share of target's maximum HP the tankbuster is expected to take: its stored unmitigated figure (the one under vulnerability when the target carries one and it is known) times the mitigation standing now and still standing in horizon … | 1× bestätigt |
 | Record(Lumina.Excel.Sheets.Action, IBattleChara, IBattleChara, float, List\<uint\>, bool, int, AbsorbedDamage.Hit?) | Counts an enemy hit on a player toward a hit series and returns the id it counts under, 0 when none: named by list or marker, from a cast taken for a tankbuster, or continuing a series. | beschrieben |
 | SeriesSpan(uint) | The longest time from the first to the last hit of actionId's series on a tank, in seconds; zero for one hit or an action not measured. | **verlässlich** |
@@ -3239,16 +3239,15 @@ The filter for target. (1× bestätigt)
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | GetDeath(IEnumerable\<IBattleChara\>) | Yields the dead characters a raise can go to now: party members, and alliance members or, under the out-of-duty setting, strangers, within 30 yalms, in sight, not moving, not raised already nor left to another's raise, and not barred by … | beschrieben |
-| GetJobCategory(IEnumerable\<IBattleChara\>, JobRole\[\]) | Returns the objects whose job belongs to one of the roles by the job sheet; an empty list without objects or roles. A blue mage counts by his own job, not by his Aetheric Mimicry as in IsJobCategory. | beschrieben |
+| GetJobCategory(IEnumerable\<IBattleChara\>, JobRole\[\]) | The members of the given roles; a blue mage counts in the role of his Aetheric Mimicry ( IsJobCategory). The objects that match the roles. | beschrieben |
 | GetObjectInRadius\`1(IEnumerable\<T\>, float) | Returns the objects within the radius in yalms around the player, measured by their distance to him. | beschrieben |
 | GetRoleMap() | Returns the job ids of each role from the game's job sheet, read once and then shared; empty when the sheet is missing. | beschrieben |
 | IsJobCategory(IBattleChara, JobRole) | Is the target the role. True if the object is of the specified role, otherwise false. | 1× bestätigt |
 | IsJobs(IBattleChara, HashSet\<byte\>) | True when the character's job is one of the given job ids; for a party NPC without a job of its own the one the party list names counts. | beschrieben |
 | IsJobs(IBattleChara, ReadOnlySpan\<Job\>) | Is the target in the jobs. True if the object is in the valid jobs, otherwise false. | 1× bestätigt |
 | NoteDeath(IBattleChara, string) | Traces why a dead party member is or is not a raise candidate, only when the reason changes, with the seconds since he was first seen dead and his distance. Does nothing for others. | beschrieben |
-| PlayerIsJobs(HashSet\<byte\>) | True when the player's job is one of the given job ids; false without a player. | beschrieben |
 | PlayerIsJobs(ReadOnlySpan\<Job\>) | Is the Player in the jobs. True if the object is in the valid jobs, otherwise false. | 1× bestätigt |
-| PlayerJobCategory(JobRole) | True while the player's own job belongs to the role by the job sheet; a blue mage counts by his job, not by his Aetheric Mimicry. False without a player. | beschrieben |
+| PlayerJobCategory(JobRole) | Is the player the role; a blue mage counts in the role of his Aetheric Mimicry ( IsJobCategory). True if the object is of the specified role, otherwise false. | beschrieben |
 
 ## TargetHelper
 

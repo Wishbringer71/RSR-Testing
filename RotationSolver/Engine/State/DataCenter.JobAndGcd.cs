@@ -56,7 +56,7 @@ internal static partial class DataCenter
 			return true;
 		}
 
-		if ((Role == JobRole.Healer || Job == Job.SMN) && PlayerSyncedLevel() >= RaiseLevel)
+		if ((Role == JobRole.Healer || Job is Job.SMN or Job.ACN) && PlayerSyncedLevel() >= RaiseLevel)
 		{
 			return true;
 		}

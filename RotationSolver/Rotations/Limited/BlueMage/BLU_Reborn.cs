@@ -348,7 +348,7 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 
 	protected override bool DispelGCD(out IAction? act)
 	{
-		if (ExuviationPvE.CanUse(out act))
+		if (ExuviationReachesDispelTarget && ExuviationPvE.CanUse(out act, targetOverride: TargetType.Self))
 		{
 			return true;
 		}

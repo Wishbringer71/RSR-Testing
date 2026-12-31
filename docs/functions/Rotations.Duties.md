@@ -53,7 +53,7 @@ Marks the base for duty rotations that run in the deep dungeons; its territories
 
 Represents the base class for duty rotations. (1× bestätigt)
 
-[BozjaRotation.cs](../../RotationSolver/Rotations/Duties/BozjaRotation.cs) · [DeepDungeonRotation.cs](../../RotationSolver/Rotations/Duties/DeepDungeonRotation.cs) · [DutyRotation.Protective.cs](../../RotationSolver/Rotations/Duties/DutyRotation.Protective.cs) · [DutyRotation.cs](../../RotationSolver/Rotations/Duties/DutyRotation.cs) · [EmanationRotation.cs](../../RotationSolver/Rotations/Duties/EmanationRotation.cs) · [HardboiledRotation.cs](../../RotationSolver/Rotations/Duties/HardboiledRotation.cs) · [MonsterHunterRotation.cs](../../RotationSolver/Rotations/Duties/MonsterHunterRotation.cs) · [OrbonneRotation.cs](../../RotationSolver/Rotations/Duties/OrbonneRotation.cs) · [PhantomRotation.cs](../../RotationSolver/Rotations/Duties/PhantomRotation.cs) · [VariantRotation.cs](../../RotationSolver/Rotations/Duties/VariantRotation.cs)
+[BozjaRotation.cs](../../RotationSolver/Rotations/Duties/BozjaRotation.cs) · [DeepDungeonRotation.cs](../../RotationSolver/Rotations/Duties/DeepDungeonRotation.cs) · [DutyRotation.HealTarget.cs](../../RotationSolver/Rotations/Duties/DutyRotation.HealTarget.cs) · [DutyRotation.Protective.cs](../../RotationSolver/Rotations/Duties/DutyRotation.Protective.cs) · [DutyRotation.cs](../../RotationSolver/Rotations/Duties/DutyRotation.cs) · [EmanationRotation.cs](../../RotationSolver/Rotations/Duties/EmanationRotation.cs) · [HardboiledRotation.cs](../../RotationSolver/Rotations/Duties/HardboiledRotation.cs) · [MonsterHunterRotation.cs](../../RotationSolver/Rotations/Duties/MonsterHunterRotation.cs) · [OrbonneRotation.cs](../../RotationSolver/Rotations/Duties/OrbonneRotation.cs) · [PhantomRotation.cs](../../RotationSolver/Rotations/Duties/PhantomRotation.cs) · [VariantRotation.cs](../../RotationSolver/Rotations/Duties/VariantRotation.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -290,7 +290,7 @@ Represents the base class for duty rotations. (1× bestätigt)
 | ModifyPummelPvE(ref ActionSetting) | Settings of the action PummelPvE: sets IsTransformationAction. | abgeleitet |
 | ModifyQuickstepPvE(ref ActionSetting) | Modifies the settings for Quickstep. | beschrieben |
 | ModifyRagePvE(ref ActionSetting) | Modifies the settings for Rage. | 1× bestätigt |
-| ModifyRecuperationPvE(ref ActionSetting) | Modifies the settings for Recuperation. | 1× bestätigt |
+| ModifyRecuperationPvE(ref ActionSetting) | Settings for Recuperation: from Phantom Oracle level 2, not on a member who carries it, and only on one it cleanses. | beschrieben |
 | ModifyRevivePvE(ref ActionSetting) | Modifies the settings for Revive. | 1× bestätigt |
 | ModifyRingingRespitePvE(ref ActionSetting) | Modifies the settings for Ringing Respite. | 1× bestätigt |
 | ModifyRockyRollPvE(ref ActionSetting) | Settings of the action RockyRollPvE: sets IsTransformationAction, TargetType, IsFriendly, SpecialType, BackstepDistance. | abgeleitet |
@@ -368,6 +368,7 @@ Represents the base class for duty rotations. (1× bestätigt)
 | RangerLevel | = GetPhantomLevel(PhantomJob.Ranger) | abgeleitet |
 | RathalosEX | = DataCenter.RathalosEX | abgeleitet |
 | RathalosNormal | = DataCenter.RathalosNormal | abgeleitet |
+| RecuperationCleanses(IBattleChara) | Whether Recuperation cleanses this member: it takes a status only when it runs out itself, so one of his has to last longer than it, and a job with a cleanse of its own takes the status with its next one before that (concept 07, "Wer … | beschrieben |
 | RedMageLevel | = GetPhantomLevel(PhantomJob.RedMage) | abgeleitet |
 | RefreshPhantomLevels() | Reads the active phantom job and its level from the player's own statuses, at most about once per frame. Outside the Occult Crescent all levels become 0 and the job None. | beschrieben |
 | SamuraiLevel | = GetPhantomLevel(PhantomJob.Samurai) | abgeleitet |

@@ -356,6 +356,11 @@ internal static partial class EnemyDanger
 
 	// A hit the enemy announces by its cast now: at the player, or reaching him, with the share the learned tables give
 	// it, over the cast time left (at least a GCD). Zero when it casts nothing measured at him.
+	/// <summary>
+	/// A hit the enemy announces by its cast now: at the player, or reaching him, with the share the learned tables
+	/// give it - an aimed one under the mitigation still standing when it lands -, over the cast time left (at least a
+	/// GCD). Zero when it casts nothing measured at him.
+	/// </summary>
 	private static float AnnouncedRate(IBattleChara enemy)
 	{
 		var player = Player.Object;
@@ -375,8 +380,8 @@ internal static partial class EnemyDanger
 		if (aimed)
 		{
 			share = player.IsJobCategory(JobRole.Tank)
-				? TankbusterTable.PredictedShare(id, player, enemy)
-				: TankbusterTable.PredictedAimedShare(id, player, enemy);
+				? TankbusterTable.PredictedShare(id, player, enemy, enemy.TotalCastTime - enemy.CurrentCastTime)
+				: TankbusterTable.PredictedAimedShare(id, player, enemy, enemy.TotalCastTime - enemy.CurrentCastTime);
 		}
 
 		if (share <= 0f)

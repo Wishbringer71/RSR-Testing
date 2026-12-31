@@ -5,6 +5,10 @@ namespace RotationSolver.Updaters;
 
 internal static partial class RotationUpdater
 {
+	// A duty rotation whose constructor failed, until the duty or the choice changes: built again every cycle it would fail
+	// and warn every cycle (A1694).
+	private static Type? _failedDutyRotation;
+
 	/// <summary>
 	/// Reads the stored options into the rotations that run now. A rotation keeps them in its own properties and takes them over
 	/// when it is chosen, so settings replaced as a whole acted on it only after a change of job (A1562).

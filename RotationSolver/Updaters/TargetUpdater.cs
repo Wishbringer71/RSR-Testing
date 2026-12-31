@@ -74,6 +74,10 @@ internal static partial class TargetUpdater
 			DataCenter.PartyMembers.Clear();
 			DataCenter.AllianceMembers.Clear();
 			DataCenter.AllHostileTargets.Clear();
+			DataCenter.SpikedHostiles = [];
+			DataCenter.InvincibleHostiles = [];
+			DataCenter.UntouchableHostiles = [];
+			DataCenter.CounteringHostiles = [];
 			ReportedDamage.Update(true);
 			HealToDefeat.Update();
 			HostileMovement.Clear();
@@ -608,7 +612,7 @@ internal static partial class TargetUpdater
 
 	private static IBattleChara? GetDispelTarget()
 	{
-		if (Player.Job is Job.WHM or Job.SCH or Job.AST or Job.SGE or Job.BRD or Job.CNJ)
+		if (DataCenter.CanCleanse)
 		{
 			var weakenPeople = _dispelCandidates;
 			weakenPeople.Clear();

@@ -444,6 +444,17 @@ actions through“ (ab Werk aus) stellt RSR jede Aktion, deren Fenster im Plan o
 - *Gegenthese:* Der Abruf läuft alle 5 s, so lange kann eine Aktion ihr Fenster nach einem Phasenwechsel überdauern. Ein Abruf je Bild
   kostete jedes Mal einen fremden Aufruf samt Text; die Bereitschaft der Aktion grenzt den Rest ein.
 
+**Was mit einem abgefangenen Tastendruck geschieht** (A1694), in dieser Reihenfolge:
+1. Kann RSR die Aktion nicht übernehmen – die Stufe fehlt, oder sie klingt länger ab, als RSR es versucht, und „Intercept actions that
+   are on cooldown“ ist aus –, gehört der Druck dem Spiel, gleich wie „Also pass your press to the game“ steht. Er ginge sonst verloren.
+2. Ist „Check intercepted movement actions with BossModReborn“ an und der Landepunkt unsicher, geht die Bewegung nirgends hin, weder über
+   RSR noch über das Spiel. Das gilt für jede Bewegungsart („Sicherheit des Landepunkts“), nicht nur für die zu einem abgelegten Objekt, und
+   unabhängig von „Check where movement actions land“, die nur RSRs eigene Bewegungen betrifft. Beim Druck misst RSR gegen das angewählte
+   Ziel, wo es eines braucht; ohne Ziel lässt sich nichts messen, und der Druck läuft weiter. Bevor RSR die Bewegung später ausführt, misst
+   es erneut, gegen das Ziel, das es dann wählt. Der Schalter je Aktion, der die Prüfung auslässt, gilt auch hier.
+3. Sonst übernimmt RSR den Druck, und „Also pass your press to the game“ entscheidet, ob das Spiel ihn zusätzlich bekommt – für eine
+   geprüfte Bewegung ebenso wie für jede andere Aktion.
+
 **Ein abgefangener Tastendruck auf einen Verbündeten behält sein Ziel.** Drückt der Spieler eine freundliche Aktion und
 gibt das Spiel dabei ein Gruppenmitglied oder ihn selbst als Ziel mit, geht der Befehl auf dieses Ziel, wie bei einem
 Makro (`ActionQueueManager.PressedFriendlyTarget`).
@@ -1369,6 +1380,9 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
 - *Begriffe* (sein Hinweis, 03.11.2026): Im Spiel heißen Heiltränke „Potion" (Kategorie „Medicine"), die Schadensbuffs
   „Gemdraught" oder „Tincture"; „pot" im englischen Spielerjargon meint die Tinktur. Upstreams „Use potion" meinte die
   Tinktur und las sich wie ein Heiltrank – auch deshalb entfernt.
+- *Die Menge der Fassung, die er trinkt* (A1694): HQ geht vor NQ, und beide geben verschieden viel, ein Super-Ether 1.800 gegen 1.400 MP, ein
+  Max-Ether 1.500 gegen 1.200 (xivapi v2, 31.12.2026), ein Heiltrank ebenso. „Fehlt so viel, wie er gibt“ liest die Menge der Fassung, die
+  im Beutel liegt; mit der Menge der HQ-Fassung wartete ein NQ-Trank länger, als er muss.
 - *Eine Wiederverwendung für alle Arzneien* (Spielblätter, xivapi 03.11.2026: `ItemAction.Action.CooldownGroup` 59 bei
   Tinkturen, Super- und Hyper-Potion, Super-Ether, Elixier und Phönixfeder; `Item.Cooldowns`: Tinktur 300 s, Super- und
   Hyper-Potion je 75 s, Super-Ether 300 s, Elixier 300 s, Phönixfeder 360 s, die Werte der NQ; Zuordnung an Item 44165,
@@ -2365,7 +2379,8 @@ gilt, und jeden Wechsel der Führung.
 Tankbuster, wen heilt RSR zuerst, wem gibt ein Heiler seine Karte – geht über `IsJobCategory`, und dort zählt ein
 Blaumagier in der Rolle seiner Mimikry (Status „Aetheric Mimicry: Tank" oder „: Healer"), ohne Tank- oder Heiler-Mimikry
 als magischer Fernkämpfer. Für den Spieler selbst gilt dasselbe über `DataCenter.Role`. Gilt für jeden Job und jede
-Regel, die nach einer Rolle fragt.
+Regel, die nach einer Rolle fragt, auch wenn sie eine ganze Liste nach Rollen trennt (`GetJobCategory`) oder nach dem
+Spieler fragt (`PlayerJobCategory`, A1694).
 
 *Begründung:* Nach der Job-Rolle allein wäre ein Blaumagier immer Damage Dealer. Läse nur eine Regel die Mimikry, gälte
 ein Mitspieler unter „Aetheric Mimicry: Healer" als Damage Dealer: Ein Tank oder Damage Dealer unter RSR öffnete seine
@@ -2690,7 +2705,9 @@ des Zeitmagiers und Reichweite 30 Yalm; die Prüfung „erreicht die Aktion das 
 
 *Was gilt (A572):* Ein Gegner, den RSR nicht angreifen darf, trifft auch keine Flächenaktion: Eine Fläche, deren
 Wirkgebiet ihn einschließt, sucht sich einen anderen Mittelpunkt oder wartet – für jeden Job, Kreis, Kegel, Linie und
-Ring nach der Form der Aktion (`GetCanTarget`), Flächen um dich ebenso wie um ein Ziel oder einen Bodenpunkt. Solche
+Ring nach der Form der Aktion (`GetCanTarget`), Flächen um dich ebenso wie um ein Ziel oder einen Bodenpunkt. Die Form
+ist die, in der die Aktion wirkt: Flammenwerfer und Apokalypsis führt das Spielblatt als Einzelziel, sie treffen einen
+Kegel vor dir (A1694); eine Linie, deren Text „before and behind you“ sagt, reicht auch hinter dich. Solche
 Gegner sind:
 - Gegner mit Stacheln („Gegner mit Stacheln“, A571), je Aktion nach ihrer Art: Eine Fläche löst den Rückwurf so sicher
   aus wie ein Einzelschlag; eine Fläche, deren Art er nicht zurückwirft oder die keinen Schaden macht, darf ihn treffen.

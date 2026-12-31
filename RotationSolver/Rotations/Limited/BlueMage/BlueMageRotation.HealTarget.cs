@@ -38,4 +38,11 @@ public partial class BlueMageRotation
 			& ActionTooltip.TryStatedDuration(MoonFlutePvE.ID, out waxing)
 			& ActionTooltip.TrySecondStatedDuration(MoonFlutePvE.ID, out waning);
 	}
+
+	/// <summary>
+	/// Whether the member to cleanse stands in Exuviation's reach around the player: the spell takes no target, so it goes out
+	/// on the player, and without the member in reach it does nothing for him (concept 07, "Wer reinigt", A1694).
+	/// </summary>
+	protected bool ExuviationReachesDispelTarget => Player is { } player && DataCenter.DispelTarget is { } member
+		&& Vector3.Distance(player.Position, member.Position) - member.HitboxRadius <= ExuviationPvE.TargetInfo.EffectRange;
 }
