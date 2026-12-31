@@ -170,6 +170,8 @@ internal static partial class BossModUpdater
 			// reaches neither the player nor more than one of the party is no area hit on this party (A273). A stack is one
 			// like a raidwide (A1701).
 			ReadTargets();
+			ReadDirections();
+			DataCenter.BMRSpotActivation = SpotActivation();
 			ReadHits(damageIn, DataCenter.BMRNextDamageType,
 				SafeCall(BMRTimeline_IPCSubscriber.PredictedDamagePlayers, 0ul, "Hints.PredictedDamagePlayers"));
 			var areaHit = DataCenter.BMRNextAreaHit;

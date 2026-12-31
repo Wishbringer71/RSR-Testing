@@ -15,27 +15,18 @@ internal static partial class BossModUpdater
 	{
 		var hits = DataCenter.BMRHits;
 		hits.Clear();
-		// The version that renamed its functions brought the list; the one before would refuse every call with an exception.
-		if (!BossModIpc.HasPresets && BMRTimeline_IPCSubscriber.GetPredictedDamage is { } list)
+		if (ListOf<BMRTimeline_IPCSubscriber.PredictedDamage>(BMRTimeline_IPCSubscriber.GetPredictedDamage, "Hints.GetPredictedDamage") is { } list)
 		{
-			try
+			var playerId = Player.Object?.EntityId ?? 0;
+			foreach (var hit in list)
 			{
-				var playerId = Player.Object?.EntityId ?? 0;
-				foreach (var hit in BMRTimeline_IPCSubscriber.ReadList<BMRTimeline_IPCSubscriber.PredictedDamage>(list()))
+				if (DiscardPastEvent(hit.In) < float.MaxValue && Enum.TryParse<PredictedDamageType>(hit.Type, out var type))
 				{
-					if (DiscardPastEvent(hit.In) < float.MaxValue && Enum.TryParse<PredictedDamageType>(hit.Type, out var type))
-					{
-						hits.Add(new(type, hit.In, hit.Players.Contains(playerId), CountParty(hit.Players), hit.Players));
-					}
+					hits.Add(new(type, hit.In, hit.Players.Contains(playerId), CountParty(hit.Players), hit.Players));
 				}
+			}
 
-				return;
-			}
-			catch (Exception ex)
-			{
-				LogIpcError("Hints.GetPredictedDamage", ex);
-				hits.Clear();
-			}
+			return;
 		}
 
 		// Its mask of those hit belongs to the soonest hit: bit 0 is the player (PartyState.PlayerSlot), 0 to 7 his party.

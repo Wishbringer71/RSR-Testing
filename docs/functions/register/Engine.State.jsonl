@@ -82,6 +82,7 @@
 {"k":"DataCenter.BMRTankbusterTargetsKnown","c":"1c5afb3c51b3","t":"45e329c1e8dd","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BaseClass()","c":"4fd166be044c","x":"True when the player is a starting class without a job stone, such as Gladiator or Arcanist. False without a player.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.BluRole","c":"f4741202640e","s":"2026-12-31T18:00Z"}
+{"k":"DataCenter.BmrDirection","c":"efd54687d06d","t":"94165fcc8106","w":"session-1706","s":"2026-12-31T21:14Z","v":[]}
 {"k":"DataCenter.BmrHit","c":"83b142f5d813","t":"65b0b72f85c9","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BmrHit.IsAreaHitOnParty","c":"2fee9e250195","t":"32ab8bd3f86c","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BmrRaidwideCast","c":"3d7475232c10","t":"ba9db2930db8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
@@ -393,7 +394,7 @@
 {"k":"DataCenter.RemoveCommandAction(uint)","c":"04a6981e89c1","t":"7c7164c98d43","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.RemovePlannedActions(IAction?)","c":"a5de75ad28c1","t":"ecc8b7de732d","w":"-","s":"2026-12-31T18:48Z","v":[]}
 {"k":"DataCenter.ResetAllRecords()","c":"49d326970041","x":"Clears the combat records and the lists of targets, hostiles, party and alliance. The list of enemies whose casts are read (AreaCasters) stays until the next target update.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"DataCenter.ResetBmrData()","c":"eb50898fcd3b","x":"Sets everything read from BossModReborn back to \"nothing known\": no module, times at float.MaxValue, position and dash safety null, the lists of hits and of enemy ranks empty. The planned actions of its cooldown planner stay.","w":"session-1705","s":"2026-12-31T21:02Z","v":[]}
+{"k":"DataCenter.ResetBmrData()","c":"0f97d6495d5a","x":"Sets everything read from BossModReborn back to \"nothing known\": no module, times at float.MaxValue, position and dash safety null, the lists of hits, enemy ranks and forbidden directions empty. The planned actions of its cooldown planner stay.","w":"session-1706","s":"2026-12-31T21:15Z","v":[]}
 {"k":"DataCenter.ResetBmrPlanData()","c":"6d6c635d6e5c","t":"2a258d090608","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.ResetCombatRecords()","c":"75bd29dcdf9d","x":"Clears everything recorded during a fight: last actions, health and damage records, projected heals, markers, tankbuster targets, holds and the caches built on them. The time of the last action is set to now, and unread deaths are learned first.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.ResetHealMeasurements()","c":"b2e4362a4680","t":"ba258e47ef9a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

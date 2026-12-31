@@ -16,6 +16,12 @@ A920 (concept 13, "Flächenanzeige: eine richtige Anzeige je Wirken"): a circle 
 |---|---|---|
 | Reaches(IBattleChara) | True when the member's hitbox touches the circle or line. A circle that follows a target is measured from where that target stands now. | beschrieben |
 
+## DataCenter.BmrDirection
+
+A facing the player must not have in In seconds: its centre and half width in radians. (beschrieben)
+
+[DataCenter.BmrTargets.cs](../../RotationSolver/Engine/State/DataCenter.BmrTargets.cs)
+
 ## DataCenter.BmrHit
 
 One predicted hit: its kind, the seconds until it lands, whether it hits the player (null: not named), how many of the party it hits, and the entity ids of those hit (null: BossModReborn before 7.5.8.40 names only the player). (beschrieben)

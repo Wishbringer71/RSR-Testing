@@ -708,9 +708,8 @@ sofort um.
 - Was jemand liest – Uhrzeit in Fenstern und Protokollen, Dateinamen –, kommt aus `LocalClock.Now`. Kein Vergleich nutzt sie.
 - `DateTime.Now`, `DateTime.Today` und `DateTimeOffset.Now` sperrt der Build (`BannedSymbols.txt`). Eine Mischung wäre
   ganzjährig um ein bis zwei Stunden falsch; bringt ein Sync eine neue Stelle mit Ortszeit, bricht der Build genau dort.
-- BossMods verbotene Flächen tragen ihre Aktivierung auf BossMods eigener Uhr: Ortszeit beim Laden plus Leistungszähler
-  (`WorldStateGameSync`, 078172423). RSR liest dieselbe Uhr (`WorldState.CurrentTime`) statt der laufenden Ortszeit; ist
-  sie nicht lesbar, gilt `LocalClock.Now`, das bis zur nächsten Umstellung dasselbe zeigt.
+- BossModReborn führt seine Zeitpunkte auf eigener Uhr. Zu RSR kommen über die Schnittstelle nur Restzeiten in Sekunden, nie ein
+  Zeitpunkt; keine Uhr von außen mischt sich also in eine Frist.
 - Zeiten, die Basisklassen abgeleiteten Rotationen geben (`LastNextGCDChange`, `ActionRec.UsedTime`, `NextAct.DeadTime`),
   sind Weltzeit; `CHANGELOG.md` nennt es.
 
@@ -719,7 +718,7 @@ Leistungszähler – sie überstünde auch eine von Hand verstellte Uhr, aber je
 umgestellte Zeile in Upstreams Dateien kann einen Merge berühren.
 *Falsifikation:* (1) *Kein Defekt:* `DateTime.Now` liefert die Ortszeit ohne Versatz; die Differenz zweier Werte über die
 Umstellung enthält die Stunde. (2) *Option falsch, eine Stelle bleibt übersehen:* Der Compiler zählt sie, nicht die Suche. Von außen kommen nur
-BossMods Aktivierung (oben), der Stempel seiner Einstellungen (nur auf Gleichheit geprüft) und `Framework.LastUpdate` (ebenso). (3) *Ausgeliefert, und
+der Stempel von BossModReborns Einstellungen (nur auf Gleichheit geprüft) und `Framework.LastUpdate` (ebenso). (3) *Ausgeliefert, und
 nichts ändert sich:* an jedem anderen Tag gewollt.
 
 ### Schreiben von Dateien: verweigert ist kein Fehler

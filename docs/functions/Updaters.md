@@ -133,12 +133,15 @@ Reads BossModReborn's predicted hits into DataCenter.BMRHits (concept 08, "Die g
 | \_safeIsPositionSafe | Asks BossMod whether a position is safe. Gives true (safe) when BossMod does not offer the question or the call fails; a failure is logged at most every 10 s. | beschrieben |
 | CountParty(List\<ulong\>) | How many of the player's party, himself included, are among these entity ids. | beschrieben |
 | DiscardPastEvent(float) | Turns a time of zero or less until a predicted damage event into float.MaxValue, no prediction, and passes any other on: an event already past would win the minimum against a valid prediction. | beschrieben |
+| ListOf\`1(Func\<string\>?, string) | The entries of one of BossModReborn's lists; null when it has none to ask or the call fails. The version that renamed its functions brought the lists; the one before would refuse every call with an exception. | beschrieben |
 | LogIpcError(string, Exception) | Logs a failed BossModReborn call at debug level, at most once per ErrorLogIntervalMs for each endpoint. | beschrieben |
 | NormalizeTimer(float) | = float.IsFinite(value) && value \> 0f ? value : float.MaxValue | abgeleitet |
+| ReadDirections() | Fills DataCenter.BMRDirections, asking for the list only while there is one; a duty can forbid a direction without an active module. | beschrieben |
 | ReadHits(float, PredictedDamageType, ulong) | Fills DataCenter.BMRHits: every predicted hit with those it names, or, from a BossModReborn before 7.5.8.40, what its single values tell. nextIn, nextType and nextPlayers describe its soonest hit; hits already due are left out. | beschrieben |
 | ReadTargets() | Fills DataCenter.BMRTargets; leaves it empty without an active module, with a BossModReborn before 7.5.8.40 and when the call fails. | beschrieben |
 | SafeCall\`1(Func\<T\>?, T, string) | Calls a BossModReborn function and returns its result, or the fallback when the function is not bound or throws; a failure is logged. | beschrieben |
-| Update() | Refreshes all BossModReborn values in DataCenter, the ranks of the enemies among them, or resets them when it is not available. | beschrieben |
+| SpotActivation() | Seconds until a zone on the player's spot turns active, float.MaxValue without one; null from a BossModReborn before 7.5.8.40, without a player and when the call fails. | beschrieben |
+| Update() | Refreshes all BossModReborn values in DataCenter, the ranks of the enemies, the forbidden directions and the danger on the player's spot among them, or resets them when it is not available. | beschrieben |
 
 ## CancelCastUpdater
 

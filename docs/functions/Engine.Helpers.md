@@ -1180,7 +1180,7 @@ Concept 01, B7 (A1263): the damage over time on your familiar, read from its las
 
 ## GazeWatch.Gazer
 
-What the eye came from, kept as values so a frame builds no text; Describe writes it for the trace. Trusted is false for a gaze that hit despite RSR's facing in this build (A786, A809): it still holds actions over the whole cast, and RSR no longer turns for it - a facing chosen for another gaze still keeps clear of it. Margin (A789) widens the gaze's half width by the angle the player's and the eye's movement makes until it resolves. Who is the id of the figure the gaze comes from, read when the gaze was built (A827): a gaze outlives its frame, and a figure held past it may be gone - every property of it, the id included, then calls through a dead table. (1× bestätigt)
+What the eye came from, kept as values so a frame builds no text; Describe writes it for the trace. Trusted is false for a gaze that hit despite RSR's facing in this build (A786, A809): it still holds actions over the whole cast, and RSR no longer turns for it - a facing chosen for another gaze still keeps clear of it. Margin (A789) widens the gaze's half width by the angle the player's and the eye's movement makes until it resolves. Who is the id of the figure the gaze comes from, read when the gaze was built (A827): a gaze outlives its frame, and a figure held past it may be gone - every property of it, the id included, then calls through a dead table. (beschrieben)
 
 [GazeWatch.cs](../../RotationSolver/Engine/Helpers/GazeWatch.cs)
 
@@ -1204,7 +1204,7 @@ A "look" or "no look" marker and the eyes it was matched to, kept after their ca
 
 ## GazeWatch.Origin
 
-One of Cast, PlayerStatus, MemberStatus, Marker. (abgeleitet)
+One of Cast, PlayerStatus, MemberStatus, Marker, Module. (abgeleitet)
 
 [GazeWatch.cs](../../RotationSolver/Engine/Helpers/GazeWatch.cs)
 
@@ -1737,7 +1737,7 @@ When "Lock movement while casting" holds the character and when it yields (conce
 | AiMustMove(float, out string) | When BossMod's AI must walk. | 1× bestätigt |
 | AnnouncedPartyHitIn(out IBattleChara?) | Seconds until the next announced hit on the party: BossMod's raidwide, or a listed area cast under way - a helper's too (A750). The caster is that of the first such cast unless BossMod names a raidwide more than a GCD before it. | 1× bestätigt |
 | BossModLeewayKnown() | BossMod's movement module reports its leeway as the cast limit; the classic AI leaves it unlimited, and the player's own movement keys set it to zero. | 1× bestätigt |
-| BossModSpotSafe() | Whether BossMod leaves the player's spot outside its forbidden zones; true without BossMod. | 1× bestätigt |
+| BossModSpotSafe() | Whether no forbidden zone of BossMod lies on the player's spot, now or later; true without BossMod. Before BossModReborn 7.5.8.40 its dash check answers, which also refuses every spot while a module forbids dashes. | beschrieben |
 | CastYields(out string) | Whether the lock lets go during a spell: the game has its answer (the slidecast window - moving no longer breaks it, CastInfo.ResponseSourceSequence), BossMod moves the player (it moves mid-spell only when its goal would otherwise be out … | 1× bestätigt |
 | CertainDodgeableWithin(float) | The earliest enemy cast landing within window seconds that certainly reaches the player and that a step avoids ( DataCenter.CastCertainlyDodgeable): a spell ending after it is broken by the step or stands in the hit. Null when none. | 1× bestätigt |
 | ChannelStartBarred(uint) | Whether a channel must not start now: its spot turns dangerous within its purpose, BossMod's AI walks and must move or was not stopped by the lock, the player walks unlocked, or the next GCD would cut its finish. | beschrieben |
@@ -1753,9 +1753,8 @@ When "Lock movement while casting" holds the character and when it yields (conce
 | PreCastYields(float, out string) | Whether the lock lets go before a spell RSR is about to press: BossMod moves, or the spot is in danger. | 1× bestätigt |
 | PurposeLeft(in Channel, float) | How long a channel still has to stand to pay off: a party mitigation up to the announced party hit it is for, one with a finish until its own animation lock lets that go, the rest for what remains of them. | 1× bestätigt |
 | ReadyNow(ActionID) | Whether the game would take the action now on the player: learned, off cooldown, its cost paid. | 1× bestätigt |
-| SpotDangerIn() | Seconds until BossMod's zone on the player's spot activates; float.MaxValue when the spot is safe. Where the zone list cannot be read and the spot is forbidden, the activation of the earliest zone anywhere. | beschrieben |
+| SpotDangerIn() | Seconds until BossMod's zone on the player's spot activates; float.MaxValue when the spot is safe. Where BossMod does not say it for a spot and this one is forbidden, the activation of the earliest zone anywhere. | beschrieben |
 | SpotInDanger(float) | The player's spot is in danger: BossMod forbids it, or RSR sees a hit only a step avoids landing within window seconds ( RaiseProtection.FirstDodgeableWithin), or the game shows a mechanic that may need his feet … | 1× bestätigt |
-| SpotZoneActivation() | Seconds until a BossMod zone on the player's spot turns active, float.MaxValue when none; null when the zones cannot be read (no BossMod, or its list unreadable - then BossMod's IPC answers). | 1× bestätigt |
 | WalkToAiDestination() | Seconds the AI needs to its destination at the speed it reads; zero when either is unknown. | 1× bestätigt |
 
 ## MovementLock.Channel

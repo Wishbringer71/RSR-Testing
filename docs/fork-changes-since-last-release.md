@@ -55,6 +55,11 @@ What this release changes in the fight. For the whole distance from upstream, se
   (Ultimate), for instance, the spiny plume without a tether stays with the off tank. Your targeting type decides among enemies of the same rank. "Follow BossModReborn's target order" is on by default.
 - **Casts BossModReborn says to stun are stunned**, on a boss too, for instance Mortal Ray in the Sunken Temple of Qarn. Of several casts to
   interrupt, the one BossModReborn names goes first.
+- **RSR no longer turns you into a direction BossModReborn forbids** (7.5.8.40 or later): a bait, an arrow you stand on, an orb to look at or away
+  from. Just before it counts, RSR attacks from a safe angle or waits. Examples are Neuro Squama in the Lost City of Amdapor (Hard) and
+  Suzaku's arrow platforms. BossModReborn still does the turning.
+- **"Lock movement while casting" goes by the danger on your own spot** with BossModReborn 7.5.8.40 or later. With an older version it may let go
+  earlier, for a zone elsewhere.
 - **Stacks get party mitigation as soon as BossModReborn announces them** (7.5.8.40 or later), like a raidwide, also where no marker shows. A tower on
   another player no longer hides the raidwide behind it.
 - **Raises follow the party list you see**, from the top. With "Raise non-healers from the bottom of the party list up" they start at the bottom.

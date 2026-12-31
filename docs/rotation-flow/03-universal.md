@@ -5851,8 +5851,13 @@ party member in danger before an announced hit and no other party mitigation is 
     Der Zweck eines Gruppenschutzes wie Waffengang endet mit dem angekündigten Gruppentreffer (BossMods Raidwide oder
     ein gelisteter Flächenzauber im Wirken), der von Tanzimprovisation mit ihrem Abschluss, der eines anderen Kanals mit
     seiner Restzeit.
-    Die Aktivierung je Ort liest RSR aus BossMods Flächenliste (`AIHints.ForbiddenZones`: Form und Aktivierung je
-    Fläche, über `DalamudReflector`), sonst gilt die früheste Fläche überhaupt (`Hints.ForbiddenZonesNextActivation`).
+    Wann eine Fläche an deinem Ort aktiv wird, sagt BossModReborn (`Hints.PositionSafeFor`, ab 7.5.8.40; A1705). Bei einer älteren
+    Fassung gilt die früheste Fläche überhaupt, solange dein Ort verboten ist (`Hints.ForbiddenZonesNextActivation`): Die Sperre gibt dann
+    eher zu früh frei, nie zu spät. Stehst du außerhalb der Arena, wie das Modul sie kennt, meldet BossModReborn „sofort“, auch ohne
+    Fläche; RSR wertet das nicht als Gefahr (`Hints.IsInArena`). Sonst erwartete RSR am Rand einer Arena, deren Boden weiter reicht als die
+    Grenze des Moduls, in jedem Bild, dass du gleich gehst, und hielte Zauber und Kanäle zurück.
+    *Ausgeschlossen:* die Felder von BossModReborn selbst zu lesen. Ein umbenanntes Feld machte die Auskunft still ungenau, und die
+    Schnittstelle beantwortet dieselbe Frage.
   - *Waffengang hält in Gefahr* nur, wenn das Bleiben ein Leben rettet (A1392): Ein Gruppentreffer steht aus
     (`DataCenter.AreaHitPending`), du selbst stehst nicht in der kritischen Klasse, kein Ersatz ist bereit, und für ein
     anderes Mitglied der kritischen Klasse mit Arms Up gilt beides:
@@ -6628,8 +6633,8 @@ Omen, keine Blicke (A773).
   2). Von den 45 ohne Marke bleiben Blicke, was „Nur der Name“ nicht ausnimmt, darunter die Helferfassungen von „Mortal Gaze“, „Hex Eye“, „Petrifaction“ und
   „Evil Eye“. Die Namen liest RSR einmal im Hintergrund, am englischen Blatt; bis dahin zählt das Kennzeichen. Scheitert
   das Lesen, versucht RSR es nach dem nächsten Gebietswechsel erneut, statt die Sitzung ohne Namen zu bleiben. Was
-  BossModReborn nur in selbst gebauten Blicken führt, zählt nicht; Status, Kopfmarker und umgekehrte Namen ergänzen die
-  Quellen (A776, „Umkehrung und Auge zur Laufzeit“).
+  BossModReborn nur in selbst gebauten Blicken führt, kommt als verbotene Richtung („BossModReborns verbotene
+  Richtungen“, A1704); Status, Kopfmarker und umgekehrte Namen ergänzen die Quellen (A776, „Umkehrung und Auge zur Laufzeit“).
 - *In den Blick drehen:* Mit „Auto face target“ dreht das Spiel die Figur beim Auslösen genau aufs Ziel. Liegt das Auge
   dann innerhalb von 45°, blickt die Figur es an. Mit „Turn away from gaze attacks“ ersetzt RSR dieses Drehen im Vorlauf
   durch eine sichere Richtung im Kegel der Aktion („Richtig stehen und weiter treffen“, A778). Das Auge eines Wirkens
@@ -6978,10 +6983,11 @@ Omen, keine Blicke (A773).
     Heilzone für Verhängnis, führt BossMod ihn über RSRs Voreinstellung dorthin
     („Tödlicher Zähler: BossMod führt dich zur Heilung“). Den Blick selbst verhindert nur das Nicht-Hinsehen.
 - *Optionen:* (0) nichts. (1) Upstreams Liste „Gaze/Stop“ füllen: eine Id je Kampf, und sie sperrt nur Zauber. (2)
-  BossModReborn fragen: Seine verbotenen Richtungen gibt es nicht heraus (A575), und #3499 kannte es bis 7.5.8.15 nicht.
+  Nur BossModReborn fragen: Seine verbotenen Richtungen gibt es erst ab 7.5.8.40 heraus, ohne es fehlte jeder Schutz, und #3499
+  kannte es bis 7.5.8.15 nicht. Als zweite Quelle nimmt RSR sie auf („BossModReborns verbotene Richtungen“).
   (3) Die Regel „Nicht in einen Blick drehen“. *Gewählt:* (3). Sie deckt jeden Kampf aus dem Blatt, auch ohne
-  BossModReborn, und mit ihm wirkt sie in dieselbe Richtung. Wo beide verschiedene Augen kennen, drehen sie
-  gegeneinander; das misst RSR („gaze: turn undone …“) und hält dann zurück (Gegenthese 2 unter
+  BossModReborn, und mit ihm wirkt sie in dieselbe Richtung. Kennt nur BossModReborn ein Auge, hält RSR sich beim eigenen
+  Drehen davon fern. Drehen beide trotzdem gegeneinander, misst das RSR („gaze: turn undone …“) und hält dann zurück (Gegenthese 2 unter
   „Zeitraum und Wegdrehen“).
 - *Gegenthese 1 (kein Defekt, er dreht sich selbst weg):* Das tut er, und RSR drehte ihn mit der nächsten Aktion zurück.
   Am Mitschnitt: Das Verhängnis traf 9 von 24, alle nach #3499.
@@ -7243,11 +7249,39 @@ seinen Mitschnitten und im Spiel zum Teil. Beobachtet ist am Tödlichen Strahl d
     diesen Blick, nach einem weiteren Treffer gar nichts. Ohne die Anmeldung beim Zurückhalten hielte ein Blick mit
     falschem Sinn bei jedem Wirken das Ziel zurück, das ihn zum echten Auge dreht – ohne Grenze. Die Grenze von zwei
     Treffern wiegt schwerer.
+- *BossModReborns verbotene Richtungen* (A1704; `Hints.GetForbiddenDirections`, BossModReborn ab 7.5.8.40): Seine Module nennen Richtungen,
+  in die du zu einem Zeitpunkt nicht sehen darfst, auch wo weder Blatt noch Status noch Marker es sagen.
+  - *Im Kampf:*
+    - Achamoth (The Lost City of Amdapor (Hard)): Neuro Squama legt vor jede Figur einen Kegel; wer zur Mitte sieht, trifft die Gruppe. RSRs nächste
+      Sofortaktion drehte dich zum Boss.
+    - Suzaku (normal und extrem): Auf der Plattform zählt die Richtung ihres Pfeils.
+    - False Idol (Nier-Allianzraid): Black Dissonance verlangt den Blick zum Ring, White Dissonance den Blick weg.
+  - *Was RSR daraus macht:* Eine solche Richtung zählt wie ein Blick, wenn eine Aktion dich dreht: Im Vorlauf nimmt sie kein Ziel, um das
+    keine sichere Richtung bleibt, sonst dreht RSR dich beim Auslösen in den sicheren Teil des Kegels. Dreht RSR dich weg von einem eigenen
+    Blick, meidet es auch diese Richtungen; bleibt dann keine übrig, zählt der Blick allein, weil er sicher trifft.
+  - *Was RSR nicht tut:* Es dreht dich nicht von sich aus aus einer Richtung, die nur das Modul verbietet. Manche hängen an einem Plan des
+    Moduls (Wingmark bei Sugar Riot: der gewählte Absprungpunkt), und wer nach einem anderen steht, würde falsch gedreht. BossModReborn dreht
+    dort selbst, ab Werk an. RSR lernt aus ihnen auch nichts: Welcher Treffer zu einer Richtung gehört, sagt die Meldung nicht. Ein Irrtum
+    des Moduls kostet deshalb eine wartende Aktion, kein Leben.
+  - *Noch keine Verzögerung gemessen* (vor der ersten Aktion im Gebiet): Dann hält RSR nur im letzten Bild, ohne Wegdrehen dazu einen GCD davor. Über die ganze Ansage zu
+    halten, sperrte jede drehende Aktion, und ohne Aktion käme nie eine Messung zustande.
+  - *Doppelt gemeldet:* Kennt RSR den Blick selbst – gleiche Richtung, gleicher Zeitpunkt bis auf den Nachlauf der Wirkung und den Vorlauf –, gilt
+    seine eigene Fassung. Sonst kehrte ein Blick zurück, den der gestufte Rückfall schon losgelassen hat.
+  - *Ohne Wegdrehen* („Turn away from gaze attacks“ aus) hält RSR einen GCD vor dem Vorlauf zurück, damit du dich nach der letzten Aktion
+    selbst ausrichten kannst (wie vor einem Zwangsmarsch), nicht über die ganze Ansage: Module nennen Richtungen viele Sekunden im Voraus.
+  - *Optionen:* (0) Nichts: Achamoth, Suzaku und False Idol wie oben. (A) Gebaut. (B) Auch von sich aus drehen: Doppelung mit BossModReborn, mit
+    dem Risiko des falschen Plans. (C) Nur halten, nie den sicheren Teil suchen: verliert Aktionen, die von der Seite gehen.
+    *Stärken von (A):* deckt jeden Kampf, dessen Modul eine Richtung nennt. *Schwächen:* nur mit BossModReborn; Schaden im Vorlauf.
+    *Chancen:* neue Kämpfe ohne eigene Liste. *Bedrohungen:* eine falsche Richtung, begrenzt auf Schaden.
+  - *Gegenthese (BossModReborn dreht dich ohnehin zurück):* Der Server hält die Richtung einer Aktion eine Weile fest (A809), und seinen
+    eigenen Halt setzt BossModReborn nur gegen Zauber. Eine Sofortaktion im letzten Augenblick traf deshalb trotzdem.
+  - *Gegenthese (nichts ändert sich):* Wo Blatt, Liste oder Status den Blick schon nennen, ändert sich nichts. Neu sind die selbst gebauten
+    Mechaniken der Module.
+  - *Spur:* „gaze: holding actions that turn … a direction BossModReborn forbids“.
 - *BossModReborns Halt* (Wechselwirkung, A809): BossModReborn setzt bei RSR jedes Bild „NoCasting“, solange eine
-  verbotene Richtung weniger als 0,75 s voraus liegt, für den Rest der Mechanik oder 1 s (`AIHintsBuilder`, 35a908ad7,
-  Zeilen 100–122). Bei jedem Blick, den BossModReborn kennt, beginnt RSR so etwa 2 s keinen Zauber, auch wenn er richtig
-  steht (B2); Sofortaktionen laufen weiter. RSR behält das: Über die Schnittstelle kommt nur der Zustand, nicht welche
-  Mechanik ihn setzt, und eine verbotene Richtung, die RSR nicht kennt, schützte sonst niemand. Für Destrudo (#44355,
+  verbotene Richtung weniger als 0,75 s voraus liegt, für den Rest der Mechanik oder 1 s (`AIHintsBuilder`, 7.5.8.40). Bei jedem Blick, den BossModReborn kennt, beginnt RSR so etwa 2 s keinen Zauber, auch wenn er richtig
+  steht (B2); Sofortaktionen laufen weiter. RSR behält das: Der Zustand sagt nicht, wer ihn setzt – BossModReborn vor
+  einem Blick, vor Pyretisch oder der Spieler selbst mit dem Befehl –, und ein übergangener Halt vor Pyretisch tötet. Für Destrudo (#44355,
   Kennzeichen 25) kommt der Halt über BossModReborns Automatik auch ohne Modul, für #3499 erst ab BossModReborn
   7.5.8.16; wo er fehlt, schützt RSR selbst.
 - *Marker ohne Auge* (T8, A809): Findet ein Marker kein Wirken, das mit ihm endet, schreibt RSR das einmal
@@ -7354,7 +7388,7 @@ Alle Jobs (A1007).
     sich selbst noch drehen will: Das kann er, denn RSR dreht nicht.
   - (2) hat den Nutzen nur, wo ein Modul die Richtung kennt. Dort dreht BossMods eigene Ausrichtung schon. Halten
     genügt, damit RSR sie nicht zurückdreht. (2) ist deshalb eine Doppelung mit dem Risiko des Gegeneinanderdrehens;
-    verworfen.
+    verworfen. Das gilt auch, seit BossModReborn die Richtungen herausgibt („BossModReborns verbotene Richtungen“).
   - (3) lässt die Lage ohne Modul offen, in der der Spieler selbst zielt und RSR ihn ebenso verdreht. Verworfen.
 - *Gewählt:* (1). Die Regel gilt für alle Jobs und Lagen.
 - *Zeit zum Ausrichten:* Jede Aktion, die dreht, dreht die Figur wieder zum Ziel. Ein Spieler, der von Hand steht, muss

@@ -45685,6 +45685,25 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Ursache:* Schreibt `apply` in den Code, liest es ihn danach neu ein; der Auszug der Stufenmethoden wurde dabei nicht neu gebildet, und `settle` hielt sie für unbeschrieben.
 - *Behebung:* `settle` bildet den Auszug selbst, sodass kein Aufrufer ihn vergessen kann. Die Zeiten sind auf den vorigen Stand zurückgesetzt. Regressionsfall „a stage read anew from the code keeps its stamp“ schlägt am alten Stand fehl.
 
+### A1704 · BossModReborn 7.5.8.40: verbotene Blickrichtungen (31.12.2026)
+- *Anlass:* TODO „BossMods neue Vorhersagen“, dritte Meldung: `Hints.GetForbiddenDirections` (Mitte, halbe Breite, Sekunden bis zur Wirkung).
+- *Lage im Kampf:* RSRs Blickwache kannte Wirken, Status, Marker und Mitglieder als Auge. Köder, Pfeilplattformen und selbst gebaute Augen der Module kannte sie nicht: Eine Aktion im letzten Augenblick drehte die Figur in die verbotene Richtung, und der Server hält die Richtung einer Aktion eine Weile (A809).
+- *Jetzt:* Die Richtungen sind eine weitere Quelle der Blickwache (`GazeWatch.Directions.cs`). Im Vorlauf dreht eine Aktion nur in den sicheren Teil ihres Kegels oder wartet; dreht RSR von einem eigenen Blick weg, meidet es sie mit. Von sich aus dreht RSR für sie nicht, und es lernt aus ihnen nichts.
+- *Verworfen:* selbst drehen (BossModReborn tut es ab Werk; bei Sugar Riot hängt die Richtung an einem Absprungpunkt, den das Modul wählt); nur halten ohne sicheren Teil (verliert Aktionen von der Seite); „NoCasting“ von BossModReborn dafür übergehen (der Zustand sagt nicht, wer ihn setzt).
+- *Doppelungen beseitigt:* Der Ausdruck „Vorlauf oder ein Bild“ stand viermal in `GazeWatch.cs` und steht jetzt in `OrFrame`; Fassungsprüfung, Aufruf und Fehlerfang der drei Listen von BossModReborn stehen in `BossModUpdater.ListOf`.
+- *Im Code-Review gefunden, vor dem Commit berichtigt:* Vor der ersten gemessenen Verzögerung wäre der Vorlauf unendlich gewesen, und jede drehende Aktion hätte über die ganze Ansage geruht. Mit „Turn away from gaze attacks“ aus fehlte die Zeit, sich nach der letzten Aktion selbst auszurichten.
+- *Prüfgrad:* statisch, Vertragsprüfung, Compile. Im Spiel nicht beobachtet; kein zweiter Prüfer (die Prüfrunde zu Konzept 03 ist verbraucht).
+- *Vorhersage:* In einem Kampf, dessen Modul eine Richtung nennt, die RSR nicht selbst kennt, steht „gaze: … a direction BossModReborn forbids“ in `DefenseTrace.log`. Widerlegt ist die Regel, wenn unmittelbar vor dem Treffer eine Aktion fiel, deren Ziel in der verbotenen Richtung stand.
+
+### A1705 · BossModReborn 7.5.8.40: Gefahr an der eigenen Stelle über die Schnittstelle statt aus fremden Feldern (31.12.2026)
+- *Anlass:* TODO „BossMods neue Vorhersagen“, letzte Meldung: `Hints.PositionSafeFor`.
+- *Vorher:* RSR las BossModReborns Flächenliste aus dessen privaten Feldern. Ein umbenanntes Feld hätte die Auskunft still auf „früheste Fläche überhaupt“ zurückgeworfen: Die Bewegungssperre gäbe dann für eine Fläche am anderen Ende der Arena frei.
+- *Jetzt:* `BossModUpdater.SpotActivation` fragt die Schnittstelle; Leser sind Bewegungssperre, Kanalbeginn und die Gehvorhersage (`MoveForecast`). `BMRZones_Reflection.cs` ist entfernt: einziger Leser war `MovementLock`.
+- *Unterschied der beiden Auskünfte:* `PositionSafeFor` meldet außerhalb der Arena und in einem Hindernis 0. In einem Hindernis ist das Gefahr; außerhalb der Arena allein nicht, dort fragt RSR `Hints.IsInArena` dazu.
+- *Preis:* Wer ein BossModReborn vor 7.5.8.40 nutzt, bekommt die gröbere Auskunft; sie gibt eher zu früh frei, nie zu spät.
+- *Geprüft, ohne Nutzen:* `Hints.IsBackdashSafe`. RSR rechnet den Landepunkt eines Rücksprungs selbst und fragt `Hints.IsDashSafe` mit Start und Ziel; beide enden in derselben Prüfung (`ActionPredicate.IsDashSafe`).
+- *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

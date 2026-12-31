@@ -86,13 +86,6 @@ nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigt
 
 ## Warten auf Daten oder Fremde
 
-### BossMods neue Vorhersagen: geteilter Schaden, alle Treffer, Unterbrechungsziele · N
-BossModReborn 7.5.8.40 meldet mehr als zuvor. Offen sind die verbotenen Blickrichtungen (`Hints.GetForbiddenDirections`: Ein Marsch oder Köder, den nur
-das Modul kennt, dreht dich heute in den Schaden) und die Sicherheit einer Stelle (`Hints.PositionSafeFor` statt des Lesens fremder Felder).
-Ort: Blickwache, `MovementLock`.
-Nächster Schritt: je Meldung im Loop prüfen, welche Regel sie verbessert.
-Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
-
 ### PvP: Guard-Vorhersage an einer PvP-Partie prüfen · N
 
 Ob die Vorhersage der Gesundheit Guard in PvP nicht später auslöst als die aktuelle Gesundheit, ist nicht gemessen;

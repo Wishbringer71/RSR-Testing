@@ -119,7 +119,7 @@ Rotationsbasis unter `Rotations/Core/` und den Jobordnern; die Rotationen aus `R
 | `UI/ExtraWindows` | 18 | 5.894 | 663 | gelesen wie `UI/MainWindow` (12.11.2026, ohne Befund) |
 | `Helpers` | 4 | 544 | 447 | gelesen (12.11.2026, ohne Befund): `NoCastingStatusHelper`, `CrucibleWindowTrace`, `BestiaryTrace` (meldet alle Hörer und den Hook beim Entladen ab) |
 | `RebornRotations/Melee` | 6 | 4.560 | 447 | gelesen (12.11.2026, ohne Befund; dazu die Fork-Zeilen von `Ranged/MCH`, `BRD`, `DNC`) |
-| übrige (je unter 300 Fork-Zeilen) | 138 | 37.391 | 1.477 | gelesen (12.11.2026, ohne Befund): `Commands/RSCommands_Actions` (Reraise-Schutz, Abschalten beim Tod), `IPC/BMRZones_Reflection`, die IPC-Abonnenten, `RSCommands_BasicInfo`, die Generator-Änderungen; in `ExtraRotations` nur die zentral bedingten Zeilen (die übrigen Rotationen bearbeitet der Fork nur, wo sie mit seinen Änderungen verträglich sind; CLAUDE.md, „Nutzungsprofil“) |
+| übrige (je unter 300 Fork-Zeilen) | 138 | 37.391 | 1.477 | gelesen (12.11.2026, ohne Befund): `Commands/RSCommands_Actions` (Reraise-Schutz, Abschalten beim Tod), die IPC-Abonnenten, `RSCommands_BasicInfo`, die Generator-Änderungen; in `ExtraRotations` nur die zentral bedingten Zeilen (die übrigen Rotationen bearbeitet der Fork nur, wo sie mit seinen Änderungen verträglich sind; CLAUDE.md, „Nutzungsprofil“) |
 
 ### Befunde
 

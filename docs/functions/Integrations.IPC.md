@@ -58,6 +58,12 @@ What BossModReborn sends as lists since 7.5.8.40 (concept 08, "Die ganze Treffer
 | IsEnabled | = IPCSubscriber\_Common.IsReady("BossModReborn") | abgeleitet |
 | ReadList\`1(string?) | Reads one of BossModReborn's lists from its JSON text; empty for an empty text. | beschrieben |
 
+## BMRTimeline_IPCSubscriber.ForbiddenDirection
+
+One entry of Hints.GetForbiddenDirections: a facing in radians, its half width and the seconds until it counts. (beschrieben)
+
+[BMRTimeline_IPCSubscriber.Hints.cs](../../RotationSolver/Integrations/IPC/BMRTimeline_IPCSubscriber.Hints.cs)
+
 ## BMRTimeline_IPCSubscriber.PredictedDamage
 
 One entry of Hints.GetPredictedDamage, named as BossModReborn names its fields: the kind by its enum member's name, the seconds until it lands, the entity ids of those it hits. check\_bmr\_contract.py holds the names. (beschrieben)
@@ -69,17 +75,6 @@ One entry of Hints.GetPredictedDamage, named as BossModReborn names its fields: 
 One enemy of Hints.GetTargets, the fields RSR reads (concept 03, "BossModReborns Reihenfolge und Sperren"). (beschrieben)
 
 [BMRTimeline_IPCSubscriber.Hints.cs](../../RotationSolver/Integrations/IPC/BMRTimeline_IPCSubscriber.Hints.cs)
-
-## BMRZones_Reflection
-
-BossModReborn's forbidden zones with their activation, read from its hints object (concept 03, "Bewegungssperre beim Wirken und die KI von BossMod", A652). The IPC names only the earliest zone anywhere ( Hints.ForbiddenZonesNextActivation), so a channel ended for a zone elsewhere; the hints carry each zone's shape and activation ( AIHints.ForbiddenZones, BossmodReborn 27be422). Any failure - BossMod absent, a field renamed, a shape that throws - gives null until BossMod is loaded anew, and the caller falls back to the IPC, which only lets go earlier, never later. (1× bestätigt)
-
-[BMRZones_Reflection.cs](../../RotationSolver/Integrations/IPC/BMRZones_Reflection.cs)
-
-| Funktion | Was sie tut | Stand |
-|---|---|---|
-| ActivationAt(Vector3) | Seconds until the earliest of BossMod's forbidden zones that covers position turns active - zero or less when one is active now, float.MaxValue when none covers it; null when the zones cannot be read. | 1× bestätigt |
-| Resolve(object) | Looks up by reflection the BossMod fields and methods needed to read its forbidden zones and stores them. Returns false when one the zone query needs is missing or has another type; BossMod's own clock is optional. | beschrieben |
 
 ## BossModIpc
 

@@ -53,7 +53,10 @@ internal static class MovementLock
 	/// </summary>
 	internal static bool LockFailsAgainstAi { get; private set; }
 
-	/// <summary>Whether BossMod leaves the player's spot outside its forbidden zones; true without BossMod.</summary>
+	/// <summary>
+	/// Whether no forbidden zone of BossMod lies on the player's spot, now or later; true without BossMod. Before
+	/// BossModReborn 7.5.8.40 its dash check answers, which also refuses every spot while a module forbids dashes.
+	/// </summary>
 	internal static bool BossModSpotSafe()
 	{
 		var player = Player.Object;
@@ -62,9 +65,9 @@ internal static class MovementLock
 			return true;
 		}
 
-		// BossMod's own zone list says it exactly; its IPC answers through the dash check, which also refuses every spot
-		// while a module forbids dashes.
-		return SpotZoneActivation() is { } activation ? activation == float.MaxValue : DataCenter.IsMovementDestinationSafe(player.Position);
+		// BossModReborn's answer for the spot is exact; before 7.5.8.40 only its dash check answers, which also refuses every
+		// spot while a module forbids dashes.
+		return DataCenter.BMRSpotActivation is { } activation ? activation == float.MaxValue : DataCenter.IsMovementDestinationSafe(player.Position);
 	}
 
 	/// <summary>
@@ -337,14 +340,12 @@ internal static class MovementLock
 	// own movement keys set it to zero.
 	private static bool BossModLeewayKnown() => DataCenter.BMRMaxCastTime < float.MaxValue && !DataCenter.BMRMoveRequested;
 
-	// Seconds until a BossMod zone on the player's spot turns active - from BossMod's zone list, else the earliest zone
-	// anywhere while the spot is forbidden; float.MaxValue when the spot is free.
 	/// <summary>
-	/// Seconds until BossMod's zone on the player's spot activates; float.MaxValue when the spot is safe. Where the
-	/// zone list cannot be read and the spot is forbidden, the activation of the earliest zone anywhere.
+	/// Seconds until BossMod's zone on the player's spot activates; float.MaxValue when the spot is safe. Where BossMod does
+	/// not say it for a spot and this one is forbidden, the activation of the earliest zone anywhere.
 	/// </summary>
 	internal static float SpotDangerIn()
-		=> SpotZoneActivation() ?? (BossModSpotSafe() ? float.MaxValue : DataCenter.BMRForbiddenZonesNextActivation);
+		=> DataCenter.BMRSpotActivation ?? (BossModSpotSafe() ? float.MaxValue : DataCenter.BMRForbiddenZonesNextActivation);
 
 	/// <summary>
 	/// True when the player's spot is in danger within the window (seconds): BossMod forbids it now, a dodgeable hit
@@ -448,26 +449,9 @@ internal static class MovementLock
 			&& manager->GetActionStatus(ActionType.Action, (uint)Service.GetAdjustedActionId(action), player.GameObjectId) == 0;
 	}
 
-	// Per game frame: the zone activation on the player's spot (several readers ask each frame) and the earliest certain hit.
-	private static DateTime _spotFrame;
-	private static float? _spotActivation;
+	// The earliest certain hit, once per game frame: several readers ask for it.
 	private static DateTime _certainFrame;
 	private static AnnouncedHitOnPlayer? _certain;
-
-	// Seconds until a BossMod zone on the player's spot turns active, float.MaxValue when none; null when the zones cannot
-	// be read (no BossMod, or its list unreadable - then BossMod's IPC answers).
-	private static float? SpotZoneActivation()
-	{
-		var frame = Svc.Framework.LastUpdate;
-		if (frame != _spotFrame)
-		{
-			_spotFrame = frame;
-			var player = Player.Object;
-			_spotActivation = player == null || DataCenter.BMRIsPositionSafe == null ? null : BMRZones_Reflection.ActivationAt(player.Position);
-		}
-
-		return _spotActivation;
-	}
 
 	/// <summary>
 	/// Returns the enemy cast that ends first among those certain to reach the player and avoidable by a step, with the

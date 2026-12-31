@@ -17,14 +17,16 @@ namespace RotationSolver.Engine.Helpers;
 /// "Nicht in einen Blick drehen", "Zeitraum und Wegdrehen" and "Umkehrung und Auge zur Laufzeit", A770, A772, A774, A776).
 /// An action that needs to face its target turns the player towards it when pressed, and the player keeps that heading; a
 /// gaze hits whoever looks at its eye as it lands, an inverted gaze whoever looks away. Every gaze is an eye with a place,
-/// a sense and the seconds left, from four sources:
+/// a sense and the seconds left, from five sources:
 /// <list type="bullet">
 /// <item>casts: the sheet's gaze mark, BossModReborn's lists (GazeActions) and the names of either, the eye at the cast's
 /// location as BossModReborn places it, else at the caster;</item>
 /// <item>statuses on the player whose text names the enemy to look at or away from (Nymeia's Arcane Attraction);</item>
 /// <item>"look" and "no look" markers on the player (the Windurst alliance raid's last boss), the eye at the largest
 /// enemies casting;</item>
-/// <item>a party member whose status makes them the eye when it expires (Glassy-eyed).</item>
+/// <item>a party member whose status makes them the eye when it expires (Glassy-eyed);</item>
+/// <item>the directions BossModReborn forbids and RSR does not know itself (GazeWatch.Directions): kept clear of, never turned
+/// for alone and never learned from.</item>
 /// </list>
 /// It works without BossModReborn running.
 /// </summary>
@@ -62,6 +64,7 @@ internal static partial class GazeWatch
 		PlayerStatus,
 		MemberStatus,
 		Marker,
+		Module,
 	}
 
 	// What the eye came from, kept as values so a frame builds no text; Describe writes it for the trace. Trusted is
@@ -71,7 +74,11 @@ internal static partial class GazeWatch
 	// Who is the id of the figure the gaze comes from, read when the gaze was built (A827): a gaze outlives its frame, and
 	// a figure held past it may be gone - every property of it, the id included, then calls through a dead table.
 	private readonly record struct Gazer(Vector3 Eye, ulong Key, bool Inverted, float Left, Origin From, uint Id, ulong Who,
-		bool Trusted = true, float Margin = 0f);
+		bool Trusted = true, float Margin = 0f)
+	{
+		/// <summary>Half the width of the facings that look at the eye, in radians.</summary>
+		public float Half { get; init; } = float.DegreesToRadians(DangerHalfAngleDegrees);
+	}
 
 	// A783, A786, A809: a gaze RSR acted on, until a packet judges it (Learn). Source and Action name a cast gaze's own
 	// cast, whose packet resolves it; Action 0 for a marker, status or member gaze, which any enemy packet from its Due on
@@ -193,8 +200,8 @@ internal static partial class GazeWatch
 	/// <summary>
 	/// Checks whether an action must wait because of a gaze landing within the lead plus keeps seconds, counted from
 	/// when it goes off: with turning on, where no safe facing lies within its cone around towards; without it, where
-	/// it faces into the gaze - at the eye, or away from an inverted one. Registers each such gaze to be judged by its
-	/// packet.
+	/// it faces into the gaze - at the eye, or away from an inverted one. A direction only BossModReborn forbids holds
+	/// within DirectionLead at most. Registers each other such gaze to be judged by its packet.
 	/// </summary>
 	internal static bool TurnsIntoGaze(Vector3 towards, float castTime, float startsIn, bool moves = false, float keeps = 0f)
 	{
@@ -238,7 +245,13 @@ internal static partial class GazeWatch
 			// gaze that lands while the action needs its facing. A789: an action that moves the player keeps facing the
 			// target until it lands, so the exact direction counts until then; and after the game undid RSR's turn for a gaze,
 			// every action that faces waits until its packet, so no further turn of the game starts.
-			var due = gazer.Left - span <= (turning ? reach : float.PositiveInfinity);
+			var module = gazer.From == Origin.Module;
+			var due = gazer.Left - span <= (turning ? reach : module ? DirectionLead() + Math.Max(0f, keeps) : float.PositiveInfinity);
+			if (module && !due)
+			{
+				continue;
+			}
+
 			var holds = _heldFacing.Contains(gazer.Key) ? due
 				: moves ? (turning && gazer.Trusted ? due : true) && Unsafe(rotation, player, gazer)
 				: !turning || !gazer.Trusted ? Unsafe(rotation, player, gazer)
@@ -277,7 +290,8 @@ internal static partial class GazeWatch
 
 	/// <summary>
 	/// Turns a player who faces into a gaze due within the lead: to the middle of the widest safe stretch near the
-	/// running cast's or the targeted enemy's direction, else of the widest safe gap overall. Does nothing out of
+	/// running cast's or the targeted enemy's direction, else of the widest safe gap overall. It keeps clear of the
+	/// directions BossModReborn forbids, unless that leaves none, and never turns for those alone. Does nothing out of
 	/// combat, with "Turn away from gaze attacks" off, or without a measured lead.
 	/// </summary>
 	internal static unsafe void TurnAway()
@@ -306,7 +320,7 @@ internal static partial class GazeWatch
 		var unsafeNow = false;
 		foreach (var gazer in gazers)
 		{
-			if (gazer.Trusted && gazer.Left <= lead)
+			if (gazer.Trusted && gazer.From != Origin.Module && gazer.Left <= lead)
 			{
 				unsafeNow |= Unsafe(current, player, gazer);
 			}
@@ -317,12 +331,8 @@ internal static partial class GazeWatch
 			return;
 		}
 
-		// A777: a running cast the game does not have yet keeps going when the new facing stays within its limit around
-		// the cast's target; only where no safe direction is left there does the turn break it.
-		var near = CastAim(player, out var aim) ? SafeNear(player, aim, float.DegreesToRadians(CastHalfAngleDegrees), lead)
-			: TargetAim(player, out aim) ? SafeNear(player, aim, float.DegreesToRadians(ActionHalfAngleDegrees), lead)
-			: null;
-		if ((near ?? SafeRotation(player, lead)) is not { } target || !Face(target))
+		// Without a facing clear of everything, the gaze alone decides: it hits for certain whoever looks at it.
+		if ((SafeFacing(player, lead) ?? (DropDirections() ? SafeFacing(player, lead) : null)) is not { } target || !Face(target))
 		{
 			return;
 		}
@@ -330,7 +340,7 @@ internal static partial class GazeWatch
 		ulong first = 0;
 		foreach (var gazer in gazers)
 		{
-			if (gazer.Trusted && gazer.Left <= lead)
+			if (gazer.Trusted && gazer.From != Origin.Module && gazer.Left <= lead)
 			{
 				first = first == 0 ? gazer.Key : first;
 				if (_turnTraced.Add(gazer.Key))
@@ -516,7 +526,7 @@ internal static partial class GazeWatch
 	private static bool SecondHit(ulong learned)
 	{
 		var lead = Lead();
-		var window = _landingMost + (float.IsInfinity(lead) ? AnimationLockTweak.MeanFrameTime : lead);
+		var window = _landingMost + OrFrame(lead);
 		return !_failedAt.TryGetValue(learned, out var first) || (DateTime.UtcNow - first).TotalSeconds > window;
 	}
 
@@ -535,8 +545,19 @@ internal static partial class GazeWatch
 
 	// A809: a gaze RSR acted on waits for its judgement, whatever its origin and whether it is trusted or only holds -
 	// once while it is pending, so a status that comes again in the fight is watched again.
+	/// <summary>
+	/// A809: a gaze RSR acted on waits for its judgement, whatever its origin and whether it is trusted or only holds -
+	/// once while it is pending, so a status that comes again in the fight is watched again. A direction only
+	/// BossModReborn knows is never watched.
+	/// </summary>
 	private static void Watch(Gazer gazer)
 	{
+		// Which packet belongs to a direction BossModReborn forbids is not told, so nothing can be learned from one.
+		if (gazer.From == Origin.Module)
+		{
+			return;
+		}
+
 		foreach (var pending in _pending)
 		{
 			if (pending.Key == gazer.Key)
@@ -623,7 +644,7 @@ internal static partial class GazeWatch
 
 	// The seconds after a marker, status or member gaze is gone within which its packet may still come: the longest delay
 	// measured in this zone plus the lead, else a frame (A809).
-	private static float CloseWindow(float lead) => _landingMost + (float.IsInfinity(lead) ? AnimationLockTweak.MeanFrameTime : lead);
+	private static float CloseWindow(float lead) => _landingMost + OrFrame(lead);
 
 	// A809: for the related cast gazes the packet is not the own packet of, it refutes only where it refutes every one of
 	// them that is still seen. A marker, status or member gaze is never refuted (eighth review): the packet is not its own,
@@ -721,7 +742,7 @@ internal static partial class GazeWatch
 	private static void NoteLandingDelay(ulong sourceId, uint actionId)
 	{
 		var lead = Lead();
-		var finished = (float.IsInfinity(lead) ? AnimationLockTweak.MeanFrameTime : lead) + _updateGap;
+		var finished = OrFrame(lead) + _updateGap;
 		if (_barEnds.Remove(sourceId, out var cast) && cast.Action == actionId && cast.Left <= finished)
 		{
 			var delay = (float)(DateTime.UtcNow - cast.BarEnd).TotalSeconds;
@@ -946,19 +967,25 @@ internal static partial class GazeWatch
 	}
 
 	/// <summary>
-	/// Returns the trace text on where a gaze comes from: a cast, a status on the player, a status on a party member or
-	/// a head marker. The name stays empty when the figure is gone.
+	/// Returns the trace text on where a gaze comes from: a cast, a status on the player, a status on a party member, a
+	/// direction BossModReborn forbids or a head marker. The name stays empty when the figure is gone.
 	/// </summary>
 	private static string Describe(Gazer gazer) => gazer.From switch
 	{
 		Origin.Cast => $"#{gazer.Id} of {Live(gazer.Who)?.Name}",
 		Origin.PlayerStatus => $"{Live(gazer.Who)?.Name} by status {gazer.Id} on the player",
 		Origin.MemberStatus => $"a party member with status {gazer.Id}",
+		Origin.Module => "a direction BossModReborn forbids",
 		_ => $"{Live(gazer.Who)?.Name} by a marker to look {(gazer.Inverted ? "at" : "away from")}",
 	};
 
 	// Whether facing <rotation> looks into <gazer>: at its eye for a gaze, away from it for an inverted one. With
 	// <margin>, the half width grows by the gaze's margin for movement (the player's own facing; not for other members).
+	/// <summary>
+	/// Whether facing &lt;rotation&gt; looks into &lt;gazer&gt;: within its half width of the eye for a gaze, outside
+	/// it for an inverted one. With &lt;margin&gt;, a gaze's half width grows and an inverted one's shrinks by the
+	/// measured edge and by the gaze's margin for movement (the player's own facing; not for other members).
+	/// </summary>
 	private static bool Unsafe(float rotation, IBattleChara player, Gazer gazer, bool margin = true)
 	{
 		var toEye = gazer.Eye - player.Position;
@@ -969,10 +996,9 @@ internal static partial class GazeWatch
 		}
 
 		var room = margin ? gazer.Margin + float.DegreesToRadians(MeasuredEdgeDegrees) : 0f;
-		var half = float.DegreesToRadians(DangerHalfAngleDegrees) + room;
 		var off = MathF.Abs(Difference(rotation, MathF.Atan2(toEye.X, toEye.Z)));
 		// An inverted gaze is safe only well within the cone: the margin narrows it.
-		return gazer.Inverted ? off > float.DegreesToRadians(DangerHalfAngleDegrees) - room : off <= half;
+		return gazer.Inverted ? off > gazer.Half - room : off <= gazer.Half + room;
 	}
 
 	// The middle of the widest safe gap among the gazes within <lead>, as BossModReborn: it keeps the most room to every
@@ -983,7 +1009,6 @@ internal static partial class GazeWatch
 	/// </summary>
 	private static float? SafeRotation(IBattleChara player, float lead)
 	{
-		var half = float.DegreesToRadians(DangerHalfAngleDegrees);
 		_forbidden.Clear();
 		foreach (var gazer in _gazers)
 		{
@@ -998,11 +1023,11 @@ internal static partial class GazeWatch
 			var room = gazer.Margin + float.DegreesToRadians(MeasuredEdgeDegrees);
 			if (gazer.Inverted)
 			{
-				AddArc(at + half - room, at + MathF.Tau - half + room);
+				AddArc(at + gazer.Half - room, at + MathF.Tau - gazer.Half + room);
 			}
 			else
 			{
-				AddArc(at - half - room, at + half + room);
+				AddArc(at - gazer.Half - room, at + gazer.Half + room);
 			}
 		}
 
@@ -1040,7 +1065,6 @@ internal static partial class GazeWatch
 	/// </summary>
 	private static float? SafeNear(IBattleChara player, float center, float half, float maxLeft)
 	{
-		var gazeHalf = float.DegreesToRadians(DangerHalfAngleDegrees);
 		_forbidden.Clear();
 		foreach (var gazer in _gazers)
 		{
@@ -1055,11 +1079,11 @@ internal static partial class GazeWatch
 			var room = gazer.Margin + float.DegreesToRadians(MeasuredEdgeDegrees);
 			if (gazer.Inverted)
 			{
-				AddArc(at + gazeHalf - room, at + MathF.Tau - gazeHalf + room);
+				AddArc(at + gazer.Half - room, at + MathF.Tau - gazer.Half + room);
 			}
 			else
 			{
-				AddArc(at - gazeHalf - room, at + gazeHalf + room);
+				AddArc(at - gazer.Half - room, at + gazer.Half + room);
 			}
 		}
 
@@ -1207,22 +1231,30 @@ internal static partial class GazeWatch
 	/// </summary>
 	internal static void Idle() => _movedTick = long.MinValue;
 
-	/// <summary>Whether a gaze on the player is due: walking turns the figure (concept 02, A928).</summary>
-	internal static bool AnyPending() => Gazers().Count > 0;
+	/// <summary>Whether a gaze RSR knows itself is due on the player: walking turns the figure (concept 02, A928).</summary>
+	internal static bool AnyPending() => LandsIn() < float.MaxValue;
 
-	/// <summary>Seconds until the next gaze on the player lands; float.MaxValue without one (concept 03, A1396).</summary>
+	/// <summary>
+	/// Seconds until the next gaze on the player lands; float.MaxValue without one (concept 03, A1396). A direction only
+	/// BossModReborn knows is left out: the callers ask for BossModReborn's own walking, which minds it.
+	/// </summary>
 	internal static float LandsIn()
 	{
 		var next = float.MaxValue;
 		foreach (var gazer in Gazers())
 		{
-			next = Math.Min(next, gazer.Left);
+			next = gazer.From == Origin.Module ? next : Math.Min(next, gazer.Left);
 		}
 
 		return next;
 	}
 
 	// Every gaze on the player with its eye and the seconds left, once per frame.
+	/// <summary>
+	/// Every gaze on the player with its eye and the seconds left, once per frame, the directions BossModReborn forbids
+	/// and RSR does not know included; empty out of combat. A gaze learned as wrong is left out, one learned as only to
+	/// hold for is marked as not trusted.
+	/// </summary>
 	private static List<Gazer> Gazers()
 	{
 		var now = DataCenter.Frame;
@@ -1270,6 +1302,7 @@ internal static partial class GazeWatch
 		}
 
 		AddMarkers(lead);
+		AddDirections(player, lead);
 		CloseAvoided(lead);
 
 		// A789: a gaze that hit despite RSR's facing keeps holding actions over the whole cast where its packet bore out the
@@ -1299,6 +1332,11 @@ internal static partial class GazeWatch
 
 	// A789: the angle by which the player's and each eye's movement over the last frame, carried over the lead and the
 	// zone's longest delay to the packet, can shift a gaze's edge; 0 while both stand.
+	/// <summary>
+	/// A789: the angle by which the player's and each eye's movement over the last frame, carried over the lead and the
+	/// zone's longest delay to the packet, can shift a gaze's edge; 0 while both stand and for a direction
+	/// BossModReborn forbids. Also notes the time since the last update.
+	/// </summary>
 	private static void AddMargins(IBattleChara player, float lead)
 	{
 		var now = Environment.TickCount64;
@@ -1312,6 +1350,11 @@ internal static partial class GazeWatch
 		for (var i = 0; i < _gazers.Count; i++)
 		{
 			var gazer = _gazers[i];
+			if (gazer.From == Origin.Module)
+			{
+				continue;
+			}
+
 			var eyeSpeed = known && _eyesBefore.TryGetValue(gazer.Key, out var before) ? Vector3.Distance(gazer.Eye, before) / seconds : 0f;
 			var distance = Vector3.Distance(gazer.Eye, player.Position);
 			var drift = (playerSpeed + eyeSpeed) * ahead;
@@ -1366,7 +1409,7 @@ internal static partial class GazeWatch
 	{
 		var now = DateTime.UtcNow;
 		// A791: plus the time since the last update - with a longer update interval the last bar seen had more left.
-		var finished = (float.IsInfinity(lead) ? AnimationLockTweak.MeanFrameTime : lead) + _updateGap;
+		var finished = OrFrame(lead) + _updateGap;
 		foreach (var before in _castsBefore)
 		{
 			var running = false;
@@ -1512,7 +1555,7 @@ internal static partial class GazeWatch
 
 		// The eye's cast ends with the marker: its bar ends up to the zone's delay to the packet, plus a lead or a frame,
 		// before it (A791: independent of the lead).
-		var margin = float.IsInfinity(lead) ? AnimationLockTweak.MeanFrameTime : lead;
+		var margin = OrFrame(lead);
 		foreach (var marker in _markers)
 		{
 			var left = Math.Max(0f, marker.Duration - (float)(now - marker.Seen).TotalSeconds);

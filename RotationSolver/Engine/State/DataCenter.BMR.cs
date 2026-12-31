@@ -307,6 +307,8 @@ internal static partial class DataCenter
 		BMRNextDamageType = PredictedDamageType.None;
 		BMRHits.Clear();
 		BMRTargets.Clear();
+		BMRDirections.Clear();
+		BMRSpotActivation = null;
 		BMRSpecialModeIn = float.MaxValue;
 		BMRSpecialModeType = SpecialMode.Normal;
 		BMRForceCancelCast = false;

@@ -1,6 +1,6 @@
 namespace RotationSolver.Engine.State;
 
-/// <summary>What BossModReborn's module says about each enemy (concept 03, "BossModReborns Reihenfolge und Sperren").</summary>
+/// <summary>What BossModReborn says about each enemy, the player's facing and his spot (concept 03).</summary>
 internal static partial class DataCenter
 {
 	/// <summary>
@@ -11,4 +11,19 @@ internal static partial class DataCenter
 
 	/// <summary>By entity id; empty without a module or with a BossModReborn before 7.5.8.40.</summary>
 	internal static Dictionary<ulong, BmrTarget> BMRTargets { get; } = [];
+
+	/// <summary>A facing the player must not have in <paramref name="In"/> seconds: its centre and half width in radians.</summary>
+	internal readonly record struct BmrDirection(float Center, float HalfWidth, float In);
+
+	/// <summary>
+	/// BossModReborn's forbidden directions (concept 03, "BossModReborns verbotene Richtungen"); empty without one and before
+	/// 7.5.8.40.
+	/// </summary>
+	internal static List<BmrDirection> BMRDirections { get; } = [];
+
+	/// <summary>
+	/// Seconds until a zone BossModReborn forbids on the player's spot turns active, float.MaxValue when none lies there; null when
+	/// it does not say (concept 03, "Bewegungssperre beim Wirken und die KI von BossMod").
+	/// </summary>
+	internal static float? BMRSpotActivation { get; set; }
 }

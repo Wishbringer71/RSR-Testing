@@ -23,6 +23,26 @@ internal static partial class BMRTimeline_IPCSubscriber
 	[EzIPC("Hints.GetTargets", true)]
 	internal static Func<string>? GetTargets;
 
+	/// <summary>One entry of <c>Hints.GetForbiddenDirections</c>: a facing in radians, its half width and the seconds until it counts.</summary>
+	internal sealed record ForbiddenDirection(float Center, float HalfWidth, float In);
+
+	/// <summary>
+	/// Seconds until a forbidden zone on the spot turns active; 0 also outside the arena and inside an obstacle, float.MaxValue
+	/// when the spot is free.
+	/// </summary>
+	[EzIPC("Hints.PositionSafeFor", true)]
+	internal static Func<Vector3, float>? PositionSafeFor;
+
+	/// <summary>Whether the spot lies inside the arena as BossModReborn draws it.</summary>
+	[EzIPC("Hints.IsInArena", true)]
+	internal static Func<Vector3, bool>? IsInArena;
+
+	[EzIPC("Hints.ForbiddenDirectionsCount", true)]
+	internal static Func<int>? ForbiddenDirectionsCount;
+
+	[EzIPC("Hints.GetForbiddenDirections", true)]
+	internal static Func<string>? GetForbiddenDirections;
+
 	// BossModReborn writes with the same setting: an infinite time is a named literal.
 	private static readonly System.Text.Json.JsonSerializerOptions _listFormat = new() { NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals };
 

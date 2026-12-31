@@ -117,6 +117,7 @@
 | BlueMageSetTrace | Traces the Blue Mage's set: the active set whenever it changes and every own Blue Mage spell that lands without being in it, so a cast from outside the set can … | [Updaters](Updaters.md#bluemagesettrace) |
 | BMRCrucible\_IPCSubscriber | Holds the IPC functions BossModReborn offers for the Crucible: the preferred kinships per opponent, and the type of the active module. | [Integrations.IPC](Integrations.IPC.md#bmrcrucible_ipcsubscriber) |
 | BMRCrucibleOpponent | One opponent of the Beastmaster's Crucible as BossModReborn reports it, with its board, order, module and the kinships it prefers. | [Engine.Data](Engine.Data.md#bmrcrucibleopponent) |
+| DataCenter.BmrDirection | A facing the player must not have in In seconds: its centre and half width in radians. | [Engine.State](Engine.State.md#datacenterbmrdirection) |
 | DataCenter.BmrHit | One predicted hit: its kind, the seconds until it lands, whether it hits the player (null: not named), how many of the party it hits, and the entity ids of … | [Engine.State](Engine.State.md#datacenterbmrhit) |
 | BMRInfo\_IPCSubscriber | Binds BossModReborn's IPC functions apart from timeline and plan: forced cast cancel, movement and longest cast time, AI navigation, on/off switch and movement … | [Integrations.IPC](Integrations.IPC.md#bmrinfo_ipcsubscriber) |
 | BMRPlan\_IPCSubscriber | Holds the IPC connection to BossModReborn's cooldown plan: the upcoming planned actions and the event that they changed. | [Integrations.IPC](Integrations.IPC.md#bmrplan_ipcsubscriber) |
@@ -126,7 +127,6 @@
 | DataCenter.BmrRaidwideCast | One enemy cast a BossModReborn raidwide prediction came with (A301). | [Engine.State](Engine.State.md#datacenterbmrraidwidecast) |
 | DataCenter.BmrTarget | One enemy: its rank (above 0 first, 0 as any, -1 to -3 only when no other is in reach, -4 never) and whether its cast is to be interrupted or stunned. | [Engine.State](Engine.State.md#datacenterbmrtarget) |
 | BMRTimeline\_IPCSubscriber | What BossModReborn sends as lists since 7.5.8.40 (concept 08, "Die ganze Trefferliste"). | [Integrations.IPC](Integrations.IPC.md#bmrtimeline_ipcsubscriber) |
-| BMRZones\_Reflection | BossModReborn's forbidden zones with their activation, read from its hints object (concept 03, "Bewegungssperre beim Wirken und die KI von BossMod", A652). | [Integrations.IPC](Integrations.IPC.md#bmrzones_reflection) |
 | GameData:BNpcNameGetter | Turns the BNpcName sheet into the members of the NPCName enum, named after the singular name; the XML comment holds only the row id. | [GameData.Getters](GameData.Getters.md#gamedatabnpcnamegetter) |
 | CrucibleRoute.Board | Camps: how many familiars rest with the player at each campsite of the board (XBMContentCamp, a subrow per campsite index - the index of a campsite space or of … | [Engine.Helpers](Engine.Helpers.md#cruciblerouteboard) |
 | BossModActions | Concept 13, "Flächenanzeige: eine richtige Anzeige je Wirken" (A1479): the actions the running BossMod module knows. | [Engine.Helpers](Engine.Helpers.md#bossmodactions) |
@@ -352,6 +352,7 @@
 | SourceGenerators:FlatJson | Minimal JSON reader and writer for a single object of string keys and string values, used for the localization files. | [SourceGenerators](SourceGenerators.md#sourcegeneratorsflatjson) |
 | StunWatch.Flight | A stun reported as put on, not in the status list yet. | [Engine.Helpers](Engine.Helpers.md#stunwatchflight) |
 | TankbusterTable.FollowedCast | A cast followed so its hits can be told as its landing (A454): who cast what at whom - a player, or none -, its name and attack type, when its bar ends, the … | [Engine.Helpers](Engine.Helpers.md#tankbustertablefollowedcast) |
+| BMRTimeline\_IPCSubscriber.ForbiddenDirection | One entry of Hints.GetForbiddenDirections: a facing in radians, its half width and the seconds until it counts. | [Integrations.IPC](Integrations.IPC.md#bmrtimeline_ipcsubscriberforbiddendirection) |
 | ForceEnableScope | Lets actions pass although they are switched off or held by the rotation's own check while the scope lasts. | [Engine.Actions](Engine.Actions.md#forceenablescope) |
 | FormerKeysAttribute | Lists earlier names of a setting, so that values stored or addressed under them are still found. | [Engine.Attributes](Engine.Attributes.md#formerkeysattribute) |
 | FrameCached\`1 | Without ttlMs the value is computed once per frame (DataCenter.Frame, concept 24, "Ein Ergebnis gilt, bis sich seine Grundlage ändert"); a ttlMs throttles a … | [Engine.Data](Engine.Data.md#framecached1) |
@@ -564,7 +565,7 @@
 | OrbonneDefault | Rotation "Orbonne Monastery", a OrbonneRotation. | [Rotations.Duties](Rotations.Duties.md#orbonnedefault) |
 | OrbonneRotation | Serves as the empty base class of the duty rotations for the Orbonne Monastery; it adds nothing to DutyRotation but that territory. | [Rotations.Duties](Rotations.Duties.md#orbonnerotation) |
 | OtherConfiguration.OrderList | Stores a job priority order. The file holds the whole order once the player changed it, and an empty list while it equals the built-in one. | [Configuration](Configuration.md#otherconfigurationorderlist) |
-| GazeWatch.Origin | One of Cast, PlayerStatus, MemberStatus, Marker. | [Engine.Helpers](Engine.Helpers.md#gazewatchorigin) |
+| GazeWatch.Origin | One of Cast, PlayerStatus, MemberStatus, Marker, Module. | [Engine.Helpers](Engine.Helpers.md#gazewatchorigin) |
 | OtherCommandType | Some Other Commands. | [Engine.Data](Engine.Data.md#othercommandtype) |
 | OtherConfiguration | Holds the lists and learned tables kept in files beside the settings - action, status and territory lists, job orders, everything learned in play - and loads … | [Configuration.OtherConfiguration](Configuration.OtherConfiguration.md#otherconfiguration) |
 | CustomRotation.OutlivingTally | Carries the status until the stun would land, and lives long enough to be stunned after it: until the status ends, the stuns it still takes and the GCD in … | [Rotations.Core](Rotations.Core.md#customrotationoutlivingtally) |

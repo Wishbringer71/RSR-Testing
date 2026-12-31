@@ -117,5 +117,12 @@
   "kind": "present",
   "situation": "bossmod order: ",
   "match": "bossmod order: .+ first \\(rank [1-9]\\d*\\)"
+ },
+ {
+  "id": "gaze-direction-from-bossmod",
+  "archive": "A1704",
+  "kind": "present",
+  "situation": "a direction BossModReborn forbids",
+  "match": "gaze: (?:holding actions that turn towards|turned|refused).*a direction BossModReborn forbids"
  }
 ]

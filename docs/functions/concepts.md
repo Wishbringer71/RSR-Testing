@@ -264,7 +264,6 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [BlueMageRotation.ModifyLoomPvE(ref ActionSetting)](Rotations.Limited.BlueMage.BlueMageRotation.md#bluemagerotation)
 - [BMRPlan\_IPCSubscriber.GetUpcomingPlannedActions(float)](Integrations.IPC.md#bmrplan_ipcsubscriber)
 - [BMRTimeline\_IPCSubscriber.Target](Integrations.IPC.md#bmrtimeline_ipcsubscribertarget)
-- [BMRZones\_Reflection](Integrations.IPC.md#bmrzones_reflection)
 - [BossModIpc](Integrations.IPC.md#bossmodipc)
 - [BossModMove](Engine.Helpers.md#bossmodmove)
 - [BossModOrder](Engine.Helpers.md#bossmodorder)
