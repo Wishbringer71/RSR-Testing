@@ -115,11 +115,11 @@ internal static class FallGrounds
 
 	/// <summary>
 	/// Whether the forecast counts for <paramref name="member"/>. True as well where nothing is measured - enemies, figures outside
-	/// the party, a member just seen -, in PvP, where the rule is not measured, and after it failed in this area.
+	/// the party, a member just seen - and after it failed in this area.
 	/// </summary>
 	internal static bool Count(IBattleChara member)
 	{
-		if (_off || DataCenter.IsPvP || !_courses.TryGetValue(member.GameObjectId, out var course))
+		if (_off || !_courses.TryGetValue(member.GameObjectId, out var course))
 		{
 			return true;
 		}

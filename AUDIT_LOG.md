@@ -45020,6 +45020,22 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* Mitschnitt eines Heilers mit eingeschaltetem Schalter: Asylum oder Irdischer Stern im Bosskampf, während die eigene Position sich ändert; keine auf dem Weg zwischen zwei Rudeln.
 *Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
 
+### A1656 · „Ein einzelner Treffer ist noch kein Fall“ gilt auch in PvP (31.12.2026)
+
+*Lage:* `FallGrounds.Count` gab in PvP immer frei, mit „nicht gemessen“ als Grund. Damit las jede Heilschwelle und Guard nach einem leichten Treffer die Gesundheit für Sekunden gegen 0; Guard ging bei fast voller Gesundheit und fehlte 30 s.
+*Geprüft:* Keiner der 29 Mitschnitte enthält ein PvP-Gebiet (Zeile 01, alle Gebiete gelesen); messbar ist es also nicht. Der Mechanismus braucht nichts, was PvP nicht hat: Verlauf der Gruppe, Art, größter Treffer der letzten 30 s.
+*Umgesetzt:* Ausnahme entfernt. *Preis:* Beginnt ein Burst mit einem leichten Treffer, öffnet die Vorausschau einen Treffer später; steht danach jemand dem Tod nahe, schaltet die Regel sich für das Gebiet ab.
+*Vorhersage:* `DefenseTrace.log` aus einem PvP-Kampf: Zeilen „forecast held -> …“, und keine Zeile „off in this area“ in der ersten Minute.
+*Prüfgrad:* statisch, Compile; im Spiel nicht beobachtet.
+
+### A1657 · Einschub nach dem Sanctus: Tabelle nachgerechnet und an den Statuszeilen bestätigt (31.12.2026)
+
+*Anlass:* TODO-Punkt, die Deckungstabelle folge nicht aus den vier gemessenen Sätzen. *Ergebnis:* Sie folgt daraus; der Punkt war falsch.
+*Nachgerechnet je Verzug* (`stun_coverage.py`, GCD 2,5 s): Verzug bis 2,41 s beide Folgen 7,0 s zu denselben Zeiten; ab 2,54 s ohne Einschub 7,0 s am Stück und dann Immunität, mit Einschub 9,0 s. Der Punkt hatte nur den ersten Fall gerechnet.
+*Gegenprobe an den Meldungen der Betäubung (Zeilen 26 und 30, 29 Mitschnitte):* 651 Ketten mit Einschub (zweiter Treffer 4,4 bis 5,4 s nach dem ersten), betäubt bis 8, 10, 12, 14 s 3,9, 5,1, 6,0, 6,5 s; Modell 3,9, 5,1, 6,1, 6,9 s. Bei mindestens vier Treffern (280 Ketten) bis 14 s 6,93 s. Sofort gefolgt nur 36-mal; kein Vergleich möglich.
+*Folge:* Regel bleibt; Konzept 08, „Ein einziger Einschub genügt“, nennt die Fälle getrennt und die Gegenprobe.
+*Prüfgrad:* Modell und Mitschnitte.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

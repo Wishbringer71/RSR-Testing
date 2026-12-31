@@ -2742,8 +2742,12 @@ Gebietsbesuchen, beide Male überlebte das Mitglied. Spurzeilen: „forecast hel
 Treffer, „forecast held: … off in this area“ beim Fehlschlag. Geführt nur, wo die Heilung am Spieler liegt: für ihn selbst
 und als Heiler für die Gruppe.
 
-**Wo sie nicht gilt.** In PvP, wo sie nicht gemessen ist (kein technischer Grund; TODO, „Ein einzelner Treffer ist noch kein Fall: gilt nicht in PvP“); für Gegner und Figuren außerhalb der Gruppe; ohne Messung, etwa
-gleich nach dem Betreten. Fähigkeiten und Gruppenheilungen haben eigene Schwellen, ab Werk 75 % für Fähigkeiten und 65 % für
+**In PvP gilt sie ebenso** (A1656). Dort liest die Vorausschau auch die Schwellen von Guard und Recuperate (Konzept 25). Ein einzelner leichter Treffer senkte die gelesene Gesundheit für Sekunden gegen 0:
+Guard ging bei fast voller Gesundheit hinaus, und seine 30 s Abklingzeit fehlte dem Burst danach. Ein Burst mehrerer Gegner öffnet die Vorausschau mit dem zweiten Treffer binnen zwei GCDs, und ein großer
+Treffer auf irgendein Mitglied öffnet sie für 30 s allen seiner Art. *Preis:* Beginnt ein Burst mit einem leichten Treffer, liest die Vorausschau ihn einen Treffer später; hält das ein Mitglied zurück,
+das dann dem Tod nahe steht, schaltet die Regel sich für das Gebiet ab. Gemessen ist sie in PvP nicht: Kein Mitschnitt enthält einen PvP-Kampf.
+
+**Wo sie nicht gilt.** Für Gegner und Figuren außerhalb der Gruppe; ohne Messung, etwa gleich nach dem Betreten. Fähigkeiten und Gruppenheilungen haben eigene Schwellen, ab Werk 75 % für Fähigkeiten und 65 % für
 Gruppenzauber; die Linie bleibt auch für sie die der Einzelzauber, und das Modell rechnet sie so mit. Alle Leser der vorausberechneten Gesundheit folgen ihr, auch die kritische Klasse, der letzte
 Ausweg und die Heilung vor dem angekündigten Treffer. Das ist gewollt: Gehalten wird nur, wer nach einem weiteren solchen Treffer
 noch über der Heilschwelle stünde, und einen größeren angekündigten rechnen diese Leser selbst ab. Wer
@@ -3354,6 +3358,11 @@ des Treffers (gemessen an 961 Ketten eines einzelnen Wirkers in 28 Mitschnitten,
 
 Diese vier Sätze sagen die Meldung von 3.238 der 3.409 Treffer dieser Ketten richtig voraus; die übrigen liegen dort, wo
 Treffer und Landung fast zusammenfallen oder der Verzug in der Kette wechselte.
+
+Nach ihnen verbraucht der sofort folgende zweite Sanctus nur bei den Gegnern etwas, deren erste Betäubung bei seinem Treffer noch nicht gelandet ist (Verzug über 2,5 s): Ihre Kette deckt 7,0 s am Stück
+und ist dann zu Ende, mit Einschub 9,0 s in vier Stücken. Bei kürzerem Verzug decken beide Folgen 7,0 s, zu denselben Zeiten. *Gegenprobe an den Statuszeilen selbst* (29 Mitschnitte, 31.12.2026, 651 Ketten mit Einschub):
+betäubt bis 8, 10, 12 und 14 s ab Beginn des ersten Wirkens 3,9, 5,1, 6,0 und 6,5 s gegen 3,9, 5,1, 6,1 und 6,9 s der Tabelle unten; bis 20 s 7,2 statt 7,8 s, weil nicht jede Kette bis zur Immunität weitergewirkt wurde.
+Sofort gefolgt wurde nur 36-mal, zu selten für einen Vergleich.
 
 Der zweite Sanctus im GCD-Takt trifft 2,5 s nach dem ersten und damit mitten in diese Streuung: 43 % der Gegner sind
 noch nicht betäubt und verlieren eine Anwendung, unter Presence of Mind (2,0 s) alle. Bei den übrigen bleibt er ohne

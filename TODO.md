@@ -30,21 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Ein einzelner Treffer ist noch kein Fall: gilt nicht in PvP · N
-In PvP gehen Heil-GCDs weiter auf einen einzelnen leichten Treffer; der Grund der Ausnahme ist „nicht gemessen“, kein
-technischer.
-Ort: Gründe der Vorausschau (R12).
-Nächster Schritt: an PvP-Kämpfen messen oder mit benanntem Preis freigeben; Konzept 25 nachziehen.
-Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“.
-
-### Einschub nach dem Sanctus: Deckungstabelle folgt nicht aus den gemessenen Sätzen · N
-Nach den vier gemessenen Sätzen zur Betäubung deckt die ungestreckte Folge in einer Nachrechnung nicht weniger als die
-mit Einschub; dann kostete der Einschub je Kette einen Sanctus ohne Gewinn.
-Ort: `stun_coverage.py`, Regel des Einschubs (Weißmagier).
-Nächster Schritt: das Skript gegen die vier Sätze halten (Treffer vor der Landung, Ende der Kette), Tabelle neu rechnen,
-dann die Regel im Loop beurteilen.
-Konzept 08, „Ein einziger Einschub genügt“.
-
 ### Heilmodell: zwei Ausgangswerte für dieselbe Lage · N
 Die Tabellen der Vorausschau führen für den heutigen Stand derselben Lage 1,3 und 5,1 Tote je 100 Kämpfe; mindestens eine
 der Entscheidungen (Konstanten, volle Proben, Gründe, Vorlauf) ruht auf einem anderen Modellstand.
