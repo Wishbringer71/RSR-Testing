@@ -86,6 +86,9 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Benediction for a Doom that only full HP ends.** With `Benediction only as the last resort` on, Benediction waited for a hit and let such a Doom run out.
   It now goes when the Doom is about to end and he is still not full; before that the other heals do the work. The same goes for the
   strongest single heals of the other healers.
+- **Who is healed first when an area attack is coming.** A damage dealer at 20 % now comes before a tank at 44 %, although enemies attack the
+  tank. Without an announced area attack the tank still comes first. A damage dealer whom enemies attack is now ranked like an attacked healer,
+  which counts in a group without a tank. Part of `Choose the heal target by danger`.
 - **Healing between fights where HP does not regenerate.** On deep dungeon floors with the Auto-heal Penalty, healing spells that cost only MP
   now go out of combat too: Cure II, Physick, Diagnosis, Benefic II, Vercure, Clemency. Cooldowns, lilies and gauges still wait for the fight.
   Before, only a heal over time went there, so a Scholar or Sage healed nobody between two fights. `Heal party members out of combat` is now on

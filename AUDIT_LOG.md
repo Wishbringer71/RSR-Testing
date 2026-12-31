@@ -44935,6 +44935,23 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* In Pilgrim's Traverse unter Status 1097 wirkt RSR als Heiler außerhalb des Kampfes Cure II, Physick, Diagnosis oder Benefic II auf ein Mitglied unter der Schwelle, wenn die Option an ist; die Spur meldet dort keine gehaltene Heilung dieser vier.
 *Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
 
+### A1648 · Klasse 2 der Heilzielwahl: jede beschossene Rolle; Ausnahme bei angekündigtem Flächenschaden (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Gemessen (29 Mitschnitte; Tod ein bis fünf Sekunden nach dem Treffer, der das Mitglied in das Band brachte; Beschuss = Autoangriff in den letzten 5 s; angekündigt = Wirkbalken derselben Aktion in den letzten 15 s):*
+
+| Mitglied | Band | Fälle | Tod angekündigt | Tod ohne Balken |
+|---|---|---|---|---|
+| Tank, beschossen | 30–45 % | 173 | 0 | 2 |
+| Tank, beschossen | 15–30 % | 43 | 0 | 4 |
+| Schadensausteiler, beschossen | 15–30 % | 24 | 0 | 3 |
+| Schadensausteiler, unbeschossen | 15–30 % | 677 | 17 | 8 |
+| Schadensausteiler, unbeschossen | 30–45 % | 1.648 | 46 | 10 |
+
+*Entschieden:* Ohne angekündigten Flächenschaden bleibt Klasse 2 vor Klasse 3 (gleiche Gefahr, Vorgabe zur Aggro). Mit ihm geht vor, wer tiefer steht und weniger effektive Punkte hat. Klasse 2 nimmt jede beschossene Rolle auf, Schadensausteiler mit der Heilerschwelle.
+*Umgesetzt:* `DangerClassTarget`, `PressedMember` (eine Schleife statt zwei); Text von „Choose the heal target by danger“ und Übersetzungen.
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet, die Zielwahl schreibt keine Spurzeile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

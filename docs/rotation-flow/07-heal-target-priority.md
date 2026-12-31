@@ -63,10 +63,10 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
 |---|---|---|---|---|---|
 | V1 | Gefährdung entscheidet, nicht Prozentsatz, Rolle oder Barriere für sich | ein ungeschütztes Mitglied, dessen vorausberechnete effektive Gesundheit auf oder unter `HealthForDyingTanks` steht, kommt vor jedem Rollen- und Selbst-Kurzschluss, nach absoluten Punkten geordnet | Klassentabelle; „Klasse 1 vor den Rollen-Kurzschlüssen“ | statisch | keiner: die Zielwahl schreibt keine Spurzeile |
 | V2 | Bei gleicher Gefährdung Heiler vor Tank vor Schadensausteiler | Gleichstand in jeder Klasse nach dieser Reihenfolge | Gleichstandsregel | statisch | keiner |
-| V3 | Hält der Tank die Aggro, hat er die Heilpriorität | ein beschossener Tank auf oder unter `HealthTankRatio` steht in Klasse 2, vor Klasse 3 | Klassentabelle | statisch | keiner |
+| V3 | Hält der Tank die Aggro, hat er die Heilpriorität | ein beschossener Tank auf oder unter `HealthTankRatio` steht in Klasse 2, vor Klasse 3, außer ein angekündigter Flächenschaden gefährdet ein tieferes Mitglied mehr (V6) | Klassentabelle | statisch, Mitschnitte (A1648) | keiner |
 | V4 | Hält der Heiler die Aggro, muss der Heiler überleben | ein beschossener Heiler auf oder unter `HealthHealerRatio` steht in Klasse 2 und kommt hinzu, wenn er gleich tief oder tiefer steht als der gewählte Tank; bei Gleichstand vor ihm | „Die Schwellen 45/40 und die Rangfolge in Klasse 2“ | statisch | keiner |
 | V5 | Sind mehrere betroffen, entscheidet die Schadensrate | jede Klasse liest die vorausberechnete Gesundheit, in die die gemessene Rate je Mitglied eingeht | „Die Rate geht über die vorausberechnete Gesundheit ein“ | statisch; die Vorausschau steuert sich selbst nach | keiner |
-| V6 | Ein Schadensausteiler ohne Aggro bei 10 % kann an einer Fläche sterben | Klasse 1 fragt keine Aggro; bei angekündigtem Flächenschaden ordnet Klasse 3 nach absoluten Punkten | Klassentabelle | statisch | keiner |
+| V6 | Ein Schadensausteiler ohne Aggro bei 10 % kann an einer Fläche sterben | Klasse 1 fragt keine Aggro; bei angekündigtem Flächenschaden ordnet Klasse 3 nach absoluten Punkten, und wer tiefer steht und weniger Punkte hat als der Beschossene der Klasse 2, geht vor ihn | Klassentabelle | statisch | keiner |
 
 *Letzter Ausweg* (Ort: „Der letzte Ausweg“; die Spiegelpunkte unter *Was gilt* tragen die genannten Namen):
 
@@ -739,7 +739,7 @@ Gesundheitswerte darin sind vorausberechnet (`GetForecast*`, hinter `HealAheadOf
 | Rang | Bedingung | Ordnung |
 |---|---|---|
 | 1 | Gefährdungsklasse 1 (Klassentabelle in „Gefährdungsklassen statt einer Kette von Kurzschlüssen“): ungeschützt, effektive Gesundheit ≤ `HealthForDyingTanks` | absolute effektive Punkte; bei 0 Punkten die kürzere Restzeit (Konzept 08, „Der Verbraucher: vorausberechnete Gesundheit statt zweiter Mechanismus“); bei Gleichstand Heiler vor Tank vor Schadensausteiler |
-| 2 | der Spieler selbst; mit `HealTargetByDanger` nicht vor einem beschossenen Heiler oder Tank der Klasse 2, der tiefer steht, solange kein Flächenschaden angekündigt ist (A1607) | ≤ `HealthSelfRatio` (0,40) |
+| 2 | der Spieler selbst; mit `HealTargetByDanger` nicht vor einem beschossenen Mitglied der Klasse 2, das tiefer steht, solange kein Flächenschaden angekündigt ist (A1607) | ≤ `HealthSelfRatio` (0,40) |
 | 3a | mit `HealTargetByDanger` (ab Werk an): Klassen 2 und 3 (`DangerClassTarget`) | siehe „Gefährdungsklassen statt einer Kette von Kurzschlüssen“ |
 | 3b | ohne: Heiler ≤ `HealthHealerRatio` (0,40), dann Tank ≤ `HealthTankRatio` (0,45), dann niedrigster Prozentsatz | — |
 
@@ -888,8 +888,8 @@ unbeschossener Schadensausteiler bei 37 % vor den Heiler bei 38 %, und stirbt de
 ### Die Schwellen 45/40 und die Rangfolge in Klasse 2
 
 **Geltender Stand (A283):** Die Schwellen bleiben wirksam und unverändert – sie sagen, ab wann eine Rolle zuerst
-kommt. Mit `HealTargetByDanger` kommt in Klasse 2 zum gewählten Kandidaten jeder beschossene Heiler oder Tank hinzu,
-der gleich tief oder tiefer steht; dann entscheidet die niedrigste vorausberechnete Gesundheit, bei Gleichstand der
+kommt. Mit `HealTargetByDanger` kommt in Klasse 2 zum gewählten Kandidaten jedes beschossene Mitglied hinzu,
+das gleich tief oder tiefer steht; dann entscheidet die niedrigste vorausberechnete Gesundheit, bei Gleichstand der
 Heiler. Die Schwellen bleiben, was ihr Text sagt: hinreichende Bedingung, dass eine Rolle zuerst kommt, kein Verbot für
 ein tieferes Mitglied der anderen Rolle. Ohne `HealTargetByDanger` entscheiden die Rollenschwellen allein, wie ihr Text
 es sagt. Ausgeschlossen: eine gemeinsame Schwelle für beide Rollen (sie legte eine Einstellung des Nutzers still) und
@@ -960,7 +960,7 @@ das Maß, das für diese Lage das richtige ist; bei Gleichstand die Rolle.**
 | Klasse | Wer hineinfällt | Ordnung darin | Warum dieses Maß |
 |---|---|---|---|
 | **1 — kritisch** | effektive Gesundheit ≤ `HealthForDyingTanks` (Vorgabe 0,15) | niedrigste **absolute** effektive Punkte zuerst | Wer hier steht, stirbt am nächsten Treffer, und ein Treffer ist eine absolute Zahl. Der Eintritt misst dagegen den Anteil (die Linie ist eine Einstellung in Prozent): Ein Tank bei 15 % steht vor einem Magier knapp darüber, der weniger Punkte haben kann |
-| **2 — Rollenvorrang, bedingt** | Heiler ≤ `HealthHealerRatio` oder Tank ≤ `HealthTankRatio`, jeweils unter Beschuss; ist einer davon gewählt, dazu jeder beschossene Heiler oder Tank, der gleich tief oder tiefer steht (A283, „Die Schwellen 45/40 und die Rangfolge in Klasse 2“) | niedrigste vorausberechnete Gesundheit (Anteil) zuerst, bei Gleichstand Heiler vor Tank | Hier ist die Rate rollenproportional, und genau dafür ist der Prozentsatz das brauchbare Surrogat |
+| **2 — Rollenvorrang, bedingt** | unter Beschuss: Tank ≤ `HealthTankRatio`, jede andere Rolle ≤ `HealthHealerRatio`; ist einer davon gewählt, dazu jeder Beschossene, der gleich tief oder tiefer steht (A283, „Die Schwellen 45/40 und die Rangfolge in Klasse 2“) | niedrigste vorausberechnete Gesundheit (Anteil) zuerst, bei Gleichstand Heiler vor Tank vor Schadensausteiler | Hier ist die Rate rollenproportional, und genau dafür ist der Prozentsatz das brauchbare Surrogat |
 | **3 — übrige** | alle anderen | absolute Punkte, solange ein Flächenschaden angekündigt ist (`AreaHitAnnounced`, gleich wie groß); sonst Prozentsatz | Ein Raidwide trifft alle Nicht-Tanks ungefähr mit derselben Zahl, Tanks um 20 % weniger (Tank Mastery, xivapi Trait 317); nach Punkten zu ordnen stellt den Tank dort eher zurück, was er verträgt. Ohne ihn gilt wieder die Rollenproportionalität. Ohne Größenschwelle, weil gemessene Anteile nur nach unten irren: Ein unterschätzter Treffer ließe gerade im gefährlichen Fall nach Prozent ordnen; bei einem bekannt kleinen kostet die Punkte-Ordnung höchstens die Reihenfolge zweier Verletzter, die der Treffer beide nicht gefährdet |
 
 **Über allen Klassen steht die Unterscheidung geschützt/ungeschützt:** Wer eine Unverwundbarkeit trägt, wird nach hinten
@@ -987,9 +987,8 @@ Vorgabe, und nur dort, wo sie hingehört, nämlich bei gleicher Gefährdung.
 **Was die Klassenordnung von jedem Maß nimmt und was sie ablegt:**
 
 - Der Rollenvorrang bleibt erhalten, **überholt aber niemanden in Klasse 1**: Er wirkt hinter ihr
-  („Klasse 1 vor den Rollen-Kurzschlüssen“). Klasse 2 steht als ganze vor Klasse 3: Ein beschossener Tank bei 44 % geht vor
-  einen Schadensausteiler bei 20 %, den die Vorausschau über der kritischen Linie sieht (TODO,
-  „Klasse 2 vor einem tieferen Mitglied der Klasse 3“).
+  („Klasse 1 vor den Rollen-Kurzschlüssen“). Klasse 2 steht vor Klasse 3, mit einer Ausnahme („Klasse 2 gegen ein tieferes
+  Mitglied der Klasse 3“ unten).
 - Der Prozentsatz behält die Lage, in der er richtig ist, und verliert die, in der er blind ist.
 - Die absoluten Punkte bekommen genau die zwei Lagen, für die sie gebaut sind, und keine weitere.
 - Die Aggro tritt **neben** die Rollenschwellen, statt sie zu ersetzen: Die Schwelle sagt weiterhin
@@ -1019,6 +1018,18 @@ Verletzte: Nach Punkten gereiht gewann sonst ein Unverletzter mit kleinem Pool, 
 `TargetObjectId` der Gegner gefüllt. Gelesen wird sie von `DangerClassTarget` (Klasse 2 der Zielwahl) und von der Wahl
 des **Mittels**: Ein angegriffenes Mitglied hat für die Vollheilung ungemessene Autoangriffe vor sich
 („Der letzte Ausweg“), und es wird nicht dem HoT überlassen („Ohne Gefahr trägt der HoT“).
+
+**Klasse 2 gegen ein tieferes Mitglied der Klasse 3** (A1648). Der Tank steht unter Beschuss bei 44 %, ein Schadensausteiler unbeschossen bei 20 %.
+- *Kein Flächenschaden angekündigt:* Der Tank kommt zuerst. Gemessen (29 Mitschnitte, Tod ein bis fünf Sekunden nach dem Treffer, der das Mitglied in das Band
+  brachte): beschossener Tank bei 30 bis 45 % 2 von 173 (1,2 %), unbeschossener Schadensausteiler bei 15 bis 30 % an einem Treffer ohne Wirkbalken 8 von 677 (1,2 %). Die Gefahr ist gleich, und
+  dann gilt die Vorgabe: Hält der Tank die Aggro, hat er die Heilpriorität.
+- *Flächenschaden angekündigt:* Der Schadensausteiler kommt zuerst, wenn er tiefer steht und weniger effektive Punkte hat. An angekündigten Treffern starben von denselben
+  677 weitere 17 (2,5 %), von den 173 Tanks keiner. Beide Bedingungen zusammen, weil der Tank zusätzlich die Autoangriffe nimmt: Steht er bei 44 % und der
+  Schadensausteiler bei 45 %, bleibt der Tank vorn, obwohl er mehr Punkte hat. Dieselbe Abwägung wie beim Spieler selbst gegen Klasse 2 (A1607).
+- *Beschossen ohne Tank- oder Heilerrolle:* Ein Schadensausteiler mit der Aggro steht in Klasse 2, mit der Schwelle des Heilers, weil er wie dieser keine Tankminderung hat. Gemessen starben
+  beschossene Schadensausteiler bei 15 bis 30 % in 3 von 24 Fällen, beschossene Tanks in 4 von 43. Das zählt in Gruppen ohne Tank (Schatzkarten zu dritt, offenes Gebiet) und wenn der Tank gefallen ist.
+- *Verworfen:* die Punkte-Ordnung immer über beide Klassen legen – ohne angekündigten Schaden bekäme ein Schadensausteiler bei 44 % jede Heilung vor dem Tank bei 40 %, der die Treffer nimmt. *Preis:* Unter angekündigtem Schaden
+  wartet der Tank einen GCD länger auf seine Heilung; fällt er dabei in die kritische Klasse, geht er vor.
 
 **Kosten der Erhebung, gemessen am Ort:** Die Aggro braucht keinen Vergleich je Mitglied. In
 `TargetUpdater.UpdateLists`, wo `AllHostileTargets` ohnehin einmal je Bild aufgebaut wird, sammelt
@@ -1931,7 +1942,7 @@ Angegriffen werden die Reiryu nicht: `ObjectHelper.IsEnemy` fragt das Spiel, ob 
   und die zweite beginnt, und jeder Nichtheiler ließe seinen Schaden für eine Heilung fallen, die im Plan liegt (A726).
 - *Rangfolge* (`FindHealTarget`):
   1. ein Mitglied in Klasse 1, das gleich stirbt;
-  2. ein Heiler oder Tank in Klasse 2, nur mit gemessenem Zeitvorrat (`HealToDefeat.InTime`): Der Zauber der Figur läuft, die Rate steht fest, und sie deckt den Rest auch
+  2. ein Mitglied in Klasse 2, nur mit gemessenem Zeitvorrat (`HealToDefeat.InTime`): Der Zauber der Figur läuft, die Rate steht fest, und sie deckt den Rest auch
      dann, wenn ein GCD davon an das Mitglied geht;
   3. die Figuren;
   4. die übrigen Klassen.

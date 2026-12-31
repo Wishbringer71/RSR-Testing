@@ -30,14 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Klasse 2 vor einem tieferen Mitglied der Klasse 3 · N
-Ein beschossener Tank bei 44 % bekommt die Heilung vor einem Schadensausteiler bei 20 %, den die Vorausschau über der
-kritischen Linie sieht; ein beschossener Schadensausteiler mit der Aggro steht nie in Klasse 2.
-Ort: `DangerClassTarget`, Klassen 2 und 3.
-Nächster Schritt: im Loop an Kampfverläufen prüfen (angekündigter Flächenschaden, Gruppe ohne Tank), ob Klasse 2 den
-Beschossenen jeder Rolle aufnimmt oder die Punkte-Ordnung über beide Klassen reicht.
-Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“.
-
 ### Kritische Klasse während eines laufenden Zaubers · N
 Fällt ein Mitglied in die kritische Klasse, während der Heiler einen Schadenszauber oder eine Heilung auf ein anderes
 Mitglied wirkt, wartet die Notfallheilung bis zum Zauberende; der Abbruch ist nur pauschal verworfen.

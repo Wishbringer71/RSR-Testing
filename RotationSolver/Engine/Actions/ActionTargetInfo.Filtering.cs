@@ -865,7 +865,7 @@ public partial struct ActionTargetInfo
 				// as the role passes keep protected members out: under Superbolide at 1 HP he would come before every member
 				// about to die (concept 07, "Die Rangfolge der Zielwahl").
 				//
-				// With the target chosen by danger, a healer or tank of class 2 who stands lower comes before the player: he
+				// With the target chosen by danger, a member of class 2 who stands lower comes before the player: he
 				// takes the next hit, the player does not, unless an area hit is announced (A1607).
 				var player = Player.Object;
 				if (player != null
@@ -913,10 +913,13 @@ public partial struct ActionTargetInfo
 
 		// Classes 2 and 3 of the triage (concept 07), below class 1 and the self short-cut.
 		//
-		// Class 2: a healer or tank under their role threshold who is also being attacked. The
+		// Class 2: a member under his role's threshold who is also being attacked. The
 		// threshold says "low enough", the aggro "and actually taking damage" - without it a tank would
 		// sit in this class for good, since he always wears his stance. Lowest health first, a healer
-		// before a tank at equal health.
+		// before a tank at equal health. While area damage is announced, a member of class 3 who stands lower and has
+		// fewer effective points comes before him: the hit takes the same from both and kills that one first. Measured in
+		// 29 recordings: 17 of 677 unattacked damage dealers at 15 to 30 % died to an announced hit within five seconds, none of
+		// 173 attacked tanks at 30 to 45 %; without a cast bar both died equally often (A1648).
 		//
 		// Class 3: everyone else unprotected. While area damage is announced, fewest effective hit
 		// points first, because a raidwide takes the same number from everybody and a small pool dies
@@ -928,20 +931,20 @@ public partial struct ActionTargetInfo
 		// "is anyone hurt at all" check.
 		static IBattleChara? DangerClassTarget(List<(IBattleChara Obj, bool Unprotected, float Health)> ranked, bool instant)
 		{
-			if (PressedMember(ranked, out _) is { } pressed)
+			var byPoints = DataCenter.AreaHitAnnounced;
+			var rest = PressedMember(ranked, out var below);
+			if (rest != null && !byPoints)
 			{
-				return pressed;
+				return rest;
 			}
 
-			var byPoints = DataCenter.AreaHitAnnounced;
-			IBattleChara? rest = null;
-			var restKey = float.MaxValue;
-			var restRole = int.MaxValue;
+			var restKey = rest != null ? rest.GetForecastEffectiveHp(instant) : float.MaxValue;
+			var restRole = rest != null ? TieBreakRank(rest) : int.MaxValue;
 			foreach (var r in ranked)
 			{
 				// Only the hurt: ranked by points, a damage dealer at full health has the smallest pool,
 				// won the class, and the check below then healed nobody while the tank was at half.
-				if (!r.Unprotected || r.Obj.GetHealthRatio() >= 1)
+				if (!r.Unprotected || r.Health >= below || r.Obj.GetHealthRatio() >= 1)
 				{
 					continue;
 				}
@@ -960,12 +963,16 @@ public partial struct ActionTargetInfo
 			return rest != null && rest.GetHealthRatio() < 1 ? rest : null;
 		}
 
-		// The member of class 2 who comes first, and his health; null while nobody stands in it.
+		// The member of class 2 who comes first, and his health; null while nobody stands in it: the lowest of those being
+		// attacked, once one of them is under his role's threshold - everyone but a tank under the healer's, as he has no
+		// mitigations of a tank either. A threshold says when a role is low enough to come first, not that a lower member of
+		// another role must wait (concept 07, A283, A1648). Role decides a tie.
 		static IBattleChara? PressedMember(List<(IBattleChara Obj, bool Unprotected, float Health)> ranked, out float pressedHealth)
 		{
 			IBattleChara? pressed = null;
 			pressedHealth = float.MaxValue;
 			var pressedRole = int.MaxValue;
+			var anyLowEnough = false;
 			foreach (var r in ranked)
 			{
 				if (!r.Unprotected || !DataCenter.TargetedPartyMembers.Contains(r.Obj.GameObjectId))
@@ -973,18 +980,8 @@ public partial struct ActionTargetInfo
 					continue;
 				}
 
-				var isHealer = r.Obj.IsJobCategory(JobRole.Healer);
-				if (!isHealer && !r.Obj.IsJobCategory(JobRole.Tank))
-				{
-					continue;
-				}
-
-				if (r.Health > (isHealer ? Service.Config.HealthHealerRatio : Service.Config.HealthTankRatio))
-				{
-					continue;
-				}
-
-				var role = isHealer ? 0 : 1;
+				anyLowEnough |= r.Health <= (r.Obj.IsJobCategory(JobRole.Tank) ? Service.Config.HealthTankRatio : Service.Config.HealthHealerRatio);
+				var role = TieBreakRank(r.Obj);
 				if (pressed == null || r.Health < pressedHealth || (r.Health == pressedHealth && role < pressedRole))
 				{
 					pressed = r.Obj;
@@ -993,35 +990,10 @@ public partial struct ActionTargetInfo
 				}
 			}
 
-			if (pressed != null)
+			if (!anyLowEnough)
 			{
-				// The role thresholds differ (tank 0.45, healer 0.40 by default), and they stand in for the damage
-				// rate: the tank takes the hits, the healer stands still. In this class both are being attacked, so
-				// that reason does not hold, and a healer at 42 % lost to a tank at 44 % - against the
-				// triage, the one most likely to die first and a healer before a tank at equal health (concept 07).
-				// A threshold says when a role is low enough to come first, not that a lower member of the other
-				// role must wait: whoever is being attacked and stands as low as the pick or lower joins it (A283).
-				foreach (var r in ranked)
-				{
-					if (!r.Unprotected || r.Health > pressedHealth || !DataCenter.TargetedPartyMembers.Contains(r.Obj.GameObjectId))
-					{
-						continue;
-					}
-
-					var isHealer = r.Obj.IsJobCategory(JobRole.Healer);
-					if (!isHealer && !r.Obj.IsJobCategory(JobRole.Tank))
-					{
-						continue;
-					}
-
-					var role = isHealer ? 0 : 1;
-					if (r.Health < pressedHealth || (r.Health == pressedHealth && role < pressedRole))
-					{
-						pressed = r.Obj;
-						pressedHealth = r.Health;
-						pressedRole = role;
-					}
-				}
+				pressedHealth = float.MaxValue;
+				return null;
 			}
 
 			return pressed;

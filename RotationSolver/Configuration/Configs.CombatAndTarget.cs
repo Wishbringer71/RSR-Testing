@@ -1202,8 +1202,8 @@ internal partial class Configs
 	// concept 07 sets; that it keeps more people alive is not shown in play.
 	[Node("healing")]
 	[UI("Choose the heal target by danger",
-		Description = "In a fight: a healer or tank under their threshold and being attacked is healed first, the "
-			+ "lowest HP first.\nDuring an announced area cast, whoever has the fewest HP left comes next.\nOff: "
+		Description = "In a fight: whoever is being attacked and stands under the tank or healer threshold is healed first, "
+			+ "the lowest HP first.\nDuring an announced area cast, a lower member with fewer HP left comes before him.\nOff: "
 			+ "the role thresholds decide alone.",
 		Filter = HealingActionCondition, Section = 1)]
 	public bool HealTargetByDanger { get; set; } = true;
