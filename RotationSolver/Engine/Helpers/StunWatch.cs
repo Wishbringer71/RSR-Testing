@@ -28,7 +28,8 @@ namespace RotationSolver.Engine.Helpers;
 /// is <see cref="SecondsUntilFresh"/> ago (A1547); an enemy no stun ever landed on stays immune.</para>
 ///
 /// <para>A stun lands well after the effect that announces it: 2.41 s in the median, 2.14 to 2.93 s between the
-/// 5th and 95th percentile. The delay is measured per action in the running session (<see cref="LandingDelay"/>).</para>
+/// 5th and 95th percentile. The delay is fixed per action and grows by <see cref="LandingStep"/> with each enemy the action
+/// hits (concept 08, A1686); it is measured in the running session, from a known start (<see cref="LandingDelay"/>).</para>
 ///
 /// <para>Recognition only: no option and no threshold. The readers decide what a stun is worth.</para>
 /// </remarks>
@@ -94,13 +95,30 @@ public static class StunWatch
 	private static readonly Dictionary<uint, (DateTime Hit, float Delay)> _landingDelays = [];
 
 	/// <summary>
-	/// Seconds from the effect of <paramref name="actionId"/> to the stun it puts on, as last measured in this session;
-	/// zero before the first measurement.
+	/// How much later the status lands on each further enemy one action hits, in seconds: 0.134 s in every recording, from the
+	/// first enemy to the thirteenth (concept 08, "Wann eine Kontrolle greift", A1686).
 	/// </summary>
-	/// <param name="actionId">The stunning action.</param>
+	internal const float LandingStep = 0.134f;
+
+	/// <summary>
+	/// Seconds from the effect of <paramref name="actionId"/> to the stun or sleep it puts on the first enemy it hits: a stun
+	/// as last measured in this session; before that, and for a sleep, the delay known from recordings, zero for an action
+	/// without one.
+	/// </summary>
+	/// <param name="actionId">The action that stuns or puts to sleep.</param>
 	/// <returns>Seconds.</returns>
 	internal static float LandingDelay(uint actionId)
-		=> _landingDelays.TryGetValue(actionId, out var measured) ? measured.Delay : 0f;
+		=> _landingDelays.TryGetValue(actionId, out var measured) ? measured.Delay : KnownDelay(actionId);
+
+	// The delay belongs to the action's animation; no sheet names it. From 29 recordings (concept 08, A1686).
+	private static float KnownDelay(uint actionId) => (ActionID)actionId switch
+	{
+		ActionID.HolyPvE or ActionID.HolyIiiPvE => 2.13f,
+		ActionID.SleepPvE => 1.16f,
+		ActionID.ReposePvE => 0.76f,
+		ActionID.LowBlowPvE or ActionID.LegSweepPvE => 0.62f,
+		_ => 0f,
+	};
 
 	/// <summary>
 	/// Records what one action set did to stuns. Called by the effect handler for every set.

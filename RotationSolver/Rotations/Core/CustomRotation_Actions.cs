@@ -93,7 +93,7 @@ public partial class CustomRotation
 			// Interject does not take - not interruptible, with "Interrupt enemy casts" off, before Interject is learned or
 			// while it recharges -, on an enemy a stun still holds and in time (concept 08, "Entscheidung").
 			return o is IBattleChara b && !b.IsBossFromIcon() && !IsMoving && b.CastActionId != 0 && !DataCenter.InterjectTakes(b)
-				&& b.CastThreatensParty() && b.CanStillBeStopped() && StunWatch.CanStillBeStunned(b);
+				&& b.CastThreatensParty() && b.CanStillBeStopped(ActionID.LowBlowPvE) && StunWatch.CanStillBeStunned(b);
 		};
 	}
 

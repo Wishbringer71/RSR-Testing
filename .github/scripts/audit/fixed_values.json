@@ -2,6 +2,16 @@
  "comment": "Every numeric literal on a C# line the fork added against upstream/main. 'exception': a loop found it cannot be derived from the game, recorded in AUDIT_LOG.md under 'loop'. 'open': no loop yet - the owner's rule says derive it or run the loop. Checked by check_fixed_values.py.",
  "entries": [
   {
+   "file": "RotationSolver/Engine/Helpers/SleepInterruptWatch.cs",
+   "code": "internal const float CastTail = 0.3f;",
+   "values": [
+    "0.3"
+   ],
+   "status": "exception",
+   "loop": "A1686",
+   "reason": "The game states nowhere how long a cast runs on after its bar. 36,705 enemy casts in 29 recordings: 99.5% took effect 0.3 s after the end of the bar, the rest 0.4 s."
+  },
+  {
    "file": "RotationSolver/Updaters/MajorUpdater.cs",
    "code": "var expiry = DateTime.UtcNow - TimeSpan.FromMinutes(10);",
    "values": [
@@ -3340,6 +3350,56 @@
    "status": "exception",
    "loop": "A1262",
    "reason": "Scatter of the delay from a marker to its hit: 119 of 145 pairs of marker and action scatter by at most 0.14 s, the next by 0.31 s (26 logs up to 2026-12-22); a property of network and client tick the game gives no value for."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "ActionID.LowBlowPvE or ActionID.LegSweepPvE => 0.62f,",
+   "values": [
+    "0.62"
+   ],
+   "status": "exception",
+   "loop": "A1686",
+   "reason": "No sheet names the time from an action's effect to its status; it belongs to the animation. 29 recordings of December 2026: 0.62 to 0.67 s in 53 Low Blows and 24 Leg Sweeps. Only the start; the session measures its own."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "ActionID.ReposePvE => 0.76f,",
+   "values": [
+    "0.76"
+   ],
+   "status": "exception",
+   "loop": "A1686",
+   "reason": "No sheet names the time from an action's effect to its status; it belongs to the animation. 29 recordings of December 2026: 0.75 to 0.80 s in 9 cases. The margin learned from sleeps that came too late raises it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "ActionID.SleepPvE => 1.16f,",
+   "values": [
+    "1.16"
+   ],
+   "status": "exception",
+   "loop": "A1686",
+   "reason": "No sheet names the time from an action's effect to its status; it belongs to the animation. 29 recordings of December 2026: 1.16 s on the first enemy hit, few cases. The margin learned from sleeps that came too late raises it."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "ActionID.HolyPvE or ActionID.HolyIiiPvE => 2.13f,",
+   "values": [
+    "2.13"
+   ],
+   "status": "exception",
+   "loop": "A1686",
+   "reason": "No sheet names the time from an action's effect to its status; it belongs to the animation. 29 recordings of December 2026: 2.13 to 2.15 s on the first enemy hit. Only the start; the session measures its own."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StunWatch.cs",
+   "code": "internal const float LandingStep = 0.134f;",
+   "values": [
+    "0.134"
+   ],
+   "status": "exception",
+   "loop": "A1686",
+   "reason": "No sheet names the time from an action's effect to its status; it belongs to the animation. 29 recordings of December 2026: each further enemy one Holy hits is stunned 0.134 s later, from the first to the thirteenth."
   },
   {
    "file": "RotationSolver/Engine/Helpers/StunWatch.cs",

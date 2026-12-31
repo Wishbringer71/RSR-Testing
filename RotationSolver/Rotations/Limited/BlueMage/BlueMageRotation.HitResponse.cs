@@ -27,7 +27,7 @@ public partial class BlueMageRotation
 	private protected bool BadBreathStopsCast(IBattleChara enemy, float left, float lag, out IAction? act)
 	{
 		act = null;
-		var needed = BadBreathPvE.Info.NeededStatusMargin + lag + SleepInterruptWatch.LandingMargin;
+		var needed = SleepInterruptWatch.ControlTakesHoldIn(BadBreathPvE, lag);
 		if (Player is not { } player || !Service.Config.InterruptibleMoreCheck || !enemy.IsCastInterruptible || left <= needed
 			|| StatusHelper.PlayerHasStatus(true, StatusID.Swiftcast) || AreaReachesNewMob(player, BadBreathPvE.Info.EffectRange))
 		{
@@ -63,7 +63,7 @@ public partial class BlueMageRotation
 		var id = enemy.GameObjectId;
 		foreach (var stun in (ReadOnlySpan<IBaseAction>)[TatamigaeshiPvE, PerpetualRayPvE, BombTossPvE, FazePvE, StickyTonguePvE])
 		{
-			var needed = stun.Info.NeededStatusMargin + lag + SleepInterruptWatch.LandingMargin;
+			var needed = SleepInterruptWatch.ControlTakesHoldIn(stun, lag);
 			// A cone or a line starts at the player, a circle at the enemy.
 			var center = stun.Info.CastType is CastType.Cone or CastType.StraightLine ? player : enemy;
 			if (left <= needed || AreaReachesNewMob(center, stun.Info.EffectRange)

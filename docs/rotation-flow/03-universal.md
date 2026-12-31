@@ -3536,7 +3536,7 @@ der Fensterlänge, nicht gemessen. Preis: ein früherer Halt, der den Kampf um w
   Magier mit Betäubung oder Schlaf (Konzept 08, „Ein gegnerisches Wirken stoppen").
 - **Jede Form und Länge zählt (A1667).** Jedes unterbrechbare Wirken, das jemanden bedroht, wird unterbrochen: auch ein
   Kegel, ein Ring, eine kleine Fläche und ein kurzes Wirken, solange mehr davon übrig ist als die Laufzeit des Drucks
-  (`ObjectHelper.CanStillBeStopped`). Stolperfalle geht dabei nur auf einen Nicht-Boss, den eine Betäubung noch trifft;
+  (`ObjectHelper.CanStillBeStopped`), bei einer Betäubung dazu die Zeit, bis sie greift (Konzept 08, „Wann eine Kontrolle greift“). Stolperfalle geht dabei nur auf einen Nicht-Boss, den eine Betäubung noch trifft;
   das unterbrechbare Wirken eines Bosses stoppen Zwischenruf, Haarscharfer Schuss und die übrigen echten Unterbrecher.
 - **Das Ziel wählt jede Aktion selbst.** RSR führt alle Gegner, deren Wirken eine Unterbrechung stoppen soll
   (`DataCenter.InterruptCandidates`), und alle, die ein Tank provozieren soll (`DataCenter.ProvokeCandidates`), in je

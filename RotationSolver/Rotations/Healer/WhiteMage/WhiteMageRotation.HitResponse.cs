@@ -19,8 +19,8 @@ public partial class WhiteMageRotation
 	/// <remarks>
 	/// It goes where the enemy stands in the radius, can still be stunned (StunWatch: no Stun Resistance, not worn
 	/// down by repeated stuns) and enough of its cast is left: Holy's own cast, the GCD still running, the time to its
-	/// effect and the margin a status needs before the cast ends - learned from sleeps, the same kind of status
-	/// (inference). Holy's area count does not apply here, the stop is the reason; neither do the White Mage
+	/// effect and from there until the stun holds, over two seconds, on the last of the enemies in the radius
+	/// (SleepInterruptWatch.ControlTakesHoldIn). Holy's area count does not apply here, the stop is the reason; neither do the White Mage
 	/// rotation's holds for the stun stretch, the Dark Knight's barrier or a slowed pack, which weigh later or
 	/// resource reasons against an attack that is coming now: the party's safety comes first.
 	/// </remarks>
@@ -34,7 +34,7 @@ public partial class WhiteMageRotation
 			return false;
 		}
 
-		var needed = holy.Info.NeededStatusMargin + lag + SleepInterruptWatch.LandingMargin;
+		var needed = SleepInterruptWatch.ControlTakesHoldIn(holy, lag, DataCenter.NumberOfHostilesInRangeOf(holy.Info.EffectRange));
 		if (left <= needed || AreaReachesNewMob(player, holy.Info.EffectRange)
 			|| !holy.CanUse(out act, skipAoeCheck: true, skipTTKCheck: true))
 		{

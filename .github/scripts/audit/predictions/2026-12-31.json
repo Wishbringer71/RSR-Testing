@@ -75,5 +75,12 @@
   "kind": "present",
   "situation": "ApokalypsisPvE ended after",
   "match": "ApokalypsisPvE ended after (?:[6-9]|10)[.,]\\d s"
+ },
+ {
+  "id": "holy-to-stop-a-cast-counts-the-way-to-its-stun",
+  "archive": "A1686",
+  "kind": "each",
+  "situation": "stop a cast -> Sanct",
+  "match": "needs (?:3[.,][2-9]|[4-9][.,]\\d|\\d\\d[.,]\\d) s"
  }
 ]

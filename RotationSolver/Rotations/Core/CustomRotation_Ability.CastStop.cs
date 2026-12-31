@@ -6,11 +6,12 @@ public partial class CustomRotation
 	private static ulong _stunAimId;
 	private static readonly Func<IBattleChara, bool> IsStunAim = t => t.GameObjectId == _stunAimId;
 
-	// A boss and an enemy worn out by stuns are not stopped by Leg Sweep, in the interrupt as in the stop below; its recast
-	// would be missing for the next caster (concept 08, "Entscheidung", A1667).
+	// A boss, an enemy worn out by stuns and a cast that ends before the stun holds are not stopped by Leg Sweep, in the
+	// interrupt as in the stop below; its recast would be missing for the next caster (concept 08, "Entscheidung", A1667, A1686).
 	static partial void ModifyLegSweepPvE(ref ActionSetting setting)
 	{
-		setting.CanTarget = static o => o is IBattleChara b && !b.IsBossFromIcon() && StunWatch.CanStillBeStunned(b);
+		setting.CanTarget = static o => o is IBattleChara b && !b.IsBossFromIcon() && StunWatch.CanStillBeStunned(b)
+			&& (!b.IsCasting || b.CanStillBeStopped(ActionID.LegSweepPvE));
 	}
 
 	/// <summary>
@@ -32,9 +33,9 @@ public partial class CustomRotation
 			return false;
 		}
 
-		// A stun takes effect when it lands: what has to be left of the cast is the time to its effect and what sleeps that
-		// came too late have taught (the stop of healers and casters reckons the same, StopLag).
-		var needed = StopLag() + SleepInterruptWatch.LandingMargin;
+		// What has to be left of the cast is the time to the hit and from there until the stun holds (the stop of healers and
+		// casters reckons the same).
+		var needed = SleepInterruptWatch.ControlTakesHoldIn(LegSweepPvE, StopLag());
 		// Review A1001: only a caster Leg Sweep reaches - a far one ending sooner hid the near one.
 		var reach = LegSweepPvE.Info.Range;
 		IBattleChara? aim = null;

@@ -2078,8 +2078,7 @@ Jedes Wirken, das zu stoppen lohnt, stoppt RSR in dieser Reihenfolge:
 
 1. *Spucksardine*, wo das Spiel das Wirken als unterbrechbar meldet: sofort, 25 y, ohne Abklingzeit. „Interrupt enemy casts“ aus sperrt sie.
 2. *Eine Betäubung aus dem Set*, wo sie landen kann: Der Gegner ist nach dem Blatt der Maskerade nicht immun, seine Betäubungen sind
-   nicht verbraucht (`StunWatch.CanStillBeStunned`), und das Wirken läuft länger als die Wirkzeit der Betäubung, der Weg bis zur
-   Wirkung und der gelernte Rest beim Eintreffen. Zuerst die mit Schaden: Tatami-gaeshi, Perpetueller Strahl (3 s Wirkzeit, betäubt 1 s), Bombenwurf, dann Verwirrung;
+   nicht verbraucht (`StunWatch.CanStillBeStunned`), und das Wirken läuft noch, wenn die Betäubung greift („Wann eine Kontrolle greift“). Zuerst die mit Schaden: Tatami-gaeshi, Perpetueller Strahl (3 s Wirkzeit, betäubt 1 s), Bombenwurf, dann Verwirrung;
    zuletzt Spitze Zunge, weil sie den Gegner heranzieht.
 3. *Schlaf*, wie bei jedem Magier.
 
@@ -2113,8 +2112,8 @@ Seine Protokolle vom 19.–22.10.2026 (Weißmagier, A334):
   unterbrechbar führt. Drei endeten deutlich vor ihrer Zeit (0,8, 1,3 und 2,1 s früher), vier knapp (0,1 bis 0,3 s).
 - *Der Zeitpunkt entscheidet.* Jedes deutlich abgebrochene Wirken endete 0,7 bis 1,2 s, nachdem der Schlaf gelandet
   war. Beide, die trotzdem losgingen, hatten beim Eintreffen 0,5 s Rest. Sechs liefen mit 0,6 bis 0,9 s Rest ohne
-  Wirkung zu Ende – abgebrochen oder ins Leere gegangen, das Protokoll zeigt es nicht. *Schluss, nicht belegt:* Der
-  Status greift einen Augenblick nach dem Eintreffen der Wirkung.
+  Wirkung zu Ende – abgebrochen oder ins Leere gegangen, das Protokoll zeigt es nicht. Der
+  Status greift 0,76 s nach dem Eintreffen („Wann eine Kontrolle greift“).
 - *Widerstand:* 13 Gegnerarten, darunter nicht als Boss markierte Gegner von Allianzraids und Prüfungen.
 - *Knappe Enden sind keine Abbrüche* (Protokolle vom 22.–25.10.2026, A364): Ein Wirken ging 0,5 s vor seiner Zeit los,
   also kann der Zauberbalken im Client von selbst so früh enden. Drei als Abbruch gezählte Wirken endeten 0,1 bis 0,3 s
@@ -2136,6 +2135,48 @@ Sein Mitschnitt vom 26.10.2026 abends (Beschwörer in Pilgers Pfad, Ebenen 71–
 - `DefenseTrace.log` blieb in beiden Sitzungen dieses Abends nach der Kopfzeile leer (Build `e08c209a0`, A418);
   welche Wirken die Regel erwog, zeigt das Protokoll deshalb nicht.
 
+
+### Wann eine Kontrolle greift
+
+Ein Wirken bricht in dem Augenblick ab, in dem der Status auf dem Gegner steht, nicht schon beim Treffer (A1686). Zwischen beidem
+liegt je Aktion eine feste Zeit; sie gehört zur Aktion, nicht zur Verbindung. Gemessen an 29 Mitschnitten vom Dezember 2026, bestätigt an den Werten von XIV in the
+Shell (Werkzeugquelle: Sanctga 2,13 s, Tiefschlag 0,62 s, Stolperfalle 0,625 s):
+
+| Aktion | vom Treffer bis zum Status |
+|---|---|
+| Sanctus, Sanctga | 2,13 s beim ersten getroffenen Gegner, je weiterem 0,134 s mehr (beim sechsten 2,81 s) |
+| Schlaf | 1,16 s beim ersten, 1,29 s beim zweiten |
+| Schlummer | 0,76 s |
+| Tiefschlag, Stolperfalle | 0,62 s |
+| Zwischenruf, Haarscharfer Schuss | kein Status, auf den zu warten wäre; 108 von 119 getroffenen Wirken gingen nicht los, den Augenblick des Abbruchs zeigt der Mitschnitt nicht |
+
+- *Nachlauf:* Ein gegnerisches Wirken geht 0,3 s nach dem Ende seines Balkens los (36.705 Wirken, 99,5 % genau 0,3 s, der Rest 0,4 s) und
+  bricht bis dahin noch ab.
+- *Bedarf beim Treffer:* Verzögerung minus Nachlauf. Sanctus braucht 1,83 s Restzeit, Schlummer 0,46 s, Tiefschlag und Stolperfalle 0,32 s.
+- *Gegenprobe:* alle Treffer, die dem Wirkenden den Status legten (227 Wirken mit genau einem Treffer). Mit genug Rest brachen 154 von 158 ab,
+  mit zu wenig 10 von 69.
+- *Unterbrechbar oder nicht:* Jeder Schlaf, der während eines Wirkens griff, brach es im selben Augenblick ab; die Spur führt das belegte davon (Megaschlag,
+  #45209) als nicht unterbrechbar. Der Status sperrt Aktionen, die Kennzeichnung „unterbrechbar“ gilt nur den Unterbrechern. Ein unterbrechbares Wirken bricht ein
+  Schlaf deshalb ebenso ab [Schätzung: aus der Sperre gefolgert, an einem als unterbrechbar geführten Wirken nicht gesehen].
+
+*Was gilt:* Jede Kontrolle, die ein Wirken stoppen soll, rechnet bis zum Status (`SleepInterruptWatch.ControlTakesHoldIn`): Rest des GCD, Wirkzeit, gemessener
+Weg bis zum Treffer, Verzögerung der Aktion, minus Nachlauf. Bei Sanctus zählt der letzte der Gegner im Umkreis, weil RSR nicht weiß, an welcher Stelle der Wirkende
+getroffen wird. Die Verzögerung einer Betäubung misst RSR in der Sitzung (`StunWatch.LandingDelay`); bis zur ersten Messung und für die Schlafe gelten die Werte der Tabelle. Für eine Aktion ohne beides (die
+Betäubungen des Blaumagiers) gilt der gelernte nötige Rest der Schlafe.
+
+*Im Kampf:* Ein einzelner Gegner beginnt eine Fläche mit 3,3 s Balken. Sanctga braucht 1,5 s Wirkzeit und trifft bei 1,8 s Rest: gerade zu spät, die Fläche landet, und statt
+Blendga (350) gingen 150 Potenz hinaus. RSR lässt sie jetzt; Schlummer braucht 2,5 s und 0,46 s Rest, reicht also und stoppt sie. Ab 3,4 s Balken stoppt Sanctga und geht vor. In den Spuren vom Dezember fielen 14 der 21
+Sanctus-Stopps zu spät, darunter Donnerkeil (Treffer 1,69 s vor dem Ende) und Kiesschauer (1,56 s): Beide Flächen gingen los.
+
+- *Optionen:* (0) Nullvariante: der aus Schlafen gelernte Rest (0,47 s) für jede Kontrolle; er stimmt für Schlummer und ist für Sanctus um 1,4 s zu kurz. (1) Den Rest je Aktion aus
+  Fehlschlägen lernen: kostet je Aktion Fehlschläge für eine Größe, die feststeht. (2) Messung der Sitzung mit den Tabellenwerten als Anfang (gebaut). (3) Bei Sanctus den ersten Getroffenen
+  annehmen: Der Wirkende ist es bei sechs Gegnern einmal von sechs, sonst landet die Fläche.
+- *Abwägung (SWOT):* Stärke: Kein GCD geht mehr für einen Stopp, der nicht mehr greift; wo nur Schlummer reicht, geht Schlummer. Schwäche: Bei fünf weiteren Gegnern verlangt die Regel 0,67 s mehr, als der
+  Wirkende womöglich braucht. Dort geht Sanctus aber ohnehin als Flächenschaden (ab drei Gegnern) und stoppt dann mit. Chance: Dasselbe Maß trägt Tiefschlag, Stolperfalle und das Verlängern
+  eines Schlafs. Bedrohung: Ein Patch ändert eine Animation; die Messung der Sitzung ersetzt dann den Wert bei der ersten Betäubung, beim Schlaf hebt der gelernte Rest ihn an.
+- *Falsifikation:* (1) *Kein Defekt, Sanctus stoppt schon beim Treffer:* Dann bräche auch ein Wirken mit 1 s Rest ab; unter 1,83 s Rest traf Sanctus 65 Wirkende, die
+  danach betäubt waren, und 10 brachen ab, 0 bis 0,7 s nach dem Treffer – da griff die Betäubung eines früheren Wurfs. (2) *Option falsch, der Weißmagier verliert Stopps:* Verloren gehen nur Versuche, die an der Grenze scheitern. (3) *Ausgeliefert, und nichts ändert
+  sich:* Die Zeile „stop a cast -> Sanctga …, needs … s“ nennt den neuen Bedarf, mindestens 1,8 s mehr als Wirkzeit und GCD-Rest.
 
 ### Mechanik
 
@@ -2244,9 +2285,11 @@ Vier der fünf Arten, die Schlummer traf, waren immun; drei davon standen aus ei
 - *Verlassbare Fläche:* Sie zählt weiter wie ein sicherer Treffer. Ein erwiesener Stopp kostet höchstens den Schaden eines GCD und erspart allen das Ausweichen; ein unerwiesener nimmt keiner Heilung mehr den GCD.
 - *Gegenthese – so lernt die Regel seltener, was ein Schlaf stoppt:* Nur während einer fälligen Heilung. Seine Vorgabe, bei Flächen weiter zu testen, bleibt erfüllt, weil jeder freie GCD testet.
 
+Die drei Wirken, die trotz Sanctus losgingen, traf er zu spät („Wann eine Kontrolle greift“); solche Stopps wählt die Regel nicht mehr.
+
 „Die Zeit reicht" heißt für beide: Vom Wirken ist mehr übrig als die eigene Wirkzeit (null unter Dualcast oder
-Triplecast), der laufende GCD, die gemessene Zeit vom Ende des eigenen Wirkens bis zur Wirkung (vor der ersten Messung
-die Laufzeit einer Anfrage) und der gelernte Rest beim Eintreffen. Nicht unter Swiftcast. Nicht unter Dualcast, wenn es
+Triplecast), der laufende GCD, die gemessene Zeit vom Ende des eigenen Wirkens bis zum Treffer (vor der ersten Messung
+die Laufzeit einer Anfrage) und der Bedarf beim Treffer aus „Wann eine Kontrolle greift“; beim Schlaf mindestens der gelernte Rest. Nicht unter Swiftcast. Nicht unter Dualcast, wenn es
 jetzt in eine Wiederbelebung geht („Dualcast und ein Toter“). Beim Heiler nicht, solange ein
 Mitglied in der kritischen Klasse steht. Nicht, wenn die Flächenaktion einen Gegner träfe, der noch nicht kämpft,
 solange die Zugsperre gilt („Mechanik“, Punkt „Ziehen“).
@@ -2274,7 +2317,7 @@ derselben Stelle steht der Tiefschlag des Tanks; unter den letzten Fähigkeiten,
 einem Webfenster, das kein Angriff nimmt. Ziel ist das Wirken eines Nicht-Bosses, das stoppenswert ist
 (`IsCastWorthStopping`, „Erkennung") und das die Unterbrechung nicht nimmt (`ObjectHelper.CanInterrupt`): Es ist nicht
 unterbrechbar, oder „Interrupt enemy casts" ist aus. Dazu: Der Gegner lässt sich noch betäuben (`StunWatch.CanStillBeStunned`), vom
-Wirken ist mehr übrig als die Laufzeit bis zur Wirkung und der gelernte Rest beim Eintreffen, der Gegner steht in
+Wirken ist mehr übrig, als die Betäubung bis zum Greifen braucht („Wann eine Kontrolle greift“), der Gegner steht in
 Reichweite der Stolperfalle (unter mehreren das Wirken, das zuerst endet, unter denen, die sie erreicht, damit ein
 ferner Wirker den nahen nicht verdeckt, A1001), und es ist Zeit zum Weben (`EnoughWeaveTime`, die Torbedingung, mit der
 Schnitter und Viper Stolperfalle auch in der Unterbrechung wirken); nie unter Mudra. Jedes unterbrechbare Wirken nimmt
@@ -2291,7 +2334,7 @@ Potenz); der Stopp eines bedrohlichen Wirkens ist sein Zweck. Preis: Ein Wirken,
 ihn abklingend.
 
 Wie Stolperfalle geht Tiefschlag nur auf einen Gegner, den eine Betäubung noch trifft, und nur, solange vom Wirken mehr
-übrig ist als die Laufzeit des Drucks (A1667).
+übrig ist als die Laufzeit des Drucks und der Bedarf der Betäubung („Wann eine Kontrolle greift“, A1667, A1686).
 
 Grund für beide: Die Art des Wirkens ändert nichts daran, dass ein Abbruch hilft. Ohne diese Regel wirkt ein Nicht-Boss
 eine nicht unterbrechbare Fläche auf die Gruppe, der Weißmagier stoppt sie mit Sanctga, der Mönch mit bereiter
@@ -2497,7 +2540,7 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
 
 ### Grenzen und Lagen
 
-- *Kurzes Wirken:* Beide brauchen ihre Wirkzeit, den laufenden GCD, die Laufzeit und den Rest; ein kurzes Wirken lässt
+- *Kurzes Wirken:* Bei bereitem GCD braucht Sanctus 3,3 s Restzeit und Schlummer 3,0 s, dazu die Laufzeit; ein kurzes Wirken lässt
   keinen Platz – Boshaftigkeit des Mimiks etwa nie für einen Schlaf („Was seine Protokolle zeigen“). Rotmagier mit
   Dualcast und Schwarzmagier mit Triplecast schlafen sofort und verbrauchen den Sofortzauber.
 - *Betäubung erschöpft:* Nach drei Betäubungen ist ein Gegner für rund 60 s immun (`StunWatch`); so lange bleibt der
@@ -2541,8 +2584,9 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
 und knappe Enden gemessen (19.–25.10.2026, „Was seine Protokolle zeigen“); gewählte Schlafe, die nicht hinausgingen (28.
 und 29.10., 11.11.2026, „Grenzen und Lagen“); die Wahl beider Debuff-Wirken in Pilgers Pfad (29.11.2026,
 „Andere schädliche Wirkungen“); zwei gelernte schädliche Wirken beim Weißmagier, ohne dass die Aktion danach wiederkam
-und gestoppt wurde (05.12.2026, A1011). Nicht beobachtet: ein Stopp nach einer gelernten schädlichen Wirkung und die
-Stolperfalle des Nahkämpfers (Vorhersage in A996, offen). Dazu statisch, Prüfskripte, Compile. Die Regel lernt selbst,
+und gestoppt wurde (05.12.2026, A1011); der Zeitpunkt, zu dem jede Kontrolle greift (29 Mitschnitte, „Wann eine Kontrolle greift“); die
+Stolperfalle des Nahkämpfers, dreimal gewählt gegen Zusatzgegner in Shinryus Domäne, ohne Wirkung, weil diese die Betäubung nicht annahmen. Nicht beobachtet: ein Stopp nach einer gelernten schädlichen Wirkung. In den 29
+Mitschnitten gab es keine Gelegenheit: Der Mimik widersteht dem Schlaf, das Wirken der Gremlins dauert 0,7 s, die übrigen Wirker waren Bosse oder standen dem Beastmaster im Crucible gegenüber. Dazu statisch, Prüfskripte, Compile. Die Regel lernt selbst,
 das Protokoll zeigt es.
 
 ## Die Vorausschau: Gesundheit beim Eintreffen der Heilung
@@ -3164,8 +3208,7 @@ Zeitpunkt: Ein Gegner zählt als verlangsamt, wenn seine Verlangsamung die Landu
 Sanctus nur, wenn sie die Landung überdauert. *Wirkung:* Der Flächenzauber kommt gut zwei Sekunden früher zurück, meist
 einen GCD, und die Betäubung schließt an das Ende der Verlangsamung an, statt eine Lücke mit vollem Schadensstrom zu
 lassen. Die Verzögerung misst `StunWatch.LandingDelay` in der laufenden Sitzung je Aktion (kürzeste Landung unter den
-Zielen des letzten Zaubers); vor der ersten Messung zählt sie null, dann wartet Sanctus wie ohne sie bis zum Ende des
-Wirkens. *Preis:* Landet eine Betäubung früher als zuletzt gemessen, fallen bis zu 0,8 s von ihr in den Rest der
+Zielen des letzten Zaubers); vor der ersten Messung gilt der Wert aus „Wann eine Kontrolle greift“ (2,13 s). *Preis:* Landet eine Betäubung früher als zuletzt gemessen, fallen bis zu 0,8 s von ihr in den Rest der
 Verlangsamung. In der anderen Richtung: Gemessen ist die kürzeste Landung; die übrigen Gegner des Rudels landen später (im
 Median 0,53 s zwischen dem ersten und dem letzten eines Wurfs) und treffen so lange mit vollem Schadensstrom.
 
@@ -3474,8 +3517,8 @@ des Treffers (gemessen an 961 Ketten eines einzelnen Wirkers in 28 Mitschnitten,
   an, mit der Dauer, die vor ihm gegolten hätte.
 - *Ist die vorige noch nicht gelandet,* wird die neue mit der Länge der vorigen angelegt und verbraucht eine Anwendung.
   Beide liegen fast übereinander.
-- *Verzug vom Treffer bis zur Landung:* 2,14 bis 2,93 s (5. bis 95. Perzentil), Median 2,41 s. Die Gegner eines Rudels
-  landen nicht zugleich: Innerhalb eines Wurfs liegen im Median 0,53 s zwischen dem ersten und dem letzten.
+- *Verzug vom Treffer bis zur Landung:* 2,14 bis 2,93 s (5. bis 95. Perzentil), Median 2,41 s. Die Streuung ist die Reihenfolge der Getroffenen, kein Zufall
+  („Wann eine Kontrolle greift“): Innerhalb eines Wurfs liegen im Median 0,53 s zwischen dem ersten und dem letzten.
 
 Diese vier Sätze sagen die Meldung von 3.238 der 3.409 Treffer dieser Ketten richtig voraus; die übrigen liegen dort, wo
 Treffer und Landung fast zusammenfallen oder der Verzug in der Kette wechselte.

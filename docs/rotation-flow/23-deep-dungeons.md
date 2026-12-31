@@ -433,7 +433,7 @@ dort mit Flächen ziehen will, schaltet die Option ab.
   Randgegner, allein; so schläft der mittlere der drei und mit ihm die beiden anderen. Für den Weißmagier ändert sich
   nichts, Schlummer trifft nur sein Ziel.
 - *Verlängern (G5):* Vor einem neuen Schläfer prüft die Regel die Schlafenden. Liefe ein Schlaf aus, bevor ein Schlaf im
-  nächsten GCD noch landen könnte – Restdauer höchstens Wirkzeit, laufender GCD, gemessene Verzögerung bis zur Wirkung
+  nächsten GCD noch landen könnte – Restdauer höchstens Wirkzeit, laufender GCD, gemessene Zeit bis der Status greift (Konzept 08, „Wann eine Kontrolle greift“)
   und ein GCD –, legt sie ihn erneut schlafen, den mit der kürzesten Restdauer zuerst, bei gleicher Restdauer – ein
   Schlaf des Magiers trifft mehrere zugleich – den mit der kleineren Id; vorher nicht, denn jede Verlängerung kostet vom
   Rest des alten Schlafs und hält kürzer. Nur solange ein wacher Gegner die Gruppe angreift: Ist keiner mehr da, wird

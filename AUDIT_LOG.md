@@ -45408,6 +45408,27 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
   Communio durch Gehen ab. Kein Defekt.
 - *Prüfgrad:* Mitschnitte, Codevergleich.
 
+### A1686 · Ein Wirken stoppen: Die Betäubung greift erst nach dem Treffer (31.12.2026)
+
+- *Anlass:* TODO „Ein gegnerisches Wirken stoppen“, gemessen an 29 Mitschnitten (01. bis 24.12.2026) und 15 Spuren.
+- *Fehlerbild:* Sanctga traf den Wirkenden rechtzeitig vor dem Balkenende, die Fläche ging trotzdem los (Donnerkeil, 1,69 s Rest; Kiesschauer, 1,56 s).
+- *Ursache:* Ein Wirken bricht ab, wenn der Status steht, nicht beim Treffer. Die Regel zog für jede Kontrolle nur den an Schlafen gelernten Rest ab
+  (0,47 s). Die Verzögerung des Sanctus steht seit A1267 im Konzept 08 bei der Streckung; die Stopp-Regel las sie nicht.
+- *Gemessen:* Sanctus und Sanctga 2,13 s, je weiterem Getroffenen 0,134 s mehr; Schlaf 1,16 s; Schlummer 0,76 s; Tiefschlag und Stolperfalle 0,62 s.
+  Ein Wirken läuft nach dem Balkenende 0,3 s weiter (36.705 Wirken, 99,5 %). Gegenprobe an 227 Wirken mit genau einem Treffer: mit genug Rest 154 von 158
+  gestoppt, mit zu wenig 10 von 69; bei Sanctus kamen diese Abbrüche 0 bis 0,7 s nach dem Treffer, also von einer früheren Betäubung.
+- *Klasse:* fünf Bedarfsrechnungen (Schlaf, Sanctus, Bad Breath, Betäubungen des Blaumagiers, Stolperfalle), dazu Tiefschlag und die Unterbrechung mit
+  Stolperfalle, die nur die Laufzeit des Drucks zählten, und das Verlängern eines Schlafs. Alle lesen jetzt `SleepInterruptWatch.RestNeededAtHit`. Echte Unterbrecher bleiben ohne Zuschlag.
+- *Wirkung im Kampf:* 14 der 21 Sanctus-Stopps in den Spuren wären nicht mehr gewählt worden; der GCD geht als Blendga oder als Schlummer, wo dieser noch reicht.
+  Von 13 Schlummer-Wahlen bliebe jede.
+  Sanctus als Flächenschaden ab drei Gegnern ist unberührt. Streckung und Rückhaltung des Sanctus rechnen schon beim ersten Wurf einer Sitzung mit 2,13 s statt null.
+- *Verworfen:* Rest je Aktion aus Fehlschlägen lernen (kostet Fehlschläge für eine feste Größe); den ersten Getroffenen annehmen (bei sechs Gegnern einmal von sechs richtig).
+- *Beantwortet:* Ein Schlaf bricht das Wirken ab, sobald er steht, an fünf Gegnerarten ohne Gegenfall. *Offen:* die Zahl der Schlafe bis zur Immunität; ein Stopp nach
+  einer gelernten schädlichen Wirkung (keine Gelegenheit in den Mitschnitten).
+- *Vorhersage:* In `DefenseTrace.log` nennt jede Zeile „stop a cast -> Sanctus“ oder „Sanctga“ einen Bedarf ab 3,2 s, und das Wirken bricht ab. Geht es trotz angenommener
+  Betäubung los, ist die Rechnung widerlegt.
+- *Prüfgrad:* Mitschnitte, Rechnung an den vorhandenen Wahlen, Compile, Prüfskripte. Im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

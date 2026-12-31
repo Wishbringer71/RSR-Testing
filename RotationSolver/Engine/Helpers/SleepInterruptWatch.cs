@@ -122,6 +122,41 @@ public static class SleepInterruptWatch
 		}
 	}
 
+	/// <summary>
+	/// Seconds an enemy's cast still runs after its bar has ended: until then a stun or a sleep that takes hold stops it.
+	/// 36,705 casts in 29 recordings, 99.5% of them exactly this long (concept 08, "Wann eine Kontrolle greift", A1686).
+	/// </summary>
+	internal const float CastTail = 0.3f;
+
+	/// <summary>
+	/// Seconds from now that have to be left on an enemy's cast bar for <paramref name="action"/>, a stun or a sleep, to stop
+	/// the cast: the GCD still running, its own cast, the way to its effect and the time from there until the status stands,
+	/// less what the cast runs on after its bar (<see cref="RestNeededAtHit"/>).
+	/// </summary>
+	/// <param name="action">The stun or the sleep.</param>
+	/// <param name="lag">Seconds from the end of an own cast to its effect, as measured.</param>
+	/// <param name="hits">How many enemies it hits: the status stands later on each, and which place the caster has is not known.</param>
+	/// <returns>Seconds.</returns>
+	internal static float ControlTakesHoldIn(IBaseAction action, float lag, int hits = 1)
+		=> action.Info.NeededStatusMargin + lag + RestNeededAtHit(action.ID, hits);
+
+	/// <summary>
+	/// Seconds an enemy's cast bar has to have left when <paramref name="actionId"/> hits it for the stun or sleep to stop the
+	/// cast: a cast stops when the status stands, not at the hit. An action whose delay is not known takes the margin learned
+	/// from sleeps, and a sleep never less than that margin.
+	/// </summary>
+	/// <param name="actionId">The stun or the sleep.</param>
+	/// <param name="hits">How many enemies it hits.</param>
+	/// <returns>Seconds.</returns>
+	internal static float RestNeededAtHit(uint actionId, int hits = 1)
+	{
+		var delay = StunWatch.LandingDelay(actionId);
+		var rest = delay > 0f
+			? Math.Max(0f, delay + (StunWatch.LandingStep * (Math.Max(1, hits) - 1)) - CastTail)
+			: LandingMargin;
+		return IsSleepAction(actionId) ? Math.Max(rest, LandingMargin) : rest;
+	}
+
 	/// <summary>Whether <paramref name="actionId"/> is the casters' Sleep or the healers' Repose.</summary>
 	/// <param name="actionId">The action.</param>
 	/// <returns>True for either.</returns>

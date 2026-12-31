@@ -74,8 +74,8 @@ public partial class CustomRotation
 		var sleep = role == JobRole.Healer ? ReposePvE : SleepPvE;
 
 		// What a sleep needs of the enemy's cast: its own cast and the GCD still running, the time to its effect, and
-		// what has to be left of the cast when it lands, learned from sleeps that came too late.
-		var needed = sleep.Info.NeededStatusMargin + lag + SleepInterruptWatch.LandingMargin;
+		// from there until the sleep holds.
+		var needed = SleepInterruptWatch.ControlTakesHoldIn(sleep, lag);
 		var raiseTakesDualcast = RunningSwiftHeldForRaise(false);
 		foreach (var (enemy, left) in casts)
 		{
@@ -165,7 +165,8 @@ public partial class CustomRotation
 		// earlier, a renewal holds shorter than the sleep it replaces. Only while an awake enemy attacks the party; without
 		// one the sleeper is the next target anyway.
 		var lag = SleepInterruptWatch.Lag >= 0f ? SleepInterruptWatch.Lag : Math.Max(0f, TankbusterForecast.RoundTrip);
-		var renewBy = sleep.Info.NeededStatusMargin + lag + DataCenter.DefaultGCDTotal;
+		// Until the status stands, not until the hit: the old sleep has to last that long, and no cast's tail counts here.
+		var renewBy = SleepInterruptWatch.ControlTakesHoldIn(sleep, lag) + SleepInterruptWatch.CastTail + DataCenter.DefaultGCDTotal;
 		IBattleChara? renew = null;
 		var renewLeft = float.MaxValue;
 		if (DeepDungeonCrowd.Sleepers.Count > 0 && AnyAwakeAttacker())
