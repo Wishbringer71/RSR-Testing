@@ -175,13 +175,15 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	/// - so neither side can hold the other indefinitely. They yield to whichever landed first, and
 	/// when neither is up both simply go.
 	///
-	/// Two limits keep the cost bounded, and the cost is real: Holy is the only area spell this job
+	/// Limits keep the cost bounded, and the cost is real: Holy is the only area spell this job
 	/// has, so a held GCD falls through to single-target damage. Once every enemy in radius is
 	/// immune the cast can no longer interrupt anything and goes out normally, which ends the hold
 	/// for the rest of the pull; and a barrier that is over before this cast lands is not worth
 	/// waiting for.
 	///
-	/// A third limit is the tank role. The barrier can sit on anyone - the action reads "self or
+	/// Another is danger: the hold ends while a member is about to fall before a heal arrives.
+	///
+	/// The last is the tank role. The barrier can sit on anyone - the action reads "self or
 	/// target party member", and the dark knight's party branch aims it at the lowest HP - but the
 	/// case this rule exists for is the one where the barrier and the stun protect the same person:
 	/// the pull is on the tank, so the damage is too. On a damage dealer carrying the barrier, the
@@ -190,11 +192,15 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	/// </remarks>
 	private bool ShouldHoldHolyForBarrier()
 	{
-		var hold = HoldHolyForBlackestNight && BarrierOutlastsHolyStun();
+		// A stun is four seconds without any damage. While a member is about to fall before a heal arrives it is worth more
+		// than the barrier's reward, as under the Slow.
+		var due = HoldHolyForBlackestNight && BarrierOutlastsHolyStun();
+		var falling = due && ObjectHelper.AnyPartyMemberFallingWithinHealWindow();
+		var hold = due && !falling;
 		if (hold != _holdsForBarrier)
 		{
 			DefenseTrace.Line("White Mage, Holy and The Blackest Night: "
-				+ (hold ? "held - the barrier outlasts the landing of the stun" : "free again"));
+				+ (hold ? "held - the barrier outlasts the landing of the stun" : falling ? "released - a party member is falling" : "free again"));
 			_holdsForBarrier = hold;
 		}
 
@@ -208,11 +214,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 		// Group pulls only: in a boss fight the rule does not apply.
 		// There the damage arrives as scripted single hits that break the barrier on their own
 		// whatever the stun does, so holding Holy would give up its damage for a reward that is not
-		// at risk. Counted in Holy's radius, as the setting states: the stun reaches only what the
+		// at risk; with companions in the radius the boss's rank tells. Counted in Holy's radius, as the setting states: the stun reaches only what the
 		// cast hits, and enemies beyond it are no pack whose stream it would cut.
 		var holy = HolyIiiPvE.EnoughLevel ? HolyIiiPvE : HolyPvE;
 		var inRadius = SurveyStuns(holy.Info.EffectRange, out _, out _, out var headroom);
-		if (inRadius < StretchHolyMinHostiles || !headroom)
+		if (inRadius < StretchHolyMinHostiles || !headroom || DataCenter.BossInFight)
 		{
 			return false;
 		}

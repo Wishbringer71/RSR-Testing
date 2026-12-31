@@ -61,6 +61,18 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **The second tankbuster under a vulnerability is reckoned harder.** When a tankbuster still leaves you vulnerable and the
   next one was never measured under that, RSR reckons with the hardest vulnerability it knows: a set of mitigation where that
   is enough, otherwise the invulnerability, otherwise everything. It holds nothing back beside it.
+- **Dark Knight: The Blackest Night goes on a measured tankbuster that breaks it.** Once every hit of the same tankbuster took at
+  least a quarter of your health this fight, the barrier goes up beside the planned mitigation: it breaks, and Dark Arts
+  returns its cost. Before, it stayed back when you survived without it. A tankbuster on another member at the same time keeps
+  it for them.
+- **Dark Knight: in a pull the barrier goes first and alone.** It came behind Reprisal, Oblation and Arm's Length and stood under
+  them, where fewer barriers break. Now they follow it. It waits for one of your own still running, unless you are in
+  danger or no healer lives. Low health and an unmeasured tankbuster also bring the barrier ahead of the smaller mitigations.
+- **Dark Knight: a barrier holds mitigation back only where that pays.** Not with a boss in the fight, not under a tankbuster on you,
+  not without a living healer, and only while your pack attacks whoever carries it.
+- **Dark Knight: The Blackest Night in the countdown is judged per boss.** One barrier that ran out kept it out of every later
+  countdown in the area. Now the first seconds of each fight count, and a boss who opens harder brings it back.
+- **White Mage: Holy no longer waits for The Blackest Night while a member is about to fall,** nor with a boss in the fight.
 - **BossMod walks you into a positional's side only when you get there in time.** The step starts only when it fits before RSR
   decides on True North, or before the weaponskill without a charge. A later one moved you for nothing.
 

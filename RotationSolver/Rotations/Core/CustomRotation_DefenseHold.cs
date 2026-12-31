@@ -550,8 +550,7 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// The same hold for a debuff that lowers what the enemies deal, Reprisal. Asked in <c>CanUse</c>, not where a rotation
-	/// presses it: The Blackest Night waits for a Reprisal that would go now, and a held one must not keep the barrier
-	/// out of the pull (concept 10, "Reprisal zuerst").
+	/// presses it, so that every rotation follows it.
 	/// </summary>
 	internal static bool EnemyDebuffHeldInPull(IBaseAction action)
 		=> OnlyLowersWhatEnemiesDeal(action) && BigMitigationHeldInPull(action);

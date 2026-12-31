@@ -393,8 +393,8 @@
    "reason": "Upper slider bound of an enemy count the owner sets ('Hostiles that make a pull big enough for The Blackest Night'), as AutoDefenseNumber's; bounds of a setting, not a figure of the game (A340)."
   },
   {
-   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.cs",
-   "code": "if (stunned >= 2 && stunned * 2 >= inRange)",
+   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.BlackestNight.cs",
+   "code": "private static bool IsGroupStun(int stunned, int inRange) => stunned >= 2 && stunned * 2 >= inRange;",
    "values": [
     "2",
     "2"
@@ -4243,8 +4243,8 @@
    "reason": "Zwei GCDs enthalten mindestens einen Schlag jedes Angreifers; an 80 Barrieren sagten 5 s mit Restlebenszeit den Bruch in 68 % richtig voraus, 7 s in 60 %, die Nullvariante in 55 %."
   },
   {
-   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.cs",
-   "code": "if (remainTime <= 3f && BarrierPaysInOpener && TheBlackestNightPvE.CanUse(out act))",
+   "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.BlackestNight.cs",
+   "code": "private const float BarrierBeforePull = 3f;",
    "values": [
     "3"
    ],

@@ -143,7 +143,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Hold Holy while a tank carries The Blackest Night",
 		Tooltip = "In a fight: on a group pull, Holy waits while a tank carries The Blackest Night, so the hits "
-			+ "break it and he gets his mana back.\nOnly while stun headroom is left.")]
+			+ "break it and he gets his mana back.\nOnly while stun headroom is left, and not while a member is about to fall.")]
 	public bool HoldHolyForBlackestNight { get; set; } = true;
 
 	[Range(2, 8, ConfigUnitType.None, 1)]

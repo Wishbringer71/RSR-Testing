@@ -22,7 +22,13 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	/// holding the mitigation would give up real damage reduction for a reward that is not at risk.
 	/// The pull is recognised by the same hostile count the barrier itself requires
 	/// (<see cref="BlackestNightMinHostiles"/>) rather than a second number that could drift away
-	/// from it.
+	/// from it. A boss with companions reaches it too, so a boss in the fight ends the hold, and so does a tankbuster on
+	/// the player: there stacking is right.
+	/// </para>
+	///
+	/// <para>
+	/// <b>Only while a healer lives.</b> The hold trades mitigation for Dark Arts on the premise that the healing carries
+	/// the stream; without a healer nothing does.
 	/// </para>
 	///
 	/// <para>
@@ -34,7 +40,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	/// <para>
 	/// The whole party is asked, not just the player: the barrier can be placed on any member
 	/// (<c>"self or target party member"</c>), and Reprisal thins the stream for whoever is being
-	/// hit. <c>isFromSelf: false</c> for the same reason - a second dark knight's barrier is just
+	/// hit - as long as this pack is what strikes him: a barrier on a member nobody in reach attacks is not spent by the
+	/// enemies these mitigations weaken. <c>isFromSelf: false</c> for the same reason - a second dark knight's barrier is just
 	/// as real as this one's. The one-GCD lead releases the hold before the barrier lapses, so a
 	/// mitigation that can no longer affect the outcome is not held back for nothing.
 	/// </para>
@@ -79,13 +86,32 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			}
 
 			if (member.HasStatus(false, StatusHelper.FullAbsorbRewardStatus)
-				&& !member.WillStatusEndGCD(1, 0, false, StatusHelper.FullAbsorbRewardStatus))
+				&& !member.WillStatusEndGCD(1, 0, false, StatusHelper.FullAbsorbRewardStatus)
+				&& PackStrikes(member))
 			{
-				return true;
+				// The critical class counts barriers: under this one a bearer at 5 % reads as safe, and its break leaves him
+				// there without any mitigation. So his health without them ends the hold at the same line.
+				return DataCenter.AnyLivingHealer(false) && !DataCenter.BossInFight && !TankbusterOnMe
+					&& member.GetHealthRatio() > Service.Config.HealthForDyingTanks;
 			}
 		}
 
 		return false;
+	}
+
+	// Whether as many enemies in the player's reach as make a pull attack the member.
+	private bool PackStrikes(IBattleChara member)
+	{
+		var striking = 0;
+		foreach (var hostile in DataCenter.AllHostileTargets)
+		{
+			if (hostile != null && hostile.TargetObjectId == member.GameObjectId && hostile.DistanceToPlayer() <= DataCenter.JobRange)
+			{
+				striking++;
+			}
+		}
+
+		return striking >= BlackestNightMinHostiles;
 	}
 
 	/// <summary>

@@ -102,7 +102,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return act;
 		}
 
-		if (remainTime <= 3f && BarrierPaysInOpener && TheBlackestNightPvE.CanUse(out act))
+		if (remainTime <= BarrierBeforePull && BarrierPaysInOpener && TheBlackestNightPvE.CanUse(out act))
 		{
 			return act;
 		}
@@ -276,7 +276,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		}
 
 		var now = DateTime.Now;
-		if (stunned >= 2 && stunned * 2 >= inRange)
+		if (IsGroupStun(stunned, inRange))
 		{
 			_lastGroupStunSeen = now;
 			return true;
@@ -361,6 +361,16 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 
+		// The trigger that opens this path says "defending is warranted", not "damage worth 25% of
+		// maximum HP is coming" - it fires on two enemies in melee range, or on any uninterruptible
+		// cast aimed at its own target. Rampart and Reprisal cost nothing but their cooldown; this
+		// costs 3000 MP and only repays it as Dark Arts when the barrier is absorbed in full.
+		// On a pull that breaks it the barrier costs nothing, and it takes more than any other short action, so it goes first.
+		if ((BarrierBreaksInPull || BarrierAnswersDanger()) && TheBlackestNightPvE.CanUse(out act, targetOverride: TargetType.Self))
+		{
+			return true;
+		}
+
 		//10
 		if (!IsLastAction(false, OblationPvE))
 		{
@@ -371,8 +381,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			}
 		}
 
-		// Arm's Length before the barrier, for the same reason Reprisal goes before it: it costs
-		// nothing but its cooldown. Its Slow +20% lands on every enemy that strikes, and the slow
+		// Arm's Length costs nothing but its cooldown. Its Slow +20% lands on every enemy that strikes, and the slow
 		// delays auto-attacks as well as casts, so in a standing pack it throttles the whole stream
 		// for 15s. In a pull it waits for the measured fall (ArmsLengthSlowsPull).
 		if (ShouldUseArmsLengthOnPull() && ArmsLengthPvE.CanUse(out act))
@@ -380,11 +389,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			return true;
 		}
 
-		// The trigger that opens this path says "defending is warranted", not "damage worth 25% of
-		// maximum HP is coming" - it fires on two enemies in melee range, or on any uninterruptible
-		// cast aimed at its own target. Rampart and Reprisal cost nothing but their cooldown; this
-		// costs 3000 MP and only repays it as Dark Arts when the barrier is absorbed in full.
-		if (ShouldUseBlackestNightOnSelf() && TheBlackestNightPvE.CanUse(out act, targetOverride: TargetType.Self))
+		// Chosen without a condition, the barrier keeps its place behind the two above.
+		if (BlackestNightUsage == BlackestNightStrategy.WheneverDefensesOpen && TheBlackestNightPvE.CanUse(out act, targetOverride: TargetType.Self))
 		{
 			return true;
 		}
@@ -397,7 +403,9 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		}
 
 		// The big mitigation and Rampart, spaced, or in a pull held until the measured fall needs them (A359).
-		if (StaggeredBigMitigation(ShadowWallPvE, ShadowedVigilPvE, out act))
+		// With that hold off nothing asks whether survival needs them, and the barrier holds them like the rest.
+		if ((Service.Config.HoldBigTankMitigationInPull || !HoldMitigationForBarrier(false, true))
+			&& StaggeredBigMitigation(ShadowWallPvE, ShadowedVigilPvE, out act))
 		{
 			return true;
 		}

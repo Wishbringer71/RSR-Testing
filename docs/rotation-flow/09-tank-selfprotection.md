@@ -492,6 +492,8 @@ Abgelehnt wird jede eigene Aktion mit Wirktextwert (`DefensiveValues.For` unglei
 freigegeben ist – Minderung, auch je Schadensart (Dark Mind), Barriere, Erhöhung der maximalen LP (Kampfrausch),
 Block (Bulwark), Reflexion um dich –, aus jedem Pfad der Rotation: Einzelabwehr, Notfall, allgemeine Fähigkeiten.
 Freigegeben ist in Z2 ein Glied von S ab seinem Fenster.
+- **Eine Barriere, die sich selbst bezahlt,** geht in ihrem Fenster neben dem Plan: The Blackest Night, sobald derselbe Tankbuster in diesem Kampf jedes
+  Mal mindestens ihren Anteil brachte. Sie bricht, gibt ihre MP zurück und verbraucht nichts, was der nächste bräuchte (Konzept 10, „Sachstand“).
 - **Frei bleiben** Hilfe für ein anderes Mitglied, die Heilpfade (Herz des Korunds heilt einen Tank, dessen LP Meteoritenfall
   gesenkt hat; erkannt an einem eigenen Schalter), in der Flächenabwehr, was über dich hinaus wirkt (Reflexion,
   Abschütteln für einen Raidwide), und was du befiehlst.
@@ -1016,9 +1018,7 @@ Bulwark, Dark Mind, Oblation auf sich) warten, bis seine Gesundheit beim gemesse
 eigenen Wirkdauer unter „Health your mitigation waits for" (ab Werk 30 %) fiele
 (`CustomRotation.BigMitigationHeldInPull`, `GetHealthRatioIn` mit der selbstkorrigierten Zeit bis zum Tod; Wirkdauer aus
 den Wirktexten, bei Abtausch die 15 s der Verlangsamung, nicht die 6 s des Rückstoßschutzes). Kampfrausch hat seine eigene
-Verlaufsregel. Reflexion hält eine zentrale Stelle (`BaseAction.CanUse`) für jede Rotation zurück, weil auch andere Regeln
-fragen, ob sie jetzt fiele: Eine gehaltene Reflexion zählt für The Blackest Night als erledigt, und die Barriere wartet
-nicht auf sie. Vor dem ersten Verlauf eines Pulls – die ersten 2,5 s – warten sie auch. Danach geht jede, sobald sie
+Verlaufsregel. Reflexion hält eine zentrale Stelle (`BaseAction.CanUse`) für jede Rotation zurück, auch für fremde. Vor dem ersten Verlauf eines Pulls – die ersten 2,5 s – warten sie auch. Danach geht jede, sobald sie
 gebraucht wird; feste Abstände gibt es dann nicht, sie schließen einander nur über ihren Status aus. Option
 „Hold mitigation in a pull until your health needs it", ab Werk an.
 
@@ -1114,8 +1114,8 @@ oder schlechter; die Sechs leitet sich aus nichts ab. *Die feste Staffel unter d
 Kosten (Grundfall 10 statt 5 Tote je 100 Läufe). Diese beiden Vergleiche stammen aus einem Modellstand vor der Tabelle
 vom 24.12.2026 (dort hat die gebaute Regel 19,2 und 3,0) und sind gegen sie nicht neu gerechnet (TODO, derselbe Punkt).
 *Auch die kurze Minderung halten:* im Grundfall innerhalb der Streuung (2,2 gegen 3,0), beim harten
-Auftakt mehr, und der Heiler heilt 5 bis 6 % mehr (Tabelle). *Reflexion oder Abtausch an ihren Aufrufstellen halten:* The
-Blackest Night fragt, ob Reflexion jetzt fiele, und wartete auf eine, die gehalten wird – der Grund für die zentrale Stelle.
+Auftakt mehr, und der Heiler heilt 5 bis 6 % mehr (Tabelle). *Reflexion an ihren Aufrufstellen halten:* Jede
+Rotation müsste die Rückhaltung selbst tragen, auch fremde – der Grund für die zentrale Stelle.
 *Abtausch sofort lassen, weil er den Weißmagier Sanctus aufsparen lässt* (Konzept 08, „Die Aussetzregeln des Sanctus
 (Weißmagier)“): Ohne ihn beginnt die Betäubungskette sofort und trägt den Auftakt, den der gehaltene Abtausch sonst
 deckte; er folgt, wenn der Verlauf nach der Kette kippt. Die Drosselungen bleiben nacheinander, in anderer Reihenfolge

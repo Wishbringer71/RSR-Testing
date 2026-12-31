@@ -24,7 +24,7 @@ namespace RotationSolver.Engine.Helpers;
 /// attacks. A Shirk that did not move it raises the margin the next one needs, for the rest of the
 /// fight, by exactly the margin that failed.</para>
 /// </remarks>
-internal static class TankSwapWatch
+internal static partial class TankSwapWatch
 {
 	/// <summary>Forgets a swap target or source that is no longer the figure of its slot (A827), at the start of each pass.</summary>
 	internal static void PruneStale()
@@ -220,6 +220,7 @@ internal static class TankSwapWatch
 				_hardestShare[actionId] = share;
 			}
 
+			NoteLeastShare(actionId, share);
 			DefenseTrace.Line($"tankbuster on you: {name} #{actionId} for {share:P0} of max HP"
 				+ (vulnerabilities.Count > 0 ? $", vulnerability {Describe(vulnerabilities)}" : string.Empty));
 		}
@@ -440,6 +441,7 @@ internal static class TankSwapWatch
 				_pending = null;
 				_swappedAway = null;
 				_hardestShare.Clear();
+				_leastShare.Clear();
 				_laidOnPlayer.Clear();
 				_hardestOnOther.Clear();
 				_failedRatio = 1f;

@@ -607,6 +607,27 @@ internal static class TankbusterForecast
 	}
 
 	/// <summary>
+	/// The fewest seconds between two tankbuster hits on the player in this fight, the parts of one tankbuster included;
+	/// positive infinity before the second. Hits within one GCD of each other count as one.
+	/// </summary>
+	internal static float ClosestHitsOnPlayer
+	{
+		get
+		{
+			lock (_hitsGate)
+			{
+				var closest = float.PositiveInfinity;
+				for (var i = 1; i < _hitsOnPlayer.Count; i++)
+				{
+					closest = Math.Min(closest, SecondsSince(_hitsOnPlayer[i - 1], _hitsOnPlayer[i]));
+				}
+
+				return closest;
+			}
+		}
+	}
+
+	/// <summary>
 	/// Seconds until the next tankbuster on the player is due. BossModReborn's prediction while it has one - for a tank,
 	/// or for anyone else while its mask names him or no tank is in the party, as everywhere its tankbuster is read
 	/// (A220); otherwise the spacing measured in this fight: the last hit plus the shortest gap seen, the one from the

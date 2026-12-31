@@ -30,51 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Barriere neben dem Plan des gemessenen Tankbusters: zwei seiner Angaben · N
-Seine Klarstellung zur Barriere sagt, beim Tankbuster soll sie kommen; seine Regel für den gemessenen Tankbuster sagt,
-es gilt das geringste notwendige Mittel. Der Plan hält die Barriere zurück, wo der Tank ohne sie übersteht: Bei jedem
-zweiten gemessenen Treffer gehen bis zu 25 % der Maximalgesundheit an den Heiler. Gemessen sind sechs Treffer aus
-Dungeons und Prüfungen.
-Ort: Plan des gemessenen Tankbusters, Barriere als Glied.
-Nächster Schritt: im Loop an Kampfverläufen (Dungeon, Prüfung, Savage) prüfen, ob eine Fassung beide Angaben trägt;
-bleibt ein Preis auf jeder Seite, die Vorlage an ihn fertigstellen.
-Konzept 10, „Sachstand“.
-
-### Barriere und Betäubung: die Messung stützt die Prämisse nicht · N
-Mit Betäubung unter der Barriere brachen 16 von 25, ohne 23 von 46; die Rückhaltung von Sanctus ruht auf der Annahme,
-dass die Betäubung den Bruch verhindert. Die Rückhaltung nennt keine Schranke für die Gefahr: Die Betäubung ist auch
-vier Sekunden ohne Schaden für die Gruppe.
-Ort: `ShouldHoldHolyForBarrier`, Zeile je Barriere in der Spur.
-Nächster Schritt: beide Zählungen nach Größe des Pulls trennen, die Betäubung unter der Barriere in die Zeile schreiben,
-die Schranke der Nachbarregel prüfen.
-Konzept 10, „Die Gegenrichtung: der Weißmagier hält Sanctus zurück“.
-
-### Barriere im Pull: allein, Preis der sechsten Bedingung, Wartezeiten · N
-Seine Vorgabe heißt, die Barriere steht im Pull allein; die Regel lässt sie unter Reflexion, Oblation, Dark Mind und
-Dark Missionary fallen. Die sechste Bedingung streicht auch Barrieren, die gebrochen wären, und ausgelaufene, die
-Schaden aufgefangen haben; der Abschnitt nennt nur die Differenz zur Nullvariante. Die Wartezeiten des Pull-Zweigs
-stehen mit zwei Werten da.
-Ort: `StreamWouldBreakBarrier`, Bedingungen des Pull-Zweigs in `DRK_Reborn`.
-Nächster Schritt: die harte Fassung mit der Pull-Rückhaltung aus Konzept 09 neu rechnen, den aufgefangenen Anteil der
-ausgelaufenen Barrieren messen, eine Zeitangabe je Lage.
-Konzept 10, „Die sechs Bedingungen des Pull-Zweigs“ und „Der Ablauf eines Pulls“.
-
-### Sperre für die Barriere: ohne Heiler, Boss mit Begleitern, fremder Träger · N
-Die Sperre der Minderungen unter der Barriere ruht darauf, dass die Heilung den Strom trägt; ohne lebenden Heiler fehlt
-diese Prämisse. Ein Boss mit drei Begleitern zählt als Gruppenpull und sperrt Reflexion und Dark Missionary vor einem
-Raidwide. Liegt die Barriere auf einem anderen Mitglied, sperrt sie Reflexion, obwohl deren Gegner den Träger nicht
-schlagen.
-Ort: `HoldMitigationForBarrier`.
-Nächster Schritt: am Code lesen, was in den drei Lagen gilt; im Loop regeln.
-Konzept 10, „Sachstand“.
-
-### Barriere im Countdown: Sperre nach einem einzigen ungebrochenen Ablauf · N
-Läuft die Barriere im Countdown einmal ungebrochen ab, kommt sie in dem Gebiet nicht mehr, auch wenn der Pull zu spät
-kam oder ein anderer zuerst zog; einen Rückweg gibt es nicht.
-Ort: Opener-Regel der Barriere in `DRK_Reborn`.
-Nächster Schritt: Fehlversuch nur zählen, wenn der Boss in der Wirkdauer zuschlug; je Gegner merken; Rückweg prüfen.
-Konzept 10, „Opener und gespeicherte Stufen“.
-
 ### Wiederbelebung hinter der Heilung: Umfang, Abwehr-GCD, spätes Webfenster · N
 Der Sachstand sagt, die Wiederbelebung stehe hinter jeder Heilung; bei bereitem Swiftcast gilt das nur für eine Heilung
 der kritischen Klasse. Ein Abwehr-GCD mit Wirkzeit vor einem angekündigten Raidwide ist bei anstehender Spontaneität

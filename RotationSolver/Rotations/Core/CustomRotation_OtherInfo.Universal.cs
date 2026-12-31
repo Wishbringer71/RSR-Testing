@@ -272,6 +272,34 @@ public partial class CustomRotation
 		return inRange;
 	}
 
+	/// <summary>
+	/// How many hostiles inside <paramref name="radius"/> stand stunned now, without the stuns still on their way that
+	/// <see cref="SurveyStuns(float, out bool, out bool)"/> counts: those enemies still strike.
+	/// </summary>
+	/// <param name="radius">How far around the player hostiles are counted, in yalms.</param>
+	/// <param name="landed">How many of them are stunned.</param>
+	/// <returns>How many hostiles were inside the radius.</returns>
+	private protected static int SurveyLandedStuns(float radius, out int landed)
+	{
+		var tally = new LandedStunTally();
+		var inRange = SurveyHostiles(radius, ref tally);
+		landed = tally.Landed;
+		return inRange;
+	}
+
+	private struct LandedStunTally : IHostileTally
+	{
+		public int Landed;
+
+		public void Count(IBattleChara hostile)
+		{
+			if (hostile.HasStatus(false, StatusHelper.StunStatus))
+			{
+				Landed++;
+			}
+		}
+	}
+
 	private struct StunTally : IHostileTally
 	{
 		public int Stunned;

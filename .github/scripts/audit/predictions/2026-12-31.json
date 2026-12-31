@@ -12,5 +12,12 @@
   "kind": "absent",
   "situation": "Searing Light in ",
   "match": "Searing Light in None.* s before the summon"
+ },
+ {
+  "id": "barrier-beside-the-plan-only-where-every-hit-breaks-it",
+  "archive": "A1627",
+  "kind": "absent",
+  "situation": "the barrier goes beside the plan, every hit of it this fight took",
+  "match": "took at least (?:1?\\d|2[0-4])(?:[.,]\\d+)?\\D{0,2}% of max HP"
  }
 ]

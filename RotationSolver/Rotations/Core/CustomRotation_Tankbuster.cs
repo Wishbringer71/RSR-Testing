@@ -70,6 +70,8 @@ public partial class CustomRotation
 
 	// The cast for which the line "no healer alive, nothing held" was written.
 	private static int _unhealedTraced;
+
+	private static int _barrierBesidePlanTraced;
 	private static int _livingDeadLeftTraced;
 	private static int _unconfirmedTraced;
 
@@ -1204,7 +1206,31 @@ public partial class CustomRotation
 			}
 		}
 
+		// Beside the plan the barrier that a break pays for, where every hit of this tankbuster would have broken it this
+		// fight: it costs nothing then, so it is no greater means - unless tankbusters of this fight came closer than its
+		// recast, and it would be missing for the next (concept 10, "Neben dem Plan geht die Barriere", A1627).
+		if (BarrierThatPaysForItself is { } barrier && !_allowedNow.Contains(barrier.ID)
+			&& DefensiveValues.For(barrier.ID).Barrier is var takes and > 0f
+			&& plan.Cast.Remaining <= WindowOpensAt(DefensiveValues.DurationOf(barrier.ID), plan.Cast, gcd, false)
+			&& TankSwapWatch.LeastShareOnPlayer(plan.Cast.ActionId) is var least && least >= takes
+			&& TankbusterForecast.ClosestHitsOnPlayer > barrier.Cooldown.RecastTimeOneChargeRaw)
+		{
+			_ = _allowedNow.Add(barrier.ID);
+			_ = _allowedNow.Add(barrier.AdjustedID);
+			if (_barrierBesidePlanTraced != plan.Cast.Serial)
+			{
+				_barrierBesidePlanTraced = plan.Cast.Serial;
+				DefenseTrace.Line($"tankbuster #{plan.Cast.ActionId}: the barrier goes beside the plan, every hit of it this fight took at least {least:P0} of max HP");
+			}
+		}
+
 		IBaseAction.AllowedDefenceOnSelf = _allowedNow;
 		return true;
 	}
+
+	/// <summary>
+	/// The job's barrier that refunds its cost once a hit has spent it, if it has one: The Blackest Night's Dark Arts. Null
+	/// for every other tank; their barriers and mitigations are gone for the next tankbuster once pressed.
+	/// </summary>
+	private protected virtual IBaseAction? BarrierThatPaysForItself => null;
 }
