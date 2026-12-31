@@ -60,7 +60,7 @@ A627 (concept 22, "Satz je Stufe aus den Stufenführern"): while the Masked Carn
 |---|---|---|
 | CarnivaleSetWindow() | Creates the Masked Carnivale window under its fixed title; it opens and closes with DrawConditions, asked by RecommendationWindow. | beschrieben |
 | DrawConditions() | = Svc.ClientState.IsLoggedIn && DataCenter.CurrentRotation is BlueMageRotation && BlueMageRotation.CarnivaleStage \> 0 | abgeleitet |
-| DrawContent() | As RecommendationWindow.DrawContent: The window's content, drawn with Section, Line, Note, Title and Action.  | abgeleitet |
+| DrawContent() | Draws the Masked Carnivale window: arrows to change the stage, the guide's spells for it with whether each is in the set, would be added or is not learned, whether it is required and what it replaces, then the Apply button and its status. | beschrieben |
 
 ## ChangelogData
 
@@ -126,7 +126,7 @@ K10 and K14 of the Crucible (concept 21, A564, A631): while a campsite is open a
 |---|---|---|
 | CrucibleCampWindow() | Creates the Crucible campsite window under its fixed title; it opens and closes with DrawConditions, asked by RecommendationWindow. | beschrieben |
 | DrawConditions() | True while the player is logged in with a Beastmaster rotation and either a Crucible campsite is open or a familiar is being picked for a feed. | beschrieben |
-| DrawContent() | As RecommendationWindow.DrawContent: The window's content, drawn with Section, Line, Note, Title and Action.  | abgeleitet |
+| DrawContent() | Draws the campsite window. | beschrieben |
 
 ## CrucibleRouteWindow
 
@@ -138,7 +138,7 @@ K10 "Weg" of the Crucible (concept 21, A632): between fights on a board and with
 |---|---|---|
 | CrucibleRouteWindow() | Creates the Crucible route window under its fixed title; it opens and closes with DrawConditions, asked by RecommendationWindow. | beschrieben |
 | DrawConditions() | = Svc.ClientState.IsLoggedIn && DataCenter.CurrentRotation is BeastmasterRotation && BeastmasterRotation.CrucibleRouteHint.Count \> 0 | abgeleitet |
-| DrawContent() | As RecommendationWindow.DrawContent: The window's content, drawn with Section, Line, Note, Title and Action.  | abgeleitet |
+| DrawContent() | Draws one line per way at the next fork of the Crucible board, marked take when recommended, else safe where it counts as safe, with the expected outcome below it. The reason and the basis of the recommendation close the section. | beschrieben |
 
 ## CrucibleShopWindow
 
@@ -150,7 +150,7 @@ K10 of the Crucible (concept 21, Laden, A569; feed for the final fight, K14, A63
 |---|---|---|
 | CrucibleShopWindow() | Creates the Crucible shop window under its fixed title; it opens and closes with DrawConditions, asked by RecommendationWindow. | beschrieben |
 | DrawConditions() | = Svc.ClientState.IsLoggedIn && DataCenter.CurrentRotation is BeastmasterRotation && BeastmasterRotation.CrucibleShopOpen | abgeleitet |
-| DrawContent() | As RecommendationWindow.DrawContent: The window's content, drawn with Section, Line, Note, Title and Action.  | abgeleitet |
+| DrawContent() | Draws the Crucible shop window: what to buy with price, reason and the tokens left, what to sell first, and the feed for the final fight, which is bought by hand. | beschrieben |
 
 ## CrucibleSpoilsWindow
 
@@ -162,7 +162,7 @@ K17 of the Crucible (concept 21, A892): while the spoils of a fight are open and
 |---|---|---|
 | CrucibleSpoilsWindow() | Creates the Crucible spoils window under its fixed title; it opens and closes with DrawConditions, asked by RecommendationWindow. | beschrieben |
 | DrawConditions() | = Svc.ClientState.IsLoggedIn && DataCenter.CurrentRotation is BeastmasterRotation && BeastmasterRotation.CrucibleSpoilsOpen | abgeleitet |
-| DrawContent() | As RecommendationWindow.DrawContent: The window's content, drawn with Section, Line, Note, Title and Action.  | abgeleitet |
+| DrawContent() | Draws the Crucible spoils window: every piece left with take or leave and the reason, under the title Take all when every piece is worth it, or a note when nothing is left. | beschrieben |
 
 ## CrucibleTeamWindow
 
@@ -174,7 +174,7 @@ Shows, while a Crucible board's team screen is open and the beastmaster rotation
 |---|---|---|
 | CrucibleTeamWindow() | Creates the Crucible team window under its fixed title; it opens and closes with DrawConditions, asked by RecommendationWindow. | beschrieben |
 | DrawConditions() | = Svc.ClientState.IsLoggedIn && DataCenter.CurrentRotation is BeastmasterRotation && BeastmasterRotation.CrucibleTeamRecommendation.Count \> 0 | abgeleitet |
-| DrawContent() | As RecommendationWindow.DrawContent: The window's content, drawn with Section, Line, Note, Title and Action.  | abgeleitet |
+| DrawContent() | Draws the Crucible team window: the goals offered on this board, the recommended team with who stays, joins or leaves and why, and one button. | beschrieben |
 | Goals | A804: the goals of a run, in the order of CrucibleGoal. | 1× bestätigt |
 
 ## CrucibleTreasureWindow
@@ -187,7 +187,7 @@ K13 of the Crucible (concept 21, A578): while a treasure on a board is open and 
 |---|---|---|
 | CrucibleTreasureWindow() | Creates the Crucible treasure window under its fixed title; it opens and closes with DrawConditions, asked by RecommendationWindow. | beschrieben |
 | DrawConditions() | = Svc.ClientState.IsLoggedIn && DataCenter.CurrentRotation is BeastmasterRotation && BeastmasterRotation.CrucibleTreasureOpen | abgeleitet |
-| DrawContent() | As RecommendationWindow.DrawContent: The window's content, drawn with Section, Line, Note, Title and Action.  | abgeleitet |
+| DrawContent() | Draws the treasure window: every offer with its verdict, the recommended one first and marked, or a note that nothing is recommended. | beschrieben |
 
 ## EasterEggWindow
 
@@ -216,75 +216,6 @@ Hidden window with a game of tic-tac-toe: the player is X and moves first, RSR i
 One of Empty, X, O. (abgeleitet)
 
 [EasterEggWindow.cs](../../RotationSolver/UI/Windows/EasterEggWindow.cs)
-
-## FirstStartTutorialWindow
-
-The guided tour shown on the first start and from the About page: a list of steps on the left, the current page on the right. Its switches and sliders change the real settings, except the practice ones. (beschrieben)
-
-[FirstStartTutorialWindow.cs](../../RotationSolver/UI/Windows/FirstStartTutorialWindow.cs)
-
-| Funktion | Was sie tut | Stand |
-|---|---|---|
-| \_steps | = \_stepsPerLanguage.Value | abgeleitet |
-| ChapterName(Chapter) | Returns the localized chapter name; every value other than GettingStarted and Configure counts as the wrap-up. | beschrieben |
-| Commands | = \_commandsPerLanguage.Value | abgeleitet |
-| CopyToClipboard(string, string) | Copies the text to the clipboard and shows the confirmation as a snackbar; a failure is only logged. | beschrieben |
-| CurrentState() | Returns the name and color of RSR's current state for the live display, with the targeting rule for Auto and Target Only. Henched shows as Henched, although it runs with Manual on. | beschrieben |
-| Draw() | Lays out the window: banner and title, the step list on the left (only numbers if the window is narrow), the page beside it, the footer buttons and snackbar messages. | beschrieben |
-| DrawAccentPicker() | Draws the preset accent colors plus a custom choice; picking one changes UiAccentColor at once. | beschrieben |
-| DrawActionsStep() | Draws the step on the Actions page: enabling, tuning and intercepting actions. Explanations only, nothing to change here. | beschrieben |
-| DrawAdvancedStep() | Draws the step that explains the Basic, Extra and Debug pages; text only. | beschrieben |
-| DrawAoECard() | Draws the choice Off, Cleave or Full, which sets AoEType at once, with an explanation of the selected one. | beschrieben |
-| DrawAppearance() | Draws the appearance step, whose controls change accent color, text and control size, inline descriptions and tips at once. Its reset button covers only the color and the two sizes. | beschrieben |
-| DrawAutoStep() | Draws the step on the Auto page: the AoE choice and switches for when RSR turns itself on and off, all changing the real settings. | beschrieben |
-| DrawBullets(ReadOnlySpan\<string\>) | Draws the texts as a bulleted list with slightly wider line spacing. | beschrieben |
-| DrawCloseButton(float, float) | Draws the close button inside the given top right corner; pressing it closes the tour. | beschrieben |
-| DrawConditions() | = DataCenter.PlayerAvailable() | abgeleitet |
-| DrawConnector(ImDrawListPtr, float, float, float, bool) | Draws the vertical line between two step circles, in the primary color if the step it leads to has been reached; nothing if there is no room. | beschrieben |
-| DrawCurrentRotation() | Draws a card with the loaded rotation's name, job, mode, patch and the first line of its description, and a button to pick another. Without a rotation it shows a notice instead, worded differently for crafting and gathering jobs. | beschrieben |
-| DrawElementScaleRow() | Draws the slider for the size of buttons and other controls (UiElementScale), applied at once and rounded to two decimals. | beschrieben |
-| DrawFinishStep() | Draws the last step with links to the settings, the state window, the update notes and the Discord server. | beschrieben |
-| DrawFooter() | Draws the bottom row: Skip (not on the last step), progress if there is room, Previous, and Next, which becomes Finish on the last step. Skip and Finish both close the tour. | beschrieben |
-| DrawHeader() | Draws the banner image with the close button on it, and logo and title below. | beschrieben |
-| DrawIdentity() | Draws logo, title and subtitle of the tour, both texts shortened if the window is too narrow. | beschrieben |
-| DrawInfoCard(string, string, FontAwesomeIcon, ReadOnlySpan\<string\>) | Draws a titled card containing the given texts as bullet points. | beschrieben |
-| DrawListsStep() | Draws the step that explains the List and Duty pages; text only. | beschrieben |
-| DrawMacro(int, StarterMacro) | Draws a card with the macro's lines and a button that copies all of them; lines too long for the card are shortened on screen only. | beschrieben |
-| DrawMacrosStep() | Draws the macro step: the starter macros with copy buttons and a list of commands; clicking a command copies it. | beschrieben |
-| DrawModes() | Draws the step on RSR's modes: the live state, what Auto, Manual, Target Only and Off do, and the ways to switch, with a button that opens the state window. | beschrieben |
-| DrawNote(string) | Draws an info banner with a light bulb and a small gap below; its id comes from the text, so the same note must not appear twice on a page. | beschrieben |
-| DrawOverlaysStep() | Draws the step on overlays, with switches for the control, next action and timeline windows, their hiding outside of combat areas, and teaching mode. | **verlässlich** |
-| DrawPage(float) | Draws the current step in its scrollable area: header, then the step's own content, faded and slid in for a moment after a change. | beschrieben |
-| DrawPracticePopup(in M3RowInfo, string, string, Action) | Adds an imitation of the real settings' right-click menu to a practice row: "Execute" only resets the practice value, "Copy" copies a command that has no effect. | beschrieben |
-| DrawPracticeSettings() | Draws a toggle and a slider to practise on, right-click menu included; they change nothing in RSR and are kept only until the plugin is unloaded. | beschrieben |
-| DrawProgress(float, float, float, float) | Draws "Step x of y" with an animated progress bar, centered between left and right. | beschrieben |
-| DrawRotationStep() | Draws the rotation step: the card of the current rotation and where to tune it. | beschrieben |
-| DrawScaleRow(string, string, string, ref float, float, float) | Draws a settings row with a slider for a scale factor in steps of 0.05; returns true if the value changed in this frame. | beschrieben |
-| DrawSettingsTour() | Draws the step that explains the settings window, with shortcuts, the practice settings and a warning about the button that resets everything. | beschrieben |
-| DrawStepHeader(Step) | Draws a step's icon, chapter, title and summary, plus a button for each linked settings page; a button opens the settings window there and runs the link's extra action. | beschrieben |
-| DrawStepNumber(ImDrawListPtr, Vector2, int, Vector4) | Writes a step's number centered on the given point. | beschrieben |
-| DrawStepper(float, float, bool) | Draws the clickable list of steps with number or check mark and connecting lines, and scrolls the current one into view after a change. Compact shows only the circles, with the title as tooltip. | beschrieben |
-| DrawSwitch(string, string, string, ConditionBoolean) | Draws a settings row with a switch that writes straight into the given setting; saving happens when the tour closes or another change triggers it. | beschrieben |
-| DrawTargetingRules() | Draws the configured targeting rules as clickable pills with the active one highlighted; a click makes a rule the active one. An empty list shows a note instead. | beschrieben |
-| DrawTargetStep() | Draws the targeting step: the list of hostile targeting rules to pick from and what else the Target page offers. | beschrieben |
-| DrawTextScaleRow() | Draws the slider for the text size (UiTextScale), applied at once and rounded to two decimals. | beschrieben |
-| DrawTile(in Tile, Vector2, Vector2, float, float) | Paints one tile, box, icon, title and text, at a screen position; it does not move the ImGui cursor. | beschrieben |
-| DrawTiles(ReadOnlySpan\<Tile\>, float) | Lays the tiles out in an even grid with as many columns as the minimum width (unscaled) allows, tiles of a row equally high; nothing for an empty list. | beschrieben |
-| DrawWelcome() | Draws the welcome step: how RSR works, the plugin's warning and what the tour covers. | beschrieben |
-| FirstParagraph(string?, int) | Returns the text up to its first line break, cut with an ellipsis if longer than maxLength characters; empty for null or blank text. | beschrieben |
-| FirstStartTutorialWindow() | Creates the window with its size limits and defines the steps of the tour, which are rebuilt when the language changes. | beschrieben |
-| FlowSameLine(float, float, float) | Keeps the next item on the current line if its width still fits before the right edge (screen x); otherwise it wraps to a new line. | beschrieben |
-| Gap(float) | ImGui.Dummy(new Vector2(0f, dp \* M3.Scale)); | abgeleitet |
-| OnClose() | Marks the tour as done, however it was closed, and saves the settings, including those changed during the tour. | beschrieben |
-| OnOpen() | Starts the tour at the first step with no step marked as seen. | beschrieben |
-| OpenIfFirstStart() | Opens the tour if it has never been closed (TutorialDone is off); checks only on the first call per plugin load, all later calls do nothing. | beschrieben |
-| OpenLink(string) | Opens a web address in the default browser; a failure is only logged. | beschrieben |
-| PreDrawThemed() | Sets the window's first-use size, at most 90 % of the screen, and centers it on the main viewport each time it appears. | beschrieben |
-| Reached(int) | = index == \_stepIndex \|\| \_seen\[index\] | abgeleitet |
-| ShowStep(int) | Switches to a step, the index clamped to the valid range: marks it as seen, scrolls the page to the top and restarts the page transition. | beschrieben |
-| StarterMacros | = \_starterMacrosPerLanguage.Value | abgeleitet |
-| TileHeight(in Tile, float, float) | Returns the height in pixels a tile needs for icon, wrapped title and wrapped text at the given text width; must match the layout of DrawTile. | beschrieben |
-| TileIconDiameter | = 36f \* M3.Scale | abgeleitet |
 
 ## FirstStartTutorialWindow.Chapter
 
@@ -321,70 +252,6 @@ One page of the tour: title, icon, chapter, summary, the method that draws its c
 A small info box with icon, title, text and accent color, laid out in a grid by DrawTiles. (beschrieben)
 
 [FirstStartTutorialWindow.cs](../../RotationSolver/UI/Windows/FirstStartTutorialWindow.cs)
-
-## FullControlWindow
-
-Main control window: state and AoE switches, next actions, GCD progress, burst and targeting chips and, if enabled, buttons for the special commands. Can be minimised to a small bar; its height always follows its content. (beschrieben)
-
-[FullControlWindow.cs](../../RotationSolver/UI/Windows/FullControlWindow.cs)
-
-| Funktion | Was sie tut | Stand |
-|---|---|---|
-| AoeSegments | = \_aoeSegmentsPerLanguage.Value | abgeleitet |
-| AutoLabel() | = DataCenter.IsAutoDuty ? Loc.Text("AutoDuty") : DataCenter.IsTargetOnly ? Loc.Text("Target only") : DataCenter.IsPvPStateEnabled ? "PvP" : Loc.Text("Auto") | abgeleitet |
-| BackgroundBlur | { get =\> \_backgroundBlur; set =\> \_backgroundBlur = value; } | abgeleitet |
-| BeginPane(Vector2, float, float) | Paints a pane's rounded background, if a height is known from an earlier frame, and opens the ImGui group for its content; must be closed with EndPane. | beschrieben |
-| Brand | = M3Brand.For("RSR - Control") | abgeleitet |
-| CurrentStateIndex() | = !DataCenter.State ? 2 : DataCenter.IsManual ? 1 : 0 | abgeleitet |
-| Draw() | Draws the whole window: keeps a locked one on screen, paints the background blur, content and window bar, and handles the options popup. | beschrieben |
-| DrawContent() | Draws the header and the status and specials panes, side by side when the width allows, else stacked, and records the content height and minimum width used to constrain the window in the next frame. | beschrieben |
-| DrawHeader(float) | Draws the state switch, the link buttons and the AoE switch and applies clicks on them; also decides how many bar actions fit. Returns the header's smallest usable width and the width it needs with icons, in pixels. | beschrieben |
-| DrawIAction(IAction?, float, float, bool) | Draws a clickable action icon that uses or queues the action, with cooldown, seconds and charges if ShowCooldownsAlways is on. Returns its position and size, or defaults when no texture is found. The percent parameter has no effect. | beschrieben |
-| DrawLinks(Vector2, float) | Draws the two link buttons between the state and AoE switches (Auto with Full, Manual with Cleave), plus an AOE caption where there is room, and toggles a link on click. | beschrieben |
-| DrawModeChips(float) | Draws the burst chip, which toggles AutoBurst and saves it, and the targeting chip, which shows the targeting type in effect and opens the targeting menu. The targeting chip wraps to a second row when the width is too small. | beschrieben |
-| DrawSpecials(float) | Draws the special buttons by group at ControlWindowSpecialsScale, with as many columns as fit (one to MaxTileColumns) and buttons stretched to at most one and a half times their size. | beschrieben |
-| DrawSpecialTile(in SpecialTile, ICustomRotation?, Vector2) | Draws one special button with its icons, the seconds left while its command runs and a tooltip naming the GCD and ability it would use; a click sends the command as a chat command. The End button is disabled while no special command runs. | beschrieben |
-| DrawStatus(float) | Draws the status pane: next GCD and, if different, next ability as clickable icons, the GCD progress bar with time, the mode chips and the status lines. | beschrieben |
-| DrawStatusLines(float) | Draws the hostile-target mode in effect, marked as IPC when another plugin overrides it, and the current AutoStatus flags; labels go above the values when the width is too small. | **verlässlich** |
-| DrawTargetingMenu() | Draws the popup listing the configured TargetingTypes and applies the chosen one through SetTargetingIndex. No entry is marked while a targeting override or danger alone picks the target. | beschrieben |
-| DrawTileIcons(ImDrawListPtr, FontAwesomeIcon, IAction?, IAction?, Vector2, Vector2, Vector4, float) | Draws the action icons of a special button bottom-aligned and centred: GCD and ability, only the one that has a texture, or the fallback glyph in a tinted circle when neither has. | beschrieben |
-| DrawWindowBar() | Draws the window's action bar and handles its clicks: toggles the specials pane, opens the settings, unpins, ends click-through, opens the options popup. Closing turns ShowControlWindow off; the pane and the closing are saved at once. | beschrieben |
-| EndPane(string, Vector2) | Closes the group opened by BeginPane and returns the pane's height in pixels, which is also stored under the id for the background of the next frame. | beschrieben |
-| FullControlWindow() | Creates the control window with pinning and click-through allowed and the close hotkey ignored. | beschrieben |
-| HideSpecialsAction | = \_hideSpecialsActionPerLanguage.Value | abgeleitet |
-| IsLinked(int) | = index switch { 0 =\> Service.Config.ControlWindowLinkAutoFull, 1 =\> Service.Config.ControlWindowLinkManualCleave, \_ =\> false, } | abgeleitet |
-| LinkRowHeight | = M3.FitText(20f, 2f) | abgeleitet |
-| Links | = \_linksPerLanguage.Value | abgeleitet |
-| NextAbilitySize | = NextAbilityBaseSize \* Service.Config.ControlWindowNextSizeRatio | abgeleitet |
-| NextGcdSize | = NextGcdBaseSize \* Service.Config.ControlWindowNextSizeRatio | abgeleitet |
-| NextIconsWidth | = NextGcdSize + NextAbilitySize + M3.Space2 | abgeleitet |
-| OnClose() | Clears DataCenter.DrawingActions and gives the fade animation back. The minimised state is reset only when ShowControlWindow is off, so a window hidden for another reason comes back minimised. | beschrieben |
-| OnOpen() | Sets DataCenter.DrawingActions, so the rotation also computes the preview actions the special buttons show. | beschrieben |
-| Overline(string) | Draws a small upper-case caption in the muted text colour. | beschrieben |
-| PaneGap | = M3.Space1 | abgeleitet |
-| PanePadding | = 6f \* M3.PaddingScale | abgeleitet |
-| PostDrawThemed() | Pops the fold's style, updates the fade suppression from the fold state and lets the base class pop its colours. | beschrieben |
-| PreDrawThemed() | Sets flags (pinned, click-through), size and size limits for the coming frame: height locked to the content measured last frame, width taken from a pending specials switch. | beschrieben |
-| PushSpecialsScale() | = M3.PushWindowScale(Service.Config.ControlWindowSpecialsScale) | abgeleitet |
-| SetState(int) | Switches RSR to Auto (0), Manual (1) or Off (any other index). If that state really became active and its link is on, sets AoEType to the linked value and saves. | **verlässlich** |
-| SettingsAction | = \_settingsActionPerLanguage.Value | abgeleitet |
-| ShowSpecialsAction | = \_showSpecialsActionPerLanguage.Value | abgeleitet |
-| SmallSwitchWidth(ReadOnlySpan\<M3Segment\>) | Returns the width in pixels the state and AoE switches need in the small label font without icons, sized for the widest label of both. | beschrieben |
-| SpecialAbilitySize | = SpecialAbilityBaseSize \* Service.Config.ControlWindowSpecialsScale | abgeleitet |
-| SpecialGcdSize | = SpecialGcdBaseSize \* Service.Config.ControlWindowSpecialsScale | abgeleitet |
-| SpecialGroups | = \_specialGroupsPerLanguage.Value | abgeleitet |
-| SpecialsWidth(int) | Returns the width in pixels the specials pane needs for the given number of button columns, at the specials scale from the settings. | beschrieben |
-| StatusLine(string, string, float, float, bool) | Draws one label and value line, side by side or stacked; a value that does not fit is truncated and shown in full as a tooltip. | beschrieben |
-| StatusPaneMinimumWidth() | Returns the narrowest width in pixels at which the status pane still fits its icons, the burst chip and the widest name in the targeting list. | beschrieben |
-| StatusPaneWidth() | = MathF.Max(NextIconsWidth, 232f \* M3.Scale) + (PanePadding \* 2f) | abgeleitet |
-| TileIconGap | = 3f \* M3.PaddingScale | abgeleitet |
-| TileLabelGap | = 4f \* M3.PaddingScale | abgeleitet |
-| TilePadding | = new Vector2(4f, 4f) \* M3.PaddingScale | abgeleitet |
-| TileSize() | Returns the size in pixels every special button gets: room for a GCD and an ability icon and for the widest label of all groups in the current language. | beschrieben |
-| ToggleLink(int) | Toggles the link of Auto with Full (0) or Manual with Cleave (any other index) and saves; a link switched on while its state is active applies the linked AoE type at once. | beschrieben |
-| TrackSpecials() | Notices a switch of ShowControlWindowSpecials since the last frame, stores the current width for the layout being left and requests the width last used (or measured) for the new one. | beschrieben |
-| UpdateFoldFade(bool) | Turns the window's fade-in and fade-out off while the fold animation is active and back on afterwards; never touches a fade setting it did not change itself. | beschrieben |
-| UseOrQueue(IAction?) | Reacts to a click on an action icon. With RSR off, uses the action at once if it is usable, skipping the AoE check and allowing the last charge; with RSR on, queues it as a command action for 5 seconds. Null does nothing. | beschrieben |
 
 ## FullControlWindow.SpecialGroup
 
@@ -424,7 +291,7 @@ Small info window that shows the action press RSR last intercepted until RSR has
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Draw() | Draws the title and the icon of the intercepted action, which can be clicked to use or queue it, while its command still waits; otherwise a hint that none is queued. First keeps a locked window on screen. | beschrieben |
-| InterceptedActionWindow() | RespectCloseHotkey = false; | abgeleitet |
+| InterceptedActionWindow() | : base(nameof(InterceptedActionWindow), BaseFlags) { RespectCloseHotkey = false; } | abgeleitet |
 | PostDraw() | Pops the style and font pushed by PreDraw. | beschrieben |
 | PreDraw() | Pushes font, background colour and border style and sets the window flags from IsInfoWindowNoInputs and IsInfoWindowNoMove. | **verlässlich** |
 
@@ -453,7 +320,7 @@ Small info window that shows the next action as a clickable icon under a GCD pro
 | DrawTargetHint(in TargetHint) | Draws the target's name as a pill, coloured by whether it is the player, already targeted or neither. A click makes it the game's target; the pill of the player himself is not clickable. | beschrieben |
 | GetTargetHint(IAction?) | Returns the target of the action for the hint under the icon, or null when the action has no target, the target has no name or the figure can no longer be read. | beschrieben |
 | KeyCapSize(string) | = ImGui.CalcTextSize(keybind) + (new Vector2(8f, 3f) \* M3.Scale \* 2f) | abgeleitet |
-| NextActionWindow() | RespectCloseHotkey = false; | abgeleitet |
+| NextActionWindow() | : base(nameof(NextActionWindow), BaseFlags) { RespectCloseHotkey = false; } | abgeleitet |
 | PostDraw() | Pops the background colour, theme and scale pushed by PreDraw. | beschrieben |
 | PreDraw() | Pushes the window scale from NextActionWindowScale, the theme and the background colour, and sets the flags from IsInfoWindowNoInputs and IsInfoWindowNoMove. | beschrieben |
 
@@ -511,7 +378,7 @@ The one frame of RSR's recommendation windows (Crucible team, shop, treasure, sp
 | PostDraw() | Pops the theme pushed by PreDraw. | beschrieben |
 | PreDraw() | Pushes the compact theme and sets size, position, limits and column count from what the last frame measured. | beschrieben |
 | ProjectedWidth(int) | The width the window opens at with this many columns. | 1× bestätigt |
-| RecommendationWindow(string) | RespectCloseHotkey = false; | abgeleitet |
+| RecommendationWindow(string) | : base(name, ImGuiWindowFlags.NoCollapse \| ImGuiWindowFlags.NoScrollbar \| ImGuiWindowFlags.NoScrollWithMouse) { RespectCloseHotkey = false; } | abgeleitet |
 | Section(string, string, FontAwesomeIcon, string?) | A titled card for one part of the window; dispose it to close the card. | 1× bestätigt |
 | Text(string, M3TextStyle) | A text that wraps at the card's or window's edge. The window opens at the text's readable line length and never gets narrower than its shortest readable line ( ReadableText). | 1× bestätigt |
 | Title(string) | The window's heading outside a card, in the title size. | 1× bestätigt |

@@ -23,6 +23,11 @@ internal sealed class CrucibleTreasureWindow : RecommendationWindow
 		return Svc.ClientState.IsLoggedIn && DataCenter.CurrentRotation is BeastmasterRotation && BeastmasterRotation.CrucibleTreasureOpen;
 	}
 
+	/// <summary>
+	/// Draws the treasure window: every offer with its verdict, the recommended one first and marked, or a note that
+	/// nothing is recommended. The button requests taking the recommended offer and is disabled without one; below it
+	/// stands what the last take did.
+	/// </summary>
 	protected override void DrawContent()
 	{
 		var pick = BeastmasterRotation.CrucibleTreasureRecommendation;

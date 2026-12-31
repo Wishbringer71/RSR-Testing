@@ -41,6 +41,11 @@ public partial class CustomRotation
 			or PvPLimitBreakRow.Zantetsuken;
 	}
 
+	/// <summary>
+	/// Decides whether the job's PvP Limit Break pays now, in combat with the gauge's own action on the button.
+	/// Finishing blows need a target they kill, party shields the player in the critical class, others their own rule;
+	/// the rest go by shape: on an enemy target, or with enough enemies in the area.
+	/// </summary>
 	private bool PvPLimitBreakFor(out IAction? act)
 	{
 		act = null;

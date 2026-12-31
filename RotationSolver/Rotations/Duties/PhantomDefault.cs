@@ -1408,12 +1408,13 @@ public sealed partial class PhantomDefault : PhantomRotation
 				}
 
 				// Otherwise it must be the last card
-				if (OracleLevel >= 6 && InvulnerabilityPvE.IsEnabled && !InvulnerabilityPvE.Cooldown.IsCoolingDown && SaveInvulnForStarfall) // We can use invuln, so this is fine
+				if (StarfallUseage && OracleLevel >= 6 && InvulnerabilityPvE.IsEnabled && !InvulnerabilityPvE.Cooldown.IsCoolingDown && SaveInvulnForStarfall) // We can use invuln, so this is fine
 				{
 					return false;
 				}
 
-				if (!InCombat //If we're not in combat and don't have starfall, use the current card
+				if (!StarfallUseage // Unwanted, and as the last card it would go regardless (concept 03, A1700)
+					|| !InCombat //If we're not in combat and don't have starfall, use the current card
 					|| (HasTankStance && Player?.GetEffectiveHpPercent() < 120) // If we're tanking and got here we can't invuln and we don't seem safe enough to try this gimmick
 					|| (StatusHelper.PlayerStatusTime(false, GetStatusForAction(_currentCard)) < 3f && Player?.GetEffectiveHpPercent() <= 90)) // Or we don't have a lot of time and probably can't survive starfall
 				{

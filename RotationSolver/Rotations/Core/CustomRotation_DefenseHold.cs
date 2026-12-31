@@ -415,6 +415,7 @@ public partial class CustomRotation
 	/// counts under the mitigation standing now; a cast never measured answers only through the class test. Kept for
 	/// one frame.
 	/// </summary>
+	/// <param name="why">Who is in danger, or empty.</param>
 	internal static bool AreaDefenseDanger(out string why)
 	{
 		(var danger, why) = _areaDanger.Value;

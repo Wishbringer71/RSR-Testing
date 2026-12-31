@@ -948,7 +948,7 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 			if (!TransposePvE.Cooldown.HasOneCharge
 				&& TransposePvE.Cooldown.RecastTimeRemain <= 1.2f
 				&& EnhancedFoulTrait.EnoughLevel
-				&& TryUsePolyglot(out act, forceSpend: true))
+				&& TryUsePolyglot(out act, forceSpend: PolyglotSparesMovement))
 			{
 				return true;
 			}
@@ -1391,7 +1391,7 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 				return true;
 			}
 
-			if (TryUsePolyglot(out act, forceSpend: waitingOnTranspose))
+			if (TryUsePolyglot(out act, forceSpend: waitingOnTranspose && PolyglotSparesMovement))
 			{
 				return true;
 			}
@@ -1511,18 +1511,6 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 			return true;
 		}
 
-		if (!NextGCDisInstant && (NextAbilityToNextGCD <= MovementWeaveCutoff || WeaponRemain == 0f))
-		{
-			if (UseTriplecastForMovement && TriplecastPvE.CanUse(out act, usedUp: true))
-			{
-				return true;
-			}
-			if (UseSwiftcastForMovement && SwiftcastPvE.CanUse(out act))
-			{
-				return true;
-			}
-		}
-
 		if (IsParadoxActive && ParadoxPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;
@@ -1533,6 +1521,19 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 		if (InAstralFire && HasFire && FireIiiPvE.CanUse(out act))
 		{
 			return true;
+		}
+
+		// Only once no instant GCD is left, as the option says (concept 01, A1700).
+		if (!NextGCDisInstant && (NextAbilityToNextGCD <= MovementWeaveCutoff || WeaponRemain == 0f))
+		{
+			if (UseTriplecastForMovement && TriplecastPvE.CanUse(out act, usedUp: true))
+			{
+				return true;
+			}
+			if (UseSwiftcastForMovement && SwiftcastPvE.CanUse(out act))
+			{
+				return true;
+			}
 		}
 
 		if (UseScatheWhileMoving && DataCenter.MovingRaw >= SustainedMovementSeconds && ScathePvE.CanUse(out act))
@@ -1694,7 +1695,7 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 		var overcapping = (IsPolyglotStacksMaxed && (EnochianEndAfterGCD(2) || (AmplifierPvE.EnoughLevel && AmplifierPvE.Cooldown.WillHaveOneChargeGCD(2))))
 			|| (AmplifierPvE.EnoughLevel && PolyglotStacks >= MaxPolyglotStacks - 1 && AmplifierPvE.Cooldown.WillHaveOneChargeGCD(1) && EnochianEndAfterGCD(3));
 
-		var burstDump = !HasPendingFlareStar && (DamageWindowOpen || (IsBurst && HasLeyLines)) && (!KeepOnePolyglotForMovement || PolyglotStacks > 1);
+		var burstDump = !HasPendingFlareStar && (DamageWindowOpen || (IsBurst && HasLeyLines)) && PolyglotSparesMovement;
 
 		if (!forceSpend && !overcapping && !burstDump && !FightEndsWithin(PolyglotStacks))
 		{

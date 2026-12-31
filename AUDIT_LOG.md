@@ -45639,6 +45639,24 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Prüfgrad:* statisch, Prüfskripte, Compile. Im Spiel nicht beobachtet; diese Korrekturen sah kein zweiter Prüfer.
 - *Vorhersage:* Mit der Prüfung abgefangener Bewegungen an steht in der Spur keine Zeile „press: Aetherial Manipulation held“, solange ein Gegner angewählt und kein Mitglied fokussiert ist. Nicht maschinenlesbar eingetragen, weil die Zeile weder Ziel noch Fokus nennt.
 
+### A1700 · Funktionsdokumentation nach der Prüfrunde: 3 schwere, 6 mittlere Befunde, 350 neue Texte, 5 Codefehler behoben (31.12.2026)
+- *Anlass:* die eine unabhängige Prüfrunde zu Konzept 27 (Hilfsagent, LLM), jeder Befund am Werkzeug nachvollzogen.
+- *Hoch 1, „abgeleitet“ ohne ganzen Code:* 804 von 4 356 als abgeleitet geführten Funktionen zeigten nur einen Auszug (gefragte Aktionen ohne Bedingungen) oder den geerbten Text der Basisklasse. Auf „abgeleitet“ darf sich ein Leser allein stützen; er hätte die Bedingungen nicht gesehen. Jetzt heißt abgeleitet: Der ganze Code steht da. Ein Auszug gilt nur für Stufen der Rotationen, deren Zweck die Basisklasse nennt, und trägt den eigenen Stand „Auszug“; alles andere hat einen geschriebenen Text (350).
+- *Hoch 2, Fingerabdruck der Typen:* Er war nur der Name; ein neuer Enum-Wert oder eine andere Basisklasse ließ den Text gelten. Jetzt Kopf, bei Enums Namen und Werte, bei Typen ohne Funktionen alles.
+- *Hoch 3, Selbstbestätigung:* Ein Kommentar im Code kam ohne Verfasser ins Register, sein Schreiber konnte ihn bestätigen. Jetzt nimmt das Werkzeug keinen Kommentar ohne Verfasser auf.
+- *Mittel:* Änderungen an abgeleiteten Aufgerufenen fielen nicht auf (jetzt Zeitstempel je Code); „called by (0)“ für Funktionen, die nur erzeugter Code ruft (jetzt gelesen); ein geänderter Kommentar von Upstream löschte die Berichtigung im Register (jetzt bleibt sie, bis entschieden ist); gleichnamige Typen zweier Namensräume verschmolzen (jetzt abgewiesen); der Selbsttest ließ Fehler im Werkzeug durch (22 Mutationen nachgestellt: 20 erkannt; „Auszug auch für Hilfsfunktionen“ überlebte und hat jetzt einen Fall, eine ließ sich nicht übersetzen und prüft deshalb nichts); beim Berichtigen eines Kommentars gingen die Zeilen zu Parametern und Ausnahmen verloren – 72 Zeilen an 23 Stellen, aus der Versionsgeschichte wiederhergestellt.
+- *Ursache am Vorgehen:* Die Ableitung war gegen „ist etwas da“ geprüft, nicht gegen die Anforderung „steht der ganze Code da“.
+- *Neue Texte:* vier Hilfsagenten (LLM) lasen die 350 Funktionen ganz (rund 11 900 Zeilen). Stichprobe 20 gegen den Code: keiner falsch.
+- *Codefehler, beim Lesen gefunden, am Code geprüft und behoben:*
+  - *Beiruta-Heiler, Einzelschutz auf den Tank:* Die Rotationen fragen mit `TargetType.Self` und setzen das Ziel danach; die zentrale Regel zum Selbstschutz (A233) hielt den Schutz für einen auf den Heiler und wies ihn ab, wenn der Tankbuster nur den Tank trifft. Ebenso fiel jede Heilung auf das kritische Mitglied im Durchlauf dafür aus. Jetzt urteilt jede zentrale Regel über das wirkliche Ziel (`IBaseAction.AimedAt`; Konzept 13).
+  - *Phantom-Seher:* Mit „Use Starfall“ aus ließ RSR die dritte Karte verfallen und spielte Sternenregen dann zwingend (bis zu 90 % der eigenen LP). Jetzt geht die dritte Karte (Konzept 03).
+  - *Barde:* Im Burst ging Heartbreak Shot auch auf ein Rudel vor Rain of Death; außerhalb war es richtig herum (Konzept 14).
+  - *Schwarzmagier:* „Keep one Polyglot stack for movement“ gab den letzten Stapel beim Warten auf Transpose doch aus; Triplecast und Swiftcast gingen im Laufen vor Paradox und Firestarter, gegen den Text der Einstellung (Konzept 01).
+- *Fremde Rotationen:* weitere Abweichungen in Konzept 19, „Abweichungen in fremden Rotationen“; unverändert.
+- *Text berichtigt, den zwei Leser bestätigt hatten:* `WHM_Reborn.HolyStunLandsIn` sagte „gemessen in dieser Sitzung“; vor der ersten Betäubung gilt die aus Mitschnitten bekannte Verzögerung. „Verlässlich“ heißt also zwei Leser, nicht fehlerfrei.
+- *Prüfgrad:* statisch, Prüfskripte mit Selbsttest, Compile. Im Spiel nicht beobachtet; diese Korrekturen sah kein zweiter Prüfer.
+- *Vorhersage:* Mit einem Beiruta-Heiler steht bei einem angekündigten Tankbuster auf den Tank in der Spur eine Zeile „single defence“ mit einer Aktion statt keiner. Nicht maschinenlesbar eingetragen, weil in den Uploads kein Lauf mit diesen Rotationen liegt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -39,6 +39,10 @@ public partial interface IBaseAction : IAction
 	// switch for that does not hold it (concept 07, "Bodenflächen dort, wo die Gruppe steht", A1564).
 	internal static bool PlacesWhileMoving { get; set; }
 
+	// Set while a rotation that chooses the member itself asks only whether the action is ready, and gives it its target
+	// afterwards: every central check judges the action on this member (concept 13, "Das Ziel, das eine Rotation selbst setzt", A1700).
+	internal static IBattleChara? AimedAt { get; set; }
+
 	// Set by the defence dispatch while a defence path runs: whether the hit that opened it reaches the
 	// player. False rejects the actions that protect only him (concept 13, A233); null outside the paths.
 	internal static bool? SelfProtectionHitsMe { get; set; }

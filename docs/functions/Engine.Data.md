@@ -300,7 +300,7 @@ The class to handle the event of macro. Constructer (1× bestätigt)
 
 ## NextAct
 
-Represents the command for the next action. (1× bestätigt)
+An action queued by command with the time it lapses and the target it was given for, if any. FromPlan marks one that BossMod planned; Manual keeps the player's own press that such a planned one replaced, so it can come back. (beschrieben)
 
 [NextAct.cs](../../RotationSolver/Engine/Data/NextAct.cs)
 

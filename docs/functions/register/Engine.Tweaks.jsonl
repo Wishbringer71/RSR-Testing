@@ -4,7 +4,7 @@
 {"k":"AnimationLockTweak.ConflictingTool","c":"da4f8be6a279","t":"a9497a704450","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AnimationLockTweak.DelayEstimate","c":"cd426948a216","t":"c374167f3429","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AnimationLockTweak.DelayMost","c":"ae1aa74e025c","t":"8effbf824f6a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"AnimationLockTweak.FightTiming","c":"692bf7d8dc87","t":"9982e4f40fef","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"AnimationLockTweak.FightTiming","c":"5d99ce41dd2f","t":"9982e4f40fef","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"AnimationLockTweak.Frame(ActionManager*, float)","c":"935642ec8fe2","t":"3e33f13931b1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AnimationLockTweak.GiveBackOtherTools()","c":"e1dbe2a6d453","t":"f2b7e69c36ce","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AnimationLockTweak.HasTakenOver(string)","c":"66d5ed58e29f","t":"4f0432eb09c5","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
@@ -24,6 +24,7 @@
 {"k":"AnimationLockTweak.SawRequest(ushort)","c":"7dcc079fd2b8","t":"beefbf3354b6","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"AnimationLockTweak.ScheduleOtherTools(bool)","c":"8663e49c4288","t":"d43e6beb848b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AnimationLockTweak.TakeOverOtherTools()","c":"ab57dc6838dd","t":"2fa3e127b296","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.TakeOverWanted","c":"950590cc1c4e","s":"2026-12-31T18:00Z"}
 {"k":"AnimationLockTweak.TraceFight()","c":"1f5a88625404","t":"84c81ed2716a","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"AnimationLockTweak.TraceUnanswered(ushort)","c":"70ff4a5b517f","t":"61acc0fd276e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AnimationLockTweak.XivAlexanderLoaded()","c":"59773cb78c7e","t":"12c5d8cb0f87","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}

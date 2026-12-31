@@ -22,7 +22,7 @@ Gelten in jeder Stufe. Eine Aussage, die eine davon verletzt, ist unbelegt.
 **Funktionen nachschlagen** (sein Auftrag; Bedeutung der Stände: Konzept 27)
 - Bevor ich eine Funktion aufrufe, etwas über sie aussage oder eine neue schreibe, frage ich `function_docs.py show <Name>` und `find <Wort>`. Auf den Text allein stütze ich mich nur bei „abgeleitet“ und „verlässlich“; bei jedem anderen Stand lese ich die Funktion ganz. Ändere ich sie oder hängt Leben und Tod an ihr, lese ich sie in jedem Fall.
 - Habe ich eine Funktion dafür ganz gelesen und ihren Text nicht selbst geschrieben, trage ich das Ergebnis im selben Zug ein: `confirm`, oder die Berichtigung mit Grund. Grund: Bestätigungen wachsen sonst nie.
-- Eine geänderte Funktion bekommt ihren Text im selben Commit: `pending` nennt sie, `apply` nimmt den neuen Text oder für genau diese Funktion die Erklärung, dass der alte noch stimmt. Zeigt sich dabei Verhalten, das Name, Kommentar oder Absicht widerspricht, ist das ein Defekt, kein Text.
+- Eine geänderte Funktion bekommt ihren Text im selben Commit: `pending` nennt sie, `apply` nimmt den neuen Text oder für genau diese Funktion die Erklärung, dass der alte noch stimmt. Einen Kommentar, den ich neu schreibe oder ändere, nehme ich mit meinem Namen auf (`pages --writer <Kennung>`), damit ich ihn nie selbst bestätige. Zeigt sich dabei Verhalten, das Name, Kommentar oder Absicht widerspricht, ist das ein Defekt, kein Text.
 - Durchgesetzt: `function_docs.py check` im Bau sperrt eine fehlende Beschreibung und eine, die älter ist als ihr Code. Ob ein Text stimmt und ob ich vorher nachgeschlagen habe, entscheidet kein Skript.
 
 **Kausalität**

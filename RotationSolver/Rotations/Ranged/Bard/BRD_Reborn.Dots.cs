@@ -15,6 +15,10 @@ public sealed partial class BRD_Reborn
 				|| BiteBeatsArea(CausticBitePvE.EnoughLevel ? CausticBitePvE : VenomousBitePvE, out act));
 	}
 
+	/// <summary>
+	/// Gives the bite when its target does not carry it yet and it brings more than Ladonsbite or Quick Nock would on
+	/// everything they hit. False on a target the boss-only option excludes, and when either action cannot be used.
+	/// </summary>
 	private bool BiteBeatsArea(IBaseAction bite, out IAction? act)
 	{
 		act = null;

@@ -7,6 +7,7 @@ internal partial class Configs
 	/// kept, except those still at upstream's old default for the interrupt, provoke, raise and after-combat delays and
 	/// the Lucid Dreaming MP line: they take the fork's default, once per file.
 	/// </summary>
+	/// <param name="oldConfigs">The configuration as read from the file.</param>
 	internal static Configs Migrate(Configs oldConfigs)
 	{
 		oldConfigs.Version = CurrentVersion;

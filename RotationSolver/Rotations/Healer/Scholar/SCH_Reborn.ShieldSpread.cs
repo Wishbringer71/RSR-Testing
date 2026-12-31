@@ -29,12 +29,20 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		SpreadBeforeRaidwide && IsLastGCD(true, AdloquiumPvE) && WaitsFor(DeploymentTacticsPvE)
 		&& StatusHelper.PlayerHasStatus(true, StatusID.Catalyze);
 
+	/// <summary>
+	/// Adloquium on the scholar himself under Recitation, when a predicted raidwide leaves just enough time to spread
+	/// the barrier. False without Recitation.
+	/// </summary>
 	private bool SpreadShieldGCD(out IAction? act)
 	{
 		act = null;
 		return HasRecitation && ShieldSpreadDue && AdloquiumPvE.CanUse(out act, targetOverride: TargetType.Self);
 	}
 
+	/// <summary>
+	/// The abilities around the spread barrier: Recitation while the spread is due and not yet prepared, then
+	/// Deployment Tactics on the scholar once the critical Adloquium lies on him.
+	/// </summary>
 	private bool SpreadShieldAbility(out IAction? act)
 	{
 		act = null;

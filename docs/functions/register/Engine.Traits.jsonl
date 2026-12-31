@@ -1,7 +1,7 @@
-{"k":"BaseTrait","c":"5a403d19bc0a","t":"564502fd9e9d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"BaseTrait","c":"e507e92a7210","t":"564502fd9e9d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BaseTrait.BaseTrait(uint)","c":"cfee71ded9ba","t":"caf11d9cda49","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BaseTrait.Description","c":"6a8832456d4d","t":"1a8fb4bdd96c","x":"Returns the trait's name; no separate description text is read.","why":"It returns Name, not a description: RotationSolver/Engine/Traits/BaseTrait.cs:35","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BaseTrait.EnoughLevel","c":"c744e2ba8bba","t":"f6447005fed9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BaseTrait.Level","c":"68e3bf21b6c0","t":"f0dc30585575","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"IBaseTrait","c":"97af35ad6a43","t":"7e4b58180202","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"IBaseTrait","c":"ceb49dac3363","t":"7e4b58180202","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"IBaseTrait.ID","c":"4f4eae348032","t":"9b764bc54ecf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}

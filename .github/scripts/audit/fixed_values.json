@@ -5606,7 +5606,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Duties/PhantomDefault.cs",
-   "code": "if (OracleLevel >= 6 && InvulnerabilityPvE.IsEnabled && !InvulnerabilityPvE.Cooldown.IsCoolingDown && SaveInvulnForStarfall) // We can use invuln, so this is fine",
+   "code": "if (StarfallUseage && OracleLevel >= 6 && InvulnerabilityPvE.IsEnabled && !InvulnerabilityPvE.Cooldown.IsCoolingDown && SaveInvulnForStarfall) // We can use invuln, so this is fine",
    "values": [
     "6"
    ],
@@ -6029,6 +6029,16 @@
    "status": "exception",
    "loop": "A1691",
    "reason": "The documentation tool, no value of the game: a generated file says so in its head."
+  },
+  {
+   "file": ".github/tools/funcdocs/FuncDocs.cs",
+   "code": "return Keys.Flat(value.Value.ToString()) is { Length: <= ShortText / 2 } short_ ? short_ : local;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1700",
+   "reason": "The documentation tool, no value of the game: a value named in an extract takes at most half of the line the extract stands on."
   },
   {
    "file": ".github/tools/funcdocs/FuncDocs.cs",

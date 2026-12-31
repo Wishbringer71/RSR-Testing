@@ -1,10 +1,104 @@
+{"k":"PLD_DefaultPvP","c":"9316cab3b677","s":"2026-12-31T18:00Z"}
+{"k":"PLD_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"497bded2fb4e","s":"2026-12-31T20:24Z"}
+{"k":"PLD_DefaultPvP.DefenseSingleAbility(IAction, out IAction?)","c":"bbcf52cb5682","s":"2026-12-31T20:24Z"}
+{"k":"PLD_DefaultPvP.GeneralAbility(IAction, out IAction?)","c":"a484fccb1415","s":"2026-12-31T20:24Z"}
+{"k":"PLD_DefaultPvP.GeneralGCD(out IAction?)","c":"84e1269f6f0d","s":"2026-12-31T20:24Z"}
+{"k":"PLD_DefaultPvP.GuardianUsage","c":"e7514377ae33","s":"2026-12-31T18:00Z"}
+{"k":"PLD_Reborn","c":"916f738e2ee8","s":"2026-12-31T18:00Z"}
+{"k":"PLD_Reborn.AttackAbility(IAction, out IAction?)","c":"13b28032a041","s":"2026-12-31T20:24Z"}
+{"k":"PLD_Reborn.BurstMedicineWindow","c":"71a9c9638bfc","s":"2026-12-31T18:00Z"}
+{"k":"PLD_Reborn.CanHealSingleSpell","c":"29d2f8525ff2","s":"2026-12-31T18:00Z"}
 {"k":"PLD_Reborn.CountDownAction(float)","c":"8f48f849fb5c","x":"Returns Holy Spirit once the seconds left fall below its cast time plus CountDownAhead, before that Divine Veil with DivineVeilCountdown on, otherwise the base choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"PLD_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"128667850921","s":"2026-12-31T20:24Z"}
+{"k":"PLD_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"6f62ef9b5c3c","s":"2026-12-31T20:24Z"}
+{"k":"PLD_Reborn.DisplayRotationStatus()","c":"d484eb44e03e","s":"2026-12-31T18:00Z"}
+{"k":"PLD_Reborn.EmergencyAbility(IAction, out IAction?)","c":"97e953244684","s":"2026-12-31T20:24Z"}
+{"k":"PLD_Reborn.GeneralAbility(IAction, out IAction?)","c":"d298be248a4c","s":"2026-12-31T20:24Z"}
+{"k":"PLD_Reborn.GeneralGCD(out IAction?)","c":"5befe447e9ba","s":"2026-12-31T20:24Z"}
+{"k":"PLD_Reborn.HasOwnArmsLengthPullRule","c":"e3ddff9231ce","s":"2026-12-31T18:00Z"}
+{"k":"PLD_Reborn.HealSingleGCD(out IAction?)","c":"83e6edf0c8f2","s":"2026-12-31T20:24Z"}
 {"k":"PLD_Reborn.InterventionBelow(float, bool, out IAction?)","c":"875839bc0554","t":"43d83e7db5d1","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"PLD_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"61c91d55b492","s":"2026-12-31T20:24Z"}
+{"k":"PLD_Reborn.MyInterruptGCD(out IAction?)","c":"637b540e8b58","s":"2026-12-31T20:24Z"}
+{"k":"PLD_Reborn.UseOath(out IAction?)","c":"6848e09aba2f","x":"Spends Oath Gauge: Intervention first, on a member in tank stance at or below the set HP share, then Holy Sheltron on the paladin, or Sheltron before Holy Sheltron is learned. When the gauge does not cover both and he needs it himself, Intervention goes only to a member in greater need. How much gauge is enough is the caller's check.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"PaladinRotation","c":"54ca3c145682","x":"Base class of all Paladin rotations: Oath Gauge, status and ready checks, Hallowed Ground as invulnerability, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"PaladinRotation.AreaCombo(out IAction?)","c":"fe40af919c19","s":"2026-12-31T18:00Z"}
 {"k":"PaladinRotation.AreaComboPays","c":"09ce9302f60d","t":"c1b7bab6e843","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"PaladinRotation.BladeOfFaithReady","c":"77338be075b3","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.BladeOfHonorReady","c":"13ec52a5d607","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.BladeOfTruthPvPReady","c":"4a4b13150e63","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.BladeOfTruthReady","c":"c29602c21bcd","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.BladeOfValorPvPReady","c":"837829b85a51","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.BladeOfValorReady","c":"90a2b871527f","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.CanHealAreaAbility","c":"a69eded2a263","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ConfiteorPvPReady","c":"a358efb17ce1","s":"2026-12-31T18:00Z"}
 {"k":"PaladinRotation.DisplayBaseStatus()","c":"572c730f54d5","x":"Draws the Paladin's debug lines: Requiescat stacks, Oath Gauge, status flags and which steps of the Confiteor and Atonement combos are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"PaladinRotation.HasAtonementReady","c":"85d57b0a158b","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.HasConfiteorReady","c":"779280a1716d","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.HasDivineMight","c":"f1e5ebe7277c","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.HasFightOrFlight","c":"aacd3a806a91","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.Invulnerability","c":"a333348c6877","s":"2026-12-31T18:00Z"}
 {"k":"PaladinRotation.IsBursting()","c":"bd6419a75d59","x":"Returns true while Fight or Flight is up or still more than 15 seconds from being ready; false only shortly before it returns and while it stands ready unused. Read by the phantom actions.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"PaladinRotation.MedicineType","c":"06bbc22a714f","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyAtonementPvE(ref ActionSetting)","c":"6226c24947c3","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyAtonementPvP(ref ActionSetting)","c":"34c61f859f68","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyBladeOfFaithPvE(ref ActionSetting)","c":"73d9aceb4b36","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyBladeOfFaithPvP(ref ActionSetting)","c":"c78f4832e9ce","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyBladeOfHonorPvE(ref ActionSetting)","c":"4a5a03a1721c","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyBladeOfTruthPvE(ref ActionSetting)","c":"864b39297f18","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyBladeOfTruthPvP(ref ActionSetting)","c":"a423057e88b8","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyBladeOfValorPvE(ref ActionSetting)","c":"fe54866e0d29","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyBladeOfValorPvP(ref ActionSetting)","c":"71edd745f100","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyBulwarkPvE(ref ActionSetting)","c":"2f0dc8db9be9","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyCircleOfScornPvE(ref ActionSetting)","c":"216f1d583fbd","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyClemencyPvE(ref ActionSetting)","c":"55456201f14b","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyConfiteorPvE(ref ActionSetting)","c":"e4f13236e52d","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyConfiteorPvP(ref ActionSetting)","c":"9a7759cd41e6","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyCoverPvE(ref ActionSetting)","c":"0062c798d9f9","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyDivineVeilPvE(ref ActionSetting)","c":"f0906ef7c1f1","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyExpiacionPvE(ref ActionSetting)","c":"67dba5ff621e","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyFastBladePvE(ref ActionSetting)","c":"50f68531e7da","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyFastBladePvP(ref ActionSetting)","c":"411d0bebde23","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyFightOrFlightPvE(ref ActionSetting)","c":"48c81fd0754b","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyGoringBladePvE(ref ActionSetting)","c":"c8339d82bb95","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyGuardianPvE(ref ActionSetting)","c":"a0b23e5140d6","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyGuardianPvP(ref ActionSetting)","c":"d9bc6b5a5411","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyHallowedGroundPvE(ref ActionSetting)","c":"924a225a4376","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyHolyCirclePvE(ref ActionSetting)","c":"d5d791769993","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyHolySheltronPvE(ref ActionSetting)","c":"cd2d07ffae22","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyHolySheltronPvP(ref ActionSetting)","c":"daf4c29b3241","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyHolySpiritPvE(ref ActionSetting)","c":"3168dd2db6ec","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyHolySpiritPvP(ref ActionSetting)","c":"3d301ed5bb7b","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyImperatorPvE(ref ActionSetting)","c":"db16e149d610","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyImperatorPvP(ref ActionSetting)","c":"52149d952312","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyIntervenePvE(ref ActionSetting)","c":"f0bd41cf1202","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyIntervenePvP(ref ActionSetting)","c":"1e6a4caf4de0","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyInterventionPvE(ref ActionSetting)","c":"48df6be84bd0","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyIronWillPvE(ref ActionSetting)","c":"8ea25d96ace7","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyPassageOfArmsPvE(ref ActionSetting)","c":"7a1facb510c9","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyProminencePvE(ref ActionSetting)","c":"ecd594b55832","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyRageOfHalonePvE(ref ActionSetting)","c":"130486836b8b","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyReleaseIronWillPvE(ref ActionSetting)","c":"1648bd2bd829","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyRequiescatPvE(ref ActionSetting)","c":"1f16d2dec7ae","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyRiotBladePvE(ref ActionSetting)","c":"7b3b4a5bb681","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyRiotBladePvP(ref ActionSetting)","c":"978fb5809ed0","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyRoyalAuthorityPvE(ref ActionSetting)","c":"34696fd388fa","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyRoyalAuthorityPvP(ref ActionSetting)","c":"b9458e0939f8","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifySentinelPvE(ref ActionSetting)","c":"848facab2053","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifySepulchrePvE(ref ActionSetting)","c":"77664212a97b","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifySepulchrePvP(ref ActionSetting)","c":"5356ebb9a1f6","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifySheltronPvE(ref ActionSetting)","c":"cb4aeaae2998","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyShieldBashPvE(ref ActionSetting)","c":"acb1e6cd82b8","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyShieldLobPvE(ref ActionSetting)","c":"7deec2acf663","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyShieldSmitePvP(ref ActionSetting)","c":"ac42675cc377","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifySpiritsWithinPvE(ref ActionSetting)","c":"ab5e261ef651","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifySupplicationPvE(ref ActionSetting)","c":"26796fdab874","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifySupplicationPvP(ref ActionSetting)","c":"bb62928cec98","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyTotalEclipsePvE(ref ActionSetting)","c":"42cb5e2383cb","s":"2026-12-31T18:00Z"}
 {"k":"PaladinRotation.NoRoomForAreaCombo","c":"5fb868aa7517","t":"514b56b81d53","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"PaladinRotation.OathGauge","c":"04d94f4d48fb","t":"5f93a5404ce6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"PaladinRotation.ProvokeGCD(out IAction?)","c":"238936b77303","t":"a075b9b13b76","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"PaladinRotation.RequiescatStacks","c":"d115cbcee009","t":"9f587a07bdee","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PaladinRotation.SepulchreReady","c":"12b7c9a63c6a","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.SupplicationReady","c":"5dee573d319e","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.TankStance","c":"56c62a2df172","s":"2026-12-31T18:00Z"}

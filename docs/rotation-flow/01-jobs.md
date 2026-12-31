@@ -2164,12 +2164,14 @@ Verzweiflung (16505) mit 0 MP.
 **Laufen, Retrace und Ley Lines im Kampf** (A386, A602; Abgleich: Konzept 14,
 „Schwarzmagier: Feuer und Eis, Ley Lines“).
 
-*Laufen:* Läuft er ohne Bewegungssperre oder führt ihn BossMods KI, fällt nach einem bereiten Paradox (im Eis, in Astral Fire wo es fällig ist) Xenoglossy mit 890 Potenz, vor Thunder und vor Triplecast und Swiftcast, die erst danach eingewoben werden (`TryMovementFallbackGCD`), in einer Gruppe Foul, wo es nach den Potenzen mehr trifft (A344), statt Scathe – 100 Potenz
+*Laufen:* Läuft er ohne Bewegungssperre oder führt ihn BossMods KI, fällt nach einem bereiten Paradox (im Eis, in Astral Fire wo es fällig ist) Xenoglossy mit 890 Potenz, vor Thunder, einem noch nicht fälligen Paradox und Firestarter; Triplecast und Swiftcast werden erst eingewoben, wenn kein Sofortzauber mehr geht (`TryMovementFallbackGCD`; so sagt es die Einstellung „Use Triplecast for movement“, A1700), in einer Gruppe Foul, wo es nach den Potenzen mehr trifft (A344), statt Scathe – 100 Potenz
 für 800 MP, in Astral Fire die halbe MP eines Fire IV – und statt bis zu drei Polyglot für den Überlauf zu halten
 (A602). *Schwäche:* Ein Stapel, der im Laufen fällt, fehlt später im Wechsel ins Eis, wo RSR ihn zum Einweben von
 Manafont oder Transpose nutzt; Manafont fällt bei 0 MP ohnehin, der Wechsel kommt mit einem gewirkten Blizzard III.
 *Bedrohung:* keine für die Sicherheit – es ändert nur, welcher Schaden fällt. *Überwiegt:* der Gewinn; derselbe Stapel
-hätte später nur einen GCD ersetzt, im Laufen ersetzt er einen leeren oder einen Scathe.
+hätte später nur einen GCD ersetzt, im Laufen ersetzt er einen leeren oder einen Scathe. Mit „Keep one Polyglot stack for movement“ (ab
+Werk aus) bleibt der letzte Stapel dem Laufen: Im Stehen gibt ihn nur der Überlauf, das Kampfende und das Weben von Manafont aus, nicht das Warten auf
+Transpose (A1700).
 
 *Retrace:* Muss er den Kreis verlassen, ist ohne Retrace die Ladung vertan, solange er nicht zurückgeht. Retrace setzt
 ihn unter ihn, sobald er außerhalb steht, ohne die Dauer zurückzusetzen; seine Abklingzeit (40 s) ist kürzer als die von

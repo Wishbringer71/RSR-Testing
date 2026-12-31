@@ -24,6 +24,11 @@ internal sealed class CarnivaleSetWindow : RecommendationWindow
 		return Svc.ClientState.IsLoggedIn && DataCenter.CurrentRotation is BlueMageRotation && BlueMageRotation.CarnivaleStage > 0;
 	}
 
+	/// <summary>
+	/// Draws the Masked Carnivale window: arrows to change the stage, the guide's spells for it with whether each is in
+	/// the set, would be added or is not learned, whether it is required and what it replaces, then the Apply button
+	/// and its status. Only the click writes the set; the button is off without spells or while writing.
+	/// </summary>
 	protected override void DrawContent()
 	{
 		if (Action("##carnivale_previous", "", FontAwesomeIcon.ChevronLeft))

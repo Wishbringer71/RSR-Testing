@@ -56,7 +56,7 @@ The fork's diagnostic lines, where they can be read during a fight. They used to
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| DiagnosticsWindow() | RespectCloseHotkey = false; | abgeleitet |
+| DiagnosticsWindow() | : base("RSR Diagnostics###" + nameof(DiagnosticsWindow), BaseFlags) { RespectCloseHotkey = false; } | abgeleitet |
 | Draw() | Draws the live diagnostics: the rotation's own status, the area damage table, the last area heal weighed, held defenses, Walking Dead, withheld movement actions and why each enabled HP potion does not go. | beschrieben |
 | PostDraw() | Restores the background color and turns the ShowDiagnosticsWindow setting off when the player closed the window by its button. | beschrieben |
 | PreDraw() | Sets the window's background color and its flags from the settings for no mouse input and no moving. | beschrieben |

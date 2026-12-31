@@ -690,31 +690,16 @@ public sealed partial class BRD_Reborn : BardRotation
 
 	private bool BetterBloodletterLogic(out IAction? act)
 	{
-
-		if (HeartbreakShotPvE.CanUse(out act, usedUp: true))
+		act = null;
+		if (!InBurstStatus)
 		{
-			if (InBurstStatus)
-			{
-				return true;
-			}
+			return false;
 		}
 
-		if (RainOfDeathPvE.CanUse(out act, usedUp: true))
-		{
-			if (InBurstStatus)
-			{
-				return true;
-			}
-		}
-
-		if (BloodletterPvE.CanUse(out act, usedUp: true))
-		{
-			if (InBurstStatus)
-			{
-				return true;
-			}
-		}
-		return false;
+		// Rain of Death first, as against the overcap: its own target count says whether it beats the single hit (A1700).
+		return RainOfDeathPvE.CanUse(out act, usedUp: true)
+			|| HeartbreakShotPvE.CanUse(out act, usedUp: true)
+			|| BloodletterPvE.CanUse(out act, usedUp: true);
 	}
 	#endregion
 }

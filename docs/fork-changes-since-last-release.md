@@ -23,6 +23,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   heals and cooldowns. Living Dead is left out of that count while no healing is held back for it.
 - **Summoner and Red Mage: Swiftcast stays for a waiting raise** even with a damage option for Swiftcast on. The option decides again once
   nobody in reach is dead.
+- **Beiruta's healers protect the tank from his tankbuster again.** When the hit misses the healer, RSR no longer turns down Excogitation,
+  Protraction, Exaltation, Celestial Intersection, Divine Benison, Aquaveil, Haima, Taurochole and Krasis on the tank. Their heals on a member about to fall also go
+  at the first call.
 - **Blue Mage with Aetheric Mimicry** counts as the tank or healer he plays everywhere, also where RSR sorts the party by role.
 
 ## Damage dealers
@@ -35,6 +38,12 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Beastmaster, last shop of the Crucible.** RSR no longer sells the grimoires that turn your damage to another kind. They work in the final fight.
 - **Beastmaster, gear from a treasure** that you sell later frees its slot in RSR's count. A treasure with full item slots no longer recommends
   a damage item you cannot take.
+
+- **Bard: in the burst, Rain of Death goes on a pack**, and Heartbreak Shot on a single enemy.
+- **Black Mage on the move** uses up every instant spell, Paradox and Firestarter among them, before Triplecast or Swiftcast. With "Keep one Polyglot stack for
+  movement" on, waiting for Transpose no longer spends the last stack.
+- **Phantom Oracle with "Use Starfall" off** plays the card before it. RSR no longer lets that card pass and then has to play Starfall, which costs up to
+  90 % of your HP.
 
 ## All jobs
 

@@ -262,6 +262,11 @@ public partial class BaseAction : IBaseAction
 			return ActionTracer.Reject(this, "NoTarget");
 		}
 
+		if (IBaseAction.AimedAt is { } aimed)
+		{
+			PreviewTarget = new TargetResult(aimed, [aimed], aimed.Position);
+		}
+
 		// A1035 (concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen"): every path of a friendly area that deals
 		// damage - only on yourself, at the tank, the usual spot - meets the pull guard at the spot it chose.
 		if (PreviewTarget.Value.Position is { } spot && TargetInfo.PullsAt(spot))

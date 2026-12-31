@@ -93,6 +93,7 @@ public partial class MachinistRotation
 	/// recast cannot be read; an unreadable Overheated bonus counts as 0. Notes the figures in the trace once per
 	/// level.
 	/// </summary>
+	/// <param name="coneTargets">The enemies Auto Crossbow would hit.</param>
 	protected bool AutoCrossbowOutdamagesBlazingShot(int coneTargets)
 	{
 		var shotAction = BlazingShotPvE.EnoughLevel ? BlazingShotPvE : HeatBlastPvE;

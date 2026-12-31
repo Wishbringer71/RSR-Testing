@@ -1,13 +1,14 @@
-{"k":"ActionEventInfo","c":"486d526275c7","t":"333b7a871b6c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ConditionBoolean","c":"c79545debb24","t":"de491ef3fa5a","x":"Holds a stored on/off setting with its default and its key. Read as a bool it is Value alone; Enable and Disable are stored but no longer change the result.","why":"It is the setting's type, not an initialisation; Enable and Disable read as if they forced the value but are ignored, RotationSolver/Configuration/ConditionBoolean.cs:45-49","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"ActionEventInfo","c":"4f66e05bf998","t":"333b7a871b6c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ConditionBoolean","c":"6481640896d5","t":"de491ef3fa5a","x":"Holds a stored on/off setting with its default and its key. Read as a bool it is Value alone; Enable and Disable are stored but no longer change the result.","why":"It is the setting's type, not an initialisation; Enable and Disable read as if they forced the value but are ignored, RotationSolver/Configuration/ConditionBoolean.cs:45-49","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"ConditionBoolean.ResetValue()","c":"20f7f5e0a48f","t":"044bddc3e15f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"ConditionBoolean.ToString()","c":"bc05daf43838","t":"9181983da025","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ConditionBoolean.operator bool(ConditionBoolean)","c":"e78b775d57eb","t":"8e9d4b33b984","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ConfigTypes","c":"03231cf51ccc","t":"28c6c3ef4788","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ConfigTypes.AoEType","c":"d6078e92c072","t":"6205324e25b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"Configs","c":"007ca017e4de","x":"Holds every plugin setting, each assigned to a node of the settings file by attribute; job settings come from fields the source generator turns into properties. The live instance is Service.Config, stored by ConfigStore.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"ConfigTypes","c":"0315ac38e4ef","t":"28c6c3ef4788","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ConfigTypes.AoEType","c":"233f30a60e0c","t":"6205324e25b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Configs","c":"64f26fa314f0","x":"Holds every plugin setting, each assigned to a node of the settings file by attribute; job settings come from fields the source generator turns into properties. The live instance is Service.Config, stored by ConfigStore.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"Configs.Backup()","c":"d45ee4eb084f","x":"Writes the settings held in memory to RotationSolver_Backup.json beside the settings file and tells the result in a toast; replaces an earlier backup.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"Configs.FormerRotationConfiguration(Type, bool, string)","c":"ced8ab66b090","t":"e4ec0a8ed9e2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Configs.IM3Settings.UiDescriptionTooltips","c":"856b224571fe","s":"2026-12-31T18:00Z"}
 {"k":"Configs.IsSettingsFile(string?)","c":"f30f222b8f79","t":"ef9ab3739b55","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Configs.Migrate(Configs)","c":"6403377756c7","t":"f56eda5808b7","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"Configs.NormalizeWindowAppearance()","c":"a5ca129ea9d3","x":"Replaces the stored opacity and blur per window with the values RebornMaterial normalizes them to, after settings are loaded.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -29,7 +30,7 @@
 {"k":"DotReading.EndRead()","c":"34eac35ebe4e","t":"92e2b90f7b7e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DotReading.Higher(DotReading, DotReading)","c":"306d9a8cd97f","t":"02e0a7db5299","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DotReading.Join(Layer, Layer)","c":"1e4ff8087add","t":"3c49527830ac","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DotReading.Layer","c":"ac9ffcb2bf47","t":"0175a264cf0d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"DotReading.Layer","c":"64417df2f95b","t":"0175a264cf0d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DotReading.Merge(Layer, Layer, Layer, Layer)","c":"60d341d7c8ff","t":"6888b25bff27","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DotReading.SetEnd(Layer, Layer)","c":"7e56be266bae","t":"edeceb639d90","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DotReading.SetTick(Layer, Layer)","c":"01d92753b8fa","t":"dcbeb6049250","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -39,9 +40,10 @@
 {"k":"FileReplace.MoveFileEx(string, string, uint)","c":"3745d904252f","t":"6b361c9cb250","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"FileReplace.ReadText(string)","c":"254fee1584a6","t":"8bf02c038291","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"FileReplace.TraceRefused(string, int, string)","c":"8dfcde8f1758","t":"8a13e5e95113","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"FileReplace.TraceWritten(string, int)","c":"7cd486b463db","s":"2026-12-31T18:00Z"}
 {"k":"FileReplace.TryWrite(string, string, out string)","c":"817d9f863e37","t":"fa4ab93bd4a8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"FileReplace.Write(string, string, bool)","c":"e43e55e8f7ec","t":"1740a8f80b2b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"LearnedSource","c":"a1b2e3ceddc2","t":"3e2796f5bfab","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"LearnedSource","c":"5de878c9bd54","t":"3e2796f5bfab","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"LockState","c":"8e9c6dfd9378","t":"ef126d9db146","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"MacroInfo","c":"846635359893","x":"Names an individual or shared game macro by its index, for the duty start and end settings and, as a base class, for the action events.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"MacroInfo.AddMacro(IGameObject?)","c":"d34033f73a68","x":"Queues the macro for the macro updater to run, with an optional target. Returns false when the index is outside 0 to 99, the game's macro module is not available or reading the macro fails.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -52,12 +54,16 @@
 {"k":"OtherConfiguration.AreaRevisionSnapshot()","c":"7064b3e3c47b","t":"71701c1d9845","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.AreaRevisionState","c":"4f66a2e986c7","t":"b70ac7136a6a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.AreaShareConfirmed(uint)","c":"ded5ff23f415","t":"325750daca1b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OtherConfiguration.BuiltInList`2","c":"c12be7a7804b","x":"Stores a list that ships with built-in entries: the file holds only the player's changes, so new built-in entries reach him on an update. Base of the set, map and order lists.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.BuiltInList`2","c":"94276a7b6ae6","x":"Stores a list that ships with built-in entries: the file holds only the player's changes, so new built-in entries reach him on an update. Base of the set, map and order lists.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.BuiltInList`2.Apply(T, TChanges)","c":"5b5c5cd1da30","x":"Returns a new list made of the built-in entries with the player's changes applied.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.BuiltInList`2.Copy(T)","c":"30a927b216e8","x":"Returns an independent copy of the list, so that edits do not reach the built-in one.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"OtherConfiguration.BuiltInList`2.Diff(T, T)","c":"44b38093cf54","x":"Returns the player's changes: what turns the built-in list into the current one.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.BuiltInList`2.FilePath","c":"c9f40e3eafa3","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.BuiltInList`2.Load()","c":"511dbd726c5b","x":"Sets the list to its built-in entries with the player's stored changes applied, taking an old whole-list file over when there are none. A file that could not be read and was kept in place is not written this session.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.BuiltInList`2.Migrate(T, T)","c":"9e473479a82a","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.BuiltInList`2.MigrateLegacyFile()","c":"45430b67bd33","x":"Turns an old file holding the whole list into a file of changes, then deletes it, and returns the changes. Returns null when there is no readable old file or nothing is taken over; the old file stays if the new one was not written.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.BuiltInList`2.Reset()","c":"8590039aac78","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.BuiltInList`2.Serialize()","c":"79469bdff570","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.CopyActionPenaltyCasts()","c":"eb92d5b4b9c9","x":"Returns a copy of the enemy casts seen to lay a status that damages every action, with that status, taken under their lock, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopyAimedHitPotential()","c":"fa3e3bc52ecd","x":"Returns a copy of the learned table of aimed hits on members who are no tanks, taken under its lock, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopyCrucibleCampPools()","c":"d1f70987d2a8","x":"Returns a copy of the healing a campsite rest shares out per Crucible board, in percent of maximum HP, taken under its lock, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -74,7 +80,7 @@
 {"k":"OtherConfiguration.CopyLearnedActionSources()","c":"ae292f120190","t":"3ab283beb49f","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopyPenaltySightings()","c":"2c2c26f06b20","x":"Returns a deep copy of the sightings of casts that lay an action-punishing status, taken under their lock, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopySleepLocks()","c":"c7078579d449","x":"Returns a copy of the marks on learned sleep limits and actions, taken under the lock of the sleep tables, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.CopySleepOutcomes()","c":"b183e93c5a88","t":"d49cda5a8b56","w":"-","s":"2026-12-31T19:47Z","v":[]}
+{"k":"OtherConfiguration.CopySleepOutcomes()","c":"b183e93c5a88","t":"d49cda5a8b56","w":"session-2026-12-31","s":"2026-12-31T19:47Z","v":[]}
 {"k":"OtherConfiguration.CopySleepStore`1(Dictionary<uint, T>)","c":"baba534abc36","x":"Returns a copy of one of the sleep tables, taken under their common lock; the entries themselves are not copied.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopyTankbusterPotential()","c":"80e9774b8750","x":"Returns a copy of the learned tankbuster table, taken under its lock, for saving.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.CopyUnder`1(object, Dictionary<uint, T>)","c":"6da08b22dcf4","t":"6695a056e5ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
@@ -86,6 +92,7 @@
 {"k":"OtherConfiguration.GameVersion","c":"896521ea59b0","t":"a0e15dd0095d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"OtherConfiguration.GetChangesPath(string)","c":"13d2d23bccf5","x":"Returns the path of a list's file in the ListChanges folder of the plugin's configuration directory; for an empty name the folder itself.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.GetFile(string)","c":"b5b7ecc00f49","x":"Returns the store with that name, matched exactly; throws an ArgumentException when there is none.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.GetFilePath(string)","c":"1f6adebcc7f4","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.HitSeriesShareConfirmed(uint)","c":"33800a3aca8d","t":"dfa81b122b5d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.InitAsync(CancellationToken)","c":"58c98e51a874","x":"Loads every stored list and learned table in parallel on pool threads and creates the folder for the list changes; ends when all are loaded.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.IsLearnedAction(uint)","c":"c154c171d45f","t":"fbb7b945db4a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
@@ -94,24 +101,31 @@
 {"k":"OtherConfiguration.IsVersionText(string?)","c":"2b8e5dbb016a","t":"64e4a1c7150e","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.IsWithinWholeHealth(float)","c":"62616a95f03c","t":"218a1da85704","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.KeptUnread(string, string, bool, object?)","c":"9eabdfcf45a6","t":"ac5096ee011d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OtherConfiguration.LearnedFile`1","c":"7563c4f28f51","t":"9e6293cab254","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.LearnedFile`1","c":"e5d8b57dc671","t":"9e6293cab254","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.LearnedFile`1.FilePath","c":"6e896c6c2903","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.LearnedFile`1.Load()","c":"19fd0a479c7c","x":"Reads a learned table from its file, or from its .bak copy when the file is there but unreadable, drops the entries its rule rejects and, where the table keeps revisions, sets it from those. Reports the outcome in words; a file kept unread is not written this session.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.LearnedFile`1.PrepareWrite()","c":"19c9691d2864","x":"Copies the learned table on the calling thread and returns the save for a pool thread. With revisions the copy is first raised to the refuted readings still known, so the old file keeps the highest valid ones, and the revision layers are saved after it. Whether the table was loaded is checked in the save itself.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"OtherConfiguration.LearnedFile`1.Reset()","c":"7b07b7c3dac4","t":"31e2acceb004","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OtherConfiguration.ListFile","c":"d9c31a555eb3","x":"Stands for one stored list or table with its file: base of the kinds OtherConfiguration loads, resets and saves by name.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.LearnedFile`1.Serialize()","c":"7432f7b7f6c7","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.ListFile","c":"9baac29872a0","x":"Stands for one stored list or table with its file: base of the kinds OtherConfiguration loads, resets and saves by name.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.ListFile.FilePath","c":"7f5b044a8b80","x":"The full path of the file the store reads and writes.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.ListFile.Load()","c":"4d3c391460b8","x":"Reads the store from its file into memory and marks it as loaded, unless the file is there but could not be read; only a loaded store is written later.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"OtherConfiguration.ListFile.PrepareWrite()","c":"46a83d87f095","t":"72094674138c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.ListFile.Reset()","c":"1ca6acbaaa58","x":"Returns the store in memory to its built-in or empty state without writing the file; learned tables ignore it.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.ListFile.Serialize()","c":"9d22f8afd317","x":"Returns the JSON to be written: the whole content, or for a list with built-in entries only the difference from them.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.LocalFile`1","c":"390c865a6ee6","x":"Stores a list or table that has no built-in entries as one whole JSON file; resetting it leaves it empty.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.LocalFile`1","c":"269e36410a43","x":"Stores a list or table that has no built-in entries as one whole JSON file; resetting it leaves it empty.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.LocalFile`1.FilePath","c":"6e896c6c2903","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.LocalFile`1.Load()","c":"e0bd8a8df430","x":"Reads the whole value from its file or, if that is unreadable, from a copy beside it; without either it starts empty. A file that is there but held by another program keeps the store from being saved this session.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.MapChanges`1","c":"a6de5304716e","x":"Holds what a player added to and removed from a built-in map, as items per key.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.MapList`1","c":"0efbf501bc28","x":"Stores a built-in map from an id, such as a territory, to several items, as the items the player added and removed per key. Used for the enemy name lists and the beneficial positions.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.LocalFile`1.Reset()","c":"9e9286863bdc","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.LocalFile`1.Serialize()","c":"25e593130512","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.MapChanges`1","c":"f762e7cca8ff","x":"Holds what a player added to and removed from a built-in map, as items per key.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.MapList`1","c":"23282e8feb26","x":"Stores a built-in map from an id, such as a territory, to several items, as the items the player added and removed per key. Used for the enemy name lists and the beneficial positions.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.MapList`1.Apply(Dictionary<uint, TItem[]>, MapChanges<TItem>)","c":"41dffb0094be","x":"Returns the built-in map without the removed and with the added items per key. Blank and duplicate additions are left out; a key whose items are all removed stays with an empty array.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.MapList`1.Copy(Dictionary<uint, TItem[]>)","c":"cbcc5c2af82c","x":"Returns a copy of the map with arrays of its own; a null array becomes an empty one.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.MapList`1.Diff(Dictionary<uint, TItem[]>, Dictionary<uint, TItem[]>)","c":"a853877df83f","x":"Returns the items per key that only one of the two maps holds, as added or removed. Blank items are ignored, and keys without a difference are left out.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.MapList`1.Except(TItem[], TItem[]?, bool)","c":"7f93d4d0240d","x":"Returns the items that are not in the other array, each once and in order; on request without null and empty strings. A null other array excludes nothing.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.MapList`1.Migrate(Dictionary<uint, TItem[]>, Dictionary<uint, TItem[]>)","c":"92ebd448c28c","x":"Returns only the items an old file has beyond the built-in map; what is missing from the old file does not count as removed.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.MarkLoaded(string)","c":"037f33824286","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.MeasureAimedHit(uint, TankbusterReading, bool)","c":"19ec2fc00678","t":"1463c7d55689","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.MeasureAreaSeriesSpan(uint, float, bool)","c":"cc73244352ff","t":"195d28eb7dd2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.MeasureAreaShare(uint, float, bool)","c":"3095d05fe683","t":"60654383bba0","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -119,21 +133,37 @@
 {"k":"OtherConfiguration.MeasureHitSeries(uint, int, int, float, bool)","c":"78d0825b4edb","t":"489e47e424a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.MeasureMarkerHit(string, uint, float, out string?)","c":"f6ba33579ce0","t":"a74e57e66715","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.MeasureTankbuster(uint, TankbusterReading, bool)","c":"e41b75f5c187","t":"3861e6eb4135","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OtherConfiguration.OrderList","c":"7980a08ef2a9","x":"Stores a job priority order. The file holds the whole order once the player changed it, and an empty list while it equals the built-in one.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.OrderList","c":"8cb9bbbcaefa","x":"Stores a job priority order. The file holds the whole order once the player changed it, and an empty list while it equals the built-in one.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.OrderList.Apply(List<Job>, List<Job>)","c":"a576b4965d31","x":"Returns the stored order cut to the jobs the built-in order knows, without duplicates, and puts the missing built-in jobs at the end.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.OrderList.Copy(List<Job>)","c":"8aa1e1303f8e","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.OrderList.Diff(List<Job>, List<Job>)","c":"9ce82a5bc076","x":"Returns the whole current order, or an empty list when it equals the built-in one.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.OrderList.Migrate(List<Job>, List<Job>)","c":"7be29a49e2e5","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.ParseList`1(string)","c":"4d7574054207","t":"237b6c14fd96","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.ReadFile`1(string)","c":"aed08df8d02e","x":"Reads and parses a list file, wrapped or not. Returns null when it is missing, held by another program or unreadable; an unreadable one is renamed to .corrupt and reported as a system warning.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.ReadGameVersion()","c":"1944c0b86589","t":"bdbc2616bb3f","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.ReadList`1(string, string, out bool)","c":"2f7cad53a7b3","t":"fa155849d233","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RecordOccultWeakness(uint, StatusID)","c":"1de7d9a3041f","x":"Records a weakness seen on an enemy in the table of the present Occult Crescent zone, in memory only. Returns true when it was new; false for id 0, an enemy with a built-in weakness, or outside both zones.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.ResetAdloquiumTankPriority()","c":"5436e6674636","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.ResetDancePartnerPriority()","c":"f5a6b056ca2b","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.ResetDangerousStatus()","c":"6d8721746177","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.ResetFile(string)","c":"4949287472a2","x":"Returns the list to its built-in or empty state and saves it in the background, even when its load had failed this session.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.ResetHostileCastingArea()","c":"fe7ee2767ba6","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.ResetHostileCastingKnockback()","c":"1ec515d94d4c","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.ResetHostileCastingStop()","c":"9b0a2bf2f726","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.ResetHostileCastingTank()","c":"bea3a4145084","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.ResetInvincibleStatus()","c":"7dd4f80695e7","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.ResetKardiaTankPriority()","c":"be62196c1944","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.ResetNoCastingStatus()","c":"911674f3a99f","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.ResetOccultWeaknessRecords()","c":"1eca2a1f0e86","x":"Empties the weaknesses recorded for enemies of both Occult Crescent zones, in memory and in their files, whether the files were loaded in this session or not.","w":"session-1701","s":"2026-12-31T19:39Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1","c":"bf84f533e360","t":"e148f8d4451e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.ResetPriorityStatus()","c":"fd75e1745693","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.ResetTheBalancePriority()","c":"dcdd09d14797","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.ResetTheSpearPriority()","c":"a3b7ad1e7368","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.RevisedStore`1","c":"473283bb65af","t":"e148f8d4451e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Add(RevisionLayer<TValue>, TValue, bool)","c":"62b0bcc4fe57","t":"243b036f92ab","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.Broken(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)","c":"d389a1ffac29","t":"eb98c270b532","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.Combine(RevisionLayer<TValue>?, RevisionLayer<TValue>, bool)","c":"beb4ad0c43b5","t":"6fa2c9589b42","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Confirmed(uint)","c":"eab335e8b940","t":"8ea60041c7b6","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"OtherConfiguration.RevisedStore`1.FilePath","c":"cb3889d8a5c0","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.RevisedStore`1.Load(Dictionary<uint, TValue>)","c":"2d5cffaf69a6","t":"e6ce0290a215","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Measure(uint, TValue, bool)","c":"58ce2ff30c0d","t":"cd6fb538f52f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Merge(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)","c":"bf9e08227850","t":"541ab9b8eee3","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -142,6 +172,8 @@
 {"k":"OtherConfiguration.RevisedStore`1.RaiseToKnown(Dictionary<uint, TValue>)","c":"4249129b0f27","t":"a7baaa090f2d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Readings(RevisionEntry<TValue>)","c":"66edf021d2c8","t":"936e8a6f0eba","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.Refute(uint, RevisionEntry<TValue>)","c":"9db6e0ed6801","t":"18a629582c92","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.Same(TValue, TValue)","c":"62c880afdc7c","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.RevisedStore`1.SameHistory(RevisionLayer<TValue>, RevisionLayer<TValue>)","c":"9775b630b9b9","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.RevisedStore`1.Sanitize(Dictionary<uint, RevisionEntry<TValue>>)","c":"133957c084d4","t":"223aef07d0b2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Save((Dictionary<uint, RevisionEntry<TValue>> Entries, string? Game))","c":"e3ae45753d25","t":"b713f47f43a3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Snapshot()","c":"bd079a3fb70a","t":"928fd46df1be","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
@@ -149,21 +181,62 @@
 {"k":"OtherConfiguration.RevisedStore`1.Spread(RevisionLayer<TValue>, RevisionLayer<TValue>)","c":"6099ed704a2f","t":"18e23ecbdf1e","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.Summary()","c":"3c8aec1b7266","t":"6b0a103a7d92","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.TakeOver(Dictionary<uint, RevisionEntry<TValue>>, uint, TValue)","c":"ce0ebbe001b6","t":"e08a49a29b00","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.TakenOver","c":"683a30babfc0","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.RevisedStore`1.Text(TValue)","c":"d7f0df2959da","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.RevisedStore`1.Transition(RevisionEntry<TValue>, string?)","c":"73138410abb8","t":"147b27033d71","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.TryKnown(RevisionEntry<TValue>, out TValue)","c":"9158b49c3292","t":"ac9f47be0d49","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.TryReadOnDisk(out Dictionary<uint, RevisionEntry<TValue>>)","c":"a68919aa83d6","t":"a1aac88633a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.TryShow(RevisionEntry<TValue>, out TValue)","c":"0b4c64c4d290","t":"536e1aa43a76","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.Save()","c":"478927844b35","x":"Writes every stored list and learned table: takes the content on the calling thread, then writes one after another on a pool thread. A failed write is logged and does not stop the others; stores that were not loaded are left out.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.SaveActionPenaltyCasts()","c":"2eb37b514c30","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveActionPenaltySightings()","c":"d894eeb83055","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveAdloquiumTankPriority()","c":"fc40fdd93707","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveAreaPotentialUnmitigated()","c":"bdb111d9d06d","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveBeneficialPositions()","c":"f5d41be172de","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveCrucibleCampPools()","c":"056f13c7acd7","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveCrucibleFamiliarHits()","c":"a98a77e10854","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveCrucibleFamiliarHitsByRank()","c":"2855deb34397","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveCrucibleFamiliarLoss()","c":"cdfd0b05a82f","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveCrucibleFamiliarLossByRank()","c":"872ee4436609","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.SaveCrucibleFamiliarRank()","c":"2c4f062e47b1","t":"d15862e21dd0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.SaveCrucibleFamiliarRuns()","c":"d0fbc498b6b1","t":"45c1cc2db299","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.SaveCrucibleFightLoads()","c":"d32a93318f8e","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveCrucibleFightLoadsByRank()","c":"52a1b909a7e5","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveCrucibleFightNet()","c":"e8e96eda936c","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveCrucibleFightNetByRank()","c":"012508600422","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.SaveCrucibleHpPoints()","c":"308f6f033c4a","t":"9242108501bf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.SaveCrucibleSpoilsYield()","c":"1b5fe4368e3e","t":"fd8eb9cf3a45","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.SaveDancePartnerPriority()","c":"b3c77553d7a7","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveDangerousAreas()","c":"7f10f4fab042","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveDotOnParty()","c":"a2eb8b588041","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveHarmfulCastSightings()","c":"2ce278f3b41f","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveHarmfulEnemyCasts()","c":"6b510d364dac","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveHostileCastingArea()","c":"f540812bdda1","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveHostileCastingKnockback()","c":"3111fecc2215","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveHostileCastingTank()","c":"79b9bc603ab7","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveInterruptibleCasterKinds()","c":"d92f99515d8f","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveKardiaTankPriority()","c":"1eb79e3fed7a","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveLearnedActionSources()","c":"d60414a5a09b","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.SaveList(string)","c":"144601475751","x":"Writes the store with that name: takes its content on the calling thread and writes on a pool thread. Throws for an unknown name; a store not loaded this session is not written.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.SaveNoHostileNames()","c":"e45ae6987b31","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveNoProvokeNames()","c":"e6cb46767c41","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveNorthHornWeaknessRecords()","c":"a99410ffce8f","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveRotationSolverRecord()","c":"af09190044a4","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveSleepDiminishing()","c":"bab7c859255e","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveSleepLocks()","c":"d604b1ead44b","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveSleepOutcomes()","c":"bf7dbd777305","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveSleepResistantKinds()","c":"99042998e53f","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveSouthHornWeaknessRecords()","c":"e8924a742b04","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveTankbusterMarkerHits()","c":"1a322d0e09eb","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveTankbusterMarkerWithoutHit()","c":"d1f6caf9d899","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveTheBalancePriority()","c":"c36c6e072f28","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.SaveTheSpearPriority()","c":"604bb26f9d63","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.SaveTracked`1(Dictionary<uint, T>, string, Func<T, T, T>, Action<string>, object, string, Func<T, bool>?)","c":"b8a14a464637","t":"2c911845fec5","x":"Saves a table learned in play: joins every entry of the file into the snapshot by higher, leaving out what keep rejects, writes it, reads it back and copies it as the backup. Writes nothing when the table was not loaded or the file cannot be read. report gets the outcome in words.","why":"'each store only ever grows' is wrong: higher is Math.Min for two stores and memory's value for the Crucible runs, RotationSolver/Configuration/OtherConfiguration.cs:1082, 1085, 1088; and it writes nothing at 1475-1479, 1490-1497","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"OtherConfiguration.SeriesRevisionState","c":"247b3b423e87","t":"6cfd135a4016","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OtherConfiguration.SetChanges","c":"d62a7c20ddb8","x":"Holds the ids a player added to and removed from a built-in id list, as stored in its file.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.SetList","c":"2160a315d279","x":"Stores a built-in list of status or action ids as the ids the player added and removed. Ids named as retired are left out when an old whole-list file is taken over.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.SetChanges","c":"b810cd3aac10","x":"Holds the ids a player added to and removed from a built-in id list, as stored in its file.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.SetList","c":"8b8f7474252f","x":"Stores a built-in list of status or action ids as the ids the player added and removed. Ids named as retired are left out when an old whole-list file is taken over.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.SetList.Apply(HashSet<uint>, SetChanges)","c":"e50ebbcf2b5f","x":"Returns the built-in ids without the removed and with the added ones; an id in both sets stays in.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.SetList.Copy(HashSet<uint>)","c":"900ac345bbb7","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.SetList.Diff(HashSet<uint>, HashSet<uint>)","c":"50b3306f72bb","x":"Returns the ids only the current list has as added and those only the built-in list has as removed.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.SetList.Migrate(HashSet<uint>, HashSet<uint>)","c":"80fca7206e49","x":"Returns only the ids an old file has beyond the built-in list, without the retired ones; ids missing from the old file do not count as removed.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.TankbusterConfirmed(uint)","c":"742c2f06fb1c","t":"1369a8390b9c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
@@ -173,14 +246,14 @@
 {"k":"OtherConfiguration.WasLoaded(string)","c":"f60992fad80c","x":"True when the store finished loading in this session; otherwise logs that it will not be saved and returns false.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.WriteFile(string, string, bool)","c":"41fc09085b8c","x":"Writes a file with one writer at a time per path, retrying refused attempts with a pause, so only for pool threads. Returns whether the file holds the text; on request it also keeps the previous state and a second copy beside it.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.WriteList(string, string)","c":"5fe6afd1cf0b","t":"8658deabe4f4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"RevisionEntry`1","c":"f446dd22346d","t":"3abbf3e4689b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RevisionEntry`1","c":"f6e240488a97","t":"3abbf3e4689b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RevisionEntry`1.Copy()","c":"f4ed458936f3","t":"3f99790a3cb4","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RevisionFile`1","c":"9f7a94ee5500","t":"e63ad06d14f9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"RevisionLayer`1","c":"c20c90eda1e6","t":"3e29a08dd66f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RevisionFile`1","c":"b031659b1633","t":"e63ad06d14f9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RevisionLayer`1","c":"2b458f7ac2a1","t":"3e29a08dd66f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RevisionLayer`1.Copy()","c":"7744d12bfdb5","t":"69df55cdaf62","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"RevisionQuarantine","c":"137e049255e1","t":"15a9c1582c8a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"RotationSolverRecord","c":"6515b011acfd","t":"582f7d48c6aa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"Sighting","c":"fe0c4c16280b","t":"2554553d7dcc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RevisionQuarantine","c":"d3bb5a4a10fe","t":"15a9c1582c8a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RotationSolverRecord","c":"810a22548d7a","t":"582f7d48c6aa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Sighting","c":"fbaed0674aa6","t":"2554553d7dcc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SightingRules","c":"201d432b6d62","t":"7a045d14993d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SightingRules.Copy(Dictionary<uint, Sighting>)","c":"666a13ff2a76","t":"f31d5979fefa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SightingRules.IsRefuted(Dictionary<uint, Sighting>, uint)","c":"5970c9f95bad","t":"0ec21ffb11d7","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -188,8 +261,8 @@
 {"k":"SightingRules.SeenWith(Dictionary<uint, Sighting>, uint, bool, string?)","c":"6be3313db4f9","t":"1be0e8e7140e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SightingRules.SeenWithout(Dictionary<uint, Sighting>, uint, string?)","c":"6b97e371feb0","t":"506a3345218d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SightingRules.Whole(Dictionary<uint, Sighting>?)","c":"ffddd9cae7ce","t":"8db9bec17db7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"SleepLockKey","c":"8fb3e0712bc6","t":"5292eb793ec7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"SleepLockMark","c":"9a61294e5c8b","t":"0b6dccd0dae2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockKey","c":"7c224d8a173e","t":"5292eb793ec7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SleepLockMark","c":"2d121ecea272","t":"0b6dccd0dae2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SleepLockMarks","c":"0a54c95e899b","t":"db58fcf87b48","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SleepLockMarks.Copy()","c":"f32b90c79e25","t":"f31d5979fefa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SleepLockMarks.Of(SleepLockType)","c":"52be6187b3cc","t":"e4c4fd9e4ad2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
@@ -210,8 +283,8 @@
 {"k":"SleepLockType","c":"19c5f8993d68","t":"fec22d91d563","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SleepReading","c":"9042ddfa104a","t":"445ba3b4c81e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SleepReading.Higher(SleepReading, SleepReading)","c":"c7f59d0f8e63","t":"225e63318015","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"SwitchText","c":"ec29e6fa7c94","t":"5d7a437c0add","w":"-","s":"2026-12-31T19:36Z","v":[]}
-{"k":"SwitchText.TryRead(string?, bool, out bool)","c":"8a1ddc199ad0","t":"cfe9c41efe76","w":"-","s":"2026-12-31T19:36Z","v":[]}
+{"k":"SwitchText","c":"ec29e6fa7c94","t":"5d7a437c0add","w":"session-2026-12-31","s":"2026-12-31T19:36Z","v":[]}
+{"k":"SwitchText.TryRead(string?, bool, out bool)","c":"8a1ddc199ad0","t":"cfe9c41efe76","w":"session-2026-12-31","s":"2026-12-31T19:36Z","v":[]}
 {"k":"TankbusterMarkerHit","c":"8b67bb1e30b0","t":"5c16e9fb6e26","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterMarkerHit.Latest","c":"9f9bd9f1dfc5","t":"676ff3913979","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterReading","c":"0a639d58d7fd","t":"760aa391f00a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}

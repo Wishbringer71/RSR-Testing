@@ -7,6 +7,7 @@ public readonly partial struct ActionCooldownInfo
 	/// counts from the next GCD, so a span that counts from now would add the rest of the GCD twice there. False while
 	/// DowntimeHold keeps the action back for longer than that span.
 	/// </summary>
+	/// <param name="seconds">Seconds from now; a negative span asks for now.</param>
 	internal bool ReadyWithin(float seconds)
 	{
 		return WillHaveOneCharge(Math.Max(0f, seconds) - DataCenter.DefaultGCDRemain);

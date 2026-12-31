@@ -8,27 +8,27 @@ Basisklasse des Jobs Dark Knight mit seinen Aktionen und die Rotationen für ihn
 
 ## ChurinDRK
 
-Rotation "ChurinDRK". (abgeleitet)
+Rotation "ChurinDRK", a DarkKnightRotation. (abgeleitet)
 
 [ChurinDRK.cs](../../RotationSolver/Rotations/Tank/DarkKnight/ChurinDRK.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AttackAbility(IAction, out IAction?) | Asks in this order: TryUseSaltedEarth(), TryUseShadowbringer(), TryUseEdgeOfShadow(), base.AttackAbility(). | abgeleitet |
+| AttackAbility(IAction, out IAction?) | = TryUseSaltedEarth(out act) \|\| TryUseShadowbringer(out act) \|\| TryUseEdgeOfShadow(out act) \|\| base.AttackAbility(nextGCD, out act) | abgeleitet |
 | CanBurst | = MergedStatus.HasFlag(AutoStatus.Burst) && LivingShadowPvE.IsEnabled | abgeleitet |
 | CountDownAction(float) | Returns the countdown action: the potion first; without Facepull The Blackest Night from 3 s if the stance is on, then Unmend beyond 3 yalms or Hard Slash within; with Facepull Shadowstride, then Hard Slash. Otherwise the base countdown. | beschrieben |
 | CurrentParty | Holds a list of party members. Setting it stores the given list, then refills that same list from the live party if the two differ, with the player alone as the last resort. Nothing in the plugin uses it. | beschrieben |
-| DefenseAreaAbility(IAction, out IAction?) | Asks in this order: DarkMissionaryPvE, ReprisalPvE, TheBlackestNightPvE, base.DefenseAreaAbility(). | abgeleitet |
-| DefenseSingleAbility(IAction, out IAction?) | Asks in this order: OblationPvE, TheBlackestNightPvE, DarkMindPvE, ShadowWallPvE, ShadowedVigilPvE, RampartPvE, ReprisalPvE, base.DefenseSingleAbility(). | abgeleitet |
+| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: DarkMissionaryPvE, ReprisalPvE, TheBlackestNightPvE, base.DefenseAreaAbility(). | Auszug |
+| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. | Auszug |
 | DisplayRotationStatus() | Draws the status tab: Disesteem, burst and odd-minute window, potion state, combo and Delirium stacks, seconds until the next planned potion and whether this is high-end content. | beschrieben |
-| EmergencyAbility(IAction, out IAction?) | Asks in this order: TryUseLivingShadow(), TryUseDelirium(), TryUseCarveAndSpit(), base.EmergencyAbility(). | abgeleitet |
+| EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. | Auszug |
 | FirstPotionTiming | First custom potion time in seconds of combat; 0 means the opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads. | beschrieben |
-| GeneralGCD(out IAction?) | Asks in this order: TryUseDisesteem(), TryUseBlood(), TryUseDeliriumCombo(), TryUseFiller(), base.GeneralGCD(). | abgeleitet |
+| GeneralGCD(out IAction?) | = TryUseDisesteem(out act) \|\| TryUseBlood(out act) \|\| TryUseDeliriumCombo(out act) \|\| TryUseFiller(out act) \|\| base.GeneralGCD(out act) | abgeleitet |
 | HasDisesteem | = StatusHelper.PlayerHasStatus(true, StatusID.Scorn) | abgeleitet |
 | InBurstWindow | = LivingShadowPvE.EnoughLevel && ShadowTime is \> 2.5f and \<= 20f \|\| !LivingShadowPvE.EnoughLevel \|\| HasBuffs | abgeleitet |
 | InOddWindow(IBaseAction) | = action.Cooldown.IsCoolingDown && action.Cooldown.ElapsedAfter(30f) && !action.Cooldown.ElapsedAfter(90f) | abgeleitet |
 | IsMedicated | = StatusHelper.PlayerHasStatus(true, StatusID.Medicated) && !StatusHelper.PlayerWillStatusEnd(0, true, StatusID.Medicated) | abgeleitet |
-| MoveForwardAbility(IAction, out IAction?) | Asks in this order: ShadowstridePvE, base.MoveForwardAbility(). | abgeleitet |
+| MoveForwardAbility(IAction, out IAction?) | = ShadowstridePvE.CanUse(out act) \|\| base.MoveForwardAbility(nextGCD, out act) | abgeleitet |
 | NoCombo | = !IsLastGCD(ActionID.HardSlashPvE, ActionID.SyphonStrikePvE) | abgeleitet |
 | OpenerPotionTime | Seconds before the pull for the opener potion, kept in the shared potion manager. At 0 the potion goes within the first 5 GCDs of the fight instead, before Darkside is up. | beschrieben |
 | PotionUsageEnabled | { get =\> \_churinPotions.Enabled; set =\> \_churinPotions.Enabled = value; } | abgeleitet |
@@ -37,16 +37,16 @@ Rotation "ChurinDRK". (abgeleitet)
 | ShouldUseBlood(BloodStrategy, IBattleChara?) | Decides whether Bloodspiller or Quietus may go now. Automatic wants a target in melee range, Darkside, no open combo, and Delirium far off, party buffs or nearly full Blood; Conserve only the buffs or full Blood, Asap only enough Blood. | beschrieben |
 | ShouldUseMp(MpStrategy) | Decides whether MP may be spent now on Edge or Flood of Darkness, and in this rotation also on The Blackest Night. Optimal goes by MP, Delirium and burst window, the others by a fixed amount. Always false below Flood of Shadow's level. | beschrieben |
 | ThirdPotionTiming | Third custom potion time in seconds of combat; 0 is treated as an opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads. | beschrieben |
-| TryUseBlood(out IAction?) | Asks in this order: QuietusPvE, BloodspillerPvE, QuietusPvE, BloodspillerPvE, QuietusPvE, BloodspillerPvE, QuietusPvE. | abgeleitet |
-| TryUseCarveAndSpit(out IAction?) | Asks in this order: AbyssalDrainPvE, CarveAndSpitPvE. | abgeleitet |
-| TryUseDelirium(out IAction?) | Asks in this order: BloodWeaponPvE, DeliriumPvE. | abgeleitet |
-| TryUseDeliriumCombo(out IAction?) | Asks in this order: BloodspillerPvE, ImpalementPvE, TorcleaverPvE, ComeuppancePvE, ScarletDeliriumPvE, ImpalementPvE, TorcleaverPvE, ComeuppancePvE, ScarletDeliriumPvE. | abgeleitet |
-| TryUseDisesteem(out IAction?) | Asks in this order: DisesteemPvE. | abgeleitet |
-| TryUseEdgeOfShadow(out IAction?) | Asks in this order: FloodOfDarknessPvE, EdgeOfDarknessPvE. | abgeleitet |
-| TryUseFiller(out IAction?) | Asks in this order: StalwartSoulPvE, UnleashPvE, SouleaterPvE, SyphonStrikePvE, HardSlashPvE, UnmendPvE. | abgeleitet |
-| TryUseLivingShadow(out IAction?) | Asks in this order: LivingShadowPvE. | abgeleitet |
-| TryUseSaltedEarth(out IAction?) | Asks in this order: SaltAndDarknessPvE, SaltedEarthPvE. | abgeleitet |
-| TryUseShadowbringer(out IAction?) | Asks in this order: ShadowbringerPvE. | abgeleitet |
+| TryUseBlood(out IAction?) | Spends 50 Blood when the Blood strategy allows it: Quietus before Bloodspiller, or only the one the strategy names. False below 50 Blood and while the Delirium stacks of the Scarlet Delirium combo are up. | beschrieben |
+| TryUseCarveAndSpit(out IAction?) | Gives Abyssal Drain, else Carve and Spit: in the burst window below 9000 MP, outside it only while Delirium is on recast for more than 20 s. | beschrieben |
+| TryUseDelirium(out IAction?) | Gives Delirium after the first GCD of the fight, or Blood Weapon below its level. False with the burst off, above 70 Blood, or when Delirium or Blood Weapon is disabled. | beschrieben |
+| TryUseDeliriumCombo(out IAction?) | Gives the Delirium GCDs: Impalement, then Torcleaver, Comeuppance and Scarlet Delirium, whichever step is ready; in the first 3 GCDs of a fight only between combos. | beschrieben |
+| TryUseDisesteem(out IAction?) | Gives Disesteem while Scorn is up in the burst window, but only between combos: after Souleater, under Delirium with 9600 MP or more, or when the target is more than 3 yalms away, that last case also in mid-combo. False otherwise. | beschrieben |
+| TryUseEdgeOfShadow(out IAction?) | Spends MP when the MP strategy allows it: Flood of Darkness if enough targets are hit, else Edge of Darkness. The two force strategies do not change that order, and below the level of Flood of Shadow nothing is spent. | beschrieben |
+| TryUseFiller(out IAction?) | Gives the basic combo, area before single and later steps first, then Unmend. False while Delirium stacks are up below 9600 MP after the first 3 GCDs of the fight, so the Delirium GCDs go instead. | beschrieben |
+| TryUseLivingShadow(out IAction?) | Gives Living Shadow with the burst on, in combat, after the first GCD and only while Darkside runs. | 1× bestätigt |
+| TryUseSaltedEarth(out IAction?) | Gives Salt and Darkness while Salted Earth lies, in the burst window only below 6000 MP; otherwise Salted Earth. | beschrieben |
+| TryUseShadowbringer(out IAction?) | Gives Shadowbringer in the burst window after MP has been spent: the first of two charges below 5000 MP, the last below 3000 MP. Outside that it spends one charge only when the second returns within a GCD. The target count is ignored. | beschrieben |
 | UpdateCustomTimings() | \_churinPotions.CustomTimings = new Potions.CustomTimingsData { Timings = \[FirstPotionTiming, SecondPotionTiming, ThirdPotionTiming\] }; | abgeleitet |
 
 ## ChurinDRK.BloodStrategy
@@ -63,8 +63,8 @@ DRK-specific potion manager that extends base potion logic with job-specific con
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| IsConditionMet() | As Potions.IsConditionMet: Validates current game state conditions for potion usage True if conditions are met for potion usage  | abgeleitet |
-| IsTimingValid(float) | As Potions.IsTimingValid: Checks if the given timing is valid for potion usage at the current combat time.  | abgeleitet |
+| IsConditionMet() | Tells whether any configured tincture time is due. An opener tincture with an opener time of 0 is due once the first GCD rolls and Darkside is not up; every other time asks IsTimingValid. | beschrieben |
+| IsTimingValid(float) | Tells whether a tincture set for this combat time (seconds) may go now: within 5 s before or after it and only right after Hard Slash. | 1× bestätigt |
 | NextPotionTime | Returns the seconds until the next planned potion of the chosen strategy, opener excluded. 0 means none: potions are off or all planned times have passed. | beschrieben |
 
 ## ChurinDRK.MpStrategy
@@ -73,118 +73,29 @@ Player option for when MP goes into Edge or Flood of Darkness: by burst timing, 
 
 [ChurinDRK.cs](../../RotationSolver/Rotations/Tank/DarkKnight/ChurinDRK.cs)
 
-## DarkKnightRotation
-
-Is the base class of the Dark Knight rotations: job gauge, stacks and statuses, the settings of every Dark Knight action in PvE and PvP, the tank rules for enmity and pick-up, and the debug display. (beschrieben)
-
-[DarkKnightRotation.PvP.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DarkKnightRotation.PvP.cs) · [DarkKnightRotation.TankEnmity.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DarkKnightRotation.TankEnmity.cs) · [DarkKnightRotation.TankPickUp.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DarkKnightRotation.TankPickUp.cs) · [DarkKnightRotation.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DarkKnightRotation.cs)
-
-| Funktion | Was sie tut | Stand |
-|---|---|---|
-| AreaCombo(out IAction?) | Asks in this order: StalwartSoulPvE, UnleashPvE. | abgeleitet |
-| AreaComboPays | = HoldsForOthersOrOutdamages(UnleashPvE, StalwartSoulPvE, HardSlashPvE, SyphonStrikePvE, SouleaterPvE) | abgeleitet |
-| Blood | = JobGauge.Blood | abgeleitet |
-| BloodWeaponStacks | Holds the remaining amount of BloodWeapon stacks | 1× bestätigt |
-| ComeuppancePvPReady | = Service.GetAdjustedActionId(ActionID.SouleaterPvP) == ActionID.ComeuppancePvP | abgeleitet |
-| ComeuppanceReady | = Service.GetAdjustedActionId(ActionID.BloodspillerPvE) == ActionID.ComeuppancePvE | abgeleitet |
-| DarkSideEndAfter(float) | = DarkSideTime \<= time | abgeleitet |
-| DarkSideEndAfterGCD(uint, float) | = DarkSideEndAfter(GCDTime(gctCount, offset)) | abgeleitet |
-| DarkSideTime | = DarkSideTimeRemainingRaw - DataCenter.DefaultGCDRemain | abgeleitet |
-| DarkSideTimeRemainingRaw | = JobGauge.DarksideTimeRemaining / 1000f | abgeleitet |
-| DeliriumComboStep | New with Dalamud 12 but likely unneeded as we use GetAdjustedActionId | 1× bestätigt |
-| DeliriumStacks | Returns the stacks of the Delirium that turns into the Scarlet Delirium combo and Impalement (status 3836); 0 while the lower-level Delirium runs, whose stacks LowDeliriumStacks holds. 3 when the count is unreadable. | beschrieben |
-| DisplayBaseStatus() | Draws the Dark Knight's debug lines: Delirium and Blood Weapon stacks, Darkside and shadow time, Blood, Dark Arts and the Delirium combo step. | beschrieben |
-| EmergencyAbility(IAction, out IAction?) | Asks in this order: LivingDeadPvE, base.EmergencyAbility(). | abgeleitet |
-| HasDarkArts | = JobGauge.HasDarkArts | abgeleitet |
-| HasDarkArtsPvP | = Player != null && StatusHelper.PlayerHasStatus(true, StatusID.DarkArts\_3034) | abgeleitet |
-| HasDelirium | = DeliriumStacks \> 0 | abgeleitet |
-| ImpalementPays(out IAction?) | Impalement goes where the healing it absorbs fits. Under Blackblood only in the critical class: each GCD in between moves Torcleaver towards the end of the status. | **verlässlich** |
-| ImpalementReady | = Service.GetAdjustedActionId(ActionID.QuietusPvE) == ActionID.ImpalementPvE | abgeleitet |
-| Invulnerability | = LivingDeadPvE | abgeleitet |
-| IsBursting() | Returns true while Darkside has time left, which is most of a fight rather than a burst window; read by the phantom actions. | beschrieben |
-| LowDeliriumStacks | Returns the stacks of the lower-level Delirium that makes Bloodspiller and Quietus free (status 1972); 0 while the Delirium of the Scarlet Delirium combo runs, whose stacks DeliriumStacks holds. 3 when the count is unreadable. | beschrieben |
-| MedicineType | = MedicineType.Strength | abgeleitet |
-| ModifyAbyssalDrainPvE(ref ActionSetting) | Settings of the action AbyssalDrainPvE: sets UnlockedByQuestID, CreateConfig. | abgeleitet |
-| ModifyBloodspillerPvE(ref ActionSetting) | Settings of the action BloodspillerPvE: sets ActionCheck. | abgeleitet |
-| ModifyBloodWeaponPvE(ref ActionSetting) | Settings of the action BloodWeaponPvE: sets ActionCheck, StatusProvide, CreateConfig, UnlockedByQuestID, IsFriendly. | abgeleitet |
-| ModifyCarveAndSpitPvE(ref ActionSetting) | Settings of the action CarveAndSpitPvE: sets UnlockedByQuestID. | abgeleitet |
-| ModifyComeuppancePvE(ref ActionSetting) | Settings of the action ComeuppancePvE: sets ActionCheck, MPOverride, ComboIds. | abgeleitet |
-| ModifyComeuppancePvP(ref ActionSetting) | Settings of the action ComeuppancePvP: sets ActionCheck, MPOverride. | abgeleitet |
-| ModifyDarkMindPvE(ref ActionSetting) | Settings of the action DarkMindPvE: sets StatusProvide, IsFriendly. | abgeleitet |
-| ModifyDarkMissionaryPvE(ref ActionSetting) | Settings of the action DarkMissionaryPvE: sets StatusProvide, CreateConfig, IsFriendly. | abgeleitet |
-| ModifyDeliriumPvE(ref ActionSetting) | Settings of the action DeliriumPvE: sets StatusProvide, CreateConfig, IsFriendly. | abgeleitet |
-| ModifyDisesteemPvE(ref ActionSetting) | Settings of the action DisesteemPvE: sets StatusNeed, MPOverride, CreateConfig. | abgeleitet |
-| ModifyDisesteemPvP(ref ActionSetting) | Settings of the action DisesteemPvP: sets StatusNeed, MPOverride, CreateConfig. | abgeleitet |
-| ModifyEdgeOfDarknessPvE(ref ActionSetting) | Settings of the action EdgeOfDarknessPvE: sets StatusProvide, UnlockedByQuestID, MPOverride. | abgeleitet |
-| ModifyEdgeOfShadowPvE(ref ActionSetting) | Settings of the action EdgeOfShadowPvE: sets MPOverride, StatusProvide. | abgeleitet |
-| ModifyFloodOfDarknessPvE(ref ActionSetting) | Settings of the action FloodOfDarknessPvE: sets StatusProvide, UnlockedByQuestID, MPOverride, CreateConfig. | abgeleitet |
-| ModifyFloodOfShadowPvE(ref ActionSetting) | Settings of the action FloodOfShadowPvE: sets MPOverride, StatusProvide, CreateConfig. | abgeleitet |
-| ModifyGritPvE(ref ActionSetting) | Settings of the action GritPvE: sets IsFriendly. | abgeleitet |
-| ModifyHardSlashPvE(ref ActionSetting) | Settings of the action HardSlashPvE: changes nothing. | abgeleitet |
-| ModifyImpalementPvE(ref ActionSetting) | Settings of the action ImpalementPvE: sets ActionCheck, CreateConfig. | abgeleitet |
-| ModifyImpalementPvP(ref ActionSetting) | Settings of the action ImpalementPvP: sets IsFriendly, CreateConfig. | abgeleitet |
-| ModifyLivingDeadPvE(ref ActionSetting) | Settings of the action LivingDeadPvE: sets StatusProvide, ActionCheck, TargetType, UnlockedByQuestID, IsFriendly. | abgeleitet |
-| ModifyLivingShadowPvE(ref ActionSetting) | Settings of the action LivingShadowPvE: sets StatusProvide. | abgeleitet |
-| ModifyOblationPvE(ref ActionSetting) | Settings of the action OblationPvE: sets TargetStatusProvide, CreateConfig, IsFriendly, TargetType. | abgeleitet |
-| ModifyPlungePvP(ref ActionSetting) | Settings of the action PlungePvP: sets SpecialType, CanTarget. | abgeleitet |
-| ModifyQuietusPvE(ref ActionSetting) | Settings of the action QuietusPvE: sets ActionCheck, CreateConfig. | abgeleitet |
-| ModifyReleaseGritPvE(ref ActionSetting) | Settings of the action ReleaseGritPvE: sets IsFriendly. | abgeleitet |
-| ModifySaltAndDarknessPvE(ref ActionSetting) | Settings of the action SaltAndDarknessPvE: sets StatusNeed, UnlockedByQuestID, CreateConfig. | abgeleitet |
-| ModifySaltAndDarknessPvP(ref ActionSetting) | Settings of the action SaltAndDarknessPvP: sets ActionCheck. | abgeleitet |
-| ModifySaltedEarthPvE(ref ActionSetting) | Settings of the action SaltedEarthPvE: sets UnlockedByQuestID, CreateConfig. | abgeleitet |
-| ModifySaltedEarthPvP(ref ActionSetting) | Settings of the action SaltedEarthPvP: sets TargetType, CreateConfig. | abgeleitet |
-| ModifyScarletDeliriumPvE(ref ActionSetting) | Settings of the action ScarletDeliriumPvE: sets ActionCheck, MPOverride. | abgeleitet |
-| ModifyScarletDeliriumPvP(ref ActionSetting) | Settings of the action ScarletDeliriumPvP: sets ActionCheck, MPOverride. | abgeleitet |
-| ModifyShadowbringerPvE(ref ActionSetting) | Settings of the action ShadowbringerPvE: sets ActionCheck, CreateConfig. | abgeleitet |
-| ModifyShadowbringerPvP(ref ActionSetting) | Settings of the action ShadowbringerPvP: sets ActionCheck, MPOverride, CreateConfig. | abgeleitet |
-| ModifyShadowedVigilPvE(ref ActionSetting) | Settings of the action ShadowedVigilPvE: sets StatusProvide, IsFriendly. | abgeleitet |
-| ModifyShadowstridePvE(ref ActionSetting) | Settings of the action ShadowstridePvE: sets UnlockedByQuestID, SpecialType. | abgeleitet |
-| ModifyShadowWallPvE(ref ActionSetting) | Settings of the action ShadowWallPvE: sets StatusProvide, IsFriendly. | abgeleitet |
-| ModifySouleaterPvE(ref ActionSetting) | Settings of the action SouleaterPvE: sets ComboIds. | abgeleitet |
-| ModifyStalwartSoulPvE(ref ActionSetting) | Settings of the action StalwartSoulPvE: sets ActionCheck, ComboIds, CreateConfig. | abgeleitet |
-| ModifySyphonStrikePvE(ref ActionSetting) | Settings of the action SyphonStrikePvE: sets ComboIds. | abgeleitet |
-| ModifyTheBlackestNightPvE(ref ActionSetting) | Settings of the action TheBlackestNightPvE: sets TargetStatusProvide, UnlockedByQuestID, IsFriendly. | abgeleitet |
-| ModifyTorcleaverPvE(ref ActionSetting) | Settings of the action TorcleaverPvE: sets ActionCheck, MPOverride, ComboIds. | abgeleitet |
-| ModifyTorcleaverPvP(ref ActionSetting) | Settings of the action TorcleaverPvP: sets ActionCheck, MPOverride. | abgeleitet |
-| ModifyUnleashPvE(ref ActionSetting) | Settings of the action UnleashPvE: sets CreateConfig. | abgeleitet |
-| ModifyUnmendPvE(ref ActionSetting) | Settings of the action UnmendPvE: sets ActionCheck. | abgeleitet |
-| NoRoomForAreaCombo | True when a Delirium stack would be lost if another GCD went in between: the time left of either Delirium is no longer than its stacks need, one GCD each. False while stacks stand with time to spare. | beschrieben |
-| ProvokeGCD(out IAction?) | Offers Unmend on an enemy that attacks a party member who is no tank, while Provoke does not come back within this GCD, and returns whether it can be used. | beschrieben |
-| SaltAndDarknessPvPReady | = Service.GetAdjustedActionId(ActionID.SaltedEarthPvP) == ActionID.SaltAndDarknessPvP | abgeleitet |
-| SaltedEarthDraws | Salted Earth draws in who stands within its radius: one enemy there is enough, he need not be in melee reach already. | 1× bestätigt |
-| ScarletDeliriumPvPReady | = Service.GetAdjustedActionId(ActionID.SouleaterPvP) == ActionID.ScarletDeliriumPvP | abgeleitet |
-| ScarletDeliriumReady | = Service.GetAdjustedActionId(ActionID.BloodspillerPvE) == ActionID.ScarletDeliriumPvE | abgeleitet |
-| ShadowTime | = ShadowTimeRemainingRaw - DataCenter.DefaultGCDRemain | abgeleitet |
-| ShadowTimeEndAfter(float) | = ShadowTimeRemainingRaw \<= time | abgeleitet |
-| ShadowTimeEndAfterGCD(uint, float) | = ShadowTimeEndAfter(GCDTime(gctCount, offset)) | abgeleitet |
-| ShadowTimeRemainingRaw | = JobGauge.ShadowTimeRemaining / 1000f | abgeleitet |
-| TankStance | = GritPvE | abgeleitet |
-| TorcleaverPvPReady | = Service.GetAdjustedActionId(ActionID.SouleaterPvP) == ActionID.TorcleaverPvP | abgeleitet |
-| TorcleaverReady | = Service.GetAdjustedActionId(ActionID.BloodspillerPvE) == ActionID.TorcleaverPvE | abgeleitet |
-
 ## DRK_DefaultPvP
 
-Rotation "Default PVP". (abgeleitet)
+Rotation "Default PVP", a DarkKnightRotation. (abgeleitet)
 
 [DRK_Default.PVP.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DRK_Default.PVP.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AttackAbility(IAction, out IAction?) | Asks in this order: RampagePvP, FullSwingPvP, SaltedEarthPvP, PlungePvP, ShadowbringerPvP, SaltAndDarknessPvP, base.AttackAbility(). | abgeleitet |
-| DefenseSingleAbility(IAction, out IAction?) | Asks in this order: RampartPvP, TheBlackestNightPvP, base.DefenseSingleAbility(). | abgeleitet |
-| EmergencyAbility(IAction, out IAction?) | Asks in this order: TheBlackestNightPvP, base.EmergencyAbility(). | abgeleitet |
-| GeneralGCD(out IAction?) | Asks in this order: DisesteemPvP, ImpalementPays(), TorcleaverPvP, ComeuppancePvP, ScarletDeliriumPvP, SouleaterPvP, SyphonStrikePvP, HardSlashPvP, base.GeneralGCD(). | abgeleitet |
+| AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. Asks in this order, each under conditions of its own: RampagePvP, FullSwingPvP, SaltedEarthPvP, PlungePvP, ShadowbringerPvP, SaltAndDarknessPvP, base.AttackAbility(). | Auszug |
+| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: RampartPvP, TheBlackestNightPvP, base.DefenseSingleAbility(). | Auszug |
+| EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. Asks in this order, each under conditions of its own: TheBlackestNightPvP, base.EmergencyAbility(). | Auszug |
+| GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |
 
 ## DRK_Reborn
 
-Rotation "Reborn". (abgeleitet)
+Rotation "Reborn", a DarkKnightRotation. (abgeleitet)
 
 [DRK_Reborn.BlackestNight.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.BlackestNight.cs) · [DRK_Reborn.HealTarget.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.HealTarget.cs) · [DRK_Reborn.TankProtection.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.TankProtection.cs) · [DRK_Reborn.Universal.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.Universal.cs) · [DRK_Reborn.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AreaStunBeingCastOnPack(int) | A party member casting an action that stuns in a radius around them (A560: a cast time, an effect radius, not aimed at a spot, and "Stun Duration" in its text - today Holy and Holy III; Occult Falcon is instant and aimed at a spot, so its … | 1× bestätigt |
-| AttackAbility(IAction, out IAction?) | Asks in this order: DeliriumPvE, BloodWeaponPvE, LivingShadowPvE, EdgeOrFlood(), base.AttackAbility(), EdgeOrFlood(), SaltedEarthPvE, ShadowbringerPvE, AbyssalDrainPvE, CarveAndSpitPvE, ShadowbringerPvE, SaltAndDarknessPvE … | abgeleitet |
+| AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. | Auszug |
 | BarrierAnswersDanger() | Against a tankbuster, and with the low-health strategy in an emergency. It takes more than any lesser mitigation, so it goes ahead of them. | 1× bestätigt |
 | BarrierBreaksInPull | The barrier on a pull that breaks it: enough enemies, no own mitigation beside it, no stun that stops the stream and no Slow that thins it, and by the measured stream the break itself. | 1× bestätigt |
 | BarrierPaysInOpener | True when The Blackest Night in the countdown pays: the tank stance is on, so the boss strikes the player, and this boss is not recorded as one whose opening blows stayed too weak to break the barrier. | beschrieben |
@@ -196,20 +107,20 @@ Rotation "Reborn". (abgeleitet)
 | CheckDarkSide | True when Edge or Flood of Darkness may be spent now: Darkside ends within three GCDs and the MP for The Blackest Night stays, Dark Arts is held in the burst or under the barrier, the burst's other weaves are spent and that MP stays, or … | beschrieben |
 | CountDownAction(float) | Returns the countdown action: Provoke when its option and the tank stance are on, the burst medicine in the last second, The Blackest Night on the player where it pays, then Unmend or Shadowstride by the opener option. | beschrieben |
 | DarksideOrMpRunsOut | The two reasons to spend MP in the first GCDs of a fight as well, where the other weaves wait for the opener's buffs. | 1× bestätigt |
-| DefenseAreaAbility(IAction, out IAction?) | Asks in this order: CanUseOnLowestBelow(), DarkMissionaryPvE, ReprisalPvE, OblationPvE, base.DefenseAreaAbility(). | abgeleitet |
-| DefenseSingleAbility(IAction, out IAction?) | Asks in this order: HelpForTankbusterTarget(), BigMitigationForTankbuster(), TheBlackestNightPvE, OblationPvE, ArmsLengthPvE, TheBlackestNightPvE, DarkMindPvE, StaggeredBigMitigation(), ReprisalPvE, HelpForTankbusterTarget() … | abgeleitet |
+| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: CanUseOnLowestBelow(), DarkMissionaryPvE, ReprisalPvE, OblationPvE, base.DefenseAreaAbility(). | Auszug |
+| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. | Auszug |
 | EdgeKeepsBlackestNightMp | "Keep at least 3000 MP" keeps what The Blackest Night costs: Edge or Flood spends only what lies above it, both costs read from the game. | 1× bestätigt |
 | EdgeOrFlood(out IAction?) | Flood of Darkness, or Flood of Shadow where it has replaced it, only where it deals at least Edge on the enemies it reaches - from 3 at patch 7.5 (concept 02, "Ausgaben in der Fläche erst, wo sie mindestens so viel bringen"; A473). | 1× bestätigt |
 | EmergencyAbility(IAction, out IAction?) | Offers Edge or Flood of Darkness in the first three GCDs of the fight right after Unmend or Hard Slash, otherwise what the base rotation offers. | beschrieben |
-| GeneralGCD(out IAction?) | Asks in this order: SouleaterPvE, SyphonStrikePvE, HardSlashPvE, DisesteemPvE, ImpalementPvE, QuietusPvE, TorcleaverPvE, ComeuppancePvE, ScarletDeliriumPvE, BloodspillerPvE, StalwartSoulPvE, UnleashPvE, SouleaterPvE, SyphonStrikePvE … | abgeleitet |
+| GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |
 | GroupStunRunning() | Whether an area stun is currently keeping the damage stream down, or the next one of a chain is visibly on its way. | 1× bestätigt |
 | HasOwnArmsLengthPullRule | = true | abgeleitet |
-| HealSingleAbility(IAction, out IAction?) | Asks in this order: base.HealSingleAbility(). | abgeleitet |
+| HealSingleAbility(IAction, out IAction?) | = base.HealSingleAbility(nextGCD, out act) | abgeleitet |
 | HelpForTankbusterTarget(out IAction?) | On another member a tankbuster is aimed at, after his own defence and the barrier on himself (concept 09, "Hilfe für das Ziel eines Tankbusters"). | 1× bestätigt |
 | HoldMitigationForBarrier(bool, bool) | Hold a damage mitigation because a barrier is waiting to be spent - group pulls only. | 1× bestätigt |
 | InTwoMIsBurst | Determines if currently in a burst phase based on cooldowns of key abilities. | 1× bestätigt |
 | IsGroupStun(int, int) | = stunned \>= 2 && stunned \* 2 \>= inRange | abgeleitet |
-| MoveForwardAbility(IAction, out IAction?) | Asks in this order: ShadowstridePvE, base.MoveForwardAbility(). | abgeleitet |
+| MoveForwardAbility(IAction, out IAction?) | As CustomRotation.MoveForwardAbility: The ability that makes the character move forward. Asks in this order, each under conditions of its own: ShadowstridePvE, base.MoveForwardAbility(). | Auszug |
 | MpOverflowsNextGcd | The most one GCD brings is 1400 MP: 600 from Syphon Strike or Stalwart Soul, 600 from a stack of Blood Weapon, 200 from the natural recovery (measured, 12./13.12.2026; the tooltips state no figure). | 1× bestätigt |
 | OwnLesserMitigationRuns | The Oblation, Dark Mind, Dark Missionary or Reprisal of the player himself: each lowers the stream that has to break the barrier. Another tank's Reprisal does not count; when it goes is not his to say, and the measured stream has it. | 1× bestätigt |
 | PackStrikes(IBattleChara) | Whether as many enemies in the player's reach as make a pull attack the member. | 1× bestätigt |

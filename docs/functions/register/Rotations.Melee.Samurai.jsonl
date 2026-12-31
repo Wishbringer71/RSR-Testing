@@ -1,10 +1,124 @@
+{"k":"SAM_DefaultPvP","c":"42a8d278793f","s":"2026-12-31T18:00Z"}
+{"k":"SAM_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"51024b95e23a","s":"2026-12-31T20:24Z"}
+{"k":"SAM_DefaultPvP.DefenseSingleAbility(IAction, out IAction?)","c":"a1d277a32925","s":"2026-12-31T20:24Z"}
+{"k":"SAM_DefaultPvP.EmergencyAbility(IAction, out IAction?)","c":"8acd2f9b21d0","s":"2026-12-31T20:24Z"}
+{"k":"SAM_DefaultPvP.GeneralGCD(out IAction?)","c":"886d025d278d","s":"2026-12-31T20:24Z"}
+{"k":"SAM_Reborn","c":"f8588e6d8d7e","s":"2026-12-31T18:00Z"}
 {"k":"SAM_Reborn.AoeComboReaches","c":"d5afa6f6fdd3","t":"1975a7b68ce5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SAM_Reborn.AttackAbility(IAction, out IAction?)","c":"0c328b170507","s":"2026-12-31T20:24Z"}
+{"k":"SAM_Reborn.BurstMedicineWindow","c":"cd16c3697d9b","s":"2026-12-31T18:00Z"}
 {"k":"SAM_Reborn.CountDownAction(float)","c":"47b9731b01c9","x":"Returns Meikyo Shisui once the seconds left reach the MeikyoShisuiCountdown setting, then True North in the last seconds, otherwise the base choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"SAM_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"83ac32916a2b","s":"2026-12-31T20:24Z"}
+{"k":"SAM_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"78e5845403e3","s":"2026-12-31T20:24Z"}
+{"k":"SAM_Reborn.GeneralGCD(out IAction?)","c":"614bb75e0b30","s":"2026-12-31T20:24Z"}
+{"k":"SAM_Reborn.HealSingleAbility(IAction, out IAction?)","c":"74606191c27f","s":"2026-12-31T20:24Z"}
 {"k":"SAM_Reborn.HiganbanaComes","c":"412e15fff2a1","t":"0dfb0a576f4f","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"SAM_Reborn.MoveBackAbility(IAction, out IAction?)","c":"b4035f2788d1","s":"2026-12-31T20:24Z"}
+{"k":"SAM_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"7a9c175e3623","s":"2026-12-31T20:24Z"}
+{"k":"SAM_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"9e24abf9ed3a","s":"2026-12-31T20:24Z"}
+{"k":"SAM_Reborn.STtoAOEStrategy","c":"8efb7e5d4e05","s":"2026-12-31T18:00Z"}
+{"k":"SAM_Reborn.UseAoeCombo(out IAction?)","c":"06775904c8fb","x":"Area combo GCD: with both buffs up it renews the one that ends first, Mangetsu for Fugetsu and Oka for Fuka; otherwise it lays the missing one, Fugetsu first. Under Meikyo Shisui the combo is skipped for a Sen not yet held. Without Meikyo Shisui it ends with the opener Fuko, or Fuga before it.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"SAM_Reborn.UseAoeFinishers(out IAction?)","c":"788985e9ca08","x":"Finishers ahead of the area combo. Kaeshi: Namikiri always; with enough enemies for the area combo also the single-target Kaeshi and Setsugekka left from before, where the option turns three Sen into Hagakure instead of Midare Setsugekka. Then Ogi Namikiri on 2 or more, and the Goken actions, whose Kaeshi skip the target count.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"SAM_Reborn.UseComboStarters(out IAction?)","c":"8ca6fce68897","x":"Last GCD choices: Hakaze to begin a combo, not under Meikyo Shisui or with a Kaeshi ready; Enpi from range, in high-end duties only in combat and, unless Enhanced Enpi is up, not while closing in is worth more; Yukikaze under Meikyo Shisui when only Setsu is missing.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[["session-1703","2026-12-31T20:25Z"]]}
 {"k":"SAM_Reborn.UseMeditateInPause(out IAction?)","c":"15163fa0d046","t":"b2a609d7420d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SAM_Reborn.UseOgiAndHiganbana(out IAction?)","c":"f12251e166a9","x":"Ogi Namikiri with both buffs up, on a boss only once Higanbana runs on it or will not come; in any case before Ogi Namikiri Ready runs out. Then Higanbana where it may come, with both buffs lasting more than 5 s and no Midare Setsugekka ready; in high-end duties its time-to-kill check is skipped.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"SAM_Reborn.UseSetsugekka(out IAction?)","c":"7652fc921bde","x":"Spends three Sen on Tendo Setsugekka or Midare Setsugekka, else repeats the last one with its Kaeshi. False when none is ready.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[["session-1703","2026-12-31T20:25Z"]]}
+{"k":"SAM_Reborn.UseSingleTargetBuffs(out IAction?)","c":"27f48bf3f0a9","x":"Second combo hit for one target. With both buffs up it renews the one that ends first, Jinpu for Fugetsu and Shifu for Fuka, Jinpu on a tie. With one missing it lays that one, first where the player's position meets its follow-up's positional, else Jinpu before Shifu.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"SAM_Reborn.UseSingleTargetFinishers(out IAction?)","c":"d912e72b570e","x":"Third combo hits for one target. Gekko or Kasha goes first where the player's position meets its positional, then Yukikaze if Setsu is missing and both buffs are up, then Gekko or Kasha without the positional. Under Meikyo Shisui the combo is skipped only for a Sen not yet held.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"SamuraiRotation","c":"7549a0bb0638","x":"Base class of all Samurai rotations: Sen, Kenki and Kaeshi gauge, buff times, ready checks, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"SamuraiRotation.ChitenPays()","c":"5634dc01492d","t":"6ba396f34ec1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SamuraiRotation.DisplayBaseStatus()","c":"68f14fde8cfd","x":"Draws the Samurai's debug lines: Sen, Kenki, meditation stacks, Kaeshi, the two buffs and which Iaijutsu and Tsubame-gaeshi actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"SamuraiRotation.FugetsuOrFukaEndsFirst","c":"d36ef924fb1e","x":"Names the buff with less time left, \"Fugetsu\" or \"Fuka\", or \"Equal\"; null unless both are up. The Samurai area combo renews the named one first.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"SamuraiRotation.FugetsuTime","c":"0b3be93c8a55","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.FukaTime","c":"e13fac46e4f2","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasFlower","c":"1cad73d004ff","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasFugetsu","c":"e9d73129b79f","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasFugetsuAndFuka","c":"38f6853a03ff","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasFuka","c":"3fc3254f7141","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasGetsu","c":"3e82a694dccc","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasKa","c":"f72fff6e7c0a","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasKaitenPvP","c":"5c5cf3559bc4","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasMeikyoShisui","c":"a247c3c6c7a0","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasMoon","c":"2345df2474fe","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasOgiNamikiri","c":"7303169d7551","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasSetsu","c":"e2529b2be1c0","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasTendo","c":"12a6fce0d4e9","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasTsubamegaeshiReady","c":"888579270dba","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasZanshinReady","c":"e1ad04b53b0e","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HasZanshinReady1318","c":"a4f654921cc0","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.HiganbanaReady","c":"7901f0c2877b","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.IsBursting()","c":"e31900fc5c7b","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.IsMoonTimeLessThanFlower","c":"2177f801b76e","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.Kaeshi","c":"947729165521","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.KaeshiGokenReady","c":"b2ff43f1423e","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.KaeshiNamikiriReady","c":"3022fdab29ea","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.KaeshiSetsugekkaReady","c":"5ec945836b4d","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.Kenki","c":"df77b70924e2","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.MedicineType","c":"06bbc22a714f","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.MeditationStacks","c":"c1b4e54332d6","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.MidareSetsugekkaReady","c":"3be003809dd2","s":"2026-12-31T18:00Z"}
 {"k":"SamuraiRotation.MineuchiIsBackForChiten()","c":"f0ab5ad3ce10","t":"32d9ef431761","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SamuraiRotation.ModifyEnpiPvE(ref ActionSetting)","c":"46ef7502496b","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyFugaPvE(ref ActionSetting)","c":"cfb0983b7535","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyFukoPvE(ref ActionSetting)","c":"ec7574584ad2","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyGekkoPvE(ref ActionSetting)","c":"890ca56a0a85","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyGekkoPvP(ref ActionSetting)","c":"9d165df0380a","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyGyofuPvE(ref ActionSetting)","c":"36bf3ca67699","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyHagakurePvE(ref ActionSetting)","c":"6dd7dea8f22e","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyHakazePvE(ref ActionSetting)","c":"4ffc029304a0","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyHiganbanaPvE(ref ActionSetting)","c":"485fbae7fc8f","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyHissatsuChitenPvP(ref ActionSetting)","c":"e92d646f9c1b","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyHissatsuGurenPvE(ref ActionSetting)","c":"3c7448286fad","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyHissatsuGyotenPvE(ref ActionSetting)","c":"5966079bb83c","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyHissatsuKyutenPvE(ref ActionSetting)","c":"a462f505a98c","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyHissatsuSeneiPvE(ref ActionSetting)","c":"52c8338be4e9","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyHissatsuShintenPvE(ref ActionSetting)","c":"3b531cda77ff","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyHissatsuSotenPvP(ref ActionSetting)","c":"e8c5f9faf354","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyHissatsuYatenPvE(ref ActionSetting)","c":"b7ef7beeae7d","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyHyosetsuPvP(ref ActionSetting)","c":"7fa3d1df9162","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyIaijutsuPvE(ref ActionSetting)","c":"eae2ae3b1940","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyIkishotenPvE(ref ActionSetting)","c":"e1e1629995ba","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyJinpuPvE(ref ActionSetting)","c":"ab5c9751a133","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyKaeshiGokenPvE(ref ActionSetting)","c":"1cb72fdc8eab","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyKaeshiNamikiriPvE(ref ActionSetting)","c":"e4a7802338c3","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyKaeshiNamikiriPvP(ref ActionSetting)","c":"9235b2994030","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyKaeshiSetsugekkaPvE(ref ActionSetting)","c":"2c0bb833e692","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyKashaPvE(ref ActionSetting)","c":"106b10b76579","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyKashaPvP(ref ActionSetting)","c":"16c0907f62d5","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyMangetsuPvE(ref ActionSetting)","c":"ba255d1153b8","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyMangetsuPvP(ref ActionSetting)","c":"a42c62cc122b","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyMeditatePvE(ref ActionSetting)","c":"f45cd4ef8b5e","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyMeikyoShisuiPvE(ref ActionSetting)","c":"cd9431d62eb3","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyMeikyoShisuiPvP(ref ActionSetting)","c":"e6a38c6e2725","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyMidareSetsugekkaPvE(ref ActionSetting)","c":"691b48ac4b72","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyMineuchiPvP(ref ActionSetting)","c":"f796f563b67e","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyOgiNamikiriPvE(ref ActionSetting)","c":"5ac8eaa5c5fb","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyOgiNamikiriPvP(ref ActionSetting)","c":"754cc8338474","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyOkaPvE(ref ActionSetting)","c":"6bc04eccf7e5","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyOkaPvP(ref ActionSetting)","c":"690829c8b933","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyShifuPvE(ref ActionSetting)","c":"6820dbc93e7b","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyShohaPvE(ref ActionSetting)","c":"f88cee16d835","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyTendoGokenPvE(ref ActionSetting)","c":"ccd1e4fb9166","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyTendoKaeshiGokenPvE(ref ActionSetting)","c":"bb0ba9d546c3","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyTendoKaeshiSetsugekkaPvE(ref ActionSetting)","c":"4f4689a0cf9b","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyTendoKaeshiSetsugekkaPvP(ref ActionSetting)","c":"5f7b59bf850b","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyTendoSetsugekkaPvE(ref ActionSetting)","c":"eae32789a8ff","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyTendoSetsugekkaPvP(ref ActionSetting)","c":"ec01d86b620b","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyTengentsuPvE(ref ActionSetting)","c":"105cdb2e8226","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyTenkaGokenPvE(ref ActionSetting)","c":"0dcf0e46746d","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyThirdEyePvE(ref ActionSetting)","c":"8895672ea70f","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyTsubamegaeshiPvE(ref ActionSetting)","c":"f98dcb82859e","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyYukikazePvE(ref ActionSetting)","c":"6edb3089ad81","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyYukikazePvP(ref ActionSetting)","c":"a26eca3912c7","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyZanshinPvE(ref ActionSetting)","c":"86f233830ec0","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyZanshinPvP(ref ActionSetting)","c":"e3efdddb1405","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.ModifyZantetsukenPvP(ref ActionSetting)","c":"bf9adaecc1ca","s":"2026-12-31T18:00Z"}
 {"k":"SamuraiRotation.SenCount","c":"d01fdcae8787","x":"Returns how many of the three Sen (Getsu, Setsu, Ka) are held, 0 to 3.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"SamuraiRotation.TendoGokenReady","c":"0b434c42c602","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.TendoKaeshiGokenReady","c":"8209c4c38a60","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.TendoKaeshiSetsugekkaReady","c":"4a5b31f813dd","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.TendoSetsugekkaReady","c":"185786515c34","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.TenkaGokenReady","c":"43219f8a476b","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.TsubamegaeshiActionReady","c":"6d5c2e05e942","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.WillFugetsuEnd","c":"6051b7f2109b","s":"2026-12-31T18:00Z"}
+{"k":"SamuraiRotation.WillFukaEnd","c":"c9dcd087652b","s":"2026-12-31T18:00Z"}

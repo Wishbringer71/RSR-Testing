@@ -459,6 +459,14 @@ Id der Figur.
   keine Zeile mit ihrer Id, bleibt sie ohne Rolle, wie ohne diese Regel.
 - *Messmittel:* `DefenseTrace.log` schreibt „party NPC … role read from the party list“ einmal je Figur und Gebiet.
 
+**Das Ziel, das eine Rotation selbst setzt (A1700):** Wählt eine Rotation ihr Ziel selbst und fragt die Aktion nur nach ihrer
+Bereitschaft – die Beiruta-Heiler über `BeirutaAccretion.TryUseOn`, das `CanUse` mit `TargetType.Self` ruft und danach das Ziel setzt –,
+urteilt jede zentrale Regel über das Ziel, das die Aktion bekommt, nicht über den Spieler (`IBaseAction.AimedAt`). *Ohne das im Kampf:* Bei
+einem Tankbuster auf den Tank hielt die Regel unten Excogitation, Protraction, Exaltation, Celestial Intersection, Divine Benison,
+Aquaveil, Haima, Taurochole und Krasis für Schutz des Heilers, den der Treffer verfehlt, und wies sie ab; ebenso wies der Durchlauf für ein Mitglied in der
+kritischen Klasse (`MissesTheCriticalMember`) jede Heilung auf genau dieses Mitglied ab. *Verworfen:* die Regeln für diesen Aufruf
+abzuschalten – dann ginge auch, was sie zu Recht halten; und die Rotationen umzustellen, die Upstream gehören.
+
 **Selbstschutz in jedem Abwehrpfad, zentral (A233):** Eine Aktion, die nur den Spieler schützt, fällt in der Flächen-
 und in der Einzelabwehr nur, wenn der Treffer, der den Pfad geöffnet hat, ihn erreicht. „Nur den Spieler" liest
 `BaseAction.CanUse` aus Spieldaten und Zielwahl: Das aufgelöste Ziel ist er selbst, und die Aktion hat keinen

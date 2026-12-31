@@ -1,44 +1,187 @@
+{"k":"ChurinMNK","c":"c078376b8095","s":"2026-12-31T18:00Z"}
 {"k":"ChurinMNK.AddBadge(string, bool, Vector4, Vector4)","c":"555ab388dbbb","t":"7da9be41f9cc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"ChurinMNK.AddTableRowColored(string, string, Vector4)","c":"47fb40795d11","t":"56b8ce33f955","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinMNK.AttackAbility(IAction, out IAction?)","c":"4b280567b618","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.Blitz","c":"e9ad11544bff","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.CanBurst","c":"4ad2c73a91d7","s":"2026-12-31T18:00Z"}
 {"k":"ChurinMNK.CheckFuryGaugeState()","c":"91b08c6dc3c0","x":"Returns the GCD order that spends the current fury as text for the status table, judged by opo-opo fury first, then raptor, then coeurl; with no fury at all it gives \"Opo, Coeurl, Raptor\".","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinMNK.CountDownAction(float)","c":"1bc67ab7df7e","x":"Prepares the pull by countdown time: Form Shift from 15 s, Meditation from 5 s until 5 chakra, True North from 2 s and Thunderclap in the last moment.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinMNK.DefenseAreaAbility(IAction, out IAction?)","c":"817cf7520c72","s":"2026-12-31T20:24Z"}
+{"k":"ChurinMNK.DefenseSingleAbility(IAction, out IAction?)","c":"0a72f00fd63d","s":"2026-12-31T20:24Z"}
 {"k":"ChurinMNK.DisplayRotationStatus()","c":"746fd4bc58ff","t":"c4f6309360b0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinMNK.EmergencyAbility(IAction, out IAction?)","c":"734e93cb961d","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.GeneralGCD(out IAction?)","c":"1a35730a971f","s":"2026-12-31T20:24Z"}
 {"k":"ChurinMNK.GetNextBlitz()","c":"9b1c8af9bed1","x":"Returns the blitz to build towards: before the first Phantom Rush from the chosen opener and the blitz count (None once the count leaves the plan), afterwards the one giving the missing nadi, or Phantom Rush with both.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinMNK.HasBlitzReady","c":"e43d6adf1b24","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.HasBothNadi","c":"49d46f98617f","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.HasNoNadi","c":"9a7a98a50439","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.HealAreaAbility(IAction, out IAction?)","c":"4e1f09a54ca3","s":"2026-12-31T20:24Z"}
+{"k":"ChurinMNK.InBurst","c":"2c076a000be6","s":"2026-12-31T18:00Z"}
 {"k":"ChurinMNK.IsCooldownAligned(int)","c":"e74395adf302","x":"True when Brotherhood and Riddle of Fire come off cooldown in the same GCD within the next range GCDs; false when either is further away.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinMNK.IsLastGCDMasterfulBlitz","c":"730dd92b14eb","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.IsLastGCDOpo","c":"76cf426c6d2a","s":"2026-12-31T18:00Z"}
 {"k":"ChurinMNK.IsNextGCDOpo","c":"12e28c631b6b","x":"True when the GCD chosen by the updater is an opo-opo action: Dragon Kick, Leaping Opo, Bootshine, Shadow of the Destroyer or Arm of the Destroyer. Reads the last computed decision, not the current one.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinMNK.IsOpenerStart","c":"30cc2e170e89","s":"2026-12-31T18:00Z"}
 {"k":"ChurinMNK.IsReadyIndex(IBaseAction, int)","c":"9e58ccaaf5dd","x":"Returns the number of the first GCD from now (0 is the next weave window) by whose late weave the action is off cooldown, or -1 when that is beyond maxGCDs.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinMNK.IsReadySoon(IBaseAction, int)","c":"008dc273c444","x":"True when the action gets a charge within about maxGCD + 1 GCD lengths, with a small buffer for the weave.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinMNK.LunarOddWindow","c":"2db0f9f8cd7b","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.MoveForwardAbility(IAction, out IAction?)","c":"e7caf53093fd","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.MustUseOpo","c":"28b353d106cb","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.Nadi","c":"fa484e3c7654","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.OpenerType","c":"0abb03255421","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.OpenerVariation","c":"86362289d987","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.PerfectBalanceStacks(int)","c":"45e182ad7196","s":"2026-12-31T18:00Z"}
 {"k":"ChurinMNK.ResetState()","c":"c21fcbf63953","x":"Resets blitz count and Phantom Rush memory for a new fight and sets the first blitz and nadi from the chosen opener: Rising Phoenix for Solar Lunar, Elixir Burst for the others.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinMNK.RotationUpdater()","c":"4e25049046cc","x":"Tracks the Masterful Blitz sequence each GCD decision: counts Elixir Burst and Rising Phoenix, resets at Phantom Rush, and derives the next blitz and nadi. Starts over only out of combat with no nadi and no fury left.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"MNK_Reborn","c":"e6ab3a0294a6","t":"7198d42a7793","x":"Defines the Reborn PvE rotation of the Monk: its options, countdown, abilities and GCDs, with the rules for Perfect Balance, the Blitz and Riddle of Fire.","why":"Text describes one rule of a partial file, not the class, MNK_Reborn.cs:6","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ChurinMNK.SolarOddWindow","c":"facf822b2b99","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.TryGenerateLunarNadi(out IAction?)","c":"37a5e0695808","x":"Opo-opo GCD that fills the beast chakras with one kind for the Lunar Nadi. False when all three chakras are filled or the goal is not Lunar.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryGenerateNadi(out IAction?)","c":"655af33c46f6","x":"GCD under Perfect Balance while a beast chakra is still open: opo-opo weaponskills for a Lunar goal, three different forms for a Solar one. False when no Nadi is the goal.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[["session-1703","2026-12-31T20:25Z"]]}
+{"k":"ChurinMNK.TryGenerateSolarNadi(out IAction?)","c":"17ff059f4c77","x":"Next GCD toward three different beast chakras for the Solar Nadi, skipping kinds already held. The fury gauge sets the order: coeurl, raptor, opo-opo with Opo-opo's Fury; opo-opo, coeurl, raptor with Raptor's Fury or none; opo-opo, raptor, coeurl with Coeurl's Fury alone.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseBrotherhood(out IAction?)","c":"31b33b97520e","x":"Decides when Brotherhood goes: burst on, early weave, Riddle of Fire ready within 0.5 s. In the first 10 GCDs the opener variation sets the moment, one Perfect Balance stack left or a filled blitz; later both cooldowns must come up in the same one of the next few GCDs.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseBuffs(out IAction?)","c":"750bfef40a1b","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.TryUseCoeurl(out IAction?)","c":"3b72767dcabc","x":"Coeurl GCD in that form, under Formless Fist or Perfect Balance: Rockbreaker if its target count is met, else Pouncing Coeurl (Snap Punch before it is learned) with Coeurl's Fury and Demolish without. Before Demolish is learned nothing goes without Fury.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseFiller(out IAction?)","c":"20692cbc583d","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMNK.TryUseFiresReply(out IAction?)","c":"d1b4674151a5","x":"Decides when Fire's Reply goes; never under Perfect Balance or with a blitz ready. With burst on it follows Wind's Reply or an opo-opo weaponskill. With burst off it goes only after an opo-opo weaponskill in the window 30 to 90 s after Brotherhood: always in a Solar one, in a Lunar one only at a set count of blitzes.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseForbiddenChakra(out IAction?)","c":"bb56ba47bb23","x":"Spends 5 chakra, held while Brotherhood or Riddle of Fire is ready within about 2 GCDs, except in the first 5 s of combat. Enlightenment goes first if its target count is met, then The Forbidden Chakra, Steel Peak before that is learned. In the opener of the Demolish variation it waits for both burst buffs.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseFormShift(out IAction?)","c":"ae8b4e67c5e2","x":"Form Shift when no form, Formless Fist or Perfect Balance is held, and only out of combat or with no enemy in range.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseMasterfulBlitz(out IAction?)","c":"f5cd32970dfb","x":"Spends three filled beast chakras: Phantom Rush with both Nadi, Elixir Burst with three alike, Rising Phoenix with three different. Each goes only where the game shows exactly that action on Masterful Blitz, so the lower-level versions and two-of-a-kind chakras give nothing.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseMeditations(out IAction?)","c":"570cbaedeb9a","x":"Fills chakra below 5 with the Meditation of the level, only out of combat or in combat with no enemy in range. Steeled Meditation is asked only while Forbidden Meditation is not learned.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseOpenerVariation(out IAction?)","c":"e83b9823d9f6","x":"First GCD of the fight by the opener variation: a coeurl weaponskill for Demolish 7s, an opo-opo weaponskill for both Dragon Kick variants. False once one GCD of combat has passed.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseOpoOpo(out IAction?)","c":"a024abfa433d","x":"Opo-opo GCD in that form, under Formless Fist or Perfect Balance: Arm of the Destroyer if its target count is met, else the spender with Opo-opo's Fury and Dragon Kick without. Before Dragon Kick is learned nothing goes without Fury.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUsePerfectBalance(out IAction?)","c":"c529faa23190","x":"Decides when Perfect Balance goes. In the first GCD of combat with Brotherhood and Riddle of Fire ready it keeps the last charge; otherwise it needs an opo-opo weaponskill before it and may use the last: in the burst without Fire's Rumination, with Riddle of Fire up or near in the odd-minute windows, or with both burst buffs ready within about 3 GCDs.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseRaptor(out IAction?)","c":"bede19e4c854","x":"Raptor GCD in that form, under Formless Fist or Perfect Balance: Four-point Fury if its target count is met, else Rising Raptor (True Strike before it is learned) with Raptor's Fury and Twin Snakes without. Before Twin Snakes is learned nothing goes without Fury.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseRiddleOfFire(out IAction?)","c":"806378211dcc","x":"Riddle of Fire in the late weave only. It goes directly after or under Brotherhood; between 30 and 90 s after Brotherhood it goes in a Lunar window unless an opo-opo weaponskill came last without Perfect Balance after it, and in a Solar window after an opo-opo weaponskill, Perfect Balance or a blitz, or with a blitz ready. It does not ask whether burst is on.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseRiddleOfWind(out IAction?)","c":"337417308cea","x":"Riddle of Wind after an opo-opo weaponskill while Riddle of Fire runs or both burst buffs are on cooldown; under Riddle of Fire also after a blitz. Needs enough weave time.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseSixSidedStar(out IAction?)","c":"36e645531eca","x":"Six-sided Star on a boss at 10 % health or less in a high-end duty, without Perfect Balance or Formless Fist. Nothing in the rotation calls it.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinMNK.TryUseWindsReply(out IAction?)","c":"b2353e6dc559","x":"Decides when Wind's Reply goes: only after an opo-opo weaponskill, never under Perfect Balance, and with burst on not while a blitz is ready.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"MNK_DefaultPvP","c":"17537a38ab13","s":"2026-12-31T18:00Z"}
+{"k":"MNK_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"34389a33f3cd","s":"2026-12-31T20:24Z"}
+{"k":"MNK_DefaultPvP.EmergencyAbility(IAction, out IAction?)","c":"1079f540d1fc","s":"2026-12-31T20:24Z"}
+{"k":"MNK_DefaultPvP.GeneralGCD(out IAction?)","c":"97c989e51856","s":"2026-12-31T20:24Z"}
+{"k":"MNK_Reborn","c":"1c893379855c","t":"7198d42a7793","x":"Defines the Reborn PvE rotation of the Monk: its options, countdown, abilities and GCDs, with the rules for Perfect Balance, the Blitz and Riddle of Fire.","why":"Text describes one rule of a partial file, not the class, MNK_Reborn.cs:6","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"MNK_Reborn.AttackAbility(IAction, out IAction?)","c":"69a85923a63d","s":"2026-12-31T20:24Z"}
 {"k":"MNK_Reborn.BlitzGetsRiddleOfFire","c":"23dbef11fc35","t":"dd5204d0028b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MNK_Reborn.BurstMedicineWindow","c":"dde3a34b1d8d","t":"0315393de9be","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MNK_Reborn.ChakraIntoArea(IBaseAction, out IAction?)","c":"ce13798055c1","t":"667ba3f8d824","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"MNK_Reborn.CoerlForm(out IAction?)","c":"1c0dc87dcdfd","x":"Coeurl weaponskill: Rockbreaker where its target count is met and the single hits do not deal more by the tooltips; else Pouncing Coeurl, Demolish or Snap Punch, whichever Coeurl's Fury and level allow. If no single hit can go, Rockbreaker after all.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"MNK_Reborn.CoeurlSinglesBeatArea","c":"71a1710163a6","t":"851954ffa845","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MNK_Reborn.CountDownAction(float)","c":"598b675b60b6","x":"Returns the countdown action: Thunderclap from beyond melee range right before the pull, True North, a chakra meditation until 5 chakra are open, then Form Shift if AutoFormShift is on; otherwise the base choice. remainTime is in seconds.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"MNK_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"53219922fc44","s":"2026-12-31T20:24Z"}
+{"k":"MNK_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"c11db3ff0284","s":"2026-12-31T20:24Z"}
+{"k":"MNK_Reborn.EmergencyAbility(IAction, out IAction?)","c":"83b0c7f1f456","s":"2026-12-31T20:24Z"}
 {"k":"MNK_Reborn.FormForTheReturn(out IAction?)","c":"ecf3537d3fb5","t":"2f09e20ed054","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MNK_Reborn.FormHit(IBaseAction, bool, bool, out float)","c":"e5fd663fe945","t":"79180d100a0d","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"MNK_Reborn.GeneralAbility(IAction, out IAction?)","c":"0c5bf078370c","s":"2026-12-31T20:24Z"}
+{"k":"MNK_Reborn.GeneralGCD(out IAction?)","c":"483d9874bc0f","s":"2026-12-31T20:24Z"}
+{"k":"MNK_Reborn.HealAreaAbility(IAction, out IAction?)","c":"59ed4d374308","s":"2026-12-31T20:24Z"}
+{"k":"MNK_Reborn.HealSingleAbility(IAction, out IAction?)","c":"77ae3e509806","s":"2026-12-31T20:24Z"}
+{"k":"MNK_Reborn.IsLastGCDOpo","c":"02c8c9b22900","s":"2026-12-31T18:00Z"}
+{"k":"MNK_Reborn.MasterfulBlitzUse","c":"95f97dfb884b","s":"2026-12-31T18:00Z"}
+{"k":"MNK_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"14c2cb976e66","s":"2026-12-31T20:24Z"}
 {"k":"MNK_Reborn.OpoOpoForm(out IAction?)","c":"2711b45190fd","t":"d3f413154540","x":"Picks the opo-opo weaponskill without asking the combo: Arm of the Destroyer unless the single-target ones beat it, else Leaping Opo, Dragon Kick or Bootshine, and Arm of the Destroyer again when none of them can go.","why":"Text is a fragment of a quote and says nothing the code does, MNK_Reborn.cs:328-354","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MNK_Reborn.OpoOpoSinglesBeatArea","c":"47deb58f3965","t":"bb1ba896e94a","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"MNK_Reborn.RaptorForm(out IAction?)","c":"3ce3006578f9","x":"Raptor weaponskill: Four-point Fury where its target count is met and the single hits do not deal more by the tooltips; else Rising Raptor, Twin Snakes or True Strike, whichever Raptor's Fury and level allow. If no single hit can go, Four-point Fury after all.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"MNK_Reborn.RaptorSinglesBeatArea","c":"44b0cbcb1407","t":"3579554072b7","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"MNK_Reborn.RiddleOfFireFirst","c":"a2e2adc2e493","s":"2026-12-31T18:00Z"}
 {"k":"MNK_Reborn.SinglesBeat(IBaseAction, IBaseAction, IBaseAction, int, EnemyPositional, EnemyPositional)","c":"473e46f27e1d","t":"b7ea888ebb48","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MNK_Reborn.SpendChakra(out IAction?)","c":"defbf6981cd3","t":"551e208164f3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MNK_Reborn.TakeIfWeaker(IAction?, bool, ref IAction?, ref float)","c":"d0e7c602f5cb","t":"23727bef4b7c","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MNK_Reborn.WeakestSolarStep(out IAction?)","c":"c4f6051884d0","t":"2bf2c1ce625c","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MonkRotation","c":"e1effbcca770","t":"96e21a7730a2","x":"Provides the Monk base for rotations: gauge values, statuses, replaced-action checks and the settings of its PvE and PvP actions.","why":"Text describes only the PvP partial, not the class, MonkRotation.cs:5","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"MonkRotation.BeastChakra1","c":"92154906f578","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.BeastChakra2","c":"7f8096ce9da6","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.BeastChakra3","c":"923275ada6cc","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.BeastChakrasAllDifferent()","c":"b5cb1c001729","t":"dbd2029d96de","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MonkRotation.BeastChakrasAllNot(BeastChakra)","c":"d7619726f3da","t":"d811cabc05b4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MonkRotation.BeastChakrasAllSame()","c":"0fde6a19f49d","t":"df98464fe2b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MonkRotation.BeastChakrasContains(BeastChakra)","c":"47a8ae24cb8e","t":"fc704a9e9bda","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MonkRotation.CelestialRevolutionPvEReady","c":"b9fe2ea76d7a","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.Chakra","c":"3f6127fa8ea5","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.CoeurlFury","c":"cdebb546d478","t":"f5708e4469a7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MonkRotation.CoeurlUnlocked","c":"7ae7f945ab9f","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.DisplayBaseStatus()","c":"bc92ed0770bf","x":"Draws the Monk's debug lines: beast chakras, Nadi, Fury stacks, chakra count and which Masterful Blitz action is ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"MonkRotation.ElixirBurstPvEReady","c":"d3cf34d11816","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ElixirFieldPvEReady","c":"5fad6c1e6e0e","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.FiresReplyOnPressurePoint(out IAction?)","c":"aa37401f675a","t":"4f9d838e943d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MonkRotation.FiresReplyPays(out IAction?)","c":"86492389c81a","t":"fc85354909ce","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MonkRotation.FlintStrikePvEReady","c":"0be2f357b289","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.HasBrotherhood","c":"dde1d31a4c66","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.HasFiresRumination","c":"e5960d01d82c","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.HasFormlessFist","c":"d534efb2e836","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.HasLunar","c":"43da35fd4d50","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.HasPerfectBalance","c":"ba2b93f782ae","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.HasRiddleOfFire","c":"c831802c427d","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.HasSolar","c":"16afba35152a","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.HasWindsRumination","c":"85cd4c60dbb6","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.InBrotherhood","c":"73f0d55fb263","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.InCoeurlForm","c":"33c2675807b9","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.InOpoopoForm","c":"52df27455d82","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.InRaptorForm","c":"f74662c6d75d","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.MedicineType","c":"06bbc22a714f","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyArmOfTheDestroyerPvE(ref ActionSetting)","c":"73d397e2d860","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyBootshinePvE(ref ActionSetting)","c":"08814f79049b","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyBrotherhoodPvE(ref ActionSetting)","c":"441418276537","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyCelestialRevolutionPvE(ref ActionSetting)","c":"9e4db3059d64","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyDemolishPvE(ref ActionSetting)","c":"174869eec511","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyDemolishPvP(ref ActionSetting)","c":"af83731896d0","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyDragonKickPvE(ref ActionSetting)","c":"cc5f4476430a","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyDragonKickPvP(ref ActionSetting)","c":"7d36db2a00b2","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyEarthsReplyPvE(ref ActionSetting)","c":"8c500f462faa","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyEarthsReplyPvP(ref ActionSetting)","c":"29dc1c09c07b","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyElixirBurstPvE(ref ActionSetting)","c":"6b0699c999dd","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyElixirFieldPvE(ref ActionSetting)","c":"ce9d17c6040a","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyEnlightenedMeditationPvE(ref ActionSetting)","c":"30cfe3a9d82f","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyEnlightenmentPvE(ref ActionSetting)","c":"238b8e816475","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyFiresReplyPvE(ref ActionSetting)","c":"7b1f284c4242","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyFiresReplyPvP(ref ActionSetting)","c":"1cdc754c658c","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyFlintStrikePvE(ref ActionSetting)","c":"ba9f8c66f175","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyForbiddenMeditationPvE(ref ActionSetting)","c":"aef494742aa9","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyFormShiftPvE(ref ActionSetting)","c":"9827841db1a0","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyFourpointFuryPvE(ref ActionSetting)","c":"4d077ae11a1a","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyHowlingFistPvE(ref ActionSetting)","c":"7b0632a235dd","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyInspiritedMeditationPvE(ref ActionSetting)","c":"d8c5600ca6c7","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyLeapingOpoPvE(ref ActionSetting)","c":"ad8131e37f9a","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyLeapingOpoPvP(ref ActionSetting)","c":"93f3cbf17c34","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyMantraPvE(ref ActionSetting)","c":"ec7c28523f08","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyMasterfulBlitzPvE(ref ActionSetting)","c":"1d3fb64d1905","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyPerfectBalancePvE(ref ActionSetting)","c":"a505400ba33e","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyPhantomRushPvE(ref ActionSetting)","c":"440e5f00a3c3","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyPhantomRushPvP(ref ActionSetting)","c":"fc2ef079d847","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyPouncingCoeurlPvE(ref ActionSetting)","c":"0b4f70e04cfd","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyPouncingCoeurlPvP(ref ActionSetting)","c":"b3d44f5e3c43","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyRiddleOfEarthPvE(ref ActionSetting)","c":"e378b9f137f2","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyRiddleOfEarthPvP(ref ActionSetting)","c":"3495edca4561","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyRiddleOfFirePvE(ref ActionSetting)","c":"42b7a341bbee","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyRiddleOfWindPvE(ref ActionSetting)","c":"187f95696e0e","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyRisingPhoenixPvE(ref ActionSetting)","c":"c4eec0231d89","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyRisingPhoenixPvP(ref ActionSetting)","c":"6c29ee88a231","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyRisingRaptorPvE(ref ActionSetting)","c":"45b6351cc4fe","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyRisingRaptorPvP(ref ActionSetting)","c":"b8d91998a052","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyRockbreakerPvE(ref ActionSetting)","c":"8df23e055e64","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyShadowOfTheDestroyerPvE(ref ActionSetting)","c":"806793815998","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.ModifySixsidedStarPvE(ref ActionSetting)","c":"1082cce11ea7","t":"dea592fecd13","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MonkRotation.ModifySnapPunchPvE(ref ActionSetting)","c":"9e42d84833fc","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifySteelPeakPvE(ref ActionSetting)","c":"e07c013800cc","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifySteeledMeditationPvE(ref ActionSetting)","c":"80e76f728396","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyTheForbiddenChakraPvE(ref ActionSetting)","c":"b322bcb9a8b6","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyThunderclapPvE(ref ActionSetting)","c":"972be27ba87f","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyThunderclapPvP(ref ActionSetting)","c":"039ca6191a8d","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyTornadoKickPvE(ref ActionSetting)","c":"704548791d64","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyTrueStrikePvE(ref ActionSetting)","c":"89b23f7d4ff0","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyTwinSnakesPvE(ref ActionSetting)","c":"7fbe89e4385e","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyTwinSnakesPvP(ref ActionSetting)","c":"e6c4abc00001","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyWindsReplyPvE(ref ActionSetting)","c":"35af5bd599ee","s":"2026-12-31T18:00Z"}
+{"k":"MonkRotation.ModifyWindsReplyPvP(ref ActionSetting)","c":"b4d09b8e9732","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.NoNadi","c":"5667c105f89b","t":"cdb4ee2aea69","x":"True while neither the Lunar nor the Solar Nadi is open.","why":"Text is empty; code MonkRotation.cs:44","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MonkRotation.OpoOpoFury","c":"7996fca661c1","t":"23d979536d63","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MonkRotation.OpoOpoUnlocked","c":"15071c36786e","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.PerfectBalanceMaxStacks","c":"b2cd8e1c79dc","t":"6eb3aa721e10","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MonkRotation.PhantomRushPvEReady","c":"d1e4bb08dac8","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.RaptorFury","c":"084804ff22c4","t":"c0079e8e22ca","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MonkRotation.RaptorUnlocked","c":"25490b5985c1","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.RiddleOfFireDueWithinPerfectBalance","c":"439b20fb2280","t":"6db47b2c3b20","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MonkRotation.RisingPhoenixPays(IAction, out IAction?)","c":"535efd0c70eb","t":"de3a44472ada","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"MonkRotation.RisingPhoenixPvEReady","c":"12191a0ea45e","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.ThunderclapShields(out IAction?)","c":"3517a17cbeb5","t":"8cf6d463b0af","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MonkRotation.TornadoKickPvEReady","c":"ba728bc1908b","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.WindsReplyPays(out IAction?)","c":"460974dc1d9a","t":"0a55a5687ef5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}

@@ -325,6 +325,7 @@ public static class SleepInterruptWatch
 	/// refutes and saves a stored lock that said the sleep would not land. Called by the effect handler for every set
 	/// of Sleep or Repose, on the game thread.
 	/// </summary>
+	/// <param name="targets">Its targets.</param>
 	internal static void CountApplications(IReadOnlyList<Observation> targets)
 	{
 		for (var i = 0; i < targets.Count; i++)
@@ -379,6 +380,7 @@ public static class SleepInterruptWatch
 	/// enemy and even if sleeps failed on it; or, from an enemy in the fight, a cast marked interruptible, a
 	/// single-target cast a sleep stopped before, or one known to harm beyond the hit. Remaining time is not checked.
 	/// </summary>
+	/// <param name="enemy">The enemy.</param>
 	public static bool IsCastWorthStopping(IBattleChara enemy)
 	{
 		return enemy != null && enemy.IsCasting && enemy.CastActionId != 0
@@ -529,6 +531,8 @@ public static class SleepInterruptWatch
 	/// version on each taken-over lock the current aim tries, saving the marks. Does nothing for other actions. Called
 	/// from BaseAction.Use.
 	/// </summary>
+	/// <param name="actionId">The action pressed.</param>
+	/// <param name="castTime">Its cast time at the press, zero when instant.</param>
 	internal static void RecordPress(uint actionId, float castTime)
 	{
 		if (!IsSleepAction(actionId))

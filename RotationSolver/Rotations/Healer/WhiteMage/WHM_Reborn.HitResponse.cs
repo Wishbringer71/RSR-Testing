@@ -103,8 +103,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	private bool _secondPressWaits;
 
-	// The time until a Holy begun with the next GCD has its stun on the enemies: the GCD, the cast, and the delay the
-	// session has measured between the hit and the stun.
+	// The time until a Holy begun with the next GCD has its stun on the enemies: the GCD, the cast, and the delay between
+	// the hit and the stun - as this session measured it, before its first stun the one known from recordings.
 	private static float HolyStunLandsIn(IBaseAction holy) => holy.Info.NeededStatusMargin + StunWatch.LandingDelay(holy.ID);
 
 	// Asked every frame; the trace gets a line when a hold begins, when it ends and why, and when something other than the

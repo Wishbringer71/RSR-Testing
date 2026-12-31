@@ -29,6 +29,11 @@ internal sealed class CrucibleCampWindow : RecommendationWindow
 			&& (BeastmasterRotation.CrucibleCampOpen || !BeastmasterRotation.CrucibleFeedTarget.IsEmpty);
 	}
 
+	/// <summary>
+	/// Draws the campsite window. While a familiar is being fed it shows only whom the feed is meant for. Otherwise it
+	/// shows what is selected to rest and why and, if there is a recommendation for the final fight, each familiar with
+	/// its share and reason, the outcome and a button that requests the selection.
+	/// </summary>
 	protected override void DrawContent()
 	{
 		if (!BeastmasterRotation.CrucibleFeedTarget.IsEmpty)

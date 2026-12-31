@@ -2,6 +2,11 @@ namespace RotationSolver.Rotations.Limited.BlueMage;
 
 public sealed partial class BLU_Reborn
 {
+	/// <summary>
+	/// First group of the damage GCDs: Sharpened Knife after Perpetual Ray's stun, Divine Cataract as tank, Deep Clean,
+	/// Peat Pelt where it opens a Deep Clean, Gobskin and Chirp, low-chance spells if allowed, debuffs on the enemy.
+	/// When a planned Moon Flute is due, the spells that boost its first hit go before it. Ultravibration comes last.
+	/// </summary>
 	private bool UseUtilityAndDebuffs(out IAction? act)
 	{
 		// Perpetual Ray's stun lasts 1 s: the Knife goes before anything else (concept 01, "Perpetueller Strahl", A1511).
@@ -92,6 +97,11 @@ public sealed partial class BLU_Reborn
 		return false;
 	}
 
+	/// <summary>
+	/// Second group: spells with a recast or a short status. Conviction Marcato comes first because Winged Redemption
+	/// lapses soonest; Triple Trident and Matra Magic get their boosts a GCD or two ahead. Spells worth more under a
+	/// planned Moon Flute wait for it, and those sharing a recast with a defence go only where that may be spent.
+	/// </summary>
 	private bool SpendCooldowns(out IAction? act)
 	{
 		// The fourth Winged Reprobation grants Winged Redemption for 10 s, which lifts Conviction Marcato from 220 to 440;
@@ -193,6 +203,12 @@ public sealed partial class BLU_Reborn
 		return false;
 	}
 
+	/// <summary>
+	/// Third group: spells that pay only in a given state. Self-buffs with enemies near, fixed, percentage or raised
+	/// damage where it beats the filler, combo and stun follow-ups, a stun only when Sharpened Knife can follow in
+	/// place, Goblin Punch from the front, MP spells when MP runs short. Wild Rage needs its option and never goes as
+	/// tank, healer or before a hit.
+	/// </summary>
 	private bool UseSituational(out IAction? act)
 	{
 		if (NumberOfHostilesInMaxRange > 0 && IceSpikesPvE.CanUse(out act))
@@ -308,6 +324,11 @@ public sealed partial class BLU_Reborn
 		return false;
 	}
 
+	/// <summary>
+	/// Last group: fillers. Devour, Magic Hammer, Candy Cane, Choco Meteor with a chocobo out, and the Ram's Voice
+	/// where Ultravibration can kill the frozen come first, then the spell with the most potency over time, then Sonic
+	/// Boom, Water Cannon, Goblin Punch without its condition and Flying Sardine.
+	/// </summary>
 	private bool UseFiller(out IAction? act)
 	{
 		if (DevourPvE.CanUse(out act))

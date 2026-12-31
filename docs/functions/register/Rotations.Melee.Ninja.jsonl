@@ -1,61 +1,248 @@
+{"k":"BeirutaNIN","c":"a986fd286982","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaNIN.ActionExecutor","c":"ad00df241348","x":"Signature of a step that tries to pick an action: true with the action, false with null. Used by the ninjutsu table and the AoE or single-target chooser.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.AttackAbility(IAction, out IAction?)","c":"c3cd2fbd582f","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaNIN.BurstActionIsCoolingDown","c":"eea76a24bdcc","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.BurstActionRecastRemain","c":"c47f69075853","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaNIN.BurstBuffOpenTiming","c":"a14935c969a7","x":"Returns the seconds of combat before Kunai's Bane or Trick Attack may be used, by the chosen opener; the ranged Raiton or Katon fallback waits for the same time.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.BurstTimingOption","c":"36b14e1f2bbe","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.C(ActionID)","c":"aca1a4c53864","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.CanLateWeave","c":"660c7667462e","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaNIN.CanQueueDoton","c":"e5821b6ef985","x":"True when a new Doton makes sense: none is running or was just cast, the player stands still, Jin can be used and Ten Chi Jin does not return within 6 seconds. Does not count enemies.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.CanQueueFuma","c":"f47d60c7ba38","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.CanQueueHuton","c":"c7558e4b6def","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.CanQueueKaton","c":"8c0d7bca6497","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.CanQueueRaiton","c":"889875cc4dc4","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaNIN.CanQueueSuiton","c":"d866d5fd295c","x":"True when Suiton is learnt, enabled and its mudra quest done, and the burst action it prepares is enabled: Kunai's Bane, or Trick Attack below that level. Does not check charges.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.ChoiceNinjutsu(out IAction?)","c":"0b8d13c24a4e","x":"Chooses which ninjutsu to queue: Kassatsu upgrades first, then burst preparation, the out-of-range fallback and burst or charge-cap damage. Always returns false with a null action; its result is the queue entry.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.ClearNinjutsu()","c":"b3c9c840496e","x":"Empties the ninjutsu queue and remembers the cleared entry for the status display.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.CountDownAction(float)","c":"2a63d81e7b0f","x":"Prepares Suiton during the countdown from the configured second and holds the finished cast until the pull. Between that second and 6 s it uses Hide to restore mudra charges; above 6 s it clears the queued ninjutsu.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.DisplayRotationStatus()","c":"990004f4201b","x":"Draws the status tab: queued and last cleared ninjutsu, burst and Kassatsu timing, mudra charges, which AoE counts reach 3 and the queueing conditions.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.DoDoton(out IAction?)","c":"ea9e5f599931","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.DoFumaShuriken(out IAction?)","c":"0637cd99d6e4","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.DoGokaMekkyaku(out IAction?)","c":"45e9444e81df","x":"Carries out a queued Goka Mekkyaku one press at a time, read from what the Ninjutsu button shows: Chi, Ten, then the Ninjutsu. Drops the aim when the mudras failed into Rabbit Medium. Not begun while Trick Attack is ready or back before Kassatsu runs out, except in Kassatsu's last two GCDs.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaNIN.DoHuton(out IAction?)","c":"f5c45b056f2b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.DoHyoshoRanryu(out IAction?)","c":"2570496408fb","x":"Carries out a queued Hyosho Ranryu one press at a time, read from what the Ninjutsu button shows: Chi, Jin, then the Ninjutsu. Drops the aim when the mudras failed into Rabbit Medium. Not begun while Trick Attack is ready or back before Kassatsu runs out, except in Kassatsu's last two GCDs.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaNIN.DoHyoton(out IAction?)","c":"46280088739c","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.DoKaton(out IAction?)","c":"52ef62fe5a4b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.DoRabbitMedium(out IAction?)","c":"54e2ec94d5c6","x":"Clears up after a failed mudra: while the Ninjutsu button shows Rabbit Medium it uses that, and if it cannot be used drops the queued Ninjutsu so that a new one can be chosen. False in every other state.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaNIN.DoRaiton(out IAction?)","c":"8dc5308921c1","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.DoSuiton(out IAction?)","c":"3863a0698e61","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.DoTenChiJin(out IAction?)","c":"44daeaf06bfc","x":"Gives the next of the three steps under Ten Chi Jin, read from what the mudra buttons show. With 3 or more enemies around: Fuma Shuriken by Jin, Katon, Doton; otherwise Fuma Shuriken by Ten, Raiton, Suiton. Never repeats the step just used, and gives no Doton while the player's own is on the ground. False without the status.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"BeirutaNIN.DotonDef","c":"e80bacbcafbc","x":"Recipe for Doton: Ten, Jin, Chi, then the cast without a check for enemy count. Built anew on every read.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.EmergencyAbility(IAction, out IAction?)","c":"488df6c42c0b","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaNIN.EnoughAndEnabled(IBaseAction)","c":"d8ba40961867","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.EnoughWeaveTime","c":"e43edf17e27b","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaNIN.ExecuteStandardQueuedNinjutsu(NinjutsuExecutionDef, out IAction?)","c":"e70f4ee8a249","x":"Picks the next mudra or the final cast of the recipe if it is the queued ninjutsu, judged by what the mudras form so far. False when another is queued or Kassatsu is being kept for the burst; a failed ninjutsu (Rabbit Medium) clears the queue.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.FumaDef","c":"948b17925cbf","x":"Recipe for Fuma Shuriken: Ten, then the cast. Built anew on every read.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.GeneralGCD(out IAction?)","c":"8b3bc1e7b4bd","s":"2026-12-31T20:24Z"}
 {"k":"BeirutaNIN.GetSelfAoeCount(IBaseAction)","c":"f8cf08d4ec64","x":"Returns the number of enemies within the action's effect radius around the player, using its range when it has no effect radius.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.GetTargetAoeCount(IBaseAction)","c":"14714a215e0c","x":"Returns the most enemies one use of the action could hit, trying every visible enemy in range as the centre and counting those whose hitbox its effect radius reaches. 0 when there is none; costs a pairwise pass over all enemies.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.HasMeisui","c":"27033ca90494","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.HasRaijuExactly3","c":"513889190890","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.HasRaijuLessThan3","c":"6f4594392043","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaNIN.HutonDef","c":"1245bd9543fa","x":"Recipe for Huton: Chi, Jin, Ten, then the cast without a check for enemy count. Built anew on every read.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.HyotonDef","c":"ec76f64a5588","x":"Recipe for Hyoton: Chi, Jin, then the cast. Nothing in this rotation queues Hyoton, so it never runs.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.InBurstPhase","c":"25bf2b9e81ca","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.IsCurrentNinjutsu(ActionID)","c":"75d092fe4a91","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.IsSelfAoe3Plus(IBaseAction)","c":"432f7a80adf8","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.IsSelfAoe3PlusForTcj()","c":"9f4b6c660240","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.IsTargetAoe3Plus(IBaseAction)","c":"e1144a94a2e9","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.IsTargetAoeAtLeast(IBaseAction, int)","c":"3d26ea2fc8c6","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.KassatsuExpiringSoon","c":"95a9d99ff29c","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaNIN.KatonDef","c":"ac37a1ba31b6","x":"Recipe for Katon: Chi, Ten, then the cast without a check for enemy count. Built anew on every read.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.KeepKassatsuinBurst","c":"fe2ec46ffd8e","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.LateWeaveWindow","c":"b450f882d101","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.MoveForwardGCD(out IAction?)","c":"b64477cdf135","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaNIN.NINPotionPreset","c":"de8da7b5160d","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaNIN.NinjutsuExecutionDef","c":"1e24d4e4d355","x":"Recipe for one ninjutsu: the queued action it answers, the check that the mudras already form it, its final cast and the mudra steps leading there. Read by ExecuteStandardQueuedNinjutsu.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.NinjutsuExecutionDef.NinjutsuExecutionDef(IBaseAction, Func<bool>, ActionExecutor, StepDef[])","c":"3025d4242177","x":"Stores the parts of a ninjutsu recipe. Steps are tried in the given order and the first whose condition holds is pressed.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.NinkiSpenderAoeThreshold","c":"7f0d0e7f9f18","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.NoActiveNinjutsu","c":"292ffb088180","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.Q(IBaseAction)","c":"12b9d99ec186","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaNIN.QueueStandardDamageNinjutsu(bool, bool)","c":"70c45a113fa8","x":"Queues a damage ninjutsu: Doton or Katon for groups, else Raiton, or Fuma Shuriken when Raiton is not learnt or 3 Raiju stacks are up. Queues nothing if a group is near but neither AoE option is possible, or while Suiton or Huton is due.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.RabbitMediumCurrent","c":"128db94a561d","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaNIN.RaidBuffOpenTiming","c":"52ab6a22e3ec","x":"Returns the seconds of combat before Dokumori or Mug may be used, by the chosen opener.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.RaitonDef","c":"b5c5f16d47ab","x":"Recipe for Raiton: Ten, Chi, then the cast. Built anew on every read.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.ReadyChiAoe(IBaseAction)","c":"8fad5a6b4fa7","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.ReadyTen(IBaseAction)","c":"7f9d791b0f06","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaNIN.RefreshNinjutsuChoice()","c":"7b06d4e6bd84","x":"Updates the queued ninjutsu: chooses one in combat with an enemy in maximum range, and clears the queue out of combat.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.S(out IAction?, IBaseAction)","c":"c477be1d96cd","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.SA(out IAction?, IBaseAction)","c":"4ddfa081dbf5","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.SU(out IAction?, IBaseAction)","c":"07bff0ba074f","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaNIN.SetNinjutsu(IBaseAction)","c":"d74cf2681918","x":"Queues the ninjutsu to execute next. Does nothing when a failed mudra sequence (Rabbit Medium) is showing or the last action was a mudra or a Ten Chi Jin shuriken with something already queued.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.ShouldClearQueuedNinjutsu()","c":"d41e6ce24aa7","x":"True when the queued ninjutsu is outdated: a ninjutsu was just cast, Shadow Walker or Kassatsu changed, or its reason or enemy count no longer holds. Those last checks are skipped while mudras are being pressed.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.ShouldQueueBurstPrepSuitonOrHuton","c":"6b020f64927d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.ShouldSpendDamageMudraNow","c":"0e66b7faa31a","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.ShouldUseAoeNinkiSpender()","c":"f516870a5b90","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaNIN.ShouldUseDisengageNinjutsuFallback","c":"2995f640f5ce","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaNIN.ShouldUsePotionNow()","c":"216196fd3f94","x":"True when the burst potion fits: potions enabled, in combat, Shadow Walker up, and the buff of the chosen preset ready within 5 seconds: Dokumori or Kunai's Bane. Below either's level both presets go by Mug.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.StepDef","c":"de0166dbd708","x":"One mudra step of a ninjutsu: the state in which it is due and the mudra to press then. Held in NinjutsuExecutionDef.Steps.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.StepDef.StepDef(Func<bool>, ActionExecutor)","c":"3ba0fe072d67","x":"Stores the condition under which the step is due and the executor that presses its mudra.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.SuitonDef","c":"ce714b59e6be","x":"Recipe for Suiton: Ten, Chi, Jin, then the cast. Built anew on every read.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.TryQueueBurstPrepSuitonOrHuton(bool)","c":"355f56488e12","x":"Queues Huton (with hutonAoe) or Suiton to open Kunai's Bane or Trick Attack, when that preparation is due and a mudra charge is left. Returns whether one was queued; it presses nothing.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaNIN.TryQueueDisengageFallbackNinjutsu(bool)","c":"6da58b085875","x":"Queues Katon or Raiton while the target is beyond the configured distance, with burst on, after the opening and without Kassatsu, Ten Chi Jin or pending burst preparation. Returns whether one was queued.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaNIN.TryUseAoeOrSingleTarget(bool, ActionExecutor, ActionExecutor, ActionExecutor, ActionExecutor, out IAction?)","c":"16a644526118","x":"Asks two choices in order, the pack pair when the flag is set, otherwise the single-target pair, and gives the first that can go. It never falls from one pair to the other, so with the flag set nothing of the single-target pair is asked.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaNIN.TryUseBurstBuff(out IAction?)","c":"cca95d9f3485","x":"Uses Kunai's Bane, or Trick Attack before it is learned, once the fight is as old as the opener setting asks and, if the option is on, in the late weave. If it cannot go, Meisui follows while Trick Attack is more than 19 s away and Ten Chi Jin is on cooldown.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaNIN.TryUseNinkiSpender(out IAction?)","c":"c4576dab378e","x":"Spends Ninki on the form for the number of enemies: Deathfrog Medium, then Hellfrog Medium when enough stand together, otherwise Zesho Meppo, then Bhavacakra. When to spend is the caller's decision; only the choice of the spender is made here.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaNIN.TryUseRaidBuff(out IAction?)","c":"de8d323cba27","x":"Uses Dokumori, or Mug before it is learned, once auto-burst is on and the fight is as old as the opener setting asks: 4 s for the standard openers, 6 s for the alignment, 0 for the UMAD opener. False before that.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"NIN_DefaultPvP","c":"66d2f3402741","s":"2026-12-31T18:00Z"}
+{"k":"NIN_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"53acf1f1d7ec","s":"2026-12-31T20:24Z"}
+{"k":"NIN_DefaultPvP.DefenseSingleAbility(IAction, out IAction?)","c":"53c6b99c27f0","s":"2026-12-31T20:24Z"}
+{"k":"NIN_DefaultPvP.EmergencyAbility(IAction, out IAction?)","c":"2d191413e52d","s":"2026-12-31T20:24Z"}
+{"k":"NIN_DefaultPvP.GeneralGCD(out IAction?)","c":"d64f0a3a252d","s":"2026-12-31T20:24Z"}
+{"k":"NIN_Reborn","c":"a2aa2dcb75a3","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.AttackAbility(IAction, out IAction?)","c":"17e6db2c7d65","t":"5d148d9adb4e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.BurstMedicineWindow","c":"af38b105d498","t":"1488b299c9d4","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
+{"k":"NIN_Reborn.CanPrepare(IBaseAction)","c":"95f6ecaaa5dd","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.ChoiceNinjutsu()","c":"fad1cb25c210","t":"65c7b8f0caa0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.ClearNinjutsu()","c":"00cb56dd6992","t":"ca0811ca6759","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.CountDownAction(float)","c":"e97d010b2b4c","t":"64f35c3d0290","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.DisplayRotationStatus()","c":"0bd86e243f8b","x":"Draws the ninjutsu state for the diagnostics display: the aim cleared last, the current aim and the action the Ninjutsu button shows now.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"NIN_Reborn.DoDoton(out IAction?)","c":"f3815e64ce24","x":"Carries out a queued Doton one press at a time, read from what the Ninjutsu button shows: Ten, Jin, Chi, then the Ninjutsu. Drops the aim when the mudras failed into Rabbit Medium. Not begun while Kassatsu is kept for the Trick Attack window.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"NIN_Reborn.DoFumaShuriken(out IAction?)","c":"236746d52097","x":"Carries out a queued Fuma Shuriken one press at a time, read from what the Ninjutsu button shows: Ten, then the Ninjutsu. Drops the aim when the mudras failed into Rabbit Medium. Not begun while Kassatsu is kept for the Trick Attack window.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"NIN_Reborn.DoGokaMekkyaku(out IAction?)","c":"3f715dfe060f","x":"Carries out a queued Goka Mekkyaku, the pack's Ninjutsu under Kassatsu, one press at a time from what the Ninjutsu button shows: Chi, Ten, then the Ninjutsu. Drops the aim when the mudras failed into Rabbit Medium. Not begun while Trick Attack comes back before Kassatsu runs out, except in Kassatsu's last two GCDs.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"NIN_Reborn.DoHuton(out IAction?)","c":"4b62ac6f4800","x":"Carries out a queued Huton one press at a time, read from what the Ninjutsu button shows: Chi, Jin, Ten, then the Ninjutsu. Drops the aim when the mudras failed into Rabbit Medium. Unlike the damage Ninjutsu it is not held back for Kassatsu.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"NIN_Reborn.DoHyoshoRanryu(out IAction?)","c":"70366bdbfafb","x":"Carries out a queued Hyosho Ranryu under Kassatsu one press at a time, read from what the Ninjutsu button shows: Chi, Jin, then the Ninjutsu. Drops the aim when the mudras failed into Rabbit Medium. Not begun while Trick Attack comes back before Kassatsu runs out, except in Kassatsu's last two GCDs.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"NIN_Reborn.DoHyoton(out IAction?)","c":"b24da29b9520","x":"Carries out a queued Hyoton one press at a time, read from what the Ninjutsu button shows: Chi, Jin, then the Ninjutsu. Drops the aim when the mudras failed into Rabbit Medium. Not begun while Kassatsu is kept for the Trick Attack window.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"NIN_Reborn.DoKaton(out IAction?)","c":"b2db06447fd0","x":"Carries out a queued Katon one press at a time, read from what the Ninjutsu button shows: Chi, Ten, then the Ninjutsu. Drops the aim when the mudras failed into Rabbit Medium. Not begun while Kassatsu is kept for the Trick Attack window.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"NIN_Reborn.DoRabbitMedium(out IAction?)","c":"c09098d694a5","x":"Clears up after a failed mudra: while the Ninjutsu button shows Rabbit Medium it uses that, and if it cannot be used drops the queued Ninjutsu so that a new one can be chosen. False in every other state.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"NIN_Reborn.DoRaiton(out IAction?)","c":"2a0b165535f5","x":"Carries out a queued Raiton one press at a time, read from what the Ninjutsu button shows: Ten, Chi, then the Ninjutsu. Drops the aim when the mudras failed into Rabbit Medium. Not begun while Kassatsu is kept for the Trick Attack window.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"NIN_Reborn.DoSuiton(out IAction?)","c":"c8b9a094581c","x":"Carries out a queued Suiton one press at a time, read from what the Ninjutsu button shows: Ten, Chi, Jin, then the Ninjutsu. Drops the aim when the mudras failed into Rabbit Medium. Unlike the damage Ninjutsu it is not held back for Kassatsu.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"NIN_Reborn.DoTenChiJin(out IAction?)","c":"e3586e62cdbd","x":"Gives the next of the three steps under Ten Chi Jin, read from what the mudra buttons show. With enough enemies for Doton and none of the player's on the ground: Fuma Shuriken by Jin, Katon, Doton; otherwise Fuma Shuriken by Ten, Raiton, Suiton. Never repeats the step just used. False without the status.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"NIN_Reborn.DotonCurrent","c":"d0143b69f347","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.EmergencyAbility(IAction, out IAction?)","c":"8cb790b72c28","t":"c73671b4bec9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NIN_Reborn.EmergencyGCD(IAction?, out IAction?)","c":"afbb893bc868","s":"2026-12-31T20:24Z"}
+{"k":"NIN_Reborn.FirstChi","c":"02f7bc58e845","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.FirstTen","c":"8550a8a54179","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.FumaShurikenCurrent","c":"702911e1bd75","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.GeneralGCD(out IAction?)","c":"582352ca8cd4","s":"2026-12-31T20:24Z"}
+{"k":"NIN_Reborn.GokaMekkyakuCurrent","c":"da79bd629002","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.HasMudraTargets(IBaseAction)","c":"87f8bd9105e5","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.HealSingleAbility(IAction, out IAction?)","c":"53371ad7a58d","s":"2026-12-31T20:24Z"}
+{"k":"NIN_Reborn.HoldAutomaticAbilities","c":"8322f994c40f","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.HoldEnhancedKassatsu","c":"db42948ae403","x":"True while an enhanced Kassatsu ninjutsu waits for Trick Attack or Kunai's Bane: no mudra under way, Kassatsu lasts at least two more GCDs and the trick comes back before Kassatsu runs out. Does not check that Kassatsu is up.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"NIN_Reborn.HutonCurrent","c":"6b2bc1e9c966","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.HyoshoRanryuCurrent","c":"767d89ef1760","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.HyotonCurrent","c":"5ce91a359c2b","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.KassatsuWindow","c":"5769a7e4805c","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.KatonCurrent","c":"c46be939bc0a","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.KeepKassatsuinBurst","c":"ad4e334f3cff","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.MoveForwardGCD(out IAction?)","c":"b64477cdf135","t":"0e10b4a007c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NIN_Reborn.NoActiveNinjutsu","c":"ca6a5c0a6095","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.OnFrameUpdate()","c":"9c2847f86ee4","x":"Keeps the ninjutsu aim current each frame: clears it when the ninjutsu went out, failed as Rabbit Medium, lost Kassatsu or combat ended, and chooses a new one with enemies in maximum range (out of combat only with CombatMudra and full mudra charges).","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"NIN_Reborn.RabbitMediumCurrent","c":"b9bf255aa2b0","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.RaitonCurrent","c":"ab8567003d3b","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.SetNinjutsu(IBaseAction)","c":"cd4f4a58b99d","x":"Sets the ninjutsu to aim for and forgets the last sent step when the aim changes; ignored for null, during Rabbit Medium and while mudras for an existing aim are already under way.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"NIN_Reborn.SuitonCurrent","c":"34e93d58decb","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.SuitonWindow","c":"47f68b0626fe","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.TrickAction","c":"f1a050d24102","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.TrickComes","c":"cd7376f1cfbf","t":"f81bc47fab5e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.TrickWaits","c":"3b5d37910a9b","t":"0fb44c384dc9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.TryUseAction(IAction)","c":"09f14dac730f","x":"Sends the action to the game; for a mudra or the aimed ninjutsu it returns false without sending while the same step is still waiting for the game's answer, and records step, time and ninjutsu stage of each successful press.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"NIN_Reborn.WaitingForActionUpdate","c":"ef65e3629c9f","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation","c":"373e90728f7e","t":"e84e42c1f183","x":"Provides the Ninja base for rotations: gauge values, mudra and replaced-action checks, area against single-target choices by potency, and the settings of its PvE and PvP actions.","why":"Text describes only the PvP partial, not the class, NinjaRotation.cs:5","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"NinjaRotation.DeathfrogMediumPvEReady","c":"24dfe80c39e5","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.DefenseAreaAbility(IAction, out IAction?)","c":"dc931b73b86c","s":"2026-12-31T20:24Z"}
+{"k":"NinjaRotation.DefenseSingleAbility(IAction, out IAction?)","c":"a5dfac795756","s":"2026-12-31T20:24Z"}
 {"k":"NinjaRotation.DisplayBaseStatus()","c":"8db9a29493d8","x":"Draws the Ninja's debug lines: Ninki, Kazematoi, burst windows, Raiju stacks and which ninjutsu and follow-up actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"NinjaRotation.DotonOutlived","c":"cbd1ea956165","t":"623fa0154ab8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.DotonPvEReady","c":"4a27ca3343ec","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.FumaShurikenPays(out IAction?)","c":"ac623378f509","t":"4fd2ffb823c0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.FumaShurikenPvEReady","c":"cd7add91c262","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.GokaMekkyakuPvEReady","c":"1c122e5286df","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.GokaOutdamagesHyosho(bool)","c":"574cdf6a6824","t":"7b96821ebd17","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.HasDoton","c":"11df31944965","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.HasHidden","c":"abe96d46beed","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.HasJin","c":"a5440d579d6f","t":"11ae026b01ea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.HasKassatsu","c":"61b8b9d2c4e6","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.HasPhantomKamaitachi","c":"093f732dbdb3","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.HasRaijuReady","c":"7d575d2be8f4","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.HasTenChiJin","c":"f5f77c1ebafd","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.HellfrogOutdamagesBhavacakra(int)","c":"9a7f9445548f","t":"7061eb3b6ee2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.HutonPvEReady","c":"5b7a045e3a80","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.HyoshoRanryuPvEReady","c":"e08c834432fa","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.HyotonPvEReady","c":"4d8a8e07f0a5","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.InMug","c":"8c08a03a4fc4","t":"71ee290e85c4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NinjaRotation.InTrickAttack","c":"b288f30e6162","t":"40d4729b0b50","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"NinjaRotation.IsBursting()","c":"bafac3dbcbb1","x":"Returns true while InTrickAttack holds, the window after Trick Attack or Kunai's Bane; read by the phantom actions as the job's burst window.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"NinjaRotation.IsExecutingMudra","c":"1e0cf9e3df49","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.IsHidden","c":"0b82116d1c3d","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.IsShadowWalking","c":"73630107f6bd","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.KatonPvEReady","c":"9774572a8c19","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.Kazematoi","c":"c0b962751b40","t":"beacd56dc708","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.MedicineType","c":"927bfaf96f84","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyAeolianEdgePvP(ref ActionSetting)","c":"6f846e75a165","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyArmorCrushPvE(ref ActionSetting)","c":"d5442f4be39e","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyAssassinatePvE(ref ActionSetting)","c":"18e47152f586","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyAssassinatePvP(ref ActionSetting)","c":"aba34e9d3313","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyBhavacakraPvE(ref ActionSetting)","c":"c2c3dc1f0b93","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyBunshinPvE(ref ActionSetting)","c":"775683742035","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyBunshinPvP(ref ActionSetting)","c":"b551577b2f24","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyChiPvE(ref ActionSetting)","c":"832d9c9b75a5","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyChiPvE_18806(ref ActionSetting)","c":"7c3fed4b01ba","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyDeathBlossomPvE(ref ActionSetting)","c":"0317bd3d661f","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyDeathfrogMediumPvE(ref ActionSetting)","c":"8aca4c8d58e7","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyDokumoriPvE(ref ActionSetting)","c":"5442d4de75ed","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyDokumoriPvP(ref ActionSetting)","c":"7d7aab375835","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyDotonPvE(ref ActionSetting)","c":"cda051eef6e6","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyDotonPvP(ref ActionSetting)","c":"09e07ed03007","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyDreamWithinADreamPvE(ref ActionSetting)","c":"b6dcf60cc7cf","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyFleetingRaijuPvE(ref ActionSetting)","c":"2d1d4affd6c7","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyFleetingRaijuPvP(ref ActionSetting)","c":"3b9c7868c7a1","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyForkedRaijuPvE(ref ActionSetting)","c":"c75d25fc0e32","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyForkedRaijuPvP(ref ActionSetting)","c":"6d071cc71e61","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyFumaShurikenPvE(ref ActionSetting)","c":"cd2b07be0b41","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyFumaShurikenPvP(ref ActionSetting)","c":"ad3d3e87fbc8","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyGokaMekkyakuPvE(ref ActionSetting)","c":"06bec52e8074","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyGokaMekkyakuPvP(ref ActionSetting)","c":"797cb6ed79f4","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyGustSlashPvE(ref ActionSetting)","c":"a659e5d3fc91","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyGustSlashPvP(ref ActionSetting)","c":"9fb6848aab65","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyHakkeMujinsatsuPvE(ref ActionSetting)","c":"d3be5d15cc12","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyHellfrogMediumPvE(ref ActionSetting)","c":"f7db3524d7da","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyHidePvE(ref ActionSetting)","c":"90d95629399f","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyHollowNozuchiPvE(ref ActionSetting)","c":"145365f67e93","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyHollowNozuchiPvP(ref ActionSetting)","c":"23ef7e034f3b","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyHutonPvE(ref ActionSetting)","c":"d6c3e156ab8f","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyHutonPvP(ref ActionSetting)","c":"a3fab7de5205","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyHyoshoRanryuPvE(ref ActionSetting)","c":"5b74024cb6d9","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyHyoshoRanryuPvP(ref ActionSetting)","c":"7d3d8941265a","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyHyotonPvE(ref ActionSetting)","c":"3cd2018d405a","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyJinPvE(ref ActionSetting)","c":"2a5fe04a23ce","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyJinPvE_18807(ref ActionSetting)","c":"718809dc1fdb","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyKassatsuPvE(ref ActionSetting)","c":"f8d760d0547c","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyKatonPvE(ref ActionSetting)","c":"116908365941","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyKunaisBanePvE(ref ActionSetting)","c":"6c97b77196c4","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyMeisuiPvE(ref ActionSetting)","c":"ffe680fc6f40","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyMeisuiPvP(ref ActionSetting)","c":"fe14d2069ea5","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyMugPvE(ref ActionSetting)","c":"67cd47287e32","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyNinjutsuPvE(ref ActionSetting)","c":"9fde4508d36a","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyPhantomKamaitachiPvE(ref ActionSetting)","c":"93a88ecf391f","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyRabbitMediumPvE(ref ActionSetting)","c":"acf472b94496","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyRaitonPvE(ref ActionSetting)","c":"7cb259e09748","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyShadeShiftPvE(ref ActionSetting)","c":"e681865fcda1","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyShukuchiPvE(ref ActionSetting)","c":"228c8c0d28f1","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyShukuchiPvP(ref ActionSetting)","c":"57a121923cc2","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifySpinningEdgePvE(ref ActionSetting)","c":"74dd174192fd","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifySpinningEdgePvP(ref ActionSetting)","c":"a77485aee5a2","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifySuitonPvE(ref ActionSetting)","c":"87b4c4f42d71","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyTenChiJinPvE(ref ActionSetting)","c":"2f0605b6429e","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyTenPvE(ref ActionSetting)","c":"10e289193330","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyTenPvE_18805(ref ActionSetting)","c":"e2415cee31da","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyTenriJindoPvE(ref ActionSetting)","c":"dc92fd85dd1c","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyThreeMudraPvP(ref ActionSetting)","c":"7fcc58ee5a03","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyThrowingDaggerPvE(ref ActionSetting)","c":"d6d7df903ff0","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyTrickAttackPvE(ref ActionSetting)","c":"9506c652c903","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyZeshoMeppoPvE(ref ActionSetting)","c":"39b0a7a90d31","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyZeshoMeppoPvP(ref ActionSetting)","c":"18f4afe63d86","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.MoveForwardAbility(IAction, out IAction?)","c":"48ea02024ef6","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.NinjaRotation()","c":"d5f77ca62d75","x":"Assigns each ninjutsu the mudra sequence that leads to it; the two Kassatsu ninjutsu use the Kassatsu versions of the mudras from the first step.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"NinjaRotation.NinjutsuPvP(out IAction?)","c":"23afc72f1561","t":"9d6988e120c6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NinjaRotation.Ninki","c":"53640756aef9","t":"d3fd020eeb80","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NinjaRotation.NoNinjutsu","c":"bba5a0f705bc","t":"913607960345","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.RabbitMediumPvEActive","c":"c0c316e84ca2","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.RaijuStacks","c":"f86538fb62c1","t":"6d2bd3644977","x":"Returns the remaining Raiju Ready stacks; 3 while the status is only just being applied.","why":"Says Delirium; it reads StatusID.RaijuReady, NinjaRotation.cs:53","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"NinjaRotation.RaitonPvEReady","c":"590614354723","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.ShadowWalkerNeeded","c":"1029e79e9270","t":"aff25a77fa29","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"NinjaRotation.SuitonPvEReady","c":"707dbe5fffe1","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.TenriJindoPvEReady","c":"10759c9fbca4","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ZeshoMeppoPvEReady","c":"718c874d1894","s":"2026-12-31T18:00Z"}

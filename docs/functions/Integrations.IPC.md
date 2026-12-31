@@ -199,7 +199,7 @@ Lists how WrathCombo's auto rotation picks a damage target, with the numbers Wra
 
 ## Wrath_IPCSubscriber.HealerRotationMode
 
-One of Manual, Highest\_Current, Lowest\_Current. (abgeleitet)
+One of Manual = 0, Highest\_Current = 1, Lowest\_Current = 2. (abgeleitet)
 
 [IPCSubscriber.cs](../../RotationSolver/Integrations/IPC/IPCSubscriber.cs)
 

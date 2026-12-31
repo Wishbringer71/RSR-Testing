@@ -1,52 +1,201 @@
+{"k":"BLM_DefaultPVP","c":"46f325fb23c5","s":"2026-12-31T18:00Z"}
+{"k":"BLM_DefaultPVP.AttackAbility(IAction, out IAction?)","c":"6f828ceeadb4","s":"2026-12-31T20:24Z"}
+{"k":"BLM_DefaultPVP.DefenseSingleAbility(IAction, out IAction?)","c":"8b4f61852701","s":"2026-12-31T20:24Z"}
+{"k":"BLM_DefaultPVP.GeneralAbility(IAction, out IAction?)","c":"97de933a3051","s":"2026-12-31T20:24Z"}
+{"k":"BLM_DefaultPVP.GeneralGCD(out IAction?)","c":"44562e75a643","s":"2026-12-31T20:24Z"}
+{"k":"BLM_Reborn","c":"2b3873b1fe3a","s":"2026-12-31T18:00Z"}
+{"k":"BLM_Reborn.AoeTargetCount","c":"acbd82ccb54e","s":"2026-12-31T18:00Z"}
+{"k":"BLM_Reborn.AttackAbility(IAction, out IAction?)","c":"575a19180071","s":"2026-12-31T20:24Z"}
 {"k":"BLM_Reborn.BurstMedicineWindow","c":"7f3240bdcf42","t":"4310ebd60055","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BLM_Reborn.CanBridgeDoubleFlareStarViaManafont","c":"b6b8c94d5381","x":"True when Manafont is ready and the current MP reach five Astral Soul stacks, so that its refill completes the Flare Star. False at the opener's Despair-before-Manafont point and once Flare Star is earned.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.CanCastMoreFireST","c":"e33b83e2593f","x":"True while the single-target fire phase still has a cast to make with the current MP: a pending Flare Star, Fire IV, Flare, Paradox or Despair, or Fire at low level.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BLM_Reborn.CanReachDoubleFlareStarPostManafont","c":"507a54424438","s":"2026-12-31T18:00Z"}
+{"k":"BLM_Reborn.CanReachFlareStarViaFireIvST","c":"233baa948645","s":"2026-12-31T18:00Z"}
 {"k":"BLM_Reborn.CanReachFlareStarViaFlareST","c":"d9b17db33de6","x":"True when Flare Star is out of reach with Fire IV alone but the MP suffice for Fire IV up to three Astral Soul stacks plus one Flare.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BLM_Reborn.CanUseFlareStar","c":"fcbe621f3176","s":"2026-12-31T18:00Z"}
 {"k":"BLM_Reborn.CountDownAction(float)","c":"25873fb367a2","x":"Returns the pre-pull action by the seconds left: burst medicine just before the opening cast, then, if the setting is on, Fire III or at low level Fire timed to land at the pull; else the base's choice.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BLM_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"a2cbba07b18f","s":"2026-12-31T20:24Z"}
+{"k":"BLM_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"f6803fba35cf","s":"2026-12-31T20:24Z"}
 {"k":"BLM_Reborn.DisplayRotationStatus()","c":"ce5cf22567c3","x":"Draws the rotation's own state as ImGui text: area target count, MP and gauge stacks, and which Flare Star, Paradox, Manafont and Transpose conditions hold.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BLM_Reborn.EmergencyAbility(IAction, out IAction?)","c":"81749133501f","s":"2026-12-31T20:24Z"}
+{"k":"BLM_Reborn.FireIvCost","c":"6942ec0463a4","s":"2026-12-31T18:00Z"}
+{"k":"BLM_Reborn.GeneralAbility(IAction, out IAction?)","c":"a11d8148ebcb","s":"2026-12-31T20:24Z"}
+{"k":"BLM_Reborn.GeneralGCD(out IAction?)","c":"2fd4f0276611","s":"2026-12-31T20:24Z"}
 {"k":"BLM_Reborn.GetAoeTargetCount(IBaseAction)","c":"b6b6172e3b20","x":"Returns the most enemies one cast of the area action could hit without pulling new ones; in manual mode counted around the current target only. With area actions limited in the settings it returns 1 or 0 for any hostile in range.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BLM_Reborn.HasPendingFlareStar","c":"b8ef1b8438ef","s":"2026-12-31T18:00Z"}
 {"k":"BLM_Reborn.IsAltFlarePreManafontDespair","c":"54bc5eff77b3","x":"True at the one point of the alternative Flare opener where Despair goes before Manafont: early in combat, Manafont ready, four Astral Soul stacks and MP for Despair but at most one full-cost Fire IV.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.IsAoeMode","c":"46ef2e7839e5","x":"True when enough enemies stand together for the area rotation: 2 or 3, depending on the spells and traits known at the current level.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.IsDowntimeReady","c":"b93f36386961","x":"True during downtime: out of combat once enough seconds have passed since the last action, in combat once no hostile has been there for a while.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.IsThunderAction(IAction)","c":"f467fd742673","x":"True when the action is any spell of the Thunder line, single-target or area, in its adjusted form.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.KeepsFirePhase","c":"959f5b486bb7","t":"c9f174cf43a8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BLM_Reborn.ManafontInPause(out IAction?)","c":"9b0e8a94b67e","t":"51ae443bf53a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BLM_Reborn.ManafontReady","c":"706097b87359","s":"2026-12-31T18:00Z"}
+{"k":"BLM_Reborn.MaxPolyglotStacks","c":"4cef378e8295","s":"2026-12-31T18:00Z"}
+{"k":"BLM_Reborn.MoveBackAbility(IAction, out IAction?)","c":"03e91f785ef4","s":"2026-12-31T20:24Z"}
+{"k":"BLM_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"67b98bcbee4d","s":"2026-12-31T20:24Z"}
 {"k":"BLM_Reborn.MpForFireIvs(int, int)","c":"b90658a49a5d","x":"Returns the MP that the given number of Fire IV casts costs in Astral Fire, with one Umbral Heart halving the cost of each cast while they last; 0 for no casts.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.NeedManafont","c":"d7cc237bd339","x":"True when Manafont is ready in Astral Fire and the MP no longer pay for the next fire spell of the current single-target or area rotation. False while a Flare Star is pending, and in the area rotation while Freeze is learned but not Flare.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.NeedsThunderRefreshSoon()","c":"10f83dded2fd","x":"True when any enemy in range that lives long enough lacks the player's Thunder effect or loses it within 3 s. False until Thunder II is learned.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.OnTerritoryChanged()","c":"6718eebe9b49","x":"Resets the no-enemies timer and the stored area target count on a zone change.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BLM_Reborn.OpenerChoice","c":"91ab5a29204b","s":"2026-12-31T18:00Z"}
+{"k":"BLM_Reborn.PolyglotSparesMovement","c":"691e33da285c","t":"1c4a6f37678d","w":"session-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.ReadyToGoIceST","c":"9a2bff3e757a","s":"2026-12-31T18:00Z"}
 {"k":"BLM_Reborn.ReadyToTransposeToFireST","c":"55541567a0fc","x":"True when the ice phase is complete and Firestarter is up, so Transpose can start the fire phase: maximum ice stacks, full MP, three Umbral Hearts if learned and no Paradox left. Single target only.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.ShouldCastAfParadox","c":"81282ca4f0fa","x":"True when Paradox in Astral Fire leaves enough MP for what is planned after it: the Fire IV casts to the next Flare Star, the Manafont bridge, Flare or Despair. False without Paradox or with Flare Star already earned.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.ShouldUseAoeThunder","c":"72da802c08a1","x":"True when enough enemies stand together for the area Thunder spell: 3 while Thunder III is the best one known, else 2.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.SpendsLastLeyLines","c":"46ef3b125b31","t":"fcf02c839a43","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BLM_Reborn.TryAoeGCD(out IAction?)","c":"4b84379cfe49","x":"Dispatches the GCD against a pack by the highest spells learned: Umbral Hearts with Flare, Flare, Freeze, Blizzard III, Fire II, each with an ice and a fire routine. Below Fire II it uses Thunder when due, leaves Astral Fire by Transpose and casts Blizzard II.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryAoeLv18FireGCD(out IAction?)","c":"9dbedb9ab214","x":"Pack GCD in Astral Fire at the levels with Fire II but without Blizzard III: Thunder when due, Fire II while MP pays for it, then Manafont if the phase needs it, else Transpose to ice.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryAoeLv18IceGCD(out IAction?)","c":"2f9d641a483a","x":"Pack GCD in Umbral Ice at the levels with Fire II but without Blizzard III: Thunder when due, Blizzard II until MP is full, then Transpose to fire. If Transpose cannot go, Blizzard II continues.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryAoeLv35FireGCD(out IAction?)","c":"c722091cd410","x":"Pack GCD in Astral Fire at the levels with Blizzard III but without Freeze: Thunder when due, Fire II while MP pays for it, Manafont if the phase needs it, then Blizzard II, which changes to ice without Transpose.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryAoeLv35IceGCD(out IAction?)","c":"e73bef2d8f0b","x":"Pack GCD in Umbral Ice at the levels with Blizzard III but without Freeze: Blizzard II up to full ice stacks, Thunder when due, Blizzard II until MP is full, then Fire II, which changes to fire without Transpose.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryAoeLv40FireGCD(out IAction?)","c":"19aebd2fff33","x":"Pack GCD in Astral Fire at the levels with Freeze but without Flare: after Thunder it leaves fire at once by Transpose, since damage at these levels comes from Freeze in ice. Only while Transpose is unavailable does it cast Fire II, or Blizzard II without the MP.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryAoeLv40IceGCD(out IAction?)","c":"ba2c2f6fa358","x":"Pack GCD in Umbral Ice at the levels with Freeze but without Flare: Thunder when due, else Freeze again and again. Transpose to fire goes only without Thunderhead while an enemy's Thunder is missing or ends within 3 s.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryAoeLv50FireGCD(out IAction?)","c":"15447b18f0e1","x":"Pack GCD in Astral Fire at the levels with Flare but without Umbral Hearts: Thunder when due, Fire II while 800 MP remain for Flare after it, then Flare, then Manafont if the phase needs it, and Transpose to ice below 800 MP.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryAoeLv50IceGCD(out IAction?)","c":"d0dd35bea34b","x":"Pack GCD in Umbral Ice at the levels with Flare but without Umbral Hearts: Thunder when due, Freeze until 3800 MP, then Transpose to fire, with Freeze as filler while Transpose is on its recast.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[["session-1703","2026-12-31T20:25Z"]]}
+{"k":"BLM_Reborn.TryAoeModernFireGCD(out IAction?)","c":"311bc1e1bc71","x":"Pack GCD in Astral Fire with Umbral Hearts and Flare learned: a ready Flare Star (while moving nothing else), then Flare alone as long as 800 MP remain. Below that, if Manafont is due, instant Foul or Xenoglossy, Thunder and Manafont; otherwise Thunder, Polyglot from 2 stacks or on its own conditions, and Transpose to ice.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryAoeModernIceGCD(out IAction?)","c":"afaf30c1c770","x":"Pack GCD in Umbral Ice with Umbral Hearts and Flare learned. Without a heart or below 2400 MP it casts Freeze, or Blizzard IV at fewer than 3 targets. After that Thunder, Paradox and Polyglot go before Transpose to fire; while Transpose is on its recast Thunder is refreshed early and Polyglot is spent without its usual conditions, except the one kept for movement.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryCastAoeBlizzard(out IAction?)","c":"02d65955df7d","x":"Area ice spell of the level: High Blizzard II once learned, else Blizzard II. The target-count check is skipped, so the caller must have decided that an area spell is right.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryCastAoeFire(out IAction?)","c":"62729b869116","x":"Area fire spell of the level: High Fire II once learned, else Fire II. The target-count check is skipped, so the caller must have decided that an area spell is right.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryDowntimeMaintenance(out IAction?)","c":"068f24492f6b","x":"Upkeep while no enemy is in maximum range. In order: Umbral Soul in ice while stacks, MP or hearts are missing (after 2.5 s without enemies in combat, 1.5 s after the last action outside), Manafont in a combat pause with no fire MP left, then Transpose out of fire when MP or hearts are missing, fewer than 6 Astral Souls are held and the fire phase is not worth keeping.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryEnterStanceFromNeutral(out IAction?)","c":"b6ed54994c2d","x":"First GCD with neither Astral Fire nor Umbral Ice. For a pack it takes the ice spell of the level (area ice from 3 targets, else Blizzard III; Blizzard II once Freeze is learned), or below that area fire at full MP and area ice otherwise. For one target Fire III from 6000 MP, else Blizzard III; then Fire while MP pays for it, last Blizzard.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryMovementFallbackGCD(out IAction?)","c":"8d47405f6a31","x":"Last choice in combat with an enemy in range while moving or while no cast can start. Order: Paradox in ice or where the fire MP plan allows it, instant Polyglot, Thunder ending within 6 s, any other Paradox, Fire III by Firestarter, then Triplecast or Swiftcast (late in the GCD, by their movement options), and Scathe by option after 0.25 s of movement.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TrySingleTargetFireGCD(out IAction?)","c":"8f940fd61fc5","x":"Single-target GCD in Astral Fire from Blizzard III on. Order: full fire stacks, a ready Flare Star (while moving nothing else), Polyglot, Thunder, then the MP plan of the level: Fire IV with MP kept back for Paradox and Despair, toward 6 Astral Souls where Flare Star is known, by Flare if Fire IV alone cannot reach them. MP spent: a Foul-trait Polyglot and Manafont, else Blizzard III to ice.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TrySingleTargetGCD(out IAction?)","c":"3a8f45ec5a0c","x":"Dispatches the single-target GCD: below Blizzard III to the low-level ice or fire routine, from Blizzard III on to the full ones, ice while in Umbral Ice and fire otherwise.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TrySingleTargetIceGCD(out IAction?)","c":"e2d4c53ee7f4","x":"Single-target GCD in Umbral Ice from Blizzard III on: first full ice stacks, then a Polyglot about to overcap, hearts (Blizzard IV) or MP (Blizzard), Thunder, Paradox and Polyglot. With everything filled it returns to fire by Transpose if Firestarter is up, else by Fire III; a Polyglot bridges the last 1.2 s of Transpose's recast unless it is the one kept for movement. False when nothing fits.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryStLv30FireGCD(out IAction?)","c":"b05f18a4b66d","x":"Single-target GCD in Astral Fire before Blizzard III is learned: Thunder when due, Fire while MP pays for it, then Manafont if the phase needs it, last Transpose to ice.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryStLv30IceGCD(out IAction?)","c":"4d45d4efe943","x":"Single-target GCD in Umbral Ice before Blizzard III is learned: Thunder when due, Blizzard until MP is full, then Transpose to fire. If Transpose cannot go, Blizzard continues.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryUsePolyglot(out IAction?, bool)","c":"bc0a054e7431","x":"Spends a Polyglot stack when forced, about to overcap (its timer or Amplifier), in a damage window or in own burst under Ley Lines with no Flare Star waiting, or when the last boss leaves no more GCDs than stacks. The option to keep one stack holds only the burst use. Foul goes from 2 targets if it out-damages Xenoglossy by the tooltips, or where Xenoglossy is not learned.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BLM_Reborn.TryUseThunder(out IAction?, bool, bool)","c":"6aa57f38bf41","x":"Picks the Thunder spell for one target or a pack and decides whether it goes; needs Thunderhead and never follows another Thunder. Normally the action's status check or refresh setting sets the time; as movement filler the old one must end within 6 s, as area filler within 9 s. Refused on a target with at most 9 s to live, unless planned tick timing with a known filler potency judges it.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BLM_Reborn.UpdateInfo()","c":"fab1356aaa07","x":"Refreshes the base's info and stores how many enemies Flare would hit, for all area decisions of this frame.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BlackMageRotation","c":"b823e9be6f8d","x":"Base of the Black Mage rotations: exposes the job gauge, own statuses and the count of instant casts at hand, and sets the use conditions of the Black Mage actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BlackMageRotation.AstralDefecit","c":"a8df699f205d","t":"099edbdd259d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlackMageRotation.AstralFireStacks","c":"db9fca2a4ee0","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.AstralSoulStacks","c":"13c0f08d9523","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.CanMakeInstant","c":"5495f924ca63","t":"2cf7b91cfec4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlackMageRotation.DisplayBaseStatus()","c":"56c1a7ab3f10","x":"Draws instant casts at hand, Polyglot, fire and ice stacks, Umbral Hearts, Enochian time, Paradox state and the PvP stances as ImGui text.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BlackMageRotation.EnochianEndAfter(float)","c":"9152e3d894a7","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.EnochianEndAfterGCD(uint, float)","c":"07277d7a9b40","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.EnochianTime","c":"690b7f5d8c6e","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.EnochianTimeRaw","c":"54aed148d1c6","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.HasFire","c":"43ce5163f46e","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.HasLeyLines","c":"de970ed8c25f","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.HasPvPAstralFire","c":"f75dbe3a4330","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.HasPvPSoulResonance","c":"deaf48e8ab29","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.HasPvPUmbralIce","c":"dfd2ad26b905","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.HasThunder","c":"8161ade1487d","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.IceForWreathPvP","c":"51771e3e09ce","t":"3ad8f8479790","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlackMageRotation.InAstralFire","c":"8626cd9eeb88","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.InUmbralIce","c":"4f407b92fb3c","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.IsBursting()","c":"50981983cb28","x":"True while Enochian is active and Ley Lines are down or have no charge for more than 15 s; false when Ley Lines are ready but not placed.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BlackMageRotation.IsEnochianActive","c":"4aa50bfef7ed","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.IsParadoxActive","c":"506e732c1188","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.IsPolyglotStacksMaxed","c":"afe59d2deb1d","t":"1714b2dc2745","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlackMageRotation.IsSoulStacksMaxed","c":"da0a76bfa3a1","t":"aed4d4ce7730","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlackMageRotation.MaxSoulCount","c":"f30c79b6b931","t":"aed4d4ce7730","x":"Returns the most Astral Fire or Umbral Ice stacks the synced level allows: 3 from level 35, 2 from level 20, else 1.","why":"Called a check; it returns the maximum as a number, BlackMageRotation.cs:129","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BlackMageRotation.MedicineType","c":"ea81a026fffb","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyAetherialManipulationPvE(ref ActionSetting)","c":"444dd6a35318","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyAetherialManipulationPvP(ref ActionSetting)","c":"b440781ce76e","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyAmplifierPvE(ref ActionSetting)","c":"5a499ac073f9","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyBetweenTheLinesPvE(ref ActionSetting)","c":"247fae1db4a1","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyBlizzardIiPvE(ref ActionSetting)","c":"e8f0cef48f80","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyBlizzardIiiPvE(ref ActionSetting)","c":"6e7a6221e9d4","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyBlizzardIiiPvP(ref ActionSetting)","c":"74ef7b736311","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyBlizzardIvPvE(ref ActionSetting)","c":"a26b1fea2968","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyBlizzardIvPvP(ref ActionSetting)","c":"a709abbc5c12","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyBlizzardPvE(ref ActionSetting)","c":"4414bcd981a7","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyBlizzardPvP(ref ActionSetting)","c":"be8f84f32b98","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyBurstPvP(ref ActionSetting)","c":"981437aecaec","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyDespairPvE(ref ActionSetting)","c":"d1db1f02a4fb","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyElementalWeavePvP(ref ActionSetting)","c":"b7b49943634f","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFireIiPvE(ref ActionSetting)","c":"a3bd9eb01ba7","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFireIiiPvE(ref ActionSetting)","c":"d9ea26e15647","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFireIiiPvP(ref ActionSetting)","c":"7136d556d1ef","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFireIvPvE(ref ActionSetting)","c":"4f1f8211190a","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFireIvPvP(ref ActionSetting)","c":"1b30fa30e247","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFirePvE(ref ActionSetting)","c":"7ac452f9016b","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFirePvP(ref ActionSetting)","c":"3df02d1712f0","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFlarePvE(ref ActionSetting)","c":"5076c39f6c1d","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFlarePvP(ref ActionSetting)","c":"7e06db787db8","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFlareStarPvE(ref ActionSetting)","c":"a099a01f1fd1","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFlareStarPvP(ref ActionSetting)","c":"01ea2534b19c","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFoulPvE(ref ActionSetting)","c":"5b81dbb1e8ef","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFreezePvE(ref ActionSetting)","c":"36e004f5c6ba","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFreezePvP(ref ActionSetting)","c":"fee70b50dcec","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyFrostStarPvP(ref ActionSetting)","c":"d916663a8341","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyHighBlizzardIiPvE(ref ActionSetting)","c":"0788334e28c6","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyHighBlizzardIiPvP(ref ActionSetting)","c":"0031d78b7559","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyHighFireIiPvE(ref ActionSetting)","c":"b11ae47ad372","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyHighFireIiPvP(ref ActionSetting)","c":"3e5e56ef79e3","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyHighThunderIiPvE(ref ActionSetting)","c":"7bbe64ad4129","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyHighThunderPvE(ref ActionSetting)","c":"65f6ae7f3bcf","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyLethargyPvP(ref ActionSetting)","c":"e6c2d8a1ca40","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyLeyLinesPvE(ref ActionSetting)","c":"f82234d115dd","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyManafontPvE(ref ActionSetting)","c":"7eb4c4f2a5f6","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyManawardPvE(ref ActionSetting)","c":"ba8df34e09c1","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyParadoxPvE(ref ActionSetting)","c":"9754c64f2541","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyParadoxPvP(ref ActionSetting)","c":"bfa500687617","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyRetracePvE(ref ActionSetting)","c":"2b310138b93e","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyScathePvE(ref ActionSetting)","c":"5381e5067f55","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyThunderIiPvE(ref ActionSetting)","c":"ff898b3e4823","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyThunderIiiPvE(ref ActionSetting)","c":"cfc830c5d687","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyThunderIvPvE(ref ActionSetting)","c":"30b7238954a5","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyThunderPvE(ref ActionSetting)","c":"f566924757ea","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyTransposePvE(ref ActionSetting)","c":"647c945ed31c","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyTriplecastPvE(ref ActionSetting)","c":"59e93baba6e3","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyUmbralSoulPvE(ref ActionSetting)","c":"1d2af34a077d","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyWreathOfFirePvP(ref ActionSetting)","c":"d3915bc2ffc0","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyWreathOfIcePvP(ref ActionSetting)","c":"3372d2090077","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyXenoglossyPvE(ref ActionSetting)","c":"200feb493a4e","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyXenoglossyPvP(ref ActionSetting)","c":"580115d5167a","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.NextGCDisInstant","c":"69d8e4506860","t":"5ed7c3acfa27","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlackMageRotation.ParadoxPvEReady","c":"d3f073c3b46a","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.PolyglotStacks","c":"9e8411cf6b6c","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.SoulStackCount","c":"234a58201d9b","t":"c5f8f9611624","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlackMageRotation.SpellLineMean()","c":"566cf9493f34","t":"fe0df3bd7989","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BlackMageRotation.ThisManyInstantCasts","c":"46b16e3a1b1c","t":"12bab53fd6ec","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlackMageRotation.UmbralHearts","c":"79af46b36d6e","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.UmbralIceStacks","c":"625432be59a5","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.UpdateInfo()","c":"d49b39b9ddc1","x":"Records the full cast time of Fire IV in Fire4Time at the start of each cast, then runs the base's update.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BlackMageRotation.WreathOfFireReady","c":"edfb7ca61132","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.WreathOfIceReady","c":"5e09cc8c9bb8","s":"2026-12-31T18:00Z"}
+{"k":"Rabbs_BLM","c":"0d54728ed7f1","s":"2026-12-31T18:00Z"}
+{"k":"Rabbs_BLM.AttackAbility(IAction, out IAction?)","c":"40c58cac9b09","s":"2026-12-31T20:24Z"}
+{"k":"Rabbs_BLM.BurstWhen","c":"bcf09eaa9e7d","s":"2026-12-31T18:00Z"}
+{"k":"Rabbs_BLM.Burstchoice","c":"94a27490066b","s":"2026-12-31T18:00Z"}
 {"k":"Rabbs_BLM.CountDownAction(float)","c":"e86775fbaec9","x":"Returns Fire III timed to land at the pull, or Swiftcast when the player is moving and it is too late for the hard cast. Falls to the base action, also when the countdown setting is off.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Rabbs_BLM.DefenseAreaAbility(IAction, out IAction?)","c":"fa9ef7033da5","s":"2026-12-31T20:24Z"}
+{"k":"Rabbs_BLM.DefenseSingleAbility(IAction, out IAction?)","c":"d9116356dd03","s":"2026-12-31T20:24Z"}
 {"k":"Rabbs_BLM.DisplayRotationStatus()","c":"78bd0802b7a0","x":"Draws raw debug values in the status window: GCD time, last action id, MP, cast state and Flare target count, followed by the base display.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Rabbs_BLM.EmergencyAbility(IAction, out IAction?)","c":"38e82cc039ea","s":"2026-12-31T20:24Z"}
+{"k":"Rabbs_BLM.GeneralAbility(IAction, out IAction?)","c":"3db10f1d2333","s":"2026-12-31T20:24Z"}
+{"k":"Rabbs_BLM.GeneralGCD(out IAction?)","c":"be33b8df4a8a","s":"2026-12-31T20:24Z"}
 {"k":"Rabbs_BLM.GetAoeCount(IBaseAction)","c":"1e9211ea9ff7","x":"Returns the most enemies the action would hit around any visible target in range; in manual mode only around the current target, 0 without one. Automatic mode measures with the centre's hitbox, not that of the enemy hit.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Rabbs_BLM.GetTimeSinceNoHostilesInCombat()","c":"809ca0ab58f2","x":"Returns the seconds since no enemy has been in maximum range during combat, 0 otherwise. Starts and stops its own timer, so the time counts from the first call that found none.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Rabbs_BLM.IsAnyBossinRange","c":"f175ad838a81","x":"True when any current hostile target counts as a boss by its icon or time to kill. Checks no distance of its own.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Rabbs_BLM.IsBurstReady","c":"78da88097402","x":"True when the burst setting's condition holds: a raid buff in the party, the first 15 seconds of an even combat minute, or always. False for Never and for the cap-prevention mode.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Rabbs_BLM.IsCurrentTargetBoss","c":"ee2d7594705f","s":"2026-12-31T18:00Z"}
+{"k":"Rabbs_BLM.IsInOpener","c":"283c9b3fef9b","s":"2026-12-31T18:00Z"}
+{"k":"Rabbs_BLM.IsOpenerChosen","c":"e02ea3becdae","s":"2026-12-31T18:00Z"}
+{"k":"Rabbs_BLM.IsPartyBurst","c":"67908dacf113","s":"2026-12-31T18:00Z"}
+{"k":"Rabbs_BLM.IsPartyMedicated","c":"32f00ba3ec5e","s":"2026-12-31T18:00Z"}
 {"k":"Rabbs_BLM.IsPotReady","c":"942dee34652b","x":"True when the potion setting's condition holds: a medicated party member, the first 15 seconds of an even combat minute, or always. False for Never.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Rabbs_BLM.MissingThunderAoE","c":"09fd3b02aa15","t":"e5c79b07645c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"Rabbs_BLM.MoveBackAbility(IAction, out IAction?)","c":"03e91f785ef4","s":"2026-12-31T20:24Z"}
+{"k":"Rabbs_BLM.MoveForwardAbility(IAction, out IAction?)","c":"67b98bcbee4d","s":"2026-12-31T20:24Z"}
+{"k":"Rabbs_BLM.OpenWhen","c":"76e77bcf5fda","s":"2026-12-31T18:00Z"}
+{"k":"Rabbs_BLM.Openchoice","c":"37b8c7c4435d","s":"2026-12-31T18:00Z"}
+{"k":"Rabbs_BLM.Potchoice","c":"449974ba3ea8","s":"2026-12-31T18:00Z"}
 {"k":"Rabbs_BLM.ShouldLeyLine","c":"367571095273","x":"True when Ley Lines should be used: not already standing, chosen as a burst ability, and either at full charges in the cap-prevention mode or with a charge in the chosen burst window.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Rabbs_BLM.ShouldThunder","c":"5304b601caa6","x":"True when Thunder should be cast with Thunderhead up: in the opener within a fixed window of GCDs, on three or more targets when enough lack the DoT, otherwise when the target's DoT is missing or nearly over.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Rabbs_BLM.ShouldTranspose","c":"a78e00db52e7","x":"Decides whether Transpose is due at level 100: in downtime without Paradox or Thunderhead, after an instant filler on two or more targets, or on one target when the fire phase is spent or the ice phase complete.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Rabbs_BLM.ShouldTransposeLowLevel","c":"d9ba2f88a0b2","x":"Decides whether Transpose is due below level 99, by level bracket, target count, MP and element, or in downtime. False while Transpose recasts and always at level 99 and above.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Rabbs_BLM.ShouldXeno","c":"8b4d43238404","x":"True when a Polyglot stack should be spent: at three stacks, in the chosen burst window after the first minute if Xenoglossy is part of it, or at the fixed points of the chosen opener.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Rabbs_BLM.TargetHasThunderDebuff","c":"67286cb96137","s":"2026-12-31T18:00Z"}
+{"k":"Rabbs_BLM.ThunderBuffAboutToFallOff","c":"600b2b92b234","s":"2026-12-31T18:00Z"}
+{"k":"Rabbs_BLM.ThunderBuffMoreThan10","c":"bc90075df4a9","s":"2026-12-31T18:00Z"}
 {"k":"Rabbs_BLM.ThunderDuration","c":"10d30129f86f","t":"3efe322f479f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"Rabbs_BLM.WillBeAbleToFlareStarMT","c":"65d2ecb12440","x":"True when six Astral Soul stacks can be reached by at most two Flares with the current MP and Umbral Hearts, or Manafont is ready.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Rabbs_BLM.WillBeAbleToFlareStarST","c":"4e4eda254c58","x":"True when six Astral Soul stacks can be reached by Fire IV with the current MP and Umbral Hearts, or Manafont is ready. Assumes fixed MP costs.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Rabbs_BLM.WillHave2PolyglotWithin2GCDs","c":"e021348d1603","s":"2026-12-31T18:00Z"}
+{"k":"Rabbs_BLM.WillHave2PolyglotWithin6GCDs","c":"0dce9a92b9f5","s":"2026-12-31T18:00Z"}

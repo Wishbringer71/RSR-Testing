@@ -103,6 +103,11 @@ public sealed partial class BST_Reborn
 		return true;
 	}
 
+	/// <summary>
+	/// Turns a step of the TP plan into its action: an axe in compass order, else the first of the four that can go; a
+	/// finisher whose required status is up, else any; Trick, but not right after Parting Blow; Rally or Rallying
+	/// Cheer. False for the waiting step and when nothing of the step can go.
+	/// </summary>
 	private bool TakeStep(BeastmasterTPPlan.Step step, out IAction? act)
 	{
 		act = null;

@@ -24,6 +24,11 @@ internal sealed class CrucibleShopWindow : RecommendationWindow
 		return Svc.ClientState.IsLoggedIn && DataCenter.CurrentRotation is BeastmasterRotation && BeastmasterRotation.CrucibleShopOpen;
 	}
 
+	/// <summary>
+	/// Draws the Crucible shop window: what to buy with price, reason and the tokens left, what to sell first, and the
+	/// feed for the final fight, which is bought by hand. Its button, Buy or Sell and buy, requests the purchase and is
+	/// usable only when there is something to buy or sell.
+	/// </summary>
 	protected override void DrawContent()
 	{
 		var picks = BeastmasterRotation.CrucibleShopRecommendation;

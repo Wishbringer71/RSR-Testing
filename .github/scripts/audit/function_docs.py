@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """What does a function do, where is it, who calls it - and does its description still fit the code? (concept 27)
 
-Every function and type under RotationSolver*/ has a description from one of three places: the code itself where it is
-short (derived, never out of date), the comment above it, or the register for a function of upstream without a comment -
-a comment in upstream's file would be a line to merge at every sync. The register (docs/functions/register/) also holds,
-per description, the fingerprint of the code and of the text and who compared the two. A change of either removes the
-comparisons; two readers other than the writer make a description reliable.
+Every function and type under RotationSolver*/ has a description: the code itself where it is short enough to be shown
+whole (derived, never out of date); for a method that fills in a stage of the rotation, the purpose its base class names
+and the actions in the order they are asked (an extract: the conditions are missing); else the comment above it, or the
+register for a function of upstream without a comment - a comment in upstream's file would be a line to merge at every
+sync. The register (docs/functions/register/) also holds, per description, the fingerprint of the code and of the text
+and who compared the two. A change of either removes the comparisons; two readers other than the writer make a
+description reliable.
 
 Looking up:
-  function_docs.py find <word> [<word> ...]     names and descriptions that hold every word
+  function_docs.py find <word> [<word> ...]     names and descriptions that hold every word, the closest names first
   function_docs.py show <name> [--no-graph]     description, state, place, callers and called; a called function whose
                                                 text is younger than the last comparison is named as suspect. The calls
                                                 come from the compiler (needs a build that restored; about half a minute
@@ -16,7 +18,9 @@ Looking up:
 Keeping up, after a change of the code:
   function_docs.py pending [--json]             functions whose text is missing or older than their code
   function_docs.py apply <file> --writer <id>   one JSON line per function: {"k": key, "x": text}, or {"k": key,
-                                                "keep": true} where the text still fits the changed code. A function in
+                                                "keep": true} where the text still fits the changed code, or {"k": key,
+                                                "comment": true} where the comment in the code is right now and the
+                                                register's correction of it goes. A function in
                                                 a file upstream does not have gets its text as a comment in the code
   function_docs.py confirm <file> --reader <id> one JSON line per function: {"k": key, "ok": true} after comparing the
                                                 whole function with its text, else {"k": key, "x": corrected text,
@@ -38,6 +42,7 @@ import hashlib
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -55,7 +60,11 @@ CONCEPTS = Path('docs/rotation-flow')
 READERS = 2
 WIDTH = 120
 ROW = 240
-STATES = {'derived': 'abgeleitet', 'described': 'beschrieben', 'once': '1× bestätigt', 'reliable': '**verlässlich**',
+# The classes whose virtual methods are the stages of a rotation; what a stage is for stands there.
+STAGES = ('CustomRotation', 'DutyRotation')
+# A type with this many functions fills a page of its own.
+OWN_PAGE = 40
+STATES = {'derived': 'abgeleitet', 'extract': 'Auszug', 'described': 'beschrieben', 'once': '1× bestätigt', 'reliable': '**verlässlich**',
           'stale': 'veraltet', 'missing': 'fehlt'}
 
 
@@ -87,15 +96,17 @@ def digest(text):
 
 def merge(entries):
     """One item per key. The parts of a partial type are one type: its text is the first part's that has one, the
-    part named after the type before the others."""
+    part named after the type before the others, and its fingerprint covers what any part adds to the head."""
     items = {}
+    heads = defaultdict(set)
     for entry in entries:
+        heads[entry['Key']].update([entry['Code']] if entry['Code'] else [])
         old = items.get(entry['Key'])
         if old is None:
             items[entry['Key']] = dict(entry, Files=[entry['File']])
             continue
-        if entry['Kind'] != 'type' or old['Kind'] != 'type':
-            raise SystemExit(f"two functions share the key {entry['Key']}: {old['File']}, {entry['File']} - Keys.Of must tell them apart")
+        if entry['Kind'] != 'type' or old['Kind'] != 'type' or entry['Part'] is None or entry['Part'] != old['Part']:
+            raise SystemExit(f"two functions or types share the key {entry['Key']}: {old['File']}, {entry['File']} - Keys.Of must tell them apart")
         files = old['Files'] + [entry['File']]
         first = entry['File'].rsplit('/', 1)[-1] == entry['Name'].split('`')[0] + '.cs'
         if first or (entry['Text'] and not old['Text']):
@@ -105,6 +116,8 @@ def merge(entries):
         old['Files'] = files
         old['Concepts'] = sorted(set(old['Concepts']) | set(entry['Concepts']))
         items[entry['Key']] = old
+    for key, found in heads.items():
+        items[key]['Code'] = found.copy().pop() if len(found) == 1 else digest(' '.join([key, *sorted(found)]))
     return items
 
 
@@ -132,17 +145,34 @@ def upstream_files():
 # ---- the state of a description
 
 
-def text_of(item, entry):
-    """The text that counts: a register text with a reason stands above upstream's comment, else the comment, else the
-    register, else what the code says of itself."""
+def written_text(item, entry):
+    """The text somebody wrote: a register text with a reason stands above upstream's comment, else the comment, else the
+    register."""
     if entry and entry.get('x') and (entry.get('why') or not item['Text']):
         return entry['x']
-    return item['Text'] or item['Derived']
+    return item['Text']
+
+
+def text_of(item, entry):
+    """The text that counts: the written one, else what the code says of itself."""
+    return written_text(item, entry) or item['Derived'] or item.get('Extract', '')
+
+
+def extract(items, register):
+    """Gives every method that fills in a stage its extract: what the stage is for, from the text that counts there, and
+    what this one asks. Any other function that hands out an action needs a text: its name promises nothing."""
+    for item in items.values():
+        item['Extract'] = ''
+        for above in item['Above'] if item['Order'] else ():
+            text = written_text(items[above], register.get(above)) if above in items and above.split('.')[0] in STAGES else ''
+            if text:
+                item['Extract'] = f"As {above.split('(')[0]}: {re.match(r'.*?[.!?](?= |$)|.*', text).group()} {item['Order']}"
+                break
 
 
 def state_of(item, entry):
     if not item['Text'] and not (entry and entry.get('x')):
-        return 'derived' if item['Derived'] else 'missing'
+        return 'derived' if item['Derived'] else 'extract' if item.get('Extract') else 'missing'
     if entry is None or entry['c'] != item['Code'] or (item['Text'] and entry.get('t') != digest(item['Text'])):
         return 'stale'
     return ['described', 'once', 'reliable'][min(len(entry['v']), READERS)]
@@ -159,9 +189,16 @@ def written(item, writer, now, text=None, why=None):
     return entry | {'w': writer, 's': now, 'v': []}
 
 
+def unnamed(items, register):
+    """The comments nobody has signed yet: new, or changed since they were taken in."""
+    return [item for item in items.values() if item['Text'] and (entry := register.get(item['Key']) or {}).get('t') != digest(item['Text']) and not entry.get('why')]
+
+
 def settle(items, register, writer, now):
     """What follows from the code alone: an entry of a removed function goes, one of a renamed type moves along, a new or
-    rewritten comment is a new text. A function whose code changed under the same text stays open."""
+    rewritten comment is a new text of the writer - without one it stays open -, and what is derived is stamped with the
+    time since when the code is what it is. A function whose code changed under the same text stays open, and so does one whose
+    comment changed under a correction in the register."""
     result = {}
     gone = defaultdict(list)
     for key, entry in register.items():
@@ -178,10 +215,16 @@ def settle(items, register, writer, now):
         if entry and entry.get('x') and not item['Text'] and entry.get('why'):
             entry = {name: value for name, value in entry.items() if name not in ('why', 't')}
         if item['Text']:
-            if entry is None or entry.get('t') != digest(item['Text']):
-                entry = written(item, writer, now)
+            if (entry is None or entry.get('t') != digest(item['Text'])) and not (entry and entry.get('why')):
+                if writer is None:
+                    if entry is None:
+                        continue
+                else:
+                    entry = written(item, writer, now)
         elif not (entry and entry.get('x')):
-            continue
+            if state_of(item, None) == 'missing':
+                continue
+            entry = entry if entry and entry['c'] == item['Code'] and 'w' not in entry else {'k': key, 'c': item['Code'], 's': now}
         result[key] = entry
     return result
 
@@ -194,10 +237,14 @@ def problems(items, register, upstream):
     found = [f"{item['File']}:{item['Line']}: {item['Key']}: "
              + ('no description' if state == 'missing' else 'the code or its comment changed since the description was written')
              for item, state in open_items(items, register)]
+    found += [f"{item['File']}:{item['Line']}: {key}: the register does not hold the code it shows - run function_docs.py pages"
+              for key, item in items.items() if state_of(item, register.get(key)) in ('derived', 'extract') and (register.get(key) or {}).get('c') != item['Code']]
     for key, entry in register.items():
         item = items.get(key)
         if item is None:
             found.append(f'register: {key} is not in the code any more')
+        elif 'w' not in entry:
+            continue
         elif entry.get('x') and item['Text'] and not entry.get('why'):
             found.append(f"{item['File']}:{item['Line']}: {key}: a comment in the code and a second text in the register")
         elif entry.get('x') and upstream is not None and item['File'].startswith('RotationSolver') and item['File'] not in upstream:
@@ -222,7 +269,7 @@ def answer(items, register, upstream, lines, who, now, reading):
         text = ' '.join(str(line.get('x') or '').split())
         state = state_of(item, entry)
         if reading and line.get('ok') is True and not text:
-            if state in ('derived', 'missing', 'stale'):
+            if state in ('derived', 'extract', 'missing', 'stale'):
                 refused.append(f'{key}: {STATES[state]} - nothing to confirm')
             elif entry['w'] == who:
                 refused.append(f'{key}: {who} wrote this text')
@@ -235,6 +282,11 @@ def answer(items, register, upstream, lines, who, now, reading):
                 refused.append(f'{key}: {STATES[state]} - nothing to keep')
             else:
                 register[key] = written(item, who, now, entry.get('x'), entry.get('why'))
+        elif not reading and line.get('comment') is True and not text:
+            if not (item['Text'] and entry and entry.get('why')):
+                refused.append(f'{key}: no correction of a comment to take back')
+            else:
+                register[key] = written(item, who, now)
         elif text:
             if reading and not line.get('why'):
                 refused.append(f'{key}: a correction needs "why"')
@@ -260,7 +312,8 @@ def comment(text, indent):
 
 def insert_comments(source, places):
     """source with a comment above each (first line, text), from the bottom up so that the lines keep their numbers. A
-    comment that stands there already is replaced when it is a documentation comment and kept when it is a // block."""
+    comment that stands there already is replaced when it is a documentation comment - what it says of parameters and
+    exceptions stays - and kept when it is a // block."""
     newline = '\r\n' if '\r\n' in source else '\n'
     lines = source.split(newline)
     for start, text in sorted(places, reverse=True):
@@ -269,7 +322,9 @@ def insert_comments(source, places):
         above = top
         while above and lines[above - 1].lstrip().startswith('///'):
             above -= 1
-        lines[above:top] = comment(text, indent)
+        block = '\n'.join(re.sub(r'^\s*/// ?', '', line) for line in lines[above:top])
+        rest = re.sub(r'<(summary|value|returns|remarks)\b[^>]*?(?:/>|>.*?</\1>)', '', block, flags=re.DOTALL)
+        lines[above:top] = comment(text, indent) + [f'{indent}/// {line}' for line in rest.split('\n') if line.strip()]
     return newline.join(lines)
 
 
@@ -293,19 +348,42 @@ def anchor(heading):
     return re.sub(r'[^\w\- ]', '', heading.lower()).replace(' ', '-')
 
 
+def owner(item):
+    """The key of the type an item belongs to, itself for a type."""
+    return item['Key'] if item['Kind'] == 'type' else item['Key'][:len(item['Key']) - len(item['Name'])].rstrip('.')
+
+
+def places(items):
+    """The page of every item: that of its folder, or that of its type where the type has many functions there."""
+    size = defaultdict(int)
+    for item in items.values():
+        size[page_of(item['File']), owner(item)] += item['Kind'] == 'function'
+    return {key: page_of(item['File']) + ('.' + owner(item).split(':')[-1].replace('`', '-') if size[page_of(item['File']), owner(item)] >= OWN_PAGE else '')
+            for key, item in items.items()}
+
+
+def dead_links(files):
+    """The links between the pages that lead nowhere."""
+    targets = {name: {anchor(line.lstrip('# ')) for line in text.splitlines() if line.startswith('#')} for name, text in files.items()}
+    return [f'{name}: the link {page}#{place} leads nowhere' for name, text in files.items() for page, place in re.findall(r'\]\(([\w.-]+\.md)(?:#([^)]*))?\)', text)
+            if page not in targets or (place and place not in targets[page])]
+
+
 def pages(items, register, folders, concept_titles):
     """Every page under docs/functions as {name: text}."""
+    place = places(items)
     by_page = defaultdict(list)
     for item in items.values():
-        by_page[page_of(item['File'])].append(item)
+        by_page[place[item['Key']]].append(item)
     states = {key: state_of(item, register.get(key)) for key, item in items.items()}
     result = {}
     for page, members in by_page.items():
         types = defaultdict(list)
         for item in members:
-            types[item['Key'] if item['Kind'] == 'type' else item['Key'][:len(item['Key']) - len(item['Name'])].rstrip('.')].append(item)
+            types[owner(item)].append(item)
+        folder = page_of(members[0]['File'])
         out = [f'# {page}', '', '<!-- Written by function_docs.py; changes here are overwritten. -->', '',
-               folders.get(page, {}).get('de', ''), '', '[Inhaltsverzeichnis](README.md) · [Typen von A bis Z](types.md)']
+               folders.get(page, {}).get('de', '') if page == folder else f'Ein Typ aus {folder}.', '', '[Inhaltsverzeichnis](README.md) · [Typen von A bis Z](types.md)']
         for name in sorted(types, key=str.lower):
             here = types[name]
             own = next((i for i in here if i['Kind'] == 'type'), None) or items.get(name)
@@ -324,7 +402,7 @@ def pages(items, register, folders, concept_titles):
     names = sorted((i for i in items.values() if i['Kind'] == 'type'), key=lambda i: (i['Name'].lower(), i['Key']))
     out = ['# Typen von A bis Z', '', '<!-- Written by function_docs.py; changes here are overwritten. -->', '',
            '[Inhaltsverzeichnis](README.md)', '', '| Typ | Was er ist | Seite |', '|---|---|---|']
-    out += [f"| {cell(i['Key'])} | {cell(shortened(text_of(i, register.get(i['Key'])), 160))} | [{page_of(i['File'])}]({page_of(i['File'])}.md#{anchor(i['Key'])}) |" for i in names]
+    out += [f"| {cell(i['Key'])} | {cell(shortened(text_of(i, register.get(i['Key'])), 160))} | [{place[i['Key']]}]({place[i['Key']]}.md#{anchor(i['Key'])}) |" for i in names]
     result['types.md'] = '\n'.join(out) + '\n'
 
     by_concept = defaultdict(list)
@@ -338,7 +416,7 @@ def pages(items, register, folders, concept_titles):
         out += ['', f'## Konzept {concept:02d}' + (f': {title}' if title else ''), '']
         if name:
             out += [f'[{name}](../rotation-flow/{name})', '']
-        out += [f"- [{cell(i['Key'])}]({page_of(i['File'])}.md#{anchor(i['Key'] if i['Kind'] == 'type' else i['Type'])})" for i in sorted(by_concept[concept], key=lambda i: i['Key'].lower())]
+        out += [f"- [{cell(i['Key'])}]({place[i['Key']]}.md#{anchor(owner(i) or 'Ohne Typ')})" for i in sorted(by_concept[concept], key=lambda i: i['Key'].lower())]
     result['concepts.md'] = '\n'.join(out) + '\n'
 
     def counted(members):
@@ -353,11 +431,11 @@ def pages(items, register, folders, concept_titles):
            'Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer und Aufgerufene einer Funktion:',
            '`python3 .github/scripts/audit/function_docs.py show <Name>`.', '',
            '- [Typen von A bis Z](types.md)', '- [Von den Konzepten zum Code](concepts.md)', '',
-           '## Seiten', '', '| Seite | Was dort steht | Einträge | verlässlich | 1× bestätigt | beschrieben | abgeleitet |', '|---|---|---|---|---|---|---|']
-    columns = ('reliable', 'once', 'described', 'derived')
+           '## Seiten', '', '| Seite | Was dort steht | Einträge | verlässlich | 1× bestätigt | beschrieben | Auszug | abgeleitet |', '|---|---|---|---|---|---|---|---|']
+    columns = ('reliable', 'once', 'described', 'extract', 'derived')
     for page in sorted(by_page, key=str.lower):
         tally = counted(by_page[page])
-        out.append(f"| [{page}]({page}.md) | {folders.get(page, {}).get('de', '')} | {len(by_page[page])} | " + ' | '.join(str(tally[c]) for c in columns) + ' |')
+        out.append(f"| [{page}]({page}.md) | {folders.get(page, {}).get('de', '') or 'Typ aus ' + page_of(by_page[page][0]['File'])} | {len(by_page[page])} | " + ' | '.join(str(tally[c]) for c in columns) + ' |')
     out.append(f'| Zusammen | | {len(items)} | ' + ' | '.join(str(whole[c]) for c in columns) + ' |')
     if whole['stale'] or whole['missing']:
         out += ['', f"Veraltet: {whole['stale']} · ohne Beschreibung: {whole['missing']}."]
@@ -394,7 +472,21 @@ def on_disk():
     return {path.relative_to(ROOT) for path in [*(ROOT / DOCS).glob('*.md'), *(ROOT / REGISTER).glob('*.jsonl')]}
 
 
+def drift(files, disk):
+    """Where the pages and the register on disk ({path: text}) are not what code and register give."""
+    return ([f'{path}: not what code and register give - run function_docs.py pages' for path, text in files.items() if disk.get(path) != text]
+            + [f'{path}: no page of the code any more - run function_docs.py pages' for path in sorted(set(disk) - set(files))])
+
+
+def findings(items, register, upstream, folders, files, disk):
+    """Everything check refuses."""
+    return (problems(items, register, upstream)
+            + [f'{FOLDERS}: no sentence for the page {page}' for page in sorted({page_of(i['File']) for i in items.values()} - set(folders))]
+            + drift(files, disk) + dead_links({path.name: text for path, text in files.items() if path.suffix == '.md'}))
+
+
 def write(items, register):
+    extract(items, register)
     files = expected(items, register)
     (ROOT / REGISTER).mkdir(parents=True, exist_ok=True)
     for path, text in files.items():
@@ -408,7 +500,8 @@ def write(items, register):
 
 
 def fingerprint(items):
-    return digest(''.join(f"{key} {item['Code']}\n" for key, item in sorted(items.items())))
+    """Changes with the code and with the tool that reads the calls in it."""
+    return digest(''.join(f"{key} {item['Code']}\n" for key, item in sorted(items.items())) + digest((ROOT / TOOL).read_text(encoding='utf-8')))
 
 
 def graph(items):
@@ -433,8 +526,9 @@ def graph(items):
 
 
 def suspects(entry, called, register):
-    """The called functions whose text was written after this one was last compared: it may rest on what they did before."""
-    if not entry or not entry['v']:
+    """The called functions whose text, or whose derived code, is younger than the last comparison here: the text may rest on
+    what they did before."""
+    if not entry or not entry.get('v'):
         return []
     last = max(when for _, when in entry['v'])
     return [key for key in called if key in register and register[key]['s'] > last]
@@ -458,43 +552,61 @@ def show(items, register, name, with_graph):
         item, entry = items[key], register.get(key)
         state = state_of(item, entry)
         print(f"{key}\n  {item['File']}:{item['Line']} ({item['Lines']} lines)")
-        print(f"  {STATES[state]}" + (f"; written {entry['s']}" + ''.join(f', confirmed {when} by {who}' for who, when in entry['v']) if entry and state != 'derived' else ''))
+        print(f"  {STATES[state]}" + (f"; written {entry['s']}" + ''.join(f', confirmed {when} by {who}' for who, when in entry['v']) if entry and 'w' in entry else ''))
         text = text_of(item, entry)
         print(textwrap.fill(text or '-', 116, initial_indent='  ', subsequent_indent='  '))
-        if item['Derived'] and item['Derived'] != text:
-            print(textwrap.fill('In the code: ' + item['Derived'], 116, initial_indent='  ', subsequent_indent='  '))
+        for more in (item['Derived'], '' if state == 'extract' else item['Order']):
+            if more and more != text:
+                print(textwrap.fill('In the code: ' + more, 116, initial_indent='  ', subsequent_indent='  '))
         if item['Concepts']:
             print('  concepts ' + ', '.join(f'{c:02d}' for c in item['Concepts']))
-        if with_graph and item['Kind'] == 'function':
+        if with_graph and ':' in key:
+            print('  callers and called not known: the calls are read from the project of the plugin only')
+        elif with_graph and item['Kind'] == 'function':
             for title, others in (('called by', callers[key]), ('calls', called[key])):
                 print(f'  {title} ({len(others)}): ' + ', '.join(others[:40]) + (' …' if len(others) > 40 else ''))
             for other in suspects(entry, called[key], register):
-                print(f"  SUSPECT: the text of {other} is younger ({register[other]['s']}) than the last comparison here")
+                print(f"  SUSPECT: {other} is younger ({register[other]['s']}) than the last comparison here")
     if len(keys) > 12:
         print(f'… {len(keys) - 12} more: name the type too')
     return 0
 
 
-def find(items, register, words):
+def hits(items, register, words):
+    """(key, text) of what holds every word, closest first: a word that is one in the name (raise in RaiseSpell) before one inside
+    another word, both before one only in the text; then the name with the least beside it."""
     words = [w.lower() for w in words]
-    hits = []
+    result = []
     for key, item in items.items():
         text = text_of(item, register.get(key))
         if all(w in key.lower() or w in text.lower() for w in words):
-            hits.append((not all(w in item['Name'].lower() for w in words), key, text, item))
-    for _, key, text, item in sorted(hits, key=lambda h: (h[0], h[1]))[:60]:
+            name = item['Name'].split('(')[0].split('.')[-1]
+            parts = [p.lower() for p in re.findall(r'[A-Z]+(?![a-z])|[A-Z]?[a-z]+|\d+', name)]
+            far = sum(0 if w in parts else 1 if w in name.lower() else 2 for w in words)
+            result.append((far, len(parts), key, text))
+    return [(key, text) for _, _, key, text in sorted(result)]
+
+
+def find(items, register, words):
+    found = hits(items, register, words)
+    for key, text in found[:60]:
+        item = items[key]
         print(f"{key}  [{STATES[state_of(item, register.get(key))].strip('*')}]  {item['File']}:{item['Line']}\n    {shortened(text, 200)}")
-    print(f'{len(hits)} hit(s)' + (', the first 60 shown' if len(hits) > 60 else ''))
-    return 0 if hits else 1
+    print(f'{len(found)} hit(s)' + (', the closest 60 shown: add a word' if len(found) > 60 else ''))
+    return 0 if found else 1
+
+
+def verdict(found, report):
+    return 1 if found and not report else 0
 
 
 # ---- the self-test
 
 
 def self_test():
-    def item(key, code='c1', text='', derived='', file='RotationSolver/Engine/A.cs', kind='function'):
+    def item(key, code='c1', text='', derived='', file='RotationSolver/Engine/A.cs', kind='function', order='', above=(), part=None):
         return {'Key': key, 'Kind': kind, 'File': file, 'Line': 3, 'Start': 3, 'Lines': 9, 'Name': key.split('.', 1)[-1], 'Type': key.split('.')[0],
-                'Code': code, 'Text': text, 'Loose': False, 'Derived': derived, 'Concepts': []}
+                'Code': code, 'Text': text, 'Loose': False, 'Derived': derived, 'Order': order, 'Above': list(above), 'Part': part, 'Concepts': []}
 
     def tree(*items):
         return {i['Key']: i for i in items}
@@ -507,7 +619,26 @@ def self_test():
 
     items = tree(item('A.F()'))
     expect('a function without a text is a problem', any('no description' in p for p in problems(items, {}, up)))
-    expect('one the code describes is none', not problems(tree(item('A.F()', derived='= 1')), {}, up))
+    shown = tree(item('A.F()', derived='= 1'))
+    stamped = settle(shown, {}, None, '1')
+    expect('one the code describes is none once its code is stamped', any('does not hold' in p for p in problems(shown, {}, up)) and not problems(shown, stamped, up)
+           and state_of(shown['A.F()'], stamped['A.F()']) == 'derived')
+    later = tree(item('A.F()', code='c2', derived='= 2'))
+    expect('the stamp keeps its time until the code changes', settle(shown, stamped, None, '9') == stamped and problems(later, stamped, up) and settle(later, stamped, None, '9')['A.F()']['s'] == '9')
+    expect('code that is no longer shown whole needs a text', state_of(items['A.F()'], stamped['A.F()']) == 'missing' and not settle(items, stamped, None, '9'))
+
+    # The extract: only where the stage a method fills in says what it is for.
+    stages = tree(item('CustomRotation.GeneralGCD(out IAction?)', text='wrong'), item('X.GeneralGCD(out IAction?)', order='Asks A.', above=['CustomRotation.GeneralGCD(out IAction?)']),
+                  item('X.Help(out IAction?)', order='Asks B.'), item('Y.M(out IAction?)', order='Asks C.', above=['X.Told(out IAction?)']), item('X.Told(out IAction?)', text='Told.'), item('X.Short()', order='', above=['CustomRotation.GeneralGCD(out IAction?)']))
+    register = {'CustomRotation.GeneralGCD(out IAction?)': written(stages['CustomRotation.GeneralGCD(out IAction?)'], 'w', '1', 'The next GCD. Null without.', 'why')}
+    extract(stages, register)
+    expect('a stage shows its purpose as corrected, and what it asks', text_of(stages['X.GeneralGCD(out IAction?)'], None) == 'As CustomRotation.GeneralGCD: The next GCD. Asks A.')
+    expect('it is an extract, not derived, and cannot be confirmed', state_of(stages['X.GeneralGCD(out IAction?)'], None) == 'extract'
+           and answer(stages, dict(register), up, [{'k': 'X.GeneralGCD(out IAction?)', 'ok': True}], 'r', '2', True)[1])
+    expect('a helper, a base that is no stage and a function without actions need a text', all(state_of(stages[k], None) == 'missing' for k in ('X.Help(out IAction?)', 'Y.M(out IAction?)', 'X.Short()')))
+    extract(stages, {})
+    expect('a stage whose purpose nobody wrote gives none', state_of(dict(stages['X.GeneralGCD(out IAction?)'], Extract=''), None) == 'missing')
+
     register = {}
     expect('a text of upstream goes to the register', answer(items, register, up, [{'k': 'A.F()', 'x': 'Does  it.'}], 'w', '1', False) == ([], []) and register['A.F()']['x'] == 'Does it.')
     expect('described, no problem', state_of(items['A.F()'], register['A.F()']) == 'described' and not problems(items, register, up))
@@ -516,7 +647,11 @@ def self_test():
     expect('but not twice', answer(items, register, up, [{'k': 'A.F()', 'ok': True}], 'r1', '3', True)[1])
     answer(items, register, up, [{'k': 'A.F()', 'ok': True}], 'r2', '3', True)
     expect('two readers make it reliable', state_of(items['A.F()'], register['A.F()']) == 'reliable')
-    expect('a called text that is younger makes it suspect', suspects(register['A.F()'], ['B.G()', 'B.H()'], {'B.G()': {'s': '4'}, 'B.H()': {'s': '1'}}) == ['B.G()'])
+    expect('a called text or stamped code that is younger makes it suspect', suspects(register['A.F()'], ['B.G()', 'B.H()', 'B.I()'], {'B.G()': {'s': '4'}, 'B.H()': {'s': '1'}, 'B.I()': {'k': 'B.I()', 'c': 'x', 's': '5'}}) == ['B.G()', 'B.I()'])
+    expect('a register written by hand cannot hold one reader twice', any('twice' in p for p in problems(items, {'A.F()': dict(register['A.F()'], v=[['r1', '2'], ['r1', '3']])}, up)))
+    corrected = {'A.F()': dict(register['A.F()'], v=[*register['A.F()']['v']])}
+    answer(items, corrected, up, [{'k': 'A.F()', 'x': 'Better.', 'why': 'wrong'}], 'r3', '4', True)
+    expect('a correction starts without a confirmation, its reader is its writer', state_of(items['A.F()'], corrected['A.F()']) == 'described' and corrected['A.F()']['w'] == 'r3')
 
     changed = tree(item('A.F()', code='c2'))
     settled = settle(changed, register, 'w2', '5')
@@ -528,7 +663,9 @@ def self_test():
 
     commented = tree(item('A.F()', text='Says it.'))
     expect('a comment without an entry counts as stale', state_of(commented['A.F()'], None) == 'stale')
-    settled = settle(commented, {}, '-', '1')
+    expect('nobody named takes no comment in', not settle(commented, {}, None, '1') and unnamed(commented, {}) == [commented['A.F()']])
+    settled = settle(commented, {}, 'w', '1')
+    expect('its writer cannot confirm it', answer(commented, settled, up, [{'k': 'A.F()', 'ok': True}], 'w', '2', True)[1] and not unnamed(commented, settled))
     expect('settling takes it in', state_of(commented['A.F()'], settled['A.F()']) == 'described' and 'x' not in settled['A.F()'])
     answer(commented, settled, up, [{'k': 'A.F()', 'ok': True}], 'r1', '2', True)
     rewritten = tree(item('A.F()', text='Says more.'))
@@ -539,6 +676,15 @@ def self_test():
     expect('it needs a reason', answer(commented, settled, up, [{'k': 'A.F()', 'x': 'Other.'}], 'w', '3', False)[1])
     answer(commented, settled, up, [{'k': 'A.F()', 'x': 'Other.', 'why': 'it returns false'}], 'r5', '3', True)
     expect('a correction needs one too', answer(items, {}, up, [{'k': 'A.F()', 'x': 'Other.'}], 'r6', '3', True)[1])
+    changed_too = tree(item('A.F()', text='Says it now.'))
+    kept = settle(changed_too, settled, 'upstream', '4')
+    expect("a comment changed under a correction leaves the correction and stays open", kept['A.F()'].get('x') == 'Other.' and state_of(changed_too['A.F()'], kept['A.F()']) == 'stale' and not unnamed(changed_too, kept))
+    again = dict(kept)
+    answer(changed_too, again, up, [{'k': 'A.F()', 'keep': True}], 'w', '5', False)
+    expect('the correction can be kept with its reason', again['A.F()']['why'] == 'it returns false' and text_of(changed_too['A.F()'], again['A.F()']) == 'Other.' and not problems(changed_too, again, up))
+    answer(changed_too, kept, up, [{'k': 'A.F()', 'comment': True}], 'w', '5', False)
+    expect('or the comment taken instead', text_of(changed_too['A.F()'], kept['A.F()']) == 'Says it now.' and not problems(changed_too, kept, up))
+    expect('nothing to take back without a correction', answer(changed_too, kept, up, [{'k': 'A.F()', 'comment': True}], 'w', '6', False)[1])
     expect('with one it counts', text_of(commented['A.F()'], settled['A.F()']) == 'Other.' and not problems(commented, settled, up))
 
     own = tree(item('A.F()', file='RotationSolver/Engine/A.Own.cs'))
@@ -559,15 +705,54 @@ def self_test():
     long = insert_comments('\tint F()', [(1, 'word ' * 40)]).split('\n')
     expect('a long one is wrapped', long[0] == '\t/// <summary>' and long[-2] == '\t/// </summary>' and all(len(l) + 3 <= WIDTH for l in long))
 
-    two = merge([item('P', kind='type', file='x/B.cs', text='From B.'), item('P', kind='type', file='x/P.cs')])
+    tagged = insert_comments('\t/// <summary>\n\t/// Old.\n\t/// </summary>\n\t/// <param name="a">The a.</param>\n\t/// <returns>Old\n\t/// too.</returns>\n\t/// <exception cref="E">Ever.</exception>\n\tint F()', [(7, 'New.')])
+    expect('what a comment says of parameters and exceptions stays', tagged == '\t/// <summary>New.</summary>\n\t/// <param name="a">The a.</param>\n\t/// <exception cref="E">Ever.</exception>\n\tint F()')
+
+    def part(code, file='x/B.cs', space='N', **more):
+        return item('P', kind='type', file=file, code=code, part=space, **more)
+    two = merge([part('', text='From B.'), part('h', file='x/P.cs')])
     expect('parts of a type are one', len(two) == 1 and two['P']['Text'] == 'From B.' and two['P']['File'] == 'x/P.cs')
-    try:
-        merge([item('A.F()'), item('A.F()')])
-        expect('two functions of one key are refused', False)
-    except SystemExit:
-        pass
+    expect('a part that adds nothing to the head keeps the fingerprint, a new base changes it', two['P']['Code'] == 'h' == merge([part('h')])['P']['Code'] and merge([part('h'), part('i')])['P']['Code'] not in ('h', 'i')
+           and merge([part('')])['P']['Code'] == merge([part(''), part('', file='x/C.cs')])['P']['Code'] != '')
+    for what, twice in (('two functions of one key', [item('A.F()'), item('A.F()')]), ('two types of one name', [item('P', kind='type'), item('P', kind='type')]),
+                        ('parts in two namespaces', [part('h'), part('h', space='M')])):
+        try:
+            merge(twice)
+            expect(what + ' are refused', False)
+        except SystemExit:
+            pass
+    with tempfile.TemporaryDirectory() as temporary:
+        (Path(temporary) / 'a.jsonl').write_text('{"k": "A.F()"}\n', encoding='utf-8')
+        expect('the register is read', list(load(Path(temporary))) == ['A.F()'])
+        (Path(temporary) / 'b.jsonl').write_text('{"k": "A.F()"}\n', encoding='utf-8')
+        try:
+            load(Path(temporary))
+            expect('a key that stands twice in the register is refused', False)
+        except SystemExit:
+            pass
+
+    found = [key for key, _ in hits(tree(item('A.Praise()'), item('A.GeneralGCD()', derived='raise'), item('A.RaiseTheDeadNow()'), item('A.RaiseSpell()')), {}, ['raise'])]
+    expect('the closest name comes first', found == ['A.RaiseSpell()', 'A.RaiseTheDeadNow()', 'A.Praise()', 'A.GeneralGCD()'])
     made = pages(tree(item('A', kind='type', text='A | b.'), item('A.F()', derived='= a | b')), {}, {}, {})
     expect('a page escapes the table', '= a \\| b' in made['Engine.md'] and 'types.md' in made and '| 2 |' in made['README.md'])
+    many = tree(item('A', kind='type', text='A.'), *(item(f'A.F{n}()', derived='= 1') for n in range(OWN_PAGE)), item('Gen:B', kind='type', file='RotationSolver.Gen/B.cs'),
+                dict(item('Gen:B.G()', derived='= 1', file='RotationSolver.Gen/B.cs'), Name='G()', Type='B', Concepts=[7]), item('C.F()', derived='= 2'))
+    many['Gen:B']['Name'] = 'Gen:B'
+    signed = settle(many, {}, 'w', '1')
+    signed['A.F0()'] = dict(written(many['A.F0()'], 'w', '1', 'Once.'), v=[['r', '2']])
+    made = pages(many, signed, {}, {})
+    expect('a type with many functions fills a page of its own', '| F1() |' in made['Engine.A.md'] and 'C.F' not in made['Engine.A.md'] and '## C' in made['Engine.md'] and '| F1() |' not in made['Engine.md'])
+    expect('a page names the state of each function', re.search(r'F0\(\) \| Once\. \| 1× bestätigt', made['Engine.A.md']) and re.search(r'F1\(\) \| = 1 \| abgeleitet', made['Engine.A.md']))
+    expect('every link between the pages leads somewhere', not dead_links(made) and '](Gen.md#genb)' in made['concepts.md'] and dead_links({'a.md': '# A\n[x](a.md#b) [y](c.md)'}) == ['a.md: the link a.md#b leads nowhere', 'a.md: the link c.md# leads nowhere'])
+
+    files = {Path('p.md'): 'new'}
+    expect('a page that is not what code and register give is named', len(drift(files, {Path('p.md'): 'old'})) == len(drift(files, {})) == 1 and not drift(files, {Path('p.md'): 'new'}))
+    expect('a page of nothing is named', len(drift(files, {Path('p.md'): 'new', Path('q.md'): 'x'})) == 1)
+    sound = findings(shown, stamped, up, {'Engine': {}}, files, dict(files))
+    expect('check gathers all of it', not sound and all(findings(*given) for given in (
+        (items, {}, up, {'Engine': {}}, files, dict(files)), (shown, stamped, up, {}, files, dict(files)), (shown, stamped, up, {'Engine': {}}, files, {}),
+        (shown, stamped, up, {'Engine': {}}, {Path('p.md'): '[x](q.md)'}, {Path('p.md'): '[x](q.md)'}))))
+    expect('and refuses, unless it only reports', (verdict(['x'], False), verdict(['x'], True), verdict([], False)) == (1, 0, 0))
     print('function_docs self-test ' + ('ok' if not failed else 'FAILED: ' + '; '.join(failed)))
     return 1 if failed else 0
 
@@ -599,11 +784,14 @@ def main():
     confirm = commands.add_parser('confirm')
     confirm.add_argument('file')
     confirm.add_argument('--reader', required=True)
-    commands.add_parser('pages').add_argument('--writer', default='-')
+    commands.add_parser('pages').add_argument('--writer')
     commands.add_parser('check').add_argument('--report', action='store_true')
     given = parser.parse_args()
+    if hasattr(signal, 'SIGPIPE'):
+        signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 
     items, register = scan(), load()
+    extract(items, register)
     if given.command == 'find':
         return find(items, register, given.words)
     if given.command == 'show':
@@ -622,26 +810,25 @@ def main():
         upstream = upstream_files()
         if upstream is None:
             print('upstream/main is not fetched: whether a text belongs in the code is not checked')
-        found = problems(items, register, upstream)
-        found += [f'{FOLDERS}: no sentence for the page {page}' for page in sorted({page_of(i['File']) for i in items.values()} - set(folders()))]
-        files = expected(items, register)
-        found += [f'{path}: not what code and register give - run function_docs.py pages' for path, text in files.items()
-                  if not (ROOT / path).exists() or (ROOT / path).read_text(encoding='utf-8') != text]
-        found += [f'{path}: no page of the code any more - run function_docs.py pages' for path in sorted(on_disk() - set(files))]
+        found = findings(items, register, upstream, folders(), expected(items, register), {path: (ROOT / path).read_text(encoding='utf-8') for path in on_disk()})
         for line in found[:60]:
             print(line)
         tally = defaultdict(int)
         for key, item in items.items():
             tally[state_of(item, register.get(key))] += 1
         print(f'function documentation: {len(items)} functions and types, ' + ', '.join(f"{tally[s]} {STATES[s].strip('*')}" for s in STATES) + f'; {len(found)} problem(s)')
-        return 1 if found and not given.report else 0
+        return verdict(found, given.report)
 
     when = now()
+    if given.command == 'confirm' or (given.command == 'pages' and not given.writer):
+        if new := unnamed(items, register):
+            sys.exit('\n'.join(f"{i['File']}:{i['Line']}: {i['Key']}" for i in new[:20])
+                     + f'\n{len(new)} comment(s) new or changed: name who wrote them - pages --writer <id>, upstream for a sync')
     if given.command == 'pages':
         write(items, settle(items, register, given.writer, when))
         return 0
     who = given.writer if given.command == 'apply' else given.reader
-    register = settle(items, register, '-', when)
+    register = settle(items, register, who, when)
     into_code, refused = answer(items, register, upstream_files(), read_lines(given.file), who, when, given.command == 'confirm')
     by_file = defaultdict(list)
     for item, text in into_code:

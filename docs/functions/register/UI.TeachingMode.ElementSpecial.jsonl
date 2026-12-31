@@ -1,6 +1,8 @@
-{"k":"DrawingHighlightHotbarBase","c":"8dfc62964b9f","x":"Base of the elements drawn on the overlay: each registers itself in the plugin's element list on creation and leaves it on disposal, and can be switched off with Enable.","w":"writer-11-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"DrawingHighlightHotbarBase","c":"de6c3fc0b7ca","x":"Base of the elements drawn on the overlay: each registers itself in the plugin's element list on creation and leaves it on disposal, and can be switched off with Enable.","w":"writer-11-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"DrawingHighlightHotbarBase.Dispose()","c":"63822e25a966","x":"Takes the element out of the plugin's list of drawn elements; further calls do nothing.","w":"writer-11-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"DrawingHighlightHotbarBase.Dispose(bool)","c":"16a22ae9be3c","x":"Marks the element as disposed, once and under a lock, and removes it from the plugin's element list if called from Dispose.","w":"writer-11-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"DrawingHighlightHotbarBase.DrawingHighlightHotbarBase()","c":"33ec762eaac2","s":"2026-12-31T18:00Z"}
 {"k":"DrawingHighlightHotbarBase.To2D()","c":"68b2378ab25a","x":"Returns what the element wants drawn at this moment; called through To2DMain only while it is enabled.","w":"writer-11-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"DrawingHighlightHotbarBase.To2DMain()","c":"25c524e9d388","s":"2026-12-31T18:00Z"}
 {"k":"DrawingHighlightHotbarBase.UpdateOnFrame()","c":"7d68c7511642","x":"Lets a subclass update its state before its drawings are collected; called only while it is enabled.","w":"writer-11-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"DrawingHighlightHotbarBase.UpdateOnFrameMain()","c":"b55f897a6fce","x":"Runs the element's per-refresh update if it is enabled; called by HotbarHighlightManager before it collects the drawings.","w":"writer-11-2026-12-31","s":"2026-12-31T18:34Z","v":[]}

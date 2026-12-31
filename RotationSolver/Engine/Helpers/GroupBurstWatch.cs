@@ -29,6 +29,11 @@ internal static partial class GroupBurstWatch
 	// The scan of one target's effect entries, without a closure per call: Observe runs on the game's thread only.
 	private static bool _onMember;
 	private static uint _found;
+	/// <summary>
+	/// Reads one effect entry of a target and keeps, in _found, the first status it applies that raises the damage
+	/// dealt when the target is a party member, or the damage taken when it is an enemy. _onMember tells which and is
+	/// set, with _found cleared, before each target. A static callback, so no closure is created per action.
+	/// </summary>
 	private static readonly Action<EffectEntry> FindRaidStatus = static entry =>
 	{
 		if (_found == 0 && entry.type == ActionEffectType.ApplyStatusEffectTarget && entry.value != 0

@@ -16,6 +16,10 @@ internal static class ArrivingStatuses
 	private static ulong _receiver;
 	private static ulong _source;
 	private static long _expires;
+	/// <summary>
+	/// Handles one effect entry of an action: if it lays a status, notes it as arriving until the time set by the
+	/// caller, for the target or, where the entry says so, for the source. Entries with status 0 are ignored.
+	/// </summary>
 	private static readonly Action<EffectEntry> Note = static entry =>
 	{
 		if (entry.value != 0 && entry.type is ActionEffectType.ApplyStatusEffectTarget or ActionEffectType.ApplyStatusEffectSource)

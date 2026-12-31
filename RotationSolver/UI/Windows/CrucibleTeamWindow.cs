@@ -40,6 +40,11 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 	private readonly List<CrucibleGoal> _shownGoals = [];
 	private M3Segment[] _shownArray = [];
 
+	/// <summary>
+	/// Draws the Crucible team window: the goals offered on this board, the recommended team with who stays, joins or
+	/// leaves and why, and one button. Picking a goal saves the settings. The button applies the team, or starts the
+	/// board once the team matches and the board can start; no request is sent without a click.
+	/// </summary>
 	protected override void DrawContent()
 	{
 		using (Section("crucible_goal", Loc.Text("Goal of the runs"), FontAwesomeIcon.Flag, Loc.Text("Kept until you change it; the team follows it, the board always plays safe, then for points")))

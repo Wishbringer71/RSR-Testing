@@ -1,16 +1,90 @@
+{"k":"WAR_DefaultPvP","c":"5c7d76b47809","s":"2026-12-31T18:00Z"}
+{"k":"WAR_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"9973a7d33487","s":"2026-12-31T20:24Z"}
+{"k":"WAR_DefaultPvP.DefenseSingleAbility(IAction, out IAction?)","c":"9d95ef7b9270","s":"2026-12-31T20:24Z"}
+{"k":"WAR_DefaultPvP.GeneralGCD(out IAction?)","c":"b7632673f806","s":"2026-12-31T20:24Z"}
+{"k":"WAR_Reborn","c":"6510f918eef1","s":"2026-12-31T18:00Z"}
+{"k":"WAR_Reborn.AttackAbility(IAction, out IAction?)","c":"82899d78b9fb","s":"2026-12-31T20:24Z"}
 {"k":"WAR_Reborn.BloodwhettingForDefense","c":"a79ab567f8e8","t":"d84a2780dd39","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"WAR_Reborn.BloodwhettingOrRawIntuition(out IAction?)","c":"fcf932c17479","s":"2026-12-31T18:00Z"}
+{"k":"WAR_Reborn.BurstMedicineWindow","c":"a2ea17d79d64","s":"2026-12-31T18:00Z"}
 {"k":"WAR_Reborn.CountDownAction(float)","c":"4edb97d3bdb4","x":"Returns Tomahawk at the very end of the countdown, otherwise the base choice. remainTime is in seconds.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"WAR_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"1c230a69d563","s":"2026-12-31T20:24Z"}
+{"k":"WAR_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"7ec777998a41","s":"2026-12-31T20:24Z"}
+{"k":"WAR_Reborn.GeneralAbility(IAction, out IAction?)","c":"81dc66c07a67","s":"2026-12-31T20:24Z"}
+{"k":"WAR_Reborn.GeneralGCD(out IAction?)","c":"e27501398afd","s":"2026-12-31T20:24Z"}
+{"k":"WAR_Reborn.HasOwnArmsLengthPullRule","c":"e3ddff9231ce","s":"2026-12-31T18:00Z"}
+{"k":"WAR_Reborn.HealSingleAbility(IAction, out IAction?)","c":"2efec3471e8d","s":"2026-12-31T20:24Z"}
 {"k":"WAR_Reborn.HoldShakeItOffForTankbuster()","c":"f5f2510fd737","t":"e1d56c201bf1","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"WAR_Reborn.HoldShakeItOffInHeal()","c":"1ba13f1a7252","t":"0b16ce7988d8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"WAR_Reborn.IsBurstStatus","c":"cbf9d0b2bd2b","s":"2026-12-31T18:00Z"}
 {"k":"WAR_Reborn.NascentFlashCanUse(out IAction?, bool, bool)","c":"a61baed792c7","t":"10a20fdb2d0f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WAR_Reborn.NascentFlashForOther(out IAction?)","c":"2b12646c940d","t":"7fc213fb31a9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WAR_Reborn.NascentFlashForTankbuster(out IAction?)","c":"775b0475c6dc","t":"cce618cd3280","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"WAR_Reborn.NascentFlashTargetStrategy","c":"ef44f76af35e","s":"2026-12-31T18:00Z"}
 {"k":"WAR_Reborn.NeedsBloodwhettingHimself()","c":"f02e17d220f7","t":"7cd9319590c5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WAR_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"249e1e895016","t":"b191d2c5c554","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WAR_Reborn.ShakeItOffTakesNeeded()","c":"39412479efc8","t":"e7c1e295349a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WarriorRotation","c":"fb93ceca62dc","x":"Base class of all Warrior rotations: Beast Gauge, Inner Release stacks, ready checks, Holmgang as invulnerability, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"WarriorRotation.AreaCombo(out IAction?)","c":"8122d5308cca","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.AreaComboPays","c":"eed704c63528","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.BeastGauge","c":"89d8dedbff61","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.BerserkStacks","c":"c38b7347c8a3","t":"c7d5569b10b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"WarriorRotation.ChaoticCyclonePvEReady","c":"f5e7551d2949","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.DisplayBaseStatus()","c":"3737d598456e","x":"Draws the Warrior's debug lines: Inner Release and Berserk stacks, Beast Gauge, Onslaught charges and which follow-up actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"WarriorRotation.EmergencyAbility(IAction, out IAction?)","c":"90c3fc5a86c1","s":"2026-12-31T20:24Z"}
+{"k":"WarriorRotation.InnerChaosPvEeady","c":"2110077896e0","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.InnerReleaseStacks","c":"66ff14f9f06f","t":"620a0914561e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"WarriorRotation.Invulnerability","c":"f5e0227cf97f","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.IsBursting()","c":"19b9f8f6ad5b","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.MedicineType","c":"06bbc22a714f","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyBerserkPvE(ref ActionSetting)","c":"ae3f7f7e5ec6","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyBloodwhettingPvE(ref ActionSetting)","c":"e16d9bba0721","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyBloodwhettingPvP(ref ActionSetting)","c":"4a82d0cea7cd","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyBlotaPvP(ref ActionSetting)","c":"46c9b3d1cd70","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyChaoticCyclonePvE(ref ActionSetting)","c":"7abe9a8e80b9","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyChaoticCyclonePvP(ref ActionSetting)","c":"6a1cad40508d","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyDamnationPvE(ref ActionSetting)","c":"95922ae118d4","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyDecimatePvE(ref ActionSetting)","c":"fd7724ad62a0","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyDefiancePvE(ref ActionSetting)","c":"201ba07167aa","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyEquilibriumPvE(ref ActionSetting)","c":"db756a25360f","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyFellCleavePvE(ref ActionSetting)","c":"e2e829c18d69","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyFellCleavePvP(ref ActionSetting)","c":"4facda9e7928","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyHeavySwingPvE(ref ActionSetting)","c":"541d0d03cfa8","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyHolmgangPvE(ref ActionSetting)","c":"17371d1fc758","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyInfuriatePvE(ref ActionSetting)","c":"fc2ad92ed6bf","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyInnerBeastPvE(ref ActionSetting)","c":"e0220220b75a","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyInnerChaosPvE(ref ActionSetting)","c":"5999be8b6eab","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyInnerChaosPvP(ref ActionSetting)","c":"ea6a19a676b1","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyInnerReleasePvE(ref ActionSetting)","c":"c0689fe82e58","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyMaimPvE(ref ActionSetting)","c":"0086fdb88bd0","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyMythrilTempestPvE(ref ActionSetting)","c":"1ada0ac04fe7","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyNascentFlashPvE(ref ActionSetting)","c":"fc69f0b678ad","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyOnslaughtPvE(ref ActionSetting)","c":"6d33460ebd35","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyOnslaughtPvP(ref ActionSetting)","c":"e3812b8ccb23","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyOrogenyPvE(ref ActionSetting)","c":"d20c4197ab1a","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyOrogenyPvP(ref ActionSetting)","c":"1bcbcba9a7e8","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyOverpowerPvE(ref ActionSetting)","c":"c7be80fb34af","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyPrimalRendPvE(ref ActionSetting)","c":"01bfe1261835","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyPrimalRendPvP(ref ActionSetting)","c":"a493a7291797","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyPrimalRuinationPvE(ref ActionSetting)","c":"80a7a73f2474","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyPrimalRuinationPvP(ref ActionSetting)","c":"3b10843347e3","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyPrimalWrathPvE(ref ActionSetting)","c":"a48c93e72b0c","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyPrimalWrathPvP(ref ActionSetting)","c":"3d701727a597","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyRawIntuitionPvE(ref ActionSetting)","c":"d64b7c416512","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyReleaseDefiancePvE(ref ActionSetting)","c":"163f24e9ea6a","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyShakeItOffPvE(ref ActionSetting)","c":"91d43fbd3b34","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifySteelCyclonePvE(ref ActionSetting)","c":"3d29e04ff303","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyStormsEyePvE(ref ActionSetting)","c":"9feee1d14c09","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyStormsPathPvE(ref ActionSetting)","c":"342857c315b6","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyThrillOfBattlePvE(ref ActionSetting)","c":"8cc17bf65065","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyTomahawkPvE(ref ActionSetting)","c":"b80f2c0dc98f","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyUpheavalPvE(ref ActionSetting)","c":"bfe64763d56a","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyVengeancePvE(ref ActionSetting)","c":"c8db2ba05cd9","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.MoveForwardAbility(IAction, out IAction?)","c":"af7b3c7e7a20","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.MoveForwardGCD(out IAction?)","c":"58ef5775e283","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.NoRoomForAreaCombo","c":"b217f9b36b2f","t":"d48080bdce56","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"WarriorRotation.OnslaughtMax","c":"32bad157dba1","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.PrimalRuinationPvEReady","c":"32aa900341be","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.PrimalWrathPvEReady","c":"610e399b7517","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.ProvokeGCD(out IAction?)","c":"1b0cd4c385ff","t":"9cb93eed1b1d","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"WarriorRotation.TankStance","c":"c5c81b50370d","s":"2026-12-31T18:00Z"}

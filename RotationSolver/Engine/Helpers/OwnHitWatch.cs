@@ -85,6 +85,9 @@ internal static class OwnHitWatch
 	/// for DamagePerPotency; others are kept per action for MeasuredPotency. A Masked Carnivale hit on an enemy weak to
 	/// it goes to WeaknessFactor; hits on immune enemies or under PvP Guard are dropped.
 	/// </summary>
+	/// <param name="actionId">The action that hit.</param>
+	/// <param name="amount">The damage it dealt to its main target.</param>
+	/// <param name="target">The main target, for its weakness in the Masked Carnivale; null where unknown.</param>
 	internal static void Hit(uint actionId, uint amount, IBattleChara? target = null)
 	{
 		if (amount == 0)

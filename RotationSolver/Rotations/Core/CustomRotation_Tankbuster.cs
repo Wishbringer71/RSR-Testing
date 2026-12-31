@@ -507,6 +507,9 @@ public partial class CustomRotation
 	/// he is about to die, a pull is on him, the plan for a measured tankbuster needs it, or an unmeasured one lands
 	/// before it is back. Pull and unmeasured one count only while his single defence would use it.
 	/// </summary>
+	/// <param name="help">The action on another member.</param>
+	/// <param name="own">What he would use on himself instead; the same action where it can go on either.</param>
+	/// <param name="usedInDefence">Whether his single defence would use it for the hit.</param>
 	protected static bool NeedsHelpHimself(IBaseAction help, IBaseAction own, bool usedInDefence = true)
 	{
 		var player = Player;
@@ -1094,6 +1097,11 @@ public partial class CustomRotation
 		return false;
 	}
 
+	/// <summary>
+	/// Presses one action of the tankbuster plan on the player once the hit is near enough for its duration to cover
+	/// it, last charge and running status allowed. A refusal outside a lock, cast or stun is noted, which leaves it out
+	/// of the plan for a GCD. On success it traces the reason and sets LifeSavingAhead.
+	/// </summary>
 	private static bool PressForTankbuster(IBaseAction action, TankbusterPlan plan, float gcd, string why, out IAction? act,
 		bool notesRefusal = true, bool isInvulnerability = false)
 	{

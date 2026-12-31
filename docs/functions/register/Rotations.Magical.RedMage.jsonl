@@ -1,36 +1,206 @@
+{"k":"BeirutaRDM","c":"ece6390be3d1","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.AccelerateEndingSoon","c":"a05b42d5cc53","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.AttackAbility(IAction, out IAction?)","c":"05021a15f545","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaRDM.CanContinueTrackedMeleeCombo(out IAction?)","c":"152fd562e1bd","x":"Gives the next step of the melee combo tracked in _activeMeleeTrack, step 3 asked before step 2, judged by the last GCD or the mana stacks; in the single-target line the Manafication versions go first. Clears the track and gives false in the finisher chain or without mana stacks. False too when the step itself cannot be used, for example out of range.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"BeirutaRDM.CanHealSingleSpell","c":"af9a7b97cc53","x":"Allows single-target GCD heals only with the GCD-heal option on or when no healer in the party is alive, on top of the base conditions.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaRDM.CanHoldOrWaitForMeleeRange()","c":"c876dd5f18ec","x":"True for up to 2 seconds after the player is found with no enemy within 3 yalms, so the combo waits for him to return. Starts and resets its own timer; always false with the hold option off or an enemy in range.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaRDM.CanRescueMovementWithOgcd(bool, bool, bool, out IAction?)","c":"6cf8ba63add8","x":"Gives an ability that makes the next spell instant while moving: Acceleration first, unless blocked or Swiftcast or Grand Impact is ready, then Swiftcast unless blocked or kept for raises. Both may spend the last charge. False during a melee combo, the finisher chain or at 3 mana stacks. It does not check whether the player moves.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaRDM.CanUseAccelerationForWindowAlignment(bool, bool)","c":"5fe7bdeb38c8","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaRDM.CanUseManaficationNow(bool)","c":"a66692b4f4ba","x":"True when Manafication fits the burst: in combat after the opening window, burst on, an enemy in maximum range, no combo or finisher running, and Embolden active or ready within 5 seconds. False when gateMelee is set or near the mana cap in melee range.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaRDM.CountDownAction(float)","c":"09dfc037e164","x":"Casts Verthunder at once whenever Dualcast is up, whatever time is left on the countdown; otherwise hardcasts Veraero so that it lands at the pull.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaRDM.DefenseAreaAbility(IAction, out IAction?)","c":"95c3a583af84","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaRDM.DesiredMeleeTrackForCurrentState()","c":"e0378370aac4","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaRDM.DisplayRotationStatus()","c":"981293f088d5","x":"Draws the live combo state in the status tab: adjusted melee action ids, mana stacks, CanUse of the melee follow-ups, enemy counts per AoE spell, seconds until Embolden and the pooling and gating flags.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaRDM.DrawStatus(string, object)","c":"efeb16af1602","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.EmboldenRem()","c":"059677ecebaa","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.EmergencyAbility(IAction, out IAction?)","c":"ad316f3f35eb","s":"2026-12-31T20:24Z"}
 {"k":"BeirutaRDM.EstimateRemainingSeconds(dynamic, float, float)","c":"6ff4accfecb3","x":"Returns the seconds, counted from the end of the running GCD and rounded up to stepSeconds, until the cooldown has a charge; 0 when one is ready, -1 when none returns within maxProbeSeconds.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaRDM.GeneralAbility(IAction, out IAction?)","c":"c96b810fa928","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaRDM.GeneralGCD(out IAction?)","c":"8dc062632552","s":"2026-12-31T20:24Z"}
 {"k":"BeirutaRDM.GetTargetAoeCount(IBaseAction)","c":"0632ffbe6159","x":"Returns the most enemies one cast of the action could hit, trying every visible enemy in range as the centre and counting those whose hitbox its effect radius reaches. 0 when there is none; costs a pairwise pass over all enemies.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaRDM.HasAnyInstantTool","c":"252d03d7e9f9","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.HasInstantBuffToSpend","c":"c3b03ae66c68","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.HasValidTarget","c":"658c2fa3b16e","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.HealSingleGCD(out IAction?)","c":"311ec15c4ab4","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaRDM.InCombatWithTarget","c":"6122448014b7","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.InFinisherChain()","c":"477f181fbcca","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.InMeleeRange3","c":"42515e5f656b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.IsAnyMeleeComboInProgress()","c":"df6738d0cd61","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.IsBurstLocked","c":"a5e2221ae91f","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.IsImpactAoeDesired(int)","c":"a898db479540","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.IsLastAoEComboStep()","c":"7b9d975e14cf","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaRDM.IsLastSTComboStep()","c":"8ced779e52db","x":"True when the last GCD was Enchanted Riposte, Zwerchhau or Redoublement, in either the normal or the Manafication ranged version. Redoublement as the combo's last step counts too.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaRDM.IsMeleeAoeDesired()","c":"4cec7d04c5dd","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.IsMeleeCommitWindow(float)","c":"db85b82681e9","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.IsOpen","c":"fdda4b58169e","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.IsOpenForGrandImpact","c":"57debebeb2e1","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.IsPoolingWindow(float)","c":"7b6299784606","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.IsSpellAoeDesired()","c":"d9bfed78e6ba","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.IsTargetAoeAtLeast(IBaseAction, int)","c":"3d26ea2fc8c6","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaRDM.IsUnsafeForManafication()","c":"b647cbe30b91","x":"True right after any enchanted melee step, Verholy, Verflare or Scorch, or while Scorch or Resolution can be used, when Manafication would disturb the running combo.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaRDM.IsZeroGcdFirst5s","c":"c7a0eed31efd","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.IsZeroGcdManaficationLock","c":"6ac4bfcbe6a0","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.MeleeComboTrack","c":"1f38902139aa","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.MoveBackAbility(IAction, out IAction?)","c":"fa40d3fa67a8","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaRDM.MoveForwardAbility(IAction, out IAction?)","c":"673173230141","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaRDM.MoveThresholdMet","c":"c5d7b0737cb6","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.MoveThresholdMetForReprise","c":"2b28d706aa65","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.MoveThresholdMetForRescue","c":"74392854dd3a","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.NearManaCap","c":"3339d7686e09","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.NearPoolingCap","c":"197c47df1fca","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.NeedsMovementRescue(bool, bool)","c":"b1a661f73f92","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaRDM.NextGcdIsAnyMeleeStep(IAction)","c":"8be26b10b8b9","x":"True when the planned GCD is a plain or enchanted sword action: Riposte, Zwerchhau, Redoublement, any Moulinet step or Reprise. Verholy, Verflare, Scorch and Resolution do not count.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaRDM.NextGcdIsBlockedForInstants(IAction)","c":"1f5e804cc8b3","x":"True when the planned GCD is an enchanted melee step, Enchanted Reprise, Verholy, Verflare, Scorch or Resolution, so Swiftcast and Acceleration would be wasted before it.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaRDM.OpenWindowGcd","c":"a00dc6f32361","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.OpenWindowSeconds","c":"0b1f2f4a1f42","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.RaiseGCD(out IAction?)","c":"5237a4642b9a","s":"2026-12-31T20:24Z"}
 {"k":"BeirutaRDM.RegisterMeleeStarter(MeleeComboTrack, float)","c":"0c4e88b6535c","x":"Records that a melee combo starts on the given track, and switches the commit lock on when the start falls into the open part of the Embolden pooling window. Called when the starter is chosen, not when it has been cast.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaRDM.ShouldBlockUtilityCast()","c":"44cef222cf86","x":"True during burst combos: under Manafication or Embolden, at 3 mana stacks, with Magicked Swordplay, Grand Impact, Scorch or Resolution available, or after Riposte or Zwerchhau. Callers hold GCD heals and raises then if their options are on.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaRDM.ShouldGateMeleeStarterAndManafication(float)","c":"6700f752eec5","x":"True while a new melee combo and Manafication wait for Embolden in the pooling window. False under Embolden, with the commit lock on, a few seconds before Embolden, or earlier when the triple-combo option is on and its mana was reached.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaRDM.ShouldHighManaDumpWithEnchantedReprise()","c":"e7f7b55f967d","x":"True when mana is close to the cap, no enemy is within 3 yalms, and neither a melee combo, finisher, mana stack, Magicked Swordplay nor the Embolden gate stands in the way, so Enchanted Reprise may spend it.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaRDM.ShouldSpendAccelerationOnTwoTargetSpell(bool, bool)","c":"0b572377b513","x":"True when Acceleration may go into the two-target Impact: it is active, no melee combo or finisher runs, and not both Verfire and Verstone are ready, or they are but the player has been moving long enough with no other instant.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaRDM.ShouldUseAccelerationForMovement(bool, bool)","c":"a40b3bc0ecb4","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.ShouldUseFallbackAoeSpells()","c":"d661f6ae05bd","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.ShouldUseImpactAsAccelExpirySaver()","c":"8084c50abca0","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.ShouldUseImpactAtThreeTargets()","c":"cec49c28d94b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.ShouldUseImpactAtTwoTargets()","c":"0777ca0dd911","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.ShouldUseImpactInOpener()","c":"d53849cab213","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.ShouldUseSwiftForMovement(bool)","c":"28f2facb0a57","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.TryContinueComboGCD(out IAction?)","c":"dbc2fbdca70e","x":"Gives the next step of a melee combo in progress and clears the hold timer. When the step cannot be used, for example out of range, it gives false both during the 2 s hold and after it; the hold option only drives the timer. False without a tracked combo.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaRDM.TryFallbackGCD(out IAction?)","c":"1fcb74e746c1","x":"Gives the last-resort hard cast when neither Swiftcast nor a Verfire or Verstone proc is up: from 3 targets Veraero II or Verthunder II, the lower mana colour first, else Jolt. Out of combat it may give Vercure to prepare Dualcast if that option is on. False in the melee combo or finisher chain, and once the player has moved past the set time without an instant cast.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaRDM.TryFinisherGCD(out IAction?)","c":"da563f6c1945","x":"Gives the melee finisher: Resolution, then Scorch, then at 3 mana stacks Verholy or Verflare. Under Embolden or at a gap of 19 or more the lower mana colour decides; otherwise a ready Verfire proc picks Verholy and a ready Verstone proc Verflare, then the lower colour, then whichever can be used. False below 3 stacks when neither Resolution nor Scorch can go.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[["session-1703","2026-12-31T20:25Z"]]}
+{"k":"BeirutaRDM.TryGrandImpactGCD(out IAction?)","c":"68e31500e33c","x":"Gives Grand Impact once the opening window plus 3 s has passed. False during a melee combo, the finisher chain or at 3 mana stacks, and while Acceleration is about to run out, so that is spent first.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaRDM.TryLongCastTwoGCD(out IAction?)","c":"51536cd21fb5","x":"Spends an instant cast on Impact, Scatter or a Verthunder/Veraero chosen by mana gap. Order: Acceleration about to end (Impact from 2 targets); Swiftcast without a proc (Scatter); Acceleration when not both procs are up or while moving (Impact from 2); then Dualcast, Swiftcast or opener Acceleration (Impact from 3). False in the melee combo, finisher chain or at 3 stacks.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaRDM.TryOpenerGCD(out IAction?)","c":"84b6479e8edd","x":"Gives the instant GCD of the opening window, which lasts as long as the opener option sets: Impact at 3 targets, or 2 under Acceleration, else Verthunder III or Verthunder. Needs an enemy in range, no melee combo or mana stacks, and Dualcast, Swiftcast, Acceleration, Embolden or Manafication up.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaRDM.TryProcGCD(out IAction?)","c":"0d761b41d64d","x":"Gives Verfire or Verstone when no Dualcast, Swiftcast or opener Acceleration waits to be spent. With both procs the one ending first goes, at equal time the one feeding the lower mana colour, and only while standing still the other serves as fallback; with one proc that one goes. False in the melee combo, finisher chain or at 3 mana stacks.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaRDM.TryRepriseGCD(out IAction?)","c":"681f8beb3ca0","x":"Gives Enchanted Reprise in two cases: to dump mana near the cap when no enemy is within 3 yalms and no combo is held for Embolden, whatever the option says; or, with the movement option on, after moving past the set time without mana stacks, with a colour below 50, no instant cast at hand and neither Acceleration nor Swiftcast able to help. The second waits while mana is pooled.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaRDM.TrySelectTwoAimingGap11(out IAction?)","c":"81f54bff74b3","x":"Picks Veraero or Verthunder by the mana gap, the other as fallback, without checking for an existing proc. From 42 black and 31 white mana up to 73 of each it feeds the lower colour; outside that band it steers to a gap of 11: above 11 the lower colour, at or below 11 the leading one. A tie counts as black leading.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaRDM.TryStartComboGCD(out IAction?, float)","c":"f674eb14130d","x":"Decides whether a melee combo may begin now: burst on, opening window over, no Swiftcast, finisher or combo running, enough mana, and a reason such as Manafication, Magicked Swordplay about to end or up under Embolden, mana near its cap, or with pooling on no hold for Embolden. Then it asks for the starter, area track from 3 targets, which itself refuses while the hold for Embolden stands.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaRDM.TryStartTrackedMeleeStarter(MeleeComboTrack, out IAction?, float)","c":"57aa60ea85b2","x":"Gives the first step of a melee combo on the wanted track, never under Swiftcast or Dualcast, and records track, time and commit lock. False while the combo is held for Embolden. Area track: Enchanted Moulinet, after up to 2 s of waiting for melee range. Single track: Enchanted Riposte, unless moving with that option on, else beyond 3 yalms under Manafication the ranged version.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaRDM.TryUse(out IAction?, IBaseAction[])","c":"ceeedd3bb3bb","x":"Gives the first of the passed actions, in the order given, whose CanUse allows it with default checks. False with a null action when none does.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaRDM.TryUseAeroPair(out IAction?, bool)","c":"0c03b74dd722","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaRDM.TryUseSkipStatus(out IAction?, IBaseAction[])","c":"f6679f3b0c45","x":"Gives the first of the passed actions, in the order given, that can be used without the check for the status the action provides, so a Verthunder or Veraero goes even while its Verfire or Verstone proc is already up. False with a null action when none can.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaRDM.TryUseThunderPair(out IAction?, bool)","c":"82f6934272ec","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaRDM.UpdateActiveMeleeTrack()","c":"2b7592c28b6b","x":"Sets _activeMeleeTrack to single target or AoE from the last melee GCD, else from whichever follow-up can be used (AoE first). Clears it in the finisher chain, at 3 mana stacks or when no combo is running.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaRDM.UpdateMeleeCommitLock()","c":"26723841518f","x":"Releases the melee commit lock after Embolden has been seen on the player and then ended. While the lock is on without Embolden ever appearing it stays on; nothing here sets it.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaRDM.UpdateTripleComboReached(float)","c":"2d92fd1af6de","x":"Latches _tripleComboReached once both manas reach the triple-combo amount inside the Embolden pooling window, and clears it as soon as that window is not open. embRem is the seconds until Embolden.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaRDM.WantsInstantForOgcdWindow(IAction, bool, bool, bool)","c":"e99881554075","x":"True when Fleche or Contre Sixte comes back within 2 seconds after this GCD and the next GCD is a hardcast outside any melee combo, so an instant cast is worth making room for the weave.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"RDM_DefaultPvP","c":"46944d0c0ec8","s":"2026-12-31T18:00Z"}
+{"k":"RDM_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"9dc349bf75af","s":"2026-12-31T20:24Z"}
+{"k":"RDM_DefaultPvP.DefenseSingleAbility(IAction, out IAction?)","c":"e7acd8d21dea","s":"2026-12-31T20:24Z"}
+{"k":"RDM_DefaultPvP.GeneralGCD(out IAction?)","c":"3c5ff7e0b6fb","s":"2026-12-31T20:24Z"}
+{"k":"RDM_Reborn","c":"9433a5559274","s":"2026-12-31T18:00Z"}
+{"k":"RDM_Reborn.AttackAbility(IAction, out IAction?)","c":"a84208a609ae","s":"2026-12-31T20:24Z"}
+{"k":"RDM_Reborn.BurstMedicineWindow","c":"f62d76945fdc","s":"2026-12-31T18:00Z"}
+{"k":"RDM_Reborn.CanHealSingleSpell","c":"29d2f8525ff2","s":"2026-12-31T18:00Z"}
 {"k":"RDM_Reborn.CountDownAction(float)","c":"ee9c1ba4713b","x":"Returns Veraero once the countdown is down to its cast time plus lead; before that, or when it cannot be cast, the base's choice.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"RDM_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"d9d9bd0900c6","s":"2026-12-31T20:24Z"}
+{"k":"RDM_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"cc0d2d547117","s":"2026-12-31T20:24Z"}
+{"k":"RDM_Reborn.EmergencyAbility(IAction, out IAction?)","c":"c05f5d44cfb2","s":"2026-12-31T20:24Z"}
+{"k":"RDM_Reborn.GeneralGCD(out IAction?)","c":"5b2d895c2661","s":"2026-12-31T20:24Z"}
+{"k":"RDM_Reborn.HealSingleGCD(out IAction?)","c":"f9711956132c","s":"2026-12-31T20:24Z"}
+{"k":"RDM_Reborn.MoveBackAbility(IAction, out IAction?)","c":"fa40d3fa67a8","s":"2026-12-31T20:24Z"}
+{"k":"RDM_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"673173230141","s":"2026-12-31T20:24Z"}
+{"k":"RDM_Reborn.RaiseGCD(out IAction?)","c":"41ad40f27e91","s":"2026-12-31T20:24Z"}
+{"k":"RDM_Reborn.SwiftcastForDamage","c":"925f5259159c","s":"2026-12-31T20:13Z"}
 {"k":"RedMageRotation","c":"4e63828291fc","x":"Base of the Red Mage rotations: exposes both mana gauges, mana stacks and own statuses, names Verraise as the resurrection, works out the mana wanted for the melee combo, and sets the use conditions of the Red Mage actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"RedMageRotation.BlackMana","c":"8897893b0be4","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.BlackWhiteEqual","c":"e9a7b8852963","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.CanGrandImpact","c":"64a648ee6516","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.CanInstantCast","c":"bc5062b247bc","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.CanMagickedSwordplay","c":"4debbbfb7d0e","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.CanPrefulgence","c":"7d5536d51060","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.CanUseFlare","c":"0f1d725efbe3","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.CanUseHoly","c":"99d88c1f7822","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.CanVerBoth","c":"0352be89ee61","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.CanVerEither","c":"0b565aea2207","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.CanVerFire","c":"6b2e7bd5211b","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.CanVerStone","c":"6784725b7f0e","s":"2026-12-31T18:00Z"}
 {"k":"RedMageRotation.DisplayBaseStatus()","c":"04932bd61be1","x":"Draws both mana gauges, mana stacks, Embolden's cooldown and the mana thresholds of the melee combo as ImGui text.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RedMageRotation.EnoughManaComboNoPooling","c":"0da7ce2f005d","t":"aea2fb37b275","x":"True while Magicked Swordplay is up or both gauges reach ManaNeededNoPooling, one threshold for both colours: the cost of the combo, more while Embolden is still to come.","why":"No asymmetric pooling here: both colours are held against the same ManaNeededNoPooling, RedMageRotation.cs:205","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"RedMageRotation.EnoughManaComboPooling","c":"e53c29f16227","t":"aea2fb37b275","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"RedMageRotation.HasAccelerate","c":"e0ebf6238a70","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.HasDualcast","c":"29a0b1d94d5c","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.HasEmbolden","c":"1e79a14fe10d","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.HasEmbolden2","c":"642d9e869520","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.HasEnoughManaFor1Combo","c":"6728ca0b9cb5","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.HasEnoughManaFor23Combo","c":"d7cf92e91e0b","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.HasEnoughManaFor4Combo","c":"af1f430379cc","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.HasManafication","c":"d2a99697c5ec","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.HasThornedFlourish","c":"731ada2aef14","s":"2026-12-31T18:00Z"}
 {"k":"RedMageRotation.IsInMeleeCombo","c":"1ec4df4a9bb5","x":"True when the last combo action still has a follow-up at this level: Zwerchhau and Redoublement also need the mana or Magicked Swordplay, then Verholy or Verflare, Scorch and Resolution.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RedMageRotation.ManaHeldForEmbolden(int)","c":"f331c4f51fcd","t":"d325660e5ef8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"RedMageRotation.ManaNeeded()","c":"6cc4e4a1d83d","t":"42e6fd513c74","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"RedMageRotation.ManaNeededBlack()","c":"914941266524","t":"44bd1e525fef","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"RedMageRotation.ManaNeededNoPooling()","c":"6af1f2cae568","x":"Returns the mana per color from which the melee combo goes: its cost at the current level, or more while Embolden is still to come, up to the point where both gauges would overflow before it returns.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RedMageRotation.ManaNeededWhite()","c":"54bfa522c15f","t":"cda789869c33","x":"Returns the white mana asked for before the melee combo: 20 before Zwerchhau, 35 before Redoublement, 50 before Embolden. With Embolden 50 while it is up, 60 with more than 80 s left until it returns, 50 down to 30 s, and 92 in the last 30 s (black asks 81).","why":"\"Pools to 42|31\" and the fallbacks do not match: it returns 92 near Embolden and 60 far from it, RedMageRotation.cs:126-137","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"RedMageRotation.ManaStacks","c":"3780019a54b5","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ManaStacksMaxed","c":"10b4cdfbeadc","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.MedicineType","c":"ea81a026fffb","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyAccelerationPvE(ref ActionSetting)","c":"4d84b6524986","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyContreSixtePvE(ref ActionSetting)","c":"0f89239240ee","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyCorpsacorpsPvE(ref ActionSetting)","c":"cfc1382c8517","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyCorpsacorpsPvP(ref ActionSetting)","c":"b1327318ebe9","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyDisplacementPvE(ref ActionSetting)","c":"d5e76dc7380e","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyDisplacementPvP(ref ActionSetting)","c":"71df8d729e00","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEmboldenPvE(ref ActionSetting)","c":"4939d69ebd5b","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEmboldenPvP(ref ActionSetting)","c":"0946ea3fcca4","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEnchantedMoulinetDeuxPvE(ref ActionSetting)","c":"c7c6f52ba6a4","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEnchantedMoulinetPvE(ref ActionSetting)","c":"1958bf24303e","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEnchantedMoulinetTroisPvE(ref ActionSetting)","c":"4e8ec96e0b4c","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEnchantedRedoublementPvE(ref ActionSetting)","c":"f4fd7f721559","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEnchantedRedoublementPvE_45962(ref ActionSetting)","c":"e52ea2a40a53","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEnchantedRedoublementPvP(ref ActionSetting)","c":"f97c4773ae01","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEnchantedReprisePvE(ref ActionSetting)","c":"840394a8e88b","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEnchantedRipostePvE(ref ActionSetting)","c":"780cba96a377","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEnchantedRipostePvE_45960(ref ActionSetting)","c":"953915811622","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEnchantedRipostePvP(ref ActionSetting)","c":"8221ae60719c","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEnchantedZwerchhauPvE(ref ActionSetting)","c":"4757acc7f701","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEnchantedZwerchhauPvE_45961(ref ActionSetting)","c":"d0a1e0a0cc25","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEnchantedZwerchhauPvP(ref ActionSetting)","c":"a65c43e7b9c6","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyEngagementPvE(ref ActionSetting)","c":"0bcb39e4a5a5","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyFlechePvE(ref ActionSetting)","c":"73c6368291eb","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyFortePvP(ref ActionSetting)","c":"1db788894273","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyGrandImpactPvE(ref ActionSetting)","c":"57e9aaa66eae","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyGrandImpactPvP(ref ActionSetting)","c":"0f8a8c6a854e","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyImpactPvE(ref ActionSetting)","c":"6d65cb4545e4","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyJoltIiPvE(ref ActionSetting)","c":"b981ed00e09c","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyJoltIiiPvE(ref ActionSetting)","c":"c52605e963b9","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyJoltIiiPvP(ref ActionSetting)","c":"98711348fe99","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyJoltPvE(ref ActionSetting)","c":"6489844ca4bf","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyMagickBarrierPvE(ref ActionSetting)","c":"d97bc2585e26","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyManaficationPvE(ref ActionSetting)","c":"2d10259d2b35","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyMoulinetPvE(ref ActionSetting)","c":"e75dabe3373d","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyPrefulgencePvE(ref ActionSetting)","c":"01a01b7554fe","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyPrefulgencePvP(ref ActionSetting)","c":"f0b5f567fa03","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyRedoublementPvE(ref ActionSetting)","c":"2812e9b3ce60","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyReprisePvE(ref ActionSetting)","c":"0e1e251570e9","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyResolutionPvE(ref ActionSetting)","c":"455e60d215c8","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyResolutionPvP(ref ActionSetting)","c":"c06225bb0d03","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyRipostePvE(ref ActionSetting)","c":"253dd8dc0fe3","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyScatterPvE(ref ActionSetting)","c":"7dbf8623ee65","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyScorchPvE(ref ActionSetting)","c":"74666cd9dafd","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyScorchPvP(ref ActionSetting)","c":"f107d8e6c1fe","s":"2026-12-31T18:00Z"}
 {"k":"RedMageRotation.ModifySouthernCrossPvP(ref ActionSetting)","c":"60752d45ca6b","t":"35a1e86d8271","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"RedMageRotation.ModifyVeraeroIiPvE(ref ActionSetting)","c":"af94ed70a992","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyVeraeroIiiPvE(ref ActionSetting)","c":"c21944c5fe4c","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyVeraeroPvE(ref ActionSetting)","c":"8647c802308a","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyVercurePvE(ref ActionSetting)","c":"6751e685bb99","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyVerfirePvE(ref ActionSetting)","c":"ed3f2b20245b","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyVerflarePvE(ref ActionSetting)","c":"2a9b2ab3d9df","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyVerholyPvE(ref ActionSetting)","c":"cb8330340c35","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyVerraisePvE(ref ActionSetting)","c":"3ef8258a0d98","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyVerstonePvE(ref ActionSetting)","c":"072502328b97","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyVerthunderIiPvE(ref ActionSetting)","c":"1b9e7acfd5d7","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyVerthunderIiiPvE(ref ActionSetting)","c":"4b2e177bb9a4","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyVerthunderPvE(ref ActionSetting)","c":"8da9e47f879c","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyViceOfThornsPvE(ref ActionSetting)","c":"cc45937bc17d","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyViceOfThornsPvP(ref ActionSetting)","c":"01f9e86194e7","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.ModifyZwerchhauPvE(ref ActionSetting)","c":"38c41616c2a2","s":"2026-12-31T18:00Z"}
+{"k":"RedMageRotation.MoreBlackMana","c":"63d458d41cfc","s":"2026-12-31T18:00Z"}
 {"k":"RedMageRotation.MoreWhiteMana","c":"5be5aa61299c","t":"78440682ce12","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"RedMageRotation.Raise","c":"d37d9694e381","s":"2026-12-31T18:00Z"}
 {"k":"RedMageRotation.VerEndsFirst","c":"e48ab98c3bf7","x":"Names which proc runs out first, \"VerStone\" or \"VerFire\", or \"Equal\" for the same time left; null unless both are up.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RedMageRotation.VerFireTime","c":"6014ca75253f","t":"dabe12162cf8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"RedMageRotation.VerStoneTime","c":"f94b49f6b137","t":"6ffe18d68a06","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"RedMageRotation.WhiteMana","c":"07d92c722223","s":"2026-12-31T18:00Z"}

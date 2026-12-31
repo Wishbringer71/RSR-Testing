@@ -442,6 +442,19 @@ internal static partial class DataCenter
 	/// there. healersOnly counts healer jobs alone, otherwise Summoner, Arcanist and Red Mage as well. MP and cooldowns are not
 	/// checked.
 	/// </summary>
+	/// <param name="excludeSelf">Skip the player, for callers asking whether anyone *else* can.</param>
+	/// <param name="healersOnly">
+	/// Count only the healer jobs, leaving Summoner and Red Mage out.
+	/// The two "only healer" hard cast modes ask for this, because their option text does: "Raise
+	/// while Swiftcast is on cooldown and other <i>healers</i> are dead". The wider question - can
+	/// anybody raise - would hold the hard cast back on the strength of a living Summoner, that is
+	/// on an assumption about what another player is going to do. The option text binds: those
+	/// modes wait for healers and for nobody else.
+	/// The feather keeps the wide set, because its option text is the opposite one and says
+	/// raiser: a Phoenix Down goes out when nobody left can raise at all.
+	/// The level check applies either way - a healer below <see cref="RaiseLevel"/> has no raise to
+	/// wait for.
+	/// </param>
 	public static bool AnyLivingRaiser(bool excludeSelf, bool healersOnly)
 	{
 		if (HasLivingRaiser(PartyMembers, excludeSelf, healersOnly))

@@ -127,6 +127,11 @@ public sealed partial class BLU_Reborn
 		return UseBreathOfMagic(out act) || UseMortalFlame(out act) || UseSongOfTorment(out act) || AetherialSparkPvE.CanUse(out act);
 	}
 
+	/// <summary>
+	/// Gives Breath of Magic, or Bristle before it where that pays. Laid fresh when no enemy carries it, unless it
+	/// waits for a planned Moon Flute; renewed on its bearer only in the last GCDs of Waxing Nocturne when it would end
+	/// before Waning does. False without it in the set or while another player's burns.
+	/// </summary>
 	private bool UseBreathOfMagic(out IAction? act)
 	{
 		act = null;
@@ -157,6 +162,11 @@ public sealed partial class BLU_Reborn
 		return Boost(BreathOfMagicPvE, PotencyOverTime(BreathOfMagicPvE, SecondsLeft(BreathOfMagicPvE, lasts)), ref act);
 	}
 
+	/// <summary>
+	/// Gives Mortal Flame, or Bristle before it where that pays, and remembers the damage raise it was cast with. Fresh
+	/// it goes where it pays and no planned Moon Flute is worth waiting for; on its bearer it is laid again only in
+	/// Waxing Nocturne when the stronger ticks until death outweigh the filler lost. False right after its own cast.
+	/// </summary>
 	private bool UseMortalFlame(out IAction? act)
 	{
 		act = null;
@@ -227,6 +237,11 @@ public sealed partial class BLU_Reborn
 		return true;
 	}
 
+	/// <summary>
+	/// Gives Song of Torment, or Bristle before it when the effect on the target runs out by the time both are cast and
+	/// Bristle pays or its boost is already up. False without it in the set, while Moon Flute is coming, or while
+	/// waiting for the flute is worth more.
+	/// </summary>
 	private bool UseSongOfTorment(out IAction? act)
 	{
 		act = null;

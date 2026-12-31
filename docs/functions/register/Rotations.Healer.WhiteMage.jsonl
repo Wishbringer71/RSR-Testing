@@ -1,52 +1,162 @@
+{"k":"BeirutaWHM","c":"b799fb02cdf5","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.AccretionAreaSafe(System.Numerics.Vector3, float, float)","c":"a301fe1d633b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.AccretionGroupHealBlocked","c":"25c7be2610d8","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.AccretionTargetSafe(IBattleChara, float)","c":"0a676ec969c0","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.AnyCritical(float)","c":"44e04e8123ec","x":"True when any living, not heal-blocked party member within the range (yalms) is below the critical HP ratio.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.AoeHealGcdPending","c":"a02ca6c69f75","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.AoeHealGcdWanted(out bool)","c":"cd98c7b713ef","x":"Returns whether an AoE heal GCD is needed and tells if it is an emergency. False while healing is off or locked, a co-healer's big heal is due or one was just cast; outside Ward Mode Presence of Mind allows only emergencies.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.AoeNeeded(float, float)","c":"e2ff06ccaf5f","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.AoeThreshold(float, float, float)","c":"4649c5c14c35","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.AttackAbility(IAction, out IAction?)","c":"56a3205488f8","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaWHM.BenedictionAvailable","c":"ee56b72060e6","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.BenedictionHealValue","c":"a305e4ddbffe","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.BenedictionModeValue","c":"bcfba9173560","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.BenedictionTankOnlyValue","c":"201735ac6de5","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.BenedictionUsage","c":"8088264bddc4","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.BurstEndingForGlareIv","c":"fc1c330da372","x":"True when the first raid buff to end leaves only enough GCDs for the remaining Glare IV stacks plus a few spare ones.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.BurstLilyPrepWanted","c":"2f27f7894448","x":"True when lilies should be spent now so that Misery is ready for raid buffs: burst is near, or running with two Blood Lilies. Only while Misery is held; may spend the last lily if one Blood Lily is missing.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.CanCastHealSpell","c":"0f68b5b2b3b6","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.CanRunHealEngine","c":"117cf25213ed","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.CanUseCurrentDia(out IAction?, bool)","c":"d8e7cca91c3e","x":"The damage over time of the level: Dia, before it Aero II, before that Aero. With skipStatusProvideCheck it goes even while the old one still runs.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaWHM.CanUseMovementHeal","c":"f84676de75b0","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.CastAoeHealWanted","c":"7ca6747f0c15","x":"True when a cast AoE heal (Medica or Cure III) is needed and Afflatus Rapture cannot cover it with any lily, the emergency one included.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.CoHealerBigHealSoon","c":"10988b165bc9","x":"True when a large delayed Astrologian heal is about to land: a living member has Giant Dominance or Macrocosmos, or Earthly Dominance with only seconds left.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.CountDownAction(float)","c":"7a671fb6291c","x":"Turns Ward Mode off and returns the pre-pull action by remaining time: potion, Stone timed to the pull, or Regen and Divine Benison on the stance tank if chosen. Null during the first second of a countdown, else the base action.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.CountInjured(float, float)","c":"7995d3044429","x":"Counts living party members within the range (yalms) who are not heal-blocked and count as injured: under half HP, or effective HP including incoming HoTs below the threshold (0..1).","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.CountdownDelayPassed(float)","c":"7a80e726fec0","x":"Returns true once the same countdown has been seen for about a second. Restarts the wait when calls stop for half a second or the remaining time jumps up, so it writes the tracking fields on every call.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.CountdownShieldStrategy","c":"0dcc5e34dc77","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.CountsAsInjured(IBattleChara, float)","c":"6217412d50c4","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.CureIiiHp","c":"5303384a10d2","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.CurrentTargetDiaMissingOrEnding(float)","c":"9f33bc288d9d","x":"True when the current target lacks the player's own Dia (Aero II, Aero) of the highest learned rank or it ends within the given seconds. False without a target.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.CurrentTetragrammatonThreshold","c":"8e819c3f119f","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.DefenseAreaAbility(IAction, out IAction?)","c":"63564904bc0e","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaWHM.DefenseSingleAbility(IAction, out IAction?)","c":"f993f2659362","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaWHM.EffectiveHpRatio(IBattleChara)","c":"03a0e717d385","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.EmergencyAbility(IAction, out IAction?)","c":"92ed156f8fd8","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaWHM.EmergencyGCD(IAction?, out IAction?)","c":"69c1d44a27ca","s":"2026-12-31T20:24Z"}
 {"k":"BeirutaWHM.EnemyAggroTank","c":"c6c512cf6024","x":"Returns the tank in the party that the player's current target is targeting; null without a target or when it targets someone else.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.FindCureIiiCenter(float)","c":"c3c1f2e49970","x":"Returns the member around whom Cure III would hit the most injured, needing at least the AoE minimum below the threshold (0..1). Null when no place reaches it or it would fill an Accretion debuff out of order.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.FindLowest(float, Func<IBattleChara, bool>)","c":"de04b9475885","x":"Returns the living party member with the lowest HP ratio within the range (yalms) that passes the filter, skipping heal-blocked members; null when none fits.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.GeneralGCD(out IAction?)","c":"e70911967879","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaWHM.HasCheaperMovementOption","c":"e6d0e0eab2b4","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.HasFreshBigMitigation(IBattleChara)","c":"80024d9486ac","x":"True when the member has one of the listed tank cooldowns (Rampart or a 30-40% mitigation) that was pressed only seconds ago, judged from the status time left.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.HasHealingLockout","c":"a5154d170f6d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.HasLiturgyOfTheBell","c":"10ba6e78830b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.HasSacredSight","c":"b52b4b1689b4","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.HasSingleHealLockoutStatus(IBattleChara)","c":"6c957aa87ced","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.HasSufficientMovement","c":"9ee01b8c23de","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.HealBoost","c":"003051fd9586","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.HoldAoeForCoHealer","c":"1264772ee093","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.InDamageBurst","c":"c771ad37fc5b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.IsFreshMitigatingTank(IBattleChara)","c":"33e542ae9cd6","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.IsHealBlocked(IBattleChara)","c":"cc8f3a81f2c1","x":"True when healing the member is pointless: Hallowed Ground, Superbolide or Living Dead is up, or Holmgang has more than about a second left. Walking Dead does not block.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.IsHealableInRange(IBattleChara?, float)","c":"8d368a74b705","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.IsJustOffHolmgang(IBattleChara)","c":"3d4804cb4c4c","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.IsMovementPreferredNextGCD(IAction)","c":"8136e01701b2","x":"True when the next GCD is Misery, Glare IV, a lily heal, Regen or a rank of Dia, so Swiftcast for movement would be wasted. False for null.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.IsPartyBurst","c":"c00f90129d79","x":"True while raid buffs are running: the current target has Chain Stratagem or Dokumori, or any party member carries one of the listed raid buffs.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.IsTankMember(IBattleChara)","c":"11dfb800cacf","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.KeepEmergencyLilyValue","c":"1f6f251440e7","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.LandingHotPotency(IBattleChara)","c":"34fbada7c57f","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.LilyAvailable(bool)","c":"59cd65b65b2c","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.LilyCapping","c":"053615000669","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.LilyRich","c":"e7d33a36d339","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.MedicaHotPending","c":"0bfec5ff003b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.MedicaHp","c":"4b7713624e9f","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.MedicaSafe","c":"8a76188f0074","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.MiseryDumpSafe","c":"6cc24bb3f541","x":"True when Misery held for raid buffs can be spent now because enough lilies will come back to rebuild three Blood Lilies before the next Presence of Mind. False when nothing is held or burst is off.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.MiseryHoldActive","c":"126d6cf2f76b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.MovementDiaDue","c":"3063e0ecd24a","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.MovementMiseryUseful","c":"5cbbfd0c4623","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.MovementRaptureUseful","c":"aa76e6cea066","x":"True when Afflatus Rapture is a useful instant on the move: outside burst, enough members hurt, usable, and a lily to spare beyond the one kept for emergencies.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.MovementRegenTarget()","c":"23fe7e41649b","x":"Returns who gets a movement Regen: the lowest injured tank without the player's Regen, else the lowest member below the movement threshold whom it would not fill out of Accretion order; null if none.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.MovementRegenUseful","c":"84f91a09004a","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.MovementSolaceTarget()","c":"bd9d9e59ebfa","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.MovementSolaceUseful","c":"1a0f5509f30c","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.MovingPastGrace","c":"79013a3d4799","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.NonTankTopUp","c":"ab7fbfecc908","x":"Returns the lowest non-tank worth a single top-up heal in Ward Mode once all non-tanks in range are shielded. Null outside Ward Mode, or when enough are low for an AoE heal.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.OnTerritoryChanged()","c":"ca13cbf7f709","x":"Turns Ward Mode off on a zone change, then runs the base handling.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.OpenerTimingPassed","c":"256130b9dbf9","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.PartyHasMedicaHot","c":"a7034de129ec","x":"True when a Medica II or III was just cast or is being cast, or at least half of the living members in range carry the player's Medica HoT.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.PotTiming","c":"8b11ae812864","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.PresenceOfMindAllowed","c":"7c52609307ce","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.PresenceOfMindOpenerSeconds","c":"9d37cb5e78c3","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.PresenceOfMindOpenerTiming","c":"253f2db99868","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.RaidBuffJobInParty","c":"40fec6a3f6fb","x":"True when a party member plays one of the listed raid-buff jobs, dead or alive. Astrologian is not listed, although Divination counts as a raid buff elsewhere.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.RaiseGCD(out IAction?)","c":"2d244faadb8f","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaWHM.RaptureHp","c":"24b4dcccd5bd","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.RaptureSafe","c":"9b914f637adc","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.SacredSightExpiring","c":"a5b21f0c0b72","x":"True when Sacred Sight would run out before its remaining stacks and a few spare GCDs are cast; the margin is larger in Ward Mode.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.SecondsToNextBurst","c":"000f116d345c","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.ShortestBurstRemaining","c":"99ecfd9b7ca6","x":"Returns the remaining seconds of the raid buff that ends first, over the target's debuffs and the party's buffs; MaxValue when none is running.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.ShouldHoldRaiseSwift","c":"e90570f34416","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.ShouldSwiftcastForMovement(IAction)","c":"00f876121672","x":"Decides whether Swiftcast goes on the next GCD while moving. The heal-only priority wants a needed cast AoE heal and no pending raise; the others skip instants, and last resort also requires that no cheaper instant exists.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.ShouldUseGlareIv","c":"77402b30d38f","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.ShouldUseMisery()","c":"75947401e7b6","x":"Decides whether Afflatus Misery goes now, given three Blood Lilies and the opener delay passed: at once on a dying target, in raid buffs or when safely rebuildable if held, otherwise in burst or while moving.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.ShouldUsePotionInCombat","c":"922af555bd91","x":"True when a combat potion may go: enabled, in combat, burst on, past the first 30 seconds if the two-minute timing is chosen, and Presence of Mind up or ready within 5 seconds.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.SolaceTankHealValue","c":"c42a0490a3cb","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.SwiftcastAvailableForMovement","c":"7ece0373f2e1","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.SwiftcastMovementPriority","c":"192917a8e8a8","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.SwiftcastReadyForMovement","c":"29a900f8ced4","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.TargetDying","c":"b6bf960c07e6","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.TetragrammatonLastValue","c":"65cf2e64c7a5","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.TetragrammatonReady","c":"575429edcee6","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.TetragrammatonSecondValue","c":"dae71515256b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaWHM.ThinAirUsageStrategy","c":"7e1407c1eedd","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaWHM.TryAccretionAbility(out IAction?)","c":"ee6ab3d465c5","x":"Offers a single heal for the member whose Accretion debuff must be filled next: Benediction, then Tetragrammaton once Benediction is unavailable. False with the top-up setting off or without such a member.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.TryAoeHealGCD(bool, out IAction?)","c":"f4997f21c138","x":"Group heal GCD for 3 or more injured within 20 yalms. Afflatus Rapture goes first in an emergency, in ward mode, while moving, or with lilies to spend; then, if a cast is possible, Medica III unless half the party has its regeneration, and Cure III around the best target; else Rapture. The last lily goes only in an emergency, in ward mode or while moving.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BeirutaWHM.TryAquaveilOn(IBattleChara, out IAction?)","c":"18f47313f9c8","x":"Offers Aquaveil on the given target unless it already has one from anyone. False with a null action otherwise.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.TryBenediction(out IAction?)","c":"4e78e6051723","x":"Offers Benediction by the usage setting: on a member in Walking Dead if chosen, then on the lowest member below the threshold, tanks only by default, without fresh mitigation. False when set to Off, as it is without custom healing settings.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaWHM.TryBenisonOn(IBattleChara, out IAction?)","c":"4904545f4df7","x":"Offers Divine Benison on the given target, spending the last charge if needed, unless it already has one from anyone.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.TryHealAbility(out IAction?)","c":"9c8dd01ebb9f","x":"Healing abilities, with automatic healing on, in combat and without Liturgy of the Bell. Order: Benediction, Tetragrammaton on a tank whose Holmgang ends, Benison before a raidwide, Benison or Aquaveil on a tank with fresh mitigation, Benison at full charges, Tetragrammaton below its threshold, tanks first and others only where no group heal is due, last a ward-mode top-up.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaWHM.TryHealGCD(out IAction?)","c":"b02f8b1d17cf","x":"Healing GCDs, with automatic healing on, in combat and without Liturgy of the Bell. Order: Afflatus Solace on a critical member or, with no Tetragrammaton ready, on a tank below his threshold; the group heals; Cure II as ward-mode top-up; Rapture to build the Blood Lily before the burst; Solace so that lilies do not cap.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaWHM.TryMovementGCD(out IAction?)","c":"b02e53928082","x":"Instant GCDs after 0.3 s of movement, not under Swiftcast. Order: lily heals where they heal enough outside burst, Afflatus Misery where not held for raid buffs, Glare IV, the damage over time if missing or ending within 11 s, and Regen after 1 s of movement without Swiftcast to use. False when Swiftcast is set to go first and is ready.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaWHM.TryRaidwideBenison(out IAction?)","c":"17921e50bd4e","x":"Divine Benison, last charge included, on the lowest member within 30 yalms who is no tank and carries none yet.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaWHM.TryTankMitigation(IBattleChara?, out IAction?)","c":"7eb6a342d627","x":"Divine Benison, else Aquaveil, on the given tank if that shield does not lie on him yet. False for null, a non-tank, one out of 30 yalms, or one that healing cannot help now (invulnerable, Living Dead, Holmgang with more than 1 s left).","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BeirutaWHM.TryTetragrammatonOn(IBattleChara, out IAction?)","c":"6d1dcffeff5f","x":"Offers Tetragrammaton on the given target, spending the last charge if needed. False under Living Dead or when the heal would fill an Accretion debuff out of order.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaWHM.TryThinAir(IAction, out IAction?)","c":"27a29a083f4a","x":"Thin Air for a raise, Medica III, Cure III or a spell of at least the set MP; the last charge goes only as the option allows. Also a charge for any spell with a cost when both charges would be full within 5 s. False while Thin Air is up or, unless raising, after another ability in this GCD.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BeirutaWHM.UpdateInfo()","c":"ae81c18e6736","x":"Runs the per-update tracking: Ward Mode toast and switch-off on death, and raidwide preparation.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"WHM_DefaultPVP","c":"e57bb3cda0ac","s":"2026-12-31T18:00Z"}
+{"k":"WHM_DefaultPVP.AttackAbility(IAction, out IAction?)","c":"d5245cc7850f","s":"2026-12-31T20:24Z"}
 {"k":"WHM_DefaultPVP.DefenseSingleAbility(IAction, out IAction?)","c":"23772bb4fd1c","t":"bf87a71d6981","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WHM_DefaultPVP.DefenseSingleGCD(out IAction?)","c":"1b12c74c05b9","s":"2026-12-31T20:24Z"}
+{"k":"WHM_DefaultPVP.EmergencyAbility(IAction, out IAction?)","c":"4a05e363e9c8","s":"2026-12-31T20:24Z"}
+{"k":"WHM_DefaultPVP.EmergencyGCD(IAction?, out IAction?)","c":"2979ca85fe89","s":"2026-12-31T20:24Z"}
+{"k":"WHM_DefaultPVP.FallsUnderAquaveil","c":"d74c9b80a98d","s":"2026-12-31T18:00Z"}
+{"k":"WHM_DefaultPVP.GeneralGCD(out IAction?)","c":"71a38e7a7fdb","s":"2026-12-31T20:24Z"}
+{"k":"WHM_DefaultPVP.HealSingleGCD(out IAction?)","c":"d42f3afe8141","s":"2026-12-31T20:24Z"}
+{"k":"WHM_DefaultPVP.TakesMiracle","c":"787fbcf5ff87","t":"cb1ae650f6ac","w":"session-2026-12-31","s":"2026-12-31T20:13Z","v":[]}
+{"k":"WHM_Reborn","c":"3b14026ff836","s":"2026-12-31T18:00Z"}
+{"k":"WHM_Reborn.AttackAbility(IAction, out IAction?)","c":"2c769fb29056","s":"2026-12-31T20:24Z"}
 {"k":"WHM_Reborn.BarrierOutlastsHolyStun()","c":"c6bf4a226442","t":"445d50e0a146","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"WHM_Reborn.BurstMedicineWindow","c":"a59bea64bebd","s":"2026-12-31T18:00Z"}
+{"k":"WHM_Reborn.CanHealAreaSpell","c":"7201c28010ab","s":"2026-12-31T18:00Z"}
+{"k":"WHM_Reborn.CanHealSingleSpell","c":"29d2f8525ff2","s":"2026-12-31T18:00Z"}
 {"k":"WHM_Reborn.CountDownAction(float)","c":"5dc3c5e52408","x":"Returns the pre-pull action by the seconds left: Stone once its cast time plus lead is reached, burst medicine under 3 s, and between 5 and 3 s Regen or Divine Benison on the tank if the setting is on; else the base's choice.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"WHM_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"52ec2a489868","s":"2026-12-31T20:24Z"}
+{"k":"WHM_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"51d2aa0c2da1","s":"2026-12-31T20:24Z"}
+{"k":"WHM_Reborn.DisplayRotationStatus()","c":"2e204f905d90","s":"2026-12-31T18:00Z"}
 {"k":"WHM_Reborn.DotGoesBeforeHoly(out IAction?)","c":"8920e8139f05","t":"a22f60ca7405","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WHM_Reborn.EmergencyAbility(IAction, out IAction?)","c":"68909069f274","s":"2026-12-31T20:24Z"}
+{"k":"WHM_Reborn.GeneralAbility(IAction, out IAction?)","c":"373306449d18","s":"2026-12-31T20:24Z"}
+{"k":"WHM_Reborn.GeneralGCD(out IAction?)","c":"f62fa7ec2270","s":"2026-12-31T20:24Z"}
+{"k":"WHM_Reborn.HealAreaAbility(IAction, out IAction?)","c":"1807065643b7","s":"2026-12-31T20:24Z"}
+{"k":"WHM_Reborn.HealAreaGCD(out IAction?)","c":"5fc246b1d1a1","s":"2026-12-31T20:24Z"}
+{"k":"WHM_Reborn.HealSingleAbility(IAction, out IAction?)","c":"59ba1210df06","s":"2026-12-31T20:24Z"}
+{"k":"WHM_Reborn.HealSingleGCD(out IAction?)","c":"edba2f2149df","s":"2026-12-31T20:24Z"}
 {"k":"WHM_Reborn.HoldForSlow(string, bool)","c":"a632278ff8da","t":"99161b77f1e3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"WHM_Reborn.HolyStunLandsIn(IBaseAction)","c":"2b02794fbef4","t":"39641c546f6b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"WHM_Reborn.HolyStunLandsIn(IBaseAction)","c":"2b02794fbef4","t":"45e674905a49","w":"writer-02-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"WHM_Reborn.LongestHolyStunInRadius(float, out int)","c":"435203e320f9","t":"67b40de0ca04","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WHM_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"be259bea2e6b","s":"2026-12-31T20:24Z"}
 {"k":"WHM_Reborn.NoBurstWindowLeft","c":"3dc9ea0eb787","t":"7bae177dd1b8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"WHM_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"8751fb7bc0d2","s":"2026-12-31T20:24Z"}
+{"k":"WHM_Reborn.RaiseGCD(out IAction?)","c":"2d244faadb8f","s":"2026-12-31T20:24Z"}
 {"k":"WHM_Reborn.SecondPressWaits()","c":"be1b90dc2b6f","t":"8747f0aeeea6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WHM_Reborn.ShouldHoldHolyForBarrier()","c":"6ddcc7cd305b","t":"44df1ba61daa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WHM_Reborn.ShouldHoldHolyWhilePackSlowed()","c":"21f3bb77f598","t":"8d284430306c","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"WHM_Reborn.ShouldStretchHolyStun()","c":"9a81e4ab5166","t":"b4b3096ed02a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WHM_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WHM_Reborn.ThinAirAheadOfRaise(IAction)","c":"1de2dd253cf1","t":"9445a579004a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WHM_Reborn.ThinAirUsageStrategy","c":"7e1407c1eedd","s":"2026-12-31T18:00Z"}
 {"k":"WHM_Reborn.TraceStretch(string)","c":"e81ab89be95a","t":"0b733de0b215","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"WHM_Reborn.TrySustainRegenOnTank(out IAction?)","c":"a3f38c4db37d","t":"83ea58a132f6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WHM_Reborn.UnderMpPressure","c":"d3c5fe768530","t":"cf90c990dd43","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -59,13 +169,59 @@
 {"k":"WhiteMageRotation.HotAgainstDotByJob(out IAction?)","c":"e4c1b2bd0311","t":"99396e3c214f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WhiteMageRotation.IsBursting()","c":"6f65f2597dc5","x":"True while Presence of Mind is active or still more than 15 s from ready; false when it is about to be ready or is ready and unused.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"WhiteMageRotation.Lily","c":"c0a5b72ee6ce","t":"301f9fd776e0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"WhiteMageRotation.LilyAfter(float)","c":"4f325578090d","t":"6defc720500d","w":"-","s":"2026-12-31T19:36Z","v":[]}
-{"k":"WhiteMageRotation.LilyAfterGCD(uint, float)","c":"0d44a571e4cc","t":"4b7694c5a0ec","w":"-","s":"2026-12-31T19:36Z","v":[]}
+{"k":"WhiteMageRotation.LilyAfter(float)","c":"4f325578090d","t":"6defc720500d","w":"session-2026-12-31","s":"2026-12-31T19:36Z","v":[]}
+{"k":"WhiteMageRotation.LilyAfterGCD(uint, float)","c":"0d44a571e4cc","t":"4b7694c5a0ec","w":"session-2026-12-31","s":"2026-12-31T19:36Z","v":[]}
 {"k":"WhiteMageRotation.LilyTime","c":"b0d78c781542","t":"e9fb059d2005","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WhiteMageRotation.LilyTimeRaw","c":"6f104f034ee9","t":"9e40beddb7ba","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WhiteMageRotation.LiturgyMaxStacks","c":"a96035d9c54f","t":"8c95ec1d0d4a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WhiteMageRotation.LiturgyTriggersLeft","c":"bdc7859dfe8a","t":"0ed043e14a1d","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"WhiteMageRotation.MedicineType","c":"be5277c0fc2c","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyAeroIiPvE(ref ActionSetting)","c":"5744a0be86dc","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyAeroPvE(ref ActionSetting)","c":"40913b558ff7","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyAetherialShiftPvE(ref ActionSetting)","c":"a6c60f29246b","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyAfflatusMiseryPvE(ref ActionSetting)","c":"fd464efab6c3","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyAfflatusMiseryPvP(ref ActionSetting)","c":"16e40ca3448b","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyAfflatusRapturePvE(ref ActionSetting)","c":"760392b3c360","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyAfflatusSolacePvE(ref ActionSetting)","c":"87799de20af5","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyAquaveilPvE(ref ActionSetting)","c":"9d6b70899582","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyAquaveilPvP(ref ActionSetting)","c":"ac1d4a1897f1","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyAssizePvE(ref ActionSetting)","c":"3b4b7667ecc2","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyAsylumPvE(ref ActionSetting)","c":"22b48180b410","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyBenedictionPvE(ref ActionSetting)","c":"5be1545dc566","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyCureIiPvE(ref ActionSetting)","c":"351114ac24e2","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyCureIiPvP(ref ActionSetting)","c":"090351230038","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyCureIiiPvE(ref ActionSetting)","c":"9c4bc56e0540","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyCureIiiPvP(ref ActionSetting)","c":"ea13c29eaad4","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyCurePvE(ref ActionSetting)","c":"d18404b14468","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyDiaPvE(ref ActionSetting)","c":"1398dc2e3585","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyDivineBenisonPvE(ref ActionSetting)","c":"b88d6d4e6041","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyDivineCaressPvE(ref ActionSetting)","c":"8186007e4587","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyGlareIiiPvE(ref ActionSetting)","c":"c56bbd07f547","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyGlareIiiPvP(ref ActionSetting)","c":"8deefd255ba9","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyGlareIvPvE(ref ActionSetting)","c":"1135eb3163d9","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyGlareIvPvP(ref ActionSetting)","c":"3f6c9e816926","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyGlarePvE(ref ActionSetting)","c":"049f695154dd","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyHolyIiiPvE(ref ActionSetting)","c":"28a23df7dea9","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyHolyPvE(ref ActionSetting)","c":"fc4fe2b6b1e9","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyLiturgyOfTheBellPvE(ref ActionSetting)","c":"d5e1da15022c","s":"2026-12-31T18:00Z"}
 {"k":"WhiteMageRotation.ModifyLiturgyOfTheBellPvE_28509(ref ActionSetting)","c":"4ae00e04c0a7","t":"57c2aa59ed5c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"WhiteMageRotation.ModifyMedicaIiPvE(ref ActionSetting)","c":"90ae09cb2e25","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyMedicaIiiPvE(ref ActionSetting)","c":"73d4c349af77","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyMedicaPvE(ref ActionSetting)","c":"47f3c8d1ab46","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyMiracleOfNaturePvP(ref ActionSetting)","c":"eb677d60437d","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyPlenaryIndulgencePvE(ref ActionSetting)","c":"e93d6a23b637","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyPresenceOfMindPvE(ref ActionSetting)","c":"21a36f70c783","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyRaisePvE(ref ActionSetting)","c":"556f146537c9","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyRegenPvE(ref ActionSetting)","c":"445a1162327e","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifySeraphStrikePvP(ref ActionSetting)","c":"41fe57d1a0e0","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyStoneIiPvE(ref ActionSetting)","c":"ff89bd8a84b4","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyStoneIiiPvE(ref ActionSetting)","c":"f988e47f44ac","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyStoneIvPvE(ref ActionSetting)","c":"81dcd178103c","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyStonePvE(ref ActionSetting)","c":"ac4e2d8f86da","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyTemperancePvE(ref ActionSetting)","c":"fa1ec9c0d7a9","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyTetragrammatonPvE(ref ActionSetting)","c":"3efe60ee88b5","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.ModifyThinAirPvE(ref ActionSetting)","c":"b2a37b0bf866","s":"2026-12-31T18:00Z"}
+{"k":"WhiteMageRotation.Raise","c":"464722788a90","s":"2026-12-31T18:00Z"}
 {"k":"WhiteMageRotation.SacredSightStacks","c":"1ae6c2f57aea","t":"eac5eb39e1a2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WhiteMageRotation.SingleTargetFiller()","c":"b451765fb4fe","t":"b0a334f1b36f","x":"Returns the potency of the best single-target filler at the player's current level (Stone up to Glare III), for DoT break-even checks.","why":"It returns a potency (140 to 350), not the filler action; WhiteMageRotation.cs:101-112","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"WhiteMageRotation.StopEnemyCastByJob(IBattleChara, float, float, out IAction?)","c":"074414747d1b","t":"1a06739d0b23","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}

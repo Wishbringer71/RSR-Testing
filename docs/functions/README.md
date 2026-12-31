@@ -13,59 +13,118 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 
 ## Seiten
 
-| Seite | Was dort steht | Einträge | verlässlich | 1× bestätigt | beschrieben | abgeleitet |
-|---|---|---|---|---|---|---|
-| [Commands](Commands.md) | Chatbefehle und Ausführung der gewählten Aktion je Frame. | 69 | 1 | 3 | 59 | 6 |
-| [Configuration](Configuration.md) | Einstellungen, ihre Speicherung und Übernahme alter Namen, dazu die gelernten Tabellen auf der Platte. | 292 | 6 | 114 | 99 | 73 |
-| [Configuration.RotationConfig](Configuration.RotationConfig.md) | Die Optionen einer Rotation: Typen, Anzeigegrenzen, Speichern je Rotation. | 68 | 4 | 42 | 20 | 2 |
-| [Configuration.Settings](Configuration.Settings.md) | Speicher der Einstellungen mit den Ebenen Allgemein, Rolle und Job, Dateien und Chatbefehl zum Setzen. | 158 | 5 | 1 | 92 | 60 |
-| [Engine](Engine.md) | Dienste des Plugins und der Beobachter der Kampfereignisse (Treffer, Wirkungen, Zustände). | 82 | 2 | 38 | 39 | 3 |
-| [Engine.Actions](Engine.Actions.md) | Eine Aktion des Spiels: Grunddaten, Abklingzeit, Zielwahl und die Prüfung, ob sie jetzt einsetzbar ist. | 405 | 13 | 200 | 138 | 54 |
-| [Engine.Attributes](Engine.Attributes.md) | Attribute an Rotationen, Einstellungen und Aktionen, die Fenster und Auswahl lesen. | 42 | 0 | 17 | 20 | 5 |
-| [Engine.Data](Engine.Data.md) | Datentypen und Aufzählungen, die Zielwahl, Automatik und Fenster teilen. | 128 | 3 | 78 | 40 | 7 |
-| [Engine.Data.Resources](Engine.Data.Resources.md) | Eingebaute Listen: Aktionen, Zustände, Gebiete, Reihenfolge der Jobs. | 4 | 0 | 0 | 4 | 0 |
-| [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1910 | 59 | 1120 | 612 | 119 |
-| [Engine.Localization](Engine.Localization.md) | Übersetzung der Texte im Fenster. | 43 | 1 | 13 | 16 | 13 |
-| [Engine.State](Engine.State.md) | Zustand des Kampfes je Frame: Gruppe, Gegner, angekündigte Treffer, Zeiten, Schutz. | 434 | 12 | 163 | 142 | 117 |
-| [Engine.Traits](Engine.Traits.md) | Passive Verbesserungen eines Jobs und ihre Stufe. | 7 | 1 | 5 | 1 | 0 |
-| [Engine.Tweaks](Engine.Tweaks.md) | Ausgleich von Animationssperre und Abklingzeit gegen Verzögerung und Bildrate. | 35 | 1 | 21 | 12 | 1 |
-| [GameData](GameData.md) | Hilfsprogramm, das Aktionen, Zustände und Rotationsgerüste aus den Spieldaten erzeugt. | 20 | 0 | 8 | 12 | 0 |
-| [GameData.Getters](GameData.Getters.md) | Leser je Blatt der Spieldaten. | 42 | 1 | 20 | 20 | 1 |
-| [GameData.Getters.Actions](GameData.Getters.Actions.md) | Leser der Aktionen und Erzeuger ihrer Einstellungen je Job. | 28 | 0 | 11 | 17 | 0 |
-| [Integrations.ActionTimeline](Integrations.ActionTimeline.md) | Aufzeichnung der eingesetzten Aktionen für das Zeitleistenfenster und ihr Export. | 32 | 0 | 7 | 19 | 6 |
-| [Integrations.IPC](Integrations.IPC.md) | Austausch mit anderen Plugins, vor allem BossMod und vnavmesh, und RSRs eigene Schnittstelle. | 82 | 2 | 8 | 48 | 24 |
-| [Plugin](Plugin.md) | Einstieg des Plugins: Laden und Entladen, Fenster, Zeichnen, Meldungen. | 29 | 1 | 1 | 20 | 7 |
-| [Rotations.Core](Rotations.Core.md) | Die Basisklasse aller Rotationen: Reihenfolge der Entscheidungen je GCD und Fähigkeit, gemeinsame Aktionen, Gegenstände. | 654 | 15 | 379 | 141 | 119 |
-| [Rotations.Duties](Rotations.Duties.md) | Zusatzaktionen besonderer Inhalte (etwa Bozja, Tiefe Gewölbe, Kreszentia) und ihre Voreinstellung. | 418 | 7 | 87 | 89 | 235 |
-| [Rotations.Healer.Astrologian](Rotations.Healer.Astrologian.md) | Basisklasse des Jobs Astrologian mit seinen Aktionen und die Rotationen für ihn. | 268 | 1 | 16 | 50 | 201 |
-| [Rotations.Healer.Sage](Rotations.Healer.Sage.md) | Basisklasse des Jobs Sage mit seinen Aktionen und die Rotationen für ihn. | 271 | 0 | 15 | 71 | 185 |
-| [Rotations.Healer.Scholar](Rotations.Healer.Scholar.md) | Basisklasse des Jobs Scholar mit seinen Aktionen und die Rotationen für ihn. | 274 | 1 | 18 | 56 | 199 |
-| [Rotations.Healer.WhiteMage](Rotations.Healer.WhiteMage.md) | Basisklasse des Jobs White Mage mit seinen Aktionen und die Rotationen für ihn. | 226 | 3 | 23 | 46 | 154 |
-| [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md) | Basisklasse des Jobs Beastmaster mit seinen Aktionen und die Rotationen für ihn. | 678 | 23 | 349 | 148 | 158 |
-| [Rotations.Limited.BlueMage](Rotations.Limited.BlueMage.md) | Basisklasse des Jobs Blue Mage mit seinen Aktionen und die Rotationen für ihn. | 300 | 1 | 83 | 33 | 183 |
-| [Rotations.Magical.BlackMage](Rotations.Magical.BlackMage.md) | Basisklasse des Jobs Black Mage mit seinen Aktionen und die Rotationen für ihn. | 200 | 1 | 12 | 39 | 148 |
-| [Rotations.Magical.Pictomancer](Rotations.Magical.Pictomancer.md) | Basisklasse des Jobs Pictomancer mit seinen Aktionen und die Rotationen für ihn. | 261 | 3 | 26 | 43 | 189 |
-| [Rotations.Magical.RedMage](Rotations.Magical.RedMage.md) | Basisklasse des Jobs Red Mage mit seinen Aktionen und die Rotationen für ihn. | 206 | 1 | 6 | 29 | 170 |
-| [Rotations.Magical.Summoner](Rotations.Magical.Summoner.md) | Basisklasse des Jobs Summoner mit seinen Aktionen und die Rotationen für ihn. | 294 | 2 | 41 | 30 | 221 |
-| [Rotations.Melee.Dragoon](Rotations.Melee.Dragoon.md) | Basisklasse des Jobs Dragoon mit seinen Aktionen und die Rotationen für ihn. | 80 | 0 | 4 | 2 | 74 |
-| [Rotations.Melee.Monk](Rotations.Melee.Monk.md) | Basisklasse des Jobs Monk mit seinen Aktionen und die Rotationen für ihn. | 187 | 2 | 22 | 20 | 143 |
-| [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md) | Basisklasse des Jobs Ninja mit seinen Aktionen und die Rotationen für ihn. | 248 | 2 | 18 | 41 | 187 |
-| [Rotations.Melee.Reaper](Rotations.Melee.Reaper.md) | Basisklasse des Jobs Reaper mit seinen Aktionen und die Rotationen für ihn. | 134 | 0 | 15 | 7 | 112 |
-| [Rotations.Melee.Samurai](Rotations.Melee.Samurai.md) | Basisklasse des Jobs Samurai mit seinen Aktionen und die Rotationen für ihn. | 124 | 1 | 4 | 5 | 114 |
-| [Rotations.Melee.Viper](Rotations.Melee.Viper.md) | Basisklasse des Jobs Viper mit seinen Aktionen und die Rotationen für ihn. | 179 | 1 | 38 | 26 | 114 |
-| [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md) | Basisklasse des Jobs Bard mit seinen Aktionen und die Rotationen für ihn. | 190 | 1 | 13 | 42 | 134 |
-| [Rotations.Ranged.Dancer](Rotations.Ranged.Dancer.md) | Basisklasse des Jobs Dancer mit seinen Aktionen und die Rotationen für ihn. | 219 | 2 | 44 | 43 | 130 |
-| [Rotations.Ranged.Machinist](Rotations.Ranged.Machinist.md) | Basisklasse des Jobs Machinist mit seinen Aktionen und die Rotationen für ihn. | 148 | 0 | 16 | 26 | 106 |
-| [Rotations.Tank.DarkKnight](Rotations.Tank.DarkKnight.md) | Basisklasse des Jobs Dark Knight mit seinen Aktionen und die Rotationen für ihn. | 167 | 1 | 24 | 26 | 116 |
-| [Rotations.Tank.Gunbreaker](Rotations.Tank.Gunbreaker.md) | Basisklasse des Jobs Gunbreaker mit seinen Aktionen und die Rotationen für ihn. | 127 | 0 | 25 | 9 | 93 |
-| [Rotations.Tank.Paladin](Rotations.Tank.Paladin.md) | Basisklasse des Jobs Paladin mit seinen Aktionen und die Rotationen für ihn. | 104 | 1 | 1 | 8 | 94 |
-| [Rotations.Tank.Warrior](Rotations.Tank.Warrior.md) | Basisklasse des Jobs Warrior mit seinen Aktionen und die Rotationen für ihn. | 90 | 0 | 10 | 6 | 74 |
-| [SourceGenerators](SourceGenerators.md) | Codeerzeuger im Bau: Einstellungen, Übersetzungen, eingebettete Rotationsdaten, Prüfung der Startreihenfolge. | 130 | 4 | 15 | 86 | 25 |
-| [UI](UI.md) | Bausteine der Fenster: Symbole, Kopfzeilen, Tooltips, lesbarer Text. | 70 | 2 | 9 | 51 | 8 |
-| [UI.MainWindow](UI.MainWindow.md) | Das Hauptfenster und seine Seiten. | 205 | 3 | 22 | 134 | 46 |
-| [UI.SearchableConfigs](UI.SearchableConfigs.md) | Bedienelemente der Einstellungen im Hauptfenster, je Art eines. | 101 | 3 | 1 | 80 | 17 |
-| [UI.TeachingMode](UI.TeachingMode.md) | Hervorhebung der nächsten Aktion auf der Kommandoleiste. | 58 | 2 | 1 | 49 | 6 |
-| [UI.TeachingMode.ElementSpecial](UI.TeachingMode.ElementSpecial.md) | Grundlage der gezeichneten Hervorhebung. | 8 | 0 | 0 | 6 | 2 |
-| [UI.Windows](UI.Windows.md) | Alle übrigen Fenster: nächste Aktion, Steuerung, Zeitleiste, Bestiarium, Overlay. | 340 | 8 | 38 | 210 | 84 |
-| [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 231 | 4 | 55 | 155 | 17 |
-| Zusammen | | 11100 | 207 | 3300 | 3237 | 4356 |
+| Seite | Was dort steht | Einträge | verlässlich | 1× bestätigt | beschrieben | Auszug | abgeleitet |
+|---|---|---|---|---|---|---|---|
+| [Commands](Commands.md) | Chatbefehle und Ausführung der gewählten Aktion je Frame. | 4 | 0 | 1 | 3 | 0 | 0 |
+| [Commands.RSCommands](Commands.RSCommands.md) | Typ aus Commands | 65 | 1 | 2 | 56 | 0 | 6 |
+| [Configuration](Configuration.md) | Einstellungen, ihre Speicherung und Übernahme alter Namen, dazu die gelernten Tabellen auf der Platte. | 169 | 5 | 83 | 62 | 0 | 19 |
+| [Configuration.OtherConfiguration](Configuration.OtherConfiguration.md) | Typ aus Configuration | 123 | 1 | 31 | 38 | 0 | 53 |
+| [Configuration.RotationConfig](Configuration.RotationConfig.md) | Die Optionen einer Rotation: Typen, Anzeigegrenzen, Speichern je Rotation. | 68 | 4 | 42 | 20 | 0 | 2 |
+| [Configuration.Settings](Configuration.Settings.md) | Speicher der Einstellungen mit den Ebenen Allgemein, Rolle und Job, Dateien und Chatbefehl zum Setzen. | 117 | 4 | 0 | 60 | 0 | 53 |
+| [Configuration.Settings.ConfigStore](Configuration.Settings.ConfigStore.md) | Typ aus Configuration.Settings | 41 | 1 | 1 | 32 | 0 | 7 |
+| [Engine](Engine.md) | Dienste des Plugins und der Beobachter der Kampfereignisse (Treffer, Wirkungen, Zustände). | 23 | 0 | 9 | 11 | 0 | 3 |
+| [Engine.Actions](Engine.Actions.md) | Eine Aktion des Spiels: Grunddaten, Abklingzeit, Zielwahl und die Prüfung, ob sie jetzt einsetzbar ist. | 219 | 8 | 101 | 72 | 0 | 38 |
+| [Engine.Actions.ActionBasicInfo](Engine.Actions.ActionBasicInfo.md) | Typ aus Engine.Actions | 76 | 2 | 53 | 16 | 0 | 5 |
+| [Engine.Actions.ActionTargetInfo](Engine.Actions.ActionTargetInfo.md) | Typ aus Engine.Actions | 125 | 3 | 46 | 60 | 0 | 16 |
+| [Engine.Attributes](Engine.Attributes.md) | Attribute an Rotationen, Einstellungen und Aktionen, die Fenster und Auswahl lesen. | 42 | 0 | 17 | 20 | 0 | 5 |
+| [Engine.Data](Engine.Data.md) | Datentypen und Aufzählungen, die Zielwahl, Automatik und Fenster teilen. | 128 | 3 | 77 | 41 | 0 | 7 |
+| [Engine.Data.Resources](Engine.Data.Resources.md) | Eingebaute Listen: Aktionen, Zustände, Gebiete, Reihenfolge der Jobs. | 4 | 0 | 0 | 4 | 0 | 0 |
+| [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1241 | 37 | 701 | 415 | 0 | 88 |
+| [Engine.Helpers.ActionTooltip](Engine.Helpers.ActionTooltip.md) | Typ aus Engine.Helpers | 76 | 3 | 65 | 7 | 0 | 1 |
+| [Engine.Helpers.CrucibleBoard](Engine.Helpers.CrucibleBoard.md) | Typ aus Engine.Helpers | 186 | 8 | 144 | 30 | 0 | 4 |
+| [Engine.Helpers.CrucibleRoute](Engine.Helpers.CrucibleRoute.md) | Typ aus Engine.Helpers | 42 | 1 | 31 | 8 | 0 | 2 |
+| [Engine.Helpers.GazeWatch](Engine.Helpers.GazeWatch.md) | Typ aus Engine.Helpers | 66 | 3 | 35 | 27 | 0 | 1 |
+| [Engine.Helpers.ObjectHelper](Engine.Helpers.ObjectHelper.md) | Typ aus Engine.Helpers | 179 | 4 | 79 | 84 | 0 | 12 |
+| [Engine.Helpers.StatusHelper](Engine.Helpers.StatusHelper.md) | Typ aus Engine.Helpers | 122 | 3 | 65 | 44 | 0 | 10 |
+| [Engine.Localization](Engine.Localization.md) | Übersetzung der Texte im Fenster. | 43 | 1 | 13 | 16 | 0 | 13 |
+| [Engine.State](Engine.State.md) | Zustand des Kampfes je Frame: Gruppe, Gegner, angekündigte Treffer, Zeiten, Schutz. | 10 | 0 | 6 | 2 | 0 | 2 |
+| [Engine.State.DataCenter](Engine.State.DataCenter.md) | Typ aus Engine.State | 424 | 12 | 157 | 140 | 0 | 115 |
+| [Engine.Traits](Engine.Traits.md) | Passive Verbesserungen eines Jobs und ihre Stufe. | 7 | 1 | 5 | 1 | 0 | 0 |
+| [Engine.Tweaks](Engine.Tweaks.md) | Ausgleich von Animationssperre und Abklingzeit gegen Verzögerung und Bildrate. | 35 | 1 | 21 | 12 | 0 | 1 |
+| [Engine.Watcher](Engine.Watcher.md) | Typ aus Engine | 59 | 2 | 29 | 28 | 0 | 0 |
+| [GameData](GameData.md) | Hilfsprogramm, das Aktionen, Zustände und Rotationsgerüste aus den Spieldaten erzeugt. | 20 | 0 | 8 | 12 | 0 | 0 |
+| [GameData.Getters](GameData.Getters.md) | Leser je Blatt der Spieldaten. | 42 | 1 | 20 | 21 | 0 | 0 |
+| [GameData.Getters.Actions](GameData.Getters.Actions.md) | Leser der Aktionen und Erzeuger ihrer Einstellungen je Job. | 28 | 0 | 11 | 17 | 0 | 0 |
+| [Integrations.ActionTimeline](Integrations.ActionTimeline.md) | Aufzeichnung der eingesetzten Aktionen für das Zeitleistenfenster und ihr Export. | 32 | 0 | 7 | 19 | 0 | 6 |
+| [Integrations.IPC](Integrations.IPC.md) | Austausch mit anderen Plugins, vor allem BossMod und vnavmesh, und RSRs eigene Schnittstelle. | 82 | 2 | 8 | 48 | 0 | 24 |
+| [Plugin](Plugin.md) | Einstieg des Plugins: Laden und Entladen, Fenster, Zeichnen, Meldungen. | 29 | 1 | 1 | 20 | 0 | 7 |
+| [Rotations.Core](Rotations.Core.md) | Die Basisklasse aller Rotationen: Reihenfolge der Entscheidungen je GCD und Fähigkeit, gemeinsame Aktionen, Gegenstände. | 33 | 3 | 14 | 14 | 0 | 2 |
+| [Rotations.Core.CustomRotation](Rotations.Core.CustomRotation.md) | Typ aus Rotations.Core | 582 | 12 | 350 | 122 | 0 | 98 |
+| [Rotations.Core.ICustomRotation](Rotations.Core.ICustomRotation.md) | Typ aus Rotations.Core | 42 | 0 | 16 | 26 | 0 | 0 |
+| [Rotations.Duties](Rotations.Duties.md) | Zusatzaktionen besonderer Inhalte (etwa Bozja, Tiefe Gewölbe, Kreszentia) und ihre Voreinstellung. | 93 | 0 | 10 | 31 | 41 | 11 |
+| [Rotations.Duties.DutyRotation](Rotations.Duties.DutyRotation.md) | Typ aus Rotations.Duties | 325 | 7 | 77 | 67 | 0 | 174 |
+| [Rotations.Healer.Astrologian](Rotations.Healer.Astrologian.md) | Basisklasse des Jobs Astrologian mit seinen Aktionen und die Rotationen für ihn. | 38 | 0 | 2 | 3 | 20 | 13 |
+| [Rotations.Healer.Astrologian.AstrologianRotation](Rotations.Healer.Astrologian.AstrologianRotation.md) | Typ aus Rotations.Healer.Astrologian | 95 | 1 | 14 | 3 | 0 | 77 |
+| [Rotations.Healer.Astrologian.BeirutaAST](Rotations.Healer.Astrologian.BeirutaAST.md) | Typ aus Rotations.Healer.Astrologian | 135 | 0 | 0 | 61 | 9 | 65 |
+| [Rotations.Healer.Sage](Rotations.Healer.Sage.md) | Basisklasse des Jobs Sage mit seinen Aktionen und die Rotationen für ihn. | 54 | 0 | 6 | 17 | 17 | 14 |
+| [Rotations.Healer.Sage.BeirutaSGE](Rotations.Healer.Sage.BeirutaSGE.md) | Typ aus Rotations.Healer.Sage | 149 | 0 | 1 | 71 | 7 | 70 |
+| [Rotations.Healer.Sage.SageRotation](Rotations.Healer.Sage.SageRotation.md) | Typ aus Rotations.Healer.Sage | 69 | 0 | 9 | 7 | 0 | 53 |
+| [Rotations.Healer.Scholar](Rotations.Healer.Scholar.md) | Basisklasse des Jobs Scholar mit seinen Aktionen und die Rotationen für ihn. | 49 | 1 | 12 | 7 | 19 | 10 |
+| [Rotations.Healer.Scholar.BeirutaSCH](Rotations.Healer.Scholar.BeirutaSCH.md) | Typ aus Rotations.Healer.Scholar | 153 | 0 | 3 | 62 | 7 | 81 |
+| [Rotations.Healer.Scholar.ScholarRotation](Rotations.Healer.Scholar.ScholarRotation.md) | Typ aus Rotations.Healer.Scholar | 75 | 0 | 6 | 7 | 0 | 62 |
+| [Rotations.Healer.WhiteMage](Rotations.Healer.WhiteMage.md) | Basisklasse des Jobs White Mage mit seinen Aktionen und die Rotationen für ihn. | 51 | 2 | 11 | 5 | 19 | 14 |
+| [Rotations.Healer.WhiteMage.BeirutaWHM](Rotations.Healer.WhiteMage.BeirutaWHM.md) | Typ aus Rotations.Healer.WhiteMage | 111 | 0 | 0 | 43 | 7 | 61 |
+| [Rotations.Healer.WhiteMage.WhiteMageRotation](Rotations.Healer.WhiteMage.WhiteMageRotation.md) | Typ aus Rotations.Healer.WhiteMage | 66 | 0 | 12 | 8 | 0 | 46 |
+| [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md) | Basisklasse des Jobs Beastmaster mit seinen Aktionen und die Rotationen für ihn. | 80 | 7 | 43 | 18 | 0 | 12 |
+| [Rotations.Limited.Beastmaster.BeastmasterRotation](Rotations.Limited.Beastmaster.BeastmasterRotation.md) | Typ aus Rotations.Limited.Beastmaster | 473 | 10 | 233 | 104 | 0 | 126 |
+| [Rotations.Limited.Beastmaster.BST_Reborn](Rotations.Limited.Beastmaster.BST_Reborn.md) | Typ aus Rotations.Limited.Beastmaster | 126 | 6 | 73 | 30 | 9 | 8 |
+| [Rotations.Limited.BlueMage](Rotations.Limited.BlueMage.md) | Basisklasse des Jobs Blue Mage mit seinen Aktionen und die Rotationen für ihn. | 6 | 0 | 4 | 0 | 0 | 2 |
+| [Rotations.Limited.BlueMage.BLU_Reborn](Rotations.Limited.BlueMage.BLU_Reborn.md) | Typ aus Rotations.Limited.BlueMage | 59 | 0 | 15 | 16 | 13 | 15 |
+| [Rotations.Limited.BlueMage.BlueMageRotation](Rotations.Limited.BlueMage.BlueMageRotation.md) | Typ aus Rotations.Limited.BlueMage | 235 | 1 | 64 | 24 | 0 | 146 |
+| [Rotations.Magical.BlackMage](Rotations.Magical.BlackMage.md) | Basisklasse des Jobs Black Mage mit seinen Aktionen und die Rotationen für ihn. | 46 | 0 | 2 | 14 | 12 | 18 |
+| [Rotations.Magical.BlackMage.BlackMageRotation](Rotations.Magical.BlackMage.BlackMageRotation.md) | Typ aus Rotations.Magical.BlackMage | 91 | 1 | 8 | 5 | 0 | 77 |
+| [Rotations.Magical.BlackMage.BLM_Reborn](Rotations.Magical.BlackMage.BLM_Reborn.md) | Typ aus Rotations.Magical.BlackMage | 64 | 0 | 3 | 43 | 8 | 10 |
+| [Rotations.Magical.Pictomancer](Rotations.Magical.Pictomancer.md) | Basisklasse des Jobs Pictomancer mit seinen Aktionen und die Rotationen für ihn. | 26 | 0 | 2 | 6 | 10 | 8 |
+| [Rotations.Magical.Pictomancer.BeirutaPCT](Rotations.Magical.Pictomancer.BeirutaPCT.md) | Typ aus Rotations.Magical.Pictomancer | 103 | 0 | 1 | 47 | 7 | 48 |
+| [Rotations.Magical.Pictomancer.PictomancerRotation](Rotations.Magical.Pictomancer.PictomancerRotation.md) | Typ aus Rotations.Magical.Pictomancer | 132 | 3 | 24 | 12 | 0 | 93 |
+| [Rotations.Magical.RedMage](Rotations.Magical.RedMage.md) | Basisklasse des Jobs Red Mage mit seinen Aktionen und die Rotationen für ihn. | 20 | 0 | 0 | 1 | 12 | 7 |
+| [Rotations.Magical.RedMage.BeirutaRDM](Rotations.Magical.RedMage.BeirutaRDM.md) | Typ aus Rotations.Magical.RedMage | 85 | 0 | 1 | 34 | 9 | 41 |
+| [Rotations.Magical.RedMage.RedMageRotation](Rotations.Magical.RedMage.RedMageRotation.md) | Typ aus Rotations.Magical.RedMage | 101 | 1 | 6 | 8 | 0 | 86 |
+| [Rotations.Magical.Summoner](Rotations.Magical.Summoner.md) | Basisklasse des Jobs Summoner mit seinen Aktionen und die Rotationen für ihn. | 12 | 0 | 2 | 2 | 3 | 5 |
+| [Rotations.Magical.Summoner.ChurinSMN](Rotations.Magical.Summoner.ChurinSMN.md) | Typ aus Rotations.Magical.Summoner | 60 | 0 | 3 | 38 | 7 | 12 |
+| [Rotations.Magical.Summoner.SMN_Reborn](Rotations.Magical.Summoner.SMN_Reborn.md) | Typ aus Rotations.Magical.Summoner | 59 | 2 | 29 | 12 | 12 | 4 |
+| [Rotations.Magical.Summoner.SummonerRotation](Rotations.Magical.Summoner.SummonerRotation.md) | Typ aus Rotations.Magical.Summoner | 163 | 0 | 12 | 6 | 0 | 145 |
+| [Rotations.Melee.Dragoon](Rotations.Melee.Dragoon.md) | Basisklasse des Jobs Dragoon mit seinen Aktionen und die Rotationen für ihn. | 15 | 0 | 1 | 0 | 11 | 3 |
+| [Rotations.Melee.Dragoon.DragoonRotation](Rotations.Melee.Dragoon.DragoonRotation.md) | Typ aus Rotations.Melee.Dragoon | 65 | 0 | 3 | 2 | 0 | 60 |
+| [Rotations.Melee.Monk](Rotations.Melee.Monk.md) | Basisklasse des Jobs Monk mit seinen Aktionen und die Rotationen für ihn. | 37 | 1 | 5 | 11 | 12 | 8 |
+| [Rotations.Melee.Monk.ChurinMNK](Rotations.Melee.Monk.ChurinMNK.md) | Typ aus Rotations.Melee.Monk | 52 | 0 | 4 | 26 | 4 | 18 |
+| [Rotations.Melee.Monk.MonkRotation](Rotations.Melee.Monk.MonkRotation.md) | Typ aus Rotations.Melee.Monk | 98 | 1 | 14 | 3 | 0 | 80 |
+| [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md) | Basisklasse des Jobs Ninja mit seinen Aktionen und die Rotationen für ihn. | 12 | 0 | 0 | 5 | 4 | 3 |
+| [Rotations.Melee.Ninja.BeirutaNIN](Rotations.Melee.Ninja.BeirutaNIN.md) | Typ aus Rotations.Melee.Ninja | 80 | 0 | 0 | 33 | 4 | 43 |
+| [Rotations.Melee.Ninja.NIN_Reborn](Rotations.Melee.Ninja.NIN_Reborn.md) | Typ aus Rotations.Melee.Ninja | 50 | 0 | 8 | 17 | 3 | 22 |
+| [Rotations.Melee.Ninja.NinjaRotation](Rotations.Melee.Ninja.NinjaRotation.md) | Typ aus Rotations.Melee.Ninja | 106 | 2 | 10 | 5 | 2 | 87 |
+| [Rotations.Melee.Reaper](Rotations.Melee.Reaper.md) | Basisklasse des Jobs Reaper mit seinen Aktionen und die Rotationen für ihn. | 26 | 0 | 3 | 3 | 12 | 8 |
+| [Rotations.Melee.Reaper.ReaperRotation](Rotations.Melee.Reaper.ReaperRotation.md) | Typ aus Rotations.Melee.Reaper | 108 | 0 | 12 | 4 | 0 | 92 |
+| [Rotations.Melee.Samurai](Rotations.Melee.Samurai.md) | Basisklasse des Jobs Samurai mit seinen Aktionen und die Rotationen für ihn. | 27 | 0 | 4 | 7 | 12 | 4 |
+| [Rotations.Melee.Samurai.SamuraiRotation](Rotations.Melee.Samurai.SamuraiRotation.md) | Typ aus Rotations.Melee.Samurai | 97 | 1 | 2 | 3 | 0 | 91 |
+| [Rotations.Melee.Viper](Rotations.Melee.Viper.md) | Basisklasse des Jobs Viper mit seinen Aktionen und die Rotationen für ihn. | 20 | 0 | 3 | 1 | 12 | 4 |
+| [Rotations.Melee.Viper.ViperRotation](Rotations.Melee.Viper.ViperRotation.md) | Typ aus Rotations.Melee.Viper | 159 | 1 | 35 | 25 | 0 | 98 |
+| [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md) | Basisklasse des Jobs Bard mit seinen Aktionen und die Rotationen für ihn. | 38 | 1 | 4 | 11 | 13 | 9 |
+| [Rotations.Ranged.Bard.BardRotation](Rotations.Ranged.Bard.BardRotation.md) | Typ aus Rotations.Ranged.Bard | 73 | 0 | 9 | 10 | 0 | 54 |
+| [Rotations.Ranged.Bard.ChurinBRD](Rotations.Ranged.Bard.ChurinBRD.md) | Typ aus Rotations.Ranged.Bard | 79 | 0 | 1 | 49 | 4 | 25 |
+| [Rotations.Ranged.Dancer](Rotations.Ranged.Dancer.md) | Basisklasse des Jobs Dancer mit seinen Aktionen und die Rotationen für ihn. | 33 | 0 | 12 | 8 | 9 | 4 |
+| [Rotations.Ranged.Dancer.ChurinDNC](Rotations.Ranged.Dancer.ChurinDNC.md) | Typ aus Rotations.Ranged.Dancer | 89 | 0 | 12 | 42 | 3 | 32 |
+| [Rotations.Ranged.Dancer.DancerRotation](Rotations.Ranged.Dancer.DancerRotation.md) | Typ aus Rotations.Ranged.Dancer | 97 | 2 | 20 | 9 | 0 | 66 |
+| [Rotations.Ranged.Machinist](Rotations.Ranged.Machinist.md) | Basisklasse des Jobs Machinist mit seinen Aktionen und die Rotationen für ihn. | 26 | 0 | 6 | 9 | 8 | 3 |
+| [Rotations.Ranged.Machinist.ChurinMCH](Rotations.Ranged.Machinist.ChurinMCH.md) | Typ aus Rotations.Ranged.Machinist | 48 | 0 | 1 | 31 | 3 | 13 |
+| [Rotations.Ranged.Machinist.MachinistRotation](Rotations.Ranged.Machinist.MachinistRotation.md) | Typ aus Rotations.Ranged.Machinist | 74 | 0 | 10 | 4 | 0 | 60 |
+| [Rotations.Tank.DarkKnight](Rotations.Tank.DarkKnight.md) | Basisklasse des Jobs Dark Knight mit seinen Aktionen und die Rotationen für ihn. | 86 | 0 | 23 | 29 | 12 | 22 |
+| [Rotations.Tank.DarkKnight.DarkKnightRotation](Rotations.Tank.DarkKnight.DarkKnightRotation.md) | Typ aus Rotations.Tank.DarkKnight | 81 | 1 | 3 | 7 | 1 | 69 |
+| [Rotations.Tank.Gunbreaker](Rotations.Tank.Gunbreaker.md) | Basisklasse des Jobs Gunbreaker mit seinen Aktionen und die Rotationen für ihn. | 28 | 0 | 6 | 4 | 11 | 7 |
+| [Rotations.Tank.Gunbreaker.GunbreakerRotation](Rotations.Tank.Gunbreaker.GunbreakerRotation.md) | Typ aus Rotations.Tank.Gunbreaker | 99 | 0 | 19 | 5 | 1 | 74 |
+| [Rotations.Tank.Paladin](Rotations.Tank.Paladin.md) | Basisklasse des Jobs Paladin mit seinen Aktionen und die Rotationen für ihn. | 23 | 0 | 0 | 3 | 13 | 7 |
+| [Rotations.Tank.Paladin.PaladinRotation](Rotations.Tank.Paladin.PaladinRotation.md) | Typ aus Rotations.Tank.Paladin | 81 | 1 | 1 | 6 | 0 | 73 |
+| [Rotations.Tank.Warrior](Rotations.Tank.Warrior.md) | Basisklasse des Jobs Warrior mit seinen Aktionen und die Rotationen für ihn. | 26 | 0 | 8 | 2 | 9 | 7 |
+| [Rotations.Tank.Warrior.WarriorRotation](Rotations.Tank.Warrior.WarriorRotation.md) | Typ aus Rotations.Tank.Warrior | 64 | 0 | 2 | 4 | 1 | 57 |
+| [SourceGenerators](SourceGenerators.md) | Codeerzeuger im Bau: Einstellungen, Übersetzungen, eingebettete Rotationsdaten, Prüfung der Startreihenfolge. | 130 | 4 | 15 | 86 | 0 | 25 |
+| [UI](UI.md) | Bausteine der Fenster: Symbole, Kopfzeilen, Tooltips, lesbarer Text. | 70 | 2 | 9 | 51 | 0 | 8 |
+| [UI.MainWindow](UI.MainWindow.md) | Das Hauptfenster und seine Seiten. | 12 | 0 | 1 | 10 | 0 | 1 |
+| [UI.MainWindow.MainWindow](UI.MainWindow.MainWindow.md) | Typ aus UI.MainWindow | 193 | 3 | 21 | 124 | 0 | 45 |
+| [UI.SearchableConfigs](UI.SearchableConfigs.md) | Bedienelemente der Einstellungen im Hauptfenster, je Art eines. | 101 | 3 | 1 | 80 | 0 | 17 |
+| [UI.TeachingMode](UI.TeachingMode.md) | Hervorhebung der nächsten Aktion auf der Kommandoleiste. | 58 | 2 | 1 | 49 | 0 | 6 |
+| [UI.TeachingMode.ElementSpecial](UI.TeachingMode.ElementSpecial.md) | Grundlage der gezeichneten Hervorhebung. | 8 | 0 | 0 | 6 | 0 | 2 |
+| [UI.Windows](UI.Windows.md) | Alle übrigen Fenster: nächste Aktion, Steuerung, Zeitleiste, Bestiarium, Overlay. | 223 | 5 | 38 | 134 | 0 | 46 |
+| [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
+| [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
+| [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 237 | 4 | 55 | 158 | 0 | 20 |
+| Zusammen | | 11134 | 206 | 3319 | 3579 | 412 | 3618 |

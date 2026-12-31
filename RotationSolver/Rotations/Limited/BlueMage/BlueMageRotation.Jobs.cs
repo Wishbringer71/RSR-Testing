@@ -72,6 +72,7 @@ public partial class BlueMageRotation
 	/// counts as long on a fresh target, else the effect stays. False out of combat or while another player's Mortal
 	/// Flame burns.
 	/// </summary>
+	/// <param name="flame">Mortal Flame, asked after its <c>CanUse</c> chose its target.</param>
 	protected bool MortalFlamePays(IBaseAction flame)
 	{
 		if (flame.Target.Target is not { } target
@@ -109,6 +110,7 @@ public partial class BlueMageRotation
 	/// reaches, and on one target only without a longer cast, unless a Masked Carnivale target is weaker to it than to
 	/// Sonic Boom. True without Sonic Boom in the set or a figure in either text.
 	/// </summary>
+	/// <param name="action">The spell, asked after its <c>CanUse</c> chose its targets.</param>
 	protected bool OverSonicBoom(IBaseAction action)
 	{
 		if (!SonicBoomPvE.Info.IsOnSlot || !SonicBoomPvE.EnoughLevel)
@@ -223,6 +225,7 @@ public partial class BlueMageRotation
 	/// member in or put into the critical class, no fall of the own health into it, no raidwide BossModReborn predicts
 	/// and no tankbuster on the player within that time. Names the reason in why otherwise.
 	/// </summary>
+	/// <param name="why">The reason it is not safe, or empty.</param>
 	protected bool MoonFluteSafe(out string why)
 	{
 		if (IsTank || IsHealer)

@@ -178,6 +178,8 @@ public partial class DancerRotation
 	/// or Damage Down or stands behind him in rank. The member named in the settings stands before every rank, then the
 	/// dance partner priority list. Never while dancing.
 	/// </summary>
+	/// <param name="namedPartner">The partner named in the rotation's settings. A partner by that name is
+	/// only replaced for death or weakness, never for a higher place in the priority list.</param>
 	protected bool DancePartnerNeedsChange(string namedPartner)
 	{
 		if (!HasClosedPosition || IsDancing || !EndingPvE.EnoughLevel)

@@ -65,6 +65,7 @@ internal partial class OtherConfiguration
 	/// table's revisions and saves. The table the readers see takes the higher of the running and the taken-over layer;
 	/// a taken-over value the running version refuted no longer counts, so it can fall.
 	/// </summary>
+	/// <param name="clean">No damage up on the caster and no vulnerability on a member measured.</param>
 	internal static void MeasureAreaShare(uint actionId, float share, bool clean) => AreaRevision.Measure(actionId, share, clean);
 
 	/// <summary>One stored tankbuster series into the table's revisions; the entry is set under <see cref="TankbusterPotentialGate"/>.</summary>

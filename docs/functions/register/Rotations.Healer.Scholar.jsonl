@@ -1,75 +1,277 @@
+{"k":"BeirutaSCH","c":"ee7a76071bae","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.AccretionGroupHealBlocked","c":"25c7be2610d8","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.AccretionLinkBlocked(IBattleChara)","c":"1396f0090c4f","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.AetherflowSpendGcds","c":"0c2ce18f079b","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.AnyCritical(float)","c":"44e04e8123ec","x":"True when any living, not heal-blocked party member within the range (yalms) is below the critical HP ratio.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.AnyPartyMemberDead","c":"b6094d7b78ac","x":"True when at least one party member is dead.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.AoeEmergency","c":"2c445c00e78f","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.AoeNeeded(float, float)","c":"e2ff06ccaf5f","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.AoeThreshold(float, float, float)","c":"4649c5c14c35","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.AttackAbility(IAction, out IAction?)","c":"58bca32a88c8","s":"2026-12-31T20:24Z"}
 {"k":"BeirutaSCH.AttackableHostilesInRangeOf(float)","c":"252833ac9f6c","x":"Counts attackable enemies closer to the player than the given range in yalms; 0 without a target list.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.CalculateExpectedHpToLive12Seconds()","c":"7253f9308ecf","x":"Estimates the damage the party deals in twelve seconds, in HP, as a fixed share of the player's max HP per member and second; dead members count too. Returns 1 without a player.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.CanPressRecitation","c":"821fce97534d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.CanRunHealEngine","c":"9c2592982d73","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.CanSpendAetherflow","c":"a84dc51fb3fc","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.CanStartDeploymentChain()","c":"cbe2e800b465","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.CanUseCountdownShieldGCD(out IAction?)","c":"c64941e298f0","x":"Picks the party shield for the countdown: Concitation, else Succor. Unlike the shields in combat it keeps every check of the action, the status it would give and the area count included.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaSCH.CanUseCurrentBio(out IAction?, bool)","c":"880af1e48474","x":"Asks for the damage over time of the player's level only: Biolysis, else Bio II, else Bio. With the flag set it also goes while the target still carries it, which the early refreshes need.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaSCH.ChainStratagemOpenerSeconds","c":"b3b7725a59e6","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.ChainStratagemOpenerTiming","c":"ce8af16b1dde","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.CoHealerBigHealSoon","c":"10988b165bc9","x":"True when a large delayed Astrologian heal is about to land: a living member has Giant Dominance or Macrocosmos, or Earthly Dominance with only seconds left.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.CountDownAction(float)","c":"f36ada123af4","x":"Turns Ward Mode off and returns the pre-pull action by remaining time: Summon Eos, Ruin timed to the pull, opener Chain Stratagem, potion, or the steps of the chosen shield strategy. Null during the first second of a countdown.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.CountInjured(float, float)","c":"7995d3044429","x":"Counts living party members within the range (yalms) who are not heal-blocked and count as injured: under half HP, or effective HP including incoming HoTs below the threshold (0..1).","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.CountInjuredAroundPet(float, float)","c":"8a18866ad768","x":"Counts injured, living, not heal-blocked members within the radius (yalms) of the fairy or Seraph rather than of the player. 0 when no pet is out.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.CountUnshielded(float)","c":"a32583ff6439","x":"Counts living party members within the range (yalms) with neither Galvanize nor Eukrasian Prognosis from anyone.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.CountdownDelayPassed(float)","c":"7a80e726fec0","x":"Returns true once the same countdown has been seen for about a second. Restarts the wait when calls stop for half a second or the remaining time jumps up, so it writes the tracking fields on every call.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"BeirutaSCH.CountdownOpenerStrategy","c":"c55a59e450c4","x":"Setting values for what Scholar casts during the countdown: nothing, Adloquium on one or both tanks, Adloquium spread by Deployment Tactics, or Succor / Concitation, the latter two also with Recitation.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.CountdownOpenerStrategy","c":"1d9099e4b286","x":"Setting values for what Scholar casts during the countdown: nothing, Adloquium on one or both tanks, Adloquium spread by Deployment Tactics, or Succor / Concitation, the latter two also with Recitation.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.CountdownTankPickStrategy","c":"7ccdd66900f9","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.CountdownTanksInOrder()","c":"dde6fa727165","x":"Returns the living tanks in the order for the countdown Adloquium: by the configured job priority, with tanks in stance first if the setting says so. Tanks of unlisted jobs come last in their group.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.CountsAsInjured(IBattleChara, float)","c":"6217412d50c4","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.CurrentTargetBioMissingOrEnding(float)","c":"d14d95e595db","x":"True when the current target lacks the player's own Bio of the highest learned rank or it ends within the given seconds. False without a target.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.CurrentTargetInLast5sOfChainStratagem","c":"7049f665cf73","x":"True when the current target has this player's Chain Stratagem and it ends within five seconds.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.DefenseAreaGCD(out IAction?)","c":"654d60fc02c6","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaSCH.DefenseSingleAbility(IAction, out IAction?)","c":"5b8553d0c656","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaSCH.DeploymentAdloDone","c":"c4c3de74adc3","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.DeploymentAdloTarget()","c":"f9f800823ab7","x":"Returns who gets the Adloquium that will be spread: the lowest non-tank with the player's Protraction, else the lowest injured non-tank, else the player.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.DeploymentAdloUsedAt","c":"3ede861efd92","x":"Returns when the latest Adloquium or Manifestation since the start of the last Deployment Tactics chain was used (UTC); null if there was none or no chain has started yet.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.DeploymentChainActive","c":"54de57125ac8","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.DeploymentChainNeedsRecitation","c":"2cfb211062fa","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.DeploymentChainWantsRecitation","c":"05643b4646fb","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.DeploymentGalvanizeTarget","c":"8d9b41636ffc","x":"Returns the member holding the fresh Galvanize from the chain's Adloquium, recognised by its remaining time, with the planned target checked first. Null before the cast or when no such shield is found.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.DeploymentSignalActive","c":"782631027385","x":"True while any trigger enabled for Deployment Tactics is seen: own Protraction, Recitation, Surecast, Sprint or Swiftcast (not for a raise), Fey Illumination, or the raidwide warning.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.DeploymentTacticsReadySoon","c":"a8d8d0e014c8","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.DissipationSoonForAetherpact","c":"b6d1bc2d3f12","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.DissipationUsable","c":"5f6ff50251f3","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.EffectiveHpRatio(IBattleChara)","c":"03a0e717d385","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.EmergencyAbility(IAction, out IAction?)","c":"91e4b63a3801","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaSCH.EmergencyGCD(IAction?, out IAction?)","c":"cab9bb340718","s":"2026-12-31T20:24Z"}
 {"k":"BeirutaSCH.EnemyAggroTank","c":"c6c512cf6024","x":"Returns the tank in the party that the player's current target is targeting; null without a target or when it targets someone else.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.EnergyDrainStacksToKeep","c":"1014a3967bb6","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.EnergyDrainStrategy","c":"dd604d33278a","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.ExcogitationTankHealValue","c":"7da928264c13","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.FairyAwayWindow(IBaseAction, float)","c":"146b7949f66c","x":"True while the fairy is still expected back from the given action (Dissipation or Summon Seraph): it was used within the duration in seconds plus a grace period and the player has not died since.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.FairyReturning","c":"86af87d0145b","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.FindLowest(float, Func<IBattleChara, bool>)","c":"94d9bc10562b","x":"Returns the living party member with the lowest HP ratio within the range (yalms) that passes the filter; null when none fits. Skips heal-blocked members and, with a White Mage in the party, tanks at critical HP.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.FirstConsolationAsapValue","c":"8907f1fad11a","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.FreeMovementInstantAvailable(int, float)","c":"6d95d723d208","x":"True when an instant better than Ruin II is available while moving: Art of War on two or more enemies, a useful Accession outside burst, or an early Biolysis refresh.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.FreshAetherflowSoon","c":"c332c8f744b9","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.GeneralGCD(out IAction?)","c":"184f4c73c406","s":"2026-12-31T20:24Z"}
 {"k":"BeirutaSCH.GetAoWBreakevenTargets()","c":"ab96c900a047","x":"Returns the number of nearby enemies from which Art of War beats applying the DoT, by learned traits. Returns 100 while Art of War is not learned.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.HasAngelsWhisper","c":"f92cd5c916bc","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.HasDefenseAreaSignal","c":"e025a64e777a","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.HasFreshBigMitigation(IBattleChara)","c":"80024d9486ac","x":"True when the member has one of the listed tank cooldowns (Rampart or a 30-40% mitigation) that was pressed only seconds ago, judged from the status time left.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.HasGalvanize","c":"2b31f281494a","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.HasPartyMemberWithOwnStatus(StatusID)","c":"177e6770ab67","x":"True when any party member, dead or alive, carries the given status from this player.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.HasPartyShield(IBattleChara)","c":"bd065317bb19","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.HasProtraction","c":"79c4f72b2fdb","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.HasSeraphism","c":"7740568e01fd","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.HasSufficientMovement","c":"9ee01b8c23de","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.HasWhisperingDawn","c":"fe2c5a0a2e09","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.HealBoost","c":"b408f2e2cc4d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.HoldAoe","c":"2871ec764357","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.InChainStratagemBurstWindow","c":"d0474bd9b7da","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.InDamageBurst","c":"b440eb6976bf","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.InFirst20sAfterChainStratagem","c":"43f632c4e0ad","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.InFirst5sAfterAdloquium","c":"db2978007b65","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.InFirst5sAfterChainStratagem","c":"3588647f6759","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.IndomitabilityHp","c":"4afab26172f4","x":"Returns the HP ratio below which members count for Indomitability. With Recitation available for healing and Ward Mode off it is the full-use line and the custom setting is not read.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.IsCastingDeploymentAdlo","c":"1b1f8caa7a56","x":"True while the player is casting Adloquium or Manifestation, whatever it is meant for.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.IsFreshMitigatingTank(IBattleChara)","c":"33e542ae9cd6","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.IsHealBlocked(IBattleChara)","c":"7c8df9493a1b","x":"True when healing the member is pointless: Hallowed Ground, Superbolide or Living Dead is up, or Holmgang, which blocks to its end with a White Mage in the party and otherwise until its last second.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.IsHealableInRange(IBattleChara?, float)","c":"8d368a74b705","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.IsJustOffUndead(IBattleChara)","c":"0f4f23175915","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.IsMovementPreferredNextGCD(IAction)","c":"18e9ccd22b44","x":"True when the next GCD is Art of War, Manifestation, Accession or a Bio rank, so Swiftcast for movement would be wasted. False for null.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.IsPartyBurst","c":"2d2569993154","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.IsPartyMedicated","c":"6a3c4aa5915a","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.IsTankMember(IBattleChara)","c":"11dfb800cacf","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.LandingHotPotency(IBattleChara)","c":"0c6c6f0a75b5","x":"Returns the HoT potency of a just used Whispering Dawn that has not yet shown up as a status on the member; 0 if none is pending or the member is dead or too far from the player.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.MostPartyVeiled()","c":"5ca4889b50e3","x":"True when at least half of the living members in fairy heal range of the player carry Seraphic Veil; false when nobody is in range.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.MovementAccessionUseful","c":"4bf82e44c80a","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.MovementBiolysisDue(float, int)","c":"255d264dceed","x":"True when Biolysis should be renewed early on the move: setting on, sustained movement, target HP at least the given value, DoT missing or low, and fewer enemies nearby than Art of War needs to beat it.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.MovingPastGrace","c":"79013a3d4799","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.NonTankTopUp","c":"0ba0fc65dd92","x":"Returns the lowest non-tank worth a single top-up heal in Ward Mode once all non-tanks in range are shielded. Null outside Ward Mode, or when enough are low for an AoE heal.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.OnTerritoryChanged()","c":"ca13cbf7f709","x":"Turns Ward Mode off on a zone change, then runs the base handling.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.OpenerWeaveHold","c":"2172d1a26fcd","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.PartyHasStatus(Func<uint, bool>)","c":"f9b7dbcae898","x":"True when any party member carries a status whose id satisfies the predicate, whoever applied it; dead members are not excluded.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.PotTiming","c":"8b11ae812864","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.ProtectRecitationForDeployment","c":"c149058d72d6","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.ProtractionHelpAllowed","c":"b875b5617d65","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.ProtractionUsageStrategy","c":"82f57c33f3e4","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.ProtractionUsageValue","c":"8724eb6e98ef","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.RaiseGCD(out IAction?)","c":"439b9d9a5e95","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaSCH.RecitationAvailableForHealing","c":"06f69b31eeff","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.RecitationForHealingAllowed","c":"4338eda697dd","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.RecitationReadyForChain","c":"9f8b828023c3","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.SacredSoilReserve","c":"48a2dfaa70af","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.SeraphismAoeHealNeeded","c":"c3a403a636b8","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.ShouldDeferToRaise()","c":"d086bcfeba45","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.ShouldRemoveAetherpact()","c":"53e6364e3cfd","x":"True when Aetherpact should be ended because its target is dead, invulnerable or healed high enough. Always false during a damage burst.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.ShouldSwiftcastForAdloquium()","c":"30ae64196184","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.ShouldSwiftcastForMovement(IAction)","c":"6fc68305490b","x":"True when Swiftcast should cover a damage cast on the move: enabled for that, available, sustained movement, and neither the next GCD nor another free instant already solves it.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.ShouldSwiftcastForSuccor()","c":"7967bd8f3b5c","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.ShouldUseBanefulImpaction(int, out IAction?)","c":"2de0b5fb56fb","x":"Decides Baneful Impaction: with four or more enemies near the player, on a target judged a boss by its time to kill, or when its status ends within about two GCDs. By option it waits out the first 5 s after Chain Stratagem. act can be set although it returns false.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaSCH.ShouldUseDeploymentAdloquium()","c":"8b92c63ac7b7","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.ShouldUseDeploymentTactics()","c":"4fbffd00854d","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.ShouldUsePotionInCombat","c":"2f57e7e7dafb","x":"True when a potion may go: enabled, burst on, no opener weave hold, past the first 30 seconds if the two-minute timing is chosen, and a member is medicated or Chain Stratagem is ready within 5 seconds.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.ShouldUseRecitationForDeploymentTactics()","c":"58c5f9973c40","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.ShouldUseSummonEos()","c":"e6f531892cb7","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.SignalDefenseArea","c":"486bde3b7fa5","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.SignalFeyIllumination","c":"41dc3bdecac8","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.SignalProtraction","c":"e8c124b44151","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.SignalRecitation","c":"757052a8ab81","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.SignalSprint","c":"f17a52c87f19","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.SignalSurecast","c":"ec7d84733e7e","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.SignalSwiftcast","c":"2f073239f625","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.SkipSingleHeal(IBattleChara)","c":"b725552c1c1c","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.StampAdloquiumUse()","c":"c8d0b02ff4b6","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.StampChainStratagemUse()","c":"cca9478dba47","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.SuccorShieldWanted","c":"89693b4a2f33","x":"True when a party shield GCD is due: enough members unshielded in Succor range, and Ward Mode, an Accretion debuff to fill or a raidwide warning asks for it. False during Seraphism, Emergency Tactics or a Deployment Tactics chain.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.SwiftForDeploymentValue","c":"9fd3a543975d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.SwiftForMovementValue","c":"3c415869a92b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.SwiftForSuccorValue","c":"989073b72ba9","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSCH.SwiftKeepForRaiseValue","c":"38874fce5cc3","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.SwiftcastAvailable","c":"3c2df9cd4c7a","x":"True when Swiftcast is learned, enabled, off cooldown, not already up or just used, and not claimed by a raise; with the keep-for-raise setting also only while nobody in the party is dead.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.SwiftcastPlannedForMovement","c":"afc29ede3fd6","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.TrackDeath()","c":"53f6ff675166","x":"Keeps the time at which the player was last seen dead, so that the fairy counts as gone after a raise.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.TryAccretionAbility(out IAction?)","c":"df6a97bddd37","x":"Heals the Accretion member due to be filled in DMU, only with the top-up option on: Excogitation below 50 % HP unless a Recitation is kept for Deployment Tactics, then Lustrate, then Emergency Tactics so that the next Adloquium heals.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[["session-1703","2026-12-31T20:25Z"]]}
+{"k":"BeirutaSCH.TryAoeHealAbility(out IAction?)","c":"3ffc4b5db4c5","x":"Orders the area heal abilities, Consolation always first. In an emergency Fey Blessing, Indomitability, Whispering Dawn; in Ward Mode Fey Blessing, Whispering Dawn, Indomitability; else Whispering Dawn, Fey Blessing, Indomitability, with Indomitability ahead of both while Recitation waits for it.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaSCH.TryConsolationHeal(out IAction?)","c":"5e293c6bab2f","x":"Presses Consolation, the last charge included, while Seraph is out, fewer than half the party carry her veil, and three or more members within 20 yalms of the pet are below the threshold.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BeirutaSCH.TryCountdownTankAdloquium(int, out IAction?)","c":"3ee6032942d8","x":"Offers Adloquium on the tank at the given place of the countdown order and stamps the use. False when there is no such tank, or it already has Galvanize or is too far away.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.TryEmergencyTacticsGCD(out IAction?)","c":"465be9890fc8","x":"Turns an active Emergency Tactics into a heal: the area shield GCD with three or more members below 90 %, else Adloquium (Manifestation under Seraphism) on the lowest member below 90 %. In its last 3 s anyone below full HP counts. Closed while a Deployment Tactics chain runs.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[["session-1703","2026-12-31T20:25Z"]]}
+{"k":"BeirutaSCH.TryExcogitationOn(IBattleChara, out IAction?)","c":"70def8c31d60","x":"Puts Excogitation on the given member unless they carry one or it is on cooldown. Without a stack it may spend (the last one can be reserved for Sacred Soil) and without Recitation for healing, it returns Recitation instead if that may be pressed, so Excogitation follows free of charge.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaSCH.TryFeyBlessingHeal(out IAction?)","c":"20552c087262","x":"Presses Fey Blessing when three or more members within 20 yalms of the pet, not of the player, are below the threshold.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaSCH.TryHealAbility(IAction, out IAction?)","c":"9f1449c20d3d","x":"Picks the healing ability in combat with automatic healing on. Order: Excogitation or Protraction for a tank just out of Holmgang, a critical member, a low or freshly mitigating tank; Protraction ahead of a raidwide; area heals; Recitation before a shield GCD or saved by Excogitation; Aetherpact; Lustrate on the lowest non-tank in Ward Mode.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaSCH.TryHealGCD(out IAction?)","c":"3affcd288271","x":"Picks a healing GCD in combat, closed during a Deployment Tactics chain. Under Seraphism: Manifestation on a critical member, then Accession for the group. Otherwise only a critical tank gets Adloquium, with Excogitation unavailable and no Galvanize on him; last comes the Ward Mode top-up of a non-tank.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaSCH.TryIndomitability(out IAction?)","c":"9b5ac2dbf34d","x":"Prepares or presses Indomitability: a ready Recitation goes first where the settings allow it for healing, whatever the stacks. Without it a spendable Aetherflow stack is needed, the last one possibly reserved for Sacred Soil. The need for the heal is the caller's question.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaSCH.TryIndomitabilityHeal(out IAction?)","c":"5d220372c1a8","x":"Asks for Indomitability when three or more members within 15 yalms of the player are below its threshold; what comes back can be Recitation, pressed ahead of it. Under a Recitation free for healing and outside Ward Mode the threshold is the HP at which the full heal lands without waste.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaSCH.TryMovementGCD(int, float, out IAction?)","c":"4bc96bf3c948","x":"Picks an instant GCD after 0.3 s of movement in combat: Art of War with two or more enemies in reach, Accession where a shield is useful outside burst, early Biolysis by option, then Ruin II. Ruin II is left out while Swiftcast is planned for movement; nothing goes under Swiftcast or while it waits for a raise.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BeirutaSCH.TryOpenerChainStratagem(float, out IAction?)","c":"ff769a5821c3","x":"Offers Chain Stratagem on the current target in the last moments of the countdown if the zero-second opener is chosen and burst is on. On success stamps its use and starts the opener weave hold.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.TryPriorityWeaves(out IAction?)","c":"02bbf3dec689","x":"Picks the timed weaves: Chain Stratagem in burst once the opener time has passed, noting when it went; Energy Drain to empty stacks before Aetherflow or Dissipation returns; with none left, those two in the order of the setting, Dissipation only in burst; then Baneful Impaction. The opener hold after a 0 s Chain Stratagem stops all but the first.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BeirutaSCH.TryProtractionOn(IBattleChara, out IAction?)","c":"0e818c48718e","x":"Offers Protraction on a member other than the player who does not have it yet. False when the setting leaves Protraction to the player as a trigger only.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.TryTopUpGCD(out IAction?)","c":"035fbc8721cc","x":"Offers Adloquium, or Manifestation under Seraphism, on the Ward Mode top-up target once Aetherflow is empty and no Recitation is reserved for Deployment Tactics.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.TryUseDeploymentAdloquium(out IAction?)","c":"edbdc64f1ff5","x":"Offers the chain's Adloquium, or Manifestation under Seraphism, on its target when it is still due, and stores that target and the time of use.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSCH.TryWardModeGCD(out IAction?)","c":"137dbd7b6fdd","x":"Keeps the party shielded in Ward Mode, or while an Accretion member in DMU is still to be filled: with four or more members in 15 yalms without a shield it casts Accession under Seraphism, else Concitation or Succor. Closed under Emergency Tactics and during a Deployment Tactics chain.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[["session-1703","2026-12-31T20:25Z"]]}
+{"k":"BeirutaSCH.TryWhisperingDawnHeal(out IAction?)","c":"727f9e3eb057","x":"Presses Whispering Dawn when three or more members within 20 yalms of the pet are below the threshold and no member carries its regen, or Seraph's Angel's Whisper, from this Scholar.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaSCH.UpdateActionTracking()","c":"4323122ffe67","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaSCH.UpdateDeploymentChain()","c":"a582a4f67215","x":"Starts, ends and expires the Deployment Tactics preparation. Starts when a trigger is active and the ability is nearly ready, fixes whether Recitation is used, and shows a toast, or the cooldown left if it is not ready.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.UpdateInfo()","c":"e6f18794cb1b","x":"Runs the per-update tracking: Ward Mode toast and switch-off on death, raidwide preparation, and the player's last death.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaSCH.WhmInParty","c":"7b666e17aa9b","x":"True when a living White Mage is in the party; tanks at the edge of death and after Holmgang are then left to them.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"SCH_DefaultPVP","c":"d8f36ce1a1ff","t":"d5832740a27b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_DefaultPVP","c":"92e5b46f76ce","t":"d5832740a27b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_DefaultPVP.AttackAbility(IAction, out IAction?)","c":"b4c5429de34d","s":"2026-12-31T20:24Z"}
 {"k":"SCH_DefaultPVP.DefenseSingleAbility(IAction, out IAction?)","c":"caf04b0eab3b","t":"e1f95b102281","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_DefaultPVP.DefenseSingleGCD(out IAction?)","c":"a647bb3826b0","s":"2026-12-31T20:24Z"}
+{"k":"SCH_DefaultPVP.EmergencyAbility(IAction, out IAction?)","c":"d3474295e418","s":"2026-12-31T20:24Z"}
+{"k":"SCH_DefaultPVP.GeneralGCD(out IAction?)","c":"2e1fb1c8af9d","s":"2026-12-31T20:24Z"}
+{"k":"SCH_DefaultPVP.HealAreaAbility(IAction, out IAction?)","c":"e0d5fb9f939b","s":"2026-12-31T20:24Z"}
 {"k":"SCH_DefaultPVP.HealSingleAbility(IAction, out IAction?)","c":"acfff2b55d22","t":"faa53653afcd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_DefaultPVP.HealSingleGCD(out IAction?)","c":"86cf4a0f9177","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn","c":"ba360c5b0356","s":"2026-12-31T18:00Z"}
+{"k":"SCH_Reborn.AttackAbility(IAction, out IAction?)","c":"85d581cc00a4","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.BallparkAllows(IBattleChara?, float)","c":"4bfc52e3197d","t":"df071c7cd0a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SCH_Reborn.BanefulImpactionDue","c":"214962b340ad","t":"f09cb9d48b0d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SCH_Reborn.BurstMedicineWindow","c":"55f1bdbdb077","t":"dd3d93bf1bcb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"SCH_Reborn.CanHealAreaSpell","c":"7201c28010ab","s":"2026-12-31T18:00Z"}
+{"k":"SCH_Reborn.CanHealSingleSpell","c":"29d2f8525ff2","s":"2026-12-31T18:00Z"}
 {"k":"SCH_Reborn.CountDownAction(float)","c":"c1adbf00fa0f","x":"Picks the pre-pull action: the fairy first, then by the seconds left Recitation, Adloquium on a tank and Deployment Tactics, the tincture, and Ruin so that it lands at the pull. Falls back to the base countdown.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SCH_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"9f354a130c2d","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn.DefenseAreaGCD(out IAction?)","c":"fae4edb5f0a6","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"6e8039ad6090","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn.DeploymentTacticsUsageStrategy","c":"a19b21c6c773","s":"2026-12-31T18:00Z"}
+{"k":"SCH_Reborn.DisplayRotationStatus()","c":"44e97716d041","s":"2026-12-31T18:00Z"}
 {"k":"SCH_Reborn.DissipationDue","c":"2001e23e9d06","t":"b6c3e904f396","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SCH_Reborn.EarlyBio(float, out IAction?)","c":"89abca091115","t":"58f3b7e8aa6c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_Reborn.EmergencyAbility(IAction, out IAction?)","c":"038b8b21445a","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.ExcogitationAsLastResort(out IAction?)","c":"e0a8f35cb6cd","t":"4667246e72ea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_Reborn.GeneralGCD(out IAction?)","c":"8a329d0c64f3","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.GetAoWBreakevenTargets()","c":"3daeb6e9e68f","x":"Returns the number of nearby enemies from which Art of War is preferred over the damage over time, by level and lowered by DotOffsetMobs; 100 before Art of War is learned.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SCH_Reborn.HealAreaAbility(IAction, out IAction?)","c":"58d5a34b51dd","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn.HealAreaGCD(out IAction?)","c":"ef7102fd1224","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn.HealSingleAbility(IAction, out IAction?)","c":"d00665f45aef","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn.HealSingleGCD(out IAction?)","c":"ea9b96dd5212","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"33f48b767978","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn.RaiseGCD(out IAction?)","c":"4de648902386","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.RecitationMakesExcogitationCheaper(IBattleChara?)","c":"0cb97423a248","t":"c1cd9679f8ce","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SCH_Reborn.ShieldSpreadDue","c":"815aacc4a425","t":"bd719c027741","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SCH_Reborn.ShieldSpreadPending","c":"6e76f8d7b84a","t":"6f8c0f7b0813","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SCH_Reborn.ShouldUseRecitation(IAction)","c":"606ac5ccadff","t":"821f85787dd4","x":"Returns whether Recitation should go now: Excogitation is ready and a living, unprotected tank is low enough for it or a single-target defence is asked for; Indomitability is ready and the party's average HP is low; or the next GCD is Adloquium, Manifestation or, with the option, a party barrier. False while it recasts.","why":"A ready Excogitation or Indomitability alone is not enough, so it is not used on cooldown: a low tank or defence flag, or a low party average is needed; SCH_Reborn.cs:919-937","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SCH_Reborn.ShouldUseSacredSoil(out IAction?)","c":"107229118002","x":"Gives Sacred Soil when movement allows it: against a target counted as a boss, with that option on, also while moving; otherwise only after standing still for the set seconds, where 0 means no wait. It does not judge whether healing or mitigation is needed.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"SCH_Reborn.SpeedAbility(IAction, out IAction?)","c":"89bb506cf621","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn.SpreadShieldAbility(out IAction?)","c":"a3539bc877e0","t":"ac65315c0dfc","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"SCH_Reborn.SpreadShieldGCD(out IAction?)","c":"1e574bcfc7bb","t":"1271f2154bda","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"SCH_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ScholarRotation","c":"d1716d563684","x":"Base of the Scholar rotations: exposes the job gauge (Aetherflow, Fairy Gauge, Seraph timer), own statuses and button replacements, and sets the use conditions and targeting of the Scholar actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"ScholarRotation.AccessionReady","c":"c6690d5e7bb4","s":"2026-12-31T18:00Z"}
 {"k":"ScholarRotation.AnotherWithout(IReadOnlyList<IBattleChara>, IBattleChara, StatusID)","c":"abcef4881aa4","t":"314fbcaea528","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ScholarRotation.BiolysisPays","c":"5ec7793500f1","t":"da8176b24816","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ScholarRotation.DisplayBaseStatus()","c":"0c3caed4bea2","x":"Draws the Scholar gauge values, fairy state, replaced spells, the current Excogitation target and the cooldown state of Recitation, Excogitation, Whispering Dawn and Fey Blessing as ImGui text.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"ScholarRotation.FairyDismissed","c":"6680f5ed20fd","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.FairyGauge","c":"b07e968b0872","s":"2026-12-31T18:00Z"}
 {"k":"ScholarRotation.GroupHealOverTimeAnswers(int, float)","c":"871b678ea25e","t":"28ab526301c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ScholarRotation.HasAetherflow","c":"8e09d15e318c","s":"2026-12-31T18:00Z"}
 {"k":"ScholarRotation.HasDissipation","c":"1aa91fd34501","t":"7aad91d73591","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ScholarRotation.HasEmergencyTactics","c":"62326b9aa39f","t":"0caa90fe1031","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ScholarRotation.HasImpactImminent","c":"2f4345ef1e7e","t":"124f6e76ed55","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ScholarRotation.HasRecitation","c":"47392192a15e","t":"31dc6e594d76","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ScholarRotation.ManifestationReady","c":"4b8d3a6f5ff5","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.MedicineType","c":"be5277c0fc2c","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyAccessionPvE(ref ActionSetting)","c":"79621d4e857a","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyAccessionPvP(ref ActionSetting)","c":"e40d115a30d4","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyAdloquiumPvE(ref ActionSetting)","c":"9627da5e38eb","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyAdloquiumPvP(ref ActionSetting)","c":"44d08d6877c3","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyAetherflowPvE(ref ActionSetting)","c":"e6f5d5555eea","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyAetherpactPvE(ref ActionSetting)","c":"626973022c21","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyArtOfWarIiPvE(ref ActionSetting)","c":"4b31753cb0d4","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyArtOfWarPvE(ref ActionSetting)","c":"0ad9fe2ff534","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyBanefulImpactionPvE(ref ActionSetting)","c":"19b7bda4c195","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyBioIiPvE(ref ActionSetting)","c":"5c6421f47713","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyBioPvE(ref ActionSetting)","c":"2a5b45fa236f","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyBiolysisPvE(ref ActionSetting)","c":"8c47f2042bab","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyBiolysisPvP(ref ActionSetting)","c":"aa70374863c3","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyBroilIiPvE(ref ActionSetting)","c":"7469d31b55e3","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyBroilIiiPvE(ref ActionSetting)","c":"54a012cc4675","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyBroilIvPvE(ref ActionSetting)","c":"f36f5d00848f","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyBroilIvPvP(ref ActionSetting)","c":"1cc5250ec900","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyBroilPvE(ref ActionSetting)","c":"c2da2ea13783","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyChainStratagemPvE(ref ActionSetting)","c":"583977b45396","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyChainStratagemPvP(ref ActionSetting)","c":"05cb3799d268","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyConcitationPvE(ref ActionSetting)","c":"f72c74907734","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyConsolationPvE(ref ActionSetting)","c":"859df8a3d869","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyDeploymentTacticsPvE(ref ActionSetting)","c":"df7ba08e4da6","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyDeploymentTacticsPvP(ref ActionSetting)","c":"e3cc6107d2b9","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyDissipationPvE(ref ActionSetting)","c":"5447127202b1","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyDissolveUnionPvE(ref ActionSetting)","c":"8642fc06348b","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyEmergencyTacticsPvE(ref ActionSetting)","c":"b3ef1f7872db","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyEnergyDrainPvE(ref ActionSetting)","c":"77cc73a28c87","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyExcogitationPvE(ref ActionSetting)","c":"22772f7bcc09","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyExpedientPvE(ref ActionSetting)","c":"97fbc9ba6728","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyExpedientPvP(ref ActionSetting)","c":"8f517d4a7fcb","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyFeyBlessingPvE(ref ActionSetting)","c":"02abadadf488","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyFeyIlluminationPvE(ref ActionSetting)","c":"3e7e3f462443","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyIndomitabilityPvE(ref ActionSetting)","c":"1dd3eb6a123d","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyLustratePvE(ref ActionSetting)","c":"752541577de8","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyManifestationPvE(ref ActionSetting)","c":"cca67a8e9e63","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyPhysickPvE(ref ActionSetting)","c":"19de90b7bee1","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyProtractionPvE(ref ActionSetting)","c":"db71c5a63232","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyRecitationPvE(ref ActionSetting)","c":"deb247fa388f","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyResurrectionPvE(ref ActionSetting)","c":"4d9f410d4bdd","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyRuinIiPvE(ref ActionSetting)","c":"753e30004998","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyRuinPvE(ref ActionSetting)","c":"a4bdfeedc7cb","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifySacredSoilPvE(ref ActionSetting)","c":"651e737517c1","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifySeraphicHaloPvP(ref ActionSetting)","c":"6c3ca88b59d4","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifySeraphicVeilPvP(ref ActionSetting)","c":"6b286be5a036","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifySeraphismPvE(ref ActionSetting)","c":"921da47f8f4d","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifySeraphismPvP(ref ActionSetting)","c":"f774d5d30e0c","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifySuccorPvE(ref ActionSetting)","c":"fa6d691d5e50","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifySummonEosPvE(ref ActionSetting)","c":"447b44b4e019","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifySummonSeraphPvE(ref ActionSetting)","c":"2daeea6227bc","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifySummonSeraphPvP(ref ActionSetting)","c":"ad37e3479935","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.ModifyWhisperingDawnPvE(ref ActionSetting)","c":"752913b1febc","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.Raise","c":"95c90678df8f","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.SCHAetherFlowStacks","c":"c0087bb3e73a","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.SeraphTime","c":"6e42421bd3c8","s":"2026-12-31T18:00Z"}
+{"k":"ScholarRotation.SeraphTimeRaw","c":"456ab63a7be8","s":"2026-12-31T18:00Z"}
 {"k":"ScholarRotation.SingleTargetFiller()","c":"b4a99ddcd090","t":"b0a334f1b36f","x":"Returns the potency of the best single-target filler at the player's current level (Ruin up to Broil IV), for DoT break-even checks.","why":"It returns a potency (150 to 320), not the filler action; ScholarRotation.cs:96-106","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"ScholarRotation.SpreadsBiolysis","c":"9fcdd417149f","t":"e3548f4d61bb","w":"session-2026-12-31","s":"2026-12-31T20:13Z","v":[]}
+{"k":"ScholarRotation.SpreadsGalvanize","c":"59ea37977b85","t":"4913b1670468","w":"session-2026-12-31","s":"2026-12-31T20:13Z","v":[]}
+{"k":"ScholarRotation.WithoutGalvanize","c":"331c2aca5830","t":"3d0f3c10b0f4","w":"session-2026-12-31","s":"2026-12-31T20:13Z","v":[]}

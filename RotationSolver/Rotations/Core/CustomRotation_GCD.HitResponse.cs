@@ -388,6 +388,8 @@ public partial class CustomRotation
 	/// spared: while "Don't pull new enemies with AoE" or its deep dungeon counterpart is on, or, outside deep dungeons
 	/// and PvP, because the engage setting does not attack that enemy. False for a radius of zero.
 	/// </summary>
+	/// <param name="center">The centre of the area.</param>
+	/// <param name="radius">Its radius, zero for a single target.</param>
 	protected static bool AreaReachesNewMob(IBattleChara center, float radius)
 	{
 		if (!DataCenter.AreaMaySparePull(false) || radius <= 0f || center == null)

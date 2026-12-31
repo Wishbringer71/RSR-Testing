@@ -1816,6 +1816,12 @@ früher endet. Ausgeschlossen: Gewartet wird nur, solange die Karte die Heilung 
 schreibt „starfall: waits for phantom rejuvenation …“. *Herkunft:* Anlass Daedalus 3189316, v0.1.124,
 „Rejuvenation is timed for Starfall“ (Werkzeugquelle).
 
+**Sternenregen abgewählt** (A1700). *Mechanik:* Geht keine der vier Karten, folgt auf die Prophezeiung ein Schaden über Zeit mit 50.000
+Potenz auf den Seher (Action 41636, xivapi v2, 31.12.2026); die letzte Karte geht deshalb immer. *Regel:* Ist „Use Starfall“ aus und liegen
+noch die laufende Karte und Sternenregen im Stapel, geht die laufende. *Ohne das im Kampf:* RSR ließ sie über 90 % LP verfallen, um
+Sternenregen als letzte zu haben, und spielte ihn dann zwingend: bis zu 90 % der LP für den, der ihn abgewählt hat. *Preis:* keiner für den,
+der ihn nutzt; wer ihn abwählt, spielt die dritte Karte statt der vierten.
+
 ## Einstellungen je Job und je Rotation
 
 - *Jeder Job seine eigene Liste* (A646): Was RSR je Job speichert – die Schalter und Werte der Aktionsliste, die der

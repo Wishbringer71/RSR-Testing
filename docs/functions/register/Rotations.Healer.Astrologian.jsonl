@@ -1,67 +1,268 @@
+{"k":"AST_DefaultPVP","c":"8254ce1ec916","s":"2026-12-31T18:00Z"}
+{"k":"AST_DefaultPVP.AttackAbility(IAction, out IAction?)","c":"755f3d1cf411","s":"2026-12-31T20:24Z"}
+{"k":"AST_DefaultPVP.DefenseSingleGCD(out IAction?)","c":"1b12c74c05b9","s":"2026-12-31T20:24Z"}
+{"k":"AST_DefaultPVP.EmergencyAbility(IAction, out IAction?)","c":"e0d088204cee","s":"2026-12-31T20:24Z"}
+{"k":"AST_DefaultPVP.GeneralGCD(out IAction?)","c":"f60bf2c75f9e","s":"2026-12-31T20:24Z"}
+{"k":"AST_DefaultPVP.HealAreaGCD(out IAction?)","c":"306627fb082c","s":"2026-12-31T20:24Z"}
+{"k":"AST_DefaultPVP.HealSingleAbility(IAction, out IAction?)","c":"e420462dd6e9","s":"2026-12-31T20:24Z"}
+{"k":"AST_DefaultPVP.HealSingleGCD(out IAction?)","c":"3c404dd946cb","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn","c":"eb02e37ba04b","s":"2026-12-31T18:00Z"}
+{"k":"AST_Reborn.AttackAbility(IAction, out IAction?)","c":"a3b92bba5d09","s":"2026-12-31T20:24Z"}
 {"k":"AST_Reborn.BurstMedicineWindow","c":"802bfbfe0223","t":"d28447b5038c","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
+{"k":"AST_Reborn.CanHealAreaSpell","c":"7201c28010ab","s":"2026-12-31T18:00Z"}
+{"k":"AST_Reborn.CanHealSingleSpell","c":"29d2f8525ff2","s":"2026-12-31T18:00Z"}
 {"k":"AST_Reborn.CountDownAction(float)","c":"a7f3ea8e8354","x":"Picks the pre-pull action by the seconds left: Astral Draw, Earthly Star at its configured time, the tincture, and Malefic so that it lands at the pull. Falls back to the base countdown.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"AST_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"c658400bb896","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn.DefenseAreaGCD(out IAction?)","c":"f6ea7f1948c2","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"5ff859eae056","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn.DefenseSingleGCD(out IAction?)","c":"89b19709ba1a","s":"2026-12-31T20:24Z"}
 {"k":"AST_Reborn.DisplayRotationStatus()","c":"911bbedd1e4c","x":"Draws as text whether Suntouched ends within one to four GCDs, and its remaining seconds.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"AST_Reborn.EmergencyAbility(IAction, out IAction?)","c":"c6aada63599e","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn.EssentialPrioStrategy","c":"80f21f97cdc9","s":"2026-12-31T18:00Z"}
+{"k":"AST_Reborn.GeneralAbility(IAction, out IAction?)","c":"f79c75362d07","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn.GeneralGCD(out IAction?)","c":"c951291aa69e","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn.HealAreaAbility(IAction, out IAction?)","c":"29f72e215ec0","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn.HealAreaGCD(out IAction?)","c":"9db4c4686f8e","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn.HealSingleAbility(IAction, out IAction?)","c":"e8b24835a8b3","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn.HealSingleGCD(out IAction?)","c":"a27a2f3c0cdb","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn.InBurstStatus","c":"bea7dd9f4616","s":"2026-12-31T18:00Z"}
+{"k":"AST_Reborn.InBurstWindow","c":"16dc6e56c459","s":"2026-12-31T18:00Z"}
+{"k":"AST_Reborn.RaiseGCD(out IAction?)","c":"6526e0fb9e05","s":"2026-12-31T20:24Z"}
 {"k":"AST_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AST_Reborn.TrySustainAspectedBeneficOnTank(out IAction?)","c":"41616a980192","t":"2cef018006eb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AstrologianRotation","c":"7d5c96d237eb","x":"Holds what every Astrologian rotation shares: the cards and draw state from the job gauge, status checks, and the settings of all Astrologian actions in PvE and PvP.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"AstrologianRotation.ActiveDraw","c":"015621619288","t":"b699dcfbda50","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.Card1","c":"3bd6e6ed8d41","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.Card2","c":"c4ef31803bfd","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.Card3","c":"548cc823acab","s":"2026-12-31T18:00Z"}
 {"k":"AstrologianRotation.DisplayBaseStatus()","c":"e66b38bb24ec","x":"Draws the three cards, the crown card, the next draw and the minimum MP for a raise as text.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"AstrologianRotation.DrawnCrownCard","c":"fc8c7bbc0c74","t":"83622a06e8a6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AstrologianRotation.GroupHealOverTimeAnswers(int, float)","c":"df3368a75518","t":"13887a124a77","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.HasArrow","c":"444647638a04","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.HasBalance","c":"7130eb042b9b","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.HasBole","c":"8c699d8fe79a","s":"2026-12-31T18:00Z"}
 {"k":"AstrologianRotation.HasCard(CardType)","c":"0cc59a1412ea","t":"dbdf58d7ba0d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AstrologianRotation.HasCollectiveUnconscious","c":"6d6aa26c5109","t":"9f4e2df33f21","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"AstrologianRotation.HasDivination","c":"77865f604058","t":"00854269d3f8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AstrologianRotation.HasEarthlyDominance","c":"e3b523b030e8","t":"9a91f5ded77f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.HasEwer","c":"5cf8cde99345","s":"2026-12-31T18:00Z"}
 {"k":"AstrologianRotation.HasGiantDominance","c":"31902d80f0ee","t":"8a6232e5e04c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.HasLady","c":"9d42bd15d7d1","s":"2026-12-31T18:00Z"}
 {"k":"AstrologianRotation.HasLightspeed","c":"76e8f49c1463","t":"4a35b2bb1d36","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.HasLord","c":"ae0a416d1663","s":"2026-12-31T18:00Z"}
 {"k":"AstrologianRotation.HasMacrocosmos","c":"2e591a1e3c67","t":"f9674a072e9e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AstrologianRotation.HasNeutralSect","c":"b887ecb783e4","t":"904d294ea747","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.HasSpear","c":"21ba603fde1a","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.HasSpire","c":"81792dc561f8","s":"2026-12-31T18:00Z"}
 {"k":"AstrologianRotation.HasSynastry","c":"03a846dacb8e","t":"d6be8e0745e1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AstrologianRotation.HotAgainstDotByJob(out IAction?)","c":"3b38ea06b7c1","t":"77c9299775c5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AstrologianRotation.KeepPlacedAreaOffIdleEnemies(out IAction?)","c":"361e6968ee1c","t":"90bf917d92ce","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.MedicineType","c":"be5277c0fc2c","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyAscendPvE(ref ActionSetting)","c":"878d233a79af","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyAspectedBeneficPvE(ref ActionSetting)","c":"aa94f9858deb","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyAspectedBeneficPvP(ref ActionSetting)","c":"e6f4c45c9100","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyAspectedBeneficPvP_29247(ref ActionSetting)","c":"a84e65562999","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyAspectedHeliosPvE(ref ActionSetting)","c":"acdfe504e6f1","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyAstralDrawPvE(ref ActionSetting)","c":"8db0a9904cfb","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyBeneficIiPvE(ref ActionSetting)","c":"78cad011bc0f","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyBeneficPvE(ref ActionSetting)","c":"2e9fc0875a76","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyCelestialIntersectionPvE(ref ActionSetting)","c":"bef9899486fe","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyCelestialOppositionPvE(ref ActionSetting)","c":"941424ab25cc","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyCelestialRiverPvP(ref ActionSetting)","c":"9dfd35ef3f4e","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyCollectiveUnconsciousPvE(ref ActionSetting)","c":"b421092cc18f","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyCombustIiPvE(ref ActionSetting)","c":"fc1b3ef29c60","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyCombustIiiPvE(ref ActionSetting)","c":"32e32310a126","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyCombustPvE(ref ActionSetting)","c":"d60d0d937fd6","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyDivinationPvE(ref ActionSetting)","c":"4ebb2736d0b2","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyDoubleCastPvP(ref ActionSetting)","c":"782cec9b6c9b","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyEarthlyStarPvE(ref ActionSetting)","c":"db6b819ed812","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyEpicyclePvP(ref ActionSetting)","c":"ff902263620a","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyEssentialDignityPvE(ref ActionSetting)","c":"ae0c363563f0","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyExaltationPvE(ref ActionSetting)","c":"155a912eb585","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyFallMaleficPvE(ref ActionSetting)","c":"4fe0a9336260","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyFallMaleficPvP(ref ActionSetting)","c":"8bda4f1f7d45","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyFallMaleficPvP_29246(ref ActionSetting)","c":"61ee85229c27","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyGravityIiPvE(ref ActionSetting)","c":"b31f10ad3d34","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyGravityIiPvP(ref ActionSetting)","c":"34a40cf35652","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyGravityIiPvP_29248(ref ActionSetting)","c":"c3f0d4bfb5bb","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyGravityPvE(ref ActionSetting)","c":"de0aec377697","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyHeliosConjunctionPvE(ref ActionSetting)","c":"509e6dee31b1","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyHeliosPvE(ref ActionSetting)","c":"c5c4df93b838","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyHoroscopePvE(ref ActionSetting)","c":"170a08323c2e","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyHoroscopePvE_16558(ref ActionSetting)","c":"b21129d85a6e","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyLadyOfCrownsPvE(ref ActionSetting)","c":"c706dd69b547","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyLadyOfCrownsPvP(ref ActionSetting)","c":"f81f248e547f","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyLightspeedPvE(ref ActionSetting)","c":"6c2c74c75bc8","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyLordOfCrownsPvE(ref ActionSetting)","c":"7c87a2152637","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyLordOfCrownsPvP(ref ActionSetting)","c":"f2e5deb49efb","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyMacrocosmosPvE(ref ActionSetting)","c":"dfd4df37704a","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyMacrocosmosPvP(ref ActionSetting)","c":"2065127fb2ef","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyMaleficIiPvE(ref ActionSetting)","c":"c0b95433c589","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyMaleficIiiPvE(ref ActionSetting)","c":"5822dabe80cd","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyMaleficIvPvE(ref ActionSetting)","c":"e5c2e65e350b","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyMaleficPvE(ref ActionSetting)","c":"e65d381116df","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyMicrocosmosPvE(ref ActionSetting)","c":"37ec540b9a50","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyMicrocosmosPvP(ref ActionSetting)","c":"97868188c72e","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyMinorArcanaPvE(ref ActionSetting)","c":"be8fa2b25f13","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyMinorArcanaPvP(ref ActionSetting)","c":"639954b04280","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyNeutralSectPvE(ref ActionSetting)","c":"25dfb1e974ae","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyOraclePvE(ref ActionSetting)","c":"db07e251ea73","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyOraclePvP(ref ActionSetting)","c":"2b56395c75f7","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyPlayIPvE(ref ActionSetting)","c":"fc83772834ae","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyPlayIiPvE(ref ActionSetting)","c":"d8a747494542","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyPlayIiiPvE(ref ActionSetting)","c":"69bb9ee9a322","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyRetrogradePvP(ref ActionSetting)","c":"ea6912f05387","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyStellarDetonationPvE(ref ActionSetting)","c":"755a69ee08df","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifySunSignPvE(ref ActionSetting)","c":"3ad22f95a6b2","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifySynastryPvE(ref ActionSetting)","c":"a740b44a7f66","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyTheArrowPvE(ref ActionSetting)","c":"e4e817fe649b","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyTheBalancePvE(ref ActionSetting)","c":"afaf77d8e599","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyTheBolePvE(ref ActionSetting)","c":"b90cab79d480","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyTheEwerPvE(ref ActionSetting)","c":"4357c0ec9691","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyTheSpearPvE(ref ActionSetting)","c":"7f3b97db81b6","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyTheSpirePvE(ref ActionSetting)","c":"f71c26cd50d2","s":"2026-12-31T18:00Z"}
+{"k":"AstrologianRotation.ModifyUmbralDrawPvE(ref ActionSetting)","c":"1c33b25bb7a1","s":"2026-12-31T18:00Z"}
 {"k":"AstrologianRotation.OwnStar()","c":"63287e21b506","t":"877c5f8e1056","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AstrologianRotation.Raise","c":"6ec46341ef40","s":"2026-12-31T18:00Z"}
 {"k":"AstrologianRotation.SingleTargetFiller()","c":"1f1bf0ab4c5b","t":"b0a334f1b36f","x":"Returns the potency of the best single-target filler at the player's current level (Malefic up to Fall Malefic), for DoT break-even checks.","why":"It returns a potency (150 to 270), not the filler action; AstrologianRotation.cs:139-149","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"BeirutaAST","c":"49e040da697c","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.AccretionGroupHealBlocked","c":"25c7be2610d8","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.AnyCritical(float)","c":"44e04e8123ec","x":"True when any living, not heal-blocked party member within the range (yalms) is below the critical HP ratio.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.AoeHealGcdPending","c":"c4a7ca04143d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.AoeNeeded(float, float)","c":"e2ff06ccaf5f","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.AoeOgcdHealReady","c":"eb5f5f906fd5","x":"True when an oGCD party heal is at hand: Lady of Crowns, Giant Dominance, Horoscope Helios or Celestial Opposition off cooldown. Holds back Helios GCDs outside Ward Mode.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.AoeThreshold(float, float, float)","c":"4649c5c14c35","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.AttackAbility(IAction, out IAction?)","c":"7595c7aec751","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaAST.AutoUpgradeHoroscopeValue","c":"743a677c14ff","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.BurstCardsAllowed","c":"3a5622f4928b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.BurstPrep","c":"5e50270b5dfe","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.CanRunHealEngine","c":"b8211a18e70e","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.CanUseCurrentCombust(out IAction?, bool)","c":"c10efacc4c06","x":"Asks for the damage over time of the player's level only: Combust III, else Combust II, else Combust. With the flag set it also goes while the target still carries it, which the early refreshes need.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaAST.CanUseCurrentGravity(out IAction?)","c":"a031da3999aa","x":"Asks for the area attack of the player's level, Gravity II or below it Gravity; the enemy count is the action's own check.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaAST.CanUseCurrentMalefic(out IAction?)","c":"5195ae3c0fbe","x":"Asks for the single-target attack of the player's level only, from Fall Malefic down to Malefic. Malefic itself also counts while Malefic II is at level but its quest is not done.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaAST.ConjunctionHp","c":"e2c633f64c78","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.CountDownAction(float)","c":"965dadb0f337","x":"Turns Ward Mode off and returns the pre-pull action: Malefic timed to land at the pull, then opener Divination, potion, Earthly Star, the chosen shield or Astral Draw. Null during the first second of a countdown, else the base action.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.CountInjured(float, float)","c":"7995d3044429","x":"Counts living party members within the range (yalms) who are not heal-blocked and count as injured: under half HP, or effective HP including incoming HoTs below the threshold (0..1).","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.CountInjuredWithHoroscope(float)","c":"9d53b596f3a8","x":"Counts living, not heal-blocked members at any distance who hold the player's Horoscope Helios and count as injured below the threshold (0..1).","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.CountWithoutNeutralSectShield(float)","c":"3e34e7971dfb","x":"Counts living party members within the range (yalms) who lack the Neutral Sect shield from this player.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.CountdownDelayPassed(float)","c":"7a80e726fec0","x":"Returns true once the same countdown has been seen for about a second. Restarts the wait when calls stop for half a second or the remaining time jumps up, so it writes the tracking fields on every call.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.CountdownShieldStrategy","c":"1726b07472c3","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.CountsAsInjured(IBattleChara, float)","c":"6217412d50c4","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.CurrentTargetCombustMissingOrEnding(float)","c":"c4e586f9bd4f","x":"True when the current target lacks the player's own Combust of the highest learned rank or it ends within the given seconds. False without a target.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.CurrentTargetHasEnoughHpForCombust(float)","c":"82aa852b47e3","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.DefenseAreaAbility(IAction, out IAction?)","c":"7bf76b2012b6","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaAST.DefenseAreaGCD(out IAction?)","c":"0dac5487f528","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaAST.DefenseSingleAbility(IAction, out IAction?)","c":"db6a6da40172","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaAST.DirectPartThreshold(float, float, float)","c":"e396258899cc","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.DisplayRotationStatus()","c":"3e629c8b2862","x":"Draws the Astrologian state in the status window: seconds to Divination, Lightspeed hold, Macrocosmos trigger, AoE hold and heal boost. Does not call the base display.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.DivIn","c":"8a8056003cad","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.DivinationDueIn","c":"463a9880cf6c","x":"Returns the seconds until Divination may be cast: the longer of its remaining recast and what is left of the chosen opener delay (the full delay out of combat). MaxValue while Divination is not learned.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.DivinationOpenerPassed","c":"b7574a0ef40c","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.DivinationOpenerSeconds","c":"317f0d8a8a45","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.DivinationOpenerTiming","c":"88e155de6fc6","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.DrawReadySoon(uint)","c":"7bd7d5237086","x":"True when Astral Draw or Umbral Draw is learned and has a charge ready within the given number of GCDs.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.EarthlyStarUsage","c":"a34050f36385","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.EffectiveHpRatio(IBattleChara)","c":"03a0e717d385","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.EmergencyAbility(IAction, out IAction?)","c":"57bc38d6e829","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaAST.EmergencyGCD(IAction?, out IAction?)","c":"94579a389b94","s":"2026-12-31T20:24Z"}
 {"k":"BeirutaAST.EnemyAggroTank","c":"e6028c633c28","x":"Returns the tank in the party that the player's current target is targeting; null without a target or when it targets someone else.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.EssentialDignityLastValue","c":"51aeb9f324ca","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.EssentialDignityReady","c":"81a0e6c5eac5","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.EssentialDignitySecondValue","c":"92fbf3791d9d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.EssentialDignityThirdValue","c":"92fe5bae7d30","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.EssentialDignityThreshold","c":"bcfad6450a52","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.FindLowest(float, Func<IBattleChara, bool>)","c":"de04b9475885","x":"Returns the living party member with the lowest HP ratio within the range (yalms) that passes the filter, skipping heal-blocked members; null when none fits.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.GeneralAbility(IAction, out IAction?)","c":"2e7b778b4198","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaAST.GeneralGCD(out IAction?)","c":"c57a8d5ccb54","s":"2026-12-31T20:24Z"}
 {"k":"BeirutaAST.GetExpectedHpToLive12Seconds()","c":"8c2903d662c0","x":"Estimates the damage the living party deals in twelve seconds, in HP, as a fixed share of the player's max HP per member and second. 0 without a player; used as the HP floor for applying Combust.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.HasAspectedBeneficFromSelf(IBattleChara)","c":"24cf822ed890","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.HasCardStatus(IBattleChara)","c":"e080537f1569","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.HasCelestialIntersection(IBattleChara)","c":"59a11c75aeea","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.HasCheaperMovementOption","c":"19df1d1278e7","x":"True when an instant other than Swiftcast is available while moving: Lightspeed, an early Combust refresh, or Aspected Benefic with an injured target.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.HasFreshBigMitigation(IBattleChara)","c":"80024d9486ac","x":"True when the member has one of the listed tank cooldowns (Rampart or a 30-40% mitigation) that was pressed only seconds ago, judged from the status time left.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.HasHoroscope","c":"11ba279038a4","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.HasHoroscopeHelios","c":"529715f9c1b9","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.HasSufficientMovement","c":"9ee01b8c23de","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.HealBoost","c":"95985d87641f","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.HeliosGcdWanted","c":"f35691440fb0","x":"True when a Helios GCD should heal the party: enough members below the threshold, and outside Ward Mode no oGCD party heal ready unless it is an emergency. False while AoE heals are held or one was just cast.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.HeliosHp","c":"4bed4a99abb5","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.HoldAoe","c":"809a91c9a314","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.HoldLastLightspeedForDivination","c":"e0bd41d25022","x":"True when the only Lightspeed charge must be kept because the next one would return too late for the coming Divination. False while Lightspeed runs, during burst preparation, with Divination over a minute away, or where Lightspeed has a single charge at most.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.HoldingDamageCard","c":"9fcb67ee4bfc","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.HoroscopeHp","c":"fc7fd5ba7a15","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.InFirst5sAfterDivination","c":"f557ee148ccd","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.IntersectionAllowedOn(IBattleChara)","c":"63b6abdb2fa3","x":"True when Celestial Intersection may go on the target: it has none from this player and, with the Intersection trigger on, is not the player and a charge is left over while Macrocosmos is ready soon.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.IsFreshMitigatingTank(IBattleChara)","c":"33e542ae9cd6","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.IsHealBlocked(IBattleChara)","c":"c09241155aad","x":"True when healing the member is pointless: Hallowed Ground, Superbolide or Living Dead is up, or Holmgang has more than about a second left. Walking Dead does not block.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.IsHealableInRange(IBattleChara?, float)","c":"8d368a74b705","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.IsJustOffUndead(IBattleChara)","c":"ca956e2030b0","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.IsLightspeedLockingSwiftcastActive","c":"cd7af38a417e","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.IsMovementPreferredNextGCD(IAction)","c":"2762a2024dbd","x":"True when the next GCD is Aspected Benefic, Macrocosmos or the Combust usable right now, so it needs no Swiftcast or Lightspeed to be cast on the move. False for null.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.IsOpen","c":"8660797acf1f","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.IsPartyMedicated","c":"55ab90eb62d1","x":"True while any party member, the player included, has the Medicated status from anyone.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.IsSelf(IBattleChara)","c":"efda233bc769","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.IsSwiftcastLockingLightspeedActive","c":"659e1433823b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.IsTankMember(IBattleChara)","c":"11dfb800cacf","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.LadyHp","c":"88c5352dcf9b","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.LandingHotPotency(IBattleChara)","c":"3661008047a4","x":"Returns the HoT potency of a just used Celestial Opposition or Helios Conjunction that has not yet shown up as a status on the member; 0 if none is pending or the member is out of range.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.LightspeedCapping","c":"bf2259b94eb1","x":"True when the spare-charge setting allows it and Lightspeed, with at least two charges at this level, reaches its maximum within seconds in combat while its buff is not up.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.LightspeedNextChargeIn","c":"d0dea37d2838","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.LightspeedOtherChargeUsage","c":"1b88b08c624b","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.LightspeedReadyForMovement","c":"5703b37182ab","x":"True when Lightspeed may be used for sustained movement: the spare-charge setting is not Manual, neither Lightspeed nor Swiftcast is up, Swiftcast was not just used, and the charge is not held for Divination.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.MacrocosmosReadySoon","c":"1af10f318eec","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.MacrocosmosSignalActive","c":"f247e8720bd9","x":"True while a trigger enabled for Macrocosmos is seen on the player: own Surecast or Sprint, or a Synastry or Intersection applied within the last seconds.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.MainTank","c":"657cd61cd995","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.MicrocosmosFillsAccretion(IBattleChara)","c":"52994d5729c1","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.MovementAspectedBeneficTarget()","c":"8bf94a374f22","x":"Returns the lowest-HP member below full HP in single-heal range without the player's own Aspected Benefic, tanks first; null when nobody qualifies.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.MovementCombustDue(float)","c":"72daf6587d5d","x":"True when the early-refresh setting is on, the player has moved long enough, and the current target's Combust is missing or low while its HP is at least the given value (expected damage of twelve seconds).","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.MovingPastGrace","c":"79013a3d4799","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.MovingPastLead","c":"50cd5b096a37","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.NeutralSectHeliosDone","c":"c507d1fd3a1b","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.NonTankTopUp","c":"0ba0fc65dd92","x":"Returns the lowest non-tank worth a single top-up heal in Ward Mode once all non-tanks in range are shielded. Null outside Ward Mode, or when enough are low for an AoE heal.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.OnTerritoryChanged()","c":"ca13cbf7f709","x":"Turns Ward Mode off on a zone change, then runs the base handling.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.OpenerWeaveHold","c":"e75250338da5","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.OppositionHp","c":"13b506f4b5d3","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.OracleGatedByDivination","c":"09fc6b5d2c97","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.PartyBigHealSoon","c":"cc113a7472a8","x":"True when a large delayed party heal is about to land: a living member has Giant Dominance or Macrocosmos, or Earthly Dominance with only seconds left. Counts the player's own as well as a co-healer's.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.PartyHasHeliosHot","c":"b0a8f10234d6","x":"True when a HoT Helios was just cast or is being cast, or at least half of the living members in Helios range carry the player's Helios HoT.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.PlayerStatusFresh(StatusID, float)","c":"41dc6b241d40","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.PotTiming","c":"8b11ae812864","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.RaiseGCD(out IAction?)","c":"6526e0fb9e05","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaAST.ShouldHoldRaiseSwift","c":"e90570f34416","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.ShouldUseLightspeedForBurst","c":"2db9f683295c","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.ShouldUseLightspeedForMovement(IAction)","c":"53112e62c8ba","x":"True when Lightspeed is ready for movement and the next GCD is not already an instant. Yields to Swiftcast when that has first priority and is ready.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.ShouldUseLord","c":"359362f0e1fa","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.ShouldUsePotionInCombat","c":"10474fabb38c","x":"True when a combat potion may go: potions enabled, in combat, burst on, no opener weave hold, past the first 30 seconds if the two-minute timing is chosen, and either a member is medicated, Divination is up or it is due within seconds.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.ShouldUseSwiftcastForMovement(IAction)","c":"064d393387d8","x":"Decides whether Swiftcast goes on the next GCD while moving. The heal-only priority wants a needed Helios GCD and no pending raise; the others skip GCDs that are instant anyway, and last resort also requires that no cheaper instant exists.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.SignalIntersection","c":"8442804f5b86","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.SignalSprint","c":"eb63bf821762","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.SignalSurecast","c":"c81f8c9bf806","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.SignalSynastry","c":"3756193b06ff","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.StellarHp","c":"adfaa1f39ef7","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaAST.SwiftcastMovementPriority","c":"192917a8e8a8","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.SwiftcastReadyForMovement","c":"7655487441ad","x":"True when Swiftcast is enabled for movement, off cooldown and the player has been moving long enough, with neither Swiftcast nor Lightspeed up, no raise waiting for it and no recent Lightspeed use.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.SynastryHealValue","c":"bde5502b767d","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.TrackNeutralSect()","c":"449a5e42bd2c","x":"Stamps the time at which Neutral Sect came up, which marks from when a Helios counts as its shield cast.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.TryAccretionAbility(out IAction?)","c":"141286148ada","x":"Heals the Accretion member due to be filled in DMU, only with the top-up option on. If that member is no healer, carries Macrocosmos and it is safe, Microcosmos does it, without the check that the rest of the party is safe; else Essential Dignity, the last charge included.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BeirutaAST.TryArrowBeforeHelios(IAction, out IAction?)","c":"e05c6746c54b","x":"Offers The Arrow on the player when the next GCD is Helios, Aspected Helios or Helios Conjunction. False in the opener, without the card or while its status is already up.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.TryCountdownShield(float, out IAction?)","c":"d4079818b55f","x":"Runs the chosen countdown shield. Tank: Aspected Benefic on the stance tank between 5.5 and 4.5 s, Celestial Intersection between 5 and 2 s. Party: Neutral Sect between 9 and 7 s, then one Helios with its regen between 7 and 4.5 s. Without a tank in 30 yalms or a chosen shield it gives nothing.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaAST.TryDraw(out IAction?)","c":"99a73ef2d733","x":"Draws the next cards, Astral or Umbral, only once no damage card is held: a Balance, Spear or Lord of Crowns still in hand blocks it, defensive cards and Lady of Crowns do not.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaAST.TryEssentialDignityOn(IBattleChara, out IAction?)","c":"962236aa4407","s":"2026-12-31T18:00Z"}
 {"k":"BeirutaAST.TryExaltationOn(IBattleChara, out IAction?)","c":"8167165c6f89","x":"Offers Exaltation on the given target unless it already has the player's own Exaltation. False with a null action otherwise.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.TryHealAbility(out IAction?)","c":"c4d05dfe851c","x":"Picks the healing ability in combat with automatic healing on. Order: Essential Dignity on a tank just out of Holmgang or a critical member; Celestial Intersection or Exaltation ahead of a raidwide, a mitigating tank or a full charge; Essential Dignity on a tank by charges left; area heals; then Essential Dignity on anyone while too few are hurt for Lady of Crowns.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaAST.TryHealGCD(out IAction?)","c":"05d6aa93e972","x":"Picks a healing GCD in combat with automatic healing on: Benefic II or Benefic on a critical member once Essential Dignity has no charge, Aspected Benefic on the main tank below 90 % under Neutral Sect for its shield, Helios when the group needs it, then in Ward Mode the lowest non-tank.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaAST.TryHeliosGCD(bool, out IAction?)","c":"b565c6f3da70","x":"Casts an area heal GCD without asking for need or count: with the flag Helios Conjunction or below its level Aspected Helios, even over a running regen, and plain Helios if that is refused; without the flag plain Helios only.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaAST.TryHoroscopeUpgradeGCD(out IAction?)","c":"d7e4ff1a8205","x":"Casts a Helios after the player's Horoscope so that it becomes Horoscope Helios, by option. Uses the version with regen unless the party already has it, and waits while another area heal GCD is under way.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BeirutaAST.TryIntersectionOn(IBattleChara, out IAction?)","c":"7915c6e3c988","x":"Offers Celestial Intersection on the given target, spending the last charge if needed. False with a null action when the target is not allowed or the action cannot be used.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.TryMacrocosmosSignal(out IAction?)","c":"c11938d1b09b","x":"Casts Macrocosmos when one of the player's own chosen trigger presses is seen, whatever the number of members it reaches. Closed while a Macrocosmos already runs, and in DMU while Accretion makes its later heal unsafe.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaAST.TryMovementGCD(float, out IAction?)","c":"dd525d80850f","x":"Picks an instant GCD after 0.3 s of movement in combat: early Combust by option, then Aspected Benefic on a hurt member without it, tanks first. Closed under Swiftcast or Lightspeed, while Swiftcast waits for a raise, and while Lightspeed or a first-choice Swiftcast is about to cover the movement.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaAST.TryNeutralSectHeliosGCD(out IAction?)","c":"0db10120e6cd","x":"Casts one Helios with regen per Neutral Sect for its party shield, once four or more members within 15 yalms lack that shield. Closed while Accretion in DMU blocks group heals.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaAST.TryOpenerDivination(float, out IAction?)","c":"6b8f8bb36777","x":"Sends the first Divination in the last 0.35 s of the countdown, with the 0 s opener chosen, burst on and no cast running. Writes the time it was sent, which starts the 3.5 s hold of the other weaves and the delay of Oracle.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaAST.TryPriorityWeaves(out IAction?)","c":"20dececeb8e1","x":"Picks the timed weaves in combat: Divination in burst after the opener time, noting when it went; Lightspeed, potion, Balance or Spear, Lord of Crowns, Lady of Crowns with the next draw due, the draw, then Oracle, by option 5 s after Divination. The opener hold after a 0 s Divination stops all but the first.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BeirutaAST.TryRaidwideIntersection(out IAction?)","c":"dd241b5c0af0","x":"Puts Celestial Intersection on the lowest member within 30 yalms who is no tank and does not carry it. It does not ask itself whether a raidwide comes. Closed for the player, and for the last charge near Macrocosmos, while Intersection serves as that trigger.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BeirutaAST.TrySynastryPairing(IAction, out IAction?)","c":"ea11249bcd2e","x":"Offers Synastry when the next GCD is Benefic II, on another member below the Synastry HP threshold, tanks first. False while Synastry is up or serves as the Macrocosmos trigger.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.TryTankMitigation(IBattleChara?, out IAction?)","c":"d72dcd94d817","x":"Protects the given tank: Celestial Intersection first, its last charge included, then Exaltation, each only if he does not carry it from this Astrologian. Gives false for no tank, one out of 30 yalms or dead, and one whose invulnerability blocks healing.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BeirutaAST.TryUtilityCards(out IAction?)","c":"d500cae165be","x":"Offers The Bole or The Spire on a mitigating or low tank, before a raidwide on a non-tank, or on the main tank when the next draw is near, then The Ewer on an injured member. Holds the cards out of combat, in the opener and under Divination.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.UpdateInfo()","c":"c4a9fcefdcea","x":"Runs the per-update tracking: Ward Mode toast and switch-off on death, raidwide preparation, and the start of Neutral Sect.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"BeirutaAST.UpdateMovementCooldownTracking()","c":"8f3a517233f2","x":"Records the combat time at which Lightspeed and Swiftcast were last seen as the last action; both stamps reset out of combat. They feed the locks that keep the two from being used right after each other.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaAST.UtilityCardsHeld","c":"66dc82524c4d","s":"2026-12-31T18:00Z"}

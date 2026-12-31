@@ -21,6 +21,11 @@ public sealed partial class SMN_Reborn
 		&& SummonBahamutPvE.Info.EnoughLevelAndQuest() && CarbuncleStands
 		&& SummonBahamutPvE.Cooldown.ReadyWithin(WeaponRemain);
 
+	/// <summary>
+	/// Gives Summon Carbuncle, then the big summon: Summon Bahamut, below its level Dreadwyrm Trance, then with the
+	/// burst on Summon Solar Bahamut. Both summons wait while Radiant Aegis is due first, and the wait is noted for the
+	/// display; Dreadwyrm Trance does not wait.
+	/// </summary>
 	private bool UseSummonsAndTrances(out IAction? act)
 	{
 		if (SummonCarbunclePvE.CanUse(out act))

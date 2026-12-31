@@ -1,42 +1,148 @@
+{"k":"ChurinMCH","c":"87ffacecb333","s":"2026-12-31T18:00Z"}
 {"k":"ChurinMCH.AreToolsComingOffCooldown()","c":"188720bbc13b","x":"True when Air Anchor or Chain Saw is ready or back within 8 seconds, Drill at one charge regains its second in that time, or Excavator can be used, so Hypercharge waits. A tool not learnt yet counts as ready; Drill at 0 or 2 charges is ignored.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"ChurinMCH.ChurinMCHPotions","c":"16fe37286ae3","t":"b502a68d3598","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinMCH.AttackAbility(IAction, out IAction?)","c":"4a01beca05af","s":"2026-12-31T20:24Z"}
+{"k":"ChurinMCH.BurstSoon","c":"2079e5bc5379","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMCH.CanDoubleHypercharge","c":"1dcbada240af","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMCH.ChurinMCHPotions","c":"058541fd2a63","t":"b502a68d3598","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinMCH.ChurinMCHPotions.IsConditionMet()","c":"d2ded942c1b7","x":"Allows a potion only when Air Anchor is on cooldown and back within one GCD: in the two-minute window, with Wildfire on cooldown and back within five GCDs, or in the odd window without that. Reads the cooldowns through a rotation object created for each call. False while Air Anchor is ready, as in a countdown.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.ChurinMCHPotions.IsTimingValid(float)","c":"f843bd16b2bb","x":"True when the combat clock is at or up to 59 s past the given potion time in seconds, or, for an opener potion, while the countdown runs and has no more than the configured opener lead left. A time of 0 counts only as the opener, never in combat.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[["session-1703","2026-12-31T20:25Z"]]}
 {"k":"ChurinMCH.CountDownAction(float)","c":"18544831ec46","x":"Prepares the pull: Reassemble in the last 5 seconds and Air Anchor at the pull, with a potion first if its condition holds. Resets the Queen tracking.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinMCH.EmergencyAbility(IAction, out IAction?)","c":"4a04c014207b","s":"2026-12-31T20:24Z"}
 {"k":"ChurinMCH.FirstPotionTiming","c":"4dc1f7e13269","x":"First custom potion time in seconds of combat; 0 means the opener potion. Setting it rebuilds the timing list of the potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinMCH.GeneralGCD(out IAction?)","c":"740afcb2b033","s":"2026-12-31T20:24Z"}
+{"k":"ChurinMCH.InFiller","c":"42679f349e3e","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMCH.InOddMinuteWindow","c":"a71e5a817f69","s":"2026-12-31T18:00Z"}
 {"k":"ChurinMCH.InTwoMinuteWindow","c":"d3ab1b4e2bd5","x":"True shortly before the two-minute burst: Wildfire on cooldown and back within 5 GCDs, Air Anchor on cooldown and back within 1. False when either is ready. Used as a potion condition.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinMCH.IsBurstWindow()","c":"899f46bab929","x":"True when Hypercharge belongs to the burst: right after Full Metal Field or Wildfire, while Wildfire runs, for the second Hypercharge after Blazing Shot, or with high heat and the free Hypercharge up after the tools.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinMCH.IsHeatOvercapRisk()","c":"a658dad11afb","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMCH.IsMedicated","c":"efd36221b06d","s":"2026-12-31T18:00Z"}
 {"k":"ChurinMCH.IsOptimalHeatThreshold()","c":"28474754aedd","x":"True with 50 or more heat in the first minute of the fight or in the filler phase; false when Wildfire returns within 40 seconds, so heat is saved for it.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinMCH.IsWildfireTargetAllowed()","c":"1409332e48ff","s":"2026-12-31T18:00Z"}
 {"k":"ChurinMCH.OnTerritoryChanged()","c":"53966adeb654","x":"Resets the Queen tracking on a zone change.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinMCH.OpenerPotionTime","c":"e3089dea3827","x":"Seconds before the pull for the opener potion, kept in the potion manager. It has no effect in a normal countdown, because the potion condition requires Air Anchor to be on cooldown.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinMCH.PotionUsageEnabled","c":"55fdf77a6263","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMCH.PotionUsagePresets","c":"ba84bb265c33","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMCH.RecastTime","c":"35a1522abd28","s":"2026-12-31T18:00Z"}
 {"k":"ChurinMCH.ResetQueenTracking()","c":"8ad2f858d9d5","x":"Puts the Queen battery plan back to its first step and clears the fallback limits; a robot already out does not count as a new summon.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinMCH.SecondPotionTiming","c":"247985604244","x":"Second custom potion time in seconds of combat; 0 is treated as an opener potion. Setting it rebuilds the timing list of the potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinMCH.SetActToNull(out IAction?)","c":"90b991b223dc","x":"Sets the action to null and returns false, as the common ending of the TryUse methods.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinMCH.ShouldUseHypercharge()","c":"36fc0f9dc057","x":"True when Hypercharge is wanted: no tool returns soon, and a burst window is open, the heat threshold for this phase is met or heat is about to cap. The action itself is not checked.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinMCH.ThirdPotionTiming","c":"8041f4351cdf","x":"Third custom potion time in seconds of combat; 0 is treated as an opener potion. Setting it rebuilds the timing list of the potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinMCH.TryUseAOEGCDs(out IAction?)","c":"d5d2a26a95b1","x":"Gives the pack GCD outside Overheated: Bioblaster, spending its last charge too, while moving only if that option is on, then Spread Shot. How many enemies they need is decided by the actions' own checks.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUseAirAnchor(out IAction?)","c":"53a0505e20c7","x":"Uses Air Anchor once it is learned with its trait, before that Hot Shot. Adds no condition of its own on Battery or burst.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUseBarrelStabilizer(out IAction?)","c":"b0adc3e711fc","s":"2026-12-31T18:00Z"}
+{"k":"ChurinMCH.TryUseChainSaw(out IAction?)","c":"8b8e7b467ff2","x":"Uses Chain Saw whenever its own check allows; no condition on Battery, burst or a waiting Excavator is added.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUseCheckmate(out IAction?)","c":"1466acc9342f","x":"Uses Checkmate only at full charges, when nothing of it is recharging, to keep it from overcapping. Spending below that is left to TryUsePingPong.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUseCombo(out IAction?)","c":"f83c0d2392b4","x":"Saves a combo about to lapse: outside Overheated, with one to two GCDs left on the combo timer, it uses Clean Shot after Slug Shot or Slug Shot after Split Shot. The ordinary combo is left to TryUseFillerGCD.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUseDoubleCheck(out IAction?)","c":"8e3499dd3741","x":"Uses Double Check only at full charges, when nothing of it is recharging, to keep it from overcapping. Spending below that is left to TryUsePingPong.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUseDrill(out IAction?)","c":"f02f7dc1da90","x":"Decides whether a Drill charge goes. With two charges learned: at 2 charges, when no Excavator is waiting and the last GCD was no Drill, while Wildfire is more than two GCDs away and no second Hypercharge is at hand, or late in the fight from 340 s on. With a single charge whenever it is ready, unless a free Hypercharge is waiting.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUseExcavator(out IAction?)","c":"184a57e75b91","x":"Uses Excavator at once when Wildfire is ready within a GCD. Otherwise it follows the Battery at which the next Automaton Queen is planned: for 60, 80 or 90 it waits when its 20 Battery would overshoot that value, for any other plan it goes when ready.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUseFillerGCD(out IAction?)","c":"2ec9cd4cfb72","x":"Gives the single-target combo outside Overheated, the latest step first: Heated Clean Shot, Heated Slug Shot, Heated Split Shot, then the base rotation's GCD. The unheated shots are not asked, so at a level without Heated Split Shot it finds none.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUseFullMetalField(out IAction?)","c":"a57801bb1c7f","x":"Uses Full Metal Field as the last tool before Wildfire: Air Anchor and Chain Saw on cooldown, Drill below 2 charges and no Excavator waiting, and Wildfire ready, back within a GCD or the last ability used. False otherwise.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"ChurinMCH.TryUseHypercharge(out IAction?)","c":"9ce94ddbe052","t":"98dfc6fa6733","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinMCH.TryUseOverheatedGCD(out IAction?)","c":"76b68a81fa78","x":"Gives the GCD while Overheated with a charge left: Auto Crossbow when its own check finds enough enemies, else Heat Blast. False outside Overheated.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUsePingPong(out IAction?)","c":"7b4d718bf103","x":"Spends the two charge abilities evenly: Checkmate, then Double Check at full charges, else Ricochet or Gauss Round, whichever has recharged longer, Ricochet on a tie and Gauss Round alone before Ricochet is learned. That last part, which also spends the last charge, runs only while Barrel Stabilizer is on cooldown.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUseQueen(out IAction?)","c":"6f1efd0a9d9f","x":"Decides when the Rook Autoturret or Automaton Queen goes, in combat with none out: at 60 Battery right after Excavator in the first 15 s, then when the last summon and the present Battery match the current step of the planned sequence. A fallback covers a lost sequence: at 100 after 60 to 90, 50 after 100, or above the noted values after 50.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUseReassemble(IAction, out IAction?)","c":"3b4c7dc420ae","x":"Puts Reassemble on a strong tool: Excavator, also right after Chain Saw, Drill when a second Reassemble charge is near or after the last Heat Blast under a potion, and Air Anchor before Chain Saw is learned. False while Reassembled, and while Wildfire comes back in 10 to 30 s.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUseTools(out IAction?)","c":"fee1bc1c076e","x":"Picks the strong single-target tool outside Overheated: Air Anchor (Hot Shot before it), Drill, Chain Saw, then Excavator, each with its own conditions. False while Overheated or an overheated charge is left, so the tools do not take those GCDs.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.TryUseWildfire(out IAction?)","c":"27faf7114b5a","x":"Decides when Wildfire goes, on a boss only if that option is on. With Full Metal Field learned: in the late weave after it, once the Barrel Stabilizer is used and its proc gone, or after a Drill that spent the last charge. Before that level: while Overheated, or in the late weave with Hypercharge ready and 45 Heat or more.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinMCH.UpdateCustomTimings()","c":"780b36c4ca7d","s":"2026-12-31T18:00Z"}
 {"k":"ChurinMCH.UpdateQueenStep()","c":"57c01a481e24","x":"Advances the planned Queen step by one each time the robot appears. Must run every frame in combat before UpdateQueenStepPair.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinMCH.UpdateQueenStepPair()","c":"1c8e21270fda","x":"Compares the last summon's battery and the current battery with the planned Queen step and sets _foundQueenStepPair on an exact match. After a 50-battery summon it also sets the battery limits of the fallback.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"MCH_DefaultPvP","c":"d187558c72c2","s":"2026-12-31T18:00Z"}
+{"k":"MCH_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"7471da851412","s":"2026-12-31T20:24Z"}
+{"k":"MCH_DefaultPvP.EmergencyAbility(IAction, out IAction?)","c":"dc157b601383","s":"2026-12-31T20:24Z"}
+{"k":"MCH_DefaultPvP.GeneralGCD(out IAction?)","c":"9e85c4228401","s":"2026-12-31T20:24Z"}
+{"k":"MCH_Reborn","c":"2b6e5c3f9142","s":"2026-12-31T18:00Z"}
+{"k":"MCH_Reborn.AdvanceStep()","c":"ca85c18f0024","s":"2026-12-31T18:00Z"}
 {"k":"MCH_Reborn.AttackAbility(IAction, out IAction?)","c":"a1b6d3290a99","t":"3c6affe4b48f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MCH_Reborn.BurstMedicineWindow","c":"69215ab9079c","t":"4df9e6aedd43","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MCH_Reborn.BurstWeaveSlotContested","c":"41dc4c2451d9","t":"3950a45334ea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MCH_Reborn.CountDownAction(float)","c":"e59134a48c06","x":"Returns the countdown action: Air Anchor in the last second, or only at the pull with AirAnchorCountdown off, Reassemble before that, and the tincture while burst is allowed; otherwise the base choice. remainTime is in seconds.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"MCH_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"d82530228a6b","s":"2026-12-31T20:24Z"}
+{"k":"MCH_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"684df232bf51","s":"2026-12-31T20:24Z"}
 {"k":"MCH_Reborn.DisplayRotationStatus()","c":"4378bc373b50","x":"Draws the current step of the Automaton Queen battery sequence and whether the battery matches it now.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"MCH_Reborn.EmergencyAbility(IAction, out IAction?)","c":"b3186c465177","s":"2026-12-31T20:24Z"}
+{"k":"MCH_Reborn.GeneralGCD(out IAction?)","c":"53c25722480d","s":"2026-12-31T20:24Z"}
+{"k":"MCH_Reborn.HealSingleAbility(IAction, out IAction?)","c":"be264ac14950","s":"2026-12-31T20:24Z"}
 {"k":"MCH_Reborn.IsPreBurst","c":"0d6f71afd70c","t":"55aa5dbbc9ae","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MCH_Reborn.ResetQueenStep()","c":"f5c8e040bb57","x":"Sets the battery sequence back to its first step and takes over whether the robot is out now; called out of combat.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MCH_Reborn.SpreadTakesReassemble(IAction)","c":"c9c0bfd204f7","t":"69e3b43312bd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MCH_Reborn.ToolChargeSoon(out IAction?)","c":"3c3bb4e3e69a","t":"36f14212a656","x":"Offers Hypercharge, without the time-to-kill check, and returns whether it can be used. False while Air Anchor (before it is learned, Hot Shot), Drill or Chain Saw comes back within 8 s, unless Spread Shot can be used on enough enemies: so true means no tool comes soon, against the name.","why":"The text does not state the condition, and the name says the opposite of the result; MCH_Reborn.cs:626-652.","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"MCH_Reborn.UpdateFoundStepPair()","c":"8137d54ce2c0","t":"fbafc3dcfe35","x":"Sets the field foundStepPair: true when the battery of the last summon and the current battery match the current step of the battery plan, false otherwise and after the last step. Returns nothing.","why":"'Checks if' suggests an answer; the method is void and writes foundStepPair (MCH_Reborn.cs:678-690).","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MCH_Reborn.UpdateQueenStep()","c":"3ff1275531bd","x":"Moves the battery sequence on by one step in the frame the Automaton Queen or Rook Autoturret appears; called while in combat.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"MCH_Reborn.UseQueen(out IAction?, IAction)","c":"6557d0a9bd52","x":"Deploys the Automaton Queen (Rook Autoturret below its level) in three cases: at 60 Battery after Excavator in the first 15 s, when the Battery matches the current step of the fixed sequence, or when the next GCD would overcap it. Once Battery is known to last between fights, she also waits for a predicted pause or a dying pack. False out of combat or while a robot is active.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"MachinistRotation","c":"bf725db45c02","x":"Base class of all Machinist rotations: Heat, Battery and Overheat gauge, ready checks, the Battery measurement between fights, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MachinistRotation.AutoCrossbowOutdamagesBlazingShot(int)","c":"aa6436ca3300","t":"af74dc577814","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MachinistRotation.Battery","c":"17c8733bbb18","t":"a271b68e2297","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MachinistRotation.BatteryKeptBetweenFights","c":"1d843f40e52d","t":"5346053698d6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MachinistRotation.DetonatorPvEReady","c":"d6a519a21e95","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.DisplayBaseStatus()","c":"7f569f9be5ea","x":"Draws the Machinist's debug lines: Overheat and robot state with their times, Heat, Battery and whether Detonator and Excavator are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"MachinistRotation.ExcavatorPvEReady","c":"18441f067010","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.FlamethrowerFits(bool)","c":"fde70b9f1f72","t":"1dfd351ed5e5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MachinistRotation.HasExcavatorReady","c":"e2ddcaa28ecb","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.HasFullMetalMachinist","c":"979f941a404f","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.HasHypercharged","c":"599ae90c765f","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.HasOverheated","c":"321c7bbc06e3","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.HasReassembled","c":"1103a8f10613","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.HasWildfire","c":"a199d01785b6","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.Heat","c":"1650e1919e56","t":"a8378b99d27d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MachinistRotation.IsOverheated","c":"4523a93c4146","t":"088ce583d9ad","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MachinistRotation.IsRobotActive","c":"4c5aa7d9d31b","t":"72fc1ef49554","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MachinistRotation.LastSummonBatteryPower","c":"9e5d012de356","t":"402e76e3b937","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MachinistRotation.MedicineType","c":"927bfaf96f84","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyAetherMortarPvP(ref ActionSetting)","c":"07fa363dba90","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyAirAnchorPvE(ref ActionSetting)","c":"b21c2d7304c7","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyAirAnchorPvP(ref ActionSetting)","c":"f1bdc72d9d97","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyAnalysisPvP(ref ActionSetting)","c":"38c9d351a771","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyArmPunchPvE(ref ActionSetting)","c":"626011efefcb","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyAutoCrossbowPvE(ref ActionSetting)","c":"d4403e944c64","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyAutomatonQueenPvE(ref ActionSetting)","c":"1413c73d85d8","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyBarrelStabilizerPvE(ref ActionSetting)","c":"99ac23442f48","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyBioblasterPvE(ref ActionSetting)","c":"97d62c12bbef","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyBioblasterPvP(ref ActionSetting)","c":"7664ff88cf62","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyBishopAutoturretPvP(ref ActionSetting)","c":"42f980b5a564","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyBlazingShotPvE(ref ActionSetting)","c":"5db9160ce94c","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyChainSawPvE(ref ActionSetting)","c":"d9e2371ed935","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyChainSawPvP(ref ActionSetting)","c":"8c74b09c5a45","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyCheckmatePvE(ref ActionSetting)","c":"af0a1605ddd1","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyCleanShotPvE(ref ActionSetting)","c":"72d412576dc8","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyCrownedColliderPvE(ref ActionSetting)","c":"1de6942f5de5","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyDetonatorPvE(ref ActionSetting)","c":"26b5ef57ae03","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyDismantlePvE(ref ActionSetting)","c":"19764372ee1f","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyDoubleCheckPvE(ref ActionSetting)","c":"d95e65307bbd","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyDrillPvE(ref ActionSetting)","c":"4922930d09f8","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyDrillPvP(ref ActionSetting)","c":"0b4b721ce963","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyExcavatorPvE(ref ActionSetting)","c":"0e38b8ea6a3f","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyFlamethrowerPvE(ref ActionSetting)","c":"881fd6d61d16","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyFullMetalFieldPvE(ref ActionSetting)","c":"66d76ee07991","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyFullMetalFieldPvP(ref ActionSetting)","c":"67ca678763b8","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyGaussRoundPvE(ref ActionSetting)","c":"579ef307b7e3","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyHeatBlastPvE(ref ActionSetting)","c":"c7432a26b5eb","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyHeatedCleanShotPvE(ref ActionSetting)","c":"04abd04e3cca","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyHeatedSlugShotPvE(ref ActionSetting)","c":"614476a9cd4b","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyHeatedSplitShotPvE(ref ActionSetting)","c":"6a84199c25bc","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyHotShotPvE(ref ActionSetting)","c":"633b04786a66","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyHyperchargePvE(ref ActionSetting)","c":"6449bea7fb39","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyPileBunkerPvE(ref ActionSetting)","c":"4ccd8dc8353b","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyQueenOverdrivePvE(ref ActionSetting)","c":"7ea298e9d924","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyReassemblePvE(ref ActionSetting)","c":"d22405caf920","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyRicochetPvE(ref ActionSetting)","c":"56b3c89f5d29","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyRollerDashPvE(ref ActionSetting)","c":"55a312c44e59","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyRookAutoturretPvE(ref ActionSetting)","c":"a3f83c469629","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyRookOverdrivePvE(ref ActionSetting)","c":"c1b486831f62","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyRookOverloadPvE(ref ActionSetting)","c":"201d0efee559","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyScattergunPvE(ref ActionSetting)","c":"8c0c824e1019","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifySlugShotPvE(ref ActionSetting)","c":"d525480513d2","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifySplitShotPvE(ref ActionSetting)","c":"54168644de07","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifySpreadShotPvE(ref ActionSetting)","c":"be1bbfdd32d2","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyTacticianPvE(ref ActionSetting)","c":"c58a761afa1d","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyWildfirePvE(ref ActionSetting)","c":"6691789eec5a","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.OverheatTime","c":"31d538290e7b","t":"125ee1c0f454","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MachinistRotation.OverheatTimeRemainingRaw","c":"7022e3aa4a38","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.OverheatedEndAfter(float)","c":"f75cbbd657db","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.OverheatedEndAfterGCD(uint, float)","c":"20b72a37bdfc","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.OverheatedStacks","c":"2d653dc4f5ab","t":"24b20f5f1e7a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MachinistRotation.SummonTime","c":"63969ea84983","t":"24b18b546b1f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MachinistRotation.SummonTimeRemainingRaw","c":"16f44379360d","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.UpdateServices()","c":"867315a65166","t":"3e4508f6988b","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}

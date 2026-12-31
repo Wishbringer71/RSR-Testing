@@ -222,6 +222,17 @@ public partial class CustomRotation
 	/// due. Only with MP above the raise's reserve and his forecast health above floorHealthRatio. One rule for every
 	/// healer; it checks the remaining duration itself, as the target override skips that check.
 	/// </summary>
+	/// <param name="action">The instant HoT or barrier.</param>
+	/// <param name="prePullMinimumHostileCount">See <see cref="TankApproachingMobGroup"/>.</param>
+	/// <param name="wallToWallMinimumHostileCount">See <see cref="TankApproachingMobGroup"/>.</param>
+	/// <param name="floorHealthRatio">At or below this the tank is left to the job's emergency heals;
+	/// 0 where the upkeep action is itself the better emergency GCD.</param>
+	/// <param name="raise">The job's raise. The upkeep never spends the MP a raise needs: a pull runs
+	/// for minutes and renews on every broken barrier, and a healer who cannot raise the one who dies
+	/// has traded the party's safety for a tank who was never in danger.</param>
+	/// <param name="heldBy">Statuses that already do the upkeep's job on the tank, where the action's
+	/// own list is narrower (a barrier that cannot stack with a sibling). Null: the action's own list.</param>
+	/// <param name="act">The action aimed at the tank, when due.</param>
 	protected static bool TryPullUpkeepOnTank(IBaseAction action, int prePullMinimumHostileCount, int wallToWallMinimumHostileCount,
 		float floorHealthRatio, IBaseAction? raise, StatusID[]? heldBy, out IAction? act)
 	{

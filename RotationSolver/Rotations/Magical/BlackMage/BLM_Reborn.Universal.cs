@@ -2,6 +2,9 @@ namespace RotationSolver.Rotations.Magical.BlackMage;
 
 public sealed partial class BLM_Reborn : BlackMageRotation
 {
+	/// <summary>Whether spending a Polyglot stack leaves the one "Keep one Polyglot stack for movement" keeps; always with the option off.</summary>
+	private bool PolyglotSparesMovement => !KeepOnePolyglotForMovement || PolyglotStacks > 1;
+
 	// Ley Lines due in the same weave go first.
 	/// <summary>
 	/// True while the player is in Astral Fire and a raid buff window, Ley Lines or the first 10 s of the fight run,

@@ -1,44 +1,112 @@
+{"k":"ChurinSMN","c":"b67bcc486901","s":"2026-12-31T18:00Z"}
+{"k":"ChurinSMN.AttackAbility(IAction, out IAction?)","c":"df7f7e2a624f","s":"2026-12-31T20:24Z"}
 {"k":"ChurinSMN.BigSummonGCDLeft","c":"0b2a6a82f5dd","x":"Returns how many GCDs still begin in the running demi summon, from its remaining time over Ruin's recast, rounded up past exact multiples; 0 outside a demi summon.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinSMN.BigSummonTime(out IAction?)","c":"47a57f000135","x":"Picks the demi the gauge names next: Solar Bahamut, then Phoenix, then Bahamut; below Summon Bahamut's level Dreadwyrm Trance, below that Aethercharge. Gives nothing at all while any one of the three demi summons is switched off, and does not try another once the due one is refused.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"ChurinSMN.CanHealSingleSpell","c":"ceae52b965bb","x":"Allows single-target GCD heals only while no healer in the party is alive, on top of the base conditions.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"ChurinSMN.ChurinSMNPotions","c":"42e630481fa7","t":"1163bf6e3049","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinSMN.ChurinSMNPotions","c":"a5c8d08d71da","t":"1163bf6e3049","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinSMN.ChurinSMNPotions.IsConditionMet()","c":"6681d0c4d888","x":"Lets the potion go only inside a demi and in the late weave window of the running GCD. It is therefore false during a countdown, whatever opener time is set, and it does not ask whether potions are enabled.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.ChurinSMNPotions.IsTimingValid(float)","c":"79038c896dd8","x":"Tells whether a planned potion time (seconds of combat) is open: from that time on for 59 s. For time 0 it opens in the countdown within the set opener seconds, or, with that setting at 0, in the first 59 s of combat once IsConditionMet holds.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"ChurinSMN.CountDownAction(float)","c":"035a58d234bf","x":"Chooses the countdown action: opener potion, Summon Carbuncle if no pet is out, Ruin within a narrow window ending one cast time before the pull, or a demi summon if one can be used. Also refreshes the summon counters.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinSMN.CrimsonCycloneTargetDistance","c":"92085f736ef1","t":"e1902dc01149","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinSMN.CrimsonCycloneTargetTooFar","c":"0d2be621605b","s":"2026-12-31T18:00Z"}
 {"k":"ChurinSMN.DefaultPreset()","c":"7fa47cedd2fc","x":"Puts the attunement and Ruin flags back to normal play while in combat. Leaves AddCrimsonCyclone, AddSwiftcastOnGaruda and SummonOrder as a preset last wrote them.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinSMN.DefenseAreaAbility(IAction, out IAction?)","c":"5086604b9612","s":"2026-12-31T20:24Z"}
 {"k":"ChurinSMN.DisplayRotationStatus()","c":"01029955062f","x":"Draws the status tab: demi summon and attunement counters, the remaining planned primal order of the fight preset as icons, the Ruin III counter, potion condition, main options and whether the chosen preset applies here.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinSMN.EmergencyAbility(IAction, out IAction?)","c":"8f10fa44a519","s":"2026-12-31T20:24Z"}
+{"k":"ChurinSMN.FightPreset","c":"f8b28031a726","s":"2026-12-31T18:00Z"}
 {"k":"ChurinSMN.FightPresetCheck(FightPreset)","c":"445d04ccc4fa","x":"True when the player is in the territory of the given Cruiserweight Savage preset or targets a training dummy; always false for None.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinSMN.FirstPotionTiming","c":"4dc1f7e13269","x":"First custom potion time in seconds of combat; 0 means the opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinSMN.GarudaAttunement(out IAction?)","c":"8150bcf2fb46","x":"Runs Garuda's phase while her attunement or favor lasts and no other primal's does. With fight presets on it first updates the preset's flags and sends the Ruin III or Ruin IV they ask for; otherwise GarudaStrategy decides between Slipstream and the gem spells.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.GarudaStrategy(bool, out IAction?)","c":"f10a65d76004","x":"Decides Slipstream against the gem spells. With the Swiftcast option on, Slipstream goes first only while Swiftcast is up or ready; with it off, first when standing. Otherwise the attunement is spent, then moving with the favor left Ruin IV. Option on, Swiftcast on cooldown and no stack left, it gives nothing.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.GarudaTime(out IAction?)","c":"6a156877b023","x":"Summons Garuda in the highest rank usable once the gauge has her ready. Closed while Titan's or Ifrit's favor is unspent.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.GemshineTime(out IAction?)","c":"64983afc40a3","x":"Picks the single-target gem spell of the running attunement, the highest rank first. Gives false without an attunement stack and while InBigSummon is true, which below Summon Bahamut's level is always.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.GeneralAbility(IAction, out IAction?)","c":"1da47ee03e0b","s":"2026-12-31T20:24Z"}
+{"k":"ChurinSMN.GeneralGCD(out IAction?)","c":"f2d7c3b7654d","s":"2026-12-31T20:24Z"}
 {"k":"ChurinSMN.GetOrderForCount(int)","c":"6d25e19d1984","x":"Returns the primal order planned for the given demi summon of the Cruiserweight M4 Savage preset (1 is the first demi); counts outside the plan give Titan, Garuda, Ifrit.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinSMN.GetPrimalsFromOrder(SummonOrderType)","c":"651d8d04a653","x":"Returns the three primal summon actions in the given order, for display; an unknown value gives Ifrit, Garuda, Titan.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinSMN.HealAreaAbility(IAction, out IAction?)","c":"b44da1477a44","s":"2026-12-31T18:00Z"}
+{"k":"ChurinSMN.HealSingleAbility(IAction, out IAction?)","c":"1f21fd53952b","s":"2026-12-31T20:24Z"}
+{"k":"ChurinSMN.HealSingleGCD(out IAction?)","c":"addd38f843b5","s":"2026-12-31T20:24Z"}
+{"k":"ChurinSMN.IfritAttunement(out IAction?)","c":"2caa02202f1e","x":"Runs Ifrit's phase while his attunement, favor or a ready Crimson Strike lasts and no other primal's does. A ready Crimson Strike goes before everything; else IfritStrategy decides, after the fight preset has updated its flags.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.IfritStrategy(bool, out IAction?)","c":"dc9d5474d070","x":"Orders Ifrit's phase. Moving: Crimson Cyclone if the options allow it, and then nothing else even without his favor; otherwise Ruin IV, never a gem spell. Standing: the gem spells first, then Crimson Cyclone by option or distance, then Ruin IV, then one Ruin III. The flags of a fight preset can put Ruin III, Ruin IV or Crimson Cyclone earlier.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.IfritTime(out IAction?)","c":"7e9255b7309c","x":"Summons Ifrit in the highest rank usable once the gauge has him ready. Closed while Titan's or Garuda's favor is unspent.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"ChurinSMN.M4SInPrimals()","c":"01d16ea3d6cf","x":"Decides for the current demi count of the Cruiserweight M4 Savage plan whether to weave in Ruin III or IV, skip an attunement and when Crimson Cyclone may go. Rewrites these flags and the AddCrimsonCyclone setting on every call.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinSMN.M4SPreset()","c":"52b8ab6780a5","x":"Runs the Cruiserweight M4 Savage plan for this frame in combat: turns the Swiftcast-on-Garuda setting on, fixes the primal order during a demi summon and sets the primal-phase flags.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinSMN.M4SPrimalsOrder()","c":"5ada5a2d335b","x":"Fills the planned primal order for the current and all later demi summons of the preset and overwrites the player's SummonOrder setting with the one for the current demi.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinSMN.MoveForwardGCD(out IAction?)","c":"f37ccefaded8","s":"2026-12-31T18:00Z"}
 {"k":"ChurinSMN.OpenerPotionTime","c":"51ce66af53a8","x":"Seconds before the pull for the opener potion, kept in the shared potion manager. At 0 the potion instead goes in the first demi summon of the fight; above 0 it never goes, because the potion condition demands an active demi summon.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinSMN.PotionUsageEnabled","c":"f106a1c66571","s":"2026-12-31T18:00Z"}
+{"k":"ChurinSMN.PotionUsagePresets","c":"9c6d391910f0","s":"2026-12-31T18:00Z"}
+{"k":"ChurinSMN.PreciousBrillianceTime(out IAction?)","c":"24c62b19d397","x":"Picks the area gem spell of the running attunement, the highest rank first. Gives false without an attunement stack and while InBigSummon is true, which below Summon Bahamut's level is always; the enemy count is left to each action's own check.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"ChurinSMN.PresetEnabled(FightPreset)","c":"e17a066f85a5","x":"Applies the fight preset for this frame if it fits the territory or a dummy is targeted, else restores the default flags. Only Cruiserweight M4 Savage does anything; the other three presets are empty.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinSMN.PrimalsFiller(out IAction?)","c":"b98f3d0be6d7","x":"Picks the GCD of the running attunement or a waiting favor, asking Titan, then Garuda, then Ifrit; each closes itself for a foreign attunement or favor. Gives false inside a demi. With the preset's skip flag it goes straight to summoning the next primal instead.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.PrimalsTime(out IAction?)","c":"bef5735a5177","x":"Picks the next primal in the order of the setting, falling to the next one when the first is not ready. Closed while a demi or an attunement still runs, a favor waits without attunement, or no primal is ready; the preset's skip flag opens it regardless. Ruin III or Ruin IV asked for by a fight preset goes first.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"ChurinSMN.ResetCounts()","c":"3144cc46e94f","x":"Resets the preset state for a new fight: summon and Ruin III counters, planned primal orders and the attunement and Ruin flags, back to spending both ruby attunements before Crimson Cyclone.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinSMN.SecondPotionTiming","c":"247985604244","x":"Second custom potion time in seconds of combat; 0 is treated as an opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"ChurinSMN.SetIfritAttunementFlags(bool, bool, bool, bool)","c":"d7a7072f6570","x":"Sets in one call when Crimson Cyclone goes relative to the ruby attunements (after both, after one, or first) and overwrites the player's setting AddCrimsonCyclone.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinSMN.SetRuin3Flag(bool)","c":"e43cbe5d1cbf","s":"2026-12-31T18:00Z"}
+{"k":"ChurinSMN.SetRuin4Flag(bool)","c":"2ea86fbe6fe5","s":"2026-12-31T18:00Z"}
+{"k":"ChurinSMN.SetSkipAttunementFlag(bool)","c":"d165b0bdcd79","s":"2026-12-31T18:00Z"}
+{"k":"ChurinSMN.SummonFiller(out IAction?)","c":"c396770ef6a2","x":"Picks the filler: inside a demi its own area then single spell; outside only with no primal waiting, no favor and no attunement. There, standing, one Ruin III or Outburst goes before Ruin IV, and Ruin III repeats without Further Ruin; moving, Ruin IV goes first. With a demi due within a GCD and one Ruin III spent it gives only Ruin IV.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.SummonOrderType","c":"84cc78bb5b7a","s":"2026-12-31T18:00Z"}
+{"k":"ChurinSMN.SummonTimer","c":"1da40a4aa931","s":"2026-12-31T18:00Z"}
+{"k":"ChurinSMN.SummonerGauge","c":"71c27a993d71","s":"2026-12-31T18:00Z"}
 {"k":"ChurinSMN.ThirdPotionTiming","c":"8041f4351cdf","x":"Third custom potion time in seconds of combat; 0 is treated as an opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinSMN.TitanAttunement(out IAction?)","c":"8552664bb4b5","x":"Spends Titan's attunement, area gem spell before the single one. Closed during another primal's attunement or favor, and without a stack left it gives nothing even while Titan's Favor still waits.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[["session-1703","2026-12-31T20:25Z"]]}
+{"k":"ChurinSMN.TitanTime(out IAction?)","c":"fe4965fb394e","x":"Summons Titan in the highest rank usable once the gauge has him ready. Closed while Garuda's or Ifrit's favor is unspent, so their big spell is not lost.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.TryUseAetherflow(out IAction?)","c":"63226da1eefd","x":"Spends an Aetherflow stack, Painflare before Necrotize or Fester. From Searing Light's level on only under Searing Light, and inside a demi only with four GCDs or fewer left; below that level whenever a stack is there.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.TryUseAstralFlow(out IAction?)","c":"008a03f0dcc7","x":"Presses Sunflare or Deathflare once three GCDs or fewer are left in the demi. Phoenix's Rekindle is not handled here, so it gives false in Phoenix and outside a demi.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.TryUseEnergyDrain(out IAction?)","c":"6fc725eaabee","x":"Refills Aetherflow, area version first, only with no stack left. Opens late in Solar Bahamut (four GCDs or fewer left), at any time in Bahamut or Phoenix once Solar Bahamut is learned, late in those two below that level, and during an attunement under Searing Light.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.TryUseEnkindle(out IAction?)","c":"ec2e4e459286","x":"Presses the running demi's Enkindle once three GCDs or fewer are left in it, not at the summon. Gives false outside a demi.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[["session-1703","2026-12-31T20:25Z"]]}
+{"k":"ChurinSMN.TryUseSearingFlash(out IAction?)","c":"2aedc6a4911d","x":"Presses Searing Flash under Searing Light, either outside a demi or with two GCDs or fewer left in one, so that it follows the demi's own abilities.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.TryUseSearingLight(out IAction?)","c":"68b21a8572c0","x":"Presses Searing Light with five GCDs or fewer left in a demi, any of the three once Solar Bahamut is learned, only Bahamut below that. Needs burst switched on and Searing Light enabled; below Summon Bahamut's level it also goes outside one.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinSMN.TryUseSwiftcast(IAction, out IAction?)","c":"a5236e327b87","x":"Decides whether Swiftcast goes for the coming GCD, each case behind its own option: Resurrection, low-level Ruby Ruin and Ruby Outburst, Ruby Rite below Elemental Mastery, Slipstream in Garuda's attunement. Ruby Rite or Ruby Catastrophe while moving needs no Further Ruin and no usable Crimson Cyclone. False for any other GCD.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"ChurinSMN.UpdateCounts()","c":"daf72f816960","x":"Counts demi summons and Ruin III casts for the fight presets, once per change of state, so Ruin III twice in a row counts once. Each new demi zeroes the Ruin III count and drops past planned orders; out of combat everything is reset.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"SMN_Reborn","c":"73ed9036d8ff","t":"04441b4ec893","x":"Defines the Reborn PvE rotation of the Summoner: its options, countdown, abilities and GCDs, with the rules for Searing Light, the big summons, Lux Solaris and movement.","why":"Text describes one rule of a partial file, not the class, SMN_Reborn.cs:6","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ChurinSMN.UpdateCustomTimings()","c":"be3c3fed7e4a","s":"2026-12-31T18:00Z"}
+{"k":"SMN_DefaultPvP","c":"366c052314e6","s":"2026-12-31T18:00Z"}
+{"k":"SMN_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"f3d7972bc85b","s":"2026-12-31T20:24Z"}
+{"k":"SMN_DefaultPvP.DefenseSingleAbility(IAction, out IAction?)","c":"b9b121b500e8","s":"2026-12-31T20:24Z"}
+{"k":"SMN_DefaultPvP.GeneralGCD(out IAction?)","c":"0011a85066b2","s":"2026-12-31T20:24Z"}
+{"k":"SMN_Reborn","c":"b5fa6249e8c7","t":"04441b4ec893","x":"Defines the Reborn PvE rotation of the Summoner: its options, countdown, abilities and GCDs, with the rules for Searing Light, the big summons, Lux Solaris and movement.","why":"Text describes one rule of a partial file, not the class, SMN_Reborn.cs:6","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"SMN_Reborn.AttackAbility(IAction, out IAction?)","c":"b71cc46142a7","s":"2026-12-31T20:24Z"}
 {"k":"SMN_Reborn.BurstMedicineWindow","c":"942df62912aa","t":"12383463950b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.BurstSummon","c":"9f6285fe8917","t":"01c84a487349","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.BurstSummonHeldElsewhere(IBaseAction)","c":"7a95ce2df1ae","t":"f9acd68fae52","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SMN_Reborn.CanHealSingleSpell","c":"29d2f8525ff2","s":"2026-12-31T18:00Z"}
 {"k":"SMN_Reborn.CarbuncleStands","c":"c97df2a8538e","t":"a857161c4be6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.CountDownAction(float)","c":"4290cc880913","x":"Returns the pre-pull action: Summon Carbuncle whenever none is out, then Ruin once the countdown is down to its cast time plus lead; else the base's choice.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"SMN_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"e93ef50ca1ba","s":"2026-12-31T20:24Z"}
+{"k":"SMN_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"d63c47e559fd","s":"2026-12-31T20:24Z"}
 {"k":"SMN_Reborn.DemiComesNext","c":"7b4798a11ab7","t":"fcd4320626d0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.DemiStands","c":"7989bb688b32","t":"852b2734ef57","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.DemiWaitsForCombat","c":"becfc5d5dac2","t":"1b681bfd7af8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.DisplayRotationStatus()","c":"f3dc4e02a1b4","t":"587828fd9803","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SMN_Reborn.EmergencyAbility(IAction, out IAction?)","c":"01f44594cd1e","s":"2026-12-31T20:24Z"}
 {"k":"SMN_Reborn.EnergyDrainBetweenDemis(bool, bool, out IAction?)","c":"1d6005886d2c","t":"a322022f3d5f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.FallbackBlockIsWorthIt","c":"684d0eb233ed","t":"1da51025910f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SMN_Reborn.GarudaTime(out IAction?)","c":"a4da890f68c7","x":"Gives the Garuda summon of the level: Summon Garuda II, below it Summon Garuda, below that or without its quest Summon Emerald.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"SMN_Reborn.GemshineTime(out IAction?)","c":"7544ebaf237b","x":"Gives the single-target spell of the running attunement, the highest rank first (Rite, Ruin III, Ruin II, Ruin) and within a rank Ruby, Emerald, Topaz. The lowest rank only while the matching primal is not yet learned.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[["session-1703","2026-12-31T20:25Z"]]}
+{"k":"SMN_Reborn.GeneralAbility(IAction, out IAction?)","c":"ffd9132d3f42","s":"2026-12-31T20:24Z"}
+{"k":"SMN_Reborn.GeneralGCD(out IAction?)","c":"c7264a3cc11d","s":"2026-12-31T20:24Z"}
 {"k":"SMN_Reborn.HasCheaperMovementOption","c":"5c68d2ebfd06","t":"318bce5df92a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.HasSufficientMovement","c":"9ee01b8c23de","t":"5fa2502b94fc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SMN_Reborn.HasSwiftcastMovementTarget","c":"16a845492a2b","s":"2026-12-31T18:00Z"}
+{"k":"SMN_Reborn.HealAreaAbility(IAction, out IAction?)","c":"42fa1788d095","s":"2026-12-31T20:24Z"}
+{"k":"SMN_Reborn.HealSingleAbility(IAction, out IAction?)","c":"35b44651d163","s":"2026-12-31T20:24Z"}
+{"k":"SMN_Reborn.HealSingleGCD(out IAction?)","c":"bbb6aeeb6e4a","s":"2026-12-31T20:24Z"}
+{"k":"SMN_Reborn.IfritTime(out IAction?)","c":"5663fef61821","x":"Gives the Ifrit summon of the level: Summon Ifrit II, below it Summon Ifrit, below that or without its quest Summon Ruby.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[["session-1703","2026-12-31T20:25Z"]]}
 {"k":"SMN_Reborn.InBurstDemi","c":"f325d59bc83c","t":"86b92c6cc187","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"SMN_Reborn.LuxSolarisDecision(bool, out string)","c":"c2c34ec3b4f7","t":"16046c87bf7c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SMN_Reborn.Missing(IBattleChara)","c":"47953046b443","s":"2026-12-31T18:00Z"}
+{"k":"SMN_Reborn.MoveForwardGCD(out IAction?)","c":"ab929f98509e","s":"2026-12-31T20:24Z"}
 {"k":"SMN_Reborn.MovingPastGrace","c":"79013a3d4799","t":"0526160ff296","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.NoteSummonHold(string)","c":"97067ffe18a2","t":"dc5c8c4a8626","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SMN_Reborn.PhaseBookText(SearingPhase)","c":"7ca92ff44868","s":"2026-12-31T18:00Z"}
+{"k":"SMN_Reborn.PreciousBrillianceTime(out IAction?)","c":"f9bf42df4145","x":"Gives the area spell of the running attunement, the highest rank first (Catastrophe, Disaster, Outburst) and within a rank Ruby, Emerald, Topaz. The target count is left to each action.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"SMN_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"2088c7319136","s":"2026-12-31T20:24Z"}
 {"k":"SMN_Reborn.RadiantAegisAheadOfRaidwide","c":"0761b9bcc96d","t":"dc6b55571c6f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.RadiantAegisDueBeforeDemi","c":"9915d544485c","t":"63176b037c82","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SMN_Reborn.RaiseGCD(out IAction?)","c":"0edb091cc21d","s":"2026-12-31T20:24Z"}
 {"k":"SMN_Reborn.SearingFlashBelongsToThisBuff","c":"24f3a08b273d","t":"c99b33c269e8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.SearingLightAgainstSummon()","c":"916a58366b33","t":"9daa867066b5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.SearingLightComesInThisDemi","c":"8da12ca851fd","t":"3b4e7cdc6d48","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
@@ -48,26 +116,179 @@
 {"k":"SMN_Reborn.SolarOutrunsSearingLight","c":"a5b371cdd143","t":"2ef9fb2412a3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.StatusEndsBefore(StatusID, float)","c":"17a66bcdb123","t":"8e90edd21673","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SMN_Reborn.SummonHeldSecondsNow","c":"26b5261fef43","t":"0e9924894490","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SMN_Reborn.SummonOrderType","c":"e8a532cbd6e8","s":"2026-12-31T18:00Z"}
+{"k":"SMN_Reborn.SummonPrimals(out IAction?)","c":"f63cff461240","x":"Gives the next primal outside the Bahamut, Phoenix and Solar Bahamut phases. Titan goes first while moving, then Ifrit while Crimson Cyclone could follow at once and Searing Light is not up, each if its option is on; otherwise the configured order, skipping a primal that cannot be summoned.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"SMN_Reborn.SwiftcastMovementPriority","c":"6ed520a02b94","s":"2026-12-31T18:00Z"}
 {"k":"SMN_Reborn.SwiftcastReadyForMovement","c":"a7d36b3cb5b9","x":"True when Swiftcast may go for movement: the setting is on, the player has been moving in combat for more than about 1.5 s, and Swiftcast is learned, enabled, ready and not already active.","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"SMN_Reborn.TitanTime(out IAction?)","c":"2b530089293a","x":"Gives the Titan summon of the level: Summon Titan II, below it Summon Titan, below that or without its quest Summon Topaz.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"SMN_Reborn.TraceSearingLight()","c":"29f2c66044b1","t":"042b9aed3bc8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SMN_Reborn.TryLuxSolaris(bool, out IAction?)","c":"83280a6037e7","x":"Gives Lux Solaris on the caster when LuxSolarisDecision says it should go; manual marks a player's heal command. Keeps the reason for the decision and the time of the last choice for the status display. False when the decision holds it or the action itself cannot be used.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[["session-1703","2026-12-31T20:25Z"]]}
 {"k":"SMN_Reborn.TryRekindle(out IAction?)","c":"d4cbf6531be4","t":"b01ce4dec17e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.UpdateInfo()","c":"f3438893811a","t":"fc0135d62406","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SMN_Reborn.UseFillers(out IAction?)","c":"58edd865713c","x":"Gives the filler GCD: Ruin IV once no primal or demi is left out and no attunement remains, then the area spells, then the single-target ones, each with the demi versions first and the plain Ruin or Outburst of the level last.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"SMN_Reborn.UsePrimalFollowUps(out IAction?)","c":"c33b4c6a6b83","x":"Gives the GCDs a primal leaves behind: Slipstream, Crimson Cyclone when standing and close enough or allowed by option, Crimson Strike, then the attunement spells, area before single. The attunement spells go before Slipstream when it would land after Searing Light ends. Then Aethercharge below Dreadwyrm Trance, and Ruin IV when Ruby Rite could not go.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"SMN_Reborn.UseSummonsAndTrances(out IAction?)","c":"c0d75b71ad2e","t":"d987e4ac9c87","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"SummonerRotation","c":"de5c6c9cd5b5","x":"Base of the Summoner rotations: exposes the job gauge, summon and attunement timers and own statuses, names Resurrection as the raise, keeps the Searing Light phase record, and sets the use conditions of the Summoner actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SummonerRotation.AetherFlags","c":"31982b124db4","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.AetherflowStacks","c":"fdd96fcd3241","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.AllSearingPhasesHeld","c":"7f8b44223fb2","t":"61adfb73f579","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SummonerRotation.AnotherSummonerInParty","c":"24a8d84291e0","t":"5e02e99aefd4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SummonerRotation.AnyPrimalReady","c":"18bb97701e4f","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.AttunementCount","c":"230f278c0e0e","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.AttunementTimerRemaining","c":"caf4f40e73d7","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.AttunementType","c":"a586459febf5","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.AttunmentTime","c":"3368cfaec569","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.AttunmentTimeEndAfter(float)","c":"46908457f0d3","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.AttunmentTimeEndAfterGCD(uint, float)","c":"0cadc6803e87","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.AttunmentTimeRaw","c":"abaedba0f16e","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.BahamutBurst","c":"7d5d4d0ee148","x":"True while burst is allowed, Searing Light is enabled and a big summon is out: any of the three once Solar Bahamut is learned, only Bahamut before that, and always before Summon Bahamut is learned.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SummonerRotation.BigSummonOnButton","c":"7a8092c81598","t":"1a0545cea921","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SummonerRotation.BigSummonOnGauge","c":"1e1fce9d20e4","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.BookSlot(SearingPhase)","c":"3f5598638419","t":"93ab029cd4bc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SummonerRotation.BurstPhaseHeldByAnother","c":"aff0724da4f1","t":"f291e2811663","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SummonerRotation.CanBurst","c":"3e36d12ea148","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.CheckDemiNames(SearingPhase)","c":"07fcf1f5b3c7","t":"3d64ed4a6665","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SummonerRotation.CurrentSearingPhase","c":"0aa3e4a43ac4","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.DisplayBaseStatus()","c":"8d2cd2282908","x":"Draws the Summoner's summon and attunement timers, Aetherflow, which primals and big summons are ready or active, and button replacements as ImGui text.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SummonerRotation.EmeraldAttunement","c":"b6b498b7e73b","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.EnkindlePhoenixPvEReady","c":"3c995a890a3b","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.GarudaActive","c":"ec45703eccf3","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.HasAetherflowStacks","c":"39af19dd274e","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.HasAnyAttunement","c":"ce05196bb5a7","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.HasAnyFavor","c":"e214b4152be9","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.HasAnySearingLight","c":"88427fe17f7c","t":"e04f2951294f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SummonerRotation.HasCrimsonStrike","c":"59ccf026e7cf","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.HasFurtherRuin","c":"23d084cf0ab7","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.HasGarudaFavor","c":"152acff154d2","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.HasIfritFavor","c":"902a7da647d6","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.HasRadiantAegis","c":"507bfad1b85b","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.HasSearingLight","c":"6197ecd88f59","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.HasSummon","c":"06a0a4d4c297","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.HasTitanFavor","c":"68b0a610a3bd","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.IfritActive","c":"2484ff656a51","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.InBahamut","c":"7c3388d1fb0c","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.InBigSummon","c":"e06444c12030","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.InPhoenix","c":"de1235529e29","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.InSolar","c":"f1804568ae89","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.InSolarBahamut","c":"983df811f9b5","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.IsBahamutReady","c":"0188502316e0","t":"2174d309753f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SummonerRotation.IsGarudaReady","c":"aec60e1e11c4","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.IsIfritReady","c":"e02cd67acdc7","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.IsPhoenixReady","c":"6cbcaae5ac88","t":"23da36f57385","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SummonerRotation.IsSolarBahamutReady","c":"770288d525db","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.IsTitanReady","c":"e849b4e29ffa","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.MedicineType","c":"ea81a026fffb","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyAetherchargePvE(ref ActionSetting)","c":"f42d10946d05","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyAkhMornPvE(ref ActionSetting)","c":"f8d6c81a75c9","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyAstralFlarePvE(ref ActionSetting)","c":"f1aad159c102","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyAstralFlowPvE(ref ActionSetting)","c":"2ddc888a1462","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyAstralImpulsePvE(ref ActionSetting)","c":"3590b75b4594","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyAstralImpulsePvP(ref ActionSetting)","c":"f402795254ae","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyBrandOfPurgatoryPvE(ref ActionSetting)","c":"7a0b76dce033","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyBrandOfPurgatoryPvP(ref ActionSetting)","c":"94673c6ac0a1","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyCrimsonCyclonePvE(ref ActionSetting)","c":"fc5ed4d266a4","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyCrimsonCyclonePvP(ref ActionSetting)","c":"53639cb9e8bf","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyCrimsonStrikePvE(ref ActionSetting)","c":"a18cf10c1c6f","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyCrimsonStrikePvP(ref ActionSetting)","c":"85fa5cf0e11c","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyDeathflarePvE(ref ActionSetting)","c":"5609063e1d27","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyDeathflarePvP(ref ActionSetting)","c":"4e2f4219dca0","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyDreadwyrmTrancePvE(ref ActionSetting)","c":"dad7bedef6cb","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEmeraldCatastrophePvE(ref ActionSetting)","c":"ded9bc44842f","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEmeraldDisasterPvE(ref ActionSetting)","c":"e40729d1c51d","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEmeraldOutburstPvE(ref ActionSetting)","c":"6ce251f901c6","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEmeraldRitePvE(ref ActionSetting)","c":"8874ae903eba","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEmeraldRuinIiPvE(ref ActionSetting)","c":"37d0672f02a7","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEmeraldRuinIiiPvE(ref ActionSetting)","c":"f94239a26f92","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEmeraldRuinPvE(ref ActionSetting)","c":"71d145be7dd2","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEnergyDrainPvE(ref ActionSetting)","c":"5fbe1e10e235","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEnergySiphonPvE(ref ActionSetting)","c":"1f0317603f3a","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEnkindleBahamutPvE(ref ActionSetting)","c":"d5463af4f844","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEnkindlePhoenixPvE(ref ActionSetting)","c":"2662848468af","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEnkindleSolarBahamutPvE(ref ActionSetting)","c":"92a11af6f3a8","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEverlastingFlightPvE(ref ActionSetting)","c":"a083f9ad35e0","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyEverlastingFlightPvP(ref ActionSetting)","c":"c81177393b49","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyExodusPvE(ref ActionSetting)","c":"549c91f07c89","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyFesterPvE(ref ActionSetting)","c":"e80a49aa24f0","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyFountainOfFirePvE(ref ActionSetting)","c":"c36300e5f41c","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyFountainOfFirePvP(ref ActionSetting)","c":"4294f93270cf","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyGemshinePvE(ref ActionSetting)","c":"e151f7bb8732","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyLuxSolarisPvE(ref ActionSetting)","c":"a8d57ff4f207","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyLuxwavePvE(ref ActionSetting)","c":"cd2fbe892eb4","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyMegaflarePvP(ref ActionSetting)","c":"0a96c9bba815","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyMountainBusterPvE(ref ActionSetting)","c":"66b45b07f0dc","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyMountainBusterPvP(ref ActionSetting)","c":"ee4491282b16","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyNecrotizePvE(ref ActionSetting)","c":"c35704e4a858","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyNecrotizePvP(ref ActionSetting)","c":"5f0935adbecf","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyOutburstPvE(ref ActionSetting)","c":"56ce9357a0c7","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyPainflarePvE(ref ActionSetting)","c":"2c2d21ba4441","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyPhysickPvE(ref ActionSetting)","c":"faf8c7afad4f","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRadiantAegisPvE(ref ActionSetting)","c":"5f5dd0a3482c","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRadiantAegisPvP(ref ActionSetting)","c":"98b7652e6283","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRekindlePvE(ref ActionSetting)","c":"8a1d5e9c5d7c","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyResurrectionPvE(ref ActionSetting)","c":"3232df906c42","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRevelationPvE(ref ActionSetting)","c":"bd08dff6de7d","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRubyCatastrophePvE(ref ActionSetting)","c":"2b29f776c47b","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRubyDisasterPvE(ref ActionSetting)","c":"a0a695bd8786","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRubyOutburstPvE(ref ActionSetting)","c":"f8d7166399f6","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRubyRitePvE(ref ActionSetting)","c":"3e503c6f7456","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRubyRuinIiPvE(ref ActionSetting)","c":"911d486198bd","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRubyRuinIiiPvE(ref ActionSetting)","c":"dae00486b1c0","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRubyRuinPvE(ref ActionSetting)","c":"23dd4fbef805","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRuinIiPvE(ref ActionSetting)","c":"11f568407fb4","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRuinIiiPvE(ref ActionSetting)","c":"bcf7cf74d7b5","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRuinIiiPvP(ref ActionSetting)","c":"6e70bdc82aca","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRuinIvPvE(ref ActionSetting)","c":"9eabb8162c7a","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRuinIvPvP(ref ActionSetting)","c":"86c6cc193fe8","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyRuinPvE(ref ActionSetting)","c":"4dbc32f7f74e","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyScarletFlamePvE(ref ActionSetting)","c":"54b1ced46a2a","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySearingFlashPvE(ref ActionSetting)","c":"d1f977b6c2cd","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySearingLightPvE(ref ActionSetting)","c":"c20b8924bce4","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySlipstreamPvE(ref ActionSetting)","c":"fc1f017c4939","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySlipstreamPvP(ref ActionSetting)","c":"17271cbc6814","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySummonBahamutPvE(ref ActionSetting)","c":"022f11f2fac3","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.ModifySummonBahamutPvP(ref ActionSetting)","c":"96052604d404","t":"7d15296512d5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SummonerRotation.ModifySummonCarbunclePvE(ref ActionSetting)","c":"efcd3d85db78","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySummonEmeraldPvE(ref ActionSetting)","c":"0359b1f0de5d","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySummonGarudaIiPvE(ref ActionSetting)","c":"07bf1ef9d189","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySummonGarudaPvE(ref ActionSetting)","c":"0d97174c418e","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySummonIfritIiPvE(ref ActionSetting)","c":"41bf9fdc4bdd","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySummonIfritPvE(ref ActionSetting)","c":"5660dd88d20a","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySummonPhoenixPvE(ref ActionSetting)","c":"98a225ea0b9c","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySummonRubyPvE(ref ActionSetting)","c":"a73962cf6322","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySummonSolarBahamutPvE(ref ActionSetting)","c":"40b459774a19","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySummonTitanIiPvE(ref ActionSetting)","c":"fcbd4e00217d","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySummonTitanPvE(ref ActionSetting)","c":"126345d8e682","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySummonTopazPvE(ref ActionSetting)","c":"3763cbd49944","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifySunflarePvE(ref ActionSetting)","c":"9a67ce40c558","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyTopazCatastrophePvE(ref ActionSetting)","c":"4439937c9e72","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyTopazDisasterPvE(ref ActionSetting)","c":"8824ef849671","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyTopazOutburstPvE(ref ActionSetting)","c":"1483f7b23630","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyTopazRitePvE(ref ActionSetting)","c":"3782225d415f","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyTopazRuinIiPvE(ref ActionSetting)","c":"94595be7436a","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyTopazRuinIiiPvE(ref ActionSetting)","c":"c99b2c8395c3","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyTopazRuinPvE(ref ActionSetting)","c":"33e84a43d5f0","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyTridisasterPvE(ref ActionSetting)","c":"1e4e81942e2e","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyUmbralFlarePvE(ref ActionSetting)","c":"975d296d931e","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyUmbralImpulsePvE(ref ActionSetting)","c":"f9a3425088e4","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ModifyWyrmwavePvE(ref ActionSetting)","c":"809b920a0a4b","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.MountainBusterPvEReady","c":"e723de1ad9d4","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.NextBigSummonIsBurst","c":"a8757790590a","t":"21e06d6b615c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SummonerRotation.NoAttunement","c":"895893c00f7f","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.NoElementalSummon","c":"0e26fc45fc7c","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.NoPrimalReady","c":"dcd2fccf4768","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.Raise","c":"95c90678df8f","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.ReturnSummon","c":"a0297bab1bcd","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.RubyAttunement","c":"d5dc822deab5","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.SearingPhase","c":"b6fb1e2b8b3c","t":"abbf24faa740","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SummonerRotation.SearingPhaseHeld(SearingPhase)","c":"6700c3a36054","t":"66c5a8d1e832","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SummonerRotation.SearingPhaseSeen(SearingPhase)","c":"8c5905dd0429","t":"900c39a370ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SummonerRotation.SummonPhoenixPvEReady","c":"0aa6662104a7","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.SummonTime","c":"ee201034a154","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.SummonTimeEndAfter(float)","c":"e057598a7f23","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.SummonTimeEndAfterGCD(uint, float)","c":"5a0dbc607e2b","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.SummonTimeRaw","c":"204f801cfedc","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.SummonTimerRemaining","c":"2a87765f25dc","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.TitanActive","c":"fb841178cec0","s":"2026-12-31T18:00Z"}
+{"k":"SummonerRotation.TopazAttunement","c":"6170b5dcc911","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.UpdateInfo()","c":"5792bfbcab23","t":"bcbd59ffa82b","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SummonerRotation.UpdateSearingPhaseBook()","c":"2600ce82efa3","t":"4b9ecd32a113","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}

@@ -27,7 +27,7 @@ Turns the ContentType sheet into the members of the TerritoryContentType enum. S
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AddToList(ContentType) | Determines whether the specified item should be added to the list. true if the item should be added; otherwise, false. | 1× bestätigt |
-| BeforeCreating() | As ExcelRowGetter.BeforeCreating: Called before creating the list of items.  | abgeleitet |
+| BeforeCreating() | Clears the names given out so far before the enum of content types is generated again, so that a name counts as a duplicate, and gets its row number appended, only within one run. | beschrieben |
 | ToCode(ContentType) | Converts the specified item to code. The generated code for the item. | 1× bestätigt |
 
 ## GameData:ExcelRowGetter`1

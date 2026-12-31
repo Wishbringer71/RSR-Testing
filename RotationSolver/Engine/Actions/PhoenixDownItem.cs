@@ -126,5 +126,9 @@ internal sealed class PhoenixDownItem : BaseItem
 		return manager->GetActionStatus(ActionType.Item, hq ? ID + 1000000 : ID, target.GameObjectId) == 0;
 	}
 
+	/// <summary>
+	/// True when the Phoenix Down setting is on and a dead member is picked; with the option for no living raiser on,
+	/// only while nobody alive, the player included, could raise.
+	/// </summary>
 	protected override bool CanUseThis => Service.Config.UsePhoenixDown && ((Service.Config.UsePhoenixDownHealerLogic && !DataCenter.AnyLivingRaiser(excludeSelf: false)) || !Service.Config.UsePhoenixDownHealerLogic) && DataCenter.DeathTarget != null;
 }

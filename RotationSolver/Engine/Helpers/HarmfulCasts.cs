@@ -41,6 +41,7 @@ internal static class HarmfulCasts
 	/// Returns the marks of what actionId was seen to do; HarmfulCast.None before its first such landing and also while
 	/// the running game version refutes what was learned.
 	/// </summary>
+	/// <param name="actionId">The enemy's action.</param>
 	internal static HarmfulCast Of(uint actionId)
 	{
 		lock (OtherConfiguration.HarmfulCastsGate)

@@ -37,6 +37,8 @@ internal static partial class StateUpdater
 	/// spell flag, but also where the flag leaves him to his heal over time. A share of his maximum HP can be left out
 	/// of his health, or added when negative.
 	/// </summary>
+	/// <param name="member">The member asked about.</param>
+	/// <param name="without">A share of his maximum HP to leave out of his health; negative for one a heal would add.</param>
 	internal static bool NeedsSingleHealSpell(IBattleChara member, float without = 0f)
 	{
 		// The cast stop reads it, and its text names the threshold: the heal over time left alone does not count there

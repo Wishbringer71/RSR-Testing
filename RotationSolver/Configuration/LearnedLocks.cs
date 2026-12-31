@@ -129,6 +129,10 @@ internal static class SleepLockRules
 	/// refuted since, Holds when it was seen or tried in the running game version or the version is unreadable, else
 	/// TakenOver, which still allows one try.
 	/// </summary>
+	/// <param name="resistant">The learned resistances per kind.</param>
+	/// <param name="marks">The lock marks.</param>
+	/// <param name="kind">The kind.</param>
+	/// <param name="game">The running game version, null when unreadable.</param>
 	internal static LockState KindState(Dictionary<uint, int> resistant, SleepLockMarks marks, uint kind, string? game)
 	{
 		if (!resistant.TryGetValue(kind, out var count))
@@ -235,6 +239,10 @@ internal static class SleepLockRules
 	/// not say so, Holds when it was seen or tried in the running game version or the version is unreadable, else
 	/// TakenOver, which still allows one try.
 	/// </summary>
+	/// <param name="unstoppable">The stored outcomes say a sleep cannot stop it.</param>
+	/// <param name="marks">The lock marks.</param>
+	/// <param name="action">The action.</param>
+	/// <param name="game">The running game version, null when unreadable.</param>
 	internal static LockState ActionState(bool unstoppable, SleepLockMarks marks, uint action, string? game)
 	{
 		if (!unstoppable)

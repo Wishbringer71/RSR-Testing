@@ -45,6 +45,7 @@ Asks the current rotation for the next action each frame, tracks combat, movemen
 | CanDoAction() | Returns whether RSR may press NextAction in this frame: player alive and free to act, no lock, cast or manual ground placement in the way, and the click delay over. A true result starts the next click delay. | beschrieben |
 | ClearNextAction() | Clears the next action, the next GCD and the desired positional, raising their IPC events where they change. | beschrieben |
 | DesiredPositional | The side of the enemy the next GCD wants the player on; None when standing there would gain nothing. A change raises the DesiredPositionalChanged IPC event. | beschrieben |
+| DesiredPositionalChanged | = delegate { } | abgeleitet |
 | Dispose() | = IPCSubscriber\_Common.DisposeAll(\_disposalTokens) | abgeleitet |
 | DropGoneTargets() | Drops the next action and its GCD when the figure chosen for it has left the object table (concept 03, "Dritte Invariante"): True North and the windows read that target before the rotation chooses again. | 1× bestätigt |
 | GateClosedByCastOrLock() | Whether the cast or the animation lock keeps the next action from being pressed (A744, concept 24): more of the running cast left than the lead, or the lock still running. | 1× bestätigt |
@@ -54,7 +55,9 @@ Asks the current rotation for the next action each frame, tracks combat, movemen
 | ManualPlacementOpen(ActionManager\*) | Returns whether the circle of a ground action placed by hand is open. | beschrieben |
 | MarkAreaChange() | \_changedArea = true; | abgeleitet |
 | NextAction | The action RSR would press next, GCD or ability, or null. A change raises the NextActionChanged IPC event with the unadjusted action id, 0 for none. | beschrieben |
+| NextActionChanged | = delegate { } | abgeleitet |
 | NextGCDAction | The next GCD the rotation chose, or null. A change raises the NextGCDActionChanged IPC event with the adjusted action id (0 for none) and recomputes DesiredPositional. | beschrieben |
+| NextGCDActionChanged | = delegate { } | abgeleitet |
 | PlacementOutcome(ActionManager\*) | What closed the circle. | 1× bestätigt |
 | PlayerHasLockActions(bool) | Returns whether a status keeps the player from acting for more than one second beyond the remaining GCD; statuses without an end count as lasting. Always false in PvP. trace notes an endless status in the trace file. | beschrieben |
 | static ActionUpdater() | \_disposalTokens = EzIPC.Init(typeof(ActionUpdater), "RotationSolverReborn.ActionUpdater"); | abgeleitet |
@@ -124,6 +127,9 @@ Copies BossModReborn's predictions and state (raidwides, tankbusters, knockbacks
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
+| \_safeIsDashSafe | Asks BossMod whether a dash from one position to another is safe. Gives true (safe) when BossMod does not offer the question or the call fails; a failure is logged at most every 10 s. | beschrieben |
+| \_safeIsFixedDashSafe | Asks BossMod whether a dash of a fixed distance, forward or backward, is safe. Gives true (safe) when BossMod does not offer the question or the call fails; a failure is logged at most every 10 s. | beschrieben |
+| \_safeIsPositionSafe | Asks BossMod whether a position is safe. Gives true (safe) when BossMod does not offer the question or the call fails; a failure is logged at most every 10 s. | beschrieben |
 | DiscardPastEvent(float) | Turns a time of zero or less until a predicted damage event into float.MaxValue, no prediction, and passes any other on: an event already past would win the minimum against a valid prediction. | beschrieben |
 | LogIpcError(string, Exception) | Logs a failed BossModReborn call at debug level, at most once per ErrorLogIntervalMs for each endpoint. | beschrieben |
 | NormalizeTimer(float) | = float.IsFinite(value) && value \> 0f ? value : float.MaxValue | abgeleitet |

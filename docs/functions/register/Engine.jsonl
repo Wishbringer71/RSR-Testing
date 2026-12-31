@@ -1,4 +1,4 @@
-{"k":"Service","c":"d677190e0a99","x":"Central access to the game client: hooks the creation of visual effects to catch enemy markers, locks and unlocks movement, holds the configuration and gives adjusted action ids, open game windows and data sheets.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Service","c":"b35a3ef2f766","x":"Central access to the game client: hooks the creation of visual effects to catch enemy markers, locks and unlocks movement, holds the configuration and gives adjusted action ids, open game windows and data sheets.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Service.ActorVfxCreateDelegate2","c":"243595b7ce08","x":"Signature of the game function that creates a visual effect on a character: effect path, the character it sits on, a second object, and values passed on unread.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Service.ActorVfxCreateDetour(char*, nint, nint, float, char, ushort, char)","c":"c50170cfc564","x":"Queues every tracked marker placed on a character, for an enemy with its remaining cast time as duration and otherwise 0, and passes it to the own-marker and gaze watches. Always calls the game's original function; errors are only logged.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Service.CanMove","c":"421c3a7d4b27","x":"Reads whether the game's movement-block counter is zero, whoever raised it. Setting it false blocks movement once unless NoPoslock holds, setting it true lifts RSR's own block; repeating the same state changes nothing.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
@@ -9,8 +9,10 @@
 {"k":"Service.GetAddons`1()","c":"d0dc2d625e41","t":"25ee7eee0f8f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Service.GetAdjustedActionId(ActionID)","c":"5a7b868e46c8","t":"8938b6760a39","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Service.GetAdjustedActionId(uint)","c":"c4349fc85939","t":"8938b6760a39","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Service.GetForceDisableMovement()","c":"95ecbef4e982","s":"2026-12-31T18:00Z"}
 {"k":"Service.GetSheet`1()","c":"9bb9f023bd78","t":"41aa5cdf0a9e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Service.IncrementForceDisableMovement()","c":"ee8647c28f04","x":"Raises the game's own counter that blocks movement by one; does nothing if its address was not found.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Service.IsFloorDisabled(Vector3, ulong)","c":"9f530de697b4","s":"2026-12-31T18:00Z"}
 {"k":"Service.IsTrackedVfxPrefix(char*)","c":"727548e85e1a","x":"Checks the raw path of a new visual effect, first 64 bytes, for the marker folder or one of two duty-specific stack markers, before a string is created. False for a null pointer.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Service.Service()","c":"666c01c7bee8","t":"38c5a51f99c4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Service.StartsWithAsciiIgnoreCase(ReadOnlySpan<byte>, ReadOnlySpan<byte>)","c":"3c60baa90cc0","x":"True when the bytes begin with the prefix, treating ASCII upper and lower case as equal.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
@@ -23,8 +25,9 @@
 {"k":"Watcher.AddAbsorbedToSeriesAndSwap(ActionEffectSet, IBattleChara, IBattleChara, uint, uint, float)","c":"e6f234a402ae","t":"66e13233bfc1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.AddAreaShare(AreaLanding, ulong, float, float, bool, bool)","c":"4f3bd913ac21","t":"7212fff4f723","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Watcher.AmountsByTarget(ActionEffectSet, ActionEffectType)","c":"c4db2147b709","t":"cd3162d8b905","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"Watcher.AreaLanding","c":"1d8cf07e6792","t":"9767bf0e9303","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"Watcher.AreaSeries","c":"41cb2a2b31af","t":"33a96b7039f2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Watcher.AreaLanding","c":"60f00556ac28","t":"9767bf0e9303","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Watcher.AreaLanding.IsFollowUp","c":"71ce4709e83e","s":"2026-12-31T18:00Z"}
+{"k":"Watcher.AreaSeries","c":"294fafeb4e58","t":"33a96b7039f2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.ClearLandings()","c":"bb5243775f41","t":"31928347e470","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.CloseAreaSeries(uint, AreaSeries)","c":"46ca3d15ace0","t":"d9482cd3cae7","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Watcher.CloseEndedAreaSeries()","c":"4a20cc421cb9","t":"2fff7e08826a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
@@ -34,7 +37,7 @@
 {"k":"Watcher.Enable()","c":"4354ac4efaed","x":"Starts listening to action effects and control messages, and writes the settings and learned tables in force to the defence trace. A failed hook for the control messages is only logged; the rest keeps working.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Watcher.FinishAreaLanding(AreaLanding)","c":"37b94f93414f","t":"32dd4df335f5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.FinishAreaLandings()","c":"cdf46da5fa24","t":"735529cdc4af","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"Watcher.FirstPart","c":"a0a0dbc58b96","t":"7a0247b14fde","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Watcher.FirstPart","c":"fcaa75c4dec2","t":"7a0247b14fde","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.FullAmount(EffectEntry)","c":"27326f6ad3c6","t":"ddd97ec40802","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.HasDamage(TargetEffect)","c":"7e5c44a68716","t":"afce344f67e9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.HasOpenLanding(uint)","c":"36aeacc432bd","t":"c7e63e628021","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
