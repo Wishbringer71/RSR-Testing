@@ -684,10 +684,13 @@ public partial struct ActionTargetInfo
 			}
 
 			// A member about to die first, then the figures only healing defeats, then everyone else (concept 07, A516):
-			// failing them hits all eight, and a member they curse is helped by nothing but their death.
+			// failing them hits all eight, and a member they curse is helped by nothing but their death. While the healing they
+			// receive is measured to be in time with a GCD to spare, a healer or tank of class 2 comes before them (A1640).
 			if (figures != null)
 			{
-				return CriticalMember(partyMembers, instantHeal) ?? PickFigure(figures, instantHeal);
+				return CriticalMember(partyMembers, instantHeal)
+					?? (HealToDefeat.InTime && Service.Config.HealTargetByDanger ? PressedAmong(partyMembers, instantHeal) : null)
+					?? PickFigure(figures, instantHeal);
 			}
 
 			var result = GeneralHealTarget(partyMembers, instantHeal);
@@ -1058,6 +1061,21 @@ public partial struct ActionTargetInfo
 			}
 
 			return critical;
+		}
+
+		// The member of class 2 among them who comes first, or null.
+		static IBattleChara? PressedAmong(List<IBattleChara> objs, bool instant)
+		{
+			List<(IBattleChara Obj, bool Unprotected, float Health)> ranked = [];
+			foreach (var o in objs)
+			{
+				if (!o.IsDead && !o.HealingDoesNothing())
+				{
+					ranked.Add((o, o.IsUnprotectedForHealing(), o.GetForecastHealthRatio(instant)));
+				}
+			}
+
+			return PressedMember(ranked, out _);
 		}
 
 		// Which figure only healing defeats is healed first (concept 07, A516): the one tethering a member whom healing no

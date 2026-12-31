@@ -102,7 +102,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 	// smaller heals in the time left would not keep the member alive, and the cheaper instant heal in its place where it
 	// covers that (concept 07, "Der letzte Ausweg", A1040, A1045).
 	[RotationConfig(CombatType.PvE, Name = "Last charge of Essential Dignity only as the last resort",
-		Tooltip = "In a fight: the last charge of Essential Dignity only for a member the next hit would leave near death; Celestial Intersection first where it covers.\n"
+		Tooltip = "In a fight: only when the next hit leaves a member near death or a heal figure runs late; Celestial Intersection first where it covers.\n"
 			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool EssentialDignityNeedsThreat { get; set; } = true;
 
@@ -333,6 +333,11 @@ public sealed partial class AST_Reborn : AstrologianRotation
 						return true;
 				}
 			}
+		}
+
+		if (EssentialDignityNeedsThreat && LastResortOnFigure(EssentialDignityPvE, out act))
+		{
+			return true;
 		}
 
 		if (CelestialIntersectionPvE.CanUse(out act, usedUp: true))

@@ -110,7 +110,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 	// On by default: a Benediction spent on a member the heals would have kept alive is missing for the next hit
 	// that would kill. Whoever wants the upstream behaviour back turns it off.
 	[RotationConfig(CombatType.PvE, Name = "Benediction only as the last resort",
-		Tooltip = "In a fight: Benediction only for a member the next hit would leave near death; Tetragrammaton first where it covers.\n"
+		Tooltip = "In a fight: only when the next hit leaves a member near death or a heal figure runs late; Tetragrammaton first where it covers.\n"
 			+ "Adds up the measured hits a heal spell can no longer answer; an attacking enemy counts unmeasured; after a raise, only after the protection.\nOff: the health threshold alone decides.")]
 	public bool BenedictionNeedsThreat { get; set; } = true;
 
@@ -389,6 +389,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 				case LastResortChoice.Cheaper when TetragrammatonPvE.CanUse(out act, usedUp: true):
 					return true;
 			}
+		}
+
+		if (BenedictionNeedsThreat && LastResortOnFigure(BenedictionPvE, out act))
+		{
+			return true;
 		}
 
 		if (IsLastAction(ActionID.BenedictionPvE))

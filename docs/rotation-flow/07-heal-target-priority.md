@@ -98,7 +98,7 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
 | E2 | Gefährdung zuerst (Triage) | steht ein Mitglied in Klasse 1, fragt der Heilpfad zuerst nur Heil-GCDs, die es erreichen; findet sich keine, gilt der Heilpfad ohne Vorgabe | „Der Heil-GCD für ein Mitglied der kritischen Klasse“ | Mitschnitt vom 19.11.2026; statisch | „critical heal GCD -> …“ |
 | E3 | Der Text einer Einstellung bindet; nicht großartig überheilen (Konzept 18, „Heilung“) | die Füllheilung heilt nur, wer nach Vorausschau unter ihrer Linie steht; die Flächenheilung erst bei mehr als zwei darunter | „Die Füllheilung: heilen, wenn nichts anderes zu tun ist“ | Modell `filler_heal_model.py`; statisch | Spurzeile je Füllheilung mit Aktion, Ziel, Gesundheit und Linie |
 | E4 | Ohne Kampf genügen Regeneration und ein einfacher HoT (19.11.2026); wo keine Gefahr herrscht, keine Heilung (05.12.2026) | außerhalb des Kampfes in einer Ruhezone keine Heilung, sonst nur der einfache HoT, Schilde und Minderungen nur im Countdown | „Heilung außerhalb des Kampfes“ | Mitschnitte vom 19.11. und 05.12.2026; statisch | „out-of-combat heal held: …“ |
-| E5 | Seine Hinweise vom 03.11. und 17.11.2026 zu den Reiryu | jede Figur, die nur Einzelheilung besiegt, ist Ziel einer Einzelheilung ohne HoT, nach Klasse 1 und vor allen anderen; Nichtheiler nur, wenn die Frist ohne sie nicht reicht | „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“ | Erkennung im Spiel beobachtet (Upload vom 17.11.2026); Heilerpfad statisch | Zeilen je erkannter Figur, je Einsprung der Nichtheiler und je Wellenende |
+| E5 | Seine Hinweise vom 03.11. und 17.11.2026 zu den Reiryu | jede Figur, die nur Einzelheilung besiegt, ist Ziel einer Einzelheilung ohne HoT, nach Klasse 1 und vor allen anderen, nach Klasse 2 nur mit gemessenem Zeitvorrat; Benediktion und die letzte Ladung Essenzielle Würde nur bei Rückstand; Nichtheiler nur, wenn die Frist ohne sie nicht reicht | „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“ | Erkennung im Spiel beobachtet (Upload vom 17.11.2026); Heilerpfad statisch | Zeilen je erkannter Figur, je Einsprung der Nichtheiler und je Wellenende |
 | E6 | Das Mittel richtet sich nach der Gefahr; kein Mana für Heilung, die nicht ankommt | eine Flächenheilung zählt bei einem Träger einer Heilsenkung nur das Defizit, das Heilung bei ihm schließen kann | „Heilung, die nur geschwächt ankommt“ | Befund in Windurst, 03.11.2026; statisch | „heal reduction: …“ |
 | E7 | Der Text der Einstellung bindet | ein Einzelheilzauber bricht nur ab, wenn seit Beginn Heilung eines anderen gelandet ist und das Ziel die Heilung nicht mehr braucht | „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“ | Mitschnitt vom 04.11.2026; statisch | „heal stopped“, „heal kept“ |
 | E8 | Das Mittel richtet sich nach der Gefahr; sein Hinweis vom 05.11.2026 zur Blutung | eine Reinigung geht nur vor einer Heilung, wenn sie selbst ein Leben rettet, einen Umschlag verhindert oder dem angegriffenen Tank seine Aktionen zurückgibt, und weicht dann der kritischen Klasse | „Reinigung oder Heilung“ | Odin-Kampf, Upload vom 05.11.2026; statisch | keine Spurzeile: unbelegt, ob eine Rotation an der zentralen Reinigungswahl vorbei reinigt |
@@ -1870,7 +1870,7 @@ ffxiv_bossmod (seine Angabe, 03.11.2026).
   auch die natürliche Regeneration im Kampf (1 % je Tick) anhält, ist für die Regel ohne Belang.
 
 **Was RSR tut (A516).** Die Reiryu heilt jeder Heiler unter RSR, nach einem Notfall in der Gruppe und vor allem
-anderen; Nichtheiler springen ein, wenn die Frist ohne sie nicht reicht. Auf die Angeleinten heilt RSR nicht.
+anderen, solange kein Zeitvorrat gemessen ist; Nichtheiler springen ein, wenn die Frist ohne sie nicht reicht. Auf die Angeleinten heilt RSR nicht.
 Angegriffen werden die Reiryu nicht: `ObjectHelper.IsEnemy` fragt das Spiel, ob Blizzard auf die Figur ginge
 (`ActionManager.CanUseActionOnTarget`), und auf eine Figur des Battalion 0 geht er nicht.
 
@@ -1880,8 +1880,10 @@ Angegriffen werden die Reiryu nicht: `ObjectHelper.IsEnemy` fragt das Spiel, ob 
   von zwei Zeichen trägt. Entweder wurde sie mit 1 LP gesehen, dem wenigsten, was ein Lebender hat; so erscheinen die
   Reiryu. Oder sie leint ein Gruppenmitglied an: Leine in ihrer eigenen Effektliste (`Vfx.Tethers`), Ziel ein
   Mitglied. Die Erkennung behält die Figur, bis sie verschwindet; ein Gebietswechsel leert sie. Liefert eine eigene
-  Heilung auf sie 0 LP, fällt ihre Art für dieses Gebiet heraus. Diese Selbstkorrektur greift bei einer Figur, die so
-  aussieht, aber keine Heilung annimmt.
+  Heilung auf sie 0 LP und hat sie seit ihrem Erscheinen keine LP gewonnen, fällt diese eine Figur heraus; tut es eine zweite derselben Art, fällt die Art
+  für dieses Gebiet heraus. Diese Selbstkorrektur greift bei einer Figur, die so
+  aussieht, aber keine Heilung annimmt; sie kostet höchstens zwei Heilungen. Sie hat einen Rückweg: Gewinnt eine herausgefallene Figur danach LP, nimmt sie Heilung an,
+  und ihre Art kommt zurück, einmal je Gebiet – eine natürliche Regeneration könnte sonst jede Rückkehr mit einer weiteren leeren Heilung bezahlen.
 - *Kandidaten:* Die Figuren stehen in einer eigenen Liste (`DataCenter.HealToDefeatTargets`), nicht in `PartyMembers`.
   Gruppenwerte, Flächenschwellen und Minderung lesen sie nicht. Nur die Zielwahl einer Einzelheilung nimmt sie auf: Die
   Aktion ist freundlich, hat ein Ziel ohne Wirkungsradius und ohne Bodenziel, gibt keinen HoT (`GrantsSingleHot`), und
@@ -1908,20 +1910,30 @@ Angegriffen werden die Reiryu nicht: `ObjectHelper.IsEnemy` fragt das Spiel, ob 
   und die zweite beginnt, und jeder Nichtheiler ließe seinen Schaden für eine Heilung fallen, die im Plan liegt (A726).
 - *Rangfolge* (`FindHealTarget`):
   1. ein Mitglied in Klasse 1, das gleich stirbt;
-  2. die Figuren;
-  3. die übrigen Klassen.
+  2. ein Heiler oder Tank in Klasse 2, nur mit gemessenem Zeitvorrat (`HealToDefeat.InTime`): Der Zauber der Figur läuft, die Rate steht fest, und sie deckt den Rest auch
+     dann, wenn ein GCD davon an das Mitglied geht;
+  3. die Figuren;
+  4. die übrigen Klassen.
+
+  *Warum mit Zeitvorrat Klasse 2 zuerst:* Sind mehrere Heiler auf den Figuren, reicht die Rate früh, und ein beschossener Tank unter seiner Schwelle muss nicht bis zu 30 s warten. Heilt einer
+  allein, etwa in einer Gruppe von vier, hat er für vier Figuren 28 bis 31 s Arbeit in 38 s, also rund drei GCDs übrig; genau die bekommt der Tank, danach stehen die Figuren wieder vorn. Die Regel
+  nimmt nicht an, was der andere Heiler tut, sie misst es an der Rate, und braucht deshalb keine Gruppengröße. Vor dem Zauber gehen die Figuren in jedem Fall vor, weil eine, die vor ihrer Leine voll ist,
+  niemanden verflucht.
+  *Preis:* Eine Heilung auf den Tank verlängert den Fluch eines Angeleinten um einen GCD.
 
   Unter den Figuren geht zuerst die, die ein Mitglied anleint, das selbst nicht mehr heilbar ist und am tiefsten
   steht: Den Verfluchten rettet nur der Tod seiner Reiryu. Sonst geht die mit dem höchsten Anteil zuerst, damit eine
   nach der anderen fertig wird; jede fertige beendet einen Fluch oder verhindert ihn. Die Schranke `healRatio` gilt für
   Figuren nicht: Eine Reiryu bei 94 % braucht die letzte Heilung so dringend wie die erste, sonst läuft Drachenflug aus.
-- *Benediction* bleibt an die Gefahr gebunden
-  („Das Mittel richtet sich nach der Gefahr, nicht nach dem Gesundheitsstand“); die Reiryu ist kein bedrohtes Mitglied.
+- *Benediktion und die letzte Ladung Essenzielle Würde* gehen auf eine Figur, sobald die Heilungen hinter der Frist liegen (`HealToDefeat.Behind`), und auf die, der am meisten fehlt. Das ist dieselbe
+  Bindung an die Gefahr wie bei einem Mitglied („Das Mittel richtet sich nach der Gefahr, nicht nach dem Gesundheitsstand“): Läuft Drachenflug aus, trifft er alle acht. Eine Benediktion ersetzt drei bis
+  vier Heilungen, rund 8 bis 10 s. Liegen die Heilungen in der Frist, bleibt sie für die Gruppe bereit. Die Figur mit dem höchsten Anteil wäre hier das falsche Ziel, weil ihr am wenigsten fehlt.
+  Den letzten Ausweg der beiden anderen Heiler (Weise Voraussicht, Taurochole) erlaubt das Spiel nur auf Gruppenmitglieder.
   Gerechnet am Mitschnitt: Jede Reiryu braucht für sich 105 447 LP, bei 31 000 bis 45 000 LP je Heilung (Afflatus
   Solace, Tetragrammaton, Cure II) also 3 bis 4 Heilungen, für vier 12 bis 16. Mit großen Heilungen ist ein Weißmagier
   allein nach rund 28 bis 31 s fertig, mit kleinen nach 37 bis 41 s, an oder über der Frist von rund 38 s; allein reicht
   er nur knapp, die Frist für Nichtheiler und der Mitheiler decken den Rest. Mit Benediction schaffte es der Weißmagier
-  seiner Gruppe in 17 bis 23 s.
+  seiner Gruppe in 17 bis 23 s. *Preis:* Nach einem Fehlalarm der Frist fehlt sie der Gruppe 180 s; ein Urteil fällt deshalb erst, wenn der erste Gewinn oder der Zauber einen GCD alt ist.
 - *Frist für Nichtheiler* (`HealToDefeat.Behind`): Läuft auf einer Figur ein Zauber, ist seine Restzeit die Frist
   (Drachenflug 29,7 s). Der Bedarf ist die Summe der fehlenden LP. Die Rate ist die Summe der gewonnenen LP aller
   Figuren, geteilt durch die Zeit seit dem Beginn der Heilungen: einen GCD vor dem ersten LP-Gewinn, denn so lange lief
@@ -1955,8 +1967,8 @@ Angegriffen werden die Reiryu nicht: `ObjectHelper.IsEnemy` fragt das Spiel, ob 
 **Bilanz im Kampf.** Besser: Spielt er Heiler, heilt RSR die Reiryu ab dem Erscheinen. Eine, die vor ihrer Leine voll
 ist, verflucht niemanden. Ohne die Regel blieb das am menschlichen Mitheiler, und allein schafft der es knapp. Spielt
 er Schadensausteiler, kostet die Regel nichts, solange die Heiler in der Frist liegen. Schlechter: Solange Reiryu
-stehen, warten Mitglieder der Klassen 2 und 3 (ein beschossener Tank über der Notfallschwelle) bis zu 38 s auf die
-Heilungen dieses Heilers; Klasse 1 kommt weiter zuerst, und der Mitheiler heilt weiter. Bedrohung: Eine freundliche
+stehen, warten Mitglieder der Klasse 3 bis zu 38 s auf die
+Heilungen dieses Heilers, ein beschossener Tank der Klasse 2 so lange, bis der Zeitvorrat gemessen ist, also mindestens bis zum Zauber (rund 8 s) und bei Rückstand bis zum Ende; Klasse 1 kommt weiter zuerst. Bedrohung: Eine freundliche
 Figur in einem anderen Inhalt, die mit 1 LP erscheint und nicht geheilt werden soll, bekäme Heilungen; nimmt sie sie
 nicht an, korrigiert die 0-LP-Regel das. Eine, deren LP das Spiel festhält, ohne 0 zu melden, bekäme sie weiter. Das
 ist nicht belegt, der Preis wären Heilungen im Leeren. Überwiegt: das Bessere. Ein Scheitern trifft alle acht, und die
@@ -1969,12 +1981,16 @@ Angeleinten sterben (sein Hinweis).
 - *Nur 1 LP als Zeichen:* Eine Figur, die RSR erst nach der ersten Heilung sieht (RSR eingeschaltet mitten in der
   Welle), bliebe unerkannt; die Leine fängt sie.
 - *Die Figuren in `PartyMembers`* (der Schalter für Solo-NPCs): Vier Figuren bei 0 % verfälschten jeden Gruppenwert.
+- *Klasse 2 immer vor den Figuren:* Ein Tank, der unter Beschuss immer wieder unter seine Schwelle fällt, bände einen alleinigen Heiler, bis Drachenflug ausläuft.
+- *Benediktion sofort beim Erscheinen:* Sie verkürzte die Welle, fehlte aber jeder Notlage der nächsten 180 s, auch wo die Heiler ohne sie fertig werden.
+- *Die Art nach einer leeren Heilung sperren:* Eine einzige Fehlmessung nähme der Gruppe die Heilungen aller weiteren Wellen im Gebiet.
 - *Nichts ändern:* RSR heilte die Reiryu nicht, keine Liste führte sie; ein Scheitern trifft alle acht, und die
   Angeleinten sterben (sein Hinweis).
 
-**Falsifikation.** Kein Defekt: widerlegt. RSR heilte die Reiryu nicht, keine Liste führte sie. Option falsch: Die
-Rangfolge vor Klasse 2 lässt einen beschossenen Tank warten. Der Tank fällt aber in Klasse 1, sobald er gleich stirbt,
-und die Welle dauert höchstens 38 s; dagegen steht ein sicheres Scheitern ohne die Heilung. Ausgeliefert, und nichts
+**Falsifikation.** Kein Defekt: widerlegt. RSR heilte die Reiryu nicht, keine Liste führte sie. Option falsch: Ohne
+Zeitvorrat wartet ein beschossener Tank. Er fällt aber in Klasse 1, sobald er gleich stirbt,
+und die Welle dauert höchstens 38 s; dagegen steht ein sicheres Scheitern ohne die Heilung. Mit Zeitvorrat geht er vor, und sinkt die Rate dadurch unter den Bedarf, endet der Vorrang von selbst; da die Rate dann
+noch die abgegebenen GCDs enthält, reicht der volle Einsatz danach mit Abstand. Ausgeliefert, und nichts
 ändert sich, warum?
 - *Die Reiryu sind kein Ziel:* Sie sind anvisierbar, die Heiler seiner Gruppe zielten auf sie.
 - *Das Spiel weist die Heilung ab:* Cure II, Tetragrammaton, Afflatus Solace, Druochole und Diagnosis gingen auf sie,

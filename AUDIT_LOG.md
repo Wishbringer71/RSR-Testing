@@ -44859,6 +44859,16 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* In einem Pull als Krieger steht keine Entscheidung mit Abschütteln, solange Verdammnis noch länger als einen GCD läuft, außer nach einer Zeile, dass ein Mitglied in Gefahr ist.
 *Prüfgrad:* Quelltext, Compile; im Spiel nicht beobachtet, von keinem unabhängigen Prüfer gesehen.
 
+### A1640 · Reiryu: letzter Ausweg bei Rückstand, Klasse 2 mit Zeitvorrat, Selbstkorrektur mit Rückweg (31.12.2026)
+
+*Anlass:* offener Punkt im TODO.
+*Befund:* (1) Lagen die Heilungen hinter der Frist, rief RSR Nichtheiler, hielt aber Benediktion zurück, die drei bis vier Heilungen ersetzt. (2) Ein beschossener Tank unter seiner Schwelle wartete auf alle Figuren, auch wo die gemessene Rate sie längst rechtzeitig voll machte. (3) Eine einzige Heilung mit 0 LP nahm die Art für das ganze Gebiet heraus, und eine so aufgegebene Figur zählte in der Rate der Welle als voll geheilt.
+*Umgesetzt:* `LastResortOnFigure` (Benediktion, letzte Ladung Essenzielle Würde) bei Rückstand auf die Figur, der am meisten fehlt. `HealToDefeat.InTime`: Klasse 2 vor den Figuren, wenn die Rate auch mit einem abgegebenen GCD reicht. Selbstkorrektur je Figur, ab der zweiten je Art, nur ohne eigenen LP-Gewinn, mit einmaligem Rückweg je Gebiet.
+*Verworfen:* eine Sonderregel für Gruppen von vier (die Rate misst, ob ein zweiter Heiler hilft); Benediktion schon beim Erscheinen; Klasse 2 ohne Bedingung zuerst.
+*Falsifikation:* Konzept 07, „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“.
+*Vorhersage:* Als Weißmagier in Shinryu (Unreal) folgt in `DefenseTrace.log` auf „figures only healing defeats: behind“ im Mitschnitt Benediktion auf eine Reiryu, sofern sie bereit ist; ohne diese Zeile geht keine auf eine Reiryu, außer „Benediction needs a threat“ ist aus.
+*Prüfgrad:* Quelltext, Compile; der Heilerpfad ist im Spiel nicht beobachtet, und kein unabhängiger Prüfer hat ihn gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

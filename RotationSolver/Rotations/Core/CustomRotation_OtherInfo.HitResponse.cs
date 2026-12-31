@@ -368,6 +368,17 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
+	/// The last resort on the figure only healing defeats that misses most, while the healing the figures receive does not
+	/// finish them before the end of their cast (concept 07, "Heilziele außerhalb der Gruppe", A1640). Asked behind the
+	/// member it is kept for.
+	/// </summary>
+	internal static bool LastResortOnFigure(IBaseAction lastResort, out IAction? act)
+	{
+		act = null;
+		return HealToDefeat.Behind && lastResort.CanUse(out act, usedUp: true, targetFilter: HealToDefeat.IsNeediest);
+	}
+
+	/// <summary>
 	/// The share of <paramref name="target"/>'s maximum HP <paramref name="cheaper"/> restores if it can go to him now: its
 	/// smallest heal measured in this area (<see cref="DataCenter.GetObservedHealPerCast"/>); zero when it cannot go to him
 	/// or has not been measured, which leaves the last resort as before. A barrier it lays besides is not counted: the

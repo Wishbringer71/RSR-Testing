@@ -30,14 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Reiryu: Benediction, Leichtgruppe, Selbstkorrektur ohne Rückweg · N
-Benediction bleibt zurück, obwohl ein Heiler allein die Frist nur knapp hält; der Rang der Figuren vor Klasse 2 ist nur
-für acht Mitglieder mit zweitem Heiler bilanziert; eine einzige Heilung mit 0 LP nimmt die Art für das Gebiet heraus.
-Ort: Heilziele außerhalb der Gruppe (`HealToDefeat`).
-Nächster Schritt: je Punkt im Loop: stärkstes Einzelmittel unter „hinten“, Bilanz für die Leichtgruppe, Bedingung der
-Selbstkorrektur.
-Konzept 07, „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“.
-
 ### Kein Heilziel: Schutz für ein Mitglied ohne Heilwirkung · N
 Ein Mitglied, bei dem keine Heilung ankommt, fällt aus der Heilzielwahl; der Abschnitt sagt nicht, über welchen Weg es
 vor dem nächsten Treffer Schild oder Minderung bekommt.
