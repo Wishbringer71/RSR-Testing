@@ -2227,7 +2227,7 @@
       "RotationSolver/Commands/RSCommands_StateSpecialCommand.cs"
      ],
      "goal": "Wer aus einem anderen laufenden Zustand (Manuell, nur Zielwahl, PvP) auf Automatik wechselt, soll in der Automatik landen; bisher schaltete „Auto erneut = aus“ ihn stattdessen ab oder schob die Zielregel weiter.",
-     "fork": "isAlreadyAuto steht am HEAD, und der Fork schaltet zusätzlich nur dann aus, wenn der Befehl keine bestimmte Zielregel nennt; der TODO-Eintrag „Doppelte Zustandswahl in den Zustandskommandos“ führt den Rest.",
+     "fork": "isAlreadyAuto steht am HEAD, und der Fork schaltet zusätzlich nur dann aus, wenn der Befehl keine bestimmte Zielregel nennt; der Zustandsautomat ist je Ausgangszustand durchgegangen und trägt keinen weiteren Defekt (A1707).",
      "better": "Upstreams Unterscheidung nach dem wirklichen Zustand statt nach „läuft“ ist die richtige Frage und wird vom Fork unverändert benutzt.",
      "synergy": "Die Bedingung index == -1 des Forks schließt die verbliebene Lücke: Ein Makro, das eine Zielregel nennt, wechselt nun die Regel, statt die Automatik mitten im Kampf auszuschalten.",
      "counter": "Gegen den Fork ließe sich sagen, dass Upstreams Fassung kürzer ist und Umschalten mit Regelangabe selten vorkommt; tritt es ein, fällt aber jede Aktion bis zum nächsten Druck aus, und das wiegt schwerer.",

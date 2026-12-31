@@ -579,6 +579,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [CustomRotation.AreaDefenseStretched(string, IBaseAction\[\])](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.BMRShouldRefreshBefore(float, float, bool, IBattleChara?, IBaseAction?, StatusID\[\])](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.GCD()](Rotations.Core.CustomRotation.md#customrotation)
+- [CustomRotation.GetCurrentMitigationPercent()](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.HitSeriesHitsLeft](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.HoldAreaDefense(bool, string)](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.HoldAreaDefenseForDamage(bool, string)](Rotations.Core.CustomRotation.md#customrotation)

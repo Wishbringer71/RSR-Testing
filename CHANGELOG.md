@@ -21,6 +21,12 @@ are not reconstructed here.
 `TankbusterOnMeWithin`, `NeedsHelpHimself` and the tank plan ask for the first tankbuster that names the player, however far ahead.
 `BMRDamageIn` and `BMRDamageType` are unchanged.
 
+### Changed in RotationSolver: `CustomRotation.GetCurrentMitigationPercent` counts an uncertain hit at the lower values
+
+Addle, Feint, Dark Missionary and Heart of Light count at their higher value only while the enemies cast an attack of that damage school alone. With
+nobody casting, both schools at once, or breath and sound, they count at the lower one, and effects against magic damage only do not count.
+Before, everything that was not magical counted as physical.
+
 ### New in RotationSolver: `BlueMageRotation.ExuviationReachesDispelTarget`
 
 True while the member to cleanse stands within Exuviation's reach. Ask it before using Exuviation as a cleanse, with `targetOverride: TargetType.Self`:

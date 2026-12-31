@@ -538,7 +538,8 @@ public partial class CustomRotation
 	/// <list type="bullet">
 	/// <item>Scans hostile targets once for Addle, Feint, and Dismantle.</item>
 	/// <item>Scans party members for active raid/party-wide mitigation statuses (e.g. Sacred Soil, Temperance, Troubadour).</item>
-	/// <item>Handles mixed scaling for effects whose value differs by damage school (e.g. Addle, Feint, Dark Missionary).</item>
+	/// <item>Handles mixed scaling for effects whose value differs by damage school (e.g. Addle, Feint, Dark Missionary): the
+	/// higher value only where the hit under way is of that school alone, the lower one otherwise.</item>
 	/// </list>
 	/// Performance impact is minimal given normal FFXIV party sizes.
 	/// </remarks>
@@ -549,8 +550,11 @@ public partial class CustomRotation
 		var partyEnum = PartyMembers;
 		var hostileEnum = AllHostileTargets;
 
-		// Determine (heuristically) if the imminent AoE is magical.
-		var incomingMagical = IsMagicalDamageIncoming;
+		// A value that differs by damage school counts at its higher figure only where the school of the hit under way is
+		// certain; with nobody casting, both schools at once, or breath and sound, each counts at its lower one, so no
+		// reader takes more protection for granted than there is (concept 08, "Die Schadensart aus BossModReborn ist benutzbar").
+		var incomingMagical = IsMagicalDamageIncoming && !IsPhysicalDamageIncoming;
+		var incomingPhysical = IsPhysicalDamageIncoming && !IsMagicalDamageIncoming;
 
 		// Enemy debuffs (scan once).
 		var addle = false;
@@ -604,7 +608,8 @@ public partial class CustomRotation
 
 		if (feint)
 		{
-			damageFactor *= incomingMagical ? 0.95f : 0.90f;
+			var stated = DefensiveValues.For((uint)ActionID.FeintPvE);
+			damageFactor *= 1f - (incomingPhysical ? stated.EnemyPhysical : stated.EnemyMagical);
 		}
 
 		if (dismantle)

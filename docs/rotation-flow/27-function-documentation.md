@@ -57,6 +57,36 @@ hier weiter.
 liefert. Er nennt, was der Aufrufer nicht am Namen sieht: was sie schreibt, wann sie nichts liefert, welche Einheit und
 welche Grenze gilt. Er wiederholt weder Signatur noch Ablauf; warum es die Regel gibt, steht im Konzept.
 
+## Modelle, die eine Regel des Codes nachbilden
+
+Ein Rechenmodell unter `.github/scripts/audit/` spielt eine Regel des Plugins in Python nach und liefert die Zahlen, mit denen ein
+Konzept sie begründet: wann die Königin des Maschinisten kommt, wie viel von Searing Light mehrere Beschwörer abdecken, wie viele
+Mitglieder unter einer Heilregel sterben. Ändert sich die Regel im C#-Code und das Modell nicht, rechnet es ohne Fehlermeldung die
+alte weiter, und die nächste Entscheidung stützt sich auf Zahlen zu einer Rotation, die es nicht mehr gibt.
+
+**Regel:** Jedes Modell nennt in `model_mirrors.json` die Funktionen, deren Regel es nachbildet, mit dem Fingerabdruck aus dem
+Register, dem Tag der letzten Gegenprobe und einem Satz, was sie ergab: worin Modell und Code übereinstimmen und was das Modell
+bewusst auslässt. Bildet es keine nach, steht dort der Grund. Weicht ein Fingerabdruck ab, sperrt `check_model_mirrors.py` den
+Push, bis das Modell am geänderten Code geprüft, wo nötig angepasst und die Gegenprobe mit ihrem Ergebnis eingetragen ist.
+
+| Option | Stärke, Chance | Schwäche, Bedrohung | Urteil |
+|---|---|---|---|
+| 0 · Der Text verlangt die Anpassung im selben Commit | kein Aufwand | Niemand sieht, ob sie geprüft wurde. Zwischen dem 18. und 31.12.2026 änderten sich gespiegelte Funktionen von vier Rotationen mehrfach, ohne dass eine Gegenprobe festgehalten ist | verworfen |
+| 1 · Das Modell liest den C#-Code | kann nicht veralten | Ein Übersetzer für Bedingungen, Abklingzeiten und Zielwahl wäre größer als jedes Modell und selbst eine Nachbildung | verworfen |
+| 2 · Die Regel als reine Funktion im Plugin, das Modell ruft die gebaute Bibliothek | kann nicht veralten | Trägt für eine Rechnung ohne Spielzustand; eine GCD-Folge aus dreißig `CanUse` lebt vom Spielzustand | verworfen als allgemeiner Weg |
+| **3 · Fingerabdruck der gespiegelten Funktionen aus dem Register** | jede Änderung fällt im selben Push auf; ein Abgleich zweier Dateien, ohne Bau | meldet auch eine Änderung, die das Ergebnis nicht berührt; die Gegenprobe kann gedankenlos sein | **gewählt** |
+
+- *Zu viele Meldungen:* Der Preis ist ein Satz je Meldung. Gebunden ist nur, was das Modell nachbildet, nicht die ganze Rotation.
+- *Gedankenlose Gegenprobe:* Eine Sammelform gibt es nicht; je Modell steht der Satz im Diff, und er nennt, was sich änderte.
+- *Eine aufgerufene Funktion ändert sich, die gebundene nicht:* bleibt unbemerkt, wie beim Text einer Funktion („Tragende Annahmen“).
+  Trägt die aufgerufene die Regel, wird sie mit gebunden.
+
+**Stand der Gegenprobe** (31.12.2026, jedes Modell gegen den Code seit seiner letzten Rechenänderung gelesen): Keines rechnet eine
+Regel, die der Code nicht mehr hat. Was ein Modell auslässt, obwohl der Code es kennt, steht in seinem Eintrag; das Gewicht davon: `bst_assign_model`, `bst_horn_model` und
+`bst_control_model` rechnen ohne die Regeln für das Crucible und ohne den Begleiter, dessen Dressur Gegner einschläfert, `party_ttk_model`
+ohne die Gründe, die eine Vorausschau braucht, damit sie zählt (die trägt `heal_policy_model`), `emergency_weave_model` mit dem Webfenster
+vor der ersten Messung.
+
 ## Wirkung im Kampf
 
 Mittelbar, über die nächste Änderung. Ein Defekt im Kampf entsteht, wo eine Regel eine Funktion aufruft, die etwas anderes
@@ -140,6 +170,7 @@ neue Funktionen, in sechs von sieben Schritten zusammen unter 90. Ein verlegter 
 | F4 | Index zum Nachschlagen | Die Seiten unter `docs/functions/` sind gleich dem, was Code und Register ergeben | `function_docs.py check` | – |
 | F5 | Eine Tatsache steht einmal (Konzept 20, D8) | Hat eine Funktion einen Kommentar, steht im Register kein zweiter Text, außer mit dem Grund, warum Upstreams Kommentar falsch ist | `function_docs.py check` | – |
 | F6 | Merge-Logistik (Konzept 24, K5) | In einer Datei, die es bei Upstream nicht gibt, steht der Text im Code | `function_docs.py check` | eine Fork-Funktion in Upstreams Datei |
+| F7 | Ein Modell rechnet die Regel, die gilt („Modelle, die eine Regel des Codes nachbilden“) | Jedes Modell hat einen Eintrag; jeder Fingerabdruck darin ist der des Registers | `check_model_mirrors.py` | ob die Gegenprobe stimmt; eine Änderung nur an einer nicht gebundenen aufgerufenen Funktion |
 
 Die Prüfung läuft im Bau (`cloud_build.sh`), also im Pre-Push-Gate und in der CI, nach ihrem Selbsttest; für `main` meldet sie
 nur.

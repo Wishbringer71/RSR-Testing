@@ -1986,6 +1986,9 @@ der ihn nutzt; wer ihn abwählt, spielt die dritte Karte statt der vierten.
 - *Versteht RSR hinter `Auto` oder `TargetOnly` nur die Zielart nicht, oder steht sie nicht in der Liste,* gilt der Zustand mit der bisherigen
   Zielart, und der Chat meldet das Wort. Als fehlendes Wort gelesen, wechselte es im Kampf zur nächsten Zielart oder schaltete RSR ab
   („Make /rotation Auto a toggle“); als Ablehnung ließe es RSR aus, wenn der Kampf beginnt.
+- *Der Klick auf den Zustand in der Serverleiste geht reihum* durch die Zustände der gewählten Klickart (`DTRType`). „Make /rotation Auto a toggle“
+  verkürzt den Weg nicht: Es schaltet nur ab, wenn RSR schon automatisch läuft und der Befehl keine Zielart nennt, und ein Klick, der von Zielart
+  zu Zielart führt, nennt immer eine.
 - *Eine Nummer zählt ab 0 und reihum,* bei Zielarten wie bei einer Auswahl: Hinter der letzten kommt die erste.
 
 *Grund im Kampf:* Ein Makro mit `off` soll den Burst vor einer Phase sicher ausschalten. Las RSR das Wort nicht und

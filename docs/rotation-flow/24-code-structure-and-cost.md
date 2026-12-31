@@ -1382,13 +1382,10 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
     rekursiv. Ein Modell, das es an der Basis nicht gibt, läuft. Ist die Basis unbekannt, laufen weiter alle.
   - *Bedrohung:* Ein Modell, das seinen eigenen Text liest (`__doc__`, `inspect`), würde eine Docstring-Änderung nicht
     bemerken. Gemessen am 17.12.2026: keines der 30 Modelle tut das; `__file__` nutzen nur `tank_pull_defense_model` und
-    `bst_assign_model`, für den Suchpfad ihres importierten Moduls. Fünf Modelle bilden eine Regel des Plugins von Hand
-    nach, statt C# zu lesen: `searing_light_coverage` in den Modi `PLUGIN_MODES`, `machinist_balance_model`,
-    `samurai_balance_model`, `monk_balance_model` und `smn_phase_potency` (gezählt 18.12.2026). Ändert sich nur die
-    Regel im C#-Code, läuft keines, und es rechnet weiter die alte Regel. Die Auflösung tragen die Einträge
-    „Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“ und
-    „Die Modelle von Maschinist, Samurai, Monk und Beschwörer bilden ihre Rotation von Hand nach“ (TODO, Technische
-    Schuld): Jede solche Änderung trägt im selben Commit die Anpassung des Modells, und damit läuft es.
+    `bst_assign_model`, für den Suchpfad ihres importierten Moduls. Die meisten Modelle bilden eine Regel des
+    Plugins von Hand nach, statt C# zu lesen. Ändert sich nur die Regel im C#-Code, läuft keines; dagegen bindet
+    `check_model_mirrors.py` jedes Modell an die Funktionen, die es nachbildet (Konzept 27, „Modelle, die eine Regel des
+    Codes nachbilden“).
   - *Aufwand gegen Nutzen:* ein Skript mit Selbsttest, eine Zeile im Workflow, gegen bis zu 7 Minuten je Kommentarlauf
     und die Lücke bei importierten Modellen.
 

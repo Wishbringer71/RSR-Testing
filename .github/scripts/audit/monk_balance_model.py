@@ -14,7 +14,7 @@ weaponskills under Riddle of Fire and Brotherhood - the Monk's own damage?
 The choices of MNK_Reborn are mirrored by hand from RotationSolver/Rotations/Melee/Monk/MNK_Reborn.cs
 (EmergencyAbility, AttackAbility, GeneralGCD, WeakestSolarStep) and the action checks of MonkRotation: RSR as the
 rotation stands since A963 (the Solar sequence from weakest to strongest by the potency its tooltip states with the
-form's Fury, without Leaping Opo's critical factor), RSR_A412 before it, RSR_BEFORE as of c6ed70be4. A change there needs the same change here (TODO, technical debt). What the model found
+form's Fury, without Leaping Opo's critical factor), RSR_A412 before it, RSR_BEFORE as of c6ed70be4. check_model_mirrors.py reports a change there. What the model found
 (A412): MNK_Reborn pressed the even window's Perfect Balance only while Brotherhood came back within 3 s, and pressed
 Brotherhood itself up to 3 s ahead of Riddle of Fire - when the opo-opo weaponskill fell after that, the window went
 without its first Perfect Balance, the second came too late for Brotherhood, and a charge ran over. Figures: job guide, patch 7.5 (na.finalfantasyxiv.com/jobguide/

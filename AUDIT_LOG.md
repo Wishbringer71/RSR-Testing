@@ -45704,6 +45704,40 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Geprüft, ohne Nutzen:* `Hints.IsBackdashSafe`. RSR rechnet den Landepunkt eines Rücksprungs selbst und fragt `Hints.IsDashSafe` mit Start und Ziel; beide enden in derselben Prüfung (`ActionPredicate.IsDashSafe`).
 - *Prüfgrad:* statisch, Compile. Im Spiel nicht beobachtet.
 
+### A1706 · Modelle an die Regeln gebunden, die sie nachbilden (31.12.2026)
+
+- *Befund:* 34 der 37 Modelle unter `.github/scripts/audit/` bilden eine Regel des Plugins in Python nach. Änderte sich die Regel im C#-Code und das Modell nicht, rechnete
+  es die alte weiter, und die CI ließ es liegen, weil sein eigener Code gleich blieb. Die Textregel „Anpassung im selben Commit“ stand für fünf von ihnen im TODO. Zwischen dem 18. und
+  31.12.2026 änderten sich gespiegelte Funktionen von Maschinist, Samurai, Monk und Beschwörer mehrfach, ohne dass eine Gegenprobe festgehalten ist.
+- *Optionen:* Textregel (verworfen: niemand sieht, ob geprüft wurde), Modell liest C# (verworfen: ein Übersetzer für Zielwahl und Abklingzeiten ist selbst eine Nachbildung), Regel als
+  reine Funktion der gebauten Bibliothek (verworfen als allgemeiner Weg: eine GCD-Folge lebt vom Spielzustand), Fingerabdruck der gespiegelten Funktionen aus dem Register (gewählt).
+  Konzept 27, „Modelle, die eine Regel des Codes nachbilden“, F7.
+- *Gebaut:* `check_model_mirrors.py` und `model_mirrors.json`: je Modell die Funktionen mit Fingerabdruck, Tag und Ergebnis der Gegenprobe oder der Grund, warum es keine nachbildet.
+  `--compared <Modell> "<Ergebnis>"` trägt eine neue Gegenprobe ein, je Modell einzeln. Der Selbsttest deckt geänderte, umbenannte und fremde Funktionen, fehlende Einträge und
+  verwaiste.
+- *Gegenprobe:* Der Code jeder gebundenen Funktion ist gegen seinen Stand bei der letzten Rechenänderung des Modells gelesen (Umfang: 34 von 34 gebundenen Modellen). Keines rechnet eine
+  Regel, die der Code nicht mehr hat. Auslassungen stehen im Eintrag des Modells; das Webfenster in `emergency_weave_model` ist das vor der ersten Messung, sein Kopf sagt es jetzt.
+- *Grenze:* Eine Änderung an einer aufgerufenen, nicht gebundenen Funktion bleibt unbemerkt; bei den Schadensflächen trägt `HostileMovement.AreaHolds` die Regel und ist mit gebunden.
+- *Prüfgrad:* Prüfskript mit Selbsttest, lesende Gegenprobe; kein zweiter Prüfer.
+
+### A1707 · Technische Schuld: Minderungsbilanz, Dunkelritter, Zustandswahl, Viper (31.12.2026)
+
+- *Minderungsbilanz:* `GetCurrentMitigationPercent` rechnete alles, was nicht magisch wirkt, als physisch: ohne laufendes Wirken, bei Atem und Schall zählte Feint mit 10 % statt 5 %. Jetzt
+  zählt eine Aktion mit ihrem höheren Satz nur, wenn die Gegner allein in ihrer Schadensart wirken; sonst mit dem niedrigeren, eine rein magische gar nicht. Einziger Leser ist die
+  Anzeige, im Kampf ändert sich nichts; der Wert steht abgeleiteten Rotationen offen, und eine Abwehr, die darauf gespart wird, fehlte sonst. Gegenthese „ohne Leser kein Bedarf“: Die Auflösung des
+  Eintrags wartete auf einen Leser, der dann mit dem falschen Wert begonnen hätte; der Eingriff sind wenige Zeilen, die Sätze von Feint kommen aus den erzeugten
+  Wirkwerten (`DefensiveValues`) statt aus Zahlen im Code. Konzept 08.
+- *Dunkelritter:* Die Gesundheitsschwelle für Schwärzeste Nacht liest nur die letzte Stufe; sie steht jetzt unter der Wahl der Stufe und nur bei ihr. Die Gegnerzahl liest jede Stufe, auch für
+  Abtausch und für das Warten der übrigen Minderung; sie bleibt sichtbar, und ihr Text nannte das nicht. Der Eintrag im TODO hielt beide für gleich gelagert. Konzept 10.
+- *Zustandswahl:* Kein Defekt. `ToggleAuto` schaltet nur ab, wenn RSR automatisch läuft und der Befehl keine Zielart nennt (`index == -1`); `CycleStateWithAllTargetTypes` übergibt immer eine.
+  Die Klickart mit allen Zielarten durchläuft also jede, dann Manuell, dann Aus. Alle fünf Methoden durchgegangen, je Ausgangszustand (aus, Manuell, automatisch, nur Zielwahl, PvP). Der
+  gleiche Vorspann in fünf Methoden von Upstream bleibt: ohne Wirkung, und jede Zeile dort ist Merge-Logistik. Konzept 03, „Chatbefehle“.
+- *Viper:* Der Vorspann `!IsHunter && !IsSwift` vor `!IsSwift` steht bei Swiftskin's Bite und bei Swiftskin's Sting, jeweils mit derselben Aktion in beiden Zweigen: überflüssig, ohne Wirkung. Die
+  Aussage im TODO, bei Sting fehle er, ist am Code falsch. Der Code von Upstream bleibt.
+- *Bleibt offen:* Fork-Member in Dateien von Upstream (249 in `fork_placement.json`, alle dürften umziehen) – gehört zum Auftrag „modular“, der danach kommt; Plugin-Identität – bis er beide
+  Installationen nebeneinander braucht.
+- *Prüfgrad:* statisch, Compile, Prüfskripte; im Spiel nicht zu beobachten außer im Fenster der Optionen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

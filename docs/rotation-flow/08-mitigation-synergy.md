@@ -1562,7 +1562,11 @@ direkt in das eigene Enum gecastet — ein Vertrag ohne Compilerprüfung (`.clau
 20.09.2026 gegen `BossMod/BossModule/AIHints.cs`: **beide Enums stimmen** (`None, Tankbuster, Raidwide, Shared` und
 `Normal, Pyretic, NoMovement, Freezing, Misdirection`). Damit ist `BMRDamageType` eine belastbare Größe — sie trennt
 Tankbuster von Raidwide und beantwortet damit **Einzel- gegen Flächenabwehr**, nicht physisch gegen magisch. Letzteres
-liefert sie nicht; deshalb gewichtet die Minderungsbilanz Addle und Feint binär.
+liefert sie nicht; die Minderungsbilanz (`GetCurrentMitigationPercent`) liest die Art deshalb aus dem Spielblatt des laufenden Wirkens, und nur
+wo sie eindeutig ist, zählt eine Aktion mit ihrem höheren Satz: Addle, Dark Missionary und Heart of Light magisch, Feint physisch.
+Wirkt niemand, wirken beide Arten zugleich oder ist die Art keine von beiden (Atem, Schall), zählt jede mit dem niedrigeren
+und eine rein magische gar nicht. Sonst stünde für einen unbekannten Treffer mehr Schutz da, als ihn erwartet; ein Leser, der darauf
+eine Abwehr spart, sparte sie zu Unrecht.
 
 **Der gemessene Wert einer eigenen Heilung — dieselbe Bauform, die andere Hälfte der Frage.** Das Schadenspotential je
 Gegneraktion sagt, wie groß der Treffer ist; `GetObservedHealPerCast` sagt, wie weit die eigene Antwort reicht. Erst
@@ -2656,7 +2660,7 @@ dienen ihr ebenso wie Reflexion, The Blackest Night und die übrigen Minderungen
 | Was zu messen wäre | Stand im Baum |
 |---|---|
 | Drosselung **auf der Gegnerseite** — Slow, Reflexion, Feint, Stumpfsinn, Dismantle | `HostileOutputPercent`, je Satz aus dem Wirktext belegt |
-| Minderung **auf der eigenen Seite**, gruppenweit — Sacred Soil, Temperance, Troubadour | `GetCurrentMitigationPercent`, aber für einen **einzelnen bevorstehenden Treffer** gebaut, mit Magisch/Physisch-Heuristik, nicht für den Dauerstrom |
+| Minderung **auf der eigenen Seite**, gruppenweit — Sacred Soil, Temperance, Troubadour | `GetCurrentMitigationPercent`, aber für einen **einzelnen bevorstehenden Treffer** gebaut, mit der Schadensart aus dem laufenden Wirken, nicht für den Dauerstrom |
 | Minderung **des Tanks persönlich** — Rampart, Bollwerk, Sentinel, Schattenwand, Vengeance | **nicht als Satz gemessen.** `StatusHelper.RampartStatus` führt die Ids und dient als Doppelbelegungssperre (`StatusProvide`) und als Ja/Nein-Prüfung „gedeckt“ (`HasMajorMitigation`, `KeepsPartyHelpForRaidwide`) — nie zur Messung |
 | Die Sätze dieser Minderungen | **liegen vor**, aus den Wirktexten erzeugt (`DefensiveValues.g.cs`); die Ratenrechnung braucht sie nicht, weil der beobachtete Verlauf netto ist („Was ein beobachteter Verlauf leistet“) |
 

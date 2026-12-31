@@ -179,6 +179,10 @@ dieser Größe, nicht auf jeden.
 | `TankbusterOrHeavyPull` | `TankbusterOnMe` **oder** der gestaffelte Pull |
 | `TankbusterHeavyPullOrLowHealth` (Voreinstellung) | wie `TankbusterOrHeavyPull`, **oder** Gesundheit ≤ `BlackestNightHealthRatio` (ab Werk 60 %; eine Zahl ohne Herleitung aus dem Spiel, als begründete Ausnahme der Prüfung fester Werte geführt, A340) |
 
+*Im Fenster* steht die Gesundheitsschwelle unter der Wahl der Stufe und nur bei der letzten, weil keine andere sie liest. Die Gegnerzahl steht
+immer da: Sie öffnet auch Abtausch (Arm's Length) für seinen Slow (`ShouldUseArmsLengthOnPull`) und lässt die übrige Minderung warten, solange eine
+Barriere noch zu brechen ist (`BarrierWaitsToBeSpent`), bei jeder Stufe; ihr Text nennt beides.
+
 Der **gestaffelte Pull** verlangt fünf Dinge gleichzeitig:
 
 | Bedingung | Grund |

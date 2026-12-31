@@ -8,7 +8,7 @@ Not a code scanner - a model calculator. Two questions:
    and does it lose battery to the gauge's cap? Compared with The Balance's table (Machinist Basic Guide, "Patch
    Applicable: 7.3", last updated 5 Aug 2025, read 24.10.2026). The rotation's logic is mirrored by hand from
    RotationSolver/Rotations/Ranged/Machinist/MCH_Reborn.cs (GeneralGCD, EmergencyAbility, UseQueen, ToolChargeSoon as
-   of 262c292bd); a change there needs the same change here (TODO, technical debt).
+   of 262c292bd); check_model_mirrors.py reports a change there.
 2. Auto Crossbow: from how many enemies in its cone it out-damages Blazing Shot with the recast Blazing Shot takes
    off Double Check and Checkmate, for each number of enemies those two reach. The plugin computes the same
    comparison at runtime from the tooltips (MachinistRotation.AutoCrossbowOutdamagesBlazingShot); the figures here

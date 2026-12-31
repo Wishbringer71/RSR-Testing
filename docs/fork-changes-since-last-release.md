@@ -87,4 +87,6 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **`/rotation TargetOnly` with a number** sets the targeting type while RSR is running too.
 - **A choice in the control windows is saved at once**: burst, the specials pane, the lock of the timeline, and the AoE choice for Manual.
 - **The window for intercepted actions** shows only what still waits.
+- **Dark Knight options**: "Health threshold for The Blackest Night" shows below the choice that uses it, and only then. The number of enemies that
+  make a pull big enough now says that Arm's Length and the wait for a barrier to break go by it too.
 - **"Reset" for a choice from a list** now also offers to reset it for all jobs.

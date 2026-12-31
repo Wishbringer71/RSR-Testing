@@ -227,6 +227,11 @@ jobs:
       - name: Check fork members stay out of upstream's files
         run: python3 .github/scripts/audit/check_fork_placement.py
 
+      # A model plays a rule of the plugin in Python and gives a concept its figures. When the rule changes in C#, the
+      # model goes on with the old one; this fails until model and code were compared (concept 27, F7).
+      - name: Check every model against the functions whose rule it rebuilds
+        run: python3 .github/scripts/audit/check_model_mirrors.py
+
       # A .NET exception that leaves a hook detour closes the game (A793). Outside a try that catches every exception a
       # detour runs only the game's original function - upstream's detours too, as fork code reaches them through their
       # callees (concept 24, "Fehlertoleranz: Code, den das Spiel aufruft", A794).

@@ -1038,8 +1038,8 @@ mit Selbsttest; wann es läuft: Konzept 24, „Kosten der CI“). Das Modell:
   Solar dem Buff davon“;
 - bildet die Phasenbuchung des Plugins von Hand nach: Ändert sich `UpdateSearingPhaseBook`, `AllSearingPhasesHeld` oder
   `BurstPhaseHeldByAnother`, gelten die Zahlen der Spalte „V8 (Plugin)" erst nach Anpassung der Modi, die das Buch
-  nachbilden (`PLUGIN_MODES`; die Spalte „plugin" der Ausgabe rechnet den Modus `plugin_narrow`, die Regel des Plugins)
-  (*Technische Schuld*, TODO, „Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“).
+  nachbilden (`PLUGIN_MODES`; die Spalte „plugin" der Ausgabe rechnet den Modus `plugin_narrow`, die Regel des Plugins).
+  Die Bindung an diese Funktionen hält `check_model_mirrors.py` (Konzept 27, „Modelle, die eine Regel des Codes nachbilden“).
 
 **Der Burst-Anteil ist eine Annahme;** der Schaden außerhalb des Bursts ist als gleichmäßig modelliert, was
 er nicht ist — die Beschwörungsfenster sind selbst Spitzen (das Anderthalb- bis Zweifache eines gleich
@@ -1050,4 +1050,4 @@ nicht überschätzt.
 
 ## Offene Punkte
 
-In `TODO.md`: „Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“.
+Keine.
