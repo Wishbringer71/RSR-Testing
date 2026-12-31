@@ -637,7 +637,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
-   "code": "if (InCombat && Addersgall >= 3 && AddersgallEndAfterGCD(1)",
+   "code": "if (InCombat && Addersgall >= 3 && !HealForResourceWaitsForAreaHit(false)",
    "values": [
     "3"
    ],

@@ -1813,8 +1813,9 @@ zehn: 912 → +9, 1013 → +10, 804 → +8). Eine Spielquelle dazu ist nicht ges
   mit Abklingzeit oder Leiste (Whispering Dawn, Sacred Soil; Physis II, Kerachole), ihre GCD-Heilungen
   heilen direkt (Physick, Diagnosis, Prognosis) oder legen Schilde (Adloquium, Succor, die eukratischen). Außerhalb des
   Kampfes heilen sie deshalb nicht; die Regeneration macht in höchstens 30 s voll. Addersgall lädt nach dem Wirktext
-  seiner Eigenschaft (xivapi Trait 370) auch außerhalb des Kampfes; ob der Weise an der Kappe von drei Stapeln Druochole
-  oder Kerachole nutzt, ist nicht abgewogen (TODO, „Weiser: Addersgall an der Kappe außerhalb des Kampfes“). Erwogen und verworfen: für sie die
+  seiner Eigenschaft (xivapi Trait 370) auch außerhalb des Kampfes; an der Kappe von drei Stapeln steht die Uhr.
+  Druochole und Kerachole warten dort trotzdem (A1650): Druochole gäbe 700 MP, die Regeneration ohne Kampf 600 je 3-s-Tick (gemessen in 29 Mitschnitten, 934 Ticks) und dazu 10 % LP; der
+  Einsatz sparte rund 3,5 s, und kommt der nächste Pull binnen 20 s, fehlt der Stapel. Erwogen und verworfen: für sie die
   direkte GCD-Heilung mit MP freigeben. Sie kürzt nur ein bis zwei Ticks des Wartens, und anders als ein HoT heilt sie
   nicht in den nächsten Pull hinein; zieht der Tank sofort weiter, gilt ab dem Pull die volle Heilung, und die gesparten
   Abklingzeiten stehen bereit. *Preis:* die erste Heilung höchstens einen GCD später. Die Fee des Gelehrten heilt mit

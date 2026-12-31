@@ -529,7 +529,7 @@ Gelehrter (7.4, 27.12.2025), Weiser (7.3, 07.08.2025). Keine Änderung außer de
 | Gelehrter | Aetherflow, Dissipation | nicht mit Ladungen übrig | Aetherflow nur ohne Ladung (`ActionCheck`); Energy Drain leert sie zwei GCDs vor der Rückkehr | deckt sich |
 | Gelehrter | Ruin II | nur für Bewegung, 25 % schwächer als Broil | nur nach einer Bewegungszeit ohne DoT-Ziel | deckt sich |
 | Gelehrter | Heilordnung | frei vor Aetherflow vor GCD | Feenfähigkeiten und Aetherflow-Heilungen vor GCD-Heilungen; GCD-Heilungen nach „Use GCDs to heal" | deckt sich |
-| Weiser | Addersgall | großzügig nutzen, nicht überlaufen | Druochole kurz vor der vierten Ladung (A203), Rhizomata bei höchstens einer | deckt sich |
+| Weiser | Addersgall | großzügig nutzen, nicht überlaufen | Druochole, sobald drei Stapel stehen (A1650), Rhizomata bei höchstens einer | deckt sich |
 | Weiser | Kardia, Psyche | Kardia immer auf jemandem; Psyche auf Abklingzeit | beides so | deckt sich |
 | Weiser | Phlegma | Ladungen in die Buffs der Gruppe nach der zweiten Minute | eine Ladung vor dem Überlauf oder in Bewegung | weicht ab: Der Weise hat keinen eigenen Gruppenbuff; das Fenster der anderen ist eine Annahme über sie, kein tragender Grund (seine Regel) |
 | alle | Swiftcast | für Wiederbelebung aufheben | Swiftcast bleibt für Wiederbelebungen (seine Regel) | deckt sich |

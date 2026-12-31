@@ -494,12 +494,13 @@ public sealed partial class SGE_Reborn : SageRotation
 	[RotationDesc(ActionID.KardiaPvE, ActionID.RhizomataPvE, ActionID.SoteriaPvE)]
 	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
 	{
-		// A fourth stack is lost at three. Spending one just before the next arrives keeps three for
-		// the emergencies once it has, and Druochole returns 7% MP whether or not anyone needs the
-		// heal - The Balance: "use them liberally even if not necessarily needed" (A203). On whoever
-		// the heal finds, else on the sage.
-		if (InCombat && Addersgall >= 3 && AddersgallEndAfterGCD(1)
-			&& (DruocholePvE.CanUse(out act) || DruocholePvE.CanUse(out act, targetOverride: TargetType.Self)))
+		// At three stacks the clock of the next one stands still (measured, A1650), so every second there delays all further
+		// ones. Spent as soon as three stand, on whoever the heal finds, else on the sage for the 7% MP - The Balance: "use
+		// them liberally even if not necessarily needed". Kept while nobody is hurt and the MP is full, and until an
+		// announced area hit has landed (concept 01, "Druochole bei drei Stapeln Addersgall").
+		if (InCombat && Addersgall >= 3 && !HealForResourceWaitsForAreaHit(false)
+			&& (DruocholePvE.CanUse(out act)
+				|| (Player is { } sage && sage.CurrentMp < sage.MaxMp && DruocholePvE.CanUse(out act, targetOverride: TargetType.Self))))
 		{
 			return true;
 		}

@@ -44962,6 +44962,20 @@ Wirktext die Gruppe nennt und deren Status den ausgeteilten Schaden erhöht. Buf
 *Vorhersage:* In `DefenseTrace.log` folgt auf „cast cancelled by RSR: … for a member about to die“ die Zeile „emergency heal ahead of the queue: … executed“; fehlt sie, nimmt das Spiel die Fähigkeit nach dem Abbruch nicht an.
 *Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet. Kein unabhängiger Prüfer.
 
+### A1650 · Addersgall: Die Uhr steht bei drei Stapeln; Überlaufschutz des Weisen wirkte nie (31.12.2026)
+
+*Anlass:* TODO-Punkt zu Addersgall außerhalb des Kampfes; dabei die in A203 offen gelassene Prämisse gemessen.
+*Gemessen (29 Mitschnitte):*
+- Weißmagier, Zeile 31 (Leistenwert): 183 Wechsel von drei auf zwei Lilien, jedes Mal Uhr 0, auch nach 236 s an der Kappe.
+- Weiser (andere Spieler): 3.083 Einsatzfolgen ab vollem Vorrat (65 s ohne Einsatz, ohne Rhizomata); keine früher als (k − 3) × 20 s für den k-ten Einsatz, acht binnen 2 s danach.
+- MP ohne Kampf: 600 je 3-s-Tick (934 Ticks der eigenen Figur).
+
+*Defekt:* `SGE_Reborn` gab den dritten Stapel nur aus, wenn „der nächste innerhalb eines GCD“ kam. Bei stehender Uhr tritt das nie ein; im Kampf blieben drei Stapel liegen, bis jemand unter eine Heilschwelle fiel. A203 nannte das „in beiden Fällen richtig“; das war falsch (C308).
+*Umgesetzt:* Druochole im Kampf ab drei Stapeln, auf den Verletzten, sonst auf den Weisen, solange ihm MP fehlen; nach einem angekündigten Flächentreffer. Weißmagier: die wirkungslose Bedingung „Lilie geht im nächsten GCD verloren“ entfernt, Verhalten gleich.
+*Entschieden, ohne Kampf:* Druochole und Kerachole warten weiter; ein Einsatz sparte rund 3,5 s Regeneration und kostet den Stapel, wenn der Pull binnen 20 s kommt.
+*Vorhersage:* Im nächsten Mitschnitt mit der eigenen Figur als Weiser steht die Leiste im Kampf außer vor Flächentreffern nicht länger als wenige GCDs auf drei Stapeln, solange MP fehlen (Zeile 31, Job 28).
+*Prüfgrad:* Mitschnitte, Quelltext, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -45424,3 +45438,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C305 | Die Arznei gewinnt an früherer Stelle der Kette nichts, was zählt: 30 s decken das 20-s-Fenster auch einige Einwebungen später (A497) | Widerrufen in A1625: Sie decken nur den Rest des Fensters; die GCDs davor bleiben ohne Tinktur, und die Zeit am Ende liegt außerhalb der Verstärker. |
 | C306 | Bewegung spielt für die Wiederbelebung mit Spontaneität keine Rolle; Verraise geht mit zurückgelegtem Swiftcast auch im Laufen (Konzept 11) | Widerrufen in A1628 und A1630: RSR fragte die Wiederbelebung vor dem Druck mit ihrer Wirkzeit, und die Frage scheiterte im Laufen; Verraise verlangte Dualcast. |
 | C307 | Holmgang, Living Dead, Hallowed Ground und Superbolide fangen einen Treffer ab, den das Spiel schon gemeldet hat (A617, Konzept 09) | Widerrufen in A1638: An sechs Treffern gemessen, lassen Heiliger Boden und Meteoritenfall ihn durch; Holmgang hält ihn (zwei Treffer), Totenerweckung nach ihrem Wirktext |
+| C308 | Steht die Uhr des Addersgall bei drei Stapeln, ist es richtig, dass nichts ausgegeben wird (A203) | Widerrufen in A1650: Die Uhr steht, und jede Sekunde an der Kappe verschiebt alle weiteren Stapel |

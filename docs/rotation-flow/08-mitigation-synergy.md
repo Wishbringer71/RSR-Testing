@@ -675,13 +675,11 @@ und die Regel urteilt selbst über den Treffer (Konzept 13, „Wen die Unterdrü
 
 **Eine Heilung, die nur gegen Ressourcenüberlauf fällt, wartet bis nach dem angekündigten Treffer**
 (`CustomRotation.HealForResourceWaitsForAreaHit`, A292): solange Flächenschaden angekündigt und nicht gelandet
-ist (`DataCenter.AreaHitAnnounced`, die Erkennung ohne Minderungsurteil) und die Ressource nicht im nächsten
-GCD verloren geht. Im Profil hat nur der Weißmagier eine solche Heilung auf die Fläche: Afflatus Rapture bei vollen
-Lilien (`Use Lily at max stacks/about to overcap`). Kurz vor einem Raidwide gewirkt, landete sie auf voller
-Gesundheit; nach ihm heilt derselbe GCD, was der Raidwide nahm, und die Blutlilie füllt sich gleich. Verloren geht
-eine Lilie erst, wenn bei drei Lilien die nächste fällig ist; dann wird sofort verbraucht. Die übrigen Heiler
-brauchen die Regel nicht: Druochole des Weisen verbraucht erst im letzten GCD vor dem Verlust und auf ein Ziel, die
-dritte Ladung Essential Dignity des Astrologen fragt die Gesundheit. Afflatus Rapture zum Ablauf von Confession
+ist (`DataCenter.AreaHitAnnounced`, die Erkennung ohne Minderungsurteil). Im Profil haben zwei Heiler eine solche Heilung: der Weißmagier Afflatus Rapture bei vollen
+Lilien (`Use Lily at max stacks/about to overcap`), der Weise Druochole bei drei Stapeln Addersgall. Kurz vor einem Raidwide gewirkt, landete sie auf voller
+Gesundheit; nach ihm heilt derselbe GCD, was der Raidwide nahm, und die Blutlilie füllt sich gleich. *Preis:* Bei voller
+Leiste steht die Uhr (gemessen, Konzept 01, „Druochole bei drei Stapeln Addersgall“); das Warten kostet die Sekunden bis zum Treffer, bei 5 s ein Viertel einer Lilie oder eines Stapels. Der Astrologe
+braucht die Regel nicht: Die dritte Ladung Essential Dignity des Astrologen fragt die Gesundheit. Afflatus Rapture zum Ablauf von Confession
 fällt nach einer Plenary Indulgence aus der Abwehrkette hinter den Treffer, weil diese höchstens so weit
 vor ihm liegt wie die Ankündigung: das BossModReborn-Fenster (Voreinstellung 5 s) oder die Restwirkzeit des Casts
 (Confession 10 s). Erst eine Ankündigung über 10 s – ein langer Cast, ein Fenster über 10 s, der Befehl „Defense

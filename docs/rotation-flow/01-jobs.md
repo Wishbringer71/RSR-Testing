@@ -407,14 +407,15 @@ Schadensrate.
   Defekt mit der Liste:* widerlegt im *Im Kampf*-Beispiel. (2) *Option falsch:* *Gegenthese 1*, Preis benannt. (3)
   *Ausgeliefert, und nichts ändert sich?* Allein, und solange die Gegner beim Träger bleiben.
 
-**Druochole vor der vierten Ladung Addersgall** (A203). Bei drei Stapeln und dem nächsten innerhalb eines GCD fällt
-Druochole (7 % MP und eine Heilung, Wirktext) — kein Zielkonflikt, weil der Stapel sonst verloren ginge und nach dem
-Nachwachsen wieder drei für Notfälle stehen. Die Uhr des Weisen zählt die verstrichene Zeit (Dalamud); `AddersgallTime`
-rechnet sie in die Restzeit um. Prämisse: Die Uhr läuft bei drei Stapeln weiter. Der Job-Guide sagt dazu nichts
-(„alle zwanzig Sekunden, höchstens 3, lädt auch außerhalb des Kampfes"); belegt ist sie nur mittelbar durch The Balance
-(„be sure to not let it overcap" — ein Überlaufen setzt die laufende Uhr voraus). Stimmt sie nicht, steht die Uhr bei
-vollem Vorrat, `AddersgallEndAfterGCD(1)` wird nie wahr, und Druochole fällt nur nach Heilbedarf — kein Schaden, nur
-kein Gewinn. Gleiche Klasse: Die Lilien des Weißmagiers haben ihren eigenen Überlaufschutz (`LilyAfterGCD`); die übrigen
+**Druochole bei drei Stapeln Addersgall** (A1650). Bei drei Stapeln steht die Uhr des nächsten: Jede Sekunde dort verschiebt alle
+weiteren Stapel, je 20 s einen, also 7 % MP und eine Heilung mit 600 Potenz (Wirktext 24296). Im Kampf fällt Druochole deshalb, sobald drei Stapel stehen, auf das
+Heilziel, sonst auf den Weisen – das zweite nur, solange ihm MP fehlen. Ist niemand verletzt und das MP voll, bleiben die drei stehen: Dann brächte der Einsatz
+nichts. Vor einem angekündigten Flächentreffer wartet er bis nach dem Treffer (Konzept 08, „Eine Heilung, die nur gegen Ressourcenüberlauf fällt“).
+*Gemessen* (29 Mitschnitte): Der Leistenwert des Weißmagiers, dessen Lilien gleich gebaut sind, zeigt nach dem Einsatz der dritten Lilie in 183 von 183 Fällen eine Uhr bei 0, auch
+nach 236 s Wartezeit; beim Weisen kam in 3083 Einsatzfolgen nach voller Leiste keine früher, als es mit stehender Uhr geht. *Preis:* Im Notfall stehen für höchstens 20 s
+zwei Stapel statt drei; Rhizomata gibt bei höchstens einem Stapel einen dazu. The Balance (Sage Basic Guide, 29.09.2026) rät zu freizügigem Einsatz ohne zwingenden Bedarf. *Verworfen:* erst ausgeben, wenn der nächste innerhalb eines
+GCD kommt – die Bedingung tritt bei stehender Uhr nie ein, und der Weise ließ seine Stapel liegen; schon bei zwei Stapeln kurz vor dem dritten – gleicher Ertrag, aber für einen
+Moment nur ein Stapel. Die Lilien des Weißmagiers haben ihren eigenen Überlaufschutz (`LilyAfterGCD`); die übrigen
 Heiler haben keine selbst nachwachsenden Stapel.
 
 ### SCH

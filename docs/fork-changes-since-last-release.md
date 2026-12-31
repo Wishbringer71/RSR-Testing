@@ -89,6 +89,9 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Who is healed first when an area attack is coming.** A damage dealer at 20 % now comes before a tank at 44 %, although enemies attack the
   tank. Without an announced area attack the tank still comes first. A damage dealer whom enemies attack is now ranked like an attacked healer,
   which counts in a group without a tank. Part of `Choose the heal target by danger`.
+- **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there
+  loses stacks for good. In a fight Druochole now goes out as soon as three stand: on the most hurt member, or on yourself while
+  you are short of MP. Before an announced area attack it waits until the hit has landed.
 - **An attack spell gives way to an emergency heal.** If a member is about to die, a hit on them is due before your cast ends and a heal
   ability is ready, your cast is broken off and the heal goes out. Heals and raises you are casting run on. New option
   `Stop your attack spell for an emergency heal`, on by default.

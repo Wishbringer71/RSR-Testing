@@ -30,12 +30,6 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Offene Arbeit
 
-### Weiser: Addersgall an der Kappe außerhalb des Kampfes · N
-Mit drei Stapeln verfällt außerhalb des Kampfes jede weitere Ladung, während Druochole oder Kerachole warten.
-Ort: Sperre der Heilung außerhalb des Kampfes.
-Nächster Schritt: im Loop abwägen (Preis: bis zu ein Stapel weniger, wenn der Pull in unter 20 s kommt).
-Konzept 07, „Heilung außerhalb des Kampfes“.
-
 ### Pull-Pflege mit Barriere außerhalb des Kampfes: Konzept 02 gegen die Sperre · N
 Läuft der Tank in das erste Rudel, trägt er nach Konzept 02 die Barriere des Weisen beim ersten Treffer, nach
 Konzept 07 kommt sie einen GCD nach Kampfbeginn.

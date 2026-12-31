@@ -58,8 +58,8 @@ einen Nicht-Boss, wenn „Only use Wildfire on Boss targets“ Wildfire dort zur
 WrathCombo mit RSR; bei Shake It Off, Passage of Arms und Improvisation löst es die Lage anders, und RSR bleibt bei
 seiner Entscheidung, mit dem Grund je Punkt.
 - *Addersgall (Weiser):* „Addersgall Protect" wirkt Druochole auf das Mitglied mit der niedrigsten Gesundheit (sonst auf
-  sich), sobald die Stapel eine Schwelle erreichen (ab Werk 3). RSR wirkt Druochole vor der vierten Ladung (A203;
-  Konzept 01, SGE, „Druochole vor der vierten Ladung Addersgall“).
+  sich), sobald die Stapel eine Schwelle erreichen (ab Werk 3). RSR wirkt Druochole ebenso bei drei (A1650;
+  Konzept 01, SGE, „Druochole bei drei Stapeln Addersgall“).
 - *Shake It Off (Krieger):* im Selbstheilungspfad nur, wenn weder Thrill of Battle noch Damnation, Vengeance oder
   Bloodwhetting liegt (`safeToShakeItOff`); im Pfad für angekündigten Gruppenschaden ohne diese Prüfung. Bestätigt die
   Aufhebung auch von Vengeance auf niedriger Stufe. RSR hält ihn im Heilpfad zurück, solange Damnation, Vengeance oder

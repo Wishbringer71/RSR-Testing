@@ -609,8 +609,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		if (AfflatusMiseryPvE.EnoughLevel && UseLilyWhenFull && (!IsInHighEndDuty || !UseOpenerHighEnd || (IsInHighEndDuty && UseOpenerHighEnd && !CombatElapsedLessGCD(13))) && (liliesNearlyFull || liliesFullNoBlood) && AfflatusMiseryPvE.EnoughLevel && BloodLily < 3)
 		{
-			// After an announced raidwide, not before it, unless a lily would be lost first (A292).
-			if (!HealForResourceWaitsForAreaHit(liliesFullNoBlood && LilyAfterGCD(1)))
+			// After an announced raidwide, not before it (A292). No lily is lost meanwhile: at three the clock stands still (A1650).
+			if (!HealForResourceWaitsForAreaHit(false))
 			{
 				if (AfflatusRapturePvE.CanUse(out act, skipAoeCheck: true))
 				{

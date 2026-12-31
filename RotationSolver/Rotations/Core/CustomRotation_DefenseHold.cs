@@ -494,8 +494,8 @@ public partial class CustomRotation
 	/// the recognition (<see cref="DataCenter.AreaHitAnnounced"/>), not from the mitigation verdict: any area
 	/// hit leaves health to restore. Not a strategic hold of the kind above, so it does not yield to danger;
 	/// a member in danger is healed through the heal flags, where the same action is the first choice.
-	/// The other healers have no such heal on the area: the Sage's Druochole spends its stack only one GCD
-	/// before it is lost, and the Astrologian's third Essential Dignity asks for health.
+	/// The Sage's Druochole at three stacks of Addersgall asks it too; the Astrologian's third Essential Dignity asks for
+	/// health. Lilies and Addersgall lose nothing at the cap but the time their clock stands still (A1650).
 	/// </remarks>
 	protected static bool HealForResourceWaitsForAreaHit(bool lostWithinGcd)
 	{
