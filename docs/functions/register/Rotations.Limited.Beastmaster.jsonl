@@ -250,7 +250,7 @@
 {"k":"BeastmasterRotation.EventCover(List<CrucibleGear>, bool)","c":"76d453ea2134","t":"fc99efc99ac9","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BeastmasterRotation.ExpectedSpoils()","c":"b1cce6d76d82","t":"f0370558008b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.FallPoints(uint, int)","c":"dcce55889dfd","t":"3102f972e37e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BeastmasterRotation.FallenFamiliars()","c":"bb8b610d8063","t":"2f97f8c9a416","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BeastmasterRotation.FallenFamiliars()","c":"d7e2708f3851","t":"2f97f8c9a416","w":"session-1842","s":"2027-01-01T11:34Z","v":[]}
 {"k":"BeastmasterRotation.Familiar","c":"e43095155549","x":"Returns the player's own summoned familiar from the pet slot or, failing that, the object table; null when none is out.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BeastmasterRotation.FamiliarAttackersTogether(IBattleChara)","c":"85cb368bd43f","t":"01fe5078bcf7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.FamiliarCatalogState","c":"4d898857c87d","t":"badf43d98ae7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
@@ -298,7 +298,7 @@
 {"k":"BeastmasterRotation.FollowFeeding(AgentXBMPetParty*, AtkUnitBase*, bool)","c":"309a03a2ca2d","t":"e9196b0a831c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.FollowRemedy(IBattleChara)","c":"769dff1ef293","t":"a8c0c259498c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.FollowReraise()","c":"a92cf5c59baf","t":"5140b0396d13","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BeastmasterRotation.FollowRun()","c":"c31029e1a738","t":"d01a7b44e73d","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BeastmasterRotation.FollowRun()","c":"eb0455a184e1","t":"d01a7b44e73d","w":"session-1842","s":"2027-01-01T11:34Z","v":[]}
 {"k":"BeastmasterRotation.FollowScore(InstanceContentCrucibleOfTheUnbroken*)","c":"218c42f9671b","t":"00d15ab7d760","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.FollowSecondCapture(IBattleChara, CaptureWatch)","c":"e7ae1eb685c9","t":"8a8553891683","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.FollowTeamRequest(CrucibleGoal)","c":"47a935e2e8ae","t":"30f26d79782e","w":"session-1758","s":"2027-01-01T05:45Z","v":[]}
@@ -492,7 +492,7 @@
 {"k":"BeastmasterRotation.NonSafetyItemsGo(IBattleChara)","c":"5a67e579557e","t":"775162aa0b6f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.NoteChosen(List<(int Row, ushort Item, int Price)>, List<CrucibleShopPick>)","c":"0044f2e92425","t":"df105b64499d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.NoteEndHeal(bool)","c":"9a821488a82c","t":"6819c96f2ab2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BeastmasterRotation.NoteFamiliarFell(BeastmasterPet)","c":"c21b33bda9b0","t":"b912abb392e0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BeastmasterRotation.NoteFamiliarFell(BeastmasterPet)","c":"508e7877f018","t":"b912abb392e0","w":"session-1842","s":"2027-01-01T11:34Z","v":[]}
 {"k":"BeastmasterRotation.NoteFeedSlots(AgentXBMPetParty*, AtkUnitBase*)","c":"4d5640e2aa9b","t":"2bcd23b18e2b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.NoteGearHeld(List<ushort>, int)","c":"a286696b139a","t":"8d03b83ba8fc","w":"session-2026-12-31","s":"2026-12-31T19:36Z","v":[]}
 {"k":"BeastmasterRotation.NoteRestOffered()","c":"3c8efc8b2314","t":"6223cd5502d0","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -567,7 +567,7 @@
 {"k":"BeastmasterRotation.Resting","c":"563f780005d1","t":"ec3e18aa17f0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BeastmasterRotation.Resting.Brings(float, float)","c":"a3f937c704a0","t":"a0c39548e2c2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.RestoredByStacks(ActionID, int)","c":"8525f7b9e4fe","t":"667de3d67726","w":"session-1763","s":"2027-01-01T06:10Z","v":[]}
-{"k":"BeastmasterRotation.ReviveFallenFamiliar()","c":"f01bc234d444","t":"180fbe9a7e9b","w":"session-1817","s":"2027-01-01T09:59Z","v":[]}
+{"k":"BeastmasterRotation.ReviveFallenFamiliar()","c":"76190a7a90b4","t":"180fbe9a7e9b","w":"session-1842","s":"2027-01-01T11:34Z","v":[]}
 {"k":"BeastmasterRotation.ReviveGoes(IBattleChara, BeastmasterPet)","c":"793cd9391b95","t":"192a7d1973c6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.ReviveNext()","c":"12a51859c4a3","t":"9ce9537edeeb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.ReviveWhy()","c":"ae95a35cf8d5","t":"e1b73b44a2a7","w":"session-1701","s":"2026-12-31T19:39Z","v":[]}

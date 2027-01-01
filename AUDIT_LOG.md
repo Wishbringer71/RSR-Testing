@@ -47122,6 +47122,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – gleicher Takt: bis auf den einen GCD je Ziel; (2) Option falsch – der Spieler drückt Arcane Circle selbst: `Presses` zählt es, sobald er es im Kampf getan hat; (3) nichts ändert sich – mit Burst und Arcane Circle.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Die Spur schreibt Shadow of Death nicht.
 
+### A1842 · Crucible: Ein belebter Begleiter zählt nicht weiter als gefallen (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund E2.
+- *Defekt:* Gefallen ist, wer im eigenen Nachweis steht oder wen der Teamagent mit 0 LP führt. Das Horn strich ihn nur aus dem eigenen Nachweis. Der Agent übernimmt LP erst mit dem nächsten Kampf (A585); liegt zwischen Fall und Horn ein Kampf, stehen dort 0 LP.
+- *Wirkung im Kampf:* Im Laden dahinter empfahl RSR ein zweites Horn für einen Begleiter, der schon lebte (135 Marken, ein Platz), und ein zweites gehaltenes Horn ging noch einmal auf ihn. Die Zahl der lebenden Begleiter war um einen zu klein, und die Regel zum Gegenstandsbonus gab ein Horn eher frei.
+- *Behoben:* `_revived` hält jeden Belebten, bis der Agent LP für ihn zeigt, er erneut fällt oder der Lauf wechselt.
+- *Spuren* (16 von 16): zwei Belebungen (Geist, Geier), beide vom Spiel angenommen; ob der Agent danach noch 0 zeigte, steht in keiner Zeile.
+- *Falsifikation:* (1) kein Defekt – der Agent führt die Belebung sofort: unbelegt; dann ändert die Regel nichts und schadet nicht; (2) Option falsch – ein neuer Fall bliebe unbemerkt: `NoteFamiliarFell` nimmt ihn heraus; (3) nichts ändert sich – wenn kein Horn genutzt wird.
+- *Preis:* Entgeht dem eigenen Nachweis ein zweiter Fall desselben Begleiters im selben Lauf und zeigt der Agent dazwischen nie LP, kommt für ihn kein Horn mehr.
+- *Prüfgrad:* Code, Spuren, Compile; die Wirkung im Spiel nicht beobachtet.
+- *Vorhersage:* keine maschinelle, weil sie zwei Zeilen zusammen braucht: Nach „crucible horn: revived X“ kommt „crucible horn: used on X“ erst wieder nach einem neuen „X fell“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

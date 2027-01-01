@@ -98,7 +98,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | EnglishItemName(ushort) | An item's English name from RSR's tables, or its row. | 1× bestätigt |
 | EventCover(List\<CrucibleGear\>, bool) | Returns the expected share of the heaviest fight's damage a set of gear prevents or heals back on events: an element absorbed, and statuses granted on a block, hit, critical hit, kill or combo. | beschrieben |
 | ExpectedSpoils() | A1252: what one fight's spoils are expected to bring - the own mean, held against the start values. | 1× bestätigt |
-| FallenFamiliars() | A1019: the familiars of the team that are down - fallen in a use of this run, or shown by the team agent with 0 HP (it takes a fight's losses over only with the next fight, so the fall seen is the first source) -, those of the final … | 1× bestätigt |
+| FallenFamiliars() | A1019: the familiars of the team that are down - fallen in a use of this run, or shown by the team agent with 0 HP (it takes a fight's losses over only with the next fight, so the fall seen is the first source) -, those of the final … | beschrieben |
 | FallPoints(uint, int) | Z29 (A1062): the points the familiars' falls leave - No Beast Left Behind with none, Willing Sacrifice III, II and I with one, two and three (XBMScoreBonus rows 3 down to 0), none past that. | 1× bestätigt |
 | Familiar | Returns the player's own summoned familiar from the pet slot or, failing that, the object table; null when none is out. | beschrieben |
 | FamiliarAttackersTogether(IBattleChara) | K9 "Messung" (concept 21, A1218): what the familiar's attackers take together within a GCD when their hits land at once; under Cover the enemies attacking you hit it as well. | 1× bestätigt |
@@ -328,7 +328,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | NoSpendBonusStands(int) | K15: whether no territory token has been spent in this run - the bonus "Geizhals" (Coin Clutcher, XBMScoreBonus row 19) still stands. A purchase shows as a row the open shop lists as bought. | 1× bestätigt |
 | NoteChosen(List\<(int Row, ushort Item, int Price)\>, List\<CrucibleShopPick\>) | A1273: what this weighing chose to buy is not sold by it as well (MaySellHere). | 1× bestätigt |
 | NoteEndHeal(bool) | A1226: counts a heal of the final fight's end window as arrived or late, and writes the quote to the trace. | 1× bestätigt |
-| NoteFamiliarFell(BeastmasterPet) | A1019: pet fell in its use - counted for the rate, held until a horn revives it. | 1× bestätigt |
+| NoteFamiliarFell(BeastmasterPet) | A1019: pet fell in its use - counted for the rate, held until a horn revives it. | beschrieben |
 | NoteFeedSlots(AgentXBMPetParty\*, AtkUnitBase\*) | K14 (A657): while the familiar window shows - at a horn screen, a campsite, a feeding - each familiar's feed slots, read only where the window's rows are the team's (same count, same HP at each position, as at the campsite). | 1× bestätigt |
 | NoteGearHeld(List\<ushort\>, int) | Stores the gear a window of the board shows held, with its slots, adding every piece RSR took from a treasure in this run that no window has listed yet; sets the worn block, TP, recast and critical values and ends the no-gear bonus. | beschrieben |
 | NoteRestOffered() | Records that a campsite was offered in this run, which ends the no-rest score bonus, and writes it to the trace. Does nothing once the bonus is already gone. | beschrieben |

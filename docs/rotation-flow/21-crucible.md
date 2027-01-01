@@ -4922,7 +4922,8 @@ seine Heiler fallen.
      keiner mehr möglich ist.
 - *SWOT:* Stärke: Ein gefallener Begleiter kämpft wieder, auch im Endkampf. Schwäche: Ein Horn hält einen Platz, bis
   der letzte Laden es verkauft. Chance: Ein Horn aus der Beute kostet nichts. Bedrohung: Der Teamagent übernimmt die
-  LP eines Kampfs erst mit dem nächsten; gemildert durch den eigenen Nachweis des Sturzes.
+  LP eines Kampfs erst mit dem nächsten; gemildert durch den eigenen Nachweis des Sturzes und der Belebung: Zeigt er für einen belebten Begleiter noch
+  0 LP, zählt der nicht als gefallen, bis der Agent LP für ihn zeigt oder er erneut fällt (A1842). Sonst kaufte RSR ein zweites Horn für ihn.
 - *Gegenthese:* Das Spiel weist die Nutzung zwischen zwei Fenstern ab. Nicht widerlegt; deshalb die Selbstprüfung mit
   Abbruch für diesen Begleiter, und die Spur nennt jeden Versuch.
 - *Falsifikation, ausgeliefert und nichts ändert sich?* Fällt kein Begleiter, nutzt RSR kein Horn; richtig so. Messweg:
