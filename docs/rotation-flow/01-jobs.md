@@ -3970,7 +3970,8 @@ situation" ordnet die bereiten Hörner nach Lage.
     Außerhalb des Crucible kam in seinen Mitschnitten (02. bis 06.11.2026) kein Horn im durchgehenden Kampf früher als
     95 s nach dem Scheidenden Schlag zurück; die 90 s widerspricht dort nichts. RSR liest die Restzeit aus dem Spiel
     (`HornRecastRemaining`), nicht aus einer Zahl. Das Horn des Begleiters draußen ist deshalb nie sein Ersatz.
-    - *Gilt:* RSR setzt beide nur, wenn ein anderes Horn mit einem Begleiter bereit ist. Ist die Belegung nicht lesbar
+    - *Gilt:* RSR setzt beide nur, wenn ein anderes Horn mit einem Begleiter bereit ist; einzige Ausnahme ist ein Begleiter, den
+      der laufende Schaden über Zeit sonst fällt (B7). Ist die Belegung nicht lesbar
       (alle drei Plätze leer, obwohl einer draußen ist), zählt jedes andere bereite Horn. Schlussstich wartet dann,
       Vespula kämpft weiter und geht, sobald ein anderes Horn bereit ist; der Scheidende Schlag wartet ohnehin auf
       Entfesseln. „Only use Snarl and Challenge on Last Horn" (sie begrenzt nur
@@ -4869,7 +4870,16 @@ endet, bevor der GCD frei wird.
       zum Ziel nimmt; Preis: ein Auto-Angriff. (3) *Ausgeliefert, und nichts ändert sich?* Wo dich beim Borgen schon ein
       Gegner angreift, geht sie wie zuvor sofort.
   - *Saatsäher* (Seedkin, etwa Fliegenfalle; Gegner −10 % Schaden, Gift): sobald Borgen ihn freigibt, weil das Gift ab
-    dem ersten Augenblick Schaden macht.
+    dem ersten Augenblick Schaden macht, auch gegen einen einzelnen Gegner. Er ersetzt keine andere Aktion, kostet keinen
+    GCD, und −10 % Schaden über 60 s wiegen gegen einen Boss allein am meisten; die allgemeine Mindestzahl von drei Gegnern
+    (Konzept 03, „C3 · AoE-vs-ST-Verzweigung“) gilt einem Flächenangriff, der einen Einzelzielangriff ersetzt, und hielte
+    ihn in jedem Kampf gegen einen Boss zurück. Er trifft nur, wer in 6 y um dich steht, und liegt 60 von 90 s: Solange ein
+    Gegner, der kämpft, noch außerhalb ist, wartet er, bis einer der Gegner einen GCD lang im Kreis geblieben ist
+    (`DamageAreaSettled`) – bei einem heranlaufenden Rudel sind die übrigen dann da, und ein Fernkämpfer, der nie kommt, hält
+    ihn nicht auf. Endet die Kinship binnen eines GCD oder ersetzt sie das nächste Borgen, geht er sofort. *Preis:* Der
+    Erste eines Rudels schlägt höchstens einen GCD länger ungemindert zu; ohne das Warten blieben die übrigen bis zu 90 s
+    ungemindert. Gemessen mit ihr (43 Mitschnitte bis 31.12.2026): 21 Einsätze, keiner auf
+    einen Gegner allein, drei auf zwei.
   - Beide gehen vor Schildansturm und Seelenschmerz; ist kein Begleiter draußen, geht der Ruf des nächsten Horns vor
     („Vorrang des Rufs“ unter B6, dort auch, was in der Gefahr vor ihm geht). B2 und
     B5 zählen einen Seedkin auf einem Borgen-Horn als Schutz (A524).
@@ -4904,8 +4914,8 @@ Werkzeugquelle, nur gelesen):
 - Abschlüsse nur Risen Fall und Calamity, Brutal Rage und Hawkish Talons nie; Shield Charge nur in Nahkampfreichweite.
   Stützt W2 und W3 unabhängig.
 - Die Affinität jeder Dressur als Tabelle von 50 Aktionen; daraus Dressur und Axt im Uhrzeigersinn in beide Richtungen
-  (Dressur zuerst oder als zweite). RSR setzt die Dressur, sobald irgendein Herz steht, ohne ihre Affinität; die steht
-  im Tooltip („Instinctual Affinity: Eldritch"). Umgesetzt unter „Kompass: Dressur und Axt im Uhrzeigersinn“.
+  (Dressur zuerst oder als zweite). RSR liest die Affinität aus dem Tooltip („Instinctual Affinity: Eldritch"), wählt die
+  Axt danach („Kompass: Dressur und Axt im Uhrzeigersinn“) und rechnet sie in den Plan der TP ein.
 - Anfreunden: ein Ziel als Begleiter erkannt über `BNpcBase` und Modell, freigeschaltet über
   `XBMManager.IsPetUnlocked`, laufender Versuch am Status „Interest Captured" (4626). Umgesetzt in A1 („Was gilt beim
   Anfreunden"); WrathComboʼs Weg über `Pet.AllowedPetMirage` heißt in der gebauten Lumina `Pet.Unknown8`.

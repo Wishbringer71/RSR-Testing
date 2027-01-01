@@ -1607,6 +1607,13 @@ public partial class BeastmasterRotation
 		setting.StatusNeed = [StatusID.SeedKinship, StatusID.SeedKinship_4647];
 		setting.TargetStatusProvide = [StatusID.SeedsSown];
 		setting.IsFriendly = false;
+
+		// It stands in for no other attack, costs no GCD, and weighs most against a boss alone (concept 01, "Bestienkönnen
+		// nach Borgen").
+		setting.CreateConfig = () => new ActionConfig()
+		{
+			AoeCount = 1,
+		};
 	}
 	static partial void ModifyQuellingWavePvE(ref ActionSetting setting)
 	{

@@ -46395,6 +46395,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 *Ebenfalls geprüft, ohne Befund:* K03a (Purify, Positional, Countdown, Landung, Abklinggruppe, Status 4342), K03b (Mindeststufe 0, Trankzahl, Perfect Balance), K03c (Karten, Phantom-Uhr, DoT-Wortlaute), K03h (befristete Werte der KI, Sperre), K01c, K01d, K21ac (durch A1749 bis A1758 erledigt); M11S Charybdis: Die Notfallheilung liest die Sperre während des Wirkens nicht und greift, sobald ein Mitglied in die kritische Klasse fällt.
 *Prüfgrad:* Mitschnitte, Modell mit Selbsttest, Compile.
 
+### A1766 · Beastmaster: Saatsäher geht ab einem Gegner (01.01.2027)
+
+*Frage:* Konzept 01 verlangt Saatsäher, sobald Borgen ihn freigibt; B2 und B5 rechnen ihn als Schutz. Fällt er auch gegen einen Gegner allein?
+*Befund:* Nein. `ModifySeedsowerPvE` setzte keine eigene Trefferzahl, also galt die allgemeine von drei Gegnern. *Gemessen* (43 Mitschnitte bis 31.12.2026, Aktion 44899): 21 Einsätze, davon auf 2 Gegner 3, auf 3 Gegner 8, auf 4 und mehr 10, auf einen keiner.
+*Wirkung im Kampf:* Gegen einen Boss allein fehlten −10 % Schaden über 60 von 90 s und das Gift (25 je Takt), obwohl RSR den Begleiter für diesen Schutz wählte.
+*Behoben:* `AoeCount` 1, wie bei Quelling Wave und Soul Crush. Wer die Zahl selbst gesetzt hat, behält seine. Ohne die Mindestzahl ginge er beim heranlaufenden Rudel schon auf den Ersten; deshalb wartet er, solange ein kämpfender Gegner außerhalb der 6 y ist, bis einer der Gegner einen GCD lang im Kreis geblieben ist (`SeedsowerReaches`, vorhandene Messung `DamageAreaSettled`), außer die Kinship endet.
+*Klasse:* Alle 1.268 Aktionen mit Einstellung oder Aufruf am Blatt `Action` geprüft (Flächenform, Wirkradius, Abklingzeit über 10 s, keine eigene Trefferzahl, Aufruf ohne `skipAoeCheck`): sonst nur Energy Siphon und Soul Scythe, die einen Einzelzielangriff ersetzen, und vier Aktionen auf die Gruppe oder den Boden.
+*Ebenfalls geprüft:* B7 (Abtreten vor dem Gift) deckt sich mit dem Konzept, auch ohne Ersatzhorn; R1 nennt die Ausnahme jetzt. Der Satz „RSR setzt die Dressur, sobald irgendein Herz steht“ war überholt: Die Axt folgt dem Kompass, der Plan der TP rechnet die Affinität ein.
+*Gegenthese:* Gegen einen Gegner ist er vergeudet, wenn gleich ein Rudel kommt? Er liegt 60 von 90 s; das Warten auf ein Rudel, dessen Kommen RSR nicht kennt, kostet sicher Schutz.
+*Prüfgrad:* Mitschnitte, Compile. Im Spiel nicht beobachtet.
+*Vorhersage:* Im ACT-Mitschnitt eines Kampfes gegen einen Boss allein, mit einem Seedkin auf einem Borgen-Horn, steht Aktion 44899 mit genau einem Ziel; fehlt sie dort, wirkt die Änderung nicht. Die Spur nennt die Zahl der Getroffenen nicht, deshalb kein Eintrag in `predictions/`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

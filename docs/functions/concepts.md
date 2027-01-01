@@ -24,6 +24,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [BeastmasterRotation.ModifyBrutalRagePvE(ref ActionSetting)](Rotations.Limited.Beastmaster.BeastmasterRotation.md#beastmasterrotation)
 - [BeastmasterRotation.ModifyCapturePvE(ref ActionSetting)](Rotations.Limited.Beastmaster.BeastmasterRotation.md#beastmasterrotation)
 - [BeastmasterRotation.ModifyHawkishTalonsPvE(ref ActionSetting)](Rotations.Limited.Beastmaster.BeastmasterRotation.md#beastmasterrotation)
+- [BeastmasterRotation.ModifySeedsowerPvE(ref ActionSetting)](Rotations.Limited.Beastmaster.BeastmasterRotation.md#beastmasterrotation)
 - [BeastmasterRotation.ModifyShieldChargePvE(ref ActionSetting)](Rotations.Limited.Beastmaster.BeastmasterRotation.md#beastmasterrotation)
 - [BeastmasterRotation.PotencyPerTP()](Rotations.Limited.Beastmaster.BeastmasterRotation.md#beastmasterrotation)
 - [BeastmasterRotation.ReleaseHurtsPartyFamiliar](Rotations.Limited.Beastmaster.BeastmasterRotation.md#beastmasterrotation)

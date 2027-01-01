@@ -141,7 +141,7 @@ public sealed partial class BST_Reborn
 			}
 		}
 
-		return danger && ((BeastskinReaches && BeastskinPvE.CanUse(out act)) || SeedsowerPvE.CanUse(out act));
+		return danger && ((BeastskinReaches && BeastskinPvE.CanUse(out act)) || (SeedsowerReaches && SeedsowerPvE.CanUse(out act)));
 	}
 
 	// C4 in danger: the first ready horn that keeps off a part of the damage, while none that heals or protects is ready or

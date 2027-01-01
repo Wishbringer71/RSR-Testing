@@ -734,7 +734,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	protected override bool GeneralAbility(IAction nextGCD, out IAction? act)
 	{
 		// The Beast Mode actions that protect (concept 01, "Bestienkönnen nach Borgen"): Beastskin once it meets a hit
-		// (A1232), and as soon as Borrow grants it Seedsower, which lowers the damage of the enemies it reaches and poisons
+		// (A1232), and Seedsower once the enemies are there, which lowers the damage of the enemies it reaches and poisons
 		// them. Seedsower stood last among the attacks and rarely found a slot; B2 and B5 count a Seedkin familiar on a
 		// Borrow horn as protection (A524).
 		if (InCombat)
@@ -744,7 +744,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 				return true;
 			}
 
-			if (SeedsowerPvE.CanUse(out act))
+			if (SeedsowerReaches && SeedsowerPvE.CanUse(out act))
 			{
 				return true;
 			}

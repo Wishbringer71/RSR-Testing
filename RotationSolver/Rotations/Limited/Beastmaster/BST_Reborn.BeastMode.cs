@@ -26,6 +26,31 @@ public sealed partial class BST_Reborn
 		}
 	}
 
+	// A1766: Seedsower reaches only who stands around you and lies 60 s of its 90 s recast, so while an enemy in the fight is
+	// still outside it waits until one has stayed inside for a GCD - a pack running at you is there by then, a ranged
+	// enemy that never comes holds nothing up - or until its kinship is about to go.
+	private bool SeedsowerReaches
+	{
+		get
+		{
+			if (KinshipGoesWithin(DataCenter.DefaultGCDTotal, StatusID.SeedKinship, StatusID.SeedKinship_4647))
+			{
+				return true;
+			}
+
+			var reach = SeedsowerPvE.Info.EffectRange;
+			foreach (var enemy in DataCenter.AllHostileTargets)
+			{
+				if (enemy is { IsDead: false } && enemy.IsEngaged() && enemy.DistanceToPlayer() > reach)
+				{
+					return DamageAreaSettled(SeedsowerPvE);
+				}
+			}
+
+			return true;
+		}
+	}
+
 	// Whether the kinship whose Beast Mode action waits is lost within `seconds`: it ends, or the next Borrow is due, which
 	// replaces it.
 	private bool KinshipGoesWithin(float seconds, params StatusID[] kinship)

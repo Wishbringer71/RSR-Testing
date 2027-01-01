@@ -296,7 +296,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | ModifyScaleskinPvE(ref ActionSetting) | Settings of the action ScaleskinPvE: sets ActionCheck, StatusNeed, StatusProvide, IsFriendly. | abgeleitet |
 | ModifyScouringAshPvE(ref ActionSetting) | Settings of the action ScouringAshPvE: sets ActionCheck, StatusNeed, IsFriendly, TargetType. | abgeleitet |
 | ModifySecondBattlehornPvE(ref ActionSetting) | Settings of the action SecondBattlehornPvE: sets ActionCheck, IsFriendly, TargetType. | abgeleitet |
-| ModifySeedsowerPvE(ref ActionSetting) | Settings of the action SeedsowerPvE: sets ActionCheck, StatusNeed, TargetStatusProvide, IsFriendly. | abgeleitet |
+| ModifySeedsowerPvE(ref ActionSetting) | Settings of the action SeedsowerPvE: sets ActionCheck, StatusNeed, TargetStatusProvide, IsFriendly, CreateConfig. | abgeleitet |
 | ModifyShieldChargePvE(ref ActionSetting) | Settings of the action ShieldChargePvE: sets SpecialType, HasOwnLeapBound, CanTarget, IsFriendly, CreateConfig. | abgeleitet |
 | ModifyShieldsplitterPvE(ref ActionSetting) | Settings of the action ShieldsplitterPvE: sets IsFriendly. | abgeleitet |
 | ModifySmashAxePvE(ref ActionSetting) | Settings of the action SmashAxePvE: sets IsFriendly. | abgeleitet |

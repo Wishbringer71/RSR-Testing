@@ -51,7 +51,7 @@
 {"k":"BST_Reborn.FollowStretchWithoutFamiliar(DateTime)","c":"580f8174fa11","t":"e5b5bb91606f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.ForgetEnmityNote(EnmityNote)","c":"d35879d0b4f6","s":"2026-12-31T18:00Z"}
 {"k":"BST_Reborn.FrozenTrickOwed","c":"da29249c2e9d","t":"558472551c2a","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
-{"k":"BST_Reborn.GeneralAbility(IAction, out IAction?)","c":"0d772a7c8d62","s":"2026-12-31T20:24Z"}
+{"k":"BST_Reborn.GeneralAbility(IAction, out IAction?)","c":"018e39c87684","s":"2027-01-01T06:45Z"}
 {"k":"BST_Reborn.GeneralGCD(out IAction?)","c":"398cbda1a5d0","s":"2026-12-31T20:24Z"}
 {"k":"BST_Reborn.GivesWayToHealer()","c":"1735c752a9ec","t":"244f8056257b","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BST_Reborn.HealerFamiliarHolds()","c":"d572bd6b5bd2","t":"669d2b741ddb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -91,7 +91,7 @@
 {"k":"BST_Reborn.PoisonBeforeGone","c":"0bb31b60b11a","t":"0b9738be4c36","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.PoisonForPotion","c":"383bf72abab4","t":"b461bb00a802","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.PotencyOf(ActionID)","c":"8745ed76e9f8","t":"faa6dae7b841","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BST_Reborn.ProtectBeforeTP(out IAction?)","c":"b719376f886c","t":"d1ded5c9e14e","w":"session-1747","s":"2027-01-01T04:22Z","v":[]}
+{"k":"BST_Reborn.ProtectBeforeTP(out IAction?)","c":"d6bc65be111f","t":"d1ded5c9e14e","w":"session-1766","s":"2027-01-01T06:46Z","v":[]}
 {"k":"BST_Reborn.PullTarget(IBattleChara, IBattleChara, bool, out IAction?)","c":"89674300e519","t":"e501c181005a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.PullWindowHeld(IBattleChara, IBattleChara, IBattleChara, bool)","c":"15bee9ce227b","t":"b88b16aaed12","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.Reach","c":"e122d0fe3f04","t":"5a3afe87d239","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -108,6 +108,7 @@
 {"k":"BST_Reborn.ScaleskinReaches","c":"12e9d72f6a17","t":"68c28b4a93e9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.Score(HornOption, HornOption, HornOption, BeastmasterPet[], int)","c":"7da90d290f97","x":"Rates a set of three horn options for comparison: how many heal or protect, last, fit, stay on their horn, interrupt, and their summed damage, HP and rank. A familiar that may fall in the fight does not count as healing or protecting.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BST_Reborn.SecondsToFallUnhealed(out float)","c":"b1c527f1efc9","t":"5544bbb96f18","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BST_Reborn.SeedsowerReaches","c":"3ade24b51fc5","t":"0dd4eca12bbc","w":"session-1766","s":"2027-01-01T06:45Z","v":[]}
 {"k":"BST_Reborn.SetHornsOnHornScreen()","c":"5a72a4ff4be4","x":"Assigns the familiars to the three horns on the Crucible's horn screen before a battle, one click per call, by the best plan for it. Holds back those reserved for the final fight and stops for the battle once the player changes the selection by hand.","w":"session-1749","s":"2027-01-01T04:35Z","v":[]}
 {"k":"BST_Reborn.ShieldChargeFree","c":"391855890a9b","t":"edab434b976c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.ShieldChargeWayFollows","c":"dc8b9eabb7d6","t":"754e1dc9319f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -457,7 +458,7 @@
 {"k":"BeastmasterRotation.ModifyScaleskinPvE(ref ActionSetting)","c":"ceb9eaf4193d","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.ModifyScouringAshPvE(ref ActionSetting)","c":"90c0cf27e146","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.ModifySecondBattlehornPvE(ref ActionSetting)","c":"2e1d17f27c98","s":"2026-12-31T18:00Z"}
-{"k":"BeastmasterRotation.ModifySeedsowerPvE(ref ActionSetting)","c":"a6c00ef1271e","s":"2026-12-31T18:00Z"}
+{"k":"BeastmasterRotation.ModifySeedsowerPvE(ref ActionSetting)","c":"6dfa20dbccb9","s":"2027-01-01T06:42Z"}
 {"k":"BeastmasterRotation.ModifyShieldChargePvE(ref ActionSetting)","c":"8659eef5397b","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.ModifyShieldsplitterPvE(ref ActionSetting)","c":"51ba4c3f848b","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.ModifySmashAxePvE(ref ActionSetting)","c":"003a20ea22b4","s":"2026-12-31T18:00Z"}
