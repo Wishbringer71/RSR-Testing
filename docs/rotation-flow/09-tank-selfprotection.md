@@ -1085,9 +1085,19 @@ gebraucht wird; feste Abstände gibt es dann nicht, sie schließen einander nur 
 *Aus:* Alles geht zu Beginn jedes Pulls, eines je Einwebeplatz; die große Minderung und Schutzwall schließen einander nur über ihren Status aus, die
 zweite folgt also, wenn die erste endet. Im Modell steht das als „ohne“ – mehr Tote in jedem Fall.
 
-Die Rückhaltung gilt nur, wenn allein der Pull die Abwehr geöffnet hat. Ein bekannter Tankbuster auf ihn oder den
-anderen Tank – Marker, Wirken aus der Tankbuster-Liste oder der gemessenen Tabelle –, eine Tankbuster-Vorhersage von
-BossModReborn oder sein Befehl öffnen sie ohne Rückhaltung. Das ungelistete Wirken eines
+Die Rückhaltung gilt nur, wenn allein der Pull die Abwehr geöffnet hat. Ein bekannter Tankbuster auf ihn
+– Marker, Wirken aus der Tankbuster-Liste oder der gemessenen Tabelle –, eine Tankbuster-Vorhersage von
+BossModReborn, die ihm gilt, oder sein Befehl heben sie auf (`TankbusterOnPlayerOpensDefence`).
+
+*Ein Tankbuster auf den anderen Tank* (A1780) hebt sie nur für Reflexion auf, denn nur sie mindert dessen Treffer. Alles übrige schützt allein ihn.
+- *Im Kampf:* Ein Nebentank hält zwei Adds, der Boss wirkt den Tankbuster auf den Haupttank. Schattenwacht, Schutzwall und Abtausch bleiben liegen, bis sein eigener Verlauf sie braucht oder sein eigener Tankbuster kommt.
+  Ohne die Trennung gingen sie in diesem Fenster hinaus und fehlten ihm 90 bis 120 s.
+- *Wem eine Vorhersage gilt,* beantwortet für alle Leser eine Stelle (`BMRTankbusterTakenOnPlayerIn`): wen sie nennt; nennt sie niemanden, dem Tank, außer die Lage zeigt auf den anderen Tank, und
+  einem Nicht-Tank nur ohne Tank in der Gruppe.
+- *Gegenposition:* Der Haupttank könnte sterben, und dann trägt der Nebentank alles – dann steigt sein gemessener Verlauf, und die Minderung geht. *Preis:* Nennt die Vorhersage niemanden und trifft sie ihn gegen die Lage,
+  trifft ihn dieser eine ohne große Minderung; danach gilt die Näherung in diesem Gebiet nicht mehr.
+
+Das ungelistete Wirken eines
 Gegners auf sein Ziel öffnet die Abwehr, hebt die Rückhaltung aber nicht auf: Es trifft jeden nicht unterbrechbaren
 Trash-Zauber im Pull, und mit dem ersten fiel die Rückhaltung weg (A395). Sein Preis: Wirkt ein Boss mit Adds an ihm (oder
 allein, wenn die Gegnerzahl auf 1 steht) einen Tankbuster, den weder Liste noch Tabelle noch Marker noch BossModReborn

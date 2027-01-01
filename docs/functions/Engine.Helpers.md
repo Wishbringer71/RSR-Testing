@@ -2116,7 +2116,6 @@ What the raise protection (Transcendent, status 418) is worth right now: which a
 | RaidwideHitsPlayer | Unless the prediction names whom it hits and leaves him out (A273). | 1× bestätigt |
 | ReachesEvenIfHeMoves(uint) | = \_survived.ContainsKey(actionId) && (!\_missedSince.TryGetValue(actionId, out var missed) \|\| OneLanding(DateTime.UtcNow, missed)) | abgeleitet |
 | Remaining | Seconds the protection has left; zero when the player does not carry it. | 1× bestätigt |
-| TankbusterHitsPlayer | True when BossModReborn's predicted tankbuster counts as one on the player ( DataCenter.BMRTankbusterOnPlayerIn): when it names its targets, or, where it names nobody, when he is a tank or the party has no tank. | beschrieben |
 
 ## ReflectionHelper
 

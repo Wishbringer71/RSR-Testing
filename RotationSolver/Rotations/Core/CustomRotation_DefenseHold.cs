@@ -548,12 +548,6 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether the single-target defence stands open by the tank's pull rule alone: no tankbuster or listed cast aimed
-	/// at a tank, no BossModReborn tankbuster, and no command of the player's.
-	/// </summary>
-	private static bool PullDefenseOnly => DataCenter.TankPullOnPlayer && !DataCenter.TankbusterOpensDefence;
-
-	/// <summary>
 	/// No healer alive, with "Without a living healer, spend your defence to stay alive longer" on: nothing restores what
 	/// the player loses, so neither the pull hold below nor the fixed spacing of the big mitigation and Rampart keeps
 	/// anything - a tool goes once it is back before the next tankbuster on him is due (BaseAction,
@@ -583,8 +577,14 @@ public partial class CustomRotation
 	/// action's own duration.</param>
 	/// <returns>True while it waits.</returns>
 	protected static bool BigMitigationHeldInPull(IBaseAction mitigation, float lasts = 0f)
+		=> HeldInPull(mitigation, lasts, DataCenter.TankbusterOnPlayerOpensDefence);
+
+	// tankbusterOpens: a tankbuster this mitigation helps against, or the player's command, opens the defence too, not the
+	// pull rule alone.
+	private static bool HeldInPull(IBaseAction mitigation, float lasts, bool tankbusterOpens)
 	{
-		if (!Service.Config.HoldBigTankMitigationInPull || !PullDefenseOnly || Player == null || DefenceSpentWithoutHealer)
+		if (!Service.Config.HoldBigTankMitigationInPull || !DataCenter.TankPullOnPlayer || tankbusterOpens || Player == null
+			|| DefenceSpentWithoutHealer)
 		{
 			return false;
 		}
@@ -594,11 +594,12 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The same hold for a debuff that lowers what the enemies deal, Reprisal. Asked in <c>CanUse</c>, not where a rotation
+	/// The same hold for a debuff that lowers what the enemies deal, Reprisal: a tankbuster on the other tank releases it
+	/// too, it weakens that hit. Asked in <c>CanUse</c>, not where a rotation
 	/// presses it, so that every rotation follows it.
 	/// </summary>
 	internal static bool EnemyDebuffHeldInPull(IBaseAction action)
-		=> OnlyLowersWhatEnemiesDeal(action) && BigMitigationHeldInPull(action);
+		=> OnlyLowersWhatEnemiesDeal(action) && HeldInPull(action, 0f, DataCenter.TankbusterOpensDefence);
 
 	/// <summary>
 	/// The tank's big mitigation - <paramref name="upgraded"/> once learned, else <paramref name="big"/> - and Rampart
@@ -644,13 +645,14 @@ public partial class CustomRotation
 	protected bool BigMitigationForTankbuster(IBaseAction big, StatusID bigStatus, IBaseAction upgraded, StatusID upgradedStatus, out IAction? act)
 	{
 		var (current, status) = upgraded.EnoughLevel ? (upgraded, upgradedStatus) : (big, bigStatus);
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(current.ID), true, null, status)
+		var predicted = DataCenter.BMRTankbusterTakenOnPlayerIn;
+		if (BMRShouldRefreshBefore(predicted, DefensiveValues.DurationOf(current.ID), true, null, status)
 			&& current.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(RampartPvE.ID), true, null, StatusID.Rampart)
+		if (BMRShouldRefreshBefore(predicted, DefensiveValues.DurationOf(RampartPvE.ID), true, null, StatusID.Rampart)
 			&& RampartTakesPredictedTankbuster(current, status)
 			&& RampartPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{

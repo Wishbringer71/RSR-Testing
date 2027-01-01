@@ -160,7 +160,7 @@ public sealed partial class DNC_Reborn : DancerRotation
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
 		if ((!BurstDefense || (BurstDefense && !InBurstStatus))
-			&& BMRShouldRefreshBefore(BMRTankbusterIn, ShieldSambaPvE)
+			&& BMRShouldRefreshBefore(DataCenter.BMRTankbusterTakenOnPlayerIn, ShieldSambaPvE)
 			&& ShieldSambaPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;

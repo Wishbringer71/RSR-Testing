@@ -61,7 +61,7 @@ internal static class RaiseProtection
 				return new("a BossModReborn raidwide", DataCenter.BMRNextRaidwideIn);
 			}
 
-			if (TankbusterHitsPlayer && DataCenter.BMRTankbusterOnPlayerIn is < float.MaxValue and var tankbuster && tankbuster <= remaining)
+			if (DataCenter.BMRTankbusterTakenOnPlayerIn is < float.MaxValue and var tankbuster && tankbuster <= remaining)
 			{
 				return new("a BossModReborn tankbuster", tankbuster);
 			}
@@ -90,8 +90,8 @@ internal static class RaiseProtection
 				return new("a BossModReborn raidwide", raidwide);
 			}
 
-			var tankbuster = DataCenter.BMRTankbusterOnPlayerIn;
-			if (TankbusterHitsPlayer && tankbuster > remaining && tankbuster <= remaining + tankbusterWindow)
+			var tankbuster = DataCenter.BMRTankbusterTakenOnPlayerIn;
+			if (tankbuster > remaining && tankbuster <= remaining + tankbusterWindow)
 			{
 				return new("a BossModReborn tankbuster", tankbuster);
 			}
@@ -170,15 +170,6 @@ internal static class RaiseProtection
 
 	// Unless the prediction names whom it hits and leaves him out (A273).
 	private static bool RaidwideHitsPlayer => DataCenter.BMRRaidwideHitsPlayer ?? true;
-
-	// As everywhere a BossModReborn tankbuster is read for the player (A220).
-	/// <summary>
-	/// True when BossModReborn's predicted tankbuster counts as one on the player (<see
-	/// cref="DataCenter.BMRTankbusterOnPlayerIn"/>): when it names its targets, or, where it names nobody, when he is a tank
-	/// or the party has no tank.
-	/// </summary>
-	private static bool TankbusterHitsPlayer => DataCenter.BMRTankbusterTargetsKnown
-		|| DataCenter.Role == JobRole.Tank || DataCenter.PartyTank == null;
 
 	// A cast of an enemy aimed at the player, or one whose shape reaches him, listed or not. A cast that ends while the
 	// protection lasts counts as landing within it, although its effect comes a moment after the bar: acted on, the

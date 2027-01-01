@@ -93,6 +93,16 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
+	/// Seconds until the next predicted tankbuster to take as one on the player; float.MaxValue without one. One that names its
+	/// targets counts where it names him. One that names nobody counts for a tank, unless the scene points to the other tank
+	/// (<see cref="UnnamedTankbusterIsForAnotherTank"/>, A1373), and for anyone else only when no tank is in the party (A220).
+	/// </summary>
+	internal static float BMRTankbusterTakenOnPlayerIn
+		=> BMRTankbusterTargetsKnown || (Role == JobRole.Tank ? !UnnamedTankbusterIsForAnotherTank : PartyTank == null)
+			? BMRTankbusterOnPlayerIn
+			: float.MaxValue;
+
+	/// <summary>
 	/// Seconds until the first predicted tankbuster that names this member; float.MaxValue when none does, also where
 	/// BossModReborn names nobody.
 	/// </summary>

@@ -581,8 +581,8 @@ Schadensausteiler:
    und nichts wartet; blieb er zwei Abstände lang aus, gilt der Kampf als weitergegangen. Mit zwei Abständen lebt er im
    Modell am längsten; Grenzen aus der Streuung der Abstände sind schlechter (Konzept 09, „Ohne Heiler: der Tank“,
    *Die Grenze von zwei Abständen*). Öffnet ein Tankbuster selbst die Abwehr – ein
-   bekannter auf ihn oder einen Tank (Marker, Liste, gemessene Tabelle), Vorhersage, sein Befehl
-   (`DataCenter.TankbusterOpensDefence`) –, gilt diese Prüfung nicht: Was dann geht, ist für diesen Treffer.
+   bekannter auf ihn (Marker, Liste, gemessene Tabelle), eine Vorhersage, die ihm gilt, sein Befehl
+   (`DataCenter.TankbusterOnPlayerOpensDefence`) –, gilt diese Prüfung nicht: Was dann geht, ist für diesen Treffer.
 
 Für den Tank kommen die große Minderung, Schutzwall und die Reserve des Tankbuster-Plans dazu (Konzept 09,
 „Ohne Heiler: der Tank“).

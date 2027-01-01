@@ -296,9 +296,9 @@ public partial class CustomRotation
 			UpdateTankbusterPlan();
 			IBaseAction.HoldDefenceOnSelf = HoldDefenceForTankbuster();
 
-			// No healer alive and no tankbuster opening the defence: a mitigation on the player waits only while it would
+			// No healer alive and no tankbuster on the player opening the defence: a mitigation on the player waits only while it would
 			// not be back before the next tankbuster on him is due (A361).
-			IBaseAction.KeepDefenceForTankbusterIn = DataCenter.UnhealedUnderAttack && !DataCenter.TankbusterOpensDefence
+			IBaseAction.KeepDefenceForTankbusterIn = DataCenter.UnhealedUnderAttack && !DataCenter.TankbusterOnPlayerOpensDefence
 				? TankbusterForecast.NextOnPlayerIn
 				: null;
 

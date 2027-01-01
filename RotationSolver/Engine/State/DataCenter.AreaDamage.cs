@@ -1228,15 +1228,12 @@ internal static partial class DataCenter
 			: null;
 
 	/// <summary>
-	/// Whether BossModReborn's imminent tankbuster reaches the player: whom it names where it names anybody
-	/// (<see cref="BMRTankbusterHitsPlayer"/>), otherwise for a tank unless the scene points to the other tank
-	/// (<see cref="UnnamedTankbusterIsForAnotherTank"/>, A1373), and for anyone else only when no tank is in the
-	/// party (A220). <see cref="BMRTankbusterImminent"/> alone says that a tankbuster comes, not whom it hits: the
+	/// Whether BossModReborn's imminent tankbuster reaches the player (<see cref="BMRTankbusterTakenOnPlayerIn"/>).
+	/// <see cref="BMRTankbusterImminent"/> alone says that a tankbuster comes, not whom it hits: the
 	/// emergency HP potion read it so and a White Mage at 60 % drank for a tankbuster on the tank (A284).
 	/// </summary>
 	internal static bool BMRTankbusterReachesPlayer
-		=> BMRTankbusterImminent && (BMRTankbusterHitsPlayer
-			?? (Role == JobRole.Tank ? !UnnamedTankbusterIsForAnotherTank : PartyTank == null));
+		=> BMRTankbusterImminent && BMRTankbusterTakenOnPlayerIn <= Service.Config.BMRTankbusterMitWindow;
 
 	/// <summary>
 	/// BMR predicts a tankbuster inside the user's single-target mitigation window, early enough for a press made now

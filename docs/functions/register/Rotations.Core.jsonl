@@ -73,8 +73,8 @@
 {"k":"CustomRotation.BMRVulnerableIn","c":"a48201f27d53","t":"b42661538ee5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.BarrierThatPaysForItself","c":"d866fddf5410","t":"effc71dc59b8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.BestBundle(List<PlanCandidate>, float, float, bool, bool, int, out float)","c":"ae6de515eb5a","t":"295c6503957a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.BigMitigationForTankbuster(IBaseAction, StatusID, IBaseAction, StatusID, out IAction?)","c":"9b26e0cd860c","t":"7420f70c7995","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.BigMitigationHeldInPull(IBaseAction, float)","c":"823e28e4e4b4","t":"e83c6f7ffb50","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.BigMitigationForTankbuster(IBaseAction, StatusID, IBaseAction, StatusID, out IAction?)","c":"05c886e0ca83","t":"7420f70c7995","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
+{"k":"CustomRotation.BigMitigationHeldInPull(IBaseAction, float)","c":"754e186ac3d6","t":"e83c6f7ffb50","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
 {"k":"CustomRotation.BitCount(int)","c":"32c5ccc8dbe0","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.BuffReturnsAfterDeath(IBaseAction)","c":"c75e4afe841a","t":"e287148d3f10","w":"session-1745","s":"2027-01-01T04:03Z","v":[]}
 {"k":"CustomRotation.BurstMedicineAheadOfAttacks(out IAction?)","c":"ccede3d58724","t":"6276f1dbf6af","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
@@ -142,7 +142,7 @@
 {"k":"CustomRotation.EmergencyHealAheadOfGcd(IAction, out IAction?)","c":"79cebf6132b8","t":"e2ceb723fd0f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EmergencyHealOverCast()","c":"3da892b864be","t":"117b9e9b32f0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EnemiesAttacking(IBattleChara)","c":"c37fa031b2a2","t":"3255ecb5fee5","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
-{"k":"CustomRotation.EnemyDebuffHeldInPull(IBaseAction)","c":"18d82543acec","t":"59f170387479","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.EnemyDebuffHeldInPull(IBaseAction)","c":"095998d957d0","t":"d43a76ef1811","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
 {"k":"CustomRotation.EnoughWeaveTime","c":"9d29ecfd1724","t":"3aa85add38e0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EventidePaysForHisHp(IBaseAction)","c":"53d6da303be2","t":"b35ac65070a2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.FallRisk(uint)","c":"be1f2ed4d49f","t":"ec41921bae4a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
@@ -205,6 +205,7 @@
 {"k":"CustomRotation.HealthSingleAbilityHot","c":"ebad93ae888e","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.HealthSingleSpell","c":"d434dc170da8","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.HealthSingleSpellHot","c":"ba9a722cdc4f","s":"2026-12-31T18:00Z"}
+{"k":"CustomRotation.HeldInPull(IBaseAction, float, bool)","c":"0bc396eaef23","t":"859e4c926f1e","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
 {"k":"CustomRotation.HelpTakesNeededMember(IBaseAction)","c":"5a1220ac4012","t":"f5eb4e7a5e35","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HelpTankbusterTarget(IBaseAction, out IAction?, Func<IBattleChara, bool>?, bool)","c":"9c5a5b55e703","t":"0ebc40959161","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HelpWinsTriage(IBattleChara)","c":"179e38dc4502","t":"356f473b2f15","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
@@ -240,7 +241,7 @@
 {"k":"CustomRotation.InRangeOfPet(float)","c":"e664adcc6a80","t":"3c81af9e7642","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.InSleepArea(IBattleChara, IBattleChara, float)","c":"fdfef76489b5","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.InterruptAbility(IAction, out IAction?)","c":"5ef77b7e3eff","t":"1e18615656f4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.Invoke(out IAction?)","c":"620566d2fa19","x":"Decides what goes next. In a countdown the countdown action; then a Limit Break when alone, a healer's emergency heal before it; then the GCD, with fallback and pull preparation. An ability replaces the GCD while it still fits before it; once the weave window is closed only an emergency heal or the mitigation in the last gap before a hit; without a GCD any ability goes. Resets the defence and target flags; an exception is logged and gives nothing.","w":"session-1754","s":"2027-01-01T05:04Z","v":[]}
+{"k":"CustomRotation.Invoke(out IAction?)","c":"4d57b054986f","x":"Decides what goes next. In a countdown the countdown action; then a Limit Break when alone, a healer's emergency heal before it; then the GCD, with fallback and pull preparation. An ability replaces the GCD while it still fits before it; once the weave window is closed only an emergency heal or the mitigation in the last gap before a hit; without a GCD any ability goes. Resets the defence and target flags; an exception is logged and gives nothing.","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
 {"k":"CustomRotation.InvokeServices()","c":"eb1c97da48bb","t":"ae8415e6eef5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Invulnerability","c":"a05d25f89eaa","t":"c32a78d7e6d1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.InvulnerabilityAgainstReportedDeath(out IAction?)","c":"5577ccdf3977","t":"6f90c5366ce1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
@@ -461,7 +462,6 @@
 {"k":"CustomRotation.ProvokeTurnsIt","c":"363d808c400c","t":"6b3338af5a53","w":"session-1775","s":"2027-01-01T07:35Z","v":[]}
 {"k":"CustomRotation.PruneStaleTankbusterPlan()","c":"8fcf7d9aa11c","t":"c1be82731d54","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PullDash(float, IBaseAction, IBaseAction, out IAction?)","c":"5d2cdacef39d","t":"8d548c78be44","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.PullDefenseOnly","c":"1a3727b334c1","t":"4833f145427b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PullGapCloser(float, IBaseAction, IBaseAction, out IAction?)","c":"bec8afd87971","t":"6e64d3711529","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PullPreparation(IAction?)","c":"7c08165875ba","t":"4d035bdf151f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PurifyForCommandedMove(out IAction?)","c":"347468c7697b","t":"f31ce055806c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}

@@ -23,7 +23,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   for enemies another player would otherwise pull off him; on another tank's enemy he takes whichever combo hits harder.
 - **Warrior: Equilibrium goes in the last seconds of Holmgang**, not only after it has run out. You leave Holmgang with about a quarter of your HP
   instead of 1.
-
+- **Off-tank with adds on you:** a tankbuster on the main tank no longer releases your own big mitigation, Rampart and Arm's Length. They wait
+  until your health needs them or a tankbuster comes at you. Reprisal still goes for the main tank.
 - **Arm's Length and Surecast answer a knockback two global cooldowns ahead.** A cast that would run past it waits, so the slot is free.
 
 ## Healing and cleansing

@@ -70,8 +70,8 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | AverageTTK | Returns the average time to kill in seconds over the hostile targets that have an estimate; positive infinity while none has one, as in the first seconds of a pull. | beschrieben |
 | BarrierThatPaysForItself | The job's barrier that refunds its cost once a hit has spent it, if it has one: The Blackest Night's Dark Arts. Null for every other tank; their barriers and mitigations are gone for the next tankbuster once pressed. | 1× bestätigt |
 | BestBundle(List\<PlanCandidate\>, float, float, bool, bool, int, out float) | The cheapest bundle that leaves less than the budget and whose members fit into the presses left, ties to the smaller one; -1 when none does. | 1× bestätigt |
-| BigMitigationForTankbuster(IBaseAction, StatusID, IBaseAction, StatusID, out IAction?) | The big mitigation, or Rampart while that one is spent, first on a tankbuster aimed at the player: one BossModReborn predicts, a marker on him or a listed cast at him. | 1× bestätigt |
-| BigMitigationHeldInPull(IBaseAction, float) | Whether a tank's mitigation waits in a pull: "Hold mitigation in a pull until your health needs it" is on, the defence stands open by the pull alone, and the player's health, at the rate measured net of every heal and mitigation, stays at … | 1× bestätigt |
+| BigMitigationForTankbuster(IBaseAction, StatusID, IBaseAction, StatusID, out IAction?) | The big mitigation, or Rampart while that one is spent, first on a tankbuster aimed at the player: one BossModReborn predicts, a marker on him or a listed cast at him. | beschrieben |
+| BigMitigationHeldInPull(IBaseAction, float) | Whether a tank's mitigation waits in a pull: "Hold mitigation in a pull until your health needs it" is on, the defence stands open by the pull alone, and the player's health, at the rate measured net of every heal and mitigation, stays at … | beschrieben |
 | BitCount(int) | = mask \< 0 ? int.MaxValue : System.Numerics.BitOperations.PopCount((uint)mask) | abgeleitet |
 | BMRActive | Whether BossModReborn has an active boss module loaded for the current encounter. | 1× bestätigt |
 | BMRDamageIn | Seconds until the next predicted damage event from BMR's active components. This is more precise than timeline data but has a shorter lookahead window. Returns float.MaxValue if no damage is predicted. | 1× bestätigt |
@@ -154,7 +154,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | EmergencyHealAheadOfGcd(IAction, out IAction?) | A heal ability ahead of a due GCD for a party member in the critical class (concept 07, "Die Notfallheilung zwischen zwei Zaubern"). | 1× bestätigt |
 | EmergencyHealOverCast() | The emergency heal ability the running attack spell is broken off for, or null: reported in this update, with a charge, and reaching the member on whom the hit is due. | 1× bestätigt |
 | EnemiesAttacking(IBattleChara) | How many enemies within the player's job range attack this member. | beschrieben |
-| EnemyDebuffHeldInPull(IBaseAction) | The same hold for a debuff that lowers what the enemies deal, Reprisal. Asked in CanUse, not where a rotation presses it, so that every rotation follows it. | 1× bestätigt |
+| EnemyDebuffHeldInPull(IBaseAction) | The same hold for a debuff that lowers what the enemies deal, Reprisal: a tankbuster on the other tank releases it too, it weakens that hit. Asked in CanUse, not where a rotation presses it, so that every rotation follows it. | beschrieben |
 | EnoughWeaveTime | Checks if there is enough remaining time in the current GCD to execute an off-global action without clipping. | 1× bestätigt |
 | EventidePaysForHisHp(IBaseAction) | Eventide's potency rises with the player's HP and takes all but one of them: both grow alike with his health, so at any health it pays as an attack where the rise over the enemies it strikes covers his maximum HP. | 1× bestätigt |
 | FallRisk(uint) | Hallowed Ground and Superbolide keep the hit off. | 1× bestätigt |
@@ -217,6 +217,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | HealthSingleSpell | = Service.Config.HealthSingleSpell | abgeleitet |
 | HealthSingleSpellHot | = Service.Config.HealthSingleSpellHot | abgeleitet |
 | HealWanted | Whether RSR wants a heal now, by ability or spell, on one member or on the party. | beschrieben |
+| HeldInPull(IBaseAction, float, bool) | tankbusterOpens: a tankbuster this mitigation helps against, or the player's command, opens the defence too, not the pull rule alone. | beschrieben |
 | HelpTakesNeededMember(IBaseAction) | Whether help, aimed at another member, takes away something the plan needs: the same button with no second charge (The Blackest Night, Heart of Corundum, Oblation on its last charge), the same recast group (Nascent Flash and … | 1× bestätigt |
 | HelpTankbusterTarget(IBaseAction, out IAction?, Func\<IBattleChara, bool\>?, bool) | help on another party member a tankbuster is aimed at - marker or targeted cast (DataCenter.IsTankbusterAimedAt) -, never on the player, whom his own defence and its options cover. | 1× bestätigt |
 | HelpWinsTriage(IBattleChara) | The triage for every help of a tank that takes a member what he needs himself - Nascent Flash, Heart of Corundum, Intervention (concept 09, "Die Triage: wer verzichtet, wenn beide es brauchen"): a healer in the critical class wins, as the … | 1× bestätigt |
@@ -452,7 +453,6 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | ProvokeTurnsIt | Concept 02, "Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt" (A1775): whether Provoke is what turns this enemy. | beschrieben |
 | PruneStaleTankbusterPlan() | Drops a plan whose cast's source is no longer the figure of its slot (A827), at the start of each pass. | 1× bestätigt |
 | PullDash(float, IBaseAction, IBaseAction, out IAction?) | The dash of PullGapCloser without its setting, for a rotation whose own opener option asks for it (concept 02, "Ansturm der Tanks im Kampf", A1295). | 1× bestätigt |
-| PullDefenseOnly | Whether the single-target defence stands open by the tank's pull rule alone: no tankbuster or listed cast aimed at a tank, no BossModReborn tankbuster, and no command of the player's. | 1× bestätigt |
 | PullGapCloser(float, IBaseAction, IBaseAction, out IAction?) | The melee's dash at the end of a countdown: in its last PullDashLead seconds, when the target - an enemy - stands beyond the range of reach, the job's opening weaponskill. | 1× bestätigt |
 | PullPreparation(IAction?) | Concept 03, "Den Kampf eröffnen", pull without a countdown (A924): out of combat, without a countdown, and with a GCD chosen against an enemy - the pull is due -, the rotation's own countdown path is asked as if the countdown ended now … | 1× bestätigt |
 | PurifyForCommandedMove(out IAction?) | Purify for the move the player asked for and Bind bars: a move command, or an action of his own waiting in the queue (concept 25, "PvP: Gemeinsame Aktionen", \*Purify\*, A1345). Not where Bind ends before Purify lets another action go. | 1× bestätigt |

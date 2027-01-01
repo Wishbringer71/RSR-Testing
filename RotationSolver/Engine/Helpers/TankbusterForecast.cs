@@ -643,9 +643,8 @@ internal static class TankbusterForecast
 	{
 		get
 		{
-			var predicted = DataCenter.BMRTankbusterOnPlayerIn;
-			if (Service.Config.UseBmrTimeline && predicted is > 0f and < float.MaxValue
-				&& (DataCenter.BMRTankbusterTargetsKnown || DataCenter.Role == JobRole.Tank || DataCenter.PartyTank == null))
+			var predicted = DataCenter.BMRTankbusterTakenOnPlayerIn;
+			if (Service.Config.UseBmrTimeline && predicted is > 0f and < float.MaxValue)
 			{
 				return predicted;
 			}

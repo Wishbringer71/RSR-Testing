@@ -329,15 +329,15 @@
  },
  "tank_pull_defense_model": {
   "functions": {
-   "CustomRotation.BigMitigationHeldInPull(IBaseAction, float)": "823e28e4e4b4",
-   "CustomRotation.EnemyDebuffHeldInPull(IBaseAction)": "18d82543acec",
+   "CustomRotation.BigMitigationHeldInPull(IBaseAction, float)": "754e186ac3d6",
+   "CustomRotation.EnemyDebuffHeldInPull(IBaseAction)": "095998d957d0",
    "CustomRotation.DefenceSpentWithoutHealer": "07b9004ec866",
    "CustomRotation.StaggeredBigMitigation(IBaseAction, IBaseAction, out IAction?)": "00b3219477f1",
-   "StateUpdater.ShouldAddDefenseSingle()": "a8494abdfe4c",
+   "StateUpdater.ShouldAddDefenseSingle()": "383c9ca90fe2",
    "ObjectHelper.GetHealthRatioIn(IBattleChara, float)": "a8858e30fca3"
   },
   "compared": "2027-01-01",
-  "found": "A1773: only the source of today's health changed, from the figure with the 1 % stand-in under Doom to the real share; the arithmetic the model mirrors is the same"
+  "found": "A1780: a tankbuster on the other tank no longer opens the player's own hold in a pull, and a prediction is asked for whom it is meant; the model has one tank, whose own tankbuster opens the hold as before, and ShouldAddDefenseSingle asks the same question through one member - the model stands"
  },
  "tankbuster_model": {
   "functions": {

@@ -360,13 +360,9 @@ internal static partial class StateUpdater
 			// no tank alive to eat it. That proxy alone opened a Summoner's Radiant Aegis for a
 			// tankbuster on a tank RSR did not count as one (a Duty Support tank with "Heal and raise
 			// Party NPCs" off is not a party member here) (A220).
-			if (DataCenter.BMRTankbusterImminent)
+			if (DataCenter.BMRTankbusterReachesPlayer)
 			{
-				var hitsMe = DataCenter.BMRTankbusterHitsPlayer;
-				if (hitsMe ?? DataCenter.PartyTank == null)
-				{
-					return true;
-				}
+				return true;
 			}
 		}
 

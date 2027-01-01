@@ -168,7 +168,7 @@ public sealed partial class BRD_Reborn : BardRotation
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
 		if ((!BurstDefense || (BurstDefense && !InBurstStatus))
-			&& BMRShouldRefreshBefore(BMRTankbusterIn, TroubadourPvE)
+			&& BMRShouldRefreshBefore(DataCenter.BMRTankbusterTakenOnPlayerIn, TroubadourPvE)
 			&& TroubadourPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;

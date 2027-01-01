@@ -14,7 +14,7 @@
 {"k":"BRD_Reborn.ComesByNextGcd(IBaseAction)","c":"a918dab75d5b","s":"2027-01-01T03:42Z"}
 {"k":"BRD_Reborn.CountDownAction(float)","c":"c51abd8b4cf9","t":"6de7a6ef02d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BRD_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"9097a6303572","s":"2026-12-31T20:24Z"}
-{"k":"BRD_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"6f031d7a0a35","s":"2026-12-31T20:24Z"}
+{"k":"BRD_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"6b3513fd7e9b","s":"2027-01-01T07:52Z"}
 {"k":"BRD_Reborn.DispelAbility(IAction, out IAction?)","c":"2b59ba2d1366","s":"2026-12-31T20:24Z"}
 {"k":"BRD_Reborn.DotGoesBeforeArea(out IAction?)","c":"86e6cdbd7af9","t":"0e357c3a393e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BRD_Reborn.DotsReadyForBurst","c":"07dd7d8b7315","t":"e9a8f774ac03","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}

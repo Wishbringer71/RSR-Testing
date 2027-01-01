@@ -743,6 +743,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [DataCenter.IsTankbusterAimedAt(IBattleChara)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.IsTankbusterVfxOn(ulong)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.PressReachesBeforeSnapshot(float)](Engine.State.DataCenter.md#datacenter)
+- [DataCenter.TankbusterOnPlayerOpensDefence](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.TankbusterReserve(IBattleChara)](Engine.State.DataCenter.md#datacenter)
 - [DRK\_Reborn.DefenseAreaAbility(IAction, out IAction?)](Rotations.Tank.DarkKnight.md#drk_reborn)
 - [DRK\_Reborn.HelpForTankbusterTarget(out IAction?)](Rotations.Tank.DarkKnight.md#drk_reborn)

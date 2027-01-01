@@ -220,7 +220,7 @@ public sealed partial class MCH_Reborn : MachinistRotation
 	{
 		if ((!MultiTact || (MultiTact && NumberOfAllHostilesInMaxRange > 1))
 			&& !HoldSingleDefenseForDamage(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
-			&& BMRShouldRefreshBefore(BMRTankbusterIn, TacticianPvE)
+			&& BMRShouldRefreshBefore(DataCenter.BMRTankbusterTakenOnPlayerIn, TacticianPvE)
 			&& TacticianPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;

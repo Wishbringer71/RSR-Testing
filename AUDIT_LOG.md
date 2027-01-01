@@ -46555,6 +46555,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt, weil der Heiler ihn füllt – dann liegt er über der Linie, und Äquilibrium geht nach seiner Schwelle; (2) Option falsch, sofort heilen sei besser – am Boden nimmt der nächste Treffer die Heilung wieder weg; (3) nichts ändert sich – ohne Holmgang.
 - *Prüfgrad:* Mitschnittmessung, Compile, gelesen; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1780 · Ein Tankbuster auf den anderen Tank hebt die eigene Rückhaltung im Pull nicht mehr auf (01.01.2027)
+
+- *Anlass:* Codefrage zu Konzept 09 (Hilfsagent, am Code nachgeprüft). `TankbusterOpensDefence` galt für einen Tankbuster auf irgendeinen Tank und für jede Vorhersage von BossModReborn, gleich wem sie gilt.
+- *Wirkung im Kampf:* Ein Nebentank hält Adds, der Boss wirkt den Tankbuster auf den Haupttank. In diesem Fenster gingen beim Nebentank große Minderung, Schutzwall, mittlere Minderung und Abtausch, ohne dass sein Verlauf sie brauchte; sie fehlten ihm 60 bis 120 s. Die Sperre „schützt nur dich, und der Treffer verfehlt dich“ griff nicht, weil im eigenen Pull Treffer auf ihm landen. Ohne Heiler fiel auf dieselbe Weise der Halt für seinen nächsten Tankbuster.
+- *Regel:* Was nur ihn schützt, fragt `TankbusterOnPlayerOpensDefence`; Reflexion mindert den Treffer des anderen Tanks und fragt weiter beide. `BigMitigationForTankbuster` las den Zeitpunkt ohne Ziel und liest jetzt den, der ihm gilt.
+- *Doppelung aufgelöst:* „Wem gilt die Vorhersage“ stand in fünf Fassungen (`BMRTankbusterReachesPlayer`, `NextOnPlayerIn`, `RaiseProtection`, `ShouldAddDefenseSingle`, gar nicht in Shield Samba, Tactician und Troubadour); eine Stelle beantwortet sie (`BMRTankbusterTakenOnPlayerIn`). Zwei der Fassungen kannten die Näherung aus A1373 nicht.
+- *Optionen:* (0) belassen: sein Pull verliert die Abklingzeiten; (A) auch Reflexion halten: der Haupttank verlöre 10 % Minderung; (B) gebaut.
+- *Falsifikation:* (1) kein Defekt, die Öffnung trägt die Hilfe für den anderen Tank – die Hilfe läuft über eigene Aktionen und die Öffnung, nicht über diese Freigabe; (2) Option falsch, wenn der Haupttank fällt – dann steigt der gemessene Verlauf des Nebentanks, und die Minderung geht; (3) nichts ändert sich – mit einem Tank in der Gruppe oder ohne eigenen Pull.
+- *Prüfgrad:* Compile, gelesen; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

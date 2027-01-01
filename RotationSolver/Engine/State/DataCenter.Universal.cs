@@ -413,7 +413,7 @@ internal static partial class DataCenter
 	/// <summary>
 	/// No healer is alive and an enemy attacks the player, with "Without a living healer, spend your defence to stay
 	/// alive longer" on: the single-target defence stands open for it (<c>StateUpdater.ShouldAddDefenseSingle</c>,
-	/// A361). Unless a tankbuster opens it as well (<see cref="TankbusterOpensDefence"/>), a mitigation on the player
+	/// A361). Unless a tankbuster on him opens it as well (<see cref="TankbusterOnPlayerOpensDefence"/>), a mitigation on the player
 	/// goes only once it is back before the next tankbuster on him (<see cref="TankbusterForecast.NextOnPlayerIn"/>).
 	/// </summary>
 	public static bool UnhealedUnderAttack { get; set; }
@@ -452,7 +452,8 @@ internal static partial class DataCenter
 	/// <summary>
 	/// A tankbuster, or the player, opens the single-target defence this frame: his command, a listed tankbuster cast
 	/// at him, BossModReborn's imminent one, or for a tank a known tankbuster aimed at either tank. What the defence
-	/// spends then is for that hit; the pull rule and an attack on an unhealed player are the other sources.
+	/// spends then is for that hit; the pull rule and an attack on an unhealed player are the other sources. Asked for what
+	/// helps whoever is hit, a debuff on the enemy.
 	/// </summary>
 	/// <remarks>
 	/// Known, not the unlisted reading "an enemy casting at the one it attacks" that also opens a tank's defence: that
@@ -463,6 +464,23 @@ internal static partial class DataCenter
 	internal static bool TankbusterOpensDefence =>
 		CommandStatus.HasFlag(AutoStatus.DefenseSingle) || IsHostileCastingTankBusterAtMe || BMRTankbusterImminent
 		|| (Role == JobRole.Tank && _knownTankbusterAtATank.Value);
+
+	private static readonly FrameCached<bool> _knownTankbusterAtPlayer = new(KnownTankbusterAtPlayer);
+
+	/// <summary>
+	/// True when a tankbuster is known to be aimed at the player: by marker, by a listed or measured cast, or by a
+	/// BossModReborn prediction that names him.
+	/// </summary>
+	private static bool KnownTankbusterAtPlayer() => Player.Object is { } player && IsTankbusterAimedAt(player);
+
+	/// <summary>
+	/// As <see cref="TankbusterOpensDefence"/>, for what protects the player alone: one on the other tank does not count. It
+	/// released the player's own big mitigation in his pull for a hit it does nothing about (concept 09, "Die Abwehr im
+	/// Pull", A1780).
+	/// </summary>
+	internal static bool TankbusterOnPlayerOpensDefence =>
+		CommandStatus.HasFlag(AutoStatus.DefenseSingle) || IsHostileCastingTankBusterAtMe || BMRTankbusterReachesPlayer
+		|| (Role == JobRole.Tank && _knownTankbusterAtPlayer.Value);
 
 	/// <summary>
 	/// Is someone alive who could raise, in the set the current raise settings draw targets from?

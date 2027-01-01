@@ -81,7 +81,8 @@
 {"k":"DataCenter.BMRTankbusterNamesOthers()","c":"df1ad2f07629","t":"1f60d00bc94c","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BMRTankbusterOnIn(IBattleChara)","c":"032b57977b3d","t":"0b5c277d4396","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BMRTankbusterOnPlayerIn","c":"3d05a8f4d298","t":"e76835ed9890","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
-{"k":"DataCenter.BMRTankbusterReachesPlayer","c":"ec6efafa1c81","t":"78e3065b2bae","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
+{"k":"DataCenter.BMRTankbusterReachesPlayer","c":"dd3f18407bcb","t":"853db7fda4a3","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
+{"k":"DataCenter.BMRTankbusterTakenOnPlayerIn","c":"422740af1fb5","t":"780c60ec7a0c","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
 {"k":"DataCenter.BMRTankbusterTargetsKnown","c":"1c5afb3c51b3","t":"45e329c1e8dd","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BaseClass()","c":"4fd166be044c","x":"True when the player is a starting class without a job stone, such as Gladiator or Arcanist. False without a player.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.BluRole","c":"f4741202640e","s":"2026-12-31T18:00Z"}
@@ -313,6 +314,7 @@
 {"k":"DataCenter.KnockbackIn","c":"356d4e1ffed5","t":"7984640b3887","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
 {"k":"DataCenter.KnockbackOutruns(float)","c":"caf52438dd1d","t":"bbd41d2f5878","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
 {"k":"DataCenter.KnownTankbusterAtATank()","c":"b89e4052e9d0","t":"026a97bc27f4","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.KnownTankbusterAtPlayer()","c":"a667d384ae2c","t":"4e9ffed22a73","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
 {"k":"DataCenter.LargeAreaCast(bool)","c":"2c28168d08fc","t":"ec1c878da2c6","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.LargeAreaToMitigate","c":"b18ac5cf5ffd","t":"261738c16c96","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.LargeShieldShare","c":"280960cc7eea","t":"168c9d04a5da","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -447,7 +449,8 @@
 {"k":"DataCenter.SylphManagementFinished()","c":"5414ce926169","x":"True when the unlock or quest with id 66049 is done on this character; false when the game state cannot be read.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.TakeHostileListAsk()","c":"937662ba286d","t":"a96c8dbc531e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.TankbusterMarkerKey(string)","c":"139c6103a5b0","t":"904295d868d4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.TankbusterOpensDefence","c":"8cebfa45c05d","t":"2f538614a81c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"DataCenter.TankbusterOnPlayerOpensDefence","c":"236d2db4510c","t":"a456a1ecf079","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
+{"k":"DataCenter.TankbusterOpensDefence","c":"8cebfa45c05d","t":"34c2df0dc304","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
 {"k":"DataCenter.TankbusterReserve(IBattleChara)","c":"4eac1ed05e39","t":"54bfd5a86f74","w":"session-1778","s":"2027-01-01T07:44Z","v":[]}
 {"k":"DataCenter.TargetFreelyEnabled","c":"7370de1570fa","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.TargetingType","c":"4fafc9fc0fd8","x":"Returns how the target is chosen now: a set override first, then lowest HP for a Beastmaster or Blue Mage without a tank or healer, else the chosen entry of the player's list. An empty list is filled with defaults and saved.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
