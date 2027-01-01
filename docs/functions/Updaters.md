@@ -324,7 +324,7 @@ Works out each cycle what RSR should do next beside damage - heal, defend, raise
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AnnouncedAreaCastIsUpForHealing() | Returns whether an area cast that reaches the party is announced, with its measured share recorded on the way; false with the heal-ahead option off. | beschrieben |
-| AntiKnockbackReason() | The way that calls for the anti-knockback actions now, in words; null for none. | 1× bestätigt |
+| AntiKnockbackReason() | The way that calls for the anti-knockback actions now, in words; null for none. | beschrieben |
 | AnyBelowNotCarried(float, bool) | Whether some member below the area threshold is not left to his heal over time: the area heal is for him. | 1× bestätigt |
 | AnyOtherPartyTankWithStance() | True when a living party tank other than the player has his tank stance on. | beschrieben |
 | AnyPartyTankSprinting() | True when any tank of the party, the player included, has Sprint. | beschrieben |

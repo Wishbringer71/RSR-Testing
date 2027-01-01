@@ -1417,31 +1417,6 @@ internal static partial class DataCenter
 		return MathF.Sqrt((dx * dx) + (dz * dz));
 	}
 
-	/// <summary>
-	/// True while an enemy, untargetable helpers included, casts a listed knockback that can reach the player; stores
-	/// that caster and action in KnockbackReachingPlayer, or null when there is none.
-	/// </summary>
-	private static bool IsAnyHostileCastingKnockback()
-	{
-		// Over the helpers too (A303): a listed knockback resolved by an untargetable helper is the knockback
-		// "Automatically use Anti-Knockback role actions" promises to answer from the list. Only one that reaches the
-		// player (A701, concept 13): the knockback is an effect on whom the action hits; Ground and Pound in a line he
-		// did not stand in took Surecast for 120 s.
-		KnockbackReachingPlayer = null;
-		var targets = AreaCasters;
-		for (var i = 0; i < targets.Count; i++)
-		{
-			var h = targets[i];
-			if (IsHostileCastingKnockback(h) && TryGetCastAction(h, out var act) && AreaCastCanReachPlayer(h, act))
-			{
-				KnockbackReachingPlayer = (h, act);
-				return true;
-			}
-		}
-
-		return false;
-	}
-
 	// Fields only this part reads; they read no other static at start, so no order binds them to another file (concept 24).
 	// How much health one of our own healing actions restores to one target, in points, per action id.
 	// Healing is an absolute figure just like damage, so it is stored as points; a caller compares it

@@ -866,7 +866,6 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [DataCenter.CastCannotBeLeft(IBattleChara, float)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.CastDirection(IBattleChara)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.InUnrestrictedParty](Engine.State.DataCenter.md#datacenter)
-- [DataCenter.IsAnyHostileCastingKnockback()](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.IsAreaCastInWindow(IBattleChara, Func\<Action, bool\>)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.IsCastingAreaVfx()](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.LargeAreaToMitigate](Engine.State.DataCenter.md#datacenter)
@@ -979,7 +978,9 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 [18-settings-player-or-automatic.md](../rotation-flow/18-settings-player-or-automatic.md)
 
 - [Configs.Migrate(Configs)](Configuration.md#configs)
+- [CustomRotation.AntiKnockbackReady](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.LucidRefillsFrom(uint)](Rotations.Core.CustomRotation.md#customrotation)
+- [DataCenter.KnockbackOutruns(float)](Engine.State.DataCenter.md#datacenter)
 - [ImGuiHelper.ExecuteHotKeysPopupAt(bool, string, string, bool, (Action action, VirtualKey\[\] keys)\[\])](UI.md#imguihelper)
 - [MainWindow.DrawRotationReset(IRotationConfig, string, in M3RowInfo)](UI.MainWindow.MainWindow.md#mainwindow)
 - [NoFallDamageUpdater.Update()](Updaters.md#nofalldamageupdater)

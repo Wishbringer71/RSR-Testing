@@ -582,13 +582,12 @@ internal static partial class StateUpdater
 		if (DataCenter.InCombat && Service.Config.UseKnockback && DataCenter.AreHostilesCastingKnockback)
 		{
 			return DataCenter.KnockbackReachingPlayer is { } cast
-				? $"{cast.Action.Name.ToString()} #{cast.Action.RowId} by {cast.Caster.Name.TextValue} reaches you, listed knockback"
+				? $"{cast.Action.Name.ToString()} #{cast.Action.RowId} by {cast.Caster.Name.TextValue} reaches you, listed knockback, lands in {DataCenter.KnockbackIn:F1} s"
 				: "a listed knockback reaches you";
 		}
 
 		if (DataCenter.InCombat && Service.Config.UseBmrTimeline
-			&& DataCenter.BMRNextKnockbackIn <= Service.Config.BMRKnockbackWindow
-			&& DataCenter.PressReachesBeforeSnapshot(DataCenter.BMRNextKnockbackIn))
+			&& DataCenter.KnockbackCallsNow(DataCenter.BMRNextKnockbackIn, Service.Config.BMRKnockbackWindow))
 		{
 			return $"BossMod's timeline: a knockback in {DataCenter.BMRNextKnockbackIn:F1} s ({DataCenter.BMRActiveModuleName ?? "no module"}), whom it hits unnamed";
 		}

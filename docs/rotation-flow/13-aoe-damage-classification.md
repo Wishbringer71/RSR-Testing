@@ -764,7 +764,7 @@ keinen Innenradius nennt, ein auf ein Ziel gewirkter Zauber nur, wenn er auf ihn
   Surecast beim nächsten Mal aus, auch wenn er darin steht: schlechter als (b). (d) ohne Modul nichts (Regel
   „BossModReborn", `code.md`).
 - *Fenster:* Ein gelisteter Rückstoß öffnet die Flagge ab zwei GCDs vor dem Treffer, bis ein Druck nicht mehr vor ihm
-  ankommt (`DataCenter.PressReachesBeforeSnapshot`), bei einem Wirken unter zwei GCDs von Beginn an. Der Vorfilter der
+  ankommt (`DataCenter.PressReachesBeforeSnapshot`), bei einem Wirken unter zwei GCDs von Beginn an; früher, wenn der nächste eigene Zauber erst nach dem letzten möglichen Druck endete (Konzept 18, Vorlaufzeiten der BossModReborn-Zeitleiste). Der Vorfilter der
   Flächen, der einen GCD vor dem Treffer schließt, ist hier zu eng: Wer einen Zauber wirkt, dessen Wirkzeit den GCD
   füllt, hat darin keinen Einschiebeplatz, und Surecast ist gerade die Aktion der Zauberer. Ein längeres Fenster kostet
   nichts: Surecast und Arm's Length wirken 6 s, jede Rolle hat nur eine davon, und gedrückt ist gedrückt.

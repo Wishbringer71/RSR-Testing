@@ -19,5 +19,12 @@
   "kind": "each",
   "situation": "on the area list but hit tanks alone",
   "match": "^(?!.*\\(not a tank\\)).*tankbuster series: "
+ },
+ {
+  "id": "listed-knockback-answered-in-time",
+  "archive": "A1720",
+  "kind": "each",
+  "situation": "anti-knockback: .*listed knockback, lands in",
+  "match": "lands in [0-5][.,]\\d s"
  }
 ]

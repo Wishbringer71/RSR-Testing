@@ -6275,6 +6275,16 @@
    "status": "exception",
    "loop": "A1719",
    "reason": "identity: the sheet row of the plain enemy auto-attack; its reach is read from the sheet"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Knockback.cs",
+   "code": "if (_listedKnockback.Value is not { } cast || !KnockbackCallsNow(cast.Left, GCDTime(2)))",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1720",
+   "reason": "Two GCDs: one may already be taken by a spell that fills it, the next has a slot. The answer lasts 6 s and is pressed once, so a longer window costs nothing."
   }
  ]
 }

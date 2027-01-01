@@ -22,6 +22,7 @@
 {"k":"CustomRotation.AnnouncedTankbusterOnMeWithin(float)","c":"4396ef2802d5","t":"cf092a53d3a9","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"CustomRotation.AntiKnockback(JobRole, IAction, out IAction?)","c":"6f6d87d96882","x":"Protects against a knockback: the job's own AntiKnockbackAbility first, then Arm's Length for tanks, melee and physical ranged or Surecast for healers and casters. Left out are a tank under Inner Strength, a Ninja in a mudra, and a melee job that gates its own answer, because retrying it here would undo that gate.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"CustomRotation.AntiKnockbackAbility(IAction, out IAction?)","c":"a8c4332c9df3","t":"e777a1c650cd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.AntiKnockbackReady","c":"724bb757222e","t":"d41cf951d7db","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
 {"k":"CustomRotation.AnyAwakeAttacker()","c":"ac58ba1bd16b","t":"b6fdba6a8968","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AnyOtherLivingRaiser()","c":"8361dbe9ae18","t":"c9abf7e3d99c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AnyTriggerInEffect(IBaseAction[], bool)","c":"44df731b02be","t":"85aa53185f83","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}

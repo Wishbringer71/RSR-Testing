@@ -425,8 +425,10 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
   für Tankbuster und Rückstoß und 5 s für Flächen decken beides, solange die Restwirkzeit darunter liegt. Eine
   Wiederbelebung ohne Swiftcast mit längerer Wirkzeit deckt kein Vorlauf, ebenso wenig Rainbow Drip (4 s), Creature Motif und Slipstream (je 3 s) vor
   einem Rückstoß: Beginnt einer davon kurz vor dem Vorlauf, kommt Surecast zu spät, und der Magier wird gestoßen. *Regel:* Der Vorlauf für den
-  Rückstoß ist mindestens die Restwirkzeit des laufenden Zaubers samt Ausführungssperre; ein Zauber, der über den letzten möglichen Druck
-  hinausliefe, beginnt nicht, bevor Surecast liegt. Eine Untergrenze aus dem GCD änderte nur einen Wert, den er selbst unter einen GCD setzt – gegen den Text
+  Rückstoß reicht mindestens bis zum Ende des nächsten Zaubers: Endete dieser erst nach dem letzten möglichen Druck, geht Surecast vor ihm, frühestens so, dass
+  seine Wirkdauer (6 s) den Rückstoß noch deckt. Ein solcher Zauber beginnt nicht, bevor Surecast liegt, solange Surecast bereit ist; fehlt es oder liegt es schon, hält
+  nichts den Zauber. Das Warten ist durch den Rückstoß selbst begrenzt, und ein Sofortzauber geht weiter. Gleich für BossModReborns Zeitleiste und einen gelisteten Cast
+  (`DataCenter.KnockbackOutruns`). Eine Untergrenze aus dem GCD änderte nur einen Wert, den er selbst unter einen GCD setzt – gegen den Text
   der Einstellung, die ihm die Wahl gibt. Die Ungenauigkeit der Vorhersage von BossModReborn ist nicht gemessen; sie
   wäre der eigentliche Grund für einen Spielraum. Nicht geändert.
 

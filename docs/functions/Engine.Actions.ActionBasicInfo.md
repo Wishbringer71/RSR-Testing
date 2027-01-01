@@ -71,7 +71,7 @@ The action info for the Lumina.Excel.Sheets.Action. (1× bestätigt)
 | Level | Gets the level required to use the action. | 1× bestätigt |
 | MPNeed | Gets the MP required to use the action. | 1× bestätigt |
 | NeededStatusMargin | How long a status the action needs has to last from now: until the action goes off and its cast ends. | 1× bestätigt |
-| NeedsCasting(bool) | True when the action has a cast time that must not start now: movement, a knockback, BossMod's limits, a danger or an acceleration penalty stand against it. False for instant actions, under Swiftcast-type statuses and without a player. | beschrieben |
+| NeedsCasting(bool) | True when the action has a cast time that must not start now: movement, a running knockback, BossMod's limits, a GCD spell that would outrun the last press against a coming knockback, a danger or an acceleration penalty stand against it. | beschrieben |
 | NeedsInstantCast | Whether the action needs one of the statuses that take its cast time away (Verraise): with it there is no cast to outlast, and Swiftcast's 10 s would never cover the 10 s cast (concept 11, A1630). | 1× bestätigt |
 | NeedToFaceTarget | Gets a value indicating whether the player must be facing the target to use this action. | 1× bestätigt |
 | NoCastFitsNow() | True when even the rotation's shortest cast cannot start: it exceeds BossMod's cast limit, would run when a status that damages every action lands, the player walks under the movement lock into danger, an avoidable hit lands before its … | beschrieben |

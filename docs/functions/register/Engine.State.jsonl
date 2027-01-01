@@ -136,6 +136,7 @@
 {"k":"DataCenter.FanAngle(string)","c":"edc0bf81fdf1","t":"0642222b8272","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.FindAreaDefenseOpenFor()","c":"8be91d69b199","t":"1c76137640e9","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.FindAreaHitOnPlayer(bool)","c":"eafb02652741","t":"b31d152883aa","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.FindListedKnockback()","c":"f4c5627634b4","t":"73464c5cdd4b","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
 {"k":"DataCenter.FindMarkerBoss()","c":"e3b83638f34f","t":"051d0c4c318b","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.FindPackForAreaAttacks()","c":"475391b9ce91","t":"c9bc8533eb21","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.FindSingleDefenseOpenFor()","c":"85944821a51b","t":"a554998a3629","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
@@ -179,7 +180,7 @@
 {"k":"DataCenter.IsAnyHostileCastingArea()","c":"c08f49951c87","t":"8f46d81f9a6a","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.IsAnyHostileCastingAreaForMyDefense()","c":"e4af0976eaf2","t":"ea00f2b6f638","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.IsAnyHostileCastingAtPlayer(ulong)","c":"6ff6550349d4","t":"db6b4b112336","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.IsAnyHostileCastingKnockback()","c":"aebd85deb304","t":"697faa702eb0","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.IsAnyHostileCastingKnockback()","c":"ae6f605e23e0","t":"9a38526777e3","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
 {"k":"DataCenter.IsAnyHostileCastingListedTankBusterAtMe()","c":"a77e92ad3c68","t":"356f22058b3d","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.IsAnyHostileCastingTank()","c":"20e5d2fca371","t":"e037b862cf16","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.IsAreaCastEnemy(IBattleChara)","c":"cf853ac8355c","t":"ea6f5b3c303c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -297,6 +298,9 @@
 {"k":"DataCenter.JobCleanses","c":"825620875038","t":"7ccb017b3969","w":"session-2026-12-31","s":"2026-12-31T19:15Z","v":[]}
 {"k":"DataCenter.JobRange","c":"8ac7e8726d50","x":"Returns the range in yalms at which the job fights: 3 for tanks and melee, 5 in PvP, and 25 for everyone else or without a player.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.KeptChannelRunning","c":"0c0e4cec1ee0","t":"b6b0438956af","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"DataCenter.KnockbackCallsNow(float, float)","c":"acaad6fdb45a","t":"0109f3b3e6dd","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
+{"k":"DataCenter.KnockbackIn","c":"356d4e1ffed5","t":"7984640b3887","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
+{"k":"DataCenter.KnockbackOutruns(float)","c":"caf52438dd1d","t":"bbd41d2f5878","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
 {"k":"DataCenter.KnownTankbusterAtATank()","c":"b89e4052e9d0","t":"026a97bc27f4","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.LargeAreaCast(bool)","c":"2c28168d08fc","t":"ec1c878da2c6","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.LargeAreaToMitigate","c":"b18ac5cf5ffd","t":"261738c16c96","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

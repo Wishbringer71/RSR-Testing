@@ -45931,6 +45931,17 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Antithese:* „Dann ist die gewählte Verzögerung fast nie mehr sichtbar.“ Sie bleibt, solange der Gegner läuft; mehr gibt ihr Zweck (weniger mechanisch aussehen) nicht her, ohne ein Mitglied zu kosten.
 - *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1720 · Surecast und Arm's Length ab zwei GCDs vor dem Rückstoß, und kein Zauber über den letzten möglichen Druck hinaus (01.01.2027)
+
+- *Umfang:* Schritt 3, TODO-Zeile „Rückstoß“. Leser der Flagge: Dispatch und die Regeln an gehaltenen Kanälen; der Wirkbeginn jedes Zaubers (`NeedsCasting`).
+- *Im Kampf:* Das Fenster für Flächen schließt einen GCD vor dem Treffer. Wer 2,5-s-Zauber spielt, hat darin keinen Einschub; Surecast blieb aus, und er wurde gestoßen, obwohl Surecast bereit war. Jetzt zählt ein gelisteter Rückstoß ab zwei GCDs bis zum letzten Druck, der noch ankommt. Ein Zauber, der danach endete (Wiederbelebung 8 s, Rainbow Drip 4 s), beginnt erst, wenn Surecast liegt.
+- *Beim Bauen gefunden:* Ein gehaltener Zauber ist nicht mehr der nächste GCD; läse die Flagge nur dessen Wirkzeit, wartete er, ohne dass Surecast gerufen würde. Die Haltung selbst ruft es deshalb (`_castHeldUntil`).
+- *Antithese:* „Surecast ist danach 120 s weg.“ Es fällt für denselben Rückstoß, nur früher; die Wirkdauer von 6 s begrenzt, wie früh. „Ein gehaltener Heilzauber lässt jemanden sterben“: höchstens bis zum nächsten Druck, rund 0,6 s; begänne er, risse der Rückstoß ihn ab.
+- *Form:* Suche, Fenster und Haltung stehen zusammen in `DataCenter.Knockback.cs`; gelisteter Cast und Zeitleiste nutzen dieselbe Prüfung.
+- *Spurzeile:* „anti-knockback: … lands in X s“.
+- *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
+- *Vorhersage:* `listed-knockback-answered-in-time`.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

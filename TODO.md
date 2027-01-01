@@ -41,7 +41,6 @@ Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README
 ### Im Konzept entschieden, im Code zu bauen · N, R
 Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
 - *Flächenabwehr:* gezielte Treffer auf zwei oder mehr Mitglieder im selben GCD öffnen sie; die Flagge bleibt im letzten GCD offen, wenn kein Webplatz war. Konzept 13.
-- *Rückstoß:* Surecast und Arm's Length ab zwei GCDs vor dem Treffer bis zum letzten möglichen Druck; Vorlauf mindestens die Restwirkzeit des laufenden Zaubers. Konzept 13, 18.
 - *Form der Fläche:* Kreuz als zwei Rechtecke, Ansturm als Rechteck zum Ziel des Wirkens. Konzept 13.
 - *Gelernte Werte:* Folgetreffer anderen Namens nach leerer Landung, „ungelistet und unausweichlich“ nach einem Fehltreffer, offene Welt über der Stufe des
   Wirkenden, Serie mit Tankwechsel oder Tod des Wirkenden, „sauber“ ohne Block und Parade, jüngste bestätigende Version statt Summe. Konzept 13.

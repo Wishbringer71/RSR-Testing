@@ -159,7 +159,7 @@
 {"k":"RotationUpdater.UpdateRotationFrame()","c":"b47e460b1806","x":"Lets the current job rotation work out its frame; nothing without a player or rotation.","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"StateUpdater","c":"b7fd4d90909b","x":"Works out each cycle what RSR should do next beside damage - heal, defend, raise, cleanse, interrupt, provoke, sprint - and writes it as flags to DataCenter.AutoStatus and CommandStatus.","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"StateUpdater.AnnouncedAreaCastIsUpForHealing()","c":"bfb84f917472","t":"843bc069e1b6","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
-{"k":"StateUpdater.AntiKnockbackReason()","c":"d15fa11c1636","t":"8d65910ce940","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"StateUpdater.AntiKnockbackReason()","c":"a047634097aa","t":"8d65910ce940","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
 {"k":"StateUpdater.AnyBelowNotCarried(float, bool)","c":"ca6f29976374","t":"51c9126b8abc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"StateUpdater.AnyOtherPartyTankWithStance()","c":"6cf3675c1752","x":"True when a living party tank other than the player has his tank stance on.","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"StateUpdater.AnyPartyTankSprinting()","c":"383881ff50d3","x":"True when any tank of the party, the player included, has Sprint.","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
