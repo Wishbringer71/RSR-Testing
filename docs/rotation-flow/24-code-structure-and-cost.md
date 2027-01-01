@@ -417,6 +417,10 @@ abgewandtem Blick. Der Rand und die umgekehrten Blicke gelten damit für beide g
 den Spieler im einen Fall sicher und im anderen in den Blick. Die Suche nach der breitesten Lücke bleibt getrennt: einmal über die
 volle Runde, einmal in einem Ausschnitt.
 
+**Was der Spieler im Crucible hält, liest eine Stelle** (A1817). Die Instanz mit dem Inventar des Bretts holt
+`BeastmasterRotation.CrucibleInventory`, ihre Gegenstände und Plätze `ReadInventory`. Laden, Schatz, Weg, Horn der Rückkehr und die
+Gegenstandsregel fragen dort; außerhalb eines Bretts antwortet sie mit nichts.
+
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt, für
 diesen einen Aufruf. Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das schwächste

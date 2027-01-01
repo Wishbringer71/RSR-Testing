@@ -136,21 +136,7 @@ public partial class BeastmasterRotation
 	private static unsafe void ReadHoldings(out List<ushort> heldItems, out int itemSlots, out List<CrucibleGear> owned, out int gearSlots,
 		out uint board)
 	{
-		heldItems = [];
-		itemSlots = 0;
-		var director = EventFramework.Instance() is var framework && framework != null ? framework->GetInstanceContentDirector() : null;
-		if (director != null && director->InstanceContentType == InstanceContentType.CrucibleOfTheUnbroken)
-		{
-			var crucible = (InstanceContentCrucibleOfTheUnbroken*)director;
-			itemSlots = crucible->Inventory.Length;
-			for (var i = 0; i < itemSlots; i++)
-			{
-				if (crucible->Inventory[i].ItemId != 0)
-				{
-					heldItems.Add(crucible->Inventory[i].ItemId);
-				}
-			}
-		}
+		ReadInventory(out heldItems, out itemSlots);
 
 		var gear = CrucibleGearTable;
 		owned = [];

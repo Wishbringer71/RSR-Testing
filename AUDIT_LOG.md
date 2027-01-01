@@ -46883,6 +46883,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Gegenthese:* „Auch die Lückensuche ist eine“: Eine läuft über die Naht der Runde, die andere endet an den Rändern ihres Ausschnitts; eine gemeinsame Fassung bräuchte beide Fälle und wäre länger als jede.
 - *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
 
+### A1817 · Crucible: das Inventar des Bretts liest eine Stelle (01.01.2027)
+
+- *Befund:* `CrucibleInventory` stand seit dem Ladenumbau neben sechs weiteren Kopien desselben Zugriffs auf die Instanz; Laden und Schatz lasen daraus mit derselben Schleife Gegenstände und Plätze.
+- *Behoben:* alle sechs rufen `CrucibleInventory`; `ReadInventory` liest Gegenstände und Plätze.
+- *Wirkung im Kampf:* keine.
+- *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -149,15 +149,12 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		var director = EventFramework.Instance() is var framework && framework != null
-			? framework->GetInstanceContentDirector()
-			: null;
-		if (director == null || director->InstanceContentType != InstanceContentType.CrucibleOfTheUnbroken)
+		var crucible = CrucibleInventory();
+		if (crucible == null)
 		{
 			return;
 		}
 
-		var crucible = (InstanceContentCrucibleOfTheUnbroken*)director;
 		if (_reviveTried.Slot >= 0)
 		{
 			if (crucible->Inventory[_reviveTried.Slot].ItemId != _reviveTried.Item)

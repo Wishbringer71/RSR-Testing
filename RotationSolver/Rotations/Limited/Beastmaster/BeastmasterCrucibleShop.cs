@@ -897,6 +897,27 @@ public partial class BeastmasterRotation
 			: null;
 	}
 
+	/// <summary>The items in the board's inventory and its slots; none off a board.</summary>
+	private static unsafe void ReadInventory(out List<ushort> heldItems, out int slots)
+	{
+		heldItems = [];
+		slots = 0;
+		var crucible = CrucibleInventory();
+		if (crucible == null)
+		{
+			return;
+		}
+
+		slots = crucible->Inventory.Length;
+		for (var i = 0; i < slots; i++)
+		{
+			if (crucible->Inventory[i].ItemId != 0)
+			{
+				heldItems.Add(crucible->Inventory[i].ItemId);
+			}
+		}
+	}
+
 	/// <summary>
 	/// Takes the next step of the requested purchases: confirms the last one or stops when it did not go through, drops
 	/// rows no longer recommended, stops when something must be sold first, else sends the buy click for one row.
@@ -1003,21 +1024,7 @@ public partial class BeastmasterRotation
 		var gear = CrucibleGearTable;
 
 		// What is held: the items in the director's ten slots, the gear the shop lists as owned.
-		var heldItems = new List<ushort>();
-		var itemSlots = 0;
-		var director = EventFramework.Instance() is var framework && framework != null ? framework->GetInstanceContentDirector() : null;
-		if (director != null && director->InstanceContentType == InstanceContentType.CrucibleOfTheUnbroken)
-		{
-			var crucible = (InstanceContentCrucibleOfTheUnbroken*)director;
-			itemSlots = crucible->Inventory.Length;
-			for (var i = 0; i < itemSlots; i++)
-			{
-				if (crucible->Inventory[i].ItemId != 0)
-				{
-					heldItems.Add(crucible->Inventory[i].ItemId);
-				}
-			}
-		}
+		ReadInventory(out var heldItems, out var itemSlots);
 
 		var gearSlots = 0;
 		var listed = new List<ushort>();

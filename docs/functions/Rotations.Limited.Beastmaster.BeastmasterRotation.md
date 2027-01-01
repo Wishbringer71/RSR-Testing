@@ -190,7 +190,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | HasWaveKinship2 | = StatusHelper.PlayerHasStatus(true, StatusID.WaveKinship\_4648) | abgeleitet |
 | HasWaveringHeart | = StatusHelper.PlayerHasStatus(false, StatusID.WaveringHeart) | abgeleitet |
 | HealerHoldsUse(float, float, bool) | A716: whether the weakest final healer comes to the final fight with a use - its share of HP above its largest loss a use, or, with fullCounts, full: where nothing the choice at hand brings lifts it above full HP (a way, a rest), it does … | 1× bestätigt |
-| HealingHeldShare() | The healing items held for the player, as a share of his HP (K8's reading of their effect text). | 1× bestätigt |
+| HealingHeldShare() | The healing items held for the player, as a share of his HP (K8's reading of their effect text). | beschrieben |
 | HealItemsHeld(InstanceContentCrucibleOfTheUnbroken\*) | A577: the healing items held, any of them - the last one stays for the player. | 1× bestätigt |
 | HealShareOf(CrucibleItem, List\<CrucibleGear\>?) | Returns the share of HP an item restores: a healing item's, the Beast Tonic's own share where the gear wards off the status it lays, or that of an item that heals while a piece of beast gear is carried, by the gear worn or the gear passed … | beschrieben |
 | HeartOf(string) | The heart of the affinity a tooltip states ("Instinctual Affinity: Eldritch"), 0 for none (K1, concept 01, A487). | 1× bestätigt |
@@ -366,7 +366,8 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | ReadCrucibleGear() | Reads every piece of beast gear from the English XBMItem sheet: stat changes as shares, resisted ailments, revival, statuses granted on events and other effects. Reductions of damage taken count as positive; empty when a sheet is missing. | beschrieben |
 | ReadCrucibleItems() | Reads every Crucible item from the English XBMItem sheet and sorts it by its effect text into a kind with shares, element, duration and stacks. Leaves out items whose text fits no pattern; empty when the sheet is missing. | beschrieben |
 | ReadFeedContext() | Collects what choosing feed needs: the physical and magic share of the final fight's enemies, or all as other damage when they are unknown, and each team familiar's current HP share. | beschrieben |
-| ReadHoldings(out List\<ushort\>, out int, out List\<CrucibleGear\>, out int, out uint) | K13, K17: what the player holds on the board - the items of the board's inventory and its slots, the gear as the board's windows last listed it and its slots (before the first shop one free slot is assumed, concept 21, K13, Gegenthese 1) … | 1× bestätigt |
+| ReadHoldings(out List\<ushort\>, out int, out List\<CrucibleGear\>, out int, out uint) | K13, K17: what the player holds on the board - the items of the board's inventory and its slots, the gear as the board's windows last listed it and its slots (before the first shop one free slot is assumed, concept 21, K13, Gegenthese 1) … | beschrieben |
+| ReadInventory(out List\<ushort\>, out int) | The items in the board's inventory and its slots; none off a board. | beschrieben |
 | ReadOfferedShare(int, int) | Returns whether a prompt is open over the campsite window. | beschrieben |
 | ReadProcs(string) | Reads the statuses a piece of beast gear grants on an event from its English text: trigger, chance, effect kind and share, duration in seconds and stacks. Skips events it does not know; an effect it does not know becomes Other. | beschrieben |
 | ReadProfile(BeastmasterPet, FamiliarRow) | What the familiar's actions bring at the player's synced level, from their tooltips (ActionTooltip keeps each text per level). | beschrieben |
@@ -394,7 +395,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | RestoredByStacks(ActionID, int) | TP that action (Rally or Rallying Cheer) gives with stacks stacks, as its effect text states it at the synced level; the upstream formula where the text gives no figure. | beschrieben |
 | RestPool() | Returns the share of maximum HP the current campsite restores in all: the value read here this session, else the one stored for the board, else a default constant. | beschrieben |
 | RestShare(int) | The share of his maximum HP each of the player and familiars familiars recover in one rest: the whole of this campsite as read here, else the smallest whole read on this board, else the smallest known, divided among everyone resting, at … | 1× bestätigt |
-| ReviveFallenFamiliar() | A1019: on the board, out of a fight, a held Blessed Horn on a fallen familiar of the team. The use is checked: the horn still in its slot a second later counts as refused, and that familiar is not tried again in this run. | 1× bestätigt |
+| ReviveFallenFamiliar() | A1019: on the board, out of a fight, a held Blessed Horn on a fallen familiar of the team. The use is checked: the horn still in its slot a second later counts as refused, and that familiar is not tried again in this run. | beschrieben |
 | ReviveGoes(IBattleChara, BeastmasterPet) | A1235 (concept 21, "Horn der Rückkehr", rule 1): whether a horn goes to pet. | 1× bestätigt |
 | ReviveNext() | The fallen familiar the next horn goes to, asked of each one in the order of their use; none while each is kept from it. | 1× bestätigt |
 | ReviveWhy() | A1019: the shop's and the treasure's line for a Blessed Horn - what it can still do, measured. | beschrieben |
@@ -426,7 +427,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | SlotsShortForSpoils(InstanceContentCrucibleOfTheUnbroken\*, out int, out float) | K8 (A1009): whether the next spoils will not fit - fewer item slots free than a fight's spoils bring on average - and spoils are still to come before the final fight. | 1× bestätigt |
 | SlotsShow(byte\[\]) | True when the game's battlehorn slots hold exactly the awaited familiars, in order; false when fewer slots are readable. | beschrieben |
 | SmallerNeed(float?, float?) | Returns the smaller of the raw damage load and the healed need plus the potion HP threshold, as a share of maximum HP. Returns the raw load, null included, when either is unknown. | beschrieben |
-| SmokeBombsHeld() | A671: the smoke bombs held in the board's inventory. | 1× bestätigt |
+| SmokeBombsHeld() | A671: the smoke bombs held in the board's inventory. | beschrieben |
 | SpareHeal(InstanceContentCrucibleOfTheUnbroken\*, IBattleChara, bool, bool, bool, float, out string) | Returns the slot of a healing item to spare, -1 for none: the largest that does not overheal from what the fights ahead do not need, or the smallest to make room for spoils. | beschrieben |
 | SpoilsAhead() | A1009: the spoils still to come before the final fight - one after each fight on the shortest way to it but the final one (the fewest, the side that keeps fewer slots); null while the way is not read. | 1× bestätigt |
 | SpoilsInflow() | A1009: the items, gear and healing the spoils bring before the final fight; nothing while the way is not read. | **verlässlich** |
