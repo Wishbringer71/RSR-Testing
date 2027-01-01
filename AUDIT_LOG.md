@@ -47563,6 +47563,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – alle vier gemessen oder ausgerechnet. (2) Option falsch – beide Seiten stehen im Selbsttest. (3) nichts ändert sich – hier ist der Remote angelegt; die Wirkung zeigt der nächste frische Klon.
 - *Prüfgrad:* Selbsttests; im Hook-Betrieb wirken geänderte Skripte sofort, das Zeitlimit ab der nächsten Sitzung.
 
+### A1880 · Konzept-Hook: Ein offener Release-Text galt als Konzept; sein Ausfall sperrte auch die Shell (01.01.2027)
+
+- *Anlass:* Befunde B3 und B21 der hochgeladenen Datei `0c2b289f-RSR-Testing.md` (A1878), am Skript nachgestellt.
+- *Defekte:* (a) `concept_first.py` ließ Code durch, sobald irgendetwas unter `docs/` offen war. (b) `cp`, `mv` und eine Umleitung in Anführungszeichen erkannte er nicht als Schreiben. (c) Seit A910 läuft er auch für die Shell, mit `onFailure: block`; ein Fehler in ihm hätte Edit, Write und Shell zugleich gesperrt, entgegen dem Grund aus A838 („bleibt Bash der Weg zur Reparatur“).
+- *Folge bisher:* kein Schaden belegt; laut Bericht ändern 544 von 546 Fork-Commits mit Code das Konzept im selben oder im vorigen Commit [Zahl des Berichts, nicht nachgezählt].
+- *Behoben:* wie in Konzept 24, „Konzept vor Code: was der Hook als Konzept zählt“.
+- *Optionen:* (0) lassen; (A) Prüfung am Commit statt am Aufruf – verworfen, sie sieht die Reihenfolge nicht; (B) gewählt. `git checkout --` und `git restore` zählen nicht als Schreiben: Sie nehmen verfrühten Code zurück.
+- *SWOT:* Stärke – der Hook misst, was die Regel sagt. Schwäche – vor einer reinen Kommentaränderung muss ein Konzept offen sein, wie bisher irgendeine Datei. Chance – Fehler im Hook bleiben in der Sitzung behebbar. Bedrohung – bei defektem Hook schreibt die Shell ungeprüft.
+- *Falsifikation:* (1) kein Defekt – drei neue Schreibformen und der Release-Text schlagen am alten Stand im Selbsttest fehl. (2) Option falsch – Lesen und Kopieren aus dem Baum gehen im Selbsttest durch. (3) nichts ändert sich – wo das Konzept ohnehin zuerst kam, gewollt.
+- *Prüfgrad:* Selbsttest; der aufgeteilte Hook-Eintrag wirkt ab der nächsten Sitzung und ist dort nicht erprobt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

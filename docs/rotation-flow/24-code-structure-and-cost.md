@@ -1331,6 +1331,16 @@ entsteht auf altem Stand von Upstream, oder ein Auftrag endet mit offenen Punkte
   Hooks, das hält der Selbsttest. Eine um 1,5 s verspätete Eingabe wird gelesen. *Preis:* Ein Aufruf von Hand mit offener, leerer Eingabe dauert 5 s.
 - *Sitzungsbrief:* Sein Zeitlimit liegt über der Summe der Zeitgrenzen seiner Teile; sonst bräche ein langsames Netz ihn ab, und der ganze Brief fehlte.
 
+### Konzept vor Code: was der Hook als Konzept zählt
+
+*Anforderung* (A1880): Eine Codeänderung geht erst, wenn das Konzept dazu geändert ist. `concept_first.py` hält sie an, solange unter `docs/rotation-flow/`
+nichts offen ist. Ein offener Release-Text oder ein Register unter `docs/` ist kein Konzept und öffnet nichts. Als Schreiben auf Code zählen auch `cp` und
+`mv` mit einer Codedatei als Ziel und eine Umleitung in einen Pfad in Anführungszeichen; Code aus dem Baum heraus zu kopieren ist Lesen.
+*Grenze:* Ein Ordner als Ziel, `cp -t` und ein Skript, das seinen Pfad nicht im Befehl nennt, werden nicht erkannt. Ob das offene Konzept zur Änderung gehört,
+entscheidet kein Skript.
+*Ausfall des Hooks:* Startet er nicht, sperrt er Edit und Write, nicht aber die Shell. Sonst ließe sich ein Fehler in ihm selbst in der Sitzung nicht beheben.
+*Preis:* Solange er defekt ist, geht ein schreibender Shell-Befehl ungeprüft durch; der defekte Hook fällt beim ersten Edit auf.
+
 ### Zählung der Runden unabhängiger Prüfer
 
 *Zweck (A815, CLAUDE.md, „Prüfgrad“):* Ein Konzept, das über Leben und Tod eingreift, prüft vor der Auslieferung einmal

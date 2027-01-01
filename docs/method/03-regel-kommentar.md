@@ -255,7 +255,8 @@ auswerten: Fall A855, A856 (die Messzeile wurde umgebaut, statt die vorliegende 
   gerügt, ohne Hook und ohne Grund; die Sprachregel, deren Hook nur die Schlussmeldung prüft, ohne dass sie es sagte).
   Hervorhebung führt zu Überanwendung: Anthropic, „Prompting best practices“, wörtlich gelesen 16.11.2026: „these models
   might now overtrigger. The fix is to soften any aggressive language“. Fall einer trotz Hervorhebung übersehenen Regel:
-  „erst Konzept, dann Code“ stand nur in CLAUDE.md und wurde gebrochen; seit d3cca8881 sperrt `concept_first.py`.
+  „erst Konzept, dann Code“ stand nur in CLAUDE.md und wurde gebrochen; seit d3cca8881 sperrt `concept_first.py`. Als Konzept zählt dabei nur, was
+  unter `docs/rotation-flow/` offen ist (A1880): Ein offener Release-Text öffnete zuvor jede Codeänderung.
 - Regeln ohne Zitate und Ereignisse, Konkretisierung in der Kommentierung: sein Auftrag vom 19.12.2026: „regeln sind wie
   gesetzestexte und verordnungen: darin stehen ebenfalls keine zitate oder alte ereignisse. es sind arbeitsanweisungen.
   konkretisierungen erfolgen in kommentierungen zu gesetzen und verordnungen.“ (A1210); seine Frage vom 16.12.2026 zu
