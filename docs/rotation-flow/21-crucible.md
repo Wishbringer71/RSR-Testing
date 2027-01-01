@@ -294,7 +294,8 @@ außerhalb der Skala“, *Tragende Annahme* (die Treffer des schwersten Kampfs m
 Je Strategie: was gilt, Wirkung im Kampf, Abwägung, Gegenthesen; die gebauten Regeln zur Laufzeit stehen unter ihrer
 Strategie. Gelaufen sind Brett 1 (ab 04.11.2026), Brett 2 (ab 08.11.2026, A683) und Brett 3 (ab 18.11.2026, A892, A973);
 welche gebauten Regeln noch kein Lauf brauchte, führt das TODO
-(„Beastmaster: Brettregeln, die noch kein Lauf brauchte“).
+(„Beastmaster: Brettregeln, die noch kein Lauf brauchte“). Im Spiel gesehen sind Lager, Weg, Endkampfplan und die Gegenstandsregeln außer den dort genannten
+(sechs Läufe vom 08.11.2026), auf Brett 2 dazu die gemeinsam fallenden Tablitauren und die nach ihrer gemessenen Gefahr gezählten Aetheric Charges.
 
 ### K1 – Schwäche treffen
 

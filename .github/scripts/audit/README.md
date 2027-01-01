@@ -61,7 +61,7 @@ be found by reading a second time.
 | `scan11.py` | A status setting checked against the wrong character (player-side field holding a status only the target carries, or the reverse) | A32: Peripheral Synthesis and Magic Hammer; A756: Red Mage and Scholar PvP |
 | `scan12.py` | A concept document that tells the history of its own versions (rule: `.claude/rules/konzepte.md`, "Konzepte") | A33 |
 | `scan13.py` | A barrier status missing from `StatusHelper.ShieldStatus`, labelled by what the action of the same name does in PvE; exit code 1 for an unlisted PvE barrier | A37, A41, C28, A43 |
-| `scan14.py` | A status list in `StatusHelper` (all partial parts, `classfile.read`) missing a sibling id of the same display name | A49: `Rampart_1978`, `Reprisal_2101`; open: `TODO.md`, "Statuslisten ohne die Geschwister-Ids ihrer Wirkung" |
+| `scan14.py` | A status list in `StatusHelper` (all partial parts, `classfile.read`) missing a sibling id of the same display name | A49: `Rampart_1978`, `Reprisal_2101`; A1521: a hit is a reading hint, held against a recorded fight before an id is added |
 | `scan16.py` | An action's second effect on enemies (slow, stun, heavy, bind, blind, silence, paralysis, damage down) that no code reads | A51: the slow of Arm's Length; C168, A519 |
 | `scan17.py` | An ability chosen in the GCD path inside the window in which the execution gate refuses abilities | A54: Swiftcast for the raise was chosen and never executed |
 | `scan18.py` | A setting declared as a public property in `Configs` that nothing reads, and an accepted entry that went stale | A54: `SwiftcastBuffer`, `IgnoreClipping`; A264, A339 |

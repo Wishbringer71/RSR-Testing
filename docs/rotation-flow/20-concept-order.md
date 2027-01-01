@@ -136,7 +136,8 @@ hat dafür zwei Achsen, Ebenen und Inhalte, und einen Index, der beide zeigt (`R
   in Code-Kommentaren mit geraden Anführungszeichen) an den Titeln in `TODO.md`. Ein Kommentar im C#-Code, der
   `TODO.md` ohne Titel nennt, bricht den Lauf ebenso: Ihn findet niemand wieder, wenn der Eintrag schließt. Grund: Schließt
   ein Loop einen Eintrag, nennt sonst eine Konzeptstelle offen, was gebaut ist; am 24.12.2026 standen so acht
-  Verweise in fünf Konzepten, zwei davon neben Regeln, die dem gebauten Stand widersprachen (A1532).
+  Verweise in fünf Konzepten, zwei davon neben Regeln, die dem gebauten Stand widersprachen (A1532). Die Übersicht der Prüfskripte (`.github/scripts/audit/README.md`) hält die Prüfung mit, samt Verweisen in geraden Anführungszeichen (A1884):
+  Dort galt ein längst geschlossener Punkt noch als offen.
 - Wohin eine neue Regel gehört, sagt `.claude/rules/konzepte.md` nach dieser Ordnung; ein neues Konzept steht im selben
   Zug im Index.
 

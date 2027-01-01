@@ -57,7 +57,7 @@ LITERAL_END = re.compile(r'[\'"]\s*,?\s*$')
 # A line break written as an escape inside a script's string, as a self-test models a comment of two lines.
 ESCAPED_BREAK = re.compile(r'\\n\s*(?:///|//|#|\*)?\s*')
 DOC_DIRS = (Path('docs'), Path('.claude'))
-DOC_FILES = (Path('TODO.md'), Path('CLAUDE.md'))
+DOC_FILES = (Path('TODO.md'), Path('CLAUDE.md'), Path('.github/scripts/audit/README.md'))
 NAMED_DIR = Path('docs')
 ID_REF = re.compile(r'(?i:concept|Konzept)\s+(\d{2}),\s+(?!A\d)([A-Z][A-Za-z]?\d+[a-z]?)(?![\w\-–]|\.\d)')
 DOC_REF = re.compile(r'Konzept\s+(\d{2}),\s+(?:[A-Z]{3},\s+)?„([^“"]+)[“"]')
@@ -65,7 +65,7 @@ DOC_FILE_REF = re.compile(r'`?(\d{2}-[a-z0-9-]+\.md)`?(?:,\s+|\s*\(\s*)„([^“
 TODO_FILE = Path('TODO.md')
 TODO_DOC_REF = re.compile(r'`?TODO(?:\.md|-Punkte?)?`?[,:]?\s+(?=„)((?:„[^“"]+[“"](?:\s*\([^()]*\))?(?:;\s*(?:und\s+)?(?=„))?)+)')
 TODO_TITLE = re.compile(r'„([^“"]+)[“"]')
-TODO_CODE_REF = re.compile(r'\bTODO(?:\.md)?,?\s+"([^"]+)"')
+TODO_CODE_REF = re.compile(r'\bTODO(?:\.md)?`?,?\s+"([^"]+)"')
 TODO_BARE = re.compile(r'\bTODO\.md\b(?!,?\s+")')
 TODO_ENTRY = re.compile(r'^(?:### +(?P<h>.+?)(?: · [A-Z, ]+)?\s*$|- \*\*(?P<b>[^*]+)\*\*)', re.M)
 TITLE = re.compile(r'^(?:#{1,6} +(?P<h>.+?)\s*$|\s*(?:> )?(?:- )?\*\*(?P<b>[^*]+)\*\*|\s*(?:- )?\*(?P<i>[^*]+)\*)')
@@ -251,6 +251,9 @@ def todo_findings(code_dirs, entries, doc_dirs=(), doc_files_=()):
             for t in TODO_TITLE.finditer(text, m.start(1), m.end(1)):
                 if not t.group(1).startswith('<') and not any(e.startswith(norm(t.group(1))) for e in entries):
                     out.append((path, text.count('\n', 0, t.start()) + 1, norm(t.group(1)), gone))
+        for m in TODO_CODE_REF.finditer(text):
+            if not any(e.startswith(norm(m.group(1))) for e in entries):
+                out.append((path, text.count('\n', 0, m.start()) + 1, norm(m.group(1)), gone))
     for path in code_files(code_dirs):
         if path.suffix == '.json':
             continue
@@ -279,6 +282,8 @@ def self_test_todo():
                                    'Die TODO-Arbeit unter „Defekte“ und das TODO (REGEL „Input“) sind keine Verweise,\n'
                                    'die Vorlage TODO, „<Titel>“ auch nicht.\n',
                                    encoding='utf-8')
+        (root / 'README.md').write_text('open: `TODO.md`, "Blaumagier: Apokalypsis"\n'
+                                        'open: `TODO.md`, "Statuslisten"\n', encoding='utf-8')
         code = root / 'code'
         code.mkdir()
         (code / 'A.cs').write_text('// right (TODO, "Blaumagier: Apokalypsis")\n'
@@ -290,8 +295,9 @@ def self_test_todo():
                                    '// TODO: a note of its own, no reference\n', encoding='utf-8')
         (code / 'b.py').write_text("DOC_FILES = ('TODO.md',)  # a script may read the file\n"
                                    '# closed (TODO "Tempo")\n', encoding='utf-8')
-        got = [(f[0].name, f[1], f[2]) for f in todo_findings((code,), todo_titles(todo), (docs,))]
+        got = [(f[0].name, f[1], f[2]) for f in todo_findings((code,), todo_titles(todo), (docs,), (root / 'README.md',))]
         expected = [('a.md', 3, 'Pausen: Abgrenzung'), ('a.md', 5, 'Längst gebaut'), ('a.md', 6, 'Auch zu'),
+                    ('README.md', 2, 'Statuslisten'),
                     ('A.cs', 2, 'Zustandsabfragen, die neu laufen'), ('A.cs', 6, ''), ('b.py', 2, 'Tempo')]
         if got != expected:
             print(f'self-test FAILED (TODO entries): {got}')

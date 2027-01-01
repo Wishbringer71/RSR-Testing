@@ -2,7 +2,7 @@
 
 Archiv abgeschlossener Prüfungen dieses Forks. Zweck: „wurde X schon geprüft?" ist hier nachlesbar, und jede Zahl („59 Commits geprüft") hat einen Beleg. Offene Arbeit steht ausschließlich in `TODO.md`; Regeln in `CLAUDE.md`.
 
-Aufbau: **A** Vorgänge in chronologischer Reihenfolge, je Vorgang Anlass → Ergebnis → Belege; **B** Commit-Register aller Fork-Commits mit Prüfstatus; **C** widerrufene Aussagen dieses Archivs.
+Aufbau: **A** Vorgänge in chronologischer Reihenfolge, je Vorgang Anlass → Ergebnis → Belege; **B** Register der ersten Fork-Commits mit Prüfstatus (spätere stehen je Vorgang in Teil A); **C** widerrufene Aussagen dieses Archivs.
 
 Statusbegriffe: **GEFIXT** (Code geändert) · **KEIN FEHLER** (geprüft, nichts zu tun) · **VERWORFEN** (Idee/Fix zurückgenommen) · **KORRIGIERT** (frühere Aussage hier widerrufen, s. Teil C) · **ZWEIFELHAFT** (vorgemerkt zur Nachprüfung; weder bestätigt noch widerlegt, und der hier geführte Beleg ist selbst mitzuprüfen). Prüftiefe: *statisch* = Code/Diff gelesen · *CI* = kompiliert und Prüfskript sauber · *Spiel* = vom Nutzer beobachtet. Ohne Zusatz gilt *statisch + CI*.
 
@@ -47613,6 +47613,21 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – mit verfälschter Lock-Datei bricht die gesperrte Wiederherstellung ab (NU1004), in einer Kopie gemessen. (2) Option falsch – der Bau mit heutiger Lock-Datei läuft unter Linux ohne Fehler und Warnung. (3) nichts ändert sich – solange sie passt, gewollt.
 - *Berichtigt:* A1881 nannte B4 statt B2; A1882 die Dauer des Prüflaufs mit einer Viertelstunde, das ist der Wert eines PR-Laufs mit geänderten Modellen.
 - *Prüfgrad:* gemessen (Bau, verfälschte Lock-Datei).
+
+### A1884 · Veraltete Stellen in README, Workflow und TODO; zwei Prüfungen finden sie künftig (01.01.2027)
+
+- *Anlass:* Befunde B13 und B14 der hochgeladenen Datei `0c2b289f-RSR-Testing.md` (A1878).
+- *Defekte:*
+  - Die Übersicht der Prüfskripte nannte den TODO-Punkt zu den Geschwister-Ids offen; er ist seit A1521 geschlossen. `check_concept_refs.py` las die Datei nicht.
+  - `build.yaml` beschrieb einen früheren Stand: nur zwei eigene Tags, Läufe je Push, kein Lauf für `main`. Die Schritte für Submodule liefen leer; Upstream hat sein Submodul entfernt (4b2a2e903). Sie sind mit A1882 weggefallen.
+  - Der Archivkopf nannte Teil B ein Register aller Fork-Commits; es endet bei den ersten.
+  - Zwei TODO-Einträge zum Crucible führten, welches Brett wann lief.
+- *Behoben:* Texte berichtigt; was im Spiel gesehen ist, steht in Konzept 21, „Strategien“. `check_concept_refs.py` liest die Übersicht samt geraden Anführungszeichen, `check_todo_open.py` meldet ein Laufverb mit Datum.
+- *Nicht geändert:* `CONTRIBUTING.md` bekommt keinen Hinweissatz. Es ist Upstreams Datei, unverändert; jede Zeile darin wäre Merge-Arbeit, und dieser Fork nimmt keine Beiträge von außen auf.
+- *Optionen zum Muster:* (0) nur berichtigen – verworfen, die Regel bestand schon und wurde zweimal gebrochen; (A) jedes Datum im TODO melden – verworfen, das Datum eines Auftrags oder eines Builds gehört zum offenen Punkt; (B) gewählt: Laufverb mit Datum.
+- *SWOT:* Stärke – beide Klassen schlagen vor dem Push an. Schwäche – eine Laufgeschichte ohne Datum bleibt unerkannt. Chance – das TODO bleibt kurz. Bedrohung – ein Satz über einen künftigen Lauf mit Datum würde gemeldet; keiner steht darin.
+- *Falsifikation:* (1) kein Defekt – am Stand vorher melden beide Prüfungen die Fundstellen. (2) Option falsch – Auftragsdatum und künftiger Lauf gehen im Selbsttest durch. (3) nichts ändert sich – im Kampf gewollt nichts.
+- *Prüfgrad:* Prüfskripte, am vorigen Stand gegengeprüft.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 

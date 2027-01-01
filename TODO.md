@@ -99,8 +99,7 @@ Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
   (17.11.2026): „nebenthema zuende. wird irgendwann von mir neu angesprochen“. Auflösung: sein neuer Auftrag.
 
 - **Crucible: Flucht, Tötungsstapel und Zauberbücher an seinem Log nachprüfen** (A671, A677, A678; seine Vorgabe vom
-  07.11.2026: „vorab im vollen kritischen loop prüfen, und auch nach einspielung der logs"). Lager, Weg, Endkampfplan
-  und die übrigen Gegenstandsregeln liefen in seinen sechs Läufen vom 08.11.2026 (A683). Im Kampf ungesehen blieben drei
+  07.11.2026: „vorab im vollen kritischen loop prüfen, und auch nach einspielung der logs"). Im Kampf ungesehen sind drei
   Regeln:
   - die Flucht mit der Rauchbombe über das Brett;
   - ein Tötungsstapel, den ein Gegenstand gewährt;
@@ -110,12 +109,10 @@ Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
   Gegenstände hält; dann je Abweichung Loop. Konzept 21, K8 („Über das Brett", „Zauberbücher"), Weg.
 
 - **Beastmaster: Brettregeln, die noch kein Lauf brauchte** (Crucible-Strategien K1 bis K14,
-  zuletzt A643, A644). Brett 2 lief am 08.11.2026 (A683): Die Tablitauren fielen gemeinsam, die Aetheric Charges zählten
-  nach ihrer gemessenen Gefahr. Brett 3 lief am 21., 22. und 23.11.2026 (A973), ohne eine der Regeln unten zu
-  brauchen; auf Brett 2 fielen die Taurus-Ebenbilder am 21.11. gemeinsam („kill rule … held/released“). Gebaut, aber an keinem seiner Läufe gesehen, sind diese Regeln (Quellen: Blätter,
+  zuletzt A643, A644). Gebaut, aber an keinem seiner Läufe gesehen, sind diese Regeln (Quellen: Blätter,
   BossMod-Module, Daedalus' Feldnotizen, GluttonyCombos Aufzeichnungen):
   - Tötungsregeln für Lamien, Morpho und Abaddon, Myconid in der Pfütze (deutsch: Fliegerpilz-Ebenbild) und die Sanduhr des
-    Todes beim Königs-Ahriman-Ebenbild (A675): in keinem der Mitschnitte vom 01. bis 30.12.2026 (A1708).
+    Todes beim Königs-Ahriman-Ebenbild (A675).
 
   Auflösung: `DefenseTrace.log` und ACT-Mitschnitt seines ersten Laufs auf einem dieser Bretter, mit den Zeilen
   „kill rule: … held/released" (auch „a break now could fire Death", „roulette needle"), „left alone", „crucible route"

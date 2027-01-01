@@ -8,13 +8,11 @@ on:
     branches:
       - main
   workflow_call:
-  # Manual trigger, because the pull_request event leaves main itself unbuilt: once a branch is
-  # merged there is no further run, and the only evidence that main compiles is that its tree
-  # equals a tree some pull request run already built. That holds, but it stops holding the moment
-  # anything lands on main directly.
+  # Manual trigger, for what only a run here can answer: GitHub's environment, a changed workflow. A merge in the web
+  # interface starts no run and passes no gate; the next release checks main as it is.
   workflow_dispatch:
-# A newer push to the same pull request cancels the run still going for the older one (A893): its result no longer
-# describes the head.
+# One run per pull request or ref: a newer one cancels the one still going (A893). A release and a manual run on main share
+# a group; the cancelled release publishes nothing and is started again.
 concurrency:
   group: build-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -48,8 +46,8 @@ jobs:
       # ---- 0. Prerequisite: the upstream remote. Five checks read it (commit identities, fixed values, fork
       # version, release note, setting tooltips); it has to come before all of them, whatever their section.
       #
-      # Depth alone is not enough: this fork's own remote carries no upstream tags at all, only
-      # 7.5.5.41+wsh1 and 7.5.6.1+wsh1, and this environment cannot push tags to fix that. So the
+      # Depth alone is not enough: this fork's own remote carries its own release tags, none of
+      # upstream's. So the
       # release tags have to come from upstream directly, or `git describe` finds nothing to
       # compare against.
       - name: Fetch the upstream release tags
