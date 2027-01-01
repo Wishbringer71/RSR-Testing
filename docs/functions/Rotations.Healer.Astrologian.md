@@ -49,6 +49,7 @@ Rotation "Reborn", a AstrologianRotation. (abgeleitet)
 | HealSingleGCD(out IAction?) | As CustomRotation.HealSingleGCD: Offers the single-target heal GCD of a rotation, for a rotation to override; the base offers none and returns false. | Auszug |
 | InBurstStatus | = HasDivination | abgeleitet |
 | InBurstWindow | = HasDivination \|\| !DivinationPvE.EnoughLevel \|\| DivinationPvE.Cooldown.HasOneCharge \|\| DivinationPvE.Cooldown.WillHaveOneCharge(5) | abgeleitet |
+| LightspeedToSpare | Whether Lightspeed may go for walking: a charge stays, the next one is there when Divination is, or a heal is wanted that could not start on the move. | beschrieben |
 | RaiseGCD(out IAction?) | As CustomRotation.RaiseGCD: Offers the raise GCD of a rotation, for a rotation to override; the base offers none and returns false. Asks in this order, each under conditions of its own: AscendPvE, base.RaiseGCD(). | Auszug |
 | SwiftRaisePending | No GCD method spends the Swiftcast kept for a raise, while the option for it is on. | 1× bestätigt |
 | TrySustainAspectedBeneficOnTank(out IAction?) | Proactive wall-to-wall sustain: keep Aspected Benefic up on the tank as they commit to a pull. | 1× bestätigt |

@@ -1858,6 +1858,11 @@ off.
 - **Sage: Phlegma ahead of Dyskrasia.** In a pack Dyskrasia took every GCD, so Phlegma never came and its charges
   overflowed, although at three enemies a Phlegma deals 1380 potency against Dyskrasia's 510. Phlegma now comes after
   the Pneuma checks and waits behind an active Eukrasia; its overcap check reads the charges from the game.
+- **Astrologian: the last charge of Lightspeed is there for your burst.** While moving it goes only if the next one is back when
+  Divination is, or while someone needs a heal you cannot cast on the move: `Use the last charge of Lightspeed while moving, when it
+  is back for your burst`, **on by default** (renamed).
+- **White Mage: an early Dia costs MP only while you have them to spare.** `Use DOT while moving even if it does not need refresh`
+  weighs what the early Dia brings against the MP you have spent, like the other healers; near the Lucid Dreaming line none goes.
 - **Combust and Eukrasian Dosis on the move.** When no spell with a cast time can start and Lightspeed, Toxikon or
   Phlegma are not there, the Astrologian puts Combust and the Sage Eukrasian Dosis on again before they are due,
   instead of leaving the GCD empty - as early as the MP allow: a full MP bar allows it at any time, and it stops at

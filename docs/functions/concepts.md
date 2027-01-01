@@ -246,6 +246,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [AreaCount.FinisherGoesFirst(IBaseAction, IBaseAction)](Engine.Actions.md#areacount)
 - [ArenaEdgeWatch](Engine.Helpers.md#arenaedgewatch)
 - [AST\_Reborn.GeneralGCD(out IAction?)](Rotations.Healer.Astrologian.md#ast_reborn)
+- [AST\_Reborn.LightspeedToSpare](Rotations.Healer.Astrologian.md#ast_reborn)
 - [AstrologianRotation.KeepPlacedAreaOffIdleEnemies(out IAction?)](Rotations.Healer.Astrologian.AstrologianRotation.md#astrologianrotation)
 - [AttackKinds](Engine.Helpers.md#attackkinds)
 - [AutoAttackUpdater.MustNotAutoAttack()](Updaters.md#autoattackupdater)

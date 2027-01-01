@@ -1490,7 +1490,6 @@
   "Use anti-knockback actions when the target casts any of these actions": "대상이 이 기술 중 하나를 시전하면 넉백 방지 기술을 사용합니다",
   "Use anywhere": "어디서나 사용",
   "Use beneficial ground-targeted actions": "이로운 지면 지정 기술 사용",
-  "Use both stacks of Lightspeed while moving": "이동 중 광속 시전의 충전을 2개 모두 사용",
   "Use both stacks of Mudras": "인의 충전 2개를 모두 사용",
   "Use both stacks of Onslaught during burst while standing still": "멈춰 있는 동안 버스트에 맹공격의 충전 2개를 모두 사용",
   "Use custom potion timings": "사용자 지정 강화약 시점 사용",
@@ -2676,5 +2675,8 @@
   "Use Oblation on another party member a tankbuster is aimed at": "탱크버스터의 대상인 다른 파티원에게 헌신 사용",
   "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "전투 중: 탱크버스터의 대상인 파티원에게 흑야를 쓸 수 없을 때, 또는 흑야와 함께 헌신을 사용합니다.\n충전이 모두 찼을 때만 사용하며, 마지막 하나는 자신을 위해 남깁니다.",
   "Use Apokalypsis where it deals more than what it holds back": "묵시록이 붙잡아 두는 것보다 피해가 큰 곳에서 사용",
-  "In a fight: Apokalypsis goes on enemies in a line, or as the last action before Waning Nocturne, while you stand still.\nNot while an area hit is announced. Moving ends it.\nOff: Being Mortal takes the recast they share.": "전투 중: 제자리에 서 있는 동안 일직선상의 적에게, 또는 달의 피리 이후 행동 불가 직전의 마지막 기술로 묵시록을 사용합니다.\n광역 공격이 예고된 동안에는 쓰지 않습니다. 움직이면 끝납니다.\n꺼짐: 공유하는 재사용 대기시간은 죽어야 할 운명이 사용합니다."
+  "In a fight: Apokalypsis goes on enemies in a line, or as the last action before Waning Nocturne, while you stand still.\nNot while an area hit is announced. Moving ends it.\nOff: Being Mortal takes the recast they share.": "전투 중: 제자리에 서 있는 동안 일직선상의 적에게, 또는 달의 피리 이후 행동 불가 직전의 마지막 기술로 묵시록을 사용합니다.\n광역 공격이 예고된 동안에는 쓰지 않습니다. 움직이면 끝납니다.\n꺼짐: 공유하는 재사용 대기시간은 죽어야 할 운명이 사용합니다.",
+  "Use the last charge of Lightspeed while moving, when it is back for your burst": "버스트까지 돌아온다면 이동 중 광속 시전의 마지막 충전도 사용",
+  "In a fight: while you move and no spell can start, Dia goes again before it runs out, as long as you have MP to spare.\nThe less MP you have, the later; near the Lucid Dreaming line not at all, so the MP stay for heals and raises.": "전투 중: 이동 중이라 주문을 시작할 수 없으면 MP에 여유가 있는 한 디아를 끝나기 전에 갱신합니다.\nMP가 적을수록 늦게, 자각몽 기준 근처에서는 갱신하지 않아 치유와 부활에 쓸 MP를 남깁니다.",
+  "In a fight: on, RSR also spends the last charge while you move, if the next one is there when Divination is.\nIt also goes while someone needs a heal you cannot cast on the move.\nOff, the last charge always stays for the burst.": "전투 중: 켜면 다음 충전이 점복과 함께 준비될 때 이동 중에 마지막 충전도 사용합니다.\n이동 중 시전할 수 없는 치유가 필요할 때도 사용합니다.\n끄면 마지막 충전은 항상 버스트용으로 남깁니다."
 }

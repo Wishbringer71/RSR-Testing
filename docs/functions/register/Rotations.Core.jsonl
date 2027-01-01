@@ -126,10 +126,10 @@
 {"k":"CustomRotation.DispelGCD(out IAction?)","c":"d6352ea2546c","t":"c367f433f041","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.DisplayBaseStatus()","c":"69ce9c983de1","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.DisplayRotationStatus()","c":"5cc831bfa946","s":"2026-12-31T18:00Z"}
-{"k":"CustomRotation.DotWorthWhileCastBlocked(IBaseAction, IBattleChara?)","c":"7c62e4c22ee0","t":"def7cf3658d9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.DotWorthWhileCastBlocked(IBaseAction, IBattleChara?)","c":"7c62e4c22ee0","t":"32fab5b3449f","w":"session-1740","s":"2027-01-01T03:18Z","v":[]}
 {"k":"CustomRotation.DynamicFallback()","c":"a79ebf023d74","t":"95ea224ef26f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EarlyDotBeatsInstant(IBaseAction, IBaseAction, IBaseAction, IBattleChara?)","c":"393823a3087c","t":"bad8843d16d9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.EarlyDotGains(IBaseAction, IBattleChara?, out float)","c":"cce0ed505981","t":"d61e11bbfcb1","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"CustomRotation.EarlyDotGains(IBaseAction, IBattleChara?, out float)","c":"409526123c09","t":"7450930ab84c","w":"session-1740","s":"2027-01-01T03:18Z","v":[]}
 {"k":"CustomRotation.EffectDurationOfAction(uint)","c":"521b3fd8263c","t":"8545f10abb4e","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"CustomRotation.EffectGoneFromPlayer(IBaseAction)","c":"2970dc1dbedc","t":"141fe30704c2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EffectRangeOf(uint)","c":"7e6418491d20","t":"07fe2708c130","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -145,7 +145,7 @@
 {"k":"CustomRotation.FallsWithin(ActionID)","c":"3f14b0069fb8","t":"c3b8f10db818","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.FallsWithin(IBattleChara, ActionID)","c":"c8b298fa0e51","t":"89b749ecf7b6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.FightEndsWithin(int, IBaseAction?)","c":"66d1867c310a","t":"3f766682c50e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.FillerHealDue","c":"252e1a781084","t":"985f9f52c2b9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.FillerHealDue","c":"252e1a781084","t":"9aab3fe53dfc","w":"session-1740","s":"2027-01-01T03:18Z","v":[]}
 {"k":"CustomRotation.FindAreaDanger(out string)","c":"f6df86142257","t":"0d104ccc834f","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.FindNeeded(List<PlanCandidate>, int, List<PlanCandidate>, List<PlanCandidate>, float, float, int)","c":"6738a9ca725d","t":"4906963688c7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.FindSingleDanger(out string)","c":"a55bd2fc5212","t":"6c0ac4ee435e","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -187,6 +187,7 @@
 {"k":"CustomRotation.HealForResourceWaitsForAreaHit(bool)","c":"0b8cb8bc36c5","t":"bd581a633f0c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HealSingleAbility(IAction, out IAction?)","c":"17ed65314b5f","t":"f6b7ca2cf661","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HealSingleGCD(out IAction?)","c":"26c6303e485a","t":"a7ce40927e99","x":"Offers the single-target heal GCD of a rotation, for a rotation to override; the base offers none and returns false. True when one can be used.","why":"The base picks nothing: it sets act to null and returns false; CustomRotation_GCD.cs:651-655.","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
+{"k":"CustomRotation.HealWanted","c":"7577452e26e2","t":"8e9958c7eb13","w":"session-1740","s":"2027-01-01T03:18Z","v":[]}
 {"k":"CustomRotation.HealerLimitBreakReason(IBaseAction, float)","c":"842167d3ce3f","t":"66770dba8429","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HealingWhileDoingNothing","c":"a22686d0348f","t":"92c499e7f523","x":"True from the moment the wait of \"heal when nothing to do\" starts until one GCD after its time was last reached. Covers the wait before any heal and does not show that a heal went.","why":"_nextTimeToHeal is set into the future when the wait starts, so it is true before any heal, and it is refreshed whether or not a heal is found, RotationSolver/Rotations/Core/CustomRotation_GCD.cs:10-11, 362-370","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CustomRotation.HealthAreaAbility","c":"37b77e8fd1c6","s":"2026-12-31T18:00Z"}

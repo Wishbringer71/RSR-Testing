@@ -17,7 +17,5 @@ public sealed partial class SCH_Reborn
 	/// Whether the healing the fairy and her abilities give is called for while Dissipation would keep her away: an area hit
 	/// within its duration, or a heal RSR wants now.
 	/// </summary>
-	private bool PartyNeedsFairy => AreaHitExpectedWithin(EffectDurationOfAction(DissipationPvE.ID))
-		|| MergedStatus.HasFlag(AutoStatus.HealAreaAbility) || MergedStatus.HasFlag(AutoStatus.HealAreaSpell)
-		|| MergedStatus.HasFlag(AutoStatus.HealSingleAbility) || MergedStatus.HasFlag(AutoStatus.HealSingleSpell);
+	private bool PartyNeedsFairy => AreaHitExpectedWithin(EffectDurationOfAction(DissipationPvE.ID)) || HealWanted;
 }

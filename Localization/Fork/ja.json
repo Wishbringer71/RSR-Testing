@@ -1490,7 +1490,6 @@
   "Use anti-knockback actions when the target casts any of these actions": "ターゲットがこれらのアクションを詠唱したらノックバック無効アクションを使う",
   "Use anywhere": "どこでも使う",
   "Use beneficial ground-targeted actions": "味方向けの地面指定アクションを使う",
-  "Use both stacks of Lightspeed while moving": "移動中にライトスピードを2スタックとも使う",
   "Use both stacks of Mudras": "印を2スタックとも使う",
   "Use both stacks of Onslaught during burst while standing still": "バースト中、静止していればオンスロートを2スタックとも使う",
   "Use custom potion timings": "薬のタイミングを自分で設定する",
@@ -2676,5 +2675,8 @@
   "Use Oblation on another party member a tankbuster is aimed at": "タンク強攻撃に狙われた他のパーティメンバーにオブレーションを使う",
   "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "実戦での動作：タンク強攻撃に狙われたメンバーに、ブラックナイトが使えないとき、またはそれに加えてオブレーションを使います。\nチャージが2つあるときだけ使い、最後の1つは自分用に残します。",
   "Use Apokalypsis where it deals more than what it holds back": "アポカリュプシスを、止めておく分よりダメージが大きい場面で使う",
-  "In a fight: Apokalypsis goes on enemies in a line, or as the last action before Waning Nocturne, while you stand still.\nNot while an area hit is announced. Moving ends it.\nOff: Being Mortal takes the recast they share.": "実戦での動作：静止している間、一直線上の敵に、または月の笛の後の行動不能前の最後のアクションとしてアポカリュプシスを使います。\n範囲攻撃が予告されている間は使いません。移動すると終わります。\nオフ：共有リキャストは死すべき定めが使います。"
+  "In a fight: Apokalypsis goes on enemies in a line, or as the last action before Waning Nocturne, while you stand still.\nNot while an area hit is announced. Moving ends it.\nOff: Being Mortal takes the recast they share.": "実戦での動作：静止している間、一直線上の敵に、または月の笛の後の行動不能前の最後のアクションとしてアポカリュプシスを使います。\n範囲攻撃が予告されている間は使いません。移動すると終わります。\nオフ：共有リキャストは死すべき定めが使います。",
+  "Use the last charge of Lightspeed while moving, when it is back for your burst": "バーストまでに戻るなら、移動中にライトスピードの最後のチャージも使う",
+  "In a fight: while you move and no spell can start, Dia goes again before it runs out, as long as you have MP to spare.\nThe less MP you have, the later; near the Lucid Dreaming line not at all, so the MP stay for heals and raises.": "戦闘中：移動していて詠唱できないとき、MPに余裕があればディアを切れる前に更新します。\nMPが少ないほど遅くなり、ルーシッドドリームの基準付近では更新しません。回復と蘇生のためにMPを残します。",
+  "In a fight: on, RSR also spends the last charge while you move, if the next one is there when Divination is.\nIt also goes while someone needs a heal you cannot cast on the move.\nOff, the last charge always stays for the burst.": "戦闘中：オンなら、次のチャージがディヴィネーションまでに戻るとき、移動中に最後のチャージも使います。\n移動中に詠唱できない回復が必要なときにも使います。\nオフなら、最後のチャージは常にバースト用に残します。"
 }

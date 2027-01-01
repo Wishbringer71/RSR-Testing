@@ -777,7 +777,6 @@
   "Use a stack of Onslaught when its about to overcap while standing still": "站定时，在猛攻充能即将溢出时使用一层",
   "Use all Ley Lines charges on cooldown": "黑魔纹冷却转好即用尽所有充能",
   "Use anywhere": "在任何地方使用",
-  "Use both stacks of Lightspeed while moving": "移动时使用光速的两层充能",
   "Use both stacks of Mudras": "使用结印的两层充能",
   "Use both stacks of Onslaught during burst while standing still": "爆发期间站定时使用猛攻的两层充能",
   "Use custom timing to refresh Death's Design": "使用自定义时机续死亡烙印",
@@ -1938,5 +1937,8 @@
   "Use Oblation on another party member a tankbuster is aimed at": "对被坦克死刑瞄准的其他队员使用献奉",
   "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "战斗中：当至黑之夜无法使用时，或与其一起，对被坦克死刑瞄准的队员使用献奉。\n仅在两层充能都满时使用；最后一层留给你自己。",
   "Use Apokalypsis where it deals more than what it holds back": "在启示录的伤害高于其所耽搁的技能时使用",
-  "In a fight: Apokalypsis goes on enemies in a line, or as the last action before Waning Nocturne, while you stand still.\nNot while an area hit is announced. Moving ends it.\nOff: Being Mortal takes the recast they share.": "战斗中：站定时，对一条直线上的敌人使用启示录，或作为月之笛后无法行动阶段前的最后一个技能使用。\n有预告的范围攻击时不使用。移动会使其结束。\n关闭：共享的冷却时间由终有一死使用。"
+  "In a fight: Apokalypsis goes on enemies in a line, or as the last action before Waning Nocturne, while you stand still.\nNot while an area hit is announced. Moving ends it.\nOff: Being Mortal takes the recast they share.": "战斗中：站定时，对一条直线上的敌人使用启示录，或作为月之笛后无法行动阶段前的最后一个技能使用。\n有预告的范围攻击时不使用。移动会使其结束。\n关闭：共享的冷却时间由终有一死使用。",
+  "Use the last charge of Lightspeed while moving, when it is back for your burst": "移动时，若能在爆发前恢复，也使用光速的最后一层充能",
+  "In a fight: while you move and no spell can start, Dia goes again before it runs out, as long as you have MP to spare.\nThe less MP you have, the later; near the Lucid Dreaming line not at all, so the MP stay for heals and raises.": "战斗中：移动且无法咏唱时，只要 MP 有余，就会在天辉结束前续上。\nMP 越少续得越晚；接近醒梦的阈值时不再续，以便把 MP 留给治疗和复活。",
+  "In a fight: on, RSR also spends the last charge while you move, if the next one is there when Divination is.\nIt also goes while someone needs a heal you cannot cast on the move.\nOff, the last charge always stays for the burst.": "战斗中：开启时，若下一层充能能在占卜就绪前恢复，移动时也会使用最后一层充能。\n有人需要你移动中无法咏唱的治疗时也会使用。\n关闭时，最后一层始终留给爆发。"
 }

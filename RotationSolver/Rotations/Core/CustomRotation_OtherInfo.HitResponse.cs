@@ -12,6 +12,10 @@ namespace RotationSolver.Rotations;
 
 public partial class CustomRotation
 {
+	/// <summary>Whether RSR wants a heal now, by ability or spell, on one member or on the party.</summary>
+	private protected static bool HealWanted => (DataCenter.MergedStatus
+		& (AutoStatus.HealAreaAbility | AutoStatus.HealAreaSpell | AutoStatus.HealSingleAbility | AutoStatus.HealSingleSpell)) != 0;
+
 	/// <summary>
 	/// How many more hits of a learned series on the party the player would still take - a series running, or one an enemy
 	/// cast announces within the next GCD; 0 when none. Counted the way Liturgy of the Bell counts its triggers

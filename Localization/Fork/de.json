@@ -1490,7 +1490,6 @@
   "Use anti-knockback actions when the target casts any of these actions": "Aktionen gegen Rückstoß nutzen, wenn das Ziel eine dieser Aktionen wirkt",
   "Use anywhere": "Überall nutzen",
   "Use beneficial ground-targeted actions": "Unterstützende Aktionen mit Bodenziel nutzen",
-  "Use both stacks of Lightspeed while moving": "In Bewegung beide Ladungen Lichtgeschwindigkeit nutzen",
   "Use both stacks of Mudras": "Beide Ladungen Mudras nutzen",
   "Use both stacks of Onslaught during burst while standing still": "Im Burst beide Ladungen Sturmlauf nutzen, wenn du stillstehst",
   "Use custom potion timings": "Eigene Zeitpunkte für Tränke nutzen",
@@ -2676,5 +2675,8 @@
   "Use Oblation on another party member a tankbuster is aimed at": "Opfergabe auf ein anderes Gruppenmitglied, auf das ein Tankbuster zielt",
   "In a fight: Oblation goes on the member a tankbuster is aimed at once The Blackest Night cannot, or beside it.\nOnly with both charges up; the last one stays yours.": "Im Kampf: Opfergabe geht auf das Mitglied, auf das ein Tankbuster zielt, wenn Schwärzeste Nacht nicht geht, oder zusätzlich zu ihr.\nNur mit beiden Ladungen; die letzte bleibt dir.",
   "Use Apokalypsis where it deals more than what it holds back": "Apokalypsis nutzen, wo es mehr Schaden macht als das, was es aufhält",
-  "In a fight: Apokalypsis goes on enemies in a line, or as the last action before Waning Nocturne, while you stand still.\nNot while an area hit is announced. Moving ends it.\nOff: Being Mortal takes the recast they share.": "Im Kampf: Apokalypsis geht auf Gegner in einer Linie oder als letzte Aktion vor der Pause nach Mondflöte, während du stillstehst.\nNicht, solange ein Flächentreffer angekündigt ist. Bewegung beendet es.\nAus: Sterblichkeit nimmt die gemeinsame Abklingzeit."
+  "In a fight: Apokalypsis goes on enemies in a line, or as the last action before Waning Nocturne, while you stand still.\nNot while an area hit is announced. Moving ends it.\nOff: Being Mortal takes the recast they share.": "Im Kampf: Apokalypsis geht auf Gegner in einer Linie oder als letzte Aktion vor der Pause nach Mondflöte, während du stillstehst.\nNicht, solange ein Flächentreffer angekündigt ist. Bewegung beendet es.\nAus: Sterblichkeit nimmt die gemeinsame Abklingzeit.",
+  "Use the last charge of Lightspeed while moving, when it is back for your burst": "Die letzte Ladung Lichtgeschwindigkeit in Bewegung nutzen, wenn sie zum Burst zurück ist",
+  "In a fight: while you move and no spell can start, Dia goes again before it runs out, as long as you have MP to spare.\nThe less MP you have, the later; near the Lucid Dreaming line not at all, so the MP stay for heals and raises.": "Im Kampf: Bewegst du dich und kann kein Zauber starten, geht Dia erneut, bevor es ausläuft, solange du MP übrig hast.\nJe weniger MP, desto später; nahe der Grenze für Klartraum gar nicht, damit die MP für Heilung und Wiederbelebung bleiben.",
+  "In a fight: on, RSR also spends the last charge while you move, if the next one is there when Divination is.\nIt also goes while someone needs a heal you cannot cast on the move.\nOff, the last charge always stays for the burst.": "Im Kampf: An nutzt RSR in Bewegung auch die letzte Ladung, wenn die nächste bereitsteht, sobald Weissagung es ist.\nSie geht auch, wenn jemand eine Heilung braucht, die du in Bewegung nicht wirken kannst.\nAus bleibt die letzte Ladung immer für den Burst."
 }

@@ -7,7 +7,7 @@
 {"k":"AST_DefaultPVP.HealSingleAbility(IAction, out IAction?)","c":"e420462dd6e9","s":"2026-12-31T20:24Z"}
 {"k":"AST_DefaultPVP.HealSingleGCD(out IAction?)","c":"3c404dd946cb","s":"2026-12-31T20:24Z"}
 {"k":"AST_Reborn","c":"eb02e37ba04b","s":"2026-12-31T18:00Z"}
-{"k":"AST_Reborn.AttackAbility(IAction, out IAction?)","c":"a3b92bba5d09","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn.AttackAbility(IAction, out IAction?)","c":"13fcec6c5271","s":"2027-01-01T03:18Z"}
 {"k":"AST_Reborn.BurstMedicineWindow","c":"802bfbfe0223","t":"d28447b5038c","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"AST_Reborn.CanHealAreaSpell","c":"7201c28010ab","s":"2026-12-31T18:00Z"}
 {"k":"AST_Reborn.CanHealSingleSpell","c":"29d2f8525ff2","s":"2026-12-31T18:00Z"}
@@ -27,6 +27,7 @@
 {"k":"AST_Reborn.HealSingleGCD(out IAction?)","c":"a27a2f3c0cdb","s":"2026-12-31T20:24Z"}
 {"k":"AST_Reborn.InBurstStatus","c":"bea7dd9f4616","s":"2026-12-31T18:00Z"}
 {"k":"AST_Reborn.InBurstWindow","c":"16dc6e56c459","s":"2026-12-31T18:00Z"}
+{"k":"AST_Reborn.LightspeedToSpare","c":"41dfe46b21d2","t":"e83647d63cee","w":"session-1740","s":"2027-01-01T03:18Z","v":[]}
 {"k":"AST_Reborn.RaiseGCD(out IAction?)","c":"6526e0fb9e05","s":"2026-12-31T20:24Z"}
 {"k":"AST_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AST_Reborn.TrySustainAspectedBeneficOnTank(out IAction?)","c":"41616a980192","t":"2cef018006eb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}

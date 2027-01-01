@@ -98,8 +98,7 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether the filler heal ("Use GCD heals when there's nothing else to do") would heal now: the party's forecast
 	/// minimum lies under its line. A damage over time put on again before it is due yields to it - safety before
-	/// damage (concept 03, "Ein DoT vor seiner Zeit"); read by <see cref="DotWorthWhileCastBlocked"/> and the white mage's
-	/// early Dia.
+	/// damage (concept 03, "Ein DoT vor seiner Zeit"); read by <see cref="DotWorthWhileCastBlocked"/>.
 	/// </summary>
 	internal static bool FillerHealDue
 		=> Service.Config.HealWhenNothingTodo && DataCenter.ForecastMinHp(false) < Service.Config.HealWhenNothingTodoBelow;
@@ -107,8 +106,8 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether a damage over time on <paramref name="target"/> is worth putting on again before it is due, because no spell
 	/// with a cast time can start (<see cref="CastStartBlocked"/>) and the GCD would otherwise stay empty. With R seconds left
-	/// of its duration D it pushes the next refresh back by D - R and so saves the share (D - R) / D of a later filler, for
-	/// the MP of a whole GCD. It goes while that share is at least the share the healer has spent of the MP one Lucid
+	/// of its duration D it pushes the next refresh back by D - R and so saves the share (D - R) / D of a later filler, and
+	/// its own hit comes on top, for the MP of a whole GCD. It goes while that share is at least the share the healer has spent of the MP one Lucid
 	/// Dreaming gives back: with a full bar always, once more than that is gone never (A1450, A1482). It yields while the filler
 	/// heal would heal, which only runs when no attack does (concept 03, "Ein DoT vor seiner Zeit").
 	/// </summary>
@@ -159,7 +158,7 @@ public partial class CustomRotation
 
 	/// <summary>
 	/// Returns whether renewing a damage over time before it is due gains anything while no cast can start, and the
-	/// share of its duration gained (0..1). False when a filler heal is due, the target is missing or it dies before
+	/// share of a filler gained (0..1): the share of its duration, and for one that also hits its own hit. False when a filler heal is due, the target is missing or it dies before
 	/// the running effect ends.
 	/// </summary>
 	private static bool EarlyDotGains(IBaseAction dot, IBattleChara? target, out float gain)
@@ -179,7 +178,10 @@ public partial class CustomRotation
 			return false;
 		}
 
-		gain = 1f - (left / effect.Duration);
+		// What a refresh saves is the filler less the hit of the refresh it spares.
+		var filler = effect.FillerPotency?.Invoke() ?? 0f;
+		var hit = filler > 0f ? Math.Min(1f, (effect.HitPotency?.Invoke() ?? 0f) / filler) : 0f;
+		gain = hit + ((1f - hit) * (1f - (left / effect.Duration)));
 		return true;
 	}
 

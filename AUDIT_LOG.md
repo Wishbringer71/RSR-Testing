@@ -46149,6 +46149,14 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Antithese:* Eine falsch geschätzte Restzeit nimmt dem Boss mit Begleitern den DoT. Ohne Schätzung gilt ein Boss als langlebig; mit ihr kostet ein Fehler den Unterschied zwischen beiden Rechnungen je Erneuerung. Beim Schwarzmagier auf den Stufen 58 bis 63 fällt Thunder II auf drei Zielen nur noch beim Laufen oder vor Transpose: 240 gegen 270 Potenz je Ziel.
 - *Prüfgrad:* Rechnung aus den Wirktexten (xivapi v2 und Garland Tools, 01.01.2027) und Compile; im Kampf ungesehen, kein zweiter Prüfer.
 
+### A1740 · Im Laufen: letzte Ladung Lightspeed für den Burst, frühe Dia nach MP (01.01.2027)
+
+- *Astrologe:* Ab Werk ging im Laufen auch die letzte Ladung Lightspeed. Kam der Burst, bevor sie nachgeladen war, fehlten dort die Webplätze für Divination, Karten und Oracle. Jetzt geht sie nur, wenn die nächste Ladung da ist, sobald Divination wieder bereitsteht, oder wenn eine Heilung ansteht, die im Laufen nicht starten könnte (`LightspeedToSpare`). Die Einstellung heißt nach ihrer neuen Wirkung; der gespeicherte Wert bleibt, weil ihr interner Name gleich ist. Abklingzeit laut Spielblatt 90 s, ab Stufe 68 durch das Merkmal Hyper Lightspeed 60 s; gelesen wird sie aus dem Spiel.
+- *Weißmagier:* Im Laufen ging jeden GCD eine Dia für 400 MP, gleich wie leer die Leiste war. Sie steht jetzt unter der MP-Waage der übrigen Heiler (`DotWorthWhileCastBlocked`), die dafür den direkten Treffer mitrechnet: Eine Dia mit 27,5 s Rest bringt 31 % eines Glare III und geht damit bis rund 8800 MP, eine mit 10 s Rest 75 % und bis rund 7100 MP.
+- *Antithese:* Weniger Dia im Laufen ist weniger Schaden. Der Preis ist bei einer frischen Dia rund 107 Potenz je GCD, und er fällt nur bei knappen MP an, wo 400 MP eine Heilung oder ein Sechstel einer Wiederbelebung sind.
+- *Doppelung aufgelöst:* Die vier Heilflaggen stehen als `HealWanted` in der Basisklasse, gelesen von Dissipation und Lightspeed; die drei Zweige für Dia, Aero II und Aero sind einer.
+- *Prüfgrad:* Rechnung und Compile; im Kampf ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

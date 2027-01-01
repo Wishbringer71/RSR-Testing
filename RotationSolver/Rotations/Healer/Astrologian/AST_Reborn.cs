@@ -25,7 +25,9 @@ public sealed partial class AST_Reborn : AstrologianRotation
 	[RotationConfig(CombatType.PvE, Name = "Enable Swiftcast Restriction Logic to attempt to prevent actions other than Raise when you have swiftcast")]
 	public bool SwiftLogic { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Use both stacks of Lightspeed while moving")]
+	[RotationConfig(CombatType.PvE, Name = "Use the last charge of Lightspeed while moving, when it is back for your burst",
+		Tooltip = "In a fight: on, RSR also spends the last charge while you move, if the next one is there when Divination is.\nIt also goes while someone needs a heal you cannot cast on the move.\n"
+			+ "Off, the last charge always stays for the burst.")]
 	public bool LightspeedMove { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Use GCDs to heal. (Ignored if you are the only healer in party, or while a party member is about to fall)",
@@ -490,7 +492,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 
 		if (InCombat)
 		{
-			if (!HasLightspeed && IsMoving && LightspeedPvE.CanUse(out act, usedUp: LightspeedMove))
+			if (!HasLightspeed && IsMoving && LightspeedPvE.CanUse(out act, usedUp: LightspeedMove) && LightspeedToSpare)
 			{
 				return true;
 			}
