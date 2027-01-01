@@ -131,8 +131,9 @@
 {"k":"OtherConfiguration.MeasureAreaShare(uint, float, bool)","c":"3095d05fe683","t":"60654383bba0","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"OtherConfiguration.MeasureCrucibleByRank(CrucibleRankStore, uint, int, bool)","c":"b62a7ab578d5","t":"2e2f1461111b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.MeasureHitSeries(uint, int, int, float, bool, bool)","c":"05a5f494354e","t":"6df9a69c74bd","w":"session-1724","s":"2027-01-01T01:13Z","v":[]}
-{"k":"OtherConfiguration.MeasureMarkerHit(string, uint, float, out string?)","c":"f6ba33579ce0","t":"a74e57e66715","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.MeasureMarkerHit(string, uint, float, out string?)","c":"1c538cf60c93","t":"ae099c4a3d1b","w":"session-1726","s":"2027-01-01T01:41Z","v":[]}
 {"k":"OtherConfiguration.MeasureTankbuster(uint, TankbusterReading, bool)","c":"e41b75f5c187","t":"3861e6eb4135","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.NoteSpread(TankbusterMarkerHit, float, string?)","c":"c609bbf1a4ee","t":"3319d52c706a","w":"session-1726","s":"2027-01-01T01:38Z","v":[]}
 {"k":"OtherConfiguration.OrderList","c":"8cb9bbbcaefa","x":"Stores a job priority order. The file holds the whole order once the player changed it, and an empty list while it equals the built-in one.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.OrderList.Apply(List<Job>, List<Job>)","c":"a576b4965d31","x":"Returns the stored order cut to the jobs the built-in order knows, without duplicates, and puts the missing built-in jobs at the end.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.OrderList.Copy(List<Job>)","c":"8aa1e1303f8e","s":"2026-12-31T18:00Z"}
@@ -257,10 +258,10 @@
 {"k":"RevisionQuarantine","c":"d3bb5a4a10fe","t":"15a9c1582c8a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RotationSolverRecord","c":"810a22548d7a","t":"582f7d48c6aa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Sighting","c":"fbaed0674aa6","t":"2554553d7dcc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"SightingRules","c":"201d432b6d62","t":"7a045d14993d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SightingRules","c":"201d432b6d62","t":"a3ea57eaa2e6","w":"session-1726","s":"2027-01-01T01:38Z","v":[]}
 {"k":"SightingRules.Copy(Dictionary<uint, Sighting>)","c":"666a13ff2a76","t":"f31d5979fefa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SightingRules.IsRefuted(Dictionary<uint, Sighting>, uint)","c":"5970c9f95bad","t":"0ec21ffb11d7","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"SightingRules.Running(Dictionary<uint, Sighting>, uint, bool, string)","c":"4eabd23ea26a","t":"6bd8fff58b17","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SightingRules.Running(Dictionary<uint, Sighting>, uint, bool, string)","c":"35e7cc2b1391","t":"602a09854c19","w":"session-1726","s":"2027-01-01T01:38Z","v":[]}
 {"k":"SightingRules.SeenWith(Dictionary<uint, Sighting>, uint, bool, string?)","c":"6be3313db4f9","t":"1be0e8e7140e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SightingRules.SeenWithout(Dictionary<uint, Sighting>, uint, string?)","c":"6b97e371feb0","t":"506a3345218d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SightingRules.Whole(Dictionary<uint, Sighting>?)","c":"ffddd9cae7ce","t":"8db9bec17db7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
@@ -289,7 +290,9 @@
 {"k":"SwitchText","c":"ec29e6fa7c94","t":"5d7a437c0add","w":"session-2026-12-31","s":"2026-12-31T19:36Z","v":[]}
 {"k":"SwitchText.TryRead(string?, bool, out bool)","c":"8a1ddc199ad0","t":"cfe9c41efe76","w":"session-2026-12-31","s":"2026-12-31T19:36Z","v":[]}
 {"k":"TankbusterMarkerHit","c":"8b67bb1e30b0","t":"5c16e9fb6e26","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterMarkerHit.IsScattered","c":"9861ab058133","t":"c0a3010fb1d6","w":"session-1726","s":"2027-01-01T01:38Z","v":[]}
 {"k":"TankbusterMarkerHit.Latest","c":"9f9bd9f1dfc5","t":"676ff3913979","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterMarkerHit.Scatter","c":"af090192c2a8","t":"7f0c2e211ae4","w":"session-1726","s":"2027-01-01T01:38Z","v":[]}
 {"k":"TankbusterReading","c":"0a639d58d7fd","t":"760aa391f00a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterReading.Higher(TankbusterReading, TankbusterReading)","c":"dfb08837c165","t":"4e6e44bd4562","w":"session-1718","s":"2027-01-01T00:49Z","v":[]}
 {"k":"TankbusterReading.IsValid(TankbusterReading)","c":"7c97968eb61f","t":"1f2a0569c2b1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}

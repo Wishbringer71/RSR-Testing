@@ -1803,7 +1803,8 @@ bis zum Fall; die Spur schreibt „phantom attacks: held for the burst …“ mi
 **Gelernte Elementarschwächen** (A1293). Welche Schwäche ein Gegner in Kreszentia hat, steht für einen Teil fest im Code
 (`StatusHelper`, von Hand gepflegt); für die übrigen merkt sich RSR, welche Schwäche Occult Libra an ihm gezeigt hat. Beide
 gelten gleich: Die Elementaraktion, deren Schwäche bekannt ist, geht vor der anderen, ohne dass Occult Libra gerade wirkt.
-Eine gelernte Schwäche ist so sicher wie eine eingetragene, denn der Status erscheint nur, wo der Gegner sie hat. Ob die
+Eine gelernte Schwäche ist so sicher wie eine eingetragene, denn der Status erscheint nur, wo der Gegner sie hat.
+Zeigt er später eine andere, gilt diese (Konzept 13, „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“). Ob die
 Schwäche ohne sichtbaren Status die höhere Potenz bringt, ist für beide Quellen unbelegt; gilt es nicht, bleibt allein
 die Reihenfolge der Elemente, und die kostet nichts. „Occult Crescent - Track elemental weaknesses“ ist deshalb ab Werk an.
 

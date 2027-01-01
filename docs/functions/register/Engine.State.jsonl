@@ -442,7 +442,7 @@
 {"k":"DataCenter.TheMerchantsTale","c":"1c2ad57aad14","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.TheMerchantsTaleAdvanced","c":"aad433b61684","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.TimeSinceLastAction","c":"3f8a576458c0","s":"2026-12-31T18:00Z"}
-{"k":"DataCenter.TryGetAimedTankbuster(IBattleChara, out uint, out IBattleChara?, out float)","c":"4290f749a18f","t":"73f966a57637","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.TryGetAimedTankbuster(IBattleChara, out uint, out IBattleChara?, out float)","c":"881441afb70e","t":"73f966a57637","w":"session-1726","s":"2027-01-01T01:39Z","v":[]}
 {"k":"DataCenter.TryGetCastAction(IBattleChara, out Action)","c":"815453b0a609","t":"eb70a69a2e17","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.TryGetMarkerHit(string, out TankbusterMarkerHit?)","c":"06f0b88c94f0","t":"6eca8cade7ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.UnnamedTankbusterIsForAnotherTank","c":"25f26d71de7d","t":"b7939fcbb364","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

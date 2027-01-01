@@ -302,13 +302,15 @@ internal static partial class TankbusterMarkerWatch
 	/// The hit learned for a tankbuster marker standing on <paramref name="objectId"/> (not on the list of markers without
 	/// a hit), with the seconds left until it by the shortest learned time - the marker whose hit comes first when several
 	/// stand. From then until the longest learned time none are left: the hit is due any moment (A1321). None once it landed.
-	/// For the tank plan when no cast comes with the marker (concept 09, A340).
+	/// For the tank plan when no cast comes with the marker (concept 09, A340); wait: the seconds after that in which the
+	/// hit can still come, where its delay scatters.
 	/// </summary>
-	public static bool LearnedHitOn(ulong objectId, out uint actionId, out float remaining, out float delay)
+	public static bool LearnedHitOn(ulong objectId, out uint actionId, out float remaining, out float delay, out float wait)
 	{
 		actionId = 0;
 		remaining = float.MaxValue;
 		delay = 0f;
+		wait = 0f;
 		var queue = DataCenter.VfxDataQueue;
 		if (queue == null || queue.IsEmpty)
 		{
@@ -341,6 +343,7 @@ internal static partial class TankbusterMarkerWatch
 				actionId = hit.ActionId;
 				remaining = left;
 				delay = hit.Delay;
+				wait = Math.Max(0f, hit.Delay + hit.Scatter - stood - left);
 			}
 		}
 

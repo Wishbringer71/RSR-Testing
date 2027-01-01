@@ -45995,6 +45995,19 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Prüfmittel:* `learned_revision_model.py` über mehrere Versionen; der Prüfrahmen spielt den C#-Speicher über vier Versionen mit Speichern und Laden, dazu vier eingebaute Defekte. `check_learned_writes.py` kannte noch die Bedingungen vor A1724 und hielt die schärferen für fehlend; es verlangt jetzt auch den toten Wirkenden, geblockte und parierte Treffer und den Betrag über der Stufe des Inhalts, je mit eigenem Defekt im Selbsttest.
 - *Prüfgrad:* Modell, Prüfrahmen samt Selbsttest, Compile; im Spiel ungesehen, kein zweiter Prüfer. Ein älteres RSR liest die Datei weiter und lässt nur den angefangenen Beleg weg.
 
+### A1726 · Gelernte Wirken, Elementarschwächen und Markertreffer: wann ein Eintrag fällt (01.01.2027)
+
+- *Umfang:* TODO-Zeile „Pyretisch, schädliches Wirken, Elementarschwächen, Markertreffer“, vier von vier Teilen; damit ist sie abgearbeitet.
+- *Pyretisch-Wirken (Konzept 13, 4c):* Zwei der gelernten Wirken zielen auf den Wirkenden selbst und treffen alle um ihn. Dort konnte nie eine Landung als „ohne den Status“ zählen, und RSR hielt nach einem Patch für immer Zauber zurück. Jetzt ist jedes mit Schaden getroffene Mitglied Zeuge. Landungen ohne zählen über Spielversionen weiter, bis eine Version ihn wieder zeigt; mit ein bis zwei Landungen je Hotfix fiele ein Eintrag sonst nie. Bekommt jemand außerhalb der Gruppe den Status, zählt die Landung nicht.
+- *Schädliche Wirken (Stufe 7):* Ein Wirken auf einen Spieler legt seinen Status womöglich nur auf ihn. Traf es nebenbei andere Mitglieder mit Schaden, galt das als Gegenbeleg, und Schlaf oder Betäubung gegen dieses Wirken konnten wegfallen. Jetzt zählt nur das Balkenziel. Stärkte ein Wirken einen anderen Gegner, ist es erst widerlegt, wenn es wieder einen anderen erreichte.
+- *Elementarschwächen:* Zeigt ein Gegner eine nicht vermerkte Schwäche, bleibt von den vermerkten nur, was er gerade trägt. Der Konzeptsatz „die zuletzt gesehene gilt“ war zu eng: Mehrere eingetragene Gegner haben zwei zugleich.
+- *Markertreffer (Stufe 6):* Steht ein Tankbuster-Marker vor Treffern zu verschiedenen Zeiten, ersetzten drei späte in Folge den frühen Verzug, und gegen den nächsten frühen Treffer käme der Schutz zu spät. Zwei Messungen derselben Version um mehr als 0,2 s auseinander sperren die Ersetzung jetzt dauerhaft. Der Tankplan zählt dort nur Mittel, die bis zum spätesten Treffer stehen.
+- *Entwurfsfehler, am Prüfrahmen gefunden:* Der Abstand zum längsten Verzug taugt nicht als Streuung, weil er schon mit der ersten späten Messung einer neuen Version steigt; damit wäre nie mehr etwas ersetzt worden. Die Streuung wird deshalb je Version gemessen. Dadurch wurde die Bedingung, dass die späten Messungen zusammenliegen, überflüssig; sie ist samt ihrem Feld entfernt.
+- *Antithese:* „Zwei Landungen ohne aus zwei Hotfixes widerlegen zu schnell.“ Sie müssen mehr sein als die Landungen mit Status in der letzten Version, die ihn zeigte, und eine einzige mit ihm stellt den Eintrag wieder her; bis dahin bekommt der Spieler einmal den Treffer. „Der längere Horizont lässt kurze Mittel weg.“ Die gehen daneben aus der gewöhnlichen Abwehr, die ein gelernter Treffer nicht zurückhält.
+- *Preis:* Ein schädliches Wirken auf einen Spieler, der nicht zur Gruppe gehört, zählt nie als Gegenbeleg; der Eintrag bleibt, die sichere Richtung.
+- *Prüfmittel:* `Locks.cs` und `Markers.cs` mit den neuen Regeln, sechs neue eingebaute Defekte; `check_learned_writes.py` hält die Verdrahtung mit vier weiteren.
+- *Prüfgrad:* Prüfrahmen samt Selbsttest, Compile; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -124,12 +124,16 @@ SERIES_MEASURES = (
     (HARMFUL, 'every landing with a mark counted as a sighting with it', re.compile(
         r'SightingRules\.SeenWith\(OtherConfiguration\.HarmfulCastSightings,')),
     (HARMFUL, 'a landing without counted only where it reached every learned mark', re.compile(
+        r'\(HarmfulCast\.HarmsMember\s*\|\s*HarmfulCast\.AidsEnemy\s*\|\s*HarmfulCast\.AidsOther\)\s*'
         r'&\s*~reached\)\s*!=\s*HarmfulCast\.None\)\s*\{\s*return;\s*\}\s*refuted\s*=\s*'
         r'SightingRules\.SeenWithout\(OtherConfiguration\.HarmfulCastSightings,', re.S)),
     (UNIVERSAL, 'a status on a member reached only where the hit did damage', re.compile(
-        r'onYourSide\s*&&\s*HasDamage\(effect\)\s*\?\s*HarmfulCast\.HarmsMember')),
+        r'onYourSide\s*&&\s*\(aimedAt\s*==\s*0\s*\|\|\s*aimedAt\s*==\s*effect\.TargetID\)\s*&&\s*HasDamage\(effect\)\s*\?\s*'
+        r'HarmfulCast\.HarmsMember')),
+    (UNIVERSAL, 'aid to another enemy reached only where the landing reached one', re.compile(
+        r'onEnemy\s*&&\s*effect\.TargetID\s*!=\s*source\.GameObjectId\s*\?\s*HarmfulCast\.AidsOther')),
     (UNIVERSAL, 'the reached marks passed to the learning', re.compile(
-        r'HarmfulCasts\.Learn\(action,[^;]*,\s*reached\)')),
+        r'HarmfulCasts\.Learn\(action,[^;]*,\s*harmedOutside\s*\?\s*reached\s*&\s*~HarmfulCast\.HarmsMember\s*:\s*reached\)')),
     (STORE, 'the sightings of harmful casts loaded whole', re.compile(
         r'new\s+LocalFile<[^(]*\(nameof\(HarmfulCastSightings\)(?:(?!new\s+LocalFile).)*?SightingRules\.Whole\(v\)', re.S)),
     (STORE, 'a local store read back from its copies when its file is unreadable', re.compile(
@@ -343,15 +347,16 @@ def self_test():
                 ? (HarmfulCast)marks : HarmfulCast.None;
             lifted = SightingRules.SeenWith(OtherConfiguration.HarmfulCastSightings, action.RowId, before != 0, game);
             if (!OtherConfiguration.HarmfulEnemyCasts.TryGetValue(actionId, out var learned)
-                || ((HarmfulCast)learned & (HarmfulCast.HarmsMember | HarmfulCast.AidsEnemy) & ~reached) != HarmfulCast.None)
+                || ((HarmfulCast)learned & (HarmfulCast.HarmsMember | HarmfulCast.AidsEnemy | HarmfulCast.AidsOther) & ~reached) != HarmfulCast.None)
             {
                 return;
             }
 
             refuted = SightingRules.SeenWithout(OtherConfiguration.HarmfulCastSightings, actionId, game);''',
         UNIVERSAL: '''
-            reached |= HarmfulCast.AidsEnemy | (onYourSide && HasDamage(effect) ? HarmfulCast.HarmsMember : HarmfulCast.None);
-            HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown, reached);''',
+            reached |= HarmfulCast.AidsEnemy | (onEnemy && effect.TargetID != source.GameObjectId ? HarmfulCast.AidsOther : HarmfulCast.None)
+                | (onYourSide && (aimedAt == 0 || aimedAt == effect.TargetID) && HasDamage(effect) ? HarmfulCast.HarmsMember : HarmfulCast.None);
+            HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown, harmedOutside ? reached & ~HarmfulCast.HarmsMember : reached);''',
     }
     assert not series_problems(good), f'the intact series measures were rejected: {series_problems(good)}'
     broken_cases = (
@@ -419,9 +424,14 @@ def self_test():
         (HARMFUL, 'lifted = SightingRules.SeenWith(', 'lifted = SightingRules.IsRefuted(',
          'every landing with a mark counted as a sighting with it'),
         (HARMFUL, ' & ~reached)', ')', 'a landing without counted only where it reached every learned mark'),
-        (UNIVERSAL, 'onYourSide && HasDamage(effect) ?', 'onYourSide ?',
+        (HARMFUL, ' | HarmfulCast.AidsOther)', ')', 'a landing without counted only where it reached every learned mark'),
+        (UNIVERSAL, ' && HasDamage(effect) ?', ' ?',
          'a status on a member reached only where the hit did damage'),
-        (UNIVERSAL, 'marks, shown, reached)', 'marks, shown, HarmfulCast.None)', 'the reached marks passed to the learning'),
+        (UNIVERSAL, '(aimedAt == 0 || aimedAt == effect.TargetID) && ', '', 'a status on a member reached only where the hit did damage'),
+        (UNIVERSAL, 'onEnemy && effect.TargetID != source.GameObjectId ?', 'onEnemy ?',
+         'aid to another enemy reached only where the landing reached one'),
+        (UNIVERSAL, 'harmedOutside ? reached & ~HarmfulCast.HarmsMember : reached)', 'reached)', 'the reached marks passed to the learning'),
+        (UNIVERSAL, 'HarmfulCast.HarmsMember : reached)', 'HarmfulCast.HarmsMember : HarmfulCast.None)', 'the reached marks passed to the learning'),
         (STORE, 'HarmfulCastSightings = SightingRules.Whole(v); } })', 'HarmfulCastSightings = v; } })',
          'the sightings of harmful casts loaded whole'),
         (STORE, 'ReadList<T>(FilePath)', 'ReadFile<T>(FilePath)',

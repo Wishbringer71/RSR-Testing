@@ -26,6 +26,37 @@ internal sealed class TankbusterMarkerHit
 	public float Latest => Math.Max(Delay, Longest);
 
 	/// <summary>
+	/// Two readings of one game version lay further apart than a set delay scatters: the marker stands before hits at
+	/// several times, and later readings of a new version refute nothing (concept 13, "Stufe 6", Markertreffer). Null in a
+	/// file from before it was noted; read it through <see cref="IsScattered"/>.
+	/// </summary>
+	public bool? Scatters { get; set; }
+
+	/// <summary>The game version whose readings <see cref="SpreadShortest"/> and <see cref="SpreadLongest"/> hold.</summary>
+	public string? SpreadGame { get; set; }
+
+	/// <summary>The shortest delay read in <see cref="SpreadGame"/>, in seconds.</summary>
+	public float SpreadShortest { get; set; }
+
+	/// <summary>The longest delay read in <see cref="SpreadGame"/>, in seconds.</summary>
+	public float SpreadLongest { get; set; }
+
+	/// <summary>
+	/// <see cref="Scatters"/>, or for an entry from before it was noted, whether its longest delay lies further behind the
+	/// shortest than a set delay scatters while no later reading of a new version waits.
+	/// </summary>
+	[Newtonsoft.Json.JsonIgnore]
+	public bool IsScattered => Scatters ?? (LaterReadings == 0 && Latest > Delay + OtherConfiguration.MarkerDelayScatter);
+
+	/// <summary>
+	/// Seconds after <see cref="Delay"/> for which the hit can still come: where the delay scatters, or while later readings
+	/// of a new version wait, until <see cref="Latest"/>; otherwise none, since the longest delay never falls and a patch may
+	/// have laid the hit earlier.
+	/// </summary>
+	[Newtonsoft.Json.JsonIgnore]
+	public float Scatter => IsScattered || LaterReadings > 0 ? Latest - Delay : 0f;
+
+	/// <summary>
 	/// The marker's last appearance here brought no hit. One such miss is a phase change or a broken cast; a second in a row
 	/// puts the marker on the list of those without a hit (concept 09, "Selbstkorrektur statt Zählschwelle", A1322).
 	/// </summary>
@@ -45,7 +76,4 @@ internal sealed class TankbusterMarkerHit
 
 	/// <summary>The shortest of those readings, in seconds: the delay that replaces the old one once they refute it.</summary>
 	public float LaterShortest { get; set; }
-
-	/// <summary>The longest of those readings, in seconds: they refute only while they lie within the tolerance of each other.</summary>
-	public float LaterLongest { get; set; }
 }

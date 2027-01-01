@@ -24,6 +24,10 @@ static class MarkerHarness
 		public string? LaterIn;
 		public List<float> Later = [];
 		public int Refutations;
+		// Every reading of the action per version that could be read; two of one version apart beyond the tolerance, and the
+		// marker stands before hits at several times.
+		readonly Dictionary<string, List<float>> _byVersion = [];
+		public bool Scatters => _byVersion.Values.Any(r => r.Max() > r.Min() + Tolerance);
 
 		public void Read(uint action, float delay, string? game)
 		{
@@ -36,9 +40,12 @@ static class MarkerHarness
 				Confirmed = game;
 				LaterIn = null;
 				Later = [];
+				_byVersion.Clear();
+				Keep(delay, game);
 				return;
 			}
 
+			Keep(delay, game);
 			Longest = Math.Max(Longest, delay);
 			var later = delay > Delay + Tolerance;
 			if (!later)
@@ -62,7 +69,7 @@ static class MarkerHarness
 			}
 
 			Later.Add(delay);
-			if (Later.Count >= 3 && Later.Max() <= Later.Min() + Tolerance)
+			if (!Scatters && Later.Count >= 3 && Later.Max() <= Later.Min() + Tolerance)
 			{
 				Delay = Later.Min();
 				Confirmed = game;
@@ -71,6 +78,24 @@ static class MarkerHarness
 				Refutations++;
 			}
 		}
+
+		void Keep(float delay, string? game)
+		{
+			if (game == null)
+			{
+				return;
+			}
+
+			if (!_byVersion.TryGetValue(game, out var readings))
+			{
+				_byVersion[game] = readings = [];
+			}
+
+			readings.Add(delay);
+		}
+
+		// Seconds after the delay in which the hit can still come.
+		public float Wait => Scatters || Later.Count > 0 ? Longest - Delay : 0f;
 	}
 
 	// Fixed sequences for the cases random runs reach seldom: (readings as action, delay, game), the delay and version the
@@ -85,6 +110,8 @@ static class MarkerHarness
 		("later readings in the confirmed version refute nothing", [(10, 6f, "a"), (10, 9f, "a"), (10, 9f, "a"), (10, 9f, "a")], 6f, "a"),
 		("scattered later readings refute nothing", [(10, 6f, "a"), (10, 9f, "b"), (10, 12f, "b"), (10, 9f, "b")], 6f, "a"),
 		("a confirming hit in an unreadable version drops the later ones", [(10, 6f, "a"), (10, 9f, "b"), (10, 9f, "b"), (10, 6f, null), (10, 9f, "b")], 6f, "a"),
+		("a marker once seen before hits at two times in one version refutes nothing", [(10, 6f, "a"), (10, 9f, "a"), (10, 9f, "b"), (10, 9f, "b"), (10, 9f, "b")], 6f, "a"),
+		("an early and then three late hits in the new version refute nothing", [(10, 6f, "a"), (10, 6f, "b"), (10, 9f, "c"), (10, 6f, "c"), (10, 9f, "d"), (10, 9f, "d"), (10, 9f, "d")], 6f, "c"),
 		("another action replaces", [(10, 6f, "a"), (11, 9f, "b")], 9f, "b"),
 	];
 
@@ -128,7 +155,7 @@ static class MarkerHarness
 
 		if (failures.Count == 0)
 		{
-			Console.WriteLine($"{Cases.Length} marker cases and {runs} marker runs ({refuted} refutations): ACTION, DELAY, LONGEST, MISSED, VERSION, LATER, ROUND TRIP hold on the C# store");
+			Console.WriteLine($"{Cases.Length} marker cases and {runs} marker runs ({refuted} refutations): ACTION, DELAY, LONGEST, SCATTER, MISSED, VERSION, LATER, ROUND TRIP hold on the C# store");
 			return 0;
 		}
 
@@ -210,6 +237,10 @@ static class MarkerHarness
 			else if (entry.Latest != oracle.Longest)
 			{
 				found.Add("LONGEST: the entry does not keep the longest delay of its action");
+			}
+			else if (entry.IsScattered != oracle.Scatters || entry.Scatter != oracle.Wait)
+			{
+				found.Add("SCATTER: the entry tells hits at several times, or how long one can still come, otherwise than the concept");
 			}
 			else if (entry.Game != oracle.Confirmed)
 			{

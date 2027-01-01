@@ -151,9 +151,9 @@ When a status that damages every action - Pyretic, Causality - will land on the 
 | Learn(Lumina.Excel.Sheets.Action, uint) | Stores that an enemy action lays a status that damages every action, and notes the sighting for the current game version, which lifts an earlier refutation. The trace names only a new or changed entry and a lifted refutation. | beschrieben |
 | LearnedCount | The enemy actions learned to lay such a status, as of this update. | 1× bestätigt |
 | NoteHold(string) | One trace line per coming landing, when a press, a cast or an auto-attack is held for it. | 1× bestätigt |
-| ObserveLanding(ActionEffectSet) | An enemy action's landing: it resolves the wait for it; if it laid a status that damages every action on a party member, the action is learned; and if a learned action hit its target, a party member, without laying it, that is counted … | 1× bestätigt |
+| ObserveLanding(ActionEffectSet) | An enemy action's landing: it resolves the wait for it; if it laid a status that damages every action on a party member, the action is learned; and if a learned action hit its target, a party member, or as an area around its caster any … | beschrieben |
 | RefutedCount | Of LearnedCount, the actions a game version refuted: they hold no spells (concept 13, "Stufe 4", 4c). | 1× bestätigt |
-| SeenWithout(Lumina.Excel.Sheets.Action, ulong) | A learned action landed on its target, a party member, with damage and laid the status on nobody. A target that carried it already says nothing; nor does a landing in a game version that cannot be read. | 1× bestätigt |
+| SeenWithout(Lumina.Excel.Sheets.Action) | A learned action landed with damage on those it would lay the status on (\_struck) and laid it on nobody. One who carried it already says nothing; nor does a landing in a game version that cannot be read. | beschrieben |
 | StopIn() | Seconds until acting does harm: under a status the player carries ( NoCastingStatusHelper.Stop) or under BossModReborn's "Stop everything!", whichever is sooner; float.MaxValue for neither. | 1× bestätigt |
 | StopModeIn() | Seconds until acting does harm under BossModReborn's "Stop everything!"; 0 once that moment has passed or cannot be read while the mode is given; float.MaxValue without the mode (A1283). | 1× bestätigt |
 | Update() | Follows, once per update in combat, the casts of learned actions by every enemy-side figure, helpers included, and keeps an ended cast up to a GCD until its landing is seen. | beschrieben |
@@ -161,7 +161,7 @@ When a status that damages every action - Pyretic, Causality - will land on the 
 
 ## ActionPenaltyWatch.Cast
 
-A cast of a learned action: when its bar ends, when it was last seen, whether its landing reaches the player, and its target as the cast bar shows it - the one landing that can show the action no longer lays the status (concept 13, "Stufe 4", 4c). (1× bestätigt)
+A cast of a learned action: when its bar ends, when it was last seen, whether its landing reaches the player, and its target as the cast bar shows it - only on him, or on everybody hit where it is the caster itself, can a landing show that the action no longer lays the status (concept 13, "Stufe 4", 4c). (beschrieben)
 
 [ActionPenaltyWatch.cs](../../RotationSolver/Engine/Helpers/ActionPenaltyWatch.cs)
 
@@ -1261,7 +1261,7 @@ One raid buff use of another member in this fight: caster, status, action, the c
 
 ## HarmfulCast
 
-What an enemy action was seen to do when it landed (concept 08, "Andere schädliche Wirkungen", A995). (**verlässlich**)
+What an enemy action was seen to do when it landed (concept 08, "Andere schädliche Wirkungen", A995). (beschrieben)
 
 [HarmfulCasts.cs](../../RotationSolver/Engine/Helpers/HarmfulCasts.cs)
 
@@ -1273,10 +1273,10 @@ The enemy actions whose landing harmed beyond an area on the party: a detrimenta
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Learn(Lumina.Excel.Sheets.Action, string, HarmfulCast, uint, HarmfulCast) | A landing of action by sourceName did marks: stored, saved and written to the trace when it adds a mark. | 1× bestätigt |
+| Learn(Lumina.Excel.Sheets.Action, string, HarmfulCast, uint, HarmfulCast) | A landing of action by sourceName did marks: stored, saved and written to the trace when it adds a mark. | beschrieben |
 | LearnedShown(int) | Whether a stored value was learned from shown statuses only (A1001) - the store keeps no other. | 1× bestätigt |
 | Of(uint) | Returns the marks of what actionId was seen to do; HarmfulCast.None before its first such landing and also while the running game version refutes what was learned. | beschrieben |
-| SeenWithout(uint, string, string, HarmfulCast, string) | A landing of a learned action that did nothing it was learned for (concept 13, "Stufe 7", A1049): a sighting without only where it reached the place of every learned mark - a landing on enemies alone says nothing about a status on members. | 1× bestätigt |
+| SeenWithout(uint, string, string, HarmfulCast, string) | A landing of a learned action that did nothing it was learned for (concept 13, "Stufe 7", A1049): a sighting without only where it reached the place of every learned mark - a landing on enemies alone says nothing about a status on members. | beschrieben |
 
 ## HeadMarker
 
@@ -2302,7 +2302,7 @@ Measures what a tankbuster now being cast at the player, a tank in combat, is ex
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddLearnedCast(IBattleChara, float, float) | The learned hit as a cast for the plan. | 1× bestätigt |
+| AddLearnedCast(IBattleChara, float, float) | The learned hit as a cast for the plan. | beschrieben |
 | AimedAtOtherMember(ulong, ulong) | Whether a cast aimed at this object is aimed at a party member other than the player: then it is that member's. | 1× bestätigt |
 | AttackTypeOf(uint) | = Service.GetSheet\<Lumina.Excel.Sheets.Action\>().TryGetRow(actionId, out var row) ? row.AttackType.RowId : 0u | abgeleitet |
 | BarrierAt(IBattleChara, float, float) | The barrier counts only when it still stands at the horizon; the earliest barrier's end decides, so a short one beside a long one counts none, and one without a known status counts none. | 1× bestätigt |
@@ -2333,7 +2333,7 @@ Measures what a tankbuster now being cast at the player, a tank in combat, is ex
 | SinceReading | Seconds since the last reading of the casts: what a reader has to take off their remaining time to compare it with a status or cooldown read now, on the same clock. | 1× bestätigt |
 | TableKnows(uint, out bool) | Whether the table holds a reading of actionId that is no raidwide, and whether it knows it only from the landings of an enemy's cast at its own target, a tank ( TankbusterReading.AimedOnly, A452): the plan reads such a cast at the player … | 1× bestätigt |
 | TookCastFor(uint) | Whether a cast of actionId was taken as coming at the player until at most one GCD ago - the time the hit needs to arrive after its cast. | 1× bestätigt |
-| Trace(Cast) | One line per cast, written when it is first seen, so the file shows what the plan was built on. | 1× bestätigt |
+| Trace(Cast) | One line per cast, written when it is first seen, so the file shows what the plan was built on. | beschrieben |
 | Update() | Rebuilds every frame the tankbusters coming at the player, the soonest measured one and whether he is impervious to all; measures the press spacing and marks own statuses that have shown. | beschrieben |
 
 ## TankbusterForecast.Cast
@@ -2396,7 +2396,7 @@ Learns which tankbuster markers are not tankbusters (concept 09, "Tankbuster-Mar
 | KeyOf(VfxNewData) | The entry the marker's watch was opened under - the boss of that moment -, else the one it would open now. | 1× bestätigt |
 | Learn(Watch) | What hit after the marker, for the tank plan to meet the marker when no cast comes with it (concept 09, A340). | **verlässlich** |
 | LearnAs(ulong, uint, uint) | The first hit after a marker on targetId, hitId, counts in the tankbuster table under key - the id of the cast it landed from (A454): learned as that, so the plan for a marker with no cast reads the whole series the table keeps there. | 1× bestätigt |
-| LearnedHitOn(ulong, out uint, out float, out float) | The hit learned for a tankbuster marker standing on objectId (not on the list of markers without a hit), with the seconds left until it by the shortest learned time - the marker whose hit comes first when several stand. | 1× bestätigt |
+| LearnedHitOn(ulong, out uint, out float, out float, out float) | The hit learned for a tankbuster marker standing on objectId (not on the list of markers without a hit), with the seconds left until it by the shortest learned time - the marker whose hit comes first when several stand. | beschrieben |
 | LongestEnemyCastRemaining() | The targetable enemies and the untargetable helpers: a helper often casts the hit a marker announces, and read from the hostile list alone the window closed one GCD after the marker left the queue, before such a hit (A334). | 1× bestätigt |
 | NamedSeconds(string) | Returns the seconds a marker's effect path names until its hit; 0 when it names none. | beschrieben |
 | RecordHit(ulong, uint, bool) | An enemy action that is not an auto-attack damaged targetId. | 1× bestätigt |
@@ -2418,6 +2418,7 @@ Learns what each tankbuster does unmitigated - all hits of one cast on one tank 
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
+| AimedAtPlayer(ulong, uint) | The player the followed cast of this action by this caster is or was last aimed at; 0 where it is aimed at no player or is not followed - a raidwide, a cast out of combat, or none seen. | beschrieben |
 | CarriedVulnerability(IBattleChara, List\<uint\>) | True when the target carried a tankbuster vulnerability before this hit, leaving out the statuses the hit itself applied. | beschrieben |
 | CastOf(IBattleChara, ulong, Lumina.Excel.Sheets.Action, bool, DateTime) | The followed cast a hit belongs to (concept 13, A454): its own id, else its name - a boss's visual cast and its hits share it -, aimed at the struck player or at none, whose window is open; the caster's own before another's, which counts … | 1× bestätigt |
 | ClearCasts() | Stores the series still open - out of combat they are complete, but for a hit whose absorbed part is still to be known - and forgets the casts followed by UpdateCasts, with the rest of the target lists. | 1× bestätigt |

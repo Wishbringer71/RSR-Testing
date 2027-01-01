@@ -24,7 +24,7 @@ internal partial class OtherConfiguration
 
 	// The scatter of a marker's delay to its hit, in seconds (concept 13, "Stufe 6", A1262): where the hit follows at a set
 	// time it is at most 0.14 s, at 5 s as at 13 s; markers before several hits scatter by 0.31 s and more.
-	private const float MarkerDelayScatter = 0.2f;
+	internal const float MarkerDelayScatter = 0.2f;
 
 	/// <summary>A copy of a learned store taken under its lock, for the save that runs beside the game thread.</summary>
 	private static Dictionary<uint, T> CopyUnder<T>(object gate, Dictionary<uint, T> store)
@@ -122,7 +122,8 @@ internal partial class OtherConfiguration
 	/// Markertreffer). Another action than stored replaces the entry. The same action confirms the stored delay unless it
 	/// comes later by more than the tolerance; the shorter delay stays, and the longest is kept beside it. In another game version, three readings in a row
 	/// later than that and within the tolerance of each other refute it - the steady drop of stage 3, with the delay's
-	/// reciprocal as the figure -, and the shortest of them becomes the delay. Returns whether the entry changed;
+	/// reciprocal as the figure -, and the shortest of them becomes the delay. Not where readings of one version ever lay
+	/// further apart than the tolerance: there the marker stands before several hits, and three late ones in a row are chance. Returns whether the entry changed;
 	/// <paramref name="refuted"/> is the trace line of a refutation.
 	/// </summary>
 	internal static bool MeasureMarkerHit(string key, uint actionId, float delay, out string? refuted)
@@ -131,12 +132,17 @@ internal partial class OtherConfiguration
 		var game = GameVersion;
 		if (!TankbusterMarkerHits.TryGetValue(key, out var known) || known.ActionId != actionId)
 		{
-			TankbusterMarkerHits[key] = new TankbusterMarkerHit { ActionId = actionId, Delay = delay, Longest = delay, Game = game };
+			TankbusterMarkerHits[key] = new TankbusterMarkerHit { ActionId = actionId, Delay = delay, Longest = delay, Game = game, Scatters = false };
+			_ = NoteSpread(TankbusterMarkerHits[key], delay, game);
 			return true;
 		}
 
+		// Read before the longest delay rises with this reading: an entry from before the note tells by it.
+		var scatters = known.IsScattered;
+		scatters |= NoteSpread(known, delay, game);
 		// The end of the plan follows every later hit at once, in any version; when the defence has to stand follows below.
-		var changed = delay > known.Latest || known.Missed;
+		var changed = delay > known.Latest || known.Missed || known.Scatters != scatters;
+		known.Scatters = scatters;
 		known.Longest = Math.Max(known.Latest, delay);
 		known.Missed = false;
 
@@ -159,7 +165,6 @@ internal partial class OtherConfiguration
 				known.LaterGame = null;
 				known.LaterReadings = 0;
 				known.LaterShortest = 0f;
-				known.LaterLongest = 0f;
 				changed = true;
 			}
 
@@ -177,16 +182,15 @@ internal partial class OtherConfiguration
 			known.LaterGame = game;
 			known.LaterReadings = 1;
 			known.LaterShortest = delay;
-			known.LaterLongest = delay;
 		}
 		else
 		{
 			known.LaterReadings++;
 			known.LaterShortest = Math.Min(known.LaterShortest, delay);
-			known.LaterLongest = Math.Max(known.LaterLongest, delay);
 		}
 
-		if (known.LaterReadings >= SteadyReadings && known.LaterLongest <= known.LaterShortest + MarkerDelayScatter)
+		// Readings of the running version further apart than the tolerance scatter: those that count here lie together.
+		if (!scatters && known.LaterReadings >= SteadyReadings)
 		{
 			refuted = $"tankbuster marker {key}: hit #{actionId} {known.Delay:F1} s after it, taken over from game"
 				+ $" {known.Game ?? "unknown"}, refuted by {known.LaterReadings} later reading(s) in game {game}; now {known.LaterShortest:F1} s";
@@ -195,10 +199,27 @@ internal partial class OtherConfiguration
 			known.LaterGame = null;
 			known.LaterReadings = 0;
 			known.LaterShortest = 0f;
-			known.LaterLongest = 0f;
 		}
 
 		return true;
+	}
+
+	/// <summary>
+	/// Adds the reading to the shortest and longest delay of the running game version and returns whether they now lie
+	/// further apart than a set delay scatters. Not in a version that cannot be read.
+	/// </summary>
+	private static bool NoteSpread(TankbusterMarkerHit known, float delay, string? game)
+	{
+		if (game == null)
+		{
+			return false;
+		}
+
+		var here = known.SpreadGame == game;
+		known.SpreadGame = game;
+		known.SpreadShortest = here ? Math.Min(known.SpreadShortest, delay) : delay;
+		known.SpreadLongest = here ? Math.Max(known.SpreadLongest, delay) : delay;
+		return known.SpreadLongest > known.SpreadShortest + MarkerDelayScatter;
 	}
 
 	/// <summary>

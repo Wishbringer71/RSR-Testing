@@ -396,7 +396,7 @@ Builds each cycle the lists everything else reads - party, alliance, hostiles an
 | UpdateCastsByOthers() | Whom other players are casting a raise on right now (A293). | 1× bestätigt |
 | UpdatedThisFrame | = \_lastTargetFrame == Svc.Framework.LastUpdateUTC | abgeleitet |
 | UpdateLists() | Sorts all characters into party, alliance, hostiles and players outside the duty. | beschrieben |
-| UpdateOccultWeaknesses() | Records in Occult Crescent the elemental weakness an enemy shows by status, unless the enemy is already in the built-in table, and saves the records of the current horn when something was new. | beschrieben |
+| UpdateOccultWeaknesses() | Records in Occult Crescent the elemental weaknesses an enemy shows by status, unless the enemy is already in the built-in table. | beschrieben |
 | UpdateTargets() | Builds the target lists and dependent choices anew every cycle while RSR is on, then books the damage absorbed by barriers. | beschrieben |
 | UpdateTargetsForAutoOn() | Builds the lists while RSR is off but auto-on or a reader needs them: every cycle in combat, otherwise every 200 ms. In the cycles between, only reported and absorbed damage are updated. | beschrieben |
 | UpdateTimeToKill() | Once a second, records the health of hostiles and party for the time-to-kill estimates and scores the earlier forecasts against it. The party is recorded only in combat or while an enemy is listed. | beschrieben |

@@ -286,6 +286,12 @@ internal static class TankbusterTable
 		_casts.Clear();
 	}
 
+	/// <summary>
+	/// The player the followed cast of this action by this caster is or was last aimed at; 0 where it is aimed at no player
+	/// or is not followed - a raidwide, a cast out of combat, or none seen.
+	/// </summary>
+	internal static ulong AimedAtPlayer(ulong caster, uint action) => LatestCast(caster, action)?.TargetId ?? 0;
+
 	// The newest instance of a caster's cast of an action.
 	private static FollowedCast? LatestCast(ulong caster, uint action)
 	{

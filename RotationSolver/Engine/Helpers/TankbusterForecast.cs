@@ -46,7 +46,7 @@ internal static class TankbusterForecast
 	/// a cast the table knows only from an enemy casting it at its own target, a tank (A452): in a pull that is any trash
 	/// cast at the tank, and the rest of the defence is for the blows of the others.</param>
 	/// <param name="Span">Seconds from the first to the last hit of the tankbuster's series, as the table measured it (A454);
-	/// zero for one hit.</param>
+	/// zero for one hit. For a hit learned after a marker whose delay scatters, the seconds it can still come later are in it.</param>
 	internal sealed record Cast(int Serial, IBattleChara Source, uint ActionId, uint AttackType, float Remaining,
 		float Total, float Predicted, float Budget, float Horizon, bool ByMarker = false, ulong SourceId = 0,
 		bool Learned = false, bool Announced = true, float Span = 0f, bool Confirmed = false)
@@ -839,13 +839,15 @@ internal static class TankbusterForecast
 	// Without a target there is no plan, as before.
 	private static void AddLearnedCast(IBattleChara player, float gcd, float maxHp)
 	{
-		if (!TankbusterMarkerWatch.LearnedHitOn(player.GameObjectId, out var id, out var remaining, out var delay)
+		if (!TankbusterMarkerWatch.LearnedHitOn(player.GameObjectId, out var id, out var remaining, out var delay, out var wait)
 			|| Svc.Targets.Target is not IBattleChara aim || !aim.IsEnemy())
 		{
 			return;
 		}
 
-		var span = TankbusterTable.SeriesSpan(id);
+		// Where the delay scatters, whatever counts has to stand until the latest time the hit came, as until the last hit of a
+		// series (concept 13, "Stufe 6", Markertreffer).
+		var span = TankbusterTable.SeriesSpan(id) + wait;
 		var horizon = remaining + gcd + span;
 		var predicted = TankbusterTable.PredictedShare(id, player, null, horizon);
 		if (predicted <= 0f)
@@ -898,7 +900,7 @@ internal static class TankbusterForecast
 			+ (!cast.Measured
 				? "not in the tankbuster table"
 				: cast.Span > 0f
-					? $"its hits over {cast.Span:F1} s take {cast.Predicted:P0} of max HP under what stands until the last, you have {cast.Budget:P0}"
+					? $"its hits within {cast.Span:F1} s take {cast.Predicted:P0} of max HP under what stands until the last, you have {cast.Budget:P0}"
 					: $"takes {cast.Predicted:P0} of max HP under what stands at impact, you have {cast.Budget:P0}"));
 	}
 

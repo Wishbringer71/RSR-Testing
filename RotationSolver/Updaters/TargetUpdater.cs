@@ -837,6 +837,7 @@ internal static partial class TargetUpdater
 				continue;
 			}
 
+			var learned = false;
 			foreach (var weakness in StatusHelper.OccultWeaknessStatuses)
 			{
 				if (hostile.HasStatus(false, weakness))
@@ -844,8 +845,14 @@ internal static partial class TargetUpdater
 					if (OtherConfiguration.RecordOccultWeakness(hostile.NameId, weakness))
 					{
 						foundNew = true;
+						learned = true;
 					}
 				}
+			}
+
+			if (learned)
+			{
+				StatusHelper.KeepShownWeaknesses(hostile);
 			}
 		}
 

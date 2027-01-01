@@ -18,6 +18,13 @@ internal enum HarmfulCast
 	/// too; the store leaves it out on load and on save (<see cref="HarmfulCasts.LearnedShown"/>).
 	/// </summary>
 	Shown = AidsEnemy << 1,
+
+	/// <summary>
+	/// The enemy it strengthened or healed was another than its caster: a landing that reached no other enemy says nothing
+	/// about it (concept 13, "Stufe 7"). Comes with <see cref="AidsEnemy"/>; an entry from before this mark lacks it until
+	/// the next such landing.
+	/// </summary>
+	AidsOther = Shown << 1,
 }
 
 /// <summary>
@@ -64,7 +71,8 @@ internal static class HarmfulCasts
 	/// <param name="marks">What the landing did.</param>
 	/// <param name="status">The status that showed it; 0 for a heal.</param>
 	/// <param name="reached">The marks this landing could have shown: a harmful status where it hit the player, a member or one
-	/// of his objects with damage, aid to an enemy where it reached any target.</param>
+	/// of his objects with damage - its target, where the cast was aimed at a player -, aid to its caster where it reached
+	/// any target, aid to another enemy where it reached one.</param>
 	internal static void Learn(Lumina.Excel.Sheets.Action action, string sourceName, HarmfulCast marks, uint status, HarmfulCast reached)
 	{
 		var game = OtherConfiguration.GameVersion;
@@ -105,6 +113,11 @@ internal static class HarmfulCasts
 		}
 
 		_ = OtherConfiguration.SaveHarmfulEnemyCasts();
+		added &= ~HarmfulCast.AidsOther;
+		if (added == HarmfulCast.None)
+		{
+			return;
+		}
 
 		var shown = status == 0 ? "a heal"
 			: $"{Service.GetSheet<Lumina.Excel.Sheets.Status>().GetRowOrDefault(status)?.Name.ToString()} #{status}";
@@ -131,7 +144,7 @@ internal static class HarmfulCasts
 		lock (OtherConfiguration.HarmfulCastsGate)
 		{
 			if (!OtherConfiguration.HarmfulEnemyCasts.TryGetValue(actionId, out var learned)
-				|| ((HarmfulCast)learned & (HarmfulCast.HarmsMember | HarmfulCast.AidsEnemy) & ~reached) != HarmfulCast.None)
+				|| ((HarmfulCast)learned & (HarmfulCast.HarmsMember | HarmfulCast.AidsEnemy | HarmfulCast.AidsOther) & ~reached) != HarmfulCast.None)
 			{
 				return;
 			}

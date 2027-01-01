@@ -3021,9 +3021,9 @@ aus der Zeit vor Stufe 4 und gilt als übernommen.
   - Die Datei selbst senken: Das Zusammenlegen mit der Datei holte den alten Wert beim nächsten Speichern zurück.
 
 **4c – Pyretisch-Wirken** (A494).
-- *Im Kampf:* Ein gelerntes Wirken hält weiter Zauber zurück, auch nach einem Patch. Landet es in der laufenden Version
-  mindestens zweimal auf seinem Ziel, ohne den Status zu legen, öfter, als es ihn in früheren Versionen legte, und legt
-  es ihn in dieser Version nie, hält es keine Zauber mehr zurück. Legt es ihn danach wieder, gilt es sofort wieder.
+- *Im Kampf:* Ein gelerntes Wirken hält weiter Zauber zurück, auch nach einem Patch. Landet es seit
+  der letzten Version, die es mit dem Status sah, mindestens zweimal auf seinem Ziel, ohne ihn zu legen, und öfter, als es
+  ihn in jener legte, hält es keine Zauber mehr zurück. Legt es ihn danach wieder, gilt es sofort wieder.
 - *Was zählt:*
   - Mit dem Status: Die Landung legt einem Mitglied der Gruppe einen Status, der jede Aktion bestraft (der Lernweg,
     A439).
@@ -3036,18 +3036,21 @@ aus der Zeit vor Stufe 4 und gilt als übernommen.
     jedes Mitglied, das die Landung mit Schaden trifft, für das Ziel: Bekommt es keiner von ihnen, zählt sie als Landung
     ohne. Sonst hielte eines der beiden gelernten Wirken nach jedem Patch für immer Zauber zurück. Zielt ein Wirken auf
     jemanden außerhalb der Gruppe, zählt es nicht.
-  - Früher gesehen: die Landungen mit Status in der jüngsten Version, die es mit ihm sah; die Landungen ohne zählen über
-    Versionen weiter, bis eine mit ihm sie löscht. Beides je Version neu zu beginnen und das Frühere zu summieren ließe die
-    nötige Zahl mit jedem Hotfix wachsen. Für ein Wirken von vor Stufe 4, dessen Zahl nicht
+  - Bekommt irgendein Getroffener den Status, auch einer außerhalb der Gruppe (Allianz, Kreszentia, offene Welt), ist die
+    Landung keine ohne: Die Aktion legt ihn noch.
+  - Früher gesehen: die Landungen mit Status in der jüngsten Version, die es mit ihm sah. Die Landungen ohne zählen über
+    die Versionen danach weiter; die aus einer Version, die es auch mit ihm sah, zählen nicht, weil sie dort zum
+    unveränderten Wirken gehören. Beides je Version neu zu beginnen und das Frühere zu summieren ließe die
+    nötige Zahl mit jedem Hotfix wachsen, und bei einer oder zwei Landungen zwischen zwei Hotfixes fiele ein Eintrag nie. Für ein Wirken von vor Stufe 4, dessen Zahl nicht
     geführt wurde, eine.
-- *Woran:* Nebenspeicher `ActionPenaltySightings` je Aktion: Spielversion, Landungen mit und ohne Status in ihr, die
-  früheren mit Status, widerlegt. Ohne lesbare Spielversion zählt nichts, also widerlegt nichts; eine Landung mit Status
+- *Woran:* Nebenspeicher `ActionPenaltySightings` je Aktion: Spielversion, Landungen mit Status in ihr, Landungen ohne
+  seit der jüngsten Version mit ihm, die mit Status in jener, widerlegt. Ohne lesbare Spielversion zählt nichts, also widerlegt nichts; eine Landung mit Status
   hebt eine Widerlegung auch dann auf.
 - *Restrisiko:* Legt ein Wirken den Status nur unter einer Bedingung, die seine Landung nicht zeigt (etwa nur, wer in
   etwas steht), sehen zwei Landungen ohne ihn wie eine Änderung aus, und die nächste mit ihm trifft einen laufenden
   Zauber: Pyretisch bestraft ihn, wie am 26.10.2026, als Heißes Herz ihn so tötete (A427, Regel 6); die Landung lernt
   das Wirken sofort wieder. Begrenzt dadurch, dass die laufende Version es nie mit dem Status sah, dass mehr Landungen
-  ohne ihn nötig sind, als früher mit ihm gezählt wurden, und dass die Ankündigung von BossModReborn (Sondermodus
+  ohne ihn nötig sind, als in der jüngsten Version mit ihm gezählt wurden, und dass die Ankündigung von BossModReborn (Sondermodus
   Pyretic) unabhängig davon hält. Wie oft ein Status so gelegt wird, ist unbelegt. Gelernt sind in seinen Uploads Heißes
   Herz (43322) und Absolutes Feuga (20239), beide mit Pyretisch (960; Stand 25.11.2026, A973).
 - *Preis:* Ein entschärftes Wirken hält bis zur Widerlegung Zauber zurück, mindestens zwei Landungen lang und eine länger,
@@ -3253,8 +3256,11 @@ gleichbleibender Abfall für die Markertreffer.
     Verzug bleibt, und gesammelte spätere Messungen verfallen. Kommen in einer anderen Version drei Messungen in Folge
     um mehr als 0,2 s später als der Verzug und untereinander innerhalb von 0,2 s (der gleichbleibende Abfall der Stufe 3
     im Kehrwert: kürzer ist höher), ersetzt ihr kürzester den Verzug, mit der Zeile „tankbuster marker …: … refuted …“.
-    Lagen kürzester und längster Verzug eines Eintrags je um mehr als 0,2 s auseinander, ersetzt nichts den kürzesten: Der
-    Marker steht vor mehreren Treffern, und drei späte in Folge sind dort Zufall.
+    Lagen zwei Messungen einer Spielversion je um mehr als 0,2 s auseinander, streut der Eintrag, und nichts ersetzt den
+    kürzesten: Der Marker steht vor mehreren Treffern, und drei späte in Folge sind dort Zufall. Gemessen in einer
+    Version, weil der längste Verzug schon mit der ersten späten Messung einer neuen steigt; der Abstand zu ihm allein
+    sperrte jede Ersetzung. Ein Eintrag von vor dieser Kennzeichnung streut, wenn sein längster Verzug um mehr als 0,2 s über dem
+    kürzesten liegt und keine spätere Messung einer neuen Version wartet.
     Ein späterer Treffer in der bestätigten Version ändert den kürzesten Verzug nicht. Die gesammelten Messungen stehen in der Datei, weil
     drei Kämpfe mit dem Marker selten in eine Sitzung fallen.
   - *Nicht eine Messung allein* (wie (a)): Zu lang kostet Schutz (*Gefahr in beiden Richtungen*), und eine einzelne Messung kann zufällig spät
@@ -3270,8 +3276,10 @@ gleichbleibender Abfall für die Markertreffer.
     der Plan um den Unterschied der beiden Zeiten länger offen – bei 119 von 145 gemessenen Paaren höchstens 0,14 s.
     Bei den übrigen 26 liegen kürzester und längster Verzug 0,3 bis 11 s auseinander: Die Abwehr steht ab dem kürzesten.
     Eine Unverwundbarkeit (10 s) deckt davon alles bis 10 s; ein kürzeres Mittel kann vor einem späten Treffer enden,
-    deshalb zählt der Plan dort nur Mittel, die bis zum längsten Verzug stehen, und nimmt ohne ein solches die übrigen in
-    Folge. Der längste sinkt nicht, weil ein zu langer nur den Plan offen hält.
+    deshalb zählt der Plan dort nur Mittel, die bis zum längsten Verzug stehen, und nimmt ohne ein solches die
+    Unverwundbarkeit; die übrigen gehen daneben in Folge aus der gewöhnlichen Abwehr, die neben einem gelernten Treffer
+    nichts zurückhält. Dasselbe gilt, solange spätere Messungen einer neuen Version warten. Sonst zählt nur der kürzeste:
+    Der längste sinkt nicht, und nach einem Patch, der den Treffer früher legt, verlangte er für immer zu lange Mittel.
   - *Toleranz des Verzugs* (A1262): 0,2 s, nicht ein Anteil. Gemessen an 26 Mitschnitten bis zum 22.12.2026 (je Marker
     auf einem Mitglied der erste Treffer eines Gegners, 145 Paare aus Marker und Aktion mit mindestens drei Messungen und
     einem mittleren Verzug über 1 s): Bei 119 Paaren streut der Verzug um höchstens 0,14 s, im Median um 0,02 s, bei 5 s
@@ -3310,8 +3318,8 @@ Kopfzeile des `DefenseTrace.log` zählt je Speicher die Widerlegungen. Beim Mark
 Version (oder in der Version einer alten Datei ohne Versionsangabe) vor Treffern derselben Aktion zu verschiedenen Zeiten
 steht. Jeder frühe bestätigt den alten Verzug und verwirft die gesammelten späten; kommen aber drei späte in Folge,
 ersetzten sie ihn, und der nächste frühe Treffer käme gegen einen Plan auf die späte Zeit, eine Unverwundbarkeit
-womöglich zu spät. Bei 119 von 145 Paaren ist der Verzug fest; bei den streuenden sperrt der gemessene Abstand von
-kürzestem und längstem die Ersetzung. Übrig bleibt ein Marker, dessen Streuung noch nie gesehen wurde: ein Treffer gegen
+womöglich zu spät. Bei 119 von 145 Paaren ist der Verzug fest; bei den streuenden sperrt die in einer
+Version gemessene Streuung die Ersetzung. Übrig bleibt ein Marker, dessen Streuung noch nie gesehen wurde: ein Treffer gegen
 den späten Plan, danach steht der Abstand fest. *Option falsch, zweite Lage:*
 Zwei Bosse eines Gebiets zeigen denselben Marker-Pfad. Dagegen gehört der Gegner zum Schlüssel (Konzept 09, „Ein Marker
 ohne Wirken“, *Der Boss gehört zum Schlüssel*, A1388): Jeder Boss behält Aktion, Verzug und Zählung für sich. Eine Widerlegung zeigt die Zeile
@@ -3363,7 +3371,9 @@ Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellu
     (die gelernten Merkmale). Ohne: Sie erreichte jeden Ort, an dem sich ein gelerntes Merkmal zeigt, und tat nichts
     davon – für einen schädlichen Status ein Mitglied oder eines deiner Objekte, für Stärken oder Heilen des Wirkenden
     irgendein Ziel, weil ein Status auf ihm mit dem Eintrag jedes Ziels kommt; für Stärken oder Heilen eines anderen
-    Gegners einen Gegner. Eine Landung, die nur einen
+    Gegners einen anderen Gegner. Ob es den Wirkenden oder einen anderen stärkte, hält deshalb ein eigenes Merkmal fest;
+    ein Eintrag von vor diesem Merkmal gilt wie der auf den Wirkenden, bis die nächste solche Landung es setzt. Ein
+    schädlicher Status auf einem Spieler außerhalb der Gruppe macht die Landung zu keiner ohne, wie bei 4c. Eine Landung, die nur einen
     Gegner erreicht, widerlegt also keinen Status auf Mitgliedern; ein Wirken, das nur einen Gegner stärkt, lässt sich
     widerlegen. Ein Mitglied, das den gelernten Status beim Eintreffen schon trug, zählt als erreicht, anders als bei 4c
     („das Ziel trug den gelernten nicht schon“): Das Spiel meldet einen schon liegenden Status bei der nächsten Landung
@@ -3390,8 +3400,10 @@ Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellu
   Überschriebenes folgt der ersten Messung.
 - *Schwächen je Gegner* (`NorthHornWeaknessRecords`, `SouthHornWeaknessRecords`): ohne Widerlegung. Das Fehlen des Status
   sagt nichts – er liegt nur nach dem passenden Treffer –, und der Preis ist höchstens die Potenz einer Aktion, kein
-  Schutz. Sieht RSR am selben Gegner in einer neueren Version eine andere Schwäche, gilt für die Reihenfolge die zuletzt
-  gesehene.
+  Schutz. Ein Gegner kann zwei Schwächen zugleich tragen (mehrere der in Nordhorn eingetragenen). Zeigt er eine, die nicht
+  vermerkt ist, gilt für die Reihenfolge, was er in diesem Augenblick trägt: Die neue kommt dazu, und eine vermerkte, die
+  er dabei nicht trägt, fällt weg. Eine vermerkte, die nur fehlt, bleibt stehen, weil die Status nacheinander auslaufen
+  können. Eingetragene Schwächen ändert das nicht.
 - *Gefahrgebiete des Beastmasters* (`DangerousAreas`): ohne Widerlegung, weil der zusätzliche Begleiter die ruhigen
   Kämpfe selbst macht, die eine Widerlegung bräuchte; Grund und Preis in Konzept 01,
   „Die Gefahr eines Gebiets über die Sitzung hinaus“.

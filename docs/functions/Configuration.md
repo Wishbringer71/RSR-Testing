@@ -342,7 +342,7 @@ What the landings of one learned enemy action showed about the property it was l
 
 ## SightingRules
 
-When a learned enemy action is refuted (concept 13, rule 6, "Pyretisch-Wirken", and "Stufe 7"): only after the running version saw it land without its property at least twice, more often than it was seen with the property before, and never with it. What counts as a landing without the property is the caller's: it must have reached where the property would show. Pure, as SleepLockRules. (1× bestätigt)
+When a learned enemy action is refuted (concept 13, rule 6, "Pyretisch-Wirken", and "Stufe 7"): only after it landed without its property at least twice since the last version that showed it, more often than it was seen with the property in that version, and in the running one never with it. What counts as a landing without the property is the caller's: it must have reached where the property would show. Pure, as SleepLockRules. (beschrieben)
 
 [LearnedLocks.cs](../../RotationSolver/Configuration/LearnedLocks.cs)
 
@@ -350,7 +350,7 @@ When a learned enemy action is refuted (concept 13, rule 6, "Pyretisch-Wirken", 
 |---|---|---|
 | Copy(Dictionary\<uint, Sighting\>) | A deep copy, for a save off the game thread. | 1× bestätigt |
 | IsRefuted(Dictionary\<uint, Sighting\>, uint) | True while a refutation of the action stands, set in the running game version or in an earlier one: a new version does not lift it, only a landing that shows the property again does. | beschrieben |
-| Running(Dictionary\<uint, Sighting\>, uint, bool, string) | The sighting of the running version: the counts of an earlier one move to Before. | 1× bestätigt |
+| Running(Dictionary\<uint, Sighting\>, uint, bool, string) | The sighting of the running version. | beschrieben |
 | SeenWith(Dictionary\<uint, Sighting\>, uint, bool, string?) | A landing of action showed the property. True when this lifted a refutation. | 1× bestätigt |
 | SeenWithout(Dictionary\<uint, Sighting\>, uint, string?) | A landing of a learned action reached where the property would show, and did not show it. True when this refuted it. | 1× bestätigt |
 | Whole(Dictionary\<uint, Sighting\>?) | The sightings as read, with what a broken or hand-edited file can leave null dropped or emptied. | 1× bestätigt |
@@ -434,7 +434,9 @@ What followed a tankbuster marker in OtherConfiguration.TankbusterMarkerHits: th
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
+| IsScattered | Scatters, or for an entry from before it was noted, whether its longest delay lies further behind the shortest than a set delay scatters while no later reading of a new version waits. | beschrieben |
 | Latest | Seconds after the marker until which its hit can still come: never before Delay. | 1× bestätigt |
+| Scatter | Seconds after Delay for which the hit can still come: where the delay scatters, or while later readings of a new version wait, until Latest; otherwise none, since the longest delay never falls and a patch may have laid the hit earlier. | beschrieben |
 
 ## TankbusterReading
 

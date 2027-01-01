@@ -287,4 +287,27 @@ public static partial class StatusHelper
 
 		return known.Contains(name);
 	}
+
+	/// <summary>
+	/// Leaves of the weaknesses recorded for this kind of enemy those it carries now: called when it has just shown one that
+	/// was not recorded. An enemy can carry two at once; one that is merely missing otherwise stays recorded, since they
+	/// can run out one after the other (concept 13, "Stufe 7").
+	/// </summary>
+	internal static void KeepShownWeaknesses(IBattleChara enemy)
+	{
+		var records = DataCenter.IsInNorthHorn ? OtherConfiguration.NorthHornWeaknessRecords
+			: DataCenter.IsInSouthHorn ? OtherConfiguration.SouthHornWeaknessRecords : null;
+		if (records == null || !records.TryGetValue(enemy.NameId, out var known))
+		{
+			return;
+		}
+
+		foreach (var weakness in OccultWeaknessStatuses)
+		{
+			if (!enemy.HasStatus(false, weakness))
+			{
+				_ = known.Remove(weakness.ToString());
+			}
+		}
+	}
 }

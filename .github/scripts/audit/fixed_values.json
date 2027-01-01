@@ -3343,7 +3343,7 @@
   },
   {
    "file": "RotationSolver/Configuration/OtherConfiguration.Revision.cs",
-   "code": "private const float MarkerDelayScatter = 0.2f;",
+   "code": "internal const float MarkerDelayScatter = 0.2f;",
    "values": [
     "0.2"
    ],

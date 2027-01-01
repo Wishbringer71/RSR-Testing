@@ -81,6 +81,7 @@ The helper for the status. (1× bestätigt)
 | IsTankbusterVulnerability(uint) | Whether a status makes the next tankbuster hit harder: a vulnerability, or a resistance down a tankbuster laid in this area ( NoteTankbusterStatuses). | 1× bestätigt |
 | IsTether(IStatus) | True when the status sheet's unnamed column Unknown3 marks the status as a tether and it still runs longer than 1 s plus the rest of the GCD; a status shown without remaining time answers no. | beschrieben |
 | IsVulnerabilityUp(uint) | The game's "damage taken is increased" debuffs, recognised by the names the generator gives them from the status sheet (Vulnerability Up, Physical and Magic Vulnerability Up) rather than by a hand-kept id list. | 1× bestätigt |
+| KeepShownWeaknesses(IBattleChara) | Leaves of the weaknesses recorded for this kind of enemy those it carries now: called when it has just shown one that was not recorded. | beschrieben |
 | LeftOrLasting(IBattleChara, in GameStatus) | Seconds left on status of bearer; float.MaxValue for one without an end, shown as 0 or less. | 1× bestätigt |
 | LivingDeadLeft(IBattleChara) | Not pressed yet, all of it lies ahead: the plan asks before it draws Living Dead. | 1× bestätigt |
 | LockActions(IStatus) | = status != null && status.GameData.IsValid && status.GameData.Value.LockActions == true && status.RemainingTime \> 1 + DataCenter.DefaultGCDRemain | abgeleitet |

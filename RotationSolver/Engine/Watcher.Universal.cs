@@ -104,19 +104,25 @@ public static partial class Watcher
 		var marks = HarmfulCast.None;
 		var shown = 0u;
 		var reached = HarmfulCast.None;
+		var harmedOutside = false;
+		var aimedAt = TankbusterTable.AimedAtPlayer(source.GameObjectId, action.RowId);
 		foreach (var effect in set.TargetEffects)
 		{
 			var onYourSide = IsOnYourSide(effect.TargetID, player);
 			var onEnemy = !onYourSide && DataCenter.AllHostileTargetIds.Contains(effect.TargetID);
 			if (!onYourSide && !onEnemy)
 			{
+				harmedOutside = harmedOutside || LaysHarmfulStatus(effect, statuses);
 				continue;
 			}
 
 			// Stage 7 (concept 13, A1049): where each mark could have shown. A status on a member only where the hit did
-			// damage - turned away by an invulnerability, an evasion or a resistance, it may have kept the status off; aid to
-			// an enemy on any target, since a status on the caster comes with the entry of whoever the effect names.
-			reached |= HarmfulCast.AidsEnemy | (onYourSide && HasDamage(effect) ? HarmfulCast.HarmsMember : HarmfulCast.None);
+			// damage - turned away by an invulnerability, an evasion or a resistance, it may have kept the status off - and, of
+			// a cast aimed at a player, only on him: it may lay the status on its target alone. Aid to the caster on any target,
+			// since a status on it comes with the entry of whoever the effect names; aid to another enemy on one.
+			reached |= HarmfulCast.AidsEnemy
+				| (onEnemy && effect.TargetID != source.GameObjectId ? HarmfulCast.AidsOther : HarmfulCast.None)
+				| (onYourSide && (aimedAt == 0 || aimedAt == effect.TargetID) && HasDamage(effect) ? HarmfulCast.HarmsMember : HarmfulCast.None);
 
 			effect.ForEach(entry =>
 			{
@@ -128,15 +134,16 @@ public static partial class Watcher
 					// A status on the source lies on the enemy that cast it, whoever the effect names.
 					var onCaster = entry.type == ActionEffectType.ApplyStatusEffectSource;
 					found = status.StatusCategory == (byte)StatusCategory.Detrimental && onYourSide && !onCaster ? HarmfulCast.HarmsMember
-						: status.StatusCategory == (byte)StatusCategory.Beneficial && (onEnemy || onCaster) ? HarmfulCast.AidsEnemy
+						: status.StatusCategory == (byte)StatusCategory.Beneficial && (onEnemy || onCaster)
+							? AidOf(onCaster || effect.TargetID == source.GameObjectId)
 						: HarmfulCast.None;
 				}
 				else if (entry.type == ActionEffectType.Heal && onEnemy && FullAmount(entry) > 0)
 				{
-					found = HarmfulCast.AidsEnemy;
+					found = AidOf(effect.TargetID == source.GameObjectId);
 				}
 
-				if (found != HarmfulCast.None && (marks & found) == HarmfulCast.None)
+				if ((found & ~marks) != HarmfulCast.None)
 				{
 					marks |= found;
 					shown = entry.type == ActionEffectType.Heal ? 0u : entry.value;
@@ -144,7 +151,21 @@ public static partial class Watcher
 			});
 		}
 
-		HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown, reached);
+		// A harmful status on a player outside the party shows that the action still lays one.
+		HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown, harmedOutside ? reached & ~HarmfulCast.HarmsMember : reached);
+	}
+
+	/// <summary>The mark of a beneficial status on an enemy or a heal of one: on the caster itself or on another enemy.</summary>
+	private static HarmfulCast AidOf(bool onCaster)
+		=> onCaster ? HarmfulCast.AidsEnemy : HarmfulCast.AidsEnemy | HarmfulCast.AidsOther;
+
+	/// <summary>Whether the effect lays a detrimental status the game shows on its target.</summary>
+	private static bool LaysHarmfulStatus(TargetEffect effect, Lumina.Excel.ExcelSheet<Lumina.Excel.Sheets.Status> statuses)
+	{
+		var found = false;
+		effect.ForEach(entry => found |= entry.type == ActionEffectType.ApplyStatusEffectTarget && entry.value != 0
+			&& statuses.GetRowOrDefault(entry.value) is { Icon: not 0, StatusCategory: (byte)StatusCategory.Detrimental });
+		return found;
 	}
 
 	// The player, a party member, or an object the player owns.

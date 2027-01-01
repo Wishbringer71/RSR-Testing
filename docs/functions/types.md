@@ -153,7 +153,7 @@
 | CarnivaleControl | A control effect the Masked Carnivale briefing lists per enemy (the sheet AOZContentBriefingBNpc). | [Engine.Helpers](Engine.Helpers.md#carnivalecontrol) |
 | CarnivalePick | One point of a stage guide as the window shows it: the spell RSR would put in, or what is missing. | [Rotations.Limited.BlueMage](Rotations.Limited.BlueMage.md#carnivalepick) |
 | CarnivaleSetWindow | A627 (concept 22, "Satz je Stufe aus den Stufenführern"): while the Masked Carnivale briefing is open and a Blue Mage rotation runs, the spells Blue Academy's … | [UI.Windows](UI.Windows.md#carnivalesetwindow) |
-| ActionPenaltyWatch.Cast | A cast of a learned action: when its bar ends, when it was last seen, whether its landing reaches the player, and its target as the cast bar shows it - the one … | [Engine.Helpers](Engine.Helpers.md#actionpenaltywatchcast) |
+| ActionPenaltyWatch.Cast | A cast of a learned action: when its bar ends, when it was last seen, whether its landing reaches the player, and its target as the cast bar shows it - only on … | [Engine.Helpers](Engine.Helpers.md#actionpenaltywatchcast) |
 | TankbusterForecast.Cast | One tankbuster being cast at the player, and the figures on it. | [Engine.Helpers](Engine.Helpers.md#tankbusterforecastcast) |
 | CastType | Names the shape of an action's effect as the game's action sheet numbers it: single target, circle, cone, straight line, donut; the numbers without a known … | [Engine.Data](Engine.Data.md#casttype) |
 | EasterEggWindow.Cell | One of Empty, X, O. | [UI.Windows](UI.Windows.md#eastereggwindowcell) |
@@ -716,7 +716,7 @@
 | SGE\_Reborn | Rotation "Reborn", a SageRotation. | [Rotations.Healer.Sage](Rotations.Healer.Sage.md#sge_reborn) |
 | BeastmasterRotation.ShopLoad | What step 3 weighs the gear against, in shares of the player's maximum HP without gear: the damage of a mean and of the heaviest fight by how it meets his … | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationshopload) |
 | Sighting | What the landings of one learned enemy action showed about the property it was learned for, kept beside a learned list that only rises (concept 13, "Stufe 4" … | [Configuration](Configuration.md#sighting) |
-| SightingRules | When a learned enemy action is refuted (concept 13, rule 6, "Pyretisch-Wirken", and "Stufe 7"): only after the running version saw it land without its property … | [Configuration](Configuration.md#sightingrules) |
+| SightingRules | When a learned enemy action is refuted (concept 13, rule 6, "Pyretisch-Wirken", and "Stufe 7"): only after it landed without its property at least twice since … | [Configuration](Configuration.md#sightingrules) |
 | RotationUpdater.SimpleGrouping\`2 | A key with its elements as an IGrouping; carries the action groups GroupActions returns. | [Updaters](Updaters.md#rotationupdatersimplegrouping2) |
 | SleepInterruptWatch | What a Sleep or Repose aimed at an enemy's cast did, as the fight shows it: whether it landed, whether the cast stopped or went on, and how long a sleep takes … | [Engine.Helpers](Engine.Helpers.md#sleepinterruptwatch) |
 | SleepLockKey | One sleep lock: its type and the enemy kind (base id) or action it is about. | [Configuration](Configuration.md#sleeplockkey) |

@@ -987,6 +987,9 @@ ohne Wirken in der Entscheidungszeile, darunter vor Blitzga und Blitzbogen, die 
   13, A454). Ohne Ziel des Spielers oder ohne Treffer nach dem längsten gemessenen Verzug kein Plan. Fällig ist
   der Treffer nach dem kürzesten gemessenen Verzug derselben Aktion, und offen bleibt der Plan bis zum längsten; dazwischen
   gilt der Treffer als jeden Augenblick fällig (A1321). Eine Unverwundbarkeit, die bis dahin nicht fiel, geht dann sofort.
+  Streut der Verzug (Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“, Markertreffer), liegt der
+  Horizont des Plans um den Rest bis zum längsten Verzug später, wie bei einer Serie bis zu ihrem letzten Treffer: Ein
+  Mittel von 8 s, auf den frühen Treffer gedrückt, wäre vor einem 11 s späteren zu Ende.
   Wer nur den kürzesten Verzug kennt, beendet den Plan vor jedem Treffer, der später kommt. 
 - **Der Boss gehört zum Schlüssel** (A1388): Ein Eintrag gilt für Gebiet, Pfad und den Gegner mit den meisten maximalen
   LP unter den Angreifbaren, während der Marker erscheint (Namenszeile, sprachunabhängig).

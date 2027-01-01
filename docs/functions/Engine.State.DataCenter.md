@@ -443,7 +443,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | TheMerchantsTale | = IsInTerritory(1315) | abgeleitet |
 | TheMerchantsTaleAdvanced | = IsInTerritory(1316) | abgeleitet |
 | TimeSinceLastAction | = DateTime.UtcNow - \_timeLastActionUsed | abgeleitet |
-| TryGetAimedTankbuster(IBattleChara, out uint, out IBattleChara?, out float) | The one tankbuster aimed at this member, cast at him or by his marker, or the hit learned after the marker; false without one and where several are. | 1× bestätigt |
+| TryGetAimedTankbuster(IBattleChara, out uint, out IBattleChara?, out float) | The one tankbuster aimed at this member, cast at him or by his marker, or the hit learned after the marker; false without one and where several are. | beschrieben |
 | TryGetCastAction(IBattleChara, out Action) | Gets the sheet row of the action the character is casting; false, with an empty row, when there is none. | beschrieben |
 | TryGetMarkerHit(string, out TankbusterMarkerHit?) | What followed the marker of key: the boss's own entry, else one without a boss from a file older than A1388, which holds for every boss of the area until he has his own. | 1× bestätigt |
 | UnnamedTankbusterIsForAnotherTank | Whether BossModReborn's imminent tankbuster, whose mask still belongs to an earlier event, is taken to be another living tank's: a marker or known tankbuster cast is aimed at another member and none at the player or in reach of him, or … | 1× bestätigt |

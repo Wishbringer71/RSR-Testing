@@ -60,15 +60,15 @@
 {"k":"ActionManagerHelper.GetRecastTime(ActionType, uint)","c":"3486e195bd33","t":"1df1b3bdb1b0","x":"Gets the total recast time in seconds now running for an action's recast group; 0 while the recast is not running, so not the action's recast as its tooltip names it.","why":"'Gets the recast time for a specific action' - the game gives the running recast, 0 while idle: DataCenter.JobAndGcd.cs:170-191 needs GetAdjustedRecastTime for that; RotationSolver/Engine/Helpers/ActionManagerHelper.cs:18-22","w":"reader-03-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"ActionManagerHelper.GetRecastTimeElapsed(ActionType, uint)","c":"2742cd824fcf","t":"58606bf44ad9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionPenaltyWatch","c":"9e84db61e438","t":"116199180cbf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionPenaltyWatch.Cast","c":"fd3be5778592","t":"63599b83b7b0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionPenaltyWatch.Cast","c":"fd3be5778592","t":"15b31d6d41b0","w":"session-1726","s":"2027-01-01T01:38Z","v":[]}
 {"k":"ActionPenaltyWatch.Clear()","c":"70c8fd87fff7","t":"07efa329dd96","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionPenaltyWatch.LandsOnPlayerIn()","c":"2ab24259ee28","t":"11cd627ca85b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionPenaltyWatch.Learn(Lumina.Excel.Sheets.Action, uint)","c":"c269add501f8","t":"b5d826ec6cc9","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionPenaltyWatch.LearnedCount","c":"49c1603be6c0","t":"33057ed7e2d4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionPenaltyWatch.NoteHold(string)","c":"90cf25f42fb7","t":"3112ece29168","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionPenaltyWatch.ObserveLanding(ActionEffectSet)","c":"7b2904f104ed","t":"55df7ea781cc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionPenaltyWatch.ObserveLanding(ActionEffectSet)","c":"85460f82d8f9","t":"ebac7dc4a062","w":"session-1726","s":"2027-01-01T01:38Z","v":[]}
 {"k":"ActionPenaltyWatch.RefutedCount","c":"e1cef4fea528","t":"7f3db4f9084a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionPenaltyWatch.SeenWithout(Lumina.Excel.Sheets.Action, ulong)","c":"c343cc13458c","t":"b5b318d6b314","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionPenaltyWatch.SeenWithout(Lumina.Excel.Sheets.Action)","c":"915a566b06c0","t":"f318327daf38","w":"session-1726","s":"2027-01-01T01:38Z","v":[]}
 {"k":"ActionPenaltyWatch.StopIn()","c":"d7bc2e0e30b4","t":"8c16c570dd99","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionPenaltyWatch.StopModeIn()","c":"6af92c88e631","t":"1ba72868e8be","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionPenaltyWatch.Update()","c":"3453d07a5924","t":"9f12267e22f4","w":"reader-03-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -932,12 +932,12 @@
 {"k":"GroupBurstWatch.Sync()","c":"4e3313ce42fd","t":"e4f1d3383f77","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"GroupBurstWatch.TraceOwn(ActionEffectSet, IBattleChara)","c":"fd24285b7e75","t":"6e7e48aa46e8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"GroupBurstWatch.Use","c":"fc20f68565d1","t":"99fb6693435f","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"HarmfulCast","c":"f265d62342d6","t":"d5942fe8de27","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"HarmfulCast","c":"725ea23bf122","t":"d5942fe8de27","w":"session-1726","s":"2027-01-01T01:39Z","v":[]}
 {"k":"HarmfulCasts","c":"75468e96e856","t":"effa89df42db","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"HarmfulCasts.Learn(Lumina.Excel.Sheets.Action, string, HarmfulCast, uint, HarmfulCast)","c":"74cac95ce6c4","t":"2826c2ca333e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"HarmfulCasts.Learn(Lumina.Excel.Sheets.Action, string, HarmfulCast, uint, HarmfulCast)","c":"799b21c9939c","t":"2826c2ca333e","w":"session-1726","s":"2027-01-01T01:39Z","v":[]}
 {"k":"HarmfulCasts.LearnedShown(int)","c":"a890305940db","t":"3d10f11604dd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HarmfulCasts.Of(uint)","c":"b4f9bb4d563f","t":"3691503bff6c","w":"reader-05-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"HarmfulCasts.SeenWithout(uint, string, string, HarmfulCast, string)","c":"63eec1d4c115","t":"26308c4cd8bf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"HarmfulCasts.SeenWithout(uint, string, string, HarmfulCast, string)","c":"ff0d3b803581","t":"26308c4cd8bf","w":"session-1726","s":"2027-01-01T01:39Z","v":[]}
 {"k":"HeadMarker","c":"2003f328987c","x":"The game's target markers in the order of the marking controller's array; the value is the index into it, so Attack6 to Attack8 follow the shapes.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"HealFromOthers","c":"012a807bc5d0","t":"b063eab34c4a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HealFromOthers.CarriesHealOverTimeOfOthers(IBattleChara, uint, ulong)","c":"7123e66a2321","t":"aea96488df41","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -1677,6 +1677,7 @@
 {"k":"StatusHelper.IsTankbusterVulnerability(uint)","c":"2eab1ab9a6b0","t":"afcee750ed71","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.IsTether(IStatus)","c":"179eef68e35f","t":"8e6d7dafe4a2","x":"True when the status sheet's unnamed column Unknown3 marks the status as a tether and it still runs longer than 1 s plus the rest of the GCD; a status shown without remaining time answers no.","why":"leaves out the remaining-time condition, under which a tether without a countdown answers no, StatusHelper.cs:783","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"StatusHelper.IsVulnerabilityUp(uint)","c":"f5f93662f80f","t":"5a0e47741a39","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"StatusHelper.KeepShownWeaknesses(IBattleChara)","c":"8551f218e96d","t":"d1a9212083e2","w":"session-1726","s":"2027-01-01T01:38Z","v":[]}
 {"k":"StatusHelper.Laid","c":"a5a80e6f62b8","t":"2b54afb2a6cb","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"StatusHelper.LeftOrLasting(IBattleChara, in GameStatus)","c":"562765d19746","t":"7b997a7d19ab","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.LivingDeadLeft(IBattleChara)","c":"bf3e518f7845","t":"eb4fcb5833ea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1796,7 +1797,7 @@
 {"k":"TankSwapWatch.UpdateReclaim(IBattleChara)","c":"3cf224c41da6","t":"06fc7b7b031a","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TankSwapWatch.UpdateTakeOver(IBattleChara)","c":"32e9326436b4","t":"5b8b431ce865","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterForecast","c":"5683a17e51a2","t":"3de44ae486b0","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"TankbusterForecast.AddLearnedCast(IBattleChara, float, float)","c":"2b4d4969a668","t":"9babcfcdc49e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterForecast.AddLearnedCast(IBattleChara, float, float)","c":"86306829ba38","t":"9babcfcdc49e","w":"session-1726","s":"2027-01-01T01:39Z","v":[]}
 {"k":"TankbusterForecast.AimedAtOtherMember(ulong, ulong)","c":"dc218dfb127e","t":"792e5476bdec","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterForecast.AttackTypeOf(uint)","c":"7a7c84b9b870","s":"2026-12-31T18:00Z"}
 {"k":"TankbusterForecast.BarrierAt(IBattleChara, float, float)","c":"9c186ea085f4","t":"45a059c35ada","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1831,7 +1832,7 @@
 {"k":"TankbusterForecast.SinceReading","c":"04c6a5b00945","t":"073aea82934f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterForecast.TableKnows(uint, out bool)","c":"9aa749c2ccef","t":"9e90760e7d31","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterForecast.TookCastFor(uint)","c":"20424c11d5f9","t":"dd8114bd5cb6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TankbusterForecast.Trace(Cast)","c":"0a6b0e7497a3","t":"6e6bbbf8a466","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterForecast.Trace(Cast)","c":"2275069844e5","t":"6e6bbbf8a466","w":"session-1726","s":"2027-01-01T01:39Z","v":[]}
 {"k":"TankbusterForecast.Update()","c":"845b6470ff14","t":"8bc591af89f3","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"TankbusterHelp","c":"1bab6542e1c9","t":"adc5add1cfff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterHelp.AimedHitCallsForDefence(IBattleChara, out string)","c":"a36af2be0161","t":"1d95625259e3","w":"session-1721","s":"2027-01-01T00:58Z","v":[]}
@@ -1856,7 +1857,7 @@
 {"k":"TankbusterMarkerWatch.KeyOf(VfxNewData)","c":"1e1f7de289af","t":"ac7cdd494d1f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterMarkerWatch.Learn(Watch)","c":"2a6d9aa9c266","t":"f35fa39d956e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"TankbusterMarkerWatch.LearnAs(ulong, uint, uint)","c":"f50b81ecd342","t":"3cdc9c756758","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TankbusterMarkerWatch.LearnedHitOn(ulong, out uint, out float, out float)","c":"85655484dd96","t":"2f41f3305716","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterMarkerWatch.LearnedHitOn(ulong, out uint, out float, out float, out float)","c":"7713b28469ee","t":"5e27c5512bb6","w":"session-1726","s":"2027-01-01T01:38Z","v":[]}
 {"k":"TankbusterMarkerWatch.LongestEnemyCastRemaining()","c":"3463640759ea","t":"29219be94966","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterMarkerWatch.NamedSeconds(string)","c":"5ce7cad73382","t":"ca0f37c06549","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TankbusterMarkerWatch.RecordHit(ulong, uint, bool)","c":"8f4d3718607f","t":"a32fe01f405f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1865,6 +1866,7 @@
 {"k":"TankbusterMarkerWatch.Update()","c":"01b2a7f9dbd0","t":"e5aad60db64d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterMarkerWatch.Watch","c":"6631a0296057","t":"e667553d1764","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TankbusterTable","c":"0d9c492c46ff","t":"8a6e6c787ff2","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"TankbusterTable.AimedAtPlayer(ulong, uint)","c":"e52e87bfdbac","t":"9e3d51938872","w":"session-1726","s":"2027-01-01T01:38Z","v":[]}
 {"k":"TankbusterTable.CarriedVulnerability(IBattleChara, List<uint>)","c":"0338c2a2f03e","t":"f35d105c19da","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TankbusterTable.CastOf(IBattleChara, ulong, Lumina.Excel.Sheets.Action, bool, DateTime)","c":"0118198ea559","t":"d1bad464d097","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterTable.ClearCasts()","c":"02118d1e7401","t":"25feb01d5269","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
