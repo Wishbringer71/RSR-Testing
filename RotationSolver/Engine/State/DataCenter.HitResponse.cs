@@ -315,11 +315,12 @@ internal static partial class DataCenter
 	/// Whether announced damage would leave <paramref name="member"/> in the critical class unless a heal that could go now
 	/// goes now: the question of the last resort (<see cref="LastResortDeficit"/>), two GCDs ahead, as the heal before a
 	/// smaller area hit closes a GCD before it lands. Auto-attacks are left out - the critical class reads their measured
-	/// course up to the next heal already. Concept 01, "Eine Lilie bei voller Blutlilie" (A1863).
+	/// course up to the next heal already. A member no hit can bring there, an invulnerable one, never is (A1873). Concept 01,
+	/// "Eine Lilie bei voller Blutlilie" (A1863).
 	/// </summary>
 	internal static bool HitComesBeforeALaterHeal(IBattleChara member)
 	{
-		return member != null && member.CurrentHp < member.MaxHp
+		return member != null && member.CurrentHp < member.MaxHp && member.IsUnprotectedForHealing()
 			&& LastResortDeficitNow(member, LastResortHeal.RaiseWindowLeft(member), out _, DefaultGCDRemain + DefaultGCDTotal + DefaultGCDTotal, out _,
 				false);
 	}

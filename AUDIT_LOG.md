@@ -47483,6 +47483,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – der Ablauf ist am Code belegt, `FindTargetByType` antwortet vor der Auswertung der Liste. (2) Option falsch – beide betroffenen Aufrufe gehen durch `FindTarget` zu dieser Zeile, kein früherer Rücksprung nimmt den Spieler (die Zweige davor gelten Sprüngen). (3) ausgeliefert, und nichts ändert sich – diesmal bis zum Rückgabewert verfolgt: null, `CanUse` nein.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1873 · Weißmagier: Eine Lilie ging vor Afflatus Misery für einen Unverwundbaren (01.01.2027)
+
+- *Anlass:* vierte Leserunde, Befund 2 (gering). Fehler aus A1863.
+- *Defekt:* `HitComesBeforeALaterHeal` fragte den letzten Ausweg, ohne zu fragen, ob das Mitglied gerade unverwundbar ist; die kritische Klasse und die übrigen Leser des letzten Auswegs fragen das.
+- *Wirkung im Kampf:* Der Tank steht verletzt unter Heiligem Boden, ein Tankbuster kommt auf ihn, drei Blutlilien warten: Die Lilie ging vor Misery, obwohl der Treffer nichts tut, und eine Blutlilie verfiel – ein Drittel einer Misery. Niemand starb daran.
+- *Behoben:* dieselbe Abfrage wie in der kritischen Klasse (`IsUnprotectedForHealing`); sie gibt den Träger frei, sobald sein Schutz die nächste Heilung nicht überdauert.
+- *Optionen:* (0) lassen; (A) die Abfrage in `LastResortDeficitNow` – verworfen, die übrigen Aufrufer fragen sie schon vor ihrer Schleife; (B) gewählt.
+- *SWOT:* Stärke – eine Zeile, dieselbe Frage wie nebenan. Schwäche, Bedrohung – keine gesehen: Läuft der Schutz aus, zählt das Mitglied wieder. Chance – keine.
+- *Falsifikation:* (1) kein Defekt – ein Treffer auf einen Unverwundbaren nimmt nichts. (2) Option falsch – Totenerweckung mit ausgeschaltetem Halten zählt als ungeschützt, wie gewollt. (3) nichts ändert sich – der Zweig fällt selten, nur bei voller Blutlilie.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
