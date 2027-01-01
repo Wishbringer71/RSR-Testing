@@ -46933,6 +46933,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Wirkung im Kampf:* keine.
 - *Ebenfalls gelesen, ohne Befund:* Konzept 21, Z29 gegen `RunChance` und `RiskSize`; Konzept 15, Ninjutsu unter Kassatsu gegen `CanPrepare` (fragt die Stufe mit); der Satz zum Tausch am Schatz („it brings … against …“) meint den fallengelassenen Gegenstand und nennt dessen Wert zuerst.
 
+### A1824 · Quellen: OverlayPlugin e5b01e22c, Daedalus b06081a5d; Gegenlesen der Umbauten (01.01.2027)
+
+- *OverlayPlugin* (b2c7787, e5b01e22c): Mitschnitte einer neueren Fassung melden in Zeile 273/274 weitere Arten von ActorControl, darunter eine gelungene Unterbrechung (5F2, mit der Aktion) und einen Rückstoß der eigenen Figur (E1, mit Richtung, Strecke, Dauer). Im Kampf ändert das nichts; beide Ereignisse lassen sich damit in einem Mitschnitt ablesen statt aus dem Verschwinden des Wirkbalkens und der Position zu schließen. Der Ablauf der Upload-Auswertung nennt sie.
+- *Daedalus* (b06081a5d): nur eine Versionsangabe in `repo.json`.
+- *Gegenlesen der Umbauten* b249b1cc4..A1822 durch zwei frische Leser (LLM): 130 von 130 geänderten C#-Dateien, kein eingebrachter Defekt gemeldet. Umfang je Leser: 80 von 80 außerhalb der Jobordner mit jedem Hunk; 50 von 50 in den Jobordnern, davon 44 mit jedem Hunk und sechs umgezogene Teildateien des Beastmasters per Zeilenvergleich. Prüfgrad: gelesen, nicht im Spiel beobachtet.
+- *Gegenthese geprüft:* Der Hinweis, Äquilibrium unter Holmgang gehe über der Linie sofort, ist die Regel aus A1779, kein Defekt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

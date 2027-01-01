@@ -129,8 +129,8 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "43ec8f5df893fa068c1d7919f4d037ad9ffd9e55",
-   "date": "2026-12-31",
+   "commit": "b06081a5d44b94a20fe947705237e734e4b1d388",
+   "date": "2027-01-01",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
@@ -141,9 +141,9 @@
   },
   {
    "repo": "OverlayPlugin/OverlayPlugin",
-   "commit": "e4974907b",
-   "date": "2026-12-03",
-   "use": "Mitschnittzeile 261: Speicherstellen von PCTargetID (Blickziel) und NPCTargetID (A724)"
+   "commit": "e5b01e22c18f7e9da940f24f34014ec4640e1538",
+   "date": "2027-01-01",
+   "use": "Mitschnittzeile 261: Speicherstellen von PCTargetID (Blickziel) und NPCTargetID (A724); Zeile 273: gemeldete Arten von ActorControl, seit b2c7787 auch Unterbrechung und Rückstoß (A1824)"
   },
   {
    "repo": "PunishXIV/Orbwalker",
