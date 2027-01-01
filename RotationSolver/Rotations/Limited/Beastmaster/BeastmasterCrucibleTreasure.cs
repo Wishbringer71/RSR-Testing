@@ -105,16 +105,7 @@ public partial class BeastmasterRotation
 	/// </summary>
 	private static unsafe void Take(AtkUnitBase* treasure, int row, List<(int Row, ushort Item, int Price)> offers)
 	{
-		ReadOnlySpan<int> sent = [TreasureTakeCallback, row];
-		var values = stackalloc AtkValue[sent.Length];
-		for (var i = 0; i < sent.Length; i++)
-		{
-			values[i] = default;
-			values[i].Type = AtkValueType.Int;
-			values[i].Int = sent[i];
-		}
-
-		treasure->FireCallback((uint)sent.Length, values, true);
+		GameWindow.Click(treasure, [TreasureTakeCallback, row]);
 		_ = _treasureTaken.Add(row);
 		foreach (var offer in offers)
 		{

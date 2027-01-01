@@ -359,16 +359,7 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		ReadOnlySpan<int> sent = [1, target];
-		var values = stackalloc AtkValue[sent.Length];
-		for (var i = 0; i < sent.Length; i++)
-		{
-			values[i] = default;
-			values[i].Type = AtkValueType.Int;
-			values[i].Int = sent[i];
-		}
-
-		screen->FireCallback((uint)sent.Length, values, true);
+		GameWindow.Click(screen, [1, target]);
 		_campsiteClick = (target, add, selected.Count, now);
 
 		static void Hold(string why)

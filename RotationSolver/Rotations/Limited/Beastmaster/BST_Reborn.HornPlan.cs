@@ -641,16 +641,7 @@ public sealed partial class BST_Reborn
 
 		// A wrong order is cleared from the back and picked again: horn order is the order of selection.
 		var click = prefix ? wanted[selected.Count] : selected[^1];
-		ReadOnlySpan<int> sent = [1, click];
-		var values = stackalloc FFXIVClientStructs.FFXIV.Component.GUI.AtkValue[sent.Length];
-		for (var i = 0; i < sent.Length; i++)
-		{
-			values[i] = default;
-			values[i].Type = FFXIVClientStructs.FFXIV.Component.GUI.AtkValueType.Int;
-			values[i].Int = sent[i];
-		}
-
-		addon->FireCallback((uint)sent.Length, values, true);
+		GameWindow.Click(addon, [1, click]);
 		_hornScreenClicks++;
 		_hornScreenClickAt = now;
 	}

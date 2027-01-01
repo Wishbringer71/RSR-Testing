@@ -239,12 +239,7 @@ internal static class CrucibleWindowTrace
 			return;
 		}
 
-		var (count, values) = args switch
-		{
-			AddonSetupArgs setup => (setup.AtkValueCount, setup.AtkValues),
-			AddonRefreshArgs refresh => (refresh.AtkValueCount, refresh.AtkValues),
-			_ => (0u, nint.Zero),
-		};
+		var (count, values) = GameWindow.ValuesOf(args);
 		if (CrucibleBoard.Run != _run)
 		{
 			_run = CrucibleBoard.Run;

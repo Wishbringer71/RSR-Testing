@@ -46829,6 +46829,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
 - *Aktionsmatrix:* Sechs Kanten „Regel prüft“ zwischen den drei Hörnern fallen weg; sie entstanden aus der Fallunterscheidung im Ausdruck, kein Horn hängt an einem anderen.
 
+### A1810 · Fensterklicks und Fensterwerte des Spiels an einer Stelle (01.01.2027)
+
+- *Befund:* Fünf Klicks in Fenstern des Crucible (Horn, Lager, Schatz, Laden kaufen und verkaufen) bauten denselben Rückruf je selbst; die Klonsuche zeigte zwei davon, die Suche nach `FireCallback` alle. Das Lesen der Werte beim Aufbau eines Fensters stand zweimal.
+- *Behoben:* `GameWindow.Click` und `GameWindow.ValuesOf`.
+- *Wirkung:* keine; gesendete Zahlen und Reihenfolge gegenüber dem Merken des Kaufs oder Verkaufs sind gleich.
+- *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -267,7 +267,7 @@
 {"k":"BestiaryTrace.OnBestiaryClosed(AddonEvent, AddonArgs)","c":"d433dcb7a257","s":"2026-12-31T18:00Z"}
 {"k":"BestiaryTrace.OnBestiaryOpened(AddonEvent, AddonArgs)","c":"b8e08ae4de85","t":"1358d496747a","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BestiaryTrace.OnFrame(Dalamud.Plugin.Services.IFramework)","c":"59ede15926ba","t":"0fd8ba623dc2","w":"reader-03-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"BestiaryTrace.OnMenu(AddonEvent, AddonArgs)","c":"131d02604bd7","t":"44e279a6fb1c","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BestiaryTrace.OnMenu(AddonEvent, AddonArgs)","c":"496af41cd570","t":"44e279a6fb1c","w":"session-1810","s":"2027-01-01T09:37Z","v":[]}
 {"k":"BestiaryTrace.PointerOnly(AtkEventType)","c":"becc96b0f688","t":"7f1b25673975","w":"reader-03-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BestiaryTrace.Separate(StringBuilder)","c":"f83dcb419ee8","s":"2026-12-31T18:00Z"}
 {"k":"BestiaryTrace.SourceCommit()","c":"22546847f5f4","t":"55d779666259","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -584,7 +584,7 @@
 {"k":"CrucibleWindowTrace.GearListStart(string)","c":"8443ce7be859","t":"f01eb2a87cb4","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CrucibleWindowTrace.OnTeamWindowEvent(AddonEvent, AddonArgs)","c":"79ebc48206f1","t":"911117db072d","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CrucibleWindowTrace.OnTerritoryChanged(uint)","c":"b675a9ca8529","s":"2026-12-31T18:00Z"}
-{"k":"CrucibleWindowTrace.OnWindow(AddonEvent, AddonArgs)","c":"9ed65f28adb6","t":"657aeb646ffe","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"CrucibleWindowTrace.OnWindow(AddonEvent, AddonArgs)","c":"a73f5b568684","t":"657aeb646ffe","w":"session-1810","s":"2027-01-01T09:37Z","v":[]}
 {"k":"CrucibleWindowTrace.ReadGearHeld(AtkValue*, uint, int)","c":"a366acc62659","t":"08dc9456d7dc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleWindowTrace.ReadResultHpPoints(AtkValue*, uint)","c":"97ce9c4e4b2e","t":"8ec430046fc2","w":"reader-04-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CrucibleWindowTrace.ReadResultRanks(AtkValue*, uint)","c":"0d00f98ce094","t":"abaeace11119","w":"reader-04-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -863,6 +863,9 @@
 {"k":"FightStart.Frame(long)","c":"2030993eff94","t":"464e9892a95b","w":"session-1755","s":"2027-01-01T05:09Z","v":[]}
 {"k":"FightStart.ReadingsLapsed(long)","c":"8e61d91efd50","t":"33286f7f6e88","w":"session-1755","s":"2027-01-01T05:09Z","v":[]}
 {"k":"FightStart.TryFind(out long, out bool)","c":"8e0fb5cca30a","t":"012fb7459bb0","w":"session-1755","s":"2027-01-01T05:09Z","v":[]}
+{"k":"GameWindow","c":"a4ef9d8875de","t":"0b8555512720","w":"session-1810","s":"2027-01-01T09:36Z","v":[]}
+{"k":"GameWindow.Click(AtkUnitBase*, ReadOnlySpan<int>)","c":"38b26e207aef","t":"76c57a771cb5","w":"session-1810","s":"2027-01-01T09:36Z","v":[]}
+{"k":"GameWindow.ValuesOf(AddonArgs)","c":"6deb0d08d79b","t":"1f5c9c01be8a","w":"session-1810","s":"2027-01-01T09:36Z","v":[]}
 {"k":"GazeWatch","c":"9d11439be314","t":"f590fcf1eac1","w":"session-1706","s":"2026-12-31T21:14Z","v":[]}
 {"k":"GazeWatch.ActionName(uint)","c":"de8a1c060b70","t":"6587de52283f","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"GazeWatch.AddArc(float, float)","c":"cd009a9a4878","t":"c849e29a86b2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}

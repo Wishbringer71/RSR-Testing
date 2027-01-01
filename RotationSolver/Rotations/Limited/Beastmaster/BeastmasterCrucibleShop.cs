@@ -824,17 +824,8 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		ReadOnlySpan<int> sent = [gear ? ShopSellGearCallback : ShopSellItemCallback, slot];
-		var values = stackalloc AtkValue[sent.Length];
-		for (var i = 0; i < sent.Length; i++)
-		{
-			values[i] = default;
-			values[i].Type = AtkValueType.Int;
-			values[i].Int = sent[i];
-		}
-
 		_shopLastSell = (id, gear, name, HeldCount(id, gear, reader), DateTime.UtcNow);
-		shop->FireCallback((uint)sent.Length, values, true);
+		GameWindow.Click(shop, [gear ? ShopSellGearCallback : ShopSellItemCallback, slot]);
 		CrucibleShopStatus = Loc.Say($"selling {name}...");
 		DefenseTrace.Line($"crucible shop: selling {name} (slot {slot} of the {(gear ? "gear" : "items")})");
 	}
@@ -997,16 +988,7 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		ReadOnlySpan<int> sent = [ShopBuyCallback, row];
-		var values = stackalloc AtkValue[sent.Length];
-		for (var i = 0; i < sent.Length; i++)
-		{
-			values[i] = default;
-			values[i].Type = AtkValueType.Int;
-			values[i].Int = sent[i];
-		}
-
-		shop->FireCallback((uint)sent.Length, values, true);
+		GameWindow.Click(shop, [ShopBuyCallback, row]);
 		_shopLastBuy = (row, DateTime.UtcNow);
 	}
 

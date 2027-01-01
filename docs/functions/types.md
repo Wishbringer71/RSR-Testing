@@ -361,6 +361,7 @@
 | FrameCached\`1 | Without ttlMs the value is computed once per frame (DataCenter.Frame, concept 24, "Ein Ergebnis gilt, bis sich seine Grundlage ändert"); a ttlMs throttles a … | [Engine.Data](Engine.Data.md#framecached1) |
 | FullControlWindow | Main control window: state and AoE switches, next actions, GCD progress, burst and targeting chips and, if enabled, buttons for the special commands. | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md#fullcontrolwindow) |
 | FullCtrlWindow | Base class for the control window: applies the locked or unlocked background colour and blocks moving and resizing while IsControlWindowLock is on. | [UI.Windows](UI.Windows.md#fullctrlwindow) |
+| GameWindow | Clicks in the game's own windows and the values they are filled with (concept 24). | [Engine.Helpers](Engine.Helpers.md#gamewindow) |
 | GazeWatch.Gazer | What the eye came from, kept as values so a frame builds no text; Describe writes it for the trace. | [Engine.Helpers](Engine.Helpers.md#gazewatchgazer) |
 | GazeWatch | Gazes that reach the player, whether an action would look into one, and turning away before one lands (concept 03, "Nicht in einen Blick drehen", "Zeitraum und … | [Engine.Helpers.GazeWatch](Engine.Helpers.GazeWatch.md#gazewatch) |
 | GcdIdleWatch | Follows a stretch in which the GCD stood free in a fight, a hostile was in range, RSR played and the player was not casting, yet no GCD came. | [Engine.Helpers](Engine.Helpers.md#gcdidlewatch) |

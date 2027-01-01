@@ -265,12 +265,7 @@ internal static class BestiaryTrace
 	/// <summary>Writes the values of a context menu to the log when it is set up or refreshed.</summary>
 	private static unsafe void OnMenu(AddonEvent type, AddonArgs args)
 	{
-		var (count, values) = args switch
-		{
-			AddonSetupArgs setup => (setup.AtkValueCount, setup.AtkValues),
-			AddonRefreshArgs refresh => (refresh.AtkValueCount, refresh.AtkValues),
-			_ => (0u, nint.Zero),
-		};
+		var (count, values) = GameWindow.ValuesOf(args);
 		Line($"menu {args.AddonName} {type}: {Values((AtkValue*)values, count)}");
 	}
 

@@ -1211,6 +1211,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [ExceptionTrace](Engine.Helpers.md#exceptiontrace)
 - [FileReplace](Configuration.md#filereplace)
 - [FrameCached\`1](Engine.Data.md#framecached1)
+- [GameWindow](Engine.Helpers.md#gamewindow)
 - [HookFault](Engine.Helpers.md#hookfault)
 - [LocalClock](Engine.Helpers.md#localclock)
 - [MajorUpdater.ActivatedCoreUpdate(bool, bool)](Updaters.md#majorupdater)

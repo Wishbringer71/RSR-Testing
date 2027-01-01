@@ -1223,6 +1223,17 @@ When each enemy in sight was first seen fighting (concept 03, "Ein Kampf, der vo
 | ReadingsLapsed(long) | Whether more than a GCD has passed since the targets were last read. | beschrieben |
 | TryFind(out long, out bool) | The earliest moment an enemy that now fights the party was seen fighting. False while none is in sight or the targets were not read within the last GCD; training dummies do not count. | beschrieben |
 
+## GameWindow
+
+Clicks in the game's own windows and the values they are filled with (concept 24). (beschrieben)
+
+[GameWindow.cs](../../RotationSolver/Engine/Helpers/GameWindow.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Click(AtkUnitBase\*, ReadOnlySpan\<int\>) | Sends the window the click these whole numbers stand for - first which click, then what it is about - as the game's own buttons do. | beschrieben |
+| ValuesOf(AddonArgs) | The values a window is set up or refreshed with, and how many; none for any other event. | beschrieben |
+
 ## GazeWatch.Gazer
 
 What the eye came from, kept as values so a frame builds no text; Describe writes it for the trace. Trusted is false for a gaze that hit despite RSR's facing in this build (A786, A809): it still holds actions over the whole cast, and RSR no longer turns for it - a facing chosen for another gaze still keeps clear of it. Margin (A789) widens the gaze's half width by the angle the player's and the eye's movement makes until it resolves. Who is the id of the figure the gaze comes from, read when the gaze was built (A827): a gaze outlives its frame, and a figure held past it may be gone - every property of it, the id included, then calls through a dead table. (beschrieben)
