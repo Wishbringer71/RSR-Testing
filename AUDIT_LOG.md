@@ -46996,6 +46996,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Preis:* keiner gefunden; eine angebrochene Barriere wird nicht aufgefüllt, bevor sie bricht.
 - *Prüfgrad:* Code, Wirktext, Mitschnitte für die Ids, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt den gewählten Zauber nicht; im ACT-Mitschnitt fällt vor einem Tankbuster ohne Status 1892 kein Aspected Benefic ohne Heilbedarf.
 
+### A1830 · Große Minderung und Schutzwall schließen sich je vorhergesagtem Tankbuster in beide Richtungen aus (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund C3; Konzept 09 verlangt seit A243 „nicht beide“.
+- *Defekt:* Nur Schutzwall fragte nach der großen Minderung, und nur, ob sie schon liegt. (1) Schutzwall hält 20 s, die große Minderung 15 s: Bei offener Einzelabwehr (Pull, Befehl) öffnete sein Fenster 20 s vor dem vorhergesagten Treffer, ihres erst bei 15 s – Schutzwall fiel bei bereiter großer Minderung zuerst, sie danach auf denselben Treffer. (2) Kam die große erst nach Schutzwall zurück, fiel sie ebenfalls dazu. (3) Lief die große und endete vor dem Treffer, blieb Schutzwall trotzdem zurück.
+- *Wirkung im Kampf:* Tankbuster etwa alle 60 s: der erste unter beiden, der nächste ohne beides – das Muster, gegen das A243 gebaut ist (30 % und 85 % im Protokoll vom 01.10.2026).
+- *Optionen:* (0) nichts; (1) beide Fenster auf die kürzere Dauer stutzen – ließe Fall 2 und 3 offen; (2) ein Maß für beide: „deckt den Treffer“ (eben gedrückt oder Status über den Treffer hinaus), dazu Schutzwall nur, solange die große lädt oder nicht gedrückt wird. Gewählt (2), `CoversHitIn`.
+- *Falsifikation:* (1) kein Defekt – ohne Pull öffnet die Abwehr erst wenige Sekunden vor dem Treffer, dann stehen beide Fenster offen und die große geht zuerst: stimmt für Fall 1, nicht für 2 und 3; (2) Option falsch – ein sehr schwerer Treffer braucht beide: Ab dem zweiten Wirken misst die Tabelle ihn, und der Plan stapelt; (3) nichts ändert sich – ohne BossMod-Modul keine Vorhersage.
+- *Preis:* Zwischen 20 und 15 s vor dem Treffer liegt im Pull nichts von beiden, wenn die große bereit ist; die Regel des Pulls entscheidet dort.
+- *Prüfgrad:* Code, Wirkdauern, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: „nicht beide“ ist ein Vergleich zweier Druckzeiten gegen denselben Treffer, den nur der ACT-Mitschnitt zeigt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

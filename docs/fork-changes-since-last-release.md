@@ -48,6 +48,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   got neither before a tankbuster while two or three Addersgall stood, and Holos went in their place.
 - **Astrologian keeps attacking before a tankbuster unless Neutral Sect is running.** Aspected Benefic lays a barrier only under it, and then it also goes
   on a tank who already has the regen. Helios Conjunction is not repeated while its barrier stands.
+- **Tanks keep Rampart and the big mitigation for two tankbusters, not one.** Whichever covers a predicted tankbuster holds the other back, also when Rampart
+  went first; and Rampart steps in when the big one ends before the hit.
 - **Red Mage, Paladin and Summoner help heal the Reiryu of Shinryu (Unreal)** when the healers will not make it in time, also with "Use GCDs to heal"
   off. Before, that setting held the heal back.
 - **A Doom that only full healing ends.** Its bearer still gets the next heals first. RSR no longer takes him for a member falling to his death:

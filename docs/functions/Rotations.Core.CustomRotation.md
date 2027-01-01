@@ -119,6 +119,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | CountDownAction(float) | The action in countdown. | 1× bestätigt |
 | CountDownAhead | The count down ahead. | 1× bestätigt |
 | CoveredFor(float, Dictionary\<uint, float\>) | Whether an action of these defences the player used still acts in seconds, or went less than a GCD ago, before its effect had time to show. | beschrieben |
+| CoversHitIn(float, IBaseAction, StatusID) | Whether an own cooldown already lies over a hit in so many seconds: it was the last action pressed, before its status shows, or its status outlasts the hit. | beschrieben |
 | CreateSystemWarning(string) | Creates a system warning to display to the end-user. | 1× bestätigt |
 | CriticalHealGcd(out IAction?) | Concept 07, "Der Heil-GCD für ein Mitglied der kritischen Klasse" (A929): with a member in the critical class the heal path first asks the rotation's area and single heal GCDs for a heal that reaches such a member - Regen, which picks … | 1× bestätigt |
 | CurrentMp | Returns the player's MP, capped at 10000, including the MP an action just used is about to give back while its effect is still on the way. | beschrieben |
@@ -473,7 +474,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | RaiseThatGoes() | The raise that would go out now if Swiftcast ran, the content's or the rotation's, whichever the dispatch asks first; null when none would. | 1× bestätigt |
 | RaiseYieldsTo(IAction) | Whether the raise lets nextGCD go first: a heal that saves a life, unless "raise first" or the player's own raise command keeps the raise ahead (concept 11, A1368). Swiftcast waits for it, and so does what the next spell would spend. | 1× bestätigt |
 | RampartPvPPays() | Rampart takes half of what lands within its duration and is back after four of them: it goes when the measured course of the player's HP brings him within that time where the protecting Limit Breaks go too, or he stands in the critical … | 1× bestätigt |
-| RampartTakesPredictedTankbuster(IBaseAction, StatusID) | Whether Rampart goes out for a predicted tankbuster: only when the job's big mitigation does not take it - one of the two per tankbuster, plus the short ones (The Balance, "one of Rampart or your 40% cooldown, plus your short cooldown"). | 1× bestätigt |
+| RampartTakesPredictedTankbuster(IBaseAction, StatusID) | Whether Rampart goes out for a predicted tankbuster: only when the job's big mitigation does not take it - one of the two per tankbuster, plus the short ones (The Balance, "one of Rampart or your 40% cooldown, plus your short cooldown"). | beschrieben |
 | ReachedCriticalMember(IBaseAction) | The member in the critical class this heal reaches, as its target or among those an area heal covers. | 1× bestätigt |
 | ReachOf(uint) | Returns an action's cast range in yalms from the game's sheet; 0 when the row is missing. | beschrieben |
 | Record(string, string, bool, string) | One entry per scope and rule: several jobs ask the same rule for area and single-target defense in one frame, and the two can answer differently. | 1× bestätigt |

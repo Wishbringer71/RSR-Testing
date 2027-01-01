@@ -646,7 +646,9 @@ public partial class CustomRotation
 	{
 		var (current, status) = upgraded.EnoughLevel ? (upgraded, upgradedStatus) : (big, bigStatus);
 		var predicted = DataCenter.BMRTankbusterTakenOnPlayerIn;
+		// One of the two per predicted tankbuster, whichever took it first (concept 09, A1830).
 		if (BMRShouldRefreshBefore(predicted, DefensiveValues.DurationOf(current.ID), true, null, status)
+			&& !CoversHitIn(predicted, RampartPvE, StatusID.Rampart)
 			&& current.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;
@@ -662,6 +664,13 @@ public partial class CustomRotation
 		act = null;
 		return DataCenter.IsHostileCastingTankBusterAtMe && StaggeredBigMitigation(big, upgraded, out act);
 	}
+
+	/// <summary>
+	/// Whether an own cooldown already lies over a hit in so many seconds: it was the last action pressed, before its status
+	/// shows, or its status outlasts the hit.
+	/// </summary>
+	private static bool CoversHitIn(float seconds, IBaseAction action, StatusID status)
+		=> IsLastAction(false, action) || (Player is { } player && !player.WillStatusEnd(seconds, true, status));
 
 	/// <summary>
 	/// Whether a mitigation on the tank would spare nothing now: Hallowed Ground or Superbolide keeps every hit off him, or

@@ -1278,8 +1278,12 @@ Bei Neo Garula dasselbe: 27 % unter beiden, 49 s später 65 % ohne. Abwechselnd 
 unter „The 60s“, neben Verdammnis mit Urimpuls. Eine große Minderung plus kurze und beide großen
 zusammen stehen dort in derselben Stufe; beide großen mit Kampfrausch erst unter „The 80s“ (erneut wörtlich gelesen 26.12.2026).
 
-*Regel:* Schutzwall fällt für einen vorhergesagten Tankbuster nur, wenn die große Minderung ihn nicht nimmt — sie läuft
-nicht und fiel nicht eben erst (`RampartTakesPredictedTankbuster`, zentral). Die kurzen Minderungen (Urimpuls,
+*Regel* (A1830): Wer den Treffer schon deckt – er fiel eben oder läuft über den Treffer hinaus –, schließt den anderen aus, in beide
+Richtungen (`BigMitigationForTankbuster`). Schutzwall fällt außerdem nur, wenn die große Minderung nicht bereit ist
+(`RampartTakesPredictedTankbuster`): Er hält 20 s, sie 15 s, also öffnet sein Fenster 5 s früher. Steht der Tankbuster 18 s vorher in
+der Vorhersage und ist im Pull die Abwehr offen, ginge sonst Schutzwall, und 3 s später die große auf denselben Treffer; der nächste träfe ihn
+ohne beides. Kommt die große erst zurück, nachdem Schutzwall gefallen ist, wartet sie auf den nächsten. Endet sie vor dem Treffer und lädt noch,
+geht Schutzwall. Die kurzen Minderungen (Urimpuls,
 Kampfrausch, Heart of Corundum, Oblation, Sheltron, The Blackest Night) kommen dazu. Das Fenster für Schutzwall ist
 seine Dauer aus dem Wirktext, keine feste Zahl.
 

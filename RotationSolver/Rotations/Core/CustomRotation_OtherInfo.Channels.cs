@@ -390,14 +390,15 @@ public partial class CustomRotation
 	/// Whether Rampart goes out for a predicted tankbuster: only when the job's big mitigation does not take
 	/// it - one of the two per tankbuster, plus the short ones (The Balance, "one of Rampart or your 40%
 	/// cooldown, plus your short cooldown"). Stacked on one tankbuster, both were gone for the next: trace of
-	/// 01.10.2026, tankbusters about every 61 s, 30 % under both, then 85 % with neither ready (A243).
+	/// 01.10.2026, tankbusters about every 61 s, 30 % under both, then 85 % with neither ready (A243). A ready big one takes
+	/// it even while its own window is still shut: Rampart lasts longer, so its window opens first (A1830).
 	/// </summary>
 	/// <param name="big">The job's big mitigation at the player's level (Damnation, Guardian, Shadowed
 	/// Vigil, Great Nebula or their lower forms).</param>
 	/// <param name="bigStatus">Its status on the player.</param>
 	protected static bool RampartTakesPredictedTankbuster(IBaseAction big, StatusID bigStatus)
-		=> !big.EnoughLevel
-			|| (!StatusHelper.PlayerHasStatus(true, bigStatus) && !IsLastAction(false, big));
+		=> !Presses(big)
+			|| (big.Cooldown.IsCoolingDown && !CoversHitIn(DataCenter.BMRTankbusterTakenOnPlayerIn, big, bigStatus));
 
 	/// <summary>
 	/// Whether a tankbuster on the player lands within <paramref name="seconds"/> and can hurt him - the

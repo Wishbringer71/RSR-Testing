@@ -73,7 +73,7 @@
 {"k":"CustomRotation.BMRVulnerableIn","c":"a48201f27d53","t":"b42661538ee5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.BarrierThatPaysForItself","c":"d866fddf5410","t":"effc71dc59b8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.BestBundle(List<PlanCandidate>, float, float, bool, bool, int, out float)","c":"ae6de515eb5a","t":"295c6503957a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.BigMitigationForTankbuster(IBaseAction, StatusID, IBaseAction, StatusID, out IAction?)","c":"05c886e0ca83","t":"7420f70c7995","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
+{"k":"CustomRotation.BigMitigationForTankbuster(IBaseAction, StatusID, IBaseAction, StatusID, out IAction?)","c":"65c2bd357b97","t":"7420f70c7995","w":"session-1830","s":"2027-01-01T10:53Z","v":[]}
 {"k":"CustomRotation.BigMitigationHeldInPull(IBaseAction, float)","c":"754e186ac3d6","t":"e83c6f7ffb50","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
 {"k":"CustomRotation.BitCount(int)","c":"32c5ccc8dbe0","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.BuffReturnsAfterDeath(IBaseAction)","c":"c75e4afe841a","t":"e287148d3f10","w":"session-1745","s":"2027-01-01T04:03Z","v":[]}
@@ -107,6 +107,7 @@
 {"k":"CustomRotation.CountDownAction(float)","c":"d44bbd4ed9db","t":"22fc030829d0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.CountDownAhead","c":"530471279595","t":"358119ca7349","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.CoveredFor(float, Dictionary<uint, float>)","c":"bd5b518322a4","t":"63f4caa2f73c","w":"session-1754","s":"2027-01-01T05:04Z","v":[]}
+{"k":"CustomRotation.CoversHitIn(float, IBaseAction, StatusID)","c":"620b9cc8d5d4","t":"70edc2f98aaf","w":"session-1830","s":"2027-01-01T10:53Z","v":[]}
 {"k":"CustomRotation.CreateSystemWarning(string)","c":"1343e52e08e9","t":"c2408304c4d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.CriticalHealGcd(out IAction?)","c":"6ea05c83ee0c","t":"32b449e0421f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.CurrentMp","c":"0c78eb6bd1f9","t":"411e52d8bf8b","x":"Returns the player's MP, capped at 10000, including the MP an action just used is about to give back while its effect is still on the way.","why":"The MP gain on its way is added, RotationSolver/Engine/State/DataCenter.Combat.cs:275","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -483,7 +484,7 @@
 {"k":"CustomRotation.RaiseThatGoes()","c":"0f8e72467c96","t":"dee2112752ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.RaiseYieldsTo(IAction)","c":"dd491751c664","t":"8dcb69c02bcd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.RampartPvPPays()","c":"7d152b257b39","t":"f0e563f54536","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.RampartTakesPredictedTankbuster(IBaseAction, StatusID)","c":"999bd535c849","t":"a48814577548","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.RampartTakesPredictedTankbuster(IBaseAction, StatusID)","c":"e107e0bdf4d9","t":"8372848f9997","w":"session-1830","s":"2027-01-01T10:53Z","v":[]}
 {"k":"CustomRotation.ReachOf(uint)","c":"378894dc8e6f","t":"7777a1509a12","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.ReachedCriticalMember(IBaseAction)","c":"db6ce46df0c6","t":"c8750d2a5e0f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Record(string, string, bool, string)","c":"5a009c0753e7","t":"24efb48de114","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
