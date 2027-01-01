@@ -441,8 +441,9 @@ Einzelzielketten“, Tabelle). Es überwiegt (A), solange der Tank für andere h
 ### Allein und ohne Haltung: die Flächen-Combo nach ihrem Schaden
 
 **Was gilt (A1619):** Der Grund der Zwei ist die Feindseligkeit auf dem zweiten Gegner. Allein greift jeder Gegner den Tank
-ohnehin an; ohne Haltung hält er keinen, und zusätzliche Feindseligkeit nützt niemandem. In beiden Lagen beginnt die
-Flächen-Combo deshalb erst, wo sie je GCD mindestens so viel bringt wie die Einzelziel-Combo, gerechnet aus den
+ohnehin an; ohne Haltung hält er keinen, und zusätzliche Feindseligkeit nützt niemandem. Ebenso, wenn jeder weitere
+Gegner in Reichweite der Combo einen anderen lebenden Tank angreift, etwa den zweiten der Gruppe oder den einer anderen Gruppe der Allianz:
+Er soll ihn halten. In allen drei Lagen beginnt die Flächen-Combo deshalb erst, wo sie je GCD mindestens so viel bringt wie die Einzelziel-Combo, gerechnet aus den
 Wirktexten der eigenen Stufe über alle gelernten Schritte beider Combos, beim Paladin samt Atonement-Kette
 (`AreaComboPays`). Ab Stufe 94 sind das drei Gegner bei allen vier; unter 84 bleiben es zwei beim Dunkelritter, bei der
 Revolverklinge und beim Paladin. Eine begonnene Flächen-Combo läuft zu Ende: Ihr zweiter Schritt

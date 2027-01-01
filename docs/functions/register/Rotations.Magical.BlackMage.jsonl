@@ -67,8 +67,10 @@
 {"k":"BLM_Reborn.TryStLv30IceGCD(out IAction?)","c":"4d45d4efe943","x":"Single-target GCD in Umbral Ice before Blizzard III is learned: Thunder when due, Blizzard until MP is full, then Transpose to fire. If Transpose cannot go, Blizzard continues.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BLM_Reborn.TryUsePolyglot(out IAction?, bool)","c":"bc0a054e7431","x":"Spends a Polyglot stack when forced, about to overcap (its timer or Amplifier), in a damage window or in own burst under Ley Lines with no Flare Star waiting, or when the last boss leaves no more GCDs than stacks. The option to keep one stack holds only the burst use. Foul goes from 2 targets if it out-damages Xenoglossy by the tooltips, or where Xenoglossy is not learned.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BLM_Reborn.TryUseThunder(out IAction?, bool, bool)","c":"6aa57f38bf41","x":"Picks the Thunder spell for one target or a pack and decides whether it goes; needs Thunderhead and never follows another Thunder. Normally the action's status check or refresh setting sets the time; as movement filler the old one must end within 6 s, as area filler within 9 s. Refused on a target with at most 9 s to live, unless planned tick timing with a known filler potency judges it.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
-{"k":"BLM_Reborn.UpdateInfo()","c":"fab1356aaa07","x":"Refreshes the base's info and stores how many enemies Flare would hit, for all area decisions of this frame.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BLM_Reborn.UpdateInfo()","c":"0a76c0007e1d","x":"Every frame: counts the enemies one Flare would hit at best and passes that count, and whether the area line is played on them, to the base class for the worth of an area Thunder.","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
 {"k":"BlackMageRotation","c":"b823e9be6f8d","x":"Base of the Black Mage rotations: exposes the job gauge, own statuses and the count of instant casts at hand, and sets the use conditions of the Black Mage actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"BlackMageRotation.AreaLineMean()","c":"7928367230cc","t":"8caa34c47723","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
+{"k":"BlackMageRotation.AreaThunderFiller()","c":"fb3b90063cb0","t":"d1ef4077ae20","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
 {"k":"BlackMageRotation.AstralDefecit","c":"a8df699f205d","t":"099edbdd259d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlackMageRotation.AstralFireStacks","c":"db9fca2a4ee0","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.AstralSoulStacks","c":"13c0f08d9523","s":"2026-12-31T18:00Z"}
@@ -127,7 +129,7 @@
 {"k":"BlackMageRotation.ModifyHighBlizzardIiPvP(ref ActionSetting)","c":"0031d78b7559","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.ModifyHighFireIiPvE(ref ActionSetting)","c":"b11ae47ad372","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.ModifyHighFireIiPvP(ref ActionSetting)","c":"3e5e56ef79e3","s":"2026-12-31T18:00Z"}
-{"k":"BlackMageRotation.ModifyHighThunderIiPvE(ref ActionSetting)","c":"7bbe64ad4129","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyHighThunderIiPvE(ref ActionSetting)","c":"936e5a1169bd","s":"2027-01-01T03:13Z"}
 {"k":"BlackMageRotation.ModifyHighThunderPvE(ref ActionSetting)","c":"65f6ae7f3bcf","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.ModifyLethargyPvP(ref ActionSetting)","c":"e6c2d8a1ca40","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.ModifyLeyLinesPvE(ref ActionSetting)","c":"f82234d115dd","s":"2026-12-31T18:00Z"}
@@ -137,9 +139,9 @@
 {"k":"BlackMageRotation.ModifyParadoxPvP(ref ActionSetting)","c":"bfa500687617","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.ModifyRetracePvE(ref ActionSetting)","c":"2b310138b93e","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.ModifyScathePvE(ref ActionSetting)","c":"5381e5067f55","s":"2026-12-31T18:00Z"}
-{"k":"BlackMageRotation.ModifyThunderIiPvE(ref ActionSetting)","c":"ff898b3e4823","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyThunderIiPvE(ref ActionSetting)","c":"9b5458a6ea49","s":"2027-01-01T03:13Z"}
 {"k":"BlackMageRotation.ModifyThunderIiiPvE(ref ActionSetting)","c":"cfc830c5d687","s":"2026-12-31T18:00Z"}
-{"k":"BlackMageRotation.ModifyThunderIvPvE(ref ActionSetting)","c":"30b7238954a5","s":"2026-12-31T18:00Z"}
+{"k":"BlackMageRotation.ModifyThunderIvPvE(ref ActionSetting)","c":"8d0078b0db8b","s":"2027-01-01T03:13Z"}
 {"k":"BlackMageRotation.ModifyThunderPvE(ref ActionSetting)","c":"f566924757ea","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.ModifyTransposePvE(ref ActionSetting)","c":"647c945ed31c","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.ModifyTriplecastPvE(ref ActionSetting)","c":"59e93baba6e3","s":"2026-12-31T18:00Z"}
@@ -152,7 +154,7 @@
 {"k":"BlackMageRotation.ParadoxPvEReady","c":"d3f073c3b46a","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.PolyglotStacks","c":"9e8411cf6b6c","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.SoulStackCount","c":"234a58201d9b","t":"c5f8f9611624","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BlackMageRotation.SpellLineMean()","c":"566cf9493f34","t":"fe0df3bd7989","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BlackMageRotation.SpellLineMean()","c":"9804bb64f6ac","t":"fe0df3bd7989","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
 {"k":"BlackMageRotation.ThisManyInstantCasts","c":"46b16e3a1b1c","t":"12bab53fd6ec","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlackMageRotation.UmbralHearts","c":"79af46b36d6e","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.UmbralIceStacks","c":"625432be59a5","s":"2026-12-31T18:00Z"}

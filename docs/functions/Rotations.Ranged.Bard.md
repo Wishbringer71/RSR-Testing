@@ -47,6 +47,7 @@ Rotation "Reborn", a BardRotation. (abgeleitet)
 | DotGoesBeforeArea(out IAction?) | A bite that is not on its target yet, ahead of the area attack where it brings more until the enemy falls: behind it, no boss with adds ever got one (concept 03, "Fälliger DoT vor dem Flächenzauber", A1465). | 1× bestätigt |
 | DotsReadyForBurst | Both bites where they are laid at all; a pack and an enemy the settings leave out get none (concept 01, A1603). | 1× bestätigt |
 | EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. Asks in this order, each under conditions of its own: TheWardensPaeanPvE, base.EmergencyAbility(), BarragePvE, base.EmergencyAbility(). | Auszug |
+| FillerArea | The area attack that fills a GCD on a pack at this level: what a damage over time there displaces. | beschrieben |
 | GeneralAbility(IAction, out IAction?) | As CustomRotation.GeneralAbility: The ability that can be used anywhere. Asks in this order, each under conditions of its own: base.GeneralAbility(), TrySongTrackAction(), TryOpeningSong(), base.GeneralAbility(). | Auszug |
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |
 | GetNextSongTrack(SongTrack) | Returns the song that follows in the configured order of FirstSong, SecondSong and ThirdSong; any song that is neither first nor second leads back to FirstSong. | beschrieben |

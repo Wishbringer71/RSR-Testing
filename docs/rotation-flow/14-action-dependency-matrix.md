@@ -434,14 +434,23 @@ mit den Potenzen von 7.5 aus dem Job-Guide nachgerechnet. Den Potenzvergleich zu
   keep aggro on all mobs" (Dark Knight Basic Guide). Sicherheit der Gruppe vor Schaden (seine Regel).
   *Preis* je Füller-GCD auf genau zwei Gegnern, Stufe 100, Mittel der Kombination: Krieger 250 statt 360, Dunkelritter 280 statt 387,
   Revolverklinge 260 statt 380, Paladin gleich (340 gegen 337). *Woran sich die Gefahr misst:* Die Feindseligkeit des zweiten Gegners
-  braucht nur, wer ihn halten soll. Greift er einen anderen Tank an, oder trägt der Spieler keine Haltung und ein anderer Tank lebt,
-  gilt die Zahl des Schadens (3): Dort sicherte die Fläche nichts und kostete rund 30 % der Füller.
+  braucht nur, wer ihn halten soll. Greifen alle weiteren Gegner im Umkreis einen anderen lebenden Tank an, trägt der Spieler keine
+  Haltung oder ist er allein, entscheidet der Schaden der Wirktexte seiner Stufe (`AreaComboPays`; Konzept 02, „Allein und ohne
+  Haltung: die Flächen-Combo nach ihrem Schaden“): Dort sicherte die Fläche nichts und kostete rund 30 % der Füller.
 - *Black Mage, Foul:* schlägt Xenoglossy ab 2 Gegnern (600 + 450 gegen 890; The Balance: „Foul is now a gain in
   2-target situations over Xenoglossy"). AoE-Zahl 2 (A344), und die Rotation prüft den
   Potenzvergleich dazu, der auf Stufen entscheidet, auf denen Xenoglossy noch gewinnt.
-- *Reaper:* Grim Swathe (140 je Gegner) gegen Unveiled Gibbet/Gallows (440) erst ab 4, gegen Blood Stalk (340) ab 3;
-  Guillotine und Grim Reaping mit liegendem Enhanced-Buff ebenso. Es gilt der Potenzvergleich aus den Wirktexten wie bei jeder
-  Fläche (Konzept 03, „C3 · AoE-vs-ST-Verzweigung“): die Fläche, sobald ihre Summe die Einzelaktion übersteigt, die sie verdrängt.
+- *Reaper:* Es gilt der Potenzvergleich aus den Wirktexten wie bei jeder Fläche (Konzept 03, „C3 · AoE-vs-ST-Verzweigung“): die Fläche,
+  sobald ihre Summe die Einzelaktion erreicht, die sie verdrängt. Auf drei Gegnern, in Klammern je Gegner:
+
+  | Fläche | Summe auf 3 | Einzelaktion | Folge |
+  |---|---|---|---|
+  | Grim Swathe (140) | 420 | Blood Stalk 340; Unveiled Gibbet/Gallows 440, darunter auf niedriger Stufe 400 | gegen Blood Stalk ab 3; gegen Unveiled mit 440 erst ab 4 |
+  | Guillotine (200) | 600 | Gibbet/Gallows 500, mit Enhanced-Buff 560, dazu von der richtigen Seite 620; auf niedriger Stufe höchstens 520 | ab 3; mit Buff und richtiger Seite ab 4 |
+  | Executioner's Guillotine (260) | 780 | 700, 760, 820 | ebenso |
+  | Grim Reaping (220) | 660 | Void/Cross Reaping 580, mit Buff 640 | ab 3 immer |
+
+  Die Seite zählt nur, wenn der Schnitter dort schon steht oder True North liegt; für die Einzelaktion geht er nirgendwohin.
 - *Ninja* (A345): weicht bei Hellfrog Medium, Goka Mekkyaku und Doton von der AoE-Zahl ab, gerechnet mit 7.5; Konzept
   01, NIN, „Flächenwahl nach Potenz“.
 
@@ -682,7 +691,8 @@ fünf Ticks, Caustic Bite ab vier, also ab 12 bis 15 s Restleben. Der Planer rec
   | 5 | 700 | nie | nie | 42 s |
 
   Auf einem Boss mit einem Begleiter, der über Minuten lebt, bringt Iron Jaws alle 45 s 775 statt 280 Potenz; im Rudel, dessen Gegner in 20 s
-  fallen, bleibt es bei der Fläche. Der Planer rechnet beides mit der verdrängten Potenz als Maß, ohne eigene Zahl.
+  fallen, bleibt es bei der Fläche. Der Planer rechnet alle drei mit der verdrängten Potenz als Maß, ohne eigene Zahl (`DotPlanner.BeatsArea`). Dasselbe gilt für
+  Iron Jaws am Ende der eigenen Buffs: Dort zählt nur, was es über die laufenden DoTs hinaus bringt.
 - *Fällt Iron Jaws einen GCD zu spät aus,* kosten Stormbite und Caustic Bite neu 70 Potenz mehr als Iron Jaws und ein Burst
   Shot; eine eigene Reserve wie im Guide trägt das nicht.
 
@@ -761,8 +771,21 @@ frischer Flächenblitz über einen Einzelblitz mit langer Restzeit.
   dem Bonus). High Thunder bringt 150 und 60 je Tick und lohnt damit ab fünf Ticks, also ab 15 s Restleben; mit Paradox,
   Despair und Flare Star liegt das Mittel auf Stufe 100 bei rund 504 Potenz und die Grenze bei 18 s. Der Fehler ist
   höchstens ein Tick, und er fällt zugunsten des Blitzes, der auch im Laufen geht.
-- *Flächenblitz:* dieselbe Rechnung je Ziel gegen die Flächenlinie (Freeze, zweimal Flare, Flare Star auf den weiteren Zielen: rund 260
-  je Ziel auf Stufe 100); mit 100 und 40 je Tick lohnt er ab vier Ticks, also ab 12 s Restleben.
+- *Flächenblitz:* dieselbe Rechnung je Ziel gegen das, was ein GCD auf allen Zielen zusammen brächte, geteilt durch ihre Zahl. Auf Stufe 100
+  ist das die Flächenlinie aus Freeze, zweimal Flare und Flare Star: im Mittel 471 auf dem ersten und 260 auf jedem weiteren Ziel. High
+  Thunder II bringt 100 und 40 je Tick; nötiges Restleben:
+
+  | Ziele | verdrängt je Ziel | ab |
+  |---|---|---|
+  | 2 | 366 | 7 Ticks, 21 s |
+  | 3 | 330 | 6 Ticks, 18 s |
+  | 5 | 302 | 6 Ticks, 18 s |
+  | 6 | 295 | 5 Ticks, 15 s |
+
+  Unter Stufe 100 spielt RSR auf zwei Zielen noch die Einzelziel-Linie; der Flächenblitz verdrängt dort 438 auf beide zusammen und lohnt ab
+  drei Ticks. Auf den Stufen 58 bis 63 liegt Thunder II (60 und 30 je Tick, sechs Ticks: 240) auf drei Zielen unter der Flächenlinie aus
+  Freeze und zweimal Flare (270) und bleibt dort den Lagen vorbehalten, in denen er nichts verdrängt. Davor verdrängt er Fire II (144 mit
+  Bonus) und lohnt ab drei Ticks.
 - *Im Laufen* und als Füller vor Transpose verdrängt er nichts oder nur einen schwächeren Zauber: dort gelten feste
   Restzeiten (6 s, 9 s) statt des Planers.
 - *Optionen:* (0) Nullvariante: Der Blitz fragte den Planer nie, erneuerte nach GCD-Zahl und fiel auf Gegner mit 10 s

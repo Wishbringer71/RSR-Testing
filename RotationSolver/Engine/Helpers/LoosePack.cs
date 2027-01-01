@@ -187,6 +187,31 @@ internal static class LoosePack
 	}
 
 	/// <summary>
+	/// Whether an area around the player hits an enemy he has to hold besides <paramref name="single"/>, which his single-target
+	/// combo would hit as well: one that attacks another living tank, of the party or the alliance, is not his (concept 02,
+	/// "Allein und ohne Haltung: die Flächen-Combo nach ihrem Schaden", A1739). True when nobody can tell whom it hits.
+	/// </summary>
+	internal static bool AnyToHold(IBattleChara[]? hit, IBattleChara? single)
+	{
+		if (hit == null)
+		{
+			return true;
+		}
+
+		foreach (var enemy in hit)
+		{
+			if (enemy.GameObjectId != single?.GameObjectId
+				&& !(enemy.TargetObject is IBattleChara { IsDead: false } holder && holder.GameObjectId != Player.Object?.GameObjectId
+					&& holder.IsJobCategory(JobRole.Tank)))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// True when the enemy's target is a living party member who is no tank; false without a target or when it attacks
 	/// anyone outside the party list.
 	/// </summary>

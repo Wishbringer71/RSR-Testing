@@ -7,13 +7,15 @@
 {"k":"RPR_Reborn.AntiKnockbackAbility(IAction, out IAction?)","c":"c1c35bd9ae4c","t":"17c6ccbf5df8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"RPR_Reborn.ArcaneCircleOpener","c":"f11bca9bf888","s":"2026-12-31T18:00Z"}
 {"k":"RPR_Reborn.ArcaneCircleSoon","c":"edeb7592051e","s":"2026-12-31T18:00Z"}
+{"k":"RPR_Reborn.AreaReapPays(IBaseAction, IBaseAction, IBaseAction)","c":"b19466b6e07d","t":"b02981eab53f","w":"session-1739","s":"2027-01-01T03:14Z","v":[]}
 {"k":"RPR_Reborn.AtIdealPositional","c":"279e7ee03d92","x":"True when the player stands where the next Gibbet or Gallows hits its positional: the rear with Enhanced Gallows, the flank with Enhanced Gibbet, either one without both. Also true without a target.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"RPR_Reborn.AttackAbility(IAction, out IAction?)","c":"69f7e997ea2a","s":"2026-12-31T20:24Z"}
+{"k":"RPR_Reborn.AttackAbility(IAction, out IAction?)","c":"97a0dc2e57f0","s":"2027-01-01T03:13Z"}
+{"k":"RPR_Reborn.BeatsFromItsSide(IBaseAction, EnemyPositional, IBaseAction)","c":"4cbfffb0bfd9","t":"08fd6d6f785b","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
 {"k":"RPR_Reborn.BurstMedicineWindow","c":"2e1091da9a5b","t":"daaff71f5f7f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"RPR_Reborn.CountDownAction(float)","c":"a7b45c806eb1","x":"Returns Harpe once the seconds left fall below its cast time plus CountDownAhead, before that Soulsow if usable, otherwise the base choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"RPR_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"12e600f7662d","s":"2026-12-31T20:24Z"}
 {"k":"RPR_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"b188617f7e92","s":"2026-12-31T20:24Z"}
-{"k":"RPR_Reborn.GeneralGCD(out IAction?)","c":"a264fb8517c6","s":"2027-01-01T02:44Z"}
+{"k":"RPR_Reborn.GeneralGCD(out IAction?)","c":"430312e98d77","s":"2027-01-01T03:14Z"}
 {"k":"RPR_Reborn.HasOwnAntiKnockbackGate","c":"29abc2b3eeb9","s":"2026-12-31T18:00Z"}
 {"k":"RPR_Reborn.HasOwnInterruptGate","c":"a6bcb9e59183","s":"2026-12-31T18:00Z"}
 {"k":"RPR_Reborn.HealSingleAbility(IAction, out IAction?)","c":"5df1d656c614","s":"2026-12-31T20:24Z"}

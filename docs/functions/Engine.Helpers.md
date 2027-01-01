@@ -890,7 +890,8 @@ Decides when a damage or heal over time is due again and whether a due one goes 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Arrival(uint) | The measured time between the action and its status, or the default until the first measurement. | 1× bestätigt |
-| BeatsArea(IBaseAction, IBaseAction) | Whether the due damage over time, on the target its own targeting picks, brings more than the area attack would on everything it hits: from three enemies on the area attack takes every GCD, and the damage over time runs out even on a boss … | 1× bestätigt |
+| BeatsArea(IBaseAction, IBaseAction) | Whether the due damage over time, on the target its own targeting picks, brings more than the area attack would on everything it hits: from three enemies on the area attack takes every GCD, and the damage over time runs out even on a boss … | beschrieben |
+| BringsMoreThan(IBaseAction, IBaseAction) | Compares both after their CanUse chose their targets. False when the damage over time states no effect, the area no potency, or an enemy that is no boss has no time to kill yet. | beschrieben |
 | HealDue(IBaseAction, IBattleChara) | Whether the player's heal over time on target is due: waiting one more GCD would lose more ticks than renewing now cuts off. | 1× bestätigt |
 | NoteOwnEffect(Action, IGameObject?) | An own action's effect has arrived: when it is a GCD that lays a status on its target, its arrival is measured. | 1× bestätigt |
 | OnlyHealWhileMoving(IBaseAction, IBattleChara) | The plan spares a GCD for damage. | 1× bestätigt |
@@ -899,6 +900,7 @@ Decides when a damage or heal over time is due again and whether a due one goes 
 | ShouldApply(IBaseAction, IBattleChara) | Decides whether to apply or renew the action's damage over time on the target now: false when it was just applied, when waiting a GCD loses no more, or when it brings less potency than the filler GCDs it replaces before the target dies. | **verlässlich** |
 | TicksOn(IBattleChara, float, float) | Counts the ticks that fall on the target between two moments given in seconds from now; a fraction by length when no tick on it has been seen yet, 0 for an empty span. | beschrieben |
 | WatchArrival() | Every frame: whether the status laid last stands now. | 1× bestätigt |
+| YieldsToArea(IBaseAction, IBaseAction) | Whether the damage over time just chosen for its target gives way to the area attack: that one can go now and brings more on everything it hits (concept 14, "DoTs des Barden", A1739). | beschrieben |
 
 ## DotPlanner.Applied
 
@@ -1645,6 +1647,7 @@ Concept 03, "Gegner, die keine Fläche treffen darf" (A1423): the enemies a tank
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
+| AnyToHold(IBattleChara\[\]?, IBattleChara?) | Whether an area around the player hits an enemy he has to hold besides single, which his single-target combo would hit as well: one that attacks another living tank, of the party or the alliance, is not his (concept 02, "Allein und ohne … | beschrieben |
 | AttacksNoTank(IBattleChara) | True when the enemy's target is a living party member who is no tank; false without a target or when it attacks anyone outside the party list. | beschrieben |
 | Forget() | Clears what was gathered on the loose enemies of a pull: area hits, own hits, held enemies and those whose enmity the player leads in vain. | beschrieben |
 | HitsOn(ulong) | How many own damaging actions hit this enemy in this fight. | 1× bestätigt |

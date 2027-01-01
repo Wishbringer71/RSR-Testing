@@ -214,7 +214,7 @@
 {"k":"CustomRotation.HoldSelfHeal(bool, string)","c":"b4fee2edb5dd","t":"2b79fc6c7e2d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HoldSingleDefense(bool, string)","c":"d461ebae7d75","t":"92199c7bf699","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HoldSingleDefenseForDamage(bool, string)","c":"ba736782da56","t":"5e12213ddf49","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.HoldsForOthersOrOutdamages(IBaseAction, IBaseAction, ReadOnlySpan<IBaseAction>)","c":"26397a2a08af","t":"d5aa6e16fdb5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.HoldsForOthersOrOutdamages(IBaseAction, IBaseAction, ReadOnlySpan<IBaseAction>)","c":"b31d58914990","t":"8f6a2aad2445","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
 {"k":"CustomRotation.HoldsLimitBreakPvP","c":"66b2af7fb7b3","t":"41664c272367","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HolySheltronPays()","c":"75015128954b","t":"9b55a2e7060b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HostileOutputPercent(IBattleChara)","c":"26e7fdde1e18","t":"8488ca9f194b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}

@@ -76,4 +76,4 @@ Rotation "Reborn", a BlackMageRotation. (abgeleitet)
 | TryStLv30IceGCD(out IAction?) | Single-target GCD in Umbral Ice before Blizzard III is learned: Thunder when due, Blizzard until MP is full, then Transpose to fire. If Transpose cannot go, Blizzard continues. | beschrieben |
 | TryUsePolyglot(out IAction?, bool) | Spends a Polyglot stack when forced, about to overcap (its timer or Amplifier), in a damage window or in own burst under Ley Lines with no Flare Star waiting, or when the last boss leaves no more GCDs than stacks. | beschrieben |
 | TryUseThunder(out IAction?, bool, bool) | Picks the Thunder spell for one target or a pack and decides whether it goes; needs Thunderhead and never follows another Thunder. | beschrieben |
-| UpdateInfo() | Refreshes the base's info and stores how many enemies Flare would hit, for all area decisions of this frame. | beschrieben |
+| UpdateInfo() | Every frame: counts the enemies one Flare would hit at best and passes that count, and whether the area line is played on them, to the base class for the worth of an area Thunder. | beschrieben |

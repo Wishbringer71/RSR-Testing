@@ -29,8 +29,8 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Engine.Attributes](Engine.Attributes.md) | Attribute an Rotationen, Einstellungen und Aktionen, die Fenster und Auswahl lesen. | 42 | 0 | 17 | 20 | 0 | 5 |
 | [Engine.Data](Engine.Data.md) | Datentypen und Aufzählungen, die Zielwahl, Automatik und Fenster teilen. | 129 | 3 | 77 | 42 | 0 | 7 |
 | [Engine.Data.Resources](Engine.Data.Resources.md) | Eingebaute Listen: Aktionen, Zustände, Gebiete, Reihenfolge der Jobs. | 4 | 0 | 0 | 4 | 0 | 0 |
-| [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1275 | 35 | 659 | 491 | 0 | 90 |
-| [Engine.Helpers.ActionTooltip](Engine.Helpers.ActionTooltip.md) | Typ aus Engine.Helpers | 76 | 3 | 64 | 8 | 0 | 1 |
+| [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1278 | 35 | 658 | 495 | 0 | 90 |
+| [Engine.Helpers.ActionTooltip](Engine.Helpers.ActionTooltip.md) | Typ aus Engine.Helpers | 77 | 3 | 64 | 9 | 0 | 1 |
 | [Engine.Helpers.CrucibleBoard](Engine.Helpers.CrucibleBoard.md) | Typ aus Engine.Helpers | 186 | 8 | 144 | 30 | 0 | 4 |
 | [Engine.Helpers.CrucibleRoute](Engine.Helpers.CrucibleRoute.md) | Typ aus Engine.Helpers | 42 | 1 | 31 | 8 | 0 | 2 |
 | [Engine.Helpers.GazeWatch](Engine.Helpers.GazeWatch.md) | Typ aus Engine.Helpers | 75 | 2 | 24 | 47 | 0 | 2 |
@@ -49,7 +49,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Integrations.IPC](Integrations.IPC.md) | Austausch mit anderen Plugins, vor allem BossMod und vnavmesh, und RSRs eigene Schnittstelle. | 83 | 2 | 6 | 51 | 0 | 24 |
 | [Plugin](Plugin.md) | Einstieg des Plugins: Laden und Entladen, Fenster, Zeichnen, Meldungen. | 29 | 1 | 1 | 20 | 0 | 7 |
 | [Rotations.Core](Rotations.Core.md) | Die Basisklasse aller Rotationen: Reihenfolge der Entscheidungen je GCD und Fähigkeit, gemeinsame Aktionen, Gegenstände. | 33 | 3 | 14 | 14 | 0 | 2 |
-| [Rotations.Core.CustomRotation](Rotations.Core.CustomRotation.md) | Typ aus Rotations.Core | 589 | 11 | 340 | 140 | 0 | 98 |
+| [Rotations.Core.CustomRotation](Rotations.Core.CustomRotation.md) | Typ aus Rotations.Core | 589 | 11 | 339 | 141 | 0 | 98 |
 | [Rotations.Core.ICustomRotation](Rotations.Core.ICustomRotation.md) | Typ aus Rotations.Core | 42 | 0 | 16 | 26 | 0 | 0 |
 | [Rotations.Duties](Rotations.Duties.md) | Zusatzaktionen besonderer Inhalte (etwa Bozja, Tiefe Gewölbe, Kreszentia) und ihre Voreinstellung. | 53 | 0 | 6 | 14 | 23 | 10 |
 | [Rotations.Duties.DutyRotation](Rotations.Duties.DutyRotation.md) | Typ aus Rotations.Duties | 325 | 7 | 77 | 67 | 0 | 174 |
@@ -74,7 +74,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Limited.BlueMage.BLU_Reborn](Rotations.Limited.BlueMage.BLU_Reborn.md) | Typ aus Rotations.Limited.BlueMage | 59 | 0 | 15 | 16 | 13 | 15 |
 | [Rotations.Limited.BlueMage.BlueMageRotation](Rotations.Limited.BlueMage.BlueMageRotation.md) | Typ aus Rotations.Limited.BlueMage | 235 | 1 | 63 | 25 | 0 | 146 |
 | [Rotations.Magical.BlackMage](Rotations.Magical.BlackMage.md) | Basisklasse des Jobs Black Mage mit seinen Aktionen und die Rotationen für ihn. | 46 | 0 | 2 | 14 | 12 | 18 |
-| [Rotations.Magical.BlackMage.BlackMageRotation](Rotations.Magical.BlackMage.BlackMageRotation.md) | Typ aus Rotations.Magical.BlackMage | 91 | 1 | 8 | 5 | 0 | 77 |
+| [Rotations.Magical.BlackMage.BlackMageRotation](Rotations.Magical.BlackMage.BlackMageRotation.md) | Typ aus Rotations.Magical.BlackMage | 93 | 1 | 8 | 7 | 0 | 77 |
 | [Rotations.Magical.BlackMage.BLM_Reborn](Rotations.Magical.BlackMage.BLM_Reborn.md) | Typ aus Rotations.Magical.BlackMage | 64 | 0 | 3 | 43 | 8 | 10 |
 | [Rotations.Magical.Pictomancer](Rotations.Magical.Pictomancer.md) | Basisklasse des Jobs Pictomancer mit seinen Aktionen und die Rotationen für ihn. | 26 | 0 | 2 | 6 | 10 | 8 |
 | [Rotations.Magical.Pictomancer.BeirutaPCT](Rotations.Magical.Pictomancer.BeirutaPCT.md) | Typ aus Rotations.Magical.Pictomancer | 103 | 0 | 1 | 47 | 7 | 48 |
@@ -95,13 +95,13 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Melee.Ninja.BeirutaNIN](Rotations.Melee.Ninja.BeirutaNIN.md) | Typ aus Rotations.Melee.Ninja | 80 | 0 | 0 | 33 | 4 | 43 |
 | [Rotations.Melee.Ninja.NIN_Reborn](Rotations.Melee.Ninja.NIN_Reborn.md) | Typ aus Rotations.Melee.Ninja | 50 | 0 | 8 | 17 | 3 | 22 |
 | [Rotations.Melee.Ninja.NinjaRotation](Rotations.Melee.Ninja.NinjaRotation.md) | Typ aus Rotations.Melee.Ninja | 106 | 2 | 10 | 5 | 2 | 87 |
-| [Rotations.Melee.Reaper](Rotations.Melee.Reaper.md) | Basisklasse des Jobs Reaper mit seinen Aktionen und die Rotationen für ihn. | 26 | 0 | 3 | 3 | 12 | 8 |
+| [Rotations.Melee.Reaper](Rotations.Melee.Reaper.md) | Basisklasse des Jobs Reaper mit seinen Aktionen und die Rotationen für ihn. | 28 | 0 | 3 | 5 | 12 | 8 |
 | [Rotations.Melee.Reaper.ReaperRotation](Rotations.Melee.Reaper.ReaperRotation.md) | Typ aus Rotations.Melee.Reaper | 108 | 0 | 12 | 4 | 0 | 92 |
 | [Rotations.Melee.Samurai](Rotations.Melee.Samurai.md) | Basisklasse des Jobs Samurai mit seinen Aktionen und die Rotationen für ihn. | 27 | 0 | 4 | 7 | 12 | 4 |
 | [Rotations.Melee.Samurai.SamuraiRotation](Rotations.Melee.Samurai.SamuraiRotation.md) | Typ aus Rotations.Melee.Samurai | 97 | 1 | 2 | 3 | 0 | 91 |
 | [Rotations.Melee.Viper](Rotations.Melee.Viper.md) | Basisklasse des Jobs Viper mit seinen Aktionen und die Rotationen für ihn. | 20 | 0 | 3 | 1 | 12 | 4 |
 | [Rotations.Melee.Viper.ViperRotation](Rotations.Melee.Viper.ViperRotation.md) | Typ aus Rotations.Melee.Viper | 159 | 1 | 35 | 25 | 0 | 98 |
-| [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md) | Basisklasse des Jobs Bard mit seinen Aktionen und die Rotationen für ihn. | 38 | 1 | 4 | 11 | 13 | 9 |
+| [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md) | Basisklasse des Jobs Bard mit seinen Aktionen und die Rotationen für ihn. | 39 | 1 | 4 | 12 | 13 | 9 |
 | [Rotations.Ranged.Bard.BardRotation](Rotations.Ranged.Bard.BardRotation.md) | Typ aus Rotations.Ranged.Bard | 73 | 0 | 9 | 10 | 0 | 54 |
 | [Rotations.Ranged.Bard.ChurinBRD](Rotations.Ranged.Bard.ChurinBRD.md) | Typ aus Rotations.Ranged.Bard | 79 | 0 | 1 | 49 | 4 | 25 |
 | [Rotations.Ranged.Dancer](Rotations.Ranged.Dancer.md) | Basisklasse des Jobs Dancer mit seinen Aktionen und die Rotationen für ihn. | 33 | 0 | 12 | 8 | 9 | 4 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 50 | 177 | 0 | 21 |
-| Zusammen | | 11275 | 199 | 3199 | 3839 | 412 | 3626 |
+| Zusammen | | 11284 | 199 | 3197 | 3850 | 412 | 3626 |

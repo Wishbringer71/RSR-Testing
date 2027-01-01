@@ -293,6 +293,7 @@ public partial class BlackMageRotation
 			Duration = 18,
 			HitPotency = () => 60,
 			TickPotency = () => 30,
+			FillerPotency = AreaThunderFiller,
 		};
 		setting.MPOverride = () => 0;
 		setting.CreateConfig = () => new ActionConfig()
@@ -419,6 +420,7 @@ public partial class BlackMageRotation
 			Duration = 21,
 			HitPotency = () => 80,
 			TickPotency = () => 35,
+			FillerPotency = AreaThunderFiller,
 		};
 		setting.ActionCheck = () => HasThunder;
 		setting.CreateConfig = () => new ActionConfig()
@@ -508,6 +510,7 @@ public partial class BlackMageRotation
 			Duration = 24,
 			HitPotency = () => 100,
 			TickPotency = () => 40,
+			FillerPotency = AreaThunderFiller,
 		};
 		setting.CreateConfig = () => new ActionConfig()
 		{

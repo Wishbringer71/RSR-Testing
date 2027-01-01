@@ -14,6 +14,8 @@ Base of the Black Mage rotations: exposes the job gauge, own statuses and the co
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
+| AreaLineMean() | The potency of the mean GCD of the area line on the first and on every further enemy: Freeze, the Flares one set of Umbral Hearts pays for, and Flare Star; before Flare, a Fire II under Astral Fire III. 0 where a text states none. | beschrieben |
+| AreaThunderFiller() | What an area Thunder displaces on each enemy: the mean GCD of the line the rotation plays on the pack, over all its enemies, divided by their number (concept 14, "Blitz: welches Ziel, wann, und wann nicht mehr", A1739). | beschrieben |
 | AstralDefecit | Calculates the deficit between the number of available instant casts and the current Astral Soul stacks. | 1× bestätigt |
 | AstralFireStacks | = JobGauge.AstralFireStacks | abgeleitet |
 | AstralSoulStacks | = JobGauge.AstralSoulStacks | abgeleitet |

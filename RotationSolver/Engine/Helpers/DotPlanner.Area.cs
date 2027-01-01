@@ -12,10 +12,31 @@ internal static partial class DotPlanner
 	/// <returns>True when the damage over time should go first; false also when either cannot be used.</returns>
 	internal static bool BeatsArea(IBaseAction dot, IBaseAction area)
 	{
+		return dot.CanUse(out _) && area.CanUse(out _) && BringsMoreThan(dot, area);
+	}
+
+	/// <summary>
+	/// Whether the damage over time just chosen for its target gives way to the area attack: that one can go now and brings
+	/// more on everything it hits (concept 14, "DoTs des Barden", A1739). Ask it after the <c>CanUse</c> of the damage over
+	/// time, which may have skipped its moment; counted is only what it adds to the running one. False where a text states
+	/// no figure to compare.
+	/// </summary>
+	internal static bool YieldsToArea(IBaseAction dot, IBaseAction area)
+	{
+		return dot.Setting.Dot != null && area.CanUse(out _) && ActionTooltip.TryStatedPotency(area.AdjustedID, out _)
+			&& !BringsMoreThan(dot, area);
+	}
+
+	/// <summary>
+	/// Compares both after their <c>CanUse</c> chose their targets. False when the damage over time states no effect, the
+	/// area no potency, or an enemy that is no boss has no time to kill yet.
+	/// </summary>
+	private static bool BringsMoreThan(IBaseAction dot, IBaseAction area)
+	{
 		var effect = dot.Setting.Dot;
 		var statuses = dot.Setting.TargetStatusProvide;
-		if (effect == null || statuses == null || !dot.CanUse(out _) || !area.CanUse(out _)
-			|| dot.Target.Target is not { } target || !ActionTooltip.TryStatedPotency(area.AdjustedID, out var potency))
+		if (effect == null || statuses == null || dot.Target.Target is not { } target
+			|| !ActionTooltip.TryStatedPotency(area.AdjustedID, out var potency))
 		{
 			return false;
 		}

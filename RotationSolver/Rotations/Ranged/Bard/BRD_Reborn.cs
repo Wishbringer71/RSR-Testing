@@ -461,14 +461,15 @@ public sealed partial class BRD_Reborn : BardRotation
 	#region GCD Logic
 	protected override bool GeneralGCD(out IAction? act)
 	{
-		if (IronJawsPvE.CanUse(out act))
+		if (IronJawsPvE.CanUse(out act) && !DotPlanner.YieldsToArea(IronJawsPvE, FillerArea))
 		{
 			return true;
 		}
 
 		if (IronJawsPvE.CanUse(out act, skipStatusProvideCheck: true) && (IronJawsPvE.Target.Target?.WillStatusEnd(30, true, IronJawsPvE.Setting.TargetStatusProvide ?? []) ?? false))
 		{
-			if (StatusHelper.PlayerHasStatus(true, StatusID.BattleVoice, StatusID.RadiantFinale, StatusID.RagingStrikes) && StatusHelper.PlayerWillStatusEndGCD(1, 1, true, StatusID.BattleVoice, StatusID.RadiantFinale, StatusID.RagingStrikes))
+			if (StatusHelper.PlayerHasStatus(true, StatusID.BattleVoice, StatusID.RadiantFinale, StatusID.RagingStrikes) && StatusHelper.PlayerWillStatusEndGCD(1, 1, true, StatusID.BattleVoice, StatusID.RadiantFinale, StatusID.RagingStrikes)
+				&& !DotPlanner.YieldsToArea(IronJawsPvE, FillerArea))
 			{
 				return true;
 			}

@@ -1189,7 +1189,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   and nothing more goes to it once you lead its enmity: then a mechanic holds it, not enmity.
 - **Tanks: the area combo against two enemies only where you hold them for others.** Alone, or without your stance, it now
   starts where it deals at least as much per GCD as the single-target combo at your level: three enemies from level 94.
-  In a party with your stance it stays at two, for the enmity on the second enemy.
+  In a party with your stance it stays at two, for the enmity on the second enemy, unless another living tank holds that
+  one already.
 
 ## Movement safety
 
@@ -1594,8 +1595,9 @@ off.
 - **Damage over time refreshed by its ticks** — `Time DoT refreshes from DoT ticks and time to kill (Experimental)`,
   **on by default** (off upstream). White Mage, Astrologian, Scholar, Sage, Black Mage and Reaper refresh on the last
   GCD that loses no tick, and leave a DoT off a target that will die before it out-damages the filler. Bard bites and
-  Iron Jaws and the Black Mage's single-target Thunder follow the same rule, on an enemy that falls before they beat
-  the attack they replace included. Black Mage spreads Thunder over enemies that stand apart, like every other job.
+  Iron Jaws and the Black Mage's Thunder, single and area, follow the same rule, on an enemy that falls before they beat
+  the attack they replace included. On a pack that is the area attack on everything it hits: Iron Jaws goes there only on
+  an enemy that lives long enough, as a boss with adds does. Black Mage spreads Thunder over enemies that stand apart, like every other job.
 - **Damage over time is timed more exactly.** Ticks of ground effects do not disturb the target's tick clock, and the time
   between an action and its status is measured per action instead of assumed.
 - **Damage areas wait until the pack stays** — `Lay damage areas only where the enemies stay`, **on by
@@ -2146,6 +2148,9 @@ off.
   72, most Dancer and Bard area attacks and Impact below level 82; four or more for Outburst and Tri-disaster from
   level 54, Death Blossom and Spinning Scythe. A number you set yourself for an action stays. Bard: Stormbite and
   Caustic Bite go ahead of the area attack where they bring more, so a boss with adds gets them.
+- **Reaper: area or single target by potency.** Unveiled Gibbet and Gallows go ahead of Grim Swathe on three enemies where
+  they deal more, and so do the enhanced Gibbet and Gallows ahead of Guillotine while you stand on their side or under True
+  North.
 - **In a pause of the fight the rotations prepare for the return:** the Dancer dances Standard Step and holds the
   finish for the enemy, the Monk takes Form Shift once no form is left, the Sage puts Eukrasian Diagnosis on the tank
   and on itself, whose breaking barrier grants Toxikon. Technical Step begins in a pause only when BossModReborn says

@@ -275,7 +275,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 
 		if (!HasBloodsownCircleSelf && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasExecutioner && !HasImmortalSacrifice && !HasIdealHost && Shroud < 100 && (!GluttonyPvE.Cooldown.WillHaveOneChargeGCD(4) || !Presses(GluttonyPvE) || Soul == 100 || (Shroud == 40 && ArcaneCircleSoon)))
 		{
-			if (GrimSwathePvE.CanUse(out act))
+			if (GrimSwathePvE.CanUse(out act) && (AreaWorthOver(GrimSwathePvE, BloodStalkPvE) || !BloodStalkPvE.CanUse(out _)))
 			{
 				return true;
 			}
@@ -315,7 +315,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 		{
 			if (HasExecutioner)
 			{
-				if (ExecutionersGuillotinePvE.CanUse(out act))
+				if (ExecutionersGuillotinePvE.CanUse(out act) && AreaReapPays(ExecutionersGuillotinePvE, ExecutionersGallowsPvE, ExecutionersGibbetPvE))
 				{
 					return true;
 				}
@@ -542,7 +542,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 
 		if (HasSoulReaver)
 		{
-			if (GuillotinePvE.CanUse(out act))
+			if (GuillotinePvE.CanUse(out act) && AreaReapPays(GuillotinePvE, GallowsPvE, GibbetPvE))
 			{
 				return true;
 			}

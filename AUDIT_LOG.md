@@ -46140,6 +46140,15 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Doppelung aufgelöst:* Das Zählen der Angreifer eines Mitglieds stand nur beim Dunkelritter und steht jetzt in der Basisklasse (`EnemiesAttacking`).
 - *Prüfgrad:* Compile und die Messung zu Recitation; im Kampf ungesehen, kein zweiter Prüfer.
 
+### A1739 · Fläche gegen Einzelziel: Barde, Tanks, Schnitter, Schwarzmagier (01.01.2027)
+
+- *Barde:* Iron Jaws stand vor jeder Fläche und fragte nur den Burst Shot. Auf drei Gegnern mit 15 s Restleben gab es so 325 statt 420 Potenz aus. Jetzt weicht es der Fläche, wo diese auf allen Getroffenen mehr bringt (`DotPlanner.YieldsToArea`), auch beim Vorziehen am Ende der eigenen Buffs. Stormbite und Caustic Bite rechneten schon so.
+- *Tanks:* Die Flächen-Combo ging mit Haltung in der Gruppe immer ab zwei. Greifen alle weiteren Gegner einen anderen lebenden Tank an, entscheidet jetzt der Schaden (`LoosePack.AnyToHold`). Der Tank einer anderen Gruppe der Allianz zählt mit, weil das Ziel des Gegners gelesen wird, nicht die Gruppenliste.
+- *Schnitter:* Grim Swathe auf drei Gegnern (420) weicht Unveiled Gibbet/Gallows (440), solange der Nahkampf erreichbar ist. Guillotine und Executioner's Guillotine (600, 780) weichen Gibbet/Gallows nur mit Enhanced-Buff und von der richtigen Seite (620, 820). Der Konzepttext verlangte dasselbe für Grim Reaping; die Rechnung widerlegt das (660 gegen höchstens 640), es bleibt ab drei.
+- *Schwarzmagier:* Der Flächenblitz hatte keinen verdrängten Wert und fiel damit auf jeden Gegner mit mehr als 9 s Restleben. Jetzt rechnet der Planer gegen den mittleren GCD der gespielten Linie, geteilt durch die Zahl der Ziele (`AreaThunderFiller`). Das Konzept nannte 260 Potenz je Ziel und vier Ticks; das galt nur für die weiteren Ziele. Mit dem ersten sind es auf Stufe 100 bei zwei Zielen 366 und sieben Ticks.
+- *Antithese:* Eine falsch geschätzte Restzeit nimmt dem Boss mit Begleitern den DoT. Ohne Schätzung gilt ein Boss als langlebig; mit ihr kostet ein Fehler den Unterschied zwischen beiden Rechnungen je Erneuerung. Beim Schwarzmagier auf den Stufen 58 bis 63 fällt Thunder II auf drei Zielen nur noch beim Laufen oder vor Transpose: 240 gegen 270 Potenz je Ziel.
+- *Prüfgrad:* Rechnung aus den Wirktexten (xivapi v2 und Garland Tools, 01.01.2027) und Compile; im Kampf ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -8,7 +8,7 @@
 {"k":"BRD_Reborn.ARMYRemainTime","c":"9d40c8ea5091","s":"2026-12-31T18:00Z"}
 {"k":"BRD_Reborn.AttackAbility(IAction, out IAction?)","c":"1e5880d1b5e1","s":"2026-12-31T20:24Z"}
 {"k":"BRD_Reborn.BetterBloodletterLogic(out IAction?)","c":"5bf17abac6f2","x":"Spends Bloodletter charges, the last included, only while the own burst buffs run. Asked in the order Rain of Death, Heartbreak Shot, Bloodletter, so a pack that meets Rain of Death's target count takes the area hit.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
-{"k":"BRD_Reborn.BiteBeatsArea(IBaseAction, out IAction?)","c":"a4db703ec3e0","t":"63f3032a45fe","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BRD_Reborn.BiteBeatsArea(IBaseAction, out IAction?)","c":"94ea20f25257","t":"63f3032a45fe","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
 {"k":"BRD_Reborn.BurstMedicineWindow","c":"b4a98cf765e3","s":"2026-12-31T18:00Z"}
 {"k":"BRD_Reborn.CanUseApexArrow(out IAction)","c":"009d927cc574","x":"Decides when Apex Arrow goes. At the set Soul Voice at once in a pack; else it yields to bites that end within a GCD and to a burst that is near. From 80 it goes when the fight ends before the burst, in the last 10 s of Raging Strikes and with 18 to 22 s of Mage's Ballad left; at the set value under Raging Strikes with Battle Voice, or without Raging Strikes.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BRD_Reborn.CountDownAction(float)","c":"c51abd8b4cf9","t":"6de7a6ef02d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
@@ -18,8 +18,9 @@
 {"k":"BRD_Reborn.DotGoesBeforeArea(out IAction?)","c":"86e6cdbd7af9","t":"0e357c3a393e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BRD_Reborn.DotsReadyForBurst","c":"07dd7d8b7315","t":"e9a8f774ac03","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BRD_Reborn.EmergencyAbility(IAction, out IAction?)","c":"138d88a3283a","s":"2026-12-31T20:24Z"}
+{"k":"BRD_Reborn.FillerArea","c":"ac1c0f05d29b","t":"5d0dc598ff7c","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
 {"k":"BRD_Reborn.GeneralAbility(IAction, out IAction?)","c":"60018a25195b","s":"2026-12-31T20:24Z"}
-{"k":"BRD_Reborn.GeneralGCD(out IAction?)","c":"6f2074358c95","s":"2026-12-31T20:24Z"}
+{"k":"BRD_Reborn.GeneralGCD(out IAction?)","c":"76f46af05c34","s":"2027-01-01T03:13Z"}
 {"k":"BRD_Reborn.GetNextSongTrack(SongTrack)","c":"231deb92eb90","x":"Returns the song that follows in the configured order of FirstSong, SecondSong and ThirdSong; any song that is neither first nor second leads back to FirstSong.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"BRD_Reborn.HealSingleAbility(IAction, out IAction?)","c":"0927b730c99b","s":"2026-12-31T20:24Z"}
 {"k":"BRD_Reborn.InBurstStatus","c":"49060f7b50ed","x":"True while the Bard's burst buffs the player's level offers are up together: Raging Strikes, with Battle Voice and Radiant Finale added once learned.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}

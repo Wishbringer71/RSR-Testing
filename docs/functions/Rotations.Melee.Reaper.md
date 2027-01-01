@@ -23,14 +23,16 @@ Rotation "Default PVP", a ReaperRotation. (abgeleitet)
 
 Rotation "Reborn", a ReaperRotation. (abgeleitet)
 
-[RPR_Reborn.Universal.cs](../../RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.Universal.cs) · [RPR_Reborn.cs](../../RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs)
+[RPR_Reborn.Area.cs](../../RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.Area.cs) · [RPR_Reborn.Universal.cs](../../RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.Universal.cs) · [RPR_Reborn.cs](../../RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AntiKnockbackAbility(IAction, out IAction?) | A knockback and an interruptible cast are timed threats: they wait for a weave that does not clip, not for the end of the combo, which let the knockback land and the cast finish (A409). The same as the timed Feint above. | 1× bestätigt |
 | ArcaneCircleSoon | = !HasArcaneCircle && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow + 9f) | abgeleitet |
+| AreaReapPays(IBaseAction, IBaseAction, IBaseAction) | Whether Guillotine or Executioner's Guillotine, asked after its CanUse, goes ahead of the single-target reaps: unless Gallows or Gibbet beats it on the enemies it hits; that takes its enhancing status and its side, where the Reaper stands … | beschrieben |
 | AtIdealPositional | True when the player stands where the next Gibbet or Gallows hits its positional: the rear with Enhanced Gallows, the flank with Enhanced Gibbet, either one without both. Also true without a target. | beschrieben |
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. | Auszug |
+| BeatsFromItsSide(IBaseAction, EnemyPositional, IBaseAction) | Whether the enhanced single-target reap can go from its side now and deals more than the area on all it hits. | beschrieben |
 | BurstMedicineWindow | In front of Arcane Circle where Death's Design is renewed for it early, otherwise under it. | 1× bestätigt |
 | CountDownAction(float) | Returns Harpe once the seconds left fall below its cast time plus CountDownAhead, before that Soulsow if usable, otherwise the base choice. | beschrieben |
 | DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: GluttonyPvE, EnshroudPvE, FeintPvE, base.DefenseAreaAbility(). | Auszug |

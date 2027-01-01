@@ -40,8 +40,6 @@ Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README
 
 ### Im Konzept entschieden, im Code zu bauen · N, R
 Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
-- *Barde:* DoTs im Rudel nach Restleben. *Tanks:* Fläche auf zwei Gegnern nur, wo er den zweiten halten soll. *Schnitter:* Grim Swathe und Guillotine nach
-  Potenzvergleich. *Schwarzmagier:* Flächenblitz über den Planer. Konzept 14.
 - *Im Laufen:* letzte Ladung Lightspeed für den Burst (samt Einstellungstext); frühe Dia nach der MP-Waage. Konzept 03.
 - *Revolverklinge:* Sonic Break ab drei Gegnern hinter Fated Circle, sein Rückfall nur nach der Gegnerzahl; No Mercy im Rudel unter Stufe 100 ohne Gnashing Fang. Konzept 01.
 - *Nahkämpfer:* Perfect Balance mit Boss im Umkreis nur im Fenster (Monk), Leaping Opo mit Kritfaktor in der Solar-Folge; Ninjutsu mit eigener Gegnerzahl, Suiton unter Kassatsu nur ohne

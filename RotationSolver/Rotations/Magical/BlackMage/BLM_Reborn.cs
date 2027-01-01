@@ -85,6 +85,7 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 	{
 		base.UpdateInfo();
 		_cachedAoeTargetCount = GetAoeTargetCount(FlarePvE);
+		ThunderPack = (_cachedAoeTargetCount, IsAoeMode);
 	}
 
 	public override void OnTerritoryChanged()

@@ -2,6 +2,9 @@ namespace RotationSolver.Rotations.Ranged.Bard;
 
 public sealed partial class BRD_Reborn
 {
+	/// <summary>The area attack that fills a GCD on a pack at this level: what a damage over time there displaces.</summary>
+	private IBaseAction FillerArea => LadonsbitePvE.EnoughLevel ? LadonsbitePvE : QuickNockPvE;
+
 	/// <summary>
 	/// A bite that is not on its target yet, ahead of the area attack where it brings more until the enemy falls: behind it, no
 	/// boss with adds ever got one (concept 03, "Fälliger DoT vor dem Flächenzauber", A1465). Measured against the filler
@@ -22,7 +25,7 @@ public sealed partial class BRD_Reborn
 	private bool BiteBeatsArea(IBaseAction bite, out IAction? act)
 	{
 		act = null;
-		return DotPlanner.BeatsArea(bite, LadonsbitePvE.EnoughLevel ? LadonsbitePvE : QuickNockPvE)
+		return DotPlanner.BeatsArea(bite, FillerArea)
 			&& bite.CanUse(out act)
 			&& (!DOTBoss || bite.Target.Target.IsBossFromIcon())
 			&& !bite.Target.Target.HasStatus(true, bite.Setting.TargetStatusProvide ?? []);

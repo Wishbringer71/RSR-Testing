@@ -6,6 +6,7 @@ namespace RotationSolver.Engine.Helpers;
 internal static partial class ActionTooltip
 {
 	private static readonly Regex StatedBarragePotency = new(@"Barrage Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
+	private static readonly Regex StatedSideEnhancedPotency = new(@"(?:Flank|Rear) Enhanced Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
 	private static readonly Regex StatedImpactBonus = new(@"potency of Impact by (?<value>\d+)", RegexOptions.Compiled);
 
 	/// <summary>
@@ -40,6 +41,15 @@ internal static partial class ActionTooltip
 	public static bool TryBarragePotency(uint actionId, out float potency)
 	{
 		return TryStatedKept(actionId, StatedBarragePotency, out potency);
+	}
+
+	/// <summary>
+	/// The potency <paramref name="actionId"/> has from its side and under its own enhancing status together ("Flank Enhanced
+	/// Potency: 620", the Reaper's Gibbet and Gallows); false where it names none.
+	/// </summary>
+	public static bool TrySideEnhancedPotency(uint actionId, out float potency)
+	{
+		return TryStatedKept(actionId, StatedSideEnhancedPotency, out potency);
 	}
 
 	/// <summary>What <paramref name="actionId"/> adds to Impact ("Increases the potency of Impact by 50"); false where it names nothing.</summary>

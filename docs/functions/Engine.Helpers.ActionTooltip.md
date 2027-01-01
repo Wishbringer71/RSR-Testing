@@ -67,6 +67,7 @@ An action's effect text as its tooltip shows it at the player's synced level: th
 | TryRaisedPotencyLowHealth(uint, out float) | The potency the tooltip of actionId says it rises to while the player's HP is below a share ("Potency is increased to 500 when your HP is below 20%", Revenge Blast); the share itself comes from TryStatedHealthBelow. | 1× bestätigt |
 | TrySecondStatedDuration(uint, out float) | The second "Duration" the text of actionId states, in seconds: the effect that follows the first one, as Moon Flute's Waning Nocturne follows its Waxing Nocturne; false when the text states fewer than two. | 1× bestätigt |
 | TrySecondUsePotency(uint, out float) | The potency on the first enemy of the second use that ends a channel (Phantom Flurry). | 1× bestätigt |
+| TrySideEnhancedPotency(uint, out float) | The potency actionId has from its side and under its own enhancing status together ("Flank Enhanced Potency: 620", the Reaper's Gibbet and Gallows); false where it names none. | beschrieben |
 | TryStackPotency(uint, out float, out float) | The potency of the last use in a chain of stacks, and the stacks it takes (Winged Reprobation). | 1× bestätigt |
 | TryStated(uint, Regex, out float) | The figure the first match of pattern captures as "value" in the text of actionId; false when the text states none. | **verlässlich** |
 | TryStatedComboPotency(uint, out float) | The potency actionId deals as the next step of its combo ("Combo Potency: 160"); false when the text states none (A1426). | **verlässlich** |
