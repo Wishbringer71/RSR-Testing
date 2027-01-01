@@ -1535,7 +1535,8 @@ off.
 - **RSR replaces XivAlexander, NoClippy and BossMod's action tweaks, without a value to set.** The delay to each of
   your own actions' answers is measured always, per zone. The animation lock is cut by the zone's lowest measured
   round trip plus a controller's extra that rises with each answer and falls with each instant request the server
-  leaves unanswered; it never takes off more than the zone's longest delay. The weave window is the action's server
+  leaves unanswered - in large steps until the zone's first such request, so a high frame rate no longer takes hundreds
+  of actions to get there; it never takes off more than the zone's longest delay. The weave window is the action's server
   lock plus what the cut leaves, and abilities that still fit go after "Action ahead" too. Weaving is planned with the
   lock most actions have, not with the last one, so a potion's 1.1 s do not stop a healer's abilities; a new area
   starts with the timing measured in the one before. The frame rate adjustment is capped at the zone's mean frame

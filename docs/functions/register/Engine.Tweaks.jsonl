@@ -9,7 +9,7 @@
 {"k":"AnimationLockTweak.GiveBackOtherTools()","c":"e1dbe2a6d453","t":"f2b7e69c36ce","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AnimationLockTweak.HasTakenOver(string)","c":"66d5ed58e29f","t":"4f0432eb09c5","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"AnimationLockTweak.KeptEstimate","c":"9ac2b3934ea2","t":"44793d150e54","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"AnimationLockTweak.Learn(float)","c":"88886fd81ee4","t":"6bc6e4a184ab","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.Learn(float)","c":"8af36be24dd7","t":"4ba11367f8fb","w":"session-1753","s":"2027-01-01T05:01Z","v":[]}
 {"k":"AnimationLockTweak.LookForOtherTools()","c":"ee93a5d234c7","t":"6447093c4b4e","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"AnimationLockTweak.NoClippyCompensation()","c":"134a42902c85","t":"55a085a35095","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AnimationLockTweak.NoteAnswer(ushort)","c":"651965a9d0c3","t":"1a001a61ae8d","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -18,7 +18,7 @@
 {"k":"AnimationLockTweak.Observe(uint, bool, float, float, float)","c":"1f9a564fc547","t":"42edcd59ab77","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AnimationLockTweak.RecordRequest(uint, float)","c":"cd1727e64e70","t":"c9236d0cbc8b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AnimationLockTweak.ReductionAllowed","c":"2c96e6df1b9d","t":"931efb125e92","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"AnimationLockTweak.ResetOnZoneChange()","c":"d8e65363df45","t":"e33e303c6a44","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"AnimationLockTweak.ResetOnZoneChange()","c":"30226462e3a0","t":"e33e303c6a44","w":"session-1753","s":"2027-01-01T05:01Z","v":[]}
 {"k":"AnimationLockTweak.RestLeftBy(float)","c":"54d4be418a6a","t":"8f150b580e91","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AnimationLockTweak.SanityCheck(float, float, float)","c":"96c97e43f203","x":"Compares the animation lock in the packet, after it and in the game, in seconds. If they differ or the value is no multiple of a hundredth, another tool changes it: RSR's lock reduction then stays off until the area changes.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"AnimationLockTweak.SawRequest(ushort)","c":"7dcc079fd2b8","t":"beefbf3354b6","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}

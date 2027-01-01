@@ -32,6 +32,8 @@ public sealed unsafe partial class AnimationLockTweak
 	// The controller: what it cuts beyond the measured envelope; whether a request since the last answer went without one.
 	private float _extra;
 	private bool _missing;
+	// Whether a request in the zone has gone without an answer yet: until then the controller climbs in large steps.
+	private bool _refusedInZone;
 
 	// The zone's delays, for the rest the current cut leaves of each, and that rest's mean plus mean deviation.
 	private readonly List<float> _delays = [];
@@ -116,7 +118,7 @@ public sealed unsafe partial class AnimationLockTweak
 		_extra = _keptByCut = 0f;
 		_delays.Clear();
 		_castSequences.Clear();
-		_missing = _heldInZone = false;
+		_missing = _refusedInZone = _heldInZone = false;
 		ScheduleOtherTools(true);
 	}
 
@@ -195,7 +197,9 @@ public sealed unsafe partial class AnimationLockTweak
 
 	/// <summary>
 	/// Learns the delay of an answer to the last request and returns what may come off its lock: the zone's measured
-	/// envelope of the network round trip plus the controller's extra, both from the earlier answers.
+	/// envelope of the network round trip plus the controller's extra, both from the earlier answers. Until the zone's
+	/// first request without an answer the extra climbs in steps of the whole spread of delays, after it frame by
+	/// frame.
 	/// </summary>
 	private float Learn(float delay)
 	{
@@ -203,16 +207,22 @@ public sealed unsafe partial class AnimationLockTweak
 		var cut = 0f;
 		if (_delayCount >= 2 && _lastReqInitialAnimLock > 0f)
 		{
-			var step = MeanFrameTime;
-			var share = step / _lastReqInitialAnimLock;
+			var frame = MeanFrameTime;
+			var share = frame / _lastReqInitialAnimLock;
 			var envelope = Math.Max(0f, _delayLeast - _delayDeviation);
+			var most = Math.Max(0f, _delayMost - envelope);
+			// Until the first request without an answer, which takes the large step back, the step is all that can come off
+			// beyond the envelope: by the frame the extra grows with its square, 0.10 ms per answer at 144 FPS, and each zone
+			// begins anew (A1753).
+			var step = _refusedInZone ? frame : Math.Max(frame, most);
 			// No more than the longest delay of the zone can come off: a server that refuses nothing would let the extra grow
 			// without end, and a later refusal would need as many steps down (A753).
 			_extra = _missing ? Math.Max(0f, _extra - step * (1 - share))
-				: Math.Min(_extra + step * share, Math.Max(0f, _delayMost - envelope));
+				: Math.Min(_extra + step * share, most);
 			cut = envelope + _extra;
 		}
 
+		_refusedInZone |= _missing;
 		_missing = false;
 		var n = _delayCount;
 		_delayDeviation = n == 0 ? 0f : (_delayDeviation * n + Math.Abs(delay - _delayMean)) / (n + 1);

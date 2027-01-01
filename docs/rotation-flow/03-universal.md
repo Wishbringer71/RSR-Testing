@@ -4797,7 +4797,7 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
     zurück, danach gilt der Frame. Grund: Mit dem Frame als Schritt steigt der Zuschlag je Antwort um das Quadrat der
     Frame-Zeit, bei 60 Bildern um 0,56 ms, bei 144 um 0,10 ms. Für 40 ms bräuchte er dort rund 400 Antworten, und mit jedem
     Gebiet beginnt er neu. *Gerechnet* (Modell, je 200 GCDs nach dem Betreten, 2,0 und 2,5 s GCD, 60 und 144 Bilder, 0,03
-    bis 0,25 s Laufzeit): hält der Server zurück, im Mittel 1,90 statt 1,77 Fähigkeiten je GCD, bei 144 Bildern und 0,1 s im
+    bis 0,25 s Laufzeit; den Abstand im Burst hält der Selbsttest von `action_timing_model.py`): hält der Server zurück, im Mittel 1,90 statt 1,77 Fähigkeiten je GCD, bei 144 Bildern und 0,1 s im
     Burst 2,94 statt 2,14; lehnt er ab, gleich viele (1,49). *Verworfen:* die Spanne als Schritt auch nach der ersten
     Ablehnung (lehnt er ab, 1,45) und ein fester Schritt von einem Sechzigstel (1,84 und 1,49).
   - Als Ablehnung zählt nur eine Sofortaktion ohne Antwort, die RSR als Anfrage gesehen hat. Ein Zauber, den Bewegung

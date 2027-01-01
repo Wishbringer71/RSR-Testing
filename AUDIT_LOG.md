@@ -46277,6 +46277,14 @@ Anlass: Schritt 3, TODO-Zeile „Masked Carnivale“. Gelesen: Konzept 22 („Ko
 - *Antithese:* Der Führer der Stufe 24 nennt die Kette nicht, vielleicht weil der Viking nicht gefriert. Der Irrtum kostet zwei Plätze; gefriert er nicht, lernt RSR es am ersten Treffer.
 - *Prüfgrad:* Blattwerte und Führer verglichen, Code gelesen, Compile; im Spiel nicht beobachtet.
 
+### A1753 · Animationssperre: große Schritte des Reglers bis zur ersten Ablehnung im Gebiet (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Weben“, erster Teil. Konzept 03, „Weben, Animationssperre und Latenz“ (A1715 entschieden).
+- *Gebaut:* `AnimationLockTweak.Learn` hebt den Zuschlag bis zur ersten Anfrage ohne Antwort in Schritten der Spanne zwischen größter Verzögerung und Hüllkurve, die erste Ablehnung nimmt diese Spanne zurück, danach gilt der Frame. Der Merker gilt je Gebiet.
+- *Im Kampf:* Bei 144 Bildern und 0,1 s Laufzeit passen in den ersten 200 GCDs eines Gebiets 2,9 statt 2,2 Fähigkeiten in einen GCD des Burstfensters (Modell, Server hält zurück). Lehnt der Server ab, bleibt die Zahl gleich.
+- *Preis:* Eine einzelne Ablehnung mehr je Gebiet, wo der Server ablehnt; der GCD kommt im Modell 3,8 statt 0,1 ms später, weil ein drittes Weave öfter hineinpasst.
+- *Selbsttest:* neuer Fall „200 GCDs, 144 Bilder“ in `action_timing_model.py`; am alten Stand scheitert er (2,195 gegen die Grenze 2,7), jetzt 2,925.
+- *Prüfgrad:* Modell und Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
