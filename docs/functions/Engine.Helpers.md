@@ -2101,7 +2101,7 @@ The share of a hit a PvP target takes under its statuses: 0.5 under Rampart, 1.2
 |---|---|---|
 | AnotherWithin(float, IBattleChara) | True when an enemy other than the target stands within the range (yalms) that the player could hit instead: it counters no attack and is not under a full Guard. | beschrieben |
 | AtItsPeak(uint, IBattleChara) | Whether actionId gains nothing more by waiting for target to lose HP: it defeats him, or he stands where its text puts its highest potency (concept 25, "PvP: Jobs", A1501). | 1× bestätigt |
-| Changes() | Returns the PvP damage-taken table by status id, or null until it is read. The first call starts the reading in the background; if that fails, it stays null for the session. | beschrieben |
+| Changes() | Returns the PvP damage-taken table by status id, or null until it is read. The first call starts the reading in the background; if that fails, the next zone tries again. | beschrieben |
 | CounterPays(uint, float, IBattleChara) | Whether actionId is worth its counter on target: it kills him and the player outlives the counter; or nobody else it may hit stands within range, it takes more than it costs, the counter puts no mark on the player and leaves him above the … | 1× bestätigt |
 | DamagePerPotency | The player's damage per potency, from his own hits with the target's statuses taken out; one HP a potency before the first (concept 25, "PvP: Limit Break", A759). | **verlässlich** |
 | DamageToKill(IBattleChara, bool) | The damage that takes target down: its HP and barrier over its factor. A halved Guard is left out for an action that ignores or removes Guard ( throughGuard). | 1× bestätigt |

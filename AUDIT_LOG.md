@@ -47438,7 +47438,7 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – nur, wenn kein Boss eines Gewölbes unangreifbar wird; nicht geprüft, die Abfrage kostet nichts. (2) Option falsch – nein. (3) nichts ändert sich – im Normalfall, gewollt.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
-### A1869 · Alle Jobs: Ein misslungenes Lesen eines englischen Blatts wurde an 17 weiteren Stellen behalten (01.01.2027)
+### A1869 · Alle Jobs: Ein misslungenes Lesen eines englischen Blatts wurde an 19 weiteren Stellen behalten (01.01.2027)
 
 - *Anlass:* dritte Leserunde, Bereich 1 Befund 2 und Bereich 2 Befund 3; dieselbe Klasse wie A1807, A1808, A1813, A1814, A1843 und A1862. Diesmal über alle Zugriffe auf englische Blätter gesucht (Mustersuche über den Plugin-Code ohne fremde Rotationen), nicht von einem Befund aus.
 - *Defekt:* Jede Stelle öffnete das Blatt selbst und behielt „nichts“, auch wenn es nicht gelesen werden konnte; auf einem Client ohne englische Blätter warf sie dazu je Bild eine Ausnahme. Betroffen: Schadensaufnahme in PvP, Pomander und Steine der Gewölbe, Todesurteil-Schutz im Beastmaster, Nachlauf eigener Verstärker (`LateBuff`), heilungssenkende Status, Blickwarnungen (Namen, Art), Kämpfe, Items, Futter, Ausrüstung, Status, Wertungsboni und Unterbrechungshinweise des Crucible, Ende einer gestreckten Abwehr, Wetter in der Mondflöte.

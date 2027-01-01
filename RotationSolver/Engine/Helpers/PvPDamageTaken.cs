@@ -1,4 +1,3 @@
-using Dalamud.Game;
 using ECommons.DalamudServices;
 using ECommons.GameHelpers;
 using ECommons.Logging;
@@ -111,7 +110,7 @@ internal static partial class PvPDamageTaken
 
 	/// <summary>
 	/// Returns the PvP damage-taken table by status id, or null until it is read. The first call starts the reading in
-	/// the background; if that fails, it stays null for the session.
+	/// the background; if that fails, the next zone tries again.
 	/// </summary>
 	private static Dictionary<uint, Change>? Changes()
 	{

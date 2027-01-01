@@ -1560,7 +1560,7 @@
 {"k":"PvPDamageTaken.AnotherWithin(float, IBattleChara)","c":"1940c9d2cad3","t":"b17e47f5b603","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PvPDamageTaken.AtItsPeak(uint, IBattleChara)","c":"ef9ec0fb4abc","t":"0d1a449c55d9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"PvPDamageTaken.Change","c":"9657734f618e","t":"f546c2957fd1","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"PvPDamageTaken.Changes()","c":"13027c51b2a7","t":"e7ff4421b052","w":"session-1869","s":"2027-01-01T15:39Z","v":[]}
+{"k":"PvPDamageTaken.Changes()","c":"13027c51b2a7","t":"a1b20c7a3878","w":"session-1869b","s":"2027-01-01T15:41Z","v":[]}
 {"k":"PvPDamageTaken.CounterPays(uint, float, IBattleChara)","c":"8e3d87d8bb96","t":"bb5ee3c0137b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"PvPDamageTaken.DamagePerPotency","c":"a41ebd21bc98","t":"65c2e43e4f79","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"PvPDamageTaken.DamageToKill(IBattleChara, bool)","c":"925193a6b81e","t":"46fa35d95782","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
