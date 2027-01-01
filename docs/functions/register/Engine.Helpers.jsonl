@@ -1432,7 +1432,7 @@
 {"k":"ObjectHelper.SpikeOf(IBattleChara)","c":"48f27d107374","t":"6a2f7df4aa6c","w":"session-1746","s":"2027-01-01T04:12Z","v":[]}
 {"k":"ObjectHelper.StandsInTable(IGameObject)","c":"422d11fee812","t":"534789181713","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.StandsNearDeath(IBattleChara)","c":"8afab2497744","t":"7018b3e147a1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ObjectHelper.TakesEnemyFromCoTank(IBattleChara)","c":"ad42e0d292a5","t":"956346285a02","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ObjectHelper.TakesEnemyFromCoTank(IBattleChara)","c":"e0cc00d36d49","t":"abfc861eea6a","w":"session-1786","s":"2027-01-01T08:08Z","v":[]}
 {"k":"ObjectHelper.TargetCharaCondition(IBattleChara)","c":"818f13f230af","x":"Returns the row id of the character's online status, 0 for none. Used only for the debug window.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ObjectHelper.TimeAlive(IBattleChara?)","c":"7616b220710c","x":"Returns the seconds since this character was first seen alive, capped at 30; 0 when it is dead or the player changes areas, NaN for null. The clock starts with the first call for it.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ObjectHelper.TimeDead(IBattleChara)","c":"31cdd8674f16","x":"Returns the seconds since this character was first seen dead, capped at 30; 0 when it is alive or the player changes areas, NaN for null. The clock starts with the first call for it.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

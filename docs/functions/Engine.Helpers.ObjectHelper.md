@@ -188,7 +188,7 @@ Get the information from object. (1× bestätigt)
 | SpikeOf(IBattleChara) | The status by which HasSpikes leaves this enemy alone, or null. | beschrieben |
 | StandsInTable(IGameObject) | Whether a figure stands at the address of obj in any slot of the object table (concept 03, "Dritte Invariante"). | 1× bestätigt |
 | StandsNearDeath(IBattleChara) | Whether this member is near death as he stands: the line of IsInCriticalClass(IBattleChara) without the forecast. | 1× bestätigt |
-| TakesEnemyFromCoTank(IBattleChara) | The setting "Take the enemy from a co-tank in danger" (concept 09, "Tankwechsel nach einem Tankbuster"). | 1× bestätigt |
+| TakesEnemyFromCoTank(IBattleChara) | The setting "Take the enemy from a co-tank in danger" (concept 09, "Tankwechsel nach einem Tankbuster"). | beschrieben |
 | TargetCharaCondition(IBattleChara) | Returns the row id of the character's online status, 0 for none. Used only for the debug window. | beschrieben |
 | TimeAlive(IBattleChara?) | Returns the seconds since this character was first seen alive, capped at 30; 0 when it is dead or the player changes areas, NaN for null. The clock starts with the first call for it. | beschrieben |
 | TimeDead(IBattleChara) | Returns the seconds since this character was first seen dead, capped at 30; 0 when it is alive or the player changes areas, NaN for null. The clock starts with the first call for it. | beschrieben |

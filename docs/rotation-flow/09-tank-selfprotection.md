@@ -3090,7 +3090,8 @@ an ist die Heilmenge für Walking Dead nicht gesichert –, nimmst du ihm den Ge
   Fällen trugen seine eigenen Angriffe den größten Teil, fremde Heilung 10 bis 23 %. Mit der Übernahme heilt ihn die
   Gruppe von 10 % aus.
 - *Nicht unter einem Tankbuster auf ihn:* Ist einer angesagt (`IsTankbusterAimedAt`), bleibt der Gegner bei ihm. Dafür kann er Living Dead gewählt haben; den
-  Treffer lenkt die Übernahme meist nicht mehr um, und dich träfe der nächste einer Serie ohne Vorbereitung.
+  Treffer lenkt die Übernahme meist nicht mehr um, und dich träfe der nächste einer Serie ohne Vorbereitung. Für Walking Dead gilt dasselbe (A1786): Dort tötet ihn der Treffer nicht, und die Heilmenge, die er
+  schuldet, wächst durch ihn nicht. Ohne angesagten Treffer nimmst du ihm den Gegner ab, weil er nach Walking Dead mit wenig LP dasteht.
 - *Preis:* Hat er den Weg über Walking Dead ohne angesagten Treffer gewählt, nimmst du ihm den Auslöser; Living Dead läuft ab, er lebt.
 - *Falsifikation:* (1) *Kein Defekt:* Der Status hält ihn 10 s am Leben; danach hängt sein Leben an vier eigenen
   Treffern in 10 s ohne Reserve (Betäubung, Auszeit, kein Gegner in Reichweite), die Rettung an einer Herausforderung.

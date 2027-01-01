@@ -855,7 +855,7 @@ public static partial class ObjectHelper
 	/// <list type="bullet">
 	/// <item>At the HP the user set for a tank in danger, unless he rides an invulnerability (Superbolide leaves him
 	/// at 1 HP on purpose; Living Dead counts as one only where healing is held back for it, or while a tankbuster is aimed
-	/// at him), and not while the player himself is in danger after a tankbuster: the enemy comes back
+	/// at him, Walking Dead only then), and not while the player himself is in danger after a tankbuster: the enemy comes back
 	/// only once his debuff and his critical state are over.</item>
 	/// <item>What <see cref="TankSwapWatch"/> names to be taken: he shirked to the player, or BossModReborn announces
 	/// the next tankbuster and he would take it vulnerable or not survive it - before its target is fixed.</item>
@@ -879,7 +879,8 @@ public static partial class ObjectHelper
 			&& !IsOutsider(holder)
 			&& !holder.IsDead
 			&& holder.GameObjectId != Player.Object?.GameObjectId
-			&& (holder.CanBeHealed() || (holder.IsUnprotectedForHealing() && !DataCenter.IsTankbusterAimedAt(holder)))
+			&& (holder.CanBeHealed() ? !holder.HasStatus(false, StatusID.WalkingDead) || !DataCenter.IsTankbusterAimedAt(holder)
+				: holder.IsUnprotectedForHealing() && !DataCenter.IsTankbusterAimedAt(holder))
 			&& holder.GetEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f
 			&& !TankSwapWatch.PlayerInDanger;
 	}

@@ -46610,6 +46610,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Letzter Ausweg:* Bei einem BossModReborn vor 7.5.8.40, das nur dich nennt, galt ein Tankbuster auf einen anderen als keiner auf diesen Tank; jetzt zählt er als möglich, und der Heiler hält die Hilfe nicht zurück.
 - *Prüfgrad:* Compile, gelesen; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1786 · Ein Dunkelritter in Walking Dead behält den Gegner, solange ein Tankbuster auf ihn zielt (01.01.2027)
+
+- *Anlass:* Codefrage K09d-9. Die Ausnahme für Living Dead (A1364) fragte nach dem Tankbuster nur, wo der Status als Schutz gilt; Walking Dead zählt nicht dazu, weil dort geheilt werden muss.
+- *Wirkung im Kampf:* Der zweite Dunkelritter steht bei 1 LP in Walking Dead, der Boss wirkt den Tankbuster auf ihn. RSR forderte den Boss heraus; der Treffer blieb meist bei ihm, dem er nichts anhaben kann („most attacks will not lower your HP below 1“, Wirktext 3638), und der Rest einer Serie ging auf dich.
+- *Behebung:* Dieselbe Frage nach dem Tankbuster gilt für Walking Dead. Ohne ihn bleibt die Übernahme: Nach Walking Dead steht er mit wenig LP da.
+- *Falsifikation:* (1) kein Defekt – ohne Serie kostet es nur die Herausforderung; (2) Option falsch, er sterbe nach Ablauf – der Status trägt ihn über den angesagten Treffer, außer er läuft in dessen Fenster aus, und dann steht das Ziel des Wirkens schon fest; (3) nichts ändert sich – ohne zweiten Dunkelritter.
+- *Prüfgrad:* Wirktext, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
