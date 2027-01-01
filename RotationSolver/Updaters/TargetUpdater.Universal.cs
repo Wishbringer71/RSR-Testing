@@ -11,13 +11,14 @@ internal static partial class TargetUpdater
 	// A1281), after the damage on its way was read.
 	/// <summary>
 	/// Updates, once the damage on its way was read, what barriers took of the hits applied since the last frame. Also
-	/// lets the damage-over-time planner watch the arrival of its effects and closes the area hit series that have
-	/// ended.
+	/// lets the damage-over-time planner watch the arrival of its effects, rates the listed casts that took nothing and
+	/// that nothing followed, and closes the area hit series that have ended.
 	/// </summary>
 	private static void UpdateAbsorbedDamage()
 	{
 		AbsorbedDamage.Update();
 		DotPlanner.WatchArrival();
+		Watcher.RateHarmlessLandings();
 		Watcher.CloseEndedAreaSeries();
 	}
 

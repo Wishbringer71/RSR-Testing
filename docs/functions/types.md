@@ -307,6 +307,7 @@
 | BestiaryHelper.Element | XBMElement | [Engine.Helpers](Engine.Helpers.md#bestiaryhelperelement) |
 | EmanationDefault | Rotation "Beauty's Wicked Wiles", a EmanationRotation. | [Rotations.Duties](Rotations.Duties.md#emanationdefault) |
 | EmanationRotation | Serves as the empty base class of the duty rotations for the Emanation trial and its extreme version; it adds nothing to DutyRotation but those territories. | [Rotations.Duties](Rotations.Duties.md#emanationrotation) |
+| Watcher.EmptyLanding | The last landing of a listed area cast that reached nobody in the party, and what followed it. | [Engine](Engine.md#watcheremptylanding) |
 | EncounterImmunity.Encounter | An encounter with its immunity rules and the test for when they apply, by setting and territory; the name is only for the log. | [Engine.Helpers](Engine.Helpers.md#encounterimmunityencounter) |
 | EncounterGuard | Concept 03, "Sonderaktionen und Ausnahmen einzelner Kämpfe" (A1486): when the protective duty action of one encounter answers a cast - Heavenly Shield against … | [Engine.Helpers](Engine.Helpers.md#encounterguard) |
 | EncounterImmunity | Decides per encounter whether an enemy counts as immune to the player and so should not be attacked, mostly from a table of rules on names, statuses and roles. | [Engine.Helpers](Engine.Helpers.md#encounterimmunity) |

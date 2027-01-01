@@ -52,12 +52,24 @@ One landing of an area action, from its report until every part of it is known: 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | IsFollowUp | = Listed != ActionId | abgeleitet |
+| OutOfSync | = OutOfSyncReason != null | abgeleitet |
 
 ## Watcher.AreaSeries
 
 A listed cast that lands several times - a series of hits after one cast, Bodyweight Exorcism's four in three-second steps - is rated by what the whole series takes from a member, not by its largest hit: one hit of it leaves everybody above the area heal line, the series does not, and "Skip mitigation for small area casts" mitigates in full a hit after which healing is called for (A349). A landing belongs to the series while it follows the previous one sooner than the action's own cast time: the caster could not have cast it again in between, so it is the same use, or another caster's - a mechanic's helpers, a pack -, and they reach the party together. A member's sum stops at his whole health, the most the table holds (IsWithinWholeHealth). Whoever cast it, because the readers rate one announced cast at a time and would otherwise see a single hit of the pack or the mechanic. Except a targetable enemy casting anew - it already landed in the series, and its own previous landing lies at least a cast time back: the pack's round is over, and the landing starts a new series. Without that, a big pull of like enemies kept one series running while any of them filled the gap, and its sum grew with the pull, not the attack - three enemies recasting an 8 % area cast every 8 s stood at 64 % instead of 24 % (area\_series\_model.py). Untargetable casters, the mechanic objects, keep the gap rule alone: a helper casting twice in one mechanic would split it, and part of the towers would be rated (concept 13, A480). (1× bestätigt)
 
 [Watcher.AreaDamage.cs](../../RotationSolver/Engine/Watcher.AreaDamage.cs)
+
+## Watcher.EmptyLanding
+
+The last landing of a listed area cast that reached nobody in the party, and what followed it. The window belongs to the enemy, so it is the unhastened global cooldown (TankbusterTable.LeastSeriesWindow). Guarded by \_emptyLandingByName. (beschrieben)
+
+[Watcher.AreaFollowUp.cs](../../RotationSolver/Engine/Watcher.AreaFollowUp.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| NoteNamesake(uint) | = \_hasNamesake \|= action == listed | abgeleitet |
+| TryFollow(string, out uint) | A landing with a follow-up of its own name keeps to that one; once a hit of another name followed, only its namesakes belong to the same use. | beschrieben |
 
 ## Watcher.FirstPart
 

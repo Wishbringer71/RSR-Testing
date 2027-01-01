@@ -152,6 +152,7 @@ internal static class TankbusterTable
 		public required float Window { get; init; }
 		public required bool Vulnerable { get; init; }
 		public required DateTime First { get; init; }
+		public long FirstFrame { get; } = DataCenter.Frame;
 		public DateTime Last { get; set; }
 		public float Sum { get; set; }
 		public int Hits { get; set; }
@@ -536,6 +537,7 @@ internal static class TankbusterTable
 				NonTank = !tank,
 				Pool = HpPool(target),
 			};
+			MarkTankSwap(series);
 			_series.Add(series);
 		}
 
@@ -574,11 +576,11 @@ internal static class TankbusterTable
 
 		// Above the level the content syncs to or in an unrestricted party (A466), the hit is a smaller share than in sync: stored, it would rate the action
 		// too small for the next synced run, where the plan reads it to spend less (A452).
-		if (DataCenter.OutOfContentSync)
+		if (DataCenter.OutOfSyncReason(source) is { } outOfSync)
 		{
-			series.Spoiled ??= DataCenter.OutOfContentSyncReason;
+			series.Spoiled ??= outOfSync;
 			DefenseTrace.Line($"{measured}: {name} #{hit.RowId}{asKey} on {target.Name.TextValue} for {share:P0} of max HP{via}"
-				+ $" - not stored, {DataCenter.OutOfContentSyncReason}");
+				+ $" - not stored, {outOfSync}");
 			return key;
 		}
 
@@ -613,6 +615,26 @@ internal static class TankbusterTable
 			+ (series.Hits > 1 ? $", hit {series.Hits} of its series, together {series.Sum:P0} over {(series.Last - series.First).TotalSeconds:F1} s" : string.Empty)
 			+ (series.Vulnerable ? " under a vulnerability" : string.Empty));
 		return key;
+	}
+
+	// One cast whose hits go to a second tank after they struck a first is split by a tank swap: each sum is only a part of
+	// what a tank takes without one, and the plan would hold back the rest of the defence for it. A cast that strikes two
+	// tanks at once strikes both in one frame, and each took his whole hit.
+	private static void MarkTankSwap(Series begun)
+	{
+		if (begun.NonTank || begun.Cast == null)
+		{
+			return;
+		}
+
+		foreach (var other in _series)
+		{
+			if (other.Cast == begun.Cast && !other.NonTank && other.TargetId != begun.TargetId && other.FirstFrame != begun.FirstFrame)
+			{
+				other.Spoiled ??= "a tank swap split the series";
+				begun.Spoiled ??= other.Spoiled;
+			}
+		}
 	}
 
 	// A series that has ended: its sum and span into the table, as highest values, when nothing made it unfit (concept 13,
@@ -747,7 +769,7 @@ internal static class TankbusterTable
 	// The least window a series stays open: the unhastened global cooldown by the sheet of a plain weaponskill, or the
 	// observer's own where it is longer. The gap between the hits belongs to the enemy, so a job with a short global
 	// cooldown must not split a series the others see whole (concept 13, "Die Tankbuster-Tabelle", A1375).
-	private static float LeastSeriesWindow => Math.Max(DataCenter.DefaultGCDTotal, _plainRecast.Value);
+	internal static float LeastSeriesWindow => Math.Max(DataCenter.DefaultGCDTotal, _plainRecast.Value);
 
 	private static readonly Lazy<float> _plainRecast = new(static () =>
 		(Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault((uint)ActionID.FastBladePvE)?.Recast100ms ?? 0) / 10f);

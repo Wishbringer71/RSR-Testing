@@ -119,23 +119,52 @@ internal static class RaiseProtection
 		return FirstCastWhere(remaining, static (h, player, left, remaining) => left <= remaining && h.CastTargetObjectId != player
 			&& (OtherConfiguration.HostileCastingArea.Contains(h.CastActionId)
 				? DataCenter.CastCertainlyDodgeable(h)
-				: DataCenter.CastReachesPlayer(h) && !(_survived.Contains(h.CastActionId) && DataCenter.CastCannotBeLeft(h, left))));
+				: DataCenter.CastReachesPlayer(h) && !(ReachesEvenIfHeMoves(h.CastActionId) && DataCenter.CastCannotBeLeft(h, left))));
 	}
 
 	// Actions that hit the player this session without killing him: for a cast the area list does not hold - recording off,
 	// fewer than four members, alone - the evidence the list gives elsewhere (concept 13, "Ungelistet und unausweichlich",
-	// A1377). A first cast still counts as avoidable: what only cover saves from has the same large shape.
-	private static readonly HashSet<uint> _survived = [];
+	// A1377). A first cast still counts as avoidable: what only cover saves from has the same large shape. Each with the time
+	// of its last hit.
+	private static readonly Dictionary<uint, DateTime> _survived = [];
+
+	// Of those, the ones that later missed him alive: he found a way out, so the cast is avoidable for the rest of the session.
+	private static readonly Dictionary<uint, DateTime> _missedSince = [];
+
+	// A landing in helpers' casts of their own, one per member, misses him with all but one: a hit and a miss within a
+	// global cooldown are one landing.
+	private static bool OneLanding(DateTime a, DateTime b) => Math.Abs((a - b).TotalSeconds) <= TankbusterTable.LeastSeriesWindow;
+
+	private static bool ReachesEvenIfHeMoves(uint actionId)
+		=> _survived.ContainsKey(actionId)
+			&& (!_missedSince.TryGetValue(actionId, out var missed) || OneLanding(DateTime.UtcNow, missed));
 
 	/// <summary>
-	/// Notes that <paramref name="actionId"/> hit the player for <paramref name="share"/> of his maximum HP. The share is what
-	/// the game reports, the part behind his barrier, so his HP alone tell whether he survived it (A1563).
+	/// Notes that a landing of <paramref name="actionId"/> missed the living player, when the action had hit him before. Taken
+	/// back when it hits him within a global cooldown: then the two belong to one landing.
+	/// </summary>
+	internal static void NoteMissOfPlayer(uint actionId)
+	{
+		if (_survived.TryGetValue(actionId, out var hit) && !OneLanding(DateTime.UtcNow, hit))
+		{
+			_ = _missedSince.TryAdd(actionId, DateTime.UtcNow);
+		}
+	}
+
+	/// <summary>
+	/// Notes that actionId hit the player for share of his maximum HP. The share is what the game reports, the part
+	/// behind his barrier, so his HP alone tell whether he survived it (A1563). A miss noted within a global cooldown
+	/// belongs to the same landing and is taken back.
 	/// </summary>
 	internal static void NoteHitOnPlayer(uint actionId, float share)
 	{
 		if (Player.Object is { IsDead: false } player && share * player.MaxHp < player.CurrentHp)
 		{
-			_ = _survived.Add(actionId);
+			_survived[actionId] = DateTime.UtcNow;
+			if (_missedSince.TryGetValue(actionId, out var missed) && OneLanding(DateTime.UtcNow, missed))
+			{
+				_ = _missedSince.Remove(actionId);
+			}
 		}
 	}
 

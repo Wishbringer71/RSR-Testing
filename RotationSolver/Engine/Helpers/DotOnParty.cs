@@ -1,3 +1,4 @@
+using ECommons.DalamudServices;
 using ECommons.ExcelServices;
 using GameStatus = FFXIVClientStructs.FFXIV.Client.Game.Status;
 
@@ -87,8 +88,9 @@ internal static class DotOnParty
 		// Only a tick one instance of one status dealt alone can teach that status, and one a barrier swallowed whole
 		// teaches nothing. Above the level the content syncs to or in an unrestricted party (A466), a tick is smaller than in sync and would rate the damage
 		// over time too low for the synced runs after it (A452).
-		if (amount == 0 || DataCenter.OutOfContentSync || !TryOnlyInstance(entityId, out var instance)
-			|| !_seen.TryGetValue(instance, out var seen))
+		if (amount == 0 || !TryOnlyInstance(entityId, out var instance)
+			|| !_seen.TryGetValue(instance, out var seen)
+			|| DataCenter.OutOfSyncReason(Svc.Objects.SearchById(instance.Source) as IBattleChara) != null)
 		{
 			return;
 		}

@@ -17,7 +17,7 @@
 {"k":"Service.Service()","c":"666c01c7bee8","t":"38c5a51f99c4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Service.StartsWithAsciiIgnoreCase(ReadOnlySpan<byte>, ReadOnlySpan<byte>)","c":"3c60baa90cc0","x":"True when the bytes begin with the prefix, treating ASCII upper and lower case as equal.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Watcher","c":"87cb72383705","t":"5820b9387ba7","x":"Watches the game's action effects and actor-control events and feeds everything that learns from them: hits on the player and party, area and tankbuster tables, stuns, sleeps, damage and heal ticks, own hits, rejected actions, and the lines of the defence trace. Enable hooks it, Disable unhooks it.","why":"The text describes only the part file on absorbed damage; the type is the whole effect handler, RotationSolver/Engine/Watcher.cs:27-139, 196-430","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"Watcher.ActionFromEnemy(ActionEffectSet)","c":"39149888794f","x":"Reads every action effect that arrives, whatever its source: hands it to the watches for stuns, gazes, heals, markers and tank swaps, and for an enemy's action records its damage on the player, knockbacks, tankbusters and area hits and lists new ones where the settings allow. Errors are counted and logged.","w":"session-1719","s":"2027-01-01T00:52Z","v":[]}
+{"k":"Watcher.ActionFromEnemy(ActionEffectSet)","c":"be215cd081fe","x":"Reads every action effect that arrives, whatever its source: hands it to the watches for stuns, gazes, heals, markers and tank swaps, and for an enemy's action records its damage on the player, knockbacks, tankbusters and area hits and lists new ones where the settings allow. Errors are counted and logged.","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
 {"k":"Watcher.ActionFromSelf(ActionEffectSet)","c":"0e2496a924a3","x":"Reads the effects of the player's own actions, auto-attacks left out: records the action, the heal, status and MP gain on their way, and the enemies struck, feeds the watches that measure own heals and hits, and queues the macros set for that action's name.","w":"session-1701","s":"2026-12-31T19:39Z","v":[]}
 {"k":"Watcher.ActionTypeOf(ActionEffectSet)","c":"592e3d403abb","t":"779a0ea7dae8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.ActorControlDelegate","c":"18362f1751f8","x":"Signature of the game function that handles control messages for a character, such as damage or healing ticks, cancelled casts and rejected actions.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
@@ -27,23 +27,29 @@
 {"k":"Watcher.AmountsByTarget(ActionEffectSet, ActionEffectType)","c":"c4db2147b709","t":"cd3162d8b905","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.AreaLanding","c":"60f00556ac28","t":"9767bf0e9303","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.AreaLanding.IsFollowUp","c":"71ce4709e83e","s":"2026-12-31T18:00Z"}
+{"k":"Watcher.AreaLanding.OutOfSync","c":"367edab3bf1c","s":"2027-01-01T01:09Z"}
 {"k":"Watcher.AreaSeries","c":"294fafeb4e58","t":"33a96b7039f2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"Watcher.ClearLandings()","c":"bb5243775f41","t":"31928347e470","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Watcher.ClearLandings()","c":"a399c05e69bf","t":"903c9a68622b","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
 {"k":"Watcher.CloseAreaSeries(uint, AreaSeries)","c":"46ca3d15ace0","t":"d9482cd3cae7","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Watcher.CloseEndedAreaSeries()","c":"4a20cc421cb9","t":"2fff7e08826a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.DamageShareOn(ActionEffectSet, ulong, uint)","c":"50c83ae87e54","t":"9f000d447449","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Watcher.DamagedPartyMembers(ActionEffectSet)","c":"826f0c406b78","t":"b17029de8a59","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.Disable()","c":"8afd8dd2e4bf","x":"Stops listening to action effects and control messages and ends the defence trace.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Watcher.EmptyLanding","c":"2fac045de027","t":"e6d45ef85f51","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
+{"k":"Watcher.EmptyLanding.NoteNamesake(uint)","c":"7ac4e1f0eb65","s":"2027-01-01T01:09Z"}
+{"k":"Watcher.EmptyLanding.TryFollow(string, out uint)","c":"be0790c230c8","t":"3591c8538193","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
 {"k":"Watcher.Enable()","c":"4354ac4efaed","x":"Starts listening to action effects and control messages, and writes the settings and learned tables in force to the defence trace. A failed hook for the control messages is only logged; the rest keeps working.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"Watcher.FinishAreaLanding(AreaLanding)","c":"37b94f93414f","t":"32dd4df335f5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Watcher.FinishAreaLanding(AreaLanding)","c":"fc80d1dfe406","t":"32dd4df335f5","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
 {"k":"Watcher.FinishAreaLandings()","c":"cdf46da5fa24","t":"735529cdc4af","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.FirstPart","c":"fcaa75c4dec2","t":"7a0247b14fde","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.FullAmount(EffectEntry)","c":"27326f6ad3c6","t":"ddd97ec40802","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.HasDamage(TargetEffect)","c":"7e5c44a68716","t":"afce344f67e9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Watcher.HasNoCastOfItsOwn(ActionSheet)","c":"d9f5827d7b8b","s":"2027-01-01T01:09Z"}
 {"k":"Watcher.HasOpenLanding(uint)","c":"36aeacc432bd","t":"c7e63e628021","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Watcher.HealedCritically(ActionEffectSet, ulong)","c":"401821e71625","t":"b430a3a87613","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Watcher.IsCleanAreaReading(AreaLanding)","c":"06cc0ae73dc9","t":"4f3c3ce669ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"Watcher.IsDamageEntry(ActionEffectType)","c":"f62076c2e6af","t":"13af617d5267","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Watcher.IsHitOfOtherName(ActionSheet, string, int, out uint)","c":"d77bcf53abeb","t":"043f171c7b8f","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
 {"k":"Watcher.IsHostileSource(ActionEffectSet)","c":"d7d5cf42d7d3","t":"31b6cf0d1e3d","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Watcher.IsOnYourSide(ulong, IBattleChara)","c":"5d79da3980ad","t":"3588b4307cab","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.IsSecondPart(ActionEffectSet, string, out uint)","c":"58a4fc086a2b","t":"d23804902ee1","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -52,6 +58,7 @@
 {"k":"Watcher.MarkerLocksRunning()","c":"6ef42a61c86e","t":"562aebd66960","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.NoteAreaHit(AreaLanding, ActionEffectSet, IBattleChara, uint, IBattleChara?)","c":"6f1703e33adf","t":"81c5adb22535","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.NoteFirstPart(ActionEffectSet, Lumina.Excel.Sheets.Action)","c":"a622a2ff31ac","t":"d36756ef739f","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"Watcher.NoteGroupHit(ActionEffectSet, ActionSheet)","c":"177a125e09f5","t":"45a8082ae502","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
 {"k":"Watcher.NoteHitOnPlayer(ActionEffectSet, IBattleChara)","c":"aacce5aa6851","t":"96ff64222b4c","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"Watcher.NoteReachedOthers(uint, bool, int)","c":"fbe2736bdf98","t":"dc874fed904f","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"Watcher.NoteSeriesReading(uint, float, bool)","c":"fb39e7de01cf","t":"af4f2d5b2463","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -60,6 +67,7 @@
 {"k":"Watcher.ObserveSleep(ActionEffectSet, ulong)","c":"68fcf53c14c0","t":"b352ca492086","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.ObserveStuns(ActionEffectSet)","c":"a71fe90dc944","t":"fa359b8836ce","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"Watcher.PromisedTargetStatuses(uint)","c":"2efcb34c9fb3","t":"d00e6d823189","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Watcher.RateHarmlessLandings()","c":"f99e74769e6d","t":"ea0e7f540d27","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
 {"k":"Watcher.ReachedTarget(TargetEffect)","c":"d895c41bce83","t":"9f52e19a6541","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.ReachedTargets(ActionEffectSet)","c":"aaa1d88bc764","t":"215cb7330775","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.ReachedYourSide(ActionEffectSet, IBattleChara)","c":"ae25cf606d9b","t":"f3d6704466c0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
@@ -67,7 +75,7 @@
 {"k":"Watcher.RecordAreaSeriesSpan(uint, float)","c":"361542b83858","t":"a75e1824ebe3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.RecordCrucibleHits(ActionEffectSet, IBattleChara)","c":"bdd0fbdab9cc","t":"81d0e22464a6","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"Watcher.RecordEnemyDanger(ActionEffectSet, IBattleChara, IBattleChara)","c":"66340aec3ffb","t":"340691857af9","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"Watcher.RecordFollowUpOfEmptyLanding(ActionEffectSet, Lumina.Excel.Sheets.Action, IBattleChara, bool)","c":"1130f90d47bf","t":"fc5b292cc225","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"Watcher.RecordFollowUpOfEmptyLanding(ActionEffectSet, Lumina.Excel.Sheets.Action, IBattleChara, bool)","c":"f97e7f3b7393","t":"0770619312b7","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
 {"k":"Watcher.RecordHealsByOthers(ActionEffectSet, IBattleChara)","c":"4393d31ee3af","t":"7e90f98aa2e2","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"Watcher.ScoreSmallCastHold(ActionEffectSet, Lumina.Excel.Sheets.Action)","c":"75b543a51cf1","t":"52a7a36ed361","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.SeriesShare(AreaLanding, out float, out float)","c":"7b925b073711","t":"ba5b320fb5e1","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}

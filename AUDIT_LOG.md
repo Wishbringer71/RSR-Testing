@@ -45959,6 +45959,19 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Festwerte:* die zwei Typnummern des Blatts.
 - *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1723 · Gelernte Werte: fremder Name, Fehltreffer, offene Welt, Tankwechsel (01.01.2027)
+
+- *Umfang:* Schritt 3, TODO-Zeile „Gelernte Werte“, vier von sieben Teilen; offen bleiben „sauber“, der Versionssprung und die abgebrochene Serie.
+- *Folgetreffer anderen Namens:* Zeromus’ Heimweh landet leer, der Schaden kommt als Impakt. Die Landung galt als „verfehlt“, und ab dem zweiten Wirken fehlte die Gruppenminderung. Jetzt zählt ein Treffer ohne eigene Wirkzeit auf mindestens zwei Mitglieder binnen eines GCDs zu ihr, samt seinen gleichnamigen Nachfolgern (`Watcher.AreaFollowUp.cs`). Ein gleichnamiger Treffer auf nur eines von mehreren Mitgliedern zählt nicht mehr: Er ist die Strafe einer verfehlten Mechanik.
+- *Wert 0:* Er wird erst nach einem GCD ohne solchen Treffer abgelegt. Vorher galt ein Cast als harmlos, dessen Schaden als eigener Treffer folgte.
+- *Ungelistet und überlebt:* Verfehlt den Spieler später eine Landung, gilt die Aktion für den Rest der Sitzung als vermeidbar, und Limit Break und Kanal warten wieder. Ein Fehltreffer binnen eines GCDs um einen Treffer ist dieselbe Landung (Helfer wirken je Mitglied einzeln).
+- *Offene Welt:* Steht der Spieler über der Stufe des Wirkenden, lernt kein Speicher einen Betrag; Zahl und Pause einer Serie hängen nicht an der Stufe und gelten weiter. Die Serie auf den Spieler lernte ihren Betrag bisher auch im Inhalt über der Stufe.
+- *Tankwechsel:* Trifft dasselbe Wirken einen zweiten Tank in einem späteren Bild, ist jede Summe nur ein Teil; keine wird abgelegt. Sonst hielte der Plan die übrige Abwehr zurück.
+- *Antithese:* „Ein fremder Treffer hängt sich an eine leere Landung.“ 373 leere Landungen aus 34 Mitschnitten: keine bekäme einen falschen. „Zwei Tanks zugleich getroffen verlieren ihre Messung“: gleiches Bild zählt als ein Treffer; kommen die Meldungen in zwei Bildern an, fehlt eine Messung, und ungemessen wird voll gemindert.
+- *Nachtrag zu A1722:* zwei halbe Breiten als Festwert-Ausnahme eingetragen.
+- *Vorhersage:* Nach „area cast landed: … #35610 … (0 party members reached)“ folgt „follow-up of #35610: … #35612“ (bis #35614); fehlt sie, greift die Zuordnung nicht.
+- *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -26,5 +26,12 @@
   "kind": "each",
   "situation": "anti-knockback: .*listed knockback, lands in",
   "match": "lands in [0-5][.,]\\d s"
+ },
+ {
+  "id": "other-name-follow-up-of-empty-landing",
+  "archive": "A1723",
+  "kind": "present",
+  "situation": "area cast landed: .* #35610 .*\\(0 party members reached\\)",
+  "match": "follow-up of #35610: .* #3561[2-4],"
  }
 ]

@@ -84,8 +84,8 @@ internal static partial class DataCenter
 	/// <summary>
 	/// Whether the player stands above the level the current content syncs to - an unrestricted party in older content.
 	/// A hit taken there is a smaller share than in sync, and every learned size - area, tankbuster, damage over time -
-	/// would rate the action too small for the next synced run, where a saving decision reads it (concept 13, A452). Content without a level sync - the open world - counts as in sync; an item level above
-	/// the content's limit at the same level is not seen here.
+	/// would rate the action too small for the next synced run, where a saving decision reads it (concept 13, A452). Content without a level sync counts as in sync; an item level above
+	/// the content's limit at the same level is not seen here. The open world is judged by the attacker (<see cref="OutOfSyncReason"/>).
 	/// </summary>
 	internal static bool AboveContentLevel
 	{
@@ -120,14 +120,16 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether a reading taken now lies outside the content's sync - above its level, or in an unrestricted party - and is
-	/// therefore stored by no learned size (A452, A466).
+	/// Why what <paramref name="attacker"/>'s hit takes now is stored by no learned size, in the words of the trace: the
+	/// player stands above the level the content syncs to, in the open world - which names none - above the attacker's own,
+	/// or in an unrestricted party, and the hit is smaller than in sync (A452, A466). Null where the size counts.
 	/// </summary>
-	internal static bool OutOfContentSync => AboveContentLevel || InUnrestrictedParty;
-
-	/// <summary>Why <see cref="OutOfContentSync"/> holds, in the words of the trace.</summary>
-	internal static string OutOfContentSyncReason
-		=> AboveContentLevel ? "above the level the content syncs to" : "in an unrestricted party";
+	internal static string? OutOfSyncReason(IBattleChara? attacker)
+		=> AboveContentLevel ? "above the level the content syncs to"
+			: InUnrestrictedParty ? "in an unrestricted party"
+			: (Territory?.ContentFinderConditionId ?? 0) == 0 && attacker != null && PlayerSyncedLevel() > attacker.Level
+				? "above the attacker's level in the open world"
+			: null;
 
 	/// <summary>
 	/// How many one-second samples of the party's health are kept: four minutes.

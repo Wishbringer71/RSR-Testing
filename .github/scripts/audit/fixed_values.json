@@ -6305,6 +6305,56 @@
    "status": "exception",
    "loop": "A1722",
    "reason": "The sheet's own number for a charge; the client's data names no types."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "return new(true, h.Position, Vector3.Normalize(direction), act.EffectRange, act.XAxisModifier / 2f, 0, true);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1722",
+   "reason": "XAxisModifier is the full width of each arm of the cross; half of it is the distance to either edge, geometry rather than a claim about the game"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "return new(true, h.Position, length > 0f ? way / length : CastDirection(h), length, act.XAxisModifier / 2f, 0);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1722",
+   "reason": "XAxisModifier is the charge's full width; half of it is the distance to either edge, geometry rather than a claim about the game"
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaDamage.cs",
+   "code": "if (damaged < 2 && !(hitPlayer && DataCenter.PartyMembers.Count <= 1))",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1723",
+   "reason": "The least number that makes a hit a party's and not one member's; of several members struck alone, one missed a mechanic (1 of 24 in the recordings)"
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaFollowUp.cs",
+   "code": "return damaged >= 2 && HasNoCastOfItsOwn(action) && _lastEmptyLanding?.TryFollow(name, out listed) == true;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1723",
+   "reason": "The least number that makes a hit a party's and not one member's: on a single member it is mostly an auto-attack or a missed mechanic"
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaFollowUp.cs",
+   "code": "if (!DataCenter.InCombat || DamagedPartyMembers(set) < 2)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1723",
+   "reason": "The least number that makes a hit a party's and not one member's"
   }
  ]
 }

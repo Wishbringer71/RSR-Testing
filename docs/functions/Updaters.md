@@ -391,7 +391,7 @@ Builds each cycle the lists everything else reads - party, alliance, hostiles an
 | SortByPartyList(List\<IBattleChara\>, bool) | Puts the corpses into the order of the party list the player sees, from its top or its bottom. | beschrieben |
 | TraceDutyOnlyRaise() | Concept 11, "Tote, die nur die Wiederbelebung des Inhalts aufhebt" (A616): one line per change in DefenseTrace.log - the corpse RSR picked is one only the duty's own raises bring back, and the mana kept for the job's raise is free here. | 1× bestätigt |
 | TraceSpiked(IBattleChara) | Writes one trace line when an enemy is left out of the targets for its spikes, once per enemy until no spiked enemy is left in reach. | beschrieben |
-| UpdateAbsorbedDamage() | Updates, once the damage on its way was read, what barriers took of the hits applied since the last frame. Also lets the damage-over-time planner watch the arrival of its effects and closes the area hit series that have ended. | beschrieben |
+| UpdateAbsorbedDamage() | Updates, once the damage on its way was read, what barriers took of the hits applied since the last frame. | beschrieben |
 | UpdateAreaCasters() | The enemies whose casts the cast recognition reads: the hostile list, and every untargetable enemy casting an action on the area list (A277), on the tankbuster or knockback list, or a tankbuster the table has measured (A303 … | 1× bestätigt |
 | UpdateCastsByOthers() | Whom other players are casting a raise on right now (A293). | 1× bestätigt |
 | UpdatedThisFrame | = \_lastTargetFrame == Svc.Framework.LastUpdateUTC | abgeleitet |

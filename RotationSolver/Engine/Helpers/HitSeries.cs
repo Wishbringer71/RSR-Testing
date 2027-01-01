@@ -23,7 +23,8 @@ internal static class HitSeries
 {
 	/// <summary>
 	/// A run of hits of one enemy action on the player that is still going on: start, counted hits, longest gap and
-	/// total damage as an unmitigated share of his maximum HP.
+	/// total damage as an unmitigated share of his maximum HP. Learnable is that damage, or 0 when the hits were taken
+	/// above the content's level or the attacker's.
 	/// </summary>
 	private sealed class Series
 	{
@@ -38,6 +39,10 @@ internal static class HitSeries
 		// The damage of every hit of the series to the player, those closer than a second to the one before included, as
 		// an unmitigated share of his maximum HP: what the series takes from the party, not what triggers the bell.
 		public float Share;
+
+		// Taken above the content's level or the attacker's: smaller than in sync, so its damage is not learned.
+		public bool OutOfSync;
+		public float Learnable => OutOfSync ? 0f : Share;
 	}
 
 	// A hold of the party heal tools from a series called light (concept 08, "Die Menge der Serie"): watched until the
@@ -74,7 +79,8 @@ internal static class HitSeries
 	/// <param name="dealtDamage">Whether the report holds a damage entry on him, also one of zero.</param>
 	/// <param name="unmitigatedShare">The share of his maximum HP it took, unmitigated, as the area table stores a hit.</param>
 	/// <param name="damagedOthers">Whether it damaged at least one other party member.</param>
-	internal static void RecordHit(uint actionId, bool dealtDamage, float unmitigatedShare, bool damagedOthers)
+	/// <param name="outOfSync">Whether the hit is smaller than in sync: its count and gap are learned, its damage is not.</param>
+	internal static void RecordHit(uint actionId, bool dealtDamage, float unmitigatedShare, bool damagedOthers, bool outOfSync)
 	{
 		var window = Window;
 		if (!dealtDamage || !damagedOthers || window <= 0f)
@@ -104,7 +110,7 @@ internal static class HitSeries
 			return;
 		}
 
-		_open[actionId] = new Series { First = now, LastCounted = now, Counted = 1, Share = share };
+		_open[actionId] = new Series { First = now, LastCounted = now, Counted = 1, Share = share, OutOfSync = outOfSync };
 	}
 
 	/// <summary>
@@ -140,12 +146,12 @@ internal static class HitSeries
 		{
 			higher = !OtherConfiguration.HitSeriesOnPlayer.TryGetValue(actionId, out var known) || known < series.Counted
 				|| !OtherConfiguration.HitSeriesGapOnPlayer.TryGetValue(actionId, out var knownGap) || knownGap < gap
-				|| !OtherConfiguration.HitSeriesShareOnPlayer.TryGetValue(actionId, out var knownShare) || knownShare < series.Share;
+				|| (!series.OutOfSync && (!OtherConfiguration.HitSeriesShareOnPlayer.TryGetValue(actionId, out var knownShare) || knownShare < series.Share));
 		}
 
 		if (higher)
 		{
-			OtherConfiguration.MeasureHitSeries(actionId, series.Counted, gap, series.Share, false);
+			OtherConfiguration.MeasureHitSeries(actionId, series.Counted, gap, series.Learnable, false);
 		}
 	}
 
@@ -177,14 +183,15 @@ internal static class HitSeries
 	}
 
 	/// <summary>
-	/// Stores a finished series - hits, longest gap and damage share - in the learned figures and traces it; one that
-	/// was cut short only counts as an unclean reading. A single hit or a series without damage is dropped.
+	/// Stores a finished series - hits, longest gap and damage share - in the learned figures and traces it; the damage
+	/// is left out when it was taken out of sync, and one that was cut short only counts as an unclean reading. A
+	/// single hit or a series without damage is dropped.
 	/// </summary>
 	private static void Close(uint actionId, Series series)
 	{
 		if (series.Counted > 1 && series.Share > 0f)
 		{
-			OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Share, !series.Cut);
+			OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Learnable, !series.Cut);
 			float learned;
 			lock (OtherConfiguration.HitSeriesGate)
 			{

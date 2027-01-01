@@ -218,7 +218,7 @@
 {"k":"TargetUpdater.SortByPartyList(List<IBattleChara>, bool)","c":"b1301f5409f1","t":"5e714ed4bf93","w":"session-2026-12-31","s":"2026-12-31T19:36Z","v":[]}
 {"k":"TargetUpdater.TraceDutyOnlyRaise()","c":"1c8833cf7515","t":"5fedb9c95685","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"TargetUpdater.TraceSpiked(IBattleChara)","c":"d1aa1c30206c","t":"043f8cc0210c","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"TargetUpdater.UpdateAbsorbedDamage()","c":"a2dbc838d024","t":"432dabb8bfa6","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"TargetUpdater.UpdateAbsorbedDamage()","c":"847d9684d550","t":"c9b874f399ba","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
 {"k":"TargetUpdater.UpdateAreaCasters()","c":"b10ce53a5de4","t":"fb01a456e861","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"TargetUpdater.UpdateCastsByOthers()","c":"e7e939920d96","t":"c25de1f16561","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"TargetUpdater.UpdateLists()","c":"06c794a17b96","x":"Sorts all characters into party, alliance, hostiles and players outside the duty. An enemy counts within 48 yalms and in sight; invincible, spiked, held and forbidden ones are kept out of the hostile list, a sleeping one while an awake one is there. Also notes which party members an enemy attacks or casts at.","w":"session-1705","s":"2026-12-31T21:02Z","v":[]}

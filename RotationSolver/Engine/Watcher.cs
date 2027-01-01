@@ -424,12 +424,17 @@ public static partial class Watcher
 						DataCenter.CheckUnnamedTankbuster(marked.Name.ToString());
 					}
 					HitSeries.RecordHit(marked.RowId, hitShare > 0f || AbsorbedDamage.Follow(set, playerObject) != null, UnmitigatedShare(hitShare, marked.RowId, playerObject, source),
-						DamagedPartyMembers(set) > 1);
+						DamagedPartyMembers(set) > 1, DataCenter.OutOfSyncReason(source) != null);
 					AddAbsorbedToSeriesAndSwap(set, playerObject, source, marked.RowId,
 						tankbusterForPlayer != 0 ? tankbusterForPlayer : marked.RowId, hitShare);
 				}
+				else if (!playerObject.IsDead)
+				{
+					RaiseProtection.NoteMissOfPlayer(marked.RowId);
+				}
 
 				// Before the source filter below: the follow-up often comes from an untargetable helper.
+				NoteGroupHit(set, marked);
 				RecordFollowUpOfEmptyLanding(set, marked, playerObject, hitPlayer);
 			}
 
@@ -634,6 +639,7 @@ public static partial class Watcher
 							if (damagedMembers == 0 && !reachedPlayer)
 							{
 								_emptyLandingByName[landedName] = set.Action!.Value.RowId;
+								_lastEmptyLanding = new EmptyLanding(set.Action!.Value.RowId);
 							}
 							else
 							{

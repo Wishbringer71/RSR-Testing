@@ -59,7 +59,8 @@ public static partial class Watcher
 		public bool CasterTargetable { get; } = caster is { IsTargetable: true };
 		public bool Strengthened { get; } = caster?.CarriesDamageUp() == true;
 		public DateTime At { get; } = DateTime.UtcNow;
-		public bool OutOfSync { get; } = DataCenter.OutOfContentSync;
+		public string? OutOfSyncReason { get; } = DataCenter.OutOfSyncReason(caster);
+		public bool OutOfSync => OutOfSyncReason != null;
 
 		public Dictionary<ulong, float> Shares { get; } = [];
 
@@ -231,17 +232,15 @@ public static partial class Watcher
 		// A landing that took neither health nor barrier from anyone: an action without damage - Impakt (#36794, Eliminator) put
 		// a damage entry of zero on all four, and unrated it drew Temperance at every cast (A366). Rated 0, it is a small cast;
 		// a later landing with damage raises it, as any rating. From two members on, so one alone does not speak for the party.
+		// Only once nothing followed within a global cooldown: the damage may come as a hit of its own (RateHarmlessLandings).
 		if (highest <= 0f && !landing.IsFollowUp && !landing.OutOfSync && landing.BeyondHealth == 0 && landing.WithoutLoss > 1
 			&& landing.WithoutLoss == landing.Entries && !OtherConfiguration.HostileCastingAreaPotential.ContainsKey(id))
 		{
-			OtherConfiguration.MeasureAreaShare(id, 0f, clean);
-			MarkMeasuredUnmitigated(id);
-			DataCenter.RecordAreaMeasurementOutcome(id, "measured", $" at no damage on {landing.WithoutLoss} party members");
-			DefenseTrace.Line($"area cast {landing.Name} #{id}: neither health nor barrier lost on {landing.WithoutLoss} party members - rated 0 %");
+			_harmlessLandings.Add((landing, clean));
 		}
 		else if (highest > 0f && landing.OutOfSync)
 		{
-			DataCenter.RecordAreaMeasurementOutcome(id, $"not measured - {DataCenter.OutOfContentSyncReason}",
+			DataCenter.RecordAreaMeasurementOutcome(id, $"not measured - {landing.OutOfSyncReason}",
 				$" ({highest:P0} of max HP unmitigated){from}");
 		}
 		else if (highest > 0f)
@@ -265,7 +264,7 @@ public static partial class Watcher
 			DefenseTrace.Line($"follow-up of #{id}: {landing.Name} #{landing.ActionId}, reached you {landing.ReachedPlayer},"
 				+ $" {landing.Damaged} party members damaged, highest {highest:P0} of max HP unmitigated{absorbed}"
 				+ (landing.BeyondHealth > 0 ? $", {landing.BeyondHealth} hit beyond max HP not measured" : string.Empty)
-				+ (highest > 0f && landing.OutOfSync ? $" - not stored, {DataCenter.OutOfContentSyncReason}" : string.Empty));
+				+ (highest > 0f && landing.OutOfSync ? $" - not stored, {landing.OutOfSyncReason}" : string.Empty));
 		}
 		else if (landing.BeyondHealth > 0 || absorbed.Length > 0)
 		{
@@ -545,13 +544,18 @@ public static partial class Watcher
 
 	private static readonly Dictionary<string, FirstPart> _firstPartByName = [];
 
-	/// <summary>Forgets the casts that wait for a hit of the same name, at the end of a fight.</summary>
+	/// <summary>
+	/// Forgets, at the end of a fight, the casts that wait for a hit of their own or another name and the group hits
+	/// noted by name.
+	/// </summary>
 	internal static void ClearLandings()
 	{
 		lock (_emptyLandingByName)
 		{
 			_emptyLandingByName.Clear();
+			_lastEmptyLanding = null;
 			_firstPartByName.Clear();
+			_lastGroupHitByName.Clear();
 		}
 	}
 
@@ -652,19 +656,15 @@ public static partial class Watcher
 	}
 
 	/// <summary>
-	/// Reads a same-named hit after an empty landing as that landing: whether it reached the player, for
-	/// "Skip area defence for casts that missed you", and how hard it hit, for the damage table.
+	/// Reads a hit after an empty landing as that landing, under the same name or, within a global cooldown and without
+	/// a cast of its own, under another: whether it reached the player, for "Skip area defence for casts that missed
+	/// you", and how hard it hit, for the damage table. Counts from two party members on, or the player when alone.
 	/// </summary>
-	/// <remarks>
-	/// Without it the empty landing stood as "missed you": the next cast opened no area defence for the hit
-	/// that does come, and the table never rated the cast, so every other rule treated it as unknown. A
-	/// wind-up nothing follows keeps its "missed you", which is right - it hurt nobody. The second part of a cast that
-	/// hit is read the same way (<see cref="IsSecondPart"/>).
-	/// </remarks>
 	private static void RecordFollowUpOfEmptyLanding(ActionEffectSet set, Lumina.Excel.Sheets.Action action,
 		IBattleChara player, bool hitPlayer)
 	{
 		uint listed;
+		int damaged;
 		lock (_emptyLandingByName)
 		{
 			if (!DataCenter.InCombat)
@@ -678,17 +678,22 @@ public static partial class Watcher
 				return;
 			}
 
-			var name = action.Name.ToString();
-			if (!_emptyLandingByName.TryGetValue(name, out listed) && !IsSecondPart(set, name, out listed))
+			// On one of several it is the penalty of a missed mechanic and says nothing about the party.
+			damaged = DamagedPartyMembers(set);
+			if (damaged < 2 && !(hitPlayer && DataCenter.PartyMembers.Count <= 1))
 			{
 				return;
 			}
-		}
 
-		var damaged = DamagedPartyMembers(set);
-		if (damaged == 0 && !hitPlayer)
-		{
-			return;
+			var name = action.Name.ToString();
+			if (_emptyLandingByName.TryGetValue(name, out listed))
+			{
+				_lastEmptyLanding?.NoteNamesake(listed);
+			}
+			else if (!IsSecondPart(set, name, out listed) && !IsHitOfOtherName(action, name, damaged, out listed))
+			{
+				return;
+			}
 		}
 
 		// Reached once is reached: a mechanic resolved in several sets need not hit him in the first.

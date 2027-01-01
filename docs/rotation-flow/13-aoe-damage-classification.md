@@ -597,7 +597,8 @@ Namen allein stünde Heimweh ab der ersten Landung als „verfehlt“, und ab de
 einem Raidwide, den sonst nichts ankündigt.
 - *Regel:* Trifft nach einer leeren Landung eine Aktion der Gegnerseite ohne eigene Wirkzeit mindestens zwei
   Gruppenmitglieder, bevor ein GCD vergangen ist, gilt sie wie ein gleichnamiger Folgetreffer. Hat die leere Landung schon
-  einen gleichnamigen, bleibt es bei dem.
+  einen gleichnamigen, bleibt es bei dem. Folgen dem ersten solchen Treffer weitere seines Namens, je binnen eines GCDs,
+  gehören auch sie dazu: Impakt trifft mehrmals, und die Tabelle braucht die Summe.
 - *Warum so eng:* Eine Aktion mit eigener Wirkzeit kündigt sich selbst an. Ein Treffer auf ein Mitglied ist meist ein
   Autoangriff. Je länger die Frist, desto eher hängt an der leeren Landung ein fremder Treffer.
 - *Gemessen* (34 Mitschnitte vom Dezember 2026): 373 leere Landungen aus 60 gelisteten Aktionen. Binnen drei Sekunden
@@ -710,7 +711,7 @@ Gegnerliste allein allen vier Fragen unsichtbar.
   mehr auf, wenn zwei Bedingungen zusammen gelten:
   - *Er traf den Spieler in dieser Sitzung schon, ohne ihn zu töten:* Der gemeldete Betrag, der Teil hinter der Barriere, lag unter seinen LP. Das ersetzt den Beleg, den sonst die Liste gibt.
     Beim ersten Auftreten wird gewartet: Eine Fläche, vor der nur ein Sichtschutz rettet, hat dieselbe große Form.
-    Verfehlt ihn danach eine Landung, während er lebt, hat er einen Ausweg gefunden: Die Aktion zählt für den Rest der
+    Verfehlt ihn danach eine Landung, während er lebt, und trifft ihn binnen eines GCDs keine zweite derselben Aktion (Helfer treffen die Mitglieder oft mit je einem eigenen Wirken), hat er einen Ausweg gefunden: Die Aktion zählt für den Rest der
     Sitzung als vermeidbar, auch nach einem weiteren Treffer.
   - *Niemand kommt mehr hinaus.* Die Form ist ein Kreis, und der Weg bis zu seinem Rand ist länger, als der Spieler in der
     Restzeit läuft (Geschwindigkeit wie in der Fallreihenfolge, von BossModReborn oder gemessen); oder das Blatt nennt
@@ -1720,7 +1721,8 @@ gesicherten Weg wie die Flächentabelle.
     binnen 2,5 s verschmelzen für ihn öfter – mehr Abwehr, die sichere Richtung.
     Mit einem Tankwechsel zwischen den Treffern hat jeder Tank seine eigene Serie; abgelegt wird dann keine der beiden,
     denn jede Summe wäre nur ein Teil dessen, was ein Tank ohne Wechsel nimmt (Bitter Whirlwind, drei Treffer in 6,4 s), und
-    der Plan hielte für sie die übrige Abwehr zurück. Ohne Wert gibt der Plan die volle Abwehr aus.
+    der Plan hielte für sie die übrige Abwehr zurück. Als Wechsel zählt, wenn dasselbe Wirken einen zweiten Tank in einem späteren Bild trifft als den ersten; trifft es beide
+    zugleich, nimmt jeder seinen ganzen Treffer. Ohne Wert gibt der Plan die volle Abwehr aus.
   - *Ohne Cast:* Treffer, die kein Cast erklärt – ein Marker ohne Wirken –, bilden die Serie unter der Id ihres ersten
     Treffers, derselben, die der Marker lernt (Konzept 09, „Ein Marker ohne Wirken"); ihr Fenster ist die Wirkzeit
     dieser Zeile, mindestens ein GCD.
@@ -2001,10 +2003,10 @@ gegen `ClassJobLevelSync` der `ContentFinderCondition` des Gebiets, gelesen mit 
 nennt das Gebiet keine, die, die es nennt – Konzept 03, „Inhalt eines Gebiets"), zeigt jeder Treffer weniger als im
 synchronisierten Lauf – wie viel, hängt vom Abstand der Stufen ab und ist nicht gemessen. Abgelegt, bewertete er eine
 noch unbewertete Aktion zu klein, und im nächsten synchronisierten Lauf sparte die Größenregel die Minderung oder der
-Plan das Bündel. Deshalb legt keiner der drei Speicher, die eine Größe lernen, eine solche Messung ab (A452, A466;
-`DataCenter.OutOfContentSync`): Tankbuster-Tabelle („not stored, above the level the content syncs to"), Flächentabelle
-samt der Bewertung mit 0 (A366) und der DoT-Speicher (Konzept 08, „Schaden über Zeit: HoT gegen DoT“). In der offenen
-Welt nennt nichts eine Synchronisationsstufe. Dort legt keiner der drei Speicher einen Treffer ab, wenn die Stufe des
+Plan das Bündel. Deshalb legt keiner der Speicher, die eine Größe lernen, eine solche Messung ab (A452, A466;
+`DataCenter.OutOfSyncReason`): Tankbuster-Tabelle („not stored, above the level the content syncs to"), Flächentabelle
+samt der Bewertung mit 0 (A366), der Gesamtschaden einer Serie auf den Spieler (ihre Zahl und Pause hängen nicht an der Stufe und gelten) und der DoT-Speicher (Konzept 08, „Schaden über Zeit: HoT gegen DoT“). In der offenen
+Welt nennt nichts eine Synchronisationsstufe. Dort legt keiner von ihnen einen Treffer ab, wenn die Stufe des
 Spielers, wie sie gerade gilt, über der des Wirkenden liegt: In einer FATE ohne Stufenanpassung oder einem Gebiet unter
 seiner Stufe nimmt er weniger, als derselbe Angriff im angepassten Zustand macht. *Preis:* Die Aktion bleibt unbewertet und wird
 gemindert, bis er ihr auf ihrer Stufe begegnet. Die Tiefen Gewölbe gelten als synchron: Ihre `ContentFinderCondition` führt keine Synchronisationsstufe
@@ -3547,7 +3549,7 @@ Aussage für Aussage, statisch (Selbstprüfung, kein unabhängiges Audit):
   (`reachedMembers == partyMemberCount`, auch unter Unverwundbarkeit über `ReachedTarget`, A452). Gemessen wird in
   derselben Landung (`Contains` nach `Add`). `PredictedShare` und `IsLearned` geben für eine Aktion der Flächenliste 0
   und `false` zurück.
-- Stufensynchronisation: `DataCenter.OutOfContentSync` (über der Stufe des Inhalts oder Gruppe ohne Beschränkung) an
+- Stufensynchronisation: `DataCenter.OutOfSyncReason` (über der Stufe des Inhalts, in der offenen Welt über der des Wirkenden, oder Gruppe ohne Beschränkung) an
   allen Messstellen, die eine Größe ablegen (A452, A466).
 - Sauberkeit: Schadensplus am Gegner (`CarriesDamageUp`) und Verwundbarkeit (`CarriesVulnerabilityUp`) an beiden
   Messstellen lesbar; die Barriere (`GetObjectShield`) braucht sie nicht, die Grenze aus A298 liest sie.

@@ -844,7 +844,7 @@ Enemy damage over time on the party: measured tick by tick, learned per area and
 | OnlyDispellable(IBattleChara) | True when every enemy damage over time on member is one Esuna is about to clear: dispellable, with enough time left, and borne by no other party member - one that is stays with the heal over time. True as well when he carries none. | beschrieben |
 | Project(float) | Every living party member whose enemy damage over time is known ahead, with the lowest share of his maximum HP it alone takes him to within hotSeconds - the time of a heal over time laid now -, the heals over time already on him counted … | 1× bestätigt |
 | Reading(uint, uint) | Returns the learned reading of a status in an area and creates empty entries for area and status where none is stored, so it writes to the store. Called under the store's gate. | beschrieben |
-| RecordDotTick(uint, uint, uint) | A damage-over-time tick on entityId (ActorControl 0x605): the aggregated one with statusId 0. A ground effect's tick, with its status, is left out: it lasts as long as he stands in it, not as long as a status runs. | 1× bestätigt |
+| RecordDotTick(uint, uint, uint) | A damage-over-time tick on entityId (ActorControl 0x605): the aggregated one with statusId 0. A ground effect's tick, with its status, is left out: it lasts as long as he stands in it, not as long as a status runs. | beschrieben |
 | RecordHotTick(uint, uint, uint) | A heal-over-time tick on entityId (ActorControl 0x604): the aggregated one with statusId 0, a ground effect's with its status. | 1× bestätigt |
 | StandsOutside(uint, uint) | Whether the healing area statusId heals others and not entityId, who carries its status as the one who laid it. Before its first tick on anyone it is taken to reach him. | 1× bestätigt |
 | StillTicks(Tick, DateTime) | Halfway between the next tick being due and the one after it: measured, the next comes after 3.0 s and one left out shows as 6. | 1× bestätigt |
@@ -1402,14 +1402,14 @@ How often one enemy action hits the player in a row, spaced the way Liturgy of t
 | AddAbsorbed(uint, float) | What the player's barrier took of a hit of actionId that reached another member too, unmitigated like the rest of the series' damage, once it is known (A1281): without the barrier the party had taken it. | 1× bestätigt |
 | Announces(IBattleChara?, DateTime, float, out float) | An enemy cast announcing a learned series that is not running yet: it reaches the player and lands within the next GCD. Caller holds HitSeriesGate. | 1× bestätigt |
 | CallsForPartyHeal(out string) | Whether the series still to come calls for a party heal tool laid into it - Liturgy of the Bell, Macrocosmos, Panhaima, Seraphism (concept 08, "Die Menge der Serie"): with Keep the party heal tools out of a light hit series, only when the … | 1× bestätigt |
-| Close(uint, Series) | Stores a finished series - hits, longest gap and damage share - in the learned figures and traces it; one that was cut short only counts as an unclean reading. A single hit or a series without damage is dropped. | beschrieben |
+| Close(uint, Series) | Stores a finished series - hits, longest gap and damage share - in the learned figures and traces it; the damage is left out when it was taken out of sync, and one that was cut short only counts as an unclean reading. | beschrieben |
 | CloseEnded(DateTime, float) | Closes the series whose window has passed: their count, longest gap and damage are one clean reading each, an unclean one for a series cut short by death or the fight's end. A single counted hit or a series without damage is not stored. | beschrieben |
 | CutShort() | The player died or the fight ended: every series not over by its learned gap is cut short and confirms no figure. | 1× bestätigt |
 | DamageLeft(DateTime, float, out bool) | The damage the running and announced learned series still bring, summed, read under the mitigation standing now that lasts until each one is over; the actions summed and when a hold from each ends go to \_weighed. | 1× bestätigt |
 | Milliseconds(TimeSpan) | = (int)Math.Ceiling(gap.TotalMilliseconds) | abgeleitet |
 | Over(uint, Series, DateTime) | A732 (concept 08, "Wann eine Serie vorbei ist"): a series whose last counted hit lies further back than the longest gap ever measured for its action is over. Caller holds HitSeriesGate. | 1× bestätigt |
-| RecordHit(uint, bool, float, bool) | One hit of actionId on the player: part of its series when it dealt damage to him, swallowed by his barrier or not, and reached at least one other party member; counted when it came a second or more after the last counted one. | 1× bestätigt |
-| Rise(uint, Series) | A rise in the middle of a series - more hits, a longer gap or more damage than the figures say - raises the figures at once, as an unclean reading: it protects for the rest of this series, and only whole series confirm a figure or count … | 1× bestätigt |
+| RecordHit(uint, bool, float, bool, bool) | One hit of actionId on the player: part of its series when it dealt damage to him, swallowed by his barrier or not, and reached at least one other party member; counted when it came a second or more after the last counted one. | beschrieben |
+| Rise(uint, Series) | A rise in the middle of a series - more hits, a longer gap or more damage than the figures say - raises the figures at once, as an unclean reading: it protects for the rest of this series, and only whole series confirm a figure or count … | beschrieben |
 | Running(uint, Series, DateTime, float) | A series running: within the bell's duration and not over by its learned gap. Caller holds HitSeriesGate. | 1× bestätigt |
 | TriggersLeft() | The triggers a Liturgy of the Bell laid now would still collect from a learned series on the player - the most of them; 0 when none runs or is announced: a series running: for each action that hit him within the bell's duration, what it … | 1× bestätigt |
 | Update() | Once per frame, after the party list: closes the series whose window has passed, and judges every hold of the party heal tools against the party's level now - a fall under the area heal ability threshold before its series is over is a … | 1× bestätigt |
@@ -1423,9 +1423,13 @@ A hold of the party heal tools from a series called light (concept 08, "Die Meng
 
 ## HitSeries.Series
 
-A run of hits of one enemy action on the player that is still going on: start, counted hits, longest gap and total damage as an unmitigated share of his maximum HP. (beschrieben)
+A run of hits of one enemy action on the player that is still going on: start, counted hits, longest gap and total damage as an unmitigated share of his maximum HP. Learnable is that damage, or 0 when the hits were taken above the content's level or the attacker's. (beschrieben)
 
 [HitSeries.cs](../../RotationSolver/Engine/Helpers/HitSeries.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Learnable | = OutOfSync ? 0f : Share | abgeleitet |
 
 ## HookFault
 
@@ -2041,10 +2045,13 @@ What the raise protection (Transcendent, status 418) is worth right now: which a
 | FirstAfter(float, float, float) | Returns an announced hit on the player that lands after remaining seconds: the first such cast in the casters' order, else a BossModReborn raidwide, else its tankbuster, these two only within the window given. | beschrieben |
 | FirstCast(float, bool) | A cast of an enemy aimed at the player, or one whose shape reaches him, listed or not. | 1× bestätigt |
 | FirstCastWhere\`1(T, Func\<IBattleChara, ulong, float, T, bool\>) | The first enemy cast \`wanted\` takes - given the caster, the player's id and the seconds left - named for the trace. Over every caster of the enemy side, helpers and unlisted casts included (A750). | 1× bestätigt |
-| FirstDodgeableWithin(float) | The first announced hit within remaining seconds the player could only avoid by moving: a stack or hit series marker on him, or an enemy cast whose shape reaches him and that is not aimed at him. | 1× bestätigt |
+| FirstDodgeableWithin(float) | The first announced hit within remaining seconds the player could only avoid by moving: a stack or hit series marker on him, or an enemy cast whose shape reaches him and that is not aimed at him. | beschrieben |
 | FirstWithin(float) | The first announced hit that can land on the player within remaining seconds: a cast at him or reaching him that ends by then, a tankbuster or area marker on him - its moment is not known, so it counts as landing within -, or a … | beschrieben |
-| NoteHitOnPlayer(uint, float) | Notes that actionId hit the player for share of his maximum HP. The share is what the game reports, the part behind his barrier, so his HP alone tell whether he survived it (A1563). | 1× bestätigt |
+| NoteHitOnPlayer(uint, float) | Notes that actionId hit the player for share of his maximum HP. | beschrieben |
+| NoteMissOfPlayer(uint) | Notes that a landing of actionId missed the living player, when the action had hit him before. Taken back when it hits him within a global cooldown: then the two belong to one landing. | beschrieben |
+| OneLanding(DateTime, DateTime) | A landing in helpers' casts of their own, one per member, misses him with all but one: a hit and a miss within a global cooldown are one landing. | beschrieben |
 | RaidwideHitsPlayer | Unless the prediction names whom it hits and leaves him out (A273). | 1× bestätigt |
+| ReachesEvenIfHeMoves(uint) | = \_survived.ContainsKey(actionId) && (!\_missedSince.TryGetValue(actionId, out var missed) \|\| OneLanding(DateTime.UtcNow, missed)) | abgeleitet |
 | Remaining | Seconds the protection has left; zero when the player does not carry it. | 1× bestätigt |
 | TankbusterHitsPlayer | True when BossModReborn's predicted tankbuster counts as one on the player ( DataCenter.BMRTankbusterOnPlayerIn): when it names its targets, or, where it names nobody, when he is a tank or the party has no tank. | beschrieben |
 
@@ -2424,7 +2431,8 @@ Learns what each tankbuster does unmitigated - all hits of one cast on one tank 
 | LandedOnTanksAlone(Lumina.Excel.Sheets.Action, IBattleChara, HashSet\<ulong\>) | Whether this landing of a listed action hit tanks alone while another living, vulnerable party member stood in its reach, and no packet of the same action hit a non-tank within a global cooldown: it is then a tankbuster for the tank's … | beschrieben |
 | Later(FollowedCast, FollowedCast, DateTime) | Whether cast a ended its bar later before the hit than b; one whose bar has ended before one still running. | 1× bestätigt |
 | LatestCast(ulong, uint) | The newest instance of a caster's cast of an action. | 1× bestätigt |
-| LeastSeriesWindow | The least window a series stays open: the unhastened global cooldown by the sheet of a plain weaponskill, or the observer's own where it is longer. | 1× bestätigt |
+| LeastSeriesWindow | The least window a series stays open: the unhastened global cooldown by the sheet of a plain weaponskill, or the observer's own where it is longer. | beschrieben |
+| MarkTankSwap(Series) | One cast whose hits go to a second tank after they struck a first is split by a tank swap: each sum is only a part of what a tank takes without one, and the plan would hold back the rest of the defence for it. | beschrieben |
 | MaxHpRaise(IBattleChara, float) | By how much the target's maximum HP is raised (0.2 for +20 %) by statuses standing now and, with a horizon, still standing then - read from the effect texts of the actions that put them there ( DefensiveValue.MaxHp). Raises multiply. | 1× bestätigt |
 | MayCount(IBattleChara, ulong, Lumina.Excel.Sheets.Action, bool) | Whether a hit from source on targetId can count as a tankbuster: list or marker name it, a followed cast explains it, or a series is open on that target. | 1× bestätigt |
 | MeasuredCount | How many tankbusters are measured; with it a list made from them knows when it is out of date. | 1× bestätigt |

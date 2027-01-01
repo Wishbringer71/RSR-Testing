@@ -14,7 +14,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AboveContentLevel | Whether the player stands above the level the current content syncs to - an unrestricted party in older content. | 1× bestätigt |
+| AboveContentLevel | Whether the player stands above the level the current content syncs to - an unrestricted party in older content. | beschrieben |
 | ActionName(uint) | = $"{Service.GetSheet\<Action\>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?"} #{actionId}" | abgeleitet |
 | ActiveIpcOverrides | = State ? IpcOverrides : null | abgeleitet |
 | ActivePet | Returns the game's data on the player's summoned pet, or null when there is none. | beschrieben |
@@ -364,8 +364,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | OmenShape(Action) | A731 (concept 13, "Wen die Form erreicht"): the angle of a cone and the inner radius of a ring as the action's omen names them - "gl\_fan060\_1bf" a cone of 60 degrees, "gl\_sircle\_2010bf" a ring with the figures 20 and 10, as BossModReborn's … | 1× bestätigt |
 | OnlyAidsEnemy(uint) | What the game was seen to do with this action where it landed (concept 08, "Andere schädliche Wirkungen"): strengthen or heal an enemy and harm no member - an enemy's buff on itself, which has the shape of a party-wide cast. | 1× bestätigt |
 | Orbonne | = IsInTerritory(826) | abgeleitet |
-| OutOfContentSync | Whether a reading taken now lies outside the content's sync - above its level, or in an unrestricted party - and is therefore stored by no learned size (A452, A466). | 1× bestätigt |
-| OutOfContentSyncReason | Why OutOfContentSync holds, in the words of the trace. | 1× bestätigt |
+| OutOfSyncReason(IBattleChara?) | Why what attacker's hit takes now is stored by no learned size, in the words of the trace: the player stands above the level the content syncs to, in the open world - which names none - above the attacker's own, or in an unrestricted … | beschrieben |
 | PackForAreaAttacks | True when enough fighting enemies stand together for one of the player's enabled and learned area GCDs: as many as it asks for, within its radius around one of them in job range. Always false unless area actions are set to Full. | beschrieben |
 | PackTimeToKill | Concept 03, "Das Ende der Gruppe" (A591): the time until the last hostile in combat falls - their HP over their common fall per second from the health history, as if the damage went on to the others after each fall. | 1× bestätigt |
 | PackTimeToKillCorrected | Concept 03, "Die korrigierte Restzeit der Gruppe" (A1228): PackTimeToKill with each hostile's fall multiplied by how far its own forecast has been off ( ObjectHelper.GetTtkBias, 1 where none is measured). | 1× bestätigt |

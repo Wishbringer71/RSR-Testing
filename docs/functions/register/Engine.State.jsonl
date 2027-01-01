@@ -1,5 +1,5 @@
 {"k":"DataCenter","c":"2f0ad32c66ec","t":"b453541e51f6","x":"Holds the plugin's shared combat state, read and written everywhere: party, alliance and enemy lists, interrupt, provoke, raise and dispel targets, command queue and special commands, on/off and manual state, combat times, combo, average time to kill, and in its other files the predictions and defence signs.","why":"The text describes one member of another part file (signs for the movement lock); the type is the whole shared state, RotationSolver/Engine/State/DataCenter.cs:24-673","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
-{"k":"DataCenter.AboveContentLevel","c":"97a9290f1108","t":"281416ebfb8e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.AboveContentLevel","c":"97a9290f1108","t":"6bf1c5489eb4","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
 {"k":"DataCenter.ActionName(uint)","c":"67d3bd4374cb","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.ActiveIpcOverrides","c":"449c6b1c8ed3","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.ActivePet","c":"6bbc40a2eecf","x":"Returns the game's data on the player's summoned pet, or null when there is none.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
@@ -359,8 +359,7 @@
 {"k":"DataCenter.OmenShape(Action)","c":"1ba639d7aed4","t":"cbb22f61b749","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.OnlyAidsEnemy(uint)","c":"8a54c9dba983","t":"3b402866fada","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.Orbonne","c":"07a2e4daf355","s":"2026-12-31T18:00Z"}
-{"k":"DataCenter.OutOfContentSync","c":"1bd2c670bc23","t":"d4b3f048b77c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.OutOfContentSyncReason","c":"325ac3574701","t":"7418d7bd8246","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.OutOfSyncReason(IBattleChara?)","c":"e9cbe8ce1e89","t":"2f9e21fc5dc1","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
 {"k":"DataCenter.PackForAreaAttacks","c":"22be09bdc4de","t":"e350b2433453","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DataCenter.PackTimeToKill","c":"a6004cc601d8","t":"1c38229905de","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.PackTimeToKillCorrected","c":"6987aad2f36d","t":"2cd858d39b02","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
