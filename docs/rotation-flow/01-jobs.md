@@ -1675,7 +1675,7 @@ Die Zündregel von Searing Light samt ihrer Abhängigkeit von der Gruppenzusamme
 
 ```
 ├ 1  Setup      Summon Carbuncle
-├ 2  Burst      Bahamut / Solar Bahamut / Dreadwyrm (4 Varianten nach Level+Burst)
+├ 2  Burst      Bahamut / Solar Bahamut / Dreadwyrm (je nach Stufe, auch ohne Burst)
 ├ 3  Primal     Slipstream / Crimson Cyclone / Crimson Strike
 ├ 4  Ressource  Gemshine / Precious Brilliance
 ├ 5  Phase      Bahamut/Phoenix/Solar-Zustand

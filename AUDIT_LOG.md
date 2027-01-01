@@ -46663,6 +46663,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt, weil der Befehl „sofort“ meint – Spontaneität ist sofort, der Hartwirk nicht; (2) Option falsch, weil Spontaneität ausgeschaltet sein kann – `SwiftcastBeforeGcd` liest „Raise with Swiftcast or Dualcast“; (3) nichts ändert sich – bei laufendem GCD.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Der Befehl ist ein Einzelfall, den die Spur nicht kennzeichnet.
 
+### A1792 · Beschwörer: Mit ausgeschaltetem Burst eröffnet keine Primalbeschwörung vor Solar Bahamut (01.01.2027)
+
+- *Anlass:* Nebenbefund K12-N3. Konzept 12, S10: Der Burst-Schalter hält Searing Light zurück, „die Beschwörungen laufen weiter“. `SummonBahamutPvE.CanUse` kennt auch keine Burst-Bedingung und drückt, was das Spiel daraus macht, also auch Solar Bahamut.
+- *Wirkung im Kampf:* Mit dem Burst aus und Solar Bahamut als nächster Demi galt die Eröffnung mit dem Füller nicht: Eine Primalbeschwörung schickte Karfunkel weg, und die Demi kam 6 bis 8 s später, mit ihr jede folgende.
+- *Behebung:* `DemiWaitsForCombat` und der Zweig für Solar Bahamut lesen den Schalter nicht mehr. Der Zweig war nur dort noch wirksam, wo Summon Bahamut in der Aktionsliste abgeschaltet ist.
+- *Falsifikation:* (1) kein Defekt, weil der Schalter Solar Bahamut zurückhalten soll – S10 sagt das Gegenteil, und die Demi ging ohnehin; (2) Option falsch, weil der Buff dann nicht in Solar Bahamut fällt – bei ausgeschaltetem Burst fällt er nie; (3) nichts ändert sich – mit dem Burst an, seiner üblichen Stellung.
+- *Prüfgrad:* Code, Compile; wie der Client die Aktion ersetzt, nicht beobachtet. Keine Vorhersage: Die Stellung des Schalters steht nicht in der Spur.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

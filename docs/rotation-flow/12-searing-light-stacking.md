@@ -179,7 +179,7 @@ hinter ihm, weil er im Angriffszweig zuerst gefragt wird.
 - *Der Kampf hat noch nicht begonnen.* RSR beschwört eine Demi erst im Kampf. Eine Primal ging davor als erster Schlag
   hinaus und hielt die bereite Demi 6 bis 8 s auf (viermal in diesen Mitschnitten). Steht Karfunkel und ist die Demi zum
   nächsten GCD bereit, eröffnet der Füller – Ruin IV mit Rand
-  des Ruins, sonst Ruin III oder Tri-disaster –, und die Demi folgt (`DemiWaitsForCombat`). In Bewegung, wo kein Füller
+  des Ruins, sonst Ruin III oder Tri-disaster –, und die Demi folgt (`DemiWaitsForCombat`), auch Solar Bahamut bei ausgeschaltetem Burst (A1792): Der Schalter hält Searing Light zurück, keine Beschwörung (S10). In Bewegung, wo kein Füller
   geht, schlägt weiter die Primal zuerst zu. *Bilanz:* Die erste Demi kommt rund 5 s früher und mit ihr jede weitere;
   der Preis ist der stärkere erste Treffer der Primal (800 gegen 400 Potenz), deren Phase nach der Demi wiederkommt.
 - *Die Gegner fallen vorher.* Searing Light trägt wie die übrigen Gruppen-Schadensbuffs eine Restzeit-Schwelle von 10 s

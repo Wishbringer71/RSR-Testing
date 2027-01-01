@@ -84,7 +84,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Magical.RedMage.RedMageRotation](Rotations.Magical.RedMage.RedMageRotation.md) | Typ aus Rotations.Magical.RedMage | 101 | 1 | 6 | 8 | 0 | 86 |
 | [Rotations.Magical.Summoner](Rotations.Magical.Summoner.md) | Basisklasse des Jobs Summoner mit seinen Aktionen und die Rotationen für ihn. | 12 | 0 | 2 | 2 | 3 | 5 |
 | [Rotations.Magical.Summoner.ChurinSMN](Rotations.Magical.Summoner.ChurinSMN.md) | Typ aus Rotations.Magical.Summoner | 60 | 0 | 3 | 38 | 7 | 12 |
-| [Rotations.Magical.Summoner.SMN_Reborn](Rotations.Magical.Summoner.SMN_Reborn.md) | Typ aus Rotations.Magical.Summoner | 60 | 2 | 27 | 15 | 12 | 4 |
+| [Rotations.Magical.Summoner.SMN_Reborn](Rotations.Magical.Summoner.SMN_Reborn.md) | Typ aus Rotations.Magical.Summoner | 60 | 2 | 26 | 16 | 12 | 4 |
 | [Rotations.Magical.Summoner.SummonerRotation](Rotations.Magical.Summoner.SummonerRotation.md) | Typ aus Rotations.Magical.Summoner | 163 | 0 | 12 | 6 | 0 | 145 |
 | [Rotations.Melee.Dragoon](Rotations.Melee.Dragoon.md) | Basisklasse des Jobs Dragoon mit seinen Aktionen und die Rotationen für ihn. | 15 | 0 | 1 | 0 | 11 | 3 |
 | [Rotations.Melee.Dragoon.DragoonRotation](Rotations.Melee.Dragoon.DragoonRotation.md) | Typ aus Rotations.Melee.Dragoon | 65 | 0 | 3 | 2 | 0 | 60 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 49 | 178 | 0 | 21 |
-| Zusammen | | 11393 | 189 | 3080 | 4083 | 412 | 3629 |
+| Zusammen | | 11393 | 189 | 3079 | 4084 | 412 | 3629 |

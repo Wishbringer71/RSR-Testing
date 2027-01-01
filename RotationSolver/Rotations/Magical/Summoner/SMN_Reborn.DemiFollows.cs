@@ -15,15 +15,15 @@ public sealed partial class SMN_Reborn
 
 	/// <summary>
 	/// Whether the next big summon only waits for the fight to begin. Then a filler opens it: a primal would send Carbuncle
-	/// away and hold the summon back for 6 to 8 s.
+	/// away and hold the summon back for 6 to 8 s. Whatever the burst setting: it holds Searing Light, no summon (A1792).
 	/// </summary>
-	private bool DemiWaitsForCombat => !InCombat && SummonBahamutPvE.IsEnabled && (IsBurst || !NextBigSummonIsBurst)
+	private bool DemiWaitsForCombat => !InCombat && SummonBahamutPvE.IsEnabled
 		&& SummonBahamutPvE.Info.EnoughLevelAndQuest() && CarbuncleStands
 		&& SummonBahamutPvE.Cooldown.ReadyWithin(WeaponRemain);
 
 	/// <summary>
-	/// Gives Summon Carbuncle, then the big summon: Summon Bahamut, below its level Dreadwyrm Trance, then with the
-	/// burst on Summon Solar Bahamut. Both summons wait while Radiant Aegis is due first, and the wait is noted for the
+	/// Gives Summon Carbuncle, then the big summon: Summon Bahamut, below its level Dreadwyrm Trance, then
+	/// Summon Solar Bahamut. Both summons wait while Radiant Aegis is due first, and the wait is noted for the
 	/// display; Dreadwyrm Trance does not wait.
 	/// </summary>
 	private bool UseSummonsAndTrances(out IAction? act)
@@ -49,7 +49,7 @@ public sealed partial class SMN_Reborn
 			return true;
 		}
 
-		if (!aegisFirst && IsBurst && SummonSolarBahamutPvE.CanUse(out act))
+		if (!aegisFirst && SummonSolarBahamutPvE.CanUse(out act))
 		{
 			return true;
 		}

@@ -304,13 +304,13 @@
   "functions": {
    "SMN_Reborn.GeneralGCD(out IAction?)": "c7264a3cc11d",
    "SMN_Reborn.AttackAbility(IAction, out IAction?)": "b71cc46142a7",
-   "SMN_Reborn.UseSummonsAndTrances(out IAction?)": "c0d75b71ad2e",
+   "SMN_Reborn.UseSummonsAndTrances(out IAction?)": "3fa732047dd2",
    "SMN_Reborn.UsePrimalFollowUps(out IAction?)": "c33b4c6a6b83",
    "SMN_Reborn.SummonPrimals(out IAction?)": "f63cff461240",
    "SMN_Reborn.UseFillers(out IAction?)": "58edd865713c"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code at level 100 on one target: demi, primals, follow-ups. Outside the model: holding Searing Light over a downtime (burst_downtime_model) and potions."
+  "compared": "2027-01-01",
+  "found": "A1792: only the burst switch left the branch of Summon Solar Bahamut; the model computes the order within a phase and knows no burst switch."
  },
  "stun_coverage": {
   "functions": {

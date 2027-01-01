@@ -79,7 +79,7 @@
 {"k":"SMN_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"d63c47e559fd","s":"2026-12-31T20:24Z"}
 {"k":"SMN_Reborn.DemiComesNext","c":"7b4798a11ab7","t":"fcd4320626d0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.DemiStands","c":"7989bb688b32","t":"852b2734ef57","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"SMN_Reborn.DemiWaitsForCombat","c":"becfc5d5dac2","t":"1b681bfd7af8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SMN_Reborn.DemiWaitsForCombat","c":"4f6bacb396dd","t":"fb2eed470338","w":"session-1792","s":"2027-01-01T08:31Z","v":[]}
 {"k":"SMN_Reborn.DisplayRotationStatus()","c":"f3dc4e02a1b4","t":"587828fd9803","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.EmergencyAbility(IAction, out IAction?)","c":"01f44594cd1e","s":"2026-12-31T20:24Z"}
 {"k":"SMN_Reborn.EnergyDrainBetweenDemis(bool, bool, out IAction?)","c":"1d6005886d2c","t":"a322022f3d5f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
@@ -128,7 +128,7 @@
 {"k":"SMN_Reborn.UpdateInfo()","c":"f3438893811a","t":"fc0135d62406","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SMN_Reborn.UseFillers(out IAction?)","c":"58edd865713c","x":"Gives the filler GCD: Ruin IV once no primal or demi is left out and no attunement remains, then the area spells, then the single-target ones, each with the demi versions first and the plain Ruin or Outburst of the level last.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"SMN_Reborn.UsePrimalFollowUps(out IAction?)","c":"c33b4c6a6b83","x":"Gives the GCDs a primal leaves behind: Slipstream, Crimson Cyclone when standing and close enough or allowed by option, Crimson Strike, then the attunement spells, area before single. The attunement spells go before Slipstream when it would land after Searing Light ends. Then Aethercharge below Dreadwyrm Trance, and Ruin IV when Ruby Rite could not go.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
-{"k":"SMN_Reborn.UseSummonsAndTrances(out IAction?)","c":"c0d75b71ad2e","t":"d987e4ac9c87","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"SMN_Reborn.UseSummonsAndTrances(out IAction?)","c":"3fa732047dd2","t":"5fa1e5ff9e35","w":"session-1792","s":"2027-01-01T08:31Z","v":[]}
 {"k":"SummonerRotation","c":"de5c6c9cd5b5","x":"Base of the Summoner rotations: exposes the job gauge, summon and attunement timers and own statuses, names Resurrection as the raise, keeps the Searing Light phase record, and sets the use conditions of the Summoner actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SummonerRotation.AetherFlags","c":"31982b124db4","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.AetherflowStacks","c":"fdd96fcd3241","s":"2026-12-31T18:00Z"}

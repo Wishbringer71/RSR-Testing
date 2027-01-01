@@ -25,7 +25,7 @@ Defines the Reborn PvE rotation of the Summoner: its options, countdown, abiliti
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: RadiantAegisPvE, UseAddle(), base.DefenseSingleAbility(). | Auszug |
 | DemiComesNext | The next GCD can bring a big summon: ready by then, switched on, and Carbuncle stands, which Dreadwyrm Trance alone does not need. | 1× bestätigt |
 | DemiStands | A big summon stands: Solar Bahamut, Bahamut or Phoenix, below their levels Dreadwyrm Trance. | 1× bestätigt |
-| DemiWaitsForCombat | Whether the next big summon only waits for the fight to begin. Then a filler opens it: a primal would send Carbuncle away and hold the summon back for 6 to 8 s. | 1× bestätigt |
+| DemiWaitsForCombat | Whether the next big summon only waits for the fight to begin. Then a filler opens it: a primal would send Carbuncle away and hold the summon back for 6 to 8 s. Whatever the burst setting: it holds Searing Light, no summon (A1792). | beschrieben |
 | DisplayRotationStatus() | What the Searing Light rules decide from, and what they cost, to be read during a fight - not for anybody to evaluate afterwards. | 1× bestätigt |
 | EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. Asks in this order, each under conditions of its own: SwiftcastPvE, base.EmergencyAbility(). | Auszug |
 | EnergyDrainBetweenDemis(bool, bool, out IAction?) | Concept 01, SMN, "Energy Drain auch zwischen zwei Demis" (A1576): Energy Drain, or Energy Siphon before a pack, that comes back while no demi stands goes at once, unless the next demi is due within a GCD. | 1× bestätigt |
@@ -72,4 +72,4 @@ Defines the Reborn PvE rotation of the Summoner: its options, countdown, abiliti
 | UpdateInfo() | Runs the base's update and then writes the player's own uses of Searing Light to the trace. | beschrieben |
 | UseFillers(out IAction?) | Gives the filler GCD: Ruin IV once no primal or demi is left out and no attunement remains, then the area spells, then the single-target ones, each with the demi versions first and the plain Ruin or Outburst of the level last. | beschrieben |
 | UsePrimalFollowUps(out IAction?) | Gives the GCDs a primal leaves behind: Slipstream, Crimson Cyclone when standing and close enough or allowed by option, Crimson Strike, then the attunement spells, area before single. | beschrieben |
-| UseSummonsAndTrances(out IAction?) | Gives Summon Carbuncle, then the big summon: Summon Bahamut, below its level Dreadwyrm Trance, then with the burst on Summon Solar Bahamut. | beschrieben |
+| UseSummonsAndTrances(out IAction?) | Gives Summon Carbuncle, then the big summon: Summon Bahamut, below its level Dreadwyrm Trance, then Summon Solar Bahamut. | beschrieben |
