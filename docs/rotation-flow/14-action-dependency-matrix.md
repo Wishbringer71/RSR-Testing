@@ -577,12 +577,16 @@ Kampf ungenutzt, solange der Spieler sie nicht selbst drückt: Mit abgeschaltete
 und Dragonfire Dive, und mit einzeln abgeschalteten Aktionen fehlten Blasting Zone, Circle of Scorn, Expiacion,
 Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine angekündigte Pause länger als einen GCD zurückhält
 (Konzept 03, „K1 – Pausen: Grundlagen“, *Was mitwartet*, A1673).
-- *Drückt der Spieler sie selbst, wartet die andere auf ihn:* Hat er die abgewählte Aktion in diesem Kampf schon gewirkt – ihre
-  Abklingzeit lief an, ohne dass RSR sie drückte –, setzt er seinen Burst selbst, und die abhängige Aktion hält wie bei eingeschaltetem Schalter
-  bis zu seinem Druck, solange das Warten keinen Einsatz kostet (`HoldCostsUse`). So findet der Paladin mit eigenem Fight or Flight Imperator und
-  die Confiteor-Kette bereit, der Ninja Dream Within a Dream und Ten Chi Jin in seinem Kunai's Bane. Vor seinem ersten Druck im Kampf ist
-  nicht zu erkennen, ob er kommt; bis dahin gilt die Aktion als erledigt. *Preis:* Drückt er sie einmal und dann nie wieder, wartet die
-  Abhängige je Zyklus bis zur Grenze von `HoldCostsUse`, ohne einen Einsatz zu verlieren.
+- *Drückt der Spieler seinen Burst selbst, wartet die andere auf ihn* (A1735): Hat er eine Aktion, die zum Burst gehört und die RSR nicht drückt, in diesem Kampf schon
+  gewirkt, setzt er seinen Burst selbst. Bis zu ihrer Wiederkehr hält die abhängige Aktion wie bei eingeschaltetem Schalter, danach so lange, wie er in diesem Kampf beim
+  schnellsten Mal von der Bereitschaft bis zum Druck brauchte, mindestens einen GCD. Lässt er sie länger liegen, gilt sie als erledigt, bis er sie wieder drückt. So findet
+  der Paladin mit eigenem Fight or Flight Imperator und die Confiteor-Kette bereit, der Ninja Shadow Walker, Dream Within a Dream und Ten Chi Jin für seinen Kunai's Bane. Vor seinem
+  ersten Druck im Kampf ist nicht zu erkennen, ob er kommt; bis dahin gilt die Aktion als erledigt.
+  *Warum die kürzeste Wartezeit:* Warten lohnt nur kurz. Eine Aktion mit 30 s Wiederholzeit verliert je Sekunde 1/30 Einsatz und gewinnt im Fenster höchstens den Anteil des
+  Buffs, bei 25 % also nach 7,5 s nichts mehr. Die letzte oder die mittlere Wartezeit ließe sie nach einer Pause von ihm minutenlang liegen. *Warum nicht „solange es keinen
+  Einsatz kostet“ (`HoldCostsUse`):* Diese Frage rechnet bis zum Fall des letzten Gegners; bei mehreren Gegnern oder ohne Schätzung antwortet sie immer „kostet nichts“, und die Aktion
+  läge den Rest des Kampfs. *Nur für Partner des Bursts:* Eine Heilung wartet nie auf einen Druck von Hand. *Preis:* Drückt er einmal später als beim schnellsten Mal, findet er in diesem Fenster
+  die abhängige Aktion verbraucht, wie ohne die Regel.
 - *Gilt für:* Barde (Sidewinder auf Battle Voice, Radiant Finale, Raging Strikes; Blast Arrow auf Barrage), Dragoon (Jump
   auf Lance Charge, High Jump auf Geirskogul, Dragonfire Dive auf Battle Litany), Revolverklinge (Danger Zone und Blasting Zone auf No Mercy
   und Bloodfest, Bow Shock auf Sonic Break; dazu der Webplatz vor Gnashing Fang, den Abwehr, Heilung und die übrigen
@@ -631,11 +635,12 @@ Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine 
   Buff, der ihren ganzen Schaden in ein Fenster zieht; Ikishoten, Senei und Phlegma gehen auf Abklingzeit.
 - *Gilt nicht für* Regeln, die einen Buff für sich verlangen, statt auf ihn zu warten: Dort ist ohne den Buff keine Aktion
   verloren, sie geht später auf anderem Weg (Barrage unter Raging Strikes, die Tinktur im Burst).
-- *Was einen gehaltenen Buff nur vorbereitet, geht ohne ihn weiter* (A1557): Mit ausgeschaltetem Burst oder ohne einen Weg zu Shadow Walker
+- *Was einen gehaltenen Buff nur vorbereitet, geht ohne ihn weiter* (A1557), bis der Spieler ihn in diesem Kampf selbst drückt: Mit ausgeschaltetem Burst oder ohne einen Weg zu Shadow Walker
   (Suiton und Huton abgewählt oder unter Stufe 45) rechnet der Ninja mit keinem Fenster: kein Suiton dafür, keine gesparten Mudra-Ladungen, kein
   wartendes Kassatsu; Assassinate, Dream Within a Dream und Ten Chi Jin gehen auf Abklingzeit. Der Mönch setzt Perfect Balance nach jeder
   Opo-opo-Waffenfertigkeit. Meisui bleibt liegen, solange Kunai's Bane bereitsteht: Es löschte Shadow Walker, das der Spieler für seinen eigenen
-  Burst gelegt hat. *Preis:* Dieses Suiton legt er selbst; es liefe sonst alle 20 s ab und kostete jedes Mal ein stärkeres Ninjutsu.
+  Burst gelegt hat. *Preis:* Das erste Suiton des Kampfs legt er selbst; es liefe sonst alle 20 s ab und kostete jedes Mal ein stärkeres Ninjutsu. Ab seinem ersten eigenen Kunai's Bane
+  legt RSR es vor der Wiederkehr.
 - *Preis:* Wer den Burst selbst drückt, findet die abhängigen Aktionen in seinem ersten Fenster des Kampfs verbraucht. Das kostet den Anteil des
   Buffs an je einem Einsatz; ohne die Regel fehlt jeder Einsatz.
 - *Optionen:* (0) Nullvariante: ab Werk unauffällig, weil Burst und Aktionen an sind; mit eigener Steuerung ein stiller

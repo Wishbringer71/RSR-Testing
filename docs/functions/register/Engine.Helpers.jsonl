@@ -1408,6 +1408,10 @@
 {"k":"ObjectHelper.TryHealSingleThreshold(IBattleChara, float, out float)","c":"828bdaadb495","t":"1104a8c09461","w":"reader-06-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"ObjectHelper.TryIsMatch(string, string)","c":"e3b70a87427d","x":"True when the input matches the regex pattern; false for an invalid pattern or when matching takes too long.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ObjectHelper.TrySnapToGround(Vector3, out Vector3, float, float)","c":"557cbc996676","x":"Finds the ground from a little above to a few yalms below the position and writes it to ground, which stays the input when none is found. True only when ground was found and the game does not mark that floor as disabled.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OwnBurstPresses","c":"a279d325dbeb","t":"9aadc7a7e312","w":"session-1735","s":"2027-01-01T02:31Z","v":[]}
+{"k":"OwnBurstPresses.Expected(IBaseAction)","c":"5165dc0796f0","t":"83ee8f3fa46f","w":"session-1735","s":"2027-01-01T02:31Z","v":[]}
+{"k":"OwnBurstPresses.FightStart()","c":"e62157ff25f1","t":"55ddbbd0f756","w":"session-1735","s":"2027-01-01T02:31Z","v":[]}
+{"k":"OwnBurstPresses.Note(uint)","c":"7a35afdb2b8e","t":"e5aea6e3483e","w":"session-1735","s":"2027-01-01T02:31Z","v":[]}
 {"k":"OwnHitWatch","c":"2af6677d6efa","t":"aa8ff5400fc6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.DamagePerPotency","c":"80739e9fe8b8","t":"bb55985c2e0d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.EndFight()","c":"bff42eec0657","t":"00bca7c86dc9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}

@@ -968,6 +968,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [MCH\_Reborn.AttackAbility(IAction, out IAction?)](Rotations.Ranged.Machinist.md#mch_reborn)
 - [NIN\_Reborn.TrickComes](Rotations.Melee.Ninja.NIN_Reborn.md#nin_reborn)
 - [NIN\_Reborn.TrickWaits](Rotations.Melee.Ninja.NIN_Reborn.md#nin_reborn)
+- [OwnBurstPresses](Engine.Helpers.md#ownburstpresses)
 - [RPR\_Reborn.GeneralGCD(out IAction?)](Rotations.Melee.Reaper.md#rpr_reborn)
 - [SMN\_Reborn.AttackAbility(IAction, out IAction?)](Rotations.Magical.Summoner.SMN_Reborn.md#smn_reborn)
 - [SMN\_Reborn.UsePrimalFollowUps(out IAction?)](Rotations.Magical.Summoner.SMN_Reborn.md#smn_reborn)

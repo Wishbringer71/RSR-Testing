@@ -2104,6 +2104,9 @@ off.
 - **No ability waits for one RSR never presses.** With "Burst automatically" off, or an action switched off,
   Sidewinder, Blast Arrow, Jump, High Jump, Dragonfire Dive, Blasting Zone, Bow Shock, Circle of Scorn, Expiacion,
   Senei and Guren still go.
+- **Your own burst is waited for.** With "Burst automatically" off, or a buff switched off, the abilities behind it keep
+  for it again once you have pressed it yourself in this fight: until it is back, and then for as long as you took at
+  your quickest, a GCD at least. From your first own Kunai's Bane on, the Suiton before it is laid as well.
 - **"Burst automatically" off holds every job's burst,** No Mercy, Fight or Flight, Inner Release, Berserk and
   Presence of Mind included.
 - **The Ghimlyt Dark:** "Colossus Rubricatus logic" recognises the right enemy, so it takes effect.

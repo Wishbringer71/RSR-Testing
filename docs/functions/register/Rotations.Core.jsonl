@@ -437,7 +437,7 @@
 {"k":"CustomRotation.Potions.ShouldUsePotion(CustomRotation, out IAction?, bool)","c":"bc657fce927a","t":"9cda1043e364","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PressForTankbuster(IBaseAction, TankbusterPlan, float, string, out IAction?, bool, bool)","c":"405e14c42db3","t":"784de26bd7c8","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"CustomRotation.PressSlots(float, float)","c":"085a06c12025","t":"ccb48dfb310d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.Presses(IBaseAction, bool)","c":"80f6bbd878b1","t":"8cc771102037","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.Presses(IBaseAction, bool)","c":"d523ec4ea345","t":"12d0d982a55f","w":"session-1735","s":"2027-01-01T02:31Z","v":[]}
 {"k":"CustomRotation.ProcessFrame()","c":"87afd0984954","x":"Runs the rotation's per-frame update and that of the active duty rotation, without tracing. Does nothing while the rotation is disabled; an exception is logged once.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.ProtectiveAbility(IAction, out IAction?)","c":"e01b827679b9","t":"6dfcbb0a4191","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.ProvokeAbility(IAction, out IAction?)","c":"8d29637fa6f2","t":"f3d386c9d804","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
@@ -609,7 +609,7 @@
 {"k":"CustomRotation.Value(PlanCandidate, float)","c":"7a4cbd05e1a3","t":"f821b6d7c3ee","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.WaitingForActionUpdate","c":"e56ad6c73c68","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.WaitsBehindDefence(IAction?)","c":"9e4e551fcc92","t":"e354b09c99d8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.WaitsFor(IBaseAction, bool, float)","c":"328317d36db0","t":"85baa7f6a314","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.WaitsFor(IBaseAction, bool, float)","c":"328317d36db0","t":"911949376256","w":"session-1735","s":"2027-01-01T02:31Z","v":[]}
 {"k":"CustomRotation.WeaponElapsed","c":"07a2c639e78d","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.WeaponRemain","c":"b754bca43531","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.WeaponTotal","c":"1c11068eb44b","s":"2026-12-31T18:00Z"}

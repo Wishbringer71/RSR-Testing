@@ -426,7 +426,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | PlanCoversEveryHit(TankbusterPlan) | Whether the plan's tankbuster is the only one known to be coming at the player: no other cast at him, measured or not, and no BossModReborn tankbuster predicted before it. | beschrieben |
 | Player | This is the player. | 1× bestätigt |
 | PlayerRegenerates() | Whether a Rehabilitation runs on the player - the regeneration of a content potion, any of the status rows of that name, read from the English sheet so the client language does not matter (A613). | 1× bestätigt |
-| Presses(IBaseAction, bool) | Whether RSR presses action at all: learned, switched on, and where it belongs to the burst, the burst on. What only prepares it, or keeps clear of it, asks this (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1540). | 1× bestätigt |
+| Presses(IBaseAction, bool) | Whether RSR presses action at all: learned, switched on, and where it belongs to the burst, the burst on, or the player presses his burst himself ( OwnBurstPresses.Expected, A1735). | beschrieben |
 | PressForTankbuster(IBaseAction, TankbusterPlan, float, string, out IAction?, bool, bool) | Presses one action of the tankbuster plan on the player once the hit is near enough for its duration to cover it, last charge and running status allowed. | beschrieben |
 | PressSlots(float, float) | How many presses fit before the deadline: the first once what holds them back now ends, each next one after the spacing a press keeps (measured). Before the first measurement the plan does not count them (int.MaxValue). | 1× bestätigt |
 | ProcessFrame() | Runs the rotation's per-frame update and that of the active duty rotation, without tracing. Does nothing while the rotation is disabled; an exception is logged once. | beschrieben |
@@ -591,7 +591,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | Value(PlanCandidate, float) | What a member takes off the hit by itself: its share of the predicted hit, and its barrier. | 1× bestätigt |
 | WaitingForActionUpdate | = false | abgeleitet |
 | WaitsBehindDefence(IAction?) | Whether act, chosen by an automatic heal path, heals only over time and waits a weave for the open defence: the mitigation has a deadline, the heal over time has none (concept 08, "Heilung vor dem angekündigten Treffer", A1687). | 1× bestätigt |
-| WaitsFor(IBaseAction, bool, float) | Whether an action held back until partner has gone still has to wait. | 1× bestätigt |
+| WaitsFor(IBaseAction, bool, float) | Whether an action held back until partner has gone still has to wait. | beschrieben |
 | WeaponElapsed | = DataCenter.DefaultGCDElapsed | abgeleitet |
 | WeaponRemain | = DataCenter.DefaultGCDRemain | abgeleitet |
 | WeaponTotal | = DataCenter.DefaultGCDTotal | abgeleitet |

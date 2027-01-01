@@ -573,6 +573,7 @@
 | CustomRotation.OutputTally | Adds up the damage output in percent of the hostiles in the surveyed radius, 100 for an enemy that is not weakened. | [Rotations.Core](Rotations.Core.md#customrotationoutputtally) |
 | OverlayWindow | Invisible full-screen window without inputs that paints the hotbar highlights of the teaching mode over the game. | [UI.Windows](UI.Windows.md#overlaywindow) |
 | ConfigStore.OverrideState | Holds the temporary overrides on one setting in the order they were set, the last one in effect, and the user's own value to return to (null for a per-job … | [Configuration.Settings](Configuration.Settings.md#configstoreoverridestate) |
+| OwnBurstPresses | Concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt" (A1735): when the player's own actions took effect in this fight, to tell a burst action … | [Engine.Helpers](Engine.Helpers.md#ownburstpresses) |
 | OwnHitWatch | What the player's own hits show: the damage one point of potency deals, and - for spells whose effect text says they do nothing to an enemy of higher level … | [Engine.Helpers](Engine.Helpers.md#ownhitwatch) |
 | OwnSpeed | The player's own speed, determined instead of assumed (concept 03, "Die eigene Geschwindigkeit", A872): a method to measure what a GCD takes, where seconds … | [Engine.Helpers](Engine.Helpers.md#ownspeed) |
 | OwnWindows | The own damage buffs that open a window ( ActionBasicInfo.IsOwnDamageWindow) of the running rotation, for the questions about the time beyond the next GCD … | [Engine.Helpers](Engine.Helpers.md#ownwindows) |

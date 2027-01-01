@@ -1829,6 +1829,18 @@ One of None = 0, Front = 1, Back = 2, Left = 4, Right = 8. (abgeleitet)
 
 [ObjectHelper.Universal.cs](../../RotationSolver/Engine/Helpers/ObjectHelper.Universal.cs)
 
+## OwnBurstPresses
+
+Concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt" (A1735): when the player's own actions took effect in this fight, to tell a burst action RSR leaves alone but the player presses himself. (beschrieben)
+
+[OwnBurstPresses.cs](../../RotationSolver/Engine/Helpers/OwnBurstPresses.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Expected(IBaseAction) | Whether the player can be expected to press action: he did in this fight, and it has not stood ready for longer than he left it at his quickest, a GCD at least. Waiting pays only for seconds, so his quickest press counts, not his last. | beschrieben |
+| FightStart() | A GCD before the fight: a burst action pressed on the pull takes effect as the fight begins. | beschrieben |
+| Note(uint) | Notes an action of the player's that took effect, and drops what he used before this fight. | beschrieben |
+
 ## OwnHitWatch
 
 What the player's own hits show: the damage one point of potency deals, and - for spells whose effect text says they do nothing to an enemy of higher level, and for the states the player's spells put on - which enemy kinds they do nothing to (concept 01, "Blaumagier", "Wert statt Reihenfolge", A507). Damage per potency: a rule that weighs a fixed amount (1000 Needles' 1,000 points) or a share of an enemy's health (Launcher) against a filler spell needs the filler's damage in points, and that depends on level, gear, level sync, party buffs and Basic Instinct. Measured, it follows all of them. Counted are spells whose effect text states exactly one potency and no condition, on their main target - the first enemy, which takes the full potency. The figure is the sum of damage over the sum of potency since the level or the area last changed; critical and direct hits and the buffs a filler would fall under are in it, which is what the comparison needs. Immunity: an enemy kind (its base id) that a spell of the fixed-or-lethal class hit without damage, without a status and without a miss does nothing to that class; a miss is the spell's low chance and says nothing. A state the game reports as fully resisted (effect types 52 and 55) is resisted by the kind. Both are kept for the session: the learned tables on disk carry revisions and quarantine (concept 13), and an error here costs one spell per kind and session. Recognition only: no option and no threshold. The readers decide what a figure is worth. (1× bestätigt)

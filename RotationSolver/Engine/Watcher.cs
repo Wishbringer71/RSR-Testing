@@ -720,6 +720,7 @@ public static partial class Watcher
 			var tar = set.Target;
 
 			DataCenter.AddActionRec(action!.Value);
+			OwnBurstPresses.Note(action.Value.RowId);
 			TankbusterForecast.RecordOwnAction(action.Value.RowId, tar?.GameObjectId ?? 0);
 
 			// The game's judgement of a positional: the bonus percent in its damage entry (concept 02, "Positionals", A819).

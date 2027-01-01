@@ -4,19 +4,20 @@ public partial class CustomRotation
 {
 	/// <summary>
 	/// Whether RSR presses <paramref name="action"/> at all: learned, switched on, and where it belongs to the burst, the
-	/// burst on. What only prepares it, or keeps clear of it, asks this (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR
+	/// burst on, or the player presses his burst himself (<see cref="OwnBurstPresses.Expected"/>, A1735). What only prepares it, or keeps clear of it, asks this (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR
 	/// nicht drückt", A1540).
 	/// </summary>
 	/// <param name="action">The action asked about.</param>
 	/// <param name="inBurst">Whether the rotation presses it only while it may burst.</param>
 	private protected static bool Presses(IBaseAction action, bool inBurst = false)
 	{
-		return action.IsEnabled && action.Info.EnoughLevelAndQuest() && (!inBurst || IsBurst);
+		return action.Info.EnoughLevelAndQuest()
+			&& ((action.IsEnabled && (!inBurst || IsBurst)) || (inBurst && OwnBurstPresses.Expected(action)));
 	}
 
 	/// <summary>
 	/// Whether an action held back until <paramref name="partner"/> has gone still has to wait. RSR presses a partner that is
-	/// switched off, not learned or, as part of the burst, held by the player never: waiting for it would keep the held
+	/// switched off, not learned or, as part of the burst, held by the player never - a burst the player presses himself excepted: waiting for it would keep the held
 	/// action back the whole fight (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1294).
 	/// The same for one held for more than a GCD until an announced downtime ends: a short recast runs on in the downtime (A1673).
 	/// </summary>

@@ -46098,6 +46098,16 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Vorhersage:* Im Turm des Blutes und im Turm der Magie (extrem) steht keine Zeile „allows none here (high-end False)“ nach dem ersten Raum.
 - *Prüfgrad:* Spielblätter, Compile; im Spiel ungesehen.
 
+### A1735 · Selbst gedrückter Burst: die abhängigen Aktionen warten auf den Spieler (01.01.2027)
+
+- *Lage:* „Burst automatically“ aus oder ein einzelner Buff abgewählt, und der Spieler drückt ihn selbst. Seit A1294 gingen die abhängigen Aktionen dann auf Abklingzeit und lagen in seinem Fenster meist verbraucht.
+- *Regel:* Hat er den Buff in diesem Kampf schon gewirkt, zählt er wieder als kommend: bis zur Wiederkehr wie bei eingeschaltetem Burst, danach höchstens so lange wie bei seinem schnellsten Druck, mindestens einen GCD (Konzept 14).
+- *Gegen den Konzeptentwurf:* Dort stand „solange das Warten keinen Einsatz kostet (`HoldCostsUse`)“. Diese Frage antwortet bei mehreren Gegnern und ohne Schätzung immer „kostet nichts“; die Aktion hätte nach einem letzten eigenen Druck den Rest des Kampfs gelegen. Durch die kürzeste eigene Wartezeit ersetzt.
+- *Umfang:* `Presses` und `WaitsFor` mit `inBurst: true`, alle Jobs; Heilungen und Schutz warten nie auf Handdruck. Beim Ninja legt RSR ab seinem ersten eigenen Kunai's Bane auch das Suiton davor.
+- *Umsetzung:* `OwnBurstPresses` (Wirkzeitpunkte eigener Aktionen aus `Watcher.ActionFromSelf`).
+- *Antithese:* „Auch ein Druck von RSR vor dem Ausschalten zählt.“ Wahr und gewollt: Wer mitten im Kampf ausschaltet, übernimmt den Burst; bleibt er aus, endet das Warten nach höchstens der kürzesten Zeit.
+- *Prüfgrad:* Compile; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
