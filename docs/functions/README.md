@@ -64,7 +64,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Healer.Scholar](Rotations.Healer.Scholar.md) | Basisklasse des Jobs Scholar mit seinen Aktionen und die Rotationen für ihn. | 50 | 1 | 9 | 11 | 19 | 10 |
 | [Rotations.Healer.Scholar.BeirutaSCH](Rotations.Healer.Scholar.BeirutaSCH.md) | Typ aus Rotations.Healer.Scholar | 153 | 0 | 3 | 62 | 7 | 81 |
 | [Rotations.Healer.Scholar.ScholarRotation](Rotations.Healer.Scholar.ScholarRotation.md) | Typ aus Rotations.Healer.Scholar | 75 | 0 | 6 | 7 | 0 | 62 |
-| [Rotations.Healer.WhiteMage](Rotations.Healer.WhiteMage.md) | Basisklasse des Jobs White Mage mit seinen Aktionen und die Rotationen für ihn. | 51 | 2 | 11 | 5 | 19 | 14 |
+| [Rotations.Healer.WhiteMage](Rotations.Healer.WhiteMage.md) | Basisklasse des Jobs White Mage mit seinen Aktionen und die Rotationen für ihn. | 52 | 2 | 11 | 6 | 19 | 14 |
 | [Rotations.Healer.WhiteMage.BeirutaWHM](Rotations.Healer.WhiteMage.BeirutaWHM.md) | Typ aus Rotations.Healer.WhiteMage | 111 | 0 | 0 | 43 | 7 | 61 |
 | [Rotations.Healer.WhiteMage.WhiteMageRotation](Rotations.Healer.WhiteMage.WhiteMageRotation.md) | Typ aus Rotations.Healer.WhiteMage | 66 | 0 | 11 | 9 | 0 | 46 |
 | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md) | Basisklasse des Jobs Beastmaster mit seinen Aktionen und die Rotationen für ihn. | 84 | 6 | 38 | 28 | 0 | 12 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 251 | 4 | 46 | 180 | 0 | 21 |
-| Zusammen | | 11443 | 186 | 2998 | 4219 | 412 | 3628 |
+| Zusammen | | 11444 | 186 | 2998 | 4220 | 412 | 3628 |

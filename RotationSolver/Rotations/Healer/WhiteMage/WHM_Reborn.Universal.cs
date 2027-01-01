@@ -21,6 +21,28 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	protected override bool BurstMedicineWindow => HasPresenceOfMind || (!Presses(PresenceOfMindPvE) && GroupBurstWindow);
 
+	/// <summary>
+	/// A lily heal for the heal path. In full bloom Afflatus Misery goes first and the lily a GCD later, which keeps its
+	/// blood lily: that lands about when a Cure II begun now would. Nobody waits who is in the critical class, or whom the
+	/// player ordered healed, nor where Misery finds no target (concept 01, "Eine Lilie bei voller Blutlilie", A1852).
+	/// </summary>
+	private bool LilyHeal(IBaseAction lily, out IAction? act)
+	{
+		if (!lily.CanUse(out act))
+		{
+			return false;
+		}
+
+		if (BloodLily >= AfflatusMiseryPvE.Action.PrimaryCostValue && IBaseAction.CriticalHealTargets == null
+			&& !DataCenter.CommandStatus.HasFlag(AutoStatus.HealSingleSpell) && !DataCenter.CommandStatus.HasFlag(AutoStatus.HealAreaSpell)
+			&& AfflatusMiseryPvE.CanUse(out var misery, skipAoeCheck: true))
+		{
+			act = misery;
+		}
+
+		return true;
+	}
+
 	/// <summary>No GCD method spends the Swiftcast kept for a raise, while the option for it is on.</summary>
 	private bool SwiftRaisePending => SwiftLogic && RunningSwiftKeptForRaise;
 

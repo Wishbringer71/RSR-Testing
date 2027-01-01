@@ -47241,6 +47241,19 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – Eukrasian Prognosis bleibt als Zauber: er kostet einen GCD und MP und fällt zusätzlich. (2) Option falsch – im Tankbuster wartet es weiter auf Haima und auf die Streckung. (3) nichts ändert sich – wo Kerachole oder Holos immer bereit ist.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1852 · Weißmagier: Die Lilienheilung war bei voller Blutlilie gesperrt (01.01.2027)
+
+- *Anlass:* Zweite Leserunde F1–F15, Befund B2.
+- *Defekt:* Afflatus Solace und Afflatus Rapture verlangten weniger als drei Blutlilien. Das ist eine Ressourcenregel für den Schaden, keine Bedingung des Spiels; sie galt auch für die Heilung eines Sterbenden. Misery, das die Blutlilien leert, steht hinter dem Heilpfad: Solange Cure II ging, löste sich die Sperre nicht.
+- *Wirkung im Kampf:* Drei Blutlilien (in High-End gehalten bis zum Schadensfenster), der Tank auf 20 %, der Weißmagier läuft: Statt einer Sofortheilung mit 800 Potenz ohne MP blieb Regena; im Stand Cure II nach 2 s Wirkzeit für 1.000 MP.
+- *Behoben:* Die Aktionen verlangen nur noch eine Lilie. Im Heilpfad entscheidet `LilyHeal`: ohne Not erst Misery, dann die Lilie; in der kritischen Klasse, auf Befehl oder ohne Ziel für Misery sofort die Lilie. Die übrigen Stellen mit Blick auf den Schaden fragen die Blutlilie selbst.
+- *Messung* (`r65/lily.py`, 43 von 43 Mitschnitten, alle Weißmagier darin): 1.802 Folgen zwischen zwei Afflatus Misery, in 24 davon vier oder fünf Lilien. Das Spiel lässt sie also zu.
+- *Optionen:* nichts; Lilie immer sofort – verworfen, kostet jedes Mal rund 470 Potenz; nur im Notfall – verworfen, dann kostet jede andere Heilung bei voller Blutlilie weiter einen Schadens-GCD für Cure II; nach Lage – gewählt.
+- *SWOT:* Stärke – Sofortheilung, wenn sie gebraucht wird, und ein Schadens-GCD mehr, wenn nicht. Schwäche – ohne Not landet die Heilung rund 0,5 s später als Cure II. Chance – weniger MP. Bedrohung – eine falsch beurteilte Lage zwischen kritisch und nicht: Die Lilie folgt einen GCD später, die Fähigkeiten bleiben dazwischen frei.
+- *Betroffene:* Die fremde Weißmagier-Rotation (Beiruta) fragt die Blutlilie an ihren Schadensstellen selbst; ihre Heilstellen dürfen die Lilie jetzt auch nehmen.
+- *Falsifikation:* (1) kein Defekt – Tetragrammaton und Benediktion fangen den Fall meist auf: nicht, wenn sie auf der Abklingzeit liegen. (2) Option falsch – im kritischen Pfad lehnt RSR Misery ohnehin ab, weil es das Mitglied nicht erreicht. (3) nichts ändert sich – unter Stufe 74, dort gibt es keine Blutlilien.
+- *Prüfgrad:* Code, Wirktext, Mitschnitte, Compile; die Regel selbst im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt die Blutlilien nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

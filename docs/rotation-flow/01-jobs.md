@@ -184,7 +184,7 @@ im letzten Augenblick von einem anderen Heiler wiederbelebt, ist die Ladung wie 
 **Eine Lilie statt einer frühen Dia im Laufen** (A933; allgemeine Regel: Konzept 03,
 „C6 · Zaubernde, wenn kein Zauber startbar ist“). Was gilt: Kann im Laufen kein Zauber starten, nimmt der Weißmagier
 eine Lilie (Rapture vor Solace) statt einer Dia vor ihrer Zeit, solange mindestens zwei Lilien bereitliegen
-(eine bleibt), weniger als drei Blutlilien stehen (sonst geht Misery vor) und kein angekündigter Raidwide die Lilie für
+(eine bleibt), weniger als drei Blutlilien stehen (sonst brächte die Lilie keine; „Eine Lilie bei voller Blutlilie“) und kein angekündigter Raidwide die Lilie für
 die Heilung danach hält (`HealForResourceWaitsForAreaHit`, A292). Option
 „Use a lily instead of an early Dia while moving", ab Werk an. Grund: Die Lilien wachsen unterhalb ihrer Grenze stetig
 nach; was im Laufen gezogen wird, fehlt nicht der Heilung, sondern wird später nicht an der Grenze abgeworfen. Im Kampf:
@@ -201,6 +201,15 @@ braucht die Gruppe binnen 20 s mehr als die verbliebenen, heilt Cure II statt ei
 Erneuerung (Aero II 50 direkt, 5/30 eines ersparten Füllers). Sie geht deshalb im Laufen nur, wenn jemand Heilung braucht (über die Heilflaggen und die Füllheilung, der
 der frühe DoT weicht); sonst geht der frühe DoT.
 *Bleibt nur die frühe Dia*, gilt für sie die MP-Waage aller Heiler (Konzept 03, „C6 · Zaubernde, wenn kein Zauber startbar ist“).
+
+**Eine Lilie bei voller Blutlilie (A1852).** Stehen drei Blutlilien, lässt das Spiel Afflatus Solace und Afflatus Rapture weiter zu; es kommt nur
+keine Blutlilie dazu (43 Mitschnitte: in 24 von 1.802 Folgen zwischen zwei Afflatus Misery fielen vier oder fünf Lilien; der Wirktext nennt als Bedingung allein die Lilie). Was gilt:
+Braucht jemand Heilung, geht Misery zuerst und die Lilie einen GCD später, denn beide sind Sofortzauber: Sie landet rund 0,5 s nach einem jetzt
+begonnenen Cure II, kostet kein MP, und ihre Blutlilie bleibt erhalten. Sofort geht die Lilie, wenn ein Mitglied in der kritischen Klasse
+steht (Konzept 07), wenn der Spieler die Heilung befiehlt oder wenn Misery kein Ziel hat. *Im Kampf:* High-End, drei Blutlilien warten auf das Schadensfenster, der Tank fällt
+auf 20 %, der Weißmagier läuft: Er bekommt Afflatus Solace. Wäre die Lilie bei voller Blutlilie gesperrt, bliebe nur Regena, im Stand Cure II nach 2 s Wirkzeit. *Preis:* Im Notfall
+entfällt ein Drittel einer Misery (rund 470 Potenz); ohne Notfall geht Misery in High-End vor ihrem Schadensfenster (einige Prozent davon), spart
+aber den GCD, den Cure II kostete. *Verworfen:* die Lilie immer sofort – sie kostet jedes Mal die Blutlilie; die Sperre auch ohne Not behalten – sie kostet je Heilung einen Schadens-GCD.
 
 **Afflatus Misery am Ende eines Kampfs (A1298).** In High-End-Inhalten hält die Opener-Option Misery für Buffs oder
 Presence of Mind. Fällt das Ziel, bevor Presence of Mind wieder bereit ist, kommt kein solches Fenster mehr, und Misery

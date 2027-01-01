@@ -87,6 +87,7 @@ Rotation "Reborn", a WhiteMageRotation. (abgeleitet)
 | HealSingleGCD(out IAction?) | As CustomRotation.HealSingleGCD: Offers the single-target heal GCD of a rotation, for a rotation to override; the base offers none and returns false. | Auszug |
 | HoldForSlow(string, bool) | Asked every frame; the trace gets a line when a hold begins, when it ends and why, and when something other than the slow itself releases Holy into a slowed pack - the cap above all, which no other line shows. | 1× bestätigt |
 | HolyStunLandsIn(IBaseAction) | The time until a Holy begun with the next GCD has its stun on the enemies: the GCD, the cast, and the delay between the hit and the stun - as this session measured it, before its first stun the one known from recordings. | beschrieben |
+| LilyHeal(IBaseAction, out IAction?) | A lily heal for the heal path. | beschrieben |
 | LongestHolyStunInRadius(float, out int) | The longest stun of a Holy still running on a hostile inside the radius, including one that has hit and not landed yet ( StunWatch.StunLeftBy). | 1× bestätigt |
 | MoveForwardAbility(IAction, out IAction?) | As CustomRotation.MoveForwardAbility: The ability that makes the character move forward. Asks in this order, each under conditions of its own: AetherialShiftPvE, base.MoveForwardAbility(). | Auszug |
 | NoBurstWindowLeft | The target falls before Presence of Mind is back, so no window comes that Afflatus Misery could wait for (concept 01, "Afflatus Misery am Ende eines Kampfs", A1298). False while no time to kill is measured. | **verlässlich** |

@@ -266,7 +266,8 @@ public partial class WhiteMageRotation
 
 	static partial void ModifyAfflatusSolacePvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => Lily > 0 && BloodLily < 3;
+		// The Blood Lily in full bloom forbids no lily, it only takes no further one (A1852).
+		setting.ActionCheck = () => Lily > 0;
 	}
 
 	static partial void ModifyAsylumPvE(ref ActionSetting setting)
@@ -369,7 +370,7 @@ public partial class WhiteMageRotation
 
 	static partial void ModifyAfflatusRapturePvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => Lily > 0 && BloodLily < 3;
+		setting.ActionCheck = () => Lily > 0;
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,
