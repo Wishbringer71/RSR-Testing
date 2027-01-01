@@ -1227,12 +1227,12 @@ Beispiel nennt Compiler und Generator; der Grund gilt für jede Abhängigkeit de
 *Anforderung:* Jede Abhängigkeit, die das Repository mit Fassung nennt, steht auf der neuesten stabilen Fassung ihrer
 Quelle: jedes NuGet-Paket und MSBuild-SDK einer Projektdatei, jedes Paket eines Dateiskripts (`#:package` in
 `Localization/Export.cs`), der Kanal des .NET SDK in `cloud_build.sh` und in `setup-dotnet` der Workflows, jede Action
-der Workflows mit ihrer Hauptfassung. Eine Vorabfassung zählt nicht: Sie ist vom Hersteller als unfertig gekennzeichnet.
+der Workflows mit ihrer Hauptfassung, eine an einen Commit gebundene mit ihrer vollen Fassung und dem Commit dazu. Eine Vorabfassung zählt nicht: Sie ist vom Hersteller als unfertig gekennzeichnet.
 Was ohne Fassung läuft (`imgui-bundle` des Fenstermodells, csharp-ls in `lsp_query.py`), holt bei jedem Lauf die
 neueste.
 *Gebaut:* `check_package_updates.py` misst jede dieser Angaben gegen nuget.org, den Freigabeindex von .NET und die Tags
-der Action, und jede `packages.lock.json` gegen ihre Projektdatei (die Wiederherstellung von `publish.yaml` läuft
-gesperrt und baut sonst eine andere Fassung). Eine Eigenschaft wie `RoslynVersion`, die mehrere Pakete lesen, hält es
+der Action, und jede `packages.lock.json` gegen ihre Projektdatei (die Wiederherstellung läuft im Gate, in
+`build.yaml` und in `publish.yaml` gesperrt: Passt die Lock-Datei nicht, schlägt schon der Push fehl, nicht erst das Release). Eine Eigenschaft wie `RoslynVersion`, die mehrere Pakete lesen, hält es
 auf der neuesten Fassung, die alle haben. Ein Dateiskript, das ein Paket einer solchen Eigenschaft liest, muss deren
 Fassung nennen: `Export.cs` bindet den Generator ein, und zwei Fassungen von Roslyn in einem Lauf scheitern mit CS1705
 (gemessen 16.12.2026: Mit `RoslynVersion` 5.13.0 und `#:package Microsoft.CodeAnalysis.CSharp@5.0.0` lief der Export
@@ -1359,8 +1359,8 @@ Kennzeichen [Schätzung: Es steht nicht auf der Partnerliste]. Deshalb der Vergl
 *Zu S3:* `git commit --no-verify` bleibt möglich; was danach kommt, hält der Push an. Gemessen am 01.01.2027 mit Claude Code 2.1.358: Die Regel weist den Push
 mit der Option davor, dahinter, in einer Befehlskette und mit `git -C` ab, den gewöhnlichen Push und den Commit nicht.
 *Zu S5:* Ein Release lässt sich hier nicht zurücknehmen: Tag und Release sind für diese Umgebung nicht löschbar. Wird die Prüfung rot oder übersprungen, läuft der
-Job mit Schreibrecht nicht, und weder Tag noch Release entsteht. *Preis:* Das Release kommt um die Laufzeit der Prüfung später, rund eine Viertelstunde; ein eigener
-Prüflauf davor entfällt. Die Bindung an einen Commit hält die fremde Action fest; `check_package_updates.py` meldet trotzdem jede neue Fassung und jeden Commit, der
+Job mit Schreibrecht nicht, und weder Tag noch Release entsteht. *Preis:* Das Release kommt um die Laufzeit der Prüfung später: auf `main` rund dreieinhalb Minuten (201 s
+im Lauf 52086121865), weil dort kein Modell als geändert gilt; ein eigener Prüflauf davor entfällt. Die Bindung an einen Commit hält die fremde Action fest; `check_package_updates.py` meldet trotzdem jede neue Fassung und jeden Commit, der
 nicht zur genannten Fassung gehört. Ein Tag, dessen Push den Lauf auslöst, zählt beim Release-Text nicht als voriges Release.
 *Verworfen:* ein eigenes Hook-Skript gegen `--no-verify` (Claude Code zerlegt den Befehl selbst), eine zweite Freigabe vor dem Release (der Auftrag ist die Freigabe).
 

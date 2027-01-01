@@ -69,6 +69,8 @@ dotnet run .github/tools/tpplan/TPPlan.cs --self-test
 dotnet run .github/tools/funcdocs/FuncDocs.cs --self-test
 python3 .github/scripts/audit/function_docs.py --self-test
 python3 .github/scripts/audit/function_docs.py check ${RSR_TEXTS_MAY_LACK_TRANSLATION:+--report}
+# As the release restores it (publish.yaml): a lock file that no longer fits its project fails here, not there.
+dotnet restore --locked-mode RotationSolver/RotationSolver.csproj -v q
 translations=",RS008"
 [ -n "${RSR_TEXTS_MAY_LACK_TRANSLATION:-}" ] && translations=""
 dotnet build -c Release RotationSolver/RotationSolver.csproj "-p:SolutionDir=$root/" -nologo -v q \

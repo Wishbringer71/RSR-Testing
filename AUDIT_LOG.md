@@ -47576,7 +47576,7 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 
 ### A1881 · Push ohne Prüfung und Zugangsdaten in Commits gesperrt (01.01.2027)
 
-- *Anlass:* Befunde B1, B4, B7 und B15 der hochgeladenen Datei `0c2b289f-RSR-Testing.md` (A1878), am Skript und an der Herstellerdokumentation geprüft (code.claude.com/docs/en/permissions, gelesen 01.01.2027).
+- *Anlass:* Befunde B1, B2, B7 und B15 der hochgeladenen Datei `0c2b289f-RSR-Testing.md` (A1878), am Skript und an der Herstellerdokumentation geprüft (code.claude.com/docs/en/permissions, gelesen 01.01.2027).
 - *Defekte:*
   - Seit ein Push keinen Lauf auf GitHub mehr auslöst, war `git push --no-verify` durch nichts gesperrt als durch die Textregel. A938 hatte die Sperre verworfen („kein Fall im Archiv; Text- und Pre-Push-Regel genügen“); das Gate vor dem Push ist aber genau das, was die Option übergeht, und eine zweite Prüfung danach gibt es nicht mehr. Ein Fall liegt weiter nicht vor.
   - `pre-push` ließ ohne lauffähiges Python durch und verwies auf die CI, die dann nicht läuft.
@@ -47590,7 +47590,7 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 
 ### A1882 · Release: ohne grüne Prüfung keines, und die fremde Action fest gebunden (01.01.2027)
 
-- *Anlass:* Befunde B5, B6 und B23 der hochgeladenen Datei `0c2b289f-RSR-Testing.md` (A1878), an den Workflows und an der GitHub-API geprüft.
+- *Anlass:* Befunde B5, B6, B18 und B23 der hochgeladenen Datei `0c2b289f-RSR-Testing.md` (A1878), an den Workflows und an der GitHub-API geprüft.
 - *Defekte:*
   - `publish.yaml` baute und veröffentlichte ohne eine einzige Prüfung der Regeln; der Prüflauf davor war nur eine Textregel. Auch ein anderer Branch als `main` ließ sich veröffentlichen.
   - `softprops/action-gh-release@v3` lief im Job mit Schreibrecht über einen verschiebbaren Tag.
@@ -47598,9 +47598,21 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Folge bisher:* kein ungeprüftes Release belegt.
 - *Behoben:* Job `Checks` ruft `build.yaml` auf, `Build` hängt daran; Bindung an 4b16ca36f (v3.1.1); `check_package_updates.py` liest gebundene Actions und meldet jede Form, die es nicht lesen kann; `check_release_note.py` lässt den Tag aus, dessen Push den Lauf ausgelöst hat. Anforderung: Konzept 24, „Schutz von Identität, Zugangsdaten und Release“, S5.
 - *Optionen:* (0) lassen; (A) im Release-Lauf nach einem früheren grünen Lauf desselben Commits fragen – verworfen, weniger Wartezeit, aber eine zweite Abfrage, die still falsch sein kann; (B) alle Actions binden – verworfen, GitHubs eigene haben ohnehin den Runner in der Hand; (C) Freigabe durch eine zweite Person – verworfen, sein Auftrag ist die Freigabe; (D) gewählt.
-- *SWOT:* Stärke – jeder Spieler bekommt nur einen geprüften Stand. Schwäche – ein Release dauert rund eine Viertelstunde länger. Chance – der eigene Prüflauf davor entfällt. Bedrohung – eine Störung bei GitHub hält ein Release auf; ein neuer Lauf genügt.
+- *SWOT:* Stärke – jeder Spieler bekommt nur einen geprüften Stand. Schwäche – ein Release dauert rund dreieinhalb Minuten länger (201 s im Lauf 52086121865; auf `main` läuft kein Modell). Chance – der eigene Prüflauf davor entfällt. Bedrohung – eine Störung bei GitHub hält ein Release auf; ein neuer Lauf genügt.
 - *Falsifikation:* (1) kein Defekt – im Workflow stand keine Prüfung. (2) Option falsch – ein übersprungener oder roter Job lässt den abhängigen aus (GitHub Docs); hier nicht gelaufen. (3) nichts ändert sich – bei grünem Stand gewollt.
 - *Prüfgrad:* YAML gelesen, Selbsttests; kein Lauf auf GitHub. Der erste echte Beleg ist das nächste Release.
+
+### A1883 · Bau im Gate: dieselbe gesperrte Wiederherstellung wie im Release (01.01.2027)
+
+- *Anlass:* Befunde B10 und B17 der hochgeladenen Datei `0c2b289f-RSR-Testing.md` (A1878).
+- *Defekte:* (a) Gate und `build.yaml` stellten die Pakete ohne Sperre wieder her, `publish.yaml` mit: Eine veraltete Lock-Datei fiele erst beim Release auf, für mittelbare Abhängigkeiten meldete sie auch kein Prüfskript. (b) `check_build_commit.sh` suchte über Debug und Release zugleich; lag ein älterer Debug-Stand daneben, konnte die Prüfung dessen Commit lesen.
+- *Folge bisher:* keine; die Lock-Datei passt.
+- *Behoben:* `dotnet restore --locked-mode` in `cloud_build.sh` und `build.yaml`; die Commit-Prüfung liest nur `obj/Release`.
+- *Optionen:* (0) lassen; (A) die Sperre ins Projekt schreiben – verworfen, sie träfe auch den Bau in Visual Studio, und eine neue Fassung ließe sich dort nicht mehr eintragen; (B) gewählt.
+- *SWOT:* Stärke – der Fehler zeigt sich vor dem Push. Schwäche – rund eine Sekunde je Bau. Chance – keine. Bedrohung – keine gesehen.
+- *Falsifikation:* (1) kein Defekt – mit verfälschter Lock-Datei bricht die gesperrte Wiederherstellung ab (NU1004), in einer Kopie gemessen. (2) Option falsch – der Bau mit heutiger Lock-Datei läuft unter Linux ohne Fehler und Warnung. (3) nichts ändert sich – solange sie passt, gewollt.
+- *Berichtigt:* A1881 nannte B4 statt B2; A1882 die Dauer des Prüflaufs mit einer Viertelstunde, das ist der Wert eines PR-Laufs mit geänderten Modellen.
+- *Prüfgrad:* gemessen (Bau, verfälschte Lock-Datei).
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 

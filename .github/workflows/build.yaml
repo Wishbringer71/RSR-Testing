@@ -560,7 +560,8 @@ jobs:
 
       - name: Restore NuGet Packages
         if: ${{ !cancelled() }}
-        run: dotnet restore RotationSolver/RotationSolver.csproj
+        # Locked, as the release restores it (publish.yaml).
+        run: dotnet restore --locked-mode RotationSolver/RotationSolver.csproj
 
       # A member Dalamud, ClientStructs or ECommons marks [Obsolete] has often changed meaning, not
       # just name: SMNGauge.Attunement became a bit field in 7.01 and was read as a plain number
