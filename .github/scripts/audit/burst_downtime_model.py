@@ -10,7 +10,10 @@ observed timing.
 
 `forecast` is the plugin's rule (DowntimeHold, A1466, A1468): both choices played to the fall of the target - the own uses on
 their recast, each raid buff seen on its own, one due in the downtime after it, and the burst that waits with the buff.
-`regret` holds it and simpler rules against the best choice over a grid of fights.
+`regret` holds it and simpler rules against the best choice over a grid of fights whose end is known.
+`with_error` does the same with the measured error of the time to kill (ESTIMATE): the plugin averages both choices over
+FALLS, from half the forecast to two and a half times it, and over UNKNOWN while nothing is measured (A1760). `attack` is the same
+question for an attack that waits with the buff.
 
 Assumptions (named, not measured): the party's raid buffs share one recast with yours and start at the pull; damage is
 even outside the downtime; the fight ends at L. Usage: burst_downtime_model.py [--self-test]
@@ -129,6 +132,76 @@ def regret():
     return {rule: total / cases for rule, total in lost.items()}
 
 
+# The forecast of the time to kill over the time the target really lived: nine evenly spaced quantiles of GetCorrectedTTK,
+# targets of 90 s and longer in 16 logs, 20 to 600 s before the fall, 31.12.2026.
+ESTIMATE = (0.37, 0.55, 0.67, 0.78, 0.90, 1.01, 1.15, 1.39, 2.49)
+FALLS = tuple(0.5 + i / 8 for i in range(17))
+UNKNOWN = tuple(60.0 + 540.0 * i / 16 for i in range(17))
+
+
+def with_error():
+    """Mean loss per downtime against the better choice, in seconds of own damage, alone and in a group: the one forecast fall, the
+    span of falls, always, never - and, while nothing is measured, the span of unknown fights and the limit of one GCD."""
+    lost, cases = {}, {True: 0, False: 0}
+    for own, members in ((0.05, 6), (0.10, 1), (0.25, 1)):
+        for share in (0.0, 0.05, 0.17, 0.25):
+            for recast in (60.0, 120.0):
+                for start in (1.0, 7.0, 13.0, 19.0):
+                    for pause in (8.0, 15.0, 30.0, 60.0):
+                        buffs = [(share, 0.0, 20.0, 120.0)] if share else []
+
+                        def gain(rest):
+                            args = (start, start + pause, rest + pause if rest > start else rest, 20.0, recast, buffs, own, 0.65, members)
+                            return forecast(True, *args) - forecast(False, *args)
+
+                        unknown = sum(map(gain, UNKNOWN)) > 0
+                        for rest in range(23, 450, 47):
+                            real = gain(rest)
+                            for error in ESTIMATE:
+                                seen = rest * error
+                                choice = {"one fall": gain(seen) > 0, "span": sum(gain(seen * part) for part in FALLS) > 0,
+                                          "always": True, "never": False, "unknown span": unknown,
+                                          "unknown, one GCD": not share or start < 2.5}
+                                for rule, hold in choice.items():
+                                    lost[rule, bool(share)] = lost.get((rule, bool(share)), 0.0) + max(0.0, -real if hold else real)
+                                cases[bool(share)] += 1
+    return {key: total / cases[key[1]] for key, total in lost.items()}
+
+
+def attack_worth(first, start, end, fall, recast, window_recast, share, lasts=20.0):
+    """The uses of an attack until the target falls, one inside a window of the buff that waited for the end worth its share more."""
+    total, use = 0.0, first
+    while use < fall:
+        total += 1 + (share if use >= end and (use - end) % window_recast < lasts else 0)
+        use += recast
+        use = end if start <= use < end else use
+    return total
+
+
+def attack():
+    """Mean loss per downtime against the better choice, in uses: an attack that waits with the buff - by the uses up to the one
+    forecast fall, by their worth over the span, always, never."""
+    lost, cases = {}, 0
+    for share in (0.05, 0.15, 0.25):
+        for window_recast, recast in ((60.0, 60.0), (60.0, 90.0), (60.0, 120.0), (120.0, 120.0)):
+            for start in (1.0, 7.0, 13.0, 19.0):
+                for pause in (8.0, 15.0, 30.0, 60.0):
+                    def gain(rest, worth):
+                        args = (start, start + pause, rest + pause if rest > start else rest, recast, window_recast, worth)
+                        return attack_worth(start + pause, *args) - attack_worth(0.0, *args)
+
+                    for rest in range(23, 450, 47):
+                        real = gain(rest, share)
+                        for error in ESTIMATE:
+                            seen = rest * error
+                            choice = {"uses to one fall": gain(seen, 0.0) >= 0, "worth over the span": sum(gain(seen * part, share) for part in FALLS) >= 0,
+                                      "always": True, "never": False}
+                            for rule, waits in choice.items():
+                                lost[rule] = lost.get(rule, 0.0) + max(0.0, -real if waits else real)
+                            cases += 1
+    return {rule: total / cases for rule, total in lost.items()}
+
+
 def one_by_one():
     """The largest and the mean loss when the buff waits but the burst bound to it goes now, against both waiting."""
     worst = mean = cases = 0
@@ -217,6 +290,9 @@ def report():
         print(f"{offset:2d}   {alone:6s}  {on_recast:25s}  {holds:21s}  {local}")
     print("lost per downtime against the better choice, in seconds of own damage: "
           + ", ".join(f"{rule} {lost:.3f}" for rule, lost in regret().items()))
+    print("with the measured error of the forecast: " + ", ".join(
+        f"{rule} {'group' if group else 'alone'} {lost:.2f}" for (rule, group), lost in with_error().items()))
+    print("an attack beside the buff, lost uses per downtime: " + ", ".join(f"{rule} {lost:.2f}" for rule, lost in attack().items()))
     print("out of reach when the buff is back, lost per use: " + ", ".join(f"{rule} {lost:.3f}" for rule, lost in out_of_reach().items()))
     lost, held = dance()
     print("Technical Step before a pause, lost per pause: " + ", ".join(f"{rule} {value:.3f}" for rule, value in lost.items())
@@ -254,6 +330,13 @@ def self_test():
     assert lost["forecast"] < min(lost["press"], lost["wait"]), lost
     lost = regret()
     assert lost["own surplus"] <= lost["median surplus"] < lost["buff seconds"] and lost["median surplus"] < lost["one GCD"], lost
+    # With the measured error one forecast fall loses more than no rule at all; the span loses less than both.
+    lost = with_error()
+    for group in (False, True):
+        assert lost["one fall", group] > lost["never", group] > lost["span", group] and lost["always", group] > lost["never", group], lost
+        assert lost["unknown span", group] <= lost["never", group] < lost["unknown, one GCD", group], lost
+    lost = attack()
+    assert lost["worth over the span"] < min(lost["uses to one fall"], lost["always"], lost["never"]), lost
     # A pause that begins during the dance and ends while the finish still waits: dance now, the steps cost nothing in it.
     assert dance_windows(3, 12) == (12, 12 + DANCE) and dance_windows(3, 40)[0] == FINISH_WAITS
     lost, _ = dance()

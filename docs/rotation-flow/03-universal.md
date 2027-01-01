@@ -8575,8 +8575,7 @@ Phantom Aim“).
 
 ### K1 – Pausen: Grundlagen
 
-*Stand:* gebaut (A914, A1466, A1468, A1470) mit dem einen geschätzten Fall des Ziels; die Spanne (*Der Fall des Ziels ist eine Spanne*) steht im
-TODO unter „Im Konzept entschieden, im Code zu bauen“. Verworfen: Halten nach der Uhr der Gruppe ohne Pause (K3, „Gemessen: Warten auf die Uhr verworfen“).
+*Stand:* gebaut (A914, A1466, A1468, A1470, A1760); im Spiel nicht beobachtet. Verworfen: Halten nach der Uhr der Gruppe ohne Pause (K3, „Gemessen: Warten auf die Uhr verworfen“).
 
 - *Der Burst-Schalter ist kein Hebel.* `IsBurst` (`AutoStatus.Burst`, in `StateUpdater` gesetzt, solange
   „Burst automatically" an ist) gibt in vielen Rotationen den Burstbeginn frei (Technical Step, Devilment, Embolden,
@@ -8602,27 +8601,29 @@ TODO unter „Im Konzept entschieden, im Code zu bauen“. Verworfen: Halten nac
   - der Burst selbst: Er geht mit dem Verstärker. Fällt ein Einsatz des Verstärkers aus, fällt auch er aus;
   - jeder Raidbuff eines anderen über dem Fenster, mit seinem Anteil am Schaden, am Burst und am Verstärker. Zählte nur
     die Verstärkerzeit, wöge ein Raidbuff je nach Job drei- bis elfmal zu wenig, und die Regel hielte in der Gruppe zu oft.
-- *Der Fall des Ziels ist eine Spanne, kein Zeitpunkt* (A1715). Ob Halten gewinnt, hängt daran, wie viele Einsätze bis zum Fall noch kommen, und die
+- *Der Fall des Ziels ist eine Spanne, kein Zeitpunkt* (A1715, A1760). Ob Halten gewinnt, hängt daran, wie viele Einsätze bis zum Fall noch kommen, und die
   Schätzung der Restzeit trifft nur in der Hälfte der Fälle auf 30 % genau (*Tragende Annahmen* unter F). Beide Wahlen werden deshalb
-  für 17 Restzeiten zwischen der Hälfte und dem Anderthalbfachen der Schätzung gerechnet und gemittelt; gehalten wird, wenn das
-  Mittel gewinnt. Ist der Fall unbekannt, gilt dieselbe Rechnung über Kämpfe, die noch 1 bis 10 Minuten dauern (*Ohne Messung*).
+  für 17 Restzeiten zwischen der Hälfte und dem Zweieinhalbfachen der Schätzung gerechnet und gemittelt; gehalten wird, wenn das
+  Mittel gewinnt. So weit liegt der Fall wirklich: zwischen 0,4 und 2,7 der Schätzung in acht von zehn Messwerten, öfter später als früher. Ist der Fall unbekannt, gilt dieselbe Rechnung über Kämpfe, die noch 1 bis 10 Minuten dauern (*Ohne Messung*).
   Verlust je Pause gegen die bessere Wahl, in Sekunden eigenen Schadens, mit dem gemessenen Schätzfehler (Raster unten):
 
   | Regel | allein | in der Gruppe |
   |---|---|---|
-  | ein geschätzter Zeitpunkt (gebaut) | 1,91 | 0,60 |
-  | nie halten | 1,01 | 0,24 |
-  | immer halten | 5,56 | 11,73 |
-  | gemittelt über die Hälfte bis zum Anderthalbfachen | 0,86 | 0,20 |
-  | gemittelt über die gemessenen Quantile | 0,84 | 0,19 |
+  | ein geschätzter Zeitpunkt | 1,75 | 0,67 |
+  | nie halten | 1,01 | 0,22 |
+  | immer halten | 5,74 | 11,88 |
+  | gemittelt über die Hälfte bis zum Anderthalbfachen | 0,75 | 0,23 |
+  | gemittelt über die Hälfte bis zum Zweieinhalbfachen (gebaut) | 0,73 | 0,18 |
+  | gemittelt über die gemessenen Quantile | 0,78 | 0,21 |
 
   *Im Kampf:* Der Boss ist auf 50 s geschätzt, in 8 s verschwindet er für 15 s; der Verstärker dauert 20 s und kommt alle 60 s. Stimmt die Schätzung,
   deckt Halten 20 s am Ziel, sofort Drücken 8 und nach 60 s noch 5. Lebt der Boss 18 s länger, sind es 20 gegen 28. Mehr als das
   Anderthalbfache lebt er bei einer Schätzung von 30 bis 60 s in 37 % der Messwerte.
-  *Verworfen:* die gemessenen Quantile – sie gewinnen 0,02 s und brächten eine Zahlentabelle in den Code, die mit jeder Änderung an der Schätzung veraltet;
+  *Verworfen:* die Spanne bis zum Anderthalbfachen – in der Gruppe verliert sie mehr als gar kein Halten, außer Reichweite und beim Tanz mehr
+  als die längere; die gemessenen Quantile – sie gewinnen nichts und brächten eine Zahlentabelle in den Code, die mit jeder Änderung an der Schätzung veraltet;
   *nie halten* – verliert allein und in der Gruppe mehr und verschenkt das letzte Fenster vor einem sicheren Ende; weniger als
   17 Stützstellen – fünf liegen so weit auseinander wie ganze Abklingzeiten und verfehlen den Wechsel der Einsatzzahl.
-  *Gegenthese:* „Die Rechnung gewinnt 0,04 bis 0,15 s je Pause gegen gar keine Regel; das trägt den Aufwand nicht.“ Die Rechnung steht
+  *Gegenthese:* „Die Rechnung gewinnt 0,04 bis 0,28 s je Pause gegen gar keine Regel; das trägt den Aufwand nicht.“ Die Rechnung steht
   schon und braucht nur die Schleife; ohne sie schadet die Regel, und ihr Rückbau kostete die Fälle, in denen Halten sicher gewinnt
   (Pause im ersten GCD, kein späteres Fenster). Der Preis sind 17 statt einer Rechnung je Entscheidung, nur solange eine Pause im
   Fenster liegt.
@@ -8686,8 +8687,12 @@ TODO unter „Im Konzept entschieden, im Code zu bauen“. Verworfen: Halten nac
   - was sie an seine nahe Abklingzeit bindet, wartet, weil `WillHaveOneCharge` für einen wartenden Verstärker das Ende
     der Pause als seinen nächsten Zeitpunkt nennt. Liegt es weiter weg, als die Rotation sonst spart, gibt sie die
     Leiste frei, wie bei jeder langen Abklingzeit;
-  - jede Aktion mit Schaden, einer Ladung und mindestens der Abklingzeit des Verstärkers wartet mit, wenn ihr das bis
-    zum Fall des Ziels keinen Einsatz nimmt.
+  - jede Aktion mit Schaden, einer Ladung und mindestens der Abklingzeit des Verstärkers wartet mit, wenn sie das bis zum Fall
+    des Ziels nichts kostet: Gezählt werden ihre Einsätze, jeder unter dem Fenster des Verstärkers um dessen Anteil mehr, im
+    Mittel über dieselbe Spanne des Falls. Verlust je Pause gegen die bessere Wahl, in Einsätzen der Aktion, mit dem gemessenen
+    Schätzfehler (Verstärker 5 bis 25 %, Abklingzeiten 60 bis 120 s, Pausen 8 bis 60 s; 01.01.2027): immer mitwarten 0,30, nie
+    0,22, nach einem geschätzten Zeitpunkt ohne den Anteil 0,19, mit dem Mittel 0,10. Auch bei gleicher Abklingzeit kippt „immer“:
+    Ein verlorener Einsatz wiegt mehr als 5 bis 25 % auf die übrigen.
 
   *Die Tinktur wartet mit (A1477):* Manche Rotationen trinken bis zu 5 s vor ihrem Verstärker. Kommt ein eigenes Fenster (auch der Tanz) zurück, solange
   die Tinktur wirkte (30 s), und wartet es nach derselben Rechnung auf das Ende der Pause, wartet die Tinktur auch, außer ein eigenes Fenster liegt
@@ -8718,7 +8723,7 @@ TODO unter „Im Konzept entschieden, im Code zu bauen“. Verworfen: Halten nac
     wieder am Gegner steht; neben starken Raidbuffs mit langem Restkampf sofort.
   - *Modell* (`burst_downtime_model.py`, Weg 1 bis 15 s, sonst das Raster oben): je Fall verliert sofort Drücken 0,620 s eigenen Schaden
     gegen die bessere Wahl, Warten bis zur Reichweite 2,371 s, die Rechnung bei bekanntem Fall 0,004 s. Mit dem gemessenen Schätzfehler verliert
-    (allein / in der Gruppe) sofort Drücken 1,00 / 0,52 s, der eine geschätzte Wert 1,15 / 0,66 s, das Mittel der Spanne 0,68 / 0,31 s.
+    (allein / in der Gruppe) sofort Drücken 1,02 / 0,46 s, der eine geschätzte Wert 0,98 / 0,49 s, das Mittel der Spanne 0,62 / 0,30 s.
   - *Wie oft* (27 Mitschnitte, Einsätze im Kampf, erster eigener Treffer später als 3 s nach dem Druck, 24.12.2026): Nahkämpfer und
     Tanks 2 bis 4 %, Beschwörer, Rotmagier und Barde 4 bis 5 %, Tänzer 9 %, Piktomant 12 %, Astrologe 21 % (diese drei
     wirken danach oft etwas anderes); seine Figur 0 von 29 als Schnitter, 1 von 56 als Beschwörer. Der Nutzen ist also klein.
@@ -8736,8 +8741,8 @@ TODO unter „Im Konzept entschieden, im Code zu bauen“. Verworfen: Halten nac
   nach 30 s, und die Rotation spart es sonst ab 103 s der Abklingzeit für das Fenster.
   - *Modell* (`burst_downtime_model.py`, Pausen von 8 bis 60 s, Beginn 1 bis 25 s nach dem Druck): je Pause verliert sofort Tanzen 0,748 s eigenen
     Schaden gegen die bessere Wahl, immer Warten 18,1 s, die Rechnung bei bekanntem Fall 0,042 s; sie wartet in 18 % der Fälle. Mit dem gemessenen
-    Schätzfehler verliert (allein / in der Gruppe) sofort Tanzen 2,03 / 0,28 s, der eine geschätzte Wert 3,21 / 0,88 s, das Mittel der Spanne
-    1,69 / 0,33 s. In der Gruppe ist das 0,05 s schlechter als sofort; eine eigene Regel für den Tanz in der Gruppe lohnt das nicht.
+    Schätzfehler verliert (allein / in der Gruppe) sofort Tanzen 2,14 / 0,28 s, der eine geschätzte Wert 3,09 / 0,83 s, das Mittel der Spanne
+    1,62 / 0,28 s.
   - *Verworfen:* die Komplexe Choreographie allgemein als Fenster führen – ihr Wirktext trägt keinen Verstärker, und die Fragen nach dem
     nächsten eigenen Fenster beantwortet beim Tänzer Devilment mit derselben Abklingzeit; das Ende der Pause als Zeitpunkt des Finales nach dem
     Warten – das gilt nur, wenn der Tanz in der Pause beginnen darf, was die Einstellung für Technical Step ohne Ziel ab Werk

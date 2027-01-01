@@ -385,6 +385,7 @@
 | HealToDefeat | Figures that only single-target healing defeats: friendly battle figures outside the party that the fight brings in to be healed to full - the Reiryu of … | [Engine.Helpers](Engine.Helpers.md#healtodefeat) |
 | GNB\_Reborn.HeartOfStoneStrategy | One of Fullusage, TankbusterTarget, SelfOnly. | [Rotations.Tank.Gunbreaker](Rotations.Tank.Gunbreaker.md#gnb_rebornheartofstonestrategy) |
 | HealFromOthers.Held | A heal reported and not yet seen in the health: how much it can add, at most what was missing, the lowest health since its effect, from which its rise is … | [Engine.Helpers](Engine.Helpers.md#healfromothersheld) |
+| DowntimeHold.HeldBuff | A buff that waits: the time of its last answer, the end of the downtime, and its window - the seconds it lasts, its recast and its share of the damage. | [Engine.Helpers](Engine.Helpers.md#downtimeholdheldbuff) |
 | TimeToKillTracker.History | One enemy's health record: its samples of the last 30 seconds, the fitted fall rate (NaN while unknown), when it was last at full health, its maximum HP, since … | [Engine.Helpers](Engine.Helpers.md#timetokilltrackerhistory) |
 | AbsorbedDamage.Hit | One hit whose absorbed part is not known yet. | [Engine.Helpers](Engine.Helpers.md#absorbeddamagehit) |
 | CrucibleBoard.Hit | A668: a hit on the player in a fight - seconds since its first hit, damage, kind; A1016: whether he blocked it, and its aspect ( Aspect). | [Engine.Helpers](Engine.Helpers.md#crucibleboardhit) |

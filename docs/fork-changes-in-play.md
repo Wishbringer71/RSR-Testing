@@ -1993,7 +1993,9 @@ off.
 - **Burst buffs do not run into a downtime.** Before a downtime BossModReborn announces, your own damage buff waits
   only where that keeps more of it, and of the burst that goes with it, on the target until the target falls, counted
   with the raid buffs the others were seen to use and the length of the downtime. When it waits, the whole burst waits
-  with it, the big attacks of its window and Enshroud of the Reaper included. Songs, dance finishes and buffs you keep
+  with it, the big attacks of its window and Enshroud of the Reaper included, an attack only where the wait costs it no
+  more uses than the buff makes up for. The fall of the target is played as a span, from half its time to kill to two and
+  a half times it, and as a fight of one to ten more minutes while nothing is measured. Songs, dance finishes and buffs you keep
   up all the time do not wait. The trace writes "downtime hold: ...". With no enemy in your reach during a fight, the
   buff waits by the same count, and goes at once where the wait would cost more. No Mercy, Fight or Flight, Devilment,
   Starry Muse, Kunai's Bane and Trick Attack wait like the others for the end of a pause BossMod knows, or until an

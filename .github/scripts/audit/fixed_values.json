@@ -6377,6 +6377,56 @@
    "status": "exception",
    "loop": "A1751",
    "reason": "Unit conversion: the text states Whistle's raise in percent."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const int Falls = 17;",
+   "values": [
+    "17"
+   ],
+   "status": "exception",
+   "loop": "A1760",
+   "reason": "Samples of the span: five lie as far apart as whole recasts and miss where the number of uses changes; 17 reach the loss of the measured quantiles within 0.02 s (burst_downtime_model.py, with_error)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float FirstFall = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1760",
+   "reason": "Half the forecast to two and a half times it, where eight of ten measured falls lie (0.4 to 2.7): loses 0.80 s alone and 0.19 s in a group per downtime with the measured error of GetCorrectedTTK, against 1.80 and 0.63 s with the forecast itself and 1.07 and 0.26 s without a hold (burst_downtime_model.py, with_error)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float LastFall = 2.5f;",
+   "values": [
+    "2.5"
+   ],
+   "status": "exception",
+   "loop": "A1760",
+   "reason": "See FirstFall; a span up to one and a half times the forecast loses 0.84 and 0.25 s, more out of reach and before a dance too."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float ShortestUnknown = 60f;",
+   "values": [
+    "60"
+   ],
+   "status": "exception",
+   "loop": "A1760",
+   "reason": "No measurement, no forecast: a boss fight that lasts one to ten more minutes. Loses 0.85 s alone and 0.24 s in a group per downtime against 6.01 and 1.55 s with the hold by one GCD (burst_downtime_model.py, with_error)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float LongestUnknown = 600f;",
+   "values": [
+    "600"
+   ],
+   "status": "exception",
+   "loop": "A1760",
+   "reason": "See ShortestUnknown."
   }
  ]
 }

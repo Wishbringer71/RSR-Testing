@@ -961,20 +961,29 @@ Concept 03, "K1 – Pausen: Grundlagen" (A914, A1466, A1468): whether an own dam
 | After(float, float, float) | = at \>= start && at \< end ? end : at | abgeleitet |
 | BurstWaits(float) | Whether the burst a tincture of seconds s is asked for waits for the end of an announced downtime: no own window runs, and one that comes back while the tincture would work waits. Then the tincture waits with it (A1477). | 1× bestätigt |
 | DanceNow(IBaseAction, float, float) | The finish of a dance that would come in the downtime waits for the enemy as long as the dance lasts. | 1× bestätigt |
+| EffectOf(IBaseAction) | The action whose text states the window: the finish for a dance, else the buff as the game presses it now. | beschrieben |
 | Fall(float, float, float) | The measured rest counts HP over their loss; the downtime ahead adds its length. | 1× bestätigt |
+| FallAt(float, float, int) | = shortest + ((longest - shortest) \* step / (Falls - 1)) | abgeleitet |
+| FallSpan(out float, out float) | The shortest and the longest time, in seconds of damage, the target is played to live: half to two and a half times its forecast. Returns false while it has none; then a fight that lasts one to ten more minutes. | beschrieben |
 | HeldFor(IBaseAction) | Seconds until action goes although its recast is over: until the end of the downtime for a buff that waits, else 0. | 1× bestätigt |
-| HoldWins(IBaseAction, float, float, float, float, float, bool, out string) | Checks whether the windows' damage is higher when the first waits for the downtime's end than when it goes in back seconds, once its action is ready. | beschrieben |
+| HoldWins(IBaseAction, float, float, float, float, float, bool, out string) | Checks whether the windows' damage, averaged over the span of the target's fall, is higher when the first waits for the downtime's end than when it goes in back seconds, once its action is ready. | beschrieben |
 | IsDance(IBaseAction, out float, out float) | Whether action is the dance whose finish opens a window (A1477): Technical Step, with the seconds the buff of its finish lasts and the recast of the step. | 1× bestätigt |
 | LongHeld(IBaseAction) | Whether action, ready, does not come within the next full GCD, because it is a buff that waits for the end of a downtime or an attack that waits with one. | 1× bestätigt |
 | NearlyReady(IBaseAction) | = !action.Cooldown.IsCoolingDown \|\| action.Cooldown.RecastTimeRemain \< DataCenter.DefaultGCDTotal | abgeleitet |
 | OnTarget(float, float, float, float, float) | Returns the seconds of a span that can hit the target: from now on, before it falls and without the part inside the downtime; 0 when nothing is left. | beschrieben |
 | Opens(IBaseAction) | Seconds from the press to the window: 0 for a buff, the steps for a dance. | 1× bestätigt |
 | OtherLivingMembers() | Counts the living party members other than the player. | beschrieben |
-| StillWaits((IBaseAction Action, float At, float Until)) | A rotation asks for its buff at least once per GCD while it may go; without that answer nothing waits any more. | 1× bestätigt |
-| Uses(float, float, float, float, float) | Counts how often an action is used from its first use until the target falls, one recast apart; a use due during the downtime waits for its end. All times in seconds from now. | beschrieben |
+| StillWaits(HeldBuff) | A rotation asks for its buff at least once per GCD while it may go; without that answer nothing waits any more. | beschrieben |
+| UsesWorth(float, float, float, float, float, HeldBuff) | What the uses of an attack bring from its first one until the target falls, one recast apart, in uses without a buff; one due during the downtime waits for its end. | beschrieben |
 | Waits(IBaseAction, float, float, float, float, bool, out string) | Checks whether action, a buff of lasts seconds, waits for the end of the downtime from start to end, and then registers it as held, which HeldFor and LongHeld read. | beschrieben |
-| WaitsWithBuff(IBaseAction, float, float) | Checks whether action belongs to the windows of the buff that waits and waits with it: it states damage, is nearly ready, its recast is at least the buff's, it has one charge, and the wait costs it no use before the target falls (true … | beschrieben |
+| WaitsWithBuff(IBaseAction, float, float) | Checks whether action belongs to the windows of the buff that waits and waits with it: it states damage, is nearly ready, its recast is at least the buff's, it has one charge, and over the span of the target's fall the wait costs it … | beschrieben |
 | Worth(float, float, float, float, float, float, float, int, bool) | What the windows from the first use on bring until the target falls, in seconds of the own damage outside them: the buff over the burst bound to it, the same for the others it reaches, the burst itself once per use, and the raid buffs of … | 1× bestätigt |
+
+## DowntimeHold.HeldBuff
+
+A buff that waits: the time of its last answer, the end of the downtime, and its window - the seconds it lasts, its recast and its share of the damage. (beschrieben)
+
+[DowntimeHold.cs](../../RotationSolver/Engine/Helpers/DowntimeHold.cs)
 
 ## DowntimeHold.RaidBuff
 

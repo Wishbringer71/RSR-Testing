@@ -17,8 +17,12 @@ internal static class DowntimeHold
 
 	private static readonly List<RaidBuff> _buffs = [];
 
-	// The buffs that wait now, each with the time of its last answer and the end of the downtime.
-	private static readonly List<(IBaseAction Action, float At, float Until)> _held = [];
+	/// <summary>A buff that waits: the time of its last answer, the end of the downtime, and its window - the seconds it lasts,
+	/// its recast and its share of the damage.</summary>
+	private readonly record struct HeldBuff(IBaseAction Action, float At, float Until, float Lasts, float Recast, float Share);
+
+	// The buffs that wait now.
+	private static readonly List<HeldBuff> _held = [];
 
 	// How much more the own attacks deal inside an own window than outside it: the median of twelve buffs in 27 logs (0.29 to
 	// 1.09), the buff itself taken out. The job's own value would gain 0.009 s of damage per downtime (burst_downtime_model.py).
@@ -26,6 +30,15 @@ internal static class DowntimeHold
 
 	// Bounds the loops below: an enemy barely scratched has a time to kill of hours, and no fight lasts longer than this.
 	private const float LongestFight = 1200f;
+
+	// The fall of the target is a span, not a moment (A1760): eight of ten measured falls lie between 0.4 and 2.7 times the
+	// forecast, and whether a hold wins turns on how many uses still come. Both choices are averaged over these many falls,
+	// evenly from half the forecast to two and a half times it; while nothing is measured over a fight that lasts one to ten more minutes.
+	private const int Falls = 17;
+	private const float FirstFall = 0.5f;
+	private const float LastFall = 2.5f;
+	private const float ShortestUnknown = 60f;
+	private const float LongestUnknown = 600f;
 
 	// Seconds from Technical Step to its finish, and how long before the dance ends the rotation gives up waiting for an enemy.
 	internal const float DanceSeconds = 5.5f;
@@ -86,7 +99,8 @@ internal static class DowntimeHold
 			}
 		}
 
-		_held.Add((action, DataCenter.CombatTimeRaw, DataCenter.CombatTimeRaw + end));
+		_held.Add(new HeldBuff(action, DataCenter.CombatTimeRaw, DataCenter.CombatTimeRaw + end, lasts, recast,
+			ActionTooltip.RaidBuffShare(EffectOf(action))));
 		return true;
 	}
 
@@ -124,9 +138,9 @@ internal static class DowntimeHold
 	// Whether the damage of the windows is higher when the first one waits for the end of the downtime than when it goes in
 	// `back` seconds, as soon as its action is ready.
 	/// <summary>
-	/// Checks whether the windows' damage is higher when the first waits for the downtime's end than when it goes in
-	/// back seconds, once its action is ready. While the target's fall is unknown nothing is compared: true, unless
-	/// raid buffs of others are known and onlyPlayer is set or a GCD is left before the downtime.
+	/// Checks whether the windows' damage, averaged over the span of the target's fall, is higher when the first waits for the
+	/// downtime's end than when it goes in back seconds, once its action is ready. why names both averages, or that the
+	/// fall is unknown and a fight of one to ten more minutes was played.
 	/// </summary>
 	private static bool HoldWins(IBaseAction action, float back, float lasts, float recast, float start, float end, bool onlyPlayer,
 		out string why)
@@ -140,33 +154,50 @@ internal static class DowntimeHold
 		}
 
 		GroupBurstWatch.CollectBuffs(_buffs, recast, end);
-		var left = DataCenter.HostileTarget is { } target ? target.GetCorrectedTTK() : float.NaN;
-		if (float.IsNaN(left))
+		var effect = EffectOf(action);
+		var own = ActionTooltip.RaidBuffShare(effect);
+		var others = ActionTooltip.ReachesParty(effect) ? OtherLivingMembers() : 0;
+		var known = FallSpan(out var shortest, out var longest);
+		var now = 0f;
+		var held = 0f;
+		for (var i = 0; i < Falls; i++)
 		{
-			if (_buffs.Count > 0 && (onlyPlayer || start - back >= DataCenter.DefaultGCDTotal))
-			{
-				return false;
-			}
-
-			why = "the fall of the target is not known yet";
-		}
-		else
-		{
+			var left = FallAt(shortest, longest, i);
 			var fall = onlyPlayer ? Math.Min(left, LongestFight) : Fall(left, start, end);
-			var effect = opens > 0f ? (uint)ActionID.QuadrupleTechnicalFinishPvE : action.Info.AdjustedID;
-			var own = ActionTooltip.RaidBuffShare(effect);
-			var others = ActionTooltip.ReachesParty(effect) ? OtherLivingMembers() : 0;
-			var now = Worth(first, start, end, fall, lasts, recast, own, others, onlyPlayer);
-			var held = Worth(end + opens, start, end, fall, lasts, recast, own, others, onlyPlayer);
-			if (held <= now)
-			{
-				return false;
-			}
-
-			why = $"{held:F1} s of own damage against {now:F1} s now";
+			now += Worth(first, start, end, fall, lasts, recast, own, others, onlyPlayer) / Falls;
+			held += Worth(end + opens, start, end, fall, lasts, recast, own, others, onlyPlayer) / Falls;
 		}
 
+		if (held <= now)
+		{
+			return false;
+		}
+
+		why = known ? $"{held:F1} s of own damage against {now:F1} s now" : "the fall of the target is not known yet";
 		return true;
+	}
+
+	// The action whose text states the window: the finish for a dance, else the buff as the game presses it now.
+	private static uint EffectOf(IBaseAction action)
+	{
+		return Opens(action) > 0f ? (uint)ActionID.QuadrupleTechnicalFinishPvE : action.Info.AdjustedID;
+	}
+
+	/// <summary>
+	/// The shortest and the longest time, in seconds of damage, the target is played to live: half to two and a half times its
+	/// forecast. Returns false while it has none; then a fight that lasts one to ten more minutes.
+	/// </summary>
+	private static bool FallSpan(out float shortest, out float longest)
+	{
+		var left = DataCenter.HostileTarget is { } target ? target.GetCorrectedTTK() : float.NaN;
+		var known = !float.IsNaN(left);
+		(shortest, longest) = known ? (left * FirstFall, left * LastFall) : (ShortestUnknown, LongestUnknown);
+		return known;
+	}
+
+	private static float FallAt(float shortest, float longest, int step)
+	{
+		return shortest + ((longest - shortest) * step / (Falls - 1));
 	}
 
 	/// <summary>
@@ -229,7 +260,7 @@ internal static class DowntimeHold
 	}
 
 	// A rotation asks for its buff at least once per GCD while it may go; without that answer nothing waits any more.
-	private static bool StillWaits((IBaseAction Action, float At, float Until) held)
+	private static bool StillWaits(HeldBuff held)
 	{
 		var since = DataCenter.CombatTimeRaw - held.At;
 		return since >= 0f && since <= DataCenter.DefaultGCDTotal && NearlyReady(held.Action);
@@ -252,8 +283,8 @@ internal static class DowntimeHold
 
 	/// <summary>
 	/// Checks whether action belongs to the windows of the buff that waits and waits with it: it states damage, is
-	/// nearly ready, its recast is at least the buff's, it has one charge, and the wait costs it no use before the
-	/// target falls (true while that fall is unknown).
+	/// nearly ready, its recast is at least the buff's, it has one charge, and over the span of the target's fall the
+	/// wait costs it nothing - its uses, each inside a window of the buff worth the buff's share more.
 	/// </summary>
 	internal static bool WaitsWithBuff(IBaseAction action, float start, float end)
 	{
@@ -263,25 +294,29 @@ internal static class DowntimeHold
 		}
 
 		var recast = action.Cooldown.RecastTimeOneChargeRaw;
-		var belongs = false;
+		HeldBuff? buff = null;
 		foreach (var held in _held)
 		{
-			belongs |= StillWaits(held) && recast >= held.Action.Cooldown.RecastTimeOneChargeRaw;
+			if (StillWaits(held) && recast >= held.Action.Cooldown.RecastTimeOneChargeRaw && (buff is not { } best || held.Share > best.Share))
+			{
+				buff = held;
+			}
 		}
 
-		if (!belongs || !ActionTooltip.StatesDamage(action.Info.AdjustedID))
+		if (buff is not { } with || !ActionTooltip.StatesDamage(action.Info.AdjustedID))
 		{
 			return false;
 		}
 
-		var left = DataCenter.HostileTarget is { } target ? target.GetCorrectedTTK() : float.NaN;
-		if (float.IsNaN(left))
+		_ = FallSpan(out var shortest, out var longest);
+		var gain = 0f;
+		for (var i = 0; i < Falls; i++)
 		{
-			return true;
+			var fall = Fall(FallAt(shortest, longest, i), start, end);
+			gain += UsesWorth(end, start, end, fall, recast, with) - UsesWorth(0f, start, end, fall, recast, with);
 		}
 
-		var fall = Fall(left, start, end);
-		return Uses(end, start, end, fall, recast) >= Uses(0f, start, end, fall, recast);
+		return gain >= 0f;
 	}
 
 	// The measured rest counts HP over their loss; the downtime ahead adds its length.
@@ -341,18 +376,25 @@ internal static class DowntimeHold
 	}
 
 	/// <summary>
-	/// Counts how often an action is used from its first use until the target falls, one recast apart; a use due during
-	/// the downtime waits for its end. All times in seconds from now.
+	/// What the uses of an attack bring from its first one until the target falls, one recast apart, in uses without a buff;
+	/// one due during the downtime waits for its end. A use inside a window of the buff, the first one after the
+	/// downtime, counts the buff's share more. All times in seconds from now.
 	/// </summary>
-	private static int Uses(float use, float start, float end, float fall, float recast)
+	private static float UsesWorth(float use, float start, float end, float fall, float recast, HeldBuff buff)
 	{
-		var uses = 0;
+		var worth = 0f;
+		var window = end + Opens(buff.Action);
 		for (; use < fall; use = After(use + recast, start, end))
 		{
-			uses++;
+			while (window + buff.Lasts <= use)
+			{
+				window += buff.Recast;
+			}
+
+			worth += use >= window ? 1f + buff.Share : 1f;
 		}
 
-		return uses;
+		return worth;
 	}
 
 	private static float After(float at, float start, float end)

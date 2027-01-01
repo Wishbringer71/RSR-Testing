@@ -46344,6 +46344,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 *Gegenthese:* Mehrheilung über den Bedarf spart Gegenstände und hält einen Gegenstandsbonus. Nicht tragend: Der Vorrat deckt den Bedarf dann schon ohne das Stück, es wird kein Gegenstand weniger gebraucht.
 *Prüfgrad:* Bau 0 Fehler, 0 Warnungen; statisch. Im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1760 · Verstärker vor einer Pause: der Fall des Ziels als Spanne, mitwartende Angriffe nach ihrem Wert (01.01.2027)
+*Anlass:* Schritt 3, Konzept 03, „K1 – Pausen: Grundlagen“, *Der Fall des Ziels ist eine Spanne* (A1715, C312).
+*Stand vorher:* `DowntimeHold.HoldWins` rechnete mit einem geschätzten Fall. Mit dem gemessenen Schätzfehler verlor das allein 1,75 s und in der Gruppe 0,67 s eigenen Schaden je Pause; gar nicht halten verliert 1,01 und 0,22 s. Ohne Schätzung hielt es allein jede Pause (5,7 s Verlust) und in der Gruppe jede, die vor dem nächsten GCD beginnt. Ein Angriff wartete mit, wenn er bis zum geschätzten Fall keinen Einsatz verlor, ohne Schätzung immer.
+*Jetzt:* Beide Wahlen werden über 17 Restzeiten gemittelt, von der Hälfte bis zum Zweieinhalbfachen der Schätzung, ohne Schätzung über 1 bis 10 Minuten. Das gilt für Pause, Reichweite, Tanz und Tinktur gleich, weil alle durch `HoldWins` gehen. Ein mitwartender Angriff zählt über dieselbe Spanne seine Einsätze, jeder unter dem Fenster um dessen Anteil mehr (`UsesWorth`).
+*Im eigenen Loop widerlegt:* Das Konzept nannte aus Schritt 1 die Spanne bis zum Anderthalbfachen. Nachgerechnet mit mehr Lagen (je Lage 6 Restzeiten, Reichweite und Tanz 20) ist sie in der Gruppe schlechter als gar kein Halten (0,23 gegen 0,22 s). Bis zum Zweieinhalbfachen sind es allein 0,73 und in der Gruppe 0,18 s, außer Reichweite 0,62 / 0,30 statt 0,63 / 0,34, beim Tanz 1,62 / 0,28 statt 1,72 / 0,36. Acht von zehn gemessenen Fällen liegen zwischen 0,4 und 2,7 der Schätzung. Konzept, Code und Modell tragen den besseren Wert.
+*Mitwartende Angriffe, Verlust je Pause in Einsätzen:* immer 0,30, nie 0,22, ein geschätzter Fall 0,19, Mittel der Spanne 0,10.
+*Gegenthese:* 34 statt zwei Rechnungen je Frage. Sie laufen nur, wenn eine Pause im Fenster eines bereiten Verstärkers liegt oder kein Gegner in Reichweite steht; jede endet spätestens nach 20 Minuten Spielzeit. Die Bildzeit ist nicht gemessen.
+*Prüfgrad:* `burst_downtime_model.py` mit dem gemessenen Fehler im Selbsttest (ein Fall schlechter als nie, Spanne besser als beides, allein und in der Gruppe; Angriff über die Spanne besser als die drei anderen). Bau 0 Fehler, 0 Warnungen. Im Spiel nicht beobachtet, kein zweiter Prüfer.
+*Vorhersage:* `downtime-hold-weighed` und die Reichweitenzeile gelten weiter, ihre Form ist gleich; die Summen sind jetzt Mittel.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

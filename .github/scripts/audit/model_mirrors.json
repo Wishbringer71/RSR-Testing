@@ -75,15 +75,18 @@
  },
  "burst_downtime_model": {
   "functions": {
-   "DowntimeHold.HoldWins(IBaseAction, float, float, float, float, float, bool, out string)": "6ec6a4c60a77",
+   "DowntimeHold.HoldWins(IBaseAction, float, float, float, float, float, bool, out string)": "81f3c2b12ac6",
    "DowntimeHold.Worth(float, float, float, float, float, float, float, int, bool)": "a13be656d64d",
-   "DowntimeHold.Uses(float, float, float, float, float)": "7555f3bf5291",
+   "DowntimeHold.UsesWorth(float, float, float, float, float, HeldBuff)": "ff917ca84c34",
+   "DowntimeHold.WaitsWithBuff(IBaseAction, float, float)": "61e9957643e3",
+   "DowntimeHold.FallSpan(out float, out float)": "c6db3ee999f0",
+   "DowntimeHold.FallAt(float, float, int)": "10eb98a27064",
    "DowntimeHold.OnTarget(float, float, float, float, float)": "3d3be4c27bb7",
    "DowntimeHold.After(float, float, float)": "d70d3b79a196",
    "DowntimeHold.Fall(float, float, float)": "3ddd297527bb"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code: forecast is DowntimeHold with both choices played to the target's fall."
+  "compared": "2027-01-01",
+  "found": "As in the code: forecast is Worth, both choices played to each of 17 falls; attack_worth is UsesWorth without the dance's steps. with_error takes the measured error of the forecast."
  },
  "cast_start_model": {
   "functions": {

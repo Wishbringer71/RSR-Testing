@@ -733,9 +733,13 @@
 {"k":"DowntimeHold.After(float, float, float)","c":"d70d3b79a196","s":"2026-12-31T18:00Z"}
 {"k":"DowntimeHold.BurstWaits(float)","c":"c01a1e7c8ce7","t":"326e6689a992","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DowntimeHold.DanceNow(IBaseAction, float, float)","c":"18e262abeba8","t":"f64372a04f25","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DowntimeHold.EffectOf(IBaseAction)","c":"9dfdb06e221f","t":"ee80b361ee82","w":"session-1760","s":"2027-01-01T05:51Z","v":[]}
 {"k":"DowntimeHold.Fall(float, float, float)","c":"3ddd297527bb","t":"9341280bccbf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DowntimeHold.FallAt(float, float, int)","c":"10eb98a27064","s":"2027-01-01T05:51Z"}
+{"k":"DowntimeHold.FallSpan(out float, out float)","c":"c6db3ee999f0","t":"f6f5fa184550","w":"session-1760","s":"2027-01-01T05:55Z","v":[]}
+{"k":"DowntimeHold.HeldBuff","c":"e38f7a5632f5","t":"1cfbc232cec2","w":"session-1760","s":"2027-01-01T05:51Z","v":[]}
 {"k":"DowntimeHold.HeldFor(IBaseAction)","c":"6271749d160a","t":"ebded1d042f8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DowntimeHold.HoldWins(IBaseAction, float, float, float, float, float, bool, out string)","c":"6ec6a4c60a77","t":"969d7159a232","w":"reader-05-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"DowntimeHold.HoldWins(IBaseAction, float, float, float, float, float, bool, out string)","c":"81f3c2b12ac6","t":"42c12375444d","w":"session-1760","s":"2027-01-01T05:51Z","v":[]}
 {"k":"DowntimeHold.IsDance(IBaseAction, out float, out float)","c":"46c396470855","t":"12b5a2a62d2b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DowntimeHold.LongHeld(IBaseAction)","c":"9f64453daa5d","t":"85a94b6e0068","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DowntimeHold.NearlyReady(IBaseAction)","c":"5d1ef0b19e02","s":"2026-12-31T18:00Z"}
@@ -743,10 +747,10 @@
 {"k":"DowntimeHold.Opens(IBaseAction)","c":"a63b80a1aa5c","t":"77c7c7405bb8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DowntimeHold.OtherLivingMembers()","c":"4eff36f80fd1","t":"80d4ac52011e","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DowntimeHold.RaidBuff","c":"d78e3cf7b180","t":"89a63a6d327c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DowntimeHold.StillWaits((IBaseAction Action, float At, float Until))","c":"e7e439e63472","t":"d9451d84fb54","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DowntimeHold.Uses(float, float, float, float, float)","c":"7555f3bf5291","t":"328a77b200e6","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"DowntimeHold.Waits(IBaseAction, float, float, float, float, bool, out string)","c":"93e01ccdfd08","t":"c6a807f3b01c","w":"reader-05-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"DowntimeHold.WaitsWithBuff(IBaseAction, float, float)","c":"1e0ba2b5a89f","t":"4ce675861c06","w":"reader-05-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"DowntimeHold.StillWaits(HeldBuff)","c":"84da4a149277","t":"d9451d84fb54","w":"session-1760","s":"2027-01-01T05:51Z","v":[]}
+{"k":"DowntimeHold.UsesWorth(float, float, float, float, float, HeldBuff)","c":"ff917ca84c34","t":"265a65e6e5db","w":"session-1760","s":"2027-01-01T05:51Z","v":[]}
+{"k":"DowntimeHold.Waits(IBaseAction, float, float, float, float, bool, out string)","c":"dae202d10c9b","t":"c6a807f3b01c","w":"session-1760","s":"2027-01-01T05:55Z","v":[]}
+{"k":"DowntimeHold.WaitsWithBuff(IBaseAction, float, float)","c":"61e9957643e3","t":"29a0732b3d32","w":"session-1760","s":"2027-01-01T05:51Z","v":[]}
 {"k":"DowntimeHold.Worth(float, float, float, float, float, float, float, int, bool)","c":"a13be656d64d","t":"a40c7ffcb691","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DynamicRotation","c":"78a3e675c9b6","t":"d0350fe3dfed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DynamicRotation.AreaChanged()","c":"85b983c1f53b","t":"0c7e2666afa6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
