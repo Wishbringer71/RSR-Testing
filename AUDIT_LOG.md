@@ -47394,6 +47394,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – in einer Pause über 20 s ist das Ergebnis gleich, in einer kürzeren schlechter. (2) Option falsch – sie nimmt niemandem eine verlangte Heilung. (3) nichts ändert sich – bei weniger als drei Blutlilien, gewollt.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1865 · Alle Jobs: Die Zielbedingung einer Rotation galt nicht, wenn das Ziel der Spieler selbst ist (01.01.2027)
+
+- *Anlass:* dritte Leserunde, Gegenlesen, Befund 4 (gering). Fehler aus A1854; der Filterweg in der Zielwahl stammt von Upstream (38afb1730).
+- *Defekt:* `GetCanTargets` gab bei `targetOverride: Self` den Spieler zurück, ohne `targetFilter` zu fragen. Betroffen sind alle Aufrufe mit beidem: Aurora unter „nur auf sich selbst“ und Aquaveil in PvP ohne die Option für andere.
+- *Wirkung im Kampf:* Der Revolverheld verbrauchte auch die letzte Ladung Aurora ohne Not, sobald die Heilflagge für irgendwen offen war, sogar bei vollen eigenen LP; im Notfall war keine da. In PvP ging Aquaveils Barriere auf einen Weißmagier, dessen LP nicht fielen.
+- *Behoben:* Die Zielwahl fragt den Filter auch für den Spieler, wie es der Flächenzweig schon tat. Aurora auf sich selbst verlangt zusätzlich fehlende LP.
+- *Optionen:* (0) lassen; (A) die Bedingung in `AuroraHeal` vorziehen – verworfen, lässt Aquaveil und jeden künftigen Aufruf offen; (B) gewählt.
+- *SWOT:* Stärke – an der zentralen Stelle, für jeden Aufruf. Schwäche – keine gesehen. Chance – eine Rotation kann Bedingung und Selbstziel verbinden. Bedrohung – eine fremde Rotation mit beidem bekäme jetzt ein Nein, wo ihre Bedingung nein sagt; das ist ihr Wortlaut.
+- *Falsifikation:* (1) kein Defekt – Text der Regel „bleibt für ein Mitglied in der kritischen Klasse, in allen drei Einstellungen“ war verletzt. (2) Option falsch – alle Aufrufe mit `targetFilter` gelesen, nur die zwei verbinden beides. (3) nichts ändert sich – in den anderen Einstellungen, gewollt.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
