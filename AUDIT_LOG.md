@@ -47158,6 +47158,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Prüfgrad:* Code, Modell, Compile; im Spiel nicht beobachtet.
 - *Vorhersage:* `hits-stood-through-are-learned`: In einer Spur mit „move forecast: lead before a hit“ steht auch „move forecast: stood through a hit (n of m)“.
 
+### A1845 · Zeilenenden: Eine umgestellte Datei machte jede Upstream-Änderung darin zum Konflikt (01.01.2027)
+
+- *Anlass:* Gegenlesen des Code-Diffs A1825 bis A1844 (39 von 39 Dateien mit Fork-Änderung unter `RotationSolver*/`).
+- *Defekt:* A1835 stellte `BST_Reborn.cs` ganz auf CRLF um: Upstream führt LF, 528 Zeilen galten als geändert. Ursache: Das Ersetzungsskript im Notizordner nahm ein einziges CRLF als Zeichen für die ganze Datei.
+- *Wirkung:* Im Kampf keine. Beim nächsten Sync wäre jede Änderung Upstreams am Beastmaster ein Konflikt gewesen, und eine übersehene Auflösung nähme Code weg.
+- *Behoben:* Die Datei trägt Upstreams Zeilenenden; das Skript zählt jetzt die Mehrheit; `check_fork_placement.py` hält Zeilenenden gegen die Merge-Basis (am Defekt gelaufen: 250 Zeilen gemeldet, danach keine; der erste Entwurf meldete drei Dateien zu Unrecht, weil Git einen fehlenden Umbruch am Dateiende mitzählt – berichtigt, mit Selbsttestfall).
+- *Code-Review des Diffs:* kein weiterer Befund.
+- *Prüfgrad:* Prüfskript mit Selbsttest, Compile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
