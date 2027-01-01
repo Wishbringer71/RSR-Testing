@@ -40,7 +40,7 @@ Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README
 
 ### Im Konzept entschieden, im Code zu bauen · N, R
 Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
-- *Gelernte Werte:* Serie, die der Tod des Wirkenden abbricht, „sauber“ ohne Block und Parade, jüngste bestätigende Version statt Summe. Konzept 13.
+- *Gelernte Werte:* jüngste bestätigende Version statt Summe, angefangener Beleg über den Versionssprung. Konzept 13.
 - *Pyretisch, schädliches Wirken, Elementarschwächen, Markertreffer:* die Bedingungen des Konzepts. Konzept 13.
 - *GCD-Heilungen überlassen:* nur, solange ein Heiler lebt. *Flächenheilung abbrechen:* dieselbe Einstellung wie für Einzelheilungen. Konzept 18.
 - *Vom Spieler selbst gedrückter Burst:* Abhängige Aktionen warten wieder auf eine abgewählte, die er in diesem Kampf schon wirkte (`WaitsFor`). Konzept 14.

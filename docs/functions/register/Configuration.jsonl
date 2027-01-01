@@ -130,7 +130,7 @@
 {"k":"OtherConfiguration.MeasureAreaSeriesSpan(uint, float, bool)","c":"cc73244352ff","t":"195d28eb7dd2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.MeasureAreaShare(uint, float, bool)","c":"3095d05fe683","t":"60654383bba0","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"OtherConfiguration.MeasureCrucibleByRank(CrucibleRankStore, uint, int, bool)","c":"b62a7ab578d5","t":"2e2f1461111b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OtherConfiguration.MeasureHitSeries(uint, int, int, float, bool)","c":"78d0825b4edb","t":"489e47e424a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.MeasureHitSeries(uint, int, int, float, bool, bool)","c":"05a5f494354e","t":"6df9a69c74bd","w":"session-1724","s":"2027-01-01T01:13Z","v":[]}
 {"k":"OtherConfiguration.MeasureMarkerHit(string, uint, float, out string?)","c":"f6ba33579ce0","t":"a74e57e66715","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.MeasureTankbuster(uint, TankbusterReading, bool)","c":"e41b75f5c187","t":"3861e6eb4135","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.OrderList","c":"8cb9bbbcaefa","x":"Stores a job priority order. The file holds the whole order once the player changed it, and an empty list while it equals the built-in one.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -158,7 +158,7 @@
 {"k":"OtherConfiguration.ResetPriorityStatus()","c":"fd75e1745693","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.ResetTheBalancePriority()","c":"dcdd09d14797","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.ResetTheSpearPriority()","c":"a3b7ad1e7368","s":"2026-12-31T18:00Z"}
-{"k":"OtherConfiguration.RevisedStore`1","c":"473283bb65af","t":"e148f8d4451e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1","c":"b6b5981dfd84","t":"7cbc3b69b6d0","w":"session-1724","s":"2027-01-01T01:13Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.Add(RevisionLayer<TValue>, TValue, bool)","c":"62b0bcc4fe57","t":"243b036f92ab","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.Broken(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)","c":"d389a1ffac29","t":"eb98c270b532","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.Combine(RevisionLayer<TValue>?, RevisionLayer<TValue>, bool)","c":"beb4ad0c43b5","t":"6fa2c9589b42","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
@@ -171,7 +171,7 @@
 {"k":"OtherConfiguration.RevisedStore`1.Quarantine(RevisionEntry<TValue>, TValue)","c":"16cf788d67a2","t":"4def674892ce","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.RaiseToKnown(Dictionary<uint, TValue>)","c":"4249129b0f27","t":"a7baaa090f2d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Readings(RevisionEntry<TValue>)","c":"66edf021d2c8","t":"936e8a6f0eba","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Refute(uint, RevisionEntry<TValue>)","c":"9db6e0ed6801","t":"18a629582c92","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.Refute(uint, RevisionEntry<TValue>)","c":"31bbc8b7e7ae","t":"18a629582c92","w":"session-1724","s":"2027-01-01T01:14Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.Same(TValue, TValue)","c":"62c880afdc7c","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.RevisedStore`1.SameHistory(RevisionLayer<TValue>, RevisionLayer<TValue>)","c":"9775b630b9b9","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.RevisedStore`1.Sanitize(Dictionary<uint, RevisionEntry<TValue>>)","c":"133957c084d4","t":"223aef07d0b2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}

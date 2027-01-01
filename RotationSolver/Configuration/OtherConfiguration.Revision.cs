@@ -87,9 +87,10 @@ internal partial class OtherConfiguration
 	/// One reading of a series of hits on the player into its revisions (concept 13, "Stufe 6"): how many hits it counted,
 	/// the longest gap between two of them in milliseconds, and the damage all its hits did to him, unmitigated (concept
 	/// 08, "Die Menge der Serie"). <paramref name="clean"/> for a whole series, at its end; a rise in the middle of one goes
-	/// in unclean - it raises the figure, and only whole series confirm it or count for a refutation.
+	/// in unclean - it raises the figure, and only whole series confirm it or count for a refutation. The damage is clean
+	/// only by <paramref name="shareClean"/>: a blocked or parried hit makes it smaller, not the count or the gap.
 	/// </summary>
-	internal static void MeasureHitSeries(uint actionId, int count, int gapMilliseconds, float share, bool clean)
+	internal static void MeasureHitSeries(uint actionId, int count, int gapMilliseconds, float share, bool clean, bool shareClean)
 	{
 		HitSeriesRevision.Measure(actionId, count, clean);
 		if (gapMilliseconds > 0)
@@ -99,7 +100,7 @@ internal partial class OtherConfiguration
 
 		if (share > 0f)
 		{
-			HitSeriesShareRevision.Measure(actionId, share, clean);
+			HitSeriesShareRevision.Measure(actionId, share, shareClean);
 		}
 	}
 
@@ -328,11 +329,13 @@ internal partial class OtherConfiguration
 	/// again, the backup, an unreadable version - is played through in learned_store_model.py, and against this code in
 	/// revision_harness/run.sh, refutations included. With <paramref name="revised"/>, only the keys it accepts have layers;
 	/// the others pass from the old file to the table as they are - the run counts beside the values in the Crucible's stores
-	/// by rank (concept 13, "Stufe 7", A1050), written by their own code.
+	/// by rank (concept 13, "Stufe 7", A1050), written by their own code. <paramref name="fixedFigure"/> is false for a figure
+	/// that falls without a change of the game - the player walked out of the series -: the clear drop, rule 5b, which lowers
+	/// after one reading, does not apply to it.
 	/// </remarks>
 	private sealed class RevisedStore<TValue>(string name, int method, Func<TValue, TValue, TValue> higher,
 		Func<TValue, bool> valid, Func<TValue, float?> cleanFigure, Func<Dictionary<uint, TValue>> table, object? gate,
-		string noun, Func<uint, bool>? revised = null)
+		string noun, Func<uint, bool>? revised = null, bool fixedFigure = true)
 		where TValue : notnull
 	{
 		// The table's own lock where its readers take one, so the readers never see an entry half set.
@@ -733,9 +736,9 @@ internal partial class OtherConfiguration
 			{
 				rule = "rule 5";
 			}
-			else if (taken.Clean >= SpreadReadings
+			else if (fixedFigure && (taken.Clean >= SpreadReadings
 				? Spread(taken) <= Roll && current.High * Roll < taken.Low
-				: current.Clean >= SpreadReadings && Spread(current) <= Roll && current.High * Roll < (taken.Clean > 0 ? taken.High : was))
+				: current.Clean >= SpreadReadings && Spread(current) <= Roll && current.High * Roll < (taken.Clean > 0 ? taken.High : was)))
 			{
 				rule = "rule 5b";
 			}

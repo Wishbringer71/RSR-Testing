@@ -1731,7 +1731,8 @@ gesicherten Weg wie die Flächentabelle.
     zum Ende kann ein späterer Treffer die Serie noch unbrauchbar machen; je Treffer abgelegt, bliebe der Zwischenstand
     stehen, weil die Tabelle innerhalb einer Version nur steigt. Abgelegt werden die Summe der ungeminderten Anteile –
     jeder Treffer mit der Minderung zurückgerechnet, die bei ihm stand – und die Dauer vom ersten bis zum letzten
-    Treffer, beide als Höchstwert, die Dauer auch ohne höhere Summe. Ob unter Verwundbarkeit, entscheidet der erste
+    Treffer, beide als Höchstwert, die Dauer auch ohne höhere Summe. Brach der Tod des Tanks, der Tod des Wirkenden oder das
+    Kampfende die Serie ab, kann die Summe ein Teil sein: Sie hebt den Wert, gilt aber nicht als sauber. Ob unter Verwundbarkeit, entscheidet der erste
     Treffer: Eine Verwundbarkeit, die ein früherer Treffer derselben Serie legte (Crush Helm), gehört zum Tankbuster und
     kommt mit ihm wieder. Nicht abgelegt wird eine Serie mit einem Treffer ohne Schaden (Unverwundbarkeit, Ausweichen) –
     ihre Summe wäre nur eine Untergrenze, und der Plan hielte für sie die übrige Abwehr zurück –, eine mit einem Treffer
@@ -3171,7 +3172,7 @@ Umfang). Stufe 6 trägt:
   `DangerousAreas`, die Crucible-Speicher) trägt „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“.
 
 **Gilt** (A1047, A1048). Serie, Pause und Dauer der Flächenserie laufen über die Revision der Stufen 1 bis 3
-(`RevisedStore`; Regeln 4 und 5 und der gleichbleibende Abfall, nicht 5b): Eine saubere Messung ist
+(`RevisedStore`; Regeln 4 und 5 und der gleichbleibende Abfall, nicht 5b; ebenso der Gesamtschaden der Serie, der wie ihre Trefferzahl kleiner ausfällt, wenn er aus ihr herausläuft): Eine saubere Messung ist
 eine ganze Serie mit ihrem Endstand – nicht eine, die der Tod des Spielers (bei der Flächenserie der Tod der ganzen Gruppe), der Tod des
 Wirkenden oder das Kampfende abbrach (A1548) –; ein Teilstand, der den gezeigten Wert übersteigt, hebt ihn sofort als unsaubere
 Messung. Der Markertreffer trägt die Spielversion am Eintrag und wird nur nach dem gleichbleibenden Abfall ersetzt:

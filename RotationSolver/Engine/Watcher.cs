@@ -355,7 +355,7 @@ public static partial class Watcher
 							counted = TankbusterTable.Record(marked, struck, source,
 								DamageShareOn(set, effect.TargetID, Math.Max(1u, struck.MaxHp)),
 								struck.IsJobCategory(JobRole.Tank) ? StatusesAppliedTo(set, effect.TargetID) : _noStatuses, isTankbuster, reached,
-								AbsorbedDamage.Follow(set, struck));
+								AbsorbedDamage.Follow(set, struck), IsSoftenedOn(set, effect.TargetID));
 						}
 
 						// Before the tank swap asks, below: what this tankbuster laid on the tank it hit (A1379).
@@ -424,7 +424,7 @@ public static partial class Watcher
 						DataCenter.CheckUnnamedTankbuster(marked.Name.ToString());
 					}
 					HitSeries.RecordHit(marked.RowId, hitShare > 0f || AbsorbedDamage.Follow(set, playerObject) != null, UnmitigatedShare(hitShare, marked.RowId, playerObject, source),
-						DamagedPartyMembers(set) > 1, DataCenter.OutOfSyncReason(source) != null);
+						DamagedPartyMembers(set) > 1, source.GameObjectId, DataCenter.OutOfSyncReason(source) != null, IsSoftenedOn(set, playerObject.GameObjectId));
 					AddAbsorbedToSeriesAndSwap(set, playerObject, source, marked.RowId,
 						tankbusterForPlayer != 0 ? tankbusterForPlayer : marked.RowId, hitShare);
 				}
@@ -591,7 +591,7 @@ public static partial class Watcher
 							reachedMembers++;
 						}
 
-						NoteAreaHit(landing, set, member, FullAmount(damageEffect), battle);
+						NoteAreaHit(landing, set, member, damageEffect, battle);
 					}
 
 					if (intakeOpen && reachedMembers == partyMemberCount

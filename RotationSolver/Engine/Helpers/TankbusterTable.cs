@@ -160,6 +160,9 @@ internal static class TankbusterTable
 		public string? Spoiled { get; set; }
 		public bool Incomplete { get; set; }
 
+		// A hit of it was blocked or parried: it took less than the cast does (concept 13, rule 2).
+		public bool Softened { get; set; }
+
 		// Hits whose absorbed part is still to be known: stored only after them (A1281).
 		public int Waiting { get; set; }
 
@@ -466,7 +469,7 @@ internal static class TankbusterTable
 	/// the aimed-hit table; other hits on non-tanks return an id but are not stored. Stored when the series ends.
 	/// </summary>
 	public static uint Record(Lumina.Excel.Sheets.Action hit, IBattleChara target, IBattleChara source, float share,
-		List<uint> appliedByHit, bool listedOrMarked, int reached, AbsorbedDamage.Hit? barrier)
+		List<uint> appliedByHit, bool listedOrMarked, int reached, AbsorbedDamage.Hit? barrier, bool softened)
 	{
 		// MayCount was asked about this very hit just before, unless list or marker name it.
 		var known = !listedOrMarked && _checked.Source == source.GameObjectId && _checked.Target == target.GameObjectId
@@ -543,6 +546,7 @@ internal static class TankbusterTable
 
 		// Aimed only while every hit came through a cast at its own target; one under list, marker or a known cast ends it.
 		series.AimedOnly &= !listedOrMarked && cast is not { Tankbuster: true } && (aimed || series.Cast is { Aimed: true });
+		series.Softened |= softened;
 		series.Last = now;
 		series.Hits++;
 		if (cast != null)
@@ -641,8 +645,9 @@ internal static class TankbusterTable
 	// A454). Stored once, when it ends: until then a later hit can still spoil it, and the table only rises.
 	/// <summary>
 	/// Stores an ended hit series: its sum, under vulnerability or without, its span and whether a listed area action
-	/// hit tanks alone go into the tankbuster table's revisions, for a non-tank into the table of aimed hits. Discards
-	/// one spoiled, incomplete or without damage, and traces the outcome.
+	/// hit tanks alone go into the tankbuster table's revisions, for a non-tank into the table of aimed hits. One under
+	/// vulnerability, blocked, parried or cut short by a death or the fight's end raises the figure without confirming
+	/// it. Discards one spoiled, incomplete or without damage, and traces the outcome.
 	/// </summary>
 	private static void Store(Series series)
 	{
@@ -659,9 +664,14 @@ internal static class TankbusterTable
 			return;
 		}
 
+		// Cut short by a death or the fight's end, or blocked or parried: possibly less than the cast takes, so it raises the
+		// figure and confirms nothing.
+		var cut = series.Open(DateTime.UtcNow) || Watcher.IsDead(series.TargetId) || Watcher.IsDead(series.SourceId);
+		var clean = !series.Vulnerable && !series.Softened && !cut;
+		what += (cut ? ", cut short" : string.Empty) + (series.Softened ? ", blocked or parried" : string.Empty);
 		if (series.NonTank)
 		{
-			StoreAimedHit(series, span, what);
+			StoreAimedHit(series, span, what, clean);
 			return;
 		}
 
@@ -690,7 +700,7 @@ internal static class TankbusterTable
 			AimedOnly = series.AimedOnly,
 			Span = span,
 			TankOnly = series.TankOnly,
-		}, !series.Vulnerable);
+		}, clean);
 
 		DefenseTrace.Line(what + (series.AimedOnly ? ", known only as a cast at its own target" : string.Empty)
 			+ (series.TankOnly ? ", on the area list but hit tanks alone - a tankbuster for them from now on" : string.Empty)
@@ -704,7 +714,7 @@ internal static class TankbusterTable
 	/// members of other jobs can read it, under vulnerability or without, with its span, and traces whether it raised
 	/// the stored value.
 	/// </summary>
-	private static void StoreAimedHit(Series series, float span, string what)
+	private static void StoreAimedHit(Series series, float span, string what, bool clean)
 	{
 		bool raised;
 		lock (OtherConfiguration.AimedHitPotentialGate)
@@ -720,7 +730,7 @@ internal static class TankbusterTable
 			UnderVulnerability = series.Vulnerable ? series.Sum * series.Pool : 0f,
 			AimedOnly = true,
 			Span = span,
-		}, !series.Vulnerable);
+		}, clean);
 
 		DefenseTrace.Line(what + (raised ? " - stored" : " - not above the stored value"));
 	}
@@ -759,7 +769,12 @@ internal static class TankbusterTable
 	// The maximum HP modifier of the member's job against White Mage's, both from the job sheet: the same hit is a smaller
 	// share of a Dragoon's pool than of a mage's. Aimed hits are stored for White Mage's pool and read for the member's own,
 	// so one measured on a melee is not read too small for a healer (concept 13, "Auf einen Nicht-Tank gezielt", A1378).
-	private static float HpPool(IBattleChara member)
+	/// <summary>
+	/// The maximum HP modifier of the member's job against White Mage's, both from the job sheet: the same hit is a
+	/// smaller share of a Dragoon's pool than of a mage's. Aimed hits and area hits are stored for White Mage's pool;
+	/// aimed hits are read for the member's own (concept 13, "Auf einen Nicht-Tank gezielt", A1378).
+	/// </summary>
+	internal static float HpPool(IBattleChara member)
 	{
 		var own = member.ClassJob.ValueNullable?.ModifierHitPoints ?? 0;
 		var healer = Service.GetSheet<Lumina.Excel.Sheets.ClassJob>().GetRowOrDefault((uint)ECommons.ExcelServices.Job.WHM)?.ModifierHitPoints ?? 0;

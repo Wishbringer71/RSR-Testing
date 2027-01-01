@@ -951,17 +951,17 @@ internal sealed partial class OtherConfiguration
 	// a series refutes the old figure instead of keeping it for good. A clean reading is a whole series; a rise in the
 	// middle of one goes in unclean, raising the figure at once without counting for a refutation.
 	private static readonly RevisedStore<int> HitSeriesRevision = new(nameof(HitSeriesOnPlayer), 1, Math.Max,
-		count => count > 1, count => count, () => HitSeriesOnPlayer, HitSeriesGate, "hit series");
+		count => count > 1, count => count, () => HitSeriesOnPlayer, HitSeriesGate, "hit series", fixedFigure: false);
 
 	private static readonly RevisedStore<int> HitSeriesGapRevision = new(nameof(HitSeriesGapOnPlayer), 1, Math.Max,
-		gap => gap > 0, gap => gap, () => HitSeriesGapOnPlayer, HitSeriesGate, "hit series gap");
+		gap => gap > 0, gap => gap, () => HitSeriesGapOnPlayer, HitSeriesGate, "hit series gap", fixedFigure: false);
 
 	private static readonly RevisedStore<float> HitSeriesShareRevision = new(nameof(HitSeriesShareOnPlayer), DamageMethod, Math.Max,
 		share => float.IsFinite(share) && share > 0f, share => share, () => HitSeriesShareOnPlayer, HitSeriesGate,
-		"hit series damage");
+		"hit series damage", fixedFigure: false);
 
 	private static readonly RevisedStore<float> AreaSeriesSpanRevision = new(nameof(AreaSeriesSpan), 1, Math.Max,
-		span => float.IsFinite(span) && span > 0f, span => span, () => AreaSeriesSpan, null, "area series span");
+		span => float.IsFinite(span) && span > 0f, span => span, () => AreaSeriesSpan, null, "area series span", fixedFigure: false);
 
 	// Stage 7 (concept 13, A1050): the Crucible's values by rank revise over game versions - at one rank the team is as
 	// strong, so a new version, not the team, tells the readings apart. The runs counted beside them pass through; the

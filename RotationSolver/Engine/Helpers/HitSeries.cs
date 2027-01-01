@@ -42,6 +42,12 @@ internal static class HitSeries
 
 		// Taken above the content's level or the attacker's: smaller than in sync, so its damage is not learned.
 		public bool OutOfSync;
+
+		// A hit of it was blocked or parried, so its damage is smaller than the action's.
+		public bool Softened;
+
+		// Who struck last.
+		public ulong Source;
 		public float Learnable => OutOfSync ? 0f : Share;
 	}
 
@@ -79,8 +85,10 @@ internal static class HitSeries
 	/// <param name="dealtDamage">Whether the report holds a damage entry on him, also one of zero.</param>
 	/// <param name="unmitigatedShare">The share of his maximum HP it took, unmitigated, as the area table stores a hit.</param>
 	/// <param name="damagedOthers">Whether it damaged at least one other party member.</param>
+	/// <param name="source">Who struck: his death while the series runs cuts it short.</param>
 	/// <param name="outOfSync">Whether the hit is smaller than in sync: its count and gap are learned, its damage is not.</param>
-	internal static void RecordHit(uint actionId, bool dealtDamage, float unmitigatedShare, bool damagedOthers, bool outOfSync)
+	/// <param name="softened">Whether it was blocked or parried: the damage of such a series confirms nothing.</param>
+	internal static void RecordHit(uint actionId, bool dealtDamage, float unmitigatedShare, bool damagedOthers, ulong source, bool outOfSync, bool softened)
 	{
 		var window = Window;
 		if (!dealtDamage || !damagedOthers || window <= 0f)
@@ -94,6 +102,8 @@ internal static class HitSeries
 		if (_open.TryGetValue(actionId, out var series))
 		{
 			series.Share += share;
+			series.Source = source;
+			series.Softened |= softened;
 			if ((now - series.LastCounted).TotalSeconds >= TriggerSpacingSeconds)
 			{
 				var gap = now - series.LastCounted;
@@ -110,7 +120,7 @@ internal static class HitSeries
 			return;
 		}
 
-		_open[actionId] = new Series { First = now, LastCounted = now, Counted = 1, Share = share, OutOfSync = outOfSync };
+		_open[actionId] = new Series { First = now, LastCounted = now, Counted = 1, Share = share, Source = source, OutOfSync = outOfSync, Softened = softened };
 	}
 
 	/// <summary>
@@ -151,7 +161,7 @@ internal static class HitSeries
 
 		if (higher)
 		{
-			OtherConfiguration.MeasureHitSeries(actionId, series.Counted, gap, series.Learnable, false);
+			OtherConfiguration.MeasureHitSeries(actionId, series.Counted, gap, series.Learnable, false, false);
 		}
 	}
 
@@ -184,14 +194,14 @@ internal static class HitSeries
 
 	/// <summary>
 	/// Stores a finished series - hits, longest gap and damage share - in the learned figures and traces it; the damage
-	/// is left out when it was taken out of sync, and one that was cut short only counts as an unclean reading. A
-	/// single hit or a series without damage is dropped.
+	/// is left out when it was taken out of sync and counts as unclean when a hit was blocked or parried, and a series
+	/// that was cut short is an unclean reading as a whole. A single hit or a series without damage is dropped.
 	/// </summary>
 	private static void Close(uint actionId, Series series)
 	{
 		if (series.Counted > 1 && series.Share > 0f)
 		{
-			OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Learnable, !series.Cut);
+			OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Learnable, !series.Cut, !series.Cut && !series.Softened);
 			float learned;
 			lock (OtherConfiguration.HitSeriesGate)
 			{
@@ -206,14 +216,20 @@ internal static class HitSeries
 	/// <summary>
 	/// The player died or the fight ended: every series not over by its learned gap is cut short and confirms no figure.
 	/// </summary>
-	internal static void CutShort()
+	internal static void CutShort() => CutShort(static _ => true);
+
+	/// <summary>
+	/// Marks every open series for which ended holds as cut short, unless its learned gap already shows it over; it
+	/// then confirms no figure.
+	/// </summary>
+	private static void CutShort(Func<Series, bool> ended)
 	{
 		var now = DateTime.UtcNow;
 		lock (OtherConfiguration.HitSeriesGate)
 		{
 			foreach (var (id, series) in _open)
 			{
-				series.Cut |= !Over(id, series, now);
+				series.Cut |= ended(series) && !Over(id, series, now);
 			}
 		}
 	}
@@ -438,10 +454,10 @@ internal static class HitSeries
 	}
 
 	/// <summary>
-	/// Once per frame, after the party list: closes the series whose window has passed, and judges every hold of the party
-	/// heal tools against the party's level now - a fall under the area heal ability threshold before its series is over
-	/// is a failure, and that action is not held from again in this session; a series over without one is a success. Both
-	/// go to the trace (concept 08, "Die Menge der Serie", *Selbstprüfung*).
+	/// Once per frame, after the party list: cuts short the series whose striker died, or all when the player died,
+	/// closes those whose window has passed, and judges every hold of the party heal tools: a fall of the party under
+	/// the area heal ability threshold before its series is over is a failure, and that action is not held from again
+	/// in this session; a series over without one is a success. Both go to the trace.
 	/// </summary>
 	internal static void Update()
 	{
@@ -452,6 +468,10 @@ internal static class HitSeries
 			if (Player.Object?.IsDead == true)
 			{
 				CutShort();
+			}
+			else
+			{
+				CutShort(static series => Watcher.IsDead(series.Source));
 			}
 
 			CloseEnded(now, window);

@@ -64,9 +64,9 @@ public static partial class Watcher
 
 		public Dictionary<ulong, float> Shares { get; } = [];
 
-		// Whom it struck under a vulnerability, and which of those struck are tanks: what the others took is the clean reading
-		// (SoundSum).
-		public HashSet<ulong> Vulnerable { get; } = [];
+		// Whose reading is no clean one - struck under a vulnerability, or the hit blocked or parried -, and which of those
+		// struck are tanks: what the others took is the clean reading (SoundSum).
+		public HashSet<ulong> Unsound { get; } = [];
 		public HashSet<ulong> Tanks { get; } = [];
 		public int BeyondHealth { get; set; }
 		public float HardestBeyond { get; set; }
@@ -105,8 +105,9 @@ public static partial class Watcher
 	// The share is stored unmitigated (A441), as the tankbuster table stores its hits (UnmitigatedScale). Read raw, a raidwide
 	// whose first landing the party took under three mitigations stood too low until a hit under less raised it
 	// (Seelenüberfluss, 26.10.2026: 25 % measured, about 34 % unmitigated, A419).
-	private static void NoteAreaHit(AreaLanding landing, ActionEffectSet set, IBattleChara member, uint amount, IBattleChara? caster)
+	private static void NoteAreaHit(AreaLanding landing, ActionEffectSet set, IBattleChara member, EffectEntry entry, IBattleChara? caster)
 	{
+		var amount = FullAmount(entry);
 		landing.Entries++;
 		if (member.MaxHp == 0)
 		{
@@ -124,11 +125,13 @@ public static partial class Watcher
 			return;
 		}
 
-		var scale = UnmitigatedScale(landing.ActionId, member, caster);
-		var vulnerable = member.CarriesVulnerabilityUp();
+		// Stored for White Mage's pool, the smallest: the same hit is up to 9 % less of a melee's, so a party of melee would
+		// otherwise read an unchanged hit as a weakened one (concept 13, rule 2).
+		var scale = UnmitigatedScale(landing.ActionId, member, caster) * TankbusterTable.HpPool(member);
+		var unsound = member.CarriesVulnerabilityUp() || IsSoftened(entry);
 		if (AbsorbedDamage.Follow(set, member) is not { } hit)
 		{
-			AddAreaShare(landing, id, reported, scale, vulnerable, tank);
+			AddAreaShare(landing, id, reported, scale, unsound, tank);
 			return;
 		}
 
@@ -140,16 +143,16 @@ public static partial class Watcher
 			landing.Absorbed += taken.Share > 0f ? 1 : 0;
 			landing.MostAbsorbed = Math.Max(landing.MostAbsorbed, taken.Share);
 			landing.WithoutLoss += amount == 0 && taken.Share <= 0f && taken.Exact ? 1 : 0;
-			AddAreaShare(landing, id, reported + taken.Share, scale, vulnerable, tank);
+			AddAreaShare(landing, id, reported + taken.Share, scale, unsound, tank);
 			FinishAreaLandings();
 		});
 	}
 
 	/// <summary>
 	/// Enters what an area hit took from a member, scaled to an unmitigated hit and capped at his whole health; the
-	/// highest value per member stays. Also marks him as vulnerable or as a tank. A share of zero is ignored.
+	/// highest value per member stays. Also marks him as giving no clean reading or as a tank. A share of zero is ignored.
 	/// </summary>
-	private static void AddAreaShare(AreaLanding landing, ulong member, float share, float scale, bool vulnerable, bool tank)
+	private static void AddAreaShare(AreaLanding landing, ulong member, float share, float scale, bool unsound, bool tank)
 	{
 		if (share <= 0f)
 		{
@@ -157,9 +160,9 @@ public static partial class Watcher
 		}
 
 		landing.Shares[member] = Math.Max(landing.Shares.GetValueOrDefault(member), Math.Min(1f, Math.Min(1f, share) * scale));
-		if (vulnerable)
+		if (unsound)
 		{
-			_ = landing.Vulnerable.Add(member);
+			_ = landing.Unsound.Add(member);
 		}
 
 		if (tank)
@@ -222,7 +225,7 @@ public static partial class Watcher
 			if (counts && sound < highest)
 			{
 				OtherConfiguration.MeasureAreaShare(id, sound, true);
-				DefenseTrace.Line($"area cast {landing.Name} #{id}: {highest:P0} unmitigated under a vulnerability, {sound:P0} on the others - the clean reading");
+				DefenseTrace.Line($"area cast {landing.Name} #{id}: {highest:P0} unmitigated under a vulnerability or on a tank, {sound:P0} on the others - the clean reading");
 			}
 
 			RecordAreaSeriesSpan(id, span);
@@ -324,21 +327,21 @@ public static partial class Watcher
 
 	// A landing that can give a clean reading: no damage up on the caster, and no hit whose absorbed part stayed open - the
 	// mitigation divided out does not know it, and it raises the figure (concept 13, rule 2). A vulnerability raises it as
-	// well, but only for the member who carries it: SoundSum leaves him out.
+	// well, but only for the member who carries it, as a block or a parry lowers it only for his: SoundSum leaves both out.
 	private static bool IsCleanAreaReading(AreaLanding landing)
 		=> !landing.Strengthened && landing.Unconfirmed == 0;
 
-	// The highest sum among the members no landing of the series struck under a vulnerability; 0 where only tanks are left
-	// beside vulnerable ones, whose share of the same hit is smaller than the party's. A vulnerability the hit itself lays
+	// The highest sum among the members no landing of the series struck under a vulnerability, blocked or parried; 0 where
+	// only tanks are left, whose share of the same hit is smaller than the party's. A vulnerability the hit itself lays
 	// counts where it already stands when the effect arrives: one clean reading too few, which only holds a later lowering
 	// back.
 	private static float SoundSum(AreaSeries series)
 	{
 		var sound = 0f;
-		var party = series.Vulnerable.Count == 0;
+		var party = false;
 		foreach (var (member, sum) in series.Sums)
 		{
-			if (!series.Vulnerable.Contains(member))
+			if (!series.Unsound.Contains(member))
 			{
 				sound = Math.Max(sound, sum);
 				party |= !series.Tanks.Contains(member);
@@ -370,8 +373,8 @@ public static partial class Watcher
 		public readonly Dictionary<ulong, float> Sums = [];
 		public readonly Dictionary<ulong, DateTime> LandedBy = [];
 
-		// Whom a landing of it struck under a vulnerability, and which of those struck are tanks (SoundSum).
-		public readonly HashSet<ulong> Vulnerable = [];
+		// Who gives no clean reading, and which of those struck are tanks (SoundSum).
+		public readonly HashSet<ulong> Unsound = [];
 		public readonly HashSet<ulong> Tanks = [];
 
 		// Whether its landings were measured (RecordAreaSeriesSpan): only then is its whole span a reading when it ends.
@@ -386,7 +389,8 @@ public static partial class Watcher
 		public bool Clean = true;
 		public bool Owed;
 
-		// The fight ended or nobody in the party was left alive before it was over: its figures may be a part (A1548).
+		// The fight ended, the caster died or nobody in the party was left alive before it was over: its figures may be a part
+		// (A1548).
 		public bool Cut;
 	}
 
@@ -437,9 +441,10 @@ public static partial class Watcher
 	}
 
 	/// <summary>
-	/// Closes every area series whose last landing lies further back than the action's cast time: nothing can follow it any
-	/// more. Asked every frame, so the last series of a fight is measured too. One with a landing whose absorbed part is still
-	/// open waits for it.
+	/// Closes every area series whose last landing lies further back than the action's cast time: nothing can follow it
+	/// any more. Asked every frame, so the last series of a fight is measured too. One with a landing whose absorbed
+	/// part is still open waits for it. Before that, marks as cut short each one during which the fight ended, a caster
+	/// died or nobody in the party was left alive.
 	/// </summary>
 	internal static void CloseEndedAreaSeries()
 	{
@@ -452,7 +457,7 @@ public static partial class Watcher
 		var cut = !DataCenter.InCombat || !DataCenter.PartyMembers.Exists(static member => member is { IsDead: false });
 		foreach (var (listed, series) in _areaSeries)
 		{
-			series.Cut |= cut && (now - series.Last).TotalSeconds <= series.CastSeconds;
+			series.Cut |= (cut || AnyDead(series.LandedBy.Keys)) && (now - series.Last).TotalSeconds <= series.CastSeconds;
 			if ((now - series.Last).TotalSeconds > series.CastSeconds && !HasOpenLanding(listed))
 			{
 				_ = _areaSeries.Remove(listed);
@@ -460,6 +465,23 @@ public static partial class Watcher
 			}
 		}
 	}
+
+	/// <summary>Returns whether the object table shows any of these casters dead.</summary>
+	private static bool AnyDead(Dictionary<ulong, DateTime>.KeyCollection casters)
+	{
+		foreach (var caster in casters)
+		{
+			if (IsDead(caster))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>Whether the object table shows this figure dead; one that is gone from it is not known to be.</summary>
+	internal static bool IsDead(ulong id) => id != 0 && Svc.Objects.SearchById(id) is IBattleChara { IsDead: true };
 
 	/// <summary>
 	/// True while a landing of this listed action still waits for its measurement, so its series must not be closed
@@ -524,7 +546,7 @@ public static partial class Watcher
 			highest = Math.Max(highest, sum);
 		}
 
-		series.Vulnerable.UnionWith(landing.Vulnerable);
+		series.Unsound.UnionWith(landing.Unsound);
 		series.Tanks.UnionWith(landing.Tanks);
 		sound = SoundSum(series);
 		return highest;
@@ -719,7 +741,7 @@ public static partial class Watcher
 			{
 				if (effect.TargetID == member.GameObjectId && TryGetDamageEntry(effect, out var entry))
 				{
-					NoteAreaHit(landing, set, member, FullAmount(entry), set.Source as IBattleChara);
+					NoteAreaHit(landing, set, member, entry, set.Source as IBattleChara);
 				}
 			}
 		}
@@ -771,6 +793,25 @@ public static partial class Watcher
 		}
 
 		return share;
+	}
+
+	// A block or a parry takes part of the hit off, and no status carries it: the reading is smaller than the hit.
+	private static bool IsSoftened(EffectEntry entry)
+		=> entry.type is ActionEffectType.BlockedDamage or ActionEffectType.ParriedDamage;
+
+	/// <summary>Whether any damage an action did to one target was blocked or parried.</summary>
+	private static bool IsSoftenedOn(ActionEffectSet set, ulong targetId)
+	{
+		var softened = false;
+		foreach (var effect in set.TargetEffects)
+		{
+			if (effect.TargetID == targetId)
+			{
+				effect.ForEach(entry => softened |= IsSoftened(entry));
+			}
+		}
+
+		return softened;
 	}
 
 	// The statuses an effect set puts on one target: the entry's value is the status id.

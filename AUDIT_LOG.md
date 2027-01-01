@@ -45972,6 +45972,17 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Vorhersage:* Nach „area cast landed: … #35610 … (0 party members reached)“ folgt „follow-up of #35610: … #35612“ (bis #35614); fehlt sie, greift die Zuordnung nicht.
 - *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1724 · Gelernte Werte: was als saubere Messung zählt (01.01.2027)
+
+- *Umfang:* Schritt 3, TODO-Zeile „Gelernte Werte“, zwei weitere Teile; offen bleibt der Versionssprung.
+- *Im Kampf:* Eine saubere Messung darf einen alten Wert senken und Schutz einsparen. Ein geblockter Treffer fällt um mindestens 10 % kleiner aus, ein Anteil am Tank kleiner als am Heiler, eine Serie, in der der Gegner stirbt, kleiner als die ganze. Jede davon hätte nach einem Patch einen unveränderten Treffer als abgeschwächt gelten lassen; die nächste volle Landung träfe eine Gruppe ohne Minderung.
+- *Fläche:* Ein Mitglied, das blockt, pariert oder unter Verwundbarkeit steht, zählt nicht zur sauberen Messung, und ohne einen Nicht-Tank unter den übrigen gibt es keine. Der Anteil steht auf den Vorrat des Weißmagiers umgerechnet, wie bei gezielten Treffern.
+- *Tankbuster, gezielte Treffer, Serie auf den Spieler:* Block, Parade, Tod des Getroffenen oder Wirkenden und das Kampfende machen die Serie unsauber: Sie hebt den Wert, bestätigt aber nichts. Bei der Serie auf den Spieler betrifft Block und Parade nur den Schaden, nicht Zahl und Pause.
+- *Regel 5b:* Sie gilt nicht mehr für Zahl, Pause, Dauer und Gesamtschaden einer Serie. Diese fallen schon kleiner aus, wenn jemand aus der Serie herausläuft; eine einzige kurze Serie senkte sie.
+- *Antithese:* „Ein Paladin bestätigt so kaum noch einen Wert, und RSR mindert zu oft.“ Er blockt und pariert nur einen Teil seiner Treffer, und ein unbestätigter Wert kostet höchstens eine Abwehr mehr, ein falsch gesenkter ein Leben. „Die Umrechnung auf den Weißmagier überschätzt Nahkämpfer“: um höchstens 9 %, in der schützenden Richtung.
+- *Preis:* Die Umrechnung hebt neue Werte gegen alte, ohne neue Nummer des Messverfahrens; alte Werte aus Gruppen von Nahkämpfern bleiben bis zur nächsten Landung um bis zu 9 % zu klein, wie vorher.
+- *Prüfgrad:* Lesen, Compile, Prüfrahmen der Speicher (`revision_harness/run.sh`) ohne Befund; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
