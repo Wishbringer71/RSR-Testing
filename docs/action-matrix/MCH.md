@@ -271,6 +271,7 @@ Jeder Aufruf der Aktion trägt eine eigene Bedingung; hält sie an, verfällt da
 
 - Full Metal Field: 2 Aufruf(e), mit Rückfall vor Ablauf
 - Hypercharge: 6 Aufruf(e), mit Rückfall vor Ablauf
+- Wildfire: 4 Aufruf(e), **ohne Rückfall vor Ablauf**
 
 ### Unvollständige Beschreibungen
 

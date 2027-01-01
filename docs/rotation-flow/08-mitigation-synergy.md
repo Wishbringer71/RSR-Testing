@@ -2790,7 +2790,8 @@ Werte; allein die begrenzte Probe zieht andere Zufallszahlen.
 | Vollgruppe, Treffer auf zwei bis sechs | 76 · 42,8 | 88 · 37,9 (1,4) | 82 · 42,7 (1,3) |
 
 Bei gleicher Zahl Heilzauber sterben gleich viele oder weniger als mit höheren Schwellen; die Rechnung ist also besser
-und nicht nur vorsichtiger. Preis: 0,2 bis 5 Heilzauber je Kampf von 180 s über alle Heiler. An Gegnern in 27 Mitschnitten
+und nicht nur vorsichtiger. Preis: 0,2 bis 5 Heilzauber je Kampf von 180 s über alle Heiler. Mit Treffern ohne Vorwarnung, wie sie gemessen
+sind (Konzept 18, „Heilung“), kostet das Überspringen 0,4 (0,15) Tote in der Leichtgruppe und 1,6 (0,65) im Raid mehr und spart 0,8 und 2,2 Heilzauber. An Gegnern in 27 Mitschnitten
 gerechnet, wo keine Heilung den Verlauf stört, gibt sie öfter eine Antwort (92 statt 87 % der Zeitpunkte in den letzten
 15 s vor dem Tod) bei gleichem Fehler.
 An den Gesundheitsverläufen der Gruppe in denselben 27 Mitschnitten (nachgebildet, 1,28 Mio. Mitgliedssekunden, gezählt 24.12.2026) sagt
@@ -2827,7 +2828,9 @@ nötig, auch nicht die Grenze zwischen „bewältigbar" und „aussichtslos". Di
 Proben Tiefe, eine Probe je Sekunde, 2,5 s Mindestbeobachtung (`CheckSpan`), Mittel über fünf Proben, Begrenzung des
 Korrekturfaktors auf 0,25 bis 4 und dessen Glättung. Sie bleiben, wie sie sind (A1311): Im Heilmodell
 (`heal_policy_model.py --constants`, 6000 Kämpfe je Lage) rettet kein anderer Wert mehr Leben, als höhere Heilschwellen
-mit derselben Zahl Heilzauber retten.
+mit derselben Zahl Heilzauber retten. Das gilt auch mit Treffern, wie sie gemessen sind (Konzept 18, „Heilung“): Obergrenze 2 kostet im Raid 1,5 (0,5) Tote
+mehr, Obergrenze 8 spart 0,7 (0,4) bei 25,6 Heilzaubern, so viel wie 4 Punkte höhere Zauberschwellen bei 26,1 (0,4); kein Wert hilft in beiden Lagen über die
+Streuung hinaus.
 
 *Der Maßstab.* Jede Konstante, die früher warnt, senkt die Toten – und kostet Heilzauber. Dasselbe tun höhere Schwellen,
 und die stellt der Spieler selbst ein. Eine andere Konstante lohnt deshalb nur, wenn sie bei gleicher Zauberzahl weniger
@@ -2927,7 +2930,8 @@ Mitglied, ohne je wegzusehen.
   Im Heilmodell (`heal_policy_model.py --sample-cap`, Voreinstellungen, 6000 Kämpfe je Lage auf denselben Zufallszahlen,
   gerechnet 31.12.2026; in Klammern der Standardfehler der Differenz) kostet die Begrenzung Mitglieder – Leichtgruppe mit
   Treffern ohne Vorwarnung 2,0 statt 1,5 Tote je 100 Kämpfe (0,2), Treffer auf zwei bis sechs
-  Mitglieder 80 statt 78 (0,9), im Raid 3,0 statt 2,7 (0,2, in der Streuung) – und spart 0,2 bis 3,9 Heilzauber je Kampf von 180 s über alle Heiler. Die Nachbildung am
+  Mitglieder 80 statt 78 (0,9), im Raid 3,0 statt 2,7 (0,2, in der Streuung) – und spart 0,2 bis 3,9 Heilzauber je Kampf von 180 s über alle Heiler. Mit Treffern, wie
+  sie gemessen sind (Konzept 18, „Heilung“), sind es im Raid 20,2 statt 19,2 (0,5), in der Leichtgruppe kein messbarer Unterschied. Die Nachbildung am
   Mitschnitt kann das nicht zeigen: Ihr Verlauf enthält die Heilungen, die die ungebremste Warnung auslöste, und ein
   Tief, das eine solche Heilung verhinderte, zählt dort als Fehlwarnung.
 - **Gelesen wird die korrigierte Zeit** (`GetCorrectedTTK` = `GetTTK` geteilt durch den Faktor). Die Korrektur setzt
@@ -3006,7 +3010,8 @@ Standardfehler der Differenz zur ersten Spalte):
 | Vollgruppe, Treffer auf zwei bis sechs | 76,35 | 78,0 (0,7) | 78,6 (0,8) | 110,8 (1,7) | 77,1 (0,7) | 76,30 (0,08) | 42,8 · 42,1 · 41,4 · 33,0 · 40,4 · 42,8 |
 
 Die Regel spart im Dungeon ein Fünftel der Heilzauber und in den übrigen Lagen höchstens ein Zehntel Zauber je Kampf; in keiner
-Lage unterscheiden sich die Toten messbar. Eine niedrigere Heilschwelle ist der Maßstab, denn sie spart ebenfalls Zauber: Ein Punkt weniger
+Lage unterscheiden sich die Toten messbar, auch nicht mit Treffern, wie sie gemessen sind (Konzept 18, „Heilung“; dort kostet „nur
+wiederholter Schaden“ 0,3 (0,1) und 1,4 (0,5) Tote mehr). Eine niedrigere Heilschwelle ist der Maßstab, denn sie spart ebenfalls Zauber: Ein Punkt weniger
 kostet bei großen Treffern ohne Vorwarnung 3,5 und bei Treffern auf zwei bis sechs 1,6 Tote je 100 Kämpfe und spart im Dungeon ein Viertel dessen, was die Regel spart. In der
 Leichtgruppe mit kleineren Treffern und im Raid liegt sein Preis im Rauschen (+0,4 und +0,1), dafür spart er dort einen halben bis einen Zauber.
 
@@ -3145,7 +3150,8 @@ Zauber. Eine Fähigkeit hat diese Lücke nicht; sie geht im nächsten Webeplatz,
 
 - Der kürzere Vorlauf spart Heilzauber und kostet Tote in jeder Lage, in der überhaupt jemand stirbt. Die Annahme, die
   früher gefallene Lilie fehle danach einem Notfall, trifft im Modell nicht zu: Es führt die Lilien mit drei Plätzen und
-  20 s je Lilie, und mit dem Vorlauf 0 für sie sterben mehr, nicht weniger.
+  20 s je Lilie, und mit dem Vorlauf 0 für sie sterben mehr, nicht weniger. Mit Treffern, wie sie gemessen sind (Konzept 18, „Heilung“),
+  sterben im Raid mit der Wirkzeit 1,3 (0,5) und mit Vorlauf 0 für die Lilie 3,1 (0,6) mehr, in der Leichtgruppe 0,2 (0,1) und 0,4 (0,2).
 - Mit höheren Zauberschwellen auf gleich viele Zauber gebracht, ist der kürzere Vorlauf nirgends
   besser: gleich in der Leichtgruppe und bei Treffern auf einen Teil der Gruppe, etwas unsicherer im Raid. Der
   Unterschied ist also keine bessere Vorhersage, sondern im Wesentlichen dieselbe Haltung wie eine um etwa zwei bis drei

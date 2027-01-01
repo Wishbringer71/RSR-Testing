@@ -1673,8 +1673,10 @@ gerechnet 31.12.2026; Tote je 100 Kämpfe · Heilzauber je Kampf):
 | Leichtgruppe, Treffer ohne Vorwarnung | 5,1 · 22,4 | 1,3 · 21,5 | −3,7 (0,5) |
 | Raid | 3,9 · 26,7 | 2,8 · 25,9 | −1,1 (0,2) |
 | Vollgruppe, Treffer auf zwei bis sechs | 82 · 45,5 | 76 · 42,8 | −5,9 (0,9) |
+| Leichtgruppe, Treffer ohne Vorwarnung wie gemessen | 2,6 · 15,9 | 1,3 · 15,3 | −1,3 (0,3) |
+| Raid, Treffer ohne Vorwarnung wie gemessen | 21,3 · 23,4 | 19,2 · 22,8 | −2,2 (0,5) |
 
-Die Richtung hält, wenn der andere Heiler der alten Regel folgt, ohne Lilien und mit einer um ein Viertel kleineren oder
+Wie oft und wie groß sie gemessen sind, steht in Konzept 18, „Heilung“. Die Richtung hält, wenn der andere Heiler der alten Regel folgt, ohne Lilien und mit einer um ein Viertel kleineren oder
 größeren Flächenheilung (je 700 Kämpfe); mit der kleineren schrumpft der Gewinn bei Treffern auf zwei bis sechs in die Streuung
 (−2,3; 2,3). Preis: Die Überheilung steigt um 2 bis 12 Punkte.
 

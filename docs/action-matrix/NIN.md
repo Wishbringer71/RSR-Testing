@@ -144,8 +144,6 @@ direkt: 52 · nur gelesen: 1 · ungenutzt: 1 · über andere Aktion: 8
 | Armor Crush | Regel prüft | Aeolian Edge |
 | Armor Crush | ComboIds | Gust Slash |
 | Assassinate | Regel prüft | Dream Within a Dream |
-| Bhavacakra | Regel prüft | Bunshin |
-| Bhavacakra | Regel prüft | Mug |
 | Chi | ActionCheck liest | Chi |
 | Chi | ActionCheck liest | Chi |
 | Chi | Regel prüft | Doton |
@@ -160,9 +158,6 @@ direkt: 52 · nur gelesen: 1 · ungenutzt: 1 · über andere Aktion: 8
 | Fuma Shuriken | Regel prüft | Katon |
 | Gust Slash | ComboIds | Spinning Edge |
 | Hakke Mujinsatsu | ComboIds | Death Blossom |
-| Hellfrog Medium | Regel prüft | Bhavacakra |
-| Hellfrog Medium | Regel prüft | Bunshin |
-| Hellfrog Medium | Regel prüft | Mug |
 | Hide | Regel prüft | Ten |
 | Jin | Regel sperrt vorher | Huton |
 | Jin | ActionCheck liest | Jin |
@@ -178,8 +173,6 @@ direkt: 52 · nur gelesen: 1 · ungenutzt: 1 · über andere Aktion: 8
 | Kassatsu | Regel prüft | Jin |
 | Kassatsu | Regel prüft | Ten |
 | Meisui | StatusNeed ShadowWalker | Suiton |
-| Meisui | Regel prüft | Ten Chi Jin |
-| Meisui | Regel prüft | Trick Attack |
 | Mug | Regel prüft | Dokumori |
 | Ten Chi Jin | Regel prüft | Meisui |
 | Ten Chi Jin | Regel prüft | Ten |
@@ -232,7 +225,7 @@ Jeder Aufruf der Aktion trägt eine eigene Bedingung; hält sie an, verfällt da
 - Fleeting Raiju: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Goka Mekkyaku: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Hyosho Ranryu: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
-- Meisui: 2 Aufruf(e), mit Rückfall vor Ablauf
+- Meisui: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Phantom Kamaitachi: 2 Aufruf(e), mit Rückfall vor Ablauf
 - Trick Attack: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 

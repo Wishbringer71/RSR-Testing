@@ -35,12 +35,7 @@ Keine.
 ### Konzepte und Code nacheinander weiter optimieren · N, R, U
 Sein Auftrag, 31.12.2026: „Code und Konzepte weiter optimieren. Gesamtheitlich, kausal, strukturiert, modular, objektorientiert, doppelungen auflösen,
 synergieeffekte nutzen. […] Durchläuft alle hintereinander bis zum Plateau“. *Im Kampf:* Eine Regel, die an zwei Stellen steht oder eine andere nicht
-kennt, wirkt in derselben Lage verschieden. *Nächster Schritt:* nach den übrigen Einträgen dieser Liste je Konzept zuerst das Konzept in sich, dann das
-Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README.md`).
-
-### Im Konzept entschieden, im Code zu bauen · N, R
-Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
-- *Heilmodell:* die Lagen auf die gemessene Häufigkeit unangekündigter Treffer stellen (`heal_policy_model.py`). Konzept 18.
+kennt, wirkt in derselben Lage verschieden. *Nächster Schritt:* der Code gegen die Konzepte (jedes Konzept in sich und sein Audit sind durch). *Konzept:* alle (Index: `docs/rotation-flow/README.md`).
 
 ## Technische Schuld
 

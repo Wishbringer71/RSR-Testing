@@ -46417,6 +46417,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 *Dazu:* Konzept 14 nennt jetzt, dass Ninki auch vor Meisui ausgegeben wird (A1764).
 *Prüfgrad:* statisch, Spielblatt, Compile.
 
+### A1768 · Heilschwellen mit gemessener Größe der Treffer: kein Knick, die Voreinstellung bleibt (01.01.2027)
+
+*Frage:* Die Lagen des Heilmodells zogen Treffer ohne Vorwarnung aus gesetzten Spannen. Ändert sich ein Urteil, wenn Häufigkeit, Breite und Größe aus den Mitschnitten kommen?
+*Gemessen* (43 Mitschnitte vom 05. bis 30.12.2026, Mitglieder außer Tanks, ab 15 % und unter 100 % ihrer LP): Leichtgruppe 646 Kampfminuten, 0,93 Treffer je 180 s in 0,83 Ereignissen, 15 % davon ab 40 % der LP; Vollgruppe und Allianz 1.026 Kampfminuten, 5,52 in 3,04 Ereignissen, 19 %. 52 Treffer ab 100 % ausgeschlossen: Keine Schwelle überlebt sie. Die erste Zählung verglich die Ankündigung nur nach Id und kam auf 8,8 statt 5,5; berichtigt auf Id oder Name.
+*Modell:* zwei neue Lagen neben den alten (`heal_policy_model.py`, 6000 Kämpfe je Zelle; Regeln, Schwellen, Probe, Gründe, Vorlauf und alle Konstanten).
+*Widerlegt (C313):* Die Schwellen ab Werk stehen nicht an einem Knick. 5 Punkte höher sterben in der Leichtgruppe 0,3 (0,15) weniger je 100 Kämpfe, 10 Punkte höher im Raid 1,5 (0,5); 5 Punkte tiefer in der Leichtgruppe 0,6 (0,2) mehr.
+*Entscheidung:* Die Voreinstellung bleibt. Ein gerettetes Leben kostet 320 bis 525 Heilzauber, ein Mehrfaches des Schadens, den ein Tod kostet *[Schätzung, Rechnung in Konzept 18]*. *Stärkste Gegenthese:* Ein Tod kann den Versuch beenden; zöge jeder zweite einen Abbruch nach sich, lohnten höhere Schwellen. Dann hebt der Spieler sie; Konzept 18 nennt ihm Gewinn und Preis.
+*Bestätigt in den neuen Lagen:* Fläche statt Einzelheilung (1,3 und 2,2 Tote weniger), ungekappte Probe, volle Proben, Gründe für die Heilung, Vorlauf von einem GCD. Keine Konstante der Vorausschau schlägt höhere Schwellen bei gleicher Zauberzahl. Am Plugin ändert sich nichts.
+*Prüfgrad:* Modell und Mitschnitte; Selbsttest hält Häufigkeit, Größe und Ziele der neuen Lagen gegen die Messung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -46884,3 +46894,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C310 | Gegen Göttliche Zerstörung setzt RSR bei Verbindung mit Agrias den Himmlischen Schild (A1486) | Widerrufen in A1690: Die Verbindungslinie wurde nie erkannt, der Schild ging gegen dieses Wirken nie |
 | C311 | In den Mitschnitten kommt Sticky Tongue nicht vor (A1220) | Widerrufen in A1714: Gesucht war nur der 09. bis 16.12.2026; vom 05. bis 20.12. fiel Spitze Zunge (AFC4) achtmal |
 | C312 | Die Halteregel vor einer Pause verliert mit der Rechnung bis zum Fall des Ziels 0,066 s je Pause gegen die bessere Wahl (A1466, A1468, A1470, A1477) | Widerrufen in A1715: Das gilt nur bei bekanntem Fall. Mit dem gemessenen Fehler der Schätzung sind es 1,91 s allein und 0,60 s in der Gruppe, mehr als ganz ohne Halten |
+| C313 | Die Heilschwellen ab Werk stehen am Knick: 10 Punkte höher rettet nichts Messbares (A1709) | Widerrufen in A1768: Mit gemessener Größe der Treffer sterben im Raid 1,5 je 100 Kämpfe weniger. Die Voreinstellung bleibt wegen des Preises, nicht weil Höheres nichts bringt |

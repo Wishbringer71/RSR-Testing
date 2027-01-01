@@ -28,7 +28,7 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
 - **Die Heilschwellen bleiben Einstellungen – gegen Messregeln geprüft, keine ersetzt** (seine Frage vom 31.10.2026;
   „Heilung"; A470). Was das Spiel messen lässt, urteilt schon zur Laufzeit; was bleibt, ist sein Puffer gegen
   Schaden ohne Vorwarnung. Jede gemessene Ersatzregel kostet in einer Lage Leben oder erzwingt eine höhere Sicherheit,
-  als seine Schwellen setzen. Wer mehr Sicherheit will, hebt die vier Startschwellen um 10 Punkte; das ist so sicher wie
+  als seine Schwellen setzen. Die Werte ab Werk bleiben: Höhere retten wenige Leben zum Preis von mehreren hundert Heilzaubern je Leben. Wer mehr Sicherheit will, hebt die vier Startschwellen um 10 Punkte; das ist so sicher wie
   die beste Messregel und billiger („Heilung“, A1481).
 - **Die Wiederbelebung wartet ab Werk nicht.** „Raise delay range" steht ab Werk auf 0 bis 0 s; die Wartezeit ist eine
   Tarnung ohne Nutzen im Kampf („Tarnung: Zufallsverzögerungen“; Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“).
@@ -326,13 +326,33 @@ Prüfung).
     jeder Lage mindestens so sicher wie ohne sie und kosten außerhalb des Dungeons weniger Heilzauber (im Dungeon 0,2 mehr). *Preis:* 4 bis 7 Punkte
     mehr Überheilung, bezahlt mit Heilung, die niemand braucht, nicht mit Leben oder Zaubern. So gelten sie im
     Plugin; die erste Zeile der Tabelle ist der Vergleich ohne diese Regel.
-  - *Wie oft Treffer ohne Vorwarnung kommen* (34 Mitschnitte vom 01. bis 30.12.2026, Treffer auf Mitglieder außer Tanks ab 15 % ihrer LP;
-    angekündigt heißt: dieselbe Aktion wirkte ein Gegner binnen 10 s, oder ihre Quelle beendete binnen 2,5 s ein Wirken): je 180 s Kampf in der
-    Leichtgruppe 0,8 (658 Kampfminuten), in der Vollgruppe 5,5 (439), in der Allianz über alle 24 Mitglieder 6,6 (571); ab 40 % der LP 0,1, 1,6 und 2,3.
-    Die Lagen oben ziehen in der Leichtgruppe rund 10 je 180 s, im Raid 8, also 12-mal und 1,5-mal so viele. Mit den gemessenen Häufigkeiten
-    (3000 Kämpfe je Lage) sterben im Modell unter den Schwellen ab Werk, um 10 Punkte höheren und um 10 Punkte tieferen je 100 Kämpfe in der
-    Leichtgruppe 0,03, 0,03 und 0,6, im Raid 2,1, 1,8 (Standardfehler 0,16) und 2,9 bei 15, 18 und 12 sowie 23, 28 und 16 Heilzaubern. *Schluss:* Die
-    Schwellen ab Werk stehen am Knick: Höher bringt nichts Messbares und kostet Heilzauber, tiefer kostet Leben. Sie bleiben die Voreinstellung.
+  - *Wie oft Treffer ohne Vorwarnung kommen* (43 Mitschnitte vom 05. bis 30.12.2026, Treffer auf Mitglieder außer Tanks ab 15 % ihrer LP
+    und unter ihren ganzen LP; angekündigt heißt: dieselbe Aktion, nach Id oder Name, wirkte ein Gegner binnen 10 s, oder ihre Quelle beendete binnen
+    2,5 s ein Wirken): je 180 s Kampf in der Leichtgruppe 0,9 (646 Kampfminuten), in Vollgruppe und Allianz 5,5 (1.026); ab 40 % der LP
+    sind es 15 und 19 % davon. Die Lagen oben sind Belastungsproben mit mehr Treffern dieser Art: in der Leichtgruppe rund 10 je 180 s, im Raid 8.
+  - *Mit der gemessenen Häufigkeit, Breite und Größe* (zwei eigene Lagen des Modells, 6000 Kämpfe je Zelle, gerechnet 01.01.2027; mit der
+    Regel „Die Fläche statt der Einzelheilung, wo sie mehr heilt“; in Klammern der Standardfehler der Differenz zu den Schwellen ab Werk):
+
+    | Alle vier Startschwellen | Leichtgruppe: Tote je 100 Kämpfe | Sekunden unter 30 % · Heilzauber | Raid: Tote je 100 Kämpfe | Sekunden unter 30 % · Heilzauber |
+    |---|---|---|---|---|
+    | 10 Punkte tiefer | 2,5 (0,3) | 2,0 · 12,6 | 21,0 (0,7) | 6,0 · 15,1 |
+    | 5 Punkte tiefer | 1,9 (0,2) | 1,1 · 13,8 | 19,2 (0,6) | 5,2 · 18,9 |
+    | ab Werk | 1,3 | 0,6 · 15,3 | 19,2 | 4,7 · 22,8 |
+    | 5 Punkte höher | 1,0 (0,2) | 0,4 · 17,0 | 18,4 (0,5) | 4,2 · 26,1 |
+    | 10 Punkte höher | 1,1 (0,2) | 0,3 · 18,5 | 17,6 (0,5) | 3,8 · 27,7 |
+
+    Im Raid retten auch um 10 Punkte höhere Schwellen nur jeden zwölften. Die Reihenfolge der Regeln bleibt wie oben: Ohne die
+    Flächenregel sterben 2,6 und 21,3 statt 1,3 und 19,2, bei mehr Heilzaubern. „Heilen, wo die Heilung ganz trifft“ ist so sicher wie um
+    10 Punkte höhere Schwellen (0,9 und 18,1) und kostet hier mehr, 20,0 und 29,2 Heilzauber. Die gelernte Startschwelle verliert in der
+    Leichtgruppe doppelt so viele wie die Schwellen ab Werk (2,7); im Raid liegt sie nahe bei ihnen (18,5) und kostet 1,7 Heilzauber mehr.
+  - *Schluss für die Voreinstellung:* Einen Knick, ab dem höhere Schwellen nichts mehr retten, gibt es nicht; jede Stellung tauscht Leben gegen Heilzauber.
+    Von den Schwellen ab Werk aus kostet ein gerettetes Leben rund 500 Heilzauber in der Leichtgruppe (5 Punkte) und rund 320 im Raid
+    (10 Punkte); nach unten spart ein verlorenes rund 270 in der Leichtgruppe (5 Punkte). Sie bleiben die Voreinstellung: Tiefer
+    stirbt in der Leichtgruppe messbar jemand mehr. Höher gibt die Gruppe ein Mehrfaches des Schadens her, den ein Tod sie kostet
+    *[Schätzung: ein Heilzauber ersetzt einen Angriff von rund 350 Potenz, 320 davon rund 112.000; ein Tod kostet mit Liegezeit,
+    Schwäche und Wiederbelebung rund 12.000]*, und Sicherheit wiegt mit der Wahrscheinlichkeit (CLAUDE.md, „Spielweise“). *Gegenargument:* Ein Tod
+    kann den Versuch kosten. Zöge etwa jeder zweite einen Abbruch nach sich, lohnten höhere Schwellen *[Schätzung aus derselben Rechnung]*; in
+    blindem Fortschritt kann das so sein, und dafür hebt der Spieler sie.
   Als Ersatz der Schwellen ist keine Messregel gebaut: Die gelernte Startschwelle und das Heilen nur bei Gefahr kosten in
   einer Lage Leben; „Heilen, wo die Heilung ganz trifft“ zwänge jedem Spieler die höhere Sicherheit auf, die er sonst mit
   den Schwellen selbst wählt (seine Vorgabe, die Einstellungen zu belassen).
@@ -362,10 +382,10 @@ Prüfung).
 - **Nicht gebaut, zu klein:** Die Lilie am Überlauf auf Afflatus solatii statt laetitiae, wo sie mehr heilt, hätte an
   seinen Abenden bis zum 31.10.2026 (A470) 0 und höchstens 4 % mehr wirksame Lilienheilung gebracht (nicht jede fiel am
   Überlauf).
-- **Wenn er die Gruppe voller halten will:** Um 10 Punkte höhere Schwellen halbieren bei gemessener Trefferhäufigkeit in der Leichtgruppe die Zeit unter 30 % (0,4 auf 0,2 s je
-  180 s) und senken sie im Raid um ein Sechstel; Leben retten sie dort nicht messbar. Preis: 3 Heilzauber je Kampf in der Leichtgruppe, 5 im Raid über beide Heiler
-  (3 bis 4 % ihrer GCDs) und 4 bis 5 Punkte Überheilung. Nur wo Treffer ohne Vorwarnung zwölfmal so oft kämen, senkten sie die Toten von 1,3 auf 0,2 je 100
-  Kämpfe – in blindem Fortschritt, wenn die Gruppe Mechaniken noch verpatzt. 20 Punkte höher ist sein Bild (*Im Modell*).
+- **Wenn er die Gruppe voller halten will:** Um 10 Punkte höhere Schwellen senken bei gemessener Trefferhäufigkeit die Zeit unter 30 % in der Leichtgruppe
+  von 0,6 auf 0,3 s je 180 s und die Toten im Raid von 19,2 auf 17,6 je 100 Kämpfe. Preis: 3 Heilzauber je Kampf in der Leichtgruppe, 5 im Raid über beide
+  Heiler (3 bis 4 % ihrer GCDs) und 4 bis 5 Punkte Überheilung. Das lohnt in blindem Fortschritt, wo ein Tod den Versuch beendet und die Gruppe
+  Mechaniken noch verpatzt: In der Belastungsprobe sinken die Toten der Leichtgruppe von 1,3 auf 0,2. 20 Punkte höher ist sein Bild (*Im Modell*).
 
 - **Die Schwellen auf den Gruppendurchschnitt.** Horoscope und Lady of Crowns (Astrologe), Holos und Pneuma (Weiser),
   Fey Blessing und Indomitability unter der Notfallschwelle sowie Recitation mit Indomitability (Gelehrter) vergleichen
