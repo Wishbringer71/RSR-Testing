@@ -116,6 +116,7 @@ direkt: 49 · ungenutzt: 3
 
 | Aktion | Beziehung | zu |
 |---|---|---|
+| Feint | Regel prüft | Serpent's Ire |
 | First Generation | StatusNeed Reawakened | Status Reawakened |
 | First Legacy | StatusNeed Reawakened | Status Reawakened |
 | Flanksbane Fang | Regel sperrt vorher | Hunter's Coil |

@@ -133,7 +133,6 @@ direkt: 46 · nur gelesen: 1 · über andere Aktion: 1
 | Phantom Rush | Regel prüft | Riddle of Fire |
 | Riddle of Fire | Regel prüft | Brotherhood |
 | Riddle of Fire | Regel prüft | Perfect Balance |
-| Riddle of Fire | Regel sperrt vorher | Perfect Balance |
 | Rising Phoenix | Regel prüft | Riddle of Fire |
 | Six-sided Star | Regel prüft | Fire's Reply |
 | Six-sided Star | Regel prüft | Wind's Reply |

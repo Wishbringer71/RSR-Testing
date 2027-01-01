@@ -84,6 +84,11 @@ Baums, sondern quer dazu. Die Matrix zeigt es; eine Entscheidung verlangt es nic
 | RSR | Basisrotation (`Modify…`: `StatusNeed`, `StatusProvide`, `ComboIds`, `ActionCheck`) und Standardrotation | StatusNeed · ComboIds · ActionCheck liest · Regel prüft (Bedingung derselben oder einer umschließenden Abfrage) · Regel sperrt vorher (frühere Abfrage derselben Methode, die ohne Wirken zurückkehrt) |
 | Zeit und Wechselwirkung | Wirktexte; die Aktionssperren am Anfang der GCD- und Fähigkeitswahl und die Bewegungssperren (`Configs`) | Art (Abwehr, Heilung, Angriff, sonstige) · Kanal und die RSR-Sperre, die ihn hält · hebt Status auf · nicht nutzbar unter Status · Verlängerung mit Obergrenze · Stapel · Umschalten · Ressource erzeugt und verbraucht · Kreisläufe · leere Werte im Wirktext |
 
+*Regelkanten über Helfer und Ausdruckskörper* (A1806): Ruft eine Rotation einen zentralen Helfer, der genau eine Aktion
+wirkt (`UseFeint`, `SustainMitigationDebuff(FeintPvE)`), gilt die Bedingung um den Aufruf als Regel dieser Aktion, wie bei einem
+direkten `CanUse`. Ein Member mit Ausdruckskörper (`=>`) hat keine frühere Abfrage: „Regel sperrt vorher“ gilt nur innerhalb
+derselben Methode. Bedingungen im Inneren eines Helfers liest die Matrix nicht.
+
 *Kanäle:* Ein Kanal ist, was laut Wirktext mit einer weiteren Aktion oder einer Bewegung endet – auch in der Fassung von
 Phantom Flurry (Blaumagier), die nur die eigene zweite Aktion ausnimmt. Je Kanal nennt die Matrix, was RSR tut, bevor es
 ihn beendet: die Sperre mit eigener Option (`PldlockCasting`, `AstlockCasting`, `BlulockCasting`) oder die allgemeine Kanalhaltung

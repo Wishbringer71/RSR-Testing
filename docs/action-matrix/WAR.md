@@ -119,6 +119,7 @@ direkt: 38 · nur gelesen: 2 · ungenutzt: 1
 | Overpower | Regel sperrt vorher | Primal Rend |
 | Primal Rend | StatusNeed PrimalRendReady | Inner Release |
 | Primal Ruination | Regel sperrt vorher | Primal Rend |
+| Reprisal | Regel sperrt vorher | Shake It Off |
 | Steel Cyclone | Regel prüft | Decimate |
 | Steel Cyclone | Regel prüft | Inner Beast |
 | Steel Cyclone | Regel sperrt vorher | Primal Rend |

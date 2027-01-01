@@ -131,6 +131,8 @@ direkt: 41 · nur gelesen: 2 · ungenutzt: 1 · über andere Aktion: 3
 | Rage of Halone | Regel prüft | Royal Authority |
 | Rage of Halone | Regel prüft | Sepulchre |
 | Rage of Halone | Regel prüft | Supplication |
+| Reprisal | Regel sperrt vorher | Divine Veil |
+| Reprisal | Regel sperrt vorher | Passage of Arms |
 | Requiescat | Regel prüft | Fight or Flight |
 | Requiescat | Regel prüft | Holy Circle |
 | Riot Blade | ComboIds | Fast Blade |

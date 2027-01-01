@@ -115,33 +115,11 @@ direkt: 39 · ungenutzt: 2
 | Heavy Shot | Regel sperrt vorher | Stormbite |
 | Heavy Shot | Regel sperrt vorher | Venomous Bite |
 | Heavy Shot | Regel sperrt vorher | Windbite |
-| Ladonsbite | Regel sperrt vorher | Army's Paeon |
 | Ladonsbite | Regel sperrt vorher | Barrage |
-| Ladonsbite | Regel sperrt vorher | Caustic Bite |
-| Ladonsbite | Regel sperrt vorher | Empyreal Arrow |
 | Ladonsbite | Regel sperrt vorher | Iron Jaws |
-| Ladonsbite | Regel sperrt vorher | Mage's Ballad |
 | Ladonsbite | Regel sperrt vorher | Quick Nock |
-| Ladonsbite | Regel sperrt vorher | Radiant Finale |
-| Ladonsbite | Regel sperrt vorher | Stormbite |
-| Ladonsbite | Regel sperrt vorher | Straight Shot |
-| Ladonsbite | Regel sperrt vorher | the Wanderer's Minuet |
-| Ladonsbite | Regel sperrt vorher | the Warden's Paean |
-| Ladonsbite | Regel sperrt vorher | Venomous Bite |
-| Ladonsbite | Regel sperrt vorher | Windbite |
-| Quick Nock | Regel sperrt vorher | Army's Paeon |
 | Quick Nock | Regel sperrt vorher | Barrage |
-| Quick Nock | Regel sperrt vorher | Caustic Bite |
-| Quick Nock | Regel sperrt vorher | Empyreal Arrow |
 | Quick Nock | Regel sperrt vorher | Iron Jaws |
-| Quick Nock | Regel sperrt vorher | Mage's Ballad |
-| Quick Nock | Regel sperrt vorher | Radiant Finale |
-| Quick Nock | Regel sperrt vorher | Stormbite |
-| Quick Nock | Regel sperrt vorher | Straight Shot |
-| Quick Nock | Regel sperrt vorher | the Wanderer's Minuet |
-| Quick Nock | Regel sperrt vorher | the Warden's Paean |
-| Quick Nock | Regel sperrt vorher | Venomous Bite |
-| Quick Nock | Regel sperrt vorher | Windbite |
 | Radiant Encore | Regel sperrt vorher | Iron Jaws |
 | Radiant Encore | StatusNeed RadiantEncoreReady | Radiant Finale |
 | Radiant Finale | Regel prüft | Battle Voice |

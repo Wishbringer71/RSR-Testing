@@ -46793,6 +46793,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Nicht zusammengelegt:* Second Wind und Bloodbath – zwei Aufrufe ohne gemeinsame Bedingung, je Job mit eigener Sperre. Die Abwehr der Tanks (`CustomRotation_DefenseHold`) fragt nur den eigenen Status und eine zweite Bedingung, sie ist ein anderer Fall.
 - *Prüfgrad:* Diff je Stelle gelesen, Compile ohne Warnung, Aktionsmatrix, alle Prüfungen.
 
+### A1806 · Aktionsmatrix: Regelkanten über gemeinsame Helfer, keine Sperre aus fremden Methoden (01.01.2027)
+
+- *Anlass:* Nach A1805 verlor die Matrix bei Feint und Reprisal zehn echte Kanten, etwa „Feint wartet nach Stardiver“: `rule_edges` erkennt eine Aktion nur an ihrem eigenen `CanUse`. A1805 ging mit diesem Verlust in den Commit; `fin.sh` hält eine geänderte Matrix nicht an, ich habe sie erst danach gelesen.
+- *Behoben:* `expand_helpers` liest den Aufruf eines zentralen Helfers, der genau eine Aktion wirkt, als deren Wirken; ein Helfer mit mehreren Aktionen oder einer bloßen Abfrage bleibt. Alle verlorenen Kanten sind zurück, dazu kommt Asylum hinter Benediktion (am Code bestätigt).
+- *Dabei gefunden, vorbestehend:* Für einen Member mit Ausdruckskörper galt die ganze Datei als Methode, jede frühere Abfrage irgendwo darin als Sperre. 81 Zeilen waren deshalb falsch (Ley Lines, Ladonsbite, Quick Nock, Riddle of Fire, Chain Stratagem, Ruby Rite, Slipstream); sie sind weg.
+- *Wirkung:* keine im Kampf. Wer an der Matrix prüft, was eine Aktion zurückhält, sucht nicht mehr nach Regeln, die es nicht gibt.
+- *Gegenthese:* „Nur die Kanten von A1805 zurückholen reicht“: Dieselbe Auflösung machte den älteren Fehler erst bei zwei weiteren Jobs sichtbar; ohne ihn zu beheben, wären 13 falsche Kanten hinzugekommen.
+- *Prüfgrad:* zwei Selbsttestfälle (Helfer mit einer, zwei und keiner gewirkten Aktion; Ausdruckskörper nach fremder Sperre), Differenz der Matrix ganz gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
