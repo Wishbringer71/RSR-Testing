@@ -59,6 +59,16 @@ public static partial class MaskedCarnivaleHelper
 	}
 
 	/// <summary>
+	/// The field of the briefing that says whether a fixed or lethal spell works on an enemy: for Ultravibration, which kills
+	/// the frozen, Petrification - Kreios and the manticores are listed as immune to death and die to it all the same -, for
+	/// every other one fixed damage and death (concept 22, "Kontrollketten im Satz", A1752).
+	/// </summary>
+	internal static CarnivaleControl LethalControlOf(uint actionId)
+	{
+		return actionId == (uint)ActionID.UltravibrationPvE ? CarnivaleControl.Petrification : CarnivaleControl.FlatOrDeath;
+	}
+
+	/// <summary>
 	/// Whether a spell that lives on the effect is lost on the enemy: in the Masked Carnivale the briefing lists it as immune
 	/// (concept 22, "Kontrollketten im Satz", A1514).
 	/// </summary>

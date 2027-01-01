@@ -33,7 +33,7 @@ internal static class OwnHitWatch
 	private static double _weakPotency;
 	private static bool _weakTraced;
 
-	private static readonly ConcurrentDictionary<uint, byte> _flatImmuneKinds = new();
+	private static readonly ConcurrentDictionary<(uint Kind, CarnivaleControl By), byte> _flatImmuneKinds = new();
 	private static readonly ConcurrentDictionary<(uint Kind, uint Status), byte> _resistedStates = new();
 	private static readonly ConcurrentDictionary<(ulong Target, uint Action), (bool Applied, DateTime At)> _lastLanded = new();
 	private static readonly ConcurrentDictionary<uint, bool> _undeadKinds = new();
@@ -274,7 +274,7 @@ internal static class OwnHitWatch
 		}
 
 		if (ignoresHigherLevelClass && !damaged && !statusApplied && !missed && !invulnerable
-			&& _flatImmuneKinds.TryAdd(target.BaseId, 0))
+			&& _flatImmuneKinds.TryAdd((target.BaseId, MaskedCarnivaleHelper.LethalControlOf(actionId)), 0))
 		{
 			DefenseTrace.Line($"fixed or lethal spell without effect: action {actionId} on {target.Name.TextValue} (kind {target.BaseId})"
 				+ " - no spell of that class goes against this kind in this session");
@@ -418,9 +418,12 @@ internal static class OwnHitWatch
 	public static bool IsUndead(IBattleChara? target)
 		=> target != null && _undeadKinds.TryGetValue(target.BaseId, out var undead) && undead;
 
-	/// <summary>Whether a spell of the fixed-or-lethal class has been seen to do nothing to this enemy's kind.</summary>
-	public static bool FlatOrLethalDoesNothing(IBattleChara? target)
-		=> target != null && _flatImmuneKinds.ContainsKey(target.BaseId);
+	/// <summary>
+	/// Whether a spell of the fixed-or-lethal class like this one has been seen to do nothing to this enemy's kind.
+	/// Ultravibration, which kills frozen enemies immune to the others, learns for itself (A1752).
+	/// </summary>
+	public static bool FlatOrLethalDoesNothing(IBattleChara? target, uint actionId)
+		=> target != null && _flatImmuneKinds.ContainsKey((target.BaseId, MaskedCarnivaleHelper.LethalControlOf(actionId)));
 
 	/// <summary>Whether this enemy's kind has been seen to resist the status fully.</summary>
 	public static bool Resists(IBattleChara? target, StatusID status)

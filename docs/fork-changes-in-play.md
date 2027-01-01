@@ -3154,6 +3154,9 @@ off.
   Ruby Dynamics takes the recast it shares with the Rose of Destruction from two enemies on. Level 5 Death leaves that
   recast to the Ram's Voice and Ultravibration where they kill. In a long fight Doom goes before Missile once Missile
   has worked on that enemy. Under Mighty Guard, Breath of Magic and Mortal Flame are left to another Blue Mage.
+- **Masked Carnivale: the Ram's Voice and Ultravibration where the guide is silent.** The set for stage 24 suggests both
+  for the Viking. Ultravibration no longer counts as useless against enemies immune to death that die to it frozen, such
+  as Kreios and the manticores.
 - **Blue Mage: Apokalypsis is used, and Phantom Flurry no longer blocks your burst.** Both hit once a second while you
   stand, and one begun in Waxing Nocturne keeps its raised damage to the last tick. One of them now closes the Moon
   Flute window and runs on into Waning, where nothing else could go. Outside the window Apokalypsis goes where it

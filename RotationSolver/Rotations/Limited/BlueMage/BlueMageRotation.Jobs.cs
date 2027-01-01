@@ -54,8 +54,8 @@ public partial class BlueMageRotation
 		foreach (var enemy in targets)
 		{
 			if (enemy == null || !enemy.IsEnemy()
-				|| (onlyAffected && (enemy.Level > DataCenter.PlayerSyncedLevel() || OwnHitWatch.FlatOrLethalDoesNothing(enemy)
-					|| MaskedCarnivaleHelper.LostOn(enemy, CarnivaleControl.FlatOrDeath))))
+				|| (onlyAffected && (enemy.Level > DataCenter.PlayerSyncedLevel() || OwnHitWatch.FlatOrLethalDoesNothing(enemy, action.ID)
+					|| MaskedCarnivaleHelper.LostOn(enemy, MaskedCarnivaleHelper.LethalControlOf(action.ID)))))
 			{
 				continue;
 			}

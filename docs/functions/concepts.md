@@ -1133,6 +1133,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [BlueMageSetTrace.BriefingRead()](Updaters.md#bluemagesettrace)
 - [CarnivaleSetWindow](UI.Windows.md#carnivalesetwindow)
 - [MaskedCarnivaleHelper.IsImmuneTo(IBattleChara?, CarnivaleControl)](Engine.Helpers.md#maskedcarnivalehelper)
+- [MaskedCarnivaleHelper.LethalControlOf(uint)](Engine.Helpers.md#maskedcarnivalehelper)
 - [MaskedCarnivaleHelper.LostOn(IBattleChara?, CarnivaleControl)](Engine.Helpers.md#maskedcarnivalehelper)
 - [MaskedCarnivaleHelper.ResistanceTo(IBattleChara?, IBaseAction?)](Engine.Helpers.md#maskedcarnivalehelper)
 - [MaskedCarnivaleHelper.ServesAnEffect(IBattleChara, IBaseAction)](Engine.Helpers.md#maskedcarnivalehelper)

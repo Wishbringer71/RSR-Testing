@@ -1705,6 +1705,7 @@ Provides per-mob elemental/physical resistance and status-vulnerability data sou
 | IsVulnerableToSlow(IBattleChara) | Returns true if the target mob is vulnerable to Slow in the Masked Carnivale. | 1× bestätigt |
 | IsVulnerableToStun(IBattleChara) | Returns true if the target mob is vulnerable to Stun. | 1× bestätigt |
 | IsWeakToAspect(IBattleChara, Aspect) | Returns true if the target mob is weak to the specified aspect, meaning actions of that aspect will deal increased damage or be more effective. | 1× bestätigt |
+| LethalControlOf(uint) | The field of the briefing that says whether a fixed or lethal spell works on an enemy: for Ultravibration, which kills the frozen, Petrification - Kreios and the manticores are listed as immune to death and die to it all the same -, for … | beschrieben |
 | LostOn(IBattleChara?, CarnivaleControl) | Whether a spell that lives on the effect is lost on the enemy: in the Masked Carnivale the briefing lists it as immune (concept 22, "Kontrollketten im Satz", A1514). | 1× bestätigt |
 | MobDataByNameId | The Masked Carnivale briefing data by enemy name id, built from the sheet on first access and kept from then on. | beschrieben |
 | NoteInterrupt(IBattleChara, Lumina.Excel.Sheets.Action, IReadOnlyList\<byte\>) | An own action hit target. An interrupt on an enemy immune to its damage shows here whether it stops a cast all the same; where it does not, the immunity block holds it back from that kind for the session. | 1× bestätigt |
@@ -1858,7 +1859,7 @@ What the player's own hits show: the damage one point of potency deals, and - fo
 |---|---|---|
 | DamagePerPotency | The damage one point of potency has dealt on the main target, over the player's plain hits since the level or the area last changed; NaN when none has been measured there yet. | 1× bestätigt |
 | EndFight() | Forgets what the last hits put on each enemy, at the end of a fight. | 1× bestätigt |
-| FlatOrLethalDoesNothing(IBattleChara?) | Whether a spell of the fixed-or-lethal class has been seen to do nothing to this enemy's kind. | 1× bestätigt |
+| FlatOrLethalDoesNothing(IBattleChara?, uint) | Whether a spell of the fixed-or-lethal class like this one has been seen to do nothing to this enemy's kind. Ultravibration, which kills frozen enemies immune to the others, learns for itself (A1752). | beschrieben |
 | HasWorked(IBattleChara?, uint) | Whether the low-chance spell has taken effect on this enemy's kind in this session (A1751). | beschrieben |
 | Hit(uint, uint, IBattleChara?) | Records one own hit on its main target. | beschrieben |
 | IsUndead(IBattleChara?) | Whether this enemy's kind has been seen to take a spell's raised potency against undead. | 1× bestätigt |
@@ -1866,7 +1867,7 @@ What the player's own hits show: the damage one point of potency deals, and - fo
 | LastLanded(IBattleChara?, uint) | Whether the spell put a status on this target when it last hit it; null when it has not hit it in this fight, or so long ago that a worn-out stun would land again ( StunWatch.SecondsUntilFresh): how long the immunity to Lightheaded lasts … | 1× bestätigt |
 | MeasuredPotency(ReadOnlySpan\<uint\>) | The mean damage of the player's hits with any of actionIds - actions whose text states no potency - in potency, through DamagePerPotency; NaN before both are measured at this level and area. | 1× bestätigt |
 | NoteUnstated(uint, uint) | Adds the damage of an own hit whose effect text states no potency to a sum and count per action; starts over when the synced level or the area has changed. | beschrieben |
-| Outcome(uint, IBattleChara, bool, bool, bool, bool, bool, IReadOnlyList\<uint\>, IReadOnlyList\<uint\>) | Records what one own spell did to one target, for the immunity of its kind. | 1× bestätigt |
+| Outcome(uint, IBattleChara, bool, bool, bool, bool, bool, IReadOnlyList\<uint\>, IReadOnlyList\<uint\>) | Records what one own spell did to one target, for the immunity of its kind. | beschrieben |
 | Resists(IBattleChara?, StatusID) | Whether this enemy's kind has been seen to resist the status fully. | 1× bestätigt |
 | StunChain(uint, ActionEffectSet) | Reads from Sharpened Knife's hit right after Perpetual Ray which of its two potencies it dealt. | 1× bestätigt |
 | StunChainFails | Whether Perpetual Ray's 1 s stun has been seen to end before Sharpened Knife's hit: twice at the plain potency and never at the raised one. Kept for the session (concept 01, "Perpetueller Strahl", A1511). | 1× bestätigt |

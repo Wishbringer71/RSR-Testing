@@ -466,7 +466,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		if (DataCenter.Job == Job.BLU && DataCenter.IsInMaskedCarnivale)
 		{
 			if (Service.Config.BlockflatdamagedeathimmuneBlu && action.Setting.IsFlatDamageDeath
-			&& MaskedCarnivaleHelper.IsImmuneTo(battleChara, CarnivaleControl.FlatOrDeath))
+			&& MaskedCarnivaleHelper.IsImmuneTo(battleChara, MaskedCarnivaleHelper.LethalControlOf(action.ID)))
 			{
 				if (Service.Config.InDebug)
 				{
@@ -613,7 +613,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		// 01, "Gelernte Immunität", A507).
 		if (DataCenter.Job == Job.BLU
 			&& ((ActionTooltip.IgnoresHigherLevel(action.ID) && battleChara.Level > DataCenter.PlayerSyncedLevel())
-				|| (action.Setting.IsFlatDamageDeath && OwnHitWatch.FlatOrLethalDoesNothing(battleChara))))
+				|| (action.Setting.IsFlatDamageDeath && OwnHitWatch.FlatOrLethalDoesNothing(battleChara, action.ID))))
 		{
 			return false;
 		}

@@ -381,7 +381,9 @@ Bind und Slow anfällig, keiner für Tod oder festen Schaden („Übersicht der 
   gesetzt. Der Viking (Stufe 24, Akt 1) hat beide Felder leer, und der Führer nennt ihn „only vulnerable to magical spells“, ohne die Kette zu erwähnen. Beide Zauber bekommen deshalb einen
   empfohlenen Punkt, wo ein Gegner im Feld Petrifikation leer ist und die Stufe weder Ultravibration noch einen nötigen Punkt nennt; er fiele nach zwei GCDs. *Gegenargument:* Die
   Grundlagenseite sagt, wo die Kette geht, stehe es im Führer. Gefriert er nicht, hat Stimme des Widders mit 220 Potenz so viel getroffen wie ein Füllzauber, und Ultravibration geht nur auf
-  Gefrorene: Der Irrtum kostet zwei Plätze, keinen GCD.
+  Gefrorene: Der Irrtum kostet zwei Plätze, keinen GCD. Rakete bekommt für denselben Gegner keinen Punkt mehr.
+  Im Kampf liest Ultravibration deshalb überall das Feld Petrifikation, auch die Sperre gegen Immune: Mit dem Feld Tod gesperrt,
+  blieben Kreios, Progenitrix und die Mantikore am Leben, die der Führer so tötet.
 - *Rakete, Stufe 22:* Die Granaten sind für Tod oder festen Schaden
   anfällig, für Petrifikation nicht, und kein Punkt des Führers nutzt es. Rakete bekommt einen empfohlenen Punkt, wo ein Gegner so anfällig und
   gegen ihre Angriffsart nicht immun ist und die Stufe weder Ultravibration noch einen nötigen Punkt nennt. Sie trifft

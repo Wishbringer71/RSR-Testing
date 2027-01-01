@@ -1175,6 +1175,7 @@
 {"k":"MaskedCarnivaleHelper.IsVulnerableToSlow(IBattleChara)","c":"32697a5e792e","t":"a6a11921fef4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"MaskedCarnivaleHelper.IsVulnerableToStun(IBattleChara)","c":"de93beb1ff70","t":"518bda0b1d31","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"MaskedCarnivaleHelper.IsWeakToAspect(IBattleChara, Aspect)","c":"a179773b563e","t":"04c0b3115554","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"MaskedCarnivaleHelper.LethalControlOf(uint)","c":"bbc87e5688ec","t":"57e98474126a","w":"session-1752","s":"2027-01-01T04:55Z","v":[]}
 {"k":"MaskedCarnivaleHelper.LostOn(IBattleChara?, CarnivaleControl)","c":"8c6d08422642","t":"27f8390655bd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"MaskedCarnivaleHelper.MobData","c":"e99967973e11","x":"One enemy's row of the Masked Carnivale briefing sheet: the resistance values per element and damage type, and ten control flags that are set where the enemy is immune, despite their \"Vuln\" names.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"MaskedCarnivaleHelper.MobDataByNameId","c":"b75a7093eb42","x":"The Masked Carnivale briefing data by enemy name id, built from the sheet on first access and kept from then on.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -1428,7 +1429,7 @@
 {"k":"OwnHitWatch","c":"2af6677d6efa","t":"aa8ff5400fc6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.DamagePerPotency","c":"80739e9fe8b8","t":"bb55985c2e0d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.EndFight()","c":"bff42eec0657","t":"00bca7c86dc9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OwnHitWatch.FlatOrLethalDoesNothing(IBattleChara?)","c":"0f3e36200871","t":"bf191daac34f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OwnHitWatch.FlatOrLethalDoesNothing(IBattleChara?, uint)","c":"efcf35f2f4da","t":"4fb176037b50","w":"session-1752","s":"2027-01-01T04:55Z","v":[]}
 {"k":"OwnHitWatch.HasWorked(IBattleChara?, uint)","c":"1fc88a2ba9cb","t":"c866cc8e66ba","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
 {"k":"OwnHitWatch.Hit(uint, uint, IBattleChara?)","c":"1c4fa1847a6b","t":"4de309513617","w":"reader-06-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"OwnHitWatch.IsUndead(IBattleChara?)","c":"758d6183397b","t":"09de892c5a52","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1436,7 +1437,7 @@
 {"k":"OwnHitWatch.LastLanded(IBattleChara?, uint)","c":"4b836c01f6b7","t":"22e7d141abf0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.MeasuredPotency(ReadOnlySpan<uint>)","c":"d47e7a1286ab","t":"fb697f50dbcf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.NoteUnstated(uint, uint)","c":"741cbd0b5c90","t":"d01464925e80","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OwnHitWatch.Outcome(uint, IBattleChara, bool, bool, bool, bool, bool, IReadOnlyList<uint>, IReadOnlyList<uint>)","c":"cb4be05f3b1b","t":"ebb0dfe4c581","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OwnHitWatch.Outcome(uint, IBattleChara, bool, bool, bool, bool, bool, IReadOnlyList<uint>, IReadOnlyList<uint>)","c":"79ec68150e79","t":"ebb0dfe4c581","w":"session-1752","s":"2027-01-01T04:55Z","v":[]}
 {"k":"OwnHitWatch.Resists(IBattleChara?, StatusID)","c":"e27ca8e32f7a","t":"8e19b113e9ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.StunChain(uint, ActionEffectSet)","c":"17b7e9d27cb5","t":"45b5db2e8da8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.StunChainFails","c":"ff3034edb4bb","t":"da3b17130356","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}

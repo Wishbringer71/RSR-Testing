@@ -59,8 +59,8 @@ public partial class BlueMageRotation
 		=> UltravibrationPvE.Info.IsOnSlot && TheRamsVoicePvE.Info.IsOnSlot && Presses(TheRamsVoicePvE) && WaitsFor(UltravibrationPvE)
 			&& AttackTarget is { } target && target.Level <= DataCenter.PlayerSyncedLevel()
 			&& target.DistanceToPlayer() <= TheRamsVoicePvE.TargetInfo.EffectRange
-			&& !OwnHitWatch.FlatOrLethalDoesNothing(target) && !OwnHitWatch.Resists(target, StatusID.DeepFreeze_1731)
-			&& !MaskedCarnivaleHelper.LostOn(target, CarnivaleControl.FlatOrDeath);
+			&& !OwnHitWatch.FlatOrLethalDoesNothing(target, UltravibrationPvE.ID) && !OwnHitWatch.Resists(target, StatusID.DeepFreeze_1731)
+			&& !MaskedCarnivaleHelper.LostOn(target, CarnivaleControl.Petrification);
 
 	/// <summary>
 	/// Whether Doom beats Missile on this enemy: Missile has worked on its kind, which is then open to Doom too, and so much of

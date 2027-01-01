@@ -220,9 +220,10 @@ public partial class BlueMageRotation
 		return picks;
 	}
 
-	// Spells for a weakness to control no point of the guide uses (concept 22, "Kontrollketten im Satz", A1514): Missile for
-	// an enemy fixed damage works on, where the stage names neither Ultravibration nor a required point; both Knight's Tours
-	// for one that takes Bind and Slow but no fixed damage.
+	// Spells for a weakness to control no point of the guide uses (concept 22, "Kontrollketten im Satz", A1514): where the
+	// stage names neither Ultravibration nor a required point, the Ram's Voice and Ultravibration for an enemy open to
+	// Petrification, Missile for another that fixed damage works on; both Knight's Tours for one that takes Bind and Slow
+	// but no fixed damage.
 	private void AddChains(int stage, CarnivaleSets.Pick[] points, Dictionary<uint, IBaseAction> learned, uint[] slots, List<CarnivalePick> picks)
 	{
 		var solved = false;
@@ -235,14 +236,19 @@ public partial class BlueMageRotation
 			}
 		}
 
-		Phrase? halved = null, chained = null;
+		var freezes = !solved && learned.ContainsKey(TheRamsVoicePvE.ID) && learned.ContainsKey(UltravibrationPvE.ID);
+		Phrase? frozen = null, halved = null, chained = null;
 		var acts = StageEnemies(stage);
 		for (var act = 0; act < acts.Count; act++)
 		{
 			foreach (var enemy in acts[act])
 			{
 				var nameId = enemy.BNpcName.RowId;
-				if (!MaskedCarnivaleHelper.IsImmuneTo(nameId, CarnivaleControl.FlatOrDeath))
+				if (freezes && !MaskedCarnivaleHelper.IsImmuneTo(nameId, CarnivaleControl.Petrification))
+				{
+					frozen ??= Loc.Say($"{EnemyName(enemy)} (act {act + 1})");
+				}
+				else if (!MaskedCarnivaleHelper.IsImmuneTo(nameId, CarnivaleControl.FlatOrDeath))
 				{
 					if (MaskedCarnivaleHelper.ResistanceTo(nameId, MissilePvE.Action) != MobResistance.Immune)
 					{
@@ -256,6 +262,14 @@ public partial class BlueMageRotation
 					chained ??= Loc.Say($"{EnemyName(enemy)} (act {act + 1})");
 				}
 			}
+		}
+
+		if (frozen is { } kill)
+		{
+			picks.Add(new CarnivalePick(false, TheRamsVoicePvE.ID, Loc.Say($"{TheRamsVoicePvE.Name} - freezes {kill} for {UltravibrationPvE.Name}"),
+				Array.IndexOf(slots, TheRamsVoicePvE.ID) >= 0));
+			picks.Add(new CarnivalePick(false, UltravibrationPvE.ID, Loc.Say($"{UltravibrationPvE.Name} - kills {kill} once it is frozen"),
+				Array.IndexOf(slots, UltravibrationPvE.ID) >= 0));
 		}
 
 		if (halved is { } half && !solved && learned.ContainsKey(MissilePvE.ID))

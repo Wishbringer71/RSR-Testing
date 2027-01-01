@@ -2711,6 +2711,8 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     dagegen immun. RSR sperrt die Klasse für diese Art bis zum Ende der Sitzung. Ein Fehlschlag ist die geringe Chance
     und sperrt nicht. Die Meldung „Unverwundbar“ ist so die Antwort auf die Immunität der Art; sie sperrt nur dann
     nicht, wenn das Ziel einen Zustand der Unverwundbarkeit trägt, also eine Phase des Kampfes durchläuft.
+    Ultravibration lernt für sich: Kreios ist gegen Tod und festen Schaden immun und fällt gefroren doch daran (Konzept 22,
+    „Kontrollketten im Satz“), ein wirkungsloser Zauber der Klasse sagt über sie also nichts, und umgekehrt.
   - Ebenso für Zustände, auf zwei Wegen. Meldet das Spiel für einen gesetzten Zustand vollen Widerstand (Effektarten 52
     und 55), widersteht die Art ihm. Trifft ein Zauber mit Schaden, ohne dass der Zustand landet, den sein Wirktext ohne
     Chance verspricht, und ohne Widerstandsmeldung und Unverwundbarkeit, gilt die Art ebenso als widerstehend. Eine

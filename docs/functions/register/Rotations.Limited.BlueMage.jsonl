@@ -66,7 +66,7 @@
 {"k":"BLU_Reborn.WaxingLeft","c":"dea849ec9a44","s":"2026-12-31T18:00Z"}
 {"k":"BlueMageRotation","c":"5728499009e4","x":"Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, derives the role from the mimicry, corrects spell data and holds the spell set and Moon Flute planning.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BlueMageRotation.AddBasics(int, Dictionary<uint, IBaseAction>, uint[], List<CarnivalePick>)","c":"6b8fe1603e24","t":"7f74b8fce763","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BlueMageRotation.AddChains(int, CarnivaleSets.Pick[], Dictionary<uint, IBaseAction>, uint[], List<CarnivalePick>)","c":"aa7d26550c97","t":"b3844d16d3d7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.AddChains(int, CarnivaleSets.Pick[], Dictionary<uint, IBaseAction>, uint[], List<CarnivalePick>)","c":"e6dce16faa1e","t":"72e3917c476e","w":"session-1752","s":"2027-01-01T04:55Z","v":[]}
 {"k":"BlueMageRotation.AddCoverageFillers(int, Dictionary<uint, IBaseAction>, uint[], List<CarnivalePick>)","c":"fc28ec2a5a71","t":"368505865082","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.AddOverTime(IBaseAction, StatusID, float)","c":"3a486a357bf5","t":"0dd449a2452e","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
 {"k":"BlueMageRotation.AddWeaknessFillers(int, CarnivaleSets.Pick[], Dictionary<uint, IBaseAction>, uint[], List<CarnivalePick>)","c":"7d5fb0278255","t":"7692d1368ede","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
@@ -106,7 +106,7 @@
 {"k":"BlueMageRotation.HealWorth(IBaseAction)","c":"171d5a8039cc","t":"e030ed10ffe3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.HealthAboveStatedCost(ActionID)","c":"8c3548feddce","t":"d36ae846f276","w":"session-1750","s":"2027-01-01T04:42Z","v":[]}
 {"k":"BlueMageRotation.HealthBelowStated(ActionID)","c":"15719d421304","t":"14345b8d3dc0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BlueMageRotation.HealthReached(IBaseAction, bool)","c":"be402c13b982","t":"3cab3879e786","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.HealthReached(IBaseAction, bool)","c":"eba2358c69e5","t":"3cab3879e786","w":"session-1752","s":"2027-01-01T04:55Z","v":[]}
 {"k":"BlueMageRotation.HealthShareBeatsFiller(IBaseAction)","c":"aa6c1dcb36e3","t":"f1dd9cf037fc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.Hurts(uint, List<CarnivalePick>)","c":"7f88917e528e","t":"926ff0925b46","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.HurtsWith(uint, uint)","c":"2f443dce80ef","t":"6058618ef838","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -275,7 +275,7 @@
 {"k":"BlueMageRotation.Propose(int, uint[])","c":"fbe2282a3dbd","t":"ef38e27e604c","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BlueMageRotation.Raise","c":"2f908c5e2781","s":"2026-12-31T18:00Z"}
 {"k":"BlueMageRotation.RaisedPotencyBeatsFiller(IBaseAction)","c":"758121999ba2","t":"50498ff5c141","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BlueMageRotation.RamsVoiceOpensUltravibration","c":"6f440df64d41","t":"ab5e61735789","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
+{"k":"BlueMageRotation.RamsVoiceOpensUltravibration","c":"fac476cd5c5f","t":"ab5e61735789","w":"session-1752","s":"2027-01-01T04:55Z","v":[]}
 {"k":"BlueMageRotation.RequestCarnivaleSet()","c":"1602e7c1d4d3","t":"597a86d7e60e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.Role","c":"43306198b91f","t":"d1ec2d98a07a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.ShiftCarnivaleStage(int)","c":"843fb931b5b7","t":"c8263da66246","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}

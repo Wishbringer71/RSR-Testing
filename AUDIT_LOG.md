@@ -46268,6 +46268,15 @@ Anlass: Schritt 3, TODO-Zeile „Blaumagier, Schaden“. Gelesen: Konzept 01 (Ve
 - *Antithese:* Eisiger Nebel bei Autoangriffen setzt voraus, dass der Angreifer in 5 s zuschlägt; ein Boss in einer langen Wirkzeit tut das nicht. Kosten dann ein Füllzauber (210) gegen 930 im Treffer: lohnt ab einer Trefferquote von rund 20 %.
 - *Prüfgrad:* Wirktexte gerechnet, Code gelesen, Compile; im Spiel nicht beobachtet (kein Mitschnitt mit Blaumagier).
 
+### A1752 · Masked Carnivale: Widder mit Ultravibration nach dem Feld Petrifikation (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Masked Carnivale“. Gelesen: Konzept 22 („Kontrollketten im Satz“, „Die Kontrollfelder bedeuten Immunität“, „Übersicht der Stufen“), `BlueMageCarnivaleSet.AddChains`, `ActionTargetInfo.CheckResistance`, `OwnHitWatch`, `MaskedCarnivaleHelper.Immunity.cs`.
+- *Befund 1:* Die Sperre „Don't use flat damage or death actions on immune enemies“ hielt Ultravibration gegen Gegner zurück, die das Blatt als immun gegen Tod führt, obwohl die Führer Kreios, Progenitrix und die Mantikore genau so töten. Jetzt fragt Ultravibration das Feld Petrifikation (`LethalControlOf`); alle anderen Zauber der Klasse bleiben beim Feld Tod.
+- *Befund 2, eigener Fehler aus A1751:* `RamsVoiceOpensUltravibration` fragte das Feld Tod und hätte die Kette gegen dieselben Gegner abgeschaltet, die sie vor A1751 tötete. Berichtigt, bevor es gepusht wurde.
+- *Befund 3:* Ein wirkungsloser Zauber der Klasse (1000 Nadeln auf Kreios) sperrte für die Sitzung auch Ultravibration. Sie lernt jetzt für sich.
+- *Satz:* Wo ein Gegner im Feld Petrifikation leer ist und die Stufe weder Ultravibration noch einen nötigen Punkt nennt, bekommen beide Zauber einen empfohlenen Punkt; nach der Übersicht ist das nur Stufe 24 (Viking). Rakete bleibt für Gegner, die nicht gefrieren.
+- *Antithese:* Der Führer der Stufe 24 nennt die Kette nicht, vielleicht weil der Viking nicht gefriert. Der Irrtum kostet zwei Plätze; gefriert er nicht, lernt RSR es am ersten Treffer.
+- *Prüfgrad:* Blattwerte und Führer verglichen, Code gelesen, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
