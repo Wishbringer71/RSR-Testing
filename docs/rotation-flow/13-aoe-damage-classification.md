@@ -91,7 +91,7 @@ Puffer. Dieselbe Größe, zwei Fragen, zwei Antworten — nachzulesen in `07-hea
 | Aufnahme einer Flächenaktion in die Liste | vorhanden, Upstream (`Watcher.ActionFromEnemy`) |
 | Messung: höchster Anteil an der Maximalgesundheit je Effektsatz, eine Serie je Mitglied summiert | umgesetzt (Serie: A349, A480) |
 | Messung ungemindert zurückgerechnet, Leser unter der beim Einschlag stehenden Minderung | umgesetzt (A441) |
-| Treffer über der ganzen Gesundheit samt Barriere nicht gemessen, Ablage höchstens die ganze Maximalgesundheit | umgesetzt (A298) |
+| Treffer über der ganzen Maximalgesundheit nicht gemessen, Ablage höchstens die ganze Maximalgesundheit | umgesetzt (A298) |
 | Ablage je Aktion (`HostileCastingAreaPotential`, Parallelspeicher) | umgesetzt |
 | Höchstwert-Fortschreibung, auch für bekannte Ids, mit gelockerter Bedingung | umgesetzt |
 | Entscheidung beim Verbrauch (`DataCenter.AreaCastIsWorthMitigating`) | umgesetzt, hinter `SkipMitigationForSmallAreaCasts`, Standard an |
@@ -2353,7 +2353,8 @@ mit 1000 %).**
   (`TankbusterForecast`), kein Bündel reicht für 1000 %, also geht die Unverwundbarkeit; mit zwei Tanks rechnet der
   Tankwechsel mit dem Wert („eine Wiederholung bringt dich um"), wo Liste oder Marker die Aktion nennen. Danach
   stirbt der Tank nur noch, wenn die Unverwundbarkeit abklingt (240 bis 420 s), unter ihrer Stufe (42 oder 50) oder ohne zweiten Tank. In der Revision
-  steht der Wert in der laufenden Schicht und gilt in beide Richtungen.
+  steht der Wert in der laufenden Schicht und schützt; sparen darf er erst nach einer sauberen Landung, denn ein Treffer, an dem
+  der Tank stirbt, gilt als abgeschnitten und damit als unsauber (`TankbusterTable.Store`).
 - *Ohne Liste und Marker:* Einen umgebauten Schlag ohne beides erkennt RSR nur als Wirken eines Gegners auf sein
   eigenes Ziel. Die Tabelle lernt ihn (A452; ungelernt tötete er bei jeder Wiederholung), mit dem
   Kennzeichen „nur als Wirken auf das Ziel", und der Plan nimmt ihn ab dem zweiten Cast – mit der Unverwundbarkeit, aber
@@ -2677,7 +2678,7 @@ Ohne das bliebe nach einem Patch jede unveränderte Aktion übernommen, bis ein 
   Serie (A349) heben ihre laufenden Summen den Wert sofort, unsauber, und ihr Endstand geht als eine saubere Messung ein,
   wenn sie endet (A1401, „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“, Lagen, *Flächenserien*).
 - *Tankbuster:* jede abgelegte Serie (A454) mit ihrer Summe, ihrer Dauer und „nur als Wirken auf das Ziel". Sauber, wenn
-  sie nicht unter einer Verwundbarkeit lag; eine unter Schadensplus wird gar nicht abgelegt. `Low` und `High` aus der
+  sie nicht unter einer Verwundbarkeit lag, kein Treffer geblockt oder pariert war und weder Tod noch Kampfende sie abschnitt; eine unter Schadensplus wird gar nicht abgelegt. `Low` und `High` aus der
   Summe.
 
 **Übergang.** Trägt die laufende Schicht eines Eintrags eine andere Revision als die laufende, wird sie in die
@@ -3168,7 +3169,8 @@ einmal je Sekunde und nur, solange der Abschnitt offen ist; Aktions-, Status- un
 zwischengespeichert. Gezeichnet werden nur die sichtbaren Zeilen (ImGui-Clipper). Geschrieben wird nichts.
 
 **Prüfmittel:** `check_learned_display.py` (in der CI): Jeder gelernte Speicher in `OtherConfiguration.Files` hat
-einen Reiter, und jede Zeile, die mit einer Aktion beginnt, trägt Wirkenden und Gebiet; ein neuer Speicher ohne Reiter
+einen Reiter – außer `AreaPotentialUnmitigated` (Maß der Flächenwerte), der Klickzählung und den Elementarschwächen aus Kreszentia, die das
+Debug-Fenster als Tabelle zeigt –, und jede Zeile, die mit einer Aktion beginnt, trägt Wirkenden und Gebiet; ein neuer Speicher ohne Reiter
 und ein Aktionsreiter ohne die beiden Spalten sind Befunde. Selbsttest gegen beide.
 
 **Verworfen:**
@@ -3289,8 +3291,8 @@ gleichbleibender Abfall für die Markertreffer.
     sein [Schätzung: Netzverzögerung, die auf Seite des Clients gemessen wird]. Ohne lesbare Spielversion widerlegt
     nichts; ein Eintrag einer alten Datei ohne Version gilt als aus einer früheren.
   - *Preis:* Legt ein Patch einen Treffer später, braucht die neue Version drei Kämpfe mit dem Marker; bis dahin gilt
-    der Treffer ab dem alten Verzug als jeden Augenblick fällig, und die Abwehr fällt so viel früher, wie er später liegt. Streuen drei neue Messungen in Folge um mehr als 0,2 s, bleibt der alte
-    Verzug, bis drei zusammenpassen. Der kürzere Verzug wäre allein die
+    der Treffer ab dem alten Verzug als jeden Augenblick fällig, und die Abwehr fällt so viel früher, wie er später liegt. Streuen neue Messungen um mehr als 0,2 s, bleibt der alte
+    Verzug, bis dem Marker eine andere Aktion folgt. Der kürzere Verzug wäre allein die
     gefährliche Seite der Erkennung: Er schlösse Plan und Erkennung vor einem später kommenden Treffer (*Gefahr in beiden
     Richtungen*). Deshalb trägt der Eintrag zwei Zeiten (A1321): Der kürzeste Verzug sagt, wann die Abwehr stehen muss, der
     längste gemessene derselben Aktion, wie lange der Plan offen bleibt. Ein späterer Treffer hebt den längsten sofort, in
@@ -3363,7 +3365,7 @@ unwidersprochen“ behalten. Ausgenommen sind, als meine Ableitung, Speicher, de
 deren veralteter Wert keinen Schutz kostet; je Speicher steht der Grund unter „Entscheidung je Bauart“.
 
 **Klasse** (alle gelernten Speicher in `OtherConfiguration.Files`, die keine der Stufen 1 bis 6 trägt, je eine Zeile der
-Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellungen sind keine gelernten Listen):
+Tabelle; ohne Zeile sind `RefutedGazes`, je Spielversion neu geprüft nach Konzept 03, und `LearnedActionSources`, das nur die Anzeige der Stufe 5 liest; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellungen sind keine gelernten Listen):
 
 | Speicher | Leser, Richtung | Bauart | Ein veralteter Wert im Kampf |
 |---|---|---|---|
@@ -3594,21 +3596,22 @@ Aussage für Aussage, statisch (Selbstprüfung, kein unabhängiges Audit):
   Wert `false`), Tankbuster-Plan (Text von „Spend only …“: „against a measured tankbuster“; die Unverwundbarkeit ebenso:
   „An unmeasured cast or a first-seen marker gets nothing“), Hilfe für den anderen Tank
   (`MeasuredHitCallsForNoHelp` nur über `AimedTankbusterLeaves` mit Messwert).
-- Beispiel 1: `TankbusterTable.Record` prüft weder die ganze Gesundheit noch, ob der Getroffene lebt; der Wert steigt
-  nur (`raised`). `TankbusterForecast` nimmt einen Cast, der gelistet oder gelernt ist (`IsLearned`), auch einen, der
+- Beispiel 1: `TankbusterTable.Record` legt auch einen Treffer über der ganzen Gesundheit und einen tödlichen ab; der tödliche zählt als
+  unsauber und bestätigt nichts. Der Wert fällt nur über eine Widerlegung (Stufe 3). `TankbusterForecast` nimmt einen Cast, der gelistet oder gelernt ist (`IsLearned`), auch einen, der
   nur als Wirken auf das Ziel gelernt ist (`TankbusterReading.AimedOnly`, A452), dann ohne Zurückhalten (`Announced`).
 - Beispiel 2: Aufnahme bei `RecordCastingArea` und mindestens vier Mitgliedern, wenn jedes erreicht ist
   (`reachedMembers == partyMemberCount`, auch unter Unverwundbarkeit über `ReachedTarget`, A452). Gemessen wird in
   derselben Landung (`Contains` nach `Add`). `PredictedShare` und `IsLearned` geben für eine Aktion der Flächenliste 0
-  und `false` zurück.
+  und `false` zurück, außer sie traf zuletzt nur Tanks (`TankbusterReading.TankOnly`).
 - Stufensynchronisation: `DataCenter.OutOfSyncReason` (über der Stufe des Inhalts, in der offenen Welt über der des Wirkenden, oder Gruppe ohne Beschränkung) an
   allen Messstellen, die eine Größe ablegen (A452, A466).
 - Sauberkeit: Schadensplus am Gegner (`CarriesDamageUp`) und Verwundbarkeit (`CarriesVulnerabilityUp`) an beiden
-  Messstellen lesbar; die Barriere (`GetObjectShield`) braucht sie nicht, die Grenze aus A298 liest sie.
+  Messstellen lesbar; die Barriere (`GetObjectShield`) braucht weder sie noch die Grenze aus A298, die den Treffer gegen die
+  Maximalgesundheit hält (`Watcher.NoteAreaHit`).
 - Schlaf vor Heilung in der GCD-Folge (`CustomRotation_GCD`: Notfall, Unterbrechung, `StopEnemyCast`, dann Heilung).
 - Stufe 1 (A456): `OtherConfiguration.RevisedStore` – Laden mit `.bak`, Übernahme, Übergang, Messung,
   Zusammenführung, Invarianten, Schreiben mit Rücklesen; `LearnedFile` mit Revision und `.bak` für alle gelernten
-  Speicher; die Schreiber über `MeasureAreaShare` (drei Stellen in `Watcher`) und `MeasureTankbuster`
+  Speicher; die Schreiber über `MeasureAreaShare` (in `Watcher`) und `MeasureTankbuster`
   (`TankbusterTable.Store`); `check_learned_writes.py` hält fest, dass niemand sonst die beiden Tabellen schreibt.
   Zählungen gibt es bei Fläche und Tankbuster ab Stufe 1, bei Serie und Pyretisch mit ihren Stufen; alte Einträge
   zählen als eine Messung.

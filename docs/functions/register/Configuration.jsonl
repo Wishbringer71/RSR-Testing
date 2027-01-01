@@ -101,7 +101,7 @@
 {"k":"OtherConfiguration.IsListEnvelope(string)","c":"c099d9de8720","x":"True when the text is a JSON object with exactly an integer Version and a Data field, the wrapped list format. Throws when the text is no JSON.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.IsValidAreaShare(float)","c":"95e3eb54fe01","t":"b942e53f4e52","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.IsVersionText(string?)","c":"2b8e5dbb016a","t":"64e4a1c7150e","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.IsWithinWholeHealth(float)","c":"62616a95f03c","t":"218a1da85704","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.IsWithinWholeHealth(float)","c":"62616a95f03c","t":"9b83e88dff17","w":"session-1798","s":"2027-01-01T08:49Z","v":[]}
 {"k":"OtherConfiguration.KeptUnread(string, string, bool, object?)","c":"9eabdfcf45a6","t":"ac5096ee011d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.LearnedFile`1","c":"e5d8b57dc671","t":"9e6293cab254","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.LearnedFile`1.FilePath","c":"6e896c6c2903","s":"2026-12-31T18:00Z"}

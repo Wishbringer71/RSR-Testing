@@ -198,7 +198,7 @@ folgt aber, dass die feste Grenze keinen Grund hat; deshalb gilt das gemessene F
 laufenden GCD Swiftcast fällt, ändert ihren Zeitpunkt nicht –, das erste Fenster bleibt für Ex Machina, das die
 Wiederbelebung dann mitnimmt, und die Spanne, in der ein anderer zuvorkommt, schrumpft von fast einem GCD auf höchstens
 45 % davon. *Gegenthese 2 – Option falsch:* Ein anderes oGCD nimmt das späte Fenster. Widerlegt: `EmergencyAbility`
-steht vor allen übrigen Fähigkeiten des Spielers, der Zweig gewinnt das erste Bild im späten Fenster. *Preis:* Ein GCD
+steht vor allen übrigen Fähigkeiten des Spielers, der Zweig steht in ihr nach den Notfällen und den Notfallfähigkeiten des Jobs. Steht eine davon im selben Fenster an (Thin Air, Divine Caress), fällt Swiftcast einen Webplatz später oder mit `SwiftcastBeforeGcd` unmittelbar vor dem nächsten GCD. *Preis:* Ein GCD
 mit langer Wirkzeit lässt das späte Fenster erst nach dem Wirken offen; dort fällt Swiftcast sofort danach. Bleibt nach
 dem Wirken nur die Einschiebesperre – 2 s Wirkzeit bei 2,5 s GCD (Cure II, Medica II) –, öffnet sich keines,
 und der GCD-Pfad setzt Swiftcast am Ende des GCD statt des nächsten Zaubers („Zwischen verketteten Heilzaubern“).
@@ -325,7 +325,7 @@ außerhalb der 30 Yalm der Wiederbelebung, bis der Spieler 1 s vor Swiftcast auf
 19:20:* Zwei lebende Mitglieder standen bei 0 % Vorhersage („critical class" im Protokoll), RSR heilte sie über fünf
 GCDs, dann folgte Swiftcast. Die Heilung eines Lebenden, der sonst stirbt, geht vor der Wiederbelebung eines Toten
 (Sicherheit der Gruppe) – mit `RaisePlayerFirst` aus (Vorgabe), solange Spontaneität für die Wiederbelebung noch nicht
-läuft. Läuft sie, halten die vier Heiler ihre Heil-GCDs mit Wirkzeit zurück (`SwiftRaisePending`, Konzept 02,
+läuft. Läuft sie, halten die vier Heiler jeden Heil- und Abwehr-GCD zurück, auch den sofortigen, außer der Sofortheilung für ein kritisches Mitglied (`SwiftRaisePending`, Konzept 02,
 „Heiler (WHM · AST · SGE · SCH)“, „Identisch in allen vier“, Punkt 1), und die Wiederbelebung nimmt den nächsten GCD;
 mit der Einstellung an geht sie vor jeder Heilung.
 

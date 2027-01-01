@@ -1222,9 +1222,9 @@ internal sealed partial class OtherConfiguration
 	/// Whether a learned area share is one the measurement stores: at most the member's whole maximum HP.
 	/// </summary>
 	/// <remarks>
-	/// The measurement leaves out a hit beyond a member's health and barrier - it kills from full health
+	/// The measurement leaves out a hit beyond a member's maximum health - it kills from full health
 	/// whatever is done, the hit of a kill mechanic on the one who missed it - and counts one he survived
-	/// only behind his barrier as his whole health (Watcher.TryAreaShare, A298). Anything above that in the
+	/// only behind his barrier as his whole health (Watcher.NoteAreaHit, A298). Anything above that in the
 	/// file is a reading from before, Megadeath at 941 % among them; since the table only ever rises, it
 	/// would otherwise stand for good, and on every save the merge would write it back.
 	/// </remarks>

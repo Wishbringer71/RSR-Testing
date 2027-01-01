@@ -46716,6 +46716,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Vorhersage:* nur im Mitschnitt sichtbar: kein eigenes Divine Benison auf ein Ziel, das das eines anderen Weißmagiers noch länger als zwei GCDs trägt. Die Spur nennt den fremden Status nicht.
 - *Prüfgrad:* Mitschnitt für das Verdrängen, Code, Compile; im Spiel nicht beobachtet.
 
+### A1798 · Konzepte 11 und 13 an den Code angeglichen (01.01.2027)
+
+- *Anlass:* Abweichungen der Codefragen K11/2, K11/3, K13d/4, K13e/5, 9, 10 und 15, bei denen der Code richtig und der Text überholt oder zu stark war. Im Kampf ändert sich nichts.
+- *Konzept 11:* Swiftcast gewinnt nicht immer das erste Bild im späten Fenster: Die Notfallfähigkeiten des Jobs (Thin Air, Divine Caress) stehen davor, dann fällt es einen Webplatz später. Läuft Swiftcast für einen Toten, hält RSR jeden Heil- und Abwehr-GCD zurück, nicht nur den mit Wirkzeit.
+- *Konzept 13:* Ein Treffer, an dem der Tank stirbt, schützt, spart aber nichts, weil er als abgeschnitten unsauber ist. Streuende Markerverzüge ersetzen den kürzesten dauerhaft nicht (A1726). Die Ausnahmen der Anzeigeprüfung und die zwei Speicher ohne Zeile in der Tabelle der Stufe 7 stehen jetzt da. Der Abschnitt „Am Code geprüft“ nannte den Stand vor Stufe 3 und vor den Tank-Landungen.
+- *Prüfmittel:* `check_learned_display.py` begründete die Ausnahme der Elementarschwächen damit, dass keine Regel sie lese; `StatusHelper` liest sie. Der Grund ist, dass das Debug-Fenster sie zeigt. Die Ausnahme selbst ist unverändert.
+- *Überholt:* K13-N4 (Prüflücke bei vier sparenden Lesern) ist seit A1778 geschlossen, auch in der Lesertabelle.
+- *Prüfgrad:* Code gelesen, Compile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -55,7 +55,7 @@ Holds the lists and learned tables kept in files beside the settings - action, s
 | IsListEnvelope(string) | True when the text is a JSON object with exactly an integer Version and a Data field, the wrapped list format. Throws when the text is no JSON. | beschrieben |
 | IsValidAreaShare(float) | Whether an area share is one the table can hold: finite, not negative, at most a whole maximum HP (A298). | 1× bestätigt |
 | IsVersionText(string?) | True for a text of ASCII digits and dots with at least one digit; false for null or empty. | beschrieben |
-| IsWithinWholeHealth(float) | Whether a learned area share is one the measurement stores: at most the member's whole maximum HP. | 1× bestätigt |
+| IsWithinWholeHealth(float) | Whether a learned area share is one the measurement stores: at most the member's whole maximum HP. | beschrieben |
 | KeptUnread(string, string, bool, object?) | A file that was there when the load began and is still there unread: held by another program, or unreadable and not set aside. | 1× bestätigt |
 | MarkLoaded(string) | \_loadedStores\[name\] = true; | abgeleitet |
 | MeasureAimedHit(uint, TankbusterReading, bool) | One stored series of a cast aimed at a non-tank into its table's revisions (A540). | 1× bestätigt |
