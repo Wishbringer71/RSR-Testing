@@ -684,11 +684,10 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether an enemy cast certainly reaches the player and a step avoids it: not aimed at him, of a shape measured exactly
-	/// here (a circle or a line, and a cone or a ring whose omen names its angle or inner circle - without, they count as a
-	/// full circle in <see cref="AreaCastReaches"/>; A731), and leaving a living party member other than him outside -
-	/// unlike a raidwide, which reaches everyone. False without such a member to compare (concept 03, "Bewegungssperre beim
-	/// Wirken und die KI von BossMod", A652).
+	/// Whether an enemy cast certainly reaches the player and a step avoids it: not aimed at him, of a shape measured
+	/// exactly here (a circle, a line, a cross or a charge with a width, and a cone or a ring whose omen names its
+	/// angle or inner circle), and leaving a living party member other than him outside - unlike a raidwide, which
+	/// reaches everyone. False without such a member to compare.
 	/// </summary>
 	internal static bool CastCertainlyDodgeable(IBattleChara h)
 	{
@@ -702,7 +701,7 @@ internal static partial class DataCenter
 		// A731: a cone with its angle and a ring with its inner circle in the omen are measured too, and the circle of type 5.
 		var (degrees, inner) = OmenShape(act);
 		var measured = (CastType)act.CastType is CastType.Circle or CastType.StraightLine or CastType.Unknown5
-			|| act.CastType == LineFromCasterCastType
+			|| act.CastType == LineFromCasterCastType || IsCross(act) || IsCharge(act)
 			|| (IsConeCastType(act.CastType) && degrees > 0f)
 			|| ((CastType)act.CastType == CastType.Donut && (degrees > 0f || inner > 0f));
 		if (!measured || !AreaCastReaches(h, act, player))
@@ -722,10 +721,10 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether the player cannot walk out of the area of this cast in <paramref name="left"/> seconds: a circle whose edge is
-	/// farther than he runs in that time, or a cast without an effect range, which reaches everyone. False for every other
-	/// shape - a cone, a ring and a line have a near edge - and without a known speed (concept 13, "Ungelistet und
-	/// unausweichlich", A1377).
+	/// Whether the player cannot walk out of the area of this cast in the seconds left: a circle whose edge is farther
+	/// than he runs in that time, or a cast without an effect range, which reaches everyone - a charge with a width
+	/// excepted, whose sheet names no range. False for every other shape, whose edge is near, and without a known
+	/// speed.
 	/// </summary>
 	internal static bool CastCannotBeLeft(IBattleChara h, float left)
 	{
@@ -737,7 +736,7 @@ internal static partial class DataCenter
 
 		if (act.EffectRange == 0)
 		{
-			return true;
+			return !IsCharge(act);
 		}
 
 		// Only a plain circle: of the other types the shape gives a full circle where the omen names no angle or inner circle.
@@ -811,7 +810,7 @@ internal static partial class DataCenter
 	/// <summary>
 	/// True when the area of an enemy's cast covers this member, by the shape, size and direction of the game's data
 	/// and both hitboxes. A targeted single hit reaches only its target; an action without a radius counts as reaching
-	/// everyone.
+	/// everyone, except a charge with a width, which covers the bar to the place it lands.
 	/// </summary>
 	private static bool AreaShapeReaches(IBattleChara h, Action act, IBattleChara member)
 	{
@@ -823,13 +822,20 @@ internal static partial class DataCenter
 		// A766: a cone or a line hits where it points, not whom it names; a circle or ring on a target hits its target.
 		var (degrees, inner) = OmenShape(act);
 		var directional = (act.CastType is (byte)CastType.StraightLine or LineFromCasterCastType && act.XAxisModifier > 0)
-			|| ((IsConeCastType(act.CastType) || (CastType)act.CastType == CastType.Donut) && degrees > 0f);
-		if (act.EffectRange == 0 || (h.CastTargetObjectId == member.GameObjectId && !directional))
+			|| ((IsConeCastType(act.CastType) || (CastType)act.CastType == CastType.Donut) && degrees > 0f)
+			|| IsCross(act);
+		if ((act.EffectRange == 0 && !IsCharge(act)) || (h.CastTargetObjectId == member.GameObjectId && !directional))
 		{
 			return true;
 		}
 
 		var aimedAt = CastAimedAt(h);
+
+		// A charge to a place the game does not name could go anywhere.
+		if (IsCharge(act) && ChargeEnd(h, aimedAt) is null)
+		{
+			return true;
+		}
 
 		// A920: circles and lines come from the one description the area display draws.
 		if (PlainAreaShape(h, act, aimedAt, degrees, inner) is { } shape)
@@ -866,13 +872,13 @@ internal static partial class DataCenter
 	/// <summary>
 	/// A920 (concept 13, "Flächenanzeige: eine richtige Anzeige je Wirken"): a circle or a line as the game lays it for an enemy cast - a line
 	/// from the caster in the direction the game keeps (A766), a circle on the place the game keeps, on the target it names
-	/// (moving with it) or around the caster. The reach is measured without the struck member's hitbox. Null for a cone by
+	/// (moving with it) or around the caster, a cross as two bars through the caster. The reach is measured without the struck member's hitbox. Null for a cone by
 	/// its omen and a ring with its inner circle, which only the hit test knows.
 	/// </summary>
-	internal readonly record struct AreaShape(bool Line, Vector3 Centre, Vector3 Direction, float Reach, float HalfWidth, ulong Follows)
+	internal readonly record struct AreaShape(bool Line, Vector3 Centre, Vector3 Direction, float Reach, float HalfWidth, ulong Follows, bool Cross = false)
 	{
 		/// <summary>
-		/// True when the member's hitbox touches the circle or line. A circle that follows a target is measured from
+		/// True when the member's hitbox touches the circle, the line or one of a cross's two bars. A circle that follows a target is measured from
 		/// where that target stands now.
 		/// </summary>
 		internal bool Reaches(IBattleChara member)
@@ -887,12 +893,18 @@ internal static partial class DataCenter
 			toMember.Y = 0;
 			var along = Vector3.Dot(Direction, toMember);
 			var across = Vector3.Cross(Direction, toMember).Length();
-			return along >= -member.HitboxRadius && along <= Reach + member.HitboxRadius && across <= HalfWidth + member.HitboxRadius;
+			if (Cross && across <= Reach + member.HitboxRadius && MathF.Abs(along) <= HalfWidth + member.HitboxRadius)
+			{
+				return true;
+			}
+
+			return along >= (Cross ? -Reach : 0f) - member.HitboxRadius && along <= Reach + member.HitboxRadius
+				&& across <= HalfWidth + member.HitboxRadius;
 		}
 	}
 
 	/// <summary>
-	/// Returns the circle or line an enemy's cast will cover, in yalms and world position; null for a cone or a ring,
+	/// Returns the circle, line or cross an enemy's cast will cover, in yalms and world position; null for a cone or a ring,
 	/// which cannot be described that way.
 	/// </summary>
 	internal static AreaShape? PlainAreaShape(IBattleChara h, Action act)
@@ -902,8 +914,8 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Returns the circle or line of a cast: around its target and moving with it, along the caster's direction, at the
-	/// chosen place or around the caster. Null for a cone or ring whose shape is known; an unknown one counts as a full
+	/// Returns the circle, line or cross of a cast: around its target and moving with it, along the caster's direction, from
+	/// the caster to where a charge ends, at the chosen place or around the caster. Null for a cone or ring whose shape is known; an unknown one counts as a full
 	/// circle.
 	/// </summary>
 	private static AreaShape? PlainAreaShape(IBattleChara h, Action act, IBattleChara? aimedAt, float degrees, float inner)
@@ -921,6 +933,23 @@ internal static partial class DataCenter
 			{
 				return new(true, h.Position, Vector3.Normalize(direction), act.EffectRange + casterRadius, act.XAxisModifier / 2f, 0);
 			}
+		}
+
+		if (IsCross(act))
+		{
+			var direction = CastDirection(h);
+			if (direction.LengthSquared() > 0f)
+			{
+				return new(true, h.Position, Vector3.Normalize(direction), act.EffectRange, act.XAxisModifier / 2f, 0, true);
+			}
+		}
+
+		if (IsCharge(act) && ChargeEnd(h, aimedAt) is { } end)
+		{
+			var way = end - h.Position;
+			way.Y = 0;
+			var length = way.Length();
+			return new(true, h.Position, length > 0f ? way / length : CastDirection(h), length, act.XAxisModifier / 2f, 0);
 		}
 
 		if (act.TargetArea)
@@ -970,6 +999,18 @@ internal static partial class DataCenter
 		var place = new Vector3(info->TargetLocation.X, info->TargetLocation.Y, info->TargetLocation.Z);
 		return place.LengthSquared() > 0f ? place : null;
 	}
+
+	// Cast type 11 is a cross of two bars through the caster, 8 a charge along a bar to where he lands; the enum names
+	// neither. Without a width they stay what the sheet's range says (concept 13, "Wen die Form erreicht, aus den Spieldaten").
+	private const byte CrossCastType = 11;
+	private const byte ChargeCastType = 8;
+
+	private static bool IsCross(Action act) => act.CastType == CrossCastType && act.XAxisModifier > 0;
+
+	internal static bool IsCharge(Action act) => act.CastType == ChargeCastType && act.XAxisModifier > 0;
+
+	// Where a charge ends: the place the game keeps for the cast, else the target it names; null without either.
+	private static Vector3? ChargeEnd(IBattleChara h, IBattleChara? aimedAt) => CastLocation(h) ?? aimedAt?.Position;
 
 	// A731: cast type 13 is a cone like type 3 (Cone), which the enum does not name, measured from the caster's centre.
 	private const byte ConeFromCentreCastType = 13;

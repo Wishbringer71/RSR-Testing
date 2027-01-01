@@ -6285,6 +6285,26 @@
    "status": "exception",
    "loop": "A1720",
    "reason": "Two GCDs: one may already be taken by a spell that fills it, the next has a slot. The answer lasts 6 s and is pressed once, so a longer window costs nothing."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "private const byte CrossCastType = 11;",
+   "values": [
+    "11"
+   ],
+   "status": "exception",
+   "loop": "A1722",
+   "reason": "The sheet's own number for a cross; the client's data names no types."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "private const byte ChargeCastType = 8;",
+   "values": [
+    "8"
+   ],
+   "status": "exception",
+   "loop": "A1722",
+   "reason": "The sheet's own number for a charge; the client's data names no types."
   }
  ]
 }

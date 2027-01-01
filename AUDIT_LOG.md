@@ -45950,6 +45950,15 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Doppelung:* Ob ein gezielter Treffer die Abklingzeit lohnt, steht einmal (`AimedHitIsWorthIt`).
 - *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1722 · Kreuz und Ansturm nach ihrer Form (01.01.2027)
+
+- *Umfang:* Schritt 3, TODO-Zeile „Form der Fläche“. Leser: Flächenabwehr, Selbstschutz, Sperre vor einem Zauberbeginn, „sicher ausweichbar“, Flächenanzeige.
+- *Im Kampf:* Ein Kreuz galt als voller Kreis: Wer zwischen den Balken stand, mindert und hörte auf zu wirken, obwohl ihn nichts traf. Ein Ansturm hat im Blatt fast nie eine Reichweite und galt als Treffer auf alle; der über das andere Ende des Felds hielt Kanal und Limit Break auf. Jetzt zwei Balken durch den Wirkenden, beziehungsweise ein Balken bis zum Ort des Wirkens; ohne Ort und Ziel bleibt der Ansturm ein Treffer auf alle.
+- *Nebenbefund:* Ohne Splatoons Projektion zeichnete RSR ein Kreuz ohne Bodenmarkierung als Kreis. Jetzt zwei Balken; einen Ansturm zeichnet RSR nicht, weil unbelegt ist, ob sein Ort bis zum Treffer stehen bleibt.
+- *Antithese:* „Ein Fehler in der Form kostet ein Leben, der Kreis war sicher.“ Die Messung zum Konzept: 32 von 33 Kreuztreffern und 22 von 23 Ansturmtreffern liegen im Balken oder höchstens 0,3 Yalm daneben, der Trefferkreis des Mitglieds zählt zugunsten des Treffers.
+- *Festwerte:* die zwei Typnummern des Blatts.
+- *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

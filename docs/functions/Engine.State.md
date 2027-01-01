@@ -8,13 +8,13 @@ Zustand des Kampfes je Frame: Gruppe, Gegner, angekündigte Treffer, Zeiten, Sch
 
 ## DataCenter.AreaShape
 
-A920 (concept 13, "Flächenanzeige: eine richtige Anzeige je Wirken"): a circle or a line as the game lays it for an enemy cast - a line from the caster in the direction the game keeps (A766), a circle on the place the game keeps, on the target it names (moving with it) or around the caster. The reach is measured without the struck member's hitbox. Null for a cone by its omen and a ring with its inner circle, which only the hit test knows. (1× bestätigt)
+A920 (concept 13, "Flächenanzeige: eine richtige Anzeige je Wirken"): a circle or a line as the game lays it for an enemy cast - a line from the caster in the direction the game keeps (A766), a circle on the place the game keeps, on the target it names (moving with it) or around the caster, a cross as two bars through the caster. The reach is measured without the struck member's hitbox. Null for a cone by its omen and a ring with its inner circle, which only the hit test knows. (beschrieben)
 
 [DataCenter.Universal.cs](../../RotationSolver/Engine/State/DataCenter.Universal.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Reaches(IBattleChara) | True when the member's hitbox touches the circle or line. A circle that follows a target is measured from where that target stands now. | beschrieben |
+| Reaches(IBattleChara) | True when the member's hitbox touches the circle, the line or one of a cross's two bars. A circle that follows a target is measured from where that target stands now. | beschrieben |
 
 ## DataCenter.BmrDirection
 

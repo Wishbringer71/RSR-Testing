@@ -178,17 +178,17 @@
 {"k":"Approach.Track","c":"d3f743e7f952","t":"588cfcffd25e","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"Approach.TryNextArrival(out float, out bool)","c":"0f6118c1005d","t":"7e0c368f2aa4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Approach.Update(List<IBattleChara>)","c":"4e7fd36ccf0e","t":"51f6b6446da3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"AreaDisplay","c":"657ac1757370","t":"d3a1b1c79be5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AreaDisplay","c":"657ac1757370","t":"6aeb807f7651","w":"session-1722","s":"2027-01-01T01:01Z","v":[]}
 {"k":"AreaDisplay.BlockHalfCone(IBattleChara, Lumina.Excel.Sheets.Action)","c":"b8d506a5afaa","t":"c3de566bc906","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AreaDisplay.BlockMisreadRing(IBattleChara, Lumina.Excel.Sheets.Action)","c":"73c1134794ff","t":"26552fcba07e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AreaDisplay.BossModDrawsInWorld()","c":"ff1bc4bbe1c5","t":"c4b85b200d44","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"AreaDisplay.Build(DataCenter.AreaShape)","c":"b4badc42e14b","t":"7ed9027cb6f0","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"AreaDisplay.Build(DataCenter.AreaShape)","c":"8836672eda23","t":"ff58e306135b","w":"session-1722","s":"2027-01-01T01:01Z","v":[]}
 {"k":"AreaDisplay.CanLeave(DataCenter.AreaShape, float)","c":"f72a5d907bbf","t":"ae76b27ea155","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"AreaDisplay.Drawable(IBattleChara, Lumina.Excel.Sheets.Action, float)","c":"a9372bfe5955","t":"91dde10df9a6","w":"reader-03-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"AreaDisplay.Drawable(IBattleChara, Lumina.Excel.Sheets.Action, float)","c":"19656f666f4e","t":"7bcdb4301569","w":"session-1722","s":"2027-01-01T01:01Z","v":[]}
 {"k":"AreaDisplay.LeftToBossMod(IBattleChara, Lumina.Excel.Sheets.Action)","c":"65daa630cc0b","t":"d9b7a2bc2378","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AreaDisplay.PruneEnded(List<IBattleChara>)","c":"d5f975088056","t":"6a871a0cf1cb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AreaDisplay.TraceSource(string)","c":"ac7c1d6a1467","t":"62cffbf50832","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"AreaDisplay.Update()","c":"e9d949fccf5c","t":"d377d8a51d09","w":"session-1701","s":"2026-12-31T19:39Z","v":[]}
+{"k":"AreaDisplay.Update()","c":"f046dc6f2d4a","t":"d377d8a51d09","w":"session-1722","s":"2027-01-01T01:02Z","v":[]}
 {"k":"ArenaEdgeWatch","c":"6d42e92332ff","t":"d21c9a3479a3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ArenaEdgeWatch.AreaChanged()","c":"9c6aa4a0560b","s":"2026-12-31T18:00Z"}
 {"k":"ArenaEdgeWatch.ObserveLanding(ActionEffectSet)","c":"bf606947f889","t":"90e52666a7ec","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

@@ -316,7 +316,7 @@ folgt aus dem, was geöffnet wird:
   2026, Abstand der Mitte des Getroffenen): 33 Treffer aus sieben Aktionen, 32 davon in einem der beiden Balken oder
   höchstens 0,3 Yalm daneben, einer 2,5 Yalm. *Im Kampf:* Wer in einem Viertel zwischen den Balken steht, gilt nicht als getroffen und wirkt weiter.
 - Ansturm (Art 8, mit Breite): Rechteck vom Wirkenden zu dem Ort, den das Spiel für das Wirken führt, sonst zum
-  genannten Ziel, in der vollen Breite `XAxisModifier` („width … rect charge“, dieselbe Quelle). Die Spieldaten nennen
+  genannten Ziel, fehlt beides, erreicht er jeden; in der vollen Breite `XAxisModifier` („width … rect charge“, dieselbe Quelle). Die Spieldaten nennen
   dafür fast nie eine Effektreichweite. Gemessen (dieselben Mitschnitte, 282 Wirken, alle mit Ort): 23 Treffer aus sieben Aktionen, 22 davon
   im Rechteck oder höchstens 0,2 Yalm daneben, einer 2,7 Yalm. *Im Kampf:* Ein Ansturm auf die andere Seite des Felds hält weder Limit Break
   noch Kanal auf, und einer durch den Spieler hindurch gilt als Treffer, dem ein Schritt entgeht. *Verworfen:* „erreicht
@@ -1092,7 +1092,8 @@ stammen vom 19.11.2026 (A921, A922), an allen 19 Mitschnitten seiner Uploads bis
   *Gegenthesen:* Die Hälfte könnte zufällig stimmen – dann nimmt die Sperre nur eine Doppelung weg. Splatoon könnte den Winkel
   später lesen – dann verbirgt der Eintrag eine richtige Doppelung; die Markierung des Spiels bleibt in jedem Fall.
 - *Ausgelassen:* Kreise ab 30 Yalm (`RaidwideSize`) und jede Formart außer 2, 3, 4, 5 und 10 bis 13. Ein Kreuz (Art 11)
-  zeichnet Splatoon als zwei Balken; RSR zeichnet keines, seine Trefferprüfung rechnet es („Wen die Form erreicht, aus den
+  zeichnet Splatoon als zwei Balken; ohne dessen Projektion zeichnet RSR dieselben zwei aus seiner Trefferprüfung. Einen Ansturm (Art 8)
+  zeichnen beide nicht: Ob sein Zielort bis zum Treffer stehen bleibt, ist unbelegt („Wen die Form erreicht, aus den
   Spieldaten“).
 - *Steuerung:* Splatoon bietet keine Schnittstelle dafür (IPC nur `IsLoaded`, `Loaded`, `Unloaded`,
   `GetActiveDrawGeometryV1`, `GetRoleOf`). Abschalten oder Sperren geht nur über seine Einstellungen: `EnableProjection`
@@ -1156,7 +1157,7 @@ nicht sehen will.
    dem laufenden Modul jedes Wirken, und die Spur nennt es. *Messweg:* die Spurzeilen „area display:“ (Quelle je Lage, Sperre je Aktion).
 
 **Ausgeschlossen:** Kegel und Ringe ohne Omen mit geratener Form zu zeichnen (so unbelegt wie Splatoons 180°);
-Kreuze und Wirkformen außer Kreis und Linie; eine eigene Zeichnung neben Splatoon (Projektion, Clipping, Kosten je Bild für eine Aufgabe, die
+Wirkformen außer Kreis, Linie und Kreuz; eine eigene Zeichnung neben Splatoon (Projektion, Clipping, Kosten je Bild für eine Aufgabe, die
 Splatoon kann).
 
 ## Was gemessen wird, und was nicht

@@ -13,11 +13,11 @@ namespace RotationSolver.Engine.Helpers;
 /// blacklist; the game's marker stays.</item>
 /// <item>A cast without one that the running module lists, while BossMod projects it into the world: BossMod alone, Splatoon's
 /// projection is silenced for the cast.</item>
-/// <item>Any other circle or line without one: Splatoon's
+/// <item>Any other circle, line or cross without one: Splatoon's
 /// projection, which draws them as RSR would, except the circles it leaves out by size; else RSR, through Splatoon
 /// (<see cref="DataCenter.PlainAreaShape"/>, the shape <see cref="DataCenter.CastReachesPlayer"/> tests). An action in
 /// Splatoon's blacklist RSR never draws, and a fixed circle only while one can still leave it.</item>
-/// <item>Cones and rings without a marker name no angle or inner circle anywhere and are left out.</item>
+/// <item>Cones and rings without a marker name no angle or inner circle anywhere and are left out, and so is a charge.</item>
 /// </list>
 /// Nothing happens without Splatoon.
 /// </summary>
@@ -93,7 +93,13 @@ internal static class AreaDisplay
 			}
 			else if (Drawable(h, act, left) is { } shape)
 			{
-				Splatoon.AddDynamicElement(Namespace, Build(shape), Environment.TickCount64 + (long)TimeSpan.FromSeconds(left).TotalMilliseconds);
+				var until = Environment.TickCount64 + (long)TimeSpan.FromSeconds(left).TotalMilliseconds;
+				Splatoon.AddDynamicElement(Namespace, Build(shape), until);
+				if (shape.Cross)
+				{
+					// The bar across; a quarter turn in the plane.
+					Splatoon.AddDynamicElement(Namespace, Build(shape with { Direction = new(shape.Direction.Z, 0f, -shape.Direction.X) }), until);
+				}
 			}
 		}
 
@@ -145,15 +151,15 @@ internal static class AreaDisplay
 
 	// The shape RSR draws for a cast without a marker; null where another source draws it or none knows it.
 	/// <summary>
-	/// Returns the shape RSR draws for a cast without a marker; null for a ring or cone, for a shape nobody knows, for
+	/// Returns the shape RSR draws for a cast without a marker; null for a ring, a cone or a charge, for a shape nobody knows, for
 	/// an action on Splatoon's blacklist, where Splatoon's projection draws it, and for a fixed circle the player can
 	/// no longer leave.
 	/// </summary>
 	private static DataCenter.AreaShape? Drawable(IBattleChara h, Lumina.Excel.Sheets.Action act, float left)
 	{
 		// A ring or cone without a marker reads as a plain circle in the hit test, which stays on the safe side there;
-		// drawn, it would show a shape the game does not use.
-		if ((CastType)act.CastType == CastType.Donut || DataCenter.IsConeCastType(act.CastType)
+		// drawn, it would show a shape the game does not use. Whether a charge's place still holds when it lands is not known.
+		if ((CastType)act.CastType == CastType.Donut || DataCenter.IsCharge(act) || DataCenter.IsConeCastType(act.CastType)
 			|| DataCenter.PlainAreaShape(h, act) is not { } shape || SplatoonProjection.Blacklisted(act.RowId))
 		{
 			return null;
@@ -234,7 +240,7 @@ internal static class AreaDisplay
 	}
 
 	/// <summary>
-	/// Turns an area shape into a filled Splatoon element: a line with its half width, a circle that follows an actor,
+	/// Turns an area shape into a filled Splatoon element: a line with its half width, the first bar of a cross, a circle that follows an actor,
 	/// or a circle at a fixed place. The lifetime is set by the caller.
 	/// </summary>
 	private static Element Build(DataCenter.AreaShape shape)
@@ -243,7 +249,7 @@ internal static class AreaDisplay
 		if (shape.Line)
 		{
 			element = new Element(ElementType.LineBetweenTwoFixedCoordinates);
-			element.SetRefCoord(shape.Centre);
+			element.SetRefCoord(shape.Cross ? shape.Centre - (shape.Direction * shape.Reach) : shape.Centre);
 			element.SetOffCoord(shape.Centre + (shape.Direction * shape.Reach));
 			element.radius = shape.HalfWidth;
 		}
