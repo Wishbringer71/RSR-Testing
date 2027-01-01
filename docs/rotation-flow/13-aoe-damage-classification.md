@@ -2188,6 +2188,12 @@ Rückstoßliste öffnet nur den Rückstoßschutz (`AutoStatus.AntiKnockback`), d
 –, nicht auf den Schaden; ein Rückstoß verschiebt, ob er viel oder wenig Schaden macht. Keine Schadensabwehr liest die
 beiden Listen. Macht ein Rückstoß auch Schaden an der Gruppe, steht er auf der Flächenliste und wird dort gemessen.
 
+**Die Stoppliste liest jeden wirkenden Gegner, auch den nicht anwählbaren** (`AnyCasting`, A1833). Zwei ihrer vier Aktionen wirkt ein
+Helfer: Break IV der Wolke der Dunkelheit zeigt der Boss 5 s lang (40527), der Blick selbst kommt von einem Helfer mit 6 s (40528); beim Auge
+ebenso 3 s und 4 s (40529, 40530; Blatt Action, Urheber aus BossModReborns Modul). Läse die Regel nur anwählbare Gegner, griffe RSR in der letzten
+Sekunde vor dem Blick wieder an und drehte den Spieler zum Boss. Die Schadensart des laufenden Treffers (physisch oder magisch) liest
+dieselbe Menge: Wirkt ein Helfer den Treffer, zählt dessen Art.
+
 **Die Messgröße trägt die Wahl des Mittels nach der Treffergröße.** Sein Vorschlag:
 „man könnte es auch so anpassen, dass die geeignete schadensverringerung bzw. das geeignete schild bei dem eintreffenden schaden gewählt wird."
 Abgelegt wird der **höchste** Anteil im Effektsatz, bei gleichem absolutem Schaden der des Spielers mit der geringsten

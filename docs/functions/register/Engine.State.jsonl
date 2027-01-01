@@ -25,10 +25,11 @@
 {"k":"DataCenter.AnnouncedHitKills(out bool)","c":"ba2d49300657","t":"9d07d2b699b6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AnnouncedShareOf(uint, IBattleChara, out float)","c":"aa837104b9ec","t":"1618d7f5b451","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AnswerWindowLeft(IBattleChara, bool)","c":"536b859153ea","t":"7b88d0e3aadc","w":"session-1787","s":"2027-01-01T08:13Z","v":[]}
+{"k":"DataCenter.AnyCasting(Func<IBattleChara, bool>)","c":"d0326a46dbd6","t":"8dc97ccba084","w":"session-1833","s":"2027-01-01T11:02Z","v":[]}
 {"k":"DataCenter.AnyEnemyAttacks(ulong)","c":"3f1ed8372470","t":"7efe12fee2ce","w":"session-1826","s":"2027-01-01T10:35Z","v":[]}
 {"k":"DataCenter.AnyEnemyFightsParty()","c":"a1c1d03f76e7","t":"835d78ec03e6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AnyHostile(Func<IBattleChara, bool>)","c":"7af36dc79fe8","t":"ebec74272545","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.AnyHostileCasting(Func<Action, bool>)","c":"84f12aabf355","s":"2026-12-31T18:00Z"}
+{"k":"DataCenter.AnyHostileCasting(Func<Action, bool>)","c":"89ab9128eee3","s":"2027-01-01T11:02Z"}
 {"k":"DataCenter.AnyLiving(JobRole, bool)","c":"c1d52fa1f41f","t":"f6857bd9f1ac","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DataCenter.AnyLivingHealer(bool)","c":"d16f9b7431b4","t":"9095cb7e5cea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DataCenter.AnyLivingRaiser(bool)","c":"dcbc638d4cfc","t":"eff0fa24d302","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

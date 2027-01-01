@@ -915,6 +915,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [DataCenter.AboveContentLevel](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.AimedHitLeaves(IBattleChara, out uint, out float, out float, out IBattleChara?)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.AnnouncedShareOf(uint, IBattleChara, out float)](Engine.State.DataCenter.md#datacenter)
+- [DataCenter.AnyCasting(Func\<IBattleChara, bool\>)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.AreaCastCanReachPlayer(IBattleChara, Action)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.AreaCastIsWorthMitigating(uint, IBattleChara)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.AreaCastReaches(IBattleChara, Action, in Spot)](Engine.State.DataCenter.md#datacenter)

@@ -621,7 +621,7 @@ internal static partial class DataCenter
 
 	private static bool AnyHostileCasting(Func<Action, bool> check)
 	{
-		return AnyHostile(h => h != null && h.CastActionId != 0 && TryGetCastAction(h, out var action) && check(action));
+		return AnyCasting(h => h.CastActionId != 0 && TryGetCastAction(h, out var action) && check(action));
 	}
 
 	/// <summary>
@@ -829,7 +829,7 @@ internal static partial class DataCenter
 
 	private static readonly FrameCached<bool> _isHostileCastingAoe = new(() => InCombat && (IsCastingAreaVfx() || IsAnyHostileCastingArea()));
 	private static readonly FrameCached<bool> _isHostileCastingToTank = new(() => InCombat && (IsCastingTankVfx() || IsAnyHostileCastingTank()));
-	private static readonly FrameCached<bool> _isHostileCastingStop = new(() => InCombat && Service.Config.CastingStop && AnyHostile(IsHostileStop));
+	private static readonly FrameCached<bool> _isHostileCastingStop = new(() => InCombat && Service.Config.CastingStop && AnyCasting(IsHostileStop));
 	private static readonly FrameCached<bool> _areHostilesCastingKnockback = new(IsAnyHostileCastingKnockback);
 
 	// Over the targetable enemies; a reader that must see the untargetable helpers too walks AreaCasters (A277, A303).

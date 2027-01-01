@@ -82,6 +82,23 @@ internal static partial class DataCenter
 	public static List<IBattleChara> CastingEnemies { get; } = [];
 
 	/// <summary>
+	/// Whether any enemy casting now, an untargetable helper included, meets the condition: a boss often only shows the cast
+	/// while a helper's, up to a second longer, brings the gaze or the hit (concept 13, the stop list, A1833).
+	/// </summary>
+	private static bool AnyCasting(Func<IBattleChara, bool> predicate)
+	{
+		foreach (var caster in CastingEnemies)
+		{
+			if (caster.IsValid() && predicate(caster))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// Whether the player stands above the level the current content syncs to - an unrestricted party in older content.
 	/// A hit taken there is a smaller share than in sync, and every learned size - area, tankbuster, damage over time -
 	/// would rate the action too small for the next synced run, where a saving decision reads it (concept 13, A452). Content without a level sync counts as in sync; an item level above

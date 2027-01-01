@@ -47028,6 +47028,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Preis:* Wird der Burst kurz nach 103 s wieder eingeschaltet, ist das Last Dance davor schon gefallen.
 - *Prüfgrad:* Code, Wirktext, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur schreibt Last Dance nicht; im ACT-Mitschnitt läuft Status „Last Dance Ready“ bei ausgeschaltetem Burst nicht mehr aus.
 
+### A1833 · Die Stoppliste sieht auch das Wirken eines Helfers (01.01.2027)
+
+- *Anlass:* Befund S1, beim Lesen zu A1826 gefunden.
+- *Defekt:* „Stop acting while an enemy casts a Gaze/Stop action“ las nur anwählbare Gegner. Zwei der vier gelisteten Aktionen wirkt ein nicht anwählbarer Helfer und endet je eine Sekunde nach dem sichtbaren Wirken; sie griffen nie.
+- *Wirkung im Kampf (Wolke der Dunkelheit, Chaotisch, Option ein):* RSR hielt beim sichtbaren Wirken an und griff in der letzten Sekunde vor dem Blick wieder an, mit dem Gesicht zum Boss.
+- *Behoben:* `DataCenter.AnyCasting` über `CastingEnemies`, gelesen von der Stoppliste und der Schadensart des laufenden Treffers (derselbe blinde Fleck bei einem Treffer, den ein Helfer wirkt).
+- *Geprüft und gelassen:* die Sonderfälle M10S, M11S, Agrias, Lich und Lakshmi nennen Aktionen des anwählbaren Bosses; die Rückstoßliste liest Helfer schon.
+- *Falsifikation:* (1) kein Defekt – der sichtbare Cast genügt: er endet 1 s vor dem Blick (5 gegen 6 s, 3 gegen 4 s, Blatt Action); (2) Option falsch – ein fremdes Wirken hält RSR an: die Liste nennt die Aktionen; (3) nichts ändert sich – Option ab Werk aus; sie steht im Fenster als experimentell.
+- *Preis:* eine Sekunde mehr Stillstand je Blick.
+- *Prüfgrad:* Code, Blatt Action, BossModReborn-Modul (e12406745), Compile; im Spiel nicht beobachtet, der Inhalt ist in keinem Mitschnitt. Keine maschinelle Vorhersage: Die Spur schreibt den Stopp nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
