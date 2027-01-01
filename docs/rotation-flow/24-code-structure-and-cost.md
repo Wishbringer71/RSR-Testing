@@ -425,6 +425,10 @@ Gegenstandsregel fragen dort; außerhalb eines Bretts antwortet sie mit nichts.
 `ItemsOfKind` wählt die Zeilen nach der Art, `ReadStats` summiert die Anteile, und jede Art nimmt, was sie führt. Ob ein Leiden schon
 abgedeckt ist, durch getragene Ausrüstung oder einen Gegenstand in der Tasche, beantwortet `CoversAilment` für jedes Leiden.
 
+**Ob Begleiter gemessene Einsätze tragen, rechnet eine Stelle** (A1819). Die Kaderprüfung (K7) und die Gewinnchance aus nachgespielten
+Läufen (Z29) verteilen die Einsätze gleich – den schwersten zuerst auf den mit den meisten LP – und unterscheiden sich in dem, was sie
+hineingeben: K7 hält den Schwächsten zurück, Z29 nimmt alle. `BeastmasterRotation.Bears` verteilt.
+
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt, für
 diesen einen Aufruf. Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das schwächste

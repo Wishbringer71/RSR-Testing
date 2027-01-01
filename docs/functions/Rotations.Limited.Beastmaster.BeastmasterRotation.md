@@ -31,6 +31,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | AwayStatus | = ActionManager.Instance() is var manager && manager != null ? manager-\>GetActionStatus(ActionType.PetAction, AwayCommand) : uint.MaxValue | abgeleitet |
 | AxeTPNeed | The least TP an axe spends, from its cost in the action sheet (Avalanche Axe). | 1× bestätigt |
 | BattlehornAssignmentPending | Whether an assignment of AssignBattlehorns still waits for the slots: while it does, no horn is called, so a call never brings the familiar the horn held before. | 1× bestätigt |
+| Bears(double) | Whether the familiars, by the HP in \_left, bear the uses in \_uses in their order, each so many times longer: every use goes to the one with the most HP left, who must keep some. Uses up \_left. | beschrieben |
 | BeastModeOf(BeastmasterKinType) | The action Beast Mode becomes for a kin's Kinship (Borrow's effect text). | 1× bestätigt |
 | BelowLimit(List\<TeamCandidate\>, int, int) | K7 (A822): the familiars of known rank below the level limit. | 1× bestätigt |
 | BestFeed(BeastmasterPet, List\<(int Row, ushort Item, int Price)\>, HashSet\<int\>, List\<CrucibleFeed\>, FeedContext, bool) | K14: of the offers not yet taken that suit \<paramref name="pet"/\> and do not harm it, the one that keeps it longest on top of its feed - or, with \<paramref name="damageOnly"/\>, one that adds no HP but counted damage; at a tie more damage … | 1× bestätigt |

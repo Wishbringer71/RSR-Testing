@@ -46897,6 +46897,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Wirkung im Kampf:* keine.
 - *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
 
+### A1819 · Crucible: ob Begleiter gemessene Einsätze tragen, rechnet eine Stelle (01.01.2027)
+
+- *Befund:* `CarriesLosses` (K7) und `Replays` (Z29) verteilten die Einsätze mit derselben Schleife auf die Begleiter.
+- *Behoben:* `Bears` über zwei wiederverwendete Listen. „Der mit den meisten LP über dem Einsatz“ ist derselbe wie „der mit den meisten LP, wenn er darüber liegt“; die Fassung braucht nur einen Vergleich.
+- *Wirkung im Kampf:* keine.
+- *Prüfgrad:* Bau, Differenz gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

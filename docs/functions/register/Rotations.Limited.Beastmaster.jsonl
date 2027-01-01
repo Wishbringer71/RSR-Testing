@@ -171,6 +171,7 @@
 {"k":"BeastmasterRotation.BMPetAffinity","c":"1a564a083af8","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.BMPetKinType","c":"a4f7918ae000","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.BattlehornAssignmentPending","c":"af06163a3c5a","t":"9ee7afd85361","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BeastmasterRotation.Bears(double)","c":"e525ca7217d3","t":"4ada06cf88c7","w":"session-1819","s":"2027-01-01T10:05Z","v":[]}
 {"k":"BeastmasterRotation.BeastModeOf(BeastmasterKinType)","c":"54eb92e125f2","t":"dc769ac7439d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.BelowLimit(List<TeamCandidate>, int, int)","c":"15291332be8e","t":"2e938e8b6eb6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.BestFeed(BeastmasterPet, List<(int Row, ushort Item, int Price)>, HashSet<int>, List<CrucibleFeed>, FeedContext, bool)","c":"9a4a9633a1ff","t":"b907023efe92","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
@@ -195,7 +196,7 @@
 {"k":"BeastmasterRotation.CaptureWatch","c":"f00a27d1fc6a","t":"4b02b451b3e6","w":"session-1749","s":"2027-01-01T04:35Z","v":[]}
 {"k":"BeastmasterRotation.Carries(List<CrucibleGear>, string)","c":"3b12e6595034","t":"b3d5878c42af","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.Carries(float, float?)","c":"438475026578","t":"0190b95a04bf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BeastmasterRotation.CarriesLosses(uint, List<TeamCandidate>, int, TeamHealth, out List<uint>)","c":"6503c2dff449","t":"4db9ac569ddb","w":"session-1758","s":"2027-01-01T05:44Z","v":[]}
+{"k":"BeastmasterRotation.CarriesLosses(uint, List<TeamCandidate>, int, TeamHealth, out List<uint>)","c":"1b01b03f9cc2","t":"4db9ac569ddb","w":"session-1819","s":"2027-01-01T10:05Z","v":[]}
 {"k":"BeastmasterRotation.CarriesToFinal(bool, out float, out float?)","c":"673fc5584c51","t":"ca3488d506b8","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BeastmasterRotation.ChainCount","c":"21000a53b9a4","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.ChooseCrucibleGoal(ICustomRotation, CrucibleGoal)","c":"fd54b45bcaa6","t":"c0c63de8eb7f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
@@ -552,7 +553,7 @@
 {"k":"BeastmasterRotation.ReleaseRetreatsFamiliar","c":"84baf604519a","t":"d96181454e1c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.ReplacementHornReady","c":"c83543d8b155","t":"9031ac8cddb0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.ReplacementHornReadyWithin(float)","c":"090687f3fbb3","t":"6dfc2ec09b87","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BeastmasterRotation.Replays(List<int>, List<TeamCandidate>, TeamHealth)","c":"0cba6cbd0a47","t":"44d711289fb9","w":"session-1758","s":"2027-01-01T05:44Z","v":[]}
+{"k":"BeastmasterRotation.Replays(List<int>, List<TeamCandidate>, TeamHealth)","c":"1b3a48668415","t":"44d711289fb9","w":"session-1819","s":"2027-01-01T10:05Z","v":[]}
 {"k":"BeastmasterRotation.RequestCrucibleCamp()","c":"d8c0b28365c9","t":"5b3366557208","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.RequestCrucibleShop()","c":"dcf08f7b5dbf","t":"a8aed2460142","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.RequestCrucibleTeam(List<BeastmasterPet>)","c":"dd920973a077","t":"6494bc2dcb1c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}

@@ -180,33 +180,47 @@ public partial class BeastmasterRotation
 			return null;
 		}
 
-		var left = new List<uint>();
+		_left.Clear();
 		for (var i = 0; i < n; i++)
 		{
-			left.Add(health.Of(picks[i]));
+			_left.Add(health.Of(picks[i]));
 		}
 
-		left.Sort();
-		left.RemoveAt(0);
-		var longer = health.Longer(picks, n);
-		foreach (var measured in uses)
+		_left.Sort();
+		_left.RemoveAt(0);
+		_uses.Clear();
+		foreach (var use in uses)
 		{
-			var use = (uint)Math.Ceiling(measured * longer);
-			var best = -1;
-			for (var i = 0; i < left.Count; i++)
+			_uses.Add(use);
+		}
+
+		return Bears(health.Longer(picks, n));
+	}
+
+	/// <summary>
+	/// Whether the familiars, by the HP in <c>_left</c>, bear the uses in <c>_uses</c> in their order, each so many times
+	/// longer: every use goes to the one with the most HP left, who must keep some. Uses up <c>_left</c>.
+	/// </summary>
+	private static bool Bears(double longer)
+	{
+		foreach (var measured in _uses)
+		{
+			var use = (long)Math.Ceiling(measured * longer);
+			var best = 0;
+			for (var i = 1; i < _left.Count; i++)
 			{
-				if (left[i] > use && (best < 0 || left[i] > left[best]))
+				if (_left[i] > _left[best])
 				{
 					best = i;
 				}
 			}
 
-			if (best < 0)
+			if (_left.Count == 0 || _left[best] <= use)
 			{
 				return false;
 			}
 
-			left[best] -= use;
+			_left[best] -= use;
 		}
 
 		return true;
@@ -249,8 +263,8 @@ public partial class BeastmasterRotation
 	}
 
 	private static readonly List<TeamCandidate> _oddsFighters = [];
-	private static readonly List<long> _replayLeft = [];
-	private static readonly List<int> _replayUses = [];
+	private static readonly List<long> _left = [];
+	private static readonly List<long> _uses = [];
 
 	// Z29 (A1062): the points the familiars' falls leave - No Beast Left Behind with none, Willing Sacrifice III, II and I with
 	// one, two and three (XBMScoreBonus rows 3 down to 0), none past that.
@@ -342,37 +356,20 @@ public partial class BeastmasterRotation
 	// HP kept from fight to fight, no rest; each use longer by the weaknesses none of them hits (A1758).
 	private static bool Replays(List<int> uses, List<TeamCandidate> fighters, TeamHealth health)
 	{
-		_replayLeft.Clear();
+		_left.Clear();
 		foreach (var fighter in fighters)
 		{
-			_replayLeft.Add(health.Of(fighter));
+			_left.Add(health.Of(fighter));
 		}
 
-		_replayUses.Clear();
-		_replayUses.AddRange(uses);
-		_replayUses.Sort((a, b) => b.CompareTo(a));
-		var longer = health.Longer(fighters, fighters.Count);
-		foreach (var measured in _replayUses)
+		_uses.Clear();
+		foreach (var use in uses)
 		{
-			var use = (long)Math.Ceiling(measured * longer);
-			var best = -1;
-			for (var i = 0; i < _replayLeft.Count; i++)
-			{
-				if (_replayLeft[i] > use && (best < 0 || _replayLeft[i] > _replayLeft[best]))
-				{
-					best = i;
-				}
-			}
-
-			if (best < 0)
-			{
-				return false;
-			}
-
-			_replayLeft[best] -= use;
+			_uses.Add(use);
 		}
 
-		return true;
+		_uses.Sort(static (a, b) => b.CompareTo(a));
+		return Bears(health.Longer(fighters, fighters.Count));
 	}
 
 	// Z29 (A1062): the points a team's size brings in a won run - `squad` (In Unterzahl) and what its falls left on average
