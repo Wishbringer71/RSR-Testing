@@ -44,7 +44,6 @@ Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz
 - *Maschinist:* Detonator vor dem Tod des Ziels, begonnene Kombination auf genau drei Gegnern zu Ende, Bioblaster hinter Chain Saw und Excavator, hinter Air Anchor
   bis drei Gegner. *Barde:* DoTs im Rudel nach Restleben. *Tanks:* Fläche auf zwei Gegnern nur, wo er den zweiten halten soll. *Schnitter:* Grim Swathe und Guillotine nach
   Potenzvergleich. *Schwarzmagier:* Flächenblitz über den Planer. Konzept 14.
-- *Schwierige Kämpfe für die Tinktur:* V&C-Dungeons mit fester Rollenverteilung und der Fork-Turm der Magie (extrem) (`IsHardForNow`). Konzept 03.
 - *Im Laufen:* letzte Ladung Lightspeed für den Burst (samt Einstellungstext); frühe Dia nach der MP-Waage. Konzept 03.
 - *Heiler je Job:* Dissipation unter Chain Stratagem nur ohne Bedarf an der Fee; Baneful Impaction vor dem Ende des ersten laufenden Buffs; keine kritische Schildkette unter
   Seraphism; Kerachole statt Druochole bei drei Stapeln, wo die Gruppe Schaden nimmt; Lilie im Laufen unter Stufe 74 nur bei Bedarf. Konzept 01.

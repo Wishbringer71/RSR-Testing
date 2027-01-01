@@ -139,6 +139,7 @@
 {"k":"DataCenter.FanAngle(string)","c":"edc0bf81fdf1","t":"0642222b8272","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.FindAreaDefenseOpenFor()","c":"8be91d69b199","t":"1c76137640e9","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.FindAreaHitOnPlayer(bool)","c":"eafb02652741","t":"b31d152883aa","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.FindHardForkedTower()","c":"b3f351061b23","t":"6adbcee522da","w":"session-1734","s":"2027-01-01T02:28Z","v":[]}
 {"k":"DataCenter.FindListedKnockback()","c":"f4c5627634b4","t":"73464c5cdd4b","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
 {"k":"DataCenter.FindMarkerBoss()","c":"e3b83638f34f","t":"051d0c4c318b","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.FindPackForAreaAttacks()","c":"475391b9ce91","t":"c9bc8533eb21","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
@@ -241,6 +242,7 @@
 {"k":"DataCenter.IsInFieldOperations","c":"4c480f48ca84","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.IsInFieldRaid","c":"1011d79151f9","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.IsInForkedTowerBlood","c":"3dbe980e7839","s":"2026-12-31T18:00Z"}
+{"k":"DataCenter.IsInHardContent","c":"0a9399a15ae9","t":"62b2e5640abc","w":"session-1734","s":"2027-01-01T02:28Z","v":[]}
 {"k":"DataCenter.IsInM10S","c":"c33b2357011a","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.IsInM11S","c":"5f697a432c86","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.IsInM12S","c":"97fb8328b9c1","s":"2026-12-31T18:00Z"}

@@ -455,7 +455,8 @@ Represents detailed information about a specific territory, including its name, 
 | AsksForTheRunningTier() | True when the duty requires at least the item level of the running Savage tier and belongs to a duty finder group with high-end fights, or is a variant or criterion dungeon. False outside duties. | beschrieben |
 | ContentOf(TerritoryType) | A807: the territory's ContentFinderCondition - the one its own row names, else the first that names the territory. | 1× bestätigt |
 | HardToday() | The lowest item level asked by a flagged fight that syncs none - the running Savage tier - and the duty finder groups a flagged fight stands in: this expansion's Savage raids and high-end trials. | 1× bestätigt |
-| IsHardForNow | Tells whether the content is hard with today's gear: the game's high-end flag, or content that requires at least the running Savage tier's item level and is in a duty finder group with flagged fights or is a variant or criterion dungeon. | beschrieben |
+| IsCriterionDungeon() | True for a criterion dungeon: of the variant and criterion finder's entries, the ones that ask for a tank and a healer. Variant dungeons take one to four players of any role. | beschrieben |
+| IsHardForNow | Tells whether the content is hard with today's gear: the game's high-end flag, or content that requires at least the running Savage tier's item level and is in a duty finder group with flagged fights or is a variant or criterion dungeon … | beschrieben |
 | TerritoryInfo(TerritoryType) | Represents detailed information about a specific game territory. Contains attributes such as the territory's name, unique identifier, PvP status, content finder details, and whether it is classified as a high-end duty. | 1× bestätigt |
 
 ## TinctureUseType

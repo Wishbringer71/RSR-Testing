@@ -12,9 +12,10 @@ public partial class TerritoryInfo
 	/// <summary>
 	/// Tells whether the content is hard with today's gear: the game's high-end flag, or content that requires at least
 	/// the running Savage tier's item level and is in a duty finder group with flagged fights or is a variant or
-	/// criterion dungeon. Running Extreme trials count, though they carry no flag; older ones do not.
+	/// criterion dungeon, or a criterion dungeon of any age, as those sync the item level. Running Extreme trials count, though
+	/// they carry no flag; older ones do not.
 	/// </summary>
-	internal bool IsHardForNow => _isHardForNow ??= IsHighEndDuty || AsksForTheRunningTier();
+	internal bool IsHardForNow => _isHardForNow ??= IsHighEndDuty || AsksForTheRunningTier() || IsCriterionDungeon();
 
 	/// <summary>
 	/// True when the duty requires at least the item level of the running Savage tier and belongs to a duty finder
@@ -31,6 +32,17 @@ public partial class TerritoryInfo
 		var (floor, groups) = _hardToday ??= HardToday();
 		return floor > 0 && content.ItemLevelRequired >= floor
 			&& (groups.Contains(content.ContentUICategory.RowId) || ContentType == TerritoryContentType.VcDungeonFinder);
+	}
+
+	/// <summary>
+	/// True for a criterion dungeon: of the variant and criterion finder's entries, the ones that ask for a tank and a healer.
+	/// Variant dungeons take one to four players of any role.
+	/// </summary>
+	private bool IsCriterionDungeon()
+	{
+		return ContentType == TerritoryContentType.VcDungeonFinder && ContentFinderConditionId != 0
+			&& Service.GetSheet<ContentFinderCondition>().GetRowOrDefault(ContentFinderConditionId)?.ContentMemberType.ValueNullable is
+				{ TanksPerParty: > 0, HealersPerParty: > 0 };
 	}
 
 	// The lowest item level asked by a flagged fight that syncs none - the running Savage tier - and the duty finder groups

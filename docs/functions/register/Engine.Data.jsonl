@@ -113,7 +113,8 @@
 {"k":"TerritoryInfo.AsksForTheRunningTier()","c":"31de0cf236e4","t":"a4135336dd4c","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TerritoryInfo.ContentOf(TerritoryType)","c":"bf455a60b3dd","t":"a9189dae904b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TerritoryInfo.HardToday()","c":"5fad9600ef0a","t":"8253cafb2a31","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TerritoryInfo.IsHardForNow","c":"6a586a00c55c","t":"33f4d405826f","w":"reader-03-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"TerritoryInfo.IsCriterionDungeon()","c":"50f885642da4","t":"d5e9c7250a95","w":"session-1734","s":"2027-01-01T02:28Z","v":[]}
+{"k":"TerritoryInfo.IsHardForNow","c":"bfedffb17b4a","t":"19ab3edba292","w":"session-1734","s":"2027-01-01T02:28Z","v":[]}
 {"k":"TerritoryInfo.TerritoryInfo(TerritoryType)","c":"f4da2a1eb07e","t":"5bb2422e8470","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TinctureUseType","c":"398ce21ffae8","t":"c8372a7311cc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"UiString","c":"fee907f30b2f","x":"Keys of the window texts: each member carries its English text in a Description attribute, which GetDescription returns translated by member name.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

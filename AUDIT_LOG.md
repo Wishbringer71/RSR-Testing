@@ -46088,6 +46088,16 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Vorhersage:* Nach einem Treffer durch Extreme Caution steht „stop moment of status #… hit you for an action … s after its end“ oder wie bisher „held for its last“; danach kommt bei diesem Status keiner mehr.
 - *Prüfgrad:* Compile und Lesen; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1734 · Schwierige Kämpfe für die Tinktur: Kriterium-Dungeons und die beiden schweren Fork-Türme (01.01.2027)
+
+- *Defekt:* Mit „Use in high-end duties“ kam in den älteren Dungeons mit fester Rollenverteilung (Another Sil'dihn Subterrane, Another Mount Rokkon, Another Aloalo Island, je samt Savage) und in den schweren Fork-Türmen keine Tinktur, obwohl sie die Gegenstandsstufe angleichen und schwer bleiben.
+- *Messung:* `ContentFinderCondition` ganz gelesen (xivapi v2): Von den Inhalten der V&C-Suche verlangen genau die sieben „Another“-Dungeons Tank und Heiler. Für die Türme taugt das Blatt nicht: Ihr Gebiet nennt das Horn. `DynamicEvent` führt sie als Art 4, die sonst nur Castrum Lacus Litore und the Dalriada tragen.
+- *Konzept berichtigt:* „der Fork-Turm des Blutes … kann RSR so nicht erkennen“ war falsch; Gefechtsart und Status 4228 zusammen zeigen ihn.
+- *Umsetzung:* `TerritoryInfo.IsCriterionDungeon`, `DataCenter.IsInHardContent` mit `FindHardForkedTower`; gelesen von „Tincture usage“.
+- *Antithese:* „Der Status allein genügt.“ Ob ein gewöhnliches Gefecht ihn gibt, war in 37 Mitschnitten nicht zu sehen (keiner aus Kreszentia); die Gefechtsart macht die Frage unerheblich. „Der normale Turm der Magie fällt darunter.“ Dort ist der Jobwechsel frei, der Status fehlt (Wiki, keine Spielquelle).
+- *Vorhersage:* Im Turm des Blutes und im Turm der Magie (extrem) steht keine Zeile „allows none here (high-end False)“ nach dem ersten Raum.
+- *Prüfgrad:* Spielblätter, Compile; im Spiel ungesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -1715,7 +1715,8 @@ off.
   high-end duties - the default -, anywhere); high-end is what the game marks so - the current Savage tier, the Unreal
   trial, the Chaotic raid, the Ultimates - and content that asks for at least the item level of the running Savage
   tier: Hell on Rails (Extreme), the Unmaking (Extreme) and the Merchant's Tale criterion dungeons, as no Extreme
-  trial carries the game's mark. Older Savage and Extreme fights are not synced to their item level and get none, nor
+  trial carries the game's mark. The other criterion dungeons, the Forked Tower: Blood and the Forked Tower: Magic
+  (Extreme) count as well: they sync your item level and stay as hard as they were. Older Savage and Extreme fights are not synced to their item level and get none, nor
   does a training dummy any more under "high-end duties". Gunbreaker, Dark Knight, Bard and Machinist drank one only
   in a countdown - with no countdown, and in every later burst such as the sixth minute, never; they now drink it
   under No Mercy, in the two-minute window, under the Bard's buffs and under Wildfire. Sage, Scholar and Black Mage

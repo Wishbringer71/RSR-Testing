@@ -6378,6 +6378,16 @@
    "status": "exception",
    "loop": "A620",
    "reason": "Upstream's own retired ids of its area list, unchanged; the line is the fork's only because it now ships cactbot's casts beside upstream's list. Action ids the game names, not quantities to derive."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.HardFight.cs",
+   "code": "private const byte RaidEncounterType = 4;",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1734",
+   "reason": "Row of DynamicEventType, which the game gives no name, only icons. Of the sheet's 66 encounters it stands on five: Castrum Lacus Litore, the Dalriada and the three Forked Towers (xivapi v2, 01.01.2027)."
   }
  ]
 }

@@ -543,7 +543,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | TerritoryContentType | Type of the content player is in. | 1× bestätigt |
 | TimeSinceLastAction | How much time has passed since the last action was used. WARNING: Do Not make this method the main of your rotation. | **verlässlich** |
 | TimeSinceLastActionCapped | Returns the number of seconds since the last action was changed, capped at 10 seconds. | 1× bestätigt |
-| TinctureAllowedHere | Whether "Tincture usage" allows a tincture in this content. | 1× bestätigt |
+| TinctureAllowedHere | Whether "Tincture usage" allows a tincture in this content. | beschrieben |
 | TinctureBagsUnwritten() | Whether a reason about the bags (none held, switched off) can still be written in this pull. | 1× bestätigt |
 | TinctureDueIn() | Under "Hold HP and MP potions for the tincture" (A502, A1453): the seconds until the burst the tincture goes in, NaN when it would come at a time not known, null when none would come or the option is off. | 1× bestätigt |
 | Tinctures(float, float, float, float, float) | How many tinctures a fight of \<length\> seconds holds when the first goes at \<first\> and each next one at the first burst (every \<cadence\> seconds) after the recast. | 1× bestätigt |

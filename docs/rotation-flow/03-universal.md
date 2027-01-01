@@ -1269,8 +1269,12 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   - die Dungeons der V&C-Suche, die eine feste Rollenverteilung verlangen (`ContentMemberType` mit Tank und Heiler): die drei älteren „Another“-Dungeons und ihre
     Savage-Fassungen. Sie gleichen die Gegenstandsstufe an (635 und 665) und bleiben deshalb so schwer, wie sie gedacht waren; die Variant-Dungeons
     daneben lassen ein bis vier Spieler ohne Rollen zu und sind leicht;
-  - der Fork-Turm der Magie (extrem): Er hat als einziger Teil von Kreszentia eine eigene Zeile der Inhaltssuche, zu der Allianzen sich anmelden
-    (`AllowAllianceRegistration`), und gleicht an (700). Der Fork-Turm des Blutes im Südhorn hat keine; ihn kann RSR so nicht erkennen.
+  - die beiden schweren Fork-Türme in Kreszentia, der Turm des Blutes und der Turm der Magie (extrem) (A1734). Sie liegen im Gebiet ihres Horns; die Zeile
+    der Inhaltssuche nennt deshalb das Horn, nicht den Turm. Zwei Angaben des Spiels zusammen trennen sie: Das laufende Gefecht trägt im Blatt `DynamicEvent` die
+    Art 4, die außer den Türmen nur die Raids der Bozja-Front tragen (Castrum Lacus Litore, the Dalriada), und der Spieler trägt „Duties as Assigned“ (4228), sobald er den ersten
+    Raum verlässt. Der normale Turm der Magie hat dieselbe Art, gibt diesen Status aber nicht (consolegameswiki, wörtlich gelesen 01.01.2027: Jobwechsel jederzeit
+    außerhalb des Kampfs); er ist leicht. Ein gewöhnliches Gefecht hat eine andere Art; ob es den Status gibt, ist deshalb gleich. Liefert der Client kein Gefecht,
+    entscheidet der Status allein;
   - *Warum die Mindeststufe:* Keine Extreme-Prüfung trägt das Kennzeichen, auch die laufende nicht. Savage- und
     Extreme-Kämpfe von 7.x gleichen die Gegenstandsstufe nicht an (`ItemLevelSync` 0, auch bei der laufenden Stufe). In den
     älteren kämpft man deshalb mit der heutigen Ausrüstung, und der Kampf ist leichter, als er gedacht war; ein Kampf mit der
@@ -1279,8 +1283,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
   - *Verworfen:* Angleichung allein als Kriterium (kein Savage- oder Extreme-Kampf von 7.x hat sie, wohl aber jeder Dungeon der
     ersten Stufe); allein die Mindeststufe (die gewöhnlichen Prüfungen der nächsten Stufe lägen darüber); „alle Extreme“
     (ältere sind leicht).
-  - *Nicht erfasst:* the Final Verse (Quantum) und der Fork-Turm des Blutes. Der erste nennt keine Mindeststufe, der zweite liegt im offenen
-    Gebiet des Südhorns; keine Angabe des Spiels zeigt dort die Schwierigkeit. Wer dort trinken will, stellt „überall“ ein.
+  - *Nicht erfasst:* the Final Verse (Quantum). Er nennt keine Mindeststufe, und keine Angabe des Spiels zeigt dort die Schwierigkeit. Wer dort trinken will, stellt „überall“ ein.
   - Dungeons, Prüfungen und Raids der normalen Stufe, die offene Welt und die Trainingspuppe sind gewöhnliche Kämpfe: keine
     Tinktur. Upstreams Ausnahme für die Trainingspuppe unter „nur High-End" ist entfernt (A501) – auf ihr wird nichts
     überstanden und nichts beendet; wer einen Burst mit Tinktur an der Puppe üben will, stellt „überall" ein.
