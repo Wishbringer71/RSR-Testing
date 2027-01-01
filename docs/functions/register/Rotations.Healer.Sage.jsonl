@@ -170,8 +170,8 @@
 {"k":"SGE_Reborn.ClearEukrasia()","c":"3562d231cf76","t":"7bf4288b4c8f","x":"Clears the planned Eukrasian action, remembering it as the last one, with its target and mark. Out of combat with no enemy in reach it also takes the Eukrasia status off the player. Does nothing while no action is planned.","why":"It also removes the Eukrasia status in the game (StatusOff) out of combat, which the text hides; SGE_Reborn.cs:571-578","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"SGE_Reborn.CountDownAction(float)","c":"3b7a57ed6012","x":"Picks the pre-pull action by the seconds left: the opener's Pneuma or Toxikon, the tincture, and Eukrasia with the Dosis as its follow-up in the last five seconds. Falls back to the base countdown.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SGE_Reborn.CountdownDosisAim()","c":"25fbcf30d1aa","x":"Returns the highest Eukrasian Dosis that is learned and enabled; null when there is none.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"SGE_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"65fc0e6db32c","s":"2026-12-31T20:24Z"}
-{"k":"SGE_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"023f9da61119","s":"2027-01-01T10:45Z"}
+{"k":"SGE_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"e1209fcdbb15","s":"2027-01-01T14:37Z"}
+{"k":"SGE_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"db932e79475b","s":"2027-01-01T14:37Z"}
 {"k":"SGE_Reborn.DisplayRotationStatus()","c":"afec9a917782","x":"Draws the current Eukrasia target spell and the last one dropped as text.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SGE_Reborn.DoEukrasianDiagnosis(out IAction?)","c":"40b7a591423a","t":"c7e11db5afbd","x":"Works off a planned Eukrasian Diagnosis: presses Eukrasia first while it is not up, then the spell itself, on the kind of target kept with the plan. Returns false when another Eukrasian action or none is planned, or when neither can be used.","why":"It does nothing unless Eukrasian Diagnosis is the planned action, and presses only that or Eukrasia; SGE_Reborn.cs:724-740","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"SGE_Reborn.DoEukrasianDosis(out IAction?)","c":"c19dbbf4ebe7","x":"Carries out a queued Eukrasian Dosis: Eukrasia while that is not up, then the spell itself. When it was queued for a stretch in which no spell with a cast time can start, it goes even over a Dosis still running on the target. False when another spell, or none, is the Eukrasia aim.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
@@ -196,6 +196,7 @@
 {"k":"SGE_Reborn.OpenerStrategy","c":"73ccdd479011","s":"2026-12-31T18:00Z"}
 {"k":"SGE_Reborn.OwnBarriers()","c":"419846f1f0a9","t":"5744562a637f","w":"session-1764","s":"2027-01-01T06:21Z","v":[]}
 {"k":"SGE_Reborn.PackOnTankInReach()","c":"6372e2e62668","t":"62479d0c7851","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
+{"k":"SGE_Reborn.PanhaimaForParty(out IAction?)","c":"8fb71cb1a73a","t":"8392d1d4165c","w":"session-1851","s":"2027-01-01T14:37Z","v":[]}
 {"k":"SGE_Reborn.PauseBarrierDue(out TargetType)","c":"275e3c80c9ab","t":"5202cb105b44","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SGE_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"b8e4fe53dca9","s":"2026-12-31T20:24Z"}
 {"k":"SGE_Reborn.PullBarrierDue()","c":"2a35947eae0b","t":"20af84a8a534","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}

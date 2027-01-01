@@ -47,6 +47,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   living healer and counts toward a tank's pull. Before, he counted as not under attack.
 - **Phantom raises, heals, defences, cleanses and interrupts no longer wait for a damage window.** Before, they stayed silent under Inner Release, Overheated,
   Reawakened and in the Red Mage's melee combo, and for a Viper without its two buffs even out of combat.
+- **Sage uses Panhaima against a hit at any Addersgall**, after Kerachole and Holos. Before, it went only with one Addersgall or none.
 - **Sage covers the tank with Haima whatever the Addersgall**, and with Kerachole when the tank does not need Taurochole's heal. Before, a healthy tank
   got neither before a tankbuster while two or three Addersgall stood, and Holos went in their place.
 - **Astrologian keeps attacking before a tankbuster unless Neutral Sect is running.** Aspected Benefic lays a barrier only under it, and then it also goes

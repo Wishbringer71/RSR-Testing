@@ -60,7 +60,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Healer.Sage](Rotations.Healer.Sage.md) | Basisklasse des Jobs Sage mit seinen Aktionen und die Rotationen für ihn. | 15 | 0 | 0 | 0 | 5 | 10 |
 | [Rotations.Healer.Sage.BeirutaSGE](Rotations.Healer.Sage.BeirutaSGE.md) | Typ aus Rotations.Healer.Sage | 149 | 0 | 1 | 71 | 7 | 70 |
 | [Rotations.Healer.Sage.SageRotation](Rotations.Healer.Sage.SageRotation.md) | Typ aus Rotations.Healer.Sage | 69 | 0 | 9 | 7 | 0 | 53 |
-| [Rotations.Healer.Sage.SGE_Reborn](Rotations.Healer.Sage.SGE_Reborn.md) | Typ aus Rotations.Healer.Sage | 43 | 0 | 6 | 21 | 12 | 4 |
+| [Rotations.Healer.Sage.SGE_Reborn](Rotations.Healer.Sage.SGE_Reborn.md) | Typ aus Rotations.Healer.Sage | 44 | 0 | 6 | 22 | 12 | 4 |
 | [Rotations.Healer.Scholar](Rotations.Healer.Scholar.md) | Basisklasse des Jobs Scholar mit seinen Aktionen und die Rotationen für ihn. | 50 | 1 | 9 | 11 | 19 | 10 |
 | [Rotations.Healer.Scholar.BeirutaSCH](Rotations.Healer.Scholar.BeirutaSCH.md) | Typ aus Rotations.Healer.Scholar | 153 | 0 | 3 | 62 | 7 | 81 |
 | [Rotations.Healer.Scholar.ScholarRotation](Rotations.Healer.Scholar.ScholarRotation.md) | Typ aus Rotations.Healer.Scholar | 75 | 0 | 6 | 7 | 0 | 62 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 251 | 4 | 46 | 180 | 0 | 21 |
-| Zusammen | | 11442 | 186 | 2998 | 4218 | 412 | 3628 |
+| Zusammen | | 11443 | 186 | 2998 | 4219 | 412 | 3628 |

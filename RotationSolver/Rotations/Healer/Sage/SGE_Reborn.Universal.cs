@@ -20,6 +20,13 @@ public sealed partial class SGE_Reborn : SageRotation
 
 	protected override bool BurstMedicineWindow => GroupBurstWindow;
 
+	/// <summary>Panhaima in the area defence, where its limit to several hits allows it.</summary>
+	private bool PanhaimaForParty(out IAction? act)
+	{
+		act = null;
+		return (!MultiHitRestrict || MultiHitAhead(PanhaimaOnSeries, PanhaimaBeforeDanger)) && PanhaimaPvE.CanUse(out act);
+	}
+
 	/// <summary>
 	/// Whether Diagnosis and Prognosis wait for the action Eukrasia is meant for: only for a barrier, which takes as long
 	/// together with Eukrasia as one of them and keeps more, and not while a member of the critical class is healed - the

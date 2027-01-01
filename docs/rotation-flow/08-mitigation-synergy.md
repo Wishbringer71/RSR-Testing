@@ -1577,8 +1577,10 @@ eines Tankbusters je Spielversion; danach entscheidet der gemessene Wert.
 - *Die Einzelabwehr des Weisen (A1828):* Haima geht zuerst, mit jedem Stand der Addersgall: Sie kostet keine und hat nichts, wofür sie
   warten könnte. Taurochole folgt, wenn sein Ziel auch Heilung braucht („Health threshold party member needs to be to use Taurochole“), sonst
   Kerachole. Beide mindern um 10 % und addieren sich nicht; Kerachole wartet deshalb nur, solange ein Taurochole wirkt, nicht auf eines, das gar nicht
-  kommt. Panhaima wartet ebenso, solange Haima wirkt, und geht erst bei höchstens einem Stapel, weil vorher Kerachole für 30 s Abklingzeit
-  dasteht und nicht für 120 s. *Im Kampf:* Der Tank steht bei 95 %, ein Tankbuster ist angesagt, drei Stapel stehen. Er bekommt Haima und
+  kommt. Panhaima wartet ebenso, solange Haima wirkt, und geht bei höchstens einem Stapel zuerst, sonst nach Kerachole und Holos: Kerachole kehrt nach
+  30 s zurück, Panhaima nach 120 s, und Holos hält von einem einzelnen Treffer mehr ab (12 % und 10 % Minderung gegen rund 8 % je Barriere). Dieselbe Folge
+  gilt in der Flächenabwehr (A1851). Eine Sperre bei zwei oder drei Stapeln gibt es nicht: Panhaima kostet keinen, und liegen Kerachole und Holos auf der
+  Abklingzeit, ist es das letzte Mittel gegen den dritten Raidwide. *Im Kampf:* Der Tank steht bei 95 %, ein Tankbuster ist angesagt, drei Stapel stehen. Er bekommt Haima und
   Kerachole. Hinge Haima an höchstens einem Stapel und Kerachole an einem gedrückten Taurochole, träfe der Treffer ihn mit Holos allein.
 - *Kerachole, Holos, Panhaima (A1604):* Der Weise gibt sie in der Einzelabwehr auch für den Tank aus. Trägt der Tank seine große
   Minderung, warten sie nach derselben Regel. Kerachole liegt 15 s und ist nach 30 s zurück; gehalten wird es also nur für einen

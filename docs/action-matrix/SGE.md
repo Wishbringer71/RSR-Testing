@@ -137,8 +137,6 @@ direkt: 41 · ungenutzt: 1 · über andere Aktion: 5
 | Krasis | Regel prüft | Pneuma |
 | Krasis | Regel prüft | Prognosis |
 | Panhaima | Regel prüft | Haima |
-| Panhaima | Regel sperrt vorher | Holos |
-| Panhaima | Regel sperrt vorher | Kerachole |
 | Pepsis | StatusNeed EukrasianPrognosis | Eukrasian Prognosis II |
 | Pepsis | StatusNeed EukrasianPrognosis | Eukrasian Prognosis |
 | Philosophia | Regel prüft | Diagnosis |

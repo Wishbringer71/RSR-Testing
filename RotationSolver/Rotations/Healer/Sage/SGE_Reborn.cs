@@ -283,15 +283,9 @@ public sealed partial class SGE_Reborn : SageRotation
 			}
 		}
 
-		if (Addersgall <= 1)
+		if (Addersgall <= 1 && PanhaimaForParty(out act))
 		{
-			if (!MultiHitRestrict || MultiHitAhead(PanhaimaOnSeries, PanhaimaBeforeDanger))
-			{
-				if (PanhaimaPvE.CanUse(out act))
-				{
-					return true;
-				}
-			}
+			return true;
 		}
 
 		if (KeracholePvE.CanUse(out act))
@@ -300,6 +294,12 @@ public sealed partial class SGE_Reborn : SageRotation
 		}
 
 		if (HolosPvE.CanUse(out act))
+		{
+			return true;
+		}
+
+		// Whatever the Addersgall: Panhaima costs none, and with the two above on their recast it is what is left (A1851).
+		if (PanhaimaForParty(out act))
 		{
 			return true;
 		}
@@ -333,6 +333,11 @@ public sealed partial class SGE_Reborn : SageRotation
 		}
 
 		if (HolosPvE.CanUse(out act))
+		{
+			return true;
+		}
+
+		if (!TriggerInEffect(HaimaPvE) && PanhaimaPvE.CanUse(out act))
 		{
 			return true;
 		}

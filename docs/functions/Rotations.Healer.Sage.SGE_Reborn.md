@@ -22,8 +22,8 @@ Rotation "Reborn", a SageRotation. (abgeleitet)
 | ClearEukrasia() | Clears the planned Eukrasian action, remembering it as the last one, with its target and mark. Out of combat with no enemy in reach it also takes the Eukrasia status off the player. Does nothing while no action is planned. | beschrieben |
 | CountDownAction(float) | Picks the pre-pull action by the seconds left: the opener's Pneuma or Toxikon, the tincture, and Eukrasia with the Dosis as its follow-up in the last five seconds. Falls back to the base countdown. | beschrieben |
 | CountdownDosisAim() | Returns the highest Eukrasian Dosis that is learned and enabled; null when there is none. | beschrieben |
-| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: base.DefenseAreaAbility(), PhysisIiPvE, PanhaimaPvE, KeracholePvE, HolosPvE, base.DefenseAreaAbility(). | Auszug |
-| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: HaimaPvE, TaurocholePvE, PanhaimaPvE, KeracholePvE, HolosPvE, base.DefenseSingleAbility(). | Auszug |
+| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. | Auszug |
+| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. | Auszug |
 | DisplayRotationStatus() | Draws the current Eukrasia target spell and the last one dropped as text. | beschrieben |
 | DoEukrasianDiagnosis(out IAction?) | Works off a planned Eukrasian Diagnosis: presses Eukrasia first while it is not up, then the spell itself, on the kind of target kept with the plan. | beschrieben |
 | DoEukrasianDosis(out IAction?) | Carries out a queued Eukrasian Dosis: Eukrasia while that is not up, then the spell itself. | beschrieben |
@@ -47,6 +47,7 @@ Rotation "Reborn", a SageRotation. (abgeleitet)
 | OnFrameUpdate() | Decides each frame which spell the next Eukrasia is for. Keeps the countdown's choice until it is used up or the countdown was cancelled, and drops Eukrasia when it stands in combat for 2 seconds with no GCD coming. | beschrieben |
 | OwnBarriers() | Counts the barriers whose breaking grants Addersting: the player's Eukrasian Diagnosis on any party member, his Eukrasian Prognosis on himself alone (trait Addersting). | beschrieben |
 | PackOnTankInReach() | Whether the party's tank stands in Kerachole's reach under as many enemies as Dyskrasia asks for. | beschrieben |
+| PanhaimaForParty(out IAction?) | Panhaima in the area defence, where its limit to several hits allows it. | beschrieben |
 | PauseBarrierDue(out TargetType) | In a pause of the fight a barrier costs no damage, and once it breaks it grants the Toxikon that fills a GCD in a later move (concept 03, "K6 – Aufbauende Abläufe je Job", A1472): the tank first, whose barrier breaks on the first hits … | 1× bestätigt |
 | ProtectiveAbility(IAction, out IAction?) | As CustomRotation.ProtectiveAbility: Protection and healing the rotation decides by a condition of its own, without the heal or defence flag: the player's health under the action's threshold, a raidwide announced on him, a running series … | Auszug |
 | PullBarrierDue() | Out of combat ClearEukrasia takes Eukrasia off again while no enemy is in reach of the sage, so the pre-pull barrier waits until one is - otherwise Eukrasia would be pressed and removed in turn. | 1× bestätigt |

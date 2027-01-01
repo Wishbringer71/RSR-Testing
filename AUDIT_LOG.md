@@ -47230,6 +47230,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – ohne Phase oder ohne Zusatzgegner folgenlos; (2) Option falsch – die Ticks auf einem Zusatzgegner von 20 s wären 7 × 40 Potenz gegen den Verlust von Mondflöte und Borstigkeit für den Rest des Bosskampfs; (3) nichts ändert sich – ohne Ewige Flammen im Set.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1851 · Weiser: Panhaima fehlte in der Abwehr bei zwei oder drei Addersgall (01.01.2027)
+
+- *Anlass:* Zweite Leserunde F1–F15, Befund B1; in A1828 war nur Haima gelöst.
+- *Defekt:* Flächen- und Einzelabwehr fragten Panhaima nur bei höchstens einem Stapel. Panhaima kostet keinen.
+- *Wirkung im Kampf:* Raidwide 1 bekam Kerachole, Raidwide 2 in dessen Abklingzeit Holos. Der dritte in einer solchen Lücke traf die Gruppe ohne Fähigkeit, obwohl Panhaima bereitstand; zwei Stapel sind der Normalfall, weil alle 20 s einer nachwächst.
+- *Behoben:* Bei höchstens einem Stapel geht es zuerst wie bisher, sonst nach Kerachole und Holos. Die Einstellung „Limit Panhaima to multihit party stacks“ gilt an beiden Stellen (`PanhaimaForParty`).
+- *Optionen:* nichts; immer zuerst – verworfen, Kerachole kehrt nach 30 s zurück, Panhaima nach 120 s; vor Holos – verworfen, für einen einzelnen Treffer hält Holos mehr ab; zuletzt – gewählt.
+- *SWOT:* Stärke – ein Raidwide mehr gedeckt. Schwäche – liegt Panhaima dann auf der Abklingzeit, fehlt es einer Serie danach; für gelernte Serien geht es schon vor der Flächenabwehr, und wer es nur dafür will, hat die Einstellung. Chance – gleiche Folge in beiden Abwehrwegen. Bedrohung – keine gefunden.
+- *Falsifikation:* (1) kein Defekt – Eukrasian Prognosis bleibt als Zauber: er kostet einen GCD und MP und fällt zusätzlich. (2) Option falsch – im Tankbuster wartet es weiter auf Haima und auf die Streckung. (3) nichts ändert sich – wo Kerachole oder Holos immer bereit ist.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
