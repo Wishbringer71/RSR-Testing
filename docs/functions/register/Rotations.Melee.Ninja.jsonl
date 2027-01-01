@@ -115,7 +115,7 @@
 {"k":"NIN_Reborn.FirstChi","c":"02f7bc58e845","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.FirstTen","c":"8550a8a54179","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.FumaShurikenCurrent","c":"702911e1bd75","s":"2026-12-31T18:00Z"}
-{"k":"NIN_Reborn.GeneralGCD(out IAction?)","c":"582352ca8cd4","s":"2026-12-31T20:24Z"}
+{"k":"NIN_Reborn.GeneralGCD(out IAction?)","c":"6bf74aad304f","s":"2027-01-01T02:44Z"}
 {"k":"NIN_Reborn.GokaMekkyakuCurrent","c":"da79bd629002","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.HasMudraTargets(IBaseAction)","c":"87f8bd9105e5","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.HealSingleAbility(IAction, out IAction?)","c":"53371ad7a58d","s":"2026-12-31T20:24Z"}

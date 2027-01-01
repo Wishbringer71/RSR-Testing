@@ -900,7 +900,37 @@ Schnitter gegen drei Gegner 380 statt 480 Potenz je GCD, der Beschwörer 300 sta
   später und schlägt so lange weiter zu. Das ist der *Preis*, und er gilt für jede Fläche auf jeder Zahl; bei Gleichstand geht deshalb das
   Einzelziel vor. (3) *Ausgeliefert, und nichts ändert sich:* Wo die Rotation selbst zählt (Gelehrter), gilt ihre
   Zählung; `DefenseTrace.log` nennt je Fläche, Stufe und Lage einmal die geltende Zahl mit beiden Potenzen.
-- *Preis der wechselnden Zahl:* Tritt ein Gegner mitten in der Kombination dazu oder fällt, bricht sie einmal ab.
+- *Preis der wechselnden Zahl:* Tritt ein Gegner vor dem zweiten von drei Schritten dazu, bricht die Kombination ab; fällt einer nach dem
+  ersten Flächenschritt, ebenso. Beides kostet höchstens den Unterschied eines GCD: Auf drei Gegnern verlöre der Schnitter ab Stufe 94 mit Nightmare
+  Scythe (540) statt des Schnitts seiner Einzelziel-Kombination (507) 33 Potenz. Den letzten Schritt deckt die folgende Regel.
+
+**Der letzte Schritt einer begonnenen Kombination** (`FinishesComboFirst`; Maschinist, Ninja, Schnitter)
+
+*Was gilt:* Erreicht die Fläche ihre Zahl, wenn nur noch der letzte Schritt der Einzelziel-Kombination fehlt, geht er zuerst, sobald er
+- auf einem Ziel mehr Potenz bringt als ein GCD der Fläche auf allen Getroffenen, oder
+- die Leiste stärker füllt als die Fläche und diese genau ihre Zahl trifft.
+
+Danach kommt die Fläche. Wer der Fläche eine eigene Zahl gegeben hat, bekommt sie ohne diese Ausnahme.
+*Warum:* Die Zahl vergleicht ganze Kombinationen; der letzte Schritt ist ihr stärkster und trägt den größten Teil der Leiste, und die Fläche bricht die
+Kombination. Bezahlt sind die beiden Schritte davor schon.
+
+| Job | Stufe | letzter Schritt | Fläche auf ihrer Zahl | Ergebnis |
+|---|---|---|---|---|
+| Schnitter, Infernal Slice | 30 bis 44 · 60 bis 83 · 84 bis 93 | 420 · 460 · 500 | 360 · 420 · 420 auf 3 | zuerst |
+| Schnitter | 45 bis 59 · ab 94 | 420 · 600 | 420 auf 3 · 640 auf 4 | Fläche |
+| Maschinist, Clean Shot und Heated Clean Shot | 26 bis 63 · 64 bis 81 · 82 bis 93 · ab 94 | 270 · 360 · 360 bis 380 · 420, dazu 10 Batterie | 330 · 330 · 390 · 390 auf 3 | zuerst; Rechnung samt Hitze: Konzept 14, „Maschinist“ |
+| Ninja, Aeolian Edge und Armor Crush | 62 bis 83 · 84 bis 93 · ab 94 | 280 · 320 · 400, dazu 10 Ninki mehr | 330 auf 3 · 330 auf 3 · 440 auf 4 | zuerst |
+
+Potenzen und Merkmalsstufen: garlandtools.org und Blatt `Trait` (xivapi v2), gelesen 01.01.2027.
+
+10 Ninki sind ein Fünftel von Hellfrog, auf drei Gegnern rund 96 Potenz; dazu kommen von hinten 60 und unter Kazematoi 100, die der Vergleich nicht zählt.
+Beim Tänzer bringt Fountain so viel wie die Fläche auf zwei Gegnern (280), keine Seite gewinnt.
+*Optionen:* (0) Nullvariante: Der letzte Schritt verfällt jedes Mal, wenn der dritte Gegner dazukommt. (A) Jede begonnene Kombination zu Ende: Auf drei Gegnern
+bringt der Maschinist vor dem zweiten Schritt 934 statt 1.066. (B) Jede Leiste in Potenz rechnen und für jeden Schritt eine eigene Zahl führen: derselbe Ausgang
+auf jeder Stufe der Tabelle, dafür eine Rechnung über die Ausgaben jeder Leiste. (C) Gebaut.
+*Gegenthesen:* (1) *Zwei Gegner leben dadurch länger:* um einen GCD, und der dritte ebenso; der Angegriffene fällt dafür früher. (2) *Ausgeliefert, und nichts ändert sich:* Die Lage
+tritt nur ein, wenn die Zahl genau vor dem letzten Schritt steigt – beim Heranziehen eines Gegners, nicht im stehenden Rudel; der Gewinn ist 40 bis
+150 Potenz je Fall und kostet keinen Eingriff in eine andere Regel.
 
 | Ort | Jobs | Mechanik |
 |---|---|---|

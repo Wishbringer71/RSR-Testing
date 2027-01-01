@@ -159,6 +159,7 @@ direkt: 42 · über andere Aktion: 3
 | Shadow of Death | Regel prüft | Arcane Circle |
 | Shadow of Death | Regel prüft | Communio |
 | Shadow of Death | Regel prüft | Plentiful Harvest |
+| Spinning Scythe | Regel prüft | Infernal Slice |
 | Waxing Slice | Regel prüft | Slice |
 
 ## Wechselwirkungen und Zeit

@@ -630,7 +630,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 			return true;
 		}
 
-		if (SpinningScythePvE.CanUse(out act))
+		if ((HasExecutioner || !FinishesComboFirst(SpinningScythePvE, InfernalSlicePvE)) && SpinningScythePvE.CanUse(out act))
 		{
 			return true;
 		}

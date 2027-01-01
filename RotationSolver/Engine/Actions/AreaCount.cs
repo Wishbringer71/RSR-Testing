@@ -125,6 +125,28 @@ internal static class AreaCount
 	}
 
 	/// <summary>
+	/// Whether the last step of a begun single target combo beats one GCD of <paramref name="area"/> on the enemies it
+	/// would hit: by potency alone, or because it fills the gauge faster while the area reaches no more than the number it
+	/// asks for. The area attack would break the combo, whose strongest step is the last. Ask both for <c>CanUse</c>
+	/// first. False where the player set a number of his own for the area, or a tooltip states no potency (concept 03,
+	/// "Der letzte Schritt einer begonnenen Kombination", A1736).
+	/// </summary>
+	public static bool FinisherGoesFirst(IBaseAction area, IBaseAction finisher)
+	{
+		var targets = area.Target.AffectedTargets?.Length ?? 0;
+		if (targets == 0 || area.Config.AoeCount != area.Config.AppliedDefaultAoeCount || !ByArea.TryGetValue(area.ID, out var exchange)
+			|| !TryFigures(area.ID, exchange, out var figures) || !ActionTooltip.TryStepPotency(finisher.AdjustedID, out var last, out _))
+		{
+			return false;
+		}
+
+		var (first, further, single) = (figures.First, figures.Further, figures.Single);
+		Situation(exchange, ref first, ref further, ref single);
+		return last > first + (further * (targets - 1))
+			|| (targets <= Of(area) && ActionTooltip.GaugeGainOfAll(finisher.AdjustedID) > ActionTooltip.GaugeGainOfAll(area.AdjustedID));
+	}
+
+	/// <summary>
 	/// Gets the potency per GCD of an area attack and of the single target one it replaces at the synced level, cached
 	/// per action and level. False when either side has no learned step or a tooltip states no potency.
 	/// </summary>

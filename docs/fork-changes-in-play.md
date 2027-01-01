@@ -2227,6 +2227,11 @@ off.
 - **Ninja: Ninki is spent before the next weaponskill would overfill the gauge**, by the gain its tooltip states.
 - **Machinist: below level 90 Reassemble goes to Spread Shot or Scattergun only where that deals more than the tool it would
   go to otherwise** - from six or seven enemies on, and in any pack at the levels where no tool takes it.
+- **Machinist: Detonator goes before the Wildfire target dies.** Wildfire on an enemy that falls under it deals nothing; RSR now sets it off at the
+  last weave the forecast leaves. While the enemy lives on, Wildfire runs its full time as before.
+- **Machinist: on a pack Excavator and Chain Saw go before Bioblaster**, and on three enemies Air Anchor too.
+- **Machinist, Ninja, Reaper: the last step of a begun combo goes before the area attack** when the enemy that makes it worth an area attack joins just then
+  and the step brings more. Setting your own number of targets for the area attack switches this off.
 - **Bard: Apex Arrow no longer waits for a damage over time that is not there**, as in a pack or after a change of target.
 - **Dark Knight below level 90: Edge of Shadow or Darkness is used in the burst.** The condition asked for Shadowbringer and
   Living Shadow at levels that do not have them.

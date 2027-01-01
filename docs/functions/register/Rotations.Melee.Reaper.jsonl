@@ -13,7 +13,7 @@
 {"k":"RPR_Reborn.CountDownAction(float)","c":"a7b45c806eb1","x":"Returns Harpe once the seconds left fall below its cast time plus CountDownAhead, before that Soulsow if usable, otherwise the base choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"RPR_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"12e600f7662d","s":"2026-12-31T20:24Z"}
 {"k":"RPR_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"b188617f7e92","s":"2026-12-31T20:24Z"}
-{"k":"RPR_Reborn.GeneralGCD(out IAction?)","c":"9bc98e17b1e9","s":"2026-12-31T20:24Z"}
+{"k":"RPR_Reborn.GeneralGCD(out IAction?)","c":"a264fb8517c6","s":"2027-01-01T02:44Z"}
 {"k":"RPR_Reborn.HasOwnAntiKnockbackGate","c":"29abc2b3eeb9","s":"2026-12-31T18:00Z"}
 {"k":"RPR_Reborn.HasOwnInterruptGate","c":"a6bcb9e59183","s":"2026-12-31T18:00Z"}
 {"k":"RPR_Reborn.HealSingleAbility(IAction, out IAction?)","c":"5df1d656c614","s":"2026-12-31T20:24Z"}

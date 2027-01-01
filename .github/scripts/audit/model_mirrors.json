@@ -196,15 +196,15 @@
  },
  "machinist_balance_model": {
   "functions": {
-   "MCH_Reborn.GeneralGCD(out IAction?)": "53c25722480d",
+   "MCH_Reborn.GeneralGCD(out IAction?)": "5d8ffc33f363",
    "MCH_Reborn.EmergencyAbility(IAction, out IAction?)": "b3186c465177",
-   "MCH_Reborn.AttackAbility(IAction, out IAction?)": "a1b6d3290a99",
+   "MCH_Reborn.AttackAbility(IAction, out IAction?)": "430732c19b97",
    "MCH_Reborn.UseQueen(out IAction?, IAction)": "6557d0a9bd52",
    "MCH_Reborn.ToolChargeSoon(out IAction?)": "3c3bb4e3e69a",
    "MachinistRotation.AutoCrossbowOutdamagesBlazingShot(int)": "aa6436ca3300"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code at level 100 on one target: the GCD order, Reassemble, the queen. Outside the model: Drill under Reassemble in the buff window, the channels, potions."
+  "compared": "2027-01-01",
+  "found": "Single target fight of ten minutes: Detonator, Bioblaster order and the combo finisher act only on a dying target or on a pack, so the modelled order is unchanged"
  },
  "melee_gapcloser_model": {
   "none": "Weighs a dash against walking for concept 03; it plays distances and run speeds, no function of the plugin."

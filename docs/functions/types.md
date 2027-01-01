@@ -509,7 +509,7 @@
 | MNK\_Reborn.MasterfulBlitzUse | One of UseAsAble, RiddleOfFireUse. | [Rotations.Melee.Monk](Rotations.Melee.Monk.md#mnk_rebornmasterfulblitzuse) |
 | TankbusterTable.Match | One of OwnId, OwnName, OtherId, OtherName, None. | [Engine.Helpers](Engine.Helpers.md#tankbustertablematch) |
 | MCH\_DefaultPvP | Rotation "Default PVP", a MachinistRotation. | [Rotations.Ranged.Machinist](Rotations.Ranged.Machinist.md#mch_defaultpvp) |
-| MCH\_Reborn | Rotation "Reborn", a MachinistRotation. | [Rotations.Ranged.Machinist](Rotations.Ranged.Machinist.md#mch_reborn) |
+| MCH\_Reborn | Concept 14, "Maschinist": Wildfire deals nothing on an enemy that dies under it. | [Rotations.Ranged.Machinist](Rotations.Ranged.Machinist.md#mch_reborn) |
 | MedicineItem | A tincture that raises one main attribute. Usable where the job's tincture setting allows it and while no channel that is to be kept runs. | [Engine.Actions](Engine.Actions.md#medicineitem) |
 | MedicineType | The type of the medicine | [Engine.Actions](Engine.Actions.md#medicinetype) |
 | BeirutaRDM.MeleeComboTrack | One of None = 0, SingleTarget = 1, AoE = 2. | [Rotations.Magical.RedMage](Rotations.Magical.RedMage.md#beirutardmmeleecombotrack) |

@@ -40,5 +40,12 @@
   "kind": "present",
   "situation": "Stop GCD heals once the target is above the threshold (Experimental) on, a healer with a co-healer, an area heal cast while the other heals the party first",
   "match": "area heal stopped: others healed the \\d+ member"
+ },
+ {
+  "id": "detonator-before-wildfire-target-dies",
+  "archive": "A1736",
+  "kind": "present",
+  "situation": "a Machinist on the Reborn rotation whose Wildfire target dies before Wildfire ends",
+  "match": "machinist: Detonator with [1-6] stacks on .* forecast to die in \\d+[.,]\\d s"
  }
 ]

@@ -79,6 +79,7 @@ How many enemies an area attack needs before it brings more than the single targ
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
+| FinisherGoesFirst(IBaseAction, IBaseAction) | Whether the last step of a begun single target combo beats one GCD of area on the enemies it would hit: by potency alone, or because it fills the gauge faster while the area reaches no more than the number it asks for. | beschrieben |
 | FollowsPotency(IBaseAction) | Whether the number of action follows from the potencies until the player sets one. | 1× bestätigt |
 | Index() | Builds the lookup from every area action id, in all its versions and combo steps, to the exchange it belongs to. | beschrieben |
 | Learned(ActionID\[\]) | Returns the last action of a list, ordered by level, that the player's synced level has, or null when none is learned. | beschrieben |

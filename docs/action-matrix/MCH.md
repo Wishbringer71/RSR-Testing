@@ -8,7 +8,7 @@ Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2027-01-01; nic
 
 ## Nutzung
 
-direkt: 37 · ungenutzt: 8 · über andere Aktion: 1
+direkt: 38 · ungenutzt: 7 · über andere Aktion: 1
 
 | Stufe | Aktion | Id | Art | Nutzung |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ direkt: 37 · ungenutzt: 8 · über andere Aktion: 1
 | Job | Checkmate (`CheckmatePvE`) | 36980 | Ability | direkt |
 | Job | Clean Shot (`CleanShotPvE`) | 2873 | Weaponskill | direkt |
 | Job | Crowned Collider (`CrownedColliderPvE`) | 25787 | Ability | ungenutzt — nicht zuweisbar: Begleiter oder Automatik |
-| Job | Detonator (`DetonatorPvE`) | 16766 | Ability | ungenutzt — Knopfwechsel über Wildfire gesperrt: deren StatusProvide enthält Wildfire (außer in den letzten StatusRefreshGcdCount GCDs des Status oder mit ShouldCheckStatus aus) |
+| Job | Detonator (`DetonatorPvE`) | 16766 | Ability | direkt |
 | Job | Dismantle (`DismantlePvE`) | 2887 | Ability | direkt |
 | Job | Double Check (`DoubleCheckPvE`) | 36979 | Ability | direkt |
 | Job | Drill (`DrillPvE`) | 16498 | Weaponskill | direkt |
@@ -103,6 +103,7 @@ direkt: 37 · ungenutzt: 8 · über andere Aktion: 1
 
 | Aktion | Beziehung | zu |
 |---|---|---|
+| Air Anchor | Regel sperrt vorher | Bioblaster |
 | Air Anchor | Regel prüft | Chain Saw |
 | Air Anchor | Regel prüft | Drill |
 | Air Anchor | Regel prüft | Excavator |
@@ -120,6 +121,7 @@ direkt: 37 · ungenutzt: 8 · über andere Aktion: 1
 | Bioblaster | Regel sperrt vorher | Heat Blast |
 | Bioblaster | Regel sperrt vorher | Hypercharge |
 | Chain Saw | Regel prüft | Air Anchor |
+| Chain Saw | Regel sperrt vorher | Bioblaster |
 | Chain Saw | Regel prüft | Drill |
 | Chain Saw | Regel prüft | Excavator |
 | Chain Saw | Regel sperrt vorher | Heat Blast |
@@ -129,6 +131,7 @@ direkt: 37 · ungenutzt: 8 · über andere Aktion: 1
 | Checkmate | Regel sperrt vorher | Full Metal Field |
 | Checkmate | Regel prüft | Ricochet |
 | Checkmate | Regel sperrt vorher | Wildfire |
+| Clean Shot | Regel sperrt vorher | Bioblaster |
 | Clean Shot | Regel sperrt vorher | Heat Blast |
 | Clean Shot | Regel prüft | Heated Clean Shot |
 | Clean Shot | ComboIds | Heated Slug Shot |
@@ -140,17 +143,21 @@ direkt: 37 · ungenutzt: 8 · über andere Aktion: 1
 | Double Check | Regel sperrt vorher | Full Metal Field |
 | Double Check | Regel prüft | Gauss Round |
 | Double Check | Regel sperrt vorher | Wildfire |
+| Drill | Regel sperrt vorher | Bioblaster |
 | Drill | Regel sperrt vorher | Heat Blast |
 | Drill | Regel sperrt vorher | Hypercharge |
 | Excavator | Regel prüft | Air Anchor |
+| Excavator | Regel sperrt vorher | Bioblaster |
 | Excavator | Regel prüft | Chain Saw |
 | Excavator | Regel prüft | Drill |
 | Excavator | Regel sperrt vorher | Heat Blast |
 | Excavator | Regel sperrt vorher | Hypercharge |
 | Excavator | Regel prüft | Wildfire |
+| Flamethrower | Regel sperrt vorher | Bioblaster |
 | Flamethrower | Regel sperrt vorher | Heat Blast |
 | Flamethrower | Regel sperrt vorher | Hypercharge |
 | Full Metal Field | Regel prüft | Air Anchor |
+| Full Metal Field | Regel sperrt vorher | Bioblaster |
 | Full Metal Field | Regel prüft | Chain Saw |
 | Full Metal Field | Regel prüft | Drill |
 | Full Metal Field | Regel prüft | Excavator |
@@ -162,16 +169,20 @@ direkt: 37 · ungenutzt: 8 · über andere Aktion: 1
 | Gauss Round | Regel sperrt vorher | Full Metal Field |
 | Gauss Round | Regel sperrt vorher | Wildfire |
 | Heat Blast | Regel prüft | Blazing Shot |
+| Heated Clean Shot | Regel sperrt vorher | Bioblaster |
 | Heated Clean Shot | Regel sperrt vorher | Heat Blast |
 | Heated Clean Shot | ComboIds | Heated Slug Shot |
 | Heated Clean Shot | Regel sperrt vorher | Hypercharge |
 | Heated Clean Shot | Regel prüft | Slug Shot |
+| Heated Slug Shot | Regel sperrt vorher | Bioblaster |
 | Heated Slug Shot | Regel sperrt vorher | Heat Blast |
 | Heated Slug Shot | ComboIds | Heated Split Shot |
 | Heated Slug Shot | Regel sperrt vorher | Hypercharge |
 | Heated Slug Shot | Regel prüft | Split Shot |
+| Heated Split Shot | Regel sperrt vorher | Bioblaster |
 | Heated Split Shot | Regel sperrt vorher | Heat Blast |
 | Heated Split Shot | Regel sperrt vorher | Hypercharge |
+| Hot Shot | Regel sperrt vorher | Bioblaster |
 | Hot Shot | Regel sperrt vorher | Heat Blast |
 | Hot Shot | Regel sperrt vorher | Hypercharge |
 | Hypercharge | Regel sperrt vorher | Air Anchor |
@@ -194,22 +205,31 @@ direkt: 37 · ungenutzt: 8 · über andere Aktion: 1
 | Rook Autoturret | Regel prüft | Excavator |
 | Rook Autoturret | Regel prüft | Heated Clean Shot |
 | Rook Autoturret | Regel prüft | Hot Shot |
+| Scattergun | Regel sperrt vorher | Bioblaster |
+| Scattergun | Regel prüft | Clean Shot |
 | Scattergun | Regel sperrt vorher | Heat Blast |
+| Scattergun | Regel prüft | Heated Clean Shot |
 | Scattergun | Regel sperrt vorher | Hypercharge |
+| Scattergun | Regel prüft | Spread Shot |
+| Slug Shot | Regel sperrt vorher | Bioblaster |
 | Slug Shot | Regel sperrt vorher | Heat Blast |
 | Slug Shot | Regel prüft | Heated Slug Shot |
 | Slug Shot | ComboIds | Heated Split Shot |
 | Slug Shot | Regel sperrt vorher | Hypercharge |
 | Slug Shot | ComboIds | Split Shot |
 | Slug Shot | Regel prüft | Split Shot |
+| Split Shot | Regel sperrt vorher | Bioblaster |
 | Split Shot | Regel sperrt vorher | Heat Blast |
 | Split Shot | Regel prüft | Heated Split Shot |
 | Split Shot | Regel sperrt vorher | Hypercharge |
 | Spread Shot | Regel prüft | Air Anchor |
+| Spread Shot | Regel sperrt vorher | Bioblaster |
 | Spread Shot | Regel prüft | Chain Saw |
+| Spread Shot | Regel prüft | Clean Shot |
 | Spread Shot | Regel prüft | Drill |
 | Spread Shot | Regel sperrt vorher | Full Metal Field |
 | Spread Shot | Regel sperrt vorher | Heat Blast |
+| Spread Shot | Regel prüft | Heated Clean Shot |
 | Spread Shot | Regel prüft | Hot Shot |
 | Spread Shot | Regel sperrt vorher | Hypercharge |
 | Spread Shot | Regel prüft | Scattergun |
@@ -266,7 +286,6 @@ Maschinelle Liste; die Bewertung je Eintrag steht im Konzept.
 
 - Arm Punch (`ArmPunchPvE`, Weaponskill): ungenutzt — nicht zuweisbar: Begleiter oder Automatik
 - Crowned Collider (`CrownedColliderPvE`, Ability): ungenutzt — nicht zuweisbar: Begleiter oder Automatik
-- Detonator (`DetonatorPvE`, Ability): ungenutzt — Knopfwechsel über Wildfire gesperrt: deren StatusProvide enthält Wildfire (außer in den letzten StatusRefreshGcdCount GCDs des Status oder mit ShouldCheckStatus aus)
 - Foot Graze (`FootGrazePvE`, Ability): ungenutzt
 - Leg Graze (`LegGrazePvE`, Ability): ungenutzt
 - Pile Bunker (`PileBunkerPvE`, Ability): ungenutzt — nicht zuweisbar: Begleiter oder Automatik

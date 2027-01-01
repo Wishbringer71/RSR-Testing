@@ -252,6 +252,7 @@
 {"k":"AreaCount","c":"0eff86129a05","t":"f0b14e414840","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AreaCount.Exchange","c":"90f86441189b","t":"fb2d3435e744","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AreaCount.Figures","c":"bbf32b7839d0","t":"7ffaafaa926e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AreaCount.FinisherGoesFirst(IBaseAction, IBaseAction)","c":"d47047afeced","t":"fd53ac87e840","w":"session-1736","s":"2027-01-01T02:44Z","v":[]}
 {"k":"AreaCount.FollowsPotency(IBaseAction)","c":"76d4745aaf90","t":"4f4f73df6143","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AreaCount.Index()","c":"6f930517d2f3","t":"45d9a0d9ae9f","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"AreaCount.Learned(ActionID[])","c":"b36ac2160374","t":"58c2ad6478db","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

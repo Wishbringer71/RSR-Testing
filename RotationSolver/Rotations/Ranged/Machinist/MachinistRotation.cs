@@ -269,6 +269,8 @@ public partial class MachinistRotation
 	static partial void ModifyDetonatorPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => DetonatorPvEReady;
+		setting.IsFriendly = true;
+		setting.TargetType = TargetType.Self;
 	}
 
 	static partial void ModifyRicochetPvE(ref ActionSetting setting)

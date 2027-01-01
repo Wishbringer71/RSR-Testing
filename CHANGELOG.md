@@ -15,6 +15,11 @@ are not reconstructed here.
 
 ## Unreleased
 
+### New in RotationSolver: `CustomRotation.FinishesComboFirst`
+
+`FinishesComboFirst(area, finisher)` is true while the last step of a begun single target combo brings more than the area attack that would break it.
+Ask it before the area attack and skip that one while it is true.
+
 ### Changed in RotationSolver: `CustomRotation.CanStrikeNow` ignores the edge of BossMod's arena
 
 Standing outside the arena BossMod draws no longer makes it false by itself: a module may draw it smaller than the floor. A zone on your spot,

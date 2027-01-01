@@ -46108,6 +46108,17 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Antithese:* „Auch ein Druck von RSR vor dem Ausschalten zählt.“ Wahr und gewollt: Wer mitten im Kampf ausschaltet, übernimmt den Burst; bleibt er aus, endet das Warten nach höchstens der kürzesten Zeit.
 - *Prüfgrad:* Compile; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1736 · Maschinist: Detonator, letzter Kombischritt, Bioblaster hinter den Werkzeugen (01.01.2027)
+
+- *Detonator:* geht, sobald das Ziel unter dem eigenen Wildfire Ladungen trägt und vor dem nächsten freien Einschub stirbt (Rest des GCD plus Sperre). Sonst zündet Wildfire von selbst. Gemessen 01. bis 30.12.2026: 48 von 509 Wildfire-Zielen starben ohne den Schaden.
+- *Bioblaster:* hinter Excavator und Chain Saw, auf drei Gegnern auch hinter Air Anchor (1.048 gegen 900), ab vier davor (1.200).
+- *Letzter Kombischritt:* Steht nur noch er aus und erreicht die Fläche ihre Zahl, geht er zuerst, wenn er mehr Potenz bringt oder die Leiste stärker füllt und die Fläche genau ihre Zahl trifft. Als Regel aller Jobs gebaut (`FinishesComboFirst`, `AreaCount.FinisherGoesFirst`), gelesen von Maschinist, Ninja und Schnitter; beim Tänzer gleich stark.
+- *Eigener Konzeptfehler:* Konzept 14 ließ auf drei Gegnern die ganze begonnene Kombination zu Ende spielen und nannte den Hitzevorsprung von Scattergun zu klein. Gerechnet ist ein Punkt Hitze auf drei Gegnern rund 29 Potenz wert; vor dem zweiten Schritt gewinnt Scattergun (1.066 gegen 934), nur der letzte Schritt lohnt (614 gegen 533). Berichtigt, bevor es gebaut war.
+- *Antithese:* „Die Vorausschau irrt, und Detonator schneidet Wildfire ab.“ Der Preis sind die Ladungen der übrigen Waffenfertigkeiten, nicht die liegenden; ohne Vorausschau bleibt es beim Ablauf.
+- *Quellen:* Blätter `Action` und `Trait` (xivapi v2), garlandtools.org, gelesen 01.01.2027.
+- *Vorhersage:* `DefenseTrace.log` nennt „machinist: Detonator with … stacks on …“, wenn ein Wildfire-Ziel vor Ablauf stirbt (`detonator-before-wildfire-target-dies`).
+- *Prüfgrad:* Rechnung je Stufe, Compile; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

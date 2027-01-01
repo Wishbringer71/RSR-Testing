@@ -30,6 +30,20 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
+	/// Whether the last step of a begun single target combo goes before the area attack that would break it: both can go
+	/// now and the step is worth more than one GCD of the area on the enemies it hits. A rotation that asks its area
+	/// attacks before its combo skips them while this is true (concept 03, "Der letzte Schritt einer begonnenen
+	/// Kombination", A1736).
+	/// </summary>
+	/// <param name="area">The area attack or the first step of the area combo.</param>
+	/// <param name="finisher">The last step of the single target combo.</param>
+	/// <returns>True while the combo is to be finished first.</returns>
+	public static bool FinishesComboFirst(IBaseAction area, IBaseAction finisher)
+	{
+		return finisher.CanUse(out _) && area.CanUse(out _) && AreaCount.FinisherGoesFirst(area, finisher);
+	}
+
+	/// <summary>
 	/// Whether holding <paramref name="action"/> for <paramref name="holdSeconds"/> costs it a use before the hostile
 	/// target dies: fewer of its recasts fit into the target's corrected time to kill after the hold than without it -
 	/// The Balance's test for aligning a cooldown with a buff ("Align with Embolden only if you're sure you won't lose a

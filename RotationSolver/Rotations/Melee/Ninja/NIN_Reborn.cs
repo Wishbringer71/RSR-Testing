@@ -1158,7 +1158,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			return true;
 		}
 
-		if (DeathBlossomPvE.CanUse(out act))
+		if (!FinishesComboFirst(DeathBlossomPvE, AeolianEdgePvE) && DeathBlossomPvE.CanUse(out act))
 		{
 			return true;
 		}

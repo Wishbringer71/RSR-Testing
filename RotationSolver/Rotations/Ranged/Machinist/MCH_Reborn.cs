@@ -251,6 +251,11 @@ public sealed partial class MCH_Reborn : MachinistRotation
 	// Logic for using attack abilities outside of GCD, focusing on burst windows and cooldown management.
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
+		if (DetonatorDue && DetonatorPvE.CanUse(out act))
+		{
+			return true;
+		}
+
 		if (FullMetalFieldPvE.EnoughLevel && HasFullMetalMachinist && IsLastAction(false, WildfirePvE))
 		{
 			return base.AttackAbility(nextGCD, out act);
@@ -491,10 +496,10 @@ public sealed partial class MCH_Reborn : MachinistRotation
 			return base.GeneralGCD(out act);
 		}
 
-		// Drill AOE
-		if ((BioMove || (!IsMoving && !BioMove)) && BioblasterPvE.CanUse(out act, usedUp: true))
+		// Drill AOE, behind the tools that bring more on a pack
+		if ((BioMove || (!IsMoving && !BioMove)) && BioblasterPvE.CanUse(out _, usedUp: true))
 		{
-			return true;
+			return ToolOnPack(out act);
 		}
 
 		// ST Big GCDs
@@ -564,7 +569,8 @@ public sealed partial class MCH_Reborn : MachinistRotation
 		}
 
 		// 1 AOE
-		if (!IsOverheated)
+		if (!IsOverheated && !FinishesComboFirst(ScattergunPvE.EnoughLevel ? ScattergunPvE : SpreadShotPvE,
+			HeatedCleanShotPvE.EnoughLevel ? HeatedCleanShotPvE : CleanShotPvE))
 		{
 			if (ScattergunPvE.EnoughLevel)
 			{

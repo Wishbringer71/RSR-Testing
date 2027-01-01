@@ -53,22 +53,24 @@
 {"k":"MCH_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"7471da851412","s":"2026-12-31T20:24Z"}
 {"k":"MCH_DefaultPvP.EmergencyAbility(IAction, out IAction?)","c":"dc157b601383","s":"2026-12-31T20:24Z"}
 {"k":"MCH_DefaultPvP.GeneralGCD(out IAction?)","c":"9e85c4228401","s":"2026-12-31T20:24Z"}
-{"k":"MCH_Reborn","c":"2b6e5c3f9142","s":"2026-12-31T18:00Z"}
+{"k":"MCH_Reborn","c":"2b6e5c3f9142","t":"0a71d10d3b8d","w":"session-1736","s":"2027-01-01T02:44Z","v":[]}
 {"k":"MCH_Reborn.AdvanceStep()","c":"ca85c18f0024","s":"2026-12-31T18:00Z"}
-{"k":"MCH_Reborn.AttackAbility(IAction, out IAction?)","c":"a1b6d3290a99","t":"3c6affe4b48f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MCH_Reborn.AttackAbility(IAction, out IAction?)","c":"430732c19b97","t":"3c6affe4b48f","x":"Picks the Machinist's damage weave: Detonator first while the Wildfire target is about to die, then Reassemble before a fitting tool, a Gauss Round and Ricochet charge that keeps the recast running, the burst - Barrel Stabilizer, Wildfire, Hypercharge, Automaton Queen - by their own conditions, and last the remaining charges, the fuller one first. Right after Wildfire it leaves the weave to Full Metal Field while that is ready.","why":"names what it returns in order, with Detonator new in A1736","w":"session-1736","s":"2027-01-01T02:44Z","v":[]}
 {"k":"MCH_Reborn.BurstMedicineWindow","c":"69215ab9079c","t":"4df9e6aedd43","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MCH_Reborn.BurstWeaveSlotContested","c":"41dc4c2451d9","t":"3950a45334ea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MCH_Reborn.CountDownAction(float)","c":"e59134a48c06","x":"Returns the countdown action: Air Anchor in the last second, or only at the pull with AirAnchorCountdown off, Reassemble before that, and the tincture while burst is allowed; otherwise the base choice. remainTime is in seconds.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MCH_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"d82530228a6b","s":"2026-12-31T20:24Z"}
 {"k":"MCH_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"684df232bf51","s":"2026-12-31T20:24Z"}
+{"k":"MCH_Reborn.DetonatorDue","c":"54b91ee0cab1","t":"4ec5da0b6ed4","w":"session-1736","s":"2027-01-01T02:44Z","v":[]}
 {"k":"MCH_Reborn.DisplayRotationStatus()","c":"4378bc373b50","x":"Draws the current step of the Automaton Queen battery sequence and whether the battery matches it now.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MCH_Reborn.EmergencyAbility(IAction, out IAction?)","c":"b3186c465177","s":"2026-12-31T20:24Z"}
-{"k":"MCH_Reborn.GeneralGCD(out IAction?)","c":"53c25722480d","s":"2026-12-31T20:24Z"}
+{"k":"MCH_Reborn.GeneralGCD(out IAction?)","c":"5d8ffc33f363","s":"2027-01-01T02:44Z"}
 {"k":"MCH_Reborn.HealSingleAbility(IAction, out IAction?)","c":"be264ac14950","s":"2026-12-31T20:24Z"}
 {"k":"MCH_Reborn.IsPreBurst","c":"0d6f71afd70c","t":"55aa5dbbc9ae","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MCH_Reborn.ResetQueenStep()","c":"f5c8e040bb57","x":"Sets the battery sequence back to its first step and takes over whether the robot is out now; called out of combat.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MCH_Reborn.SpreadTakesReassemble(IAction)","c":"c9c0bfd204f7","t":"69e3b43312bd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MCH_Reborn.ToolChargeSoon(out IAction?)","c":"3c3bb4e3e69a","t":"36f14212a656","x":"Offers Hypercharge, without the time-to-kill check, and returns whether it can be used. False while Air Anchor (before it is learned, Hot Shot), Drill or Chain Saw comes back within 8 s, unless Spread Shot can be used on enough enemies: so true means no tool comes soon, against the name.","why":"The text does not state the condition, and the name says the opposite of the result; MCH_Reborn.cs:626-652.","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
+{"k":"MCH_Reborn.ToolOnPack(out IAction?)","c":"27a2c80e3876","t":"38a24581a5f6","w":"session-1736","s":"2027-01-01T02:44Z","v":[]}
 {"k":"MCH_Reborn.UpdateFoundStepPair()","c":"8137d54ce2c0","t":"fbafc3dcfe35","x":"Sets the field foundStepPair: true when the battery of the last summon and the current battery match the current step of the battery plan, false otherwise and after the last step. Returns nothing.","why":"'Checks if' suggests an answer; the method is void and writes foundStepPair (MCH_Reborn.cs:678-690).","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MCH_Reborn.UpdateQueenStep()","c":"3ff1275531bd","x":"Moves the battery sequence on by one step in the frame the Automaton Queen or Rook Autoturret appears; called while in combat.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MCH_Reborn.UseQueen(out IAction?, IAction)","c":"6557d0a9bd52","x":"Deploys the Automaton Queen (Rook Autoturret below its level) in three cases: at 60 Battery after Excavator in the first 15 s, when the Battery matches the current step of the fixed sequence, or when the next GCD would overcap it. Once Battery is known to last between fights, she also waits for a predicted pause or a dying pack. False out of combat or while a robot is active.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
@@ -108,7 +110,7 @@
 {"k":"MachinistRotation.ModifyCheckmatePvE(ref ActionSetting)","c":"af0a1605ddd1","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.ModifyCleanShotPvE(ref ActionSetting)","c":"72d412576dc8","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.ModifyCrownedColliderPvE(ref ActionSetting)","c":"1de6942f5de5","s":"2026-12-31T18:00Z"}
-{"k":"MachinistRotation.ModifyDetonatorPvE(ref ActionSetting)","c":"26b5ef57ae03","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyDetonatorPvE(ref ActionSetting)","c":"760f7c4b8982","s":"2027-01-01T02:44Z"}
 {"k":"MachinistRotation.ModifyDismantlePvE(ref ActionSetting)","c":"19764372ee1f","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.ModifyDoubleCheckPvE(ref ActionSetting)","c":"d95e65307bbd","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.ModifyDrillPvE(ref ActionSetting)","c":"4922930d09f8","s":"2026-12-31T18:00Z"}

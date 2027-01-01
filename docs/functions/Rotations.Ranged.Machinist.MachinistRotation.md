@@ -49,7 +49,7 @@ Base class of all Machinist rotations: Heat, Battery and Overheat gauge, ready c
 | ModifyCheckmatePvE(ref ActionSetting) | Settings of the action CheckmatePvE: sets CreateConfig. | abgeleitet |
 | ModifyCleanShotPvE(ref ActionSetting) | Settings of the action CleanShotPvE: sets ComboIds, CreateConfig. | abgeleitet |
 | ModifyCrownedColliderPvE(ref ActionSetting) | Settings of the action CrownedColliderPvE: sets CreateConfig. | abgeleitet |
-| ModifyDetonatorPvE(ref ActionSetting) | Settings of the action DetonatorPvE: sets ActionCheck. | abgeleitet |
+| ModifyDetonatorPvE(ref ActionSetting) | Settings of the action DetonatorPvE: sets ActionCheck, IsFriendly, TargetType. | abgeleitet |
 | ModifyDismantlePvE(ref ActionSetting) | Settings of the action DismantlePvE: sets TargetStatusProvide, StatusFromSelf, CreateConfig. | abgeleitet |
 | ModifyDoubleCheckPvE(ref ActionSetting) | Settings of the action DoubleCheckPvE: sets CreateConfig. | abgeleitet |
 | ModifyDrillPvE(ref ActionSetting) | Settings of the action DrillPvE: sets UnlockedByQuestID, CreateConfig. | abgeleitet |

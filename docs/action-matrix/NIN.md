@@ -153,6 +153,7 @@ direkt: 52 · nur gelesen: 1 · ungenutzt: 1 · über andere Aktion: 8
 | Chi | Regel prüft | Hyosho Ranryu |
 | Chi | Regel prüft | Raiton |
 | Chi | Regel prüft | Suiton |
+| Death Blossom | Regel prüft | Aeolian Edge |
 | Fuma Shuriken | Regel prüft | Fuma Shuriken |
 | Fuma Shuriken | Regel prüft | Doton |
 | Fuma Shuriken | Regel prüft | Fuma Shuriken |
