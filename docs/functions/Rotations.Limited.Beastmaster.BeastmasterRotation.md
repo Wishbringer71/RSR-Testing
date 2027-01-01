@@ -107,7 +107,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | FamiliarHasHp(IBattleChara?) | = familiar != null && !familiar.IsDead && familiar.MaxHp \> 0 | abgeleitet |
 | FamiliarListLoaded | Whether the game has loaded the list of the player's familiars ( FamiliarUnlocked). | 1× bestätigt |
 | FamiliarName(BeastmasterPet) | A familiar's name as the familiar window shows it, in the client's language; the English name before that. | 1× bestätigt |
-| FamiliarOf(BeastmasterPet) | Returns what the familiar's Trick, Release and Borrow do at the player's synced level, cached until that level changes; null for None or a familiar missing from the game data. | beschrieben |
+| FamiliarOf(BeastmasterPet) | Returns what the familiar's Trick, Release and Borrow do at the player's synced level, kept until the job or level of its texts changes; null for None or a familiar missing from the game data. | beschrieben |
 | FamiliarTPAtLastUse | = Gauge-\>PetTPAtLastUse | abgeleitet |
 | FamiliarUnlocked(BeastmasterPet) | Whether the player has pet already, as the game's familiar list says; null while the game has not loaded that list. | 1× bestätigt |
 | FeedAtRest(ReadOnlySpan\<ushort\>) | K10 Campsite (A669): what the feed ids means for a rest - whether it outlasts the rest (Lily Simular), whether the rest fills the eater's HP (Lassi Simular), and the factors of its maximum HP and of the damage it takes. | 1× bestätigt |

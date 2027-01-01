@@ -406,6 +406,10 @@ ausgewerteten, der die Zahlen der Stufe trägt. Ein gescheitertes Lesen wird nie
 (endet erst bei erneutem Einsatz) ein „nein“ stehen, legte der Blaumagier sie bis zum Ende der Sitzung nicht vor dem Kampf an. Die Zeile selbst
 holt `EnglishSheet.TryRow`, für Aktionen und Status; es stellt einmal fest, ob der Client überhaupt englische Blätter führt.
 
+**Das Profil eines Begleiters gilt je Job und Stufe seines Wirktexts** (A1843, `BeastmasterRotation.FamiliarOf`): Schlüssel ist `ActionTooltip.TextState`, und behalten wird es
+erst, wenn die Texte von Dressur, Entfesseln und Borrow da sind. Ein leerer Text hieße sonst für die ganze Stufe „heilt nicht, schützt nicht“, und die Hornwahl ließe den
+Heiler stehen.
+
 **Was ein Wirken auf ein Mitglied diesem nimmt, fragt jede Regel an einer Stelle** (A1815). Ob die Tankbuster-Tabelle oder die der
 gezielten Treffer gilt, hängt am Getroffenen, nicht an der Regel: `TankbusterTable.PredictedShareOf` wählt sie. Flächenheilung vor dem
 Treffer, Gefahr eines Gegners, letzter Ausweg und Vorausschau auf den Tod eines Mitglieds lesen dort. Regeln, die nur Tanks oder nur

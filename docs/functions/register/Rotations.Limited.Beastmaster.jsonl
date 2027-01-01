@@ -258,7 +258,7 @@
 {"k":"BeastmasterRotation.FamiliarHasHp(IBattleChara?)","c":"47160a207815","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.FamiliarListLoaded","c":"85c9cfd5a6ee","t":"89344bae4fbe","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.FamiliarName(BeastmasterPet)","c":"9e69059d6b3a","t":"9580eb6b38b0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BeastmasterRotation.FamiliarOf(BeastmasterPet)","c":"57f1aa2e6d7c","t":"4b65e159333c","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BeastmasterRotation.FamiliarOf(BeastmasterPet)","c":"4b9c2502e934","t":"7029825cfcf0","w":"session-1843","s":"2027-01-01T11:37Z","v":[]}
 {"k":"BeastmasterRotation.FamiliarRow","c":"868e11170bd1","t":"b10b7e201044","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.FamiliarTPAtLastUse","c":"809680b23d5d","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.FamiliarUnlocked(BeastmasterPet)","c":"93d7326358fa","t":"c36f4fe4b3a0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}

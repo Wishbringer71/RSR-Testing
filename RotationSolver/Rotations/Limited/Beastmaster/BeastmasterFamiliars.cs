@@ -67,9 +67,9 @@ public partial class BeastmasterRotation
 	private static readonly Dictionary<(ushort Model, byte Base), BeastmasterPet> _familiarByModel = [];
 	private static string _familiarCatalogState = "not built yet";
 
-	// The profiles read so far at _profileLevel, only for the familiars asked for - the three on the horns.
+	// The profiles read so far for the job and level of _profileState, only for the familiars asked for - the three on the horns.
 	private static readonly Dictionary<byte, FamiliarProfile> _profiles = [];
-	private static int _profileLevel = -1;
+	private static (int Job, int Level) _profileState = (-1, -1);
 
 	/// <summary>How the familiar catalog was built, for the trace.</summary>
 	public static string FamiliarCatalogState => _familiarCatalogState;
@@ -85,8 +85,8 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// Returns what the familiar's Trick, Release and Borrow do at the player's synced level, cached until that level
-	/// changes; null for None or a familiar missing from the game data.
+	/// Returns what the familiar's Trick, Release and Borrow do at the player's synced level, kept until the job or level
+	/// of its texts changes; null for None or a familiar missing from the game data.
 	/// </summary>
 	public static FamiliarProfile? FamiliarOf(BeastmasterPet pet)
 	{
@@ -96,12 +96,13 @@ public partial class BeastmasterRotation
 		}
 
 		_familiarRows ??= BuildFamiliarRows();
-		var level = DataCenter.PlayerSyncedLevel();
-		if (level != _profileLevel)
+		var state = ActionTooltip.TextState();
+		if (state != _profileState)
 		{
-			// What an action brings follows the level: while he levels, and in every level sync.
+			// What an action brings follows the job and level its text is evaluated with: while leveling, in every level
+			// sync, and in the moment the text module still holds the state before (A1843).
 			_profiles.Clear();
-			_profileLevel = level;
+			_profileState = state;
 		}
 
 		if (_profiles.TryGetValue((byte)pet, out var known))
@@ -115,8 +116,15 @@ public partial class BeastmasterRotation
 		}
 
 		var profile = ReadProfile(pet, row);
+		if (ActionTooltip.Text(row.TrickId).Length == 0 || ActionTooltip.Text(row.ReleaseId).Length == 0
+			|| ActionTooltip.Text((uint)BeastModeOf(row.Kin)).Length == 0)
+		{
+			// A text that is not there says neither that it heals nor that it does not: read again with the next question.
+			return profile;
+		}
+
 		_profiles[(byte)pet] = profile;
-		DefenseTrace.Line($"beastmaster familiar {pet} at level {level}: Trick {profile.TrickPotency:F0}"
+		DefenseTrace.Line($"beastmaster familiar {pet} at level {state.Level}: Trick {profile.TrickPotency:F0}"
 			+ $"{(profile.TrickRadius > 0f ? $" in {profile.TrickRadius:F0} y" : " single")}"
 			+ $"{(profile.TrickHeals ? ", Trick heals" : string.Empty)}{(profile.TrickStops ? ", Trick stops" : string.Empty)}, Release {profile.ReleasePotency:F0}"
 			+ $"{(profile.ReleaseRadius > 0f ? $" in {profile.ReleaseRadius:F0} y" : " single")}"

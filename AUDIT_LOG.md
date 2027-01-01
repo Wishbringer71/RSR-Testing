@@ -47134,6 +47134,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Prüfgrad:* Code, Spuren, Compile; die Wirkung im Spiel nicht beobachtet.
 - *Vorhersage:* keine maschinelle, weil sie zwei Zeilen zusammen braucht: Nach „crucible horn: revived X“ kommt „crucible horn: used on X“ erst wieder nach einem neuen „X fell“.
 
+### A1843 · Beastmaster: Ein nicht gelesener Wirktext gilt nicht als „heilt nicht“ (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund E3; gleiche Klasse wie A1807, A1808, A1813 und A1814.
+- *Defekt:* Das Profil eines Begleiters wurde je Stufe behalten, auch wenn ein Text leer kam, und der Schlüssel war die Stufe der Figur statt des Stands, mit dem das Spiel den Text auswertet.
+- *Wirkung im Kampf:* Scheitert das Lesen einmal, hält RSR den Begleiter bis zum nächsten Stufenwechsel für einen ohne Heilung und Schutz: In Gefahr ruft es ihn nicht.
+- *Behoben:* Schlüssel `ActionTooltip.TextState`; behalten wird nur ein Profil, dessen drei Texte da sind.
+- *Falsifikation:* (1) kein Defekt – das Lesen scheitert nie: in keiner der 16 Spuren belegt, dass es scheiterte; die Klasse ist beim Generator und bei den Statuslisten bereits berichtigt; (2) Option falsch – ein Begleiter ohne Text würde bei jeder Frage neu gelesen: Ein leerer Text aus dem Blatt liegt im Zwischenspeicher, es bleibt eine Suche; (3) nichts ändert sich – solange jedes Lesen gelingt.
+- *Prüfgrad:* Code, Compile; der Fehlschlag wurde nie beobachtet.
+- *Vorhersage:* keine; die Zeile „beastmaster familiar X at level N“ kommt wie zuvor einmal je Begleiter und Stufe.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
