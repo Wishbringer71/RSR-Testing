@@ -46361,6 +46361,12 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 *Gegenthese:* Der Überlauf auf dem Weg (0,22 Einsätze je Pause) und ein nicht erkanntes Ende (Allianz-Raid, offene Welt) kosten. Halten bringt auch dann im Mittel mehr: 0,78 · 870 gegen 310.
 *Prüfgrad:* Bau 0 Fehler, 0 Warnungen; statisch. Im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1762 · Spurzeile „pull: RSR opened“ nennt den Modus Henched und einen über IPC gesetzten Namen (01.01.2027)
+*Anlass:* Schritt 3, Konzept 03, „Den Kampf eröffnen: Bereitschaftsanfrage und Countdown“. In den Spuren vom 05. bis 31.12.2026 eröffnete RSR gut zwanzigmal einen Kampf an Hochwild, obwohl die Einstellung nur kämpfende Gegner zulässt und keine Vorrangregel griff. Zwei Wege blieben, und die Zeile unterschied sie nicht.
+*Jetzt:* Am Zeilenende stehen „name set over IPC …“ und „Henched …“. Sie nennt damit jede Zulassung aus `ObjectHelper.IsAttackable`, die neben der Einstellung einen nicht kämpfenden Gegner freigibt, außer den zwei festen Namen Black Star und Mythic Idol, die am Gegnernamen stehen.
+*Prüfgrad:* Bau 0 Fehler, 0 Warnungen; am Verhalten ändert sich nichts.
+*Vorhersage:* `predictions/2027-01-01.json`, „pull-opened-names-admission“. An Hochwild steht „Henched True“; steht beides auf False, gibt es einen weiteren Weg.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

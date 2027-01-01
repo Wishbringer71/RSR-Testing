@@ -3481,7 +3481,8 @@ kein Ziel, nicht im Kampf). Das gilt für jeden Job, jede Einstellung „Engage 
 der schon kämpft, bleibt angreifbar, und mit dem Countdown kommt das Signal zum Pull (`CountDownAction`). Eröffnet RSR
 selbst einen Kampf – eine eigene Aktion außerhalb des Kampfes, deren Ziel oder Wirkgebiet einen Gegner erreicht, der noch
 nicht kämpft (eine Fläche um dich hat dich als Ziel, A883) –, schreibt die Spur
-je Annäherung eine Zeile „pull: RSR opened …“ mit Aktion, Gegner, Einstellung, Countdown und offener Anfrage; die gehaltene
+je Annäherung eine Zeile „pull: RSR opened …“ mit Aktion, Gegner, Einstellung, Countdown, offener Anfrage und dem, was den Gegner
+neben der Einstellung zulässt: eine Vorrangregel, ein über IPC gesetzter Name oder der Modus Henched (A1762); die gehaltene
 Anfrage schreibt „pull: held …“ einmal je Anfrage.
 
 *Wann eine Anfrage offen ist (A1036):* Offen ist sie ab der Meldung, dass jemand sie gestellt hat (Spielblatt LogMessage,

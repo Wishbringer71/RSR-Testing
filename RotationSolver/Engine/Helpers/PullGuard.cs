@@ -94,8 +94,8 @@ internal static class PullGuard
 
 	/// <summary>
 	/// RSR's own action <paramref name="action"/> just went out. Out of combat on an enemy not fighting yet it opened the
-	/// fight: one line until the next fight starts, with the engage setting, the countdown, the ready check and whether a
-	/// priority rule chose the enemy - the line that tells an opening by RSR from one by the player's own press.
+	/// fight: one line until the next fight starts, with the engage setting, the countdown, the ready check and what admits the
+	/// enemy beside the setting - a priority rule, a name set over IPC, the mode Henched - the line that tells an opening by RSR from one by the player's own press.
 	/// </summary>
 	internal static void NoteOwnAction(IAction action)
 	{
@@ -116,7 +116,8 @@ internal static class PullGuard
 			: Service.Config.HostileType.ToString();
 		DefenseTrace.Line($"pull: RSR opened the fight with {act.Name} #{act.Info.ID} on {target.Name}, not fighting yet | engage {engage}"
 			+ $" | countdown {Service.CountDownTime:F1} s | ready check {OpenText}"
-			+ $" | party {DataCenter.PartyMembers.Count} | priority rule {target.IsTopPriorityHostile()}");
+			+ $" | party {DataCenter.PartyMembers.Count} | priority rule {target.IsTopPriorityHostile()}"
+			+ $" | name set over IPC {target.IsTopPriorityNamedHostile()} | Henched {DataCenter.IsHenched}");
 	}
 
 	// The enemy not fighting yet that the action reaches: its target, or one in its area (an area around the player has

@@ -96,5 +96,12 @@
   "kind": "each",
   "situation": "crucible team: weaknesses - ",
   "match": "crucible team: weaknesses - [0-9]+ familiars miss [0-9] of the board.s [0-9]+ weaknesses - each use counts [0-9]+[.,][0-9].?% more$"
+ },
+ {
+  "id": "pull-opened-names-admission",
+  "archive": "A1762",
+  "kind": "each",
+  "situation": "pull: RSR opened the fight with ",
+  "match": "pull: RSR opened the fight with .+ \\| priority rule (True|False) \\| name set over IPC (True|False) \\| Henched (True|False)$"
  }
 ]

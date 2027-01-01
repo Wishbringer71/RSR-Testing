@@ -2040,7 +2040,7 @@ Concept 03, "Den Kampf eröffnen: Bereitschaftsanfrage und Countdown" (A879, A10
 | Disable() | Stops listening for ready checks and area changes and forgets an open ready check. | beschrieben |
 | Enable() | Starts listening for ready checks in the game's log and for area changes. | beschrieben |
 | HoldsPull(IBattleChara) | Whether attacking enemy would open a fight while the party still answers a ready check: out of combat, outside PvP, no countdown running, and the enemy not fighting yet ( DataCenter.NotFightingYet). | 1× bestätigt |
-| NoteOwnAction(IAction) | RSR's own action action just went out. | 1× bestätigt |
+| NoteOwnAction(IAction) | RSR's own action action just went out. | beschrieben |
 | OnLogMessage(ILogMessage) | Tracks the ready check from the game's log messages: one begun by anyone opens it, its completion closes it. Works in every client language. | beschrieben |
 | OnTerritoryChanged(uint) | A check left behind in another area ends without its completion message (19:02:24 to 19:02:45 on 09.12.2026). | 1× bestätigt |
 | OpenedOn(TargetResult) | The enemy not fighting yet that the action reaches: its target, or one in its area (an area around the player has the player as target). | 1× bestätigt |

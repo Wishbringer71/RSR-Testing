@@ -1522,7 +1522,7 @@
 {"k":"PullGuard.Disable()","c":"290143dc0259","t":"03d89e7006c5","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PullGuard.Enable()","c":"d374298a2464","t":"06ab18371e0b","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PullGuard.HoldsPull(IBattleChara)","c":"542f1638b239","t":"e3123f7a9cf4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"PullGuard.NoteOwnAction(IAction)","c":"1cad188c21e3","t":"1d2d50060f79","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"PullGuard.NoteOwnAction(IAction)","c":"70ef33ead9fc","t":"b56b15f6e5d3","w":"session-1762","s":"2027-01-01T05:59Z","v":[]}
 {"k":"PullGuard.OnLogMessage(ILogMessage)","c":"9e2129196992","t":"b5e18941fefc","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PullGuard.OnTerritoryChanged(uint)","c":"61ee65e5efef","t":"9079b9942dc6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"PullGuard.OpenText","c":"11b0064f3f9d","t":"519e24354651","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
