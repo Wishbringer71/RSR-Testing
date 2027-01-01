@@ -25,7 +25,7 @@
 {"k":"DataCenter.AnnouncedHitKills(out bool)","c":"ba2d49300657","t":"9d07d2b699b6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AnnouncedShareOf(uint, IBattleChara, out float)","c":"aa837104b9ec","t":"1618d7f5b451","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AnswerWindowLeft(IBattleChara, bool)","c":"536b859153ea","t":"7b88d0e3aadc","w":"session-1787","s":"2027-01-01T08:13Z","v":[]}
-{"k":"DataCenter.AnyEnemyAttacks(ulong)","c":"a277439d0285","t":"39020e77a2b2","w":"session-1717","s":"2027-01-01T00:39Z","v":[]}
+{"k":"DataCenter.AnyEnemyAttacks(ulong)","c":"3f1ed8372470","t":"7efe12fee2ce","w":"session-1826","s":"2027-01-01T10:35Z","v":[]}
 {"k":"DataCenter.AnyEnemyFightsParty()","c":"a1c1d03f76e7","t":"835d78ec03e6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AnyHostile(Func<IBattleChara, bool>)","c":"7af36dc79fe8","t":"ebec74272545","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AnyHostileCasting(Func<Action, bool>)","c":"84f12aabf355","s":"2026-12-31T18:00Z"}
@@ -139,7 +139,7 @@
 {"k":"DataCenter.DigitsAfter(string, string, out int)","c":"6c3f23d56bc7","t":"036452f4ec1c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.Emanation","c":"2ac95252d348","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.EmanationEX","c":"761b605bd147","s":"2026-12-31T18:00Z"}
-{"k":"DataCenter.EnemiesAttackAnotherTankOnly(ulong)","c":"092a17a01049","t":"ebc2cf408243","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.EnemiesAttackAnotherTankOnly(ulong)","c":"444c75e612d3","t":"ebc2cf408243","w":"session-1826","s":"2027-01-01T10:36Z","v":[]}
 {"k":"DataCenter.EngageSparesUnengaged","c":"c6b0b3587f81","t":"e0241468bfc7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.FanAngle(string)","c":"edc0bf81fdf1","t":"0642222b8272","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.FindAreaDefenseOpenFor()","c":"1c6546e8edf1","t":"2cd5deb104da","w":"session-1787","s":"2027-01-01T08:13Z","v":[]}
@@ -421,7 +421,7 @@
 {"k":"DataCenter.ReliedOnBefore(uint)","c":"3e8a1f197e91","t":"ee21101c8c53","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.RemoveCommandAction(uint)","c":"04a6981e89c1","t":"7c7164c98d43","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.RemovePlannedActions(IAction?)","c":"a5de75ad28c1","t":"ecc8b7de732d","w":"-","s":"2026-12-31T18:48Z","v":[]}
-{"k":"DataCenter.ResetAllRecords()","c":"49d326970041","x":"Clears the combat records and the lists of targets, hostiles, party and alliance. The list of enemies whose casts are read (AreaCasters) stays until the next target update.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.ResetAllRecords()","c":"df210b7e6e5e","x":"Clears the combat records and the lists of targets, hostiles, party and alliance. The list of enemies whose casts are read (AreaCasters) stays until the next target update.","w":"session-1826","s":"2027-01-01T10:36Z","v":[]}
 {"k":"DataCenter.ResetBmrData()","c":"123ab1d411b3","x":"Sets everything read from BossModReborn back to \"nothing known\": no module, times at float.MaxValue, position and dash safety null, the lists of hits, enemy ranks and forbidden directions empty. The planned actions of its cooldown planner stay.","w":"session-1727","s":"2027-01-01T01:50Z","v":[]}
 {"k":"DataCenter.ResetBmrPlanData()","c":"6d6c635d6e5c","t":"2a258d090608","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.ResetCombatRecords()","c":"a252ddba1646","x":"Clears everything recorded during a fight: last actions, health and damage records, projected heals, markers, tankbuster targets, holds and the caches built on them. The time of the last action is set to now, and unread deaths are learned first.","w":"session-1727","s":"2027-01-01T01:50Z","v":[]}

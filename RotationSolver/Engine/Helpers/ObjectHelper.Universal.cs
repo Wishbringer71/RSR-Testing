@@ -265,7 +265,7 @@ public static partial class ObjectHelper
 	internal static int EnemiesOn(this IBattleChara battleChara)
 	{
 		var count = 0;
-		foreach (var enemy in DataCenter.AllHostileTargets)
+		foreach (var enemy in DataCenter.LivingEnemies)
 		{
 			if (enemy.TargetObjectId == battleChara.GameObjectId && enemy.GameObjectId != battleChara.GameObjectId)
 			{

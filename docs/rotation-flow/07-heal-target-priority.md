@@ -1085,7 +1085,15 @@ der Gegner). Klasse 1 steht davor, ebenso der Selbst-Kurzschluss, außer gegen e
 Verletzte: Nach Punkten gereiht gewann sonst ein Unverletzter mit kleinem Pool, und niemand wurde geheilt (A210).
 
 **Die Aggro.** `DataCenter.TargetedPartyMembers` wird in `TargetUpdater.UpdateLists` einmal je Bild aus den
-`TargetObjectId` der Gegner gefüllt, dazu aus dem Ziel ihres laufenden Wirkens (`CastTargetObjectId`). Gelesen wird sie von `DangerClassTarget` (Klasse 2 der Zielwahl) und von der Wahl
+`TargetObjectId` der Gegner gefüllt, dazu aus dem Ziel ihres laufenden Wirkens (`CastTargetObjectId`). Es zählt jeder
+lebende Gegner innerhalb von 48 y (`DataCenter.LivingEnemies`), auch einer, den RSR nicht angreift (A1826): ein unverwundbarer, einer mit Stacheln,
+einer, den eine Tötungsregel zurückhält, und im PvE einer außer Sicht des Spielers. Ob RSR ihn angreifen darf,
+sagt nichts darüber, ob er zuschlägt: In 43 ACT-Mitschnitten trafen Gegner unter einem Status der Unverwundbarkeit Spieler mit
+12 Autoangriffen und 56 Aktionen (Ifrit, Schildritter, Irminsul, Sahagin-Ebenbild). Ohne sie galt ein Tank bei 10 %, den ein
+unverwundbarer Boss schlägt, als unbeschossen, und Benediction wartete auf einen Treffer mit bekannter Größe. Es zählt nicht,
+wer in einem Tiefen Gewölbe schläft, solange er nicht bekämpft wird, und in PvP nur, wer den Spieler sehen kann: Dort trifft
+keiner durch eine Wand. „Greift ihn jemand an?“ beantworten `AnyEnemyAttacks` und `EnemiesOn`; die Kardia, die Abwehr des zweiten
+Tanks und Living Dead lesen dieselbe Liste. Gelesen wird sie von `DangerClassTarget` (Klasse 2 der Zielwahl) und von der Wahl
 des **Mittels**: Ein angegriffenes Mitglied hat für die Vollheilung ungemessene Autoangriffe vor sich
 („Der letzte Ausweg“), und es wird nicht dem HoT überlassen („Ohne Gefahr trägt der HoT“).
 
@@ -1105,7 +1113,7 @@ des **Mittels**: Ein angegriffenes Mitglied hat für die Vollheilung ungemessene
   wartet der Tank einen GCD länger auf seine Heilung; fällt er dabei in die kritische Klasse, geht er vor.
 
 **Kosten der Erhebung, gemessen am Ort:** Die Aggro braucht keinen Vergleich je Mitglied. In
-`TargetUpdater.UpdateLists`, wo `AllHostileTargets` ohnehin einmal je Bild aufgebaut wird, sammelt
+`TargetUpdater.UpdateLists`, wo die Gegnerlisten ohnehin einmal je Bild aufgebaut werden, sammelt
 ein Durchlauf über die Gegner deren `TargetObjectId` in ein Set — danach ist „wird angegriffen" eine
 Nachschlageoperation. Der Aufwand wächst mit der Zahl der Gegner, nicht mit ihrem Produkt.
 

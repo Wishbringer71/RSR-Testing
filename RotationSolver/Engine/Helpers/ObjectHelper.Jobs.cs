@@ -52,9 +52,9 @@ public static partial class ObjectHelper
 
 			var tank = member.IsJobCategory(JobRole.Tank);
 			double rate = 0, hp = 0;
-			foreach (var enemy in DataCenter.AllHostileTargets)
+			foreach (var enemy in DataCenter.LivingEnemies)
 			{
-				if (enemy != null && enemy.TargetObjectId == member.GameObjectId && (tank || !enemy.IsCasting))
+				if (enemy.TargetObjectId == member.GameObjectId && (tank || !enemy.IsCasting))
 				{
 					rate += EnemyDanger.Rate(enemy, out _, out _);
 					hp += enemy.MaxHp;

@@ -1320,10 +1320,17 @@ internal static partial class DataCenter
 		return AnyLiving(JobRole.Healer, excludeSelf);
 	}
 
-	/// <summary>Whether an enemy in combat has the object <paramref name="id"/> for its target.</summary>
+	/// <summary>
+	/// Every living enemy within 48 yalms, whether or not RSR may attack it: <see cref="AllHostileTargets"/> and the
+	/// invulnerable, spiked and held-back ones, and out of PvP those out of sight. Read by whoever asks who is attacked, never
+	/// for a target. Without the sleepers of a deep dungeon, who strike nobody (concept 07, "Die Aggro", A1826).
+	/// </summary>
+	internal static List<IBattleChara> LivingEnemies { get; } = [];
+
+	/// <summary>Whether a living enemy has the object <paramref name="id"/> for its target, one RSR may not attack included.</summary>
 	internal static bool AnyEnemyAttacks(ulong id)
 	{
-		foreach (var hostile in AllHostileTargets)
+		foreach (var hostile in LivingEnemies)
 		{
 			if (hostile.TargetObjectId == id)
 			{

@@ -637,9 +637,9 @@ internal static partial class TankSwapWatch
 				}
 
 				var load = 0;
-				foreach (var hostile in DataCenter.AllHostileTargets)
+				foreach (var hostile in DataCenter.LivingEnemies)
 				{
-					if (hostile != null && hostile.TargetObjectId == member.GameObjectId)
+					if (hostile.TargetObjectId == member.GameObjectId)
 					{
 						load++;
 					}
@@ -771,7 +771,7 @@ internal static partial class TankSwapWatch
 
 		// A request lasts while an enemy still attacks him; once it moved - to the player or anyone - it is done.
 		if (_shirkFrom != 0 && (Svc.Objects.SearchById(_shirkFrom) is not IBattleChara shirker || shirker.IsDead
-			|| !AnyAttacking(shirker)))
+			|| !DataCenter.AnyEnemyAttacks(shirker.GameObjectId)))
 		{
 			_shirkFrom = 0;
 		}
@@ -899,20 +899,6 @@ internal static partial class TankSwapWatch
 
 		several = count > 1;
 		return count == 1 ? only : null;
-	}
-
-	/// <summary>True when a living enemy of the hostile list currently targets this character.</summary>
-	internal static bool AnyAttacking(IBattleChara holder)
-	{
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			if (hostile != null && !hostile.IsDead && hostile.TargetObjectId == holder.GameObjectId)
-			{
-				return true;
-			}
-		}
-
-		return false;
 	}
 
 	// The hardest tankbuster measured of this enemy, on this target: BossModReborn announces a time, not an action (concept 09,

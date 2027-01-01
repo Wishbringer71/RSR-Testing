@@ -25,6 +25,7 @@ internal static class StaleFigures
 		Prune(DataCenter.UntouchableHostiles);
 		Prune(DataCenter.CounteringHostiles);
 		Prune(DataCenter.AllHostileTargets);
+		Prune(DataCenter.LivingEnemies);
 		Prune(DataCenter.AreaCasters);
 		Prune(DataCenter.InterruptCandidates);
 		Prune(DataCenter.ProvokeCandidates);

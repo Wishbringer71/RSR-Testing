@@ -75,6 +75,7 @@ internal static partial class TargetUpdater
 			DataCenter.PartyMembers.Clear();
 			DataCenter.AllianceMembers.Clear();
 			DataCenter.AllHostileTargets.Clear();
+			DataCenter.LivingEnemies.Clear();
 			DataCenter.SpikedHostiles = [];
 			DataCenter.InvincibleHostiles = [];
 			DataCenter.UntouchableHostiles = [];
@@ -193,6 +194,9 @@ internal static partial class TargetUpdater
 		List<IBattleChara> partyMembers = new(capacity: allTargets.Count);
 		List<IBattleChara> allianceMembers = new(capacity: allTargets.Count);
 		List<IBattleChara> hostileTargets = new(capacity: allTargets.Count);
+		// Refilled, not made anew each frame (concept 24, "Speicher").
+		var livingEnemies = DataCenter.LivingEnemies;
+		livingEnemies.Clear();
 		List<IBattleChara> spikedHostiles = [];
 		List<IBattleChara> invincibleHostiles = [];
 		List<IBattleChara> restingHostiles = [];
@@ -229,7 +233,20 @@ internal static partial class TargetUpdater
 						continue;
 					}
 
-					if (member.DistanceToPlayer() < 48 && member.CanSeeFrom(playerEye.Value))
+					if (member.DistanceToPlayer() >= 48)
+					{
+						continue;
+					}
+
+					// Whoever strikes the party counts as striking it, attackable or not (concept 07, "Die Aggro", A1826). In
+					// PvP nobody hits through a wall.
+					var seen = member.CanSeeFrom(playerEye.Value);
+					if (!member.IsDead && (seen || !DataCenter.IsPvP) && !DeepDungeonCrowd.IsHeldAsleep(member))
+					{
+						livingEnemies.Add(member);
+					}
+
+					if (seen)
 					{
 						// Concept 03, "Gegner, die keine Fläche treffen darf" (A572): what no attack may hit, area ones
 						// included - whether or not it is a target.
@@ -331,7 +348,7 @@ internal static partial class TargetUpdater
 		Approach.Update(hostileTargets);
 
 		// Which party members an enemy is pointing at, collected once here rather than asked per
-		// member later. The hostile list is built in this loop anyway and each enemy names its
+		// member later. The list of living enemies is built in this loop anyway and each enemy names its
 		// target outright, so the cost is one pass over the enemies and the answer becomes a lookup.
 		// Asking it the other way round - "is any enemy aiming at this member" - would walk every
 		// enemy for every member.
@@ -354,14 +371,8 @@ internal static partial class TargetUpdater
 		}
 
 		HashSet<ulong> targeted = new(capacity: partyIds.Count);
-		for (var i = 0; i < hostileTargets.Count; i++)
+		foreach (var hostile in livingEnemies)
 		{
-			var hostile = hostileTargets[i];
-			if (hostile == null)
-			{
-				continue;
-			}
-
 			if (partyIds.Contains(hostile.TargetObjectId))
 			{
 				_ = targeted.Add(hostile.TargetObjectId);

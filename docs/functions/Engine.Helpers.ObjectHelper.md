@@ -41,7 +41,7 @@ Get the information from object. (1× bestätigt)
 | DotTicksBetween(IBattleChara, float, float) | DoT ticks on the target between two times in seconds from now. Exact once one of its ticks has been seen, otherwise one per 3 seconds on average. | 1× bestätigt |
 | DutyRestrictsResurrection | Whether the player carries a status by which only the duty's own raises bring anyone back here (A616). | 1× bestätigt |
 | EdgeDistance(IBattleChara, IBattleChara) | Hitbox-to-hitbox distance of two figures on the ground plane, as the game measures action range: tank protection (who stands in reach of an attacker) and the Beastmaster's enmity rules in the Crucible (concept 21, K9). | 1× bestätigt |
-| EnemiesOn(IBattleChara) | How many enemies have battleChara as their target, itself left out. | 1× bestätigt |
+| EnemiesOn(IBattleChara) | How many enemies have battleChara as their target, itself left out. | beschrieben |
 | FallsToReportedHit(IBattleChara) | Whether the damage reported on this member reaches the health. | beschrieben |
 | FateId(IBattleChara) | Returns the id of the FATE the character belongs to; 0 for none or an invalid object. | beschrieben |
 | FightsYourSide(IBattleChara) | Whether an enemy attacks you, your party or what you command - not one another player fights beside you in the open world. | 1× bestätigt |

@@ -246,7 +246,7 @@ public static partial class StatusHelper
 	private static bool DeathStillLikely(IBattleChara bearer, float healthRatio)
 	{
 		return Service.Config != null && healthRatio <= Service.Config.HealthForDyingTanks
-			&& (TankSwapWatch.AnyAttacking(bearer) || DataCenter.IsHostileCastingAOE
+			&& (DataCenter.AnyEnemyAttacks(bearer.GameObjectId) || DataCenter.IsHostileCastingAOE
 				|| DataCenter.BMRNextRaidwideIn <= bearer.StatusTime(false, DeathTriggeredStatus));
 	}
 

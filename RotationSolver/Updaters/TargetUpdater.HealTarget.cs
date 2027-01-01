@@ -47,7 +47,7 @@ internal static partial class TargetUpdater
 		{
 			bool kills = false, turnsWorse = false, holds = false, isListed = false, any = false;
 			var killsIn = float.MaxValue;
-			var attackedTank = person.IsJobCategory(JobRole.Tank) && TankSwapWatch.AnyAttacking(person);
+			var attackedTank = person.IsJobCategory(JobRole.Tank) && DataCenter.AnyEnemyAttacks(person.GameObjectId);
 			foreach (ref readonly var status in person.GetStatuses())
 			{
 				if (!StatusHelper.CanDispel(status, minRemaining))

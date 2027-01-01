@@ -5688,7 +5688,7 @@
   },
   {
    "file": "RotationSolver/Updaters/TargetUpdater.cs",
-   "code": "if (member.DistanceToPlayer() < 48 && member.CanSeeFrom(playerEye.Value))",
+   "code": "if (member.DistanceToPlayer() >= 48)",
    "values": [
     "48"
    ],

@@ -324,10 +324,9 @@ internal static partial class DataCenter
 	private static bool EnemiesAttackAnotherTankOnly(ulong playerId)
 	{
 		var attacked = false;
-		var hostiles = AllHostileTargets;
-		for (var i = 0; hostiles != null && i < hostiles.Count; i++)
+		foreach (var enemy in LivingEnemies)
 		{
-			if (hostiles[i] is not { IsDead: false } enemy || enemy.TargetObjectId == 0)
+			if (enemy.TargetObjectId == 0)
 			{
 				continue;
 			}

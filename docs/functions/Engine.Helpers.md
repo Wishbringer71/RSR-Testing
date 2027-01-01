@@ -1465,7 +1465,7 @@ The most HP one enemy took within one GCD - the shortest heal lead - from the pl
 | Clear() | Forgets the enemies of this fight; the kinds stay for the area. | 1× bestätigt |
 | HitsPlayerWithMagic(IBattleChara) | Whether enemy's kind has hit the player with magic in this area. | **verlässlich** |
 | Record(bool, ulong, uint, bool) | An enemy's hit on the player ( onPlayer) or on one of his own objects, for amount HP, magic when the packet marks it as magic. Effect handler. | 1× bestätigt |
-| Sum(bool, ulong, ulong) | The sum of Worst over the hostile targets attacking holder or alsoAttacking (zero for none): what the player ( onPlayer) or his own object loses in a lead when their hits land together. | 1× bestätigt |
+| Sum(bool, ulong, ulong) | The sum of Worst over the living enemies attacking holder or alsoAttacking (zero for none): what the player ( onPlayer) or his own object loses in a lead when their hits land together. | beschrieben |
 | Worst(bool, IBattleChara) | The most enemy or an enemy of its kind in this area took within one GCD from the player ( onPlayer) or from his own objects; zero while neither has hit them. | 1× bestätigt |
 
 ## HitBurst.Source
@@ -2595,7 +2595,6 @@ What the fight shows about a tank swap after a tankbuster on the player: whether
 |---|---|---|
 | AddAbsorbedToLeastShare(uint, float, float) | Adds what a barrier took of the last hit of actionId, known only after its report. A part that belongs to an earlier hit of a series is left out: the least stays too low, and the barrier stays with the plan. | 1× bestätigt |
 | AnnouncedTankbusterOn(IBattleChara) | Seconds until the tankbuster BossModReborn announces next for him; float.MaxValue without one. One on a damage dealer or another tank puts nobody else in danger (concept 09, A1785). | beschrieben |
-| AnyAttacking(IBattleChara) | True when a living enemy of the hostile list currently targets this character. | beschrieben |
 | AttackerOf(IBattleChara, IBattleChara, out bool) | The enemy attacking the holder: the player's own target when it is one of them, otherwise the only one. Several without the player's target among them leave it open - BossModReborn names no caster for its announcement. | **verlässlich** |
 | DangerAt(IBattleChara, IBattleChara?, float) | Why the holder is in danger at the announced tankbuster, or empty. | 1× bestätigt |
 | DangerOf(IBattleChara) | Returns why the player is in danger after a tankbuster - a vulnerability it left is still on him, or a repeat would kill him at his present HP and barrier - or an empty text when he is not. Needs a recorded tankbuster. | beschrieben |

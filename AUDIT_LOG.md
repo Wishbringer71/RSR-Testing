@@ -46951,6 +46951,19 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Bilanz:* Besser: ein Toter steht auf, statt liegen zu bleiben. Schlechter: ein GCD Schaden je Wiederbelebung, im Fenster der Mondflöte der teuerste; Sicherheit geht vor.
 - *Prüfgrad:* Code, Spielblatt, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Der Blaumagier ist bislang nicht gespielt; ein ACT-Mitschnitt zeigte es an Aktion 18317 des Blaumagiers nach einem Tod in der Gruppe.
 
+### A1826 · Wer angegriffen wird, hängt nicht daran, wen RSR angreifen darf (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15 (F15/F5), dieselbe Klasse wie A566 (Zauber) und A1335 (Spott bei Stacheln), hier für die Aggro.
+- *Defekt:* „Ein Gegner hat dieses Mitglied im Ziel“ wurde aus der Liste der angreifbaren Gegner gelesen. Unverwundbare, Gegner mit Stacheln, zurückgehaltene und solche außer Sicht des Spielers fehlten darin.
+- *Wirkung im Kampf:* Schlägt ein unverwundbarer Boss den Tank bei 10 %, galt der Tank als unbeschossen: Der letzte Ausweg (Benediction und gleichartige) blieb ohne angekündigten Treffer gesperrt, der Angriffszauber brach für die Notfallheilung nicht ab, der Tank stand nicht in Klasse 2 der Zielwahl, die Kardia nannte niemanden, und Living Dead wurde zu früh weggeheilt. Im Rudel zählte der zweite Tank einen unverwundbaren Gegner auf sich nicht.
+- *Messung:* 43 ACT-Mitschnitte; Gegner unter einem Status der Unverwundbarkeit (Blatt Status: Symbol oder Wirktext, dazu die eingebaute Liste) trafen Spieler mit 12 Autoangriffen und 56 Aktionen. Der Fall ist selten und echt.
+- *Optionen:* (0) nichts; (1) jede Lesestelle zusätzlich über `InvincibleHostiles` und `SpikedHostiles` laufen lassen – acht Stellen, zurückgehaltene und unsichtbare fehlen weiter; (2) eine Liste aller lebenden Gegner innerhalb von 48 y (`DataCenter.LivingEnemies`), aus der die Aggro und jede Frage danach liest. Gewählt (2).
+- *Zusammengelegt:* `TankSwapWatch.AnyAttacking` war dieselbe Frage wie `DataCenter.AnyEnemyAttacks` und entfällt; `EnemiesOn`, `MemberHoldingAggro`, `EnemiesAttackAnotherTankOnly`, `HitBurst.Sum` und die Last beim Abgeben der Aggro lesen die neue Liste.
+- *Unverändert:* die Wahl des Ziels und jede Zählung für Angriffe (`AllHostileTargets`), `AttackerOf` beim Abtausch (ein Unverwundbarer ist dort kein Ziel des Spotts) und `BossInCombat` (Gegenstände gegen einen angreifbaren Boss).
+- *Falsifikation:* (1) kein Defekt – ein angekündigter Treffer oder fallender Verlauf gab die Notheilung frei; offen blieb die Lage, in der HoTs die Schläge gerade aufwiegen; (2) Option falsch – ein Schläfer im Tiefen Gewölbe hat ein Ziel und schlägt nicht, und in PvP trifft niemand durch eine Wand: beide zählen nicht; (3) nichts ändert sich – ohne solche Gegner bleibt die Liste gleich.
+- *Preis:* Ein Gegner, der ein Mitglied im Ziel hat und wegen einer Phase nicht zuschlägt, gibt die Vollheilung früher frei, als nötig wäre.
+- *Prüfgrad:* Code, Mitschnitte, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt den Status des Angreifers nicht; im Mitschnitt zeigt es eine Vollheilung auf einen Tank, den ein Gegner unter Unverwundbarkeit schlägt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -496,6 +496,7 @@ internal static partial class DataCenter
 	{
 		ResetCombatRecords();
 		AllHostileTargets.Clear();
+		LivingEnemies.Clear();
 		AllHostileTargetIds.Clear();
 		AllianceMembers.Clear();
 		PartyMembers.Clear();

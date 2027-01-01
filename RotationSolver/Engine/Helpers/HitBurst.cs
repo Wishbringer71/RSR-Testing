@@ -100,14 +100,14 @@ internal static class HitBurst
 	}
 
 	/// <summary>
-	/// The sum of <see cref="Worst"/> over the hostile targets attacking <paramref name="holder"/> or
+	/// The sum of <see cref="Worst"/> over the living enemies attacking <paramref name="holder"/> or
 	/// <paramref name="alsoAttacking"/> (zero for none): what the player (<paramref name="onPlayer"/>) or his own object
 	/// loses in a lead when their hits land together.
 	/// </summary>
 	internal static uint Sum(bool onPlayer, ulong holder, ulong alsoAttacking = 0)
 	{
 		var sum = 0u;
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			var target = hostile.TargetObjectId;
 			if (target != 0 && (target == holder || target == alsoAttacking))

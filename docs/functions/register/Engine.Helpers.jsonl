@@ -1035,7 +1035,7 @@
 {"k":"HitBurst.HitsPlayerWithMagic(IBattleChara)","c":"b65f6e84fb4e","t":"d1f981991fff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"HitBurst.Record(bool, ulong, uint, bool)","c":"8b1319ad172e","t":"dc58f1c28a6c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HitBurst.Source","c":"98b71dc96fb3","t":"dafa88d1879b","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"HitBurst.Sum(bool, ulong, ulong)","c":"e532238ec6c5","t":"2100459d7daa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"HitBurst.Sum(bool, ulong, ulong)","c":"01720d15c0c8","t":"ce820a5e537e","w":"session-1826","s":"2027-01-01T10:35Z","v":[]}
 {"k":"HitBurst.Worst(bool, IBattleChara)","c":"ac6e7dbd4860","t":"5a04ba98d4c2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HitSeries","c":"bfe4d9bd7b7f","t":"ec67c4bfe1d8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HitSeries.ActionName(uint)","c":"4cffce1efa6c","s":"2026-12-31T18:00Z"}
@@ -1301,7 +1301,7 @@
 {"k":"ObjectHelper.DotTicksBetween(IBattleChara, float, float)","c":"c7e0ef719bc6","t":"c051c4232b7a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.DutyRestrictsResurrection","c":"5043d57b40f9","t":"844a278d1255","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.EdgeDistance(IBattleChara, IBattleChara)","c":"5753167bcb39","t":"122d4c8b6338","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ObjectHelper.EnemiesOn(IBattleChara)","c":"c3bbde609074","t":"694395e6b6a0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ObjectHelper.EnemiesOn(IBattleChara)","c":"f5cf4e55c45a","t":"694395e6b6a0","w":"session-1826","s":"2027-01-01T10:36Z","v":[]}
 {"k":"ObjectHelper.FallsToReportedHit(IBattleChara)","c":"a4f9d07f16b7","t":"9334988d6b1a","w":"session-1776","s":"2027-01-01T07:39Z","v":[]}
 {"k":"ObjectHelper.FateId(IBattleChara)","c":"f5da5d4af5d4","x":"Returns the id of the FATE the character belongs to; 0 for none or an invalid object.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ObjectHelper.FightsYourSide(IBattleChara)","c":"6ecaf3038c72","t":"9d546086110c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1424,7 +1424,7 @@
 {"k":"ObjectHelper.LivingDeadIsNoProtection(IBattleChara)","c":"ab13a32183a8","t":"d8294677c32c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.LosCacheEntry","c":"6d5855c7dc0f","x":"One remembered line-of-sight answer: the positions of player and target it holds for, when it expires (milliseconds, TickCount64) and whether the target was visible.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ObjectHelper.MaybeResetLosCache()","c":"4c8d450c7ee6","x":"Empties all line-of-sight caches, the ray's and the game's answers, while the player changes areas or once the ray's cache has grown too large.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"ObjectHelper.MemberHoldingAggro()","c":"b85e4fa6b8b4","t":"012d9ffd3d13","w":"reader-06-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"ObjectHelper.MemberHoldingAggro()","c":"99bf74aa8f98","t":"012d9ffd3d13","w":"session-1826","s":"2027-01-01T10:36Z","v":[]}
 {"k":"ObjectHelper.MustNotBeHit(IBattleChara, ICollection<long>)","c":"6ad9e0e83cbb","t":"5ea24e1bd765","w":"session-1705","s":"2026-12-31T21:01Z","v":[]}
 {"k":"ObjectHelper.OnlyDutyRaisesReach(IBattleChara)","c":"3ac0551f5e55","t":"68bd5dac0de9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.OwnEnmity(IBattleChara)","c":"26392b52acea","t":"2625a81c5b83","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1662,7 +1662,7 @@
 {"k":"SplatoonProjection.Silence(IBattleChara, uint, uint)","c":"bbd6fd4bf55c","t":"35baeb559de9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SplatoonProjection.TraceUnreadable(string)","c":"8ac66bb90d1c","t":"f69f3988ab8f","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"StaleFigures","c":"8d5344b8805d","t":"246c61fb9384","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"StaleFigures.Prune()","c":"f904fd2bf78b","t":"fd1a80b970ef","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"StaleFigures.Prune()","c":"f18ad59d068e","t":"fd1a80b970ef","w":"session-1826","s":"2027-01-01T10:36Z","v":[]}
 {"k":"StaleFigures.Prune(List<IBattleChara>?)","c":"187ff3a01708","s":"2026-12-31T18:00Z"}
 {"k":"StatusCountdown","c":"f80aec44cbe2","t":"25a0ed09b63c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusCountdown.Follow()","c":"229dc2c8626e","t":"9613e29bf420","w":"session-1733","s":"2027-01-01T02:20Z","v":[]}
@@ -1686,7 +1686,7 @@
 {"k":"StatusHelper.ContainsId(uint, ReadOnlySpan<StatusID>)","c":"a41872192987","x":"True when the id is one of the statuses given.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"StatusHelper.CounteredAttacks(uint)","c":"496fb3a2171e","t":"1d068ab7c6ef","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.CountersFromBehindOnly(uint)","c":"8cf14b18b882","t":"21ca3e8be1d8","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
-{"k":"StatusHelper.DeathStillLikely(IBattleChara, float)","c":"777d14f75008","t":"326588bc7699","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"StatusHelper.DeathStillLikely(IBattleChara, float)","c":"e10571252af1","t":"326588bc7699","w":"session-1826","s":"2027-01-01T10:36Z","v":[]}
 {"k":"StatusHelper.DiesToAnyHit(uint)","c":"e3789cae9f92","t":"358dedc651f7","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.DoomNeedHealing(IBattleChara)","c":"a17bb62d537a","t":"62b9a0835bbd","x":"True when the target, looked up anew in the object table, carries a status only full healing ends: a Doom of DoomHealStatus, or any status whose text says it ends once fully healed (Gradual Petrification, Accretion, True Walking Dead). False when it is gone.","why":"'because of Doomed To Heal status' - also true for every status that ends at full HP, not a Doom alone: StatusHelper.cs:140, StatusHelper.HealTarget.cs:354-355","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"StatusHelper.EndsInDeath(StatusID)","c":"5f5671d63fed","t":"2a5b3d5866d7","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
@@ -1825,7 +1825,6 @@
 {"k":"TankSwapWatch","c":"20adc7073db9","t":"df9e475dbaa8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankSwapWatch.AddAbsorbedToLeastShare(uint, float, float)","c":"fcbab682fb4d","t":"b63c18cc3e77","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankSwapWatch.AnnouncedTankbusterOn(IBattleChara)","c":"fa68d126e742","t":"9f6a38a7434f","w":"session-1785","s":"2027-01-01T08:06Z","v":[]}
-{"k":"TankSwapWatch.AnyAttacking(IBattleChara)","c":"8b79c271f14f","t":"b3ce535fd064","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TankSwapWatch.AttackerOf(IBattleChara, IBattleChara, out bool)","c":"5d44d1d80e0c","t":"7a439aa00605","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"TankSwapWatch.Buster","c":"a0337148dddc","t":"234cd32c71dd","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TankSwapWatch.DangerAt(IBattleChara, IBattleChara?, float)","c":"54bfcea0aa88","t":"df7f14274344","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1860,9 +1859,9 @@
 {"k":"TankSwapWatch.TimeToTakeOver(uint, float)","c":"0772dc8358c2","t":"d000dc908ecf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankSwapWatch.TraceHeld(string)","c":"24a3b49691a5","t":"32f72c11e1fa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankSwapWatch.TraceReclaimHeld(string)","c":"a669724a26e9","t":"d0707c10fb7b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TankSwapWatch.Update()","c":"3fc960ffb1a1","t":"74c46262955a","w":"session-1785","s":"2027-01-01T08:06Z","v":[]}
+{"k":"TankSwapWatch.Update()","c":"22c9ac8d5c4c","t":"74c46262955a","w":"session-1826","s":"2027-01-01T10:36Z","v":[]}
 {"k":"TankSwapWatch.UpdateReclaim(IBattleChara)","c":"ea4878f02b47","t":"06fc7b7b031a","w":"session-1785","s":"2027-01-01T08:06Z","v":[]}
-{"k":"TankSwapWatch.UpdateTakeOver(IBattleChara)","c":"21f444a0b812","t":"5b8b431ce865","w":"session-1785","s":"2027-01-01T08:06Z","v":[]}
+{"k":"TankSwapWatch.UpdateTakeOver(IBattleChara)","c":"232b508e05a3","t":"5b8b431ce865","w":"session-1826","s":"2027-01-01T10:36Z","v":[]}
 {"k":"TankbusterForecast","c":"5683a17e51a2","t":"3de44ae486b0","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"TankbusterForecast.AddLearnedCast(IBattleChara, float, float)","c":"86306829ba38","t":"9babcfcdc49e","w":"session-1726","s":"2027-01-01T01:39Z","v":[]}
 {"k":"TankbusterForecast.AimedAtOtherMember(ulong, ulong)","c":"dc218dfb127e","t":"792e5476bdec","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
