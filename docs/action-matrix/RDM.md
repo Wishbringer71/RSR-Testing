@@ -179,6 +179,7 @@ direkt: 45 · nur gelesen: 5 · über andere Aktion: 2
 | Jolt | Regel sperrt vorher | Riposte |
 | Jolt | Regel sperrt vorher | Scorch |
 | Jolt | Regel prüft | Vercure |
+| Jolt | Regel prüft | Verraise |
 | Jolt | Regel sperrt vorher | Zwerchhau |
 | Manafication | Regel prüft | Embolden |
 | Prefulgence | StatusNeed PrefulgenceReady | Status PrefulgenceReady |
@@ -218,6 +219,7 @@ direkt: 45 · nur gelesen: 5 · über andere Aktion: 2
 | Vercure | Regel sperrt vorher | Resolution |
 | Vercure | Regel sperrt vorher | Riposte |
 | Vercure | Regel sperrt vorher | Scorch |
+| Vercure | Regel prüft | Verraise |
 | Vercure | Regel sperrt vorher | Zwerchhau |
 | Verfire | Regel prüft | Verstone |
 | Verfire | StatusNeed VerfireReady | Verthunder III |
