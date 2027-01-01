@@ -37,15 +37,15 @@
  {
   "id": "area-heal-stopped-by-others",
   "archive": "A1730",
-  "kind": "present",
-  "situation": "Stop GCD heals once the target is above the threshold (Experimental) on, a healer with a co-healer, an area heal cast while the other heals the party first",
+  "kind": "each",
+  "situation": "area heal stopped: ",
   "match": "area heal stopped: others healed the \\d+ member"
  },
  {
   "id": "detonator-before-wildfire-target-dies",
   "archive": "A1736",
-  "kind": "present",
-  "situation": "a Machinist on the Reborn rotation whose Wildfire target dies before Wildfire ends",
+  "kind": "each",
+  "situation": "machinist: Detonator with ",
   "match": "machinist: Detonator with [1-6] stacks on .* forecast to die in \\d+[.,]\\d s"
  },
  {
@@ -61,5 +61,12 @@
   "kind": "present",
   "situation": "beastmaster familiar catalog",
   "match": "Release of .+ before the TP: (it stops your attackers|you are in danger)"
+ },
+ {
+  "id": "beastmaster-frozen-trick",
+  "archive": "A1748",
+  "kind": "each",
+  "situation": "freezing Trick of ",
+  "match": "freezing Trick of .+ goes first: enemies in Deep Freeze take more from it"
  }
 ]

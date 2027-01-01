@@ -232,6 +232,13 @@ public sealed partial class BST_Reborn
 	}
 
 	// `waits`: no horn at all for now, unlike a false without it, which leaves the call to the configured order (A1536).
+	/// <summary>
+	/// Calls the horn the situation asks for: in danger one that heals or protects, then one whose Release stops a pack
+	/// coming at you, one that heals while you would fall first, one that hits the weakness of enemies that came; else
+	/// the familiar whose Trick brings least, so the best stays last - with the familiar TP for a Trick in the gauge
+	/// the one whose Trick brings most. `waits`: no horn at all for now, unlike a false without it, which leaves the
+	/// call to the configured order (A1536).
+	/// </summary>
 	private bool SituationalHorn(out IAction? act, out bool waits)
 	{
 		act = null;
@@ -280,10 +287,14 @@ public sealed partial class BST_Reborn
 		}
 		else
 		{
-			var bestValue = float.MaxValue;
-			var bestKept = HornKept.Healing;
 			var ready = 0;
 			var hasTrick = TrickPvE.Info.EnoughLevelAndQuest();
+
+			// A1748: with the TP for a Trick in the gauge, which all familiars share, the strongest Trick comes first - a short
+			// fight holds one Trick, and it belongs to the familiar out.
+			var strongestFirst = hasTrick && PetTPCount >= TrickTPNeed;
+			var bestValue = strongestFirst ? float.MinValue : float.MaxValue;
+			var bestKept = HornKept.Healing;
 
 			// K2 (A548): a familiar that hits only enemies still to come waits for them, while another horn is ready.
 			var anotherReady = false;
@@ -317,7 +328,7 @@ public sealed partial class BST_Reborn
 				// Before the player has Trick no familiar brings one: all alike, the configured order decides.
 				var value = hasTrick ? TrickValue(familiar, AttackTarget, EffectiveNature(horn) == OneWithNatureOrder.Tempered) : 0f;
 				var kept = KeptOn(horn);
-				if (value < bestValue || (value == bestValue && kept < bestKept))
+				if ((strongestFirst ? value > bestValue : value < bestValue) || (value == bestValue && kept < bestKept))
 				{
 					bestValue = value;
 					bestKept = kept;
@@ -325,7 +336,9 @@ public sealed partial class BST_Reborn
 				}
 			}
 
-			why = ready > 1 ? $"its Trick brings least here ({bestValue:F0}), the best stays last" : "the only horn ready";
+			why = ready <= 1 ? "the only horn ready"
+				: strongestFirst ? $"familiar TP {PetTPCount} are ready and its Trick brings most here ({bestValue:F0})"
+				: $"its Trick brings least here ({bestValue:F0}), the best stays last";
 		}
 
 		if (chosen is not { } call)

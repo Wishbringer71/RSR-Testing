@@ -16,6 +16,9 @@ public partial class BeastmasterRotation
 	private static readonly Regex StackRestore = new(@"increases (?:Familiar )?TP Gauge by (?<value>\d+)", RegexOptions.Compiled);
 	private static readonly Dictionary<(ActionID Action, int Level), (int Standard, int Each)> _restores = [];
 
+	// "Deals additional damage with a potency of 1,000 to targets suffering from Deep Freeze" (The Lion's Breath, 45009).
+	private static readonly Regex FrozenPotency = new(@"potency of (?<value>[\d,]+) to targets suffering from Deep Freeze", RegexOptions.Compiled);
+
 	/// <summary>
 	/// TP that <paramref name="action"/> (Rally or Rallying Cheer) gives with <paramref name="stacks"/> stacks, as its
 	/// effect text states it at the synced level; the upstream formula where the text gives no figure.

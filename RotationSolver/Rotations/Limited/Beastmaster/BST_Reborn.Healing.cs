@@ -186,13 +186,46 @@ public sealed partial class BST_Reborn
 			return false;
 		}
 
-		var kind = stops ? "stopping" : "healing";
+		return TrickFirst(stops ? "stopping" : "healing", "you need it", out act);
+	}
 
+	// B3 "Tiefkühlung hebt die Dressur der Chimäre" (A1748): the Trick of the familiar out adds potency on enemies in Deep
+	// Freeze, and one that fights within its reach of your target stands in it.
+	private bool FrozenTrickOwed
+	{
+		get
+		{
+			if (ActiveBattlehorn == 0 || !Presses(TrickPvE) || AttackTarget is not { } target
+				|| FamiliarOf(CurrentPet) is not { TrickFrozenPotency: > 0f } familiar)
+			{
+				return false;
+			}
+
+			foreach (var hostile in DataCenter.AllHostileTargets)
+			{
+				if (hostile is { IsDead: false } && hostile.InCombat() && IsDeepFrozen(hostile)
+					&& Vector3.Distance(hostile.Position, target.Position) - hostile.HitboxRadius <= familiar.TrickRadius)
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+	}
+
+	/// <summary>
+	/// Trick as soon as the familiar TP reach its cost, or Rallying Cheer when its TP are all that is missing; with a trace
+	/// line naming what the Trick brings and why it goes ahead of the plan.
+	/// </summary>
+	private bool TrickFirst(string kind, string why, out IAction? act)
+	{
+		act = null;
 		if (PetTPCount >= TrickTPNeed)
 		{
 			if (!IsLastAction(true, PartingBlowPvE) && TrickPvE.CanUse(out act, skipStatusNeed: true))
 			{
-				TraceHorn($"{kind} Trick of {CurrentPet} goes first: you need it, familiar TP {PetTPCount}");
+				TraceHorn($"{kind} Trick of {CurrentPet} goes first: {why}, familiar TP {PetTPCount}");
 				return true;
 			}
 

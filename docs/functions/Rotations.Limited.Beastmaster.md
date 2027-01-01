@@ -341,7 +341,7 @@ K7, "Ziel des Laufs" (concept 21, A804): what a Crucible run plays for - the tea
 
 ## FamiliarProfile
 
-What a familiar brings, read from the game's sheets at the player's synced level: its Trick (the instinctual skill Trick orders) and its Tempered Release, their shape and potency, and whether it heals or protects you (concept 01, "Begleiter nach Lage", A485). (**verlässlich**)
+What a familiar brings, read from the game's sheets at the player's synced level: its Trick (the instinctual skill Trick orders) and its Tempered Release, their shape and potency, what the Trick adds on an enemy in Deep Freeze, and whether it heals or protects you (concept 01, "Begleiter nach Lage", A485). (beschrieben)
 
 [BeastmasterFamiliars.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BeastmasterFamiliars.cs)
 

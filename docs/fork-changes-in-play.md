@@ -2376,7 +2376,9 @@ off.
 
 - **Beastmaster calls its familiars by the situation and by what you have.** Among the ready battlehorns the familiar
   whose Trick brings least against the enemies in combat around your target is called first, so an area familiar on a
-  pack keeps the long stint until a horn is back. When your health is falling below the line at which RSR heals you
+  pack keeps the long stint until a horn is back. With 100 familiar TP in the gauge at the call the strongest Trick
+  comes first, as a short fight holds only one. The Chimera stays while enemies stand in its Deep Freeze and its Trick,
+  which hits them harder, goes before the axes. When your health is falling below the line at which RSR heals you
   with abilities, a familiar that heals you (Digest, Blood Drain) or protects you (Tempered Release or Borrow) is
   called first, one that does neither leaves by Parting Blow for it, a healing one stays out while the danger lasts,
   and Scaleskin goes up when a magic hit reaches you or an enemy attacking you is known to hit with magic, as its

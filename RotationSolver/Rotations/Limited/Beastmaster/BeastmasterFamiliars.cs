@@ -5,9 +5,9 @@ using Lumina.Excel.Sheets;
 namespace RotationSolver.Rotations.Limited.Beastmaster;
 
 /// <summary>
-/// What a familiar brings, read from the game's sheets at the player's synced level: its Trick (the instinctual skill Trick
-/// orders) and its Tempered Release, their shape and potency, and whether it heals or protects you (concept 01, "Begleiter
-/// nach Lage", A485).
+/// What a familiar brings, read from the game's sheets at the player's synced level: its Trick (the instinctual skill
+/// Trick orders) and its Tempered Release, their shape and potency, what the Trick adds on an enemy in Deep Freeze, and
+/// whether it heals or protects you (concept 01, "Begleiter nach Lage", A485).
 /// </summary>
 /// <param name="Pet">The familiar, as the battlehorn slots hold it.</param>
 /// <param name="TrickId">The action its Trick executes.</param>
@@ -46,6 +46,10 @@ public sealed record FamiliarProfile(BeastmasterPet Pet, uint TrickId, uint Rele
 	/// <summary>The Trick lays Nightmare on the target and the enemies around it, which stops them and does not end with a hit
 	/// (concept 01, C1, A1258).</summary>
 	internal bool TrickStops { get; init; }
+
+	/// <summary>The potency the Trick adds on a target in Deep Freeze (The Lion's Breath, 1,000); 0 when its text states none
+	/// (concept 01, B3, A1748).</summary>
+	internal float TrickFrozenPotency { get; init; }
 }
 
 public partial class BeastmasterRotation
@@ -212,7 +216,8 @@ public partial class BeastmasterRotation
 	/// <summary>
 	/// Returns what profile's Trick brings around target: its potency times the enemies it reaches (one, or every
 	/// hostile in combat within its radius of the target, cones and lines too); in the Crucible each hit on a weakness
-	/// counts with the weakness bonus. Without a target the potency alone, 1 where none is stated.
+	/// counts with the weakness bonus, and an enemy in Deep Freeze with what the Trick adds on it. Without a target the
+	/// potency alone, 1 where none is stated.
 	/// </summary>
 	public static float TrickValue(FamiliarProfile profile, IBattleChara? target, bool release = true)
 	{
@@ -243,11 +248,17 @@ public partial class BeastmasterRotation
 			if (hostile != null && !hostile.IsDead && (hostile.GameObjectId == target.GameObjectId || hostile.InCombat())
 				&& Vector3.Distance(hostile.Position, target.Position) - hostile.HitboxRadius <= profile.TrickRadius)
 			{
-				hits += Hit(hostile);
+				hits += Hit(hostile) * (potency + (profile.TrickFrozenPotency > 0f && IsDeepFrozen(hostile) ? profile.TrickFrozenPotency : 0f));
 			}
 		}
 
-		return potency * Math.Max(1f, hits);
+		return Math.Max(potency, hits);
+	}
+
+	/// <summary>Whether <paramref name="enemy"/> still stands in Deep Freeze after the next GCD (A1748).</summary>
+	internal static bool IsDeepFrozen(IBattleChara enemy)
+	{
+		return enemy.StatusTime(false, StatusID.DeepFreeze_1731) > DataCenter.DefaultGCDTotal;
 	}
 
 	// C1 counts a stopping Release against a pack (concept 01, A491): one attacker alone is the elite or boss case, where an
@@ -883,6 +894,7 @@ public partial class BeastmasterRotation
 		{
 			ReleaseWardsElements = DamageTakenElements(releaseText, out _),
 			TrickStops = trickText.Contains("with Nightmare", StringComparison.Ordinal),
+			TrickFrozenPotency = ActionTooltip.TryStated(row.TrickId, FrozenPotency, out var frozen) ? frozen : 0f,
 		};
 	}
 

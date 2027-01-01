@@ -630,7 +630,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	{
 		// Concept 01, "Die Rotation als Ganzes: Wohin die TP gehen" (A1533): first, because a heart stands only for seconds -
 		// behind what protects you or stops your attackers, which the axes and the wait for a heart would delay (A1747).
-		if (ProtectBeforeTP(out act) || SpendTP(out act))
+		if (ProtectBeforeTP(out act)
+			|| (FrozenTrickOwed && TrickFirst("freezing", "enemies in Deep Freeze take more from it", out act))
+			|| SpendTP(out act))
 		{
 			return true;
 		}
@@ -688,7 +690,8 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// B0: Parting Blow waits only for the use the horn spends One with Nature on - none on "Neither", none for an
 		// action the player has not got. B2: a familiar whose Trick heals you is not sent off while the danger lasts.
 		var waitsForNature = WaitsForNature(nature);
-		var keepForDanger = HealingTrickOwed || StoppingTrickOwed;
+		// A1748: nor one whose Trick hits enemies in Deep Freeze harder while they stand in it.
+		var keepForDanger = HealingTrickOwed || StoppingTrickOwed || FrozenTrickOwed;
 
 		// A530: a familiar that covers you after Snarl (Crucible) is not sent off for the cycle - it is taking the damage
 		// meant for you, and there the enemy attacks only you. The cover ends with its time, Challenge, or its fall.

@@ -7,7 +7,7 @@
 {"k":"BST_Reborn.ApproachSpeed(uint)","c":"501ded24910f","t":"387a77f9ef84","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.ArrivalPending(IBattleChara, out IBattleChara?)","c":"28d4ec0911a4","t":"6b3980a9f4a4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.AssignBetweenFights()","c":"645b0a776813","t":"1eaa72934d37","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BST_Reborn.AttackAbility(IAction, out IAction?)","c":"8d2d432c17dd","s":"2027-01-01T04:22Z"}
+{"k":"BST_Reborn.AttackAbility(IAction, out IAction?)","c":"365c0d6cea49","s":"2027-01-01T04:29Z"}
 {"k":"BST_Reborn.BeastmasterState","c":"38399131af5e","t":"d36eb27d362d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.BeastskinReaches","c":"64f277539185","t":"60eaf6f9f169","w":"session-1747","s":"2027-01-01T04:22Z","v":[]}
 {"k":"BST_Reborn.BeforeTheCall(out IAction?)","c":"a06665cafcc5","t":"f6bd5bea3d09","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -50,12 +50,13 @@
 {"k":"BST_Reborn.FollowSnarl(IBattleChara?)","c":"b186d70a2bbe","t":"3d0cb8ea5bb3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.FollowStretchWithoutFamiliar(DateTime)","c":"580f8174fa11","t":"e5b5bb91606f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.ForgetEnmityNote(EnmityNote)","c":"d35879d0b4f6","s":"2026-12-31T18:00Z"}
+{"k":"BST_Reborn.FrozenTrickOwed","c":"da29249c2e9d","t":"558472551c2a","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
 {"k":"BST_Reborn.GeneralAbility(IAction, out IAction?)","c":"0d772a7c8d62","s":"2026-12-31T20:24Z"}
 {"k":"BST_Reborn.GeneralGCD(out IAction?)","c":"398cbda1a5d0","s":"2026-12-31T20:24Z"}
 {"k":"BST_Reborn.GivesWayToHealer()","c":"1735c752a9ec","t":"244f8056257b","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BST_Reborn.HealerFamiliarHolds()","c":"d572bd6b5bd2","t":"669d2b741ddb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.HealingHornWhileFalling(out float)","c":"a099f36f24d6","t":"50eb6e1899e7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BST_Reborn.HealingTrickNow(out IAction?)","c":"a0d118d65da6","t":"48fb22a1a0ad","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BST_Reborn.HealingTrickNow(out IAction?)","c":"11fa12d2d115","t":"48fb22a1a0ad","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
 {"k":"BST_Reborn.HealingTrickOwed","c":"95dbd6a873e4","t":"136c78ce88be","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.HeldForFinal(uint, List<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)>, bool, int, CrucibleBoard.Enemy[], int, HornOption, uint)","c":"c5137005b59c","x":"Returns the familiars to keep off this fight's horns because a use here could leave them too weak for the final fight or a later interrupt. Frees those with the most HP until the horns fill and enough heal or protect; empty before a use was measured.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BST_Reborn.Hits(float, bool, int)","c":"c5e018895934","t":"018cae6b3f95","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -108,7 +109,7 @@
 {"k":"BST_Reborn.SetHornsOnHornScreen()","c":"a34265605dd3","x":"Assigns the familiars to the three horns on the Crucible's horn screen before a battle, one click per call, by the best plan for it. Holds back those reserved for the final fight and stops for the battle once the player changes the selection by hand.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BST_Reborn.ShieldChargeFree","c":"391855890a9b","t":"edab434b976c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.ShieldChargeWayFollows","c":"dc8b9eabb7d6","t":"754e1dc9319f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BST_Reborn.SituationalHorn(out IAction?, out bool)","c":"6864c62c5d0e","t":"f2109668f46e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BST_Reborn.SituationalHorn(out IAction?, out bool)","c":"1f79b4141ec7","t":"5c5963a5039b","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
 {"k":"BST_Reborn.Slots(float)","c":"569e388a6232","s":"2026-12-31T18:00Z"}
 {"k":"BST_Reborn.SlotsUntil(IBaseAction)","c":"92cfc9de91af","s":"2026-12-31T18:00Z"}
 {"k":"BST_Reborn.SnarlChosen(IBattleChara?)","c":"5c331a679293","t":"e40fcf4d23f6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -131,6 +132,7 @@
 {"k":"BST_Reborn.TraceLongestStand(DateTime)","c":"68e30daa6469","t":"17ff02aed09b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BST_Reborn.TraceState()","c":"3e29b5a4139e","t":"cb36201b9ead","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.TrickComesAtOnce","c":"ec580ca811b3","t":"df0c3b0d83b0","w":"session-1747","s":"2027-01-01T04:22Z","v":[]}
+{"k":"BST_Reborn.TrickFirst(string, string, out IAction?)","c":"7ce8e7523ce9","t":"3c885a94c3a2","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
 {"k":"BST_Reborn.TrickHealsOnHorn(HornOrder)","c":"130dfd47f4ed","t":"af3f3677850e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.UpdateInfo()","c":"6da4b71c2b80","x":"Runs the per-frame upkeep of the Beastmaster rotation: capture, familiar hits, enmity, relief, poison and retreat tracking, Crucible items and familiar revival as far as switched on, TP recording on a board, and the fight counter.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BST_Reborn.UpdateServices()","c":"35e9c36c6f7c","t":"a21f20473cf2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -369,6 +371,7 @@
 {"k":"BeastmasterRotation.InstinctualAxeAfter(BeastmasterAffinity)","c":"80ef407a70b9","t":"03a14a6374c1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.InstinctualComboState","c":"1a6e8a9b1222","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.IsCoveredByFamiliar","c":"6b7b179c82ce","s":"2026-12-31T18:00Z"}
+{"k":"BeastmasterRotation.IsDeepFrozen(IBattleChara)","c":"e342f50651c7","t":"96935e1cd911","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
 {"k":"BeastmasterRotation.IsFamiliarTanking(IBattleChara?)","c":"bd413ee9fe3a","x":"True when the player is under the familiar's Cover or any hostile has the familiar as its target; false for null.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BeastmasterRotation.IsInCrucible","c":"649bd1e10280","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.IsOwnFamiliar(IBattleChara?, ulong)","c":"81b80f5a4a8b","x":"True when the character is a pet owned by the player with the given id.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -527,7 +530,7 @@
 {"k":"BeastmasterRotation.ReadHoldings(out List<ushort>, out int, out List<CrucibleGear>, out int, out uint)","c":"f877c15f805a","t":"5e3f37947cdb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.ReadOfferedShare(int, int)","c":"6b5a29758727","t":"a36db6052532","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BeastmasterRotation.ReadProcs(string)","c":"fad27be3bcdf","t":"9dfda2f922e8","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BeastmasterRotation.ReadProfile(BeastmasterPet, FamiliarRow)","c":"cb3467e8b59b","t":"13a12808c1ea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BeastmasterRotation.ReadProfile(BeastmasterPet, FamiliarRow)","c":"4744b4f473ce","t":"13a12808c1ea","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
 {"k":"BeastmasterRotation.ReadRichesTokens()","c":"2b7c646876ba","t":"f5c918e874a0","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BeastmasterRotation.RecastExtraPerSecond(float)","c":"4fb23e57635f","t":"a270b28e2c1d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.Recommend(List<(int Row, ushort Item, int Price)>)","c":"558d24ea0320","t":"0fba4e2d36d2","w":"session-1701","s":"2026-12-31T19:39Z","v":[]}
@@ -640,7 +643,7 @@
 {"k":"BeastmasterRotation.TrickStopsAttackers(FamiliarProfile, IBattleChara?, bool)","c":"c08918f9b452","t":"a8773a70ecc7","w":"session-1747","s":"2027-01-01T04:22Z","v":[]}
 {"k":"BeastmasterRotation.TrickStopsKind(IBattleChara)","c":"1897ca37a592","t":"ce6af4aa76eb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.TrickTPNeed","c":"bbcfa6aa9c39","t":"834bd6ac144e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BeastmasterRotation.TrickValue(FamiliarProfile, IBattleChara?, bool)","c":"502a60ef5eb7","t":"0ab24d5ffc7f","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BeastmasterRotation.TrickValue(FamiliarProfile, IBattleChara?, bool)","c":"91ecc95485e4","t":"283ae9f88634","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
 {"k":"BeastmasterRotation.TrueRank(TeamCandidate, int, out bool)","c":"6c489d8b6172","t":"8afff97ef2eb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.TryItem(InstanceContentCrucibleOfTheUnbroken*, int, CrucibleItemKind, out CrucibleItem)","c":"08418e2ba3e1","t":"5eed5646cbff","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BeastmasterRotation.UncountedEffects(ushort)","c":"67a5de0a8458","t":"43b4fb133223","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
@@ -680,7 +683,7 @@
 {"k":"BeastmasterTPPlan.TrickHeart(in Rules)","c":"a77a4778a8ed","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterTPPlan.Way","c":"74114cbf793d","s":"2026-12-31T18:00Z"}
 {"k":"CrucibleGoal","c":"d26a8d281e20","t":"79496bbf658f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"FamiliarProfile","c":"7cbaa635cabc","t":"1aa5e2db66c9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"FamiliarProfile","c":"02e9850e695a","t":"3e4171cc7f37","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
 {"k":"HornOrder","c":"dd1cee33664f","s":"2026-12-31T18:00Z"}
 {"k":"KinshipBorrowed","c":"9a1b7179185d","x":"The gauge value of a borrowed kinship, combining the kin's action with the horn it was borrowed from; used only as text in the debug display.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OneWithNatureOrder","c":"ee7e4b1c51cd","s":"2026-12-31T18:00Z"}

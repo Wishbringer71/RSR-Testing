@@ -215,6 +215,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | InstinctualAxeAfter(BeastmasterAffinity) | The Instinctual axe that consumes the Heart granted by affinity, i.e. the axe that should follow a Trick from a pet of that affinity. ActionID.None for an unknown affinity. | 1× bestätigt |
 | InstinctualComboState | = (BeastmasterAffinity)Gauge-\>InstinctualComboState | abgeleitet |
 | IsCoveredByFamiliar | = StatusHelper.PlayerHasStatus(false, StatusID.Covered\_2413) | abgeleitet |
+| IsDeepFrozen(IBattleChara) | Whether enemy still stands in Deep Freeze after the next GCD (A1748). | beschrieben |
 | IsFamiliarTanking(IBattleChara?) | True when the player is under the familiar's Cover or any hostile has the familiar as its target; false for null. | beschrieben |
 | IsInCrucible | = DataCenter.IsInCrucible | abgeleitet |
 | IsinFirstBoard | = DataCenter.IsinFirstBoard | abgeleitet |
@@ -367,7 +368,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | ReadHoldings(out List\<ushort\>, out int, out List\<CrucibleGear\>, out int, out uint) | K13, K17: what the player holds on the board - the items of the board's inventory and its slots, the gear as the board's windows last listed it and its slots (before the first shop one free slot is assumed, concept 21, K13, Gegenthese 1) … | 1× bestätigt |
 | ReadOfferedShare(int, int) | Returns whether a prompt is open over the campsite window. | beschrieben |
 | ReadProcs(string) | Reads the statuses a piece of beast gear grants on an event from its English text: trigger, chance, effect kind and share, duration in seconds and stacks. Skips events it does not know; an effect it does not know becomes Other. | beschrieben |
-| ReadProfile(BeastmasterPet, FamiliarRow) | What the familiar's actions bring at the player's synced level, from their tooltips (ActionTooltip keeps each text per level). | 1× bestätigt |
+| ReadProfile(BeastmasterPet, FamiliarRow) | What the familiar's actions bring at the player's synced level, from their tooltips (ActionTooltip keeps each text per level). | beschrieben |
 | ReadRichesTokens() | Reads the number of territory tokens the Rolling in Riches bonus requires from its English condition text; 0 when the sheet or the number is missing. | beschrieben |
 | RecastExtraPerSecond(float) | A1026: the potency a second rapid rapid recast brings beyond none - for each ability with a recast that dealt damage, the part of its uses that waits on its recast (uses a second x its recast with the rapid recast worn, at most 1) comes 1 … | 1× bestätigt |
 | Recommend(List\<(int Row, ushort Item, int Price)\>) | Picks the best offer of an open Crucible treasure and writes a verdict for every offer weighed. | beschrieben |

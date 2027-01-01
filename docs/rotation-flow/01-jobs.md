@@ -4202,6 +4202,13 @@ situation" ordnet die bereiten Hörner nach Lage.
     Tiefkühlung legt The Ram's Voice, das Entfesseln desselben Begleiters, 20 s auf alle um ihn (Wirktexte 45009, 45010).
     Solange Gegner sie tragen, zählt seine Dressur 1.450 je tiefgekühltem Gegner und geht mit 100 Begleiter-TP vor Axt und
     Abschluss; Rallying Cheer füllt sie auf, wo TP fehlen. Bei vier Gegnern sind das bis zu 4.000 Attacke-Wert mehr.
+    - *Gemessen (13.12.2026):* Der eine tiefgekühlte Gegner, den The Lion's Breath traf, nahm zwei Schadensanteile (2.396 und
+      2.105 LP); die sieben Treffer ohne Tiefkühlung brachten je einen.
+    - *Der Begleiter bleibt so lange.* Solange die Tiefkühlung noch länger als einen GCD steht, wartet der Scheidende Schlag auf die
+      Dressur. In den 20 s füllt sich die Leiste um rund 90 TP (22 s je Dressur), sie wird also fast immer fertig. Ohne das Warten
+      ginge er mit dem nächsten bereiten Horn kurz nach dem Entfesseln, und der Zuschlag verfiele. *Preis:* Der nächste
+      Begleiter kommt bis zu 20 s später, rund ein Fünftel seines Einsatzes; schon ein tiefgekühlter Gegner wiegt das mit 1.000
+      Potenz auf.
   - Bei gleichem Wert behält ein Begleiter, der heilt oder schützt, den langen Einsatz; danach die eingestellte
     Reihenfolge. Von zweien, die beide heilen oder schützen, bleibt der, dessen Dressur heilt (A1238): Seine Heilung wirkt
     nur, solange er draußen ist, der Schutz aus Entfesseln oder Borrow auch nach dem Rückzug (B2). Gegen einen Gegner

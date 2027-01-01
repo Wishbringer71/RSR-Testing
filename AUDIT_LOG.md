@@ -46227,6 +46227,17 @@ Anlass: Schritt 3, TODO-Zeile „Beastmaster, Sicherheit“. Gelesen: Konzept 01
 - *Vorhersage:* „Release of … before the TP“ erscheint in einer Spur des Beastmasters, sobald er mit einem Büffel, Ziz oder einem schützenden Entfesseln in Gefahr gerät oder ein Rudel zieht (`beastmaster-release-before-tp`).
 - *Prüfgrad:* Wirktexte, Mitschnitte (Rückstoß), Code, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1748 · Beastmaster: stärkste Dressur zuerst bei vollen TP, Dressur der Chimäre auf Tiefgekühlte (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Beastmaster, Schaden“. Gelesen: Konzept 01 (B3, „Rang unter den übrigen Aktionen“), `SituationalHorn`, `TrickValue`, `HealingTrickNow`, Wirktexte 45009 und 45010, `bst_horn_model.py`.
+- *Stärkste zuerst:* Trägt die gemeinsame Leiste beim Ruf 100 Begleiter-TP, kommt der Begleiter mit der stärksten Dressur zuerst; sonst bleibt er wie bisher zuletzt. Das Modell rechnete schon so, der Code nicht.
+- *Chimäre:* Ihre Dressur zählt auf jedem tiefgekühlten Gegner 1.000 mehr (aus dem Wirktext gelesen), geht mit 100 TP vor den Äxten, mit Anfeuern, wenn nur dessen TP fehlen, und der Scheidende Schlag wartet auf sie, solange die Tiefkühlung noch länger als einen GCD steht. Am Mitschnitt vom 13.12.2026 nahm der tiefgekühlte Gegner zwei Schadensanteile (2.396 und 2.105 LP), die sieben Treffer ohne Tiefkühlung je einen.
+- *Ergänzt gegenüber dem Konzept:* das Warten des Scheidenden Schlags. Ohne es ging der Begleiter meist vor der Dressur, und die Regel hätte nichts geändert.
+- *Schildansturm hinter den TP:* im Code schon so (`SpendTP` vor W5); kein Eingriff.
+- *Antithese:* Das Warten verschiebt den nächsten Begleiter um bis zu 20 s; ein tiefgekühlter Gegner bringt 1.000 Potenz, der verschobene Einsatz kostet rund ein Fünftel seines Werts. Hält.
+- *Vorhersage:* „freezing Trick of … goes first“ in der Spur, sobald The Ram's Voice trifft und die TP reichen (`beastmaster-frozen-trick`).
+- *Vorhersagen berichtigt:* Zwei von heute (A1730, A1736) trugen als Lage Freitext statt eines Musters auf Spurzeilen und wären nie gewertet worden; sie halten jetzt die Zeilenform. Ein Prüfskript dafür trennte im Versuch nicht: Es meldete sieben richtige Muster neben den zwei falschen.
+- *Prüfgrad:* Wirktexte, ein Mitschnitt, Modell, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
