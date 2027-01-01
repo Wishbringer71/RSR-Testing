@@ -1949,8 +1949,9 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      Trankschwelle hebt, sonst der größte; bei gleicher Heilung der Heiltrank vor dem Pulver. Dazu, auch über der
      Trankschwelle, die
      Heilung, die keiner mehr braucht (A664, „Über das Brett"); vor beidem gegen einen Boss das Bestien-Ausdauermittel,
-     solange es nicht steht (Synergie, ebenda) – nur vor Heilung für dich, und nicht mehr, wenn der Endkampf vor dem
-     nächsten GCD endet (A717): Es zahlt sich über den Rest des Kampfs aus, und am Ende hebt es das Maximum, zu dem die
+     solange es nicht steht (Synergie, ebenda) – nur vor Heilung für dich, unter der Trankschwelle nur, wenn seine eigene Heilung dich über sie hebt (A1848: Je
+     Webfenster geht ein Gegenstand, und wer vor dem nächsten fiele, braucht den größten Heiltrank, nicht 10 %; das Ausdauermittel folgt danach), und nicht mehr,
+     wenn der Endkampf vor dem nächsten GCD endet (A717): Es zahlt sich über den Rest des Kampfs aus, und am Ende hebt es das Maximum, zu dem die
      Heilung gerade auffüllen soll. Grund (Fall A717): An der Stelle der Heilung für den Begleiter
      („Unversehrte Bestien", K15) ging es auf ihn – sein Maximum stieg, er war nicht voll, der Gegenstandsbonus trotzdem
      weg. Normale Heiltränke sperrt das Brett. Die LP liest RSR wie beim Heiltrank: jetzt und, da im Brett kein Heiler

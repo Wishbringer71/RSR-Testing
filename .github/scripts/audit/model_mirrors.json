@@ -59,10 +59,10 @@
  "bst_control_model": {
   "functions": {
    "BeastmasterRotation.Protects(string, string)": "099c4d299da6",
-   "BeastmasterRotation.StopsPack(FamiliarProfile, IBattleChara?, bool, bool, bool, bool)": "080b2fc397c2"
+   "BeastmasterRotation.StopsPack(FamiliarProfile, IBattleChara?, bool, bool, bool, bool)": "cd4f9db50207"
   },
   "compared": "2027-01-01",
-  "found": "As in the code for C1 and C2. Not in the model: the stop by a Trick (Nightmare) and whether it has landed on the kind, the boards' resistances, and one attacker whose kind is known to be stopped."
+  "found": "the pack counts every living enemy and one that is invulnerable cannot be stopped; the model holds no invulnerable enemy, so its answers stay"
  },
  "bst_horn_model": {
   "functions": {

@@ -628,12 +628,14 @@ public partial class BeastmasterRotation
 		// A664 (synergy): against a boss, the Beast Tonic before the healing item - it raises the maximum HP the item heals a
 		// share of, and heals itself. A717: before healing for him only, and not once the final fight ends within a GCD - it
 		// pays over the rest of the fight, and at its end it raises the maximum the heal is to fill (on the familiar, in
-		// place of the heal for "Unversehrte Bestien", it cost that bonus and the item bonus both).
+		// place of the heal for "Unversehrte Bestien", it cost that bonus and the item bonus both). A1848: below the line only where its
+		// own heal lifts him over it - one item goes per weave window, and a fall before the next needs the larger heal now.
 		if (slot >= 0 && bossFighting && ReferenceEquals(on, player) && !FinalFightEndsNow)
 		{
 			for (var i = 0; i < crucible->Inventory.Length; i++)
 			{
-				if (TryItem(crucible, i, CrucibleItemKind.MaxHp, out var raise) && !PlayerHasStatusNamed(player, raise.Status))
+				if (TryItem(crucible, i, CrucibleItemKind.MaxHp, out var raise) && !PlayerHasStatusNamed(player, raise.Status)
+					&& (hp >= line || hp + raise.HealShare >= line))
 				{
 					slot = i;
 					why = $"against a boss, before healing: {raise.Status} raises the HP it heals";

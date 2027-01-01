@@ -47197,6 +47197,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Unverändert:* Wurfziele, Trefferzählung, Gegnerhöchstzahl des Kampfs (sie schätzt, wen die Dressur trifft).
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt nicht, dass ein Gegner gerade unangreifbar ist.
 
+### A1848 · Crucible: Das Ausdauermittel ging gegen einen Boss vor den rettenden Heiltrank (01.01.2027)
+
+- *Anlass:* Zweite Leserunde F1–F15, Befund D2.
+- *Defekt:* Gegen einen Boss ersetzte das Bestien-Ausdauermittel (10 % der LP) jede gewählte Heilung, auch bei einem vorhergesagten Tod vor dem nächsten Webfenster und obwohl Konzept 21 (K8, Regel 1) dafür das Mittel verlangt, das am meisten heilt.
+- *Wirkung im Kampf:* Bei 15 % gegen einen Boss und einem Heiltrank mit mehr als 10 % im Gepäck ging das Ausdauermittel, der Heiltrank erst ein Webfenster später; traf der Boss dazwischen, lag der Spieler.
+- *Behoben:* Unter der Trankschwelle geht das Ausdauermittel nur vor, wenn seine eigene Heilung den Spieler über sie hebt. Ein vorhergesagter Tod zählt als 0 % LP, dann geht immer die größte Heilung.
+- *Optionen:* nichts; die Synergie streichen – verliert bei voller Gesundheit 20 % mehr LP für die Heilung danach; Bedingung – gewählt.
+- *SWOT:* Stärke – die Heilung kommt, wenn sie gebraucht wird. Schwäche – der Heiltrank heilt einmal seinen Anteil vom kleineren Maximum. Chance – danach steht das Ausdauermittel über Regel 11 ohnehin. Bedrohung – keine gefunden.
+- *Falsifikation:* (1) kein Defekt – Regel 11 setzt das Mittel meist schon früh im Bosskampf: dann steht der Status und der Fall tritt nicht ein; er bleibt, wo es während des Kampfs gefunden oder zurückgehalten wurde. (2) Option falsch – der Anteil stammt aus dem Wirktext, nicht aus einer Zahl. (3) nichts ändert sich – ohne Ausdauermittel im Gepäck.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

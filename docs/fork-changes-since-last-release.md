@@ -55,6 +55,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Dancer uses Last Dance when Technical Step is not coming.** With burst off, Technical Step switched off or enemies about to fall it no longer runs out.
 - **"Stop acting while an enemy casts a Gaze/Stop action (Experimental)" holds until the gaze itself.** It also reads the cast of an untargetable helper, which
   ends a second after the boss's own.
+- **Crucible: below your potion line the largest heal goes first against a boss.** The Beast Tonic, which heals 10%, went before it.
 - **Beastmaster in danger replaces a familiar whose protection is spent at once.** What it gave you runs on; the next one that heals or protects comes sooner.
 - **Paladin from level 68 to 71 uses Requiescat on packs too, and under Fight or Flight.**
 - **Monk no longer lets a Masterful Blitz run out while waiting for Riddle of Fire.** It lasts 20 s; when Riddle of Fire comes later, as around a pause, it goes
