@@ -1952,17 +1952,21 @@ off.
   "Tincture usage" allows none in this content, none of your job's kind is in the bags, the one you hold is switched
   off in the item list, or it waits for a later burst.
 - **Phantom Aim waits for your burst** (Occult Crescent, Phantom Ranger). With "Hold Phantom Aim for your burst while
-  that costs no use in the fight", **on by default**, it waits for your job's next burst when the time your target has
-  left gives the same number of Aims either way, counting only uses that run their full 30 seconds, so each lands in a
+  that costs no use in the fight", **on by default**, it waits for your job's next burst when the time until
+  the last enemy falls gives the same number of Aims either way, counting only uses that run their full 30 seconds, so each lands in a
   burst and none is lost. RSR reads your burst from where your rotation asks for the tincture, for every job, and
   learns its cadence in your fights; the tincture's own rule reads the same. In a short fight, or before two bursts
   were seen in one fight, Aim goes at once.
 - **Phantom attacks wait for your burst on every job (Occult Crescent).** "Save Phantom Attacks for class specific
   damage bonus?" also holds for the jobs whose rotation states no burst window of its own, by the burst RSR reads from
   where your rotation asks for the tincture, and for Dark Knight, Warrior, Samurai, Dancer and Viper, whose "burst" is
-  a buff they never drop. Each attack decides by itself, and only waits when that costs no use before the target
-  falls. Occult Libra, Mesmerize, Pilfer Weapon and Occult Counter do not wait. The trace writes "phantom attacks:
+  a buff they never drop. Each attack decides by itself, and only waits when that costs no use before the last
+  enemy falls. Occult Libra, Mesmerize, Lance, Pilfer Weapon and Occult Counter do not wait. The trace writes "phantom attacks:
   held for the burst ...".
+- **The Phantom Necromancer does not kill himself (Occult Crescent).** Deep Freeze, Hell Wind, Chaos Drive and Doomsday
+  doom their caster for 10 seconds, and only full HP end it. They now go only at full HP with a living healer in your
+  party, you included. Drain Touch follows each of them and heals you; under the other two values of "How to handle
+  Necromancer spells" it goes first. If the Doom kills you once, these spells stay off in that zone.
 - **Raid buffs of others are read as they come.** In high-end duties the White Mage's Afflatus Misery and the Black
   Mage's Polyglot stacks for the burst go under the first raid buff another member sets, or under your own tincture;
   all of the party's buffs were up at once in little more than a third of the bursts measured. The Reaper's "> Release

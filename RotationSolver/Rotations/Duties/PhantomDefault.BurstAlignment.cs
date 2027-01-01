@@ -7,7 +7,7 @@ namespace RotationSolver.Rotations.Duties;
 public sealed partial class PhantomDefault
 {
 	[RotationConfig(CombatType.PvE, Name = "Hold Phantom Aim for your burst while that costs no use in the fight",
-		Tooltip = "In a fight: Phantom Aim waits for your job's next burst when the time your target has left "
+		Tooltip = "In a fight: Phantom Aim waits for your job's next burst when the time until the last enemy falls "
 			+ "gives the same number of Aims either way.\nOff: Aim goes whenever it is ready.")]
 	public bool AimWaitsForBurst { get; set; } = true;
 
@@ -22,9 +22,9 @@ public sealed partial class PhantomDefault
 
 	/// <summary>
 	/// Whether a ready Phantom Aim waits for the burst: not in a burst now, the next one due in w s by the measured
-	/// cadence, and waiting costs no use that runs in full before the hostile target falls
-	/// (<see cref="CustomRotation.HoldCostsFullUse"/>). Then every use lands in a burst and none is lost. With further enemies in
-	/// range or no measured time to kill it waits too: the fight goes on after the target, or its end is unknown.
+	/// cadence, and waiting costs no use that runs in full before the last enemy falls
+	/// (<see cref="CustomRotation.HoldCostsFullUse"/>). Then every use lands in a burst and none is lost. With no measured
+	/// time to kill it waits too: the end is unknown.
 	/// </summary>
 	private bool HoldsAimForBurst()
 	{
@@ -55,7 +55,7 @@ public sealed partial class PhantomDefault
 			_aimHoldPull = DataCenter.LastPullSeconds;
 			_aimHoldAt = DataCenter.CombatTimeRaw;
 			_aimHoldWait = wait;
-			var remaining = HostileTarget?.GetCorrectedTTK() ?? float.NaN;
+			var remaining = CustomRotation.FightLeft;
 			var fight = float.IsNaN(remaining) ? "fight end not measured" : $"fight {remaining:F0} s left";
 			DefenseTrace.Line($"phantom aim: held for the burst in {wait:F1} s | {fight} | cadence {AimClock.Cadence:F0} s"
 				+ $" | {DataCenter.Job}");
@@ -98,8 +98,8 @@ public sealed partial class PhantomDefault
 
 	/// <summary>
 	/// Under "Save Phantom Attacks", for a job whose window is no burst: <paramref name="attack"/> waits for the burst the
-	/// clock expects (a gap as long as a tincture lasts) when it loses no use over the time the target has left -
-	/// ⌊R/r⌋ = ⌊(R − w)/r⌋ with r its recast. Each attack is judged by itself.
+	/// clock expects (a gap as long as a tincture lasts) when it loses no use before the last enemy falls
+	/// (<see cref="CustomRotation.HoldCostsUse"/>), and goes at once while that time is not measured. Each attack is judged by itself.
 	/// </summary>
 	private bool WaitsForBurst(IBaseAction attack)
 	{
@@ -110,10 +110,8 @@ public sealed partial class PhantomDefault
 		}
 
 		var wait = CustomRotation.TinctureClock.SecondsToNext;
-		var remaining = HostileTarget?.GetCorrectedTTK() ?? float.NaN;
-		var recast = attack.Cooldown.RecastTimeOneChargeRaw;
-		if (float.IsNaN(wait) || wait <= 0f || float.IsNaN(remaining) || wait > remaining || recast <= 0f
-			|| MathF.Floor((remaining - wait) / recast) < MathF.Floor(remaining / recast))
+		var remaining = CustomRotation.FightLeft;
+		if (float.IsNaN(wait) || wait <= 0f || float.IsNaN(remaining) || CustomRotation.HoldCostsUse(attack, wait))
 		{
 			return false;
 		}

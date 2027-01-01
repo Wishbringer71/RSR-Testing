@@ -2055,7 +2055,7 @@ Kombo beginnt also auch auf Abstand und unter der Schwelle.
   weil jeder zweite Zauber der schwache ist; der laufende GCD zählt mit. Bei 2,50 s GCD sind das 97 kurz vor Embolden, 79 bei 15 s, 61 bei 30 s und ab rund 40 s
   die Kosten. Geht Embolden nicht (Burst aus, abgeschaltet), gibt es nichts, worauf zu warten wäre: die Kosten.
 - *Kampfende:* Kommt Embolden erst nach dem Tod des Ziels zurück (`BuffReturnsAfterDeath`, die korrigierte Zeit bis zum
-  Tod wie `HoldCostsUse`, nur wenn das Ziel der letzte Gegner in Reichweite ist), beginnt die Kombo an ihren Kosten.
+  Fall des letzten kämpfenden Gegners wie bei `HoldCostsUse`), beginnt die Kombo an ihren Kosten.
   Ohne Messung der Zeit bis zum Tod gilt die Schwelle.
 - *Grund* (seine Frage vom 20.11.2026, A953; Ursache A957): Upstreams Fassung (5dd3dac18) las die verstrichene Zeit
   statt der verbleibenden, mit denselben Grenzen. In den letzten 40 s vor Embolden galt 60, und der Fall „bis 15 s“

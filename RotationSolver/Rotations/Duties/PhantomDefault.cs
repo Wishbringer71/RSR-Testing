@@ -36,7 +36,10 @@ public sealed partial class PhantomDefault : PhantomRotation
 	[RotationConfig(CombatType.PvE, Name = "HP threshold for using Drain Touch in emergency", PhantomJob = PhantomJob.Necromancer)]
 	public float DrainTouchEmergencyOnlyThreshold { get; set; } = 0.25f;
 
-	[RotationConfig(CombatType.PvE, Name = "How to handle Necromancer spells", PhantomJob = PhantomJob.Necromancer)]
+	[RotationConfig(CombatType.PvE, Name = "How to handle Necromancer spells", PhantomJob = PhantomJob.Necromancer,
+		Tooltip = "In a fight: these spells doom you until you are healed to full, so they go only at full HP with a living healer in your party, you included.\n"
+			+ "Not under Drain Touch: Drain Touch follows each spell and heals you.\n"
+			+ "Otherwise it goes first: more potency, and only the healer saves you.")]
 	public DrainTouchStatusStrategy DrainTouchStatusStrategyUsage { get; set; } = DrainTouchStatusStrategy.NoDrainTouch;
 
 	public enum DrainTouchStatusStrategy : byte
@@ -366,20 +369,20 @@ public sealed partial class PhantomDefault : PhantomRotation
 			return true;
 		}
 
+		if (UseDrainTouchWithSpells(out act))
+		{
+			return true;
+		}
+
+		if (LancePvE.CanUse(out act, skipStatusProvideCheck: true))
+		{
+			return true;
+		}
+
 		#region Burst abilities
 		if (HoldForOwnWindow())
 		{
 			return base.AttackAbility(nextGCD, out act);
-		}
-
-		if (DrainTouchDPS && DrainTouchPvE.CanUse(out act) && !WaitsForBurst(DrainTouchPvE))
-		{
-			return true;
-		}
-
-		if (LancePvE.CanUse(out act, skipStatusProvideCheck: true) && !WaitsForBurst(LancePvE))
-		{
-			return true;
 		}
 
 		if (NinjaLevel > 0)
@@ -837,65 +840,6 @@ public sealed partial class PhantomDefault : PhantomRotation
 		if (InCombat && OccultDispelPvE.CanUse(out act))
 		{
 			return true;
-		}
-
-		act = null;
-		return false;
-	}
-
-	private bool UseNecromancer(out IAction? act)
-	{
-		if (NecromancerLevel > 0)
-		{
-			if ((DrainTouchStatusStrategyUsage == DrainTouchStatusStrategy.EitherDrainTouch) || (DrainTouchStatusStrategyUsage == DrainTouchStatusStrategy.DrainTouchOnly && HasDrainTouch) || (DrainTouchStatusStrategyUsage == DrainTouchStatusStrategy.NoDrainTouch && !HasDrainTouch))
-			{
-				if (ChaosDrivePvE.CanUse(out act))
-				{
-					return true;
-				}
-
-				if (HellWindPvE.CanUse(out act))
-				{
-					return true;
-				}
-
-				if (DeepFreezePvE.CanUse(out act))
-				{
-					return true;
-				}
-
-				if (DoomsdayPvE.CanUse(out act))
-				{
-					return true;
-				}
-
-				if (NecromancerLevel < 3)
-				{
-					if (DeepFreezePvE.CanUse(out act, skipTargetStatusNeedCheck: true))
-					{
-						return true;
-					}
-				}
-
-				if (NecromancerLevel < 4)
-				{
-					if (DeepFreezePvE.CanUse(out act, skipTargetStatusNeedCheck: true))
-					{
-						if (StatusHelper.HasStatus(DeepFreezePvE.Target.Target, false, StatusID.LightningWeakness))
-						{
-							return true;
-						}
-					}
-				}
-
-				if (DeepFreezePvE.CanUse(out act, skipTargetStatusNeedCheck: true))
-				{
-					if (StatusHelper.HasStatus(DeepFreezePvE.Target.Target, false, StatusID.FireWeakness))
-					{
-						return true;
-					}
-				}
-			}
 		}
 
 		act = null;

@@ -363,7 +363,7 @@
 {"k":"OrbonneDefault.GeneralGCD(out IAction?)","c":"e7babe94c13e","s":"2026-12-31T20:24Z"}
 {"k":"OrbonneRotation","c":"fa15c9565289","t":"e8ef01533387","x":"Serves as the empty base class of the duty rotations for the Orbonne Monastery; it adds nothing to DutyRotation but that territory.","why":"It is neither an action nor for variant dungeons (territory 826), RotationSolver/Rotations/Duties/OrbonneRotation.cs:6-9","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"PhantomDefault","c":"5b0488f9ad31","t":"fd66bee213d8","x":"Serves as the default rotation of the phantom jobs of the Occult Crescent: offers their attacks, heals, raises, mitigation, interrupts and dispels by the options set. Phantom Aim waits for the job's next burst when that costs no use over the rest of the fight.","why":"The text describes only the one rule for Phantom Aim, not the type, RotationSolver/Rotations/Duties/PhantomDefault.cs:5-1471","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"PhantomDefault.AttackAbility(IAction, out IAction?)","c":"d5df30f452bd","s":"2026-12-31T20:24Z"}
+{"k":"PhantomDefault.AttackAbility(IAction, out IAction?)","c":"a023a1487c19","s":"2027-01-01T04:03Z"}
 {"k":"PhantomDefault.DarkShockCannonImmuneStrategy","c":"c150c279b2e9","s":"2026-12-31T18:00Z"}
 {"k":"PhantomDefault.DarkShockCannonStrategy","c":"fe291f4e02ab","s":"2026-12-31T18:00Z"}
 {"k":"PhantomDefault.DefenseAreaAbility(IAction, out IAction?)","c":"acb966396dea","s":"2026-12-31T20:24Z"}
@@ -372,9 +372,11 @@
 {"k":"PhantomDefault.DefenseSingleGCD(out IAction?)","c":"4537dc8a3e0e","s":"2026-12-31T20:24Z"}
 {"k":"PhantomDefault.DispelAbility(IAction, out IAction?)","c":"0790e1aaf0c1","s":"2026-12-31T20:24Z"}
 {"k":"PhantomDefault.DisplayDutyStatus()","c":"6d1e851abcf6","x":"Draws the base duty status and, for a phantom Oracle, how many cards are left in the prediction.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"PhantomDefault.DrainTouchGoesFirst","c":"d0cf46a01ea9","s":"2027-01-01T04:03Z"}
 {"k":"PhantomDefault.DrainTouchStatusStrategy","c":"1e58fc93afd7","s":"2026-12-31T18:00Z"}
 {"k":"PhantomDefault.EmergencyAbility(IAction, out IAction?)","c":"dd2bc068f223","s":"2026-12-31T20:24Z"}
 {"k":"PhantomDefault.EmergencyGCD(IAction?, out IAction?)","c":"1e743ec3e1f6","s":"2026-12-31T20:24Z"}
+{"k":"PhantomDefault.FindNecromancerSpell(out IAction?)","c":"fbb8909a6f9b","t":"e361cf35e8f8","w":"session-1745","s":"2027-01-01T04:04Z","v":[]}
 {"k":"PhantomDefault.GeneralAbility(IAction, out IAction?)","c":"9e9f4d1d5b23","s":"2026-12-31T20:24Z"}
 {"k":"PhantomDefault.GeneralGCD(out IAction?)","c":"fba6f40ba0b7","s":"2026-12-31T20:24Z"}
 {"k":"PhantomDefault.GetActivePredictionCard()","c":"f8017c3e4a64","x":"Returns the phantom Oracle action whose prediction status the player carries now; null when there is none.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -385,10 +387,11 @@
 {"k":"PhantomDefault.HealSingleAbility(IAction, out IAction?)","c":"7a893f872758","s":"2026-12-31T20:24Z"}
 {"k":"PhantomDefault.HealSingleGCD(out IAction?)","c":"2f915ddd4ae5","s":"2026-12-31T20:24Z"}
 {"k":"PhantomDefault.HoldForOwnWindow()","c":"da73ebdc2413","t":"94e9c74b53d2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"PhantomDefault.HoldsAimForBurst()","c":"4c830e10e448","t":"3fe50b5bced7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"PhantomDefault.HoldsAimForBurst()","c":"aaf168679405","t":"2fea4cec23a1","w":"session-1745","s":"2027-01-01T04:03Z","v":[]}
 {"k":"PhantomDefault.InterruptAbility(IAction, out IAction?)","c":"44a5cb055aab","s":"2026-12-31T20:24Z"}
 {"k":"PhantomDefault.InvulnerabilityKeptForStarfall()","c":"1cf0e6cf37e2","t":"392469f59a95","w":"session-1717","s":"2027-01-01T00:39Z","v":[]}
 {"k":"PhantomDefault.LastCardStarfall(out IAction?)","c":"400bb5568523","t":"92424669a915","w":"session-1717","s":"2027-01-01T00:39Z","v":[]}
+{"k":"PhantomDefault.Learnt(IBaseAction)","c":"6073af07bd76","t":"8ef2e50bbc64","w":"session-1745","s":"2027-01-01T04:04Z","v":[]}
 {"k":"PhantomDefault.MoveForwardAbility(IAction, out IAction?)","c":"9a9792929ed7","s":"2026-12-31T20:24Z"}
 {"k":"PhantomDefault.MyInterruptGCD(out IAction?)","c":"98d510786aa2","s":"2026-12-31T20:24Z"}
 {"k":"PhantomDefault.OnFrameUpdate()","c":"ae0fe9bdd1fe","s":"2026-12-31T18:00Z"}
@@ -399,15 +402,17 @@
 {"k":"PhantomDefault.ShouldHoldBurst()","c":"9f3b06a54ca7","x":"Returns whether phantom attacks should be saved: SaveForBurstWindow is on and the job's rotation is not in its burst window.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PhantomDefault.StarfallSurvived()","c":"3b8362d7aaeb","t":"0e798b5b0796","w":"session-1717","s":"2027-01-01T00:39Z","v":[]}
 {"k":"PhantomDefault.StarfallWaitsForRejuvenation()","c":"08d2b419a08b","t":"b3313f0b4afd","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"PhantomDefault.SurvivesOwnDoom()","c":"4ea9df8c94ef","t":"fba685d5483a","w":"session-1745","s":"2027-01-01T04:03Z","v":[]}
 {"k":"PhantomDefault.UpdateOraclePrediction()","c":"f49f70ae4fff","x":"Follows the phantom Oracle's prediction: fills the deck when the first card shows, and takes a card out once the next one follows. Clears everything without a card or without the Oracle job.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PhantomDefault.UseBlackMage(out IAction?)","c":"6ebe2f64e124","x":"Gives the phantom Black Mage attacks: Occult Flare, then Occult Fire III, Blizzard III and Thunder III on a target weak to their element, then Thunder III, Blizzard III and Fire III in that order on any target. False for other phantom jobs.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"PhantomDefault.UseBlueMage(out IAction?)","c":"61ae73972be1","x":"Gives the phantom Blue Mage attacks: Occult Missile, Occult Aqua Breath, then the Occult Aero spells from the highest rank down. False for other phantom jobs.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
-{"k":"PhantomDefault.UseNecromancer(out IAction?)","c":"e35a1266656b","x":"Gives the Necromancer spells while the Drain Touch option allows it: each on a target weak to its element (Chaos Drive, Hell Wind, Deep Freeze), then Doomsday. Deep Freeze then covers other targets: any below level 3, lightning-weak ones below level 4, fire-weak ones at every level. False for other phantom jobs.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"PhantomDefault.UseDrainTouchWithSpells(out IAction?)","c":"0e492e3a0732","t":"f64ace542345","w":"session-1745","s":"2027-01-01T04:03Z","v":[]}
+{"k":"PhantomDefault.UseNecromancer(out IAction?)","c":"65b626f4000f","t":"91bb74b4de6f","w":"session-1745","s":"2027-01-01T04:04Z","v":[]}
 {"k":"PhantomDefault.UseOtherPhantomJobs(out IAction?)","c":"9b4ff080137a","x":"Gives the GCD of the phantom jobs without a method of their own, one fixed list. Conditions beyond CanUse: Deadly Blow respects Rage, Occult Quick stays out of the Red Mage burst, Dark and Shock Cannon follow their options for targets open or immune to both, Occult Comet needs Swiftcast on Black Mage and Red Mage, that or Requiescat on Paladin.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"PhantomDefault.UseRedMage(out IAction?)","c":"cc3654fb53e0","x":"Gives the phantom Red Mage spells on a target weak to them: Occult Blizzard II, Occult Thunder II, Occult Fire II. Occult Fire II then covers other targets: any below level 3, ice-weak ones below level 4, lightning-weak ones below level 5, wind-weak ones always; from level 3 a target without a weakness gets nothing. False for other phantom jobs.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"PhantomDefault.UseSummoner(out IAction?)","c":"ab36356323fc","x":"Gives the phantom Summoner attacks: Megaflare, then Thunderstorm, Judgment Bolt and Hellfire on a target weak to their element, then the same three in that order on any target. False for other phantom jobs.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"PhantomDefault.UseUtility(out IAction?)","c":"8187b374e8be","x":"Gives the phantom jobs' supporting GCDs ahead of all attacks: in combat Aetherial Gain, then Occult Dispel; out of combat Hasty Mirage.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
-{"k":"PhantomDefault.WaitsForBurst(IBaseAction)","c":"889f2a4c2481","t":"f1b0c442ddab","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"PhantomDefault.WaitsForBurst(IBaseAction)","c":"485aaacce0c2","t":"36ce9cf2ad49","w":"session-1745","s":"2027-01-01T04:03Z","v":[]}
 {"k":"PhantomJobExtensions","c":"d34f6ce2704f","x":"Holds the extension that gives phantom jobs their Chinese names.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PhantomJobExtensions.CNString(DutyRotation.PhantomJob)","c":"278d0d00025a","x":"Returns the Chinese name of a phantom job; jobs without one, such as Ninja or White Mage, return their English enum name.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PhantomRotation","c":"e88564ab5392","t":"cb42dbf424e2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}

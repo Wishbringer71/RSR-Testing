@@ -407,10 +407,6 @@
   },
   {
    "file": "RotationSolver/Rotations/Duties/PhantomDefault.cs",
-   "member": "private bool UseNecromancer(out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Duties/PhantomDefault.cs",
    "member": "private bool UseRedMage(out IAction? act)"
   },
   {

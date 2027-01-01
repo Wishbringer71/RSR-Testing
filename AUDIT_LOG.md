@@ -46197,6 +46197,16 @@ Anlass: Schritt 3, TODO-Zeile „Magier“. Gelesen: Konzept 01 (Beschwörer, Ro
 - *Antithesen:* Lux früher als nötig heilt eine Kleinigkeit statt eines späteren größeren Schadens – der Vorsprung ist ein GCD, der Verlust ohne Reserve die ganze Heilung. Retrace verschenkt einen GCD im Kreis – rund 75 Potenz gegen den ganzen Rest des Kreises, wenn er zurückgeht. Feuerphase halten lässt ihn ohne Herzen in den Pull – nach der Rechnung in Konzept 01 ist jeder Stand vor Flare Star mehr wert als das volle Eis.
 - *Prüfgrad:* Rechnung, Spielblatt, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1745 · Phantom-Jobs: gehaltene Abklingzeiten nach dem letzten Gegner, Lance sofort, Nekromant ohne Selbsttötung (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Phantom-Jobs“. Gelesen: Konzept 03, `PhantomDefault*`, `PhantomRotation`, `HoldCostsFullUse`, `PackTimeToKill`, Wirktexte 49097 bis 49101 (xivapi, 01.01.2027), Wikiseite „Phantom Necromancer“, WrathCombo e34e8b8 und Daedalus 23acafaf (Werkzeugquellen).
+- *Haltefrage:* `HoldCostsFullUse` und `BuffReturnsAfterDeath` fragten bei mehr als einem Gegner nichts und hielten die Aktion; jetzt lesen sie die Zeit bis zum Fall des letzten kämpfenden Gegners (`CustomRotation.FightLeft`). Im Rudel, das in 20 s fällt, geht Phantom Aim, Manafication, Mondflöte und jeder Phantom-Angriff sofort. `WaitsForBurst` zählte dasselbe ein zweites Mal und ruft jetzt `HoldCostsUse`.
+- *Lance* wartet nicht mehr auf den Burst.
+- *Nekromant:* Das Konzept (A1713) verlangte Drain Touch vor dem Zauber und übersah, dass jeder Zauber den Wirkenden 10 s mit Verhängnis belegt, das nur volle LP lösen. RSR wirkte sie ungeprüft, auch allein. Jetzt: volle LP, lebender Heiler in der Gruppe, Drain Touch dahinter; nach einem Tod am Verhängnis in diesem Gebiet keiner mehr. `UseNecromancer` liegt in `PhantomDefault.Necromancer.cs`.
+- *Verworfen:* allein mit Drain Touch (Heilmenge unbelegt, ein Irrtum tötet); ganz abschalten (verliert den Treffer auf das Rudel).
+- *Antithese:* Der Heiler ist ein anderer Spieler – deshalb das Aufgeben nach dem ersten Tod; der erste bleibt möglich.
+- *Vorhersage:* `necromancer-own-doom-deaths` – in der Spur steht nach den Zaubern keine Zeile „phantom necromancer: not healed to full in time“.
+- *Prüfgrad:* Wirktext, Code, Compile; im Spiel nicht beobachtet (kein Mitschnitt aus Kreszentia), kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

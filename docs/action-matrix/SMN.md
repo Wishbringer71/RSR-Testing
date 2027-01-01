@@ -276,7 +276,6 @@ direkt: 73 · nur gelesen: 1 · ungenutzt: 9 · über andere Aktion: 3
 | Ruby Rite | Regel sperrt vorher | Enkindle Phoenix |
 | Ruby Rite | Regel sperrt vorher | Enkindle Solar Bahamut |
 | Ruby Rite | Regel sperrt vorher | Fester |
-| Ruby Rite | Regel sperrt vorher | Mountain Buster |
 | Ruby Rite | Regel sperrt vorher | Necrotize |
 | Ruby Rite | Regel sperrt vorher | Painflare |
 | Ruby Rite | Regel sperrt vorher | Ruby Outburst |
@@ -312,7 +311,6 @@ direkt: 73 · nur gelesen: 1 · ungenutzt: 9 · über andere Aktion: 3
 | Slipstream | Regel sperrt vorher | Enkindle Phoenix |
 | Slipstream | Regel sperrt vorher | Enkindle Solar Bahamut |
 | Slipstream | Regel sperrt vorher | Fester |
-| Slipstream | Regel sperrt vorher | Mountain Buster |
 | Slipstream | Regel sperrt vorher | Necrotize |
 | Slipstream | Regel sperrt vorher | Painflare |
 | Slipstream | Regel sperrt vorher | Ruby Outburst |

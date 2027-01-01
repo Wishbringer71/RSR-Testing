@@ -95,7 +95,6 @@ direkt: 39 · ungenutzt: 2
 | Battle Voice | Regel prüft | Radiant Finale |
 | Battle Voice | Regel prüft | Raging Strikes |
 | Blast Arrow | Regel sperrt vorher | Iron Jaws |
-| Bloodletter | Regel sperrt vorher | Battle Voice |
 | Bloodletter | Regel sperrt vorher | Empyreal Arrow |
 | Bloodletter | Regel sperrt vorher | Radiant Finale |
 | Burst Shot | Regel sperrt vorher | Barrage |
@@ -107,9 +106,6 @@ direkt: 39 · ungenutzt: 2
 | Caustic Bite | Regel sperrt vorher | Barrage |
 | Caustic Bite | Regel sperrt vorher | Iron Jaws |
 | Caustic Bite | Regel sperrt vorher | Stormbite |
-| Empyreal Arrow | Regel sperrt vorher | Battle Voice |
-| Empyreal Arrow | Regel sperrt vorher | Radiant Finale |
-| Heartbreak Shot | Regel sperrt vorher | Battle Voice |
 | Heartbreak Shot | Regel prüft | Bloodletter |
 | Heartbreak Shot | Regel sperrt vorher | Empyreal Arrow |
 | Heartbreak Shot | Regel sperrt vorher | Radiant Finale |
@@ -121,7 +117,6 @@ direkt: 39 · ungenutzt: 2
 | Heavy Shot | Regel sperrt vorher | Windbite |
 | Ladonsbite | Regel sperrt vorher | Army's Paeon |
 | Ladonsbite | Regel sperrt vorher | Barrage |
-| Ladonsbite | Regel sperrt vorher | Battle Voice |
 | Ladonsbite | Regel sperrt vorher | Caustic Bite |
 | Ladonsbite | Regel sperrt vorher | Empyreal Arrow |
 | Ladonsbite | Regel sperrt vorher | Iron Jaws |
@@ -134,11 +129,8 @@ direkt: 39 · ungenutzt: 2
 | Ladonsbite | Regel sperrt vorher | the Warden's Paean |
 | Ladonsbite | Regel sperrt vorher | Venomous Bite |
 | Ladonsbite | Regel sperrt vorher | Windbite |
-| Pitch Perfect | Regel sperrt vorher | Battle Voice |
-| Pitch Perfect | Regel sperrt vorher | Radiant Finale |
 | Quick Nock | Regel sperrt vorher | Army's Paeon |
 | Quick Nock | Regel sperrt vorher | Barrage |
-| Quick Nock | Regel sperrt vorher | Battle Voice |
 | Quick Nock | Regel sperrt vorher | Caustic Bite |
 | Quick Nock | Regel sperrt vorher | Empyreal Arrow |
 | Quick Nock | Regel sperrt vorher | Iron Jaws |
@@ -161,7 +153,6 @@ direkt: 39 · ungenutzt: 2
 | Raging Strikes | Regel prüft | Radiant Finale |
 | Raging Strikes | Regel prüft | Straight Shot |
 | Raging Strikes | Regel prüft | Wide Volley |
-| Rain of Death | Regel sperrt vorher | Battle Voice |
 | Rain of Death | Regel prüft | Bloodletter |
 | Rain of Death | Regel sperrt vorher | Empyreal Arrow |
 | Rain of Death | Regel sperrt vorher | Radiant Finale |
@@ -192,7 +183,6 @@ direkt: 39 · ungenutzt: 2
 | Shadowbite | StatusNeed HawksEye_3861 | Quick Nock |
 | Shadowbite | StatusNeed HawksEye_3861 | Stormbite |
 | Sidewinder | Regel prüft | Battle Voice |
-| Sidewinder | Regel sperrt vorher | Battle Voice |
 | Sidewinder | Regel sperrt vorher | Empyreal Arrow |
 | Sidewinder | Regel prüft | Radiant Finale |
 | Sidewinder | Regel sperrt vorher | Radiant Finale |

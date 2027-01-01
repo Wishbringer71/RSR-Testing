@@ -593,7 +593,7 @@ Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine 
   ersten Druck im Kampf ist nicht zu erkennen, ob er kommt; bis dahin gilt die Aktion als erledigt.
   *Warum die kürzeste Wartezeit:* Warten lohnt nur kurz. Eine Aktion mit 30 s Wiederholzeit verliert je Sekunde 1/30 Einsatz und gewinnt im Fenster höchstens den Anteil des
   Buffs, bei 25 % also nach 7,5 s nichts mehr. Die letzte oder die mittlere Wartezeit ließe sie nach einer Pause von ihm minutenlang liegen. *Warum nicht „solange es keinen
-  Einsatz kostet“ (`HoldCostsUse`):* Diese Frage rechnet bis zum Fall des letzten Gegners; bei mehreren Gegnern oder ohne Schätzung antwortet sie immer „kostet nichts“, und die Aktion
+  Einsatz kostet“ (`HoldCostsUse`):* Diese Frage rechnet bis zum Fall des letzten Gegners; ohne Schätzung antwortet sie immer „kostet nichts“, und die Aktion
   läge den Rest des Kampfs. *Nur für Partner des Bursts:* Eine Heilung wartet nie auf einen Druck von Hand. *Preis:* Drückt er einmal später als beim schnellsten Mal, findet er in diesem Fenster
   die abhängige Aktion verbraucht, wie ohne die Regel.
 - *Gilt für:* Barde (Sidewinder auf Battle Voice, Radiant Finale, Raging Strikes; Blast Arrow auf Barrage), Dragoon (Jump

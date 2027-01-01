@@ -117,7 +117,6 @@ direkt: 40
 | Ley Lines | Regel sperrt vorher | Thunder IV |
 | Ley Lines | Regel sperrt vorher | Thunder |
 | Lucid Dreaming | Regel prüft | Blizzard III |
-| Retrace | Regel prüft | Ley Lines |
 | Retrace | StatusNeed LeyLines | Ley Lines |
 | Swiftcast | Regel prüft | Blizzard III |
 | Swiftcast | Regel prüft | Transpose |

@@ -1721,9 +1721,8 @@ statt die Rufe ein zweites Mal zu zählen.
   erwarteten nächsten Burst w s später, wenn das im Kampf keinen Einsatz kostet: Die Zählung ist die allgemeine (`HoldCostsUse`, „Eine Abklingzeit wartet auf einen Buff
 nur, wo das keinen Einsatz kostet“): Bei R s bis zum Fall des Gegners und Wiederverwendung r bringt Drücken jetzt
 ⌊R/r⌋ + 1 Einsätze, Warten ⌊(R − w)/r⌋ + 1. Sind beide gleich, liegt jeder Einsatz im Burst, und es fallen nicht
-weniger. Kostet es einen, geht Aim jetzt. R ist die längste geschätzte Zeit bis zum Fall unter den kämpfenden Gegnern in
-Reichweite, weil der Kampf so lange weitergeht; fehlt sie bei einem, wartet Aim, bis seine LP sie nach einigen Sekunden
-hergeben. Im Kampf: In einem FATE, in dem der angegriffene Gegner gleich fällt und ein zweiter noch zwei Minuten steht,
+weniger. Kostet es einen, geht Aim jetzt. R ist die Zeit bis zum Fall des letzten kämpfenden Gegners („Das Ende der Gruppe“), weil der
+Kampf so lange weitergeht; ohne Messung wartet Aim, bis die LP sie nach einigen Sekunden hergeben. Im Kampf: In einem FATE, in dem der angegriffene Gegner gleich fällt und ein zweiter noch zwei Minuten steht,
 wartet Aim auf den Burst; fällt das ganze Rudel vorher, geht Aim. *Die Wirkdauer
   zählt mit* (A1293): Gezählt werden nur Einsätze, die ihre d = 30 s vor dem Fall ausschöpfen – Drücken jetzt
   ⌊(R − d)/r⌋ + 1, Warten ⌊(R − w − d)/r⌋ + 1, unter null keiner –, und bleibt nach dem Warten keiner, geht Aim jetzt.
@@ -1798,8 +1797,8 @@ letzten 15 s, obwohl ihr Text es verspricht.
 
 *Regel.* Ein Burstfenster ist kurz: Steht es länger offen, als eine Tinktur wirkt, ist es keines
 (`PhantomDefault.OwnWindowIsShort`). Dann entscheidet die Burst-Uhr, die auch die Tinktur führt: Ein bereiter Angriff
-wartet auf den nächsten Burst, wenn er selbst dadurch keinen Einsatz verliert, solange das Ziel lebt
-(⌊R/r⌋ = ⌊(R − w)/r⌋ mit seiner Wiederverwendung r). Jeder Angriff urteilt für sich. Ein GCD-Angriff wartet nie: Er
+wartet auf den nächsten Burst, wenn er selbst dadurch keinen Einsatz verliert, solange noch ein Gegner steht: dieselbe Zählung wie bei
+Phantom Aim (`HoldCostsUse`), ohne gemessene Zeit geht er sofort. Jeder Angriff urteilt für sich. Ein GCD-Angriff wartet nie: Er
 belegt einen GCD, und im Burst stehen dort die stärksten des Jobs. Mit 210 bis 600 Potenz (Cannons, Iainuki, Occult Comet,
 Bladeblitz) verdrängte er dort mehr, als er außerhalb kostet; nur Zeninage (1.500 Potenz, 120 s) gewänne, rund den Zuschlag des
 Bursts auf den Überschuss über den verdrängten GCD, also 100 bis 150 Potenz je Einsatz *[Schätzung]*, gegen das Risiko, dass
@@ -1810,10 +1809,8 @@ Upstream sofort darin.
 reine Treffer: Fuma Shuriken, Lightning Scroll und Flame Scroll (je 60 s). Nicht warten,
 auch nicht unter Upstreams Fenster des Ninja, sechs Fähigkeiten, deren Wert mit dem Warten schwindet:
 - Drain Touch (40 s, wirkt 6 s): Es hebt Deep Freeze, Hell Wind und Chaos Drive von 300 auf 400 Potenz, Doomsday von 350 auf 500,
-  lässt die LP nicht unter 1 fallen und gibt Deep Freeze die Zeitstarre (Wirktexte 49097 bis 49101, xivapi v2, 31.12.2026). Es
-  gehört unmittelbar vor den nächsten dieser Zauber, nicht in den Burst: Die ersten drei teilen sich dieselben 40 s, und jeder von
-  ihnen kostet 10 % der LP und belegt den Wirkenden 10 s mit Verhängnis, das erst volle LP lösen. Fehlt Drain Touch höchstens ein
-  GCD, wartet der Zauber darauf.
+  lässt die LP nicht unter 1 fallen, heilt um einen Teil seines Schadens und gibt Deep Freeze die Zeitstarre (Wirktexte 49097 bis 49101,
+  xivapi v2, 01.01.2027). Es gehört zu diesen Zaubern, nicht in den Burst („Die Zauber des Phantom-Nekromanten“).
 - Lance (30 s): heilt um einen Teil des Schadens und legt, was über die vollen LP hinausgeht, 60 s als Barriere (Wirktext 49079).
   Sie geht bereit sofort: Auf vollen LP bleibt die Barriere, die jeden Einsatz überdauert.
 - Occult Libra (5 s, wirkt 120 s): schadet selbst nicht, sie hebt jeden Elementarangriff danach von 150 auf 195 oder von
@@ -1824,6 +1821,21 @@ auch nicht unter Upstreams Fenster des Ninja, sechs Fähigkeiten, deren Wert mit
 Phantom Kick (30 s) gibt für 40 s einen Stapel mit 9 % mehr Schaden, höchstens drei. Er wartet nicht auf die Uhr, denn
 nach 40 s ohne Tritt fallen die Stapel; unter dem kurzen Fenster des Ninja bleibt er bei Upstreams Regel, weil dort seine
 Position (Sprung an das Ziel) mit dem Burst zusammenfällt.
+
+*Die Zauber des Phantom-Nekromanten* (`PhantomDefault.Necromancer`, A1745). Deep Freeze, Hell Wind, Chaos Drive (gemeinsam 40 s) und Doomsday (120 s) kosten je 10 % der
+LP und belegen den Wirkenden 10 s mit Verhängnis, das nur volle LP lösen; sonst stirbt er.
+- *Anforderung:* RSR wirkt keinen Zauber, an dem der Spieler ohne fremdes Zutun sicher stirbt. Ohne sie stürbe ein Nahkämpfer allein an einem FATE bei jedem Einsatz, alle 40 s, für 300 Potenz
+  statt eines eigenen GCDs von ähnlicher Stärke.
+- *Regel:* Der Zauber geht nur bei vollen LP, ohne stehendes Verhängnis und mit einem lebenden Heiler in der Gruppe, den Spieler eingeschlossen. Stirbt er trotzdem daran, geht
+  in diesem Gebiet keiner mehr. Die Heilkette füllt ein Mitglied mit solchem Verhängnis vor jedem anderen Bedarf.
+- *Drain Touch dahinter* (Einstellung „How to handle Necromancer spells“, ab Werk „Do not use while Drain Touch is active“): Der Zauber wartet, bis Drain Touch spätestens einen GCD nach ihm bereit
+  ist, und Drain Touch fällt gleich dahinter: Es heilt am Verhängnis mit und spart dem Heiler Heilung. Davor brächte es 100 bis 150 Potenz mehr, und die Rettung hinge allein am Heiler. Mit den
+  beiden anderen Werten geht es davor, und der Zauber wartet höchstens einen GCD darauf. Kommt kein Zauber in Frage, geht Drain Touch sofort als Angriff.
+- *Optionen:* (0) Ungeprüft wirken wie Upstream: der Tod allein. (A) Ganz abschalten wie Daedalus ab Werk (23acafaf, 13.12.2026; Werkzeugquelle, dort „suicide“ ohne Heiler): verliert den Treffer auf ein
+  ganzes Rudel, wo ein Heiler da ist. (B) Gewählt. (C) Allein, wenn Drain Touch bereit ist: verworfen, kein Wirktext nennt, wie viel es heilt (unbelegt), und ein Irrtum tötet.
+- *Gegenthesen:* Der Heiler ist ein anderer Spieler, sein Verhalten eine Annahme – deshalb fallen volle LP, Drain Touch dahinter und das Aufgeben nach dem ersten Tod zusammen. Volle LP sind im Gefecht
+  selten, der Zauber fällt dann seltener – am einzelnen Ziel kostet das nichts, denn er ersetzt einen GCD gleicher Stärke. *Preis:* Doomsday und einer der drei anderen teilen sich
+  ein Drain Touch; einer von beiden wartet bis zum nächsten.
 
 *Im Kampf:* Dunkelritter als Phantom-Ninja im Gefecht von 3 min, nächster Burst in 35 s, Ziel fällt in 110 s: Fuma
 Shuriken (60 s) ist jetzt bereit, geht mit und ohne Warten zweimal und fällt deshalb in den Burst. Fiele das Ziel in 80 s,
@@ -8483,9 +8495,9 @@ Treffer, den schwächeren Anfang –, während der Schaden am Ende in großen Tr
 Einsätze der Abklingzeit in die Zeit bis zum Tod des Ziels als ohne, kostet das Warten einen. Gelesen wird die
 korrigierte Zeit bis zum Tod (Konzept 08, „Der Grenzwert gilt für den gesamten Schadenseingang“) des Gegners, den RSR
 angreift (`HostileTarget`), nicht des Ziels im Spiel: Beim Heiler steht dort oft das Gruppenmitglied, das er zuletzt
-geheilt hat, und ohne Gegner gälte jedes Warten als kostenlos. Stehen mehrere kämpfende Gegner in Reichweite, zählt die
-längste geschätzte Zeit unter ihnen, denn so lange geht der Kampf weiter: Ein Rudel, das in 20 s fällt, hält keine Abklingzeit
-für einen Burst in 60 s zurück. Ohne Messung – ein Boss vor dem ersten Schaden, eine Phase, in
+geheilt hat, und ohne Gegner gälte jedes Warten als kostenlos. Kämpfen mehrere Gegner, zählt die Zeit bis zum Fall des letzten
+(`DataCenter.PackTimeToKillCorrected`, „Das Ende der Gruppe“), denn so lange geht der Kampf weiter: Ein Rudel, das in 20 s fällt, hält keine Abklingzeit
+für einen Burst in 60 s zurück. Die längste Einzelschätzung trüge dort nicht: Ein noch unberührter Gegner hat keine, und der nächste im Rudel fällt schneller, sobald alle auf ihn schlagen. Ohne Messung – ein Boss vor dem ersten Schaden, eine Phase, in
 der er nicht fällt – wartet die Abklingzeit auf den Buff. Leser: Manafication beim Rotmagier, die Abklingzeiten vor der
 Mondflöte beim Blaumagier, die eigenen Verstärker vor einer Pause (K1) und Phantom Aim („Ein Verstärker, der ihm folgt:
 Phantom Aim“).

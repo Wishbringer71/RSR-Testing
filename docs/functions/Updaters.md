@@ -63,7 +63,7 @@ Asks the current rotation for the next action each frame, tracks combat, movemen
 | static ActionUpdater() | \_disposalTokens = EzIPC.Init(typeof(ActionUpdater), "RotationSolverReborn.ActionUpdater"); | abgeleitet |
 | UpdateCombatInfo() | Refreshes per frame what the rotation reads about the fight: combat time, Blue Mage and duty slots, movement and life times, and the burst and speed records. | beschrieben |
 | UpdateCombatTime(long) | Follows the game's combat flag, notes start and end of a fight in the trace and the learning records, and sets DataCenter.CombatTimeRaw in seconds (0 out of combat). | beschrieben |
-| UpdateLifetime(long) | Sets the seconds the player has been dead or alive in DataCenter, each capped at 10 and 0 while the other applies; both are 0 without a player. A change of area restarts the alive time. | beschrieben |
+| UpdateLifetime(long) | Sets the seconds the player has been dead or alive in DataCenter, each capped at 10 and 0 while the other applies; both are 0 without a player. A change of area restarts the alive time. Notes the moment of each death (LastOwnDeathTick). | beschrieben |
 | UpdateMoving(long) | Sets how long the player has been moving or standing still in DataCenter, in seconds, each capped at 10 and 0 while the other applies. | beschrieben |
 | UpdateNextAction() | Runs the current rotation and stores its next action and next GCD; both become null without a player or rotation, with no result or on an exception, which is logged. Afterwards feeds the action trace and the idle and burst watches. | beschrieben |
 | UpdateSlots() | Reads the active Blue Mage spells and the duty actions into DataCenter; clears each list once the player leaves the job or the duty. | beschrieben |

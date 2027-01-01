@@ -47,8 +47,6 @@ Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz
 - *Blaumagier, Schaden:* Pfeife und Kribbeln vor jeder Schwinge; Gesang und Ätherfunken nur bis zur Monddämmerung gerechnet, im Fenster nur der stärkste; Eisiger Nebel vor einem Treffer auf
   ihn; Rubin-Dynamo ab zwei Gegnern vor Zermalmendem Geist; Kette aus Widder und Ultravibration vor Todesstufe 5; Verhängnis vor Rakete in langen Kämpfen; Ewige Flammen und Zauberatem
   nicht unter Totalabwehr neben einem anderen Blaumagier. Konzept 01.
-- *Phantom-Jobs:* Phantom-Zielen und jede andere gehaltene Abklingzeit rechnen mit dem Gegner, der am längsten lebt (`HoldCostsFullUse`); Drain Touch vor den nächsten
-  Zauber des Nekromanten, Lance sofort. Konzept 03.
 - *Gegner, die Angriffe von Seite und Rücken zurückwerfen* (Hänsel und Gretel): kein Angriff aus dieser Richtung. *Zielart „High HP in packs“:* neben einem Boss zuerst
   dessen Begleiter. *Rückwurf:* Engagement zählt nicht als Fernangriff. Konzept 03.
 - *Beastmaster, Sicherheit:* Seelenschmerz bereithalten, solange ein bekannter unterbrechbarer Wirker lebt; schützendes oder aufhaltendes Entfesseln in Gefahr und am Pull vor allen

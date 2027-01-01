@@ -340,6 +340,9 @@ internal static partial class DataCenter
 		}
 	}
 
+	/// <summary>When the player last died, in milliseconds of <see cref="Environment.TickCount64"/>; 0 before the first death.</summary>
+	internal static long LastOwnDeathTick { get; set; }
+
 	// A blue mage counts in the role of his Aetheric Mimicry through IsJobCategory (A526, A559).
 	/// <summary>
 	/// True while a living party member has the role, the player left out when asked. With healing and raising of party

@@ -47,5 +47,12 @@
   "kind": "present",
   "situation": "a Machinist on the Reborn rotation whose Wildfire target dies before Wildfire ends",
   "match": "machinist: Detonator with [1-6] stacks on .* forecast to die in \\d+[.,]\\d s"
+ },
+ {
+  "id": "necromancer-own-doom-deaths",
+  "archive": "A1745",
+  "kind": "absent",
+  "situation": "phantom necromancer",
+  "match": "phantom necromancer: not healed to full in time"
  }
 ]

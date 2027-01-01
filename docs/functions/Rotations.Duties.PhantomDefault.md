@@ -10,7 +10,7 @@ Ein Typ aus Rotations.Duties.
 
 Serves as the default rotation of the phantom jobs of the Occult Crescent: offers their attacks, heals, raises, mitigation, interrupts and dispels by the options set. Phantom Aim waits for the job's next burst when that costs no use over the rest of the fight. (beschrieben)
 
-[PhantomDefault.BurstAlignment.cs](../../RotationSolver/Rotations/Duties/PhantomDefault.BurstAlignment.cs) · [PhantomDefault.Oracle.cs](../../RotationSolver/Rotations/Duties/PhantomDefault.Oracle.cs) · [PhantomDefault.cs](../../RotationSolver/Rotations/Duties/PhantomDefault.cs)
+[PhantomDefault.BurstAlignment.cs](../../RotationSolver/Rotations/Duties/PhantomDefault.BurstAlignment.cs) · [PhantomDefault.Necromancer.cs](../../RotationSolver/Rotations/Duties/PhantomDefault.Necromancer.cs) · [PhantomDefault.Oracle.cs](../../RotationSolver/Rotations/Duties/PhantomDefault.Oracle.cs) · [PhantomDefault.cs](../../RotationSolver/Rotations/Duties/PhantomDefault.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -21,8 +21,10 @@ Serves as the default rotation of the phantom jobs of the Occult Crescent: offer
 | DefenseSingleGCD(out IAction?) | As DutyRotation.DefenseSingleGCD: Offers a duty GCD that protects one member, asked before the job's own while single defence is due. | Auszug |
 | DispelAbility(IAction, out IAction?) | As DutyRotation.DispelAbility: Offers a duty ability that removes a harmful status, asked while a dispel is due. Asks in this order, each under conditions of its own: base.DispelAbility(), RecuperationPvE, base.DispelAbility(). | Auszug |
 | DisplayDutyStatus() | Draws the base duty status and, for a phantom Oracle, how many cards are left in the prediction. | beschrieben |
+| DrainTouchGoesFirst | = DrainTouchStatusStrategyUsage != DrainTouchStatusStrategy.NoDrainTouch | abgeleitet |
 | EmergencyAbility(IAction, out IAction?) | As DutyRotation.EmergencyAbility: Offers a duty ability ahead of the job's emergency abilities; not asked during a no-casting phase. | Auszug |
 | EmergencyGCD(IAction?, out IAction?) | As DutyRotation.EmergencyGCD: Offers a duty GCD ahead of everything the job's rotation would choose; gets the player's commanded action, which may be null. | Auszug |
+| FindNecromancerSpell(out IAction?) | The spell the Necromancer would cast now, by the weakness of its target; none while it could kill the caster. | beschrieben |
 | GeneralAbility(IAction, out IAction?) | As DutyRotation.GeneralAbility: Offers a duty ability that fits at any time, asked near the end of the ability choice, with or without enemies. | Auszug |
 | GeneralGCD(out IAction?) | As DutyRotation.GeneralGCD: Offers a duty GCD for damage, asked before the job's own once heals, defence and raises have nothing to do. | Auszug |
 | GetActivePredictionCard() | Returns the phantom Oracle action whose prediction status the player carries now; null when there is none. | beschrieben |
@@ -33,10 +35,11 @@ Serves as the default rotation of the phantom jobs of the Occult Crescent: offer
 | HealSingleAbility(IAction, out IAction?) | As DutyRotation.HealSingleAbility: Offers a duty ability that heals one member, asked before the job's own while a single heal is due. | Auszug |
 | HealSingleGCD(out IAction?) | As DutyRotation.HealSingleGCD: Offers a duty GCD that heals one member, asked before the job's own. | Auszug |
 | HoldForOwnWindow() | Under "Save Phantom Attacks": the job's own window is closed. Notes since when it stands open, so it is asked on every pass over the attacks. | 1× bestätigt |
-| HoldsAimForBurst() | Whether a ready Phantom Aim waits for the burst: not in a burst now, the next one due in w s by the measured cadence, and waiting costs no use that runs in full before the hostile target falls ( CustomRotation.HoldCostsFullUse). | 1× bestätigt |
+| HoldsAimForBurst() | Whether a ready Phantom Aim waits for the burst: not in a burst now, the next one due in w s by the measured cadence, and waiting costs no use that runs in full before the last enemy falls ( CustomRotation.HoldCostsFullUse). | beschrieben |
 | InterruptAbility(IAction, out IAction?) | As DutyRotation.InterruptAbility: Offers a duty ability that interrupts an enemy's cast, asked before the job's own while an interrupt is due. | Auszug |
 | InvulnerabilityKeptForStarfall() | Returns whether the Oracle's own invulnerability is ready and set aside for Starfall. | beschrieben |
 | LastCardStarfall(out IAction?) | Plays Starfall as the last card, where letting it lapse costs damage over time: behind the Oracle's own invulnerability if that is ready, else only above the HP it costs. | beschrieben |
+| Learnt(IBaseAction) | The phantom level a spell needs stands in its own check. | beschrieben |
 | MoveForwardAbility(IAction, out IAction?) | As DutyRotation.MoveForwardAbility: Offers a duty ability that carries the player forward, asked before the job's own on that command and never under Bind. | Auszug |
 | MyInterruptGCD(out IAction?) | As DutyRotation.MyInterruptGCD: Offers a duty GCD that interrupts an enemy's cast, asked before the job's own while an interrupt is due. | Auszug |
 | OnFrameUpdate() | UpdateOraclePrediction(); | abgeleitet |
@@ -47,12 +50,14 @@ Serves as the default rotation of the phantom jobs of the Occult Crescent: offer
 | ShouldHoldBurst() | Returns whether phantom attacks should be saved: SaveForBurstWindow is on and the job's rotation is not in its burst window. | beschrieben |
 | StarfallSurvived() | Returns whether the player lives through Starfall now and through the time until the next heal: under an invulnerability, or above its cost with a heal close by - a Phantom Rejuvenation ending within a GCD, or a living healer in the party … | beschrieben |
 | StarfallWaitsForRejuvenation() | Returns whether Starfall should wait because a running Phantom Rejuvenation will heal the player later than the next GCD and before the Starfall card runs out. Writes one trace line per wait. | beschrieben |
+| SurvivesOwnDoom() | Whether a spell of the Necromancer may doom the player: at full HP, with no such Doom running and a living healer in the party, the player included. | beschrieben |
 | UpdateOraclePrediction() | Follows the phantom Oracle's prediction: fills the deck when the first card shows, and takes a card out once the next one follows. Clears everything without a card or without the Oracle job. | beschrieben |
 | UseBlackMage(out IAction?) | Gives the phantom Black Mage attacks: Occult Flare, then Occult Fire III, Blizzard III and Thunder III on a target weak to their element, then Thunder III, Blizzard III and Fire III in that order on any target. False for other phantom jobs. | beschrieben |
 | UseBlueMage(out IAction?) | Gives the phantom Blue Mage attacks: Occult Missile, Occult Aqua Breath, then the Occult Aero spells from the highest rank down. False for other phantom jobs. | beschrieben |
-| UseNecromancer(out IAction?) | Gives the Necromancer spells while the Drain Touch option allows it: each on a target weak to its element (Chaos Drive, Hell Wind, Deep Freeze), then Doomsday. | beschrieben |
+| UseDrainTouchWithSpells(out IAction?) | Drain Touch for damage, tied to the spells it belongs to: at once under their Doom, which it helps to heal, and when no spell is due; with a spell due before it where the setting wants the potency, otherwise behind it. | beschrieben |
+| UseNecromancer(out IAction?) | Casts the spell FindNecromancerSpell names, as the setting wants it: under Drain Touch; without it, once Drain Touch is back at most a GCD after the spell; or under it where it is back within a GCD. False for other phantom jobs. | beschrieben |
 | UseOtherPhantomJobs(out IAction?) | Gives the GCD of the phantom jobs without a method of their own, one fixed list. | beschrieben |
 | UseRedMage(out IAction?) | Gives the phantom Red Mage spells on a target weak to them: Occult Blizzard II, Occult Thunder II, Occult Fire II. | beschrieben |
 | UseSummoner(out IAction?) | Gives the phantom Summoner attacks: Megaflare, then Thunderstorm, Judgment Bolt and Hellfire on a target weak to their element, then the same three in that order on any target. False for other phantom jobs. | beschrieben |
 | UseUtility(out IAction?) | Gives the phantom jobs' supporting GCDs ahead of all attacks: in combat Aetherial Gain, then Occult Dispel; out of combat Hasty Mirage. | beschrieben |
-| WaitsForBurst(IBaseAction) | Under "Save Phantom Attacks", for a job whose window is no burst: attack waits for the burst the clock expects (a gap as long as a tincture lasts) when it loses no use over the time the target has left - ⌊R/r⌋ = ⌊(R − w)/r⌋ with r its … | 1× bestätigt |
+| WaitsForBurst(IBaseAction) | Under "Save Phantom Attacks", for a job whose window is no burst: attack waits for the burst the clock expects (a gap as long as a tincture lasts) when it loses no use before the last enemy falls ( CustomRotation.HoldCostsUse), and goes at … | beschrieben |

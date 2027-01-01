@@ -89,7 +89,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | BMRVulnerableEndIn | Seconds until the vulnerability window ends. Returns float.MaxValue if no vulnerability end is predicted. | 1× bestätigt |
 | BMRVulnerableIn | Seconds until the boss becomes vulnerable (takes extra damage). Returns float.MaxValue if no vulnerability window is predicted. | 1× bestätigt |
 | BMRVulnWithin(float) | True when BMR reports a vulnerability window within the specified seconds. Always false when BMR is inactive, or when the user has UseBmrTimeline disabled. | 1× bestätigt |
-| BuffReturnsAfterDeath(IBaseAction) | Whether buff comes back only after the current target dies: its recast ends at or after the target's corrected time to kill. | 1× bestätigt |
+| BuffReturnsAfterDeath(IBaseAction) | Whether buff comes back only after the last enemy in combat falls ( FightLeft, as HoldCostsUse). | beschrieben |
 | BurstMedicineAheadOfAttacks(out IAction?) | In combat, with an enemy in maximum range and the rotation's tincture window open, asks for the burst tincture; the ability chain calls it ahead of the attack abilities. False in all other cases or when no tincture may go. | beschrieben |
 | BurstMedicineWindow | Whether the rotation's burst window for a tincture is open in the running fight. | 1× bestätigt |
 | CanCastHeals | = !StatusHelper.PlayerHealingPunished() | abgeleitet |
@@ -157,6 +157,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | FallsWithin(ActionID) | Whether the player stands in the critical class, or the measured course of his HP brings him there while protection would last by its effect text. | 1× bestätigt |
 | FallsWithin(IBattleChara, ActionID) | FallsWithin(ActionID) for a member a healer protects. | 1× bestätigt |
 | FightEndsWithin(int, IBaseAction?) | Whether the last boss leaves room for no more weaponskills than count: what a gauge without a window of its own still holds goes now, one per weaponskill. Concept 03, "K2 – Kampfende: Grundlagen" (A1304). True when the fight ends with them. | 1× bestätigt |
+| FightLeft | How long there is still something to hit: the corrected time until the last enemy in combat falls ( DataCenter.PackTimeToKillCorrected); NaN while none has a measured fall. | beschrieben |
 | FillerHealDue | Whether the filler heal ("Use GCD heals when there's nothing else to do") would heal now: the party's forecast minimum lies under its line. | beschrieben |
 | FindAreaDanger(out string) | Returns whether a living party member is in the critical health class, or the announced area hit would put an unprotected one there. Gives the reason as text for the trace, empty when there is no danger. | beschrieben |
 | FindNeeded(List\<PlanCandidate\>, int, List\<PlanCandidate\>, List\<PlanCandidate\>, float, float, int) | The plan's members and the own mitigation standing or on its way that the hit cannot be survived without - no bundle without it survives, the invulnerability not counted as a replacement (concept 09, "Andere Pfade, die dem Plan ein Glied … | 1× bestätigt |
@@ -220,8 +221,8 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | HoldAreaDefenseForDamage(bool, string) | HoldAreaDefense for a hold that keeps a weave free for damage: it delays the defence and never drops it. | 1× bestätigt |
 | HoldAutomaticAbilities | = WaitingForActionUpdate | abgeleitet |
 | HoldCapsCharges(IBaseAction, float) | Whether holding action for holdSeconds lets all its charges stand full before the hold ends: the recharge stops there, and every second at the maximum is recast lost that pushes each later use back. | 1× bestätigt |
-| HoldCostsFullUse(IBaseAction, float, float) | HoldCostsUse for an effect that lasts effectSeconds: only uses whose effect runs in full before the target falls count, and a hold after which none does costs one (A1293). | 1× bestätigt |
-| HoldCostsUse(IBaseAction, float) | Whether holding action for holdSeconds costs it a use before the hostile target dies: fewer of its recasts fit into the target's corrected time to kill after the hold than without it - The Balance's test for aligning a cooldown with a buff … | 1× bestätigt |
+| HoldCostsFullUse(IBaseAction, float, float) | HoldCostsUse for an effect that lasts effectSeconds: only uses whose effect runs in full before the last enemy falls count, and a hold after which none does costs one (A1293). | beschrieben |
+| HoldCostsUse(IBaseAction, float) | Whether holding action for holdSeconds costs it a use before the last enemy in combat falls: fewer of its recasts fit into that time ( FightLeft) after the hold than without it - The Balance's test for aligning a cooldown with a buff … | beschrieben |
 | HoldDefenceForTankbuster() | True while the player's rated defence is held: under an invulnerability that covers what comes or is planned for the only tankbuster, or beside a survivable plan, whose members stay free (AllowedDefenceOnSelf). | beschrieben |
 | HoldPartyHeal(bool, string) | Whether a strategic hold of a heal the player casts on the party stands. | 1× bestätigt |
 | HoldSelfHeal(bool, string) | Whether a strategic hold of a heal the player casts on itself stands; it yields when the player is in the critical class. The same universal layer as the defense holds, for the one member such a heal can reach. True while the hold stands. | 1× bestätigt |
@@ -476,7 +477,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | RunningSwiftGoesToRaise | Whether a raise takes the Swiftcast or Dualcast already running. | 1× bestätigt |
 | RunningSwiftHeldForRaise(bool) | The GCD heal of a raiser who is no healer waits while the running Swiftcast or Dualcast goes to a raise that would be chosen now (concept 11, "Zustand von Spontaneität", A1279); the healers carry their own lock with their own option. | 1× bestätigt |
 | RunningSwiftKeptForRaise | Whether a running Swiftcast is kept for a raise that would go now, so no heal, defence or damage GCD spends it - only while the raise takes it; otherwise the next spell spends it, and it does not run out unused (A504). | 1× bestätigt |
-| SavedForNothing(IBaseAction) | Whether a gauge saved for window is lost with the boss: no fight follows this one and the window comes back only after the boss dies. | 1× bestätigt |
+| SavedForNothing(IBaseAction) | Whether a gauge saved for window is lost with the boss: no fight follows this one and the window comes back only after the last enemy falls. | beschrieben |
 | SavesALife(IAction?) | Concept 03, "Zielkreis von Hand: RSR drückt nicht dazwischen" (A1204): whether action saves a life and so goes past a circle the player is placing - the emergency heal ability, the invulnerability or tankbuster means in LifeSavingAhead, or … | 1× bestätigt |
 | SecondsSinceLastNextGCDChange | Seconds elapsed since the last NextGCD change. Returns a large value if never changed. | 1× bestätigt |
 | SetPlan(TankbusterPlan) | Makes this the current tankbuster plan and writes it to the trace. | beschrieben |

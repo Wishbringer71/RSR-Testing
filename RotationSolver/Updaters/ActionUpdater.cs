@@ -328,6 +328,7 @@ internal static partial class ActionUpdater
 			break;
 			case false when _isDead:
 			_startDeadTick = now;
+			DataCenter.LastOwnDeathTick = now;
 			break;
 		}
 
