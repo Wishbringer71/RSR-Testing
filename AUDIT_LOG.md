@@ -46926,6 +46926,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Wirkung im Kampf:* keine.
 - *Prüfgrad:* Bau, Differenz gelesen.
 
+### A1823 · Konzept 25: die Jobabschnitte nennen den geltenden Stand (01.01.2027)
+
+- *Befund:* Die acht Jobabschnitte (A1501 bis A1509) erzählten je Aktion, was RSR vorher tat und was es „jetzt“ tut; der geltende Stand stand hinten, die Nullvariante hieß nur „wie bisher“.
+- *Behoben:* Je Aktion zuerst die Regel, dann ihr Grund; das frühere Verhalten steht, wo es die Regel begründet, als Folge ohne sie. Die Nullvariante nennt ihren Inhalt. Die Rechnung beim Schwarzmagier vergleicht in einer Richtung (8.625 gegen 11.250 je GCD, rund ein Viertel weniger).
+- *Wirkung im Kampf:* keine.
+- *Ebenfalls gelesen, ohne Befund:* Konzept 21, Z29 gegen `RunChance` und `RiskSize`; Konzept 15, Ninjutsu unter Kassatsu gegen `CanPrepare` (fragt die Stufe mit); der Satz zum Tausch am Schatz („it brings … against …“) meint den fallengelassenen Gegenstand und nennt dessen Wert zuerst.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
