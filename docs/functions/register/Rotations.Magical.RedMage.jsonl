@@ -102,7 +102,7 @@
 {"k":"RDM_Reborn.ManaficationComboSeconds","c":"9c1a9af35c9f","t":"09d96406a7f1","w":"session-1744","s":"2027-01-01T03:53Z","v":[]}
 {"k":"RDM_Reborn.MoveBackAbility(IAction, out IAction?)","c":"fa40d3fa67a8","s":"2026-12-31T20:24Z"}
 {"k":"RDM_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"673173230141","s":"2026-12-31T20:24Z"}
-{"k":"RDM_Reborn.RaiseGCD(out IAction?)","c":"41ad40f27e91","s":"2026-12-31T20:24Z"}
+{"k":"RDM_Reborn.RaiseGCD(out IAction?)","c":"37d300f92f52","s":"2027-01-01T08:27Z"}
 {"k":"RDM_Reborn.SwiftcastForDamage","c":"925f5259159c","s":"2026-12-31T20:13Z"}
 {"k":"RedMageRotation","c":"4e63828291fc","x":"Base of the Red Mage rotations: exposes both mana gauges, mana stacks and own statuses, names Verraise as the resurrection, works out the mana wanted for the melee combo, and sets the use conditions of the Red Mage actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RedMageRotation.BlackMana","c":"8897893b0be4","s":"2026-12-31T18:00Z"}

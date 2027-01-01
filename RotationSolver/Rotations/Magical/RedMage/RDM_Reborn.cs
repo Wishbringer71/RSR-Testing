@@ -304,7 +304,8 @@ public sealed partial class RDM_Reborn : RedMageRotation
 		// out. With no enemy to cast it on - between pulls, the boss untargetable - no spell did, and the raise waited for
 		// Swiftcast up to its whole recast. Vercure needs no enemy and brings Dualcast in one cast; on the player, who need
 		// not be hurt. The raise path offers it where it would offer a hard cast, so the hard cast setting still decides.
-		if (!HasDualcast && !HasSwift && !JoltPvE.CanUse(out _)
+		// Not below Verraise's own cost: Vercure then brings nobody back sooner and only takes its MP from the raise (A1790).
+		if (!HasDualcast && !HasSwift && CurrentMp >= VerraisePvE.Info.MPNeed && !JoltPvE.CanUse(out _)
 			&& VercurePvE.CanUse(out act, skipStatusProvideCheck: true, targetOverride: TargetType.Self))
 		{
 			return true;

@@ -578,7 +578,7 @@ einen langen Savage-Kampf). Werte aus den Spielblättern (xivapi, 03.11.2026), S
   - im Stehen sofort, wenn Dualcast gerade läuft (nach jedem hartgewirkten Zauber), sonst einen GCD später, rund 2,5 s
     (Jolt III 2 s Wirkzeit, dann Verraise mit Dualcast);
   - ohne Gegner für Jolt – zwischen zwei Rudeln, der Boss nicht anvisierbar – über Vercure auf dich selbst (2 s, kein
-    Gegner nötig, auch bei voller LP), dann Verraise mit Dualcast (A615, BossMods Magier-KI ebenso). Vercure geht über den
+    Gegner nötig, auch bei voller LP), dann Verraise mit Dualcast (A615, BossMods Magier-KI ebenso), sobald sein Mana für Verraise reicht (A1790): Vercure (500 MP) und Verraise (2400 MP) kosten zusammen 2900; ein früheres Vercure holt den Toten nie eher, und käme der Gegner oder Spontaneität zuerst zurück, fehlten die 500 MP für 7,5 s. Vercure geht über den
     Hartwirk-Zweig, also nur, wo „Hard-cast raise" einen Hartwirk erlaubt, und nur im Stehen;
   - jede weitere Wiederbelebung einen GCD später;
   - im Laufen nur mit schon laufendem Dualcast, sonst erst, wenn der Rotmagier 2 s stehen kann: Acceleration gilt nur für Verthunder III, Veraero III und

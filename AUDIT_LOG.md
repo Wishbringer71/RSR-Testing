@@ -46647,6 +46647,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt, weil der Zauber zuerst gefragt wird – gilt im GCD-Pfad, der Fähigkeitenpfad fragt die Feder davor; (2) Option falsch, wenn dem Spieler Mana fehlt – Revive, Occult Raise und Variant Raise kosten laut Blatt Action nichts; Variant Raise II hat einen begrenzten Vorrat und zählt deshalb nicht; (3) nichts ändert sich – ohne Feder oder mit abgeschalteter Option, wie vorher.
 - *Prüfgrad:* Code, Spielblatt, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Ausgeschaltete Option.
 
+### A1790 · Rotmagier: Vercure für Dualcast erst, wenn das Mana für Verraise reicht (01.01.2027)
+
+- *Anlass:* Nebenbefund K11-N1. Ohne Ziel für Jolt wirkt der Rotmagier Vercure auf sich, um Verraise mit Dualcast zu wirken (A615); warum Verraise scheiterte, fragte die Stelle nicht.
+- *Wirkung im Kampf:* Unter 2400 MP ging Vercure (500 MP, Blatt Action, 01.01.2027) trotzdem. Kam danach der Gegner oder Spontaneität zurück, lag der Tote 7,5 s länger (500 MP bei 200 MP je 3 s).
+- *Behebung:* Die Regel verlangt die Kosten von Verraise. Optionen: 2900 MP verlangen (beides zusammen) – holt den Toten später, weil Mana auch während Vercure wiederkommt; ab 1900 MP (Dualcast hält 15 s) – gleich schnell ohne Gegner, schlechter mit; gewählt 2400.
+- *Falsifikation:* (1) kein Defekt – widerlegt, Verraise wird auch am Mana abgelehnt; (2) Option falsch, weil früher wirken Zeit spart – die Summe 2900 bestimmt den Zeitpunkt, nicht die Reihenfolge; (3) nichts ändert sich – mit 2400 MP und mehr, der Regelfall.
+- *Prüfgrad:* Rechnung, Code, Compile. Keine Vorhersage: Das Mana steht in keiner Spurzeile zur Wiederbelebung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
