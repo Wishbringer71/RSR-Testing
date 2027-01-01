@@ -1,5 +1,3 @@
-using ECommons.DalamudServices;
-
 namespace RotationSolver.Engine.Helpers;
 
 public static partial class StatusHelper
@@ -20,7 +18,7 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool RaisesDamageDealt(StatusID statusId)
 	{
-		return _raidBuffOnMember.GetOrAdd((uint)statusId, static key => TextSaysAny(key, _onMember));
+		return TextSaysAny(_raidBuffOnMember, statusId, _onMember);
 	}
 
 	/// <summary>
@@ -29,7 +27,7 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool RaisesDamageTaken(StatusID statusId)
 	{
-		return _raidBuffOnEnemy.GetOrAdd((uint)statusId, static key => TextSaysAny(key, _onEnemy));
+		return TextSaysAny(_raidBuffOnEnemy, statusId, _onEnemy);
 	}
 
 	private static readonly string[] _onMember =
@@ -37,32 +35,4 @@ public static partial class StatusHelper
 		"critical hit rate and direct hit rate are increased"];
 
 	private static readonly string[] _onEnemy = ["damage taken is increased", "critical hits are taken is increased"];
-
-	// One read of the status's English text against several phrases; TextSays caches one phrase per status.
-	private static bool TextSaysAny(uint statusId, string[] phrases)
-	{
-		try
-		{
-			var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-			if (sheet == null || !sheet.TryGetRow(statusId, out var row))
-			{
-				return false;
-			}
-
-			var text = row.Description.ToString();
-			foreach (var phrase in phrases)
-			{
-				if (text.Contains(phrase, StringComparison.OrdinalIgnoreCase))
-				{
-					return true;
-				}
-			}
-
-			return false;
-		}
-		catch (Exception)
-		{
-			return false;
-		}
-	}
 }

@@ -46802,6 +46802,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Gegenthese:* „Nur die Kanten von A1805 zurückholen reicht“: Dieselbe Auflösung machte den älteren Fehler erst bei zwei weiteren Jobs sichtbar; ohne ihn zu beheben, wären 13 falsche Kanten hinzugekommen.
 - *Prüfgrad:* zwei Selbsttestfälle (Helfer mit einer, zwei und keiner gewirkten Aktion; Ausdruckskörper nach fremder Sperre), Differenz der Matrix ganz gelesen.
 
+### A1807 · Ein Leser für den englischen Wirktext eines Status statt siebzehn Kopien (01.01.2027)
+
+- *Anlass:* Klonsuche (jscpd 4.0.5, ab 50 Token) nach A1806: 106 Klone, 1,09 % der Zeilen; 43 berühren Fork-Zeilen, davon der größte Teil Dateiköpfe. Der größte echte Klon ist das Lesen des englischen Statustexts.
+- *Befund:* Siebzehn Fragen in neun Dateien trugen je Blatt holen, Zeile suchen, Ausnahme fangen, Antwort merken. Sie verhielten sich beim Fehlschlag verschieden: Todeszähler und Marschbefehl lasen erneut, die übrigen behielten „nein“ bis zum Sitzungsende – darunter die Unverwundbarkeit eines Gegners, die Aktionssperre und „endet im Tod“.
+- *Behoben:* `StatusHelper.TextAnswer` (`StatusHelper.Text.cs`) liest einmal; jede Frage bringt nur ihr Urteil. Ein Fehlschlag wird erneut versucht, eine fehlende Sprachfassung (`UnsupportedLanguageException`) einmal festgestellt. Rund 220 Zeilen weniger.
+- *Wirkung im Kampf:* bei lesbarem Blatt keine; die Urteile sind wortgleich. Ein Fehlschlag ist nicht beobachtet.
+- *SWOT:* Stärke: eine Korrektur gilt für jede Frage. Schwäche: eine Stelle, an der ein Fehler alle trifft; sie ist fünfzehn Zeilen lang und antwortet im Zweifel wie jede Kopie zuvor. Chance: weitere Statusfragen kosten eine Zeile. Bedrohung: dauerhafter Fehlschlag je Frame als Ausnahme; der bekannte Fall ist abgefangen.
+- *Falsifikation:* „Der Todeszähler liest `CanDispel` jetzt aus dem Blatt der Client-Sprache“: Die Spalte ist sprachunabhängig. „Der Aufruf legt je Frame etwas an“: Alle Urteile sind statisch, das Argument geht als Parameter.
+- *Prüfgrad:* Bau, Differenz ganz gelesen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

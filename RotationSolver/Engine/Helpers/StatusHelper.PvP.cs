@@ -71,24 +71,8 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool NullifiesCrowdControl(uint statusId)
 	{
-		return _nullifiesCrowdControl.GetOrAdd(statusId, static key =>
-		{
-			try
-			{
-				var sheet = ECommons.DalamudServices.Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				if (sheet == null || !sheet.TryGetRow(key, out var row))
-				{
-					return false;
-				}
-
-				var text = row.Description.ToString();
-				return Nullifies.IsMatch(text) && CrowdControlNamed.IsMatch(text);
-			}
-			catch (Exception)
-			{
-				return false;
-			}
-		});
+		return TextAnswer(_nullifiesCrowdControl, statusId, static text =>
+			Nullifies.IsMatch(text) && CrowdControlNamed.IsMatch(text));
 	}
 
 	/// <summary>Whether the character carries a status that nullifies the crowd control Purify lifts.</summary>

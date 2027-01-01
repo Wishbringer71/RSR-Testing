@@ -82,34 +82,13 @@ internal static partial class NoCastingStatusHelper
 
 	/// <summary>
 	/// Classifies a status by its English effect text: every action does harm, acting at one moment does harm, or
-	/// neither. Kept per status; an unreadable sheet counts as neither for the rest of the session.
+	/// neither. An unreadable sheet counts as neither.
 	/// </summary>
 	private static StopKind KindOf(uint statusId)
 	{
-		if (_kinds.TryGetValue(statusId, out var known))
-		{
-			return known;
-		}
-
-		var kind = StopKind.None;
-		try
-		{
-			if (Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English) is { } sheet
-				&& sheet.TryGetRow(statusId, out var row))
-			{
-				var text = row.Description.ToString();
-				kind = EveryActionWording.IsMatch(text) ? StopKind.EveryAction
-					: MomentWording.IsMatch(text) ? StopKind.Moment : StopKind.None;
-			}
-		}
-		catch (Exception)
-		{
-			// A sheet that cannot be read answers nothing; a listed status keeps the window before its end.
-			kind = StopKind.None;
-		}
-
-		_kinds[statusId] = kind;
-		return kind;
+		return StatusHelper.TextAnswer(_kinds, statusId, static text =>
+			EveryActionWording.IsMatch(text) ? StopKind.EveryAction
+			: MomentWording.IsMatch(text) ? StopKind.Moment : StopKind.None);
 	}
 
 	/// <summary>

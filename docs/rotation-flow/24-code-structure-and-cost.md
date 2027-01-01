@@ -362,6 +362,19 @@ Hilfe nur im Fork-Fenster spart nichts; `DiagnosticsWindow` gegen `NextActionWin
 Kampf. Die Klone in Upstreams PvP-Rotationen, Konfigurationsklassen und Jobrotationen behandelt
 „Analyzer auf Fork-Zeilen“.
 
+**Was ein Status laut englischem Wirktext tut, beantwortet ein Leser** (A1807). Die Fragen daran – verhindert er jeden
+Schaden, tötet ihn der nächste Treffer, hält er Aktionen auf, endet er bei voller Heilung, ist er Stachel, Todeszähler,
+Marschbefehl – unterscheiden sich nur im Urteil über den Text. Das Lesen selbst steht einmal: `StatusHelper.TextAnswer`
+(`StatusHelper.Text.cs`) nimmt den Zwischenspeicher der Frage, die Status-Id und das Urteil.
+*Was behalten wird:* die Antwort auf einen gelesenen Text, auch „nein“ für eine Zeile, die das Blatt nicht führt. Ein Lesen,
+das scheitert, antwortet „nein“ und wird beim nächsten Mal erneut versucht; eine Antwort aus einem Fehlschlag gälte sonst bis
+zum Ende der Sitzung, und ein unverwundbarer Gegner bliebe solange Ziel. Führt der Client keine englischen Blätter
+(`UnsupportedLanguageException`), ist das eine Eigenschaft der Installation: Es wird einmal festgestellt und nicht je Status
+und Frame als Ausnahme wiederholt.
+*Gegenthese:* „Jeden Fehlschlag behalten ist billiger“: Der Preis einer Ausnahme je Frame entsteht nur bei dauerhaftem Fehlen,
+und das ist der behaltene Fall.
+*Nicht darüber:* Fragen an Spalten des Blatts (`TryGetStatusRow`, sprachunabhängig) und Suchen über alle Zeilen.
+
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt, für
 diesen einen Aufruf. Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das schwächste

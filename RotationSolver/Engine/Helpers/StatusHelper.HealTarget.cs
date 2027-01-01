@@ -15,18 +15,8 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool TurnsWorseOnExpiry(StatusID statusId)
 	{
-		return !EndsInDeath(statusId) && _turnsWorse.GetOrAdd((uint)statusId, static key =>
-		{
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				return sheet != null && sheet.TryGetRow(key, out var row) && WorseOnExpiry.IsMatch(row.Description.ToString());
-			}
-			catch (Exception)
-			{
-				return false;
-			}
-		});
+		return !EndsInDeath(statusId) && TextAnswer(_turnsWorse, (uint)statusId, static text =>
+			WorseOnExpiry.IsMatch(text));
 	}
 
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _holdsActions = new();
@@ -76,29 +66,13 @@ public static partial class StatusHelper
 
 	/// <summary>
 	/// True when the status' English effect text matches the wording and does not describe a sleep; false when the
-	/// sheet cannot be read. Answers are kept in the table given, failures included.
+	/// sheet cannot be read. Answers are kept in the table given.
 	/// </summary>
 	private static bool TextHolds(System.Collections.Concurrent.ConcurrentDictionary<uint, bool> known, StatusID statusId,
 		System.Text.RegularExpressions.Regex wording)
 	{
-		return known.GetOrAdd((uint)statusId, static (key, wording) =>
-		{
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				if (sheet == null || !sheet.TryGetRow(key, out var row))
-				{
-					return false;
-				}
-
-				var text = row.Description.ToString();
-				return wording.IsMatch(text) && !AsleepWording.IsMatch(text);
-			}
-			catch (Exception)
-			{
-				return false;
-			}
-		}, wording);
+		return TextAnswer(known, (uint)statusId, wording,
+			static (text, wording) => wording.IsMatch(text) && !AsleepWording.IsMatch(text));
 	}
 
 	/// <summary>
@@ -108,24 +82,10 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool EndsInDeath(StatusID statusId)
 	{
-		return _endsInDeath.GetOrAdd((uint)statusId, static key =>
+		return TextAnswer(_endsInDeath, (uint)statusId, static text =>
 		{
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				if (sheet == null || !sheet.TryGetRow(key, out var row))
-				{
-					return false;
-				}
-
-				// "KO" as the game writes it, in capitals; "death" in any case.
-				var text = row.Description.ToString();
-				return text.Contains("KO", StringComparison.Ordinal) || text.Contains("death", StringComparison.OrdinalIgnoreCase);
-			}
-			catch (Exception)
-			{
-				return false;
-			}
+			// "KO" as the game writes it, in capitals; "death" in any case.
+			return text.Contains("KO", StringComparison.Ordinal) || text.Contains("death", StringComparison.OrdinalIgnoreCase);
 		});
 	}
 
@@ -215,19 +175,8 @@ public static partial class StatusHelper
 	// Whether the status's own text in the English sheet holds the phrase, once per status and phrase.
 	private static bool TextSays(System.Collections.Concurrent.ConcurrentDictionary<uint, bool> known, StatusID statusId, string phrase)
 	{
-		return known.GetOrAdd((uint)statusId, static (key, phrase) =>
-		{
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				return sheet != null && sheet.TryGetRow(key, out var row)
-					&& row.Description.ToString().Contains(phrase, StringComparison.OrdinalIgnoreCase);
-			}
-			catch (Exception)
-			{
-				return false;
-			}
-		}, phrase);
+		return TextAnswer(known, (uint)statusId, phrase,
+			static (text, phrase) => text.Contains(phrase, StringComparison.OrdinalIgnoreCase));
 	}
 
 	/// <summary>
@@ -371,25 +320,9 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool EndsWhenFullyHealed(uint statusId)
 	{
-		return _endsWhenFullyHealed.GetOrAdd(statusId, static key =>
-		{
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				if (sheet == null || !sheet.TryGetRow(key, out var row))
-				{
-					return false;
-				}
-
-				var text = row.Description.ToString();
-				return text.Contains("dissipates once fully healed", StringComparison.OrdinalIgnoreCase)
-					|| text.Contains("dissipates upon being healed", StringComparison.OrdinalIgnoreCase);
-			}
-			catch (Exception)
-			{
-				return false;
-			}
-		});
+		return TextAnswer(_endsWhenFullyHealed, statusId, static text =>
+			text.Contains("dissipates once fully healed", StringComparison.OrdinalIgnoreCase)
+				|| text.Contains("dissipates upon being healed", StringComparison.OrdinalIgnoreCase));
 	}
 
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _deathCounter = new();
@@ -401,36 +334,12 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool IsDeathCounter(uint statusId)
 	{
-		if (_deathCounter.TryGetValue(statusId, out var known))
-		{
-			return known;
-		}
-
-		// Review A1001: only a read that worked is kept - a sheet not ready or a failed read is asked again next time.
-		try
-		{
-			var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-			if (sheet == null)
-			{
-				return false;
-			}
-
-			if (!sheet.TryGetRow(statusId, out var row))
-			{
-				return _deathCounter[statusId] = false;
-			}
-
-			var text = row.Description.ToString();
-			// Review A990: a counter Esuna ends goes to the healers' cleanse; walking for it would follow any goal zone of the
-			// module, the cure's or another mechanic's.
-			return _deathCounter[statusId] = text.Contains("death when", StringComparison.OrdinalIgnoreCase)
-				&& text.Contains("counter reaches zero", StringComparison.OrdinalIgnoreCase)
-				&& !row.CanDispel && !EndsWhenFullyHealed(statusId);
-		}
-		catch (Exception)
-		{
-			return false;
-		}
+		// A counter Esuna ends goes to the healers' cleanse; walking for it would follow any goal zone of the module, the
+		// cure's or another mechanic's (A990).
+		return TextAnswer(_deathCounter, statusId, static text =>
+				text.Contains("death when", StringComparison.OrdinalIgnoreCase)
+				&& text.Contains("counter reaches zero", StringComparison.OrdinalIgnoreCase))
+			&& !(TryGetStatusRow(statusId, out var row) && row.CanDispel) && !EndsWhenFullyHealed(statusId);
 	}
 
 	// A573: whether the character carries a status that ends only at full HP.

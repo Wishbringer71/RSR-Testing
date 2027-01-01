@@ -1841,7 +1841,7 @@ The statuses under which acting harms the player, told by their own effect text:
 |---|---|---|
 | DamagesEveryAction(uint) | Whether the status deals damage with every action for as long as it lasts, whatever language the client shows. True for such a status; false when the sheet cannot be read. | 1× bestätigt |
 | Judge() | The penalty of a moment, hit and end within a GCD of each other. | beschrieben |
-| KindOf(uint) | Classifies a status by its English effect text: every action does harm, acting at one moment does harm, or neither. Kept per status; an unreadable sheet counts as neither for the rest of the session. | beschrieben |
+| KindOf(uint) | Classifies a status by its English effect text: every action does harm, acting at one moment does harm, or neither. An unreadable sheet counts as neither. | beschrieben |
 | NoteEnded() | A moment that has passed, with the player's last action before it: one trace line, what a penalty is read against, and for a status that punished past its end the start of the GCD held beyond it. | beschrieben |
 | ObserveHitOnSelf(ActionEffectSet, ulong) | Notes damage of the player to himself: as such a moment passes, that is its penalty (\<see cref="Judge"/\>). Any other effect of his is noted as the landing of his last action. | beschrieben |
 | Read() | Reads the player's statuses for the seconds until acting harms him: Harm is 0 under a status that hurts with every action and for a GCD past the end of one that punished an action there, else the next harmful moment; Window is the start of … | beschrieben |

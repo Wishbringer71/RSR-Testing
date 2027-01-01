@@ -56,44 +56,30 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static AttackKinds CounteredAttacks(uint statusId)
 	{
-		return _counteredAttacks.GetOrAdd(statusId, static key =>
+		return TextAnswer(_counteredAttacks, statusId, static text =>
 		{
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				if (sheet == null || !sheet.TryGetRow(key, out var row))
-				{
-					return AttackKinds.None;
-				}
-
-				var text = row.Description.ToString();
-				if (!HitsAttackers.IsMatch(text) && !(Reflects.IsMatch(text) && ReflectsAttacks.IsMatch(text)))
-				{
-					return AttackKinds.None;
-				}
-
-				var kinds = AttackKinds.None;
-				if (text.Contains("physical", StringComparison.OrdinalIgnoreCase))
-				{
-					kinds |= AttackKinds.Physical;
-				}
-
-				if (text.Contains("magic", StringComparison.OrdinalIgnoreCase) || text.Contains("-aspected", StringComparison.OrdinalIgnoreCase))
-				{
-					kinds |= AttackKinds.Magic;
-				}
-
-				if (text.Contains("ranged", StringComparison.OrdinalIgnoreCase))
-				{
-					kinds |= AttackKinds.Ranged;
-				}
-
-				return kinds == AttackKinds.None ? AttackKinds.Any : kinds;
-			}
-			catch (Exception)
+			if (!HitsAttackers.IsMatch(text) && !(Reflects.IsMatch(text) && ReflectsAttacks.IsMatch(text)))
 			{
 				return AttackKinds.None;
 			}
+
+			var kinds = AttackKinds.None;
+			if (text.Contains("physical", StringComparison.OrdinalIgnoreCase))
+			{
+				kinds |= AttackKinds.Physical;
+			}
+
+			if (text.Contains("magic", StringComparison.OrdinalIgnoreCase) || text.Contains("-aspected", StringComparison.OrdinalIgnoreCase))
+			{
+				kinds |= AttackKinds.Magic;
+			}
+
+			if (text.Contains("ranged", StringComparison.OrdinalIgnoreCase))
+			{
+				kinds |= AttackKinds.Ranged;
+			}
+
+			return kinds == AttackKinds.None ? AttackKinds.Any : kinds;
 		});
 	}
 
@@ -104,19 +90,8 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool CountersFromBehindOnly(uint statusId)
 	{
-		return _countersFromBehindOnly.GetOrAdd(statusId, static key =>
-		{
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				return sheet != null && sheet.TryGetRow(key, out var row)
-					&& row.Description.ToString().Contains("from the sides and rear are turned back", StringComparison.OrdinalIgnoreCase);
-			}
-			catch (Exception)
-			{
-				return false;
-			}
-		});
+		return TextAnswer(_countersFromBehindOnly, statusId, static text =>
+			text.Contains("from the sides and rear are turned back", StringComparison.OrdinalIgnoreCase));
 	}
 
 	/// <summary>
@@ -138,19 +113,8 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool DiesToAnyHit(uint statusId)
 	{
-		return _diesToAnyHit.GetOrAdd(statusId, static key =>
-		{
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				return sheet != null && sheet.TryGetRow(key, out var row)
-					&& row.Description.ToString().Contains("Taking damage results in instant death", StringComparison.OrdinalIgnoreCase);
-			}
-			catch (Exception)
-			{
-				return false;
-			}
-		});
+		return TextAnswer(_diesToAnyHit, statusId, static text =>
+			text.Contains("Taking damage results in instant death", StringComparison.OrdinalIgnoreCase));
 	}
 
 	/// <summary>
@@ -163,27 +127,11 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static AttackKinds NullifiedAttacks(uint statusId)
 	{
-		return _nullifiedAttacks.GetOrAdd(statusId, static key =>
-		{
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				if (sheet == null || !sheet.TryGetRow(key, out var row))
-				{
-					return AttackKinds.None;
-				}
-
-				var text = row.Description.ToString();
-				return text.Contains("Impervious to most physical attacks", StringComparison.Ordinal) ? AttackKinds.Physical
-					: text.Contains("Impervious to most attacks", StringComparison.Ordinal) ? AttackKinds.Any
-					: text.Contains("Reflecting magic", StringComparison.Ordinal) ? AttackKinds.Magic
-					: AttackKinds.None;
-			}
-			catch (Exception)
-			{
-				return AttackKinds.None;
-			}
-		});
+		return TextAnswer(_nullifiedAttacks, statusId, static text =>
+			text.Contains("Impervious to most physical attacks", StringComparison.Ordinal) ? AttackKinds.Physical
+				: text.Contains("Impervious to most attacks", StringComparison.Ordinal) ? AttackKinds.Any
+				: text.Contains("Reflecting magic", StringComparison.Ordinal) ? AttackKinds.Magic
+				: AttackKinds.None);
 	}
 
 	/// <summary>A1221: whether this status nullifies a physical hit on its bearer.</summary>

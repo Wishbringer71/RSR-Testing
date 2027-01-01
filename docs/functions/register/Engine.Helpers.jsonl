@@ -1246,7 +1246,7 @@
 {"k":"NoCastingStatusHelper","c":"7ddfa1eefb9e","t":"d267305aa826","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"NoCastingStatusHelper.DamagesEveryAction(uint)","c":"ef6e97daaf3d","t":"54e9efc6fc69","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"NoCastingStatusHelper.Judge()","c":"3f329692f27c","t":"430f68149c37","w":"session-1733","s":"2027-01-01T02:20Z","v":[]}
-{"k":"NoCastingStatusHelper.KindOf(uint)","c":"a8308aa2928f","t":"1e738a65c30a","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"NoCastingStatusHelper.KindOf(uint)","c":"429aafe9ff44","t":"6abe822b3cb4","w":"session-1807","s":"2027-01-01T09:26Z","v":[]}
 {"k":"NoCastingStatusHelper.NoteEnded()","c":"d373e162cb43","t":"81fa62885219","w":"session-1733","s":"2027-01-01T02:20Z","v":[]}
 {"k":"NoCastingStatusHelper.ObserveHitOnSelf(ActionEffectSet, ulong)","c":"2a092a937030","t":"2d4b41f86e32","w":"session-1733","s":"2027-01-01T02:20Z","v":[]}
 {"k":"NoCastingStatusHelper.Read()","c":"6d04c5e69edb","t":"68061609ecac","w":"session-1733","s":"2027-01-01T02:20Z","v":[]}
@@ -1666,14 +1666,14 @@
 {"k":"StatusHelper.CarriesTankbusterVulnerability(IBattleChara)","c":"9ecf9b3103e7","t":"04140c17165f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.CarriesVulnerabilityUp(IBattleChara)","c":"fd8048adc1a9","t":"ee71e87a538f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.ContainsId(uint, ReadOnlySpan<StatusID>)","c":"a41872192987","x":"True when the id is one of the statuses given.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"StatusHelper.CounteredAttacks(uint)","c":"e193452e7f66","t":"1d068ab7c6ef","w":"session-1746","s":"2027-01-01T04:11Z","v":[]}
-{"k":"StatusHelper.CountersFromBehindOnly(uint)","c":"b81f6befa67f","t":"21ca3e8be1d8","w":"session-1746","s":"2027-01-01T04:11Z","v":[]}
+{"k":"StatusHelper.CounteredAttacks(uint)","c":"496fb3a2171e","t":"1d068ab7c6ef","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
+{"k":"StatusHelper.CountersFromBehindOnly(uint)","c":"8cf14b18b882","t":"21ca3e8be1d8","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.DeathStillLikely(IBattleChara, float)","c":"777d14f75008","t":"326588bc7699","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"StatusHelper.DiesToAnyHit(uint)","c":"beb462af8adc","t":"358dedc651f7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"StatusHelper.DiesToAnyHit(uint)","c":"e3789cae9f92","t":"358dedc651f7","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.DoomNeedHealing(IBattleChara)","c":"a17bb62d537a","t":"62b9a0835bbd","x":"True when the target, looked up anew in the object table, carries a status only full healing ends: a Doom of DoomHealStatus, or any status whose text says it ends once fully healed (Gradual Petrification, Accretion, True Walking Dead). False when it is gone.","why":"'because of Doomed To Heal status' - also true for every status that ends at full HP, not a Doom alone: StatusHelper.cs:140, StatusHelper.HealTarget.cs:354-355","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"StatusHelper.EndsInDeath(StatusID)","c":"ad4afb227474","t":"2a5b3d5866d7","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"StatusHelper.EndsWhenFullyHealed(uint)","c":"68450ec882b0","t":"208caa97d291","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"StatusHelper.FacingBoundOf(uint)","c":"b11fca237c2e","t":"b39b9c983b82","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"StatusHelper.EndsInDeath(StatusID)","c":"5f5671d63fed","t":"2a5b3d5866d7","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
+{"k":"StatusHelper.EndsWhenFullyHealed(uint)","c":"57222b6d61d5","t":"208caa97d291","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
+{"k":"StatusHelper.FacingBoundOf(uint)","c":"952ce969436f","t":"0d85dce7ba6a","w":"session-1807","s":"2027-01-01T09:26Z","v":[]}
 {"k":"StatusHelper.ForgetRunOut(DateTime, float)","c":"5a8d37ea7bf9","t":"4564f43b27f1","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"StatusHelper.FullHealingDeadline(IBattleChara)","c":"cebe0efdd132","t":"f312031cb4ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.GetStatusName(StatusID)","c":"613bf91d57fe","x":"Returns a status' name in the client's language; empty when it has no row.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -1705,7 +1705,7 @@
 {"k":"StatusHelper.IsDamageUp(uint)","c":"b0aa7bf7e652","t":"4b72ef840d22","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.IsDangerous(IStatus)","c":"456e8f0524b0","t":"9168dac173dd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.IsDangerous(in GameStatus, float)","c":"ba7f50485dc6","x":"True when a debuff that can be dispelled and lasts longer than minRemaining (seconds) should go first: it ends in death, has more than two stacks, runs longer than 20 seconds or is on the dangerous list.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"StatusHelper.IsDeathCounter(uint)","c":"6621be27541b","t":"69ac71e40635","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"StatusHelper.IsDeathCounter(uint)","c":"a3e87ff5e032","t":"69ac71e40635","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.IsFromPlayer(in GameStatus, ulong)","c":"a8be09a2dbf5","t":"d5bb49bd8bf6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.IsHealOverTime(StatusID)","c":"795c33499b64","t":"7cd9bd7954ef","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.IsHealingArea(StatusID)","c":"2089e4403955","t":"29b6794fc996","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1735,8 +1735,8 @@
 {"k":"StatusHelper.NoteOwnedObjects()","c":"0a9d26fb44f1","t":"83b811d88ea6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.NoteOwnedObjectsWhileOff()","c":"fecea9a87f4a","t":"33b567c71992","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.NoteTankbusterStatuses(List<uint>)","c":"850f76ef9e73","t":"364381987743","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"StatusHelper.NullifiedAttacks(uint)","c":"60265539d138","t":"4e1ff19b6fcd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"StatusHelper.NullifiesCrowdControl(uint)","c":"029d9029ffef","t":"18c3a0f060a4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"StatusHelper.NullifiedAttacks(uint)","c":"0497d238a72a","t":"4e1ff19b6fcd","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
+{"k":"StatusHelper.NullifiesCrowdControl(uint)","c":"8b4012e1636f","t":"18c3a0f060a4","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.NullifiesEveryHit(uint)","c":"6de57b7ff634","t":"714439835a1b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.NullifiesMagicHit(uint)","c":"b0dca1c6742f","t":"632360ce5fed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.NullifiesPhysicalHit(uint)","c":"5e76c556b65d","t":"5c7a5d3eb6d9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1753,11 +1753,11 @@
 {"k":"StatusHelper.PlayerStatusTime(bool, ReadOnlySpan<StatusID>)","c":"af772a544d7b","t":"7fc34ceeca2d","x":"Returns the seconds left on the player's earliest-ending matching status, without taking off the GCD's rest; 0 when there is none or it has just run out; float.MaxValue for one shown at 0 because it has no end, and while one is just being applied.","why":"'raw remaining time', 0 if none - returns float.MaxValue for a lasting status and while one is being applied, StatusHelper.cs:235-241, 564, StatusHelper.Lasting.cs:51-53","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"StatusHelper.PlayerWillStatusEnd(float, bool, ReadOnlySpan<StatusID>)","c":"c78d482b27fd","t":"9accda960a5d","x":"True when none of the statuses will be on the player any more in time seconds: none is there now, or the one ending first ends by then. False while one is just being applied or has no end.","why":"'end after' reads as outlasting that time; it is true when the earliest ends within it, and also when none is there: StatusHelper.cs:199-200","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"StatusHelper.PlayerWillStatusEndGCD(uint, float, bool, ReadOnlySpan<StatusID>)","c":"3b4bdb2c24f5","t":"0c9f8d836b76","x":"True when none of the statuses will be on the player any more in gcdCount GCDs plus offset seconds: none is there now, or the one ending first ends by then. False while one is just being applied or has no end; False without a player.","why":"'end after' reads as outlasting that time; it is true when the earliest ends within it, and also when none is there: StatusHelper.cs:199-200","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"StatusHelper.RaisesDamageDealt(StatusID)","c":"5f46cf84f48b","t":"efbe090cdf86","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"StatusHelper.RaisesDamageTaken(StatusID)","c":"2d649ff32abb","t":"208d4c76799f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"StatusHelper.RaisesDamageDealt(StatusID)","c":"e6fa97473658","t":"efbe090cdf86","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
+{"k":"StatusHelper.RaisesDamageTaken(StatusID)","c":"5c09e99daf90","t":"208d4c76799f","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.ReflectsMagic(uint)","c":"259ed58d0fc6","t":"9a7a102fff9d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"StatusHelper.RestrictsResurrection(uint)","c":"590163dcdf9d","t":"f939b59f0744","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"StatusHelper.StatesInvulnerability(uint)","c":"7b844cfed560","t":"c78f64d5c6e9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"StatusHelper.RestrictsResurrection(uint)","c":"902db371274a","t":"f939b59f0744","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
+{"k":"StatusHelper.StatesInvulnerability(uint)","c":"73d894ed5805","t":"c78f64d5c6e9","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.StatusNameOf(uint)","c":"466bd404f4fe","t":"37d286f2d68e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.StatusOff(StatusID)","c":"88904d9d5284","t":"334765447438","x":"Removes the specified status from the player by the /statusoff chat command, only while RSR is active and he has it; otherwise does nothing.","why":"'Remove the specified status' - does nothing while RSR is not active, and acts on the player only, StatusHelper.cs:411-423","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"StatusHelper.StatusStack(IBattleChara, bool, ReadOnlySpan<StatusID>)","c":"eb3f80832e24","t":"3eee16a58a34","x":"Returns the lowest stack count among the matching statuses on the character; 0 when there is none, 255 while one is just being applied and for a status that carries no stack number.","why":"a caller would read 255 as a stack count: byte.MaxValue while applied, StatusHelper.cs:303-306, and for Param 0, StatusHelper.cs:590","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -1765,13 +1765,15 @@
 {"k":"StatusHelper.StopsRegeneration(uint)","c":"a4f6e9632876","t":"83365bdd4fd9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.TankbusterVulnerabilityRemaining(IBattleChara)","c":"4603a38c659c","t":"d3cd74b9225b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.TellsInvulnerability(uint)","c":"528b358ce0bf","t":"07eac406612e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"StatusHelper.TextHolds(System.Collections.Concurrent.ConcurrentDictionary<uint, bool>, StatusID, System.Text.RegularExpressions.Regex)","c":"ae8f3b298d29","t":"463452e373a4","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"StatusHelper.TextSays(System.Collections.Concurrent.ConcurrentDictionary<uint, bool>, StatusID, string)","c":"552ec9a007ee","t":"b90169189743","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"StatusHelper.TextSaysAny(uint, string[])","c":"b6caa939a88a","t":"bd6e0a083c5f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"StatusHelper.TextAnswer`1(ConcurrentDictionary<uint, TAnswer>, uint, Func<string, TAnswer>)","c":"d8a063103bfd","t":"1dfbf962b07a","w":"session-1807","s":"2027-01-01T09:26Z","v":[]}
+{"k":"StatusHelper.TextAnswer`2(ConcurrentDictionary<uint, TAnswer>, uint, TArgument, Func<string, TArgument, TAnswer>)","c":"a775a4b5a6df","t":"d1a0b37315c4","w":"session-1807","s":"2027-01-01T09:26Z","v":[]}
+{"k":"StatusHelper.TextHolds(System.Collections.Concurrent.ConcurrentDictionary<uint, bool>, StatusID, System.Text.RegularExpressions.Regex)","c":"674dfb784401","t":"2023e7067771","w":"session-1807","s":"2027-01-01T09:26Z","v":[]}
+{"k":"StatusHelper.TextSays(System.Collections.Concurrent.ConcurrentDictionary<uint, bool>, StatusID, string)","c":"23e374aa5d2d","t":"b90169189743","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
+{"k":"StatusHelper.TextSaysAny(ConcurrentDictionary<uint, bool>, StatusID, string[])","c":"d369cee8fec6","t":"6f52ebe42497","w":"session-1807","s":"2027-01-01T09:26Z","v":[]}
 {"k":"StatusHelper.TimedStatusLeft(IBattleChara, uint)","c":"f5e78a6f17c1","t":"3c64e04ec3c5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.TryGetStatusRow(uint, out StatusRow)","c":"ca14e1440bbf","s":"2026-12-31T18:00Z"}
-{"k":"StatusHelper.TurnsWorseOnExpiry(StatusID)","c":"88001f32e9a9","t":"466cac8f081a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"StatusHelper.UnableToExecuteActions(uint)","c":"2215ebd2532b","t":"7063aa1bbca8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"StatusHelper.TurnsWorseOnExpiry(StatusID)","c":"2e8e8b6e782c","t":"466cac8f081a","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
+{"k":"StatusHelper.UnableToExecuteActions(uint)","c":"d428b47212be","t":"7063aa1bbca8","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.WalkingDeadCarriedBySelfHeal(IBattleChara, out string)","c":"7e9d66515910","t":"1f2aa40ee1f2","w":"session-1773","s":"2027-01-01T07:23Z","v":[]}
 {"k":"StatusHelper.WalkingDeadIsSecured(IBattleChara)","c":"61fbf0b0152d","t":"632b74dad51a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.WalkingDeadRisk(IBattleChara)","c":"ba2809aed945","t":"7f66a3305052","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}

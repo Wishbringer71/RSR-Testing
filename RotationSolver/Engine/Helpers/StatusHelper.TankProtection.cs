@@ -252,8 +252,7 @@ public static partial class StatusHelper
 
 	private static HashSet<uint>? _amnesiaIds;
 
-	private static readonly Dictionary<uint, bool> _unableToExecuteActions = [];
-	private static readonly object _unableGate = new();
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _unableToExecuteActions = new();
 	private static readonly Regex UnableWording = new("unable to execute actions", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
 	/// <summary>
@@ -264,28 +263,7 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool UnableToExecuteActions(uint statusId)
 	{
-		lock (_unableGate)
-		{
-			if (_unableToExecuteActions.TryGetValue(statusId, out var known))
-			{
-				return known;
-			}
-
-			var result = false;
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English);
-				result = sheet != null && sheet.TryGetRow(statusId, out var row) && UnableWording.IsMatch(row.Description.ToString());
-			}
-			catch (Exception)
-			{
-				// A sheet that cannot be read answers nothing; the LockActions flag still holds.
-				result = false;
-			}
-
-			_unableToExecuteActions[statusId] = result;
-			return result;
-		}
+		return TextAnswer(_unableToExecuteActions, statusId, static text => UnableWording.IsMatch(text));
 	}
 
 	/// <summary>
