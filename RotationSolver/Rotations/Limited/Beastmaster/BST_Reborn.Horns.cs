@@ -162,6 +162,19 @@ public sealed partial class BST_Reborn
 		}
 	}
 
+	// Whether this horn can be called now, and its action.
+	private bool CallHorn(HornOrder horn, out IAction? act)
+	{
+		act = null;
+		return horn switch
+		{
+			HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
+			HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
+			HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
+			_ => false,
+		};
+	}
+
 	// The call of the next horn while no familiar is out - by the situation (B1 to B5), else in horn order.
 	private bool CallNextHorn(out IAction? act)
 	{
@@ -178,51 +191,10 @@ public sealed partial class BST_Reborn
 		{
 			act = null;
 
-			if (FirstHorn switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			})
-			{
-				return true;
-			}
-
-			if (SecondHorn switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			})
-			{
-				return true;
-			}
-
-			if (ThirdHorn switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			})
-			{
-				return true;
-			}
-
-			// Horn order fallback if the above fails for some reason
-			if (FirstBattlehornPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			if (SecondBattlehornPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			if (ThirdBattlehornPvE.CanUse(out act))
+			// The configured order first; then each horn by its number, for an order that names one horn twice.
+			if (CallHorn(FirstHorn, out act) || CallHorn(SecondHorn, out act) || CallHorn(ThirdHorn, out act)
+				|| CallHorn(HornOrder.FirstBattlehorn, out act) || CallHorn(HornOrder.SecondBattlehorn, out act)
+				|| CallHorn(HornOrder.ThirdBattlehorn, out act))
 			{
 				return true;
 			}
@@ -346,13 +318,7 @@ public sealed partial class BST_Reborn
 			return false;
 		}
 
-		var pressed = call switch
-		{
-			HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-			HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-			HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-			_ => false,
-		};
+		var pressed = CallHorn(call, out act);
 		if (pressed)
 		{
 			TraceHorn($"{call} ({PetOnHorn(call)}) called: {why}");

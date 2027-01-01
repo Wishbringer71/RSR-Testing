@@ -413,35 +413,8 @@ public sealed partial class BST_Reborn
 			}
 		}
 
-		var best = (BeastmasterPet[])current.Clone();
-		HornPlanScore? bestScore = null;
-		foreach (var a in options[I])
-		{
-			foreach (var b in options[II])
-			{
-				if (b.Pet != BeastmasterPet.None && b.Pet == a.Pet)
-				{
-					continue;
-				}
-
-				foreach (var c in options[III])
-				{
-					if (c.Pet != BeastmasterPet.None && (c.Pet == a.Pet || c.Pet == b.Pet))
-					{
-						continue;
-					}
-
-					var score = Score(a, b, c, current, required);
-					if (bestScore is not { } known || score.CompareTo(known) > 0)
-					{
-						bestScore = score;
-						best[I] = a.Pet;
-						best[II] = b.Pet;
-						best[III] = c.Pet;
-					}
-				}
-			}
-		}
+		BeastmasterPet[] best = BestPlan(options, current, required) is [var first, var second, var third]
+			? [first.Pet, second.Pet, third.Pet] : current;
 
 		var what = $"{(boss ? $"the boss {next.Name}" : $"a pack of {pack}")}, {required} that heal or protect"
 			+ $"{(_dangerInArea ? " (danger seen in this area)" : string.Empty)}";
@@ -621,7 +594,7 @@ public sealed partial class BST_Reborn
 			currentPets[h] = h < selected.Count && selected[h] < team.Length ? (BeastmasterPet)team[selected[h]].PetId : BeastmasterPet.None;
 		}
 
-		var best = BestPlan(options, currentPets, required, none);
+		var best = BestPlan(options, currentPets, required) ?? [none, none, none];
 
 		var wanted = new List<int>();
 		foreach (var option in best)
@@ -768,7 +741,7 @@ public sealed partial class BST_Reborn
 		FinalTeam.Clear();
 		FinalLossPerUse = LossPerUse(fights[0]);
 		FinalBattle = fights[0];
-		foreach (var option in BestPlan(finalOptions, new BeastmasterPet[Horns.Length], SafeFamiliarsWanted(boss: true), none))
+		foreach (var option in BestPlan(finalOptions, new BeastmasterPet[Horns.Length], SafeFamiliarsWanted(boss: true)) ?? [])
 		{
 			if (option.Pet != BeastmasterPet.None)
 			{
@@ -836,11 +809,12 @@ public sealed partial class BST_Reborn
 		}
 	}
 
-	// The plan of three horns the score ranks first, from each horn's options; a familiar on one horn only.
-	private HornOption[] BestPlan(List<HornOption>[] options, BeastmasterPet[] currentPets, int required, HornOption none)
+	// The plan of three horns the score ranks first, from each horn's options, a familiar on one horn only; null when no
+	// three options go together.
+	private HornOption[]? BestPlan(List<HornOption>[] options, BeastmasterPet[] currentPets, int required)
 	{
 		HornPlanScore? bestScore = null;
-		var best = new[] { none, none, none };
+		HornOption[]? best = null;
 		foreach (var a in options[I])
 		{
 			foreach (var b in options[II])

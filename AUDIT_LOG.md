@@ -46820,6 +46820,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Wirkung im Kampf:* bei lesbarem Blatt keine.
 - *Prüfgrad:* Bau, Namensabgleich mit dem Spielblatt; im Spiel nicht beobachtet.
 
+### A1809 · Beastmaster: eine Suche nach den drei Hörnern, ein Druck je Horn (01.01.2027)
+
+- *Befund:* Der Plan vor einem Kampf in der Welt trug die Suche nach der besten Dreierbelegung ein zweites Mal neben `BestPlan` (Hornfenster und Endkampf im Crucible). Der Druck eines Horns stand viermal aus, dazu dreimal einzeln.
+- *Behoben:* Alle drei Pläne fragen `BestPlan`; er antwortet „keine“, wenn keine Belegung zulässig ist, und der Plan der Welt behält dann die Hörner wie sie sind. `CallHorn` ruft ein Horn.
+- *Wirkung im Kampf:* keine; Wertung, Reihenfolge und Rückfall sind gleich.
+- *Gegenthese:* „`BestPlan` konnte bisher leere Hörner zurückgeben, in der Welt hieße das, alle zu leeren“: Genau deshalb unterscheidet er jetzt „keine“ von „leer“.
+- *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
+- *Aktionsmatrix:* Sechs Kanten „Regel prüft“ zwischen den drei Hörnern fallen weg; sie entstanden aus der Fallunterscheidung im Ausdruck, kein Horn hängt an einem anderen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

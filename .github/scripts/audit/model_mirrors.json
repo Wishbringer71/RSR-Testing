@@ -30,14 +30,14 @@
  },
  "bst_assign_model": {
   "functions": {
-   "BST_Reborn.AssignBetweenFights()": "38687d740aae",
-   "BST_Reborn.BestPlan(List<HornOption>[], BeastmasterPet[], int, HornOption)": "b854818ed10d",
+   "BST_Reborn.AssignBetweenFights()": "9bb6f61f096a",
+   "BST_Reborn.BestPlan(List<HornOption>[], BeastmasterPet[], int)": "c7cb280706c1",
    "BST_Reborn.Option(BeastmasterPet, HornOrder, bool, int, CrucibleBoard.Enemy[]?, uint)": "b9bfa3c692a3",
    "BST_Reborn.Score(HornOption, HornOption, HornOption, BeastmasterPet[], int)": "7da90d290f97",
    "BST_Reborn.HornPlanScore.CompareTo(HornPlanScore)": "a84ab23ff745"
   },
   "compared": "2027-01-01",
-  "found": "As in the code for a dungeon without a living healer: required, fitting, damage, after a danger, kept, safe, healing Trick. With a healer the code requires one fewer before a boss. Not in the model: what decides on a Crucible board (weakness, resistance, interrupt, lasting, rank), and a partial ward for a required place - a stopping Trick counts as one since 2027-01-01."
+  "found": "A1809: the plan before a fight in the open asks the same search as the other two; choice and score unchanged"
  },
  "bst_capture_model": {
   "functions": {
@@ -66,12 +66,12 @@
  },
  "bst_horn_model": {
   "functions": {
-   "BST_Reborn.CallNextHorn(out IAction?)": "20639bd6502a",
-   "BST_Reborn.SituationalHorn(out IAction?, out bool)": "1f79b4141ec7",
+   "BST_Reborn.CallNextHorn(out IAction?)": "f27e37c97e06",
+   "BST_Reborn.SituationalHorn(out IAction?, out bool)": "23d2b0eef3fd",
    "BST_Reborn.SafeBy(FamiliarProfile, OneWithNatureOrder, bool, bool, bool, bool)": "13b20222eddf"
   },
   "compared": "2027-01-01",
-  "found": "The code calls as RULES does: in danger one that heals or protects, else the weakest Trick first, and with 100 familiar TP at the call the strongest first. Not in the model: what decides on a Crucible board, the pack coming at you, enemies in Deep Freeze."
+  "found": "A1809: the horn calls go through one helper, same order and same fallback; the model's order is unchanged"
  },
  "burst_downtime_model": {
   "functions": {

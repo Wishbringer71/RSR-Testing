@@ -380,6 +380,12 @@ Schaden bleiben bei den Namen des Generators (`IdsByNamePrefix`): Er führt sie 
 Blätter.
 *Nicht darüber:* Fragen an Spalten des Blatts (`TryGetStatusRow`, sprachunabhängig) und Suchen über alle Zeilen.
 
+**Beastmaster: eine Suche nach den drei Hörnern, ein Druck je Horn** (A1809). Der Plan vor einem Kampf in der Welt, der des
+Hornfensters und der des Endkampfs im Crucible wählen aus den Möglichkeiten je Horn die Dreierbelegung mit der besten Wertung, kein
+Begleiter auf zwei Hörnern: `BestPlan`. Er sagt „keine“, wenn keine Belegung zulässig ist, und jeder Aufrufer behält dann, was er
+hat – in der Welt die Hörner, wie sie sind. Ein Horn ruft `CallHorn`, in der Lage, in der eingestellten Reihenfolge und im
+Rückfall gleich. Grund: Was eine Belegung besser macht, gälte sonst nur vor einem der drei Kämpfe.
+
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt, für
 diesen einen Aufruf. Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das schwächste
