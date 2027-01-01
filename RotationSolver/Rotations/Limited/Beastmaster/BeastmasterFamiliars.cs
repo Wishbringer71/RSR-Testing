@@ -542,7 +542,8 @@ public partial class BeastmasterRotation
 	/// <summary>
 	/// Concept 01, "Zweites Anfreunden" (A1259): whether <paramref name="target"/>, marked by you, is due one more Capture at
 	/// the lower health it holds now: its corrected time to kill is within what remains of the running weaponskill, one more
-	/// and the landing. Once per enemy, and not where the game has not taken one in this session.
+	/// and the landing, or since just before the first Capture it lost as much health as it has left - one more fall like that
+	/// kills it (A1749). Once per enemy, and not where the game has not taken one in this session.
 	/// </summary>
 	internal static bool SecondCaptureDue(IBattleChara target)
 	{
@@ -550,6 +551,12 @@ public partial class BeastmasterRotation
 			|| !watch.Marked || watch.SecondAt != default)
 		{
 			return false;
+		}
+
+		var held = target.GetHealthRatio();
+		if (watch.HeldBefore - held >= held)
+		{
+			return true;
 		}
 
 		var ttk = target.GetCorrectedTTK();
@@ -596,8 +603,13 @@ public partial class BeastmasterRotation
 
 	// An enemy in combat that would be a familiar the player lacks, followed until it falls (A2's trace, A523); when RSR
 	// last chose Capture on it (A528).
+	/// <summary>
+	/// An enemy in combat that would be a familiar the player lacks, followed until it falls (A2's trace, A523); when
+	/// RSR last chose Capture on it (A528); the health it held just before the first Capture (A1749).
+	/// </summary>
 	private readonly record struct CaptureWatch(string Name, BeastmasterPet Pet, bool Aimed, DateTime AimedAt, bool Marked,
-		float Ttk, float MarkLeft = 0f, DateTime MarkPressedAt = default, DateTime SecondAt = default, bool SecondJudged = false);
+		float Ttk, float MarkLeft = 0f, DateTime MarkPressedAt = default, DateTime SecondAt = default, bool SecondJudged = false,
+		float HeldBefore = float.NaN);
 
 	private static readonly Dictionary<ulong, CaptureWatch> _captureWatch = [];
 	private static readonly HashSet<ulong> _captureSeen = [];
@@ -615,9 +627,10 @@ public partial class BeastmasterRotation
 	{
 		var pet = CapturableFamiliar(target);
 		var now = DateTime.UtcNow;
+		var held = target.GetHealthRatio();
 		_captureWatch[target.GameObjectId] = _captureWatch.TryGetValue(target.GameObjectId, out var known)
-			? known with { Aimed = true, AimedAt = now }
-			: new CaptureWatch(target.Name.TextValue, pet, true, now, false, target.GetCorrectedTTK());
+			? known with { Aimed = true, AimedAt = now, HeldBefore = known.Marked || CapturePressedWithinGcd() ? known.HeldBefore : held }
+			: new CaptureWatch(target.Name.TextValue, pet, true, now, false, target.GetCorrectedTTK(), HeldBefore: held);
 	}
 
 	/// <summary>
@@ -694,6 +707,10 @@ public partial class BeastmasterRotation
 			if (marked)
 			{
 				watch = FollowSecondCapture(hostile, watch);
+			}
+			else if (!watch.Marked && !CapturePressedWithinGcd())
+			{
+				watch = watch with { HeldBefore = hostile.GetHealthRatio() };
 			}
 
 			_captureWatch[id] = watch with { Marked = watch.Marked || marked, Ttk = hostile.GetCorrectedTTK() };

@@ -3381,7 +3381,8 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
     - *Auch nach dem Einbruch seit der Markierung* (A1712): Weit unter deiner Stufe markiert A2 beim ersten GCD, bei vollen LP, und
       Anfreunden selbst senkt die Bestie auf wenige LP. Danach fallen ihre LP nicht mehr, eine kurze Restzeit entsteht nicht, und der
       nächste Schlag tötete sie mit der schlechtesten Markierung. Deshalb geht das zweite auch, sobald sie seit der Markierung mehr LP
-      verloren hat, als ihr noch bleiben: Ein Einbruch wie dieser tötet sie. Von 15 % markiert, greift das bei gut 7 %, wie die
+      verloren hat, als ihr noch bleiben: Ein Einbruch wie dieser tötet sie. Gezählt wird ab den LP vor dem ersten Anfreunden, nicht ab der
+      Ankunft der Markierung: Dessen eigener Schaden ist der Einbruch, um den es geht. Von 15 % markiert, greift das bei gut 7 %, wie die
       Restzeit; von 100 % auf 5 % gefallen, sofort. *Gegenthese:* Eine zähe Bestie, die nach der Markierung langsam unter die Hälfte ihrer
       damaligen LP fällt, bekommt das zweite, obwohl ein späteres besser träfe; es verdoppelt die Chance trotzdem und kostet den einen GCD.
     - *Falsifikation:* (1) *Kein Defekt:* Hält das Spiel die erste LP fest, bringt sie nichts und kostet den einen GCD;
@@ -3983,7 +3984,9 @@ situation" ordnet die bereiten Hörner nach Lage.
     - *Im Endkampf auch der Scheidende Schlag* (A1712): Unter derselben Bedingung wie Schlussstich („Gilt im Endkampf eines Bretts“) und mit
       derselben gemessenen Verzögerung geht er ohne Ersatz (1.000, unter Lingering Vantage 1.500, auf Ziel und Umstehende), wenn der Begleiter dich nicht deckt
       und nicht in einer Gefahr heilt. Die Gründe gegen ihn fallen dort weg: Kein Kampf braucht das Horn mehr, und der Begleiter hätte nur noch
-      Sekunden. *Preis:* Fällt die Gruppe schneller als geschätzt, verfällt er.
+      Sekunden. Solange die Sitzung noch kein Entfesseln gemessen hat, wartet er bis zum letzten GCD vor dem Fall, statt wie Schlussstich
+      sofort zu gehen: 1.000 Potenz sind weniger, als der Begleiter bis dahin selbst macht. *Preis:* Fällt die Gruppe schneller als
+      geschätzt, verfällt er.
     - *Preis:* Der Scheidende Schlag ohne Ersatz am Ende jedes anderen Kampfes (bis 1.500) bleibt aus: Ohne Entfesseln danach
       bringt er weniger als der Begleiter, der bis zum Fall weiterkämpft und sein Horn für den nächsten Kampf frei hält
       (außerhalb des Kampfes beginnt keine Abklingzeit). Die Zeit bis zum Fall zählt jeden Gegner im Kampf, nicht nur

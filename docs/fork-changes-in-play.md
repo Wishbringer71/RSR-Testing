@@ -2452,7 +2452,7 @@ off.
 - **Final Sting before the last fight of a board ends.** Final Sting waits for another horn to be ready, so you are
   never left without a familiar. In a board's final fight it goes shortly before the enemies fall when no other horn
   would be back before then, so the Vespula fights on until that moment; held, it was lost, and after that fight no
-  horn is needed.
+  horn is needed. Parting Blow goes in the same last seconds, unless the familiar covers you or its Trick is needed.
 - **The gauge is read where the game keeps it.** TP, the familiar's TP, the active horn, the compass,
   the combo count, Kinship and the instincts now come from the gauge layout Dalamud ships, not from a copy
   with fixed offsets. After a patch that moves them, the Beastmaster keeps choosing axes, horns and combos
@@ -2484,7 +2484,7 @@ off.
   out of combat - the server takes no horn change in a fight, measured on 04.11.2026 - RSR puts on your horns the
   familiars you have that suit what comes next. Before a pack the most damage against it, area Tricks and Tempered
   Releases counted by the enemies they reach; before a boss (the nearest enemy you have not fought yet carries a boss
-  icon) two familiars that heal or protect you, one whose Trick heals among them - below level 18 the familiar out
+  icon) two familiars that heal or protect you, one while a healer of your party lives, one whose Trick heals among them - below level 18 the familiar out
   makes way for one that heals; after a danger in the area one more, before every fight there. The familiar out keeps
   its horn, horns you changed yourself stay until the next fight ends, and nothing changes while the Bestiary is open
   or in the Crucible. It works once RSR has turned itself off after a fight too, so a long way to the boss does not

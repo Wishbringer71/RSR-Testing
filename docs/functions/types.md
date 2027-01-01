@@ -148,7 +148,7 @@
 | TankSwapWatch.Buster | The last tankbuster that hit the player: its source, action and name, the share of his maximum HP it took, and when. | [Engine.Helpers](Engine.Helpers.md#tankswapwatchbuster) |
 | CancelCastUpdater | Cancels the player's running cast when it has become useless or harmful, such as a dead target, a raise already done or a penalty for acting. | [Updaters](Updaters.md#cancelcastupdater) |
 | Wrath\_IPCSubscriber.CancellationReason | One of WrathUserManuallyCancelled, LeaseePluginDisabled, WrathPluginDisabled, LeaseeReleased, AllServicesSuspended. | [Integrations.IPC](Integrations.IPC.md#wrath_ipcsubscribercancellationreason) |
-| BeastmasterRotation.CaptureWatch | An enemy in combat that would be a familiar the player lacks, followed until it falls (A2's trace, A523); when RSR last chose Capture on it (A528). | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationcapturewatch) |
+| BeastmasterRotation.CaptureWatch | An enemy in combat that would be a familiar the player lacks, followed until it falls (A2's trace, A523); when RSR last chose Capture on it (A528); the health … | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationcapturewatch) |
 | ActionTooltip.CareKind | A1010: how an action cares for HP by its effect text. | [Engine.Helpers](Engine.Helpers.md#actiontooltipcarekind) |
 | CarnivaleControl | A control effect the Masked Carnivale briefing lists per enemy (the sheet AOZContentBriefingBNpc). | [Engine.Helpers](Engine.Helpers.md#carnivalecontrol) |
 | CarnivalePick | One point of a stage guide as the window shows it: the spell RSR would put in, or what is missing. | [Rotations.Limited.BlueMage](Rotations.Limited.BlueMage.md#carnivalepick) |

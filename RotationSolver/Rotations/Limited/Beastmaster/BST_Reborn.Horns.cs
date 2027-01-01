@@ -513,4 +513,37 @@ public sealed partial class BST_Reborn
 	/// 1 on the rest.
 	/// </summary>
 	private static float Corrected(float part, float factor) => (part * factor) + 1f - part;
+
+	/// <summary>
+	/// B5 "Wie viel Sicherheit" (A1749): how many of the three horns hold a familiar that heals or protects before the next
+	/// fight - two before a boss, one while a healer of the party lives, as a healing Trick heals only you and the healer
+	/// does so already; one more after a danger in this area.
+	/// </summary>
+	private int SafeFamiliarsWanted(bool boss)
+	{
+		var wanted = boss ? BossSafeFamiliars : 0;
+		if (wanted > 0 && DataCenter.AnyLivingHealer(excludeSelf: true))
+		{
+			wanted--;
+		}
+
+		return _dangerInArea ? wanted + 1 : wanted;
+	}
+
+	/// <summary>
+	/// Whether the familiar out may leave without a successor (A624, A1749): in a board's final fight, where no other horn is
+	/// back before the pack falls and no later fight needs this one, as late as the longest Release of this session took to
+	/// come, plus a GCD. <paramref name="atOnceUnmeasured"/>: at once while none has been measured.
+	/// </summary>
+	private bool RetreatBeforeFall(bool atOnceUnmeasured)
+	{
+		if (!InCombat || !IsInCrucible || !CrucibleBoard.IsFinalFight || !DataCenter.IsPackTimeToKillKnown
+			|| ReplacementHornReadyWithin(DataCenter.PackTimeToKill))
+		{
+			return false;
+		}
+
+		var delay = Math.Max(0f, FamiliarAreas.LongestReleaseDelay);
+		return (atOnceUnmeasured && delay <= 0f) || DataCenter.PackTimeToKill <= delay + DataCenter.DefaultGCDTotal;
+	}
 }

@@ -46238,6 +46238,14 @@ Anlass: Schritt 3, TODO-Zeile „Beastmaster, Schaden“. Gelesen: Konzept 01 (B
 - *Vorhersagen berichtigt:* Zwei von heute (A1730, A1736) trugen als Lage Freitext statt eines Musters auf Spurzeilen und wären nie gewertet worden; sie halten jetzt die Zeilenform. Ein Prüfskript dafür trennte im Versuch nicht: Es meldete sieben richtige Muster neben den zwei falschen.
 - *Prüfgrad:* Wirktexte, ein Mitschnitt, Modell, Compile; im Spiel nicht beobachtet.
 
+### A1749 · Beastmaster: ein Schutzbegleiter mit Heiler, zweites Anfreunden nach dem Einbruch, Scheidender Schlag im Endkampf (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Beastmaster“. Gelesen: Konzept 01 (B5 „Wie viel Sicherheit“, „Zweites Anfreunden“, R1), `AssignBetweenFights`, `SetHornsOnHornScreen`, `PlanFinal`, `SecondCaptureDue`, `WatchCapture`, `AttackAbility`.
+- *Belegung:* Vor einem Boss verlangt RSR einen Begleiter, der heilt oder schützt, solange ein Heiler der Gruppe lebt, sonst zwei; nach einer Gefahr je einen mehr. Die Rechnung stand dreimal, jetzt in `SafeFamiliarsWanted`. Auf den Brettern des Crucible gibt es keinen Heiler, dort ändert sich nichts.
+- *Zweites Anfreunden:* geht auch, sobald die Bestie seit der letzten Messung vor dem ersten Anfreunden mindestens so viele LP verlor, wie ihr bleiben. Weit unter deiner Stufe senkt das erste sie von vollen auf wenige LP; danach fielen sie nicht mehr, und der nächste Schlag tötete sie mit der schlechtesten Markierung. Gemessen wird ab den LP vor dem Drücken, weil die Markierung erst nach dem eigenen Schaden ankommt.
+- *Scheidender Schlag:* geht im Endkampf eines Bretts ohne Ersatzhorn, sobald die Gruppe binnen der längsten gemessenen Ausführung eines Entfesselns plus einem GCD fällt, nicht während der Begleiter dich deckt oder seine Dressur gebraucht wird. Die Bedingung teilt er sich mit Schlussstich (`RetreatBeforeFall`).
+- *Abweichung vom Konzept berichtigt:* „wie Schlussstich“ hätte ohne gemessenes Entfesseln geheißen, den Begleiter bis zu 90 s vor dem Ende für 1.000 Potenz fortzuschicken. Ohne Messung gilt jetzt der letzte GCD.
+- *Prüfgrad:* Code gelesen, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

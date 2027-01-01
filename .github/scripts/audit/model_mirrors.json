@@ -30,24 +30,24 @@
  },
  "bst_assign_model": {
   "functions": {
-   "BST_Reborn.AssignBetweenFights()": "645b0a776813",
+   "BST_Reborn.AssignBetweenFights()": "38687d740aae",
    "BST_Reborn.BestPlan(List<HornOption>[], BeastmasterPet[], int, HornOption)": "b854818ed10d",
    "BST_Reborn.Option(BeastmasterPet, HornOrder, bool, int, CrucibleBoard.Enemy[]?, uint)": "b9bfa3c692a3",
    "BST_Reborn.Score(HornOption, HornOption, HornOption, BeastmasterPet[], int)": "7da90d290f97",
    "BST_Reborn.HornPlanScore.CompareTo(HornPlanScore)": "a84ab23ff745"
   },
   "compared": "2027-01-01",
-  "found": "As in the code for a dungeon: required, fitting, damage, after a danger, kept, safe, healing Trick. Not in the model: what decides on a Crucible board (weakness, resistance, interrupt, lasting, rank), and a partial ward for a required place - a stopping Trick counts as one since 2027-01-01."
+  "found": "As in the code for a dungeon without a living healer: required, fitting, damage, after a danger, kept, safe, healing Trick. With a healer the code requires one fewer before a boss. Not in the model: what decides on a Crucible board (weakness, resistance, interrupt, lasting, rank), and a partial ward for a required place - a stopping Trick counts as one since 2027-01-01."
  },
  "bst_capture_model": {
   "functions": {
    "BeastmasterRotation.CaptureNow(IBattleChara, out string)": "5c037a297b34",
    "BeastmasterRotation.CaptureDue(IBattleChara)": "77e4719adee9",
    "BeastmasterRotation.CaptureLanding": "feb6317cd838",
-   "BeastmasterRotation.SecondCaptureDue(IBattleChara)": "65bbb339c1a9"
+   "BeastmasterRotation.SecondCaptureDue(IBattleChara)": "71caecc05eb7"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code for the first capture. The second capture of a marked enemy, once per enemy and only when it dies within the landing, is weighed in concept 01 on this model's curves and is not part of its rule."
+  "compared": "2027-01-01",
+  "found": "As in the code for the first capture. The second capture of a marked enemy, once per enemy - when it dies within the landing, or has lost as much health since before the first as it has left - is weighed in concept 01 on this model's curves and is not part of its rule."
  },
  "bst_compass_model": {
   "functions": {

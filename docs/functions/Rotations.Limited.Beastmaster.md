@@ -26,7 +26,7 @@ The familiars of the Beastmaster by their number in the game's bestiary; None st
 
 ## BeastmasterRotation.CaptureWatch
 
-An enemy in combat that would be a familiar the player lacks, followed until it falls (A2's trace, A523); when RSR last chose Capture on it (A528). (1× bestätigt)
+An enemy in combat that would be a familiar the player lacks, followed until it falls (A2's trace, A523); when RSR last chose Capture on it (A528); the health it held just before the first Capture (A1749). (beschrieben)
 
 [BeastmasterFamiliars.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BeastmasterFamiliars.cs)
 

@@ -661,10 +661,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		// A624: in a board's final fight it goes before the pack falls when no other familiar could follow before then -
 		// held, it was lost, and after the final fight no horn is needed. A1261: as late as the longest Release of this
 		// session took to come, plus a GCD - the familiar fights until then; at once while none has been measured.
-		var releaseBeforeFall = ReleaseRetreatsFamiliar && InCombat && IsInCrucible && CrucibleBoard.IsFinalFight
-			&& DataCenter.IsPackTimeToKillKnown && !ReplacementHornReadyWithin(DataCenter.PackTimeToKill)
-			&& (FamiliarAreas.LongestReleaseDelay <= 0f
-				|| DataCenter.PackTimeToKill <= FamiliarAreas.LongestReleaseDelay + DataCenter.DefaultGCDTotal);
+		var releaseBeforeFall = ReleaseRetreatsFamiliar && RetreatBeforeFall(atOnceUnmeasured: true);
 		if (nature == OneWithNatureOrder.Tempered
 			&& (!ReleaseRetreatsFamiliar
 				|| (((ReplacementHornReady && ReliefCanFollow()) || releaseBeforeFall) && !IsCoveredByFamiliar))
@@ -710,8 +707,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		{
 			// R1: only with another horn's familiar ready to follow - not the horn of the familiar out.
 			// B6 (A708): only when the familiar to follow can be called as soon as this one is gone.
-			if (ReplacementHornReady && ((!IsLastAction(true, TrickPvE) && TrickPvE.Cooldown.HasOneCharge) || !TrickPvE.EnoughLevel)
-				&& ReliefCanFollow())
+			// A1749: in a board's final fight also without one, in the last seconds before the pack falls.
+			if ((ReplacementHornReady && ((!IsLastAction(true, TrickPvE) && TrickPvE.Cooldown.HasOneCharge) || !TrickPvE.EnoughLevel)
+				&& ReliefCanFollow()) || (!IsLastAction(true, TrickPvE) && RetreatBeforeFall(atOnceUnmeasured: false)))
 			{
 				if (PartingBlowPvE.CanUse(out act))
 				{
@@ -1708,7 +1706,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		}
 
 		var boss = next.IsBossFromIcon();
-		var required = (boss ? BossSafeFamiliars : 0) + (_dangerInArea ? 1 : 0);
+		var required = SafeFamiliarsWanted(boss);
 		_candidates.Clear();
 		var reach = 0f;
 		foreach (var pet in Pets)
@@ -1937,7 +1935,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 
 		var enemies = CrucibleBoard.EnemiesOf(battle);
 		var boss = CrucibleBoard.IsFinalBattle(battle);
-		var required = (boss ? BossSafeFamiliars : 0) + (_dangerInArea ? 1 : 0);
+		var required = SafeFamiliarsWanted(boss);
 		var pack = boss ? 1 : Math.Max(1, enemies.Length);
 		// Each horn spends One with Nature by its own setting, so each weighs the team on its own, as B5 does.
 		var none = new HornOption(BeastmasterPet.None, false, false, 0f, false, 0f, Lasts: false);
@@ -2125,7 +2123,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		FinalTeam.Clear();
 		FinalLossPerUse = LossPerUse(fights[0]);
 		FinalBattle = fights[0];
-		foreach (var option in BestPlan(finalOptions, new BeastmasterPet[Horns.Length], BossSafeFamiliars + (_dangerInArea ? 1 : 0), none))
+		foreach (var option in BestPlan(finalOptions, new BeastmasterPet[Horns.Length], SafeFamiliarsWanted(boss: true), none))
 		{
 			if (option.Pet != BeastmasterPet.None)
 			{
