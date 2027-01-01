@@ -79,7 +79,7 @@ Sprachdateien und zwei Dateien mit reinen Einstellungsattributen prüfte nur ein
 geschrieben hat; ein Befund: Eine schadlose Landung, deren Folgetreffer den Kampf beendet, wurde mit 0 % gelernt, behoben (A1772). Ein unabhängiger
 Prüfer sah diesen Umfang nicht.
 
-### Prüfung vom 31.12.2026 und 01.01.2027 (A1825 bis A1871)
+### Prüfung vom 31.12.2026 und 01.01.2027 (A1825 bis A1876)
 
 Code gegen die Konzepte, von unabhängigen Lesern (LLM) in Runden; jeder Befund danach am Code geprüft, die zutreffenden behoben.
 
@@ -98,8 +98,10 @@ Code gegen die Konzepte, von unabhängigen Lesern (LLM) in Runden; jeder Befund 
 | Runde 3: Zustand, Aktionen, Updater, Hilfsregeln | 274 von 274 Dateien; Fork-Dateien ganz, Upstreams Dateien an den Fork-Zeilen | kein Befund hoher oder mittlerer Schwere; geringe behoben (A1867 bis A1870) |
 | Runde 3: Behebungen aus Runde 2 | 76 von 76 Dateien, jeder Hunk | ein Befund hoher Schwere (A1863), vier geringe (A1864 bis A1866) |
 | Mechanisch: alle Zugriffe auf englische Blätter; alle Leser der Zielliste | jeder Treffer der Textsuche außerhalb fremder Rotationen | behoben (A1869, A1871) |
+| Runde 4: Behebungen aus Runde 3 | 26 von 26 Dateien, 67 von 67 Hunks | ein Befund mittlerer Schwere (A1872), zwei geringe und ein Verdacht behoben oder begründet (A1873 bis A1875) |
+| Runde 5: Behebungen aus Runde 4 | 6 von 6 Dateien, 7 von 7 Hunks | kein Befund hoher oder mittlerer Schwere; ein geringer behoben (A1876) |
 
-Nicht gelesen: fremde Rotationen und Dateien ohne Fork-Zeilen.
+Nicht gelesen: fremde Rotationen und Dateien ohne Fork-Zeilen; die Behebung A1876 sah kein zweiter Leser.
 
 ### Mechanische Durchgänge vom 12.11.2026 (alle Dateien)
 

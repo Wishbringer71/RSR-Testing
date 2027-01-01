@@ -32,14 +32,9 @@ Keine.
 
 ## Offene Arbeit
 
-### Konzepte und Code nacheinander weiter optimieren · N, R, U
-Sein Auftrag, 31.12.2026: „Code und Konzepte weiter optimieren. Gesamtheitlich, kausal, strukturiert, modular, objektorientiert, doppelungen auflösen,
-synergieeffekte nutzen. […] Durchläuft alle hintereinander bis zum Plateau“. *Im Kampf:* Eine Regel, die an zwei Stellen steht oder eine andere nicht
-kennt, wirkt in derselben Lage verschieden. *Nächster Schritt:* der Code gegen die Konzepte (jedes Konzept in sich und sein Audit sind durch). *Konzept:* alle (Index: `docs/rotation-flow/README.md`).
-
 ### Hochgeladene Datei `0c2b289f-RSR-Testing.md` auswerten · N
-Sein Auftrag, 01.01.2027: „danach“, also nach „Konzepte und Code nacheinander weiter optimieren“. *Nächster Schritt:* ganz lesen, jede Aussage darin am Code und an den Quellen prüfen,
-was trägt, im Loop umsetzen; der Inhalt ist noch nicht gelesen.
+Ein Bericht eines anderen LLM über die Prüfmittel, Hooks und Workflows dieses Repositorys (sein Auftrag, 01.01.2027). *Im Kampf:* keine unmittelbare Wirkung; eine Prüfung,
+die still nichts prüft, lässt einen Fehler ins Spiel. *Nächster Schritt:* je Befund am Artefakt prüfen, was trägt, im Loop umsetzen. *Konzept:* 24, „Prüfmittel: was gemessen bleibt und was es kostet“.
 
 ## Technische Schuld
 

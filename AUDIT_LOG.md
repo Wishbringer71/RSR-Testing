@@ -47527,6 +47527,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Runde 5, sonst:* A1872 und A1875 am Code bestätigt. A1875 sagt „höchstens um eine Sperre später erkannt“; bei lückenlosem Wirken ist es der erste freie Augenblick, ohne Folge im Kampf. C316 widerruft eine falsche Begründung aus A1873.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Diese Korrektur hat kein zweiter Leser gesehen.
 
+### A1877 · Konzepte und Code nacheinander optimiert: Abschluss am Plateau (01.01.2027)
+
+- *Anlass:* sein Auftrag vom 31.12.2026: „Code und Konzepte weiter optimieren. Gesamtheitlich, kausal, strukturiert, modular, objektorientiert, doppelungen auflösen, synergieeffekte nutzen. […] Durchläuft alle hintereinander bis zum Plateau“.
+- *Ablauf, nacheinander:* jedes Konzept in sich (A1715), Audit der Konzepte (A1716), Code gegen die Konzepte in fünf Leserunden (A1717 bis A1876).
+- *Umfang:* Konzepte 27 von 27; Leserunden mit ihren Umfängen in `docs/method/02-source-audit.md`, „Prüfung vom 31.12.2026 und 01.01.2027“. Nicht ganz gelesen in Runde 2: 144 von 259 Dateien des Zustands und der Hilfsregeln nur an Mustertreffern; Runde 3 las diesen Bereich an allen Fork-Zeilen (274 von 274 Dateien).
+- *Plateau:* Runde 5 ohne Befund hoher oder mittlerer Schwere. Runde 3 hatte einen hohen (A1863), Runde 4 einen mittleren (A1872), beide in Behebungen der Runde davor, nicht im Bestand.
+- *Bewusst nicht gebaut, mit Preis:* Blendung bei einem resistenten, nicht angreifbaren Boss nimmt dem Begleiter den Schutzstatus (A1874); Battle Voice wartet auf ein weit entferntes Radiant Finale (A1743); Shield Bash auf nicht unterbrechbare Wirken (A1838).
+- *Nicht entscheidbar ohne Mitschnitt:* die Phantomstufe anderer Spieler (A1789), die Herausforderung auf Unverwundbare (A1834).
+- *Quellen:* 53 gemessen, neu ausgewertet Knightmore/Henchman (6472d8180) und t3knical/DalamudPlugins (877216e70), beide ohne Nutzen für eine Kampfregel; Landelor/XelsCombatAI nicht erreichbar. Upstream: 0 ausstehende Commits.
+- *Prüfgrad:* statisch, Modelle, Compile, unabhängige Leser (LLM); im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
