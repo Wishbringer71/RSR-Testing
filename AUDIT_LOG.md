@@ -46157,6 +46157,16 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Doppelung aufgelöst:* Die vier Heilflaggen stehen als `HealWanted` in der Basisklasse, gelesen von Dissipation und Lightspeed; die drei Zweige für Dia, Aero II und Aero sind einer.
 - *Prüfgrad:* Rechnung und Compile; im Kampf ungesehen, kein zweiter Prüfer.
 
+### A1741 · Revolverklinge im Rudel: Sonic Break hinter Fated Circle, No Mercy und Bow Shock (01.01.2027)
+
+- *Behoben:* (1) Ab drei Gegnern ging Sonic Break unter No Mercy vor Fated Circle. Jetzt gehen zuerst die Patronen; Sonic Break folgt ohne Patrone oder kurz vor dem Ende von Ready to Break. (2) Auf Stufe 60 bis 99 ging No Mercy mit einer Patrone schon, wenn Gnashing Fang nur bereit war, auch wo sie im Rudel nicht beginnt: beim Hineinlaufen, vor dem ersten Flächentreffer. Jetzt geht es dort vor Fated Circle, unter Stufe 72 vor Demon Slaughter.
+- *Dabei gefunden:* (3) In der vollen Gruppe wartete Bow Shock auf Sonic Break. Ab sechs Gegnern fällt Sonic Break nicht, also ging Bow Shock unter No Mercy nie, etwa in Allianz-Raids. Ab drei Gegnern wartet es nicht mehr. (4) Die Regel gegen entlaufende Gegner ließ der Flächen-Combo keinen Platz, sobald Ready to Break auslief, auch wo das Rudel Sonic Break ausschließt.
+- *Schon so:* Der Rückfall von Sonic Break fragte die Gegnerzahl bereits.
+- *Wirkung:* (1) bei drei Gegnern 252 statt 188 Potenz aus den 20 % von No Mercy.
+- *Antithese:* Sonic Break nach No Mercy verliert dessen 20 %. Der Verlust ist kleiner als der Gewinn an Fated Circle, und mit leerer Leiste geht es weiter unter No Mercy.
+- *Struktur:* Zählung und Grenze liegen in der Basisklasse des Jobs, die Zahl der Referenz steht einmal (`ReferencePack`).
+- *Prüfgrad:* Wirktexte und Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

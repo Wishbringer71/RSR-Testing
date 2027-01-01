@@ -6,7 +6,7 @@
 {"k":"GNB_DefaultPvP.ReadyToRock()","c":"64f339b6c2fb","x":"Returns true while a stronger PvP follow-up is waiting (Savage Claw, Wicked Talon or Hypervelocity), so that Burst Strike and the basic combo hold.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"GNB_DefaultPvP.ReadyToRoll()","c":"64d2470af216","x":"Returns true while a PvP Continuation ability of the gnashing combo or Fated Circle is waiting, so that the gnashing combo and Fated Circle hold until it is spent.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"GNB_Reborn","c":"baf75d2bfb15","s":"2026-12-31T18:00Z"}
-{"k":"GNB_Reborn.AttackAbility(IAction, out IAction?)","c":"c3541421b269","s":"2026-12-31T20:24Z"}
+{"k":"GNB_Reborn.AttackAbility(IAction, out IAction?)","c":"f11659243efe","s":"2027-01-01T03:23Z"}
 {"k":"GNB_Reborn.AuroraUsageStrategy","c":"a40bf389b5b6","s":"2026-12-31T18:00Z"}
 {"k":"GNB_Reborn.BurstMedicineWindow","c":"7c1fe7649a59","s":"2026-12-31T18:00Z"}
 {"k":"GNB_Reborn.CartridgeSpender(int, out IAction?)","c":"0e4e2822deb6","t":"2d654ef1b38f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
@@ -15,9 +15,8 @@
 {"k":"GNB_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"cb33da33f5ec","s":"2026-12-31T20:24Z"}
 {"k":"GNB_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"d7763304cf98","s":"2026-12-31T20:24Z"}
 {"k":"GNB_Reborn.EmergencyAbility(IAction, out IAction?)","c":"20aeddf48be9","s":"2026-12-31T20:24Z"}
-{"k":"GNB_Reborn.EnemiesAroundMe()","c":"11770de44855","t":"97cfcb780c89","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
-{"k":"GNB_Reborn.GeneralGCD(out IAction?)","c":"18ae102be41c","s":"2026-12-31T20:24Z"}
-{"k":"GNB_Reborn.GnashingFangStartsIn(int)","c":"eb2823082087","t":"e81501ec5b78","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GNB_Reborn.GeneralGCD(out IAction?)","c":"df971801433d","s":"2027-01-01T03:23Z"}
+{"k":"GNB_Reborn.GnashingFangStartsIn(int)","c":"c410ea441da7","t":"e81501ec5b78","w":"session-1741","s":"2027-01-01T03:23Z","v":[]}
 {"k":"GNB_Reborn.HasOwnArmsLengthPullRule","c":"e3ddff9231ce","s":"2026-12-31T18:00Z"}
 {"k":"GNB_Reborn.HealSingleAbility(IAction, out IAction?)","c":"00d204215d30","s":"2026-12-31T20:24Z"}
 {"k":"GNB_Reborn.HeartForCriticalMember(out IAction?)","c":"8619b6087bb9","t":"63c9e514e8b1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
@@ -25,7 +24,6 @@
 {"k":"GNB_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"1534de162e5f","s":"2026-12-31T20:24Z"}
 {"k":"GNB_Reborn.OutdamagesAreaCombo(int, ActionID)","c":"97dcd1ea68d2","s":"2026-12-31T18:00Z"}
 {"k":"GNB_Reborn.OutdamagesAreaCombo(int, float, ReadOnlySpan<ActionID>)","c":"c3e9528d5614","t":"5cd8f3d8d0b5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"GNB_Reborn.SonicBreakWorthIn(int)","c":"d0af95249e66","t":"4f769ff3fa1a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"GunbreakerRotation","c":"62ef4e0f2656","x":"Base class of all Gunbreaker rotations: cartridge gauge, Continuation and combo checks, Superbolide as an emergency at low health, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"GunbreakerRotation.AbdomenTearPvEReady","c":"dc50a8f72fd7","s":"2026-12-31T18:00Z"}
 {"k":"GunbreakerRotation.AbdomenTearPvPReady","c":"ff77d3e0a0b3","s":"2026-12-31T18:00Z"}
@@ -35,6 +33,7 @@
 {"k":"GunbreakerRotation.AreaComboPays","c":"e0e7b4bf1f08","s":"2026-12-31T18:00Z"}
 {"k":"GunbreakerRotation.DisplayBaseStatus()","c":"abf83d6f0f90","x":"Draws the Gunbreaker's debug lines: status flags, cartridges, combo step and which PvE and PvP follow-up actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"GunbreakerRotation.EmergencyAbility(IAction, out IAction?)","c":"c8163f40824e","s":"2026-12-31T20:24Z"}
+{"k":"GunbreakerRotation.EnemiesAroundMe()","c":"c390fee0962d","t":"97cfcb780c89","w":"session-1741","s":"2027-01-01T03:23Z","v":[]}
 {"k":"GunbreakerRotation.EyeGougePvEReady","c":"9023abeb2d9f","s":"2026-12-31T18:00Z"}
 {"k":"GunbreakerRotation.EyeGougePvPReady","c":"9be314c96d21","s":"2026-12-31T18:00Z"}
 {"k":"GunbreakerRotation.FatedBrandPvEReady","c":"d0c1d6dd0e67","s":"2026-12-31T18:00Z"}
@@ -114,7 +113,7 @@
 {"k":"GunbreakerRotation.ModifyTrajectoryPvE(ref ActionSetting)","c":"e58a64c04074","s":"2026-12-31T18:00Z"}
 {"k":"GunbreakerRotation.ModifyWickedTalonPvE(ref ActionSetting)","c":"5da76c19f669","s":"2026-12-31T18:00Z"}
 {"k":"GunbreakerRotation.ModifyWickedTalonPvP(ref ActionSetting)","c":"18f997a5dec6","s":"2026-12-31T18:00Z"}
-{"k":"GunbreakerRotation.NoRoomForAreaCombo","c":"1d985248703a","t":"ead18ecda2be","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.NoRoomForAreaCombo","c":"56ef15faf216","t":"4f26af56d7a5","w":"session-1741","s":"2027-01-01T03:23Z","v":[]}
 {"k":"GunbreakerRotation.NobleBloodPvEReady","c":"1a8498b78752","s":"2026-12-31T18:00Z"}
 {"k":"GunbreakerRotation.NormalMaxAmmo()","c":"1d7924e5b124","t":"ed423e08460d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"GunbreakerRotation.OvercappedAmmo()","c":"70afd8704c5f","s":"2026-12-31T18:00Z"}
@@ -122,6 +121,7 @@
 {"k":"GunbreakerRotation.RoughDividePays(IAction, out IAction?)","c":"d42c8b6a2e68","t":"5788487945da","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"GunbreakerRotation.SavageClawPvEReady","c":"0dc565ad6eaa","s":"2026-12-31T18:00Z"}
 {"k":"GunbreakerRotation.SavageClawPvPReady","c":"bf78768fe3ef","t":"9e290ad64ad4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.SonicBreakWorthIn(int)","c":"a62cafd98cb3","t":"a0ad3e2f0efc","w":"session-1741","s":"2027-01-01T03:23Z","v":[]}
 {"k":"GunbreakerRotation.TankStance","c":"cbe4077f3b64","s":"2026-12-31T18:00Z"}
 {"k":"GunbreakerRotation.WickedTalonPvEReady","c":"89e0d9208272","s":"2026-12-31T18:00Z"}
 {"k":"GunbreakerRotation.WickedTalonPvPReady","c":"daa7c381c5f3","t":"b4938b0a8bf0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}

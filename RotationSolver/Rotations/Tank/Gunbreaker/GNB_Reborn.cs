@@ -319,7 +319,8 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (GnashingFangPvE.EnoughLevel && !ReignOfBeastsPvE.EnoughLevel && Ammo >= 1 && (InGnashingFang || GnashingFangPvE.Cooldown.WillHaveOneChargeGCD(1)))
+			if (GnashingFangPvE.EnoughLevel && !ReignOfBeastsPvE.EnoughLevel && Ammo >= 1 && (InGnashingFang
+				|| (GnashingFangStartsIn(EnemiesAroundMe()) && GnashingFangPvE.Cooldown.WillHaveOneChargeGCD(1))))
 			{
 				return true;
 			}
@@ -399,7 +400,8 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		if (HasNoMercy && BowShockPvE.CanUse(out act, skipAoeCheck: true))
 		{
 			//AOE CHECK
-			if (DemonSlicePvE.CanUse(out _) && !IsFullParty)
+			// In a pack Sonic Break goes late or not at all, so Bow Shock does not wait for it.
+			if (DemonSlicePvE.CanUse(out _) && (!IsFullParty || EnemiesAroundMe() >= ReferencePack))
 			{
 				return true;
 			}
@@ -508,7 +510,8 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (HasNoMercy && SonicBreakPvE.CanUse(out act) && SonicBreakWorthIn(pack))
+			// In a pack No Mercy gives more to a cartridge on Fated Circle; Sonic Break stays ready longer than No Mercy runs.
+			if (HasNoMercy && !(pack >= ReferencePack && FatedCirclePvE.CanUse(out _)) && SonicBreakPvE.CanUse(out act) && SonicBreakWorthIn(pack))
 			{
 				return true;
 			}

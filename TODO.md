@@ -40,7 +40,6 @@ Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README
 
 ### Im Konzept entschieden, im Code zu bauen · N, R
 Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
-- *Revolverklinge:* Sonic Break ab drei Gegnern hinter Fated Circle, sein Rückfall nur nach der Gegnerzahl; No Mercy im Rudel unter Stufe 100 ohne Gnashing Fang. Konzept 01.
 - *Nahkämpfer:* Perfect Balance mit Boss im Umkreis nur im Fenster (Monk), Leaping Opo mit Kritfaktor in der Solar-Folge; Ninjutsu mit eigener Gegnerzahl, Suiton unter Kassatsu nur ohne
   freie Ladung (Ninja); Harvest Moon ab zwei Gegnern (Schnitter); Fuga nach Kegel statt Kreis (Samurai). Konzept 01.
 - *Fernkämpfer:* Empyreal Arrow wartet nur auf ein nahes Lied, Halt vor Battle Voice nur mit Burst (Barde); Flamethrower ab drei (Maschinist); zweiter Tänzer und dessen Partner als

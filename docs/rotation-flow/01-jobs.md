@@ -759,8 +759,8 @@ des laufenden Patches, bei Gleichstand die Fläche; bei 7.5:
 Gegner); sonst verfiele die Patrone aus Demon Slaughter. *Preis:* Darüber verfällt sie weiter; dort bringt jeder GCD der Flächen-Combo
 mehr als Burst Strike.
 
-*No Mercy im Rudel unter Stufe 100 (A1538):* Beginnt Gnashing Fang im Rudel nicht, geht No Mercy ohne sie: ab Stufe 72 vor Fated Circle, darunter, sobald die Flächen-Combo jeden
-Gegner in Reichweite zweimal getroffen hat. Double Down (ab 90) verlangt No Mercy und kann es nicht auslösen; Stufe 100 hängt an Bloodfest und ist nicht betroffen.
+*No Mercy im Rudel unter Stufe 100 (A1538):* Beginnt Gnashing Fang im Rudel nicht, geht No Mercy ohne sie: ab Stufe 72 vor Fated Circle, darunter vor
+Demon Slaughter. Auf eine bereite Gnashing Fang, die im Rudel nicht beginnt, geht es nicht: Sonst liefe es unter Stufe 72 mit einer Patrone aus dem vorigen Rudel schon beim Hineinlaufen ab. Double Down (ab 90) verlangt No Mercy und kann es nicht auslösen; Stufe 100 hängt an Bloodfest und ist nicht betroffen.
 *Im Kampf ohne diese Regel:* Ab drei Gegnern (unter Stufe 72 ab vier, mit Continuation ab fünf) fehlten No Mercy (20 % Schaden), Bow Shock (ab 62) und Double Down das ganze Rudel
 über, auf Stufe 90 bis 99 bei drei Gegnern überschlägig 40 % der Potenz je Minute. *Verworfen:* Double Down ohne No Mercy freigeben – es ginge dann auch am Boss vor dem Fenster.
 *Preis:* No Mercy wartet höchstens zwei GCDs auf die nächste Patrone.
@@ -792,7 +792,8 @@ einen Gegner, mit Demon Slice abgeschaltet oder „AoE usage“ auf Off, und geg
 (Pause), fallen sie in der letzten Gelegenheit vor dem Ende von Ready to Break und Ready to Reign – Sonic Break nur, wo die Gegnerzahl ihn zulässt („Feindseligkeit im Pull: Patronen in
 der Fläche“): Im großen Rudel nähme der Rückfall sonst einen Flächen-GCD für einen einzigen Gegner. *Ab drei Gegnern* geht Sonic Break, solange unter No Mercy eine Patrone für Fated Circle
 liegt, erst danach (Ready to Break hält 30 s, No Mercy 20 s): Die 20 % heben Fated Circle mit Fated Brand auf drei Gegnern um 252 Potenz, Sonic Break um 188; The Balance
-(Gunbreaker Basic Guide) rät dasselbe. Der Rückfall steht
+(Gunbreaker Basic Guide) rät dasselbe. Bow Shock wartet dort nicht auf Sonic Break, auch nicht in der vollen Gruppe: Sonic Break kommt im Rudel spät oder gar nicht, und Bow Shock
+trifft alle; wartete es, ginge es ab sechs Gegnern unter No Mercy nie. Der Rückfall steht
 vor allen anderen GCDs, weil jeder andere einen GCD später noch kommen kann — Reign of Beasts aber nicht mitten in einer
 Gnashing-Fang- oder Reign-Kombo: Es übernähme den Kombo-Schritt und kostete Savage Claw und Wicked Talon samt
 Fortsetzungen.

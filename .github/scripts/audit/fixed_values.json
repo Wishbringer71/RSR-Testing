@@ -978,16 +978,6 @@
    "reason": "Upstream's opener branch (a1013370d), unchanged in its values; the fork changes only how the elapsed time is asked, so a fight joined at plugin load has no opener (A1033). 60 is the Battery of Air Anchor, Chain Saw and Excavator at 20 each, the three tool GCDs before the opener's Queen; 15 s bounds the branch to the opener, about six GCDs, after which the Battery steps below decide."
   },
   {
-   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.Universal.cs",
-   "code": "return FatedCirclePvE.EnoughLevel ? pack < 3 : ChainOutdamagesAreaCombo(pack);",
-   "values": [
-    "3"
-   ],
-   "status": "exception",
-   "loop": "A471",
-   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026), 'Stop using Gnashing Fang on 3 or more targets'. The break-even of a three-GCD single-target chain against Fated Circle on the pack, computed there; the tooltips give potencies per hit, not the chain against the filler it replaces (A471)."
-  },
-  {
    "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs",
    "code": "if (gnashingFangInPack && AmmoComboStep == 0 && GnashingFangPvE.CanUse(out act, skipComboCheck: true, usedUp: HasNoMercy || GnashingFangPvE.Cooldown.WillHaveXChargesGCD(2, 1)))",
    "values": [
@@ -996,37 +986,6 @@
    "status": "exception",
    "loop": "A471",
    "reason": "Upstream's charge check (both charges within a GCD), unchanged; the fork only added the pack guard in front (A471)."
-  },
-  {
-   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.Universal.cs",
-   "code": "if (pack < 3)",
-   "values": [
-    "3"
-   ],
-   "status": "exception",
-   "loop": "A471",
-   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026), Sonic Break at 3 targets only for half its duration, below that always (A471)."
-  },
-  {
-   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.Universal.cs",
-   "code": "if (pack > 5)",
-   "values": [
-    "5"
-   ],
-   "status": "exception",
-   "loop": "A471",
-   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026), 'Use Sonic Break on up to 5 targets' (A471)."
-  },
-  {
-   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.Universal.cs",
-   "code": "return ttk >= (pack == 3 ? duration / 2f : duration);",
-   "values": [
-    "3",
-    "2"
-   ],
-   "status": "exception",
-   "loop": "A471",
-   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026): at 3 targets Sonic Break needs half its stated duration, at 4 and 5 the whole; the duration itself is read from the tooltip (A471)."
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterFamiliars.cs",
@@ -6408,6 +6367,36 @@
    "status": "exception",
    "loop": "A1739",
    "reason": "Flares one Umbral Ice pays for: Flare takes all remaining MP, with Umbral Hearts one third less, which leaves the 800 MP a second needs (effect texts of Freeze and Flare, xivapi v2, 01.01.2027). The figure only prices the GCD an area Thunder displaces; the rotation counts its Flares by MP."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GunbreakerRotation.TankEnmity.cs",
+   "code": "private protected const int ReferencePack = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A471",
+   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026), 'Stop using Gnashing Fang on 3 or more targets' and Sonic Break held for Fated Circle 'at 3+ targets'. The tooltips give potencies per hit, not the chain against the filler it replaces."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GunbreakerRotation.TankEnmity.cs",
+   "code": "if (pack > 5)",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A471",
+   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026), 'Use Sonic Break on up to 5 targets'."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GunbreakerRotation.TankEnmity.cs",
+   "code": "return ttk >= (pack == ReferencePack ? duration / 2f : duration);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A471",
+   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026): at 3 targets Sonic Break needs half its stated duration, at 4 and 5 the whole; the duration itself is read from the tooltip."
   }
  ]
 }

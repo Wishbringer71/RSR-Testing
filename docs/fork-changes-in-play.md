@@ -1689,6 +1689,7 @@ off.
   met, Gnashing Fang does not start against three or more, and Sonic Break goes on up to five, at four and five only
   when the target lives its whole duration by its measured time to kill, at three half of it - as The Balance's guide
   has it. Before, most GCDs under No Mercy went into one enemy, and the damage dealers drew the rest.
+  On three or more, cartridges go before Sonic Break while No Mercy runs, and Bow Shock no longer waits for Sonic Break.
 - **The time an enemy has left is measured.** The self-correcting time to kill was kept for party members only. It is
   kept for enemies too: the Monk's Six-sided Star as the last weaponskill comes before the target dies, and the Scholar
   holds Bio only where the target's measured time is too short.

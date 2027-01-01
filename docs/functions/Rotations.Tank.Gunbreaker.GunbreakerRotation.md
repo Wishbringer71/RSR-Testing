@@ -22,6 +22,7 @@ Base class of all Gunbreaker rotations: cartridge gauge, Continuation and combo 
 | AreaComboPays | = HoldsForOthersOrOutdamages(DemonSlicePvE, DemonSlaughterPvE, KeenEdgePvE, BrutalShellPvE, SolidBarrelPvE) | abgeleitet |
 | DisplayBaseStatus() | Draws the Gunbreaker's debug lines: status flags, cartridges, combo step and which PvE and PvP follow-up actions are ready. | beschrieben |
 | EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. Asks in this order, each under conditions of its own: SuperbolidePvE, base.EmergencyAbility(). | Auszug |
+| EnemiesAroundMe() | Returns the enemies around the gunbreaker, where Fated Circle and the Demon Slice combo strike, counted by Demon Slice's own target selection, so an empty gauge does not matter. | beschrieben |
 | EyeGougePvEReady | = Service.GetAdjustedActionId(ActionID.ContinuationPvE) == ActionID.EyeGougePvE | abgeleitet |
 | EyeGougePvPReady | = Service.GetAdjustedActionId(ActionID.ContinuationPvP) == ActionID.EyeGougePvP | abgeleitet |
 | FatedBrandPvEReady | = Service.GetAdjustedActionId(ActionID.ContinuationPvE) == ActionID.FatedBrandPvE | abgeleitet |
@@ -103,12 +104,13 @@ Base class of all Gunbreaker rotations: cartridge gauge, Continuation and combo 
 | ModifyWickedTalonPvP(ref ActionSetting) | Settings of the action WickedTalonPvP: sets ActionCheck. | abgeleitet |
 | NobleBloodPvEReady | = Service.GetAdjustedActionId(ActionID.ReignOfBeastsPvE) == ActionID.NobleBloodPvE | abgeleitet |
 | NormalMaxAmmo() | Gets the maximum amount of ammo available not accounting for Bloodfest. | 1× bestätigt |
-| NoRoomForAreaCombo | A combo step in between ends the cartridge chain; Sonic Break and Reign of Beasts end with their readiness. | 1× bestätigt |
+| NoRoomForAreaCombo | A combo step in between ends the cartridge chain; Sonic Break, where the pack leaves it a GCD, and Reign of Beasts end with their readiness. | beschrieben |
 | OvercappedAmmo() | = (byte)(Ammo - NormalMaxAmmo()) | abgeleitet |
 | ProvokeGCD(out IAction?) | Offers Lightning Shot on an enemy that attacks a member who is no tank while Provoke does not come back within this GCD. False without the tank stance, in PvP, without an enemy to provoke, or where the area combo fetches that enemy. | beschrieben |
 | RoughDividePays(IAction, out IAction?) | Rough Divide grants No Mercy: it goes ahead of Gnashing Fang and Fated Circle, whose follow-ups gain most from it, or where a charge would be lost. The last charge stays for the player's movement command (concept 25, "PvP: Jobs", A1506). | 1× bestätigt |
 | SavageClawPvEReady | = Service.GetAdjustedActionId(ActionID.GnashingFangPvE) == ActionID.SavageClawPvE | abgeleitet |
 | SavageClawPvPReady | Gnashing Fang 2 | 1× bestätigt |
+| SonicBreakWorthIn(int) | Whether Sonic Break pays in a pack of this size, by the reference's counts: up to 5 enemies; at 4 and 5 only where the target it was just chosen for lives its whole stated duration by its measured time to kill, at 3 half of it; while that … | beschrieben |
 | TankStance | = RoyalGuardPvE | abgeleitet |
 | WickedTalonPvEReady | = Service.GetAdjustedActionId(ActionID.GnashingFangPvE) == ActionID.WickedTalonPvE | abgeleitet |
 | WickedTalonPvPReady | Gnashing Fang 3 | 1× bestätigt |
