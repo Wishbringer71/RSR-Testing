@@ -411,6 +411,12 @@ gezielten Treffer gilt, hängt am Getroffenen, nicht an der Regel: `TankbusterTa
 Treffer, Gefahr eines Gegners, letzter Ausweg und Vorausschau auf den Tod eines Mitglieds lesen dort. Regeln, die nur Tanks oder nur
 andere betreffen, nennen ihre Tabelle selbst.
 
+**Die verbotenen Blickrichtungen legt eine Stelle aus** (A1816). `GazeWatch.LayForbidden` trägt je fälligem Blickangriff den Bogen ein,
+von einem Nullpunkt aus, den der Frager wählt: die ganze Runde für den freien Blick, die Gegenrichtung des Ziels für das Angreifen mit
+abgewandtem Blick. Der Rand und die umgekehrten Blicke gelten damit für beide gleich; eine nur an einer Stelle berichtigte Breite drehte
+den Spieler im einen Fall sicher und im anderen in den Blick. Die Suche nach der breitesten Lücke bleibt getrennt: einmal über die
+volle Runde, einmal in einem Ausschnitt.
+
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt, für
 diesen einen Aufruf. Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das schwächste

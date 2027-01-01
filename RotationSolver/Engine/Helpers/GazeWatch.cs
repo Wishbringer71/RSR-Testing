@@ -1016,29 +1016,7 @@ internal static partial class GazeWatch
 	/// </summary>
 	private static float? SafeRotation(IBattleChara player, float lead)
 	{
-		_forbidden.Clear();
-		foreach (var gazer in _gazers)
-		{
-			if (gazer.Left > lead)
-			{
-				continue;
-			}
-
-			var toEye = gazer.Eye - player.Position;
-			toEye.Y = 0;
-			var at = MathF.Atan2(toEye.X, toEye.Z);
-			var room = gazer.Margin + float.DegreesToRadians(MeasuredEdgeDegrees);
-			if (gazer.Inverted)
-			{
-				AddArc(at + gazer.Half - room, at + MathF.Tau - gazer.Half + room);
-			}
-			else
-			{
-				AddArc(at - gazer.Half - room, at + gazer.Half + room);
-			}
-		}
-
-		_forbidden.Sort(static (a, b) => a.Start.CompareTo(b.Start));
+		LayForbidden(player, lead, 0f);
 		float? best = null;
 		var bestWidth = 0f;
 		var count = _forbidden.Count;
@@ -1072,29 +1050,7 @@ internal static partial class GazeWatch
 	/// </summary>
 	private static float? SafeNear(IBattleChara player, float center, float half, float maxLeft)
 	{
-		_forbidden.Clear();
-		foreach (var gazer in _gazers)
-		{
-			if (gazer.Left > maxLeft)
-			{
-				continue;
-			}
-
-			var toEye = gazer.Eye - player.Position;
-			toEye.Y = 0;
-			var at = Difference(MathF.Atan2(toEye.X, toEye.Z), center) + MathF.PI;
-			var room = gazer.Margin + float.DegreesToRadians(MeasuredEdgeDegrees);
-			if (gazer.Inverted)
-			{
-				AddArc(at + gazer.Half - room, at + MathF.Tau - gazer.Half + room);
-			}
-			else
-			{
-				AddArc(at - gazer.Half - room, at + gazer.Half + room);
-			}
-		}
-
-		_forbidden.Sort(static (a, b) => a.Start.CompareTo(b.Start));
+		LayForbidden(player, maxLeft, center - MathF.PI);
 		float? best = null;
 		var bestWidth = 0f;
 		var end = MathF.PI - half;
@@ -1120,6 +1076,37 @@ internal static partial class GazeWatch
 		}
 
 		return best;
+	}
+
+	/// <summary>
+	/// Fills the forbidden arcs, sorted by their start: what every gaze landing within the lead bars, its margin and the
+	/// measured edge included, as angles from the given origin on one turn.
+	/// </summary>
+	private static void LayForbidden(IBattleChara player, float lead, float origin)
+	{
+		_forbidden.Clear();
+		foreach (var gazer in _gazers)
+		{
+			if (gazer.Left > lead)
+			{
+				continue;
+			}
+
+			var toEye = gazer.Eye - player.Position;
+			toEye.Y = 0;
+			var at = MathF.Atan2(toEye.X, toEye.Z) - origin;
+			var room = gazer.Margin + float.DegreesToRadians(MeasuredEdgeDegrees);
+			if (gazer.Inverted)
+			{
+				AddArc(at + gazer.Half - room, at + MathF.Tau - gazer.Half + room);
+			}
+			else
+			{
+				AddArc(at - gazer.Half - room, at + gazer.Half + room);
+			}
+		}
+
+		_forbidden.Sort(static (a, b) => a.Start.CompareTo(b.Start));
 	}
 
 	// The direction of the player's own cast while it still needs it: an oriented spell the game has not taken yet

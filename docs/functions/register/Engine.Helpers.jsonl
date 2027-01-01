@@ -917,6 +917,7 @@
 {"k":"GazeWatch.Landed(ActionEffectSet, ulong, uint)","c":"e059f7504bc6","t":"408f3ad402c7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"GazeWatch.Landing","c":"7fa7226be3e5","t":"06f70b138ada","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"GazeWatch.LandsIn()","c":"4a3ad5a83fdc","t":"3ea51d621e05","w":"session-1706","s":"2026-12-31T21:14Z","v":[]}
+{"k":"GazeWatch.LayForbidden(IBattleChara, float, float)","c":"66f79b9f665a","t":"c05b10a05a18","w":"session-1816","s":"2027-01-01T09:56Z","v":[]}
 {"k":"GazeWatch.Lead()","c":"4b68ddcfcecb","t":"6e76c6b75b9e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"GazeWatch.Learn(Pending, string, bool)","c":"0f8f21bd3d1f","t":"daa9dbe9fba6","w":"session-1737","s":"2027-01-01T02:58Z","v":[]}
 {"k":"GazeWatch.LearnKey(Gazer)","c":"c11d0408c912","t":"03f1cba9f04a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
@@ -945,8 +946,8 @@
 {"k":"GazeWatch.RestoreFacing(uint?)","c":"03dd5bd19ee5","t":"1807e9996198","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"GazeWatch.SafeFacing(IBattleChara, float)","c":"496f664ac6c6","t":"b1db53421d28","w":"session-1706","s":"2026-12-31T21:14Z","v":[]}
 {"k":"GazeWatch.SafeFor(float, IBattleChara, float)","c":"c0707d51834a","t":"d7345bd76af2","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"GazeWatch.SafeNear(IBattleChara, float, float, float)","c":"a72eed26e15a","t":"22a843039766","w":"session-1706","s":"2026-12-31T21:15Z","v":[]}
-{"k":"GazeWatch.SafeRotation(IBattleChara, float)","c":"5092dd382f91","t":"4c4cf659f005","w":"session-1706","s":"2026-12-31T21:15Z","v":[]}
+{"k":"GazeWatch.SafeNear(IBattleChara, float, float, float)","c":"b7c4919d2939","t":"22a843039766","w":"session-1816","s":"2027-01-01T09:56Z","v":[]}
+{"k":"GazeWatch.SafeRotation(IBattleChara, float)","c":"782bfb19ce0c","t":"4c4cf659f005","w":"session-1816","s":"2027-01-01T09:56Z","v":[]}
 {"k":"GazeWatch.SecondHit(ulong)","c":"e4ba5d313e8a","t":"4f5eaa27258b","w":"session-1706","s":"2026-12-31T21:15Z","v":[]}
 {"k":"GazeWatch.StartsIn(bool)","c":"0242a0ab3fe4","t":"26a7a55f04ba","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"GazeWatch.Survived(Pending, string)","c":"1484fd447100","t":"040ef9cab3f8","w":"session-2026-12-31","s":"2026-12-31T19:36Z","v":[]}

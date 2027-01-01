@@ -33,7 +33,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Engine.Helpers.ActionTooltip](Engine.Helpers.ActionTooltip.md) | Typ aus Engine.Helpers | 86 | 2 | 54 | 29 | 0 | 1 |
 | [Engine.Helpers.CrucibleBoard](Engine.Helpers.CrucibleBoard.md) | Typ aus Engine.Helpers | 187 | 8 | 141 | 34 | 0 | 4 |
 | [Engine.Helpers.CrucibleRoute](Engine.Helpers.CrucibleRoute.md) | Typ aus Engine.Helpers | 42 | 1 | 31 | 8 | 0 | 2 |
-| [Engine.Helpers.GazeWatch](Engine.Helpers.GazeWatch.md) | Typ aus Engine.Helpers | 75 | 2 | 24 | 47 | 0 | 2 |
+| [Engine.Helpers.GazeWatch](Engine.Helpers.GazeWatch.md) | Typ aus Engine.Helpers | 76 | 2 | 24 | 48 | 0 | 2 |
 | [Engine.Helpers.ObjectHelper](Engine.Helpers.ObjectHelper.md) | Typ aus Engine.Helpers | 184 | 4 | 70 | 98 | 0 | 12 |
 | [Engine.Helpers.StatusHelper](Engine.Helpers.StatusHelper.md) | Typ aus Engine.Helpers | 128 | 2 | 51 | 65 | 0 | 10 |
 | [Engine.Localization](Engine.Localization.md) | Übersetzung der Texte im Fenster. | 43 | 1 | 13 | 16 | 0 | 13 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 49 | 178 | 0 | 21 |
-| Zusammen | | 11420 | 188 | 3033 | 4158 | 412 | 3629 |
+| Zusammen | | 11421 | 188 | 3033 | 4159 | 412 | 3629 |

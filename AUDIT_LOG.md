@@ -46875,6 +46875,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Geprüft, nicht umgestellt:* Hilfe für das Ziel eines Tankbusters, Tankwechsel und Tankbuster-Plan lesen nur die Tank-Tabelle, die Flächenregel nur die der anderen; dort ist die Wahl die Regel selbst.
 - *Prüfgrad:* Bau, Differenz gelesen.
 
+### A1816 · Verbotene Blickrichtungen: eine Auslegung (01.01.2027)
+
+- *Befund:* `SafeRotation` und `SafeNear` legten die Bögen der Blickangriffe mit derselben Schleife aus, einmal vom Nullpunkt, einmal von der Gegenrichtung des Ausschnitts.
+- *Behoben:* `LayForbidden` mit dem Nullpunkt als Parameter. `AddArc` faltet jeden Winkel auf eine Runde, deshalb ist die Verschiebung ohne eigene Faltung gleichwertig.
+- *Wirkung im Kampf:* keine.
+- *Gegenthese:* „Auch die Lückensuche ist eine“: Eine läuft über die Naht der Runde, die andere endet an den Rändern ihres Ausschnitts; eine gemeinsame Fassung bräuchte beide Fälle und wäre länger als jede.
+- *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
