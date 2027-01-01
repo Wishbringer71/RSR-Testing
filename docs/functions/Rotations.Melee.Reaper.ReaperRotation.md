@@ -73,8 +73,8 @@ Base class of all Reaper rotations: soul gauges, status and ready checks, and th
 | ModifyHarpePvE(ref ActionSetting) | Settings of the action HarpePvE: sets SpecialType. | abgeleitet |
 | ModifyHarvestMoonPvE(ref ActionSetting) | Settings of the action HarvestMoonPvE: sets ActionCheck, CreateConfig. | abgeleitet |
 | ModifyHarvestMoonPvP(ref ActionSetting) | Settings of the action HarvestMoonPvP: sets CreateConfig. | abgeleitet |
-| ModifyHellsEgressPvE(ref ActionSetting) | Settings of the action HellsEgressPvE: sets StatusProvide, ActionCheck, IsFriendly, SpecialType, BackstepDistance. | abgeleitet |
-| ModifyHellsIngressPvE(ref ActionSetting) | Settings of the action HellsIngressPvE: sets StatusProvide, ActionCheck, IsFriendly, SpecialType, BackstepDistance. | abgeleitet |
+| ModifyHellsEgressPvE(ref ActionSetting) | Settings of the action HellsEgressPvE: sets StatusProvide, IsFriendly, SpecialType, BackstepDistance. | abgeleitet |
+| ModifyHellsIngressPvE(ref ActionSetting) | Settings of the action HellsIngressPvE: sets StatusProvide, IsFriendly, SpecialType, BackstepDistance. | abgeleitet |
 | ModifyHellsIngressPvP(ref ActionSetting) | Settings of the action HellsIngressPvP: sets SpecialType, IsFriendly, BackstepDistance. | abgeleitet |
 | ModifyInfernalSlicePvE(ref ActionSetting) | Settings of the action InfernalSlicePvE: sets ActionCheck. | abgeleitet |
 | ModifyInfernalSlicePvP(ref ActionSetting) | Settings of the action InfernalSlicePvP: sets MPOverride. | abgeleitet |

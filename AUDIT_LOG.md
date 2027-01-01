@@ -46407,6 +46407,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 *Prüfgrad:* Mitschnitte, Compile. Im Spiel nicht beobachtet.
 *Vorhersage:* Im ACT-Mitschnitt eines Kampfes gegen einen Boss allein, mit einem Seedkin auf einem Borgen-Horn, steht Aktion 44899 mit genau einem Ziel; fehlt sie dort, wirkt die Änderung nicht. Die Spur nennt die Zahl der Getroffenen nicht, deshalb kein Eintrag in `predictions/`.
 
+### A1767 · Folgeknopf: drei Einzelsperren entfernt, die die zentrale schon leistet (01.01.2027)
+
+*Frage:* Konzept 14 beschrieb eine Lücke: In den letzten zwei GCDs ihres eigenen Status gehe eine Aktion als Folgeaktion hinaus (Irdischer Stern als Detonation, Makrokosmos als Mikrokosmos, Höllensprung als Rücksprung), außer wo sie den gewechselten Knopf selbst ausschließt. Trifft das am Code zu?
+*Befund:* Nein, seit A1207 nicht mehr. `IsFollowUpShown` lehnt für jede Aktion mit Status ab, solange ihr Knopf eine Aktion anderer Abklinggruppe zeigt, auch bei übersprungener Statusprüfung. Konzept 14 war der überholte Stand.
+*Umfang:* alle Aktionen der Basisklassen mit `StatusProvide` gelistet (22 Jobs, Bozja, Phantom-Jobs, Gewölbevarianten); bei den Kandidaten mit Folgeknopf die Abklinggruppen am Blatt `Action` gelesen (xivapi v2, 01.01.2027): Wildfire 20 gegen Detonator 1, Hell's Ingress und Egress 5 gegen Regress 2, Tempera Coat 22 gegen Grassa 2, Improvisation 19 gegen Improvised Finish 5, Phantom Flurry 18 gegen 58.
+*Doppelung:* Wildfire, Hell's Ingress und Hell's Egress prüften den gewechselten Knopf zusätzlich selbst (A164, vor der zentralen Regel). Entfernt; die drei Rümpfe stehen damit wieder näher an Upstream.
+*Gegenthese:* Die Einzelsperre schützt, falls die zentrale ausfällt? Beide lesen dieselbe Ersetzung (`GetAdjustedActionId`); fällt sie aus, fallen beide. Im Kampf ändert sich nichts.
+*Dazu:* Konzept 14 nennt jetzt, dass Ninki auch vor Meisui ausgegeben wird (A1764).
+*Prüfgrad:* statisch, Spielblatt, Compile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

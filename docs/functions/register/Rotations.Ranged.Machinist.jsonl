@@ -139,7 +139,7 @@
 {"k":"MachinistRotation.ModifySplitShotPvE(ref ActionSetting)","c":"54168644de07","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.ModifySpreadShotPvE(ref ActionSetting)","c":"be1bbfdd32d2","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.ModifyTacticianPvE(ref ActionSetting)","c":"c58a761afa1d","s":"2026-12-31T18:00Z"}
-{"k":"MachinistRotation.ModifyWildfirePvE(ref ActionSetting)","c":"6691789eec5a","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyWildfirePvE(ref ActionSetting)","c":"ba4d8e82fc16","s":"2027-01-01T06:52Z"}
 {"k":"MachinistRotation.OverheatTime","c":"31d538290e7b","t":"125ee1c0f454","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MachinistRotation.OverheatTimeRemainingRaw","c":"7022e3aa4a38","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.OverheatedEndAfter(float)","c":"f75cbbd657db","s":"2026-12-31T18:00Z"}
