@@ -28,8 +28,7 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | BlockCut | A1016: what a block takes off a hit per (1 + block strength) - measured after ten blocks, else the fallback. | 1× bestätigt |
 | BlockShare | A1016: the share of the hits that landed on the player he blocked - measured after ten blocks, else the fallback. | 1× bestätigt |
 | BoardsWithRuns() | A1062: the boards with runs kept, for the learned tables. | 1× bestätigt |
-| BonusPoints(ScoreBonus) | K15 (A695): the points the board the player is on grants for bonus - XBMContent's BonusPoints, one per XBMScoreBonus row and the sheet's first 33 columns (EXDSchema latest; Lumina's Experimental sheet names them); 0 where the board grants … | 1× bestätigt |
-| BonusPoints(uint) | K15 (A699): the points the board the player is on grants for the XBMScoreBonus row bonusRow - by the row, for bonuses RSR finds by their condition (the kin of "a team of only beastkin"). | 1× bestätigt |
+| BonusPoints(ScoreBonus) | K15 (A695): the points the board the player is on grants for bonus - XBMContent's BonusPoints, one per XBMScoreBonus row and the sheet's first 33 columns (EXDSchema latest; Lumina's Experimental sheet names them); 0 where the board grants … | beschrieben |
 | BonusPoints(uint, uint) | K7 (A807): the points board grants for the XBMScoreBonus row bonusRow - for the team window, which names its board in the agent while the player stands on none. | 1× bestätigt |
 | ByRankEntries(Dictionary\<uint, int\>) | A729: the values of a store by rank as the learned tables show them - the key of the store it extends, the rank, the value and the runs counted there. | 1× bestätigt |
 | CastsInterruptibly(Enemy\[\]) | K4 (A587): whether any of enemies is a kind seen casting interruptibly on a board. | 1× bestätigt |
@@ -69,6 +68,7 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | FamiliarHitFactor(uint, BeastmasterPet, Func\<BeastmasterPet, float\>) | K16 (A711): how a familiar's measured damage per potency in battle stands against what the estimate expects of it ( expected: the estimate's factor on a familiar's potency there), over the mean of that ratio among the familiars measured … | 1× bestätigt |
 | FamiliarLossOf(uint) | K7 team size (A698): the most HP the familiars lost together in one run on board; null before one was measured. | 1× bestätigt |
 | FamiliarRunsOf(uint) | A1062: the runs kept for board, newest first; empty before one was written. The list is reused - read it before the next call for the same board after a run is written. | 1× bestätigt |
+| FamiliarShareOfDamage | The share of the team's damage the familiars deal, over the fights since RSR loaded and the start value (A1248). | beschrieben |
 | FamiliarUseLossesOf(uint, int) | Returns the losses of the familiars' uses on board, largest first, each place the largest seen there (K7 team size): over the runs at or below teamRank where two or more stand there, else over every run; empty before one was measured. | beschrieben |
 | FamiliarVitality(BeastmasterPet, int) | K7 (A807): pet's vitality at rank - XBMPetParamGrow's Constitution (Lumina's Unknown4) in the row XBMPet's ParamGrow names (Lumina's Unknown8, the byte 0x19 the game reads), subrow rank - 1, the last subrow above the sheet's ranks; the … | 1× bestätigt |
 | Fight | The fight in progress: its XBMBattleDetail row, 0 while none is told. | 1× bestätigt |

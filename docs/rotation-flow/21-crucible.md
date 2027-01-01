@@ -1006,7 +1006,14 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   allen 50 Begleitern sind das auf Brett 3 zwei (Kobalos und Gespenst schützen und sind Seele und Asche), auf den
   übrigen drei. Kleiner als der Kern wird kein Team. Unter den Teams der Größe *n*, die jede Rolle halten, gilt das mit
   den meisten LP auf dem Kampfrang, nach Abzug dessen, was eine nicht getroffene Schwäche an Verlust mehr bringt
-  (*Was eine fehlende Schwäche kostet*). Ob eine Größe die Verluste des Bretts trägt, misst die
+  (*Was eine fehlende Schwäche kostet*). RSR sucht es je Größe neu (`BestTeams`, A1758): Für jede verlangte Gattung mit
+  und ohne einen, der auch heilt oder schützt, dann die fehlenden Heiler oder Schützer, dann Platz für Platz, wer am
+  meisten bringt – seine LP und die Verluste, die eine von ihm neu getroffene Schwäche spart; bei Gleichstand, wer mehr
+  noch nicht abgedeckte Gegner trifft, dann wer im letzten Lauf fehlte. Eine feste Reihenfolge, von der jede Größe die
+  ersten *n* nähme, hielte die Rollen nicht so sparsam wie möglich: Sie nähme erst die zwei stärksten Heiler und danach
+  je Gattung einen weiteren, auf Brett 3 also bis zu vier Plätze statt zwei. Gegen das Durchprobieren aller Teams
+  gehalten (400 zufällige Kader aus 13 Begleitern, 1.879 Größen, 01.01.2027): immer ein Team, wo es eines gibt; im
+  Mittel 0,06 %, höchstens 2,1 % unter dem besten. Ob eine Größe die Verluste des Bretts trägt, misst die
   *Hülle der Einsätze* (A703; Grund: Gegenthese 2): RSR lernt je Brett und Rangstufe
   („Gelernte Werte und der Rang der Begleiter“) die Verluste der Einsätze einzeln, absteigend geordnet, und hält je
   Rang den größten über alle Läufe (der größte Einsatz je gesehen, der zweitgrößte je gesehen …) – eine Hülle, die
@@ -1041,7 +1048,12 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     Unterzahl (1.250 bis 1.750 Punkte).
     - *Regel:* Die Verlängerung geht in die Rechnung ein, statt die Größe zu sperren: Jeder gemessene Einsatz zählt mal
       (1 + Zuschlag × Anteil der Begleiter am Schaden × Trefferanteil × Anteil der Gegner, deren Schwäche keiner
-      trifft), in der Hülle wie in der Wiedergabe. Alle vier Größen misst RSR im Lauf oder liest sie aus dem Blatt.
+      trifft), in der Hülle wie in der Wiedergabe. Es zählen die Begleiter, die die Hornwahl einsetzt. Den Anteil der
+      Begleiter und die Trefferanteile misst RSR im Lauf, die Gegner liest es aus dem Blatt. Der Zuschlag ist der
+      Startwert von 27 %, weil das Teamfenster außerhalb des Bretts steht und die Messung nur auf ihrem Brett gilt. Der
+      Trefferanteil ist das Mittel der eigenen Begleiter, die die Schwäche treffen; trifft sie keiner, zählt sie nicht,
+      weil keine Wahl daran etwas ändert. Die Zahl der nicht getroffenen Schwächen und die Verlängerung stehen in der
+      Spur („crucible team: weaknesses - …“).
     - *Optionen:* (0) Jede Schwäche des Bretts gehört zum Kern, je Schwäche der stärkste, der sie trifft. Die Bretter
       tragen acht oder neun Schwächen; mit allen 50 Begleitern hat der Kern dann auf Brett 3 sieben, auf dem Ersten
       Meisterbrett acht Plätze, auf keinem Brett weniger als sieben. In Unterzahl II und III (4 bis 5 und 1 bis 3
@@ -1065,8 +1077,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   Team einer Gattung hält höchstens eine davon. Es verzichtete auf den Unterbrecher oder die Reinigung; Fanaticism und
   Confound gingen durch, und ein Lauf, der daran scheitert, kostet mehr als 750 Punkte. Auch ohne diese Rollen trifft
   keine Gattung alle Schwächen eines Bretts (höchstens 6 von 8 oder 9), und die größte hat neun Begleiter, weniger als
-  das kleinste Brett Plätze. In den vorliegenden Spuren mit einer Kaderwahl kam keines vor. Den Rückbau im Code führt
-  das TODO („Im Konzept entschieden, im Code zu bauen“). Eine Gattung, die BossModReborn auf einem künftigen Brett als
+  das kleinste Brett Plätze. In den vorliegenden Spuren mit einer Kaderwahl kam keines vor. Der Code sucht deshalb kein
+  solches Team. Eine Gattung, die BossModReborn auf einem künftigen Brett als
   einzige verlangt, änderte das; dann ist die Regel neu zu rechnen.
 
 #### K7: Kader auf Wunsch
@@ -1400,7 +1412,7 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   |---|---|---|---|
   | Level | unter der Levelgrenze zuerst, dann der niedrigste Rang; bei gleichem Rang wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte | jeder Platz unter der Levelgrenze; fehlen welche, die niedrigsten ab ihr, bis nicht gefährdet; ist auch ein voller Kader unter der Levelgrenze gefährdet, tritt an die Stelle des schwächsten Platzes der rangniedrigste außerhalb, der mehr LP hat (eine Rolle nur gegen dieselbe) – zuerst unter der Levelgrenze, dann ab ihr –, bis nicht gefährdet | als gefährdet beim Auffüllen (volle Größe); kein Tausch eines Kaders unter der Levelgrenze (Z2) |
   | Safe win | wie Score nach der Hüllkurve (Z28, A1060), verkleinert für Punkte nur auf eine gemessen getragene Größe, gegen Gefahr nach *Verkleinern nur auf gemessen Getragenes (Z28)* (A1062); danach auf den Plätzen hinter dem Kern und der kleinsten tragenden Zahl, vom letzten an, je ein Begleiter unter der Levelgrenze, der niedrigste zuerst, nie der letzte Treffer einer Schwäche, solange der Kader gemessen nicht gefährdet bleibt | wie Score; ist der Kader danach nicht gemessen ungefährdet, tritt an die Stelle des schwächsten Platzes der erste Stärkere außerhalb (eine Rolle nur gegen dieselbe) | als gefährdet: getauscht, bis keiner stärker kämpft; kein Nachzügler |
-  | Score | zum Verkleinern je Größe das Team, das jede Rolle hält und die meisten LP auf dem Rang hat, mit dem es kämpft (A807, „Stärker“; ohne gezeigtes Verhältnis LP/VIT der Kampfrang), bei gleichen LP das mit weniger nicht getroffenen Schwächen; einer unter dem empfohlenen Rang zählt 0; in voller Größe der höchste Kampfrang, gegen gemessene Gefahr der Tausch nach LP wie bei Safe win (A1059); bei gleichem wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte (Z9: reihum auch nach dem Höchstrang) | mit zwei gezählten Läufen je Rangstufe unter den Größen, deren Chance über der Hälfte liegt (ohne Begleiter am Cap nur unter den gemessen ungefährdeten, *Angebotene Ziele (A821)*), die mit den meisten Punkten bei gewonnenem Lauf (Z29, A1062); sonst ab der kleinsten Zahl ab dem Kern (die Rollen), die nicht gefährdet ist, die Größe mit den meisten Punkten für In Unterzahl und darin die größte; bringt keine kleinere Punkte, die volle Größe, außer sie ist nach dem Tausch gemessen gefährdet und eine kleinere trägt: dann die größte tragende kleinere (A1059) | volle Größe |
+  | Score | zum Verkleinern je Größe das Team, das jede Rolle hält und die meisten LP auf dem Rang hat, mit dem es kämpft (A807, „Stärker“; ohne gezeigtes Verhältnis LP/VIT der Kampfrang), eine neu getroffene Schwäche zählt mit den Verlusten, die sie spart; einer unter dem empfohlenen Rang zählt 0; in voller Größe der höchste Kampfrang, gegen gemessene Gefahr der Tausch nach LP wie bei Safe win (A1059); bei gleichem wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte (Z9: reihum auch nach dem Höchstrang) | mit zwei gezählten Läufen je Rangstufe unter den Größen, deren Chance über der Hälfte liegt (ohne Begleiter am Cap nur unter den gemessen ungefährdeten, *Angebotene Ziele (A821)*), die mit den meisten Punkten bei gewonnenem Lauf (Z29, A1062); sonst ab der kleinsten Zahl ab dem Kern (die Rollen), die nicht gefährdet ist, die Größe mit den meisten Punkten für In Unterzahl und darin die größte; bringt keine kleinere Punkte, die volle Größe, außer sie ist nach dem Tausch gemessen gefährdet und eine kleinere trägt: dann die größte tragende kleinere (A1059) | volle Größe |
 
   Ohne Begleiter unter Rang 25 wählt Level die Größe wie Score nach der Hüllkurve, ohne die Chance von Z29 (*Nach dem
   Höchstrang*).
@@ -1424,9 +1436,10 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
         - Dazu je Lauf, ob jeder Einsatz erfasst ist. Nicht erfasst sind sie, wenn RSR den Lauf erst mitten im Brett
           verfolgte (Plugin dort geladen – so Lauf 1 am 13.12.; ihm fehlen die ersten Einsätze) oder er mehr Einträge
           hatte als Platz. Sein Ausgang gilt trotzdem; nur wiedergegeben wird er nicht.
-      - *Gewinnchance eines Kaders:* Gezählt werden die Läufe dieses Bretts mit derselben oder einer schwächeren
-        Rangstufe (Rangstufe der Begleiter, die die Hornwahl einsetzt, wie `TeamEndangered`); ein verlorener Lauf ohne
-        gelesene Rangstufe zählt für jeden Kader. Ein Lauf zählt als gewonnen,
+      - *Gewinnchance eines Kaders:* Gezählt werden die gewonnenen Läufe dieses Bretts mit derselben oder einer schwächeren
+        Rangstufe (Rangstufe der Begleiter, die die Hornwahl einsetzt, wie `TeamEndangered`) und jeder verlorene, gleich
+        auf welcher Rangstufe (A1758): Was ein stärkerer Kader verlor, gewinnt ein schwächerer nicht eher, und was ein
+        schwächerer verlor, zählt auf der sicheren Seite mit. Ein Lauf zählt als gewonnen,
         - wenn er gewonnen wurde und sein Kader bekannt höchstens so groß war (gemessen, mit seinen Stürzen), oder
         - wenn er gewonnen wurde, keiner fiel und die Kämpfer des Kaders seine Einsätze tragen: alle Einsätze des Laufs,
           der größte zuerst, je auf den Begleiter mit den meisten verbleibenden LP, der mehr hat als der Einsatz; LP
@@ -1437,8 +1450,10 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
           Begleitern wäre er nicht leichter). Steht im Ring ein verlorener Lauf mit verkleinertem Kader, hat er die Annahme
           widerlegt, auf der jede Wiedergabe ruht (*Tragende Annahmen*, (a)): Dann zählen für jede Größe nur gemessene
           Läufe, und er zählt gegen jede Größe bis zu seiner (wer mit fünf verlor, gewinnt mit vier nicht eher). Ein
-          verlorener Lauf in voller Größe zählt nur als verlorener Lauf; über das Verkleinern sagt er nichts. Beides
-          hält, bis der Lauf aus dem Ring fällt. Preis: Danach kann sich der Verlust wiederholen, höchstens in einem von
+          verlorener Lauf in voller Größe zählt nur als verlorener Lauf; über das Verkleinern sagt er nichts. Auch die
+          Hüllkurve nimmt dann für Punkte keine Größe bis zu der des verlorenen kleinen Laufs (A1758): Nach ihm ist die
+          Zahl der gemessenen Läufe je Größe zunächst kleiner als zwei, und ohne diese Sperre wählte die Hüllkurve
+          dieselbe Größe sofort wieder. Beides hält, bis der Lauf aus dem Ring fällt. Preis: Danach kann sich der Verlust wiederholen, höchstens in einem von
           sechs Läufen auf dem Brett.
           Mit weniger als zwei gezählten Läufen (`SpreadRuns`) gibt es keine Chance.
     - *Ohne Chance, nach der Hüllkurve (A1059):* Score verkleinert den Kader nur auf eine Größe, die Punkte für In
@@ -1446,8 +1461,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       gemessenen Verluste mit einem in Reserve trägt; die volle Zahl zählt mit, wo sie in derselben Stufe liegt. Für jede Größe
       ab dem Kern sucht Score das Team, das jede Rolle hält und die meisten LP auf dem Kampfrang hat (A807); jeder
       gemessene Einsatz zählt dabei um so viel mehr, wie die nicht getroffenen Schwächen die Kämpfe verlängern (*Was eine
-      fehlende Schwäche kostet*). Die Suche läuft beim Öffnen des Fensters und bei einer Änderung, nicht je Frame, und nur
-      über die Rollen: Der Rest sind die Stärksten.
+      fehlende Schwäche kostet*). Die Suche läuft beim Öffnen des Fensters und bei einer Änderung – Ziel, Kader, gezeigte
+      LP, Ränge, BossModReborns Gegnerliste –, nicht je Frame (`RecommendationKey`).
     - *Volle Größe:* Bringt keine tragende Größe Punkte, wählt Score die volle Größe nach Kampfrang und Schwäche (mehr
       Treffer auf Schwächen, kürzere Kämpfe), und nur solange dieser Kader gemessen gefährdet ist, tritt an den Platz
       mit den wenigsten LP der erste Stärkere von außen (`Strengthen`, wie bei Safe win). Sein Kader umfasst mehr als 14

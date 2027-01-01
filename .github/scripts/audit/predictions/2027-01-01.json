@@ -89,5 +89,12 @@
   "kind": "absent",
   "situation": "Reaper",
   "match": "dynamic rotation: (Gibbet|Gallows|Richtpfahl|Galgen|Void Reaping|Cross Reaping|Nichtsmäher|Kreuzmäher) instead of none"
+ },
+ {
+  "id": "crucible-team-weaknesses-line-form",
+  "archive": "A1758",
+  "kind": "each",
+  "situation": "crucible team: weaknesses - ",
+  "match": "crucible team: weaknesses - [0-9]+ familiars miss [0-9] of the board.s [0-9]+ weaknesses - each use counts [0-9]+[.,][0-9].?% more$"
  }
 ]

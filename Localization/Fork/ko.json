@@ -1741,7 +1741,6 @@
   "Take them in the game's window.": "게임 창에서 직접 가져가십시오.",
   "Every familiar up to the board's cap, the lowest first; above it only while the team is endangered. With none here, the next board that levels them.": "시련장의 랭크 상한까지의 모든 사역마수를 랭크가 낮은 순서로 넣습니다. 상한을 넘는 사역마수는 편성이 위험할 때만 넣습니다. 여기에 해당하는 사역마수가 없으면, 육성할 수 있는 다음 시련장을 안내합니다.",
   "The full team, the lowest as long as passing is safe; stronger ones while it is endangered or unmeasured.": "인원을 가득 채운 편성입니다. 안전하게 통과할 수 있는 한 랭크가 가장 낮은 사역마수를 넣고, 위험하거나 측정되지 않았으면 더 강한 사역마수를 넣습니다.",
-  "The strongest, as few as are not endangered; a team of one kin where it scores more.": "가장 강한 사역마수를 위험하지 않은 최소 인원으로 넣습니다. 점수가 더 높으면 같은 분류로 맞춘 편성을 사용합니다.",
   "Goal of the runs": "도전 목표",
   "Kept until you change it; the team follows it, the board always plays safe, then for points": "바꿀 때까지 유지됩니다. 편성은 이 목표를 따르고, 시련장 진행은 항상 안전을 우선한 다음 점수를 노립니다.",
   "{0} familiars": "사역마수 {0}마리",
@@ -2346,8 +2345,6 @@
   "Items": "아이템",
   " (losses measured for this team: {0} HP over {1} uses, the heaviest {2})": " (이 편성에서 측정된 손실: 소환 {1}회에 HP {0}, 최대 {2})",
   " (no losses measured for this team yet)": " (이 편성에서 측정된 손실이 아직 없음)",
-  " (only runs played at this size or smaller)": " (이 인원수 이하로 한 도전만)",
-  " (only runs played at this size or smaller, one of them lost)": " (이 인원수 이하로 한 도전만, 그중 한 번은 패배)",
   " - against danger: the team below the limit does not carry the losses measured on this board, or none are measured yet": " - 위험 대비: 상한보다 낮은 사역마수만으로는 이 시련장에서 측정된 손실을 버티지 못하거나, 아직 측정된 손실이 없음",
   " - no final-fight plan yet (it is made at a horn screen before another fight)": " - 최종 전투 계획이 아직 없음 (다른 전투 전 호루라기 화면에서 만들어짐)",
   " - {0} points for a small team; more than half, the most points in a won run": " - 소수 편성으로 {0}점; 절반 넘게 이기며, 이긴 도전의 점수가 가장 높음",
@@ -2357,7 +2354,6 @@
   " to you and the allies near you": " (자신과 근처 아군 대상)",
   " while you carry a {0}": " ({0} 소지 중)",
   " {0} level on the board recommended for rank {1} (sync from {2}).": " 추천 랭크 {1} 시련장({2}부터 조율)에서는 {0}마리를 육성할 수 있습니다.",
-  "\"{0}\": a team of only {1}, {2} points - it hits every weakness the mixed team hits, heals or protects as much and holds the kin the board asks for where that one does": "\"{0}\": {1}만으로 이룬 편성, {2}점 - 혼합 편성이 공략하는 약점을 모두 공략하고, 회복과 보호도 같은 수준이며, 시련장이 요구하는 분류도 혼합 편성이 갖춘 만큼 갖춤",
   "+{0:P0} effective HP against your heaviest fight": "가장 힘든 전투 기준 유효 HP +{0:P0}",
   "+{0:P0} on the {1:P0} of your healing items: ~{2:P0}": "가진 회복 아이템의 회복량 {1:P0}에 +{0:P0}: ~{2:P0}",
   ", Slow {0:+0%;-0%}: your actions come slower": ", 둔화 {0:+0%;-0%}: 자신의 기술이 느려짐",
@@ -2369,8 +2365,6 @@
   ", rested": ", 휴식함",
   ", the weakest final healer stands at {0:P0} against {1:P0} a use": ", 최종 전투의 가장 약한 회복형은 HP {0:P0}, 소환당 손실 {1:P0}",
   ", {0} item(s)": ", 아이템 {0}개",
-  ". {0} familiars carry the losses measured on this board with one in reserve": ". 사역마수 {0}마리면 예비 한 마리를 두고도 이 시련장에서 측정된 손실을 버팀",
-  ". {0} familiars would have won {1} of {2} runs counted on this board": ". 사역마수 {0}마리면 집계된 이 시련장 도전 {2}회 중 {1}회를 이겼을 것임",
   "; below the board's rank": "; 시련장 랭크보다 낮음",
   "; levels in reserve, rank {0}": "; 예비로 육성, 랭크 {0}",
   "; levels, rank {0}": "; 육성, 랭크 {0}",
@@ -2682,5 +2676,7 @@
   "Moon Flute only when it is safe: not as tank or healer in a party, no member in danger, no dangerous raidwide or tankbuster on you within its window": "안전할 때만 달의 피리 사용: 파티에서 탱커나 힐러가 아니고, 위험한 파티원이 없으며, 효과 시간 안에 위험한 전체 공격이나 자신을 향한 탱크버스터가 없을 때",
   "In a fight: Moon Flute also waits as tank or healer of a party, while a member is or would be in danger, and before an announced tankbuster.\nBefore a predicted raidwide when one as large as the largest of this fight would endanger a member, or none was seen yet.\nOff: only its damage value decides.": "전투 중: 파티의 탱커나 힐러일 때, 파티원이 위험하거나 위험해질 때, 예고된 탱크버스터 전에도 달의 피리를 쓰지 않고 기다립니다.\n예측된 전체 공격 전에는 이번 전투에서 가장 컸던 것과 같은 크기라면 파티원이 위험해지거나 아직 한 번도 오지 않았을 때 기다립니다.\n꺼짐: 피해량 이득만으로 결정합니다.",
   "{0} - freezes {1} for {2}": "{0} - {2}을(를) 위해 {1}을(를) 빙결시킵니다",
-  "{0} - kills {1} once it is frozen": "{0} - 빙결된 {1}을(를) 처치합니다"
+  "{0} - kills {1} once it is frozen": "{0} - 빙결된 {1}을(를) 처치합니다",
+  "The strongest, as few as the runs measured on the board carry, for the most points.": "가장 강한 사역마수를, 시련장에서 측정된 도전을 버틸 수 있는 최소 인원으로 넣어 가장 높은 점수를 노립니다.",
+  " (only runs as played - a small team was lost on this board)": " (실제로 한 도전만 - 이 시련장에서 적은 인원의 편성이 패배함)"
 }

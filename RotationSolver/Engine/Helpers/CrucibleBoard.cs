@@ -127,7 +127,7 @@ internal static partial class CrucibleBoard
 	// A582: the weakness bonus measured in 18 pairs of enemies of one resistance grade on the
 	// first board, weighted 1.271 -, held against what this board
 	// measures. From measurement, not a game value.
-	private const float WeaknessBonusStart = 0.27f;
+	internal const float WeaknessBonusStart = 0.27f;
 
 	// A1250: the pairs the start value weighs against the board's own. A session with few pairs measured 9 to 27 %, those with
 	// many 24 to 33 %; with 50 a session's value misses the others' by 3 points instead of 8.
@@ -962,13 +962,7 @@ internal static partial class CrucibleBoard
 	/// per XBMScoreBonus row and the sheet's first 33 columns (EXDSchema latest; Lumina's Experimental sheet names them);
 	/// 0 where the board grants none, outside the Crucible, or without the row.
 	/// </summary>
-	internal static int BonusPoints(ScoreBonus bonus) => BonusPoints((uint)bonus);
-
-	/// <summary>
-	/// K15 (A699): the points the board the player is on grants for the XBMScoreBonus row <paramref name="bonusRow"/> - by
-	/// the row, for bonuses RSR finds by their condition (the kin of "a team of only beastkin").
-	/// </summary>
-	internal static int BonusPoints(uint bonusRow) => BonusPoints(CurrentBoard, bonusRow);
+	internal static int BonusPoints(ScoreBonus bonus) => BonusPoints(CurrentBoard, (uint)bonus);
 
 	/// <summary>
 	/// K7 (A807): the points <paramref name="board"/> grants for the XBMScoreBonus row <paramref name="bonusRow"/> - for the
@@ -2522,6 +2516,11 @@ internal static partial class CrucibleBoard
 		return (share, physical, familiarTyped > 0d ? (float)(_familiarPhysical / familiarTyped) : physical,
 			weight > 0 ? (float)(gain / weight) : CritGainFallback, _takenAll > 0d ? SettledShare(_takenAuto / _takenAll, AutoTakenStart) : AutoTakenStart);
 	}
+
+	/// <summary>
+	/// The share of the team's damage the familiars deal, over the fights since RSR loaded and the start value (A1248).
+	/// </summary>
+	internal static float FamiliarShareOfDamage => 1f - WeighPace().Share;
 
 	// A1248: a share measured over the fights since RSR loaded, held against its start value.
 	private static float SettledShare(double measured, float start)

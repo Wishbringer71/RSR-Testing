@@ -1741,7 +1741,6 @@
   "Take them in the game's window.": "ゲームのウィンドウで入手してください。",
   "Every familiar up to the board's cap, the lowest first; above it only while the team is endangered. With none here, the next board that levels them.": "盤面の上限に届いていないペットをすべて、ランクの低い順に入れます。上限以上のペットは、パーティが危険な間だけ入れます。該当するペットがいなければ、育成できる次の盤面を選びます。",
   "The full team, the lowest as long as passing is safe; stronger ones while it is endangered or unmeasured.": "定員いっぱいのパーティです。安全に突破できる限りランクの低いペットを、危険または未計測の間は強いペットを入れます。",
-  "The strongest, as few as are not endangered; a team of one kin where it scores more.": "最も強いペットを、危険にならない最少の数だけ入れます。スコアが高くなる場合は、同じ分類のペットだけのパーティにします。",
   "Goal of the runs": "挑戦の目標",
   "Kept until you change it; the team follows it, the board always plays safe, then for points": "変更するまで維持されます。パーティは目標に従い、盤面では常に安全を優先し、次にポイントを狙います",
   "{0} familiars": "ペット{0}体",
@@ -2346,8 +2345,6 @@
   "Items": "アイテム",
   " (losses measured for this team: {0} HP over {1} uses, the heaviest {2})": " （このパーティで計測した損失：出番{1}回でHP {0}、最大{2}）",
   " (no losses measured for this team yet)": " （このパーティの損失はまだ計測なし）",
-  " (only runs played at this size or smaller)": " （この人数以下での挑戦のみ）",
-  " (only runs played at this size or smaller, one of them lost)": " （この人数以下での挑戦のみ、うち一回は敗北）",
   " - against danger: the team below the limit does not carry the losses measured on this board, or none are measured yet": " - 危険への対策：上限未満のペットだけでは、この盤面で計測した損失に耐えられないか、まだ計測がない",
   " - no final-fight plan yet (it is made at a horn screen before another fight)": " - 最終戦のプランはまだなし（別の戦闘の前に、呼び笛画面で作成される）",
   " - {0} points for a small team; more than half, the most points in a won run": " - 少数パーティで{0}ポイント；勝てたはずの挑戦が半数を超え、勝利した挑戦のポイントが最多",
@@ -2357,7 +2354,6 @@
   " to you and the allies near you": " （自分と周囲の味方が対象）",
   " while you carry a {0}": " （{0}の所持中）",
   " {0} level on the board recommended for rank {1} (sync from {2}).": " 推奨ランク{1}の盤面（{2}からシンク）では、{0}体を育成できます。",
-  "\"{0}\": a team of only {1}, {2} points - it hits every weakness the mixed team hits, heals or protects as much and holds the kin the board asks for where that one does": "「{0}」：{1}だけのパーティで{2}ポイント - 混成パーティが突ける弱点をすべて突き、回復と防御も同等で、盤面が求める分類も混成パーティが満たす分は満たす",
   "+{0:P0} effective HP against your heaviest fight": "最も厳しい戦闘に対する実効HP +{0:P0}",
   "+{0:P0} on the {1:P0} of your healing items: ~{2:P0}": "所持中の回復アイテムの回復量{1:P0}に+{0:P0}：~{2:P0}",
   ", Slow {0:+0%;-0%}: your actions come slower": "、スロウ{0:+0%;-0%}：自分のアクションが遅くなる",
@@ -2369,8 +2365,6 @@
   ", rested": "、休息あり",
   ", the weakest final healer stands at {0:P0} against {1:P0} a use": "、最終戦の最も弱い回復役はHP {0:P0}、出番ごとの損失は{1:P0}",
   ", {0} item(s)": "、アイテム{0}個",
-  ". {0} familiars carry the losses measured on this board with one in reserve": "。ペット{0}体なら、予備を一体残して、この盤面で計測した損失に耐えられる",
-  ". {0} familiars would have won {1} of {2} runs counted on this board": "。ペット{0}体なら、この盤面で集計した挑戦{2}回のうち{1}回に勝てたはず",
   "; below the board's rank": "；盤面のランク未満",
   "; levels in reserve, rank {0}": "；控えで育成、ランク{0}",
   "; levels, rank {0}": "；育成、ランク{0}",
@@ -2682,5 +2676,7 @@
   "Moon Flute only when it is safe: not as tank or healer in a party, no member in danger, no dangerous raidwide or tankbuster on you within its window": "月の笛は安全なときだけ使う：パーティ内でタンク役・ヒーラー役でなく、危険なメンバーがおらず、効果時間内に危険な全体攻撃や自分へのタンク強攻撃がないとき",
   "In a fight: Moon Flute also waits as tank or healer of a party, while a member is or would be in danger, and before an announced tankbuster.\nBefore a predicted raidwide when one as large as the largest of this fight would endanger a member, or none was seen yet.\nOff: only its damage value decides.": "実戦での動作：パーティのタンク役・ヒーラー役のとき、メンバーが危険な間や危険になる見込みの間、予告されたタンク強攻撃の前にも、月の笛を待ちます。\n予測された全体攻撃の前は、この戦闘で最大のものと同じ規模ならメンバーが危険になるとき、またはまだ一度も来ていないときに待ちます。\nオフ：ダメージ面の得失だけで判断します。",
   "{0} - freezes {1} for {2}": "{0} - {2}のために{1}を凍結させます",
-  "{0} - kills {1} once it is frozen": "{0} - 凍結した{1}を倒します"
+  "{0} - kills {1} once it is frozen": "{0} - 凍結した{1}を倒します",
+  "The strongest, as few as the runs measured on the board carry, for the most points.": "最も強いペットを、盤面で計測した挑戦から耐えられる最少の数だけ入れ、最高のポイントを狙います。",
+  " (only runs as played - a small team was lost on this board)": " （実際の挑戦のみ - この盤面で少人数のパーティが敗北したため）"
 }

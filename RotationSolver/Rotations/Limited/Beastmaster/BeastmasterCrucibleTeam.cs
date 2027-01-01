@@ -18,7 +18,7 @@ public enum CrucibleGoal : byte
 	[Description("Safe win")]
 	SafeWin,
 
-	/// <summary>The strongest, as few as are not endangered; a team of one kin where it scores more.</summary>
+	/// <summary>The strongest, as few as the runs measured on the board carry, for the most points.</summary>
 	[Description("Score")]
 	Score,
 }
@@ -81,6 +81,9 @@ public partial class BeastmasterRotation
 	/// <summary>K7 team size (A698): why the recommendation holds as many familiars as it does - the score's bonus for a smaller team, or why not.</summary>
 	public static Phrase CrucibleTeamSizeNote { get; private set; } = Phrase.None;
 
+	/// <summary>K7 (A1758): how many weaknesses of the board the recommended team misses, for the trace.</summary>
+	private static string CrucibleTeamMissed { get; set; } = string.Empty;
+
 	// K7 team size (A698): the team sizes of "In Unterzahl" I to III, read from their conditions ("Clear the board with a team
 	// of 6 or 7 familiars."), once.
 	private static List<(int Min, int Max, CrucibleBoard.ScoreBonus Bonus, string Name)>? _squads;
@@ -117,7 +120,7 @@ public partial class BeastmasterRotation
 	// K7 (A703, A807): the HP the team screen shows for each familiar of the team as it stands, and the HP they show per
 	// point of vitality at the rank they fight with on this board - a familiar outside the team counts its vitality there
 	// times that (concept 21, "Ziel des Laufs"); 0 per point while the screen shows none with a known rank.
-	private static unsafe TeamHealth ShownHealth(List<TeamCandidate> all, int sync)
+	private static unsafe TeamHealth ShownHealth(List<TeamCandidate> all, int sync, Dictionary<uint, double> missed)
 	{
 		var shown = new Dictionary<BeastmasterPet, uint>();
 		var party = AgentXBMPetParty.Instance();
@@ -156,17 +159,12 @@ public partial class BeastmasterRotation
 					CrucibleBoard.FightingRank(candidate.Rank, candidate.OverRank, sync)));
 		}
 
-		return new TeamHealth(health, perVitality);
-	}
-
-	// K7 (A807): each candidate's HP on this board, and the HP per point of vitality the team screen shows.
-	private readonly record struct TeamHealth(Dictionary<BeastmasterPet, uint> Health, double PerVitality)
-	{
-		public uint Of(TeamCandidate candidate) => Health.GetValueOrDefault(candidate.Pet);
+		return new TeamHealth(health, perVitality, missed);
 	}
 
 	// K7 (A703, A729): whether the first `n` of `picks` carry every use of a familiar measured on this board - with a team as
-	// strong as they are, or weaker - with the one of fewest HP in reserve; null while no run on the board measured them.
+	// strong as they are, or weaker - with the one of fewest HP in reserve; null while no run on the board measured them. Each
+	// use counts longer by the board's weaknesses none of them hits (A1758).
 	private static bool? CarriesLosses(uint board, List<TeamCandidate> picks, int n, TeamHealth health, out List<uint> uses)
 	{
 		var sync = CrucibleBoard.SyncRank(board);
@@ -190,8 +188,10 @@ public partial class BeastmasterRotation
 
 		left.Sort();
 		left.RemoveAt(0);
-		foreach (var use in uses)
+		var longer = health.Longer(picks, n);
+		foreach (var measured in uses)
 		{
+			var use = (uint)Math.Ceiling(measured * longer);
 			var best = -1;
 			for (var i = 0; i < left.Count; i++)
 			{
@@ -213,8 +213,8 @@ public partial class BeastmasterRotation
 	}
 
 	// Z29 (A1062): of the runs counted for a board at a team's rank step or below, how many the team would have won, the
-	// points their falls left on average over those won, and whether only runs played at its size or smaller counted (a
-	// lost one among them turns the replays off).
+	// points their falls left on average over those won, and whether only runs played counted, none replayed (a run lost with
+	// a smaller team than the board holds turns the replays off).
 	private readonly record struct RunOdds(int Won, int Runs, double FallPoints, bool MeasuredOnly);
 
 	// Z29 (A1062): more than half of the runs counted.
@@ -259,17 +259,12 @@ public partial class BeastmasterRotation
 			? CrucibleBoard.BonusPoints(board, (uint)((int)CrucibleBoard.ScoreBonus.NoBeastLeftBehind - falls))
 			: 0;
 
-	// Z29 (A1062, concept 21, "Score mit Risiko"): the team's chance over the runs kept for `board` at its rank step or
-	// below - a lost run without a rank step read counts for every team. A run counts as won where it was won with a team
-	// known to be no larger (measured, with its falls), or won with none fallen, every use kept, and the team's fighters
-	// carry its uses (Replays); a won run neither measured at this size nor replayable is left out, any other counts as not
-	// won. Once a run with a team of this size or smaller was lost here, only such runs count. Null while fewer than
-	// RunsForChance count, or no HP is shown.
 	/// <summary>
-	/// Returns the team's chance over the runs kept for board at its rank step or below. Won counts a run won with a
-	/// team known to be no larger, or one without falls that this team's fighters can replay; a win by a larger or
-	/// unknown team with falls counts as not won, one with uses missing not at all. Null below RunsForChance counted
-	/// runs or without HP.
+	/// Z29 (A1062, A1758; concept 21, "Gewinnchance eines Kaders"): the team's chance over the runs kept for board - won ones
+	/// at its rank step or below, lost ones at any. Won counts a run won with a team known to be no larger, or one without
+	/// falls that this team's fighters can replay; a win by a larger or unknown team with falls counts as not won, one with
+	/// uses missing not at all. Once a team smaller than the board's was lost here only measured runs count: won with a team
+	/// no larger, lost with one at least as large. Null below RunsForChance counted runs or without HP.
 	/// </summary>
 	private static RunOdds? RunChance(uint board, List<TeamCandidate> picks, int recommended, TeamHealth health)
 	{
@@ -286,36 +281,31 @@ public partial class BeastmasterRotation
 		var measuredWon = 0;
 		var measuredPoints = 0d;
 		var lostMeasured = false;
+		var full = CrucibleBoard.TeamSize(board);
 		foreach (var run in CrucibleBoard.FamiliarRunsOf(board))
 		{
-			if (run.RankStep <= 0 ? run.Won : run.RankStep > step)
-			{
-				continue;
-			}
-
-			var measured = run.TeamSize > 0 && run.TeamSize <= picks.Count;
-			if (measured)
-			{
-				measuredRuns++;
-				lostMeasured |= !run.Won;
-				if (run.Won)
-				{
-					measuredWon++;
-					measuredPoints += FallPoints(board, run.Falls);
-				}
-			}
-
 			if (!run.Won)
 			{
+				// An unknown size counts as the full team: lost against every size, and no proof against shrinking.
 				runs++;
+				measuredRuns += run.TeamSize <= 0 || run.TeamSize >= picks.Count ? 1 : 0;
+				lostMeasured |= run.TeamSize > 0 && run.TeamSize < full;
 				continue;
 			}
 
-			if (measured)
+			if (run.RankStep <= 0 || run.RankStep > step)
+			{
+				continue;
+			}
+
+			if (run.TeamSize > 0 && run.TeamSize <= picks.Count)
 			{
 				runs++;
 				won++;
 				points += FallPoints(board, run.Falls);
+				measuredRuns++;
+				measuredWon++;
+				measuredPoints += FallPoints(board, run.Falls);
 				continue;
 			}
 
@@ -349,7 +339,7 @@ public partial class BeastmasterRotation
 	}
 
 	// Z29 (A1062): whether `fighters` carry a kept run's uses - the largest first onto the one with the most HP left above it,
-	// HP kept from fight to fight, no rest.
+	// HP kept from fight to fight, no rest; each use longer by the weaknesses none of them hits (A1758).
 	private static bool Replays(List<int> uses, List<TeamCandidate> fighters, TeamHealth health)
 	{
 		_replayLeft.Clear();
@@ -361,8 +351,10 @@ public partial class BeastmasterRotation
 		_replayUses.Clear();
 		_replayUses.AddRange(uses);
 		_replayUses.Sort((a, b) => b.CompareTo(a));
-		foreach (var use in _replayUses)
+		var longer = health.Longer(fighters, fighters.Count);
+		foreach (var measured in _replayUses)
 		{
+			var use = (long)Math.Ceiling(measured * longer);
 			var best = -1;
 			for (var i = 0; i < _replayLeft.Count; i++)
 			{
@@ -390,9 +382,19 @@ public partial class BeastmasterRotation
 		=> squad + (odds is { } counted ? counted.FallPoints : FallPoints(board, 0));
 
 	// Z28 (A1062): whether a team of this size or a smaller one carried `board` in a run kept - won, none fallen, at this
-	// team's rank step or below. Safe win shrinks only to such a size; the losses alone extrapolate from larger teams.
+	// team's rank step or below -, and none of its size or larger lost there (A1758). Safe win shrinks only to such a size;
+	// the losses alone extrapolate from larger teams.
+	/// <summary>
+	/// Returns whether a team of this size or a smaller one carried board in a run kept: won, none fallen, at this
+	/// team's rank step or below. False once any run was lost there with a team at least as large.
+	/// </summary>
 	private static bool MeasuredSize(uint board, List<TeamCandidate> picks, int recommended)
 	{
+		if (LostAtSize(board, picks.Count, full: true))
+		{
+			return false;
+		}
+
 		var step = FighterStep(board, picks, recommended, _oddsFighters);
 		foreach (var run in CrucibleBoard.FamiliarRunsOf(board))
 		{
@@ -460,7 +462,8 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// Builds the Crucible team for leveling: low-rank familiars and role holders first, stronger ones where the team
-	/// would be in danger. Fills learning with those below maximum rank; returns an empty list when nobody lags behind.
+	/// would be in danger. Fills learning with those of known rank below the maximum; returns an empty list when nobody
+	/// lags behind.
 	/// </summary>
 	private static List<TeamCandidate> LevelTeam(uint board, int size, List<TeamCandidate> all, Dictionary<uint, int> weight,
 		KinNeeds needs, List<BeastmasterPet> team, TeamHealth health, Dictionary<BeastmasterPet, bool> learning, out Phrase note,
@@ -472,8 +475,8 @@ public partial class BeastmasterRotation
 		laggers = 0;
 		foreach (var candidate in all)
 		{
-			var rank = TrueRank(candidate, sync, out var known);
-			laggers += rank > 0 && (known ? rank < maxRank : sync < maxRank) ? 1 : 0;
+			// A1758: one above the sync without a known rank is no lagger - it may stand on the highest.
+			laggers += TrueRank(candidate, sync, out var known) < maxRank && known ? 1 : 0;
 		}
 
 		if (laggers == 0)
@@ -536,8 +539,7 @@ public partial class BeastmasterRotation
 		var offHorns = 0;
 		foreach (var pick in chosen)
 		{
-			var rank = TrueRank(pick, sync, out var known);
-			if (rank > 0 && (known ? rank < maxRank : sync < maxRank))
+			if (TrueRank(pick, sync, out var known) < maxRank && known)
 			{
 				var learns = !pick.OverRank && pick.Rank < recommended;
 				learning[pick.Pet] = learns;
@@ -587,53 +589,39 @@ public partial class BeastmasterRotation
 		return carries == null ? null : !carries.Value;
 	}
 
-	// K7 (A806, the best bonus; A1059): smaller than the board's size only for points - the healers and the interrupter
-	// first, then for each weakness of the board the strongest that hits it anew, then the most HP at the rank they fight
-	// with (A807); from the fewest that carry the board's measured losses with one in reserve, the largest of the same
-	// points for a small team. With no points from a smaller size, or unmeasured (the safe side), the full size - fewer
-	// would only give up reserve: the highest fighting rank first and the weaknesses among equals, a stronger one in the
-	// weakest place only while that team is measured endangered (Strengthen). Still endangered after that, the largest
-	// smaller team that carries.
-	// Z29 (A1062): by the odds (Score), a size whose odds over the runs counted exceed half wins where it brings the most
-	// points in a won run (RiskSize); while those runs are kept, the losses' envelope no longer shrinks the team. With no
-	// familiar at the board's cap (Z32), only sizes measured not endangered count among them. By the envelope (Level once
-	// all stand on the top rank) the losses' envelope with one in reserve, never the odds. Measured (Safe win, Z28), the
-	// envelope shrinks only to a size measured to carry (MeasuredSize).
+	/// <summary>
+	/// K7 (A806, A1059, A1758; concept 21, "Größe des Kaders unter Score und Safe win"): the team for points. By the odds
+	/// (Score) the size of the most points in a won run among those that won more than half of the runs counted (RiskSize);
+	/// else the step of squad points the fewest that carry the board's measured losses with one in reserve reach, the largest
+	/// size in it, never one a lost run speaks against (LostAtSize) and under Safe win only one measured to carry
+	/// (MeasuredSize). Each size is its own best team (BestTeams). Without such points the full size by fighting rank, a
+	/// stronger one in the weakest place only while it is measured endangered (Strengthen), and still endangered after that
+	/// the largest smaller team that carries.
+	/// </summary>
 	private static ScorePick ScoreTeam(uint board, int size, List<TeamCandidate> pool, Dictionary<uint, int> weight,
 		KinNeeds needs, List<BeastmasterPet> team, TeamHealth health, TeamSizing sizing)
 	{
-		var risk = sizing != TeamSizing.Measured;
 		var sync = CrucibleBoard.SyncRank(board);
 		var recommended = CrucibleBoard.RecommendedRank(board);
-		var order = ChooseTeam(new List<TeamCandidate>(pool), pool.Count, weight, needs, LastRunTeam(team), out var roles, -Math.Max(sync, 1),
-			recommended, null, health);
-		var full = Math.Min(size, order.Count);
+		var full = Math.Min(size, pool.Count);
+		var teams = BestTeams(board, full, pool, weight, needs, LastRunTeam(team), health, recommended, out var roles);
 		var measured = false;
 		if (sizing is TeamSizing.Odds or TeamSizing.SafeOdds
-			&& RiskSize(board, order, full, roles, recommended, health, sizing == TeamSizing.SafeOdds, out measured) is { } riskPick)
+			&& RiskSize(board, teams, full, recommended, health, sizing == TeamSizing.SafeOdds, out measured) is { } riskPick)
 		{
 			return riskPick;
 		}
 
 		// `carrying` the fewest the envelope says carry the losses - the places that fight (Fixed); `fewest` the fewest a
-		// team may shrink to, which under Safe win must also have been measured to carry (A1062).
-		var keep = full;
+		// team may shrink to: that, and no lost run or missing measurement against it (Allowed).
 		var fewest = 0;
 		var carrying = 0;
-		for (var n = Math.Max(Math.Min(roles, full), 1); n < full; n++)
+		for (var n = 1; n < full && fewest == 0; n++)
 		{
-			if (TeamEndangered(board, order.GetRange(0, n), recommended, health) == false)
+			if (Carries(n))
 			{
-				if (carrying == 0)
-				{
-					carrying = n;
-				}
-
-				if (risk || MeasuredSize(board, order.GetRange(0, n), recommended))
-				{
-					fewest = n;
-					break;
-				}
+				carrying = carrying == 0 ? n : carrying;
+				fewest = Allowed(n) ? n : 0;
 			}
 		}
 
@@ -641,20 +629,16 @@ public partial class BeastmasterRotation
 		if (points > 0)
 		{
 			// The largest of the same step that is still measured to carry - more in reserve at no cost in points; the full
-			// number counts where it lies in that step (a team of one kin of at most seven).
-			keep = fewest;
+			// number counts where it lies in that step.
+			var keep = fewest;
 			for (var n = fewest + 1; n <= full && SquadPoints(board, n) == points; n++)
 			{
-				if (TeamEndangered(board, order.GetRange(0, n), recommended, health) == false
-					&& (risk || n == full || MeasuredSize(board, order.GetRange(0, n), recommended)))
-				{
-					keep = n;
-				}
+				keep = Carries(n) && (n == full || Allowed(n)) ? n : keep;
 			}
 
 			if (keep < full)
 			{
-				return new ScorePick(order.GetRange(0, keep), fewest, 0, Math.Max(Math.Min(roles, keep), fewest), null);
+				return new ScorePick(teams[keep], fewest, 0, Math.Max(Math.Min(roles, keep), fewest), null);
 			}
 		}
 
@@ -666,17 +650,17 @@ public partial class BeastmasterRotation
 		{
 			// The team that would play is measured endangered where a smaller one carries: the full team reads its losses at
 			// its own rank step, and the weaker it adds lower that step onto heavier runs. The largest that carries - the
-			// most reserve -, points or none; under Safe win first the largest also measured to carry, else the largest the
-			// same envelope that calls the full team endangered says carries (A1062).
+			// most reserve -, points or none; first the largest nothing speaks against, else the largest the same envelope
+			// that calls the full team endangered says carries (A1062).
 			var largest = 0;
 			for (var n = full; n >= carrying; n--)
 			{
-				if (TeamEndangered(board, order.GetRange(0, n), recommended, health) != false)
+				if (!Carries(n))
 				{
 					continue;
 				}
 
-				if (risk || MeasuredSize(board, order.GetRange(0, n), recommended))
+				if (Allowed(n))
 				{
 					largest = n;
 					break;
@@ -687,29 +671,35 @@ public partial class BeastmasterRotation
 
 			if (largest > 0)
 			{
-				return new ScorePick(order.GetRange(0, largest), fewest, 0, Math.Max(Math.Min(roles, largest), carrying), null);
+				return new ScorePick(teams[largest], fewest, 0, Math.Max(Math.Min(roles, largest), carrying), null);
 			}
 		}
 
 		// A1062 (review of Z28): the places that carry - the core, and the fewest the envelope says carry the losses.
 		return new ScorePick(chosen, fewest, swapped, Math.Min(Math.Max(core, carrying), full), null);
+
+		bool Carries(int n) => teams.TryGetValue(n, out var sized) && TeamEndangered(board, sized, recommended, health) == false;
+
+		// Score takes a size the envelope extrapolates to, unless a smaller team than the board's was lost at it; Level after
+		// the top rank none a run of any size was lost at; Safe win only one measured to carry.
+		bool Allowed(int n) => sizing == TeamSizing.Measured ? MeasuredSize(board, teams[n], recommended)
+			: !LostAtSize(board, n, full: sizing == TeamSizing.Envelope);
 	}
 
-	// Z29 (A1062, concept 21, "Score mit Risiko"): of the sizes from the full one down to the core in Score's order, those
+	// Z29 (A1062, concept 21, "Score mit Risiko"): of the sizes from the full one down to the core, each its best team, those
 	// whose odds over the runs counted exceed half, the one of the most points in a won run (TeamValue), the larger on a tie.
 	// `measured` once any size has odds. A pick only where it lies in a higher step of squad points than the full size -
 	// else the full size plays as before. `safeOnly` (Z32: no familiar at the cap) admits only sizes measured not endangered.
-	private static ScorePick? RiskSize(uint board, List<TeamCandidate> order, int full, int core, int recommended,
+	private static ScorePick? RiskSize(uint board, Dictionary<int, List<TeamCandidate>> teams, int full, int recommended,
 		TeamHealth health, bool safeOnly, out bool measured)
 	{
 		measured = false;
 		var best = 0;
 		var bestValue = double.MinValue;
 		RunOdds bestOdds = default;
-		for (var n = full; n >= Math.Max(Math.Min(core, full), 1); n--)
+		for (var n = full; n >= 1; n--)
 		{
-			var team = order.GetRange(0, n);
-			if (RunChance(board, team, recommended, health) is not { } odds)
+			if (!teams.TryGetValue(n, out var team) || RunChance(board, team, recommended, health) is not { } odds)
 			{
 				continue;
 			}
@@ -730,7 +720,7 @@ public partial class BeastmasterRotation
 		}
 
 		return best > 0 && SquadPoints(board, best) > SquadPoints(board, full)
-			? new ScorePick(order.GetRange(0, best), best, 0, best, bestOdds)
+			? new ScorePick(teams[best], best, 0, best, bestOdds)
 			: null;
 	}
 
@@ -842,7 +832,7 @@ public partial class BeastmasterRotation
 		var who = laggers > 0 ? Loc.Say($"{count - laggers} of the strongest and {laggers} that still level") : Loc.Say($"the {count} strongest");
 		return pick.Odds is { } odds
 			? Loc.Say($"{goal}: {who} would have won {odds.Won} of {odds.Runs} runs counted on this board")
-				+ (odds.MeasuredOnly ? Loc.Say(" (only runs played at this size or smaller, one of them lost)") : Phrase.None)
+				+ (odds.MeasuredOnly ? Loc.Say(" (only runs as played - a small team was lost on this board)") : Phrase.None)
 				+ Loc.Say($" - {squad} points for a small team; more than half, the most points in a won run")
 			: squad > 0
 			? Loc.Say($"{goal}: {who} carry the losses measured on this board with one in reserve - {squad} points for a small team")
@@ -1063,23 +1053,25 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// Returns the team recommended for board under goal and sets the goals offered, the goal played and the size note.
-	/// Healers or protectors and the asked kins come first; Level then takes the lowest ranks, Score the strongest,
-	/// smaller only for points, Safe win Score's team sized as measured; ties go to familiars not in the last team.
+	/// Returns the team recommended for board under goal and sets the goals offered, the goal played and the size note;
+	/// computed anew only when something it reads changes. Healers or protectors and the asked kins come first; Level
+	/// then takes the lowest ranks, Score the strongest, smaller only for points, Safe win Score's team sized as
+	/// measured; ties go to familiars not in the last team.
 	/// </summary>
 	internal static unsafe List<CrucibleTeamPick> RecommendCrucibleTeam(uint board, CrucibleGoal goal)
 	{
-		// A1059: each pass says its own reason; a board without a size kept the last screen's, and the trace repeated it.
-		CrucibleTeamSizeNote = Phrase.None;
 		var picks = new List<CrucibleTeamPick>();
 		var size = CrucibleBoard.TeamSize(board);
 		if (size <= 0)
 		{
+			CrucibleTeamSizeNote = Phrase.None;
+			CrucibleTeamMissed = string.Empty;
 			return picks;
 		}
 
 		var weight = new Dictionary<uint, int>();
 		var interrupting = false;
+		var onBoard = 0;
 		foreach (var fight in CrucibleBoard.FightsOfBoard(board))
 		{
 			// K4 (A587, A1215): a fight with an interrupt asks for a Soulkin familiar (Soul Crush); A971:
@@ -1087,6 +1079,7 @@ public partial class BeastmasterRotation
 			interrupting |= CrucibleBoard.CastsInterruptibly(fight);
 			foreach (var enemy in CrucibleBoard.EnemiesOf(fight))
 			{
+				onBoard++;
 				if (enemy.Weakness != 0)
 				{
 					weight[enemy.Weakness] = weight.GetValueOrDefault(enemy.Weakness) + 1;
@@ -1098,7 +1091,6 @@ public partial class BeastmasterRotation
 		var team = CrucibleTeamNow();
 		var party = AgentXBMPetParty.Instance();
 		var candidates = new List<TeamCandidate>();
-		_teamRanks.Clear();
 		_rankSources.Clear();
 		foreach (var pet in Enum.GetValues<BeastmasterPet>())
 		{
@@ -1134,6 +1126,19 @@ public partial class BeastmasterRotation
 			}
 		}
 
+		// A1758: the screen stands open for minutes, and the search tries every size - once per change, not per frame.
+		var key = RecommendationKey(board, goal, team, candidates);
+		if (_recommendedFor == key)
+		{
+			return _recommended;
+		}
+
+		_recommendedFor = key;
+		_recommended = picks;
+		_teamRanks.Clear();
+
+		// A1059: each pass says its own reason.
+		CrucibleTeamSizeNote = Phrase.None;
 		var all = new List<TeamCandidate>(candidates);
 
 		// A804: the window says when no rank is known at all - then leveling counts by the board's sync alone.
@@ -1150,7 +1155,7 @@ public partial class BeastmasterRotation
 		List<TeamCandidate> chosen = [];
 		var recommended = CrucibleBoard.RecommendedRank(board);
 		var sync = CrucibleBoard.SyncRank(board);
-		var health = ShownHealth(all, sync);
+		var health = ShownHealth(all, sync, MissedWeaknesses(all, weight, onBoard));
 
 		// A821: only the goals that hold on this board are offered. Level while a familiar of known
 		// rank stands below the level limit (A822: the cap, or the next board's recommended rank) - else it has no place to fill, and Safe win takes more familiars along (all on
@@ -1173,8 +1178,7 @@ public partial class BeastmasterRotation
 		var scoreSizing = reachedCap ? TeamSizing.Odds : TeamSizing.SafeOdds;
 		var scoreOffered = reachedCap
 			|| ScoreTeam(board, size, all, weight, needs, team, health, scoreSizing) is var offered
-				&& TeamEndangered(board, GambitTeam(all, size, weight, needs, team, board, offered.Team, offered.Team.Count, health,
-					scoreSizing) is { } offeredKin ? offeredKin.Team : offered.Team, recommended, health) == false;
+				&& TeamEndangered(board, offered.Team, recommended, health) == false;
 		CrucibleGoalsOffered = (belowCap, true, scoreOffered);
 		var chosenGoal = goal;
 		goal = goal switch
@@ -1202,12 +1206,11 @@ public partial class BeastmasterRotation
 			// Z28 (A1060): a safe win, then the most points, then familiars that still level. Score's team by the losses'
 			// envelope, smaller only to a size measured to carry (A1062, not Score's odds); while it is not
 			// measured safe - endangered or unmeasured -, the lowest outside that fights stronger takes its weakest place, a
-			// role only for the same role (Strengthen). Measured safe: a team of one kin where that one is measured safe too,
-			// else familiars that still level in the places behind the core and the fewest that carry (AddLaggers).
+			// role only for the same role (Strengthen). Measured safe: familiars that still level in the places behind the core
+			// and the fewest that carry (AddLaggers).
 			var pick = ScoreTeam(board, size, all, weight, needs, team, health, TeamSizing.Measured);
 			chosen = pick.Team;
 			var swapped = pick.Swapped;
-			GambitPick? gambit = null;
 			if (TeamEndangered(board, chosen, recommended, health) != false)
 			{
 				var lowFirst = ChooseTeam(new List<TeamCandidate>(all), all.Count, weight, needs, LastRunTeam(team), out _, int.MaxValue,
@@ -1223,19 +1226,10 @@ public partial class BeastmasterRotation
 
 				swapped += Strengthen(board, chosen, outside, needs, sync, recommended, health, true);
 			}
-			else if (GambitTeam(all, size, weight, needs, team, board, chosen, chosen.Count, health, TeamSizing.Measured) is { } kinTeam)
-			{
-				gambit = kinTeam;
-				chosen = kinTeam.Team;
-			}
 
-			var laggers = gambit == null
-				? AddLaggers(board, chosen, pick.Fixed, all, BelowLimit(all, sync, LevelLimit(board)), needs, weight, sync, recommended,
-					health, learning)
-				: 0;
-			CrucibleTeamSizeNote = gambit is { } kin
-				? Loc.Say("Safe win") + Phrase.Raw(": ") + kin.Note
-				: SizeReason(Loc.Say("Safe win"), pick with { Team = chosen }, size, all.Count, board, laggers)
+			var laggers = AddLaggers(board, chosen, pick.Fixed, all, BelowLimit(all, sync, LevelLimit(board)), needs, weight, sync,
+				recommended, health, learning);
+			CrucibleTeamSizeNote = SizeReason(Loc.Say("Safe win"), pick with { Team = chosen }, size, all.Count, board, laggers)
 					+ (swapped > 0 ? Loc.Say($"; {swapped} stronger in place of low ones - the team does not carry the losses measured on this board, "
 						+ $"or none are measured yet") : Phrase.None)
 					+ (laggers > 0 ? Loc.Say($"; {laggers} that still level in places held in reserve - the team still carries these losses") : Phrase.None)
@@ -1262,13 +1256,6 @@ public partial class BeastmasterRotation
 					? Loc.Say($"; {pick.Swapped} stronger in place of weaker ones - the team by rank does not carry these losses")
 					: Phrase.None)
 				+ MeasuredLosses(board, chosen, recommended, health) + Phrase.Raw(".");
-
-			// A699: a team of one kin where one holds what the mixed one holds - its bonus on top.
-			if (GambitTeam(all, size, weight, needs, team, board, chosen, chosen.Count, health, sizing) is { } gambit)
-			{
-				chosen = gambit.Team;
-				CrucibleTeamSizeNote = gambit.Note + MeasuredLosses(board, chosen, recommended, health) + Phrase.Raw(".");
-			}
 		}
 
 		if (!anyRank && candidates.Count > 0)
@@ -1277,6 +1264,8 @@ public partial class BeastmasterRotation
 				+ Loc.Say("The game gave no familiar's rank, and no result window showed one: ranks count by the board's sync only.");
 		}
 
+		CrucibleTeamMissed = $"{chosen.Count} familiars miss {health.MissedBy(chosen)} of the board's {weight.Count} weaknesses - each use counts "
+			+ $"{health.Longer(chosen, chosen.Count) - 1d:P1} more";
 		var holders = RoleHolders(chosen, needs);
 		foreach (var pick in chosen)
 		{
@@ -1312,21 +1301,20 @@ public partial class BeastmasterRotation
 	// a boss, then, where enemies cast interruptibly, a Soulkin, then one by one the familiar that hits the weakness of the
 	// most enemies not yet covered (each enemy of a weakness counts one, shared by the familiars already chosen that hit it);
 	// at equal worth one above the board's rank first, then below it the higher rank, then one in the team already. `core`
-	// counts up to the last pick that covers a weakness anew or fills a role the team needs - one of the heals or
-	// protections B5 wants before a boss, or the role of a kin (A698).
+	// counts the picks that fill a role the team needs - one of the heals or protections B5 wants before a boss, or the role
+	// of a kin (A698, A1758: a weakness costs longer fights, not a place).
 	/// <summary>
 	/// Picks familiars one by one into a team, removing them from the candidates: first enough that heal or protect,
 	/// then the kins needed, then by weakness coverage, or by lowest or highest rank. The out value core counts the
-	/// picks up to the last needed one.
+	/// picks that fill a role.
 	/// </summary>
 	private static List<TeamCandidate> ChooseTeam(List<TeamCandidate> candidates, int size, Dictionary<uint, int> weight,
 		KinNeeds needs, List<BeastmasterPet> team, out int core, int lowFirstFrom = 0, int fightsFrom = 0,
-		HashSet<BeastmasterPet>? levelFirst = null, TeamHealth? health = null)
+		HashSet<BeastmasterPet>? levelFirst = null)
 	{
 		var lowFirst = lowFirstFrom > 0;
 
-		// A806: a negative value orders the strongest first, by the rank they fight with on a board of that sync (Score); A1059:
-		// by their HP there where `health` is given.
+		// A806: a negative value orders the strongest first, by the rank they fight with on a board of that sync (Score's full team).
 		var highFirst = lowFirstFrom < 0;
 		var strongSync = -lowFirstFrom;
 		var chosen = new List<TeamCandidate>();
@@ -1381,9 +1369,7 @@ public partial class BeastmasterRotation
 				}
 
 				var better = highFirst
-					? best < 0 || (health != null && FirstCover(candidate, covers) != FirstCover(candidates[best], bestCovers)
-						? FirstCover(candidate, covers)
-						: Strength(candidate) != Strength(candidates[best]) ? Strength(candidate) > Strength(candidates[best])
+					? best < 0 || (Strength(candidate) != Strength(candidates[best]) ? Strength(candidate) > Strength(candidates[best])
 						: covers != bestCovers ? covers
 						: worth != bestWorth ? worth > bestWorth
 						: !team.Contains(candidate.Pet) && team.Contains(candidates[best].Pet))
@@ -1405,19 +1391,15 @@ public partial class BeastmasterRotation
 			var pick = candidates[best];
 			candidates.RemoveAt(best);
 			chosen.Add(pick);
-			var anew = false;
 			foreach (var element in pick.Hits)
 			{
-				anew |= weight.ContainsKey(element) && covered.GetValueOrDefault(element) == 0;
 				covered[element] = covered.GetValueOrDefault(element) + 1;
 			}
 
 			safeTaken += pick.Safe ? 1 : 0;
 			_ = kinsTaken.Add(KinOf(pick.Pet));
 
-			// A796: the core ends with the last pick that covers a weakness anew (A698). Counting every pick that hits one at
-			// all made the core the whole team: no smaller team for points, and no room for familiars that lag behind.
-			if (anew || needSafe || needKin != BeastmasterKinType.None)
+			if (needSafe || needKin != BeastmasterKinType.None)
 			{
 				core = chosen.Count;
 			}
@@ -1463,15 +1445,7 @@ public partial class BeastmasterRotation
 		// At equal worth: above the board's rank first, then below it the higher rank (A804), then one in the team already.
 		bool Fights(TeamCandidate candidate) => candidate.OverRank || candidate.Rank >= fightsFrom;
 
-		// A1059: with the team's HP, the strongest by HP at the rank it fights with (A807) - at one sync every familiar over it
-		// fights at the same rank, and the order fell to the weaknesses; without, by that rank. Before the HP, one that fights
-		// and hits a weakness anew: the core (roles and each weakness) stays as small as the weaknesses and as strong as
-		// their strongest hitters - by HP alone a lone hitter of a weakness moved back, the core with it, and no smaller team
-		// for points was ever tried.
-		bool FirstCover(TeamCandidate candidate, bool anew) => anew && Fights(candidate);
-
-		long Strength(TeamCandidate candidate) => health is { } shown ? FightStrength(candidate, fightsFrom, strongSync, shown)
-			: CrucibleBoard.FightingRank(candidate.Rank, candidate.OverRank, strongSync);
+		long Strength(TeamCandidate candidate) => CrucibleBoard.FightingRank(candidate.Rank, candidate.OverRank, strongSync);
 
 		// A805: a rank to level by - unknown counts as the highest.
 		static int LevelRank(TeamCandidate candidate) => candidate.Rank > 0 ? candidate.Rank : int.MaxValue;
@@ -1488,39 +1462,6 @@ public partial class BeastmasterRotation
 				: team.Contains(a.Pet) && !team.Contains(b.Pet);
 	}
 
-	// K7 (A699): the kin of each "team of only ..." bonus and its XBMScoreBonus row and name, read from their conditions once.
-	private static List<(BeastmasterKinType Kin, uint Row, string Name)>? _gambits;
-	private static readonly System.Text.RegularExpressions.Regex OnlyKin =
-		new(@"team of only (?<kin>\w+)\.", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
-
-	/// <summary>
-	/// Returns the score bonuses for a team of a single kin, with kin, sheet row and name; read once from the English
-	/// score bonus sheet and empty when it is missing.
-	/// </summary>
-	private static List<(BeastmasterKinType Kin, uint Row, string Name)> Gambits()
-	{
-		if (_gambits != null)
-		{
-			return _gambits;
-		}
-
-		var gambits = new List<(BeastmasterKinType Kin, uint Row, string Name)>();
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMScoreBonus>(Dalamud.Game.ClientLanguage.English);
-		if (sheet != null)
-		{
-			foreach (var row in sheet)
-			{
-				if (OnlyKin.Match(row.Unknown1.ToString()) is { Success: true } only
-					&& Enum.TryParse<BeastmasterKinType>(only.Groups["kin"].Value, true, out var kin) && kin != BeastmasterKinType.None)
-				{
-					gambits.Add((kin, row.RowId, row.Unknown0.ToString()));
-				}
-			}
-		}
-
-		return _gambits = gambits;
-	}
-
 	// K7 (A698, A807): the points `board` grants for the "In Unterzahl" step a team of `count` familiars falls in; 0 for none.
 	private static int SquadPoints(uint board, int count)
 	{
@@ -1533,123 +1474,6 @@ public partial class BeastmasterRotation
 		}
 
 		return 0;
-	}
-
-	/// <summary>
-	/// A team made up to earn a single-kin score bonus: its members, the kin and the note shown to the player.
-	/// </summary>
-	private readonly record struct GambitPick(List<TeamCandidate> Team, BeastmasterKinType Kin, Phrase Note);
-
-	// K7 (A699): the team of one kin that hits every weakness of the board the mixed team hits, holds as many that heal or
-	// protect as the mixed one needs before a boss and its interrupter, under the same size rule - the one with the most
-	// points beyond the mixed team's; null where none holds that.
-	// Z28, Z29 (A1062): measured (Safe win) and with no familiar at the cap (Z32) only a team measured not endangered, of
-	// any size - the best of those, not the best one alone; by the odds (Score) a team whose odds over the runs counted
-	// exceed half where they are kept, weighed by its points in a won run (TeamValue) against the mixed team's; by the
-	// envelope (Level once all stand on the top rank) no odds, smaller than the board's size only measured not endangered.
-	private static GambitPick? GambitTeam(List<TeamCandidate> all, int size, Dictionary<uint, int> weight, KinNeeds needs,
-		List<BeastmasterPet> team, uint board, List<TeamCandidate> mixed, int mixedKeep, TeamHealth health, TeamSizing sizing)
-	{
-		var risk = sizing is TeamSizing.Odds or TeamSizing.SafeOdds;
-		var recommended = CrucibleBoard.RecommendedRank(board);
-		var needed = new HashSet<uint>();
-		var safe = 0;
-		var roleKins = new HashSet<BeastmasterKinType>();
-		foreach (var pick in mixed)
-		{
-			foreach (var element in pick.Hits)
-			{
-				if (weight.ContainsKey(element))
-				{
-					_ = needed.Add(element);
-				}
-			}
-
-			safe += pick.Safe ? 1 : 0;
-			if (needs.Asks(KinOf(pick.Pet)))
-			{
-				_ = roleKins.Add(KinOf(pick.Pet));
-			}
-		}
-
-		var safeNeeded = Math.Min(safe, BossSafeFamiliars);
-		var mixedSquad = mixedKeep < size ? SquadPoints(board, mixedKeep) : 0;
-		var bestPoints = TeamValue(board, mixedSquad, risk ? RunChance(board, mixed, recommended, health) : null);
-		GambitPick? best = null;
-		foreach (var (kin, row, name) in Gambits())
-		{
-			var points = CrucibleBoard.BonusPoints(board, row);
-			// A kin role only where the board asks for that kin - one of another kin in the mixed team by chance bars no team
-			// of one kin; one the board asks for does, as the interrupter did (A971).
-			if (points <= 0 || RolesOfOtherKin(kin))
-			{
-				continue;
-			}
-
-			var pool = new List<TeamCandidate>();
-			foreach (var candidate in all)
-			{
-				if (KinOf(candidate.Pet) == kin)
-				{
-					pool.Add(candidate);
-				}
-			}
-
-			var kinPick = ScoreTeam(board, size, pool, weight, needs, team, health, sizing);
-			var picks = kinPick.Team;
-			var keep = picks.Count;
-			var odds = risk ? kinPick.Odds ?? RunChance(board, picks, recommended, health) : null;
-
-			// A806 (review): smaller than the board's size only where measured not endangered - unmeasured, the full size.
-			// A1062: under Safe win measured not endangered at any size; under Score more than half of the runs counted won.
-			if (sizing is TeamSizing.Measured or TeamSizing.SafeOdds ? TeamEndangered(board, picks, recommended, health) != false
-					|| odds is { } safeOdds && !Majority(safeOdds)
-				: odds is { } kinOdds ? !Majority(kinOdds)
-				: picks.Count < size && TeamEndangered(board, picks, recommended, health) != false)
-			{
-				continue;
-			}
-
-			var sizeNote = keep >= size ? Phrase.None
-				: odds is { } counted
-					? Loc.Say($". {keep} familiars would have won {counted.Won} of {counted.Runs} runs counted on this board")
-						+ (counted.MeasuredOnly ? Loc.Say(" (only runs played at this size or smaller)") : Phrase.None)
-					: Loc.Say($". {keep} familiars carry the losses measured on this board with one in reserve");
-
-			var hits = new HashSet<uint>();
-			var kinSafe = 0;
-			foreach (var pick in picks)
-			{
-				hits.UnionWith(pick.Hits);
-				kinSafe += pick.Safe && (pick.OverRank || pick.Rank >= recommended) ? 1 : 0;
-			}
-
-			var kinSquad = keep < size ? SquadPoints(board, keep) : 0;
-			var total = points + TeamValue(board, kinSquad, odds);
-			if (picks.Count == 0 || !hits.IsSupersetOf(needed) || kinSafe < safeNeeded || total <= bestPoints)
-			{
-				continue;
-			}
-
-			bestPoints = total;
-			best = new GambitPick(picks, kin, Loc.Say($"\"{BonusWords((CrucibleBoard.ScoreBonus)row)}\": a team of only {KinWords(kin)}, {points} points - it hits every weakness the mixed "
-				+ $"team hits, heals or protects as much and holds the kin the board asks for where that one does") + sizeNote);
-		}
-
-		return best;
-
-		bool RolesOfOtherKin(BeastmasterKinType kin)
-		{
-			foreach (var held in roleKins)
-			{
-				if (held != kin)
-				{
-					return true;
-				}
-			}
-
-			return false;
-		}
 	}
 
 	// K7 (A971): the kin a board asks for, first the one most of its enemies name - from BossModReborn's preferred kinships of
@@ -1772,6 +1596,7 @@ public partial class BeastmasterRotation
 		if (!open)
 		{
 			_teamAtOpen = null;
+			_recommendedFor = null;
 		}
 		else if (_teamAtOpen == null)
 		{
@@ -1804,6 +1629,7 @@ public partial class BeastmasterRotation
 		{
 			_sizeTraced = sizeNote;
 			DefenseTrace.Line("crucible team: size - " + sizeNote);
+			DefenseTrace.Line("crucible team: weaknesses - " + CrucibleTeamMissed);
 		}
 
 		if (_teamWanted == null)

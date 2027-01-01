@@ -31,7 +31,7 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 	private static readonly PerLanguage<M3Segment[]> _goalsPerLanguage = new(static () => [
 		new(Loc.Text("Level"), Tooltip: Loc.Text("Every familiar up to the board's cap, the lowest first; above it only while the team is endangered. With none here, the next board that levels them.")),
 		new(Loc.Text("Safe win"), Tooltip: Loc.Text("The full team, the lowest as long as passing is safe; stronger ones while it is endangered or unmeasured.")),
-		new(Loc.Text("Score"), Tooltip: Loc.Text("The strongest, as few as are not endangered; a team of one kin where it scores more.")),
+		new(Loc.Text("Score"), Tooltip: Loc.Text("The strongest, as few as the runs measured on the board carry, for the most points.")),
 	]);
 
 	// A821: the segments of the goals offered on this board, rebuilt only when the offer changes.

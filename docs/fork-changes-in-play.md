@@ -2643,8 +2643,8 @@ off.
   Which team size Safe win and Score take stands under "The team size follows the board's measured runs". Once every
   familiar stands on rank 25, Level shrinks the team only as far as the measured losses are carried with one in
   reserve, without Score's risk. On the board every goal plays safe, then for points. Level is offered only while a
-  familiar of known rank stands below that limit, Score with no familiar at the board's cap only where a team size or
-  a team of one kin carries the board's measured losses with one in reserve; otherwise the board plays Safe win. On
+  familiar of known rank stands below that limit, Score with no familiar at the board's cap only where a team size
+  carries the board's measured losses with one in reserve; otherwise the board plays Safe win. On
   the horn screen a familiar below the board's recommended rank fights only when fewer others live than horns.
 - **The true rank of each familiar is read (Crucible).** RSR reads it with the game function's full set of arguments
   and also learns each familiar's rank from the board's result window, rising only.
@@ -2808,14 +2808,14 @@ off.
 - **The team size follows the board's measured runs.** A team of 6 or 7, 4 or 5, or 1 to 3 familiars gives 1,250,
   2,500 or 4,250 points ("In Unterzahl"). Each board keeps its last five runs; a run counts as won only when its final
   fight ends on the board with you alive. A size's odds are the share of those runs its fighters' health carries;
-  Score takes, among sizes winning more than half, the most points in a won run. Safe win starts from Score's team and
-  shrinks only to a size a finished run without a fall measured to carry; measured safe, it takes a one-kin team
-  measured safe too, or fills the places behind the core with familiars still below the level limit while the team
-  stays measured safe. The core is roles first, then the strongest hitter per weakness, then health. Until a run on
-  the board was measured it recommends the full team; the window and a trace line say which size and why.
-- **A team of one kin where one does as much.** A team of only one kin gives 750 points ("Freund der …"). Where the
-  familiars of one kin hit every weakness of the board the mixed team hits, heal and protect as much and interrupt
-  where it does, under the same size rule, the recommendation takes that team; levelling swaps only within the kin.
+  Score takes, among sizes winning more than half, the most points in a won run. Each size is its own best team: every
+  role filled - two that heal or protect, one of each kin a mechanic of the board asks for, one familiar may do both -,
+  then the most health. A weakness nobody hits no longer fixes a place; it makes the fights against its enemies longer,
+  and the measured losses count that much more. Safe win shrinks only to a size a finished run without a fall measured
+  to carry and fills places behind the roles with familiars still below the level limit while the team stays measured
+  safe. After a run lost with a small team, RSR takes no team of that size or smaller for points while that run is among
+  the last five; Safe win does so after any lost run. Until a run on the board was measured it recommends the full
+  team; the window and a trace line say which size and why.
 - **Healers are held back for the final fight by what the fight at hand costs.** The reserve measured with the largest
   loss of any use on the board - 500 HP after one run - and from then on kept the final fight's healers off the horns
   from the first fight, which costs a familiar 187 HP at most; in 17 of 25 horn screens familiars were held. RSR now

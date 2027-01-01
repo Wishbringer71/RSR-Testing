@@ -74,6 +74,6 @@
   "archive": "A1062",
   "kind": "each",
   "situation": "crucible team: size - (.+ )?Score: .+ runs counted on this board",
-  "match": "crucible team: size - (.+ )?Score: the [0-9]+ strongest would have won [0-9]+ of [0-9]+ runs counted on this board( \\(only runs played at this size or smaller, one of them lost\\))? - [0-9]+ points for a small team; more than half, the most points in a won run \\((losses measured for this team: [0-9]+ HP over [0-9]+ uses, the heaviest [0-9]+|no losses measured for this team yet)\\)\\.( The game gave no familiar's rank.*)?$"
+  "match": "crucible team: size - (.+ )?Score: the [0-9]+ strongest would have won [0-9]+ of [0-9]+ runs counted on this board( \\(only runs (played at this size or smaller, one of them lost|as played - a small team was lost on this board)\\))? - [0-9]+ points for a small team; more than half, the most points in a won run \\((losses measured for this team: [0-9]+ HP over [0-9]+ uses, the heaviest [0-9]+|no losses measured for this team yet)\\)\\.( The game gave no familiar's rank.*)?$"
  }
 ]

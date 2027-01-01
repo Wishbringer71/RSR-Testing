@@ -971,7 +971,6 @@
   "Take them in the game's window.": "请在游戏窗口中获取。",
   "Every familiar up to the board's cap, the lowest first; above it only while the team is endangered. With none here, the next board that levels them.": "兽级不超过奇盘上限的所有魔兽，最低的优先；仅在队伍有危险时才使用高于上限的魔兽。如果此处没有这样的魔兽，则指出下一个能让它们升级的奇盘。",
   "The full team, the lowest as long as passing is safe; stronger ones while it is endangered or unmeasured.": "满编队伍，在确保能通关的前提下选兽级最低的；队伍有危险或尚无测量数据时改用更强的。",
-  "The strongest, as few as are not endangered; a team of one kin where it scores more.": "最强的魔兽，数量少到刚好不陷入危险；同一纲的队伍得分更高时，则采用该队伍。",
   "Goal of the runs": "挑战目标",
   "Kept until you change it; the team follows it, the board always plays safe, then for points": "保留到你更改为止；队伍据此组成，在奇盘上始终先求安全，再求得分",
   "{0} familiars": "{0} 只魔兽",
@@ -1608,8 +1607,6 @@
   "Items": "物品",
   " (losses measured for this team: {0} HP over {1} uses, the heaviest {2})": " （此队伍的实测损失：{1} 次出场共 {0} HP，最重的一次 {2}）",
   " (no losses measured for this team yet)": " （此队伍尚无实测损失）",
-  " (only runs played at this size or smaller)": " （仅计入以此规模或更小规模进行的挑战）",
-  " (only runs played at this size or smaller, one of them lost)": " （仅计入以此规模或更小规模进行的挑战，其中一次失败）",
   " - against danger: the team below the limit does not carry the losses measured on this board, or none are measured yet": " - 为应对危险：上限以下的队伍无法承受在此奇盘测得的损失，或尚无测量数据",
   " - no final-fight plan yet (it is made at a horn screen before another fight)": " - 尚无最终战方案（会在另一场战斗前的兽笛界面制定）",
   " - {0} points for a small team; more than half, the most points in a won run": " - 小队伍可得 {0} 分；获胜过半，且每次获胜的得分最高",
@@ -1619,7 +1616,6 @@
   " to you and the allies near you": "，对你和附近的队友生效",
   " while you carry a {0}": "，前提是携带 {0}",
   " {0} level on the board recommended for rank {1} (sync from {2}).": " {0} 只在推荐兽级 {1} 的奇盘上练级（从 {2} 起同步）。",
-  "\"{0}\": a team of only {1}, {2} points - it hits every weakness the mixed team hits, heals or protects as much and holds the kin the board asks for where that one does": "“{0}”：仅由{1}组成的队伍，{2} 分 - 它能命中混编队伍所命中的每个弱点，治疗或保护能力相当，并且凡是混编队伍具备奇盘所需之纲的地方，它也同样具备",
   "+{0:P0} effective HP against your heaviest fight": "面对你负担最重的战斗，有效 HP +{0:P0}",
   "+{0:P0} on the {1:P0} of your healing items: ~{2:P0}": "你的治疗道具（{1:P0}）效果 +{0:P0}：~{2:P0}",
   ", Slow {0:+0%;-0%}: your actions come slower": "，减速 {0:+0%;-0%}：你的技能会变慢",
@@ -1631,8 +1627,6 @@
   ", rested": "，已休息",
   ", the weakest final healer stands at {0:P0} against {1:P0} a use": "，最终战中最弱的治疗魔兽 HP 为 {0:P0}，而每次出场损失 {1:P0}",
   ", {0} item(s)": "，道具 {0} 个",
-  ". {0} familiars carry the losses measured on this board with one in reserve": "。{0} 只魔兽可承受在此奇盘测得的损失，并留有一只后备",
-  ". {0} familiars would have won {1} of {2} runs counted on this board": "。在此奇盘已统计的 {2} 次挑战中，{0} 只魔兽本可赢下 {1} 次",
   "; below the board's rank": "；低于奇盘兽级",
   "; levels in reserve, rank {0}": "；在后备位置练级，兽级 {0}",
   "; levels, rank {0}": "；练级中，兽级 {0}",
@@ -1944,5 +1938,7 @@
   "Moon Flute only when it is safe: not as tank or healer in a party, no member in danger, no dangerous raidwide or tankbuster on you within its window": "仅在安全时使用月之笛：在小队中非坦克或治疗、没有队员处于危险，且其持续时间内没有危险的全屏 AoE 或针对你的死刑",
   "In a fight: Moon Flute also waits as tank or healer of a party, while a member is or would be in danger, and before an announced tankbuster.\nBefore a predicted raidwide when one as large as the largest of this fight would endanger a member, or none was seen yet.\nOff: only its damage value decides.": "战斗中：当你是小队的坦克或治疗、有队员处于或将陷入危险，以及有预告的死刑即将到来时，月之笛也会等待。\n在预测的全屏 AoE 之前，若与本场最大的一次同样强会危及队员，或尚未出现过，则等待。\n关闭：仅由其伤害收益决定。",
   "{0} - freezes {1} for {2}": "{0} - 为{2}冻结{1}",
-  "{0} - kills {1} once it is frozen": "{0} - 冻结后击杀{1}"
+  "{0} - kills {1} once it is frozen": "{0} - 冻结后击杀{1}",
+  "The strongest, as few as the runs measured on the board carry, for the most points.": "最强的魔兽，数量以此奇盘测得的挑战所能承受的最少为准，以获得最高分数。",
+  " (only runs as played - a small team was lost on this board)": " （仅计入实际进行的挑战 - 小规模队伍曾在此奇盘失败）"
 }

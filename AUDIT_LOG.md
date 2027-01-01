@@ -46328,6 +46328,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Umgezogen:* `MovementSafety` in `ActionTargetInfo.MoveSafety.cs`, `LastActionMovedForward` als `DashLanding.CarriedToTarget`; zwei Einträge in `fork_placement.json` und zwei in `fixed_values.json` entfallen.
 - *Prüfgrad:* statisch und Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1758 · Crucible: je Teamgröße das beste Team mit allen Rollen; eine fehlende Schwäche kostet Kampfzeit, keinen Platz (01.01.2027)
+*Anlass:* Schritt 3 (Code gegen die Konzepte), Konzept 21, „Teamgröße nach Punkten“, „Was eine fehlende Schwäche kostet“, „Gewinnchance eines Kaders“.
+*Stand vorher:* `ChooseTeam` reihte den Kader einmal, der Kern reichte bis zum letzten, der eine Schwäche neu abdeckt; auf Brett 3 also sieben Plätze. Die Stufen In Unterzahl II und III wurden nie geprüft. Ein mit fünf verlorener Lauf galt erst ab Größe fünf aufwärts als gemessen, also für vier und drei gar nicht.
+*Jetzt:* `BestTeams` sucht je Größe das Team, das jede Rolle hält und die meisten LP samt gesparter Verluste bringt. `TeamHealth.Longer` rechnet jede nicht getroffene Schwäche als längeren Kampf in die Verluste, in der Hülle (`CarriesLosses`) wie in der Wiedergabe (`Replays`). Verlorene Läufe zählen auf jeder Rangstufe. Nach einem mit kleinem Team verlorenen Lauf zählen nur gespielte Läufe, und er zählt gegen jede Größe bis zu seiner (`RunChance`); die Hülle nimmt diese Größen dann auch nicht (`LostAtSize`). Safe win und Level nach dem Höchstrang sperrt jeder verlorene Lauf. Das Team einer Gattung ist zurückgebaut. Ein Begleiter über dem Sync ohne bekannten Rang levelt nicht.
+*Im eigenen Loop gefunden:* (1) Das Konzept sperrte nach einem verlorenen kleinen Lauf nur die Chance. Mit einem gezählten Lauf gibt es keine Chance, und die Hülle hätte dieselbe Größe sofort wieder gewählt; die Sperre gilt jetzt auch dort. (2) Ein verlorener Lauf auf höherer Rangstufe zählte nicht, obwohl ein schwächerer Kader dort nicht eher gewinnt. (3) Die Empfehlung wurde bei offenem Teamfenster je Frame neu gerechnet; jetzt nur bei einer Änderung (`RecommendationKey`).
+*Prüfgrad:* Bau 0 Fehler, 0 Warnungen. Suchverfahren nachgebaut und gegen das Durchprobieren aller Teams gehalten: 400 zufällige Kader, 1.879 Größen, kein unzulässiges und kein übersehenes Team, im Mittel 0,06 %, höchstens 2,1 % unter dem Besten. Im Spiel nicht beobachtet, kein zweiter Prüfer.
+*Preis:* Ein kleines Team trifft auf Brett 3 drei bis vier der acht Schwächen nicht; die Kämpfe gegen deren Gegner dauern 3 bis 5 % länger [Schätzung].
+*Vorhersage:* `predictions/2027-01-01.json`, „crucible-team-weaknesses-line-form“: Mit offenem Teamfenster steht neben „crucible team: size - …“ die Zeile „crucible team: weaknesses - …“. Unter Score nennt die Größenzeile auf Brett 3 mit zwei gezählten Läufen eine kleinere Zahl als 14; bleibt sie bei 14, trägt kein kleineres Team die Mehrheit der Läufe.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

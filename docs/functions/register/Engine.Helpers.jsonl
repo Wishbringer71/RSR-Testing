@@ -345,8 +345,7 @@
 {"k":"CrucibleBoard.BlockCut","c":"7e35b36ac4ac","t":"092619e4fc79","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.BlockShare","c":"2663d68c0862","t":"3a5ddec246d8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.BoardsWithRuns()","c":"388ae883925b","t":"60d9d68276cd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CrucibleBoard.BonusPoints(ScoreBonus)","c":"5ee5cc738ecb","t":"9bf4780b74c7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CrucibleBoard.BonusPoints(uint)","c":"7e96d76fa5eb","t":"0a902663f97f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CrucibleBoard.BonusPoints(ScoreBonus)","c":"d2c10f922a6f","t":"9bf4780b74c7","w":"session-1758","s":"2027-01-01T05:45Z","v":[]}
 {"k":"CrucibleBoard.BonusPoints(uint, uint)","c":"1179454fb56e","t":"968a7be480f2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.ByRankEntries(Dictionary<uint, int>)","c":"6a06771742b0","t":"896af1dc0c66","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.CastsInterruptibly(Enemy[])","c":"2963be442927","t":"9cbf9d8215d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
@@ -388,6 +387,7 @@
 {"k":"CrucibleBoard.FamiliarLossOf(uint)","c":"6a5b5d17fa7c","t":"5d5f63a11864","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.FamiliarRun","c":"aeb6b686d7e1","t":"848a38c2d6bb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.FamiliarRunsOf(uint)","c":"d4f91373b4a6","t":"05428e6807ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CrucibleBoard.FamiliarShareOfDamage","c":"f24d28c65b63","t":"44e4c198ad45","w":"session-1758","s":"2027-01-01T05:44Z","v":[]}
 {"k":"CrucibleBoard.FamiliarUseLossesOf(uint, int)","c":"0e9c08187f23","t":"d9441ddf28e8","w":"reader-04-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CrucibleBoard.FamiliarVitality(BeastmasterPet, int)","c":"aa506bd78c9a","t":"2cd67f51a38e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.Fight","c":"8221a0b5a673","t":"38b6c246b3b8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}

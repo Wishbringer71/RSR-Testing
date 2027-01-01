@@ -1741,7 +1741,6 @@
   "Take them in the game's window.": "Prenez-les dans la fenêtre du jeu.",
   "Every familiar up to the board's cap, the lowest first; above it only while the team is endangered. With none here, the next board that levels them.": "Toutes les bêtes jusqu'au plafond du plateau, les plus basses d'abord ; au-dessus, seulement tant que l'équipe est en danger. S'il n'y en a aucune ici, le prochain plateau qui les fait monter de niveau.",
   "The full team, the lowest as long as passing is safe; stronger ones while it is endangered or unmeasured.": "L'équipe au complet, avec les bêtes les plus basses tant que passer est sans risque ; de plus fortes tant qu'elle est en danger ou non mesurée.",
-  "The strongest, as few as are not endangered; a team of one kin where it scores more.": "Les plus fortes, en aussi petit nombre que possible sans danger ; une équipe d'une seule classe de bêtes là où elle rapporte plus de points.",
   "Goal of the runs": "Objectif des parties",
   "Kept until you change it; the team follows it, the board always plays safe, then for points": "Conservé jusqu'à ce que vous le changiez ; l'équipe le suit, le plateau se joue toujours pour la sécurité, puis pour les points",
   "{0} familiars": "{0} bêtes",
@@ -2346,8 +2345,6 @@
   "Items": "Objets",
   " (losses measured for this team: {0} HP over {1} uses, the heaviest {2})": " (pertes mesurées pour cette équipe : {0} PV en {1} utilisations, la plus lourde {2})",
   " (no losses measured for this team yet)": " (aucune perte encore mesurée pour cette équipe)",
-  " (only runs played at this size or smaller)": " (uniquement les parties jouées à cette taille ou moins)",
-  " (only runs played at this size or smaller, one of them lost)": " (uniquement les parties jouées à cette taille ou moins, dont une perdue)",
   " - against danger: the team below the limit does not carry the losses measured on this board, or none are measured yet": " - contre le danger : l'équipe sous la limite ne supporte pas les pertes mesurées sur ce plateau, ou aucune n'est encore mesurée",
   " - no final-fight plan yet (it is made at a horn screen before another fight)": " - pas encore de plan pour le combat final (il est établi sur l'écran des cornes avant un autre combat)",
   " - {0} points for a small team; more than half, the most points in a won run": " - {0} points pour une petite équipe ; plus de la moitié, le plus de points d'une partie gagnée",
@@ -2357,7 +2354,6 @@
   " to you and the allies near you": " pour vous et les alliés proches",
   " while you carry a {0}": " tant que vous portez ceci : {0}",
   " {0} level on the board recommended for rank {1} (sync from {2}).": " {0} en montée de niveau sur le plateau recommandé pour le rang {1} (synchronisation à partir de {2}).",
-  "\"{0}\": a team of only {1}, {2} points - it hits every weakness the mixed team hits, heals or protects as much and holds the kin the board asks for where that one does": "\"{0}\" : une équipe composée uniquement de {1}, {2} points - elle touche toutes les faiblesses que touche l'équipe mixte, soigne ou protège autant et contient les classes que demande le plateau là où l'autre les contient",
   "+{0:P0} effective HP against your heaviest fight": "+{0:P0} de PV effectifs contre votre combat le plus dur",
   "+{0:P0} on the {1:P0} of your healing items: ~{2:P0}": "+{0:P0} sur les {1:P0} de vos objets de soin : ~{2:P0}",
   ", Slow {0:+0%;-0%}: your actions come slower": ", Lenteur {0:+0%;-0%} : vos actions viennent plus lentement",
@@ -2369,8 +2365,6 @@
   ", rested": ", après repos",
   ", the weakest final healer stands at {0:P0} against {1:P0} a use": ", la soigneuse la plus faible du combat final est à {0:P0} contre {1:P0} par utilisation",
   ", {0} item(s)": ", {0} objet(s)",
-  ". {0} familiars carry the losses measured on this board with one in reserve": ". {0} bêtes supportent les pertes mesurées sur ce plateau avec une en réserve",
-  ". {0} familiars would have won {1} of {2} runs counted on this board": ". {0} bêtes auraient gagné {1} des {2} parties comptées sur ce plateau",
   "; below the board's rank": " ; sous le rang du plateau",
   "; levels in reserve, rank {0}": " ; monte de niveau en réserve, rang {0}",
   "; levels, rank {0}": " ; monte de niveau, rang {0}",
@@ -2682,5 +2676,7 @@
   "Moon Flute only when it is safe: not as tank or healer in a party, no member in danger, no dangerous raidwide or tankbuster on you within its window": "Flûte lunaire seulement sans risque : pas en tank ni en soigneur dans une équipe, aucun équipier en danger, aucune AoE de raid dangereuse ni aucun tankbuster sur vous pendant sa fenêtre",
   "In a fight: Moon Flute also waits as tank or healer of a party, while a member is or would be in danger, and before an announced tankbuster.\nBefore a predicted raidwide when one as large as the largest of this fight would endanger a member, or none was seen yet.\nOff: only its damage value decides.": "En combat : Flûte lunaire attend aussi en tank ou soigneur d'une équipe, tant qu'un équipier est ou serait en danger, et avant un tankbuster annoncé.\nAvant une AoE de raid prévue, si la plus forte de ce combat mettrait un équipier en danger ou si aucune n'a encore été vue.\nDésactivé : seul son gain de dégâts décide.",
   "{0} - freezes {1} for {2}": "{0} - gèle {1} pour {2}",
-  "{0} - kills {1} once it is frozen": "{0} - tue {1} une fois gelé"
+  "{0} - kills {1} once it is frozen": "{0} - tue {1} une fois gelé",
+  "The strongest, as few as the runs measured on the board carry, for the most points.": "Les plus fortes, en aussi petit nombre que le permettent les parties mesurées sur le plateau, pour le plus de points.",
+  " (only runs as played - a small team was lost on this board)": " (uniquement les parties telles que jouées - une petite équipe a perdu sur ce plateau)"
 }

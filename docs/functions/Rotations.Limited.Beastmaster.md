@@ -120,12 +120,6 @@ K14 (A657, A662): each familiar's feed slots as the familiar window last showed 
 
 [BeastmasterCrucibleShop.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleShop.cs)
 
-## BeastmasterRotation.GambitPick
-
-A team made up to earn a single-kin score bonus: its members, the kin and the note shown to the player. (beschrieben)
-
-[BeastmasterCrucibleTeam.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleTeam.cs)
-
 ## BeastmasterRotation.GearFold
 
 What a set of gear makes of the player's defences and of the team's pace, folded piece by piece (A830): his maximum HP (1 + its raises), the damage he takes, his physical and magic vulnerability with evasion, his extra healing, and the pace. The way's test, the campsite and the learned loads take the defences only (review A830); the scale of shop and treasure takes the pace on the part of his load that came from enemy auto-attacks. (1× bestätigt)
@@ -182,7 +176,7 @@ The state a way is walked with (A663: to the final fight, included): the player'
 
 ## BeastmasterRotation.RunOdds
 
-Z29 (A1062): of the runs counted for a board at a team's rank step or below, how many the team would have won, the points their falls left on average over those won, and whether only runs played at its size or smaller counted (a lost one among them turns the replays off). (1× bestätigt)
+Z29 (A1062): of the runs counted for a board at a team's rank step or below, how many the team would have won, the points their falls left on average over those won, and whether only runs played counted, none replayed (a run lost with a smaller team than the board holds turns the replays off). (beschrieben)
 
 [BeastmasterCrucibleTeam.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleTeam.cs)
 
@@ -212,12 +206,15 @@ K7: a familiar the team recommendation weighs - what it hits, whether it heals o
 
 ## BeastmasterRotation.TeamHealth
 
-K7 (A807): each candidate's HP on this board, and the HP per point of vitality the team screen shows. (1× bestätigt)
+K7 (A807, A1758): what a team's losses on this board are weighed with - each candidate's HP there, the HP per point of vitality the team screen shows, and per weakness by what share the fights take longer while nobody hits it. (beschrieben)
 
-[BeastmasterCrucibleTeam.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleTeam.cs)
+[BeastmasterCrucibleTeam.Best.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleTeam.Best.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
+| HitBy(List\<TeamCandidate\>, int, uint) | Whether one of the first count of team hits element. | beschrieben |
+| Longer(List\<TeamCandidate\>, int) | Returns the factor by which the measured losses count for the first count of team: one plus the share each weakness of the board that none of them hits adds to the fights. | beschrieben |
+| MissedBy(List\<TeamCandidate\>) | Counts the board's weaknesses none of the team hits while a familiar outside it would. | beschrieben |
 | Of(TeamCandidate) | = Health.GetValueOrDefault(candidate.Pet) | abgeleitet |
 
 ## BeastmasterRotation.TeamRole

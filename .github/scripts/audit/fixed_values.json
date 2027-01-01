@@ -1372,7 +1372,7 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
-   "code": "private const float WeaknessBonusStart = 0.27f;",
+   "code": "internal const float WeaknessBonusStart = 0.27f;",
    "values": [
     "0.27f"
    ],
