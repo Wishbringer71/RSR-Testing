@@ -677,8 +677,7 @@ Venomous Bite (100 und 15) laufen 45 s; Iron Jaws trifft mit 100 und erneuert be
 nur, wenn das Ziel lange genug lebt, um mehr zu bringen als der verdrängte Burst Shot (220; Heavy Shot 160): Stormbite ab
 fünf Ticks, Caustic Bite ab vier, also ab 12 bis 15 s Restleben. Der Planer rechnet das wie bei den Heilern
 („Kein DoT auf Gegner, die bald sterben“, Konzept 03). Die 35 % auf Hawk's Eye tragen beide Seiten und kürzen sich.
-- *Vorher:* Die fünf Aktionen trugen weder Potenzen noch eine Restzeit; der Barde legte beide DoTs auf einen Gegner, der in
-  5 s fällt (zusammen 295 statt 440 Potenz).
+- *Ohne Potenz und Restzeit* an den fünf Aktionen legte der Barde beide DoTs auf einen Gegner, der in 5 s fällt: zusammen 295 statt 440 Potenz.
 - *Vor dem Flächenangriff* gelten dieselben Mittel gegen die Summe der Fläche, die sie verdrängen (Ladonsbite 140 je Ziel; es geht schon
   ab zwei Gegnern). Nötiges Restleben des Ziels, Stufe 100:
 

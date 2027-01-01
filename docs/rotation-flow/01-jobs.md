@@ -544,8 +544,6 @@ Adloquium auf den Gelehrten selbst, und Deployment Tactics verbreitet dessen Gal
   dort geht Accession. *Gemessen* (36 Mitschnitte): Adloquium und Concitation verbrauchten Recitation in 113 von 113 Fällen und heilten kritisch; die eine
   Manifestation darunter heilte nicht kritisch und ließ Recitation stehen. RSR drückt Recitation unter Seraphism deshalb auch nicht vor diesen beiden Zaubern, und in
   ihrer letzten Gelegenheit geht dort keine Manifestation auf den Tank: Recitation verfiele ohne Wirkung und fehlte 60 s lang Excogitation und Indomitability, für die sie weiter geht.
-- *Vorher:* Deployment Tactics ging nur, wenn zufällig ein Mitglied Catalyze trug, während die Flächenabwehr offen war.
-  Die Fähigkeit lag die meiste Zeit ungenutzt bereit; nur im Countdown gab es die Kette.
 - *Zeit:* Die Kette braucht zwei GCDs. In dem GCD, der auf Adloquium folgt, liegt der erste sichere Einschub, weil nach
   2 s Wirkzeit im selben GCD keiner bleibt. In den Mitschnitten folgte Deployment Tactics 0,62 bis 2,18 s auf die Wirkung
   von Adloquium (Median 1,07 s, 990 Fälle, alle Gelehrten). Sie beginnt daher, wenn der Raidwide frühestens nach dem Rest
@@ -557,7 +555,7 @@ Adloquium auf den Gelehrten selbst, und Deployment Tactics verbreitet dessen Gal
   Verteilen ersetzt; der GCD wäre verschenkt.
 - *Option:* „Spread a critical Adloquium before a predicted raidwide“, ab Werk an. Wer Recitation oder Deployment
   Tactics für einen Zeitpunkt im Kampf plant, schaltet sie aus.
-- *Optionen im Loop:* (0) Nullvariante: Deployment Tactics bleibt liegen. (A) Gebaut. (B) Auch im Wirkbalken eines Raidwides:
+- *Optionen im Loop:* (0) Nullvariante: Deployment Tactics ginge nur, wenn zufällig ein Mitglied Catalyze trägt, während die Flächenabwehr offen ist, und läge sonst bereit; die Kette gäbe es nur im Countdown. (A) Die Kette wie beschrieben; gewählt. (B) Auch im Wirkbalken eines Raidwides:
   Kommt Deployment Tactics zu spät, trägt nur der Gelehrte eine Barriere, und die Gruppe steht schlechter da als mit
   Concitation. (C) Ohne Recitation: 540 gegen 360 Potenz, aber dann fehlt Deployment Tactics, wenn Recitation 60 s später
   bereit ist. (D) Auf den Tank statt auf den Gelehrten: gäbe ihm zusätzlich Catalyze, aber wer weiter als 30 y vom Tank
@@ -1336,13 +1334,13 @@ Raging Strikes.
 - *Anforderung:* The Balance, Bard Skills Overview (wörtlich gelesen am 19.12.2026): „Try to keep Empyreal Arrow on a
   tight cooldown as much as possible without delaying GCDs.“ Im Kampf: Jeder Einsatz trifft (260 Potenz) und gibt einen
   Repertoire-Effekt des laufenden Liedes; ein Einsatz, der wartet, schiebt jeden späteren um dieselbe Zeit.
-- *Sachstand vorher* (Upstream a1013370d, Bedingung in c79f584a5 verschärft): Empyreal Arrow ging nur, solange Raging
-  Strikes abkühlte und nicht binnen 15 s wieder bereit war. Er wartete also, solange Raging Strikes bereit stand, und in
+- *Nullvariante* (Upstream a1013370d, Bedingung in c79f584a5 verschärft): Empyreal Arrow geht nur, solange Raging
+  Strikes abkühlt und nicht binnen 15 s wieder bereit ist. Er wartet also, solange Raging Strikes bereit steht, und in
   den letzten 15 s vor dessen Rückkehr – bei 15 s Abklingzeit fast einen ganzen Einsatz je Zwei-Minuten-Zyklus, sobald
-  der Zeitplan um einen GCD verrutscht war. Im Opener wartete er, bis beide DoTs, Battle Voice und Radiant Finale lagen
-  und Raging Strikes fiel. Mit „Burst automatically“ aus drückt RSR Raging Strikes nie (`IsBurst` in der Bedingung);
-  dann stand Raging Strikes dauerhaft bereit, und Empyreal Arrow ging im ganzen Kampf kein einziges Mal – schon vor
-  c79f584a5, das nur die 15 s hinzufügte.
+  der Zeitplan um einen GCD verrutscht ist. Im Opener wartet er, bis beide DoTs, Battle Voice und Radiant Finale liegen
+  und Raging Strikes fällt. Mit „Burst automatically“ aus drückt RSR Raging Strikes nie (`IsBurst` in der Bedingung);
+  dann steht Raging Strikes dauerhaft bereit, und Empyreal Arrow geht im ganzen Kampf kein einziges Mal – auch ohne
+  die 15 s, die c79f584a5 hinzufügte.
 - *Optionen:* (0) Upstreams Halt. (a) Auf Abklingzeit, ohne Bedingung an Raging Strikes. (b) Halten nur, wo es keinen
   Einsatz kostet (`HoldCostsUse`, Konzept 03, „Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz
   kostet“).

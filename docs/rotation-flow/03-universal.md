@@ -1110,7 +1110,7 @@ jeder, denn die nächste Erholung liefe sonst über; bei
 R = 20 s: 10/30 × 270 = 90 Potenz statt eines leeren GCD; bei 6500 MP und demselben R bleiben die 400 MP für Heilung und
 Wiederbelebung (2400 MP). Astrologe: Combust III 70 je 3 s über 30 s, 400 MP, Fall Malefic
 270, 400 MP; Weiser: Eukrasian Dosis III 90 je 3 s über 30 s, 400 MP, Dosis III 400 MP (Spielblätter über xivapi,
-06.11.2026; Job-Guide Astrologian und Sage, 16.12.2026). *Messung* (27 Mitschnitte, MP der Heiler im Kampf):
+06.11.2026; Job-Guide Astrologian und Sage, 16.12.2026). *Messung* (30 Mitschnitte, 24.12.2026, MP der Heiler im Kampf):
 unter 6000 MP standen die Heiler anderer Spieler in 7 bis 16 % der Meldungen, sein Weißmagier in 1,7 %; die MP sind also
 meist da, und eine feste Grenze der Restzeit (R ≤ D/2) ließe GCDs leer, während sie bei knappen MP trotzdem ausgäbe.
 *Verworfen:* die Schwelle allein (über der Linie jeder, darunter keiner) – sie gäbe kurz über der Linie 400 MP für einen
@@ -8911,7 +8911,7 @@ Einsatz. Ein Verstärker von 20 % auf einen GCD sind bei No Mercy rund 90 Potenz
   Tod (`CustomRotation.FightEndsWithin`): Sobald nur noch so viele ganze GCDs übrig sind, wie Stapel liegen, gehen sie;
   der angebrochene GCD deckt den Fehler der Schätzung.
   Krieger, Paladin, Mönch, Dragoon, Beschwörer (sterbender Boss schon geregelt), Rotmagier (A966), Gelehrter (A1298) und
-  Weißmagier (A1298) sparen am Kampfende nichts mehr oder nichts, was mehr brächte.
+  Weißmagier (A1298) sparen am Kampfende nichts mehr oder nichts, was mehr brächte; der Weise hat keine Leiste, die er für ein Schadensfenster spart.
   Bei der Viper zählen für ihre Rattling Coils ebenso die GCDs bis zum Tod, mit den 3,5 s, die Uncoiled Fury belegt
   (680 und bis zu 340 aus den zwei Folgefähigkeiten je Coil; A1483). In der Mitte eines Dungeons bleiben sie für das
   nächste Rudel, wo Uncoiled Fury mehrere trifft.

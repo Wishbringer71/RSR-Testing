@@ -46443,6 +46443,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Ohne Änderung am Plugin.*
 - *Prüfgrad:* am Code gelesen, Modell mit Selbsttest; kein zweiter Prüfer.
 
+### A1770 · Codefragen zu Konzept 18 beantwortet; Reste im Chronikstil und drei Angaben berichtigt (01.01.2027)
+
+- *Anlass:* Schritt 3 des Auftrags vom 31.12.2026, vorgemerkte Aussagen über Code in Konzept 18 und offene Kleinstellen der Konzepte 01, 03, 14 und 21.
+- *Am Code bestätigt:* Voreinstellungen der acht Heilschwellen und der Linie für Lucid Dreaming (6400, höchstens die volle Leiste ohne die Lucid-Menge), Vorrang der Reinigung für gefährliche Zustände
+  innerhalb von zwei GCDs (`DangerousStatusEndsWithin`), der Abbruch beim Tod des Ziels nur an Gegnern, die Provokation ohne Warten, sobald der Gegner das Mitglied erreicht, trifft oder auf es wirkt,
+  der Bossrang aus `BNpcBase`, die Umstellung alter Vorgaben beim Einlesen.
+- *Berichtigt:* „Countdown lead time“ lesen auch die vier Heiler und der Schwarzmagier, das Konzept nannte nur fünf Jobs. Die HoT-Spalte und die Vorausschau zählen keinen Tick doppelt: Die eine gilt bis zum Landen, die
+  andere danach; der Satz steht jetzt da. Konzept 03: Die Messung der MP beruht auf 30 Mitschnitten (A1450), nicht 27; der Weise fehlte in der Aufzählung der Jobs, die nichts sparen. Konzept 21: Die Anforderung Z26 nennt
+  die Suche je Größe (`BestTeams`). Konzept 01 (Deployment Tactics, Empyreal Arrow) und 14 (DoTs des Barden) führten den früheren Stand als eigenen Punkt; er steht jetzt als Nullvariante bei den Optionen.
+- *Ohne Änderung am Plugin.*
+- *Prüfgrad:* am Code gelesen; kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

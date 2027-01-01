@@ -366,7 +366,8 @@ Prüfung).
   Werk senkt ein voller HoT die Schwelle der Zauber um 10 Punkte (Einzelziel 65 auf 55, Fläche 65 auf 55), die der
   Fähigkeiten um 5 (Einzelziel 70 auf 65) und 20 (Fläche 75 auf 55); 10 Punkte sind etwa ein Tick von Regena auf einem
   Damage Dealer (250 Potenz je Tick; eine Heilung von 800 Potenz gab an seinem Abend vom 25.10. im Median 31 % der
-  maximalen HP des Ziels). Eine gemessene Anrechnung des Ticks gäbe für Regena dasselbe, für schwächere HoTs weniger,
+  maximalen HP des Ziels). Doppelt gezählt wird der Tick nicht: Die Vorausschau rechnet die Ticks bis zum Landen der Heilung, die niedrigere Schwelle
+  steht für die danach. Eine gemessene Anrechnung des Ticks gäbe für Regena dasselbe, für schwächere HoTs weniger,
   vor dem ersten Tick nichts; im Kampf verschiebt das die Schwelle um wenige Punkte, nicht modelliert. „AoE heal HP
   spread" bleibt (eigener Punkt in diesem Abschnitt). Fähigkeit vor Zauber bleibt: kostenlose Fähigkeiten schon über der
   Schwelle zu verbrauchen, ist nicht billiger als höhere Schwellen (*Im Modell*). Die Rollenschwellen ordnen nur das
@@ -502,7 +503,7 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
 
 „Countdown lead time" (`CountDownAhead`, 0 bis 0,7 s, ab Werk 0,4 s) legt fest, wie lange vor dem Ende des Countdowns
 der erste Angriff fällt: Ein Vorabzauber beginnt seine Wirkzeit plus diese Spanne vor dem Ende und endet um sie zu früh
-(Rotmagier Veraero, Piktomant, Beschwörer, Schnitter Harpe, Paladin Holy Spirit); eine Sofortaktion fällt um sie vor dem
+(die vier Heiler, alle vier Magier, Schnitter Harpe, Paladin Holy Spirit); eine Sofortaktion fällt um sie vor dem
 Ende (Ninja, die Provokation des Dunkelritters). Der Wert ist eine Haltung – wie früh vor der Null der Spieler zuschlagen will –, kein Ergebnis; geeicht
 sind die 0,4 s so (A1484, 24.12.2026; der Wert seiner Konfiguration ist nicht bekannt): An 24 Countdowns aus 27
 Mitschnitten lag der erste Treffer eines anderen Spielers im Median 0,85 s vor dem Ende des mitgeschriebenen Countdowns,
