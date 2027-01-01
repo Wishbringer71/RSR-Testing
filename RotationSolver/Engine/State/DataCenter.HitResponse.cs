@@ -57,9 +57,7 @@ internal static partial class DataCenter
 			var share = onParty ? toParty : 0f;
 			if (enemy.CastTargetObjectId == member.GameObjectId)
 			{
-				share = Math.Max(share, member.IsJobCategory(JobRole.Tank)
-					? TankbusterTable.PredictedShare(actionId, member, enemy, enemy.TotalCastTime - enemy.CurrentCastTime)
-					: TankbusterTable.PredictedAimedShare(actionId, member, enemy, enemy.TotalCastTime - enemy.CurrentCastTime));
+				share = Math.Max(share, TankbusterTable.PredictedShareOf(actionId, member, enemy, enemy.TotalCastTime - enemy.CurrentCastTime));
 			}
 
 			if (share > 0f && (member.GetForecastEffectiveHp() / (float)member.MaxHp) - share <= line)
@@ -412,9 +410,7 @@ internal static partial class DataCenter
 			var share = 0f;
 			var measured = listed
 				? AreaShareNow(id, h, out share)
-				: (share = member.IsJobCategory(JobRole.Tank)
-					? TankbusterTable.PredictedShare(id, member, h, landsIn)
-					: TankbusterTable.PredictedAimedShare(id, member, h, landsIn)) > 0f;
+				: (share = TankbusterTable.PredictedShareOf(id, member, h, landsIn)) > 0f;
 			// A figure of an earlier game version may be smaller than the hit is now, and every small one would keep the heal
 			// back: unconfirmed it counts as unmeasured (concept 13, "Stufe 2: Regel 4 für Fläche und Tankbuster", A1778).
 			var confirmed = listed ? OtherConfiguration.AreaShareConfirmed(id)
@@ -540,9 +536,7 @@ internal static partial class DataCenter
 			}
 			else if (h.CastTargetObjectId == member.GameObjectId)
 			{
-				share = member.IsJobCategory(JobRole.Tank)
-					? TankbusterTable.PredictedShare(id, member, h, landsIn)
-					: TankbusterTable.PredictedAimedShare(id, member, h, landsIn);
+				share = TankbusterTable.PredictedShareOf(id, member, h, landsIn);
 			}
 			else
 			{

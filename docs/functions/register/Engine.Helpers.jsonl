@@ -797,7 +797,7 @@
 {"k":"EnemyDanger","c":"5a2fc1b2b9d3","t":"4d66521e725b","w":"reader-05-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"EnemyDanger.AddAbsorbed(ulong, uint, bool)","c":"d4e7a0864439","t":"f29e39eaa5c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EnemyDanger.AddSummons(IBattleChara, ref float, ref float)","c":"223c9a3de4b0","t":"8492d9c9c6ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"EnemyDanger.AnnouncedRate(IBattleChara)","c":"e8357febd407","t":"1f4b221027ac","w":"main","s":"2026-12-31T19:16Z","v":[]}
+{"k":"EnemyDanger.AnnouncedRate(IBattleChara)","c":"8caaef619b4c","t":"1f4b221027ac","w":"session-1815","s":"2027-01-01T09:54Z","v":[]}
 {"k":"EnemyDanger.CanFallBeforeCastEnds(IBattleChara)","c":"6bf72393d82b","t":"37c0baaf96de","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EnemyDanger.Clear()","c":"623f5b4bfb6d","t":"2ae4128c60ce","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EnemyDanger.Compare(IBattleChara, IBattleChara)","c":"f9b419ac7f73","t":"3a0f9a732d9c","w":"reader-05-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -1957,12 +1957,14 @@
 {"k":"TankbusterTable.NameOf(Lumina.Excel.Sheets.Action)","c":"9fa828566bd2","t":"b9689757a6d9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterTable.OnlyMeasuredWithoutVulnerability(uint)","c":"eb4504aa6b02","t":"43ce01612d71","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterTable.OpenSeries(ulong, FollowedCast?, Lumina.Excel.Sheets.Action, IBattleChara, bool, DateTime)","c":"03c0aa7b861b","t":"c19dd0bde360","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TankbusterTable.PredictedAimedShare(uint, IBattleChara, IBattleChara?, float)","c":"72ff2aee8299","t":"d82ddc29a675","w":"session-1718","s":"2027-01-01T00:49Z","v":[]}
-{"k":"TankbusterTable.PredictedShare(uint, IBattleChara, IBattleChara?, float)","c":"0da242357d7b","t":"565646d3ac74","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterTable.PredictedAimedShare(uint, IBattleChara, IBattleChara?, float)","c":"d422cc669cdb","t":"d82ddc29a675","w":"session-1815","s":"2027-01-01T09:54Z","v":[]}
+{"k":"TankbusterTable.PredictedShare(uint, IBattleChara, IBattleChara?, float)","c":"e2f8780a688f","t":"565646d3ac74","w":"session-1815","s":"2027-01-01T09:54Z","v":[]}
+{"k":"TankbusterTable.PredictedShareOf(uint, IBattleChara, IBattleChara?, float)","c":"c6063b90d226","t":"cb18a3f143a9","w":"session-1815","s":"2027-01-01T09:54Z","v":[]}
 {"k":"TankbusterTable.Record(Lumina.Excel.Sheets.Action, IBattleChara, IBattleChara, float, List<uint>, bool, int, AbsorbedDamage.Hit?, bool)","c":"6b832dae9f30","t":"ae062840d91b","w":"session-1724","s":"2027-01-01T01:13Z","v":[]}
 {"k":"TankbusterTable.Series","c":"a8295e08ff7a","t":"49b46fc17d4d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterTable.Series.Open(DateTime)","c":"616039667e42","s":"2026-12-31T18:00Z"}
 {"k":"TankbusterTable.SeriesSpan(uint)","c":"2942d31277b6","t":"32211bcb2209","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"TankbusterTable.ShareOf(TankbusterReading, uint, IBattleChara, IBattleChara?, float)","c":"2a2d7db034a4","t":"7b17cccd5596","w":"session-1815","s":"2027-01-01T09:54Z","v":[]}
 {"k":"TankbusterTable.StatusesOf(IBattleChara, float)","c":"5c8e057f4cd3","t":"0a27a5032b30","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"TankbusterTable.Store(Series)","c":"4bc3d7d6e2ea","t":"8242175f1d06","w":"session-1724","s":"2027-01-01T01:14Z","v":[]}
 {"k":"TankbusterTable.StoreAimedHit(Series, float, string, bool)","c":"9e24e164c208","t":"cd47d38c93fd","w":"session-1724","s":"2027-01-01T01:13Z","v":[]}

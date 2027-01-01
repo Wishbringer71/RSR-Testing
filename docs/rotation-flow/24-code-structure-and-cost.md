@@ -406,6 +406,11 @@ ausgewerteten, der die Zahlen der Stufe trägt. Ein gescheitertes Lesen wird nie
 (endet erst bei erneutem Einsatz) ein „nein“ stehen, legte der Blaumagier sie bis zum Ende der Sitzung nicht vor dem Kampf an. Die Zeile selbst
 holt `EnglishSheet.TryRow`, für Aktionen und Status; es stellt einmal fest, ob der Client überhaupt englische Blätter führt.
 
+**Was ein Wirken auf ein Mitglied diesem nimmt, fragt jede Regel an einer Stelle** (A1815). Ob die Tankbuster-Tabelle oder die der
+gezielten Treffer gilt, hängt am Getroffenen, nicht an der Regel: `TankbusterTable.PredictedShareOf` wählt sie. Flächenheilung vor dem
+Treffer, Gefahr eines Gegners, letzter Ausweg und Vorausschau auf den Tod eines Mitglieds lesen dort. Regeln, die nur Tanks oder nur
+andere betreffen, nennen ihre Tabelle selbst.
+
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt, für
 diesen einen Aufruf. Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das schwächste

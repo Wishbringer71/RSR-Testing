@@ -379,9 +379,7 @@ internal static partial class EnemyDanger
 		var share = 0f;
 		if (aimed)
 		{
-			share = player.IsJobCategory(JobRole.Tank)
-				? TankbusterTable.PredictedShare(id, player, enemy, enemy.TotalCastTime - enemy.CurrentCastTime)
-				: TankbusterTable.PredictedAimedShare(id, player, enemy, enemy.TotalCastTime - enemy.CurrentCastTime);
+			share = TankbusterTable.PredictedShareOf(id, player, enemy, enemy.TotalCastTime - enemy.CurrentCastTime);
 		}
 
 		if (share <= 0f)

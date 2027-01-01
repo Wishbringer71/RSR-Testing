@@ -105,7 +105,7 @@
 {"k":"DataCenter.CastCertainlyDodgeable(IBattleChara)","c":"23ce710e76e7","t":"a860fbcf0d7f","w":"session-1722","s":"2027-01-01T01:02Z","v":[]}
 {"k":"DataCenter.CastCoversOnly(Vector3, IBattleChara?)","c":"db8470632520","t":"ae10b15c2a02","w":"session-1757","s":"2027-01-01T05:24Z","v":[]}
 {"k":"DataCenter.CastDirection(IBattleChara)","c":"96aba64593fb","t":"2817c9755dd6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.CastLeavesMemberNearDeath(IBattleChara)","c":"0765f0546b64","t":"5f2d969a7658","w":"session-2026-12-31","s":"2026-12-31T19:16Z","v":[]}
+{"k":"DataCenter.CastLeavesMemberNearDeath(IBattleChara)","c":"b9f3315fc7f3","t":"5f2d969a7658","w":"session-1815","s":"2027-01-01T09:54Z","v":[]}
 {"k":"DataCenter.CastLocation(IBattleChara)","c":"df40f0cd84d3","t":"1ea4112c9ee7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CastReachesPlayer(IBattleChara)","c":"ece6d5cc29bc","t":"5f8a74b589b6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CastWindowLeft(IBattleChara, bool)","c":"5af02f4e5da9","t":"69415a21613a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -115,7 +115,7 @@
 {"k":"DataCenter.CheckUnnamedTankbuster(string)","c":"31255fb49f36","t":"6ccf28080ae6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DataCenter.ClearMarkers()","c":"a6054b1ae363","t":"a1e5e304c0a2","w":"session-1727","s":"2027-01-01T01:48Z","v":[]}
 {"k":"DataCenter.ClosingSpeed(IBattleChara)","c":"7ea52f919ab5","t":"2d558e8caadd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.CollectMeasuredHitsOn(IBattleChara, float, List<(float LandsIn, float Share)>)","c":"27582d0b228b","t":"1657832231b1","w":"session-2026-12-31","s":"2026-12-31T19:16Z","v":[]}
+{"k":"DataCenter.CollectMeasuredHitsOn(IBattleChara, float, List<(float LandsIn, float Share)>)","c":"5ac9b018f2ff","t":"1657832231b1","w":"session-1815","s":"2027-01-01T09:54Z","v":[]}
 {"k":"DataCenter.CombatFrame(bool, bool, long, long)","c":"7f8e12cefd2c","t":"7238105e164a","w":"session-1755","s":"2027-01-01T05:09Z","v":[]}
 {"k":"DataCenter.ComboTime","c":"4ac971818c0d","x":"Returns the seconds left to continue the current combo; 0 when none runs.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.CommandNextAction","c":"9dfde72059fe","x":"Returns the next action asked for by command or another plugin, or null. Entries that have expired or were just carried out are removed on the way.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
@@ -328,7 +328,7 @@
 {"k":"DataCenter.LastComboAction","c":"94a9794cd172","x":"Returns the action the game's combo stands on; None when the combo has run out or that action is neither a weaponskill nor a spell.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.LastLandingMissedPlayer(IBattleChara)","c":"f2f9fb41b76b","t":"b0f629a5531e","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DataCenter.LastResortDeficit(IBattleChara, float, out float, float)","c":"7b567d218ec4","t":"2c750a94974f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.LastResortDeficitNow(IBattleChara, float, out float, float, out float)","c":"c6fb8b21c7ca","t":"774b041ad354","w":"session-1785","s":"2027-01-01T08:06Z","v":[]}
+{"k":"DataCenter.LastResortDeficitNow(IBattleChara, float, out float, float, out float)","c":"0e96f71121aa","t":"774b041ad354","w":"session-1815","s":"2027-01-01T09:54Z","v":[]}
 {"k":"DataCenter.LastResortRelied","c":"48b7c7148f12","t":"d491333d8425","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.LastResortUnlisted","c":"d71aa7f4d5be","t":"171895477ebd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.LastTankbusterCastLandsWithin(ulong, bool)","c":"20b40293003c","t":"8b2a72d416d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

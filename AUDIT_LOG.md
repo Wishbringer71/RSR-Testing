@@ -46867,6 +46867,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Nicht umgestellt:* Tabellenleser, die ein ganzes Blatt durchlaufen (Crucible, `TraitDurations`, `PvPDamageTaken`, `GazeWatch`).
 - *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
 
+### A1815 · Was ein Wirken auf ein Mitglied diesem nimmt: eine Frage, eine Stelle (01.01.2027)
+
+- *Befund:* Vier Regeln wählten zwischen Tankbuster-Tabelle und gezielten Treffern mit derselben Zeile; beide Leser rechneten die Minderung mit derselben Formel.
+- *Behoben:* `TankbusterTable.PredictedShareOf` wählt nach der Rolle des Getroffenen, `ShareOf` rechnet.
+- *Wirkung im Kampf:* keine, gleiche Werte.
+- *Geprüft, nicht umgestellt:* Hilfe für das Ziel eines Tankbusters, Tankwechsel und Tankbuster-Plan lesen nur die Tank-Tabelle, die Flächenregel nur die der anderen; dort ist die Wahl die Regel selbst.
+- *Prüfgrad:* Bau, Differenz gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

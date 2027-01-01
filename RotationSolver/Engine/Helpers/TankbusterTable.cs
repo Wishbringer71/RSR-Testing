@@ -765,11 +765,7 @@ internal static class TankbusterTable
 			return 0f;
 		}
 
-		// The same statuses that sorted the measurement (CarriedVulnerability).
-		var unmitigated = target.CarriesTankbusterVulnerability() && reading.UnderVulnerability > 0f
-			? reading.UnderVulnerability
-			: reading.Unmitigated;
-		return unmitigated * MitigationFactor(actionId, target, attacker, horizon) / ((1f + MaxHpRaise(target, horizon)) * HpPool(target));
+		return ShareOf(reading, actionId, target, attacker, horizon) / HpPool(target);
 	}
 
 	// The maximum HP modifier of the member's job against White Mage's, both from the job sheet: the same hit is a smaller
@@ -834,6 +830,24 @@ internal static class TankbusterTable
 			return 0f;
 		}
 
+		return ShareOf(reading, actionId, target, attacker, horizon);
+	}
+
+	/// <summary>
+	/// What a cast aimed at <paramref name="target"/> is expected to take of his maximum HP, by the table of what he is:
+	/// <see cref="PredictedShare"/> for a tank, <see cref="PredictedAimedShare"/> for everyone else. Zero when not measured.
+	/// </summary>
+	public static float PredictedShareOf(uint actionId, IBattleChara target, IBattleChara? attacker, float horizon)
+		=> target.IsJobCategory(JobRole.Tank)
+			? PredictedShare(actionId, target, attacker, horizon)
+			: PredictedAimedShare(actionId, target, attacker, horizon);
+
+	/// <summary>
+	/// A stored figure as a share of the target's maximum HP at the horizon, under the mitigation that stands now and then;
+	/// the figure under vulnerability when he carries one of the statuses that sorted the measurement and it is known.
+	/// </summary>
+	private static float ShareOf(TankbusterReading reading, uint actionId, IBattleChara target, IBattleChara? attacker, float horizon)
+	{
 		var unmitigated = target.CarriesTankbusterVulnerability() && reading.UnderVulnerability > 0f
 			? reading.UnderVulnerability
 			: reading.Unmitigated;
