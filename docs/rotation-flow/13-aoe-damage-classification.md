@@ -2410,13 +2410,29 @@ Stufensynchronisation wird gar nicht abgelegt (Regel 8). Dazu ein dritter Platz 
 wird er nicht, nur nicht mehr gelesen) und der Name des Wirkenden (Blattzeile, für die Anzeige; für die Aktionsspeicher
 in einer eigenen Datei, Abschnitt „Stufe 5: Anzeige (Regel 10)“, *Wirkender und Gebiet*). Mehr Schichten entstehen nicht: Ein
 zweiter Versionssprung ohne neue Messung lässt die übernommene Schicht, wie sie ist. Mit neuen Messungen gilt beim Sprung:
-Der höhere Wert bleibt; die Zahlen und die Spanne, an denen die nächste Version gemessen wird, sind die der jüngsten
-Version, die den Wert bestätigte, nicht die Summe aller. Sonst wüchse die Hürde der Regel 5 mit jedem Hotfix, und ein
-abgeschwächter Stack fiele nie. Lagen alle sauberen Messungen der endenden Version um mehr als einen Wurf unter dem Wert,
-ohne ihn schon zu widerlegen, bleiben sie als angefangener Beleg stehen: Die nächste Version zählt sie mit, solange ihre
-eigenen dazu passen. In die Spanne der übernommenen Schicht gehen sie nicht ein; dort machten sie einen festen Treffer
-zu einem streuenden, den danach keine Regel mehr senkt. Jeder Platz kommt mit der Stufe,
-die ihn liest (Regel 12): die beiden Schichten und die Quarantäne mit Stufe 1, der widerlegte Wert mit Stufe 3 – jeweils
+Der höhere Wert bleibt. Die Zahl und die Spanne der sauberen Messungen, an denen die nächste Version gemessen wird, sind
+der *Beleg* des Werts, nicht die Summe aller; sonst wüchse die Hürde der Regel 5 mit jedem Hotfix, und ein abgeschwächter
+Stack fiele nie.
+- *Die endende Version bestätigt den Wert* (eine saubere Messung liegt höchstens einen Wurf darunter oder darüber): Hat sie
+  mindestens so viele saubere Messungen wie der Beleg und mindestens zwei, wird sie selbst der Beleg. Weiß sie weniger,
+  bleibt die Zahl des Belegs – aus zwei einzelnen Messungen werden zwei –, und seine Spanne wird um ihre Messungen weiter. Eine einzige Messung von 50 % machte sonst aus
+  einem Stack, der früher zwischen 25 und 50 % streute, einen festen Treffer, den zwei Landungen auf acht Spieler senkten.
+- *Alle ihre sauberen Messungen lagen mehr als einen Wurf darunter,* ohne den Wert zu widerlegen: Sie bleiben als
+  angefangener Beleg stehen, und die nächste Version zählt sie in den Regeln 5, 5b und dem gleichbleibenden Abfall mit ihren
+  eigenen zusammen; für sich allein prüft sie diese Regeln ebenso. Bestätigt eine spätere Version den Wert, entfällt der
+  angefangene Beleg. In die Spanne des Belegs geht er nicht ein; dort machte er einen festen Treffer zu einem streuenden,
+  den danach keine Regel mehr senkt. Nach einer Senkung gilt der höhere aus laufender Schicht und angefangenem Beleg, der
+  mit dem nächsten Sprung die übernommene Schicht wird.
+- *Gerechnet* (`learned_revision_model.py`, Abschnitt über mehrere Versionen; zwölf Hotfixe, je eine bis vier Landungen;
+  Stack: 70 % auf acht, 20 % auf sechs, 10 % auf vier): Die Summe aller Versionen hält einen Stack, den ein Patch von 60 auf
+  20 % senkte, in 97 % der Landungen auf dem alten Wert, der Beleg in 52 %. Bei einem unveränderten Stack unterbleibt Schutz
+  falsch in 1,79 % der Landungen mit der Summe, in 1,85 % mit dem Beleg und in 2,18 %, wenn immer die jüngste bestätigende
+  Version allein zählte; deren Gewinn beim gesenkten Stack wären zwei Punkte. Preis: Ein Treffer, den ein Patch erst hob und
+  ein späterer senkte, hält seinen alten Wert, bis eine Version so viel weiß wie der Beleg (57 statt 41 % der Landungen), die
+  sichere Richtung.
+
+Jeder Platz kommt mit der Stufe,
+die ihn liest (Regel 12): die beiden Schichten und die Quarantäne mit Stufe 1, der widerlegte Wert und der angefangene Beleg mit Stufe 3 – jeweils
 als zusätzliches Feld, das eine ältere Datei leer liest (Abschnitt „Stufe 1: Speicher, Übernahme, Sicherung").
 
 **3. Zustände.** *Übernommen:* Messungen nur aus einer früheren Revision. *Bestätigt:* mindestens eine saubere Messung in
@@ -2651,8 +2667,9 @@ Ohne das bliebe nach einem Patch jede unveränderte Aktion übernommen, bis ein 
   Summe.
 
 **Übergang.** Trägt die laufende Schicht eines Eintrags eine andere Revision als die laufende, wird sie in die
-übernommene eingerechnet: der höhere Wert nach der Höchstwertregel des Speichers, die Zählungen addiert, `Low` das
-niedrigere, `High` das höhere; die übernommene trägt danach die jüngere Revision. Beim Laden für jeden Eintrag, sonst bei
+übernommene eingerechnet: der höhere Wert nach der Höchstwertregel des Speichers, die Zahl aller Messungen addiert (an ihr
+erkennt das Speichern einen Verlust); die Zahl der sauberen, `Low` und `High` nach Regel 2, dazu der angefangene
+Beleg in `Begun`, dessen Messungen die übernommene Schicht schon zählt. Die übernommene trägt danach die jüngere Revision. Beim Laden für jeden Eintrag, sonst bei
 jeder Berührung und vor jedem Speichern. Ein Versionssprung ohne Messung dazwischen ändert die übernommene Schicht nicht.
 
 **Spielversion nicht lesbar.** Was dann gilt, legt Regel 7 fest (Zeile „Spielversion nicht lesbar"): kein Übergang, jede
@@ -2671,7 +2688,7 @@ für jede Zahl des Werts. Ein ungültiger Wert – aus einer Datei oder einer Me
 (letzter Wert, Zählung), wird nicht gelesen und in der Kopfzeile gezählt. Die alte Datei lässt ihn aus (A298).
 
 **Was die Leser sehen.** Die Tabellen der Leser sind die einzige Leseschnittstelle; ihr Wert je Eintrag ist das Höhere
-aus laufender und übernommener Schicht, nach einer Senkung die laufende (Regel 4), also der Höchstwert aller gültigen,
+aus laufender und übernommener Schicht, nach einer Senkung aus der laufenden und dem angefangenen Beleg (Regeln 2 und 4), also der Höchstwert aller gültigen,
 nicht widerlegten Messungen. Kein Schreiber schreibt sie selbst: Jeder meldet seine Messung dem Speicher, und der setzt
 den Wert. Zwei Quellen, die auseinanderlaufen können, gibt es damit nicht; ein Prüfskript hält in der CI fest, dass
 keine Stelle außerhalb des Speichers in die beiden Tabellen schreibt, und ein Tankbuster-Wert lässt sich nach seinem

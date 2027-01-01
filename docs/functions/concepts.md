@@ -902,6 +902,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [OtherConfiguration.ReadList\`1(string, string, out bool)](Configuration.OtherConfiguration.md#otherconfiguration)
 - [OtherConfiguration.RevisedStore\`1](Configuration.md#otherconfigurationrevisedstore1)
 - [OtherConfiguration.RevisedStore\`1.Broken(Dictionary\<uint, RevisionEntry\<TValue\>\>, Dictionary\<uint, RevisionEntry\<TValue\>\>)](Configuration.md#otherconfigurationrevisedstore1)
+- [OtherConfiguration.RevisedStore\`1.KeepEvidence(RevisionEntry\<TValue\>, RevisionLayer\<TValue\>, RevisionLayer\<TValue\>)](Configuration.md#otherconfigurationrevisedstore1)
 - [OtherConfiguration.RevisedStore\`1.RaiseToKnown(Dictionary\<uint, TValue\>)](Configuration.md#otherconfigurationrevisedstore1)
 - [OtherConfiguration.RevisedStore\`1.Refute(uint, RevisionEntry\<TValue\>)](Configuration.md#otherconfigurationrevisedstore1)
 - [OtherConfiguration.SaveTracked\`1(Dictionary\<uint, T\>, string, Func\<T, T, T\>, Action\<string\>, object, string, Func\<T, bool\>?)](Configuration.OtherConfiguration.md#otherconfiguration)

@@ -164,17 +164,20 @@
 {"k":"OtherConfiguration.RevisedStore`1.Combine(RevisionLayer<TValue>?, RevisionLayer<TValue>, bool)","c":"beb4ad0c43b5","t":"6fa2c9589b42","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Confirmed(uint)","c":"eab335e8b940","t":"8ea60041c7b6","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.FilePath","c":"cb3889d8a5c0","s":"2026-12-31T18:00Z"}
+{"k":"OtherConfiguration.RevisedStore`1.KeepEvidence(RevisionEntry<TValue>, RevisionLayer<TValue>, RevisionLayer<TValue>)","c":"d0df71df590c","t":"aaae8f11ea95","w":"session-1725","s":"2027-01-01T01:22Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.Load(Dictionary<uint, TValue>)","c":"2d5cffaf69a6","t":"e6ce0290a215","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Measure(uint, TValue, bool)","c":"58ce2ff30c0d","t":"cd6fb538f52f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OtherConfiguration.RevisedStore`1.Merge(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)","c":"bf9e08227850","t":"541ab9b8eee3","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.RevisedStore`1.Merge(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)","c":"c6daf73ecb39","t":"c6cd5323d8a2","w":"session-1725","s":"2027-01-01T01:22Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.MergeSame(RevisionLayer<TValue>, RevisionLayer<TValue>)","c":"ed987a0061e7","t":"4077098b0a92","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Quarantine(RevisionEntry<TValue>, TValue)","c":"16cf788d67a2","t":"4def674892ce","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.RevisedStore`1.Raise(RevisionLayer<TValue>?, ref TValue, ref bool)","c":"1e628e4a8b68","t":"7fe8f22bc223","w":"session-1725","s":"2027-01-01T01:22Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.RaiseToKnown(Dictionary<uint, TValue>)","c":"4249129b0f27","t":"a7baaa090f2d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Readings(RevisionEntry<TValue>)","c":"66edf021d2c8","t":"936e8a6f0eba","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OtherConfiguration.RevisedStore`1.Refute(uint, RevisionEntry<TValue>)","c":"31bbc8b7e7ae","t":"18a629582c92","w":"session-1724","s":"2027-01-01T01:14Z","v":[]}
+{"k":"OtherConfiguration.RevisedStore`1.Refute(uint, RevisionEntry<TValue>)","c":"7f8fd48044b8","t":"7a5cbbf52d92","w":"session-1725","s":"2027-01-01T01:22Z","v":[]}
+{"k":"OtherConfiguration.RevisedStore`1.RuleAgainst(RevisionLayer<TValue>, RevisionLayer<TValue>)","c":"d9a020708f44","t":"48eb0df43134","w":"session-1725","s":"2027-01-01T01:22Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.Same(TValue, TValue)","c":"62c880afdc7c","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.RevisedStore`1.SameHistory(RevisionLayer<TValue>, RevisionLayer<TValue>)","c":"9775b630b9b9","s":"2026-12-31T18:00Z"}
-{"k":"OtherConfiguration.RevisedStore`1.Sanitize(Dictionary<uint, RevisionEntry<TValue>>)","c":"133957c084d4","t":"223aef07d0b2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.Sanitize(Dictionary<uint, RevisionEntry<TValue>>)","c":"5b8d7518d0fb","t":"223aef07d0b2","w":"session-1725","s":"2027-01-01T01:22Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.Save((Dictionary<uint, RevisionEntry<TValue>> Entries, string? Game))","c":"e3ae45753d25","t":"b713f47f43a3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Snapshot()","c":"bd079a3fb70a","t":"928fd46df1be","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.Spread(RevisionLayer<TValue>)","c":"6db936c63564","t":"0289ebb1fa85","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
@@ -183,10 +186,10 @@
 {"k":"OtherConfiguration.RevisedStore`1.TakeOver(Dictionary<uint, RevisionEntry<TValue>>, uint, TValue)","c":"ce0ebbe001b6","t":"e08a49a29b00","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.TakenOver","c":"683a30babfc0","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.RevisedStore`1.Text(TValue)","c":"d7f0df2959da","s":"2026-12-31T18:00Z"}
-{"k":"OtherConfiguration.RevisedStore`1.Transition(RevisionEntry<TValue>, string?)","c":"73138410abb8","t":"147b27033d71","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.Transition(RevisionEntry<TValue>, string?)","c":"7db81717c194","t":"4e6e5e59e727","w":"session-1725","s":"2027-01-01T01:22Z","v":[]}
 {"k":"OtherConfiguration.RevisedStore`1.TryKnown(RevisionEntry<TValue>, out TValue)","c":"9158b49c3292","t":"ac9f47be0d49","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.RevisedStore`1.TryReadOnDisk(out Dictionary<uint, RevisionEntry<TValue>>)","c":"a68919aa83d6","t":"a1aac88633a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OtherConfiguration.RevisedStore`1.TryShow(RevisionEntry<TValue>, out TValue)","c":"0b4c64c4d290","t":"536e1aa43a76","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.RevisedStore`1.TryShow(RevisionEntry<TValue>, out TValue)","c":"256c4f93c676","t":"a2c8e2308167","w":"session-1725","s":"2027-01-01T01:22Z","v":[]}
 {"k":"OtherConfiguration.Save()","c":"478927844b35","x":"Writes every stored list and learned table: takes the content on the calling thread, then writes one after another on a pool thread. A failed write is logged and does not stop the others; stores that were not loaded are left out.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.SaveActionPenaltyCasts()","c":"2eb37b514c30","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.SaveActionPenaltySightings()","c":"d894eeb83055","s":"2026-12-31T18:00Z"}
@@ -247,7 +250,7 @@
 {"k":"OtherConfiguration.WriteFile(string, string, bool)","c":"41fc09085b8c","x":"Writes a file with one writer at a time per path, retrying refused attempts with a pause, so only for pool threads. Returns whether the file holds the text; on request it also keeps the previous state and a second copy beside it.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.WriteList(string, string)","c":"5fe6afd1cf0b","t":"8658deabe4f4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RevisionEntry`1","c":"f6e240488a97","t":"3abbf3e4689b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"RevisionEntry`1.Copy()","c":"f4ed458936f3","t":"3f99790a3cb4","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"RevisionEntry`1.Copy()","c":"fb6fcf4b4218","t":"3f99790a3cb4","w":"session-1725","s":"2027-01-01T01:22Z","v":[]}
 {"k":"RevisionFile`1","c":"b031659b1633","t":"e63ad06d14f9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RevisionLayer`1","c":"2b458f7ac2a1","t":"3e29a08dd66f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RevisionLayer`1.Copy()","c":"7744d12bfdb5","t":"69df55cdaf62","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

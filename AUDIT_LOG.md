@@ -45983,6 +45983,18 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Preis:* Die Umrechnung hebt neue Werte gegen alte, ohne neue Nummer des Messverfahrens; alte Werte aus Gruppen von Nahkämpfern bleiben bis zur nächsten Landung um bis zu 9 % zu klein, wie vorher.
 - *Prüfgrad:* Lesen, Compile, Prüfrahmen der Speicher (`revision_harness/run.sh`) ohne Befund; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1725 · Gelernte Werte über mehrere Spielversionen (01.01.2027)
+
+- *Umfang:* letzter Teil der TODO-Zeile „Gelernte Werte“; damit ist sie abgearbeitet.
+- *Im Kampf:* Jeder Hotfix beginnt für die gelernten Werte eine neue Version. RSR zählte beim Sprung alle sauberen Messungen zusammen, und ein alter Wert fällt bei streuenden Aktionen erst, wenn eine Version allein so viel weiß wie diese Summe. Ein abgeschwächter Stack hielt so seinen alten Wert für immer: RSR minderte weiter, wo nichts mehr zu mindern war, und die Abklingzeit fehlte beim nächsten schweren Treffer.
+- *Regel (Konzept 13, „Die Regeln“, Regel 2):* Gemessen wird gegen den Beleg, nicht gegen die Summe. Eine Version, die den Wert bestätigt und mindestens so viel weiß, wird der Beleg; weiß sie weniger, weitet sie nur die Spanne. Lag alles in ihr deutlich tiefer, zählt das als angefangener Beleg in der nächsten Version mit.
+- *Konzeptfehler gefunden:* Vorgesehen war „die jüngste Version, die den Wert bestätigte“. Gerechnet machte eine einzelne Messung aus einem streuenden Stack einen festen Treffer, und zwei Landungen auf acht Spieler senkten ihn: Schutz unterbliebe in 2,18 statt 1,85 % der Landungen falsch. Deshalb der Beleg, der seine Spanne behält.
+- *Optionen, gerechnet über zwölf Hotfixe mit je einer bis vier Landungen:* Summe (Nullvariante) hält den gesenkten Stack in 97 % der Landungen, jüngste Version 50 %, Beleg 52 %; unveränderter Stack 1,79 · 2,18 · 1,85 % falsch ausgelassener Schutz.
+- *Antithese:* „Der Beleg senkt einen unveränderten Stack öfter als die Summe.“ Um 0,06 Punkte; dafür gibt er jeden zweiten nutzlosen Schutz frei. „Ein angefangener Beleg mit höherem Wert geht nach der Senkung verloren“: Er wird mitgelesen, bis er die übernommene Schicht ist.
+- *Preis:* Ein Treffer, den ein Patch erst hob und ein späterer senkte, hält den alten Wert länger als mit der jüngsten Version allein (57 statt 41 %), die sichere Richtung.
+- *Prüfmittel:* `learned_revision_model.py` über mehrere Versionen; der Prüfrahmen spielt den C#-Speicher über vier Versionen mit Speichern und Laden, dazu vier eingebaute Defekte. `check_learned_writes.py` kannte noch die Bedingungen vor A1724 und hielt die schärferen für fehlend; es verlangt jetzt auch den toten Wirkenden, geblockte und parierte Treffer und den Betrag über der Stufe des Inhalts, je mit eigenem Defekt im Selbsttest.
+- *Prüfgrad:* Modell, Prüfrahmen samt Selbsttest, Compile; im Spiel ungesehen, kein zweiter Prüfer. Ein älteres RSR liest die Datei weiter und lässt nur den angefangenen Beleg weg.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

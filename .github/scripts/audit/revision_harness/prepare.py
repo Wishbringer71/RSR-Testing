@@ -24,7 +24,7 @@ STORE = re.compile(r'^\tprivate static readonly RevisedStore<(\w+)> (\w+) = new\
 # Each: (what the store says, what the defect says) - one per way the design could lose or double a reading.
 MUTANTS = [
     ('merged.Count = Math.Max(mine.Count, theirs.Count);', 'merged.Count = mine.Count + theirs.Count;'),
-    ('entry.Inherited = Combine(entry.Inherited, current, true);', 'entry.Inherited ??= null;'),
+    ('entry.Inherited = Combine(taken, current, true);', 'entry.Inherited ??= null;'),
     ('if (entry != null && TryKnown(entry, out var known) && Same(higher(known, value), known))', 'if (false)'),
     ('file = ReadFile<RevisionFile<TValue>>(path + ".bak");', 'file = null;'),
     ('&& current.Game == _game && current.Method == method && current.Clean > 0;', '&& current.Count > 0;'),
@@ -37,6 +37,12 @@ MUTANTS = [
     ('&& (entry.Inherited == null || !SameHistory(entry.Inherited, refutedHere)))', '&& false)'),
     # Stage 3: the old file is written from what the readers see only, so a refuted value is lost with the revision file.
     ('if (entry.Refuted != null && TryKnown(entry, out var known))', 'if (false && TryKnown(entry, out var known))'),
+    # The evidence across versions (concept 13, rule 2): what one version began is forgotten; counted for nothing; lost
+    # after the refutation it helped to; a version that knows less replaces the evidence.
+    ('entry.Begun = Combine(entry.Begun, ended, true);', 'entry.Begun = null;'),
+    ('against = Combine(begun, current, true);', ';'),
+    ('Raise(entry.Begun, ref value, ref found);', ';'),
+    ('if (ended.Clean >= Math.Max(taken.Clean, SpreadReadings))', 'if (true)'),
     # Stage 4 (LearnedLocks.cs): a taken-over lock tried again and again; tried while the version is unreadable; a refuted
     # kind still locked; a resistance from elsewhere after a refutation unseen; the limit of a version not the lowest; a
     # fallback limit at a count the kind took; an action laying the status refuted although it did in this version, or

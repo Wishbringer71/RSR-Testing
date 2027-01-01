@@ -477,7 +477,7 @@ Zündung hängt damit vom Zeitpunkt ab:
 | nach 19 s (Restzeit 1 s) | 19 s |
 | nach Ablauf | 20 s, volle Wirkung |
 
-`IsStatusProvided` (`ActionBasicInfo.cs:668`) sperrt die Zündung, solange der Status länger als
+`IsStatusProvided` (`ActionBasicInfo.cs:670`) sperrt die Zündung, solange der Status länger als
 `StatusRefreshGcdCount` GCDs steht. Für Searing Light ist das ab Werk 0: RSR zündet, wenn der laufende Buff auf null steht, und jede Zündung bringt volle
 20 s (Regel aller Gruppen-Schadensbuffs, Konzept 03, „Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen
 ist“). Entscheidend dafür ist `StatusFromSelf = false` in `ModifySearingLightPvE`: `PlayerHasStatus`

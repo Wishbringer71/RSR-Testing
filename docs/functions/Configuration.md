@@ -245,17 +245,20 @@ A learned table with revisions (concept 13, "Stufe 1: Speicher, Übernahme, Sich
 | Combine(RevisionLayer\<TValue\>?, RevisionLayer\<TValue\>, bool) | Readings of another history: counted together. The label is the younger one's at a version change, and the layer's own when the old file's values join it. | 1× bestätigt |
 | Confirmed(uint) | True when the entry has at least one clean reading in the running layer, taken in the running game version with the running method. Nothing is confirmed while the version cannot be read; it is read again here as long as it is missing. | beschrieben |
 | FilePath | = GetFilePath(name + ".rev") | abgeleitet |
+| KeepEvidence(RevisionEntry\<TValue\>, RevisionLayer\<TValue\>, RevisionLayer\<TValue\>) | What the next version is measured against (concept 13, rule 2): not the sum over all versions, which no weakened hit would ever reach. | beschrieben |
 | Load(Dictionary\<uint, TValue\>) | Builds the layers from the new file - or its backup, when the file is there but cannot be read - and takes over what the old file adds to them. Returns the table for the readers. | 1× bestätigt |
 | Measure(uint, TValue, bool) | One reading. Its validity, the layer it goes to and the table the readers see are settled here. | 1× bestätigt |
-| Merge(Dictionary\<uint, RevisionEntry\<TValue\>\>, Dictionary\<uint, RevisionEntry\<TValue\>\>) | Merges the entries on disk into those of memory and returns the memory dictionary, changed in place. The same history keeps the higher counts, different ones are added up; a taken-over layer this session refuted joins the refuted place. | beschrieben |
+| Merge(Dictionary\<uint, RevisionEntry\<TValue\>\>, Dictionary\<uint, RevisionEntry\<TValue\>\>) | Merges the entries on disk into those of memory and returns the memory dictionary, changed in place. | beschrieben |
 | MergeSame(RevisionLayer\<TValue\>, RevisionLayer\<TValue\>) | The same history seen from memory and from the file: the higher of each count, since a sum would count twice. | 1× bestätigt |
 | Quarantine(RevisionEntry\<TValue\>, TValue) | Sets an invalid value aside in the entry as text, replacing the one set aside before, and counts it. | beschrieben |
+| Raise(RevisionLayer\<TValue\>?, ref TValue, ref bool) | Raises value to the layer's where there is one, by the store's rule for the higher of two, and notes that a value was found. | beschrieben |
 | RaiseToKnown(Dictionary\<uint, TValue\>) | Raises table - the old file's snapshot - to everything the entries know, the refuted place included: the old file stays the highest of all valid readings (concept 13, rule 7), so a lost revision file falls back to the old values, which … | 1× bestätigt |
 | Readings(RevisionEntry\<TValue\>) | Returns the number of readings in an entry over its running, taken-over, refuted and set-aside parts. | beschrieben |
-| Refute(uint, RevisionEntry\<TValue\>) | Stage 3 (concept 13, rules 5 and 5b, the steady drop for old-file layers): the running layer of the running version refutes the taken-over one, which moves to the refuted place - kept, never read. Returns the trace line. | beschrieben |
+| Refute(uint, RevisionEntry\<TValue\>) | Checks whether the running version's clean readings, alone or together with the evidence earlier versions began, refute the taken-over layer by rule 5, rule 5b or the steady drop (concept 13). | beschrieben |
+| RuleAgainst(RevisionLayer\<TValue\>, RevisionLayer\<TValue\>) | The rule by which these readings refute the taken-over layer, null when none does. | beschrieben |
 | Same(TValue, TValue) | = Text(first) == Text(second) | abgeleitet |
 | SameHistory(RevisionLayer\<TValue\>, RevisionLayer\<TValue\>) | = first.Game == second.Game && first.Method == second.Method | abgeleitet |
-| Sanitize(Dictionary\<uint, RevisionEntry\<TValue\>\>) | A layer without a value or with one no reader may take - a file edited by hand - is set aside, on both sides of a merge alike, so the invariants compare like with like. | 1× bestätigt |
+| Sanitize(Dictionary\<uint, RevisionEntry\<TValue\>\>) | A layer without a value or with one no reader may take - a file edited by hand - is set aside, on both sides of a merge alike, so the invariants compare like with like. | beschrieben |
 | Save((Dictionary\<uint, RevisionEntry\<TValue\>\> Entries, string? Game)) | Merged with the file, checked against it, written, read back, and only then copied as the backup. Nothing is written that would lose an entry, a layer or a reading the file holds. | 1× bestätigt |
 | Snapshot() | The layers as they are now, for a save off this thread; values are shared, never changed in place. | 1× bestätigt |
 | Spread(RevisionLayer\<TValue\>) | Highest clean reading over the lowest; 1 with fewer than two. | 1× bestätigt |
@@ -263,10 +266,10 @@ A learned table with revisions (concept 13, "Stufe 1: Speicher, Übernahme, Sich
 | Summary() | Returns a status line on the table: game version, method, the number of entries measured, confirmed, known only from earlier versions, refuted and set aside, and how the last load and save went. | beschrieben |
 | TakeOver(Dictionary\<uint, RevisionEntry\<TValue\>\>, uint, TValue) | A value of the old file that adds to what the layers hold - unknown to them, or above their highest - joins the taken-over layer as one clean reading without spread. | 1× bestätigt |
 | Text(TValue) | = JsonConvert.SerializeObject(value, SerializerSettings) | abgeleitet |
-| Transition(RevisionEntry\<TValue\>, string?) | A version or method other than the running layer's: its readings join the taken-over layer. Not while the version cannot be read - the running layer may well belong to the version that runs. | 1× bestätigt |
+| Transition(RevisionEntry\<TValue\>, string?) | A version or method other than the running layer's: its readings join the taken-over layer. | beschrieben |
 | TryKnown(RevisionEntry\<TValue\>, out TValue) | Everything the entry knows, the refuted place included: what the old file may not bring back, and what a save may not lose. | 1× bestätigt |
 | TryReadOnDisk(out Dictionary\<uint, RevisionEntry\<TValue\>\>) | False when the file is there but cannot be read, or is of a newer form; true with nothing when there is none. | 1× bestätigt |
-| TryShow(RevisionEntry\<TValue\>, out TValue) | What the readers see: the higher of the two layers. The set-aside value never. | 1× bestätigt |
+| TryShow(RevisionEntry\<TValue\>, out TValue) | What the readers see: the highest of the two layers and the evidence begun, which stands alone after a refutation. The set-aside value never. | beschrieben |
 
 ## OtherConfiguration.RevisedStore`1.TakenOver
 

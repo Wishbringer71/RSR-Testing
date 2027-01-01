@@ -6,7 +6,7 @@ using RotationSolver.Configuration;
 var runs = args.Length > 0 ? int.Parse(args[0]) : 300;
 return OtherConfiguration.RoundTrip() && OtherConfiguration.RunHarness(runs) == 0 && LockHarness.Run(runs) == 0
 	&& DotHarness.Run(runs) == 0 && MarkerHarness.Run(runs) == 0 && OtherConfiguration.RunPassthrough() == 0
-	&& OtherConfiguration.RunHeld() == 0 ? 0 : 1;
+	&& OtherConfiguration.RunHeld() == 0 && OtherConfiguration.RunVersions() == 0 ? 0 : 1;
 
 namespace RotationSolver.Configuration
 {
@@ -142,6 +142,48 @@ namespace RotationSolver.Configuration
 			}
 
 			Console.WriteLine("held file ok: read from its backup, LOAD FAILED in the trace, not written over that session");
+			return 0;
+		}
+
+		// The evidence across versions (concept 13, rule 2), each version a session of its own on the same files: a weakened
+		// varying hit is refuted by what several versions measured together, its begun evidence still read where it is the
+		// higher; one confirming reading does not make a varying hit look fixed.
+		internal static int RunVersions()
+		{
+			var failures = new List<string>();
+			float Play(string name, params float[][] versions)
+			{
+				Harness.Dir = Path.Combine(Path.GetTempPath(), "revtest", name);
+				if (Directory.Exists(Harness.Dir)) Directory.Delete(Harness.Dir, true);
+				Directory.CreateDirectory(Harness.Dir);
+				var game = 0;
+				foreach (var readings in versions)
+				{
+					Harness.Game = $"{++game}";
+					var store = new RevisedStore<float>(Name, 1, Math.Max, IsValidAreaShare, share => share,
+						() => HostileCastingAreaPotential, null, "area table");
+					HostileCastingAreaPotential = store.Load([]);
+					foreach (var reading in readings) store.Measure(1, reading, true);
+					store.Save(store.Snapshot());
+				}
+
+				Harness.Log.Clear();
+				return HostileCastingAreaPotential[1];
+			}
+
+			// Three readings that vary stand against one low reading per version; the third version refutes them, and the
+			// highest of what the versions began is read, not the last reading alone.
+			if (Play("weakened", [0.5f, 0.25f, 0.5f], [0.2f], [0.1f]) != 0.5f) failures.Add("two readings refuted three");
+			if (Play("weakened3", [0.5f, 0.25f, 0.5f], [0.2f], [0.1f], [0.1f]) != 0.2f) failures.Add("the evidence begun was not counted or not read");
+			if (Play("varying", [0.5f, 0.25f, 0.5f], [0.5f], [0.25f, 0.25f]) != 0.5f) failures.Add("one confirming reading made a varying hit look fixed");
+			if (Play("relearned", [0.5f, 0.25f, 0.5f], [0.5f, 0.5f, 0.5f], [0.25f]) != 0.25f) failures.Add("a version that knows as much did not become the evidence");
+			if (failures.Count > 0)
+			{
+				Console.WriteLine("VERSIONS: " + string.Join("; ", failures));
+				return 1;
+			}
+
+			Console.WriteLine("versions ok: readings of several versions refute together, one confirming reading keeps the spread");
 			return 0;
 		}
 

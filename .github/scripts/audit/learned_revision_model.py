@@ -55,6 +55,13 @@ that intake: a party under four, "Record enemy AoE actions" off, or a hit that s
             clear after one landing. A single old reading tells no spread: two new readings, within a roll of each
             other, below it by more than a roll
 
+The third part runs over several version changes (rule 2, "Eintrag"): what the ending version's readings do to the
+evidence - the number and the spread of clean readings - the next version is measured against.
+  SUM       all versions added up (the hurdle of rule 5 grows with every hotfix)
+  LAST      the youngest version that confirmed the value, alone
+  KEEP      the code: the confirming version when it knows at least as much as the evidence, else the evidence, its
+            spread widened; both with the readings below the value kept as begun evidence for the next version
+
 Usage: python3 .github/scripts/audit/learned_revision_model.py [--self-test]
 """
 import random
@@ -289,6 +296,97 @@ def report_tankbuster():
             print(f"    {rule:6s} deaths {deaths:5.2f}   needless invulnerabilities {needless:5.2f}")
 
 
+class Evidence:
+    """A layer's clean readings: highest value, count, lowest and highest."""
+
+    def __init__(self, value=0.0, clean=0, low=0.0, high=0.0):
+        self.value, self.clean, self.low, self.high = value, clean, low, high
+
+    def joined(self, other):
+        if other is None or other.clean == 0:
+            return Evidence(self.value, self.clean, self.low, self.high)
+        low = min(self.low, other.low) if self.clean else other.low
+        return Evidence(max(self.value, other.value), self.clean + other.clean, low, max(self.high, other.high))
+
+
+def refutes(new, old):
+    """Rule 5 or 5b of these readings against the taken-over layer."""
+    return ((new.clean >= max(old.clean, SPREAD_READINGS)
+             and spread(new.low, new.high) * ROLL_RATIO >= spread(old.low, old.high) and new.value * ROLL_RATIO < old.value)
+            or clearly_lower(old.clean, old.low, old.high, new.clean, new.low, new.high))
+
+
+def next_version(rule, taken, begun, ended):
+    """The taken-over evidence and the evidence begun against it, once the running version ended."""
+    if taken is None:
+        taken, begun = begun, None
+    if taken is None:
+        return ended, None
+    joined = taken.joined(ended)
+    if rule == "SUM":
+        return joined, None
+    if ended.high * ROLL_RATIO < taken.value:
+        return (Evidence(joined.value, taken.clean, taken.low, taken.high), (begun or Evidence()).joined(ended))
+    if rule == "LAST" or ended.clean >= max(taken.clean, SPREAD_READINGS):
+        return Evidence(joined.value, ended.clean, ended.low, ended.high), None
+    joined.clean = max(taken.clean, ended.clean, min(joined.clean, SPREAD_READINGS))
+    return joined, None
+
+
+def run_versions(rule, phases, rng):
+    """Landings over all versions, wrong skips among them, and in the last phase landings the old value still protects."""
+    taken = begun = None
+    landings = wrong = late = 0
+    for index, (action, versions) in enumerate(phases):
+        for _ in range(versions):
+            current = None
+            for _ in range(rng.randint(1, LANDINGS_PER_VERSION)):
+                hit = action.hit(rng)
+                known = [layer.value for layer in (taken, begun, current) if layer is not None]
+                skips = current is not None and max(known) < THRESHOLD
+                wrong += skips and hit >= THRESHOLD
+                if index == len(phases) - 1:
+                    landings += 1
+                    late += not skips
+                current = (current or Evidence()).joined(Evidence(hit, 1, hit, hit))
+                if taken is not None and (refutes(current, taken)
+                                          or (begun is not None and refutes(begun.joined(current), taken))):
+                    taken = None
+            taken, begun = next_version(rule, taken, begun, current)
+    return landings, wrong, late
+
+
+LANDINGS_PER_VERSION = 4  # ASSUMPTION: one to four landings of an action between two hotfixes
+SHARED = [(8, 0.7), (6, 0.2), (4, 0.1)]  # ASSUMPTION, as the stacks above
+VERSION_RULES = ["SUM", "LAST", "KEEP"]
+VERSION_SCENARIOS = [
+    ("unchanged stack, 30 % when four share it", [(Action(0.15, stack=SHARED), 12)]),
+    ("unchanged fixed 24 %", [(Action(0.24), 12)]),
+    ("stack weakened from 60 to 20 %", [(Action(0.30, stack=SHARED), 4), (Action(0.10, stack=SHARED), 12)]),
+    ("fixed 30 to 18 %", [(Action(0.30), 4), (Action(0.18), 12)]),
+    ("fixed 20, raised to 30, weakened to 18 %", [(Action(0.20), 3), (Action(0.30), 3), (Action(0.18), 12)]),
+]
+
+
+def version_scenario(rule, phases, seed=5):
+    rng = random.Random(seed)
+    landings = wrong = late = 0
+    for _ in range(TRIALS // 5):
+        some, bad, kept = run_versions(rule, phases, rng)
+        landings, wrong, late = landings + some, wrong + bad, late + kept
+    return wrong / landings, late / landings
+
+
+def report_versions():
+    print(f"\nOver several versions of 1 to {LANDINGS_PER_VERSION} landings each (ASSUMPTION): wrong skips per landing of "
+          "the last phase, and landings of it that do not save yet.")
+    for name, phases in VERSION_SCENARIOS:
+        print(f"\n  {name}")
+        for rule in VERSION_RULES:
+            wrong, late = version_scenario(rule, phases)
+            print(f"    {rule:5s} wrong {wrong:6.2%}   not saving {late:6.1%}")
+
+
 def report():
     print("Wrong skips per cast after a version change (a saving decision skipped protection for a hit at or above "
           f"{THRESHOLD:.0%}), over {CASTS_AFTER} casts, {TRIALS} runs each; in brackets the mean cast from which a "
@@ -382,6 +480,21 @@ def self_test():
         if propx > (today if after.share >= before.share else fresh):
             raise AssertionError(f"lowering on a clear drop skipped protection more often than the accepted risk: {name}")
 
+    # Several versions: the sum never frees a weakened stack, the evidence does, and with less risk for an unchanged one than
+    # the youngest confirming version alone.
+    figures = {(name, rule): version_scenario(rule, phases) for name, phases in VERSION_SCENARIOS for rule in VERSION_RULES}
+    unchanged_stack, _, weakened_stack, weakened_fixed, raised_fixed = (name for name, _ in VERSION_SCENARIOS)
+    if not figures[unchanged_stack, "KEEP"][0] < figures[unchanged_stack, "LAST"][0]:
+        raise AssertionError("keeping the evidence was not safer than the youngest confirming version alone")
+    for name in (weakened_stack, raised_fixed):
+        if not figures[name, "KEEP"][1] < figures[name, "SUM"][1]:
+            raise AssertionError(f"the evidence held a weakened hit as long as the sum: {name}")
+    if figures[weakened_fixed, "KEEP"][1] > figures[weakened_fixed, "SUM"][1]:
+        raise AssertionError("the evidence held a weakened fixed hit longer than the sum")
+    alone = Evidence(0.5, 3, 0.25, 0.5)
+    if next_version("KEEP", alone, None, Evidence(0.5, 1, 0.5, 0.5))[0].low != 0.25:
+        raise AssertionError("one confirming reading made a varying hit look fixed")
+
     # Determinism: the same seed gives the same figure.
     if scenario("SYM", *stacked, seed=7) != scenario("SYM", *stacked, seed=7):
         raise AssertionError("the model is not deterministic")
@@ -390,7 +503,8 @@ def self_test():
           "caught as the riskier rule, the symmetric rule waits for the old evidence, today's rule never lowers, the "
           "proposal skips protection in no scenario more often than today and still lowers a weakened fixed hit, a "
           "clean reading removes the skips on readings out of sync, his rebuilt one-shot kills once under every rule and "
-          "never again, a clear drop ends needless invulnerabilities sooner within the same line of risk, and runs are "
+          "never again, a clear drop ends needless invulnerabilities sooner within the same line of risk, over several versions the kept evidence frees a weakened stack and risks less "
+          "than the youngest version alone, and runs are "
           "deterministic")
 
 
@@ -399,3 +513,4 @@ if __name__ == "__main__":
     if "--self-test" not in sys.argv:
         report()
         report_tankbuster()
+        report_versions()

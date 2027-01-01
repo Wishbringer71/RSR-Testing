@@ -699,7 +699,8 @@ internal partial class OtherConfiguration
 		}
 
 		// A version or method other than the running layer's: its readings join the taken-over layer. Not while the
-		// version cannot be read - the running layer may well belong to the version that runs.
+		// version cannot be read - the running layer may well belong to the version that runs. What a refutation left of the
+		// evidence begun before becomes the taken-over layer first; its readings are counted in the refuted one.
 		private bool Transition(RevisionEntry<TValue> entry, string? game)
 		{
 			if (game == null || entry.Current is not { } current || (current.Game == game && current.Method == method))
@@ -707,40 +708,75 @@ internal partial class OtherConfiguration
 				return false;
 			}
 
-			entry.Inherited = Combine(entry.Inherited, current, true);
+			if (entry.Inherited == null && entry.Begun is { } left)
+			{
+				left.Count = 0;
+				entry.Inherited = left;
+				entry.Begun = null;
+			}
+
+			var taken = entry.Inherited;
+			entry.Inherited = Combine(taken, current, true);
 			entry.Current = null;
+			if (taken != null)
+			{
+				KeepEvidence(entry, taken, current);
+			}
+
 			return true;
+		}
+
+		// What the next version is measured against (concept 13, rule 2): not the sum over all versions, which no weakened hit
+		// would ever reach. The ending version becomes the evidence when it met the value and knows at least as much; one that
+		// knows less only widens the spread; one that saw nothing near the value leaves its readings as begun evidence.
+		private void KeepEvidence(RevisionEntry<TValue> entry, RevisionLayer<TValue> taken, RevisionLayer<TValue> ended)
+		{
+			var joined = entry.Inherited!;
+			if (ended.Clean == 0)
+			{
+				return;
+			}
+
+			if (cleanFigure(taken.Value!) is { } was && ended.High * Roll < was)
+			{
+				(joined.Clean, joined.Low, joined.High) = (taken.Clean, taken.Low, taken.High);
+				entry.Begun = Combine(entry.Begun, ended, true);
+				return;
+			}
+
+			if (ended.Clean >= Math.Max(taken.Clean, SpreadReadings))
+			{
+				(joined.Low, joined.High) = (ended.Low, ended.High);
+			}
+
+			// Two single readings of two versions show a spread as well as two of one.
+			joined.Clean = Math.Max(Math.Max(taken.Clean, ended.Clean), Math.Min(taken.Clean + ended.Clean, SpreadReadings));
+			entry.Begun = null;
 		}
 
 		// Stage 3 (concept 13, rules 5 and 5b, the steady drop for old-file layers): the running layer of the running
 		// version refutes the taken-over one, which moves to the refuted place - kept, never read. Returns the trace line.
+		/// <summary>
+		/// Checks whether the running version's clean readings, alone or together with the evidence earlier versions
+		/// began, refute the taken-over layer by rule 5, rule 5b or the steady drop (concept 13). If so it moves that
+		/// layer to the refuted place - kept, never read - and returns the trace line; else null. The evidence begun
+		/// stays and is read with the running layer.
+		/// </summary>
 		private string? Refute(uint id, RevisionEntry<TValue> entry)
 		{
 			if (_game == null || entry.Current is not { } current || entry.Inherited is not { } taken
-				|| current.Game != _game || current.Method != method || current.Clean == 0
-				|| cleanFigure(current.Value!) is not { } now || cleanFigure(taken.Value!) is not { } was)
+				|| current.Game != _game || current.Method != method || current.Clean == 0)
 			{
 				return null;
 			}
 
-			string? rule = null;
-			if (taken.OldFile)
+			// On its own, or with what earlier versions began.
+			var against = current;
+			var rule = RuleAgainst(current, taken);
+			if (rule == null && entry.Begun is { } begun)
 			{
-				if (current.Clean >= SteadyReadings && Spread(current) <= Roll && current.High * Roll < was)
-				{
-					rule = "steady drop";
-				}
-			}
-			else if (current.Clean >= Math.Max(taken.Clean, SpreadReadings) && Spread(current) * Roll >= Spread(taken)
-				&& now * Roll < was)
-			{
-				rule = "rule 5";
-			}
-			else if (fixedFigure && (taken.Clean >= SpreadReadings
-				? Spread(taken) <= Roll && current.High * Roll < taken.Low
-				: current.Clean >= SpreadReadings && Spread(current) <= Roll && current.High * Roll < (taken.Clean > 0 ? taken.High : was)))
-			{
-				rule = "rule 5b";
+				against = Combine(begun, current, true);
+				rule = RuleAgainst(against, taken);
 			}
 
 			if (rule == null)
@@ -750,8 +786,36 @@ internal partial class OtherConfiguration
 
 			entry.Refuted = Combine(entry.Refuted, taken, true);
 			entry.Inherited = null;
-			return $"{noun} #{id}: taken-over {Text(taken.Value!)} refuted ({rule}) by {current.Clean} clean reading(s)"
-				+ $" {current.Low:0.###}-{current.High:0.###} in this game version - now {Text(current.Value!)}";
+			_ = TryShow(entry, out var shown);
+			return $"{noun} #{id}: taken-over {Text(taken.Value!)} refuted ({rule}) by {against.Clean} clean reading(s)"
+				+ $" {against.Low:0.###}-{against.High:0.###} in this game version"
+				+ (against == current ? string.Empty : " and those before it") + $" - now {Text(shown)}";
+		}
+
+		// The rule by which these readings refute the taken-over layer, null when none does.
+		private string? RuleAgainst(RevisionLayer<TValue> current, RevisionLayer<TValue> taken)
+		{
+			if (cleanFigure(current.Value!) is not { } now || cleanFigure(taken.Value!) is not { } was)
+			{
+				return null;
+			}
+
+			if (taken.OldFile)
+			{
+				return current.Clean >= SteadyReadings && Spread(current) <= Roll && current.High * Roll < was
+					? "steady drop" : null;
+			}
+
+			if (current.Clean >= Math.Max(taken.Clean, SpreadReadings) && Spread(current) * Roll >= Spread(taken)
+				&& now * Roll < was)
+			{
+				return "rule 5";
+			}
+
+			return fixedFigure && (taken.Clean >= SpreadReadings
+				? Spread(taken) <= Roll && current.High * Roll < taken.Low
+				: current.Clean >= SpreadReadings && Spread(current) <= Roll && current.High * Roll < (taken.Clean > 0 ? taken.High : was))
+				? "rule 5b" : null;
 		}
 
 		// Highest clean reading over the lowest; 1 with fewer than two.
@@ -873,7 +937,7 @@ internal partial class OtherConfiguration
 		/// <summary>
 		/// Merges the entries on disk into those of memory and returns the memory dictionary, changed in place. The
 		/// same history keeps the higher counts, different ones are added up; a taken-over layer this session refuted
-		/// joins the refuted place.
+		/// joins the refuted place; of two different pieces of begun evidence this session's stays.
 		/// </summary>
 		private Dictionary<uint, RevisionEntry<TValue>> Merge(Dictionary<uint, RevisionEntry<TValue>> mine,
 			Dictionary<uint, RevisionEntry<TValue>> onDisk)
@@ -924,6 +988,13 @@ internal partial class OtherConfiguration
 							// Different histories: counted together. One count too many in the taken-over layer only holds
 							// a lowering back (rule 5); one too few would loosen it.
 							: Combine(entry.Inherited, inherited, false);
+				}
+
+				if (theirs.Begun is { } begun)
+				{
+					// The evidence begun under the same versions, seen twice; of two different ones this session's.
+					entry.Begun = entry.Begun == null ? begun
+						: SameHistory(entry.Begun, begun) ? MergeSame(entry.Begun, begun) : entry.Begun;
 				}
 
 				if (theirs.Quarantined is { } set)
@@ -1002,18 +1073,29 @@ internal partial class OtherConfiguration
 		private static bool SameHistory(RevisionLayer<TValue> first, RevisionLayer<TValue> second)
 			=> first.Game == second.Game && first.Method == second.Method;
 
-		// What the readers see: the higher of the two layers. The set-aside value never.
+		// What the readers see: the highest of the two layers and the evidence begun, which stands alone after a refutation.
+		// The set-aside value never.
 		private bool TryShow(RevisionEntry<TValue> entry, out TValue value)
 		{
-			if (entry.Current is { } current && entry.Inherited is { } inherited)
-			{
-				value = higher(current.Value!, inherited.Value!);
-				return true;
-			}
+			var found = false;
+			value = default!;
+			Raise(entry.Current, ref value, ref found);
+			Raise(entry.Inherited, ref value, ref found);
+			Raise(entry.Begun, ref value, ref found);
+			return found;
+		}
 
-			var layer = entry.Current ?? entry.Inherited;
-			value = layer != null ? layer.Value! : default!;
-			return layer != null;
+		/// <summary>
+		/// Raises value to the layer's where there is one, by the store's rule for the higher of two, and notes that a
+		/// value was found.
+		/// </summary>
+		private void Raise(RevisionLayer<TValue>? layer, ref TValue value, ref bool found)
+		{
+			if (layer != null)
+			{
+				value = found ? higher(value, layer.Value!) : layer.Value!;
+				found = true;
+			}
 		}
 
 		// A layer without a value or with one no reader may take - a file edited by hand - is set aside, on both sides of
@@ -1068,6 +1150,17 @@ internal partial class OtherConfiguration
 					}
 
 					entry.Inherited = null;
+					setAside++;
+				}
+
+				if (entry.Begun is { } begun && (begun.Value is null || !valid(begun.Value)))
+				{
+					if (begun.Value is not null)
+					{
+						Quarantine(entry, begun.Value);
+					}
+
+					entry.Begun = null;
 					setAside++;
 				}
 			}

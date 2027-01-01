@@ -23,10 +23,10 @@
  },
  "area_series_model": {
   "functions": {
-   "Watcher.SeriesShare(AreaLanding, out float, out float)": "7b925b073711"
+   "Watcher.SeriesShare(AreaLanding, out float, out float)": "f216fc85b649"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code: ROUND, a targetable caster landing again after its own cast time opens a new series. The members counted as vulnerable or as tanks are carried beside it and do not enter the comparison."
+  "compared": "2027-01-01",
+  "found": "As in the code: ROUND, a targetable caster landing again after its own cast time opens a new series. The members that give no clean reading and the tanks are carried beside it and do not enter the comparison."
  },
  "bst_assign_model": {
   "functions": {
@@ -164,35 +164,35 @@
  },
  "learned_oldfile_model": {
   "functions": {
-   "OtherConfiguration.RevisedStore`1.Refute(uint, RevisionEntry<TValue>)": "9db6e0ed6801",
+   "OtherConfiguration.RevisedStore`1.Refute(uint, RevisionEntry<TValue>)": "7f8fd48044b8",
    "OtherConfiguration.RevisedStore`1.Spread(RevisionLayer<TValue>)": "6db936c63564",
    "OtherConfiguration.RevisedStore`1.Spread(RevisionLayer<TValue>, RevisionLayer<TValue>)": "6099ed704a2f"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code: STEADY for a value of the old file, three clean readings within one roll and all below it."
+  "compared": "2027-01-01",
+  "found": "As in the code: STEADY for a value of the old file, three clean readings within one roll and all below it, in this version alone or with what earlier versions began."
  },
  "learned_revision_model": {
   "functions": {
-   "OtherConfiguration.RevisedStore`1.Refute(uint, RevisionEntry<TValue>)": "9db6e0ed6801",
-   "OtherConfiguration.RevisedStore`1.Transition(RevisionEntry<TValue>, string?)": "73138410abb8",
+   "OtherConfiguration.RevisedStore`1.Refute(uint, RevisionEntry<TValue>)": "7f8fd48044b8",
+   "OtherConfiguration.RevisedStore`1.Transition(RevisionEntry<TValue>, string?)": "7db81717c194",
    "OtherConfiguration.RevisedStore`1.TryKnown(RevisionEntry<TValue>, out TValue)": "9158b49c3292",
    "OtherConfiguration.RevisedStore`1.Readings(RevisionEntry<TValue>)": "66edf021d2c8"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code: rule 5 and 5b for a value of an older game version."
+  "compared": "2027-01-01",
+  "found": "As in the code: rule 5 and 5b for a value of an older game version; the evidence across several versions as in KeepEvidence and Refute, the begun evidence moving up after a refutation as in Transition."
  },
  "learned_store_model": {
   "functions": {
    "OtherConfiguration.RevisedStore`1.Add(RevisionLayer<TValue>, TValue, bool)": "62b0bcc4fe57",
-   "OtherConfiguration.RevisedStore`1.Merge(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)": "bf9e08227850",
+   "OtherConfiguration.RevisedStore`1.Merge(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)": "c6daf73ecb39",
    "OtherConfiguration.RevisedStore`1.MergeSame(RevisionLayer<TValue>, RevisionLayer<TValue>)": "ed987a0061e7",
    "OtherConfiguration.RevisedStore`1.Combine(RevisionLayer<TValue>?, RevisionLayer<TValue>, bool)": "beb4ad0c43b5",
    "OtherConfiguration.RevisedStore`1.TakeOver(Dictionary<uint, RevisionEntry<TValue>>, uint, TValue)": "ce0ebbe001b6",
-   "OtherConfiguration.RevisedStore`1.Transition(RevisionEntry<TValue>, string?)": "73138410abb8",
+   "OtherConfiguration.RevisedStore`1.Transition(RevisionEntry<TValue>, string?)": "7db81717c194",
    "OtherConfiguration.RevisedStore`1.Broken(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)": "d389a1ffac29"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code: merge, take-over and the check before writing. The time in the status line does not enter."
+  "compared": "2027-01-01",
+  "found": "As in the code: merge, take-over and the check before writing, all over the number of readings; the evidence of clean readings is in learned_revision_model."
  },
  "machinist_balance_model": {
   "functions": {
