@@ -215,7 +215,7 @@ internal static partial class StateUpdater
 		}
 
 		if (DataCenter.InCombat && Service.Config.UseBmrTimeline
-			&& DataCenter.BMRNextRaidwideIn <= Service.Config.BMRRaidwideMitWindow
+			&& (DataCenter.BMRNextRaidwideIn <= Service.Config.BMRRaidwideMitWindow || FacingHold.ShieldBefore(DataCenter.BMRNextRaidwideIn))
 			&& DataCenter.PressReachesBeforeSnapshot(DataCenter.BMRNextRaidwideIn))
 		{
 			// "Skip mitigation for small area casts" promises that a learned area cast which leaves everybody

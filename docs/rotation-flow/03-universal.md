@@ -7270,8 +7270,10 @@ Omen, keine Blicke (A773).
     jedem Spielen kompiliert. Der Schlüssel ist der Blick selbst: beim Wirken seine Zeile, bei Markern die Marker-Art,
     bei Status die Status-Id (A809, „Lernen und gestufter Rückfall“), nicht je Gebietsbesuch (A789): Setzte jeder
     Gebietswechsel das zurück, kostete ein falsches Modell mit jeder neuen Runde desselben Dungeons erneut einen Tod.
-    *Ausnahme:* „widerlegt“ bleibt über den Neustart, bis sich die Spielversion oder die erzeugte Blickliste ändert, denn sonst kostete dasselbe falsche
-    Modell an jedem Spieltag erneut bis zu zwei Treffer. *Abwägung:* Ein einzelner Fehlschlag verfällt wie bisher; er kann an einer späten Drehung
+    *Ausnahme:* „widerlegt“ bleibt über den Neustart (`RefutedGazes`, je Aktion mit Spielversion und der Art, als die RSR sie las: wegsehen oder hinsehen), bis
+    sich eines von beiden ändert, denn sonst kostete dasselbe falsche Modell an jedem Spieltag erneut bis zu zwei Treffer. Eine neue erzeugte Blickliste löst
+    den Eintrag nur, wo sie diese Aktion anders einstuft; an den übrigen ändert sie nichts. Nur gewirkte Blicke kann ein Paket widerlegen, deshalb stehen nur sie
+    darin. Die Liste ist im Fenster der gelernten Werte zu sehen. *Abwägung:* Ein einzelner Fehlschlag verfällt wie bisher; er kann an einer späten Drehung
     liegen, und dauerhaft gespeichert nähme er dir den Schutz bei einem richtigen Modell. „Widerlegt“ beruht auf dem Paket selbst: Getroffen wurde, wer wegsah.
     Die Zeile „gaze: hit despite …“ steht im `DefenseTrace.log` und nennt die Folge.
   - *Messmittel für Richtung und Auge:* Zu jedem Paket eines Blicks schreibt RSR einmal, wie viele Spieler im Paket
@@ -7295,7 +7297,8 @@ Omen, keine Blicke (A773).
   vor dem Blick. Ab dann bis zu seinem Paket drückt es nichts mehr auf ihn und nichts auf ein Ziel, für das im Kegel
   keine sichere Richtung bleibt, und es dreht die Figur weg. Der Ausfall schrumpft so von zwei GCDs auf Vorlauf plus
   Sperre einer Aktion und die Zeit bis zum Paket. Der Heiler heilt weiter, denn Heilungen auf ein Mitglied drehen nicht; eine Bodenheilung und
-  Zermürben oder Stumpfsinn auf den Wirkenden warten bis zum Paket. Schutz für einen Treffer, der in diese Zeit fällt, geht deshalb vorher. Ein Ziel in
+  Zermürben oder Stumpfsinn auf den Wirkenden warten bis zum Paket. Schutz für einen Treffer, der in diese Zeit fällt, geht deshalb vorher: Das Fenster, in dem
+  RSR auf einen angekündigten Treffer antwortet, öffnet zwei GCDs und schließt einen GCD vor ihm und ist damit länger als Vorlauf, Sperre und Paketzeit zusammen. Ein Ziel in
   einer anderen Richtung bleibt wählbar. Ohne Messung im Gebiet hält RSR das ganze Wirken zurück; dann setzen Nahkämpfer
   ein bis zwei GCDs aus, wie es die Mechanik von Spielern verlangt.
 - *Mehrere Blicke zugleich* (sein Hinweis, 13.11.2026: auf dem zweiten Crucible-Brett
@@ -7450,8 +7453,9 @@ Omen, keine Blicke (A773).
       den Marker. *Grund:* Nach dem Marker gerechnet drehte RSR am 16.12.2026 erst 0,2 s vor dem Balkenende, und am 19.12.
       drehte BossModReborn (0,5 s vor 7,1 s) ebenso spät, während RSR noch zurückhielt. Beide Male stand er auf 1 LP,
       am 19.12. mit 60° Abstand. *Abstand beim Marker:* Die Grenze des Kegels liegt nach der Messung irgendwo bis 76°; ob sie wie bei
-      gewirkten Blicken bei 45° liegt, ist unbelegt. RSR dreht deshalb beim Marker in die breiteste Lücke oder mindestens 76° vom Auge weg, und nur
-      wo keine solche Richtung bleibt, gelten 45°. Das kostet nur etwas, wenn ein zweites Ziel in diesem Bereich stünde. *Bilanz:* Aktionen mit Richtung zum Auge ruhen
+      gewirkten Blicken bei 45° liegt, ist unbelegt. RSR rechnet deshalb beim Marker zum Wegsehen mit 76° beiderseits des Auges (`WidenMarkers`), und nur
+      wo dann keine Richtung sicher bleibt, mit 45°. Es dreht also auch, wer 60° danebensteht. Das kostet etwas, wenn ein zweites Ziel in diesem Bereich steht, und
+      einen Zauber auf das Auge, der in den Blick hinein liefe: Ihn beginnt RSR nicht. *Bilanz:* Aktionen mit Richtung zum Auge ruhen
       0,2 s früher, bei den wenigen Markern eines Kampfs; dafür kommt die Drehung beim Server an. *Falsifikation:* „Der Kegel ist
       weiter als 45°“ – nicht widerlegt: Bei gewirkten Blicken zeigen 117 Ziele die Grenze bei 45°, und
       seine Richtung wechselte erst 0,1 bis 0,2 s vor dem Balken; beides sagt über die übrigen Getroffenen zwischen 45° und 60° nichts. Daher der
@@ -7787,8 +7791,15 @@ Alle Jobs (A1007).
   zu ihrer Wirkung (Restsperre oder Rest-GCD, `GazeWatch.StartsIn`) plus ihre Wirkzeit plus ihre Sperre (der Server hält
   die Richtung einer Aktion so lange, A809) plus der gemessene Vorlauf (größte Verzögerung bis zur Antwort im Gebiet
   plus ein Bild, wie bei Blicken). Ist noch kein Vorlauf gemessen, hält der ganze Befehl, wie bei Blicken ohne Messung.
-  *Für Schutz am Gegner, Bodenheilung, Herausforderung und Unterbrechung* entfällt, was nur dem Ausrichten von Hand dient: Sie warten ab Vorlauf plus
-  Sperre vor dem Ablauf bis zum Ende des Marschs, Angriffe zusätzlich den einen GCD davor.
+  *Für Schutz am Gegner, Bodenheilung, Herausforderung und Unterbrechung* (alles, dessen Text keinen Schaden nennt, das auf Mitglieder zielt oder den Schaden des
+  Gegners senkt; `FacingHold.Protects`) entfällt, was nur dem Ausrichten von Hand dient: Sie warten ab Vorlauf plus
+  Sperre vor dem Ablauf bis zum Ende des Marschs, Angriffe zusätzlich den einen GCD davor. *Preis:* Wer von Hand steht, hat nach einer solchen Aktion nur Vorlauf
+  und Sperre, um sich zurückzudrehen. Deshalb geht der Schutz, wo er kann, vor diesem GCD.
+  *Schutz vorher* (`FacingHold.ShieldBefore`): Marsch und Sperre dauern zusammen 3 bis 4 s, das Fenster für einen angekündigten Flächentreffer nur einen GCD; es kann
+  ganz in das Halten fallen. Läuft der Befehl ab, bevor der Treffer landet, öffnet die Flächenabwehr deshalb schon im letzten GCD vor dem Halten, wenn die Minderung
+  bei der Landung noch steht (Dauer von Reflexion auf der Stufe des Spielers), und kein Schadensdruck schiebt sie in das Halten hinein. Das gilt für
+  ein erkanntes Wirken und für BossModReborns Vorhersage. *Gegenthese:* „Früher gesetzt deckt sie den nächsten Treffer nicht mehr.“ Sie liegt höchstens wenige Sekunden früher,
+  und ohne das Vorziehen deckte sie diesen gar nicht.
   Während Forced March hält jede solche Aktion bis zu dessen Ende, weil unbelegt ist, ob eine Drehung im Marsch ihn
   umlenkt. Laudas Unseen Force hält wie ein Marschbefehl.
 - *Wechselwirkungen:*

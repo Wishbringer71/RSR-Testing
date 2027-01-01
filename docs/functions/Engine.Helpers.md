@@ -1116,9 +1116,13 @@ Concept 03, "Blickrichtung halten vor einem Zwangsmarsch" (A1007): a march order
 |---|---|---|
 | AnswersFor(uint) | Whether the hold answers for a built-in row of "No-casting debuffs": its end reads the facing alone, so only what turns the player waits, not every press (A1413). | 1× bestätigt |
 | AreaChanged() | = \_held.Clear() | abgeleitet |
+| BeginsIn() | Seconds until an ability that protects and turns the player stops going out for a march order or throw: its lock and the measured lead before the earliest one runs out. float.MaxValue without one, and once that moment is past. | beschrieben |
 | Carries(IBattleChara, uint) | True when the player still has the status, whatever time is left. | beschrieben |
-| Holds(float, float, float) | Whether an action that faces its target, pressed now, would still set the facing a forced march reads: it goes off in startsIn seconds, casts for castTime and the server keeps its facing for keeps seconds after (its lock, A809), and such a … | 1× bestätigt |
+| FindBeginsIn() | Finds what BeginsIn answers, once per frame. | beschrieben |
+| Holds(float, float, float, bool) | Whether an action that faces its target, pressed now, would still set the facing a forced march reads: it goes off in startsIn seconds, casts for castTime and the server keeps its facing for keeps seconds after (its lock, A809), and such a … | beschrieben |
 | Pending() | Whether any status on the player binds its facing: the positional move, which turns him by walking, gives way. | 1× bestätigt |
+| Protects(IBaseAction) | Whether an action is for protection, not for damage: it goes to a member or the ground for him, states no damage - Reprisal, Provoke, an interrupt, a stun -, or weakens what the enemy deals. | beschrieben |
+| ShieldBefore(float) | Whether the party's mitigation against a hit landing in hitIn seconds has to go now because the hold before a march and the march itself lie between: the last GCD before the hold, a hit after its start, and a Reprisal laid now still … | beschrieben |
 | TimeToTurnBack() | Every action that turns the player undoes the facing he took by hand, and he cannot tell which one is the last: one GCD lies between it and the end. BossMod's AI turns him in the next frame and needs none (A1413). | 1× bestätigt |
 | Update() | Every frame: notes the facing when a facing-bound status starts holding and, when it ends, how far the facing moved meanwhile - the measure of whether the hold kept it (code.md, "Entscheidung zur Laufzeit"). | 1× bestätigt |
 

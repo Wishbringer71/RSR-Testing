@@ -32,6 +32,12 @@ internal sealed partial class OtherConfiguration
 	public static HashSet<uint> HostileCastingKnockback = [];
 
 	/// <summary>
+	/// The gaze casts, by action, RSR leaves to the player because their packet hit who looked the safe way. Learned in play,
+	/// never downloaded; read through <see cref="IsGazeRefuted"/>.
+	/// </summary>
+	internal static Dictionary<uint, RefutedGaze> RefutedGazes = [];
+
+	/// <summary>
 	/// Tankbuster marker paths the fight has shown not to be followed by a hit on the marked member (concept 09,
 	/// "Tankbuster-Marker: Erkennung und Negativliste"). Learned in play, never downloaded; a later hit after the same
 	/// marker takes the path out again. Paths are kept in lower case.
@@ -1111,6 +1117,7 @@ internal sealed partial class OtherConfiguration
 		new SetList(nameof(HostileCastingKnockback), ActionLists.HostileCastingKnockback, () => HostileCastingKnockback, v => HostileCastingKnockback = v),
 		// Learned in play, like the damage tables: no built-in list.
 		new LocalFile<HashSet<string>>(nameof(TankbusterMarkerWithoutHit), () => TankbusterMarkerWithoutHit, v => TankbusterMarkerWithoutHit = v),
+		new LocalFile<Dictionary<uint, RefutedGaze>>(nameof(RefutedGazes), () => RefutedGazes, v => RefutedGazes = v),
 		new LocalFile<Dictionary<string, string>>(nameof(TankbusterMarkerWithoutHitGame), () => TankbusterMarkerWithoutHitGame,
 			v => TankbusterMarkerWithoutHitGame = v),
 		new LocalFile<Dictionary<string, TankbusterMarkerHit>>(nameof(TankbusterMarkerHits), () => TankbusterMarkerHits, v => TankbusterMarkerHits = v),

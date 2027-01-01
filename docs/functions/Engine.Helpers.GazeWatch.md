@@ -10,7 +10,7 @@ Ein Typ aus Engine.Helpers.
 
 Gazes that reach the player, whether an action would look into one, and turning away before one lands (concept 03, "Nicht in einen Blick drehen", "Zeitraum und Wegdrehen" and "Umkehrung und Auge zur Laufzeit", A770, A772, A774, A776). An action that needs to face its target turns the player towards it when pressed, and the player keeps that heading; a gaze hits whoever looks at its eye as it lands, an inverted gaze whoever looks away. Every gaze is an eye with a place, a sense and the seconds left, from five sources: casts: the sheet's gaze mark, BossModReborn's lists (GazeActions) and the names of either, the eye at the cast's location as BossModReborn places it, else at the caster; statuses on the player whose text names the enemy to look at or away from (Nymeia's Arcane Attraction); "look" and "no look" markers on the player (the Windurst alliance raid's last boss), the eye at the largest enemies casting; a party member whose status makes them the eye when it expires (Glassy-eyed); the directions BossModReborn forbids and RSR does not know itself (GazeWatch.Directions): kept clear of, never turned for alone and never learned from. It works without BossModReborn running. (beschrieben)
 
-[GazeWatch.Directions.cs](../../RotationSolver/Engine/Helpers/GazeWatch.Directions.cs) · [GazeWatch.cs](../../RotationSolver/Engine/Helpers/GazeWatch.cs)
+[GazeWatch.Directions.cs](../../RotationSolver/Engine/Helpers/GazeWatch.Directions.cs) · [GazeWatch.Markers.cs](../../RotationSolver/Engine/Helpers/GazeWatch.Markers.cs) · [GazeWatch.cs](../../RotationSolver/Engine/Helpers/GazeWatch.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -50,7 +50,7 @@ Gazes that reach the player, whether an action would look into one, and turning 
 | Landed(ActionEffectSet, ulong, uint) | A786: a cast gaze's own packet ends its wait, and RSR writes who it hit and whether they faced the eye as RSR places it - a hit on someone who faced away says the sense or the eye is wrong, before it costs the player. | 1× bestätigt |
 | LandsIn() | Seconds until the next gaze on the player lands; float.MaxValue without one (concept 03, A1396). A direction only BossModReborn knows is left out: the callers ask for BossModReborn's own walking, which minds it. | beschrieben |
 | Lead() | The lead before a gaze lands from which RSR holds actions turning into it and turns the player away: the longest delay to the server's answer measured in this zone plus a frame. | 1× bestätigt |
-| Learn(Pending, string, bool) | The one rule of learning (A809, concept 03, "Lernen und gestufter Rückfall"), per gaze for the build: nothing learned yet - RSR only holds for it, or leaves it where the packet refutes RSR's eye and sense; only holding - a second hit after … | 1× bestätigt |
+| Learn(Pending, string, bool) | The one rule of learning (A809, concept 03, "Lernen und gestufter Rückfall"), per gaze for the build: nothing learned yet - RSR only holds for it, or leaves it where the packet refutes RSR's eye and sense, which for a cast is also kept … | beschrieben |
 | LearnKey(Gazer) | What a failure is learned under: the gaze itself - a cast's row, a marker's kind, a status's id. | 1× bestätigt |
 | LearnKey(Origin, uint) | = (ulong)(uint)HashCode.Combine(from, id) | abgeleitet |
 | Live(ulong) | The figure behind an id held past its frame, from the object table; null once it is gone (A827, concept 03, "Dritte Invariante"). | 1× bestätigt |
@@ -59,7 +59,7 @@ Gazes that reach the player, whether an action would look into one, and turning 
 | LookMarker() | A head marker's effect: vfx/lockon/eff/\<name\>.avfx; "\_no\_lk\_" is the marker to look away, "\_lk\_" to look at, and "\_\<n\>s\_" its seconds (Lockon 680 and 681, the only two the sheet names so). | 1× bestätigt |
 | MeasuredLead() | The longest delay to the server's answer measured in this zone plus the time between two updates; infinite without a measure. Also the lead of the facing hold before a forced march (A1007). | 1× bestätigt |
 | MemberEyeText() | Matches the text of a status that makes its bearer send out a petrifying attack in all directions, so the bearer is an eye. | beschrieben |
-| MissesWhoLooksAway(uint) | Checks whether a cast of this action misses whoever looks away: one read as a normal gaze, unless RSR leaves that gaze alone in this session - a packet refuted the reading, or it hit a second time while RSR only held actions. | beschrieben |
+| MissesWhoLooksAway(uint) | Checks whether a cast of this action misses whoever looks away: one read as a normal gaze, unless RSR leaves that gaze alone - a packet refuted the reading in this game version, or it hit a second time in this session while RSR only held … | beschrieben |
 | NearestNamed(IBattleChara, string) | Finds the living enemy-side figure with this English name, ignoring case, that is nearest to the player; null when none is there. | beschrieben |
 | NoteLandingDelay(ulong, uint) | A786: the seconds from a cast's bar end to its packet, the longest in this zone. | beschrieben |
 | NoteVfx(VfxNewData) | A visual effect created on a figure (Service.ActorVfxCreateDetour): a "look" or "no look" marker on the player is remembered here, so no frame walks the effect queue (A789). | 1× bestätigt |
@@ -87,3 +87,4 @@ Gazes that reach the player, whether an action would look into one, and turning 
 | Unsafe(float, IBattleChara, Gazer, bool) | Whether facing \<rotation\> looks into \<gazer\>: within its half width of the eye for a gaze, outside it for an inverted one. | beschrieben |
 | Watch(Gazer) | A809: a gaze RSR acted on waits for its judgement, whatever its origin and whether it is trusted or only holds - once while it is pending, so a status that comes again in the fight is watched again. | beschrieben |
 | Watch(List\<Gazer\>, float) | A783 (concept 03, "Lernen und gestufter Rückfall"): every gaze within the reach when RSR turned, chose a facing or refused an action. | 1× bestätigt |
+| WidenMarkers(IBattleChara, float) | Widens the gaze of every marker to look away from to what is known to be safe, as long as a safe direction is left then; otherwise they keep the width of a cast gaze. A marker to look at keeps its width: within it nobody was hit. | beschrieben |

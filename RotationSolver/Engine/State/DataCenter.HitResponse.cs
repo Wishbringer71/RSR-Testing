@@ -88,8 +88,9 @@ internal static partial class DataCenter
 	internal static float SingleDefenseOpenFor => _singleDefenseOpenFor.Value;
 
 	/// <summary>
-	/// Returns the seconds until the open area defence closes for the earliest announced hit; 0 when that time is
-	/// unknown, for a marker or a command, and float.MaxValue while the defence is not open.
+	/// Returns the seconds until the open area defence closes for the earliest announced hit, or until a forced march
+	/// holds back what protects by turning the player, whichever is sooner; 0 when that time is unknown, for a marker
+	/// or a command, and float.MaxValue while the defence is not open.
 	/// </summary>
 	private static float FindAreaDefenseOpenFor()
 	{
@@ -105,7 +106,7 @@ internal static partial class DataCenter
 		}
 
 		var predicted = Service.Config.UseBmrTimeline && BMRNextRaidwideIn > 0f
-			&& BMRNextRaidwideIn <= Service.Config.BMRRaidwideMitWindow;
+			&& (BMRNextRaidwideIn <= Service.Config.BMRRaidwideMitWindow || FacingHold.ShieldBefore(BMRNextRaidwideIn));
 		var open = predicted ? PressDeadline(BMRNextRaidwideIn) : float.MaxValue;
 		var casters = AreaCasters;
 		for (var i = 0; casters != null && i < casters.Count; i++)
@@ -117,7 +118,8 @@ internal static partial class DataCenter
 			}
 		}
 
-		return open == float.MaxValue ? 0f : open;
+		// What protects by turning the player has to go before a forced march holds it back.
+		return open == float.MaxValue ? 0f : Math.Min(open, FacingHold.BeginsIn());
 	}
 
 	/// <summary>

@@ -6388,6 +6388,16 @@
    "status": "exception",
    "loop": "A1734",
    "reason": "Row of DynamicEventType, which the game gives no name, only icons. Of the sheet's 66 encounters it stands on five: Castrum Lacus Litore, the Dalriada and the three Forked Towers (xivapi v2, 01.01.2027)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/GazeWatch.Markers.cs",
+   "code": "private const float MarkerHalfAngleDegrees = 76f;",
+   "values": [
+    "76"
+   ],
+   "status": "exception",
+   "loop": "A1737",
+   "reason": "Half width of the facings to avoid for a 'No Look' head marker. The game data names no angle; measured on six evenings of December 2026: 22 of 23 members hit looked within 60 degrees of the eye, 39 of 40 spared at least 76 degrees beside it. Used only while a safe direction is left, otherwise the 45 degrees of a cast gaze."
   }
  ]
 }

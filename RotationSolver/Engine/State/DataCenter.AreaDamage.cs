@@ -542,7 +542,8 @@ internal static partial class DataCenter
 	/// <summary>
 	/// The window in which a listed area cast is answered (concept 13, "Ein kurzer Cast bekommt ein Fenster von einem GCD"):
 	/// the one of <see cref="IsHostileCastingBase"/>, and for a cast under two GCDs, whose window there is shorter than a GCD
-	/// or none, the first GCD of the cast while a press still arrives before it lands.
+	/// or none, the first GCD of the cast while a press still arrives before it lands. Earlier, where a forced march would
+	/// keep the protection on the enemy back in that window (<see cref="FacingHold.ShieldBefore"/>).
 	/// </summary>
 	private static bool IsAreaCastInWindow(IBattleChara h, Func<Action, bool> check)
 	{
@@ -551,8 +552,13 @@ internal static partial class DataCenter
 			return true;
 		}
 
-		return IsShortCast(h) && !h.IsCastInterruptible && IsAreaCastEnemy(h) && ShortCastWindowLeft(h) > 0f
-			&& PressReachesBeforeSnapshot(h.TotalCastTime - h.CurrentCastTime)
+		if (h == null || h.GameObjectId == 0 || !h.HasNativeState() || !h.IsCasting || h.IsCastInterruptible || !IsAreaCastEnemy(h))
+		{
+			return false;
+		}
+
+		var left = h.TotalCastTime - h.CurrentCastTime;
+		return ((IsShortCast(h) && ShortCastWindowLeft(h) > 0f && PressReachesBeforeSnapshot(left)) || FacingHold.ShieldBefore(left))
 			&& TryGetCastAction(h, out var action) && check(action);
 	}
 

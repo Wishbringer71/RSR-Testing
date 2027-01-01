@@ -186,6 +186,7 @@ public partial class MainWindow
 			DotTab(game),
 			PenaltyTab(game),
 			MarkerTab(game),
+			RefutedGazeTab(),
 		];
 	}
 
@@ -900,6 +901,23 @@ public partial class MainWindow
 
 		Sort(rows);
 		return new LearnedTab(Loc.Text("Tankbuster markers"), [Loc.Text("Area and marker"), Loc.Text("Lock"), Loc.Text("Hit after it")], rows);
+	}
+
+	/// <summary>
+	/// Builds the tab of the gazes whose own packet refuted how RSR reads them: per action whether RSR leaves it to the
+	/// player in this game version, or turns for it again after an update.
+	/// </summary>
+	private static LearnedTab RefutedGazeTab()
+	{
+		var rows = new List<string[]>();
+		foreach (var (id, refuted) in OtherConfiguration.RefutedGazes)
+		{
+			rows.Add([ActionLabel(id), .. SourceCells(id), OtherConfiguration.IsGazeRefuted(id, refuted.Inverted)
+				? Loc.Text("refuted: RSR leaves it to you") : Loc.Text("from an earlier version: RSR turns for it again")]);
+		}
+
+		Sort(rows);
+		return new LearnedTab(Loc.Text("Gazes left to you"), [Loc.Text("Action"), .. SourceColumns, Loc.Text("State")], rows);
 	}
 
 	private static void Sort(List<string[]> rows) => rows.Sort((a, b) => string.CompareOrdinal(a[0], b[0]));

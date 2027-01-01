@@ -21,7 +21,7 @@
 {"k":"MainWindow.BuildDiagnosticInfo(out bool)","c":"e6498cff60b3","x":"Builds the diagnostic text: system, versions, settings, job, last action tracer frame and enabled conflicting plugins. Reports whether one of them can cause crashes and, once per name, raises a warning for combo plugins.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.BuildDutySpecificHeaderGroup()","c":"52f4bdf9d5bf","x":"Creates the sections of the Duty page, one per kind of content, each drawing the settings of its filter.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.BuildHeaderGroup(Dictionary<Func<string>, Action>, (UiString Title, FontAwesomeIcon Icon)[])","c":"e35d1c32e35b","x":"Creates a section group from the headers and registers an icon for each listed title, looked up in the current language.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MainWindow.BuildLearnedTabs()","c":"3310d69b0b84","t":"a414e0ea5e69","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"MainWindow.BuildLearnedTabs()","c":"ec203c2c314b","t":"a414e0ea5e69","w":"session-1737","s":"2027-01-01T02:58Z","v":[]}
 {"k":"MainWindow.BuildNavigableTabs()","c":"e390c8de6855","x":"Returns the tabs of the navigation in enum order, without those marked TabSkip.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.CenterInSidebar(float, float)","c":"2859690ee37a","s":"2026-12-31T18:00Z"}
 {"k":"MainWindow.CheckErrors()","c":"f90fdada4fb0","x":"True while there is something to warn about: undismissed system warnings, unless hidden by setting, a Dalamud staging build, or a crafter or gatherer job. The list of crashing plugins it also checks is never filled.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -172,6 +172,7 @@
 {"k":"MainWindow.RankRuns(int, int)","c":"3e5999a71601","s":"2026-12-31T18:00Z"}
 {"k":"MainWindow.RefreshAutoDutyPluginCache()","c":"11733aed1a01","x":"Refreshes which plugins are installed and loaded and which AutoDuty plugin repositories are registered, at most once per second.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.RefreshPages(bool)","c":"a169629abe8d","x":"Rebuilds the window's pages when the language or the label of the job or duty page changed; with live off, the general labels are used. The About and Rotation pages exist but stay out of the navigation.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"MainWindow.RefutedGazeTab()","c":"ffea3894f240","t":"f16e0e61fff2","w":"session-1737","s":"2027-01-01T02:56Z","v":[]}
 {"k":"MainWindow.ResetListTooltip","c":"1b2bb7c97547","s":"2026-12-31T18:00Z"}
 {"k":"MainWindow.ResolveRotationConfigControlSize(IRotationConfig)","c":"e47980b0e67c","x":"Returns the pixel size to reserve for an option's control, by its kind: switch, button row, combo box, text field or slider. Button rows and combo boxes are capped at the row's maximum control width.","w":"writer-10-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MainWindow.RevisionState`1(RevisionEntry<T>?, bool, string?, Func<T, string>)","c":"e99adcc5f53b","t":"e7ee939722d1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}

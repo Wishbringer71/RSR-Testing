@@ -95,6 +95,7 @@
 {"k":"OtherConfiguration.GetFilePath(string)","c":"1f6adebcc7f4","s":"2026-12-31T18:00Z"}
 {"k":"OtherConfiguration.HitSeriesShareConfirmed(uint)","c":"33800a3aca8d","t":"dfa81b122b5d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.InitAsync(CancellationToken)","c":"58c98e51a874","x":"Loads every stored list and learned table in parallel on pool threads and creates the folder for the list changes; ends when all are loaded.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OtherConfiguration.IsGazeRefuted(uint, bool)","c":"549ddf4b51bf","t":"9d2e3ed78051","w":"session-1737","s":"2027-01-01T02:56Z","v":[]}
 {"k":"OtherConfiguration.IsLearnedAction(uint)","c":"c154c171d45f","t":"fbb7b945db4a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.IsListEnvelope(string)","c":"c099d9de8720","x":"True when the text is a JSON object with exactly an integer Version and a Data field, the wrapped list format. Throws when the text is no JSON.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.IsValidAreaShare(float)","c":"95e3eb54fe01","t":"b942e53f4e52","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
@@ -133,6 +134,7 @@
 {"k":"OtherConfiguration.MeasureHitSeries(uint, int, int, float, bool, bool)","c":"05a5f494354e","t":"6df9a69c74bd","w":"session-1724","s":"2027-01-01T01:13Z","v":[]}
 {"k":"OtherConfiguration.MeasureMarkerHit(string, uint, float, out string?)","c":"1c538cf60c93","t":"ae099c4a3d1b","w":"session-1726","s":"2027-01-01T01:41Z","v":[]}
 {"k":"OtherConfiguration.MeasureTankbuster(uint, TankbusterReading, bool)","c":"e41b75f5c187","t":"3861e6eb4135","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.NoteGazeRefuted(uint, bool)","c":"65051cc2fd1a","t":"c0a850ded2b6","w":"session-1737","s":"2027-01-01T02:56Z","v":[]}
 {"k":"OtherConfiguration.NoteSpread(TankbusterMarkerHit, float, string?)","c":"c609bbf1a4ee","t":"3319d52c706a","w":"session-1726","s":"2027-01-01T01:38Z","v":[]}
 {"k":"OtherConfiguration.OrderList","c":"8cb9bbbcaefa","x":"Stores a job priority order. The file holds the whole order once the player changed it, and an empty list while it equals the built-in one.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.OrderList.Apply(List<Job>, List<Job>)","c":"a576b4965d31","x":"Returns the stored order cut to the jobs the built-in order knows, without duplicates, and puts the missing built-in jobs at the end.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -250,6 +252,7 @@
 {"k":"OtherConfiguration.WasLoaded(string)","c":"f60992fad80c","x":"True when the store finished loading in this session; otherwise logs that it will not be saved and returns false.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.WriteFile(string, string, bool)","c":"41fc09085b8c","x":"Writes a file with one writer at a time per path, retrying refused attempts with a pause, so only for pool threads. Returns whether the file holds the text; on request it also keeps the previous state and a second copy beside it.","w":"writer-02-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OtherConfiguration.WriteList(string, string)","c":"5fe6afd1cf0b","t":"8658deabe4f4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"RefutedGaze","c":"f8f1f6ed193f","t":"fa5c147ff8a5","w":"session-1737","s":"2027-01-01T02:56Z","v":[]}
 {"k":"RevisionEntry`1","c":"f6e240488a97","t":"3abbf3e4689b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RevisionEntry`1.Copy()","c":"fb6fcf4b4218","t":"3f99790a3cb4","w":"session-1725","s":"2027-01-01T01:22Z","v":[]}
 {"k":"RevisionFile`1","c":"b031659b1633","t":"e63ad06d14f9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}

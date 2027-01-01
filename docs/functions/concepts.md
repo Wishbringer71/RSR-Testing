@@ -420,6 +420,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [RaiseProtection.FirstDodgeableWithin(float)](Engine.Helpers.md#raiseprotection)
 - [ReadableText](UI.md#readabletext)
 - [RecommendationWindow](UI.Windows.md#recommendationwindow)
+- [RefutedGaze](Configuration.md#refutedgaze)
 - [RotationConfigBase.OwnChoiceKey()](Configuration.RotationConfig.md#rotationconfigbase)
 - [RotationConfigBase.TryParseEnum(string, Type, out object?)](Configuration.RotationConfig.md#rotationconfigbase)
 - [RotationConfigCombo.ShownValue](Configuration.RotationConfig.md#rotationconfigcombo)

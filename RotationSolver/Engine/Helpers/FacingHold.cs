@@ -26,16 +26,18 @@ internal static class FacingHold
 	/// Whether an action that faces its target, pressed now, would still set the facing a forced march reads: it goes off
 	/// in <paramref name="startsIn"/> seconds, casts for <paramref name="castTime"/> and the server keeps its facing for
 	/// <paramref name="keeps"/> seconds after (its lock, A809), and such a status runs out within that plus the measured
-	/// lead and the time to turn back (<see cref="TimeToTurnBack"/>) - or the player marches now.
+	/// lead and, for an attack, the time to turn back (<see cref="TimeToTurnBack"/>) - or the player marches now. What
+	/// <paramref name="protects"/> (<see cref="Protects"/>) does not wait for that time: it may be needed before the march ends.
 	/// </summary>
-	internal static bool Holds(float castTime, float startsIn, float keeps)
+	internal static bool Holds(float castTime, float startsIn, float keeps, bool protects)
 	{
 		if (!Service.Config.KeepFacingBeforeForcedMarch || !DataCenter.InCombat || Player.Object is not { } player)
 		{
 			return false;
 		}
 
-		var reach = Math.Max(0f, startsIn) + Math.Max(0f, castTime) + Math.Max(0f, keeps) + GazeWatch.MeasuredLead() + TimeToTurnBack();
+		var reach = Math.Max(0f, startsIn) + Math.Max(0f, castTime) + Math.Max(0f, keeps) + GazeWatch.MeasuredLead()
+			+ (protects ? 0f : TimeToTurnBack());
 		foreach (ref readonly var status in player.GetStatuses())
 		{
 			if (status.StatusId == 0)
@@ -51,6 +53,54 @@ internal static class FacingHold
 		}
 
 		return false;
+	}
+
+	/// <summary>
+	/// Whether an action is for protection, not for damage: it goes to a member or the ground for him, states no damage - Reprisal,
+	/// Provoke, an interrupt, a stun -, or weakens what the enemy deals.
+	/// </summary>
+	internal static bool Protects(IBaseAction action)
+		=> action.Setting.IsFriendly || !ActionTooltip.StatesDamage(action.ID)
+			|| DefensiveValues.For(action.ID) is { EnemyPhysical: > 0f } or { EnemyMagical: > 0f };
+
+	private static readonly FrameCached<float> _beginsIn = new(FindBeginsIn);
+
+	/// <summary>
+	/// Seconds until an ability that protects and turns the player stops going out for a march order or throw: its lock and
+	/// the measured lead before the earliest one runs out. <see cref="float.MaxValue"/> without one, and once that moment is past.
+	/// </summary>
+	internal static float BeginsIn() => _beginsIn.Value;
+
+	/// <summary>Finds what <see cref="BeginsIn"/> answers, once per frame.</summary>
+	private static float FindBeginsIn()
+	{
+		if (!Service.Config.KeepFacingBeforeForcedMarch || !DataCenter.InCombat || Player.Object is not { } player)
+		{
+			return float.MaxValue;
+		}
+
+		var begins = float.MaxValue;
+		foreach (ref readonly var status in player.GetStatuses())
+		{
+			if (status.StatusId != 0 && StatusHelper.FacingBoundOf(status.StatusId) == FacingBound.Order)
+			{
+				begins = Math.Min(begins, StatusCountdown.Left(in status) - ActionHelper.AbilityClipWindow - GazeWatch.MeasuredLead());
+			}
+		}
+
+		return begins > 0f ? begins : float.MaxValue;
+	}
+
+	/// <summary>
+	/// Whether the party's mitigation against a hit landing in <paramref name="hitIn"/> seconds has to go now because the hold
+	/// before a march and the march itself lie between: the last GCD before the hold, a hit after its start, and a
+	/// Reprisal laid now still standing then (Addle and Feint last as long).
+	/// </summary>
+	internal static bool ShieldBefore(float hitIn)
+	{
+		var begins = BeginsIn();
+		return begins <= DataCenter.DefaultGCDTotal && hitIn > begins
+			&& hitIn <= DefensiveValues.DurationOf((uint)ActionID.ReprisalPvE);
 	}
 
 	// Every action that turns the player undoes the facing he took by hand, and he cannot tell which one is the last: one GCD

@@ -1318,7 +1318,8 @@ off.
   King Ahriman among them). RSR keeps fighting until the measured server delay plus a frame before the gaze lands,
   then turns you to the middle of the widest safe stretch through the game's own facing call, as BossModReborn does.
   For a "look" or "no look" marker the turn follows the cast bar of the enemy behind it, about 0.2 s earlier than the
-  marker's own time, so it reaches the server before the gaze falls. Setting `Turn away from gaze attacks`, **on by
+  marker's own time, so it reaches the server before the gaze falls, and for "no look" it keeps 76 degrees from the enemy
+  where it can, because members 60 degrees beside it were still hit. Setting `Turn away from gaze attacks`, **on by
   default**; without a measured delay or with it off, actions that would turn you into the eye wait for the whole cast
   instead.
 - **Where the eye is and which way is safe come from the game.** The eye sits at the cast's place for ground-targeted
@@ -1336,7 +1337,8 @@ off.
 - **RSR learns in the fight whether turning helped.** Each gaze is judged by its own effect packet. A harmful status
   on you after RSR turned is a failure: from then on that gaze only holds actions back; after a second failure RSR
   leaves it alone, per cast row and until RSR is loaded again. Where other members hit by the packet faced the safe way
-  and none faced the eye as RSR placed it, the model counts as refuted and RSR leaves the gaze at once.
+  and none faced the eye as RSR placed it, the model counts as refuted and RSR leaves the gaze at once, for this game version and over a restart; the learned
+  tables list it under "Gazes left to you".
   `DefenseTrace.log` writes "gaze: avoided" and "gaze: hit despite" for each one.
 
 - **Only gazes are treated as gazes.** An enemy attack that only shares its name with a gaze - such as the Taurus's
@@ -1378,7 +1380,8 @@ off.
   your facing before a forced march" also covers throws and attacks that go off along your facing when a debuff ends,
   for instance Wingmark, Flesh Forward, Forward with Thee or Eye of the Gorgon. Only actions that turn you wait;
   healing and protecting yourself go on. If you move by hand, the wait starts one GCD earlier, so you have time to
-  turn.
+  turn. What protects the party by turning you - Reprisal, Feint, Addle, Provoke, interrupts, healing circles - does not
+  wait that extra GCD, and party mitigation for a hit that lands after the march goes out before it.
 - **RSR's two moves through BossMod work without presets too.** The next BossModReborn drops presets. RSR then switches BossMod's
   AI on only while it walks you into a positional's side or to the cure of a death counter, and off again; an AI you switched on
   stays yours.

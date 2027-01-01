@@ -46119,6 +46119,17 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Vorhersage:* `DefenseTrace.log` nennt „machinist: Detonator with … stacks on …“, wenn ein Wildfire-Ziel vor Ablauf stirbt (`detonator-before-wildfire-target-dies`).
 - *Prüfgrad:* Rechnung je Stufe, Compile; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1737 · Zwangsmarsch und Blicke: kürzeres Halten für Schutz, Abstand beim Marker, „widerlegt“ über den Neustart (01.01.2027)
+
+- *Zwangsmarsch:* Reflexion, Stumpfsinn, Zermürben, Zerlegen, Herausforderung, Unterbrechung, Betäubung und Bodenheilung warteten vor einem Marschbefehl ebenso lange wie ein Angriff, also samt dem GCD zum Zurückdrehen von Hand. Sie warten jetzt nur noch Vorlauf plus Sperre vor dem Ablauf und während des Marschs (`FacingHold.Protects`).
+- *Schutz vorher:* Halten und Marsch dauern zusammen länger als das Fenster von einem GCD, in dem RSR auf einen angekündigten Flächentreffer antwortet; fiel es ganz hinein, blieb die Minderung am Gegner aus. Die Flächenabwehr öffnet jetzt im letzten GCD vor dem Halten, wenn der Treffer danach landet und Reflexion dann noch steht (`FacingHold.ShieldBefore`), für erkanntes Wirken und BossModReborns Vorhersage; das Zurückhalten für Schaden endet spätestens dort.
+- *Blickmarker „No Look“:* RSR rechnete mit 45° und drehte nicht, wer 50 bis 75° neben dem Auge stand; gemessen wurden aber Mitglieder bis 60° getroffen, verschont ab 76°. Jetzt 76°, solange eine Richtung sicher bleibt (`WidenMarkers`).
+- *Widerlegter Blick:* Was ein Paket widerlegt, bleibt je Aktion, Spielversion und Art gespeichert (`RefutedGazes`), mit Reiter „Gazes left to you“ bei den gelernten Werten.
+- *Gegen den Konzeptentwurf:* Er band den Eintrag an die ganze erzeugte Blickliste. Jede neue Liste hätte dann alle Einträge gelöst und je Blick einen weiteren Treffer gekostet; gebunden ist er jetzt an die Einstufung der einen Aktion. #10467 führt RSR schon als umgekehrt; dort war nichts zu tun.
+- *Preis:* Wer von Hand steht und im letzten GCD vor dem Marsch eine solche Schutzaktion braucht, hat nur Vorlauf und Sperre, um sich zurückzudrehen. Ein Zauber auf das Auge, der in den Blick eines Markers liefe, beginnt nicht.
+- *Antithese:* „Die Minderung kommt zu früh und fehlt beim nächsten Treffer.“ Sie kommt höchstens um Halten und Marsch früher und fehlte sonst bei diesem.
+- *Prüfgrad:* Compile, Messung des Abstands aus sechs Abenden; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

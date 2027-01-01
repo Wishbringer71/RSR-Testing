@@ -2281,6 +2281,7 @@ begründet.
 | `SleepResistantKinds` | `SleepInterruptWatch.LocksOn` | – | kein Versuch auf die Art | Wirken landet; je Version einmal geprüft (Stufe 4) |
 | `SleepDiminishing` | ebenda | – | Versuche über der Grenze unterbleiben | Wirken landet |
 | `ActionPenaltyCasts` (A439) | `ActionPenaltyWatch` | kein Zauber in die Landung | – | fehlender oder falsch widerlegter Eintrag: Ein Zauber, den RSR kurz vor der Landung des Wirkens beginnt, endet unter Pyretisch und kann töten (Regel 6, „Pyretisch-Wirken“) |
+| `RefutedGazes` | `GazeWatch` | – | RSR dreht und hält bei diesem Blick nicht | Blick trifft, wer hinsieht; je Spielversion neu geprüft |
 | `TankbusterMarkerWithoutHit` | Tankbuster-Erkennung | – | Marker gilt nicht | Tankbuster ohne Abwehr (prüft sich je Auftreten nach, A340) |
 | `TankbusterMarkerHits` (Spielversion je Eintrag, Stufe 6) | Tankbuster-Plan ohne Cast | frühester Zeitpunkt | – | zu spät: Abwehr nach dem Treffer; zu früh: Plan und Erkennung enden vor dem Treffer |
 
@@ -3130,6 +3131,7 @@ dessen Aktionen gelernt hat.
 | Damage over time | `DotOnParty` | Gebiet (Client-Name), Status (Client-Name), Ticks, Betrag je Tick, Enden, Laufzeit |
 | Penalty casts | `ActionPenaltyCasts` mit `ActionPenaltySightings` | Aktion, Status, Zustand, Landungen mit und ohne in dieser Version, mit vorher |
 | Harmful casts | `HarmfulEnemyCasts` mit `HarmfulCastSightings` (Stufe 7) | Aktion, schädlicher Status auf einem Mitglied, Gegner gestärkt oder geheilt, Zustand, Landungen mit und ohne in dieser Version, mit vorher |
+| Gazes left to you | `RefutedGazes` mit Spielversion (Konzept 03, „Blickangriffe: nicht in einen Blick drehen“) | Aktion, Zustand: widerlegt und dir überlassen, oder aus einer früheren Spielversion und wieder geprüft |
 | Tankbuster markers | `TankbusterMarkerWithoutHit` mit Spielversion, `TankbusterMarkerHits` | Gebiet, Pfad, Sperre „kein Tankbuster" mit Zustand, Treffer nach dem Marker (Aktion, Verzug) |
 
 Weitere Reiter stehen in den Konzepten ihrer Speicher: „Aimed hits on non-tanks“ (`AimedHitPotential`, Abschnitt „Die

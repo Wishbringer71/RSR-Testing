@@ -180,6 +180,7 @@ Is RSR's settings window. This file holds its read-only tabs of the learned tabl
 | RankRuns(int, int) | = runs == 1 ? Loc.Text("{0} (1 run)", rank) : Loc.Text("{0} ({1} runs)", rank, runs) | abgeleitet |
 | RefreshAutoDutyPluginCache() | Refreshes which plugins are installed and loaded and which AutoDuty plugin repositories are registered, at most once per second. | beschrieben |
 | RefreshPages(bool) | Rebuilds the window's pages when the language or the label of the job or duty page changed; with live off, the general labels are used. The About and Rotation pages exist but stay out of the navigation. | beschrieben |
+| RefutedGazeTab() | Builds the tab of the gazes whose own packet refuted how RSR reads them: per action whether RSR leaves it to the player in this game version, or turns for it again after an update. | beschrieben |
 | ResetListTooltip | = Loc.Text("Clears your additions and removals. The built-in list updates with RSR on its own.") | abgeleitet |
 | ResolveRotationConfigControlSize(IRotationConfig) | Returns the pixel size to reserve for an option's control, by its kind: switch, button row, combo box, text field or slider. Button rows and combo boxes are capped at the row's maximum control width. | beschrieben |
 | RevisionState\`1(RevisionEntry\<T\>?, bool, string?, Func\<T, string\>) | What a revised entry is in the running game version (concept 13, rules 4 and 7, stage 3). | 1× bestätigt |

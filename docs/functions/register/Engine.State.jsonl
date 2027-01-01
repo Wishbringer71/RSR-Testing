@@ -137,7 +137,7 @@
 {"k":"DataCenter.EnemiesAttackAnotherTankOnly(ulong)","c":"092a17a01049","t":"ebc2cf408243","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.EngageSparesUnengaged","c":"c6b0b3587f81","t":"e0241468bfc7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.FanAngle(string)","c":"edc0bf81fdf1","t":"0642222b8272","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.FindAreaDefenseOpenFor()","c":"8be91d69b199","t":"1c76137640e9","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.FindAreaDefenseOpenFor()","c":"421f1bdb8313","t":"2cd5deb104da","w":"session-1737","s":"2027-01-01T02:58Z","v":[]}
 {"k":"DataCenter.FindAreaHitOnPlayer(bool)","c":"eafb02652741","t":"b31d152883aa","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.FindHardForkedTower()","c":"b3f351061b23","t":"6adbcee522da","w":"session-1734","s":"2027-01-01T02:28Z","v":[]}
 {"k":"DataCenter.FindListedKnockback()","c":"f4c5627634b4","t":"73464c5cdd4b","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
@@ -188,7 +188,7 @@
 {"k":"DataCenter.IsAnyHostileCastingListedTankBusterAtMe()","c":"a77e92ad3c68","t":"356f22058b3d","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.IsAnyHostileCastingTank()","c":"20e5d2fca371","t":"e037b862cf16","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.IsAreaCastEnemy(IBattleChara)","c":"cf853ac8355c","t":"ea6f5b3c303c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.IsAreaCastInWindow(IBattleChara, Func<Action, bool>)","c":"fea0f250fff6","t":"138ceae865ab","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.IsAreaCastInWindow(IBattleChara, Func<Action, bool>)","c":"e9885f2c9923","t":"589ef3b10a99","w":"session-1737","s":"2027-01-01T02:56Z","v":[]}
 {"k":"DataCenter.IsAreaVfxReachingPlayer()","c":"38cf8faf6182","t":"2813e640db9b","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.IsAverageTTKKnown","c":"a1eb169e7893","t":"f3e1f5d8aaad","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsBlissfulSpearUnderChanchala()","c":"f04885676104","t":"f9ef4f4879cb","w":"session-1729","s":"2027-01-01T02:04Z","v":[]}

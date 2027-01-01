@@ -10,7 +10,7 @@ Ein Typ aus Configuration.
 
 Holds the lists and learned tables kept in files beside the settings - action, status and territory lists, job orders, everything learned in play - and loads, merges, saves and resets them. (beschrieben)
 
-[OtherConfiguration.CastStop.cs](../../RotationSolver/Configuration/OtherConfiguration.CastStop.cs) · [OtherConfiguration.Crucible.cs](../../RotationSolver/Configuration/OtherConfiguration.Crucible.cs) · [OtherConfiguration.LearnedSources.cs](../../RotationSolver/Configuration/OtherConfiguration.LearnedSources.cs) · [OtherConfiguration.ListFiles.cs](../../RotationSolver/Configuration/OtherConfiguration.ListFiles.cs) · [OtherConfiguration.Revision.cs](../../RotationSolver/Configuration/OtherConfiguration.Revision.cs) · [OtherConfiguration.SleepOutcomes.cs](../../RotationSolver/Configuration/OtherConfiguration.SleepOutcomes.cs) · [OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
+[OtherConfiguration.CastStop.cs](../../RotationSolver/Configuration/OtherConfiguration.CastStop.cs) · [OtherConfiguration.Crucible.cs](../../RotationSolver/Configuration/OtherConfiguration.Crucible.cs) · [OtherConfiguration.Gazes.cs](../../RotationSolver/Configuration/OtherConfiguration.Gazes.cs) · [OtherConfiguration.LearnedSources.cs](../../RotationSolver/Configuration/OtherConfiguration.LearnedSources.cs) · [OtherConfiguration.ListFiles.cs](../../RotationSolver/Configuration/OtherConfiguration.ListFiles.cs) · [OtherConfiguration.Revision.cs](../../RotationSolver/Configuration/OtherConfiguration.Revision.cs) · [OtherConfiguration.SleepOutcomes.cs](../../RotationSolver/Configuration/OtherConfiguration.SleepOutcomes.cs) · [OtherConfiguration.cs](../../RotationSolver/Configuration/OtherConfiguration.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -49,6 +49,7 @@ Holds the lists and learned tables kept in files beside the settings - action, s
 | GetFilePath(string) | = Path.Combine(Svc.PluginInterface.ConfigDirectory.FullName, $"{name}.json") | abgeleitet |
 | HitSeriesShareConfirmed(uint) | Whether the running game version has confirmed the learned damage of a series of actionId with a whole series, as AreaShareConfirmed: asked before the figure holds a party heal tool back. | 1× bestätigt |
 | InitAsync(CancellationToken) | Loads every stored list and learned table in parallel on pool threads and creates the folder for the list changes; ends when all are loaded. | beschrieben |
+| IsGazeRefuted(uint, bool) | Whether the running game version refuted the reading of this cast as a gaze of this kind. | beschrieben |
 | IsLearnedAction(uint) | Whether one of the stores whose key is an enemy action holds action. | 1× bestätigt |
 | IsListEnvelope(string) | True when the text is a JSON object with exactly an integer Version and a Data field, the wrapped list format. Throws when the text is no JSON. | beschrieben |
 | IsValidAreaShare(float) | Whether an area share is one the table can hold: finite, not negative, at most a whole maximum HP (A298). | 1× bestätigt |
@@ -63,6 +64,7 @@ Holds the lists and learned tables kept in files beside the settings - action, s
 | MeasureHitSeries(uint, int, int, float, bool, bool) | One reading of a series of hits on the player into its revisions (concept 13, "Stufe 6"): how many hits it counted, the longest gap between two of them in milliseconds, and the damage all its hits did to him, unmitigated (concept 08, "Die … | beschrieben |
 | MeasureMarkerHit(string, uint, float, out string?) | One hit of actionId delay seconds after the tankbuster marker of key into TankbusterMarkerHits (concept 09, A340; concept 13, "Stufe 6", Markertreffer). | beschrieben |
 | MeasureTankbuster(uint, TankbusterReading, bool) | One stored tankbuster series into the table's revisions; the entry is set under TankbusterPotentialGate. | 1× bestätigt |
+| NoteGazeRefuted(uint, bool) | Keeps over a restart that the packet of this cast refuted its reading. Without a readable game version nothing is kept: nothing would tell when to ask again. | beschrieben |
 | NoteSpread(TankbusterMarkerHit, float, string?) | Adds the reading to the shortest and longest delay of the running game version and returns whether they now lie further apart than a set delay scatters. Not in a version that cannot be read. | beschrieben |
 | ParseList\`1(string) | The content of a list file, in upstream's envelope or, as before 7.5.8.29 and in the learned tables, without. | 1× bestätigt |
 | ReadFile\`1(string) | Reads and parses a list file, wrapped or not. Returns null when it is missing, held by another program or unreadable; an unreadable one is renamed to .corrupt and reported as a system warning. | beschrieben |

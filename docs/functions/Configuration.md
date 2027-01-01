@@ -296,6 +296,12 @@ Stores a built-in list of status or action ids as the ids the player added and r
 | Diff(HashSet\<uint\>, HashSet\<uint\>) | Returns the ids only the current list has as added and those only the built-in list has as removed. | beschrieben |
 | Migrate(HashSet\<uint\>, HashSet\<uint\>) | Returns only the ids an old file has beyond the built-in list, without the retired ones; ids missing from the old file do not count as removed. | beschrieben |
 
+## RefutedGaze
+
+A gaze cast whose own packet refuted how RSR reads it ( OtherConfiguration.RefutedGazes, concept 03, "Blickangriffe: nicht in einen Blick drehen"): in which game version, and as which kind RSR read it. It holds only while both are the same. A change of where RSR places an eye renames the store, or the old verdict outlives it. (beschrieben)
+
+[RefutedGaze.cs](../../RotationSolver/Configuration/RefutedGaze.cs)
+
 ## RevisionEntry`1
 
 One learned entry: the readings of the running revision, those of the ones before, and the invalid ones. (1× bestätigt)

@@ -673,18 +673,25 @@ internal static partial class GazeWatch
 	}
 
 	/// <summary>
-	/// The one rule of learning (A809, concept 03, "Lernen und gestufter Rückfall"), per gaze for the build: nothing learned
-	/// yet - RSR only holds for it, or leaves it where the packet refutes RSR's eye and sense; only holding - a second hit
-	/// after the first's mechanic leaves it; left - stays left. What is learned is read here, never from the pending.
+	/// The one rule of learning (A809, concept 03, "Lernen und gestufter Rückfall"), per gaze for the build: nothing
+	/// learned yet - RSR only holds for it, or leaves it where the packet refutes RSR's eye and sense, which for a cast
+	/// is also kept over a restart for this game version (OtherConfiguration.NoteGazeRefuted); only holding - a second
+	/// hit after the first's mechanic leaves it; left - stays left. What is learned is read here, never from the
+	/// pending.
 	/// </summary>
 	private static void Learn(Pending pending, string name, bool refuted)
 	{
 		if (!_distrusted.TryGetValue(pending.Learn, out var holdOnly))
 		{
 			_distrusted[pending.Learn] = !refuted;
+			if (refuted && pending.Action != 0)
+			{
+				OtherConfiguration.NoteGazeRefuted(pending.Action, KindOf(pending.Action) == Kind.Inverted);
+			}
+
 			_failedAt[pending.Learn] = DateTime.UtcNow;
 			DefenseTrace.Line($"gaze: hit despite RSR's facing by {pending.Text} ({name}) - "
-				+ (refuted ? "others it hit faced away from the eye as RSR places it, so RSR leaves this gaze to you until it is loaded again"
+				+ (refuted ? "others it hit faced away from the eye as RSR places it, so RSR leaves this gaze to you in this game version"
 					: "the packet does not refute RSR's eye and sense, so RSR only holds actions for it until it is loaded again"));
 		}
 		else if (holdOnly && SecondHit(pending.Learn))
@@ -907,12 +914,12 @@ internal static partial class GazeWatch
 
 	/// <summary>
 	/// Checks whether a cast of this action misses whoever looks away: one read as a normal gaze, unless RSR leaves
-	/// that gaze alone in this session - a packet refuted the reading, or it hit a second time while RSR only held
-	/// actions.
+	/// that gaze alone - a packet refuted the reading in this game version, or it hit a second time in this session while
+	/// RSR only held actions.
 	/// </summary>
 	internal static bool MissesWhoLooksAway(uint actionId)
 	{
-		return KindOf(actionId) == Kind.Gaze
+		return KindOf(actionId) == Kind.Gaze && !OtherConfiguration.IsGazeRefuted(actionId, false)
 			&& (!_distrusted.TryGetValue(LearnKey(Origin.Cast, actionId), out var holdOnly) || holdOnly);
 	}
 
@@ -1274,8 +1281,9 @@ internal static partial class GazeWatch
 	// Every gaze on the player with its eye and the seconds left, once per frame.
 	/// <summary>
 	/// Every gaze on the player with its eye and the seconds left, once per frame, the directions BossModReborn forbids
-	/// and RSR does not know included; empty out of combat. A gaze learned as wrong is left out, one learned as only to
-	/// hold for is marked as not trusted.
+	/// and RSR does not know included; empty out of combat. A gaze learned as wrong, in this session or by its packet
+	/// in this game version, is left out, one learned as only to hold for is marked as not trusted. A marker to look
+	/// away from counts wider than a cast gaze while a safe direction is left (WidenMarkers).
 	/// </summary>
 	private static List<Gazer> Gazers()
 	{
@@ -1329,10 +1337,17 @@ internal static partial class GazeWatch
 
 		// A789: a gaze that hit despite RSR's facing keeps holding actions over the whole cast where its packet bore out the
 		// eye and sense, else RSR leaves it alone.
-		if (_distrusted.Count > 0)
+		if (_distrusted.Count > 0 || OtherConfiguration.RefutedGazes.Count > 0)
 		{
 			for (var i = _gazers.Count - 1; i >= 0; i--)
 			{
+				// A1737: what a packet refuted in this game version stays left alone over a restart.
+				if (_gazers[i].From == Origin.Cast && OtherConfiguration.IsGazeRefuted(_gazers[i].Id, _gazers[i].Inverted))
+				{
+					_gazers.RemoveAt(i);
+					continue;
+				}
+
 				// A809: learned per gaze for the build, not per zone - the Pilgrim's Traverse changes zone every ten floors.
 				if (_distrusted.TryGetValue(LearnKey(_gazers[i]), out var holds))
 				{
@@ -1349,6 +1364,7 @@ internal static partial class GazeWatch
 		}
 
 		AddMargins(player, lead);
+		WidenMarkers(player, lead);
 		return _gazers;
 	}
 

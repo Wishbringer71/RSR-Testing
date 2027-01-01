@@ -83,8 +83,6 @@ Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz
 - *Verstärker vor einer Pause:* beide Wahlen über die Hälfte bis zum Anderthalbfachen der geschätzten Restzeit mitteln, ohne Schätzung über 1 bis 10 Minuten (`DowntimeHold.HoldWins`, samt
   `burst_downtime_model.py` mit dem gemessenen Schätzfehler). Der eine Wert verliert heute mehr als gar kein Halten. Konzept 03, „K1 – Pausen: Grundlagen“.
 - *Ladungen am Boss:* mitten im Dungeon behält eine Aktion auf mehrere Ziele ihre Ladung (`FightEndsBeforeKeptChargesGo`). Konzept 03, „K2 – Kampfende: Grundlagen“.
-- *Zwangsmarsch und Blicke:* Schutz am Gegner, Bodenheilung, Herausforderung und Unterbrechung nur im kürzeren Fenster halten, vorher setzen; beim Kopfmarker mindestens 76° Abstand; „widerlegt“
-  über den Neustart. Konzept 03.
 - *Spurzeile „pull: RSR opened“:* nennt den Modus (Henched) und einen Namensvorrang über IPC. Konzept 03.
 - *Heilmodell:* die Lagen auf die gemessene Häufigkeit unangekündigter Treffer stellen (`heal_policy_model.py`). Konzept 18.
 

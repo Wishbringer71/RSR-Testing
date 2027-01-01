@@ -184,7 +184,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 
 			// A1007 (concept 03, "Blickrichtung halten vor einem Zwangsmarsch"): close before a march order or throw runs out,
 			// and while the player marches, no target - the facing then is the direction of the march.
-			if (FacingHold.Holds(castTime, startsIn, keeps))
+			if (FacingHold.Holds(castTime, startsIn, keeps, !moves && FacingHold.Protects(action)))
 			{
 				validTargets.Clear();
 				return validTargets;
