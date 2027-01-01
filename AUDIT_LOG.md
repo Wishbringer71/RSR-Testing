@@ -47416,6 +47416,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – Lernstufen widerlegen es. (2) Option falsch – ab Stufe 68 gilt genau die Regel aus A1858. (3) nichts ändert sich – ab Stufe 68.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1867 · Tiefe Gewölbe: Ein abgewiesener Stein verbrauchte den Anlass für den nächsten (01.01.2027)
+
+- *Anlass:* dritte Leserunde, Bereich 1, Befund 1 (gering).
+- *Defekt:* Die Merker „eine Rettung bis zum Verlassen der kritischen Klasse“, „ein Demiklon je Kampf“, „Elder je Kampf“ und „Barkbalm je Stockwerk“ fielen mit dem Einsatz, nicht mit der Annahme. Wies das Spiel den Stein ab, sperrten sie auch jede andere Sorte. Dieselbe Form beim Pomander gegen einen Angreifer.
+- *Wirkung im Kampf:* Allein in Pilgers Pfad mit gebranntem Mazeroot weist das Spiel Poisonfruit ab; ein zweiter rettender Stein ging erst, nachdem der Spieler die kritische Klasse verlassen hatte, also nie. Nach einem abgewiesenen Unei kam kein anderer Demiklon.
+- *Behoben:* Eine Abweisung stellt die Merker auf den Stand vor dem Einsatz; die abgewiesene Sorte bleibt gesperrt. Ein Einsatz in Flug endet mit Kampf oder Stockwerk, damit er den neuen Stand nicht überschreibt.
+- *Optionen:* (0) lassen; (A) die Merker erst bei Annahme setzen – verworfen: Annahme und Kampfende können zusammenfallen, und der Merker gälte dann im nächsten Kampf; (B) gewählt.
+- *SWOT:* Stärke – eine Stelle je Datei. Schwäche – ein GCD Warten auf die Annahme bleibt. Chance – neue Anlässe laufen mit. Bedrohung – nimmt das Spiel den Stein erst nach einem GCD an, geht ein zweiter; die Frist ist die aus A1544, wie schnell das Spiel annimmt, ist nicht gemessen (unbelegt).
+- *Falsifikation:* (1) kein Defekt – die Bedingung `_rescueArmed` stand nach der Abweisung auf nein. (2) Option falsch – siehe Bedrohung. (3) nichts ändert sich – mit nur einer Sorte im Bestand.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

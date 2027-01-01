@@ -793,7 +793,7 @@ A625 (concept 23, "Tiefe Gewölbe: Pomander"): alone in a deep dungeon, the poma
 | NoteUse() | A pomander or a stone went out. | 1× bestätigt |
 | RaisingStands(InstanceContentDeepDungeon\*, Lumina.Excel.Sheets.DeepDungeon) | Raising works on the floor: the next death is caught already. | 1× bestätigt |
 | SparesTheNextGcd() | Whether a use now delays the next GCD as little as it can. | 1× bestätigt |
-| Use() | Called every frame RSR runs, from the rotation's update. Uses at most one pomander; true while one is used this frame or pending, so the dungeon's stones wait ( DeepDungeonStones). | 1× bestätigt |
+| Use() | Called every frame RSR runs, from the rotation's update. Uses at most one pomander; true while one is used this frame or pending, so the dungeon's stones wait ( DeepDungeonStones). | beschrieben |
 
 ## DeepDungeonPomanders.Moment
 
@@ -814,7 +814,7 @@ A626 (concept 23, "Tiefe Gewölbe: Magicite, Demiklone und Weihrauch"): alone in
 | Read(InstanceContentDeepDungeon\*, Lumina.Excel.Sheets.DeepDungeon, int, out string) | The English name of the stone on a slot, or empty: its value counts from 1 in the dungeon's MagiciteSlot list. | 1× bestätigt |
 | SheetOf(Lumina.Excel.Sheets.DeepDungeon, int) | A737: the sheet of the list's entry at \<index\>, by DeepDungeonType as EXDSchema switches it - 1 magicite (Heaven-on-High), 2 demiclones (Eureka Orthos) - and for Pilgrim's Traverse (3) as measured. | 1× bestätigt |
 | TraceFloor(InstanceContentDeepDungeon\*, string\[\], string\[\]) | Writes one trace line per floor: each slot's value, the stone name read for it and the entry and row of the dungeon's list it was read from - an upload settles the mapping. | beschrieben |
-| Use() | Called every frame RSR runs, after the pomanders had none to use. Uses at most one stone. | 1× bestätigt |
+| Use() | Called every frame RSR runs, after the pomanders had none to use. Uses at most one stone. | beschrieben |
 
 ## DeepDungeonStones.Purpose
 

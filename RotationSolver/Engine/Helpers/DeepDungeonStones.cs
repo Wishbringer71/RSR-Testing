@@ -59,6 +59,8 @@ internal static class DeepDungeonStones
 	private static bool _barkbalmUsed;
 	// The kind in use and how many of it lay there before: a used stone moves the others up, so the slot may show an equal one at once.
 	private static (byte Value, int Copies, DateTime At, string Name) _pending;
+	// The moments above as they stood before the use in flight: a stone the game did not take leaves them open for another kind (A1867).
+	private static (bool RescueArmed, bool AllyCalled, bool BossKillerUsed, bool BarkbalmUsed) _beforeUse;
 
 	/// <summary>Called every frame RSR runs, after the pomanders had none to use. Uses at most one stone.</summary>
 	internal static unsafe void Use()
@@ -77,6 +79,7 @@ internal static class DeepDungeonStones
 		if ((_fought && !DataCenter.InCombat) || dungeon->Floor != _floor)
 		{
 			_refused.Clear();
+			_pending = default;
 			_allyCalled = false;
 			_bossKillerUsed = false;
 		}
@@ -118,6 +121,7 @@ internal static class DeepDungeonStones
 			else
 			{
 				_ = _refused.Add(_pending.Value);
+				(_rescueArmed, _allyCalled, _bossKillerUsed, _barkbalmUsed) = _beforeUse;
 				DefenseTrace.Line($"deep dungeon: {_pending.Name} not taken by the game, still {_pending.Copies} of it "
 					+ "- not tried again in this fight");
 				_pending = default;
@@ -164,6 +168,7 @@ internal static class DeepDungeonStones
 				var copies = Copies(dungeon, value);
 				dungeon->UseStone((uint)slot);
 				DeepDungeonPomanders.NoteUse();
+				_beforeUse = (_rescueArmed, _allyCalled, _bossKillerUsed, _barkbalmUsed);
 				switch (Kinds[kind].For)
 				{
 					case Purpose.Rescue or Purpose.RescueOffBossFloor:

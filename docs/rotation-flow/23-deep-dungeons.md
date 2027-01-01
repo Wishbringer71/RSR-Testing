@@ -242,6 +242,9 @@ im selben Bild vor). Option
   verlassen hat (die Gegner fallen, bevor die Unverwundbarkeit sichtbar ist, und ohne Sperre folgte der zweite Stein);
   Elder und ein Demiklon einmal je Kampf; Barkbalm einmal je Stockwerk, er gilt für das ganze. Nie in der Gruppe: Der
   Bestand ist geteilt (Wiki, Heaven-on-High: „kept in a shared inventory"), dieselbe Prüfung wie bei den Pomandern.
+  *Ein abgewiesener Einsatz verbraucht den Anlass nicht (A1867):* Weist das Spiel einen Stein oder Pomander ab, ist der Anlass
+  danach so offen wie vor dem Versuch. Liegt noch eine andere Sorte dafür, geht sie; sonst stürbe der Spieler mit
+  Poisonfruit abgewiesen und Inferno im Bestand, und nach einem abgewiesenen Unei käme in diesem Kampf kein Onion Knight.
 
 *Im Kampf:* Allein in der Himmelssäule auf Stockwerk 23 fällt der Spieler unter die Schwelle der kritischen Klasse, drei
 Gegner greifen an; RSR setzt Inferno-Magicite, alle Gegner des Stockwerks fallen, und er steht 10 s unverwundbar. In

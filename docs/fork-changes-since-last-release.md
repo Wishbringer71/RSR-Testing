@@ -170,6 +170,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Tanks:** with Interject switched off, Low Blow and Shield Bash now stop an interruptible cast; before, nothing did.
 - **Beastmaster:** a battlehorn you switched off is no longer chosen, and no familiar leaves for it. Before, you could stand without a familiar. A switched-off Trick no longer counts as a familiar's healing, stun or damage.
 - **Healers:** RSR no longer adds its own Esuna while a Blue Mage's Exuviation or a Beastmaster's Scouring Ash is already taking the status off.
+- **Deep dungeons, alone: a stone the game refuses no longer uses up the moment.** If another stone could save you, it goes next.
 - **Phantom jobs under "Save Phantom Attacks for class specific damage bonus?":** Occult Dispel, Counterstance and Hasty Mirage deal no damage and no longer wait
   for your burst. A Ninja opens an invulnerable Guardian Knight at once.
 - **Phantom Oracle:** Invulnerability goes to a party member, before a tankbuster or when they are about to fall. Before, RSR kept it for you, which the game

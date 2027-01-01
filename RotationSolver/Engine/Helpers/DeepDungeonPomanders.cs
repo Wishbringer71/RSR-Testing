@@ -52,6 +52,8 @@ internal static class DeepDungeonPomanders
 	// Witching acts at once, and the transformed enemies still aim at you while you stay in the critical class; the next one
 	// waits until you have left it.
 	private static bool _witchingArmed = true;
+	// As it stood before the use in flight: a pomander the game did not take leaves the moment open for another one (A1867).
+	private static bool _armedBeforeUse = true;
 	private static (int Slot, byte Count, DateTime At, string Name) _pending = (-1, 0, DateTime.MinValue, string.Empty);
 
 	/// <summary>
@@ -77,6 +79,7 @@ internal static class DeepDungeonPomanders
 		if ((_fought && !DataCenter.InCombat) || dungeon->Floor != _floor)
 		{
 			_refused.Clear();
+			_pending = (-1, 0, DateTime.MinValue, string.Empty);
 		}
 
 		_fought = DataCenter.InCombat;
@@ -98,6 +101,7 @@ internal static class DeepDungeonPomanders
 			else
 			{
 				_ = _refused.Add(_pending.Slot);
+				_witchingArmed = _armedBeforeUse;
 				DefenseTrace.Line($"deep dungeon: {_pending.Name} (slot {_pending.Slot}) not taken by the game "
 					+ $"(usable bit {held.IsUsable}) - not tried again in this fight");
 				_pending = (-1, 0, DateTime.MinValue, string.Empty);
@@ -146,6 +150,7 @@ internal static class DeepDungeonPomanders
 					continue;
 				}
 
+				_armedBeforeUse = _witchingArmed;
 				_witchingArmed &= when != Moment.AgainstAttacker;
 
 				var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonItem>(ClientLanguage.English)?
