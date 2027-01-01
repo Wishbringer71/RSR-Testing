@@ -123,7 +123,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   the last enemy's fall. An attack on several enemies keeps its charge when another fight follows.
 - **Blue Mage:** White Wind goes where it fills, and MP for a raise stay. Moon Flute follows measured raidwides. Cold Fog goes before a hit, and Doom
   before Missile. Ultravibration follows what each enemy of the Masked Carnivale can be petrified by.
-- **Beastmaster, fights:** protection comes before TP in danger, and Soul Crush waits for the caster it can stop. The strongest Trick goes first
+- **Beastmaster, fights:** without a healer, the swap to a healing familiar ahead of the danger waits until it can follow. Protection comes before TP in danger, and Soul Crush waits for the caster it can stop. The strongest Trick goes first
   when its TP are there, the Chimera's on frozen enemies. Seedsower goes from one enemy on, once the pack is in reach.
 - **Beastmaster, Crucible:** the team window picks the best team for each size from the roles up. A missed weakness counts as the time it costs, and a
   size you lost with is not offered again. The shop counts a piece's extra healing only as far as the run needs it.

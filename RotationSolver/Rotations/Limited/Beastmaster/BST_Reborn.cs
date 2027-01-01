@@ -186,10 +186,11 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 				swapTo = weaker;
 				brings = "keeps off a part of the damage";
 			}
-			// Not in danger yet, so the familiar out first spends its One with Nature - unless its Release is the retreat.
+			// Not in danger yet, so the familiar out first spends its One with Nature - unless its Release is the retreat -, and
+			// stays until the healing one can follow (B6): sent off while the player runs, he would stand without either.
 			else if ((!WaitsForNature(NatureNow)
 					|| (ReleaseRetreatsFamiliar && EffectiveNature((HornOrder)ActiveBattlehorn) == OneWithNatureOrder.Tempered))
-				&& HealingHornWhileFalling(out var fallsIn) is { } healing)
+				&& HealingHornWhileFalling(out var fallsIn) is { } healing && ReliefCanFollow())
 			{
 				swapTo = healing;
 				why = $"without healing you fall in {fallsIn:F1} s, before the enemies";
@@ -1191,7 +1192,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	// B6: whether the familiar that follows can be called as soon as the one out is gone - the retreat ends before the
 	// call window of the next GCD closes that pushes no GCD back (the GCD's rest, a whole GCD, less the horn's cast time and the window kept free
 	// ahead of the GCD), a cast could begin now, and the player is not walking off a hit by then (his measured lead, moved
-	// ahead by the time the retreat takes). Asked for the cycle's retreats only, never in danger. The window
+	// ahead by the time the retreat takes). Asked for the cycle's retreats and the swap to a healing familiar ahead of the danger (A642), never in danger. The window
 	// holds only while a GCD rolls - without one the horn is called whenever the familiar is gone - and for one GCD at
 	// most: where the next GCD's first window does not fit either (a shorter GCD under haste), waiting gains nothing.
 	private bool ReliefCanFollow()

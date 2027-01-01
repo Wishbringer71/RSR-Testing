@@ -46748,6 +46748,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Konzept 10:* Fremde Minderung im Rudel hat eine Ausnahme: angegriffen, kritische Klasse, keine Heilung erreicht ihn (A1641). Die leeren Stufen bleiben, weil die Sperre dort ebenfalls wiche.
 - *Prüfgrad:* Code gelesen.
 
+### A1802 · Beastmaster: Der vorsorgliche Wechsel zum heilenden Begleiter wartet, bis er folgen kann (01.01.2027)
+
+- *Anlass:* Codefragen K01c bis K01f. Die Frage, ob der Wechsel nach dem Verlauf (A642) unter die Ablöse-Regel (B6) fällt, beantwortete der Code mit Nein, das Konzept gar nicht.
+- *Wirkung im Kampf:* Ohne Heiler, du läufst, und nach dem Verlauf fielest du vor den Gegnern: RSR schickte den Begleiter im Laufen fort. Der heilende kam erst, sobald du standest, denn sein Ruf hat 1,0 s Wirkzeit. Solange du liefst, kämpfte keiner.
+- *Herkunft:* A708 nahm nur B2 aus, weil dort jede Sekunde zählt; A642 steht im selben Zweig und erbte die Ausnahme. Eigener Fehler.
+- *Optionen:* (0) lassen: im Stand kostet es bei einem späten Schlag 1,6 s ohne Begleiter, im Laufen die ganze Strecke; (a) B6 auch in der Gefahr: verwirft den Grund von A708; (b) B6 nur für A642. Gewählt (b).
+- *Falsifikation:* (1) kein Defekt, weil der heilende Begleiter im Laufen 2,25 s früher bereit wäre – nur nach dem Anhalten, und bis dahin fehlt der andere; (2) Option falsch, weil du beim langen Laufen fällst – unter der Linie greift B2 sofort; (3) nichts ändert sich – wer steht und dessen Schlag früh im GCD fällt.
+- *Vorhersage:* Auf eine Zeile „leaves by … without healing you fall in“ folgt „s without a familiar until“ mit höchstens rund 3 s. Zwei Zeilen zusammen liest `evaluate_predictions.py` nicht, deshalb nur hier.
+- *Ohne Defekt geprüft:* Energy Drain (Sperre auf einem Status, den das Spiel nie vergibt), Kombo-Schwelle des Rotmagiers (Manafication umgeht sie), Retrace (Bedingungen stimmen), Ewige Flammen unter Totalabwehr (A1751), Goblingruß seitlich (220, über Schallwelle), Unterbrechung des Blaumagiers (dieselbe Zielwahl), zweites Anfreunden bei stehenden LP (A1749), Schuppenpanzer nur gegen Magie, Albtraum (eine Nachsteuerung).
+- *Konzept 08:* Die Zahl zum Heilmodell mit gemessenen Treffern passte nicht zum genannten Aufruf. Neu gerechnet (`--sample-cap`, 6000 Kämpfe): 19,67 statt 18,55 Tote je 100 Kämpfe (Standardfehler 0,47), nicht 20,2 statt 19,2. Das Urteil bleibt.
+- *Prüfgrad:* Code gelesen, Modell, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

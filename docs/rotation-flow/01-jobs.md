@@ -3204,7 +3204,7 @@ deshalb kein Defekt (in fünf Kämpfen seines Uploads vom 16.11.2026 abends 26 b
 - *Entfesseln, Borgen:* nur unter Eins mit der Natur, das jedes Horn einmal gewährt; `EffectiveNature` gibt es je Horn
   einer der beiden, die andere wartet bis zum nächsten Horn.
 - *Seelenschmerz, Schuppenpanzer, Gezieferpanzer:* nur unter ihrem Bund aus Borgen (Wirktext „Bedingung: Innerer
-  Gezieferling aktiv"); Schuppenpanzer in Gefahr und als Abwehr, Gezieferpanzer nur gegen Rückstoß.
+  Gezieferling aktiv"); Schuppenpanzer in Gefahr und als Abwehr, wenn Magie dich erreicht, Gezieferpanzer nur gegen Rückstoß.
 - *Scheidender Schlag:* schickt den Begleiter fort; erst wenn ein anderes Horn folgen kann (R1, B6) und weder Eins mit
   der Natur noch Gefahr oder Deckung ihn hält.
 - *Anspornen, Anfeuern:* Instinktstapel und TP-Grenzen. *Zähnefletschen, Provozieren:* die Deckung durch den Begleiter
@@ -3518,7 +3518,8 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
       Treffer auf das Ziel und den gemessenen Anteil der übrigen Gegner. RSR misst ihn an jeder Dressur und jedem
       Entfesseln mit Fläche: getroffene Gegner gegen die, die gerade gegen dich, deine Gruppe oder deinen Begleiter
       kämpfen, je Radius; ein Radius mit wenigen Einsätzen lehnt sich an den Anteil aller Flächen an, und vor dem ersten
-      Einsatz gilt das ganze Rudel.
+      Einsatz gilt das ganze Rudel. *Preis:* Ein Kegel und ein Kreis gleichen Radius (12 y: Foul Breath und Tail Screw) teilen sich den Wert; getrennt
+      hätte jede Form noch weniger Einsätze je Sitzung, und die Anlehnung an alle Flächen glättete den Unterschied wieder.
       - *Messung* (26 Mitschnitte bis zum 22.12.2026, nur Bretter, Kämpfe mit mindestens zwei Gegnern): Ein Radius von
         8 y traf bei zwei Gegnern im Mittel 1,17 (41 Einsätze), bei dreien 1,85 (26), bei vieren 2,60 (10); 12 y traf bei
         dreien 1,89 (9); Meteor (18 y) traf 5,75 von 6,00 (4).
@@ -4167,6 +4168,9 @@ situation" ordnet die bereiten Hörner nach Lage.
         der Schleim heilt ab da – nicht erst, wenn du unter der Heillinie stehst (bei 50 % rund 15 s später). Eine
         Rechnung mit gleichbleibenden Raten, nicht gemessen.
       - *Messgröße der Wahrscheinlichkeit:* dieselbe wie bei A636 – Schadensraten der Gegner gegen ihre gemessene Fallzeit.
+      - *Zeitpunkt:* wie im Zyklus erst, wenn der heilende Begleiter folgen kann (B6): nicht im Laufen und nicht, wenn der Ruf ohnehin erst nach
+        dem nächsten GCD ginge. *Preis:* Bleibst du nach langem Laufen stehen, kommt er um die Abtretzeit (rund 2,25 s) später als nach einem
+        Schlag im Laufen; bis dahin kämpft der andere weiter, und in der Gefahr wartet nichts.
       - *Preis:* Der lange Einsatz des anderen endet früher; sein Scheidender Schlag kommt dafür früher, und der heilende
         Begleiter bringt sein eigenes One with Nature.
       - *Gegenthese (ausgeliefert, und nichts ändert sich):* Ist kein Horn mit heilender Dressur bereit, ändert sich
@@ -4557,7 +4561,9 @@ situation" ordnet die bereiten Hörner nach Lage.
     stehen oder läuft erst danach los – wie ohne die Regel. (d) hängt an seiner Einstellung, die RSR nicht ändert. (e), (f)
     unter „Optionen“.
   - *Gewählt:* (b) und (c) zusammen, für jeden Rückzug des Zyklus: den Scheidenden Schlag und das Entfesseln, nach dem
-    der Begleiter geht (Final Sting, R1). *Nicht* für die Ablösung in der Gefahr (B2): Dort zählt, wann der Heiler
+    der Begleiter geht (Final Sting, R1). Ebenso für den vorsorglichen Wechsel zum heilenden Begleiter (A642): Die Gefahr ist dort noch nicht
+    da, und wer läuft, hätte nach dem Schlag weder den alten noch den heilenden Begleiter. Liegt deine vorausberechnete Gesundheit unter der Linie,
+    gilt B2, und der Schlag fällt sofort. *Nicht* für die Ablösung in der Gefahr (B2): Dort zählt, wann der Heiler
     kommt; der Schlag im Laufen bringt ihn 2,25 s früher, sobald er steht, und eine zu lang gemessene Abtretzeit kostete
     ihn einen GCD. *Nicht* für das Entfesseln vor dem Fall des Rudels im Endkampf (A624): Dort folgt keiner.
   - *Wechselwirkungen:* B3 (der zuletzt Gerufene bleibt) und R1 (nur mit bereitem Ersatzhorn) bleiben Vorbedingung; A530

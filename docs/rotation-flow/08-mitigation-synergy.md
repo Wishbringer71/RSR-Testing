@@ -2943,7 +2943,7 @@ Mitglied, ohne je wegzusehen.
   gerechnet 31.12.2026; in Klammern der Standardfehler der Differenz) kostet die Begrenzung Mitglieder – Leichtgruppe mit
   Treffern ohne Vorwarnung 2,0 statt 1,5 Tote je 100 Kämpfe (0,2), Treffer auf zwei bis sechs
   Mitglieder 80 statt 78 (0,9), im Raid 3,0 statt 2,7 (0,2, in der Streuung) – und spart 0,2 bis 3,9 Heilzauber je Kampf von 180 s über alle Heiler. Mit Treffern, wie
-  sie gemessen sind (Konzept 18, „Heilung“), sind es im Raid 20,2 statt 19,2 (0,5), in der Leichtgruppe kein messbarer Unterschied. Die Nachbildung am
+  sie gemessen sind (Konzept 18, „Heilung“), sind es im Raid 19,7 statt 18,6 (0,5), in der Leichtgruppe kein messbarer Unterschied. Die Nachbildung am
   Mitschnitt kann das nicht zeigen: Ihr Verlauf enthält die Heilungen, die die ungebremste Warnung auslöste, und ein
   Tief, das eine solche Heilung verhinderte, zählt dort als Fehlwarnung.
 - **Gelesen wird die korrigierte Zeit** (`GetCorrectedTTK` = `GetTTK` geteilt durch den Faktor). Die Korrektur setzt
