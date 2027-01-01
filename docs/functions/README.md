@@ -42,7 +42,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Engine.Traits](Engine.Traits.md) | Passive Verbesserungen eines Jobs und ihre Stufe. | 7 | 1 | 5 | 1 | 0 | 0 |
 | [Engine.Tweaks](Engine.Tweaks.md) | Ausgleich von Animationssperre und Abklingzeit gegen Verzögerung und Bildrate. | 35 | 1 | 20 | 13 | 0 | 1 |
 | [Engine.Watcher](Engine.Watcher.md) | Typ aus Engine | 70 | 1 | 22 | 46 | 0 | 1 |
-| [GameData](GameData.md) | Hilfsprogramm, das Aktionen, Zustände und Rotationsgerüste aus den Spieldaten erzeugt. | 20 | 0 | 7 | 13 | 0 | 0 |
+| [GameData](GameData.md) | Hilfsprogramm, das Aktionen, Zustände und Rotationsgerüste aus den Spieldaten erzeugt. | 20 | 0 | 6 | 14 | 0 | 0 |
 | [GameData.Getters](GameData.Getters.md) | Leser je Blatt der Spieldaten. | 42 | 1 | 20 | 21 | 0 | 0 |
 | [GameData.Getters.Actions](GameData.Getters.Actions.md) | Leser der Aktionen und Erzeuger ihrer Einstellungen je Job. | 28 | 0 | 11 | 17 | 0 | 0 |
 | [Integrations.ActionTimeline](Integrations.ActionTimeline.md) | Aufzeichnung der eingesetzten Aktionen für das Zeitleistenfenster und ihr Export. | 32 | 0 | 7 | 19 | 0 | 6 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 49 | 178 | 0 | 21 |
-| Zusammen | | 11395 | 189 | 3061 | 4104 | 412 | 3629 |
+| Zusammen | | 11395 | 189 | 3060 | 4105 | 412 | 3629 |

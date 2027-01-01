@@ -46771,6 +46771,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Ohne Defekt geprüft:* Der Rückfall der dynamischen Rotation erzwingt keinen gehaltenen Zauber (erst nach mehr als einem leeren GCD, nie bei gewolltem Halten); ohne fälligen GCD fragt RSR die Fähigkeiten samt Rückstoßschutz ab; Searing Flash fällt schon unter liegendem Searing Light.
 - *Prüfgrad:* Prüfskript mit Selbsttest, Compile.
 
+### A1804 · Beastmaster: Die Blöcke des Forks stehen je Thema in einer Teildatei (01.01.2027)
+
+- *Anlass:* Auftrag „strukturiert, modular“; TODO „Fork-Member in Dateien von Upstream“. `BST_Reborn.cs` trug 92 der 244 geführten Member und 2.412 Zeilen gegen 536 bei Upstream.
+- *Wirkung:* keine im Kampf. Ein Sync neben diesen Blöcken bringt keinen Konflikt mehr, und eine Regel steht in der Datei ihres Themas.
+- *Umgezogen:* Tank-Tausch (`.TankSwap.cs`), Äxte, Schlussaktionen und Unterbrechung (`.Axes.cs`), Wahl des nächsten Horns (`.HornChoice.cs`), Ablöse (`.Relief.cs`), Spur und Zustand (`.Trace.cs`), Hornbelegung (`.HornPlan.cs`). Dazu drei Member, deren Kommentar A1803 geändert hat und die nach `code.md` im selben Zug hätten umziehen müssen: `TryRekindle`, `AnyOtherLivingRaiser`, `ResolveSqpackPath`.
+- *Nachweis:* Zeilenmenge der BST-Dateien nach dem Umzug gleich, vor den Beschreibungen; neu sind nur Dateiköpfe, weg nur sieben `#region`-Zeilen. Compile ohne Warnung. Liste: 149 statt 244.
+- *Nicht umgezogen:* Methoden, in die der Fork Upstreams eigene Zweige geteilt hat (`PCT_Reborn`, `SAM_Reborn`, `SMN_Reborn`, `PhantomDefault`): Sie tragen Upstreams Text, und getrennt von ihm träfe ein Sync ihn nicht mehr am Ort.
+- *Beschreibungen:* In eigenen Dateien steht der Text einer Funktion im Code; 18 sind aus dem Register dorthin gewandert. Dabei fünf ältere Kommentare mit ihnen zusammengeführt: Zwei standen über dem falschen Member (die Regeln B2/B3 von `SituationalHorn` über `FirstHornForEnemiesThatCame`, die Zeile zu Tempered Release über `WaitsForNature`), einer nannte die Reihenfolge von `HornPlanScore` unvollständig, einer sagte, eine Gefahr verfalle mit dem Gebiet, obwohl sie mit der Stufe gespeichert wird, einer stand doppelt.
+- *Nebenbefund:* `scan2.py` führte die Ausnahme für `/ battle.Length` noch unter `BST_Reborn.cs`, obwohl die Stelle in `BST_Reborn.Horns.cs` steht; berichtigt.
+- *Gegenthese:* Der Umzug kostet einmal Übersicht in der Versionsgeschichte. `git log --follow` und `git blame -C` finden die Zeilen; der Preis fällt einmal an, der Konflikt bei jedem Sync.
+- *Prüfgrad:* Zeilenvergleich, Compile, alle Prüfungen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

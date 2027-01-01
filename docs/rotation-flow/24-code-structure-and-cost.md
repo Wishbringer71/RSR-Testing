@@ -399,8 +399,8 @@ A826). Felder und Eigenschaften mit Startwert müssen nicht umziehen; ziehen sie
 
 *Grenze der Startwerte:* Ein statischer Startwert, der kein anderes statisches Mitglied liest und den kein anderer
 Startwert liest, ist an keine Datei gebunden und steht in der Teildatei, die ihn liest. Liest einer den anderen, stehen
-beide in derselben Datei, der Leser hinter dem Gelesenen. Instanzfelder mit Startwert bleiben in der Datei ihrer
-Deklaration; ihre Reihenfolge über Teildateien ist ebenso offen. Ein Lambda oder eine übergebene Methodengruppe liest
+beide in derselben Datei, der Leser hinter dem Gelesenen. Für Instanzfelder mit Startwert gilt dasselbe: Ihre Reihenfolge über
+Teildateien ist ebenso offen; eines mit leerer Sammlung, leerem Text oder einem Enum-Wert hängt an keiner und zieht mit seinem Leser um. Ein Lambda oder eine übergebene Methodengruppe liest
 erst bei ihrem Aufruf und hängt an keiner Reihenfolge. *Grund:* Startwerte laufen in der Reihenfolge des Texts, über
 Teildateien in der Reihenfolge, in der der Compiler die Dateien liest – die C#-Spezifikation legt sie nicht fest
 („Static field initialization"). Sie folgt der Reihenfolge, in der der Build die Dateien aufzählt, und die unterscheidet
@@ -442,6 +442,11 @@ alle Prüfungen. Fork-Zeilen in den vier Dateien von Upstream nach der ersten Ru
 13.11.2026, A740). `ActionTargetInfo` blieb in der ersten Runde: Von seinen 1.142 Fork-Zeilen standen nur 164 in ganzen
 Fork-Membern (gezählt 13.11.2026). Die Aktionsliste einer Rotation erzeugt der Source Generator aus den Basisklassen;
 eine gewanderte Eigenschaft ändert sie nicht.
+
+*Beastmaster* (A1804): `BST_Reborn.cs` trug vor dem Umzug 2.412 Zeilen gegen 536 bei Upstream (gezählt am 01.01.2027). Die Blöcke des Forks stehen je
+Thema in `.TankSwap.cs` (Konzept 21, K9), `.Axes.cs`, `.HornChoice.cs` (Konzept 01, B2 und B3), `.Relief.cs` (B6), `.Trace.cs` und `.HornPlan.cs`
+(Hornbelegung zwischen den Kämpfen, A2 und B5, Konzept 21, K11). Nicht umgezogen sind in anderen Rotationen die Methoden, in die der Fork Upstreams eigene Zweige geteilt hat
+(`PCT_Reborn`, `SAM_Reborn`, `SMN_Reborn`, `PhantomDefault`): Sie tragen Upstreams Text, und neben ihm findet ein Sync dessen Änderungen leichter.
 
 *Freie Startwerte* (A882): Vor dem Umzug standen 467 Zeilen Fork-Felder mit Startwert in 35 Dateien von Upstream, die
 meisten in `StatusHelper.Tables.cs` (172 Zeilen, 24 Listen) – die Datei, die Upstream am häufigsten ändert (viermal seit

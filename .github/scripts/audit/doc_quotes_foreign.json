@@ -192,7 +192,7 @@
   "around 80% MP and keeping it on cooldown": "The Balance, White Mage Basic Guide (Konzept 16, 02.10.2026)",
   "assume self-targeted casts actually hit main target": "BossModReborn, SingleTargetCast, Kommentar des Autors (Konzept 09)",
   "at 50 or more Shroud or if you have the Ideal Host buff": "The Balance, Reaper Basic Guide (Konzept 14)",
-  "battlehorns changed by hand to None": "Spurzeile mit eingesetztem Horn, BST_Reborn.cs („battlehorns changed by hand to {…}“)",
+  "battlehorns changed by hand to None": "Spurzeile mit eingesetztem Horn, BST_Reborn.HornPlan.cs („battlehorns changed by hand to {…}“)",
   "before running out of a big aoe, before a boss dies, or before a boss goes untargetable": "The Balance, Monk Basic Guide (Konzept 14)",
   "buy feed result": "FFXIVClientStructs, AgentXBMPetParty Modus 4 (Konzept 21)",
   "can be helpful": "Blaumagier-Guide, Wortlaut einer Wahlmöglichkeit (Konzept 22)",

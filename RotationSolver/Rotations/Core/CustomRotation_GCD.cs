@@ -470,29 +470,6 @@ public partial class CustomRotation
 		return usedPhoenix;
 	}
 
-	/// <summary>
-	/// Is anyone besides the player still standing who could take this raise?
-	///
-	/// This is what the "only healer" hard cast modes mean to ask: hard casting costs eight seconds
-	/// of GCD and is only worth it when nobody else can do it instead. Comparing the sizes of two
-	/// sets of party healers does not answer it: that counts healers rather than raisers and, with the
-	/// player in neither set, leaves a lone healer without a hard cast.
-	///
-	/// The reference set lives in <see cref="DataCenter.AnyLivingRaiser(bool, bool)"/>, shared with
-	/// the Phoenix Down decision, which asks the same question with the player counted.
-	///
-	/// Healers only, as the option texts bind: every one of these modes says "other <i>healers</i>
-	/// are dead" in its own option text, and the
-	/// wider raiser set would hold the hard cast back because a Summoner is alive - an assumption
-	/// about what a stranger is going to do with a corpse. In an eight-man party with one healer
-	/// down that is the difference between the dead player getting up now and waiting on somebody
-	/// else. The feather keeps the wide set; there the option text says raiser.
-	/// </summary>
-	private static bool AnyOtherLivingRaiser()
-	{
-		return DataCenter.AnyLivingRaiser(excludeSelf: true, healersOnly: true);
-	}
-
 	private bool RaiseSpell(out IAction? act, bool mustUse)
 	{
 		act = null;

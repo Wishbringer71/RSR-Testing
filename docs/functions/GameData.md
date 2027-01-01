@@ -8,9 +8,9 @@ Hilfsprogramm, das Aktionen, Zustände und Rotationsgerüste aus den Spieldaten 
 
 ## GameData:Program
 
-Entry point for the RotationSolver GameData program. (1× bestätigt)
+Entry point for the RotationSolver GameData program. (beschrieben)
 
-[Program.cs](../../RotationSolver.GameData/Program.cs)
+[Program.Sqpack.cs](../../RotationSolver.GameData/Program.Sqpack.cs) · [Program.cs](../../RotationSolver.GameData/Program.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|

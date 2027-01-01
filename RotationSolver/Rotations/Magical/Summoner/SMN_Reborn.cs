@@ -207,37 +207,6 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		return base.HealSingleAbility(nextGCD, out act);
 	}
 
-	// Lowest percentage first, and the caster himself when there is nobody else.
-	//
-	// Not TargetType.LowHP, which sorts by CURRENT health points, not by share. Those are
-	// different questions and the difference decides who gets the heal: a caster at full health can
-	// hold fewer points than a tank at half, because the pools differ by that much. The sort then
-	// hands back somebody who needs nothing while the tank keeps falling - and the cast is spent.
-	//
-	// The game itself measures this action in shares, which settles which of the two is meant: the
-	// Rekindle effect text arms its heal-over-time "when HP falls below 75%". A target picked by
-	// points can therefore be one the follow-up effect will never trigger on.
-	//
-	// The self fallback is not a formality. Rekindle only exists during the Phoenix phase, so a
-	// cast that finds no target is lost with the phase, and 400 potency on oneself beats nothing.
-	private bool TryRekindle(out IAction? act)
-	{
-		// Asked from GeneralAbility, outside the heal dispatch that checks Scalebound and Shackled
-		// Healing - so it checks them itself.
-		if (StatusHelper.PlayerHealingPunished())
-		{
-			act = null;
-			return false;
-		}
-
-		if (RekindlePvE.CanUse(out act, targetOverride: TargetType.LowHPPercent))
-		{
-			return true;
-		}
-
-		return RekindlePvE.CanUse(out act, targetOverride: TargetType.Self);
-	}
-
 	// What the Lux Solaris decision says right now, and why and when it last chose to cast - kept
 	// apart, because casting spends Refulgent Lux and the current line turns to "no Refulgent Lux"
 	// in the next frame. A choice is not yet a cast (the dispatch can still pick another action in

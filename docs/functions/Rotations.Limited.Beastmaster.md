@@ -283,7 +283,7 @@ One of Stacks, Pairs, Alone. (abgeleitet)
 
 What the horn choice and Capture read (concept 01, "Zustandszeile", A489). (1× bestätigt)
 
-[BST_Reborn.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs)
+[BST_Reborn.Trace.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.Trace.cs)
 
 ## BST_Reborn.EnmityNote
 
@@ -301,19 +301,19 @@ What a familiar on a horn does for you, in the order B3 keeps it out at equal va
 
 A familiar on a horn, as the choice weighs it; on a Crucible board with the share of its HP left (1 elsewhere). A637: \`Lasts\` - its HP stand above the largest loss of one use measured on this board (always outside the Crucible). (1× bestätigt)
 
-[BST_Reborn.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs)
+[BST_Reborn.HornPlan.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.HornPlan.cs)
 
 ## BST_Reborn.HornPlanKey
 
 What the choice reads; a new plan only when one of these changes. (1× bestätigt)
 
-[BST_Reborn.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs)
+[BST_Reborn.HornPlan.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.HornPlan.cs)
 
 ## BST_Reborn.HornPlanScore
 
-Holds a horn plan's score, compared in this order: required familiars that heal or protect; places filled by one that wards part of the damage; the kind fitting the fight; an interrupter; more that outlast a use; damage; after a danger more that heal or protect; familiars kept; more that heal or protect; healing Tricks; HP; rank. (beschrieben)
+Holds a horn plan's score, compared in this order: required familiars that heal or protect; places filled by one that wards part of the damage; the kind fitting the fight; an interrupter; more that outlast a use; damage; after a danger more that heal or protect; familiars kept; more that heal or protect; healing Tricks; HP; rank. (Concept 01, B5; A637.) (beschrieben)
 
-[BST_Reborn.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs)
+[BST_Reborn.HornPlan.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.HornPlan.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|

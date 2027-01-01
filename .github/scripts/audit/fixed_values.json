@@ -1341,7 +1341,7 @@
    "reason": "The game's command of XBMContentsTreasure to take offer i ([2, i]; Daedalus 74659a6, CrucibleAutoPilot.TakeTreasure and CrucibleAutoPilotRules, recorded 25.10.2026 in field use). Not a tuned value; RSR sends it only on his click."
   },
   {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.HornPlan.cs",
    "code": "private const uint StageEntriesBuilt = 2;",
    "values": [
     "2"
@@ -3080,7 +3080,7 @@
    "reason": "The runs kept per Crucible board for Score's odds (Z29): odd so a majority never ties, the smallest odd count above twice the spread threshold (SpreadRuns 2, A729) so a majority stands on more runs than that threshold; more would hold an earlier game version longer. A count of the store, chosen against that trade-off, not a figure of the game (A1062)."
   },
   {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.HornPlan.cs",
    "code": "var worstClicks = 2 * Horns.Length;",
    "values": [
     "2"
@@ -3090,7 +3090,7 @@
    "reason": "Clicks the worst horn order needs on the Crucible horn screen: each horn cleared once and picked once (K6, 'Klicks'). A count of the toggle mechanics, not a figure of the game (A1188)."
   },
   {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.HornPlan.cs",
    "code": "if (_hornScreenClicks >= 2 * worstClicks)",
    "values": [
     "2"
