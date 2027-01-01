@@ -94,6 +94,7 @@
 {"k":"DataCenter.CalculatedActionAhead","c":"9ce25a15c748","t":"39dd01145f48","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CanCleanse","c":"0e6e36c81de3","t":"72bc0e4c16d4","w":"session-2026-12-31","s":"2026-12-31T19:15Z","v":[]}
 {"k":"DataCenter.CanRaise()","c":"314d5dce577c","x":"True when the player has any means to raise: a Phoenix Down allowed by its setting, a healer, Summoner, Arcanist or Red Mage at the raise level, or a raise from a phantom job or a Variant or Criterion dungeon. False in PvP. MP and cooldowns are not checked.","w":"main","s":"2026-12-31T19:16Z","v":[]}
+{"k":"DataCenter.CanStrike(IBattleChara, IBattleChara)","c":"d2b68308d3a9","t":"b53d0ac28e3a","w":"session-1719","s":"2027-01-01T00:51Z","v":[]}
 {"k":"DataCenter.CastAimedAt(IBattleChara)","c":"4c9e2565e4a6","t":"6e0f9be31271","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CastCannotBeLeft(IBattleChara, float)","c":"f39d409c5d22","t":"fae7d3dfa3e1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CastCertainlyDodgeable(IBattleChara)","c":"cca589b35c10","t":"d048eef3ada6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

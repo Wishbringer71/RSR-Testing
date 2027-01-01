@@ -213,8 +213,8 @@
 {"k":"TargetUpdater.NamedInterruptsFirst(List<IBattleChara>)","c":"c1b0d3a7deab","t":"80b501cb9032","w":"session-1705","s":"2026-12-31T21:01Z","v":[]}
 {"k":"TargetUpdater.NoTankHoldsForTheParty(List<IBattleChara>, out IBattleChara?)","c":"d073d28c16d7","t":"4c0a526bee00","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"TargetUpdater.PartyListPlace(IBattleChara)","c":"548273f6e59c","t":"7f728b1b377f","w":"session-2026-12-31","s":"2026-12-31T19:36Z","v":[]}
-{"k":"TargetUpdater.ProvokeCannotWait(IBattleChara)","c":"39e8dbcd71fd","t":"3007fe1ed988","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"TargetUpdater.RefreshTargets()","c":"2697a640c371","x":"Rebuilds all target lists and the watches that depend on them in a fixed order and chooses the raise, cleanse, provoke and interrupt targets, the last two with their delays; of several interrupts the one BossModReborn names goes first. When no character can be targeted, it clears most of this instead.","w":"session-1705","s":"2026-12-31T21:02Z","v":[]}
+{"k":"TargetUpdater.ProvokeCannotWait(IBattleChara)","c":"f981fab809fc","t":"621a47ab5c08","w":"session-1719","s":"2027-01-01T00:51Z","v":[]}
+{"k":"TargetUpdater.RefreshTargets()","c":"8bca9daaba6f","x":"Rebuilds all target lists and the watches that depend on them in a fixed order and chooses the raise, cleanse, provoke and interrupt targets, the last two with their delays; of several interrupts the one BossModReborn names goes first. When no character can be targeted, it clears most of this instead.","w":"session-1719","s":"2027-01-01T00:52Z","v":[]}
 {"k":"TargetUpdater.SortByPartyList(List<IBattleChara>, bool)","c":"b1301f5409f1","t":"5e714ed4bf93","w":"session-2026-12-31","s":"2026-12-31T19:36Z","v":[]}
 {"k":"TargetUpdater.TraceDutyOnlyRaise()","c":"1c8833cf7515","t":"5fedb9c95685","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"TargetUpdater.TraceSpiked(IBattleChara)","c":"d1aa1c30206c","t":"043f8cc0210c","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}

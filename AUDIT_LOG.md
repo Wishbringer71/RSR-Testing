@@ -45923,6 +45923,14 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Vorhersage:* `listed-area-on-tanks-alone`.
 - *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1719 · Provokation ohne gewählte Verzögerung, sobald der Gegner das andere Mitglied schlagen kann (01.01.2027)
+
+- *Umfang:* Schritt 3, TODO-Zeile „Provokation“. `TargetUpdater.ProvokeCannotWait`, der einzige Leser der Verzögerung.
+- *Im Kampf:* Stirbt der Tank und steht der Heiler schon in Schlagweite des Bosses, wartete die gewählte Verzögerung bis nach dessen erstem Schlag, der in schwerem Inhalt töten kann. Jetzt endet sie, sobald der Gegner ihn aus dem Stand schlagen kann, auf ihn wirkt oder ihn traf. Mit der Vorgabe (keine Verzögerung) ändert sich nichts.
+- *Schlagweite:* Reichweite des Autoangriffs, den der Gegner in diesem Kampf zeigte. Im Spielblatt tragen 92 der ersten 200 so benannten Autoangriffe 3 Yalm, 23 tragen 25; ein fester Wert von 3 ließe Fernkämpfer aus. Vor dem ersten Schlag gilt Zeile 870, der gewöhnliche Angriff.
+- *Antithese:* „Dann ist die gewählte Verzögerung fast nie mehr sichtbar.“ Sie bleibt, solange der Gegner läuft; mehr gibt ihr Zweck (weniger mechanisch aussehen) nicht her, ohne ein Mitglied zu kosten.
+- *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -117,8 +117,8 @@ internal static partial class TargetUpdater
 
 	/// <summary>
 	/// Whether the provoke on <paramref name="enemy"/> must go now, whatever its delay says: the enemy attacks a tank (the
-	/// provoke takes it from a co-tank, where waiting risks him) or nobody, or it has already struck the member it turned
-	/// to since it turned.
+	/// provoke takes it from a co-tank, where waiting risks him) or nobody, or it can strike the member it turned to from
+	/// where it stands, casts at him, or has struck him since it turned.
 	/// </summary>
 	private static bool ProvokeCannotWait(IBattleChara enemy)
 	{
@@ -133,7 +133,7 @@ internal static partial class TargetUpdater
 			_provokeTurns[enemy.GameObjectId] = turn;
 		}
 
-		return DataCenter.LastStrikeByEnemy.TryGetValue(enemy.GameObjectId, out var strike)
+		return DataCenter.CanStrike(enemy, member) || DataCenter.LastStrikeByEnemy.TryGetValue(enemy.GameObjectId, out var strike)
 			&& strike.Target == member.GameObjectId && strike.At >= turn.Since;
 	}
 

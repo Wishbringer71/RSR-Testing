@@ -263,7 +263,7 @@ public static partial class Watcher
 				}
 			}
 
-			// Whom an enemy struck, and when: the provoke delay ends with its first hit on the member it turned to (A500).
+			// Whom an enemy struck, and when: the provoke delay ends at the latest with its first hit on the member it turned to (A500).
 			if (IsHostileSource(set) && set.Source is IBattleChara striker)
 			{
 				foreach (var effect in set.TargetEffects)
@@ -299,6 +299,11 @@ public static partial class Watcher
 					if (ReachedTarget(effect))
 					{
 						TankSwapWatch.RecordAutoAttack(swinger.GameObjectId, effect.TargetID);
+						if (swing.Range > 0 && IsHostileSource(set))
+						{
+							DataCenter.SwingReachByEnemy[swinger.GameObjectId] = swing.Range;
+						}
+
 						break;
 					}
 				}

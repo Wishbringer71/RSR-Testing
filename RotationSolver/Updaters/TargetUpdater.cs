@@ -104,6 +104,7 @@ internal static partial class TargetUpdater
 			EnemyDanger.Clear();
 			HitBurst.Clear();
 			DataCenter.LastStrikeByEnemy.Clear();
+			DataCenter.SwingReachByEnemy.Clear();
 			// Through the delays, so their timers start again with the next target instead of carrying this one over.
 			_ = _provokeDelay.Delay(false);
 			_ = _interruptDelay.Delay(false);
@@ -161,7 +162,7 @@ internal static partial class TargetUpdater
 		// "Unterbrechen, Betäuben, Provozieren: welcher Gegner", A612). The delay counts from the first one, as before, and
 		// never outlasts the point where the provoke could come too late (A500): taking the enemy from a co-tank
 		// - in danger, or ahead of a tankbuster - does not wait at all, and an enemy that turned to another member waits
-		// only until its first hit on him.
+		// only until it can strike him.
 		FillReady(DataCenter.ProvokeCandidates, _provokeQualified, _provokeDelay.Delay(_provokeQualified.Count > 0), ProvokeCannotWait);
 		ForgetProvokeTurns();
 		DataCenter.ProvokeTarget = DataCenter.ProvokeCandidates.Count > 0 ? DataCenter.ProvokeCandidates[0] : null;

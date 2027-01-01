@@ -207,7 +207,8 @@ Verzögerung nur unter der Schwelle, an der sie zu spät käme (seine Vorgabe, 0
 - *Provokation beim Gegner eines anderen Tanks* (in Gefahr oder vor einem Tankbuster, „Take the enemy from a co-tank in
   danger"): keine Verzögerung. Hier ist jeder Augenblick der, in dem der Tankbuster auf den Falschen fallen kann.
 - *Provokation eines Gegners, der sich einem anderen Mitglied zuwandte:* Sie wartet höchstens, bis er dieses Mitglied schlagen kann, also bis er in
-  seiner Angriffsreichweite steht oder es schon getroffen hat (`TargetUpdater.ProvokeCannotWait`). Im Kampf: Ein Gegner läuft auf den Heiler
+  seiner Angriffsreichweite steht, auf es wirkt oder es schon getroffen hat (`TargetUpdater.ProvokeCannotWait`). Seine Angriffsreichweite ist die des
+  Autoangriffs, den er in diesem Kampf zeigte (meist 3 Yalm, bei Fernkämpfern 25); vor dem ersten die des gewöhnlichen Angriffs im Spielblatt. Im Kampf: Ein Gegner läuft auf den Heiler
   zu; unterwegs darf die Provokation warten, bei der Ankunft geht sie. Bis zum ersten Treffer zu warten, wäre zu spät: Nach dem Tod des Tanks
   wendet sich ein Boss dem Heiler zu, der oft schon in Reichweite steht, und in schwerem Inhalt kann sein erster Schlag töten.
 - *Alte Werte:* Gespeicherte Konfigurationen mit genau Upstreams alter Vorgabe (0,5 bis 1 s) werden beim Laden auf 0

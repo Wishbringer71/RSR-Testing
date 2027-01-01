@@ -6265,6 +6265,16 @@
    "status": "exception",
    "loop": "A1717",
    "reason": "A heal spell started in the GCD after Starfall lands at the latest one GCD later: two GCDs, the lead CanBeHealed uses."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "private const uint PlainEnemyAttack = 870;",
+   "values": [
+    "870"
+   ],
+   "status": "exception",
+   "loop": "A1719",
+   "reason": "identity: the sheet row of the plain enemy auto-attack; its reach is read from the sheet"
   }
  ]
 }

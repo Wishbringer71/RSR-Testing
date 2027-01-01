@@ -229,10 +229,32 @@ internal static partial class DataCenter
 	internal static bool IsAreaCastEnemy(IBattleChara h) => h.IsEnemy() || AreaCastHelperIds.Contains(h.GameObjectId);
 
 	/// <summary>
-	/// Whom each enemy last struck, and when, from the effect handler. The provoke delay ends with an enemy's first hit on
+	/// Whom each enemy last struck, and when, from the effect handler. The provoke delay ends at the latest with an enemy's first hit on
 	/// the party member it turned to (A500).
 	/// </summary>
 	internal static readonly ConcurrentDictionary<ulong, (ulong Target, DateTime At)> LastStrikeByEnemy = new();
+
+	/// <summary>How far each enemy's auto-attack reaches, from the action it last swung with (concept 18, "Tarnung: Zufallsverzögerungen").</summary>
+	internal static readonly ConcurrentDictionary<ulong, float> SwingReachByEnemy = new();
+
+	// The plain attack most enemies swing with, for one that has not swung yet (row 870 "attack" of the action sheet).
+	private const uint PlainEnemyAttack = 870;
+
+	/// <summary>
+	/// Whether the enemy can strike this member from where both stand: hitbox to hitbox within the reach of its
+	/// auto-attack, as seen this fight or the plain one of the action sheet, or while it casts at him.
+	/// </summary>
+	internal static bool CanStrike(IBattleChara enemy, IBattleChara member)
+	{
+		if (enemy.IsCasting && enemy.CastTargetObjectId == member.GameObjectId)
+		{
+			return true;
+		}
+
+		var reach = SwingReachByEnemy.TryGetValue(enemy.GameObjectId, out var seen) ? seen
+			: Service.GetSheet<Action>().GetRowOrDefault(PlainEnemyAttack)?.Range ?? 0f;
+		return HorizontalDistance(enemy.Position, member.Position) - enemy.HitboxRadius - member.HitboxRadius <= reach;
+	}
 
 	/// <summary>
 	/// The dead another player is casting a raise on right now, by object id: the caster whose raise lands
