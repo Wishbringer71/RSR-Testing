@@ -5437,13 +5437,17 @@ folgt die Regel „Grundlage jedes Burstfensters: das Raster der Gruppe“ (Teil
   (beim Beschwörer 3 Yalm, darüber nur mit eingeschaltetem Schalter), und der Ausweg fragt sie nicht; er holte den
   Spieler sonst für Schaden aus einer sicheren Position (seine Vorgabe, CLAUDE.md, „Spielweise“). Preis: Steht er
   innerhalb der erlaubten Distanz, aber nicht am Ziel, und die Rotation wählt den Sprung nicht, bleibt dieser GCD leer.
-- *Reihenfolge nach Potenz je Sekunde (A1715):* Der stärkste GCD ist der mit der höchsten ersten Potenz je Wiederholzeit. Die
+- *Reihenfolge nach Potenz je Sekunde (A1715):* Der stärkste GCD ist der mit der höchsten ersten Potenz je Zeit, die er den GCD
+  belegt: seine Wiederholzeit bei der eigenen Geschwindigkeit, nie weniger als die Wirkzeit. Einen GCD mit eigener Abklingzeit
+  (Bohrer) fragt der Ausweg nicht. Die
   bloße Potenz stellte beim Mönch Six-sided Star (780 in 4 s) vor zwei gewöhnliche Waffenfertigkeiten (ab 320 in je 2 s). Unter
-  Perfect Balance fragt der Ausweg nur Waffenfertigkeiten, die eine Form verlangen: Six-sided Star verlangt keine, setzt kein
+  Perfect Balance fragt der Ausweg nur Waffenfertigkeiten mit Form (ihr Wirktext: „Changes form to“): Six-sided Star hat keine, setzt kein
   Chakra und schließt alle offenen; in einer anhaltenden Sperre füllte er die 20 s, und kein Blitz käme.
   Eine Aktion, die der Spieler abgeschaltet hat, bleibt auch im Ausweg aus: Die Prüfung auf den Schalter der Aktion
   (`IsActionEnabled`) gehört zu den zentralen und läuft vor den Bedingungen der Rotation. Übergangen wird dagegen jede
   Bedingung der Rotation (`ActionCheck`, `RotationCheck` und was sie vor ihrer Frage selbst prüft), auch ein Schalter.
+- *Kein DoT vor der Zeit im Ausweg (A1756):* In Bewegung erneuern die Heiler ihren DoT selbst vor der Zeit, mit Prüfung auf Mana und
+  Nutzen (`DotWorthWhileCastBlocked`) und beim Weißmagier hinter einem Schalter. Der Ausweg überginge beides.
 - *Zuerst, was die Rotation selbst schon gewählt hat (A1449):* Der Ausweg nimmt den stärksten GCD unter denen, die die Rotation seit
   ihrem Laden schon einmal von sich aus wählte. Erst wenn das Spiel davon keinen annimmt, fragt er die übrigen. Grund: Ein GCD hinter einem
   ausgeschalteten Schalter wird nie gewählt und fällt damit heraus, ohne dass RSR den Schalter kennen muss. Eine Aktion, die der Spieler von Hand
@@ -5500,8 +5504,12 @@ folgt die Regel „Grundlage jedes Burstfensters: das Raster der Gruppe“ (Teil
   22.12.2026 fünfmal: beim Weißmagier mit Sanctus (nach 1,9 s), Afflatus miseriae (5,2 s) und Windra (5,8 s), beim Schnitter
   zweimal mit Gibbet (2,5 s, gegen Shinryu). Die Zeile daneben nennt als Ablehnung der übrigen GCDs fast nur ein Ziel außer
   Reichweite, einen laufenden Zauber oder den Spielstatus; die Strecke zählt auch diese Zeit mit, deshalb liegt sie über einem
-  GCD. Bei Sanctus hielt die Rotation ihn für die Betäubung zurück, und kein anderer GCD hatte ein Ziel. Ob sich die Rotation
-  beim Schnitter und bei Windra selbst sperrte, ist offen.
+  GCD. Bei Sanctus hielt die Rotation ihn für die Betäubung zurück, und kein anderer GCD hatte ein Ziel. Bei Windra lief
+  der Weißmagier: 57 von 59 Bildern ohne Ziel, jeder andere Zauber mit Wirkzeit; keine Selbstsperre. Beim Schnitter war es eine
+  Selbstsperre (22.12.2026, 16:28:46 bis 16:29:04, an Spur und Mitschnitt): ein Lemuren-Stapel, in Bewegung, Communio nicht wirkbar, und
+  Schatten des Todes galt nur, wenn sein Status fällig war. Der Ausweg drückte den Knopf von Gibbet, unter Enshroud
+  Nichtsmäher, verbrauchte damit den letzten Stapel, und Communio entfiel zweimal in 16 s, beim zweiten Mal samt Perfectio. Die Füllung steht
+  jetzt in der Rotation (Konzept 01, „Communio beim letzten Lemuren-Stapel“).
 
 **Anforderungen**
 

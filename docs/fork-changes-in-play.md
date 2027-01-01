@@ -1667,6 +1667,8 @@ off.
 - **Machinist:** with `Only use Wildfire on Boss targets`, Heat is not held for Wildfire on trash;
   Wildfire cannot go out as Detonator; Queen Overdrive lands before a predicted untargetable phase.
 - **Samurai:** Meditate when no enemy is within 25 yalms in combat.
+- **Reaper: the last Lemure Shroud stays for Communio.** While you move, or a cast does not fit, Shadow of Death fills the
+  GCD until Communio can be cast. Only when Enshroud would end before that does a Reaping take the shroud.
 - **Reaper:** Hell's Ingress and Egress cannot go out as Regress. Soulsow also goes out in combat
   while no enemy is within 25 yalms, so every Harvest Moon after the first is there; with a
   BossModReborn module running and `Use BossModReborn's timeline for proactive mitigation` on, it waits
@@ -2032,6 +2034,8 @@ off.
   way, nor a button that shows another action, nor an attack that would carry you to the target. Not during mudras,
   Ten Chi Jin or dance steps, nor when RSR pauses on purpose: Phantom Flurry runs to its finisher, and Passage of Arms
   and Collective Unconscious stand until the announced hit. The trace writes "dynamic rotation: ...".
+  The stand-in is the one with the most potency for the time it takes, under Perfect Balance only a weaponskill with a
+  form, never Six-sided Star.
 - **White mage: a lily while moving instead of an early Dia.** While you move and no spell can start, a lily (Afflatus
   Rapture, else Afflatus Solace) now goes before Dia refreshed with time left, as long as two lilies are ready and no
   raidwide is announced; one lily stays for healing. Lilies grow back on time, so this costs no heal over the fight and

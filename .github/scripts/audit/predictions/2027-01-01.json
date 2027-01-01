@@ -82,5 +82,12 @@
   "kind": "each",
   "situation": "combat joined late: ",
   "match": "combat joined late: an enemy fighting the party was seen fighting -?\\d+[.,]\\d s before your combat status"
+ },
+ {
+  "id": "reaper-last-shroud-kept",
+  "archive": "A1756",
+  "kind": "absent",
+  "situation": "Reaper",
+  "match": "dynamic rotation: (Gibbet|Gallows|Richtpfahl|Galgen|Void Reaping|Cross Reaping|Nichtsmäher|Kreuzmäher) instead of none"
  }
 ]

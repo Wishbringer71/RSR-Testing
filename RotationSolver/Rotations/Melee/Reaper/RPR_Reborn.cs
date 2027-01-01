@@ -486,18 +486,17 @@ public sealed partial class RPR_Reborn : ReaperRotation
 			}
 			if (LemureShroud == 1)
 			{
-				if (CommunioPvE.EnoughLevel)
+				if (!IsMoving && CommunioPvE.CanUse(out act, skipAoeCheck: true))
 				{
-					if (!IsMoving && CommunioPvE.CanUse(out act, skipAoeCheck: true))
+					return true;
+				}
+
+				if (CommunioStillComes)
+				{
+					// The last shroud stays for Communio (concept 01, "Communio beim letzten Lemuren-Stapel", A1756).
+					if (ShadowOfDeathPvE.CanUse(out act, skipStatusProvideCheck: true))
 					{
 						return true;
-					}
-					else
-					{
-						if (ShadowOfDeathPvE.CanUse(out act, skipStatusProvideCheck: IsMoving))
-						{
-							return true;
-						}
 					}
 				}
 				else

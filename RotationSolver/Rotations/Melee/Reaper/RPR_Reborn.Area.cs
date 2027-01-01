@@ -15,6 +15,15 @@ public sealed partial class RPR_Reborn
 	}
 
 	/// <summary>
+	/// Whether Communio can still be cast before Enshroud ends if this GCD goes to another action. While it can, the last
+	/// shroud is kept for it: Communio and the Perfectio it may open bring far more than a Reaping (concept 01, "Communio beim
+	/// letzten Lemuren-Stapel", A1756).
+	/// </summary>
+	private bool CommunioStillComes => CommunioPvE.EnoughLevel && CommunioPvE.IsEnabled
+		&& StatusHelper.PlayerStatusTime(true, StatusID.Enshrouded)
+			>= DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal + CommunioPvE.Info.CastTime;
+
+	/// <summary>
 	/// Harvest Moon, as an area attack on the number of enemies it asks for or on whatever it can reach. In melee reach it asks for Death's Design where the
 	/// option does; out of it, it is the ranged GCD of a Reaper who keeps away, and waiting for a debuff that cannot be
 	/// applied from there loses it (concept 14, "Schnitter", A743).

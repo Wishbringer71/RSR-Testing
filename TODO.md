@@ -40,7 +40,6 @@ Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README
 
 ### Im Konzept entschieden, im Code zu bauen · N, R
 Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
-- *Ausweg aus dem Leerlauf:* Potenz je Wiederholzeit; unter Perfect Balance nur Waffenfertigkeiten mit Form; prüfen, ob sich der Schnitter und der Weißmagier selbst sperrten. Konzept 03.
 - *Sprünge:* Regress und Between the Lines mit Bodenprüfung; ohne BossModReborn hält eine wirkende Fläche am Landepunkt den Sprung; Loom nach der eigenen Laufgeschwindigkeit, Forked Raiju
   ohne Mindestweite; nach Hell's Ingress am Ziel Slice vor Harpe. Konzept 03.
 - *Crucible, Kader:* Kern nur aus den Rollen, fehlende Schwächen als Verlängerung in die Verluste gerechnet, je Größe das Team mit den meisten LP (`ChooseTeam`, `RiskSize`, `ScoreTeam`); ein mit kleinem

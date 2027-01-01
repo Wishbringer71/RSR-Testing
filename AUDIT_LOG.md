@@ -46307,6 +46307,16 @@ Anlass: Schritt 3, TODO-Zeile „Kampfbeginn“. Konzept 03, „Ein Kampf, der v
 - *Prüfgrad:* Code gelesen, Compile; im Spiel nicht beobachtet.
 - *Vorhersage:* Nach einer Wiederbelebung im Bosskampf steht „combat joined late: … s before your combat status“ in `DefenseTrace.log` (`combat-joined-late`); steht die Zeile nach einem gewöhnlichen Zug der Gruppe, ist die Schwelle eines GCD falsch.
 
+### A1756 · Ausweg aus dem Leerlauf: Potenz je Zeit und Formen; der letzte Lemuren-Stapel bleibt für Communio (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Ausweg aus dem Leerlauf“. Konzept 03 (A1715 entschieden), im selben Zug ergänzt; Konzept 01, „Communio beim letzten Lemuren-Stapel“, neu.
+- *Gebaut:* `DynamicFallback` ordnet nach Potenz je belegter GCD-Zeit, fragt unter Perfect Balance nur Waffenfertigkeiten mit „Changes form to“ im Wirktext. Verworfen: ein DoT vor der Zeit im Ausweg; die Heiler tun das in ihrer Rotation mit Manaprüfung und Schalter, und der Ausweg überginge beides.
+- *Geprüft: sperrte sich der Schnitter selbst?* Ja. Spur und Mitschnitt vom 22.12.2026 (Shinryu): 16:28:46.38 Communio begonnen, nach 0,4 s durch Laufen abgebrochen; bis 16:28:51.79 kein GCD; `Shadow of Death` je Bild dreimal „NoTarget“, weil sein Status noch lief. Der Ausweg nahm Nichtsmäher, der letzte Stapel und Communio waren weg; 16:29:04 dasselbe, samt Perfectio. Verlust rund 1.100 und 2.400 Potenz gegen je 580.
+- *Ursache:* `skipAoeCheck: IsMoving` statt der Statusprüfung im gespielten Build; Upstream hat das mit 7.5.8.36 berichtigt. Offen blieb der Stand ohne Bewegung mit gesperrtem Wirken (Wirkgrenze von BossMod, Laufvorhersage): dort galt die Statusprüfung weiter. Jetzt füllt Schatten des Todes in beiden Lagen, bis Enshroud kein Communio mehr zuließe, dann ein Reaping.
+- *Geprüft: sperrte sich der Weißmagier selbst?* Nein. 20:19:39 am 16.12.2026: In 57 von 59 Bildern hatte Windra kein Ziel, alles andere braucht Wirkzeit. Gegen das Laufen ohne Ziel hilft keine Rotation.
+- *Antithese:* Den letzten Stapel sofort als Reaping geben (280 bis 340 mehr als die Füllung) lohnt nur, wenn Communio nicht mehr kommt; genau das fragt `CommunioStillComes`.
+- *Prüfgrad:* an Spur und Mitschnitt gemessen (Ursache), Compile; die neue Regel im Spiel nicht beobachtet.
+- *Vorhersage:* Beim Schnitter steht kein Reaping und kein Gibbet mehr hinter „dynamic rotation: … instead of none“ (`reaper-last-shroud-kept`).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

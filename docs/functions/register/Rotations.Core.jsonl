@@ -130,7 +130,7 @@
 {"k":"CustomRotation.DisplayBaseStatus()","c":"69ce9c983de1","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.DisplayRotationStatus()","c":"5cc831bfa946","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.DotWorthWhileCastBlocked(IBaseAction, IBattleChara?)","c":"7c62e4c22ee0","t":"32fab5b3449f","w":"session-1740","s":"2027-01-01T03:18Z","v":[]}
-{"k":"CustomRotation.DynamicFallback()","c":"a79ebf023d74","t":"95ea224ef26f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.DynamicFallback()","c":"378f5dd6fa32","t":"22c4f0508c6d","w":"session-1756","s":"2027-01-01T05:17Z","v":[]}
 {"k":"CustomRotation.EarlyDotBeatsInstant(IBaseAction, IBaseAction, IBaseAction, IBattleChara?)","c":"393823a3087c","t":"bad8843d16d9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EarlyDotGains(IBaseAction, IBattleChara?, out float)","c":"409526123c09","t":"7450930ab84c","w":"session-1740","s":"2027-01-01T03:18Z","v":[]}
 {"k":"CustomRotation.EffectDurationOfAction(uint)","c":"521b3fd8263c","t":"8545f10abb4e","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
@@ -437,6 +437,7 @@
 {"k":"CustomRotation.PlanState","c":"b3f26855814a","t":"ea81eae0c4a6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Player","c":"cc039f75afa3","t":"b850057da489","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PlayerRegenerates()","c":"13324e17f8e6","t":"73b9d69e787d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.PotencyPerSecond(IBaseAction, float)","c":"8321556f1ec1","t":"3725f9de89ac","w":"session-1756","s":"2027-01-01T05:16Z","v":[]}
 {"k":"CustomRotation.PotionStrategy","c":"d767dc4d547e","t":"675a0081d741","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Potions","c":"b5e0cd8a0fdc","t":"a2d6bb7775b8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Potions.CanUseAtTime()","c":"f95c06f3155c","t":"98c1dea2acdf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}

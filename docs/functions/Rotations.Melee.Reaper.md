@@ -34,6 +34,7 @@ Rotation "Reborn", a ReaperRotation. (abgeleitet)
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. | Auszug |
 | BeatsFromItsSide(IBaseAction, EnemyPositional, IBaseAction) | Whether the enhanced single-target reap can go from its side now and deals more than the area on all it hits. | beschrieben |
 | BurstMedicineWindow | In front of Arcane Circle where Death's Design is renewed for it early, otherwise under it. | 1× bestätigt |
+| CommunioStillComes | Whether Communio can still be cast before Enshroud ends if this GCD goes to another action. | beschrieben |
 | CountDownAction(float) | Returns Harpe once the seconds left fall below its cast time plus CountDownAhead, before that Soulsow if usable, otherwise the base choice. | beschrieben |
 | DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: GluttonyPvE, EnshroudPvE, FeintPvE, base.DefenseAreaAbility(). | Auszug |
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: ArcaneCrestPvE, GluttonyPvE, EnshroudPvE, FeintPvE, base.DefenseSingleAbility(). | Auszug |

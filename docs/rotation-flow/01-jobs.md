@@ -1103,6 +1103,15 @@ hält der Schnitter Death's Design ohnehin, und die 10 % bekommt Harvest Moon da
   Wirkzeit später. Läuft der Schnitter nur aus 25 Yalm heraus, fällt Soulsow wie Meditate, sobald er steht, und bricht
   bei der ersten Bewegung ab; dafür steht danach Harvest Moon für den nächsten Rückzug bereit.
 
+**Communio beim letzten Lemuren-Stapel** (A1756). Communio (1.100 Potenz, 1,3 s Wirkzeit) braucht einen Lemuren-Stapel und gibt unter
+Perfectio Occulta Perfectio frei (1.300). Lässt es sich nicht wirken – der Schnitter läuft, oder das Wirken hielte einen Treffer nicht
+aus –, füllt Schatten des Todes (300) den GCD, auch wenn Death's Design noch läuft; der letzte Stapel bleibt liegen. Endet Enshroud, bevor
+danach noch ein Communio fertig würde, geht stattdessen das Reaping (580, verstärkt 640), denn sonst verfiele der Stapel ohne Wirkung.
+- *Warum nicht gleich das Reaping:* Es bringt 280 bis 340 mehr als die Füllung und kostet 1.100, mit Perfectio 2.400.
+- *Gemessen (22.12.2026, Shinryu):* Communio brach beim Laufen ab, danach standen 2,5 s ohne GCD, und der Ausweg aus dem Leerlauf
+  (Konzept 03) gab den letzten Stapel aus; 12 s später noch einmal, samt Perfectio.
+- *Grenze:* Schaltet der Spieler Communio aus, gilt die Regel nicht, und der Stapel geht wie vor Stufe 90 an ein Reaping.
+
 ### SAM
 
 ```

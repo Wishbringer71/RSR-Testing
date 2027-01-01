@@ -451,6 +451,12 @@ internal static partial class ActionTooltip
 	/// <summary>Whether the tooltip of <paramref name="actionId"/> says it interrupts its target (Flying Sardine).</summary>
 	public static bool InterruptsTarget(uint actionId) => Text(actionId).Contains("Interrupts target", StringComparison.Ordinal);
 
+	/// <summary>
+	/// Whether the tooltip of <paramref name="actionId"/> says it changes the Monk's form: under Perfect Balance such a
+	/// weaponskill opens a chakra, any other none.
+	/// </summary>
+	public static bool ChangesForm(uint actionId) => Text(actionId).Contains("Changes form to", StringComparison.Ordinal);
+
 	/// <summary>Whether the tooltip of <paramref name="actionId"/> says it takes the player down (Self-destruct, Final Sting).</summary>
 	public static bool IncapacitatesSelf(uint actionId) => Text(actionId).Contains("incapacitating self", StringComparison.Ordinal);
 

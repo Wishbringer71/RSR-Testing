@@ -139,6 +139,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [RedMageRotation.ManaHeldForEmbolden(int)](Rotations.Magical.RedMage.RedMageRotation.md#redmagerotation)
 - [RedMageRotation.ManaNeededNoPooling()](Rotations.Magical.RedMage.RedMageRotation.md#redmagerotation)
 - [RotationUpdater.ChangeRotation(ICustomRotation)](Updaters.md#rotationupdater)
+- [RPR\_Reborn.CommunioStillComes](Rotations.Melee.Reaper.md#rpr_reborn)
 - [RPR\_Reborn.GeneralGCD(out IAction?)](Rotations.Melee.Reaper.md#rpr_reborn)
 - [SageRotation.KardiaDue()](Rotations.Healer.Sage.SageRotation.md#sagerotation)
 - [SAM\_Reborn.AoeComboReaches](Rotations.Melee.Samurai.md#sam_reborn)

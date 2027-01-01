@@ -79,6 +79,7 @@
 {"k":"ActionTooltip.AreaOutdamagesSingle(uint, int, uint)","c":"e05dbeaf7454","t":"50889217135e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.CareKind","c":"7b53a58062fc","t":"16195c0d807e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.CareOf(uint)","c":"1a97d1bee150","t":"ecd139ae8cae","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.ChangesForm(uint)","c":"8d0f402f5132","t":"2c278a902742","w":"session-1756","s":"2027-01-01T05:16Z","v":[]}
 {"k":"ActionTooltip.CompareAreaToSingle(uint, int, uint, bool)","c":"5de8914dcf93","t":"36975ad90218","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionTooltip.DamagesEnemiesAround(uint)","c":"56c56d2e68b0","t":"532bfad9e9fd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.DeliversAttackAround(uint)","c":"b724beb4fb1f","t":"327080e718ab","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
