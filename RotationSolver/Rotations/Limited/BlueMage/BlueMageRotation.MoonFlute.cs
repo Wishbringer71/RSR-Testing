@@ -350,9 +350,13 @@ public partial class BlueMageRotation
 			var id = manager == null ? (byte)0 : manager->GetCurrentWeather();
 			if (id != _weatherId)
 			{
+				if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.Weather>(id, out var row))
+				{
+					return string.Empty;
+				}
+
 				_weatherId = id;
-				_weatherName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Weather>(Dalamud.Game.ClientLanguage.English)
-					.TryGetRow(id, out var row) ? row.Name.ToString() : string.Empty;
+				_weatherName = row?.Name.ToString() ?? string.Empty;
 			}
 
 			return _weatherName;

@@ -645,8 +645,12 @@ internal static class KillOrder
 	// Gear that makes the player immune to Death's Doom: the hourglass then falls as soon as it can.
 	private static bool DoomResisted()
 	{
-		_doomName ??= Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English)?.GetRowOrDefault(DeathDoom)?.Name.ToString() ?? string.Empty;
-		return _doomName.Length > 0 && BeastmasterRotation.WornResists(_doomName);
+		if (_doomName == null && EnglishSheet.TryRow<Lumina.Excel.Sheets.Status>(DeathDoom, out var doom))
+		{
+			_doomName = doom?.Name.ToString() ?? string.Empty;
+		}
+
+		return _doomName is { Length: > 0 } && BeastmasterRotation.WornResists(_doomName);
 	}
 
 	/// <summary>

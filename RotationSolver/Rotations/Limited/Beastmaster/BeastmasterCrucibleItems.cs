@@ -172,20 +172,19 @@ public partial class BeastmasterRotation
 		@"deals (?:ranged )?(?<type>[a-z]+)(?: physical)? damage with a potency of (?<potency>[\d,]+) to target and all enemies within (?<radius>\d+) yalms",
 		RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 
-	private static Dictionary<ushort, CrucibleItem> CrucibleItems => _crucibleItems ??= ReadCrucibleItems();
+	private static Dictionary<ushort, CrucibleItem> CrucibleItems => (_crucibleItems ??= ReadCrucibleItems()) ?? [];
 
 	/// <summary>
 	/// Reads every Crucible item from the English XBMItem sheet and sorts it by its effect text into a kind with
-	/// shares, element, duration and stacks. Leaves out items whose text fits no pattern; empty when the sheet is
-	/// missing.
+	/// shares, element, duration and stacks. Leaves out items whose text fits no pattern; null when the sheet could not
+	/// be read.
 	/// </summary>
-	private static Dictionary<ushort, CrucibleItem> ReadCrucibleItems()
+	private static Dictionary<ushort, CrucibleItem>? ReadCrucibleItems()
 	{
 		var items = new Dictionary<ushort, CrucibleItem>();
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English);
-		if (sheet == null)
+		if (!EnglishSheet.TrySheet<Lumina.Excel.Sheets.XBMItem>(out var sheet))
 		{
-			return items;
+			return null;
 		}
 
 		var texts = new Dictionary<ushort, string>();
@@ -448,8 +447,12 @@ public partial class BeastmasterRotation
 	{
 		if (!_statusNames.TryGetValue(statusId, out var name))
 		{
-			name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English)?.GetRowOrDefault(statusId)?.Name.ToString()
-				?? string.Empty;
+			if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.Status>(statusId, out var row))
+			{
+				return string.Empty;
+			}
+
+			name = row?.Name.ToString() ?? string.Empty;
 			_statusNames[statusId] = name;
 		}
 
@@ -1552,7 +1555,7 @@ public partial class BeastmasterRotation
 		}
 
 		var names = new List<string>();
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English);
+		_ = EnglishSheet.TrySheet<Lumina.Excel.Sheets.XBMItem>(out var sheet);
 		for (var i = 0; i < crucible->Inventory.Length; i++)
 		{
 			var id = crucible->Inventory[i].ItemId;
@@ -1727,7 +1730,12 @@ public partial class BeastmasterRotation
 		}
 
 		var potency = 0f;
-		var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(ClientLanguage.English)?.GetRowOrDefault(actionId)?.Name.ToString();
+		if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.Action>(actionId, out var action) || CrucibleItems.Count == 0)
+		{
+			return potency;
+		}
+
+		var name = action?.Name.ToString();
 		if (!string.IsNullOrEmpty(name))
 		{
 			foreach (var item in CrucibleItems.Values)

@@ -71,7 +71,7 @@ public partial class BeastmasterRotation
 		return Phrase.Raw(english);
 	}
 
-	/// <summary>A status an effect text names in English. The sheet is searched once a name.</summary>
+	/// <summary>A status an effect text names in English. The sheet is searched once a name, as soon as it can be read.</summary>
 	private static Phrase StatusWords(string english)
 	{
 		if (_statusWords.TryGetValue(english, out var known))
@@ -80,16 +80,18 @@ public partial class BeastmasterRotation
 		}
 
 		var words = Phrase.Raw(english);
-		if (Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English) is { } sheet)
+		if (!EnglishSheet.TrySheet<Lumina.Excel.Sheets.Status>(out var sheet))
 		{
-			foreach (var row in sheet)
+			return words;
+		}
+
+		foreach (var row in sheet)
+		{
+			if (string.Equals(row.Name.ToString(), english, StringComparison.OrdinalIgnoreCase))
 			{
-				if (string.Equals(row.Name.ToString(), english, StringComparison.OrdinalIgnoreCase))
-				{
-					words = Phrase.Named(english, Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>()?.GetRowOrDefault(row.RowId)?.Name.ToString()
-						is { Length: > 0 } name ? name : english);
-					break;
-				}
+				words = Phrase.Named(english, Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>()?.GetRowOrDefault(row.RowId)?.Name.ToString()
+					is { Length: > 0 } name ? name : english);
+				break;
 			}
 		}
 

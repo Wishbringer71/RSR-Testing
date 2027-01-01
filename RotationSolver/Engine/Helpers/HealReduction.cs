@@ -45,8 +45,9 @@ internal static partial class HealReduction
 	private static readonly List<(uint Amount, bool Critical)> _amounts = [];
 	private static readonly List<(IBattleChara Member, uint Only, uint Amount, bool Critical)> _bearers = [];
 
-	/// <summary>The statuses whose text says HP recovery is lowered or nullified, read once from the status sheet.</summary>
-	internal static HashSet<uint> ReducingStatuses => _reducing ??= BuildReducing();
+	/// <summary>The statuses whose text says HP recovery is lowered or nullified, kept once the status sheet is read.</summary>
+	internal static HashSet<uint> ReducingStatuses => (_reducing ??= BuildReducing()) ?? NothingRead;
+	private static readonly HashSet<uint> NothingRead = [];
 
 	// What a status says of the healing its bearer receives, in one sentence: "HP recovery via healing magic is reduced",
 	// "Healing effects received are reduced", "All HP restoration is nullified". Not the potency of the heals he casts
@@ -64,17 +65,16 @@ internal static partial class HealReduction
 
 	/// <summary>
 	/// Collects the ids of all statuses whose English text says the healing received is reduced or nullified, and adds
-	/// the nullifying ones to their own set as well; empty when the sheet is missing.
+	/// the nullifying ones to their own set as well; null when the sheet could not be read.
 	/// </summary>
-	private static HashSet<uint> BuildReducing()
+	private static HashSet<uint>? BuildReducing()
 	{
 		var result = new HashSet<uint>();
 		// The English sheet whatever the client's language: the phrases below are English, and a German client read its own
 		// texts, in which none of them stands - no status was found, and the area heals counted every bearer in full (A547).
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-		if (sheet == null)
+		if (!EnglishSheet.TrySheet<Lumina.Excel.Sheets.Status>(out var sheet))
 		{
-			return result;
+			return null;
 		}
 
 		foreach (var row in sheet)

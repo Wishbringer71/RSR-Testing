@@ -88,7 +88,7 @@
 {"k":"BlueMageRotation.ChannelPotency(IBaseAction, float)","c":"d1a7e564b25e","t":"fd17f361e998","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.CollectWindowSpells(float)","c":"22e43df309f0","t":"bb610aa2be05","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
 {"k":"BlueMageRotation.CooldownValue(IBaseAction)","c":"d80d6432f186","t":"f111a008c3c9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BlueMageRotation.CurrentWeather","c":"9baf06906f4e","t":"d15a6cd3e263","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.CurrentWeather","c":"e93158b7784c","t":"d15a6cd3e263","w":"session-1869","s":"2027-01-01T15:39Z","v":[]}
 {"k":"BlueMageRotation.DisplayBaseStatus()","c":"39bfa03034d6","s":"2026-12-31T18:00Z"}
 {"k":"BlueMageRotation.DoomOutpacesMissile(IBattleChara)","c":"8f6f2a7b531c","t":"c21c14f6134e","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
 {"k":"BlueMageRotation.ElementName(Aspect)","c":"ffaec6cef25f","t":"905036c5b401","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}

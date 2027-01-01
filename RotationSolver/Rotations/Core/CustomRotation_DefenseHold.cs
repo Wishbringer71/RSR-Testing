@@ -357,7 +357,7 @@ public partial class CustomRotation
 
 	private static readonly Dictionary<uint, StatusID[]> _effectStatuses = [];
 
-	// The beneficial statuses bearing the action's own name, read once from the English sheets.
+	// The beneficial statuses bearing the action's own name, kept once the English sheets are read.
 	private static StatusID[] OwnEffectStatusesOf(uint actionId)
 	{
 		if (_effectStatuses.TryGetValue(actionId, out var known))
@@ -365,12 +365,16 @@ public partial class CustomRotation
 			return known;
 		}
 
-		List<StatusID> found = [];
-		var actions = ECommons.DalamudServices.Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(Dalamud.Game.ClientLanguage.English);
-		var statuses = ECommons.DalamudServices.Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-		if (actions.TryGetRow(actionId, out var action))
+		if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.Action>(actionId, out var action)
+			|| !EnglishSheet.TrySheet<Lumina.Excel.Sheets.Status>(out var statuses))
 		{
-			var name = action.Name.ToString();
+			return [];
+		}
+
+		List<StatusID> found = [];
+		if (action is { } named)
+		{
+			var name = named.Name.ToString();
 			foreach (var row in statuses)
 			{
 				if (row.StatusCategory == (byte)StatusCategory.Beneficial && row.Name.ToString() == name)

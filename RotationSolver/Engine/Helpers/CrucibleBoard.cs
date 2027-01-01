@@ -281,7 +281,7 @@ internal static partial class CrucibleBoard
 	internal static IReadOnlyList<Hit> HeaviestHits
 		=> _areaLoadsIn == DataCenter.TerritoryID && _areaLoads.Fights > 0 ? _areaHeaviestHits : _allHeaviestHits;
 
-	private static List<(uint Row, Enemy[] Enemies)> Fights => _fights ??= Read();
+	private static List<(uint Row, Enemy[] Enemies)> Fights => (_fights ??= Read()) ?? [];
 
 	/// <summary>The fight in progress: its XBMBattleDetail row, 0 while none is told.</summary>
 	internal static uint Fight => _fight;
@@ -1047,14 +1047,13 @@ internal static partial class CrucibleBoard
 
 	/// <summary>
 	/// Reads the Crucible's fights and their enemies from the game sheets, and on the way fills the element names, each
-	/// fight's ailments and harms, each board's fights and the final fights. Returns an empty list when the battle
-	/// sheet is missing.
+	/// fight's ailments and harms, each board's fights and the final fights. Null when the battle sheet could not be
+	/// read.
 	/// </summary>
-	private static List<(uint Row, Enemy[] Enemies)> Read()
+	private static List<(uint Row, Enemy[] Enemies)>? Read()
 	{
 		var fights = new List<(uint Row, Enemy[] Enemies)>();
-		var elements = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMElement>(ClientLanguage.English);
-		if (elements != null)
+		if (EnglishSheet.TrySheet<Lumina.Excel.Sheets.XBMElement>(out var elements))
 		{
 			foreach (var element in elements)
 			{
@@ -1069,11 +1068,11 @@ internal static partial class CrucibleBoard
 		var sheet = Svc.Data.GetSubrowExcelSheet<Lumina.Excel.Sheets.XBMBattleDetail>();
 		if (sheet == null)
 		{
-			return fights;
+			return null;
 		}
 
 		var actions = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMBattleDetailAction>();
-		var statuses = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English);
+		_ = EnglishSheet.TrySheet<Lumina.Excel.Sheets.Status>(out var statuses);
 		var enemies = new List<Enemy>();
 		foreach (var row in sheet)
 		{
@@ -1318,7 +1317,7 @@ internal static partial class CrucibleBoard
 	private static void RefreshBmrInterrupts()
 	{
 		var opponents = DataCenter.BMRCrucibleOpponents;
-		if (ReferenceEquals(opponents, _bmrInterruptSource))
+		if (ReferenceEquals(opponents, _bmrInterruptSource) || !EnglishSheet.TrySheet<Lumina.Excel.Sheets.BNpcName>(out var names))
 		{
 			return;
 		}
@@ -1329,7 +1328,6 @@ internal static partial class CrucibleBoard
 		_bmrInterruptBattles.Clear();
 		_bmrInterruptKinds.Clear();
 		_ = Fights;
-		var names = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BNpcName>(ClientLanguage.English);
 		foreach (var opponent in opponents)
 		{
 			string? reason = null;
@@ -1359,7 +1357,7 @@ internal static partial class CrucibleBoard
 				{
 					foreach (var enemy in EnemiesOf(fight))
 					{
-						var name = names?.GetRowOrDefault(enemy.NameId)?.Singular.ToString();
+						var name = names.GetRowOrDefault(enemy.NameId)?.Singular.ToString();
 						if (!string.IsNullOrEmpty(name)
 							&& (namesCaster ? NamesCaster(reason, name) : string.Equals(name, opponent.Opponent, StringComparison.OrdinalIgnoreCase)))
 						{

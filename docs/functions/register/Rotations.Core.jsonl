@@ -421,7 +421,7 @@
 {"k":"CustomRotation.OutlivingTally.Count(IBattleChara)","c":"42aaf219e729","t":"578375f9ef34","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.OutputTally","c":"3139fcccc414","t":"7f1b6bfacea5","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.OutputTally.Count(IBattleChara)","c":"f7eeac3c6d82","s":"2026-12-31T18:00Z"}
-{"k":"CustomRotation.OwnEffectStatusesOf(uint)","c":"bd49491e2c46","t":"85edb8d67d81","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.OwnEffectStatusesOf(uint)","c":"2cfe99885a8d","t":"c5f924147493","w":"session-1869","s":"2027-01-01T15:38Z","v":[]}
 {"k":"CustomRotation.OwnGcdOrFallback(IAction?)","c":"7ae43a8c5db2","t":"a197102561de","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.OwnHealGcdGoes()","c":"9d9cebd06cc7","t":"6cf9c9ec1a60","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PackSlowed()","c":"a22e21848c60","t":"898701b113f7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}

@@ -1724,7 +1724,12 @@ internal static partial class GazeWatch
 	{
 		if (!_englishNames.TryGetValue(nameId, out var name))
 		{
-			name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BNpcName>(ClientLanguage.English)?.GetRowOrDefault(nameId)?.Singular.ToString() ?? string.Empty;
+			if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.BNpcName>(nameId, out var row))
+			{
+				return string.Empty;
+			}
+
+			name = row?.Singular.ToString() ?? string.Empty;
 			_englishNames[nameId] = name;
 		}
 
@@ -1762,7 +1767,7 @@ internal static partial class GazeWatch
 		// otherwise (A786). The gaze mark counts unless an inverted gaze carries the name: it does not tell the sense
 		// (#27363 and #27369, "Avert Your Eyes", both marked, the second inverted).
 		var texts = Texts_();
-		var row = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(ClientLanguage.English)?.GetRowOrDefault(actionId);
+		var read = EnglishSheet.TryRow<Lumina.Excel.Sheets.Action>(actionId, out var row);
 		var kind = Kind.None;
 		if (row is { } action && !action.IsPlayerAction)
 		{
@@ -1777,7 +1782,7 @@ internal static partial class GazeWatch
 				: Kind.None;
 		}
 
-		if (texts != null)
+		if (texts != null && read)
 		{
 			_kinds[actionId] = kind;
 		}

@@ -424,7 +424,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | OnMembers(IBaseAction) | Returns a version of this action that is aimed at party members instead of enemies. It is created once per action and reused. | beschrieben |
 | OnTerritoryChanged() | Handles actions when the territory changes. | 1× bestätigt |
 | OtherPlayerInParty(IBattleChara) | Returns whether the party holds a real player other than this one; NPC companions do not count. | beschrieben |
-| OwnEffectStatusesOf(uint) | The beneficial statuses bearing the action's own name, read once from the English sheets. | 1× bestätigt |
+| OwnEffectStatusesOf(uint) | The beneficial statuses bearing the action's own name, kept once the English sheets are read. | beschrieben |
 | OwnGcdOrFallback(IAction?) | Returns the rotation's own GCD and notes it as one the rotation uses; without one it returns the fallback GCD, which may be null. An action the player queued is passed on without being noted. | beschrieben |
 | OwnHealGcdGoes() | Whether the heal path of this GCD would cast a heal, asked of the rotation and the duty's phantom job under the same conditions as the path itself. | 1× bestätigt |
 | PackSlowed() | Whether the pack in reach is slowed - at least two enemies and at least half of them. | 1× bestätigt |

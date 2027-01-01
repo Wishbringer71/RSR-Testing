@@ -91,8 +91,8 @@ public partial class BeastmasterRotation
 		new(@"team of (?<min>\d+) (?:or|to) (?<max>\d+) familiars", System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
 	/// <summary>
-	/// Returns the team size ranges that earn the three small-team score bonuses, read once from the English score
-	/// bonus sheet and sorted by size; leaves out a bonus whose text does not match.
+	/// Returns the team size ranges that earn the three small-team score bonuses, kept once the English score
+	/// bonus sheet is read and sorted by size; leaves out a bonus whose text does not match.
 	/// </summary>
 	private static List<(int Min, int Max, CrucibleBoard.ScoreBonus Bonus, string Name)> Squads()
 	{
@@ -102,10 +102,14 @@ public partial class BeastmasterRotation
 		}
 
 		var squads = new List<(int Min, int Max, CrucibleBoard.ScoreBonus Bonus, string Name)>();
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMScoreBonus>(Dalamud.Game.ClientLanguage.English);
+		if (!EnglishSheet.TrySheet<Lumina.Excel.Sheets.XBMScoreBonus>(out var sheet))
+		{
+			return squads;
+		}
+
 		foreach (var bonus in new[] { CrucibleBoard.ScoreBonus.SquadI, CrucibleBoard.ScoreBonus.SquadII, CrucibleBoard.ScoreBonus.SquadIII })
 		{
-			if (sheet?.GetRowOrDefault((uint)bonus) is { } row
+			if (sheet.GetRowOrDefault((uint)bonus) is { } row
 				&& SquadSizes.Match(row.Unknown1.ToString()) is { Success: true } size)
 			{
 				squads.Add((int.Parse(size.Groups["min"].Value, System.Globalization.CultureInfo.InvariantCulture),

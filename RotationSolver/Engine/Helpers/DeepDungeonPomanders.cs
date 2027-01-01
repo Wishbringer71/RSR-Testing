@@ -153,8 +153,8 @@ internal static class DeepDungeonPomanders
 				_armedBeforeUse = _witchingArmed;
 				_witchingArmed &= when != Moment.AgainstAttacker;
 
-				var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonItem>(ClientLanguage.English)?
-					.GetRowOrDefault(slots[slot].RowId)?.Name.ToString() ?? slots[slot].RowId.ToString();
+				_ = EnglishSheet.TryRow<Lumina.Excel.Sheets.DeepDungeonItem>(slots[slot].RowId, out var named);
+				var name = named?.Name.ToString() ?? slots[slot].RowId.ToString();
 				dungeon->UsePomander((uint)slot);
 				NoteUse();
 				_pending = (slot, held.Count, DateTime.UtcNow, name);
@@ -209,7 +209,7 @@ internal static class DeepDungeonPomanders
 	/// <summary>A pomander or a stone went out.</summary>
 	internal static void NoteUse() => _usedAt = DateTime.UtcNow;
 
-	// Which of the effects an item has, and the radius of its action; -1 for none of them. Read once per item.
+	// Which of the effects an item has, and the radius of its action; -1 for none of them. Kept per item once its row is read.
 	private static (int Effect, float Radius) Describe(uint itemId)
 	{
 		if (_byItem.TryGetValue(itemId, out var known))
@@ -218,8 +218,12 @@ internal static class DeepDungeonPomanders
 		}
 
 		var described = (Effect: -1, Radius: 0f);
-		if (Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonItem>(ClientLanguage.English)?.GetRowOrDefault(itemId)
-			is { } row)
+		if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.DeepDungeonItem>(itemId, out var read))
+		{
+			return described;
+		}
+
+		if (read is { } row)
 		{
 			var tooltip = row.Tooltip.ToString();
 			for (var effect = 0; effect < Effects.Length; effect++)

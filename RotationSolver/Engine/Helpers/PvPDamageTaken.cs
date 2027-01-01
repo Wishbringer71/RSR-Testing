@@ -48,7 +48,8 @@ internal static partial class PvPDamageTaken
 	private static readonly Regex Whitespace = new(@"\s+", RegexOptions.Compiled);
 
 	private static Dictionary<uint, Change>? _changes;
-	private static int _requested;
+	// The zone of the last attempt: a failed read is tried again in the next one (A1869).
+	private static int _requestedIn = -1;
 
 	private static readonly Dictionary<ulong, float> _ofFrame = [];
 	private static long _frame = long.MinValue;
@@ -114,14 +115,19 @@ internal static partial class PvPDamageTaken
 	/// </summary>
 	private static Dictionary<uint, Change>? Changes()
 	{
-		if (_changes == null && Interlocked.Exchange(ref _requested, 1) == 0)
+		var zone = (int)DataCenter.TerritoryID;
+		if (_changes == null && Interlocked.Exchange(ref _requestedIn, zone) != zone)
 		{
 			// Off the game thread: the pass over both sheets is longer than a frame.
 			_ = System.Threading.Tasks.Task.Run(static () =>
 			{
 				try
 				{
-					var read = Read();
+					if (Read() is not { } read)
+					{
+						return;
+					}
+
 					Volatile.Write(ref _changes, read);
 					DefenseTrace.Line($"PvP damage taken: {read.Count} states with their figure from the action texts");
 				}
@@ -138,17 +144,15 @@ internal static partial class PvPDamageTaken
 	/// <summary>
 	/// Builds the PvP damage-taken table from the client's English action and status texts, joined by the status name;
 	/// statuses without a stated figure are left out. Also stores Guard's share and duration and the counter figures.
-	/// Empty when a sheet is missing.
+	/// Null when a sheet could not be read.
 	/// </summary>
-	private static Dictionary<uint, Change> Read()
+	private static Dictionary<uint, Change>? Read()
 	{
 		Dictionary<uint, Change> changes = [];
-		var actions = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(ClientLanguage.English);
-		var texts = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English);
-		var statuses = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English);
-		if (actions == null || texts == null || statuses == null)
+		if (!EnglishSheet.TrySheet<Lumina.Excel.Sheets.Action>(out var actions) || !EnglishSheet.TrySheet<ActionTransient>(out var texts)
+			|| !EnglishSheet.TrySheet<Lumina.Excel.Sheets.Status>(out var statuses))
 		{
-			return changes;
+			return null;
 		}
 
 		List<(uint Id, string Name, string Text)> pvp = [];

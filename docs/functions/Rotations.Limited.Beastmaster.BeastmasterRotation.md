@@ -68,10 +68,10 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | CostOf(ActionID) | = Service.GetSheet\<Lumina.Excel.Sheets.Action\>()?.GetRowOrDefault((uint)action) is { } row ? row.PrimaryCostValue : 0 | abgeleitet |
 | CountIn(string) | A count as the shop writes it, in the grouping of the client's language - "1.421" in German, "1,421" in English: the digits of the first number, whatever stands between its groups of three (A657). | 1× bestätigt |
 | CoversAilment(List\<CrucibleGear\>, List\<ushort\>, string) | True when a worn piece of gear or a held resistance item protects against the ailment. | beschrieben |
-| CrucibleFeedTable | = \_crucibleFeed ??= ReadCrucibleFeed() | abgeleitet |
-| CrucibleGearTable | = \_crucibleGear ??= ReadCrucibleGear() | abgeleitet |
+| CrucibleFeedTable | = (\_crucibleFeed ??= ReadCrucibleFeed()) ?? \[\] | abgeleitet |
+| CrucibleGearTable | = (\_crucibleGear ??= ReadCrucibleGear()) ?? \[\] | abgeleitet |
 | CrucibleInventory() | The board's director, where the run's items are held; null off a board. | 1× bestätigt |
-| CrucibleItems | = \_crucibleItems ??= ReadCrucibleItems() | abgeleitet |
+| CrucibleItems | = (\_crucibleItems ??= ReadCrucibleItems()) ?? \[\] | abgeleitet |
 | CrucibleTeamNow() | The team as the screen lists it now. | 1× bestätigt |
 | CrucibleTeamRequestRunning | K7 (A821): whether a requested team is still being set, one toggle at a time. | 1× bestätigt |
 | CrucibleTeamScreenOpen(out uint) | Whether the Crucible's team screen is open: the pet-party agent active, not in the horn screen, with a board in ContentId (Daedalus 74659a6, CrucibleRosterLoader), and not on a board - the team is fixed for the run, and there the same … | 1× bestätigt |
@@ -228,8 +228,8 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | IsPetActive(BeastmasterPet) | True when the familiar is assigned to any of the player's battlehorns, whether or not it is summoned; false for None. | beschrieben |
 | ItemBonusAtStake | K15 (A695): whether a use of an item now would cost a bonus of the score - "Sparsamkeit" or "Sammelleidenschaft". | 1× bestätigt |
 | ItemBonusPointsAtStake | K15 (A695): the points a use of an item now costs - "Sparsamkeit" while it stands, "Sammelleidenschaft" while ten are held. | 1× bestätigt |
-| ItemPotencyOfAction(uint) | K8 step 13 (A672): the potency of the damage item whose hit comes as action actionId - the action of the item's English name ("Fang of Wind", action 47011) -, 0 for any other action. | 1× bestätigt |
-| ItemsOfKind(string) | The rows of the English XBMItem sheet whose kind - XBMItemType, Lumina's Unknown13 - has this English name; none when a sheet is missing. | beschrieben |
+| ItemPotencyOfAction(uint) | K8 step 13 (A672): the potency of the damage item whose hit comes as action actionId - the action of the item's English name ("Fang of Wind", action 47011) -, 0 for any other action. | beschrieben |
+| ItemsOfKind(string) | The rows of the English XBMItem sheet whose kind - XBMItemType, Lumina's Unknown13 - has this English name; null when a sheet could not be read. | beschrieben |
 | ItemWords(string) | An item or a piece of gear an effect text names in English; as it stands where the text names no single one. | 1× bestätigt |
 | JobGauge | The gauge at RSR's own fixed offsets, from before ClientStructs carried it. | 1× bestätigt |
 | KeepsNoItemBonus(IBattleChara) | K15: whether the items that guard against no present danger - insurance, damage, healing nothing needs - stay in the inventory for an item bonus: "Sparsamkeit" still stands or "Sammelleidenschaft" is held (A695), and the player's HP carry … | 1× bestätigt |
@@ -366,16 +366,16 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | RawLoad(List\<CrucibleGear\>, ShopLoad) | The load of a fight with this gear, as a share of your HP: the mean, the heaviest and its physical and magic parts, and the extra healing of the gear. | 1× bestätigt |
 | ReadAbsorb(string) | Reads from an English gear text the chance (0..1) to absorb an element's damage as HP and that element; zero for both when the text has none or names an unknown element. | beschrieben |
 | ReadBlockStrength(string) | Sums all Block Strength bonuses in an English gear text as a share (0.1 for 10%); 0 when there is none. | beschrieben |
-| ReadCrucibleFeed() | Reads every familiar feed from the English XBMItem sheet: stat changes as shares, HP restored, self-harm, special effects and the kins it suits. Reductions of damage taken count as positive; empty when a sheet is missing. | beschrieben |
-| ReadCrucibleGear() | Reads every piece of beast gear from the English XBMItem sheet: stat changes as shares, resisted ailments, revival, statuses granted on events and other effects. Reductions of damage taken count as positive; empty when a sheet is missing. | beschrieben |
-| ReadCrucibleItems() | Reads every Crucible item from the English XBMItem sheet and sorts it by its effect text into a kind with shares, element, duration and stacks. Leaves out items whose text fits no pattern; empty when the sheet is missing. | beschrieben |
+| ReadCrucibleFeed() | Reads every familiar feed from the English XBMItem sheet: stat changes as shares, HP restored, self-harm, special effects and the kins it suits. Reductions of damage taken count as positive; null when a sheet could not be read. | beschrieben |
+| ReadCrucibleGear() | Reads every piece of beast gear from the English XBMItem sheet: stat changes as shares, resisted ailments, revival, statuses granted on events and other effects. | beschrieben |
+| ReadCrucibleItems() | Reads every Crucible item from the English XBMItem sheet and sorts it by its effect text into a kind with shares, element, duration and stacks. Leaves out items whose text fits no pattern; null when the sheet could not be read. | beschrieben |
 | ReadFeedContext() | Collects what choosing feed needs: the physical and magic share of the final fight's enemies, or all as other damage when they are unknown, and each team familiar's current HP share. | beschrieben |
 | ReadHoldings(out List\<ushort\>, out int, out List\<CrucibleGear\>, out int, out uint) | K13, K17: what the player holds on the board - the items of the board's inventory and its slots, the gear as the board's windows last listed it and its slots (before the first shop one free slot is assumed, concept 21, K13, Gegenthese 1) … | beschrieben |
 | ReadInventory(out List\<ushort\>, out int) | The items in the board's inventory and its slots; none off a board. | beschrieben |
 | ReadOfferedShare(int, int) | Returns whether a prompt is open over the campsite window. | beschrieben |
 | ReadProcs(string) | Reads the statuses a piece of beast gear grants on an event from its English text: trigger, chance, effect kind and share, duration in seconds and stacks. Skips events it does not know; an effect it does not know becomes Other. | beschrieben |
 | ReadProfile(BeastmasterPet, FamiliarRow) | What the familiar's actions bring at the player's synced level, from their tooltips (ActionTooltip keeps each text per level). | beschrieben |
-| ReadRichesTokens() | Reads the number of territory tokens the Rolling in Riches bonus requires from its English condition text; 0 when the sheet or the number is missing. | beschrieben |
+| ReadRichesTokens() | Reads the number of territory tokens the Rolling in Riches bonus requires from its English condition text; 0 when the number is missing, null when the sheet could not be read. | beschrieben |
 | ReadStats(string) | Sums the stat changes an item's English text states ("Maximum HP +10%"). Whole words only: "Physical Damage Dealt +25%" (Egg Simular) is no "Damage Dealt". | beschrieben |
 | RecastExtraPerSecond(float) | A1026: the potency a second rapid rapid recast brings beyond none - for each ability with a recast that dealt damage, the part of its uses that waits on its recast (uses a second x its recast with the rapid recast worn, at most 1) comes 1 … | 1× bestätigt |
 | Recommend(List\<(int Row, ushort Item, int Price)\>) | Picks the best offer of an open Crucible treasure and writes a verdict for every offer weighed. | beschrieben |
@@ -404,7 +404,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | ReviveGoes(IBattleChara, BeastmasterPet) | A1235 (concept 21, "Horn der Rückkehr", rule 1): whether a horn goes to pet. | 1× bestätigt |
 | ReviveNext() | The fallen familiar the next horn goes to, asked of each one in the order of their use; none while each is kept from it. | 1× bestätigt |
 | ReviveWhy() | A1019: the shop's and the treasure's line for a Blessed Horn - what it can still do, measured. | beschrieben |
-| RichesTokens | = \_richesTokens ??= ReadRichesTokens() | abgeleitet |
+| RichesTokens | = (\_richesTokens ??= ReadRichesTokens()) ?? 0 | abgeleitet |
 | RiskSize(uint, Dictionary\<int, List\<TeamCandidate\>\>, int, int, TeamHealth, bool, out bool) | Z29 (A1062, concept 21, "Score mit Risiko"): of the sizes from the full one down to the core, each its best team, those whose odds over the runs counted exceed half, the one of the most points in a won run (TeamValue), the larger on a tie. | beschrieben |
 | RoleHolders(List\<TeamCandidate\>, KinNeeds) | K7 (A806, A807, A971): the roles in a team, counted as the order counts them (ChooseTeam) - the first two that heal or protect, and the first familiar of each kin the board asks for; a healer of such a kin holds both, and one among the … | 1× bestätigt |
 | RunChance(uint, List\<TeamCandidate\>, int, TeamHealth) | Z29 (A1062, A1758; concept 21, "Gewinnchance eines Kaders"): the team's chance over the runs kept for board - won ones at its rank step or below, lost ones at any. | beschrieben |
@@ -438,12 +438,12 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | SpoilsInflow() | A1009: the items, gear and healing the spoils bring before the final fight; nothing while the way is not read. | **verlässlich** |
 | SpoilsYield() | A1009: the mean of one fight's spoils over every run counted - items, gear, healing; null before the first. | 1× bestätigt |
 | SquadPoints(uint, int) | K7 (A698, A807): the points \`board\` grants for the "In Unterzahl" step a team of \`count\` familiars falls in; 0 for none. | 1× bestätigt |
-| Squads() | Returns the team size ranges that earn the three small-team score bonuses, read once from the English score bonus sheet and sorted by size; leaves out a bonus whose text does not match. | beschrieben |
+| Squads() | Returns the team size ranges that earn the three small-team score bonuses, kept once the English score bonus sheet is read and sorted by size; leaves out a bonus whose text does not match. | beschrieben |
 | StacksHeld(IBattleChara, string) | A677: the stacks of the status of this English name on the character; 0 without it. | 1× bestätigt |
 | StacksSpare(float, double, int, int, (string Status, float Taken, int Max)?) | A676, A677: the load an item spares - the share of the enemy HP it takes of the load left, and the kill stacks it grants (one a kill, up to the most) on what is left after it, each taking its share off the damage you take. | 1× bestätigt |
 | StartCrucibleBoard() | K7: presses the board choice's start button as a mouse click does; the duty confirmation follows by itself. | 1× bestätigt |
 | StatusName(uint) | Returns the English name of the status from the game sheet, cached per id; an empty string for an unknown id. | beschrieben |
-| StatusWords(string) | A status an effect text names in English. The sheet is searched once a name. | 1× bestätigt |
+| StatusWords(string) | A status an effect text names in English. The sheet is searched once a name, as soon as it can be read. | beschrieben |
 | StopKnownToLand(FamiliarProfile, IBattleChara, bool) | True when the stop of profile is known to land on enemy: with byTrick, when a Nightmare is known to hold its kind; else by its row on a board, or by a stun that landed on its kind this session. | beschrieben |
 | StopOf(FamiliarProfile) | The status by which a stopping Tempered Release stops (concept 21, K5, A589): Stun, or Petrify for Petrification and Deep Freeze - XBMPet marks the chimera, whose Release "deeply freezes", as inflicting Petrify. | 1× bestätigt |
 | StopsAttackers(FamiliarProfile, IBattleChara?) | = StopsPack(profile, target, false, false) | abgeleitet |
@@ -469,7 +469,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | TPCount | = Gauge-\>TPGauge | abgeleitet |
 | TPExtraPerSecond(float, float) | A1026: the TP a second a set with accumulation and recover gains beyond none. | 1× bestätigt |
 | TPRestoredByStacks(int) | Returns 40 plus 70 per Instinct stack, Rally's formula and the fallback where the effect text gives no figure; Rallying Cheer's own standard is 30, so read RestoredByStacks for it. | beschrieben |
-| TraceHeldItems(InstanceContentCrucibleOfTheUnbroken\*) | A665: at the start of each fight, once it is known, and at its end, the items held - what is left after the final fight is lost. | 1× bestätigt |
+| TraceHeldItems(InstanceContentCrucibleOfTheUnbroken\*) | A665: at the start of each fight, once it is known, and at its end, the items held - what is left after the final fight is lost. | beschrieben |
 | TracePace(List\<ushort\>) | A830: the pace the gear held gives the team, and what it is weighed with - for the trace, once the gear changes. | 1× bestätigt |
 | TraceWaiting(CrucibleItem, ushort, string) | A665: once per run, fight and item, that a damage item waits and for whom. | **verlässlich** |
 | TradeFor(ushort, int, int, List\<ushort\>, List\<CrucibleGear\>, int, int, uint) | A1015 (concept 21, "Plätze über das Brett", 6): the trade that buys offer in a shop where its kind has no slot free or tokens do not pay it - the held pieces to sell: with the kind full the one of that kind worth least, then for tokens … | 1× bestätigt |
@@ -480,13 +480,13 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | TrickValue(FamiliarProfile, IBattleChara?, bool) | Returns what profile's Trick brings around target: its potency times the enemies it reaches (one, or every hostile in combat within its radius of the target, cones and lines too); in the Crucible each hit on a weakness counts with the … | beschrieben |
 | TrueRank(TeamCandidate, int, out bool) | K7 (A803, A799): a familiar's true rank - the higher of the game's and the last result window's; \`known\` false when neither gives one, or one that contradicts the game's flag above the sync - then a familiar above the sync stands at the … | 1× bestätigt |
 | TryItem(InstanceContentCrucibleOfTheUnbroken\*, int, CrucibleItemKind, out CrucibleItem) | Returns whether slot holds an item of kind, and that item; asked for a heal, also one that heals while a piece of beast gear worn is carried, seen as a heal. | beschrieben |
-| UncountedEffects(ushort) | What a piece of gear does that the scale does not measure, from its English effect text: a stat of its own name other than those the scale reads (A830: the pace stats; A1016: block strength; A1023: loot and tokens; A1026: TP accumulation … | 1× bestätigt |
+| UncountedEffects(ushort) | What a piece of gear does that the scale does not measure, from its English effect text: a stat of its own name other than those the scale reads (A830: the pace stats; A1016: block strength; A1023: loot and tokens; A1026: TP accumulation … | beschrieben |
 | Unworn(List\<(int Row, ushort Item, int Price)\>, List\<CrucibleGear\>) | The offers without gear already worn (A657): a shop lists a piece you wear, and the game refuses to sell it - "You already own the Mythril Armor" - while the list weighed it as a second piece on the first. | 1× bestätigt |
 | UseCrucibleItems(float, uint, uint, bool, bool) | Uses at most one board item at a time through the soft target. | beschrieben |
 | WatchCapture() | A2 (concept 01, A523, A528): follows every living enemy in combat that would be a familiar the player lacks - when the mark of Capture arrives on it, measured from the press, and whether RSR or the player pressed it; whether it falls … | beschrieben |
 | WaveBeatsCombo(IBattleChara?) | Returns whether, on a board, Quelling Wave deals more on target than the axe combo's mean step: its potency with the measured weakness bonus against the mean of Smash Axe, Axeblade Bite and Shieldsplitter, each with the bonus where it hits … | beschrieben |
 | WeakShare(FamiliarProfile, uint, bool, bool) | K1 over every source (concept 21, A586): the share of profile's damage whose source strikes weakness - its auto-attack, Trick and, on a horn that spends One with Nature on it ( release), Tempered Release, each with its share of familiar … | 1× bestätigt |
-| WearsGearNamed(string) | A666: whether the gear this run wears holds a piece of the English name name ("crimson ribbon"), as an item's text names it after "When carrying". | 1× bestätigt |
+| WearsGearNamed(string) | A666: whether the gear this run wears holds a piece of the English name name ("crimson ribbon"), as an item's text names it after "When carrying". | beschrieben |
 | WeightOf(uint, float) | A1243: what a protective item is worth in a battle entered with \`hp\` of the player's HP: a battle whose deepest dip takes him below his potion line before any that does not, by that dip; one of the others by the raw damage it deals, which … | 1× bestätigt |
 | Without(List\<(int Row, ushort Item, int Price)\>, List\<CrucibleShopPick\>) | A1011: the offers no pick has taken. | **verlässlich** |
 | WornFactors(bool) | K10 Campsite (A661): what the gear worn in this run makes of the player's defences - his maximum HP (1 + its raises), the damage he takes, and his physical and magic vulnerability with evasion, each as a factor, multiplied over the pieces … | 1× bestätigt |

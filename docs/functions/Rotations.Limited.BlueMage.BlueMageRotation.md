@@ -35,7 +35,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | ChannelPotency(IBaseAction, float) | What the ticks of channel deal to one enemy within seconds, at most over the channel's length; 0 where its text states no figure. | 1× bestätigt |
 | CollectWindowSpells(float) | Fills the list of spells worth casting in a Moon Flute window: ready time, recast, casts needed and potency beyond the filler, best per GCD first. Covers slotted damage spells on longer recasts and damage over time. | beschrieben |
 | CooldownValue(IBaseAction) | The potency a second a damaging spell with a recast of its own brings over a long fight: all its hits, charges and damage over time, as the Moon Flute's window counts them, less the filler in the GCDs it takes, over the recast. | 1× bestätigt |
-| CurrentWeather | The weather over the player by its English name, as the effect texts name it; empty where the game names none. | 1× bestätigt |
+| CurrentWeather | The weather over the player by its English name, as the effect texts name it; empty where the game names none. | beschrieben |
 | DisplayBaseStatus() | ImGui.TextWrapped($"Aetheric Mimicry Role: {BlueId}"); | abgeleitet |
 | DoomOutpacesMissile(IBattleChara) | Whether Doom beats Missile on this enemy: Missile has worked on its kind, which is then open to Doom too, and so much of the fight is left that halving it with every GCD until Doom would kill leaves more than one filler. | beschrieben |
 | ElementName(Aspect) | Returns the word for an element in the window's text: fire, ice, wind, earth, lightning or water; for any other aspect the enum's own name. | beschrieben |

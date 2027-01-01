@@ -693,17 +693,21 @@ public partial class BeastmasterRotation
 
 	// K15 (A829): the tokens "Talerregen" asks for, read from its English condition ("at least 2,000 territory tokens");
 	// 0 while the sheet does not name them.
-	private static int RichesTokens => _richesTokens ??= ReadRichesTokens();
+	private static int RichesTokens => (_richesTokens ??= ReadRichesTokens()) ?? 0;
 	private static int? _richesTokens;
 
 	/// <summary>
 	/// Reads the number of territory tokens the Rolling in Riches bonus requires from its English condition text; 0
-	/// when the sheet or the number is missing.
+	/// when the number is missing, null when the sheet could not be read.
 	/// </summary>
-	private static int ReadRichesTokens()
+	private static int? ReadRichesTokens()
 	{
-		var text = ECommons.DalamudServices.Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMScoreBonus>(Dalamud.Game.ClientLanguage.English)
-			?.GetRowOrDefault((uint)CrucibleBoard.ScoreBonus.RollingInRiches)?.Unknown1.ToString() ?? string.Empty;
+		if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.XBMScoreBonus>((uint)CrucibleBoard.ScoreBonus.RollingInRiches, out var bonus))
+		{
+			return null;
+		}
+
+		var text = bonus?.Unknown1.ToString() ?? string.Empty;
 		var start = 0;
 		while (start < text.Length && !char.IsAsciiDigit(text[start]))
 		{

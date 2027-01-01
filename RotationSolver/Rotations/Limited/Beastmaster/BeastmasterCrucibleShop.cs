@@ -340,7 +340,7 @@ public partial class BeastmasterRotation
 			return false;
 		}
 
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English);
+		_ = EnglishSheet.TrySheet<Lumina.Excel.Sheets.XBMItem>(out var sheet);
 		foreach (var id in seen.Gear)
 		{
 			if (sheet?.GetRowOrDefault(id) is { } row && string.Equals(row.Unknown2.ToString(), name, StringComparison.OrdinalIgnoreCase))
@@ -2632,7 +2632,8 @@ public partial class BeastmasterRotation
 	// accumulation, rapid recast, movement) and the resistances steps 2 and 4 weigh.
 	private static string UncountedEffects(ushort id)
 	{
-		var text = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English)?.GetRowOrDefault(id)?.Unknown3.ToString();
+		_ = EnglishSheet.TryRow<Lumina.Excel.Sheets.XBMItem>(id, out var row);
+		var text = row?.Unknown3.ToString();
 		if (string.IsNullOrEmpty(text))
 		{
 			return string.Empty;
@@ -2869,7 +2870,7 @@ public partial class BeastmasterRotation
 
 	private static Dictionary<ushort, CrucibleFeed>? _crucibleFeed;
 	private static string _feedTraced = string.Empty;
-	private static Dictionary<ushort, CrucibleFeed> CrucibleFeedTable => _crucibleFeed ??= ReadCrucibleFeed();
+	private static Dictionary<ushort, CrucibleFeed> CrucibleFeedTable => (_crucibleFeed ??= ReadCrucibleFeed()) ?? [];
 
 	// K14 (A657, A662): each familiar's feed slots as the familiar window last showed them in this run - how many it holds, how
 	// many it can hold, which - and its name in the client's language; counted up at each change for the shop's key.
@@ -3370,16 +3371,14 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// The rows of the English XBMItem sheet whose kind - XBMItemType, Lumina's Unknown13 - has this English name; none when a
-	/// sheet is missing.
+	/// The rows of the English XBMItem sheet whose kind - XBMItemType, Lumina's Unknown13 - has this English name; null when a
+	/// sheet could not be read.
 	/// </summary>
-	private static IEnumerable<Lumina.Excel.Sheets.XBMItem> ItemsOfKind(string name)
+	private static List<Lumina.Excel.Sheets.XBMItem>? ItemsOfKind(string name)
 	{
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English);
-		var kinds = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItemType>(ClientLanguage.English);
-		if (sheet == null || kinds == null)
+		if (!EnglishSheet.TrySheet<Lumina.Excel.Sheets.XBMItem>(out var sheet) || !EnglishSheet.TrySheet<Lumina.Excel.Sheets.XBMItemType>(out var kinds))
 		{
-			yield break;
+			return null;
 		}
 
 		var wanted = uint.MaxValue;
@@ -3391,24 +3390,32 @@ public partial class BeastmasterRotation
 			}
 		}
 
+		var rows = new List<Lumina.Excel.Sheets.XBMItem>();
 		foreach (var row in sheet)
 		{
 			if (row.Unknown13 == wanted)
 			{
-				yield return row;
+				rows.Add(row);
 			}
 		}
+
+		return rows;
 	}
 
 	/// <summary>
 	/// Reads every familiar feed from the English XBMItem sheet: stat changes as shares, HP restored, self-harm,
-	/// special effects and the kins it suits. Reductions of damage taken count as positive; empty when a sheet is
-	/// missing.
+	/// special effects and the kins it suits. Reductions of damage taken count as positive; null when a sheet could not
+	/// be read.
 	/// </summary>
-	private static Dictionary<ushort, CrucibleFeed> ReadCrucibleFeed()
+	private static Dictionary<ushort, CrucibleFeed>? ReadCrucibleFeed()
 	{
 		var feeds = new Dictionary<ushort, CrucibleFeed>();
-		foreach (var row in ItemsOfKind("Feed"))
+		if (ItemsOfKind("Feed") is not { } rows)
+		{
+			return null;
+		}
+
+		foreach (var row in rows)
 		{
 			var text = row.Unknown3.ToString();
 			var stats = ReadStats(text);
@@ -3436,17 +3443,22 @@ public partial class BeastmasterRotation
 		return feeds;
 	}
 
-	private static Dictionary<ushort, CrucibleGear> CrucibleGearTable => _crucibleGear ??= ReadCrucibleGear();
+	private static Dictionary<ushort, CrucibleGear> CrucibleGearTable => (_crucibleGear ??= ReadCrucibleGear()) ?? [];
 
 	/// <summary>
 	/// Reads every piece of beast gear from the English XBMItem sheet: stat changes as shares, resisted ailments,
-	/// revival, statuses granted on events and other effects. Reductions of damage taken count as positive; empty when
-	/// a sheet is missing.
+	/// revival, statuses granted on events and other effects. Reductions of damage taken count as positive; null when
+	/// a sheet could not be read.
 	/// </summary>
-	private static Dictionary<ushort, CrucibleGear> ReadCrucibleGear()
+	private static Dictionary<ushort, CrucibleGear>? ReadCrucibleGear()
 	{
 		var gear = new Dictionary<ushort, CrucibleGear>();
-		foreach (var row in ItemsOfKind("Beast Gear"))
+		if (ItemsOfKind("Beast Gear") is not { } rows)
+		{
+			return null;
+		}
+
+		foreach (var row in rows)
 		{
 			var text = row.Unknown3.ToString();
 			var stats = ReadStats(text);

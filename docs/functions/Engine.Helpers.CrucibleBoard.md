@@ -74,7 +74,7 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | Fight | The fight in progress: its XBMBattleDetail row, 0 while none is told. | 1× bestätigt |
 | FightEntryHp | The share of the player's HP the fight in progress was entered with; null outside one. | 1× bestätigt |
 | FightingRank(int, bool, int) | A729: a familiar's rank as it fights on a board of sync rank sync - its synced rank, at most the sync rank, and that when it stands above it. | 1× bestätigt |
-| Fights | = \_fights ??= Read() | abgeleitet |
+| Fights | = (\_fights ??= Read()) ?? \[\] | abgeleitet |
 | FightsOfBoard(uint) | K7 (A563): the fights of a board (XBMContentBattle row = XBMContent row), its final fight first. | 1× bestätigt |
 | FightsPerStretch | K10 shop (A570): the mean number of fights between two campsites (or a board's entry and exit); 0 before the first. | 1× bestätigt |
 | FightsTimed | A1022: the fights ended and timed since RSR loaded - what the rates below stand on. | 1× bestätigt |
@@ -140,7 +140,7 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | RankOwnerKey(BeastmasterPet) | K7 (A799): the key of a familiar's learned rank - the character (another keeps its own) and the familiar; 0 while no character is logged in. | 1× bestätigt |
 | RankStep(long, int) | A729: the rank step of a team - the mean of its fighting ranks, rounded down; 0 for none. | 1× bestätigt |
 | RanksToRead(Dictionary\<uint, int\>, uint, int) | A729: the ranks to read for a team at \<rank\> - the measured ones at or below it, nearest first, until they count the runs that show a spread; null with fewer, and then the heaviest over all runs holds. | 1× bestätigt |
-| Read() | Reads the Crucible's fights and their enemies from the game sheets, and on the way fills the element names, each fight's ailments and harms, each board's fights and the final fights. Returns an empty list when the battle sheet is missing. | beschrieben |
+| Read() | Reads the Crucible's fights and their enemies from the game sheets, and on the way fills the element names, each fight's ailments and harms, each board's fights and the final fights. Null when the battle sheet could not be read. | beschrieben |
 | ReadByRank(Dictionary\<uint, int\>, Dictionary\<uint, int\>, uint, int) | A729: \<key\> of a store read for the team at \<rank\> - by rank where enough runs stand at or below it, else the heaviest over all runs. The caller holds the gate both stores share. | 1× bestätigt |
 | ReadTeamRank() | A729: the team's ranks, where the team window shows the board of this run. | 1× bestätigt |
 | RecommendedRank(uint) | K7 (A579): the beast rank the game recommends for a board - XBMContent's RecommendedRank (Lumina's Unknown35) as the board screen shows it; 0 when the row is missing. | **verlässlich** |

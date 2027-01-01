@@ -788,7 +788,7 @@ A625 (concept 23, "Tiefe Gewölbe: Pomander"): alone in a deep dungeon, the poma
 | Alone(InstanceContentDeepDungeon\*) | The dungeon's own party record and RSR's party list must both say alone. | 1× bestätigt |
 | AttackedWithin(IBattleChara, float) | An enemy that is no boss, fighting, aimed at you and within the radius. | beschrieben |
 | BossInSight() | Out of combat: an enemy with a boss icon in the list of enemies (in sight, within its range), the pull still to come. | 1× bestätigt |
-| Describe(uint) | Which of the effects an item has, and the radius of its action; -1 for none of them. Read once per item. | **verlässlich** |
+| Describe(uint) | Which of the effects an item has, and the radius of its action; -1 for none of them. Kept per item once its row is read. | beschrieben |
 | Free(IBattleChara) | No animation lock and no cast: the game takes a pomander or a stone only then. | 1× bestätigt |
 | NoteUse() | A pomander or a stone went out. | 1× bestätigt |
 | RaisingStands(InstanceContentDeepDungeon\*, Lumina.Excel.Sheets.DeepDungeon) | Raising works on the floor: the next death is caught already. | 1× bestätigt |
@@ -811,7 +811,7 @@ A626 (concept 23, "Tiefe Gewölbe: Magicite, Demiklone und Weihrauch"): alone in
 |---|---|---|
 | Copies(InstanceContentDeepDungeon\*, byte) | Counts the stone slots that hold this slot value, which names a kind of stone. | beschrieben |
 | KindOf(string) | Returns the index of the first stone kind whose name occurs in the given English stone name, ignoring case; -1 when none does, as for an empty slot. | beschrieben |
-| Read(InstanceContentDeepDungeon\*, Lumina.Excel.Sheets.DeepDungeon, int, out string) | The English name of the stone on a slot, or empty: its value counts from 1 in the dungeon's MagiciteSlot list. | 1× bestätigt |
+| Read(InstanceContentDeepDungeon\*, Lumina.Excel.Sheets.DeepDungeon, int, out string) | The English name of the stone on a slot, or empty: its value counts from 1 in the dungeon's MagiciteSlot list. | beschrieben |
 | SheetOf(Lumina.Excel.Sheets.DeepDungeon, int) | A737: the sheet of the list's entry at \<index\>, by DeepDungeonType as EXDSchema switches it - 1 magicite (Heaven-on-High), 2 demiclones (Eureka Orthos) - and for Pilgrim's Traverse (3) as measured. | 1× bestätigt |
 | TraceFloor(InstanceContentDeepDungeon\*, string\[\], string\[\]) | Writes one trace line per floor: each slot's value, the stone name read for it and the entry and row of the dungeon's list it was read from - an upload settles the mapping. | beschrieben |
 | Use() | Called every frame RSR runs, after the pomanders had none to use. Uses at most one stone. | beschrieben |
@@ -1418,14 +1418,14 @@ How much of the player's own healing reaches a member who carries a status that 
 | AreaHealRatio(IBattleChara, float) | The health ratio member counts with where the party's need for an area heal is asked: his own, or full where an area heal brings him nothing - no heal target at all, or even the strongest own area heal would bring less than a tick of … | 1× bestätigt |
 | BearsReducing(IBattleChara, out uint) | Whether the member carries a lowering status, and which: zero with two of them, where it is not known which one lowered a heal, so neither is measured on him (concept 07, "Heilung, die nur geschwächt ankommt", A1782). | beschrieben |
 | BringsNothing(float, IBattleChara) | = \_strongest \> 0 && share \* \_strongest \< member.MaxHp \* NaturalRegenerationTick | abgeleitet |
-| BuildReducing() | Collects the ids of all statuses whose English text says the healing received is reduced or nullified, and adds the nullifying ones to their own set as well; empty when the sheet is missing. | beschrieben |
+| BuildReducing() | Collects the ids of all statuses whose English text says the healing received is reduced or nullified, and adds the nullifying ones to their own set as well; null when the sheet could not be read. | beschrieben |
 | Factor(IBattleChara) | The share of the player's healing that reaches member: the smallest measured share over the lowering statuses he carries, one when none is measured or he carries none. | 1× bestätigt |
 | HealingDoesNothing(IBattleChara) | Whether a heal on member is wasted, so he is no heal target: a status of StatusHelper.HealingIneffectiveStatus, one whose text nullifies healing, or one that lets so little through that even the strongest own heal would bring less than a … | 1× bestätigt |
 | LowersHealingReceived() | What a status says of the healing its bearer receives, in one sentence: "HP recovery via healing magic is reduced", "Healing effects received are reduced", "All HP restoration is nullified". | 1× bestätigt |
 | NoteArrived(IBattleChara, uint, uint, uint) | What an own heal brought a bearer of this lowering status and of no other. | beschrieben |
 | NullifiesHealingReceived() | Healing nullified outright: "All HP restoration is nullified", "HP recovery is reduced by 100%". Not "HP recovered via most healing actions is nullified" (A1317). | 1× bestätigt |
 | RecordOwnHeal(uint, IReadOnlyList\<(ulong Target, uint Amount, bool Critical)\>, bool) | Records the player's own heal on one or several members: the share that reached each bearer of one lowering status against the smallest of the same kind, critical or not, on members without one, into that status's figure. | beschrieben |
-| ReducingStatuses | The statuses whose text says HP recovery is lowered or nullified, read once from the status sheet. | 1× bestätigt |
+| ReducingStatuses | The statuses whose text says HP recovery is lowered or nullified, kept once the status sheet is read. | beschrieben |
 | Trace(uint, float, IBattleChara) | A line when a status is first measured in the session. | 1× bestätigt |
 
 ## HealToDefeat
@@ -1619,7 +1619,7 @@ Concept 03, "Tötungsregeln", rules 2 and 3 (A588), with the fights in concept 2
 | Beat | = \_beat \> 0d ? \_beat : BeatFallback | abgeleitet |
 | BeatBeforeTurn | = \_beatBeforeTurn \> 0d ? \_beatBeforeTurn : BeatBeforeTurnFallback | abgeleitet |
 | CollectLiving() | A683: every enemy of the object table with HP left, targetable or not. | 1× bestätigt |
-| DoomResisted() | Gear that makes the player immune to Death's Doom: the hourglass then falls as soon as it can. | 1× bestätigt |
+| DoomResisted() | Gear that makes the player immune to Death's Doom: the hourglass then falls as soon as it can. | beschrieben |
 | Faces(int, Vector3, Vector3, float) | True while the player stands within reach of the needle and the needle at this heading points into his half: no cone narrower than 180 degrees reaches him from the side or behind, and the sheet gives Death no angle. | beschrieben |
 | FollowNeedle() | Reads the needle from the whole object table - it is no target - and follows its turns: the beat between two, the sense of the turn, and how long after a seen Death the turn came. | 1× bestätigt |
 | Hold(List\<IBattleChara\>, uint, bool, string) | Puts every living enemy with the given name id on the held list with this reason and, with noArea set, also on the list no area attack may hit. | beschrieben |
@@ -1687,7 +1687,7 @@ Where inside the GCD an own damage buff goes (concept 03, "Der eigene Verstärke
 |---|---|---|
 | Crowds(IAction?) | Whether the lock of act would run past the last press of the buff that waits. | 1× bestätigt |
 | InOrdinaryGcd() | True while a GCD of the ordinary length runs in combat outside PvP; a GCD of another length, as after a dancer's finish, has another rhythm than the ones the buff will cover. | beschrieben |
-| Named(uint, uint) | The status of these buffs carries the name of its action and raises damage by its own text. | 1× bestätigt |
+| Named(uint, uint) | The status of these buffs carries the name of its action and raises damage by its own text. | beschrieben |
 | TryRest(uint, out float) | The seconds left of the action's status on the player, from the list the server fills: StatusHelper counts a status as there from the effect packet on, before its time starts. | 1× bestätigt |
 | Update() | Measures the lag of a buff that was just pressed: the first frame its status lies on the player. | 1× bestätigt |
 | Waits(IAction?) | True while act is an own damage buff of the player alone that covers one GCD more when pressed later in this GCD, and that moment is still ahead; marks it as the waiting buff Crowds reads this frame. | beschrieben |

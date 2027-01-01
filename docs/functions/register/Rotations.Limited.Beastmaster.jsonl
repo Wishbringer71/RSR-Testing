@@ -209,13 +209,13 @@
 {"k":"BeastmasterRotation.CrucibleCampPick","c":"49f8e36d3a88","t":"6f1c5ae03d99","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.CrucibleFeed","c":"c88893bc3db4","t":"1c7d947c24f2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.CrucibleFeedPick","c":"f17ca5ebddbd","t":"e2ae2f5e5da4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"BeastmasterRotation.CrucibleFeedTable","c":"4a907b8b98f5","s":"2026-12-31T18:00Z"}
+{"k":"BeastmasterRotation.CrucibleFeedTable","c":"1aa144a63d12","s":"2027-01-01T15:38Z"}
 {"k":"BeastmasterRotation.CrucibleGear","c":"e142673b6a4c","t":"87de079d6cc4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BeastmasterRotation.CrucibleGearTable","c":"72afdf6c45a1","s":"2026-12-31T18:00Z"}
+{"k":"BeastmasterRotation.CrucibleGearTable","c":"1328f5bc4133","s":"2027-01-01T15:38Z"}
 {"k":"BeastmasterRotation.CrucibleInventory()","c":"407ab896aeee","t":"eafaafc98bb0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.CrucibleItem","c":"edcbbc27bd25","t":"93e4c694af2f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.CrucibleItemKind","c":"315fa1d35a31","t":"4a245019a0a8","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BeastmasterRotation.CrucibleItems","c":"39258dc3222d","s":"2026-12-31T18:00Z"}
+{"k":"BeastmasterRotation.CrucibleItems","c":"cb45242cc17f","s":"2027-01-01T15:38Z"}
 {"k":"BeastmasterRotation.CrucibleOfferVerdict","c":"11a9fcffe767","t":"8f419fea0e80","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.CrucibleProc","c":"0a826322902f","t":"6c30e163b470","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.CrucibleRouteOption","c":"a62f659e8d40","t":"2a29deea44c4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -387,9 +387,9 @@
 {"k":"BeastmasterRotation.IsinThirdBoard","c":"352e1391961a","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.ItemBonusAtStake","c":"b843f17dbf5b","t":"e320e33ef955","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.ItemBonusPointsAtStake","c":"e4bd1340c133","t":"961e72acf10d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BeastmasterRotation.ItemPotencyOfAction(uint)","c":"8e0201299e80","t":"4a5d70cf8fd3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BeastmasterRotation.ItemPotencyOfAction(uint)","c":"5aef465b1da7","t":"4a5d70cf8fd3","w":"session-1869","s":"2027-01-01T15:39Z","v":[]}
 {"k":"BeastmasterRotation.ItemWords(string)","c":"be0631ea9956","t":"bf67b4f97288","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BeastmasterRotation.ItemsOfKind(string)","c":"be1b983ec597","t":"90395aa5a835","w":"session-1818","s":"2027-01-01T10:02Z","v":[]}
+{"k":"BeastmasterRotation.ItemsOfKind(string)","c":"1913442972fd","t":"001dc7d9a047","w":"session-1869","s":"2027-01-01T15:38Z","v":[]}
 {"k":"BeastmasterRotation.JobGauge","c":"d1258ed64e26","t":"dc36dec07d95","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.KeepsNoItemBonus(IBattleChara)","c":"f0166116a58a","t":"1b8edd85bf71","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.KeptPiece(ushort, HashSet<uint>)","c":"0a390b140043","t":"d8d1f1381662","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
@@ -531,16 +531,16 @@
 {"k":"BeastmasterRotation.RawLoad(List<CrucibleGear>, ShopLoad)","c":"e32faf42316f","t":"9f7780c95e50","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.ReadAbsorb(string)","c":"a1cdcdfc15ae","t":"6d8fce3bb3ad","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BeastmasterRotation.ReadBlockStrength(string)","c":"b983813c5f7f","t":"e4ef216ac184","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BeastmasterRotation.ReadCrucibleFeed()","c":"e721deb2b983","t":"3a7ca54dc779","w":"session-1818","s":"2027-01-01T10:02Z","v":[]}
-{"k":"BeastmasterRotation.ReadCrucibleGear()","c":"46635c8fdc21","t":"1efe3b945bf5","w":"session-1818","s":"2027-01-01T10:02Z","v":[]}
-{"k":"BeastmasterRotation.ReadCrucibleItems()","c":"1c70312ce2c0","t":"a7f624b3fded","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BeastmasterRotation.ReadCrucibleFeed()","c":"45dbad482cce","t":"6f98e6d22e65","w":"session-1869","s":"2027-01-01T15:38Z","v":[]}
+{"k":"BeastmasterRotation.ReadCrucibleGear()","c":"db5e8c73c9f7","t":"aa295a299ac8","w":"session-1869","s":"2027-01-01T15:38Z","v":[]}
+{"k":"BeastmasterRotation.ReadCrucibleItems()","c":"8125136de793","t":"a0f2d216a6cf","w":"session-1869","s":"2027-01-01T15:38Z","v":[]}
 {"k":"BeastmasterRotation.ReadFeedContext()","c":"7205ea0bdb76","t":"3f2283725890","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BeastmasterRotation.ReadHoldings(out List<ushort>, out int, out List<CrucibleGear>, out int, out uint)","c":"19c1bf5c59fb","t":"5e3f37947cdb","w":"session-1817","s":"2027-01-01T09:59Z","v":[]}
 {"k":"BeastmasterRotation.ReadInventory(out List<ushort>, out int)","c":"5c801829862b","t":"cc7ee13e9fd4","w":"session-1817","s":"2027-01-01T09:59Z","v":[]}
 {"k":"BeastmasterRotation.ReadOfferedShare(int, int)","c":"6b5a29758727","t":"a36db6052532","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BeastmasterRotation.ReadProcs(string)","c":"fad27be3bcdf","t":"9dfda2f922e8","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BeastmasterRotation.ReadProfile(BeastmasterPet, FamiliarRow)","c":"4744b4f473ce","t":"13a12808c1ea","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
-{"k":"BeastmasterRotation.ReadRichesTokens()","c":"2b7c646876ba","t":"f5c918e874a0","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BeastmasterRotation.ReadRichesTokens()","c":"44e40dc26424","t":"954e2f1be41e","w":"session-1869","s":"2027-01-01T15:38Z","v":[]}
 {"k":"BeastmasterRotation.ReadStats(string)","c":"020691f4999b","t":"e7f07df06f53","w":"session-1818","s":"2027-01-01T10:02Z","v":[]}
 {"k":"BeastmasterRotation.RecastExtraPerSecond(float)","c":"4fb23e57635f","t":"a270b28e2c1d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.Recommend(List<(int Row, ushort Item, int Price)>)","c":"558d24ea0320","t":"0fba4e2d36d2","w":"session-1701","s":"2026-12-31T19:39Z","v":[]}
@@ -571,7 +571,7 @@
 {"k":"BeastmasterRotation.ReviveGoes(IBattleChara, BeastmasterPet)","c":"793cd9391b95","t":"192a7d1973c6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.ReviveNext()","c":"12a51859c4a3","t":"9ce9537edeeb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.ReviveWhy()","c":"ae95a35cf8d5","t":"e1b73b44a2a7","w":"session-1701","s":"2026-12-31T19:39Z","v":[]}
-{"k":"BeastmasterRotation.RichesTokens","c":"db0281a67543","s":"2026-12-31T18:00Z"}
+{"k":"BeastmasterRotation.RichesTokens","c":"816d9a279e75","s":"2027-01-01T15:38Z"}
 {"k":"BeastmasterRotation.RiskSize(uint, Dictionary<int, List<TeamCandidate>>, int, int, TeamHealth, bool, out bool)","c":"91d479034dd1","t":"39859f9602da","w":"session-1758","s":"2027-01-01T05:44Z","v":[]}
 {"k":"BeastmasterRotation.RoleHolders(List<TeamCandidate>, KinNeeds)","c":"0b78f221300a","t":"adabc00e0e6c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.RouteState","c":"9a04b14f3dbd","t":"54cd6a08c3f4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -609,14 +609,14 @@
 {"k":"BeastmasterRotation.SpoilsInflow()","c":"cf515d71a8ed","t":"7e8ea5a11259","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BeastmasterRotation.SpoilsYield()","c":"612ade4fe011","t":"4798b5ea41bf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.SquadPoints(uint, int)","c":"971f5f85ac9c","t":"4314b3c3b860","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BeastmasterRotation.Squads()","c":"2a48f96b7b08","t":"ffd1c43ca19e","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BeastmasterRotation.Squads()","c":"2cfe9582fd39","t":"32a3acea2f35","w":"session-1869","s":"2027-01-01T15:38Z","v":[]}
 {"k":"BeastmasterRotation.StacksHeld(IBattleChara, string)","c":"6388666be314","t":"ceaa5949f9ae","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.StacksSpare(float, double, int, int, (string Status, float Taken, int Max)?)","c":"b6c801cab446","t":"d759f6f4ad59","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.StartCrucibleBoard()","c":"8461c69ea952","t":"5c5f8f4694f5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.StartStep","c":"d64f5cd80dea","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.StatedStats","c":"c4d51ccd0e20","t":"815ad8b7227c","w":"session-1818","s":"2027-01-01T10:02Z","v":[]}
-{"k":"BeastmasterRotation.StatusName(uint)","c":"7f8e707e8b1b","t":"d84b20df3d6b","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BeastmasterRotation.StatusWords(string)","c":"9a7229930218","t":"06229b11bf17","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BeastmasterRotation.StatusName(uint)","c":"ecc47c9343f8","t":"d84b20df3d6b","w":"session-1869","s":"2027-01-01T15:39Z","v":[]}
+{"k":"BeastmasterRotation.StatusWords(string)","c":"67299acc2234","t":"fa004759362f","w":"session-1869","s":"2027-01-01T15:38Z","v":[]}
 {"k":"BeastmasterRotation.StopKnownToLand(FamiliarProfile, IBattleChara, bool)","c":"da30a25b563a","t":"98c9b8153fc8","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BeastmasterRotation.StopOf(FamiliarProfile)","c":"d8f60ad6dc80","t":"0f82f424548f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.StopShop(Phrase, string)","c":"acfac97d41db","t":"9de18dfc2704","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
@@ -650,7 +650,7 @@
 {"k":"BeastmasterRotation.TjobGauge","c":"9e5434ca475e","t":"dc36dec07d95","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.TokensToKeep(int, bool)","c":"cfb955cbf26d","t":"7bcb59c5d1ae","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BeastmasterRotation.TomeStands","c":"63baf524f8c7","s":"2026-12-31T18:00Z"}
-{"k":"BeastmasterRotation.TraceHeldItems(InstanceContentCrucibleOfTheUnbroken*)","c":"2f34a09ecfbf","t":"4a6457bca27f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BeastmasterRotation.TraceHeldItems(InstanceContentCrucibleOfTheUnbroken*)","c":"430d02b11fd1","t":"4a6457bca27f","w":"session-1869","s":"2027-01-01T15:39Z","v":[]}
 {"k":"BeastmasterRotation.TracePace(List<ushort>)","c":"63f4c463e6f8","t":"7da9d9a6163a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.TraceWaiting(CrucibleItem, ushort, string)","c":"fba7b7c73b4c","t":"6efdcaaf80ab","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BeastmasterRotation.TradeFor(ushort, int, int, List<ushort>, List<CrucibleGear>, int, int, uint)","c":"95f829d29059","t":"9171fc97e5de","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
@@ -661,13 +661,13 @@
 {"k":"BeastmasterRotation.TrickValue(FamiliarProfile, IBattleChara?, bool)","c":"91ecc95485e4","t":"283ae9f88634","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
 {"k":"BeastmasterRotation.TrueRank(TeamCandidate, int, out bool)","c":"6c489d8b6172","t":"8afff97ef2eb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.TryItem(InstanceContentCrucibleOfTheUnbroken*, int, CrucibleItemKind, out CrucibleItem)","c":"08418e2ba3e1","t":"5eed5646cbff","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"BeastmasterRotation.UncountedEffects(ushort)","c":"67a5de0a8458","t":"43b4fb133223","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BeastmasterRotation.UncountedEffects(ushort)","c":"44002d379dc1","t":"43b4fb133223","w":"session-1869","s":"2027-01-01T15:39Z","v":[]}
 {"k":"BeastmasterRotation.Unworn(List<(int Row, ushort Item, int Price)>, List<CrucibleGear>)","c":"8b4f53233e8b","t":"d73ef556a66c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.UseCrucibleItems(float, uint, uint, bool, bool)","c":"8263e7f45229","t":"429c63440bc4","w":"session-1848","s":"2027-01-01T14:30Z","v":[]}
 {"k":"BeastmasterRotation.WatchCapture()","c":"932962b03063","t":"f23b3d15fbeb","w":"session-1749","s":"2027-01-01T04:35Z","v":[]}
 {"k":"BeastmasterRotation.WaveBeatsCombo(IBattleChara?)","c":"7d457c4ffb53","t":"686f5c965b99","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BeastmasterRotation.WeakShare(FamiliarProfile, uint, bool, bool)","c":"5c0feb9d9cba","t":"caafc3f1bb1e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BeastmasterRotation.WearsGearNamed(string)","c":"2fec6d1ec639","t":"0e4e6b2d34a4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BeastmasterRotation.WearsGearNamed(string)","c":"979de5c14535","t":"0e4e6b2d34a4","w":"session-1869","s":"2027-01-01T15:39Z","v":[]}
 {"k":"BeastmasterRotation.WeightOf(uint, float)","c":"81f301abc305","t":"65e8b3927737","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.Without(List<(int Row, ushort Item, int Price)>, List<CrucibleShopPick>)","c":"ebffb3a1f49a","t":"f39c21ecc078","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BeastmasterRotation.WornFactors(bool)","c":"eab40a5e7c83","t":"7918cc094b44","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
