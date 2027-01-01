@@ -34,6 +34,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Blue Mage raises with Angel Whisper in any role.** Before, only under healer mimicry. Without Angel Whisper in the set, no MP and no Swiftcast
   are kept for it.
 - **Blue Mage turns Mighty Guard off again** once you are neither tank nor alone under Basic Instinct, where RSR turned it on. It cost 40% of your damage.
+- **Blue Mage's Mortal Flame stays on a boss that is invulnerable for a phase** instead of moving to an add, which ended it on the boss.
 - **Blue Mage, Beastmaster and Phantom Oracle cleanse.** Blue Mage uses Exuviation when the member with the status stands in its 6 yalms.
   Beastmaster uses Scouring Ash. As Phantom Oracle, a job without a cleanse of its own uses Recuperation on a status that lasts longer than
   Recuperation itself. Before, none of them cleansed.

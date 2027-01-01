@@ -2699,7 +2699,9 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   lebender Gegner die eigene Wirkung, zieht sie nur um, wenn das Ziel um diesen Betrag mehr Ticks vor sich hat als
   der Träger – sonst kostet jeder Zielwechsel einen GCD und nimmt dem Träger seine Ticks. Ist die Lebenszeit des
   Ziels unbekannt, zählt sie als lang, wie beim Rösselsprung und dem Messer; ist die des Trägers oder des Ziels beim
-  Umzug unbekannt, bleibt die Wirkung, wo sie ist.
+  Umzug unbekannt, bleibt die Wirkung, wo sie ist. Träger ist jeder lebende Gegner, auch ein Boss, den RSR für eine Phase nicht
+  angreift (`LivingEnemies`, A1850): Der Wirktext lässt nur eine Wirkung zu, und wer sie auf einen Zusatzgegner legt, nimmt sie dem Boss
+  samt den Verstärkern, unter denen sie gewirkt wurde.
 - *Reihenfolge:* nach dem Gesang der Gemarterten und Zauberatem, die mehr Potenz je Tick bringen und ablaufen; vor dem
   Füllzauber.
 - *Eine Wirkung je Zauber, auch bei mehreren Blaumagiern:* Trägt ein lebender Gegner Ewige Flammen oder Zauberatem eines

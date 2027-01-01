@@ -362,7 +362,8 @@ public partial class BlueMageRotation
 	/// <summary>The living enemy that carries the player's own <paramref name="status"/>, null when none does.</summary>
 	private protected static IBattleChara? OwnBearer(StatusID status)
 	{
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		// One RSR may not attack for a phase burns on, and the effect comes back with it (A1850).
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile is { IsDead: false } && hostile.HasStatus(true, status))
 			{
@@ -379,7 +380,7 @@ public partial class BlueMageRotation
 	/// </summary>
 	private protected static bool AnotherPlayerBurns(StatusID status)
 	{
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile is { IsDead: false } && hostile.HasStatus(false, status) && !hostile.HasStatus(true, status))
 			{

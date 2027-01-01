@@ -47219,6 +47219,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – wer nie wechselt und nie allein beginnt, merkt nichts. (2) Option falsch – Pendeln: Ein- und Ausschalten haben Bedingungen, die sich ausschließen, und nach dem eigenen Wirken wartet das Ausschalten einen GCD. (3) nichts ändert sich – wenn der Status beim Betreten eines Gebiets ohnehin fällt (unbelegt).
 - *Prüfgrad:* Code, Wirktext, Compile; im Spiel nicht beobachtet.
 
+### A1850 · Blaumagier: Ewige Flammen zogen von einem unverwundbaren Boss auf einen Zusatzgegner um (01.01.2027)
+
+- *Anlass:* Zweite Leserunde F1–F15, Befund D4; Rest der Klasse aus A1826.
+- *Defekt:* Der Träger der eigenen Wirkung wurde unter den angreifbaren Gegnern gesucht. Ein Boss in einer Phase, in der RSR ihn nicht angreift, galt als nicht brennend.
+- *Wirkung im Kampf:* RSR wirkte Ewige Flammen auf den ersten Zusatzgegner. Der Wirktext lässt nur eine Wirkung zu, also erlosch sie auf dem Boss samt Mondflöte und Borstigkeit; nach der Phase kostete sie einen weiteren GCD und brannte schwächer. Dasselbe galt für die Frage, ob schon ein anderer Blaumagier die Wirkung hält.
+- *Behoben:* `OwnBearer` und `AnotherPlayerBurns` lesen alle lebenden Gegner.
+- *Optionen:* nichts; gewählt. Eine eigene Regel für die Phase ist nicht nötig: Ohne bekannte Lebenszeit bleibt die Wirkung, wo sie ist.
+- *SWOT:* Stärke – die verstärkte Wirkung überlebt die Phase. Schwäche – während der Phase brennt sie ohne Schaden, auf dem Zusatzgegner brächte sie welchen. Chance – auch Zauberatem. Bedrohung – ein Boss, der nie zurückkehrt, hält sie fest; er zählt dann bald nicht mehr als lebender Gegner.
+- *Falsifikation:* (1) kein Defekt – ohne Phase oder ohne Zusatzgegner folgenlos; (2) Option falsch – die Ticks auf einem Zusatzgegner von 20 s wären 7 × 40 Potenz gegen den Verlust von Mondflöte und Borstigkeit für den Rest des Bosskampfs; (3) nichts ändert sich – ohne Ewige Flammen im Set.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

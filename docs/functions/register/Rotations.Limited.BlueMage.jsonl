@@ -72,7 +72,7 @@
 {"k":"BlueMageRotation.AddOverTime(IBaseAction, StatusID, float)","c":"3a486a357bf5","t":"0dd449a2452e","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
 {"k":"BlueMageRotation.AddWeaknessFillers(int, CarnivaleSets.Pick[], Dictionary<uint, IBaseAction>, uint[], List<CarnivalePick>)","c":"7d5fb0278255","t":"7692d1368ede","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.AddWindowSpell(WindowSpell)","c":"f7ffca28541d","t":"80476622c780","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BlueMageRotation.AnotherPlayerBurns(StatusID)","c":"80a26338d354","t":"22c0302169aa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.AnotherPlayerBurns(StatusID)","c":"1c65a1f7d94d","t":"22c0302169aa","w":"session-1850","s":"2027-01-01T14:34Z","v":[]}
 {"k":"BlueMageRotation.ApokalypsisPays()","c":"f1a3a258bcd3","t":"39fea4c68576","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.BadBreathStopsCast(IBattleChara, float, float, out IAction?)","c":"e659799247e1","t":"9582afbdf592","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.Basic","c":"ddcb27e5a05e","t":"831701674b32","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
@@ -268,7 +268,7 @@
 {"k":"BlueMageRotation.NoteLeftOut(List<(IBaseAction Spell, float Value, string Why)>, Dictionary<uint, IBaseAction>)","c":"a053fc773461","t":"5b22f55a92fa","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BlueMageRotation.OutlivesDoom(IBattleChara)","c":"a29a01e075e0","t":"a6f361d8e659","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BlueMageRotation.OverSonicBoom(IBaseAction)","c":"c814b30951e5","t":"111c4641058e","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
-{"k":"BlueMageRotation.OwnBearer(StatusID)","c":"249d31cbef52","t":"c30cedbf9d5d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.OwnBearer(StatusID)","c":"0cdb67b36403","t":"c30cedbf9d5d","w":"session-1850","s":"2027-01-01T14:34Z","v":[]}
 {"k":"BlueMageRotation.PeatPeltOpensDeepClean(IBaseAction)","c":"d57d43357cec","t":"598cd978e5e5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.PlainFillerRate(int)","c":"3bfe4ba5d000","t":"2f8097e91f37","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.PlayerFallsInWaning","c":"1a24b25d9e97","t":"501ef57a4596","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
