@@ -6613,9 +6613,11 @@ einzeln und nie gespeichert (`Config.SetTemporary`, `Config.ClearTemporarySettin
     trotzdem; nur Bewegungsart und, bei Positionals, die Seite sind Bedingung.
   - Ist die KI schon an, gehört sie dir oder einem anderen Plugin: RSR schaltet sie weder ein noch aus. Läuft ein tödlicher Zähler, setzt es die
     befristeten Werte des Zählers aber auch dann und nimmt sie danach zurück; sonst führte sie dich zu deinem festen Platz statt zur
-    Heilung. Das liest RSR jetzt unmittelbar, statt es aus ihren
-    Zielen zu schließen; die Regel „Die KI in diesem Kampf“ gilt nur für die Fassungen davor. Steht sie auf „Positional only“, stellt RSR
-    sie für den Zähler wie bisher auf „Full“ („Tödlicher Zähler: BossMod führt dich zur Heilung“).
+    Heilung. Bis dahin beginnt RSR keinen Zauber, solange sie geht, wie auf seinem eigenen Weg; Ziele und Sprint wählt sie für diese Zeit
+    nicht. Ist ihre Bewegung angehalten oder lief derselbe Zähler in diesem Gebiet zweimal ab, bleiben deine Werte unberührt. Das liest RSR jetzt unmittelbar, statt es aus ihren
+    Zielen zu schließen; die Regel „Die KI in diesem Kampf“ gilt nur für die Fassungen davor. Die Bewegungsart „Full“ gehört zu den Werten des
+    Zählers; bei einer Fassung mit Voreinstellungen stellt RSR nur sie um, wenn „Positional only“ steht („Tödlicher Zähler: BossMod führt
+    dich zur Heilung“).
   - Ist BossMods Bewegung angehalten (`AI.IsMovementPaused`), öffnet RSR nichts und nennt den Grund.
   - Die Bewegung in die Seite verlangt, dass der GCD deinem gewählten Ziel gilt: BossMod liest das Ziel vom Client, nicht von RSR, und
     führte dich sonst um einen anderen Gegner. Das gilt für jede Fassung von BossMod.
@@ -6764,8 +6766,8 @@ alle dieselbe nächste Zone an. N kostet den Tod, beim Tank meist den Kampf. B �
   Heiler. Bleiben 13 Zeilen, darunter 5421. Du bist im Kampf, und RSR spielt. PvP ist nicht ausgenommen (A1396), weil
   kein technischer Grund dafür besteht [Schätzung: Kein PvP-Inhalt legt einen dieser Zähler, dann ist die Regel dort
   ohne Wirkung].
-- *Voraussetzungen:* BossMod läuft, seine KI ist in diesem Kampf nicht gegangen (sie geht dann selbst zur Heilung, mit
-  denselben Zonen), keine Voreinstellung von dir ist aktiv (die von RSR zählen nicht als deine), und für diesen Status
+- *Voraussetzungen:* BossMod läuft, seine KI ist in diesem Kampf nicht gegangen (sonst geht sie selbst zur Heilung, mit
+  denselben Zonen und ab 7.5.8.40 mit den befristeten Werten des Zählers, „BossModReborn nach 7.5.8.39“), keine Voreinstellung von dir ist aktiv (die von RSR zählen nicht als deine), und für diesen Status
   in diesem Gebiet ist die Bewegung nicht abgeschaltet (Selbstkontrolle). Wann die KI als gehend gilt:
   „Die KI in diesem Kampf“ in „Bewegung über BossMods Voreinstellungen“.
 - *KI im Modus „Positional only“ (BossModReborn 7a157cc, 13.12.2026; A1003):* In diesem Modus läuft die KI nur für

@@ -463,6 +463,7 @@ Concept 03, "Tödlicher Zähler" (A990): what RSR's moves through BossMod share 
 | ForeignAiRuns | = \_aiHeldFor == null && BMRInfo\_IPCSubscriber.AiIsEnabled?.Invoke() == true | abgeleitet |
 | ForeignPreset() | The active BossMod preset when it is not one of RSR's own - the player's, which RSR does not touch - or BossMod's force disable: up to 7.5.8.15 the empty preset ( RotationModuleManager.ForceDisable), from 7.5.8.16 the plan suspension … | 1× bestätigt |
 | GiveAiBack() | Switches BossMod's AI off if a move of RSR had taken it, and clears every temporary AI setting RSR had made. | beschrieben |
+| LendToAi(string, ReadOnlySpan\<(string Name, string Value)\>, ReadOnlySpan\<(string Name, string Value)\>) | Lends a running AI that is not RSR's these values for move until GiveAiBack, its switch untouched. False when BossMod refuses one of needed; then none stays. A refused one of wished only goes into the trace. | beschrieben |
 | MovementPaused | Tells whether movement is paused in BossMod's settings, by the player or another plugin, so its AI would not walk. Asked only of a BossMod without presets; always false for one with presets, paused or not. | beschrieben |
 | OwnPresetRuns() | Tells whether the active BossMod preset is one of RSR's. Only asks BossMod while PositionalMove or DeathCounterMove is active, since an enabled AI may put its own preset in place; false otherwise and without BossMod's presets. | beschrieben |
 | SetForMove(string, ReadOnlySpan\<(string Name, string Value)\>) | Sets the given BossMod AI settings temporarily under RSR's name and remembers each accepted one for giving back. False when any was refused, which is traced; the accepted ones stay set. | beschrieben |
@@ -688,7 +689,7 @@ Writes each window of the Crucible (name begins with "XBM") with its values to D
 
 ## DeathCounterMove
 
-Lets BossMod walk the player to the cure while a status that kills at zero and healing does not end runs on him: by RSR's own preset or, where BossMod has no presets, its AI; never while the player's own AI walks or another preset is active. Sets AI mode "Positional only" to "Full", unsaved. A second failure stops it for that status in the area. (beschrieben)
+Lets BossMod walk the player to the cure while a status that kills at zero and healing does not end runs on him: by RSR's own preset or, where BossMod has no presets, its AI; never over another active preset. An AI of the player's that walks already is lent the values for the counter, unsaved - with presets only the mode "Full" for "Positional only". A second failure stops it for that status in the area. (beschrieben)
 
 [DeathCounterMove.cs](../../RotationSolver/Engine/Helpers/DeathCounterMove.cs)
 
@@ -706,13 +707,14 @@ Lets BossMod walk the player to the cure while a status that kills at zero and h
 | HoldsCasts | No spell with a cast time starts now (concept 03, "Tödlicher Zähler", A1396): BossMod has a way to the cure, and a cast would hold the player on it, or he stands for a gaze and walks on right after it. | 1× bestätigt |
 | JudgeDue(IBattleChara?) | The counter RSR walked for ended: a death before its verdict is due is a failure, none a cleanse. | 1× bestätigt |
 | LendFullMovement(uint, float) | Concept 03, the section on BossMod's AI in "Positional only" mode (A1003): in that mode BossMod's AI only walks to positionals, and while it is on BossMod's own movement module - RSR's preset - does nothing. | 1× bestätigt |
+| LendToAi(uint, float) | The player's own AI walks: it gets the counter's values until the counter ends. Asked once per counter. | beschrieben |
 | ModeLent(uint, float) | Notes that BossMod's AI movement mode was changed from positional only to full for this counter, starts acting for it and traces it. The mode itself is set by the caller. | beschrieben |
 | Open(uint, float) | Starts the walk to the cure with RSR's own BossMod preset, created on first use, or with BossMod's AI where it has no presets. Does nothing while it runs or after BossMod refused it for this status. | beschrieben |
-| OverrideGivenBack(string) | An override another plugin removed or changed meanwhile is no longer RSR's. Since the renamed interface each plugin holds its own: with RSR's gone, the other one counts again without RSR setting it anew (A1593). | 1× bestätigt |
+| OverrideGivenBack(string) | An override another plugin removed or changed meanwhile is no longer RSR's. | beschrieben |
 | Running(IBattleChara) | The death counter on the player with the least time left, and that time. | 1× bestätigt |
 | SettingGivenBack(string) | Sets BossMod's AI movement mode back to original, unsaved and this one field only, and returns true; returns false and changes nothing when the mode no longer stands on RSR's "Full" or cannot be read. | beschrieben |
 | StandsForGaze(float) | Walking turns the player, and BossMod drops its movement only for the gazes it knows: RSR's own preset rests for the lead in which the gaze watch turns him away (A1396). | 1× bestätigt |
-| Stop(string) | Ends everything RSR does for the current counter: closes the preset, gives the AI movement mode back and traces the reason. Does nothing when RSR acts for none. | beschrieben |
+| Stop(string) | Ends everything RSR does for the current counter: closes the preset, gives back the AI movement mode or the values lent to the player's AI, and traces the reason. Does nothing when RSR acts for none. | beschrieben |
 | TraceWhyNot(string) | Traces why the move does not run, once until the reason changes. | beschrieben |
 | Update() | Per frame: follows the death counter on the player, judges the last one, and starts, pauses or ends BossMod's walk to the cure. | beschrieben |
 

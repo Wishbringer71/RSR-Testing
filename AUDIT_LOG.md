@@ -46023,6 +46023,17 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Vorhersage:* mit eingeschalteter Option zeigt die Spur „movement lock yields during“ mit „lands in“ auch größer als der Rest des Zaubers; steht die Option aus wie in der Konfiguration vom 16.12.2026, erscheint keine solche Zeile, und nichts davon ist prüfbar.
 - *Prüfgrad:* Compile, Registerprüfung und Auszählung der Mitschnitte; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1728 · Tödlicher Zähler: die Werte gelten auch für deine eigene KI (01.01.2027)
+
+- *Umfang:* TODO-Zeile „Tödlicher Zähler“; damit ist sie abgearbeitet.
+- *Was falsch war:* Ab BossModReborn 7.5.8.40 stellte RSR einer schon eingeschalteten KI des Spielers für den Zähler nur die Bewegungsart um, und nur aus „Positional only“. Steht dort ein fester Platz, geht die KI zu ihm, ohne die Zonen des Moduls zu lesen (`AutomovementStrategies.cs`, 7.5.8.40), und der Zähler tötet.
+- *Was jetzt gilt:* Ist BossMods KI schon an, leiht RSR ihr für den Zähler dieselben befristeten Werte wie der selbst eingeschalteten: volle Bewegung, kein fester Platz, kein Folgen, keine Nähe zu Ziel oder Rolle. Ihren Schalter rührt RSR nicht an, und am Ende nimmt es nur seine eigenen Werte zurück. Solange sie geht, beginnt RSR keinen Zauber. Nach zwei Fehlschlägen desselben Zählers in einem Gebiet bleiben die Werte des Spielers unberührt.
+- *Zusammengeführt:* Das getrennte Umstellen der Bewegungsart gilt nur noch für Fassungen mit Voreinstellungen; der Rückgabezweig für die neue Schnittstelle entfällt.
+- *Antithese:* „Wer einen festen Platz einstellt, will dort stehen.“ Der Zähler tötet ihn dort; danach gilt sein Platz wieder. „Das Modul kennt die Heilung nicht.“ Dann steht er sicher statt am festen Platz und stirbt am Zähler wie vorher.
+- *Preis:* Für die Dauer des Zählers wählt die KI weder Ziele noch nutzt sie Sprint. Sperrt ein Abklingplan die Bewegung, hilft auch das nicht.
+- *Vorhersage:* mit eingeschalteter KI zeigt die Spur „death counter move: … BossMod's AI walks you by the fight's module alone“ und danach „cleansed“ statt „ran out“ (`2026-12-13.json`, „death-counter-move-outcome“, gilt dafür mit).
+- *Prüfgrad:* Compile, `check_bmr_contract.py` (jeder Name der Werte steht in BossModReborns Einstellungen); im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

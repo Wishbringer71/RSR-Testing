@@ -6,7 +6,8 @@ namespace RotationSolver.Engine.Helpers;
 /// <summary>
 /// Concept 03, "BossModReborn nach 7.5.8.39: RSR schaltet die KI für das Fenster ein" (A1614): without presets RSR switches
 /// BossMod's AI on for one of its moves, with its own values for a while, and off again at the end. One move holds it at a
-/// time. An AI that already runs is the player's or another plugin's and stays untouched.
+/// time. An AI that already runs is the player's or another plugin's: RSR never switches it, and lends it values only for a
+/// death counter.
 /// </summary>
 internal static partial class BossModMove
 {
@@ -40,6 +41,23 @@ internal static partial class BossModMove
 	}
 
 	/// <summary>
+	/// Lends a running AI that is not RSR's these values for <paramref name="move"/> until <see cref="GiveAiBack"/>, its switch
+	/// untouched. False when BossMod refuses one of <paramref name="needed"/>; then none stays. A refused one of
+	/// <paramref name="wished"/> only goes into the trace.
+	/// </summary>
+	internal static bool LendToAi(string move, ReadOnlySpan<(string Name, string Value)> needed, ReadOnlySpan<(string Name, string Value)> wished)
+	{
+		if (!SetForMove(move, needed))
+		{
+			GiveAiBack();
+			return false;
+		}
+
+		_ = SetForMove(move, wished);
+		return true;
+	}
+
+	/// <summary>
 	/// Sets the given BossMod AI settings temporarily under RSR's name and remembers each accepted one for giving back.
 	/// False when any was refused, which is traced; the accepted ones stay set.
 	/// </summary>
@@ -66,7 +84,7 @@ internal static partial class BossModMove
 	/// <summary>
 	/// Switches BossMod's AI off if a move of RSR had taken it, and clears every temporary AI setting RSR had made.
 	/// </summary>
-	private static void GiveAiBack()
+	internal static void GiveAiBack()
 	{
 		if (_aiHeldFor != null)
 		{
