@@ -16,6 +16,7 @@ Holds the lists and learned tables kept in files beside the settings - action, s
 |---|---|---|
 | AimedHitConfirmed(uint) | The same for the table of aimed hits on non-tanks ( AreaShareConfirmed). | 1× bestätigt |
 | AimedHitRevisionSnapshot() | A copy of the revisions of the table of aimed hits on non-tanks, as AreaRevisionSnapshot. | 1× bestätigt |
+| AimedHitRevisionState | What the revisions of the hits aimed at members who are no tanks hold now, for the trace's head line. | beschrieben |
 | AreaRevisionSnapshot() | A copy of the area table's revisions and the running game version, for the list window (concept 13, "Stufe 5"). | 1× bestätigt |
 | AreaRevisionState | What the area table's revisions hold now, for the trace's head line. | 1× bestätigt |
 | AreaShareConfirmed(uint) | Whether the running game version has confirmed the area table's figure for actionId: one clean reading at least in the running layer. | 1× bestätigt |

@@ -51,6 +51,7 @@
 {"k":"OtherConfiguration","c":"83f65e0ad7da","t":"b311d55be1a9","x":"Holds the lists and learned tables kept in files beside the settings - action, status and territory lists, job orders, everything learned in play - and loads, merges, saves and resets them.","why":"'the store of enemy actions seen to harm' is only HarmfulEnemyCasts, one of the stores in the class, RotationSolver/Configuration/OtherConfiguration.cs:993-1127","w":"reader-01-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"OtherConfiguration.AimedHitConfirmed(uint)","c":"2c9e36a1ae08","t":"ad77166ac019","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.AimedHitRevisionSnapshot()","c":"5d9299625d40","t":"f16df087bcca","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OtherConfiguration.AimedHitRevisionState","c":"f7963757821e","t":"a2d9dd216ee6","w":"session-1794","s":"2027-01-01T08:37Z","v":[]}
 {"k":"OtherConfiguration.AreaRevisionSnapshot()","c":"7064b3e3c47b","t":"71701c1d9845","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.AreaRevisionState","c":"4f66a2e986c7","t":"b70ac7136a6a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OtherConfiguration.AreaShareConfirmed(uint)","c":"ded5ff23f415","t":"325750daca1b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}

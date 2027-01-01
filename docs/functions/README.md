@@ -18,7 +18,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Commands](Commands.md) | Chatbefehle und Ausführung der gewählten Aktion je Frame. | 4 | 0 | 1 | 3 | 0 | 0 |
 | [Commands.RSCommands](Commands.RSCommands.md) | Typ aus Commands | 65 | 1 | 2 | 56 | 0 | 6 |
 | [Configuration](Configuration.md) | Einstellungen, ihre Speicherung und Übernahme alter Namen, dazu die gelernten Tabellen auf der Platte. | 175 | 5 | 75 | 76 | 0 | 19 |
-| [Configuration.OtherConfiguration](Configuration.OtherConfiguration.md) | Typ aus Configuration | 126 | 1 | 29 | 43 | 0 | 53 |
+| [Configuration.OtherConfiguration](Configuration.OtherConfiguration.md) | Typ aus Configuration | 127 | 1 | 29 | 44 | 0 | 53 |
 | [Configuration.RotationConfig](Configuration.RotationConfig.md) | Die Optionen einer Rotation: Typen, Anzeigegrenzen, Speichern je Rotation. | 68 | 4 | 42 | 20 | 0 | 2 |
 | [Configuration.Settings](Configuration.Settings.md) | Speicher der Einstellungen mit den Ebenen Allgemein, Rolle und Job, Dateien und Chatbefehl zum Setzen. | 117 | 4 | 0 | 60 | 0 | 53 |
 | [Configuration.Settings.ConfigStore](Configuration.Settings.ConfigStore.md) | Typ aus Configuration.Settings | 41 | 1 | 1 | 32 | 0 | 7 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 49 | 178 | 0 | 21 |
-| Zusammen | | 11393 | 189 | 3079 | 4084 | 412 | 3629 |
+| Zusammen | | 11394 | 189 | 3079 | 4085 | 412 | 3629 |

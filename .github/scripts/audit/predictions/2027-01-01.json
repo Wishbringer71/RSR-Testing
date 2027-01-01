@@ -110,5 +110,12 @@
   "kind": "present",
   "situation": "\\(measured tankbuster\\) ",
   "match": "\\(measured tankbuster\\) (1[.,][0-9]|2[.,][0-4]) s left"
+ },
+ {
+  "id": "head-line-aimed-hit-revisions",
+  "archive": "A1794",
+  "kind": "each",
+  "situation": "tankbuster table revisions: ",
+  "match": "tankbuster table revisions: .+ \\| aimed hit table revisions: .+ \\| series revisions: "
  }
 ]

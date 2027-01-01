@@ -2722,7 +2722,7 @@ legt Regel 7 fest (Zeile „Datei unlesbar"). Danach die Übernahme der alten Da
 die Tabellen für die Leser. Für die alten Dateien aller `LearnedFile`-Speicher gilt dieselbe Regel für `.corrupt` und
 `.bak`.
 
-**Protokoll.** Die Kopfzeile des `DefenseTrace.log` nennt je Speicher mit Schichten die Spielversion, die Einträge mit
+**Protokoll.** Die Kopfzeile des `DefenseTrace.log` nennt je Speicher mit Schichten – Fläche, Tankbuster, gezielte Treffer, Serien, Crucible – die Spielversion, die Einträge mit
 laufender Schicht, die nur übernommenen, die in Quarantäne und den Ausgang des Ladens samt Übergängen. Eine Zeile je
 Eintrag, wenn er bestätigt wird (die erste saubere Messung der laufenden Revision bei vorhandener übernommener Schicht)
 und wenn ein Wert in Quarantäne geht; der Übergang beim Laden als Anzahl in der Kopfzeile, nicht je Eintrag – nach einem

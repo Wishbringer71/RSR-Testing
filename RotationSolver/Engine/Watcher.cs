@@ -47,6 +47,7 @@ public static partial class Watcher
 			+ $" | area series with a learned span {OtherConfiguration.AreaSeriesSpan.Count} ({OtherConfiguration.AreaSeriesSpanState})"
 			+ $" | area table revisions: {OtherConfiguration.AreaRevisionState}"
 			+ $" | tankbuster table revisions: {OtherConfiguration.TankbusterRevisionState}"
+			+ $" | aimed hit table revisions: {OtherConfiguration.AimedHitRevisionState}"
 			+ $" | series revisions: {OtherConfiguration.SeriesRevisionState}"
 			+ $" | crucible revisions: {OtherConfiguration.CrucibleRevisionState}");
 

@@ -60,6 +60,9 @@ internal partial class OtherConfiguration
 	/// <summary>What the tankbuster table's revisions hold now, for the trace's head line.</summary>
 	internal static string TankbusterRevisionState => TankbusterRevision.Summary();
 
+	/// <summary>What the revisions of the hits aimed at members who are no tanks hold now, for the trace's head line.</summary>
+	internal static string AimedHitRevisionState => AimedHitRevision.Summary();
+
 	/// <summary>
 	/// Puts one area reading - the share a landing measured, or the rating 0 of an action without a value - into the
 	/// table's revisions and saves. The table the readers see takes the higher of the running and the taken-over layer;

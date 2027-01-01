@@ -46679,6 +46679,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – widerlegt am Attribut, kein Tooltip; (2) Option falsch, das Konzept statt des Textes ändern – dann fiele die Begründung der Regel; (3) nichts ändert sich – im Kampf gewollt.
 - *Prüfgrad:* Compile, Sprachprüfung der Analyzer (RS008), Einstellungsprüfung. Die Übersetzungen hat kein Muttersprachler gesehen.
 
+### A1794 · Die Kopfzeile des Protokolls zählt auch die Revisionen der gezielten Treffer (01.01.2027)
+
+- *Anlass:* Codefrage K13e/7. Konzept 13 sagt „je Speicher mit Schichten“; `Watcher` schrieb Fläche, Tankbuster, Serien und Crucible, `AimedHitRevision.Summary()` las niemand.
+- *Wirkung:* Im Kampf keine. Nach einem Patch war im Protokoll nicht zu sehen, wie viele Werte für Treffer auf Nicht-Tanks bestätigt, nur übernommen oder widerlegt sind; ein Ausbleiben der Einzelabwehr ließ sich daran nicht klären.
+- *Behebung:* `AimedHitRevisionState`, eine Angabe zwischen Tankbuster und Serien.
+- *Vorhersage:* Jede Kopfzeile trägt zwischen „tankbuster table revisions“ und „series revisions“ die Angabe „aimed hit table revisions“ (`head-line-aimed-hit-revisions`).
+- *Prüfgrad:* Compile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
