@@ -444,7 +444,8 @@ public partial class BaseAction : IBaseAction
 		var adjustId = AdjustedID;
 		if (TargetInfo.IsTargetArea)
 		{
-			if (!target.Position.HasValue)
+			// UseActionLocation is not queued: before the full recast the server refuses it (ChargeReturned). Asked again next frame.
+			if (!target.Position.HasValue || !Cooldown.ChargeReturned)
 			{
 				return false;
 			}

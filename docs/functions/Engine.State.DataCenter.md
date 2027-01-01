@@ -39,6 +39,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | AnnouncedHitIsLarge | Whether the announced area hit takes at least what a large shield absorbs, under the mitigation that stands when it lands. False for a hit never measured (concept 08, "Gestreckt wird vor kleinen Treffern, gestapelt vor großen"). | 1× bestätigt |
 | AnnouncedHitKills(out bool) | How many party members the measured announced area hit takes to zero by the figures - the forecast effective health against its share, the invulnerable left out (the critical class's footing) - and whether a healer is among them. | 1× bestätigt |
 | AnnouncedShareOf(uint, IBattleChara, out float) | What a listed area cast announces: its own share ( AreaShareNow) and, on the living member it reaches who loses most, that of every other listed action landing on him within a GCD of it - no heal GCD fits between the two (concept 13 … | 1× bestätigt |
+| AnyEnemyAttacks(ulong) | Whether an enemy in combat has the object id for its target. | beschrieben |
 | AnyEnemyFightsParty() | Whether a living enemy fights the party, read from the game's own objects and enemy list. | 1× bestätigt |
 | AnyHostile(Func\<IBattleChara, bool\>) | Over the targetable enemies; a reader that must see the untargetable helpers too walks AreaCasters (A277, A303). | 1× bestätigt |
 | AnyHostileCasting(Func\<Action, bool\>) | = AnyHostile(h =\> h != null && h.CastActionId != 0 && TryGetCastAction(h, out var action) && check(action)) | abgeleitet |

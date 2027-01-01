@@ -1332,7 +1332,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 		// Desired Card Actions before we get into forced actions
 		// Check starfall-invuln combo
-		if (StarfallUseage && StarfallPvE.CanUse(out act))
+		if ((StarfallUseage || _remainingCards.Count == 1) && StarfallPvE.CanUse(out act))
 		{
 			if (ShouldHoldBurst() && !StatusHelper.PlayerWillStatusEnd(3, false, StatusID.PredictionOfStarfall)) // If we're holding burst, we don't want to use starfall yet, but only to a point
 			{
@@ -1350,8 +1350,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 				return false;
 			}
 
-			if (Player?.GetEffectiveHpPercent() > 90 && (!HasTankStance || Player?.GetEffectiveHpPercent() > 120) && (!SaveInvulnForStarfall || OracleLevel < 6)// Not the tank or won't kill ourselves (directly) and either can't or won't be invuln'ing self for this
-				&& !MergedStatus.HasFlag(AutoStatus.DefenseArea)) // And not getting hit with a raidwide
+			if (!InvulnerabilityKeptForStarfall() && StarfallSurvived())
 			{
 				return true;
 			}
@@ -1379,11 +1378,11 @@ public sealed partial class PhantomDefault : PhantomRotation
 		}
 
 		// Otherwise we need to go through our cards
-		if (_remainingCards.Count == 1) // Last card! Play literally anything; if we screwed up starfall at least we go out with a bang
+		if (_remainingCards.Count == 1)
 		{
 			foreach (var card in _remainingCards)
 			{
-				return card.CanUse(out act); // If we can't use this for some reason, we're probably dead anyway
+				return card == StarfallPvE ? LastCardStarfall(out act) : card.CanUse(out act);
 			}
 		}
 
@@ -1407,22 +1406,15 @@ public sealed partial class PhantomDefault : PhantomRotation
 					return false;
 				}
 
-				// Otherwise it must be the last card
-				if (StarfallUseage && OracleLevel >= 6 && InvulnerabilityPvE.IsEnabled && !InvulnerabilityPvE.Cooldown.IsCoolingDown && SaveInvulnForStarfall) // We can use invuln, so this is fine
+				// Otherwise it must be the last card: the current one goes unless Starfall can follow without killing (concept 03, A1717)
+				if (StarfallUseage && InCombat && (InvulnerabilityKeptForStarfall() || StarfallSurvived()))
 				{
 					return false;
 				}
 
-				if (!StarfallUseage // Unwanted, and as the last card it would go regardless (concept 03, A1700)
-					|| !InCombat //If we're not in combat and don't have starfall, use the current card
-					|| (HasTankStance && Player?.GetEffectiveHpPercent() < 120) // If we're tanking and got here we can't invuln and we don't seem safe enough to try this gimmick
-					|| (StatusHelper.PlayerStatusTime(false, GetStatusForAction(_currentCard)) < 3f && Player?.GetEffectiveHpPercent() <= 90)) // Or we don't have a lot of time and probably can't survive starfall
+				if (_currentCard.CanUse(out act))
 				{
-					// We must need to use our current card
-					if (_currentCard.CanUse(out act))
-					{
-						return true;
-					}
+					return true;
 				}
 			}
 		}

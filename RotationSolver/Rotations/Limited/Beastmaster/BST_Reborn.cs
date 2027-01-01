@@ -451,20 +451,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	// A610: whether an enemy in combat attacks the player.
 	private static bool PlayerHeldByEnemies()
 	{
-		if (Player is not { } player)
-		{
-			return false;
-		}
-
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			if (hostile.TargetObjectId == player.GameObjectId)
-			{
-				return true;
-			}
-		}
-
-		return false;
+		return Player is { } player && DataCenter.AnyEnemyAttacks(player.GameObjectId);
 	}
 
 	// A610: the HP a holder loses per second - measured while it held for at least a GCD, else the enemies' measured stream

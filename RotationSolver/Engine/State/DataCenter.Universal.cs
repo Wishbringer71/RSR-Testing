@@ -1132,6 +1132,20 @@ internal static partial class DataCenter
 		return AnyLiving(JobRole.Healer, excludeSelf);
 	}
 
+	/// <summary>Whether an enemy in combat has the object <paramref name="id"/> for its target.</summary>
+	internal static bool AnyEnemyAttacks(ulong id)
+	{
+		foreach (var hostile in AllHostileTargets)
+		{
+			if (hostile.TargetObjectId == id)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	// Fields only this part reads; they read no other static at start, so no order binds them to another file (concept 24).
 	private static DateTime _closingLastRead = DateTime.MinValue;
 

@@ -22,12 +22,13 @@ internal static class DynamicRotation
 	/// Writes a trace line, once per area for each action and message, that the server rejected actionId with log
 	/// message message after the client sent it. The action is not left out of the choice by it.
 	/// </summary>
-	internal static void ServerRejected(uint actionId, uint message)
+	internal static void ServerRejected(uint actionId, uint message, uint recastElapsed, uint recastTotal)
 	{
 		if (_tracedServerRejections.Add((actionId, message)))
 		{
 			var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? actionId.ToString();
-			DefenseTrace.Line($"the server rejected {name} ({actionId}) with log message {message}");
+			DefenseTrace.Line($"the server rejected {name} ({actionId}) with log message {message}, "
+				+ $"server's recast {recastElapsed / 100f:F2} of {recastTotal / 100f:F2} s");
 		}
 	}
 

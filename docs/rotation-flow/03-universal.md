@@ -1852,10 +1852,12 @@ tötet den Seher, wenn er unter 90 % LP steht (consolegameswiki, „Starfall“,
 - *Regel:* Sternenregen geht, wenn der Seher ihn überlebt und danach nicht am nächsten Treffer fällt. Das gilt
   1. unter Unverwundbarkeit, oder
   2. über 90 % LP, wenn eine Phantom-Genesung binnen eines GCD heilt, oder
-  3. über 90 % LP, wenn ihn kein Gegner angreift, kein Schaden über Zeit auf ihm liegt, bis zur nächsten Heilung kein Treffer auf die
-     Gruppe angekündigt ist und ein anderer Heiler oder eine eigene bereite Heilung ihn binnen zweier GCDs auffüllt.
+  3. über 90 % LP, wenn ein lebender Heiler in der Gruppe ist (er selbst eingeschlossen), der ihn binnen zweier GCDs auffüllt.
+  In den Fällen 2 und 3 greift ihn bis zu dieser Heilung kein Gegner an, liegt kein Schaden über Zeit auf ihm und ist kein Treffer auf die
+  Gruppe angekündigt: Mit höchstens 10 % LP tötet schon ein Autoangriff. Steht seine Unverwundbarkeit bereit und ist sie für Sternenregen
+  vorgesehen („Use Invulnerability for Starfall“), geht sie zuerst.
 - *Welche Karte:* Die dritte Karte verfällt nur dann für Sternenregen, wenn die Einstellung „Use Starfall“ an ist und einer der drei Fälle
-  gilt. Sonst geht spätestens sie, und Sternenregen wird nie zur letzten Karte.
+  gilt oder die vorgesehene Unverwundbarkeit bereitsteht. Sonst geht spätestens sie, und Sternenregen wird nie zur letzten Karte.
 - *Ist er doch die letzte* (Fälle 1 bis 3 gelten nicht mehr, oder er kam als vierte, weil vorher kein GCD frei war): zuerst Unverwundbarkeit
   des Sehers (41644) auf sich, dann Sternenregen; ist sie nicht bereit und steht er über 90 % LP, geht er, weil danach ein lebender Seher
   mit wenigen LP bleibt statt des Schadens über Zeit. Darunter verfällt die Karte: Sternenregen tötet sofort und sicher, der Schaden über Zeit
@@ -4065,11 +4067,13 @@ auf den Ablauf wartet. Ein Druck über `UseAction` tut das. Eine Bodenaktion geh
 Notfallheilung, die RSR an der Warteschlange vorbei schickt; der Server lehnt beide ab.
 - *Im Kampf:* Das Refugium des Weißmagiers fällt aus, sein Webfenster ist verbraucht, und der nächste Versuch kam 0,9 bis 2,9 s später, einmal 7,4 s.
   Bei einer Notfallheilung ist das die Zeit, in der das Mitglied stirbt.
-- *Regel:* Was RSR unmittelbar sendet, sendet es erst mit Restzeit null (`BaseAction.Use` für Bodenziele, `UseAheadOfQueue`); alles andere läuft weiter
-  über die Warteschlange des Clients. *Preis:* höchstens 0,5 s späterer Druck, der vorher keine Wirkung hatte.
+- *Regel:* Was RSR unmittelbar sendet, sendet es erst mit Restzeit null (`ActionCooldownInfo.ChargeReturned`); alles andere läuft weiter über die
+  Warteschlange des Clients. Eine Bodenfähigkeit gilt bis dahin als nicht bereit, sodass das Webfenster einer anderen Fähigkeit bleibt; eine
+  Notfallheilung behält ihren Platz und geht im ersten Bild nach dem Ablauf (`UseAheadOfQueue`). *Preis:* höchstens 0,5 s späterer Druck, der
+  davor ohne Wirkung war.
 - *Offen:* Einzelne Ablehnungen lagen nach dem Protokoll mehr als 0,5 s vor dem Ablauf (Glockenspiel 1,42 s, Göttlicher Segen 1,08 s, Refugium bis 2,2 s). Die
-  Protokollzeit läuft nicht auf der Uhr des Clients; das Ablehnungspaket selbst trägt die Restzeit des Servers. Die Spurzeile nennt sie, damit
-  der nächste Lauf entscheidet, ob ein Vorlauf bleibt.
+  Protokollzeit läuft nicht auf der Uhr des Clients; das Ablehnungspaket selbst trägt verstrichene und ganze Abklingzeit des Servers. Die
+  Spurzeile „the server rejected …“ nennt beide, damit der nächste Lauf entscheidet, ob ein Vorlauf bleibt.
 - *Verworfen:* den Druck nach einer Ablehnung sofort wiederholen – das Webfenster ist dann schon verbraucht.
 
 *Bodenziele auf Gegner* (A1300): Ob ein Gegner in Reichweite ist, misst RSR bis zu seinem Trefferkreis; ein Bodenziel

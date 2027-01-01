@@ -56,6 +56,20 @@ internal static class DotOnParty
 	/// <summary>Whether any party member carries an enemy damage over time.</summary>
 	internal static bool AnyDot => _seen.Count > 0;
 
+	/// <summary>Whether the party member <paramref name="entityId"/> carries an enemy damage over time.</summary>
+	internal static bool AnyDotOn(uint entityId)
+	{
+		foreach (var instance in _seen.Keys)
+		{
+			if (instance.Member == entityId)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	/// <summary>
 	/// A damage-over-time tick on <paramref name="entityId"/> (ActorControl 0x605): the aggregated one with
 	/// <paramref name="statusId"/> 0. A ground effect's tick, with its status, is left out: it lasts as long as he stands

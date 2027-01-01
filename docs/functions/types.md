@@ -586,7 +586,7 @@
 | TankbusterForecast.Pending | An own action pressed or gone out whose new status has not shown yet. | [Engine.Helpers](Engine.Helpers.md#tankbusterforecastpending) |
 | DataCenter.PendingHealTarget | Holds one target of a heal cast that waits for confirmation: its id, the reported amount and its health and maximum when the effect was seen. | [Engine.State](Engine.State.md#datacenterpendinghealtarget) |
 | PerLanguage\`1 | A list with texts that is built once: on the first read, and again when the language changes. Built at load it would stay in the language of that moment. | [Engine.Localization](Engine.Localization.md#perlanguage1) |
-| PhantomDefault | Serves as the default rotation of the phantom jobs of the Occult Crescent: offers their attacks, heals, raises, mitigation, interrupts and dispels by the … | [Rotations.Duties](Rotations.Duties.md#phantomdefault) |
+| PhantomDefault | Serves as the default rotation of the phantom jobs of the Occult Crescent: offers their attacks, heals, raises, mitigation, interrupts and dispels by the … | [Rotations.Duties.PhantomDefault](Rotations.Duties.PhantomDefault.md#phantomdefault) |
 | DutyRotation.PhantomJob | Lists the phantom jobs of the Occult Crescent; None stands for no phantom job or another area. Its numbers index the array of phantom levels. | [Rotations.Duties](Rotations.Duties.md#dutyrotationphantomjob) |
 | PhantomJobExtensions | Holds the extension that gives phantom jobs their Chinese names. | [Rotations.Duties](Rotations.Duties.md#phantomjobextensions) |
 | PhantomRotation | Represents a rotation for phantom duties in the game. | [Rotations.Duties](Rotations.Duties.md#phantomrotation) |

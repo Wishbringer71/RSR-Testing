@@ -14,6 +14,20 @@ public readonly partial struct ActionCooldownInfo
 	}
 
 	/// <summary>
+	/// Concept 03, "Bodenaktionen und Notfallheilungen erst, wenn sie ganz bereit sind" (A1717): whether one charge is back to
+	/// the full, which <see cref="HasOneCharge"/> reports half a second early, as the game does for its queue. What goes out
+	/// through UseActionLocation is not queued, and the server refuses it in that half second ("Not yet ready.", 582).
+	/// </summary>
+	internal unsafe bool ChargeReturned
+	{
+		get
+		{
+			var detail = CoolDownDetail;
+			return detail == null || !detail->IsActive || detail->Elapsed >= Math.Min(detail->Total / FullCharges, RecastTimeOneChargeRaw);
+		}
+	}
+
+	/// <summary>
 	/// The part of <see cref="CooldownCheck"/> that refused last, as a fixed string <c>Cooldown:&lt;part&gt;</c>, for the reason
 	/// <c>CanUse</c> reports (concept 03, "Bereit, aber nicht genutzt", A855): the animation lock after every action, no
 	/// charge, charges kept for later and the recast itself all read "Cooldown" before, and the trace line of a cooldown

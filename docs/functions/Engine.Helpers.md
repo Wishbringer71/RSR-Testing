@@ -829,6 +829,7 @@ Enemy damage over time on the party: measured tick by tick, learned per area and
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AnyDot | Whether any party member carries an enemy damage over time. | 1× bestätigt |
+| AnyDotOn(uint) | Whether the party member entityId carries an enemy damage over time. | beschrieben |
 | BearerAlive(uint) | Tells whether the party member with this entity id is alive; false when no party member has the id. | beschrieben |
 | BorneByAnother(IBattleChara, uint) | A damage over time another member bears as well is left to the heal over time, not to Esuna (concept 07, "Reinigung oder Heilung", A565) - so it does not count as one Esuna is about to clear. | 1× bestätigt |
 | Clear() | Forgets everything followed - on leaving an area or a fight, where nothing of it carries over. | 1× bestätigt |
@@ -975,7 +976,7 @@ Concept 03, "Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative
 | FightEnded() | A fight ended: the next one writes its refusals without a reason again. | 1× bestätigt |
 | HeldByEndlessStatus(uint) | Writes a trace line, once per area for each status, that a status without an end that sets LockActions holds every action of the player. It holds nothing itself. | beschrieben |
 | PressFailed(IBaseAction) | Asks the game why it refused action on its target: with a reason named, the action is left out for that target until the game takes it; without one only a trace line is written. Does nothing for an action aimed at the ground. | beschrieben |
-| ServerRejected(uint, uint) | Writes a trace line, once per area for each action and message, that the server rejected actionId with log message message after the client sent it. The action is not left out of the choice by it. | beschrieben |
+| ServerRejected(uint, uint, uint, uint) | Writes a trace line, once per area for each action and message, that the server rejected actionId with log message message after the client sent it. The action is not left out of the choice by it. | beschrieben |
 | StillRefused(IBaseAction, ulong) | Whether action on targetId is still left out: the game refused it and names a reason still. Once it names none, the action is taken again. | 1× bestätigt |
 
 ## EncounterGuard

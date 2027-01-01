@@ -83,7 +83,7 @@
 {"k":"BST_Reborn.OpenToStop(FamiliarProfile, CrucibleBoard.Enemy[]?)","c":"8b7d32f5b54d","t":"c469643432bf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.Option(BeastmasterPet, HornOrder, bool, int, CrucibleBoard.Enemy[]?, uint)","c":"72614cb55c10","t":"94a53b0b39af","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.PlanFinal(uint, List<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)>, HornOption)","c":"9fac106bf648","x":"Works out which familiars the board's final fight would get on its horns and stores them in FinalTeam, FinalHealers, FinalBattle and FinalLossPerUse. Returns false, changing nothing, when the board has no known final fight.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BST_Reborn.PlayerHeldByEnemies()","c":"87ece8d565ae","t":"418cf53d9232","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BST_Reborn.PlayerHeldByEnemies()","c":"8c3d992f2c7a","t":"418cf53d9232","w":"session-1717","s":"2027-01-01T00:40Z","v":[]}
 {"k":"BST_Reborn.PoisonBeforeGone","c":"0bb31b60b11a","t":"0b9738be4c36","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.PoisonForPotion","c":"383bf72abab4","t":"b461bb00a802","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.PotencyOf(ActionID)","c":"8745ed76e9f8","t":"faa6dae7b841","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}

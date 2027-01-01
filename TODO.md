@@ -28,11 +28,7 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
-- *Bodenaktionen und Notfallheilungen zu früh gesendet* · N: Ein Refugium des Weißmagiers fällt aus, und der nächste Versuch kommt 1 bis 3 s später, weil RSR
-  es bis zu 0,5 s vor Ablauf seiner Abklingzeit sendet und der Server ablehnt. Ort: `BaseAction.Use` bei Bodenzielen, `UseAheadOfQueue`; dazu die Restzeit des
-  Servers in die Spurzeile „the server rejected“. Konzept 03, „Was das Spiel hier ablehnt“.
-- *Phantom-Seher: Sternenregen als letzte Karte* · N: Unter 90 % LP tötet er den Seher. Ort: `HandleOraclePrediction`. Regel: Konzept 03, „Sternenregen nur, wo er
-  dich nicht umbringt“.
+Keine.
 
 ## Offene Arbeit
 

@@ -5638,16 +5638,6 @@
    "reason": "The factor by the place in the chain: the first two measured on 426 combos to three digits, the rest from the community wiki; no effect text states one."
   },
   {
-   "file": "RotationSolver/Rotations/Duties/PhantomDefault.cs",
-   "code": "if (StarfallUseage && OracleLevel >= 6 && InvulnerabilityPvE.IsEnabled && !InvulnerabilityPvE.Cooldown.IsCoolingDown && SaveInvulnForStarfall) // We can use invuln, so this is fine",
-   "values": [
-    "6"
-   ],
-   "status": "exception",
-   "loop": "A1540",
-   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
-  },
-  {
    "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
    "code": "|| !WaitsFor(DivinationPvE, inBurst: true, notWithin: 45)",
    "values": [
@@ -6255,6 +6245,26 @@
    "status": "exception",
    "loop": "A1708",
    "reason": "XAxisModifier is a line's full width; half of it is the distance to either edge, geometry rather than a claim about the game"
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/PhantomDefault.Oracle.cs",
+   "code": "private const float StarfallCost = 0.9f;",
+   "values": [
+    "0.9"
+   ],
+   "status": "exception",
+   "loop": "A1717",
+   "reason": "The share of the maximum HP Starfall takes, as its effect text states it (41640: up to 90% of maximum HP); the text is generated as a comment only, the client has no column for it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/PhantomDefault.Oracle.cs",
+   "code": "var heal = rejuvenation > 0f && rejuvenation <= gcd ? rejuvenation : DataCenter.AnyLivingHealer(false) ? 2f * gcd : 0f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1717",
+   "reason": "A heal spell started in the GCD after Starfall lands at the latest one GCD later: two GCDs, the lead CanBeHealed uses."
   }
  ]
 }

@@ -663,6 +663,7 @@
 {"k":"DefenseTrace.Stop(string)","c":"9041e12d0861","t":"a68f40ac6c67","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DotOnParty","c":"c4c94b829471","t":"16dd3041fe9b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DotOnParty.AnyDot","c":"9d575e6e938e","t":"6768f3971db8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DotOnParty.AnyDotOn(uint)","c":"2ed0e383779d","t":"31883145f6ff","w":"session-1717","s":"2027-01-01T00:39Z","v":[]}
 {"k":"DotOnParty.BearerAlive(uint)","c":"1ac3456553b0","t":"ca0ea4528b12","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DotOnParty.BorneByAnother(IBattleChara, uint)","c":"f30d903ac2ea","t":"c20a3c995456","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DotOnParty.Clear()","c":"62a7dfddc007","t":"577ad872b239","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
@@ -739,7 +740,7 @@
 {"k":"DynamicRotation.FightEnded()","c":"3bf595df4d2b","t":"8b635cffa442","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DynamicRotation.HeldByEndlessStatus(uint)","c":"59fab6399bdd","t":"69348ab71d69","w":"reader-05-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DynamicRotation.PressFailed(IBaseAction)","c":"5c5473a1035e","t":"afacb3201d60","w":"reader-05-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"DynamicRotation.ServerRejected(uint, uint)","c":"a9c0d587e48b","t":"0ade2fe3701c","w":"reader-05-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"DynamicRotation.ServerRejected(uint, uint, uint, uint)","c":"7b4341e2b1a4","t":"0ade2fe3701c","w":"session-1717","s":"2027-01-01T00:39Z","v":[]}
 {"k":"DynamicRotation.StillRefused(IBaseAction, ulong)","c":"fe096702aa30","t":"fb4f4f87d3d9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EncounterGuard","c":"3ee73afc1b44","t":"19b3c4ccd581","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EncounterGuard.EmbraceAhead()","c":"40b5d20e5bd7","t":"3b2b8db8b8b2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}

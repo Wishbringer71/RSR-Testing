@@ -27,6 +27,7 @@ The action cooldown information. (1× bestätigt)
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | ActionCooldownInfo(IBaseAction) | Initializes a new instance of the ActionCooldownInfo struct. | 1× bestätigt |
+| ChargeReturned | Concept 03, "Bodenaktionen und Notfallheilungen erst, wenn sie ganz bereit sind" (A1717): whether one charge is back to the full, which HasOneCharge reports half a second early, as the game does for its queue. | beschrieben |
 | CooldownCheck(bool, byte) | True while cooldown, kept charges and animation lock let the action go; otherwise writes the reason to CooldownRefusal. | beschrieben |
 | CoolDownDetail | Gets the cooldown detail. | 1× bestätigt |
 | CurrentCharges | Gets the current number of charges. | 1× bestätigt |
@@ -141,7 +142,7 @@ The base action for all actions. (1× bestätigt)
 | TimeToKillAsked | The "Time to kill" the single target is asked for now; zero where the caller skips the check. | 1× bestätigt |
 | ToString() | = Name | abgeleitet |
 | Use() | Sends the action to the game at the Target its last CanUse stored: the position for a ground area, else that object, or the player if none is set. | beschrieben |
-| UseAheadOfQueue() | Runs the emergency heal ability now (concept 07, "Hinter dem eingereihten GCD", A1036). | 1× bestätigt |
+| UseAheadOfQueue() | Runs the emergency heal ability now (concept 07, "Hinter dem eingereihten GCD", A1036). | beschrieben |
 
 ## BaseItem
 

@@ -45901,6 +45901,18 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Ordnung:* kein Umzug nötig; keine Regel gefunden, die auf zwei Ebenen steht.
 - *Prüfgrad:* Textsuche und Lesen, Dokumentprüfungen; kein Verhalten geändert, kein zweiter Prüfer.
 
+### A1717 · Bodenfähigkeiten und Notfallheilungen erst mit voller Abklingzeit, Sternenregen nur, wo ihn der Seher überlebt (01.01.2027)
+
+- *Umfang:* Schritt 3 (Code gegen die Konzepte), die zwei Einträge unter „Defekte“. Alle Aufrufe von `UseActionLocation` im Plugin: zwei, `BaseAction.Use` und `UseAheadOfQueue`.
+- *Bodenfähigkeiten:* `HasOneCharge` meldet eine Aktion 0,5 s vor dem Ablauf bereit, weil das Spiel für seine Warteschlange so rechnet. Ein Bodenziel geht über `UseActionLocation` ohne Warteschlange hinaus, der Server lehnte ab, das Refugium fiel aus (elf von 16 Ablehnungen 582, A1711). `ChargeReturned` verlangt die volle Ladung; eine Bodenfähigkeit gilt bis dahin als nicht bereit, sodass eine andere Fähigkeit das Webfenster nimmt, statt dass es auf sie wartet. Der Wächter vor der Notfallheilung (A1058) las dasselbe `HasOneCharge` und hielt deshalb nur zu einem Teil.
+- *Antithese:* „Dann kommt das Refugium später.“ Um höchstens 0,5 s, in denen es der Server ohnehin abgelehnt hat. „Eine vom Spiel freigegebene Gruppe trägt noch die längere Laufzeit eines anderen Jobs (A957)“: Gewertet wird die kürzere aus Gruppe und Aktion.
+- *Spurzeile:* „the server rejected …“ nennt die verstrichene und die ganze Abklingzeit des Servers (Paketfelder nach BossModReborn, `PacketDecoder.cs`).
+- *Sternenregen:* Als letzte Karte ging er immer und tötete den Seher unter 90 % LP; über 90 % ging er auch, wenn ein Gegner ihn angriff und der nächste Autoangriff ihn bei höchstens 10 % traf. Gewertet werden jetzt die rohen LP (der Wirktext nennt den Anteil der LP, nicht der Schilde). Beim Bauen ergänzt und zuerst ins Konzept geschrieben: Auch hinter einer Genesung darf bis zu ihrer Heilung kein Gegner, kein Schaden über Zeit und kein angekündigter Treffer auf ihm liegen.
+- *Doppelung:* „greift ein Gegner den Spieler an“ steht einmal (`DataCenter.AnyEnemyAttacks`), der Beastmaster liest es mit.
+- *Bilanz:* weniger ausgefallene Bodenheilungen, kein Tod an der eigenen Karte; dafür fällt Sternenregen in Lagen aus, in denen er 500 Potenz mehr gebracht hätte.
+- *Vorhersage:* `server-names-the-recast-of-a-rejection`, `no-ground-action-before-its-recast`.
+- *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

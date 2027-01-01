@@ -1,0 +1,16 @@
+[
+ {
+  "id": "server-names-the-recast-of-a-rejection",
+  "archive": "A1717",
+  "kind": "present",
+  "situation": "the server rejected ",
+  "match": "the server rejected .+server's recast \\d+[.,]\\d+ of \\d+[.,]\\d+ s"
+ },
+ {
+  "id": "no-ground-action-before-its-recast",
+  "archive": "A1717",
+  "kind": "absent",
+  "situation": "the server rejected ",
+  "match": "the server rejected (?:Asylum|Refugium|Liturgy of the Bell|Glockenspiel).* with log message 582"
+ }
+]

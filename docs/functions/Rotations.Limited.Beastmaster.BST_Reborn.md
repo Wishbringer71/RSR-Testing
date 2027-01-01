@@ -91,7 +91,7 @@ Holds the Reborn rotation for the Beastmaster in PvE: its settings, the attack a
 | OpenToStop(FamiliarProfile, CrucibleBoard.Enemy\[\]?) | K5 (A589): a stopping Release protects before a battle only when no enemy of it resists the stop by the sheet. | 1× bestätigt |
 | Option(BeastmasterPet, HornOrder, bool, int, CrucibleBoard.Enemy\[\]?, uint) | What \`pet\` brings on \`horn\` before the next fight: whether it heals or protects you there (a stopping Release only before a pack, C1); whether it is the kind that covers that fight best - its Trick heals before a boss, its Tempered Release … | 1× bestätigt |
 | PlanFinal(uint, List\<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)\>, HornOption) | Works out which familiars the board's final fight would get on its horns and stores them in FinalTeam, FinalHealers, FinalBattle and FinalLossPerUse. Returns false, changing nothing, when the board has no known final fight. | beschrieben |
-| PlayerHeldByEnemies() | A610: whether an enemy in combat attacks the player. | 1× bestätigt |
+| PlayerHeldByEnemies() | A610: whether an enemy in combat attacks the player. | beschrieben |
 | PoisonBeforeGone | What the ticks take from the familiar before it could be gone, if it is sent off a GCD later: one GCD to the next weave window plus the measured time of a retreat (B6) - a GCD while none has been measured. | 1× bestätigt |
 | PoisonForPotion | For the potion's mark (concept 21, items, rule 7): with another horn ready the retreat costs nothing, so no potion goes for the poison. | 1× bestätigt |
 | PotencyOf(ActionID) | The first potency the effect text states (an axe: at the least TP; a finisher: on each enemy), 0 without one. | 1× bestätigt |

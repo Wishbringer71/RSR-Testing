@@ -81,10 +81,10 @@ public partial class BaseAction : IBaseAction
 
 		var gcdLeft = DataCenter.DefaultGCDRemain;
 
-		// A1058: CanUse lets an ability through whose charge returns within the GCD left, for the queue to hold until then;
-		// UseActionLocation holds nothing, and the server refused such a press as "Not yet ready." (582). It waits for the
-		// charge here and is asked again next frame, leaving the queued GCD as it is.
-		if (!Cooldown.HasOneCharge)
+		// A1058, A1717: CanUse lets an ability through half a second before its charge is back, for the queue to hold until
+		// then; UseActionLocation holds nothing, and the server refused such a press as "Not yet ready." (582). It waits for
+		// the charge here and is asked again next frame, leaving the queued GCD as it is.
+		if (!Cooldown.ChargeReturned)
 		{
 			if (_aheadTracedId != adjustId || !_aheadWaitTraced)
 			{
