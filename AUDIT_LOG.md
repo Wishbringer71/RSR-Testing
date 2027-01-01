@@ -47600,7 +47600,7 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Optionen:* (0) lassen; (A) im Release-Lauf nach einem früheren grünen Lauf desselben Commits fragen – verworfen, weniger Wartezeit, aber eine zweite Abfrage, die still falsch sein kann; (B) alle Actions binden – verworfen, GitHubs eigene haben ohnehin den Runner in der Hand; (C) Freigabe durch eine zweite Person – verworfen, sein Auftrag ist die Freigabe; (D) gewählt.
 - *SWOT:* Stärke – jeder Spieler bekommt nur einen geprüften Stand. Schwäche – ein Release dauert rund dreieinhalb Minuten länger (201 s im Lauf 52086121865; auf `main` läuft kein Modell). Chance – der eigene Prüflauf davor entfällt. Bedrohung – eine Störung bei GitHub hält ein Release auf; ein neuer Lauf genügt.
 - *Falsifikation:* (1) kein Defekt – im Workflow stand keine Prüfung. (2) Option falsch – ein übersprungener oder roter Job lässt den abhängigen aus (GitHub Docs); hier nicht gelaufen. (3) nichts ändert sich – bei grünem Stand gewollt.
-- *Prüfgrad:* YAML gelesen, Selbsttests; kein Lauf auf GitHub. Der erste echte Beleg ist das nächste Release.
+- *Prüfgrad:* Selbsttests; `build.yaml` in der neuen Form lief auf GitHub ohne Fehler (Lauf 53165966577, c9814e87c, mit gesperrter Wiederherstellung und ohne Submodul-Schritt). `publish.yaml` ist nur gelesen; der erste echte Beleg ist das nächste Release.
 
 ### A1883 · Bau im Gate: dieselbe gesperrte Wiederherstellung wie im Release (01.01.2027)
 
