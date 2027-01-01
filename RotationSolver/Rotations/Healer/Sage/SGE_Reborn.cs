@@ -876,7 +876,7 @@ public sealed partial class SGE_Reborn : SageRotation
 			return true;
 		}
 
-		if (_EukrasiaActionAim == null && PrognosisPvE.CanUse(out act))
+		if (!HealWaitsForEukrasia && PrognosisPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -892,7 +892,8 @@ public sealed partial class SGE_Reborn : SageRotation
 			return base.HealSingleGCD(out act);
 		}
 
-		if (HasEukrasia && EukrasiaActionHeal && EukrasianDiagnosisPvE.CanUse(out act))
+		// With Eukrasia up it is the instant heal for a member about to die; the damage over time follows (A1781).
+		if (HasEukrasia && (EukrasiaActionHeal || IBaseAction.CriticalHealTargets != null) && EukrasianDiagnosisPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -902,7 +903,7 @@ public sealed partial class SGE_Reborn : SageRotation
 			return true;
 		}
 
-		if (_EukrasiaActionAim == null && DiagnosisPvE.CanUse(out act))
+		if (!HealWaitsForEukrasia && DiagnosisPvE.CanUse(out act))
 		{
 			return true;
 		}

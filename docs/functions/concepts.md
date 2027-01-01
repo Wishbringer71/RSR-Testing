@@ -152,6 +152,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [SCH\_Reborn.ShieldSpreadDue](Rotations.Healer.Scholar.md#sch_reborn)
 - [SGE\_Reborn.GeneralAbility(IAction, out IAction?)](Rotations.Healer.Sage.SGE_Reborn.md#sge_reborn)
 - [SGE\_Reborn.GeneralGCD(out IAction?)](Rotations.Healer.Sage.SGE_Reborn.md#sge_reborn)
+- [SGE\_Reborn.HealWaitsForEukrasia](Rotations.Healer.Sage.SGE_Reborn.md#sge_reborn)
 - [SGE\_Reborn.KeracholeForFullGauge(out IAction?)](Rotations.Healer.Sage.SGE_Reborn.md#sge_reborn)
 - [SGE\_Reborn.KrasisAhead(IBaseAction, ref IAction?)](Rotations.Healer.Sage.SGE_Reborn.md#sge_reborn)
 - [SGE\_Reborn.ToxikonOver(IBaseAction, ref IAction?)](Rotations.Healer.Sage.SGE_Reborn.md#sge_reborn)

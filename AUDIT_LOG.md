@@ -46565,6 +46565,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt, die Öffnung trägt die Hilfe für den anderen Tank – die Hilfe läuft über eigene Aktionen und die Öffnung, nicht über diese Freigabe; (2) Option falsch, wenn der Haupttank fällt – dann steigt der gemessene Verlauf des Nebentanks, und die Minderung geht; (3) nichts ändert sich – mit einem Tank in der Gruppe oder ohne eigenen Pull.
 - *Prüfgrad:* Compile, gelesen; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1781 · Weiser: Diagnosis und Prognosis warten nicht mehr auf einen fälligen DoT (01.01.2027)
+
+- *Anlass:* Nebenbefund der Codefragen zu Konzept 07 (Hilfsagent, am Code nachgeprüft). Herkunft Upstream (d566eda86).
+- *Wirkung im Kampf:* `ChoiceEukrasia` setzt das Eukrasia-Ziel je Frame, sobald der DoT fällig ist, auch vor dem Druck von Eukrasia. Diagnosis und Prognosis verlangten ein leeres Ziel, also gingen Eukrasia und DoT (2,5 s) vor jede Heilung mit Wirkzeit, auch für ein Mitglied der kritischen Klasse, das dann 4 s statt 1,5 s auf die Heilung wartete. Selten tödlich: nur ohne Addersgall und mit klingenden Fähigkeiten.
+- *Regel:* Die Heilung wartet nur noch auf eine Barriere, und nicht für ein Mitglied der kritischen Klasse. Steht Eukrasia schon, geht dort Eukrasian Diagnosis sofort. Unter aktivem Eukrasia sperrt `ActionCheck` Diagnosis und Prognosis ohnehin (A971); die Abfrage des Ziels tat darüber hinaus nur das Warten.
+- *Optionen:* (0) belassen; (A) nur für die kritische Klasse öffnen: jede andere Heilung käme alle 30 s einen GCD später, anders als bei den übrigen Heilern; (B) gebaut; (C) auch vor Barrieren öffnen: gleiche Zeit, 450 statt 840 Potenz, verworfen.
+- *Falsifikation:* (1) kein Defekt – Fähigkeiten tragen nur, solange eine bereit ist; (2) Option falsch, Eukrasia verfalle – es geht in die Heilung und kostet kein Mana; (3) nichts ändert sich – solange keine Heil-GCD nötig ist.
+- *Betroffen:* nur `SGE_Reborn`. `BeirutaSGE` führt eine eigene Fassung und bleibt unberührt.
+- *Prüfgrad:* Wirktexte, Compile, gelesen; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -357,6 +357,18 @@ Fassung, ein Dosis III unter einem Eukrasia, das für eine Barriere gesetzt war,
 Barriere. Die Rotation drückt unter Eukrasia die eukratische Aktion selbst (Stufe 1 und Anti-Brick); sie verliert
 dadurch nichts.
 
+**Eine Heilung wartet nicht auf einen fälligen DoT (A1781).** Ist Eukrasian Dosis oder Eukrasian Dyskrasia fällig, steht das Eukrasia-Ziel, bevor Eukrasia selbst gewirkt ist. Die Heilungen mit
+Wirkzeit gehen dann trotzdem:
+- *Ziel ist ein DoT:* Diagnosis und Prognosis gehen vor ihm, wie bei jedem anderen Heiler die Heilung vor dem DoT. Warteten sie, käme die Heilung alle 30 s einen GCD später.
+- *Ziel ist eine Barriere:* Sie geht vor. Eukrasia (1,0 s) und die Barriere (1,5 s) brauchen zusammen so lange wie eine Diagnosis und geben 300 Heilung und 540 Barriere statt 450 Heilung
+  (Wirktext und Spielblatt, xivapi, gelesen 01.01.2027). Für ein Mitglied der kritischen Klasse gilt das nicht: Die Barriere geht an den Tank, die Diagnosis an ihn.
+- *Eukrasia steht schon, und ein Mitglied ist in der kritischen Klasse:* Eukrasian Diagnosis geht sofort auf dieses Mitglied, statt den DoT zu legen. Ohne Wirkzeit ist sie die schnellste Heilung des Weisen ohne
+  Addersgall; der DoT folgt einen GCD später.
+- *Im Kampf:* Addersgall ist leer, ein Magier steht nach zwei Treffern bei 12 %, und Eukrasian Dosis ist fällig. Ohne die Regel gehen Eukrasia und der DoT hinaus, und die Diagnosis landet 4 s später; mit ihr nach 1,5 s.
+- *Preis:* Der DoT setzt je Heilung bis zu einen GCD später wieder ein, bei Eukrasian Dosis III eine Spitze von 90 Potenz.
+- *Falsifikation:* (1) *Kein Defekt*, weil Fähigkeiten ihn retten – gilt, solange eine bereit ist. (2) *Option falsch*, weil ein gesetztes Eukrasia verfällt – es geht in die Heilung, und Eukrasia kostet kein Mana.
+  (3) *Nichts ändert sich* – solange die Heilungen ohne GCD reichen.
+
 **Kardia folgt der Aggro (A567).** Kardion heilt seinen Träger, wenn der Weise bestimmte Schadenszauber landet (170
 Potenz je Treffer; Kardia ist eine Fähigkeit ohne Mana mit 5 s Wiederverwendung, Job-Guide und xivapi, 05.11.2026).
 Nach der Liste „Kardia Tank Priority" allein (Upstream: Paladin, Krieger, Revolverklinge, Dunkelritter) ginge Kardion

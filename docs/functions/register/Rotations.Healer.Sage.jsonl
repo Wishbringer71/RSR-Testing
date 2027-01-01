@@ -186,9 +186,10 @@
 {"k":"SGE_Reborn.GeneralAbility(IAction, out IAction?)","c":"50ed7e753de5","s":"2027-01-01T03:04Z"}
 {"k":"SGE_Reborn.GeneralGCD(out IAction?)","c":"2d7469536d5a","s":"2026-12-31T20:24Z"}
 {"k":"SGE_Reborn.HealAreaAbility(IAction, out IAction?)","c":"70f9540068ca","s":"2026-12-31T20:24Z"}
-{"k":"SGE_Reborn.HealAreaGCD(out IAction?)","c":"c1665f6cdc39","s":"2026-12-31T20:24Z"}
+{"k":"SGE_Reborn.HealAreaGCD(out IAction?)","c":"155af8586b6f","s":"2027-01-01T07:56Z"}
 {"k":"SGE_Reborn.HealSingleAbility(IAction, out IAction?)","c":"1d9901fc5e37","s":"2026-12-31T20:24Z"}
-{"k":"SGE_Reborn.HealSingleGCD(out IAction?)","c":"d2c380b99048","s":"2026-12-31T20:24Z"}
+{"k":"SGE_Reborn.HealSingleGCD(out IAction?)","c":"473d9d052dab","s":"2027-01-01T07:56Z"}
+{"k":"SGE_Reborn.HealWaitsForEukrasia","c":"953a760508e7","t":"f0b56ee24684","w":"session-1781","s":"2027-01-01T07:56Z","v":[]}
 {"k":"SGE_Reborn.KeracholeForFullGauge(out IAction?)","c":"0ff5d0e13f3a","t":"a16bf4bf1a66","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"SGE_Reborn.KrasisAhead(IBaseAction, ref IAction?)","c":"33bbb84716ff","t":"93aad3fa71a9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SGE_Reborn.OnFrameUpdate()","c":"aab9f127475d","x":"Decides each frame which spell the next Eukrasia is for. Keeps the countdown's choice until it is used up or the countdown was cancelled, and drops Eukrasia when it stands in combat for 2 seconds with no GCD coming.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

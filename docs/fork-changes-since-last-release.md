@@ -62,6 +62,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   under Seraphism, where Manifestation and Accession do not use it.
 - **Sage** uses Kerachole for the third Addersgall when it reaches two hurt members or the tank holds a pack. Toxikon on one target counts your
   own Eukrasian Prognosis, whose breaking gives Addersting too.
+- **Sage: a heal no longer waits behind a damage over time that is due.** Diagnosis and Prognosis go first. If Eukrasia is already up and a member is
+  about to die, Eukrasian Diagnosis goes on that member at once.
 - **Astrologian** keeps the last charge of Lightspeed for the burst while moving. White Mage's early Dia goes by your MP.
 - **No healer alive:** an HP potion above its line goes only right before you would fall.
 - **Asylum and other ground actions** no longer fail for being sent half a second early.

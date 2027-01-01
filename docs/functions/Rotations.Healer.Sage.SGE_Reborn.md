@@ -41,6 +41,7 @@ Rotation "Reborn", a SageRotation. (abgeleitet)
 | HealAreaGCD(out IAction?) | As CustomRotation.HealAreaGCD: Attempts to use the Heal Area GCD action. | Auszug |
 | HealSingleAbility(IAction, out IAction?) | As CustomRotation.HealSingleAbility: The ability that heals a single character. | Auszug |
 | HealSingleGCD(out IAction?) | As CustomRotation.HealSingleGCD: Offers the single-target heal GCD of a rotation, for a rotation to override; the base offers none and returns false. | Auszug |
+| HealWaitsForEukrasia | Whether Diagnosis and Prognosis wait for the action Eukrasia is meant for: only for a barrier, which takes as long together with Eukrasia as one of them and keeps more, and not while a member of the critical class is healed - the barrier … | beschrieben |
 | KeracholeForFullGauge(out IAction?) | Kerachole for the third stack of Addersgall instead of Druochole (concept 01, "Druochole bei drei Stapeln Addersgall"): at least two hurt members in its reach, where it heals, or a pack on the tank, where its mitigation counts - as many … | beschrieben |
 | KrasisAhead(IBaseAction, ref IAction?) | Puts Krasis on the tank ahead of the ability that heals them, in act's place; always true, the heal follows in the next weave. | 1× bestätigt |
 | OnFrameUpdate() | Decides each frame which spell the next Eukrasia is for. Keeps the countdown's choice until it is used up or the countdown was cancelled, and drops Eukrasia when it stands in combat for 2 seconds with no GCD coming. | beschrieben |

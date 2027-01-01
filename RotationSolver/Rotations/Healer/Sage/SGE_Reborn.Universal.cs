@@ -20,6 +20,16 @@ public sealed partial class SGE_Reborn : SageRotation
 
 	protected override bool BurstMedicineWindow => GroupBurstWindow;
 
+	/// <summary>
+	/// Whether Diagnosis and Prognosis wait for the action Eukrasia is meant for: only for a barrier, which takes as long
+	/// together with Eukrasia as one of them and keeps more, and not while a member of the critical class is healed - the
+	/// barrier goes to somebody else. A damage over time that is due waits for the heal, as with every healer (concept 01,
+	/// "Eine Heilung wartet nicht auf einen fälligen DoT", A1781).
+	/// </summary>
+	private bool HealWaitsForEukrasia => IBaseAction.CriticalHealTargets == null
+		&& (_EukrasiaActionAim == EukrasianDiagnosisPvE || _EukrasiaActionAim == EukrasianPrognosisPvE
+			|| _EukrasiaActionAim == EukrasianPrognosisIiPvE);
+
 	/// <summary>No GCD method spends the Swiftcast kept for a raise, while the option for it is on.</summary>
 	private bool SwiftRaisePending => SwiftLogic && RunningSwiftKeptForRaise;
 
