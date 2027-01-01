@@ -140,14 +140,7 @@ public sealed partial class BST_Reborn
 			return float.PositiveInfinity;
 		}
 
-		foreach (var enemy in DataCenter.AllHostileTargets)
-		{
-			if (enemy != null && enemy.CurrentHp > 0 && enemy.InCombat())
-			{
-				rate += EnemyDanger.Rate(enemy, out _, out _);
-			}
-		}
-
+		rate = EnemyDanger.PartyStream();
 		return rate > 0f ? player.GetEffectiveHp() / rate : float.PositiveInfinity;
 	}
 

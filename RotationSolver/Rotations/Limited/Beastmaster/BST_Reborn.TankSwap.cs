@@ -222,18 +222,7 @@ public sealed partial class BST_Reborn
 	// on the party (EnemyDanger, A541).
 	private static float HoldingRate(uint loss, float seconds)
 	{
-		if (seconds >= DataCenter.DefaultGCDTotal)
-		{
-			return loss / seconds;
-		}
-
-		var stream = 0f;
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			stream += EnemyDanger.Rate(hostile, out _, out _);
-		}
-
-		return stream;
+		return seconds >= DataCenter.DefaultGCDTotal ? loss / seconds : EnemyDanger.PartyStream();
 	}
 
 	// `needOnly` (A1021, A1236): no swap by the situation on this horn (K9 rule 6) - Snarl only for your floor, your window or

@@ -1173,15 +1173,7 @@ public partial class BeastmasterRotation
 			return true;
 		}
 
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			if (hostile.TargetObjectId == familiar.GameObjectId)
-			{
-				return true;
-			}
-		}
-
-		return false;
+		return DataCenter.AnyEnemyAttacks(familiar.GameObjectId);
 	}
 	#endregion
 

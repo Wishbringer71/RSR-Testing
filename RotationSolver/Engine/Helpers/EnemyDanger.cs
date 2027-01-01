@@ -278,6 +278,24 @@ internal static partial class EnemyDanger
 		return rate + cast;
 	}
 
+	/// <summary>
+	/// The HP the party loses per second to every living enemy in combat (<see cref="Rate"/>), one RSR may not attack now
+	/// included: it strikes on (concept 07, "Die Aggro", A1847).
+	/// </summary>
+	internal static float PartyStream()
+	{
+		var stream = 0f;
+		foreach (var enemy in DataCenter.LivingEnemies)
+		{
+			if (enemy != null && enemy.CurrentHp > 0 && enemy.InCombat())
+			{
+				stream += Rate(enemy, out _, out _);
+			}
+		}
+
+		return stream;
+	}
+
 	// The part of it that has landed: the enemy's own hits and the heal gain, since the first of them.
 	private static float MeasuredRate(IBattleChara enemy, out int hits)
 	{

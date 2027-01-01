@@ -767,7 +767,7 @@ internal static partial class CrucibleBoard
 	internal static uint Upcoming => _fight == 0 ? _upcoming : 0;
 
 	/// <summary>
-	/// A581: whether an enemy named <paramref name="nameId"/> stands in the hostile list now - before a fight is told, at its
+	/// A581: whether a living enemy named <paramref name="nameId"/> stands here now - before a fight is told, at its
 	/// pull. Read only while the list is built in this frame.
 	/// </summary>
 	internal static bool PresentNow(uint nameId)
@@ -777,7 +777,7 @@ internal static partial class CrucibleBoard
 			return false;
 		}
 
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile != null && !hostile.IsDead && hostile.NameId == nameId)
 			{
@@ -1513,8 +1513,9 @@ internal static partial class CrucibleBoard
 			return;
 		}
 
+		// Every living enemy: one behind an invulnerability or a kill rule from the start is here, not still to come (A1847).
 		_present.Clear();
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile != null && !hostile.IsDead && hostile.NameId != 0)
 			{
@@ -2619,8 +2620,8 @@ internal static partial class CrucibleBoard
 		return hits;
 	}
 
-	// The listed enemy of the fight in progress with this name, null when it is not listed.
-	private static Enemy? EnemyOf(uint nameId)
+	/// <summary>The listed enemy of the fight in progress with this name, null when it is not listed.</summary>
+	internal static Enemy? EnemyOf(uint nameId)
 	{
 		foreach (var enemy in _enemies)
 		{

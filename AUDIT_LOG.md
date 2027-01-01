@@ -47180,6 +47180,23 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – ein gelistetes Wirken, ein Marker oder eine Vorhersage öffnet weiter; offen bleiben Autoangriffe und ungelistete Treffer. In 43 Mitschnitten 12 Autoangriffe und 56 Aktionen solcher Gegner (A1826). (2) Option falsch – Schläfer der Tiefen Gewölbe und verdeckte Gegner im PvP zählen in der Liste nicht. (3) nichts ändert sich – ohne solche Gegner sind beide Listen gleich.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt den Status des Angreifers nicht.
 
+### A1847 · Beastmaster: Ein Gegner, den RSR nicht angreifen darf, steht noch im Kampf (01.01.2027)
+
+- *Anlass:* Zweite Leserunde F1–F15, Befund D1; Beastmaster-Teil der Klasse aus A1826 und A1846.
+- *Defekt:* Die Regeln des Beastmasters zu Gefahr, Aggro und Endkampf lasen die Liste der angreifbaren Gegner. Ein Gegner hinter Unverwundbarkeit oder einer Tötungsregel schlägt weiter und lebt weiter, fehlte aber darin.
+- *Wirkung im Kampf:*
+  - Kein Heiler lebt, und der einzige verbliebene Gegner ist gerade unverwundbar: Der Schadensstrom zählte als null, der heilende Begleiter ging, obwohl der Spieler ohne ihn fiele.
+  - Beastskin, Scaleskin und die Ausweichgegenstände galten als unnötig, obwohl ein solcher Gegner den Spieler schlug.
+  - Endkampf: Fällt der angreifbare Zusatzgegner, während der Boss unverwundbar ist, galt der Kampf als gleich vorbei. Die Schlussheilung und der Schlussschub der Gegenstände gingen in dieses falsche Ende; mit erhaltenem Gegenstandsbonus kostete das den Bonus.
+  - Steht ein Gegner dieses Kampfs von Beginn an unverwundbar da, galt er als „kommt noch“: Begleiter und Elementgegenstand gegen seine Schwäche wurden zurückgehalten, nachdem er schon da war.
+  - Ein Entfesseln, das das ganze Rudel anhalten soll, zählte den Unverwundbaren nicht, der weiterschlägt.
+- *Behoben:* Alle diese Stellen lesen die lebenden Gegner. Der Strom auf die Gruppe steht einmal (`EnemyDanger.PartyStream`; vorher zwei Schleifen), „greift mich an“ ebenso (`AnyEnemyAttacks`; vorher zwei weitere Fassungen). `FinalFightGoesOn` hält beide Endfenster zu, solange ein im Blatt genannter Gegner lebt, den RSR nicht angreift.
+- *Optionen:* nichts; die Restzeit selbst um solche Gegner erweitern – verworfen, für einen Unverwundbaren gibt es keine messbare Restzeit und viele andere Regeln lesen sie für den eigenen Schaden; Sperre des Endfensters – gewählt.
+- *SWOT:* Stärke – der Schutz bleibt, der Bonus bleibt. Schwäche – endet der Kampf mit dem letzten angreifbaren Gegner, obwohl ein gelisteter noch steht, entfällt die Schlussheilung. Chance – weniger Fassungen derselben Frage. Bedrohung – ein gelisteter Gegner außer Sicht hält das Fenster zu; er lebt dann auch wirklich noch.
+- *Falsifikation:* (1) kein Defekt – kein Boss der Bretter wird unverwundbar: in keiner der 16 Spuren als Ursache belegt, die Lage ist selten; der Code war trotzdem falsch. (2) Option falsch – ein Zusatzgegner ohne Eintrag im Blatt hält nichts auf, geprüft über `EnemyOf`. (3) nichts ändert sich – wo alle Gegner angreifbar sind, sind beide Listen gleich.
+- *Unverändert:* Wurfziele, Trefferzählung, Gegnerhöchstzahl des Kampfs (sie schätzt, wen die Dressur trifft).
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt nicht, dass ein Gegner gerade unangreifbar ist.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

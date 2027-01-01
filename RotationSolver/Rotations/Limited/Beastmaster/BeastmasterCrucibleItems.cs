@@ -679,7 +679,7 @@ public partial class BeastmasterRotation
 		// size, and no insurance in the final fight (A704).
 		if (slot < 0 && InCombat && (keepNoItem
 			? HitAnnouncedOn(player) && AnnouncedHitThreatens(player, line)
-			: HitAnnouncedOn(player) || (EnemyAttacks(player) && (finalFight || ProtectionPlanned(crucible)))))
+			: HitAnnouncedOn(player) || (DataCenter.AnyEnemyAttacks(player.GameObjectId) && (finalFight || ProtectionPlanned(crucible)))))
 		{
 			slot = Protection(crucible, player, out why, finalFight);
 		}
@@ -908,7 +908,7 @@ public partial class BeastmasterRotation
 			return true;
 		}
 
-		if (buff.Evades ? HitAnnouncedOn(player) || EnemyAttacks(player) : CanStrikeNow)
+		if (buff.Evades ? HitAnnouncedOn(player) || DataCenter.AnyEnemyAttacks(player.GameObjectId) : CanStrikeNow)
 		{
 			why = buff.Evades ? ", an enemy attacks you" : ", an enemy within reach";
 			return true;
@@ -951,20 +951,6 @@ public partial class BeastmasterRotation
 		{
 			var share = DataCenter.AnnouncedAreaShare;
 			return share <= 0f || player.GetHealthRatio() - share < line;
-		}
-
-		return false;
-	}
-
-	/// <summary>True when a living enemy in combat has the given character as its target.</summary>
-	private protected static bool EnemyAttacks(IBattleChara chara)
-	{
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			if (hostile != null && !hostile.IsDead && hostile.InCombat() && hostile.TargetObjectId == chara.GameObjectId)
-			{
-				return true;
-			}
 		}
 
 		return false;
@@ -1444,6 +1430,11 @@ public partial class BeastmasterRotation
 			}
 		}
 
+		if (FinalFightGoesOn)
+		{
+			return false;
+		}
+
 		var window = (held + 1) * DataCenter.DefaultGCDTotal;
 		if (DataCenter.IsPackTimeToKillKnown)
 		{
@@ -1613,7 +1604,7 @@ public partial class BeastmasterRotation
 	private static double? EnemyHpNow()
 	{
 		var pool = 0d;
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile != null && !hostile.IsDead && hostile.InCombat())
 			{

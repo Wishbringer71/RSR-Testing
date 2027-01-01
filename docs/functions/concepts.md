@@ -561,6 +561,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [DotPlanner.OnlyHealWhileMoving(IBaseAction, IBattleChara)](Engine.Helpers.md#dotplanner)
 - [DRK\_Reborn.CanUseOnLowestBelow(IBaseAction, float, bool, out IAction?)](Rotations.Tank.DarkKnight.md#drk_reborn)
 - [DutyRotation.RecuperationCleanses(IBattleChara)](Rotations.Duties.DutyRotation.md#dutyrotation)
+- [EnemyDanger.PartyStream()](Engine.Helpers.md#enemydanger)
 - [GNB\_Reborn.DefenseSingleAbility(IAction, out IAction?)](Rotations.Tank.Gunbreaker.md#gnb_reborn)
 - [GNB\_Reborn.HealSingleAbility(IAction, out IAction?)](Rotations.Tank.Gunbreaker.md#gnb_reborn)
 - [HealFromOthers](Engine.Helpers.md#healfromothers)

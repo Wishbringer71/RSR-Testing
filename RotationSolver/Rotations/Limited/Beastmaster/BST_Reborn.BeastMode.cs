@@ -16,7 +16,7 @@ public sealed partial class BST_Reborn
 				return false;
 			}
 
-			if (HitAnnouncedOn(player) || EnemyAttacks(player) || DataCenter.AreaHitReachesPlayer)
+			if (HitAnnouncedOn(player) || DataCenter.AnyEnemyAttacks(player.GameObjectId) || DataCenter.AreaHitReachesPlayer)
 			{
 				return true;
 			}
@@ -95,7 +95,7 @@ public sealed partial class BST_Reborn
 				}
 			}
 
-			foreach (var hostile in DataCenter.AllHostileTargets)
+			foreach (var hostile in DataCenter.LivingEnemies)
 			{
 				if (hostile != null && !hostile.IsDead && hostile.TargetObjectId == player.GameObjectId
 					&& HitBurst.HitsPlayerWithMagic(hostile))

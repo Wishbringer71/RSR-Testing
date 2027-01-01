@@ -388,7 +388,7 @@
 {"k":"CrucibleBoard.EnemiesPerFight(uint)","c":"6f1561987e19","t":"d20f98a12436","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.Enemy","c":"b555b3a3908c","t":"134ff739b85c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.EnemyName(uint)","c":"3e68aada8022","t":"4f71a72b1d8e","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"CrucibleBoard.EnemyOf(uint)","c":"92d8eaa924f4","t":"037c12d5e8e9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CrucibleBoard.EnemyOf(uint)","c":"ac9b8dad6bd3","t":"037c12d5e8e9","w":"session-1847","s":"2027-01-01T14:29Z","v":[]}
 {"k":"CrucibleBoard.EnemySpaceShare","c":"e3775526fa6f","t":"b5bb8dbf6270","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.EvadesPerSecond","c":"9e08b57750d0","t":"156bb7dd667a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.FallSpeedup(uint)","c":"a85c6b950b9c","t":"9e00502e2d57","w":"reader-04-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -413,7 +413,7 @@
 {"k":"CrucibleBoard.FightsTimed","c":"c742e05d5680","t":"e467a913e64a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.FinalFightOver","c":"81369bbf2580","t":"8f6600aa8c4f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.FinishLoad(bool)","c":"c27270cecf27","t":"187e26a0a435","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CrucibleBoard.Follow()","c":"41ee4c4a32ff","t":"8369c1bb3cbe","w":"reader-04-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"CrucibleBoard.Follow()","c":"e4a86f3cc040","t":"8369c1bb3cbe","w":"session-1847","s":"2027-01-01T14:29Z","v":[]}
 {"k":"CrucibleBoard.FollowHornScreen()","c":"fdad485af70b","t":"3a799e21959e","w":"reader-04-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CrucibleBoard.FollowKillStacks()","c":"04e6ee356c3f","t":"c5a303cebb61","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.FollowPlayerHp()","c":"7e00f8b31a9c","t":"b7fdeb45296c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
@@ -471,7 +471,7 @@
 {"k":"CrucibleBoard.PetSpan","c":"a68e42a473e3","t":"88a5185f7d96","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.PlayerCritRate","c":"1de4e4c09f22","t":"ec12277455d2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CrucibleBoard.PlayerDamagePerSecond","c":"47a1ef68b2cb","t":"5ad7583e3854","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CrucibleBoard.PresentNow(uint)","c":"d26d65999d39","t":"3d65e6b58bfa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CrucibleBoard.PresentNow(uint)","c":"9eded984769f","t":"81ea216fb038","w":"session-1847","s":"2027-01-01T14:28Z","v":[]}
 {"k":"CrucibleBoard.RankKey(uint, int, RankSlot)","c":"01d1090cad33","t":"cd9e685cd38d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.RankOf(BeastmasterPet)","c":"e77c6f306744","t":"6276397d3f40","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.RankOwnerKey(BeastmasterPet)","c":"3afb7d435ef5","t":"57e065cd2f16","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
@@ -819,6 +819,7 @@
 {"k":"EnemyDanger.NoteLead(IBattleChara?)","c":"955af890fb82","t":"6e94e190b358","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EnemyDanger.OwnDanger(IBattleChara, out float)","c":"65740fa9eb79","t":"98e0c48287d0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"EnemyDanger.OwnRate(ulong)","c":"ca87d24c0b9c","t":"59a5a22e2e75","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"EnemyDanger.PartyStream()","c":"6b9badab98ef","t":"dcf1afaaa680","w":"session-1847","s":"2027-01-01T14:28Z","v":[]}
 {"k":"EnemyDanger.Priority(IBattleChara, out float)","c":"5f0c49a397dd","t":"5ac1d674b0d9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EnemyDanger.Rate(IBattleChara, out int, out bool)","c":"bb0e9f7c2d36","t":"086b62f45260","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EnemyDanger.RateSinceEngaged(Record)","c":"7c3b1e400946","t":"99288b4a7544","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}

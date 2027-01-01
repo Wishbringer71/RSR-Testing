@@ -362,7 +362,7 @@ public partial class BeastmasterRotation
 
 		var attackers = 0;
 		IBattleChara? last = null;
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile == null || hostile.IsDead || !hostile.InCombat()
 				|| (!anyInCombat && hostile.TargetObjectId != player.GameObjectId))
@@ -377,6 +377,7 @@ public partial class BeastmasterRotation
 
 			if (Vector3.Distance(hostile.Position, target.Position) - hostile.HitboxRadius > radius
 				|| hostile.IsBossFromIcon()
+				|| hostile.HasInvincibleStatus()
 				|| (byTrick
 					? (proven ? NightmareWatch.HoldsKind(hostile) != true : TrickStopsKind(hostile) == false)
 					: (profile.ReleaseStopsByStun && (!StunWatch.CanStillBeStunned(hostile) || StunWatch.Applications(hostile) > 0))

@@ -5243,7 +5243,9 @@ ohne Ausrüstung.
     plus einen für das Eintreffen (`FinalFightEndsWithin`): mit einem Gegenstand zwei GCDs, mit drei vier. Steht ein
     Gegenstandsbonus, geht die Heilung nur, wo ihr Wert mal der Ankunftsquote ihn aufwiegt (*Gegen einen erhaltenen
     Gegenstandsbonus*, A1226); sonst nichts (*Auffüllen*, A712). Das Ende misst die korrigierte Restzeit der
-    Gruppe (Konzept 03, *Die korrigierte Restzeit der Gruppe*, A1228): Mit der unkorrigierten öffnete das Fenster in
+    Gruppe (Konzept 03, *Die korrigierte Restzeit der Gruppe*, A1228). Sie kennt nur die angreifbaren Gegner: Steht einer der Gegner dieses
+    Kampfs, den RSR gerade nicht angreift – unverwundbar oder von einer Tötungsregel zurückgehalten –, endet der Kampf nicht mit ihnen, und das
+    Fenster bleibt zu (`FinalFightGoesOn`, A1847); ein Gegner, den das Blatt des Kampfs nicht nennt, hält es nicht auf. Mit der unkorrigierten öffnete das Fenster in
     fünf von elf Endkämpfen von Brett 3 erst unter 1 s vor dem Ende, weil ihre Rate über 30 s die langsameren
     Abschnitte des Bosses mitträgt; am 13.12.2026 ging der Trank zweimal bei vorhergesagten 3,6 s, und der Kampf endete
     0,02 und 0,09 s danach. Mit der korrigierten öffnete es im Modell in einem der elf zu spät und in drei mehr als einen

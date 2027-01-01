@@ -4176,7 +4176,11 @@ situation" ordnet die bereiten Hörner nach Lage.
       ein anderes Horn mit einem Begleiter, dessen Dressur heilt, ist bereit (Restzeit seiner Abklingzeit, wie das Spiel
       sie zählt). Sein eigenes Horn zählt nicht; dessen Abklingzeit beginnt erst mit seinem Abtreten.
     - *Messgröße der Wahrscheinlichkeit:* die gemessenen Schadensraten der Gegner gegen ihre gemessene Fallzeit und die
-      Abklingzeiten der Hörner. Ohne Treffer der Gegner gibt es keinen Grund zum Halten.
+      Abklingzeiten der Hörner. Ohne Treffer der Gegner gibt es keinen Grund zum Halten. Es zählt jeder lebende Gegner im
+      Kampf (`EnemyDanger.PartyStream`), auch einer, den RSR gerade nicht angreift (Konzept 07, „Die Aggro“, A1847): Hält eine
+      Tötungsregel den letzten anwählbaren Gegner zurück, schlägt er weiter, und der heilende Begleiter bleibt. Dasselbe gilt,
+      wo der Beastmaster fragt, ob ein Gegner ihn oder den Begleiter angreift – Schutzgegenstände, Beastskin, Scaleskin,
+      Aggrotausch – und ob ein Entfesseln oder eine Dressur das ganze Rudel anhält: Ein Unverwundbarer lässt sich nicht anhalten.
     - *Danach wieder einer, der heilt* (A639). Geht er, weil ein anderes Horn mit heilender Dressur bereit ist, kommt
       dieses als nächstes. Unter derselben Bedingung – kein Heiler lebt, und du fielest ohne Heilung, bevor die Gegner
       fallen („Zeit bis zum Fall ohne ihn“ gegen `DataCenter.PackTimeToKill`, ohne Messung unendlich) – ruft RSR unter

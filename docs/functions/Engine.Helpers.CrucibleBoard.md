@@ -58,7 +58,7 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | EnemiesOf(uint) | The enemies the sheet lists for the fight in XBMBattleDetail row battleRow. | 1× bestätigt |
 | EnemiesPerFight(uint) | A1022: the enemies the fights of board list, on the mean - each must fall for its fight to end. | 1× bestätigt |
 | EnemyName(uint) | Returns the enemy's name as EnemyNames shows it, or "#" and the id when the sheet has no such row. | beschrieben |
-| EnemyOf(uint) | The listed enemy of the fight in progress with this name, null when it is not listed. | 1× bestätigt |
+| EnemyOf(uint) | The listed enemy of the fight in progress with this name, null when it is not listed. | beschrieben |
 | EnemySpaceShare | A1222: the share of the fights between campsites that stood on enemy spaces, which a piece may flee; 0 before the first. | 1× bestätigt |
 | EvadesPerSecond | A1023: the hits the player evaded per second of fight; 0 before a fight was timed. | 1× bestätigt |
 | FallsMeasured | A1019: what FallsPerFight stands on, for the shop's line. | 1× bestätigt |
@@ -134,7 +134,7 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | PetSpan | K7 (A799): one more than the highest familiar id, so a character's familiars share one block of keys. | 1× bestätigt |
 | PlayerCritRate | A1026: the share of the player's own hits that were critical; 0 before one. | **verlässlich** |
 | PlayerDamagePerSecond | A1023: the player's own damage per second of fight; 0 before a fight was timed. | 1× bestätigt |
-| PresentNow(uint) | A581: whether an enemy named nameId stands in the hostile list now - before a fight is told, at its pull. Read only while the list is built in this frame. | 1× bestätigt |
+| PresentNow(uint) | A581: whether a living enemy named nameId stands here now - before a fight is told, at its pull. Read only while the list is built in this frame. | beschrieben |
 | RankKey(uint, int, RankSlot) | A729: the key of a value or of its runs at a rank in a store by rank; null where it leaves a uint. | 1× bestätigt |
 | RankOf(BeastmasterPet) | A729: a familiar's rank on this board as last read in this run; 0 when not read. | 1× bestätigt |
 | RankOwnerKey(BeastmasterPet) | K7 (A799): the key of a familiar's learned rank - the character (another keeps its own) and the familiar; 0 while no character is logged in. | 1× bestätigt |

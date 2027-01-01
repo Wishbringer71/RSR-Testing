@@ -1102,6 +1102,7 @@ Rates how dangerous each enemy is to the party a second and orders targets by it
 | NoteLead(IBattleChara?) | A line when the enemy the order puts first changes, at most once a GCD. | 1× bestätigt |
 | OwnDanger(IBattleChara, out float) | The enemy's own danger per second for the order of the targets, with a hit its fall still prevents, and its relative uncertainty. What it dealt and one GCD of what is expected of it, over the time it fights and that GCD. | **verlässlich** |
 | OwnRate(ulong) | Damage per second from the enemy's own hits alone, for the gain of a heal on it. | 1× bestätigt |
+| PartyStream() | The HP the party loses per second to every living enemy in combat ( Rate), one RSR may not attack now included: it strikes on (concept 07, "Die Aggro", A1847). | beschrieben |
 | Priority(IBattleChara, out float) | Danger per second over HP, and its relative uncertainty: a count of n hits scatters by 1/sqrt(n); an announced hit is known; with neither there is nothing to rank by. | 1× bestätigt |
 | Rate(IBattleChara, out int, out bool) | The enemy's danger to the party per second (HP points): its measured rate, the heal gain over the same time, and a hit it announces now. hits is the number of its measured hits; announced whether an announced hit counts in it. | 1× bestätigt |
 | RateSinceEngaged(Record) | The danger per second an enemy shows on average while it fights, at least a GCD. | 1× bestätigt |

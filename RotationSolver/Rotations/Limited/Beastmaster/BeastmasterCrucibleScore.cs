@@ -54,7 +54,7 @@ public partial class BeastmasterRotation
 	/// at the end is decided now. A1228: by the forecast corrected for each enemy's measured error (concept 03, "Die
 	/// korrigierte Restzeit der Gruppe"); the uncorrected one ran long just before the fall, and the window opened late.
 	/// </summary>
-	private static bool FinalFightEndsNow => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown
+	private static bool FinalFightEndsNow => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown && !FinalFightGoesOn
 		&& DataCenter.PackTimeToKillCorrected <= DataCenter.DefaultGCDTotal;
 
 	/// <summary>
@@ -62,8 +62,29 @@ public partial class BeastmasterRotation
 	/// window in which the spare healing fills him up for the score. A heal that comes too early costs only an item that is
 	/// worthless after the fight; one that comes too late cost "Unversehrter Bändiger" in three measured runs.
 	/// </summary>
-	private static bool FinalFightEndsWithin(int healItems) => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown
+	private static bool FinalFightEndsWithin(int healItems) => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown && !FinalFightGoesOn
 		&& DataCenter.PackTimeToKillCorrected <= DataCenter.DefaultGCDTotal * (healItems + 1);
+
+	/// <summary>
+	/// K15 (A1847): whether an enemy of this fight's sheet lives that RSR may not attack now - invulnerable, or held back by a
+	/// kill rule. The time to kill knows only those it may attack, so the fight does not end with them.
+	/// </summary>
+	private static bool FinalFightGoesOn
+	{
+		get
+		{
+			foreach (var enemy in DataCenter.LivingEnemies)
+			{
+				if (enemy.InCombat() && !DataCenter.AllHostileTargets.Contains(enemy)
+					&& CrucibleBoard.EnemyOf(enemy.NameId) != null)
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+	}
 
 	/// <summary>
 	/// K11 (A585): what each familiar last left a fight with, beside what the team agent showed for it then; filled by the
