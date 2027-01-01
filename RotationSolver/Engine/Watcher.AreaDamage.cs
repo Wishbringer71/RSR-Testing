@@ -216,6 +216,11 @@ public static partial class Watcher
 		var highest = SeriesShare(landing, out var span, out var sound);
 		var from = landing.IsFollowUp ? $", from #{landing.ActionId}" : string.Empty;
 		var clean = IsCleanAreaReading(landing);
+		if (highest > 0f)
+		{
+			DataCenter.NotePartyHit(highest, landing.Shares.Keys);
+		}
+
 		if (highest > 0f && !landing.OutOfSync)
 		{
 			// The highest share protects the vulnerable member too, so it raises the figure whoever took it; the clean reading is

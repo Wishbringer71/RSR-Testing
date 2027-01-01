@@ -42,8 +42,6 @@ Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README
 Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
 - *Masked Carnivale:* Stimme des Widders mit Ultravibration auch nach dem Feld Petrifikation vorschlagen, wo der Führer schweigt (Stufe 24); prüfen, ob „immun gegen Tod“ Ultravibration
   sperrt, obwohl Kreios und die Mantikore daran fallen (`BlueMageCarnivaleSet.AddChains`). Konzept 22.
-- *Blaumagier, Sicherheit:* Weißer Wind nur vorn, wo er reicht, sonst Engelspeise; Raketenwerfer und Todesstufe 5 lassen die MP für die Wiederbelebung; Bestialischer Zorn nur mit
-  LP über der kritischen Klasse danach. Mondflöte: Raidwide sperrt nur nach dem größten Flächentreffer dieses Kampfs, Mimikry nur in einer Gruppe (samt Einstellungstext). Konzept 01.
 - *Blaumagier, Schaden:* Pfeife und Kribbeln vor jeder Schwinge; Gesang und Ätherfunken nur bis zur Monddämmerung gerechnet, im Fenster nur der stärkste; Eisiger Nebel vor einem Treffer auf
   ihn; Rubin-Dynamo ab zwei Gegnern vor Zermalmendem Geist; Kette aus Widder und Ultravibration vor Todesstufe 5; Verhängnis vor Rakete in langen Kämpfen; Ewige Flammen und Zauberatem
   nicht unter Totalabwehr neben einem anderen Blaumagier. Konzept 01.

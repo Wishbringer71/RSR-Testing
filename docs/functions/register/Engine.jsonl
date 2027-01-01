@@ -41,7 +41,7 @@
 {"k":"Watcher.EmptyLanding.NoteNamesake(uint)","c":"7ac4e1f0eb65","s":"2027-01-01T01:09Z"}
 {"k":"Watcher.EmptyLanding.TryFollow(string, out uint)","c":"be0790c230c8","t":"3591c8538193","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
 {"k":"Watcher.Enable()","c":"4354ac4efaed","x":"Starts listening to action effects and control messages, and writes the settings and learned tables in force to the defence trace. A failed hook for the control messages is only logged; the rest keeps working.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"Watcher.FinishAreaLanding(AreaLanding)","c":"41c23493d3d6","t":"32dd4df335f5","w":"session-1724","s":"2027-01-01T01:14Z","v":[]}
+{"k":"Watcher.FinishAreaLanding(AreaLanding)","c":"adea2fbeae54","t":"32dd4df335f5","w":"session-1750","s":"2027-01-01T04:43Z","v":[]}
 {"k":"Watcher.FinishAreaLandings()","c":"cdf46da5fa24","t":"735529cdc4af","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.FirstPart","c":"fcaa75c4dec2","t":"7a0247b14fde","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"Watcher.FullAmount(EffectEntry)","c":"27326f6ad3c6","t":"ddd97ec40802","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}

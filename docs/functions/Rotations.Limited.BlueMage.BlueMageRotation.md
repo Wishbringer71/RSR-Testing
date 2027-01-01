@@ -50,7 +50,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | HasSurpanakhasFury | = StatusHelper.PlayerHasStatus(true, StatusID.SurpanakhasFury) | abgeleitet |
 | HasWaningNocturne | = StatusHelper.PlayerHasStatus(true, StatusID.WaningNocturne) | abgeleitet |
 | HasWaxingNocturne | = StatusHelper.PlayerHasStatus(true, StatusID.WaxingNocturne) | abgeleitet |
-| HealthAboveStatedCost(ActionID) | Whether the player's HP, shields left out, is above the share of maximum HP the text of action says it consumes (Wild Rage, 50%), so paying it leaves HP. False without a figure in the text. | 1× bestätigt |
+| HealthAboveStatedCost(ActionID) | Whether the share of maximum HP the text of action says it consumes (Wild Rage, 50%) leaves the player's HP, shields left out, above the critical class (concept 07). False without a figure in the text. | beschrieben |
 | HealthBelowStated(ActionID) | Whether the player's HP, shields left out, is below the share the text of action states ("when your HP is below 20%", Revenge Blast): the game reads HP, a shield does not lift it. False without a figure in the text. | 1× bestätigt |
 | HealthReached(IBaseAction, bool) | The current health of the enemies an action reaches as its CanUse chose them. | 1× bestätigt |
 | HealthShareBeatsFiller(IBaseAction) | Whether a spell dealing a share of each enemy's health - Launcher, Dimensional Shift - deals more than the filler in the time it takes: the share its text states (the mean, where it names several at random) of the health of the enemies it … | 1× bestätigt |
@@ -67,6 +67,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | IsPlainFiller(IBaseAction) | A spell RSR uses only as a filler: no recast of its own, one plain potency in its text and no additional effect, interrupt or enmity - so taking it out costs nothing a better filler does not give. | 1× bestätigt |
 | IsTank | = StatusHelper.PlayerHasStatus(true, StatusID.AethericMimicryTank) | abgeleitet |
 | KnockbackHarmless(IBaseAction) | Whether the knockback action states in its text throws nobody out of the fight's order: true without one; on enemies of boss rank; on any other only while the player fights it alone. | 1× bestätigt |
+| LeavesMpReserve(IBaseAction) | Whether casting action for damage leaves the MP the set may need at once: Launcher costs 2,500 and Level 5 Death 1,500, and without the reserve a raise waits for the MP to come back (A1750). | beschrieben |
 | LifeBeatsFiller(IBaseAction) | Whether the lives of the enemies a lethal spell reaches are worth more than the filler in the time it takes. Asked after its CanUse chose its targets. | 1× bestätigt |
 | MatraPotency | The potency of all hits of Matra Magic, under damage mimicry its raised one. | 1× bestätigt |
 | MayTakeGateRecast(IBaseAction) | Whether a spell sharing its recast with Chelonian Gate - the Rose of Destruction, Ruby Dynamics - may take it: always, except under tank mimicry with the gate in the set while a tankbuster on the player is announced within that recast … | 1× bestätigt |
@@ -200,9 +201,10 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | ModifyWhiteWindPvE(ref ActionSetting) | Settings of the action WhiteWindPvE: sets CreateConfig. | abgeleitet |
 | ModifyWildRagePvE(ref ActionSetting) | Settings of the action WildRagePvE: sets AttackTypeOverride, AspectOverride, ActionCheck, IsFriendly, CreateConfig. | abgeleitet |
 | ModifyWingedReprobationPvE(ref ActionSetting) | Settings of the action WingedReprobationPvE: sets AttackTypeOverride, AspectOverride, StatusProvide, CreateConfig. | abgeleitet |
-| MoonFluteSafe(out string) | True while nothing endangers the player or party over Waxing and Waning Nocturne: no tank or healer mimicry, no member in or put into the critical class, no fall of the own health into it, no raidwide BossModReborn predicts and no … | beschrieben |
+| MoonFluteSafe(out string) | True while nothing endangers the player or party over Waxing and Waning Nocturne: no tank or healer mimicry in a party, no member in or put into the critical class, no fall of the own health into it, within that time no tankbuster on the … | beschrieben |
 | MortalFlamePays(IBaseAction) | Decides whether Mortal Flame pays on the target its CanUse chose: its ticks until the estimated death must outweigh the filler in its cast, beyond those left on an own bearer when it would move. | beschrieben |
-| MpRunsShort | Whether the MP no longer cover what the set may need at once - Angel Whisper in a party, White Wind, a filler - and Lucid Dreaming brings none: only then a spell that restores MP is worth the filler it replaces (concept 01, "MP, Minderung … | 1× bestätigt |
+| MpReserve | What the set may need at once: a filler, Angel Whisper in a party and White Wind, as far as they are in it. | beschrieben |
+| MpRunsShort | Whether the MP no longer cover what the set may need at once - Angel Whisper in a party, White Wind, a filler - and Lucid Dreaming brings none: only then a spell that restores MP is worth the filler it replaces (concept 01, "MP, Minderung … | beschrieben |
 | NameReplaced(List\<CarnivalePick\>, uint\[\]) | What "Apply" would take out: its own search for a slot, run over a copy of the set. | 1× bestätigt |
 | NoMimicry | = !IsTank && !IsDPS && !IsHealer | abgeleitet |
 | NoteLeftOut(List\<(IBaseAction Spell, float Value, string Why)\>, Dictionary\<uint, IBaseAction\>) | Writes to the trace which learned spells of value found no slot, or that all have one, only when that list changed since the last line. Does nothing while a spell in the set recasts, since its slot cannot be judged then. | beschrieben |
@@ -239,11 +241,12 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | TryWindowPotency(IBaseAction, float, out float, out int) | The whole potency of one use, or of the chain a use begins, on one enemy, with the enhancers the set holds for it. | 1× bestätigt |
 | UpdateCarnivaleSet() | While the Masked Carnivale briefing window is open, follows the selected stage, builds the spell proposal for it and writes queued spells into the active set. Clears everything when the window is closed. | beschrieben |
 | UpdateServices() | Runs the base's per-frame services and then refreshes the Masked Carnivale spell set proposal. | beschrieben |
-| UseLowChance(out IAction?) | Picks a spell of low chance that beats the filler in its time: Level 5 Death, then Missile, and Doom or Tail Screw only without Missile in the set. | beschrieben |
+| UseLowChance(out IAction?) | Picks a spell of low chance that beats the filler in its time: Level 5 Death, while the MP the set may need at once stay, then Missile, and Doom or Tail Screw only without Missile in the set. | beschrieben |
 | ValueFiller | The filler the value rules weigh against: Sonic Boom, else Water Cannon, whichever is in the active set; null with neither. | 1× bestätigt |
 | WaxingIsClosing | Whether no further filler and a weave slot after it fit before Waxing Nocturne ends: a channel begun now costs no GCD, since Waning bars every action, and keeps Waxing's raise to its last tick (concept 01, "Kanäle: Phantomhast und … | 1× bestätigt |
 | WaxingNocturneWillEnd | = HasWaxingNocturne && StatusHelper.PlayerWillStatusEndGCD(2, 0, false, StatusID.WaxingNocturne) | abgeleitet |
 | WeakEnemy(IReadOnlyList\<List\<Lumina.Excel.Sheets.AOZContentBriefingBNpc\>\>, Aspect) | The first enemy of the stage weak to the element, with its act; null when none is. | 1× bestätigt |
+| WhiteWindFillsEveryone | Whether White Wind, which heals everyone in reach by the caster's current HP, fills every hurt member there (concept 01, "Gruppenheilung, Reihenfolge"). | beschrieben |
 | WindowBurst(float, float, float, float, float, float, out int, out float) | What falls into a Waxing that begins at start, and what the spells held for it or barred in Waning cost. | 1× bestätigt |
 | WorthAs(Basic, IBaseAction) | How well the spell serves as this kind of the basics; null when it is not of the kind. | 1× bestätigt |
 | WorthAs(CarnivaleSets.Kind, IBaseAction, Lumina.Excel.Sheets.Action) | How much of what the kind asks for the spell gives; null when it is not of the kind. | 1× bestätigt |

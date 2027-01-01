@@ -199,13 +199,13 @@ public partial class BlueMageRotation
 	}
 
 	/// <summary>
-	/// Whether the player's HP, shields left out, is above the share of maximum HP the text of <paramref name="action"/>
-	/// says it consumes (Wild Rage, 50%), so paying it leaves HP. False without a figure in the text.
+	/// Whether the share of maximum HP the text of <paramref name="action"/> says it consumes (Wild Rage, 50%) leaves the
+	/// player's HP, shields left out, above the critical class (concept 07). False without a figure in the text.
 	/// </summary>
 	protected static bool HealthAboveStatedCost(ActionID action)
 	{
 		return Player is { MaxHp: > 0 } player && ActionTooltip.TryStatedHealthCost((uint)action, out var cost)
-			&& player.CurrentHp > player.MaxHp * cost;
+			&& player.CurrentHp > player.MaxHp * (cost + HealthForDyingTanks);
 	}
 
 	/// <summary>
@@ -221,14 +221,15 @@ public partial class BlueMageRotation
 	}
 
 	/// <summary>
-	/// True while nothing endangers the player or party over Waxing and Waning Nocturne: no tank or healer mimicry, no
-	/// member in or put into the critical class, no fall of the own health into it, no raidwide BossModReborn predicts
-	/// and no tankbuster on the player within that time. Names the reason in why otherwise.
+	/// True while nothing endangers the player or party over Waxing and Waning Nocturne: no tank or healer mimicry in a
+	/// party, no member in or put into the critical class, no fall of the own health into it, within that time no tankbuster
+	/// on the player and no raidwide BossModReborn predicts that would put a member there, taken as large as the largest of
+	/// this fight. Names the reason in why otherwise.
 	/// </summary>
 	/// <param name="why">The reason it is not safe, or empty.</param>
 	protected bool MoonFluteSafe(out string why)
 	{
-		if (IsTank || IsHealer)
+		if (DataCenter.PartyMembers.Count > 1 && (IsTank || IsHealer))
 		{
 			why = IsTank ? "tank mimicry: Waning Nocturne leaves no mitigation" : "healer mimicry: Waning Nocturne leaves no heals";
 			return false;
@@ -247,9 +248,10 @@ public partial class BlueMageRotation
 			return false;
 		}
 
-		if (BMRRaidwideWithin(window))
+		if (BMRRaidwideWithin(window) && DataCenter.LargestPartyHitEndangers(out var who))
 		{
-			why = $"BossMod predicts a raidwide in {BMRRaidwideIn:F0} s";
+			why = $"BossMod predicts a raidwide in {BMRRaidwideIn:F0} s, and "
+				+ (who.Length > 0 ? $"the largest of this fight would put {who} into the critical class" : "this fight has shown none yet");
 			return false;
 		}
 

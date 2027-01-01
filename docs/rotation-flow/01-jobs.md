@@ -2831,7 +2831,8 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     dieses Kampfs ihn oder ein Mitglied in die kritische Klasse brächte; solange der Kampf noch keinen gemessen hat, sperrt jede (A1712).
     *Grund:* Das Fenster dauert rund 30 s, und in einem Boss mit Modul liegt darin meist eine Raidwide [Schätzung, nicht über die
     Module gezählt]. Sperrte jede, ginge die Flöte dort selten, ohne Modul aber ungehindert, und es fehlten rund 5.000 Potenz je
-    Fenster. Ein Treffer, den alle überleben, braucht den Blaumagier in Waning nicht: Ihm fehlen dort 15 s Stumpfsinn, Heilung und
+    Fenster. Als größter Flächentreffer zählt, was ungemindert am meisten nahm und jedes lebende Mitglied traf; eine ausweichbare Fläche, in der
+    nur einer stand, sagt nichts über die nächste Raidwide. Ein Treffer, den alle überleben, braucht den Blaumagier in Waning nicht: Ihm fehlen dort 15 s Stumpfsinn, Heilung und
     Engelsflüstern. *Preis:* Ist die Raidwide größer als jede davor, steht er ihr in Waning ohne diese drei gegenüber.
   - Gemessen wird die Wahrscheinlichkeit am Gesundheitsverlauf, an der Ansage und an der Zeitleiste von BossMod. Ohne
     Modul bleiben die ersten beiden; eine Raidwide, die nur die Zeitleiste kennt, sieht RSR dann nicht voraus.

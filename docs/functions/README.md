@@ -38,7 +38,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Engine.Helpers.StatusHelper](Engine.Helpers.StatusHelper.md) | Typ aus Engine.Helpers | 124 | 3 | 64 | 47 | 0 | 10 |
 | [Engine.Localization](Engine.Localization.md) | Übersetzung der Texte im Fenster. | 43 | 1 | 13 | 16 | 0 | 13 |
 | [Engine.State](Engine.State.md) | Zustand des Kampfes je Frame: Gruppe, Gegner, angekündigte Treffer, Zeiten, Schutz. | 14 | 0 | 5 | 7 | 0 | 2 |
-| [Engine.State.DataCenter](Engine.State.DataCenter.md) | Typ aus Engine.State | 445 | 10 | 140 | 178 | 0 | 117 |
+| [Engine.State.DataCenter](Engine.State.DataCenter.md) | Typ aus Engine.State | 448 | 10 | 140 | 180 | 0 | 118 |
 | [Engine.Traits](Engine.Traits.md) | Passive Verbesserungen eines Jobs und ihre Stufe. | 7 | 1 | 5 | 1 | 0 | 0 |
 | [Engine.Tweaks](Engine.Tweaks.md) | Ausgleich von Animationssperre und Abklingzeit gegen Verzögerung und Bildrate. | 35 | 1 | 21 | 12 | 0 | 1 |
 | [Engine.Watcher](Engine.Watcher.md) | Typ aus Engine | 70 | 1 | 22 | 46 | 0 | 1 |
@@ -72,7 +72,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Limited.Beastmaster.BST_Reborn](Rotations.Limited.Beastmaster.BST_Reborn.md) | Typ aus Rotations.Limited.Beastmaster | 138 | 6 | 64 | 51 | 9 | 8 |
 | [Rotations.Limited.BlueMage](Rotations.Limited.BlueMage.md) | Basisklasse des Jobs Blue Mage mit seinen Aktionen und die Rotationen für ihn. | 6 | 0 | 4 | 0 | 0 | 2 |
 | [Rotations.Limited.BlueMage.BLU_Reborn](Rotations.Limited.BlueMage.BLU_Reborn.md) | Typ aus Rotations.Limited.BlueMage | 59 | 0 | 15 | 16 | 13 | 15 |
-| [Rotations.Limited.BlueMage.BlueMageRotation](Rotations.Limited.BlueMage.BlueMageRotation.md) | Typ aus Rotations.Limited.BlueMage | 235 | 1 | 63 | 25 | 0 | 146 |
+| [Rotations.Limited.BlueMage.BlueMageRotation](Rotations.Limited.BlueMage.BlueMageRotation.md) | Typ aus Rotations.Limited.BlueMage | 238 | 1 | 61 | 30 | 0 | 146 |
 | [Rotations.Magical.BlackMage](Rotations.Magical.BlackMage.md) | Basisklasse des Jobs Black Mage mit seinen Aktionen und die Rotationen für ihn. | 46 | 0 | 2 | 14 | 12 | 18 |
 | [Rotations.Magical.BlackMage.BlackMageRotation](Rotations.Magical.BlackMage.BlackMageRotation.md) | Typ aus Rotations.Magical.BlackMage | 93 | 1 | 8 | 7 | 0 | 77 |
 | [Rotations.Magical.BlackMage.BLM_Reborn](Rotations.Magical.BlackMage.BLM_Reborn.md) | Typ aus Rotations.Magical.BlackMage | 66 | 0 | 2 | 46 | 8 | 10 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 50 | 177 | 0 | 21 |
-| Zusammen | | 11321 | 198 | 3157 | 3927 | 412 | 3627 |
+| Zusammen | | 11327 | 198 | 3155 | 3934 | 412 | 3628 |

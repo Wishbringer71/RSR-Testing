@@ -23,7 +23,7 @@
 {"k":"BLU_Reborn.GeneralGCD(out IAction?)","c":"0ffb139c4f58","s":"2026-12-31T20:24Z"}
 {"k":"BLU_Reborn.GoesWithoutItsBonus(IBaseAction)","c":"05e4b5ec68ea","t":"f9dc59850c2e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BLU_Reborn.HealAreaAbility(IAction, out IAction?)","c":"24d0e0ec0bb6","s":"2026-12-31T18:00Z"}
-{"k":"BLU_Reborn.HealAreaGCD(out IAction?)","c":"7cb9fe7f6bab","s":"2026-12-31T20:24Z"}
+{"k":"BLU_Reborn.HealAreaGCD(out IAction?)","c":"996b1b2d4645","s":"2027-01-01T04:42Z"}
 {"k":"BLU_Reborn.HealSingleAbility(IAction, out IAction?)","c":"df57c9c82613","s":"2026-12-31T18:00Z"}
 {"k":"BLU_Reborn.HealSingleGCD(out IAction?)","c":"0a7c7b69f165","s":"2026-12-31T20:24Z"}
 {"k":"BLU_Reborn.InterruptAbility(IAction, out IAction?)","c":"d8752a47e1e7","s":"2026-12-31T18:00Z"}
@@ -51,7 +51,7 @@
 {"k":"BLU_Reborn.UseFiller(out IAction?)","c":"1d788a505f11","t":"c69000d49295","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"BLU_Reborn.UseMortalFlame(out IAction?)","c":"021a8008bd1a","t":"1dc528061cb1","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"BLU_Reborn.UsePhantomFlurry(out IAction?)","c":"86fb12082a17","t":"88e0b06ae385","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
-{"k":"BLU_Reborn.UseSituational(out IAction?)","c":"4358fb4d3c01","t":"daf451c8c77d","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BLU_Reborn.UseSituational(out IAction?)","c":"f5548b2e59fa","t":"daf451c8c77d","w":"session-1750","s":"2027-01-01T04:43Z","v":[]}
 {"k":"BLU_Reborn.UseSongOfTorment(out IAction?)","c":"063afdb8cf58","t":"eb4f49074d46","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"BLU_Reborn.UseUtilityAndDebuffs(out IAction?)","c":"16bfef048239","t":"cccf1d47c27e","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"BLU_Reborn.WaitsForFlute(IBaseAction)","c":"0005404af573","t":"fa489d1a3535","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
@@ -96,7 +96,7 @@
 {"k":"BlueMageRotation.HasWaningNocturne","c":"5c11a84cc3ab","s":"2026-12-31T18:00Z"}
 {"k":"BlueMageRotation.HasWaxingNocturne","c":"382e7b9c4139","s":"2026-12-31T18:00Z"}
 {"k":"BlueMageRotation.HealWorth(IBaseAction)","c":"171d5a8039cc","t":"e030ed10ffe3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BlueMageRotation.HealthAboveStatedCost(ActionID)","c":"612c04a9b5bf","t":"a47c6fd8d55d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.HealthAboveStatedCost(ActionID)","c":"8c3548feddce","t":"d36ae846f276","w":"session-1750","s":"2027-01-01T04:42Z","v":[]}
 {"k":"BlueMageRotation.HealthBelowStated(ActionID)","c":"15719d421304","t":"14345b8d3dc0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.HealthReached(IBaseAction, bool)","c":"be402c13b982","t":"3cab3879e786","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.HealthShareBeatsFiller(IBaseAction)","c":"aa6c1dcb36e3","t":"f1dd9cf037fc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
@@ -112,6 +112,7 @@
 {"k":"BlueMageRotation.IsPlainFiller(IBaseAction)","c":"e40c6a8b73ad","t":"18bc08d1dddc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.IsTank","c":"85fd298bb86b","s":"2026-12-31T18:00Z"}
 {"k":"BlueMageRotation.KnockbackHarmless(IBaseAction)","c":"6a864ed88b8c","t":"0e668ea4611c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.LeavesMpReserve(IBaseAction)","c":"38630d30f41f","t":"5599cd87b747","w":"session-1750","s":"2027-01-01T04:42Z","v":[]}
 {"k":"BlueMageRotation.LifeBeatsFiller(IBaseAction)","c":"1326402f5af0","t":"ac968e11636e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.MatraPotency","c":"ec44e465672b","t":"f1dfd68fd1ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.MayTakeGateRecast(IBaseAction)","c":"831c36214650","t":"a7d030d18eb2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
@@ -246,9 +247,10 @@
 {"k":"BlueMageRotation.Modify_1000NeedlesPvE(ref ActionSetting)","c":"59ea9dba590c","s":"2026-12-31T18:00Z"}
 {"k":"BlueMageRotation.Modify_4TonzeWeightPvE(ref ActionSetting)","c":"a2d9eb6d417c","s":"2026-12-31T18:00Z"}
 {"k":"BlueMageRotation.MoonFlutePlan","c":"89f9360b4710","t":"857d920240bf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BlueMageRotation.MoonFluteSafe(out string)","c":"b9af019ce68b","t":"c38b6c0014f9","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BlueMageRotation.MoonFluteSafe(out string)","c":"5786473ce184","t":"d15be9c83b67","w":"session-1750","s":"2027-01-01T04:42Z","v":[]}
 {"k":"BlueMageRotation.MortalFlamePays(IBaseAction)","c":"f7dcc75f396a","t":"c6b4ede03b43","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
-{"k":"BlueMageRotation.MpRunsShort","c":"314cf4646e35","t":"bbd9ad90956c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.MpReserve","c":"3fd1e89f06f3","t":"784364bcb9b2","w":"session-1750","s":"2027-01-01T04:42Z","v":[]}
+{"k":"BlueMageRotation.MpRunsShort","c":"d3140a562ca2","t":"bbd9ad90956c","w":"session-1750","s":"2027-01-01T04:43Z","v":[]}
 {"k":"BlueMageRotation.NameReplaced(List<CarnivalePick>, uint[])","c":"0dcc2f3dfe7c","t":"4bcfab45af9c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.NoMimicry","c":"18fe3aea92b5","s":"2026-12-31T18:00Z"}
 {"k":"BlueMageRotation.NoteLeftOut(List<(IBaseAction Spell, float Value, string Why)>, Dictionary<uint, IBaseAction>)","c":"a053fc773461","t":"5b22f55a92fa","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
@@ -285,11 +287,12 @@
 {"k":"BlueMageRotation.TryWindowPotency(IBaseAction, float, out float, out int)","c":"22c102c34af7","t":"49cd0aff669a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.UpdateCarnivaleSet()","c":"ff91040b71c9","t":"636adf14cd7a","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BlueMageRotation.UpdateServices()","c":"e38f3feffc69","t":"fcb164b067e3","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BlueMageRotation.UseLowChance(out IAction?)","c":"28eab8dcf2f2","t":"6f8e113bc825","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BlueMageRotation.UseLowChance(out IAction?)","c":"442c6f0a2bab","t":"3b84c44977cf","w":"session-1750","s":"2027-01-01T04:43Z","v":[]}
 {"k":"BlueMageRotation.ValueFiller","c":"94360d6ab420","t":"7f5cbbbfa8f0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.WaxingIsClosing","c":"c21c05598b70","t":"4b075b636220","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.WaxingNocturneWillEnd","c":"acc8cb364f6b","s":"2026-12-31T18:00Z"}
 {"k":"BlueMageRotation.WeakEnemy(IReadOnlyList<List<Lumina.Excel.Sheets.AOZContentBriefingBNpc>>, Aspect)","c":"28f090c5a3a1","t":"54abf958d56b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.WhiteWindFillsEveryone","c":"89fe32cdf308","t":"5e71964b5603","w":"session-1750","s":"2027-01-01T04:42Z","v":[]}
 {"k":"BlueMageRotation.WindowBurst(float, float, float, float, float, float, out int, out float)","c":"22a206940260","t":"8a61a26fd8c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.WindowSpell","c":"aae18685074f","t":"4ec9290bf12e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.WindowSpell.PerGcd","c":"487543899f5a","s":"2026-12-31T18:00Z"}

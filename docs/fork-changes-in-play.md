@@ -3072,9 +3072,10 @@ off.
   within reach instead of taking the first one; just before a fight ends it costs only its own GCD. Each burst ability
   waits for it only as long as that pays, Whistle and Tingle go before it when Triple Trident falls into the window,
   and the wait ends once it would cost more than the window brings (for instance while you keep moving). New option
-  "Moon Flute only when it is safe…" (on by default): no Moon Flute under tank or healer mimicry, while a party member
-  is in danger, while your own health would fall too low over the window, or while BossModReborn announces a raidwide
-  or a tankbuster on you within it. Diamondback at the end of Waxing now goes only when your health would otherwise
+  "Moon Flute only when it is safe…" (on by default): no Moon Flute as tank or healer of a party, while a party member
+  is in danger, while your own health would fall too low over the window, or while BossModReborn announces a
+  tankbuster on you within it - or a raidwide, when one as large as the largest of this fight would put a member in
+  danger or none has come yet. Diamondback at the end of Waxing now goes only when your health would otherwise
   fall that low during Waning; before, it ended every window early and rooted you.
 - **Blue Mage: fixed and percentage damage by value.** RSR measures the damage one point of potency deals on your own
   hits. 1000 Needles, Launcher and Dimensional Shift go only where they deal more than Sonic Boom in the same time;
@@ -3142,7 +3143,9 @@ off.
   first, then Missile, with Doom and Tail Screw only without Missile in the set, each only where the HP it can take
   beat the filler, and less and less often against a kind of enemy they do nothing to. Bad Breath lowers the damage of
   announced hits on the party by default and interrupts casts when Flying Sardine cannot. Blood Drain and Divination
-  Rune wait until the MP for Angel Whisper or White Wind run short. Devour, Missile and MP have no thresholds of their
+  Rune wait until the MP for Angel Whisper or White Wind run short, and Launcher and Level 5 Death leave those MP.
+  White Wind comes before Angel's Snack only where your own HP fill everyone hurt in its reach. Wild Rage goes only
+  where its cost leaves you clear of a deadly hit. Devour, Missile and MP have no thresholds of their
   own, and Snort is not used as an interrupt, which it is not.
 - **Blue Mage: Whistle and Tingle go only with an enemy in Triple Trident's reach.** From afar both ran out unused.
 - **Blue Mage: Apokalypsis is used, and Phantom Flurry no longer blocks your burst.** Both hit once a second while you

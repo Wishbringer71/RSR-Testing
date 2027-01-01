@@ -601,7 +601,6 @@
   "In a fight: Macrocosmos also goes before an announced area hit that would leave an unprotected member in danger, and heals half of it back when it ends.": "戰鬥中：預告的範圍攻擊會讓沒有防護的隊員陷入危險時，也會事先使用大宇宙，並在效果結束時補回其中一半的傷害。",
   "In a fight: Macrocosmos also goes into an attack learned to hit the party several times in a row, and heals the series back when it ends.\nWith \"Keep the party heal tools out of a light hit series\", only if its remaining damage drops the party below the area ability threshold.": "戰鬥中：已學習到會連續多次命中小隊的攻擊，也會使用大宇宙，並在結束時補回這一連串的傷害。\n開啟「輕微的連續攻擊不使用小隊大型治療技能」時，只有剩餘傷害會讓小隊低於範圍治療能力門檻才使用。",
   "In a fight: Monk, Viper and Dragoon dash to a target beyond melee range as the countdown ends, so the first weaponskill lands at the pull.\nOff: you walk in yourself.": "戰鬥中：武僧、毒蛇劍士與龍騎士會在倒數結束時衝向近戰距離外的目標，讓第一個戰技在開怪時命中。\n關閉：你自行走過去。",
-  "In a fight: Moon Flute also waits under tank or healer mimicry, while a member is or would be in danger, and before an announced raidwide or tankbuster.\nOff: only its damage value decides.": "戰鬥中：處於坦克或補師的乙太複製時、有隊員正處於或即將陷入危險時，以及預告的全體攻擊或死刑之前，月之笛也會等待。\n關閉：只依傷害價值決定。",
   "In a fight: Nascent Flash goes on the member a tankbuster is aimed at, most often the other tank, after your own Bloodwhetting needs.\nOff: it stays for the usual heal rules.": "戰鬥中：在滿足你自己對原初的血氣的需求後，對被死刑鎖定的隊員使用原初的勇猛，通常是另一名坦克。\n關閉：保留給一般的治療規則。",
   "In a fight: Panhaima also goes before an announced area hit that would leave an unprotected member in danger; its barrier takes part of the hit.": "戰鬥中：預告的範圍攻擊會讓沒有防護的隊員陷入危險時，也會事先使用泛輸血；它的護盾會吸收部分傷害。",
   "In a fight: Panhaima also goes into an attack learned to hit the party several times in a row; its barrier forms anew after each hit.\nWith \"Keep the party heal tools out of a light hit series\", only if its remaining damage drops the party below the area ability threshold.": "戰鬥中：已學習到會連續多次命中小隊的攻擊，也會使用泛輸血；它的護盾會在每次受擊後重新生成。\n開啟「輕微的連續攻擊不使用小隊大型治療技能」時，只有剩餘傷害會讓小隊低於範圍治療能力門檻才使用。",
@@ -817,7 +816,6 @@
   "Minimum update interval": "最短更新間隔",
   "Mitigate a big area cast even when it is interruptible": "重大的範圍攻擊即使可打斷也使用減傷",
   "Modifier key that unlocks movement": "解除移動鎖定的輔助鍵",
-  "Moon Flute only when it is safe: not as tank or healer, no member in danger, no raidwide or tankbuster on you announced within its window": "只在安全時使用月之笛：不是坦克或補師、沒有隊員陷入危險，且效果時間內沒有預告的全體攻擊或針對你的死刑",
   "Most in danger of dying first, then healers, tanks, damage dealers (the heal target order)": "最有死亡危險者優先，其次為補師、坦克、DPS（治療目標的順序）",
   "Move Back Ability": "後退能力",
   "Move Down": "下移",
@@ -2680,5 +2678,7 @@
   "In a fight: on, RSR also spends the last charge while you move, if the next one is there when Divination is.\nIt also goes while someone needs a heal you cannot cast on the move.\nOff, the last charge always stays for the burst.": "戰鬥中：開啟時，若下一次充能能在占卜就緒前恢復，移動時也會用掉最後一次充能。\n有人需要你移動中無法詠唱的治療時也會使用。\n關閉時，最後一次充能始終留給爆發。",
   "In a fight: from this much paint on Comet in Black goes, and Holy in White where it hits two or more enemies.\nAt a single enemy Holy in White deals less than the spells it replaces, so it goes there only while you move.": "戰鬥中：顏料達到此數量時使用隕星之黑，神聖之白則在能命中兩個或更多敵人時使用。\n只有一個敵人時，神聖之白的傷害低於它所取代的魔法，因此只在移動時使用。",
   "In a fight: Phantom Aim waits for your job's next burst when the time until the last enemy falls gives the same number of Aims either way.\nOff: Aim goes whenever it is ready.": "戰鬥中：若到最後一名敵人倒下為止，等或不等都能使用相同次數的 Phantom Aim，就會等到你的職業下一次爆發。\n關閉：Phantom Aim 可用就立刻使用。",
-  "In a fight: these spells doom you until you are healed to full, so they go only at full HP with a living healer in your party, you included.\nNot under Drain Touch: Drain Touch follows each spell and heals you.\nOtherwise it goes first: more potency, and only the healer saves you.": "戰鬥中：這些魔法會讓你陷入死亡宣告，直到 HP 補滿，因此只在滿 HP 且隊伍中（包括你自己）有存活的治療職業時使用。\nDrain Touch 生效期間不使用：每個魔法之後接 Drain Touch 為你回復 HP。\n其他選項：先用 Drain Touch，威力更高，但只有治療職業能救你。"
+  "In a fight: these spells doom you until you are healed to full, so they go only at full HP with a living healer in your party, you included.\nNot under Drain Touch: Drain Touch follows each spell and heals you.\nOtherwise it goes first: more potency, and only the healer saves you.": "戰鬥中：這些魔法會讓你陷入死亡宣告，直到 HP 補滿，因此只在滿 HP 且隊伍中（包括你自己）有存活的治療職業時使用。\nDrain Touch 生效期間不使用：每個魔法之後接 Drain Touch 為你回復 HP。\n其他選項：先用 Drain Touch，威力更高，但只有治療職業能救你。",
+  "Moon Flute only when it is safe: not as tank or healer in a party, no member in danger, no dangerous raidwide or tankbuster on you within its window": "只在安全時使用月之笛：在隊伍中不是坦克或補師、沒有隊員陷入危險，且效果時間內沒有危險的全體攻擊或針對你的死刑",
+  "In a fight: Moon Flute also waits as tank or healer of a party, while a member is or would be in danger, and before an announced tankbuster.\nBefore a predicted raidwide when one as large as the largest of this fight would endanger a member, or none was seen yet.\nOff: only its damage value decides.": "戰鬥中：身為隊伍的坦克或補師時、有隊員正處於或即將陷入危險時，以及預告的死刑之前，月之笛也會等待。\n在預測的全體攻擊之前，若與本場最大的一次同樣強會危及隊員，或尚未出現過，則等待。\n關閉：只依傷害價值決定。"
 }

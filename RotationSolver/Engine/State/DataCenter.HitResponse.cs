@@ -640,6 +640,43 @@ internal static partial class DataCenter
 		return HitDropsBelow(AnnouncedAreaShare, threshold, unprotectedOnly, healHelps, out who);
 	}
 
+	private static (float Share, DateTime At) _largestPartyHit;
+
+	/// <summary>
+	/// Keeps the largest area hit of this fight that took from every living party member, as the share of maximum HP it took
+	/// unmitigated. One that struck only some of them could be dodged and says nothing about the next raidwide (A1750).
+	/// </summary>
+	internal static void NotePartyHit(float share, ICollection<ulong> struck)
+	{
+		var party = PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			if (party[i] is { IsDead: false, MaxHp: > 0 } member && !struck.Contains(member.GameObjectId))
+			{
+				return;
+			}
+		}
+
+		if (share > _largestPartyHit.Share || !InThisFight(_largestPartyHit.At))
+		{
+			_largestPartyHit = (share, DateTime.UtcNow);
+		}
+	}
+
+	private static bool InThisFight(DateTime at) => (DateTime.UtcNow - at).TotalSeconds <= CombatTimeRaw;
+
+	/// <summary>
+	/// Whether a raidwide as large as the largest this fight has shown would put an unprotected member into the critical
+	/// class, named in <paramref name="who"/>; true without a name while the fight has shown none (concept 01, "Mondflöte",
+	/// *Sicherheit*).
+	/// </summary>
+	internal static bool LargestPartyHitEndangers(out string who)
+	{
+		who = string.Empty;
+		return !InThisFight(_largestPartyHit.At)
+			|| HitDropsBelow(_largestPartyHit.Share, Service.Config.HealthForDyingTanks, true, false, out who);
+	}
+
 	// Whether a hit of that share would put a living party member below the threshold. The barrier counts here though it does
 	// not in the healing thresholds (A85): against the one hit being cast it is spent and absorbs, while a member at 40 %
 	// behind a shield is still at 40 % once it runs out unspent.

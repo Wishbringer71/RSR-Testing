@@ -46246,6 +46246,16 @@ Anlass: Schritt 3, TODO-Zeile „Beastmaster“. Gelesen: Konzept 01 (B5 „Wie 
 - *Abweichung vom Konzept berichtigt:* „wie Schlussstich“ hätte ohne gemessenes Entfesseln geheißen, den Begleiter bis zu 90 s vor dem Ende für 1.000 Potenz fortzuschicken. Ohne Messung gilt jetzt der letzte GCD.
 - *Prüfgrad:* Code gelesen, Compile; im Spiel nicht beobachtet.
 
+### A1750 · Blaumagier: Weißer Wind, wo er reicht, MP für die Wiederbelebung, Mondflöte nach gemessenen Raidwides (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Blaumagier, Sicherheit“. Gelesen: Konzept 01 (Heiler, Bestialischer Zorn, Raketenwerfer, Mondflöte *Sicherheit*), `HealAreaGCD`, `UseLowChance`, `MpRunsShort`, `MoonFluteSafe`, `FinishAreaLanding`, `HitDropsBelow`.
+- *Weißer Wind:* geht vor der Engelspeise nur, wenn keinem Verletzten in Reichweite mehr fehlt, als der Blaumagier an LP hat; sonst erst Engelspeise, dann er. Vorher entschied die feste Grenze von 50 % eigener LP: Bei 51 % und einem Mitglied auf 30 % füllte er es nicht, bei 45 % und lauter Mitgliedern auf 70 % blieb er liegen, obwohl er reichte.
+- *MP:* Raketenwerfer (2.500) und Todesstufe 5 (1.500) gehen nur, wenn danach der Vorrat für Engelsflüstern (in der Gruppe), Weißen Wind und einen Füllzauber bleibt. Den Vorrat rechnet jetzt `MpReserve` für sie und für Blutsauger und Prophezeiungsrune.
+- *Bestialischer Zorn:* nach den Kosten müssen mehr LP bleiben als die kritische Klasse; bisher genügte 1 LP.
+- *Mondflöte:* Tank- und Heiler-Mimikry sperren nur in einer Gruppe. Eine vorhergesagte Raidwide sperrt nur, wenn eine so große wie die größte dieses Kampfs ein Mitglied in die kritische Klasse brächte oder noch keine kam (`NotePartyHit`, `LargestPartyHitEndangers`; gezählt wird nur, was jedes lebende Mitglied traf). Einstellungstext und die sechs Übersetzungen nachgezogen.
+- *Ergänzt gegenüber dem Konzept:* „jedes lebende Mitglied traf“. Ohne das sperrte eine ausweichbare Fläche, in der einer stand, die Flöte für den Rest des Kampfs.
+- *Antithese:* Wächst die Raidwide im Kampf (Enrage-Nähe, Phasenwechsel), trifft sie ihn in Waning größer als jede davor. Der Preis steht im Konzept; dagegen stehen rund 5.000 Potenz je Fenster bei jeder Raidwide, die alle überleben.
+- *Prüfgrad:* Code gelesen, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -182,6 +182,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | InEffectTime | = Environment.TickCount64 \<= \_effectEndTick | abgeleitet |
 | InterjectLevel | = \_interjectLevel ??= LevelOf(ActionID.InterjectPvE) | abgeleitet |
 | InterjectTakes(IBattleChara) | Whether the tank's interrupt takes this cast: it can be interrupted ( ObjectHelper.CanInterrupt, which includes "Interrupt enemy casts"), and Interject is learned at the player's level and off cooldown. | 1× bestätigt |
+| InThisFight(DateTime) | = (DateTime.UtcNow - at).TotalSeconds \<= CombatTimeRaw | abgeleitet |
 | InUnrestrictedParty | Whether the running content was entered as an unrestricted party: the duty finder's last popped entry is this content and was popped so. | 1× bestätigt |
 | InVariantDungeon | = TheMerchantsTaleAdvanced \|\| TheMerchantsTale \|\| AloaloIsland \|\| MountRokkon \|\| SildihnSubterrane | abgeleitet |
 | IsActivated() | = Player.Available && (State \|\| IsManual \|\| Service.Config.TeachingMode) && !PvPAutomationBlocked | abgeleitet |
@@ -320,6 +321,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | LargeAreaToMitigate | The same question asked for a mitigation, which spares a gaze where the size rule is on (concept 13, "Gegen einen Blick keine Gruppenminderung"). | 1× bestätigt |
 | LargeShieldShare | What a large shield absorbs, as a share of maximum HP: the point from which an area hit counts as a big one regardless of how healthy the party is. | 1× bestätigt |
 | LargestPack(float) | The most fighting enemies within a radius of one of them, that one included; the centre within the player's reach. | 1× bestätigt |
+| LargestPartyHitEndangers(out string) | Whether a raidwide as large as the largest this fight has shown would put an unprotected member into the critical class, named in who; true without a name while the fight has shown none (concept 01, "Mondflöte", \*Sicherheit\*). | beschrieben |
 | LastComboAction | Returns the action the game's combo stands on; None when the combo has run out or that action is neither a weaponskill nor a spell. | beschrieben |
 | LastLandingMissedPlayer(IBattleChara) | True when the last landing of the action this enemy casts did not reach the player. False when none was seen yet and for a cast aimed at him, which reaches him by definition. | beschrieben |
 | LastResortDeficit(IBattleChara, float, out float, float) | Whether the next damage on member that no heal GCD can still answer leaves him at or below the critical class's line, and by how much ( deficit, a share of his maximum HP; the whole of it when the damage has no measured size). | 1× bestätigt |
@@ -354,6 +356,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | NoteMarker(VfxNewData) | A tracked effect appeared: a head marker on the player waits for his next hit from now on, one on another member for that member's, unless it announces a tankbuster - that one is not the player's to solve. | beschrieben |
 | NoteMarkerHit(ulong) | The marker on this member has resolved: an enemy's action other than an auto-attack resolved it (Watcher.NoteMarkerHits). | beschrieben |
 | NoteMitigationSkipped(uint, string, float) | Notes that no area mitigation goes out for this cast, with the time, and writes one trace line per cast: a repeat within a GCD of the last note counts as the same cast. A given share is written as the expected damage. | beschrieben |
+| NotePartyHit(float, ICollection\<ulong\>) | Keeps the largest area hit of this fight that took from every living party member, as the share of maximum HP it took unmitigated. One that struck only some of them could be dodged and says nothing about the next raidwide (A1750). | beschrieben |
 | NoteProactiveMitigationHeld(float, uint) | As NoteBmrRaidwideHeld, for a mitigation refreshed ahead of a prediction ( Hold a predicted mitigation while a small cast is running). | 1× bestätigt |
 | NoteSmallCastHold(string, float, uint, ref DateTime) | Records that a defence is held back because BossModReborn's predicted raidwide belongs to a small cast or a gaze. The first note for a prediction closes the hold before it and writes a trace line; later ones only refresh the time. | beschrieben |
 | NoteTankbusterHelpHeld(IBattleChara, uint, float, float, float) | Writes once per hit that help for member is held back: the measured tankbuster actionId takes share and leaves him left of his maximum HP. | 1× bestätigt |

@@ -33,6 +33,32 @@ public partial class BlueMageRotation
 	}
 
 	/// <summary>
+	/// Whether White Wind, which heals everyone in reach by the caster's current HP, fills every hurt member there (concept 01,
+	/// "Gruppenheilung, Reihenfolge").
+	/// </summary>
+	protected bool WhiteWindFillsEveryone
+	{
+		get
+		{
+			if (Player is not { } player)
+			{
+				return false;
+			}
+
+			foreach (var member in PartyMembers)
+			{
+				if (member is { IsDead: false } && member.MaxHp - member.CurrentHp > player.CurrentHp
+					&& Vector3.Distance(player.Position, member.Position) - member.HitboxRadius <= WhiteWindPvE.TargetInfo.EffectRange)
+				{
+					return false;
+				}
+			}
+
+			return true;
+		}
+	}
+
+	/// <summary>
 	/// Moon Flute's Waxing and Waning Nocturne and the damage it adds, from its effect text; false when the text states them
 	/// not.
 	/// </summary>

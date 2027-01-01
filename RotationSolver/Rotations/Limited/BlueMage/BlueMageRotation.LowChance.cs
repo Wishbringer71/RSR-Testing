@@ -3,13 +3,14 @@ namespace RotationSolver.Rotations.Limited.BlueMage;
 public partial class BlueMageRotation
 {
 	/// <summary>
-	/// Picks a spell of low chance that beats the filler in its time: Level 5 Death, then Missile, and Doom or Tail
-	/// Screw only without Missile in the set. Last comes Level 5 Petrify, not weighed against the filler, while Drill
-	/// Cannons or Ultravibration is in the set and it was not twice in vain on that kind.
+	/// Picks a spell of low chance that beats the filler in its time: Level 5 Death, while the MP the set may need at
+	/// once stay, then Missile, and Doom or Tail Screw only without Missile in the set. Last comes Level 5 Petrify, not
+	/// weighed against the filler, while Drill Cannons or Ultravibration is in the set and it was not twice in vain on
+	/// that kind.
 	/// </summary>
 	private protected bool UseLowChance(out IAction? act)
 	{
-		if (Level5DeathPvE.CanUse(out act) && LifeBeatsFiller(Level5DeathPvE))
+		if (Level5DeathPvE.CanUse(out act) && LeavesMpReserve(Level5DeathPvE) && LifeBeatsFiller(Level5DeathPvE))
 		{
 			return true;
 		}
@@ -79,6 +80,15 @@ public partial class BlueMageRotation
 				return false;
 			}
 
+			return Player.CurrentMp < MpReserve;
+		}
+	}
+
+	// What the set may need at once: a filler, Angel Whisper in a party and White Wind, as far as they are in it.
+	private uint MpReserve
+	{
+		get
+		{
 			var need = WaterCannonPvE.Info.MPNeed;
 			if (SonicBoomPvE.Info.IsOnSlot)
 			{
@@ -95,7 +105,16 @@ public partial class BlueMageRotation
 				need += WhiteWindPvE.Info.MPNeed;
 			}
 
-			return Player.CurrentMp < need;
+			return need;
 		}
+	}
+
+	/// <summary>
+	/// Whether casting <paramref name="action"/> for damage leaves the MP the set may need at once: Launcher costs 2,500 and
+	/// Level 5 Death 1,500, and without the reserve a raise waits for the MP to come back (A1750).
+	/// </summary>
+	private protected bool LeavesMpReserve(IBaseAction action)
+	{
+		return Player is { } player && player.CurrentMp >= action.Info.MPNeed + MpReserve;
 	}
 }

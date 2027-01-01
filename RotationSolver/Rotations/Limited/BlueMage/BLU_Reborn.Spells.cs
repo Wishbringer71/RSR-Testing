@@ -228,7 +228,7 @@ public sealed partial class BLU_Reborn
 			return true;
 		}
 
-		if (LauncherPvE.CanUse(out act) && HealthShareBeatsFiller(LauncherPvE))
+		if (LauncherPvE.CanUse(out act) && LeavesMpReserve(LauncherPvE) && HealthShareBeatsFiller(LauncherPvE))
 		{
 			return true;
 		}

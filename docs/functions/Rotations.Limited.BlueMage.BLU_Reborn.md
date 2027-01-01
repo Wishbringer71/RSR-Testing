@@ -38,7 +38,7 @@ Rotation "Reborn", a BlueMageRotation. (abgeleitet)
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. Asks in this order, each under conditions of its own: UseUtilityAndDebuffs(), MaintainDoTs(), SpendCooldowns(), UseSituational(), UseFiller(), base.GeneralGCD(). | Auszug |
 | GoesWithoutItsBonus(IBaseAction) | These four ask for a state of the target that only raises their potency; the Dragon's Voice needs the freeze only where the Ram's Voice can give it. | 1× bestätigt |
 | HealAreaAbility(IAction, out IAction?) | = base.HealAreaAbility(nextGCD, out act) | abgeleitet |
-| HealAreaGCD(out IAction?) | As CustomRotation.HealAreaGCD: Attempts to use the Heal Area GCD action. Asks in this order, each under conditions of its own: WhiteWindPvE, AngelsSnackPvE, StotramPvE\_23416, ExuviationPvE, base.HealAreaGCD(). | Auszug |
+| HealAreaGCD(out IAction?) | As CustomRotation.HealAreaGCD: Attempts to use the Heal Area GCD action. Asks in this order, each under conditions of its own: WhiteWindPvE, AngelsSnackPvE, WhiteWindPvE, StotramPvE\_23416, ExuviationPvE, base.HealAreaGCD(). | Auszug |
 | HealSingleAbility(IAction, out IAction?) | = base.HealSingleAbility(nextGCD, out act) | abgeleitet |
 | HealSingleGCD(out IAction?) | As CustomRotation.HealSingleGCD: Offers the single-target heal GCD of a rotation, for a rotation to override; the base offers none and returns false. | Auszug |
 | InterruptAbility(IAction, out IAction?) | = base.InterruptAbility(nextGCD, out act) | abgeleitet |

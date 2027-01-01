@@ -15,6 +15,11 @@ are not reconstructed here.
 
 ## Unreleased
 
+### New in RotationSolver: `BlueMageRotation.WhiteWindFillsEveryone`
+
+True while White Wind, which heals by the caster's current HP, fills every hurt member in its reach. `HealthAboveStatedCost` now asks for HP above
+the critical class after the cost, and `MoonFluteSafe` lets a predicted raidwide pass when one as large as the largest of this fight endangers nobody.
+
 ### New in RotationSolver: `CustomRotation.FinishesComboFirst`
 
 `FinishesComboFirst(area, finisher)` is true while the last step of a begun single target combo brings more than the area attack that would break it.
