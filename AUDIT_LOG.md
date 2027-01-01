@@ -47047,6 +47047,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Auflösung:* ein Mitschnitt mit Herausforderung auf einen Unverwundbaren.
 - *Prüfgrad:* Messung an einem Fall, Code.
 
+### A1835 · Beastmaster: Ein Begleiter, der seinen Schutz verbraucht hat, hält in der Gefahr keinen heilenden auf (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund E1.
+- *Defekt:* B2 schickt in der Gefahr einen Begleiter fort, der weder heilt noch schützt. Ob er schützt, las die Regel am Horn, nicht daran, ob One with Nature noch stand: Mit Battlehorn Mastery II und III galt er auch nach Entfesseln oder Borrow als schützend, bis er ging.
+- *Wirkung im Kampf:* Der heilende Begleiter kam erst über den Zyklus: nach den Äxten und nach bis zu 3 s Abklingzeit der Dressur.
+- *Behoben:* `StillSafe` fragt beim Begleiter draußen zusätzlich, ob er noch etwas zu geben hat.
+- *Messung* (43 Mitschnitte, 730 Rufe): One with Nature kommt in mindestens 90 % der Rufe im selben Augenblick wie der Ruf; die Regel schickt keinen eben gerufenen fort.
+- *Falsifikation:* (1) kein Defekt – er ginge auch im Zyklus: ja, später; (2) Option falsch – sein Schutz geht verloren: er läuft nach dem Rückzug weiter; (3) nichts ändert sich – kein anderes Horn mit Heilung oder Schutz ist bereit.
+- *Preis:* In langer Gefahr sind die drei Hörner um diese Sekunden früher verbraucht.
+- *Prüfgrad:* Code, Messung des Zustands, Compile; im Spiel nicht beobachtet.
+- *Vorhersage:* keine maschinelle. Die Zeile „leaves by Parting Blow: you are in danger“ gibt es schon für andere Begleiter; ob ein verbrauchter Schützer darunter ist, zeigt erst der ACT-Mitschnitt mit Entfesseln davor.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -30,7 +30,7 @@
 {"k":"BST_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"cf5191c66c53","s":"2026-12-31T20:24Z"}
 {"k":"BST_Reborn.DispelAbility(IAction, out IAction?)","c":"61807628c1de","s":"2026-12-31T20:24Z"}
 {"k":"BST_Reborn.EffectiveNature(HornOrder)","c":"f7e027cbd8c2","t":"4e8b77723a4f","w":"session-1804","s":"2027-01-01T09:13Z","v":[]}
-{"k":"BST_Reborn.EmergencyAbility(IAction, out IAction?)","c":"ac44f2221e89","s":"2027-01-01T09:00Z"}
+{"k":"BST_Reborn.EmergencyAbility(IAction, out IAction?)","c":"2cfa256ad15d","s":"2027-01-01T11:09Z"}
 {"k":"BST_Reborn.EndPull()","c":"bbbf16676e0e","t":"2460b864136b","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BST_Reborn.EnmityNote","c":"374308b96855","t":"367d6c888e17","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BST_Reborn.EnmityNoteDue(EnmityNote, ulong, bool)","c":"1b09e781c4bb","t":"4835c9da3e8f","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -125,6 +125,7 @@
 {"k":"BST_Reborn.SparedForFinal(IBattleChara, bool)","c":"e25d25eabdba","t":"ec6b44c94aef","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.SpendTP(out IAction?)","c":"35c26b8d5d6c","t":"ab4cd1c087b8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.StartStretchWithoutFamiliar(DateTime)","c":"1d9177c2a1ba","t":"76ed294f1f91","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BST_Reborn.StillSafe(HornOrder)","c":"2d4b666cf277","t":"00de61625f5e","w":"session-1835","s":"2027-01-01T11:09Z","v":[]}
 {"k":"BST_Reborn.StoppingTrickOwed","c":"77797d1c53e3","t":"0518bd449dd7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.StretchDetail(DateTime)","c":"656baf338911","t":"6bb1f3fb33c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.TPRules()","c":"6932297917a3","t":"cee53ff2064f","w":"session-1763","s":"2027-01-01T06:10Z","v":[]}

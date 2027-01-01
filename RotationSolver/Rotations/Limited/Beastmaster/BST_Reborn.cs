@@ -174,7 +174,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		HornOrder? swapTo = null;
 		var why = "you are in danger";
 		var brings = "heals, protects or stops your attackers";
-		if (HornBySituation && InCombat && ActiveBattlehorn != 0 && !HornIsSafe((HornOrder)ActiveBattlehorn)
+		if (HornBySituation && InCombat && ActiveBattlehorn != 0 && !StillSafe((HornOrder)ActiveBattlehorn)
 			&& !StatusHelper.PlayerHasStatus(false, StatusID.Covered_2413))
 		{
 			if (InDanger && FirstSafeReadyHorn() is { } ready)

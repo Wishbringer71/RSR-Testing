@@ -102,6 +102,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [BST\_Reborn.ProtectBeforeTP(out IAction?)](Rotations.Limited.Beastmaster.BST_Reborn.md#bst_reborn)
 - [BST\_Reborn.RecordFight()](Rotations.Limited.Beastmaster.BST_Reborn.md#bst_reborn)
 - [BST\_Reborn.SafeHornReadyWithin(float)](Rotations.Limited.Beastmaster.BST_Reborn.md#bst_reborn)
+- [BST\_Reborn.StillSafe(HornOrder)](Rotations.Limited.Beastmaster.BST_Reborn.md#bst_reborn)
 - [BST\_Reborn.WaitsForNature(OneWithNatureOrder)](Rotations.Limited.Beastmaster.BST_Reborn.md#bst_reborn)
 - [CustomRotation.BuffReturnsAfterDeath(IBaseAction)](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.DamageWindowOpen](Rotations.Core.CustomRotation.md#customrotation)

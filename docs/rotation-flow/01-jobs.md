@@ -4119,6 +4119,9 @@ situation" ordnet die bereiten Hörner nach Lage.
     Heilung kommt nur, solange er draußen ist. Was Entfesseln oder Borrow bringt, läuft nach dem Rückzug weiter
     („Was der Beastmaster hat“); ein Begleiter, der so schützt, geht wie im Zyklus, und der nächste Ruf ist wieder
     einer, der heilt oder schützt.
+  - Hat er sein One with Nature verbraucht, bringt er in der Gefahr nichts mehr, und er geht sofort für ein bereites Horn, das heilt oder
+    schützt (A1835), wie einer, der weder heilt noch schützt. Sein Schutz läuft ohne ihn weiter. Im Zyklus wartete der
+    Scheidende Schlag hinter den Äxten und auf das Ende der 3 s Abklingzeit der Dressur, und die Heilung käme um diese Zeit später.
   - *Heilung und Schutz vor Schaden und TP* (A1238). In der Gefahr, oder solange die Regel „Der heilende Begleiter
     bleibt, solange du ohne ihn vor der Entlastung fällst“ ihn draußen hält, geht seine heilende Dressur, sobald sie
     bereit ist: vor den Äxten, auch während diese auf einen Abschluss warten, und ohne auf deine TP zu warten. Fehlen

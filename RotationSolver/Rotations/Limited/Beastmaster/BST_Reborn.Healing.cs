@@ -50,6 +50,16 @@ public sealed partial class BST_Reborn
 			|| (nature == OneWithNatureOrder.Borrow && borrowComes && familiar.BorrowProtects);
 	}
 
+	/// <summary>
+	/// Whether the familiar out on `horn` has healing or protection left to give: its Trick, as often as the gauge allows,
+	/// or One with Nature not yet spent. What a spent Release or Borrow brought runs on without it (concept 01, B2, A1835).
+	/// </summary>
+	private bool StillSafe(HornOrder horn)
+	{
+		return HornIsSafe(horn) && (WaitsForNature(NatureNow) || TrickHealsOnHorn(horn)
+			|| (TrickComesAtOnce && FamiliarOf(PetOnHorn(horn)) is { } familiar && TrickStopsAttackers(familiar, AttackTarget, proven: true)));
+	}
+
 	private HornKept KeptOn(HornOrder horn)
 	{
 		return TrickHealsOnHorn(horn) ? HornKept.Healing

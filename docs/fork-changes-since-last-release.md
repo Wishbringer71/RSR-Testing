@@ -54,6 +54,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Dancer uses Last Dance when Technical Step is not coming.** With burst off, Technical Step switched off or enemies about to fall it no longer runs out.
 - **"Stop acting while an enemy casts a Gaze/Stop action (Experimental)" holds until the gaze itself.** It also reads the cast of an untargetable helper, which
   ends a second after the boss's own.
+- **Beastmaster in danger replaces a familiar whose protection is spent at once.** What it gave you runs on; the next one that heals or protects comes sooner.
 - **Red Mage, Paladin and Summoner help heal the Reiryu of Shinryu (Unreal)** when the healers will not make it in time, also with "Use GCDs to heal"
   off. Before, that setting held the heal back.
 - **A Doom that only full healing ends.** Its bearer still gets the next heals first. RSR no longer takes him for a member falling to his death:
