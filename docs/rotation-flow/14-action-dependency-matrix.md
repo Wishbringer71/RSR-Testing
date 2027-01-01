@@ -634,7 +634,7 @@ Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine 
     Standard Finish wie unter Stufe 70), die Tinktur auf Devilment statt auf einen Technical Step, der nicht kommt. *Barde:* Barrage auf Raging Strikes.
     *Schnitter:* Gluttony auf Plentiful Harvest; Gluttony, Blood Stalk und Grim Swathe auf freien Platz in der Shroud-Leiste, Arcane Circle auf Enshroud ab 50 Shroud
     (A1840). Ohne Enshroud stand die Leiste nach zehn Gibbet oder Gallows voll, und beides lag den Rest des Kampfs still. Was über 100 verfällt, nutzt
-    ohne Enshroud niemandem.
+    ohne Enshroud niemandem. Das zusätzliche Shadow of Death vor Arcane Circle und das Blood Stalk bei 40 Shroud davor fallen nur vor einem Arcane Circle, das RSR drückt (A1841).
   - *Gelehrter:* Recitation vor einem Raidwide auf Adloquium. *Blaumagier:* Blutsauger und Prophezeiungsrune auf Klartraum; Pfeife, Kribbeln und Borstigkeit,
     die betäubenden Zauber und der Einstieg in die Rösselsprünge auf den Zauber, den sie vorbereiten.
 - *Nicht gelernt zählt gleich:* Der Gelehrte wirkt Dissipation auf Stufe 60 bis 79 wieder nach Whispering Dawn und Fey Blessing; vorher

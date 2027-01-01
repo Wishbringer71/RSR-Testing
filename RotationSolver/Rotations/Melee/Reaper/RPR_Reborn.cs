@@ -406,7 +406,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 			return true;
 		}
 
-		if (RefreshDDBeforeArcaneCircle
+		if (RefreshDDBeforeArcaneCircle && Presses(ArcaneCirclePvE, inBurst: true)
 		&& ArcaneCirclePvE.Cooldown.WillHaveOneCharge(4)
 		&& (AttackTarget?.WillStatusEnd(27, true, StatusID.DeathsDesign) ?? false)
 		&& ShadowOfDeathPvE.CanUse(out act, skipStatusProvideCheck: true))
@@ -703,7 +703,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 	private static bool IsPartyMedicated => StatusHelper.AnyPartyMemberHasStatus(false, StatusID.Medicated);
 
 	private bool ArcaneCircleSoon =>
-	!HasArcaneCircle
+	!HasArcaneCircle && Presses(ArcaneCirclePvE, inBurst: true)
 	&& ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow + 9f);
 
 	private bool ShouldUsePerfectio()

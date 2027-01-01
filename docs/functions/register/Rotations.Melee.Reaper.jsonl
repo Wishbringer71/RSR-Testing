@@ -6,7 +6,7 @@
 {"k":"RPR_Reborn","c":"d0d554e6e310","s":"2026-12-31T18:00Z"}
 {"k":"RPR_Reborn.AntiKnockbackAbility(IAction, out IAction?)","c":"c1c35bd9ae4c","t":"17c6ccbf5df8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"RPR_Reborn.ArcaneCircleOpener","c":"f11bca9bf888","s":"2026-12-31T18:00Z"}
-{"k":"RPR_Reborn.ArcaneCircleSoon","c":"edeb7592051e","s":"2026-12-31T18:00Z"}
+{"k":"RPR_Reborn.ArcaneCircleSoon","c":"50705aa319a8","s":"2027-01-01T11:31Z"}
 {"k":"RPR_Reborn.AreaReapPays(IBaseAction, IBaseAction, IBaseAction)","c":"b19466b6e07d","t":"b02981eab53f","w":"session-1739","s":"2027-01-01T03:14Z","v":[]}
 {"k":"RPR_Reborn.AtIdealPositional","c":"279e7ee03d92","x":"True when the player stands where the next Gibbet or Gallows hits its positional: the rear with Enhanced Gallows, the flank with Enhanced Gibbet, either one without both. Also true without a target.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"RPR_Reborn.AttackAbility(IAction, out IAction?)","c":"514d023f4f61","s":"2027-01-01T11:30Z"}
@@ -16,7 +16,7 @@
 {"k":"RPR_Reborn.CountDownAction(float)","c":"a7b45c806eb1","x":"Returns Harpe once the seconds left fall below its cast time plus CountDownAhead, before that Soulsow if usable, otherwise the base choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"RPR_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"92ca4cbc513a","s":"2027-01-01T09:19Z"}
 {"k":"RPR_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"e5974ffc0e9c","s":"2027-01-01T09:19Z"}
-{"k":"RPR_Reborn.GeneralGCD(out IAction?)","c":"1feab153ae7d","s":"2027-01-01T05:16Z"}
+{"k":"RPR_Reborn.GeneralGCD(out IAction?)","c":"dd948fe1ad1d","s":"2027-01-01T11:31Z"}
 {"k":"RPR_Reborn.HarvestMoonGoes(bool, out IAction?)","c":"fe58833ddf25","t":"0ae5534f7633","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
 {"k":"RPR_Reborn.HasOwnAntiKnockbackGate","c":"29abc2b3eeb9","s":"2026-12-31T18:00Z"}
 {"k":"RPR_Reborn.HasOwnInterruptGate","c":"a6bcb9e59183","s":"2026-12-31T18:00Z"}

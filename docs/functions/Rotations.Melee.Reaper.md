@@ -28,7 +28,7 @@ Rotation "Reborn", a ReaperRotation. (abgeleitet)
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AntiKnockbackAbility(IAction, out IAction?) | A knockback and an interruptible cast are timed threats: they wait for a weave that does not clip, not for the end of the combo, which let the knockback land and the cast finish (A409). The same as the timed Feint above. | 1× bestätigt |
-| ArcaneCircleSoon | = !HasArcaneCircle && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow + 9f) | abgeleitet |
+| ArcaneCircleSoon | = !HasArcaneCircle && Presses(ArcaneCirclePvE, inBurst: true) && ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow + 9f) | abgeleitet |
 | AreaReapPays(IBaseAction, IBaseAction, IBaseAction) | Whether Guillotine or Executioner's Guillotine, asked after its CanUse, goes ahead of the single-target reaps: unless Gallows or Gibbet beats it on the enemies it hits; that takes its enhancing status and its side, where the Reaper stands … | beschrieben |
 | AtIdealPositional | True when the player stands where the next Gibbet or Gallows hits its positional: the rear with Enhanced Gallows, the flank with Enhanced Gibbet, either one without both. Also true without a target. | beschrieben |
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. | Auszug |

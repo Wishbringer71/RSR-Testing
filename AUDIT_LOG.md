@@ -47113,6 +47113,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – ab Werk ist Enshroud an: stimmt, die Lage braucht eine eigene Auswahl; (2) Option falsch – wer Enshroud selbst drückt, will die Punkte sparen: gespart werden sie weiter, verloren geht nur, was über 100 hinausginge, und die Alternative war Stillstand; (3) nichts ändert sich – mit Enshroud.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Die Lage braucht eine abgewählte Aktion, und die Spur nennt die Auswahl nicht.
 
+### A1841 · Schnitter: Die Vorbereitung auf Arcane Circle entfällt, wenn RSR es nicht drückt (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund D6.
+- *Defekt:* Das zusätzliche Shadow of Death vor Arcane Circle fragte nur die Abklingzeit. Bei ausgeschaltetem Burst, abgewähltem oder nicht gelerntem Arcane Circle steht es immer bereit. Ebenso `ArcaneCircleSoon` bei 40 Shroud.
+- *Wirkung im Kampf:* Gering. Death's Design wurde stets unter 27 s erneuert statt kurz vor dem Ablauf. Jedes Shadow of Death verlängert um 30 s; der Takt bleibt gleich, und verloren geht an jedem Ziel ein GCD mit 300 Potenz statt der Kombo.
+- *Behoben:* beide Stellen fragen `Presses(ArcaneCirclePvE, inBurst: true)`.
+- *Falsifikation:* (1) kein Defekt – gleicher Takt: bis auf den einen GCD je Ziel; (2) Option falsch – der Spieler drückt Arcane Circle selbst: `Presses` zählt es, sobald er es im Kampf getan hat; (3) nichts ändert sich – mit Burst und Arcane Circle.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Die Spur schreibt Shadow of Death nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
