@@ -423,7 +423,7 @@
 {"k":"MpPotionItem.MpPotionItem(Item)","c":"86963f1b8467","x":"Reads the potion's MP amounts of both qualities from the item's action.","w":"main","s":"2026-12-31T19:16Z","v":[]}
 {"k":"MpPotionItem.SwitchForAllJobs","c":"6798696e328b","s":"2026-12-31T18:00Z"}
 {"k":"PhoenixDownItem","c":"f6110d7849b3","t":"cf4a35cf98b7","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"PhoenixDownItem.CanUseThis","c":"fb74e6b3a414","t":"96430f4f56a6","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"PhoenixDownItem.CanUseThis","c":"13eef580f47a","t":"96430f4f56a6","w":"session-1789","s":"2027-01-01T08:23Z","v":[]}
 {"k":"PhoenixDownItem.CastCanFinish()","c":"07c7757f090e","t":"7808c3273367","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"PhoenixDownItem.PhoenixDownItem(Item)","c":"de7eb6cc7fc3","t":"51023a517c2c","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PhoenixDownItem.PlayerOutlivesTheCast","c":"b34e7492adde","t":"55d988628e7e","w":"w1700","s":"2026-12-31T19:26Z","v":[]}

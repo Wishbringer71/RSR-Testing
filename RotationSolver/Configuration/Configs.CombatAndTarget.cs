@@ -332,7 +332,7 @@ internal partial class Configs
 
 	[Node("auto.itemusage")]
 	[ConditionBool, UI("Only when no one who can raise is alive",
-	Description = "A raiser is a living healer, Summoner or Red Mage of a high enough level to have their raise. Which of them count follows the raise target setting: the party alone under Party only and Party healers only, party and alliance under the alliance modes and All.\n"
+	Description = "A raiser is a living healer, Summoner or Red Mage of a high enough level to have their raise, or you with a raise of the duty that is ready. Which of them count follows the raise target setting: the party alone under Party only and Party healers only, party and alliance under the alliance modes and All.\n"
 		+ "On: the item is kept for the case it exists for - nobody left who can cast a raise. A wipe recovery where the healer is up costs no Phoenix Down.\n"
 		+ "Off: a Phoenix Down can go out while a healer is standing next to the corpse, spending a consumable on a raise that was free.",
 	Parent = nameof(UsePhoenixDown))]

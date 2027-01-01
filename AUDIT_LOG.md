@@ -46638,6 +46638,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt, weil die Sperre das Sammeln schützt – gilt für den gewöhnlichen Zauber, und dort bleibt sie; (2) Option falsch, weil ein Gegner zurückbleibt – ein betäubter Gegner greift niemanden an, und der Tank behält die Feindseligkeit; (3) nichts ändert sich – wer kurz stehen bleibt, drückte ihn vorher schon noch im selben Wirken.
 - *Prüfgrad:* Code, Wirktext, Auszählung, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Den Lauf des Spielers schreibt die Spur nicht.
 
+### A1789 · Die eigene Wiederbelebung des Inhalts geht der Phönixfeder vor (01.01.2027)
+
+- *Anlass:* Codefrage K11/11. Konzept 11 lässt die Feder fliegen, „wenn niemand mehr überhaupt wiederbeleben kann“; `AnyLivingRaiser` kennt nur Heiler, Beschwörer, Hermetiker und Rotmagier, `CanRaise` daneben die Phantomjobs und die Wiederbelebungen der Gewölbe.
+- *Wirkung im Kampf:* Nur mit „Use Phoenix Down“ (ab Werk aus) und einer Feder im Gepäck: Ein Krieger als Phantom-Chemiker hätte nach dem Tod des letzten Heilers zwischen zwei GCDs die Feder gewirkt (8 s, Tränke 360 s gesperrt), obwohl sein nächster GCD den Toten sofort geholt hätte.
+- *Behebung:* `PlayerRaisesByDuty` trägt die vier Bedingungen einmal (die beiden Stufen sind die Freischaltstufen im Blatt MKDSupportJob, dieselben wie in `PhantomRotation`); `CanRaise` und die Feder lesen sie. Die Feder wartet nicht auf ein abklingendes Variant Raise und nicht auf Variant Raise II. Der Text der Option nennt den Fall, in sechs Sprachen.
+- *Nicht gebaut:* Phantomjobs anderer Spieler. In den hier vorliegenden Mitschnitten ist keiner aus Kreszentia; ob der Client ihre Phantomstufe zeigt, ist unbelegt.
+- *Falsifikation:* (1) kein Defekt, weil der Zauber zuerst gefragt wird – gilt im GCD-Pfad, der Fähigkeitenpfad fragt die Feder davor; (2) Option falsch, wenn dem Spieler Mana fehlt – Revive, Occult Raise und Variant Raise kosten laut Blatt Action nichts; Variant Raise II hat einen begrenzten Vorrat und zählt deshalb nicht; (3) nichts ändert sich – ohne Feder oder mit abgeschalteter Option, wie vorher.
+- *Prüfgrad:* Code, Spielblatt, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Ausgeschaltete Option.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

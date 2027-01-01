@@ -84,7 +84,6 @@
   "6s": "6秒",
   "7s (3 GCD)": "7秒（3 GCD）",
   "A different tip shows every 7 seconds.": "7秒ごとに別のヒントを表示します。",
-  "A raiser is a living healer, Summoner or Red Mage of a high enough level to have their raise. Which of them count follows the raise target setting: the party alone under Party only and Party healers only, party and alliance under the alliance modes and All.\nOn: the item is kept for the case it exists for - nobody left who can cast a raise. A wipe recovery where the healer is up costs no Phoenix Down.\nOff: a Phoenix Down can go out while a healer is standing next to the corpse, spending a consumable on a raise that was free.": "蘇生できる人とは、生存しているヒーラーと、蘇生を習得済みのレベルの召喚士・赤魔道士です。誰を数えるかは「蘇生の対象」の設定に従います。パーティのみ・パーティのヒーラーのみではパーティだけ、アライアンスを含む設定と全員の設定ではパーティとアライアンスを数えます。\nオン：蘇生できる人が誰もいない、本来の場面のためにアイテムを残します。ヒーラーが生存している立て直しでは、フェニックスの尾を消費しません。\nオフ：ヒーラーが戦闘不能者のすぐ隣にいても使うことがあり、無料で済んだ蘇生に消耗品を使ってしまいます。",
   "A scrolling record of the actions you use: GCDs on the top lane with their cast and recast, oGCDs beneath them with their animation lock.": "使用したアクションを流れる帯で記録します。上のレーンにGCDとその詠唱・リキャスト、その下にoGCDとアニメーションロックを表示します。",
   "A small Auto / Manual / Off switch for the autorotation state. /rotation Control shows and hides it too.": "自動ローテーションの状態を切り替える小さなスイッチ（オート／マニュアル／オフ）です。/rotation Controlでも表示・非表示を切り替えられます。",
   "A trigger is something you do that makes AST cast Macrocosmos.\nIn DMU, triggers are blocked while 2+ players have Accretion, or while Earth Resistance Down II is up with one left.": "トリガーとは、占星術師にマクロコスモスを使わせるための自分の操作です。\nDMUでは、2人以上に混沌の泥土が付いている間、または残り1人で土属性耐性低下［強］が付いている間は、トリガーが無効になります。",
@@ -2678,5 +2677,6 @@
   "{0} - freezes {1} for {2}": "{0} - {2}のために{1}を凍結させます",
   "{0} - kills {1} once it is frozen": "{0} - 凍結した{1}を倒します",
   "The strongest, as few as the runs measured on the board carry, for the most points.": "最も強いペットを、盤面で計測した挑戦から耐えられる最少の数だけ入れ、最高のポイントを狙います。",
-  " (only runs as played - a small team was lost on this board)": " （実際の挑戦のみ - この盤面で少人数のパーティが敗北したため）"
+  " (only runs as played - a small team was lost on this board)": " （実際の挑戦のみ - この盤面で少人数のパーティが敗北したため）",
+  "A raiser is a living healer, Summoner or Red Mage of a high enough level to have their raise, or you with a raise of the duty that is ready. Which of them count follows the raise target setting: the party alone under Party only and Party healers only, party and alliance under the alliance modes and All.\nOn: the item is kept for the case it exists for - nobody left who can cast a raise. A wipe recovery where the healer is up costs no Phoenix Down.\nOff: a Phoenix Down can go out while a healer is standing next to the corpse, spending a consumable on a raise that was free.": "蘇生できる人とは、生存しているヒーラーと、蘇生を習得済みのレベルの召喚士・赤魔道士、またはコンテンツの蘇生を使える状態の自分です。誰を数えるかは「蘇生の対象」の設定に従います。パーティのみ・パーティのヒーラーのみではパーティだけ、アライアンスを含む設定と全員の設定ではパーティとアライアンスを数えます。\nオン：蘇生できる人が誰もいない、本来の場面のためにアイテムを残します。ヒーラーが生存している立て直しでは、フェニックスの尾を消費しません。\nオフ：ヒーラーが戦闘不能者のすぐ隣にいても使うことがあり、無料で済んだ蘇生に消耗品を使ってしまいます。"
 }

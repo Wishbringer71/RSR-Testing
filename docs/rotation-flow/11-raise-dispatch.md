@@ -740,6 +740,11 @@ ist das wert.
 
 Die Bedingung steht in `PhoenixDownItem.CanUseThis` und entspricht der Vorgabe des Auftraggebers: Lebt in der Bezugsmenge kein Rezzer mehr, wirft, wer eine Feder hat.
 
+**Die eigene Wiederbelebung des Inhalts geht der Feder vor** (A1789, `DataCenter.PlayerRaisesByDuty`). Ein Krieger als Phantom-Chemiker (Revive, Stufe 3) oder Phantom-Weißmagier (Occult Raise, Stufe 4) belebt
+sofort und alle 5 s wieder (Blatt Action 41634 und 49070, 01.01.2027); im Gewölbe-Modus gilt dasselbe für Variant Raise, solange es nicht abklingt (8 s Wirkzeit, 30 s Wiederverwendung). Variant Raise II im Kriterium verbraucht einen begrenzten Vorrat, den RSR nicht liest, und hält die Feder deshalb nicht zurück.
+Der Fähigkeitenpfad fragt die Feder zwischen zwei GCDs, also vor dem Zauber: Ohne diese Regel bände sie ihn 8 s lang und nähme ihm für 360 s die Tränke, obwohl sein nächster GCD den Toten geholt hätte.
+Klingt Variant Raise ab, geht die Feder: Sie ist schneller da. Phantomjobs anderer Spieler zählen nicht als Rezzer: Ob der Client ihre Phantomstufe zeigt, ist unbelegt; die Feder geht dort weiter.
+
 **Ein lebender Rezzer ohne Mana hält die Feder trotzdem zurück (A1629).** Wer aufsteht, hat meist 2200 MP und braucht 2400. In
 29 ACT-Mitschnitten vergingen nach 364 Aufständen von Wiederbelebern bis dahin im Median 3,0 s, meist höchstens 9 s; die Feder
 wirkt 8 s, bindet den Werfer so lange und nimmt ihm für 360 s die Tränke. Ihn abzuwarten, bringt den Toten im Mittel früher

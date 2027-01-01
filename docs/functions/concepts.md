@@ -838,7 +838,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [CustomRotation.RunningSwiftKeptForRaise](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.SwiftcastBeforeGcd(out IAction?)](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.SwiftcastWaitsForRaise](Rotations.Core.CustomRotation.md#customrotation)
-- [DataCenter.CanRaise()](Engine.State.DataCenter.md#datacenter)
+- [DataCenter.PlayerRaisesByDuty(bool)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.SomeoneToRaise](Engine.State.DataCenter.md#datacenter)
 - [IBaseAction.AsWithSwiftcast](Engine.Actions.md#ibaseaction)
 - [IBaseAction.InstantHealOnly](Engine.Actions.md#ibaseaction)

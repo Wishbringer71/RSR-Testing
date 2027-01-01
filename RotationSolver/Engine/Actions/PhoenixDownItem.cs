@@ -130,5 +130,8 @@ internal sealed class PhoenixDownItem : BaseItem
 	/// True when the Phoenix Down setting is on and a dead member is picked; with the option for no living raiser on,
 	/// only while nobody alive, the player included, could raise.
 	/// </summary>
-	protected override bool CanUseThis => Service.Config.UsePhoenixDown && ((Service.Config.UsePhoenixDownHealerLogic && !DataCenter.AnyLivingRaiser(excludeSelf: false)) || !Service.Config.UsePhoenixDownHealerLogic) && DataCenter.DeathTarget != null;
+	protected override bool CanUseThis => Service.Config.UsePhoenixDown
+		&& (!Service.Config.UsePhoenixDownHealerLogic
+			|| (!DataCenter.AnyLivingRaiser(excludeSelf: false) && !DataCenter.PlayerRaisesByDuty(ready: true)))
+		&& DataCenter.DeathTarget != null;
 }

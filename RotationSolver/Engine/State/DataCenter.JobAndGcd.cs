@@ -66,27 +66,7 @@ internal static partial class DataCenter
 			return true;
 		}
 
-		if (DutyRotation.ChemistLevel >= 3)
-		{
-			return true;
-		}
-
-		if (DutyRotation.WhiteMageLevel >= 4)
-		{
-			return true;
-		}
-
-		if (StatusHelper.PlayerHasStatus(false, StatusID.VariantRaiseSet))
-		{
-			return true;
-		}
-
-		// Criterion dungeons: every member carries it, whatever the job (concept 11).
-		if (Array.IndexOf(DutyActions, (uint)ActionID.VariantRaiseIiPvE) >= 0)
-		{
-			return true;
-		}
-		return false;
+		return PlayerRaisesByDuty(false);
 	}
 
 	private static Job _roleJob = Job.ADV;

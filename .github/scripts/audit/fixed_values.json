@@ -6476,6 +6476,26 @@
    "status": "exception",
    "loop": "A1765",
    "reason": "Expected value of the measured law: after a Universality Trick deals its own least potency and no combo."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "=> DutyRotation.ChemistLevel >= 3",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1789",
+   "reason": "Level at which the phantom Chemist learns Revive (sheet MKDSupportJob, LevelUnlock). Moved from CanRaise; PhantomRotation opens the action itself at the same level, and one of the two read from the sheet would let them differ."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "|| DutyRotation.WhiteMageLevel >= 4",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1789",
+   "reason": "Level at which the phantom White Mage learns Occult Raise (sheet MKDSupportJob, LevelUnlock). Moved from CanRaise; PhantomRotation opens the action itself at the same level, and one of the two read from the sheet would let them differ."
   }
  ]
 }

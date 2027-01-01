@@ -547,6 +547,21 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
+	/// Whether a phantom job or an action of the duty gives the player a raise, whatever his job (concept 11, "Die
+	/// Phönixfeder", A1789).
+	/// </summary>
+	/// <param name="ready">
+	/// Only a raise that can go now: leaves out Variant Raise while it recharges, and Variant Raise II, whose uses are
+	/// limited and not read.
+	/// </param>
+	internal static bool PlayerRaisesByDuty(bool ready)
+		=> DutyRotation.ChemistLevel >= 3
+			|| DutyRotation.WhiteMageLevel >= 4
+			|| (StatusHelper.PlayerHasStatus(false, StatusID.VariantRaiseSet) && !(ready && ActionID.VariantRaisePvE.IsCoolingDown()))
+			// Criterion dungeons: every member carries it, whatever the job.
+			|| (!ready && Array.IndexOf(DutyActions, (uint)ActionID.VariantRaiseIiPvE) >= 0);
+
+	/// <summary>
 	/// True when the list holds a living healer, or without healersOnly a Summoner, Arcanist or Red Mage, whose level
 	/// has the raise. excludeSelf leaves out the player. False for a missing list.
 	/// </summary>

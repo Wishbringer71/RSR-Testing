@@ -84,7 +84,6 @@
   "6s": "6s",
   "7s (3 GCD)": "7s（3 GCD）",
   "A different tip shows every 7 seconds.": "每 7 秒顯示不同的提示。",
-  "A raiser is a living healer, Summoner or Red Mage of a high enough level to have their raise. Which of them count follows the raise target setting: the party alone under Party only and Party healers only, party and alliance under the alliance modes and All.\nOn: the item is kept for the case it exists for - nobody left who can cast a raise. A wipe recovery where the healer is up costs no Phoenix Down.\nOff: a Phoenix Down can go out while a healer is standing next to the corpse, spending a consumable on a raise that was free.": "能復活的人是指存活中、等級已足以習得復活技能的補師、召喚士或赤魔道士。哪些人算數依「復活對象」設定而定：選擇只復活隊員或只復活小隊補師時只看小隊，選擇團隊相關模式或所有人時則看小隊與團隊。\n開啟：此道具只留給它真正該用的場合——沒有任何人能施放復活。滅團邊緣若補師還在，就不會消耗鳳凰之尾。\n關閉：即使補師就站在屍體旁，也可能使用鳳凰之尾，為本來免費的復活花掉消耗品。",
   "A scrolling record of the actions you use: GCDs on the top lane with their cast and recast, oGCDs beneath them with their animation lock.": "滾動顯示你所用技能的紀錄：上方軌道是 GCD 及其詠唱與冷卻，下方是 oGCD 及其動畫鎖定。",
   "A small Auto / Manual / Off switch for the autorotation state. /rotation Control shows and hides it too.": "用來切換自動循環狀態的小型自動 / 手動 / 關閉開關。/rotation Control 也能顯示或隱藏它。",
   "A trigger is something you do that makes AST cast Macrocosmos.\nIn DMU, triggers are blocked while 2+ players have Accretion, or while Earth Resistance Down II is up with one left.": "觸發條件是指由你做出、會讓 AST 施放大宇宙的動作。\n在 DMU 中，當至少 2 名玩家帶有混沌之泥土，或土屬性耐性大幅降低仍在且只剩 1 名時，觸發會被封鎖。",
@@ -2678,5 +2677,6 @@
   "{0} - freezes {1} for {2}": "{0} - 為{2}凍結{1}",
   "{0} - kills {1} once it is frozen": "{0} - 凍結後擊殺{1}",
   "The strongest, as few as the runs measured on the board carry, for the most points.": "最強的魔獸，數量以此奇盤測得的挑戰所能承受的最少為準，以獲得最高分數。",
-  " (only runs as played - a small team was lost on this board)": " （僅計入實際進行的挑戰 - 小規模隊伍曾在此奇盤失敗）"
+  " (only runs as played - a small team was lost on this board)": " （僅計入實際進行的挑戰 - 小規模隊伍曾在此奇盤失敗）",
+  "A raiser is a living healer, Summoner or Red Mage of a high enough level to have their raise, or you with a raise of the duty that is ready. Which of them count follows the raise target setting: the party alone under Party only and Party healers only, party and alliance under the alliance modes and All.\nOn: the item is kept for the case it exists for - nobody left who can cast a raise. A wipe recovery where the healer is up costs no Phoenix Down.\nOff: a Phoenix Down can go out while a healer is standing next to the corpse, spending a consumable on a raise that was free.": "能復活的人是指存活中、等級已足以習得復活技能的補師、召喚士或赤魔道士，或是自己擁有可用的任務復活技能。哪些人算數依「復活對象」設定而定：選擇只復活隊員或只復活小隊補師時只看小隊，選擇團隊相關模式或所有人時則看小隊與團隊。\n開啟：此道具只留給它真正該用的場合——沒有任何人能施放復活。滅團邊緣若補師還在，就不會消耗鳳凰之尾。\n關閉：即使補師就站在屍體旁，也可能使用鳳凰之尾，為本來免費的復活花掉消耗品。"
 }

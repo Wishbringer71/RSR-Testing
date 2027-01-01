@@ -72,7 +72,6 @@
   "3s": "3s",
   "5s": "5s",
   "6s": "6s",
-  "A raiser is a living healer, Summoner or Red Mage of a high enough level to have their raise. Which of them count follows the raise target setting: the party alone under Party only and Party healers only, party and alliance under the alliance modes and All.\nOn: the item is kept for the case it exists for - nobody left who can cast a raise. A wipe recovery where the healer is up costs no Phoenix Down.\nOff: a Phoenix Down can go out while a healer is standing next to the corpse, spending a consumable on a raise that was free.": "可复活者是指存活的治疗、召唤师或赤魔法师，且等级足以使用复活技能。计入哪些人取决于复活对象设置：仅小队成员和仅小队治疗时只计小队，团队模式和所有人时计小队和团队。\n开启：该道具留给其真正用途——没有任何人能咏唱复活时。治疗仍存活的灭团救场不会消耗不死鸟之尾。\n关闭：即使治疗就站在尸体旁边，也可能使用不死鸟之尾，把消耗品浪费在本可免费的复活上。",
   "A trigger is something you do that makes AST cast Macrocosmos.\nIn DMU, triggers are blocked while 2+ players have Accretion, or while Earth Resistance Down II is up with one left.": "触发信号是指你的某个操作，它会让占星术士施放大宇宙。\n在妖星乱舞绝境战中，当 2+ 名玩家拥有混沌之泥土，或仅剩一名但土属性耐性大幅降低仍在时，触发信号会被屏蔽。",
   "A trigger is something you do that tells the rotation to prepare Deployment Tactics: Adloquium on the right target, then Deployment Tactics, within 15s.\nA toast shows Preparing Deployment Tactics, or the cooldown left if it is not ready.": "触发信号是指你的某个操作，它会让循环准备展开战术：在 15s 内先对合适的目标使用鼓舞激励之策，再使用展开战术。\n提示弹窗会显示“Preparing Deployment Tactics”，如果尚未就绪则显示剩余冷却时间。",
   "AAC Cruiserweight M1 (Savage) - WIP": "阿卡狄亚零式登天斗技场 中量级1 - 开发中",
@@ -1940,5 +1939,6 @@
   "{0} - freezes {1} for {2}": "{0} - 为{2}冻结{1}",
   "{0} - kills {1} once it is frozen": "{0} - 冻结后击杀{1}",
   "The strongest, as few as the runs measured on the board carry, for the most points.": "最强的魔兽，数量以此奇盘测得的挑战所能承受的最少为准，以获得最高分数。",
-  " (only runs as played - a small team was lost on this board)": " （仅计入实际进行的挑战 - 小规模队伍曾在此奇盘失败）"
+  " (only runs as played - a small team was lost on this board)": " （仅计入实际进行的挑战 - 小规模队伍曾在此奇盘失败）",
+  "A raiser is a living healer, Summoner or Red Mage of a high enough level to have their raise, or you with a raise of the duty that is ready. Which of them count follows the raise target setting: the party alone under Party only and Party healers only, party and alliance under the alliance modes and All.\nOn: the item is kept for the case it exists for - nobody left who can cast a raise. A wipe recovery where the healer is up costs no Phoenix Down.\nOff: a Phoenix Down can go out while a healer is standing next to the corpse, spending a consumable on a raise that was free.": "可复活者是指存活的治疗、召唤师或赤魔法师，且等级足以使用复活技能，或者自己拥有可用的任务复活技能。计入哪些人取决于复活对象设置：仅小队成员和仅小队治疗时只计小队，团队模式和所有人时计小队和团队。\n开启：该道具留给其真正用途——没有任何人能咏唱复活时。治疗仍存活的灭团救场不会消耗不死鸟之尾。\n关闭：即使治疗就站在尸体旁边，也可能使用不死鸟之尾，把消耗品浪费在本可免费的复活上。"
 }

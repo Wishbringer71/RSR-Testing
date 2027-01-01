@@ -84,7 +84,6 @@
   "6s": "6초",
   "7s (3 GCD)": "7초 (3 GCD)",
   "A different tip shows every 7 seconds.": "7초마다 다른 도움말을 표시합니다.",
-  "A raiser is a living healer, Summoner or Red Mage of a high enough level to have their raise. Which of them count follows the raise target setting: the party alone under Party only and Party healers only, party and alliance under the alliance modes and All.\nOn: the item is kept for the case it exists for - nobody left who can cast a raise. A wipe recovery where the healer is up costs no Phoenix Down.\nOff: a Phoenix Down can go out while a healer is standing next to the corpse, spending a consumable on a raise that was free.": "부활 가능자란 부활 기술을 쓸 수 있는 레벨의 살아 있는 힐러, 소환사, 적마도사입니다. 누구를 셀지는 부활 대상 설정을 따릅니다. 파티원만과 파티 힐러만에서는 파티만, 연합 파티 설정과 모두에서는 파티와 연합 파티를 함께 셉니다.\n켜짐: 부활을 시전할 수 있는 사람이 아무도 남지 않은, 이 아이템이 정말 필요한 상황을 위해 아껴 둡니다. 힐러가 살아 있으면 전멸 위기를 수습할 때도 피닉스의 꼬리를 쓰지 않습니다.\n꺼짐: 힐러가 시신 옆에 서 있어도 피닉스의 꼬리를 사용할 수 있어, 비용 없이 가능했던 부활에 소모품을 씁니다.",
   "A scrolling record of the actions you use: GCDs on the top lane with their cast and recast, oGCDs beneath them with their animation lock.": "사용한 기술이 흘러가며 표시되는 기록입니다. 윗줄에는 GCD의 시전 시간과 재사용 시간, 그 아래에는 oGCD의 동작 고정 시간이 표시됩니다.",
   "A small Auto / Manual / Off switch for the autorotation state. /rotation Control shows and hides it too.": "자동 로테이션 상태를 바꾸는 작은 자동 / 수동 / 꺼짐 스위치입니다. /rotation Control로도 표시하거나 숨길 수 있습니다.",
   "A trigger is something you do that makes AST cast Macrocosmos.\nIn DMU, triggers are blocked while 2+ players have Accretion, or while Earth Resistance Down II is up with one left.": "발동 신호란 점성술사가 대우주를 시전하게 만드는 자신의 행동입니다.\nDMU에서는 2명 이상에게 혼돈의 진흙이 있거나, 땅속성 저항 감소[강]이 있는 상태에서 1명이 남아 있으면 발동 신호가 막힙니다.",
@@ -2678,5 +2677,6 @@
   "{0} - freezes {1} for {2}": "{0} - {2}을(를) 위해 {1}을(를) 빙결시킵니다",
   "{0} - kills {1} once it is frozen": "{0} - 빙결된 {1}을(를) 처치합니다",
   "The strongest, as few as the runs measured on the board carry, for the most points.": "가장 강한 사역마수를, 시련장에서 측정된 도전을 버틸 수 있는 최소 인원으로 넣어 가장 높은 점수를 노립니다.",
-  " (only runs as played - a small team was lost on this board)": " (실제로 한 도전만 - 이 시련장에서 적은 인원의 편성이 패배함)"
+  " (only runs as played - a small team was lost on this board)": " (실제로 한 도전만 - 이 시련장에서 적은 인원의 편성이 패배함)",
+  "A raiser is a living healer, Summoner or Red Mage of a high enough level to have their raise, or you with a raise of the duty that is ready. Which of them count follows the raise target setting: the party alone under Party only and Party healers only, party and alliance under the alliance modes and All.\nOn: the item is kept for the case it exists for - nobody left who can cast a raise. A wipe recovery where the healer is up costs no Phoenix Down.\nOff: a Phoenix Down can go out while a healer is standing next to the corpse, spending a consumable on a raise that was free.": "부활 가능자란 부활 기술을 쓸 수 있는 레벨의 살아 있는 힐러, 소환사, 적마도사, 또는 임무의 부활 기술을 바로 쓸 수 있는 자신입니다. 누구를 셀지는 부활 대상 설정을 따릅니다. 파티원만과 파티 힐러만에서는 파티만, 연합 파티 설정과 모두에서는 파티와 연합 파티를 함께 셉니다.\n켜짐: 부활을 시전할 수 있는 사람이 아무도 남지 않은, 이 아이템이 정말 필요한 상황을 위해 아껴 둡니다. 힐러가 살아 있으면 전멸 위기를 수습할 때도 피닉스의 꼬리를 쓰지 않습니다.\n꺼짐: 힐러가 시신 옆에 서 있어도 피닉스의 꼬리를 사용할 수 있어, 비용 없이 가능했던 부활에 소모품을 씁니다."
 }
