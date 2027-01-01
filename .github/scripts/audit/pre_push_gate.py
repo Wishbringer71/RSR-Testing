@@ -63,6 +63,11 @@ def touches_generator(found, run):
     return False
 
 
+def pushed_base(found):
+    """What the remote holds of the pushed branch, for the models' comparison; None for a new branch."""
+    return next((remote_sha for _, _, _, remote_sha in found if remote_sha != ZERO), None)
+
+
 def git(args):
     return subprocess.run(args, capture_output=True, text=True)
 
@@ -73,6 +78,8 @@ def self_test():
     found = pushes(lines)
     assert found == [('refs/heads/b', head, 'refs/heads/b', 'b' * 40)], found
     assert refusal(found, head, []) is None, 'HEAD and a clean tree pass'
+    assert pushed_base(found) == 'b' * 40, 'the models are compared with what the remote holds'
+    assert pushed_base([('r', head, 'r', ZERO)]) is None, 'a new branch names no such base'
     assert 'HEAD is' in refusal(found, 'd' * 40, []), 'another commit than HEAD is refused'
     assert 'not clean' in refusal(found, head, ['?? new.cs']), 'an untracked file is refused'
     assert 'not clean' in refusal(found, head, [' M a.cs', 'M  b.cs']), 'a modified file is refused'
@@ -116,6 +123,8 @@ def main(argv):
     # repository with git -C wrote into the one pushing. The checks find the repository from root, where they run.
     env = gitenv.repository_free()
     steps = [[sys.executable, '.github/scripts/audit/run_ci_checks.py']]
+    if pushed_base(found):
+        steps[0] += ['--base', pushed_base(found)]
     if any(remote_ref == 'refs/heads/main' for _, _, remote_ref, _ in found):
         # main takes upstream in first; its evaluation is written in the working branch (concept 24).
         steps[0] += ['--skip', 'check_release_note', '--skip', 'check_upstream_reviews']

@@ -1458,7 +1458,7 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
     eine Prüfung grün machen (A891: eine ungetrackte Datei).
   - Das Pre-Push-Gate (`pre_push_gate.py`, aus `.githooks/pre-push`) bringt das hierher. Es lässt nur `HEAD` aus einem
     sauberen Arbeitsbaum durch, dann alle Prüfungen samt den Modellen nach Option 8 (`model_code_changed.py`, für Gate
-    und CI ein Ort; Vergleichsbasis im Gate ist der Stand des Remote-Branches, sonst `HEAD`), den Build mit den
+    und CI ein Ort; Vergleichsbasis im Gate: Option 8), den Build mit den
     Schaltern der CI (`cloud_build.sh`, ebenso ein Ort), die Commit-Kennung in der Baugruppe (`check_build_commit.sh`,
     ebenso), die Ablage der Einstellungen (`settingscheck`), die gelernten Tabellen (`revision_harness`), `latest.zip`
     und den Generator, wenn der Push ihn ändert. Die Selbsttests der Compilerschalter (Option 5) laufen nur in der CI.
@@ -1491,6 +1491,10 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
     importiert, gegenüber der Vergleichsbasis ändert. Die Vergleichsbasis ist bei jedem der vier Auslöser von
     `build.yaml` die Merge-Basis mit `main`, weil keiner einen Vorstand liefert (`github.event.before` trägt nur ein
     Push in einen offenen PR, `synchronize`; Nutzlastschemata von octokit/webhooks, gelesen 16.12.2026, Werkzeugquelle).
+    *Im Gate* (A1878) ist die Vergleichsbasis der Stand, den der Remote-Branch vor dem Push hält; Git nennt ihn dem Hook. Bei
+    einem neuen Branch ist es die Merge-Basis mit `main`, und ist auch die unbekannt, laufen alle. `HEAD` ist nie die Basis: Der
+    Arbeitsbaum des Gates ist sauber, also gleich `HEAD`, und kein geändertes Modell liefe je. Das traf jeden Push aus einem
+    losgelösten Arbeitsbaum und jeden ersten Push eines Branch.
     Code ist der Syntaxbaum von Python ohne Kommentare und ohne Docstrings; jede andere Zeichenkette zählt. Schützt sein
     CI-Kontingent; ohne die Auswahl kostet jede reine Kommentar- oder Docstring-Änderung an Modellen bis zu 7 Minuten je
     Lauf.

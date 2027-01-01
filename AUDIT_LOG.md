@@ -47538,6 +47538,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Quellen:* 53 gemessen, neu ausgewertet Knightmore/Henchman (6472d8180) und t3knical/DalamudPlugins (877216e70), beide ohne Nutzen für eine Kampfregel; Landelor/XelsCombatAI nicht erreichbar. Upstream: 0 ausstehende Commits.
 - *Prüfgrad:* statisch, Modelle, Compile, unabhängige Leser (LLM); im Spiel nicht beobachtet.
 
+### A1878 · Pre-Push-Gate: Aus einem losgelösten Arbeitsbaum lief kein geändertes Modell (01.01.2027)
+
+- *Anlass:* Befund B22 der hochgeladenen Datei `0c2b289f-RSR-Testing.md` (Bericht eines anderen LLM, Prüfstand dddc4e1a9); hier am Artefakt geprüft.
+- *Defekt:* `run_ci_checks.py` verglich die Modelle ohne Remote-Stand des Branch mit `HEAD`. Der Arbeitsbaum ist im Gate sauber, also gleich `HEAD`: Kein Modell galt als geändert. Der Bericht nennt den ersten Push eines Branch; hier traf es jeden Push dieser Etappe, weil ich aus einem losgelösten Arbeitsbaum pushe („models unchanged, not run“ in jedem gesichteten Push-Protokoll).
+- *Folge:* Elf seit `main` geänderte Modelle liefen im Gate nie. Nachgeholt am 01.01.2027: 11 von 11 ohne Fehler. Ein Fehler im Modell hätte einen Wert im Kampf getragen, ohne dass eine Prüfung ihn meldet.
+- *Behoben:* Das Gate gibt den Stand des Remote-Branch weiter, den Git dem Hook nennt (`--base`); ohne ihn gilt der Upstream des Branch, dann die Merge-Basis mit `main`, sonst laufen alle.
+- *Optionen:* (0) lassen; (A) nur die Merge-Basis mit `main` – verworfen, jeder Push eines langen Branch ließe alle bisher geänderten Modelle erneut laufen; (B) gewählt; (C) aus dem Arbeits-Branch statt losgelöst pushen – beseitigt den ersten Push eines Branch nicht.
+- *SWOT:* Stärke – der wirkliche Unterschied des Pushs. Schwäche – ein Push mit geändertem Modell dauert länger. Chance – gilt für jede Art zu pushen. Bedrohung – liegt der Remote-Stand lokal nicht vor, gilt jedes Modell als neu und läuft: die sichere Seite.
+- *Falsifikation:* (1) kein Defekt – gemessen: gegen `HEAD` 0 Modelle, gegen die Merge-Basis 11. (2) Option falsch – der Selbsttest hält alle vier Lagen. (3) nichts ändert sich – bei einem Push ohne Modelländerung, gewollt.
+- *Prüfgrad:* Selbsttest beider Skripte, gemessen am eigenen Branch.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
