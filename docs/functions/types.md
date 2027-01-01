@@ -715,7 +715,7 @@
 | Wrath\_IPCSubscriber.SetResult | Lists WrathCombo's answers to a request to change a setting; only Okay and OkayWorking mean success. | [Integrations.IPC](Integrations.IPC.md#wrath_ipcsubscribersetresult) |
 | SettingOverride | How an IPC caller wants a boolean setting handled while the operating mode it requested is active. | [Engine.Data](Engine.Data.md#settingoverride) |
 | SGE\_DefaultPVP | Rotation "Default PVP", a SageRotation. | [Rotations.Healer.Sage](Rotations.Healer.Sage.md#sge_defaultpvp) |
-| SGE\_Reborn | Rotation "Reborn", a SageRotation. | [Rotations.Healer.Sage](Rotations.Healer.Sage.md#sge_reborn) |
+| SGE\_Reborn | Rotation "Reborn", a SageRotation. | [Rotations.Healer.Sage.SGE_Reborn](Rotations.Healer.Sage.SGE_Reborn.md#sge_reborn) |
 | BeastmasterRotation.ShopLoad | What step 3 weighs the gear against, in shares of the player's maximum HP without gear: the damage of a mean and of the heaviest fight by how it meets his … | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationshopload) |
 | Sighting | What the landings of one learned enemy action showed about the property it was learned for, kept beside a learned list that only rises (concept 13, "Stufe 4" … | [Configuration](Configuration.md#sighting) |
 | SightingRules | When a learned enemy action is refuted (concept 13, rule 6, "Pyretisch-Wirken", and "Stufe 7"): only after it landed without its property at least twice since … | [Configuration](Configuration.md#sightingrules) |

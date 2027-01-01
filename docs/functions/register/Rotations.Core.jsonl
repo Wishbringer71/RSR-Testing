@@ -34,6 +34,7 @@
 {"k":"CustomRotation.AreaFetches(IBattleChara)","c":"371404a8c446","t":"98fdb340ffa0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AreaForEscapingEnemy(IAction?, out IAction?)","c":"0b86b500d162","t":"5db4f84cc1ba","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AreaHealBeatsSingle(IBaseAction?, IBaseAction?, out float, out float)","c":"4b8975421b72","t":"8237e773e311","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"CustomRotation.AreaHitExpectedWithin(float)","c":"33f71a067d7c","t":"2ea996025cc2","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"CustomRotation.AreaHitOnMe","c":"cdaea63ad136","t":"734e2c1225af","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AreaReachesNewMob(IBattleChara, float)","c":"ab52a81c88ee","t":"21c0529876be","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CustomRotation.AreaWorthOver(IBaseAction, IBaseAction)","c":"7b5a776d0aea","t":"b550ab5a41b1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
@@ -129,13 +130,14 @@
 {"k":"CustomRotation.DynamicFallback()","c":"a79ebf023d74","t":"95ea224ef26f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EarlyDotBeatsInstant(IBaseAction, IBaseAction, IBaseAction, IBattleChara?)","c":"393823a3087c","t":"bad8843d16d9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EarlyDotGains(IBaseAction, IBattleChara?, out float)","c":"cce0ed505981","t":"d61e11bbfcb1","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"CustomRotation.EffectDurationOfAction(uint)","c":"1526c70d016e","t":"8545f10abb4e","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"CustomRotation.EffectDurationOfAction(uint)","c":"521b3fd8263c","t":"8545f10abb4e","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"CustomRotation.EffectGoneFromPlayer(IBaseAction)","c":"2970dc1dbedc","t":"141fe30704c2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EffectRangeOf(uint)","c":"7e6418491d20","t":"07fe2708c130","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.EmergencyAbility(IAction, out IAction?)","c":"18337ad900ee","t":"d67e53edb267","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EmergencyGCD(IAction?, out IAction?)","c":"68b2e4b7bae2","t":"5a780d59e6da","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EmergencyHealAheadOfGcd(IAction, out IAction?)","c":"79cebf6132b8","t":"e2ceb723fd0f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EmergencyHealOverCast()","c":"3da892b864be","t":"117b9e9b32f0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.EnemiesAttacking(IBattleChara)","c":"c37fa031b2a2","t":"3255ecb5fee5","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"CustomRotation.EnemyDebuffHeldInPull(IBaseAction)","c":"18d82543acec","t":"59f170387479","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EnoughWeaveTime","c":"9d29ecfd1724","t":"3aa85add38e0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.EventidePaysForHisHp(IBaseAction)","c":"53d6da303be2","t":"b35ac65070a2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
@@ -410,6 +412,7 @@
 {"k":"CustomRotation.OwnHealGcdGoes()","c":"9d9cebd06cc7","t":"6cf9c9ec1a60","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PackSlowed()","c":"a22e21848c60","t":"898701b113f7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PartyBuffDuration","c":"9eb9c58512cb","t":"40253ad8475f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.PartyBuffEndsWithinGcd(uint)","c":"d49bec2f18a3","t":"c38ef87f51ef","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"CustomRotation.PartyComposition","c":"42b052fa91c9","t":"8f913e38e928","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PartyMembers","c":"341839a4e569","t":"241605351de9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PartyMembersAverHP","c":"74dc1747c58f","t":"5cd05d03c5c3","x":"Returns the average HP share (0 to 1) of the living party members; a member an area heal brings nothing counts as full. 0 when there is none.","why":"The value is a share, not HP, and members an area heal does not help count as full, RotationSolver/Engine/State/DataCenter.Combat.cs:107-217","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}

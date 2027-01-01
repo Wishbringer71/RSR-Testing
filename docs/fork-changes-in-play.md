@@ -197,7 +197,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **Scholar: Recitation is not wasted.** For a tank it asks for the same danger as the Excogitation
   that follows it (`Excogitation as a heal only as the last resort`). If its reason goes away before
   its heal comes, it goes in its last moment into an Excogitation on the tank, or with Excogitation on
-  cooldown into an Adloquium barrier on him.
+  cooldown into an Adloquium barrier on him. Under Seraphism it does not go before Manifestation or Accession, which it
+  does not make critical.
 - **A heal is broken off only when others healed its target** — `Stop GCD heals once the target is above the threshold
   (Experimental)`, **off by default**. A single-target cast stops when its target needed the heal as
   the cast began and would no longer need it because of what others healed: another healer, an NPC, the target's own
@@ -385,6 +386,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **An HP potion no longer goes before every tankbuster.** With "Use HP potions" on, a tank drank before any
   tankbuster once enough HP was missing, and blocked his next tincture. A measured tankbuster now calls for one only
   if it would leave him about to fall.
+- **Sage: Kerachole for the third stack of Addersgall** where at least two members are hurt or a pack attacks the tank and no area
+  hit is expected within its 30 seconds; otherwise Druochole.
 - **The Sage no longer sits on three stacks of Addersgall.** At three stacks the timer of the next one stands still, so waiting there
   loses stacks for good. In a fight Druochole now goes out as soon as three stand: on the most hurt member, or on yourself while
   you are short of MP. Before an announced area attack it waits until the hit has landed.
@@ -2044,8 +2047,8 @@ off.
 - **Scholar: Energy Drain** starts one GCD per remaining stack before Aetherflow or Dissipation instead of always two.
 - **White Mage: Afflatus Misery at the end of a target.** In high-end duties it does not wait for a buff window that
   will not come before the target dies.
-- **Scholar: Baneful Impaction** waits on a boss for your party's raid buffs, at the latest until Chain Stratagem runs
-  out. A damage over time keeps the buffs it was applied under.
+- **Scholar: Baneful Impaction** waits on a boss for your party's raid buffs, at the latest until the first of them or
+  Chain Stratagem runs out. A damage over time keeps the buffs it was applied under.
 - **Sage: Toxikon where it deals more.** It goes in place of Dyskrasia or Dosis on every pack of two or more, not only
   while moving, so the Addersting your barriers earned does not go to waste. On a single target it goes with a full
   gauge while your own barrier stands.
@@ -2222,7 +2225,9 @@ off.
   hard cast is allowed and you stand still, and then gives the last charge too. Before, a charge went with every death,
   mostly into the next attack.
 - **Scholar: Energy Drain empties the gauge for Dissipation only when Dissipation goes.** While Dissipation waited for Chain
-  Stratagem, every Aetherflow stack went into Energy Drain at once and none was left to heal with.
+  Stratagem, every Aetherflow stack went into Energy Drain at once and none was left to heal with. Under Chain Stratagem
+  Dissipation waits while an area hit is expected within its 30 seconds or someone needs healing, because it sends the
+  fairy away.
 - **Sage: in a pack the last Phlegma charge goes too.** Dyskrasia is instant, so nothing has to be kept for moving: 1,380
   against 510 potency on three enemies.
 - **Monk: five chakras go into Enlightenment or Howling Fist where that deals more**, by the tooltips: from three and five

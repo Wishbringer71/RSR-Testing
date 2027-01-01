@@ -183,21 +183,24 @@
 {"k":"SGE_Reborn.DosisWhileCastBlocked()","c":"bec5cfb794c7","t":"d5c19508fbcc","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SGE_Reborn.EmergencyAbility(IAction, out IAction?)","c":"7d114c97df1c","s":"2026-12-31T20:24Z"}
 {"k":"SGE_Reborn.EukrasianDosisAtLevel","c":"b5fcf6fec6f1","t":"cbfc2bf43378","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"SGE_Reborn.GeneralAbility(IAction, out IAction?)","c":"67bde506e4e9","s":"2026-12-31T20:24Z"}
+{"k":"SGE_Reborn.GeneralAbility(IAction, out IAction?)","c":"50ed7e753de5","s":"2027-01-01T03:04Z"}
 {"k":"SGE_Reborn.GeneralGCD(out IAction?)","c":"2d7469536d5a","s":"2026-12-31T20:24Z"}
 {"k":"SGE_Reborn.HealAreaAbility(IAction, out IAction?)","c":"70f9540068ca","s":"2026-12-31T20:24Z"}
 {"k":"SGE_Reborn.HealAreaGCD(out IAction?)","c":"c1665f6cdc39","s":"2026-12-31T20:24Z"}
 {"k":"SGE_Reborn.HealSingleAbility(IAction, out IAction?)","c":"1d9901fc5e37","s":"2026-12-31T20:24Z"}
 {"k":"SGE_Reborn.HealSingleGCD(out IAction?)","c":"d2c380b99048","s":"2026-12-31T20:24Z"}
+{"k":"SGE_Reborn.KeracholeForFullGauge(out IAction?)","c":"0ff5d0e13f3a","t":"a16bf4bf1a66","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"SGE_Reborn.KrasisAhead(IBaseAction, ref IAction?)","c":"33bbb84716ff","t":"93aad3fa71a9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SGE_Reborn.OnFrameUpdate()","c":"aab9f127475d","x":"Decides each frame which spell the next Eukrasia is for. Keeps the countdown's choice until it is used up or the countdown was cancelled, and drops Eukrasia when it stands in combat for 2 seconds with no GCD coming.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SGE_Reborn.OpenerStrategy","c":"73ccdd479011","s":"2026-12-31T18:00Z"}
 {"k":"SGE_Reborn.OwnBarriers()","c":"a816ea7de596","t":"cc01b906a67d","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SGE_Reborn.PackOnTankInReach()","c":"6372e2e62668","t":"62479d0c7851","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"SGE_Reborn.PauseBarrierDue(out TargetType)","c":"275e3c80c9ab","t":"5202cb105b44","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SGE_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"b8e4fe53dca9","s":"2026-12-31T20:24Z"}
 {"k":"SGE_Reborn.PullBarrierDue()","c":"2a35947eae0b","t":"20af84a8a534","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SGE_Reborn.RaiseGCD(out IAction?)","c":"32dbafe77b77","s":"2026-12-31T20:24Z"}
 {"k":"SGE_Reborn.SetEukrasia(IBaseAction)","c":"5cc85501f7a8","t":"31af9bbd7179","x":"Sets the Eukrasian action planned next and clears the mark for a Dosis renewed while no cast can start. Does nothing when the action is null or while the last GCD used was the action planned so far.","why":"There is no check whether the new action differs from the planned one; it is always assigned, and _eukrasiaDotWhileCastBlocked is reset; SGE_Reborn.cs:557-563","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SGE_Reborn.SeveralHurtInReach()","c":"3a4e9e8ca2ec","t":"6bc3d6bba096","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"SGE_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SGE_Reborn.TargetsHit(IBaseAction)","c":"5114e8fdbded","t":"db5201aeb9b4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SGE_Reborn.ToxikonOver(IBaseAction, ref IAction?)","c":"7c88880089cf","t":"7a1412d41139","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}

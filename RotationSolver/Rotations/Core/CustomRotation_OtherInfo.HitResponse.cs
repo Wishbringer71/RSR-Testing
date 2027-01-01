@@ -21,6 +21,51 @@ public partial class CustomRotation
 	public static int HitSeriesHitsLeft => HitSeries.TriggersLeft();
 
 	/// <summary>
+	/// Whether the party is to take an area hit within <paramref name="seconds"/>: one is announced, a learned series still
+	/// hits, or BossModReborn predicts a raidwide. Without its module only what is already on screen is known. Detection
+	/// only; the consumer decides what it keeps for the hit.
+	/// </summary>
+	/// <param name="seconds">How far ahead a prediction counts.</param>
+	private protected static bool AreaHitExpectedWithin(float seconds)
+		=> DataCenter.AreaHitAnnounced || HitSeriesHitsLeft > 0 || BMRRaidwideWithin(seconds);
+
+	/// <summary>How many enemies within the player's job range attack this member.</summary>
+	/// <param name="member">The member.</param>
+	private protected static int EnemiesAttacking(IBattleChara member)
+	{
+		var striking = 0;
+		foreach (var hostile in DataCenter.AllHostileTargets)
+		{
+			if (hostile != null && hostile.TargetObjectId == member.GameObjectId && hostile.DistanceToPlayer() <= DataCenter.JobRange)
+			{
+				striking++;
+			}
+		}
+
+		return striking;
+	}
+
+	/// <summary>
+	/// Whether one of the party's burst buffs on the player or debuffs on the target (<see cref="Buffs"/>) runs now and is
+	/// gone by the end of <paramref name="gcdCount"/> further GCDs. What does not run does not count.
+	/// </summary>
+	/// <param name="gcdCount">The GCDs after the running one.</param>
+	private protected static bool PartyBuffEndsWithinGcd(uint gcdCount)
+	{
+		StatusList();
+		foreach (var buff in Buffs)
+		{
+			var bearer = buff.Type == StatusType.Buff ? Player : HostileTarget;
+			if (bearer != null && bearer.HasStatus(false, buff.Ids) && bearer.WillStatusEndGCD(gcdCount, 0, false, buff.Ids))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// Whether a tool limited to multihit party stacks may go now: a multihit stack marker, or - each under its own switch -
 	/// a learned series still hitting (<see cref="HitSeriesHitsLeft"/>) whose damage still to come would take the party
 	/// under the area ability threshold (concept 08, "Die Menge der Serie", under its own setting), or an announced area hit that reaches the
@@ -167,7 +212,7 @@ public partial class CustomRotation
 	/// Returns how many seconds an action's defensive effect lasts, by the action itself or else by its trait; 0 when
 	/// neither is known.
 	/// </summary>
-	private static float EffectDurationOfAction(uint actionId)
+	private protected static float EffectDurationOfAction(uint actionId)
 	{
 		var seconds = DefensiveValues.DurationOf(actionId);
 		return seconds > 0f

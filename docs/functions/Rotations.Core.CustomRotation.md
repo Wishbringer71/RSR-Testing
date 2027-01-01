@@ -48,6 +48,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | AreaFetches(IBattleChara) | Whether AreaForEscapingEnemy takes this enemy in the same GCD, so the ranged attack on it waits: the area combo raises enmity as much and hits everybody around (concept 02, A1620). | 1× bestätigt |
 | AreaForEscapingEnemy(IAction?, out IAction?) | Concept 02, "Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten" (A1426): a tank's area combo in place of chosen, where that misses an enemy about to leave him and the combo reaches it. | 1× bestätigt |
 | AreaHealBeatsSingle(IBaseAction?, IBaseAction?, out float, out float) | Returns whether the area heal restores more in total than the single heal, counted without overhealing, while it also reaches the single heal's target and lifts them out of need. | beschrieben |
+| AreaHitExpectedWithin(float) | Whether the party is to take an area hit within seconds: one is announced, a learned series still hits, or BossModReborn predicts a raidwide. | beschrieben |
 | AreaHitOnMe | Whether the area hit behind the area-defence flag reaches the player himself. The flag asks whether the party is hit, for party mitigations; an action that protects only the player asks this as well (concept 13). | 1× bestätigt |
 | AreaReachesNewMob(IBattleChara, float) | True when an area action of radius around center would reach another enemy, not fighting yet, that must be spared: while "Don't pull new enemies with AoE" or its deep dungeon counterpart is on, or, outside deep dungeons and PvP, because … | beschrieben |
 | AreaWorthOver(IBaseAction, IBaseAction) | Whether area, after its CanUse chose where it lands, deals at least the potency of single on one target over the enemies it reaches, by the tooltips of the running patch (their first stated potency, a stated falloff applied). | 1× bestätigt |
@@ -148,6 +149,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | EmergencyGCD(IAction?, out IAction?) | Attempts to use the Emergency GCD action. True if the action can be used; otherwise, false. | 1× bestätigt |
 | EmergencyHealAheadOfGcd(IAction, out IAction?) | A heal ability ahead of a due GCD for a party member in the critical class (concept 07, "Die Notfallheilung zwischen zwei Zaubern"). | 1× bestätigt |
 | EmergencyHealOverCast() | The emergency heal ability the running attack spell is broken off for, or null: reported in this update, with a charge, and reaching the member on whom the hit is due. | 1× bestätigt |
+| EnemiesAttacking(IBattleChara) | How many enemies within the player's job range attack this member. | beschrieben |
 | EnemyDebuffHeldInPull(IBaseAction) | The same hold for a debuff that lowers what the enemies deal, Reprisal. Asked in CanUse, not where a rotation presses it, so that every rotation follows it. | 1× bestätigt |
 | EnoughWeaveTime | Checks if there is enough remaining time in the current GCD to execute an off-global action without clipping. | 1× bestätigt |
 | EventidePaysForHisHp(IBaseAction) | Eventide's potency rises with the player's HP and takes all but one of them: both grow alike with his health, so at any health it pays as an attack where the rise over the enemies it strikes covers his maximum HP. | 1× bestätigt |
@@ -413,6 +415,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | OwnHealGcdGoes() | Whether the heal path of this GCD would cast a heal, asked of the rotation and the duty's phantom job under the same conditions as the path itself. | 1× bestätigt |
 | PackSlowed() | Whether the pack in reach is slowed - at least two enemies and at least half of them. | 1× bestätigt |
 | PartyBuffDuration | Gets the duration (remaining time in seconds) of the status effect (buff or debuff) that will expire last among all active ones. | 1× bestätigt |
+| PartyBuffEndsWithinGcd(uint) | Whether one of the party's burst buffs on the player or debuffs on the target ( Buffs) runs now and is gone by the end of gcdCount further GCDs. What does not run does not count. | beschrieben |
 | PartyComposition | Gets the party's class/job composition as a read-only list. | 1× bestätigt |
 | PartyMembers | Party member. | 1× bestätigt |
 | PartyMembersAverHP | Returns the average HP share (0 to 1) of the living party members; a member an area heal brings nothing counts as full. 0 when there is none. | beschrieben |

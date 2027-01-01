@@ -49,7 +49,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Integrations.IPC](Integrations.IPC.md) | Austausch mit anderen Plugins, vor allem BossMod und vnavmesh, und RSRs eigene Schnittstelle. | 83 | 2 | 6 | 51 | 0 | 24 |
 | [Plugin](Plugin.md) | Einstieg des Plugins: Laden und Entladen, Fenster, Zeichnen, Meldungen. | 29 | 1 | 1 | 20 | 0 | 7 |
 | [Rotations.Core](Rotations.Core.md) | Die Basisklasse aller Rotationen: Reihenfolge der Entscheidungen je GCD und Fähigkeit, gemeinsame Aktionen, Gegenstände. | 33 | 3 | 14 | 14 | 0 | 2 |
-| [Rotations.Core.CustomRotation](Rotations.Core.CustomRotation.md) | Typ aus Rotations.Core | 586 | 11 | 340 | 137 | 0 | 98 |
+| [Rotations.Core.CustomRotation](Rotations.Core.CustomRotation.md) | Typ aus Rotations.Core | 589 | 11 | 340 | 140 | 0 | 98 |
 | [Rotations.Core.ICustomRotation](Rotations.Core.ICustomRotation.md) | Typ aus Rotations.Core | 42 | 0 | 16 | 26 | 0 | 0 |
 | [Rotations.Duties](Rotations.Duties.md) | Zusatzaktionen besonderer Inhalte (etwa Bozja, Tiefe Gewölbe, Kreszentia) und ihre Voreinstellung. | 53 | 0 | 6 | 14 | 23 | 10 |
 | [Rotations.Duties.DutyRotation](Rotations.Duties.DutyRotation.md) | Typ aus Rotations.Duties | 325 | 7 | 77 | 67 | 0 | 174 |
@@ -57,10 +57,11 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Healer.Astrologian](Rotations.Healer.Astrologian.md) | Basisklasse des Jobs Astrologian mit seinen Aktionen und die Rotationen für ihn. | 38 | 0 | 2 | 3 | 20 | 13 |
 | [Rotations.Healer.Astrologian.AstrologianRotation](Rotations.Healer.Astrologian.AstrologianRotation.md) | Typ aus Rotations.Healer.Astrologian | 95 | 1 | 14 | 3 | 0 | 77 |
 | [Rotations.Healer.Astrologian.BeirutaAST](Rotations.Healer.Astrologian.BeirutaAST.md) | Typ aus Rotations.Healer.Astrologian | 135 | 0 | 0 | 61 | 9 | 65 |
-| [Rotations.Healer.Sage](Rotations.Healer.Sage.md) | Basisklasse des Jobs Sage mit seinen Aktionen und die Rotationen für ihn. | 54 | 0 | 6 | 17 | 17 | 14 |
+| [Rotations.Healer.Sage](Rotations.Healer.Sage.md) | Basisklasse des Jobs Sage mit seinen Aktionen und die Rotationen für ihn. | 15 | 0 | 0 | 0 | 5 | 10 |
 | [Rotations.Healer.Sage.BeirutaSGE](Rotations.Healer.Sage.BeirutaSGE.md) | Typ aus Rotations.Healer.Sage | 149 | 0 | 1 | 71 | 7 | 70 |
 | [Rotations.Healer.Sage.SageRotation](Rotations.Healer.Sage.SageRotation.md) | Typ aus Rotations.Healer.Sage | 69 | 0 | 9 | 7 | 0 | 53 |
-| [Rotations.Healer.Scholar](Rotations.Healer.Scholar.md) | Basisklasse des Jobs Scholar mit seinen Aktionen und die Rotationen für ihn. | 49 | 1 | 12 | 7 | 19 | 10 |
+| [Rotations.Healer.Sage.SGE_Reborn](Rotations.Healer.Sage.SGE_Reborn.md) | Typ aus Rotations.Healer.Sage | 42 | 0 | 6 | 20 | 12 | 4 |
+| [Rotations.Healer.Scholar](Rotations.Healer.Scholar.md) | Basisklasse des Jobs Scholar mit seinen Aktionen und die Rotationen für ihn. | 50 | 1 | 9 | 11 | 19 | 10 |
 | [Rotations.Healer.Scholar.BeirutaSCH](Rotations.Healer.Scholar.BeirutaSCH.md) | Typ aus Rotations.Healer.Scholar | 153 | 0 | 3 | 62 | 7 | 81 |
 | [Rotations.Healer.Scholar.ScholarRotation](Rotations.Healer.Scholar.ScholarRotation.md) | Typ aus Rotations.Healer.Scholar | 75 | 0 | 6 | 7 | 0 | 62 |
 | [Rotations.Healer.WhiteMage](Rotations.Healer.WhiteMage.md) | Basisklasse des Jobs White Mage mit seinen Aktionen und die Rotationen für ihn. | 51 | 2 | 11 | 5 | 19 | 14 |
@@ -109,7 +110,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Ranged.Machinist](Rotations.Ranged.Machinist.md) | Basisklasse des Jobs Machinist mit seinen Aktionen und die Rotationen für ihn. | 28 | 0 | 5 | 13 | 8 | 2 |
 | [Rotations.Ranged.Machinist.ChurinMCH](Rotations.Ranged.Machinist.ChurinMCH.md) | Typ aus Rotations.Ranged.Machinist | 48 | 0 | 1 | 31 | 3 | 13 |
 | [Rotations.Ranged.Machinist.MachinistRotation](Rotations.Ranged.Machinist.MachinistRotation.md) | Typ aus Rotations.Ranged.Machinist | 74 | 0 | 9 | 5 | 0 | 60 |
-| [Rotations.Tank.DarkKnight](Rotations.Tank.DarkKnight.md) | Basisklasse des Jobs Dark Knight mit seinen Aktionen und die Rotationen für ihn. | 86 | 0 | 23 | 29 | 12 | 22 |
+| [Rotations.Tank.DarkKnight](Rotations.Tank.DarkKnight.md) | Basisklasse des Jobs Dark Knight mit seinen Aktionen und die Rotationen für ihn. | 85 | 0 | 22 | 29 | 12 | 22 |
 | [Rotations.Tank.DarkKnight.DarkKnightRotation](Rotations.Tank.DarkKnight.DarkKnightRotation.md) | Typ aus Rotations.Tank.DarkKnight | 81 | 1 | 3 | 7 | 1 | 69 |
 | [Rotations.Tank.Gunbreaker](Rotations.Tank.Gunbreaker.md) | Basisklasse des Jobs Gunbreaker mit seinen Aktionen und die Rotationen für ihn. | 28 | 0 | 6 | 4 | 11 | 7 |
 | [Rotations.Tank.Gunbreaker.GunbreakerRotation](Rotations.Tank.Gunbreaker.GunbreakerRotation.md) | Typ aus Rotations.Tank.Gunbreaker | 99 | 0 | 19 | 5 | 1 | 74 |
@@ -128,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 50 | 177 | 0 | 21 |
-| Zusammen | | 11269 | 199 | 3203 | 3829 | 412 | 3626 |
+| Zusammen | | 11275 | 199 | 3199 | 3839 | 412 | 3626 |

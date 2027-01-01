@@ -499,7 +499,7 @@ public sealed partial class SGE_Reborn : SageRotation
 		// them liberally even if not necessarily needed". Kept while nobody is hurt and the MP is full, and until an
 		// announced area hit has landed (concept 01, "Druochole bei drei Stapeln Addersgall").
 		if (InCombat && Addersgall >= 3 && !HealForResourceWaitsForAreaHit(false)
-			&& (DruocholePvE.CanUse(out act)
+			&& (KeracholeForFullGauge(out act) || DruocholePvE.CanUse(out act)
 				|| (Player is { } sage && sage.CurrentMp < sage.MaxMp && DruocholePvE.CanUse(out act, targetOverride: TargetType.Self))))
 		{
 			return true;

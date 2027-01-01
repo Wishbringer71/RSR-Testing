@@ -702,7 +702,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 		// Recitation about to run out, Excogitation on cooldown (EmergencyAbility): a critical Adloquium on the tank,
 		// whose barrier the next hits on him use up (A314).
-		if (HasRecitation && !WaitsFor(ExcogitationPvE)
+		if (HasRecitation && !ManifestationReady && !WaitsFor(ExcogitationPvE)
 			&& IsLastChanceBeforeStatusEnds(AdloquiumPvE, StatusID.Recitation)
 			&& AdloquiumPvE.CanUse(out act, targetOverride: TargetType.Tank))
 		{
@@ -936,8 +936,15 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return true;
 		}
 
+		// Under Seraphism Adloquium and Concitation are Manifestation and Accession: Recitation makes neither critical and is
+		// not spent by them (measured, A1738), so it would run out for nothing.
+		if (ManifestationReady)
+		{
+			return false;
+		}
+
 		// Or if we're desperate and hard casting Adlo (or potentially succor)
-		IAction[] recitationActions = ReciteSuccor ? [AccessionPvE, ConcitationPvE, SuccorPvE, AdloquiumPvE, ManifestationPvE] : [AdloquiumPvE, ManifestationPvE];
+		IAction[] recitationActions = ReciteSuccor ? [ConcitationPvE, SuccorPvE, AdloquiumPvE] : [AdloquiumPvE];
 		return nextGCD.IsTheSameTo(true, recitationActions);
 	}
 

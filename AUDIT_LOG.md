@@ -46130,6 +46130,16 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Antithese:* „Die Minderung kommt zu früh und fehlt beim nächsten Treffer.“ Sie kommt höchstens um Halten und Marsch früher und fehlte sonst bei diesem.
 - *Prüfgrad:* Compile, Messung des Abstands aus sechs Abenden; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1738 · Heiler je Job: Dissipation, Baneful Impaction, Recitation unter Seraphism, Kerachole (01.01.2027)
+
+- *Dissipation (Gelehrter):* Unter Chain Stratagem ging es auch, wenn in den 30 s ohne Fee ein Raidwide angekündigt war oder gerade jemand Heilung brauchte. Jetzt wartet es dort, bis die Feenfähigkeiten verbraucht sind (`PartyNeedsFairy`, `AreaHitExpectedWithin`).
+- *Baneful Impaction:* Es wartete auf alle Gruppenbuffs bis zum Ende von Chain Stratagem; lief ein früher Buff eines anderen vorher ab, fiel der DoT ohne ihn. Jetzt fällt es spätestens, bevor der erste laufende endet (`PartyBuffEndsWithinGcd`).
+- *Recitation unter Seraphism:* Die Schildkette vor einem Raidwide ging auch dort. Beim Prüfen fiel derselbe Fehler an zwei weiteren Stellen auf: RSR drückte Recitation auch vor Manifestation und Accession, und in ihrer letzten Gelegenheit gab es dem Tank eine Manifestation. Gemessen in 36 Mitschnitten (43 Dateien, doppelte ausgelassen): Adloquium 101 und Concitation 12 Fälle, alle kritisch, alle mit verbrauchter Recitation; Manifestation ein Fall, nicht kritisch, Recitation blieb. Das deckt sich mit consolegameswiki („Recitation will not apply to Manifestation and Accession.“). Alle drei Stellen berichtigt.
+- *Kerachole bei drei Stapeln Addersgall (Weiser):* statt Druochole, wo zwei Mitglieder im Umkreis verletzt sind oder ein Rudel den Tank angreift und in 30 s kein Flächentreffer bekannt ist (`KeracholeForFullGauge`). *Preis:* Ohne Modul von BossModReborn ist nur bekannt, was schon auf dem Schirm steht; ein Treffer danach kommt ohne Kerachole.
+- *Lilie im Laufen unter Stufe 74 (Weißmagier):* war schon so. Die Regel im Laufen verlangt Misery; eine Lilie geht darunter nur über die Heilflaggen und die Füllheilung, der die frühe Dia weicht.
+- *Doppelung aufgelöst:* Das Zählen der Angreifer eines Mitglieds stand nur beim Dunkelritter und steht jetzt in der Basisklasse (`EnemiesAttacking`).
+- *Prüfgrad:* Compile und die Messung zu Recitation; im Kampf ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

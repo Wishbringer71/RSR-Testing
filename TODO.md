@@ -43,8 +43,6 @@ Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz
 - *Barde:* DoTs im Rudel nach Restleben. *Tanks:* Fläche auf zwei Gegnern nur, wo er den zweiten halten soll. *Schnitter:* Grim Swathe und Guillotine nach
   Potenzvergleich. *Schwarzmagier:* Flächenblitz über den Planer. Konzept 14.
 - *Im Laufen:* letzte Ladung Lightspeed für den Burst (samt Einstellungstext); frühe Dia nach der MP-Waage. Konzept 03.
-- *Heiler je Job:* Dissipation unter Chain Stratagem nur ohne Bedarf an der Fee; Baneful Impaction vor dem Ende des ersten laufenden Buffs; keine kritische Schildkette unter
-  Seraphism; Kerachole statt Druochole bei drei Stapeln, wo die Gruppe Schaden nimmt; Lilie im Laufen unter Stufe 74 nur bei Bedarf. Konzept 01.
 - *Revolverklinge:* Sonic Break ab drei Gegnern hinter Fated Circle, sein Rückfall nur nach der Gegnerzahl; No Mercy im Rudel unter Stufe 100 ohne Gnashing Fang. Konzept 01.
 - *Nahkämpfer:* Perfect Balance mit Boss im Umkreis nur im Fenster (Monk), Leaping Opo mit Kritfaktor in der Solar-Folge; Ninjutsu mit eigener Gegnerzahl, Suiton unter Kassatsu nur ohne
   freie Ladung (Ninja); Harvest Moon ab zwei Gegnern (Schnitter); Fuga nach Kegel statt Kreis (Samurai). Konzept 01.

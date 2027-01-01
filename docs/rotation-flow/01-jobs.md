@@ -198,7 +198,8 @@ Gruppe. The Balance: Lilien „can cover the majority of movement requirements i
 „for when you are truly out of options" (Basic Guide 7.3). Preis: Nach dem Laufen liegt eine Lilie weniger bereit;
 braucht die Gruppe binnen 20 s mehr als die verbliebenen, heilt Cure II statt einer Lilie (1000 MP, im Stand).
 *Unter Stufe 74* gibt keine Lilie eine Blutlilie, und Misery fehlt: Die Lilie bringt dort keinen Schaden und verdrängt rund 85 Potenz der frühen
-Erneuerung (Aero II 50 direkt, 5/30 eines ersparten Füllers). Sie geht deshalb im Laufen nur, wenn jemand Heilung braucht; sonst geht der frühe DoT.
+Erneuerung (Aero II 50 direkt, 5/30 eines ersparten Füllers). Sie geht deshalb im Laufen nur, wenn jemand Heilung braucht (über die Heilflaggen und die Füllheilung, der
+der frühe DoT weicht); sonst geht der frühe DoT.
 *Bleibt nur die frühe Dia*, gilt für sie die MP-Waage aller Heiler (Konzept 03, „C6 · Zaubernde, wenn kein Zauber startbar ist“).
 
 **Afflatus Misery am Ende eines Kampfs (A1298).** In High-End-Inhalten hält die Opener-Option Misery für Buffs oder
@@ -418,8 +419,9 @@ weiteren Stapel, je 20 s einen, also 7 % MP und eine Heilung mit 600 Potenz (Wir
 Heilziel, sonst auf den Weisen – das zweite nur, solange ihm MP fehlen. Ist niemand verletzt und das MP voll, bleiben die drei stehen: Dann brächte der Einsatz
 nichts. Vor einem angekündigten Flächentreffer wartet er bis nach dem Treffer (Konzept 08, „Eine Heilung, die nur gegen Ressourcenüberlauf fällt“).
 *Kerachole statt Druochole:* Jede der vier Addersgall-Aktionen löst die Uhr und gibt 7 % MP. Kerachole gibt jedem in 30 y 500 Potenz über 15 s und 10 % weniger
-Schaden, Druochole einem 600. Es geht deshalb vor, wenn mindestens zwei Mitglieder verletzt sind oder das Rudel am Tank steht – es sei denn, ein Flächentreffer ist in seiner
-Abklingzeit (30 s) angekündigt, vorhergesagt oder nach einer gelernten Serie zu erwarten: Dann bleibt es für ihn, und der Stapel geht in Druochole. *Preis:* Ein unangekündigter
+Schaden, Druochole einem 600. Es geht deshalb vor (`KeracholeForFullGauge`), wenn mindestens zwei Mitglieder in seinem Umkreis verletzt sind (ab Stufe 78, vorher heilt es nicht, und nur
+mit „Use Kerachole as a heal when applicable“) oder mindestens so viele Gegner den Tank angreifen, wie Dyskrasia verlangt – es sei denn, ein Flächentreffer ist in seiner
+Abklingzeit (30 s) angekündigt oder vorhergesagt, oder eine gelernte Serie läuft: Dann bleibt es für ihn, und der Stapel geht in Druochole. *Preis:* Ein unangekündigter
 Treffer in diesen 30 s trifft ohne Kerachole; Holos, Panhaima und die Barrieren bleiben. The Balance (Sage, Skills Overview): „this should be your go-to ability for incoming AoE damage“.
 *Gemessen* (29 Mitschnitte): Der Leistenwert des Weißmagiers, dessen Lilien gleich gebaut sind, zeigt nach dem Einsatz der dritten Lilie in 183 von 183 Fällen eine Uhr bei 0, auch
 nach 236 s Wartezeit; beim Weisen kam in 3083 Einsatzfolgen nach voller Leiste keine früher, als es mit stehender Uhr geht. *Preis:* Im Notfall stehen für höchstens 20 s
@@ -459,7 +461,7 @@ Vor Dissipation leert er die Leiste nur, wenn Dissipation dann auch geht (`Dissi
 und die Feenfähigkeiten sind alle verbraucht, der Boss stirbt, oder Chain Stratagem liegt auf dem Ziel („Use Dissipation during burst phases“, ab Werk an) und die
 Gruppe braucht die Fee nicht. *Was es kostet:* Dissipation schickt die Fee 30 s fort: kein Embrace, kein Whispering Dawn, Fey Blessing, Fey Illumination, kein Seraph und
 kein Seraphism (Job-Guide). Dafür gibt es drei Ladungen, als Energy Drain 300 Potenz, und 20 % mehr Heilung der eigenen Zauber. *Die Gruppe braucht die Fee,* wenn in
-diesen 30 s ein Flächentreffer angekündigt, vorhergesagt oder nach einer gelernten Serie dieses Gegners zu erwarten ist oder jemand unter einer Heilschwelle steht; dann
+diesen 30 s ein Flächentreffer angekündigt oder vorhergesagt ist, eine gelernte Serie läuft (`AreaHitExpectedWithin`) oder jemand unter einer Heilschwelle steht; dann
 wartet Dissipation, bis die Feenfähigkeiten abklingen. The Balance (Scholar, Skills Overview): „Avoid using if it forces you or your cohealer to GCD heal.“ *Ohne diese Bedingung* genügte
 es, dass Dissipation bereit war: Wartete es auf Chain Stratagem, ging bis dahin jede Ladung sofort in Energy Drain (100 Potenz), und Lustrate,
 Indomitability und Excogitation hatten keine. Beide Zweige lesen dieselbe Bedingung. *Preis:* Dissipation wartet unter Chain Stratagem, bis die
@@ -514,7 +516,7 @@ sich wie zuvor.
 bekannte Regel des Spiels, der Wirktext nennt sie nicht]*; Baneful Impaction (140 Potenz je 3 s, 15 s, also 700) wirkte
 am Boss sofort nach Chain Stratagem, meist bevor die Buffs der Gruppe stehen. The Balance und Icy Veins raten zum Einsatz
 unter den Gruppenbuffs (23.12.2026, nur als Suchzusammenfassung gelesen).
-- *Was gilt* (`SCH_Reborn.BanefulImpactionDue`): Am Boss geht es, sobald alle Buffs und Debuffs liegen, die diese Gruppe
+- *Was gilt* (`SCH_Reborn.BanefulImpactionDue`, `PartyBuffEndsWithinGcd`): Am Boss geht es, sobald alle Buffs und Debuffs liegen, die diese Gruppe
   hat (`HasBuffs`); spätestens, bevor der erste laufende von ihnen endet – ein Raidbuff eines anderen oder das eigene Chain Stratagem; sofort,
   wenn das Ziel stirbt, bevor ein später Einsatz ausliefe. Allein oder in einer Gruppe ohne eigene Buffs zählt nur Chain
   Stratagem, und nichts wartet. Das Rudel (mehr als drei Ziele) wartet nicht.
@@ -539,7 +541,9 @@ Adloquium auf den Gelehrten selbst, und Deployment Tactics verbreitet dessen Gal
   rund 620 Potenz je Mitglied und sparte eine Ladung. Rund 450 Potenz Barriere mehr stehen gegen 220 Potenz Heilung mehr, und nur die Barriere rettet vor dem Treffer.
 - *Nicht unter Seraphism:* Dort wird Adloquium zu Manifestation und Concitation zu Accession, und auf beide wirkt Recitation nicht (consolegameswiki, Recitation, 31.12.2026:
   „Recitation will not apply to Manifestation and Accession.“). Die Kette trüge ohne kritische Heilung 648 statt 432 Potenz, brächte dafür einen GCD lang keine Barriere auf die Gruppe;
-  dort geht Accession.
+  dort geht Accession. *Gemessen* (36 Mitschnitte): Adloquium und Concitation verbrauchten Recitation in 113 von 113 Fällen und heilten kritisch; die eine
+  Manifestation darunter heilte nicht kritisch und ließ Recitation stehen. RSR drückt Recitation unter Seraphism deshalb auch nicht vor diesen beiden Zaubern, und in
+  ihrer letzten Gelegenheit geht dort keine Manifestation auf den Tank: Recitation verfiele ohne Wirkung und fehlte 60 s lang Excogitation und Indomitability, für die sie weiter geht.
 - *Vorher:* Deployment Tactics ging nur, wenn zufällig ein Mitglied Catalyze trug, während die Flächenabwehr offen war.
   Die Fähigkeit lag die meiste Zeit ungenutzt bereit; nur im Countdown gab es die Kette.
 - *Zeit:* Die Kette braucht zwei GCDs. In dem GCD, der auf Adloquium folgt, liegt der erste sichere Einschub, weil nach

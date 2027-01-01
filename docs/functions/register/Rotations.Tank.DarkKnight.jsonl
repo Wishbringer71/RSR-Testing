@@ -51,7 +51,7 @@
 {"k":"DRK_Reborn.BarrierBreaksInPull","c":"b9c9335724f7","t":"5aa64164a48e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DRK_Reborn.BarrierPaysInOpener","c":"2a2fb25e9a87","t":"a213fbf1a3e7","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"DRK_Reborn.BarrierThatPaysForItself","c":"21faeef336e5","t":"e5e0c5a33f74","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"DRK_Reborn.BarrierWaitsToBeSpent(bool)","c":"32e7e1b42743","t":"02a708dfcc42","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"DRK_Reborn.BarrierWaitsToBeSpent(bool)","c":"c22ae9b41fff","t":"02a708dfcc42","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"DRK_Reborn.BlackestNightStrategy","c":"25870069ca10","s":"2026-12-31T18:00Z"}
 {"k":"DRK_Reborn.BurstMedicineWindow","c":"124cab0c6a3d","s":"2026-12-31T18:00Z"}
 {"k":"DRK_Reborn.CanHealSingleAbility","c":"d4ec99dcde53","t":"01e35acf8243","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
@@ -76,7 +76,6 @@
 {"k":"DRK_Reborn.MpOverflowsNextGcd","c":"c339354b8f87","t":"6331c0ca10c1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DRK_Reborn.OpenerActionStrategy","c":"a05a66c96edb","s":"2026-12-31T18:00Z"}
 {"k":"DRK_Reborn.OwnLesserMitigationRuns","c":"97124789029d","t":"2348ce4ae7ae","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"DRK_Reborn.PackStrikes(IBattleChara)","c":"3d6460466010","t":"54d25d2db4a0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DRK_Reborn.ReadOpening(float)","c":"fcb8619fb917","t":"524f138b2aca","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DRK_Reborn.ShouldUseArmsLengthOnPull()","c":"e25948f9e2c9","t":"c19122fa929d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DRK_Reborn.StreamWouldBreakBarrier()","c":"b2f968ffcbe8","t":"02e71bb11a80","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}

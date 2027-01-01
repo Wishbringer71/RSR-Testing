@@ -169,7 +169,7 @@
 {"k":"SCH_Reborn","c":"ba360c5b0356","s":"2026-12-31T18:00Z"}
 {"k":"SCH_Reborn.AttackAbility(IAction, out IAction?)","c":"85d581cc00a4","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.BallparkAllows(IBattleChara?, float)","c":"4bfc52e3197d","t":"df071c7cd0a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"SCH_Reborn.BanefulImpactionDue","c":"214962b340ad","t":"f09cb9d48b0d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_Reborn.BanefulImpactionDue","c":"ebd3b16fa386","t":"18c1c42bed27","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"SCH_Reborn.BurstMedicineWindow","c":"55f1bdbdb077","t":"dd3d93bf1bcb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"SCH_Reborn.CanHealAreaSpell","c":"7201c28010ab","s":"2026-12-31T18:00Z"}
 {"k":"SCH_Reborn.CanHealSingleSpell","c":"29d2f8525ff2","s":"2026-12-31T18:00Z"}
@@ -179,22 +179,23 @@
 {"k":"SCH_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"6e8039ad6090","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.DeploymentTacticsUsageStrategy","c":"a19b21c6c773","s":"2026-12-31T18:00Z"}
 {"k":"SCH_Reborn.DisplayRotationStatus()","c":"44e97716d041","s":"2026-12-31T18:00Z"}
-{"k":"SCH_Reborn.DissipationDue","c":"2001e23e9d06","t":"b6c3e904f396","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_Reborn.DissipationDue","c":"890a8877843e","t":"e95b4b4ba9ea","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"SCH_Reborn.EarlyBio(float, out IAction?)","c":"89abca091115","t":"58f3b7e8aa6c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SCH_Reborn.EmergencyAbility(IAction, out IAction?)","c":"038b8b21445a","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.ExcogitationAsLastResort(out IAction?)","c":"e0a8f35cb6cd","t":"4667246e72ea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"SCH_Reborn.GeneralGCD(out IAction?)","c":"8a329d0c64f3","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn.GeneralGCD(out IAction?)","c":"36d7f418e86b","s":"2027-01-01T03:04Z"}
 {"k":"SCH_Reborn.GetAoWBreakevenTargets()","c":"3daeb6e9e68f","x":"Returns the number of nearby enemies from which Art of War is preferred over the damage over time, by level and lowered by DotOffsetMobs; 100 before Art of War is learned.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SCH_Reborn.HealAreaAbility(IAction, out IAction?)","c":"58d5a34b51dd","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.HealAreaGCD(out IAction?)","c":"ef7102fd1224","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.HealSingleAbility(IAction, out IAction?)","c":"d00665f45aef","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.HealSingleGCD(out IAction?)","c":"ea9b96dd5212","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn.PartyNeedsFairy","c":"2c82438b51c4","t":"d1d70e013f5c","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"SCH_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"33f48b767978","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.RaiseGCD(out IAction?)","c":"4de648902386","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.RecitationMakesExcogitationCheaper(IBattleChara?)","c":"0cb97423a248","t":"c1cd9679f8ce","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"SCH_Reborn.ShieldSpreadDue","c":"815aacc4a425","t":"bd719c027741","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SCH_Reborn.ShieldSpreadDue","c":"90c0f634d8c1","t":"8d7e738b5e73","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"SCH_Reborn.ShieldSpreadPending","c":"6e76f8d7b84a","t":"6f8c0f7b0813","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"SCH_Reborn.ShouldUseRecitation(IAction)","c":"606ac5ccadff","t":"821f85787dd4","x":"Returns whether Recitation should go now: Excogitation is ready and a living, unprotected tank is low enough for it or a single-target defence is asked for; Indomitability is ready and the party's average HP is low; or the next GCD is Adloquium, Manifestation or, with the option, a party barrier. False while it recasts.","why":"A ready Excogitation or Indomitability alone is not enough, so it is not used on cooldown: a low tank or defence flag, or a low party average is needed; SCH_Reborn.cs:919-937","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SCH_Reborn.ShouldUseRecitation(IAction)","c":"78e9decaae20","t":"821f85787dd4","x":"Returns whether Recitation should go now: Excogitation is ready and a living, unprotected tank is low enough for it or a single-target defence is asked for; Indomitability is ready and the party's average HP is low; or the next GCD is Adloquium or, with the option, a party barrier - not under Seraphism, whose Manifestation and Accession neither become critical by it nor spend it. False while it recasts.","why":"Seraphism excluded since A1738","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"SCH_Reborn.ShouldUseSacredSoil(out IAction?)","c":"107229118002","x":"Gives Sacred Soil when movement allows it: against a target counted as a boss, with that option on, also while moving; otherwise only after standing still for the set seconds, where 0 means no wait. It does not judge whether healing or mitigation is needed.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"SCH_Reborn.SpeedAbility(IAction, out IAction?)","c":"89bb506cf621","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.SpreadShieldAbility(out IAction?)","c":"a3539bc877e0","t":"ac65315c0dfc","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}

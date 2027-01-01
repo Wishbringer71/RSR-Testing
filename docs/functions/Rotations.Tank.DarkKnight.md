@@ -123,7 +123,6 @@ Rotation "Reborn", a DarkKnightRotation. (abgeleitet)
 | MoveForwardAbility(IAction, out IAction?) | As CustomRotation.MoveForwardAbility: The ability that makes the character move forward. Asks in this order, each under conditions of its own: ShadowstridePvE, base.MoveForwardAbility(). | Auszug |
 | MpOverflowsNextGcd | The most one GCD brings is 1400 MP: 600 from Syphon Strike or Stalwart Soul, 600 from a stack of Blood Weapon, 200 from the natural recovery (measured, 12./13.12.2026; the tooltips state no figure). | 1× bestätigt |
 | OwnLesserMitigationRuns | The Oblation, Dark Mind, Dark Missionary or Reprisal of the player himself: each lowers the stream that has to break the barrier. Another tank's Reprisal does not count; when it goes is not his to say, and the measured stream has it. | 1× bestätigt |
-| PackStrikes(IBattleChara) | Whether as many enemies in the player's reach as make a pull attack the member. | 1× bestätigt |
 | ReadOpening(float) | Once per fight, when the seconds a countdown barrier would have covered are over: what the enemies took from the player, with what barriers took. | 1× bestätigt |
 | ShouldUseArmsLengthOnPull() | Whether Arm's Length is worth spending on the pull rather than kept for a knockback. | 1× bestätigt |
 | StreamWouldBreakBarrier() | The barrier breaks, and grants Dark Arts, only when it absorbs its share of maximum HP within its duration (effect text: 25 % in 7 s). | 1× bestätigt |

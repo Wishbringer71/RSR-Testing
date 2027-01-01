@@ -92,7 +92,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 			if (member.HasStatus(false, StatusHelper.FullAbsorbRewardStatus)
 				&& !member.WillStatusEndGCD(1, 0, false, StatusHelper.FullAbsorbRewardStatus)
-				&& PackStrikes(member))
+				&& EnemiesAttacking(member) >= BlackestNightMinHostiles)
 			{
 				// The critical class counts barriers: under this one a bearer at 5 % reads as safe, and its break leaves him
 				// there without any mitigation. So his health without them ends the hold at the same line.
@@ -102,21 +102,6 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		}
 
 		return false;
-	}
-
-	// Whether as many enemies in the player's reach as make a pull attack the member.
-	private bool PackStrikes(IBattleChara member)
-	{
-		var striking = 0;
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			if (hostile != null && hostile.TargetObjectId == member.GameObjectId && hostile.DistanceToPlayer() <= DataCenter.JobRange)
-			{
-				striking++;
-			}
-		}
-
-		return striking >= BlackestNightMinHostiles;
 	}
 
 	/// <summary>

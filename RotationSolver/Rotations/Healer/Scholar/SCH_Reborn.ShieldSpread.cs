@@ -5,7 +5,8 @@ public sealed partial class SCH_Reborn : ScholarRotation
 	/// <summary>
 	/// Whether a predicted raidwide is just far enough away for Recitation, Adloquium on the scholar and Deployment
 	/// Tactics: the barrier spread is about twice the one of Concitation, but it needs the next two GCDs (concept 01,
-	/// "Kritisches Adloquium vor einem vorhergesagten Raidwide verbreiten", A1298). Later, Concitation covers the hit.
+	/// "Kritisches Adloquium vor einem vorhergesagten Raidwide verbreiten", A1298). Later, Concitation covers the hit. Not
+	/// under Seraphism: Recitation does not reach Manifestation, and Accession shields the whole party at once.
 	/// </summary>
 	private bool ShieldSpreadDue
 	{
@@ -13,7 +14,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 		{
 			var afterNextGcd = BMRRaidwideIn - WeaponRemain;
 			var spreadTakes = WeaponTotal + WeaponTotal;
-			return SpreadBeforeRaidwide && InCombat && !IsMoving
+			return SpreadBeforeRaidwide && InCombat && !IsMoving && !ManifestationReady
 				&& RecitationPvE.EnoughLevel && Presses(AdloquiumPvE) && WaitsFor(DeploymentTacticsPvE)
 				&& (HasRecitation || WaitsFor(RecitationPvE))
 				&& BMRRaidwideWithin(WeaponRemain + spreadTakes + WeaponTotal) && afterNextGcd >= spreadTakes
