@@ -239,7 +239,7 @@ public partial class BaseAction : IBaseAction
 			return ActionTracer.Reject(this, "CastRunsIntoGCD");
 		}
 
-		if (Setting.SpecialType == SpecialActionType.MeleeRangedAttack && IActionHelper.LastActionMovedForward())
+		if (Setting.SpecialType == SpecialActionType.MeleeRangedAttack && DashLanding.CarriedToTarget())
 		{
 			return ActionTracer.Reject(this, "MeleeRangedAfterMove");
 		}

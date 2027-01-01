@@ -128,10 +128,10 @@
  "filler_heal_model": {
   "functions": {
    "CustomRotation.FillerHealDue": "252e1a781084",
-   "CustomRotation.GCD()": "85813218ab9a"
+   "CustomRotation.GCD()": "29de60853226"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code: LINE, the need filter at the downtime line and an area heal for more than two members under it. The rule stands in CustomRotation.GCD beside every other GCD, so the binding also reports changes that do not concern it."
+  "compared": "2027-01-01",
+  "found": "GCD() changed only in the leap on a move-forward command; the order of the filler heal the model mirrors is unchanged"
  },
  "heal_policy_model": {
   "functions": {

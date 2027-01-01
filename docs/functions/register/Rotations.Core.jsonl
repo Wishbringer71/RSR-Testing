@@ -155,7 +155,7 @@
 {"k":"CustomRotation.FindSingleDanger(out string)","c":"a55bd2fc5212","t":"6c0ac4ee435e","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.FinishesComboFirst(IBaseAction, IBaseAction)","c":"618468281fc7","t":"1ec80f0d3fcb","w":"session-1736","s":"2027-01-01T02:44Z","v":[]}
 {"k":"CustomRotation.FullSwingHelps(IBattleChara)","c":"92e64590f68f","t":"31f1d1f424a2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.GCD()","c":"85813218ab9a","x":"Picks the next GCD in fixed order: the player's command, emergency, interrupt, dispel, provoke, move, heal, defence, damage, then a filler heal; raises come before the move or after defence, by RaisePlayerFirst. Returns null when nothing fits or RSR pauses on purpose, such as during a kept channel or a no-casting phase.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"CustomRotation.GCD()","c":"29de60853226","x":"Picks the next GCD in fixed order: the player's command, emergency, interrupt, dispel, provoke, move, heal, defence, damage, then a filler heal; raises come before the move or after defence, by RaisePlayerFirst. Returns null when nothing fits or RSR pauses on purpose, such as during a kept channel or a no-casting phase.","w":"session-1757","s":"2027-01-01T05:24Z","v":[]}
 {"k":"CustomRotation.GCDTime(uint, float)","c":"3d11e86da30e","t":"ae91b93f0d40","x":"Returns the length in seconds of gcdCount GCDs plus offset, by the length of the running GCD; with a count of 0 only the offset.","why":"The text does not say what length it returns or that the offset is added, RotationSolver/Engine/State/DataCenter.JobAndGcd.cs:225","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CustomRotation.GameTakes(IBaseAction, IPlayerCharacter)","c":"cad9dcb1164e","t":"2163c99cd8cd","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.GapCloserAllowed(IBattleChara?, float, ActionID)","c":"9dbee5a43d90","t":"9c93eeb29216","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
@@ -315,7 +315,8 @@
 {"k":"CustomRotation.LastWeaponskillOnTarget","c":"e54eb36ba642","t":"2f68fd83e204","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.LateWeaveWindow","c":"91b8d5110e63","t":"c0292ae95cdf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.LaterWeaveWithin(float)","c":"d9c95c5029e2","t":"5437c87a8f05","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"CustomRotation.LeapDistance(IBaseAction)","c":"6c085ae9884e","t":"0de563345070","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.LeapDistance(IBaseAction)","c":"6c085ae9884e","t":"f29810291dfe","w":"session-1757","s":"2027-01-01T05:22Z","v":[]}
+{"k":"CustomRotation.LeapIsWorthGcd(IBaseAction)","c":"e2abed338ab6","t":"7b0ea5abdb3d","w":"session-1757","s":"2027-01-01T05:22Z","v":[]}
 {"k":"CustomRotation.Leaps(IBaseAction)","c":"e096b0378b08","t":"29415ff11e41","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.LeavesRaiseItsTime(IBaseAction)","c":"b665ece04f7b","t":"faba84a648cb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.LimitBreak1","c":"2e18385189f6","s":"2026-12-31T18:00Z"}

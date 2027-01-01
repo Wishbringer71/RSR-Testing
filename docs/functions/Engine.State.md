@@ -14,7 +14,7 @@ A920 (concept 13, "Flächenanzeige: eine richtige Anzeige je Wirken"): a circle 
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Reaches(IBattleChara) | True when the member's hitbox touches the circle, the line or one of a cross's two bars. A circle that follows a target is measured from where that target stands now. | beschrieben |
+| Reaches(in Spot) | True when the member's hitbox touches the circle, the line or one of a cross's two bars. A circle that follows a target is measured from where that target stands now. | beschrieben |
 
 ## DataCenter.BmrDirection
 
@@ -78,3 +78,13 @@ Holds one target of a heal cast that waits for confirmation: its id, the reporte
 One weighing of an area heal centred on the caster. (1× bestätigt)
 
 [DataCenter.AreaDamage.cs](../../RotationSolver/Engine/State/DataCenter.AreaDamage.cs)
+
+## DataCenter.Spot
+
+A place an area may reach: a member where he stands, or where he would land. (beschrieben)
+
+[DataCenter.Universal.cs](../../RotationSolver/Engine/State/DataCenter.Universal.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Of(IBattleChara) | The place a figure stands on, with its hitbox. | beschrieben |

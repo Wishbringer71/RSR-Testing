@@ -39,10 +39,6 @@
   },
   {
    "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Result.cs",
-   "member": "internal readonly (bool Safe, string Reason, bool Measured) MovementSafety(Vector3 destination, IBattleChara? target = null)"
-  },
-  {
-   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Result.cs",
    "member": "internal static bool StandsAtTarget(IBattleChara target) => target.DistanceToPlayer() <= 0;"
   },
   {
@@ -264,10 +260,6 @@
   {
    "file": "RotationSolver/Engine/Helpers/ActionHelper.cs",
    "member": "internal static float CastSeconds(this Action action) => action.Cast100ms / CastUnitsPerSecond;"
-  },
-  {
-   "file": "RotationSolver/Engine/Helpers/IActionHelper.cs",
-   "member": "internal static bool LastActionMovedForward()"
   },
   {
    "file": "RotationSolver/Engine/Helpers/MaskedCarnivaleHelper.cs",

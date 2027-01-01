@@ -50,7 +50,7 @@
 {"k":"ActionManagerEx.UpdateDelegate","c":"30945297ecfa","x":"Signature of the game's per-frame ActionManager update, for its hook.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionManagerEx.UpdateDetour(ActionManager*)","c":"3fc80b8d6a0e","x":"Runs around the game's per-frame action update: with RemoveCooldownDelay on and an action queued it starts the cooldown delay adjustment before and always stops it after; it also feeds the frame time to the animation lock measurement.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionManagerEx.UseActionLocationDelegate","c":"52888357df34","x":"Signature of the game function every executed action passes through, whether RSR, the game's queue or the player pressed it; returns whether the game accepted the action.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"ActionManagerEx.UseActionLocationDetour(ActionManager*, ActionType, uint, ulong, Vector3*, uint, byte)","c":"9091b102b679","x":"Passes every action to the game with a safe facing while a gaze is due, or returns false without using it when no safe facing exists. When the game sent a request, it shortens recast and animation lock by the cooldown delay adjustment and records the request for the timing and positional measurements.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"ActionManagerEx.UseActionLocationDetour(ActionManager*, ActionType, uint, ulong, Vector3*, uint, byte)","c":"52668c796232","x":"Passes every action to the game with a safe facing while a gaze is due, or returns false without using it when no safe facing exists. When the game sent a request, it shortens recast and animation lock by the cooldown delay adjustment and records the request for the timing and positional measurements and, for a dash forward, where it ends.","w":"session-1757","s":"2027-01-01T05:24Z","v":[]}
 {"k":"ActionManagerHelper","c":"1b36d2a6355f","x":"Reads recast times and elapsed recast in seconds from the game's ActionManager, 0 while it is not available. The default recast is that of Heated Split Shot, which stands for the GCD.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionManagerHelper.GetActionManager()","c":"3b99f14593b0","s":"2026-12-31T18:00Z"}
 {"k":"ActionManagerHelper.GetAdjustedRecastTime(uint)","c":"ca257e3efce5","t":"40349d2c651b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
@@ -586,6 +586,12 @@
 {"k":"CrucibleWindowTrace.ReadGearHeld(AtkValue*, uint, int)","c":"a366acc62659","t":"08dc9456d7dc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleWindowTrace.ReadResultHpPoints(AtkValue*, uint)","c":"97ce9c4e4b2e","t":"8ec430046fc2","w":"reader-04-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CrucibleWindowTrace.ReadResultRanks(AtkValue*, uint)","c":"0d00f98ce094","t":"abaeace11119","w":"reader-04-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"DashLanding","c":"a4992158f487","t":"b94bb0dda50e","w":"session-1757","s":"2027-01-01T05:22Z","v":[]}
+{"k":"DashLanding.CarriedToTarget()","c":"d0ea218455c2","t":"99c79233d928","w":"session-1757","s":"2027-01-01T05:22Z","v":[]}
+{"k":"DashLanding.EndsAtEnemy(uint)","c":"f1596c883576","t":"d5c124c95b09","w":"session-1757","s":"2027-01-01T05:23Z","v":[]}
+{"k":"DashLanding.Find(uint)","c":"3e896d01456e","t":"a24384de4a38","w":"session-1757","s":"2027-01-01T05:23Z","v":[]}
+{"k":"DashLanding.Of(ICharacter, float)","c":"8dd388f90293","t":"011f21b21c15","w":"session-1757","s":"2027-01-01T05:22Z","v":[]}
+{"k":"DashLanding.Pressed(uint)","c":"4d587ae843d3","t":"cb25688a7d90","w":"session-1757","s":"2027-01-01T05:22Z","v":[]}
 {"k":"DeathCounterMove","c":"8b913492ed78","t":"bee77221afbd","w":"session-1728","s":"2027-01-01T01:56Z","v":[]}
 {"k":"DeathCounterMove.Acting","c":"b66c42e17764","t":"60b656a740db","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DeathCounterMove.AreaChanged()","c":"79feb26803b2","t":"811cbcf4c8f1","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -1078,7 +1084,6 @@
 {"k":"IActionHelper.IsNoActionCombo()","c":"06af85c587ac","s":"2026-12-31T18:00Z"}
 {"k":"IActionHelper.IsTheSameTo(IAction, bool, ReadOnlySpan<ActionID>)","c":"09e0ba237d94","t":"8a5cea7fe484","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"IActionHelper.IsTheSameTo(IAction, bool, ReadOnlySpan<IAction>)","c":"19125f5e77d1","t":"4a987067d9fe","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"IActionHelper.LastActionMovedForward()","c":"b3593e4c0eaa","t":"e975aa527b9b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"KillOrder","c":"d12a3c91e2f8","t":"e3c29fb735de","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"KillOrder.Add(IBattleChara, bool, string)","c":"ea5fa5524fec","t":"ee5517a7db68","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"KillOrder.AnyLiving(uint)","c":"72477a47c332","t":"61ab2b71e044","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

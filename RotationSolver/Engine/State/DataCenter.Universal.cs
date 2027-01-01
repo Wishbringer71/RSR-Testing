@@ -783,12 +783,56 @@ internal static partial class DataCenter
 			&& shape.Reach + player.HitboxRadius - HorizontalDistance(player.Position, shape.Centre) > speed * left;
 	}
 
+	/// <summary>A place an area may reach: a member where he stands, or where he would land.</summary>
+	/// <param name="Position">The place.</param>
+	/// <param name="Hitbox">The radius counted in favour of the hit.</param>
+	/// <param name="Id">Whose place it is: an area aimed at him reaches him anywhere.</param>
+	internal readonly record struct Spot(Vector3 Position, float Hitbox, ulong Id)
+	{
+		/// <summary>The place a figure stands on, with its hitbox.</summary>
+		internal static Spot Of(IBattleChara figure) => new(figure.Position, figure.HitboxRadius, figure.GameObjectId);
+	}
+
+	/// <summary>
+	/// The name of an enemy cast running now whose area covers <paramref name="landing"/> and not the place the player stands on;
+	/// null without one. The landing point counts with his hitbox, his own place without it, so standing just outside is not
+	/// taken for being in it already. Left out: an action that only aids enemies, and one aimed at
+	/// <paramref name="leapTarget"/>, the member he would leap to (concept 03, "Sicherheit des Landepunkts", A1757).
+	/// </summary>
+	internal static string? CastCoversOnly(Vector3 landing, IBattleChara? leapTarget)
+	{
+		if (Player.Object is not { } player)
+		{
+			return null;
+		}
+
+		var there = Spot.Of(player) with { Position = landing };
+		var here = Spot.Of(player) with { Hitbox = 0f };
+		var member = leapTarget != null && !leapTarget.IsEnemy() ? leapTarget.GameObjectId : 0;
+		foreach (var h in CastingEnemies)
+		{
+			if (h != null && h.IsValid() && h.IsCasting && (member == 0 || h.CastTargetObjectId != member)
+				&& !OnlyAidsEnemy(h.CastActionId) && TryGetCastAction(h, out var act)
+				&& AreaCastReaches(h, act, there) && !AreaCastReaches(h, act, here))
+			{
+				var name = act.Name.ToString();
+				return name.Length > 0 ? name : "an enemy cast without a name";
+			}
+		}
+
+		return null;
+	}
+
 	/// <summary>
 	/// True when the area cast reaches the member by the shape the game data gives it, his hitbox counted, or when
 	/// another hit of the same attack does: adjacent rows of the same name without a cast time. A single-target action
 	/// reaches only its target, a self-targeted one without an effect range everyone.
 	/// </summary>
 	private static bool AreaCastReaches(IBattleChara h, Action act, IBattleChara member)
+		=> AreaCastReaches(h, act, Spot.Of(member));
+
+	/// <summary>The same question for a place instead of a member where he stands.</summary>
+	private static bool AreaCastReaches(IBattleChara h, Action act, in Spot member)
 	{
 		if (AreaShapeReaches(h, act, member))
 		{
@@ -849,11 +893,11 @@ internal static partial class DataCenter
 	/// and both hitboxes. A targeted single hit reaches only its target; an action without a radius counts as reaching
 	/// everyone, except a charge with a width, which covers the bar to the place it lands.
 	/// </summary>
-	private static bool AreaShapeReaches(IBattleChara h, Action act, IBattleChara member)
+	private static bool AreaShapeReaches(IBattleChara h, Action act, in Spot member)
 	{
 		if ((CastType)act.CastType == CastType.Targeted && act.Range > 0)
 		{
-			return h.CastTargetObjectId == member.GameObjectId;
+			return h.CastTargetObjectId == member.Id;
 		}
 
 		// A766: a cone or a line hits where it points, not whom it names; a circle or ring on a target hits its target.
@@ -861,7 +905,7 @@ internal static partial class DataCenter
 		var directional = (act.CastType is (byte)CastType.StraightLine or LineFromCasterCastType && act.XAxisModifier > 0)
 			|| ((IsConeCastType(act.CastType) || (CastType)act.CastType == CastType.Donut) && degrees > 0f)
 			|| IsCross(act);
-		if ((act.EffectRange == 0 && !IsCharge(act)) || (h.CastTargetObjectId == member.GameObjectId && !directional))
+		if ((act.EffectRange == 0 && !IsCharge(act)) || (h.CastTargetObjectId == member.Id && !directional))
 		{
 			return true;
 		}
@@ -890,7 +934,7 @@ internal static partial class DataCenter
 		// A731: a ring spares who stands wholly inside its inner circle.
 		var centre = act.Range > 0 && !act.CanTargetSelf && aimedAt != null ? aimedAt.Position : h.Position;
 		var distance = HorizontalDistance(member.Position, centre);
-		return distance - member.HitboxRadius <= act.EffectRange && distance + member.HitboxRadius >= inner;
+		return distance - member.Hitbox <= act.EffectRange && distance + member.Hitbox >= inner;
 	}
 
 	// The target a cast names, while it is another valid character than the caster.
@@ -918,25 +962,25 @@ internal static partial class DataCenter
 		/// True when the member's hitbox touches the circle, the line or one of a cross's two bars. A circle that follows a target is measured from
 		/// where that target stands now.
 		/// </summary>
-		internal bool Reaches(IBattleChara member)
+		internal bool Reaches(in Spot member)
 		{
 			if (!Line)
 			{
 				return HorizontalDistance(member.Position, Follows != 0 && Svc.Objects.SearchById(Follows) is { } followed ? followed.Position : Centre)
-					- member.HitboxRadius <= Reach;
+					- member.Hitbox <= Reach;
 			}
 
 			var toMember = member.Position - Centre;
 			toMember.Y = 0;
 			var along = Vector3.Dot(Direction, toMember);
 			var across = Vector3.Cross(Direction, toMember).Length();
-			if (Cross && across <= Reach + member.HitboxRadius && MathF.Abs(along) <= HalfWidth + member.HitboxRadius)
+			if (Cross && across <= Reach + member.Hitbox && MathF.Abs(along) <= HalfWidth + member.Hitbox)
 			{
 				return true;
 			}
 
-			return along >= (Cross ? -Reach : 0f) - member.HitboxRadius && along <= Reach + member.HitboxRadius
-				&& across <= HalfWidth + member.HitboxRadius;
+			return along >= (Cross ? -Reach : 0f) - member.Hitbox && along <= Reach + member.Hitbox
+				&& across <= HalfWidth + member.Hitbox;
 		}
 	}
 
@@ -1056,24 +1100,24 @@ internal static partial class DataCenter
 
 	// A731: whether <member> stands in a cone from <origin> towards <direction> - within its reach and its angle, its hitbox
 	// in favour of the hit.
-	private static bool InCone(Vector3 origin, Vector3 direction, float reach, float degrees, IBattleChara member)
+	private static bool InCone(Vector3 origin, Vector3 direction, float reach, float degrees, in Spot member)
 	{
 		var toMember = member.Position - origin;
 		toMember.Y = 0;
 		var distance = toMember.Length();
-		if (distance - member.HitboxRadius > reach)
+		if (distance - member.Hitbox > reach)
 		{
 			return false;
 		}
 
 		direction.Y = 0;
-		if (distance <= member.HitboxRadius || direction.LengthSquared() <= 0f)
+		if (distance <= member.Hitbox || direction.LengthSquared() <= 0f)
 		{
 			return true;
 		}
 
 		var cosine = Math.Clamp(Vector3.Dot(Vector3.Normalize(direction), toMember / distance), -1f, 1f);
-		var allowance = MathF.Asin(Math.Min(1f, member.HitboxRadius / distance));
+		var allowance = MathF.Asin(Math.Min(1f, member.Hitbox / distance));
 		return MathF.Acos(cosine) <= float.DegreesToRadians(degrees / 2f) + allowance;
 	}
 

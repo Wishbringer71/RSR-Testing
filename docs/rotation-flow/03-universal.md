@@ -5696,6 +5696,20 @@ Den Landepunkt gibt RSR je Art der Bewegung vor:
 - Bewegung an einen Ort am Boden: der Ort, den die Zielwahl gesetzt hat („Bewegung zu einem Ort am Boden“), gefragt mit
   `Hints.IsDashSafe`, dazu die Bodenprüfung.
 
+**Ohne BossModReborn fragt RSR die laufenden Wirken selbst** (A1757; Ebene alle, für jede Art der Bewegung). Trifft die Form eines gegnerischen
+Wirkens nach dem Spielblatt den Landepunkt und den Standort nicht, bleibt die Bewegung aus, bis es gelandet ist (`DataCenter.CastCoversOnly`; dieselbe
+Formprüfung, mit der RSR fragt, wen ein Wirken trifft: Konzept 13, „Wen die Form erreicht, aus den Spieldaten“).
+- *Im Zweifel bleibt er stehen:* Am Landepunkt zählt die eigene Trefferfläche mit, am Standort nicht. Wer knapp außerhalb steht, gilt also nicht als
+  schon getroffen.
+- *Steht er selbst in der Fläche*, hält RSR nichts: Er muss ohnehin hinaus, und der Sprung kann der Weg sein. Ein Raidwide trifft beide Orte und sperrt deshalb keinen Sprung.
+- *Sprung zu dem Mitglied, auf das gewirkt wird:* zählt nicht. Ob es eine Sammelfläche ist, in die er gehört, oder eine, die jeder für sich nimmt, sagt das Blatt
+  nicht; der Befehl nennt dieses Mitglied, und er gilt.
+- *Preis:* Der Sprung wartet höchstens eine Wirkzeit. Ein Kegel, dessen Winkel das Blatt nicht nennt, zählt als voller Kreis und hält auch einen Sprung neben ihn.
+  Flächen ohne Wirkleiste sieht ohne BossModReborn niemand.
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt; ohne BossModReborn galt jeder Landepunkt als sicher, auch mitten in einem Wirken. (2) *Option falsch:* wenn das
+  Halten mehr kostet als der Treffer. Ein Sprungangriff verliert höchstens eine Wirkzeit, seine Ladung bleibt; der Treffer kostet Heilung oder das Leben. (3) *Ausgeliefert, und
+  nichts ändert sich:* mit BossModReborn immer; es baut auch ohne Modul Zonen aus den Wirken.
+
 *Grenze:* BossModReborn wertet jede Zone am Landepunkt gleich, auch eine, die erst nach der Zone am Standort
 trifft. Steht der Spieler in einer Fläche und liegt der Landepunkt in einer zweiten, die später trifft, bleibt der
 Sprung aus, der ihn vor dem früheren Treffer rettete; er kann gehen. Warum das so bleibt, sagt Option (C).
@@ -5750,8 +5764,8 @@ ohne bmr? über das gelände? über vnavmesh? konzept im vollen kritischen loop 
 
 *Sachstand.* Es gilt die Prüfung aus „Sicherheit des Landepunkts“ (gespeichert als `BmrSafetyCheckAuto`). BossModReborn
 antwortet aus der Arena seines Moduls; ohne Modul gilt seine Vorgabe, ein Quadrat von 30 Yalm Halbbreite um den Spieler
-(`AIHints.DefaultBounds`, 8d5ff8e21), und ohne BossModReborn ist jeder Landepunkt für diese Frage sicher
-(`DataCenter.IsFixedDashSafe`). Den Abgrund und das Loch im Boden kennt die Bodenprüfung, mit und ohne Modul
+(`AIHints.DefaultBounds`, 8d5ff8e21), und ohne BossModReborn gibt es keine Arena: Dort fragt RSR nur die laufenden Wirken („Ohne
+BossModReborn fragt RSR die laufenden Wirken selbst“). Den Abgrund und das Loch im Boden kennt die Bodenprüfung, mit und ohne Modul
 (`DataCenter.FloorAt`), aus zwei Quellen. Zuerst der Client (O5): ein Strahl nach unten und die Frage, ob das getroffene
 Bodenstück abgeschaltet ist („Was das Spiel hier ablehnt“, *Fehlender Boden*). Danach das Bodennetz: von vnavmesh oder,
 wo es nicht läuft oder für den Ort kein Netz hat, von MappingTheRealm. Sagt eine der
@@ -5949,10 +5963,11 @@ Shukuchi (Ninja) und Cloud Skim (Beastmaster, alle fünf Fassungen) bewegen den 
   (A1447). Ein Gegner, der noch nicht kämpft, zählt nur, wenn der Spieler ihn selbst angewählt hat. Bleibt kein Kandidat,
   liegt der Ort in voller Reichweite in Blickrichtung wie mit der Option. Der Ort selbst wird geprüft (`MovementSafety`, wie beim Objekt-Sprung). Drückt er die Aktion selbst, fängt RSR sie nicht ab
   (`ActionQueueManager`): Den Ort, den er setzt, ersetzte sonst die Zielwahl.
-- *Ein Sprung im GCD-Platz muss sich lohnen (A1715):* Böse Ahnung macht keinen Schaden und hält den Spieler für 1 s Wirkzeit fest. Auf den Befehl geht sie
+- *Ein Sprung im GCD-Platz muss sich lohnen (A1715):* Ein Sprung, der trifft, ist auf jedem Weg seinen GCD wert; eine Mindestweite gilt nur für Sprünge ohne Schaden. Böse Ahnung macht keinen Schaden und hält den Spieler für 1 s Wirkzeit fest. Auf den Befehl geht sie
   nur, wenn ihr Ort weiter liegt, als er in dieser Zeit liefe: Wirkzeit mal Laufgeschwindigkeit, rund 6 Yalm [Schätzung: 6 Yalm je Sekunde; der Code misst
-  die eigene]. Gemessen wird der Weg zum Ort, nicht der Abstand zum „Ziel“: Ohne Kandidaten im Kegel ist das der Spieler selbst (A1564). Forked Raiju
-  (Ninja) braucht keine Mindestweite: Er bringt dieselben 700 Potenz wie Fleeting Raiju, der GCD ist also auch auf kurzem Weg nicht verloren.
+  die eigene, `KillOrder.OwnSpeed`]; ist die Geschwindigkeit noch nicht gemessen, geht sie. Gemessen wird der Weg zum Ort, nicht der Abstand zum „Ziel“: Ohne Kandidaten im Kegel ist das der Spieler selbst (A1564). Forked Raiju
+  (Ninja) bringt dieselben 700 Potenz wie Fleeting Raiju, der GCD ist also auch auf kurzem Weg nicht verloren. Ebenso Crimson Cyclone, Primal Rend und Rocky Roll (Tiefe
+  Gewölbe): Rocky Roll hat kein Ziel, sein Weg maß deshalb 0 Yalm, und mit einer Mindestweite ging es auf den Befehl nie.
 - *Die Grenze im Kegel:* Die Zielwahl für Bewegung liest „Only use damaging gap closers within this distance" (ab Werk
   3 Yalm) nicht. Ihr Text nimmt den Bewegungsbefehl aus („Not limited: a move-forward command"), und diese Zielwahl läuft nur
   auf ihn: für die Bodenziele, für die Sprünge mit Schaden (`HostileMovingAttack`) und für Freundessprünge ohne
@@ -6002,10 +6017,10 @@ sein Ziel, bleiben die Fernangriffe der Nahkämpfer und Tanks höchstens einen G
 Dagger, Lightning Shot, Writhing Snap, Enpi, Shield Lob, Tomahawk, Harpe und Unmend. Grund: Der Client führt die eigene
 Figur erst rund 0,7 s nach dem Druck am Ziel, der nächste Druck kommt schon ab 0,6 s. Bis dahin steht das Ziel für RSR noch in
 der Ferne, der Nahkampf-GCD scheidet aus, und der schwächere Fernangriff ginge an seiner Stelle. Der Bewegungstyp der
-letzten Aktion sagt, ob es ein solcher Sprung war (`IActionHelper.LastActionMovedForward`).
+letzten Aktion sagt, ob es ein solcher Sprung war (`DashLanding.CarriedToTarget`).
 - *Ein GCD, nicht länger:* Danach steht er am Ziel oder das Ziel ist fort. Ist es fort, muss der Fernangriff gehen, sonst steht der
   GCD, bis eine andere Aktion fällt.
-- *Ein fester Sprung nach vorn sperrt nur, wo er in Nahkampfreichweite des Ziels landet (A1715):* RSR kennt den Landepunkt. Liegt er am Ziel, gilt
+- *Ein fester Sprung nach vorn sperrt nur, wo er in Nahkampfreichweite eines Gegners landet (A1715):* RSR kennt den Landepunkt aus Standort und Blickrichtung beim Druck (`DashLanding`). Liegt er am Ziel, gilt
   dieselbe Lage wie nach einem Sprung auf das Ziel, und Slice (420 Potenz) kommt vor Harpe (300). Liegt er weiter weg, ist Harpe die
   richtige Folge: Hell's Ingress trägt 15 Yalm, Harpe reicht 25, und Hell's Ingress schaltet den sofortigen Harpe frei („Next Harpe
   can be cast immediately“, xivapi, 17.12.2026). Ein Rücksprung sperrt nie: Nach Elusive Jump ist Piercing Talon die Folge, die er
@@ -6053,8 +6068,7 @@ kämpft schon am Ziel, und der Sprung trägt ihn höchstens 3 Yalm an dessen Ran
 Nahkämpfers aus, der am Rand seiner Reichweite steht. Die Gefahr ist eine Fläche, die knapp über den Rand des Ziels reicht: Er
 steht 2,5 Yalm entfernt sicher, und der Sprung holt ihn hinein. Mit BossModReborn hält ihn die Prüfung des Landepunkts. Ohne
 BossModReborn fragt RSR selbst: Wirkt ein Gegner eine Fläche, deren Form nach dem Spielblatt den Landepunkt trifft und den
-Standort nicht, bleibt der Sprung aus, bis sie gelandet ist. *Preis:* ein Sprung, der höchstens um eine Wirkzeit wartet; Flächen ohne
-Wirkleiste sieht ohne BossModReborn niemand.
+Standort nicht, bleibt der Sprung aus, bis sie gelandet ist („Sicherheit des Landepunkts“).
 
 **Eine Grenze für alle, die Rotationen nur enger.** Die zentrale Grenze (`CustomRotation.GapCloserAllowed`) gilt für
 jeden Angriff, der den Spieler auf sein Ziel trägt; eine Grenze der Rotation gilt zusätzlich. Nicht begrenzt sind: ein

@@ -1208,6 +1208,9 @@ running, whether there is floor where you land:
   action's settings turns it off for that action. The trace writes "movement check: ... held - ...". When a nameless
   enemy ring without a cast - a death wall - reaches you or a party member, the trace writes "arena edge: ..." once
   per action and area.
+- **Without BossModReborn, RSR looks at the casts itself.** A leap, dash or backstep waits while it would end in an area an
+  enemy is casting right now and you stand outside it. Standing in the area already, you may leave by it.
+- **Regress and Between the Lines ask for the floor,** so they do not carry you to a platform that has broken away.
 - **A gap closer is not withheld when there is nothing to close** — at 0 yalms between the
   hitboxes, the distance the game shows. The check measured the line to the boss's centre, so an
   area under a large boss refused the dash, and on Summoner Crimson Strike with it.
@@ -1232,7 +1235,7 @@ off.
   Throwing Dagger after Forked Raiju are held for one GCD at most, as after Intervene, Onslaught or Dragonfire Dive:
   the player stands at the target now. A target that runs off after your leap does not leave the GCD empty. After a
   jump that is no leap onto a target the ranged follow-up goes: Piercing Talon after Elusive Jump, the Reaper's free
-  Harpe after Hell's Ingress.
+  Harpe after Hell's Ingress - unless Hell's Ingress ends at an enemy, then Slice goes first.
 - **No spell that BossMod already knows you must leave.** When BossModReborn reports how long you may still cast
   before you have to move (its cast limit: set by its movement module from the leeway on its path, and to zero while a
   knockback is pending or casts are held), RSR no longer starts a spell that lasts longer - BossMod's own rotation

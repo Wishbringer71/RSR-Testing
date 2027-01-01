@@ -208,7 +208,7 @@ public partial class DarkKnightRotation
 	{
 		//setting.SpecialType = SpecialActionType.MeleeRangedAttack;
 		// Without the type it opens from melee range too; the hold after Shadowstride applies all the same (A1448).
-		setting.ActionCheck = static () => !IActionHelper.LastActionMovedForward();
+		setting.ActionCheck = static () => !DashLanding.CarriedToTarget();
 	}
 
 	static partial void ModifySouleaterPvE(ref ActionSetting setting)

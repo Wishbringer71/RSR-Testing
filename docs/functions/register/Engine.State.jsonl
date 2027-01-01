@@ -41,7 +41,8 @@
 {"k":"DataCenter.AreHostilesCastingKnockback","c":"b5cc820320c3","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.AreaCastCanReachPlayer(IBattleChara, Action)","c":"9784ed61e8d8","t":"5b7317062be3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AreaCastIsWorthMitigating(uint, IBattleChara)","c":"fa5150cb0072","t":"f076411d8695","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"DataCenter.AreaCastReaches(IBattleChara, Action, IBattleChara)","c":"44badf3b9de2","t":"229e9da062de","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"DataCenter.AreaCastReaches(IBattleChara, Action, IBattleChara)","c":"85a88d9d1700","t":"229e9da062de","w":"session-1757","s":"2027-01-01T05:24Z","v":[]}
+{"k":"DataCenter.AreaCastReaches(IBattleChara, Action, in Spot)","c":"d0d42d958ef0","t":"09e36d1a4469","w":"session-1757","s":"2027-01-01T05:23Z","v":[]}
 {"k":"DataCenter.AreaCastReachesParty(IBattleChara, Action)","c":"83397e324399","t":"20b00548eb8c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AreaCastWindowLeft(IBattleChara, bool)","c":"13495fe8b415","t":"3bc524854ddc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AreaDefenseOpenFor","c":"66019f2d20a9","t":"9b486a8097ca","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -54,8 +55,8 @@
 {"k":"DataCenter.AreaMeasurementTally","c":"3cb95ffa8d95","t":"883b0143282e","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DataCenter.AreaMeasurementTallyText","c":"21a6d913552b","t":"679b3329f782","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AreaShape","c":"82f2aa13b160","t":"c78d5efa22e8","w":"session-1722","s":"2027-01-01T01:01Z","v":[]}
-{"k":"DataCenter.AreaShape.Reaches(IBattleChara)","c":"8b14cbf49bc3","t":"25f359384f87","w":"session-1722","s":"2027-01-01T01:01Z","v":[]}
-{"k":"DataCenter.AreaShapeReaches(IBattleChara, Action, IBattleChara)","c":"6824bdf572cb","t":"40d101dea4fd","w":"session-1722","s":"2027-01-01T01:02Z","v":[]}
+{"k":"DataCenter.AreaShape.Reaches(in Spot)","c":"8e1a6633b675","t":"25f359384f87","w":"session-1757","s":"2027-01-01T05:22Z","v":[]}
+{"k":"DataCenter.AreaShapeReaches(IBattleChara, Action, in Spot)","c":"6b81df6f2669","t":"40d101dea4fd","w":"session-1757","s":"2027-01-01T05:22Z","v":[]}
 {"k":"DataCenter.AreaShareCallsForMitigation(float, float)","c":"3c83f505b67e","t":"deca46e5133a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AreaShareNow(uint, IBattleChara?, out float)","c":"6ebb9425d98f","t":"b2ec18e40726","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.ArkveldEX","c":"26d4f5a819e1","s":"2026-12-31T18:00Z"}
@@ -99,6 +100,7 @@
 {"k":"DataCenter.CastAimedAt(IBattleChara)","c":"4c9e2565e4a6","t":"6e0f9be31271","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CastCannotBeLeft(IBattleChara, float)","c":"f1c1b674dfc6","t":"74cbcaa40f58","w":"session-1722","s":"2027-01-01T01:02Z","v":[]}
 {"k":"DataCenter.CastCertainlyDodgeable(IBattleChara)","c":"23ce710e76e7","t":"a860fbcf0d7f","w":"session-1722","s":"2027-01-01T01:02Z","v":[]}
+{"k":"DataCenter.CastCoversOnly(Vector3, IBattleChara?)","c":"db8470632520","t":"ae10b15c2a02","w":"session-1757","s":"2027-01-01T05:24Z","v":[]}
 {"k":"DataCenter.CastDirection(IBattleChara)","c":"96aba64593fb","t":"2817c9755dd6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CastLeavesMemberNearDeath(IBattleChara)","c":"0765f0546b64","t":"5f2d969a7658","w":"session-2026-12-31","s":"2026-12-31T19:16Z","v":[]}
 {"k":"DataCenter.CastLocation(IBattleChara)","c":"df40f0cd84d3","t":"1ea4112c9ee7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
@@ -172,7 +174,7 @@
 {"k":"DataCenter.HorizontalDistance(Vector3, Vector3)","c":"cddbc71feae3","t":"7adcb10a1ae8","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.HostileTarget","c":"7317a1553bb3","x":"Gets or sets the enemy RSR attacks. Only its id is kept and looked up again at each read, first at its last place in the object table; null when none is set or it is gone.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.ImperviousPastAimedTankbuster(IBattleChara)","c":"f123a4b118a8","t":"c1e639d692a4","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
-{"k":"DataCenter.InCone(Vector3, Vector3, float, float, IBattleChara)","c":"798e8624ee4f","t":"d0ab5918696d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.InCone(Vector3, Vector3, float, float, in Spot)","c":"789db1711d08","t":"d0ab5918696d","w":"session-1757","s":"2027-01-01T05:22Z","v":[]}
 {"k":"DataCenter.InEffectTime","c":"adfefcd352ae","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.InThisFight(DateTime)","c":"720e986b7a0d","s":"2027-01-01T04:42Z"}
 {"k":"DataCenter.InUnrestrictedParty","c":"0e8aa6df4d1f","t":"cf3eef521c6b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -433,6 +435,8 @@
 {"k":"DataCenter.SpecialTimeElapsed","c":"0613c8d4c014","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.SpecialTimeLeft","c":"a231aa9e96ad","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.SpecialType","c":"1e10089c0790","x":"Gets the special command that is active, EndSpecial once its time is over. Setting it starts its time with the standard duration and tells the listeners.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.Spot","c":"15350457ddcc","t":"19bbee8c9c8c","w":"session-1757","s":"2027-01-01T05:22Z","v":[]}
+{"k":"DataCenter.Spot.Of(IBattleChara)","c":"e85d731e8910","t":"0b262506d475","w":"session-1757","s":"2027-01-01T05:22Z","v":[]}
 {"k":"DataCenter.StartEffectTime(float)","c":"6858e0aeac94","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.StartsWithAny(string, FrozenSet<string>)","c":"f433c8d2e51e","t":"63a31bf08f97","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.StreamAhead(float)","c":"8a865fc9ff4e","t":"c35f71e4d806","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

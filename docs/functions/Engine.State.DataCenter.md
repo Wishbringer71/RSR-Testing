@@ -56,6 +56,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | AreaCastCanReachPlayer(IBattleChara, Action) | Whether a listed area cast can reach the player (concept 13, A218). | 1× bestätigt |
 | AreaCastIsWorthMitigating(uint, IBattleChara) | True when the area cast is worth the party mitigation: a large hit, or one that would call for healing; also when unmeasured, not confirmed in this game version, or with the small-cast rule off. | beschrieben |
 | AreaCastReaches(IBattleChara, Action, IBattleChara) | True when the area cast reaches the member by the shape the game data gives it, his hitbox counted, or when another hit of the same attack does: adjacent rows of the same name without a cast time. | beschrieben |
+| AreaCastReaches(IBattleChara, Action, in Spot) | The same question for a place instead of a member where he stands. | beschrieben |
 | AreaCastReachesParty(IBattleChara, Action) | Whether a listed area cast reaches the party in the sense the area-defence flag needs: the player, or at least two living party members - more than a single target (concept 13, A218). | 1× bestätigt |
 | AreaCastWindowLeft(IBattleChara, bool) | As above, with the window an area cast under two GCDs has of its own (IsAreaCastInWindow). | 1× bestätigt |
 | AreaDefenseOpenFor | Seconds the area defence still stays open for the earliest announced hit (concept 08, "Rückhaltung für Schaden: der letzte Einschub gehört der Abwehr"): zero where the time of the hit is unknown or the player asked for the defence himself … | 1× bestätigt |
@@ -67,7 +68,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | AreaMaySparePull(bool) | Whether any area may have to spare an enemy: the guard is on, or the engage setting attacks only some enemies not fighting yet (concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen", A884). | 1× bestätigt |
 | AreaMeasurementTally | Counts how often each reason decided whether an enemy cast was measured for the area table, since the plugin was loaded: casts that hurt the player and landings of listed area casts on the party. | beschrieben |
 | AreaMeasurementTallyText | The tally as one line for the windows. | 1× bestätigt |
-| AreaShapeReaches(IBattleChara, Action, IBattleChara) | True when the area of an enemy's cast covers this member, by the shape, size and direction of the game's data and both hitboxes. | beschrieben |
+| AreaShapeReaches(IBattleChara, Action, in Spot) | True when the area of an enemy's cast covers this member, by the shape, size and direction of the game's data and both hitboxes. | beschrieben |
 | AreaShareCallsForMitigation(float, float) | The size rule of Skip mitigation for small area casts, for a measured share: whether a hit of this size calls for the party mitigation. | 1× bestätigt |
 | AreaShareNow(uint, IBattleChara?, out float) | The share of maximum HP a listed area action of caster is expected to take when it lands: its stored unmitigated figure times what gets through the mitigation that still stands then - on the caster, and on the living party member it … | 1× bestätigt |
 | AreHostilesCastingKnockback | = \_areHostilesCastingKnockback.Value | abgeleitet |
@@ -107,6 +108,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | CastAimedAt(IBattleChara) | The target a cast names, while it is another valid character than the caster. | 1× bestätigt |
 | CastCannotBeLeft(IBattleChara, float) | Whether the player cannot walk out of the area of this cast in the seconds left: a circle whose edge is farther than he runs in that time, or a cast without an effect range, which reaches everyone - a charge with a width excepted, whose … | beschrieben |
 | CastCertainlyDodgeable(IBattleChara) | Whether an enemy cast certainly reaches the player and a step avoids it: not aimed at him, of a shape measured exactly here (a circle, a line, a cross or a charge with a width, and a cone or a ring whose omen names its angle or inner … | beschrieben |
+| CastCoversOnly(Vector3, IBattleChara?) | The name of an enemy cast running now whose area covers landing and not the place the player stands on; null without one. | beschrieben |
 | CastDirection(IBattleChara) | A766 (concept 13, "Wirkrichtung und Ort aus dem Spiel"): the direction the game keeps for the cast, as BossMod reads it (Character.CastRotation); the omen and the hit keep it while the target moves. The caster's facing without one. | 1× bestätigt |
 | CasterRadius(IBattleChara, Action) | A731: types 3, 4 and 5 reach past the caster's hitbox, 2, 12 and 13 do not (BossModReborn's analysis, "range X+R"). | 1× bestätigt |
 | CastLeavesMemberNearDeath(IBattleChara) | Whether the cast of enemy is measured and would leave a living member it reaches at or below the line of the critical class: his forecast effective health less what the area table or the table of aimed hits gives for it under the … | beschrieben |
@@ -178,7 +180,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | HostileTarget | Gets or sets the enemy RSR attacks. Only its id is kept and looked up again at each read, first at its last place in the object table; null when none is set or it is gone. | beschrieben |
 | HPNotFull | = PartyMembersMinHP \< 1 \|\| AnyMemberToHeal() | abgeleitet |
 | ImperviousPastAimedTankbuster(IBattleChara) | Whether every tankbuster aimed at member lands while he stands under Hallowed Ground or Superbolide: each has a hit that is timed, a cast or a BossModReborn prediction, and the invulnerability lasts past it. | beschrieben |
-| InCone(Vector3, Vector3, float, float, IBattleChara) | A731: whether \<member\> stands in a cone from \<origin\> towards \<direction\> - within its reach and its angle, its hitbox in favour of the hit. | 1× bestätigt |
+| InCone(Vector3, Vector3, float, float, in Spot) | A731: whether \<member\> stands in a cone from \<origin\> towards \<direction\> - within its reach and its angle, its hitbox in favour of the hit. | beschrieben |
 | InEffectTime | = Environment.TickCount64 \<= \_effectEndTick | abgeleitet |
 | InterjectLevel | = \_interjectLevel ??= LevelOf(ActionID.InterjectPvE) | abgeleitet |
 | InterjectTakes(IBattleChara) | Whether the tank's interrupt takes this cast: it can be interrupted ( ObjectHelper.CanInterrupt, which includes "Interrupt enemy casts"), and Interject is learned at the player's level and off cooldown. | 1× bestätigt |

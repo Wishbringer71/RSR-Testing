@@ -260,6 +260,7 @@
 | DarkKnightRotation | Is the base class of the Dark Knight rotations: job gauge, stacks and statuses, the settings of every Dark Knight action in PvE and PvP, the tank rules for … | [Rotations.Tank.DarkKnight.DarkKnightRotation](Rotations.Tank.DarkKnight.DarkKnightRotation.md#darkknightrotation) |
 | PhantomDefault.DarkShockCannonImmuneStrategy | One of DarkCannon, ShockCannon. | [Rotations.Duties](Rotations.Duties.md#phantomdefaultdarkshockcannonimmunestrategy) |
 | PhantomDefault.DarkShockCannonStrategy | One of DarkCannon, ShockCannon. | [Rotations.Duties](Rotations.Duties.md#phantomdefaultdarkshockcannonstrategy) |
+| DashLanding | Where a dash of a fixed distance along the facing ends, and whether the last action left the player at an enemy (concept 03, "Nach einem Sprung zum Ziel kein … | [Engine.Helpers](Engine.Helpers.md#dashlanding) |
 | DataCenter | Holds the plugin's shared combat state, read and written everywhere: party, alliance and enemy lists, interrupt, provoke, raise and dispel targets, command … | [Engine.State.DataCenter](Engine.State.DataCenter.md#datacenter) |
 | DeathCounterMove | Lets BossMod walk the player to the cure while a status that kills at zero and healing does not end runs on him: by RSR's own preset or, where BossMod has no … | [Engine.Helpers](Engine.Helpers.md#deathcountermove) |
 | DeepDungeonCrowd | Decides which enemies stay out of a deep dungeon fight: a sleeping one is spared by RSR's areas and attacked only when no awake enemy is left, whoever slept … | [Engine.Helpers](Engine.Helpers.md#deepdungeoncrowd) |
@@ -743,6 +744,7 @@
 | SpecialMode | Defines special combat modes that restrict or alter player actions and movement in response to specific mechanic effects. | [Engine.Data](Engine.Data.md#specialmode) |
 | FullControlWindow.SpecialTile | One button of the specials pane: the special command it sends, its label, fallback icon and colour, and optional readers for the GCD and ability the rotation … | [UI.Windows](UI.Windows.md#fullcontrolwindowspecialtile) |
 | SplatoonProjection | Concept 13, "Flächenanzeige: eine richtige Anzeige je Wirken" (A921): Splatoon's projection settings. | [Engine.Helpers](Engine.Helpers.md#splatoonprojection) |
+| DataCenter.Spot | A place an area may reach: a member where he stands, or where he would land. | [Engine.State](Engine.State.md#datacenterspot) |
 | StaleFigures | Concept 03, "Dritte Invariante" (A827): at the start of each pass, every figure RSR still holds from an earlier frame that is no longer the figure of its … | [Engine.Helpers](Engine.Helpers.md#stalefigures) |
 | FirstStartTutorialWindow.StarterMacro | A ready-made chat macro offered on the Macros step: title, description, icon and its lines, separated by carriage return and line feed. | [UI.Windows](UI.Windows.md#firststarttutorialwindowstartermacro) |
 | BeastmasterRotation.StartStep | One of None, Pressed, Commenced. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationstartstep) |

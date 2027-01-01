@@ -212,6 +212,7 @@ public sealed unsafe partial class ActionManagerEx : IDisposable
 			if (actionType == ActionType.Action)
 			{
 				PositionalWatch.Pressed(self, actionId, targetId);
+				DashLanding.Pressed(actionId);
 			}
 		}
 		catch (Exception ex)

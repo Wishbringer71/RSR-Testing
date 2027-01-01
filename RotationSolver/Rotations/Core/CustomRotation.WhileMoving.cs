@@ -23,8 +23,14 @@ public partial class CustomRotation
 		}
 	}
 
-	// How far a leap chosen in the GCD slot on the command carries the player. One onto the ground is measured to its spot:
-	// with nobody in the cone its target is the player himself (concept 03, "Bewegung zu einem Ort am Boden", A1564).
+	// Whether a leap in the GCD slot on the command is worth that GCD: one that hits always; any other only where it carries
+	// farther than the player runs while it is cast (concept 03, "Bewegung zu einem Ort am Boden", A1757). Without a measured
+	// speed it goes.
+	private static bool LeapIsWorthGcd(IBaseAction leap)
+		=> ActionTooltip.StatesDamage(leap.AdjustedID) || LeapDistance(leap) > leap.Info.CastTime * KillOrder.OwnSpeed;
+
+	// How far the leap carries the player. One onto the ground is measured to its spot: with nobody in the cone its target is
+	// the player himself (A1564).
 	private static float LeapDistance(IBaseAction leap)
 		=> leap.Setting.SpecialType == SpecialActionType.GroundTargetMove && leap.Target.Position is { } spot && Player is { } player
 			? Vector3.Distance(player.Position, spot)

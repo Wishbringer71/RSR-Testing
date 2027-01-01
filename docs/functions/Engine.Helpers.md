@@ -687,6 +687,20 @@ Writes each window of the Crucible (name begins with "XBM") with its values to D
 | ReadResultHpPoints(AtkValue\*, uint) | Hands the player's HP at the end and the points they brought from the result window's values to CrucibleBoard and returns true; false without recording while one is missing, not a number or the HP are 0. | beschrieben |
 | ReadResultRanks(AtkValue\*, uint) | Learns each familiar's rank after the run from the result window's values. | beschrieben |
 
+## DashLanding
+
+Where a dash of a fixed distance along the facing ends, and whether the last action left the player at an enemy (concept 03, "Nach einem Sprung zum Ziel kein Fernangriff", A1448, A1757). (beschrieben)
+
+[DashLanding.cs](../../RotationSolver/Engine/Helpers/DashLanding.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| CarriedToTarget() | Whether the last action carried the player to an enemy within the last GCD, read from that action's movement type. | beschrieben |
+| EndsAtEnemy(uint) | Whether the last dash forward was this action and ends within the job's range of a living enemy, both hitboxes counted. | beschrieben |
+| Find(uint) | The rotation's action with this id, its own or the one its button shows now; null without one. | beschrieben |
+| Of(ICharacter, float) | The place distance yalms along the facing of player; negative for a dash backwards. | beschrieben |
+| Pressed(uint) | An action left for the server ( ActionManagerEx.UseActionLocationDetour), RSR's press or the player's own: for a dash forward of a fixed distance, keeps where it ends, read before the figure moves. | beschrieben |
+
 ## DeathCounterMove
 
 Lets BossMod walk the player to the cure while a status that kills at zero and healing does not end runs on him: by RSR's own preset or, where BossMod has no presets, its AI; never over another active preset. An AI of the player's that walks already is lent the values for the counter, unsaved - with presets only the mode "Full" for "Positional only". A second failure stops it for that status in the area. (beschrieben)
@@ -1541,7 +1555,6 @@ Helper about actions. (1× bestätigt)
 | IsNoActionCombo() | = DataCenter.LastComboAction == ActionID.None | abgeleitet |
 | IsTheSameTo(IAction, bool, ReadOnlySpan\<ActionID\>) | Determines if the action is the same as any of the provided action IDs. True if the action is the same as any of the provided action IDs, otherwise false. | **verlässlich** |
 | IsTheSameTo(IAction, bool, ReadOnlySpan\<IAction\>) | Determines if the action is the same as any of the provided actions. True if the action is the same as any of the provided actions, otherwise false. | 1× bestätigt |
-| LastActionMovedForward() | Whether the last action carried the player onto its target within the last GCD, read from that action's movement type. | **verlässlich** |
 
 ## KillOrder
 

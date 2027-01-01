@@ -46317,6 +46317,17 @@ Anlass: Schritt 3, TODO-Zeile „Ausweg aus dem Leerlauf“. Konzept 03 (A1715 e
 - *Prüfgrad:* an Spur und Mitschnitt gemessen (Ursache), Compile; die neue Regel im Spiel nicht beobachtet.
 - *Vorhersage:* Beim Schnitter steht kein Reaping und kein Gibbet mehr hinter „dynamic rotation: … instead of none“ (`reaper-last-shroud-kept`).
 
+### A1757 · Sprünge: laufende Wirken ohne BossModReborn, Boden am Rückweg, Mindestweite nur ohne Schaden, Slice nach Hell's Ingress (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Landepunkts“, „Bewegung zu einem Ort am Boden“, „Nach einem Sprung zum Ziel kein Fernangriff“.
+- *Gebaut:* (1) `DataCenter.CastCoversOnly`: Ohne BossModReborn bleibt jede Bewegung aus, deren Landepunkt ein laufendes Wirken trifft und deren Standort nicht. Die Formprüfung (`AreaShapeReaches`, `AreaShape.Reaches`,
+  `InCone`) fragt jetzt nach einem Ort (`Spot`) statt nach einer Figur; eine Fassung für beide Fragen. (2) Regress und Between the Lines fragen den Client nach dem Boden. (3) `LeapIsWorthGcd`: Mindestweite nur für Sprünge ohne Schaden, Wirkzeit mal eigene
+  Geschwindigkeit statt 5 Yalm. (4) `DashLanding`: Hell's Ingress mit Landung in Nahkampfreichweite sperrt Harpe für einen GCD.
+- *Nebenbefund:* Rocky Roll (Tiefe Gewölbe) ging auf den Vorwärts-Befehl nie. Es hat kein Ziel, sein Weg maß 0 Yalm und lag immer unter den 5 Yalm.
+- *Im Entwurf verallgemeinert:* Die Konzeptstelle nannte nur Sprungangriffe aus höchstens 3 Yalm. Die Lage ist für jede Bewegung gleich, deshalb sitzt die Frage in der gemeinsamen Prüfung.
+- *Antithese:* Ein Sprung zu einer Sammelfläche bliebe aus. Deshalb zählt ein Wirken nicht, das auf das Mitglied zielt, zu dem gesprungen wird; der Preis ist, dass er dort auch in eine Fläche springt, die jeder für sich nimmt, wie ohne die Regel.
+- *Umgezogen:* `MovementSafety` in `ActionTargetInfo.MoveSafety.cs`, `LastActionMovedForward` als `DashLanding.CarriedToTarget`; zwei Einträge in `fork_placement.json` und zwei in `fixed_values.json` entfallen.
+- *Prüfgrad:* statisch und Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

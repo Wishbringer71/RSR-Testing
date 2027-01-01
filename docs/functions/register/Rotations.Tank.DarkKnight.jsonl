@@ -150,7 +150,7 @@
 {"k":"DarkKnightRotation.ModifyTorcleaverPvE(ref ActionSetting)","c":"71ed0f261b34","s":"2026-12-31T18:00Z"}
 {"k":"DarkKnightRotation.ModifyTorcleaverPvP(ref ActionSetting)","c":"e36836e4478e","s":"2026-12-31T18:00Z"}
 {"k":"DarkKnightRotation.ModifyUnleashPvE(ref ActionSetting)","c":"14272f9c2af1","s":"2026-12-31T18:00Z"}
-{"k":"DarkKnightRotation.ModifyUnmendPvE(ref ActionSetting)","c":"f12826836255","s":"2026-12-31T18:00Z"}
+{"k":"DarkKnightRotation.ModifyUnmendPvE(ref ActionSetting)","c":"4fac7fc8ea49","s":"2027-01-01T05:22Z"}
 {"k":"DarkKnightRotation.NoRoomForAreaCombo","c":"d0ff56dddef9","t":"0d951bd0a4d1","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"DarkKnightRotation.ProvokeGCD(out IAction?)","c":"73723104d1d3","t":"732c9d958c5e","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"DarkKnightRotation.SaltAndDarknessPvPReady","c":"a025eb5c2ed9","s":"2026-12-31T18:00Z"}
