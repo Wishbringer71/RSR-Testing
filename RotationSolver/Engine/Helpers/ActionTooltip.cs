@@ -180,11 +180,11 @@ internal static partial class ActionTooltip
 	private static readonly Regex ProtectsText = new(@"absorbs damage|\bbarrier\b|damage taken|suffer \d+% of all damage",
 		RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
-	// What only strengthens a heal to come (concept 07, "Heilung außerhalb des Kampfes", A1405). An effect that lasts until it
-	// is used again (Wisdom of the Templar) is put on out of combat and is none of these.
+	// What only strengthens a heal to come (concept 07, "Heilung außerhalb des Kampfes", A1405).
 	private static readonly Regex AmplifiesText = new(@"healing magic potency|HP recovery|cure potency of|also recover HP|critical HP is restored",
 		RegexOptions.Compiled | RegexOptions.IgnoreCase);
-	private static readonly Regex LastsUntilReuse = new(@"effect ends upon reuse", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+	private static readonly Regex EndsUponReuse = new(@"effect ends upon reuse", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _lastsUntilReuse = new();
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, CareKind> _care = new();
 
 	/// <summary>A1010: how an action cares for HP by its effect text.</summary>
@@ -226,7 +226,7 @@ internal static partial class ActionTooltip
 			var text = sheet.TryGetRow(actionId, out var row) ? row.Description.ToString() : string.Empty;
 			kind = ProtectsText.IsMatch(text) ? CareKind.Protect
 				: RestoresAnyHp.IsMatch(text) || KeepsHpText.IsMatch(text) ? CareKind.Heal
-				: AmplifiesText.IsMatch(text) && !LastsUntilReuse.IsMatch(text) ? CareKind.Amplify : CareKind.None;
+				: AmplifiesText.IsMatch(text) ? CareKind.Amplify : CareKind.None;
 		}
 		catch (Exception)
 		{
@@ -236,6 +236,14 @@ internal static partial class ActionTooltip
 		return _care[actionId] = kind;
 	}
 
+	/// <summary>
+	/// Whether the effect of <paramref name="actionId"/> lasts until it is used again (Mighty Guard, Wisdom of the Templar):
+	/// put on once before the fight, it is there for all of it (concept 07, "Heilung außerhalb des Kampfes", A1783). Kept per
+	/// action.
+	/// </summary>
+	internal static bool LastsUntilReuse(uint actionId)
+		=> _lastsUntilReuse.TryGetValue(actionId, out var lasts) ? lasts
+			: _lastsUntilReuse[actionId] = TextMatches(actionId, EndsUponReuse);
 
 	/// <summary>
 	/// Whether the effect text of <paramref name="actionId"/> says the action itself deals damage to the enemies around the

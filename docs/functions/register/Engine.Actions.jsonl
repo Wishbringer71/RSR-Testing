@@ -60,7 +60,7 @@
 {"k":"ActionBasicInfo.NeedsCasting(bool)","c":"0eb1363e691a","x":"True when the action has a cast time that must not start now: movement, a running knockback, BossMod's limits, a GCD spell that would outrun the last press against a coming knockback, a danger or an acceleration penalty stand against it. False for instant actions, under Swiftcast-type statuses and without a player.","w":"session-1727","s":"2027-01-01T01:50Z","v":[]}
 {"k":"ActionBasicInfo.NeedsInstantCast","c":"9345a9ce46ec","t":"cdd4a6c5a421","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionBasicInfo.NoCastFitsNow()","c":"85bd018fd095","t":"03270e454ca2","w":"session-1727","s":"2027-01-01T01:50Z","v":[]}
-{"k":"ActionBasicInfo.OutOfCombatHealHeld()","c":"2b3d46518388","t":"c19d61aaa2e1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionBasicInfo.OutOfCombatHealHeld()","c":"7858462665e6","t":"f9b542556802","w":"session-1783","s":"2027-01-01T08:01Z","v":[]}
 {"k":"ActionBasicInfo.PreparesPull()","c":"3ba33f1c19ea","t":"a369ebcf1b2c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionBasicInfo.PullUpkeepDue()","c":"1efc58409ed1","t":"a5ab2e61fc48","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionBasicInfo.RaiseAction","c":"ed96b84671fa","t":"ac1fa39fd582","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}

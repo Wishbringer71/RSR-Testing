@@ -46583,6 +46583,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – der Mittelwert heilt sich mit weiteren Messungen, aber erst nach falschen Entscheidungen; (2) Option falsch, weil Messungen fehlen – ein Mitglied mit nur einem der Status misst ihn; (3) nichts ändert sich – solange niemand zwei trägt.
 - *Prüfgrad:* Compile, gelesen; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1783 · Haltungen warten nicht auf den Kampfbeginn: Mighty Guard des Blaumagiers (01.01.2027)
+
+- *Anlass:* Codefrage K07b-21. Konzept 07 nahm aus, was bis zum erneuten Einsatz anhält; der Code prüfte das nur bei Verstärkern der Heilung, nicht bei Schutz.
+- *Wirkung im Kampf:* Der Blaumagier als Tank legte Mighty Guard (11417: 40 % weniger Schaden, „Effect ends upon reuse“) erst nach Kampfbeginn an. Die Minderung fehlte beim ersten Treffer, und der erste GCD des Kampfes ging dafür weg; im Countdown ging sie. Seit A1010.
+- *Behebung:* Die Ausnahme steht einmal, in der Sperre (`OutOfCombatHealHeld`), für Schutz und Verstärker gleich; `CareOf` sagt nur noch, was eine Aktion tut. Damit gilt Schutz auch weiter als Schutz, wo nach einem geretteten Leben gefragt wird (`SavesALife`).
+- *Geprüft:* alle Wirktexte mit „ends upon reuse“ (xivapi, Suche 01.01.2027), die Schutz nennen: Fists of Earth und Foe Requiem (nicht mehr im Spiel), die Wisdom- und Essenzaktionen früherer Sonderinhalte, Guard (PvP, dort gilt die Sperre nicht), Mighty Guard. Gerufen wird davon nur Mighty Guard.
+- *Falsifikation:* (1) kein Defekt – mit Countdown; ohne ihn belegt am Code; (2) Option falsch, Mighty Guard senke auch den eigenen Schaden – dafür steht die Option der Rotation, und sie geht ohnehin im Kampf an; (3) nichts ändert sich – für jeden Job außer dem Blaumagier.
+- *Prüfgrad:* Wirktexte, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

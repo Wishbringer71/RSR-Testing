@@ -1934,6 +1934,9 @@ Konzept 25, „PvP: Einschränkungen“):
   Treffer schon auffangen; damit steht die Eukrasian Diagnosis des Weisen gleich neben Regen und Aspected Benefic, die als HoT ohnehin gehen. *Verworfen:*
   jede Barriere ohne Abklingzeit freigeben – Adloquium und Diagnosis gingen dann nach jedem Kampf auf eine Gruppe, die keiner angreift.
   *Preis:* Ein Schild auf andere als den Tank kommt vor einem Pull ohne Countdown erst mit dem Kampfbeginn.
+- *Haltungen* warten nicht (A1783, `ActionTooltip.LastsUntilReuse`): Was nach seinem Wirktext bis zum erneuten Einsatz anhält („Effect ends upon reuse“), ob es schützt (Mighty Guard des Blaumagiers, 40 % weniger
+  Schaden) oder Heilung verstärkt (Wisdom of the Templar), wird außerhalb des Kampfes angelegt. Es verfällt bis zum Pull nicht und gilt den ganzen Kampf. Wartete der Blaumagier als Tank damit, fehlten die 40 % beim ersten
+  Treffer, und das Anlegen kostete ihn den ersten GCD im Kampf.
 - *Ausnahmen:* ein Gruppenmitglied, das Schaden über Zeit trägt (`DotOnParty.AnyDot`) oder unter Doom steht – dort sinkt
   die Gesundheit auch ohne Kampf –, und das Crucible, wo die Begleiter ihre Verluste bis zum Ende tragen (Konzept 21,
   K11). Unberührt: Wiederbelebung und Esuna.
@@ -1956,8 +1959,7 @@ Konzept 25, „PvP: Einschränkungen“):
   „cure potency of“, „also recover HP“, „critical HP is restored“; Wirktexte 24300, 24317, 37024, 24294, 3612, 16542, 3586
   und 65, xivapi, 23.12.2026). Ohne die Regel ginge Krasis (60 s) oder Zoe (120 s, ab Stufe 88 90 s) zwischen zwei Rudeln auf eine
   Heilung, die selbst wartet, und fehlte im nächsten Pull. Während eines Countdowns gehen sie wie ein Schild, weil
-  Recitation dort das Adloquium vor dem Pull verstärkt. Ausgenommen ist, was bis zum erneuten Einsatz anhält
-  (Wisdom of the Templar): Es wird außerhalb des Kampfes angelegt. In der kritischen Klasse gilt ein Verstärker nicht als
+  Recitation dort das Adloquium vor dem Pull verstärkt. In der kritischen Klasse gilt ein Verstärker nicht als
   Aktion, die ein Leben rettet (`CustomRotation.SavesALife`), weil er allein nichts heilt. *Verworfen:* eine Liste der
   Aktionen – sie veraltet mit dem nächsten Patch. *Preis:* keiner im Kampf.
 

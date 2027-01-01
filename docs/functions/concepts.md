@@ -504,6 +504,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [ActionTargetInfo.FindTargetByType(IEnumerable\<IBattleChara\>, TargetType, float, SpecialActionType, TargetType, bool, bool, TargetingType?, Comparison\<IBattleChara\>?)](Engine.Actions.ActionTargetInfo.md#actiontargetinfo)
 - [ActionTargetInfo.GetCanTargets(bool, bool, TargetType, TargetType, Func\<IBattleChara, bool\>?)](Engine.Actions.ActionTargetInfo.md#actiontargetinfo)
 - [ActionTooltip.HealsOnlyOverTime(uint)](Engine.Helpers.ActionTooltip.md#actiontooltip)
+- [ActionTooltip.LastsUntilReuse(uint)](Engine.Helpers.ActionTooltip.md#actiontooltip)
 - [ActionUpdater.IsPlayerOccupied()](Updaters.md#actionupdater)
 - [AST\_Reborn.HealSingleAbility(IAction, out IAction?)](Rotations.Healer.Astrologian.md#ast_reborn)
 - [AstrologianRotation.GroupHealOverTimeAnswers(int, float)](Rotations.Healer.Astrologian.AstrologianRotation.md#astrologianrotation)

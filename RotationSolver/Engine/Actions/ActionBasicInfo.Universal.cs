@@ -271,7 +271,7 @@ public readonly partial struct ActionBasicInfo
 	/// recast of its own and paid with MP or nothing, and a barrier or less damage taken while a countdown runs (before the
 	/// pull); in a sanctuary (a city, an inn, a residential area: no enemy attacks there) everything. Not while a member
 	/// carries damage over time or Doom, and where a status turns the regeneration off not for a heal that is a GCD without a
-	/// recast of its own and costs MP (A1647), nor the pull upkeep on the tank (<see cref="PullUpkeepDue"/>); not in the Crucible, where the familiars carry their losses, and never for an
+	/// recast of its own and costs MP (A1647), nor the pull upkeep on the tank (<see cref="PullUpkeepDue"/>), nor what lasts until it is used again; not in the Crucible, where the familiars carry their losses, and never for an
 	/// action that deals damage.
 	/// </summary>
 	private bool OutOfCombatHealHeld()
@@ -284,7 +284,7 @@ public readonly partial struct ActionBasicInfo
 
 		var care = ActionTooltip.CareOf(AdjustedID);
 		if (DataCenter.IsPvP || DataCenter.IsInCrucible || DotOnParty.AnyDot || _pullUpkeep == (AdjustedID, DataCenter.Frame) || care == ActionTooltip.CareKind.None
-			|| ActionTooltip.TryStatedPotency(AdjustedID, out _))
+			|| ActionTooltip.LastsUntilReuse(AdjustedID) || ActionTooltip.TryStatedPotency(AdjustedID, out _))
 		{
 			return false;
 		}
