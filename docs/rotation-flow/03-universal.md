@@ -837,8 +837,15 @@ Zwei eingebaute Fehlerquellen:
 Auslöser (BMR-Vorhersage ODER Gegneranzahl)  →  Dauer-Prüfung  →  CanUse
 ```
 
-Zentral als `ShouldSustainMitigationDebuff(...)` für Addle/Feint/Reprisal,
-job-eigen als `TrySustain…OnTank(...)` bei den Heilern.
+Jede Stufe steht einmal (A1805). Für die Debuffs auf dem Gegner: `SustainMitigationDebuff(Aktion)` legt den Debuff
+vorausschauend, mit den Status, die die Aktion selbst angibt (`TargetStatusProvide`) – die Frage dazu stellt
+`ShouldSustainMitigationDebuff` –, und `UseAddle`, `UseFeint` und `UseReprisal` fragen danach die Aktion ohne Vorausschau.
+Für die Minderung auf der eigenen Gruppe (Troubadour, Tactician, Shield Samba) legt `RefreshBeforeHit(Aktion, Zeit)` sie
+vor dem angekündigten Treffer neu. Bei den Heilern bleibt es job-eigen als `TrySustain…OnTank(...)`. Eine Rotation mit eigener
+Sperre stellt sie davor; gelten für die Vorausschau und die einfache Aktion verschiedene Sperren, fragt sie beide
+einzeln. *Warum zentral:* Dieselbe Bedingung stand bei Feint, Reprisal und den Fernkämpfern je Zweig noch einmal, mit
+den Status als zweiter Angabe neben der Aktion; eine Berichtigung an einer Stelle hätte die anderen nicht erreicht. Im
+Kampf ändert sich nichts.
 
 ### C3 · AoE-vs-ST-Verzweigung
 

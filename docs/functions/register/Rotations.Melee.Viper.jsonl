@@ -8,8 +8,8 @@
 {"k":"VPR_Reborn.AttackAbility(IAction, out IAction?)","c":"592a1408c673","s":"2026-12-31T20:24Z"}
 {"k":"VPR_Reborn.BurstMedicineWindow","c":"cb95b2e1094d","t":"c44ea233312c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"VPR_Reborn.CountDownAction(float)","c":"c6f4940bc5f4","t":"e00de58b256f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"VPR_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"aa30e733b8d6","s":"2026-12-31T20:24Z"}
-{"k":"VPR_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"6dcd4cdc9583","s":"2026-12-31T20:24Z"}
+{"k":"VPR_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"7772791d142b","s":"2027-01-01T09:19Z"}
+{"k":"VPR_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"579ae3b62512","s":"2027-01-01T09:19Z"}
 {"k":"VPR_Reborn.DisplayRotationStatus()","c":"5d829d6b4ad2","x":"Draws whether no combo action is stored and which coil weaponskill the rotation has locked in.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"VPR_Reborn.EmergencyAbility(IAction, out IAction?)","c":"b7f3a71333b8","s":"2026-12-31T20:24Z"}
 {"k":"VPR_Reborn.GeneralGCD(out IAction?)","c":"6ec7d5ff8b3f","s":"2026-12-31T20:24Z"}

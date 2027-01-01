@@ -8,8 +8,8 @@
 {"k":"SAM_Reborn.AttackAbility(IAction, out IAction?)","c":"0c328b170507","s":"2026-12-31T20:24Z"}
 {"k":"SAM_Reborn.BurstMedicineWindow","c":"cd16c3697d9b","s":"2026-12-31T18:00Z"}
 {"k":"SAM_Reborn.CountDownAction(float)","c":"47b9731b01c9","x":"Returns Meikyo Shisui once the seconds left reach the MeikyoShisuiCountdown setting, then True North in the last seconds, otherwise the base choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"SAM_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"83ac32916a2b","s":"2026-12-31T20:24Z"}
-{"k":"SAM_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"78e5845403e3","s":"2026-12-31T20:24Z"}
+{"k":"SAM_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"730e8b77b3c3","s":"2027-01-01T09:19Z"}
+{"k":"SAM_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"9862fa9daf42","s":"2027-01-01T09:19Z"}
 {"k":"SAM_Reborn.GeneralGCD(out IAction?)","c":"614bb75e0b30","s":"2026-12-31T20:24Z"}
 {"k":"SAM_Reborn.HealSingleAbility(IAction, out IAction?)","c":"74606191c27f","s":"2026-12-31T20:24Z"}
 {"k":"SAM_Reborn.HiganbanaComes","c":"412e15fff2a1","t":"0dfb0a576f4f","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}

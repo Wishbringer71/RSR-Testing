@@ -101,13 +101,7 @@ public sealed partial class DRG_Reborn : DragoonRotation
 			return base.DefenseAreaAbility(nextGCD, out act);
 		}
 
-		if (ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipComboCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (FeintPvE.CanUse(out act, skipComboCheck: true))
+		if (UseFeint(out act))
 		{
 			return true;
 		}
@@ -122,13 +116,7 @@ public sealed partial class DRG_Reborn : DragoonRotation
 			return base.DefenseSingleAbility(nextGCD, out act);
 		}
 
-		if (ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipComboCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (FeintPvE.CanUse(out act, skipComboCheck: true))
+		if (UseFeint(out act))
 		{
 			return true;
 		}

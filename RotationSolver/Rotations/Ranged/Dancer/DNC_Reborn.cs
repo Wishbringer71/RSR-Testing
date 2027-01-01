@@ -142,8 +142,7 @@ public sealed partial class DNC_Reborn : DancerRotation
 	protected override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
 		if ((!BurstDefense || (BurstDefense && !InBurstStatus))
-			&& BMRShouldRefreshBefore(BMRRaidwideIn, ShieldSambaPvE)
-			&& ShieldSambaPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& RefreshBeforeHit(ShieldSambaPvE, BMRRaidwideIn, out act))
 		{
 			return true;
 		}
@@ -160,8 +159,7 @@ public sealed partial class DNC_Reborn : DancerRotation
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
 		if ((!BurstDefense || (BurstDefense && !InBurstStatus))
-			&& BMRShouldRefreshBefore(DataCenter.BMRTankbusterTakenOnPlayerIn, ShieldSambaPvE)
-			&& ShieldSambaPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& RefreshBeforeHit(ShieldSambaPvE, DataCenter.BMRTankbusterTakenOnPlayerIn, out act))
 		{
 			return true;
 		}

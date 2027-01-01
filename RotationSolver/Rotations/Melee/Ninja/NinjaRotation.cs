@@ -810,14 +810,7 @@ public partial class NinjaRotation
 	[RotationDesc(ActionID.FeintPvE)]
 	protected sealed override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
-		if (ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& !StatusHelper.PlayerHasStatus(true, StatusID.Mudra)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		return (FeintPvE.CanUse(out act) && !StatusHelper.PlayerHasStatus(true, StatusID.Mudra)) || base.DefenseAreaAbility(nextGCD, out act);
+		return (!StatusHelper.PlayerHasStatus(true, StatusID.Mudra) && UseFeint(out act)) || base.DefenseAreaAbility(nextGCD, out act);
 	}
 
 	/// <inheritdoc/>
@@ -829,14 +822,7 @@ public partial class NinjaRotation
 			return true;
 		}
 
-		if (ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& !StatusHelper.PlayerHasStatus(true, StatusID.Mudra)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (!StatusHelper.PlayerHasStatus(true, StatusID.Mudra) && FeintPvE.CanUse(out act))
+		if (!StatusHelper.PlayerHasStatus(true, StatusID.Mudra) && UseFeint(out act))
 		{
 			return true;
 		}

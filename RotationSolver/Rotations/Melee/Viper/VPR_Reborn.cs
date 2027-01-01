@@ -239,8 +239,7 @@ public sealed partial class VPR_Reborn : ViperRotation
 		// special rule on the universal layer, so it gives way when the party is in danger.
 		if (EnoughWeaveTime
 			&& !HoldAreaDefenseForDamage(IsBurst && SerpentsIrePvE.CanUse(out _), "Viper: Serpent's Ire slot in burst")
-			&& ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& SustainMitigationDebuff(FeintPvE, out act))
 		{
 			return true;
 		}

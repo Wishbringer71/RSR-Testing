@@ -106,8 +106,8 @@
 {"k":"DNC_Reborn.CountDownAction(float)","c":"73c0ed1fef0f","t":"790e63356339","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DNC_Reborn.DanceFitsThePause","c":"911fdccfb101","t":"91d7044484c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DNC_Reborn.DanceSeconds","c":"83c1942e6464","t":"e8e458e42771","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
-{"k":"DNC_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"1735be6f5b0b","s":"2026-12-31T20:24Z"}
-{"k":"DNC_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"8897a2058cf6","s":"2027-01-01T07:52Z"}
+{"k":"DNC_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"dfe0a552a068","s":"2027-01-01T09:19Z"}
+{"k":"DNC_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"3b12fd363e9a","s":"2027-01-01T09:19Z"}
 {"k":"DNC_Reborn.DisplayRotationStatus()","c":"b96be10fd0ff","x":"Draws the results of the rotation's own decisions: burst status, Last Dance use, and whether Standard Step, Closed Position, the dance finish and Tillana would go now.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"DNC_Reborn.EmergencyAbility(IAction, out IAction?)","c":"a29f2768a553","t":"e59ddf74d329","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DNC_Reborn.FinishTheDance(out IAction?)","c":"7d58ece2cf8b","t":"7e3d1ecb6c3c","x":"Offers the dance finish once all steps are done: with an enemy nearer than 14 yalms, or without one in the last second of the step status. Returns false before the last step and while it holds the finish.","why":"'Hold until target is in range' is incomplete: it finishes without a target in the last second of the status and only once 2 or 4 steps are done (DNC_Reborn.cs:527-538).","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}

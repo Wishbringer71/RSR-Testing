@@ -12,8 +12,8 @@
 {"k":"GNB_Reborn.CartridgeSpender(int, out IAction?)","c":"0e4e2822deb6","t":"2d654ef1b38f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"GNB_Reborn.ChainOutdamagesAreaCombo(int)","c":"7a8bdd58be2a","t":"fb29b724b442","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"GNB_Reborn.CountDownAction(float)","c":"da785d4ebb43","x":"Returns Lightning Shot at the very end of the countdown, the burst medicine shortly before that, otherwise the base choice. remainTime is in seconds.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"GNB_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"cb33da33f5ec","s":"2026-12-31T20:24Z"}
-{"k":"GNB_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"d7763304cf98","s":"2026-12-31T20:24Z"}
+{"k":"GNB_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"dbfc21d0c587","s":"2027-01-01T09:19Z"}
+{"k":"GNB_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"1a1a5dbcd0b7","s":"2027-01-01T09:19Z"}
 {"k":"GNB_Reborn.EmergencyAbility(IAction, out IAction?)","c":"20aeddf48be9","s":"2026-12-31T20:24Z"}
 {"k":"GNB_Reborn.GeneralGCD(out IAction?)","c":"df971801433d","s":"2027-01-01T03:23Z"}
 {"k":"GNB_Reborn.GnashingFangStartsIn(int)","c":"c410ea441da7","t":"e81501ec5b78","w":"session-1741","s":"2027-01-01T03:23Z","v":[]}

@@ -59,8 +59,8 @@
 {"k":"MCH_Reborn.BurstMedicineWindow","c":"69215ab9079c","t":"4df9e6aedd43","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MCH_Reborn.BurstWeaveSlotContested","c":"41dc4c2451d9","t":"3950a45334ea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MCH_Reborn.CountDownAction(float)","c":"e59134a48c06","x":"Returns the countdown action: Air Anchor in the last second, or only at the pull with AirAnchorCountdown off, Reassemble before that, and the tincture while burst is allowed; otherwise the base choice. remainTime is in seconds.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MCH_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"d82530228a6b","s":"2026-12-31T20:24Z"}
-{"k":"MCH_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"d7519140709f","s":"2027-01-01T07:52Z"}
+{"k":"MCH_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"fbce85bfa539","s":"2027-01-01T09:19Z"}
+{"k":"MCH_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"75b333b68d1a","s":"2027-01-01T09:19Z"}
 {"k":"MCH_Reborn.DetonatorDue","c":"54b91ee0cab1","t":"4ec5da0b6ed4","w":"session-1736","s":"2027-01-01T02:44Z","v":[]}
 {"k":"MCH_Reborn.DisplayRotationStatus()","c":"4378bc373b50","x":"Draws the current step of the Automaton Queen battery sequence and whether the battery matches it now.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MCH_Reborn.EmergencyAbility(IAction, out IAction?)","c":"b3186c465177","s":"2026-12-31T20:24Z"}

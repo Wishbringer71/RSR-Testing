@@ -15,8 +15,8 @@ Provides the Ninja base for rotations: gauge values, mudra and replaced-action c
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | DeathfrogMediumPvEReady | = Service.GetAdjustedActionId(ActionID.HellfrogMediumPvE) == ActionID.DeathfrogMediumPvE | abgeleitet |
-| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: FeintPvE, base.DefenseAreaAbility(). | Auszug |
-| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: ShadeShiftPvE, FeintPvE, base.DefenseSingleAbility(). | Auszug |
+| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: UseFeint(), base.DefenseAreaAbility(). | Auszug |
+| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: ShadeShiftPvE, UseFeint(), base.DefenseSingleAbility(). | Auszug |
 | DisplayBaseStatus() | Draws the Ninja's debug lines: Ninki, Kazematoi, burst windows, Raiju stacks and which ninjutsu and follow-up actions are ready. | beschrieben |
 | DotonOutlived | Whether the enemies live through Doton's duration, its tooltip's "Duration": The Balance, Ninja Basic Guide, "Use on 2+ targets if targets remain in it for the full duration". | 1× bestätigt |
 | DotonPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.DotonPvE | abgeleitet |

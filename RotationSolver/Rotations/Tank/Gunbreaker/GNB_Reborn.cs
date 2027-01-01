@@ -126,14 +126,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (!noMercyHold
-			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (!noMercyHold && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (!noMercyHold && UseReprisal(out act))
 		{
 			return true;
 		}
@@ -245,13 +238,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (UseReprisal(out act))
 		{
 			return true;
 		}

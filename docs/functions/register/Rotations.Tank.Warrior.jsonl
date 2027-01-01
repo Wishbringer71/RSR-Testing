@@ -8,8 +8,8 @@
 {"k":"WAR_Reborn.BloodwhettingOrRawIntuition(out IAction?)","c":"fcf932c17479","s":"2026-12-31T18:00Z"}
 {"k":"WAR_Reborn.BurstMedicineWindow","c":"a2ea17d79d64","s":"2026-12-31T18:00Z"}
 {"k":"WAR_Reborn.CountDownAction(float)","c":"4edb97d3bdb4","x":"Returns Tomahawk at the very end of the countdown, otherwise the base choice. remainTime is in seconds.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"WAR_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"1c230a69d563","s":"2026-12-31T20:24Z"}
-{"k":"WAR_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"7ec777998a41","s":"2026-12-31T20:24Z"}
+{"k":"WAR_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"b57aed531cd3","s":"2027-01-01T09:19Z"}
+{"k":"WAR_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"f5aba1c2b1b5","s":"2027-01-01T09:19Z"}
 {"k":"WAR_Reborn.GeneralAbility(IAction, out IAction?)","c":"81dc66c07a67","s":"2026-12-31T20:24Z"}
 {"k":"WAR_Reborn.GeneralGCD(out IAction?)","c":"e27501398afd","s":"2026-12-31T20:24Z"}
 {"k":"WAR_Reborn.HasOwnArmsLengthPullRule","c":"e3ddff9231ce","s":"2026-12-31T18:00Z"}

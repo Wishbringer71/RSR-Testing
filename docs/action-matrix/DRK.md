@@ -109,7 +109,6 @@ direkt: 38 · nur gelesen: 2 · ungenutzt: 1 · über andere Aktion: 2
 | Impalement | Regel prüft | Torcleaver |
 | Living Shadow | Regel prüft | Hard Slash |
 | Quietus | Regel prüft | Bloodspiller |
-| Reprisal | Regel sperrt vorher | Oblation |
 | Salt and Darkness | StatusNeed SaltedEarth | Status SaltedEarth |
 | Souleater | ComboIds | Syphon Strike |
 | Stalwart Soul | ComboIds | Unleash |

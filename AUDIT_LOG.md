@@ -46783,6 +46783,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Gegenthese:* Der Umzug kostet einmal Übersicht in der Versionsgeschichte. `git log --follow` und `git blame -C` finden die Zeilen; der Preis fällt einmal an, der Konflikt bei jedem Sync.
 - *Prüfgrad:* Zeilenvergleich, Compile, alle Prüfungen.
 
+### A1805 · Eine Regel für Feint, Reprisal und die Minderungen der Fernkämpfer, wie schon für Addle (01.01.2027)
+
+- *Anlass:* Auftrag „doppelungen auflösen, synergieeffekte nutzen“. Beim Durchsehen der übrigen Fork-Member in Upstreams Dateien fiel auf, dass zwölf Rotationen dieselbe Bedingung je Abwehrzweig tragen.
+- *Befund:* Für Addle stand die Regel zentral (`UseAddle`). Für Feint standen zwölf Kopien, für Reprisal acht, für Troubadour, Tactician und Shield Samba sechs, je mit dem Status als zweiter Angabe neben der Aktion, die ihn schon selbst nennt.
+- *Umsetzung:* `SustainMitigationDebuff(Aktion)` liest die Status aus der Aktion; `UseAddle`, `UseFeint`, `UseReprisal` setzen darauf auf. `RefreshBeforeHit(Aktion, Zeit)` für die drei Fernkämpfer. Schnitter, Samurai und Viper fragen die Vorausschau und das einfache Feint einzeln, weil verschiedene Sperren davor stehen.
+- *Wirkung:* keine im Kampf. Je Frage entfällt ein angelegtes Array, und eine Berichtigung erreicht alle Jobs.
+- *Gegenthesen:* (1) „Die Zeile ohne Vorausschau stammt von Upstream, also Merge-Logistik“: Der Block des Forks davor fällt dafür ganz weg, in den einfachen Zweigen bleibt ein geändertes Wort statt fünf Zeilen. (2) „Ein Parameter für beide Sperren statt zweier Aufrufe“: Beide Sperren würden dann immer ausgewertet, und jede schreibt ihren Grund in die Spur, auch wenn das vorausschauende Feint schon fällt. (3) „`skipComboCheck` beim Dragoon entfällt“: Die Prüfung gilt nur für Waffenfertigkeiten und Zauber (`ActionBasicInfo.IsComboValid`), Feint ist keine.
+- *Nicht zusammengelegt:* Second Wind und Bloodbath – zwei Aufrufe ohne gemeinsame Bedingung, je Job mit eigener Sperre. Die Abwehr der Tanks (`CustomRotation_DefenseHold`) fragt nur den eigenen Status und eine zweite Bedingung, sie ist ein anderer Fall.
+- *Prüfgrad:* Diff je Stelle gelesen, Compile ohne Warnung, Aktionsmatrix, alle Prüfungen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

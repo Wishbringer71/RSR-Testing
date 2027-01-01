@@ -176,7 +176,7 @@ Information des Jobs.** `BLM_Reborn` zeigt es: Seine Helfer heißen `TryEnterSta
 der Taxonomie wie IceRecovery, und eine erzwungene Taxonomie würde die Datei verschlechtern. Beides in einen Bezeichner
 zu zwingen wäre der Fehler; die Reihenfolge ist gemeinsam, der Name gehört dem Job.
 
-Fork-eigener Code folgt der Konvention — `ShouldSustainMitigationDebuff`, `TrySustain…OnTank`, `UseAddle`,
+Fork-eigener Code folgt der Konvention — `SustainMitigationDebuff`, `TrySustain…OnTank`, `UseAddle`,
 `SwiftRaisePending` sind genau solche benannten Stufen mit Domänennamen.
 
 ## B · Gruppenebene

@@ -34,7 +34,7 @@ Rotation "Reborn", a GunbreakerRotation. (abgeleitet)
 | CartridgeSpender(int, out IAction?) | A cartridge on Fated Circle where its own count of enemies is met (2 by default, the reference's too), otherwise on Burst Strike: the same spend, one hit on everybody around instead of a bigger one on the target. | 1× bestätigt |
 | ChainOutdamagesAreaCombo(int) | The Gnashing Fang chain with its continuations once learned, for the count of enemies below Fated Circle. | 1× bestätigt |
 | CountDownAction(float) | Returns Lightning Shot at the very end of the countdown, the burst medicine shortly before that, otherwise the base choice. remainTime is in seconds. | beschrieben |
-| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: base.DefenseAreaAbility(), HeartOfLightPvE, ReprisalPvE, base.DefenseAreaAbility(). | Auszug |
+| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: base.DefenseAreaAbility(), HeartOfLightPvE, UseReprisal(), base.DefenseAreaAbility(). | Auszug |
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. | Auszug |
 | EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. Asks in this order, each under conditions of its own: JugularRipPvE, AbdomenTearPvE, EyeGougePvE, HypervelocityPvE, FatedBrandPvE, base.EmergencyAbility(). | Auszug |
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |

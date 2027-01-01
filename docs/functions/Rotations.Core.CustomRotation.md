@@ -480,6 +480,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | Record(string, string, bool, string) | One entry per scope and rule: several jobs ask the same rule for area and single-target defense in one frame, and the two can answer differently. | 1× bestätigt |
 | RecordActions | The actions that were used by player successfully. The first one is the latest successfully used one. WARNING: Do Not make this method the main of your rotation. | 1× bestätigt |
 | RecuperatePvPAllowed() | Whether Recuperate may go now (concept 25, "PvP: Gemeinsame Aktionen", A756): at least its healing is missing - read from the client's effect text ("Cure Potency: 16,000"; one potency is one HP in PvP), where upstream had 15,000 from … | 1× bestätigt |
+| RefreshBeforeHit(IBaseAction, float, out IAction?) | Lays a mitigation on the party again ahead of a predicted hit that outlasts the standing one ( BMRShouldRefreshBefore(float, IBaseAction)): Troubadour, Tactician, Shield Samba (concept 02, "Identisch in allen drei"). | beschrieben |
 | RefusalLeft(TankbusterForecast.Cast, uint, float) | Seconds until a refusal of the action for this cast runs out; zero when none runs. | 1× bestätigt |
 | Refused(TankbusterForecast.Cast, uint, float) | = RefusalLeft(cast, actionId, gcd) \> 0f | abgeleitet |
 | ResetTinctureHoldOnNewPull() | Forgets which reason for a missing tincture was last written to the trace, when a new pull has begun. | beschrieben |
@@ -534,6 +535,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | SurveyStunnableAfter(float, StatusID\[\], float, float, out int) | As SurveyHostileStatus, counting only the enemies that carry the status until outlasts seconds from now and outlive it by the stuns they still take, fullStun seconds the first. | 1× bestätigt |
 | SurveyStuns(float, out bool, out bool) | Surveys the stun state of the hostiles an area action would actually hit. How many hostiles were inside the radius. Zero means neither flag says anything. | 1× bestätigt |
 | SurveyStuns(float, out int, out bool, out bool) | As SurveyStuns(float, out bool, out bool), and additionally reports how many of the hostiles inside the radius are stunned. | 1× bestätigt |
+| SustainMitigationDebuff(IBaseAction, out IAction?, bool) | Lays the enemy mitigation debuff ahead of predicted damage or holds it up on a pack ( ShouldSustainMitigationDebuff, which counts the target's debuff from any source), by the statuses the action itself declares. | beschrieben |
 | SwiftcastBeforeGcd(out IAction?) | Swiftcast for a waiting raise, named by the GCD path only once no ability fits before the GCD any more (concept 11, "Im späten Webfenster, nicht im ersten"): named earlier, it would be the next GCD for every ability that reads it, and go … | 1× bestätigt |
 | SwiftcastComingForRaise | Is the rotation still going to spend Swiftcast on the raise? | beschrieben |
 | SwiftcastForDamage | Whether damage may take Swiftcast: where nothing is held for a raise, or where the player chose it explicitly. | 1× bestätigt |
@@ -598,12 +600,14 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | UpdatePreview() | Works out the actions the control window shows for each command, only while that window draws them. Nothing is executed; an error is logged once. | beschrieben |
 | UpdateServices() | Services outside the rotation, called every frame the player is loaded - whether RSR is on or off, in an area transition and in a cutscene too, after the frame's lists are built. | 1× bestätigt |
 | UpdateTankbusterPlan() | Concept 09, "Gemessener Tankbuster: das geringste Mittel": against a tankbuster the table has measured, the least means that survives it without risk. | 1× bestätigt |
-| UseAddle(out IAction?) | Addle for every job that has it, in the defense branches (concept 02, "Identisch in allen vier"; the Blue Mage too, concept 01, A943): refreshed ahead of predicted damage or held up on a pack ( ShouldSustainMitigationDebuff, which counts … | 1× bestätigt |
+| UseAddle(out IAction?) | Addle for every job that has it, in the defense branches (concept 02, "Identisch in allen vier"; the Blue Mage too, concept 01, A943): ahead of predicted damage or held up on a pack ( SustainMitigationDebuff), otherwise whenever the branch … | beschrieben |
 | UseBurstMedicine(out IAction?, bool) | Offers the job's tincture in act without using it. | beschrieben |
 | UsedWithin(uint, float) | The record is newest first and ordered by time, so the walk stops at the first entry older than the window. It is cleared with the fight, and so is every stretch. | 1× bestätigt |
+| UseFeint(out IAction?) | Feint for the melee jobs, in the defense branches (concept 02, "Identisch in allen sechs"), as UseAddle. | beschrieben |
 | UseHpPotion(IAction, float?, out IAction?) | Chooses an HP potion by the options for combat, time to kill and a living healer: the most HP restored now, on a tie the lower item level. | beschrieben |
 | UseMpPotion(IAction, float?, out IAction?) | Chooses the usable MP potion that restores the most, by option and outside combat only by its own option. One whose recast outlasts tinctureDue is left out, also when that is NaN (time not known); null holds nothing back. | beschrieben |
 | UsePhoenixDown(IAction, out IAction?) | Offers a Phoenix Down in act for the dead member RSR picked; it only reports the item, the action path uses it. True if one can be used now; false without such a member. | beschrieben |
+| UseReprisal(out IAction?) | Reprisal for the tanks, in the defense branches (concept 02, "Identisch in allen vier"), as UseAddle; on a single enemy as well. | beschrieben |
 | Value(PlanCandidate, float) | What a member takes off the hit by itself: its share of the predicted hit, and its barrier. | 1× bestätigt |
 | WaitingForActionUpdate | = false | abgeleitet |
 | WaitsBehindDefence(IAction?) | Whether act, chosen by an automatic heal path, heals only over time and waits a weave for the open defence: the mitigation has a deadline, the heal over time has none (concept 08, "Heilung vor dem angekündigten Treffer", A1687). | 1× bestätigt |

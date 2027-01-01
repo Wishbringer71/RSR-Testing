@@ -36,8 +36,8 @@ Rotation "Reborn", a ReaperRotation. (abgeleitet)
 | BurstMedicineWindow | In front of Arcane Circle where Death's Design is renewed for it early, otherwise under it. | 1× bestätigt |
 | CommunioStillComes | Whether Communio can still be cast before Enshroud ends if this GCD goes to another action. | beschrieben |
 | CountDownAction(float) | Returns Harpe once the seconds left fall below its cast time plus CountDownAhead, before that Soulsow if usable, otherwise the base choice. | beschrieben |
-| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: GluttonyPvE, EnshroudPvE, FeintPvE, base.DefenseAreaAbility(). | Auszug |
-| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: ArcaneCrestPvE, GluttonyPvE, EnshroudPvE, FeintPvE, base.DefenseSingleAbility(). | Auszug |
+| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: GluttonyPvE, EnshroudPvE, SustainMitigationDebuff(), FeintPvE, base.DefenseAreaAbility(). | Auszug |
+| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. | Auszug |
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |
 | HarvestMoonGoes(bool, out IAction?) | Harvest Moon, as an area attack on the number of enemies it asks for or on whatever it can reach. | beschrieben |
 | HasOwnAntiKnockbackGate | = true | abgeleitet |

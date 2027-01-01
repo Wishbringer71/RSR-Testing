@@ -136,8 +136,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 		// so it gives way when the party is in danger (A409).
 		if (EnoughWeaveTime
 			&& !HoldAreaDefenseForDamage(GluttonyPvE.CanUse(out _, skipAoeCheck: true) || EnshroudPvE.CanUse(out _), ResourceSlotHoldRule)
-			&& ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& SustainMitigationDebuff(FeintPvE, out act))
 		{
 			return true;
 		}
@@ -163,8 +162,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 		// gives way when the reaper or a tank is in the critical class (A409).
 		if (EnoughWeaveTime
 			&& !HoldSingleDefenseForDamage(GluttonyPvE.CanUse(out _, skipAoeCheck: true) || EnshroudPvE.CanUse(out _), ResourceSlotHoldRule)
-			&& ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& SustainMitigationDebuff(FeintPvE, out act))
 		{
 			return true;
 		}

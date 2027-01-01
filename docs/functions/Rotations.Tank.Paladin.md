@@ -37,7 +37,7 @@ Rotation "Reborn", a PaladinRotation. (abgeleitet)
 | BurstMedicineWindow | = HasFightOrFlight | abgeleitet |
 | CanHealSingleSpell | = base.CanHealSingleSpell && GcdHealsAllowed(GCDHeal) | abgeleitet |
 | CountDownAction(float) | Returns Holy Spirit once the seconds left fall below its cast time plus CountDownAhead, before that Divine Veil with DivineVeilCountdown on, otherwise the base choice. | beschrieben |
-| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: base.DefenseAreaAbility(), DivineVeilPvE, PassageOfArmsPvE, ReprisalPvE, base.DefenseAreaAbility(). | Auszug |
+| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: base.DefenseAreaAbility(), DivineVeilPvE, PassageOfArmsPvE, UseReprisal(), base.DefenseAreaAbility(). | Auszug |
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. | Auszug |
 | DisplayRotationStatus() | ImGui.Text($"Use Oath: {UseOath(out \_)}"); | abgeleitet |
 | EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. | Auszug |

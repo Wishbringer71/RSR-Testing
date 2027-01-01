@@ -206,14 +206,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 		// Held while a barrier waits to be spent - see HoldMitigationForBarrier. Reprisal takes 10%
 		// off the stream that has to break The Blackest Night within its seven seconds.
-		if (!burstHold && !stretched && !HoldMitigationForBarrier(true, false)
-			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (!burstHold && !stretched && !HoldMitigationForBarrier(true, false) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (!burstHold && !stretched && !HoldMitigationForBarrier(true, false) && UseReprisal(out act))
 		{
 			return true;
 		}
@@ -415,14 +408,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		// Same hold as in the area path, and for the same reason: on a group pull the barrier's
 		// reward depends on the stream that Reprisal would thin. In a boss fight the condition is
 		// false by the hostile count, so a tankbuster keeps its mitigation.
-		if (!HoldMitigationForBarrier(false, false)
-			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (!HoldMitigationForBarrier(false, false) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (!HoldMitigationForBarrier(false, false) && UseReprisal(out act))
 		{
 			return true;
 		}

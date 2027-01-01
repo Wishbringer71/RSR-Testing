@@ -183,13 +183,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 	[RotationDesc(ActionID.FeintPvE)]
 	protected override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
-		if (ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (FeintPvE.CanUse(out act))
+		if (UseFeint(out act))
 		{
 			return true;
 		}
@@ -236,13 +230,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 			return true;
 		}
 
-		if (ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (FeintPvE.CanUse(out act))
+		if (UseFeint(out act))
 		{
 			return true;
 		}

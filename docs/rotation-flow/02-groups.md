@@ -294,8 +294,8 @@ flowchart TD
      *Optionen, Flächen-Combo ab zwei Gegnern*. Die Zahl stammt aus Upstreams Vorgänger (24.02.2024), ohne Begründung
      dort; sie bleibt aus den Gründen dieser Bilanz.
 4. **Kein Raise.** Die GCD-Heilung des Paladins steht unter „Wo die Gruppe auseinanderläuft“.
-5. **Reflexion in Flächen- und Einzelabwehr** nach der zentralen Regel für Gegner-Debuffs
-   (`ShouldSustainMitigationDebuff`), bei allen vier. Am Tankbuster wartet sie (`KeepsPartyHelpForRaidwide`, für jede Rolle), wenn
+5. **Reflexion in Flächen- und Einzelabwehr** über `UseReprisal`, die zentrale Regel für Gegner-Debuffs
+   (Konzept 03, „C2“), bei allen vier. Am Tankbuster wartet sie (`KeepsPartyHelpForRaidwide`, für jede Rolle), wenn
    jeder Getroffene gedeckt ist und ein Raidwide nach ihrem Ende und vor ihrer neuen Bereitschaft
    angesagt ist; sie weicht bei Gefährdungsklasse 1 (Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“; A244).
 6. **Abtausch (Arm’s Length) im Pull für seine Verlangsamung, nie auf einen Boss** (`ArmsLengthSlowsPull`, A194, A236):
@@ -655,8 +655,10 @@ flowchart TD
 
 ### Identisch in allen sechs
 
-1. **Feint-Sustain** über `ShouldSustainMitigationDebuff(StatusID.Feint)` in `DefenseAreaAbility` **und**
-   `DefenseSingleAbility` bei jedem der sechs; beim Ninja in `NinjaRotation`, `DefenseAreaAbility` dort versiegelt.
+1. **Feint-Sustain** in `DefenseAreaAbility` **und** `DefenseSingleAbility` bei jedem der sechs; beim Ninja in
+   `NinjaRotation`, `DefenseAreaAbility` dort versiegelt. Dragoon, Mönch und Ninja fragen `UseFeint`. Schnitter, Samurai und Viper
+   halten das vorausschauende und das einfache Feint mit verschiedenen Sperren zurück (Konzept 08, „Die Abwehrsperren“) und
+   fragen deshalb `SustainMitigationDebuff` und Feint einzeln.
 2. **`HealSingleAbility`** (Second Wind/Bloodbath) bei allen sechs; beim Mönch trägt `HealAreaAbility` dazu Earth's Reply (Flächenheilung, Potenz 300, nur unter Earth's
    Rumination) und Mantra (+10 % empfangene Heilung für 15 s, heilt selbst nicht; xivapi 36944 und 65, 17.12.2026).
 
@@ -1194,7 +1196,7 @@ flowchart TD
 ### Identisch in allen drei
 
 1. **Gruppen-Minderung** (Troubadour/Tactician/Shield Samba) —
-   dieselbe Rolle, dieselbe Dauer (15 s), dieselbe BMR-Auslösung (`BMRShouldRefreshBefore` vor Raidwide und
+   dieselbe Rolle, dieselbe Dauer (15 s), dieselbe BMR-Auslösung (`RefreshBeforeHit` vor Raidwide und
    Tankbuster). Die drei sind eine Familie: Die neue ersetzt die stehende, gleich von wem, und aufgefrischt wird nur,
    wenn keine der drei den angekündigten Treffer noch abdeckt (Konzept 08, „Eine fremde Minderung derselben Familie
    zählt wie die eigene", A592).
@@ -1235,7 +1237,7 @@ flowchart TD
 
 ### Identisch in allen vier
 
-1. **Addle-Sustain** über `UseAddle` (`ShouldSustainMitigationDebuff(StatusID.Addle)`, sonst Addle ohne Ziel-Status)
+1. **Addle-Sustain** über `UseAddle` (zentral, Konzept 03, „C2“)
    in beiden Defense-Slots; derselbe Helfer beim Blaumagier (A943).
 2. **Ein Zustandsautomat als Kern**, Filler nur als Rest.
 

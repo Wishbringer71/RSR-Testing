@@ -14,8 +14,8 @@
 {"k":"RPR_Reborn.BurstMedicineWindow","c":"2e1091da9a5b","t":"daaff71f5f7f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"RPR_Reborn.CommunioStillComes","c":"675585be62a4","t":"eb6e15322381","w":"session-1756","s":"2027-01-01T05:16Z","v":[]}
 {"k":"RPR_Reborn.CountDownAction(float)","c":"a7b45c806eb1","x":"Returns Harpe once the seconds left fall below its cast time plus CountDownAhead, before that Soulsow if usable, otherwise the base choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"RPR_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"12e600f7662d","s":"2026-12-31T20:24Z"}
-{"k":"RPR_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"b188617f7e92","s":"2026-12-31T20:24Z"}
+{"k":"RPR_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"92ca4cbc513a","s":"2027-01-01T09:19Z"}
+{"k":"RPR_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"e5974ffc0e9c","s":"2027-01-01T09:19Z"}
 {"k":"RPR_Reborn.GeneralGCD(out IAction?)","c":"1feab153ae7d","s":"2027-01-01T05:16Z"}
 {"k":"RPR_Reborn.HarvestMoonGoes(bool, out IAction?)","c":"fe58833ddf25","t":"0ae5534f7633","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
 {"k":"RPR_Reborn.HasOwnAntiKnockbackGate","c":"29abc2b3eeb9","s":"2026-12-31T18:00Z"}

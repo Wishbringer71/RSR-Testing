@@ -42,8 +42,8 @@ Rotation "Reborn", a BardRotation. (abgeleitet)
 | CanUseApexArrow(out IAction) | Decides when Apex Arrow goes. | beschrieben |
 | ComesByNextGcd(IBaseAction) | = Presses(song) && (!InCombat \|\| (song.Cooldown.IsCoolingDown && song.Cooldown.WillHaveOneChargeGCD())) | abgeleitet |
 | CountDownAction(float) | Defines logic for actions to take during the countdown before combat starts. | **verlässlich** |
-| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: TroubadourPvE, base.DefenseAreaAbility(). | Auszug |
-| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: TroubadourPvE, base.DefenseSingleAbility(). | Auszug |
+| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: RefreshBeforeHit(), TroubadourPvE, base.DefenseAreaAbility(). | Auszug |
+| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: RefreshBeforeHit(), TroubadourPvE, base.DefenseSingleAbility(). | Auszug |
 | DispelAbility(IAction, out IAction?) | As CustomRotation.DispelAbility: Determines if a dispel ability can be used. Asks in this order, each under conditions of its own: TheWardensPaeanPvE, base.DispelAbility(). | Auszug |
 | DotGoesBeforeArea(out IAction?) | A bite that is not on its target yet, ahead of the area attack where it brings more until the enemy falls: behind it, no boss with adds ever got one (concept 03, "Fälliger DoT vor dem Flächenzauber", A1465). | 1× bestätigt |
 | DotsReadyForBurst | Both bites where they are laid at all; a pack and an enemy the settings leave out get none (concept 01, A1603). | 1× bestätigt |

@@ -490,6 +490,7 @@
 {"k":"CustomRotation.Record(string, string, bool, string)","c":"5a009c0753e7","t":"24efb48de114","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.RecordActions","c":"717d09d8888c","t":"44a0930f45a6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.RecuperatePvPAllowed()","c":"ecb6ba6db41e","t":"847a6f2890d5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.RefreshBeforeHit(IBaseAction, float, out IAction?)","c":"362b9d8ef246","t":"de3360bdf443","w":"session-1805","s":"2027-01-01T09:19Z","v":[]}
 {"k":"CustomRotation.RefusalLeft(TankbusterForecast.Cast, uint, float)","c":"5722712b939e","t":"d4883ade9869","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Refused(TankbusterForecast.Cast, uint, float)","c":"8377007ffd5c","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.ResetTinctureHoldOnNewPull()","c":"17f85a0b5ef8","t":"b90209a1a8a4","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -550,6 +551,7 @@
 {"k":"CustomRotation.SurveyStunnableAfter(float, StatusID[], float, float, out int)","c":"53e08611328d","t":"85a9f2b82b94","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.SurveyStuns(float, out bool, out bool)","c":"40949e746d37","t":"ae3867fa1131","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.SurveyStuns(float, out int, out bool, out bool)","c":"4ea2181b2657","t":"9bcf0e59852e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.SustainMitigationDebuff(IBaseAction, out IAction?, bool)","c":"1bd92a039465","t":"2fa4b94a36e3","w":"session-1805","s":"2027-01-01T09:19Z","v":[]}
 {"k":"CustomRotation.SwiftHelps()","c":"5f8940254cf2","t":"19b2b2ca1ae7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.SwiftcastBeforeGcd(out IAction?)","c":"9fc8b183d8b2","t":"f09499a78e88","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.SwiftcastComingForRaise","c":"d01463e90d29","t":"3537795c2f07","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
@@ -616,11 +618,13 @@
 {"k":"CustomRotation.UpdatePreview()","c":"fb0b761b87f5","x":"Works out the actions the control window shows for each command, only while that window draws them. Nothing is executed; an error is logged once.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.UpdateServices()","c":"9459c77ad211","t":"c55b8c986a14","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.UpdateTankbusterPlan()","c":"bd13aa102a86","t":"f651a94d3ddd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.UseAddle(out IAction?)","c":"b46fb29f739f","t":"6a57ac0e88cc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.UseAddle(out IAction?)","c":"81faf9458001","t":"b29ea7c1749b","w":"session-1805","s":"2027-01-01T09:19Z","v":[]}
 {"k":"CustomRotation.UseBurstMedicine(out IAction?, bool)","c":"b9428d34d87c","t":"a464b2ce86c0","x":"Offers the job's tincture in act without using it. A call in combat also marks the rotation's burst for the burst clock. False out of combat without a countdown or with burst off, where the setting allows none, while it waits for a later burst or a pause's end, or when none can be used.","why":"It only asks CanUse, and it writes _asksForTinctureInCombat and BurstClock.NoteAsk, RotationSolver/Rotations/Core/CustomRotation_Items.cs:115-182","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"CustomRotation.UseFeint(out IAction?)","c":"f3986c758352","t":"0353a4dbbd1a","w":"session-1805","s":"2027-01-01T09:19Z","v":[]}
 {"k":"CustomRotation.UseHpPotion(IAction, float?, out IAction?)","c":"4681586eff1b","x":"Chooses an HP potion by the options for combat, time to kill and a living healer: the most HP restored now, on a tie the lower item level. A tankbuster that calls for it lifts the health threshold; otherwise a pending Phoenix Down or tinctureDue can hold it back. If none goes, a regenerating content potion may.","w":"session-1732","s":"2027-01-01T02:16Z","v":[]}
 {"k":"CustomRotation.UseMpPotion(IAction, float?, out IAction?)","c":"c5d0eb956f0d","x":"Chooses the usable MP potion that restores the most, by option and outside combat only by its own option. One whose recast outlasts tinctureDue is left out, also when that is NaN (time not known); null holds nothing back.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"CustomRotation.UsePhoenixDown(IAction, out IAction?)","c":"d79f0f957e9a","t":"5af32fdfebe5","x":"Offers a Phoenix Down in act for the dead member RSR picked; it only reports the item, the action path uses it. True if one can be used now; false without such a member.","why":"It does not use the item, it only returns it in act, RotationSolver/Rotations/Core/CustomRotation_Items.cs:65-92","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"CustomRotation.UseReprisal(out IAction?)","c":"faa38e6fa5ae","t":"8490f9b51530","w":"session-1805","s":"2027-01-01T09:19Z","v":[]}
 {"k":"CustomRotation.UsedWithin(uint, float)","c":"331e12aba826","t":"0239ca18b480","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Value(PlanCandidate, float)","c":"7a4cbd05e1a3","t":"f821b6d7c3ee","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.WaitingForActionUpdate","c":"e56ad6c73c68","s":"2026-12-31T18:00Z"}

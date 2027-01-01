@@ -31,8 +31,8 @@ Rotation "Reborn", a SamuraiRotation. (abgeleitet)
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. | Auszug |
 | BurstMedicineWindow | = HasOgiNamikiri \|\| HasZanshinReady \|\| (!OgiNamikiriPvE.EnoughLevel && GroupBurstWindow) | abgeleitet |
 | CountDownAction(float) | Returns Meikyo Shisui once the seconds left reach the MeikyoShisuiCountdown setting, then True North in the last seconds, otherwise the base choice. | beschrieben |
-| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: FeintPvE, TengentsuPvE, ThirdEyePvE, base.DefenseAreaAbility(). | Auszug |
-| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: FeintPvE, TengentsuPvE, ThirdEyePvE, base.DefenseSingleAbility(). | Auszug |
+| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: SustainMitigationDebuff(), FeintPvE, TengentsuPvE, ThirdEyePvE, base.DefenseAreaAbility(). | Auszug |
+| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: SustainMitigationDebuff(), FeintPvE, TengentsuPvE, ThirdEyePvE, base.DefenseSingleAbility(). | Auszug |
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |
 | HealSingleAbility(IAction, out IAction?) | As CustomRotation.HealSingleAbility: The ability that heals a single character. Asks in this order, each under conditions of its own: SecondWindPvE, BloodbathPvE, base.HealSingleAbility(). | Auszug |
 | HiganbanaComes | Checks whether Higanbana may go on the enemy you attack: not on several enemies under that option, nor, outside high-end duties, on one that falls before it pays. | beschrieben |

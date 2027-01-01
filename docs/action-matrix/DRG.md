@@ -114,7 +114,6 @@ direkt: 40
 | Drakesbane | ComboIds | Wheeling Thrust |
 | Elusive Jump | Regel sperrt vorher | Stardiver |
 | Fang and Claw | ComboIds | Heavens' Thrust |
-| Feint | Regel sperrt vorher | Stardiver |
 | Full Thrust | ComboIds | Lance Barrage |
 | Full Thrust | ComboIds | Vorpal Thrust |
 | Geirskogul | Regel sperrt vorher | Disembowel |

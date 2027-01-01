@@ -29,8 +29,8 @@ Rotation "Reborn", a DragoonRotation. (abgeleitet)
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. | Auszug |
 | BurstMedicineWindow | = HasBattleLitany | abgeleitet |
 | CountDownAction(float) | Winged Glide deals no damage; The Balance: "use it freely whenever you need to gapclose" - at the pull only from beyond melee range (A347). | 1× bestätigt |
-| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: base.DefenseAreaAbility(), FeintPvE, base.DefenseAreaAbility(). | Auszug |
-| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: base.DefenseSingleAbility(), FeintPvE, base.DefenseSingleAbility(). | Auszug |
+| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: base.DefenseAreaAbility(), UseFeint(), base.DefenseAreaAbility(). | Auszug |
+| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: base.DefenseSingleAbility(), UseFeint(), base.DefenseSingleAbility(). | Auszug |
 | EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. Asks in this order, each under conditions of its own: StardiverPvE, base.EmergencyAbility(). | Auszug |
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |
 | HealSingleAbility(IAction, out IAction?) | As CustomRotation.HealSingleAbility: The ability that heals a single character. Asks in this order, each under conditions of its own: base.HealSingleAbility(), SecondWindPvE, BloodbathPvE, base.HealSingleAbility(). | Auszug |

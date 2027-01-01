@@ -63,8 +63,8 @@ Rotation "Reborn", a DancerRotation. (abgeleitet)
 | CountDownAction(float) | Override the method for actions to be taken during countdown phase of combat | 1× bestätigt |
 | DanceFitsThePause | In a pause of the fight the steps cost no attack, and the finish waits for the returning enemy (concept 03, "K6 – Aufbauende Abläufe je Job", A1472). | 1× bestätigt |
 | DanceSeconds | Returns how many seconds a dance waits for its finish, read from the Standard Step tooltip because both dances state the same; 0 when the tooltip states no readable duration. | beschrieben |
-| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: ShieldSambaPvE, base.DefenseAreaAbility(). | Auszug |
-| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: ShieldSambaPvE, base.DefenseSingleAbility(). | Auszug |
+| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: RefreshBeforeHit(), ShieldSambaPvE, base.DefenseAreaAbility(). | Auszug |
+| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: RefreshBeforeHit(), ShieldSambaPvE, base.DefenseSingleAbility(). | Auszug |
 | DisplayRotationStatus() | Draws the results of the rotation's own decisions: burst status, Last Dance use, and whether Standard Step, Closed Position, the dance finish and Tillana would go now. | beschrieben |
 | EmergencyAbility(IAction, out IAction?) | Override the method for handling emergency abilities | 1× bestätigt |
 | FinishTheDance(out IAction?) | Offers the dance finish once all steps are done: with an enemy nearer than 14 yalms, or without one in the last second of the step status. Returns false before the last step and while it holds the finish. | beschrieben |

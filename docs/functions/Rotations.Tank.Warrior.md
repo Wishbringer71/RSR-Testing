@@ -31,7 +31,7 @@ Rotation "Reborn", a WarriorRotation. (abgeleitet)
 | BloodwhettingOrRawIntuition(out IAction?) | = BloodwhettingPvE.CanUse(out act) \|\| (!BloodwhettingPvE.Info.EnoughLevelAndQuest() && RawIntuitionPvE.CanUse(out act)) | abgeleitet |
 | BurstMedicineWindow | = StatusHelper.PlayerHasStatus(true, StatusID.PrimalRendReady, StatusID.InnerRelease, StatusID.Berserk) | abgeleitet |
 | CountDownAction(float) | Returns Tomahawk at the very end of the countdown, otherwise the base choice. remainTime is in seconds. | beschrieben |
-| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: base.DefenseAreaAbility(), ShakeItOffPvE, ReprisalPvE, base.DefenseAreaAbility(). | Auszug |
+| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: base.DefenseAreaAbility(), ShakeItOffPvE, UseReprisal(), base.DefenseAreaAbility(). | Auszug |
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. | Auszug |
 | GeneralAbility(IAction, out IAction?) | As CustomRotation.GeneralAbility: The ability that can be used anywhere. Asks in this order, each under conditions of its own: BloodwhettingOrRawIntuition(), base.GeneralAbility(). | Auszug |
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |

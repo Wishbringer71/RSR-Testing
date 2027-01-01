@@ -229,13 +229,7 @@ public sealed partial class PLD_Reborn : PaladinRotation
 			return true;
 		}
 
-		if (ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (UseReprisal(out act))
 		{
 			return true;
 		}
@@ -278,14 +272,8 @@ public sealed partial class PLD_Reborn : PaladinRotation
 				return true;
 			}
 
-			if (ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-				&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-			{
-				return true;
-			}
-
 			// If Reprisal can be used, use it and return true.
-			if (ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+			if (UseReprisal(out act))
 			{
 				return true;
 			}

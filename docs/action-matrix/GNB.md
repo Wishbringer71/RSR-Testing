@@ -244,8 +244,6 @@ direkt: 42 · nur gelesen: 3 · ungenutzt: 1
 | Reign of Beasts | Regel prüft | Double Down |
 | Reign of Beasts | Regel prüft | Gnashing Fang |
 | Reign of Beasts | Regel sperrt vorher | No Mercy |
-| Reprisal | Regel sperrt vorher | Gnashing Fang |
-| Reprisal | Regel sperrt vorher | No Mercy |
 | Savage Claw | Regel sperrt vorher | Bloodfest |
 | Savage Claw | Regel sperrt vorher | No Mercy |
 | Solid Barrel | Regel sperrt vorher | Bloodfest |

@@ -65,8 +65,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 	{
 		// Gated on EnoughWeaveTime rather than !HasZanshinReady, which can persist for several GCDs.
 		if (EnoughWeaveTime
-			&& ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& SustainMitigationDebuff(FeintPvE, out act))
 		{
 			return true;
 		}

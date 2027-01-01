@@ -58,8 +58,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 	{
 		// EnoughWeaveTime is a clip-safety check, not a preference gate, so it is kept here.
 		if (EnoughWeaveTime
-			&& ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& SustainMitigationDebuff(FeintPvE, out act))
 		{
 			return true;
 		}

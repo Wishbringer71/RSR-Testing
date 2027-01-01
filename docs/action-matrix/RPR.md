@@ -147,8 +147,6 @@ direkt: 42 · über andere Aktion: 3
 | Executioner's Guillotine | Regel prüft | Executioner's Gallows |
 | Executioner's Guillotine | Regel prüft | Executioner's Gibbet |
 | Executioner's Guillotine | Regel prüft | Gluttony |
-| Feint | Regel prüft | Enshroud |
-| Feint | Regel prüft | Gluttony |
 | Gluttony | Regel prüft | Communio |
 | Gluttony | Regel prüft | Enshroud |
 | Gluttony | Regel prüft | Feint |

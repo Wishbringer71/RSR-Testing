@@ -290,13 +290,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			return true;
 		}
 
-		if (ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (UseReprisal(out act))
 		{
 			return true;
 		}
@@ -323,13 +317,7 @@ public sealed partial class WAR_Reborn : WarriorRotation
 			return true;
 		}
 
-		if (ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (UseReprisal(out act))
 		{
 			return true;
 		}

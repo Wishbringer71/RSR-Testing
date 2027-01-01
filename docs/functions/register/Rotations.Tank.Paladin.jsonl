@@ -9,8 +9,8 @@
 {"k":"PLD_Reborn.BurstMedicineWindow","c":"71a9c9638bfc","s":"2026-12-31T18:00Z"}
 {"k":"PLD_Reborn.CanHealSingleSpell","c":"29d2f8525ff2","s":"2026-12-31T18:00Z"}
 {"k":"PLD_Reborn.CountDownAction(float)","c":"8f48f849fb5c","x":"Returns Holy Spirit once the seconds left fall below its cast time plus CountDownAhead, before that Divine Veil with DivineVeilCountdown on, otherwise the base choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"PLD_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"128667850921","s":"2026-12-31T20:24Z"}
-{"k":"PLD_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"6f62ef9b5c3c","s":"2026-12-31T20:24Z"}
+{"k":"PLD_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"3d0a6a89c6c1","s":"2027-01-01T09:19Z"}
+{"k":"PLD_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"4388548cfb48","s":"2027-01-01T09:19Z"}
 {"k":"PLD_Reborn.DisplayRotationStatus()","c":"d484eb44e03e","s":"2026-12-31T18:00Z"}
 {"k":"PLD_Reborn.EmergencyAbility(IAction, out IAction?)","c":"bc9039b842b9","s":"2027-01-01T07:22Z"}
 {"k":"PLD_Reborn.GeneralAbility(IAction, out IAction?)","c":"d298be248a4c","s":"2026-12-31T20:24Z"}

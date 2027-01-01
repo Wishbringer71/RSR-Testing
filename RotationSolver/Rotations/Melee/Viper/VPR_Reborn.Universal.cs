@@ -19,8 +19,7 @@ public sealed partial class VPR_Reborn : ViperRotation
 		// universal layer and gives way when the player or a tank is in the critical class.
 		if (EnoughWeaveTime
 			&& !HoldSingleDefenseForDamage(IsBurst && SerpentsIrePvE.CanUse(out _), "Viper: Serpent's Ire slot in burst")
-			&& ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& SustainMitigationDebuff(FeintPvE, out act))
 		{
 			return true;
 		}

@@ -31,8 +31,8 @@ Rotation "Reborn", a ViperRotation. (abgeleitet)
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. Asks in this order, each under conditions of its own: SerpentsIrePvE, base.AttackAbility(). | Auszug |
 | BurstMedicineWindow | From 5 seconds before Serpent's Ire comes off cooldown on, and while it stands ready (A342). | 1× bestätigt |
 | CountDownAction(float) | The Balance's opener dashes with Slither at -0.5 s; only from beyond melee range (A347). | 1× bestätigt |
-| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: SerpentsIrePvE, FeintPvE, base.DefenseAreaAbility(). | Auszug |
-| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: SerpentsIrePvE, FeintPvE, base.DefenseSingleAbility(). | Auszug |
+| DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: SerpentsIrePvE, SustainMitigationDebuff(), FeintPvE, base.DefenseAreaAbility(). | Auszug |
+| DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: SerpentsIrePvE, SustainMitigationDebuff(), FeintPvE, base.DefenseSingleAbility(). | Auszug |
 | DisplayRotationStatus() | Draws whether no combo action is stored and which coil weaponskill the rotation has locked in. | beschrieben |
 | EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. | Auszug |
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |

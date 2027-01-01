@@ -147,8 +147,8 @@
 {"k":"NIN_Reborn.WaitingForActionUpdate","c":"ef65e3629c9f","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation","c":"373e90728f7e","t":"e84e42c1f183","x":"Provides the Ninja base for rotations: gauge values, mudra and replaced-action checks, area against single-target choices by potency, and the settings of its PvE and PvP actions.","why":"Text describes only the PvP partial, not the class, NinjaRotation.cs:5","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"NinjaRotation.DeathfrogMediumPvEReady","c":"24dfe80c39e5","s":"2026-12-31T18:00Z"}
-{"k":"NinjaRotation.DefenseAreaAbility(IAction, out IAction?)","c":"dc931b73b86c","s":"2026-12-31T20:24Z"}
-{"k":"NinjaRotation.DefenseSingleAbility(IAction, out IAction?)","c":"a5dfac795756","s":"2026-12-31T20:24Z"}
+{"k":"NinjaRotation.DefenseAreaAbility(IAction, out IAction?)","c":"b0ad1a62d0f8","s":"2027-01-01T09:19Z"}
+{"k":"NinjaRotation.DefenseSingleAbility(IAction, out IAction?)","c":"9b6e3b6bd1b9","s":"2027-01-01T09:19Z"}
 {"k":"NinjaRotation.DisplayBaseStatus()","c":"8db9a29493d8","x":"Draws the Ninja's debug lines: Ninki, Kazematoi, burst windows, Raiju stacks and which ninjutsu and follow-up actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"NinjaRotation.DotonOutlived","c":"cbd1ea956165","t":"623fa0154ab8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NinjaRotation.DotonPvEReady","c":"4a27ca3343ec","s":"2026-12-31T18:00Z"}

@@ -246,14 +246,58 @@ public partial class CustomRotation
 	protected static bool DashDamageTarget => HostileTarget is { } target && target.IsBossFromIcon();
 
 	/// <summary>
+	/// Lays the enemy mitigation debuff ahead of predicted damage or holds it up on a pack
+	/// (<see cref="ShouldSustainMitigationDebuff"/>, which counts the target's debuff from any source), by the statuses
+	/// the action itself declares. False otherwise; the plain use is the caller's next question, because a rotation may
+	/// hold the two back for different reasons (concept 03, "C2").
+	/// </summary>
+	/// <param name="debuff">Addle, Feint or Reprisal.</param>
+	protected static bool SustainMitigationDebuff(IBaseAction debuff, out IAction? act, bool skipAoeCheck = false)
+	{
+		act = null;
+		return debuff.Setting.TargetStatusProvide is { Length: > 0 } statuses
+			&& ShouldSustainMitigationDebuff(statuses)
+			&& debuff.CanUse(out act, skipStatusProvideCheck: true, skipAoeCheck: skipAoeCheck);
+	}
+
+	/// <summary>
 	/// Addle for every job that has it, in the defense branches (concept 02, "Identisch in allen vier"; the Blue Mage too,
-	/// concept 01, A943): refreshed ahead of predicted damage or held up on a pack (<see cref="ShouldSustainMitigationDebuff"/>,
-	/// which counts the target's Addle from any source), otherwise whenever the branch opened and the target lacks it.
+	/// concept 01, A943): ahead of predicted damage or held up on a pack (<see cref="SustainMitigationDebuff"/>),
+	/// otherwise whenever the branch opened and the target lacks it.
 	/// </summary>
 	protected bool UseAddle(out IAction? act)
 	{
-		return (ShouldSustainMitigationDebuff(StatusID.Addle) && AddlePvE.CanUse(out act, skipStatusProvideCheck: true))
-			|| AddlePvE.CanUse(out act);
+		return SustainMitigationDebuff(AddlePvE, out act) || AddlePvE.CanUse(out act);
+	}
+
+	/// <summary>
+	/// Feint for the melee jobs, in the defense branches (concept 02, "Identisch in allen sechs"), as
+	/// <see cref="UseAddle"/>.
+	/// </summary>
+	protected bool UseFeint(out IAction? act)
+	{
+		return SustainMitigationDebuff(FeintPvE, out act) || FeintPvE.CanUse(out act);
+	}
+
+	/// <summary>
+	/// Reprisal for the tanks, in the defense branches (concept 02, "Identisch in allen vier"), as
+	/// <see cref="UseAddle"/>; on a single enemy as well.
+	/// </summary>
+	protected bool UseReprisal(out IAction? act)
+	{
+		return SustainMitigationDebuff(ReprisalPvE, out act, skipAoeCheck: true) || ReprisalPvE.CanUse(out act, skipAoeCheck: true);
+	}
+
+	/// <summary>
+	/// Lays a mitigation on the party again ahead of a predicted hit that outlasts the standing one
+	/// (<see cref="BMRShouldRefreshBefore(float, IBaseAction)"/>): Troubadour, Tactician, Shield Samba (concept 02,
+	/// "Identisch in allen drei"). False otherwise; the plain use is the caller's next question.
+	/// </summary>
+	/// <param name="hitIn">Seconds until the predicted hit, one of the BMR*In values.</param>
+	protected static bool RefreshBeforeHit(IBaseAction mitigation, float hitIn, out IAction? act)
+	{
+		act = null;
+		return BMRShouldRefreshBefore(hitIn, mitigation) && mitigation.CanUse(out act, skipStatusProvideCheck: true);
 	}
 
 	/// <summary>

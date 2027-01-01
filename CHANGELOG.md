@@ -15,6 +15,13 @@ are not reconstructed here.
 
 ## Unreleased
 
+### New in RotationSolver: `CustomRotation.UseFeint`, `UseReprisal`, `SustainMitigationDebuff`, `RefreshBeforeHit`
+
+`UseFeint` and `UseReprisal` do for Feint and Reprisal what `UseAddle` does for Addle: laid ahead of predicted damage or
+held up on a pack, otherwise whenever the defense branch opened. `SustainMitigationDebuff` is the first half alone, for a
+rotation that holds the two back for different reasons. `RefreshBeforeHit` lays Troubadour, Tactician or Shield Samba
+again ahead of a predicted hit.
+
 ### Changed in RotationSolver: eight protections on a member read the target's status from anyone
 
 `CanUse` of Divine Benison, Aquaveil, Exaltation, Haima, Krasis, The Blackest Night, Heart of Stone and Heart of Corundum now fails on a target that
