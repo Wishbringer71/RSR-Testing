@@ -46546,6 +46546,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt, weil der Verlauf unter die Linie fällt – der große Einzeltreffer kündigt sich im Verlauf nicht an; (2) Option falsch, weil Benediktion dem nächsten Tankbuster fehlt – einmal je Aktion und Version; (3) nichts ändert sich – im laufenden Patch nach dem ersten Besuch.
 - *Prüfgrad:* Prüfskript, Compile, gelesen; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1779 · Äquilibrium geht im letzten GCD von Holmgang, nicht erst danach (01.01.2027)
+
+- *Anlass:* Codefrage zu Konzept 09 (Hilfsagent, am Code nachgeprüft). `WAR_Reborn.ProtectiveAbility` sperrte Äquilibrium, solange der Status Holmgang lag; das Konzept nannte die Sperre nicht.
+- *Wirkung im Kampf:* Der Krieger steht am Boden bei 1 LP. Erst mit dem Ablauf von Holmgang war die Heilung frei, und sie landet nach dem ersten Schlag, der ihn tötet. Im letzten GCD gelegt, steht er am Ende mit rund einem Viertel der LP da.
+- *Messung:* 230 Wirkungen von Äquilibrium (3552) in 43 Mitschnitten: 23 % der maximalen LP im unteren Zehntel, 25 % im Median, 39 % im oberen Zehntel.
+- *Regel:* dieselbe Frage wie bei der Minderung (`MitigationSparesNothing`), eine Stelle weniger mit eigener Sperre. Über der Linie geht Äquilibrium unter Holmgang sofort.
+- *Falsifikation:* (1) kein Defekt, weil der Heiler ihn füllt – dann liegt er über der Linie, und Äquilibrium geht nach seiner Schwelle; (2) Option falsch, sofort heilen sei besser – am Boden nimmt der nächste Treffer die Heilung wieder weg; (3) nichts ändert sich – ohne Holmgang.
+- *Prüfgrad:* Mitschnittmessung, Compile, gelesen; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

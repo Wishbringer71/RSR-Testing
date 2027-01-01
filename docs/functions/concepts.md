@@ -790,6 +790,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [WAR\_Reborn.NascentFlashCanUse(out IAction?, bool, bool)](Rotations.Tank.Warrior.md#war_reborn)
 - [WAR\_Reborn.NascentFlashForOther(out IAction?)](Rotations.Tank.Warrior.md#war_reborn)
 - [WAR\_Reborn.NeedsBloodwhettingHimself()](Rotations.Tank.Warrior.md#war_reborn)
+- [WAR\_Reborn.ProtectiveAbility(IAction, out IAction?)](Rotations.Tank.Warrior.md#war_reborn)
 - [WAR\_Reborn.ShakeItOffTakesNeeded()](Rotations.Tank.Warrior.md#war_reborn)
 - [Watcher.ActionFromEnemy(ActionEffectSet)](Engine.Watcher.md#watcher)
 - [WHM\_Reborn.HealSingleGCD(out IAction?)](Rotations.Healer.WhiteMage.md#whm_reborn)

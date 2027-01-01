@@ -116,7 +116,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Tank.Gunbreaker.GunbreakerRotation](Rotations.Tank.Gunbreaker.GunbreakerRotation.md) | Typ aus Rotations.Tank.Gunbreaker | 101 | 0 | 18 | 8 | 1 | 74 |
 | [Rotations.Tank.Paladin](Rotations.Tank.Paladin.md) | Basisklasse des Jobs Paladin mit seinen Aktionen und die Rotationen für ihn. | 23 | 0 | 0 | 3 | 13 | 7 |
 | [Rotations.Tank.Paladin.PaladinRotation](Rotations.Tank.Paladin.PaladinRotation.md) | Typ aus Rotations.Tank.Paladin | 81 | 1 | 1 | 6 | 0 | 73 |
-| [Rotations.Tank.Warrior](Rotations.Tank.Warrior.md) | Basisklasse des Jobs Warrior mit seinen Aktionen und die Rotationen für ihn. | 26 | 0 | 8 | 2 | 9 | 7 |
+| [Rotations.Tank.Warrior](Rotations.Tank.Warrior.md) | Basisklasse des Jobs Warrior mit seinen Aktionen und die Rotationen für ihn. | 26 | 0 | 7 | 3 | 9 | 7 |
 | [Rotations.Tank.Warrior.WarriorRotation](Rotations.Tank.Warrior.WarriorRotation.md) | Typ aus Rotations.Tank.Warrior | 64 | 0 | 2 | 4 | 1 | 57 |
 | [SourceGenerators](SourceGenerators.md) | Codeerzeuger im Bau: Einstellungen, Übersetzungen, eingebettete Rotationsdaten, Prüfung der Startreihenfolge. | 130 | 4 | 15 | 86 | 0 | 25 |
 | [UI](UI.md) | Bausteine der Fenster: Symbole, Kopfzeilen, Tooltips, lesbarer Text. | 70 | 2 | 9 | 51 | 0 | 8 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 50 | 177 | 0 | 21 |
-| Zusammen | | 11383 | 191 | 3094 | 4057 | 412 | 3629 |
+| Zusammen | | 11383 | 191 | 3093 | 4058 | 412 | 3629 |

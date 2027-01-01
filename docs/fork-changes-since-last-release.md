@@ -21,6 +21,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   while it recharges.
 - **Packs.** Gunbreaker spends cartridges before Sonic Break and weighs No Mercy and Bow Shock for the pack. A tank in stance keeps the area combo
   for enemies another player would otherwise pull off him; on another tank's enemy he takes whichever combo hits harder.
+- **Warrior: Equilibrium goes in the last seconds of Holmgang**, not only after it has run out. You leave Holmgang with about a quarter of your HP
+  instead of 1.
+
 - **Arm's Length and Surecast answer a knockback two global cooldowns ahead.** A cast that would run past it waits, so the slot is free.
 
 ## Healing and cleansing

@@ -22,7 +22,7 @@
 {"k":"WAR_Reborn.NascentFlashForTankbuster(out IAction?)","c":"775b0475c6dc","t":"cce618cd3280","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WAR_Reborn.NascentFlashTargetStrategy","c":"ef44f76af35e","s":"2026-12-31T18:00Z"}
 {"k":"WAR_Reborn.NeedsBloodwhettingHimself()","c":"f02e17d220f7","t":"7cd9319590c5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"WAR_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"249e1e895016","t":"b191d2c5c554","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"WAR_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"4dd90dc35e30","t":"b191d2c5c554","w":"session-1779","s":"2027-01-01T07:48Z","v":[]}
 {"k":"WAR_Reborn.ShakeItOffTakesNeeded()","c":"39412479efc8","t":"e7c1e295349a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WarriorRotation","c":"fb93ceca62dc","x":"Base class of all Warrior rotations: Beast Gauge, Inner Release stacks, ready checks, Holmgang as invulnerability, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"WarriorRotation.AreaCombo(out IAction?)","c":"8122d5308cca","s":"2026-12-31T18:00Z"}

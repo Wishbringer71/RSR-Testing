@@ -44,7 +44,7 @@ Rotation "Reborn", a WarriorRotation. (abgeleitet)
 | NascentFlashForOther(out IAction?) | Nascent Flash on another member a tankbuster is aimed at, after his own defence and Bloodwhetting, with which it shares the cooldown (concept 09, "Hilfe für das Ziel eines Tankbusters"). The Balance: "Most often on the co-tank". | 1× bestätigt |
 | NascentFlashForTankbuster(out IAction?) | Nascent Flash on another member a tankbuster is aimed at: while he needs Bloodwhetting himself, only on a member who wins the triage, as for the heal path. | 1× bestätigt |
 | NeedsBloodwhettingHimself() | Whether the warrior needs Bloodwhetting himself, which Nascent Flash on someone else would put on its shared cooldown (concept 09, "Krieger: Urimpuls für sich oder Urflackern für andere"). | 1× bestätigt |
-| ProtectiveAbility(IAction, out IAction?) | The own healing below its thresholds, ahead of the burst's attack abilities (concept 03, "Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden"). | 1× bestätigt |
+| ProtectiveAbility(IAction, out IAction?) | The own healing below its thresholds, ahead of the burst's attack abilities (concept 03, "Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden"). | beschrieben |
 | ShakeItOffTakesNeeded() | Whether Shake It Off would dispel what the tankbuster plan cannot do without - Damnation, Vengeance, Bloodwhetting, Raw Intuition or Thrill of Battle, standing or pressed and still on its way (concept 09, K1). | 1× bestätigt |
 
 ## WAR_Reborn.NascentFlashTargetStrategy

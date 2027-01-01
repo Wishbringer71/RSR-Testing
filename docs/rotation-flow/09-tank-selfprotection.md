@@ -1236,6 +1236,10 @@ Schutzwall, dann die kurzen.
 - *Im Kampf:* Ein Paladin nimmt einen Pull unter Heiligem Boden. In den letzten 2,5 s geht Heilige Wacht; bliebe die Abwehr bis zum Ablauf zu, träfe der erste Schlag aller zwölf Gegner ihn ohne.
   Ein Dunkelritter nach dem Fall steht bei 1 LP, geht Schattenwacht sofort, sind 10 ihrer 15 s ohne Wirkung vorbei.
 - *Selbstheilung ausgenommen:* Urimpuls und Kampfrausch gehen aus dem Heilpfad weiter sofort. Urimpuls heilt je getroffenem Gegner und hebt ihn von der Linie, solange er nicht sterben kann.
+- *Äquilibrium wartet mit, und nur so lange (A1779):* Es heilt einmal, im Median ein Viertel der LP (230 Einsätze in Mitschnitten, gemessen 01.01.2027). An der Linie nimmt der nächste Treffer diese Heilung wieder
+  weg, und er steht erneut bei 1 LP. Im letzten GCD gelegt, steht er am Ende von Holmgang mit rund einem Viertel da. Liegt er unter Holmgang über der Linie, geht es sofort.
+  *Gegenposition:* sofort heilen, damit er früher von der Linie kommt – das leistet Urimpuls, und darüber ist auch Äquilibrium frei. *Verworfen:* warten, bis Holmgang abgelaufen ist; der erste Schlag danach
+  trifft ihn mit 1 LP.
 - *Hilfe für ein anderes Mitglied geht weiter:* Urflackern (nach der Triage), The Blackest Night, Oblation, Herz des Korunds und Intervention.
 - *Ausgenommen Living Dead vor dem Fall:* Dort soll er fallen, „Die Living-Dead-Rückhaltung“.
 - *Falsifikation:* (1) *Kein Defekt:* Der Heiler füllt ihn bis dahin. Dann liegt er über der Linie, und es gelten die gewöhnlichen Regeln. (2) *Option falsch:* Läuft Walking Dead ab, ohne
