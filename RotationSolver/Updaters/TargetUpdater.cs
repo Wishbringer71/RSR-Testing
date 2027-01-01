@@ -68,6 +68,7 @@ internal static partial class TargetUpdater
 	{
 		DataCenter.TargetsByRange.Clear();
 		DataCenter.AllTargets = GetAllTargets();
+		FightStart.Frame(Environment.TickCount64);
 
 		if (DataCenter.AllTargets == null || DataCenter.AllTargets.Count == 0)
 		{

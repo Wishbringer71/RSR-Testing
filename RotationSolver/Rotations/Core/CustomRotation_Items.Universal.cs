@@ -148,8 +148,9 @@ public partial class CustomRotation
 	/// </summary>
 	internal static bool TinctureWaitsForLaterBurst(float effectSeconds, float recastSeconds)
 	{
-		// The first burst seen in a fight joined at load is not the pull's (concept 03, "Ein Kampf, der vor dem Laden begann").
-		if (DataCenter.CombatStartUnknown)
+		// The first burst seen in a fight joined at load or later is not the pull's (concept 03, "Ein Kampf, der vor dem Laden
+		// begann", A1755).
+		if (DataCenter.CombatStartUnknown || DataCenter.CombatJoinedLate)
 		{
 			return false;
 		}

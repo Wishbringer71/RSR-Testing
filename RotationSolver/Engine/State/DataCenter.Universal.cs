@@ -95,8 +95,9 @@ internal static partial class DataCenter
 	private static bool _combatFrameSeen;
 
 	/// <summary>
-	/// True through a fight that was already on at the first frame RSR counted combat time: its start is not known, and
-	/// the combat time counts from the plugin's load. <c>CombatElapsedLess</c> answers no while it holds.
+	/// True through a fight whose start RSR did not see: on at the first frame RSR counted combat time, or against an enemy
+	/// that was fighting and hurt when first seen. The combat time counts from the load or that first sight.
+	/// <c>CombatElapsedLess</c> answers no while it holds.
 	/// </summary>
 	internal static bool CombatStartUnknown { get; private set; }
 
@@ -121,29 +122,62 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Tracks how the fight began, once per frame after the combat state is read: a fight already running on the first
-	/// frame seen has an unknown start; combat on that frame without an enemy fighting the party stays pending until
-	/// one does. Both are cleared when combat ends.
+	/// Tracks how the fight began, once per frame after the combat state is read, and returns the tick its time counts
+	/// from. A fight already running on the first frame seen has an unknown start; combat on that frame without an enemy
+	/// fighting the party stays pending until one does. Otherwise the start is the player's combat status or, where sooner,
+	/// the moment the enemy the party fights was seen to begin (<see cref="FightStart"/>), asked until one is found. All is
+	/// cleared when combat ends.
 	/// </summary>
-	internal static void CombatFrame(bool starts, bool ends)
+	/// <param name="starts">Whether the combat status came on in this frame.</param>
+	/// <param name="ends">Whether it went out in this frame.</param>
+	/// <param name="now">The tick of this frame.</param>
+	/// <param name="start">The tick the combat time counts from so far.</param>
+	internal static long CombatFrame(bool starts, bool ends, long now, long start)
 	{
 		if (starts)
 		{
+			start = now;
 			CombatStartUnknown = !_combatFrameSeen && AnyEnemyFightsParty();
 			CombatStartPending = !_combatFrameSeen && !CombatStartUnknown;
+			_enemyStartAsked = _combatFrameSeen;
 		}
 		else if (ends)
 		{
-			CombatStartUnknown = false;
-			CombatStartPending = false;
+			CombatStartUnknown = CombatStartPending = CombatJoinedLate = _enemyStartAsked = false;
 		}
-		else if (CombatStartPending && AnyEnemyFightsParty())
+		else if (CombatStartPending)
 		{
-			CombatStartPending = false;
+			// The combat time stays at zero until an enemy fights the party (A1451).
+			start = now;
+			CombatStartPending = !AnyEnemyFightsParty();
+		}
+
+		if (_enemyStartAsked && FightStart.TryFind(out var began, out var known))
+		{
+			_enemyStartAsked = false;
+			var late = (float)TimeSpan.FromMilliseconds(start - began).TotalSeconds;
+			CombatStartUnknown = !known;
+			CombatJoinedLate = !known || late > DefaultGCDTotal;
+			if (CombatJoinedLate)
+			{
+				DefenseTrace.Line($"combat joined late: an enemy fighting the party was seen fighting {late:F1} s before your combat status"
+					+ (known ? string.Empty : ", already hurt - the start is not known, so no rule takes this for the opener"));
+			}
+
+			start = Math.Min(start, began);
 		}
 
 		_combatFrameSeen = true;
+		return start;
 	}
+
+	private static bool _enemyStartAsked;
+
+	/// <summary>
+	/// True through a fight the player entered more than a GCD after it began, or whose start is unknown: raised in the middle
+	/// of it, or joining one under way. The first burst seen in it is not the pull's.
+	/// </summary>
+	internal static bool CombatJoinedLate { get; private set; }
 
 	/// <summary>
 	/// The party's living tank: with two of them the one in tank stance, who holds the pack, otherwise the first; null if

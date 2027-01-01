@@ -5230,8 +5230,16 @@ GCD-Tabelle der Spur macht ihn messbar.
 
 **Was gilt für jeden Kampf, den der Gegner vor dem Spieler begann** (A1715; Ebene alle, meine Ableitung). Der Kampfbeginn ist
 der frühere von zwei Zeitpunkten: das erste Bild mit eigenem Kampfstatus und das erste Bild, in dem RSR einen Gegner kämpfen
-sah, der jetzt mit der Gruppe kämpft. War dieser Gegner schon im Kampf, als RSR ihn zum ersten Mal sah, ist der Beginn
-unbekannt wie nach einem Laden mitten im Kampf. Trainingspuppen zählen nicht: An ihnen schlägt oft ein anderer.
+sah, der jetzt mit der Gruppe kämpft. War dieser Gegner schon im Kampf und verletzt, als RSR ihn zum ersten Mal sah, ist der Beginn
+unbekannt wie nach einem Laden mitten im Kampf; mit vollen LP zählt der erste Anblick, denn ein Rudel, das erst beim Betreten
+erscheint, steht sofort im Kampf und ist doch ein Zug. Trainingspuppen zählen nicht: An ihnen schlägt oft ein anderer.
+- *Wer mit der Gruppe kämpft:* wer auf der eigenen Feindesliste steht, ein Mitglied zum Ziel hat oder in einer Instanz ohne Fremde
+  kämpft. Ein Ziel allein reicht in der offenen Welt und in Kreszentia nicht; dort gehört es oft einem Fremden. Führt das Spiel
+  beim ersten eigenen Kampfstatus noch keinen solchen Gegner, entscheidet der erste, der danach erscheint.
+- *Wie lange das Gesehene gilt:* solange RSR die Gegner ohne Lücke von mehr als einem GCD liest. War RSR länger aus, beginnt die
+  Beobachtung neu, und ein verletzter Gegner hat einen unbekannten Beginn.
+- *Wer spät eintritt* – der eigene Kampfstatus setzt mehr als einen GCD nach dem Beginn ein oder der Beginn ist unbekannt –, dessen
+  erster gesehener Burst ist nicht der des Zugs: Die Tinktur wartet nicht auf einen späteren, und er prägt die Trankplanung nicht.
 - *Warum:* Der Kampfstatus setzt auch neu ein, wer mitten im Bosskampf wiederbelebt wird [Schätzung: Das Spiel löscht ihn beim
   Tod; unbelegt] oder einem laufenden Kampf in der offenen Welt beitritt (FATE, Kreszentia). Ohne die Regel gälte das als Zug:
   Mönch, Krieger, Dunkelritter und Samurai spielten ihren Opener, und der Schwarzmagier fragte den Trank der ersten Sekunden,

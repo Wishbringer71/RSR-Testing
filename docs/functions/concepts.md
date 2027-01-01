@@ -375,6 +375,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [EncounterGuard](Engine.Helpers.md#encounterguard)
 - [FacingBound](Engine.Helpers.md#facingbound)
 - [FacingHold](Engine.Helpers.md#facinghold)
+- [FightStart](Engine.Helpers.md#fightstart)
 - [GazeWatch](Engine.Helpers.GazeWatch.md#gazewatch)
 - [GazeWatch.BarEndsAhead(IBattleChara)](Engine.Helpers.GazeWatch.md#gazewatch)
 - [GazeWatch.LandsIn()](Engine.Helpers.GazeWatch.md#gazewatch)

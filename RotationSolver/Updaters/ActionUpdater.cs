@@ -160,20 +160,16 @@ internal static partial class ActionUpdater
 		// Read before the end clears it: the length of a fight joined at load is not its length (A1033).
 		var joined = DataCenter.CombatStartUnknown;
 		var pending = DataCenter.CombatStartPending;
-		DataCenter.CombatFrame(starts, ends);
-		if (pending && DataCenter.InCombat)
+		// The status alone is not the start: for who is raised or joins in the middle of a fight it comes on minutes after the
+		// pull (concept 03, "Ein Kampf, der vor dem Laden begann", A1755).
+		_startCombatTick = DataCenter.CombatFrame(starts, ends, now, _startCombatTick);
+		if (pending && DataCenter.InCombat && !DataCenter.CombatStartPending)
 		{
-			// No enemy has fought the party since the load: the combat time stays at zero until one does (A1451).
-			_startCombatTick = now;
-			if (!DataCenter.CombatStartPending)
-			{
-				DefenseTrace.Line("an enemy fights the party - the combat status from the plugin load counts as this pull from here");
-			}
+			DefenseTrace.Line("an enemy fights the party - the combat status from the plugin load counts as this pull from here");
 		}
 
 		if (starts)
 		{
-			_startCombatTick = now;
 			DataCenter.EnemyHitPlayerThisFight = false;
 			// Every combat in the trace, independent of the paths that write in it: a session without these lines did not
 			// write at all, one with them and nothing else wrote nothing on its paths (A417). The ordinary GCD at the speed of
@@ -181,7 +177,7 @@ internal static partial class ActionUpdater
 			// The speeds and the meal with its values and remaining time, read once here (concept 03, A872).
 			var spellJob = DataCenter.Role is JobRole.Healer or JobRole.RangedMagical;
 			var ordinary = ActionManagerHelper.GetDefaultAdjustedRecastTime();
-			if (DataCenter.CombatStartUnknown)
+			if (DataCenter.CombatStartUnknown && !DataCenter.CombatJoinedLate)
 			{
 				DefenseTrace.Line("combat joined at plugin load - its start is not known, so no rule takes it for the opener");
 			}

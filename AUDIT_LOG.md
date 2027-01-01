@@ -46296,6 +46296,17 @@ Anlass: Schritt 3, TODO-Zeile „Weben“, zweiter Teil. Konzept 03, „Weben, A
 - *Prüfgrad:* Code gelesen, Compile; im Spiel nicht beobachtet.
 - *Vorhersage:* `DefenseTrace.log` zeigt „defence ahead of the queue: <Aktion> #<Id> executed“ (`defence-ahead-of-queue`); „refused“ widerlegt die Annahme, dass das Spiel sie neben dem eingereihten GCD annimmt.
 
+### A1755 · Der Kampf beginnt mit dem Gegner, nicht mit dem eigenen Kampfstatus (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Kampfbeginn“. Konzept 03, „Ein Kampf, der vor dem Laden begann“ (A1715 entschieden), im selben Zug präzisiert.
+- *Gebaut:* `FightStart` merkt je Gegner in Sicht das erste Bild mit Kampfstatus, einmal je Aufbau der Zielliste. `DataCenter.CombatFrame` nimmt den früheren von beiden Zeitpunkten, den eigenen Status oder den Beginn des Gegners, der jetzt mit der Gruppe kämpft.
+- *Präzisiert:* Unbekannt ist der Beginn nur, wenn der Gegner beim ersten Anblick kämpfte und verletzt war. Der Entwurf „unbekannt, wenn er schon kämpfte“ hätte jedem Rudel, das erst beim Betreten erscheint, den Opener genommen.
+- *Tinktur:* Wer mehr als einen GCD nach dem Beginn eintritt (`CombatJoinedLate`), dessen erster Burst ist nicht der des Zugs; sie wartet nicht auf einen späteren, und die Trankplanung des Gebiets lernt nichts daraus.
+- *Im Kampf:* Nach einer Wiederbelebung in Minute fünf spielen Mönch, Krieger, Dunkelritter und Samurai keinen Opener mehr, und die Tinktur geht im nächsten Burst. Beim gewöhnlichen Zug des Tanks verschiebt sich der Beginn um den Abstand zum eigenen Status.
+- *Antithese:* Ein Gegner kämpft schon lange mit Fremden und wendet sich dann der Gruppe zu: kein Opener, die Burst-Aktionen gehen nach ihren übrigen Bedingungen. In Kreszentia und der offenen Welt zählt deshalb ein Gegner erst mit Feindesliste oder einem Mitglied als Ziel.
+- *Grenze:* Dass das Spiel den Kampfstatus beim Tod löscht, ist unbelegt; die Regel schadet ohne das nicht, sie greift dann nur beim Beitritt.
+- *Prüfgrad:* Code gelesen, Compile; im Spiel nicht beobachtet.
+- *Vorhersage:* Nach einer Wiederbelebung im Bosskampf steht „combat joined late: … s before your combat status“ in `DefenseTrace.log` (`combat-joined-late`); steht die Zeile nach einem gewöhnlichen Zug der Gruppe, ist die Schwelle eines GCD falsch.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

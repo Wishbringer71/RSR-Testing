@@ -1187,6 +1187,19 @@ Concept 01, B7 (A1263): the damage over time on your familiar, read from its las
 | Last | The last tick on your familiar: when, and what it took. | 1× bestätigt |
 | Record(uint, uint) | An aggregated damage-over-time tick on entityId; kept while it is your familiar. | 1× bestätigt |
 
+## FightStart
+
+When each enemy in sight was first seen fighting (concept 03, "Ein Kampf, der vor dem Laden begann", A1755): the pull is the enemy's, not the player's combat status, which comes on anew for who is raised in the middle of a fight or joins one. (beschrieben)
+
+[FightStart.cs](../../RotationSolver/Engine/Helpers/FightStart.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| FightsParty(IBattleChara) | Whether this fighting enemy fights the party: on the player's enemy list, a member as its target, or in a duty without strangers, where every enemy in combat does. A target alone is not enough elsewhere: there it is often a stranger. | beschrieben |
+| Frame(long) | Reads the combat flag of every target in sight, once each time the target list is built. After more than a GCD without a reading everything seen is forgotten: a fight can have ended and begun anew in between. | beschrieben |
+| ReadingsLapsed(long) | Whether more than a GCD has passed since the targets were last read. | beschrieben |
+| TryFind(out long, out bool) | The earliest moment an enemy that now fights the party was seen fighting. False while none is in sight or the targets were not read within the last GCD; training dummies do not count. | beschrieben |
+
 ## GazeWatch.Gazer
 
 What the eye came from, kept as values so a frame builds no text; Describe writes it for the trace. Trusted is false for a gaze that hit despite RSR's facing in this build (A786, A809): it still holds actions over the whole cast, and RSR no longer turns for it - a facing chosen for another gaze still keeps clear of it. Margin (A789) widens the gaze's half width by the angle the player's and the eye's movement makes until it resolves. Who is the id of the figure the gaze comes from, read when the gaze was built (A827): a gaze outlives its frame, and a figure held past it may be gone - every property of it, the id included, then calls through a dead table. (beschrieben)

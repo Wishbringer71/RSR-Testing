@@ -111,7 +111,7 @@
 {"k":"DataCenter.ClearMarkers()","c":"a6054b1ae363","t":"a1e5e304c0a2","w":"session-1727","s":"2027-01-01T01:48Z","v":[]}
 {"k":"DataCenter.ClosingSpeed(IBattleChara)","c":"7ea52f919ab5","t":"2d558e8caadd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CollectMeasuredHitsOn(IBattleChara, float, List<(float LandsIn, float Share)>)","c":"27582d0b228b","t":"1657832231b1","w":"session-2026-12-31","s":"2026-12-31T19:16Z","v":[]}
-{"k":"DataCenter.CombatFrame(bool, bool)","c":"b68de64941ba","t":"efd15a3b1b19","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"DataCenter.CombatFrame(bool, bool, long, long)","c":"7f8e12cefd2c","t":"7238105e164a","w":"session-1755","s":"2027-01-01T05:09Z","v":[]}
 {"k":"DataCenter.ComboTime","c":"4ac971818c0d","x":"Returns the seconds left to continue the current combo; 0 when none runs.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.CommandNextAction","c":"9dfde72059fe","x":"Returns the next action asked for by command or another plugin, or null. Entries that have expired or were just carried out are removed on the way.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.ComputeForecastAreaStats(bool, out float, out float, out float, out float)","c":"e0e0ff09afe8","t":"3bbb695a9978","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

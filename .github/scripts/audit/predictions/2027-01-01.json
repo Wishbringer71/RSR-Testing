@@ -75,5 +75,12 @@
   "kind": "each",
   "situation": "defence ahead of the queue: ",
   "match": "defence ahead of the queue: .+ #[0-9]+ (executed|waits for its charge)"
+ },
+ {
+  "id": "combat-joined-late",
+  "archive": "A1755",
+  "kind": "each",
+  "situation": "combat joined late: ",
+  "match": "combat joined late: an enemy fighting the party was seen fighting -?\\d+[.,]\\d s before your combat status"
  }
 ]

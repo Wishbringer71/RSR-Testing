@@ -1531,7 +1531,9 @@ off.
 - **A running fight is not taken for the pull.** When the plugin loads while you are already in combat, no opener rule
   (Pictomancer, Black Mage, Machinist), tankbuster forecast or second-burst timing counts that moment as the start of
   the fight. The tincture goes in the first burst seen instead of waiting for the next one, and a leftover combat
-  status without an enemy fighting your party does not cost the next pull its opener.
+  status without an enemy fighting your party does not cost the next pull its opener. Raised in the middle of a
+  fight or joining one under way, you get no opener either: the fight counts from the moment its enemy was seen to begin.
+  If that enemy was already hurt at first sight, the start counts as unknown.
 - **Mitigation no longer misses the hit in a chain of casts.** Between two casts of 2.0 s or more no ability fits. When
   such a gap is the last one before an announced hit and no mitigation of yours covers it yet, the mitigation goes there
   and the next GCD comes 0.15 to 0.6 s later, once per hit. Emergency heals start as soon as the weave window closes.

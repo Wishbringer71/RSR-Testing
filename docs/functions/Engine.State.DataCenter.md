@@ -119,7 +119,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | ClearMarkers() | The fight is over, and every marker with it. | beschrieben |
 | ClosingSpeed(IBattleChara) | Yalms per second by which the distance between the player and target shrinks, from this read and the last one; 0 on a new target or after more than a GCD without a read, negative while it grows (concept 03, "C4", A605). | 1× bestätigt |
 | CollectMeasuredHitsOn(IBattleChara, float, List\<(float LandsIn, float Share)\>) | Fills the list with the measured hits that reach the member within the given seconds, in landing order: casts at him, and listed area casts that reach him and cannot be left. | beschrieben |
-| CombatFrame(bool, bool) | Tracks how the fight began, once per frame after the combat state is read: a fight already running on the first frame seen has an unknown start; combat on that frame without an enemy fighting the party stays pending until one does. | beschrieben |
+| CombatFrame(bool, bool, long, long) | Tracks how the fight began, once per frame after the combat state is read, and returns the tick its time counts from. | beschrieben |
 | ComboTime | Returns the seconds left to continue the current combo; 0 when none runs. | beschrieben |
 | CommandNextAction | Returns the next action asked for by command or another plugin, or null. Entries that have expired or were just carried out are removed on the way. | beschrieben |
 | ComputeForecastAreaStats(bool, out float, out float, out float, out float) | The area-heal statistics on forecast health: each member's health carried forward to the moment a heal begun now would land ( ObjectHelper.GetForecastSurvivingShare(IBattleChara, bool)). | 1× bestätigt |

@@ -560,7 +560,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | TinctureDueIn() | Under "Hold HP and MP potions for the tincture" (A502, A1453): the seconds until the burst the tincture goes in, NaN when it would come at a time not known, null when none would come or the option is off. | 1× bestätigt |
 | Tinctures(float, float, float, float, float) | How many tinctures a fight of \<length\> seconds holds when the first goes at \<first\> and each next one at the first burst (every \<cadence\> seconds) after the recast. | 1× bestätigt |
 | TinctureSeconds() | Returns the longest effect in seconds of the tinctures known (all last the same today); 0 only when the item sheet gives none - then every ask after another is a new burst, as with no tincture to cover them. | beschrieben |
-| TinctureWaitsForLaterBurst(float, float) | Whether the tincture of the pull's first burst waits for a later burst (concept 03, A780, A781). | 1× bestätigt |
+| TinctureWaitsForLaterBurst(float, float) | Whether the tincture of the pull's first burst waits for a later burst (concept 03, A780, A781). | beschrieben |
 | ToString() | = \_displayName ??= GetType().GetCustomAttribute\<RotationAttribute\>()?.Name ?? GetType().Name | abgeleitet |
 | TraceAreaInstead(IAction, float, float) | One line per action within a GCD; the path asks every frame until the heal goes out. | 1× bestätigt |
 | TraceCriticalHealGcd(IAction?, string) | One line per heal and target within a GCD; the path asks every frame until the heal goes out. | **verlässlich** |

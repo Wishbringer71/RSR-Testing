@@ -845,6 +845,11 @@
 {"k":"FamiliarDot.Ahead(IBattleChara?, float)","c":"456aac2b4cb8","t":"c4c838ac0f4c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"FamiliarDot.Last","c":"35ca22da0fad","t":"f40ae9ac935c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"FamiliarDot.Record(uint, uint)","c":"bb88e49357d2","t":"b1f8c99a1cfb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"FightStart","c":"e25a35d90c7e","t":"44e59d8dcca3","w":"session-1755","s":"2027-01-01T05:09Z","v":[]}
+{"k":"FightStart.FightsParty(IBattleChara)","c":"c338b2bf6463","t":"f689e335b41d","w":"session-1755","s":"2027-01-01T05:09Z","v":[]}
+{"k":"FightStart.Frame(long)","c":"2030993eff94","t":"464e9892a95b","w":"session-1755","s":"2027-01-01T05:09Z","v":[]}
+{"k":"FightStart.ReadingsLapsed(long)","c":"8e61d91efd50","t":"33286f7f6e88","w":"session-1755","s":"2027-01-01T05:09Z","v":[]}
+{"k":"FightStart.TryFind(out long, out bool)","c":"8e0fb5cca30a","t":"012fb7459bb0","w":"session-1755","s":"2027-01-01T05:09Z","v":[]}
 {"k":"GazeWatch","c":"9d11439be314","t":"f590fcf1eac1","w":"session-1706","s":"2026-12-31T21:14Z","v":[]}
 {"k":"GazeWatch.ActionName(uint)","c":"de8a1c060b70","t":"6587de52283f","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"GazeWatch.AddArc(float, float)","c":"cd009a9a4878","t":"c849e29a86b2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
