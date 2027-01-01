@@ -20,7 +20,7 @@ internal static class CleanseByOthers
 	/// <summary>Notes a cleanse by another player on a party member. The caller leaves out the player's own actions.</summary>
 	internal static void Note(ActionEffectSet set)
 	{
-		if ((ActionID)(set.Action?.RowId ?? 0) is not (ActionID.EsunaPvE or ActionID.TheWardensPaeanPvE))
+		if (set.Action?.RowId is not { } action || !ActionTooltip.Cleanses(action))
 		{
 			return;
 		}

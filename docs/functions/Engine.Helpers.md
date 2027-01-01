@@ -555,7 +555,7 @@ Cleanses other players have landed on the party whose status still shows (concep
 |---|---|---|
 | Clear() | Forgets every landing: on leaving an area, where nothing of it carries over. | 1× bestätigt |
 | Dispellable(IBattleChara) | Counts the statuses on the member that the game marks as dispellable and that still have time left; one that shows no remaining time is not counted. | beschrieben |
-| Note(ActionEffectSet) | Notes a cleanse by another player on a party member. The caller leaves out the player's own actions. | 1× bestätigt |
+| Note(ActionEffectSet) | Notes a cleanse by another player on a party member. The caller leaves out the player's own actions. | beschrieben |
 | Pending(IBattleChara) | How many of the statuses on member are about to go to cleanses others landed. A cleanse whose status did not go within a GCD took nothing. | 1× bestätigt |
 
 ## CleanseByOthers.Landed

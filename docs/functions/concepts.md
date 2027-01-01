@@ -520,6 +520,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [ActionTargetInfo.FindTargetArea(IEnumerable\<IBattleChara\>, IEnumerable\<IBattleChara\>, float, IPlayerCharacter, TargetType, bool)](Engine.Actions.ActionTargetInfo.md#actiontargetinfo)
 - [ActionTargetInfo.FindTargetByType(IEnumerable\<IBattleChara\>, TargetType, float, SpecialActionType, TargetType, bool, bool, TargetingType?, Comparison\<IBattleChara\>?)](Engine.Actions.ActionTargetInfo.md#actiontargetinfo)
 - [ActionTargetInfo.GetCanTargets(bool, bool, TargetType, TargetType, Func\<IBattleChara, bool\>?)](Engine.Actions.ActionTargetInfo.md#actiontargetinfo)
+- [ActionTooltip.Cleanses(uint)](Engine.Helpers.ActionTooltip.md#actiontooltip)
 - [ActionTooltip.HealsOnlyOverTime(uint)](Engine.Helpers.ActionTooltip.md#actiontooltip)
 - [ActionTooltip.LastsUntilReuse(uint)](Engine.Helpers.ActionTooltip.md#actiontooltip)
 - [ActionUpdater.IsPlayerOccupied()](Updaters.md#actionupdater)

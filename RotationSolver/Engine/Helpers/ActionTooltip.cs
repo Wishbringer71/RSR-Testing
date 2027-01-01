@@ -175,6 +175,17 @@ internal static partial class ActionTooltip
 	private static bool HealsParty(string text)
 		=> RestoresHp.IsMatch(text) && text.Contains("party members", StringComparison.Ordinal);
 
+	// The sentence an action that cleanses at once begins with - Esuna, the Warden's Paean, Exuviation, Scouring Ash (all 17 texts of the sheet
+	// with "detrimental effect" read, xivapi v2, 01.01.2027). Recuperation cleanses only when its effect expires and is left out by the small letter.
+	private static readonly Regex CleansesText = new(@"Removes (a single|one|one select) detrimental effect from", RegexOptions.Compiled);
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _cleanses = new();
+
+	/// <summary>
+	/// Whether <paramref name="actionId"/> takes a status off a member as it lands, by its English effect text (concept 07, "Reinigung oder
+	/// Heilung", A1861). Kept per action.
+	/// </summary>
+	public static bool Cleanses(uint actionId) => KeptAnswer(_cleanses, actionId, SheetText, static text => CleansesText.IsMatch(text));
+
 	private static readonly Regex RestoresAnyHp = new(@"\brestores [^.]*HP", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
 	// A1010: what keeps HP without "restores ... HP" in the text - healing over time, a barrier, Regen - and what lowers the

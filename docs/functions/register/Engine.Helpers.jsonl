@@ -82,6 +82,7 @@
 {"k":"ActionTooltip.CareKind","c":"7b53a58062fc","t":"16195c0d807e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.CareOf(uint)","c":"32193ada479f","t":"ecd139ae8cae","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
 {"k":"ActionTooltip.ChangesForm(uint)","c":"8d0f402f5132","t":"2c278a902742","w":"session-1756","s":"2027-01-01T05:16Z","v":[]}
+{"k":"ActionTooltip.Cleanses(uint)","c":"e6746342d085","t":"0262b4fd8b64","w":"session-1861","s":"2027-01-01T15:08Z","v":[]}
 {"k":"ActionTooltip.CompareAreaToSingle(uint, int, uint, bool)","c":"5de8914dcf93","t":"36975ad90218","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionTooltip.DamagesEnemiesAround(uint)","c":"56c56d2e68b0","t":"532bfad9e9fd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.DeliversAttackAround(uint)","c":"b724beb4fb1f","t":"327080e718ab","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
@@ -336,7 +337,7 @@
 {"k":"CleanseByOthers.Clear()","c":"9193593e2266","t":"d760a5a0e90e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CleanseByOthers.Dispellable(IBattleChara)","c":"a3bcfecd8f82","t":"14fe75581eba","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CleanseByOthers.Landed","c":"64a9a1bf53b7","t":"14f1bea98ed5","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"CleanseByOthers.Note(ActionEffectSet)","c":"b88d421cf3d4","t":"bdfcb27079a3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CleanseByOthers.Note(ActionEffectSet)","c":"6f51dc8a3711","t":"bdfcb27079a3","w":"session-1861","s":"2027-01-01T15:08Z","v":[]}
 {"k":"CleanseByOthers.Pending(IBattleChara)","c":"37890fc75b6c","t":"1eec46f5029d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ConfigurationHelper","c":"2643c0e029d1","x":"Holds fixed tables - the positional of each melee action and the action statuses that count as refused for items and for actions - and maps modifier keys and job categories.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"ConfigurationHelper.DoesJobMatchCategory(ClassJobCategory, Job)","c":"38859a855011","x":"Tells whether a job category includes the job by reading the category's column for it; false for a job the switch does not know.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

@@ -47349,6 +47349,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt: `CallHorn` ruft `CanUse`, und die lehnt eine abgewählte Aktion ab, die Wahl davor fragte sie nicht. (2) Option falsch: Mit eingeschalteten Hörnern antwortet jede Stelle wie zuvor, das Spiel verlangt die Stufe ohnehin. (3) nichts ändert sich: nur mit abgewählter Aktion, gewollt.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Die Spur nennt abgewählte Aktionen nicht.
 
+### A1861 · Alle Heiler: Die Reinigung eines fremden Blaumagiers oder Bestienbändigers zählte nicht (01.01.2027)
+
+- *Anlass:* zweite Leserunde F1–F15, Befund A5.
+- *Defekt:* Die Regel aus A1644 (einem Mitglied, dessen Zustand ein anderer gerade nimmt, keine eigene Reinigung nachwerfen) kannte zwei Aktionen mit festem Namen. Eine Aufzählung veraltet mit jedem Job.
+- *Erhoben:* alle 17 Wirktexte des Aktionsblatts mit „detrimental effect“ (xivapi v2, 01.01.2027). Sofort reinigen Esuna samt den gleichnamigen Fassungen der Begleiter, Warden's Paean, Exuviation (bis zu acht Mitglieder auf einmal) und Scouring Ash. Recuperation reinigt erst, wenn ihr Status endet.
+- *Wirkung im Kampf:* Nach Exuviation eines fremden Blaumagiers warf der eigene Heiler bis zu einen GCD lang Esuna auf ein Mitglied, dessen Zustand schon fiel: ein GCD und 400 MP für nichts.
+- *Behoben:* `ActionTooltip.Cleanses` liest den englischen Wirktext, je Aktion behalten.
+- *Optionen:* (0) lassen. (A) zwei Aktionen anhängen: dieselbe Aufzählung, die nächste fehlt wieder. (B) Gewählt: Fähigkeitsprüfung am Text.
+- *SWOT:* Stärke – gilt für künftige Aktionen mit demselben Satz. Schwäche – ändert das Spiel den Satz, zählt keine; dann gilt das Verhalten ohne die Regel, ein doppelter Wurf. Chance – auch fremde Begleiter zählen. Bedrohung – keine: gewartet wird höchstens einen GCD.
+- *Falsifikation:* (1) kein Defekt: Blaumagier stehen nur in eigenen oder unbegrenzten Gruppen neben einem Heiler, selten, aber möglich. (2) Option falsch: Recuperation beginnt den Satz klein und trifft das Muster nicht. (3) nichts ändert sich: für Esuna und Warden's Paean gilt dieselbe Antwort wie zuvor.
+- *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Der Fall braucht einen fremden Blaumagier in der Gruppe; der ACT-Mitschnitt zeigte ihn, die Spur nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

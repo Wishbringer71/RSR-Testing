@@ -2548,7 +2548,7 @@ solche Zustände, sonst verdeckte ein Näherer mit einem kurzen den Entfernteren
 **Fremde Reinigung zählt (A1644).** Esuna hat keine Wirkzeit (xivapi v2, Action 7568, 31.12.2026: 0; in 29 Mitschnitten vom 01.–24.12.2026 kein
 Wirkbeginn auf 284 Einsätze); ein Wirkbalken kündigt die fremde also nicht an. Zwischen ihrem Effekt und dem Verschwinden des Zustands vergeht aber
 im Mittel 1 s, und zwölfmal warf in dieser Zeit ein zweiter Heiler auf dasselbe Mitglied – ein GCD und 400 MP für nichts, wenn es nur einen Zustand trug. RSR liest den
-Effekt fremder Reinigungen (Esuna, Warden's Paean) und überlässt ihnen so viele Zustände, bis sie weg sind, höchstens einen GCD lang (`CleanseByOthers`); die eigene
+Effekt fremder Reinigungen – jeder Aktion, deren Wirktext eine nennt: Esuna, Warden's Paean, Exuviation, Scouring Ash (A1861) – und überlässt ihnen so viele Zustände, bis sie weg sind, höchstens einen GCD lang (`CleanseByOthers`); die eigene
 Esuna nimmt, was danach übrig bleibt. *Nicht zu verhindern:* zwei Heiler, die im selben Augenblick drücken.
 
 **BossModReborns Reinigungsliste bringt nichts dazu (A1702).** `Hints.GetCleanseTargets` nennt in acht Modulen (7.5.8.40, alle gelesen) Mitglieder mit
