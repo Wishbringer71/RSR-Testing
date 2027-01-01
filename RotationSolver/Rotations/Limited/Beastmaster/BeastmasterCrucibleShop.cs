@@ -2241,9 +2241,9 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// Weighs every offer on one scale, the share of your HP it brings over the rest of the board: gear by damage
-	/// prevented in the fights left, its healing and other yield; a healing item by its heal, at most what can still be
-	/// needed; a protective item by its share of the heaviest fight. What is not measured is named; harmful gear counts
-	/// 0.
+	/// prevented in the fights left, its healing and other yield; healing, of gear and items alike, at most what can
+	/// still be needed, one demand counted once per piece; a protective item by its share of the heaviest fight. What
+	/// is not measured is named; harmful gear counts 0.
 	/// </summary>
 	private static List<(int Row, ushort Item, float Value, Phrase Why)> OfferScale(List<(int Row, ushort Item, int Price)> offers,
 		List<CrucibleGear> owned, ShopLoad load, List<ushort> heldItems, float healedChosen)
@@ -2343,10 +2343,15 @@ public partial class BeastmasterRotation
 				List<CrucibleGear> withPiece = [.. owned, piece];
 				var with = RawLoad(withPiece, load);
 				var prevented = Math.Max(0f, (normal * (now.Mean - with.Mean)) + (heavy * (now.Heavy - with.Heavy)));
-				var healing = piece.Recovery * held;
 				var curing = piece.Curing > 0f
 					? (normal * Math.Min(piece.Curing, with.Mean)) + (heavy * Math.Min(piece.Curing, with.Heavy))
 					: 0f;
+
+				// A1759: what you can still heal is one demand - the damage the piece prevents and what it heals after the fights
+				// come off first, then each further heal counts only up to what the ones before it left.
+				var need = Math.Max(0f, healable - prevented - curing);
+				var healing = Math.Min(piece.Recovery * held, need);
+				need -= healing;
 
 				// A668: what the piece lets the items held do - heal (a soul serum with a crimson ribbon), up to what you can
 				// still heal, or stand longer (a tannin with an ice shield), on the heaviest fight with the piece.
@@ -2378,7 +2383,7 @@ public partial class BeastmasterRotation
 					}
 				}
 
-				var healingEnabled = Math.Min(enabled * (1f + with.Recovery), healable);
+				var healingEnabled = Math.Min(enabled * (1f + with.Recovery), need);
 
 				// A669: an item at each rest (Chemist's Satchel) - the least it can be, at each campsite on every way to the
 				// final fight, up to what you can still heal besides.
@@ -2388,7 +2393,7 @@ public partial class BeastmasterRotation
 				{
 					rests = campsites;
 					restHealing = Math.Min(campsites * LeastHealOf(piece.RestItem) * (1f + with.Recovery),
-						Math.Max(0f, healable - healingEnabled));
+						need - healingEnabled);
 				}
 
 				// A671: an offered escape the way window tells you to take spares that fight - its chance on every enemy fight on

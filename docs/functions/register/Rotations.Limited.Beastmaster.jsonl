@@ -493,7 +493,7 @@
 {"k":"BeastmasterRotation.NoteRestOffered()","c":"3c8efc8b2314","t":"6223cd5502d0","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BeastmasterRotation.NoteSpoilsYield(List<ushort>?)","c":"07a4f2f76c4e","t":"0efa745e7c4a","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BeastmasterRotation.OfferName(ushort)","c":"15dc935433f6","t":"6c82f49cf05c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BeastmasterRotation.OfferScale(List<(int Row, ushort Item, int Price)>, List<CrucibleGear>, ShopLoad, List<ushort>, float)","c":"cb7a2cca360d","t":"65f2ac37b83d","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BeastmasterRotation.OfferScale(List<(int Row, ushort Item, int Price)>, List<CrucibleGear>, ShopLoad, List<ushort>, float)","c":"46bf4633045c","t":"d6294823e887","w":"session-1759","s":"2027-01-01T05:47Z","v":[]}
 {"k":"BeastmasterRotation.OnLastHorn","c":"24a1a61d5a4a","t":"ff51b83dd852","x":"True when no horn other than the active one holds a familiar and is ready now, so also while the others are only on recast.","why":"It is the negation of ReplacementHornReady, which a running recast makes false as well: BeastmasterRotation.cs:837","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BeastmasterRotation.OnlyForEnemiesToCome(uint)","c":"8de659f9b4bc","t":"001b269ce833","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.OthersOfTeamAtFull(BeastmasterPet)","c":"ae89d175efc3","t":"1a6b5487f0cb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}

@@ -4571,7 +4571,9 @@ einen tödlichen oder die Kontrolle nehmenden Zustand (*Wahl*) zählt jedes Ange
 bringt. Ausrüstung: der Schaden, den sie in den übrigen Kämpfen verhindert (je gewöhnlichem Kampf die mittlere
 gemessene Last mit und ohne das Stück, je Elite- und Endkampf die schwerste; Ausweichen nur gegen den physischen Teil),
 dazu ihre Mehrheilung auf die gehaltenen Heilgegenstände („Increases HP recovery …" mal Vorrat), höchstens was du noch
-heilen kannst, denn Heilung über den Bedarf hinaus rettet nichts. Was du noch heilen kannst: die gelernte Last jedes
+heilen kannst, denn Heilung über den Bedarf hinaus rettet nichts. Ein Stück deckt den Bedarf der Reihe nach, damit
+derselbe LP-Anteil nicht doppelt zählt (A1759): erst der Schaden, den es verhindert, dann die Heilung am Kampfende, dann
+seine Mehrheilung, dann Heilung, die es gehaltenen Gegenständen erst gibt, dann der Gegenstand je Lager. Was du noch heilen kannst: die gelernte Last jedes
 Kampfs auf dem schwersten Weg (ungemessen wie der schwerste des Bretts, ein ungemessener Elite- oder Endkampf eine volle
 Leiste) und was dir jetzt fehlt, weniger die gehaltene Heilung und den Zufluss aus der Beute. Die übrigen Kämpfe sind die auf dem kürzesten Weg zum Endgegner, der Endgegner
 eingeschlossen. Heilgegenstand: seine Heilung, mit der Mehrheilung deiner Ausrüstung, höchstens was du noch heilen

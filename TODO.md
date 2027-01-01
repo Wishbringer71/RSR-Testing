@@ -40,7 +40,6 @@ Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README
 
 ### Im Konzept entschieden, im Code zu bauen · N, R
 Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
-- *Crucible, Schatz und Laden:* Mehrheilung eines Stücks höchstens bis zum Bedarf (`OfferScale`). Konzept 21.
 - *Verstärker vor einer Pause:* beide Wahlen über die Hälfte bis zum Anderthalbfachen der geschätzten Restzeit mitteln, ohne Schätzung über 1 bis 10 Minuten (`DowntimeHold.HoldWins`, samt
   `burst_downtime_model.py` mit dem gemessenen Schätzfehler). Der eine Wert verliert heute mehr als gar kein Halten. Konzept 03, „K1 – Pausen: Grundlagen“.
 - *Ladungen am Boss:* mitten im Dungeon behält eine Aktion auf mehrere Ziele ihre Ladung (`FightEndsBeforeKeptChargesGo`). Konzept 03, „K2 – Kampfende: Grundlagen“.

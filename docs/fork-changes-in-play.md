@@ -2865,7 +2865,7 @@ off.
   appears once the fight of the space you stand on is over, not before it.
 - **A treasure shows every offer with its reason.** Gear and items are weighed on one scale: the share of your HP each
   brings over the fights left on the shortest way to the boss – what gear prevents and its extra healing on the potions
-  you hold, what an item heals or wards off once. What the scale does not count (movement, haste, block, critical
+  you hold as far as you can still need it, what an item heals or wards off once. What the scale does not count (movement, haste, block, critical
   hits) is named. Names are shown in your client's language.
 - **The shop reads 1,000 tokens and more in every client language**, whatever separates the thousands.
 - **The shop no longer recommends gear you already wear.** A shop lists it again and the game refuses the purchase; a

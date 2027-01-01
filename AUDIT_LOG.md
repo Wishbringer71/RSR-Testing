@@ -46337,6 +46337,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 *Preis:* Ein kleines Team trifft auf Brett 3 drei bis vier der acht Schwächen nicht; die Kämpfe gegen deren Gegner dauern 3 bis 5 % länger [Schätzung].
 *Vorhersage:* `predictions/2027-01-01.json`, „crucible-team-weaknesses-line-form“: Mit offenem Teamfenster steht neben „crucible team: size - …“ die Zeile „crucible team: weaknesses - …“. Unter Score nennt die Größenzeile auf Brett 3 mit zwei gezählten Läufen eine kleinere Zahl als 14; bleibt sie bei 14, trägt kein kleineres Team die Mehrheit der Läufe.
 
+### A1759 · Crucible-Laden: Heilung eines Ausrüstungsstücks zählt höchstens bis zum Bedarf, und der Bedarf nur einmal (01.01.2027)
+*Anlass:* Schritt 3, Konzept 21, „Eine Skala für Ausrüstung und Gegenstände (A656)“: Mehrheilung höchstens, was noch zu heilen ist.
+*Stand vorher:* `OfferScale` zählte „Increases HP recovery“ mal Vorrat ohne Deckel. Im Schatz-Beispiel des Konzepts (36 % Vorrat gegen 12 % Last) brachten die Mystischen Schuhe damit 5,4 % für Heilung, die niemand braucht.
+*Jetzt:* Der Bedarf wird je Stück der Reihe nach verbraucht: verhinderter Schaden, Heilung am Kampfende, Mehrheilung, erst ermöglichte Heilung, Gegenstand je Lager. Die letzten zwei waren schon gedeckelt, zählten den verhinderten Schaden aber nicht ab. Im Beispiel bleiben rund 2,6 % (Ausweichen und Bewegung), wie das Konzept sie nennt.
+*Gegenthese:* Mehrheilung über den Bedarf spart Gegenstände und hält einen Gegenstandsbonus. Nicht tragend: Der Vorrat deckt den Bedarf dann schon ohne das Stück, es wird kein Gegenstand weniger gebraucht.
+*Prüfgrad:* Bau 0 Fehler, 0 Warnungen; statisch. Im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
