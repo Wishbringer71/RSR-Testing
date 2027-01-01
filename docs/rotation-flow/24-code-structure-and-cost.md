@@ -1352,11 +1352,16 @@ Irrtümer dieser Arbeit; gegen jemanden, der die Prüfung absichtlich umgeht, sc
 | S2 | Der Zugang zur FFLogs-API | das Geheimnis in einer vorgemerkten Zeile; in der Argumentliste eines Programms | `pre-commit` vergleicht jede hinzugefügte Zeile mit dem Wert der Umgebung und nennt ihn nie; `tincture_windows.py` gibt Geheimnis und Token über die Standardeingabe | kodierte Form, Binärdatei, Commit-Nachricht, das kurzlebige Token |
 | S3 | Ungeprüfter Code auf `origin` | `git push --no-verify`; ein Rechner ohne Python | Deny-Regel in `.claude/settings.json`; `pre-push` weist ohne Python ab, denn auf einen Push folgt kein Lauf auf GitHub | ein Skript, das `git` selbst ruft, `bash -c`, eine abgekürzte Option, ein umgestelltes `core.hooksPath` |
 | S4 | Namen anderer Spieler aus Uploads | Zeilen aus Mitschnitten in Archiv oder Konzept | Textregel (Skill `upload-auswertung`); ein Spielername sieht aus wie jedes Wort, kein Muster erkennt ihn | der ganze Fall |
+| S5 | Das Release, das jeder Spieler lädt | ein Release von einem ungeprüften Stand oder einem anderen Branch als `main`; ein Release-Text des vorigen Releases; eine fremde Action, deren Tag jemand verschiebt | `publish.yaml` ruft zuerst `build.yaml` ganz auf und baut das Release nur, wenn alles grün ist, und nur von `main` oder einem gepushten Tag; `softprops/action-gh-release` ist an einen Commit gebunden; nur dieser eine Job darf schreiben | GitHubs eigene Actions laufen über ihren Major-Tag |
 
 *Zu S2:* Muster bekannter Anbieter weist GitHub in öffentlichen Repositories beim Push selbst ab; das Geheimnis von FFLogs ist eine Zeichenfolge ohne
 Kennzeichen [Schätzung: Es steht nicht auf der Partnerliste]. Deshalb der Vergleich mit dem Wert statt eines Musters. Ohne gesetzte Variable ändert sich nichts.
 *Zu S3:* `git commit --no-verify` bleibt möglich; was danach kommt, hält der Push an. Gemessen am 01.01.2027 mit Claude Code 2.1.358: Die Regel weist den Push
 mit der Option davor, dahinter, in einer Befehlskette und mit `git -C` ab, den gewöhnlichen Push und den Commit nicht.
+*Zu S5:* Ein Release lässt sich hier nicht zurücknehmen: Tag und Release sind für diese Umgebung nicht löschbar. Wird die Prüfung rot oder übersprungen, läuft der
+Job mit Schreibrecht nicht, und weder Tag noch Release entsteht. *Preis:* Das Release kommt um die Laufzeit der Prüfung später, rund eine Viertelstunde; ein eigener
+Prüflauf davor entfällt. Die Bindung an einen Commit hält die fremde Action fest; `check_package_updates.py` meldet trotzdem jede neue Fassung und jeden Commit, der
+nicht zur genannten Fassung gehört. Ein Tag, dessen Push den Lauf auslöst, zählt beim Release-Text nicht als voriges Release.
 *Verworfen:* ein eigenes Hook-Skript gegen `--no-verify` (Claude Code zerlegt den Befehl selbst), eine zweite Freigabe vor dem Release (der Auftrag ist die Freigabe).
 
 ### Zählung der Runden unabhängiger Prüfer
@@ -1463,7 +1468,10 @@ linux Aktionen sind 40% günstiger als die Windows Aktionen".
 *Gemessen am 18.11.2026 (Lauf 44317596603):* `build.yaml` startete auf jedem Push in einen PR zwei Jobs. `DispatchChain`
 lief auf Linux mit allen Prüfskripten 40 s; abgerechnet wird je Job auf volle Minuten aufgerundet, also 1 Minute.
 `Build` lief auf Windows 99 s, also 2 Minuten. Eine Windows-Minute kostet $0.010, eine Linux-Minute $0.006, und das
-Kontingent ist ein Geldbetrag (GitHub Docs, Seiten Actions runner pricing und GitHub Actions billing, gelesen
+Kontingent ist ein Geldbetrag; es gilt nur für private Repositories. Dieses ist öffentlich, und GitHub rechnet seine Läufe mit 0 ab (drei
+Läufe abgefragt am 01.01.2027; Abrechnungsseite von GitHub Actions, gelesen am selben Tag). Die 1.850 Minuten stammen also nicht aus diesem Repository
+[Schätzung: aus privaten]. Sparsam bleibt der Gebrauch trotzdem, das ist seine Vorgabe; ein Lauf kostet hier Wartezeit, kein Geld. Gerechnet ist unten, was
+ein privates Repository zahlte (GitHub Docs, Seiten Actions runner pricing und GitHub Actions billing, gelesen
 17.12.2026; dort auch das Aufrunden je Job). Zwei Windows-Minuten entsprechen damit 3,3 Linux-Minuten, zusammen rund 4,3
 je Push, davon 77 % für den Windows-Build; sein Hinweis „40% günstiger“ stimmt damit überein. Die Prüfskripte selbst
 brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.

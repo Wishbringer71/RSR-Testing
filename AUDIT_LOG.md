@@ -47588,6 +47588,20 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – am Stand vorher geht jeder Fall im Selbsttest durch. (2) Option falsch – entferntes Geheimnis, fremder Text und fehlende Variable gehen durch. (3) nichts ändert sich – im Regelbetrieb gewollt.
 - *Prüfgrad:* Deny-Regel in einer eigenen Testsitzung gemessen: drei Push-Formen abgewiesen. Dort fehlte auch die Freigabe für gewöhnliche Befehle; dass der gewöhnliche Push nicht unter die Regel fällt, zeigt nur die andere Meldung. Git-Hooks: Selbsttest in Wegwerf-Repositories. FFLogs: Anmeldung und eine Abfrage echt.
 
+### A1882 · Release: ohne grüne Prüfung keines, und die fremde Action fest gebunden (01.01.2027)
+
+- *Anlass:* Befunde B5, B6 und B23 der hochgeladenen Datei `0c2b289f-RSR-Testing.md` (A1878), an den Workflows und an der GitHub-API geprüft.
+- *Defekte:*
+  - `publish.yaml` baute und veröffentlichte ohne eine einzige Prüfung der Regeln; der Prüflauf davor war nur eine Textregel. Auch ein anderer Branch als `main` ließ sich veröffentlichen.
+  - `softprops/action-gh-release@v3` lief im Job mit Schreibrecht über einen verschiebbaren Tag.
+  - Konzept 24 und CLAUDE.md begründeten die Sparsamkeit mit einem Kontingent, das für dieses öffentliche Repository nicht gilt: Drei Läufe stehen mit 0 ms in der Abrechnung.
+- *Folge bisher:* kein ungeprüftes Release belegt.
+- *Behoben:* Job `Checks` ruft `build.yaml` auf, `Build` hängt daran; Bindung an 4b16ca36f (v3.1.1); `check_package_updates.py` liest gebundene Actions und meldet jede Form, die es nicht lesen kann; `check_release_note.py` lässt den Tag aus, dessen Push den Lauf ausgelöst hat. Anforderung: Konzept 24, „Schutz von Identität, Zugangsdaten und Release“, S5.
+- *Optionen:* (0) lassen; (A) im Release-Lauf nach einem früheren grünen Lauf desselben Commits fragen – verworfen, weniger Wartezeit, aber eine zweite Abfrage, die still falsch sein kann; (B) alle Actions binden – verworfen, GitHubs eigene haben ohnehin den Runner in der Hand; (C) Freigabe durch eine zweite Person – verworfen, sein Auftrag ist die Freigabe; (D) gewählt.
+- *SWOT:* Stärke – jeder Spieler bekommt nur einen geprüften Stand. Schwäche – ein Release dauert rund eine Viertelstunde länger. Chance – der eigene Prüflauf davor entfällt. Bedrohung – eine Störung bei GitHub hält ein Release auf; ein neuer Lauf genügt.
+- *Falsifikation:* (1) kein Defekt – im Workflow stand keine Prüfung. (2) Option falsch – ein übersprungener oder roter Job lässt den abhängigen aus (GitHub Docs); hier nicht gelaufen. (3) nichts ändert sich – bei grünem Stand gewollt.
+- *Prüfgrad:* YAML gelesen, Selbsttests; kein Lauf auf GitHub. Der erste echte Beleg ist das nächste Release.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -18,17 +18,23 @@ on:
         description: 'Release tag, <upstream>+wsh<n>, for example 7.5.6.9+wsh1'
         required: true
         type: string
+permissions:
+  contents: read
 jobs:
+  # Every check and the build of build.yaml, on the commit that ships (concept 24, "Schutz von Identität, Zugangsdaten und
+  # Release"). Skipped on any ref but main or a pushed tag; skipped or red, the release below does not run.
+  Checks:
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/build.yaml
   Build:
+    needs: Checks
     permissions:
       contents: write
     runs-on: windows-latest
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
-        with:
-          submodules: true
-          
+
       - name: Get Environment Variables
         # As environment variables, never pasted into the script: a tag with a quote in it would otherwise run as code.
         env:
@@ -105,7 +111,9 @@ jobs:
         run: python .github/scripts/audit/check_plugin_zip.py bin/Release/RotationSolver/latest.zip
 
       - name: Publish Plugin
-        uses: softprops/action-gh-release@v3
+        # The one action from outside GitHub, in the one job that may write: bound to a commit, because its tag can be
+        # moved. check_package_updates.py holds version and commit at the newest release.
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           # The zip the check above passed, where the build writes it without --output (upstream 7688affca). The fork
           # kept --output .\build while taking upstream's path, and 7.5.8.12+wsh1 shipped without the plugin with the

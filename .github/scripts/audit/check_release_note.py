@@ -25,14 +25,18 @@ fork's own mistakes, of what has no effect in the game, and of what is still ope
 records; they belong in AUDIT_LOG.md and TODO.md, and no measurement can tell them apart from a
 description of what changes in a fight. That distinction stays with the author.
 
-Usage: python3 .github/scripts/audit/check_release_note.py [--remote origin]
+Usage: python3 .github/scripts/audit/check_release_note.py [--remote origin] [--self-test]
 Exit code 1 when the description has aged out of its purpose.
 """
+import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
-from cli_args import option_value  # noqa: E402
+
+import gitenv
+from cli_args import option_value
 
 RELEASE_NOTE = 'docs/fork-changes-since-last-release.md'
 STANDING = 'docs/fork-changes-in-play.md'
@@ -55,14 +59,20 @@ def tag_key(tag):
     return tuple(int(p) for p in numeric.split('.')) + (int(fork),)
 
 
-def newest_fork_tag(remote):
-    """The highest <upstream>+wsh<n> tag on the remote, or '' when none is reachable."""
+def own_tag(env):
+    """The tag whose push started this workflow run, or ''. It is on the remote already while the release it makes is
+    still being checked, and would date this very release's text."""
+    return env.get('GITHUB_REF_NAME', '') if env.get('GITHUB_REF_TYPE') == 'tag' else ''
+
+
+def newest_fork_tag(remote, own=''):
+    """The highest <upstream>+wsh<n> tag on the remote but for own, or '' when none is reachable."""
     names = set()
     for line in run('git', 'ls-remote', '--tags', remote).split('\n'):
         if not line or line.endswith('^{}'):
             continue
         parts = line.split('refs/tags/')
-        if len(parts) == 2 and FORK_TAG.match(parts[1]):
+        if len(parts) == 2 and FORK_TAG.match(parts[1]) and parts[1] != own:
             names.add(parts[1])
     return max(names, key=tag_key) if names else ''
 
@@ -126,13 +136,34 @@ def self_test():
     if tag_key('7.5.6.10+wsh10') <= tag_key('7.5.6.10+wsh9'):
         raise AssertionError('fork tags are ordered as strings')
 
+    # A release cut by pushing its tag: that tag alone is left out, a second newer one still dates the text.
+    tag_run = {'GITHUB_REF_TYPE': 'tag', 'GITHUB_REF_NAME': '7.5.6.11+wsh1'}
+    if own_tag(tag_run) != '7.5.6.11+wsh1' or own_tag({**tag_run, 'GITHUB_REF_TYPE': 'branch'}) or own_tag({}):
+        raise AssertionError('only the tag of a run a tag push started is its own')
+    with tempfile.TemporaryDirectory() as tmp:
+        gitenv.scrub()
+        def git(*args):
+            subprocess.run(['git', '-C', tmp, '-c', 'user.name=t', '-c', 'user.email=t@example.invalid', *args],
+                           check=True, capture_output=True)
+        git('init', '-q')
+        git('commit', '-q', '--allow-empty', '-m', 'x')
+        for tag in ('7.5.6.10+wsh1', '7.5.6.11+wsh1'):
+            git('tag', tag)
+        if newest_fork_tag(tmp) != '7.5.6.11+wsh1' or newest_fork_tag(tmp, own_tag(tag_run)) != '7.5.6.10+wsh1':
+            raise AssertionError('the tag of the run is not left out alone')
+        git('tag', '7.5.6.12+wsh1')
+        if newest_fork_tag(tmp, own_tag(tag_run)) != '7.5.6.12+wsh1':
+            raise AssertionError('a second newer tag went unnoticed')
+
     print('self-test ok: a current description is accepted; a leftover from the previous release,\n'
           '  a missing or malformed base tag and an oversized body are each caught; an unreachable\n'
-          '  remote is not treated as a defect; and +wsh10 sorts above +wsh9')
+          '  remote is not treated as a defect; +wsh10 sorts above +wsh9; the tag a run was started by is left out alone')
 
 
 def main():
     self_test()
+    if '--self-test' in sys.argv:
+        return 0
 
     remote = option_value(sys.argv, '--remote', 'origin')
 
@@ -147,7 +178,7 @@ def main():
         print('%s is empty - the release would ship without a description' % RELEASE_NOTE)
         return 1
 
-    newest = newest_fork_tag(remote)
+    newest = newest_fork_tag(remote, own_tag(os.environ))
     problems = check(text, newest)
     if problems:
         print('%s is no longer the next release\'s description:' % RELEASE_NOTE)

@@ -92,7 +92,9 @@ mit Rüge vom 21.11.2026 (A967) führte zu `stop_check.py`.
 
 **Pre-Push-Gate statt CI-Lauf je Push.** Seine Frage vom 19.11.2026, ob die Prüfung in dieser Umgebung laufen kann
 (A895). Seine Vorgabe vom 22.12.2026: „ci von github kann genutzt werden. es soll bloß sparsam genutzt werden, da es
-eine limitierung hat.“ Auslegung: Sparsam ist ein Lauf, dessen Antwort das Gate hier nicht geben kann. Roter Lauf ohne Neustart zum Probieren: 33778ad29 war rot, weil der Download von Dalamud an einer
+eine limitierung hat.“ Auslegung: Sparsam ist ein Lauf, dessen Antwort das Gate hier nicht geben kann.
+Seit A1882 läuft `build.yaml` in jedem Release mit; der eigene Lauf davor entfiel. Die Kosten sind Wartezeit: Für dieses öffentliche
+Repository rechnet GitHub 0 ab (gemessen 01.01.2027), die Grenze aus der Vorgabe trifft private. Roter Lauf ohne Neustart zum Probieren: 33778ad29 war rot, weil der Download von Dalamud an einer
 GitHub-Störung scheiterte (17.11.2026).
 
 ### Loop

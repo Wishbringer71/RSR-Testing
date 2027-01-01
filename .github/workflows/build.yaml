@@ -2,11 +2,12 @@ name: Build
 on:
   # Not on every push (A895, concept 24, "Kosten der CI"): the checks and the build run in the session before each push
   # (.githooks/pre-push, pre_push_gate.py), on exactly the pushed commit from a clean tree. Here they run when a pull
-  # request is opened, reopened or marked ready, and on request - before every release.
+  # request is opened, reopened or marked ready, on request, and as the first job of every release (publish.yaml).
   pull_request:
     types: [opened, reopened, ready_for_review]
     branches:
       - main
+  workflow_call:
   # Manual trigger, because the pull_request event leaves main itself unbuilt: once a branch is
   # merged there is no further run, and the only evidence that main compiles is that its tree
   # equals a tree some pull request run already built. That holds, but it stops holding the moment
@@ -542,10 +543,6 @@ jobs:
       # only Windows rejects is caught before anything ships. Each step runs after a failed check too (!cancelled()),
       # so a check and the build never hide each other's result; every run builds
       # and probes the switches (A1517).
-      - name: Fetch the submodules
-        if: ${{ !cancelled() }}
-        run: git submodule update --init
-
       - name: Set up .NET
         if: ${{ !cancelled() }}
         uses: actions/setup-dotnet@v6

@@ -49,6 +49,9 @@ SDK_CHANNEL_SCRIPT = re.compile(r'^DOTNET_SDK_CHANNEL=(\d+)\.(\d+)\s*$', re.M)
 SDK_CHANNEL_WORKFLOW = re.compile(r"dotnet-version:\s*'(\d+)\.(\d+)\.x'")
 FILE_PACKAGE = re.compile(r'^#:package\s+([\w.]+)@(\S+)\s*$', re.M)
 USES = re.compile(r'^\s*(?:-\s*)?uses:\s*([\w.-]+/[\w.-]+)@v(\d+)\s*$', re.M)
+# An action bound to one commit, its version in the comment: a tag can be moved by whoever holds its repository.
+PINNED = re.compile(r'^\s*(?:-\s*)?uses:\s*([\w.-]+/[\w.-]+)@([0-9a-f]{40})\s*#\s*(v\d+(?:\.\d+)+)\s*$', re.M)
+ANY_USES = re.compile(r'^\s*(?:-\s*)?uses:\s*([\w.-]+/[\w.-]+)@', re.M)
 
 
 def stable(versions):
@@ -92,6 +95,25 @@ def action_majors(repo):
     if result.returncode != 0:
         return None
     return [int(m) for m in re.findall(r'refs/tags/v(\d+)$', result.stdout, re.M)]
+
+
+def tag_commits(listing):
+    """Each full version tag (vX.Y.Z) in a git ls-remote listing with the commit it names; an annotated tag names it in the
+    line ending in ^{}."""
+    found = re.findall(r'^([0-9a-f]{40})\s+refs/tags/(v\d+(?:\.\d+)+)(\^\{\})?$', listing, re.M)
+    commits = {tag: sha for sha, tag, peeled in found if not peeled}
+    commits.update({tag: sha for sha, tag, peeled in found if peeled})
+    return commits
+
+
+def action_tags(repo):
+    """The version tags of an action's repository with their commits, or None when it cannot be reached."""
+    try:
+        result = subprocess.run(['git', 'ls-remote', '--tags', f'https://github.com/{repo}'], capture_output=True,
+                                text=True, timeout=TIMEOUT)
+    except (subprocess.TimeoutExpired, OSError):
+        return None
+    return tag_commits(result.stdout) if result.returncode == 0 else None
 
 
 def dalamud_version():
@@ -215,9 +237,35 @@ def sdk_findings(texts, channels):
     return behind, []
 
 
-def action_findings(workflows, majors_of):
+def pinned_findings(path, text, tags_of):
+    """An action bound to a commit: behind the newest version, or bound to another commit than its comment says. A form
+    neither pattern reads is named, or it would leave the measurement unnoticed."""
+    behind, unmeasured = [], []
+    for repo, sha, version in PINNED.findall(text):
+        tags = tags_of(repo)
+        if not tags:
+            unmeasured.append(repo)
+            continue
+        newest = max(tags, key=key)
+        if key(newest) > key(version):
+            behind.append((f'{repo} ({path.name})', version, f'{newest} = {tags[newest]}'))
+        elif tags.get(version) != sha:
+            behind.append((f'{repo} ({path.name})', sha, f'{version} = {tags.get(version)}'))
+    read = [m[0] for m in USES.findall(text)] + [m[0] for m in PINNED.findall(text)]
+    for repo in ANY_USES.findall(text):
+        if repo in read:
+            read.remove(repo)
+        else:
+            behind.append((f'{repo} ({path.name})', 'a form this check does not read', '@vN or @<commit> # vX.Y.Z'))
+    return behind, unmeasured
+
+
+def action_findings(workflows, majors_of, tags_of):
     behind, unmeasured, cache = [], [], {}
     for path, text in workflows:
+        more, missing = pinned_findings(path, text, tags_of)
+        behind += more
+        unmeasured += missing
         for repo, major in USES.findall(text):
             if repo not in cache:
                 cache[repo] = majors_of(repo)
@@ -229,7 +277,8 @@ def action_findings(workflows, majors_of):
     return behind, unmeasured
 
 
-def run(projects, props_text, locks, sdk_texts, workflows, versions_of, channels_of, majors_of, scripts=()):
+def run(projects, props_text, locks, sdk_texts, workflows, versions_of, channels_of, majors_of, scripts=(),
+        tags_of=lambda repo: None):
     properties = dict(PROPERTY.findall(props_text))
     refs = references(projects, properties)
     behind, unmeasured = package_findings(refs, versions_of)
@@ -240,7 +289,7 @@ def run(projects, props_text, locks, sdk_texts, workflows, versions_of, channels
     more, missing = sdk_findings(sdk_texts, channels_of())
     behind += more
     unmeasured += missing
-    more, missing = action_findings(workflows, majors_of)
+    more, missing = action_findings(workflows, majors_of, tags_of)
     behind += more
     unmeasured += missing
     return behind, sorted(set(unmeasured))
@@ -256,7 +305,7 @@ def main():
     scripts = [(p, p.read_text(encoding='utf-8')) for p in tracked('*.cs')]
     scripts = [(p, t) for p, t in scripts if t.startswith('#:') or '\n#:package' in t]
     behind, unmeasured = run(projects, props, locks, sdk_texts, workflows, nuget_versions, sdk_channels, action_majors,
-                             scripts)
+                             scripts, action_tags)
     exceptions = json.loads(EXCEPTIONS.read_text(encoding='utf-8'))
     behind, held, faults = apply_exceptions(behind, exceptions, dalamud_version() if exceptions else None,
                                             CONCEPT.read_text(encoding='utf-8'))
@@ -318,6 +367,16 @@ def self_test():
     behind, unmeasured = run(projects, props, locks, [script], [], index.get, lambda: None, majors.get)
     assert '.NET release index' in unmeasured, unmeasured
     assert not [b for b in behind if b[0].startswith('.NET')], behind
+    # An action bound to a commit is measured like one bound to a tag, and its commit against the tag its comment names.
+    tags = tag_commits(f'{"a" * 40}\trefs/tags/v3.1.0\n{"b" * 40}\trefs/tags/v3.1.1\n{"c" * 40}\trefs/tags/v3.1.1^{{}}\n'
+                       f'{"d" * 40}\trefs/tags/v3\n')
+    assert tags == {'v3.1.0': 'a' * 40, 'v3.1.1': 'c' * 40}, tags
+    for line, expected in ((f'x/y@{"c" * 40} # v3.1.1', None), (f'x/y@{"a" * 40} # v3.1.0', 'v3.1.0'),
+                           (f'x/y@{"b" * 40} # v3.1.1', 'b' * 40), (f'x/y@{"c" * 40}', 'a form'), ('x/y@main', 'a form'),
+                           ('x/y@v3', None)):
+        got, missing = pinned_findings(root / 'w.yaml', f'        uses: {line}\n', lambda repo: tags)
+        assert not missing and (not got if expected is None else len(got) == 1 and got[0][1].startswith(expected)), (line, got)
+    assert pinned_findings(root / 'w.yaml', f'        uses: x/y@{"c" * 40} # v3.1.1\n', lambda repo: None) == ([], ['x/y'])
     # A refused release is held only while the refusal can still be true.
     old = [('Sdk.Thing (A.csproj)', '15.0.0', '16.0.0'), ('Pkg.Old (A.csproj)', '1.0.0', '2.0.0')]
     entry = {'dependency': 'Sdk.Thing', 'refused': '16.0.0', 'dalamud': '15.0.4.3', 'reason': 'needs Dalamud 16'}
@@ -334,7 +393,8 @@ def self_test():
     assert len(apply_exceptions([], [entry], '15.0.4.3', text)[2]) == 1, 'an entry nothing needs was not named'
     print('self-test ok: an older package, SDK, property, lock entry and action are named; the current ones, a newer '
           'pre-release, a property newer in only one of its packages, transitive lock entries and unreachable sources '
-          'are not counted as behind; a script package is held at its property or at the newest release; a refused release is held only with '
+          'are not counted as behind; a script package is held at its property or at the newest release; an action bound to a commit is held to the newest version and '
+          'that version\'s commit, and a form not read is named; a refused release is held only with '
           'reason and concept, on its Dalamud and as the newest')
 
 
