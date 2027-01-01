@@ -1,4 +1,3 @@
-using ECommons.DalamudServices;
 
 namespace RotationSolver.Rotations.Duties;
 
@@ -6,7 +5,7 @@ namespace RotationSolver.Rotations.Duties;
 
 internal sealed class DeepDungeonDefault : DeepDungeonRotation
 {
-	private static HashSet<uint>? _transfigurationIds;
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _transfiguration = new();
 	private bool _wasTransformed;
 
 	// Concept 23, "Tiefe Gewölbe: Verwandlung" (A614): transformed, the job's actions are locked, so the attack of the
@@ -85,36 +84,11 @@ internal sealed class DeepDungeonDefault : DeepDungeonRotation
 
 	/// <summary>
 	/// Returns whether the player carries a Transfiguration status and so has a deep dungeon form's own attacks. The
-	/// status ids are read once from the English status sheet.
+	/// name is read from the English sheet, so the client language does not matter.
 	/// </summary>
 	private static bool PlayerIsTransformed()
 	{
-		if (_transfigurationIds == null)
-		{
-			var ids = new HashSet<uint>();
-			var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-			if (sheet != null)
-			{
-				foreach (var row in sheet)
-				{
-					if (row.Name.ToString() == "Transfiguration")
-					{
-						_ = ids.Add(row.RowId);
-					}
-				}
-			}
-
-			_transfigurationIds = ids;
-		}
-
-		foreach (ref readonly var status in ECommons.GameHelpers.Player.Object.GetStatuses())
-		{
-			if (_transfigurationIds.Contains(status.StatusId))
-			{
-				return true;
-			}
-		}
-
-		return false;
+		return ECommons.GameHelpers.Player.Object is { } player && StatusHelper.Carries(player,
+			static id => StatusHelper.NamedInEnglish(_transfiguration, id, "Transfiguration"));
 	}
 }

@@ -373,6 +373,11 @@ zum Ende der Sitzung, und ein unverwundbarer Gegner bliebe solange Ziel. Führt 
 und Frame als Ausnahme wiederholt.
 *Gegenthese:* „Jeden Fehlschlag behalten ist billiger“: Der Preis einer Ausnahme je Frame entsteht nur bei dauerhaftem Fehlen,
 und das ist der behaltene Fall.
+*Der Name ebenso* (A1808): Ob ein Status in der englischen Fassung genau so heißt – die Regeneration eines Inhaltstranks
+(„Rehabilitation“), die Gestalt in den Tiefen Gewölben („Transfiguration“) –, beantwortet `StatusHelper.NamedInEnglish` auf
+demselben Leseweg, je getragenem Status statt über eine Suche durch alle Zeilen. Amnesia, erhöhter erlittener und verursachter
+Schaden bleiben bei den Namen des Generators (`IdsByNamePrefix`): Er führt sie vollständig und antwortet auch ohne englische
+Blätter.
 *Nicht darüber:* Fragen an Spalten des Blatts (`TryGetStatusRow`, sprachunabhängig) und Suchen über alle Zeilen.
 
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit

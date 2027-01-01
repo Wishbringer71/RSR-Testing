@@ -439,7 +439,7 @@
 {"k":"CustomRotation.PlanCoversEveryHit(TankbusterPlan)","c":"1991a20d0b18","t":"dbf51ee28986","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"CustomRotation.PlanState","c":"b3f26855814a","t":"ea81eae0c4a6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Player","c":"cc039f75afa3","t":"b850057da489","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.PlayerRegenerates()","c":"13324e17f8e6","t":"73b9d69e787d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.PlayerRegenerates()","c":"24927ececbfd","t":"73b9d69e787d","w":"session-1808","s":"2027-01-01T09:30Z","v":[]}
 {"k":"CustomRotation.PotencyPerSecond(IBaseAction, float)","c":"8321556f1ec1","t":"3725f9de89ac","w":"session-1756","s":"2027-01-01T05:16Z","v":[]}
 {"k":"CustomRotation.PotionStrategy","c":"d767dc4d547e","t":"675a0081d741","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Potions","c":"b5e0cd8a0fdc","t":"a2d6bb7775b8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}

@@ -1,4 +1,3 @@
-using ECommons.DalamudServices;
 using ECommons.ExcelServices;
 using Lumina.Excel.Sheets;
 
@@ -324,7 +323,7 @@ public partial class CustomRotation
 	private static bool CostsTheTincture(BaseItem potion, float? tinctureDue)
 		=> tinctureDue is { } due && !float.IsNaN(due) && potion.RecastSeconds > due;
 
-	private static HashSet<uint>? _rehabilitationIds;
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _rehabilitation = new();
 
 	/// <summary>
 	/// Whether a Rehabilitation runs on the player - the regeneration of a content potion, any of the status rows of that
@@ -332,32 +331,7 @@ public partial class CustomRotation
 	/// </summary>
 	private static bool PlayerRegenerates()
 	{
-		if (_rehabilitationIds == null)
-		{
-			var ids = new HashSet<uint>();
-			var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-			if (sheet != null)
-			{
-				foreach (var row in sheet)
-				{
-					if (row.Name.ToString() == "Rehabilitation")
-					{
-						_ = ids.Add(row.RowId);
-					}
-				}
-			}
-
-			_rehabilitationIds = ids;
-		}
-
-		foreach (ref readonly var status in ECommons.GameHelpers.Player.Object.GetStatuses())
-		{
-			if (_rehabilitationIds.Contains(status.StatusId))
-			{
-				return true;
-			}
-		}
-
-		return false;
+		return ECommons.GameHelpers.Player.Object is { } player && StatusHelper.Carries(player,
+			static id => StatusHelper.NamedInEnglish(_rehabilitation, id, "Rehabilitation"));
 	}
 }

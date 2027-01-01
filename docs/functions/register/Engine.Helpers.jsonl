@@ -1732,6 +1732,7 @@
 {"k":"StatusHelper.LocksActions(in GameStatus, float)","c":"114278430a71","x":"True when the status keeps its bearer from acting for longer than minRemaining seconds, by the game's sheet, its text or a few known ids; a remaining time of 0 counts as endless.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"StatusHelper.MinStatusRemainingTime(IBattleChara?, bool, ReadOnlySpan<StatusID>, out bool)","c":"36385f227f5f","x":"Returns the shortest seconds left among the character's matching statuses; MaxValue when none matches (found is false) or only endless ones do. One the client shows with a negative time comes back negative.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"StatusHelper.MinStatusStack(IBattleChara?, bool, ReadOnlySpan<StatusID>, out bool)","c":"d746ca511fc2","x":"Returns the lowest stack count among the character's matching statuses; a status without stacks counts as 255, which is also returned with found false when none matches.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"StatusHelper.NamedInEnglish(ConcurrentDictionary<uint, bool>, uint, string)","c":"f211ff4e3111","t":"6a0710d9d4b3","w":"session-1808","s":"2027-01-01T09:30Z","v":[]}
 {"k":"StatusHelper.NoteOwnedObjects()","c":"0a9d26fb44f1","t":"83b811d88ea6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.NoteOwnedObjectsWhileOff()","c":"fecea9a87f4a","t":"33b567c71992","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.NoteTankbusterStatuses(List<uint>)","c":"850f76ef9e73","t":"364381987743","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1757,6 +1758,7 @@
 {"k":"StatusHelper.RaisesDamageTaken(StatusID)","c":"5c09e99daf90","t":"208d4c76799f","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.ReflectsMagic(uint)","c":"259ed58d0fc6","t":"9a7a102fff9d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.RestrictsResurrection(uint)","c":"902db371274a","t":"f939b59f0744","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
+{"k":"StatusHelper.RowAnswer`2(ConcurrentDictionary<uint, TAnswer>, uint, TArgument, Func<StatusRow, TArgument, TAnswer>)","c":"d142da7920fb","t":"cc69972f298e","w":"session-1808","s":"2027-01-01T09:30Z","v":[]}
 {"k":"StatusHelper.StatesInvulnerability(uint)","c":"73d894ed5805","t":"c78f64d5c6e9","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.StatusNameOf(uint)","c":"466bd404f4fe","t":"37d286f2d68e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.StatusOff(StatusID)","c":"88904d9d5284","t":"334765447438","x":"Removes the specified status from the player by the /statusoff chat command, only while RSR is active and he has it; otherwise does nothing.","why":"'Remove the specified status' - does nothing while RSR is not active, and acts on the player only, StatusHelper.cs:411-423","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -1766,7 +1768,7 @@
 {"k":"StatusHelper.TankbusterVulnerabilityRemaining(IBattleChara)","c":"4603a38c659c","t":"d3cd74b9225b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.TellsInvulnerability(uint)","c":"528b358ce0bf","t":"07eac406612e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.TextAnswer`1(ConcurrentDictionary<uint, TAnswer>, uint, Func<string, TAnswer>)","c":"d8a063103bfd","t":"1dfbf962b07a","w":"session-1807","s":"2027-01-01T09:26Z","v":[]}
-{"k":"StatusHelper.TextAnswer`2(ConcurrentDictionary<uint, TAnswer>, uint, TArgument, Func<string, TArgument, TAnswer>)","c":"a775a4b5a6df","t":"d1a0b37315c4","w":"session-1807","s":"2027-01-01T09:26Z","v":[]}
+{"k":"StatusHelper.TextAnswer`2(ConcurrentDictionary<uint, TAnswer>, uint, TArgument, Func<string, TArgument, TAnswer>)","c":"3fed91d90b4f","t":"89117b1e1218","w":"session-1808","s":"2027-01-01T09:30Z","v":[]}
 {"k":"StatusHelper.TextHolds(System.Collections.Concurrent.ConcurrentDictionary<uint, bool>, StatusID, System.Text.RegularExpressions.Regex)","c":"674dfb784401","t":"2023e7067771","w":"session-1807","s":"2027-01-01T09:26Z","v":[]}
 {"k":"StatusHelper.TextSays(System.Collections.Concurrent.ConcurrentDictionary<uint, bool>, StatusID, string)","c":"23e374aa5d2d","t":"b90169189743","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.TextSaysAny(ConcurrentDictionary<uint, bool>, StatusID, string[])","c":"d369cee8fec6","t":"6f52ebe42497","w":"session-1807","s":"2027-01-01T09:26Z","v":[]}

@@ -40,7 +40,7 @@ Rotation "Deep Dungeon", a DeepDungeonRotation. (abgeleitet)
 |---|---|---|
 | EmergencyGCD(IAction?, out IAction?) | Concept 23, "Tiefe Gewölbe: Verwandlung" (A614): transformed, the job's actions are locked, so the attack of the form goes first. Which form the player has is not read: the game allows only the actions of the form he has. | 1× bestätigt |
 | MoveForwardGCD(out IAction?) | Rocky Roll dashes 25 yalms forward: only on a move-forward command, as every damaging dash from afar. | 1× bestätigt |
-| PlayerIsTransformed() | Returns whether the player carries a Transfiguration status and so has a deep dungeon form's own attacks. The status ids are read once from the English status sheet. | beschrieben |
+| PlayerIsTransformed() | Returns whether the player carries a Transfiguration status and so has a deep dungeon form's own attacks. The name is read from the English sheet, so the client language does not matter. | beschrieben |
 | TraceTransformation() | One line per transformation in DefenseTrace.log: which attacks of the forms the game allows at its start, so an upload shows whether the chain holds. The form is recognised by the status name on the English sheet. | 1× bestätigt |
 
 ## DeepDungeonRotation

@@ -12,7 +12,7 @@
 {"k":"DeepDungeonDefault","c":"9f28e9ca9579","s":"2026-12-31T18:00Z"}
 {"k":"DeepDungeonDefault.EmergencyGCD(IAction?, out IAction?)","c":"fdff0cdb2af7","t":"8cec221a9d20","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DeepDungeonDefault.MoveForwardGCD(out IAction?)","c":"a83b502eff2e","t":"dec628e832a4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DeepDungeonDefault.PlayerIsTransformed()","c":"f84c47ee6023","t":"ea99f4a1c74f","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"DeepDungeonDefault.PlayerIsTransformed()","c":"7a4f0d449acf","t":"bf4bbce13c26","w":"session-1808","s":"2027-01-01T09:30Z","v":[]}
 {"k":"DeepDungeonDefault.TraceTransformation()","c":"82526e49103c","t":"8a9e3ad0d485","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DeepDungeonRotation","c":"eb9ce2403cad","t":"62579c191853","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DutyRotation","c":"531effe45c21","t":"4e50c607203c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}

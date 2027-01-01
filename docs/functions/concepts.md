@@ -1227,7 +1227,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [SourceGenerators:LocalizationGenerator.IsForkFile(string)](SourceGenerators.md#sourcegeneratorslocalizationgenerator)
 - [SourceGenerators:StaticStartOrderAnalyzer](SourceGenerators.md#sourcegeneratorsstaticstartorderanalyzer)
 - [StatusHelper.Carries(IBattleChara, Func\<uint, bool\>)](Engine.Helpers.StatusHelper.md#statushelper)
-- [StatusHelper.TextAnswer\`2(ConcurrentDictionary\<uint, TAnswer\>, uint, TArgument, Func\<string, TArgument, TAnswer\>)](Engine.Helpers.StatusHelper.md#statushelper)
+- [StatusHelper.RowAnswer\`2(ConcurrentDictionary\<uint, TAnswer\>, uint, TArgument, Func\<StatusRow, TArgument, TAnswer\>)](Engine.Helpers.StatusHelper.md#statushelper)
 - [TargetUpdater.UpdateAreaCasters()](Updaters.md#targetupdater)
 - [WarmUp](Updaters.md#warmup)
 - [WarmUp.Core()](Updaters.md#warmup)

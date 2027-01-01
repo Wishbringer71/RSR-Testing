@@ -46812,6 +46812,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* „Der Todeszähler liest `CanDispel` jetzt aus dem Blatt der Client-Sprache“: Die Spalte ist sprachunabhängig. „Der Aufruf legt je Frame etwas an“: Alle Urteile sind statisch, das Argument geht als Parameter.
 - *Prüfgrad:* Bau, Differenz ganz gelesen; im Spiel nicht beobachtet.
 
+### A1808 · Statusfragen nach dem englischen Namen über denselben Leser (01.01.2027)
+
+- *Befund:* `PlayerRegenerates` (Inhaltstrank) und `PlayerIsTransformed` (Tiefe Gewölbe) suchten je alle Zeilen des Statusblatts nach einem Namen ab und merkten sich die Liste. War das Blatt dabei nicht lesbar, blieb die leere Liste für die Sitzung: Der Regenerationstrank wäre trotz laufender Regeneration erneut getrunken worden. Ohne englische Blätter warf jeder Aufruf.
+- *Behoben:* `StatusHelper.NamedInEnglish` fragt je getragenem Status auf dem Leseweg aus A1807; die Schleife über die Status ist `Carries`.
+- *Option verworfen:* die Namen des Generators (`IdsByNamePrefix`). Sie führen heute dieselben Zeilen (je 11 für „Rehabilitation“ und „Transfiguration“, xivapi, 01.01.2027), kennen eine neue Zeile aber erst mit dem nächsten Bau des Generators; das Blatt des Clients kennt sie mit dem Patch.
+- *Wirkung im Kampf:* bei lesbarem Blatt keine.
+- *Prüfgrad:* Bau, Namensabgleich mit dem Spielblatt; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
