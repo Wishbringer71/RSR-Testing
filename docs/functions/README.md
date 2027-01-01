@@ -88,9 +88,9 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Magical.Summoner.SummonerRotation](Rotations.Magical.Summoner.SummonerRotation.md) | Typ aus Rotations.Magical.Summoner | 163 | 0 | 11 | 7 | 0 | 145 |
 | [Rotations.Melee.Dragoon](Rotations.Melee.Dragoon.md) | Basisklasse des Jobs Dragoon mit seinen Aktionen und die Rotationen für ihn. | 15 | 0 | 1 | 0 | 11 | 3 |
 | [Rotations.Melee.Dragoon.DragoonRotation](Rotations.Melee.Dragoon.DragoonRotation.md) | Typ aus Rotations.Melee.Dragoon | 65 | 0 | 3 | 2 | 0 | 60 |
-| [Rotations.Melee.Monk](Rotations.Melee.Monk.md) | Basisklasse des Jobs Monk mit seinen Aktionen und die Rotationen für ihn. | 38 | 1 | 4 | 13 | 12 | 8 |
+| [Rotations.Melee.Monk](Rotations.Melee.Monk.md) | Basisklasse des Jobs Monk mit seinen Aktionen und die Rotationen für ihn. | 39 | 1 | 4 | 14 | 12 | 8 |
 | [Rotations.Melee.Monk.ChurinMNK](Rotations.Melee.Monk.ChurinMNK.md) | Typ aus Rotations.Melee.Monk | 52 | 0 | 4 | 26 | 4 | 18 |
-| [Rotations.Melee.Monk.MonkRotation](Rotations.Melee.Monk.MonkRotation.md) | Typ aus Rotations.Melee.Monk | 98 | 1 | 14 | 3 | 0 | 80 |
+| [Rotations.Melee.Monk.MonkRotation](Rotations.Melee.Monk.MonkRotation.md) | Typ aus Rotations.Melee.Monk | 99 | 1 | 14 | 4 | 0 | 80 |
 | [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md) | Basisklasse des Jobs Ninja mit seinen Aktionen und die Rotationen für ihn. | 12 | 0 | 0 | 5 | 4 | 3 |
 | [Rotations.Melee.Ninja.BeirutaNIN](Rotations.Melee.Ninja.BeirutaNIN.md) | Typ aus Rotations.Melee.Ninja | 80 | 0 | 0 | 33 | 4 | 43 |
 | [Rotations.Melee.Ninja.NIN_Reborn](Rotations.Melee.Ninja.NIN_Reborn.md) | Typ aus Rotations.Melee.Ninja | 55 | 0 | 5 | 27 | 3 | 20 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 48 | 179 | 0 | 21 |
-| Zusammen | | 11436 | 188 | 3021 | 4187 | 412 | 3628 |
+| Zusammen | | 11438 | 188 | 3021 | 4189 | 412 | 3628 |

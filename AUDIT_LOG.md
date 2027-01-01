@@ -47069,6 +47069,20 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Preis:* Fällt Requiescat im letzten Rudel kurz vor dem Boss, kommt das erste am Boss bis zu 60 s später, zusammen mit Fight or Flight.
 - *Prüfgrad:* Code, Wirktexte der Endstufe, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur schreibt Requiescat nicht; der ACT-Mitschnitt eines Paladins dieser Stufen zeigt es im Rudel.
 
+### A1837 · Mönch: Ein zurückgehaltener Blitz geht, bevor er verfällt (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund D4 (Verdacht: fertiger Blitz in langer Pause).
+- *Messung* (43 von 43 Mitschnitten, alle Mönche darin): 1.002 Perfect Balance, 853 Blitze mit drei Chakren davor; längster Abstand vom dritten Chakra zum Blitz 19,5 s, keiner länger; 135 Perfect Balance ohne Blitz bis zum nächsten. FFXIVClientStructs führt die Frist in der Leiste mit „20 seconds“.
+- *Defekt:* Die Regel „With ROF burst logic“ hielt den Blitz ab 42 s nach Riddle of Fire für das nächste zurück, ohne die Frist zu lesen. Hielt eine Pause Riddle of Fire zurück oder verschob es sich, verfiel der Blitz.
+- *Wirkung im Kampf:* 900 bis 1.500 Potenz und der Nadi verloren, wenn der Boss vor Riddle of Fire unangreifbar wird.
+- *Behoben:* `BlitzLastsToRiddleOfFire`: warten nur, wenn die Frist Abklingzeit und Pause überdauert, mit einem GCD Reserve.
+- *Konzeptfehler:* Konzept 01 sagte, der erste Blitz liege unter Stufe 68 „den ganzen Kampf bereit“; er verfällt nach 20 s. Berichtigt.
+- *Optionen:* (0) nichts; (1) nur mit dem letzten GCD vor dem Ablauf – vor einer Pause, die früher beginnt, zu spät; (2) Vergleich mit der Ankunft von Riddle of Fire. Gewählt (2); (1) ist darin enthalten.
+- *Falsifikation:* (1) kein Defekt – der Takt hält höchstens 18 s: im Takt ja, nicht mit Pause; (2) Option falsch – der Blitz verliert die 15 % zu oft: nur, wenn Riddle of Fire später käme als sein Ablauf; (3) nichts ändert sich – ohne Pause und ohne Verzug.
+- *Modell* (`monk_balance_model.py`, 156 Kombinationen, um die Frist von 20 s und die neue Bedingung ergänzt): Im Takt ohne Pause fällt jeder Blitz wie zuvor, jede Zahl bleibt gleich.
+- *Preis:* Kommt Riddle of Fire früher als vorausberechnet, fehlen dem Blitz 15 %.
+- *Prüfgrad:* Messung der Frist, Code, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur schreibt den Blitz nicht; im ACT-Mitschnitt folgt auf jedes Perfect Balance mit drei Chakren ein Blitz binnen 20 s.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

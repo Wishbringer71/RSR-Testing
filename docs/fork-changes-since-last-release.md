@@ -56,6 +56,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   ends a second after the boss's own.
 - **Beastmaster in danger replaces a familiar whose protection is spent at once.** What it gave you runs on; the next one that heals or protects comes sooner.
 - **Paladin from level 68 to 71 uses Requiescat on packs too, and under Fight or Flight.**
+- **Monk no longer lets a Masterful Blitz run out while waiting for Riddle of Fire.** It lasts 20 s; when Riddle of Fire comes later, as around a pause, it goes
+  at once.
 - **Red Mage, Paladin and Summoner help heal the Reiryu of Shinryu (Unreal)** when the healers will not make it in time, also with "Use GCDs to heal"
   off. Before, that setting held the heal back.
 - **A Doom that only full healing ends.** Its bearer still gets the next heals first. RSR no longer takes him for a member falling to his death:

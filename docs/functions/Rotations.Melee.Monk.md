@@ -52,6 +52,7 @@ Defines the Reborn PvE rotation of the Monk: its options, countdown, abilities a
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. Asks in this order, each under conditions of its own: RiddleOfFirePvE, SpendChakra(), BrotherhoodPvE, RiddleOfFirePvE, RiddleOfWindPvE, base.AttackAbility(). | Auszug |
 | BlitzGetsRiddleOfFire | A Blitz held for Riddle of Fire also locks Perfect Balance, which asks for empty chakras. | beschrieben |
+| BlitzLastsToRiddleOfFire | Whether the finished Blitz still stands when Riddle of Fire comes - after its recast and the pause that holds it - with a GCD to spare. The three chakras run out 20 s after the last one, and the Blitz with them (concept 01, A1837). | beschrieben |
 | BurstMedicineWindow | Behind Riddle of Fire too: it follows Brotherhood in the same weave, and a tincture between them set it a GCD back. | 1× bestätigt |
 | ChakraIntoArea(IBaseAction, out IAction?) | Whether the given area chakra ability goes instead of the single-target one: it can be used, and by the potencies in the action texts its damage over all enemies it reaches exceeds that of The Forbidden Chakra, or of Steel Peak before that … | beschrieben |
 | CoerlForm(out IAction?) | Coeurl weaponskill: Rockbreaker where its target count is met and the single hits do not deal more by the tooltips; else Pouncing Coeurl, Demolish or Snap Punch, whichever Coeurl's Fury and level allow. | beschrieben |

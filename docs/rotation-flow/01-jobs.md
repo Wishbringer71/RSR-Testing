@@ -967,11 +967,16 @@ auch wenn er nur für eine Mechanik herausläuft. Das beantwortet eine andere Fr
 
 **Masterful Blitz wartet nur auf ein Riddle of Fire, das kommt** (A1539). Die Voreinstellung der Option hält die Blitze ab 42 s nach dem
 letzten Riddle of Fire für das nächste zurück. Sie gehen sofort, wenn keines kommt: unter Stufe 68, abgewählt oder mit ausgeschaltetem
-Burst. *Im Kampf ohne diese Regel:* Auf Stufe 60 bis 67 ging kein Blitz. Der erste lag den ganzen Kampf bereit
-und sperrte mit seinen drei Chakren auch Perfect Balance. *Verworfen:* (a) den Blitz am letzten Boss freigeben, wenn Riddle of Fire erst
+Burst. *Im Kampf ohne diese Regel:* Auf Stufe 60 bis 67 ging kein Blitz; jeder verfiel nach 20 s mit seinen drei Chakren, die bis dahin auch
+Perfect Balance sperrten. *Verworfen:* (a) den Blitz am letzten Boss freigeben, wenn Riddle of Fire erst
 nach dessen Tod zurückkommt: In 300 gerechneten Kämpfen (2 bis 10 Minuten, drei GCD-Längen) lag dort nie einer. (b) Die
 Voreinstellung auf sofortige Nutzung stellen – ab Stufe 68 kostete das die 15 % von Riddle of Fire.
 *Preis:* Wer den Burst nur kurz ausschaltet, verliert in dieser Zeit einen aufgehobenen Blitz an die Lage ohne Riddle of Fire.
+
+*Der Blitz verfällt 20 s nach dem dritten Chakra* (A1837; Leiste des Spiels, FFXIVClientStructs: 20 s; in 43 Mitschnitten fiel keiner von
+853 Blitzen später als 19,5 s). Er wartet deshalb nur, wenn Riddle of Fire vor diesem Ende kommt (`BlitzLastsToRiddleOfFire`): nach seiner Abklingzeit
+und, wenn eine Pause es zurückhält, nach deren Ende. Sonst geht er sofort; spätestens geht er mit dem letzten GCD vor dem Ablauf. *Im Kampf:* Der Boss wird in
+6 s für 30 s unangreifbar, Riddle of Fire wartet darauf. Der Blitz fällt vorher mit 900 bis 1.500 Potenz; gehalten verfiele er in der Pause.
 
 #### Perfect Balance und das Burstfenster
 

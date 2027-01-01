@@ -8,6 +8,13 @@ public sealed partial class MNK_Reborn
 	private bool BlitzGetsRiddleOfFire => Presses(RiddleOfFirePvE, inBurst: true) && !PackFallsBeforeRiddleOfFire;
 
 	/// <summary>
+	/// Whether the finished Blitz still stands when Riddle of Fire comes - after its recast and the pause that holds it -
+	/// with a GCD to spare. The three chakras run out 20 s after the last one, and the Blitz with them (concept 01, A1837).
+	/// </summary>
+	private bool BlitzLastsToRiddleOfFire => BlitzTimeLeft
+		> Math.Max(RiddleOfFirePvE.Cooldown.RecastTimeRemainOneCharge, DowntimeHold.HeldFor(RiddleOfFirePvE)) + DataCenter.DefaultGCDTotal;
+
+	/// <summary>
 	/// Whether the pack in reach falls before Riddle of Fire is back: its Blitz then goes at once into the pack it was built for
 	/// (concept 01, MNK, "Perfect Balance in der Fläche", A1742). False while no fall is measured.
 	/// </summary>

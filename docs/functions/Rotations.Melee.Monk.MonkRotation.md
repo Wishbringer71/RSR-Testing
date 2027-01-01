@@ -10,7 +10,7 @@ Ein Typ aus Rotations.Melee.Monk.
 
 Provides the Monk base for rotations: gauge values, statuses, replaced-action checks and the settings of its PvE and PvP actions. (beschrieben)
 
-[MonkRotation.PvP.cs](../../RotationSolver/Rotations/Melee/Monk/MonkRotation.PvP.cs) · [MonkRotation.cs](../../RotationSolver/Rotations/Melee/Monk/MonkRotation.cs)
+[MonkRotation.Blitz.cs](../../RotationSolver/Rotations/Melee/Monk/MonkRotation.Blitz.cs) · [MonkRotation.PvP.cs](../../RotationSolver/Rotations/Melee/Monk/MonkRotation.PvP.cs) · [MonkRotation.cs](../../RotationSolver/Rotations/Melee/Monk/MonkRotation.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -21,6 +21,7 @@ Provides the Monk base for rotations: gauge values, statuses, replaced-action ch
 | BeastChakrasAllNot(BeastChakra) | Determines whether none of the three Beast Chakra slots equal the specified value. true if none of the slots equal value; otherwise, false. | 1× bestätigt |
 | BeastChakrasAllSame() | Determines whether all three Beast Chakra slots are the same. true if all slots are equal; otherwise, false. | 1× bestätigt |
 | BeastChakrasContains(BeastChakra) | Determines whether the specified value is in any of the three Beast Chakra slots. true if the value is found; otherwise, false. | 1× bestätigt |
+| BlitzTimeLeft | Seconds until the three beast chakras run out, and the Masterful Blitz they carry; 0 while it is not ready. | beschrieben |
 | CelestialRevolutionPvEReady | = Service.GetAdjustedActionId(ActionID.MasterfulBlitzPvE) == ActionID.CelestialRevolutionPvE | abgeleitet |
 | Chakra | = JobGauge.Chakra | abgeleitet |
 | CoeurlFury | Gets the amount of available Coeurl Fury stacks. | 1× bestätigt |

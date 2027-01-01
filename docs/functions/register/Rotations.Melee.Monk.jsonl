@@ -61,6 +61,7 @@
 {"k":"MNK_Reborn","c":"1c893379855c","t":"7198d42a7793","x":"Defines the Reborn PvE rotation of the Monk: its options, countdown, abilities and GCDs, with the rules for Perfect Balance, the Blitz and Riddle of Fire.","why":"Text describes one rule of a partial file, not the class, MNK_Reborn.cs:6","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MNK_Reborn.AttackAbility(IAction, out IAction?)","c":"69a85923a63d","s":"2026-12-31T20:24Z"}
 {"k":"MNK_Reborn.BlitzGetsRiddleOfFire","c":"e3b27f7f261f","t":"ed95c153714f","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
+{"k":"MNK_Reborn.BlitzLastsToRiddleOfFire","c":"0b5f42868992","t":"0116839e0cf0","w":"session-1837","s":"2027-01-01T11:19Z","v":[]}
 {"k":"MNK_Reborn.BurstMedicineWindow","c":"dde3a34b1d8d","t":"0315393de9be","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MNK_Reborn.ChakraIntoArea(IBaseAction, out IAction?)","c":"ce13798055c1","t":"667ba3f8d824","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"MNK_Reborn.CoerlForm(out IAction?)","c":"1c0dc87dcdfd","x":"Coeurl weaponskill: Rockbreaker where its target count is met and the single hits do not deal more by the tooltips; else Pouncing Coeurl, Demolish or Snap Punch, whichever Coeurl's Fury and level allow. If no single hit can go, Rockbreaker after all.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
@@ -72,7 +73,7 @@
 {"k":"MNK_Reborn.FormForTheReturn(out IAction?)","c":"ecf3537d3fb5","t":"2f09e20ed054","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MNK_Reborn.FormHit(IBaseAction, bool, bool, out float)","c":"e5fd663fe945","t":"79180d100a0d","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"MNK_Reborn.GeneralAbility(IAction, out IAction?)","c":"0c5bf078370c","s":"2026-12-31T20:24Z"}
-{"k":"MNK_Reborn.GeneralGCD(out IAction?)","c":"483d9874bc0f","s":"2026-12-31T20:24Z"}
+{"k":"MNK_Reborn.GeneralGCD(out IAction?)","c":"832117710c9e","s":"2027-01-01T11:16Z"}
 {"k":"MNK_Reborn.HealAreaAbility(IAction, out IAction?)","c":"59ed4d374308","s":"2026-12-31T20:24Z"}
 {"k":"MNK_Reborn.HealSingleAbility(IAction, out IAction?)","c":"77ae3e509806","s":"2026-12-31T20:24Z"}
 {"k":"MNK_Reborn.IsLastGCDOpo","c":"02c8c9b22900","s":"2026-12-31T18:00Z"}
@@ -96,6 +97,7 @@
 {"k":"MonkRotation.BeastChakrasAllNot(BeastChakra)","c":"d7619726f3da","t":"d811cabc05b4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MonkRotation.BeastChakrasAllSame()","c":"0fde6a19f49d","t":"df98464fe2b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MonkRotation.BeastChakrasContains(BeastChakra)","c":"47a8ae24cb8e","t":"fc704a9e9bda","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MonkRotation.BlitzTimeLeft","c":"4b7f0cd393cd","t":"9879989e234b","w":"session-1837","s":"2027-01-01T11:19Z","v":[]}
 {"k":"MonkRotation.CelestialRevolutionPvEReady","c":"b9fe2ea76d7a","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.Chakra","c":"3f6127fa8ea5","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.CoeurlFury","c":"cdebb546d478","t":"f5708e4469a7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}

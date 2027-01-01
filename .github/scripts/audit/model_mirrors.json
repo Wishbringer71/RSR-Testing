@@ -216,7 +216,7 @@
   "functions": {
    "MNK_Reborn.EmergencyAbility(IAction, out IAction?)": "11d69fc859d0",
    "MNK_Reborn.AttackAbility(IAction, out IAction?)": "69a85923a63d",
-   "MNK_Reborn.GeneralGCD(out IAction?)": "483d9874bc0f",
+   "MNK_Reborn.GeneralGCD(out IAction?)": "832117710c9e",
    "MNK_Reborn.WeakestSolarStep(out IAction?)": "c4f6051884d0",
    "MNK_Reborn.TakeIfWeaker(IAction?, bool, ref IAction?, ref float)": "de61a8298643",
    "MNK_Reborn.OpoOpoForm(out IAction?)": "2711b45190fd",
@@ -226,7 +226,7 @@
    "MNK_Reborn.BlitzGetsRiddleOfFire": "e3b27f7f261f"
   },
   "compared": "2027-01-01",
-  "found": "The pack rules (Perfect Balance in an area, a Blitz before the pack falls) do not touch the single boss the model plays; the Solar order now takes Leaping Opo's critical hit at 1.4, adopted in the model"
+  "found": "The Blitz's 20 s and BlitzLastsToRiddleOfFire are in the model; without a pause every figure of the 156 combinations is unchanged"
  },
  "moon_flute_model": {
   "functions": {

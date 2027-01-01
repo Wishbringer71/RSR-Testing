@@ -123,6 +123,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [MCH\_Reborn.AttackAbility(IAction, out IAction?)](Rotations.Ranged.Machinist.md#mch_reborn)
 - [MCH\_Reborn.EmergencyAbility(IAction, out IAction?)](Rotations.Ranged.Machinist.md#mch_reborn)
 - [MCH\_Reborn.UseQueen(out IAction?, IAction)](Rotations.Ranged.Machinist.md#mch_reborn)
+- [MNK\_Reborn.BlitzLastsToRiddleOfFire](Rotations.Melee.Monk.md#mnk_reborn)
 - [MNK\_Reborn.PackFallsBeforeRiddleOfFire](Rotations.Melee.Monk.md#mnk_reborn)
 - [MNK\_Reborn.SinglesBeat(IBaseAction, IBaseAction, IBaseAction, int, EnemyPositional, EnemyPositional)](Rotations.Melee.Monk.md#mnk_reborn)
 - [MNK\_Reborn.SpendChakra(out IAction?)](Rotations.Melee.Monk.md#mnk_reborn)
