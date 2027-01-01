@@ -689,6 +689,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [ObjectHelper.GetInstantHealLeadTime()](Engine.Helpers.ObjectHelper.md#objecthelper)
 - [ObjectHelper.LastMoments(IBattleChara, bool)](Engine.Helpers.ObjectHelper.md#objecthelper)
 - [ObjectHelper.ScoreTtkForecast(IBattleChara)](Engine.Helpers.ObjectHelper.md#objecthelper)
+- [PaladinRotation.ModifyShieldBashPvE(ref ActionSetting)](Rotations.Tank.Paladin.PaladinRotation.md#paladinrotation)
 - [RPR\_Reborn.HealSingleAbility(IAction, out IAction?)](Rotations.Melee.Reaper.md#rpr_reborn)
 - [RSCommands.SwitchTargetForAction(IAction?)](Commands.RSCommands.md#rscommands)
 - [SAM\_Reborn.DefenseAreaAbility(IAction, out IAction?)](Rotations.Melee.Samurai.md#sam_reborn)

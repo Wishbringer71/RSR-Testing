@@ -47083,6 +47083,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Preis:* Kommt Riddle of Fire früher als vorausberechnet, fehlen dem Blitz 15 %.
 - *Prüfgrad:* Messung der Frist, Code, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur schreibt den Blitz nicht; im ACT-Mitschnitt folgt auf jedes Perfect Balance mit drei Chakren ein Blitz binnen 20 s.
 
+### A1838 · Paladin: Shield Bash stoppt nur Gegner, die eine Betäubung annehmen, und wartet nicht auf einen Tiefschlag, den RSR nicht drückt (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund C5. Die Stelle stammt von Upstream (5db0c1756, f22be3189, Januar 2025).
+- *Defekte:* (a) Shield Bash verlangte, dass Tiefschlag abklingt. Auf Stufe 10 und 11, wo er fehlt, und abgewählt klingt er nie ab: Der Stopp kam nie. (b) Shield Bash fragte nicht, ob eine Betäubung den Gegner trifft, ob das Wirken noch zu stoppen ist und ob Zwischenruf bereitsteht; die Bedingung dafür stand auskommentiert da.
+- *Wirkung im Kampf:* (b) Wirkt ein Boss unterbrechbar, während Zwischenruf und Tiefschlag abklingen, kostete jeder GCD des Wirkens eine Kombo-Aktion für 100 Potenz, und das Wirken lief weiter.
+- *Behoben:* `WaitsFor(LowBlowPvE)` und dieselben Fragen wie beim Tiefschlag (`InterjectTakes`, `CanStillBeStopped`, `TakesStun`).
+- *Mitschnitte* (43 von 43, alle Paladine darin): 9 Shield Bash, 7 davon auf Bosse und 2 auf eine Banshee während „Paralyga“. Ob RSR oder der Spieler drückte, zeigen sie nicht.
+- *Falsifikation:* (1) kein Defekt – der Status Stun sperrt: nur, wenn er liegt, und auf einem Immunen liegt er nie; (2) Option falsch – auf einen Boss, den das BossMod-Modul zu betäuben verlangt, muss er gehen: `TakesStun` lässt ihn durch; (3) nichts ändert sich – wo Tiefschlag oder Zwischenruf bereit ist.
+- *Verworfen:* Shield Bash auf jedes bedrohliche Wirken wie Tiefschlag: Ein GCD je gewöhnlichem Zauber ist zu teuer.
+- *Preis:* keiner benannt; was entfällt, stoppte nichts.
+- *Prüfgrad:* Code, Wirktext, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur schreibt Shield Bash nicht; im ACT-Mitschnitt geht keiner mehr auf einen Boss ohne Auftrag des Moduls.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

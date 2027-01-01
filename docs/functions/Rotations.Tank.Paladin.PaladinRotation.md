@@ -80,7 +80,7 @@ Base class of all Paladin rotations: Oath Gauge, status and ready checks, Hallow
 | ModifySepulchrePvE(ref ActionSetting) | Settings of the action SepulchrePvE: sets ActionCheck. | abgeleitet |
 | ModifySepulchrePvP(ref ActionSetting) | Settings of the action SepulchrePvP: sets StatusNeed, MPOverride. | abgeleitet |
 | ModifySheltronPvE(ref ActionSetting) | Settings of the action SheltronPvE: sets ActionCheck, StatusProvide, UnlockedByQuestID, TargetType, IsFriendly. | abgeleitet |
-| ModifyShieldBashPvE(ref ActionSetting) | Settings of the action ShieldBashPvE: sets TargetStatusProvide, TargetType. | abgeleitet |
+| ModifyShieldBashPvE(ref ActionSetting) | Settings of the action ShieldBashPvE: sets TargetStatusProvide, TargetType, CanTarget. | abgeleitet |
 | ModifyShieldLobPvE(ref ActionSetting) | Settings of the action ShieldLobPvE: sets SpecialType, UnlockedByQuestID. | abgeleitet |
 | ModifyShieldSmitePvP(ref ActionSetting) | Settings of the action ShieldSmitePvP: sets CreateConfig. | abgeleitet |
 | ModifySpiritsWithinPvE(ref ActionSetting) | Settings of the action SpiritsWithinPvE: sets UnlockedByQuestID. | abgeleitet |

@@ -356,7 +356,7 @@ public sealed partial class PLD_Reborn : PaladinRotation
 	[RotationDesc(ActionID.ShieldBashPvE)]
 	protected override bool MyInterruptGCD(out IAction? act)
 	{
-		if (LowBlowPvE.Cooldown.IsCoolingDown && ShieldBashPvE.CanUse(out act))
+		if (!WaitsFor(LowBlowPvE) && ShieldBashPvE.CanUse(out act))
 		{
 			return true;
 		}

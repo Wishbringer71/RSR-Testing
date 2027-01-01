@@ -167,15 +167,10 @@ public partial class PaladinRotation
 	{
 		setting.TargetStatusProvide = [StatusID.Stun];
 		setting.TargetType = TargetType.Interrupt;
-		//setting.CanTarget = o =>
-		//{
-		//    if (o is not IBattleChara b) return false;
-
-		//    if (b.IsBossFromIcon() || IsMoving || b.CastActionId == 0) return false;
-
-		//    if (!b.IsCastInterruptible || ActionID.InterjectPvE.IsCoolingDown()) return true;
-		//    return false;
-		//};
+		// The enemies Low Blow takes (concept 08, "Entscheidung", A1838): it costs a GCD, and on one no stun holds, or whose
+		// cast ends first, it stops nothing.
+		setting.CanTarget = static o => o is IBattleChara b && b.CastActionId != 0 && !DataCenter.InterjectTakes(b)
+			&& b.CanStillBeStopped(ActionID.ShieldBashPvE) && StunWatch.TakesStun(b);
 	}
 
 	static partial void ModifyShieldLobPvE(ref ActionSetting setting)

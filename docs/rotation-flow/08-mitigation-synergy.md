@@ -2496,6 +2496,11 @@ verlässt sie, die anderen nicht immer. In 43 Mitschnitten fiel Tiefschlag auf e
 Wie Stolperfalle geht Tiefschlag nur auf einen Gegner, den eine Betäubung noch trifft, und nur, solange vom Wirken mehr
 übrig ist als die Laufzeit des Drucks und der Bedarf der Betäubung („Wann eine Kontrolle greift“, A1667, A1686).
 
+*Shield Bash des Paladins* (100 Potenz, Betäubung 6 s, kostet einen GCD) ist der letzte Stopp für ein unterbrechbares Wirken: Zwischenruf und Tiefschlag klingen ab, sind
+noch nicht gelernt oder abgewählt. Er trifft dieselben Gegner wie Tiefschlag – keinen Boss, keinen, der für Betäubungen schon immun ist, keinen, dessen Wirken vorher fertig wird (A1838). Auf einem
+solchen Gegner kostete er einen GCD der Kombo, ohne etwas zu stoppen. Auf ein nicht unterbrechbares Wirken geht er nicht: Das nimmt Tiefschlag, und für ein
+gewöhnliches Wirken ist der GCD zu teuer.
+
 Grund für beide: Die Art des Wirkens ändert nichts daran, dass ein Abbruch hilft. Ohne diese Regel wirkt ein Nicht-Boss
 eine nicht unterbrechbare Fläche auf die Gruppe, der Weißmagier stoppt sie mit Sanctga, der Mönch mit bereiter
 Stolperfalle nicht. Preis: 40 s Abklingzeit der Stolperfalle für ein Wirken,

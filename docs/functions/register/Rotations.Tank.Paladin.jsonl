@@ -19,7 +19,7 @@
 {"k":"PLD_Reborn.HealSingleGCD(out IAction?)","c":"83e6edf0c8f2","s":"2026-12-31T20:24Z"}
 {"k":"PLD_Reborn.InterventionBelow(float, bool, out IAction?)","c":"f3946fa64175","t":"43d83e7db5d1","w":"session-1773","s":"2027-01-01T07:23Z","v":[]}
 {"k":"PLD_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"61c91d55b492","s":"2026-12-31T20:24Z"}
-{"k":"PLD_Reborn.MyInterruptGCD(out IAction?)","c":"637b540e8b58","s":"2026-12-31T20:24Z"}
+{"k":"PLD_Reborn.MyInterruptGCD(out IAction?)","c":"c72e4c3c74d1","s":"2027-01-01T11:22Z"}
 {"k":"PLD_Reborn.UseOath(out IAction?)","c":"6848e09aba2f","x":"Spends Oath Gauge: Intervention first, on a member in tank stance at or below the set HP share, then Holy Sheltron on the paladin, or Sheltron before Holy Sheltron is learned. When the gauge does not cover both and he needs it himself, Intervention goes only to a member in greater need. How much gauge is enough is the caller's check.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"PaladinRotation","c":"54ca3c145682","x":"Base class of all Paladin rotations: Oath Gauge, status and ready checks, Hallowed Ground as invulnerability, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"PaladinRotation.AreaCombo(out IAction?)","c":"fe40af919c19","s":"2026-12-31T18:00Z"}
@@ -88,7 +88,7 @@
 {"k":"PaladinRotation.ModifySepulchrePvE(ref ActionSetting)","c":"77664212a97b","s":"2026-12-31T18:00Z"}
 {"k":"PaladinRotation.ModifySepulchrePvP(ref ActionSetting)","c":"5356ebb9a1f6","s":"2026-12-31T18:00Z"}
 {"k":"PaladinRotation.ModifySheltronPvE(ref ActionSetting)","c":"cb4aeaae2998","s":"2026-12-31T18:00Z"}
-{"k":"PaladinRotation.ModifyShieldBashPvE(ref ActionSetting)","c":"acb1e6cd82b8","s":"2026-12-31T18:00Z"}
+{"k":"PaladinRotation.ModifyShieldBashPvE(ref ActionSetting)","c":"ef7c722eec72","s":"2027-01-01T11:22Z"}
 {"k":"PaladinRotation.ModifyShieldLobPvE(ref ActionSetting)","c":"7deec2acf663","s":"2026-12-31T18:00Z"}
 {"k":"PaladinRotation.ModifyShieldSmitePvP(ref ActionSetting)","c":"ac42675cc377","s":"2026-12-31T18:00Z"}
 {"k":"PaladinRotation.ModifySpiritsWithinPvE(ref ActionSetting)","c":"ab5e261ef651","s":"2026-12-31T18:00Z"}
