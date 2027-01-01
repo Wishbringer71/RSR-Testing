@@ -46455,6 +46455,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Ohne Änderung am Plugin.*
 - *Prüfgrad:* am Code gelesen; kein zweiter Prüfer.
 
+### A1771 · Release-Text und Gesamttext auf dem Stand der Etappe; Code-Review der Updater und der Rotationsbasis (01.01.2027)
+
+- *Anlass:* Schritt 3 des Auftrags vom 31.12.2026. Der Text seit dem letzten Release endete bei A1708, der Gesamttext nannte BossModReborn 7.5.8.40 noch als künftig.
+- *Geändert:* Alle Änderungen mit Wirkung im Kampf aus A1717 bis A1768 stehen im Text seit 7.5.8.36+wsh1. Der Gesamttext nennt die Umbenennung und das Ende der Presets als geschehen, den Rückstoß ab zwei GCDs
+  und die Herkunft eines von RSR begonnenen Kampfes.
+- *Code-Review:* jede geänderte Zeile unter `Updaters/` und `Rotations/Core/` seit A1708 gelesen, Hypothesen verfolgt: Abbruch einer Flächenheilung um ein Ziel statt um den Spieler (Pneuma fällt heraus, weil
+  sein Text mit dem Angriff beginnt), gestorbenes Mitglied im Abbruch (0 LP zählt als nicht gestiegen, der Zauber läuft weiter), Zustände nach einer leeren Abwehrwahl vor dem GCD (zurückgesetzt), zwei Abwehrfähigkeiten für
+  denselben Treffer (gemerkte Abwehr deckt ihn). *Ohne Befund.*
+- *Prüfgrad:* gelesen; Setzungen der Einstellungsnamen und Länge durch Prüfskripte. Kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -1292,7 +1292,8 @@ off.
 - **Surecast and Arm's Length wait for a knockback that reaches you.** Any listed knockback cast in reach of RSR's
   enemy list pressed them; in the Tower of Babil Ground and Pound took Surecast for 120 s while you stood outside its
   line. A listed knockback now counts only when its shape reaches you - a circle or line exactly, a cone or ring as a
-  full circle, a cast aimed at one player only when aimed at you. BossMod's timeline still counts as before. Each time
+  full circle, a cast aimed at one player only when aimed at you. It is answered two global cooldowns ahead, and a cast that would run
+  past it waits. One from BossMod's timeline always counts, as the timeline does not say whom it hits. Each time
   the protection is called for, `DefenseTrace.log` names the way: the cast and its caster, BossMod's timeline, or the
   winds in Windurst.
 - **The movement lock measures BossMod's AI by where the AI steers.** Whether the game's movement lock stops BossMod's AI
@@ -1379,9 +1380,9 @@ off.
   first goal in a fight, it counts as walking until the fight ends. BossModReborn 7.5.8.16 and later run presets only
   through the AI: a goal under one of RSR's presets does not count as the AI walking, so the positional and death
   counter moves keep working, and a plan suspension set while RSR's preset ran is set again after clearing it.
-- **Ready for BossModReborn's next version.** After 7.5.8.39 it renames everything other plugins read from it. RSR follows the
-  name by itself, also when BossModReborn is updated while the game runs, so predicted raidwides, tankbusters and safe
-  spots stay. That version drops its presets; RSR's two moves through BossMod do not need them.
+- **Works with BossModReborn before and after 7.5.8.40.** That version renamed everything other plugins read from it and dropped its
+  presets. RSR follows the name by itself, also when BossModReborn is updated while the game runs, so predicted raidwides,
+  tankbusters and safe spots stay. RSR's two moves through BossMod do not need presets.
 - **Your facing holds before a march or about-face order.** Actions that turn you or jump get no target while such an
   order is about to run out. This covers the time to reach the target, the cast, the lock and the measured lead. "Keep
   your facing before a forced march" also covers throws and attacks that go off along your facing when a debuff ends,
@@ -1389,7 +1390,7 @@ off.
   healing and protecting yourself go on. If you move by hand, the wait starts one GCD earlier, so you have time to
   turn. What protects the party by turning you - Reprisal, Feint, Addle, Provoke, interrupts, healing circles - does not
   wait that extra GCD, and party mitigation for a hit that lands after the march goes out before it.
-- **RSR's two moves through BossMod work without presets too.** The next BossModReborn drops presets. RSR then switches BossMod's
+- **RSR's two moves through BossMod work without presets too.** BossModReborn has none since 7.5.8.40. RSR then switches BossMod's
   AI on only while it walks you into a positional's side or to the cure of a death counter, and off again; an AI you switched on
   stays yours.
 
@@ -1957,7 +1958,8 @@ off.
 - **No fight opened while a ready check waits for an answer.** Out of combat and without a countdown, RSR attacks no
   enemy that is not fighting yet while a party member has not answered a ready check - whatever the engage setting or
   a priority rule allows. A countdown is the signal to pull. `DefenseTrace.log` writes "pull: RSR opened ..." whenever
-  RSR's own action opens a fight, with the engage setting, countdown and ready check. A ready check counts as open only
+  RSR's own action opens a fight, with the engage setting, countdown and ready check, and whether another plugin started it
+  through Henched mode or named the target. A ready check counts as open only
   from its start message until "Ready check complete", the fight or a zone change, so a finished one no longer holds
   your first attack for minutes.
 - **Why a tincture did not come.** When the rule holds a tincture in a fight, the trace says why, once per pull:

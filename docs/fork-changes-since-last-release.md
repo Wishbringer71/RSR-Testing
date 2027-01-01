@@ -12,6 +12,13 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **RSR knows whom each announced tankbuster hits** (needs BossModReborn 7.5.8.40 or later). Also when a raidwide lands first, your cooldowns stay for
   your own tankbuster, and the other tank gets Intervention, Nascent Flash, The Blackest Night or Heart of Corundum for his. A healer protects
   the tank who is named, and RSR helps a healer or a damage dealer who takes a bait.
+- **A raidwide that became a tankbuster counts as one again.** Once a listed area action lands on tanks alone with another member in reach, your
+  cooldowns answer it.
+- **Provoke goes ahead of ordinary heals**, behind the heal on a member about to die. With a delay for Provoke set, RSR stops waiting once the
+  enemy can strike the member it turned to.
+- **Packs.** Gunbreaker spends cartridges before Sonic Break and weighs No Mercy and Bow Shock for the pack. A tank in stance keeps the area combo
+  for enemies another player would otherwise pull off him; on another tank's enemy he takes whichever combo hits harder.
+- **Arm's Length and Surecast answer a knockback two global cooldowns ahead.** A cast that would run past it waits, so the slot is free.
 
 ## Healing and cleansing
 
@@ -30,6 +37,18 @@ What this release changes in the fight. For the whole distance from upstream, se
   Protraction, Exaltation, Celestial Intersection, Divine Benison, Aquaveil, Haima, Taurochole and Krasis on the tank. Their heals on a member about to fall also go
   at the first call.
 - **Blue Mage with Aetheric Mimicry** counts as the tank or healer he plays everywhere, also where RSR sorts the party by role.
+- **Mitigation goes in the last gap before an announced hit**, even when that gap lies past the usual weaving window. It no longer comes too late
+  between two hard casts.
+- **Hits aimed at several members at once** open the party mitigation, each by what it was measured to do.
+- **"Stop GCD heals once the target is above the threshold (Experimental)" covers area heals too.** RSR stops one when others have healed everybody in reach who
+  needed it. It casts on while area damage on the party is announced.
+- **Scholar** keeps the fairy while the party needs her and uses Baneful Impaction before the first party buff ends. Recitation no longer goes
+  under Seraphism, where Manifestation and Accession do not use it.
+- **Sage** uses Kerachole for the third Addersgall when it reaches two hurt members or the tank holds a pack. Toxikon on one target counts your
+  own Eukrasian Prognosis, whose breaking gives Addersting too.
+- **Astrologian** keeps the last charge of Lightspeed for the burst while moving. White Mage's early Dia goes by your MP.
+- **No healer alive:** an HP potion above its line goes only right before you would fall.
+- **Asylum and other ground actions** no longer fail for being sent half a second early.
 
 ## Damage dealers
 
@@ -52,6 +71,31 @@ What this release changes in the fight. For the whole distance from upstream, se
   movement" on, waiting for Transpose no longer spends the last stack.
 - **Phantom Oracle with "Use Starfall" off** plays the card before it. RSR no longer lets that card pass and then has to play Starfall, which costs up to
   90 % of your HP.
+- **Area or single target goes by the potency of both**, for the Bard's Iron Jaws, the Reaper, area Thunder and the Ninja, whose ninjutsu each
+  count the enemies they reach. Monk and Samurai follow in packs.
+- **Machinist:** Detonator goes before the target dies, tools go before Bioblaster, and a combo finisher goes before the area attack. Flamethrower
+  starts from three enemies.
+- **Bard:** Empyreal Arrow waits only for a song that can come by the next global cooldown. Abilities no longer stop for Battle Voice while
+  Radiant Finale is still cooling down.
+- **Dancer:** another Dancer can be your partner.
+- **Summoner:** Lux Solaris no longer runs out unused; RSR keeps one more chance in reserve.
+- **Red Mage, Pictomancer, Black Mage:** waiting for Embolden counts only Manafications whose combo still lands. The last muse waits no longer than
+  Starry Muse lasts. The fire phase stays up between packs while its MP still reach Flare Star. Retrace goes after a whole global cooldown outside.
+- **Ninja:** Ninki goes out before Meisui would overflow the gauge. **Dragoon** at level 26 to 29 keeps Life Surge for Full Thrust. **Reaper** keeps
+  the last shroud for Communio.
+- **When your rotation finds no global cooldown**, RSR picks the attack with the most potency for its time.
+- **A burst you press yourself:** what depends on it waits for your press, as long as you usually take.
+- **Tinctures** treat criterion dungeons, the Forked Tower: Blood and the Forked Tower: Magic (Extreme) as hard content.
+- **Fight end and pauses.** Holding a cooldown before a break in the fight goes by how surely the target still lives then. In a pack it goes by
+  the last enemy's fall. An attack on several enemies keeps its charge when another fight follows.
+- **Blue Mage:** White Wind goes where it fills, and MP for a raise stay. Moon Flute follows measured raidwides. Cold Fog goes before a hit, and Doom
+  before Missile. Ultravibration follows what each enemy of the Masked Carnivale can be petrified by.
+- **Beastmaster, fights:** protection comes before TP in danger, and Soul Crush waits for the caster it can stop. The strongest Trick goes first
+  when its TP are there, the Chimera's on frozen enemies. Seedsower goes from one enemy on, once the pack is in reach.
+- **Beastmaster, Crucible:** the team window picks the best team for each size from the roles up. A missed weakness counts as the time it costs, and a
+  size you lost with is not offered again. The shop counts a piece's extra healing only as far as the run needs it.
+- **Phantom jobs:** the Necromancer casts its dooming spells only at full HP with a living healer. Lance goes at once. Starfall goes only where you
+  survive it.
 
 ## All jobs
 
@@ -82,6 +126,18 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **An Arcanist can raise**, so RSR counts an Arcanist in the party like a Summoner.
 - **Flamethrower** counts the enemies in the cone in front of you.
 - **Enemies that resist physical attacks** are left alone by weaponskills too, not only by actions the game marks as physical.
+- **A fight starts with its enemy.** If you join late or are raised, RSR no longer takes that moment for the pull, so no opener and no opening
+  tincture goes then.
+- **True North goes behind healing and mitigation**, unless you command it.
+- **Leaps** check running casts without BossModReborn too, and the floor at objects you leap to. One that only moves you takes a global cooldown only
+  when it carries you farther than you would run meanwhile.
+- **"Lock movement while casting"** lets go for any avoidable hit it sees on your spot, whenever it lands. A Passage of Arms on the move starts
+  only for a hit within its own 5 seconds.
+- **Attacks turned back from the sides and rear** leave the front open. With "High HP" targeting, a boss comes after his adds.
+- **Statuses that forbid acting:** if the game shortens one, RSR follows. One that hit you for acting just after its end gets a longer wait.
+- **What RSR learns from hits** is steadier. Blocked and parried hits, misses and series cut short no longer lower a learned value, and a game
+  update no longer resets what was seen before. Cross and charge shapes are measured as they land.
+- **RSR's shorter action lock** rises again in larger steps after a zone change, until the server first refuses.
 
 ## Commands and windows
 
