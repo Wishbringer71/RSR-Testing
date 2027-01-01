@@ -2273,6 +2273,8 @@ braucht mehr Heilung, nicht später.
   und er bleibt Ziel. Auch die Einzelheilung misst – sonst bliebe ein Status ungemessen, der nur Einzelne trifft –, nicht aber
   Heilungen, die Beiwerk eines Angriffs sind (Blutbad, Assise), weil ihre Menge vom Schaden abhängt. Kommt später mehr an,
   gilt der Träger wieder als Ziel: Jede Flächenheilung für andere misst ihn weiter.
+- *Wer zwei solche Status trägt, misst keinen von beiden* (A1782), weder für den Durchlass noch für den besten Anteil: Welcher die Heilung gesenkt hat, ist nicht zu trennen. Schriebe man den gemeinsamen Durchlass beiden
+  zu, lernte RSR für einen Status, der 20 % nimmt, neben einem, der fast alles nimmt, 2 %. Der nächste Träger nur des schwachen zählte für die Gruppe als geheilt, und die Flächenheilung käme für ihn zu spät.
 - *Dort hilft nur Schutz* (`TankbusterHelp.OnlyProtectionHelps`, A1641): Schilde und Minderung sind keine Erholung und wirken unter jedem dieser Status. Ein angekündigter Treffer auf das Mitglied und
   jeder Flächentreffer öffnen die Abwehr ohnehin, gleich ob Heilung wirkt. Schlägt nur ein Gegner ohne Ansage auf es ein, öffnet die Einzelabwehr des Heilers, sobald es in Klasse 1
   fällt, und nimmt es als Ziel; der Weißmagier gibt ihm Göttlichen Segen, der Astrologe Exaltation, der Weise Haima. Liegt der Schild, steht das Mitglied nach seinen wirksamen LP

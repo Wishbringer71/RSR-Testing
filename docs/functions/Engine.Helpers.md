@@ -1375,14 +1375,15 @@ How much of the player's own healing reaches a member who carries a status that 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AreaHealRatio(IBattleChara, float) | The health ratio member counts with where the party's need for an area heal is asked: his own, or full where an area heal brings him nothing - no heal target at all, or even the strongest own area heal would bring less than a tick of … | 1× bestätigt |
+| BearsReducing(IBattleChara, out uint) | Whether the member carries a lowering status, and which: zero with two of them, where it is not known which one lowered a heal, so neither is measured on him (concept 07, "Heilung, die nur geschwächt ankommt", A1782). | beschrieben |
 | BringsNothing(float, IBattleChara) | = \_strongest \> 0 && share \* \_strongest \< member.MaxHp \* NaturalRegenerationTick | abgeleitet |
 | BuildReducing() | Collects the ids of all statuses whose English text says the healing received is reduced or nullified, and adds the nullifying ones to their own set as well; empty when the sheet is missing. | beschrieben |
 | Factor(IBattleChara) | The share of the player's healing that reaches member: the smallest measured share over the lowering statuses he carries, one when none is measured or he carries none. | 1× bestätigt |
 | HealingDoesNothing(IBattleChara) | Whether a heal on member is wasted, so he is no heal target: a status of StatusHelper.HealingIneffectiveStatus, one whose text nullifies healing, or one that lets so little through that even the strongest own heal would bring less than a … | 1× bestätigt |
 | LowersHealingReceived() | What a status says of the healing its bearer receives, in one sentence: "HP recovery via healing magic is reduced", "Healing effects received are reduced", "All HP restoration is nullified". | 1× bestätigt |
-| NoteArrived(IBattleChara, uint, uint) | What an own heal brought a bearer of exactly one lowering status; with two, it is not known which one lowered it. | 1× bestätigt |
+| NoteArrived(IBattleChara, uint, uint, uint) | What an own heal brought a bearer of this lowering status and of no other. | beschrieben |
 | NullifiesHealingReceived() | Healing nullified outright: "All HP restoration is nullified", "HP recovery is reduced by 100%". Not "HP recovered via most healing actions is nullified" (A1317). | 1× bestätigt |
-| RecordOwnHeal(uint, IReadOnlyList\<(ulong Target, uint Amount, bool Critical)\>, bool) | Records the player's own heal on one or several members: the share that reached each bearer of a lowering status against the smallest of the same kind, critical or not, on members without one, into that status's figure. | beschrieben |
+| RecordOwnHeal(uint, IReadOnlyList\<(ulong Target, uint Amount, bool Critical)\>, bool) | Records the player's own heal on one or several members: the share that reached each bearer of one lowering status against the smallest of the same kind, critical or not, on members without one, into that status's figure. | beschrieben |
 | ReducingStatuses | The statuses whose text says HP recovery is lowered or nullified, read once from the status sheet. | 1× bestätigt |
 | Trace(uint, float, IBattleChara) | A line when a status is first measured in the session. | 1× bestätigt |
 

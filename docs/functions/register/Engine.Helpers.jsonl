@@ -984,14 +984,15 @@
 {"k":"HealPrediction.HasLanded(uint, uint, ref uint, uint)","c":"5298ae3b438e","x":"True when the target is at full HP or has gained the expected heal, capped at what was missing, since the baseline. Lowers the baseline whenever the current HP is below it.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"HealReduction","c":"53f83e58d71a","t":"934d49ebee68","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HealReduction.AreaHealRatio(IBattleChara, float)","c":"f77a0fef4c0d","t":"59b9d632334d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"HealReduction.BearsReducing(IBattleChara, out uint)","c":"0673fbed45ff","t":"9f39bb694e02","w":"session-1782","s":"2027-01-01T07:58Z","v":[]}
 {"k":"HealReduction.BringsNothing(float, IBattleChara)","c":"41aa6c6b9da6","s":"2026-12-31T18:00Z"}
 {"k":"HealReduction.BuildReducing()","c":"61004d1594c5","t":"5d356d57c995","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"HealReduction.Factor(IBattleChara)","c":"1b4ef1db8d9d","t":"d9bfc4eda15f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HealReduction.HealingDoesNothing(IBattleChara)","c":"d866329d61f9","t":"cb8f3b6f8a47","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HealReduction.LowersHealingReceived()","c":"e55e5f8e5f2a","t":"dfe3f9fbe8fa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"HealReduction.NoteArrived(IBattleChara, uint, uint)","c":"a7f3fa416fe3","t":"28d9e0a14a54","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"HealReduction.NoteArrived(IBattleChara, uint, uint, uint)","c":"128605173db1","t":"219fce67765f","w":"session-1782","s":"2027-01-01T07:58Z","v":[]}
 {"k":"HealReduction.NullifiesHealingReceived()","c":"0009c25fe672","t":"3113c88283f9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"HealReduction.RecordOwnHeal(uint, IReadOnlyList<(ulong Target, uint Amount, bool Critical)>, bool)","c":"b1f58fb17e87","t":"00317cdbe21f","w":"session-1777","s":"2027-01-01T07:41Z","v":[]}
+{"k":"HealReduction.RecordOwnHeal(uint, IReadOnlyList<(ulong Target, uint Amount, bool Critical)>, bool)","c":"022ab2d62e2c","t":"e24944f25b65","w":"session-1782","s":"2027-01-01T07:58Z","v":[]}
 {"k":"HealReduction.ReducingStatuses","c":"af802f3be60a","t":"4ec629e5b456","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HealReduction.Trace(uint, float, IBattleChara)","c":"5c1b171a8c7f","t":"3320518caaee","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HealToDefeat","c":"e6a66870427e","t":"a170e3a09d73","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}

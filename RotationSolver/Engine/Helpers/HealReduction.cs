@@ -43,7 +43,7 @@ internal static partial class HealReduction
 	// One tick of natural regeneration in combat, as a share of maximum HP: what a member gets without any heal.
 	private const float NaturalRegenerationTick = 0.01f;
 	private static readonly List<(uint Amount, bool Critical)> _amounts = [];
-	private static readonly List<(IBattleChara Member, uint Amount, bool Critical)> _bearers = [];
+	private static readonly List<(IBattleChara Member, uint Only, uint Amount, bool Critical)> _bearers = [];
 
 	/// <summary>The statuses whose text says HP recovery is lowered or nullified, read once from the status sheet.</summary>
 	internal static HashSet<uint> ReducingStatuses => _reducing ??= BuildReducing();
@@ -151,10 +151,11 @@ internal static partial class HealReduction
 	private static bool BringsNothing(float share, IBattleChara member)
 		=> _strongest > 0 && share * _strongest < member.MaxHp * NaturalRegenerationTick;
 
-	// What an own heal brought a bearer of exactly one lowering status; with two, it is not known which one lowered it.
-	private static void NoteArrived(IBattleChara member, uint amount, uint full)
+	// Whether the member carries a lowering status, and which: zero with two of them, where it is not known which one lowered a
+	// heal, so neither is measured on him (concept 07, "Heilung, die nur geschwächt ankommt", A1782).
+	private static bool BearsReducing(IBattleChara member, out uint only)
 	{
-		var only = 0u;
+		only = 0u;
 		foreach (ref readonly var status in member.GetStatuses())
 		{
 			if (status.StatusId == 0 || status.StatusId == only || !ReducingStatuses.Contains(status.StatusId))
@@ -164,17 +165,19 @@ internal static partial class HealReduction
 
 			if (only != 0)
 			{
-				return;
+				only = 0u;
+				return true;
 			}
 
 			only = status.StatusId;
 		}
 
-		if (only == 0)
-		{
-			return;
-		}
+		return only != 0;
+	}
 
+	// What an own heal brought a bearer of this lowering status and of no other.
+	private static void NoteArrived(IBattleChara member, uint only, uint amount, uint full)
+	{
 		var share = Math.Min(1f, amount / (float)full);
 		var known = _bestShare.TryGetValue(only, out var best);
 		if (known && share <= best)
@@ -211,14 +214,13 @@ internal static partial class HealReduction
 	}
 
 	/// <summary>
-	/// Records the player's own heal on one or several members: the share that reached each bearer of a lowering status
+	/// Records the player's own heal on one or several members: the share that reached each bearer of one lowering status
 	/// against the smallest of the same kind, critical or not, on members without one, into that status's figure. With
 	/// heal (nobody was struck) also what the action heals in full, the strongest heal that brought less than the
 	/// member's maximum, and what arrived at each bearer.
 	/// </summary>
 	internal static void RecordOwnHeal(uint action, IReadOnlyList<(ulong Target, uint Amount, bool Critical)> heals, bool heal)
 	{
-		var reducing = ReducingStatuses;
 		var measuredAs = ((uint)DataCenter.Job, DataCenter.PlayerSyncedLevel());
 		if (_measuredAs != measuredAs)
 		{
@@ -237,19 +239,12 @@ internal static partial class HealReduction
 				continue;
 			}
 
-			var bears = false;
-			foreach (ref readonly var status in member.GetStatuses())
+			if (BearsReducing(member, out var only))
 			{
-				if (status.StatusId != 0 && reducing.Contains(status.StatusId))
+				if (only != 0)
 				{
-					bears = true;
-					break;
+					_bearers.Add((member, only, amount, critical));
 				}
-			}
-
-			if (bears)
-			{
-				_bearers.Add((member, amount, critical));
 			}
 			else if (amount > 0)
 			{
@@ -273,9 +268,9 @@ internal static partial class HealReduction
 
 		if (heal && _bearers.Count > 0 && _full.TryGetValue(action, out var full))
 		{
-			foreach (var (member, amount, _) in _bearers)
+			foreach (var (member, only, amount, _) in _bearers)
 			{
-				NoteArrived(member, amount, full);
+				NoteArrived(member, only, amount, full);
 			}
 		}
 
@@ -284,7 +279,7 @@ internal static partial class HealReduction
 			return;
 		}
 
-		foreach (var (member, amount, critical) in _bearers)
+		foreach (var (member, only, amount, critical) in _bearers)
 		{
 			// The smallest heal of the same kind, critical or not, on a member without such a status: against a critical one an
 			// ordinary heal would look smaller than it is, and the area heal would come later than without this rule. Without
@@ -304,18 +299,10 @@ internal static partial class HealReduction
 			}
 
 			var share = Math.Min(1.0, amount / (double)baseline);
-			foreach (ref readonly var status in member.GetStatuses())
-			{
-				if (status.StatusId == 0 || !reducing.Contains(status.StatusId))
-				{
-					continue;
-				}
-
-				var m = _measured.TryGetValue(status.StatusId, out var known) ? known : (0.0, 0);
-				m = (m.Item1 + share, m.Item2 + 1);
-				_measured[status.StatusId] = m;
-				Trace(status.StatusId, (float)(m.Item1 / m.Item2), member);
-			}
+			var m = _measured.TryGetValue(only, out var known) ? known : (0.0, 0);
+			m = (m.Item1 + share, m.Item2 + 1);
+			_measured[only] = m;
+			Trace(only, (float)(m.Item1 / m.Item2), member);
 		}
 	}
 

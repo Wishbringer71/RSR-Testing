@@ -552,6 +552,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [GNB\_Reborn.HealSingleAbility(IAction, out IAction?)](Rotations.Tank.Gunbreaker.md#gnb_reborn)
 - [HealFromOthers](Engine.Helpers.md#healfromothers)
 - [HealReduction](Engine.Helpers.md#healreduction)
+- [HealReduction.BearsReducing(IBattleChara, out uint)](Engine.Helpers.md#healreduction)
 - [HealReduction.HealingDoesNothing(IBattleChara)](Engine.Helpers.md#healreduction)
 - [HealToDefeat](Engine.Helpers.md#healtodefeat)
 - [HotCarry](Engine.Helpers.md#hotcarry)

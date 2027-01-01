@@ -46575,6 +46575,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Betroffen:* nur `SGE_Reborn`. `BeirutaSGE` führt eine eigene Fassung und bleibt unberührt.
 - *Prüfgrad:* Wirktexte, Compile, gelesen; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1782 · Wer zwei Senk-Status trägt, misst keinen von beiden (01.01.2027)
+
+- *Anlass:* Nebenbefund der Codefragen zu Konzept 07 (Hilfsagent, am Code nachgeprüft). `NoteArrived` schloss Träger zweier Status aus, die Schleife am Ende von `RecordOwnHeal` schrieb den gemeinsamen Durchlass dagegen jedem Status gut.
+- *Wirkung im Kampf:* Neben einem Status, der fast alles nimmt, lernte RSR für einen schwachen 2 % Durchlass. Der nächste Träger nur des schwachen zählte für die Gruppenheilung als geheilt (`AreaHealRatio`), und die Flächenheilung fiel für ihn später oder gar nicht, bis weitere Messungen das Mittel hoben.
+- *Behebung:* Eine Funktion beantwortet für beide Messungen, ob das Mitglied einen Senk-Status trägt und welchen allein (`BearsReducing`); drei Schleifen über dieselben Status wurden eine.
+- *Falsifikation:* (1) kein Defekt – der Mittelwert heilt sich mit weiteren Messungen, aber erst nach falschen Entscheidungen; (2) Option falsch, weil Messungen fehlen – ein Mitglied mit nur einem der Status misst ihn; (3) nichts ändert sich – solange niemand zwei trägt.
+- *Prüfgrad:* Compile, gelesen; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
