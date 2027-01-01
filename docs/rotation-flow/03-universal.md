@@ -647,7 +647,7 @@ technischen Grund.
 - *Lernen:* Legt die Landung eines Wirkens einem Gruppenmitglied oder ihm einen solchen Status an (Effektart
   „Status auf Ziel“ mit der Status-Id, erkannt über `DamagesEveryAction`), ist das Wirken gelernt, gleich auf
   wen es fiel. `ActionPenaltyCasts.json` hält je Aktion den gelegten Status, über alle Sitzungen, gespeichert wie die
-  übrigen gelernten Tabellen (Zusammenführung mit der Datei, nie ungeladen geschrieben, unlesbar als `.corrupt` beiseite).
+  übrigen gelernten Tabellen (Zusammenführung mit der Datei, wobei die zuletzt gesehene Status-Id gilt: Sie benennt den Status, eine höhere ist nicht mehr; nie ungeladen geschrieben, unlesbar als `.corrupt` beiseite).
   Die erste Sichtung schreibt „learned: …“ ins `DefenseTrace.log`, die Kopfzeile zählt die Einträge.
 - *Widerlegen:* nach Konzept 13, „Stufe 4: Sperren nach Regel 6“, „4c – Pyretisch-Wirken“; die Zählungen hält
   `ActionPenaltySightings.json`.

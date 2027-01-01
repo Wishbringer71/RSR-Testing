@@ -481,7 +481,7 @@ internal sealed partial class OtherConfiguration
 	/// with the status, on its target without it, and whether the running version refuted it (concept 13, "Stufe 4", 4c).
 	/// </summary>
 	/// <remarks>
-	/// Kept beside <see cref="ActionPenaltyCasts"/>, which only rises on every save. Written over on every save, with a
+	/// Kept beside <see cref="ActionPenaltyCasts"/>, which only gains actions on every save. Written over on every save, with a
 	/// backup, as <see cref="SleepLocks"/>. Changed on the game thread under <see cref="ActionPenaltyGate"/>.
 	/// </remarks>
 	internal static Dictionary<uint, Sighting> ActionPenaltySightings = [];
@@ -1108,7 +1108,8 @@ internal sealed partial class OtherConfiguration
 			DotArea.Merge, state => DotStoreState = state, "area(s) with learned damage over time"),
 		new LearnedFile<uint>(nameof(ActionPenaltyCasts), CopyActionPenaltyCasts,
 			v => { lock (ActionPenaltyGate) { ActionPenaltyCasts = v; } },
-			Math.Max, state => ActionPenaltyStoreState = state, "enemy action(s) laying a status that damages every action"),
+			// The status last seen: the value is an id, and a higher one is not more (A1795).
+			(inMemory, _) => inMemory, state => ActionPenaltyStoreState = state, "enemy action(s) laying a status that damages every action"),
 		new SetList(nameof(HostileCastingTank), [.. ActionLists.HostileCastingTank, .. CactbotCasts.HostileCastingTank, .. BossModCasts.HostileCastingTank], () => HostileCastingTank, v => HostileCastingTank = v,
 			13364, 13365, 13367, 13371, 13375, 13385, 13388, 13438, 13444, 13452, 13454, 13462, 13475),
 		new MapList<Vector3>(nameof(BeneficialPositions), TerritoryLists.BeneficialPositions, () => BeneficialPositions, v => BeneficialPositions = v),

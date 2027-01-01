@@ -46687,6 +46687,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Vorhersage:* Jede Kopfzeile trägt zwischen „tankbuster table revisions“ und „series revisions“ die Angabe „aimed hit table revisions“ (`head-line-aimed-hit-revisions`).
 - *Prüfgrad:* Compile.
 
+### A1795 · Die gelernte Status-Id eines Pyretisch-Wirkens überlebt den Neustart (01.01.2027)
+
+- *Anlass:* Nebenbefund K13-N5. `ActionPenaltyCasts` hält je Aktion eine Status-Id; beim Speichern führte `Math.Max` sie mit der Datei zusammen wie einen Schadenswert.
+- *Wirkung im Kampf:* Legt eine Aktion nach einem Patch einen Status mit kleinerer Id, stand nach dem nächsten Start die alte in der Datei. Folgen hat das nur, wenn der Spieler den alten Status von der Liste genommen hat: RSR beginnt dann vor der Landung einen Zauber, und der kann unter Pyretisch töten, bis die Aktion erneut gelandet ist. Kein Fall belegt.
+- *Behebung:* Die zuletzt gesehene Id gilt. Die übrigen Speicher mit `Math.Max` halten Größen, keine Kennungen; in der Liste der Speicher steht keine zweite Id.
+- *Falsifikation:* (1) kein Defekt, weil Ids mit Patches steigen – meist, nicht immer: Eine Aktion kann auf einen älteren Status umgestellt werden; (2) Option falsch bei zwei laufenden Clients – beide sehen dieselbe Aktion denselben Status legen; (3) nichts ändert sich – bei jeder Aktion, deren Status gleich bleibt.
+- *Prüfgrad:* Code, Compile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
