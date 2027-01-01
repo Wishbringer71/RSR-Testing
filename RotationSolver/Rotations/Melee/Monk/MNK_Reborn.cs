@@ -99,7 +99,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 		}
 
 		// you need to position yourself in the centre of the mobs if they are large, that range is only 3 yarms
-		if (AutoPB_AOE && NumberOfHostilesInRange >= 2)
+		if (AutoPB_AOE && NumberOfHostilesInRange > 1 && !DataCenter.BossInFight && IsLastGCDOpo)
 		{
 			if (PerfectBalancePvE.CanUse(out act, usedUp: true))
 			{

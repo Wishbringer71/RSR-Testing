@@ -374,7 +374,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 					return true;
 				}
 			}
-			else if (FugaPvE.CanUse(out act))
+			else if (FugaPvE.CanUse(out act) && AoeComboReaches)
 			{
 				return true;
 			}

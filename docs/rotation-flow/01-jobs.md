@@ -870,11 +870,12 @@ Einstellung „Auto Use Perfect Balance (aoe aggressive PB dump …)“ (ab Werk
 nach jeder Opo-opo-Waffenfertigkeit, ohne auf das Burstfenster zu warten, sobald zwei Gegner in seiner Reichweite (3
 Yalm) stehen, damit er in der Mitte des Rudels steht („position yourself in the centre of the mobs“, Upstreams
 Kommentar). Zwei ist die kleinste Gruppe; darunter gilt das Burstfenster. *Grund:* Ein Rudel fällt, bevor das nächste
-gerade Fenster kommt, und eine Ladung (40 s) ist am nächsten zurück. *Nicht, wenn ein Boss dabeisteht:* Ein Begleiter in
+gerade Fenster kommt, und eine Ladung (40 s) ist am nächsten zurück. *Nicht, wenn ein Boss mitkämpft* (Rang im Spielblatt, gleich in welchem Abstand): Ein Begleiter in
 3 Yalm nähme sonst beide Ladungen, die nach 80 s wieder da sind, aus dem geraden Fenster, und jeder Blitz (900 bis 1500)
 fiele ohne die 15 % von Riddle of Fire und die 5 % von Brotherhood. *Der Blitz* aus diesem Perfect Balance wartet nur
-auf Riddle of Fire, wenn das Rudel nach seiner Restzeit (Konzept 03, „Das Ende der Gruppe“) dann noch lebt; sonst geht
-er sofort und trifft das Rudel, für das er gebaut wurde (900 auf den ersten, 585 auf jeden weiteren). Welche GCDs er
+auf Riddle of Fire, wenn das Rudel (ab zwei Gegnern in Reichweite) nach seiner Restzeit (Konzept 03, „Das Ende der Gruppe“) dann noch lebt; sonst geht
+er sofort und trifft das Rudel, für das er gebaut wurde (900 auf den ersten, 585 auf jeden weiteren). Gehalten sperrte er dazu Perfect Balance, bis das nächste Rudel
+steht. Welche GCDs er
 darunter nimmt, entscheidet nicht diese Schwelle, sondern je Form der Potenzvergleich:
 
 **Je Form die Fläche oder die Einzelziel-Aktion, was mehr bringt** (`MNK_Reborn.SinglesBeat`, A1439). Fury verfällt nicht:
@@ -982,7 +983,7 @@ Opo-opo-Waffenfertigkeit; sonst liefen seine Ladungen den ganzen Kampf über (A1
   Raptor, Coeurl, Opo-opo. Die Potenz liest RSR aus dem Wirktext der Fertigkeit, die die Form wählt
   (`ActionTooltip.TryHitPotency`): mit Fury der Form die „Fury Potency", sonst die Grundpotenz oder die mit getroffenem
   Positional. Der sichere kritische Treffer von Leaping Opo zählt mit dem kleinsten Kritfaktor (1,4) wie im
-  Flächenvergleich: mit Fury 644 statt 460, die stärkste der drei. *Ohne den Faktor* (156 Kombinationen): +0,034 % im
+  Flächenvergleich: mit Fury 644 statt 460, die stärkste der drei. Eine Flächenfertigkeit zählt mit jedem Gegner, den sie trifft. *Ohne den Faktor* (156 Kombinationen): +0,034 % im
   Mittel, +0,015 % bis +0,083 %, in keinem Fall darunter; *mit ihm* +0,036 %; nach der Grundpotenz allein ohne Fury
   −0,020 %, 78 darunter – die Fury trägt den
   Gewinn. Grund im Kampf: Die stärkste Fertigkeit fällt zuletzt, tiefer in Riddle of Fire und Brotherhood.
@@ -1036,7 +1037,8 @@ Doton 3; Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Die Ninjutsu hängen ni
   Gegnern. `GokaOutdamagesHyosho` zählt, wen Goka von seinem Ziel aus erreicht; ohne volle AoE-Einstellung oder lesbare
   Zahl gilt Upstreams Weiche, seit 7.5.8.16 Katons Zielauswahl (`HasMudraTargets`, A1012). Bei zwei Gegnern 520 Potenz
   mehr je Kassatsu (2 × 1105 gegen 1690, mit dessen 30 %). Suiton oder Huton gehen unter Kassatsu nur vor, wenn Trick Attack binnen 10 s bereit ist, kein Shadow Walker steht
-  und keine Mudra-Ladung frei ist: Suiton darunter kostet (1300 − 580) × 1,3 = 936 Potenz; mit freier Ladung geht erst Goka oder Hyosho, dann Suiton, und die 10 s reichen für beide.
+  und bis zu Trick Attack keine Mudra-Ladung frei wird: Suiton darunter kostet (1300 − 580) × 1,3 = 936 Potenz. Mit einer Ladung geht erst Goka oder Hyosho, dann Suiton; auf Trick Attack
+  wartet Kassatsu in dieser Lage nicht, denn ohne Shadow Walker kommt Trick Attack nicht.
 - *Doton nur, wenn die Gegner seine Dauer überleben* – die Bedingung von The Balance
   („if targets remain in it for the full duration"). `DotonOutlived` hält die Restzeit der Gruppe
   (`DataCenter.PackTimeToKill`, „Das Ende der Gruppe") gegen die Dauer aus dem Tooltip (18 s); sonst Katon. Ist die
@@ -1044,9 +1046,13 @@ Doton 3; Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Die Ninjutsu hängen ni
   Gesundheitsschwelle des Ziels (40 %, Einstellung).
 - *Katon statt Raiton:* ab Stufe 90 ab drei Gegnern (350 je Gegner gegen 740 plus den Raiju, den Raiton gewährt, 700 statt eines Kombo-GCDs); auf Stufe 35 bis 89 hat Raiton 650
   und gibt keinen Raiju, dort ab zwei (700). *Huton statt Suiton* ab drei (240 je Gegner gegen 580, unter Stufe 94 500).
-- *Doton statt Raiton* ab zwei Gegnern, die seine Dauer überleben und stehen: Es trifft siebenmal zu 80, 560 je Gegner, auf zweien 1120 gegen 1030 mit Raiju, unter Stufe 90 gegen
+- *Doton statt Raiton* ab zwei Gegnern, die seine Dauer überleben und stehen: Es trifft siebenmal zu 80, 560 je Gegner, auf zweien 1120 gegen 1040 mit Raiju, unter Stufe 90 gegen
   650. The Balance: „Use on 2+ targets if targets remain in it for the full duration.“ Es liegt nur, sobald der Ninja steht und das Rudel bleibt (Konzept 03,
-  „Schadensflächen erst, wo die Gegner bleiben"); im Anlauf eines Rudels kommt Katon.
+  „Schadensflächen erst, wo die Gegner bleiben"); im Anlauf eines Rudels kommt Katon. Unter Ten Chi Jin gilt dasselbe; hält
+  das Rudel Dotons Dauer nicht durch, geht die Folge mit Doton erst ab Katons Zahl.
+- *Die Ladung für Suiton bleibt auch im Rudel:* Braucht der Ninja in den nächsten 18 s Shadow Walker, geben Katon und Doton die letzte Ladung nicht her, wie Raiton am einzelnen
+  Gegner. Sonst käme Trick Attack bis zu einer Ladezeit (20 s) später, und Kunai's Bane trifft das ganze Rudel. Wartet Trick Attack selbst auf den nächsten Kampf,
+  bleibt keine Ladung liegen.
 
 **Armor Crush nur bei höchstens 3 Kazematoi** (`NIN_Reborn`, `Kazematoi < 4`). Armor Crush gibt 2 Kazematoi, die Leiste
 fasst 5; darüber verfiele ein Stapel und mit ihm +100 Potenz eines Aeolian Edge. Bei mehr als 3 fällt deshalb Aeolian

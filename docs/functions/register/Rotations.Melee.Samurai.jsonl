@@ -4,7 +4,7 @@
 {"k":"SAM_DefaultPvP.EmergencyAbility(IAction, out IAction?)","c":"8acd2f9b21d0","s":"2026-12-31T20:24Z"}
 {"k":"SAM_DefaultPvP.GeneralGCD(out IAction?)","c":"886d025d278d","s":"2026-12-31T20:24Z"}
 {"k":"SAM_Reborn","c":"f8588e6d8d7e","s":"2026-12-31T18:00Z"}
-{"k":"SAM_Reborn.AoeComboReaches","c":"d5afa6f6fdd3","t":"1975a7b68ce5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SAM_Reborn.AoeComboReaches","c":"b12bc841b15d","t":"ed56aee41c64","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
 {"k":"SAM_Reborn.AttackAbility(IAction, out IAction?)","c":"0c328b170507","s":"2026-12-31T20:24Z"}
 {"k":"SAM_Reborn.BurstMedicineWindow","c":"cd16c3697d9b","s":"2026-12-31T18:00Z"}
 {"k":"SAM_Reborn.CountDownAction(float)","c":"47b9731b01c9","x":"Returns Meikyo Shisui once the seconds left reach the MeikyoShisuiCountdown setting, then True North in the last seconds, otherwise the base choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -17,7 +17,7 @@
 {"k":"SAM_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"7a9c175e3623","s":"2026-12-31T20:24Z"}
 {"k":"SAM_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"9e24abf9ed3a","s":"2026-12-31T20:24Z"}
 {"k":"SAM_Reborn.STtoAOEStrategy","c":"8efb7e5d4e05","s":"2026-12-31T18:00Z"}
-{"k":"SAM_Reborn.UseAoeCombo(out IAction?)","c":"06775904c8fb","x":"Area combo GCD: with both buffs up it renews the one that ends first, Mangetsu for Fugetsu and Oka for Fuka; otherwise it lays the missing one, Fugetsu first. Under Meikyo Shisui the combo is skipped for a Sen not yet held. Without Meikyo Shisui it ends with the opener Fuko, or Fuga before it.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"SAM_Reborn.UseAoeCombo(out IAction?)","c":"67f406458a30","x":"Area combo GCD: with both buffs up it renews the one that ends first, Mangetsu for Fugetsu and Oka for Fuka; otherwise it lays the missing one, Fugetsu first. Under Meikyo Shisui the combo is skipped for a Sen not yet held. Without Meikyo Shisui it ends with the opener Fuko, or Fuga before it, where enough enemies stand in the reach of both steps.","w":"session-1742","s":"2027-01-01T03:35Z","v":[]}
 {"k":"SAM_Reborn.UseAoeFinishers(out IAction?)","c":"788985e9ca08","x":"Finishers ahead of the area combo. Kaeshi: Namikiri always; with enough enemies for the area combo also the single-target Kaeshi and Setsugekka left from before, where the option turns three Sen into Hagakure instead of Midare Setsugekka. Then Ogi Namikiri on 2 or more, and the Goken actions, whose Kaeshi skip the target count.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"SAM_Reborn.UseComboStarters(out IAction?)","c":"8ca6fce68897","x":"Last GCD choices: Hakaze to begin a combo, not under Meikyo Shisui or with a Kaeshi ready; Enpi from range, in high-end duties only in combat and, unless Enhanced Enpi is up, not while closing in is worth more; Yukikaze under Meikyo Shisui when only Setsu is missing.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[["session-1703","2026-12-31T20:25Z"]]}
 {"k":"SAM_Reborn.UseMeditateInPause(out IAction?)","c":"15163fa0d046","t":"b2a609d7420d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}

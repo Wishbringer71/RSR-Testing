@@ -80,6 +80,12 @@ internal static class AreaCount
 		// Ninja.
 		new([[ActionID.DeathBlossomPvE], [ActionID.HakkeMujinsatsuPvE]],
 			[[ActionID.SpinningEdgePvE], [ActionID.GustSlashPvE], [ActionID.AeolianEdgePvE]]),
+		new([[ActionID.KatonPvE]],
+			[[ActionID.RaitonPvE]]),
+		new([[ActionID.HutonPvE]],
+			[[ActionID.SuitonPvE]]),
+		new([[ActionID.DotonPvE]],
+			[[ActionID.RaitonPvE]]),
 		// Reaper.
 		new([[ActionID.SpinningScythePvE], [ActionID.NightmareScythePvE]],
 			[[ActionID.SlicePvE], [ActionID.WaxingSlicePvE], [ActionID.InfernalSlicePvE]]),
@@ -224,7 +230,8 @@ internal static class AreaCount
 	/// <summary>
 	/// Changes the potencies by a status of the player, as the tooltips state it: Barrage replaces the area's potency
 	/// and triples the single target one, Acceleration adds to Impact, a running Doton adds Hollow Nozuchi to the
-	/// Ninja's area combo. Leaves them as they are otherwise.
+	/// Ninja's area combo. Adds what a text states beside the hit: the Raiju Raiton grants, and every hit of Doton over its
+	/// duration. Leaves them as they are otherwise.
 	/// </summary>
 	private static void Situation(Exchange exchange, ref float first, ref float further, ref float single)
 	{
@@ -253,7 +260,39 @@ internal static class AreaCount
 				first += nozuchi / exchange.Area.Length;
 				further += nozuchi / exchange.Area.Length;
 				break;
+
+			case ActionID.KatonPvE:
+				single += RaijuGain();
+				break;
+
+			case ActionID.DotonPvE when ActionTooltip.TryStatedDuration((uint)last, out var lasts):
+				// The patch hits when it is laid and with every tick after that.
+				var hits = 1f + (long)TimeSpan.FromSeconds(lasts).TotalMilliseconds / DotTickTracker.TickMs;
+				first *= hits;
+				further *= hits;
+				single += RaijuGain();
+				break;
 		}
+	}
+
+	private static readonly ActionID[][] NinjaCombo = [[ActionID.SpinningEdgePvE], [ActionID.GustSlashPvE]];
+
+	/// <summary>
+	/// What the Raiju that Raiton grants brings over the combo GCD it takes the place of, the combo with its stronger
+	/// finisher from its side; 0 before Raiju is learned or where a text states no potency.
+	/// </summary>
+	private static float RaijuGain()
+	{
+		if (DataCenter.LevelOf(ActionID.FleetingRaijuPvE) > DataCenter.PlayerSyncedLevel()
+			|| !ActionTooltip.TryStepPotency((uint)ActionID.FleetingRaijuPvE, out var raiju, out _)
+			|| !TryAverage(NinjaCombo, out var combo, out _, out _)
+			|| !ActionTooltip.TryHighestComboPotency((uint)ActionID.ArmorCrushPvE, out var finisher))
+		{
+			return 0f;
+		}
+
+		var steps = NinjaCombo.Length;
+		return Math.Max(0f, raiju - (((combo * steps) + finisher) / (steps + 1)));
 	}
 
 	// "Upon execution, Refulgent Arrow will strike the selected target three times" (Barrage).

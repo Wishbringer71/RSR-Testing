@@ -116,8 +116,8 @@
 {"k":"ActionTooltip.TryControlledPotency(uint, out float)","c":"0bf7f15a16d9","t":"4f712fd968ef","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.TryFixedDamage(uint, out float)","c":"9828c31d8330","t":"bd10d49618f2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.TryHealthShare(uint, out float)","c":"3f199123c634","t":"a13207fd2e3b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.TryHitPotency(uint, bool, bool, out float)","c":"19ed567a8f87","t":"9f87af103156","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.TryHitPotency(uint, bool, out float)","c":"e52b6ebfd487","t":"0acd5d19c93e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.TryHighestComboPotency(uint, out float)","c":"c88b25d411d1","t":"cc47fac59e6b","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
+{"k":"ActionTooltip.TryHitPotency(uint, bool, bool, out float)","c":"19ed567a8f87","t":"5ced57fa9a95","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
 {"k":"ActionTooltip.TryImpactBonus(uint, out float)","c":"fcee9782da8c","t":"08330740aad0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.TryLevelMultiple(uint, out int)","c":"03be7fb6bca0","t":"6466b54e1d76","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.TryMimicryPotency(uint, out float)","c":"36378cbf5056","t":"e6e8732d0942","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}

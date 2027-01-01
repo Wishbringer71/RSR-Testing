@@ -198,6 +198,7 @@ direkt: 42 · nur gelesen: 3 · ungenutzt: 1
 | Fated Circle | Regel sperrt vorher | Gnashing Fang |
 | Fated Circle | Regel sperrt vorher | Keen Edge |
 | Fated Circle | Regel sperrt vorher | No Mercy |
+| Fated Circle | Regel prüft | Sonic Break |
 | Gnashing Fang | Regel sperrt vorher | Bloodfest |
 | Gnashing Fang | Regel sperrt vorher | No Mercy |
 | Heart of Corundum | Regel sperrt vorher | Gnashing Fang |
@@ -255,6 +256,7 @@ direkt: 42 · nur gelesen: 3 · ungenutzt: 1
 | Solid Barrel | Regel sperrt vorher | Keen Edge |
 | Solid Barrel | Regel sperrt vorher | No Mercy |
 | Sonic Break | Regel sperrt vorher | Bloodfest |
+| Sonic Break | Regel prüft | Fated Circle |
 | Sonic Break | Regel sperrt vorher | No Mercy |
 | Wicked Talon | Regel sperrt vorher | Bloodfest |
 | Wicked Talon | Regel sperrt vorher | No Mercy |

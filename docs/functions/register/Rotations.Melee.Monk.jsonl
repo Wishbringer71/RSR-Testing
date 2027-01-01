@@ -60,7 +60,7 @@
 {"k":"MNK_DefaultPvP.GeneralGCD(out IAction?)","c":"97c989e51856","s":"2026-12-31T20:24Z"}
 {"k":"MNK_Reborn","c":"1c893379855c","t":"7198d42a7793","x":"Defines the Reborn PvE rotation of the Monk: its options, countdown, abilities and GCDs, with the rules for Perfect Balance, the Blitz and Riddle of Fire.","why":"Text describes one rule of a partial file, not the class, MNK_Reborn.cs:6","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MNK_Reborn.AttackAbility(IAction, out IAction?)","c":"69a85923a63d","s":"2026-12-31T20:24Z"}
-{"k":"MNK_Reborn.BlitzGetsRiddleOfFire","c":"23dbef11fc35","t":"dd5204d0028b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MNK_Reborn.BlitzGetsRiddleOfFire","c":"e3b27f7f261f","t":"ed95c153714f","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
 {"k":"MNK_Reborn.BurstMedicineWindow","c":"dde3a34b1d8d","t":"0315393de9be","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MNK_Reborn.ChakraIntoArea(IBaseAction, out IAction?)","c":"ce13798055c1","t":"667ba3f8d824","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"MNK_Reborn.CoerlForm(out IAction?)","c":"1c0dc87dcdfd","x":"Coeurl weaponskill: Rockbreaker where its target count is met and the single hits do not deal more by the tooltips; else Pouncing Coeurl, Demolish or Snap Punch, whichever Coeurl's Fury and level allow. If no single hit can go, Rockbreaker after all.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
@@ -68,7 +68,7 @@
 {"k":"MNK_Reborn.CountDownAction(float)","c":"598b675b60b6","x":"Returns the countdown action: Thunderclap from beyond melee range right before the pull, True North, a chakra meditation until 5 chakra are open, then Form Shift if AutoFormShift is on; otherwise the base choice. remainTime is in seconds.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MNK_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"53219922fc44","s":"2026-12-31T20:24Z"}
 {"k":"MNK_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"c11db3ff0284","s":"2026-12-31T20:24Z"}
-{"k":"MNK_Reborn.EmergencyAbility(IAction, out IAction?)","c":"83b0c7f1f456","s":"2026-12-31T20:24Z"}
+{"k":"MNK_Reborn.EmergencyAbility(IAction, out IAction?)","c":"11d69fc859d0","s":"2027-01-01T03:34Z"}
 {"k":"MNK_Reborn.FormForTheReturn(out IAction?)","c":"ecf3537d3fb5","t":"2f09e20ed054","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MNK_Reborn.FormHit(IBaseAction, bool, bool, out float)","c":"e5fd663fe945","t":"79180d100a0d","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"MNK_Reborn.GeneralAbility(IAction, out IAction?)","c":"0c5bf078370c","s":"2026-12-31T20:24Z"}
@@ -80,13 +80,14 @@
 {"k":"MNK_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"14c2cb976e66","s":"2026-12-31T20:24Z"}
 {"k":"MNK_Reborn.OpoOpoForm(out IAction?)","c":"2711b45190fd","t":"d3f413154540","x":"Picks the opo-opo weaponskill without asking the combo: Arm of the Destroyer unless the single-target ones beat it, else Leaping Opo, Dragon Kick or Bootshine, and Arm of the Destroyer again when none of them can go.","why":"Text is a fragment of a quote and says nothing the code does, MNK_Reborn.cs:328-354","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MNK_Reborn.OpoOpoSinglesBeatArea","c":"47deb58f3965","t":"bb1ba896e94a","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"MNK_Reborn.PackFallsBeforeRiddleOfFire","c":"54029e073fff","t":"fecf58136717","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
 {"k":"MNK_Reborn.RaptorForm(out IAction?)","c":"3ce3006578f9","x":"Raptor weaponskill: Four-point Fury where its target count is met and the single hits do not deal more by the tooltips; else Rising Raptor, Twin Snakes or True Strike, whichever Raptor's Fury and level allow. If no single hit can go, Four-point Fury after all.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"MNK_Reborn.RaptorSinglesBeatArea","c":"44b0cbcb1407","t":"3579554072b7","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MNK_Reborn.RiddleOfFireFirst","c":"a2e2adc2e493","s":"2026-12-31T18:00Z"}
 {"k":"MNK_Reborn.SinglesBeat(IBaseAction, IBaseAction, IBaseAction, int, EnemyPositional, EnemyPositional)","c":"473e46f27e1d","t":"b7ea888ebb48","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MNK_Reborn.SpendChakra(out IAction?)","c":"defbf6981cd3","t":"551e208164f3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"MNK_Reborn.TakeIfWeaker(IAction?, bool, ref IAction?, ref float)","c":"d0e7c602f5cb","t":"23727bef4b7c","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"MNK_Reborn.WeakestSolarStep(out IAction?)","c":"c4f6051884d0","t":"2bf2c1ce625c","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"MNK_Reborn.TakeIfWeaker(IAction?, bool, ref IAction?, ref float)","c":"de61a8298643","t":"ce59470e02d9","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
+{"k":"MNK_Reborn.WeakestSolarStep(out IAction?)","c":"c4f6051884d0","t":"33100f052705","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
 {"k":"MonkRotation","c":"e1effbcca770","t":"96e21a7730a2","x":"Provides the Monk base for rotations: gauge values, statuses, replaced-action checks and the settings of its PvE and PvP actions.","why":"Text describes only the PvP partial, not the class, MonkRotation.cs:5","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"MonkRotation.BeastChakra1","c":"92154906f578","s":"2026-12-31T18:00Z"}
 {"k":"MonkRotation.BeastChakra2","c":"7f8096ce9da6","s":"2026-12-31T18:00Z"}

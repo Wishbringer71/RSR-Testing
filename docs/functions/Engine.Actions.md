@@ -84,6 +84,7 @@ How many enemies an area attack needs before it brings more than the single targ
 | Index() | Builds the lookup from every area action id, in all its versions and combo steps, to the exchange it belongs to. | beschrieben |
 | Learned(ActionID\[\]) | Returns the last action of a list, ordered by level, that the player's synced level has, or null when none is learned. | beschrieben |
 | Of(IBaseAction) | The number of enemies action has to reach: the player's own number where one is set, otherwise the one that follows from the potencies, or the default for an action without an exchange. | 1× bestätigt |
+| RaijuGain() | What the Raiju that Raiton grants brings over the combo GCD it takes the place of, the combo with its stronger finisher from its side; 0 before Raiju is learned or where a text states no potency. | beschrieben |
 | Situation(Exchange, ref float, ref float, ref float) | Changes the potencies by a status of the player, as the tooltips state it: Barrage replaces the area's potency and triples the single target one, Acceleration adds to Impact, a running Doton adds Hollow Nozuchi to the Ninja's area combo. | beschrieben |
 | Tell(IBaseAction, int, float, float, float) | Writes the required number of enemies and its potencies to the trace, once per action until the level or the number changes. | beschrieben |
 | TryAverage(ActionID\[\]\[\], out float, out float, out float) | What one GCD of a combo brings on the first and on every further enemy, over the steps the level has. | 1× bestätigt |

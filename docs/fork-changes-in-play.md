@@ -2243,6 +2243,13 @@ off.
   against 510 potency on three enemies.
 - **Monk: five chakras go into Enlightenment or Howling Fist where that deals more**, by the tooltips: from three and five
   enemies on.
+- **Ninja: each ninjutsu counts its own enemies**, from the tooltips at your level: Katon from three (two below level 90), Huton instead of Suiton from
+  three, Doton from two that stand still and live through it. In a pack too the last mudra charge stays for Suiton while Trick Attack or Kunai's Bane is
+  near. With Kassatsu up and no Shadow Walker, Hyosho Ranryu or Goka Mekkyaku takes Kassatsu and Suiton follows on the charge.
+- **Monk: Perfect Balance in packs** goes after an opo-opo weaponskill, and with a boss in the fight only in the burst window. When the pack falls before
+  Riddle of Fire is back, its Blitz does not wait for it.
+- **Reaper: Harvest Moon goes at once on two or more enemies** and is otherwise kept for when you have to leave melee reach.
+- **Samurai below level 86:** an enemy counts for the area combo only where both Fuga's cone and the circle of Mangetsu and Oka reach it.
 - **Ninja: Ninki is spent before the next weaponskill would overfill the gauge**, by the gain its tooltip states.
 - **Machinist: below level 90 Reassemble goes to Spread Shot or Scattergun only where that deals more than the tool it would
   go to otherwise** - from six or seven enemies on, and in any pack at the levels where no tool takes it.

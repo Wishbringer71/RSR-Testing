@@ -71,7 +71,7 @@ Base class of all Reaper rotations: soul gauges, status and ready checks, and th
 | ModifyGrimSwathePvP(ref ActionSetting) | Settings of the action GrimSwathePvP: sets CreateConfig. | abgeleitet |
 | ModifyGuillotinePvE(ref ActionSetting) | Settings of the action GuillotinePvE: sets ActionCheck. | abgeleitet |
 | ModifyHarpePvE(ref ActionSetting) | Settings of the action HarpePvE: sets SpecialType. | abgeleitet |
-| ModifyHarvestMoonPvE(ref ActionSetting) | Settings of the action HarvestMoonPvE: sets ActionCheck. | abgeleitet |
+| ModifyHarvestMoonPvE(ref ActionSetting) | Settings of the action HarvestMoonPvE: sets ActionCheck, CreateConfig. | abgeleitet |
 | ModifyHarvestMoonPvP(ref ActionSetting) | Settings of the action HarvestMoonPvP: sets CreateConfig. | abgeleitet |
 | ModifyHellsEgressPvE(ref ActionSetting) | Settings of the action HellsEgressPvE: sets StatusProvide, ActionCheck, IsFriendly, SpecialType, BackstepDistance. | abgeleitet |
 | ModifyHellsIngressPvE(ref ActionSetting) | Settings of the action HellsIngressPvE: sets StatusProvide, ActionCheck, IsFriendly, SpecialType, BackstepDistance. | abgeleitet |

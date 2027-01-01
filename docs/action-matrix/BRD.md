@@ -94,6 +94,7 @@ direkt: 39 · ungenutzt: 2
 | Battle Voice | Regel prüft | Mage's Ballad |
 | Battle Voice | Regel prüft | Radiant Finale |
 | Battle Voice | Regel prüft | Raging Strikes |
+| Blast Arrow | Regel sperrt vorher | Iron Jaws |
 | Bloodletter | Regel sperrt vorher | Battle Voice |
 | Bloodletter | Regel sperrt vorher | Empyreal Arrow |
 | Bloodletter | Regel sperrt vorher | Radiant Finale |
@@ -104,6 +105,7 @@ direkt: 39 · ungenutzt: 2
 | Burst Shot | Regel sperrt vorher | Venomous Bite |
 | Burst Shot | Regel sperrt vorher | Windbite |
 | Caustic Bite | Regel sperrt vorher | Barrage |
+| Caustic Bite | Regel sperrt vorher | Iron Jaws |
 | Caustic Bite | Regel sperrt vorher | Stormbite |
 | Empyreal Arrow | Regel sperrt vorher | Battle Voice |
 | Empyreal Arrow | Regel sperrt vorher | Radiant Finale |
@@ -148,6 +150,7 @@ direkt: 39 · ungenutzt: 2
 | Quick Nock | Regel sperrt vorher | the Warden's Paean |
 | Quick Nock | Regel sperrt vorher | Venomous Bite |
 | Quick Nock | Regel sperrt vorher | Windbite |
+| Radiant Encore | Regel sperrt vorher | Iron Jaws |
 | Radiant Encore | StatusNeed RadiantEncoreReady | Radiant Finale |
 | Radiant Finale | Regel prüft | Battle Voice |
 | Radiant Finale | Regel prüft | Mage's Ballad |
@@ -177,11 +180,13 @@ direkt: 39 · ungenutzt: 2
 | Refulgent Arrow | Regel sperrt vorher | Venomous Bite |
 | Refulgent Arrow | Regel sperrt vorher | Windbite |
 | Resonant Arrow | StatusNeed ResonantArrowReady | Barrage |
+| Resonant Arrow | Regel sperrt vorher | Iron Jaws |
 | Shadowbite | Regel sperrt vorher | Barrage |
 | Shadowbite | StatusNeed Barrage | Barrage |
 | Shadowbite | StatusNeed HawksEye_3861 | Burst Shot |
 | Shadowbite | StatusNeed HawksEye_3861 | Caustic Bite |
 | Shadowbite | StatusNeed HawksEye_3861 | Heavy Shot |
+| Shadowbite | Regel sperrt vorher | Iron Jaws |
 | Shadowbite | StatusNeed HawksEye_3861 | Iron Jaws |
 | Shadowbite | StatusNeed HawksEye_3861 | Ladonsbite |
 | Shadowbite | StatusNeed HawksEye_3861 | Quick Nock |
@@ -193,6 +198,7 @@ direkt: 39 · ungenutzt: 2
 | Sidewinder | Regel sperrt vorher | Radiant Finale |
 | Sidewinder | Regel prüft | Raging Strikes |
 | Stormbite | Regel sperrt vorher | Barrage |
+| Stormbite | Regel sperrt vorher | Iron Jaws |
 | Straight Shot | Regel sperrt vorher | Barrage |
 | Straight Shot | StatusNeed Barrage | Barrage |
 | Straight Shot | StatusNeed HawksEye_3861 | Burst Shot |
@@ -219,12 +225,14 @@ direkt: 39 · ungenutzt: 2
 | Wide Volley | StatusNeed HawksEye_3861 | Burst Shot |
 | Wide Volley | StatusNeed HawksEye_3861 | Caustic Bite |
 | Wide Volley | StatusNeed HawksEye_3861 | Heavy Shot |
+| Wide Volley | Regel sperrt vorher | Iron Jaws |
 | Wide Volley | StatusNeed HawksEye_3861 | Iron Jaws |
 | Wide Volley | StatusNeed HawksEye_3861 | Ladonsbite |
 | Wide Volley | StatusNeed HawksEye_3861 | Quick Nock |
 | Wide Volley | StatusNeed HawksEye_3861 | Stormbite |
 | Windbite | Regel sperrt vorher | Barrage |
 | Windbite | Regel sperrt vorher | Caustic Bite |
+| Windbite | Regel sperrt vorher | Iron Jaws |
 | Windbite | Regel prüft | Stormbite |
 | Windbite | Regel sperrt vorher | Stormbite |
 

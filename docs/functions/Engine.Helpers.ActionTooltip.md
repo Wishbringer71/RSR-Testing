@@ -55,8 +55,8 @@ An action's effect text as its tooltip shows it at the player's synced level: th
 | TryControlledPotency(uint, out float) | The potency the text raises the action to on enemies under a control effect (both Knight's Tours). | 1× bestätigt |
 | TryFixedDamage(uint, out float) | The fixed damage the text of actionId states ("Deals a fixed 1,000 points of physical damage"), false when it states none. | 1× bestätigt |
 | TryHealthShare(uint, out float) | The share of each enemy's health the text of actionId states it deals, as a fraction: "damage equal to 30% of their current HP" gives 0.3, and "randomly dealing 50%, 30%, 20%, or 10% of their HP" the mean of the four. | 1× bestätigt |
-| TryHitPotency(uint, bool, bool, out float) | The same; with positionalMet false, the first figure the text states, the one from any side. | 1× bestätigt |
-| TryHitPotency(uint, bool, out float) | The potency one hit of actionId deals as its tooltip states it, with its positional met: the highest of "a potency of 310" and "370 when executed from a target's flank"; with fury, the highest "Fury Potency" (Pouncing Coeurl's "Coeurl's … | 1× bestätigt |
+| TryHighestComboPotency(uint, out float) | The highest combo potency the tooltip of actionId states, from its flank or rear where it names one; false where it states none. | beschrieben |
+| TryHitPotency(uint, bool, bool, out float) | The potency one hit of actionId deals as its tooltip states it. | beschrieben |
 | TryImpactBonus(uint, out float) | What actionId adds to Impact ("Increases the potency of Impact by 50"); false where it names nothing. | 1× bestätigt |
 | TryLevelMultiple(uint, out int) | The number an enemy's level must be a multiple of for actionId to affect it ("Enemy level must be a multiple of 5", Level 5 Death and Level 5 Petrify); false when the text states none. | 1× bestätigt |
 | TryMimicryPotency(uint, out float) | The potency the text raises the action to under damage mimicry (Matra Magic). | 1× bestätigt |

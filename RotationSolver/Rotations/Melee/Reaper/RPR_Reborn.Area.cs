@@ -14,6 +14,18 @@ public sealed partial class RPR_Reborn
 			&& !(HasEnhancedGibbet && BeatsFromItsSide(gibbet, EnemyPositional.Flank, area));
 	}
 
+	/// <summary>
+	/// Harvest Moon, as an area attack on the number of enemies it asks for or on whatever it can reach. In melee reach it asks for Death's Design where the
+	/// option does; out of it, it is the ranged GCD of a Reaper who keeps away, and waiting for a debuff that cannot be
+	/// applied from there loses it (concept 14, "Schnitter", A743).
+	/// </summary>
+	private bool HarvestMoonGoes(bool onSeveral, out IAction? act)
+	{
+		return HarvestMoonPvE.CanUse(out act, skipAoeCheck: !onSeveral) && InCombat && !HasSoulReaver
+			&& HarvestMoonPvE.Target.Target is { } target
+			&& (!HarvestMoonNeedsDD || target.HasStatus(true, StatusID.DeathsDesign) || target.DistanceToPlayer() > ShadowOfDeathPvE.Info.Range);
+	}
+
 	/// <summary>Whether the enhanced single-target reap can go from its side now and deals more than the area on all it hits.</summary>
 	private static bool BeatsFromItsSide(IBaseAction single, EnemyPositional side, IBaseAction area)
 	{

@@ -157,6 +157,7 @@ direkt: 52 · nur gelesen: 1 · ungenutzt: 1 · über andere Aktion: 8
 | Fuma Shuriken | Regel prüft | Fuma Shuriken |
 | Fuma Shuriken | Regel prüft | Doton |
 | Fuma Shuriken | Regel prüft | Fuma Shuriken |
+| Fuma Shuriken | Regel prüft | Katon |
 | Gust Slash | ComboIds | Spinning Edge |
 | Hakke Mujinsatsu | ComboIds | Death Blossom |
 | Hellfrog Medium | Regel prüft | Bhavacakra |

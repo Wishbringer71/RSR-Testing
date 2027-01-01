@@ -625,6 +625,12 @@ public sealed partial class RPR_Reborn : ReaperRotation
 			return true;
 		}
 
+		// On more than one enemy it beats every step of the combo, which it does not break (concept 01, "Soulsow in der Pause").
+		if (!HasExecutioner && HarvestMoonGoes(onSeveral: true, out act))
+		{
+			return true;
+		}
+
 		if (NightmareScythePvE.CanUse(out act))
 		{
 			return true;
@@ -653,11 +659,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 			}
 		}
 
-		// A743 (concept 14, "Schnitter"): Death's Design is asked for only in melee reach. Out of it Harvest Moon is the
-		// ranged GCD of a Reaper who has to keep away, and holding it for a debuff he cannot apply from there loses it.
-		if (InCombat && !HasSoulReaver && HarvestMoonPvE.CanUse(out act, skipAoeCheck: true)
-			&& (!HarvestMoonNeedsDD || (HarvestMoonPvE.Target.Target?.HasStatus(true, StatusID.DeathsDesign) ?? false)
-				|| (HarvestMoonPvE.Target.Target is { } moonTarget && moonTarget.DistanceToPlayer() > ShadowOfDeathPvE.Info.Range)))
+		if (HarvestMoonGoes(onSeveral: false, out act))
 		{
 			return true;
 		}

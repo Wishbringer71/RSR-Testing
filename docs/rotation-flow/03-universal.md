@@ -871,6 +871,9 @@ nicht, weil Füller und Fläche auf verschiedenen Stufen steigen:
 | Rotmagier, Scatter und Impact | Verthunder | 3; 4 von Stufe 62 bis 65, 2 von 66 bis 93; unter Acceleration 2, von 62 bis 65 3 |
 | Rotmagier, Verthunder II und Veraero II | Jolt, ab Stufe 26 Verfire | 2 bis Stufe 25, danach 3; 4 von 62 bis 73 |
 | Ninja, Death Blossom und Hakke Mujinsatsu | Spinning Edge, Gust Slash, Aeolian Edge | 3; ab Stufe 94 4, im eigenen Doton 3 |
+| Ninja, Katon | Raiton | 2 bis Stufe 89, danach 3 |
+| Ninja, Huton | Suiton | 3 |
+| Ninja, Doton über seine ganze Dauer | Raiton | 2 |
 | Schnitter, Spinning und Nightmare Scythe | Slice, Waxing und Infernal Slice | 3; ab Stufe 94 4 |
 
 Gerechnet aus den Fassungen, die ein Wirktext je Stufe hat (garlandtools.org, mit den Stufen der Merkmale aus dem Blatt `Trait`, xivapi v2, 31.12.2026); RSR liest
@@ -889,7 +892,9 @@ Schnitter gegen drei Gegner 380 statt 480 Potenz je GCD, der Beschwörer 300 sta
   Maschinisten ab Clean Shot (Batterie; ihr Wert aus den Texten der Automaton Queen: Konzept 14, „Maschinist“) und den Ninja, für dessen
   Ninki kein Wirktext einen Wert nennt.
 - *Lagen aus Wirktexten:* Barrage lässt Refulgent Arrow dreimal treffen und hebt Shadowbite auf den genannten Wert;
-  Acceleration hebt Impact; Hollow Nozuchi trifft mit Hakke Mujinsatsu jeden Gegner im Doton.
+  Acceleration hebt Impact; Hollow Nozuchi trifft mit Hakke Mujinsatsu jeden Gegner im Doton. Raiton gewährt ab Stufe 90 einen Raiju;
+  der zählt mit dem, was er mehr bringt als ein Kombo-GCD (700 gegen 400 auf Stufe 100: 300, 400 und 500 mit dem stärkeren Finisher von seiner Seite). Doton zählt mit
+  allen sieben Treffern seiner 18 s.
 - *Eigene Zahl des Spielers:* Wer „Targets needed to use this action“ ändert, bekommt seine Zahl. Das Feld zeigt sonst die geltende; auf den Wert ab
   Werk gestellt, folgt sie wieder den Wirktexten.
 - *Nicht erfasst, mit Grund:* Dragoon und Piktomant (gerechnet, auf jeder Stufe 3); Samurai (Sen) und Viper (Venom-Boni, die der

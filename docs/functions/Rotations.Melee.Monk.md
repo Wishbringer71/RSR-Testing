@@ -51,7 +51,7 @@ Defines the Reborn PvE rotation of the Monk: its options, countdown, abilities a
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. Asks in this order, each under conditions of its own: RiddleOfFirePvE, SpendChakra(), BrotherhoodPvE, RiddleOfFirePvE, RiddleOfWindPvE, base.AttackAbility(). | Auszug |
-| BlitzGetsRiddleOfFire | A Blitz held for Riddle of Fire also locks Perfect Balance, which asks for empty chakras. It is held only for one that still comes: learned, enabled and the burst on. Perfect Balance waits for the same one and goes without it (A1557). | 1× bestätigt |
+| BlitzGetsRiddleOfFire | A Blitz held for Riddle of Fire also locks Perfect Balance, which asks for empty chakras. | beschrieben |
 | BurstMedicineWindow | Behind Riddle of Fire too: it follows Brotherhood in the same weave, and a tincture between them set it a GCD back. | 1× bestätigt |
 | ChakraIntoArea(IBaseAction, out IAction?) | Whether the given area chakra ability goes instead of the single-target one: it can be used, and by the potencies in the action texts its damage over all enemies it reaches exceeds that of The Forbidden Chakra, or of Steel Peak before that … | beschrieben |
 | CoerlForm(out IAction?) | Coeurl weaponskill: Rockbreaker where its target count is met and the single hits do not deal more by the tooltips; else Pouncing Coeurl, Demolish or Snap Punch, whichever Coeurl's Fury and level allow. | beschrieben |
@@ -70,11 +70,12 @@ Defines the Reborn PvE rotation of the Monk: its options, countdown, abilities a
 | MoveForwardAbility(IAction, out IAction?) | As CustomRotation.MoveForwardAbility: The ability that makes the character move forward. Asks in this order, each under conditions of its own: ThunderclapPvE, base.MoveForwardAbility(). | Auszug |
 | OpoOpoForm(out IAction?) | Picks the opo-opo weaponskill without asking the combo: Arm of the Destroyer unless the single-target ones beat it, else Leaping Opo, Dragon Kick or Bootshine, and Arm of the Destroyer again when none of them can go. | beschrieben |
 | OpoOpoSinglesBeatArea | True while the opo-opo single-target weaponskills (mean of Dragon Kick and its Fury spender) deal more than Arm of the Destroyer on the enemies it would hit now; false when a potency is not stated or no single-target one can go. | beschrieben |
+| PackFallsBeforeRiddleOfFire | Whether the pack in reach falls before Riddle of Fire is back: its Blitz then goes at once into the pack it was built for (concept 01, MNK, "Perfect Balance in der Fläche", A1742). False while no fall is measured. | beschrieben |
 | RaptorForm(out IAction?) | Raptor weaponskill: Four-point Fury where its target count is met and the single hits do not deal more by the tooltips; else Rising Raptor, Twin Snakes or True Strike, whichever Raptor's Fury and level allow. | beschrieben |
 | RaptorSinglesBeatArea | True while the raptor single-target weaponskills (mean of Twin Snakes and its Fury spender) deal more than Four-point Fury on the enemies it would hit now; false when a potency is not stated or no single-target one can go. | beschrieben |
 | SinglesBeat(IBaseAction, IBaseAction, IBaseAction, int, EnemyPositional, EnemyPositional) | Concept 01, MNK, "Perfect Balance in der Fläche" (A1439): whether the single-target weaponskills of a form deal more than its area one on the enemies it would hit now. | 1× bestätigt |
 | SpendChakra(out IAction?) | The five chakras go into the area where it deals more than the single hit on the enemies it reaches, by the tooltips (concept 01, "Chakra in die Fläche, wo sie mehr bringt", A1603). | 1× bestätigt |
-| TakeIfWeaker(IAction?, bool, ref IAction?, ref float) | Replaces act and least with the candidate when none is chosen yet or its tooltip potency is lower than least; a null candidate changes nothing, and one without a stated potency counts as float.MaxValue. | beschrieben |
+| TakeIfWeaker(IAction?, bool, ref IAction?, ref float) | Replaces act and least with the candidate when none is chosen yet or it deals less than least ( FormHit, on every enemy it strikes); a null candidate changes nothing, and one without a stated potency counts as float.MaxValue. | beschrieben |
 | WeakestSolarStep(out IAction?) | Picks the next weaponskill of a Solar sequence: of the forms it still lacks, the one of least stated potency with its form's Fury, so the strongest falls last. | beschrieben |
 
 ## MNK_Reborn.MasterfulBlitzUse

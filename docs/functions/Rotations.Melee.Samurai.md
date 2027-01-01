@@ -27,7 +27,7 @@ Rotation "Reborn", a SamuraiRotation. (abgeleitet)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AoeComboReaches | Whether the pack calls for the AoE path: as many enemies within the AoE combo's radius as its AoE count asks, the set and threshold its own targeting uses - one setting moves both (A391). | 1× bestätigt |
+| AoeComboReaches | Whether the pack calls for the AoE path: as many enemies as the AoE combo asks for stand where it hits. | beschrieben |
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. | Auszug |
 | BurstMedicineWindow | = HasOgiNamikiri \|\| HasZanshinReady \|\| (!OgiNamikiriPvE.EnoughLevel && GroupBurstWindow) | abgeleitet |
 | CountDownAction(float) | Returns Meikyo Shisui once the seconds left reach the MeikyoShisuiCountdown setting, then True North in the last seconds, otherwise the base choice. | beschrieben |

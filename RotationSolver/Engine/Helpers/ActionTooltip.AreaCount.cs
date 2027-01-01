@@ -25,6 +25,15 @@ internal static partial class ActionTooltip
 		return true;
 	}
 
+	/// <summary>
+	/// The highest combo potency the tooltip of <paramref name="actionId"/> states, from its flank or rear where it names
+	/// one; false where it states none.
+	/// </summary>
+	public static bool TryHighestComboPotency(uint actionId, out float potency)
+	{
+		return TryStatedHighestKept(actionId, StatedComboPotency, out potency);
+	}
+
 	/// <summary>The points <paramref name="actionId"/> puts on every gauge its tooltip names, added up (A1465).</summary>
 	public static float GaugeGainOfAll(uint actionId)
 	{

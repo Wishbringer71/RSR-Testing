@@ -17,7 +17,7 @@ Rotation "Reborn", a NinjaRotation. (abgeleitet)
 | AttackAbility(IAction, out IAction?) | Defines attack abilities to use during combat, overriding the base class implementation. | 1× bestätigt |
 | BurstMedicineWindow | True while the effect of Trick Attack or Kunai's Bane runs and no ninjutsu is being prepared, by mudra or under Ten Chi Jin, where the game lets only ninjutsu through; a Rabbit Medium counts as none. The tincture waits for this. | beschrieben |
 | CanPrepare(IBaseAction) | = action.IsEnabled && action.Info.EnoughLevelAndQuest() | abgeleitet |
-| ChoiceNinjutsu() | Logic for choosing which ninjutsu action to set up next, based on various game state conditions. | 1× bestätigt |
+| ChoiceNinjutsu() | Sets the next ninjutsu to aim for. | beschrieben |
 | ClearNinjutsu() | Clears the ninjutsu action aim, effectively resetting any planned ninjutsu action. | 1× bestätigt |
 | CountDownAction(float) | Logic to determine the action to take during the countdown phase before combat starts. | 1× bestätigt |
 | DisplayRotationStatus() | Draws the ninjutsu state for the diagnostics display: the aim cleared last, the current aim and the action the Ninjutsu button shows now. | beschrieben |
@@ -33,6 +33,7 @@ Rotation "Reborn", a NinjaRotation. (abgeleitet)
 | DoSuiton(out IAction?) | Carries out a queued Suiton one press at a time, read from what the Ninjutsu button shows: Ten, Chi, Jin, then the Ninjutsu. | beschrieben |
 | DoTenChiJin(out IAction?) | Gives the next of the three steps under Ten Chi Jin, read from what the mudra buttons show. | beschrieben |
 | DotonCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.DotonPvE | abgeleitet |
+| DotonHolds | The enemies around the Ninja live through Doton's duration and stay in the patch; a pack still following its tank walks out of it (concept 03, "Schadensflächen erst, wo die Gegner bleiben", A345, A350). | beschrieben |
 | EmergencyAbility(IAction, out IAction?) | Determines the emergency abilities to use, overriding the base class implementation. | 1× bestätigt |
 | EmergencyGCD(IAction?, out IAction?) | As CustomRotation.EmergencyGCD: Attempts to use the Emergency GCD action. | Auszug |
 | FirstChi | = HasKassatsu ? ChiPvE\_18806 : ChiPvE | abgeleitet |
@@ -43,13 +44,13 @@ Rotation "Reborn", a NinjaRotation. (abgeleitet)
 | HasMudraTargets(IBaseAction) | = action.TargetInfo.FindTarget(false, true, true, default) != null | abgeleitet |
 | HealSingleAbility(IAction, out IAction?) | As CustomRotation.HealSingleAbility: The ability that heals a single character. Asks in this order, each under conditions of its own: SecondWindPvE, BloodbathPvE, base.HealSingleAbility(). | Auszug |
 | HoldAutomaticAbilities | = WaitingForActionUpdate \|\| (\_ninActionAim != null && !NoActiveNinjutsu && !RabbitMediumCurrent) | abgeleitet |
-| HoldEnhancedKassatsu | True while an enhanced Kassatsu ninjutsu waits for Trick Attack or Kunai's Bane: no mudra under way, Kassatsu lasts at least two more GCDs and the trick comes back before Kassatsu runs out. Does not check that Kassatsu is up. | beschrieben |
+| HoldEnhancedKassatsu | True while an enhanced Kassatsu ninjutsu waits for Trick Attack or Kunai's Bane: no mudra under way, Kassatsu lasts at least two more GCDs and the trick comes back before Kassatsu runs out. | beschrieben |
 | HutonCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.HutonPvE | abgeleitet |
 | HyoshoRanryuCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.HyoshoRanryuPvE | abgeleitet |
 | HyotonCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.HyotonPvE | abgeleitet |
 | KassatsuWindow | = InTrickAttack \|\| !TrickComes \|\| (IsShadowWalking && TrickAttackPvE.Cooldown.WillHaveOneCharge(5)) | abgeleitet |
 | KatonCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.KatonPvE | abgeleitet |
-| KeepKassatsuinBurst | = !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !\_sawActiveNinjutsu && TrickComes | abgeleitet |
+| KeepKassatsuinBurst | True while a Ninjutsu other than the enhanced ones, Suiton and Huton waits under Kassatsu for Trick Attack or Kunai's Bane: outside the trick, no mudra under way, Kassatsu lasting at least two more GCDs and the trick to come. | beschrieben |
 | MoveForwardGCD(out IAction?) | Defines logic for actions to take when moving forward during combat. This attribute associates the method with the Forked Raiju PvE action, indicating it's a relevant ability when considering movement-based actions. | 1× bestätigt |
 | NoActiveNinjutsu | = AdjustId(ActionID.NinjutsuPvE) == ActionID.NinjutsuPvE | abgeleitet |
 | OnFrameUpdate() | Keeps the ninjutsu aim current each frame: clears it when the ninjutsu went out, failed as Rabbit Medium, lost Kassatsu or combat ended, and chooses a new one with enemies in maximum range (out of combat only with CombatMudra and full … | beschrieben |
@@ -57,6 +58,7 @@ Rotation "Reborn", a NinjaRotation. (abgeleitet)
 | RaitonCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.RaitonPvE | abgeleitet |
 | SetNinjutsu(IBaseAction) | Sets the ninjutsu to aim for and forgets the last sent step when the aim changes; ignored for null, during Rabbit Medium and while mudras for an existing aim are already under way. | beschrieben |
 | SuitonCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.SuitonPvE | abgeleitet |
+| SuitonFollowsKassatsu | Kassatsu runs without Shadow Walker, and a mudra charge is there before Trick Attack or Kunai's Bane comes back: the strong ninjutsu takes Kassatsu now and Suiton follows on that charge. | beschrieben |
 | SuitonWindow | = ShadowWalkerNeeded && TrickAttackPvE.Cooldown.WillHaveOneCharge(10) | abgeleitet |
 | TrickAction | = KunaisBanePvE.EnoughLevel ? KunaisBanePvE : TrickAttackPvE | abgeleitet |
 | TrickComes | Whether RSR opens the window at all: Trick Attack or Kunai's Bane learned, switched on and the burst on, and a Ninjutsu that grants the Shadow Walker they need. | 1× bestätigt |

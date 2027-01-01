@@ -23,14 +23,14 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Configuration.Settings](Configuration.Settings.md) | Speicher der Einstellungen mit den Ebenen Allgemein, Rolle und Job, Dateien und Chatbefehl zum Setzen. | 117 | 4 | 0 | 60 | 0 | 53 |
 | [Configuration.Settings.ConfigStore](Configuration.Settings.ConfigStore.md) | Typ aus Configuration.Settings | 41 | 1 | 1 | 32 | 0 | 7 |
 | [Engine](Engine.md) | Dienste des Plugins und der Beobachter der Kampfereignisse (Treffer, Wirkungen, Zustände). | 27 | 0 | 8 | 14 | 0 | 5 |
-| [Engine.Actions](Engine.Actions.md) | Eine Aktion des Spiels: Grunddaten, Abklingzeit, Zielwahl und die Prüfung, ob sie jetzt einsetzbar ist. | 222 | 8 | 99 | 77 | 0 | 38 |
+| [Engine.Actions](Engine.Actions.md) | Eine Aktion des Spiels: Grunddaten, Abklingzeit, Zielwahl und die Prüfung, ob sie jetzt einsetzbar ist. | 223 | 8 | 99 | 78 | 0 | 38 |
 | [Engine.Actions.ActionBasicInfo](Engine.Actions.ActionBasicInfo.md) | Typ aus Engine.Actions | 76 | 2 | 53 | 16 | 0 | 5 |
 | [Engine.Actions.ActionTargetInfo](Engine.Actions.ActionTargetInfo.md) | Typ aus Engine.Actions | 134 | 3 | 45 | 70 | 0 | 16 |
 | [Engine.Attributes](Engine.Attributes.md) | Attribute an Rotationen, Einstellungen und Aktionen, die Fenster und Auswahl lesen. | 42 | 0 | 17 | 20 | 0 | 5 |
 | [Engine.Data](Engine.Data.md) | Datentypen und Aufzählungen, die Zielwahl, Automatik und Fenster teilen. | 129 | 3 | 77 | 42 | 0 | 7 |
 | [Engine.Data.Resources](Engine.Data.Resources.md) | Eingebaute Listen: Aktionen, Zustände, Gebiete, Reihenfolge der Jobs. | 4 | 0 | 0 | 4 | 0 | 0 |
 | [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1278 | 35 | 658 | 495 | 0 | 90 |
-| [Engine.Helpers.ActionTooltip](Engine.Helpers.ActionTooltip.md) | Typ aus Engine.Helpers | 77 | 3 | 64 | 9 | 0 | 1 |
+| [Engine.Helpers.ActionTooltip](Engine.Helpers.ActionTooltip.md) | Typ aus Engine.Helpers | 77 | 3 | 62 | 11 | 0 | 1 |
 | [Engine.Helpers.CrucibleBoard](Engine.Helpers.CrucibleBoard.md) | Typ aus Engine.Helpers | 186 | 8 | 144 | 30 | 0 | 4 |
 | [Engine.Helpers.CrucibleRoute](Engine.Helpers.CrucibleRoute.md) | Typ aus Engine.Helpers | 42 | 1 | 31 | 8 | 0 | 2 |
 | [Engine.Helpers.GazeWatch](Engine.Helpers.GazeWatch.md) | Typ aus Engine.Helpers | 75 | 2 | 24 | 47 | 0 | 2 |
@@ -88,16 +88,16 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Magical.Summoner.SummonerRotation](Rotations.Magical.Summoner.SummonerRotation.md) | Typ aus Rotations.Magical.Summoner | 163 | 0 | 12 | 6 | 0 | 145 |
 | [Rotations.Melee.Dragoon](Rotations.Melee.Dragoon.md) | Basisklasse des Jobs Dragoon mit seinen Aktionen und die Rotationen für ihn. | 15 | 0 | 1 | 0 | 11 | 3 |
 | [Rotations.Melee.Dragoon.DragoonRotation](Rotations.Melee.Dragoon.DragoonRotation.md) | Typ aus Rotations.Melee.Dragoon | 65 | 0 | 3 | 2 | 0 | 60 |
-| [Rotations.Melee.Monk](Rotations.Melee.Monk.md) | Basisklasse des Jobs Monk mit seinen Aktionen und die Rotationen für ihn. | 37 | 1 | 5 | 11 | 12 | 8 |
+| [Rotations.Melee.Monk](Rotations.Melee.Monk.md) | Basisklasse des Jobs Monk mit seinen Aktionen und die Rotationen für ihn. | 38 | 1 | 4 | 13 | 12 | 8 |
 | [Rotations.Melee.Monk.ChurinMNK](Rotations.Melee.Monk.ChurinMNK.md) | Typ aus Rotations.Melee.Monk | 52 | 0 | 4 | 26 | 4 | 18 |
 | [Rotations.Melee.Monk.MonkRotation](Rotations.Melee.Monk.MonkRotation.md) | Typ aus Rotations.Melee.Monk | 98 | 1 | 14 | 3 | 0 | 80 |
 | [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md) | Basisklasse des Jobs Ninja mit seinen Aktionen und die Rotationen für ihn. | 12 | 0 | 0 | 5 | 4 | 3 |
 | [Rotations.Melee.Ninja.BeirutaNIN](Rotations.Melee.Ninja.BeirutaNIN.md) | Typ aus Rotations.Melee.Ninja | 80 | 0 | 0 | 33 | 4 | 43 |
-| [Rotations.Melee.Ninja.NIN_Reborn](Rotations.Melee.Ninja.NIN_Reborn.md) | Typ aus Rotations.Melee.Ninja | 50 | 0 | 8 | 17 | 3 | 22 |
+| [Rotations.Melee.Ninja.NIN_Reborn](Rotations.Melee.Ninja.NIN_Reborn.md) | Typ aus Rotations.Melee.Ninja | 52 | 0 | 7 | 21 | 3 | 21 |
 | [Rotations.Melee.Ninja.NinjaRotation](Rotations.Melee.Ninja.NinjaRotation.md) | Typ aus Rotations.Melee.Ninja | 106 | 2 | 10 | 5 | 2 | 87 |
-| [Rotations.Melee.Reaper](Rotations.Melee.Reaper.md) | Basisklasse des Jobs Reaper mit seinen Aktionen und die Rotationen für ihn. | 28 | 0 | 3 | 5 | 12 | 8 |
+| [Rotations.Melee.Reaper](Rotations.Melee.Reaper.md) | Basisklasse des Jobs Reaper mit seinen Aktionen und die Rotationen für ihn. | 29 | 0 | 3 | 6 | 12 | 8 |
 | [Rotations.Melee.Reaper.ReaperRotation](Rotations.Melee.Reaper.ReaperRotation.md) | Typ aus Rotations.Melee.Reaper | 108 | 0 | 12 | 4 | 0 | 92 |
-| [Rotations.Melee.Samurai](Rotations.Melee.Samurai.md) | Basisklasse des Jobs Samurai mit seinen Aktionen und die Rotationen für ihn. | 27 | 0 | 4 | 7 | 12 | 4 |
+| [Rotations.Melee.Samurai](Rotations.Melee.Samurai.md) | Basisklasse des Jobs Samurai mit seinen Aktionen und die Rotationen für ihn. | 27 | 0 | 3 | 8 | 12 | 4 |
 | [Rotations.Melee.Samurai.SamuraiRotation](Rotations.Melee.Samurai.SamuraiRotation.md) | Typ aus Rotations.Melee.Samurai | 97 | 1 | 2 | 3 | 0 | 91 |
 | [Rotations.Melee.Viper](Rotations.Melee.Viper.md) | Basisklasse des Jobs Viper mit seinen Aktionen und die Rotationen für ihn. | 20 | 0 | 3 | 1 | 12 | 4 |
 | [Rotations.Melee.Viper.ViperRotation](Rotations.Melee.Viper.ViperRotation.md) | Typ aus Rotations.Melee.Viper | 159 | 1 | 35 | 25 | 0 | 98 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 50 | 177 | 0 | 21 |
-| Zusammen | | 11286 | 199 | 3192 | 3857 | 412 | 3626 |
+| Zusammen | | 11291 | 199 | 3187 | 3868 | 412 | 3625 |

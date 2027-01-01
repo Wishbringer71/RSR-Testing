@@ -257,7 +257,8 @@
 {"k":"AreaCount.Index()","c":"6f930517d2f3","t":"45d9a0d9ae9f","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"AreaCount.Learned(ActionID[])","c":"b36ac2160374","t":"58c2ad6478db","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"AreaCount.Of(IBaseAction)","c":"c5403c561548","t":"572c77084172","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"AreaCount.Situation(Exchange, ref float, ref float, ref float)","c":"1c35fa31e40b","t":"42dc83c09512","w":"reader-02-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"AreaCount.RaijuGain()","c":"344004153fc8","t":"ddedc611135e","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
+{"k":"AreaCount.Situation(Exchange, ref float, ref float, ref float)","c":"58c7c04b5b5b","t":"1c00ae58413c","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
 {"k":"AreaCount.Tell(IBaseAction, int, float, float, float)","c":"72577877eac4","t":"cca7f6a4d595","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"AreaCount.TryAverage(ActionID[][], out float, out float, out float)","c":"c5e82c32ddd6","t":"2614f4fedc79","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"AreaCount.TryFigures(uint, Exchange, out Figures)","c":"99c29d7095dc","t":"4e4a08037c63","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

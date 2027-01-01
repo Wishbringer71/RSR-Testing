@@ -14,7 +14,7 @@ weaponskills under Riddle of Fire and Brotherhood - the Monk's own damage?
 The choices of MNK_Reborn are mirrored by hand from RotationSolver/Rotations/Melee/Monk/MNK_Reborn.cs
 (EmergencyAbility, AttackAbility, GeneralGCD, WeakestSolarStep) and the action checks of MonkRotation: RSR as the
 rotation stands since A963 (the Solar sequence from weakest to strongest by the potency its tooltip states with the
-form's Fury, without Leaping Opo's critical factor), RSR_A412 before it, RSR_BEFORE as of c6ed70be4. check_model_mirrors.py reports a change there. What the model found
+form's Fury, Leaping Opo's certain critical hit at the least critical factor, 1.4), RSR_A412 before it, RSR_BEFORE as of c6ed70be4. check_model_mirrors.py reports a change there. What the model found
 (A412): MNK_Reborn pressed the even window's Perfect Balance only while Brotherhood came back within 3 s, and pressed
 Brotherhood itself up to 3 s ahead of Riddle of Fire - when the opo-opo weaponskill fell after that, the window went
 without its first Perfect Balance, the second came too late for Brotherhood, and a charge ran over. Figures: job guide, patch 7.5 (na.finalfantasyxiv.com/jobguide/
@@ -174,6 +174,9 @@ def next_blitz_is_solar(s):
     return not s.solar
 
 
+LEAST_CRITICAL = 1.4
+
+
 def solar_step(s, t, policy, crit_lo):
     """The next weaponskill of a Solar sequence under Perfect Balance."""
     options = []
@@ -187,8 +190,8 @@ def solar_step(s, t, policy, crit_lo):
         # "order the three GCDs from weakest to strongest"
         options.sort(key=lambda g: value(s, g, crit_lo))
     elif policy["solar_order"] == "potency":
-        # MNK_Reborn since A963: the stated potency with the form's Fury; the critical factor is the player's
-        options.sort(key=lambda g: value(s, g, 1.0))
+        # MNK_Reborn: the stated potency with the form's Fury, a certain critical hit at the least factor the game has
+        options.sort(key=lambda g: value(s, g, LEAST_CRITICAL))
     return options[0]
 
 

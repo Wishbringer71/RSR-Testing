@@ -46167,6 +46167,16 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Struktur:* Zählung und Grenze liegen in der Basisklasse des Jobs, die Zahl der Referenz steht einmal (`ReferencePack`).
 - *Prüfgrad:* Wirktexte und Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1742 · Nahkämpfer: Ninjutsu nach eigener Gegnerzahl, Perfect Balance im Rudel, Harvest Moon, Fugas Kegel (01.01.2027)
+
+- *Ninja:* Katon, Huton und Doton hingen an einer festen Drei, Doton zusätzlich an Katons Zählung. Jetzt rechnet `AreaCount` jede gegen das Ninjutsu, das sie ersetzt: Katon 2 (ab Stufe 90 3, weil Raiton dort einen Raiju gibt), Huton 3, Doton mit seinen sieben Treffern 2. Unter Ten Chi Jin gilt dasselbe. Im Rudel gaben Katon und Doton auch die letzte Ladung her, die Suiton vor Trick Attack braucht; jetzt bleibt sie, außer Trick Attack wartet selbst auf den nächsten Kampf. Liegt Kassatsu ohne Shadow Walker, ging Suiton darunter; jetzt nimmt Hyosho Ranryu oder Goka Mekkyaku Kassatsu, wenn bis Trick Attack eine Ladung für Suiton da ist (936 Potenz je Fall).
+- *Mönch:* Perfect Balance in der Fläche ging neben einem Boss und nach jeder Fertigkeit; jetzt nur nach einer Opo-opo-Waffenfertigkeit und ohne Boss im Kampf. Fällt das Rudel, bevor Riddle of Fire zurück ist, wartet sein Blitz nicht darauf. Die Solar-Folge rechnet Leaping Opos sicheren kritischen Treffer mit 1,4 und jede Flächenfertigkeit mit allen Getroffenen.
+- *Schnitter:* Harvest Moon stand hinter der Nahkampf-Kombination und fiel im Rudel fast nie. Jetzt geht es ab zwei Gegnern vor ihr: 1280 gegen rund 490 Potenz auf zweien, 1760 gegen 480 je GCD auf dreien.
+- *Samurai:* Unter Stufe 86 zählte ein Kreis von 8 Yalm, obwohl Fuga ein Kegel ist und Mangetsu und Oka nur 5 Yalm weit treffen. Jetzt zählt nur, wen beide Schritte treffen.
+- *Antithesen:* Doton auf zwei Gegnern verliert, wenn einer vorher fällt – `DotonOutlived` misst das Rudel bis zum letzten Gegner; fällt der erste bei halber Dauer, bringt Doton noch rund 840 gegen 1040, der Preis ist 200 Potenz. Harvest Moon auf zweien fehlt dem nächsten Rückzug (500 Potenz mehr als Harpe), gewinnt aber jetzt 790.
+- *Modell:* `monk_balance_model.py` mit dem Faktor 1,4: gegen den Stand vor A963 im Mittel +0,03 %, in allen 156 Kombinationen höher; gegen die Regel von The Balance unverändert.
+- *Prüfgrad:* Wirktexte je Stufe (garlandtools.org, xivapi v2), Modell und Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

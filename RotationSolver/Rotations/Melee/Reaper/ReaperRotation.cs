@@ -506,6 +506,10 @@ public partial class ReaperRotation
 	static partial void ModifyHarvestMoonPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => HarvestMoonPvEReady && HasSoulsow && Soul <= 90;
+		setting.CreateConfig = () => new ActionConfig()
+		{
+			AoeCount = 2,
+		};
 	}
 
 	static partial void ModifyLemuresSlicePvE(ref ActionSetting setting)

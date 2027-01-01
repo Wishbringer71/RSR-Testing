@@ -15,7 +15,8 @@
 {"k":"RPR_Reborn.CountDownAction(float)","c":"a7b45c806eb1","x":"Returns Harpe once the seconds left fall below its cast time plus CountDownAhead, before that Soulsow if usable, otherwise the base choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"RPR_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"12e600f7662d","s":"2026-12-31T20:24Z"}
 {"k":"RPR_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"b188617f7e92","s":"2026-12-31T20:24Z"}
-{"k":"RPR_Reborn.GeneralGCD(out IAction?)","c":"430312e98d77","s":"2027-01-01T03:14Z"}
+{"k":"RPR_Reborn.GeneralGCD(out IAction?)","c":"346b9f8f0335","s":"2027-01-01T03:34Z"}
+{"k":"RPR_Reborn.HarvestMoonGoes(bool, out IAction?)","c":"fe58833ddf25","t":"0ae5534f7633","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
 {"k":"RPR_Reborn.HasOwnAntiKnockbackGate","c":"29abc2b3eeb9","s":"2026-12-31T18:00Z"}
 {"k":"RPR_Reborn.HasOwnInterruptGate","c":"a6bcb9e59183","s":"2026-12-31T18:00Z"}
 {"k":"RPR_Reborn.HealSingleAbility(IAction, out IAction?)","c":"5df1d656c614","s":"2026-12-31T20:24Z"}
@@ -84,7 +85,7 @@
 {"k":"ReaperRotation.ModifyGrimSwathePvP(ref ActionSetting)","c":"5894f271f48e","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifyGuillotinePvE(ref ActionSetting)","c":"bf5020639ddb","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifyHarpePvE(ref ActionSetting)","c":"6677dec39d3c","s":"2026-12-31T18:00Z"}
-{"k":"ReaperRotation.ModifyHarvestMoonPvE(ref ActionSetting)","c":"f6bd7c766abc","s":"2026-12-31T18:00Z"}
+{"k":"ReaperRotation.ModifyHarvestMoonPvE(ref ActionSetting)","c":"c66b6b0b41ca","s":"2027-01-01T03:34Z"}
 {"k":"ReaperRotation.ModifyHarvestMoonPvP(ref ActionSetting)","c":"bd4cdb3fec3c","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifyHellsEgressPvE(ref ActionSetting)","c":"b7b77b3c2c72","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifyHellsIngressPvE(ref ActionSetting)","c":"ecbdd69d3cff","s":"2026-12-31T18:00Z"}

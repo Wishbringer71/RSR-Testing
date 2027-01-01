@@ -133,6 +133,7 @@ direkt: 42 · über andere Aktion: 3
 | Aktion | Beziehung | zu |
 |---|---|---|
 | Blood Stalk | Regel prüft | Gluttony |
+| Blood Stalk | Regel prüft | Grim Swathe |
 | Enshroud | Regel prüft | Arcane Circle |
 | Enshroud | Regel prüft | Communio |
 | Enshroud | Regel prüft | Feint |
@@ -143,6 +144,8 @@ direkt: 42 · über andere Aktion: 3
 | Executioner's Gibbet | Regel prüft | Blood Stalk |
 | Executioner's Gibbet | Regel prüft | Gluttony |
 | Executioner's Guillotine | Regel prüft | Blood Stalk |
+| Executioner's Guillotine | Regel prüft | Executioner's Gallows |
+| Executioner's Guillotine | Regel prüft | Executioner's Gibbet |
 | Executioner's Guillotine | Regel prüft | Gluttony |
 | Feint | Regel prüft | Enshroud |
 | Feint | Regel prüft | Gluttony |
@@ -150,10 +153,12 @@ direkt: 42 · über andere Aktion: 3
 | Gluttony | Regel prüft | Enshroud |
 | Gluttony | Regel prüft | Feint |
 | Gluttony | Regel prüft | Plentiful Harvest |
+| Grim Swathe | Regel prüft | Blood Stalk |
 | Grim Swathe | Regel prüft | Gluttony |
+| Guillotine | Regel prüft | Gallows |
+| Guillotine | Regel prüft | Gibbet |
 | Harpe | Regel prüft | Blood Stalk |
 | Harpe | Regel prüft | Slice |
-| Harvest Moon | Regel prüft | Shadow of Death |
 | Infernal Slice | Regel prüft | Slice |
 | Infernal Slice | Regel prüft | Waxing Slice |
 | Shadow of Death | Regel prüft | Arcane Circle |

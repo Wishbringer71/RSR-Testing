@@ -40,8 +40,6 @@ Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README
 
 ### Im Konzept entschieden, im Code zu bauen · N, R
 Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
-- *Nahkämpfer:* Perfect Balance mit Boss im Umkreis nur im Fenster (Monk), Leaping Opo mit Kritfaktor in der Solar-Folge; Ninjutsu mit eigener Gegnerzahl, Suiton unter Kassatsu nur ohne
-  freie Ladung (Ninja); Harvest Moon ab zwei Gegnern (Schnitter); Fuga nach Kegel statt Kreis (Samurai). Konzept 01.
 - *Fernkämpfer:* Empyreal Arrow wartet nur auf ein nahes Lied, Halt vor Battle Voice nur mit Burst (Barde); Flamethrower ab drei (Maschinist); zweiter Tänzer und dessen Partner als
   Tanzpartner wählbar (Tänzer). Konzept 01.
 - *Magier:* letztes freies Webfenster statt drei GCDs für Lux Solaris (Beschwörer); Manafication zählt nur ganze Einsätze (Rotmagier); Musen 20 s vor Starry Muse, Holy in White am einzelnen

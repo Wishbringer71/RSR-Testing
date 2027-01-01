@@ -94,14 +94,40 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 		return InCombatPause && MeditatePvE.CanUse(out act);
 	}
 
-	// Whether the pack calls for the AoE path: as many enemies within the AoE combo's radius as its AoE count asks, the set
-	// and threshold its own targeting uses - one setting moves both (A391).
+	/// <summary>
+	/// Whether the pack calls for the AoE path: as many enemies as the AoE combo asks for stand where it hits. Fuko hits a
+	/// circle; before it is learned, Fuga hits a cone and Mangetsu and Oka a smaller circle, and an enemy counts only where
+	/// both steps reach it (concept 01, "Zählung in der Gestalt der Kombo").
+	/// </summary>
 	private bool AoeComboReaches
 	{
 		get
 		{
-			var combo = FugaMasteryTrait.EnoughLevel ? FukoPvE : FugaPvE;
-			return NumberOfHostilesInRangeOf(combo.Info.EffectRange) >= combo.Config.AoeCount;
+			if (FugaMasteryTrait.EnoughLevel)
+			{
+				return NumberOfHostilesInRangeOf(FukoPvE.Info.EffectRange) >= FukoPvE.Config.AoeCount;
+			}
+
+			if (FugaPvE.TargetInfo.FindTarget(false, true, true, default)?.AffectedTargets is not { } inCone)
+			{
+				return false;
+			}
+
+			if (!MangetsuPvE.EnoughLevel)
+			{
+				return true;
+			}
+
+			var both = 0;
+			foreach (var enemy in inCone)
+			{
+				if (enemy.DistanceToPlayer() < MangetsuPvE.Info.EffectRange)
+				{
+					both++;
+				}
+			}
+
+			return both >= FugaPvE.Config.AoeCount;
 		}
 	}
 

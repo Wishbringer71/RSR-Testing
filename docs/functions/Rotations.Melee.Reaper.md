@@ -38,6 +38,7 @@ Rotation "Reborn", a ReaperRotation. (abgeleitet)
 | DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: GluttonyPvE, EnshroudPvE, FeintPvE, base.DefenseAreaAbility(). | Auszug |
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: ArcaneCrestPvE, GluttonyPvE, EnshroudPvE, FeintPvE, base.DefenseSingleAbility(). | Auszug |
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |
+| HarvestMoonGoes(bool, out IAction?) | Harvest Moon, as an area attack on the number of enemies it asks for or on whatever it can reach. | beschrieben |
 | HasOwnAntiKnockbackGate | = true | abgeleitet |
 | HasOwnInterruptGate | = true | abgeleitet |
 | HealSingleAbility(IAction, out IAction?) | As CustomRotation.HealSingleAbility: The ability that heals a single character. Asks in this order, each under conditions of its own: SecondWindPvE, BloodbathPvE, base.HealSingleAbility(). | Auszug |

@@ -94,7 +94,7 @@
 {"k":"NIN_Reborn.AttackAbility(IAction, out IAction?)","c":"17e6db2c7d65","t":"5d148d9adb4e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.BurstMedicineWindow","c":"af38b105d498","t":"1488b299c9d4","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
 {"k":"NIN_Reborn.CanPrepare(IBaseAction)","c":"95f6ecaaa5dd","s":"2026-12-31T18:00Z"}
-{"k":"NIN_Reborn.ChoiceNinjutsu()","c":"fad1cb25c210","t":"65c7b8f0caa0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NIN_Reborn.ChoiceNinjutsu()","c":"89b87e1f62c9","t":"65c7b8f0caa0","x":"Sets the next ninjutsu to aim for. Under Kassatsu: Suiton or Huton when the trick is near, Shadow Walker is missing and no mudra charge comes back in time; else Goka Mekkyaku or Hyosho Ranryu by potency, or Katon or Raiton below their levels. Without it, on a mudra charge: Doton or Katon by their own number of enemies, Huton or Suiton for Shadow Walker ahead of them, Raiton or Fuma Shuriken on one enemy. The last charge stays for Suiton while the trick is near.","why":"rewritten choice","w":"session-1742","s":"2027-01-01T03:35Z","v":[]}
 {"k":"NIN_Reborn.ClearNinjutsu()","c":"00cb56dd6992","t":"ca0811ca6759","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.CountDownAction(float)","c":"e97d010b2b4c","t":"64f35c3d0290","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.DisplayRotationStatus()","c":"0bd86e243f8b","x":"Draws the ninjutsu state for the diagnostics display: the aim cleared last, the current aim and the action the Ninjutsu button shows now.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -108,8 +108,9 @@
 {"k":"NIN_Reborn.DoRabbitMedium(out IAction?)","c":"c09098d694a5","x":"Clears up after a failed mudra: while the Ninjutsu button shows Rabbit Medium it uses that, and if it cannot be used drops the queued Ninjutsu so that a new one can be chosen. False in every other state.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"NIN_Reborn.DoRaiton(out IAction?)","c":"2a0b165535f5","x":"Carries out a queued Raiton one press at a time, read from what the Ninjutsu button shows: Ten, Chi, then the Ninjutsu. Drops the aim when the mudras failed into Rabbit Medium. Not begun while Kassatsu is kept for the Trick Attack window.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"NIN_Reborn.DoSuiton(out IAction?)","c":"c8b9a094581c","x":"Carries out a queued Suiton one press at a time, read from what the Ninjutsu button shows: Ten, Chi, Jin, then the Ninjutsu. Drops the aim when the mudras failed into Rabbit Medium. Unlike the damage Ninjutsu it is not held back for Kassatsu.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
-{"k":"NIN_Reborn.DoTenChiJin(out IAction?)","c":"e3586e62cdbd","x":"Gives the next of the three steps under Ten Chi Jin, read from what the mudra buttons show. With enough enemies for Doton and none of the player's on the ground: Fuma Shuriken by Jin, Katon, Doton; otherwise Fuma Shuriken by Ten, Raiton, Suiton. Never repeats the step just used. False without the status.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"NIN_Reborn.DoTenChiJin(out IAction?)","c":"a7db550d09e0","x":"Gives the next of the three steps under Ten Chi Jin, read from what the mudra buttons show. With enough enemies for Doton, none of the player's on the ground, and either the pack outliving it or enough for Katon: Fuma Shuriken by Jin, Katon, Doton; otherwise Fuma Shuriken by Ten, Raiton, Suiton. Never repeats the step just used. False without the status.","w":"session-1742","s":"2027-01-01T03:35Z","v":[]}
 {"k":"NIN_Reborn.DotonCurrent","c":"d0143b69f347","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.DotonHolds","c":"d8d2f0c4ea81","t":"74e32c48ea33","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
 {"k":"NIN_Reborn.EmergencyAbility(IAction, out IAction?)","c":"8cb790b72c28","t":"c73671b4bec9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.EmergencyGCD(IAction?, out IAction?)","c":"afbb893bc868","s":"2026-12-31T20:24Z"}
 {"k":"NIN_Reborn.FirstChi","c":"02f7bc58e845","s":"2026-12-31T18:00Z"}
@@ -120,13 +121,13 @@
 {"k":"NIN_Reborn.HasMudraTargets(IBaseAction)","c":"87f8bd9105e5","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.HealSingleAbility(IAction, out IAction?)","c":"53371ad7a58d","s":"2026-12-31T20:24Z"}
 {"k":"NIN_Reborn.HoldAutomaticAbilities","c":"8322f994c40f","s":"2026-12-31T18:00Z"}
-{"k":"NIN_Reborn.HoldEnhancedKassatsu","c":"db42948ae403","x":"True while an enhanced Kassatsu ninjutsu waits for Trick Attack or Kunai's Bane: no mudra under way, Kassatsu lasts at least two more GCDs and the trick comes back before Kassatsu runs out. Does not check that Kassatsu is up.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"NIN_Reborn.HoldEnhancedKassatsu","c":"ec711feae54b","x":"True while an enhanced Kassatsu ninjutsu waits for Trick Attack or Kunai's Bane: no mudra under way, Kassatsu lasts at least two more GCDs and the trick comes back before Kassatsu runs out. False without Shadow Walker where a mudra charge is back before the trick. Does not check that Kassatsu is up.","w":"session-1742","s":"2027-01-01T03:35Z","v":[]}
 {"k":"NIN_Reborn.HutonCurrent","c":"6b2bc1e9c966","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.HyoshoRanryuCurrent","c":"767d89ef1760","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.HyotonCurrent","c":"5ce91a359c2b","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.KassatsuWindow","c":"5769a7e4805c","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.KatonCurrent","c":"c46be939bc0a","s":"2026-12-31T18:00Z"}
-{"k":"NIN_Reborn.KeepKassatsuinBurst","c":"ad4e334f3cff","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.KeepKassatsuinBurst","c":"ccfba05e8458","x":"True while a Ninjutsu other than the enhanced ones, Suiton and Huton waits under Kassatsu for Trick Attack or Kunai's Bane: outside the trick, no mudra under way, Kassatsu lasting at least two more GCDs and the trick to come. False once Suiton can follow on a mudra charge of its own.","w":"session-1742","s":"2027-01-01T03:35Z","v":[]}
 {"k":"NIN_Reborn.MoveForwardGCD(out IAction?)","c":"b64477cdf135","t":"0e10b4a007c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NIN_Reborn.NoActiveNinjutsu","c":"ca6a5c0a6095","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.OnFrameUpdate()","c":"9c2847f86ee4","x":"Keeps the ninjutsu aim current each frame: clears it when the ninjutsu went out, failed as Rabbit Medium, lost Kassatsu or combat ended, and chooses a new one with enemies in maximum range (out of combat only with CombatMudra and full mudra charges).","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -134,6 +135,7 @@
 {"k":"NIN_Reborn.RaitonCurrent","c":"ab8567003d3b","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.SetNinjutsu(IBaseAction)","c":"cd4f4a58b99d","x":"Sets the ninjutsu to aim for and forgets the last sent step when the aim changes; ignored for null, during Rabbit Medium and while mudras for an existing aim are already under way.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"NIN_Reborn.SuitonCurrent","c":"34e93d58decb","s":"2026-12-31T18:00Z"}
+{"k":"NIN_Reborn.SuitonFollowsKassatsu","c":"e3083965127c","t":"ae1949d03482","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
 {"k":"NIN_Reborn.SuitonWindow","c":"47f68b0626fe","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.TrickAction","c":"f1a050d24102","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.TrickComes","c":"cd7376f1cfbf","t":"f81bc47fab5e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}

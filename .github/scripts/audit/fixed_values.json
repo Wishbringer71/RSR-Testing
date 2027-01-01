@@ -5747,16 +5747,6 @@
    "reason": "Upstream's number, unchanged; the line only asks the burst switch and whether the window comes"
   },
   {
-   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
-   "code": "private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !_sawActiveNinjutsu && TrickComes;",
-   "values": [
-    "2"
-   ],
-   "status": "exception",
-   "loop": "A1557",
-   "reason": "Upstream's number, unchanged; the line only asks the burst switch and whether the window comes"
-  },
-  {
    "file": "RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs",
    "code": "if (AccelerationPvE.CanUse(out act, usedUp: HasEmbolden || !Presses(EmboldenPvE, inBurst: true) || AccelerationPvE.Cooldown.WillHaveXChargesGCD(2, 1) || AccelerationPvE.Cooldown.CurrentCharges == 2))",
    "values": [
@@ -6397,6 +6387,26 @@
    "status": "exception",
    "loop": "A471",
    "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026): at 3 targets Sonic Break needs half its stated duration, at 4 and 5 the whole; the duration itself is read from the tooltip."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !_sawActiveNinjutsu && TrickComes && !SuitonFollowsKassatsu;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1557",
+   "reason": "Upstream's number, unchanged; the line only asks the burst switch, whether the window comes and whether Suiton follows on a charge of its own"
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/ReaperRotation.cs",
+   "code": "AoeCount = 2,",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1742",
+   "reason": "Default AoE count of Harvest Moon: the least that hits more than one enemy. By potency it beats the combo step on one enemy too (800 against 490 at level 100, job guide 7.5), but there it is kept for a retreat, where nothing else but Harpe reaches (The Balance, Reaper Basic Guide); on two it brings 1280. The count is the player's setting."
   }
  ]
 }

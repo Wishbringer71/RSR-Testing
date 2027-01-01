@@ -211,19 +211,19 @@
  },
  "monk_balance_model": {
   "functions": {
-   "MNK_Reborn.EmergencyAbility(IAction, out IAction?)": "83b0c7f1f456",
+   "MNK_Reborn.EmergencyAbility(IAction, out IAction?)": "11d69fc859d0",
    "MNK_Reborn.AttackAbility(IAction, out IAction?)": "69a85923a63d",
    "MNK_Reborn.GeneralGCD(out IAction?)": "483d9874bc0f",
    "MNK_Reborn.WeakestSolarStep(out IAction?)": "c4f6051884d0",
-   "MNK_Reborn.TakeIfWeaker(IAction?, bool, ref IAction?, ref float)": "d0e7c602f5cb",
+   "MNK_Reborn.TakeIfWeaker(IAction?, bool, ref IAction?, ref float)": "de61a8298643",
    "MNK_Reborn.OpoOpoForm(out IAction?)": "2711b45190fd",
    "MNK_Reborn.RaptorForm(out IAction?)": "3ce3006578f9",
    "MNK_Reborn.CoerlForm(out IAction?)": "1c0dc87dcdfd",
    "MNK_Reborn.IsLastGCDOpo": "02c8c9b22900",
-   "MNK_Reborn.BlitzGetsRiddleOfFire": "23dbef11fc35"
+   "MNK_Reborn.BlitzGetsRiddleOfFire": "e3b27f7f261f"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code at level 100 on one target: Perfect Balance, the buffs and the forms. Outside the model: the chakra abilities ahead of a pause and potions."
+  "compared": "2027-01-01",
+  "found": "The pack rules (Perfect Balance in an area, a Blitz before the pack falls) do not touch the single boss the model plays; the Solar order now takes Leaping Opo's critical hit at 1.4, adopted in the model"
  },
  "moon_flute_model": {
   "functions": {
