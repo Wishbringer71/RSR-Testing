@@ -47494,6 +47494,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – ein Treffer auf einen Unverwundbaren nimmt nichts. (2) Option falsch – Totenerweckung mit ausgeschaltetem Halten zählt als ungeschützt, wie gewollt. (3) nichts ändert sich – der Zweig fällt selten, nur bei voller Blutlilie.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1874 · Crucible: Ein halb gelesenes Brett bleibt – als begründete Ausnahme (01.01.2027)
+
+- *Anlass:* vierte Leserunde, Befund 3 (gering, nie beobachtet). Er widerspricht der Aussage aus A1869, jeder Zwischenspeicher behalte nur Gelesenes.
+- *Befund:* Scheitert nur das englische Element- oder Statusblatt, behält `CrucibleBoard.Read` die Kämpfe ohne Schwächen und ohne gefährliche Status bis zum Neuladen.
+- *Optionen:* (0) lassen und die Ausnahme ins Konzept; (A) die Tabelle erst behalten, wenn alle Blätter gelesen sind – gebaut, kompiliert, verworfen: Ein Blatt fällt am ehesten aus, weil ein Spielpatch es umbaut, also auf Dauer; dann hätte RSR gar keine Kämpfe mehr gekannt und je Bild alle Blätter neu gelesen; (B) einmal je Gebiet neu lesen – verworfen, neuer Zustand für einen Fall, den nichts belegt. Gewählt: (0).
+- *SWOT:* Stärke – nach einem Patch tragen die übrigen Brettregeln weiter. Schwäche – ein einmaliges Scheitern kostet die Schwächen der Sitzung. Chance – keine. Bedrohung – unbemerkt; die Spurzeile beim Betreten nennt die Zahl der gelesenen Schwächen.
+- *Geändert:* Konzept 24 nennt die Ausnahme mit Grund und Preis.
+- *Prüfgrad:* Code gelesen; Entwurf kompiliert und zurückgenommen.
+- *Dazu, Befund 4 (gering), kein Eingriff:* A1871 nannte bei der Blendung nur eine Richtung. Die größere Liste kann dort allein Schutz wegnehmen: Widersteht ein unverwundbarer Boss im Kampf der Blendung, gilt der Begleiter nicht mehr als Schutz, auch wenn nur blendbare Helfer zuschlagen. Das ist die vorsichtige Seite; ob der Boss in der Phase zuschlägt, sagt die Liste nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
