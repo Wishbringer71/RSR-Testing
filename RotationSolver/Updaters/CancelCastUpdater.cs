@@ -19,7 +19,7 @@ internal static partial class CancelCastUpdater
 		var player = Player.Object;
 		if (player == null || !player.IsCasting || !DataCenter.State)
 		{
-			_singleHealCast = default;
+			_healCast = default;
 			_ = _tarStopCastDelay.Delay(false);
 			_lastCastActionId = 0;
 			_lastCastTargetId = 0;
@@ -99,82 +99,5 @@ internal static partial class CancelCastUpdater
 		DefenseTrace.Line($"cast cancelled by RSR: #{player.CastActionId} after {player.CurrentCastTime:F1} of {player.TotalCastTime:F1} s - {reason}");
 	}
 
-	/// <summary>
-	/// "Stop single-target GCD heals once the target is above the threshold": the target of the heal being cast needed it
-	/// when the cast began, healing by another has landed on him since, his health is above what it was then, and he no
-	/// longer needs it (concept 07, "Einen Heilzauber abbrechen, den andere überflüssig gemacht haben", A545).
-	/// </summary>
-	/// <remarks>
-	/// <para>It used to ask whether anybody still called for a heal spell. That flag reads the forecast as well, and the
-	/// forecast drops out as soon as a falling trend levels off - with nobody healed, a heal begun for a predicted
-	/// danger was broken off and begun again at the next hit. It also broke off casts that are no threshold heal at
-	/// all: a barrier on a tank at full health, such as the Adloquium before Recitation runs out (A314). Both stayed
-	/// hidden while the setting had no effect; it only reaches the casts since upstream 7.5.7.5 (A332).</para>
-	///
-	/// <para>Then it took any rise of the target's health for healing, and the own heal in flight for a need met. The
-	/// option's text names another healer's healing. In one evening's log ten of eleven "heal stopped" came after the
-	/// cast's own effect had arrived - the server had resolved it, the game ignored the cancel and the heal landed in
-	/// full -, set off by the tick of natural regeneration (1 % of maximum HP) and the own heal counted ahead. So a cast whose
-	/// own effect has arrived is no longer judged, and only healing by another counts (<see cref="HealFromOthers"/>).</para>
-	/// </remarks>
-	private static bool ShouldStopHealing(IPlayerCharacter player, IBattleChara? castTarget)
-	{
-		if (!Service.Config.StopHealingAfterThresholdExperimental2 || castTarget == null
-			|| ((ActionID)player.CastActionId).GetActionFromID(true, RotationUpdater.CurrentRotationActions, RotationUpdater.CurrentDutyRotationActions)
-				is not IBaseAction { Setting.GCDSingleHeal: true })
-		{
-			return false;
-		}
-
-		// A cast is new when it is not the one recorded or its bar has started over.
-		if (_singleHealCast.Action != player.CastActionId || _singleHealCast.Target != castTarget.GameObjectId
-			|| player.CurrentCastTime < _singleHealCast.Elapsed)
-		{
-			var downtime = CustomRotation.IsDowntimeHeal(player.CastActionId, castTarget.GameObjectId);
-			_singleHealCast = (player.CastActionId, castTarget.GameObjectId, player.CurrentCastTime, NeedsHeal(castTarget, downtime), castTarget.CurrentHp,
-				DateTime.UtcNow.AddSeconds(-player.CurrentCastTime), false, false, HealFromOthers.LandedTotal(castTarget.GameObjectId), downtime);
-			return false;
-		}
-
-		_singleHealCast.Elapsed = player.CurrentCastTime;
-
-		// The cast's own effect has arrived while its bar still runs: resolved, nothing left to stop.
-		if ((uint)DataCenter.LastAction == player.CastActionId
-			&& DataCenter.TimeSinceLastAction.TotalSeconds < player.CurrentCastTime)
-		{
-			return false;
-		}
-
-		if (!DataCenter.InCombat
-			|| DataCenter.CommandNextAction?.AdjustedID == player.CastActionId
-			|| !_singleHealCast.NeededAtStart || castTarget.CurrentHp <= _singleHealCast.HpAtStart
-			|| NeedsHeal(castTarget, _singleHealCast.Downtime))
-		{
-			return false;
-		}
-
-		// The healing of others has to be what ends his need: he would still have it without them (A1318).
-		HealFromOthers.Follow(castTarget);
-		if (!HealFromOthers.LandedSince(castTarget.GameObjectId, _singleHealCast.Start) || !OthersMadeItNeedless(castTarget))
-		{
-			if (!_singleHealCast.Kept)
-			{
-				_singleHealCast.Kept = true;
-				DefenseTrace.Line($"heal kept: {castTarget.Name.TextValue} rose from {_singleHealCast.HpAtStart} to "
-					+ $"{castTarget.CurrentHp} HP during the cast, above the single heal threshold, not by the healing of others");
-			}
-
-			return false;
-		}
-
-		if (!_singleHealCast.Traced)
-		{
-			_singleHealCast.Traced = true;
-			DefenseTrace.Line($"heal stopped: {castTarget.Name.TextValue} healed by others from {_singleHealCast.HpAtStart} to "
-				+ $"{castTarget.CurrentHp} HP after {player.CurrentCastTime:F1} of {player.TotalCastTime:F1} s cast, above the "
-				+ "single heal threshold");
-		}
-
-		return true;
-	}
+	private static bool ShouldStopHealing(IPlayerCharacter player, IBattleChara? castTarget) => HealMadeNeedlessByOthers(player, castTarget);
 }

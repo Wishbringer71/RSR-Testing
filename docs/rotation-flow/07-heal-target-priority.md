@@ -2369,9 +2369,10 @@ Annahme über den anderen bräuchte.
 
 ## Einen Heilzauber abbrechen, den andere überflüssig gemacht haben
 
-**Geltender Stand** („Stop single-target GCD heals once the target is above the threshold (Experimental)", ab Werk
+**Geltender Stand** („Stop GCD heals once the target is above the threshold (Experimental)", ab Werk
 aus; `CancelCastUpdater.ShouldStopHealing`, A332, A545). Der Text der Option nennt Heilung eines anderen Heilers: „If another healer's healing puts
-the target above the healing threshold while you're casting, the cast is interrupted so you don't waste MP." Gelesen
+the target above the healing threshold while you're casting, the cast is interrupted so you don't waste MP." Für eine Flächenheilung fügt er an: „An
+area heal stops once nobody it reaches is below the threshold." Gelesen
 nach seinem Zweck – kein Mana für Heilung, die ein anderer überflüssig gemacht hat – zählt jede Heilung außer der des
 Spielers, seiner Objekte und der Gegner. Ein
 Einzelheilzauber (`GCDSingleHeal`) bricht im Kampf ab, wenn alle fünf Bedingungen gelten. Dazu zählen auch Vitakupo
@@ -2394,6 +2395,14 @@ und Lost Cure (20726, 2 s Wirkzeit) aus Bozja (A1296): Der Text der Option nennt
 - Ohne die fremde Heilung bräuchte es sie noch (A1318): Dieselbe Entscheidung fällt mit der Gesundheit abzüglich dessen,
   was seit Beginn von anderen gelandet ist, höchstens des gesamten Anstiegs. Erst damit hebt, wie der Text sagt, die
   Heilung des anderen das Ziel über die Schwelle.
+
+*Flächenheilungen* folgen denselben Bedingungen, je Mitglied gefragt (A1730). Gemeint ist ein Zauber, dessen Wirktext mit der Heilung beginnt und der
+im Umkreis wirkt (Medica, Cure III, Succor, Helios, Prognosis und ihre Nachfolger); Pneuma nicht, weil er zuerst ein Angriff ist.
+- *Gebraucht* heißt für ein Mitglied: unter der Schwelle für Flächenheilzauber oder unter der für Einzelheilzauber. Beide rufen die Flächenheilung (der
+  Durchschnitt der Gruppe unter der einen, drei Mitglieder unter der anderen).
+- *Abgebrochen* wird, wenn zu Beginn mindestens ein erreichtes Mitglied sie brauchte, jetzt keines im Umkreis sie mehr braucht und bei jedem, das sie
+  brauchte, die Heilung anderer den Ausschlag gab. Ein Mitglied, das während des Wirkens verletzt in den Umkreis kommt, hält den Zauber.
+- *Nicht abgebrochen* wird, solange ein Flächentreffer auf die Gruppe angekündigt ist: Dann gilt der Zauber dem Polster oder der Barriere davor.
 
 *Die Füllheilung* folgt denselben Bedingungen (A1406); gebraucht heißt bei ihr: unter ihrer eigenen Linie oder unter der
 Heilschwelle. Eine Ausnahme für sie trägt nicht:

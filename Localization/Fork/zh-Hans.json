@@ -1,4 +1,6 @@
 {
+  "Stop GCD heals once the target is above the threshold (Experimental)": "目标血量超过阈值时中断 GCD 治疗（实验性）",
+  "If another healer's healing puts the target above the healing threshold while you're casting, the cast is interrupted so you don't waste MP.\nAn area heal stops once nobody it reaches is below the threshold.\nIn a fight: you attack sooner, but the cushion of that heal is missing when the next hit comes.": "如果你咏唱期间其他治疗把目标血量抬到了阈值以上，则中断咏唱以节省 MP。\n范围治疗会在范围内无人低于阈值时中断。\n战斗中：你能更早恢复攻击，但下一次受击时缺少这次治疗的余量。",
   "    > Accession: heal area (Ward off)": "    > 降临之章：范围治疗（守护模式关闭时）",
   "    > Adloquium tank pick": "    > 鼓舞激励之策的坦克选择",
   "    > Afflatus Rapture: heal area (Ward off)": "    > 狂喜之心：范围治疗（守护模式关闭时）",

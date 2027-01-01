@@ -3241,7 +3241,7 @@ Schadensausteiler stürbe. Die Reihenfolge bei 0 Punkten (`CriticalMember`):
 - *Kein Flatterschutz.* Greift die Heilung, steigt die Gesundheit, die Restzeit wird `NaN` und die Vorausschau fällt
   weg. Ein begonnener Cast wird davon nicht abgebrochen, und „heilen, bis es reicht" ist das gewollte Verhalten — eine
   Hysterese ist deshalb nicht gebaut, aber auch nicht gemessen. Abbrechen kann ihn nur
-  „Stop single-target GCD heals once the target is above the threshold" (ab Werk aus), unter den Bedingungen in Konzept
+  „Stop GCD heals once the target is above the threshold" (ab Werk aus), unter den Bedingungen in Konzept
   07, „Einen Heilzauber abbrechen, den andere überflüssig gemacht haben“. Diese Einstellung wirkt seit Upstream 7.5.7.5.
   Sie fragt nicht, ob noch irgendwer eine Heilung braucht: Das bräche eine Heilung für vorhergesagte Gefahr ab, sobald
   der Trend abflacht (A332).

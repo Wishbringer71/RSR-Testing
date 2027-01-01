@@ -718,7 +718,7 @@ internal partial class Configs
 	private static readonly bool _autoHeal = true;
 
 	[Node("healing")]
-	[ConditionBool, UI("Stop single-target GCD heals once the target is above the threshold (Experimental)", Filter = HealingActionCondition, Description = "If another healer's healing puts the target above the healing threshold while you're casting, the cast is interrupted so you don't waste MP.")]
+	[ConditionBool, UI("Stop GCD heals once the target is above the threshold (Experimental)", Filter = HealingActionCondition, Description = "If another healer's healing puts the target above the healing threshold while you're casting, the cast is interrupted so you don't waste MP.\nAn area heal stops once nobody it reaches is below the threshold.\nIn a fight: you attack sooner, but the cushion of that heal is missing when the next hit comes.")]
 	private static readonly bool _stopHealingAfterThresholdExperimental2 = false;
 
 	// Concept 07, "Ein Angriffszauber weicht der Notfallheilung" (A1649): on by default, as the cast lost costs about half a

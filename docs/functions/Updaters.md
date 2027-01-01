@@ -147,16 +147,22 @@ Reads BossModReborn's predicted hits into DataCenter.BMRHits (concept 08, "Die g
 
 Cancels the player's running cast when it has become useless or harmful, such as a dead target, a raise already done or a penalty for acting. (beschrieben)
 
-[CancelCastUpdater.Universal.cs](../../RotationSolver/Updaters/CancelCastUpdater.Universal.cs) · [CancelCastUpdater.cs](../../RotationSolver/Updaters/CancelCastUpdater.cs)
+[CancelCastUpdater.Heal.cs](../../RotationSolver/Updaters/CancelCastUpdater.Heal.cs) · [CancelCastUpdater.Universal.cs](../../RotationSolver/Updaters/CancelCastUpdater.Universal.cs) · [CancelCastUpdater.cs](../../RotationSolver/Updaters/CancelCastUpdater.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
+| AnyoneNeedsHeal(IBattleChara) | Whether somebody the heal reaches now needs it: one who stepped hurt into an area heal's reach during the cast counts. | beschrieben |
+| AreaHealReaches(IBattleChara, IBattleChara?) | The edge of his hitbox counts as reached: where the game draws the line closer, the heal only runs to its end. | beschrieben |
 | EmergencyHealOverCast(IPlayerCharacter) | The heal ability the running attack spell is broken off for, or null (concept 07, "Ein Angriffszauber weicht der Notfallheilung", A1649). | 1× bestätigt |
-| NeedsHeal(IBattleChara, bool, float) | Whether the target calls for the heal being cast: under the healing threshold, or for a downtime heal under that heal's own line - its line may lie above the threshold, and by the threshold alone every such cast would be needless from its … | 1× bestätigt |
-| OthersMadeItNeedless(IBattleChara) | Whether the target would still need the heal without what others brought it since the cast began - at most its whole rise, as a heal beyond the maximum raises nothing (concept 07, "Einen Heilzauber abbrechen, den andere überflüssig gemacht … | 1× bestätigt |
+| HealMadeNeedlessByOthers(IPlayerCharacter, IBattleChara?) | "Stop GCD heals once the target is above the threshold": whoever the heal being cast reaches needed it when the cast began, healing by others has landed on him since, his health is above what it was then, and nobody in its reach needs it … | beschrieben |
+| NeedsHeal(IBattleChara, float) | Whether he calls for the heal being cast: under the healing threshold of its kind, or for a downtime heal under that heal's own line - its line may lie above the threshold, and by the threshold alone every such cast would be needless from … | beschrieben |
+| NoteHealNeed(IBattleChara) | Records the member with his HP and what others have healed him by so far, when he needs the heal whose cast just began. | beschrieben |
+| NoteHealNeeds(IBattleChara) | Records everybody the heal reaches who needs it as its cast begins. | beschrieben |
+| OthersMadeItNeedless(IBattleChara, uint, uint) | Whether he would still need the heal without what others brought him since the cast began - at most his whole rise, as a heal beyond the maximum raises nothing (concept 07, "Einen Heilzauber abbrechen, den andere überflüssig gemacht … | beschrieben |
+| PartyMember(ulong) | Returns the living or dead party member with the given object id, or null when the party has none. | beschrieben |
 | RaiseLandsFirstElsewhere(IPlayerCharacter, IBattleChara?) | Whether the player is casting a raise on a body another player's raise lands on first. | 1× bestätigt |
 | SettleEmergencyCancel() | Forgets the cancel once its ability has gone out, asked each frame: the record of own actions holds only the latest. | 1× bestätigt |
-| ShouldStopHealing(IPlayerCharacter, IBattleChara?) | "Stop single-target GCD heals once the target is above the threshold": the target of the heal being cast needed it when the cast began, healing by another has landed on him since, his health is above what it was then, and he no longer … | 1× bestätigt |
+| ShouldStopHealing(IPlayerCharacter, IBattleChara?) | = HealMadeNeedlessByOthers(player, castTarget) | abgeleitet |
 | TraceCancel(IBattleChara, string) | One line per cast RSR cancels, with the reason, so an upload tells RSR's cancels from BossMod's and the game's (A629). | 1× bestätigt |
 | UpdateCancelCast() | Cancels the running cast, with RSR on, if the target died, is already raised or guards in PvP, another's raise lands first, acting does harm before it ends, BossModReborn asks for it, an emergency heal needs the slot or the heal is no … | beschrieben |
 
@@ -337,6 +343,7 @@ Works out each cycle what RSR should do next beside damage - heal, defend, raise
 | GetHealingOfTimeRatio(IBattleChara) | Returns how far the character is covered by a heal over time: 0 without one, 1 from fifteen seconds left, in proportion between. | beschrieben |
 | HealersTankHelpIsDue() | Whether a healer's single-target defence has a hit to cover (concept 09, "Wann die Einzelabwehr der Heiler öffnet"): a known tankbuster aimed at a member who needs help, however many enemies attack him; or an unlisted cast at whom the … | 1× bestätigt |
 | Lerp(float, float, float) | = a + ((b - a) \* ratio) | abgeleitet |
+| NeedsAreaHealSpell(IBattleChara, float) | Returns whether the member's health calls for an area heal spell: below the area spell threshold or the single one, as either calls for it once the party's average or three members are; one whom an area heal brings nothing does not. | beschrieben |
 | NeedsSingleHealSpell(IBattleChara, float) | Returns whether the member's health calls for a single-target heal spell, by the thresholds of the single heal spell flag, but also where the flag leaves him to his heal over time. | beschrieben |
 | NonHealerHealLogic() | False when a non-healer should leave the healing to others: OnlyHealAsNonHealIfNoHealers is on and a healer of the party lives. True in every other case. | beschrieben |
 | PartyHealingOfTimeRatio() | How far the party is under heals over time, for the area thresholds: the mean over the living members of each one's own ratio. | 1× bestätigt |

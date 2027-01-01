@@ -40,7 +40,6 @@ Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README
 
 ### Im Konzept entschieden, im Code zu bauen · N, R
 Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
-- *GCD-Heilungen überlassen:* nur, solange ein Heiler lebt. *Flächenheilung abbrechen:* dieselbe Einstellung wie für Einzelheilungen. Konzept 18.
 - *Vom Spieler selbst gedrückter Burst:* Abhängige Aktionen warten wieder auf eine abgewählte, die er in diesem Kampf schon wirkte (`WaitsFor`). Konzept 14.
 - *Maschinist:* Detonator vor dem Tod des Ziels, begonnene Kombination auf genau drei Gegnern zu Ende, Bioblaster hinter Chain Saw und Excavator, hinter Air Anchor
   bis drei Gegner. *Barde:* DoTs im Rudel nach Restleben. *Tanks:* Fläche auf zwei Gegnern nur, wo er den zweiten halten soll. *Schnitter:* Grim Swathe und Guillotine nach

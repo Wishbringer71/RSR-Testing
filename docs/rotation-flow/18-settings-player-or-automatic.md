@@ -357,7 +357,8 @@ Prüfung).
   niemand mehr darunter stand (34 Mitschnitte vom 01. bis 30.12.2026; bei anderen Heilern 351 von 767). Jeder kostet MP und den Rest eines GCDs.
   *Regel:* Dieselbe Einstellung, die Einzelheilungen abbricht, gilt auch für sie, mit denselben fünf Bedingungen je Mitglied (Konzept 07, „Einen Heilzauber
   abbrechen, den andere überflüssig gemacht haben“): Abbruch erst, wenn kein getroffenes Mitglied sie noch braucht und die Heilung anderer es dorthin brachte. Sie
-  bleibt ab Werk aus: Ein abgebrochener Zauber fehlt als Polster gegen den nächsten Treffer.
+  bleibt ab Werk aus: Ein abgebrochener Zauber fehlt als Polster gegen den nächsten Treffer. Solange ein Flächentreffer auf die Gruppe angekündigt ist, läuft der
+  Zauber immer zu Ende.
 - **Nicht gebaut, zu klein:** Die Lilie am Überlauf auf Afflatus solatii statt laetitiae, wo sie mehr heilt, hätte an
   seinen Abenden bis zum 31.10.2026 (A470) 0 und höchstens 4 % mehr wirksame Lilienheilung gebracht (nicht jede fiel am
   Überlauf).

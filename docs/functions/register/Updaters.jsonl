@@ -78,14 +78,20 @@
 {"k":"BossModUpdater._safeIsFixedDashSafe","c":"512feeb38815","x":"Asks BossMod whether a dash of a fixed distance, forward or backward, is safe. Gives true (safe) when BossMod does not offer the question or the call fails; a failure is logged at most every 10 s.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BossModUpdater._safeIsPositionSafe","c":"d020a0df2b1d","x":"Asks BossMod whether a position is safe. Gives true (safe) when BossMod does not offer the question or the call fails; a failure is logged at most every 10 s.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"CancelCastUpdater","c":"002222cea610","x":"Cancels the player's running cast when it has become useless or harmful, such as a dead target, a raise already done or a penalty for acting.","w":"writer-12-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"CancelCastUpdater.AnyoneNeedsHeal(IBattleChara)","c":"862b071451d1","t":"7c6dee350702","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
+{"k":"CancelCastUpdater.AreaHealReaches(IBattleChara, IBattleChara?)","c":"061c53476c7f","t":"e593287ee719","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
 {"k":"CancelCastUpdater.EmergencyHealOverCast(IPlayerCharacter)","c":"c67d2e3ed921","t":"4dc06d24703a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"CancelCastUpdater.NeedsHeal(IBattleChara, bool, float)","c":"50a0d515e2d8","t":"728423899e1f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"CancelCastUpdater.OthersMadeItNeedless(IBattleChara)","c":"322376fb7b20","t":"17f6251db6f0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"CancelCastUpdater.HealMadeNeedlessByOthers(IPlayerCharacter, IBattleChara?)","c":"c57906384584","t":"1fadd7c9d8e4","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
+{"k":"CancelCastUpdater.NeedsHeal(IBattleChara, float)","c":"4ef6b875fec6","t":"9ce08e204454","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
+{"k":"CancelCastUpdater.NoteHealNeed(IBattleChara)","c":"9ff7f9e14965","t":"cb37a211e93d","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
+{"k":"CancelCastUpdater.NoteHealNeeds(IBattleChara)","c":"c206b45eb9db","t":"0b0d4d3315ea","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
+{"k":"CancelCastUpdater.OthersMadeItNeedless(IBattleChara, uint, uint)","c":"03b48b72bbc7","t":"6c96a7fe9e10","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
+{"k":"CancelCastUpdater.PartyMember(ulong)","c":"70bd86cbdded","t":"fd7528048050","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
 {"k":"CancelCastUpdater.RaiseLandsFirstElsewhere(IPlayerCharacter, IBattleChara?)","c":"81813a5ca156","t":"0d88e0ba5594","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"CancelCastUpdater.SettleEmergencyCancel()","c":"c21e446865c5","t":"76692aa76505","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"CancelCastUpdater.ShouldStopHealing(IPlayerCharacter, IBattleChara?)","c":"5aee45efb187","t":"b0ae748c01bd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"CancelCastUpdater.ShouldStopHealing(IPlayerCharacter, IBattleChara?)","c":"29ee156aacf6","s":"2027-01-01T02:08Z"}
 {"k":"CancelCastUpdater.TraceCancel(IBattleChara, string)","c":"30da9e7731f9","t":"ef2adba8cbfe","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"CancelCastUpdater.UpdateCancelCast()","c":"9a5f1ee6ebd7","x":"Cancels the running cast, with RSR on, if the target died, is already raised or guards in PvP, another's raise lands first, acting does harm before it ends, BossModReborn asks for it, an emergency heal needs the slot or the heal is no longer needed.","w":"writer-12-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"CancelCastUpdater.UpdateCancelCast()","c":"5022fb3a1c64","x":"Cancels the running cast, with RSR on, if the target died, is already raised or guards in PvP, another's raise lands first, acting does harm before it ends, BossModReborn asks for it, an emergency heal needs the slot or the heal is no longer needed.","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
 {"k":"MacroUpdater","c":"6595ea3decb5","x":"Runs the macros queued in DataCenter.Macros one after the other.","w":"writer-12-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MacroUpdater.Clear()","c":"4456b70d440d","x":"Forgets the current macro and empties the queue; a macro the game already runs is not stopped, and its original target is not restored.","w":"writer-12-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MacroUpdater.UpdateMacro()","c":"b080faca53d1","x":"Takes the next queued macro when none is held, starts it as soon as the game runs no other macro, and drops it once it has finished; called every frame.","w":"writer-12-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -172,6 +178,7 @@
 {"k":"StateUpdater.GetHealingOfTimeRatio(IBattleChara)","c":"1e374436568a","x":"Returns how far the character is covered by a heal over time: 0 without one, 1 from fifteen seconds left, in proportion between.","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"StateUpdater.HealersTankHelpIsDue()","c":"cbce9bf74dfe","t":"ec7ac5950779","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"StateUpdater.Lerp(float, float, float)","c":"2f5669605ffd","s":"2026-12-31T18:00Z"}
+{"k":"StateUpdater.NeedsAreaHealSpell(IBattleChara, float)","c":"1bca2189ddb0","t":"a2348d4450b7","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
 {"k":"StateUpdater.NeedsSingleHealSpell(IBattleChara, float)","c":"cf85ec57d40e","t":"abb830a883ae","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"StateUpdater.NonHealerHealLogic()","c":"7bc731d5a58f","x":"False when a non-healer should leave the healing to others: OnlyHealAsNonHealIfNoHealers is on and a healer of the party lives. True in every other case.","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"StateUpdater.PartyHealingOfTimeRatio()","c":"41a66aa28697","t":"14ef49872e1f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}

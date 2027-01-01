@@ -198,8 +198,8 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
   that follows it (`Excogitation as a heal only as the last resort`). If its reason goes away before
   its heal comes, it goes in its last moment into an Excogitation on the tank, or with Excogitation on
   cooldown into an Adloquium barrier on him.
-- **A single-target heal is broken off only when others healed its target** — `Stop single-target GCD heals once the
-  target is above the threshold (Experimental)`, **off by default**. A cast stops when its target needed the heal as
+- **A heal is broken off only when others healed its target** — `Stop GCD heals once the target is above the threshold
+  (Experimental)`, **off by default**. A single-target cast stops when its target needed the heal as
   the cast began and would no longer need it because of what others healed: another healer, an NPC, the target's own
   self-heal such as Storm's Path or Bloodbath, or a heal over time someone else put on him. What comes back on its own
   with every server tick, your own Regen, your own heal that has already gone off and a falling trend that levels out

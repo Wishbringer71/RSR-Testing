@@ -47,6 +47,20 @@ internal static partial class StateUpdater
 			Service.Config.HealthSingleSpellHot, false, leaveToHot: false, without: without);
 	}
 
+	/// <summary>
+	/// Returns whether the member's health calls for an area heal spell: below the area spell threshold or the single one, as
+	/// either calls for it once the party's average or three members are; one whom an area heal brings nothing does not.
+	/// </summary>
+	/// <param name="member">The member asked about.</param>
+	/// <param name="without">A share of his maximum HP to leave out of his health.</param>
+	internal static bool NeedsAreaHealSpell(IBattleChara member, float without = 0f)
+	{
+		return ShouldHealSingle(member, Service.Config.HealthAreaSpell, Service.Config.HealthAreaSpellHot, false, restorable: true,
+				leaveToHot: false, without: without)
+			|| ShouldHealSingle(member, Service.Config.HealthSingleSpell, Service.Config.HealthSingleSpellHot, false, restorable: true,
+				leaveToHot: false, without: without);
+	}
+
 	// Whether some member below the area threshold is not left to his heal over time: the area heal is for him. Asked once
 	// the party's figures call for it; when every member below is left alone, the area heal is held back for each of them,
 	// and each is watched and noted (concept 07, "Lernen im Spiel").

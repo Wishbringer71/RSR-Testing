@@ -46046,6 +46046,18 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Quellen:* consolegameswiki „Emanation (Extreme)“, Rohtext wörtlich gelesen 01.01.2027; xivapi v2 (Wirkzeit, Form, Reichweite); BossModReborn 7.5.8.40 (`A32Agrias.cs`, `Ex2LakshmiEnums.cs`).
 - *Prüfgrad:* Compile; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1730 · Überflüssige Flächenheilung abbrechen; GCD-Heilungen überlassen war schon richtig (01.01.2027)
+
+- *Umfang:* TODO-Zeile „GCD-Heilungen überlassen / Flächenheilung abbrechen“, beide Teile; damit ist sie abgearbeitet.
+- *GCD-Heilungen überlassen:* Der Code tut es schon: `GcdHealsAllowed` gibt die Heilzauber frei, sobald kein anderer Heiler lebt oder ein Mitglied in der kritischen Klasse steht, für alle sieben Jobs an einer Stelle. Nichts geändert.
+- *Flächenheilung:* Von 430 eigenen Flächen-Heilzaubern in 34 Mitschnitten landeten 105, als niemand mehr unter 75 % stand. Die Einstellung zum Abbrechen prüfte nur Einzelheilungen. Jetzt gilt sie für beide: Der Zauber endet, wenn niemand in seinem Umkreis ihn mehr braucht und bei jedem, der ihn zu Beginn brauchte, die Heilung anderer den Ausschlag gab. Ist ein Flächentreffer angekündigt, läuft er zu Ende.
+- *Eine Regel statt zweier:* Einzel- und Flächenheilung laufen durch dieselbe Funktion (`CancelCastUpdater.Heal.cs`); Upstreams Datei behält nur den Aufruf.
+- *Text der Option:* „single-target“ entfällt, dazu ein Satz zur Flächenheilung und einer zur Wirkung im Kampf; sechs Übersetzungen. Ab Werk bleibt sie aus.
+- *Antithese:* „Medica II hinterlässt eine Heilung über Zeit, die dann fehlt.“ Richtig, und der Preis der Option; bei einem angekündigten Treffer läuft der Zauber durch. „Ein Verletzter läuft erst während des Wirkens hinein.“ Er zählt mit und hält den Zauber.
+- *Preis:* Ein abgebrochener Zauber fehlt als Polster, wenn ein Treffer ohne Ankündigung kommt.
+- *Vorhersage:* `area-heal-stopped-by-others`: mit eingeschalteter Option und einem zweiten Heiler steht „area heal stopped: others healed the … member(s)“ in der Spur. Fehlt sie bei solchen Landungen auf volle Mitglieder, wirkt die Regel nicht.
+- *Prüfgrad:* Compile; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
