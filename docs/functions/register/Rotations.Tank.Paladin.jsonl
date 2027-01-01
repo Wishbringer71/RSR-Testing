@@ -12,7 +12,7 @@
 {"k":"PLD_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"3d0a6a89c6c1","s":"2027-01-01T09:19Z"}
 {"k":"PLD_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"4388548cfb48","s":"2027-01-01T09:19Z"}
 {"k":"PLD_Reborn.DisplayRotationStatus()","c":"d484eb44e03e","s":"2026-12-31T18:00Z"}
-{"k":"PLD_Reborn.EmergencyAbility(IAction, out IAction?)","c":"bc9039b842b9","s":"2027-01-01T07:22Z"}
+{"k":"PLD_Reborn.EmergencyAbility(IAction, out IAction?)","c":"ba5fc1388b00","s":"2027-01-01T11:12Z"}
 {"k":"PLD_Reborn.GeneralAbility(IAction, out IAction?)","c":"d298be248a4c","s":"2026-12-31T20:24Z"}
 {"k":"PLD_Reborn.GeneralGCD(out IAction?)","c":"5befe447e9ba","s":"2026-12-31T20:24Z"}
 {"k":"PLD_Reborn.HasOwnArmsLengthPullRule","c":"e3ddff9231ce","s":"2026-12-31T18:00Z"}

@@ -614,6 +614,11 @@ Hook-Profil
 
 Nutzt als einziger Tank eine Magie-/Physik-Phasenteilung (Requiescat-Fenster).
 
+**Requiescat geht ab Stufe 68 in jedem Fight or Flight, auch im Rudel** (A1836). Es trifft selbst mit 320 Potenz und kostet keinen GCD; seine
+vier Ladungen heben Holy Spirit von 400 auf 700, und Fight or Flight hebt beides um 25 %. Beide haben 60 s Abklingzeit und fallen deshalb jedes
+Mal zusammen; ist Fight or Flight abgewählt oder der Burst aus, geht Requiescat auf Abklingzeit. Zwischen Stufe 68 und 71 fehlt Holy Circle: Bei zwei Gegnern
+verbraucht Holy Spirit die Ladungen, ab drei geht die Flächen-Combo vor, und es bleiben die 320.
+
 **Holy Sheltron bei voller Oath-Leiste** (`WhenToSheltron`, ab Werk 100) fällt auch ohne Angriff: Die Leiste füllt sich
 mit jedem Auto-Angriff, auch an der Puppe, und über 100 verfällt jeder weitere Punkt. Der Druck kostet 50 Punkte, die
 ohne Verbrauch über die nächsten zehn Auto-Angriffe ohnehin verfielen (Oath Mastery: 5 je Auto-Angriff); 50 bleiben für

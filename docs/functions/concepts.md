@@ -138,6 +138,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [PCT\_Reborn.CreaturesWaitForStarry](Rotations.Magical.Pictomancer.md#pct_reborn)
 - [PCT\_Reborn.SpendPaint(out IAction?)](Rotations.Magical.Pictomancer.md#pct_reborn)
 - [PCT\_Reborn.UseOpenerAndPriority(out IAction?)](Rotations.Magical.Pictomancer.md#pct_reborn)
+- [PLD\_Reborn.EmergencyAbility(IAction, out IAction?)](Rotations.Tank.Paladin.md#pld_reborn)
 - [RDM\_Reborn.EmergencyAbility(IAction, out IAction?)](Rotations.Magical.RedMage.md#rdm_reborn)
 - [RDM\_Reborn.ManaficationComboSeconds](Rotations.Magical.RedMage.md#rdm_reborn)
 - [ReaperRotation.ModifySoulsowPvE(ref ActionSetting)](Rotations.Melee.Reaper.ReaperRotation.md#reaperrotation)

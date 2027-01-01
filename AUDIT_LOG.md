@@ -47059,6 +47059,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Prüfgrad:* Code, Messung des Zustands, Compile; im Spiel nicht beobachtet.
 - *Vorhersage:* keine maschinelle. Die Zeile „leaves by Parting Blow: you are in danger“ gibt es schon für andere Begleiter; ob ein verbrauchter Schützer darunter ist, zeigt erst der ACT-Mitschnitt mit Entfesseln davor.
 
+### A1836 · Paladin Stufe 68 bis 71: Requiescat auch im Rudel und mit Fight or Flight (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund C4. Die Stelle stammt von Upstream (392e094d0, f22be3189, Januar 2025).
+- *Defekt:* Unter Stufe 72 ging Requiescat nur bei genau einem Gegner in Reichweite oder am Boss, und dort ohne Fight or Flight abzuwarten.
+- *Wirkung im Kampf:* Im Rudel blieb die Fähigkeit liegen: 320 Potenz je 60 s ohne Kosten eines GCD, bei zwei Gegnern dazu viermal Holy Spirit mit 700 statt der Einzelkombo. Am Boss fielen Treffer und Ladungen zum Teil neben Fight or Flight (+25 %).
+- *Behoben:* Die Regel ab Stufe 72 gilt ab Stufe 68; die Sonderregel entfällt.
+- *Falsifikation:* (1) kein Defekt – für den Boss gespart: 60 s Abklingzeit sind am Boss meist zurück, und ab Stufe 72 spart dieselbe Rotation nicht; (2) Option falsch – ab drei Gegnern verfallen die Ladungen: die 320 bleiben; (3) nichts ändert sich – außerhalb der Stufen 68 bis 71.
+- *Preis:* Fällt Requiescat im letzten Rudel kurz vor dem Boss, kommt das erste am Boss bis zu 60 s später, zusammen mit Fight or Flight.
+- *Prüfgrad:* Code, Wirktexte der Endstufe, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur schreibt Requiescat nicht; der ACT-Mitschnitt eines Paladins dieser Stufen zeigt es im Rudel.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -134,7 +134,6 @@ direkt: 41 · nur gelesen: 2 · ungenutzt: 1 · über andere Aktion: 3
 | Reprisal | Regel sperrt vorher | Divine Veil |
 | Reprisal | Regel sperrt vorher | Passage of Arms |
 | Requiescat | Regel prüft | Fight or Flight |
-| Requiescat | Regel prüft | Holy Circle |
 | Riot Blade | ComboIds | Fast Blade |
 | Riot Blade | Regel prüft | Fast Blade |
 | Riot Blade | Regel prüft | Rage of Halone |

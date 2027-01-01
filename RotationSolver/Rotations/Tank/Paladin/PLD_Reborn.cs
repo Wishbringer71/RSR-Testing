@@ -179,20 +179,12 @@ public sealed partial class PLD_Reborn : PaladinRotation
 			}
 		}
 
-		// if requiscat is not able to proc confiteor, use it as AOE tool if able, otherwise as Single Target
+		// Without Requiescat Mastery the same, on a pack too: its own hit costs no GCD, and both recast in 60 s (concept 01, A1836).
 		if (!RequiescatMasteryTrait.EnoughLevel)
 		{
-			if (HolyCirclePvE.EnoughLevel && NumberOfHostilesInRange >= 1 && (IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight || !Presses(FightOrFlightPvE, inBurst: true)) && RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
+			if (NumberOfHostilesInRange >= 1 && (IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight || !Presses(FightOrFlightPvE, inBurst: true)) && RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
 			{
 				return true;
-			}
-
-			if (RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
-			{
-				if (!HolyCirclePvE.EnoughLevel && (NumberOfHostilesInRange == 1 || RequiescatPvE.Target.Target.IsBossFromIcon()))
-				{
-					return true;
-				}
 			}
 		}
 
