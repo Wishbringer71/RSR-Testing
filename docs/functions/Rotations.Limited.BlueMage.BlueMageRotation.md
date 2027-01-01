@@ -221,7 +221,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | PlayerFallsWithin(float) | Whether the player's own health, carried forward by its measured trend over seconds, falls into the heal chain's critical class (concept 07). False while health is not falling on balance, true once the forecast time to death has run out. | beschrieben |
 | PotencyOverTime(IBaseAction, float) | The potency spell deals over seconds of its damage over time, its first hit included where its text states one beside the ticks. | 1× bestätigt |
 | Propose(int, uint\[\]) | Returns the points for a stage: per point of its guide the first learned spell, else a learned one of the kind it asks for, else what is missing, and every learned physical ability where it asks for those; then RSR's own points for … | beschrieben |
-| Raise | = AngelWhisperPvE | abgeleitet |
+| Raise | Only while it is in the set: without it he raises nobody, and nothing is kept for a raise (A1825). | beschrieben |
 | RaisedPotencyBeatsFiller(IBaseAction) | Whether Revenge Blast at its raised potency beats the filler in the time it takes, its target's Carnivale factor counted (concept 01, "Rachestoß", A941). Asked after its CanUse, whose check holds the HP below the stated share. | 1× bestätigt |
 | RamsVoiceOpensUltravibration | Whether the enemy RSR attacks can be frozen by the Ram's Voice, in whose reach it stands, and killed by Ultravibration: both in the set, not of higher level, no kind seen to be unaffected by either (concept 01, "Synergien", A508). | beschrieben |
 | RequestCarnivaleSet() | The window's "Apply": the proposal's spells that are not in the set yet, written one slot per frame. | 1× bestätigt |

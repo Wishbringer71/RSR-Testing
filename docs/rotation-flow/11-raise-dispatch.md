@@ -689,12 +689,19 @@ keiner mehr, ist Hartwirken oder die Feder der einzige Weg, dass dort jemand hoc
 zählen nie — sie sind keine Reserve, und sie mitzuzählen blockierte beides praktisch immer. Upstream führt sie seit
 7.5.7.5 in einer eigenen Liste (`TargetUpdater._outOfDutyPlayers`, A332).
 
-**Die Stufe gehört zur Rezzereigenschaft.** `CanRaise()` prüft sie für den Spieler, `AnyLivingRaiser` für jedes
+**Ob der Spieler wiederbelebt, sagt die Wiederbelebung seiner Rotation, keine Liste von Jobs** (A1825,
+`DataCenter.PlayerRaisesByJob`): Jede Basisklasse nennt ihre Aktion (`Raise`), und er kann es, sobald er deren Stufe hat. Der
+Blaumagier nennt Engelsflüstern nur, solange es in seinem Set liegt. Eine Liste aus Heilern, Beschwörer, Hermetiker und
+Rotmagier ließ ihn aus: Ohne Heiler-Mimikry suchte RSR gar keinen Toten, auch nicht auf den Befehl, hielt aber MP und
+Spontaneität für die Wiederbelebung zurück. Liegt Engelsflüstern nicht im Set, hält RSR dafür auch nichts zurück. Von anderen
+Blaumagiern ist das Set nicht lesbar; sie zählen nicht als Rezzer.
+
+**Die Stufe gehört zur Rezzereigenschaft.** `PlayerRaisesByJob` prüft sie für den Spieler an der Aktion, `AnyLivingRaiser` für jedes
 Mitglied: 12 für Heiler, Beschwörer und Hermetiker (die Klasse vor dem Beschwörer, mit derselben Wiederbelebung, A1694), 64 für den
 Rotmagier. Ohne sie zählte ein Rotmagier unter 64 — jeder
 stufensynchronisierte Durchgang durch ältere Inhalte — als lebender Rezzer und hielte die Feder zurück, die dort der
-einzige Weg ist. Beide Stellen teilen sich dieselben zwei Stufen aus dem Aktionsblatt (`DataCenter.RaiseLevel`,
-`VerraiseLevel` über `LevelOf`; im Aktionsblatt 12 und 64); beide lesen dieselbe Quelle. Die Stufe eines
+einzige Weg ist. Die Stufen der Mitglieder stammen aus dem Aktionsblatt (`DataCenter.RaiseLevel`,
+`VerraiseLevel` über `LevelOf`; 12 und 64), wie die der eigenen Aktion. Die Stufe eines
 Gruppenmitglieds stammt aus `ICharacter.Level`. Dass der Wert in einem synchronisierten Inhalt die synchronisierte Stufe
 meldet, setzt WrathCombo voraus: Es zählt den Spieler nur dann als Teilnehmer einer FATE, wenn `LocalPlayer.Level`
 höchstens deren Höchststufe ist (`InFATE`) — ein anderes Werkzeug, keine Spielquelle. Meldete er die wahre Stufe, zählte
@@ -744,7 +751,7 @@ Die Bedingung steht in `PhoenixDownItem.CanUseThis` und entspricht der Vorgabe d
 **Die eigene Wiederbelebung des Inhalts geht der Feder vor** (A1789, `DataCenter.PlayerRaisesByDuty`). Ein Krieger als Phantom-Chemiker (Revive, Stufe 3) oder Phantom-Weißmagier (Occult Raise, Stufe 4) belebt
 sofort und alle 5 s wieder (Blatt Action 41634 und 49070, 01.01.2027); im Gewölbe-Modus gilt dasselbe für Variant Raise, solange es nicht abklingt (8 s Wirkzeit, 30 s Wiederverwendung). Variant Raise II im Kriterium verbraucht einen begrenzten Vorrat, den RSR nicht liest, und hält die Feder deshalb nicht zurück.
 Der Fähigkeitenpfad fragt die Feder zwischen zwei GCDs, also vor dem Zauber: Ohne diese Regel bände sie ihn 8 s lang und nähme ihm für 360 s die Tränke, obwohl sein nächster GCD den Toten geholt hätte.
-Klingt Variant Raise ab, geht die Feder: Sie ist schneller da. Phantomjobs anderer Spieler zählen nicht als Rezzer: Ob der Client ihre Phantomstufe zeigt, ist unbelegt; die Feder geht dort weiter.
+Klingt Variant Raise ab, geht die Feder: Sie ist schneller da. Ebenso Engelsflüstern des Blaumagiers, das 300 s abklingt (Blatt Action 18317, 01.01.2027): Bereit hält es die Feder zurück, abklingend nicht (A1825). Phantomjobs anderer Spieler zählen nicht als Rezzer: Ob der Client ihre Phantomstufe zeigt, ist unbelegt; die Feder geht dort weiter.
 
 **Ein lebender Rezzer ohne Mana hält die Feder trotzdem zurück (A1629).** Wer aufsteht, hat meist 2200 MP und braucht 2400. In
 29 ACT-Mitschnitten vergingen nach 364 Aufständen von Wiederbelebern bis dahin im Median 3,0 s, meist höchstens 9 s; die Feder

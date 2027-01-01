@@ -399,6 +399,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | PlayerFateId | Returns the id of the FATE the player is in, 0 when there is none or his level is above its maximum, so that he would have to sync first. | beschrieben |
 | PlayerMaxLevel | = Player.MaxLevel | abgeleitet |
 | PlayerRaisesByDuty(bool) | Whether a phantom job or an action of the duty gives the player a raise, whatever his job (concept 11, "Die Phönixfeder", A1789). | beschrieben |
+| PlayerRaisesByJob(bool) | Whether the player's job raises: his rotation names a raise ( CustomRotation.RaiseAction) and he has its level. | beschrieben |
 | PlayerRotationType | = RotationType.Reborn | abgeleitet |
 | PlayerSyncedLevel() | Returns the level the player's actions are limited to: the synced level under level sync, otherwise his own, capped at the maximum level of his account. | beschrieben |
 | PressDeadline(float) | = Math.Max(0f, hitIn - Math.Max(0f, TankbusterForecast.RoundTrip)) | abgeleitet |

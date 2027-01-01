@@ -274,7 +274,7 @@
 {"k":"BlueMageRotation.PlayerFallsWithin(float)","c":"fb15ca267e67","t":"4aebee4c3d3c","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
 {"k":"BlueMageRotation.PotencyOverTime(IBaseAction, float)","c":"958ede044048","t":"17b78a22e9c6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.Propose(int, uint[])","c":"fbe2282a3dbd","t":"ef38e27e604c","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
-{"k":"BlueMageRotation.Raise","c":"2f908c5e2781","s":"2026-12-31T18:00Z"}
+{"k":"BlueMageRotation.Raise","c":"a21b0ef05190","t":"a9920f99b7ac","w":"session-1825","s":"2027-01-01T10:30Z","v":[]}
 {"k":"BlueMageRotation.RaisedPotencyBeatsFiller(IBaseAction)","c":"758121999ba2","t":"50498ff5c141","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.RamsVoiceOpensUltravibration","c":"fac476cd5c5f","t":"ab5e61735789","w":"session-1752","s":"2027-01-01T04:55Z","v":[]}
 {"k":"BlueMageRotation.RequestCarnivaleSet()","c":"1602e7c1d4d3","t":"597a86d7e60e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}

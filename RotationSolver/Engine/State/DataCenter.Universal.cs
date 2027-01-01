@@ -547,6 +547,17 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
+	/// Whether the player's job raises: his rotation names a raise (<see cref="CustomRotation.RaiseAction"/>) and he has its
+	/// level. Not a list of jobs: it left out the blue mage, who raises in any role with Angel Whisper in his set (concept 11,
+	/// "Die Bezugsmenge: wer gilt als lebender Rezzer", A1825).
+	/// </summary>
+	/// <param name="ready">Only a raise that can go now: leaves out Angel Whisper while it recharges. A raise on the GCD alone
+	/// is always ready.</param>
+	internal static bool PlayerRaisesByJob(bool ready)
+		=> CurrentRotation is CustomRotation { RaiseAction: { EnoughLevel: true } raise }
+			&& !(ready && !raise.Info.IsGeneralGCD && raise.Cooldown.IsCoolingDown);
+
+	/// <summary>
 	/// Whether a phantom job or an action of the duty gives the player a raise, whatever his job (concept 11, "Die
 	/// Phönixfeder", A1789).
 	/// </summary>

@@ -2489,7 +2489,8 @@ zu seinem Profil. Namen: deutsch nach den Spielblättern (xivapi, `language=de`,
   - Swiftcast im Fenster: Er bleibt für Engelsflüstern (18317, 10 s Wirkzeit) bereit, wie bei jedem Job, der
     wiederbelebt (Spielweise des Auftraggebers; Ausnahme: Der Spieler schaltet „Raise with Swiftcast or Dualcast“ aus).
     Blue Academy setzt ihn im Fenster für einen Zauber ohne Wirkzeit ein; diesen Gewinn nimmt RSR nicht. Im Kampf:
-    Stirbt jemand in den 60 s nach einem Fenster, wirkt der Blaumagier Engelsflüstern sofort statt 10 s hart.
+    Stirbt jemand in den 60 s nach einem Fenster, wirkt der Blaumagier Engelsflüstern sofort statt 10 s hart. Er belebt mit
+    jeder Mimikry und ohne, sobald Engelsflüstern im Set liegt (Konzept 11, „Die Bezugsmenge: wer gilt als lebender Rezzer“).
   - Schlussstich, Selbstzerstörung, Assimilation (der Blaumagier stirbt; Assimilation bleibt hinter seinem Schalter,
     ab Werk aus).
   - Bestialischer Zorn (kostet laut Wirktext 50 % der maximalen LP): nur als Option für Spieler, die Schaden vor

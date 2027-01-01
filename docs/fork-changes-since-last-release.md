@@ -31,6 +31,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 
 ## Healing and cleansing
 
+- **Blue Mage raises with Angel Whisper in any role.** Before, only under healer mimicry. Without Angel Whisper in the set, no MP and no Swiftcast
+  are kept for it.
 - **Blue Mage, Beastmaster and Phantom Oracle cleanse.** Blue Mage uses Exuviation when the member with the status stands in its 6 yalms.
   Beastmaster uses Scouring Ash. As Phantom Oracle, a job without a cleanse of its own uses Recuperation on a status that lasts longer than
   Recuperation itself. Before, none of them cleansed.

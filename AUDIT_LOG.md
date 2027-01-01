@@ -46940,6 +46940,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Gegenlesen der Umbauten* b249b1cc4..A1822 durch zwei frische Leser (LLM): 130 von 130 geänderten C#-Dateien, kein eingebrachter Defekt gemeldet. Umfang je Leser: 80 von 80 außerhalb der Jobordner mit jedem Hunk; 50 von 50 in den Jobordnern, davon 44 mit jedem Hunk und sechs umgezogene Teildateien des Beastmasters per Zeilenvergleich. Prüfgrad: gelesen, nicht im Spiel beobachtet.
 - *Gegenthese geprüft:* Der Hinweis, Äquilibrium unter Holmgang gehe über der Linie sofort, ist die Regel aus A1779, kein Defekt.
 
+### A1825 · Der Blaumagier belebt wieder, sobald Engelsflüstern im Set liegt (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15 (F15/F13). `CanRaise` zählte Jobs auf: Heiler, Beschwörer, Hermetiker, Rotmagier. Der Blaumagier ist nur unter Heiler-Mimikry ein Heiler.
+- *Wirkung im Kampf:* Mit Tank-, Schadens- oder ohne Mimikry blieb jeder Tote liegen, auch auf den Befehl „Raise“: RSR suchte kein totes Ziel (`GetDeathTarget`). Zugleich hielten Raketenwerfer, Todesstufe 5 und jeder Angriff die MP dafür zurück (A469, A1750), und Spontaneität blieb ihm im Fenster der Mondflöte aufgehoben. Die Gruppe zahlte den Preis der Wiederbelebung ohne sie.
+- *Herkunft:* Die Aufzählung stammt von Upstream (1bf9899c4, 22.07.2025); die Rückhaltung von MP und Spontaneität vom Fork.
+- *Optionen:* (0) nichts – jeder Tote bleibt liegen; (1) den Blaumagier in die Liste aufnehmen – der nächste Job fehlt wieder; (2) die Wiederbelebung der Rotation fragen (`Raise`), die jede Basisklasse schon nennt. Gewählt (2): `DataCenter.PlayerRaisesByJob` ersetzt beide Jobabfragen, die Stufe kommt von der Aktion (Blatt Action: 12 für Raise, Resurrection, Ascend, Egeiro; 64 für Verraise; 1 für Engelsflüstern).
+- *Dazu:* `BlueMageRotation.Raise` ist leer, solange Engelsflüstern nicht im Set liegt; dann hält auch nichts MP oder Spontaneität zurück. Die Phönixfeder wartet auf ein bereites Engelsflüstern, nicht auf ein abklingendes (300 s).
+- *Falsifikation:* (1) kein Defekt – mit Heiler-Mimikry oder einer Feder im Gepäck ging es, sonst nie; (2) Option falsch – eine Rotation ohne `Raise` fiele heraus; alle vier Heiler, Beschwörer und Rotmagier nennen sie in der Basisklasse, von der auch Churin und Beiruta erben; (3) nichts ändert sich – ohne Engelsflüstern im Set.
+- *Bilanz:* Besser: ein Toter steht auf, statt liegen zu bleiben. Schlechter: ein GCD Schaden je Wiederbelebung, im Fenster der Mondflöte der teuerste; Sicherheit geht vor.
+- *Prüfgrad:* Code, Spielblatt, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Der Blaumagier ist bislang nicht gespielt; ein ACT-Mitschnitt zeigte es an Aktion 18317 des Blaumagiers nach einem Tod in der Gruppe.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

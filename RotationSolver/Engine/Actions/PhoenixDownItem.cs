@@ -132,6 +132,7 @@ internal sealed class PhoenixDownItem : BaseItem
 	/// </summary>
 	protected override bool CanUseThis => Service.Config.UsePhoenixDown
 		&& (!Service.Config.UsePhoenixDownHealerLogic
-			|| (!DataCenter.AnyLivingRaiser(excludeSelf: false) && !DataCenter.PlayerRaisesByDuty(ready: true)))
+			|| (!DataCenter.AnyLivingRaiser(excludeSelf: false) && !DataCenter.PlayerRaisesByJob(ready: true)
+				&& !DataCenter.PlayerRaisesByDuty(ready: true)))
 		&& DataCenter.DeathTarget != null;
 }

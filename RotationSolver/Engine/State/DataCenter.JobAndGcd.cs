@@ -56,17 +56,7 @@ internal static partial class DataCenter
 			return true;
 		}
 
-		if ((Role == JobRole.Healer || Job is Job.SMN or Job.ACN) && PlayerSyncedLevel() >= RaiseLevel)
-		{
-			return true;
-		}
-
-		if (Job == Job.RDM && PlayerSyncedLevel() >= VerraiseLevel)
-		{
-			return true;
-		}
-
-		return PlayerRaisesByDuty(false);
+		return PlayerRaisesByJob(false) || PlayerRaisesByDuty(false);
 	}
 
 	private static Job _roleJob = Job.ADV;

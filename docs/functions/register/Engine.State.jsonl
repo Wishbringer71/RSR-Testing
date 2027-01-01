@@ -98,7 +98,7 @@
 {"k":"DataCenter.BossInFight","c":"c7dd71bb50fd","t":"508a63f2e593","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CalculatedActionAhead","c":"9ce25a15c748","t":"39dd01145f48","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CanCleanse","c":"0e6e36c81de3","t":"72bc0e4c16d4","w":"session-2026-12-31","s":"2026-12-31T19:15Z","v":[]}
-{"k":"DataCenter.CanRaise()","c":"3a195d2b5c45","x":"True when the player has any means to raise: a Phoenix Down allowed by its setting, a healer, Summoner, Arcanist or Red Mage at the raise level, or a raise from a phantom job or a Variant or Criterion dungeon. False in PvP. MP and cooldowns are not checked.","w":"session-1789","s":"2027-01-01T08:23Z","v":[]}
+{"k":"DataCenter.CanRaise()","c":"348845d8bae5","x":"True when the player has any means to raise: a Phoenix Down allowed by its setting, a healer, Summoner, Arcanist or Red Mage at the raise level, or a raise from a phantom job or a Variant or Criterion dungeon. False in PvP. MP and cooldowns are not checked.","w":"session-1825","s":"2027-01-01T10:30Z","v":[]}
 {"k":"DataCenter.CanStrike(IBattleChara, IBattleChara)","c":"d2b68308d3a9","t":"b53d0ac28e3a","w":"session-1719","s":"2027-01-01T00:51Z","v":[]}
 {"k":"DataCenter.CastAimedAt(IBattleChara)","c":"4c9e2565e4a6","t":"6e0f9be31271","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CastCannotBeLeft(IBattleChara, float)","c":"f1c1b674dfc6","t":"74cbcaa40f58","w":"session-1722","s":"2027-01-01T01:02Z","v":[]}
@@ -397,6 +397,7 @@
 {"k":"DataCenter.PlayerFateId","c":"e7fa39317954","x":"Returns the id of the FATE the player is in, 0 when there is none or his level is above its maximum, so that he would have to sync first.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.PlayerMaxLevel","c":"4407f38810e2","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.PlayerRaisesByDuty(bool)","c":"ff834c0782b6","t":"d05ea7cb0150","w":"session-1789","s":"2027-01-01T08:23Z","v":[]}
+{"k":"DataCenter.PlayerRaisesByJob(bool)","c":"70483e47b223","t":"efedb663a002","w":"session-1825","s":"2027-01-01T10:30Z","v":[]}
 {"k":"DataCenter.PlayerRotationType","c":"14d9b0b53ea8","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.PlayerSyncedLevel()","c":"ed8bc95fb57a","x":"Returns the level the player's actions are limited to: the synced level under level sync, otherwise his own, capped at the maximum level of his account.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.PressDeadline(float)","c":"1c618c1c9ebc","s":"2026-12-31T18:00Z"}

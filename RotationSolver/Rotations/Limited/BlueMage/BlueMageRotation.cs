@@ -70,7 +70,8 @@ public partial class BlueMageRotation
 	/// </summary>
 	public override MedicineType MedicineType => MedicineType.Intelligence;
 
-	private protected sealed override IBaseAction Raise => AngelWhisperPvE;
+	// Only while it is in the set: without it he raises nobody, and nothing is kept for a raise (A1825).
+	private protected sealed override IBaseAction? Raise => AngelWhisperPvE.Info.IsOnSlot ? AngelWhisperPvE : null;
 	private protected sealed override IBaseAction TankStance => MightyGuardPvE;
 
 	/// <summary>
