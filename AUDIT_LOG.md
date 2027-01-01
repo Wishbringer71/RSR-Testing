@@ -47326,6 +47326,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Geprüft, kein Defekt:* Paladin, Mönch, Maschinist, Ninja mit Raiju Ready (Gründe in Konzept 14); PvP Snake Scales und Chiten.
 - *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Die Spur nennt die Auswahl der Aktionen nicht.
 
+### A1859 · Tanks: Mit abgewählter Unterbrechung stoppte niemand ein unterbrechbares Wirken (01.01.2027)
+
+- *Anlass:* zweite Leserunde F1–F15, Befund A2; dieselbe Klasse wie A1858.
+- *Defekt:* Tiefschlag und Schildhieb überlassen ein unterbrechbares Wirken der Unterbrechung, sobald sie gelernt und bereit ist. Ob RSR sie drückt, fragte die Regel nicht.
+- *Wirkung im Kampf:* Wer Interject abwählt, sah das Wirken durchlaufen, obwohl Tiefschlag bereit stand und die Betäubung es gestoppt hätte.
+- *Behoben:* `InterjectTakes` fragt `Presses` (gelernt und eingeschaltet) und steht dafür in `CustomRotation`; die eigene Stufenabfrage entfällt.
+- *Optionen:* (0) lassen – der Spieler kann selbst drücken; RSR nimmt ihm aber die Betäubung. (A) Gewählt.
+- *SWOT:* Stärke – eine Regel für beide Betäubungen. Schwäche – keine ab Werk sichtbare Wirkung. Chance – weitere Betäubungen finden die Frage vor. Bedrohung – wer Interject abwählt, um selbst zu unterbrechen, bekommt jetzt Tiefschlag davor: Dafür steht „Interrupt enemy casts“ nicht, abwählen lässt sich Tiefschlag ebenso.
+- *Falsifikation:* (1) kein Defekt: am Code widerlegt. (2) Option falsch: bei eingeschalteter Unterbrechung antwortet die Regel wie zuvor. (3) nichts ändert sich: nur mit abgewählter Aktion, gewollt.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Die Spur nennt abgewählte Aktionen nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

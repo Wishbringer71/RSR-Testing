@@ -2486,7 +2486,7 @@ ihre 40 s fehlten dem nächsten Gegner.
 Der Tank betäubt mit Tiefschlag (`ModifyLowBlowPvE`) jedes Wirken eines Nicht-Bosses oder eines Bosses nach „Ausgeschlossen“, *Ausnahme*, das jemanden bedroht
 (`ObjectHelper.CastThreatensParty`: er kämpft, oder seine Fläche erreicht die Gruppe) und das
 Zwischenruf nicht nimmt: Es ist nicht unterbrechbar, „Interrupt enemy casts“ ist aus, oder Zwischenruf
-klingt ab oder ist auf dieser Stufe noch nicht gelernt (`DataCenter.InterjectTakes`). Die Stoppenswert-Prüfung der
+klingt ab, ist auf dieser Stufe noch nicht gelernt oder abgewählt – sonst stoppte ein unterbrechbares Wirken niemand (`InterjectTakes`, A1859). Die Stoppenswert-Prüfung der
 Nahkämpfer verlangt er im Stand nicht: Tiefschlag hat 25 s Abklingzeit und keinen anderen Nutzen (nur die Betäubung, 5 s, keine
 Potenz); der Stopp eines bedrohlichen Wirkens ist sein Zweck. Preis: Ein Wirken, das in den 25 s danach beginnt, findet
 ihn abklingend.

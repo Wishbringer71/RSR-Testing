@@ -169,7 +169,7 @@ public partial class PaladinRotation
 		setting.TargetType = TargetType.Interrupt;
 		// The enemies Low Blow takes (concept 08, "Entscheidung", A1838): it costs a GCD, and on one no stun holds, or whose
 		// cast ends first, it stops nothing.
-		setting.CanTarget = static o => o is IBattleChara b && b.CastActionId != 0 && !DataCenter.InterjectTakes(b)
+		setting.CanTarget = static o => o is IBattleChara b && b.CastActionId != 0 && !InterjectTakes(b)
 			&& b.CanStillBeStopped(ActionID.ShieldBashPvE) && StunWatch.TakesStun(b);
 	}
 

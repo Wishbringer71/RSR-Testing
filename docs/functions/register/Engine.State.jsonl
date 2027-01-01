@@ -183,8 +183,6 @@
 {"k":"DataCenter.InThisFight(DateTime)","c":"720e986b7a0d","s":"2027-01-01T04:42Z"}
 {"k":"DataCenter.InUnrestrictedParty","c":"0e8aa6df4d1f","t":"cf3eef521c6b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.InVariantDungeon","c":"fbec250be1fc","s":"2026-12-31T18:00Z"}
-{"k":"DataCenter.InterjectLevel","c":"05fb40e4872c","s":"2026-12-31T18:00Z"}
-{"k":"DataCenter.InterjectTakes(IBattleChara)","c":"d07286935218","t":"48c843a2a051","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsActivated()","c":"7cb28cbafef5","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.IsActivatedIPC()","c":"1891fdd54a84","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.IsAgriasCastingSpecialIndicator()","c":"5b7a81f52283","t":"79201040cb45","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

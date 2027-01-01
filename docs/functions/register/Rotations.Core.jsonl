@@ -242,6 +242,7 @@
 {"k":"CustomRotation.InCombatPause","c":"507f92e8af25","t":"d9675728df29","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.InRangeOfPet(float)","c":"e664adcc6a80","t":"3c81af9e7642","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.InSleepArea(IBattleChara, IBattleChara, float)","c":"fdfef76489b5","s":"2026-12-31T18:00Z"}
+{"k":"CustomRotation.InterjectTakes(IBattleChara)","c":"138a80c940db","t":"0df7131c53d6","w":"session-1859","s":"2027-01-01T15:03Z","v":[]}
 {"k":"CustomRotation.InterruptAbility(IAction, out IAction?)","c":"5ef77b7e3eff","t":"1e18615656f4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Invoke(out IAction?)","c":"4d57b054986f","x":"Decides what goes next. In a countdown the countdown action; then a Limit Break when alone, a healer's emergency heal before it; then the GCD, with fallback and pull preparation. An ability replaces the GCD while it still fits before it; once the weave window is closed only an emergency heal or the mitigation in the last gap before a hit; without a GCD any ability goes. Resets the defence and target flags; an exception is logged and gives nothing.","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
 {"k":"CustomRotation.InvokeServices()","c":"eb1c97da48bb","t":"ae8415e6eef5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
@@ -362,7 +363,7 @@
 {"k":"CustomRotation.ModifyHaelanPvP(ref ActionSetting)","c":"3e29845ba6e5","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.ModifyIsleSprintPvE(ref ActionSetting)","c":"185ccc537cd2","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.ModifyLegSweepPvE(ref ActionSetting)","c":"3240213547f8","t":"ca6994fcbf06","w":"session-1705","s":"2026-12-31T21:02Z","v":[]}
-{"k":"CustomRotation.ModifyLowBlowPvE(ref ActionSetting)","c":"ef20bf14ea2f","s":"2027-01-01T08:19Z"}
+{"k":"CustomRotation.ModifyLowBlowPvE(ref ActionSetting)","c":"d3c49f2cfc65","s":"2027-01-01T15:03Z"}
 {"k":"CustomRotation.ModifyLucidDreamingPvE(ref ActionSetting)","c":"90d78c94e6fc","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.ModifyPelotonPvE(ref ActionSetting)","c":"9a478df00fd8","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.ModifyPhantomDartPvP(ref ActionSetting)","c":"ff18aa2c021b","s":"2026-12-31T18:00Z"}

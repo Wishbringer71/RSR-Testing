@@ -167,6 +167,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **An action you switched off no longer holds back others, for every job:** a full gauge, a proc or a buff that only the switched-off action would use is ignored. Viper without
   Reawaken, or with the burst off, keeps using Vicewinder; Pictomancer without Comet in Black keeps Subtractive Palette; Ninja without Armor Crush ends the combo with Aeolian Edge; Dragoon without
   Disembowel uses its damage abilities. The same holds for Bard, Black Mage, Dancer, Dark Knight, Reaper, Red Mage, Samurai and Warrior.
+- **Tanks:** with Interject switched off, Low Blow and Shield Bash now stop an interruptible cast; before, nothing did.
 - **Phantom jobs under "Save Phantom Attacks for class specific damage bonus?":** Occult Dispel, Counterstance and Hasty Mirage deal no damage and no longer wait
   for your burst. A Ninja opens an invulnerable Guardian Knight at once.
 - **Phantom Oracle:** Invulnerability goes to a party member, before a tankbuster or when they are about to fall. Before, RSR kept it for you, which the game

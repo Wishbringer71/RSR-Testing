@@ -186,8 +186,6 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | ImperviousPastAimedTankbuster(IBattleChara) | Whether every tankbuster aimed at member lands while he stands under Hallowed Ground or Superbolide: each has a hit that is timed, a cast or a BossModReborn prediction, and the invulnerability lasts past it. | beschrieben |
 | InCone(Vector3, Vector3, float, float, in Spot) | A731: whether \<member\> stands in a cone from \<origin\> towards \<direction\> - within its reach and its angle, its hitbox in favour of the hit. | beschrieben |
 | InEffectTime | = Environment.TickCount64 \<= \_effectEndTick | abgeleitet |
-| InterjectLevel | = \_interjectLevel ??= LevelOf(ActionID.InterjectPvE) | abgeleitet |
-| InterjectTakes(IBattleChara) | Whether the tank's interrupt takes this cast: it can be interrupted ( ObjectHelper.CanInterrupt, which includes "Interrupt enemy casts"), and Interject is learned at the player's level and off cooldown. | 1× bestätigt |
 | InThisFight(DateTime) | = (DateTime.UtcNow - at).TotalSeconds \<= CombatTimeRaw | abgeleitet |
 | InUnrestrictedParty | Whether the running content was entered as an unrestricted party: the duty finder's last popped entry is this content and was popped so. | 1× bestätigt |
 | InVariantDungeon | = TheMerchantsTaleAdvanced \|\| TheMerchantsTale \|\| AloaloIsland \|\| MountRokkon \|\| SildihnSubterrane | abgeleitet |
