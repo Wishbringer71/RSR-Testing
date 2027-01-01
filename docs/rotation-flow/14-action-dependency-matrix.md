@@ -161,8 +161,8 @@ markiert.
 
 ### Wo Angriff die Abwehr beendet: die Kanäle
 
-Vier Schutzaktionen sind Kanäle — „Effect ends upon using another action or moving". Jede weitere Aktion beendet sie,
-auch ein Angriff. Chelonian Gate (Blaumagier) hält RSR nach der allgemeinen Regel (Konzept 03,
+Vier Schutzaktionen sind Kanäle — „Effect ends upon using another action or moving (including facing a different direction)". Jede weitere
+Aktion beendet sie, auch ein Angriff, ebenso jeder Schritt und jede Drehung. Chelonian Gate (Blaumagier) hält RSR nach der allgemeinen Regel (Konzept 03,
 „Kanäle halten, solange sie nützen“); die übrigen drei stehen in der Tabelle. RSR wirkt nach jeder Aktion sofort die
 nächste; ohne Sperre beendet es seinen eigenen Kanal also mit dem nächsten GCD oder der nächsten Fähigkeit.
 

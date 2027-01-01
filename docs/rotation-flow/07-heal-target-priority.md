@@ -1289,7 +1289,8 @@ Fähigkeitenpfads gelten weiter: nichts während eines Zaubers, unter `NoCasting
 Mudra und solange die Rotation ihre Fähigkeiten hält (`HoldAutomaticAbilities`, beim Ninja vom gesendeten Mudra bis zum
 Ninjutsu, Konzept 03, „Rotation wartet, Rotation hält“), unter Shackled Abilities (Status 4565, deutsch „Lichtkette der Warnung: Kampf“) oder solange eine Kanalisierung gehalten wird (Passage of Arms,
 Collective Unconscious, Phantom Flurry nach seinen Einstellungen). Ein Befehl („next action“) und ein Gegenstand werden
-nicht vorgezogen. Andere Fähigkeiten – Angriff, Unterbrechung, Abwehr – bleiben hinter den Sperren. Jede so vorgezogene
+nicht vorgezogen. Andere Fähigkeiten – Angriff, Unterbrechung, Abwehr – bleiben hinter den Sperren, außer der Minderung im
+letzten Einschub vor einem angekündigten Treffer (Konzept 03, „Weben, Animationssperre und Latenz“, *Webregel*). Jede so vorgezogene
 Heilung schreibt eine Zeile ins `DefenseTrace.log`; steht ein Mitglied in Klasse 1 und geht keine Heilfähigkeit für es,
 einmal je Mitglied und GCD eine Zeile mit diesem Befund.
 

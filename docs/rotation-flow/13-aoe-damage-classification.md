@@ -931,8 +931,9 @@ der Balken noch einen bis zwei GCDs läuft. Ein Cast bis zu einem GCD Gesamtzeit
 GCDs Gesamtzeit antwortet deshalb vom Wirkbeginn an einen GCD lang, solange ein Druck noch vor dem Einschlag ankommt
 (`DataCenter.PressReachesBeforeSnapshot`). Was danach geschieht, entscheidet dieselbe Größenregel wie bei jedem anderen Cast:
 unbewertet mindern, klein auslassen.
-- *Warum ein GCD:* In einem GCD liegt ein Einschiebeplatz, außer hinter einem Zauber, dessen Wirkzeit den GCD füllt. Mehr braucht die Minderung nicht, und ein längeres
-  Fenster nähme sie einem Cast, dem sie schon einmal angeboten war.
+- *Warum ein GCD:* In einem GCD liegt ein Einschiebeplatz, außer hinter einem Zauber, dessen Wirkzeit den GCD füllt; dort schiebt die Minderung den nächsten GCD einmal
+  auf (Konzept 03, „Weben, Animationssperre und Latenz“, *Webregel*). Mehr braucht sie nicht, und ein längeres Fenster nähme sie einem Cast, dem sie schon
+  einmal angeboten war.
 - *Gemessen* (27 Mitschnitte bis 22.12.2026, 1.217 Landungen gelisteter Casts auf mindestens zwei Mitglieder): 64 Landungen
   von 13 Aktionen kamen aus einem Cast bis 2,5 s, 43 von 17 Aktionen aus einem bis 3,2 s. Je 25 davon nahmen mindestens 25 %
   oder ließen ein Mitglied unter 65 %, darunter Tödliche Wiedergeburt (1,7 s, 68 bis 137 % der Gesundheit), Welt des Nichts

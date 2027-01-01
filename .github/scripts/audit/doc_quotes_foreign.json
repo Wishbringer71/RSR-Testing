@@ -419,5 +419,8 @@
   "Snapshots all active buffs": "Blue Academy, FAQ, Mortal Flame (0f5aaf1)",
   "for high damage": "consolegameswiki, The Tower at Paradigm's Breach, read 31.12.2026",
   "Target is not in range.": "LogMessage 565 and 566, xivapi v2, 31.12.2026",
-  "Target not in line of sight.": "LogMessage 562, xivapi v2, 31.12.2026"
+  "Target not in line of sight.": "LogMessage 562, xivapi v2, 31.12.2026",
+  "Cast while there's time to reach safety": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), Einstellungen der KI (Konzept 03)",
+  "Casting while moving": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), Einstellungen der KI (Konzept 03)",
+  "Leave it to the rotation": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), Einstellungen der KI (Konzept 03)"
 }

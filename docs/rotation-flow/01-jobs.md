@@ -1562,7 +1562,7 @@ der kritischen Klasse (Konzept 03, „Bewegungssperre beim Wirken und die KI von
 `DNC_Reborn` eigens, weil `ImprovisationPvE` den gewechselten Knopf sperrt (Konzept 14, „Antwort“).
 - *Ausgeschlossen: Stapel vor einem angekündigten Treffer aufbauen (A320).* Die Barriere wächst je Stapel um einen
   Prozentpunkt der maximalen LP, der vierte um zwei (6, 7, 8, 10 %); ein Stapel kostet drei Sekunden ohne jede Aktion
-  und ohne Bewegung („Effect ends upon using another action or moving", `ActionId.resx`). Ob der Zuwachs einen Tod
+  und ohne Schritt oder Drehung („Effect ends upon using another action or moving (including facing a different direction)", `ActionId.resx`). Ob der Zuwachs einen Tod
   verhindert, ist nur rechenbar, wo die Größe des Treffers bekannt ist – beim laufenden, gemessenen Wirken
   (`AnnouncedAreaShare`). Dort bleiben bis zum Snapshot drei bis fünf Sekunden, also höchstens ein Stapel: ein
   Prozentpunkt mehr, gegen drei Sekunden ohne Aktion, und nur, wenn Improvisation gerade läuft – RSR beginnt sie für die

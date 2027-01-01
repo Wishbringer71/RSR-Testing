@@ -45869,6 +45869,26 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
   den Spieler, wie vorhergesagt. Einmal (20.12., 12:54) griff er danach die Kröte an; ob er den Spieler vorher hielt, ist nicht eindeutig. Offen für die übrigen vier.
 - *Prüfgrad:* Code gelesen, Blätter, aufgezeichnete Läufe, Dokumentprüfungen; kein Plugin-Code geändert. Die Codepunkte stehen im TODO („Im Konzept entschieden, im Code zu bauen“). Kein zweiter Prüfer.
 
+### A1715 · Konzept 03 (Weben, Ausweg, Sprünge, Bewegungssperre, Blicke, Zwangsmarsch, Kampfverlauf) in sich geprüft; Halteregel vor einer Pause am Schätzfehler nachgerechnet; Widerruf C312 (01.01.2027)
+
+- *Umfang:* Konzept 03 von „Weben, Animationssperre und Latenz“ bis zum Ende (Stand A1713): drei Teile über lesende Hilfsagenten (18, 22 und 13 Befunde, jeder am Artefakt geprüft), Teil F selbst gelesen.
+  Damit ist jede Einheit der 27 Konzepte in sich gelesen. Dazu Konzept 01, 07, 13 und 14 an den Stellen, die dieselbe Tatsache nennen.
+- *Defekt, Verstärker vor einer Pause (K1):* Die Rechnung und ihr Modell nahmen den Fall des Ziels als bekannt an. Gemessen an 175 Gegnern mit mindestens 90 s Kampf in 35 Gebieten nennt `GetCorrectedTTK` im Median 0,86 bis
+  0,95 der wirklichen Restzeit, innerhalb von 30 % nur in 48 bis 51 % der Werte. Mit diesem Fehler verliert die gebaute Regel je Pause 1,91 s eigenen Schaden (allein) und 0,60 s (Gruppe), nie zu halten 1,01 und 0,24 s. Gemittelt über die Hälfte bis zum
+  Anderthalbfachen der Schätzung (17 Stützstellen) 0,86 und 0,20 s. Dasselbe gilt außer Reichweite, für den Tanz und für den unbekannten Fall (dort hielt allein jede Pause: 6,27 s Verlust gegen 0,82 s).
+- *Randeffekt im Modell:* Die Tabelle „Anteil der Lagen, in denen Halten gewinnt“ beruhte auf Restzeiten, die Vielfache der Abklingzeit waren. Mit gleichverteilter Restzeit halbieren sich die Anteile bei einem späteren Fenster in der Gruppe (35 und 8 statt 59 und 17 %).
+- *Ladungen am Kampfende (K2):* Die eigene Bilanz (behalten 870 Potenz, freigeben 501) gilt auch am Boss mitten im Dungeon; eine Flächenaktion behält dort ihre Ladung.
+- *Bewegungssperre:* Die Freigabe erst bei einem Treffer vor dem Zauberende hielt den Spieler bis 7,5 s in einem Kreis, der 0,3 s nach dem Zauber landet. Bei ungemessenem Gruppentreffer geht der Paladin jetzt aus der Fläche, weil die 15 %
+  nur in einer schmalen Spanne retten. Waffengang im Gehen nur für einen Treffer binnen der 5 s von Arms Up. Auch Drehen beendet jeden Kanal. Der Spielraum kommt ab BossModReborn 7.5.8.40 in jeder Einstellung (`AI.NaviLeeway`) und enthält gut 1 s Reserve.
+- *Tödlicher Zähler:* Mit eingeschalteter eigener KI und festem Platz ging niemand zur Heilung; die befristeten Werte gelten dann auch. Zähler mit anderem Wortlaut (14 Zeilen) sind mit Grund ausgenommen.
+- *Zwangsmarsch und Blicke:* Das Halten verschiebt auch Zermürben, Stumpfsinn, Zerlegen, Herausforderung, Unterbrechung und Bodenheilungen; sie bekommen das kürzere Fenster. Beim Kopfmarker ist die Kegelgrenze unbelegt (bis 76°), der Abstand
+  steigt. Zwei Augen sperren den Taurus auf 22 % der Brettfläche, nicht „auf 1° genau“.
+- *Orbonne und Lakshmi:* Ein Tödlicher Hieb allein tötet, wer unter zwei Dritteln steht; die Hand der Schönheit trifft die Heiler, nicht den Tank; der Speer der Gnade fehlte.
+- *Weben:* Der Regler geht in großen Schritten bis zur ersten Ablehnung (Modell: 1,90 statt 1,77 Fähigkeiten je GCD bei zurückhaltendem Server, bei ablehnendem gleich 1,49); Minderung im letzten Einschub vor einem Treffer schiebt den GCD einmal.
+  Die Modellzahlen des Konzepts passten nicht zur Ausgabe des Modells, und die Aussage, zwischen zwei Heilzauber passten in der Not immer Minderung und Heilfähigkeit, war falsch.
+- *Ausweg, Sprünge, Kampfbeginn:* Reihenfolge nach Potenz je Wiederholzeit; Regress und Between the Lines mit Bodenprüfung; ein Kampf, der vor dem Laden begann, zählt ab dem ersten Blick auf den Gegner.
+- *Prüfgrad:* Quelltext von BossModReborn 7.5.8.40, Blätter (xivapi v2), consolegameswiki, Rechnung und Messung an den Mitschnitten, Dokumentprüfungen; kein Plugin-Code geändert. Die Codepunkte stehen im TODO („Im Konzept entschieden, im Code zu bauen“). Kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -46335,3 +46355,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C309 | Quelling Wave entfernt Needles Out 5145, weil es ein positiver Zustand ist (A588, Konzept 03) | Widerrufen in A1679: Die Spalte des Statusblatts, die bannbare Vorteile nennt, steht dort auf nein, und BossModReborns Modul zum selben Kampf führt nur Blaze Spikes als zu bannen |
 | C310 | Gegen Göttliche Zerstörung setzt RSR bei Verbindung mit Agrias den Himmlischen Schild (A1486) | Widerrufen in A1690: Die Verbindungslinie wurde nie erkannt, der Schild ging gegen dieses Wirken nie |
 | C311 | In den Mitschnitten kommt Sticky Tongue nicht vor (A1220) | Widerrufen in A1714: Gesucht war nur der 09. bis 16.12.2026; vom 05. bis 20.12. fiel Spitze Zunge (AFC4) achtmal |
+| C312 | Die Halteregel vor einer Pause verliert mit der Rechnung bis zum Fall des Ziels 0,066 s je Pause gegen die bessere Wahl (A1466, A1468, A1470, A1477) | Widerrufen in A1715: Das gilt nur bei bekanntem Fall. Mit dem gemessenen Fehler der Schätzung sind es 1,91 s allein und 0,60 s in der Gruppe, mehr als ganz ohne Halten |

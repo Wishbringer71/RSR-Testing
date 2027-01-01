@@ -90,10 +90,27 @@ Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz
   Gegner tiefgekühlt sind. Konzept 01.
 - *Beastmaster:* mit lebendem Heiler ein sicherer Begleiter vor einem Boss statt zwei; zweites Anfreunden auch nach dem Einbruch seit der Markierung; Scheidender Schlag im Endkampf wie
   Schlussstich. Konzept 01.
+- *Weben:* Minderung im letzten Einschub vor einem angekündigten Treffer schiebt den GCD einmal (`AbilityWindowFor`, `IsEmergencyHealAhead`); große Schritte des Reglers bis zur
+  ersten Ablehnung im Gebiet (`AnimationLockTweak.Timing.cs`, samt `action_timing_model.py`). Konzept 03, „Weben, Animationssperre und Latenz“.
+- *Kampfbeginn:* der des Gegners zählt, nicht erst der eigene Kampfstatus; unbekannt, wenn er beim ersten Anblick schon kämpfte (`ActionUpdater.UpdateCombatTime`). Konzept 03.
+- *Ausweg aus dem Leerlauf:* Potenz je Wiederholzeit; unter Perfect Balance nur Waffenfertigkeiten mit Form; prüfen, ob sich der Schnitter und der Weißmagier selbst sperrten. Konzept 03.
+- *Sprünge:* Regress und Between the Lines mit Bodenprüfung; ohne BossModReborn hält eine wirkende Fläche am Landepunkt den Sprung; Loom nach der eigenen Laufgeschwindigkeit, Forked Raiju
+  ohne Mindestweite; nach Hell's Ingress am Ziel Slice vor Harpe. Konzept 03.
 - *Crucible, Kader:* Kern nur aus den Rollen, fehlende Schwächen als Verlängerung in die Verluste gerechnet, je Größe das Team mit den meisten LP (`ChooseTeam`, `RiskSize`, `ScoreTeam`); ein mit kleinem
   Kader verlorener Lauf sperrt jede Wiedergabe (`RunChance`), Safe win und Level nach dem Höchstrang keine Größe bis zu einem verlorenen Lauf (`MeasuredSize`); das Team einer Gattung zurückbauen; unbekannter
   Rang über dem Sync ist kein Nachzügler. Konzept 21.
 - *Crucible, Schatz und Laden:* Mehrheilung eines Stücks höchstens bis zum Bedarf (`OfferScale`). Konzept 21.
+- *Bewegungssperre:* Freigabe bei jedem erkannten ausweichbaren Treffer auf dem Ort, auch nach dem Zauberende; Zustand bis einen GCD danach; ein Treffer auf alle beendet die Freigabe
+  eines Markers nicht, der eines anderen Mitglieds gilt bis zu dessen Treffer; außerhalb der Arena freigeben. Kanal: BossMods Spielraum (`AI.NaviLeeway`), Blick im Zweck, Waffengang im
+  Gehen nur für einen Treffer binnen 5 s, bei ungemessenem Treffer geht der Paladin, ein Ersatz zählt nur, wenn er rettet. Einstellungstext auf erkannte Gefahr samt Löse-Taste (sechs Sprachen).
+  Konzept 03.
+- *Tödlicher Zähler:* die befristeten Werte auch setzen, wenn deine eigene KI läuft. Konzept 03.
+- *Verstärker vor einer Pause:* beide Wahlen über die Hälfte bis zum Anderthalbfachen der geschätzten Restzeit mitteln, ohne Schätzung über 1 bis 10 Minuten (`DowntimeHold.HoldWins`, samt
+  `burst_downtime_model.py` mit dem gemessenen Schätzfehler). Der eine Wert verliert heute mehr als gar kein Halten. Konzept 03, „K1, erster Schritt – Grundlagen“.
+- *Ladungen am Boss:* mitten im Dungeon behält eine Aktion auf mehrere Ziele ihre Ladung (`FightEndsBeforeKeptChargesGo`). Konzept 03, „K2 – Kampfende: Grundlagen“.
+- *Zwangsmarsch und Blicke:* Schutz am Gegner, Bodenheilung, Herausforderung und Unterbrechung nur im kürzeren Fenster halten, vorher setzen; beim Kopfmarker mindestens 76° Abstand; „widerlegt“
+  über den Neustart. Konzept 03.
+- *Himmlischer Schild und Vril:* eigene Minderung vor dem Schild, wenn nur ein Ritter vorn steht; Vril unter Chanchala für die Hand der Schönheit (Heiler) und den Speer der Gnade. Konzept 03.
 - *Spurzeile „pull: RSR opened“:* nennt den Modus (Henched) und einen Namensvorrang über IPC. Konzept 03.
 - *Heilmodell:* die Lagen auf die gemessene Häufigkeit unangekündigter Treffer stellen (`heal_policy_model.py`). Konzept 18.
 
