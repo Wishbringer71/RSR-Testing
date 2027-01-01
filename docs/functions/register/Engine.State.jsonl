@@ -321,7 +321,7 @@
 {"k":"DataCenter.LastComboAction","c":"94a9794cd172","x":"Returns the action the game's combo stands on; None when the combo has run out or that action is neither a weaponskill nor a spell.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.LastLandingMissedPlayer(IBattleChara)","c":"f2f9fb41b76b","t":"b0f629a5531e","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DataCenter.LastResortDeficit(IBattleChara, float, out float, float)","c":"7b567d218ec4","t":"2c750a94974f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.LastResortDeficitNow(IBattleChara, float, out float, float, out float)","c":"ee04d375fafb","t":"774b041ad354","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
+{"k":"DataCenter.LastResortDeficitNow(IBattleChara, float, out float, float, out float)","c":"40a753f719b2","t":"774b041ad354","w":"session-1778","s":"2027-01-01T07:45Z","v":[]}
 {"k":"DataCenter.LastResortRelied","c":"48b7c7148f12","t":"d491333d8425","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.LastResortUnlisted","c":"d71aa7f4d5be","t":"171895477ebd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.LastTankbusterCastLandsWithin(ulong, bool)","c":"20b40293003c","t":"8b2a72d416d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -448,7 +448,7 @@
 {"k":"DataCenter.TakeHostileListAsk()","c":"937662ba286d","t":"a96c8dbc531e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.TankbusterMarkerKey(string)","c":"139c6103a5b0","t":"904295d868d4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.TankbusterOpensDefence","c":"8cebfa45c05d","t":"2f538614a81c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"DataCenter.TankbusterReserve(IBattleChara)","c":"4eecef4d6cb0","t":"09da0d69a554","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.TankbusterReserve(IBattleChara)","c":"4eac1ed05e39","t":"54bfd5a86f74","w":"session-1778","s":"2027-01-01T07:44Z","v":[]}
 {"k":"DataCenter.TargetFreelyEnabled","c":"7370de1570fa","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.TargetingType","c":"4fafc9fc0fd8","x":"Returns how the target is chosen now: a set override first, then lowest HP for a Beastmaster or Blue Mage without a tank or healer, else the chosen entry of the player's list. An empty list is filled with defaults and saved.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.TerritoryID","c":"9387a588de25","s":"2026-12-31T18:00Z"}

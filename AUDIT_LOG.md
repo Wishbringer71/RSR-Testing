@@ -46536,6 +46536,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Gegenargument:* Eine Benediktion brächte ihm wirklich 2 %. Für sie allein ist das Urteil zu streng; 2 % retten niemanden, und ihre 180 s fehlen danach.
 - *Prüfgrad:* Messung an Mitschnitten, gelesen, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1778 · Der letzte Ausweg spart nur mit einem Wert, den die laufende Spielversion bestätigt hat (01.01.2027)
+
+- *Anlass:* Codefrage zu Konzept 13 (Hilfsagent, am Code nachgeprüft). Das Konzept nannte den letzten Ausweg schützend und folgerte, ein kleiner übernommener Wert sei nie weniger schützend als keiner.
+- *Wirkung im Kampf:* Für ihn stimmt das nicht: Ohne Wert ist die Vollheilung frei, mit einem kleinen bleibt sie aus. Verstärkt ein Patch den Treffer, blieb einem tief stehenden Mitglied beim ersten Cast Benediktion aus. `IsUnderestimated` lernt das erst nach diesem Treffer.
+- *Regel:* Unbestätigt zählt wie ungemessen, je Art des Treffers (Fläche, Tankbuster, gezielter Treffer) und beim Raidwide aus BossModReborn. Dieselbe Klasse in `TankbusterReserve`: Ein kleiner unbestätigter Wert stellte das gefährdete Ziel hinten an; er zählt jetzt mindestens als ganze Gesundheit.
+- *Preis:* je Aktion und Spielversion bis zur ersten sauberen Landung eine Benediktion, die nicht nötig gewesen wäre, und nur, wenn ein Mitglied tief steht.
+- *Prüfmittel:* `check_learned_readers.py` führt den letzten Ausweg, `TankbusterReserve` und vier bislang nicht gehaltene sparende Leser (`TakesTankbusterCovered`, `AimedHitsOnSeveral`, `TryMeasuredHitOn`, `DamageLeft`). Am Stand davor meldet es vier Befunde; der Selbsttest deckt einen Leser, dem eine von drei Fragen fehlt.
+- *Falsifikation:* (1) kein Defekt, weil der Verlauf unter die Linie fällt – der große Einzeltreffer kündigt sich im Verlauf nicht an; (2) Option falsch, weil Benediktion dem nächsten Tankbuster fehlt – einmal je Aktion und Version; (3) nichts ändert sich – im laufenden Patch nach dem ersten Besuch.
+- *Prüfgrad:* Prüfskript, Compile, gelesen; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

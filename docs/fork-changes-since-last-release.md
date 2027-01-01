@@ -39,6 +39,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   invulnerability, and Intervention, Cover and The Blackest Night go by his real HP.
 - **A tank in the last seconds of his invulnerability, or under Walking Dead,** gets heals with a cast time again while enemies strike him. Before, each
   hit on its way counted him as falling, and Benediction went instead.
+- **After a game patch,** Benediction and its like no longer wait because of a hit measured in the version before. Until RSR has measured the hit once in
+  the new version, it counts as unknown, and a member standing low gets the full heal.
 - **Two protections on one member: the longer one counts.** A tank under Hallowed Ground with a shorter protection beside it no longer draws
   heals and cooldowns. Living Dead is left out of that count while no healing is held back for it.
 - **Summoner and Red Mage: Swiftcast stays for a waiting raise** even with a damage option for Swiftcast on. The option decides again once

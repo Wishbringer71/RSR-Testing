@@ -415,7 +415,17 @@ internal static partial class DataCenter
 				: (share = member.IsJobCategory(JobRole.Tank)
 					? TankbusterTable.PredictedShare(id, member, h, landsIn)
 					: TankbusterTable.PredictedAimedShare(id, member, h, landsIn)) > 0f;
-			if (!measured || LastResortHeal.IsUnderestimated(id))
+			// A figure of an earlier game version may be smaller than the hit is now, and every small one would keep the heal
+			// back: unconfirmed it counts as unmeasured (concept 13, "Stufe 2: Regel 4 für Fläche und Tankbuster", A1778).
+			var confirmed = listed ? OtherConfiguration.AreaShareConfirmed(id)
+				: member.IsJobCategory(JobRole.Tank) ? OtherConfiguration.TankbusterConfirmed(id)
+				: OtherConfiguration.AimedHitConfirmed(id);
+			if (measured && !confirmed)
+			{
+				NoteUnconfirmedReading("the last resort goes as for an unmeasured hit", id, share);
+			}
+
+			if (!measured || !confirmed || LastResortHeal.IsUnderestimated(id))
 			{
 				castLandsIn = landsIn;
 				deficit = 1f;
@@ -441,7 +451,7 @@ internal static partial class DataCenter
 			{
 				// BossModReborn names no size; the cast announced now is the only figure there is (AnnouncedAreaShare).
 				var share = AnnouncedAreaShare;
-				if (share <= 0f || LastResortHeal.IsUnderestimated(announced))
+				if (share <= 0f || !OtherConfiguration.AreaShareConfirmed(announced) || LastResortHeal.IsUnderestimated(announced))
 				{
 					castLandsIn = -1f;
 					deficit = 1f;

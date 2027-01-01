@@ -447,7 +447,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | TakeHostileListAsk() | Whether a service asked since the last call. Main update. | 1× bestätigt |
 | TankbusterMarkerKey(string) | The entry of a marker in OtherConfiguration.TankbusterMarkerWithoutHit and OtherConfiguration.TankbusterMarkerHits: the area, the path and the boss of the moment (A1388: in 24 of 64 pairs of area and path, one marker came before different … | 1× bestätigt |
 | TankbusterOpensDefence | A tankbuster, or the player, opens the single-target defence this frame: his command, a listed tankbuster cast at him, BossModReborn's imminent one, or for a tank a known tankbuster aimed at either tank. | **verlässlich** |
-| TankbusterReserve(IBattleChara) | How often over member has what the tankbuster aimed at him takes: his HP and the barrier that stands at the hit, over the measured hit under his mitigation and the attacker's, as in the tankbuster plan. | 1× bestätigt |
+| TankbusterReserve(IBattleChara) | How often over member has what the tankbuster aimed at him takes: his HP and the barrier that stands at the hit, over the measured hit under his mitigation and the attacker's, as in the tankbuster plan. | beschrieben |
 | TargetFreelyEnabled | = ActiveIpcOverrides?.TargetFreely ?? (Service.Config.TargetFreely \|\| TargetFreelyOverride) | abgeleitet |
 | TargetingType | Returns how the target is chosen now: a set override first, then lowest HP for a Beastmaster or Blue Mage without a tank or healer, else the chosen entry of the player's list. An empty list is filled with defaults and saved. | beschrieben |
 | TerritoryID | = (ushort)Svc.ClientState.TerritoryType | abgeleitet |

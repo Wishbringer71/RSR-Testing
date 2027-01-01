@@ -459,7 +459,8 @@ internal static partial class DataCenter
 	/// <summary>
 	/// How often over <paramref name="member"/> has what the tankbuster aimed at him takes: his HP and the barrier that
 	/// stands at the hit, over the measured hit under his mitigation and the attacker's, as in the tankbuster plan. Below one
-	/// it kills him. A hit the table has not measured counts as his whole maximum HP, the same for everyone. Of several
+	/// it kills him. A hit the table has not measured counts as his whole maximum HP, the same for everyone, and so does a smaller
+	/// figure the running game version has not confirmed (A1778). Of several
 	/// members aimed at, the help goes to the lowest (concept 09, "Hilfe für das Ziel eines Tankbusters", A1314).
 	/// </summary>
 	internal static float TankbusterReserve(IBattleChara member)
@@ -472,9 +473,10 @@ internal static partial class DataCenter
 		_ = TryGetAimedTankbuster(member, out var actionId, out var attacker, out var remaining);
 		var horizon = remaining + DefaultGCDTotal + TankbusterTable.SeriesSpan(actionId);
 		var share = TankbusterTable.PredictedShare(actionId, member, attacker, horizon);
-		if (share <= 0f)
+		if (share <= 0f || !OtherConfiguration.TankbusterConfirmed(actionId))
 		{
-			share = TankbusterTable.MitigationFactor(actionId, member, attacker, horizon) / (1f + TankbusterTable.MaxHpRaise(member, horizon));
+			share = Math.Max(share,
+				TankbusterTable.MitigationFactor(actionId, member, attacker, horizon) / (1f + TankbusterTable.MaxHpRaise(member, horizon)));
 		}
 
 		var maxHp = (float)member.MaxHp;

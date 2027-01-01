@@ -2809,12 +2809,19 @@ Nicht-Tanks: A540):
 | angekündigter Anteil: Vorausheilung, Halt für den Treffer, wen er tötet (`AnnouncedAreaShare`) | schützt | gilt |
 | Tankbuster-Plan: Bündel, Unverwundbarkeit, „alles" (`TankbusterTable.PredictedShare`) | schützt | gilt |
 | Tankwechsel (`TankSwapWatch`), bekannter Tankbuster (`IsLearned`), Seriendauern | schützt | gilt |
+| letzter Ausweg (`DataCenter.LastResortDeficitNow`, A1778): Benediktion und ihre Gegenstücke bleiben aus, wo der gemessene Treffer das Mitglied über der Linie lässt | spart | wie ungemessen: die Vollheilung ist frei |
+| gezielte Hilfe: wem von mehreren Zielen zuerst (`DataCenter.TankbusterReserve`, A1778) | spart bei dem, der nach hinten rückt | zählt mindestens wie ungemessen, als ganze Gesundheit |
+| gedeckter Treffer, mehrere gezielte Treffer (`TankbusterHelp.TakesTankbusterCovered`, `AimedHitsOnSeveral`), Treffer nach Schadensart (`DataCenter.TryMeasuredHitOn`) und Rest einer Serie (`HitSeries.DamageLeft`) | spart | wie ungemessen |
 | Abwehr gegen einen gezielten Treffer auf einen Nicht-Tank (`TankbusterHelp.AimedHitCallsForDefence`, A540) | spart, wo der Wert klein ist | lohnend: die Abwehr öffnet |
 | Gefahr eines Gegners für die Zielwahl allein (`DataCenter.LearnedAreaShare`, `EnemyDanger`, A541) | ordnet: ein höherer Wert stellt den Wirker vor andere Gegner | gilt; Preis nach einem abschwächenden Patch: ein gefährlicherer Gegner fällt später, bis die Revision den Wert senkt |
 | Anzeige im Listenfenster (`MainWindow_Learned`, Stufe 5) | zeigt nur | als übernommen benannt |
 
-Ein schützender Leser ist mit einem kleinen übernommenen Wert nie weniger schützend als ohne Wert: Er reagiert erst ab
-einer Größe, und ohne Wert reagiert er gar nicht. Deshalb genügt es, die sparenden Leser auf „bestätigt" zu stellen.
+Ob ein Leser schützt oder spart, entscheidet, was er ohne Wert tut. Reagiert er ohne Wert gar nicht, ist er mit einem
+kleinen übernommenen Wert nie weniger schützend als ohne ihn und darf ihn lesen. Reagiert er ohne Wert voll, wie der letzte
+Ausweg, spart ihm jeder kleine Wert Schutz, auch wenn seine Aufgabe die Rettung ist; er fragt „bestätigt“. Nach einem Patch,
+der den Treffer verstärkt, bliebe sonst einem tief stehenden Mitglied beim ersten Cast die Vollheilung aus, die es bei einem
+ungemessenen Treffer bekäme. Preis: Steht ein Mitglied tief, geht Benediktion bis zur ersten sauberen Landung je Aktion und
+Spielversion auch vor einem Treffer hinaus, den es überlebt hätte.
 
 **Messmittel.** Lässt ein sparender Leser einen Wert aus, weil er unbestätigt ist, schreibt er eine Zeile ins
 `DefenseTrace.log`, einmal je Cast: Aktion, übernommener Wert, „not confirmed in this game version". Die Kopfzeile zählt
