@@ -420,10 +420,10 @@ internal static partial class TankbusterMarkerWatch
 		return false;
 	}
 
-	/// <summary>Returns the object ids of all enemies in the hostile list at this moment.</summary>
+	/// <summary>The object ids of all living enemies at this moment, those RSR may not attack included: each may be the one that strikes (A1870).</summary>
 	private static ulong[] EnemiesNow()
 	{
-		var enemies = DataCenter.AllHostileTargets;
+		var enemies = DataCenter.LivingEnemies;
 		var ids = new ulong[enemies.Count];
 		for (var i = 0; i < ids.Length; i++)
 		{

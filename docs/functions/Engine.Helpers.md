@@ -1033,8 +1033,8 @@ Concept 03, "Sonderaktionen und Ausnahmen einzelner Kämpfe" (A1486): when the p
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | EmbraceAhead() | Whether Alluring Embrace is still to come in this fight: announced since it began, and no Vril taken since. | 1× bestätigt |
-| HeavenlyShieldTakesAHit() | Whether Heavenly Shield pressed now takes a hit: one of the three casts it blocks lands within a GCD, reaches the player and its caster stands in front of him. Not in front, the shield would cost the GCD and protect nothing. | 1× bestätigt |
-| HoldsHeavenlyShield() | Whether the shield is up, or just pressed, for a hit that has not landed: every action breaks it. | 1× bestätigt |
+| HeavenlyShieldTakesAHit() | Whether Heavenly Shield pressed now takes a hit: one of the three casts it blocks lands within a GCD, reaches the player and its caster stands in front of him. Not in front, the shield would cost the GCD and protect nothing. | beschrieben |
+| HoldsHeavenlyShield() | Whether the shield is up, or just pressed, for a hit that has not landed: every action breaks it. | beschrieben |
 | IsPendingShieldHit(IBattleChara?, IBattleChara) | Divine Ruination hits along the line to each tethered player; the two others hit whoever stands in their circle. | 1× bestätigt |
 | JustPressedShield() | True while Heavenly Shield was the last action and its recast has not run out since. | beschrieben |
 | ObserveLanding(in ActionEffectSet) | Notes that Alluring Embrace is announced when Jagadishwari lands in Lakshmi's duties, as neither has a cast; EmbraceAhead reads it. Alluring Embrace kills everyone without Vril. Every other packet is ignored. | beschrieben |
@@ -2492,7 +2492,7 @@ Learns which tankbuster markers are not tankbusters (concept 09, "Tankbuster-Mar
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AllStillStand(ulong\[\]) | True when every one of these enemies still exists, lives and can be targeted; true for an empty list. | beschrieben |
-| EnemiesNow() | Returns the object ids of all enemies in the hostile list at this moment. | beschrieben |
+| EnemiesNow() | The object ids of all living enemies at this moment, those RSR may not attack included: each may be the one that strikes (A1870). | beschrieben |
 | HasLanded(VfxNewData) | True when the hit announced by this marker has arrived; false when it has not or the marker is not watched. | beschrieben |
 | InQueue(IEnumerable\<VfxNewData\>, Watch) | True when the watch's marker is still in the queue of effects given. | beschrieben |
 | IsOf(Watch, VfxNewData) | = watch.Target == vfx.ObjectId && watch.Seen == vfx.Time && string.Equals(watch.Path, vfx.Path, StringComparison.OrdinalIgnoreCase) | abgeleitet |

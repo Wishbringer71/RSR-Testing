@@ -47449,6 +47449,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – am Code widerlegt. (2) Option falsch – bei vorhandenen Blättern ist jede Antwort gleich. (3) nichts ändert sich – im Normalfall, gewollt.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1870 · Alle Jobs: Marker-Beobachtung und Himmlischer Schild lasen nur angreifbare Gegner (01.01.2027)
+
+- *Anlass:* dritte Leserunde, Bereich 2, Befunde 1 und 2 (gering, der zweite als Verdacht); dieselbe Klasse wie A1826, A1846, A1847, A1850 und A1868.
+- *Defekt:* (1) Die Tankbuster-Marker-Beobachtung merkte sich nur die Gegner, die RSR angreifen darf. Starb ein gerade unverwundbarer vor seinem Hieb, galt das Ausbleiben dem Marker. (2) Der Himmlische Schild in Orbonne las die Wirkenden aus derselben Liste.
+- *Wirkung im Kampf:* (1) Nach dem zweiten solchen Ausbleiben gilt der Marker als harmlos, und der Tank bekommt vor dem nächsten echten Hieb keine Abwehr. (2) Ein Wirkender, den RSR nicht angreifen darf, öffnete den Schild nicht.
+- *Behoben:* (1) `LivingEnemies`, (2) `CastingEnemies`. Beide Listen enthalten die alte ganz; es kommen nur Gegner hinzu.
+- *Optionen:* (0) lassen; (A) gewählt.
+- *SWOT:* Stärke – dieselbe Unterscheidung wie überall: wer zuschlägt gegen wen man trifft. Schwäche – stirbt irgendein unangreifbarer Gegner im Fenster, wird ein echtes Ausbleiben nicht gezählt, und der Marker bekommt einmal mehr Abwehr. Chance, Bedrohung – keine.
+- *Falsifikation:* (1) kein Defekt – im Mitschnitt nicht gesucht; die Listen sind am Code verglichen. (2) Option falsch – nicht anvisierbare Helfer stehen nicht in `LivingEnemies`, sonst zählte nie ein Ausbleiben. (3) nichts ändert sich – solange jeder Gegner angreifbar ist.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

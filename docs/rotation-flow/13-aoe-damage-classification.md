@@ -2984,7 +2984,9 @@ aus der Zeit vor Stufe 4 und gilt als übernommen.
 **4a – Marker ohne Treffer** (A493).
 - *Im Kampf:* Ein Marker, dem in einer früheren Spielversion kein Treffer folgte, zählt nach einem Patch wieder als
   Tankbuster. Das gilt, bis er in der laufenden Version erneut ohne Treffer bleibt; erst dann ist er wieder gesperrt.
-  Folgt ihm ein Treffer, verschwindet die Sperre.
+  Folgt ihm ein Treffer, verschwindet die Sperre. Gezählt wird ein Ausbleiben nur, wenn jeder Gegner, der beim Erscheinen
+  lebte, am Ende noch steht, auch einer, den RSR gerade nicht angreifen darf: Stirbt er vor dem Hieb, sagt das Ausbleiben
+  nichts über den Marker (A1870).
 - *Woran:* Ein Nebenspeicher hält je gesperrtem Marker die Spielversion der letzten Beobachtung ohne Treffer
   (`TankbusterMarkerWithoutHitGame`). Ist die Spielversion nicht lesbar, gilt keine Sperre als laufend (Regel 7), und
   jeder Marker zählt.

@@ -777,8 +777,8 @@
 {"k":"DynamicRotation.StillRefused(IBaseAction, ulong)","c":"fe096702aa30","t":"fb4f4f87d3d9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EncounterGuard","c":"3ee73afc1b44","t":"19b3c4ccd581","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EncounterGuard.EmbraceAhead()","c":"40b5d20e5bd7","t":"3b2b8db8b8b2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"EncounterGuard.HeavenlyShieldTakesAHit()","c":"7b8f947acc0c","t":"b50595197338","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"EncounterGuard.HoldsHeavenlyShield()","c":"2f52d1ee9712","t":"0cf17807a299","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"EncounterGuard.HeavenlyShieldTakesAHit()","c":"1e3679c1ee22","t":"b50595197338","w":"session-1870","s":"2027-01-01T15:43Z","v":[]}
+{"k":"EncounterGuard.HoldsHeavenlyShield()","c":"07dba77dd44f","t":"0cf17807a299","w":"session-1870","s":"2027-01-01T15:43Z","v":[]}
 {"k":"EncounterGuard.IsPendingShieldHit(IBattleChara?, IBattleChara)","c":"4ad22fc78a36","t":"9ff0f2dfc866","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EncounterGuard.JustPressedShield()","c":"1b4ff779e907","t":"696803cdce14","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"EncounterGuard.ObserveLanding(in ActionEffectSet)","c":"786763c05b33","t":"469eeb760aac","w":"reader-05-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -1920,7 +1920,7 @@
 {"k":"TankbusterHelp.TakesTankbusterCovered(IBattleChara, bool)","c":"cf60ef1a15b3","t":"84800768fa14","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"TankbusterMarkerWatch","c":"01b7a6fa61a3","t":"1198b5d0c7b5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterMarkerWatch.AllStillStand(ulong[])","c":"ea6781b42fb1","t":"b6628e9ede98","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"TankbusterMarkerWatch.EnemiesNow()","c":"2248ab49e859","t":"171972d7949e","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"TankbusterMarkerWatch.EnemiesNow()","c":"6810396dc9e2","t":"6600b1699d14","w":"session-1870","s":"2027-01-01T15:42Z","v":[]}
 {"k":"TankbusterMarkerWatch.HasLanded(VfxNewData)","c":"e1fe5ab33e21","t":"d54ac891116f","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TankbusterMarkerWatch.InQueue(IEnumerable<VfxNewData>, Watch)","c":"6e36170592e9","t":"5442d7db5c34","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TankbusterMarkerWatch.IsOf(Watch, VfxNewData)","c":"e799f0980d3e","s":"2026-12-31T18:00Z"}

@@ -40,7 +40,7 @@ internal static class EncounterGuard
 		}
 
 		var facing = player.GetFaceVector();
-		var hostiles = DataCenter.AllHostileTargets;
+		var hostiles = DataCenter.CastingEnemies;
 		for (var i = 0; i < hostiles.Count; i++)
 		{
 			var h = hostiles[i];
@@ -82,7 +82,7 @@ internal static class EncounterGuard
 			return false;
 		}
 
-		var hostiles = DataCenter.AllHostileTargets;
+		var hostiles = DataCenter.CastingEnemies;
 		for (var i = 0; i < hostiles.Count; i++)
 		{
 			if (IsPendingShieldHit(hostiles[i], player))
