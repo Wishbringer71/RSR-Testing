@@ -46592,6 +46592,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – mit Countdown; ohne ihn belegt am Code; (2) Option falsch, Mighty Guard senke auch den eigenen Schaden – dafür steht die Option der Rotation, und sie geht ohnehin im Kampf an; (3) nichts ändert sich – für jeden Job außer dem Blaumagier.
 - *Prüfgrad:* Wirktexte, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1784 · Die Lilie ohne Ziel wartet nicht auf einen angekündigten Flächentreffer (01.01.2027)
+
+- *Anlass:* Codefrage K08-N1: `UseLilyDowntime` (WHM_Reborn) fragt `HealForResourceWaitsForAreaHit` nicht, obwohl Konzept 08 die Regel für jede Heilung gegen Überlauf nannte.
+- *Prüfung im Kampf:* Der Boss ist fort, die Lilien stehen bei drei, in 5 s kommt ein Raidwide. Sofort gewirkt: Blutlilie aus einem freien GCD, die Uhr läuft wieder, zwei Lilien bleiben für die Heilung danach. Gewartet: drei Lilien für danach, aber der freie GCD und 5 s Uhr sind weg. Der Grund der Regel, ein GCD für zwei Zwecke, fehlt ohne Ziel: Der GCD kostet dort nichts.
+- *Entscheidung:* Der Code bleibt; Konzept 08 nennt die Ausnahme mit ihrem Grund und führt die Lilie im Laufen, die der Code schon wie die volle Leiste behandelt.
+- *Gegenthese:* Die dritte Lilie fehlt, wenn nach dem Treffer drei Rapture nötig sind – die Uhr bringt sie spätestens 20 s später, und Cure III oder Medica tragen die dritte Heilung.
+- *Prüfgrad:* am Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -725,9 +725,11 @@ und die Regel urteilt selbst über den Treffer (Konzept 13, „Wen die Unterdrü
 **Eine Heilung, die nur gegen Ressourcenüberlauf fällt, wartet bis nach dem angekündigten Treffer**
 (`CustomRotation.HealForResourceWaitsForAreaHit`, A292): solange Flächenschaden angekündigt und nicht gelandet
 ist (`DataCenter.AreaHitAnnounced`, die Erkennung ohne Minderungsurteil). Im Profil haben zwei Heiler eine solche Heilung: der Weißmagier Afflatus Rapture bei vollen
-Lilien (`Use Lily at max stacks/about to overcap`), der Weise Druochole bei drei Stapeln Addersgall. Kurz vor einem Raidwide gewirkt, landete sie auf voller
+Lilien (`Use Lily at max stacks/about to overcap`) und im Laufen, der Weise Druochole bei drei Stapeln Addersgall. Kurz vor einem Raidwide gewirkt, landete sie auf voller
 Gesundheit; nach ihm heilt derselbe GCD, was der Raidwide nahm, und die Blutlilie füllt sich gleich. *Preis:* Bei voller
-Leiste steht die Uhr (gemessen, Konzept 01, „Druochole bei drei Stapeln Addersgall“); das Warten kostet die Sekunden bis zum Treffer, bei 5 s ein Viertel einer Lilie oder eines Stapels. Der Astrologe
+Leiste steht die Uhr (gemessen, Konzept 01, „Druochole bei drei Stapeln Addersgall“); das Warten kostet die Sekunden bis zum Treffer, bei 5 s ein Viertel einer Lilie oder eines Stapels.
+Die Lilie ohne Ziel (`Use Lily if about to overcap and no valid target nearby.`) wartet nicht: Dort geht kein Angriff, der GCD davor ist frei, und die Blutlilie kommt ohne verlorenen Schaden. Für die Heilung nach dem
+Treffer bleiben zwei Lilien oder eine, zu der die zweite gleich kommt, und die Uhr läuft wieder; gewartet kostete derselbe Treffer eine Blutlilie. Der Astrologe
 braucht die Regel nicht: Die dritte Ladung Essential Dignity des Astrologen fragt die Gesundheit. Afflatus Rapture zum Ablauf von Confession
 fällt nach einer Plenary Indulgence aus der Abwehrkette hinter den Treffer, weil diese höchstens so weit
 vor ihm liegt wie die Ankündigung: das BossModReborn-Fenster (Voreinstellung 5 s) oder die Restwirkzeit des Casts
