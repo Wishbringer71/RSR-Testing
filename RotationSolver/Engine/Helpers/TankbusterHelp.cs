@@ -162,7 +162,7 @@ internal static class TankbusterHelp
 		}
 
 		var confirmed = OtherConfiguration.AimedHitConfirmed(actionId);
-		if (confirmed && share < DefensiveValues.LargestStatedBarrierShare && left >= Service.Config.HealthSingleSpell)
+		if (confirmed && !AimedHitIsWorthIt(share, left))
 		{
 			return false;
 		}
@@ -197,6 +197,32 @@ internal static class TankbusterHelp
 		{
 			var member = party[i];
 			if (member != null && member.GameObjectId != player?.GameObjectId && AimedHitCallsForDefence(member, out _))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	// Whether a measured aimed hit is worth a cooldown: a large shield's share, or it leaves him under the single heal line.
+	private static bool AimedHitIsWorthIt(float share, float left)
+		=> share >= DefensiveValues.LargestStatedBarrierShare || left < Service.Config.HealthSingleSpell;
+
+	/// <summary>
+	/// Whether casts aimed at two or more living members who are no tanks land within the same global cooldown, each worth a
+	/// mitigation by its measured size: a hit on the party, which one member's help does not cover. An unconfirmed figure
+	/// does not count here - two bolts of a pack would else open the party's long cooldowns (concept 13, "Auf einen
+	/// Nicht-Tank gezielt").
+	/// </summary>
+	internal static bool AimedHitsOnSeveral()
+	{
+		var hit = 0;
+		var party = DataCenter.PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			if (party[i] is { } member && DataCenter.AimedHitLeaves(member, out var actionId, out var share, out var left, out _)
+				&& OtherConfiguration.AimedHitConfirmed(actionId) && AimedHitIsWorthIt(share, left) && ++hit > 1)
 			{
 				return true;
 			}

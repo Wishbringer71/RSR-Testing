@@ -2358,8 +2358,10 @@ Whether help from the player for another member's tankbuster is called for: the 
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AimedHitCallsForDefence(IBattleChara, out string) | Whether a measured cast aimed at member, a member who is no tank, calls for a defence: by the same verdict as help for a measured tankbuster ( MeasuredHitCallsForNoHelp) - its share reaches a large shield's, or it would leave him under the … | 1× bestätigt |
+| AimedHitCallsForDefence(IBattleChara, out string) | Whether a measured cast aimed at member, a member who is no tank, calls for a defence: by the same verdict as help for a measured tankbuster ( MeasuredHitCallsForNoHelp) - its share reaches a large shield's, or it would leave him under the … | beschrieben |
 | AimedHitCallsForDefenceInParty(bool) | Whether a measured cast aimed at the player, a non-tank, calls for a defence ( AimedHitCallsForDefence), or with members one aimed at any other party member - the help a healer gives (A540). | 1× bestätigt |
+| AimedHitIsWorthIt(float, float) | Whether a measured aimed hit is worth a cooldown: a large shield's share, or it leaves him under the single heal line. | beschrieben |
+| AimedHitsOnSeveral() | Whether casts aimed at two or more living members who are no tanks land within the same global cooldown, each worth a mitigation by its measured size: a hit on the party, which one member's help does not cover. | beschrieben |
 | EveryTankbusterIsCovered() | Whether a tankbuster is aimed at someone and everyone aimed at takes it covered: without help on the enemy he does not end in the critical class. | 1× bestätigt |
 | IsTargetToProtect(IBattleChara) | A member a tankbuster is aimed at ( DataCenter.IsTankbusterAimedAt) who needs help from you for it. | 1× bestätigt |
 | MeasuredHitCallsForNoHelp(IBattleChara) | True when another member's measured tankbuster needs no help from you: confirmed in this game version, below a large shield's share and leaving him at or above the single heal line; writes a trace line. | beschrieben |

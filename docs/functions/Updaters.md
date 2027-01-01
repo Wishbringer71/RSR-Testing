@@ -341,7 +341,7 @@ Works out each cycle what RSR should do next beside damage - heal, defend, raise
 | NonHealerHealLogic() | False when a non-healer should leave the healing to others: OnlyHealAsNonHealIfNoHealers is on and a healer of the party lives. True in every other case. | beschrieben |
 | PartyHealingOfTimeRatio() | How far the party is under heals over time, for the area thresholds: the mean over the living members of each one's own ratio. | 1× bestätigt |
 | ShouldAddAntiKnockback() | True when a listed knockback, BossMod's timeline or the Windurst winds call for an anti-knockback action. Writes one trace line each time this starts. | beschrieben |
-| ShouldAddDefenseArea() | True in combat, with area defence on, when an enemy's area cast calls for mitigation, a large interruptible one does, or BossMod predicts a raidwide the press still reaches. | beschrieben |
+| ShouldAddDefenseArea() | True in combat, with area defence on, when an enemy's area cast calls for mitigation, measured aimed hits worth it land on two or more non-tanks at once, a large interruptible cast does, or BossMod predicts a raidwide the press still … | beschrieben |
 | ShouldAddDefenseSingle() | True in combat, with single-target defence on, when a tankbuster or aimed hit calls for protection as the player's role sees it, a tank holds a pull, or he is attacked with no healer alive. | beschrieben |
 | ShouldAddDispel() | True while DataCenter.DispelTarget names someone to cleanse. | beschrieben |
 | ShouldAddInterrupt() | = DataCenter.InCombat && DataCenter.InterruptTarget != null && Service.Config.InterruptibleMoreCheck | abgeleitet |

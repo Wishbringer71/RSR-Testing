@@ -928,6 +928,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [StateUpdater.ShouldAddAntiKnockback()](Updaters.md#stateupdater)
 - [StateUpdater.ShouldAddDefenseSingle()](Updaters.md#stateupdater)
 - [TankbusterHelp.AimedHitCallsForDefence(IBattleChara, out string)](Engine.Helpers.md#tankbusterhelp)
+- [TankbusterHelp.AimedHitsOnSeveral()](Engine.Helpers.md#tankbusterhelp)
 - [TankbusterHelp.MeasuredHitCallsForNoHelp(IBattleChara)](Engine.Helpers.md#tankbusterhelp)
 - [TankbusterMarkerWatch.Learn(Watch)](Engine.Helpers.md#tankbustermarkerwatch)
 - [TankbusterMarkerWatch.Update()](Engine.Helpers.md#tankbustermarkerwatch)

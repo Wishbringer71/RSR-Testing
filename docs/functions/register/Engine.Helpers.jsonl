@@ -1829,8 +1829,10 @@
 {"k":"TankbusterForecast.Trace(Cast)","c":"0a6b0e7497a3","t":"6e6bbbf8a466","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterForecast.Update()","c":"845b6470ff14","t":"8bc591af89f3","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"TankbusterHelp","c":"1bab6542e1c9","t":"adc5add1cfff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TankbusterHelp.AimedHitCallsForDefence(IBattleChara, out string)","c":"d33a170fe293","t":"1d95625259e3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterHelp.AimedHitCallsForDefence(IBattleChara, out string)","c":"a36af2be0161","t":"1d95625259e3","w":"session-1721","s":"2027-01-01T00:58Z","v":[]}
 {"k":"TankbusterHelp.AimedHitCallsForDefenceInParty(bool)","c":"90ed314691da","t":"7a0e5e648935","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterHelp.AimedHitIsWorthIt(float, float)","c":"04835e649635","t":"117654df2b1e","w":"session-1721","s":"2027-01-01T00:58Z","v":[]}
+{"k":"TankbusterHelp.AimedHitsOnSeveral()","c":"336a7392393d","t":"423c44043707","w":"session-1721","s":"2027-01-01T00:58Z","v":[]}
 {"k":"TankbusterHelp.EveryTankbusterIsCovered()","c":"be6081106e9a","t":"519707502fcf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterHelp.IsTargetToProtect(IBattleChara)","c":"18c8f70af4f4","t":"945c36c02226","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterHelp.MeasuredHitCallsForNoHelp(IBattleChara)","c":"c79248eaae74","t":"3d4aa0f02107","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}

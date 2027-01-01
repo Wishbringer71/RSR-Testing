@@ -945,7 +945,8 @@ GCDs Gesamtzeit antwortet deshalb vom Wirkbeginn an einen GCD lang, solange ein 
 unbewertet mindern, klein auslassen.
 - *Warum ein GCD:* In einem GCD liegt ein Einschiebeplatz, außer hinter einem Zauber, dessen Wirkzeit den GCD füllt; dort schiebt die Minderung den nächsten GCD einmal
   auf (Konzept 03, „Weben, Animationssperre und Latenz“, *Webregel*). Mehr braucht sie nicht, und ein längeres Fenster nähme sie einem Cast, dem sie schon
-  einmal angeboten war.
+  einmal angeboten war. Dasselbe gilt für das gewöhnliche Fenster von zwei GCDs bis einem vor dem Treffer: Die Flagge bleibt im letzten GCD geschlossen, weil das Aufschieben den Einschub im Fenster
+  selbst schafft; offen gehalten, fiele dort eine zweite Gruppenminderung für denselben Treffer.
 - *Gemessen* (27 Mitschnitte bis 22.12.2026, 1.217 Landungen gelisteter Casts auf mindestens zwei Mitglieder): 64 Landungen
   von 13 Aktionen kamen aus einem Cast bis 2,5 s, 43 von 17 Aktionen aus einem bis 3,2 s. Je 25 davon nahmen mindestens 25 %
   oder ließen ein Mitglied unter 65 %, darunter Tödliche Wiedergeburt (1,7 s, 68 bis 137 % der Gesundheit), Welt des Nichts
@@ -1952,8 +1953,8 @@ rechnen für Tanks (A312). Form (`TankbusterReading`), Revision über Spielversi
   - Trifft er ein anderes Mitglied, öffnet sich die Einzelabwehr eines Heilers, und seine Hilfe geht an dieses Mitglied
     (`FindBeAttackedTarget`), nicht an den Tank, den der Boss angreift.
   - *Trifft er mindestens zwei zugleich, ist es ein Gruppentreffer:* Zielen Wirken mit gemessenem Wert, die im selben GCD
-    landen, auf mindestens zwei lebende Mitglieder und lohnt jedes für sich eine Minderung, öffnet sich auch die
-    Flächenabwehr. Zellexplosion nimmt allen acht zugleich 54 bis 71 %; eine Einzelhilfe des Heilers deckt davon einen.
+    landen, auf mindestens zwei lebende Mitglieder, die keine Tanks sind, und lohnt jedes für sich eine Minderung, öffnet sich auch die
+    Flächenabwehr (`TankbusterHelp.AimedHitsOnSeveral`). Ein Tankbuster neben einem gezielten Treffer zählt nicht: Ihn deckt sein eigener Plan. Zellexplosion nimmt allen acht zugleich 54 bis 71 %; eine Einzelhilfe des Heilers deckt davon einen.
     „Lohnt“ verlangt hier den gemessenen Wert selbst; ein unbestätigter zählt nicht, sonst öffneten zwei Blitze eines
     Rudels auf zwei Mitglieder die großen Abklingzeiten der Gruppe. Die Einzelhilfe geht weiter an den, dem am wenigsten
     bliebe. *Preis:* Bei zwei Getroffenen gilt eine Gruppenminderung nur zweien, wie bei jeder Teilfläche („Die Flagge

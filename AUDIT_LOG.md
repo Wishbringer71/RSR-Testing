@@ -45942,6 +45942,14 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
 - *Vorhersage:* `listed-knockback-answered-in-time`.
 
+### A1721 · Gezielte Treffer auf mehrere Mitglieder zugleich öffnen die Gruppenminderung (01.01.2027)
+
+- *Umfang:* Schritt 3, TODO-Zeile „Flächenabwehr“, beide Hälften.
+- *Im Kampf:* Zellexplosion nimmt jedem Mitglied zugleich 54 bis 71 %. Gerufen wurde nur die Einzelabwehr; ein Heiler half einem, die Gruppenminderung blieb liegen. Jetzt geht sie, wenn zwei oder mehr Nicht-Tanks im selben GCD je einen bestätigten Treffer bekommen, der für sich eine Minderung lohnt (`AimedHitsOnSeveral`). Ein unbestätigter Wert zählt nicht, sonst öffneten zwei Blitze eines Rudels die langen Abklingzeiten.
+- *Zweite Hälfte verworfen:* Die Flächenflagge im letzten GCD offen zu lassen, wenn im Fenster kein Einschub war. Die Webregel (Konzept 03) schiebt den GCD dafür einmal auf und schafft den Einschub im Fenster; offen gehalten, fiele im letzten GCD eine zweite Gruppenminderung für denselben Treffer. Die Webregel steht als eigene Zeile im TODO.
+- *Doppelung:* Ob ein gezielter Treffer die Abklingzeit lohnt, steht einmal (`AimedHitIsWorthIt`).
+- *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
