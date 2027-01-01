@@ -46629,6 +46629,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Vorhersage:* Mit einem gemessenen Tankbuster von 2,7 bis 4,7 s Wirkzeit steht in `DefenseTrace.log` eine Zeile „(measured tankbuster)“ mit 1,0 bis 2,4 s Restzeit; stehen dort nur Restzeiten ab 2,5 s, wirkt das Fenster nicht (`short-tankbuster-answered-in-first-gcd`).
 - *Prüfgrad:* Auszählung, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1788 · Tiefschlag stoppt auch im Laufen ein Wirken, das die Gruppe trifft (01.01.2027)
+
+- *Anlass:* Nebenbefund K08-N2. Die Sperre „nicht in Bewegung“ stammt von Upstream und ist älter als die Bedingung, dass der Gegner wirkt (838fdffa1, 24.02.2023 führt diese erst ein); einen Grund nennt keine der beiden Änderungen.
+- *Wirkung im Kampf:* Ein Nicht-Boss wirkt eine Fläche, der Tank verlässt sie, und solange er läuft, bleibt Tiefschlag liegen; die Fläche landet auf den übrigen. Stolperfalle der Nahkämpfer kennt die Sperre nicht.
+- *Messung:* 43 Mitschnitte: Tiefschlag fiel 210-mal auf ein Wirken, 29-mal davon in Bewegung (über 3 Yalm/s in den 3 s davor oder danach), aller Spieler, mit und ohne RSR. Das belegt nur, dass es geht, nicht wie oft RSR es ausließ.
+- *Behebung:* In Bewegung genügt `SleepInterruptWatch.IsCastWorthStopping`; im Stand bleibt jedes bedrohliche Wirken.
+- *Falsifikation:* (1) kein Defekt, weil die Sperre das Sammeln schützt – gilt für den gewöhnlichen Zauber, und dort bleibt sie; (2) Option falsch, weil ein Gegner zurückbleibt – ein betäubter Gegner greift niemanden an, und der Tank behält die Feindseligkeit; (3) nichts ändert sich – wer kurz stehen bleibt, drückte ihn vorher schon noch im selben Wirken.
+- *Prüfgrad:* Code, Wirktext, Auszählung, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Den Lauf des Spielers schreibt die Spur nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

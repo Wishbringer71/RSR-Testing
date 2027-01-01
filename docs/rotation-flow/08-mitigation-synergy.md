@@ -2471,12 +2471,18 @@ eine Betäubung noch trifft (`ModifyLegSweepPvE`, A1667), auf einen Boss nur nac
 ihre 40 s fehlten dem nächsten Gegner.
 
 Der Tank betäubt mit Tiefschlag (`ModifyLowBlowPvE`) jedes Wirken eines Nicht-Bosses oder eines Bosses nach „Ausgeschlossen“, *Ausnahme*, das jemanden bedroht
-(`ObjectHelper.CastThreatensParty`: er kämpft, oder seine Fläche erreicht die Gruppe), solange er selbst steht und
-Zwischenruf es nicht nimmt: Es ist nicht unterbrechbar, „Interrupt enemy casts“ ist aus, oder Zwischenruf
+(`ObjectHelper.CastThreatensParty`: er kämpft, oder seine Fläche erreicht die Gruppe) und das
+Zwischenruf nicht nimmt: Es ist nicht unterbrechbar, „Interrupt enemy casts“ ist aus, oder Zwischenruf
 klingt ab oder ist auf dieser Stufe noch nicht gelernt (`DataCenter.InterjectTakes`). Die Stoppenswert-Prüfung der
-Nahkämpfer verlangt er nicht: Tiefschlag hat 25 s Abklingzeit und keinen anderen Nutzen (nur die Betäubung, 5 s, keine
+Nahkämpfer verlangt er im Stand nicht: Tiefschlag hat 25 s Abklingzeit und keinen anderen Nutzen (nur die Betäubung, 5 s, keine
 Potenz); der Stopp eines bedrohlichen Wirkens ist sein Zweck. Preis: Ein Wirken, das in den 25 s danach beginnt, findet
 ihn abklingend.
+
+*Im Lauf* betäubt er nur ein stoppenswertes Wirken (A1788). Die Betäubung hält den Gegner 5 s am Ort: Sammelt der Tank ein Rudel, kommt er
+Sekunden nach den anderen an, und die Flächenangriffe treffen einen weniger. Einen gewöhnlichen Zauber auf den Tank wiegt das nicht auf; eine Fläche auf die
+Gruppe, einen schädlichen Status oder eine Stärkung des Gegners schon. Bewegung allein hindert die Fähigkeit nicht, und gerade vor einer Fläche läuft der Tank: Er
+verlässt sie, die anderen nicht immer. In 43 Mitschnitten fiel Tiefschlag auf ein Wirken 210-mal, davon 29-mal mit über 3 Yalm/s Bewegung in den drei Sekunden davor oder danach. *Verworfen:* in Bewegung nie
+(die Fläche landet, obwohl der Stopp bereit ist); in Bewegung wie im Stand (jeder Zauber eines Rudels zerreißt das Sammeln).
 
 Wie Stolperfalle geht Tiefschlag nur auf einen Gegner, den eine Betäubung noch trifft, und nur, solange vom Wirken mehr
 übrig ist als die Laufzeit des Drucks und der Bedarf der Betäubung („Wann eine Kontrolle greift“, A1667, A1686).

@@ -57,6 +57,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Short tankbusters get help in time.** Most tankbusters RSR has measured are cast for less than 5 seconds, and help for the tank was due for only
   about a second. Now Nascent Flash, Intervention, Heart of Corundum and the healers' shields can go through the first global cooldown of the cast. The
   same holds for a measured hit aimed at a healer or a damage dealer.
+- **Low Blow on the move:** a tank who is running now stuns an enemy whose cast would hit the party or do other harm. An ordinary spell at the tank
+  still does not hold back the pack he is gathering.
 - **Blue Mage as the tank puts Mighty Guard on before the pull,** also without a countdown, so it covers the first hit.
 - **Blue Mage with Aetheric Mimicry** counts as the tank or healer he plays everywhere, also where RSR sorts the party by role.
 - **Mitigation goes in the last gap before an announced hit**, even when that gap lies past the usual weaving window. It no longer comes too late
