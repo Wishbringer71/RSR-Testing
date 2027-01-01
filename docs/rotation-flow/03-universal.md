@@ -1938,17 +1938,17 @@ Sekunden lang; eine davon wird gespielt. Geht keine, folgt ein Schaden über Zei
 41636, xivapi v2, 31.12.2026). Das Jüngste Gericht trifft mit 400 Potenz und heilt 40.000, Kosmischer Kollaps trifft mit 500 und friert ein Wirken
 4 s ein, Segen heilt 70.000 (41637 bis 41639, englisch Phantom Judgment, Cleansing und Blessing). Sternenregen trifft mit 1.000 und
 tötet den Seher, wenn er unter 90 % LP steht (consolegameswiki, „Starfall“, 31.12.2026); den Schaden mindert nur Unverwundbarkeit.
+Die des Sehers selbst (41644, Stufe 6, 180 s, 8 s Wirkung) gehört nicht dazu: Sie geht nur auf ein anderes Gruppenmitglied (Spielblatt: eigene Figur nicht wählbar; Wirktext „target
+party member's“, xivapi v2, 01.01.2027) und wird unter „Unverwundbarkeit des Sehers“ geregelt.
 - *Regel:* Sternenregen geht, wenn der Seher ihn überlebt und danach nicht am nächsten Treffer fällt. Das gilt
-  1. unter Unverwundbarkeit, oder
+  1. unter der eigenen Unverwundbarkeit eines Tanks, oder unter der eines anderen Sehers, wenn sie bis zur nächsten Heilung hält (Fälle 2 und 3 nennen sie): Sie lässt 1 LP übrig, oder
   2. über 90 % LP, wenn eine Phantom-Genesung binnen eines GCD heilt, oder
   3. über 90 % LP, wenn ein lebender Heiler in der Gruppe ist (er selbst eingeschlossen), der ihn binnen zweier GCDs auffüllt.
   In den Fällen 2 und 3 greift ihn bis zu dieser Heilung kein Gegner an, liegt kein Schaden über Zeit auf ihm und ist kein Treffer auf die
-  Gruppe angekündigt: Mit höchstens 10 % LP tötet schon ein Autoangriff. Steht seine Unverwundbarkeit bereit und ist sie für Sternenregen
-  vorgesehen („Use Invulnerability for Starfall“), geht sie zuerst.
+  Gruppe angekündigt: Mit höchstens 10 % LP tötet schon ein Autoangriff.
 - *Welche Karte:* Die dritte Karte verfällt nur dann für Sternenregen, wenn die Einstellung „Use Starfall“ an ist und einer der drei Fälle
-  gilt oder die vorgesehene Unverwundbarkeit bereitsteht. Sonst geht spätestens sie, und Sternenregen wird nie zur letzten Karte.
-- *Ist er doch die letzte* (Fälle 1 bis 3 gelten nicht mehr, oder er kam als vierte, weil vorher kein GCD frei war): zuerst Unverwundbarkeit
-  des Sehers (41644) auf sich, dann Sternenregen; ist sie nicht bereit und steht er über 90 % LP, geht er, weil danach ein lebender Seher
+  gilt. Sonst geht spätestens sie, und Sternenregen wird nie zur letzten Karte.
+- *Ist er doch die letzte* (Fälle 1 bis 3 gelten nicht mehr, oder er kam als vierte, weil vorher kein GCD frei war): Steht er über 90 % LP, geht er, weil danach ein lebender Seher
   mit wenigen LP bleibt statt des Schadens über Zeit. Darunter verfällt die Karte: Sternenregen tötet sofort und sicher, der Schaden über Zeit
   läuft 30 s und lässt sich gegenheilen. Wie viele LP 50.000 Potenz dort sind, nennt kein Blatt *[unbelegt]*; Segen heilt 70.000,
   die Genesung 90.000 Potenz.
@@ -1957,12 +1957,19 @@ tötet den Seher, wenn er unter 90 % LP steht (consolegameswiki, „Starfall“,
 - *Bilanz:* Gegen Kosmischen Kollaps bringt Sternenregen 500 Potenz je Gegner mehr, einmal je 60 s. Dafür steht der Seher danach bei 1 bis 10 % LP, und
   jeder unangekündigte Treffer tötet ihn; ein Tod kostet mit Schwäche weit mehr als 500 Potenz. Die drei Fälle behalten den Schaden dort, wo die
   Lücke höchstens zwei GCDs lang und niemand auf ihm ist. *Verworfen:* (0) ihn über 90 % LP immer spielen – der Preis oben; (B) ihn nur
-  unter Unverwundbarkeit spielen – sie steht alle 180 s, zwei von drei Einsätzen fielen auch dort weg, wo nichts zuschlägt; (C) die
+  unter Unverwundbarkeit spielen – sich selbst kann der Seher sie nicht geben, also fast nie; (C) die
   Einstellung ab Werk aus – unnötig, wenn die Regel selbst den sicheren Augenblick wählt.
 - *Falsifikation:* (1) *Kein Defekt:* widerlegt am Wirktext und am Wiki. (2) *Option falsch:* wenn die 90 % aus der Schadensmischung doch kleiner
   ausfallen; dann bleibt Schaden liegen, niemand stirbt. (3) *Ausgeliefert, und nichts ändert sich:* ohne Phantom-Seher.
 - *„Use Starfall“ aus* (A1700): Liegen noch die laufende Karte und Sternenregen im Stapel, geht die laufende; wer ihn abwählt, spielt nie
   Sternenregen, außer als letzte Karte über 90 % LP oder unter Unverwundbarkeit, um dem Schaden über Zeit zu entgehen.
+
+**Unverwundbarkeit des Sehers** (A1856). *Mechanik:* 8 s lang senken die meisten Angriffe die LP eines anderen Gruppenmitglieds nicht unter 1 (Aktion 41644, Status 4275, xivapi v2,
+01.01.2027); Abklingzeit 180 s. *Regel:* Sie geht auf das Mitglied, auf das ein Tankbuster zielt (Einzelabwehr), und im Heilpfad auf eines in der kritischen Klasse (Konzept 07). Wer
+schon unter einer steht, gleich von wem, bekommt keine zweite. *Im Kampf:* Der Tank steht bei 20 %, der Boss setzt den Tankbuster an, der Heiler ist gefallen: Der Tank überlebt mit 1 LP
+und wird in den 8 s aufgefüllt. *Optionen:* (0) sie für Sternenregen aufheben – sie ginge nie, und Sternenregen wartete auf sie vergeblich; (A) nur vor Tankbustern –
+ein Sterbender im Flächenschaden bliebe ohne; (B) gewählt; (C) nur, wenn der Treffer nach der gelernten Größe tötet – den kennt RSR für Inhalte ohne Messung nicht. *Preis:* Ein Tank,
+der den Tankbuster ohnehin überlebt, verbraucht 180 s Abklingzeit. *Eine Einstellung dafür gibt es nicht:* „sie für sich selbst nutzen“ erlaubt das Spiel nicht, und abschalten lässt sich die Aktion in der Aktionsliste.
 
 ## Einstellungen je Job und je Rotation
 

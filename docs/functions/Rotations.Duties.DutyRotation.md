@@ -128,7 +128,7 @@ Represents the base class for duty rotations. (1× bestätigt)
 | ModifyIainukiPvE(ref ActionSetting) | Modifies the settings for Iainuki. | 1× bestätigt |
 | ModifyImagePvE(ref ActionSetting) | Settings of the action ImagePvE: sets ActionCheck, IsFriendly, StatusProvide, TargetType. | abgeleitet |
 | ModifyInquiringMindPvE(ref ActionSetting) | Settings of the action InquiringMindPvE: sets ActionCheck, CreateConfig. | abgeleitet |
-| ModifyInvulnerabilityPvE(ref ActionSetting) | Modifies the settings for Invulnerability. | 1× bestätigt |
+| ModifyInvulnerabilityPvE(ref ActionSetting) | Modifies the settings for Invulnerability. | beschrieben |
 | ModifyJitterbugPvE(ref ActionSetting) | Modifies the settings for Jitterbug. | beschrieben |
 | ModifyJudgmentBoltPvE(ref ActionSetting) | Settings of the action JudgmentBoltPvE: sets ActionCheck, IsFriendly, AspectOverride, TargetStatusNeed, StatusFromSelf, CreateConfig. | abgeleitet |
 | ModifyLancePvE(ref ActionSetting) | Settings of the action LancePvE: sets ActionCheck, IsFriendly, StatusProvide, CreateConfig. | abgeleitet |

@@ -74,9 +74,6 @@ public sealed partial class PhantomDefault : PhantomRotation
 	[RotationConfig(CombatType.PvE, Name = "Keep Defend on cooldown if you are at full stacks of Finishing Fervor", PhantomJob = PhantomJob.Gladiator)]
 	public bool KeepDefendOnCooldown { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Use Invulnerability for Starfall", PhantomJob = PhantomJob.Oracle)]
-	public bool SaveInvulnForStarfall { get; set; } = true;
-
 	[Range(1, 15, ConfigUnitType.Yalms)]
 	[RotationConfig(CombatType.PvE, Name = "Max distance you can be from target for Phantom Kick use (Danger, you will die)", PhantomJob = PhantomJob.Monk)]
 	public float PhantomKickDistance { get; set; } = 5f;
@@ -468,7 +465,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 			return true;
 		}
 
-		if (InvulnerabilityPvE.CanUse(out act) && !SaveInvulnForStarfall)
+		if (InvulnerabilityPvE.CanUse(out act, targetOverride: TargetType.Tankbuster))
 		{
 			return true;
 		}
@@ -546,6 +543,12 @@ public sealed partial class PhantomDefault : PhantomRotation
 		if (HasSequenceStatus)
 		{
 			return base.HealSingleAbility(nextGCD, out act);
+		}
+
+		// A member about to fall cannot die for its 8 s (concept 03, "Unverwundbarkeit des Sehers", A1856).
+		if (InvulnerabilityPvE.CanUse(out act, targetOverride: TargetType.Heal, targetFilter: static t => t.IsInCriticalClass()))
+		{
+			return true;
 		}
 
 		if (OccultHealPvE.CanUse(out act))
@@ -1296,23 +1299,13 @@ public sealed partial class PhantomDefault : PhantomRotation
 				return false;
 			}
 
-			if (!InvulnerabilityKeptForStarfall() && StarfallSurvived())
+			if (StarfallSurvived())
 			{
 				return true;
 			}
 		}
 
-		// Do the invuln part of the combo
-		if (StarfallUseage && InCombat && HasStarfall && SaveInvulnForStarfall && InvulnerabilityPvE.CanUse(out _))
-		{
-			// If we have starfall and can use Invulnerability and we've opted to save invuln for this we're going to make sure we use it on ourselves
-			if (InvulnerabilityPvE.CanUse(out act, targetOverride: TargetType.Self))
-			{
-				return true;
-			}
-		}
-
-		if (HasTankStance && (!SaveInvulnForStarfall || OracleLevel < 6)) // Tanking and either can't or won't invuln self
+		if (HasTankStance) // Tanking: the Oracle's invulnerability takes no self
 		{
 			if (CleansingUseage && CleansingPvE.CanUse(out act)) // Cleansing is our highest potency option that doesn't rely on invulns
 			{
@@ -1353,7 +1346,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 				}
 
 				// Otherwise it must be the last card: the current one goes unless Starfall can follow without killing (concept 03, A1717)
-				if (StarfallUseage && InCombat && (InvulnerabilityKeptForStarfall() || StarfallSurvived()))
+				if (StarfallUseage && InCombat && StarfallSurvived())
 				{
 					return false;
 				}

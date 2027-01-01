@@ -164,6 +164,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   when its TP are there, the Chimera's on frozen enemies. Seedsower goes from one enemy on, once the pack is in reach.
 - **Beastmaster, Crucible:** the team window picks the best team for each size from the roles up. A missed weakness counts as the time it costs, and a
   size you lost with is not offered again. The shop counts a piece's extra healing only as far as the run needs it.
+- **Phantom Oracle:** Invulnerability goes to a party member, before a tankbuster or when they are about to fall. Before, RSR kept it for you, which the game
+  does not allow, and Starfall waited for it in vain. The setting for it is gone.
 - **Phantom jobs:** the Necromancer casts its dooming spells only at full HP with a living healer. Lance goes at once. Starfall goes only where you
   survive it.
 

@@ -47289,6 +47289,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Mit behoben, eigener Fehler aus A1852:* Der Helfer des Weißmagiers bekam Afflatus Solace als Parameter; die Prüfung der Stufenschranken im Bau sah den Heilzauber dort nicht mehr und wies den Push ab. Die Anfrage steht wieder in der Rotation, der Helfer (`MiseryBeforeLily`) entscheidet nur noch den Tausch; das Verhalten ist dasselbe.
 - *Prüfgrad:* Code, Wirktext, Compile; im Spiel nicht beobachtet.
 
+### A1856 · Phantom-Seher: Unverwundbarkeit war für eine Selbstwirkung aufgehoben, die das Spiel nicht erlaubt (01.01.2027)
+
+- *Anlass:* Zweite Leserunde F1–F15, Befund C1. Widerruf C314.
+- *Defekt:* Spielblatt 41644 (xivapi v2, 01.01.2027): eigene Figur nicht wählbar, Gruppenmitglied ja, 180 s. Die Einstellung „Use Invulnerability for Starfall“ (Upstream 2025, ab Werk an) hob die Aktion für sich selbst auf. A1717 baute darauf weiter: `InvulnerabilityKeptForStarfall` galt als „bereitsteht“, obwohl sie nie ging.
+- *Wirkung im Kampf:* (1) Unverwundbarkeit ging ab Werk nie, auch nicht auf einen Tank vor dem tödlichen Treffer. (2) Solange sie bereitstand, also immer, hielt RSR Sternenregen zurück, auch wo ihn der Seher überlebt hätte, und ließ dafür die dritte Karte verfallen. (3) Sternenregen wurde so zur letzten Karte und ging über 90 % LP auch unter Beschuss; darunter verfiel er mit 50.000 Potenz Schaden über Zeit.
+- *Behoben:* Die Einstellung entfällt. Unverwundbarkeit geht auf das Ziel eines Tankbusters und im Heilpfad auf ein Mitglied in der kritischen Klasse; die eines anderen Sehers zählt auf beiden Seiten. Karten: Die dritte verfällt nur, wenn der Seher Sternenregen überlebt.
+- *Optionen:* die Einstellung behalten und umdeuten – verworfen, ihr Text bindet und beschreibt Unmögliches; nur vor Tankbustern – verworfen; beides – gewählt.
+- *SWOT:* Stärke – eine Rettung je 180 s, die es vorher nicht gab; der Seher spielt seine Karten. Schwäche – ein Tankbuster, den der Tank überlebt hätte, verbraucht sie. Chance – Gruppen ohne lebenden Heiler. Bedrohung – „die meisten Angriffe“: Mechaniken, die sofort töten, gehen hindurch.
+- *Falsifikation:* (1) kein Defekt – Recuperation und Phantom Rejuvenation nennen im selben Blatt die eigene Figur und im Wirktext „self or target party member“; 41644 nennt beides nicht. (2) Option falsch – im Heilpfad vor der Heilung: Sie kostet nur einen Einschub, die Heilung folgt. (3) nichts ändert sich – unter Stufe 6 des Sehers, dort fehlt die Aktion.
+- *Vorhersage:* keine maschinelle; kein Mitschnitt enthält einen Phantom-Seher. Im Mitschnitt zeigte es eine Aktion 41644 mit einem anderen Mitglied als Ziel.
+- *Prüfgrad:* Code, Spielblatt, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -47757,3 +47769,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C311 | In den Mitschnitten kommt Sticky Tongue nicht vor (A1220) | Widerrufen in A1714: Gesucht war nur der 09. bis 16.12.2026; vom 05. bis 20.12. fiel Spitze Zunge (AFC4) achtmal |
 | C312 | Die Halteregel vor einer Pause verliert mit der Rechnung bis zum Fall des Ziels 0,066 s je Pause gegen die bessere Wahl (A1466, A1468, A1470, A1477) | Widerrufen in A1715: Das gilt nur bei bekanntem Fall. Mit dem gemessenen Fehler der Schätzung sind es 1,91 s allein und 0,60 s in der Gruppe, mehr als ganz ohne Halten |
 | C313 | Die Heilschwellen ab Werk stehen am Knick: 10 Punkte höher rettet nichts Messbares (A1709) | Widerrufen in A1768: Mit gemessener Größe der Treffer sterben im Raid 1,5 je 100 Kämpfe weniger. Die Voreinstellung bleibt wegen des Preises, nicht weil Höheres nichts bringt |
+| C314 | Steht die Unverwundbarkeit des Phantom-Sehers bereit, geht sie vor Sternenregen auf ihn selbst (A1717) | Widerrufen in A1856: Die Aktion 41644 nimmt die eigene Figur nicht als Ziel; die Regel hielt Sternenregen auf und die Unverwundbarkeit für immer zurück |

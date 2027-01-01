@@ -578,6 +578,7 @@ public partial class DutyRotation
 	{
 		setting.ActionCheck = () => OracleLevel >= 6;
 		setting.TargetStatusProvide = [StatusID.Invulnerability];
+		setting.StatusFromSelf = false; // another Oracle's protects as well
 	}
 	#endregion
 

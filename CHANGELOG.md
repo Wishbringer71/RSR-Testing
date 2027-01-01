@@ -15,6 +15,10 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Removed in RotationSolver: `PhantomDefault.SaveInvulnForStarfall`
+
+The game does not let the Phantom Oracle's Invulnerability take its caster. It now goes to a party member: the target of a tankbuster, or one about to fall.
+
 ### New in RotationSolver: `CustomRotation.UseFeint`, `UseReprisal`, `SustainMitigationDebuff`, `RefreshBeforeHit`
 
 `UseFeint` and `UseReprisal` do for Feint and Reprisal what `UseAddle` does for Addle: laid ahead of predicted damage or

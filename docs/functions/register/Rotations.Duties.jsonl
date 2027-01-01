@@ -130,7 +130,7 @@
 {"k":"DutyRotation.ModifyIainukiPvE(ref ActionSetting)","c":"9277441135cb","t":"2f31257bb4be","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DutyRotation.ModifyImagePvE(ref ActionSetting)","c":"bb6f604406ea","s":"2026-12-31T18:00Z"}
 {"k":"DutyRotation.ModifyInquiringMindPvE(ref ActionSetting)","c":"e5713808dab8","s":"2026-12-31T18:00Z"}
-{"k":"DutyRotation.ModifyInvulnerabilityPvE(ref ActionSetting)","c":"beddf773add9","t":"e95c093e2de5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DutyRotation.ModifyInvulnerabilityPvE(ref ActionSetting)","c":"f469087749ee","t":"e95c093e2de5","w":"session-1856","s":"2027-01-01T14:48Z","v":[]}
 {"k":"DutyRotation.ModifyJitterbugPvE(ref ActionSetting)","c":"b694812224ba","t":"cd7fc9dedb97","x":"Modifies the settings for Jitterbug.","why":"The text names Sundering Spellblade, the function sets Jitterbug, RotationSolver/Rotations/Duties/PhantomRotation.cs:976","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DutyRotation.ModifyJudgmentBoltPvE(ref ActionSetting)","c":"96dfe8e52421","s":"2026-12-31T18:00Z"}
 {"k":"DutyRotation.ModifyLancePvE(ref ActionSetting)","c":"360c1702a212","s":"2026-12-31T18:00Z"}
@@ -369,7 +369,7 @@
 {"k":"PhantomDefault.DarkShockCannonStrategy","c":"fe291f4e02ab","s":"2026-12-31T18:00Z"}
 {"k":"PhantomDefault.DefenseAreaAbility(IAction, out IAction?)","c":"f4f9a54352bc","s":"2027-01-01T10:40Z"}
 {"k":"PhantomDefault.DefenseAreaGCD(out IAction?)","c":"f23bb391bc71","s":"2027-01-01T10:40Z"}
-{"k":"PhantomDefault.DefenseSingleAbility(IAction, out IAction?)","c":"2db707adb54a","s":"2027-01-01T10:40Z"}
+{"k":"PhantomDefault.DefenseSingleAbility(IAction, out IAction?)","c":"72ba41a14a86","s":"2027-01-01T14:48Z"}
 {"k":"PhantomDefault.DefenseSingleGCD(out IAction?)","c":"320e13c9b422","s":"2027-01-01T10:40Z"}
 {"k":"PhantomDefault.DispelAbility(IAction, out IAction?)","c":"ce6bb30f9980","s":"2027-01-01T10:40Z"}
 {"k":"PhantomDefault.DisplayDutyStatus()","c":"6d1e851abcf6","x":"Draws the base duty status and, for a phantom Oracle, how many cards are left in the prediction.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -382,16 +382,15 @@
 {"k":"PhantomDefault.GeneralGCD(out IAction?)","c":"a61265fe15fe","s":"2027-01-01T10:40Z"}
 {"k":"PhantomDefault.GetActivePredictionCard()","c":"f8017c3e4a64","x":"Returns the phantom Oracle action whose prediction status the player carries now; null when there is none.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PhantomDefault.GetStatusForAction(IBaseAction)","c":"e3c8d8b31366","x":"Returns the prediction status that belongs to a phantom Oracle card; None for any other action.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"PhantomDefault.HandleOraclePrediction(IAction?, out IAction?)","c":"f13bf4d13f60","x":"Chooses which prediction card the Oracle plays. Order: Starfall where the player survives it (StarfallSurvived) and no own invulnerability is set aside for it; that Invulnerability on the player before Starfall; Cleansing for a tank without it; the last card, Starfall among them only through LastCardStarfall; with two left and Starfall still to come, the current card unless Starfall is wanted and can follow safely. False otherwise, to wait for the next card.","w":"session-1717","s":"2027-01-01T00:40Z","v":[]}
+{"k":"PhantomDefault.HandleOraclePrediction(IAction?, out IAction?)","c":"c872e8b887b3","x":"Chooses which prediction card the Oracle plays. Order: Starfall where the player survives it (StarfallSurvived) and no own invulnerability is set aside for it; that Invulnerability on the player before Starfall; Cleansing for a tank without it; the last card, Starfall among them only through LastCardStarfall; with two left and Starfall still to come, the current card unless Starfall is wanted and can follow safely. False otherwise, to wait for the next card.","w":"session-1856","s":"2027-01-01T14:48Z","v":[]}
 {"k":"PhantomDefault.HealAreaAbility(IAction, out IAction?)","c":"07036da502eb","s":"2027-01-01T10:40Z"}
 {"k":"PhantomDefault.HealAreaGCD(out IAction?)","c":"a43e836c0c62","s":"2027-01-01T10:40Z"}
-{"k":"PhantomDefault.HealSingleAbility(IAction, out IAction?)","c":"2fb0ba9c1d8c","s":"2027-01-01T10:40Z"}
+{"k":"PhantomDefault.HealSingleAbility(IAction, out IAction?)","c":"2fc049f06353","s":"2027-01-01T14:48Z"}
 {"k":"PhantomDefault.HealSingleGCD(out IAction?)","c":"7249f83e5fa6","s":"2027-01-01T10:40Z"}
 {"k":"PhantomDefault.HoldForOwnWindow()","c":"da73ebdc2413","t":"94e9c74b53d2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"PhantomDefault.HoldsAimForBurst()","c":"aaf168679405","t":"2fea4cec23a1","w":"session-1745","s":"2027-01-01T04:03Z","v":[]}
 {"k":"PhantomDefault.InterruptAbility(IAction, out IAction?)","c":"f33330e7fe97","s":"2027-01-01T10:40Z"}
-{"k":"PhantomDefault.InvulnerabilityKeptForStarfall()","c":"1cf0e6cf37e2","t":"392469f59a95","w":"session-1717","s":"2027-01-01T00:39Z","v":[]}
-{"k":"PhantomDefault.LastCardStarfall(out IAction?)","c":"400bb5568523","t":"92424669a915","w":"session-1717","s":"2027-01-01T00:39Z","v":[]}
+{"k":"PhantomDefault.LastCardStarfall(out IAction?)","c":"15c9440930a8","t":"6ab5c71d079e","w":"session-1856","s":"2027-01-01T14:48Z","v":[]}
 {"k":"PhantomDefault.Learnt(IBaseAction)","c":"6073af07bd76","t":"8ef2e50bbc64","w":"session-1745","s":"2027-01-01T04:04Z","v":[]}
 {"k":"PhantomDefault.MoveForwardAbility(IAction, out IAction?)","c":"9a9792929ed7","s":"2026-12-31T20:24Z"}
 {"k":"PhantomDefault.MyInterruptGCD(out IAction?)","c":"a808567c5d5c","s":"2027-01-01T10:40Z"}
@@ -401,7 +400,7 @@
 {"k":"PhantomDefault.RaiseGCD(out IAction?)","c":"a59fdb2a9bf4","s":"2027-01-01T10:40Z"}
 {"k":"PhantomDefault.ResetDeck()","c":"513a16168d02","x":"Fills the phantom Oracle's deck with all four cards and forgets the current one.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PhantomDefault.ShouldHoldBurst()","c":"9f3b06a54ca7","x":"Returns whether phantom attacks should be saved: SaveForBurstWindow is on and the job's rotation is not in its burst window.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"PhantomDefault.StarfallSurvived()","c":"3b8362d7aaeb","t":"0e798b5b0796","w":"session-1717","s":"2027-01-01T00:39Z","v":[]}
+{"k":"PhantomDefault.StarfallSurvived()","c":"6cbc31f80f9f","t":"79e6e9ddfd56","w":"session-1856","s":"2027-01-01T14:48Z","v":[]}
 {"k":"PhantomDefault.StarfallWaitsForRejuvenation()","c":"08d2b419a08b","t":"b3313f0b4afd","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PhantomDefault.SurvivesOwnDoom()","c":"4ea9df8c94ef","t":"fba685d5483a","w":"session-1745","s":"2027-01-01T04:03Z","v":[]}
 {"k":"PhantomDefault.UpdateOraclePrediction()","c":"f49f70ae4fff","x":"Follows the phantom Oracle's prediction: fills the deck when the first card shows, and takes a card out once the next one follows. Clears everything without a card or without the Oracle job.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

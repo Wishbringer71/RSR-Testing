@@ -36,8 +36,8 @@ public sealed partial class PhantomDefault
 	}
 
 	/// <summary>
-	/// Returns whether the player lives through Starfall now and through the time until the next heal: under an
-	/// invulnerability, or above its cost with a heal close by - a Phantom Rejuvenation ending within a GCD, or a living
+	/// Returns whether the player lives through Starfall now and through the time until the next heal: under a tank's
+	/// invulnerability or another Oracle's that lasts until that heal - the own one takes no self (41644, A1856) -, or above its cost with a heal close by - a Phantom Rejuvenation ending within a GCD, or a living
 	/// healer in the party, the player counted - while no enemy attacks him, no damage over time runs on him and no hit on the
 	/// party is announced before that heal.
 	/// </summary>
@@ -48,33 +48,25 @@ public sealed partial class PhantomDefault
 			return true;
 		}
 
-		if (Player is not { } player || ObjectHelper.GetPlayerHealthRatio() <= StarfallCost)
-		{
-			return false;
-		}
-
 		var gcd = DataCenter.DefaultGCDTotal;
 		var rejuvenation = StatusHelper.PlayerStatusTime(false, StatusID.PhantomRejuvenation);
 		var heal = rejuvenation > 0f && rejuvenation <= gcd ? rejuvenation : DataCenter.AnyLivingHealer(false) ? 2f * gcd : 0f;
-		return heal > 0f && !DotOnParty.AnyDotOn(player.EntityId) && !DataCenter.AnyEnemyAttacks(player.GameObjectId)
+		if (heal > 0f && StatusHelper.PlayerStatusTime(false, StatusID.Invulnerability) > heal)
+		{
+			return true;
+		}
+
+		return heal > 0f && Player is { } player && ObjectHelper.GetPlayerHealthRatio() > StarfallCost && !DotOnParty.AnyDotOn(player.EntityId) && !DataCenter.AnyEnemyAttacks(player.GameObjectId)
 			&& !DataCenter.IsHostileCastingAOE && !MergedStatus.HasFlag(AutoStatus.DefenseArea) && DataCenter.BMRNextRaidwideIn > heal;
 	}
 
-	/// <summary>Returns whether the Oracle's own invulnerability is ready and set aside for Starfall.</summary>
-	private bool InvulnerabilityKeptForStarfall()
-	{
-		return SaveInvulnForStarfall && InvulnerabilityPvE.IsEnabled && InvulnerabilityPvE.Setting.ActionCheck?.Invoke() != false
-			&& !InvulnerabilityPvE.Cooldown.IsCoolingDown;
-	}
-
 	/// <summary>
-	/// Plays Starfall as the last card, where letting it lapse costs damage over time: behind the Oracle's own
-	/// invulnerability if that is ready, else only above the HP it costs. Below them it kills at once, and the damage over
-	/// time can be healed against.
+	/// Plays Starfall as the last card, where letting it lapse costs damage over time, but only above the HP it costs.
+	/// Below them it kills at once, and the damage over time can be healed against.
 	/// </summary>
 	private bool LastCardStarfall(out IAction? act)
 	{
-		return InvulnerabilityPvE.CanUse(out act, targetOverride: TargetType.Self)
-			|| (ObjectHelper.GetPlayerHealthRatio() > StarfallCost && StarfallPvE.CanUse(out act));
+		act = null;
+		return ObjectHelper.GetPlayerHealthRatio() > StarfallCost && StarfallPvE.CanUse(out act);
 	}
 }

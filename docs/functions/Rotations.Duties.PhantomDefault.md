@@ -37,8 +37,7 @@ Serves as the default rotation of the phantom jobs of the Occult Crescent: offer
 | HoldForOwnWindow() | Under "Save Phantom Attacks": the job's own window is closed. Notes since when it stands open, so it is asked on every pass over the attacks. | 1× bestätigt |
 | HoldsAimForBurst() | Whether a ready Phantom Aim waits for the burst: not in a burst now, the next one due in w s by the measured cadence, and waiting costs no use that runs in full before the last enemy falls ( CustomRotation.HoldCostsFullUse). | beschrieben |
 | InterruptAbility(IAction, out IAction?) | As DutyRotation.InterruptAbility: Offers a duty ability that interrupts an enemy's cast, asked before the job's own while an interrupt is due. | Auszug |
-| InvulnerabilityKeptForStarfall() | Returns whether the Oracle's own invulnerability is ready and set aside for Starfall. | beschrieben |
-| LastCardStarfall(out IAction?) | Plays Starfall as the last card, where letting it lapse costs damage over time: behind the Oracle's own invulnerability if that is ready, else only above the HP it costs. | beschrieben |
+| LastCardStarfall(out IAction?) | Plays Starfall as the last card, where letting it lapse costs damage over time, but only above the HP it costs. Below them it kills at once, and the damage over time can be healed against. | beschrieben |
 | Learnt(IBaseAction) | The phantom level a spell needs stands in its own check. | beschrieben |
 | MoveForwardAbility(IAction, out IAction?) | As DutyRotation.MoveForwardAbility: Offers a duty ability that carries the player forward, asked before the job's own on that command and never under Bind. | Auszug |
 | MyInterruptGCD(out IAction?) | As DutyRotation.MyInterruptGCD: Offers a duty GCD that interrupts an enemy's cast, asked before the job's own while an interrupt is due. | Auszug |
@@ -48,7 +47,7 @@ Serves as the default rotation of the phantom jobs of the Occult Crescent: offer
 | RaiseGCD(out IAction?) | As DutyRotation.RaiseGCD: Offers a duty GCD that raises a fallen player, asked before the job's own raise. Asks in this order, each under conditions of its own: base.RaiseGCD(), OccultRaisePvE, RevivePvE, base.RaiseGCD(). | Auszug |
 | ResetDeck() | Fills the phantom Oracle's deck with all four cards and forgets the current one. | beschrieben |
 | ShouldHoldBurst() | Returns whether phantom attacks should be saved: SaveForBurstWindow is on and the job's rotation is not in its burst window. | beschrieben |
-| StarfallSurvived() | Returns whether the player lives through Starfall now and through the time until the next heal: under an invulnerability, or above its cost with a heal close by - a Phantom Rejuvenation ending within a GCD, or a living healer in the party … | beschrieben |
+| StarfallSurvived() | Returns whether the player lives through Starfall now and through the time until the next heal: under a tank's invulnerability or another Oracle's that lasts until that heal - the own one takes no self (41644, A1856) -, or above its cost … | beschrieben |
 | StarfallWaitsForRejuvenation() | Returns whether Starfall should wait because a running Phantom Rejuvenation will heal the player later than the next GCD and before the Starfall card runs out. Writes one trace line per wait. | beschrieben |
 | SurvivesOwnDoom() | Whether a spell of the Necromancer may doom the player: at full HP, with no such Doom running and a living healer in the party, the player included. | beschrieben |
 | UpdateOraclePrediction() | Follows the phantom Oracle's prediction: fills the deck when the first card shows, and takes a card out once the next one follows. Clears everything without a card or without the Oracle job. | beschrieben |
