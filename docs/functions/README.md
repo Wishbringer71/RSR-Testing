@@ -93,7 +93,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Melee.Monk.MonkRotation](Rotations.Melee.Monk.MonkRotation.md) | Typ aus Rotations.Melee.Monk | 98 | 1 | 14 | 3 | 0 | 80 |
 | [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md) | Basisklasse des Jobs Ninja mit seinen Aktionen und die Rotationen für ihn. | 12 | 0 | 0 | 5 | 4 | 3 |
 | [Rotations.Melee.Ninja.BeirutaNIN](Rotations.Melee.Ninja.BeirutaNIN.md) | Typ aus Rotations.Melee.Ninja | 80 | 0 | 0 | 33 | 4 | 43 |
-| [Rotations.Melee.Ninja.NIN_Reborn](Rotations.Melee.Ninja.NIN_Reborn.md) | Typ aus Rotations.Melee.Ninja | 52 | 0 | 7 | 21 | 3 | 21 |
+| [Rotations.Melee.Ninja.NIN_Reborn](Rotations.Melee.Ninja.NIN_Reborn.md) | Typ aus Rotations.Melee.Ninja | 55 | 0 | 5 | 27 | 3 | 20 |
 | [Rotations.Melee.Ninja.NinjaRotation](Rotations.Melee.Ninja.NinjaRotation.md) | Typ aus Rotations.Melee.Ninja | 106 | 2 | 10 | 5 | 2 | 87 |
 | [Rotations.Melee.Reaper](Rotations.Melee.Reaper.md) | Basisklasse des Jobs Reaper mit seinen Aktionen und die Rotationen für ihn. | 30 | 0 | 3 | 7 | 12 | 8 |
 | [Rotations.Melee.Reaper.ReaperRotation](Rotations.Melee.Reaper.ReaperRotation.md) | Typ aus Rotations.Melee.Reaper | 108 | 0 | 12 | 4 | 0 | 92 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 50 | 177 | 0 | 21 |
-| Zusammen | | 11375 | 193 | 3117 | 4023 | 412 | 3630 |
+| Zusammen | | 11378 | 193 | 3115 | 4029 | 412 | 3629 |

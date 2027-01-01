@@ -8,13 +8,13 @@ Ein Typ aus Rotations.Melee.Ninja.
 
 ## NIN_Reborn
 
-Rotation "Reborn", a NinjaRotation. (abgeleitet)
+Concept 01, NIN, "Meisui geht erst, wenn seine 50 Ninki in die Leiste passen" and "Flächenwahl nach Potenz" (A1764). (beschrieben)
 
-[NIN_Reborn.Universal.cs](../../RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.Universal.cs) · [NIN_Reborn.cs](../../RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs)
+[NIN_Reborn.Ninki.cs](../../RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.Ninki.cs) · [NIN_Reborn.Universal.cs](../../RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.Universal.cs) · [NIN_Reborn.cs](../../RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AttackAbility(IAction, out IAction?) | Defines attack abilities to use during combat, overriding the base class implementation. | 1× bestätigt |
+| AttackAbility(IAction, out IAction?) | Defines attack abilities to use during combat, overriding the base class implementation. | beschrieben |
 | BurstMedicineWindow | True while the effect of Trick Attack or Kunai's Bane runs and no ninjutsu is being prepared, by mudra or under Ten Chi Jin, where the game lets only ninjutsu through; a Rabbit Medium counts as none. The tincture waits for this. | beschrieben |
 | CanPrepare(IBaseAction) | = action.IsEnabled && action.Info.EnoughLevelAndQuest() | abgeleitet |
 | ChoiceNinjutsu() | Sets the next ninjutsu to aim for. | beschrieben |
@@ -34,7 +34,7 @@ Rotation "Reborn", a NinjaRotation. (abgeleitet)
 | DoTenChiJin(out IAction?) | Gives the next of the three steps under Ten Chi Jin, read from what the mudra buttons show. | beschrieben |
 | DotonCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.DotonPvE | abgeleitet |
 | DotonHolds | The enemies around the Ninja live through Doton's duration and stay in the patch; a pack still following its tank walks out of it (concept 03, "Schadensflächen erst, wo die Gegner bleiben", A345, A350). | beschrieben |
-| EmergencyAbility(IAction, out IAction?) | Determines the emergency abilities to use, overriding the base class implementation. | 1× bestätigt |
+| EmergencyAbility(IAction, out IAction?) | Determines the emergency abilities to use, overriding the base class implementation. | beschrieben |
 | EmergencyGCD(IAction?, out IAction?) | As CustomRotation.EmergencyGCD: Attempts to use the Emergency GCD action. | Auszug |
 | FirstChi | = HasKassatsu ? ChiPvE\_18806 : ChiPvE | abgeleitet |
 | FirstTen | = HasKassatsu ? TenPvE\_18805 : TenPvE | abgeleitet |
@@ -51,12 +51,15 @@ Rotation "Reborn", a NinjaRotation. (abgeleitet)
 | KassatsuWindow | = InTrickAttack \|\| !TrickComes \|\| (IsShadowWalking && TrickAttackPvE.Cooldown.WillHaveOneCharge(5)) | abgeleitet |
 | KatonCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.KatonPvE | abgeleitet |
 | KeepKassatsuinBurst | True while a Ninjutsu other than the enhanced ones, Suiton and Huton waits under Kassatsu for Trick Attack or Kunai's Bane: outside the trick, no mudra under way, Kassatsu lasting at least two more GCDs and the trick to come. | beschrieben |
+| MeisuiWithRoom(out IAction?) | Meisui, and ahead of it a spender while its 50 Ninki do not fit on the gauge: they would be lost, and the spender after Meisui carries its higher potency all the same. With no spender usable Meisui goes at once, before Shadow Walker ends. | beschrieben |
 | MoveForwardGCD(out IAction?) | Defines logic for actions to take when moving forward during combat. This attribute associates the method with the Forked Raiju PvE action, indicating it's a relevant ability when considering movement-based actions. | 1× bestätigt |
+| NinkiOverflowsWith(uint) | Whether the gauge, with what actionId puts on it by its tooltip, would pass its maximum. | beschrieben |
 | NoActiveNinjutsu | = AdjustId(ActionID.NinjutsuPvE) == ActionID.NinjutsuPvE | abgeleitet |
 | OnFrameUpdate() | Keeps the ninjutsu aim current each frame: clears it when the ninjutsu went out, failed as Rabbit Medium, lost Kassatsu or combat ended, and chooses a new one with enemies in maximum range (out of combat only with CombatMudra and full … | beschrieben |
 | RabbitMediumCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.RabbitMediumPvE | abgeleitet |
 | RaitonCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.RaitonPvE | abgeleitet |
 | SetNinjutsu(IBaseAction) | Sets the ninjutsu to aim for and forgets the last sent step when the aim changes; ignored for null, during Rabbit Medium and while mudras for an existing aim are already under way. | beschrieben |
+| SpendNinki(out IAction?) | Spends 50 Ninki: Hellfrog Medium or its upgrade where it deals more to the enemies it reaches, else Bhavacakra or its upgrade. False when neither can go. | beschrieben |
 | SuitonCurrent | = AdjustId(ActionID.NinjutsuPvE) == ActionID.SuitonPvE | abgeleitet |
 | SuitonFollowsKassatsu | Kassatsu runs without Shadow Walker, and a mudra charge is there before Trick Attack or Kunai's Bane comes back: the strong ninjutsu takes Kassatsu now and Suiton follows on that charge. | beschrieben |
 | SuitonWindow | = ShadowWalkerNeeded && TrickAttackPvE.Cooldown.WillHaveOneCharge(10) | abgeleitet |

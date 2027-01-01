@@ -5595,16 +5595,6 @@
   },
   {
    "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
-   "code": "if ((!Presses(TrickAction) || (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19))) && !WaitsFor(TenChiJinPvE) && MeisuiPvE.CanUse(out act))",
-   "values": [
-    "19"
-   ],
-   "status": "exception",
-   "loop": "A1540",
-   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
-  },
-  {
-   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
    "code": "if ((InTrickAttack || !TrickComes) && (!IsShadowWalking || !MeisuiPvE.EnoughLevel) && !TenPvE.Cooldown.ElapsedAfter(30) && TenChiJinPvE.CanUse(out act))",
    "values": [
     "30"
@@ -5887,17 +5877,6 @@
    "status": "exception",
    "loop": "A1603",
    "reason": "Upstream's opening seconds in which both charges go; only the window beside it is new."
-  },
-  {
-   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
-   "code": "if (Ninki == 100 || Ninki + ActionTooltip.GaugeGain(nextGCD.AdjustedID) > 100)",
-   "values": [
-    "100",
-    "100"
-   ],
-   "status": "exception",
-   "loop": "A1603",
-   "reason": "The capacity of the Ninki gauge, a constant of the game; the threshold itself follows from the next weaponskill's tooltip."
   },
   {
    "file": "RotationSolver/Engine/Helpers/PositionalMove.cs",
@@ -6447,6 +6426,36 @@
    "status": "exception",
    "loop": "A1763",
    "reason": "The place of the synced level in the same list (parameter 72 in the texts)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.Ninki.cs",
+   "code": "private const byte NinkiMax = 100;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1764",
+   "reason": "The capacity of the Ninki gauge, a constant of the game that no tooltip states; what overflows follows from the tooltip's gain."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "if ((!Presses(TrickAction) || (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19))) && !WaitsFor(TenChiJinPvE) && MeisuiWithRoom(out act))",
+   "values": [
+    "19"
+   ],
+   "status": "exception",
+   "loop": "A1764",
+   "reason": "Upstream's figure, unchanged; the line now only spends Ninki first where Meisui's would overflow."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "if ((!TenChiJinPvE.Cooldown.IsCoolingDown || StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.ShadowWalker)) && TrickAttackPvE.Cooldown.IsCoolingDown && MeisuiWithRoom(out act))",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1764",
+   "reason": "Upstream's figure, unchanged; two GCDs leave room for the spender and for Meisui itself."
   }
  ]
 }

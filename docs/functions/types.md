@@ -540,7 +540,7 @@
 | NextActionWindow | Small info window that shows the next action as a clickable icon under a GCD progress bar, optionally with its hotbar key and, in teaching mode, its target. | [UI.Windows](UI.Windows.md#nextactionwindow) |
 | NightmareWatch | Concept 01, C1 "Albtraum der Dressur" (A1258): which kinds of enemies a Nightmare holds, as this session has shown it - one that landed, one the game reported … | [Engine.Helpers](Engine.Helpers.md#nightmarewatch) |
 | NIN\_DefaultPvP | Rotation "Default PVP", a NinjaRotation. | [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md#nin_defaultpvp) |
-| NIN\_Reborn | Rotation "Reborn", a NinjaRotation. | [Rotations.Melee.Ninja.NIN_Reborn](Rotations.Melee.Ninja.NIN_Reborn.md#nin_reborn) |
+| NIN\_Reborn | Concept 01, NIN, "Meisui geht erst, wenn seine 50 Ninki in die Leiste passen" and "Flächenwahl nach Potenz" (A1764). | [Rotations.Melee.Ninja.NIN_Reborn](Rotations.Melee.Ninja.NIN_Reborn.md#nin_reborn) |
 | NinjaRotation | Provides the Ninja base for rotations: gauge values, mudra and replaced-action checks, area against single-target choices by potency, and the settings of its … | [Rotations.Melee.Ninja.NinjaRotation](Rotations.Melee.Ninja.NinjaRotation.md#ninjarotation) |
 | BeirutaNIN.NinjutsuExecutionDef | Recipe for one ninjutsu: the queued action it answers, the check that the mudras already form it, its final cast and the mudra steps leading there. | [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md#beirutaninninjutsuexecutiondef) |
 | BeirutaNIN.NINPotionPreset | One of Standard0611, Standard0510. | [Rotations.Melee.Ninja](Rotations.Melee.Ninja.md#beirutaninninpotionpreset) |

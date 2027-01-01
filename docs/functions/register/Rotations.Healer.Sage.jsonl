@@ -193,7 +193,7 @@
 {"k":"SGE_Reborn.KrasisAhead(IBaseAction, ref IAction?)","c":"33bbb84716ff","t":"93aad3fa71a9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SGE_Reborn.OnFrameUpdate()","c":"aab9f127475d","x":"Decides each frame which spell the next Eukrasia is for. Keeps the countdown's choice until it is used up or the countdown was cancelled, and drops Eukrasia when it stands in combat for 2 seconds with no GCD coming.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SGE_Reborn.OpenerStrategy","c":"73ccdd479011","s":"2026-12-31T18:00Z"}
-{"k":"SGE_Reborn.OwnBarriers()","c":"a816ea7de596","t":"cc01b906a67d","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SGE_Reborn.OwnBarriers()","c":"419846f1f0a9","t":"5744562a637f","w":"session-1764","s":"2027-01-01T06:21Z","v":[]}
 {"k":"SGE_Reborn.PackOnTankInReach()","c":"6372e2e62668","t":"62479d0c7851","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
 {"k":"SGE_Reborn.PauseBarrierDue(out TargetType)","c":"275e3c80c9ab","t":"5202cb105b44","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SGE_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"b8e4fe53dca9","s":"2026-12-31T20:24Z"}

@@ -189,7 +189,6 @@ public sealed partial class DRG_Reborn : DragoonRotation
 			var lsLowLevel =
 				(!DisembowelPvE.EnoughLevel && nextGCD.IsTheSameTo(true, VorpalThrustPvE)) ||
 				(!FullThrustPvE.EnoughLevel && nextGCD.IsTheSameTo(true, VorpalThrustPvE, DisembowelPvE)) ||
-				(!LanceChargePvE.EnoughLevel && nextGCD.IsTheSameTo(true, DisembowelPvE, FullThrustPvE)) ||
 				(!BattleLitanyPvE.EnoughLevel && nextGCD.IsTheSameTo(true, FullThrustPvE)) ||
 				(!CoerthanTormentPvE.EnoughLevel && nextGCD.IsTheSameTo(true, SonicThrustPvE)) ||
 				(!SonicThrustPvE.EnoughLevel && nextGCD.IsTheSameTo(true, DoomSpikePvE)) ||

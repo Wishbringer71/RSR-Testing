@@ -46377,6 +46377,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 *Geprüft und unverändert:* `HealsToo`, `StatesDamage`, `HandlesGuard`, `AppliesCrowdControl`, `IsBarredWhileBound` behalten je Aktion ein Ja oder Nein ohne Stufe. `HealsToo` liest den rohen Text mit allen Zweigen.
 *Prüfgrad:* statisch an Blatt und Quelltext, Bau 0 Fehler, 0 Warnungen; im Spiel nicht beobachtet.
 
+### A1764 · Ninja gibt Ninki aus, bevor Meisui die Leiste überfüllt; Toxikon zählt die eigene Prognosis; Life Surge ab Stufe 26 nur auf Full Thrust (01.01.2027)
+*Anlass:* Schritt 3, Codefragen aus der Prüfung von Konzept 01.
+*Befund Ninja:* `MeisuiPvE` prüfte Kassatsu, Kampf und Ten Chi Jin, nicht die Leiste. Meisui bringt 50 Ninki; die Abfrage steht in `EmergencyAbility`, also vor jeder Ausgabe. Lagen mehr als 50, verfiel der Überschuss, bei voller Leiste ein ganzer Zesho Meppo (700 Potenz) je Meisui. `GaugeGain` las den Zuwachs nicht, weil der Wirktext „increasing the Ninki Gauge by 50“ sagt statt „Increases …“. Dieselbe Klasse an Ikishoten, Infuriate, Soul Slice, Soul Scythe, Blood Weapon und Dokumori gesucht: alle fragen den Platz ab; Barrel Stabilizer und Bloodfest füllen keine volle Leiste. In 43 Mitschnitten kein eigenes Meisui.
+*Jetzt:* `MeisuiWithRoom` gibt zuvor Ninki aus; `SpendNinki` hält die Wahl zwischen Fläche und Einzelziel einmal statt zweimal. *Verworfen:* Meisui über 50 sperren – hält eine andere Regel die Ausgabe zurück, liefe Shadow Walker ab. *Stärkste Gegenthese:* Ten Chi Jin kommt einen Einschub später. Es steht im Fenster von 15 s, und der Zesho Meppo fällt ebenfalls darin.
+*Befund Weiser:* Konzept 01 nennt beide Barrieren, deren Verzehr einen Stich gibt; gezählt wurde nur Eukrasian Diagnosis. Das Merkmal Addersting (Zeile 373) nennt auch die eigene Eukrasian Prognosis. Mit drei Stichen unter ihr ging kein Toxikon am einzelnen Ziel, und der nächste Stich verfiel. *Jetzt* zählt sie auf dem Weisen.
+*Befund Dragoon:* Auf Stufe 26 bis 29 nahm auch Disembowel (Kombo 250 auf Stufe 100) Life Surge, obwohl Full Thrust (380) in derselben Runde folgt. Zeile entfernt; Full Thrust steht in `lsOnBigHit`.
+*Am Code geprüft, ohne Befund:* Himmlischer Schild (BossModReborn drückt ihn in eigener Reihe, RSR drückt dann nicht erneut, weil der Status zählt), Forked Raiju (`MoveForwardGCD` mit `ForkedUse` als Schalter), Energy Drain vor Dissipation, Sonic Break, Kardion, Königin vor einer Pause, Perfect Balance auf 68 und 69 (Brotherhood nicht gelernt zählt als bereit), NoClippy.
+*Prüfgrad:* statisch am Wirktext, Bau 0 Fehler, 0 Warnungen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

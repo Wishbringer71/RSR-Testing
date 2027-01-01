@@ -29,7 +29,7 @@ internal static partial class ActionTooltip
 	private static readonly Regex StatedHealerCurePotency = new(@"[Cc]ure potency is increased to (?<value>\d[\d,]*) when you are under", RegexOptions.Compiled);
 	private static readonly Regex StatedPositionalPotency = new(@"(?m)^(?<value>\d[\d,]*) when executed from a target's", RegexOptions.Compiled);
 	private static readonly Regex StatedFuryPotency = new(@"Fury Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
-	private static readonly Regex StatedGaugeGain = new(@"Increases (?:[A-Z]\w+ )+Gauge by (?<value>\d+)", RegexOptions.Compiled);
+	private static readonly Regex StatedGaugeGain = new(@"(?:Increases|increasing the) (?:[A-Z]\w+ )+Gauge by (?<value>\d+)", RegexOptions.Compiled);
 	private static readonly Regex StatedGaugeCost = new(@"Gauge Cost: (?<value>\d+)", RegexOptions.Compiled);
 	private static readonly Regex StatedHealthBelow = new(@"HP is below (?<value>\d{1,3})%", RegexOptions.Compiled);
 	private static readonly Regex StatedPeakHealth = new(@"maximum value when the target has (?<value>\d{1,3})% HP or less", RegexOptions.Compiled);

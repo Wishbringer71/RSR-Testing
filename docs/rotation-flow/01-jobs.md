@@ -824,7 +824,7 @@ bei drei Gegnern überschlägig ein kleiner Gewinn, ab fünf ein Verlust. (b) Li
 halten: Lance Charge geht in derselben Prüfung davor, und ein Rudel lebt selten lange genug, um eine gehaltene Ladung noch zu nutzen.
 *Preis:* Endet das Rudel kurz vor dem Boss, fehlt dort eine Ladung bis zu 40 s.
 
-**Life Surge nur auf die großen Finisher** (A933). Ein Nebenfinisher bekommt Life Surge nur, wenn Battle Litany vor dem
+**Life Surge nur auf die großen Finisher** (A933). Auf Stufe 26 bis 29 ist das Full Thrust, nicht Disembowel. Ein Nebenfinisher bekommt Life Surge nur, wenn Battle Litany vor dem
 nächsten GCD endet und Life of the Dragon noch läuft; dann fiele der große Treffer heraus. Ohne Life of the Dragon
 bleibt die Ladung auch dann (Upstreams Bedingung, beibehalten). Life Surge macht den nächsten Waffenskill kritisch; den
 größten
@@ -1022,6 +1022,14 @@ Fenster vor Ablauf, fällt es im letzten GCD, nicht während einer Mudra-Ausfüh
 höbe: gemessen am Zuwachs, den sein Wirktext nennt (5 bis 15), nicht erst bei 100. Bei 100 war der Überlauf schon geschehen, je Fall bis zu 15
 von 50 Ninki. *Verworfen:* Upstreams feste 90 (7.5.8.36): Vor Spinning Edge (5) gäbe sie Ninki her, das noch ins Fenster passte. Der
 Zuwachs durch Bunshin (5 je Treffer des Schattens) steht in keinem Text der nächsten Aktion; unter Bunshin kann ein Rest überlaufen.
+
+**Meisui geht erst, wenn seine 50 Ninki in die Leiste passen.** Meisui füllt 50 Ninki und hebt den nächsten Zesho Meppo von 700 auf 850, Bhavacakra
+von 400 auf 550 (Wirktext). Liegen mehr als 50, geht zuvor Bhavacakra, Zesho Meppo oder die Flächenfassung, in derselben Wahl wie außerhalb. Es gilt
+für jeden Anlass von Meisui: vor Ten Chi Jin, in den letzten zwei GCDs von Shadow Walker und ohne nahendes Trick-Fenster. *Im Kampf:* Mit voller Leiste verfielen sonst 50
+Ninki, alle 120 s ein Zesho Meppo mit 700 Potenz. *Preis:* Meisui und das Ten Chi Jin dahinter kommen einen Einschub später. *Gegenthesen:* (1) *Der
+Bonus von Meisui ginge verloren?* Nein: Die Ausgabe steht vor Meisui, der nächste Zesho Meppo danach trägt ihn. (2) *Shadow Walker läuft ab?* Die Regel beginnt zwei GCDs
+vorher, mit mindestens zwei Einschüben. (3) *Bunshin fehlen danach 50 Ninki?* Nein: Meisui bringt sie. *Verworfen:* Meisui ganz sperren, solange mehr als 50 liegen (wie
+Dokumori über 60): Hält Bunshin oder Mug die Ausgabe zurück, liefe Shadow Walker ab, und Meisui fiele aus.
 
 **Doton gilt als gewirkt, sobald es liegt** (A1603). Bleibt Doton als Ziel der Mudra stehen, obwohl die Fläche schon liegt und keine Mudra
 läuft, wird das Ziel gelöscht; sonst plante der Ninja kein weiteres Ninjutsu.

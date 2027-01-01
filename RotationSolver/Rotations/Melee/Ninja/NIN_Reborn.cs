@@ -247,7 +247,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			return true;
 		}
 
-		if ((!TenChiJinPvE.Cooldown.IsCoolingDown || StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.ShadowWalker)) && TrickAttackPvE.Cooldown.IsCoolingDown && MeisuiPvE.CanUse(out act))
+		if ((!TenChiJinPvE.Cooldown.IsCoolingDown || StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.ShadowWalker)) && TrickAttackPvE.Cooldown.IsCoolingDown && MeisuiWithRoom(out act))
 		{
 			return true;
 		}
@@ -297,7 +297,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			}
 
 			// If Trick Attack is on cooldown but will not be ready soon, considers using Meisui to recover Ninki.
-			if ((!Presses(TrickAction) || (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19))) && !WaitsFor(TenChiJinPvE) && MeisuiPvE.CanUse(out act))
+			if ((!Presses(TrickAction) || (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19))) && !WaitsFor(TenChiJinPvE) && MeisuiWithRoom(out act))
 			{
 				return true;
 			}
@@ -365,13 +365,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 		if ((!InMug || InTrickAttack)
 			&& (!WaitsFor(BunshinPvE, notWithin: 10) || HasPhantomKamaitachi || MugPvE.Cooldown.WillHaveOneCharge(2) || SavedForNothing(BunshinPvE)))
 		{
-			if (HellfrogMediumPvE.CanUse(out act, skipAoeCheck: !BhavacakraPvE.EnoughLevel)
-				&& (!BhavacakraPvE.EnoughLevel || HellfrogOutdamagesBhavacakra(HellfrogMediumPvE.Target.AffectedTargets.Length)))
-			{
-				return true;
-			}
-
-			if (BhavacakraPvE.CanUse(out act))
+			if (SpendNinki(out act))
 			{
 				return true;
 			}
@@ -383,15 +377,9 @@ public sealed partial class NIN_Reborn : NinjaRotation
 		}
 
 		// Before the next GCD puts the gauge over 100, by the gain its tooltip states (concept 01, A1603).
-		if (Ninki == 100 || Ninki + ActionTooltip.GaugeGain(nextGCD.AdjustedID) > 100)
+		if (Ninki == NinkiMax || NinkiOverflowsWith(nextGCD.AdjustedID))
 		{
-			if (HellfrogMediumPvE.CanUse(out act, skipAoeCheck: !BhavacakraPvE.EnoughLevel)
-				&& (!BhavacakraPvE.EnoughLevel || HellfrogOutdamagesBhavacakra(HellfrogMediumPvE.Target.AffectedTargets.Length)))
-			{
-				return true;
-			}
-
-			if (BhavacakraPvE.CanUse(out act))
+			if (SpendNinki(out act))
 			{
 				return true;
 			}
