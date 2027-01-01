@@ -333,7 +333,7 @@ public partial class CustomRotation
 			if (!DataCenter.MergedStatus.HasFlag(AutoStatus.NoCasting))
 			{
 				// Concept 08, "Schaden über Zeit: HoT gegen DoT": a heal over time on
-				// whom an enemy's damage over time alone takes below the single-heal threshold before it ends - after every
+				// whom an enemy's damage over time takes below the single-heal threshold before it ends - after every
 				// heal, defence and raise above, ahead of the damage GCDs.
 				if (CanCastHeals && HotAgainstDot(out act))
 				{

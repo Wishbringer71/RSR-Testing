@@ -46732,6 +46732,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Konzept 02:* Der Rückgewinn durch Toxikon II entfällt, wenn die Barriere jeden GCD bricht. Die Rangfolge bleibt: Die Vorgabe verlangt die Erneuerung, und sie schützt den Tank am stärksten, wenn er am meisten Schaden nimmt. Bloodbath ohne Gegner in Reichweite bringt fast nichts statt nichts.
 - *Prüfgrad:* Code gelesen.
 
+### A1800 · Konzept 08 an den Code angeglichen (01.01.2027)
+
+- *Anlass:* Zehn Abweichungen und ein Widerspruch im Konzept aus den Codefragen K08; in allen war der Code richtig. Im Kampf ändert sich nichts.
+- *Falsch war:* Divine Caress verfalle ohne Folgetreffer (RSR legt es in den letzten zwei GCDs von Divine Grace); die Vorausheilung heile mit Einzelheilungen (sie setzt nur die Flächenflaggen); Nahkämpfer und Magier hielten Feint und Addle im Rudel über die Gegnerzahl (nur der Tank hält Reprisal, weil nur bei ihm der Pull den Abwehrpfad öffnet); Resega bis zur Hälfte der Träger (es muss weniger als die Hälfte sein); ein bereiter GCD gehe immer vor (Notfallheilung und Minderung in der letzten Lücke gehen vor ihm, A479, A1754); nur der Tankbuster-Plan rechne die Barriere voraus (vier Fragen tun es); die Trefferliste von BossModReborn sei nicht lesbar (seit 7.5.8.40 ist sie es, A1701; eine Größe nennt sie weiter nicht).
+- *Zahlen:* `stun_coverage.py` gibt bei GCD 2,4 s 7,06 gegen 8,00 s und bei 2,0 s 8,00 gegen 9,00 s, nicht 7,2/8,1 und 8,0/8,5 (auch A1285). Der Einschub gewinnt unter Presence of Mind damit 1,0 s je Gegner statt 0,5 s; die Regel trägt das stärker als angegeben.
+- *Ergänzt:* Afflatus Solace wartet wie Afflatus Rapture auf den angekündigten Raidwide.
+- *Code:* zwei Kommentare zu HoT gegen DoT sagten „allein“; angekündigte Treffer bekannter Größe zählen mit.
+- *Prüfgrad:* Code gelesen, Skript ausgeführt, Compile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

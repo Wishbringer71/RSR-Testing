@@ -325,8 +325,9 @@ Nicht-Heiler-Einstellungen.
     ihr bekommt ein zweiter Treffer bis 30 s nach Linderung Göttliche Umarmung und Glockenspiel, bis 60 s
     nur Glockenspiel. Das ist sein Prinzip aus „Wozu die
     Aussetzbedingungen da sind": strecken statt verdoppeln, solange die Gruppe hält.
-  - **Preis:** Divine Caress verfällt mit Divine Grace (30 s ab Temperance) und bleibt in den letzten
-    10 s nutzbar. Kommt dort kein Treffer, ist es verloren. Ohne Streckung fiele es auf denselben
+  - **Preis:** Divine Caress endet mit Divine Grace (30 s ab Temperance) und bleibt in den letzten
+    10 s nutzbar. Kommt dort kein Treffer, legt RSR es in den letzten zwei GCDs trotzdem; verloren ist die Barriere nur,
+    wenn auch danach nichts trifft. Ohne Streckung fiele es auf denselben
     Treffer wie Temperance; welches von beiden mehr wert ist, hängt am Abstand der Treffer. Die
     Schranke deckt den Fall, in dem es auf den ersten Treffer ankommt.
   - Wann Glockenspiel fällt und wie die Serie gezählt wird, steht in
@@ -478,7 +479,8 @@ Pictomancer und Tänzer, deren Text ohne Ausnahme gilt.
     AOE scenarios“ (ab Werk aus). Herz des Korunds geht mit „Full target usage“ auch im Heilpfad auf ein Mitglied der
     kritischen Klasse (Konzept 09, „Hilfe für das Ziel eines Tankbusters“).
   - *Wen erst der angekündigte Flächentreffer in die kritische Klasse brächte:* Fehlen ihm LP, heilt RSR ihn vor dem
-    Treffer (`AnnouncedHitCallsForHealFirst`), beim Heiler mit denselben Mitteln. Steht er voll, nimmt der Treffer über
+    Treffer (`AnnouncedHitCallsForHealFirst`), und zwar mit Flächenheilungen: Die Vorausheilung setzt nur deren Flaggen. Einzelheilungen
+    bekommt er vor dem Treffer erst, wenn seine eigene Schwelle greift. Steht er voll, nimmt der Treffer über
     85 % und droht allen; dann antwortet die Gruppenminderung. Eine Einzelbarriere deckte einen von acht.
   - *Ausgeschlossen:* die Schranke der Einzelabwehr für Damage Dealer zu öffnen. Sie gibt den Weg für alles frei, was sie
     zurückhält, also auch Camouflage und Schutzwall, die ihm nichts nützen und dem Tank fehlen.
@@ -724,7 +726,7 @@ und die Regel urteilt selbst über den Treffer (Konzept 13, „Wen die Unterdrü
 
 **Eine Heilung, die nur gegen Ressourcenüberlauf fällt, wartet bis nach dem angekündigten Treffer**
 (`CustomRotation.HealForResourceWaitsForAreaHit`, A292): solange Flächenschaden angekündigt und nicht gelandet
-ist (`DataCenter.AreaHitAnnounced`, die Erkennung ohne Minderungsurteil). Im Profil haben zwei Heiler eine solche Heilung: der Weißmagier Afflatus Rapture bei vollen
+ist (`DataCenter.AreaHitAnnounced`, die Erkennung ohne Minderungsurteil). Im Profil haben zwei Heiler eine solche Heilung: der Weißmagier Afflatus Rapture und Afflatus Solace bei vollen
 Lilien (`Use Lily at max stacks/about to overcap`) und im Laufen, der Weise Druochole bei drei Stapeln Addersgall. Kurz vor einem Raidwide gewirkt, landete sie auf voller
 Gesundheit; nach ihm heilt derselbe GCD, was der Raidwide nahm, und die Blutlilie füllt sich gleich. *Preis:* Bei voller
 Leiste steht die Uhr (gemessen, Konzept 01, „Druochole bei drei Stapeln Addersgall“); das Warten kostet die Sekunden bis zum Treffer, bei 5 s ein Viertel einer Lilie oder eines Stapels.
@@ -1088,7 +1090,8 @@ die reaktive Ebene nichts sieht: ohne Wirkbalken, bei einem unterbrechbaren Cast
 ungelisteten Cast unter einem GCD und außerhalb des Ein-GCD-Fensters (Grenze in „Die eigene Messung ersetzt BossModReborn dort, wo sie es kann“).
 
 **Gruppenminderungen nur über diese Ebenen.** Feint, Addle und Reprisal fallen bei jedem Job allein in den
-Abwehrpfaden: für einen angekündigten oder gemessenen Treffer und, ohne Modul, über die Gegnerzahl („Der Ausfall ist
+Abwehrpfaden: für einen angekündigten oder gemessenen Treffer und, wo der Pull den Pfad öffnet, über die Gegnerzahl. Das gilt nur beim Tank: Im Rudel ohne
+angesagten Treffer hält er Reprisal aufrecht, Nahkämpfer und Magier halten Feint und Addle dort nicht („Der Ausfall ist
 still, und das ist der eigentliche Mangel“). Auch der Zweig des Samurai unter seiner
 eigenen Gesundheitsschwelle („Health threshold needed to use Tengentsu/ThirdEye outside of AOE mit scenarios.", deren
 Text nur Tengentsu und Third Eye nennt) wirkt nur diese beiden, kein Feint; sonst fehlte Feint für den nächsten
@@ -1119,9 +1122,9 @@ selbst ab (`StatusProvide` mit `StatusFromSelf = false`, dieselbe Liste wie die 
 **Der Ausfall ist still, und das ist der eigentliche Mangel.** Beide Ausfallarten — kein Modul, oder ein Modul, das
 Raidwides nicht führt — erreichen den Baum als `float.MaxValue`, und jede Prüfung gegen ein Zeitfenster liest das als
 „es kommt nichts". Eine ausbleibende Minderung sieht damit aus wie ein ruhiger Kampf. Die Diagnoseseite „BMR Data" nennt
-das aktive Modul und, je Ereignisart, ob es dafür überhaupt eine Vorhersage liefert. Ohne Modul hält
-`ShouldSustainMitigationDebuff` die Gegner-Debuffs über die Gegnerzahl (`MitigationSustainHostileCount`) aufrecht, weil
-Trash meist kein Modul hat: sobald der Debuff auf dem Ziel fehlt oder in so vielen GCDs endet, wie die Einstellung der
+das aktive Modul und, je Ereignisart, ob es dafür überhaupt eine Vorhersage liefert. Innerhalb der Abwehrpfade hält
+`ShouldSustainMitigationDebuff` die Gegner-Debuffs auch über die Gegnerzahl (`MitigationSustainHostileCount`) aufrecht, mit Modul wie ohne, weil
+Trash meist keins hat; einen Abwehrpfad öffnet die Gegnerzahl selbst nicht. Aufgefrischt wird, sobald der Debuff auf dem Ziel fehlt oder in so vielen GCDs endet, wie die Einstellung der
 Aktion nennt („GCDs left on the DoT or status when it is reapplied"; keine feste Zahl an der Einstellung vorbei,
 A340).
 
@@ -1303,9 +1306,9 @@ auf der Gegenseite nicht** — geprüft an BossmodReborns Quelltext am 20.09.202
 | `Timeline.NextRaidwideIn` | `module.StateMachine.NextTransitionWithFlag(StateHint.Raidwide)` — ein **Zustandsübergang**, den der Modulautor als Raidwide markiert hat | keiner; es gibt keinen Cast dahinter |
 | `Hints.NextRaidwideDamageIn` | Aktivierungszeit des ersten `PredictedDamage`-Eintrags dieses Typs | keiner; `DamagePrediction` (BossModReborn) trägt genau `Players`, `Activation`, `Type` |
 
-**Und selbst mit Größen wäre der gemeldete Fall nicht zu lösen:** Die Vorhersageliste wird nicht herausgegeben. Jeder
-Endpunkt liefert den **ersten** passenden Eintrag. „Es kommen zwei, der zweite ist der große" ist über die Schnittstelle
-nicht lesbar.
+**Auch die ganze Trefferliste löst den gemeldeten Fall nicht:** BossModReborn gibt ab 7.5.8.40 jeden vorhergesagten Treffer mit Art,
+Zeitpunkt und Getroffenen heraus („Wann eine BossModReborn-Vorhersage ihn betrifft“, *Die ganze Trefferliste*). Dass zwei kommen, ist damit
+lesbar; dass der zweite der große ist, nicht, denn eine Größe nennt kein Eintrag.
 
 **Daraus folgt die Bauform, nicht aus Bequemlichkeit:** Was gerade läuft, ist die einzige Größeninformation, die in
 diesem Moment vorliegt. Die Regel ist deshalb so gut, wie diese Zuordnung trifft — und nicht besser.
@@ -1823,7 +1826,7 @@ fällt – und das ist selten.
 - *Laufender HoT:* senkt die Heilschwellen (Konzept 07, „Ein laufender HoT senkt die Heilschwellen“); wie stark er gegen
   den Strom ist, weiß die Senkung nicht.
 - *Womit:* je Job; beim Weißmagier Afflatus solatii zuerst, dann Regen, solange das Ziel über `RegenHeal` (30 %) steht
-  und keins trägt, sonst Cure II; für die Gruppe Afflatus laetitiae zuerst, Resega, wenn höchstens die Hälfte der
+  und keins trägt, sonst Cure II; für die Gruppe Afflatus laetitiae zuerst, Resega, wenn weniger als die Hälfte der
   Gruppe es trägt; Regen auf dem Tank im Pull (`TryPullUpkeepOnTank`, A184). Lilien leert RSR vor dem Überlauf auch
   ohne Bedarf, nach einem angekündigten Raidwide statt davor (`UseLilyWhenFull`, A292).
 
@@ -2062,7 +2065,7 @@ Aufgebaut nach dem Loop in A432:
   alle seine DoTs entfernbar sind und keiner davon auch auf einem anderen Mitglied liegt; den lässt die Reinigung des
   Heilers diesem Pfad (Konzept 07, „Reinigung oder Heilung", A565).
 - *Von oben:* nur ein Mitglied, das jetzt über seiner Schwelle steht. Wer schon darunter ist, ist der Fall der
-  Heilschwellen; dorthin bringt ihn nicht mehr „der DoT allein", wie der Optionstext sagt.
+  Heilschwellen; dort ist nicht mehr der DoT die Ursache.
 - *Schutzbedingungen der Einzelheilung:* dieselben Ausnahmen (Heilung wirkungslos, Halten für Living Dead) und die
   niedrigere Schwelle unter einer Unverwundbarkeit wie bei der Einzelheilung, aus einem gemeinsamen Helfer
   (`ObjectHelper.TryHealSingleThreshold`); der Hauptschalter der automatischen Heilung und die Heilsperre von M11S
@@ -2706,8 +2709,9 @@ Wirkung einmal gesehen hat und die Zeit reicht. Messweg: die Zeile „learned: �
   deshalb nicht gebaut; ihr erster Irrtum kostete denselben GCD, den sie sparen soll.
 - *Wiederholtes Wirken:* Wirkt der geweckte Gegner erneut, kostet jeder Abbruch wieder einen GCD.
 - *Gewählt, aber nicht gewirkt:* Die Wahl gilt nur für den Augenblick; bewegt er sich danach oder fällt ein Mitglied in
-  die kritische Klasse, geht der GCD anders – beides gewollt. Ein oGCD schließt das Fenster nicht: Ein bereiter GCD geht
-  im Dispatch immer vor, und Fähigkeiten ruhen in den letzten 0,5 s vor ihm (`CustomRotation.Ability`). Siebenmal an den
+  die kritische Klasse, geht der GCD anders – beides gewollt. Ein oGCD schließt das Fenster nicht: Fähigkeiten ruhen vor einem bereiten GCD, sobald die gemessene
+  Aktionssperre nicht mehr davor passt (`ActionHelper.AbilityStillFits`). Ausgenommen sind die Notfallheilung eines kritischen Mitglieds und die
+  Minderung in der letzten Lücke vor einem angesagten Treffer; dann fällt der Schlaf eine Aktionssperre später. Siebenmal an den
   Abenden des 28. und 29.10.2026 ging ein gewählter Schlaf nicht hinaus (A453, A457); in einem Fall webte RSR 0,9 s nach
   der Wahl eine Fähigkeit, obwohl der GCD nach höchstens 0,3 s bereit war – der Schlaf war da schon nicht mehr der
   gewählte GCD. Am 11.11.2026 (A738) war es Bewegung: Schlummer gewählt bei 6,7 s Rest und 5,7 s Bedarf; als der GCD
@@ -3294,7 +3298,8 @@ je Mitglied steht (`RecordedHP`, `GetCorrectedTTK`, A91), und die Vorausschau
 Puffer, aus dem die Überlebensbewertung ihre Antwort zieht.
 
 **Die Restzeit der Barriere** ist die zweite Hälfte dieser Frage: Eine Barriere, die vor dem Treffer ausläuft, fängt
-nichts ab. Der einzige Leser, der vorausrechnet, ist der Tankbuster-Plan (`TankbusterForecast.BarrierAt`). Das Spiel nennt
+nichts ab. Vorausgerechnet wird an einer Stelle (`TankbusterForecast.BarrierAt`), und jede Frage nach einem kommenden
+Treffer liest sie: der Tankbuster-Plan, die Hilfe für den Zieltank, die Vorausheilung und die Gruppenminderung. Das Spiel nennt
 nur die Summe aller Barrieren, nicht den Anteil je Status; deshalb zählt sie nur, wenn auch die kürzeste bis zum Treffer
 hält, sonst gar nicht.
 - *Fehler und Preis* (A1522, 27 Mitschnitte): Bei 34 von 1.634 Zauberleisten auf einen Tank, 2 %, stand eine kurze
@@ -3724,7 +3729,7 @@ Verzug, Zeit ab Beginn des ersten Wirkens:
 | Sanctus auf Sanctus (GCD 2,5 s) | 3,9 | 5,5 | 6,4 | 6,5 | **7,0** |
 | ein Zauber dazwischen | 3,9 | 5,1 | 6,1 | 6,9 | **7,8** |
 
-Bei GCD 2,4 s sind es 7,2 gegen 8,1 s, unter Presence of Mind (GCD 2,0 s, Wirkzeit 1,2 s) 8,0 gegen 8,5 s. Die Zahlen
+Bei GCD 2,4 s sind es 7,1 gegen 8,0 s, unter Presence of Mind (GCD 2,0 s, Wirkzeit 1,2 s) 8,0 gegen 9,0 s. Die Zahlen
 stammen aus `.github/scripts/audit/stun_coverage.py` (Aufruf mit GCD und Wirkzeit), das die Regel GCD für GCD simuliert
 und einen Selbsttest an Folgen aus den Mitschnitten trägt.
 

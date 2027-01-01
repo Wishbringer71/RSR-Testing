@@ -239,7 +239,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | HolySheltronPays() | Whether the barrier of Holy Sheltron pays: an enemy has the player as his target and spends it, or one stands where it bursts when nobody does (concept 25, "PvP: Jobs", A1495). | 1× bestätigt |
 | HostileOutputPercent(IBattleChara) | What share of its damage output a hostile still has, in percent, given the throttles on it. | 1× bestätigt |
 | HostileTarget | The last attacked hostile target. | 1× bestätigt |
-| HotAgainstDot(out IAction?) | A heal over time on a party member whom an enemy's damage over time alone takes below the single-heal threshold before a heal over time laid now would run out (concept 08, "Schaden über Zeit: HoT gegen DoT", A432). | 1× bestätigt |
+| HotAgainstDot(out IAction?) | A heal over time on a party member whom an enemy's damage over time, with the announced hits of known size, takes below the single-heal threshold before a heal over time laid now would run out (concept 08, "Schaden über Zeit: HoT gegen … | beschrieben |
 | HotAgainstDotByJob(out IAction?) | The job's heals over time against an enemy's damage over time, through TryHotAgainstDot. | 1× bestätigt |
 | HpPotions | = Consumables.HpPotions | abgeleitet |
 | ICustomRotation.Configs | = \_configs | abgeleitet |
@@ -399,7 +399,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | MyInterruptGCD(out IAction?) | Attempts to use the Interrupt GCD action. True if the action can be used; otherwise, false. | 1× bestätigt |
 | Name | Gives the job as abbreviation and name in the client's language, such as SMN and the job's name joined by a dash. Read from the game's sheet once and kept; it is not the rotation's own title. | beschrieben |
 | Names(IBaseAction\[\]) | Joins the names of the actions with a plus sign for the trace; "nothing left" when there are none. | beschrieben |
-| NeedHotAgainstDot(float, float) | The decision over what DotOnParty sees coming: whom it takes below his single-heal threshold from above it - with the exclusions and the protected threshold of the single-heal decision; one already below is the heal thresholds' case, and … | 1× bestätigt |
+| NeedHotAgainstDot(float, float) | The decision over what DotOnParty sees coming: whom it takes below his single-heal threshold from above it - with the exclusions and the protected threshold of the single-heal decision; one already below is the heal thresholds' case: the … | beschrieben |
 | NeedsHelpHimself(IBaseAction, IBaseAction, bool) | True when a tank needs for himself what help on another member would take (same button, recast group or gauge): he is about to die, a pull is on him, the plan for a measured tankbuster needs it, or an unmeasured one lands before it is back. | beschrieben |
 | NextAbilityToNextGCD | Time from next ability to next GCD | 1× bestätigt |
 | NextAction | = ActionUpdater.NextAction | abgeleitet |

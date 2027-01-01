@@ -227,7 +227,7 @@
 {"k":"CustomRotation.HolySheltronPays()","c":"75015128954b","t":"9b55a2e7060b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HostileOutputPercent(IBattleChara)","c":"26e7fdde1e18","t":"8488ca9f194b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HostileTarget","c":"3e4d10980cd1","t":"21e33505f9ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.HotAgainstDot(out IAction?)","c":"7ea1770e6b13","t":"73210c13adc9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.HotAgainstDot(out IAction?)","c":"7ea1770e6b13","t":"411eb4f8f1c4","w":"session-1800","s":"2027-01-01T08:54Z","v":[]}
 {"k":"CustomRotation.HotAgainstDotByJob(out IAction?)","c":"428f821c8db0","t":"83cadc89f8a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HpPotions","c":"7af0ea3f3b71","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.ICustomRotation.Configs","c":"fe8b4d95a338","s":"2026-12-31T18:00Z"}
@@ -392,7 +392,7 @@
 {"k":"CustomRotation.MyInterruptGCD(out IAction?)","c":"71231de33e7f","t":"80de5e905704","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Name","c":"740b769d9a31","x":"Gives the job as abbreviation and name in the client's language, such as SMN and the job's name joined by a dash. Read from the game's sheet once and kept; it is not the rotation's own title.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"CustomRotation.Names(IBaseAction[])","c":"372637c1c761","t":"25bf38d9e7be","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"CustomRotation.NeedHotAgainstDot(float, float)","c":"2413810b8f77","t":"b99eb04061de","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.NeedHotAgainstDot(float, float)","c":"2413810b8f77","t":"8cbb29cd79f0","w":"session-1800","s":"2027-01-01T08:54Z","v":[]}
 {"k":"CustomRotation.NeedsHelpHimself(IBaseAction, IBaseAction, bool)","c":"28a129520a37","t":"aee8837050cc","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"CustomRotation.NextAbilityToNextGCD","c":"3684487afb38","t":"11804f8bf280","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.NextAction","c":"f7d3bdc9c5a9","s":"2026-12-31T18:00Z"}

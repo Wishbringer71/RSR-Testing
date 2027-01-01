@@ -293,8 +293,8 @@ public partial class CustomRotation
 		|| (HasSwift && StatusHelper.PlayerStatusTime(true, StatusHelper.SwiftcastStatus) < WeaponRemain + WeaponTotal);
 
 	/// <summary>
-	/// A heal over time on a party member whom an enemy's damage over time alone takes below the single-heal threshold
-	/// before a heal over time laid now would run out (concept 08, "Schaden über Zeit: HoT gegen DoT", A432). Healers only, with the job's own heals over time
+	/// A heal over time on a party member whom an enemy's damage over time, with the announced hits of known size, takes below the
+	/// single-heal threshold before a heal over time laid now would run out (concept 08, "Schaden über Zeit: HoT gegen DoT", A432). Healers only, with the job's own heals over time
 	/// (<see cref="HotAgainstDotByJob"/>); who needs one, and the measurement behind it, is DotOnParty's.
 	/// </summary>
 	private bool HotAgainstDot(out IAction? act)
@@ -382,7 +382,7 @@ public partial class CustomRotation
 
 	// The decision over what DotOnParty sees coming: whom it takes below his single-heal threshold from above it - with
 	// the exclusions and the protected threshold of the single-heal decision; one already below is the heal thresholds'
-	// case, and "damage over time alone" is no longer what takes him there -, within reach, and not one whose damage over
+	// case: the damage over time is no longer what takes him there -, within reach, and not one whose damage over
 	// time Esuna is about to clear. Lowest first, into DataCenter.HotAgainstDotMembers for the target choice.
 	private static void NeedHotAgainstDot(float hotSeconds, float range)
 	{
