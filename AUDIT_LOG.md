@@ -46058,6 +46058,16 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Vorhersage:* `area-heal-stopped-by-others`: mit eingeschalteter Option und einem zweiten Heiler steht „area heal stopped: others healed the … member(s)“ in der Spur. Fehlt sie bei solchen Landungen auf volle Mitglieder, wirkt die Regel nicht.
 - *Prüfgrad:* Compile; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1731 · Slot-Kette: True North hinter den Schutz, Provozieren vor die Heilung (01.01.2027)
+
+- *Umfang:* TODO-Zeile „Slot-Kette“, beide Plätze, für alle Jobs (Konzept 03, „B · Die Slot-Kette (identisch für jeden Job)“).
+- *True North* fiel vor Heilung, Abwehr und Schutz, im letzten Webplatz vor dem GCD. Wollte ein Nahkämpfer dort Feint gegen einen Raidwide oder Second Wind, kam das einen GCD später. Jetzt steht es dahinter, vor Tinktur und Angriffen; dein Befehl zieht es weiter vor.
+- *Provozieren* stand hinter den Heilungen. Ein Gegner auf einem Mitglied schlug weiter, während der Tank sich selbst heilte. Jetzt steht es davor, hinter der Heilung für ein Mitglied in der kritischen Klasse.
+- *Bau:* `TrueNorthAbility` und `ProvokeForParty` in Teildateien; Upstreams Datei trägt nur die Aufrufe.
+- *Antithese:* „Der Tank stirbt, weil Provozieren seine Heilung verdrängt.“ Steht er in der kritischen Klasse, geht die Heilung vor; sonst kommt sie einen Webplatz später, und Provozieren klingt danach 30 s ab. „Ein Nahkämpfer verliert ständig den Bonus.“ Nur wenn in genau diesem Webplatz Schutz oder Heilung fällig ist.
+- *Preis:* dann fehlt der Positionsbonus eines GCDs (rund 60 Potenz); die Ladung bleibt.
+- *Prüfgrad:* Compile und Lesen der Kette; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

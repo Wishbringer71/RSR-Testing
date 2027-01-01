@@ -44,7 +44,6 @@ Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz
 - *Maschinist:* Detonator vor dem Tod des Ziels, begonnene Kombination auf genau drei Gegnern zu Ende, Bioblaster hinter Chain Saw und Excavator, hinter Air Anchor
   bis drei Gegner. *Barde:* DoTs im Rudel nach Restleben. *Tanks:* Fläche auf zwei Gegnern nur, wo er den zweiten halten soll. *Schnitter:* Grim Swathe und Guillotine nach
   Potenzvergleich. *Schwarzmagier:* Flächenblitz über den Planer. Konzept 14.
-- *Slot-Kette:* True North hinter Heilung, Abwehr und Schutz; Provozieren vor die gewöhnliche Heilung. Konzept 03.
 - *Heiltrank ohne lebenden Heiler:* über der Schwelle nur, wenn der Spieler vor dem nächsten Webfenster stürbe, statt wenn er unter sie fiele. Konzept 03.
 - *Stillhalten:* beschleunigte Frist als fester Endpunkt; nach einer Strafe nach dem Ablauf einen GCD länger halten; Purify in PvP vor der Aktionssperre. Konzept 03.
 - *Schwierige Kämpfe für die Tinktur:* V&C-Dungeons mit fester Rollenverteilung und der Fork-Turm der Magie (extrem) (`IsHardForNow`). Konzept 03.

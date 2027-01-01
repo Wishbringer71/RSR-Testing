@@ -210,20 +210,10 @@ public partial class CustomRotation
 		}
 		IBaseAction.ShouldEndSpecial = false;
 
-		if (DataCenter.CommandStatus.HasFlag(AutoStatus.Positional))
-		{
-			IBaseAction.ShouldEndSpecial = true;
-		}
-
-		var trueNorthWindow = DataCenter.CommandStatus.HasFlag(AutoStatus.Positional) || WeaponRemain <= TrueNorthLastWeaveRemain;
-		if (DataCenter.MergedStatus.HasFlag(AutoStatus.Positional) && trueNorthWindow && !StatusHelper.PlayerHasStatus(true, StatusID.Mudra) && !StatusHelper.PlayerHasStatus(true, StatusID.TrueNorth) && TrueNorthPvE.Cooldown.CurrentCharges > 0
-			// A819: raised only for the uncertain band at the boundary, True North keeps a charge for the mechanics.
-			&& (!PositionalWatch.UncertainOnly || DataCenter.CommandStatus.HasFlag(AutoStatus.Positional) || TrueNorthPvE.Cooldown.CurrentCharges >= TrueNorthPvE.Cooldown.MaxCharges)
-			&& !IsLastAction(false, TrueNorthPvE) && TrueNorthPvE.CanUse(out act, skipComboCheck: true, usedUp: true))
+		if (DataCenter.CommandStatus.HasFlag(AutoStatus.Positional) && TrueNorthAbility(out act))
 		{
 			return true;
 		}
-		IBaseAction.ShouldEndSpecial = false;
 
 		IBaseAction.TargetOverride = TargetType.Heal;
 		IBaseAction.HealPathRunning = true;
@@ -249,6 +239,12 @@ public partial class CustomRotation
 
 		// For a member in the critical class first what heals or protects at once, then the heal path as it stands (A1687).
 		if (HealAtOnceForCriticalMember(nextGCD, out act, out _))
+		{
+			return true;
+		}
+
+		IBaseAction.HealPathRunning = false;
+		if (ProvokeForParty(nextGCD, out act))
 		{
 			return true;
 		}
@@ -313,38 +309,6 @@ public partial class CustomRotation
 				return true;
 			}
 			if (SpeedAbility(nextGCD, out act))
-			{
-				return true;
-			}
-		}
-		IBaseAction.ShouldEndSpecial = false;
-
-		if (DataCenter.CommandStatus.HasFlag(AutoStatus.Provoke))
-		{
-			IBaseAction.ShouldEndSpecial = true;
-		}
-		if (DataCenter.MergedStatus.HasFlag(AutoStatus.Provoke))
-		{
-			if (!HasTankStance && (TankStance?.CanUse(out act) ?? false))
-			{
-				return true;
-			}
-
-			IBaseAction.TargetOverride = TargetType.Provoke;
-			if (ProvokePvE.CanUse(out act))
-			{
-				// A take-over from a co-tank in danger (TankSwapWatch) goes into the trace with its reason, and its
-				// outcome is settled by the enemy's next tankbuster.
-				if (TankSwapWatch.TakeOverSourceId != 0 && ProvokePvE.Target.Target?.GameObjectId == TankSwapWatch.TakeOverSourceId)
-				{
-					TankSwapWatch.TakeOverChosen();
-					DefenseTrace.Decision($"take over {ProvokePvE.Target.Target?.Name.TextValue} ({TankSwapWatch.TakeOverReason})", act);
-				}
-
-				return true;
-			}
-
-			if (ActiveDutyRotation?.ProvokeAbility(nextGCD, out act) == true || ProvokeAbility(nextGCD, out act))
 			{
 				return true;
 			}
@@ -518,6 +482,11 @@ public partial class CustomRotation
 		}
 
 		if (ActiveDutyRotation?.ProtectiveAbility(nextGCD, out act) == true || ProtectiveAbility(nextGCD, out act))
+		{
+			return true;
+		}
+
+		if (!DataCenter.CommandStatus.HasFlag(AutoStatus.Positional) && TrueNorthAbility(out act))
 		{
 			return true;
 		}

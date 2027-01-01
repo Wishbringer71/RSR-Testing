@@ -351,37 +351,40 @@ GCD()                                    Ability()
 20  Heilung ohne Anlass                  16  Shirk (befohlen)
     (HealWhenNothingTodo)                17  TankStance
                                          18  AntiKnockback
-                                         19  TrueNorth / Positional
-                                         20  HealAreaAbility
-                                         21  HealSingleAbility
-                                         22  SpeedAbility (nur befohlen)
-                                         23  ProvokeAbility
+                                         19  TrueNorth (nur befohlen) · befohlene
+                                             HealAreaAbility · Heilung für die
+                                             kritische Klasse
+                                         20  ProvokeAbility
+                                         21  HealAreaAbility
+                                         22  HealSingleAbility
+                                         23  SpeedAbility (nur befohlen)
                                          24  DefenseAreaAbility
                                          25  DefenseSingleAbility
                                          26  MoveForward / MoveBack
                                          27  HP-Potion
                                          28  Phönixfeder
                                          29  ProtectiveAbility
-                                         30  Tinktur im Burst (BurstMedicineWindow)
-                                         31  AttackAbility
-                                         32  GeneralAbility
-                                         33  MP-Potion · GeneralUsing · Speed
+                                         30  TrueNorth
+                                         31  Tinktur im Burst (BurstMedicineWindow)
+                                         32  AttackAbility
+                                         33  GeneralAbility
+                                         34  MP-Potion · GeneralUsing · Speed
 ```
 
-**Zwei Plätze der Tabelle wechseln** (im Code offen: `TODO.md`, „Im Konzept entschieden, im Code zu bauen“):
-- *True North hinter Heilung, Abwehr und Schutz* (hinter 29, vor die Tinktur). Es ist reiner Schaden, der Positionsbonus eines GCDs, und fällt im letzten
-  Webplatz vor diesem GCD. Will ein Nahkämpfer dort Feint gegen einen angekündigten Raidwide, Second Wind oder Bloodbath, kommt der Schutz an Platz
-  19 einen GCD später und trifft, fällt der Treffer dazwischen, auf eine ungeschützte Gruppe. *Preis:* Selten entfällt der Bonus eines GCDs (rund 60
+**Warum True North und Provozieren dort stehen** (A1731):
+- *True North hinter Heilung, Abwehr und Schutz* (30), außer du befiehlst es. Es ist reiner Schaden, der Positionsbonus eines GCDs, und fällt im letzten
+  Webplatz vor diesem GCD. Will ein Nahkämpfer dort Feint gegen einen angekündigten Raidwide, Second Wind oder Bloodbath, käme der Schutz hinter ihm
+  einen GCD später und träfe, fiele der Treffer dazwischen, auf eine ungeschützte Gruppe. *Preis:* Selten entfällt der Bonus eines GCDs (rund 60
   Potenz); die Ladung bleibt.
-- *Provozieren vor die gewöhnliche Heilung* (vor 20). Greift ein Gegner ein Mitglied an, das kein Tank ist, kostet jeder Schlag dort ein Mehrfaches
+- *Provozieren vor der gewöhnlichen Heilung* (20). Greift ein Gegner ein Mitglied an, das kein Tank ist, kostet jeder Schlag dort ein Mehrfaches
   dessen, was er am Tank kostet, und bei einem Boss das Leben. Die Eigenheilung des Tanks kommt dafür einen Webplatz später, rund 0,7 s. Steht jemand in der
-  kritischen Klasse, geht seine Heilung weiter vor: Sie fällt im Notheilzweig (8) und in `EmergencyAbility` (10).
+  kritischen Klasse, geht seine Heilung weiter vor: Sie fällt im Notheilzweig (8), in `EmergencyAbility` (10) und als Erstes unter den Heilungen (19).
 - *Haltung vor der Heilung* bleibt: Ohne sie verliert der Tank die Gegner an die Gruppe, und sie fällt höchstens einmal je Kampf.
 - *Gegenthese:* „Der Unterschied ist ein Webplatz.“ Richtig, und er fällt nur ins Gewicht, wenn beides zugleich ansteht; dann aber steht auf der einen Seite ein
   Treffer auf die Gruppe, auf der anderen ein Positionsbonus oder eine Heilung, die niemanden rettet.
 
 **Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden** (`ProtectiveAbility`, alle Jobs). Heil- und
-Abwehrflagge öffnen die Plätze 20 bis 25. Eine Rotation hat daneben Schutz, der an einer eigenen Bedingung hängt, ohne eine
+Abwehrflagge öffnen die Plätze 21, 22, 24 und 25. Eine Rotation hat daneben Schutz, der an einer eigenen Bedingung hängt, ohne eine
 dieser Flaggen: die Gesundheit des Spielers unter der Schwelle seiner Aktion, ein angekündigter Raidwide auf ihn, eine laufende
 Trefferserie auf die Gruppe. Er hat einen eigenen Platz, vor Tinktur und Angriffsfähigkeiten.
 - *Was dort steht:* Krieger – Raw Intuition und Bloodwhetting, Thrill of Battle, Equilibrium unter ihrer Schwelle; Samurai –

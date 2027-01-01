@@ -1,5 +1,5 @@
 {"k":"CustomRotation","c":"2e10ad670a25","t":"8a5708ff667a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.Ability(IAction, out IAction?, bool)","c":"f233774050a1","x":"Chooses the ability for this weave. Gates come first (clipping, casting, channels, the player's own command), then in order: emergency, tankbuster plan and swap, interrupt, stun, dispel, stance, knockback, True North, heals, provoke, area and single defence, movement, potions, attacks, general. With emergencyHealOnly it only looks for a heal for a member about to die.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"CustomRotation.Ability(IAction, out IAction?, bool)","c":"cd8e46b8a6cb","x":"Chooses the ability for this weave. Gates come first (clipping, casting, channels, the player's own command), then in order: emergency, tankbuster plan and swap, interrupt, stun, dispel, stance, knockback, True North on the command, a heal for a member about to die, provoke, heals, area and single defence, movement, potions, protection, True North, tincture, attacks, general. With emergencyHealOnly it only looks for a heal for a member about to die.","w":"session-1731","s":"2027-01-01T02:14Z","v":[]}
 {"k":"CustomRotation.AbilityHotAnswers(IBaseAction, int, float)","c":"d8be2696b5cb","t":"9675749223d1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AbilityStep","c":"b4ce07c73746","t":"42ae7963ce71","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.AbsorbedHealingFits(IBaseAction)","c":"07f71afb4f5a","t":"6d617c2e45b2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
@@ -442,6 +442,7 @@
 {"k":"CustomRotation.ProcessFrame()","c":"87afd0984954","x":"Runs the rotation's per-frame update and that of the active duty rotation, without tracing. Does nothing while the rotation is disabled; an exception is logged once.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.ProtectiveAbility(IAction, out IAction?)","c":"e01b827679b9","t":"6dfcbb0a4191","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.ProvokeAbility(IAction, out IAction?)","c":"8d29637fa6f2","t":"f3d386c9d804","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.ProvokeForParty(IAction, out IAction?)","c":"f3d3baf20e28","t":"1694eea09d76","w":"session-1731","s":"2027-01-01T02:13Z","v":[]}
 {"k":"CustomRotation.ProvokeGCD(out IAction?)","c":"961d6c7f3121","x":"Picks a GCD that pulls enemies to the player while provoking is due; returns false here, for a job's rotation to override.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.PruneStaleTankbusterPlan()","c":"8fcf7d9aa11c","t":"c1be82731d54","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PullDash(float, IBaseAction, IBaseAction, out IAction?)","c":"5d2cdacef39d","t":"8d548c78be44","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
@@ -579,6 +580,7 @@
 {"k":"CustomRotation.TracePlan(TankbusterPlan)","c":"9dbff1a2941c","t":"903e0b627fe6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TraceTinctureHold(TinctureHold)","c":"c0908009a842","t":"86a577df57e2","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CustomRotation.TriggerInEffect(IBaseAction)","c":"0977e852041f","t":"ba3ce7436f06","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"CustomRotation.TrueNorthAbility(out IAction?)","c":"580f6a4ac953","t":"917de7682139","w":"session-1731","s":"2027-01-01T02:13Z","v":[]}
 {"k":"CustomRotation.TrueNorthDue","c":"b6816c83954c","t":"f773ab272ba9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TryChargedBarrierAtCap(IBaseAction, out IAction?)","c":"3b4214bf873b","t":"007fb243599f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TryHealAmounts(uint, uint, out float, out float)","c":"bc9e18d95bb6","t":"bfa10e033483","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
