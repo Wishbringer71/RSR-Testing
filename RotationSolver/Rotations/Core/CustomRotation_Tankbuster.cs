@@ -1095,7 +1095,8 @@ public partial class CustomRotation
 	/// <summary>
 	/// Presses one action of the tankbuster plan on the player once the hit is near enough for its duration to cover
 	/// it, last charge and running status allowed. A refusal outside a lock, cast or stun is noted, which leaves it out
-	/// of the plan for a GCD. On success it traces the reason and sets LifeSavingAhead.
+	/// of the plan for a GCD. On success it traces the reason, sets LifeSavingAhead and remembers the action as a
+	/// single-target defence.
 	/// </summary>
 	private static bool PressForTankbuster(IBaseAction action, TankbusterPlan plan, float gcd, string why, out IAction? act,
 		bool notesRefusal = true, bool isInvulnerability = false)
@@ -1146,6 +1147,7 @@ public partial class CustomRotation
 			+ $" in {plan.Cast.Remaining:F1} s"
 			+ (TankbusterForecast.RoundTrip > 0f ? $", round trip {TankbusterForecast.RoundTrip:F2} s" : string.Empty), act);
 		LifeSavingAhead = act;
+		NoteDefence(_singleDefences, act);
 		return true;
 	}
 

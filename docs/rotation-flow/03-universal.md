@@ -4880,6 +4880,14 @@ Zeile schreibt. Welche Zeilen eine Regel schreibt, steht in ihrem Konzept (die A
     Prognosis, Fire IV) passt keine Fähigkeit, nach 1,5 s Wirkzeit genau eine. Ist ein Treffer angekündigt, die Minderung fällig
     und läge jeder spätere Platz erst nach dem Treffer, beginnt sie deshalb auch im Fenster, einmal je Treffer. Eine zweite
     Minderung für denselben Treffer schiebt den GCD nicht.
+    *Die letzte Lücke, nicht die erste:* Geschoben wird erst, wenn die nächste Lücke – nach dem Rest dieses GCD, der Wirkzeit des
+    kommenden und zwei Drückabständen – hinter dem Ende des Abwehrfensters liegt; bis dahin kann ein Sofortzauber einen freien Platz
+    bringen. Ohne bekannten Zeitpunkt (Marker, Befehl) schiebt nichts.
+    *Was sie nimmt:* was Abwehrpfad und Tankbusterplan im gewöhnlichen Fenster nähmen, mit allen ihren Sperren.
+    *Schon gedeckt* ist der Treffer, wenn eine eigene Aktion desselben Pfads bis zu ihm noch wirkt oder vor weniger als einem GCD
+    fiel; Fläche und Einzelziel zählen getrennt, denn Divine Benison auf dem Tank mindert keinen Raidwide.
+    *Beginn:* sobald das Webfenster zu ist, nicht erst ab „Action ahead“; dasselbe gilt für die Notfallheilung. Jede Zehntelsekunde
+    früher verkürzt den Verzug des GCD um dieselbe.
     *Im Kampf:* Raidwide in 5 s, die Gruppe ist verletzt, der Weißmagier wirkt Medica III und Cure II. Ohne die Regel trifft der
     Raidwide ungemindert; mit ihr geht Temperance, und der nächste Heilzauber kommt 0,15 s später. Der Beschwörer setzt Addle im
     Rubin-Ritus (2,8 s Wirkzeit bei 3,0 s) mit 0,45 s Verzug.

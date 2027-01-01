@@ -50,7 +50,7 @@ Asks the current rotation for the next action each frame, tracks combat, movemen
 | DropGoneTargets() | Drops the next action and its GCD when the figure chosen for it has left the object table (concept 03, "Dritte Invariante"): True North and the windows read that target before the rotation chooses again. | 1× bestätigt |
 | GateClosedByCastOrLock() | Whether the cast or the animation lock keeps the next action from being pressed (A744, concept 24): more of the running cast left than the lead, or the lock still running. | 1× bestätigt |
 | HoldForManualPlacement(bool) | Concept 03, "Zielkreis von Hand: RSR drückt nicht dazwischen" (A1203, A1204): whether RSR holds its press because the game shows the circle of a ground-targeted action placed by hand. | 1× bestätigt |
-| IsPlayerOccupied() | Returns whether the game keeps the player from acting: untargetable or missing, cutscene, mounted, swimming, unconscious and the like, or another action already queued in the game, which only the emergency heal ability may pass. | beschrieben |
+| IsPlayerOccupied() | Returns whether the game keeps the player from acting: untargetable or missing, cutscene, mounted, swimming, unconscious and the like, or another action already queued in the game, which only the emergency heal ability and the mitigation … | beschrieben |
 | LogError(string, Exception) | Reports a failure both in the plugin's system warnings and in the log. | beschrieben |
 | ManualPlacementOpen(ActionManager\*) | Returns whether the circle of a ground action placed by hand is open. | beschrieben |
 | MarkAreaChange() | \_changedArea = true; | abgeleitet |

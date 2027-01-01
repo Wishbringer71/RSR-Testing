@@ -1532,6 +1532,9 @@ off.
   (Pictomancer, Black Mage, Machinist), tankbuster forecast or second-burst timing counts that moment as the start of
   the fight. The tincture goes in the first burst seen instead of waiting for the next one, and a leftover combat
   status without an enemy fighting your party does not cost the next pull its opener.
+- **Mitigation no longer misses the hit in a chain of casts.** Between two casts of 2.0 s or more no ability fits. When
+  such a gap is the last one before an announced hit and no mitigation of yours covers it yet, the mitigation goes there
+  and the next GCD comes 0.15 to 0.6 s later, once per hit. Emergency heals start as soon as the weave window closes.
 - **RSR replaces XivAlexander, NoClippy and BossMod's action tweaks, without a value to set.** The delay to each of
   your own actions' answers is measured always, per zone. The animation lock is cut by the zone's lowest measured
   round trip plus a controller's extra that rises with each answer and falls with each instant request the server

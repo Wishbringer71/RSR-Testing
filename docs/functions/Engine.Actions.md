@@ -144,7 +144,7 @@ The base action for all actions. (1× bestätigt)
 | TimeToKillAsked | The "Time to kill" the single target is asked for now; zero where the caller skips the check. | 1× bestätigt |
 | ToString() | = Name | abgeleitet |
 | Use() | Sends the action to the game at the Target its last CanUse stored: the position for a ground area, else that object, or the player if none is set. | beschrieben |
-| UseAheadOfQueue() | Runs the emergency heal ability now (concept 07, "Hinter dem eingereihten GCD", A1036). | beschrieben |
+| UseAheadOfQueue() | Runs the emergency heal ability, or the mitigation in the last gap before a hit, now (concept 07, "Hinter dem eingereihten GCD", A1036). | beschrieben |
 
 ## BaseItem
 

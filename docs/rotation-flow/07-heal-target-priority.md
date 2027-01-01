@@ -1334,7 +1334,7 @@ GCD, der Heil-GCD für ein Mitglied der kritischen Klasse und die Füllheilung i
 **Was gilt** (A479; in PvE und PvP, A755: die PvP-Rotationen von Astrologe, Gelehrtem und Tänzer haben
 Heilfähigkeiten). Steht ein ungeschütztes Mitglied der Gruppe in Klasse 1 – seine vorausberechnete effektive Gesundheit
 bei oder unter `HealthForDyingTanks`, ab Werk 15 % –, fragt `Invoke` die automatischen Heilfähigkeiten des Jobs auch dann,
-wenn der GCD schon ansteht, und meldet eine, die hinausgehen kann, vor dem GCD. Gedrückt wird sie, sobald ihre eigene
+wenn das Webfenster schon zu ist, und meldet eine, die hinausgehen kann, vor dem GCD. Gedrückt wird sie, sobald ihre eigene
 Ausführungssperre es zulässt – an den Sperren der letzten halben Sekunde vorbei und an einem GCD vorbei, den RSR schon in
 die Warteschlange des Spiels gegeben hat (A1036, „Hinter dem eingereihten GCD“) –, und der nächste GCD folgt nach
 ihrer Ausführungssperre. Was die Fähigkeit ist und auf wen sie geht, entscheiden die Heilpfade des Jobs mit ihren

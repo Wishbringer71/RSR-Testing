@@ -68,5 +68,12 @@
   "kind": "each",
   "situation": "freezing Trick of ",
   "match": "freezing Trick of .+ goes first: enemies in Deep Freeze take more from it"
+ },
+ {
+  "id": "defence-ahead-of-queue",
+  "archive": "A1754",
+  "kind": "each",
+  "situation": "defence ahead of the queue: ",
+  "match": "defence ahead of the queue: .+ #[0-9]+ (executed|waits for its charge)"
  }
 ]

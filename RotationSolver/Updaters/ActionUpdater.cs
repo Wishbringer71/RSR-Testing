@@ -435,13 +435,14 @@ internal static partial class ActionUpdater
 			return true;
 		}
 
-		// The emergency heal ability goes past a GCD the game has queued (concept 07, "Hinter dem eingereihten GCD", A1036).
+		// The emergency heal ability and the mitigation in the last gap before a hit go past a GCD the game has queued
+		// (concept 07, "Hinter dem eingereihten GCD", A1036, A1754).
 		var am = ActionManager.Instance();
 		if (am != null
 			&& am->ActionQueued
 			&& NextAction != null
 			&& am->QueuedActionId != NextAction.AdjustedID
-			&& !CustomRotation.IsEmergencyHealAhead(NextAction))
+			&& !CustomRotation.GoesAheadOfGcd(NextAction))
 		{
 			return true;
 		}

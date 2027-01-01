@@ -9,13 +9,13 @@ public partial class CustomRotation
 
 	/// <param name="nextGCD">The GCD that follows.</param>
 	/// <param name="act">The ability, if one goes.</param>
-	/// <param name="emergencyHealOnly">Asked by Invoke while the GCD is due: only a heal ability for a member in the
-	/// critical class, past the clipping lock, behind every other gate (concept 07, "Die Notfallheilung zwischen zwei
-	/// Zaubern").</param>
-	private bool Ability(IAction nextGCD, out IAction? act, bool emergencyHealOnly = false)
+	/// <param name="aheadOnly">Asked by Invoke once the weave window is closed: only what is worth the delayed GCD, past the
+	/// clipping lock, behind every other gate - a heal ability for a member in the critical class (concept 07, "Die
+	/// Notfallheilung zwischen zwei Zaubern") or the mitigation in the last gap before an announced hit.</param>
+	private bool Ability(IAction nextGCD, out IAction? act, bool aheadOnly = false)
 	{
-		// A command or an item waits for an ordinary window; only the emergency heal goes ahead of the GCD.
-		act = emergencyHealOnly ? null : DataCenter.CommandNextAction;
+		// A command or an item waits for an ordinary window; only what Invoke asks for with aheadOnly goes ahead of the GCD.
+		act = aheadOnly ? null : DataCenter.CommandNextAction;
 
 		// GCD() may have returned from inside its heal path.
 		IBaseAction.HealPathRunning = false;
@@ -39,8 +39,8 @@ public partial class CustomRotation
 
 		// The last half second before the GCD stays free so an ability does not clip it - unless Invoke found no GCD to
 		// cast and asks with IgnoreClipping: then there is nothing to clip (the flag's purpose since 4ec1a3a1c, A388).
-		// The emergency heal passes it: the GCD is due, and the ability is pressed the moment it comes free.
-		if (!emergencyHealOnly && !IBaseAction.IgnoreClipping && WeaponRemain <= ActionHelper.AbilityClipWindow && WeaponRemain > 0f)
+		// What goes ahead of the GCD passes it, and is pressed the moment it comes free.
+		if (!aheadOnly && !IBaseAction.IgnoreClipping && WeaponRemain <= ActionHelper.AbilityClipWindow && WeaponRemain > 0f)
 		{
 			return false;
 		}
@@ -100,9 +100,9 @@ public partial class CustomRotation
 			return false;
 		}
 
-		if (emergencyHealOnly)
+		if (aheadOnly)
 		{
-			return EmergencyHealAheadOfGcd(nextGCD, out act);
+			return EmergencyHealAheadOfGcd(nextGCD, out act) || DefenceAheadOfGcd(nextGCD, out act);
 		}
 
 		if (InvulnerabilityAgainstReportedDeath(out act) || KeepPlacedAreaOffIdleEnemies(out act))
@@ -315,89 +315,10 @@ public partial class CustomRotation
 		}
 		IBaseAction.ShouldEndSpecial = false;
 
-		IBaseAction.TargetOverride = TargetType.BeAttacked;
-
-		if (DataCenter.CommandStatus.HasFlag(AutoStatus.DefenseArea))
+		if (DefenceAbility(nextGCD, role, waitingHeal, true, true, out act))
 		{
-			IBaseAction.ShouldEndSpecial = true;
+			return true;
 		}
-		if (DataCenter.MergedStatus.HasFlag(AutoStatus.DefenseArea))
-		{
-			// A command from the player is not second-guessed; the automatic flag asks for the party,
-			// so the actions that protect only the player ask whether the hit reaches him (A233).
-			IBaseAction.SelfProtectionHitsMe = DataCenter.CommandStatus.HasFlag(AutoStatus.DefenseArea)
-				|| DataCenter.AreaHitReachesPlayerForDefense;
-			IBaseAction.AreaDefenceRunning = true;
-			DefenseTrace.BeginPath();
-			if (ActiveDutyRotation?.DefenseAreaAbility(nextGCD, out act) == true)
-			{
-				IBaseAction.SelfProtectionHitsMe = null;
-				IBaseAction.AreaDefenceRunning = false;
-				DefenseTrace.Decision("area defence (duty)", act);
-				TraceHealBehindDefence(waitingHeal, act);
-				return true;
-			}
-			// A damage dealer's single-target defence protects only himself, so under the area flag -
-			// which asks whether the party is hit - it runs only when the hit reaches him (A218).
-			if (DefenseAreaAbility(nextGCD, out act) || (role is JobRole.Melee or JobRole.RangedPhysical or JobRole.RangedMagical
-				&& DataCenter.AreaHitReachesPlayerForDefense && DefenseSingleAbility(nextGCD, out act)))
-			{
-				IBaseAction.SelfProtectionHitsMe = null;
-				IBaseAction.AreaDefenceRunning = false;
-				DefenseTrace.Decision("area defence", act);
-				TraceHealBehindDefence(waitingHeal, act);
-				return true;
-			}
-			DefenseTrace.NothingChosen("area defence");
-			IBaseAction.SelfProtectionHitsMe = null;
-			IBaseAction.AreaDefenceRunning = false;
-		}
-		IBaseAction.ShouldEndSpecial = false;
-
-		if (DataCenter.CommandStatus.HasFlag(AutoStatus.DefenseSingle))
-		{
-			IBaseAction.ShouldEndSpecial = true;
-		}
-		if (DataCenter.MergedStatus.HasFlag(AutoStatus.DefenseSingle))
-		{
-			// The single-target flag also carries help for the other tank, so it stays; the actions that
-			// protect only the player ask whether the single hit reaches him (A233).
-			IBaseAction.SelfProtectionHitsMe = DataCenter.CommandStatus.HasFlag(AutoStatus.DefenseSingle)
-				|| DataCenter.SingleHitReachesPlayer;
-			IBaseAction.CommandedDefenceRunning = DataCenter.CommandStatus.HasFlag(AutoStatus.DefenseSingle);
-			DefenseTrace.BeginPath();
-			try
-			{
-				if (ActiveDutyRotation?.DefenseSingleAbility(nextGCD, out act) == true)
-				{
-					IBaseAction.SelfProtectionHitsMe = null;
-					DefenseTrace.Decision("single defence (duty)", act);
-					TraceHealBehindDefence(waitingHeal, act);
-					return true;
-				}
-				if (DefenseSingleAbility(nextGCD, out act)
-					// Arm's Length as the last resort only for its Slow on a pack of ordinary enemies: it does not
-					// touch the hit that strikes it, and on a boss's tankbuster - where it was seen cast - it
-					// does nothing and is then missing for a knockback. A rotation that runs the pull rule itself
-					// has already asked, with its own option and holds, and declined (A236).
-					|| (!HasOwnArmsLengthPullRule && ArmsLengthSlowsPull(true, Service.Config.AutoDefenseNumber) && !StatusHelper.PlayerHasStatus(true, StatusID.Vengeance) && !StatusHelper.PlayerHasStatus(true, StatusID.Damnation) && ArmsLengthPvE.CanUse(out act)))
-				{
-					IBaseAction.SelfProtectionHitsMe = null;
-					DefenseTrace.Decision("single defence", act);
-					TraceHealBehindDefence(waitingHeal, act);
-					return true;
-				}
-			}
-			finally
-			{
-				IBaseAction.CommandedDefenceRunning = false;
-			}
-			DefenseTrace.NothingChosen("single defence");
-			IBaseAction.SelfProtectionHitsMe = null;
-		}
-		IBaseAction.ShouldEndSpecial = false;
-
-		IBaseAction.TargetOverride = null;
 
 		if (waitingHeal != null)
 		{

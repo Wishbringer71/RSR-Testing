@@ -46285,6 +46285,17 @@ Anlass: Schritt 3, TODO-Zeile „Weben“, erster Teil. Konzept 03, „Weben, An
 - *Selbsttest:* neuer Fall „200 GCDs, 144 Bilder“ in `action_timing_model.py`; am alten Stand scheitert er (2,195 gegen die Grenze 2,7), jetzt 2,925.
 - *Prüfgrad:* Modell und Compile; im Spiel nicht beobachtet.
 
+### A1754 · Minderung in der letzten Lücke vor einem angekündigten Treffer (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Weben“, zweiter Teil. Konzept 03, „Weben, Animationssperre und Latenz“ (A1715 entschieden), im selben Zug präzisiert: letzte statt erste Lücke, was als gedeckt zählt, Beginn mit dem geschlossenen Webfenster.
+- *Gebaut:* `DefenceAheadOfGcd` fragt nach geschlossenem Webfenster den Tankbusterplan und den Abwehrpfad, wenn das Abwehrfenster vor der nächsten Lücke endet (`LaterWeaveWithin`) und keine eigene Aktion desselben Pfads den Treffer deckt (`CoveredFor`). Die Fähigkeit geht wie die Notfallheilung am eingereihten GCD vorbei (`GoesAheadOfGcd`, `UseAheadOfQueue`).
+- *Struktur:* Der Abwehrblock aus `CustomRotation.Ability` steht als `DefenceAbility` in `CustomRotation_Ability.Defence.cs`; gewöhnliches Fenster und letzte Lücke fragen dieselbe Stelle.
+- *Nebenbefund:* Die Notfallheilung begann erst ab „Action ahead“; zwischen dem Schließen des Webfensters und diesem Vorlauf meldete RSR nur den GCD. Jetzt beginnt sie mit dem Schließen, der GCD verschiebt sich entsprechend weniger.
+- *Im Kampf:* Der Weißmagier wirkt Medica III und Cure II, der Raidwide kommt in 3 s: Temperance geht in der Lücke, der nächste Zauber kommt 0,15 s später. *Preis:* bei Zaubern mit Wirkzeit gleich dem GCD rund 0,6 s, einmal je Treffer.
+- *Antithese:* Kommt danach doch ein Sofortzauber, war der Verzug unnötig; deshalb die letzte Lücke. Bricht der Gegner ab, sind Minderung und Verzug verloren, die Minderung auch ohne diese Regel.
+- *Grenze:* Ein Treffer ohne bekannten Zeitpunkt (Marker) schiebt nichts.
+- *Prüfgrad:* Code gelesen, Compile; im Spiel nicht beobachtet.
+- *Vorhersage:* `DefenseTrace.log` zeigt „defence ahead of the queue: <Aktion> #<Id> executed“ (`defence-ahead-of-queue`); „refused“ widerlegt die Annahme, dass das Spiel sie neben dem eingereihten GCD annimmt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

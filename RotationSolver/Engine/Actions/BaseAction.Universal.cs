@@ -40,7 +40,7 @@ public partial class BaseAction : IBaseAction
 	}
 
 	/// <summary>
-	/// Runs the emergency heal ability now (concept 07, "Hinter dem eingereihten GCD", A1036). UseAction would queue it
+	/// Runs the emergency heal ability, or the mitigation in the last gap before a hit, now (concept 07, "Hinter dem eingereihten GCD", A1036). UseAction would queue it
 	/// or meet the GCD RSR has already given the game's queue; UseActionLocation executes it at once if the game allows
 	/// and leaves the queue as it is, so the queued GCD follows after this ability's animation lock. Each outcome is
 	/// written with the queue before and after, which measures the one assumption the source does not state.
@@ -79,6 +79,7 @@ public partial class BaseAction : IBaseAction
 			location = targetObject.Position;
 		}
 
+		var kind = CustomRotation.IsEmergencyHealAhead(this) ? "emergency heal" : "defence";
 		var gcdLeft = DataCenter.DefaultGCDRemain;
 
 		// A1058, A1717: CanUse lets an ability through half a second before its charge is back, for the queue to hold until
@@ -88,7 +89,7 @@ public partial class BaseAction : IBaseAction
 		{
 			if (_aheadTracedId != adjustId || !_aheadWaitTraced)
 			{
-				DefenseTrace.Line($"emergency heal ahead of the queue: {Name} #{adjustId} waits for its charge, back in "
+				DefenseTrace.Line($"{kind} ahead of the queue: {Name} #{adjustId} waits for its charge, back in "
 					+ $"{Cooldown.RecastTimeRemainOneChargeRaw:F2} s, GCD left {gcdLeft:F2} s");
 			}
 
@@ -109,7 +110,7 @@ public partial class BaseAction : IBaseAction
 
 		if (used || _aheadTracedId != adjustId || _aheadTracedUsed)
 		{
-			DefenseTrace.Line($"emergency heal ahead of the queue: {Name} #{adjustId} {(used ? "executed" : "refused")}, "
+			DefenseTrace.Line($"{kind} ahead of the queue: {Name} #{adjustId} {(used ? "executed" : "refused")}, "
 				+ $"GCD left {gcdLeft:F2} s, game queue {DescribeQueued(queuedBefore)} -> {DescribeQueued(queuedAfter)}");
 		}
 

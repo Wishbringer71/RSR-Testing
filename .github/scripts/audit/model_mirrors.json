@@ -340,13 +340,13 @@
   "functions": {
    "CustomRotation.UpdateTankbusterPlan()": "bd13aa102a86",
    "CustomRotation.TankbusterPlanAbility(out IAction?)": "c1bf2ceeb285",
-   "CustomRotation.PressForTankbuster(IBaseAction, TankbusterPlan, float, string, out IAction?, bool, bool)": "405e14c42db3",
+   "CustomRotation.PressForTankbuster(IBaseAction, TankbusterPlan, float, string, out IAction?, bool, bool)": "57bf57472907",
    "CustomRotation.PlanCoversEveryHit(TankbusterPlan)": "1991a20d0b18",
    "CustomRotation.InvulnerabilityCoversEveryCast(TankbusterPlan)": "53acce79a59f",
    "CustomRotation.TankbusterPlanNeeds(IBaseAction?)": "434d2d91feda"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code: the plan, its presses and what counts as covering. Whether BossModReborn's next tankbuster is aimed at the player is read before the plan and does not enter."
+  "compared": "2027-01-01",
+  "found": "A1754: PressForTankbuster only remembers the pressed action as a defence; what it presses and when is unchanged, so the model stands"
  },
  "window_layout_model": {
   "functions": {

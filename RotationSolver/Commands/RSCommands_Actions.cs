@@ -38,7 +38,7 @@ namespace RotationSolver.Commands
 				// The fork's window ahead of the GCD (ActionHelper.AbilityClipWindow) in place of a fixed half second; upstream
 				// c79f584a5 moved the check ahead of the click delay, so a refused ability no longer spends it.
 				if (DataCenter.DefaultGCDRemain <= ActionHelper.AbilityClipWindow && DataCenter.DefaultGCDRemain > 0f
-					&& !CustomRotation.IsEmergencyHealAhead(ActionUpdater.NextAction))
+					&& !CustomRotation.GoesAheadOfGcd(ActionUpdater.NextAction))
 				{
 					return false;
 				}
@@ -78,9 +78,9 @@ namespace RotationSolver.Commands
 			if (nextAction is BaseAction baseAct)
 			{
 				// Against this action's own lock where the server has given it (A753).
-				// Except the emergency heal ability, which is worth the delayed GCD (concept 07, A1036).
+				// Except what is worth the delayed GCD: the emergency heal ability (concept 07, A1036) and the last mitigation before a hit (A1754).
 				if (baseAct.Info.IsAbility && !baseAct.Setting.IsMudra && DataCenter.DefaultGCDRemain <= ActionHelper.AbilityWindowFor(baseAct.AdjustedID) && DataCenter.DefaultGCDRemain > 0f
-					&& !CustomRotation.IsEmergencyHealAhead(baseAct))
+					&& !CustomRotation.GoesAheadOfGcd(baseAct))
 				{
 					return;
 				}
@@ -132,9 +132,9 @@ namespace RotationSolver.Commands
 
 				var pulse = CapturePulseSlots(nextAction);
 
-				// The emergency heal ability runs at once through UseActionLocation, leaving a queued GCD in the queue (A1036);
+				// What goes ahead of the GCD runs at once through UseActionLocation, leaving a queued GCD in the queue (A1036);
 				// every other action goes through the rotation, which can hold a step it already sent (the Ninja's mudras).
-				if (CustomRotation.IsEmergencyHealAhead(nextAction) && nextAction is BaseAction ahead
+				if (CustomRotation.GoesAheadOfGcd(nextAction) && nextAction is BaseAction ahead
 					? ahead.UseAheadOfQueue()
 					: DataCenter.CurrentRotation is CustomRotation rotation ? rotation.TryUseAction(nextAction) : nextAction.Use())
 				{

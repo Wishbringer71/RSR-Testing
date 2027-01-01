@@ -307,6 +307,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [CustomRotation.CombatTime](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.DamageAreaSettled(IBaseAction, IBattleChara?)](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.DamageWindowOpen](Rotations.Core.CustomRotation.md#customrotation)
+- [CustomRotation.DefenceAheadOfGcd(IAction, out IAction?)](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.DotWorthWhileCastBlocked(IBaseAction, IBattleChara?)](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.DynamicFallback()](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.EarlyDotBeatsInstant(IBaseAction, IBaseAction, IBaseAction, IBattleChara?)](Rotations.Core.CustomRotation.md#customrotation)

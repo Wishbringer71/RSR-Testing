@@ -22,7 +22,7 @@
 {"k":"ActionUpdater.DropGoneTargets()","c":"6b5a792a6219","t":"edf9af5b87ea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"ActionUpdater.GateClosedByCastOrLock()","c":"c9cdafee158b","t":"f04157778152","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"ActionUpdater.HoldForManualPlacement(bool)","c":"c2fd162e5050","t":"caf9c4b5765b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"ActionUpdater.IsPlayerOccupied()","c":"b8eac6c2a912","x":"Returns whether the game keeps the player from acting: untargetable or missing, cutscene, mounted, swimming, unconscious and the like, or another action already queued in the game, which only the emergency heal ability may pass.","w":"writer-12-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"ActionUpdater.IsPlayerOccupied()","c":"b875d5226009","x":"Returns whether the game keeps the player from acting: untargetable or missing, cutscene, mounted, swimming, unconscious and the like, or another action already queued in the game, which only the emergency heal ability and the mitigation in the last gap before a hit may pass.","w":"session-1754","s":"2027-01-01T05:04Z","v":[]}
 {"k":"ActionUpdater.LogError(string, Exception)","c":"fc6904be8fc2","x":"Reports a failure both in the plugin's system warnings and in the log.","w":"writer-12-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"ActionUpdater.ManualPlacementOpen(ActionManager*)","c":"55c8d206da21","t":"0889ae39e3da","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"ActionUpdater.MarkAreaChange()","c":"3cc4bce1255a","s":"2026-12-31T18:00Z"}

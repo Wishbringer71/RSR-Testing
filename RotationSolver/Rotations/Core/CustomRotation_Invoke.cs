@@ -52,6 +52,7 @@ public partial class CustomRotation
 			// leave it standing for every action of the next update.
 			IBaseAction.SelfProtectionHitsMe = null;
 			EmergencyHealAhead = null;
+			DefenceAhead = null;
 			LifeSavingAhead = null;
 			newAction = Invoke(out gcdAction);
 
@@ -305,7 +306,7 @@ public partial class CustomRotation
 			if (LimitBreakWhenAlone(out var limitBreak) && limitBreak != null)
 			{
 				// A healer's Limit Break casts 2 s: an instant heal for a member about to die goes ahead of it.
-				if (DataCenter.Role == JobRole.Healer && Ability(limitBreak, out var emergency, emergencyHealOnly: true))
+				if (DataCenter.Role == JobRole.Healer && Ability(limitBreak, out var emergency, aheadOnly: true))
 				{
 					return emergency;
 				}
@@ -336,14 +337,18 @@ public partial class CustomRotation
 			{
 				// An ability goes while the GCD is not yet due, and after the action lead while the measured window still
 				// ends before the GCD (concept 03, "Weben, Animationssperre und Latenz", A753).
-				if (!ActionHelper.CanUseGCD || ActionHelper.AbilityStillFits)
+				var mayWeave = !ActionHelper.CanUseGCD || ActionHelper.AbilityStillFits;
+				if (mayWeave && Ability(gcdAction, out var ability))
 				{
-					return Ability(gcdAction, out var ability) ? ability : gcdAction;
+					return ability;
 				}
 
-				// From the action lead on only the GCD is reported - except a heal ability for a member in the critical
-				// class, which no window between two hard casts would ever let out (concept 07, A479).
-				return Ability(gcdAction, out var heal, emergencyHealOnly: true) ? heal : gcdAction;
+				// Once the window is closed only the GCD is reported - except a heal ability for a member in the critical class
+				// and the mitigation in the last gap before an announced hit, which no window between two hard casts would
+				// ever let out (concept 07, A479; concept 03, A1754).
+				return (!mayWeave || WeaponRemain <= ActionHelper.AbilityClipWindow) && Ability(gcdAction, out var ahead, aheadOnly: true)
+					? ahead
+					: gcdAction;
 			}
 			else
 			{
