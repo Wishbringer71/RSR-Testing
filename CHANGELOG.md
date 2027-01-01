@@ -13,6 +13,8 @@ the public surface has nowhere to show up under Semantic Versioning's rules. Tha
 Entries below the unreleased section start with the first release that carries one; earlier releases
 are not reconstructed here.
 
+## Unreleased
+
 ## 7.5.8.37+wsh1
 
 ### Changed in RotationSolver: `BeastmasterRotation.HornReady`

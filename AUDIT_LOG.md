@@ -47644,6 +47644,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Übernommen ist kein Text des Berichts als Beleg;* seine Messungen wurden wiederholt, wo eine Entscheidung daran hing. Nicht wiederholt: die Messungen unter Windows und die Zählung der 546 Commits.
 - *Prüfgrad:* wie in den Einträgen; das Release-Tor und der geteilte Hook sind im Betrieb noch nicht gelaufen.
 
+### A1886 · Release 7.5.8.37+wsh1 und neuer Arbeits-Branch (01.01.2027)
+
+- *Auftrag:* „wenn sich upstream seit dem letzten release verändert hat, dann: branch zu main, compile, release, neuer branch“ (01.01.2027).
+- *Bedingung erfüllt:* Seit 7.5.8.36+wsh1 kam Upstream 7.5.8.37 hinzu, zwei Commits (2b29ec003, e02e7bb69) in acht Dateien: die zweite Fassung der Schnittstelle zu BossModReborn. Sie war im Arbeits-Branch schon gemergt und ausgewertet; ausstehend waren 0.
+- *main:* PR #36 gemergt (e0e0a5460); der Baum ist gleich dem im Gate geprüften Kopf 861d1bde0.
+- *Release:* `publish.yaml` per `workflow_dispatch` (Lauf 53168545451) grün. Das ist der erste echte Lauf des neuen Ablaufs aus A1882: Der Prüf-Job lief zuerst auf `main` (105 von 105 Schritten, 3:42 min), danach der Bau mit der an einen Commit gebundenen Action (12 von 12, 1:18 min). Tag und Release zeigen auf e0e0a5460 und tragen `latest.zip` (5.500.292 Bytes); heruntergeladen und geprüft: genau die fünf Dateien des Plugins, `AssemblyVersion` 7.5.8.37, die Fork-Version steht in der DLL, der Text ist gleich dem Release-Text.
+- *Release-Text:* Vor dem Release nach Rollen geordnet; Tank-, Schadens- und allgemeine Einträge standen unter „Healing and cleansing“. Inhalt und Zahl der 125 Einträge blieben gleich.
+- *Neuer Branch:* `claude/fixes-after-7.5.8.37` von `main`. `fork-changes-in-play.md` übernimmt 101 der 125 Einträge; 24 standen mit ihrem Inhalt schon dort, weil sie mit ihrer Änderung eingetragen wurden (A1715 bis A1768), fünf weitere sind auf den noch fehlenden Teil gekürzt. Vier überholte Stellen sind berichtigt: der Beast Tonic unterhalb der Tranklinie, die Phantom-Aktionen, die nicht auf den Burst warten, Doom vor Missile, der Abbruch von Flächenheilungen.
+- *Löschfall:* `claude/fixes-after-7.5.8.36` ist vollständig gemergt; auf `origin` ist das Löschen von Refs dieser Sitzung gesperrt, lokal ist er gelöscht.
+- *Prüfgrad:* Läufe über die API, das Paket am Inhalt; es ist nicht im Spiel geladen. Die Übernahme ist gegen den Release-Text, die Titel des Gesamttexts und dessen Änderungen seit dem letzten Release gelesen; am Code nachgesehen sind der Beast Tonic und Doom vor Missile, nicht das ganze Dokument.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
