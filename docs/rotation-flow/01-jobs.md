@@ -206,8 +206,14 @@ der frühe DoT weicht); sonst geht der frühe DoT.
 keine Blutlilie dazu (43 Mitschnitte: in 24 von 1.802 Folgen zwischen zwei Afflatus Misery fielen vier oder fünf Lilien; der Wirktext nennt als Bedingung allein die Lilie). Was gilt:
 Braucht jemand Heilung, geht Misery zuerst und die Lilie einen GCD später, denn beide sind Sofortzauber: Sie landet rund 0,5 s nach einem jetzt
 begonnenen Cure II, kostet kein MP, und ihre Blutlilie bleibt erhalten. Sofort geht die Lilie, wenn ein Mitglied in der kritischen Klasse
-steht (Konzept 07), wenn der Spieler die Heilung befiehlt oder wenn Misery kein Ziel hat. *Im Kampf:* High-End, drei Blutlilien warten auf das Schadensfenster, der Tank fällt
-auf 20 %, der Weißmagier läuft: Er bekommt Afflatus Solace. Wäre die Lilie bei voller Blutlilie gesperrt, bliebe nur Regena, im Stand Cure II nach 2 s Wirkzeit. Die Entscheidung trifft `MiseryBeforeLily`. *Preis:* Im Notfall
+steht (Konzept 07), wenn ein angekündigter Treffer eines der geheilten Mitglieder dorthin brächte, bevor die Heilung nach Misery sicher noch kommt (A1863), wenn der Spieler die Heilung befiehlt oder wenn Misery kein Ziel hat. *Im Kampf:* High-End, drei Blutlilien warten auf das Schadensfenster, der Tank fällt
+auf 20 %, der Weißmagier läuft: Er bekommt Afflatus Solace. Wäre die Lilie bei voller Blutlilie gesperrt, bliebe nur Regena, im Stand Cure II nach 2 s Wirkzeit. Die Entscheidung trifft `MiseryBeforeLily`.
+*Der angekündigte Treffer (A1863):* Ein Schadensausteiler steht auf 40 %, ein gemessener Raidwide über 45 % schlägt in 2,4 s ein: Ginge erst Misery, käme die
+Lilie nach dem Treffer, und er stürbe. Gefragt wird dieselbe Erkennung wie beim letzten Ausweg (Konzept 07, „Der letzte Ausweg“): jeder Wurf und jede
+Vorhersage bis zwei GCDs voraus, zusammengerechnet gegen die Gesundheit des Mitglieds, ein Treffer unbekannter Größe zählt als Gefahr. Zwei GCDs, nicht einer: Die Heilung vor
+einem kleineren Flächentreffer schließt einen GCD vor dem Einschlag, und die Lilie nach Misery käme dann nicht mehr. Autoangriffe zählen hier nicht gesondert, weil die
+kritische Klasse den gemessenen Verlauf schon bis zur nächsten Heilung vorausrechnet; sonst ginge am Tank, den immer jemand angreift, nie Misery zuerst.
+Ein Mitglied mit vollen LP zählt nicht, denn ihm bringt die Heilung vor dem Treffer nichts. *Preis:* Im Notfall
 entfällt ein Drittel einer Misery (rund 470 Potenz); ohne Notfall geht Misery in High-End vor ihrem Schadensfenster (einige Prozent davon), spart
 aber den GCD, den Cure II kostete. *Verworfen:* die Lilie immer sofort – sie kostet jedes Mal die Blutlilie; die Sperre auch ohne Not behalten – sie kostet je Heilung einen Schadens-GCD.
 

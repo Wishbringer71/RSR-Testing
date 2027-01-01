@@ -229,6 +229,34 @@ public partial class CustomRotation
 		return null;
 	}
 
+	/// <summary>
+	/// Whether the same heal a GCD later would come too late for a member it reaches now, as its target or among those an
+	/// area heal covers (<see cref="DataCenter.HitComesBeforeALaterHeal"/>, A1863).
+	/// </summary>
+	private protected static bool LaterHealComesTooLate(IBaseAction heal)
+	{
+		var result = heal.Target;
+		if (result.Target is { } target && DataCenter.HitComesBeforeALaterHeal(target))
+		{
+			return true;
+		}
+
+		if (result.AffectedTargets == null)
+		{
+			return false;
+		}
+
+		foreach (var member in result.AffectedTargets)
+		{
+			if (DataCenter.HitComesBeforeALaterHeal(member))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	private static readonly Dictionary<(uint Action, ulong Target), DateTime> _emergencyHealTraced = [];
 
 	private static readonly List<(uint Action, ulong Target)> _staleTraceKeys = [];

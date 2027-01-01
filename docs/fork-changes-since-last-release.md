@@ -47,7 +47,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   living healer and counts toward a tank's pull. Before, he counted as not under attack.
 - **Phantom raises, heals, defences, cleanses and interrupts no longer wait for a damage window.** Before, they stayed silent under Inner Release, Overheated,
   Reawakened and in the Red Mage's melee combo, and for a Viper without its two buffs even out of combat.
-- **White Mage heals with a lily while the Blood Lily is full.** If a member is in danger, you order the heal or there is no target, the lily goes at once.
+- **White Mage heals with a lily while the Blood Lily is full.** If a member is in danger or an announced hit would put them there, you order the heal or there is no target, the lily goes at once.
   Otherwise Afflatus Misery goes first and the lily right after. Before, only Cure II, Medica or Regen were left.
 - **Scholar keeps healing the party while carrying a barrier.** After one Concitation, or one Accession under Seraphism, only Physick was left for up to 30 s.
 - **Gunbreaker uses the last charge of Aurora on a member in danger.** Before, one charge always stayed back.

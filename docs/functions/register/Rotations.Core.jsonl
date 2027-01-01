@@ -319,6 +319,7 @@
 {"k":"CustomRotation.LastWeaponskillBefore(IBattleChara, float)","c":"14bacfb88d90","t":"b5a1f59a9b50","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.LastWeaponskillOnTarget","c":"e54eb36ba642","t":"2f68fd83e204","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.LateWeaveWindow","c":"91b8d5110e63","t":"c0292ae95cdf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.LaterHealComesTooLate(IBaseAction)","c":"664ce9619797","t":"4bf8c02bdc1a","w":"session-1863","s":"2027-01-01T15:22Z","v":[]}
 {"k":"CustomRotation.LaterWeaveWithin(float)","c":"d9c95c5029e2","t":"5437c87a8f05","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CustomRotation.LeapDistance(IBaseAction)","c":"6c085ae9884e","t":"f29810291dfe","w":"session-1757","s":"2027-01-01T05:22Z","v":[]}
 {"k":"CustomRotation.LeapIsWorthGcd(IBaseAction)","c":"e2abed338ab6","t":"7b0ea5abdb3d","w":"session-1757","s":"2027-01-01T05:22Z","v":[]}

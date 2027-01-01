@@ -47372,6 +47372,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt: am Code widerlegt. (2) Option falsch: Antworten bei vorhandenem Blatt gleich. (3) nichts ändert sich: im Normalfall, gewollt.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1863 · Weißmagier: Afflatus Misery ging auch vor einem angekündigten Treffer vor die Lilie (01.01.2027)
+
+- *Anlass:* dritte Leserunde, Gegenlesen von A1846 bis A1862, Befund 1 (hoch). Fehler aus A1852.
+- *Defekt:* `MiseryBeforeLily` fragte nur, ob jemand jetzt in der kritischen Klasse steht. Öffnet RSR die Heilung gerade deshalb, weil ein angekündigter Treffer jemanden dorthin brächte, ging trotzdem Misery zuerst.
+- *Wirkung im Kampf:* High-End, drei Blutlilien, ein Schadensausteiler auf 40 %, ein gemessener Raidwide über 45 % in 2,4 s: Die Lilie ist erst nach dem Treffer frei, er stirbt. Bei einem Treffer unter 25 % kam die Heilung nach Misery gar nicht mehr, weil ihre Flagge einen GCD vor dem Einschlag schließt.
+- *Behoben:* `LaterHealComesTooLate` fragt je Mitglied, das die Lilie erreicht, `DataCenter.HitComesBeforeALaterHeal`: die Rechnung des letzten Auswegs, zwei GCDs voraus, ohne den Posten Autoangriffe. Gleiche Klasse gesucht: Der Aufschub für Eukrasia beim Weisen gilt nur der Barriere, die nicht später landet; kein Defekt.
+- *Optionen:* (0) lassen – tötet; (A) Misery nie vor die Lilie – verworfen, kostet jedes Mal rund 470 Potenz; (B) nur die Flagge „Heilung vor dem Treffer“ fragen – verworfen, lässt Tankbuster, Vorhersagen von BossMod und ungemessene Würfe aus; (C) gewählt.
+- *SWOT:* Stärke – eine Rechnung für beide Fragen. Schwäche – ein ungemessener Wurf kostet vorsorglich eine Blutlilie. Chance – jeder künftige Aufschub einer Heilung kann dieselbe Frage stellen. Bedrohung – ein Treffer ohne Ankündigung bleibt ungesehen, wie überall.
+- *Falsifikation:* (1) kein Defekt – Fähigkeiten fangen es auf: nicht, wenn sie abkühlen. (2) Option falsch – am Tank ginge nie mehr Misery zuerst: nein, Autoangriffe zählen nicht gesondert, ihr Verlauf steckt in der kritischen Klasse. (3) nichts ändert sich – unter Stufe 74, dort gibt es keine Blutlilien.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet, von keinem zweiten Prüfer gesehen. Keine maschinelle Vorhersage: Die Spur nennt die Blutlilien nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

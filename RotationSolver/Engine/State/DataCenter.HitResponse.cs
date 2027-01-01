@@ -311,9 +311,23 @@ internal static partial class DataCenter
 		return false;
 	}
 
+	/// <summary>
+	/// Whether announced damage would leave <paramref name="member"/> in the critical class unless a heal that could go now
+	/// goes now: the question of the last resort (<see cref="LastResortDeficit"/>), two GCDs ahead, as the heal before a
+	/// smaller area hit closes a GCD before it lands. Auto-attacks are left out - the critical class reads their measured
+	/// course up to the next heal already. Concept 01, "Eine Lilie bei voller Blutlilie" (A1863).
+	/// </summary>
+	internal static bool HitComesBeforeALaterHeal(IBattleChara member)
+	{
+		return member != null && member.CurrentHp < member.MaxHp
+			&& LastResortDeficitNow(member, LastResortHeal.RaiseWindowLeft(member), out _, DefaultGCDRemain + DefaultGCDTotal + DefaultGCDTotal, out _,
+				false);
+	}
+
 	// The question at this frame; castLandsIn: when the cast that made the answer true lands, -1 when no cast on screen did.
+	// attacks: whether an enemy that targets him counts as damage of unknown size.
 	private static bool LastResortDeficitNow(IBattleChara member, float raiseWindowLeft, out float deficit, float horizon,
-		out float castLandsIn)
+		out float castLandsIn, bool attacks = true)
 	{
 		deficit = 0f;
 		castLandsIn = -1f;
@@ -355,7 +369,7 @@ internal static partial class DataCenter
 		}
 
 		// Auto-attacks of an enemy holding the member land within a heal GCD too, of no measured size.
-		if (raiseWindowLeft < reach && TargetedPartyMembers.Contains(member.GameObjectId))
+		if (attacks && raiseWindowLeft < reach && TargetedPartyMembers.Contains(member.GameObjectId))
 		{
 			deficit = 1f;
 			return true;
