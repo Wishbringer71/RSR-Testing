@@ -624,7 +624,9 @@ Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine 
   - *Rotmagier:* Spontaneität für Schaden auf Embolden. *Pictomancer:* Striking Muse auf Starry Muse. *Schwarzmagier:* die Feuerphase rechnet
     nicht mit einem abgewählten Manafont. *Beschwörer:* die Aetherflow-Ausgaben auf Searing Light; Slipstream beginnt nicht in Bewegung für eine Spontaneität, die nicht kommt.
   - *Blaumagier:* der Burst auf die Mondflöte, die Verstärker auf Dreizack und Matra-Magie; ein abgewählter Zauber zählt nicht ins Fenster.
-    *Beastmaster:* Ein Kampfhorn gilt nicht als heilend oder schützend durch eine Dressur oder ein Entfesseln, das abgewählt ist.
+    *Beastmaster:* Ein Kampfhorn gilt nicht als heilend oder schützend durch eine Dressur oder ein Entfesseln, das abgewählt ist, und eine abgewählte Dressur
+    zählt weder zum Schaden eines Begleiters noch hält sie ihn als Heilung. Ein abgewähltes Kampfhorn gilt nicht als bereit: RSR wählt es nicht zum Ruf,
+    schickt für seinen Begleiter keinen anderen fort und rechnet ihn nicht in die Belegung der Hörner ein; sonst stünde der Spieler ohne Begleiter da (A1860).
 - *Dazu* (A1558, jede Abfrage „nicht gelernt“ in den Rotationen des Forks durchgesehen; wo sie eine Wartezeit aufhob, gilt sie jetzt auch für eine abgewählte Aktion):
   - *Paladin:* Imperator und Requiescat auf Fight or Flight. Kommt es nicht, geht Imperator auf Abklingzeit und mit ihm die Confiteor-Kette; auf ihn warteten
     wiederum Circle of Scorn, Expiacion und Spirits Within, die sonst alle den ganzen Kampf lagen. *Revolverklinge:* No Mercy im Rudel auf Double Down;

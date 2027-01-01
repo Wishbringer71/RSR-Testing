@@ -6,7 +6,7 @@
 {"k":"BST_Reborn.AnyoneInReleaseInDanger","c":"c95a9d5e1f50","t":"11236e13c714","w":"session-1747","s":"2027-01-01T04:22Z","v":[]}
 {"k":"BST_Reborn.ApproachSpeed(uint)","c":"501ded24910f","t":"387a77f9ef84","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.ArrivalPending(IBattleChara, out IBattleChara?)","c":"28d4ec0911a4","t":"6b3980a9f4a4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BST_Reborn.AssignBetweenFights()","c":"9bb6f61f096a","t":"1eaa72934d37","w":"session-1809","s":"2027-01-01T09:33Z","v":[]}
+{"k":"BST_Reborn.AssignBetweenFights()","c":"71d8f0b77bf4","t":"1eaa72934d37","w":"session-1860","s":"2027-01-01T15:06Z","v":[]}
 {"k":"BST_Reborn.AttackAbility(IAction, out IAction?)","c":"6026374e9087","s":"2027-01-01T04:35Z"}
 {"k":"BST_Reborn.BeastmasterState","c":"38399131af5e","t":"d36eb27d362d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.BeastskinReaches","c":"3fa0afdba950","t":"60eaf6f9f169","w":"session-1847","s":"2027-01-01T14:29Z","v":[]}
@@ -29,7 +29,7 @@
 {"k":"BST_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"4f21d358f21e","s":"2026-12-31T20:24Z"}
 {"k":"BST_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"cf5191c66c53","s":"2026-12-31T20:24Z"}
 {"k":"BST_Reborn.DispelAbility(IAction, out IAction?)","c":"61807628c1de","s":"2026-12-31T20:24Z"}
-{"k":"BST_Reborn.EffectiveNature(HornOrder)","c":"f7e027cbd8c2","t":"4e8b77723a4f","w":"session-1804","s":"2027-01-01T09:13Z","v":[]}
+{"k":"BST_Reborn.EffectiveNature(HornOrder)","c":"23030ea4cab2","t":"4e8b77723a4f","w":"session-1860","s":"2027-01-01T15:06Z","v":[]}
 {"k":"BST_Reborn.EmergencyAbility(IAction, out IAction?)","c":"2cfa256ad15d","s":"2027-01-01T11:09Z"}
 {"k":"BST_Reborn.EndPull()","c":"bbbf16676e0e","t":"2460b864136b","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BST_Reborn.EnmityNote","c":"374308b96855","t":"367d6c888e17","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -54,7 +54,7 @@
 {"k":"BST_Reborn.FrozenTrickOwed","c":"da29249c2e9d","t":"558472551c2a","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
 {"k":"BST_Reborn.GeneralAbility(IAction, out IAction?)","c":"018e39c87684","s":"2027-01-01T06:45Z"}
 {"k":"BST_Reborn.GeneralGCD(out IAction?)","c":"398cbda1a5d0","s":"2026-12-31T20:24Z"}
-{"k":"BST_Reborn.GivesWayToHealer()","c":"1735c752a9ec","t":"244f8056257b","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BST_Reborn.GivesWayToHealer()","c":"3a845af37069","t":"244f8056257b","w":"session-1860","s":"2027-01-01T15:06Z","v":[]}
 {"k":"BST_Reborn.HealerFamiliarHolds()","c":"d572bd6b5bd2","t":"669d2b741ddb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.HealingHornWhileFalling(out float)","c":"a099f36f24d6","t":"50eb6e1899e7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.HealingTrickNow(out IAction?)","c":"11fa12d2d115","t":"48fb22a1a0ad","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
@@ -62,7 +62,6 @@
 {"k":"BST_Reborn.HeldForFinal(uint, List<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)>, bool, int, CrucibleBoard.Enemy[], int, HornOption, uint)","c":"c5137005b59c","t":"c72a9b309ee0","w":"session-1804","s":"2027-01-01T09:13Z","v":[]}
 {"k":"BST_Reborn.Hits(float, bool, int)","c":"c5e018895934","t":"018cae6b3f95","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.HoldingRate(uint, float)","c":"f07fe6cef7ec","t":"679964f43c37","w":"session-1847","s":"2027-01-01T14:29Z","v":[]}
-{"k":"BST_Reborn.HornAvailable(HornOrder)","c":"e0e40a5871aa","t":"c1fc92a55148","w":"session-1804","s":"2027-01-01T09:13Z","v":[]}
 {"k":"BST_Reborn.HornIsSafe(HornOrder)","c":"718202ed42f4","t":"daaa17ba08a9","w":"session-1747","s":"2027-01-01T04:22Z","v":[]}
 {"k":"BST_Reborn.HornKept","c":"25ca1c1e46c0","t":"77489fbfd1f3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.HornOption","c":"de50e6161911","t":"2eb8cccc0a1b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -86,7 +85,7 @@
 {"k":"BST_Reborn.NoteFamiliarOut()","c":"f63e626eba52","t":"31c4847dd53c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.OpenTo(CrucibleBoard.Enemy[]?, CrucibleBoard.Ailment)","c":"f58297ead794","t":"141baa13e8e0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.OpenToStop(FamiliarProfile, CrucibleBoard.Enemy[]?)","c":"8b7d32f5b54d","t":"c469643432bf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BST_Reborn.Option(BeastmasterPet, HornOrder, bool, int, CrucibleBoard.Enemy[]?, uint)","c":"b9bfa3c692a3","t":"94a53b0b39af","w":"session-1747","s":"2027-01-01T04:22Z","v":[]}
+{"k":"BST_Reborn.Option(BeastmasterPet, HornOrder, bool, int, CrucibleBoard.Enemy[]?, uint)","c":"9338752c2a0d","t":"94a53b0b39af","w":"session-1860","s":"2027-01-01T15:06Z","v":[]}
 {"k":"BST_Reborn.PlanFinal(uint, List<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)>, HornOption)","c":"007969725447","t":"aba03482ffbf","w":"session-1809","s":"2027-01-01T09:33Z","v":[]}
 {"k":"BST_Reborn.PlayerHeldByEnemies()","c":"8c3d992f2c7a","t":"418cf53d9232","w":"session-1717","s":"2027-01-01T00:40Z","v":[]}
 {"k":"BST_Reborn.PoisonBeforeGone","c":"0bb31b60b11a","t":"0b9738be4c36","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -113,7 +112,7 @@
 {"k":"BST_Reborn.SetHornsOnHornScreen()","c":"5105f2623638","t":"160128cf1eea","w":"session-1810","s":"2027-01-01T09:37Z","v":[]}
 {"k":"BST_Reborn.ShieldChargeFree","c":"391855890a9b","t":"edab434b976c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.ShieldChargeWayFollows","c":"dc8b9eabb7d6","t":"754e1dc9319f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"BST_Reborn.SituationalHorn(out IAction?, out bool)","c":"23d2b0eef3fd","t":"5c5963a5039b","w":"session-1809","s":"2027-01-01T09:33Z","v":[]}
+{"k":"BST_Reborn.SituationalHorn(out IAction?, out bool)","c":"eaeaa3729a91","t":"5c5963a5039b","w":"session-1860","s":"2027-01-01T15:06Z","v":[]}
 {"k":"BST_Reborn.Slots(float)","c":"569e388a6232","s":"2026-12-31T18:00Z"}
 {"k":"BST_Reborn.SlotsUntil(IBaseAction)","c":"92cfc9de91af","s":"2026-12-31T18:00Z"}
 {"k":"BST_Reborn.SnarlChosen(IBattleChara?)","c":"5c331a679293","t":"e40fcf4d23f6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
@@ -126,7 +125,7 @@
 {"k":"BST_Reborn.SpendTP(out IAction?)","c":"35c26b8d5d6c","t":"ab4cd1c087b8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.StartStretchWithoutFamiliar(DateTime)","c":"1d9177c2a1ba","t":"76ed294f1f91","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.StillSafe(HornOrder)","c":"2d4b666cf277","t":"00de61625f5e","w":"session-1835","s":"2027-01-01T11:09Z","v":[]}
-{"k":"BST_Reborn.StoppingTrickOwed","c":"77797d1c53e3","t":"0518bd449dd7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BST_Reborn.StoppingTrickOwed","c":"923ee13e7130","t":"0518bd449dd7","w":"session-1860","s":"2027-01-01T15:06Z","v":[]}
 {"k":"BST_Reborn.StretchDetail(DateTime)","c":"656baf338911","t":"6bb1f3fb33c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.TPRules()","c":"6932297917a3","t":"cee53ff2064f","w":"session-1763","s":"2027-01-01T06:10Z","v":[]}
 {"k":"BST_Reborn.TPState(in BeastmasterTPPlan.Rules)","c":"20a6b9c77288","t":"443dafa9a57c","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -138,7 +137,7 @@
 {"k":"BST_Reborn.TraceState()","c":"3e29b5a4139e","t":"cb36201b9ead","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.TrickComesAtOnce","c":"ec580ca811b3","t":"df0c3b0d83b0","w":"session-1747","s":"2027-01-01T04:22Z","v":[]}
 {"k":"BST_Reborn.TrickFirst(string, string, out IAction?)","c":"7ce8e7523ce9","t":"3c885a94c3a2","w":"session-1748","s":"2027-01-01T04:29Z","v":[]}
-{"k":"BST_Reborn.TrickHealsOnHorn(HornOrder)","c":"130dfd47f4ed","t":"af3f3677850e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"BST_Reborn.TrickHealsOnHorn(HornOrder)","c":"ec7c75935580","t":"af3f3677850e","w":"session-1860","s":"2027-01-01T15:06Z","v":[]}
 {"k":"BST_Reborn.UpdateInfo()","c":"6da4b71c2b80","t":"d3d66ee488b0","w":"session-1804","s":"2027-01-01T09:13Z","v":[]}
 {"k":"BST_Reborn.UpdateServices()","c":"35e9c36c6f7c","t":"a21f20473cf2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.WaitsForNature(OneWithNatureOrder)","c":"b8e8395ed441","t":"35608dcd263f","w":"session-1804","s":"2027-01-01T09:15Z","v":[]}
@@ -367,8 +366,9 @@
 {"k":"BeastmasterRotation.HoarderBonusAtStake","c":"99aefa946ca3","t":"fa430b885e48","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BeastmasterRotation.Holds(TeamCandidate, TeamRole)","c":"7093761ef6a8","t":"6880750da2e6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.HoldsKind(List<ushort>, CrucibleItemKind)","c":"ef888d80cc18","t":"8d3620d59c31","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BeastmasterRotation.HornReady(HornOrder)","c":"0da023d6ad93","t":"1d08bb916339","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BeastmasterRotation.HornRecastRemaining(HornOrder)","c":"21d388f19f8c","t":"6d1da10604c6","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BeastmasterRotation.HornPressed(HornOrder)","c":"ad3c418e56e1","t":"eee8c86154bc","w":"session-1860","s":"2027-01-01T15:06Z","v":[]}
+{"k":"BeastmasterRotation.HornReady(HornOrder)","c":"a6116967f5d0","t":"57787f911f09","w":"session-1860","s":"2027-01-01T15:06Z","v":[]}
+{"k":"BeastmasterRotation.HornRecastRemaining(HornOrder)","c":"497d946f71ce","t":"ace472d8a1a1","w":"session-1860","s":"2027-01-01T15:06Z","v":[]}
 {"k":"BeastmasterRotation.HornSlot(HornOrder)","c":"b99fe7fd1510","t":"86c6d499e77b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.HornsAsAssigned","c":"f5ed908f13b1","t":"3110210e4e44","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.InReach(CrucibleItem, IBattleChara, IBattleChara)","c":"087a06164996","t":"0326a828d7c6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}

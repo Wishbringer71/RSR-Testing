@@ -30,14 +30,14 @@
  },
  "bst_assign_model": {
   "functions": {
-   "BST_Reborn.AssignBetweenFights()": "9bb6f61f096a",
+   "BST_Reborn.AssignBetweenFights()": "71d8f0b77bf4",
    "BST_Reborn.BestPlan(List<HornOption>[], BeastmasterPet[], int)": "c7cb280706c1",
-   "BST_Reborn.Option(BeastmasterPet, HornOrder, bool, int, CrucibleBoard.Enemy[]?, uint)": "b9bfa3c692a3",
+   "BST_Reborn.Option(BeastmasterPet, HornOrder, bool, int, CrucibleBoard.Enemy[]?, uint)": "9338752c2a0d",
    "BST_Reborn.Score(HornOption, HornOption, HornOption, BeastmasterPet[], int)": "7da90d290f97",
    "BST_Reborn.HornPlanScore.CompareTo(HornPlanScore)": "a84ab23ff745"
   },
   "compared": "2027-01-01",
-  "found": "A1809: the plan before a fight in the open asks the same search as the other two; choice and score unchanged"
+  "found": "compared 01.01.2027 (A1860): a horn or Trick switched off is left out of the value; the model plays with every horn and Trick in use, where each answer is the same"
  },
  "bst_capture_model": {
   "functions": {
@@ -67,11 +67,11 @@
  "bst_horn_model": {
   "functions": {
    "BST_Reborn.CallNextHorn(out IAction?)": "f27e37c97e06",
-   "BST_Reborn.SituationalHorn(out IAction?, out bool)": "23d2b0eef3fd",
+   "BST_Reborn.SituationalHorn(out IAction?, out bool)": "eaeaa3729a91",
    "BST_Reborn.SafeBy(FamiliarProfile, OneWithNatureOrder, bool, bool, bool, bool)": "13b20222eddf"
   },
   "compared": "2027-01-01",
-  "found": "A1809: the horn calls go through one helper, same order and same fallback; the model's order is unchanged"
+  "found": "compared 01.01.2027 (A1860): only the question whether Trick is used now reads the switch too; the model plays with Trick in use, where the choice is the same"
  },
  "burst_downtime_model": {
   "functions": {

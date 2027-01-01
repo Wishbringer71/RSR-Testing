@@ -182,7 +182,7 @@ public sealed partial class BST_Reborn
 		&& ((InDanger && TrickHealsOnHorn((HornOrder)ActiveBattlehorn)) || HealerFamiliarHolds());
 
 	// A1258: the familiar out stops the enemies attacking you with its Trick, and you are in danger.
-	private bool StoppingTrickOwed => HornBySituation && ActiveBattlehorn != 0 && InDanger && TrickPvE.Info.EnoughLevelAndQuest()
+	private bool StoppingTrickOwed => HornBySituation && ActiveBattlehorn != 0 && InDanger && Presses(TrickPvE)
 		&& FamiliarOf(CurrentPet) is { TrickStops: true } familiar && TrickStopsAttackers(familiar, AttackTarget);
 
 	// The healing or stopping Trick owed goes as soon as it is ready - not behind the axes, their wait for the finisher or your TP -,

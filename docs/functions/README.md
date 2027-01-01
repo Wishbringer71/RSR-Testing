@@ -68,8 +68,8 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Healer.WhiteMage.BeirutaWHM](Rotations.Healer.WhiteMage.BeirutaWHM.md) | Typ aus Rotations.Healer.WhiteMage | 111 | 0 | 0 | 43 | 7 | 61 |
 | [Rotations.Healer.WhiteMage.WhiteMageRotation](Rotations.Healer.WhiteMage.WhiteMageRotation.md) | Typ aus Rotations.Healer.WhiteMage | 66 | 0 | 11 | 9 | 0 | 46 |
 | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md) | Basisklasse des Jobs Beastmaster mit seinen Aktionen und die Rotationen für ihn. | 84 | 6 | 38 | 28 | 0 | 12 |
-| [Rotations.Limited.Beastmaster.BeastmasterRotation](Rotations.Limited.Beastmaster.BeastmasterRotation.md) | Typ aus Rotations.Limited.Beastmaster | 481 | 6 | 210 | 139 | 0 | 126 |
-| [Rotations.Limited.Beastmaster.BST_Reborn](Rotations.Limited.Beastmaster.BST_Reborn.md) | Typ aus Rotations.Limited.Beastmaster | 141 | 5 | 58 | 61 | 9 | 8 |
+| [Rotations.Limited.Beastmaster.BeastmasterRotation](Rotations.Limited.Beastmaster.BeastmasterRotation.md) | Typ aus Rotations.Limited.Beastmaster | 482 | 6 | 209 | 141 | 0 | 126 |
+| [Rotations.Limited.Beastmaster.BST_Reborn](Rotations.Limited.Beastmaster.BST_Reborn.md) | Typ aus Rotations.Limited.Beastmaster | 140 | 5 | 56 | 62 | 9 | 8 |
 | [Rotations.Limited.BlueMage](Rotations.Limited.BlueMage.md) | Basisklasse des Jobs Blue Mage mit seinen Aktionen und die Rotationen für ihn. | 6 | 0 | 3 | 1 | 0 | 2 |
 | [Rotations.Limited.BlueMage.BLU_Reborn](Rotations.Limited.BlueMage.BLU_Reborn.md) | Typ aus Rotations.Limited.BlueMage | 67 | 0 | 13 | 26 | 13 | 15 |
 | [Rotations.Limited.BlueMage.BlueMageRotation](Rotations.Limited.BlueMage.BlueMageRotation.md) | Typ aus Rotations.Limited.BlueMage | 243 | 1 | 52 | 44 | 0 | 146 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 251 | 4 | 46 | 180 | 0 | 21 |
-| Zusammen | | 11471 | 186 | 2994 | 4250 | 412 | 3629 |
+| Zusammen | | 11471 | 186 | 2991 | 4253 | 412 | 3629 |

@@ -1034,6 +1034,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 [14-action-dependency-matrix.md](../rotation-flow/14-action-dependency-matrix.md)
 
 - [BardRotation.BiteDot(ActionID)](Rotations.Ranged.Bard.BardRotation.md#bardrotation)
+- [BeastmasterRotation.HornPressed(HornOrder)](Rotations.Limited.Beastmaster.BeastmasterRotation.md#beastmasterrotation)
 - [BlackMageRotation.AreaThunderFiller()](Rotations.Magical.BlackMage.BlackMageRotation.md#blackmagerotation)
 - [BRD\_Reborn.BiteLiesOrNeverComes(IBaseAction, IBaseAction, StatusID\[\])](Rotations.Ranged.Bard.md#brd_reborn)
 - [BRD\_Reborn.HasHawksEye](Rotations.Ranged.Bard.md#brd_reborn)

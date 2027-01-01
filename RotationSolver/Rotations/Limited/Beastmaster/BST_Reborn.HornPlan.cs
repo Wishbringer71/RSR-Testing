@@ -313,17 +313,6 @@ public sealed partial class BST_Reborn
 		}
 	}
 
-	/// <summary>
-	/// True when the player has the level and quest for the given battlehorn; false for any other horn value.
-	/// </summary>
-	private bool HornAvailable(HornOrder horn) => horn switch
-	{
-		HornOrder.FirstBattlehorn => FirstBattlehornPvE.Info.EnoughLevelAndQuest(),
-		HornOrder.SecondBattlehorn => SecondBattlehornPvE.Info.EnoughLevelAndQuest(),
-		HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.Info.EnoughLevelAndQuest(),
-		_ => false,
-	};
-
 	// B5: out of combat, the familiars for the next fight on the horns - the horn of the familiar out, and a horn the
 	// player has not got yet, as they are.
 	private void AssignBetweenFights()
@@ -383,10 +372,11 @@ public sealed partial class BST_Reborn
 		for (var h = 0; h < Horns.Length; h++)
 		{
 			var horn = Horns[h];
-			if ((int)horn == ActiveBattlehorn || !HornAvailable(horn))
+			if ((int)horn == ActiveBattlehorn || !HornPressed(horn))
 			{
-				// The familiar out keeps its horn: what an assignment does to it is not measured.
-				options[h].Add(Option(current[h], horn, boss, pack));
+				// The familiar out keeps its horn: what an assignment does to it is not measured. One on a horn RSR does not call
+				// with keeps it too and brings the team nothing.
+				options[h].Add((int)horn == ActiveBattlehorn ? Option(current[h], horn, boss, pack) : new HornOption(current[h], false, false, 0f, false));
 				continue;
 			}
 
@@ -403,7 +393,7 @@ public sealed partial class BST_Reborn
 				for (var other = 0; other < Horns.Length; other++)
 				{
 					fixedElsewhere |= other != h && current[other] == pet
-						&& ((int)Horns[other] == ActiveBattlehorn || !HornAvailable(Horns[other]));
+						&& ((int)Horns[other] == ActiveBattlehorn || !HornPressed(Horns[other]));
 				}
 
 				if (!fixedElsewhere)

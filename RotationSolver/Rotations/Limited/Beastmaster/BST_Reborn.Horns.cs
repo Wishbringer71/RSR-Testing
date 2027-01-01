@@ -29,9 +29,9 @@ public sealed partial class BST_Reborn
 		// that heals or protects does.
 		var partly = !safe && (trickStops || (nature == OneWithNatureOrder.Tempered
 			&& ((familiar.ReleaseLowersAccuracy && OpenTo(battle, CrucibleBoard.Ailment.Blind)) || WardsElementOf(familiar, battle))));
-		var trickHeals = familiar.TrickHeals && TrickPvE.Info.EnoughLevelAndQuest();
+		var trickHeals = familiar.TrickHeals && Presses(TrickPvE);
 		var fitting = safe && (boss ? trickHeals : stops && nature == OneWithNatureOrder.Tempered);
-		var damage = TrickPvE.Info.EnoughLevelAndQuest()
+		var damage = Presses(TrickPvE)
 			? (familiar.TrickPotency > 0f ? familiar.TrickPotency : 1f) * Hits(familiar.TrickRadius, boss, pack)
 			: 0f;
 		if (nature == OneWithNatureOrder.Tempered)
@@ -260,7 +260,7 @@ public sealed partial class BST_Reborn
 		else
 		{
 			var ready = 0;
-			var hasTrick = TrickPvE.Info.EnoughLevelAndQuest();
+			var hasTrick = Presses(TrickPvE);
 
 			// A1748: with the TP for a Trick in the gauge, which all familiars share, the strongest Trick comes first - a short
 			// fight holds one Trick, and it belongs to the familiar out.
@@ -339,7 +339,7 @@ public sealed partial class BST_Reborn
 	private bool GivesWayToHealer()
 	{
 		if (_awayForHealer || !HornsBetweenFights || NextEnemy() is not { } next || !next.IsBossFromIcon()
-			|| !TrickPvE.Info.EnoughLevelAndQuest() || FamiliarOf(CurrentPet) is not { TrickHeals: false })
+			|| !Presses(TrickPvE) || FamiliarOf(CurrentPet) is not { TrickHeals: false })
 		{
 			return false;
 		}

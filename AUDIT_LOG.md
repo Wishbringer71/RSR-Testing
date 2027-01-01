@@ -47337,6 +47337,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt: am Code widerlegt. (2) Option falsch: bei eingeschalteter Unterbrechung antwortet die Regel wie zuvor. (3) nichts ändert sich: nur mit abgewählter Aktion, gewollt.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Die Spur nennt abgewählte Aktionen nicht.
 
+### A1860 · Bestienbändiger: Abgewählte Dressur und abgewähltes Kampfhorn zählten weiter mit (01.01.2027)
+
+- *Anlass:* zweite Leserunde F1–F15, Befund D5 (Dressur); beim Durchsehen aller Abfragen „gelernt“ in den Dateien des Jobs kam das Kampfhorn dazu. Konzept 14 führt die Regel seit A1540, der Code hielt sie nur zum Teil.
+- *Defekt 1:* Sechs Stellen fragten nur, ob die Dressur gelernt ist. Ein Begleiter galt als heilend oder betäubend durch eine Dressur, die RSR nicht befiehlt, und sein Schaden zählte sie mit.
+- *Defekt 2, schwerer:* Ein abgewähltes Kampfhorn galt als bereit, weil nur das Spiel gefragt wurde. RSR wählte es zum Ruf, der nie kam, und wählte es im nächsten Augenblick wieder; und es schickte den Begleiter im Feld fort, weil ein „bereites“ Horn da war.
+- *Wirkung im Kampf:* Mit einem abgewählten Horn stand der Spieler ohne Begleiter da, sobald die Wahl auf dieses Horn fiel – ohne dessen Schaden, Heilung und Schutz. Mit abgewählter Dressur blieb ein Begleiter zur Heilung draußen, der nicht heilte.
+- *Behoben:* `HornPressed` (gelernt und eingeschaltet) trägt `HornReady`, `ReplacementHornReady` und die Restzeit eines Horns; die Belegung lässt einen Begleiter auf einem abgewählten Horn stehen und rechnet ihm nichts zu. Die Dressur fragen alle Stellen über `Presses`, ebenso Borrow und Tempered Release, die dieselbe Bedingung ausgeschrieben führten.
+- *Optionen:* (0) lassen. (A) je Lesestelle des Horns prüfen: zehn Stellen. (B) Gewählt: an der Quelle.
+- *SWOT:* Stärke – eine Stelle für alle Hornregeln. Schwäche – ein starker Begleiter auf einem abgewählten Horn bleibt dort liegen; ihn umzusetzen änderte die Wahl des Spielers. Chance – auch fremde Rotationen auf der Basisklasse lesen die richtige Antwort. Bedrohung – `HornReady` ist öffentlich und antwortet jetzt strenger: im `CHANGELOG.md` genannt.
+- *Falsifikation:* (1) kein Defekt: `CallHorn` ruft `CanUse`, und die lehnt eine abgewählte Aktion ab, die Wahl davor fragte sie nicht. (2) Option falsch: Mit eingeschalteten Hörnern antwortet jede Stelle wie zuvor, das Spiel verlangt die Stufe ohnehin. (3) nichts ändert sich: nur mit abgewählter Aktion, gewollt.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Die Spur nennt abgewählte Aktionen nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -15,6 +15,10 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: `BeastmasterRotation.HornReady`
+
+False for a battlehorn that is switched off, and with it `ReplacementHornReady`: RSR does not call with it, so no rule counts on its familiar.
+
 ### Removed in RotationSolver: `PhantomDefault.SaveInvulnForStarfall`
 
 The game does not let the Phantom Oracle's Invulnerability take its caster. It now goes to a party member: the target of a tankbuster, or one about to fall.

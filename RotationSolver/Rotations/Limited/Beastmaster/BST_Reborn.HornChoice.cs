@@ -75,13 +75,13 @@ public sealed partial class BST_Reborn
 			HornOrder.ThirdBattlehorn => HornNatureThird,
 			_ => OneWithNatureOrder.Neither,
 		};
-		if (nature == OneWithNatureOrder.Borrow && !(BorrowPvE.IsEnabled && BorrowPvE.Info.EnoughLevelAndQuest()))
+		if (nature == OneWithNatureOrder.Borrow && !Presses(BorrowPvE))
 		{
 			nature = OneWithNatureOrder.Tempered;
 		}
 
 		return nature == OneWithNatureOrder.Tempered
-			&& !(TemperedReleasePvE.IsEnabled && TemperedReleasePvE.Info.EnoughLevelAndQuest())
+			&& !Presses(TemperedReleasePvE)
 			? OneWithNatureOrder.Neither
 			: nature;
 	}
@@ -89,7 +89,7 @@ public sealed partial class BST_Reborn
 	// Whether the familiar on `horn` heals you with its Trick - the one way of healing that lasts only while it is out.
 	private bool TrickHealsOnHorn(HornOrder horn)
 	{
-		return FamiliarOf(PetOnHorn(horn)) is { TrickHeals: true } && TrickPvE.Info.EnoughLevelAndQuest();
+		return FamiliarOf(PetOnHorn(horn)) is { TrickHeals: true } && Presses(TrickPvE);
 	}
 
 	private bool _healerHoldTraced;

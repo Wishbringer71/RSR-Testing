@@ -148,8 +148,20 @@ public partial class BeastmasterRotation
 		return horn != HornOrder.None && index < pets.Length ? (BeastmasterPet)pets[index] : BeastmasterPet.None;
 	}
 
-	/// <summary>Whether <paramref name="horn"/> can be used now, as the game answers it.</summary>
-	public static bool HornReady(HornOrder horn) => horn switch
+	/// <summary>
+	/// Whether RSR calls with <paramref name="horn"/>: learned and switched on. Nothing may count on the familiar of another one - it would
+	/// be chosen and never come, or the one out sent off for it (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1860).
+	/// </summary>
+	private protected static bool HornPressed(HornOrder horn) => DataCenter.CurrentRotation is BeastmasterRotation beasts && horn switch
+	{
+		HornOrder.FirstBattlehorn => Presses(beasts.FirstBattlehornPvE),
+		HornOrder.SecondBattlehorn => Presses(beasts.SecondBattlehornPvE),
+		HornOrder.ThirdBattlehorn => Presses(beasts.ThirdBattlehornPvE),
+		_ => false,
+	};
+
+	/// <summary>Whether RSR calls with <paramref name="horn"/> at all and it can be used now, as the game answers it.</summary>
+	public static bool HornReady(HornOrder horn) => HornPressed(horn) && horn switch
 	{
 		HornOrder.FirstBattlehorn => FirstBattleHornReady,
 		HornOrder.SecondBattlehorn => SecondBattleHornReady,
@@ -198,7 +210,7 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// Returns the seconds until a horn's running recast ends; float.MaxValue while none runs, so also for a horn that
-	/// is ready now or held back by its level or its familiar being out.
+	/// is ready now or held back by its level or its familiar being out, or that RSR does not call with.
 	/// </summary>
 	protected static unsafe float HornRecastRemaining(HornOrder horn)
 	{
@@ -210,7 +222,7 @@ public partial class BeastmasterRotation
 			_ => default,
 		});
 		var manager = ActionManager.Instance();
-		return id == 0 || !manager->IsRecastTimerActive(ActionType.Action, id)
+		return id == 0 || !HornPressed(horn) || !manager->IsRecastTimerActive(ActionType.Action, id)
 			? float.MaxValue
 			: manager->GetRecastTime(ActionType.Action, id) - manager->GetRecastTimeElapsed(ActionType.Action, id);
 	}

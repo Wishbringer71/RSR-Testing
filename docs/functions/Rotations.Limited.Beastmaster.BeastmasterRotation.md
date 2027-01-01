@@ -207,8 +207,9 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | HoarderBonusAtStake | K15 (A695): whether a use of an item would cost "Sammelleidenschaft" (Habitual Hoarder, XBMScoreBonus row 16): the board grants it and every slot of the inventory is filled. Unlike the no-item bonus it comes back once ten are held again. | 1× bestätigt |
 | Holds(TeamCandidate, TeamRole) | K7 (A807, A971): whether \`candidate\` can take a place holding \`role\` - a kin role only with the same kin. | 1× bestätigt |
 | HoldsKind(List\<ushort\>, CrucibleItemKind) | True when any of the held items is of the given kind. | beschrieben |
-| HornReady(HornOrder) | Whether horn can be used now, as the game answers it. | 1× bestätigt |
-| HornRecastRemaining(HornOrder) | Returns the seconds until a horn's running recast ends; float.MaxValue while none runs, so also for a horn that is ready now or held back by its level or its familiar being out. | beschrieben |
+| HornPressed(HornOrder) | Whether RSR calls with horn: learned and switched on. | beschrieben |
+| HornReady(HornOrder) | Whether RSR calls with horn at all and it can be used now, as the game answers it. | beschrieben |
+| HornRecastRemaining(HornOrder) | Returns the seconds until a horn's running recast ends; float.MaxValue while none runs, so also for a horn that is ready now or held back by its level or its familiar being out, or that RSR does not call with. | beschrieben |
 | HornsAsAssigned | Whether the horns hold what RSR assigned last (B5): a change it did not send is the player's. | 1× bestätigt |
 | HornSlot(HornOrder) | Where horn sits in CurrentPets. | 1× bestätigt |
 | InReach(CrucibleItem, IBattleChara, IBattleChara) | Whether hostile stands within the reach of item thrown at target: its radius from the target plus the hostile's size. | 1× bestätigt |
