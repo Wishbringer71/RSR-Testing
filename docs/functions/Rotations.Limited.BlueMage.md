@@ -20,7 +20,7 @@ The best Moon Flute window within reach. (1× bestätigt)
 
 ## BlueMageRotation.WindowSpell
 
-One damaging spell as the Moon Flute plan weighs it. (1× bestätigt)
+One damaging spell as the Moon Flute plan weighs it. (beschrieben)
 
 [BlueMageRotation.MoonFlute.cs](../../RotationSolver/Rotations/Limited/BlueMage/BlueMageRotation.MoonFlute.cs)
 

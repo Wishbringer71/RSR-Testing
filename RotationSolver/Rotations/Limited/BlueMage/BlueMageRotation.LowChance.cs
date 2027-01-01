@@ -4,13 +4,19 @@ public partial class BlueMageRotation
 {
 	/// <summary>
 	/// Picks a spell of low chance that beats the filler in its time: Level 5 Death, while the MP the set may need at
-	/// once stay, then Missile, and Doom or Tail Screw only without Missile in the set. Last comes Level 5 Petrify, not
-	/// weighed against the filler, while Drill Cannons or Ultravibration is in the set and it was not twice in vain on
-	/// that kind.
+	/// once stay and Ultravibration, which shares its recast, has nothing to kill, then Missile, and Doom before it in a
+	/// long fight against a kind Missile has worked on. Tail Screw and Doom elsewhere go only without Missile in the set.
+	/// Last comes Level 5 Petrify, not weighed against the filler, while Drill Cannons or Ultravibration is in the set and
+	/// it was not twice in vain on that kind.
 	/// </summary>
 	private protected bool UseLowChance(out IAction? act)
 	{
-		if (Level5DeathPvE.CanUse(out act) && LeavesMpReserve(Level5DeathPvE) && LifeBeatsFiller(Level5DeathPvE))
+		if (!RamsVoiceOpensUltravibration && Level5DeathPvE.CanUse(out act) && LeavesMpReserve(Level5DeathPvE) && LifeBeatsFiller(Level5DeathPvE))
+		{
+			return true;
+		}
+
+		if (MissilePvE.Info.IsOnSlot && DoomPvE.CanUse(out act, targetOverride: TargetType.HighHP, targetFilter: DoomOutpacesMissile) && LifeBeatsFiller(DoomPvE))
 		{
 			return true;
 		}
@@ -43,6 +49,40 @@ public partial class BlueMageRotation
 
 		act = null;
 		return false;
+	}
+
+	/// <summary>
+	/// Whether the enemy RSR attacks can be frozen by the Ram's Voice, in whose reach it stands, and killed by Ultravibration:
+	/// both in the set, not of higher level, no kind seen to be unaffected by either (concept 01, "Synergien", A508).
+	/// </summary>
+	private protected bool RamsVoiceOpensUltravibration
+		=> UltravibrationPvE.Info.IsOnSlot && TheRamsVoicePvE.Info.IsOnSlot && Presses(TheRamsVoicePvE) && WaitsFor(UltravibrationPvE)
+			&& AttackTarget is { } target && target.Level <= DataCenter.PlayerSyncedLevel()
+			&& target.DistanceToPlayer() <= TheRamsVoicePvE.TargetInfo.EffectRange
+			&& !OwnHitWatch.FlatOrLethalDoesNothing(target) && !OwnHitWatch.Resists(target, StatusID.DeepFreeze_1731)
+			&& !MaskedCarnivaleHelper.LostOn(target, CarnivaleControl.FlatOrDeath);
+
+	/// <summary>
+	/// Whether Doom beats Missile on this enemy: Missile has worked on its kind, which is then open to Doom too, and so much of
+	/// the fight is left that halving it with every GCD until Doom would kill leaves more than one filler. What is left is the
+	/// enemy's HP over the measured filler damage of every living member; the forecast of its death would halve with each
+	/// Missile that lands (concept 01, "Zauber mit geringer Chance", A1751).
+	/// </summary>
+	private bool DoomOutpacesMissile(IBattleChara target)
+	{
+		if (!OutlivesDoom(target) || !OwnHitWatch.HasWorked(target, MissilePvE.ID) || !ActionTooltip.TryStatedDuration(DoomPvE.ID, out var runs))
+		{
+			return false;
+		}
+
+		var members = 0;
+		foreach (var member in PartyMembers)
+		{
+			members += member.IsDead ? 0 : 1;
+		}
+
+		var halvings = MathF.Floor((runs + SpellTime(DoomPvE)) / SpellTime(MissilePvE));
+		return target.CurrentHp / float.Exp2(halvings) > FillerDamageOver(SpellTime(MissilePvE)) * Math.Max(1, members);
 	}
 
 	private static bool CanDie(IBattleChara target) => !MaskedCarnivaleHelper.LostOn(target, CarnivaleControl.FlatOrDeath);

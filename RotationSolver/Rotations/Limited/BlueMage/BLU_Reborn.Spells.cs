@@ -99,8 +99,9 @@ public sealed partial class BLU_Reborn
 
 	/// <summary>
 	/// Second group: spells with a recast or a short status. Conviction Marcato comes first because Winged Redemption
-	/// lapses soonest; Triple Trident and Matra Magic get their boosts a GCD or two ahead. Spells worth more under a
-	/// planned Moon Flute wait for it, and those sharing a recast with a defence go only where that may be spent.
+	/// lapses soonest; Triple Trident, Winged Reprobation and Matra Magic get their boosts a GCD or two ahead. Of the
+	/// Rose and Ruby Dynamics the one that deals more goes. Spells worth more under a planned Moon Flute wait for it,
+	/// and those sharing a recast with a defence go only where that may be spent.
 	/// </summary>
 	private bool SpendCooldowns(out IAction? act)
 	{
@@ -108,6 +109,12 @@ public sealed partial class BLU_Reborn
 		// RSR never cast Marcato (D11, A508). First of the cooldowns (concept 01, "Stufe 2, Synergien"): the others keep
 		// their recast a GCD longer, Winged Redemption runs out within about four GCDs.
 		if (StatusHelper.PlayerHasStatus(true, StatusID.WingedRedemption) && ConvictionMarcatoPvE.CanUse(out act))
+		{
+			return true;
+		}
+
+		// An enhancer cast for the throw goes to no other physical spell.
+		if (StatusHelper.PlayerHasStatus(true, StatusID.Harmonized, StatusID.Tingling) && !TridentTakesEnhancers && UseWingedReprobation(out act))
 		{
 			return true;
 		}
@@ -157,22 +164,24 @@ public sealed partial class BLU_Reborn
 
 		// The Rose and Ruby Dynamics take Chelonian Gate's recast: under tank mimicry not while a buster on the player is
 		// announced within it (A946). The Rose knocks back: not out of a pack (concept 01, A1511).
-		if (!WaitsForFlute(TheRoseOfDestructionPvE) && TheRoseOfDestructionPvE.CanUse(out act)
-			&& MayTakeSharedRecast(TheRoseOfDestructionPvE) && KnockbackHarmless(TheRoseOfDestructionPvE))
+		var roseGoes = !WaitsForFlute(TheRoseOfDestructionPvE) && TheRoseOfDestructionPvE.CanUse(out act)
+			&& MayTakeSharedRecast(TheRoseOfDestructionPvE) && KnockbackHarmless(TheRoseOfDestructionPvE);
+
+		// The shared recast goes to the one that deals more over its targets: the Rose on one, Ruby Dynamics' cone from two on
+		// and where the Rose may not knock back; alone on one its 2 s cast loses to Sonic Boom (concept 01, "Rubin-Dynamo", A1751).
+		if (!WaitsForFlute(RubyDynamicsPvE) && RubyDynamicsPvE.CanUse(out var ruby) && OverSonicBoom(RubyDynamicsPvE) && MayTakeSharedRecast(RubyDynamicsPvE)
+			&& (!roseGoes || ActionTooltip.AreaOutdamagesSingle(RubyDynamicsPvE.ID, RubyDynamicsPvE.Target.AffectedTargets?.Length ?? 1, TheRoseOfDestructionPvE.ID)))
+		{
+			act = ruby;
+			return true;
+		}
+
+		if (roseGoes)
 		{
 			return true;
 		}
 
-		// Shares its recast with the Rose, which takes it first where it is in the set; a cone for a pack only, its 2 s cast
-		// loses to Sonic Boom on one target (concept 01, "Angriffs- und Kontrollzauber", A944).
-		if (RubyDynamicsPvE.CanUse(out act) && OverSonicBoom(RubyDynamicsPvE) && MayTakeSharedRecast(RubyDynamicsPvE))
-		{
-			return true;
-		}
-
-		// A chain once begun runs on; only its first throw waits for a planned flute.
-		if ((StatusHelper.PlayerHasStatus(true, StatusID.WingedReprobation) || !WaitsForFlute(WingedReprobationPvE))
-			&& WingedReprobationPvE.CanUse(out act, skipStatusProvideCheck: true, usedUp: true))
+		if (UseWingedReprobation(out act))
 		{
 			return true;
 		}
@@ -203,14 +212,104 @@ public sealed partial class BLU_Reborn
 		return false;
 	}
 
+	// Whistle and Tingle up belong to Triple Trident while it is ready, or ready with the GCDs they were cast ahead of it.
+	private bool TridentTakesEnhancers
+		=> TripleTridentPvE.Info.IsOnSlot && Presses(TripleTridentPvE) && TridentReaches && !WaitsForFlute(TripleTridentPvE)
+			&& TripleTridentPvE.Cooldown.WillHaveOneChargeGCD((WhistlePvE.Info.IsOnSlot ? 1u : 0u) + (TinglePvE.Info.IsOnSlot ? 1u : 0u));
+
 	/// <summary>
-	/// Third group: spells that pay only in a given state. Self-buffs with enemies near, fixed, percentage or raised
-	/// damage where it beats the filler, combo and stun follow-ups, a stun only when Sharpened Knife can follow in
-	/// place, Goblin Punch from the front, MP spells when MP runs short. Wild Rage needs its option and never goes as
-	/// tank, healer or before a hit.
+	/// Gives the next throw of Winged Reprobation, Whistle and Tingle before each where both are in the set and the three GCDs
+	/// bring more than the bare throw with two fillers. Bare in Waxing Nocturne and right before a flute, where the enhancers
+	/// would push throws out of the window, and while Triple Trident takes them. A chain once begun runs on; only its first
+	/// throw waits for a planned flute (concept 01, "Verstärker (D4, D8)", A1751).
+	/// </summary>
+	private bool UseWingedReprobation(out IAction? act)
+	{
+		if (!WingedReprobationPvE.CanUse(out act, skipStatusProvideCheck: true, usedUp: true)
+			|| (WaitsForFlute(WingedReprobationPvE) && !StatusHelper.PlayerHasStatus(true, StatusID.WingedReprobation)))
+		{
+			act = null;
+			return false;
+		}
+
+		if (HasWaxingNocturne || MoonFluteComing || TridentTakesEnhancers || !EnhancersPayForThrow)
+		{
+			return true;
+		}
+
+		// One of them alone does not pay: no Tingle where Bristle's boost keeps Whistle out.
+		if (!StatusHelper.PlayerHasStatus(true, StatusID.Tingling) && TinglePvE.CanUse(out var tingle))
+		{
+			if (StatusHelper.PlayerHasStatus(true, StatusID.Harmonized))
+			{
+				act = tingle;
+			}
+			else if (WhistlePvE.CanUse(out var whistle))
+			{
+				act = whistle;
+			}
+		}
+
+		return true;
+	}
+
+	/// <summary>
+	/// Whether Whistle, Tingle and a throw of Winged Reprobation bring more potency on one enemy than the bare throw and two
+	/// fillers, by their texts; false while either is not in the set.
+	/// </summary>
+	private bool EnhancersPayForThrow
+		=> WhistlePvE.Info.IsOnSlot && Presses(WhistlePvE) && TinglePvE.Info.IsOnSlot && Presses(TinglePvE)
+			&& TryFiller(out var filler, out _)
+			&& ActionTooltip.TryPotencyOn(WingedReprobationPvE.ID, 1, out var bare) && ActionTooltip.TryPotencyOn(TinglePvE.ID, 1, out var tingle)
+			&& ActionTooltip.TryNextSpellPotency(TinglePvE.ID, out var added) && ActionTooltip.TryNextSpellShare(WhistlePvE.ID, out var share)
+			&& tingle + ((bare + added) * (1f + (share / 100f))) > bare + filler + filler;
+
+	/// <summary>
+	/// Whether Cold Fog turns into White Death and that pays for its GCD: a hit announced on the player lands within its effect,
+	/// or an enemy attacks him, whose own attacks fall within it, and the target lives for enough White Deaths (concept 01,
+	/// "Eisiger Nebel vor einem Treffer", A1751).
+	/// </summary>
+	private bool ColdFogPays
+	{
+		get
+		{
+			if (Player is not { } player || !TryFiller(out var filler, out _) || !ActionTooltip.TryStatedDuration(ColdFogPvE.ID, out var fog)
+				|| !ActionTooltip.TrySecondStatedDuration(ColdFogPvE.ID, out var frost) || !ActionTooltip.TryPotencyOn(WhiteDeathPvE.ID, 1, out var death))
+			{
+				return false;
+			}
+
+			var ttk = AttackTarget?.GetCorrectedTTK() ?? float.NaN;
+			var deaths = MathF.Floor((float.IsNaN(ttk) ? frost : Math.Min(frost, ttk - SpellTime(ColdFogPvE))) / WeaponTotal);
+			if ((death - filler) * deaths <= filler)
+			{
+				return false;
+			}
+
+			var stands = WeaponRemain + ColdFogPvE.Info.CastTime;
+			return EnemiesAttacking(player) > 0
+				|| (RaiseProtection.FirstAfter(stands, fog, fog) is { } hit && hit.LandsIn <= stands + fog);
+		}
+	}
+
+	/// <summary>
+	/// Third group: spells that pay only in a given state. White Death and Cold Fog before a hit on the player,
+	/// self-buffs with enemies near, fixed, percentage or raised damage where it beats the filler, combo and stun
+	/// follow-ups, a stun only when Sharpened Knife can follow in place, Goblin Punch from the front, MP spells when MP
+	/// runs short. Wild Rage needs its option and never goes as tank, healer or before a hit.
 	/// </summary>
 	private bool UseSituational(out IAction? act)
 	{
+		if (WhiteDeathPvE.CanUse(out act, skipStatusProvideCheck: true))
+		{
+			return true;
+		}
+
+		if (ColdFogPvE.CanUse(out act) && ColdFogPays)
+		{
+			return true;
+		}
+
 		if (NumberOfHostilesInMaxRange > 0 && IceSpikesPvE.CanUse(out act))
 		{
 			return true;
@@ -252,11 +351,6 @@ public sealed partial class BLU_Reborn
 
 		// Raised potency below the stated HP share, without a price: the heal GCDs ran before this (concept 01, "Rachestoß").
 		if (RevengeBlastPvE.CanUse(out act) && RaisedPotencyBeatsFiller(RevengeBlastPvE))
-		{
-			return true;
-		}
-
-		if (WhiteDeathPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -353,10 +447,7 @@ public sealed partial class BLU_Reborn
 
 		// Ram's Voice freezes for Ultravibration only where Ultravibration can kill: not against a higher level, a kind it was
 		// seen to do nothing to, or a kind Deep Freeze does not land on (A508). Before the fillers: two GCDs clear the pack.
-		if (UltravibrationPvE.Info.IsOnSlot && WaitsFor(UltravibrationPvE)
-			&& AttackTarget is { } frozen && frozen.Level <= DataCenter.PlayerSyncedLevel()
-			&& !OwnHitWatch.FlatOrLethalDoesNothing(frozen) && !OwnHitWatch.Resists(frozen, StatusID.DeepFreeze_1731)
-			&& TheRamsVoicePvE.CanUse(out act, skipAoeCheck: true))
+		if (RamsVoiceOpensUltravibration && TheRamsVoicePvE.CanUse(out act, skipAoeCheck: true))
 		{
 			return true;
 		}

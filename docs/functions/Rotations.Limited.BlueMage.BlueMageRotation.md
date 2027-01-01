@@ -17,7 +17,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | AddBasics(int, Dictionary\<uint, IBaseAction\>, uint\[\], List\<CarnivalePick\>) | A kind of the basics no point covers yet gets a point of its own, so "Apply" keeps or adds it: the best of its kind in the set, else the best learned. | 1× bestätigt |
 | AddChains(int, CarnivaleSets.Pick\[\], Dictionary\<uint, IBaseAction\>, uint\[\], List\<CarnivalePick\>) | Spells for a weakness to control no point of the guide uses (concept 22, "Kontrollketten im Satz", A1514): Missile for an enemy fixed damage works on, where the stage names neither Ultravibration nor a required point; both Knight's Tours … | 1× bestätigt |
 | AddCoverageFillers(int, Dictionary\<uint, IBaseAction\>, uint\[\], List\<CarnivalePick\>) | A762 (concept 22, "Jeder Gegner braucht einen Zauber, der ihn trifft"): an enemy of the stage immune to every damaging spell of the proposal gets a recommended point: the filler with the most damage per time on it, first of those in the … | 1× bestätigt |
-| AddOverTime(IBaseAction, StatusID, float) | A damage over time without a recast is ready when its own effect ends. Only one Breath of Magic runs at a time, so its bearer decides; Song of Torment is asked at the enemy RSR attacks. | 1× bestätigt |
+| AddOverTime(IBaseAction, StatusID, float) | A damage over time without a recast is ready when its own effect ends. Only one Breath of Magic runs at a time, so its bearer decides; Song of Torment is asked at the enemy RSR attacks. | beschrieben |
 | AddWeaknessFillers(int, CarnivaleSets.Pick\[\], Dictionary\<uint, IBaseAction\>, uint\[\], List\<CarnivalePick\>) | A647: an element an enemy of the stage is weak to and no filler point of the guide names gets a recommended point - the learned filler of that element (a GCD without a recast of its own, a potency in its text) with the most potency per … | 1× bestätigt |
 | AddWindowSpell(WindowSpell) | Adds a spell to the Moon Flute window list; of several in the same recast group only the one with the highest potency stays. | beschrieben |
 | AnotherPlayerBurns(StatusID) | Whether a living enemy carries another player's status: only one Breath of Magic and one Mortal Flame run at a time, and a second Blue Mage's replaces the first (concept 01, "Ewige Flammen", A1511). | 1× bestätigt |
@@ -26,7 +26,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | BeingMortalPotency() | Returns what Being Mortal deals over the enemies in its reach, at least one counted even when none is there, whether or not it is ready; 0 where it is not in the set, switched off or its text states no potency. | beschrieben |
 | BestFiller(Dictionary\<uint, IBaseAction\>, Aspect?, uint) | The learned filler - a GCD without a recast of its own, with a potency in its text - with the most potency per time times its factor on the enemy (none when immune, the weakness factor when weak; an enemy of 0 is no enemy, factor 1), of … | 1× bestätigt |
 | BlueId | = IsTank ? CombatRole.Tank : IsHealer ? CombatRole.Healer : CombatRole.DPS | abgeleitet |
-| Boosted(int, float, float, float, float) | Bristle before the spell, where its raise is worth more than the filler in its GCD. | 1× bestätigt |
+| Boosted(int, float, float, float, float, bool) | Bristle before the spell, where its raise is worth more than the filler in its GCD. | beschrieben |
 | BristleGain(float) | What Bristle adds to a spell of that potency; 0 without Bristle in the set or a figure in its text. | 1× bestätigt |
 | CanDie(IBattleChara) | = !MaskedCarnivaleHelper.LostOn(target, CarnivaleControl.FlatOrDeath) | abgeleitet |
 | CarnivaleApplying | Whether the set is being written for a stage; the improver waits meanwhile. | 1× bestätigt |
@@ -36,6 +36,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | CooldownValue(IBaseAction) | The potency a second a damaging spell with a recast of its own brings over a long fight: all its hits, charges and damage over time, as the Moon Flute's window counts them, less the filler in the GCDs it takes, over the recast. | 1× bestätigt |
 | CurrentWeather | The weather over the player by its English name, as the effect texts name it; empty where the game names none. | 1× bestätigt |
 | DisplayBaseStatus() | ImGui.TextWrapped($"Aetheric Mimicry Role: {BlueId}"); | abgeleitet |
+| DoomOutpacesMissile(IBattleChara) | Whether Doom beats Missile on this enemy: Missile has worked on its kind, which is then open to Doom too, and so much of the fight is left that halving it with every GCD until Doom would kill leaves more than one filler. | beschrieben |
 | ElementName(Aspect) | Returns the word for an element in the window's text: fire, ice, wind, earth, lightning or water; for any other aspect the enum's own name. | beschrieben |
 | EnemyName(Lumina.Excel.Sheets.AOZContentBriefingBNpc) | Returns the enemy's display name, or "enemy" with its id when the sheet has none. | beschrieben |
 | ExuviationReachesDispelTarget | Whether the member to cleanse stands in Exuviation's reach around the player: the spell takes no target, so it goes out on the player, and without the member in reach it does nothing for him (concept 07, "Wer reinigt", A1694). | beschrieben |
@@ -67,7 +68,9 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | IsPlainFiller(IBaseAction) | A spell RSR uses only as a filler: no recast of its own, one plain potency in its text and no additional effect, interrupt or enmity - so taking it out costs nothing a better filler does not give. | 1× bestätigt |
 | IsTank | = StatusHelper.PlayerHasStatus(true, StatusID.AethericMimicryTank) | abgeleitet |
 | KnockbackHarmless(IBaseAction) | Whether the knockback action states in its text throws nobody out of the fight's order: true without one; on enemies of boss rank; on any other only while the player fights it alone. | 1× bestätigt |
+| LaysBleeding(IBaseAction) | = spell.Setting.TargetStatusProvide is { } statuses && Array.IndexOf(statuses, StatusID.Bleeding\_1714) \>= 0 | abgeleitet |
 | LeavesMpReserve(IBaseAction) | Whether casting action for damage leaves the MP the set may need at once: Launcher costs 2,500 and Level 5 Death 1,500, and without the reserve a raise waits for the MP to come back (A1750). | beschrieben |
+| LeftToAnotherBlueMage(StatusID) | Whether RSR leaves a damage over time only one of which runs to another Blue Mage: his already burns, or the player would lay it under Mighty Guard, whose 40% less damage it keeps for its whole time, while another Blue Mage of the party … | beschrieben |
 | LifeBeatsFiller(IBaseAction) | Whether the lives of the enemies a lethal spell reaches are worth more than the filler in the time it takes. Asked after its CanUse chose its targets. | 1× bestätigt |
 | MatraPotency | The potency of all hits of Matra Magic, under damage mimicry its raised one. | 1× bestätigt |
 | MayTakeGateRecast(IBaseAction) | Whether a spell sharing its recast with Chelonian Gate - the Rose of Destruction, Ruby Dynamics - may take it: always, except under tank mimicry with the gate in the set while a tankbuster on the player is announced within that recast … | 1× bestätigt |
@@ -219,6 +222,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | Propose(int, uint\[\]) | Returns the points for a stage: per point of its guide the first learned spell, else a learned one of the kind it asks for, else what is missing, and every learned physical ability where it asks for those; then RSR's own points for … | beschrieben |
 | Raise | = AngelWhisperPvE | abgeleitet |
 | RaisedPotencyBeatsFiller(IBaseAction) | Whether Revenge Blast at its raised potency beats the filler in the time it takes, its target's Carnivale factor counted (concept 01, "Rachestoß", A941). Asked after its CanUse, whose check holds the HP below the stated share. | 1× bestätigt |
+| RamsVoiceOpensUltravibration | Whether the enemy RSR attacks can be frozen by the Ram's Voice, in whose reach it stands, and killed by Ultravibration: both in the set, not of higher level, no kind seen to be unaffected by either (concept 01, "Synergien", A508). | beschrieben |
 | RequestCarnivaleSet() | The window's "Apply": the proposal's spells that are not in the set yet, written one slot per frame. | 1× bestätigt |
 | Role | Gets the job role based on the current Aetheric Mimicry status. | 1× bestätigt |
 | ShiftCarnivaleStage(int) | The window's buttons: another stage than the one read from the briefing. | 1× bestätigt |
@@ -241,13 +245,13 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | TryWindowPotency(IBaseAction, float, out float, out int) | The whole potency of one use, or of the chain a use begins, on one enemy, with the enhancers the set holds for it. | 1× bestätigt |
 | UpdateCarnivaleSet() | While the Masked Carnivale briefing window is open, follows the selected stage, builds the spell proposal for it and writes queued spells into the active set. Clears everything when the window is closed. | beschrieben |
 | UpdateServices() | Runs the base's per-frame services and then refreshes the Masked Carnivale spell set proposal. | beschrieben |
-| UseLowChance(out IAction?) | Picks a spell of low chance that beats the filler in its time: Level 5 Death, while the MP the set may need at once stay, then Missile, and Doom or Tail Screw only without Missile in the set. | beschrieben |
+| UseLowChance(out IAction?) | Picks a spell of low chance that beats the filler in its time: Level 5 Death, while the MP the set may need at once stay and Ultravibration, which shares its recast, has nothing to kill, then Missile, and Doom before it in a long fight … | beschrieben |
 | ValueFiller | The filler the value rules weigh against: Sonic Boom, else Water Cannon, whichever is in the active set; null with neither. | 1× bestätigt |
 | WaxingIsClosing | Whether no further filler and a weave slot after it fit before Waxing Nocturne ends: a channel begun now costs no GCD, since Waning bars every action, and keeps Waxing's raise to its last tick (concept 01, "Kanäle: Phantomhast und … | 1× bestätigt |
 | WaxingNocturneWillEnd | = HasWaxingNocturne && StatusHelper.PlayerWillStatusEndGCD(2, 0, false, StatusID.WaxingNocturne) | abgeleitet |
 | WeakEnemy(IReadOnlyList\<List\<Lumina.Excel.Sheets.AOZContentBriefingBNpc\>\>, Aspect) | The first enemy of the stage weak to the element, with its act; null when none is. | 1× bestätigt |
 | WhiteWindFillsEveryone | Whether White Wind, which heals everyone in reach by the caster's current HP, fills every hurt member there (concept 01, "Gruppenheilung, Reihenfolge"). | beschrieben |
-| WindowBurst(float, float, float, float, float, float, out int, out float) | What falls into a Waxing that begins at start, and what the spells held for it or barred in Waning cost. | 1× bestätigt |
+| WindowBurst(float, float, float, float, float, float, out int, out float) | What falls into a Waxing that begins at start, and what the spells held for it or barred in Waning cost. Of the spells that lay Bleeding only the first that fits counts. | beschrieben |
 | WorthAs(Basic, IBaseAction) | How well the spell serves as this kind of the basics; null when it is not of the kind. | 1× bestätigt |
 | WorthAs(CarnivaleSets.Kind, IBaseAction, Lumina.Excel.Sheets.Action) | How much of what the kind asks for the spell gives; null when it is not of the kind. | 1× bestätigt |
 | WriteCarnivaleSet() | One slot per frame, out of combat and not between areas, read back before the next: free slots first, then from the last slot backwards the slots whose spell no point of the stage names. | 1× bestätigt |

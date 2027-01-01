@@ -6387,6 +6387,16 @@
    "status": "exception",
    "loop": "A1742",
    "reason": "Default AoE count of Harvest Moon: the least that hits more than one enemy. By potency it beats the combo step on one enemy too (800 against 490 at level 100, job guide 7.5), but there it is kept for a retreat, where nothing else but Harpe reaches (The Balance, Reaper Basic Guide); on two it brings 1280. The count is the player's setting."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.Spells.cs",
+   "code": "&& tingle + ((bare + added) * (1f + (share / 100f))) > bare + filler + filler;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1751",
+   "reason": "Unit conversion: the text states Whistle's raise in percent."
   }
  ]
 }

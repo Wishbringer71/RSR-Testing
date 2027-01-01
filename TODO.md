@@ -42,9 +42,6 @@ Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README
 Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
 - *Masked Carnivale:* Stimme des Widders mit Ultravibration auch nach dem Feld Petrifikation vorschlagen, wo der Führer schweigt (Stufe 24); prüfen, ob „immun gegen Tod“ Ultravibration
   sperrt, obwohl Kreios und die Mantikore daran fallen (`BlueMageCarnivaleSet.AddChains`). Konzept 22.
-- *Blaumagier, Schaden:* Pfeife und Kribbeln vor jeder Schwinge; Gesang und Ätherfunken nur bis zur Monddämmerung gerechnet, im Fenster nur der stärkste; Eisiger Nebel vor einem Treffer auf
-  ihn; Rubin-Dynamo ab zwei Gegnern vor Zermalmendem Geist; Kette aus Widder und Ultravibration vor Todesstufe 5; Verhängnis vor Rakete in langen Kämpfen; Ewige Flammen und Zauberatem
-  nicht unter Totalabwehr neben einem anderen Blaumagier. Konzept 01.
 - *Weben:* Minderung im letzten Einschub vor einem angekündigten Treffer schiebt den GCD einmal (`AbilityWindowFor`, `IsEmergencyHealAhead`); große Schritte des Reglers bis zur
   ersten Ablehnung im Gebiet (`AnimationLockTweak.Timing.cs`, samt `action_timing_model.py`). Konzept 03, „Weben, Animationssperre und Latenz“.
 - *Kampfbeginn:* der des Gegners zählt, nicht erst der eigene Kampfstatus; unbekannt, wenn er beim ersten Anblick schon kämpfte (`ActionUpdater.UpdateCombatTime`). Konzept 03.

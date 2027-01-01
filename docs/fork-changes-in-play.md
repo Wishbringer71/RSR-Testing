@@ -3148,6 +3148,12 @@ off.
   where its cost leaves you clear of a deadly hit. Devour, Missile and MP have no thresholds of their
   own, and Snort is not used as an interrupt, which it is not.
 - **Blue Mage: Whistle and Tingle go only with an enemy in Triple Trident's reach.** From afar both ran out unused.
+- **Blue Mage: more out of the set.** Whistle and Tingle also go before each throw of Winged Reprobation outside the
+  Moon Flute window. Song of Torment and Aetherial Spark no longer go right before Nightbloom replaces them. Cold Fog
+  goes before a hit on you, or while something attacks you, and White Death then takes the filler's place for 15 s.
+  Ruby Dynamics takes the recast it shares with the Rose of Destruction from two enemies on. Level 5 Death leaves that
+  recast to the Ram's Voice and Ultravibration where they kill. In a long fight Doom goes before Missile once Missile
+  has worked on that enemy. Under Mighty Guard, Breath of Magic and Mortal Flame are left to another Blue Mage.
 - **Blue Mage: Apokalypsis is used, and Phantom Flurry no longer blocks your burst.** Both hit once a second while you
   stand, and one begun in Waxing Nocturne keeps its raised damage to the last tick. One of them now closes the Moon
   Flute window and runs on into Waning, where nothing else could go. Outside the window Apokalypsis goes where it

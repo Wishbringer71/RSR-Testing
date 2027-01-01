@@ -69,15 +69,15 @@ public partial class BlueMageRotation
 	/// <summary>
 	/// Decides whether Mortal Flame pays on the target its CanUse chose: its ticks until the estimated death must
 	/// outweigh the filler in its cast, beyond those left on an own bearer when it would move. Unknown time to kill
-	/// counts as long on a fresh target, else the effect stays. False out of combat or while another player's Mortal
-	/// Flame burns.
+	/// counts as long on a fresh target, else the effect stays. False out of combat or while it is left to another Blue
+	/// Mage.
 	/// </summary>
 	/// <param name="flame">Mortal Flame, asked after its <c>CanUse</c> chose its target.</param>
 	protected bool MortalFlamePays(IBaseAction flame)
 	{
 		if (flame.Target.Target is not { } target
 			|| !target.StatusFlags.HasFlag(Dalamud.Game.ClientState.Objects.Enums.StatusFlags.InCombat)
-			|| AnotherPlayerBurns(StatusID.MortalFlame_3643)
+			|| LeftToAnotherBlueMage(StatusID.MortalFlame_3643)
 			|| !ActionTooltip.TryStatedPotency(flame.ID, out var potency) || potency <= 0f
 			|| !TryFiller(out var fillerPotency, out var fillerTime))
 		{

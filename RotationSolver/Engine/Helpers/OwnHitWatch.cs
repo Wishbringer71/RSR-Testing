@@ -295,12 +295,23 @@ internal static class OwnHitWatch
 			return;
 		}
 
+		if (worked)
+		{
+			_ = _everWorked.TryAdd((target.BaseId, actionId), 0);
+		}
+
 		var tries = _inVain.AddOrUpdate((target.BaseId, actionId), worked ? 0 : 1, (_, n) => worked ? 0 : n + 1);
 		DefenseTrace.Line(worked
 			? $"low-chance spell landed: action {actionId} on {target.Name.TextValue} (kind {target.BaseId})"
 			: $"low-chance spell in vain: action {actionId} on {target.Name.TextValue} (kind {target.BaseId}),"
 				+ $" {tries} in a row - each halves what the next is worth against this kind");
 	}
+
+	private static readonly ConcurrentDictionary<(uint Kind, uint Action), byte> _everWorked = new();
+
+	/// <summary>Whether the low-chance spell has taken effect on this enemy's kind in this session (A1751).</summary>
+	public static bool HasWorked(IBattleChara? target, uint actionId)
+		=> target != null && _everWorked.ContainsKey((target.BaseId, actionId));
 
 	/// <summary>How often in a row the low-chance spell did nothing to this enemy's kind (concept 01, A1513).</summary>
 	public static int TriesInVain(IBattleChara? target, uint actionId)

@@ -2644,7 +2644,7 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   denen sie gelegt wurden, also auch die 40 % weniger Schaden der Totalabwehr [Schätzung: aus „Snapshots all active buffs“
   geschlossen, nicht gemessen]. Ein Tank, der zuerst legt, sperrte sie allen anderen: bei Ewigen Flammen 24 statt 40 Potenz je
   Tick, über zehn Minuten 4.800 gegen 18.000 aus Mondflöte und Borstigkeit. Blue Academy: „NOT tanks“. Unter Kampfinstinkt, also
-  allein, gilt die Sperre nicht. Ebenso bleibt der eigene Zauberatem auf seinem
+  allein, gilt die Sperre nicht. *Preis:* Hat der andere Blaumagier den Zauber nicht im Set, brennt er nicht. Ebenso bleibt der eigene Zauberatem auf seinem
   Träger, bis er abläuft oder der Träger fällt: Der Wirktext lässt nur eine Wirkung zu, und jedes Ziel ohne sie hätte
   sonst im Rudel jeden GCD einen neuen verlangt. *Preis:* Wirkt der Kegel von Zauberatem doch auf mehrere Gegner
   zugleich, bleibt ein später hinzugekommener ohne ihn.
@@ -2752,7 +2752,9 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     Kribbeln, Schwinge bringen (300 + 100) × 1,8 + 100 = 820 in drei GCDs gegen 300 + 2 × 210 = 720, die vierte 1.000 gegen 820,
     zusammen rund 480 je 90 s. Verstärkte Pfeife die 100 von Kribbeln nicht mit – belegt ist das nur am Dreizack –, blieben
     740 gegen 720. Einer allein lohnt nicht: Kribbeln 500 gegen 510, Pfeife 540 gegen 510. Blue Academy: „pairing each with
-    Whistle and Tingle is a gain over using Sonic Boom between Reprobations“.
+    Whistle and Tingle is a gain over using Sonic Boom between Reprobations“. In Waxing gehen die Würfe unverstärkt: Die drei GCDs eines
+    verstärkten Wurfs bringen 273 Potenz je GCD, der bloße Wurf 300, und die Verstärker schöben die übrigen Würfe aus dem Fenster. Liegt einer
+    der beiden Verstärker, geht der Wurf vor den übrigen Schadenszaubern, damit kein anderer physischer Zauber ihn verbraucht.
   - Reihenfolge Pfeife, Kribbeln, Dreizack, sobald der Dreizack in so vielen GCDs bereit ist, wie Verstärker fehlen.
   - Beide nur, wenn ein Gegner in der Reichweite des Zaubers steht, für den sie gehen (Dreizack 3 y, A1603; Schwinge 25 y). Wer aus der Ferne wirkt, legte sie sonst in jeder
     Wirkdauer neu, ohne dass der Dreizack folgte: je Mal zwei GCDs für 100 Potenz statt zweimal 210. Das gilt auch vor der Mondflöte. *Preis:* Beim
@@ -2763,12 +2765,14 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
   früheren (Blue Academy, FAQ; `StatusID.Bleeding_1714` bei allen dreien).
   - *Gesang und Ätherfunken* gehen nicht über eine eigene laufende Monddämmerung (75 je Tick über 60 s gegen 50 über 30 s): Kurz nach ihr
     gewirkt, tauschten sie bis zu 1.500 Potenz gegen 500. Sie zählen nur die Ticks, bis Monddämmerung bereit ist, und gehen, wenn
-    das mehr bringt als der Füllzauber.
+    das mehr bringt als der Füllzauber. Die Grenze gilt nur, solange das Ziel in den 10 Yalm der Monddämmerung steht: Wer aus der Ferne
+    wirkt, kann sie nicht setzen, und der Gesang bleibt sein Bluten.
   - *Monddämmerung* geht im Mondflöten-Fenster auch über einen laufenden Gesang. Außerhalb ist Warten und Überschreiben gleich
     viel wert (1.900 durch 120 s sind 16 Potenz je Sekunde, der Gesang bringt 17).
   - *Im Wert des Fensters* zählt von den dreien nur der stärkste.
 - *Eisiger Nebel vor einem Treffer* (A1712): Er geht, wenn ein angekündigter Treffer den Spieler in den 5 s nach seiner Wirkzeit (2 s)
-  erreicht; danach Weißer Tod statt des Füllzaubers, solange Touch of Frost hält. *Bilanz:* sechsmal 190 mehr als Schallwelle, ein
+  erreicht, oder solange ihn ein Gegner angreift, weil dessen Autoangriffe in 5 s treffen (Tank, allein); danach Weißer Tod statt des
+  Füllzaubers, solange Touch of Frost hält, auch auf einen schon gefrorenen Gegner. *Bilanz:* sechsmal 190 mehr als Schallwelle, ein
   GCD für den Nebel, also +930 je 90 s. *Preis:* Bleibt der Treffer aus oder schluckt ihn eine Barriere ganz [Schätzung: „if damage is
   taken“], sind 210 Potenz verloren. Er mindert nichts, geht also hinter jeder Abwehr und Heilung.
 - *Tatami-gaeshi (D9):* Laut Blatt setzt es Stun für 3 s; die Rotation führt es als Stun-Zauber mit Stun als Zustand auf
@@ -3005,7 +3009,11 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
     nicht auf einen Füllzauber halbiert – sieben Halbierungen, also gut das Hundertfache eines GCDs. Rakete nimmt immer nur die
     Hälfte dessen, was noch da ist; allein gegen einen anfälligen Boss mit den LP von 300 Füllzaubern braucht sie acht Treffer,
     bei 67 % rund zwölf Zauber, gut 30 s. Verhängnis trifft im Mittel beim dritten Zauber und tötet nach 15 s, zusammen gut 22 s,
-    und überspringt die Phasen dazwischen (Blue Academy, „Why Doom Instead of Missile?“). *Gegenquelle:* Dieselbe Seite nennt es
+    und überspringt die Phasen dazwischen (Blue Academy, „Why Doom Instead of Missile?“). Davor geht Rakete, bis sie an dieser Art einmal
+    getroffen hat: Gegen einen immunen Boss lehrt sie die Immunität im ersten Zauber, Verhängnis verlöre dort acht bis neun GCDs; gegen einen
+    anfälligen kostet das im Mittel anderthalb Zauber, und der Treffer nimmt die Hälfte. Den Rest des Kampfes misst RSR an den LP des
+    Ziels durch den gemessenen Füllschaden je Sekunde mal der Zahl lebender Mitglieder; die Hochrechnung aus dem LP-Verlauf taugt dafür
+    nicht, weil ein Raketentreffer sie halbiert. *Gegenquelle:* Dieselbe Seite nennt es
     im FAQ für Dungeons und Raids zu unzuverlässig; dort ist der Rest des Kampfes kürzer, weil alle Schaden machen.
   - Sonst *Rakete*: Im ersten Zauber bringt sie im Mittel so viel wie Verhängnis (ein Drittel der LP), aber sofort.
   - *Schweifschraube* und Verhängnis gegen kürzere Kämpfe nur ohne Rakete im Set.

@@ -1429,6 +1429,7 @@
 {"k":"OwnHitWatch.DamagePerPotency","c":"80739e9fe8b8","t":"bb55985c2e0d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.EndFight()","c":"bff42eec0657","t":"00bca7c86dc9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.FlatOrLethalDoesNothing(IBattleChara?)","c":"0f3e36200871","t":"bf191daac34f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OwnHitWatch.HasWorked(IBattleChara?, uint)","c":"1fc88a2ba9cb","t":"c866cc8e66ba","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
 {"k":"OwnHitWatch.Hit(uint, uint, IBattleChara?)","c":"1c4fa1847a6b","t":"4de309513617","w":"reader-06-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"OwnHitWatch.IsUndead(IBattleChara?)","c":"758d6183397b","t":"09de892c5a52","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.Landed(ulong, uint, bool)","c":"c709841c03f2","t":"fa8734b1832d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1439,7 +1440,7 @@
 {"k":"OwnHitWatch.Resists(IBattleChara?, StatusID)","c":"e27ca8e32f7a","t":"8e19b113e9ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.StunChain(uint, ActionEffectSet)","c":"17b7e9d27cb5","t":"45b5db2e8da8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.StunChainFails","c":"ff3034edb4bb","t":"da3b17130356","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OwnHitWatch.Tried(uint, IBattleChara, bool)","c":"169f17a943c8","t":"686e9366723a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OwnHitWatch.Tried(uint, IBattleChara, bool)","c":"399f7e36b6c3","t":"686e9366723a","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
 {"k":"OwnHitWatch.TriesInVain(IBattleChara?, uint)","c":"79da272315e3","t":"a4212f82a019","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.UndeadHit(uint, IBattleChara, uint, float, float)","c":"4c866c1fbce8","t":"c94f0564b122","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.WeaknessFactor","c":"19595a361509","t":"6b6e998ed191","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}

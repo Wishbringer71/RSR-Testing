@@ -202,7 +202,7 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 			return true;
 		}
 
-		if (!WaitsForFlute(NightbloomPvE) && NightbloomPvE.CanUse(out act))
+		if (!WaitsForFlute(NightbloomPvE) && NightbloomPvE.CanUse(out act, skipStatusProvideCheck: HasWaxingNocturne))
 		{
 			return true;
 		}
@@ -484,11 +484,6 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 		}
 
 		if (GobskinPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if (ColdFogPvE.CanUse(out act))
 		{
 			return true;
 		}

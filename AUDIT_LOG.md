@@ -46256,6 +46256,18 @@ Anlass: Schritt 3, TODO-Zeile „Blaumagier, Sicherheit“. Gelesen: Konzept 01 
 - *Antithese:* Wächst die Raidwide im Kampf (Enrage-Nähe, Phasenwechsel), trifft sie ihn in Waning größer als jede davor. Der Preis steht im Konzept; dagegen stehen rund 5.000 Potenz je Fenster bei jeder Raidwide, die alle überleben.
 - *Prüfgrad:* Code gelesen, Compile; im Spiel nicht beobachtet.
 
+### A1751 · Blaumagier: verstärkte Würfe, ein Bluten, Eisiger Nebel vor Treffern, Rubin-Dynamo, Kette vor Todesstufe 5, Verhängnis vor Rakete (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Blaumagier, Schaden“. Gelesen: Konzept 01 (Verstärker, Bluten, Eisiger Nebel, Ewige Flammen, Zauber mit geringer Chance), `BLU_Reborn.Spells.cs`, `BLU_Reborn.MoonFlute.cs`, `BlueMageRotation.MoonFlute.cs`, `BlueMageRotation.LowChance.cs`, `OwnHitWatch`, `RaiseProtection`; Blattwerte xivapi vom 01.01.2027 (Wirkzeiten, Abklingzeiten, Reichweiten).
+- *Schwinge des Urteils:* Pfeife und Kribbeln vor jedem Wurf, sobald die Wirktexte den Gewinn hergeben. Nicht in Waxing (273 gegen 300 Potenz je GCD) und nicht, wenn der Dreizack sie braucht.
+- *Bluten:* Gesang und Ätherfunken rechnen nur bis zur Monddämmerung und gehen nicht in dem GCD nach ihr, in dem ihr Zustand noch nicht am Ziel steht; die Grenze gilt nur in den 10 Yalm der Monddämmerung. In Waxing geht sie auch über einen laufenden Gesang. Im Fensterwert zählt nur einer der drei.
+- *Eisiger Nebel:* stand in der Flächenabwehr, obwohl er nichts mindert, und nahm dort einer Abwehr den GCD. Jetzt Schadenszauber: vor einem Treffer auf ihn in den 5 s nach der Wirkzeit, oder solange ihn ein Gegner angreift. Weißer Tod blieb bisher auf einem gefrorenen Ziel liegen (sein eigener Zustand sperrte ihn bis zu 10 s); behoben.
+- *Rubin-Dynamo:* ab zwei Gegnern im Kegel vor dem Zermalmenden Geist, nach der Potenz über die Ziele. Er wartete außerdem nicht auf die Mondflöte und nahm dem wartenden Zermalmenden Geist die gemeinsame Abklingzeit weg; behoben.
+- *Todesstufe 5* lässt die Abklingzeit der Ultravibration, wo der Widder das Ziel einfrieren kann.
+- *Verhängnis vor Rakete:* Abweichung vom Entwurf des Konzepts. Dort ging Verhängnis sofort vor; gegen einen immunen Boss, den häufigsten Fall, hätte das acht bis neun GCDs gekostet, weil nur Rakete die Immunität im ersten Zauber zeigt. Jetzt erst, nachdem Rakete an der Art gewirkt hat. Der Rest des Kampfes kommt aus LP und Füllschaden, nicht aus der Hochrechnung, die ein Raketentreffer halbiert.
+- *Ewige Flammen und Zauberatem* unter Totalabwehr nicht neben einem lebenden anderen Blaumagier der Gruppe.
+- *Antithese:* Eisiger Nebel bei Autoangriffen setzt voraus, dass der Angreifer in 5 s zuschlägt; ein Boss in einer langen Wirkzeit tut das nicht. Kosten dann ein Füllzauber (210) gegen 930 im Treffer: lohnt ab einer Trefferquote von rund 20 %.
+- *Prüfgrad:* Wirktexte gerechnet, Code gelesen, Compile; im Spiel nicht beobachtet (kein Mitschnitt mit Blaumagier).
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

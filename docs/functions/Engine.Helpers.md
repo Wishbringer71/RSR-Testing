@@ -1859,6 +1859,7 @@ What the player's own hits show: the damage one point of potency deals, and - fo
 | DamagePerPotency | The damage one point of potency has dealt on the main target, over the player's plain hits since the level or the area last changed; NaN when none has been measured there yet. | 1× bestätigt |
 | EndFight() | Forgets what the last hits put on each enemy, at the end of a fight. | 1× bestätigt |
 | FlatOrLethalDoesNothing(IBattleChara?) | Whether a spell of the fixed-or-lethal class has been seen to do nothing to this enemy's kind. | 1× bestätigt |
+| HasWorked(IBattleChara?, uint) | Whether the low-chance spell has taken effect on this enemy's kind in this session (A1751). | beschrieben |
 | Hit(uint, uint, IBattleChara?) | Records one own hit on its main target. | beschrieben |
 | IsUndead(IBattleChara?) | Whether this enemy's kind has been seen to take a spell's raised potency against undead. | 1× bestätigt |
 | Landed(ulong, uint, bool) | Records whether an own spell put a status on one target when it last hit it, for a status that wears off with repeated use (Lightheaded): a hit without it says this enemy is immune for now, not its kind. | 1× bestätigt |
@@ -1869,7 +1870,7 @@ What the player's own hits show: the damage one point of potency deals, and - fo
 | Resists(IBattleChara?, StatusID) | Whether this enemy's kind has been seen to resist the status fully. | 1× bestätigt |
 | StunChain(uint, ActionEffectSet) | Reads from Sharpened Knife's hit right after Perpetual Ray which of its two potencies it dealt. | 1× bestätigt |
 | StunChainFails | Whether Perpetual Ray's 1 s stun has been seen to end before Sharpened Knife's hit: twice at the plain potency and never at the raised one. Kept for the session (concept 01, "Perpetueller Strahl", A1511). | 1× bestätigt |
-| Tried(uint, IBattleChara, bool) | Counts how often in a row an own spell of low chance did nothing to an enemy kind, a miss included: how the game answers the failed chance of a spell that puts on a status is not known, so the count, not the answer, bounds the tries … | 1× bestätigt |
+| Tried(uint, IBattleChara, bool) | Counts how often in a row an own spell of low chance did nothing to an enemy kind, a miss included: how the game answers the failed chance of a spell that puts on a status is not known, so the count, not the answer, bounds the tries … | beschrieben |
 | TriesInVain(IBattleChara?, uint) | How often in a row the low-chance spell did nothing to this enemy's kind (concept 01, A1513). | 1× bestätigt |
 | UndeadHit(uint, IBattleChara, uint, float, float) | Records a hit of a spell whose text raises its potency against undead (Saintly Beam): the damage, against the measured damage per potency, says which of the two potencies it dealt - nearer the raised one, the kind is undead. | 1× bestätigt |
 | WeaknessFactor | How much more damage per potency a hit deals on an enemy weak to it, in the Masked Carnivale: the damage per potency of the player's plain hits on enemies weak to them over that of the rest, since the level or the area last changed; the … | 1× bestätigt |
