@@ -756,6 +756,7 @@
 | StateCommandType | The state of the plugin. | [Engine.Data](Engine.Data.md#statecommandtype) |
 | StateCommandTypeExtensions | CN DTR strings. | [Engine.Data](Engine.Data.md#statecommandtypeextensions) |
 | StateControlWindow | Compact window with a switch for Auto, Manual and Off; while Manual is on, a tab above it chooses between Cleave and Full AoE. Can be minimised to a small bar. | [UI.Windows](UI.Windows.md#statecontrolwindow) |
+| BeastmasterRotation.StatedStats | The stats an item's text changes, as shares; what lowers the damage taken counts as positive (A830). | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmasterrotationstatedstats) |
 | FullControlWindow.StateLink | Id and the two tooltips of one link button in the control window's header; index 0 couples Auto with AoE Full, index 1 couples Manual with AoE Cleave. | [UI.Windows](UI.Windows.md#fullcontrolwindowstatelink) |
 | StateUpdater | Works out each cycle what RSR should do next beside damage - heal, defend, raise, cleanse, interrupt, provoke, sprint - and writes it as flags to … | [Updaters](Updaters.md#stateupdater) |
 | SourceGenerators:StaticCodeGenerator | A source generator that generates static code for various enums and classes. | [SourceGenerators](SourceGenerators.md#sourcegeneratorsstaticcodegenerator) |

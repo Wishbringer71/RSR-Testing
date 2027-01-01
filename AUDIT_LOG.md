@@ -46890,6 +46890,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Wirkung im Kampf:* keine.
 - *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
 
+### A1818 · Crucible: Werte und Schutz eines Gegenstands, je ein Leser (01.01.2027)
+
+- *Befund:* Futter und Ausrüstung wählten ihre Zeilen und summierten elf gleichnamige Werte in zwei Schleifen; ob ein Leiden abgedeckt ist, stand einmal für jedes Leiden und einmal nur für Gift.
+- *Behoben:* `ItemsOfKind`, `ReadStats`, `CoversAilment`.
+- *Wirkung im Kampf:* keine.
+- *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

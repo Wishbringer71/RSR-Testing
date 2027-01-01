@@ -1663,7 +1663,7 @@ public partial class BeastmasterRotation
 			foreach (var ailment in harms)
 			{
 				var name = StatusName(ailment);
-				if (StatusHelper.EndsInDeath((StatusID)ailment) != death || name.Length == 0 || Covered(name))
+				if (StatusHelper.EndsInDeath((StatusID)ailment) != death || name.Length == 0 || CoversAilment(owned, heldItems, name))
 				{
 					continue;
 				}
@@ -2084,28 +2084,6 @@ public partial class BeastmasterRotation
 			return true;
 		}
 
-		bool Covered(string ailment)
-		{
-			foreach (var piece in owned)
-			{
-				if (GearResistsAilment(piece, ailment))
-				{
-					return true;
-				}
-			}
-
-			foreach (var id in heldItems)
-			{
-				if (items.TryGetValue(id, out var item) && item.Kind == CrucibleItemKind.ResistAilment && item.Status.Length > 0
-					&& ailment.Contains(item.Status, StringComparison.OrdinalIgnoreCase))
-				{
-					return true;
-				}
-			}
-
-			return false;
-		}
-
 		List<(int Row, ushort Item, int Price)> ByValue(List<(int Row, ushort Item, int Price)> all,
 			Func<(int Row, ushort Item, int Price), float> value)
 		{
@@ -2442,7 +2420,7 @@ public partial class BeastmasterRotation
 						+ $"at {_valuePerToken:P2} a token: ~{bought:P0}"));
 				}
 
-				var poison = GearResistsAilment(piece, PoisonName) && !CoversPoison(owned, heldItems) ? PoisonAhead() : 0f;
+				var poison = GearResistsAilment(piece, PoisonName) && !CoversAilment(owned, heldItems, PoisonName) ? PoisonAhead() : 0f;
 				if (poison > 0f)
 				{
 					parts.Add(Loc.Say($"keeps poison off you: ~{poison:P0} on the way"));
@@ -2496,7 +2474,7 @@ public partial class BeastmasterRotation
 				// A1255: a serum against poison keeps one fight's off; an antidote heals in a fight that poisons you.
 				var ward = value > 0f ? 0f
 					: item.Kind == CrucibleItemKind.ResistAilment && PoisonName.Contains(item.Status, StringComparison.OrdinalIgnoreCase)
-						&& item.Status.Length > 0 && !CoversPoison(owned, heldItems) ? Math.Min(PoisonShare, PoisonAhead())
+						&& item.Status.Length > 0 && !CoversAilment(owned, heldItems, PoisonName) ? Math.Min(PoisonShare, PoisonAhead())
 					: item.Kind == CrucibleItemKind.CurePoison && !HoldsKind(heldItems, CrucibleItemKind.CurePoison) && PoisonAhead() > 0f
 						? Math.Min(item.Value * (1f + now.Recovery), healLine) : 0f;
 				value += ward;
@@ -2611,12 +2589,12 @@ public partial class BeastmasterRotation
 		}) ?? 0f;
 	}
 
-	/// <summary>True when a worn piece of gear or a held resistance item protects against poison.</summary>
-	private static bool CoversPoison(List<CrucibleGear> gear, List<ushort> heldItems)
+	/// <summary>True when a worn piece of gear or a held resistance item protects against the ailment.</summary>
+	private static bool CoversAilment(List<CrucibleGear> gear, List<ushort> heldItems, string ailment)
 	{
 		foreach (var piece in gear)
 		{
-			if (GearResistsAilment(piece, PoisonName))
+			if (GearResistsAilment(piece, ailment))
 			{
 				return true;
 			}
@@ -2625,7 +2603,7 @@ public partial class BeastmasterRotation
 		foreach (var id in heldItems)
 		{
 			if (CrucibleItems.TryGetValue(id, out var item) && item.Kind == CrucibleItemKind.ResistAilment && item.Status.Length > 0
-				&& PoisonName.Contains(item.Status, StringComparison.OrdinalIgnoreCase))
+				&& ailment.Contains(item.Status, StringComparison.OrdinalIgnoreCase))
 			{
 				return true;
 			}
@@ -3349,6 +3327,78 @@ public partial class BeastmasterRotation
 			: Loc.Say($"Feed {name}: it adds no HP or counted damage to a familiar of the final fight's plan with a free feed slot.");
 	}
 
+	/// <summary>The stats an item's text changes, as shares; what lowers the damage taken counts as positive (A830).</summary>
+	private record struct StatedStats(float MaxHp, float Taken, float Physical, float Magic, float Evasion, float Movement, float Slow,
+		float Dealt, float PhysicalDealt, float MagicDealt, float Crit, float Haste);
+
+	/// <summary>
+	/// Sums the stat changes an item's English text states ("Maximum HP +10%"). Whole words only: "Physical Damage Dealt
+	/// +25%" (Egg Simular) is no "Damage Dealt".
+	/// </summary>
+	private static StatedStats ReadStats(string text)
+	{
+		var stats = new StatedStats();
+		foreach (Match stat in GearStat.Matches(text))
+		{
+			var share = Percent(stat.Groups["share"].Value) * (stat.Groups["sign"].Value == "-" ? -1f : 1f);
+			switch (stat.Groups["stat"].Value)
+			{
+				case "Maximum HP": stats.MaxHp += share; break;
+				case "Damage Taken": stats.Taken -= share; break;
+				case "Physical Vulnerability": stats.Physical -= share; break;
+				case "Magic Vulnerability": stats.Magic -= share; break;
+				case "Evasion": stats.Evasion += share; break;
+				case "Movement Speed": stats.Movement += share; break;
+				case "Damage Dealt": stats.Dealt += share; break;
+				case "Physical Damage Dealt": stats.PhysicalDealt += share; break;
+				case "Magic Damage Dealt": stats.MagicDealt += share; break;
+				case "Critical Hit Rate": stats.Crit += share; break;
+				case "Haste": stats.Haste += share; break;
+				default: stats.Slow += share; break;
+			}
+		}
+
+		return stats;
+	}
+
+	/// <summary>A share as a ratio, from the digits of a percentage; 0 when they are none.</summary>
+	private static float Percent(string digits)
+	{
+		_ = float.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out var percent);
+		return percent / 100f;
+	}
+
+	/// <summary>
+	/// The rows of the English XBMItem sheet whose kind - XBMItemType, Lumina's Unknown13 - has this English name; none when a
+	/// sheet is missing.
+	/// </summary>
+	private static IEnumerable<Lumina.Excel.Sheets.XBMItem> ItemsOfKind(string name)
+	{
+		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English);
+		var kinds = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItemType>(ClientLanguage.English);
+		if (sheet == null || kinds == null)
+		{
+			yield break;
+		}
+
+		var wanted = uint.MaxValue;
+		foreach (var kind in kinds)
+		{
+			if (kind.Unknown0.ToString() == name)
+			{
+				wanted = kind.RowId;
+			}
+		}
+
+		foreach (var row in sheet)
+		{
+			if (row.Unknown13 == wanted)
+			{
+				yield return row;
+			}
+		}
+	}
+
 	/// <summary>
 	/// Reads every familiar feed from the English XBMItem sheet: stat changes as shares, HP restored, self-harm,
 	/// special effects and the kins it suits. Reductions of damage taken count as positive; empty when a sheet is
@@ -3357,52 +3407,10 @@ public partial class BeastmasterRotation
 	private static Dictionary<ushort, CrucibleFeed> ReadCrucibleFeed()
 	{
 		var feeds = new Dictionary<ushort, CrucibleFeed>();
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English);
-		var kinds = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItemType>(ClientLanguage.English);
-		if (sheet == null || kinds == null)
+		foreach (var row in ItemsOfKind("Feed"))
 		{
-			return feeds;
-		}
-
-		var feedKind = uint.MaxValue;
-		foreach (var kind in kinds)
-		{
-			if (kind.Unknown0.ToString() == "Feed")
-			{
-				feedKind = kind.RowId;
-			}
-		}
-
-		foreach (var row in sheet)
-		{
-			if (row.Unknown13 != feedKind)
-			{
-				continue;
-			}
-
 			var text = row.Unknown3.ToString();
-			float maxHp = 0f, taken = 0f, physical = 0f, magic = 0f, evasion = 0f, damage = 0f;
-			float physicalDealt = 0f, magicDealt = 0f, crit = 0f, haste = 0f;
-			foreach (Match stat in GearStat.Matches(text))
-			{
-				var share = Percent(stat.Groups["share"].Value) * (stat.Groups["sign"].Value == "-" ? -1f : 1f);
-				switch (stat.Groups["stat"].Value)
-				{
-					case "Maximum HP": maxHp += share; break;
-					case "Damage Taken": taken -= share; break;
-					case "Physical Vulnerability": physical -= share; break;
-					case "Magic Vulnerability": magic -= share; break;
-					case "Evasion": evasion += share; break;
-
-					// A830: whole words only - "Physical Damage Dealt +25%" (Egg Simular) is no "Damage Dealt".
-					case "Damage Dealt": damage += share; break;
-					case "Physical Damage Dealt": physicalDealt += share; break;
-					case "Magic Damage Dealt": magicDealt += share; break;
-					case "Critical Hit Rate": crit += share; break;
-					case "Haste": haste += share; break;
-					default: break;
-				}
-			}
+			var stats = ReadStats(text);
 
 			var kins = new HashSet<string>();
 			if (FeedKins.Match(text) is { Success: true } suits)
@@ -3417,20 +3425,14 @@ public partial class BeastmasterRotation
 				}
 			}
 
-			feeds[(ushort)row.RowId] = new CrucibleFeed(row.Unknown2.ToString(), maxHp, taken, physical, magic, evasion,
-				FeedRestore.Match(text) is { Success: true } restore ? Percent(restore.Groups["share"].Value) : 0f, damage,
+			feeds[(ushort)row.RowId] = new CrucibleFeed(row.Unknown2.ToString(), stats.MaxHp, stats.Taken, stats.Physical, stats.Magic, stats.Evasion,
+				FeedRestore.Match(text) is { Success: true } restore ? Percent(restore.Groups["share"].Value) : 0f, stats.Dealt,
 				GearSelfHarm.IsMatch(text) || text.Contains("on self", StringComparison.Ordinal),
 				text.Contains(FeedPreservesText, StringComparison.Ordinal), kins,
-				text.Contains(FeedFillsAtRestText, StringComparison.Ordinal), physicalDealt, magicDealt, crit, haste);
+				text.Contains(FeedFillsAtRestText, StringComparison.Ordinal), stats.PhysicalDealt, stats.MagicDealt, stats.Crit, stats.Haste);
 		}
 
 		return feeds;
-
-		static float Percent(string digits)
-		{
-			_ = float.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out var percent);
-			return percent / 100f;
-		}
 	}
 
 	private static Dictionary<ushort, CrucibleGear> CrucibleGearTable => _crucibleGear ??= ReadCrucibleGear();
@@ -3443,52 +3445,10 @@ public partial class BeastmasterRotation
 	private static Dictionary<ushort, CrucibleGear> ReadCrucibleGear()
 	{
 		var gear = new Dictionary<ushort, CrucibleGear>();
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English);
-		var kinds = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItemType>(ClientLanguage.English);
-		if (sheet == null || kinds == null)
+		foreach (var row in ItemsOfKind("Beast Gear"))
 		{
-			return gear;
-		}
-
-		// The kind of an item is its XBMItemType (Lumina's Unknown13): beast gear by the English name of that row.
-		var gearKind = uint.MaxValue;
-		foreach (var kind in kinds)
-		{
-			if (kind.Unknown0.ToString() == "Beast Gear")
-			{
-				gearKind = kind.RowId;
-			}
-		}
-
-		foreach (var row in sheet)
-		{
-			if (row.Unknown13 != gearKind)
-			{
-				continue;
-			}
-
 			var text = row.Unknown3.ToString();
-			float maxHp = 0f, taken = 0f, physical = 0f, magic = 0f, evasion = 0f, movement = 0f, slow = 0f;
-			float dealt = 0f, physicalDealt = 0f, magicDealt = 0f, crit = 0f, haste = 0f;
-			foreach (Match stat in GearStat.Matches(text))
-			{
-				var share = Percent(stat.Groups["share"].Value) * (stat.Groups["sign"].Value == "-" ? -1f : 1f);
-				switch (stat.Groups["stat"].Value)
-				{
-					case "Maximum HP": maxHp += share; break;
-					case "Damage Taken": taken -= share; break;
-					case "Physical Vulnerability": physical -= share; break;
-					case "Magic Vulnerability": magic -= share; break;
-					case "Evasion": evasion += share; break;
-					case "Movement Speed": movement += share; break;
-					case "Damage Dealt": dealt += share; break;
-					case "Physical Damage Dealt": physicalDealt += share; break;
-					case "Magic Damage Dealt": magicDealt += share; break;
-					case "Critical Hit Rate": crit += share; break;
-					case "Haste": haste += share; break;
-					default: slow += share; break;
-				}
-			}
+			var stats = ReadStats(text);
 
 			var resists = new List<string>();
 			foreach (Match resist in GearResists.Matches(text))
@@ -3499,7 +3459,8 @@ public partial class BeastmasterRotation
 			var kill = GearKillStack.Match(text);
 			var absorb = ReadAbsorb(text);
 			var procs = ReadProcs(text);
-			gear[(ushort)row.RowId] = new CrucibleGear(row.Unknown2.ToString(), maxHp, taken, physical, magic, evasion, movement, slow,
+			gear[(ushort)row.RowId] = new CrucibleGear(row.Unknown2.ToString(), stats.MaxHp, stats.Taken, stats.Physical, stats.Magic, stats.Evasion,
+				stats.Movement, stats.Slow,
 				GearRecovery.Match(text) is { Success: true } recovery ? Percent(recovery.Groups["share"].Value) : 0f,
 				GearCuring.Match(text) is { Success: true } curing ? Percent(curing.Groups["share"].Value) : 0f,
 				text.StartsWith("Revives beastmaster upon KO", StringComparison.Ordinal), GearSelfHarm.IsMatch(text), resists,
@@ -3509,19 +3470,13 @@ public partial class BeastmasterRotation
 				kill.Success ? kill.Groups["status"].Value : string.Empty,
 				kill.Success ? Percent(kill.Groups["share"].Value) : 0f,
 				kill.Success ? CountOf(kill.Groups["max"].Value) : 0,
-				dealt, physicalDealt, magicDealt, crit, haste, text.Contains(AlsoFamiliarText, StringComparison.Ordinal),
+				stats.Dealt, stats.PhysicalDealt, stats.MagicDealt, stats.Crit, stats.Haste, text.Contains(AlsoFamiliarText, StringComparison.Ordinal),
 				ReadBlockStrength(text), absorb.Chance, absorb.Aspect, procs.Count > 0 ? procs : null,
 				PotencyOf(GearAutoAdd, text), PotencyOf(GearCounter, text), ShareOf(GearLootRate, text), ShareOf(GearTokenRate, text),
 				ShareOf(GearTPAccumulation, text), ShareOf(GearTPRecover, text), ShareOf(GearRapidRecast, text), PotencyOf(GearCritPower, text));
 		}
 
 		return gear;
-
-		static float Percent(string digits)
-		{
-			_ = float.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out var percent);
-			return percent / 100f;
-		}
 
 		// A671: a count as the text writes it ("two"), by the words the item texts use (CountWords).
 		static int CountOf(string count)

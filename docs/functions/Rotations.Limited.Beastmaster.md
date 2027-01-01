@@ -198,6 +198,12 @@ One of None, Pressed, Commenced. (abgeleitet)
 
 [BeastmasterCrucibleStart.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleStart.cs)
 
+## BeastmasterRotation.StatedStats
+
+The stats an item's text changes, as shares; what lowers the damage taken counts as positive (A830). (beschrieben)
+
+[BeastmasterCrucibleShop.cs](../../RotationSolver/Rotations/Limited/Beastmaster/BeastmasterCrucibleShop.cs)
+
 ## BeastmasterRotation.TeamCandidate
 
 K7: a familiar the team recommendation weighs - what it hits, whether it heals or protects, its rank on this board. (**verlässlich**)

@@ -421,6 +421,10 @@ volle Runde, einmal in einem Ausschnitt.
 `BeastmasterRotation.CrucibleInventory`, ihre Gegenstände und Plätze `ReadInventory`. Laden, Schatz, Weg, Horn der Rückkehr und die
 Gegenstandsregel fragen dort; außerhalb eines Bretts antwortet sie mit nichts.
 
+**Die Werte eines Crucible-Gegenstands liest ein Leser** (A1818). Ausrüstung und Futter tragen dieselben Angaben in denselben Worten;
+`ItemsOfKind` wählt die Zeilen nach der Art, `ReadStats` summiert die Anteile, und jede Art nimmt, was sie führt. Ob ein Leiden schon
+abgedeckt ist, durch getragene Ausrüstung oder einen Gegenstand in der Tasche, beantwortet `CoversAilment` für jedes Leiden.
+
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt, für
 diesen einen Aufruf. Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das schwächste

@@ -66,7 +66,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | ClientItemName(ushort, string) | An item's name as the game shows it, in the client's language (A656); the English name where the sheet has none. | 1× bestätigt |
 | CostOf(ActionID) | = Service.GetSheet\<Lumina.Excel.Sheets.Action\>()?.GetRowOrDefault((uint)action) is { } row ? row.PrimaryCostValue : 0 | abgeleitet |
 | CountIn(string) | A count as the shop writes it, in the grouping of the client's language - "1.421" in German, "1,421" in English: the digits of the first number, whatever stands between its groups of three (A657). | 1× bestätigt |
-| CoversPoison(List\<CrucibleGear\>, List\<ushort\>) | True when a worn piece of gear or a held resistance item protects against poison. | beschrieben |
+| CoversAilment(List\<CrucibleGear\>, List\<ushort\>, string) | True when a worn piece of gear or a held resistance item protects against the ailment. | beschrieben |
 | CrucibleFeedTable | = \_crucibleFeed ??= ReadCrucibleFeed() | abgeleitet |
 | CrucibleGearTable | = \_crucibleGear ??= ReadCrucibleGear() | abgeleitet |
 | CrucibleInventory() | The board's director, where the run's items are held; null off a board. | 1× bestätigt |
@@ -227,6 +227,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | ItemBonusAtStake | K15 (A695): whether a use of an item now would cost a bonus of the score - "Sparsamkeit" or "Sammelleidenschaft". | 1× bestätigt |
 | ItemBonusPointsAtStake | K15 (A695): the points a use of an item now costs - "Sparsamkeit" while it stands, "Sammelleidenschaft" while ten are held. | 1× bestätigt |
 | ItemPotencyOfAction(uint) | K8 step 13 (A672): the potency of the damage item whose hit comes as action actionId - the action of the item's English name ("Fang of Wind", action 47011) -, 0 for any other action. | 1× bestätigt |
+| ItemsOfKind(string) | The rows of the English XBMItem sheet whose kind - XBMItemType, Lumina's Unknown13 - has this English name; none when a sheet is missing. | beschrieben |
 | ItemWords(string) | An item or a piece of gear an effect text names in English; as it stands where the text names no single one. | 1× bestätigt |
 | JobGauge | The gauge at RSR's own fixed offsets, from before ClientStructs carried it. | 1× bestätigt |
 | KeepsNoItemBonus(IBattleChara) | K15: whether the items that guard against no present danger - insurance, damage, healing nothing needs - stay in the inventory for an item bonus: "Sparsamkeit" still stands or "Sammelleidenschaft" is held (A695), and the player's HP carry … | 1× bestätigt |
@@ -338,6 +339,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | OthersOfTeamAtFull(BeastmasterPet) | K15 (A695): whether every familiar of the team but outPet stands at full HP (K11's HP; a fallen one at 0) - with the familiar out at full too, "Unversehrte Bestien". False without the team agent. | 1× bestätigt |
 | Outcome(float, float?) | Returns the text for the HP the player leaves a campsite with: full, or the share reached against what the heaviest way to the next rest asks for. | beschrieben |
 | PaceExtra(List\<CrucibleGear\>) | Returns the factor a set of gear puts on the player's damage beyond its stats: damage after auto-attacks (one piece counts) and on physical hits suffered, TP gained, rapid recast, critical hit power, and the damage and haste of statuses … | beschrieben |
+| Percent(string) | A share as a ratio, from the digits of a percentage; 0 when they are none. | beschrieben |
 | PetOnHorn(HornOrder) | The familiar horn holds, from the slots the game keeps ( CurrentPets, one per horn in the order of HornOrder). | 1× bestätigt |
 | PetTPCount | = Gauge-\>PetTPGauge | abgeleitet |
 | PetWords(BeastmasterPet) | A familiar: its English name in the log, the client's in a window once a screen showed it. | 1× bestätigt |
@@ -372,6 +374,7 @@ Is the base class of beastmaster rotations: the gauge, the horns, the familiars 
 | ReadProcs(string) | Reads the statuses a piece of beast gear grants on an event from its English text: trigger, chance, effect kind and share, duration in seconds and stacks. Skips events it does not know; an effect it does not know becomes Other. | beschrieben |
 | ReadProfile(BeastmasterPet, FamiliarRow) | What the familiar's actions bring at the player's synced level, from their tooltips (ActionTooltip keeps each text per level). | beschrieben |
 | ReadRichesTokens() | Reads the number of territory tokens the Rolling in Riches bonus requires from its English condition text; 0 when the sheet or the number is missing. | beschrieben |
+| ReadStats(string) | Sums the stat changes an item's English text states ("Maximum HP +10%"). Whole words only: "Physical Damage Dealt +25%" (Egg Simular) is no "Damage Dealt". | beschrieben |
 | RecastExtraPerSecond(float) | A1026: the potency a second rapid rapid recast brings beyond none - for each ability with a recast that dealt damage, the part of its uses that waits on its recast (uses a second x its recast with the rapid recast worn, at most 1) comes 1 … | 1× bestätigt |
 | Recommend(List\<(int Row, ushort Item, int Price)\>) | Picks the best offer of an open Crucible treasure and writes a verdict for every offer weighed. | beschrieben |
 | RecommendationKey(uint, CrucibleGoal, List\<BeastmasterPet\>, List\<TeamCandidate\>) | Returns a number that changes with anything the recommendation reads while the team screen is open: board, goal, the team and its HP as shown, each candidate's rank, and how many opponents BossModReborn names. | beschrieben |
