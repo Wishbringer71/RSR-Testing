@@ -505,7 +505,7 @@ swiftcast rezzen"; A503).
   einschaltet – Rotmagier „Use Swiftcast for damage" (A503), beim Beschwörer „Swiftcast for movement uptime: only use it
   on Ruby Rite/Slipstream while moving" samt seiner Unteroption zur Rangfolge und die vier Schalter von Upstream für
   Swiftcast auf Ruby Ruin, Ruby Outburst, Garuda und Ruby Rite (`AddSwiftcastOnLowST`, `AddSwiftcastOnLowAOE`,
-  `AddSwiftcastOnGaruda`, `AddSwiftcastOnRuby`). Alle sind ab Werk aus, und ihr Text nennt den Preis. Den
+  `AddSwiftcastOnGaruda`, `AddSwiftcastOnRuby`). Alle sind ab Werk aus, und ihr Text nennt den Preis: Stirbt jemand, während Swiftcast abklingt, braucht die Wiederbelebung ihre volle Wirkzeit. Den
   eingeschalteten Schalter als ausdrückliche Wahl zu werten, ist meine Ableitung (CLAUDE.md, „Spielweise"). Grund: Die
   Einstellung allein trennt beim Rotmagier Swiftcast nicht von Dualcast; wer sie für Schaden ausschaltet, verlöre auch
   laut ihrem Text die Wiederbelebung mit Dualcast.

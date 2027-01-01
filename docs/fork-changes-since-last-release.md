@@ -73,6 +73,7 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Sage: a heal no longer waits behind a damage over time that is due.** Diagnosis and Prognosis go first. If Eukrasia is already up and a member is
   about to die, Eukrasian Diagnosis goes on that member at once.
 - **Astrologian** keeps the last charge of Lightspeed for the burst while moving. White Mage's early Dia goes by your MP.
+- **Summoner settings:** the switches that use Swiftcast for damage and "Raise while in solar bahamut" now explain what they do and what they cost.
 - **Summoner with the burst off:** Summon Solar Bahamut is no longer delayed by a primal at the start of a fight.
 - **Red Mage with no enemy to hit:** the Vercure that brings Dualcast for the raise waits until you have the MP for Verraise.
 - **The raise command** uses Swiftcast first when it is ready, also while no global cooldown runs.

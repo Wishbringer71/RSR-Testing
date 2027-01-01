@@ -46671,6 +46671,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt, weil der Schalter Solar Bahamut zurückhalten soll – S10 sagt das Gegenteil, und die Demi ging ohnehin; (2) Option falsch, weil der Buff dann nicht in Solar Bahamut fällt – bei ausgeschaltetem Burst fällt er nie; (3) nichts ändert sich – mit dem Burst an, seiner üblichen Stellung.
 - *Prüfgrad:* Code, Compile; wie der Client die Aktion ersetzt, nicht beobachtet. Keine Vorhersage: Die Stellung des Schalters steht nicht in der Spur.
 
+### A1793 · Sechs Schalter des Beschwörers nennen ihre Wirkung und ihren Preis (01.01.2027)
+
+- *Anlass:* Codefrage K11/6. Konzept 11 wertet einen eingeschalteten Schadensschalter für Swiftcast als ausdrückliche Wahl, weil „ihr Text den Preis nennt“. Die vier Schalter für Ruby Ruin, Ruby Outburst, Garuda und Ruby Rite, „Swiftcast for movement uptime“ und „Raise while in solar bahamut“ hatten nur einen Namen.
+- *Wirkung:* Wer sie einschaltete, las nicht, dass die Wiederbelebung danach ihre volle Wirkzeit braucht; die Wahl war keine informierte. Im Kampf ändert sich nichts.
+- *Behebung:* Ein gemeinsamer Text für die vier, je ein eigener für die beiden anderen, in sechs Sprachen; Aktionsnamen nach den Spielblättern (Blatt Action 7561, 25823, 25837, 36992; ko und cn aus ffxiv-datamining). Im französischen Namen des Schalters steht jetzt der Spielname Sol-Bahamut.
+- *Falsifikation:* (1) kein Defekt – widerlegt am Attribut, kein Tooltip; (2) Option falsch, das Konzept statt des Textes ändern – dann fiele die Begründung der Regel; (3) nichts ändert sich – im Kampf gewollt.
+- *Prüfgrad:* Compile, Sprachprüfung der Analyzer (RS008), Einstellungsprüfung. Die Übersetzungen hat kein Muttersprachler gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

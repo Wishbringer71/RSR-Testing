@@ -33,19 +33,30 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	[RotationConfig(CombatType.PvE, Name = "Use Crimson Cyclone when moving")]
 	public bool AddCrimsonCycloneMoving { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Raise while in solar bahamut")]
+	// One text for the four switches that spend Swiftcast on a spell of damage.
+	private const string SwiftcastPrice = "In a fight: Swiftcast goes before this spell, so it needs no cast time, also on the move.\n"
+			+ "Price: Swiftcast may be recharging when someone dies, and your raise then takes its full cast.\n"
+			+ "While a raise can go, it takes Swiftcast first.";
+
+	[RotationConfig(CombatType.PvE, Name = "Raise while in solar bahamut",
+		Tooltip = "In a fight: a dead member gets your raise during Solar Bahamut too, for one of its spells.\n"
+			+ "Off: he waits until Solar Bahamut ends.")]
 	public bool SBRaise { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Ruby Ruin when not enough level for Ruby Rite")]
+	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Ruby Ruin when not enough level for Ruby Rite",
+		Tooltip = SwiftcastPrice)]
 	public bool AddSwiftcastOnLowST { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Ruby Outburst when not enough level for Ruby Rite")]
+	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Ruby Outburst when not enough level for Ruby Rite",
+		Tooltip = SwiftcastPrice)]
 	public bool AddSwiftcastOnLowAOE { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Garuda")]
+	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Garuda",
+		Tooltip = SwiftcastPrice)]
 	public bool AddSwiftcastOnGaruda { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Ruby Rite if you are not high enough level for Garuda")]
+	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Ruby Rite if you are not high enough level for Garuda",
+		Tooltip = SwiftcastPrice)]
 	public bool AddSwiftcastOnRuby { get; set; } = false;
 
 	[RotationConfig(CombatType.PvE, Name = "Order")]
@@ -65,7 +76,10 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	[RotationConfig(CombatType.PvE, Name = "Use Physick above level 30")]
 	public bool Healbot { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Swiftcast for movement uptime: only use it on Ruby Rite/Slipstream while moving")]
+	[RotationConfig(CombatType.PvE, Name = "Swiftcast for movement uptime: only use it on Ruby Rite/Slipstream while moving",
+		Tooltip = "In a fight: while you keep moving, Swiftcast goes before Ruby Rite or Slipstream, so you keep casting.\n"
+			+ "Price: Swiftcast may be recharging when someone dies, and your raise then takes its full cast.\n"
+			+ "While a raise can go, it takes Swiftcast first.")]
 	public bool SwiftcastMovementUptime { get; set; } = false;
 
 	public enum SwiftcastMovementPriority : byte
