@@ -164,6 +164,39 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
+	/// Whether BossModReborn announces a tankbuster inside the mitigation window without saying whom of the party it hits: only
+	/// its timeline names it, a BossModReborn before 7.5.8.40 names the player alone, or one it names is outside the party. It
+	/// may then be a hit on a member no other source shows (concept 09, "Zielwahl", A1796).
+	/// </summary>
+	internal static bool BMRTankbusterLeavesTargetOpen
+	{
+		get
+		{
+			if (!BMRTankbusterImminent)
+			{
+				return false;
+			}
+
+			if (!BMRTankbusterTargetsKnown)
+			{
+				return true;
+			}
+
+			for (var i = 0; i < BMRHits.Count; i++)
+			{
+				var hit = BMRHits[i];
+				if (hit.Type == PredictedDamageType.Tankbuster && hit.In <= Service.Config.BMRTankbusterMitWindow
+					&& (hit.Members is not { Count: > 0 } members || members.Count > hit.PartyHit))
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+	}
+
+	/// <summary>
 	/// For the trace: whom of the party beside the player the next tankbuster names - "names every other tank" where each
 	/// other living tank is among them, otherwise their number; empty when it names no other.
 	/// </summary>

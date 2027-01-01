@@ -40,13 +40,13 @@ internal static class TankbusterHelp
 
 	/// <summary>
 	/// Whether the single defence is open for tankbusters that only reach members who need nothing from you: at least one
-	/// tankbuster is aimed at a party member, every one of them at a member <see cref="NeedsNothingFromYou"/>, and no
-	/// BossModReborn tankbuster is imminent - it names no target here and may be a hit on someone else. Then an outward
-	/// mitigation such as Reprisal has no hit to cover (A374).
+	/// tankbuster is aimed at a party member, every one of them at a member <see cref="NeedsNothingFromYou"/> - those
+	/// BossModReborn names among them -, and no BossModReborn tankbuster leaves its target open: that one may be a hit on
+	/// someone else. Then an outward mitigation such as Reprisal has no hit to cover (A374, A1796).
 	/// </summary>
 	internal static bool OnlyForMembersNeedingNothing()
 	{
-		if (DataCenter.BMRTankbusterImminent)
+		if (DataCenter.BMRTankbusterLeavesTargetOpen)
 		{
 			return false;
 		}

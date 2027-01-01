@@ -1888,7 +1888,7 @@
 {"k":"TankbusterHelp.IsTargetToProtect(IBattleChara)","c":"18c8f70af4f4","t":"945c36c02226","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterHelp.MeasuredHitCallsForNoHelp(IBattleChara)","c":"c79248eaae74","t":"3d4aa0f02107","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"TankbusterHelp.NeedsNothingFromYou(IBattleChara)","c":"f2e3b20fd89a","t":"b482c132f530","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TankbusterHelp.OnlyForMembersNeedingNothing()","c":"eb119e81ffc5","t":"e7116563e079","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterHelp.OnlyForMembersNeedingNothing()","c":"850d42aaaf88","t":"ff2f00726de6","w":"session-1796","s":"2027-01-01T08:42Z","v":[]}
 {"k":"TankbusterHelp.OnlyProtectionHelps(IBattleChara)","c":"d28a5af16e8b","t":"593846a77a5a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterHelp.OnlyProtectionHelpsSomeone()","c":"865b20ccbed2","t":"700d90c96984","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterHelp.TakesTankbusterCovered(IBattleChara, bool)","c":"cf60ef1a15b3","t":"84800768fa14","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}

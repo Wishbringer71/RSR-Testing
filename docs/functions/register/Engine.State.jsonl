@@ -78,6 +78,7 @@
 {"k":"DataCenter.BMRTankbusterExpectedOnIn(IBattleChara)","c":"7505c0fc4009","t":"6ab038cfc60a","w":"session-1785","s":"2027-01-01T08:06Z","v":[]}
 {"k":"DataCenter.BMRTankbusterHitsPlayer","c":"251afc67c72f","t":"f27d3ba5e927","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BMRTankbusterImminent","c":"f9e5ab43a28f","t":"3a7a1bc9a531","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.BMRTankbusterLeavesTargetOpen","c":"3d69af7afb0c","t":"c27acb8aba73","w":"session-1796","s":"2027-01-01T08:42Z","v":[]}
 {"k":"DataCenter.BMRTankbusterNames(IBattleChara)","c":"715af378073f","t":"ef2bb9fc4927","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BMRTankbusterNamesOthers()","c":"df1ad2f07629","t":"1f60d00bc94c","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BMRTankbusterOnIn(IBattleChara)","c":"032b57977b3d","t":"0b5c277d4396","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}

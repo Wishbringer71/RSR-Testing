@@ -46695,6 +46695,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt, weil Ids mit Patches steigen – meist, nicht immer: Eine Aktion kann auf einen älteren Status umgestellt werden; (2) Option falsch bei zwei laufenden Clients – beide sehen dieselbe Aktion denselben Status legen; (3) nichts ändert sich – bei jeder Aktion, deren Status gleich bleibt.
 - *Prüfgrad:* Code, Compile.
 
+### A1796 · Reflexion bleibt liegen, wenn BossModReborn genau den gedeckten Tankbuster ansagt (01.01.2027)
+
+- *Anlass:* Nebenbefund K09-N2. `OnlyForMembersNeedingNothing` gab Reflexion bei jeder BossModReborn-Ansage frei, mit der Begründung, sie nenne kein Ziel. Seit 7.5.8.40 nennt sie ihre Ziele (A1701), und `IsTankbusterAimedAt` liest sie.
+- *Wirkung im Kampf:* Der andere Tank steht unter Heiligem Boden, das Modul sagt den Tankbuster auf ihn an, und Reflexion ging trotzdem hinaus. Sie mindert dort nichts und fehlt bis zu 60 s, etwa am nächsten Raidwide. Mit Modul war die Regel damit wirkungslos.
+- *Behebung:* `DataCenter.BMRTankbusterLeavesTargetOpen`: Nur eine Ansage, deren Ziel offen ist (Zeitleiste, ältere Fassung, ein Getroffener außerhalb der Gruppe), hält Reflexion frei. Sonst zählen die Genannten über dieselbe Schleife wie die vom Wirken Getroffenen.
+- *Falsifikation:* (1) kein Defekt, denn die Ansage kann einen zweiten Treffer meinen – dann nennt sie dessen Ziel, und braucht es etwas, antwortet die Schleife „nein“; (2) Option falsch, wenn das Modul falsch benennt – Marker und Wirken zählen daneben weiter; es bleibt ein falsch benanntes, sonst unsichtbares Ziel, dem dann Reflexion fehlt; seine eigene Abwehr und die Heiler bleiben; (3) nichts ändert sich – ohne Modul und mit älterem BossModReborn.
+- *Bilanz:* besser: eine Minderung mehr am nächsten Treffer; schlechter: nur bei falsch benanntem Ziel. Der Nutzen überwiegt.
+- *Vorhersage:* keine eigene Zeile; die Ablehnung „NoTankbusterHereNeedsIt“ steht in der Spur der Einzelabwehr.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

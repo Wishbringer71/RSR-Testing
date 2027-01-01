@@ -319,7 +319,8 @@ public partial class BaseAction : IBaseAction
 		// An outward mitigation in the single defence - Reprisal, which lowers what the enemies around the player deal -
 		// when the hit misses him and goes only to members whose tankbuster needs nothing from him: under Hallowed Ground
 		// past it, or a measured hit small enough (TankbusterHelp). Help aimed at those members stays out by the target
-		// selection; this is the same decision for what aims at no member. A BossModReborn prediction keeps it (A374).
+		// selection; this is the same decision for what aims at no member. A BossModReborn prediction without a target
+		// keeps the action in (A374, A1796).
 		if (IBaseAction.SelfProtectionHitsMe == false && !IBaseAction.ForceEnable && !IBaseAction.AreaDefenceRunning
 			&& !IBaseAction.HealPathRunning && !IBaseAction.CommandedDefenceRunning && Info.EffectRange > 0
 			&& DefensiveValues.For(ID) != default && TankbusterHelp.OnlyForMembersNeedingNothing())

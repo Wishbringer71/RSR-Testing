@@ -743,6 +743,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [CustomRotation.UpdateTankbusterPlan()](Rotations.Core.CustomRotation.md#customrotation)
 - [DataCenter.AimedTankbusterLeaves(IBattleChara, out uint, out float, out float)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.BMRTankbusterExpectedOnIn(IBattleChara)](Engine.State.DataCenter.md#datacenter)
+- [DataCenter.BMRTankbusterLeavesTargetOpen](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.BMRTankbusterNames(IBattleChara)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.IsTankbusterAimedAt(IBattleChara)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.IsTankbusterVfxOn(ulong)](Engine.State.DataCenter.md#datacenter)

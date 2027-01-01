@@ -2154,8 +2154,10 @@ Pull-Regel sie veralten.
 - Was in der Einzelabwehr auf kein Mitglied zielt und über dich hinaus wirkt – Reflexion, die Gruppenminderung der
   Weisen, Samba, Troubadour, Taktiker –, unterbleibt, wenn der Treffer dich nicht erreicht, mindestens ein Tankbuster
   auf ein Mitglied zielt, jedes solche Mitglied nichts braucht (Unverwundbarkeit oder kleiner gemessener Treffer) und
-  BossModReborn keinen Tankbuster vorhersagt (`TankbusterHelp.OnlyForMembersNeedingNothing`, Ablehnung
-  „NoTankbusterHereNeedsIt", A374). Dieselbe Entscheidung wie für die Hilfe auf ein Ziel, an einer Stelle
+  BossModReborn im Minderungsfenster keinen Tankbuster ansagt, dessen Ziel offen bleibt (`DataCenter.BMRTankbusterLeavesTargetOpen`).
+  Nennt die Ansage ihre Ziele, zählt jedes genannte Mitglied wie ein vom Wirken getroffenes: Braucht keines etwas,
+  bleibt Reflexion für den nächsten Treffer liegen (`TankbusterHelp.OnlyForMembersNeedingNothing`, Ablehnung
+  „NoTankbusterHereNeedsIt", A374, A1796). Dieselbe Entscheidung wie für die Hilfe auf ein Ziel, an einer Stelle
   (`TankbusterHelp`), damit Zielwahl und Aktionsprüfung nicht auseinanderlaufen.
 - Ein so herausgefallenes Mitglied kommt in der Einzelabwehr nicht über den Ersatz „wen sein Ziel angreift" zurück
   (A373). Eine BossModReborn-Vorhersage hält die Einzelabwehr des Heilers neben einem gedeckten Tankbuster offen (sie
@@ -2238,11 +2240,10 @@ Der eigene Bedarf steht für alle vier an einer Stelle (`CustomRotation.NeedsHel
   für die Flächenabwehr aus diesem Grund verworfen („a rule that cannot fire in its own domain", `DataCenter`). Für die
   eigene Abwehr des Tanks gilt sie weiter: Dort geht es um das geringste Mittel, mit dem er überlebt, und hinter der
   Linie steht seine Unverwundbarkeit; Hilfe von anderen ersetzt Heilung.
-- Reflexion neben einer BossModReborn-Vorhersage: Sie geht weiter, auch wenn der sichtbare Tankbuster nur ein Mitglied
-  trifft, das nichts braucht. Die Vorhersage nennt der Hilfe kein Ziel und kann einen zweiten Treffer auf den anderen
-  Tank meinen (Grund der Entscheidung aus A261); anders als die Hilfe auf ein Ziel mindert Reflexion auch diesen. Wie
-  oft eine solche Vorhersage neben einem Tankbuster steht, steht unter „Zielwahl“; die Regel für Reflexion
-  (`OnlyForMembersNeedingNothing`) wirkt also vor allem in Kämpfen ohne Modul.
+- Reflexion zurückzuhalten, solange die Ansage von BossModReborn ihr Ziel offen lässt (nur die Zeitleiste, oder eine Fassung
+  vor 7.5.8.40, die außer dem Spieler niemanden nennt): Die Ansage kann einen zweiten Treffer auf den anderen Tank meinen
+  (Grund der Entscheidung aus A261), und anders als die Hilfe auf ein Ziel mindert Reflexion auch diesen. Dann geht sie
+  weiter, auch wenn der sichtbare Tankbuster nur ein Mitglied trifft, das nichts braucht.
 
 **Lagen:**
 - *Zwei RSR-Tanks:* Der Getroffene schützt sich, der andere hilft ihm. Dieselbe Hilfe zweimal verhindert die
