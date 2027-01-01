@@ -46386,6 +46386,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 *Am Code geprüft, ohne Befund:* Himmlischer Schild (BossModReborn drückt ihn in eigener Reihe, RSR drückt dann nicht erneut, weil der Status zählt), Forked Raiju (`MoveForwardGCD` mit `ForkedUse` als Schalter), Energy Drain vor Dissipation, Sonic Break, Kardion, Königin vor einer Pause, Perfect Balance auf 68 und 69 (Brotherhood nicht gelernt zählt als bereit), NoClippy.
 *Prüfgrad:* statisch am Wirktext, Bau 0 Fehler, 0 Warnungen; im Spiel nicht beobachtet.
 
+### A1765 · Beastmaster: Universality beendet die Kette, der Plan der TP rechnet keine Folgekombo mehr danach (01.01.2027)
+
+*Frage:* Das Community-Wiki nennt zu Universality „Ends combo“; `BeastmasterTPPlan` ließ nach ihr Sunstrider oder Moonstalker als Herz stehen und zählte die nächste Fertigkeit als Kombo auf einem höheren Kettenplatz.
+*Gemessen* (43 Mitschnitte bis 31.12.2026, Aktion 44916, Status 4595 bis 4600): vier Universality-Kombos. Mit jeder endet Moonstalker, kein Herz kommt nach, und binnen 15 s folgt keine weitere Kombo.
+*Behoben:* Der Plan beendet mit Universality die Kette (`EndChain`); der Gesetzestest des Modells prüft, dass die Dressur danach nur ihren eigenen Schaden macht, und schlug am alten Stand fehl.
+*Wirkung im Kampf:* keine messbare. Bei 600 Kämpfen je Zelle und gleichem, berichtigtem Gesetz liegen alter und neuer Plan auf Stufe 50 um weniger als 0,01 % auseinander, in kurzen Kämpfen um höchstens 4 % in einer Zelle zugunsten des alten (35 s, TP verfallen je Kampf; beide über der früheren Regel). Falsch waren die Zahlen gegen die frühere Regel: Stufe 50 gegen einen Gegner +30 statt +23 %.
+*Ebenfalls geprüft, ohne Befund:* K03a (Purify, Positional, Countdown, Landung, Abklinggruppe, Status 4342), K03b (Mindeststufe 0, Trankzahl, Perfect Balance), K03c (Karten, Phantom-Uhr, DoT-Wortlaute), K03h (befristete Werte der KI, Sperre), K01c, K01d, K21ac (durch A1749 bis A1758 erledigt); M11S Charybdis: Die Notfallheilung liest die Sperre während des Wirkens nicht und greift, sobald ein Mitglied in die kritische Klasse fällt.
+*Prüfgrad:* Mitschnitte, Modell mit Selbsttest, Compile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

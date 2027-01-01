@@ -242,12 +242,13 @@ Concept 01, "Die Rotation als Ganzes: Wohin die TP gehen": which instinctual ski
 | Between(float, int, int, float, float) | Interpolates linearly from least at the needed TP to most at full TP, clamped at both ends; returns least when full is not above need. | beschrieben |
 | CheerGives(in State, in Rules) | = rules.CheerBase + (rules.CheerEach \* state.Natural) | abgeleitet |
 | Choose(in State, in Rules) | The next step for the most damage with the TP that stand now. The TP still to come, the end of the fight and the number of enemies change nothing measurable in the choice (concept 01), so none of them is asked for. | **verlässlich** |
-| Close(ref State, float, float, int, in Rules, bool) | The combo a skill completes, and what it leaves: a stack for its side, its heart, one more combo in the chain. | 1× bestätigt |
+| Close(ref State, float, float, int, in Rules, bool) | The combo a skill completes, and what it leaves: a stack for its side, its heart, one more combo in the chain. A Universality takes the finisher's heart away and leaves none: the chain ends with it. | beschrieben |
+| EndChain(ref State) | Ends the combo chain of a planned state: no heart, no combos counted, no glow. | beschrieben |
 | FactorOfAxe(in State) | The axe that follows a heart clockwise completes an intentional combo; no axe follows a finisher's. | 1× bestätigt |
 | FactorOfTrick(in State, in Rules) | = state.Heart is \>= 0 and \< Affinities && rules.TrickAffinity == (state.Heart + 1) % Affinities ? Intentional : Instinctive | abgeleitet |
 | Next(Way, in State, in Rules) | Returns the next step of the TP plan under the given strategy (stacks, pairs or alone), or Wait when that step is not ready in this state. | beschrieben |
 | Pairs(in State, in Rules) | For the present combo: the weaker skill opens and the stronger completes, and a refill carries the chain on when neither side has the TP. | 1× bestätigt |
-| Play(ref State, Step, in Rules) | Plays one step: the damage in potency, and the state one weave slot later. | 1× bestätigt |
+| Play(ref State, Step, in Rules) | Plays one step: the damage in potency, and the state one weave slot later. | beschrieben |
 | PlayForward(Way, State, in Rules, out Step) | To the end of the chain, at most until a refill is back: every skill spends its gauge and every refill goes once, so the chain runs out by itself. | 1× bestätigt |
 | RallyGives(in State, in Rules) | = rules.RallyBase + (rules.RallyEach \* state.Mastered) | abgeleitet |
 | Ready(in State, Step, in Rules) | Whether step can go in state. | 1× bestätigt |

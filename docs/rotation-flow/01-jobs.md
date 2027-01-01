@@ -4994,6 +4994,10 @@ Ziel allein.
 - *Gemessen* (zehn Mitschnitte des Beastmasters, 02. bis 21.12.2026; 426 von 427 Kombos mit Schaden auf drei Stellen):
   1,2, 1,5 und 2,0, als zweite Kombo der Kette 1,8, 2,25 und 3,0, samt dem kritischen oder direkten Treffer der
   schließenden Fertigkeit. Eine Kombo hat also keinen eigenen festen Wert: Sie ist so stark wie ihr Abschluss.
+- *Universality beendet die Kette:* Sie nimmt Sunstrider oder Moonstalker weg und hinterlässt kein Herz; die nächste
+  Fertigkeit eröffnet eine neue Kette. Gemessen an allen vier Universality-Kombos in 43 Mitschnitten (bis 31.12.2026): Mit
+  ihr endete Moonstalker, kein Herz kam nach, und die nächste Kombo folgte frühestens nach mehr als 15 s. Ebenso nennt es das
+  Community-Wiki („Ends combo“). Was danach an TP steht, zählt RSR deshalb nicht als Folgekombo.
 - *Auffüller:* Rally und Rallying Cheer geben TP, während ein Herz steht; die Fertigkeit, die sie freigeben, schließt
   die nächste Kombo der Kette. Wie viele TP sie geben, liest RSR je Aktion aus dem Wirktext der laufenden Fassung
   (`ActionTooltip`, `RestoredByStacks`).
@@ -5047,7 +5051,7 @@ bei einem, zwei und drei Gegnern:
 | 16 | +25 % | +22 % | +19 % | 2 bis 3 % |
 | 30 | +6 % | +6 % | +5 % | 9 bis 11 % |
 | 45 | +25 % | +26 % | +26 % | 6 bis 7 % |
-| 50 | +23 % | +20 % | +12 % | 8, 19 und 30 % |
+| 50 | +30 % | +20 % | +12 % | 4, 20 und 32 % |
 
 *Kurze Kämpfe* (dasselbe Werkzeug, je zwölf Rudelkämpfe hintereinander mit 7 s Pause; außerhalb des Crucible dauert seiner im
 Median 11 s): Bleiben die TP über die Pausen stehen, bringt die Rechnung bei 6, 11, 20 und 35 s auf Stufe 16 +12 bis +18 %,
@@ -5056,7 +5060,7 @@ auf 100 TP, und bei 35 s sind es ±0 bis +9 %. Das Warten auf die andere Seite k
 ausgibt, was dieser übrig lässt; eine Ausnahme nach der Fallzeit braucht es nicht.
 
 *Gewicht:* Äxte, Dressuren, Abschlüsse und Kombos machten 17,6 % des Schadens von Beastmaster und Begleiter aus (27
-Mitschnitte bis 22.12.2026, nur Abschnitte als Beastmaster, Stufe 50). Auf Stufe 50 sind +12 bis +23 % davon 2 bis 4 %
+Mitschnitte bis 22.12.2026, nur Abschnitte als Beastmaster, Stufe 50). Auf Stufe 50 sind +12 bis +30 % davon 2 bis 5 %
 des Gesamtschadens *[Schätzung]*.
 
 *Mechanik:* „Was der Beastmaster hat“ (TP der GCD-Kombo, Äxte, Dressur, Abschlüsse, Kombos, Rally und Rallying Cheer).

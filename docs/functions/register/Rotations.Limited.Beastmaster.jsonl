@@ -673,12 +673,13 @@
 {"k":"BeastmasterTPPlan.Between(float, int, int, float, float)","c":"8f3de5a51478","t":"5706aa08d9ad","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BeastmasterTPPlan.CheerGives(in State, in Rules)","c":"c110f57d5f45","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterTPPlan.Choose(in State, in Rules)","c":"43a0444d3c53","t":"2de0c86cbfec","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"BeastmasterTPPlan.Close(ref State, float, float, int, in Rules, bool)","c":"ba6c1c15569e","t":"1aba6c5994fc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BeastmasterTPPlan.Close(ref State, float, float, int, in Rules, bool)","c":"3906093fd84b","t":"de78fae05a4d","w":"session-1765","s":"2027-01-01T06:35Z","v":[]}
+{"k":"BeastmasterTPPlan.EndChain(ref State)","c":"e54d8495033c","t":"475eae14c834","w":"session-1765","s":"2027-01-01T06:35Z","v":[]}
 {"k":"BeastmasterTPPlan.FactorOfAxe(in State)","c":"b30f9c0c3452","t":"7d8f705d2c0b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterTPPlan.FactorOfTrick(in State, in Rules)","c":"bc5b778057bf","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterTPPlan.Next(Way, in State, in Rules)","c":"84d3f6968cec","t":"5e93cf058871","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BeastmasterTPPlan.Pairs(in State, in Rules)","c":"8ebc69c30bea","t":"413b9440f361","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BeastmasterTPPlan.Play(ref State, Step, in Rules)","c":"f972eae098dc","t":"b6283e071f26","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BeastmasterTPPlan.Play(ref State, Step, in Rules)","c":"33d0778bb0f2","t":"b6283e071f26","w":"session-1765","s":"2027-01-01T06:35Z","v":[]}
 {"k":"BeastmasterTPPlan.PlayForward(Way, State, in Rules, out Step)","c":"e78164a4c91e","t":"82dd65a6ff5c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterTPPlan.RallyGives(in State, in Rules)","c":"e67df1527cba","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterTPPlan.Ready(in State, Step, in Rules)","c":"5bf53ba8d964","t":"a2552744b919","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}

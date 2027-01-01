@@ -65,6 +65,9 @@ static int Law()
     state.Own = 250;
     state.AxeIn = 0;
     Is("a finisher as Universality on the second place", BeastmasterTPPlan.Play(ref state, Step.Finisher, rules), 1200 * 4f);
+    state.Familiar = 100;
+    state.TrickIn = 0;
+    Is("a Trick after the Universality, which ends the chain", BeastmasterTPPlan.Play(ref state, Step.Trick, rules), 500);
     state = new State { Own = 100, Familiar = 250, Heart = 1, HeartLeft = 6 };
     Is("a Trick not clockwise", BeastmasterTPPlan.Play(ref state, Step.Trick, rules), 1250 * 2.2f);
     return wrong;

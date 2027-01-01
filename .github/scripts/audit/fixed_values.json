@@ -6456,6 +6456,26 @@
    "status": "exception",
    "loop": "A1764",
    "reason": "Upstream's figure, unchanged; two GCDs leave room for the spender and for Meisui itself."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "state.Familiar = 100;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1765",
+   "reason": "Test input of the law of the combos: the familiar's TP Trick needs, as the sheet states them; compared with the measured damage, never read by the plugin."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "Is(\"a Trick after the Universality, which ends the chain\", BeastmasterTPPlan.Play(ref state, Step.Trick, rules), 500);",
+   "values": [
+    "500"
+   ],
+   "status": "exception",
+   "loop": "A1765",
+   "reason": "Expected value of the measured law: after a Universality Trick deals its own least potency and no combo."
   }
  ]
 }
