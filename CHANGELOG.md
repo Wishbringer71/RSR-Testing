@@ -15,6 +15,11 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: eight protections on a member read the target's status from anyone
+
+`CanUse` of Divine Benison, Aquaveil, Exaltation, Haima, Krasis, The Blackest Night, Heart of Stone and Heart of Corundum now fails on a target that
+carries the same status from another player. Haima, Krasis and the two Hearts state it in `TargetStatusProvide` instead of `StatusProvide`.
+
 ### New in RotationSolver: `BlueMageRotation.WhiteWindFillsEveryone`
 
 True while White Wind, which heals by the caster's current HP, fills every hurt member in its reach. `HealthAboveStatedCost` now asks for HP above

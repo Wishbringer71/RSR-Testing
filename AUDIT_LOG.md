@@ -46705,6 +46705,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Vorhersage:* keine eigene Zeile; die Ablehnung „NoTankbusterHereNeedsIt“ steht in der Spur der Einzelabwehr.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1797 · Dieselbe Schutzaktion zweier Spieler wird nicht mehr übereinander gelegt (01.01.2027)
+
+- *Anlass:* Nebenbefund K09-N1 (zwei Revolverklingen, Herz des Korunds). Die Klasse ist größer: Konzept 09 sagte, die Bereitstellungsprüfung verhindere die doppelte Hilfe bei Nascent Glint, The Blackest Night und Intervention. Sie fragte bei allen außer Intervention nur den eigenen Status (`StatusFromSelf` ist ab Werk wahr), bei Herz des Korunds, Haima und Krasis sogar den Wirker statt des Ziels.
+- *Messung:* 43 Mitschnitte, gleiche Status zweier Quellen auf demselben Ziel. Divine Benison: 3.538 Anwendungen, 20-mal verdrängt, bis zu 15 s Rest. Taurochole: 266, einmal verdrängt. Reflexion als Kontrolle: 7.444, 690-mal verdrängt. Nascent Glint: 178, sechsmal nebeneinander, nie verdrängt. Für Herz des Steins/Korunds, The Blackest Night, Aquaveil, Exaltation, Haima, Krasis, Protraction, Celestial Intersection und Intervention kein Fall.
+- *Wirkung im Kampf:* Zwei Weißmagier, der Tank trägt den Schild des anderen noch 12 s: RSR legte den eigenen darüber. Der erste Schild verfiel, und am nächsten Treffer fehlte die Ladung.
+- *Optionen:* (a) nichts; (b) nur Herz des Korunds; (c) alle reinen Schutzaktionen auf ein Mitglied; (d) auch die, die zugleich heilen. Gewählt (c). Bei (d) ginge unter dem Status des anderen eine Heilung verloren, die auch dann ankommt.
+- *Falsifikation:* (1) kein Defekt – an 20 Fällen widerlegt (die Verdrängung; ob RSR sie auslöste, sagt der Mitschnitt nicht); (2) Option falsch, wenn sie stapeln – für sieben Aktionen ungemessen, dann fehlt eine zweite Minderung auf einem schon geschützten Ziel; bei Nascent Flash gemessen und deshalb ausgenommen; (3) nichts ändert sich – solange kein zweiter Spieler desselben Jobs da ist.
+- *Nebenbei berichtigt:* Konzept 09 sagte an zwei Stellen, der Nascent Glint eines anderen Kriegers sperre das Ziel.
+- *Vorhersage:* nur im Mitschnitt sichtbar: kein eigenes Divine Benison auf ein Ziel, das das eines anderen Weißmagiers noch länger als zwei GCDs trägt. Die Spur nennt den fremden Status nicht.
+- *Prüfgrad:* Mitschnitt für das Verdrängen, Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

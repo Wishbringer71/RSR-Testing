@@ -76,7 +76,7 @@ Is the base class of the Dark Knight rotations: job gauge, stacks and statuses, 
 | ModifySouleaterPvE(ref ActionSetting) | Settings of the action SouleaterPvE: sets ComboIds. | abgeleitet |
 | ModifyStalwartSoulPvE(ref ActionSetting) | Settings of the action StalwartSoulPvE: sets ActionCheck, ComboIds, CreateConfig. | abgeleitet |
 | ModifySyphonStrikePvE(ref ActionSetting) | Settings of the action SyphonStrikePvE: sets ComboIds. | abgeleitet |
-| ModifyTheBlackestNightPvE(ref ActionSetting) | Settings of the action TheBlackestNightPvE: sets TargetStatusProvide, UnlockedByQuestID, IsFriendly. | abgeleitet |
+| ModifyTheBlackestNightPvE(ref ActionSetting) | Settings of the action TheBlackestNightPvE: sets TargetStatusProvide, StatusFromSelf, UnlockedByQuestID, IsFriendly. | abgeleitet |
 | ModifyTorcleaverPvE(ref ActionSetting) | Settings of the action TorcleaverPvE: sets ActionCheck, MPOverride, ComboIds. | abgeleitet |
 | ModifyTorcleaverPvP(ref ActionSetting) | Settings of the action TorcleaverPvP: sets ActionCheck, MPOverride. | abgeleitet |
 | ModifyUnleashPvE(ref ActionSetting) | Settings of the action UnleashPvE: sets CreateConfig. | abgeleitet |

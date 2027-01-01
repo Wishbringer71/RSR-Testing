@@ -380,7 +380,9 @@ public partial class GunbreakerRotation
 
 	static partial void ModifyHeartOfStonePvE(ref ActionSetting setting)
 	{
-		setting.StatusProvide = [StatusID.HeartOfStone];
+		setting.TargetStatusProvide = [StatusID.HeartOfStone, StatusID.HeartOfCorundum];
+		// Whoever cast it: the game replaces a standing one, so a second player's would spend his cooldown for nothing (A1797).
+		setting.StatusFromSelf = false;
 		setting.TargetType = TargetType.Self;
 		setting.IsFriendly = true;
 	}
@@ -430,7 +432,9 @@ public partial class GunbreakerRotation
 
 	static partial void ModifyHeartOfCorundumPvE(ref ActionSetting setting)
 	{
-		setting.StatusProvide = [StatusID.CatharsisOfCorundum, StatusID.ClarityOfCorundum];
+		setting.TargetStatusProvide = [StatusID.HeartOfCorundum, StatusID.HeartOfStone];
+		// Whoever cast it: the game replaces a standing one, so a second player's would spend his cooldown for nothing (A1797).
+		setting.StatusFromSelf = false;
 		setting.TargetType = TargetType.Self;
 		setting.IsFriendly = true;
 	}

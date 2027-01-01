@@ -330,7 +330,9 @@ public partial class SageRotation
 
 	static partial void ModifyHaimaPvE(ref ActionSetting setting)
 	{
-		setting.StatusProvide = [StatusID.Haima];
+		setting.TargetStatusProvide = [StatusID.Haima];
+		// Whoever cast it: the game replaces a standing one, so a second player's would spend his cooldown for nothing (A1797).
+		setting.StatusFromSelf = false;
 		setting.IsFriendly = true;
 	}
 
@@ -479,7 +481,9 @@ public partial class SageRotation
 
 	static partial void ModifyKrasisPvE(ref ActionSetting setting)
 	{
-		setting.StatusProvide = [StatusID.Krasis];
+		setting.TargetStatusProvide = [StatusID.Krasis];
+		// Whoever cast it: the game replaces a standing one, so a second player's would spend his cooldown for nothing (A1797).
+		setting.StatusFromSelf = false;
 		setting.IsFriendly = true;
 		setting.HealsWithNextGcd = true;
 		setting.TargetType = TargetType.Self;

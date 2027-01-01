@@ -75,10 +75,10 @@ Base class of all Gunbreaker rotations: cartridge gauge, Continuation and combo 
 | ModifyGnashingFangPvE(ref ActionSetting) | Settings of the action GnashingFangPvE: sets ActionCheck. | abgeleitet |
 | ModifyGnashingFangPvP(ref ActionSetting) | Settings of the action GnashingFangPvP: changes nothing. | abgeleitet |
 | ModifyGreatNebulaPvE(ref ActionSetting) | Settings of the action GreatNebulaPvE: sets StatusProvide, TargetType, IsFriendly. | abgeleitet |
-| ModifyHeartOfCorundumPvE(ref ActionSetting) | Settings of the action HeartOfCorundumPvE: sets StatusProvide, TargetType, IsFriendly. | abgeleitet |
+| ModifyHeartOfCorundumPvE(ref ActionSetting) | Settings of the action HeartOfCorundumPvE: sets TargetStatusProvide, StatusFromSelf, TargetType, IsFriendly. | abgeleitet |
 | ModifyHeartOfCorundumPvP(ref ActionSetting) | Settings of the action HeartOfCorundumPvP: changes nothing. | abgeleitet |
 | ModifyHeartOfLightPvE(ref ActionSetting) | Settings of the action HeartOfLightPvE: sets StatusProvide, CreateConfig, IsFriendly. | abgeleitet |
-| ModifyHeartOfStonePvE(ref ActionSetting) | Settings of the action HeartOfStonePvE: sets StatusProvide, TargetType, IsFriendly. | abgeleitet |
+| ModifyHeartOfStonePvE(ref ActionSetting) | Settings of the action HeartOfStonePvE: sets TargetStatusProvide, StatusFromSelf, TargetType, IsFriendly. | abgeleitet |
 | ModifyHypervelocityPvE(ref ActionSetting) | Settings of the action HypervelocityPvE: sets ActionCheck, StatusNeed. | abgeleitet |
 | ModifyHypervelocityPvP(ref ActionSetting) | Settings of the action HypervelocityPvP: sets ActionCheck, MPOverride. | abgeleitet |
 | ModifyJugularRipPvE(ref ActionSetting) | Settings of the action JugularRipPvE: sets ActionCheck, StatusNeed. | abgeleitet |

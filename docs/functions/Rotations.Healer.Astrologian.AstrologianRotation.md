@@ -61,7 +61,7 @@ Holds what every Astrologian rotation shares: the cards and draw state from the 
 | ModifyEarthlyStarPvE(ref ActionSetting) | Settings of the action EarthlyStarPvE: sets StatusProvide, IsFriendly, CreateConfig. | abgeleitet |
 | ModifyEpicyclePvP(ref ActionSetting) | Settings of the action EpicyclePvP: sets SpecialType, IsFriendly, BackstepDistance. | abgeleitet |
 | ModifyEssentialDignityPvE(ref ActionSetting) | Settings of the action EssentialDignityPvE: sets IsFriendly. | abgeleitet |
-| ModifyExaltationPvE(ref ActionSetting) | Settings of the action ExaltationPvE: sets TargetStatusProvide, IsFriendly. | abgeleitet |
+| ModifyExaltationPvE(ref ActionSetting) | Settings of the action ExaltationPvE: sets TargetStatusProvide, StatusFromSelf, IsFriendly. | abgeleitet |
 | ModifyFallMaleficPvE(ref ActionSetting) | Settings of the action FallMaleficPvE: changes nothing. | abgeleitet |
 | ModifyFallMaleficPvP(ref ActionSetting) | Settings of the action FallMaleficPvP: changes nothing. | abgeleitet |
 | ModifyFallMaleficPvP\_29246(ref ActionSetting) | Settings of the action FallMaleficPvP\_29246: sets ActionCheck, MPOverride. | abgeleitet |

@@ -1670,7 +1670,8 @@ Einstellung: „Most in danger of dying first …" (`ByDanger`) — die Heilziel
   nicht.
 - *HoTs und Minderungen* wirken über den gemessenen Verlauf: Er ist netto aller Heilung und Minderung, die
   Vorausschau liest ihn (mit „Heal ahead of incoming damage" an).
-- *Ein Nascent Glint eines anderen Kriegers* sperrt das Ziel (`TargetStatusProvide`).
+- *Ein Nascent Glint eines anderen Kriegers* sperrt das Ziel nicht: Beide stehen nebeneinander (sechs von sechs Fällen in
+  43 Mitschnitten); gesperrt ist es nur unter dem eigenen.
 - *Unverwundbare* sind ausgeschlossen (Filter), *Heilung wirkungslos* (`HealingIneffectiveStatus`: Mounted, Fluch des
   Drachen, Chaoserde; Konzept 07, „Heilziele außerhalb der Gruppe: Figuren, die nur Einzelheilung besiegt“, A516) ebenfalls — in allen vier Zielwahlen.
   - *Minderung und Barriere wirken unter Fluch des Drachen trotzdem:* In einem Mitschnitt vom 09.12.2026 hob Stem the Tide
@@ -2246,9 +2247,18 @@ Der eigene Bedarf steht für alle vier an einer Stelle (`CustomRotation.NeedsHel
   weiter, auch wenn der sichtbare Tankbuster nur ein Mitglied trifft, das nichts braucht.
 
 **Lagen:**
-- *Zwei RSR-Tanks:* Der Getroffene schützt sich, der andere hilft ihm. Dieselbe Hilfe zweimal verhindert die
-  Bereitstellungsprüfung (`TargetStatusProvide`: Nascent Glint, The Blackest Night, Intervention); bei Herz des
-  Korunds prüft sie nur den Wirker.
+- *Zwei RSR-Tanks:* Der Getroffene schützt sich, der andere hilft ihm.
+- *Zwei Spieler desselben Jobs (zwei Revolverklingen, zwei Weißmagier):* Trägt das Ziel den Status der Hilfe schon,
+  gleich von wem, bleibt die zweite für den nächsten Treffer liegen, denn das Spiel ersetzt den stehenden Status durch
+  den neuen: Der zweite Spieler gewinnt nur die schon abgelaufenen Sekunden und gibt dafür seine Abklingzeit aus. Gemessen in
+  43 Mitschnitten: Divine Benison ersetzte 20-mal den eines anderen Weißmagiers mit bis zu 15 s Rest,
+  Taurochole einmal; nebeneinander standen sie nie. Die Prüfung (`TargetStatusProvide` mit `StatusFromSelf = false`)
+  gilt für Intervention, The Blackest Night, Herz des Steins und des Korunds, Divine Benison, Aquaveil, Exaltation, Haima und Krasis.
+  Für alle außer Divine Benison ist das Ersetzen nicht gemessen, sondern [Schätzung: wie bei Divine Benison, Taurochole und
+  Reflexion]; stapelten sie, fehlte eine zweite Minderung auf einem schon geschützten Ziel.
+  Ausgenommen: Nascent Flash – zwei Nascent Glint standen in sechs von sechs Fällen nebeneinander, die zweite Hilfe
+  ist also ein Gewinn –, und Taurochole, Celestial Intersection und Protraction, weil sie zugleich heilen und die
+  Heilung auch unter stehendem Status ankommt (A1797).
 - *Tankbuster auf beide:* Jeder Tank zuerst auf sich: die Revolverklinge über „prioritizing self", der Krieger behält
   Urimpuls nach der Triage, der Dunkelritter folgt erst seiner Einstellung für sich, der Paladin gibt Intervention erst
   nach Holy Sheltron und seinen großen Minderungen.

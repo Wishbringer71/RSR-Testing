@@ -319,6 +319,8 @@ public partial class WhiteMageRotation
 		// Divine Benison itself, even when shielding someone else. Both ids, because the game has
 		// two under this name.
 		setting.TargetStatusProvide = [StatusID.DivineBenison, StatusID.DivineBenison_1404];
+		// Whoever cast it: the game replaces a standing one, so a second player's would spend his cooldown for nothing (A1797).
+		setting.StatusFromSelf = false;
 	}
 
 	static partial void ModifyPlenaryIndulgencePvE(ref ActionSetting setting)
@@ -397,6 +399,8 @@ public partial class WhiteMageRotation
 	static partial void ModifyAquaveilPvE(ref ActionSetting setting)
 	{
 		setting.TargetStatusProvide = [StatusID.Aquaveil];
+		// Whoever cast it: the game replaces a standing one, so a second player's would spend his cooldown for nothing (A1797).
+		setting.StatusFromSelf = false;
 	}
 
 	static partial void ModifyLiturgyOfTheBellPvE(ref ActionSetting setting)

@@ -36,7 +36,7 @@ Base of the White Mage rotations: exposes lilies, Blood Lily and Sacred Sight st
 | ModifyAfflatusMiseryPvP(ref ActionSetting) | Settings of the action AfflatusMiseryPvP: sets CreateConfig. | abgeleitet |
 | ModifyAfflatusRapturePvE(ref ActionSetting) | Settings of the action AfflatusRapturePvE: sets ActionCheck, CreateConfig. | abgeleitet |
 | ModifyAfflatusSolacePvE(ref ActionSetting) | Settings of the action AfflatusSolacePvE: sets ActionCheck. | abgeleitet |
-| ModifyAquaveilPvE(ref ActionSetting) | Settings of the action AquaveilPvE: sets TargetStatusProvide. | abgeleitet |
+| ModifyAquaveilPvE(ref ActionSetting) | Settings of the action AquaveilPvE: sets TargetStatusProvide, StatusFromSelf. | abgeleitet |
 | ModifyAquaveilPvP(ref ActionSetting) | Settings of the action AquaveilPvP: sets TargetStatusNeed, IsFriendly, TargetType. | abgeleitet |
 | ModifyAssizePvE(ref ActionSetting) | Settings of the action AssizePvE: sets UnlockedByQuestID, CreateConfig. | abgeleitet |
 | ModifyAsylumPvE(ref ActionSetting) | Settings of the action AsylumPvE: sets UnlockedByQuestID, IsFriendly, CreateConfig. | abgeleitet |
@@ -47,7 +47,7 @@ Base of the White Mage rotations: exposes lilies, Blood Lily and Sacred Sight st
 | ModifyCureIiPvP(ref ActionSetting) | Settings of the action CureIiPvP: changes nothing. | abgeleitet |
 | ModifyCurePvE(ref ActionSetting) | Settings of the action CurePvE: sets GCDSingleHeal. | abgeleitet |
 | ModifyDiaPvE(ref ActionSetting) | Settings of the action DiaPvE: sets TargetStatusProvide, Dot, CreateConfig. | abgeleitet |
-| ModifyDivineBenisonPvE(ref ActionSetting) | Settings of the action DivineBenisonPvE: sets TargetStatusProvide. | abgeleitet |
+| ModifyDivineBenisonPvE(ref ActionSetting) | Settings of the action DivineBenisonPvE: sets TargetStatusProvide, StatusFromSelf. | abgeleitet |
 | ModifyDivineCaressPvE(ref ActionSetting) | Settings of the action DivineCaressPvE: sets StatusNeed, CreateConfig. | abgeleitet |
 | ModifyGlareIiiPvE(ref ActionSetting) | Settings of the action GlareIiiPvE: changes nothing. | abgeleitet |
 | ModifyGlareIiiPvP(ref ActionSetting) | Settings of the action GlareIiiPvP: changes nothing. | abgeleitet |

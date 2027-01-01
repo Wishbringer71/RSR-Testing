@@ -48,7 +48,7 @@ Holds what every Sage rotation shares: Eukrasia, Addersgall and Addersting from 
 | ModifyEukrasianPrognosisPvE(ref ActionSetting) | Settings of the action EukrasianPrognosisPvE: sets StatusProvide, StatusFromSelf, IsFriendly, CreateConfig. | abgeleitet |
 | ModifyEukrasiaPvE(ref ActionSetting) | Settings of the action EukrasiaPvE: sets ActionCheck, StatusProvide, IsFriendly, CreateConfig. | abgeleitet |
 | ModifyEukrasiaPvP(ref ActionSetting) | Settings of the action EukrasiaPvP: sets StatusProvide, IsFriendly. | abgeleitet |
-| ModifyHaimaPvE(ref ActionSetting) | Settings of the action HaimaPvE: sets StatusProvide, IsFriendly. | abgeleitet |
+| ModifyHaimaPvE(ref ActionSetting) | Settings of the action HaimaPvE: sets TargetStatusProvide, StatusFromSelf, IsFriendly. | abgeleitet |
 | ModifyHolosPvE(ref ActionSetting) | Settings of the action HolosPvE: sets IsFriendly, TargetType, CreateConfig. | abgeleitet |
 | ModifyIcarusPvE(ref ActionSetting) | Settings of the action IcarusPvE: sets SpecialType. | abgeleitet |
 | ModifyIcarusPvP(ref ActionSetting) | Settings of the action IcarusPvP: sets SpecialType. | abgeleitet |
@@ -56,7 +56,7 @@ Holds what every Sage rotation shares: Eukrasia, Addersgall and Addersting from 
 | ModifyKardiaPvE(ref ActionSetting) | Settings of the action KardiaPvE: sets TargetType, TargetStatusProvide, ActionCheck, CreateConfig, IsFriendly. | abgeleitet |
 | ModifyKardiaPvP(ref ActionSetting) | Settings of the action KardiaPvP: sets StatusProvide, TargetStatusProvide, TargetType. | abgeleitet |
 | ModifyKeracholePvE(ref ActionSetting) | Settings of the action KeracholePvE: sets ActionCheck, StatusProvide, IsFriendly, TargetType, CreateConfig. | abgeleitet |
-| ModifyKrasisPvE(ref ActionSetting) | Settings of the action KrasisPvE: sets StatusProvide, IsFriendly, HealsWithNextGcd, TargetType. | abgeleitet |
+| ModifyKrasisPvE(ref ActionSetting) | Settings of the action KrasisPvE: sets TargetStatusProvide, StatusFromSelf, IsFriendly, HealsWithNextGcd, TargetType. | abgeleitet |
 | ModifyPanhaimaPvE(ref ActionSetting) | Settings of the action PanhaimaPvE: sets StatusProvide, UnlockedByQuestID, IsFriendly, TargetType, CreateConfig. | abgeleitet |
 | ModifyPepsisPvE(ref ActionSetting) | Settings of the action PepsisPvE: sets StatusNeed, IsFriendly, TargetType, CreateConfig. | abgeleitet |
 | ModifyPhilosophiaPvE(ref ActionSetting) | Settings of the action PhilosophiaPvE: sets StatusProvide, TargetStatusProvide, IsFriendly, TargetType, CreateConfig. | abgeleitet |

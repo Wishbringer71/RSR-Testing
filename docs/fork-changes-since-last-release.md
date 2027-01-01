@@ -55,6 +55,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   Protraction, Exaltation, Celestial Intersection, Divine Benison, Aquaveil, Haima, Taurochole and Krasis on the tank. Their heals on a member about to fall also go
   at the first call.
 - **Reprisal is kept when the announced tankbuster needs no help.** When BossModReborn names only members who are covered, such as a tank under Hallowed Ground, Reprisal stays ready for the next hit.
+- **No second copy of the same protection.** Divine Benison, Aquaveil, Exaltation, Haima, Krasis, The Blackest Night and Heart of Corundum wait while the target still has the same effect from another player, because the game would only replace it.
 - **Short tankbusters get help in time.** Most tankbusters RSR has measured are cast for less than 5 seconds, and help for the tank was due for only
   about a second. Now Nascent Flash, Intervention, Heart of Corundum and the healers' shields can go through the first global cooldown of the cast. The
   same holds for a measured hit aimed at a healer or a damage dealer.

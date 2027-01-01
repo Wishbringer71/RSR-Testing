@@ -339,6 +339,8 @@ public partial class DarkKnightRotation
 		// one on someone else - and never stopped overwriting a barrier already on the target, which
 		// discards the Dark Arts trigger it was cast for. Both ids, because the game has two.
 		setting.TargetStatusProvide = [StatusID.BlackestNight, StatusID.BlackestNight_1308];
+		// Whoever cast it: the game replaces a standing one, so a second player's would spend his cooldown for nothing (A1797).
+		setting.StatusFromSelf = false;
 		setting.UnlockedByQuestID = 68455;
 		setting.IsFriendly = true;
 	}

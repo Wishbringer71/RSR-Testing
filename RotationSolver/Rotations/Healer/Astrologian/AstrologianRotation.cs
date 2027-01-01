@@ -552,6 +552,8 @@ public partial class AstrologianRotation
 	static partial void ModifyExaltationPvE(ref ActionSetting setting)
 	{
 		setting.TargetStatusProvide = [StatusID.Exaltation];
+		// Whoever cast it: the game replaces a standing one, so a second player's would spend his cooldown for nothing (A1797).
+		setting.StatusFromSelf = false;
 		setting.IsFriendly = true;
 	}
 
