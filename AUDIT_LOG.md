@@ -46618,6 +46618,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – ohne Serie kostet es nur die Herausforderung; (2) Option falsch, er sterbe nach Ablauf – der Status trägt ihn über den angesagten Treffer, außer er läuft in dessen Fenster aus, und dann steht das Ziel des Wirkens schon fest; (3) nichts ändert sich – ohne zweiten Dunkelritter.
 - *Prüfgrad:* Wirktext, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1787 · Kurze bekannte Tankbuster und gezielte Treffer bekommen ein Fenster von einem GCD (01.01.2027)
+
+- *Anlass:* Codefrage K09c-9. A1399 gab Flächencasts unter zwei GCDs ein eigenes Fenster und ließ Tankbuster beim Vorfilter, ohne deren Wirkzeiten zu messen.
+- *Messung:* 43 Mitschnitte gegen die gelernte Tabelle vom 31.12.2026. Tankbuster ab 25 %: 56 Aktionen, 413 Wirken auf Spieler; 54 Aktionen und 398 Wirken unter 5 s, meist 3,7 oder 4,7 s, 2 Aktionen ab 5 s. Gezielte Treffer auf Nicht-Tanks ab 25 %: 8 Aktionen im Mitschnitt, alle unter 5 s, zwei davon 0,7 s. Unterbrechbar ist laut Blatt Action keine der 117 Tankbuster-Aktionen.
+- *Wirkung im Kampf:* Bei 3,7 s Wirkzeit war Hilfe für den anderen Tank 1,2 s lang fällig, bei 2,7 s 0,2 s. Liegt darin kein Einschiebeplatz, ging er ohne Urflackern, Intervention, Herz des Korunds oder Schild des Heilers in einen Treffer, den RSR kannte. Der eigene Tankbuster-Plan liest das Wirken selbst und war nicht betroffen.
+- *Behebung:* `IsCastInAnswerWindow` trägt das Fenster für jeden bekannten Cast; `IsAreaCastInWindow` fügt nur den Zwangsmarsch hinzu. `IsKnownTankbusterCast` (Liste oder Messung) öffnet auch die Flagge der Heiler, die vorher nur die Liste und das Wirken auf das eigene Ziel kannte; die Restzeit der offenen Abwehr und die gezielten Treffer (`AimedHitLeaves`) lesen dasselbe Fenster. Ein unbekanntes Wirken auf das eigene Ziel behält den Vorfilter.
+- *Falsifikation:* (1) kein Defekt – widerlegt durch die Messung; (2) Option falsch, weil Trash jede Abwehr öffnete – nur bekannte Aktionen, und ob Hilfe nötig ist, fragt `MeasuredHitCallsForNoHelp` wie bisher; (3) nichts ändert sich – wo ein Marker oder BossModReborn den Treffer früher nennt. Ein Cast von 0,7 s öffnet weiter kaum etwas: Der Druck muss vor dem Einschlag ankommen.
+- *Preis:* Bricht der Gegner den kurzen Cast ab, ist eine Hilfe umsonst ausgegeben.
+- *Vorhersage:* Mit einem gemessenen Tankbuster von 2,7 bis 4,7 s Wirkzeit steht in `DefenseTrace.log` eine Zeile „(measured tankbuster)“ mit 1,0 bis 2,4 s Restzeit; stehen dort nur Restzeiten ab 2,5 s, wirkt das Fenster nicht (`short-tankbuster-answered-in-first-gcd`).
+- *Prüfgrad:* Auszählung, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

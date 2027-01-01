@@ -2058,7 +2058,7 @@ Mitglied –
 - ein Tankbuster-Marker auf ihm, der nicht auf der Liste der Marker ohne Treffer steht (`TankbusterTargetIds`, je Bild
   neu im `TargetUpdater`, für jede Rolle, nur Mitglieder der Gruppe, als Ids, damit kein verschwundenes Objekt weiterlebt);
 - ein Gegner, auch eine Hilfsfigur, wirkt auf ihn eine Aktion der Tankbuster-Liste oder eine, die die
-  Tankbuster-Tabelle gemessen hat, im Fenster der Wirk-Erkennung (der vorletzte GCD vor dem Ende des Wirkens). Das Ziel
+  Tankbuster-Tabelle gemessen hat, im Fenster der Wirk-Erkennung (der vorletzte GCD vor dem Ende des Wirkens, unter zwei GCDs Wirkzeit der erste; Konzept 13, „Der Vorfilter davor: der unterbrechbare Cast“). Das Ziel
   eines gezielten Wirkens steht ab Wirkbeginn fest (Abschnitt „Mechanik" des Tankwechsels);
 - eine BossModReborn-Vorhersage, deren Maske ihn nennt: dich über Platz 0, einen anderen lebenden Tank der Gruppe, sobald
   sie von den Plätzen 1 bis 7 mindestens so viele nennt, wie die Gruppe andere lebende Tanks hat (A1357, „Wen eine

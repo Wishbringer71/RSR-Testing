@@ -912,7 +912,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [DataCenter.BmrRaidwideIsSmallListedCast(out float, out uint)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.CastDirection(IBattleChara)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.InUnrestrictedParty](Engine.State.DataCenter.md#datacenter)
-- [DataCenter.IsAreaCastInWindow(IBattleChara, Func\<Action, bool\>)](Engine.State.DataCenter.md#datacenter)
+- [DataCenter.IsCastInAnswerWindow(IBattleChara?, Func\<Action, bool\>)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.IsCastingAreaVfx()](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.LargeAreaToMitigate](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.LargeShieldShare](Engine.State.DataCenter.md#datacenter)

@@ -114,7 +114,7 @@ internal static partial class DataCenter
 			var h = casters[i];
 			if (h != null && h.IsValid() && h.IsCasting && OtherConfiguration.HostileCastingArea.Contains(h.CastActionId))
 			{
-				open = Math.Min(open, AreaCastWindowLeft(h, predicted || h.IsCastInterruptible));
+				open = Math.Min(open, AnswerWindowLeft(h, predicted || h.IsCastInterruptible));
 			}
 		}
 
@@ -147,7 +147,7 @@ internal static partial class DataCenter
 			var h = casters[i];
 			if (h != null && h.IsValid() && h.IsCasting && IsCastingTankbuster(h))
 			{
-				open = Math.Min(open, CastWindowLeft(h, predicted));
+				open = Math.Min(open, IsKnownTankbusterCast(h) ? AnswerWindowLeft(h, predicted) : CastWindowLeft(h, predicted));
 			}
 		}
 
@@ -162,8 +162,8 @@ internal static partial class DataCenter
 		return untilHit ? PressDeadline(left) : Math.Max(0f, left - DefaultGCDTotal);
 	}
 
-	// As above, with the window an area cast under two GCDs has of its own (IsAreaCastInWindow).
-	private static float AreaCastWindowLeft(IBattleChara caster, bool untilHit) => !untilHit && IsShortCast(caster)
+	// As above, with the window a known cast under two GCDs has of its own (IsCastInAnswerWindow).
+	private static float AnswerWindowLeft(IBattleChara caster, bool untilHit) => !untilHit && IsShortCast(caster)
 		? Math.Min(PressDeadline(caster.TotalCastTime - caster.CurrentCastTime), ShortCastWindowLeft(caster))
 		: CastWindowLeft(caster, untilHit);
 
@@ -777,15 +777,16 @@ internal static partial class DataCenter
 				var listedTank = OtherConfiguration.HostileCastingTank.Contains(id);
 
 				// A tank also reads an unlisted cast an enemy aims at the one it is attacking as a
-				// tankbuster; that source opened his single-target defence without showing here.
+				// tankbuster; that source opened his single-target defence without showing here. A measured one opens every role's.
 				if (!listedArea && !listedTank)
 				{
-					if (isTank && IsHostileCastingTank(h))
+					var measured = IsKnownTankbusterCast(h);
+					if (measured || (isTank && IsHostileCastingTank(h)))
 					{
 						var aimed = Svc.Objects.SearchById(h.CastTargetObjectId);
 						parts.Add($"cast {sheet?.GetRowOrDefault(id)?.Name.ToString() ?? "?"} #{id} by {h.Name.TextValue} at "
 							+ $"{(player != null && h.CastTargetObjectId == player.GameObjectId ? "you" : aimed?.Name.TextValue ?? "?")}"
-							+ $" (unlisted, cast at its target) {h.TotalCastTime - h.CurrentCastTime:F1} s left");
+							+ $" ({(measured ? "measured tankbuster" : "unlisted, cast at its target")}) {h.TotalCastTime - h.CurrentCastTime:F1} s left");
 					}
 
 					continue;

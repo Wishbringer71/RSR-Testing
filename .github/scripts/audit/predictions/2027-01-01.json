@@ -103,5 +103,12 @@
   "kind": "each",
   "situation": "pull: RSR opened the fight with ",
   "match": "pull: RSR opened the fight with .+ \\| priority rule (True|False) \\| name set over IPC (True|False) \\| Henched (True|False)$"
+ },
+ {
+  "id": "short-tankbuster-answered-in-first-gcd",
+  "archive": "A1787",
+  "kind": "present",
+  "situation": "\\(measured tankbuster\\) ",
+  "match": "\\(measured tankbuster\\) (1[.,][0-9]|2[.,][0-4]) s left"
  }
 ]

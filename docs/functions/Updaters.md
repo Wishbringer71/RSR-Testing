@@ -341,7 +341,7 @@ Works out each cycle what RSR should do next beside damage - heal, defend, raise
 | CountPartyTanks() | Counts the tanks of the party, dead ones and the player included. | beschrieben |
 | EnemyAttacksPlayer() | An enemy holding the player as its target: it attacks him, or is on its way to. | 1× bestätigt |
 | GetHealingOfTimeRatio(IBattleChara) | Returns how far the character is covered by a heal over time: 0 without one, 1 from fifteen seconds left, in proportion between. | beschrieben |
-| HealersTankHelpIsDue() | Whether a healer's single-target defence has a hit to cover (concept 09, "Wann die Einzelabwehr der Heiler öffnet"): a known tankbuster aimed at a member who needs help, however many enemies attack him; or an unlisted cast at whom the … | 1× bestätigt |
+| HealersTankHelpIsDue() | Whether a healer's single-target defence has a hit to cover (concept 09, "Wann die Einzelabwehr der Heiler öffnet"): a known tankbuster aimed at a member who needs help, however many enemies attack him; or an unlisted cast at whom the … | beschrieben |
 | Lerp(float, float, float) | = a + ((b - a) \* ratio) | abgeleitet |
 | NeedsAreaHealSpell(IBattleChara, float) | Returns whether the member's health calls for an area heal spell: below the area spell threshold or the single one, as either calls for it once the party's average or three members are; one whom an area heal brings nothing does not. | beschrieben |
 | NeedsSingleHealSpell(IBattleChara, float) | Returns whether the member's health calls for a single-target heal spell, by the thresholds of the single heal spell flag, but also where the flag leaves him to his heal over time. | beschrieben |

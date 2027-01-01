@@ -54,6 +54,9 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Beiruta's healers protect the tank from his tankbuster again.** When the hit misses the healer, RSR no longer turns down Excogitation,
   Protraction, Exaltation, Celestial Intersection, Divine Benison, Aquaveil, Haima, Taurochole and Krasis on the tank. Their heals on a member about to fall also go
   at the first call.
+- **Short tankbusters get help in time.** Most tankbusters RSR has measured are cast for less than 5 seconds, and help for the tank was due for only
+  about a second. Now Nascent Flash, Intervention, Heart of Corundum and the healers' shields can go through the first global cooldown of the cast. The
+  same holds for a measured hit aimed at a healer or a damage dealer.
 - **Blue Mage as the tank puts Mighty Guard on before the pull,** also without a countdown, so it covers the first hit.
 - **Blue Mage with Aetheric Mimicry** counts as the tank or healer he plays everywhere, also where RSR sorts the party by role.
 - **Mitigation goes in the last gap before an announced hit**, even when that gap lies past the usual weaving window. It no longer comes too late

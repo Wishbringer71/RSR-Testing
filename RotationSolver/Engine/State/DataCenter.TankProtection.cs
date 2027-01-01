@@ -616,18 +616,18 @@ internal static partial class DataCenter
 			+ $" and leaves {left:P0}, above the single heal line {line:P0} and under a large shield");
 	}
 
-	// An enemy - a helper too - casting at the member with this id an action on the tankbuster list or one the
-	// tankbuster table has measured, in the window of the cast recognition.
+	// An enemy - a helper too - casting a known tankbuster at the member with this id.
 	private static bool IsKnownTankbusterCastAt(IBattleChara? h, ulong id)
-	{
-		if (h == null || h.CastTargetObjectId != id)
-		{
-			return false;
-		}
+		=> h != null && h.CastTargetObjectId == id && IsKnownTankbusterCast(h);
 
-		return IsHostileCastingBase(h, act => OtherConfiguration.HostileCastingTank.Contains(act.RowId)
+	/// <summary>
+	/// True while the caster, a helper too, casts an action on the tankbuster list or one the tankbuster table has measured,
+	/// in the answer window of a known cast (<see cref="IsCastInAnswerWindow"/>, A1787): most of them are cast for less than
+	/// two GCDs, and help was due for little more than a second.
+	/// </summary>
+	internal static bool IsKnownTankbusterCast(IBattleChara h)
+		=> IsCastInAnswerWindow(h, static act => OtherConfiguration.HostileCastingTank.Contains(act.RowId)
 			|| TankbusterForecast.IsLearned(act.RowId));
-	}
 
 	/// <summary>
 	/// Would a press made now reach the server before a hit BossModReborn predicts <paramref name="hitIn"/> seconds

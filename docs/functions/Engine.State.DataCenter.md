@@ -24,7 +24,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | AddDamageRec(float) | Records damage an enemy action did to the player as a share of maximum HP; zero is ignored and the oldest entry drops out when the queue is full. DPSTaken reads it. | beschrieben |
 | AddStreamHit(float, ulong) | Records a hit on the player as a share of maximum HP, with time and attacker, for the damage stream; hits of zero are ignored and the oldest entry drops out when the queue is full. | beschrieben |
 | AffinityOf(BeastmasterPet) | Returns the affinity of a Beastmaster pet from the built-in table; None for an id outside it. | beschrieben |
-| AimedHitLeaves(IBattleChara, out uint, out float, out float, out IBattleChara?) | Whether an enemy casts a measured hit at member, a member who is no tank, within the flag's landing window ( IsHostileCastingBase), and what it takes and leaves him: the share of his maximum HP the table of aimed hits forecasts under the … | beschrieben |
+| AimedHitLeaves(IBattleChara, out uint, out float, out float, out IBattleChara?) | Whether an enemy casts a measured hit at member, a member who is no tank, within the answer window of a known cast ( IsCastInAnswerWindow), and what it takes and leaves him: the share of his maximum HP the table of aimed hits forecasts … | beschrieben |
 | AimedTankbusterLeaves(IBattleChara, out uint, out float, out float) | Says what the one tankbuster aimed at the member takes and leaves him, as shares of his maximum HP, under what stands until its last hit; no coming heal counted. | beschrieben |
 | AimedTankbustersLandWithin(IBattleChara) | Seconds until every tankbuster aimed at member has landed, its series included; zero when none is aimed at him, and float.MaxValue when a marker on him states no time. | beschrieben |
 | AloaloIsland | = IsInTerritory(1176) | abgeleitet |
@@ -39,6 +39,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | AnnouncedHitIsLarge | Whether the announced area hit takes at least what a large shield absorbs, under the mitigation that stands when it lands. False for a hit never measured (concept 08, "Gestreckt wird vor kleinen Treffern, gestapelt vor großen"). | 1× bestätigt |
 | AnnouncedHitKills(out bool) | How many party members the measured announced area hit takes to zero by the figures - the forecast effective health against its share, the invulnerable left out (the critical class's footing) - and whether a healer is among them. | 1× bestätigt |
 | AnnouncedShareOf(uint, IBattleChara, out float) | What a listed area cast announces: its own share ( AreaShareNow) and, on the living member it reaches who loses most, that of every other listed action landing on him within a GCD of it - no heal GCD fits between the two (concept 13 … | 1× bestätigt |
+| AnswerWindowLeft(IBattleChara, bool) | As above, with the window a known cast under two GCDs has of its own (IsCastInAnswerWindow). | beschrieben |
 | AnyEnemyAttacks(ulong) | Whether an enemy in combat has the object id for its target. | beschrieben |
 | AnyEnemyFightsParty() | Whether a living enemy fights the party, read from the game's own objects and enemy list. | 1× bestätigt |
 | AnyHostile(Func\<IBattleChara, bool\>) | Over the targetable enemies; a reader that must see the untargetable helpers too walks AreaCasters (A277, A303). | 1× bestätigt |
@@ -58,7 +59,6 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | AreaCastReaches(IBattleChara, Action, IBattleChara) | True when the area cast reaches the member by the shape the game data gives it, his hitbox counted, or when another hit of the same attack does: adjacent rows of the same name without a cast time. | beschrieben |
 | AreaCastReaches(IBattleChara, Action, in Spot) | The same question for a place instead of a member where he stands. | beschrieben |
 | AreaCastReachesParty(IBattleChara, Action) | Whether a listed area cast reaches the party in the sense the area-defence flag needs: the player, or at least two living party members - more than a single target (concept 13, A218). | 1× bestätigt |
-| AreaCastWindowLeft(IBattleChara, bool) | As above, with the window an area cast under two GCDs has of its own (IsAreaCastInWindow). | 1× bestätigt |
 | AreaDefenseOpenFor | Seconds the area defence still stays open for the earliest announced hit (concept 08, "Rückhaltung für Schaden: der letzte Einschub gehört der Abwehr"): zero where the time of the hit is unknown or the player asked for the defence himself … | 1× bestätigt |
 | AreaHitAnnounced | Whether area damage on the party is announced, from any source, without asking how hard it lands: an area marker on the party, a listed area cast reaching the party, a large measured one even when interruptible, or a BossMod raidwide … | **verlässlich** |
 | AreaHitHorizon(uint, IBattleChara?) | Seconds until the last hit of the cast: a series hits for its learned span after the cast lands, and only what stands until then counts (A460). | **verlässlich** |
@@ -197,16 +197,17 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | IsAnyHostileCastingAtPlayer(ulong) | The tank's reading of an unlisted cast - an enemy casting at the one it is attacking - narrowed to casts whose target is the player. | 1× bestätigt |
 | IsAnyHostileCastingKnockback() | True while a listed knockback is to be answered now: from two GCDs before it lands, or earlier when the next spell would end too late, until a press no longer arrives before it. | beschrieben |
 | IsAnyHostileCastingListedTankBusterAtMe() | True while an enemy, helpers included, casts an action from the tankbuster list at the player in its window. False without a player. | beschrieben |
-| IsAnyHostileCastingTank() | True while any enemy casts a tankbuster in its window: a listed one, or for a targetable enemy also any cast at its own target. Untargetable helpers count only with a listed one. | beschrieben |
+| IsAnyHostileCastingTank() | True while any enemy casts a tankbuster in its window: a known one, or for a targetable enemy also any cast at its own target. Untargetable helpers count only with a known one. | beschrieben |
 | IsAreaCastEnemy(IBattleChara) | Whether h counts as an enemy for the cast recognition: targetable and hostile, or an untargetable enemy casting a listed action ( IsListedHostileCast; the area list since A277, the tankbuster and knockback lists and the measured … | 1× bestätigt |
-| IsAreaCastInWindow(IBattleChara, Func\<Action, bool\>) | The window in which a listed area cast is answered (concept 13, "Ein kurzer Cast bekommt ein Fenster von einem GCD"): the one of IsHostileCastingBase, and for a cast under two GCDs, whose window there is shorter than a GCD or none, the … | beschrieben |
+| IsAreaCastInWindow(IBattleChara, Func\<Action, bool\>) | The answer window of an area cast: IsCastInAnswerWindow, and earlier where a forced march would keep the protection on the enemy back in it ( FacingHold.ShieldBefore). | beschrieben |
 | IsAreaVfxReachingPlayer() | True while a marker announces an area hit on the player: a stack or shared marker on him or his party, or a spread marker on himself. A spread on another member does not count. | beschrieben |
 | IsAverageTTKKnown | False while no hostile has a time to kill yet, e.g. early in a pull or during downtime. AverageTTK is PositiveInfinity then, so a consumer comparing it with \> or \>= lets the action through. | 1× bestätigt |
 | IsBlissfulSpearUnderChanchala() | True while Lakshmi has Chanchala and one of the two large areas of Blissful Spear (8532, 8534) that reaches the player resolves within 3 seconds. | beschrieben |
 | IsBmrRaidwide(float) | Whether one of the BMR\*In values is the raidwide BMRRaidwideCasts describes. A tankbuster at the same moment takes precedence: its prediction says itself that the heavy hit is now. | 1× bestätigt |
+| IsCastInAnswerWindow(IBattleChara?, Func\<Action, bool\>) | The window in which a known cast, a listed area action or a tankbuster, is answered (concept 13, "Ein kurzer Cast bekommt ein Fenster von einem GCD"): the one of IsHostileCastingBase, and for a cast under two GCDs, whose window there is … | beschrieben |
 | IsCastingAreaVfx() | True while a queued stack, shared or spread marker sits on the player or a member of the own party, NPC members included. Markers on other groups do not count. | beschrieben |
 | IsCastingMultiHit() | True while a stack marker for several hits in a row is queued, on anyone, the player's own party or not. False without a player. | beschrieben |
-| IsCastingTankbuster(IBattleChara) | True while the caster casts a tankbuster in the answer window, one to two GCDs before the cast ends: a listed one for an untargetable helper, for a targetable enemy also any cast at its own target. False for interruptible casts. | beschrieben |
+| IsCastingTankbuster(IBattleChara) | True while the caster casts a tankbuster in the answer window: a known one for an untargetable helper, for a targetable enemy also any cast at its own target. False for interruptible casts. | beschrieben |
 | IsCastingTankVfx() | Whether a tankbuster marker stands on a member of the party ( TankbusterTargetIds). | 1× bestätigt |
 | IsCastingVfx(ConcurrentQueue\<VfxNewData\>, Func\<VfxNewData, bool\>) | True when any queued visual effect passes the given check; false for an empty queue. | beschrieben |
 | IsCastResolving(IBattleChara?, float, string, ReadOnlySpan\<uint\>) | True when the enemy casts one of the given actions and at most the given seconds are left. The source name only appears in the debug log. | beschrieben |
@@ -226,10 +227,10 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | IsHostileCastingBase(IBattleChara, Func\<Action, bool\>) | True when an enemy's uninterruptible cast, longer than a GCD, has between one and two GCDs left and its action passes the check. The last GCD before the hit is not covered, as a press would hardly arrive in time. | beschrieben |
 | IsHostileCastingKnockback(IBattleChara) | = IsHostileCastingBase(h, static act =\> OtherConfiguration.HostileCastingKnockback.Contains(act.RowId)) | abgeleitet |
 | IsHostileCastingLargeArea | True in combat when a listed area cast, interruptible or not, that lands within one GCD reaches the player or two party members and is measured at or above a large shield's share. | beschrieben |
-| IsHostileCastingListedTank(IBattleChara) | True while the hostile casts an action from the curated tankbuster list in the answer window, one to two GCDs before the cast ends; false earlier, later and for interruptible casts. | beschrieben |
+| IsHostileCastingListedTank(IBattleChara) | True while the hostile casts an action from the curated tankbuster list in the answer window ( IsCastInAnswerWindow); false earlier, later and for interruptible casts. Leaves out the target-identity fallback that IsHostileCastingTank adds. | beschrieben |
 | IsHostileCastingStop | = \_isHostileCastingStop.Value | abgeleitet |
 | IsHostileCastingStopBase(IBattleChara, Func\<Action, bool\>) | True when the character's uninterruptible cast passes the check and is within CastingStopTime of its end, or at any time with "Stop for the whole cast" on. Interruptible casts never count. | beschrieben |
-| IsHostileCastingTank(IBattleChara) | True while the enemy casts something from the tankbuster list, or anything at its own current target, within the window of IsHostileCastingBase. The second case also matches ordinary uninterruptible casts. | **verlässlich** |
+| IsHostileCastingTank(IBattleChara) | True while the enemy casts a known tankbuster in its answer window, or anything at its own current target within the window of IsHostileCastingBase. | beschrieben |
 | IsHostileCastingTankBusterAtMe | True in combat while a tankbuster marker stands on the player or an enemy or helper casts a listed tankbuster at him in the answer window, one to two GCDs before the cast ends, whatever his role. | beschrieben |
 | IsHostileCastingToTank | = \_isHostileCastingToTank.Value | abgeleitet |
 | IsHostileStop(IBattleChara) | = IsHostileCastingStopBase(h, static act =\> OtherConfiguration.HostileCastingStop.Contains(act.RowId)) | abgeleitet |
@@ -288,7 +289,8 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | IsInUwU | = TerritoryID == 777 | abgeleitet |
 | IsInVaultOneiron | = TerritoryID == 1279 | abgeleitet |
 | IsInWindurst | = TerritoryID == 1368 | abgeleitet |
-| IsKnownTankbusterCastAt(IBattleChara?, ulong) | An enemy - a helper too - casting at the member with this id an action on the tankbuster list or one the tankbuster table has measured, in the window of the cast recognition. | 1× bestätigt |
+| IsKnownTankbusterCast(IBattleChara) | True while the caster, a helper too, casts an action on the tankbuster list or one the tankbuster table has measured, in the answer window of a known cast ( IsCastInAnswerWindow, A1787): most of them are cast for less than two GCDs, and … | beschrieben |
+| IsKnownTankbusterCastAt(IBattleChara?, ulong) | An enemy - a helper too - casting a known tankbuster at the member with this id. | beschrieben |
 | IsLakshmiCastingSpecialIndicator() | True while an attack of Lakshmi that Vril is for resolves within 3 seconds, or Alluring Embrace is to come. | beschrieben |
 | IsLichCastingSpecialIndicator() | True while the Lich's Alexandrian Quake (46419) or Alexandrian Thunder (46427) in the quest battle resolves within 3 seconds. | 1× bestätigt |
 | IsLineCastType(byte) | Whether a cast type of the Action sheet is a line from the caster: type 4, or 12, which the enum does not name. | beschrieben |
@@ -305,6 +307,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | IsPvP | = Territory?.IsPvP ?? false | abgeleitet |
 | IsRotationTypeAllowed(Job, RotationType) | True when a rotation of this type may be used on the job: always for Blue Mage and Beastmaster, otherwise only the player's type, or Evolved for jobs that have no other. That list of jobs is empty, so the type has to be Reborn. | beschrieben |
 | IsShortCast(IBattleChara?) | Under two GCDs in all: the cast window, one to two GCDs before the end, is shorter than a GCD. | 1× bestätigt |
+| IsSteadyCast(IBattleChara) | A cast nobody can interrupt, by an enemy whose casts count. | beschrieben |
 | IsTankbusterAimedAt(IBattleChara) | Whether a known tankbuster is aimed at member: a tankbuster marker on him ( TankbusterTargetIds), or an enemy casting at him an action on the tankbuster list or one the tankbuster table has measured; or a BossModReborn tankbuster that … | 1× bestätigt |
 | IsTankbusterMarkerPath(string) | Whether a VFX path is one of the tankbuster markers, before the learned exclusions. | 1× bestätigt |
 | IsTankbusterVfxOn(ulong) | Whether a tankbuster lock-on VFX that is not on the learned list of markers without a hit sits on objectId. A marker fixes whom its tankbuster hits, whatever the enmity (concept 09, "Wann eine Herausforderung den Treffer noch umlenkt"). | 1× bestätigt |

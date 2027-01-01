@@ -24,7 +24,7 @@ internal static partial class StateUpdater
 
 		foreach (var caster in DataCenter.AreaCasters)
 		{
-			if (caster == null || !DataCenter.IsCastingTankbuster(caster) || DataCenter.IsHostileCastingListedTank(caster))
+			if (caster == null || !DataCenter.IsCastingTankbuster(caster) || DataCenter.IsKnownTankbusterCast(caster))
 			{
 				continue;
 			}

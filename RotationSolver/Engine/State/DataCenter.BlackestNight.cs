@@ -447,13 +447,13 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// True while any enemy casts a tankbuster in its window: a listed one, or for a targetable enemy also any cast at
-	/// its own target. Untargetable helpers count only with a listed one.
+	/// True while any enemy casts a tankbuster in its window: a known one, or for a targetable enemy also any cast at
+	/// its own target. Untargetable helpers count only with a known one.
 	/// </summary>
 	private static bool IsAnyHostileCastingTank()
 	{
 		// The helpers too (A303): a tankbuster resolved by an untargetable helper is cast at the tank by it. For a
-		// helper only a listed one counts - the fallback "casting at its own target" reads a targetable enemy's
+		// helper only a known one counts - the fallback "casting at its own target" reads a targetable enemy's
 		// attack on whoever it fights, which a helper has no part in.
 		var casters = AreaCasters;
 		if (casters == null)
@@ -472,12 +472,11 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// True while the caster casts a tankbuster in the answer window, one to two GCDs before the cast ends: a listed
-	/// one for an untargetable helper, for a targetable enemy also any cast at its own target. False for interruptible
-	/// casts.
+	/// True while the caster casts a tankbuster in the answer window: a known one for an untargetable helper, for a
+	/// targetable enemy also any cast at its own target. False for interruptible casts.
 	/// </summary>
 	internal static bool IsCastingTankbuster(IBattleChara h)
-		=> AreaCastHelperIds.Contains(h.GameObjectId) ? IsHostileCastingListedTank(h) : IsHostileCastingTank(h);
+		=> AreaCastHelperIds.Contains(h.GameObjectId) ? IsKnownTankbusterCast(h) : IsHostileCastingTank(h);
 
 	/// <summary>
 	/// True in combat while a tankbuster marker stands on the player or an enemy or helper casts a listed tankbuster at

@@ -176,7 +176,7 @@
 {"k":"StateUpdater.CountPartyTanks()","c":"6a9779757c11","x":"Counts the tanks of the party, dead ones and the player included.","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"StateUpdater.EnemyAttacksPlayer()","c":"205619144dc3","t":"7120e472b525","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"StateUpdater.GetHealingOfTimeRatio(IBattleChara)","c":"1e374436568a","x":"Returns how far the character is covered by a heal over time: 0 without one, 1 from fifteen seconds left, in proportion between.","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"StateUpdater.HealersTankHelpIsDue()","c":"cbce9bf74dfe","t":"ec7ac5950779","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"StateUpdater.HealersTankHelpIsDue()","c":"c98db4eb1626","t":"ec7ac5950779","w":"session-1787","s":"2027-01-01T08:13Z","v":[]}
 {"k":"StateUpdater.Lerp(float, float, float)","c":"2f5669605ffd","s":"2026-12-31T18:00Z"}
 {"k":"StateUpdater.NeedsAreaHealSpell(IBattleChara, float)","c":"1bca2189ddb0","t":"a2348d4450b7","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
 {"k":"StateUpdater.NeedsSingleHealSpell(IBattleChara, float)","c":"cf85ec57d40e","t":"abb830a883ae","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}

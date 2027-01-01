@@ -396,16 +396,13 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// True while the hostile casts an action from the curated tankbuster list in the answer window, one to two GCDs
-	/// before the cast ends; false earlier, later and for interruptible casts. Leaves out the target-identity fallback
-	/// that IsHostileCastingTank adds.
+	/// True while the hostile casts an action from the curated tankbuster list in the answer window
+	/// (<see cref="IsCastInAnswerWindow"/>); false earlier, later and for interruptible casts. Leaves out the target-identity
+	/// fallback that IsHostileCastingTank adds.
 	/// </summary>
 	public static bool IsHostileCastingListedTank(IBattleChara h)
 	{
-		return h != null && IsHostileCastingBase(h, (act) =>
-		{
-			return OtherConfiguration.HostileCastingTank.Contains(act.RowId);
-		});
+		return IsCastInAnswerWindow(h, static act => OtherConfiguration.HostileCastingTank.Contains(act.RowId));
 	}
 
 	/// <summary>
@@ -430,8 +427,8 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether an enemy casts a measured hit at <paramref name="member"/>, a member who is no tank, within the flag's landing
-	/// window (<see cref="IsHostileCastingBase"/>), and what it takes and leaves him: the share of his maximum HP the table
+	/// Whether an enemy casts a measured hit at <paramref name="member"/>, a member who is no tank, within the answer
+	/// window of a known cast (<see cref="IsCastInAnswerWindow"/>), and what it takes and leaves him: the share of his maximum HP the table
 	/// of aimed hits forecasts under the mitigation that still stands when it lands, and his forecast effective health less that share. The
 	/// largest such cast counts (concept 13, "Auf einen Nicht-Tank gezielt", A540). Detection only: whether it calls for
 	/// a defence is <see cref="TankbusterHelp.AimedHitCallsForDefence"/>'s question.
@@ -458,7 +455,7 @@ internal static partial class DataCenter
 		for (var i = 0; i < casters.Count; i++)
 		{
 			var h = casters[i];
-			if (h == null || !h.IsValid() || h.CastTargetObjectId != id || !IsHostileCastingBase(h, _ => true))
+			if (h == null || !h.IsValid() || h.CastTargetObjectId != id || !IsCastInAnswerWindow(h, static _ => true))
 			{
 				continue;
 			}
@@ -529,38 +526,45 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// True while the enemy casts something from the tankbuster list, or anything at its own current target, within the
-	/// window of IsHostileCastingBase. The second case also matches ordinary uninterruptible casts.
+	/// True while the enemy casts a known tankbuster in its answer window, or anything at its own current target within the
+	/// window of IsHostileCastingBase. The second case also matches ordinary uninterruptible casts, so a short one gets no
+	/// longer window.
 	/// </summary>
 	public static bool IsHostileCastingTank(IBattleChara h)
 	{
-		return h != null && IsHostileCastingBase(h, act => OtherConfiguration.HostileCastingTank.Contains(act.RowId)
+		return h != null && (IsKnownTankbusterCast(h)
 			// Upstream c79f584a5: a cast at no one (0, or E0000000) by an enemy without a target is no cast at its target.
-			|| (h.CastTargetObjectId is not 0 and not 0xE0000000 && h.CastTargetObjectId == h.TargetObjectId));
+			|| (h.CastTargetObjectId is not 0 and not 0xE0000000 && h.CastTargetObjectId == h.TargetObjectId
+				&& IsHostileCastingBase(h, static _ => true)));
 	}
 
 	/// <summary>
-	/// The window in which a listed area cast is answered (concept 13, "Ein kurzer Cast bekommt ein Fenster von einem GCD"):
-	/// the one of <see cref="IsHostileCastingBase"/>, and for a cast under two GCDs, whose window there is shorter than a GCD
-	/// or none, the first GCD of the cast while a press still arrives before it lands. Earlier, where a forced march would
-	/// keep the protection on the enemy back in that window (<see cref="FacingHold.ShieldBefore"/>).
+	/// The window in which a known cast, a listed area action or a tankbuster, is answered (concept 13, "Ein kurzer Cast
+	/// bekommt ein Fenster von einem GCD"): the one of <see cref="IsHostileCastingBase"/>, and for a cast under two GCDs, whose
+	/// window there is shorter than a GCD or none, the first GCD of the cast while a press still arrives before it lands.
+	/// </summary>
+	private static bool IsCastInAnswerWindow(IBattleChara? h, Func<Action, bool> check)
+	{
+		return h != null && (IsHostileCastingBase(h, check)
+			|| (IsSteadyCast(h) && IsShortCast(h) && ShortCastWindowLeft(h) > 0f
+				&& PressReachesBeforeSnapshot(h.TotalCastTime - h.CurrentCastTime)
+				&& TryGetCastAction(h, out var action) && check(action)));
+	}
+
+	/// <summary>
+	/// The answer window of an area cast: <see cref="IsCastInAnswerWindow"/>, and earlier where a forced march would keep the
+	/// protection on the enemy back in it (<see cref="FacingHold.ShieldBefore"/>).
 	/// </summary>
 	private static bool IsAreaCastInWindow(IBattleChara h, Func<Action, bool> check)
 	{
-		if (IsHostileCastingBase(h, check))
-		{
-			return true;
-		}
-
-		if (h == null || h.GameObjectId == 0 || !h.HasNativeState() || !h.IsCasting || h.IsCastInterruptible || !IsAreaCastEnemy(h))
-		{
-			return false;
-		}
-
-		var left = h.TotalCastTime - h.CurrentCastTime;
-		return ((IsShortCast(h) && ShortCastWindowLeft(h) > 0f && PressReachesBeforeSnapshot(left)) || FacingHold.ShieldBefore(left))
-			&& TryGetCastAction(h, out var action) && check(action);
+		return IsCastInAnswerWindow(h, check)
+			|| (h != null && IsSteadyCast(h) && FacingHold.ShieldBefore(h.TotalCastTime - h.CurrentCastTime)
+				&& TryGetCastAction(h, out var action) && check(action));
 	}
+
+	// A cast nobody can interrupt, by an enemy whose casts count.
+	private static bool IsSteadyCast(IBattleChara h) =>
+		h.GameObjectId != 0 && h.HasNativeState() && h.IsCasting && !h.IsCastInterruptible && IsAreaCastEnemy(h);
 
 	// Under two GCDs in all: the cast window, one to two GCDs before the end, is shorter than a GCD.
 	private static bool IsShortCast(IBattleChara? h) =>

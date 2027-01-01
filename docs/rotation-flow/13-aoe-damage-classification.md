@@ -945,9 +945,9 @@ Einzelabwehr.
 **Er setzt den Anteil je Aktion voraus,** den es beim Entfernen des Rückfalls nicht gab; deshalb ist dieselbe Frage mit
 der Messung anders zu beantworten als ohne sie.
 
-**Ein kurzer Cast bekommt ein Fenster von einem GCD** (A1399, `DataCenter.IsAreaCastInWindow`). Der Vorfilter antwortet, solange
+**Ein kurzer Cast bekommt ein Fenster von einem GCD** (A1399, A1787, `DataCenter.IsCastInAnswerWindow`). Der Vorfilter antwortet, solange
 der Balken noch einen bis zwei GCDs läuft. Ein Cast bis zu einem GCD Gesamtzeit öffnete ihn damit nie, einer von 2,7 s nur
-0,2 s lang – kürzer als der Weg zum nächsten Einschiebeplatz. Ein gelisteter, nicht unterbrechbarer Flächencast unter zwei
+0,2 s lang – kürzer als der Weg zum nächsten Einschiebeplatz. Ein gelisteter, nicht unterbrechbarer Flächencast und ein bekannter Tankbuster unter zwei
 GCDs Gesamtzeit antwortet deshalb vom Wirkbeginn an einen GCD lang, solange ein Druck noch vor dem Einschlag ankommt
 (`DataCenter.PressReachesBeforeSnapshot`). Was danach geschieht, entscheidet dieselbe Größenregel wie bei jedem anderen Cast:
 unbewertet mindern, klein auslassen.
@@ -961,11 +961,15 @@ unbewertet mindern, klein auslassen.
   (0,2 s) und Kosmospeicher (0,9 s, bis 82 %). Die gemessenen ab 25 % öffnet im letzten GCD schon der zweite Weg; ohne
   dieses Fenster blieben der erste Einschlag jeder solchen Aktion und jeder unter 25 % auf eine verletzte Gruppe
   ohne Minderung.
-- *Umfang:* Minderung, der Schutz des Spielers und die Vorausheilung lesen dasselbe Fenster; Tankbuster und Rückstoß behalten
+- *Tankbuster:* Von 56 gemessenen Tankbuster-Aktionen ab 25 % der Gesundheit in 43 Mitschnitten haben 54 unter 5 s Wirkzeit, meist 3,7 oder 4,7 s (398 von 413 Wirken); unterbrechbar
+  ist nach dem Spielblatt keine der 117 in der gelernten Tabelle. Bei 3,7 s bliebe dem Vorfilter ein Fenster von 1,2 s, oft ohne Einschiebeplatz: Der andere Tank bekäme kein Urflackern, keine
+  Intervention und vom Heiler keinen Schild, obwohl RSR den Treffer kennt. Das Fenster gilt nur bekannten Aktionen – der Liste und der Messung. Ein unbekanntes Wirken auf das eigene Ziel des Gegners
+  behält den Vorfilter, weil so auch Trash auf den Tank eines Pulls wirkt.
+- *Umfang:* Minderung, der Schutz des Spielers, die Vorausheilung und die Hilfe gegen bekannte Tankbuster lesen dasselbe Fenster; der Rückstoß behält
   den Vorfilter. Vor einem Cast, vor dem kein Druck mehr ankommt, öffnet nichts: Welt des Nichts sagt nur BossModReborn an,
   wenn überhaupt.
 - *Verworfen:* Nullvariante – je neuer kurzer Aktion ein ungeminderter erster Treffer, und die mittleren nie. Den Vorfilter
-  für alle Leser lockern – er verschöbe Tankbuster und Rückstoß mit.
+  für alle Leser lockern – er verschöbe den Rückstoß und jedes unbekannte Wirken auf den Tank mit.
 - *Preis:* Bricht der Gegner den kurzen Cast ab oder verfehlt er die Gruppe, ist eine Minderung umsonst ausgegeben.
 - *Falsifikation:* „Kein Defekt“ widerlegen die 50 Landungen. „Falsche Option“: Eine Minderung im kurzen Cast kommt nicht zu
   spät, weil der Druck nur zählt, wenn er vor dem Einschlag ankommt. „Ausgeliefert, und nichts ändert sich“: Die gemessenen
@@ -1959,8 +1963,8 @@ rechnen für Tanks (A312). Form (`TankbusterReading`), Revision über Spielversi
   vorhergesagte effektive LP minus Anteil. Mindern lohnt nach demselben Urteil wie die Hilfe für einen gemessenen
   Tankbuster (`TankbusterHelp.MeasuredHitCallsForNoHelp`): ab dem Anteil eines großen Schildes
   (`LargestStatedBarrierShare`), oder wenn er unter der Einzelheilungslinie (`HealthSingleSpell`) bliebe. Ein Wert, den
-  die laufende Spielversion noch nicht bestätigt hat, zählt als lohnend, wie dort. Im Landefenster des Flags
-  (`IsHostileCastingBase`):
+  die laufende Spielversion noch nicht bestätigt hat, zählt als lohnend, wie dort. Im Fenster eines bekannten Casts
+  („Ein kurzer Cast bekommt ein Fenster von einem GCD“):
   - Trifft er den Spieler selbst, öffnet sich seine Einzelabwehr, und „single hit reaches you" ist wahr; seine
     Selbstschutz-Aktionen gehen (A233).
   - Trifft er ein anderes Mitglied, öffnet sich die Einzelabwehr eines Heilers, und seine Hilfe geht an dieses Mitglied
