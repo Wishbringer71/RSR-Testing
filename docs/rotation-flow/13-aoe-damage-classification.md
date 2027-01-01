@@ -236,10 +236,12 @@ erreichen neue Einträge auch bestehende Konfigurationen.
 - *Was draußen bleibt:* ein Treffer auf ein Ziel, den der Hinweis des Moduls anders nennt als Tankbuster (Schaden auf den Heiler, auf ein zufälliges Ziel); ein Raidwide,
   der alle auf 1 LP setzt, weil keine Minderung daran etwas ändert; eine Id, die zwei Quellen verschieden einordnen (fünf); eine Id, die die Mehrheit der Module, die sie kennen,
   nicht so behandelt – Stone (970) ist in einem Modul ein Tankbuster und in sechs das Wirken von Kleinvieh, das sonst jede Tankabwehr öffnete.
-- *Gemessen an 29 ACT-Mitschnitten (31.12.2026):* 80 der neuen Raidwide-Ids kommen vor, mit 495 Wirken. In einer Gruppe trafen ihre 232 Landungen fast immer jedes Mitglied; 24 weitere trafen genau einen,
+- *Gemessen an 29 ACT-Mitschnitten (31.12.2026):* 80 der neuen Raidwide-Ids kommen vor, mit 495 Wirken. In einer Gruppe
+  trafen ihre 232 Landungen fast immer jedes Mitglied; 24 weitere trafen genau einen,
   den Spieler allein auf dem Brett oder einen Kampf, in dem die anderen ausgewichen oder gefallen waren. Von den neuen Tankbustern kommen 40 vor: 299 Landungen, jede auf einen bis drei Spieler,
   außerhalb des Crucible fast immer ein Tank darunter. Keine der gesehenen Ids ist falsch eingeordnet.
-- *Erzeugt, nicht geschrieben:* `.github/scripts/audit/cactbot_casts.py generate <cactbot>` und `bossmod_casts.py generate <BossmodReborn>` schreiben ihre Datei; für cactbot schreibt die Datei aus einem
+- *Erzeugt, nicht geschrieben:* `.github/scripts/audit/cactbot_casts.py generate <cactbot>` und
+  `bossmod_casts.py generate <BossmodReborn>` schreiben ihre Datei; für cactbot schreibt die Datei aus einem
   cactbot-Stand und nennt Commit und Datum im Kopf; die CI prüft mit `cactbot_casts.py --check`, dass jede Id eine Zeile
   des Action-Blatts ist und keine Spieleraktion (xivapi, übersprungen, wenn es nicht erreichbar ist), und der Selbsttest
   hält die Lesart der Trigger. Beide Prüfungen verlangen, dass die Datei aus dem Stand stammt, den `source_versions.json` als ausgewertet führt: Wer eine Quelle auswertet, erzeugt
@@ -290,7 +292,13 @@ folgt aus dem, was geöffnet wird:
 **Wen die Form erreicht, aus den Spieldaten** (`DataCenter.AreaCastReaches`, je Mitglied):
 
 - Einzelzielaktion mit Reichweite (`CastType` 1, `Range` > 0): nur das Ziel.
-- Effektreichweite 0 (außer der Einzelzielaktion davor): erreicht jedes Mitglied, gleich auf wen gewirkt. Sie ist die gescriptete gruppenweite Art. Dazu gehört der Wind-up der Art 1 ohne Reichweite, auf den Wirkenden selbst gewirkt (Head-splitting Roar 43578): Er öffnet die Flächenabwehr schon beim ersten Wirken, sodass ein Folgetreffer auf die Gruppe vorab gemindert ist. *Grund:* Ob ein Folgetreffer kommt, zeigt erst die Landung; landet der Wind-up ohne Schaden und folgt keiner, lässt „Skip area defence for casts that missed you“ die Abwehr ab der zweiten Landung je Sitzung weg (Abschnitt „Als „trifft niemanden" gespeichert wird eine leere Landung nicht“). *Preis:* eine Abwehr je Sitzung und Wind-up ohne Folgetreffer.
+- Effektreichweite 0 (außer der Einzelzielaktion davor): erreicht jedes Mitglied, gleich auf wen gewirkt. Sie ist die
+  gescriptete gruppenweite Art. Dazu gehört der Wind-up der Art 1 ohne Reichweite, auf den Wirkenden selbst gewirkt
+  (Head-splitting Roar 43578): Er öffnet die Flächenabwehr schon beim ersten Wirken, sodass ein Folgetreffer auf die
+  Gruppe vorab gemindert ist. *Grund:* Ob ein Folgetreffer kommt, zeigt erst die Landung; landet der Wind-up ohne
+  Schaden und folgt keiner, lässt „Skip area defence for casts that missed you“ die Abwehr ab der zweiten Landung je
+  Sitzung weg (Abschnitt „Als „trifft niemanden" gespeichert wird eine leere Landung nicht“). *Preis:* eine Abwehr je
+  Sitzung und Wind-up ohne Folgetreffer.
 - Ein auf das Mitglied gewirkter Cast ohne Richtung (keine Linie mit Breite, kein Kegel und kein Ring mit Winkel aus dem Omen): erreicht es.
 - Kreis auf ein Ziel (`CastType` 2, `Range` > 0, nicht auf sich selbst, nicht auf den Boden): um das Ziel.
   BossModReborn beschreibt dieselben Aktionen als „Boss->players, range 6 circle, stack" (Pyric Blast 25742;
@@ -456,7 +464,8 @@ stehen in Konzept 08, „Wann eine BossModReborn-Vorhersage ihn betrifft“.
 
 **Tankbuster und die Einzelabwehr der Schadensausteiler (A220):** Ein angekündigter BossModReborn-Tankbuster öffnet sie,
 wenn er ihn trifft. BossModReborn sagt das selbst: Jeder Eintrag seiner Trefferliste nennt die Getroffenen (Konzept 08, „Wann eine
-BossModReborn-Vorhersage ihn betrifft“, Absatz „Die ganze Trefferliste“). Kommt die Ansage nur aus der Zeitleiste, die niemanden nennt, gilt eine Näherung: Getroffen ist er, wenn in der Gruppe kein lebender Tank ist. Allein
+BossModReborn-Vorhersage ihn betrifft“, Absatz „Die ganze Trefferliste“). Kommt die Ansage nur aus der Zeitleiste, die
+niemanden nennt, gilt eine Näherung: Getroffen ist er, wenn in der Gruppe kein lebender Tank ist. Allein
 diese Näherung öffnete Radiant Aegis für einen Tankbuster auf einem Tank, den RSR nicht als Gruppenmitglied zählte — ein
 Duty-Support-Tank bei ausgeschaltetem „Heal and raise party NPCs". Die Rolle eines NPC in der
 Gruppe liest RSR aus zwei Quellen (A1380): zuerst aus dem Job, den die Figur selbst trägt (`ClassJob`), und wo sie keinen
@@ -611,7 +620,9 @@ unverknüpft bleibt, und mit der Option aus jede.
 Helfer aus, oft mit einer anderen Id als der sichtbare Cast des Bosses (Akhmorning, „Raiding Fundamentals“, 02.10.2026:
 die Quelle einer Wirkung, die nach dem Zauber eintritt oder weiterläuft, ist wahrscheinlich eine unsichtbare, nicht
 anvisierbare Figur;
-dass ein Debuff auf dem Boss deren Schaden meist nicht mindere, ist an 27 Mitschnitten widerlegt, Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“). Ebenso wirkt ein Boss außerhalb des Felds seine Raidwides nicht anvisierbar. Die Flächenerkennung liest deshalb
+dass ein Debuff auf dem Boss deren Schaden meist nicht mindere, ist an 27 Mitschnitten widerlegt, Konzept 08,
+„Gegner-Debuffs am Tankbuster und am Raidwide“). Ebenso wirkt ein Boss außerhalb des Felds seine Raidwides nicht
+anvisierbar. Die Flächenerkennung liest deshalb
 neben der Gegnerliste jede nicht anvisierbare Figur der Gegnerseite – Kämpfer (`BattleNpcSubKind.Combatant`), Teil eines
 Gegners (`BNpcPart`), Helfer (Unterart 11, in FFXIVClientStructs ohne Namen, bei BossModReborn `Helper`) oder ohne
 Unterart, und kein Gruppenmitglied (`ObjectHelper.IsEnemySideFigure`, A327, A334) –, solange sie eine Aktion der
@@ -710,7 +721,8 @@ Gegnerliste allein allen vier Fragen unsichtbar.
     Stehen alle dicht beisammen in einem kleinen Kreis, gälte er als unausweichlich, und das Limit Break hielte den Spieler
     darin fest; allein gibt es kein Mitglied zum Vergleich. (B) Treffer und Weg zum Rand: gewählt, trägt auch allein.
   - *Preis:* Überlebt er eine Fläche, vor der nur ein Sichtschutz rettet, wartet das Limit Break beim nächsten Wirken
-    nicht auf seinen Weg dahin; steht er dann hinter der Deckung, ist der Irrtum für die Sitzung beendet. Eine Fläche ohne Rand, deren Schaden mit dem Abstand sinkt, zählt nach dem ersten überlebten Treffer als
+    nicht auf seinen Weg dahin; steht er dann hinter der Deckung, ist der Irrtum für die Sitzung beendet. Eine Fläche
+    ohne Rand, deren Schaden mit dem Abstand sinkt, zählt nach dem ersten überlebten Treffer als
     unausweichlich, wie eine gelistete. Ohne bekannte Geschwindigkeit bleibt es beim Warten.
   - *Falsifikation:* *Kein Defekt?* Vier Mitspieler und die Aufzeichnung decken den Fall, allein deckt ihn nichts. *Option
     falsch?* Der kleine Kreis scheitert am Weg, der Sichtschutz am ersten Auftreten, am tödlichen Treffer und an der ersten
@@ -736,7 +748,7 @@ keinen Innenradius nennt, ein auf ein Ziel gewirkter Zauber nur, wenn er auf ihn
     (#25322, Linie 6 × 40 y, er stand nicht darin) und Tornado bei Eald'narche (#44395, traf ihn nicht), beide über die
     Liste; einer in Windurst ohne gelisteten Zauber (Winde oder Zeitleiste – welcher Weg, sagt kein Protokoll).
 - *Optionen:* (a) Nullvariante: nur fragen, ob ein gelisteter Zauber im Landefenster gewirkt wird
-  (`IsAnyHostileCastingKnockback`, das Verhalten vor A701). (b) Die Reichweite wie bei der Flächenabwehr
+  (`IsAnyHostileCastingKnockback`). (b) Die Reichweite wie bei der Flächenabwehr
   (`AreaCastReaches`): Kreis und Linie genau, Kegel und Ring als voller Kreis, ein auf ein Ziel gewirkter Zauber nur,
   wenn er auf ihn zielt. (c) Aus dem letzten Ausgang lernen, ob der Zauber ihn erreichte (wie
   „Skip area defence for casts that missed you"). (d) Nur BossMods Zeitleiste.
@@ -1030,7 +1042,14 @@ widerspricht ihr. In dieser Reihenfolge:
    - Eine Aktion in Splatoons Sperrliste zeichnet RSR nie: Seine eine Liste gilt für beide.
    - Einen Kreis mit festem Mittelpunkt zeichnet RSR nur, wenn man ihm vor dem Treffer entkommen kann: Seine Tiefe am
      Platz des Spielers, Reichweite minus Abstand zum Mittelpunkt, ist kleiner als die Laufgeschwindigkeit
-     (`AI.PlayerSpeed` aus BossMod) mal die Restwirkzeit. Ohne Geschwindigkeit – also ohne BossMod – zeichnet er jeden, auch einen Raidwide über die ganze Arena: Eine Fläche zu viel sieht der Spieler als solche, eine fehlende nicht. Geprüft wird einmal je Wirken, im ersten Bild, in dem RSR es sieht; ein gezeichneter Kreis bleibt bis zum Treffer (Splatoon-Element mit Ablauf zum Ende der Wirkzeit). Sonst verschwände er, sobald die Restzeit zu kurz wird, während der Spieler noch darin steht. *Preis:* Einen Kreis, dem er nur mit Sprint oder einem Sprung entkäme, zeigt RSR nicht, ebenso keinen, in dem er bei Wirkbeginn zu tief steht und dem er erst nach einer Bewegung aus anderem Grund entkommen könnte – ohne Anzeige hat er für diese Bewegung keinen Anlass. Einem Kreis, der dem Ziel folgt, entkommt man nicht; er zeigt
+     (`AI.PlayerSpeed` aus BossMod) mal die Restwirkzeit. Ohne Geschwindigkeit – also ohne BossMod – zeichnet er jeden,
+     auch einen Raidwide über die ganze Arena: Eine Fläche zu viel sieht der Spieler als solche, eine fehlende nicht.
+     Geprüft wird einmal je Wirken, im ersten Bild, in dem RSR es sieht; ein gezeichneter Kreis bleibt bis zum Treffer
+     (Splatoon-Element mit Ablauf zum Ende der Wirkzeit). Sonst verschwände er, sobald die Restzeit zu kurz wird,
+     während der Spieler noch darin steht. *Preis:* Einen Kreis, dem er nur mit Sprint oder einem Sprung entkäme, zeigt
+     RSR nicht, ebenso keinen, in dem er bei Wirkbeginn zu tief steht und dem er erst nach einer Bewegung aus anderem
+     Grund entkommen könnte – ohne Anzeige hat er für diese Bewegung keinen Anlass. Einem Kreis, der dem Ziel folgt,
+     entkommt man nicht; er zeigt
      den anderen, wo sie nicht stehen sollen, und wird immer gezeichnet.
 3. *Kegel und Ringe ohne Omen:* Ihren Winkel oder Innenkreis nennt das Blatt nicht; ein Modul kennt ihn, wo es die
    Aktion verwendet, und BossMods Anzeige in der Welt zeichnet ihn dann. Sonst kennt keine Quelle die Form. RSR zeichnet
@@ -1116,7 +1135,8 @@ bleibt, also verliert er keine Anzeige. (0) lässt sie stehen, bis er sie im Kam
 im Modulkampf die Form aus dem Mitschnitt statt der aus dem Blatt, und nur diese; ein Wirken, das das Modul nicht kennt
 (etwa Knuckle Sandwich, Tempestuous Temper, Kreise von 8 Yalm), zeigt die nächste Quelle. *Preis:* Listet ein Modul ein
 treffendes Wirken und zeichnet es versehentlich nicht, zeigt es niemand. Das kann höchstens bei den 448 von 6.175 Wirken
-(7 %) geschehen, die ein Modul listet, ohne sie zu verwenden; ihre häufigsten sind zu Recht ohne Anzeige. Das Weichen vor Splatoon entfernt nur Doppelungen; die Sperrliste als gemeinsame Liste respektiert, was er
+(7 %) geschehen, die ein Modul listet, ohne sie zu verwenden; ihre häufigsten sind zu Recht ohne Anzeige. Das Weichen
+vor Splatoon entfernt nur Doppelungen; die Sperrliste als gemeinsame Liste respektiert, was er
 nicht sehen will.
 
 **Falsifikation:**
@@ -1341,7 +1361,8 @@ Dragon's Voice" (#3344, `SimpleAOEs` 30) und zwei Blicke in einer FATE (#47148, 
 *Verworfen, ein Merkmal aus den Spieldaten bei der Aufnahme (`CastType`, `EffectRange`, Omen):* An diesen 63 Ids
 trennt es falsch herum. 18 haben ein Omen. 15 davon sind nach ihrem Modul Gruppentreffer: Abfall-Kreise, Rückstöße
 über die Fläche, Türme. Die drei ohne Modul tragen dieselben Omen (27 wie die Abfall-Kreise, 348 wie der Rückstoß
-„Leaping Cleave“); dass auch sie Gruppentreffer sind, ist daraus geschlossen und nicht belegt. Die kleinen Reichweiten (4 bis 8) sind Stacks und Türme. Ein Filter „Omen" oder „kleine Reichweite" hätte also
+„Leaping Cleave“); dass auch sie Gruppentreffer sind, ist daraus geschlossen und nicht belegt. Die kleinen Reichweiten
+(4 bis 8) sind Stacks und Türme. Ein Filter „Omen" oder „kleine Reichweite" hätte also
 rund 25 richtige Aufnahmen verworfen, mit ihnen die Gruppenminderung vor diesen Treffern. Die drei ausweichbaren Ids
 dagegen hat er nicht erkannt: Kreis 30 ohne Omen, Blicke Kreis 30 und 50 ohne Omen, alle der Art 2 wie die
 Raidwides. Was ein Blick ist, steht in keinem Feld der Aktion; BossModReborn erkennt ihn am Modul.
@@ -1560,7 +1581,10 @@ die Tankbuster-Tabelle und jeden anderen Speicher auf diesem Weg.
 | Halb geschriebene Datei nach einem Absturz | Werte bleiben — geschrieben wird über eine temporäre Datei (Absatz „Geschrieben wird über eine temporäre Datei“) |
 | Messung zwischen letztem Speichern und Entladen | Werte bleiben — der Effekt-Handler wird vor dem letzten Speichern abgehängt, für alle Speicher; ohne das ginge diese eine Messung verloren |
 
-**Das Listenfenster führt das unter „Store:".** Das Laden meldet, ob es eine Datei fand, keine fand oder eine unlesbare beiseitelegte; jedes Speichern liest die Datei zurück und meldet Erfolg nur, wenn dort so viele Einträge stehen wie geschrieben wurden. Die Zahl „Damage potential recorded" darüber ist die Tabelle im Speicher — sie sieht gleich aus, ob die Werte die Platte erreicht haben oder nicht.
+**Das Listenfenster führt das unter „Store:".** Das Laden meldet, ob es eine Datei fand, keine fand oder eine unlesbare
+beiseitelegte; jedes Speichern liest die Datei zurück und meldet Erfolg nur, wenn dort so viele Einträge stehen wie
+geschrieben wurden. Die Zahl „Damage potential recorded" darüber ist die Tabelle im Speicher — sie sieht gleich aus, ob
+die Werte die Platte erreicht haben oder nicht.
 
 **Was eine Datei mit `{}` sagt, und was nicht.** Sie entsteht auf drei Wegen: beim ersten Start ohne Datei (das
 Laden legt die leere Tabelle an) oder in der Sitzung nach einer unlesbaren Datei ohne lesbare Sicherung `.bak` (die
@@ -1593,7 +1617,15 @@ Abfall“). Verworfen sind die beiden einfachen Formen – die erste neue Messun
 gleitendes Maximum über die letzten Messungen –: Eine kleinere erste oder letzte Messung setzte den Wert zu tief, und der
 nächste Treffer käme ohne Schutz an; die zweite braucht dazu eine feste Zahl.
 
-**Kein Speichern verliert, was die Datei hält (A172).** Die alte Datei wächst von selbst nur – sie behält jeden gültigen Messwert, auch einen von der Revision widerlegten –; also ist jeder ihrer Stände eine Untergrenze, und ein Speichern nimmt je Aktion das Höhere aus Speicher und Datei. Damit ist die Fehlerklasse geschlossen, nicht der Einzelfall: Gleich aus welchem Grund der Speicher leer oder unvollständig ist — Laden gescheitert, abgebrochen, ein künftiger Defekt —, die Datei behält ihren Stand. Dazu wird ein Speicher, dessen Laden in dieser Sitzung nicht zu Ende lief, gar nicht geschrieben: Das Entladen schreibt alle Listen, und ein abgebrochener Start hätte sie sonst alle geleert. Ausgenommen ist nur ein Wert, den die Messung selbst nicht ablegt – über der ganzen Maximalgesundheit (A298, Abschnitt „Was gemessen wird, und was nicht"), nicht endlich oder negativ –; die Revisionsdatei hält ihn in Quarantäne (Abschnitt „Stufe 1: Speicher, Übernahme, Sicherung").
+**Kein Speichern verliert, was die Datei hält (A172).** Die alte Datei wächst von selbst nur – sie behält jeden gültigen
+Messwert, auch einen von der Revision widerlegten –; also ist jeder ihrer Stände eine Untergrenze, und ein Speichern
+nimmt je Aktion das Höhere aus Speicher und Datei. Damit ist die Fehlerklasse geschlossen, nicht der Einzelfall: Gleich
+aus welchem Grund der Speicher leer oder unvollständig ist — Laden gescheitert, abgebrochen, ein künftiger Defekt —, die
+Datei behält ihren Stand. Dazu wird ein Speicher, dessen Laden in dieser Sitzung nicht zu Ende lief, gar nicht
+geschrieben: Das Entladen schreibt alle Listen, und ein abgebrochener Start hätte sie sonst alle geleert. Ausgenommen
+ist nur ein Wert, den die Messung selbst nicht ablegt – über der ganzen Maximalgesundheit (A298, Abschnitt „Was gemessen
+wird, und was nicht"), nicht endlich oder negativ –; die Revisionsdatei hält ihn in Quarantäne (Abschnitt „Stufe 1:
+Speicher, Übernahme, Sicherung").
 
 **Der schwerste Weg war keiner der erhobenen, sondern das Ausbleiben des Ladens** (A121). Der Speicher
 stand nur in `OtherConfiguration.Init()`, und die ruft niemand; gerufen wird `InitAsync`. Die Tabelle
@@ -1622,7 +1654,9 @@ Tankbuster tödlich ist. Eine öffentliche Quelle dafür gibt es nicht (A258).
 **Gebaut (A259, A454):** `OtherConfiguration.TankbusterPotential`, je Aktion zwei Werte als Anteil an den maximalen LP
 des Getroffenen: der ungeminderte Schaden ohne Verwundbarkeit und der unter Verwundbarkeit – jeweils, was ein Tank aus
 einem Cast zusammen nimmt, alle seine Treffer summiert –, dazu die Dauer dieser Serie vom ersten bis zum letzten Treffer
-in Sekunden (`TankbusterReading.Span`). Innerhalb einer Spielversion steigen alle drei nur; senken kann sie nur die Revision (Abschnitt „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“). Messung in `TankbusterTable`, Ablage über denselben
+in Sekunden (`TankbusterReading.Span`). Innerhalb einer Spielversion steigen alle drei nur; senken kann sie nur die
+Revision (Abschnitt „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“). Messung in `TankbusterTable`,
+Ablage über denselben
 gesicherten Weg wie die Flächentabelle.
 
 ### Was gemessen wird
@@ -1901,7 +1935,8 @@ rechnen für Tanks (A312). Form (`TankbusterReading`), Revision über Spielversi
   nächsten Raidwide, nimmt er dort mehr.
 - *Wer sie liest:* `DataCenter.AimedHitLeaves` für ein Mitglied, das kein Tank ist und auf das ein Gegner einen
   gemessenen Zauber wirkt: vorhergesagter Anteil = gelernter Wert (unter Verwundbarkeit, wenn er eine trägt und sie
-  gemessen ist; als solche zählt wie bei der Messung auch die Resistenzsenkung, die ein Tankbuster des Gebiets hinterließ) mal der jetzt stehenden Minderung, geteilt durch die Vergrößerung der Maximal-LP; was bleibt =
+  gemessen ist; als solche zählt wie bei der Messung auch die Resistenzsenkung, die ein Tankbuster des Gebiets
+  hinterließ) mal der jetzt stehenden Minderung, geteilt durch die Vergrößerung der Maximal-LP; was bleibt =
   vorhergesagte effektive LP minus Anteil. Mindern lohnt nach demselben Urteil wie die Hilfe für einen gemessenen
   Tankbuster (`TankbusterHelp.MeasuredHitCallsForNoHelp`): ab dem Anteil eines großen Schildes
   (`LargestStatedBarrierShare`), oder wenn er unter der Einzelheilungslinie (`HealthSingleSpell`) bliebe. Ein Wert, den
@@ -2015,7 +2050,9 @@ solche Messung setzt den Eintrag, auch eine, die den Wert nicht hebt (A446). Son
 unter 10 % fremder Minderung als 22,5 %, unter der Größe einer großen Barriere, und die Größenregel könnte die Minderung
 auslassen. Eine Minderung anderer Spieler, die beim Einschlag steht, macht den erwarteten Treffer kleiner, und die
 Größenregel spart dann die eigene, solange der Rest niemanden unter die Heilschwelle drückt und unter einem großen
-Schild bleibt; eine eigene, eben gelegte Minderung ebenso. Das ist die Frage der Einstellung „Skip mitigation for small area casts“ („a measured area cast that leaves everybody above the healing line raises no party mitigation“), am Treffer, wie er landet.
+Schild bleibt; eine eigene, eben gelegte Minderung ebenso. Das ist die Frage der Einstellung „Skip mitigation for small
+area casts“ („a measured area cast that leaves everybody above the healing line raises no party mitigation“), am
+Treffer, wie er landet.
 
 **Eine unterschätzte Aktion wird nicht gemindert, und in einem Savage-Kampf ist das ein Wipe.** Der ernsteste Einwand,
 und für synchronisierte Messungen trägt er kaum: Die bezifferte Minderung ist herausgerechnet (Absatz
@@ -2095,7 +2132,9 @@ fällt nach dem Bauen sonst nicht mehr auf.
 
 **Er schließt die Lücke vor dem ersten Treffer, wo der Treffer angekündigt und gemessen ist.** Ein angekündigter Cast
 mit bekanntem Anteil **ist** die Vorausschau auf den ersten Treffer; eine Hochrechnung aus Statussätzen – eine gepflegte
-Tabelle mit genau der Alterung, die dieses Projekt sonst vermeidet – braucht es dafür nicht (Konzept 08, „Antwort“, führt sie als nicht nötig, A340). Ein unangekündigter Trash-Auftakt bleibt blind (Konzept 08, „Was ein Baustein mehrfach trägt“, Frage
+Tabelle mit genau der Alterung, die dieses Projekt sonst vermeidet – braucht es dafür nicht (Konzept 08, „Antwort“,
+führt sie als nicht nötig, A340). Ein unangekündigter Trash-Auftakt bleibt blind (Konzept 08, „Was ein Baustein mehrfach
+trägt“, Frage
 „Wie steht es vor dem ersten Treffer eines Pulls?“). Für Tankbuster trägt dasselbe die Tankbuster-Tabelle (Abschnitt
 „Die Tankbuster-Tabelle“).
 
@@ -2139,7 +2178,21 @@ geringste Bündel wählt, das den gemessenen Treffer übersteht (Konzept 09,
 ## Gelernte Tabellen über Spielversionen: Revision, Absicherung, Anzeige
 
 **Seine Aufträge vom 28.10.2026.** Revision:
-„sobald ein neuer patch von ffxiv rauskommt, könnte sich der wert der listen aber ändern, weil sich mechaniken im spiel ändern. […] nach patch werden die bestehenden listen als gegeben angesehen, aber noch nicht als verifiziert. also solange anwendung der bisherigen erkenntnisse, bis durch neue erkenntnisse (also eine neue revision der liste) diese bestätigt werden oder eben falsifiziert werden und in der neuen liste als ungültig markiert bzw. in der alten gelöscht werden. das neue revisionssystem muss sicher aufgebaut sein, dass nicht irrtümlich erkenntnisse gelöscht werden, bzw. alte daten dauerhaft unwidersprochen und ungeprüft nach einem versionssprung des spiels beibehalten werden." Anzeige: „prüfen, ob es sinnvoll ist, die durch den fork selbst erstellten lernlisten […] auch in den settings anzeigbar und editierbar zu machen mit den dazugehörigen werten wie name, gegner, schaden, effekt etc." Seine Anforderung vom 29.10.2026 (A443): Das Überleben zählt, die Revision ist abgesichert und gehärtet (failsafe, hardening). Seine Prüffälle vom selben Tag: „ein vorher harmloser schlag wird zum tödlichen onehit umgebaut, der nur mit invul gegegnet werden kann. erkenntnis erst nach tod, bzw. einschlag" und „ein tödlicher onehit, der bislang invul benötigt hat, ist nun ein harmloser 10% aoe. auch erst bekannt nach einschlag. da ändert sich sogar die art und ein grppenschild ist fast nicht nötig"; dazu sein Hinweis: „manchmal ist etwas nach einschlag klar erkennbar." Entschieden: asymmetrisch (seine Entscheidung vom 29.10.2026, „asymmetrisch, wie empfohlen", Abschnitt „Seine Entscheidung: asymmetrisch"); die drei Defekte aus seinen Prüffällen sind sein Auftrag vom selben Tag (Regel 12, Punkt 0).
+„sobald ein neuer patch von ffxiv rauskommt, könnte sich der wert der listen aber ändern, weil sich mechaniken im spiel
+ändern. […] nach patch werden die bestehenden listen als gegeben angesehen, aber noch nicht als verifiziert. also
+solange anwendung der bisherigen erkenntnisse, bis durch neue erkenntnisse (also eine neue revision der liste) diese
+bestätigt werden oder eben falsifiziert werden und in der neuen liste als ungültig markiert bzw. in der alten gelöscht
+werden. das neue revisionssystem muss sicher aufgebaut sein, dass nicht irrtümlich erkenntnisse gelöscht werden, bzw.
+alte daten dauerhaft unwidersprochen und ungeprüft nach einem versionssprung des spiels beibehalten werden." Anzeige:
+„prüfen, ob es sinnvoll ist, die durch den fork selbst erstellten lernlisten […] auch in den settings anzeigbar und
+editierbar zu machen mit den dazugehörigen werten wie name, gegner, schaden, effekt etc." Seine Anforderung vom
+29.10.2026 (A443): Das Überleben zählt, die Revision ist abgesichert und gehärtet (failsafe, hardening). Seine Prüffälle
+vom selben Tag: „ein vorher harmloser schlag wird zum tödlichen onehit umgebaut, der nur mit invul gegegnet werden kann.
+erkenntnis erst nach tod, bzw. einschlag" und „ein tödlicher onehit, der bislang invul benötigt hat, ist nun ein
+harmloser 10% aoe. auch erst bekannt nach einschlag. da ändert sich sogar die art und ein grppenschild ist fast nicht
+nötig"; dazu sein Hinweis: „manchmal ist etwas nach einschlag klar erkennbar." Entschieden: asymmetrisch (seine
+Entscheidung vom 29.10.2026, „asymmetrisch, wie empfohlen", Abschnitt „Seine Entscheidung: asymmetrisch"); die drei
+Defekte aus seinen Prüffällen sind sein Auftrag vom selben Tag (Regel 12, Punkt 0).
 
 **Berührte Entscheidung:** seine Vorgabe A173 – Löschen der Datei von Hand,
 „dazu brauch ich keinen ingame-button. unnötige funktionen erzeugen auch unnötige fehlerursachen" (Abschnitt
@@ -2165,7 +2218,10 @@ Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit – gewichtet die b
 
 Daraus der tragende Grundsatz: **Ein Wert, den die laufende Spielversion und das laufende Messverfahren nicht bestätigt
 haben, darf Schutz auslösen, aber keinen einsparen.** Einsparend gelesen gilt er als unbewertet, und unbewertet heißt
-für Fläche und Tankbuster: schützen; ein gezielter Treffer auf einen Nicht-Tank, dessen Wert übernommen ist, zählt als lohnend (nur nie gemessen öffnet er nichts), je Hotfix und Aktion eine Abwehr mehr („unbewertet heißt mindern"; „Spend only the mitigation a measured tankbuster needs" gilt laut Text nur „against a measured tankbuster“; die Hilfe für den anderen Tank geht). Schützend gelesen gilt er
+für Fläche und Tankbuster: schützen; ein gezielter Treffer auf einen Nicht-Tank, dessen Wert übernommen ist, zählt als
+lohnend (nur nie gemessen öffnet er nichts), je Hotfix und Aktion eine Abwehr mehr („unbewertet heißt mindern"; „Spend
+only the mitigation a measured tankbuster needs" gilt laut Text nur „against a measured tankbuster“; die Hilfe für den
+anderen Tank geht). Schützend gelesen gilt er
 weiter – das ist „solange anwendung der bisherigen erkenntnisse" in der Richtung, in der ein Irrtum nur Schaden kostet.
 In der einsparenden Richtung weicht der Grundsatz vom Wortlaut seines Auftrags ab; so hat er es entschieden (Abschnitt
 „Seine Entscheidung: asymmetrisch"). Alles Übrige ist aus seinen Regeln entschieden und im Abschnitt „Die Regeln“
@@ -2179,7 +2235,7 @@ begründet.
 | R2 | „alte daten [nicht] dauerhaft unwidersprochen und ungeprüft nach einem versionssprung" (28.10.2026) | Nach einem Versionssprung spart kein Eintrag Schutz, bis die laufende Version ihn sauber gemessen hat; ein abgeschwächter fester Treffer wird widerlegt | Regeln 4, 5, 5b und der gleichbleibende Abfall; „Stufe 2: Regel 4 für Fläche und Tankbuster“, „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“ | `check_learned_readers.py`; Spurzeilen „not confirmed in this game version" und je Widerlegung | `learned_revision_model.py`, `learned_oldfile_model.py`, `DefenseTrace.log` |
 | R3 | Das Überleben zählt; die Revision abgesichert und gehärtet (29.10.2026, A443) | Jeder Fehler endet im schützenden Zustand | Regel 7 | Tabelle in Regel 7 | `learned_store_model.py` mit eingebauten Fehlern |
 | R4 | seine Prüffälle (29.10.2026) | Ein härter gewordener Treffer ist ab dem zweiten Cast geschützt, soweit eine Abwehr ihn übersteht und bereit ist; ein fester, abgeschwächter nach einer, zwei oder drei sauberen Landungen widerlegt, je nachdem, was die alte Schicht weiß | „Seine Prüffälle: was vor dem Einschlag erkennbar ist und was danach“ | Beispiele 1 und 2 | `learned_revision_model.py`, zweiter Teil |
-| R5 | Anzeige und Bearbeitung prüfen (28.10.2026) | Er sieht je Speicher Wert und Zustand; bearbeiten kann er nichts | Regel 10; „Stufe 5: Anzeige (Regel 10)“ | Reiter im Listenfenster, je Aktion mit Wirkendem und Gebiet | Ansicht im Spiel |
+| R5 | Anzeige und Bearbeitung prüfen (28.10.2026) | Er sieht je Speicher den Wert und, wo der Speicher einen Zustand führt, auch diesen; bearbeiten kann er nichts | Regel 10; „Stufe 5: Anzeige (Regel 10)“ | Reiter im Listenfenster, je Aktion mit Wirkendem und Gebiet | Ansicht im Spiel |
 | R6 | „wo Schlaf nicht wirkt, soll er nicht immer wieder versucht werden" (Konzept 08, „Gespeichertes Wissen“) | Je Sperre und Spielversion höchstens ein Schlafversuch, nur auf einem GCD, den keine Heilung braucht | „Stufe 4: Sperren nach Regel 6“, 4b | Spurzeile je Versuch, Kopfzeile je Sperrart | `revision_harness/run.sh` (`LearnedLocks.cs` gegen ein Orakel), `DefenseTrace.log` |
 
 | Annahme | Wert | Herkunft | Wenn sie nicht stimmt |
@@ -2368,8 +2424,8 @@ widerlegt, wenn die laufende
 - ihre sauberen Messungen mindestens so stark streuen wie die übernommenen, bis auf einen Schadenswurf, und
 - ihr Höchstwert um mehr als einen Schadenswurf unter dem übernommenen liegt.
 
-Der Schadenswurf ist ±5 % auf jeden erlittenen Treffer, vor den Minderungen (Allagan Studies, „How to be a Math Wizard",
-Ausgabe Shadowbringers, Community-Quelle; für Dawntrail nicht eigens belegt). Was die Regel ausschließt: eine Senkung
+Der Schadenswurf ist ±5 % auf jeden erlittenen Treffer, vor den Minderungen (Quelle und was ein anderer Wurf änderte:
+Tabelle der Annahmen oben in diesem Abschnitt). Was die Regel ausschließt: eine Senkung
 nur um den Wurf; eine Senkung durch neue Messungen, die die Varianten der alten noch nicht getroffen haben (ein Stack,
 den einmal nur vier teilten); eine Senkung auf eine einzelne Messung einer streuenden Aktion. Ein Eintrag der alten Datei steht
 als eine Messung ohne Streuung in der übernommenen Schicht (Absatz „Übernahme der alten Datei“), wird aber nicht nach
@@ -2406,9 +2462,14 @@ Maximalgesundheit, solche von Erdbeben mit 16 und mit 37 %.
   Punkte öfter als nie senken); nie senken (gegen „dauerhaft unwidersprochen").
 
 **5b. Senken nach klarem Abfall: sein „manchmal ist etwas nach einschlag klar erkennbar".** Die übernommene Schicht ist
-auch widerlegt, wenn ihre sauberen Messungen – mindestens zwei – nicht mehr als einen Schadenswurf auseinanderliegen und jede saubere Messung der laufenden Revision, also auch ihre höchste, um mehr als einen Wurf unter der niedrigsten von ihnen liegt. Liegt eine neue Messung nahe am alten Wert, ist der Treffer nicht erkennbar geändert, und eine spätere tiefere senkt nicht. Ein fester
+auch widerlegt, wenn ihre sauberen Messungen – mindestens zwei – nicht mehr als einen Schadenswurf auseinanderliegen und
+jede saubere Messung der laufenden Revision, also auch ihre höchste, um mehr als einen Wurf unter der niedrigsten von
+ihnen liegt. Liegt eine neue Messung nahe am alten Wert, ist der Treffer nicht erkennbar geändert, und eine spätere
+tiefere senkt nicht. Ein fester
 Treffer, der um mehr fällt, als der Wurf erklärt, ist geändert; mehr Messungen sagen darüber nichts Neues. Bei einer
-einzigen alten Messung ist nicht erkennbar, ob die Aktion streut: Dann braucht es zwei neue, die nicht mehr als einen Wurf auseinanderliegen und um mehr als einen Wurf unter ihr liegen. Hat die alte Schicht keine saubere Messung, liegen die zwei neuen ebenso weit unter ihrem Wert.
+einzigen alten Messung ist nicht erkennbar, ob die Aktion streut: Dann braucht es zwei neue, die nicht mehr als einen
+Wurf auseinanderliegen und um mehr als einen Wurf unter ihr liegen. Hat die alte Schicht keine saubere Messung, liegen
+die zwei neuen ebenso weit unter ihrem Wert.
 
 Gerechnet für einen Versionssprung (`learned_revision_model.py`, 20 000 Läufe je Fall, Schwelle 25 %, 12 Casts nach dem Wechsel; Annahmen dort
 benannt): falsch ausgelassener Schutz je Cast
@@ -3078,7 +3139,9 @@ das Protokoll die Quelle.
 „asymmetrisch“ regelt nur die einsparende Richtung; schützend gilt ein übernommener Wert „wie bisher“, also bis zu
 seiner Widerlegung. Ohne Stufe 6 stiegen die nur schützend gelesenen Speicher der Klasse unten nur und fielen nie.
 
-**Klasse** (alle gelernten Speicher in `OtherConfiguration.Files`, ob als `LearnedFile` mit Zusammenführung oder als `LocalFile` ohne; nicht dazu gehört `RotationSolverRecord`, das nichts aus dem Kampf lernt): Fläche, Tankbuster, Zieltreffer mit Revision (Stufen 1 bis 3) und der Gesamtschaden einer Serie an ihm
+**Klasse** (alle gelernten Speicher in `OtherConfiguration.Files`, ob als `LearnedFile` mit Zusammenführung oder als
+`LocalFile` ohne; nicht dazu gehört `RotationSolverRecord`, das nichts aus dem Kampf lernt): Fläche, Tankbuster,
+Zieltreffer mit Revision (Stufen 1 bis 3) und der Gesamtschaden einer Serie an ihm
 (`HitSeriesShareOnPlayer`), den die Rückhaltung der großen Gruppenheilungen nur einsparend und nur bestätigt liest wie die
 Größenregel den Flächenanteil (Konzept 08, *Die Menge der Serie*); DoT mit eigener
 Schicht je Version (Konzept 08, „Aufbau von H1 mit Lernen“, Punkt *Spielversion*); die Sperren mit Spielversion je
@@ -3268,7 +3331,8 @@ Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellu
   - *Schädliche Casts:* Beobachtung ist eine Landung der gelernten Aktion, die ein Mitglied, eines deiner Objekte oder
     einen Gegner erreichte. Zielte ihr Wirkbalken auf einen Spieler, zählt sie für einen Status auf Mitgliedern nur, wenn
     dieses Ziel ein Mitglied war und selbst Schaden nahm, wie bei 4c: Ein Wirken kann den Status allein seinem Ziel legen,
-    und in Kreszentia oder der offenen Welt ist das Ziel oft jemand außerhalb der Gruppe, neben dem er nur Schaden nimmt. Mit: Sie legte einem Mitglied einen schädlichen Status oder stärkte oder heilte einen Gegner
+    und in Kreszentia oder der offenen Welt ist das Ziel oft jemand außerhalb der Gruppe, neben dem er nur Schaden
+    nimmt. Mit: Sie legte einem Mitglied einen schädlichen Status oder stärkte oder heilte einen Gegner
     (die gelernten Merkmale). Ohne: Sie erreichte jeden Ort, an dem sich ein gelerntes Merkmal zeigt, und tat nichts
     davon – für einen schädlichen Status ein Mitglied oder eines deiner Objekte, für Stärken oder Heilen des Wirkenden
     irgendein Ziel, weil ein Status auf ihm mit dem Eintrag jedes Ziels kommt; für Stärken oder Heilen eines anderen
@@ -3376,13 +3440,16 @@ tödlich, und dort, wo eine Minderung ihn abgefangen hätte.
 1. *„Sein Auftrag sagt es anders."* Hält – der Wortlaut sagt es anders; seine Entscheidung „asymmetrisch“ legt es fest.
    Der Zweck des Wortlauts, gelernte Werte über einen Patch hinweg nicht zu verlieren, bleibt gewahrt: Gelöscht wird
    nichts, schützend gilt alles weiter, und einsparend gilt der Wert nach einer sauberen Messung wieder.
-2. *„Mitigationspläne verteilen die starken Mittel auf die schweren Treffer zuerst: ‚Do not start at the top of the fight and spend chronologically; you will run out of good tools before the hard part.' (Guild Order, ‚writing a mit plan')."*
+2. *„Mitigationspläne verteilen die starken Mittel auf die schweren Treffer zuerst: ‚Do not start at the top of the
+   fight and spend chronologically; you will run out of good tools before the hard part.' (Guild Order, ‚writing a mit
+   plan')."*
    Trifft den Preis: Eine Abklingzeit auf einem kleinen Treffer kann einem großen danach fehlen. Bleibt begrenzt: nur
    beim ersten Auftreten je Version, nur für Treffer, die die Größenregel klein nennt; die Streckung (Konzept 08,
    „Die Stufen“, Zeile „Streckungsbaustein“: Nach einer Auslöseraktion ruht die übrige eigene Abwehr, bis ihre Wirkung
    laut Wirktext ausläuft) und die Reprisal-Rückhaltung für einen angekündigten Raidwide gelten weiter.
 3. *„Unbewertet heißt beim Tank die alte Abwehr – die kann Unverwundbarkeit oder Living Dead ziehen."* Widerlegt am
-   Optionstext: Die Unverwundbarkeit gegen einen gemessenen Tankbuster gibt einer ungemessenen Aktion nichts („An unmeasured cast or a first-seen marker gets nothing“); die alte Abwehr nimmt Minderungen.
+   Optionstext: Die Unverwundbarkeit gegen einen gemessenen Tankbuster gibt einer ungemessenen Aktion nichts („An
+   unmeasured cast or a first-seen marker gets nothing“); die alte Abwehr nimmt Minderungen.
 
 ### Verworfen
 
@@ -3463,7 +3530,8 @@ Aussage für Aussage, statisch (Selbstprüfung, kein unabhängiges Audit):
   über `SleepInterruptWatch`, DoT über `DotOnParty.Learned`, Serie über `HitSeries`, Pyretisch über `ActionPenaltyWatch`.
 - „Unbewertet schützt" je einsparendem Leser: Größenregel (`AreaCastIsWorthMitigating`: ohne Wert `true`),
   BossModReborn-Raidwide (`BmrRaidwideIsSmallListedCast`: ohne Wert nicht gehalten), angekündigter Treffer klein (ohne
-  Wert `false`), Tankbuster-Plan (Text von „Spend only …“: „against a measured tankbuster“; die Unverwundbarkeit ebenso: „An unmeasured cast or a first-seen marker gets nothing“), Hilfe für den anderen Tank
+  Wert `false`), Tankbuster-Plan (Text von „Spend only …“: „against a measured tankbuster“; die Unverwundbarkeit ebenso:
+  „An unmeasured cast or a first-seen marker gets nothing“), Hilfe für den anderen Tank
   (`MeasuredHitCallsForNoHelp` nur über `AimedTankbusterLeaves` mit Messwert).
 - Beispiel 1: `TankbusterTable.Record` prüft weder die ganze Gesundheit noch, ob der Getroffene lebt; der Wert steigt
   nur (`raised`). `TankbusterForecast` nimmt einen Cast, der gelistet oder gelernt ist (`IsLearned`), auch einen, der

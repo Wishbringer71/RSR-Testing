@@ -933,7 +933,7 @@ Keeps the time of the last damage or heal over time tick per object, from which 
 
 ## DowntimeHold
 
-Concept 03, "K1, erster Schritt – Grundlagen" (A914, A1466, A1468): whether an own damage buff waits for the end of a downtime BossModReborn announces inside its window. Both choices are played to the fall of the target, in real time: the downtime takes no HP, the recasts run on. What counts is the damage the windows meet the target with - the burst goes with the buff - and how long the raid buffs of the others lie over them. The same forecast answers for a player out of reach (A1470): a downtime of the player alone. Game thread. (1× bestätigt)
+Concept 03, "K1 – Pausen: Grundlagen" (A914, A1466, A1468): whether an own damage buff waits for the end of a downtime BossModReborn announces inside its window. Both choices are played to the fall of the target, in real time: the downtime takes no HP, the recasts run on. What counts is the damage the windows meet the target with - the burst goes with the buff - and how long the raid buffs of the others lie over them. The same forecast answers for a player out of reach (A1470): a downtime of the player alone. Game thread. (beschrieben)
 
 [DowntimeHold.cs](../../RotationSolver/Engine/Helpers/DowntimeHold.cs)
 
@@ -1243,7 +1243,7 @@ Observes when the group's raid buffs come, from other members' actions: one that
 |---|---|---|
 | ActiveOn(IBattleChara?, IBattleChara?) | Concept 03, K6 (A1078): whether a raid buff another member was seen to set in this fight lies now on player, or - for one that raises the damage an enemy takes - on target. | 1× bestätigt |
 | AnySeen | Concept 12 (A974): whether another member has set a raid buff in this fight - the two-minute grid a buff of one's own can fall on. Without one there is no grid, and a buff fired on cooldown falls beside every burst phase. | 1× bestätigt |
-| CollectBuffs(List\<DowntimeHold.RaidBuff\>, float, float) | Every raid buff seen in this fight, for the forecast around a downtime that ends in downtimeEnd s (concept 03, "K1, erster Schritt – Grundlagen", A1466). | 1× bestätigt |
+| CollectBuffs(List\<DowntimeHold.RaidBuff\>, float, float) | Every raid buff seen in this fight, for the forecast around a downtime that ends in downtimeEnd s (concept 03, "K1 – Pausen: Grundlagen", A1466). | beschrieben |
 | FindRaidStatus | Reads one effect entry of a target and keeps, in \_found, the first status it applies that raises the damage dealt when the target is a party member, or the damage taken when it is an enemy. | beschrieben |
 | IsMember(ulong) | True when the object id belongs to a party member. | beschrieben |
 | LaysRaidBuff(ActionEffectSet, ulong, out uint, out int, out bool) | A raid buff in the effect: laid on an enemy, or on more members than the caster and one other - Standard Finish reaches the dancer and the partner, a card one member. | **verlässlich** |
@@ -1865,7 +1865,7 @@ The player's own speed, determined instead of assumed (concept 03, "Die eigene G
 
 ## OwnWindows
 
-The own damage buffs that open a window ( ActionBasicInfo.IsOwnDamageWindow) of the running rotation, for the questions about the time beyond the next GCD: does one run, does one still come before the target falls (concept 03, "K1, erster Schritt – Grundlagen" and "K2 – Kampfende: Grundlagen", A1466, A1467). Game thread. (1× bestätigt)
+The own damage buffs that open a window ( ActionBasicInfo.IsOwnDamageWindow) of the running rotation, for the questions about the time beyond the next GCD: does one run, does one still come before the target falls (concept 03, "K1 – Pausen: Grundlagen" and "K2 – Kampfende: Grundlagen", A1466, A1467). Game thread. (beschrieben)
 
 [OwnWindows.cs](../../RotationSolver/Engine/Helpers/OwnWindows.cs)
 

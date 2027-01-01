@@ -42,7 +42,7 @@ internal static partial class ActionTooltip
 
 	/// <summary>
 	/// Whether <paramref name="actionId"/> says itself that it raises the player's damage: No Mercy, Fight or Flight, Devilment, Starry
-	/// Muse, Trick Attack and Kunai's Bane carry no status whose text says it (concept 03, "K1, erster Schritt – Grundlagen", A1474).
+	/// Muse, Trick Attack and Kunai's Bane carry no status whose text says it (concept 03, "K1 – Pausen: Grundlagen", A1474).
 	/// </summary>
 	public static bool RaisesDamage(uint actionId)
 	{

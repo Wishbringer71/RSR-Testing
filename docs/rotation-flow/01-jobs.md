@@ -305,7 +305,9 @@ member needs to use Krasis“ steht und die Heilung ihm gilt.
   der Schwelle oder ohne Addersgall.
 
 **Toxikon, wo es mehr bringt als der Füllzauber (A1302).** Jede ganz aufgezehrte Eukrasian Diagnosis, auf wem auch immer, gibt einen
-Addersting, die Barriere der Eukrasian Prognosis nur auf dem Weisen selbst; höchstens drei, und drei stehen zu Beginn des Inhalts bereit (Job-Guide, 31.12.2026; The Balance, Sage Basic Guide); Toxikon ist sofort und kostet kein MP. Die Rotation gab es nur im Laufen aus. Im Rudel fällt
+Addersting, die Barriere der Eukrasian Prognosis nur auf dem Weisen selbst; höchstens drei, und drei stehen zu Beginn
+des Inhalts bereit (Job-Guide, 31.12.2026; The Balance, Sage Basic Guide); Toxikon ist sofort und kostet kein MP. Die
+Rotation gab es nur im Laufen aus. Im Rudel fällt
 dort aber Dyskrasia, das selbst sofort ist: Die Stiche blieben voll liegen, und mit der Barriere, die RSR im Pull auf dem
 Tank hält, verfiel jeder weitere.
 - *Zahlen* (Wirktexte, xivapi 24304, 24316, 24297, 24315, 24312, 23.12.2026): Toxikon II 380 am ersten Ziel, 190 an jedem
@@ -313,7 +315,8 @@ Tank hält, verfiel jeder weitere.
   acht 1710 gegen 1360. Auf Stufe 72 bis 81 (300/150 gegen 160) führt Toxikon bis vierzehn Ziele, auf 66 bis 71 (240/120 gegen 160) nur bei zwei; bei drei steht es gleich.
 - *Was gilt* (`SGE_Reborn.ToxikonOver`): Anstelle von Dyskrasia oder Dosis geht Toxikon, sobald es auf die Ziele, die es
   trifft, mehr Potenz bringt. Bei Gleichstand – ein Ziel, ab Stufe 82 – nur mit drei Stichen, solange eine eigene
-  Barriere steht, deren Verzehr einen Stich gibt (Eukrasian Diagnosis auf einem Mitglied, Eukrasian Prognosis auf dem Weisen): Er gäbe sonst keinen Stich mehr. Die DoTs gehen vor. Ein Einzelziel-Zauber führt in RSR
+  Barriere steht, deren Verzehr einen Stich gibt (Eukrasian Diagnosis auf einem Mitglied, Eukrasian Prognosis auf dem
+  Weisen): Er gäbe sonst keinen Stich mehr. Die DoTs gehen vor. Ein Einzelziel-Zauber führt in RSR
   keine Liste der Getroffenen (`TargetResult.AffectedTargets` ist leer); Dosis zählt deshalb als ein Ziel.
 - *Rücklage für das Laufen:* keine im Rudel. Ein im Laufen gesparter Stich bringt am Boss 380 statt nichts oder 210 mehr
   als Dyskrasia II, im Rudel 230 bis 350 mehr und sofort; und das Rudel füllt nach. Am einzelnen Ziel bleiben zwei Stiche
@@ -420,7 +423,8 @@ Abklingzeit (30 s) angekündigt, vorhergesagt oder nach einer gelernten Serie zu
 Treffer in diesen 30 s trifft ohne Kerachole; Holos, Panhaima und die Barrieren bleiben. The Balance (Sage, Skills Overview): „this should be your go-to ability for incoming AoE damage“.
 *Gemessen* (29 Mitschnitte): Der Leistenwert des Weißmagiers, dessen Lilien gleich gebaut sind, zeigt nach dem Einsatz der dritten Lilie in 183 von 183 Fällen eine Uhr bei 0, auch
 nach 236 s Wartezeit; beim Weisen kam in 3083 Einsatzfolgen nach voller Leiste keine früher, als es mit stehender Uhr geht. *Preis:* Im Notfall stehen für höchstens 20 s
-zwei Stapel statt drei; Rhizomata gibt bei höchstens einem Stapel einen dazu. The Balance (Sage Basic Guide, 29.09.2026) rät zu freizügigem Einsatz ohne zwingenden Bedarf. *Verworfen:* erst ausgeben, wenn der nächste innerhalb eines
+zwei Stapel statt drei; Rhizomata gibt bei höchstens einem Stapel einen dazu. The Balance (Sage Basic Guide, 29.09.2026)
+rät zu freizügigem Einsatz ohne zwingenden Bedarf. *Verworfen:* erst ausgeben, wenn der nächste innerhalb eines
 GCD kommt – die Bedingung tritt bei stehender Uhr nie ein, und der Weise ließ seine Stapel liegen; schon bei zwei Stapeln kurz vor dem dritten – gleicher Ertrag, aber für einen
 Moment nur ein Stapel. Die Lilien des Weißmagiers haben ihren eigenen Überlaufschutz (`LilyAfterGCD`); die übrigen
 Heiler haben keine selbst nachwachsenden Stapel.
@@ -698,7 +702,18 @@ zu Sonic Break sind aus den Wirktexten nicht hergeleitet; sie stehen als Zahlen 
 **Der Hinweis.** Ein Bekannter, von ihm weitergegeben (31.10.2026): Unter RSR (Upstream) erzeuge die Revolverklinge bei
 Flächen und bei einzelnen Gegnern weniger Feindseligkeit als die anderen Tanks. Sein Zusatz, ebenfalls ein Hinweis
 (31.10.2026):
-„gerade bei wall to wall pulls, wenn die gunblade in die gegnergruppe rennt, dauert es gefühlt länger, dass sie bei allen gegnern aggro hat, als bei den anderen tankklassen. und beim weiterziehen zur nächsten gegnergruppe scheint sie schneller wieder die aggro zu verlieren, wenn die damagedealer beim laufen schaden auf die gegner machen." Der Teil „bei einzelnen Gegnern“ des Bekannten ist weder erklärt noch behoben: Am einzelnen Gegner folgt die Feindseligkeit dem Schaden und der Haltung, und Royal Guard trägt denselben Wirktext wie die Haltungen der drei anderen Tanks („Significantly increases enmity generation“, Job-Guide). RSR hält Royal Guard wie die Haltungen der anderen Tanks, auch nach dem eigenen Tod und nach einer Stufensynchronisation; aus bleibt sie nur, solange ein anderer lebender Tank der Gruppe eine Haltung trägt, was es in einem Dungeon mit einem Tank nicht gibt (Konzept 09, „Tankwechsel nach einem Tankbuster: Geteiltes Leid auf den anderen Tank“, „Wechselwirkungen und Lagen“; am Code bestimmt 19.12.2026). Die Haltung erklärt den Teil also nicht. Gemessen ist er auch nicht: Von 53 Gegnern, die sich in 27 Mitschnitten vom Tank abwandten, kämpfte keiner allein (Konzept 02, „Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den Einzelzielketten“). Der Teil bleibt ein unbestätigter Hinweis, aus dem keine Regel folgt.
+„gerade bei wall to wall pulls, wenn die gunblade in die gegnergruppe rennt, dauert es gefühlt länger, dass sie bei
+allen gegnern aggro hat, als bei den anderen tankklassen. und beim weiterziehen zur nächsten gegnergruppe scheint sie
+schneller wieder die aggro zu verlieren, wenn die damagedealer beim laufen schaden auf die gegner machen." Der Teil „bei
+einzelnen Gegnern“ des Bekannten ist weder erklärt noch behoben: Am einzelnen Gegner folgt die Feindseligkeit dem
+Schaden und der Haltung, und Royal Guard trägt denselben Wirktext wie die Haltungen der drei anderen Tanks
+(„Significantly increases enmity generation“, Job-Guide). RSR hält Royal Guard wie die Haltungen der anderen Tanks, auch
+nach dem eigenen Tod und nach einer Stufensynchronisation; aus bleibt sie nur, solange ein anderer lebender Tank der
+Gruppe eine Haltung trägt, was es in einem Dungeon mit einem Tank nicht gibt (Konzept 09, „Tankwechsel nach einem
+Tankbuster: Geteiltes Leid auf den anderen Tank“, „Wechselwirkungen und Lagen“; am Code bestimmt 19.12.2026). Die
+Haltung erklärt den Teil also nicht. Gemessen ist er auch nicht: Von 53 Gegnern, die sich in 27 Mitschnitten vom Tank
+abwandten, kämpfte keiner allein (Konzept 02, „Ein Gegner, den der Tank erst einmal getroffen hat, geht vor den
+Einzelzielketten“). Der Teil bleibt ein unbestätigter Hinweis, aus dem keine Regel folgt.
 
 **Ursache am Code.** `GNB_Reborn.GeneralGCD` prüfte Burst Strike, die Gnashing-Fang-Kette (Gnashing Fang, Savage Claw,
 Wicked Talon) und Sonic Break vor Fated Circle und der Flächen-Combo, ohne die Gegner zu zählen. Unter No Mercy – im
@@ -716,7 +731,9 @@ ihrer Rotation, nicht in der Tankschicht.
 **Im Kampf.** Im Wall-to-wall-Pull trifft jede Patrone alle Gegner im Umkreis (Fated Circle und sein Folgeangriff Fated
 Brand), und ohne Gnashing-Fang-Kette bleiben die GCDs auf der Flächen-Combo: Die Gegner, an denen die Damage Dealer
 ziehen, bekommen von der Revolverklinge laufend Feindseligkeit, beim Hineinlaufen wie beim Weiterziehen. Gegen zwei
-Gegner bleibt Gnashing Fang; gegen einen ändert sich nichts. Schaden: nach der Referenz die bessere Wahl; auf Stufe 94 und 95 kostet sie bei drei Gegnern rund 4 %. *Schwäche:* Die Gegner werden über Fated Circles Reichweite um die Revolverklinge gezählt; ein Rudel, das noch
+Gegner bleibt Gnashing Fang; gegen einen ändert sich nichts. Schaden: nach der Referenz die bessere Wahl; auf Stufe 94
+und 95 kostet sie bei drei Gegnern rund 4 %. *Schwäche:* Die Gegner werden über Fated Circles Reichweite um die
+Revolverklinge gezählt; ein Rudel, das noch
 heranläuft, zählt erst, wenn es dort steht – dann beginnt Gnashing Fang womöglich auf dem ersten Gegner und läuft zu
 Ende. Gezählt wird bei jeder Wahl des nächsten GCD über die Zielsuche von Demon Slice (`EnemiesAroundMe`); ist es in der
 Aktionsliste abgeschaltet oder steht „AoE usage“ auf Off, zählt die Rotation keinen Gegner: Burst Strike, Sonic Break
@@ -802,7 +819,10 @@ bei drei Gegnern überschlägig ein kleiner Gewinn, ab fünf ein Verlust. (b) Li
 halten: Lance Charge geht in derselben Prüfung davor, und ein Rudel lebt selten lange genug, um eine gehaltene Ladung noch zu nutzen.
 *Preis:* Endet das Rudel kurz vor dem Boss, fehlt dort eine Ladung bis zu 40 s.
 
-**Life Surge nur auf die großen Finisher** (A933). Ein Nebenfinisher bekommt Life Surge nur, wenn Battle Litany vor dem nächsten GCD endet und Life of the Dragon noch läuft; dann fiele der große Treffer heraus. Ohne Life of the Dragon bleibt die Ladung auch dann (Upstreams Bedingung, beibehalten). Life Surge macht den nächsten Waffenskill kritisch; den größten
+**Life Surge nur auf die großen Finisher** (A933). Ein Nebenfinisher bekommt Life Surge nur, wenn Battle Litany vor dem
+nächsten GCD endet und Life of the Dragon noch läuft; dann fiele der große Treffer heraus. Ohne Life of the Dragon
+bleibt die Ladung auch dann (Upstreams Bedingung, beibehalten). Life Surge macht den nächsten Waffenskill kritisch; den
+größten
 Ertrag bringt er auf den beiden größten, Heavens' Thrust und Drakesbane (je 460 gegen 340 für Lance Barrage, für Chaotic
 Spring und Wheeling Thrust von hinten und für Fang and Claw von der Flanke; Job-Guide, Patch 7.5, gelesen 19.11.2026).
 Upstreams Bedingung (e7d18b6fd) ließ unter Battle Litany und Life of the Dragon jeden Nebenfinisher zu. Im Mitschnitt
@@ -812,10 +832,13 @@ GCDs später (Lance Barrage → Heavens' Thrust, Wheeling Thrust und Fang and Cl
 Thrust → Drakesbane), und zwei Ladungen finden in 20 s Battle Litany drei große Treffer. Im Kampf: 120 Potenz je
 Fehlgriff, mal dem Aufschlag des kritischen Treffers, unter beiden Buffs.
 *Optionen:* (0) Nullvariante: Upstreams Bedingung – unter Battle Litany und Life of the Dragon jeder Nebenfinisher; im
-Mitschnitt gingen beide Ladungen auf Wheeling Thrust und Lance Barrage. (A) Gebaut: die großen Finisher, ein Nebenfinisher nur im letzten GCD von Battle Litany unter Life of the Dragon. (B) Nur die großen Finisher, auch am Ende von Battle Litany: Eine
+Mitschnitt gingen beide Ladungen auf Wheeling Thrust und Lance Barrage. (A) Gebaut: die großen Finisher, ein
+Nebenfinisher nur im letzten GCD von Battle Litany unter Life of the Dragon. (B) Nur die großen Finisher, auch am Ende
+von Battle Litany: Eine
 Ladung, die bis dahin keinen findet, fiele danach ohne den Buff. *Abwägung im Kampf:* (A) stärkt: 120 Potenz mal dem
 kritischen Aufschlag je vermiedenem Fehlgriff, unter beiden Buffs. Schwäche: Im letzten GCD trägt Life Surge nur einen
-Nebenfinisher (340). Unter Stufe 86 steht Chaos Thrust an der Stelle von Chaotic Spring und zählt gleich (A1593). Chance: Die Potenzen stehen im Job-Guide und folgen dem Patch. Bedrohung: [Schätzung: Verliert der
+Nebenfinisher (340). Unter Stufe 86 steht Chaos Thrust an der Stelle von Chaotic Spring und zählt gleich (A1593).
+Chance: Die Potenzen stehen im Job-Guide und folgen dem Patch. Bedrohung: [Schätzung: Verliert der
 Dragoon in Battle Litany GCDs durch Bewegung, finden zwei Ladungen weniger als drei große Treffer; dann trägt die
 Klausel des letzten GCD.] (0) verschenkt 120 je Fehlgriff, (B) den Buff auf der übrigen Ladung. Es überwiegt (A).
 *Falsifikation:* (1) *Kein Defekt:* widerlegt am Mitschnitt vom 15.11.2026. (2) *Option falsch:* Die drei großen Treffer
@@ -837,7 +860,17 @@ Formen-Zustandsautomat statt linearer Combo. Die Heilslots: Konzept 02,
 Thunderclap zum Ziel, nur von außerhalb der Nahkampfreichweite (`PullGapCloser`; Konzept 02,
 „Der Sprung zum Ziel am Ende des Countdowns“, A347).
 
-**Perfect Balance in der Fläche** (allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Was gilt: Mit der Einstellung „Auto Use Perfect Balance (aoe aggressive PB dump …)“ (ab Werk an) setzt der Monk im Rudel Perfect Balance nach jeder Opo-opo-Waffenfertigkeit, ohne auf das Burstfenster zu warten, sobald zwei Gegner in seiner Reichweite (3 Yalm) stehen, damit er in der Mitte des Rudels steht („position yourself in the centre of the mobs“, Upstreams Kommentar). Zwei ist die kleinste Gruppe; darunter gilt das Burstfenster. *Grund:* Ein Rudel fällt, bevor das nächste gerade Fenster kommt, und eine Ladung (40 s) ist am nächsten zurück. *Nicht, wenn ein Boss dabeisteht:* Ein Begleiter in 3 Yalm nähme sonst beide Ladungen, die nach 80 s wieder da sind, aus dem geraden Fenster, und jeder Blitz (900 bis 1500) fiele ohne die 15 % von Riddle of Fire und die 5 % von Brotherhood. *Der Blitz* aus diesem Perfect Balance wartet nur auf Riddle of Fire, wenn das Rudel nach seiner Restzeit (Konzept 03, „Das Ende der Gruppe“) dann noch lebt; sonst geht er sofort und trifft das Rudel, für das er gebaut wurde (900 auf den ersten, 585 auf jeden weiteren). Welche GCDs er darunter nimmt, entscheidet nicht diese Schwelle, sondern je Form der Potenzvergleich:
+**Perfect Balance in der Fläche** (allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Was gilt: Mit der
+Einstellung „Auto Use Perfect Balance (aoe aggressive PB dump …)“ (ab Werk an) setzt der Monk im Rudel Perfect Balance
+nach jeder Opo-opo-Waffenfertigkeit, ohne auf das Burstfenster zu warten, sobald zwei Gegner in seiner Reichweite (3
+Yalm) stehen, damit er in der Mitte des Rudels steht („position yourself in the centre of the mobs“, Upstreams
+Kommentar). Zwei ist die kleinste Gruppe; darunter gilt das Burstfenster. *Grund:* Ein Rudel fällt, bevor das nächste
+gerade Fenster kommt, und eine Ladung (40 s) ist am nächsten zurück. *Nicht, wenn ein Boss dabeisteht:* Ein Begleiter in
+3 Yalm nähme sonst beide Ladungen, die nach 80 s wieder da sind, aus dem geraden Fenster, und jeder Blitz (900 bis 1500)
+fiele ohne die 15 % von Riddle of Fire und die 5 % von Brotherhood. *Der Blitz* aus diesem Perfect Balance wartet nur
+auf Riddle of Fire, wenn das Rudel nach seiner Restzeit (Konzept 03, „Das Ende der Gruppe“) dann noch lebt; sonst geht
+er sofort und trifft das Rudel, für das er gebaut wurde (900 auf den ersten, 585 auf jeden weiteren). Welche GCDs er
+darunter nimmt, entscheidet nicht diese Schwelle, sondern je Form der Potenzvergleich:
 
 **Je Form die Fläche oder die Einzelziel-Aktion, was mehr bringt** (`MNK_Reborn.SinglesBeat`, A1439). Fury verfällt nicht:
 Eine Aktion füllt sie (Dragon Kick, Twin Snakes, Demolish), die andere zehrt sie auf (Leaping Opo, Rising Raptor, Pouncing
@@ -854,7 +887,8 @@ am augenblicklichen Stand der Fury. Ein garantierter kritischer Treffer zählt m
 
 *Stufensynchron* liegen die Einzelziel-Potenzen niedriger, die der Fläche nicht (garlandtools.org, Stufenfassungen der Wirktexte, 31.12.2026); RSR liest die Fassung der gespielten Stufe.
 Auf drei Gegnern geht deshalb: Opo-Opo auf Stufe 26 bis 49 die Fläche (360 gegen 252), auf 50 bis 81 das Einzelziel (360 gegen 386, Arm of the Destroyer ist nicht garantiert
-kritisch), ab 82 die Fläche; Raptor auf 45 bis 83 die Fläche (420 gegen 400), ab 84 das Einzelziel; Coeurl mit Positional bis 91 die Fläche (450 gegen 390, ab 84 430), ab 92 das Einzelziel. The Balance
+kritisch), ab 82 die Fläche; Raptor auf 45 bis 83 die Fläche (420 gegen 400), ab 84 das Einzelziel; Coeurl mit
+Positional bis 91 die Fläche (450 gegen 390, ab 84 430), ab 92 das Einzelziel. The Balance
 (Monk Basic Guide, „Patch Applicable: 7.4“, wörtlich gelesen 24.12.2026) nennt dieselben Schwellen: Shadow of the Destroyer
 ab drei, Four-point Fury und Rockbreaker ab vier.
 - *Im Kampf:* auf genau drei Gegnern 60 Potenz je Raptor-GCD mehr, 20 je Coeurl-GCD mit Positional, auf Stufe 50 bis 81 rund 26 je
@@ -904,7 +938,8 @@ auch wenn er nur für eine Mechanik herausläuft. Das beantwortet eine andere Fr
 letzten Riddle of Fire für das nächste zurück. Sie gehen sofort, wenn keines kommt: unter Stufe 68, abgewählt oder mit ausgeschaltetem
 Burst. *Im Kampf ohne diese Regel:* Auf Stufe 60 bis 67 ging kein Blitz. Der erste lag den ganzen Kampf bereit
 und sperrte mit seinen drei Chakren auch Perfect Balance. *Verworfen:* (a) den Blitz am letzten Boss freigeben, wenn Riddle of Fire erst
-nach dessen Tod zurückkommt: In 300 gerechneten Kämpfen (2 bis 10 Minuten, drei GCD-Längen) lag dort nie einer. (b) Die Voreinstellung auf sofortige Nutzung stellen – ab Stufe 68 kostete das die 15 % von Riddle of Fire.
+nach dessen Tod zurückkommt: In 300 gerechneten Kämpfen (2 bis 10 Minuten, drei GCD-Längen) lag dort nie einer. (b) Die
+Voreinstellung auf sofortige Nutzung stellen – ab Stufe 68 kostete das die 15 % von Riddle of Fire.
 *Preis:* Wer den Burst nur kurz ausschaltet, verliert in dieser Zeit einen aufgehobenen Blitz an die Lage ohne Riddle of Fire.
 
 #### Perfect Balance und das Burstfenster
@@ -942,7 +977,9 @@ Opo-opo-Waffenfertigkeit; sonst liefen seine Ladungen den ganzen Kampf über (A1
   Raptor, Coeurl, Opo-opo. Die Potenz liest RSR aus dem Wirktext der Fertigkeit, die die Form wählt
   (`ActionTooltip.TryHitPotency`): mit Fury der Form die „Fury Potency", sonst die Grundpotenz oder die mit getroffenem
   Positional. Der sichere kritische Treffer von Leaping Opo zählt mit dem kleinsten Kritfaktor (1,4) wie im
-  Flächenvergleich: mit Fury 644 statt 460, die stärkste der drei. *Ohne den Faktor* (156 Kombinationen): +0,034 % im Mittel, +0,015 % bis +0,083 %, in keinem Fall darunter; *mit ihm* +0,036 %; nach der Grundpotenz allein ohne Fury −0,020 %, 78 darunter – die Fury trägt den
+  Flächenvergleich: mit Fury 644 statt 460, die stärkste der drei. *Ohne den Faktor* (156 Kombinationen): +0,034 % im
+  Mittel, +0,015 % bis +0,083 %, in keinem Fall darunter; *mit ihm* +0,036 %; nach der Grundpotenz allein ohne Fury
+  −0,020 %, 78 darunter – die Fury trägt den
   Gewinn. Grund im Kampf: Die stärkste Fertigkeit fällt zuletzt, tiefer in Riddle of Fire und Brotherhood.
 - *Gegenthesen zur Solar-Folge* (A963): *Kein Defekt* – der Gewinn ist Promille, aber in keinem Fall darunter, und das
   Ziel ist, nicht hinter The Balance zu liegen. *Option falsch* – drei Prüfungen statt einer je GCD unter Perfect
@@ -1006,7 +1043,13 @@ Doton 3; Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Die Ninjutsu hängen ni
   650. The Balance: „Use on 2+ targets if targets remain in it for the full duration.“ Es liegt nur, sobald der Ninja steht und das Rudel bleibt (Konzept 03,
   „Schadensflächen erst, wo die Gegner bleiben"); im Anlauf eines Rudels kommt Katon.
 
-**Armor Crush nur bei höchstens 3 Kazematoi** (`NIN_Reborn`, `Kazematoi < 4`). Armor Crush gibt 2 Kazematoi, die Leiste fasst 5; darüber verfiele ein Stapel und mit ihm +100 Potenz eines Aeolian Edge. Bei mehr als 3 fällt deshalb Aeolian Edge. Die Sperre der Basisrotation (`NinjaRotation`, Upstream) lässt Armor Crush bis 4 Kazematoi zu und bleibt so: Sie sagt, wann er noch einen Stapel bringt, nicht, wann er der bessere Finisher ist. Beide mitgelieferten Ninja-Rotationen (`NIN_Reborn`, `BeirutaNIN`) ziehen ihre Grenze bei 3 selbst, im Kampf ändert eine engere Sperre bei ihnen nichts; sie nähme aber einem Druck des Spielers und einer fremden Rotation die Wahl, bei 4 an der Flanke Armor Crush mit Positional und einem Stapel statt Aeolian Edge ohne Positional zu nehmen.
+**Armor Crush nur bei höchstens 3 Kazematoi** (`NIN_Reborn`, `Kazematoi < 4`). Armor Crush gibt 2 Kazematoi, die Leiste
+fasst 5; darüber verfiele ein Stapel und mit ihm +100 Potenz eines Aeolian Edge. Bei mehr als 3 fällt deshalb Aeolian
+Edge. Die Sperre der Basisrotation (`NinjaRotation`, Upstream) lässt Armor Crush bis 4 Kazematoi zu und bleibt so: Sie
+sagt, wann er noch einen Stapel bringt, nicht, wann er der bessere Finisher ist. Beide mitgelieferten Ninja-Rotationen
+(`NIN_Reborn`, `BeirutaNIN`) ziehen ihre Grenze bei 3 selbst, im Kampf ändert eine engere Sperre bei ihnen nichts; sie
+nähme aber einem Druck des Spielers und einer fremden Rotation die Wahl, bei 4 an der Flanke Armor Crush mit Positional
+und einem Stapel statt Aeolian Edge ohne Positional zu nehmen.
 The Balance (Ninja Basic Guide): Kazematoi nicht überlaufen lassen (Konzept 14,
 „Schadensausteiler: Ressourcen und Buffs“).
 
@@ -1060,11 +1103,15 @@ hält der Schnitter Death's Design ohnehin, und die 10 % bekommt Harvest Moon da
 └ 6  Opener     High-End-Duty-Sonderfall
 ```
 
-Einziger Job mit zweistufiger Gegnerzahl-Staffelung direkt in `GeneralGCD`: die Iaijutsu-Flächenzweige nach der Gestalt der Flächenkombo (`AoeComboReaches`), Ogi nach den Gegnern, die sein gewähltes Ziel mit trifft (`AffectedTargets`).
+Einziger Job mit zweistufiger Gegnerzahl-Staffelung direkt in `GeneralGCD`: die Iaijutsu-Flächenzweige nach der Gestalt
+der Flächenkombo (`AoeComboReaches`), Ogi nach den Gegnern, die sein gewähltes Ziel mit trifft (`AffectedTargets`).
 
 **Zählung in der Gestalt der Kombo** (allgemeine Regel: Konzept 03, „C3 · AoE-vs-ST-Verzweigung“). Der Samurai zählt
 nicht in Nahkampfreichweite (3 Yalm), sondern in der Gestalt seiner Flächenkombo: ab Stufe 86 Fuko, 5 Yalm um ihn;
-darunter Fuga, im Spiel ein Kegel von 8 Yalm vor ihm (Job-Guide Samurai, 16.12.2026). Unter Stufe 86 zählt ein Gegner, wenn ihn der Kegel von Fuga trifft (Konzept 03, „Der Winkel eines Kegels“) und er in den 5 Yalm von Mangetsu und Oka steht: Nur dann treffen ihn beide Schritte der Kombo. Ein Kreis von 8 Yalm zählte Gegner neben, hinter und jenseits davon mit, und die Kombo ginge auf weniger, als sie braucht.
+darunter Fuga, im Spiel ein Kegel von 8 Yalm vor ihm (Job-Guide Samurai, 16.12.2026). Unter Stufe 86 zählt ein Gegner,
+wenn ihn der Kegel von Fuga trifft (Konzept 03, „Der Winkel eines Kegels“) und er in den 5 Yalm von Mangetsu und Oka
+steht: Nur dann treffen ihn beide Schritte der Kombo. Ein Kreis von 8 Yalm zählte Gegner neben, hinter und jenseits
+davon mit, und die Kombo ginge auf weniger, als sie braucht.
 
 **Fernangriff** (allgemeine Regel: Konzept 03, „Beim Herankommen wartet der Nahkämpfer“). Enpi geht, sobald der Kampf läuft; vor Kampfbeginn
 eröffnet er in High-End-Inhalten nicht (`SAM_Reborn.UseComboStarters`, `InCombat`, A1440), weil der Pull dort dem Tank gehört.
@@ -1287,7 +1334,8 @@ Raging Strikes.
 - *Falsifikation.* Kein Defekt? Mit dem Burst aus ging Empyreal Arrow nie, und The Balance verlangt die Abklingzeit.
   Option falsch? Brächte der Aufschlag unter den Buffs mehr als ein Einsatz, wäre Halten richtig; er bringt höchstens
   rund ein Viertel von 260 Potenz [Schätzung: Radiant Finale und Battle Voice als rund +10 %], ein Einsatz 260 Potenz
-  und einen Repertoire-Effekt. Ausgeliefert, und nichts ändert sich? Widerlegt für den Burst-Schalter, an dem jede Halteregel davor hängt; wo eine Einwebung mit mehr Wert den Platz nimmt, ist die Verspätung gewollt. In
+  und einen Repertoire-Effekt. Ausgeliefert, und nichts ändert sich? Widerlegt für den Burst-Schalter, an dem jede
+  Halteregel davor hängt; wo eine Einwebung mit mehr Wert den Platz nimmt, ist die Verspätung gewollt. In
   der Spur nicht messbar, im ACT-Mitschnitt an den Abständen der Zeilen 21 von Empyreal Arrow (15 s plus Webeversatz,
   auch mit dem Burst aus).
 
@@ -1334,7 +1382,7 @@ vollständig eine Abfolge von Aufstiegsstufen. Reassemble und die Buffs: Konzept
   weniger insgesamt; bei 5 bis 10 % Aufschlag überwiegt der Verlust. *Option falsch, eine feste Gruppe hat das Raster:*
   zutreffend, dort bleibt bis zu 1 % des Schadens zweier Aktionen liegen; ein Mitschnitt einer solchen Gruppe zeigte
   es am Verhältnis von Einsätzen zu Zeit im Fenster. *Nichts ändert sich:* In der Überhitzung und im Fenster nicht;
-  dazwischen fällt die Ladung jetzt sofort, die `CooldownCheck` bis dahin hielt.
+  dazwischen fällt die Ladung sofort, statt auf das Fenster zu warten.
 - *Prüfgrad:* Modell an gemessenen Buffzeiten, Mitschnitt vor dem Sammeln. *Vorhersage* (von Hand am nächsten Mitschnitt
   mit eigenem Doppelschach): Einsätze geteilt durch (Kampfzeit / 15 s + Blazing Shots) liegen wie am 09.12.2026 bei rund
   1,1; widerlegt unter 1,0.
@@ -1357,7 +1405,10 @@ Ohne „Only use Wildfire on Boss targets“ und gegen einen Boss.
 
 **Hypercharged fällt in der letzten Gelegenheit, wenn Wildfire ausbleibt** (Baustein: Konzept 03,
 „Rückfälle vor Ablauf“). Hypercharged (Barrel Stabilizer, eine Überhitzung ohne Heat) wartet in den übrigen Pfaden auf
-Wildfire. Wird Wildfire vor einer Pause zurückgehalten, fällt Hypercharge in der letzten Gelegenheit. Gegen Trash mit „Only use Wildfire on Boss targets“ wartet er nicht: Dort fällt er wie Hypercharge über Heat („Hypercharge über Heat gegen Trash ohne Wildfire-Ausrichtung“). Preis: Folgt ein Boss innerhalb der Wirkdauer von Hypercharged, fehlt die freie Überhitzung seinem ersten Wildfire-Fenster. Liegt Reassemble für ein Werkzeug bereit, wartet der Rückfall bis nach
+Wildfire. Wird Wildfire vor einer Pause zurückgehalten, fällt Hypercharge in der letzten Gelegenheit. Gegen Trash mit
+„Only use Wildfire on Boss targets“ wartet er nicht: Dort fällt er wie Hypercharge über Heat („Hypercharge über Heat
+gegen Trash ohne Wildfire-Ausrichtung“). Preis: Folgt ein Boss innerhalb der Wirkdauer von Hypercharged, fehlt die freie
+Überhitzung seinem ersten Wildfire-Fenster. Liegt Reassemble für ein Werkzeug bereit, wartet der Rückfall bis nach
 dessen GCD, sofern Hypercharged bis zum Einschub danach hält; sonst geht Hypercharge vor, und Reassemble landet auf
 einem Blazing Shot — fünf freie Überhitzungs-Schüsse wiegen mehr. Gesperrt bleibt er während einer laufenden Überhitzung
 (die Basisrotation lässt Hypercharge dort nicht zu, `!IsOverheated`).
@@ -1648,7 +1699,9 @@ Refulgent Lux.
    Ziel einer Heilung ist ein Verletzter — so zählt der allgemeine Flächenheil-Zweig (`GetCanAffects` lässt bei einer
    Heilung die Vollen weg) und wendet die Zahl auf jede Verwendung an. Ab Werk 1: „jemand im Radius ist verletzt". Ein
    Dunkelritter unter **Walking Dead** zählt dabei als Verletzter (Vorgabe Living Dead:
-   „lieber casten, bevor lux solaris ungenutzt verfaellt, vor allem, wenn auch noch andere gruppenmitglieder davon geheilt werden") — anders als bei den Heilaktionen der Heiler (Konzept 09, „Phase 2: Walking Dead“), weil Lux sonst verfällt.
+   „lieber casten, bevor lux solaris ungenutzt verfaellt, vor allem, wenn auch noch andere gruppenmitglieder davon
+   geheilt werden") — anders als bei den Heilaktionen der Heiler (Konzept 09, „Phase 2: Walking Dead“), weil Lux sonst
+   verfällt.
 3. **Normalfall: ohne Überheilung** (Vorgabe Überheilung). Lux Solaris fällt,
    - wenn **dem Beschwörer selbst** mindestens eine volle Heilung fehlt
      („wenn ich schaden erleide und lux solaris mich damit nicht ueberheilt, ist lux solaris korrekt angewendet"), oder
@@ -1672,7 +1725,11 @@ Refulgent Lux.
      Energy Drain wieder bereitsteht, und dessen Abklingzeit läuft seit der Solar-Phase.
    - **Mountain Buster** (nur unter Titan's Favor): hängt an einem Status. Der nächste Topaz Rite überschreibt eine
      unverbrauchte Gunst: The Balance, Summoner Basic Guide (02.10.2026):
-     „weave each proc immediately when you gain one, otherwise you will lose a use/'overwrite' it on the next cast of Topaz Rite"; der Job-Guide: „Effect of Titan's Favor ends upon execution of certain summoner actions". Zur Laufzeit ist es lesbar: Endet der Status vor dem nächsten Einschiebefenster, ist ein Gegner in Reichweite und ist Mountain Buster eingeschaltet und erlernt, verliert die Aktion durch Aufschub ihren Wert und geht vor. Ohne die letzte Bedingung nahme niemand den Platz, und Lux verfiele.
+     „weave each proc immediately when you gain one, otherwise you will lose a use/'overwrite' it on the next cast of
+     Topaz Rite"; der Job-Guide: „Effect of Titan's Favor ends upon execution of certain summoner actions". Zur Laufzeit
+     ist es lesbar: Endet der Status vor dem nächsten Einschiebefenster, ist ein Gegner in Reichweite und ist Mountain
+     Buster eingeschaltet und erlernt, verliert die Aktion durch Aufschub ihren Wert und geht vor. Ohne die letzte
+     Bedingung nahme niemand den Platz, und Lux verfiele.
    - **Searing Flash** (unter Ruby's Glimmer) konkurriert kaum: Außerhalb einer Demi wirkt die Rotation es auf einen
      sterbenden Boss, unter liegendem Searing Light ohne kommende Demi und im letzten Einschiebefenster vor dem Ende von Ruby's Glimmer
      („Searing Flash vor dem Ende von Ruby's Glimmer“); ihm sonst vorzugehen
@@ -1699,7 +1756,8 @@ aus Punkt 1 und die AoE-Anzahl aus Punkt 2.
   Entscheidung): die aufgehobene Heilung für mehrere, einschließlich des Tanks.
 - **Der Rand des Radius bleibt großzügig gezählt** (A340). Die Zielwahl rechnet Trefferfläche zu Trefferfläche
   (`GetCanAffects` über `TargetHelper.GetTargetsByRange`, Leser: die Flächenheilungen um den Wirkenden und die Zielwahl
-  daraus; Lux Solaris misst in ihrer eigenen Schleife ebenso von Trefferfläche zu Trefferfläche, `DistanceToPlayer`) und zählt ein Mitglied bis etwa einen Yalm jenseits des Radius mit. Für gegnerische Flächen
+  daraus; Lux Solaris misst in ihrer eigenen Schleife ebenso von Trefferfläche zu Trefferfläche, `DistanceToPlayer`) und
+  zählt ein Mitglied bis etwa einen Yalm jenseits des Radius mit. Für gegnerische Flächen
   auf Spielern entscheidet der Mittelpunkt des Modells (Akhmorning, „Raiding fundamentals"); ob dasselbe für eine eigene
   Heilung auf Mitglieder gilt oder ob deren Trefferfläche zählt, belegt keine Quelle (gesucht 24.10.2026). Ohne Beleg
   ändert RSR die Zählung nicht – sie könnte sonst einen Erreichten auslassen. Selbst nachmessen lässt es sich nicht
@@ -1730,7 +1788,8 @@ gibt. In der Demi und auf einen sterbenden Boss wirkt die Rotation es ohnehin (C
   Ruby's Glimmer, kostet keinen GCD und trifft mit Potenz 700 das Ziel und Gegner um es (Wirktexte, xivapi v2
   ActionTransient 25801 und 36991, 18.12.2026). Als einziger Beschwörer liegt Searing Light vor Solar Bahamut, Searing
   Flash fällt in der Demi, und die Regel greift nicht. Mit weiteren Beschwörern fällt Searing Light auch in einen
-  Titan- oder Ifrit-Block (Konzept 12, „Mehrere Beschwörer: das Zündfenster“); die nächste Demi liegt dann weiter weg, als Ruby's Glimmer hält – außer mit Ifrit als letztem Block, dem sie nach rund 18 s folgt –, und ohne die
+  Titan- oder Ifrit-Block (Konzept 12, „Mehrere Beschwörer: das Zündfenster“); die nächste Demi liegt dann weiter weg,
+  als Ruby's Glimmer hält – außer mit Ifrit als letztem Block, dem sie nach rund 18 s folgt –, und ohne die
   Regel verfiele die Aktion. Dasselbe gilt für den einzelnen Beschwörer, dessen Ladung außerhalb einer Demi fällt.
 - *Im Kampf:* Außerhalb der Demi landet Searing Flash unter Searing Light statt rund 10 s nach dessen Ende: 5 % von 700,
   35 Potenz je Auftreten, dazu der Anteil fremder Buffs, die noch liegen. Es steht in der Rangfolge der Fähigkeiten hinter
@@ -1757,7 +1816,9 @@ gibt. In der Demi und auf einen sterbenden Boss wirkt die Rotation es ohnehin (C
 Die Necrotize der ungeraden Minute warten auf das Zwei-Minuten-Fenster (`SMN_Reborn.AttackAbility`, A375). The Balance:
 „Necrotize from your odd minute Energy Drain … should be saved for 2-minute buff windows as long as they are used before the next Energy Drain."
 Energy Drain kehrt zur selben Zeit zurück wie Solar Bahamut: in der ungeraden Minute gewirkt, nach 60 s wieder bereit,
-während der Demi-Takt 60 s beträgt (bei 2,50 s GCD). Gäbe RSR den Aetherflow allein nach dem Schutz gegen das Überlaufen aus (Konzept 16, „Beschwörer, Weißmagier, Krieger, Maschinist: Regel für Regel“), fielen die beiden Necrotize jedes Mal wenige Sekunden vor Searing Light und dem Fenster der Gruppe.
+während der Demi-Takt 60 s beträgt (bei 2,50 s GCD). Gäbe RSR den Aetherflow allein nach dem Schutz gegen das Überlaufen
+aus (Konzept 16, „Beschwörer, Weißmagier, Krieger, Maschinist: Regel für Regel“), fielen die beiden Necrotize jedes Mal
+wenige Sekunden vor Searing Light und dem Fenster der Gruppe.
 - *Die Regel:* Sind die Burst-Beschwörung (Solar Bahamut, darunter Bahamut) und Searing Light spätestens mit Energy
   Drain wieder bereit und ist die nächste große Beschwörung die des Bursts, wartet der Aetherflow; im Fenster gibt ihn
   der bestehende Zweig aus, und Energy Drain, das einen leeren Aetherflow verlangt (`ActionCheck`), folgt nach den
@@ -1938,7 +1999,9 @@ Der Mana-Balance-Zweig ist die einzige Stelle im Repo, die zwei Ressourcen
 gegeneinander abwägt statt eine gegen eine Schwelle.
 
 Swiftcast bleibt für Verraise bereit. `RDM_Reborn` legt ihn nur dann auf Verthunder oder Veraero III, wenn sonst Jolt III hartgewirkt würde, wenn der Spieler „Use Swiftcast for damage“
-einschaltet (ab Werk aus) oder keine Wiederbelebung möglich ist: allein, unter der Stufe von Verraise oder mit abgeschalteter Wiederbelebung (Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit“); die Schadensrechnung steht dort,
+einschaltet (ab Werk aus) oder keine Wiederbelebung möglich ist: allein, unter der Stufe von Verraise oder mit
+abgeschalteter Wiederbelebung (Konzept 11, „Swiftcast bleibt für die Wiederbelebung bereit“); die Schadensrechnung steht
+dort,
 „Was Swiftcast dem Rotmagier an Schaden bringt, gegen die schnellere Wiederbelebung“.
 
 **Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet** (`RDM_Reborn.EmergencyAbility`, A464; Baustein:
@@ -2023,7 +2086,8 @@ gelesen 24.12.2026).
   Motiv, also passt auch höchstens die eine Muse hinein, deren Motiv schon steht. Ein neues Porträt überschreibt das wartende: In 27
   Mitschnitten folgte zweimal Winged Muse auf Fanged Muse ohne Porträt dazwischen, und beide Male kam danach nur Mog of the Ages.
 - *Regel:* Mit „Burst automatically“ und Starry Muse auf der Stufe warten das Porträt, wenn Starry
-  Muse innerhalb einer Abklingzeit der Porträts (30 s) zurückkommt, und die letzte Ladung der Musen, wenn sie innerhalb der eigenen Dauer von Starry Muse (20 s) kommt. Die Muse geht trotzdem, wenn ihre Ladungen bis dahin voll stünden
+  Muse innerhalb einer Abklingzeit der Porträts (30 s) zurückkommt, und die letzte Ladung der Musen, wenn sie innerhalb
+  der eigenen Dauer von Starry Muse (20 s) kommt. Die Muse geht trotzdem, wenn ihre Ladungen bis dahin voll stünden
   (Konzept 03, *Ladungen, die voll stehen*). Malt die nächste Muse ein Porträt, geht zuerst das wartende; kann es noch nicht, wartet
   sie, bis ihre Ladungen voll stehen. Fällt der letzte Boss vor dem nächsten Starry Muse, wartet nichts.
 - *Optionen* (`pictomancer_muse_model.py`; Potenz aus Musen und Porträts je zwei Minuten gegen „alles sofort“, Kampfende
@@ -2078,7 +2142,8 @@ Muse auf jeder Stufe in diese 5 s legt; im Fork gab es den Block nur in dieser e
 
 **Farbe vor dem Überlaufen ausgeben** (`SpendPaint`, A1337):
 - *Regel:* Ab der eingestellten Grenze geht außerhalb des Bursts Comet in Black, Holy in White nur, wenn es zwei oder mehr Gegner trifft, auch wenn mehr Farbe
-  liegt als die Grenze. Am einzelnen Gegner geht Holy in White im Laufen („Use HolyInWhite or CometInBlack while moving“). Unter Starry Muse gibt die Grenze nichts frei. Liegt nach Starry Muse noch Hyperphantasia,
+  liegt als die Grenze. Am einzelnen Gegner geht Holy in White im Laufen („Use HolyInWhite or CometInBlack while
+  moving“). Unter Starry Muse gibt die Grenze nichts frei. Liegt nach Starry Muse noch Hyperphantasia,
   gilt statt der eingestellten Grenze die volle Farbe von fünf.
 - *Mechanik* (xivapi, 23.12.2026): Farbe geht bis fünf; Water in Blue und Thunder in Magenta geben je eine. Holy in White
   trifft mit 570 Potenz je GCD. Die drei Zauber der Reihe treffen im Mittel mit 530 und füllen dazu die Palette: Nach zwei Umläufen folgen drei subtraktive Zauber (860, 900, 940) und Comet
@@ -2119,7 +2184,11 @@ dieselbe Bauart wie die fünf nach A4a zerlegten Dateien (Konzept 04, „A4a · 
 **Pause zwischen zwei Rudeln (Stufe 1)** (A983; geprüft für alle Jobs in Konzept 03, „K6 – Aufbauende Abläufe je Job“,
 *Leisten zwischen zwei Rudeln*):
 - *Umbral Soul*
-  „Grants Umbral Ice III and 3 Umbral Hearts, and also restores 10,000 MP when used while outside of combat. Can only be executed while under the effect of Umbral Ice.“ *Im Kampf ohne sie:* Endet ein Rudel in Astral Fire mit wenig MP, beginnt das nächste mit Blizzard III oder Transpose und einem Eisschritt, bevor Feuer geht; in Umbral Ice mit fehlenden Herzen ebenso mit Blizzard IV. The Balance (ebenda): „you will often be able to use Umbral Soul to get back to full MP with three Umbral Hearts“; Transpose „in order to swap to Umbral Ice to allow use of Umbral Soul“.
+  „Grants Umbral Ice III and 3 Umbral Hearts, and also restores 10,000 MP when used while outside of combat. Can only be
+  executed while under the effect of Umbral Ice.“ *Im Kampf ohne sie:* Endet ein Rudel in Astral Fire mit wenig MP,
+  beginnt das nächste mit Blizzard III oder Transpose und einem Eisschritt, bevor Feuer geht; in Umbral Ice mit
+  fehlenden Herzen ebenso mit Blizzard IV. The Balance (ebenda): „you will often be able to use Umbral Soul to get back
+  to full MP with three Umbral Hearts“; Transpose „in order to swap to Umbral Ice to allow use of Umbral Soul“.
 - *Regel (`BLM_Reborn`, `TryDowntimeMaintenance`, Upstream c79f584a5, 26.11.2026):* Ohne Gegner in Reichweite geht der
   Schwarzmagier in Astral Fire mit Transpose nach Umbral Ice und wirkt dort Umbral Soul, solange Umbral Ice, Herzen oder
   MP nicht voll sind – außerhalb des Kampfs 4 s (Transpose) und 1,5 s (Umbral Soul) nach seiner letzten eigenen Aktion,
@@ -2146,7 +2215,9 @@ dieselbe Bauart wie die fünf nach A4a zerlegten Dateien (Konzept 04, „A4a · 
   - *Unter Stufe 100* fehlt Flare Star; der Wert fällt von +268 auf −212 und kreuzt null nach drei von sechs Fire IV, bei etwas mehr als der
     halben Leiste.
   - *Im Rudel* gilt dasselbe: Flare gibt drei Astral Souls, zwei Flare führen zu Flare Star; aus dem Eis geht davor noch ein Feuerzauber.
-  - The Balance trennt nach der Länge der Pause (Black Mage Basic Guide, wörtlich gelesen 24.12.2026): „for short downtime you will often just be able to resume your rotation where you left off, even in Astral Fire“; Umbral Soul für mittlere Pausen, und vor
+  - The Balance trennt nach der Länge der Pause (Black Mage Basic Guide, wörtlich gelesen 24.12.2026): „for short
+    downtime you will often just be able to resume your rotation where you left off, even in Astral Fire“; Umbral Soul
+    für mittlere Pausen, und vor
     der Pause Flare Star erzwingen und die MP leeren. Volle MP mit drei Herzen nennt sie nach mittleren Pausen „very high value“, auch mitten aus Astral Fire; nach der Rechnung gilt das erst ohne
     erreichbares Flare Star.
   - *Verworfen:* eine Schwelle nach der Dauer der Pause (ohne Modul unbekannt, und nach der Rechnung ohne Einfluss, solange Flare Star
@@ -2200,7 +2271,11 @@ Verzweiflung (16505) mit 0 MP.
 **Laufen, Retrace und Ley Lines im Kampf** (A386, A602; Abgleich: Konzept 14,
 „Schwarzmagier: Feuer und Eis, Ley Lines“).
 
-*Laufen:* Läuft er ohne Bewegungssperre oder führt ihn BossMods KI, fällt nach einem bereiten Paradox (im Eis, in Astral Fire wo es fällig ist) Xenoglossy mit 890 Potenz, vor Thunder, einem noch nicht fälligen Paradox und Firestarter; Triplecast und Swiftcast werden erst eingewoben, wenn kein Sofortzauber mehr geht (`TryMovementFallbackGCD`; so sagt es die Einstellung „Use Triplecast for movement“, A1700), in einer Gruppe Foul, wo es nach den Potenzen mehr trifft (A344), statt Scathe – 100 Potenz
+*Laufen:* Läuft er ohne Bewegungssperre oder führt ihn BossMods KI, fällt nach einem bereiten Paradox (im Eis, in Astral
+Fire wo es fällig ist) Xenoglossy mit 890 Potenz, vor Thunder, einem noch nicht fälligen Paradox und Firestarter;
+Triplecast und Swiftcast werden erst eingewoben, wenn kein Sofortzauber mehr geht (`TryMovementFallbackGCD`; so sagt es
+die Einstellung „Use Triplecast for movement“, A1700), in einer Gruppe Foul, wo es nach den Potenzen mehr trifft (A344),
+statt Scathe – 100 Potenz
 für 800 MP, in Astral Fire die halbe MP eines Fire IV – und statt bis zu drei Polyglot für den Überlauf zu halten
 (A602). *Schwäche:* Ein Stapel, der im Laufen fällt, fehlt später im Wechsel ins Eis, wo RSR ihn zum Einweben von
 Manafont oder Transpose nutzt; Manafont fällt bei 0 MP ohnehin, der Wechsel kommt mit einem gewirkten Blizzard III.
@@ -3138,7 +3213,9 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
   der nicht schon von dir markiert ist (Ausnahme: das Nachmarkieren unter „Zweites Anfreunden“; Interest Captured, 4626, von dir gelegt; die Markierung eines anderen
   Beastmasters zählt nicht, denn die Chance ist je Spieler getrennt und verlangt das eigene Anfreunden – consolegameswiki,
   „Beastmaster“, Gemeinschaftsquelle, ungeprüft, gelesen 16.12.2026), nicht über deiner Stufe steht und höchstens 10 y entfernt
-  ist; solange du nicht schon einen markierst (Capturing Interest, 4624, auf dir). Beide Status legst du selbst: In seinem Mitschnitt vom 07.12.2026 trägt jede ihrer Zeilen den Spieler als Quelle, Capturing Interest auch als Ziel; deshalb zählt die Rotation nur Status aus deiner Quelle. Hat das Spiel die Liste noch nicht geladen
+  ist; solange du nicht schon einen markierst (Capturing Interest, 4624, auf dir). Beide Status legst du selbst: In
+  seinem Mitschnitt vom 07.12.2026 trägt jede ihrer Zeilen den Spieler als Quelle, Capturing Interest auch als Ziel;
+  deshalb zählt die Rotation nur Status aus deiner Quelle. Hat das Spiel die Liste noch nicht geladen
   (`XBMManager.State`), oder lehnt es Anfreunden für dieses Ziel ab (`GetActionStatus` mit dem Ziel, ohne
   Abklingzeit), keiner.
 - *A2 – Wann* (seine Vorgabe vom 04.11.2026: „anfreunden hat oberste priorität, was nützen schnelle tode der gegner,
@@ -3166,7 +3243,21 @@ mit ihm anfreunden kann, und das Talent dann so einsetzen, dass es wahrscheinlic
     es auch bei 1 LP. Anfreunden steht vor jeder anderen Waffenfertigkeit der Rotation; außerhalb des Kampfes nur auf das
     Ziel, das RSR ohnehin angreift (sein aktuelles Ziel), damit es keinen anderen Gegner zieht.
   - *Warum der Einbruch des Gebiets* (sein Hinweis vom 04.11.2026:
-    „anfreunden ist immer noch viel zu spät gerade bei einfachen trashmobs wie apkallu sterben die mobs viel zu schnell"; A527): Für die Restzeit-Schätzung hat ein Gegner bei vollen LP keine Historie (`TimeToKillTracker.Record` verwirft sie bei vollen LP), sie beginnt mit der ersten Abtastung nach dem ersten Treffer, eine je Sekunde, und den tödlichen Treffer tastet sie nie ab; für sie bleibt das so. Läse der Einbruch dieselbe Historie, markierte die Regel ohne sie nicht, und der erste Treffer, oft der größte Teil, fehlte im Einbruch: Ein Gegner, der zwei, drei GCDs nach dem ersten Treffer fällt, wäre tot, bevor die Regel etwas sieht. Darum liest der Einbruch die letzte volle Abtastung und, im Wert des Gebiets, den tödlichen Treffer (unter „Einbruch“). Gerechnet (`bst_capture_model.py`, 04.11.2026; Trash fällt 2 bis 8 s nach dem ersten Treffer, stoßweise): Mit dem eigenen Einbruch ohne den ersten Treffer markierte die Regel 64 % dieser Kills rechtzeitig; mit ihm, aber ohne Gelerntes – der erste Kill eines Gebiets – 68 %; mit dem Einbruch des Gebiets 99 % ab dem zweiten Kill im Gebiet. Nachgespielt an seinem Mitschnitt vom 04.11.2026 nachmittags (Build 59065ea56, ohne den Einbruch des Gebiets; Annahme: Anfreunden ginge zu jedem seiner GCDs ab dem ersten Treffer): rechtzeitig markiert hätte sie Drakon 12 von 12, Apkallu 11 von 11, Sandwurm 42 von 42, Coeurl 5 von 5, Sandstein-Golem 7 von 8, Kolibri 3 von 5. Die Restzeit-Regel (A523) markierte in dieser Sitzung fünfmal selbst; siebenmal wählte sie Anfreunden auf einen Drakon, der fiel, bevor der GCD frei war. 13 Markierungen drückte er selbst, elf davon bei vollen LP.
+    „anfreunden ist immer noch viel zu spät gerade bei einfachen trashmobs wie apkallu sterben die mobs viel zu
+    schnell"; A527): Für die Restzeit-Schätzung hat ein Gegner bei vollen LP keine Historie (`TimeToKillTracker.Record`
+    verwirft sie bei vollen LP), sie beginnt mit der ersten Abtastung nach dem ersten Treffer, eine je Sekunde, und den
+    tödlichen Treffer tastet sie nie ab; für sie bleibt das so. Läse der Einbruch dieselbe Historie, markierte die Regel
+    ohne sie nicht, und der erste Treffer, oft der größte Teil, fehlte im Einbruch: Ein Gegner, der zwei, drei GCDs nach
+    dem ersten Treffer fällt, wäre tot, bevor die Regel etwas sieht. Darum liest der Einbruch die letzte volle Abtastung
+    und, im Wert des Gebiets, den tödlichen Treffer (unter „Einbruch“). Gerechnet (`bst_capture_model.py`, 04.11.2026;
+    Trash fällt 2 bis 8 s nach dem ersten Treffer, stoßweise): Mit dem eigenen Einbruch ohne den ersten Treffer
+    markierte die Regel 64 % dieser Kills rechtzeitig; mit ihm, aber ohne Gelerntes – der erste Kill eines Gebiets – 68
+    %; mit dem Einbruch des Gebiets 99 % ab dem zweiten Kill im Gebiet. Nachgespielt an seinem Mitschnitt vom 04.11.2026
+    nachmittags (Build 59065ea56, ohne den Einbruch des Gebiets; Annahme: Anfreunden ginge zu jedem seiner GCDs ab dem
+    ersten Treffer): rechtzeitig markiert hätte sie Drakon 12 von 12, Apkallu 11 von 11, Sandwurm 42 von 42, Coeurl 5
+    von 5, Sandstein-Golem 7 von 8, Kolibri 3 von 5. Die Restzeit-Regel (A523) markierte in dieser Sitzung fünfmal
+    selbst; siebenmal wählte sie Anfreunden auf einen Drakon, der fiel, bevor der GCD frei war. 13 Markierungen drückte
+    er selbst, elf davon bei vollen LP.
   - *Preis auf Trash:* Wer schneller fällt als eine Spanne, wird schon mit dem ersten GCD markiert, im Modell bei 96 % LP:
     eine kleine Chance je Kill, aber jede weitere Bestie derselben Art ist ein neuer Versuch; ein Kill ohne Markierung hat
     keinen. Fällt ein Gegner langsamer, kommt die Markierung später, bei weniger LP. Gegen einen Boss gilt der größere der
@@ -3309,7 +3400,8 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
   schickt der Client als `GameMain.ExecuteCommand(2420, Horn I, Horn II, Horn III, 0)`, mit den Nummern der drei
   Begleiter im Buch (XBMPet-Id); 0 leert ein Horn. Die Hornplätze zeigen die neue Belegung 10 bis 16 ms danach
   (03.11.2026), in der Probe vom 04.11.2026 nach 0,08 bis 0,38 s. Dass der Server sie entscheidet, zeigen nicht diese
-  Zeiten (ein Frame trennt lokal und Server nicht), sondern die Probe im Kampf und die überschriebenen Bytes. Beim Öffnen des Buchs kommt `2421` ohne Werte. Damit setzt RSR die Hörner ohne das Buch, unabhängig
+  Zeiten (ein Frame trennt lokal und Server nicht), sondern die Probe im Kampf und die überschriebenen Bytes. Beim
+  Öffnen des Buchs kommt `2421` ohne Werte. Damit setzt RSR die Hörner ohne das Buch, unabhängig
   von Sprache, Filter und Sortierung. Die drei Bytes im Speicher zu überschreiben, änderte dagegen nur die Anzeige des
   Clients, nicht, was der Server beim Ruf beschwört.
 - *Im Kampf nimmt der Server keine Zuweisung an* (sein Protokoll vom 04.11.2026, Build ad1013fb8, eine FATE im
@@ -3396,7 +3488,8 @@ eingearbeitet werden, situationsbezogen"; A487, A488, A522):
     - *Bis zum Gebietswechsel, nicht nur nach dem letzten Kampf:* Sonst verhinderte der sichere Begleiter die Gefahr,
       fiele beim nächsten Kampf weg und käme danach wieder; jeder zweite Kampf ohne ihn.
     - *Die Gefahr eines Gebiets über die Sitzung hinaus* (A638; sein Vorschlag vom 06.11.2026:
-      „für jedes noch anstehende dungeon oder raid, wo der beastmaster noch begleiter bekommen kann, vorab eine prüfung der möglichen kämpfe durchgeführt werden, damit nicht immer die falschen begleiter vorab ausgesucht werden").
+      „für jedes noch anstehende dungeon oder raid, wo der beastmaster noch begleiter bekommen kann, vorab eine prüfung
+      der möglichen kämpfe durchgeführt werden, damit nicht immer die falschen begleiter vorab ausgesucht werden").
       RSR merkt sich je Gebiet die höchste Stufe, auf der dort eine Gefahr eintrat (gelernte Datei
       `DangerousAreas.json`, nur steigend). Betrittst du das Gebiet auf dieser Stufe oder darunter, gilt die Gefahr ab
       dem ersten Pull: vor jedem Rudel einer, vor jedem Boss drei, die heilen oder schützen – sonst erst nach der ersten
@@ -3774,7 +3867,12 @@ Beastmaster noch, nicht alle Fähigkeiten stehen am Anfang zur Verfügung.
   - *In RSR:* die Einstellung „Use Snarl and Challenge …" (Upstream, im Fork ab Werk an): wer die Treffer nimmt und wo
     gekämpft wird, entscheidet Konzept 21, K9 – Untergrenze deiner LP, Fall des Begleiters, Heranholen des Gegners,
     Schutz nach den Schwellen oder dem Vergleich der LP, ab Werk Zähnefletschen nur auf dem letzten Horn, kein
-    Wegschicken eines deckenden Begleiters und kein Zähnefletschen auf einen, der geht. Dazu ein Zähnefletschen gegen Status 2552 im ersten Kampf des ersten Bretts: Dort wehrt der Knochenritter mit Forward Guard Angriffe von vorn ab, nicht die der Begleiter (consolegameswiki; gemessen A734: von vorn 0 Schaden für gut 20 s), und Zähnefletschen dreht ihn zum Begleiter. Es gilt wie jedes Zähnefletschen nach K9, Regel 3: nur mit der Einstellung, ab Werk nur auf dem letzten Horn, und vor dem Endkampf nicht auf einen Begleiter, den der Endkampf braucht, außer an der Untergrenze deiner LP.
+    Wegschicken eines deckenden Begleiters und kein Zähnefletschen auf einen, der geht. Dazu ein Zähnefletschen gegen
+    Status 2552 im ersten Kampf des ersten Bretts: Dort wehrt der Knochenritter mit Forward Guard Angriffe von vorn ab,
+    nicht die der Begleiter (consolegameswiki; gemessen A734: von vorn 0 Schaden für gut 20 s), und Zähnefletschen dreht
+    ihn zum Begleiter. Es gilt wie jedes Zähnefletschen nach K9, Regel 3: nur mit der Einstellung, ab Werk nur auf dem
+    letzten Horn, und vor dem Endkampf nicht auf einen Begleiter, den der Endkampf braucht, außer an der Untergrenze
+    deiner LP.
 - *Schwächen der Gegner:* nur im Crucible, aus dem Blatt `XBMBattleDetail` (Konzept 21, „K1 – Schwäche treffen“);
   außerhalb führt das Spiel keine. Dazu die Schwächungen, die ein Begleiter selbst legt.
 
@@ -4010,7 +4108,7 @@ situation" ordnet die bereiten Hörner nach Lage.
         nichts; ebenso, wenn der Begleiter draußen schützt – die Regel schickt nur einen, der weder heilt noch schützt; der
         schützende geht wie im Zyklus, nachdem er sein One with Nature verbraucht hat (B0, B2), und sein Schutz läuft
         nach dem Rückzug weiter –, oder wenn ein Heiler lebt.
-    - *Im Kampf vorher:* Um 18:12:16, bei 2.369 von 2.785 LP (85 %), schickte RSR die Fledermaus für Cu Sith fort. Der
+    - *Im Kampf ohne die Regel:* Um 18:12:16, bei 2.369 von 2.785 LP (85 %), schickte RSR die Fledermaus für Cu Sith fort. Der
       Riesen-Tunnelwurm hatte bis dahin zweimal getroffen (Sandsturm 272 um 18:12:11, ein Angriff 171 um 18:12:14; zwei
       Angriffe gingen für 0 daneben): rund 89 LP je Sekunde, ohne Heilung 27 s bis zum Fall. Über den ganzen Kampf traf
       er rund 65 bis 80 LP je Sekunde (Angriffe alle 3 s mit 104 bis 179, Sandsturm 272 und 276, Sandzyklon 100 und
@@ -4358,7 +4456,9 @@ situation" ordnet die bereiten Hörner nach Lage.
     beginnen könnte (Laufen ohne Sperre, Gefahr am Platz unter der Sperre, BossMods Wirkgrenze). (d) Die Bewegungssperre
     für den Ruf: trägt ihn schon, wo „Lock movement while casting" an ist (der Ruf ist ein Wirkvorgang); ab Werk aus,
     seine Entscheidung (A651). (e) Ruf eines anderen Horns ohne Schlag: ausgeschlossen, das Spiel sperrt ihn
-    („Mechanik“); er verschenkte zudem den Schlag (1.000 Potenz auf Ziel und Umstehende). (f) Der Ruf im späten Fenster des GCD: schiebt den nächsten GCD; für einen Ruf, der ohnehin mitten im GCD fällig wird, gilt das (W1), der Schlag des Zyklus wartet lieber mit dem Begleiter draußen.
+    („Mechanik“); er verschenkte zudem den Schlag (1.000 Potenz auf Ziel und Umstehende). (f) Der Ruf im späten Fenster
+    des GCD: schiebt den nächsten GCD; für einen Ruf, der ohnehin mitten im GCD fällig wird, gilt das (W1), der Schlag
+    des Zyklus wartet lieber mit dem Begleiter draußen.
   - *Abwägung im Kampf:* (b) *Stärken:* Der Ruf kommt zum selben Zeitpunkt wie ohne die Regel (der nächste GCD plus sein
     Fenster), der Begleiter draußen bleibt bis dahin rund 1,6 s länger und schlägt weiter zu; die Zeit ohne Begleiter
     sinkt bei den späten Schlägen im Stand (9 von 51, 18 %) von 4,1 auf 2,5 s; bei den späten im Laufen trägt (c). *Schwächen:* Sein Horn beginnt die Erholung bis zu einen GCD später (sie
@@ -4674,7 +4774,8 @@ endet, bevor der GCD frei wird.
     Kampf und Art des Grundes (nicht je Wortlaut, weil der den Abstand nennt, der sich jeden Frame ändert; A528), woran es
     liegt – ausgeschaltet, AoE-Einstellung, die gehaltene Ladung, kein erlaubtes Ziel (mit Abstand zum nächsten
     Gegner, Nahkampfreichweite, Abstandseinstellung und „Don't pull new enemies with AoE"), oder das Ziel erreicht nur einen Gegner.
-  - *Preis:* Entfesseln, Borgen oder Scheidender Schlag kommen dann einen Platz später; die 60 s des Ansturms laufen früher an. Steht er weiter als 3 y vom nächsten Gegner, kommt der Ansturm nicht, auch nicht als Einzelziel innerhalb
+  - *Preis:* Entfesseln, Borgen oder Scheidender Schlag kommen dann einen Platz später; die 60 s des Ansturms laufen
+    früher an. Steht er weiter als 3 y vom nächsten Gegner, kommt der Ansturm nicht, auch nicht als Einzelziel innerhalb
     der Abstandseinstellung.
 - *Bestienkönnen nach Borgen* (seine Beobachtung vom 04.11.2026: „das jeweilige bestienkönnen habe ich auch nicht
   gesehen"; A524). Borgen gibt die Kinship der Familie des Begleiters; Bestienkönnen wird dann zur Aktion dieser Familie

@@ -5,7 +5,9 @@
 ## Sachstand
 
 Spontaneität für eine anstehende Wiederbelebung fällt im Einschiebefenster, dort, wo die Ausführungsschicht eine
-Fähigkeit überhaupt durchlässt (`RaiseGoes` in `EmergencyAbility`). Der GCD-Pfad wählt Spontaneität nur als Rückfall, wenn vor dem GCD keine Fähigkeit mehr passt (`RaiseSpell`, Zweig `RaisePlayerBySwift`); ausgeführt wird er am Punkt 0 („Wechselwirkungen“ unter „Die verbleibenden Sekunden sind Bauart“).
+Fähigkeit überhaupt durchlässt (`RaiseGoes` in `EmergencyAbility`). Der GCD-Pfad wählt Spontaneität nur als Rückfall,
+wenn vor dem GCD keine Fähigkeit mehr passt (`RaiseSpell`, Zweig `RaisePlayerBySwift`); ausgeführt wird er am Punkt 0
+(„Wechselwirkungen“ unter „Die verbleibenden Sekunden sind Bauart“).
 **Im Spiel bestätigt ist der Einschub im Fähigkeitenpfad** (`AUDIT_LOG.md` A73, damals im ersten Webfenster nach dem
 GCD): Die Wiederbelebung fiel teils sofort, teils nach wenigen Sekunden, und keine andere Fähigkeit blieb aus. Der
 Zeitpunkt im späten Webfenster („Im späten Webfenster, nicht im ersten“) ist statisch und an den Mitschnitten der
@@ -21,7 +23,8 @@ Heilung vor, die ein Leben rettet. Läuft sie, halten die vier Heiler ihre Heil-
 (`SwiftRaisePending`); bei Rotmagier und Beschwörer wartet die GCD-Heilung zentral („Zustand von Spontaneität“). Kommt
 keine Spontaneität, steht die Wiederbelebung hinter jeder Heilung und Abwehr („Die zwei Einhängepunkte“).
 
-**Wer wann wiederbelebt.** Hartwirken nur, wenn keine Spontaneität mehr kommt (in den beiden Abwägungsmodi auch, wenn die Wirkzeit kürzer ist als das Warten auf sie; in einem Modus nie), und in den Nur-Heiler-Modi nur, wenn
+**Wer wann wiederbelebt.** Hartwirken nur, wenn keine Spontaneität mehr kommt (in den beiden Abwägungsmodi auch, wenn
+die Wirkzeit kürzer ist als das Warten auf sie; in einem Modus nie), und in den Nur-Heiler-Modi nur, wenn
 außer dem Spieler kein Heiler lebt („Hartwirken wartet nur auf eine Spontaneität, die auch kommt“,
 „Die Bezugsmenge: wer gilt als lebender Rezzer“). Swiftcast bleibt für die Wiederbelebung zurückgelegt; mit
 „Raise with Swiftcast or Dualcast" aus geht ein laufender Status erst vor seinem Ablauf in sie
@@ -701,12 +704,16 @@ nicht.
 
 Verdrahtet im Fähigkeitenpfad (`CustomRotation.Ability`, nach `UseHpPotion`), hinter der Heilung und vor den
 Angriffsfähigkeiten: Jemanden am Leben zu halten geht vor. Im GCD-Pfad fragt `CustomRotation.TryRaise` die Feder als
-Letztes, wenn weder Spontaneität noch Hartwirken die Wiederbelebung bringt (Upstream c79f584a5, 26.11.2026). Die Ausführungssperre in `DoAction` lässt sie durch, weil diese auf `nextAction is BaseAction` prüft und ein Gegenstand keiner ist. Die Sperre davor in `CanDoAnAction` hält dagegen, solange der GCD nicht frei ist, jede Aktion im Fenster vor ihm zurück, auch die Feder: Sie geht oberhalb des Fensters oder bei freiem GCD.
+Letztes, wenn weder Spontaneität noch Hartwirken die Wiederbelebung bringt (Upstream c79f584a5, 26.11.2026). Die
+Ausführungssperre in `DoAction` lässt sie durch, weil diese auf `nextAction is BaseAction` prüft und ein Gegenstand
+keiner ist. Die Sperre davor in `CanDoAnAction` hält dagegen, solange der GCD nicht frei ist, jede Aktion im Fenster vor
+ihm zurück, auch die Feder: Sie geht oberhalb des Fensters oder bei freiem GCD.
 
 **Die Feder wirkt 8 s und teilt ihre Wiederverwendung mit allen Arzneien** (Spieldaten, xivapi, 26.10.2026: Item 4570
 `CastTimeSeconds` 8, `Cooldowns` 360, Aktion 43336 Abklinggruppe 59, Reichweite 15 Yalm, UI-Kategorie „Medicine"; die
 Abklinggruppe teilt sie mit allen Arzneien, Konzept 03, „Eine Wiederverwendung für alle Arzneien“). Seit Patch 7.3 ist
-sie im Kampf in der offenen Welt und in einer Liste von Inhaltsarten erlaubt (Instanced Dungeons, Guildhests, 4-player Trials, Treasure Dungeons, Deep Dungeons, Field Operations, Variant Dungeons), reicht 15 statt 5 Yalm, belebt auch
+sie im Kampf in der offenen Welt und in einer Liste von Inhaltsarten erlaubt (Instanced Dungeons, Guildhests, 4-player
+Trials, Treasure Dungeons, Deep Dungeons, Field Operations, Variant Dungeons), reicht 15 statt 5 Yalm, belebt auch
 Spieler außerhalb der Gruppe, wirkt 8 statt 5 s und hat 360 s Wiederverwendung (offizielle Patchnotes 7.3, wörtlich gelesen 26.12.2026); Prüfungen
 und Raids für acht nennt die Liste nicht. Im Kampf
 zählt sie erst, seit die Feder dort erlaubt ist.
@@ -866,7 +873,14 @@ Beschwörer, dann die übrigen Schadensausteiler — RSRs Staffel Tank/Heiler, E
 jeder Heilung — für ihn als Tester sind beide Stellungen möglich. Abweichend vom Wiki: „Always use
 Swiftcast to Raise" gilt bei ihm wörtlich — Swiftcast bleibt für Wiederbelebungen.
 
-**Die Filter in `GetDeath`.** Ausgeschlossen ist eine Figur über 0 LP oder nicht anvisierbar; ein Toter, der sich noch bewegt („Ein Toter in Bewegung: eine Antwort je 75 ms“), als Nichtmitglied Gegner ist („Ein totes Mitglied ist kein Gegner“), nicht zur Menge gehört, die `RaiseType` zulässt (Gruppe, Allianz, außerhalb von Inhalten die übrigen Spieler), über 30 Yalm entfernt ist, keine Sichtlinie hat, den Status `Raise` (148, 1140) oder Resurrection Denied (4263) trägt, Brink of Death trägt, solange `RaiseBrinkOfDeath` aus ist, oder den das Spiel nicht wiederbeleben lässt (`CanBeRaised`). Ebenso ein Toter, auf den ein anderer Spieler eine Wiederbelebung wirkt („Zeitlicher Ablauf: Wirken, Landen, Annehmen“), außer die eigene Spontaneität läuft schon und die fremde landet erst nach dem nächsten GCD und einem ganzen weiteren (A693). Ein Körper gleitet nach dem Tod
+**Die Filter in `GetDeath`.** Ausgeschlossen ist eine Figur über 0 LP oder nicht anvisierbar; ein Toter, der sich noch
+bewegt („Ein Toter in Bewegung: eine Antwort je 75 ms“), als Nichtmitglied Gegner ist („Ein totes Mitglied ist kein
+Gegner“), nicht zur Menge gehört, die `RaiseType` zulässt (Gruppe, Allianz, außerhalb von Inhalten die übrigen Spieler),
+über 30 Yalm entfernt ist, keine Sichtlinie hat, den Status `Raise` (148, 1140) oder Resurrection Denied (4263) trägt,
+Brink of Death trägt, solange `RaiseBrinkOfDeath` aus ist, oder den das Spiel nicht wiederbeleben lässt (`CanBeRaised`).
+Ebenso ein Toter, auf den ein anderer Spieler eine Wiederbelebung wirkt („Zeitlicher Ablauf: Wirken, Landen, Annehmen“),
+außer die eigene Spontaneität läuft schon und die fremde landet erst nach dem nächsten GCD und einem ganzen weiteren
+(A693). Ein Körper gleitet nach dem Tod
 Bruchteile einer Sekunde (Protokoll vom 14.11.2026: bis 0,7 s); danach liegen Leichen ruhig und sind anvisierbar (seine
 Bestätigung), sodass Bewegung und Anvisierbarkeit als Ursache langer Spannen ausscheiden.
 
@@ -1024,7 +1038,11 @@ sie ein Leben rettet (ihr Ziel trägt einen Zustand, der am Ende tötet); sonst 
   Mindestabstand, damit die Animationssperre von Spontaneität den folgenden GCD nicht hinauszögert. Ihre Dokumentation
   behauptete das Gegenteil (warten, bis nur noch so viel übrig ist; C121, A339). Den Leser entfernte Upstream im Juni
   2025 (22fca7d86); an den ausbleibenden Wiederbelebungen hatte sie keinen Anteil. Wieder verdrahtet, gewönne sie wenig
-  und kostete viel. Bis zum Fenster w deckt die Ausführungssperre denselben Abstand; gemessen ist w die Sperre selbst samt Rest, ohne Messung 0,5 s. Darüber verhinderte sie ohne Messung ein Hinauszögern um höchstens den Teil der Animationssperre, der über 0,5 s hinausreicht – Zehntelsekunden; die Sperre einer Aktion steht in keinem Spielblatt. Dafür wartete die Wiederbelebung in jedem Fenster zwischen w und dem Wert einen ganzen GCD, weil `SwiftcastComingForRaise` das harte Wirken zurückhält, solange Spontaneität bereitsteht.
+  und kostete viel. Bis zum Fenster w deckt die Ausführungssperre denselben Abstand; gemessen ist w die Sperre selbst
+  samt Rest, ohne Messung 0,5 s. Darüber verhinderte sie ohne Messung ein Hinauszögern um höchstens den Teil der
+  Animationssperre, der über 0,5 s hinausreicht – Zehntelsekunden; die Sperre einer Aktion steht in keinem Spielblatt.
+  Dafür wartete die Wiederbelebung in jedem Fenster zwischen w und dem Wert einen ganzen GCD, weil
+  `SwiftcastComingForRaise` das harte Wirken zurückhält, solange Spontaneität bereitsteht.
   Nach einem gewirkten Zauber ist das Fenster ohnehin klein: Glare III wirkt 1,5 s bei 2,5 s Abklingzeit (Spielblatt,
   ohne Zaubertempo), es bleibt etwa 1 s abzüglich der Sperre nach dem Wirken. Ab einem Wert in dieser Größe (geschätzt
   um 0,9 s) schöbe ein Heiler, der nur wirkt, Spontaneität nie ein, und die Wiederbelebung käme erst nach einem
@@ -1072,7 +1090,12 @@ nicht messbar. Ohne Upstreams Einschränkung auf feindliche Ziele holte, wer sie
   4. Es gibt etwas zu schützen: Die Aktion ist die Wiederbelebung eines anderen. Oder ein solcher Zauber endet erst nach ihr, oder BossModReborn sagt einen Raidwide oder
      Tankbuster auf ihn nach ihr voraus, innerhalb ihres Minderungsfensters (`BMRRaidwideMitWindow`,
      `BMRTankbusterMitWindow`); oder er selbst oder ein Mitglied steht in der kritischen Klasse (Konzept 07,
-     „Gefährdungsklassen statt einer Kette von Kurzschlüssen“).  Mit der Option aus handelt RSR unter dem Schutz sofort wie ohne ihn, auch mit Schaden und Buffs (ihr Text: „Off: you act as usual right away“). Das ist die Variante „Sperre ganz aufheben“ als Wahl des Spielers, der Schaden höher gewichtet: 2 GCDs mehr Schaden, dafür trifft ein angekündigter Treffer im Fenster ihn mit rund 20 % LP und Sterbenselend. Upstreams Warten über das ganze Fenster ist keine Stellung der Option; es kostet die Vorbereitung vor dem Treffer danach (Befund aus M4) und schützt nur, wo die Regel ohnehin wartet.
+     „Gefährdungsklassen statt einer Kette von Kurzschlüssen“). Mit der Option aus handelt RSR unter dem Schutz sofort
+     wie ohne ihn, auch mit Schaden und Buffs (ihr Text: „Off: you act as usual right away“). Das ist die Variante
+     „Sperre ganz aufheben“ als Wahl des Spielers, der Schaden höher gewichtet: 2 GCDs mehr Schaden, dafür trifft ein
+     angekündigter Treffer im Fenster ihn mit rund 20 % LP und Sterbenselend. Upstreams Warten über das ganze Fenster
+     ist keine Stellung der Option; es kostet die Vorbereitung vor dem Treffer danach (Befund aus M4) und schützt nur,
+     wo die Regel ohnehin wartet.
 
   `DefenseTrace.log` schreibt je Fenster einmal, ob und warum RSR den Schutz für eine solche Aktion aufgibt
   („raise protection given up for <Aktion>: <Treffer> lands … s after it" oder „… <Mitglied> is about to die") oder hält
@@ -1204,9 +1227,12 @@ fehlende Vorhersage (`float.MaxValue`) zählt nicht als Treffer im Fenster (`Rai
 
 ## Die Ausführungssperre und `IgnoreClipping`
 
-**`IBaseAction.IgnoreClipping` wird an der Sperre der Wahl gelesen** (`CustomRotation.Ability`, A388): Das Fenster vor dem GCD (`ActionHelper.AbilityClipWindow`, ohne Messung 0,5 s) bleibt für Fähigkeiten gesperrt, außer wenn `Invoke` keinen GCD gefunden hat – dann gibt es nichts
+**`IBaseAction.IgnoreClipping` wird an der Sperre der Wahl gelesen** (`CustomRotation.Ability`, A388): Das Fenster vor
+dem GCD (`ActionHelper.AbilityClipWindow`, ohne Messung 0,5 s) bleibt für Fähigkeiten gesperrt, außer wenn `Invoke`
+keinen GCD gefunden hat – dann gibt es nichts
 zu clippen, wie es das Flag seit Upstream `4ec1a3a1c` (2023) meinte – und außer der Heilfähigkeit für ein Mitglied in
-Klasse 1 (Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“): Sie geht an diesem Fenster in `CanDoAnAction` und `DoAction` und an einer eingereihten Aktion vorbei. Ein Leser in `DoAction` für jede Fähigkeit ist
+Klasse 1 (Konzept 07, „Die Notfallheilung zwischen zwei Zaubern“): Sie geht an diesem Fenster in `CanDoAnAction` und
+`DoAction` und an einer eingereihten Aktion vorbei. Ein Leser in `DoAction` für jede Fähigkeit ist
 ausgeschlossen („Ausgeschlossen“).
 
 ## Grenzen des Nachweises

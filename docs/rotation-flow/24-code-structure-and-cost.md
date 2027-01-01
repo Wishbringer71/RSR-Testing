@@ -264,7 +264,8 @@ die Zeit tragen (A310); die Kostenzeile weist sie nicht als eigenen Posten aus. 
 55 % der Durchläufe sperrte das Tor ohnehin, und diese Durchläufe trugen 50 bis 55 % der Zeit des Rotationsschritts.
 Das Tor sperrt, solange vom laufenden Zauber mehr bleibt als der Vorlauf (`CalculatedActionAhead`), und in der
 Animationssperre (`ActionUpdater.CanDoAction`); gemessen wurde mit einem Tor, das den ganzen Zauber sperrte, sobald er
-länger war als der Vorlauf. Heute öffnet es im letzten Vorlauf jedes Zaubers, der Anteil ist also kleiner. Überspringen spräche 0,1 bis 0,2 ms je Frame frei, rund 1 % der Framezeit bei 60 Bildern (gemessen
+länger war als der Vorlauf. Heute öffnet es im letzten Vorlauf jedes Zaubers, der Anteil ist also kleiner. Überspringen
+spräche 0,1 bis 0,2 ms je Frame frei, rund 1 % der Framezeit bei 60 Bildern (gemessen
 13.11.2026, A765; Weißmagier und Beschwörer, Builds f16ff5976 und dca6fb8e8, 40 Kämpfe; der Schritt kostet im Mittel
 0,21 bis 0,39 ms je Frame). Im Kampf ist das nicht zu sehen, und die Ruckler am ersten Pull (Übersetzung) berührt es
 nicht.
@@ -322,7 +323,9 @@ statische Bedingung, die ihre Werte als Zustand bekommt, damit der allgemeine We
 
 Status über die ganze Gruppe und Unverwundbarkeit fragt der Fork über die gemeinsamen Funktionen von `StatusHelper`, die
 Upstream 7.5.8.4 eingeführt hat (`AnyPartyMemberHasStatus`, `HasInvincibleStatus`), statt eigener Schleifen über
-`StatusList`: der Tank-Limit-Break auf der Gruppe (Konzept 09, „Living Dead ist ein Zeitproblem, kein Zustandsproblem“) und die Unverwundbarkeit eines getroffenen Ziels (Konzept 08, „Heilung vor dem angekündigten Treffer“). Ebenso lesen die Schleifen, die je Frame über die Status der Gruppe laufen, die Status über
+`StatusList`: der Tank-Limit-Break auf der Gruppe (Konzept 09, „Living Dead ist ein Zeitproblem, kein Zustandsproblem“)
+und die Unverwundbarkeit eines getroffenen Ziels (Konzept 08, „Heilung vor dem angekündigten Treffer“). Ebenso lesen die
+Schleifen, die je Frame über die Status der Gruppe laufen, die Status über
 `StatusHelper.GetStatuses` (Code-Review des Merges, 17.11.2026): DoTs auf der Gruppe (`DotOnParty`), gemessene
 Heilminderung (`HealReduction`), Heilung anderer (`HealFromOthers`), die Wahl des Reinigungsziels
 (`TargetUpdater.HealTarget`) und die Statusbedingung jeder Aktion (`ActionBasicInfo.IsStatusNeeded`, wie Upstream ohne
@@ -573,7 +576,9 @@ läuft weiter. *Gilt:* Die Ziellisten lassen solche Figuren aus (`HasNativeState
 `StatusHelper.GetStatuses`, das das Feld der Figur selbst liest und keine virtuelle Funktion ruft. Eine Schleife direkt
 über `Svc.Objects`, die jede Figur des Spiels sieht, fragt vor einem Cast-Getter `HasNativeState` im selben Rumpf.
 *Fall:* Seine Meldung vom 06.12.2026 zeigt den Abbruch zweimal, aus `ActionPenaltyWatch.Update` (seit ce7866f7c,
-29.10.2026); von den zwölf Schleifen über die Tabelle (gezählt 06.12.2026, A1028) las nur diese Cast-Daten, die übrigen lesen keine; `TankbusterForecast.LongestCopy` liest Status aus dem Feld der Figur und fängt dazu jede Ausnahme selbst. *Bleibt:* Dalamuds
+29.10.2026); von den zwölf Schleifen über die Tabelle (gezählt 06.12.2026, A1028) las nur diese Cast-Daten, die übrigen
+lesen keine; `TankbusterForecast.LongestCopy` liest Status aus dem Feld der Figur und fängt dazu jede Ausnahme selbst.
+*Bleibt:* Dalamuds
 `StatusList` in Upstreams Zeilen (Phantomjob, Diagnosefenster; „Eine Suche, austauschbare Bedingungen“); ob sie Figuren
 ohne Statusverwaltung lesen, ist unbelegt; tun sie es, fällt dort ein Frame des Phantomjobs oder des Fensters aus.
 
@@ -773,7 +778,8 @@ drei Arten (`FileReplace.Write`).
   sagt RSR es, statt sie zu bestätigen.
 - *Wiederherstellen* (A1562): Eine Sicherung, die sich nicht lesen lässt oder keine Einstellungen enthält, ändert nichts; RSR sagt es, und die Datei bleibt,
   wo sie liegt. Sonst liefen nach „Restore configs“ lauter Voreinstellungen, bestätigt als wiederhergestellt. Eine lesbare gilt sofort, auch für die
-  Optionen der laufenden Rotation und der des Inhalts: Eine Rotation hält ihre Werte in eigenen Feldern und liest sie sonst erst beim Jobwechsel. Dasselbe gilt nach dem Zurücksetzen aller Einstellungen.
+  Optionen der laufenden Rotation und der des Inhalts: Eine Rotation hält ihre Werte in eigenen Feldern und liest sie
+  sonst erst beim Jobwechsel. Dasselbe gilt nach dem Zurücksetzen aller Einstellungen.
 - Die Spur nennt jede Verweigerung mit Dateiname und Windows-Fehlernummer und den Ausgang; ins Dalamud-Protokoll kommt
   nur der endgültige Fehlschlag als Warnung.
 
@@ -1004,7 +1010,8 @@ englische Zeichenketten im Aufruf, der sie zeichnet; kein Schlüssel nannte sie,
 - *Grenze:* Die Zustandszeile der Serverleiste entsteht beim Wechsel des Zustands; nach einem Sprachwechsel steht dort bis
   zum nächsten Wechsel das Wort der alten Sprache.
 - *Neue Texte aus einem Sync:* `check_ui_texts.py` liest die Zeichenaufrufe der Fenster, Befehle und Einblendungen und
-  meldet jeden festen Text, der nicht über `Loc` geht; was englisch bleibt, steht mit Grund in `ui_texts.json`. Ohne diese Prüfung kämen mit jedem Upstream-Fenster neue englische Texte hinzu, die kein Build
+  meldet jeden festen Text, der nicht über `Loc` geht; was englisch bleibt, steht mit Grund in `ui_texts.json`. Ohne
+  diese Prüfung kämen mit jedem Upstream-Fenster neue englische Texte hinzu, die kein Build
   bemerkt.
 - *Optionen:* (0) Nullvariante: Wer Deutsch einstellt, bekommt eine deutsche Einstellungsliste unter einer englischen
   Einführung. (1) Jeden Text in die Aufzählung `UiString` umziehen, wie Upstream es tut: zwei Stellen je Text, und der
@@ -1188,9 +1195,8 @@ Dalamud-Verteilung, die es beim Push holt; kommt danach eine neue zum Spieler, p
 ### Zustand der Remote-Branches
 
 *Anlass:* Eine Aussage über Remote-Branches ohne Messung trägt einen alten Stand weiter: Am 16.12.2026 wurden ihm zwei
-Branches als Löschfälle genannt, die schon gelöscht waren (A1082). `check_sync_state.py` maß bis dahin nur lokale
-Branches gegen ihren Remote. Ein Remote-Branch kam in keiner Messung vor, also widersprach auch nichts der
-weitergetragenen Aussage.
+Branches als Löschfälle genannt, die schon gelöscht waren (A1082). Misst das Skript nur lokale Branches gegen ihren
+Remote, widerspricht einer solchen Aussage nichts.
 *Anforderung:* Jede Aussage über Remote-Branches stützt sich auf eine Messung im selben Abschnitt der Sitzung. Der
 Sitzungsbrief nennt bei jedem Sitzungsbeginn und nach jeder Komprimierung jeden Remote-Branch von `origin`, dessen
 Änderungen `origin/main` vollständig enthält, unter derselben Id oder als gleicher Patch. Das sind die Löschfälle nach
@@ -1205,8 +1211,8 @@ Remotes. Sein Selbsttest verlangt:
 - einen frisch von `main` angelegten Branch gesondert, nicht als Löschfall;
 - „keiner“, wenn keiner gemergt ist.
 
-`session_brief.py` gibt die Ausgabe ab den lokalen Branches vollständig wieder; vorher waren es die letzten sechs
-Zeilen, und die schnitten eine längere Liste ab.
+`session_brief.py` gibt die Ausgabe ab den lokalen Branches vollständig wieder; eine feste Zahl letzter Zeilen
+schnitte eine längere Liste ab.
 *Preis:* ein `git cherry` je Remote-Branch, beim Sitzungsbeginn und nach einer Komprimierung. Ob ich eine Aussage
 trotzdem ohne Messung mache, entscheidet kein Skript. Der Brief stellt der Aussage aber die Messung daneben.
 *Branch ohne eigene Änderung* (A1518): Ein Branch, der auf einem Stand steht, den `main` selbst einmal hatte, trägt keinen
@@ -1273,7 +1279,12 @@ Fehlbilder folgten:
 
 Am alten Stand schlagen beide Fälle fehl.
 
-*Erkennung des Abschnitts:* Die Anforderungen eines Konzepts sind jede Tabellenzeile unter einer Überschrift, die „Anforderungen“ nennt (`## Anforderungen und tragende Annahmen`, `## PvP: Anforderungen …`), oder unter einer Zeile, die hervorgehoben damit beginnt (`*Anforderungen:*`, `**Anforderungen …**`), je bis zur Leerzeile nach der Tabelle. Ein Fließtext, der das Wort nur nennt, beginnt keinen Abschnitt. Grund: Erkennt der Hook eine der beiden Formen nicht, gilt ein Konzept mit Anforderungen als eines ohne, und seine eine Runde wird abgewiesen (A1190). Der Selbsttest hält beide Formen und den Fließtext als Fälle.
+*Erkennung des Abschnitts:* Die Anforderungen eines Konzepts sind jede Tabellenzeile unter einer Überschrift, die
+„Anforderungen“ nennt (`## Anforderungen und tragende Annahmen`, `## PvP: Anforderungen …`), oder unter einer Zeile, die
+hervorgehoben damit beginnt (`*Anforderungen:*`, `**Anforderungen …**`), je bis zur Leerzeile nach der Tabelle. Ein
+Fließtext, der das Wort nur nennt, beginnt keinen Abschnitt. Grund: Erkennt der Hook eine der beiden Formen nicht, gilt
+ein Konzept mit Anforderungen als eines ohne, und seine eine Runde wird abgewiesen (A1190). Der Selbsttest hält beide
+Formen und den Fließtext als Fälle.
 
 ### Bewertung jeder Upstream-Änderung
 
@@ -1349,7 +1360,15 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
     eines dazu: einen sauberen Checkout genau des gepushten Commits. Ohne ihn kann ein Stand, der nur lokal besteht,
     eine Prüfung grün machen (A891: eine ungetrackte Datei).
   - Das Pre-Push-Gate (`pre_push_gate.py`, aus `.githooks/pre-push`) bringt das hierher. Es lässt nur `HEAD` aus einem
-    sauberen Arbeitsbaum durch, dann alle Prüfungen samt den Modellen nach Option 8 (`model_code_changed.py`, für Gate und CI ein Ort; Vergleichsbasis im Gate ist der Stand des Remote-Branches, sonst `HEAD`), den Build mit den Schaltern der CI (`cloud_build.sh`, ebenso ein Ort), die Commit-Kennung in der Baugruppe (`check_build_commit.sh`, ebenso), die Ablage der Einstellungen (`settingscheck`), die gelernten Tabellen (`revision_harness`), `latest.zip` und den Generator, wenn der Push ihn ändert. Die Selbsttests der Compilerschalter (Option 5) laufen nur in der CI. Preis: Ändert ein Push die Proben oder die Compilerfassung, prüft erst der nächste GitHub-Lauf, ob die Schalter greifen; spätestens der Lauf vor dem Release, weil er ohne Vorstand alle Proben startet. Bis dahin kann eine Warnung, die ein Schalter fangen sollte, unbemerkt durch den Build gehen. Auf `main` lässt es `check_release_note` aus:
+    sauberen Arbeitsbaum durch, dann alle Prüfungen samt den Modellen nach Option 8 (`model_code_changed.py`, für Gate
+    und CI ein Ort; Vergleichsbasis im Gate ist der Stand des Remote-Branches, sonst `HEAD`), den Build mit den
+    Schaltern der CI (`cloud_build.sh`, ebenso ein Ort), die Commit-Kennung in der Baugruppe (`check_build_commit.sh`,
+    ebenso), die Ablage der Einstellungen (`settingscheck`), die gelernten Tabellen (`revision_harness`), `latest.zip`
+    und den Generator, wenn der Push ihn ändert. Die Selbsttests der Compilerschalter (Option 5) laufen nur in der CI.
+    Preis: Ändert ein Push die Proben oder die Compilerfassung, prüft erst der nächste GitHub-Lauf, ob die Schalter
+    greifen; spätestens der Lauf vor dem Release, weil er ohne Vorstand alle Proben startet. Bis dahin kann eine
+    Warnung, die ein Schalter fangen sollte, unbemerkt durch den Build gehen. Auf `main` lässt es `check_release_note`
+    aus:
     Dort steht nach einem Release bis zum nächsten Merge der Text des vorigen. Was es vor Schreibzugriffen seiner
     Prüfungen schützt, steht unter „Pre-Push-Gate: keine Prüfung schreibt in das pushende Repository“.
     *Jedes Prüfskript des Workflows läuft auch hier* (A1594): `run_ci_checks.py` liest seine Liste aus `build.yaml`, einzeilige

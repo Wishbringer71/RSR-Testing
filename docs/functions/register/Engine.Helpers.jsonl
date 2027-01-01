@@ -103,7 +103,7 @@
 {"k":"ActionTooltip.OnlyInvestigates(uint)","c":"7008c0843bca","t":"7239258580ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.PotencyPerGaugePoint(uint)","c":"9f3fbb00ae6a","t":"e43733531f51","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.RaidBuffShare(uint)","c":"336f7d8b7725","t":"a11ddbd7ec6d","w":"reader-03-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"ActionTooltip.RaisesDamage(uint)","c":"47e8a444a5c1","t":"fb4069b32391","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.RaisesDamage(uint)","c":"47e8a444a5c1","t":"c58af416e524","w":"session-1716","s":"2027-01-01T00:30Z","v":[]}
 {"k":"ActionTooltip.ReachesParty(uint)","c":"f6334a1d8965","t":"baf1e2e75660","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.StatedShapeBeforeYou(uint)","c":"2873da30575e","t":"33e72eb8dbe9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.StatesDamage(uint)","c":"7724915b43c7","t":"1744f926b2ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
@@ -715,7 +715,7 @@
 {"k":"DotTickTracker.FloorDiv(long, long)","c":"205fa56d4a61","s":"2026-12-31T18:00Z"}
 {"k":"DotTickTracker.RecordTick(ulong, long)","c":"df1efe971526","x":"Stores the time of a tick on the object in milliseconds; once many objects are kept, it first drops those without a tick for minutes.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"DotTickTracker.TryGetNextTick(ulong, long, out long)","c":"1d5b5c0126db","x":"Predicts the first tick on the object after the given time, in milliseconds; false with 0 when no tick on it was ever seen.","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"DowntimeHold","c":"55c56d0376b4","t":"2e7dc0fc34e8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DowntimeHold","c":"55c56d0376b4","t":"f199d22ad5bb","w":"session-1716","s":"2027-01-01T00:30Z","v":[]}
 {"k":"DowntimeHold.After(float, float, float)","c":"d70d3b79a196","s":"2026-12-31T18:00Z"}
 {"k":"DowntimeHold.BurstWaits(float)","c":"c01a1e7c8ce7","t":"326e6689a992","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DowntimeHold.DanceNow(IBaseAction, float, float)","c":"18e262abeba8","t":"f64372a04f25","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
@@ -922,7 +922,7 @@
 {"k":"GroupBurstWatch","c":"60fd09c72290","t":"47a1a23faeda","w":"reader-05-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"GroupBurstWatch.ActiveOn(IBattleChara?, IBattleChara?)","c":"269bbdad7ca6","t":"5370db90789f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"GroupBurstWatch.AnySeen","c":"5da4e6634706","t":"c36f7cad42c2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"GroupBurstWatch.CollectBuffs(List<DowntimeHold.RaidBuff>, float, float)","c":"31bec1e7fc00","t":"92750d021565","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"GroupBurstWatch.CollectBuffs(List<DowntimeHold.RaidBuff>, float, float)","c":"31bec1e7fc00","t":"6ff2b2837ced","w":"session-1716","s":"2027-01-01T00:30Z","v":[]}
 {"k":"GroupBurstWatch.FindRaidStatus","c":"50d41bf60c47","t":"3f96cf6bae6d","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"GroupBurstWatch.IsMember(ulong)","c":"f0d0cf7b3299","t":"f21ceff267bc","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"GroupBurstWatch.LaysRaidBuff(ActionEffectSet, ulong, out uint, out int, out bool)","c":"51a1aa8822e0","t":"3f012e4027ad","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
@@ -1428,7 +1428,7 @@
 {"k":"OwnSpeed.TryReadMeal(out ushort, out float)","c":"be06956363a2","t":"b66b133a967b","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OwnSpeed.Watch(int)","c":"45b6aac2c20b","t":"b92ea121325b","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OwnSpeed.WriteEnd()","c":"888808d9e6d6","t":"848275968241","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"OwnWindows","c":"be3b21315f59","t":"fd8d83fe66f0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OwnWindows","c":"be3b21315f59","t":"2266b2066318","w":"session-1716","s":"2027-01-01T00:30Z","v":[]}
 {"k":"OwnWindows.All","c":"55b49e8a718f","t":"efdc1a681df4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnWindows.AnotherRuns(IBaseAction?)","c":"f8c977178c88","t":"51a43db126e7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnWindows.Dance","c":"e9a09e34d5de","t":"373d7624a933","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}

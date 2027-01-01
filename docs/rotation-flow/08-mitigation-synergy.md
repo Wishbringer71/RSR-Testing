@@ -152,7 +152,11 @@ mit der geringsten Maximalgesundheit den höchsten Anteil, und genau diesen Ante
 je Aktion ab.
 
 **Vorgabe des Auftraggebers, wörtlich:**
-„wenn schaden nur 10% auf spieler mit geringster maxhp verursacht, dann reicht ein schild, was 10% blockiert. oder sogar weniger bis kein schild. wenn ein schaden 70% verursacht von maxhp des geringsten spielers, dann sollte das schild moeglichst hoch sein, optimal 70%." Und die Ausnahme: „die aktuelle hp liegt unter dem schadenswert. dann waere aber eine heilung sinnvoll bis max maxhp. wenn dann die hp unter dem schadenswert liegt, sollte zusaetzlich geschildet werden. bzw. der schadensoutput reduziert."
+„wenn schaden nur 10% auf spieler mit geringster maxhp verursacht, dann reicht ein schild, was 10% blockiert. oder sogar
+weniger bis kein schild. wenn ein schaden 70% verursacht von maxhp des geringsten spielers, dann sollte das schild
+moeglichst hoch sein, optimal 70%." Und die Ausnahme: „die aktuelle hp liegt unter dem schadenswert. dann waere aber
+eine heilung sinnvoll bis max maxhp. wenn dann die hp unter dem schadenswert liegt, sollte zusaetzlich geschildet
+werden. bzw. der schadensoutput reduziert."
 
 | Lage des schwächsten Mitglieds | Antwort |
 |---|---|
@@ -206,11 +210,14 @@ als Anteil der Gesundheit feststeht. Gemessen an den Wirktexten trifft das auf k
   (400). Ihre Größe hängt an der Heilkraft, nicht an der Gesundheit des Ziels. Zwischen ihnen wählt keine Regel nach
   der Größe des Treffers; für sie entscheidet die Treffergröße, ob ein Mittel geht oder alle („Gestreckt wird vor kleinen
   Treffern, gestapelt vor großen“). Eine Auswahl unter ihnen nach Größe brächte im Kampf nichts (A1660):
-  - 100 Potenz sind im Median 4 % der LP eines Mitglieds (rund 22.000 Heilungen aus 29 Mitschnitten, 31.12.2026). Panhaima hält damit rund 8 % je Barriere, Consolation 10 %, Holos 12 %, Göttliche Umarmung 16 %.
-  - Eine Barriere, die kleiner ist als der Treffer, geht ganz auf; welche von beiden zuerst liegt, ändert die Summe nicht. Falsch gewählt sein kann nur eine, die größer ist als der Treffer. Von 583 gemessenen Flächentreffern
+  - 100 Potenz sind im Median 4 % der LP eines Mitglieds (rund 22.000 Heilungen aus 29 Mitschnitten, 31.12.2026).
+    Panhaima hält damit rund 8 % je Barriere, Consolation 10 %, Holos 12 %, Göttliche Umarmung 16 %.
+  - Eine Barriere, die kleiner ist als der Treffer, geht ganz auf; welche von beiden zuerst liegt, ändert die Summe
+    nicht. Falsch gewählt sein kann nur eine, die größer ist als der Treffer. Von 583 gemessenen Flächentreffern
     (Stand 25.12.2026) liegen 4 % unter 8 % und 7 % unter 12 %.
   - Auch dort verfällt der Rest nicht mit dem Treffer: Er steht seine 15 bis 30 s weiter. Und die meisten dieser Treffer öffnen die Flächenabwehr nicht („Skip mitigation for small area casts“).
-  - Ab 25 % (78 % der Treffer) gehen ohnehin alle bereiten Mittel. Wo die Art zählt statt der Größe – Panhaima für eine Folge von Treffern –, entscheidet die Serie, nicht der einzelne Treffer („Reaktive Gruppenheilung in eine
+  - Ab 25 % (78 % der Treffer) gehen ohnehin alle bereiten Mittel. Wo die Art zählt statt der Größe – Panhaima für eine
+    Folge von Treffern –, entscheidet die Serie, nicht der einzelne Treffer („Reaktive Gruppenheilung in eine
     Trefferserie: Glockenspiel, Makrokosmos, Panhaima, Seraphenlehre“).
   - Steadfast Stance (10 % der LP, Kreszentia) folgt derselben Rechnung und geht mit der geöffneten Flächenabwehr neben der Barriere des Jobs.
 
@@ -478,13 +485,17 @@ Pictomancer und Tänzer, deren Text ohne Ausnahme gilt.
 - **Ein angekündigter Tankbuster allein ist kein Grund.** Er ist genau das Signal, das die Einzelabwehr öffnet; wiche
   die Rückhaltung ihm, wäre sie in dem Moment aufgelöst, in dem sie gefragt ist — zwei Tankbuster in Folge verlören
   beide die Streckung.
-- **Ein gemessener Tankbuster, der den Tank in die kritische Klasse brächte, ist einer** (A1659), wie beim Flächentreffer. Gerechnet wird mit `AimedTankbusterLeaves`: LP jetzt, dazu die Barriere, die beim Treffer noch steht,
+- **Ein gemessener Tankbuster, der den Tank in die kritische Klasse brächte, ist einer** (A1659), wie beim
+  Flächentreffer. Gerechnet wird mit `AimedTankbusterLeaves`: LP jetzt, dazu die Barriere, die beim Treffer noch steht,
   weniger der gemessene Anteil unter der dann noch liegenden Minderung (Konzept 13, „Die Tankbuster-Tabelle“); bleibt höchstens `HealthForDyingTanks`, weicht die Rückhaltung.
-  - *Im Kampf:* Der Tank steht bei 55 %, ein gemessener Tankbuster nimmt 50 %. Der Weißmagier hat Göttlichen Segen gelegt; mit ihm bleiben rund 10 %. Wasserschleier geht jetzt vor dem Treffer dazu, statt erst danach, wenn der Tank
+  - *Im Kampf:* Der Tank steht bei 55 %, ein gemessener Tankbuster nimmt 50 %. Der Weißmagier hat Göttlichen Segen
+    gelegt; mit ihm bleiben rund 10 %. Wasserschleier geht jetzt vor dem Treffer dazu, statt erst danach, wenn der Tank
     in der kritischen Klasse steht. Steht er bei 95 %, bleibt Wasserschleier für den nächsten Treffer.
-  - *Wie oft:* Von 188 gemessenen Tankbustern (Stand 25.12.2026) nimmt der mittlere ohne Minderung 33 %, jeder zehnte 68 % und mehr, vier 85 % und mehr. Ein voller Tank löst die Freigabe also fast nie aus, ein angeschlagener oft.
+  - *Wie oft:* Von 188 gemessenen Tankbustern (Stand 25.12.2026) nimmt der mittlere ohne Minderung 33 %, jeder zehnte 68
+    % und mehr, vier 85 % und mehr. Ein voller Tank löst die Freigabe also fast nie aus, ein angeschlagener oft.
   - *Preis:* Das zweite Mittel fehlt für einen weiteren Tankbuster in seiner Abklingzeit. Er ist kleiner als ein toter Tank jetzt.
-  - *Beim Tank selbst* ändert sich wenig: Ein bekannter Tankbuster löst seine Rückhaltungen im Pull schon, und was er wofür nimmt, entscheidet der Plan (Konzept 09, „Gemessener Tankbuster: das geringste Mittel“).
+  - *Beim Tank selbst* ändert sich wenig: Ein bekannter Tankbuster löst seine Rückhaltungen im Pull schon, und was er
+    wofür nimmt, entscheidet der Plan (Konzept 09, „Gemessener Tankbuster: das geringste Mittel“).
   - *Ohne Antwort* bleibt die Rechnung bei einem nie gemessenen Treffer, bei mehreren zugleich auf denselben Tank und bei einer Vorhersage ohne Aktion; dort gilt Klasse 1.
 - **Unverwundbare zählen nicht:** Ein Tank unter Hallowed Ground oder Superbolide steht absichtlich
   niedrig und ist durch den Treffer nicht gefährdet.
@@ -578,11 +589,19 @@ Für den Tank kommen die große Minderung, Schutzwall und die Reserve des Tankbu
 
 Ein lebender Wiederbeleber ändert daran nichts. Die Prüfung gilt je Kampf: Nach seiner Angabe kehrt ein toter
 Heiler zwischen zwei Kämpfen zum Startpunkt zurück – nach jedem Trash-Pull ebenso wie nach einem Boss, auch im Allianz-Raid.
-Im laufenden Kampf geschieht das nicht (A1661): Von 1.043 Toden im Kampf aus 29 Mitschnitten (Dezember 2026) stand kein Heiler ohne Wiederbelebung wieder auf und ein einziger Damage Dealer möglicherweise (35 s nach dem Tod, ohne
-Schwäche). Ein lebender Heiler, der die Gruppe vom Startpunkt aus nicht erreicht, braucht deshalb keine Regel. In Prüfungen und Normal-Raids ist der Bosskampf ein durchgehender Kampf, Trash ist dort selten.
+Im laufenden Kampf geschieht das nicht (A1661): Von 1.043 Toden im Kampf aus 29 Mitschnitten (Dezember 2026) stand kein
+Heiler ohne Wiederbelebung wieder auf und ein einziger Damage Dealer möglicherweise (35 s nach dem Tod, ohne
+Schwäche). Ein lebender Heiler, der die Gruppe vom Startpunkt aus nicht erreicht, braucht deshalb keine Regel. In
+Prüfungen und Normal-Raids ist der Bosskampf ein durchgehender Kampf, Trash ist dort selten.
 
 **Seine Angaben** (25.10.2026). *Hinweis:*
-„ist berücksichtigt, dass der tank mehr minderungen nehmen muss, wenn heiler tot ist und kein rezzer für heiler bereitsteht?" – ohne Heilung bleibt jeder Schaden. *Hinweis:* „vielleicht hat ja ein anderer spieler eine phoenixfeder oder man selbst. dann muss man das eigene sterben lange genug hinauszögern, bis sich die möglichkeit bietet, zu rezzen." – das Maß ist die Zeit, die er nach dem Heiler noch lebt. *Hinweis:* „es geht um EINEN kampf. zwischen den kämpfen kann der heiler zurück zum ausgang bei instanzen gehen. auch bei ally-raids. also muss nicht zwischen trashmob-pulls und boss unterschieden werden. nur bei prüfungen und normal-raids ist es ein durchgehender kampf, da sind dann aber seltener trashmobs."
+„ist berücksichtigt, dass der tank mehr minderungen nehmen muss, wenn heiler tot ist und kein rezzer für heiler
+bereitsteht?" – ohne Heilung bleibt jeder Schaden. *Hinweis:* „vielleicht hat ja ein anderer spieler eine phoenixfeder
+oder man selbst. dann muss man das eigene sterben lange genug hinauszögern, bis sich die möglichkeit bietet, zu rezzen."
+– das Maß ist die Zeit, die er nach dem Heiler noch lebt. *Hinweis:* „es geht um EINEN kampf. zwischen den kämpfen kann
+der heiler zurück zum ausgang bei instanzen gehen. auch bei ally-raids. also muss nicht zwischen trashmob-pulls und boss
+unterschieden werden. nur bei prüfungen und normal-raids ist es ein durchgehender kampf, da sind dann aber seltener
+trashmobs."
 
 **Mechanik** (Status je Quelle). *Return:* in PvE nicht nutzbar, solange man selbst oder ein Gruppenmitglied im Kampf
 ist; in einer Instanz zum Startpunkt (Fan-Wiki consolegameswiki, „Return"; deckt sich mit seiner Angabe). *Phönixfeder*
@@ -602,12 +621,18 @@ nächsten fälligen Tankbuster statt einer Rückhaltung nach Gesundheit.
 Tod des Heilers länger, gegen einen Boss mit Tankbustern gut ein Viertel, gegen einen ohne gut ein Drittel. Für
 Schadensausteiler ist die Regel nicht gerechnet (ein Heiler als Spieler zählt selbst als lebender Heiler, für ihn gilt
 sie nie); es trägt die Herleitung unter *Warum*. Der Heiler einer Begleitgruppe zählt auch mit
-„Heal and raise party NPCs" aus als lebender Heiler (`DataCenter.AnyLiving`, A1661): Der Schalter sagt, ob der Spieler die Begleiter heilt, nicht, ob ihr Heiler ihn heilt. Ohne diese Zählung gäbe der Tank neben einem heilenden
-Begleiter Pull-Rückhaltung, Staffel und Plan-Reserve auf, und die früh gegebene Abwehr fehlte später im Pull oder beim Tankbuster. Dasselbe gilt für den Tank der Begleitgruppe (`NoTankBeside`). Allein unterwegs gilt die Regel, weil dort niemand heilt.
+„Heal and raise party NPCs" aus als lebender Heiler (`DataCenter.AnyLiving`, A1661): Der Schalter sagt, ob der Spieler
+die Begleiter heilt, nicht, ob ihr Heiler ihn heilt. Ohne diese Zählung gäbe der Tank neben einem heilenden
+Begleiter Pull-Rückhaltung, Staffel und Plan-Reserve auf, und die früh gegebene Abwehr fehlte später im Pull oder beim
+Tankbuster. Dasselbe gilt für den Tank der Begleitgruppe (`NoTankBeside`). Allein unterwegs gilt die Regel, weil dort
+niemand heilt.
 
-**Eine Rückhaltung für Schaden hält auch ohne Heiler** (`HoldSingleDefenseForDamage`), bis der Spieler in der kritischen Klasse steht oder der letzte Einschub vor einem angekündigten Treffer kommt. Sie dauert einen Einschub bis rund 8 s
-(Überhitzung, die laufende Folge des Schnitters), die gehaltenen Mittel kehren nach 90 bis 120 s zurück: Die Abwehr verschiebt sich um weniger als ein Zehntel ihrer Abklingzeit und fällt nicht aus. Sie dafür mitten in den Burst zu
-setzen, kostete Schaden in jedem Fenster und verlängerte den Kampf ohne Heiler. *Gegenthese:* Ohne Heiler ist jeder Treffer endgültig. Er ist es auch einige Sekunden später; gezählt wird, wie viel die Abwehr über den Kampf abfängt, und
+**Eine Rückhaltung für Schaden hält auch ohne Heiler** (`HoldSingleDefenseForDamage`), bis der Spieler in der kritischen
+Klasse steht oder der letzte Einschub vor einem angekündigten Treffer kommt. Sie dauert einen Einschub bis rund 8 s
+(Überhitzung, die laufende Folge des Schnitters), die gehaltenen Mittel kehren nach 90 bis 120 s zurück: Die Abwehr
+verschiebt sich um weniger als ein Zehntel ihrer Abklingzeit und fällt nicht aus. Sie dafür mitten in den Burst zu
+setzen, kostete Schaden in jedem Fenster und verlängerte den Kampf ohne Heiler. *Gegenthese:* Ohne Heiler ist jeder
+Treffer endgültig. Er ist es auch einige Sekunden später; gezählt wird, wie viel die Abwehr über den Kampf abfängt, und
 das bleibt gleich.
 
 **Ausgeschlossen.** *Nur ohne lebenden Wiederbeleber:* ob und wann er wiederbelebt, ist das Verhalten eines anderen
@@ -628,7 +653,8 @@ beobachtet. Die Abwehr schreibt in `DefenseTrace.log`, warum sie offen steht und
 
 **Vor einem angekündigten, gemessenen Flächentreffer wird geheilt, wenn er ein ungeschütztes Mitglied in
 Gefährdungsklasse 1 brächte und die Heilung daran etwas ändert** (`DataCenter.AnnouncedHitCallsForHealFirst`,
-A292, A1662): Mit voller Gesundheit bliebe es über der Linie der Klasse, oder es überlebte einen Treffer, der es jetzt tötet. Sonst heilt der Baum erst nach dem Einschlag, an seinen gewohnten Schwellen. Das ist Stufe 2 seiner
+A292, A1662): Mit voller Gesundheit bliebe es über der Linie der Klasse, oder es überlebte einen Treffer, der es jetzt
+tötet. Sonst heilt der Baum erst nach dem Einschlag, an seinen gewohnten Schwellen. Das ist Stufe 2 seiner
 Vorgabe, wörtlich: „die aktuelle hp liegt unter dem schadenswert. dann waere aber eine heilung sinnvoll bis max
 maxhp." In der Tabelle unter „Die Antwort auf einen eingehenden Treffer" ist das die zweite Zeile; einen Treffer
 unter der aktuellen Gesundheit beantwortet die erste mit Deckung, nicht mit Heilung.
@@ -645,12 +671,17 @@ fehlender Gesundheit — dem Mitglied fehlen mindestens eins minus Trefferanteil
 aufzufüllen. Ein Mitglied bei voller Gesundheit löst nichts aus; für es sind Barriere und Minderung die
 Antwort, und die Schranke öffnet sie für denselben Treffer.
 
-**Ändert die Heilung nichts, geht die Minderung zuerst** (A1662). Ein Treffer von 90 % lässt einem Mitglied bei 95 % noch 5 %, einem vollen 10 %: beide in der kritischen Klasse, beide am Leben. Die Heilung nähme dort nur den ersten
-Einschub vor der Minderung, die jedem Mitglied 9 % und mehr spart. Liegt die Minderung, rechnet die Regel mit dem kleineren Treffer neu; bringt volle Gesundheit das Mitglied dann über die Linie, wird geheilt. Steht es bei 85 %, geht die
+**Ändert die Heilung nichts, geht die Minderung zuerst** (A1662). Ein Treffer von 90 % lässt einem Mitglied bei 95 %
+noch 5 %, einem vollen 10 %: beide in der kritischen Klasse, beide am Leben. Die Heilung nähme dort nur den ersten
+Einschub vor der Minderung, die jedem Mitglied 9 % und mehr spart. Liegt die Minderung, rechnet die Regel mit dem
+kleineren Treffer neu; bringt volle Gesundheit das Mitglied dann über die Linie, wird geheilt. Steht es bei 85 %, geht
+die
 Heilung zuerst: Ohne sie ist es tot, mit ihr steht es bei 10 %.
 - *Wie oft:* 7 % der 583 gemessenen Flächentreffer nehmen 85 % und mehr (Stand 25.12.2026); nur bei ihnen unterscheidet sich die Reihenfolge.
-- *Ein Mindestmaß fehlender Gesundheit braucht es nicht:* Ein Mitglied bei 99 % löst nur noch aus, wenn sein letztes Prozent die Linie oder das Überleben entscheidet, also bei Treffern in einem Prozent Breite.
-- *Preis:* Vor einem Treffer über der vollen Gesundheit, für den keine Minderung bereit ist, wird nicht mehr geheilt. Heilung rettet dort nach der Messung niemanden; fiele er kleiner aus als je gemessen, fehlte sie.
+- *Ein Mindestmaß fehlender Gesundheit braucht es nicht:* Ein Mitglied bei 99 % löst nur noch aus, wenn sein letztes
+  Prozent die Linie oder das Überleben entscheidet, also bei Treffern in einem Prozent Breite.
+- *Preis:* Vor einem Treffer über der vollen Gesundheit, für den keine Minderung bereit ist, wird nicht mehr geheilt.
+  Heilung rettet dort nach der Messung niemanden; fiele er kleiner aus als je gemessen, fehlte sie.
 
 **Ausgeschlossen: die Heilschwellen der Flaggen als Linie** (`HealthAreaAbility`, `HealthAreaSpell`; A292). Die
 Begründung, sie heile nur, wo der Baum ohnehin heilen würde, einen Cast früher, trägt nicht: Ein 45-%-Raidwide drückt eine Gruppe bei 95 % unter 65 %, also ginge vor jedem
@@ -771,13 +802,20 @@ Abklingzeit 180 s.
   fort); die Streckung nach Linderung läuft bis zu deren Ende. Beides folgt seinem Ablauf vom 24.10.2026 und seinem
   Vorschlag vom 23.10.2026 (lohnt nur, solange der Gruppe so viel fehlt – gemessen an seinen Flächenschwellen statt an
   einer neuen Zahl).
-- *Der zweite Druck wartet, solange die Glocke noch Auslösungen einer gelernten Serie bekommt* (`HitSeries.TriggersLeft`, A1663), außer ein Mitglied steht in der kritischen Klasse oder fällt nach dem Verlauf seiner Gesundheit, bevor eine
-  Heilung es erreicht. Jeder ausstehende Treffer heilt mit seinem Stapel 400 statt 200, und der nächste kommt spätestens nach dem gelernten Abstand der Serie. Bleibt er aus, gilt die Serie nach diesem Abstand als vorbei, und der Druck
+- *Der zweite Druck wartet, solange die Glocke noch Auslösungen einer gelernten Serie bekommt*
+  (`HitSeries.TriggersLeft`, A1663), außer ein Mitglied steht in der kritischen Klasse oder fällt nach dem Verlauf
+  seiner Gesundheit, bevor eine
+  Heilung es erreicht. Jeder ausstehende Treffer heilt mit seinem Stapel 400 statt 200, und der nächste kommt spätestens
+  nach dem gelernten Abstand der Serie. Bleibt er aus, gilt die Serie nach diesem Abstand als vorbei, und der Druck
   geht. Die Gruppe steht so lange unter seiner Flächenschwelle; die übrigen Flächenheilungen laufen weiter, als nächste Refugium.
-  - *Gemessen* (29 Mitschnitte vom 01. bis 24.12.2026, alle Weißmagier darin): Nach 17 von 93 zweiten Drücken traf dieselbe Gegneraktion den Weißmagier innerhalb der Glockendauer weiter, zusammen 54-mal; zwei fielen in Serien mit
-    16 und 17 weiteren Treffern. Bis zum 16.12. stammen die Drücke in den Spuren aus der erneuten Wahl der Glocke (Konzept 03, „Folgeaktion auf demselben Knopf“); ab dem 19.12. sind es 4 von 23 mit 7 weiteren Treffern. Die übrigen Drücke
+  - *Gemessen* (29 Mitschnitte vom 01. bis 24.12.2026, alle Weißmagier darin): Nach 17 von 93 zweiten Drücken traf
+    dieselbe Gegneraktion den Weißmagier innerhalb der Glockendauer weiter, zusammen 54-mal; zwei fielen in Serien mit
+    16 und 17 weiteren Treffern. Bis zum 16.12. stammen die Drücke in den Spuren aus der erneuten Wahl der Glocke
+    (Konzept 03, „Folgeaktion auf demselben Knopf“); ab dem 19.12. sind es 4 von 23 mit 7 weiteren Treffern. Die übrigen
+    Drücke
     fielen nach dem letzten Treffer oder ohne Serie; an ihnen ändert die Regel nichts.
-  - *Gegenthese – die Gruppe braucht die 800 Potenz jetzt:* Unter der Flächenschwelle (Voreinstellung 75 %) ist niemand in Gefahr; wer es ist, hebt das Warten auf. Eine Auslösung bringt nach höchstens einem Serienabstand die Hälfte
+  - *Gegenthese – die Gruppe braucht die 800 Potenz jetzt:* Unter der Flächenschwelle (Voreinstellung 75 %) ist niemand
+    in Gefahr; wer es ist, hebt das Warten auf. Eine Auslösung bringt nach höchstens einem Serienabstand die Hälfte
     dessen, was der Druck sofort brächte, und die Stapel danach bringen das Doppelte.
 - *Mit „Limit Liturgy Of The Bell to multihit party stacks"* (ab Werk aus; bei ihm an, belegt durch die Reihenfolge der Ablehnungen
   am 22.10.2026, A335) geht Glockenspiel auf einen Mehrfach-Sammelmarker, dann vor allen anderen; erkannt werden die
@@ -788,7 +826,8 @@ Abklingzeit 180 s.
     nach Vollkommener Ablass, Linderung und Göttliche Umarmung, die den Treffer selbst mindern.
   - „Liturgy of the Bell into an enemy attack that hits in a series", unabhängig von der Beschränkung (A1606): beim ersten Treffer eines Angriffs, der ihn und ein weiteres
     Mitglied gemessen mehr als einmal hintereinander getroffen hat (`HitSeries`, `LiturgyTriggersLeft`), im
-    Schutzplatz vor den Angriffsfähigkeiten (Konzept 03, „Schutz und Eigenheilung nach eigener Schwelle gehen vor den Schaden“), solange noch Auslösungen ausstehen. Kündigt ein gegnerischer Cast dieser Aktion den ersten Treffer an –
+    Schutzplatz vor den Angriffsfähigkeiten (Konzept 03, „Schutz und Eigenheilung nach eigener Schwelle gehen vor den
+    Schaden“), solange noch Auslösungen ausstehen. Kündigt ein gegnerischer Cast dieser Aktion den ersten Treffer an –
     er erreicht ihn und landet innerhalb des nächsten GCD –, schon davor (A365): Dann löst auch der erste Treffer aus.
     Innerhalb eines GCD kommt ein Einschubfenster, und je später die Glocke fällt, desto mehr ihrer 20 s bleiben für den
     Rest der Serie.
@@ -811,16 +850,21 @@ Abklingzeit 180 s.
   15 s, und heilt 100 je übrigem Stapel; Seraphism heilt 20 s lang alle im Umkreis und macht Adloquium und Concitation
   zu Sofortheilungen. Wie beim Weißmagier je Job zwei Optionen, ab Werk an: unter der Beschränkung vor
   einem angekündigten Flächentreffer, den die Schranke als gefährlich misst und der den Heiler erreicht
-  (`AreaDefenseDanger`, `AreaHitOnMe`), und unabhängig von ihr in eine gelernte Serie („Macrocosmos into an enemy attack that hits in a series“, ebenso Seraphism und Panhaima; `HitSeries`, `CustomRotation.HitSeriesHitsLeft`) –
+  (`AreaDefenseDanger`, `AreaHitOnMe`), und unabhängig von ihr in eine gelernte Serie („Macrocosmos into an enemy attack
+  that hits in a series“, ebenso Seraphism und Panhaima; `HitSeries`, `CustomRotation.HitSeriesHitsLeft`) –
   auch außerhalb der Abwehrflagge (Macrocosmos ist ein GCD und geht im allgemeinen Platz, die beiden anderen im Schutzplatz). Die Serie
   ist so gezählt, wie die Glocke zählt (20 s, ein Treffer je Sekunde, ihn und ein weiteres Mitglied); für die 15 s von
   Macrocosmos und Panhaima reicht die Frage, ob noch Treffer ausstehen. *Im Kampf:* Panhaima fällt etwa
   vor den vier Türmen von Ersticken des Fleisches statt gar nicht. Haima (die
   Einzelfassung) bleibt, wie sie ist: Die Serien auf einem Tank misst die Tankbuster-Tabelle (Konzept 13,
   „Die Tankbuster-Tabelle“), und der Weise setzt Haima schon auf jede Einzelabwehr.
-  *Eine Serie, die die Gruppe trifft und den Heiler nicht, zählt auch für diese drei nicht* (A1665), obwohl Makrokosmos, Panhaima und Seraphenlehre den Treffer auf ihn nicht brauchen. In den Mitschnitten vom 01. bis 24.12.2026 stehen
-  282 Serien auf die Gruppe eines Heilers (mindestens zwei Treffer auf mindestens zwei Mitglieder binnen 20 s). 85 davon nahmen der Gruppe nach dem ersten Treffer im Mittel noch 25 % und mehr; 76 dieser schweren Serien trafen den Heiler
-  mehrfach, fünf einmal, vier gar nicht. Eine der vier traf sechs bis sieben von acht Mitgliedern (Retter des Arkadions, 12 s Abstand), die anderen zwei bis fünf. Gelernt werden solche Folgen auch, wo andere stehen bleiben, statt auszuweichen; beim nächsten Mal läge das Werkzeug
+  *Eine Serie, die die Gruppe trifft und den Heiler nicht, zählt auch für diese drei nicht* (A1665), obwohl Makrokosmos,
+  Panhaima und Seraphenlehre den Treffer auf ihn nicht brauchen. In den Mitschnitten vom 01. bis 24.12.2026 stehen
+  282 Serien auf die Gruppe eines Heilers (mindestens zwei Treffer auf mindestens zwei Mitglieder binnen 20 s). 85 davon
+  nahmen der Gruppe nach dem ersten Treffer im Mittel noch 25 % und mehr; 76 dieser schweren Serien trafen den Heiler
+  mehrfach, fünf einmal, vier gar nicht. Eine der vier traf sechs bis sieben von acht Mitgliedern (Retter des Arkadions,
+  12 s Abstand), die anderen zwei bis fünf. Gelernt werden solche Folgen auch, wo andere stehen bleiben, statt
+  auszuweichen; beim nächsten Mal läge das Werkzeug
   mit 120 bis 180 s Abklingzeit vor einer Folge, der alle ausweichen. *Preis:* In vier Serien in 24 Tagen antworten nur die Heilungen nach den Schwellen.
 - *Die Menge der Serie* (seine Vorgabe vom 16.12.2026, Heilungen nach Schwelle und Umfang, Konzept 07,
   „Heilungen über der Schwelle“; Option „Keep the party heal tools out of a light hit series“, ab Werk an): In eine
@@ -839,8 +883,9 @@ Abklingzeit 180 s.
     Erhöhung umgerechnet (Konzept 13, „Antwort“, *Erwarteter Anteil*). Was eine Barriere
     schluckte, zählt mit (Konzept 13, „Der geschluckte Teil eines Treffers“). Eine Minderung ohne Wert im Wirktext wird
     nicht herausgerechnet; der Wert liegt dann zu niedrig, bis eine Serie unter weniger Schutz ihn hebt.
-    Gelernt wird der Höchstwert über alle Sitzungen, nur steigend (`HitSeriesShareOnPlayer.json`, mit Schichten je
-    Spielversion wie Anzahl und Abstand); übertrifft eine laufende Serie ihn, steigt er sofort, noch in der Serie. Der
+    Gelernt wird der Höchstwert über alle Sitzungen, innerhalb einer Spielversion nur steigend
+    (`HitSeriesShareOnPlayer.json`, mit Schichten je Spielversion wie Anzahl und Abstand; senken kann ihn die Revision,
+    Konzept 13, „Stufe 6: Senken der nur schützend gelesenen Speicher“); übertrifft eine laufende Serie ihn, steigt er sofort, noch in der Serie. Der
     Rest einer laufenden Serie ist der gelernte Gesamtschaden weniger dem, was sie schon gebracht hat; der Rest einer
     angekündigten ihr ganzer gelernter Gesamtschaden. Gelesen wird er unter der Minderung, die jetzt steht und bis zum
     Ende der Glockendauer anhält, beim Mitglied, das sie am wenigsten schützt. Die Minderung auf dem Angreifer zählt
@@ -909,11 +954,13 @@ Abklingzeit 180 s.
   24.10.2026 führt fünf Gruppentreffer ab 80 % der maximalen Gesundheit (Uneven Footing 95 %, Thirty Souls 89 %, Divine
   Judgment 87 %, Panzer Vor 84 %, Hollow Omen 83 %) und 23 weitere ab 60 %; ob einer davon die Gesundheit auf eins setzt
   statt Schaden zu machen, zeigt die Tabelle nicht. Eingeordnet als sein Vorschlag und Hinweis vom 24.10.2026:
-  „es gibt neben den mehrfachhits doch hits, die die gesundheit stark senken (z.b. auf eins). wenn die bekannt sind, und glockenspiel vorher gewirkt wird, kommt der schaden, danach der automatische heal und danach dann der zweite teil aktiviert, der weiter hochheilt."
+  „es gibt neben den mehrfachhits doch hits, die die gesundheit stark senken (z.b. auf eins). wenn die bekannt sind, und
+  glockenspiel vorher gewirkt wird, kommt der schaden, danach der automatische heal und danach dann der zweite teil
+  aktiviert, der weiter hochheilt."
 - *Die Serie, wie die Glocke sie zählt:* ein Treffer derselben Gegneraktion, der ihn mit Schaden trifft und dazu ein
   weiteres Mitglied, höchstens einer je Sekunde („can only be triggered once per second", Wirktext), innerhalb der Dauer
   der Glocke ab dem ersten (`DefensiveValues`, 20 s). Gelernt je Gegneraktion über alle Sitzungen (`HitSeriesOnPlayer`),
-  nur steigend; das erste Treffen lehrt. Eine Serie auf ihm allein zählt nicht – die Glocke heilt die Gruppe. Ein
+  innerhalb einer Spielversion nur steigend; das erste Treffen lehrt. Eine Serie auf ihm allein zählt nicht – die Glocke heilt die Gruppe. Ein
   Treffer, den eine Barriere ganz schluckt, löst die Glocke nicht aus
   („The healing blossom will not heal if damage is entirely absorbed by barriers", Fan-Wiki consolegameswiki, gelesen
   25.10.2026). In die Zahl der Serie geht er trotzdem ein, sobald das Spiel ihn meldet (ein Schadenseintrag
@@ -938,7 +985,7 @@ Abklingzeit 180 s.
   bei 180 s Abklingzeit. Gelernt wird nur, was ihn und die Gruppe tatsächlich getroffen hat.
 - *Wann eine Serie vorbei ist (A732):* sobald seit ihrem letzten gezählten Treffer – geschluckte eingeschlossen – mehr Zeit vergangen ist als der
   größte Abstand zwischen zwei gezählten Treffern, den RSR bei dieser Aktion je gemessen hat
-  (`HitSeriesGapOnPlayer.json`, nur steigend). Bis dahin gilt sie bis zum Ende der Glockendauer. Grund: Die gelernte
+  (`HitSeriesGapOnPlayer.json`, innerhalb einer Spielversion nur steigend). Bis dahin gilt sie bis zum Ende der Glockendauer. Grund: Die gelernte
   Zahl ist der Höchstwert über alle Treffen. Fällt eine Serie kürzer aus – ein Teil wurde ausgewichen, zwei Gegner
   wirkten sie beim Lernen zugleich, eine andere Phase –, gälten bis zum Ende der 20 s noch Auslösungen als ausstehend,
   und Glockenspiel, Panhaima, Makrokosmos oder Seraphenlehre könnten nach dem letzten Treffer gehen, 120 bis 180 s
@@ -999,12 +1046,17 @@ Tankbuster, der den Spieler erreicht: ein Tankbuster-Cast auf ihn, oder ein von 
 Maske ihn nennt; ohne Maske für einen Tank oder ohne lebenden Tank in der Gruppe
 (`DataCenter.BMRTankbusterReachesPlayer`, dieselbe Regel wie die Einzelabwehr, A220).
 
-**Ist der Tankbuster gemessen, gilt der Notfallzweig nur, wenn er den Tank in die kritische Klasse brächte** (`CustomRotation.TankbusterCallsForPotion`, A1664): Es zählt, was der höchste gemessene Treffer unter der Minderung und
-Barriere lässt, die beim Einschlag stehen (`DataCenter.AimedTankbusterLeaves`), gegen „Use invulnerability below this HP“. Sonst wartet der Trank auf seine eigene Schwelle. Ein ungemessener Treffer, ein von BossModReborn
+**Ist der Tankbuster gemessen, gilt der Notfallzweig nur, wenn er den Tank in die kritische Klasse brächte**
+(`CustomRotation.TankbusterCallsForPotion`, A1664): Es zählt, was der höchste gemessene Treffer unter der Minderung und
+Barriere lässt, die beim Einschlag stehen (`DataCenter.AimedTankbusterLeaves`), gegen „Use invulnerability below this
+HP“. Sonst wartet der Trank auf seine eigene Schwelle. Ein ungemessener Treffer, ein von BossModReborn
 vorhergesagter und einer auf jemanden, der kein Tank ist, öffnen den Zweig weiter ohne diese Frage.
-- *Im Kampf:* Der mittlere von 188 gemessenen Tankbustern nimmt 33 %. Ein Tank bei 70 % steht danach bei 37 %, und sein Heiler füllt ihn; ein Trank davor heilte höchstens 25 % und sperrte jeden weiteren Trank, die Tinktur und Phönixfeder für
+- *Im Kampf:* Der mittlere von 188 gemessenen Tankbustern nimmt 33 %. Ein Tank bei 70 % steht danach bei 37 %, und sein
+  Heiler füllt ihn; ein Trank davor heilte höchstens 25 % und sperrte jeden weiteren Trank, die Tinktur und Phönixfeder
+  für
   75 s. Dieselbe Lage vor einem Treffer von 68 % (jeder zehnte nimmt so viel) endet bei 2 %: Dort geht der Trank.
-- *Gegenthese – der Heiler ist beschäftigt oder tot:* Dann fällt der Tank nach dem Treffer unter die Schwelle des Tranks (Voreinstellung 50 %), und der Trank ist noch bereit. Ohne lebenden Heiler geht der Trank auch über der Schwelle, wenn
+- *Gegenthese – der Heiler ist beschäftigt oder tot:* Dann fällt der Tank nach dem Treffer unter die Schwelle des Tranks
+  (Voreinstellung 50 %), und der Trank ist noch bereit. Ohne lebenden Heiler geht der Trank auch über der Schwelle, wenn
   der Tank vor dem nächsten Einschub stürbe (Konzept 03, „Die Schwelle nach der Vorhersage, wo kein Heiler lebt“).
 - *Gegenthese – der Messwert ist zu klein:* Er ist der höchste je gesehene; ein größerer Treffer hebt ihn sofort. Die Linie liegt bei 15 % statt bei null.
 
@@ -1592,7 +1644,19 @@ eher — mit mehr Überheilung, nie später. Das ist die Richtung seiner Vorgabe
 würde sie umkehren und bräuchte eine neue Zahl (A156).
 
 **Selbstprüfung der Messung: gemessen wird nur, was der Gesundheitsanstieg bestätigt.** Seine Frage dazu:
-„nicht bei denen messen, die damit vollgeheilt sind, weil sonst eine ueberheilung nicht festgestellt werden kann — oder kann sie festgestellt werden?" Sie kann, wenn die Gesundheit beim Effekt bekannt ist: Meldet das Spiel einem Ziel mehr, als ihm fehlte, meldet es die Bruttoheilung, und dann zeigt jeder Betrag das ganze Potential. Ob die Gesundheit beim Effekt noch die vor der Heilung ist, ist nicht belegt — der vorhandene Code (`GetPartyMemberHPRatio`) rechnet mit beiden Reihenfolgen. Deshalb hält `DataCenter.RecordHealEffect` jeden Wurf mit Betrag und Gesundheit je Ziel zurück, und `GetPartyMemberHPRatio` bestätigt ein Ziel erst, wenn seine Gesundheit um das steigt, was die Heilung von dort aus hinzufügen kann (Betrag, höchstens bis voll). Gemessen werden nur bestätigte Ziele; was bis zum Ende des Effektfensters (`_effectEndTick`, dasselbe, das die Heilprojektion abwartet) nicht bestätigt ist, fällt heraus. Kam die Aktualisierung vor dem Effekt, steigt nichts mehr, und das Ziel wird nicht gemessen; ein Treffer dazwischen verhindert die Bestätigung ebenso — beides die sichere Richtung. **Grenzen:** Eine fremde Heilung im selben Fenster kann ein solches Ziel fälschlich bestätigen; dann ist der Fehlbetrag zu klein angesetzt, und der Wurf gilt womöglich als Bruttomeldung, was das Minimum senkt (Lux fällt dann eher). Ein zweiter eigener Heilwurf im selben Fenster schließt den ersten vorzeitig ab.
+„nicht bei denen messen, die damit vollgeheilt sind, weil sonst eine ueberheilung nicht festgestellt werden kann — oder
+kann sie festgestellt werden?" Sie kann, wenn die Gesundheit beim Effekt bekannt ist: Meldet das Spiel einem Ziel mehr,
+als ihm fehlte, meldet es die Bruttoheilung, und dann zeigt jeder Betrag das ganze Potential. Ob die Gesundheit beim
+Effekt noch die vor der Heilung ist, ist nicht belegt — der vorhandene Code (`GetPartyMemberHPRatio`) rechnet mit beiden
+Reihenfolgen. Deshalb hält `DataCenter.RecordHealEffect` jeden Wurf mit Betrag und Gesundheit je Ziel zurück, und
+`GetPartyMemberHPRatio` bestätigt ein Ziel erst, wenn seine Gesundheit um das steigt, was die Heilung von dort aus
+hinzufügen kann (Betrag, höchstens bis voll). Gemessen werden nur bestätigte Ziele; was bis zum Ende des Effektfensters
+(`_effectEndTick`, dasselbe, das die Heilprojektion abwartet) nicht bestätigt ist, fällt heraus. Kam die Aktualisierung
+vor dem Effekt, steigt nichts mehr, und das Ziel wird nicht gemessen; ein Treffer dazwischen verhindert die Bestätigung
+ebenso — beides die sichere Richtung. **Grenzen:** Eine fremde Heilung im selben Fenster kann ein solches Ziel
+fälschlich bestätigen; dann ist der Fehlbetrag zu klein angesetzt, und der Wurf gilt womöglich als Bruttomeldung, was
+das Minimum senkt (Lux fällt dann eher). Ein zweiter eigener Heilwurf im selben Fenster schließt den ersten vorzeitig
+ab.
 
 **Das gemessene Schadenspotential je Gegneraktion — wo es gelesen wird und wo nicht.** Es liegt vor
 (`13-aoe-damage-classification.md`, A99 bis A102). Gelesen wird es vom Minderungsurteil (`AreaCastIsWorthMitigating`),
@@ -2102,7 +2166,10 @@ Aufgebaut nach dem Loop in A432:
   auswerten. gerade beim debuff des mimiks wäre sie sinnvoll, falls sie durchgeht."
 - Hinweis (27.10.2026): „ich habe schlaf auf mimik selbst gecasted. wahrscheinlich zu spät oder slbst unterbrochen".
 - Hinweis mit Vorschlag (30.11.2026):
-  „mir ist da aufgefallen, dass nur aoes versucht werden mit schlaf zu unterbinden. es gibt aber auch andere negative effekte, die man vermeiden möchte, falls das möglich ist". Die Prämisse trifft nur teilweise zu („Andere schädliche Wirkungen"); die Lücke, die bleibt, schließt die vierte Bedingung der „Erkennung“: ein Wirken, dessen schädliche Wirkung RSR gesehen hat.
+  „mir ist da aufgefallen, dass nur aoes versucht werden mit schlaf zu unterbinden. es gibt aber auch andere negative
+  effekte, die man vermeiden möchte, falls das möglich ist". Die Prämisse trifft nur teilweise zu („Andere schädliche
+  Wirkungen"); die Lücke, die bleibt, schließt die vierte Bedingung der „Erkennung“: ein Wirken, dessen schädliche
+  Wirkung RSR gesehen hat.
 
 **Sachstand (A329, A334, A427, A612, A995):** Heiler und Magier stoppen das Wirken eines Gegners, der kein Boss ist,
 wenn es eine Fläche auf die Gruppe ist, oder – solange der Gegner kämpft – ein Wirken, das das Spiel als unterbrechbar
@@ -2120,7 +2187,8 @@ danach. Option „Stop an enemy's cast with the job's stun or a sleep (experimen
 
 **Im Kampf:** Ein Angriff eines Gegners, der kein Boss ist, bricht ab, bevor er landet. Der Weißmagier wirkt dafür
 Sanctga statt eines Schlafs, betäubt damit jeden Gegner im Umkreis und macht dabei Schaden; Heiler und Magier ohne
-eigenen Stopper kostet der Schlaf einen GCD ohne Schaden, Nahkämpfer und Tank stoppen mit einer Fähigkeit ohne GCD. Gegen Gegnerarten, die widerstanden haben, und Aktionen, die trotz rechtzeitigem Schlaf losgingen,
+eigenen Stopper kostet der Schlaf einen GCD ohne Schaden, Nahkämpfer und Tank stoppen mit einer Fähigkeit ohne GCD.
+Gegen Gegnerarten, die widerstanden haben, und Aktionen, die trotz rechtzeitigem Schlaf losgingen,
 versucht RSR keinen Schlaf mehr, auch nicht nach einem Neustart; Sanctga betäubt sie weiter. Der eingeschläferte Gegner
 wird nicht sein Ziel („Das Ziel des Schlafs“): Sein Auto-Angriff bleibt beim wachen Ziel und weckt den Schläfer nicht.
 
@@ -2133,7 +2201,9 @@ Jedes Wirken, das zu stoppen lohnt, stoppt RSR in dieser Reihenfolge:
 2. *Schlechter Atem* (2 s, Kegel), ebenfalls nur auf unterbrechbares Wirken und nur, wenn er davor landet: „Additional Effect: Interrupts target“ (Wirktext
    11388). Er steht vor den Betäubungen, weil er auch betäubungsimmune Gegner stoppt und den Schaden der Getroffenen 15 s um 10 % senkt (A1513).
 3. *Eine Betäubung aus dem Set*, wo sie landen kann: Der Gegner ist nach dem Blatt der Maskerade nicht immun, seine Betäubungen sind
-   nicht verbraucht (`StunWatch.CanStillBeStunned`), und das Wirken läuft noch, wenn die Betäubung greift („Wann eine Kontrolle greift“). Zuerst die mit Schaden: Tatami-gaeshi, Perpetueller Strahl (3 s Wirkzeit, betäubt 1 s), Bombenwurf, dann Verwirrung;
+   nicht verbraucht (`StunWatch.CanStillBeStunned`), und das Wirken läuft noch, wenn die Betäubung greift („Wann eine
+   Kontrolle greift“). Zuerst die mit Schaden: Tatami-gaeshi, Perpetueller Strahl (3 s Wirkzeit, betäubt 1 s),
+   Bombenwurf, dann Verwirrung;
    zuletzt Spitze Zunge, weil sie den Gegner heranzieht.
 4. *Schlaf*, wie bei jedem Magier.
 
@@ -2216,21 +2286,26 @@ Shell (Werkzeugquelle: Sanctga 2,13 s, Tiefschlag 0,62 s, Stolperfalle 0,625 s):
 
 *Was gilt:* Jede Kontrolle, die ein Wirken stoppen soll, rechnet bis zum Status (`SleepInterruptWatch.ControlTakesHoldIn`): Rest des GCD, Wirkzeit, gemessener
 Weg bis zum Treffer, Verzögerung der Aktion, minus Nachlauf. Bei Sanctus zählt der letzte der Gegner im Umkreis, weil RSR nicht weiß, an welcher Stelle der Wirkende
-getroffen wird. Die Verzögerung einer Betäubung misst RSR in der Sitzung (`StunWatch.LandingDelay`); bis zur ersten Messung und für die Schlafe gelten die Werte der Tabelle. Für eine Aktion ohne beides (die
+getroffen wird. Die Verzögerung einer Betäubung misst RSR in der Sitzung (`StunWatch.LandingDelay`); bis zur ersten
+Messung und für die Schlafe gelten die Werte der Tabelle. Für eine Aktion ohne beides (die
 Betäubungen des Blaumagiers) gilt der gelernte nötige Rest der Schlafe.
 
 *Im Kampf:* Ein einzelner Gegner beginnt eine Fläche mit 3,3 s Balken. Sanctga braucht 1,5 s Wirkzeit und trifft bei 1,8 s Rest: gerade zu spät, die Fläche landet, und statt
-Blendga (350) gingen 150 Potenz hinaus. RSR lässt sie jetzt; Schlummer braucht 2,5 s und 0,46 s Rest, reicht also und stoppt sie. Ab 3,4 s Balken stoppt Sanctga und geht vor. In den Spuren vom Dezember fielen 14 der 21
+Blendga (350) gingen 150 Potenz hinaus. RSR lässt sie jetzt; Schlummer braucht 2,5 s und 0,46 s Rest, reicht also und
+stoppt sie. Ab 3,4 s Balken stoppt Sanctga und geht vor. In den Spuren vom Dezember fielen 14 der 21
 Sanctus-Stopps zu spät, darunter Donnerkeil (Treffer 1,69 s vor dem Ende) und Kiesschauer (1,56 s): Beide Flächen gingen los.
 
 - *Optionen:* (0) Nullvariante: der aus Schlafen gelernte Rest (0,47 s) für jede Kontrolle; er stimmt für Schlummer und ist für Sanctus um 1,4 s zu kurz. (1) Den Rest je Aktion aus
   Fehlschlägen lernen: kostet je Aktion Fehlschläge für eine Größe, die feststeht. (2) Messung der Sitzung mit den Tabellenwerten als Anfang (gebaut). (3) Bei Sanctus den ersten Getroffenen
   annehmen: Der Wirkende ist es bei sechs Gegnern einmal von sechs, sonst landet die Fläche.
-- *Abwägung (SWOT):* Stärke: Kein GCD geht mehr für einen Stopp, der nicht mehr greift; wo nur Schlummer reicht, geht Schlummer. Schwäche: Bei fünf weiteren Gegnern verlangt die Regel 0,67 s mehr, als der
+- *Abwägung (SWOT):* Stärke: Kein GCD geht mehr für einen Stopp, der nicht mehr greift; wo nur Schlummer reicht, geht
+  Schlummer. Schwäche: Bei fünf weiteren Gegnern verlangt die Regel 0,67 s mehr, als der
   Wirkende womöglich braucht. Dort geht Sanctus aber ohnehin als Flächenschaden (ab drei Gegnern) und stoppt dann mit. Chance: Dasselbe Maß trägt Tiefschlag, Stolperfalle und das Verlängern
   eines Schlafs. Bedrohung: Ein Patch ändert eine Animation; die Messung der Sitzung ersetzt dann den Wert bei der ersten Betäubung, beim Schlaf hebt der gelernte Rest ihn an.
 - *Falsifikation:* (1) *Kein Defekt, Sanctus stoppt schon beim Treffer:* Dann bräche auch ein Wirken mit 1 s Rest ab; unter 1,83 s Rest traf Sanctus 65 Wirkende, die
-  danach betäubt waren, und 10 brachen ab, 0 bis 0,7 s nach dem Treffer – da griff die Betäubung eines früheren Wurfs. (2) *Option falsch, der Weißmagier verliert Stopps:* Verloren gehen nur Versuche, die an der Grenze scheitern. (3) *Ausgeliefert, und nichts ändert
+  danach betäubt waren, und 10 brachen ab, 0 bis 0,7 s nach dem Treffer – da griff die Betäubung eines früheren Wurfs.
+  (2) *Option falsch, der Weißmagier verliert Stopps:* Verloren gehen nur Versuche, die an der Grenze scheitern. (3)
+  *Ausgeliefert, und nichts ändert
   sich:* Die Zeile „stop a cast -> Sanctga …, needs … s“ nennt den neuen Bedarf, mindestens 1,8 s mehr als Wirkzeit und GCD-Rest.
 
 ### Mechanik
@@ -2324,9 +2399,12 @@ Reinigung, Herausforderung, Wiederbelebung und Heilung. Unter mehreren das Wirke
 1. *Der eigene Stopper des Jobs* (`CustomRotation.StopEnemyCastByJob`; Stufe „Job", weil unter Heilern und Magiern nur
    Weißmagier und Blaumagier eine Betäubung haben). Blaumagier: „Der Blaumagier stoppt mit eigenen Zaubern“. Weißmagier: Sanctga, wenn der Gegner im Umkreis steht, sich noch betäuben lässt
    (`StunWatch.TakesStun`) und die Zeit reicht.
-2. *Sonst der Schlaf*, wenn die Zeit reicht. Vor eine fällige Heilung geht er nur, wo der Abbruch erwiesen ist: Ein Schlaf hat diese Aktion schon einmal gestoppt (`SleepInterruptWatch.IsProvenStoppable`, A1666).
+2. *Sonst der Schlaf*, wenn die Zeit reicht. Vor eine fällige Heilung geht er nur, wo der Abbruch erwiesen ist: Ein
+   Schlaf hat diese Aktion schon einmal gestoppt (`SleepInterruptWatch.IsProvenStoppable`, A1666).
    Dass das Spiel ein Wirken als unterbrechbar führt, belegt das nicht: Es sagt nichts über die Immunität der Art gegen Schlaf. Jedes andere Wirken testet er auf einem GCD, den keine Heilung braucht.
-   Braucht heißt beim Heiler: Eine Heilung ist fällig, oder jemand steht in der kritischen Klasse. Bei jedem anderen Job: Seine Rotation wirkte in diesem GCD tatsächlich eine Heilung (`OwnHealGcdGoes`, A1672) – Vercure, Physick, eine Phantomheilung.
+   Braucht heißt beim Heiler: Eine Heilung ist fällig, oder jemand steht in der kritischen Klasse. Bei jedem anderen
+   Job: Seine Rotation wirkte in diesem GCD tatsächlich eine Heilung (`OwnHealGcdGoes`, A1672) – Vercure, Physick, eine
+   Phantomheilung.
    Schwarzmagier und Piktomant haben keine; ein Verletzter hält ihren Versuch nicht auf, denn ihr GCD heilte ihn nicht, und die gestoppte Fläche schützt ihn.
 
 **Warum die Betäubung vor der Heilung bleibt und der ungeprüfte Schlaf nicht (A1666).** Ausgang aller Stoppversuche des Weißmagiers in den Spuren vom 06. bis 22.12.2026, an den Mitschnitten bestimmt:
@@ -2336,11 +2414,18 @@ Reinigung, Herausforderung, Wiederbelebung und Heilung. Unter mehreren das Wirke
 | Sanctus, Sanctga | 21 Wirken | 12 | 8 | 3 (eines unklar: der Gegner fiel) |
 | Schlummer | 13 Wirken | 5 | 1 | 3 (ein weiteres stoppte erst die Betäubung danach) |
 
-Vier der fünf Arten, die Schlummer traf, waren immun; drei davon standen aus einer älteren Spielversion gesperrt und bekamen ihren einen neuen Versuch. Über alle Sitzungen (gelernte Tabellen, Stand 25.12.2026) stehen 31 widerstehende Arten
-13 Aktionen gegenüber, die ein Schlaf gestoppt hat, zusammen 17-mal. Der Schlaf gegen eine unbekannte Art misslingt also öfter, als er gelingt; gegen eine Aktion, die er schon gestoppt hat, gelangen vier weitere Schlafe bei höchstens einem Fehlschlag.
-- *Im Kampf:* Ein Mitglied steht bei 45 %, niemand in der kritischen Klasse, ein neuer Gegner beginnt eine Fläche von 4 s. Die Heilung geht zuerst; reicht die Zeit danach noch, testet der nächste GCD den Schlaf. Hat ein Schlaf diese Fläche
+Vier der fünf Arten, die Schlummer traf, waren immun; drei davon standen aus einer älteren Spielversion gesperrt und
+bekamen ihren einen neuen Versuch. Über alle Sitzungen (gelernte Tabellen, Stand 25.12.2026) stehen 31 widerstehende
+Arten
+13 Aktionen gegenüber, die ein Schlaf gestoppt hat, zusammen 17-mal. Der Schlaf gegen eine unbekannte Art misslingt also
+öfter, als er gelingt; gegen eine Aktion, die er schon gestoppt hat, gelangen vier weitere Schlafe bei höchstens einem
+Fehlschlag.
+- *Im Kampf:* Ein Mitglied steht bei 45 %, niemand in der kritischen Klasse, ein neuer Gegner beginnt eine Fläche von 4
+  s. Die Heilung geht zuerst; reicht die Zeit danach noch, testet der nächste GCD den Schlaf. Hat ein Schlaf diese
+  Fläche
   schon gestoppt, geht er zuerst, und die Heilung folgt einen GCD später auf ein Mitglied, das nichts abbekam.
-- *Verlassbare Fläche:* Sie zählt weiter wie ein sicherer Treffer. Ein erwiesener Stopp kostet höchstens den Schaden eines GCD und erspart allen das Ausweichen; ein unerwiesener nimmt keiner Heilung mehr den GCD.
+- *Verlassbare Fläche:* Sie zählt weiter wie ein sicherer Treffer. Ein erwiesener Stopp kostet höchstens den Schaden
+  eines GCD und erspart allen das Ausweichen; ein unerwiesener nimmt keiner Heilung mehr den GCD.
 - *Gegenthese – so lernt die Regel seltener, was ein Schlaf stoppt:* Nur während einer fälligen Heilung. Seine Vorgabe, bei Flächen weiter zu testen, bleibt erfüllt, weil jeder freie GCD testet.
 
 Die drei Wirken, die trotz Sanctus losgingen, traf er zu spät („Wann eine Kontrolle greift“); solche Stopps wählt die Regel nicht mehr.
@@ -2645,8 +2730,11 @@ und knappe Enden gemessen (19.–25.10.2026, „Was seine Protokolle zeigen“);
 und 29.10., 11.11.2026, „Grenzen und Lagen“); die Wahl beider Debuff-Wirken in Pilgers Pfad (29.11.2026,
 „Andere schädliche Wirkungen“); zwei gelernte schädliche Wirken beim Weißmagier, ohne dass die Aktion danach wiederkam
 und gestoppt wurde (05.12.2026, A1011); der Zeitpunkt, zu dem jede Kontrolle greift (29 Mitschnitte, „Wann eine Kontrolle greift“); die
-Stolperfalle des Nahkämpfers, dreimal gewählt gegen Zusatzgegner in Shinryus Domäne, ohne Wirkung, weil diese die Betäubung nicht annahmen. Nicht beobachtet: ein Stopp nach einer gelernten schädlichen Wirkung. In den 29
-Mitschnitten gab es keine Gelegenheit: Der Mimik widersteht dem Schlaf, das Wirken der Gremlins dauert 0,7 s, die übrigen Wirker waren Bosse oder standen dem Beastmaster im Crucible gegenüber. Dazu statisch, Prüfskripte, Compile. Die Regel lernt selbst,
+Stolperfalle des Nahkämpfers, dreimal gewählt gegen Zusatzgegner in Shinryus Domäne, ohne Wirkung, weil diese die
+Betäubung nicht annahmen. Nicht beobachtet: ein Stopp nach einer gelernten schädlichen Wirkung. In den 29
+Mitschnitten gab es keine Gelegenheit: Der Mimik widersteht dem Schlaf, das Wirken der Gremlins dauert 0,7 s, die
+übrigen Wirker waren Bosse oder standen dem Beastmaster im Crucible gegenüber. Dazu statisch, Prüfskripte, Compile. Die
+Regel lernt selbst,
 das Protokoll zeigt es.
 
 ## Die Vorausschau: Gesundheit beim Eintreffen der Heilung
@@ -2940,9 +3028,12 @@ Gebietsbesuchen, beide Male überlebte das Mitglied. Spurzeilen: „forecast hel
 Treffer, „forecast held: … off in this area“ beim Fehlschlag. Geführt nur, wo die Heilung am Spieler liegt: für ihn selbst
 und als Heiler für die Gruppe.
 
-**In PvP gilt sie ebenso** (A1656). Dort liest die Vorausschau auch die Schwellen von Guard und Recuperate (Konzept 25). Ein einzelner leichter Treffer senkte die gelesene Gesundheit für Sekunden gegen 0:
-Guard ging bei fast voller Gesundheit hinaus, und seine 30 s Abklingzeit fehlte dem Burst danach. Ein Burst mehrerer Gegner öffnet die Vorausschau mit dem zweiten Treffer binnen zwei GCDs, und ein großer
-Treffer auf irgendein Mitglied öffnet sie für 30 s allen seiner Art. *Preis:* Beginnt ein Burst mit einem leichten Treffer, liest die Vorausschau ihn einen Treffer später; hält das ein Mitglied zurück,
+**In PvP gilt sie ebenso** (A1656). Dort liest die Vorausschau auch die Schwellen von Guard und Recuperate (Konzept 25).
+Ein einzelner leichter Treffer senkte die gelesene Gesundheit für Sekunden gegen 0:
+Guard ging bei fast voller Gesundheit hinaus, und seine 30 s Abklingzeit fehlte dem Burst danach. Ein Burst mehrerer
+Gegner öffnet die Vorausschau mit dem zweiten Treffer binnen zwei GCDs, und ein großer
+Treffer auf irgendein Mitglied öffnet sie für 30 s allen seiner Art. *Preis:* Beginnt ein Burst mit einem leichten
+Treffer, liest die Vorausschau ihn einen Treffer später; hält das ein Mitglied zurück,
 das dann dem Tod nahe steht, schaltet die Regel sich für das Gebiet ab. Gemessen ist sie in PvP nicht: Kein Mitschnitt enthält einen PvP-Kampf.
 
 **Der zweite Grund gilt auch, wenn die Gesundheit seit Sekunden steht (A1669).** Der Abfall liegt dann bis zu 30 s zurück, und eine
@@ -2965,7 +3056,8 @@ Fähigkeiten und Zauber auch nicht (4000 Kämpfe). Bei 75/50 % rettet die eigene
 Mitglieder je 100 Kämpfe für 0,2 Heilzauber mehr; in den übrigen Lagen mit Toten (Leichtgruppe mit kleineren Treffern ohne
 Vorwarnung, Raid, Treffer auf zwei bis sechs) liegt der Unterschied im Rauschen (−0,1, 0,0 und +0,2 bei Standardfehlern von 0,1, 0,04 und 0,4). Schlechter ist sie nirgends messbar.
 
-**Wo sie nicht gilt.** Für Gegner und Figuren außerhalb der Gruppe; ohne Messung, etwa gleich nach dem Betreten. Alle Leser der vorausberechneten Gesundheit folgen ihr, auch die kritische Klasse, der letzte
+**Wo sie nicht gilt.** Für Gegner und Figuren außerhalb der Gruppe; ohne Messung, etwa gleich nach dem Betreten. Alle
+Leser der vorausberechneten Gesundheit folgen ihr, auch die kritische Klasse, der letzte
 Ausweg und die Heilung vor dem angekündigten Treffer. Das ist gewollt: Gehalten wird nur, wer nach einem weiteren solchen Treffer
 noch über der Heilschwelle stünde, und einen größeren angekündigten rechnen diese Leser selbst ab. Wer
 `GetCorrectedTTK` unmittelbar liest – der Halt des Sanctus, die Reihenfolge unter 0 Punkten –, sieht weiter jeden Abfall.
@@ -3276,22 +3368,30 @@ Zeitpunkt: Ein Gegner zählt als verlangsamt, wenn seine Verlangsamung die Landu
 Sanctus nur, wenn sie die Landung überdauert. *Wirkung:* Der Flächenzauber kommt gut zwei Sekunden früher zurück, meist
 einen GCD, und die Betäubung schließt an das Ende der Verlangsamung an, statt eine Lücke mit vollem Schadensstrom zu
 lassen. Die Verzögerung misst `StunWatch.LandingDelay` in der laufenden Sitzung je Aktion (kürzeste Landung unter den
-Zielen des letzten Zaubers); vor der ersten Messung gilt der Wert aus „Wann eine Kontrolle greift“ (2,13 s). *Preis:* Landet eine Betäubung früher als zuletzt gemessen, fallen bis zu 0,8 s von ihr in den Rest der
+Zielen des letzten Zaubers); vor der ersten Messung gilt der Wert aus „Wann eine Kontrolle greift“ (2,13 s). *Preis:*
+Landet eine Betäubung früher als zuletzt gemessen, fallen bis zu 0,8 s von ihr in den Rest der
 Verlangsamung. In der anderen Richtung: Gemessen ist die kürzeste Landung; die übrigen Gegner des Rudels landen später (im
 Median 0,53 s zwischen dem ersten und dem letzten eines Wurfs) und treffen so lange mit vollem Schadensstrom.
 
-**Dritte Bedingung: Die Gegner müssen die Verlangsamung überleben** (A1658). Wer vorher stirbt, kann danach nicht mehr betäubt werden; für ihn gilt die Bedingung über allem. Als verlangsamt zählt ein Gegner für
-die Rückhaltung nur, wenn seine berechnete Restlebenszeit (`GetCorrectedTTK`) länger ist als der Rest der Verlangsamung, die Betäubungssekunden, die er noch annimmt (7 s bei einem frischen, dann 3 und 1 s), und
+**Dritte Bedingung: Die Gegner müssen die Verlangsamung überleben** (A1658). Wer vorher stirbt, kann danach nicht mehr
+betäubt werden; für ihn gilt die Bedingung über allem. Als verlangsamt zählt ein Gegner für
+die Rückhaltung nur, wenn seine berechnete Restlebenszeit (`GetCorrectedTTK`) länger ist als der Rest der Verlangsamung,
+die Betäubungssekunden, die er noch annimmt (7 s bei einem frischen, dann 3 und 1 s), und
 ein GCD zusammen. Ist sie noch nicht berechenbar (die ersten drei Sekunden Schaden), zählt er nicht, und Sanctus geht hinaus.
-- *Gemessen* (29 Mitschnitte, 50 Rudel ab drei Gegnern unter Abtausch, 240 Gegner, 31.12.2026): Ab Beginn der Verlangsamung lebt ein Gegner im Median noch 19,9 s; ein Drittel stirbt, bevor sie abläuft, nur 35 %
+- *Gemessen* (29 Mitschnitte, 50 Rudel ab drei Gegnern unter Abtausch, 240 Gegner, 31.12.2026): Ab Beginn der
+  Verlangsamung lebt ein Gegner im Median noch 19,9 s; ein Drittel stirbt, bevor sie abläuft, nur 35 %
   leben länger als 25 s. Eine frische Kette nach 15 s Warten braucht bis etwa 24,5 s, um mehr zu verhindern als sofort begonnen.
-- *Gerechnet an diesen Lebensverläufen,* betäubte Sekunden je Gegner in Sekunden vollen Schadensstroms (Betäubung in der Verlangsamung zählt 1/1,2; dazu der längere Pull, weil der Weißmagier beim Halten rund ein Fünftel seines
+- *Gerechnet an diesen Lebensverläufen,* betäubte Sekunden je Gegner in Sekunden vollen Schadensstroms (Betäubung in der
+  Verlangsamung zählt 1/1,2; dazu der längere Pull, weil der Weißmagier beim Halten rund ein Fünftel seines
   Schadens verliert): Sanctus sofort 5,4 · immer halten 2,9 · halten mit dieser Bedingung 5,3. Lebt ein Gegner länger als 26 s, bringt das Halten 0,9 s je Gegner.
 - *Im Kampf:* Ein Rudel, das unter dem Burst in 15 bis 20 s fällt, wird sofort betäubt und schlägt den Tank rund 2,5 s je Gegner weniger lang. Ein zähes Rudel wird weiter gestreckt.
-- *Gegenthesen.* (1) „Es ist seine Regel.“ Ihr Zweck ist, die Betäubung für danach aufzuheben; stirbt das Rudel vorher, gibt es kein Danach. (2) „Die Restlebenszeit ist am Anfang eines Pulls zu lang geschätzt.“ Eingerechnet:
-  Die Rechnung benutzt die nachgebildete Schätzung aus den Lebensverläufen, nicht den wahren Tod; Zuschläge von 3 bis 20 s ändern das Ergebnis um höchstens 0,15 s. (3) „Dann halte nie.“ Im Mittel gleich gut, bei zähen Rudeln
+- *Gegenthesen.* (1) „Es ist seine Regel.“ Ihr Zweck ist, die Betäubung für danach aufzuheben; stirbt das Rudel vorher,
+  gibt es kein Danach. (2) „Die Restlebenszeit ist am Anfang eines Pulls zu lang geschätzt.“ Eingerechnet:
+  Die Rechnung benutzt die nachgebildete Schätzung aus den Lebensverläufen, nicht den wahren Tod; Zuschläge von 3 bis 20
+  s ändern das Ergebnis um höchstens 0,15 s. (3) „Dann halte nie.“ Im Mittel gleich gut, bei zähen Rudeln
   schlechter, und es striche seine Regel.
-- *Preis:* Über alle 50 Rudel ist das Halten mit dieser Bedingung nicht besser als sofortiger Sanctus; der Gewinn bei zähen Rudeln gleicht die Fehlschätzungen bei den übrigen gerade aus. Die Zahlen je Restleben rechnet
+- *Preis:* Über alle 50 Rudel ist das Halten mit dieser Bedingung nicht besser als sofortiger Sanctus; der Gewinn bei
+  zähen Rudeln gleicht die Fehlschätzungen bei den übrigen gerade aus. Die Zahlen je Restleben rechnet
   `stun_coverage.py --slow`.
 
 *Der Deckel:* Die beiden Eckwerte stammen vom Auftraggeber (300 tragbar, 900 aussichtslos); ein Wert dazwischen ist kein
@@ -3368,7 +3468,8 @@ Kampf nichts brächte:
   von fünf, trägt die spätere Kette 20 % weniger – doppelt so viel, wie Reprisal nimmt. Stirbt das Rudel vor dem Ende
   der Kette, verfällt der Rest ganz.
 - *Gegenthese:* Dieselbe Rechnung trifft die Verlangsamung. Sie nimmt mit rund 17 % der Angriffsrate mehr als die Hälfte
-  mehr als Reprisal; deshalb lohnt das Warten dort, aber nur bei Gegnern, die sie lange genug überleben („Wozu die Aussetzbedingungen da sind“, dritte Bedingung). Unter Reprisal reicht der Gewinn auch dann nicht.
+  mehr als Reprisal; deshalb lohnt das Warten dort, aber nur bei Gegnern, die sie lange genug überleben („Wozu die
+  Aussetzbedingungen da sind“, dritte Bedingung). Unter Reprisal reicht der Gewinn auch dann nicht.
 
 Von 1.480 eigenen Sanctga auf mindestens drei Gegner fielen 237 in ein Rudel, das mehrheitlich Reprisal trug; 132 davon
 legten eine Betäubung an. Das ist gewollt.
@@ -3591,9 +3692,12 @@ des Treffers (gemessen an 961 Ketten eines einzelnen Wirkers in 28 Mitschnitten,
 Diese vier Sätze sagen die Meldung von 3.238 der 3.409 Treffer dieser Ketten richtig voraus; die übrigen liegen dort, wo
 Treffer und Landung fast zusammenfallen oder der Verzug in der Kette wechselte.
 
-Nach ihnen verbraucht der sofort folgende zweite Sanctus nur bei den Gegnern etwas, deren erste Betäubung bei seinem Treffer noch nicht gelandet ist (Verzug über 2,5 s): Ihre Kette deckt 7,0 s am Stück
-und ist dann zu Ende, mit Einschub 9,0 s in vier Stücken. Bei kürzerem Verzug decken beide Folgen 7,0 s, zu denselben Zeiten. *Gegenprobe an den Statuszeilen selbst* (29 Mitschnitte, 31.12.2026, 651 Ketten mit Einschub):
-betäubt bis 8, 10, 12 und 14 s ab Beginn des ersten Wirkens 3,9, 5,1, 6,0 und 6,5 s gegen 3,9, 5,1, 6,1 und 6,9 s der Tabelle unten; bis 20 s 7,2 statt 7,8 s, weil nicht jede Kette bis zur Immunität weitergewirkt wurde.
+Nach ihnen verbraucht der sofort folgende zweite Sanctus nur bei den Gegnern etwas, deren erste Betäubung bei seinem
+Treffer noch nicht gelandet ist (Verzug über 2,5 s): Ihre Kette deckt 7,0 s am Stück
+und ist dann zu Ende, mit Einschub 9,0 s in vier Stücken. Bei kürzerem Verzug decken beide Folgen 7,0 s, zu denselben
+Zeiten. *Gegenprobe an den Statuszeilen selbst* (29 Mitschnitte, 31.12.2026, 651 Ketten mit Einschub):
+betäubt bis 8, 10, 12 und 14 s ab Beginn des ersten Wirkens 3,9, 5,1, 6,0 und 6,5 s gegen 3,9, 5,1, 6,1 und 6,9 s der
+Tabelle unten; bis 20 s 7,2 statt 7,8 s, weil nicht jede Kette bis zur Immunität weitergewirkt wurde.
 Sofort gefolgt wurde nur 36-mal, zu selten für einen Vergleich.
 
 Der zweite Sanctus im GCD-Takt trifft 2,5 s nach dem ersten und damit mitten in diese Streuung: 43 % der Gegner sind

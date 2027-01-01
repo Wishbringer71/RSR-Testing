@@ -174,7 +174,8 @@ hätte – wenn also das Weiterkämpfen nach einer bestimmten Zeit unwahrscheinl
   gleichbleibend in 2 bis 3 % der Fälle zurück (13, 27, 19, 19 und 22 Lücken je Sekunde); neun Lücken waren kürzer als
   0,5 s. 93 % dauerten über 3 s, mehr als die Hälfte über 20 s. Warten sagt also nichts darüber, ob der Weg beginnt. Bei 2 bis 3 s
   kommt der Heiler oder Tank auf Wegen, die kürzer sind als der Sprint (20 s außerhalb des Kampfes, danach Trab), um bis zu 0,6 s später an
-  (2,5 s ohne die 30 % des Sprints, aufgeholt im Sprinttempo; die 30 % nennt kein Wirktext, unbelegt). Peloton hat keinen Preis: Es endet mit dem nächsten Kampf und steht nach 5 s wieder bereit. Ab Werk 0.
+  (2,5 s ohne die 30 % des Sprints, aufgeholt im Sprinttempo; die 30 % nennt kein Wirktext, unbelegt). Peloton hat
+  keinen Preis: Es endet mit dem nächsten Kampf und steht nach 5 s wieder bereit. Ab Werk 0.
   *Preis:* In 7 % der Lücken beginnt der Kampf binnen 3 s wieder, und Sprint fehlt ihm für höchstens eine Minute.
 - *Füllheilung* (leere GCDs der Heiler anderer Spieler im Kampf, 13.048 ab 0,5 s): Ob seit 0,3, 0,5, 1 oder 2 s nichts
   ging, der nächste Angriff folgt in 22, 19, 16 und 13 % der Fälle binnen einer halben Sekunde. Auch hier gibt es
@@ -256,7 +257,8 @@ Sichtkegel, Übungspuppen: Absichten, die das Spiel nicht kennt.
 **Haltung mit Laufzeiturteil, so gebaut.** Die acht Heilschwellen je Job, die Rollenschwellen („Heal tanks first",
 „… healers first", „… yourself first") und die Schwelle für Füllheilungen sind seine Grenzen. Wann eine Lage sie
 erreicht, urteilt die Laufzeit: „Heal ahead of incoming damage" liest statt der Gesundheit jetzt die beim Eintreffen
-einer jetzt begonnenen Heilung (Konzept 08, „Die Vorausschau: Gesundheit beim Eintreffen der Heilung“), „Choose the heal target by danger" die Gefahr statt der Rolle (Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“).
+einer jetzt begonnenen Heilung (Konzept 08, „Die Vorausschau: Gesundheit beim Eintreffen der Heilung“), „Choose the heal
+target by danger" die Gefahr statt der Rolle (Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“).
 Jede Heilschwelle der Standardrotationen der Heiler liest diese Vorausschau: die auf ein Mitglied über
 `GetForecastHealthRatio`, die auf den Gruppendurchschnitt über `PartyMembersForecastAverHP`, die Füllheilung („When
 the lowest party HP is below") über das vorausberechnete Minimum; welche Schwellen auf den Durchschnitt das sind und
@@ -271,14 +273,18 @@ Hinweis), „hier lieber die einstellungen belassen, wenn das neue modell proble
 Prüfung).
 
 - **Was RSR schon misst, urteilt schon.** Den Verlauf jedes Mitglieds netto aller Heilungen, Barrieren und HoT-Ticks
-  (die Vorausschau, Konzept 08, „Die Vorausschau: Gesundheit beim Eintreffen der Heilung“), den angekündigten Treffer und wen er gefährdet (die Heilung davor), die Gefahr für die Zielwahl (Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“), die laufenden HoTs für die HoT-Spalte, die Heilmenge je Aktion (für Lux Solaris, Konzept 08, „Was ein Baustein mehrfach trägt“).
+  (die Vorausschau, Konzept 08, „Die Vorausschau: Gesundheit beim Eintreffen der Heilung“), den angekündigten Treffer
+  und wen er gefährdet (die Heilung davor), die Gefahr für die Zielwahl (Konzept 07, „Gefährdungsklassen statt einer
+  Kette von Kurzschlüssen“), die laufenden HoTs für die HoT-Spalte, die Heilmenge je Aktion (für Lux Solaris, Konzept
+  08, „Was ein Baustein mehrfach trägt“).
   Was keine Messung vorhersagt, ist der Treffer ohne Vorwarnung – eine Fläche ohne Wirkbalken, eine verpatzte Mechanik,
   ein Ausreißer der Autoangriffe. Gegen ihn hilft nur Gesundheit, die schon da ist, und wie viel davon, ist seine
   Haltung zum Risiko. Das ist, was die Startschwellen setzen.
 - **Die natürliche Regeneration** gibt je 3-s-Tick 1 % der maximalen HP im Kampf und 10 % außerhalb (Konzept 07,
   „Heilung außerhalb des Kampfes“, *Die natürliche Regeneration*). Sie wirkt bei jeder Gesundheit unter voll gleich –
   „knapp darunter" nutzt sie nicht besser als „deutlich darunter"; voll geheilt verfällt sie. Die Heilungen nach den
-  Schwellen überheilen am Einzelziel wenig, in der Fläche bis zur Hälfte (seine Mitschnitte vom 25. und 26.10.2026): Afflatus solatii und Tetragrammaton je etwa 8 %, Vitra 18 %, Resega bis 35 %, Resedra 48 %
+  Schwellen überheilen am Einzelziel wenig, in der Fläche bis zur Hälfte (seine Mitschnitte vom 25. und 26.10.2026):
+  Afflatus solatii und Tetragrammaton je etwa 8 %, Vitra 18 %, Resega bis 35 %, Resedra 48 %
   (eine Fläche über alle acht; ihre Flagge liest bei mehr als vier Mitgliedern die vier niedrigsten). Die große
   Überheilung kommt von Aktionen, die unabhängig vom Bedarf fallen: Afflatus laetitiae am Lilien-Überlauf (62–67 %,
   bezahlt von Afflatus miseriae) und Assise, eine Schadensfähigkeit auf ihrer Abklingzeit (84–97 %).
@@ -474,7 +480,9 @@ für Bodenflächen (Konzept 07, „Bodenflächen dort, wo die Gruppe steht“).
 der erste Angriff fällt: Ein Vorabzauber beginnt seine Wirkzeit plus diese Spanne vor dem Ende und endet um sie zu früh
 (Rotmagier Veraero, Piktomant, Beschwörer, Schnitter Harpe, Paladin Holy Spirit); eine Sofortaktion fällt um sie vor dem
 Ende (Ninja, die Provokation des Dunkelritters). Der Wert ist eine Haltung – wie früh vor der Null der Spieler zuschlagen will –, kein Ergebnis; geeicht
-sind die 0,4 s so (A1484, 24.12.2026; der Wert seiner Konfiguration ist nicht bekannt): An 24 Countdowns aus 27 Mitschnitten lag der erste Treffer eines anderen Spielers im Median 0,85 s vor dem Ende des mitgeschriebenen Countdowns, der erste eigene, wo
+sind die 0,4 s so (A1484, 24.12.2026; der Wert seiner Konfiguration ist nicht bekannt): An 24 Countdowns aus 27
+Mitschnitten lag der erste Treffer eines anderen Spielers im Median 0,85 s vor dem Ende des mitgeschriebenen Countdowns,
+der erste eigene, wo
 seine Figur den Kampf begann, 0,63 bis 0,86 s davor. Eine Automatik hätte nichts, woran sie sich hielte: Wann eine
 Gruppe zuschlägt, ist ihre Gewohnheit, und schlägt jemand früher zu, beginnt der Kampf ohnehin, und die Rotation läuft
 sofort. Ein kleinerer Wert ließe ihn nach der Gruppe beginnen, ein größerer träfe häufiger vor dem Tank. „Minimum update
@@ -651,7 +659,9 @@ Vorausschau nur über die Animationssperre. *Chance:*
 `PartyMembersForecastAverHP` steht jeder Rotation offen. *Bedrohung:* keine neue – mit der Vorausschau aus lesen die
 Schwellen den Stand. *Überwiegt:* der Nutzen, klein, und die Schwellen einer Rotation meinen denselben Zeitpunkt.
 
-**Verzögerung der Wiederbelebung.** *Stärke:* Ein Gefallener steht bis zu 3 s früher auf. *Schwäche:* Zwei Wiederbeleber auf denselben Leichnam verhindert der Ausschluss erst, sobald einer wirkt (Konzept 11, „Zeitlicher Ablauf: Wirken, Landen, Annehmen“); wer mit
+**Verzögerung der Wiederbelebung.** *Stärke:* Ein Gefallener steht bis zu 3 s früher auf. *Schwäche:* Zwei Wiederbeleber
+auf denselben Leichnam verhindert der Ausschluss erst, sobald einer wirkt (Konzept 11, „Zeitlicher Ablauf: Wirken,
+Landen, Annehmen“); wer mit
 Spontaneität wirkt, zeigt kein Wirken, und bis sein Status landet, kann ein zweiter seine Spontaneität auf denselben verbrauchen. Eine gewählte Spanne streut das, Upstreams feste
 3 s nicht. *Bedrohung:*
 RSR wirkt sichtbar schneller als ein Mensch – das ist die Abwägung, die der Spieler mit der Einstellung trifft.

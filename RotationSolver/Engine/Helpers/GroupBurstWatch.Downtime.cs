@@ -4,7 +4,7 @@ internal static partial class GroupBurstWatch
 {
 	/// <summary>
 	/// Every raid buff seen in this fight, for the forecast around a downtime that ends in <paramref name="downtimeEnd"/> s
-	/// (concept 03, "K1, erster Schritt – Grundlagen", A1466). One whose recast is not measured yet counts with
+	/// (concept 03, "K1 – Pausen: Grundlagen", A1466). One whose recast is not measured yet counts with
 	/// <paramref name="ownRecast"/>; one more than a GCD overdue is held or gone and counts from the end of the downtime.
 	/// </summary>
 	internal static void CollectBuffs(List<DowntimeHold.RaidBuff> into, float ownRecast, float downtimeEnd)

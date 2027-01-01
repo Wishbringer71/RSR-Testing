@@ -125,7 +125,8 @@ Wirktext steht (Divine Cataract, White Death), und `BlueMageRotation` verlangt i
 ## Grenzen, bewusst hingenommen
 
 - **Keine Lernstufen in der Matrix** (die Charakterstufe, ab der eine Aktion verfügbar ist; im Spielblatt `ClassJobLevel`). Ob eine Aktion unter
-  Stufensynchronisation fehlt, ist hier nicht erkennbar; im Kampf fragt es die Rotation (`EnoughLevel`), die Matrix braucht es für keine Aussage. Die Ausbauketten zeigen nur, dass der Griff auf der Grundaktion liegt (Konzept 05).
+  Stufensynchronisation fehlt, ist hier nicht erkennbar; im Kampf fragt es die Rotation (`EnoughLevel`), die Matrix
+  braucht es für keine Aussage. Die Ausbauketten zeigen nur, dass der Griff auf der Grundaktion liegt (Konzept 05).
 - **Ein Parameter wird nicht verfolgt.** Wirkt eine Hilfsmethode eine Aktion, die sie als Parameter bekommt
   (`action.CanUse(out act)`), zählt der Aufruf mit dieser Aktion nicht als Wirken; eine lokale Variable gilt je Methode.
 - **Bedingungen über Eigenschaften oder Hilfsmethoden werden nicht verfolgt.** `InTwoMIsBurst`,
@@ -575,7 +576,7 @@ gehört sie zum Burst und „Burst automatically“ ist aus, gilt sie als erledi
 Kampf ungenutzt, solange der Spieler sie nicht selbst drückt: Mit abgeschaltetem Burst drückte der Barde nie Sidewinder (400 Potenz je Minute), der Dragoon nie Jump
 und Dragonfire Dive, und mit einzeln abgeschalteten Aktionen fehlten Blasting Zone, Circle of Scorn, Expiacion,
 Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine angekündigte Pause länger als einen GCD zurückhält
-(Konzept 03, „K1, erster Schritt – Grundlagen“, *Was mitwartet*, A1673).
+(Konzept 03, „K1 – Pausen: Grundlagen“, *Was mitwartet*, A1673).
 - *Drückt der Spieler sie selbst, wartet die andere auf ihn:* Hat er die abgewählte Aktion in diesem Kampf schon gewirkt – ihre
   Abklingzeit lief an, ohne dass RSR sie drückte –, setzt er seinen Burst selbst, und die abhängige Aktion hält wie bei eingeschaltetem Schalter
   bis zu seinem Druck, solange das Warten keinen Einsatz kostet (`HoldCostsUse`). So findet der Paladin mit eigenem Fight or Flight Imperator und
@@ -584,7 +585,9 @@ Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine 
   Abhängige je Zyklus bis zur Grenze von `HoldCostsUse`, ohne einen Einsatz zu verlieren.
 - *Gilt für:* Barde (Sidewinder auf Battle Voice, Radiant Finale, Raging Strikes; Blast Arrow auf Barrage), Dragoon (Jump
   auf Lance Charge, High Jump auf Geirskogul, Dragonfire Dive auf Battle Litany), Revolverklinge (Danger Zone und Blasting Zone auf No Mercy
-  und Bloodfest, Bow Shock auf Sonic Break; dazu der Webplatz vor Gnashing Fang, den Abwehr, Heilung und die übrigen Angriffe für No Mercy frei lassen – ohne Burst oder mit abgewähltem No Mercy für nichts, A1673), Paladin (Circle of Scorn, Expiacion, Spirits Within auf Fight or Flight und
+  und Bloodfest, Bow Shock auf Sonic Break; dazu der Webplatz vor Gnashing Fang, den Abwehr, Heilung und die übrigen
+  Angriffe für No Mercy frei lassen – ohne Burst oder mit abgewähltem No Mercy für nichts, A1673), Paladin (Circle of
+  Scorn, Expiacion, Spirits Within auf Fight or Flight und
   Imperator), Samurai (Senei, Guren auf Ikishoten).
 - *Dazu* (A1540, alle Kopplungen an die Abklingzeit einer anderen Aktion in den Rotationen des Forks und im Kern durchgesehen):
   - *Alle Jobs mit Wiederbelebung:* Ohne Spontaneität wird hart gewirkt, soweit „Hard-cast raise“ es erlaubt; sonst belebte RSR niemanden.
@@ -592,7 +595,9 @@ Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine 
   - *Weiser:* Druochole und Kerachole auf Taurochole, Panhaima auf Haima. *Gelehrter:* Seraphism auf Summon Seraph, dieser und
     Dissipation auf Whispering Dawn und Fey Blessing, Deployment Tactics auf Recitation; Recitation geht nicht für eine abgewählte
     Excogitation oder Indomitability. *Astrologe:* die Karten für Schaden und Lord of Crowns auf Divination.
-  - *Revolverklinge:* Danger Zone (unter Stufe 90) auf No Mercy: in No Mercy sofort, davor nur, wenn No Mercy noch über 15 s entfernt ist, unabhängig von Gnashing Fang; No Mercy auf Burst Strike statt auf Gnashing Fang. *Paladin:* Atonement auf Fight or Flight.
+  - *Revolverklinge:* Danger Zone (unter Stufe 90) auf No Mercy: in No Mercy sofort, davor nur, wenn No Mercy noch über
+    15 s entfernt ist, unabhängig von Gnashing Fang; No Mercy auf Burst Strike statt auf Gnashing Fang. *Paladin:*
+    Atonement auf Fight or Flight.
   - *Ninja:* Dream Within a Dream, Ten Chi Jin und Meisui auf das Fenster von Kunai's Bane, Bhavacakra auf Bunshin. *Schnitter:*
     Enshroud auf Arcane Circle, Blood Stalk auf Gluttony. *Mönch:* Masterful Blitz auf Riddle of Fire (Konzept 01).
   - *Barde:* Barrage auf Empyreal Arrow, Apex Arrow auf Battle Voice; von Battle Voice, Radiant Finale und Raging Strikes fällt jede
@@ -613,7 +618,9 @@ Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine 
   - *Gelehrter:* Recitation vor einem Raidwide auf Adloquium. *Blaumagier:* Blutsauger und Prophezeiungsrune auf Klartraum; Pfeife, Kribbeln und Borstigkeit,
     die betäubenden Zauber und der Einstieg in die Rösselsprünge auf den Zauber, den sie vorbereiten.
 - *Nicht gelernt zählt gleich:* Der Gelehrte wirkt Dissipation auf Stufe 60 bis 79 wieder nach Whispering Dawn und Fey Blessing; vorher
-  wartete sie dort auf ein Summon Seraph, das erst mit Stufe 80 kommt. Preis: Die Fee fehlt dann 30 s, deshalb erst, wenn ihre Heilungen abklingen, unter Chain Stratagem auch vorher, solange die Gruppe die Fee nicht braucht (Konzept 01, SCH, „Energy Drain vor Aetherflow und Dissipation“).
+  wartete sie dort auf ein Summon Seraph, das erst mit Stufe 80 kommt. Preis: Die Fee fehlt dann 30 s, deshalb erst,
+  wenn ihre Heilungen abklingen, unter Chain Stratagem auch vorher, solange die Gruppe die Fee nicht braucht (Konzept
+  01, SCH, „Energy Drain vor Aetherflow und Dissipation“).
 - *Warum kein Umbau an der Abklingzeit selbst:* Eine abgewählte Aktion überall als „nicht bereit“ zu melden, träfe alle Stellen auf
   einmal, kehrt aber andere um: Das Fenster des Ninjas läuft laut derselben Abfrage, solange die Aktion abklingt – es stünde dann den ganzen
   Kampf offen. Auch fremde Rotationen lesen sie. Deshalb entscheidet die wartende Stelle.
@@ -676,7 +683,9 @@ fünf Ticks, Caustic Bite ab vier, also ab 12 bis 15 s Restleben. Der Planer rec
 
 ### Schnitter: Enshroud
 
-**Deckt sich** (26.10.2026, A383; Upstreams Umbau d5fb87b69 gegen den Intermediate Guide 13.11.2026, A743; Trank 14.11.2026, A780, A781) mit The Balance, Reaper Basic und Intermediate Guide („Patch Applicable: 7.5"), außer beim Trank: belegt abweichend.
+**Deckt sich** (26.10.2026, A383; Upstreams Umbau d5fb87b69 gegen den Intermediate Guide 13.11.2026, A743; Trank
+14.11.2026, A780, A781) mit The Balance, Reaper Basic und Intermediate Guide („Patch Applicable: 7.5"), außer beim
+Trank: belegt abweichend.
 
 | Punkt | The Balance | RSR (`RPR_Reborn`) | Stand |
 |---|---|---|---|

@@ -3,7 +3,7 @@ using ECommons.GameHelpers;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Concept 03, "K1, erster Schritt – Grundlagen" (A914, A1466, A1468): whether an own damage buff waits for the end of a downtime
+/// Concept 03, "K1 – Pausen: Grundlagen" (A914, A1466, A1468): whether an own damage buff waits for the end of a downtime
 /// BossModReborn announces inside its window. Both choices are played to the fall of the target, in real time: the
 /// downtime takes no HP, the recasts run on. What counts is the damage the windows meet the target with - the burst goes with
 /// the buff - and how long the raid buffs of the others lie over them. The same forecast answers for a player out of reach

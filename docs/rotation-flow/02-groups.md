@@ -302,7 +302,9 @@ flowchart TD
    auslöst; sein Wert ist die Verlangsamung der folgenden Angriffe eines Rudels, und an einem Boss-Tankbuster bringt er
    nichts (sein Hinweis vom 01.10.2026, Boss allein in der Arena). Ein Pull sind so viele Gegner in Reichweite wie die
    globale Zahl „Use tank mitigation when this many enemies target you" der Abwehr (Dunkelritter: seine Barrierenzahl,
-   dazu die Barrierenrückhaltung); Bosse zählen nicht (`SlowableHostilesInRange`): Von 33 Gegnern mit Bossrang, die in Abtausch schlugen, nahm in 27 Mitschnitten keiner Gemach an, von 223 Rudelgegnern der Dungeons 189 (A1483). Nicht, solange die Gruppe schon
+   dazu die Barrierenrückhaltung); Bosse zählen nicht (`SlowableHostilesInRange`): Von 33 Gegnern mit Bossrang, die in
+   Abtausch schlugen, nahm in 27 Mitschnitten keiner Gemach an, von 223 Rudelgegnern der Dungeons 189 (A1483). Nicht,
+   solange die Gruppe schon
    verlangsamt ist, und nicht, solange BossModReborn einen Rückstoß nach Wirkende (6 s, Wirktext) und vor Ende der
    Abklingzeit ankündigt (A212, A219); einen Rückstoß innerhalb der Wirkung deckt der Einsatz mit ab. Ohne Modul gibt es
    keine Ankündigung: Abtausch fällt im Pull, und ein Rückstoß in den folgenden 120 s (Abklingzeit, Wirktext) trifft
@@ -332,7 +334,9 @@ Sekunde des Countdowns und nur auf ein Ziel außerhalb der Nahkampfreichweite (A
 stünde der Boss schon vor dem Ende des Countdowns im Kampf, bevor die Zauber der Gruppe unterwegs sind; und in
 Reichweite kostete der Sprung eine Ladung und brächte nur etwas Feindseligkeit, die der erste GCD ohnehin setzt; Schaden macht er nicht.
 - *Grund* (seine Vorgabe, 20.11.2026, A954):
-  „warum werden bei tanks auch die anstürmeffekte im nahkampf als angriff genutzt? … gerade bei wall to wall pulls rennt doch der tank zur nächsten gruppe und nutzt dafür das heranspringen. das ist durch den verbrauch im kampf weg … wenn überhaupt, dann solche nutzungen im kampf als option, aber eben nicht per default an.“
+  „warum werden bei tanks auch die anstürmeffekte im nahkampf als angriff genutzt? … gerade bei wall to wall pulls rennt
+  doch der tank zur nächsten gruppe und nutzt dafür das heranspringen. das ist durch den verbrauch im kampf weg … wenn
+  überhaupt, dann solche nutzungen im kampf als option, aber eben nicht per default an.“
   Seine Präzisierung desselben Tages:
   „bei kämpfen direkt beim endboss mag das manchmal klappen, da keine großen wege, aber nicht bei dungeon instanzen, ally-raid“.
   Bis zum Tod eines Bosses folgt kein Rudel, für das die Ladung fehlen könnte.
@@ -658,7 +662,9 @@ Reichweite der ersten Waffenfertigkeit des Jobs aus dem Spiel (3 y), gemessen vo
 Anzeige des Spiels.
 
 - *Seine Angaben (25.10.2026):*
-  „Ich spiele bislang keinen monk, also weiß ich es nicht. Monk ist nahkämpfer, daher sollte er im angriffsrange stehen." – Hinweis. „Gerade wenn man Gegner explizit bei Wall-to-wall so anspringt, dass man mittig für aoe Angriffe rauskommt, kann es Sinn machen." – Vorschlag, geprüft unter „Sein Vorschlag Wall-to-wall“.
+  „Ich spiele bislang keinen monk, also weiß ich es nicht. Monk ist nahkämpfer, daher sollte er im angriffsrange
+  stehen." – Hinweis. „Gerade wenn man Gegner explizit bei Wall-to-wall so anspringt, dass man mittig für aoe Angriffe
+  rauskommt, kann es Sinn machen." – Vorschlag, geprüft unter „Sein Vorschlag Wall-to-wall“.
 - *Quellen:* The Balance, Viper-Opener (Patch 7.55): Slither bei −0,5 s. Gunbreaker:
   „Trajectory can be used at -0.66s to replace Lightning Shot". Monk Basic Guide:
   „uptime should be your top priority … how physically close you are to an enemy". Dragoon Basic Guide: Winged Glide
@@ -916,7 +922,8 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
     BossMod refused the preset Name - its modules or options have other names now“ (Name: „RSR Positionals“). Hat BossMod keine
     Preset-Schnittstelle (ältere Fassung), fragt RSR beim nächsten Fenster erneut.
 - *Absturz:* Bleibt „RSR Positionals“ aktiv, weil eine Sitzung ohne Schließen endete, schaltet RSR sie beim ersten Lauf
-  mit BossMod einmal ab (Spur: „positional move: Name was still active from an earlier session - switched off“, Name: „RSR Positionals“) – sonst wiche BossMod bis zum Abschalten von Hand selbständig aus.
+  mit BossMod einmal ab (Spur: „positional move: Name was still active from an earlier session - switched off“, Name:
+  „RSR Positionals“) – sonst wiche BossMod bis zum Abschalten von Hand selbständig aus.
 - *Lernregel (B3b):* urteilt nur über Drücke tief in einer Seite, nicht an der Grenze. Ein Urteil an der Grenze braucht
   die Bewegung nicht: Mit 0,5 y Puffer steht er nicht an der Kante, und ein Urteil nach dem kleinsten gelernten Bonus
   täuschte, wo ein Buff die Potenz ändert (Kazematoi).

@@ -45889,6 +45889,18 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Ausweg, Sprünge, Kampfbeginn:* Reihenfolge nach Potenz je Wiederholzeit; Regress und Between the Lines mit Bodenprüfung; ein Kampf, der vor dem Laden begann, zählt ab dem ersten Blick auf den Gegner.
 - *Prüfgrad:* Quelltext von BossModReborn 7.5.8.40, Blätter (xivapi v2), consolegameswiki, Rechnung und Messung an den Mitschnitten, Dokumentprüfungen; kein Plugin-Code geändert. Die Codepunkte stehen im TODO („Im Konzept entschieden, im Code zu bauen“). Kein zweiter Prüfer.
 
+### A1716 · Audit je Konzept, Schritt 2: Form, Aktualität, Zuständigkeit und Doppelungen über alle 27 Konzepte (01.01.2027)
+
+- *Umfang:* alle 27 Konzepte und der Index. Mechanisch über jede Zeile: gleichlautende Folgen ab neun Wörtern zwischen zwei Absätzen (225 Paare ab 14 Wörtern), Wendungen der Fassungsgeschichte (zwei Musterlisten, 333 Treffer, jeder im Umfeld gelesen),
+  Zeilen über 200 Zeichen, zusammengelaufene Listenpunkte, offene Stände gegen das TODO. Der Inhalt jeder Einheit war unmittelbar davor in Schritt 1 ganz gelesen (A1710 bis A1715).
+- *Doppelungen:* Die meisten Paare sind gewollt: Leitfrage im Index, seine Vorgabe in der Anforderungstabelle und am Ort der Regel, Tabellenköpfe. Aufgelöst: die Quelle des Schadenswurfs in Konzept 13 (zweimal), der Grund des Vorlaufs beim Auffüllen in Konzept 21 (zweimal).
+- *Widerspruch zwischen Konzepten:* Konzept 08 führte die drei Speicher der Trefferserien als „nur steigend“; nach Konzept 13 (Stufe 6) steigen sie nur innerhalb einer Spielversion, und die Revision senkt sie. Konzept 13, R5 verlangte je Speicher einen Zustand, den vier Speicher nicht führen.
+- *Fassungsgeschichte:* 16 Stellen in Konzept 01, 03, 13, 21 und 24 sagen jetzt, was gilt und was ohne die Regel geschähe, statt was früher war. Eine zusammengelaufene Liste mit fehlender Hypothese (Konzept 03, *Geschlossen bis zum nächsten Anlass*) ist ergänzt.
+- *Titel:* „K1 – Pausen: Grundlagen“ heißt wie sein Nachbar „K2 – Kampfende: Grundlagen“; die Verweise in Konzepten, TODO und vier Code-Kommentaren sind mitgezogen.
+- *Umbruch:* 408 Zeilen über 200 Zeichen umbrochen, Wortlaut je Zeile maschinell verglichen.
+- *Ordnung:* kein Umzug nötig; keine Regel gefunden, die auf zwei Ebenen steht.
+- *Prüfgrad:* Textsuche und Lesen, Dokumentprüfungen; kein Verhalten geändert, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

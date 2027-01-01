@@ -197,7 +197,9 @@ Der **gestaffelte Pull** verlangt fünf Dinge gleichzeitig:
 ihrer Stärke, an Stufe und Synchronisation; niemand prüfte es. Gelesen wird die Schadensaufzeichnung des Effekt-Handlers
 (`DataCenter.StreamAhead`): der Anteil der Maximalgesundheit, den jeder Gegner in den letzten zwei GCDs nahm, nach der Minderung, die stand, samt dem, was eine andere
 Barriere davon schluckte (Konzept 13, „Der geschluckte Teil eines Treffers“) – genau das, was die Barriere getroffen
-hätte. Anteil und Wirkdauer der Barriere kommen aus dem Wirktext. Der Preis: Am Pullbeginn wartet die Barriere, bis der gemessene Strom reicht; fiel Abtausch für seinen Slow, wartet sie bis zum Ende der Verlangsamung („Der Ablauf eines Pulls“). Der
+hätte. Anteil und Wirkdauer der Barriere kommen aus dem Wirktext. Der Preis: Am Pullbeginn wartet die Barriere, bis der
+gemessene Strom reicht; fiel Abtausch für seinen Slow, wartet sie bis zum Ende der Verlangsamung („Der Ablauf eines
+Pulls“). Der
 Notfall bei niedriger Gesundheit wartet auf nichts. Die Messung liest die Vergangenheit und schließt auf die nächsten 7 s;
 das ist eine tragende Annahme, keine Garantie („Anforderungen und tragende Annahmen“). `DefenseTrace.log` schreibt je
 eigener Barriere, ob sie brach („broke (Dark Arts)") oder auslief, mit dem Strom davor und der Gegnerzahl.
@@ -219,7 +221,8 @@ weil darin jeder Angreifer mindestens einmal zugeschlagen hat; ein längeres Fen
 - *Im Kampf:* Am Ende eines Pulls fällt die Barriere nicht mehr auf ein Rudel, das gleich tot ist: 13 von 29 leeren Barrieren weniger. Je 3000 MP bleiben für eine
   Edge of Shadow (460 Potenz) oder den nächsten Pull.
 - *Was eine leere Barriere auffing:* Kurz vor dem Ablauf stand auf den 35 ausgelaufenen im Median noch ein Schild von 13 % der Maximalgesundheit, fremde Schilde
-  eingerechnet. Aufgefangen hatten sie also im Median mindestens 12 %. Das ist der Preis jeder leeren Barriere, die unterbleibt; sie kommt dafür in dem Moment, in dem der Strom sie bricht, oder im Notfall.
+  eingerechnet. Aufgefangen hatten sie also im Median mindestens 12 %. Das ist der Preis jeder leeren Barriere, die
+  unterbleibt; sie kommt dafür in dem Moment, in dem der Strom sie bricht, oder im Notfall.
 - *Preis:* Drei von 38 Barrieren, die gebrochen wären, unterbleiben: 25 % weniger Schutz in einem Moment, in dem der Strom abnimmt. Schaden kostet das nicht, weil Dark
   Arts nur die MP zurückgibt. Der Notfall unter der Gesundheitsschwelle wartet weiter auf nichts.
 - *Grenze:* 80 Barrieren, davon 33 unter RSR; die Regel ist an denselben Barrieren gewählt, an denen sie gemessen ist. Der Vorteil steht in beiden Teilmengen, unter RSR aber nur
@@ -236,26 +239,38 @@ Abwehr, bis der Kampf zeigt, dass dieser Tankbuster sie bricht. Ohne gemessene H
 Barriere fällt mit `TankbusterOnMe` ohne weitere Bedingung.
 
 **Neben dem Plan geht die Barriere, sobald der Kampf zeigt, dass dieser Tankbuster sie bricht (A1627).** Zwei seiner Angaben gelten hier zugleich: Beim Tankbuster soll die Barriere
-kommen, und gegen einen gemessenen gilt das geringste notwendige Mittel. Sie widersprechen sich nur, wo die Barriere etwas kostet. Bricht sie, gibt Dark Arts den Gegenwert der 3000 MP zurück, und nach 15 s ist
+kommen, und gegen einen gemessenen gilt das geringste notwendige Mittel. Sie widersprechen sich nur, wo die Barriere
+etwas kostet. Bricht sie, gibt Dark Arts den Gegenwert der 3000 MP zurück, und nach 15 s ist
 sie wieder bereit. Ein Mittel, das nichts verbraucht, ist kein größeres. Umsonst ist sie nur, wenn niemand sie in diesen 15 s braucht; danach fragen die beiden Ausnahmen.
 - *Woran RSR es erkennt:* am kleinsten Anteil, den derselbe Tankbuster in diesem Kampf auf ihn brachte, samt dem, was Schilde davon schluckten. Darin stecken die Minderungen und Schilde, die auf ihm
   üblicherweise liegen – also das, was die Barriere getroffen hätte. Liegt er bei mindestens 25 %, gibt der Plan sie in ihrem Fenster vor dem Einschlag frei (`HoldDefenceForTankbuster`).
-- *Ausnahme: Ein Tankbuster zielt zugleich auf ein anderes Mitglied.* Dann bleibt die Barriere für die Hilfe („Use The Blackest Night on another party member a tankbuster is aimed at", ab Werk an). *Im Kampf:* Der Dunkelritter steht bei 100 %, sein
-  Treffer nimmt 40 %, der Plan braucht nichts. Der zweite Tank steht bei 35 %, sein Treffer nimmt ebenso 40 %. Auf ihm verhindert die Barriere den Tod, auf dem Dunkelritter spart sie Heilung. Ist die Hilfe abgewählt, bekäme er sie ohnehin
+- *Ausnahme: Ein Tankbuster zielt zugleich auf ein anderes Mitglied.* Dann bleibt die Barriere für die Hilfe („Use The
+  Blackest Night on another party member a tankbuster is aimed at", ab Werk an). *Im Kampf:* Der Dunkelritter steht bei
+  100 %, sein
+  Treffer nimmt 40 %, der Plan braucht nichts. Der zweite Tank steht bei 35 %, sein Treffer nimmt ebenso 40 %. Auf ihm
+  verhindert die Barriere den Tod, auf dem Dunkelritter spart sie Heilung. Ist die Hilfe abgewählt, bekäme er sie
+  ohnehin
   nicht, und die Freigabe gilt. Braucht der Plan sie für den Dunkelritter selbst, bleibt es bei seinem Vorrang (Konzept 09, „Hilfe für das Ziel eines Tankbusters“).
-- *Ausnahme: Die Tankbuster dieses Kampfs folgen dichter als ihre Abklingzeit.* Lagen zwei Einschläge auf ihm einmal weniger als 15 s auseinander, bleibt sie dem Plan. *Im Kampf:* Der erste nimmt 30 %, der Plan braucht nichts; 10 s später kommt
-  einer, dessen Bündel sie enthält, und sie lüde noch. *Preis:* Folgen zwei Schläge desselben Tankbusters binnen Sekunden, geht sie dort ebenfalls nicht frei. Beim ersten Mal eines Kampfs kennt RSR den Abstand nicht; dann nimmt der Plan für den zweiten
+- *Ausnahme: Die Tankbuster dieses Kampfs folgen dichter als ihre Abklingzeit.* Lagen zwei Einschläge auf ihm einmal
+  weniger als 15 s auseinander, bleibt sie dem Plan. *Im Kampf:* Der erste nimmt 30 %, der Plan braucht nichts; 10 s
+  später kommt
+  einer, dessen Bündel sie enthält, und sie lüde noch. *Preis:* Folgen zwei Schläge desselben Tankbusters binnen
+  Sekunden, geht sie dort ebenfalls nicht frei. Beim ersten Mal eines Kampfs kennt RSR den Abstand nicht; dann nimmt der
+  Plan für den zweiten
   das nächste Bündel.
 - *Beim ersten Einschlag des Kampfs* gilt allein der Plan. Die Vorhersage trägt dort nicht: In sechs Plänen (12. und 13.12.2026) sagte sie 28 bis 44 % an, jedes Mal genug für einen Bruch;
   angekommen sind 29, 19, 38, 19, mindestens 44 und 19 %. Sie rechnet mit dem höchsten je gemessenen Treffer, und bis zum Einschlag kommen fremde Minderungen dazu.
 - *Nachsteuerung:* Bleibt ein Treffer unter 25 %, ist der kleinste Anteil des Kampfs darunter, und die Freigabe endet bis zu seinem Ende. Eine falsche Annahme kostet damit höchstens eine leere
   Barriere je Tankbuster und Kampf.
-- *Im Kampf, als Beispiel:* Ein Boss schlägt fünfmal mit demselben Tankbuster zu, und jeder nimmt nach Minderung 40 %. Der erste zeigt es; vor den vier weiteren steht die Barriere, der Tank behält je 25 %
+- *Im Kampf, als Beispiel:* Ein Boss schlägt fünfmal mit demselben Tankbuster zu, und jeder nimmt nach Minderung 40 %.
+  Der erste zeigt es; vor den vier weiteren steht die Barriere, der Tank behält je 25 %
   seiner Maximalgesundheit, die sonst der Heiler ersetzt, und bekommt je ein kostenloses Edge of Shadow.
 - *Preis:* Der erste Tankbuster jeder Art geht ohne sie, soweit der Plan sie nicht braucht. Mehrere Treffer eines Wirkens zählen einzeln, nicht als Summe: Drei Treffer zu je 15 % geben sie nicht frei.
 - *Verworfen:* Freigabe ab 25 % angesagtem Rest – an den sechs Fällen zur Hälfte falsch. Nie neben dem Plan – verschenkt bei jedem Tankbuster, der sie bricht, bis zu 25 % der Maximalgesundheit.
-- *Falsifikation:* (1) *Kein Defekt:* widerlegt, der Heiler ersetzt Schaden, den eine kostenlose Barriere aufgefangen hätte. (2) *Option falsch:* wenn derselbe Tankbuster je Einschlag verschieden viel bringt;
-  dann endet die Freigabe nach dem ersten zu kleinen. (3) *Es ändert sich nichts:* in Kämpfen mit einem einzigen Tankbuster je Art, etwa den meisten Dungeonbossen, und solange er die 25 % nicht erreicht.
+- *Falsifikation:* (1) *Kein Defekt:* widerlegt, der Heiler ersetzt Schaden, den eine kostenlose Barriere aufgefangen
+  hätte. (2) *Option falsch:* wenn derselbe Tankbuster je Einschlag verschieden viel bringt;
+  dann endet die Freigabe nach dem ersten zu kleinen. (3) *Es ändert sich nichts:* in Kämpfen mit einem einzigen
+  Tankbuster je Art, etwa den meisten Dungeonbossen, und solange er die 25 % nicht erreicht.
 
 Der zentrale Auslöser `AutoStatus.DefenseSingle` bleibt unangetastet. Er öffnet die ganze Verteidigungskette aller
 Tanks, nicht nur die eine Aktion, an der er auffällt: Ein Flag für Flächenminderung nach Gegnerzahl war nur daran
@@ -365,9 +380,12 @@ Der Grund ist die Überschneidung: Eine Minderung neben der Barriere nimmt ihr d
 Allein bricht sie am häufigsten; wo die Vorhersage den Bruch schon ansagt, wird der Abstand klein, und 11 und 8 Fälle tragen keine genaue Quote.
 - *Im Kampf:* Sechs Gegner, der Tank steht bei 85 % unter Oblation. Die Barriere wartet höchstens deren 10 s und deckt danach den ungeminderten Strom. Fällt er vorher unter
   60 % oder gerät er in Gefahr, geht sie sofort.
-- *Preis:* über der Schwelle und ohne Gefahr bis zu 15 s Wartezeit unter Reprisal, und rund 20 s, wo mehrere schwache einander ablösen (zwei Ladungen Oblation zu je 10 s, dazu die Verlangsamung mit bis zu 21 s), in denen der Heiler bis zu 25 % der Maximalgesundheit mehr ersetzt. Selten, weil die Barriere im Pull zuerst geht („Die Barriere geht im Pull
+- *Preis:* über der Schwelle und ohne Gefahr bis zu 15 s Wartezeit unter Reprisal, und rund 20 s, wo mehrere schwache
+  einander ablösen (zwei Ladungen Oblation zu je 10 s, dazu die Verlangsamung mit bis zu 21 s), in denen der Heiler bis
+  zu 25 % der Maximalgesundheit mehr ersetzt. Selten, weil die Barriere im Pull zuerst geht („Die Barriere geht im Pull
   zuerst“) und die schwachen Minderungen ab Werk erst fallen, wenn die Gesundheit sie braucht (Konzept 09, „Die Abwehr im Pull“).
-- *Unter einer großen Minderung* gilt die Sperre auch dann, wenn der Strom die Barriere bräche. Der Tank nimmt in dieser Zeit je ausgelassener Barriere bis zu 25 % seiner Maximalgesundheit mehr, gedeckt von der großen
+- *Unter einer großen Minderung* gilt die Sperre auch dann, wenn der Strom die Barriere bräche. Der Tank nimmt in dieser
+  Zeit je ausgelassener Barriere bis zu 25 % seiner Maximalgesundheit mehr, gedeckt von der großen
   Minderung und dem Notfall.
 - *Verworfen:* schwache Minderungen nicht zählen – widerspricht Vorgabe und Optionstext. Auch bei Gefahr warten – die Barriere fehlte genau dann, wenn sie das Leben hält.
 
@@ -473,20 +491,27 @@ vorhergesagten Tankbuster (A241, A243) · The Blackest Night im Pull, wenn alle 
 Shadowed Vigil/Shadow Wall · Rampart · Reprisal · The Blackest Night auf das Ziel eines Tankbusters („Use The Blackest Night on another party member a tankbuster is aimed at", ab Werk an;
 Konzept 09, „Hilfe für das Ziel eines Tankbusters“, A373); Reprisal steht auch im Flächenpfad.
 
-Der Grund für den ersten Platz: Bricht der Strom sie jetzt, kostet sie nichts und fängt in höchstens 7 s so viel auf wie keine andere kurze Aktion. Danach kommen die schwachen Minderungen auf den ungedeckten Strom, statt
-dieselben Sekunden doppelt zu decken. Im Notfall und gegen einen Tankbuster ohne Plan steht sie aus einem zweiten Grund vorn: Sie fängt 25 % der Maximalgesundheit, Oblation 10 % eines Treffers. Steht eine von ihnen vor ihr, läuft die Barriere unter ihr und bricht seltener – das Gegenteil von „allein“.
+Der Grund für den ersten Platz: Bricht der Strom sie jetzt, kostet sie nichts und fängt in höchstens 7 s so viel auf wie
+keine andere kurze Aktion. Danach kommen die schwachen Minderungen auf den ungedeckten Strom, statt
+dieselben Sekunden doppelt zu decken. Im Notfall und gegen einen Tankbuster ohne Plan steht sie aus einem zweiten Grund
+vorn: Sie fängt 25 % der Maximalgesundheit, Oblation 10 % eines Treffers. Steht eine von ihnen vor ihr, läuft die
+Barriere unter ihr und bricht seltener – das Gegenteil von „allein“.
 - *Reflexion zuerst* – kostenlos und für die ganze Gruppe – spart im Pull nichts: Der Schaden liegt auf dem Tank, und Reflexion kommt höchstens 7 s später. Verworfen.
-- *Mit „Hold mitigation in a pull until your health needs it" an* (ab Werk) warten Oblation, Abtausch, Dark Mind und Reflexion ohnehin auf den gemessenen Verlauf; die Reihenfolge entscheidet dort nur, wenn er sie im selben
+- *Mit „Hold mitigation in a pull until your health needs it" an* (ab Werk) warten Oblation, Abtausch, Dark Mind und
+  Reflexion ohnehin auf den gemessenen Verlauf; die Reihenfolge entscheidet dort nur, wenn er sie im selben
   Moment braucht. *Ist die Option aus,* fielen die beiden Oblationen vor ihr und hielten sie bis zu 20 s auf.
-- *Abtausch* für seinen Slow (`ShouldUseArmsLengthOnPull`) braucht keine eigene Bedingung: Bricht der Strom die Barriere, geht sie zuerst, und die Sperre hält ihn bis zu ihrem Ende; trägt der Strom sie noch nicht, geht er
-  vor ihr, und die Verlangsamung hält sie („Keine verlangsamte Gruppe“). Eine Bedingung „Abtausch erledigt“ hielte die Barriere, solange er bereit liegt und nicht fällt, etwa bei einem Rückstoß, für den er bleibt (A1196).
+- *Abtausch* für seinen Slow (`ShouldUseArmsLengthOnPull`) braucht keine eigene Bedingung: Bricht der Strom die
+  Barriere, geht sie zuerst, und die Sperre hält ihn bis zu ihrem Ende; trägt der Strom sie noch nicht, geht er
+  vor ihr, und die Verlangsamung hält sie („Keine verlangsamte Gruppe“). Eine Bedingung „Abtausch erledigt“ hielte die
+  Barriere, solange er bereit liegt und nicht fällt, etwa bei einem Rückstoß, für den er bleibt (A1196).
 - *Die Stufe `WheneverDefensesOpen`* behält den Platz hinter Oblation und Abtausch: Wer sie wählt, will die Barriere bei jeder Öffnung, ohne Bedingung.
 - *Gefahr:* Muss der Verlauf im selben Einschub eine große Minderung haben, kommt diese einen Einschub später. Die Barriere deckt die Zwischenzeit mit einem Viertel der Maximalgesundheit.
 
 **Keine verlangsamte Gruppe.** Verlangsamung ist nicht bloß ein Zauberer-Debuff: Ihr Wirktext nennt
 neben Wirk- und Wiederholzeit ausdrücklich die **Verzögerung der Automatikangriffe**, und Trash-Gegner
 liefern den Großteil ihres Schadens genau darüber. Abtausch (Arm’s Length) legt Verlangsamung (Status 9, deutsch „Gemach“) +20 % auf jeden
-physischen Angreifer, der sie annimmt (Konzept 02: 189 von 223 Rudelgegnern, keiner von 33 mit Bossrang), für 15 s: Der Abstand zwischen zwei Angriffen wächst um ein Fünftel, es bleiben 83 % der Angriffe
+physischen Angreifer, der sie annimmt (Konzept 02: 189 von 223 Rudelgegnern, keiner von 33 mit Bossrang), für 15 s: Der
+Abstand zwischen zwei Angriffen wächst um ein Fünftel, es bleiben 83 % der Angriffe
 (1/1,2; der einzelne Treffer bleibt gleich groß, C57). Die nötige Rate steigt damit um ein Fünftel – knapp unter
 Schutzwall (ein Viertel) und fast doppelt so viel wie unter einer schwachen Minderung (ein Neuntel). Die Verlangsamung
 zählt deshalb zu den starken und sperrt wie sie.
@@ -560,7 +585,8 @@ Schaden, den die Barriere aufgefangen hätte — statt doppelten Schutzes entste
 Verschwendung: die Barriere samt Dark Arts verfällt, und das Betäubungsbudget von rund sieben
 Sekunden bis zur Immunität ist verbraucht.
 
-**Gemessen, wo die Betäubung den Bruch verhindert (A1627).** Gezählt sind die 23 Barrieren, die noch standen, als eine Betäubung mindestens die Hälfte des Rudels traf; eine schon gebrochene sagt über die Betäubung nichts.
+**Gemessen, wo die Betäubung den Bruch verhindert (A1627).** Gezählt sind die 23 Barrieren, die noch standen, als eine
+Betäubung mindestens die Hälfte des Rudels traf; eine schon gebrochene sagt über die Betäubung nichts.
 
 | Betäubung unter der stehenden Barriere | gebrochen |
 |---|---|
@@ -568,12 +594,16 @@ Sekunden bis zur Immunität ist verbraucht.
 | die zweite und dritte, 2 s und 1 s | 11 von 14 |
 | keine | 30 von 56 |
 
-Die volle Betäubung nimmt der Barriere mehr als die Hälfte ihrer Zeit; seine Vorgabe trägt dort. Die kurzen Folgebetäubungen verhindern den Bruch in diesen Zahlen nicht. Die Vorgabe nennt keine Ausnahme für sie, und 14
+Die volle Betäubung nimmt der Barriere mehr als die Hälfte ihrer Zeit; seine Vorgabe trägt dort. Die kurzen
+Folgebetäubungen verhindern den Bruch in diesen Zahlen nicht. Die Vorgabe nennt keine Ausnahme für sie, und 14
 Fälle belegen keine; deshalb hält Sanctus unter jeder. Was die Regel in seinen Gruppen kostet, zeigt die Zeile je Barriere: Sie nennt, wie lange eine Betäubung unter ihr lief.
 
-**Schranke: fällt ein Mitglied, geht Sanctus.** Für das Überleben ist die Betäubung vier Sekunden ohne jeden Schaden, mehr als jede Minderung. Fällt ein Mitglied nach dem gemessenen Verlauf, bevor eine Heilung ankommt
-(`AnyPartyMemberFallingWithinHealWindow`), endet das Zurückhalten, wie bei der Verlangsamung. *Im Kampf:* Der Tank fällt in fünf Sekunden von 80 auf 20 %, und die Barriere kommt im Notfall. Sanctus hält das Rudel an, der Heiler holt ihn
-zurück, und die Barriere verfällt. Dark Arts wiegt keinen Tod auf. *Preis:* Der Verlauf misst die Gesundheit, nicht die Barriere. Kurz nach dem Drücken trägt er noch den alten Sturz, und Sanctus geht auch dort, wo
+**Schranke: fällt ein Mitglied, geht Sanctus.** Für das Überleben ist die Betäubung vier Sekunden ohne jeden Schaden,
+mehr als jede Minderung. Fällt ein Mitglied nach dem gemessenen Verlauf, bevor eine Heilung ankommt
+(`AnyPartyMemberFallingWithinHealWindow`), endet das Zurückhalten, wie bei der Verlangsamung. *Im Kampf:* Der Tank fällt
+in fünf Sekunden von 80 auf 20 %, und die Barriere kommt im Notfall. Sanctus hält das Rudel an, der Heiler holt ihn
+zurück, und die Barriere verfällt. Dark Arts wiegt keinen Tod auf. *Preis:* Der Verlauf misst die Gesundheit, nicht die
+Barriere. Kurz nach dem Drücken trägt er noch den alten Sturz, und Sanctus geht auch dort, wo
 die Barriere gereicht hätte: Das kostet eine Edge of Shadow. Schluckt sie alles, flacht er ab, und Sanctus wartet bis zum Bruch; ab dem Bruch hält ihn nichts mehr, und er geht mit dem nächsten GCD.
 
 Drei Grenzen halten die Kosten klein, und die Kosten sind real — Sanctus ist der einzige
@@ -683,14 +713,24 @@ und bringt Dark Arts nur, wenn den Dunkelritter bis dahin 25 % seiner Maximalges
 gegen einen Boss mit starken Auto-Angriffen ja, als zweiter Tank oder gegen schwache Auto-Angriffe nein. Dann kostet sie
 3000 MP, ein Edge of Shadow im Eröffnungsfenster, und ist 15 s nicht verfügbar (The Balance, „Referenzen“).
 
-*Kriterium (A1430, A1627):* Die Barriere fällt im Countdown nur mit eingeschalteter Haltung – ohne sie schlägt der Boss den anderen Tank – und nicht, wenn dieser Boss zuletzt zu schwach eröffnete. Vor dem ersten Versuch sagt
-nichts, wie hart er in den ersten vier Sekunden schlägt. Danach misst es jeder Versuch neu, mit und ohne Barriere: Traf der Boss den Dunkelritter in den ersten vier Sekunden und nahm dabei weniger als 25 % samt dem
-Geschluckten, bleibt sie beim nächsten Countdown aus; erreichte er 25 %, kommt sie wieder. Schlug er ihn in dieser Zeit gar nicht – der Pull kam zu spät, oder ein anderer zog zuerst –, sagt der Versuch nichts, und es
-bleibt beim vorigen Stand. Schläge seiner Begleiter zählen mit, weil auch sie die Barriere brechen. Was ein Heilerschild kurz vor der vierten Sekunde schluckte, verbucht das Spiel erst danach; ein knapper Anteil liest sich dann als zu schwach,
-und die Barriere fehlt im nächsten Countdown einmal. Gemerkt wird je Gegner, nicht je Gebiet: Ein schwacher erster Dungeonboss nimmt dem zweiten nichts. *Preis:* ein Versuch je Boss und Sitzung kostet eine Edge; ein Raidwide in den ersten vier
-Sekunden trifft den zweiten Tank ohne Barriere, dort wie bei jedem anderen Mitglied. *Optionen:* (0) immer: in jedem Versuch gegen einen schwachen Boss eine Edge weniger im Eröffnungsfenster. (A) nie: verschenkt den Schutz
-gegen einen Boss, der sie bricht. (B) nach einem ungebrochenen Ablauf für das Gebiet gesperrt: Ein verspäteter Pull sperrte sie für den Rest des Abends. (C) gebaut: messen, je Boss, in beide Richtungen.
-*Falsifikation:* (1) *Kein Defekt:* widerlegt durch die Quelle und die Messung: Von 18 Barrieren, denen der erste Treffer eins bis sechs Sekunden später folgte, brachen neun. (2) *Option falsch:* wenn der Boss je Versuch
+*Kriterium (A1430, A1627):* Die Barriere fällt im Countdown nur mit eingeschalteter Haltung – ohne sie schlägt der Boss
+den anderen Tank – und nicht, wenn dieser Boss zuletzt zu schwach eröffnete. Vor dem ersten Versuch sagt
+nichts, wie hart er in den ersten vier Sekunden schlägt. Danach misst es jeder Versuch neu, mit und ohne Barriere: Traf
+der Boss den Dunkelritter in den ersten vier Sekunden und nahm dabei weniger als 25 % samt dem
+Geschluckten, bleibt sie beim nächsten Countdown aus; erreichte er 25 %, kommt sie wieder. Schlug er ihn in dieser Zeit
+gar nicht – der Pull kam zu spät, oder ein anderer zog zuerst –, sagt der Versuch nichts, und es
+bleibt beim vorigen Stand. Schläge seiner Begleiter zählen mit, weil auch sie die Barriere brechen. Was ein Heilerschild
+kurz vor der vierten Sekunde schluckte, verbucht das Spiel erst danach; ein knapper Anteil liest sich dann als zu
+schwach,
+und die Barriere fehlt im nächsten Countdown einmal. Gemerkt wird je Gegner, nicht je Gebiet: Ein schwacher erster
+Dungeonboss nimmt dem zweiten nichts. *Preis:* ein Versuch je Boss und Sitzung kostet eine Edge; ein Raidwide in den
+ersten vier
+Sekunden trifft den zweiten Tank ohne Barriere, dort wie bei jedem anderen Mitglied. *Optionen:* (0) immer: in jedem
+Versuch gegen einen schwachen Boss eine Edge weniger im Eröffnungsfenster. (A) nie: verschenkt den Schutz
+gegen einen Boss, der sie bricht. (B) nach einem ungebrochenen Ablauf für das Gebiet gesperrt: Ein verspäteter Pull
+sperrte sie für den Rest des Abends. (C) gebaut: messen, je Boss, in beide Richtungen.
+*Falsifikation:* (1) *Kein Defekt:* widerlegt durch die Quelle und die Messung: Von 18 Barrieren, denen der erste
+Treffer eins bis sechs Sekunden später folgte, brachen neun. (2) *Option falsch:* wenn der Boss je Versuch
 verschieden eröffnet; dann folgt sie dem jeweils letzten Versuch. (3) *Es ändert sich nichts:* ohne Countdown fällt sie dort nie.
 
 Rotationskonfigurationen speichern Enums als

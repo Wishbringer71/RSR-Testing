@@ -254,7 +254,9 @@ die hier fehlenden Spieldateien liest. Unabhängig davon leistet eine Rolleneben
 nichts, was ein rollenbenannter Helfer auf `CustomRotation` nicht auch leistet.
 
 **A1 — ein `SustainGCD`-Slot im Dispatch.** Weißmagier und Astrologe halten ihre Heilung über Zeit auf dem Tank
-aufrecht (Regen, Aspected Benefic), jeder aus drei Methoden; Weiser und Gelehrter haben keinen solchen Zweig (Konzept 02, „Ähnlich, aber abweichend“). Ausgeschlossen, weil die drei Aufrufstellen **keine Duplikate** sind. Die *Bedingung* liegt seit `6b40600` in genau
+aufrecht (Regen, Aspected Benefic), jeder aus drei Methoden; Weiser und Gelehrter haben keinen solchen Zweig (Konzept
+02, „Ähnlich, aber abweichend“). Ausgeschlossen, weil die drei Aufrufstellen **keine Duplikate** sind. Die *Bedingung*
+liegt seit `6b40600` in genau
 einem Helfer je Job; was dreifach dasteht, ist die **Position**, und die ist bewusst
 verschieden:
 
