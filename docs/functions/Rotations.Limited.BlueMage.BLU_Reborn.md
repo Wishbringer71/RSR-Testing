@@ -33,7 +33,7 @@ Rotation "Reborn", a BlueMageRotation. (abgeleitet)
 | DispelAbility(IAction, out IAction?) | = base.DispelAbility(nextGCD, out act) | abgeleitet |
 | DispelGCD(out IAction?) | As CustomRotation.DispelGCD: Attempts to use the Dispel GCD action. Asks in this order, each under conditions of its own: ExuviationPvE, base.DispelGCD(). | Auszug |
 | EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. Asks in this order, each under conditions of its own: SurpanakhaPvE, base.EmergencyAbility(). | Auszug |
-| EmergencyGCD(IAction?, out IAction?) | As CustomRotation.EmergencyGCD: Attempts to use the Emergency GCD action. Asks in this order, each under conditions of its own: SurpanakhaPvE, DiamondbackPvE, MightyGuardPvE, BasicInstinctPvE, EerieSoundwavePvE, base.EmergencyGCD(). | Auszug |
+| EmergencyGCD(IAction?, out IAction?) | As CustomRotation.EmergencyGCD: Attempts to use the Emergency GCD action. Asks in this order, each under conditions of its own: SurpanakhaPvE, DiamondbackPvE, SwitchMightyGuard(), BasicInstinctPvE, EerieSoundwavePvE, base.EmergencyGCD(). | Auszug |
 | EnhancersPayForThrow | Whether Whistle, Tingle and a throw of Winged Reprobation bring more potency on one enemy than the bare throw and two fillers, by their texts; false while either is not in the set. | beschrieben |
 | Fillers | The spells without a recast of their own that deal plain damage, in the order that decides a tie. | 1× bestätigt |
 | FlutePlan | The Moon Flute window planned: in combat, neither Waxing nor Waning running, the flute in the set, a window within reach that gains, and - under MoonFluteOnlyWhenSafe - safe (concept 01, "Mondflöte", A1511). | 1× bestätigt |
@@ -61,6 +61,7 @@ Rotation "Reborn", a BlueMageRotation. (abgeleitet)
 | SecondsLeft(IBaseAction, float) | How long the spell's effect runs on the target its CanUse chose: its duration, or until that target dies. | 1× bestätigt |
 | SpeedAbility(IAction, out IAction?) | = base.SpeedAbility(nextGCD, out act) | abgeleitet |
 | SpendCooldowns(out IAction?) | Second group: spells with a recast or a short status. | beschrieben |
+| SwitchMightyGuard(out IAction?) | Mighty Guard on as tank and under Basic Instinct, which lifts its 40% less damage, and off again once neither holds - by a second cast, "Effect ends upon reuse" -, where RSR put it on. | beschrieben |
 | TridentInWaxing | Whether Triple Trident is ready within Waxing Nocturne and reaches an enemy, so Whistle and Tingle go before the flute. | 1× bestätigt |
 | TridentReaches | = NumberOfHostilesInRangeOf(TripleTridentPvE.Info.Range) \> 0 | abgeleitet |
 | TridentTakesEnhancers | Whistle and Tingle up belong to Triple Trident while it is ready, or ready with the GCDs they were cast ahead of it. | beschrieben |

@@ -545,6 +545,43 @@ public sealed partial class BLU_Reborn
 		return act != null;
 	}
 
+	// Set once RSR put Mighty Guard on, until it is seen gone out of use: one the player put on stays.
+	private bool _mightyGuardByRsr;
+
+	/// <summary>
+	/// Mighty Guard on as tank and under Basic Instinct, which lifts its 40% less damage, and off again once neither holds -
+	/// by a second cast, "Effect ends upon reuse" -, where RSR put it on. While an enemy attacks the player and no tank of the
+	/// party lives, it stays: then he is the tank (concept 01, "Blaumagier", A1849).
+	/// </summary>
+	private bool SwitchMightyGuard(out IAction? act)
+	{
+		act = null;
+		if (IsTank || HasBasicInstinct)
+		{
+			if (!MightyGuardPvE.CanUse(out act))
+			{
+				return false;
+			}
+
+			_mightyGuardByRsr = true;
+			return true;
+		}
+
+		if (!_mightyGuardByRsr)
+		{
+			return false;
+		}
+
+		if (!StatusHelper.PlayerHasStatus(true, StatusID.MightyGuard))
+		{
+			_mightyGuardByRsr = false;
+			return false;
+		}
+
+		return Player is { } player && (PartyTank != null || !DataCenter.AnyEnemyAttacks(player.GameObjectId))
+			&& !IsLastGCD(true, MightyGuardPvE) && MightyGuardPvE.CanUse(out act, skipStatusProvideCheck: true);
+	}
+
 	// These four ask for a state of the target that only raises their potency; the Dragon's Voice needs the freeze only
 	// where the Ram's Voice can give it.
 	private bool GoesWithoutItsBonus(IBaseAction filler)

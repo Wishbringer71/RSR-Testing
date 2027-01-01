@@ -18,7 +18,7 @@
 {"k":"BLU_Reborn.DispelAbility(IAction, out IAction?)","c":"5923daf17422","s":"2026-12-31T18:00Z"}
 {"k":"BLU_Reborn.DispelGCD(out IAction?)","c":"9e863cd32661","s":"2026-12-31T20:24Z"}
 {"k":"BLU_Reborn.EmergencyAbility(IAction, out IAction?)","c":"453a2b06d139","s":"2026-12-31T20:24Z"}
-{"k":"BLU_Reborn.EmergencyGCD(IAction?, out IAction?)","c":"a17ef6aa8e5a","s":"2026-12-31T20:24Z"}
+{"k":"BLU_Reborn.EmergencyGCD(IAction?, out IAction?)","c":"dbfefcd12270","s":"2027-01-01T14:32Z"}
 {"k":"BLU_Reborn.EnhancersPayForThrow","c":"1bbfeb0d237c","t":"5d960a64512f","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
 {"k":"BLU_Reborn.Fillers","c":"59cf6432a223","t":"d2aeffa12943","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BLU_Reborn.FlutePlan","c":"e35f154ce7d8","t":"2b6080d46184","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
@@ -46,6 +46,7 @@
 {"k":"BLU_Reborn.SecondsLeft(IBaseAction, float)","c":"5dd26f977882","t":"85752b894f3b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BLU_Reborn.SpeedAbility(IAction, out IAction?)","c":"fe5dd4f58a8b","s":"2026-12-31T18:00Z"}
 {"k":"BLU_Reborn.SpendCooldowns(out IAction?)","c":"1d22bc6eb7d5","t":"a45e7dbf95fe","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
+{"k":"BLU_Reborn.SwitchMightyGuard(out IAction?)","c":"ce1d10292bb5","t":"cc49b59f039b","w":"session-1849","s":"2027-01-01T14:32Z","v":[]}
 {"k":"BLU_Reborn.TridentInWaxing","c":"0f3fe43e1d77","t":"f2e818afab86","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BLU_Reborn.TridentReaches","c":"0c25bb3d9888","s":"2026-12-31T18:00Z"}
 {"k":"BLU_Reborn.TridentTakesEnhancers","c":"5265c83605e5","t":"4bf98ef62e3f","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}

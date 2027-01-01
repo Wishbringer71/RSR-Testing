@@ -260,12 +260,9 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 			return true;
 		}
 
-		if (UseMightyGuard && (IsTank || HasBasicInstinct))
+		if (UseMightyGuard && SwitchMightyGuard(out act))
 		{
-			if (MightyGuardPvE.CanUse(out act))
-			{
-				return true;
-			}
+			return true;
 		}
 
 		if (UseBasicInstinct && BasicInstinctPvE.CanUse(out act))

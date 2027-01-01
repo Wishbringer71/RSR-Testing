@@ -54,6 +54,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [BLU\_Reborn.KnightsTourCanBegin(IBaseAction, IBaseAction, float)](Rotations.Limited.BlueMage.BLU_Reborn.md#blu_reborn)
 - [BLU\_Reborn.MaintainDoTs(out IAction?)](Rotations.Limited.BlueMage.BLU_Reborn.md#blu_reborn)
 - [BLU\_Reborn.SpendCooldowns(out IAction?)](Rotations.Limited.BlueMage.BLU_Reborn.md#blu_reborn)
+- [BLU\_Reborn.SwitchMightyGuard(out IAction?)](Rotations.Limited.BlueMage.BLU_Reborn.md#blu_reborn)
 - [BLU\_Reborn.UseBestFiller(out IAction?)](Rotations.Limited.BlueMage.BLU_Reborn.md#blu_reborn)
 - [BLU\_Reborn.UseSituational(out IAction?)](Rotations.Limited.BlueMage.BLU_Reborn.md#blu_reborn)
 - [BLU\_Reborn.UseUtilityAndDebuffs(out IAction?)](Rotations.Limited.BlueMage.BLU_Reborn.md#blu_reborn)

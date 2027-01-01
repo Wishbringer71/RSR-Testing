@@ -47208,6 +47208,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – Regel 11 setzt das Mittel meist schon früh im Bosskampf: dann steht der Status und der Fall tritt nicht ein; er bleibt, wo es während des Kampfs gefunden oder zurückgehalten wurde. (2) Option falsch – der Anteil stammt aus dem Wirktext, nicht aus einer Zahl. (3) nichts ändert sich – ohne Ausdauermittel im Gepäck.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1849 · Blaumagier: Totalabwehr geht wieder aus, wenn er nicht mehr tankt (01.01.2027)
+
+- *Anlass:* Zweite Leserunde F1–F15, Befund D3.
+- *Defekt:* RSR schaltete Totalabwehr als Tank oder unter Kampfinstinkt ein, aber nie aus. Der Wirktext (11417): −40 % erlittener und ausgeteilter Schaden, mehr Feindseligkeit, „Effect ends upon reuse“; der Status 1719 ist im Blatt dauerhaft.
+- *Wirkung im Kampf:* Der Kampfinstinkt endet, sobald ein Mitglied dazukommt, und hebt dann die Strafe nicht mehr auf; ebenso nach einem Wechsel der Mimikry. Der Blaumagier teilte danach 40 % weniger aus und zog mehr Feindseligkeit auf sich, bis der Spieler es selbst sah.
+- *Behoben:* `SwitchMightyGuard` merkt sich, ob RSR sie einschaltete, und wirkt sie dann ein zweites Mal. Nicht, solange den Spieler ein Gegner angreift und kein Tank der Gruppe lebt.
+- *Optionen:* nichts; immer ausschalten, auch eine von Hand eingeschaltete – verworfen, das ist seine Entscheidung im Kampf; ohne Blick auf die Angreifer – verworfen, allein vor dem Boss nähme es 40 % Schutz; gewählt.
+- *SWOT:* Stärke – voller Schaden nach einem GCD. Schwäche – ein GCD. Chance – weniger Aggro beim Schadensblaumagier. Bedrohung – eine reine Blaumagiergruppe, deren Tank RSR nicht als Tank erkennt: dort bleibt sie an, solange ein Gegner ihn angreift.
+- *Falsifikation:* (1) kein Defekt – wer nie wechselt und nie allein beginnt, merkt nichts. (2) Option falsch – Pendeln: Ein- und Ausschalten haben Bedingungen, die sich ausschließen, und nach dem eigenen Wirken wartet das Ausschalten einen GCD. (3) nichts ändert sich – wenn der Status beim Betreten eines Gebiets ohnehin fällt (unbelegt).
+- *Prüfgrad:* Code, Wirktext, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

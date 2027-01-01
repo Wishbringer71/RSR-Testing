@@ -2502,7 +2502,10 @@ zu seinem Profil. Namen: deutsch nach den Spielblättern (xivapi, `language=de`,
 - *DPS, Rudel:* Hydrosog (23282) zieht zusammen. Stimme des Widders und Ultravibration räumen das Rudel ab (Blue
   Academy, UltimateCombo). Sonst Rösselsprung-Kreislauf, Elektrogenese (18298) und die Flächenzauber.
   - Gegen einzelne Dungeon-Bosse, die für Tod verwundbar sind: Rakete (Blue Academy, mit Liste der Bosse).
-- *Tank:* Totalabwehr; Goblingruß als Füllzauber, solange das Ziel in 3 Yalm steht (unter Totalabwehr von vorn 320, sonst
+- *Tank:* Totalabwehr – auch allein unter Kampfinstinkt, der ihre Strafe aufhebt; endet beides, schaltet RSR die selbst eingeschaltete
+  Totalabwehr wieder aus (A1849), weil sie bis zum erneuten Einsatz hält und dem Schadensblaumagier 40 % seines Schadens nimmt und ihm mehr
+  Feindseligkeit gibt. Sie bleibt, solange ihn ein Gegner angreift und kein Tank der Gruppe lebt: Dann ist er der Tank. Eine von Hand
+  eingeschaltete rührt RSR nicht an. Goblingruß als Füllzauber, solange das Ziel in 3 Yalm steht (unter Totalabwehr von vorn 320, sonst
   220, ohne Wirkzeit; Wirktext 34563), außerhalb Schallwelle; Verschlingen.
   - Vor Tankbustern Barriere und Drachenkraft; Katarakt, sobald er bereit ist.
   - Drachenkraft teilt 120 s Abklingzeit mit Matra-Magie und Engelspeise (Abklinggruppe 16; Wirktexte 23280, 23285,
