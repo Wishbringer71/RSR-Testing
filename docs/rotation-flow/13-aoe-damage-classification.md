@@ -864,6 +864,10 @@ Erhoben am Code (16.12.2026): `AreaCastIsWorthMitigating` sitzt in `IsHostileCas
 | Flamethrower, Maschinist (`FlamethrowerFits`, A380) | `AreaHitAnnounced` | keine: Der Kanal von 10 s beginnt nicht, solange ein Flächenangriff angekündigt ist, gleich wie hart er trifft |
 | Heilung vor dem angekündigten Treffer (Konzept 08, „Heilung vor dem angekündigten Treffer“) | `IsHostileCastingAreaUnrated` oder `IsHostileCastingLargeArea` | keine: Sie urteilt an ihrer eigenen Linie |
 | Heilzielwahl, Gefährdungsklasse 3 (Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“) | `AreaHitAnnounced` | keine: Sie ordnet nach Punkten, gleich wie groß der Treffer ist |
+| Apokalypsis des Blaumagiers (Konzept 01) | `AreaHitAnnounced` | keine: Der Kanal beginnt nicht, wie bei Flamethrower |
+| Heilung an der Obergrenze einer Ressource: Lilien, Druochole bei drei Addersgall (`HealForResourceWaitsForAreaHit`, A292) | `AreaHitAnnounced` | keine: Sie wartet auf jeden Treffer, der danach zu heilen ist |
+| Abbruch einer überflüssigen Flächenheilung (`CancelCastUpdater`, A1730) | `AreaHitAnnounced` oder `AreaHitPending` | keine: Steht ein Treffer an, läuft die Heilung zu Ende |
+| Kerachole aus überschüssiger Addersgall, Bedarf der Fee vor Dissipation (`AreaHitExpectedWithin`) | `AreaHitAnnounced`, eine laufende Serie oder ein vorhergesagter Raidwide | keine: Sie halten das Mittel für den Treffer zurück |
 | die teuerste Einzelheilung jedes Heilers im letzten Ausweg (Benediction, Excogitation, Taurochole, letzte Ladung Essential Dignity) | ihre eigene, mitgliedsgenaue Messung (`DataCenter.LastResortDeficit`, A1040; Konzept 07, „Der letzte Ausweg“) | keine |
 | Diagnosezeile der Gruppe, Feld `IsHostileCastingAOE` | das Urteil | keine, Anzeige |
 | Listenverwaltung, Spalte je Aktion | das Urteil | keine, Anzeige |

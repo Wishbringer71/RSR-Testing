@@ -46427,6 +46427,22 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 *Bestätigt in den neuen Lagen:* Fläche statt Einzelheilung (1,3 und 2,2 Tote weniger), ungekappte Probe, volle Proben, Gründe für die Heilung, Vorlauf von einem GCD. Keine Konstante der Vorausschau schlägt höhere Schwellen bei gleicher Zauberzahl. Am Plugin ändert sich nichts.
 *Prüfgrad:* Modell und Mitschnitte; Selbsttest hält Häufigkeit, Größe und Ziele der neuen Lagen gegen die Messung.
 
+### A1769 · Codefragen zu den Konzepten 04, 05, 06, 13, 15, 16, 17, 19 und 20 am Code beantwortet (01.01.2027)
+
+- *Anlass:* Schritt 3 des Auftrags vom 31.12.2026. Beim Lesen der Konzepte waren Aussagen über Code vorgemerkt, die dort nicht nachgesehen wurden.
+- *Berichtigt im Konzept:* 13, Tabelle der Leser der Flächenankündigung: Es fehlten Apokalypsis, die Heilung an der Obergrenze einer Ressource, der Abbruch einer überflüssigen
+  Flächenheilung und `AreaHitExpectedWithin`; alle lesen die Erkennung ohne Urteil, wie das Konzept es verlangt. 05, „Zwei Ebenen der Dispatch-Overrides“: In der Liste der Rotationsebene fehlten
+  Revolverklinge, Weißmagier und Barde sowie `MoveForwardGCD` bei Ninja und Beschwörer; Ninja und Krieger liegen in der Basisschicht.
+- *Modell:* `reassemble_buff_model.py` rechnete jedes Fenster mit 20 s; die Trankzahlen des Konzepts 17 (30 s) erzeugte es nicht. Die Fensterlänge ist jetzt ein Parameter, die drei Trankfolgen
+  stehen in Ausgabe und Selbsttest und bestätigen die Zahlen: 0:00/6:00 zwei, drei, drei; 2:00/8:00 eins, zwei, drei; 0:00/4:30/9:00 drei, drei, fünf.
+- *Am Code bestätigt:* Form, Ort und Trefferkreis je Flächenart (`AreaShapeReaches`, `PlainAreaShape`), der bekannte Schild nach der kürzesten Restzeit (`TankbusterForecast.BarrierAt`), Sperren der Splatoon-Anzeige
+  nach Aktions-Id und ihre Freigabe nach einem Neuverbinden, Aufnahme nur bei lückenlosem Treffer und Messung ohne diese Bedingung, Divine Benison und Celestial Intersection an der Ladungsgrenze über
+  dieselbe Regel, Divine Caress zwei GCDs vor Ablauf, `InCombatPause` 25 y, Second Wind ohne Umgehung, Sprünge im Countdown bei Mönch, Dragoon und Viper, eigene Unterbrechungstore bei Schnitter und Viper.
+- *Ninja, Ten Chi Jin:* Die Sperre „zweite Ladung in höchstens 10 s voll“ verschiebt es hinter ein Ninjutsu, das die Ladung verbraucht. Mit zwei vollen Ladungen greift sie nicht; die Abfolge von rund 3,5 s
+  kostet dann so viel Aufladung, unter 50 Potenz je zwei Minuten [Schätzung: 3,5 von 20 s eines Raiton über dem ersetzten GCD]. Keine Änderung: Das Fenster von Kunai's Bane wiegt mehr.
+- *Ohne Änderung am Plugin.*
+- *Prüfgrad:* am Code gelesen, Modell mit Selbsttest; kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
