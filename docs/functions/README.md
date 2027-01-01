@@ -53,7 +53,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Core.ICustomRotation](Rotations.Core.ICustomRotation.md) | Typ aus Rotations.Core | 42 | 0 | 16 | 26 | 0 | 0 |
 | [Rotations.Duties](Rotations.Duties.md) | Zusatzaktionen besonderer Inhalte (etwa Bozja, Tiefe Gewölbe, Kreszentia) und ihre Voreinstellung. | 53 | 0 | 6 | 14 | 23 | 10 |
 | [Rotations.Duties.DutyRotation](Rotations.Duties.DutyRotation.md) | Typ aus Rotations.Duties | 326 | 7 | 76 | 69 | 0 | 174 |
-| [Rotations.Duties.PhantomDefault](Rotations.Duties.PhantomDefault.md) | Typ aus Rotations.Duties | 48 | 0 | 2 | 26 | 18 | 2 |
+| [Rotations.Duties.PhantomDefault](Rotations.Duties.PhantomDefault.md) | Typ aus Rotations.Duties | 49 | 0 | 2 | 27 | 18 | 2 |
 | [Rotations.Healer.Astrologian](Rotations.Healer.Astrologian.md) | Basisklasse des Jobs Astrologian mit seinen Aktionen und die Rotationen für ihn. | 39 | 0 | 2 | 4 | 20 | 13 |
 | [Rotations.Healer.Astrologian.AstrologianRotation](Rotations.Healer.Astrologian.AstrologianRotation.md) | Typ aus Rotations.Healer.Astrologian | 95 | 1 | 14 | 3 | 0 | 77 |
 | [Rotations.Healer.Astrologian.BeirutaAST](Rotations.Healer.Astrologian.BeirutaAST.md) | Typ aus Rotations.Healer.Astrologian | 135 | 0 | 0 | 61 | 9 | 65 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 251 | 4 | 46 | 180 | 0 | 21 |
-| Zusammen | | 11445 | 186 | 2996 | 4223 | 412 | 3628 |
+| Zusammen | | 11446 | 186 | 2996 | 4224 | 412 | 3628 |

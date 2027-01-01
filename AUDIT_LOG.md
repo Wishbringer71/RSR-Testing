@@ -47301,6 +47301,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Vorhersage:* keine maschinelle; kein Mitschnitt enthält einen Phantom-Seher. Im Mitschnitt zeigte es eine Aktion 41644 mit einem anderen Mitglied als Ziel.
 - *Prüfgrad:* Code, Spielblatt, Compile; im Spiel nicht beobachtet.
 
+### A1857 · Phantom-GCDs ohne Schaden warteten mit den Angriffen auf den Burst (01.01.2027)
+
+- *Anlass:* Zweite Leserunde F1–F15, Befund C2; beim Nachlesen auf die Klasse erweitert.
+- *Defekt:* „Save Phantom Attacks for class specific damage bonus?“ sperrte alle Phantom-GCDs, solange das Fenster des Jobs fehlt, auch die ohne Schaden. Herkunft: Upstream; seit A1677 hing daran auch das Öffnen unverwundbarer Gegner.
+- *Wirkung im Kampf:* Beim Ninja mit seinem kurzen Fenster blieb der Guardian Knight bis zum nächsten Kunai's Bane unverwundbar, im schlimmsten Fall rund 40 s. Counterstance fehlte so lange, Hasty Mirage ging außerhalb des Kampfs nie.
+- *Behoben:* `UseWhileAttacksWait`: Occult Dispel, Counterstance und Hasty Mirage gehen auch im gesperrten Zweig. Außerhalb der Sperre bleibt die Reihenfolge.
+- *Geprüft und gelassen* (Wirktexte 41613 bis 41625, xivapi v2): Aetherial Gain (+10 % Schaden, 20 s) und Occult Quick (schnellere GCDs) gehören in den Burst.
+- *Optionen:* nur das Bannen Unverwundbarer ausnehmen – verworfen, die beiden anderen haben denselben Grund; gewählt alle drei.
+- *SWOT:* Stärke – die Gruppe greift früher an. Schwäche – Occult Dispel und Counterstance kosten außerhalb des Bursts je einen GCD, im Burst kosteten sie einen teureren. Chance, Bedrohung – keine gefunden.
+- *Falsifikation:* (1) kein Defekt – bei den meisten Jobs steht das Fenster fast immer offen: dort stimmt es, beim Ninja nicht. (2) Option falsch – ein Ninja in Ten Chi Jin oder Mudra: die Sperre davor (`HasLockoutStatus`) gilt weiter. (3) nichts ändert sich – mit ausgeschalteter Option.
+- *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -466,6 +466,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [PhantomDefault.GeneralAbility(IAction, out IAction?)](Rotations.Duties.PhantomDefault.md#phantomdefault)
 - [PhantomDefault.HandleOraclePrediction(IAction?, out IAction?)](Rotations.Duties.PhantomDefault.md#phantomdefault)
 - [PhantomDefault.HealSingleAbility(IAction, out IAction?)](Rotations.Duties.PhantomDefault.md#phantomdefault)
+- [PhantomDefault.UseWhileAttacksWait(out IAction?)](Rotations.Duties.PhantomDefault.md#phantomdefault)
 - [PhantomDefault.ViperRefreshesFirst](Rotations.Duties.PhantomDefault.md#phantomdefault)
 - [PullGuard](Engine.Helpers.md#pullguard)
 - [RaiseProtection.FirstDodgeableWithin(float)](Engine.Helpers.md#raiseprotection)

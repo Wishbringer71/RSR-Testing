@@ -104,6 +104,17 @@ public sealed partial class PhantomDefault
 	}
 
 	/// <summary>
+	/// The GCDs that deal no damage and so are not held with the phantom attacks: in the burst they would take the place of
+	/// the job's own strongest (concept 03, *Drei GCDs ohne Schaden*, A1857).
+	/// </summary>
+	private bool UseWhileAttacksWait(out IAction? act)
+	{
+		return InCombat
+			? OccultDispelPvE.CanUse(out act) || CounterstancePvE.CanUse(out act)
+			: HastyMiragePvE.CanUse(out act);
+	}
+
+	/// <summary>
 	/// Under "Save Phantom Attacks", for a job whose window is no burst: <paramref name="attack"/> waits for the burst the
 	/// clock expects (a gap as long as a tincture lasts) when it loses no use before the last enemy falls
 	/// (<see cref="CustomRotation.HoldCostsUse"/>), and goes at once while that time is not measured. Each attack is judged by itself.

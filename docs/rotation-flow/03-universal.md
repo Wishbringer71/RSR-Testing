@@ -1855,6 +1855,9 @@ auch nicht unter Upstreams Fenster des Ninja, sechs Fähigkeiten, deren Wert mit
 Phantom Kick (30 s) gibt für 40 s einen Stapel mit 9 % mehr Schaden, höchstens drei. Er wartet nicht auf die Uhr, denn
 nach 40 s ohne Tritt fallen die Stapel; unter dem kurzen Fenster des Ninja bleibt er bei Upstreams Regel, weil dort seine
 Position (Sprung an das Ziel) mit dem Burst zusammenfällt.
+- *Drei GCDs ohne Schaden* (A1857): Occult Dispel öffnet einen unverwundbaren Gegner oder nimmt ihm eine Verstärkung, Counterstance hebt die Paraderate um 100 % (41597, 60 s),
+  Hasty Mirage macht die Gruppe außerhalb des Kampfs schneller. Sie gehen auch, während die Option die Angriffe hält (`UseWhileAttacksWait`); im Burst verdrängten sie gerade dort einen
+  GCD des Jobs. *Im Kampf:* Ein Ninja als Phantom-Zeitmagier steht vor dem unverwundbaren Guardian Knight, sein Fenster kommt in 40 s: Er bannt jetzt, und die Gruppe schlägt 40 s früher zu.
 
 *Die Zauber des Phantom-Nekromanten* (`PhantomDefault.Necromancer`, A1745). Deep Freeze, Hell Wind, Chaos Drive (gemeinsam 40 s) und Doomsday (120 s) kosten je 10 % der
 LP und belegen den Wirkenden 10 s mit Verhängnis, das nur volle LP lösen; sonst stirbt er.

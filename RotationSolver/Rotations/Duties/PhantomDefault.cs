@@ -817,7 +817,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 		if (ShouldHoldBurst())
 		{
-			return base.GeneralGCD(out act);
+			return UseWhileAttacksWait(out act) || base.GeneralGCD(out act);
 		}
 
 		return UseUtility(out act)

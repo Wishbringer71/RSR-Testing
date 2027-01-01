@@ -379,7 +379,7 @@
 {"k":"PhantomDefault.EmergencyGCD(IAction?, out IAction?)","c":"1e743ec3e1f6","s":"2026-12-31T20:24Z"}
 {"k":"PhantomDefault.FindNecromancerSpell(out IAction?)","c":"fbb8909a6f9b","t":"e361cf35e8f8","w":"session-1745","s":"2027-01-01T04:04Z","v":[]}
 {"k":"PhantomDefault.GeneralAbility(IAction, out IAction?)","c":"9e9f4d1d5b23","s":"2026-12-31T20:24Z"}
-{"k":"PhantomDefault.GeneralGCD(out IAction?)","c":"a61265fe15fe","s":"2027-01-01T10:40Z"}
+{"k":"PhantomDefault.GeneralGCD(out IAction?)","c":"13c768f01f71","s":"2027-01-01T14:50Z"}
 {"k":"PhantomDefault.GetActivePredictionCard()","c":"f8017c3e4a64","x":"Returns the phantom Oracle action whose prediction status the player carries now; null when there is none.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PhantomDefault.GetStatusForAction(IBaseAction)","c":"e3c8d8b31366","x":"Returns the prediction status that belongs to a phantom Oracle card; None for any other action.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PhantomDefault.HandleOraclePrediction(IAction?, out IAction?)","c":"c872e8b887b3","x":"Chooses which prediction card the Oracle plays. Order: Starfall where the player survives it (StarfallSurvived) and no own invulnerability is set aside for it; that Invulnerability on the player before Starfall; Cleansing for a tank without it; the last card, Starfall among them only through LastCardStarfall; with two left and Starfall still to come, the current card unless Starfall is wanted and can follow safely. False otherwise, to wait for the next card.","w":"session-1856","s":"2027-01-01T14:48Z","v":[]}
@@ -412,6 +412,7 @@
 {"k":"PhantomDefault.UseRedMage(out IAction?)","c":"cc3654fb53e0","x":"Gives the phantom Red Mage spells on a target weak to them: Occult Blizzard II, Occult Thunder II, Occult Fire II. Occult Fire II then covers other targets: any below level 3, ice-weak ones below level 4, lightning-weak ones below level 5, wind-weak ones always; from level 3 a target without a weakness gets nothing. False for other phantom jobs.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"PhantomDefault.UseSummoner(out IAction?)","c":"ab36356323fc","x":"Gives the phantom Summoner attacks: Megaflare, then Thunderstorm, Judgment Bolt and Hellfire on a target weak to their element, then the same three in that order on any target. False for other phantom jobs.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"PhantomDefault.UseUtility(out IAction?)","c":"8187b374e8be","x":"Gives the phantom jobs' supporting GCDs ahead of all attacks: in combat Aetherial Gain, then Occult Dispel; out of combat Hasty Mirage.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"PhantomDefault.UseWhileAttacksWait(out IAction?)","c":"0a0a9339d37e","t":"312658a6248b","w":"session-1857","s":"2027-01-01T14:50Z","v":[]}
 {"k":"PhantomDefault.ViperRefreshesFirst","c":"8f26d23c9c11","t":"850b11798624","w":"session-1827","s":"2027-01-01T10:40Z","v":[]}
 {"k":"PhantomDefault.WaitsForBurst(IBaseAction)","c":"485aaacce0c2","t":"36ce9cf2ad49","w":"session-1745","s":"2027-01-01T04:03Z","v":[]}
 {"k":"PhantomJobExtensions","c":"d34f6ce2704f","x":"Holds the extension that gives phantom jobs their Chinese names.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
