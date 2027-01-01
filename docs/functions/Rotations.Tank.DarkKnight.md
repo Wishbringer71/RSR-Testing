@@ -96,14 +96,14 @@ Rotation "Reborn", a DarkKnightRotation. (abgeleitet)
 |---|---|---|
 | AreaStunBeingCastOnPack(int) | A party member casting an action that stuns in a radius around them (A560: a cast time, an effect radius, not aimed at a spot, and "Stun Duration" in its text - today Holy and Holy III; Occult Falcon is instant and aimed at a spot, so its … | 1× bestätigt |
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. | Auszug |
-| BarrierAnswersDanger() | Against a tankbuster, and with the low-health strategy in an emergency. It takes more than any lesser mitigation, so it goes ahead of them. | 1× bestätigt |
+| BarrierAnswersDanger() | Against a tankbuster, and with the low-health strategy in an emergency. It takes more than any lesser mitigation, so it goes ahead of them. | beschrieben |
 | BarrierBreaksInPull | The barrier on a pull that breaks it: enough enemies, no own mitigation beside it, no stun that stops the stream and no Slow that thins it, and by the measured stream the break itself. | 1× bestätigt |
 | BarrierPaysInOpener | True when The Blackest Night in the countdown pays: the tank stance is on, so the boss strikes the player, and this boss is not recorded as one whose opening blows stayed too weak to break the barrier. | beschrieben |
 | BarrierThatPaysForItself | Not beside the plan while a tankbuster is aimed at another member the help would shield: the plan holds the player through his hit without the barrier, and nothing says so of the other (concept 10, "Neben dem Plan geht die Barriere"). | 1× bestätigt |
 | BarrierWaitsToBeSpent(bool) | Returns whether damage mitigation should wait so that a barrier of The Blackest Night breaks: a pack strikes its bearer, a healer lives, no boss or tankbuster is there and he is above HealthForDyingTanks. | beschrieben |
 | BurstMedicineWindow | = Presses(LivingShadowPvE) ? InTwoMIsBurst : HasDelirium \|\| StatusHelper.PlayerHasStatus(true, StatusID.BloodWeapon) | abgeleitet |
 | CanHealSingleAbility | Indicates whether the Dark Knight can heal using a single ability. | 1× bestätigt |
-| CanUseOnLowestBelow(IBaseAction, float, bool, out IAction?) | "Use ... | 1× bestätigt |
+| CanUseOnLowestBelow(IBaseAction, float, bool, out IAction?) | "Use ... | beschrieben |
 | CheckDarkSide | True when Edge or Flood of Darkness may be spent now: Darkside ends within three GCDs and the MP for The Blackest Night stays, Dark Arts is held in the burst or under the barrier, the burst's other weaves are spent and that MP stays, or … | beschrieben |
 | CountDownAction(float) | Returns the countdown action: Provoke when its option and the tank stance are on, the burst medicine in the last second, The Blackest Night on the player where it pays, then Unmend or Shadowstride by the opener option. | beschrieben |
 | DarksideOrMpRunsOut | The two reasons to spend MP in the first GCDs of a fight as well, where the other weaves wait for the opener's buffs. | 1× bestätigt |

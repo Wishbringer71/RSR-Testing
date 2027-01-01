@@ -516,7 +516,7 @@ public partial class CustomRotation
 		var forecast = critical.GetForecastEffectiveHpPercent();
 		DefenseTrace.Line(heal != null
 			? $"emergency heal ahead of {nextGCD.Name} -> {heal.Name} #{heal.ID}"
-				+ (target != null ? $" on {target.Name.TextValue} at {target.GetHealthRatio():P0}" : string.Empty)
+				+ (target != null ? $" on {target.Name.TextValue} at {target.GetActualHealthRatio():P0}" : string.Empty)
 				+ $", critical {critical.Name.TextValue} at {forecast}% forecast"
 			: $"critical class: {critical.Name.TextValue} at {forecast}% forecast, no heal ability for it ahead of {nextGCD.Name}"
 				+ (potions != null ? $" | {potions}" : string.Empty));

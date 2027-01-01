@@ -46478,6 +46478,21 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Code-Review:* Diff `894d8b17f..b249b1cc4`, Umfang 188 von 188 C#-Dateien (+5.844/−2.062) gelesen; dieser Punkt ist der einzige Fund hoher oder mittlerer Schwere.
 - *Prüfgrad:* gelesen, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1773 · Verhängnis: Messungen und Schutzregeln lesen die wirklichen LP, nicht den Ersatzwert von 1 % (01.01.2027)
+
+- *Anlass:* Codefrage zu Konzept 07 (Hilfsagent, am Code nachgeprüft). Upstreams `GetHealthRatio` gibt für ein Mitglied unter einem Zustand, den nur volle Heilung löst, 1 % zurück, damit es als Erstes geheilt wird.
+- *Wirkung im Kampf:* Der Fork schreibt diesen Wert seit A91 in den Gesundheitsverlauf. Rund drei Sekunden nach dem Verhängnis galt der Träger als abstürzend: Benediktion und die Vollheilungen der anderen Heiler gingen sofort statt am Ende
+  (gegen A1646), er stand bei wirklichen 90 % in der kritischen Klasse vor einem Mitglied mit 8 %, sein Scheinsturz zählte 30 s als größter Treffer, und ein dem HoT überlassenes Mitglied schaltete diese Regel im Gebiet ab.
+  Zusätzlich lasen die Unverwundbarkeiten aller vier Tanks, Schwärzeste Nacht, Intervention und `Cover` den Ersatzwert: Ein Tank mit Verhängnis verbrauchte seine Unverwundbarkeit, die den Zustand nicht löst.
+- *Optionen:* (0) lassen; (a) nur den Verlauf berichtigen; (b) den Ersatzwert aus `GetHealthRatio` nehmen und nur in den Heilregeln setzen; (c) den wirklichen Anteil als eigene Funktion und jeden messenden oder schützenden Leser umstellen. (a) lässt die
+  Unverwundbarkeiten offen; (b) nimmt fremden Rotationen, die `GetHealthRatio` für ihre Heilung lesen, den Vorrang des Trägers. Gewählt (c), `GetActualHealthRatio`; jeder Aufruf von `GetHealthRatio` außerhalb fremder und PvP-Rotationen gelesen.
+- *Falsifikation:* (1) kein Defekt, weil früh heilen den Zustand löst – die übrigen Heilungen sehen den Träger weiter mit 1 %, und gemessen lösten sie ihn meist nach 5 bis 7 s (A1646); (2) Option falsch, weil der Träger ohne Vollheilung stirbt –
+  `FullHealingDeadline` gibt sie frei, sobald das Ende in der Reichweite des Heil-GCD liegt; (3) nichts ändert sich – bei jedem Träger, der den Zustand länger als drei Sekunden trägt, ändert sich die Wahl der Vollheilung, beim Tank sofort.
+- *Preis:* Reichen die übrigen Heilungen nicht, kommt die Vollheilung erst am Ende; ein Wurf ohne Reserve.
+- *Vorhersage:* Im ACT-Mitschnitt geht unter Status 1769 mit mehr als zwei GCDs Restzeit, ohne angekündigten Treffer und ohne Aggro, keine Benediktion auf den Träger, und ein Tank über seiner Linie drückt keine Unverwundbarkeit. Die Spur nennt den
+  Status nicht, darum steht sie nicht in `predictions/`.
+- *Prüfgrad:* gelesen, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

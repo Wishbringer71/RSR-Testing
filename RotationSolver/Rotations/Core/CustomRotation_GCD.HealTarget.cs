@@ -171,8 +171,8 @@ public partial class CustomRotation
 		// with the factor at its limit is the forecast after one large hit (concept 07, "Heilungen über der Schwelle").
 		var critical = _criticalMembers.Count > 0 ? _criticalMembers[0] : null;
 		DefenseTrace.Line($"critical heal GCD{beside} -> {act?.Name ?? "?"} #{key.Item1}"
-			+ (target != null ? $" on {target.Name.TextValue} at {target.GetHealthRatio():P0}" : string.Empty)
-			+ (critical != null ? $", critical {critical.Name.TextValue} (now {critical.GetHealthRatio():P0}, factor "
+			+ (target != null ? $" on {target.Name.TextValue} at {target.GetActualHealthRatio():P0}" : string.Empty)
+			+ (critical != null ? $", critical {critical.Name.TextValue} (now {critical.GetActualHealthRatio():P0}, factor "
 				+ $"{critical.GetTtkBias():0.00}) at {critical.GetForecastEffectiveHpPercent()}% forecast" : string.Empty));
 	}
 

@@ -150,11 +150,11 @@
    "ObjectHelper.GetForecastSurvivingShare(IBattleChara)": "270e758b1be8",
    "ObjectHelper.GetForecastSurvivingShare(IBattleChara, bool)": "999e613d9826",
    "ObjectHelper.GetMeasuredSurvivingShare(IBattleChara, bool)": "8aff010a6997",
-   "ObjectHelper.ScoreTtkForecast(IBattleChara)": "bc2229a6aa89",
+   "ObjectHelper.ScoreTtkForecast(IBattleChara)": "30dda670394c",
    "FallGrounds.Count(IBattleChara, bool)": "c9b891513e84"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code: YIELD with the flags at their defaults, the forecast with the grounds without which it does not count, and the area spell in place of the single one."
+  "compared": "2027-01-01",
+  "found": "A1773: only the source of today's health changed, from the figure with the 1 % stand-in under Doom to the real share; the arithmetic the model mirrors is the same"
  },
  "late_buff_model": {
   "functions": {
@@ -237,15 +237,15 @@
  },
  "party_ttk_model": {
   "functions": {
-   "ObjectHelper.ComputeTTK(IBattleChara, out float)": "3aef2e0395f3",
-   "ObjectHelper.ScoreTtkForecast(IBattleChara)": "bc2229a6aa89",
+   "ObjectHelper.ComputeTTK(IBattleChara, out float)": "9d83a3e63647",
+   "ObjectHelper.ScoreTtkForecast(IBattleChara)": "30dda670394c",
    "ObjectHelper.GetCorrectedTTK(IBattleChara)": "b804c0cf5d36",
    "ObjectHelper.GetMeasuredSurvivingShare(IBattleChara, bool)": "8aff010a6997",
    "ObjectHelper.GetHealLeadTime()": "4f79157546df",
    "TimeToKillTracker.FitRate(Queue<(long Tick, float Ratio)>)": "b9ba6d75edc8"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code: ANCHOR, the estimate and its correction. Not in the model: the grounds without which a forecast does not count (FallGrounds), which heal_policy_model plays."
+  "compared": "2027-01-01",
+  "found": "A1773: only the source of today's health changed, from the figure with the 1 % stand-in under Doom to the real share; the arithmetic the model mirrors is the same"
  },
  "pictomancer_muse_model": {
   "functions": {
@@ -334,10 +334,10 @@
    "CustomRotation.DefenceSpentWithoutHealer": "07b9004ec866",
    "CustomRotation.StaggeredBigMitigation(IBaseAction, IBaseAction, out IAction?)": "00b3219477f1",
    "StateUpdater.ShouldAddDefenseSingle()": "a8494abdfe4c",
-   "ObjectHelper.GetHealthRatioIn(IBattleChara, float)": "788940aa89a3"
+   "ObjectHelper.GetHealthRatioIn(IBattleChara, float)": "a8858e30fca3"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code: HOLDALL in a pull, BUILT without a healer. ShouldAddDefenseSingle also opens for the healers' shield on a member no heal reaches; the model holds the tank's own defence only."
+  "compared": "2027-01-01",
+  "found": "A1773: only the source of today's health changed, from the figure with the 1 % stand-in under Doom to the real share; the arithmetic the model mirrors is the same"
  },
  "tankbuster_model": {
   "functions": {

@@ -32,7 +32,7 @@
 {"k":"GunbreakerRotation.AreaCombo(out IAction?)","c":"442771144f0c","s":"2026-12-31T18:00Z"}
 {"k":"GunbreakerRotation.AreaComboPays","c":"e0e7b4bf1f08","s":"2026-12-31T18:00Z"}
 {"k":"GunbreakerRotation.DisplayBaseStatus()","c":"abf83d6f0f90","x":"Draws the Gunbreaker's debug lines: status flags, cartridges, combo step and which PvE and PvP follow-up actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"GunbreakerRotation.EmergencyAbility(IAction, out IAction?)","c":"c8163f40824e","s":"2026-12-31T20:24Z"}
+{"k":"GunbreakerRotation.EmergencyAbility(IAction, out IAction?)","c":"10c1eba89df5","s":"2027-01-01T07:22Z"}
 {"k":"GunbreakerRotation.EnemiesAroundMe()","c":"c390fee0962d","t":"97cfcb780c89","w":"session-1741","s":"2027-01-01T03:23Z","v":[]}
 {"k":"GunbreakerRotation.EyeGougePvEReady","c":"9023abeb2d9f","s":"2026-12-31T18:00Z"}
 {"k":"GunbreakerRotation.EyeGougePvPReady","c":"9be314c96d21","s":"2026-12-31T18:00Z"}

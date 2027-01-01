@@ -14,5 +14,5 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	// (concept 10, "Der Party-Zweig und der Wiederbelebte", A1044).
 	private static bool CanUseOnLowestBelow(IBaseAction action, float ratio, bool usedUp, out IAction? act)
 		=> action.CanUse(out act, usedUp: usedUp, targetOverride: TargetType.LowHP,
-			targetFilter: t => t.GetHealthRatio() <= ratio);
+			targetFilter: t => t.GetActualHealthRatio() <= ratio);
 }

@@ -97,7 +97,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 				// The critical class counts barriers: under this one a bearer at 5 % reads as safe, and its break leaves him
 				// there without any mitigation. So his health without them ends the hold at the same line.
 				return DataCenter.AnyLivingHealer(false) && !DataCenter.BossInFight && !TankbusterOnMe
-					&& member.GetHealthRatio() > Service.Config.HealthForDyingTanks;
+					&& member.GetActualHealthRatio() > Service.Config.HealthForDyingTanks;
 			}
 		}
 

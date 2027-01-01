@@ -41,7 +41,7 @@
 {"k":"CustomRotation.ArmsLengthSlowSeconds","c":"019de4c3156b","t":"3f43933d7e05","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.ArmsLengthSlowsPull(bool, int)","c":"0b85b2b54015","t":"afcfd3307c31","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.ArrivesAt(IBattleChara, float, float)","c":"d0885137b651","t":"4dbb43a2786e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.Arriving(float, IBattleChara)","c":"4942a4a2f1dd","t":"26ddf2978f61","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.Arriving(float, IBattleChara)","c":"aa14fb20f5d2","t":"26ddf2978f61","w":"session-1773","s":"2027-01-01T07:23Z","v":[]}
 {"k":"CustomRotation.AttackAbility(IAction, out IAction?)","c":"fc2552ef1aac","t":"a07a2aa4d610","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AttackSpellMayYield()","c":"0fd8da9d60df","t":"a7fc535b3715","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AttackTarget","c":"707fb217f0d4","t":"7ba00efad81f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
@@ -342,7 +342,7 @@
 {"k":"CustomRotation.MitigationDeadline(TankbusterForecast.Cast)","c":"f2c4ec272a07","t":"c63519f68a64","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.MitigationDebuffDuration","c":"fed4a6841746","t":"9c1d740f5893","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.MitigationDebuffDurationOf(StatusID[])","c":"ba94a489b253","t":"3b819d6de776","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.MitigationSparesNothing()","c":"e7f1f9be9bf0","t":"0b3a30435631","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.MitigationSparesNothing()","c":"6bb935d5036c","t":"0b3a30435631","w":"session-1773","s":"2027-01-01T07:23Z","v":[]}
 {"k":"CustomRotation.MobsTime","c":"75f98b0c2149","t":"05d5af595c7d","x":"True when at least as many visible hostiles as the auto defence number stand within the job's range.","why":"It returns a count test, not a time, RotationSolver/Engine/State/DataCenter.cs:636-657","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CustomRotation.ModifyAddlePvE(ref ActionSetting)","c":"a7cbb319064a","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.ModifyBloodbathPvE(ref ActionSetting)","c":"22b8ff26d031","s":"2026-12-31T18:00Z"}
@@ -583,9 +583,9 @@
 {"k":"CustomRotation.Tinctures(float, float, float, float, float)","c":"792f8de87699","t":"194abbd2ee68","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.ToString()","c":"2d3f339feeff","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.TraceAreaInstead(IAction, float, float)","c":"242ec38ce4aa","t":"c524d34fbe08","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.TraceCriticalHealGcd(IAction?, string)","c":"624427a9ba1f","t":"f4885870d576","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"CustomRotation.TraceCriticalHealGcd(IAction?, string)","c":"8a1fc376ffc0","t":"f4885870d576","w":"session-1773","s":"2027-01-01T07:23Z","v":[]}
 {"k":"CustomRotation.TraceDowntimeHeal(IAction?, float)","c":"8ae579c0e4a4","t":"31985197fbc0","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"CustomRotation.TraceEmergencyHeal(IBaseAction?, IBattleChara, IAction, string?)","c":"7d57c50e73a8","t":"5bebdd185d40","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.TraceEmergencyHeal(IBaseAction?, IBattleChara, IAction, string?)","c":"422643f77d69","t":"5bebdd185d40","w":"session-1773","s":"2027-01-01T07:23Z","v":[]}
 {"k":"CustomRotation.TraceFallAvoided(TankbusterForecast.Cast, string)","c":"cc8632abb468","t":"96f504e90152","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.TraceForecastHeal(IAction?, bool)","c":"19b20a17d1a9","t":"d47a49881262","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TraceHealBehindDefence(IAction?, IAction?)","c":"665361360cfe","t":"3614d2a9390c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}

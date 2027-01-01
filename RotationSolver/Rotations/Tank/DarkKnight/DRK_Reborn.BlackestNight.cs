@@ -171,7 +171,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			BlackestNightStrategy.TankbusterOrHeavyPull => TankbusterOnMe,
 			// Low health is an emergency, so it waits for nothing.
 			BlackestNightStrategy.TankbusterHeavyPullOrLowHealth =>
-				TankbusterOnMe || Player?.GetHealthRatio() <= BlackestNightHealthRatio,
+				TankbusterOnMe || Player?.GetActualHealthRatio() <= BlackestNightHealthRatio,
 			_ => false,
 		};
 	}

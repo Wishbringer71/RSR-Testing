@@ -208,7 +208,7 @@ kein Heil-GCD mehr erreicht, Gesundheit fehlt.
 - *Verhängnis, das nur volle Gesundheit löst* (A1646; `StatusHelper.FullHealingDeadline`): Es tötet an seinem Ende, gleich wie viel
   das Mitglied dann hat, solange es nicht voll ist. Der Fehlbetrag ist deshalb alles, was bis zur vollen Gesundheit fehlt, sobald
   das Ende in die Reichweite des Heil-GCD rückt; bis dahin gehen die übrigen Heilungen, die das Mitglied unter Verhängnis
-  ohnehin als tiefstes sehen. Gelesen am Wirktext (endet erst mit voller Heilung, tötet), nicht an Ids. Gemessen (29 Mitschnitte): 63 Fälle von
+  ohnehin als tiefstes sehen. Dass sie es mit 1 % lesen, ist kein fallender Verlauf (A1773; „Reinigung oder Heilung“). Gelesen am Wirktext (endet erst mit voller Heilung, tötet), nicht an Ids. Gemessen (29 Mitschnitte): 63 Fälle von
   Status 1769, 15 oder 20 s lang; die Heilung löste ihn meist nach 5 bis 7 s, einmal erst nach 11,9 von 15 s, und zwei
   Träger ohne jede Heilung standen am Ende bei 5 %. Dort hielte RSR die Benediktion ohne diese
   Regel bis zum Tod, weil kein Treffer angekündigt ist. Früher freigeben kostete sie in fast allen Fällen ohne Nutzen.
@@ -2551,7 +2551,12 @@ sondern der Status: Geheilt wird, bis er weg ist, auch bei vollen LP. RSR heilt 
 stünde er bei 1 %, solange er den Zustand trägt (`DoomNeedHealing`: Gesundheitsanteil 0,01, Heilflaggen; ab zwei Trägern
 die Flächenheilung). Bei Nahkämpfern und physischen Fernkämpfern, die ihn selbst tragen, geht Second Wind sofort. Das
 gilt für Upstreams Liste Doom 1769 und 5473 und für jeden Zustand mit diesem Text: auch Gradual Petrification 1628 (wird zu Stein) und
-Accretion 1604 (senkt jede Heilung; xivapi v2, 05.11.2026). Daedalus 74659a6 führt dieselbe Regel als Liste („Doomed
+Accretion 1604 (senkt jede Heilung; xivapi v2, 05.11.2026). Die 1 % sind ein Ersatzwert und beantworten nur, wer Heilung braucht. Was misst oder
+fragt, wie nah jemand dem Tod durch Schaden ist, liest die wirklichen LP (`GetActualHealthRatio`, A1773): der Gesundheitsverlauf und jede Vorhersage daraus,
+die Größe der letzten Einbrüche, der überlassene HoT, was eine Flächenheilung dem Mitglied noch bringt, und jeder Schutz nach LP – Heiliger Boden, Holmgang,
+Meteoritenfall, Totenerweckung, Schwärzeste Nacht, Intervention, `Cover`. Sonst liest der Verlauf den Ersatzwert als Absturz von 90 % auf 1 %: Der Träger
+gilt nach rund drei Sekunden als fallend, die Vollheilung geht sofort statt am Ende, und er steht in der kritischen Klasse vor einem Mitglied mit wirklichen 8 %;
+ein Tank verbraucht seine Unverwundbarkeit gegen einen Zustand, den sie nicht löst. Daedalus 74659a6 führt dieselbe Regel als Liste („Doomed
 (it clears only at 100%)"; ein Spieler starb zweimal bei 83 bis 85 % an seinem Verhängnis, während der Heiler Schaden
 wirkte). Seine Liste nennt dazu Doom 910 und 2976: 910 ist reinigbar (erste Art der Tabelle), für 2976 sagt das Blatt nichts
 dergleichen – unbelegt, darum ohne Regel.

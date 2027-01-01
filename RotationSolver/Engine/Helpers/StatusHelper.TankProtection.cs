@@ -50,7 +50,7 @@ public static partial class StatusHelper
 
 		var now = DateTime.UtcNow;
 		var remaining = battleChara.StatusTime(false, StatusID.WalkingDead);
-		var ratio = battleChara.GetHealthRatio();
+		var ratio = battleChara.GetActualHealthRatio();
 
 		// A later window reads more time left than the one on record: start over.
 		if (!WalkingDeadSeen.TryGetValue(id, out var seen) || remaining > seen.Remaining)

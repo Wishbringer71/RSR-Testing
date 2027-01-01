@@ -30,7 +30,7 @@ Get the information from object. (1× bestätigt)
 | CastAreaReachesParty(IBattleChara) | Whether enemy is casting an area attack that reaches the party - the player or two living members, by the shape of the action ( DataCenter.AreaCastReachesParty). True for such a cast. | 1× bestätigt |
 | CastThreatensParty(IBattleChara) | Whether stopping enemy's cast protects anyone: the enemy takes part in the fight ( IsEngaged), or its cast is an area attack that reaches the party ( CastAreaReachesParty). | 1× bestätigt |
 | ClearTrackingCaches() | Empties the per-character caches: last positions, first-seen alive and dead times, health ratios and line-of-sight results. | **verlässlich** |
-| ComputeHealthRatio(IBattleChara) | Returns the HP share (0..1) that rules act on: 0.01 for a party member under a Doom that healing removes, else the refined figure that counts pending changes, else current over maximum HP; 0 when unreadable. | beschrieben |
+| ComputeHealthRatio(IBattleChara) | Returns the HP share (0..1) that says who needs a heal: 0.01 for a party member under a status only full healing ends, else the share he really stands at (GetActualHealthRatio). | beschrieben |
 | ComputeTTK(IBattleChara, out float) | Returns the seconds a full health bar would last at a party member's rate of loss since he last stood this high, and in remaining the seconds left from now. | beschrieben |
 | CountersAttacks(IBattleChara) | Whether this enemy carries a status that turns any kind of attack back on its attacker from where the player stands, while the spikes setting is on; each action asks whether its own kind is among them (Actions.ActionTargetInfo). | beschrieben |
 | CountersPlayer(IBattleChara, uint) | Which attacks of the player this status of the enemy turns back from where he stands: as its text says ( StatusHelper.CounteredAttacks), and none from the front where it guards only the sides and rear (concept 03, "Gegner mit Stacheln" … | beschrieben |
@@ -48,6 +48,7 @@ Get the information from object. (1× bestätigt)
 | FindEnemyPositional(IBattleChara) | Determines the positional relationship of the player relative to the enemy. An EnemyPositional value indicating whether the player is in front, at the rear, or on the flank of the enemy. | 1× bestätigt |
 | ForgetStaleTtkForecasts() | Drops the scoring state of characters that have not been seen for a while. | 1× bestätigt |
 | ForgetTimeToKill() | Drops the time-to-kill answers of this frame; called when a new health sample is recorded. | 1× bestätigt |
+| GetActualHealthRatio(IBattleChara) | The HP share (0..1) the character really stands at, own heals in flight counted; 0 when it is null or invalid. | beschrieben |
 | GetAllTethers() | Returns every tether in the zone, each once: the game keeps it on the figure it starts from. | 1× bestätigt |
 | GetBattleNPCSubKind(IBattleChara) | Returns the game's sub-kind of a battle NPC (combatant, part, pet, chocobo, party NPC); the default value for an invalid object. Other objects' raw sub-kind is cast without a check. | beschrieben |
 | GetCachedRegex(string) | Returns the compiled regex for a pattern from a cache, with a short match timeout; null for an invalid pattern, which is logged once. | beschrieben |
@@ -180,7 +181,7 @@ Get the information from object. (1× bestätigt)
 | Raycast(Vector3, Vector3, float, out RaycastHit) | Casts a ray through the game's collision geometry and returns whether it hits within the distance (yalms), with the hit. Also false when the collision module is not available, which readers take for "nothing in the way". | beschrieben |
 | ReadsOwnGround() | = Player.Object is { } player && TrySnapToGround(player.Position, out \_) | abgeleitet |
 | ReportedLoss(IBattleChara) | The damage reported on this member and not yet taken from the health, for healing: zero with "Heal ahead of incoming damage" off, whose text promises the HP shown now. | 1× bestätigt |
-| ScoreTtkForecast(IBattleChara) | Scores the forecast made for this character earlier against what its health actually did, and files a fresh forecast for the next round. Called once per history sample. | 1× bestätigt |
+| ScoreTtkForecast(IBattleChara) | Scores the forecast made for this character earlier against what its health actually did, and files a fresh forecast for the next round. Called once per history sample. | beschrieben |
 | SecondsSinceFirstSeen(ConcurrentDictionary\<ulong, DateTime\>, ulong) | Returns the seconds since this id was first asked in the given table, capped at 30; a new id is entered now and gives 0. | beschrieben |
 | SideOf(IBattleChara, IGameObject) | The quarter around the enemy's facing the character stands in, split at the diagonals. | beschrieben |
 | SnapToGround(Vector3) | Returns the position with its height set to the ground beneath it, or unchanged when no ground is found nearby. Does not tell whether that ground can be stood on. | beschrieben |

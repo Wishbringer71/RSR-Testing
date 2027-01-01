@@ -29,13 +29,13 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Engine.Attributes](Engine.Attributes.md) | Attribute an Rotationen, Einstellungen und Aktionen, die Fenster und Auswahl lesen. | 42 | 0 | 17 | 20 | 0 | 5 |
 | [Engine.Data](Engine.Data.md) | Datentypen und Aufzählungen, die Zielwahl, Automatik und Fenster teilen. | 129 | 3 | 77 | 42 | 0 | 7 |
 | [Engine.Data.Resources](Engine.Data.Resources.md) | Eingebaute Listen: Aktionen, Zustände, Gebiete, Reihenfolge der Jobs. | 4 | 0 | 0 | 4 | 0 | 0 |
-| [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1295 | 34 | 649 | 521 | 0 | 91 |
+| [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1295 | 33 | 643 | 528 | 0 | 91 |
 | [Engine.Helpers.ActionTooltip](Engine.Helpers.ActionTooltip.md) | Typ aus Engine.Helpers | 79 | 2 | 60 | 16 | 0 | 1 |
 | [Engine.Helpers.CrucibleBoard](Engine.Helpers.CrucibleBoard.md) | Typ aus Engine.Helpers | 187 | 8 | 141 | 34 | 0 | 4 |
 | [Engine.Helpers.CrucibleRoute](Engine.Helpers.CrucibleRoute.md) | Typ aus Engine.Helpers | 42 | 1 | 31 | 8 | 0 | 2 |
 | [Engine.Helpers.GazeWatch](Engine.Helpers.GazeWatch.md) | Typ aus Engine.Helpers | 75 | 2 | 24 | 47 | 0 | 2 |
-| [Engine.Helpers.ObjectHelper](Engine.Helpers.ObjectHelper.md) | Typ aus Engine.Helpers | 183 | 4 | 75 | 92 | 0 | 12 |
-| [Engine.Helpers.StatusHelper](Engine.Helpers.StatusHelper.md) | Typ aus Engine.Helpers | 124 | 3 | 64 | 47 | 0 | 10 |
+| [Engine.Helpers.ObjectHelper](Engine.Helpers.ObjectHelper.md) | Typ aus Engine.Helpers | 184 | 4 | 74 | 94 | 0 | 12 |
+| [Engine.Helpers.StatusHelper](Engine.Helpers.StatusHelper.md) | Typ aus Engine.Helpers | 124 | 3 | 63 | 48 | 0 | 10 |
 | [Engine.Localization](Engine.Localization.md) | Übersetzung der Texte im Fenster. | 43 | 1 | 13 | 16 | 0 | 13 |
 | [Engine.State](Engine.State.md) | Zustand des Kampfes je Frame: Gruppe, Gegner, angekündigte Treffer, Zeiten, Schutz. | 16 | 0 | 5 | 9 | 0 | 2 |
 | [Engine.State.DataCenter](Engine.State.DataCenter.md) | Typ aus Engine.State | 450 | 10 | 139 | 183 | 0 | 118 |
@@ -49,7 +49,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Integrations.IPC](Integrations.IPC.md) | Austausch mit anderen Plugins, vor allem BossMod und vnavmesh, und RSRs eigene Schnittstelle. | 83 | 2 | 6 | 51 | 0 | 24 |
 | [Plugin](Plugin.md) | Einstieg des Plugins: Laden und Entladen, Fenster, Zeichnen, Meldungen. | 29 | 1 | 1 | 20 | 0 | 7 |
 | [Rotations.Core](Rotations.Core.md) | Die Basisklasse aller Rotationen: Reihenfolge der Entscheidungen je GCD und Fähigkeit, gemeinsame Aktionen, Gegenstände. | 33 | 3 | 14 | 14 | 0 | 2 |
-| [Rotations.Core.CustomRotation](Rotations.Core.CustomRotation.md) | Typ aus Rotations.Core | 599 | 11 | 330 | 160 | 0 | 98 |
+| [Rotations.Core.CustomRotation](Rotations.Core.CustomRotation.md) | Typ aus Rotations.Core | 599 | 10 | 327 | 164 | 0 | 98 |
 | [Rotations.Core.ICustomRotation](Rotations.Core.ICustomRotation.md) | Typ aus Rotations.Core | 42 | 0 | 16 | 26 | 0 | 0 |
 | [Rotations.Duties](Rotations.Duties.md) | Zusatzaktionen besonderer Inhalte (etwa Bozja, Tiefe Gewölbe, Kreszentia) und ihre Voreinstellung. | 53 | 0 | 6 | 14 | 23 | 10 |
 | [Rotations.Duties.DutyRotation](Rotations.Duties.DutyRotation.md) | Typ aus Rotations.Duties | 325 | 7 | 77 | 67 | 0 | 174 |
@@ -110,7 +110,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Ranged.Machinist](Rotations.Ranged.Machinist.md) | Basisklasse des Jobs Machinist mit seinen Aktionen und die Rotationen für ihn. | 28 | 0 | 5 | 13 | 8 | 2 |
 | [Rotations.Ranged.Machinist.ChurinMCH](Rotations.Ranged.Machinist.ChurinMCH.md) | Typ aus Rotations.Ranged.Machinist | 48 | 0 | 1 | 31 | 3 | 13 |
 | [Rotations.Ranged.Machinist.MachinistRotation](Rotations.Ranged.Machinist.MachinistRotation.md) | Typ aus Rotations.Ranged.Machinist | 74 | 0 | 8 | 6 | 0 | 60 |
-| [Rotations.Tank.DarkKnight](Rotations.Tank.DarkKnight.md) | Basisklasse des Jobs Dark Knight mit seinen Aktionen und die Rotationen für ihn. | 85 | 0 | 22 | 29 | 12 | 22 |
+| [Rotations.Tank.DarkKnight](Rotations.Tank.DarkKnight.md) | Basisklasse des Jobs Dark Knight mit seinen Aktionen und die Rotationen für ihn. | 85 | 0 | 20 | 31 | 12 | 22 |
 | [Rotations.Tank.DarkKnight.DarkKnightRotation](Rotations.Tank.DarkKnight.DarkKnightRotation.md) | Typ aus Rotations.Tank.DarkKnight | 81 | 1 | 3 | 7 | 1 | 69 |
 | [Rotations.Tank.Gunbreaker](Rotations.Tank.Gunbreaker.md) | Basisklasse des Jobs Gunbreaker mit seinen Aktionen und die Rotationen für ihn. | 26 | 0 | 4 | 4 | 11 | 7 |
 | [Rotations.Tank.Gunbreaker.GunbreakerRotation](Rotations.Tank.Gunbreaker.GunbreakerRotation.md) | Typ aus Rotations.Tank.Gunbreaker | 101 | 0 | 18 | 8 | 1 | 74 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 50 | 177 | 0 | 21 |
-| Zusammen | | 11380 | 193 | 3113 | 4033 | 412 | 3629 |
+| Zusammen | | 11381 | 191 | 3100 | 4049 | 412 | 3629 |

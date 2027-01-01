@@ -645,7 +645,7 @@ internal static partial class TankSwapWatch
 					}
 				}
 
-				var health = member.GetHealthRatio();
+				var health = member.GetActualHealthRatio();
 				if (best == null || load < bestLoad || (load == bestLoad && health > bestHealth))
 				{
 					best = member;

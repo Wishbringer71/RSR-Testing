@@ -73,7 +73,7 @@ internal static class FallGrounds
 				continue;
 			}
 
-			var ratio = member.GetHealthRatio();
+			var ratio = member.GetActualHealthRatio();
 			// A gap in the samples hides what happened in it.
 			if (!_courses.TryGetValue(id, out var course) || now - course.At > 2 * interval)
 			{
@@ -173,7 +173,7 @@ internal static class FallGrounds
 			if (member != null && !_off && (member.IsDead || member.StandsNearDeath()))
 			{
 				_off = true;
-				DefenseTrace.Line($"forecast held: {member.Name.TextValue} {(member.IsDead ? "dead" : $"at {member.GetHealthRatio():P0}")}"
+				DefenseTrace.Line($"forecast held: {member.Name.TextValue} {(member.IsDead ? "dead" : $"at {member.GetActualHealthRatio():P0}")}"
 					+ " within the reach of the heal held back; off in this area");
 			}
 

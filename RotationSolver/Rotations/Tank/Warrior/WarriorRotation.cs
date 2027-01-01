@@ -445,7 +445,7 @@ public partial class WarriorRotation
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? act)
 	{
 		return (HolmgangPvE.CanUse(out act)
-			&& Player?.GetHealthRatio() <= Service.Config.HealthForDyingTanks) || base.EmergencyAbility(nextGCD, out act);
+			&& Player?.GetActualHealthRatio() <= Service.Config.HealthForDyingTanks) || base.EmergencyAbility(nextGCD, out act);
 	}
 
 	/// <inheritdoc/>

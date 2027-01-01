@@ -160,7 +160,7 @@ public static partial class ObjectHelper
 	/// </summary>
 	internal static float GetHealthRatioIn(this IBattleChara battleChara, float seconds)
 	{
-		var ratio = battleChara.GetHealthRatio();
+		var ratio = battleChara.GetActualHealthRatio();
 		var ttk = battleChara.GetCorrectedTTK();
 		if (float.IsNaN(ttk) || seconds <= 0f)
 		{

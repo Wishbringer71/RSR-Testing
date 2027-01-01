@@ -155,7 +155,7 @@ internal static class HotCarry
 				continue;
 			}
 
-			var ratio = member.IsDead ? 0f : member.GetHealthRatio();
+			var ratio = member.IsDead ? 0f : member.GetActualHealthRatio();
 			if (!_off && (member.IsDead || (member.IsInCriticalClass() && ratio < leftAt)))
 			{
 				_off = true;
@@ -284,7 +284,7 @@ internal static class HotCarry
 	/// </summary>
 	internal static void NoteLeftAlone(IBattleChara member)
 	{
-		var ratio = member.GetHealthRatio();
+		var ratio = member.GetActualHealthRatio();
 		_watched[member.GameObjectId] = ratio;
 		if (_now.Add(member.GameObjectId) && !_before.Contains(member.GameObjectId))
 		{

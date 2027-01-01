@@ -775,7 +775,7 @@ internal static partial class TargetUpdater
 			var member = party[i];
 			if (member != null && member.CurrentHp != 0)
 			{
-				currentHPs[member.GameObjectId] = member.GetHealthRatio();
+				currentHPs[member.GameObjectId] = member.GetActualHealthRatio();
 				_ = DataCenter.RecordedPartyIds.Add(member.GameObjectId);
 			}
 		}

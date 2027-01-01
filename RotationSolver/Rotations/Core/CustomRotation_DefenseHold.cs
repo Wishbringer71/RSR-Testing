@@ -665,7 +665,7 @@ public partial class CustomRotation
 	{
 		return Player is { } player
 			&& (player.ImperviousThrough(DataCenter.DefaultGCDTotal)
-				|| (player.GetHealthRatio() <= Service.Config.HealthForDyingTanks
+				|| (player.GetActualHealthRatio() <= Service.Config.HealthForDyingTanks
 					&& !StatusHelper.PlayerHasStatus(true, StatusID.LivingDead)
 					&& player.InvulnerableThrough(DataCenter.DefaultGCDTotal)));
 	}

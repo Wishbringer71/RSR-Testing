@@ -12,12 +12,12 @@
 {"k":"PLD_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"128667850921","s":"2026-12-31T20:24Z"}
 {"k":"PLD_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"6f62ef9b5c3c","s":"2026-12-31T20:24Z"}
 {"k":"PLD_Reborn.DisplayRotationStatus()","c":"d484eb44e03e","s":"2026-12-31T18:00Z"}
-{"k":"PLD_Reborn.EmergencyAbility(IAction, out IAction?)","c":"97e953244684","s":"2026-12-31T20:24Z"}
+{"k":"PLD_Reborn.EmergencyAbility(IAction, out IAction?)","c":"bc9039b842b9","s":"2027-01-01T07:22Z"}
 {"k":"PLD_Reborn.GeneralAbility(IAction, out IAction?)","c":"d298be248a4c","s":"2026-12-31T20:24Z"}
 {"k":"PLD_Reborn.GeneralGCD(out IAction?)","c":"5befe447e9ba","s":"2026-12-31T20:24Z"}
 {"k":"PLD_Reborn.HasOwnArmsLengthPullRule","c":"e3ddff9231ce","s":"2026-12-31T18:00Z"}
 {"k":"PLD_Reborn.HealSingleGCD(out IAction?)","c":"83e6edf0c8f2","s":"2026-12-31T20:24Z"}
-{"k":"PLD_Reborn.InterventionBelow(float, bool, out IAction?)","c":"875839bc0554","t":"43d83e7db5d1","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"PLD_Reborn.InterventionBelow(float, bool, out IAction?)","c":"f3946fa64175","t":"43d83e7db5d1","w":"session-1773","s":"2027-01-01T07:23Z","v":[]}
 {"k":"PLD_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"61c91d55b492","s":"2026-12-31T20:24Z"}
 {"k":"PLD_Reborn.MyInterruptGCD(out IAction?)","c":"637b540e8b58","s":"2026-12-31T20:24Z"}
 {"k":"PLD_Reborn.UseOath(out IAction?)","c":"6848e09aba2f","x":"Spends Oath Gauge: Intervention first, on a member in tank stance at or below the set HP share, then Holy Sheltron on the paladin, or Sheltron before Holy Sheltron is learned. When the gauge does not cover both and he needs it himself, Intervention goes only to a member in greater need. How much gauge is enough is the caller's check.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}

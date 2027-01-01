@@ -455,7 +455,7 @@ public partial class DarkKnightRotation
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? act)
 	{
 		return (LivingDeadPvE.CanUse(out act)
-			&& Player != null && Player?.GetHealthRatio() <= Service.Config.HealthForDyingTanks) || base.EmergencyAbility(nextGCD, out act);
+			&& Player != null && Player?.GetActualHealthRatio() <= Service.Config.HealthForDyingTanks) || base.EmergencyAbility(nextGCD, out act);
 	}
 
 	#region PvP Actions Unassignable

@@ -29,6 +29,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   holds back the heal.
 - **A member at the very end of his health is healed at once.** When the forecast of his fall has run out and he still lives, RSR reads him as
   falling now. Before, he counted as safe for up to a second.
+- **A Doom that only full healing ends.** Its bearer still gets the next heals first. RSR no longer takes him for a member falling to his death:
+  Benediction and its like wait for the end of the Doom, and a member who is really about to die comes first. A tank under it keeps his
+  invulnerability, and Intervention, Cover and The Blackest Night go by his real HP.
 - **Two protections on one member: the longer one counts.** A tank under Hallowed Ground with a shorter protection beside it no longer draws
   heals and cooldowns. Living Dead is left out of that count while no healing is held back for it.
 - **Summoner and Red Mage: Swiftcast stays for a waiting raise** even with a damage option for Swiftcast on. The option decides again once

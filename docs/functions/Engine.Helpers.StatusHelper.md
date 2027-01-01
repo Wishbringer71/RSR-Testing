@@ -131,7 +131,7 @@ The helper for the status. (1× bestätigt)
 | TryGetStatusRow(uint, out StatusRow) | = (\_statusSheet ??= Service.GetSheet\<StatusRow\>()).TryGetRow(statusId, out row) | abgeleitet |
 | TurnsWorseOnExpiry(StatusID) | Concept 07, "Reinigung oder Heilung" (A574): whether this status turns into something worse when it runs out, by its own text in the English status sheet - a Deep Freeze, a Sleep, a detonation. | 1× bestätigt |
 | UnableToExecuteActions(uint) | Whether the status's own effect text in the client's English sheet says the bearer is "unable to execute actions", whatever language the client shows: Out of the Action without the LockActions flag, Fetters 3755, Bonds of Loathing and … | 1× bestätigt |
-| WalkingDeadCarriedBySelfHeal(IBattleChara, out string) | Whether a Walking Dead bearer is still carried by his own attacks, and if not, why. | 1× bestätigt |
+| WalkingDeadCarriedBySelfHeal(IBattleChara, out string) | Whether a Walking Dead bearer is still carried by his own attacks, and if not, why. | beschrieben |
 | WalkingDeadIsSecured(IBattleChara) | Whether the healing Walking Dead asks of darkKnight - his maximum HP within its ten seconds - is secured, so that the death his Living Dead waits for may come (concept 09, "Die Living-Dead-Rückhaltung", case 1b, A1324): he carries himself … | 1× bestätigt |
 | WalkingDeadRisk(IBattleChara) | What leaves the healing of WalkingDeadIsSecured open; empty when it is secured. | 1× bestätigt |
 | WillStatusEnd(IBattleChara, float, bool, ReadOnlySpan\<StatusID\>) | True when none of the statuses will be on the character any more in time seconds: none is there now, or the one ending first ends by then. False while one is just being applied or has no end. | beschrieben |

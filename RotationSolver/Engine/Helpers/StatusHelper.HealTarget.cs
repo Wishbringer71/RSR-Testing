@@ -331,7 +331,7 @@ public static partial class StatusHelper
 	public static bool InDeathTriggerWindow(this IBattleChara battleChara)
 	{
 		return battleChara.HasStatus(false, DeathTriggeredStatus)
-			&& (DeathStillLikely(battleChara, battleChara.GetHealthRatio())
+			&& (DeathStillLikely(battleChara, battleChara.GetActualHealthRatio())
 				|| !battleChara.WillStatusEndGCD(DeathTriggerLeadGCDs, 0, false, DeathTriggeredStatus));
 	}
 

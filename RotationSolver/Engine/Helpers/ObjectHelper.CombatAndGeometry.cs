@@ -476,19 +476,7 @@ public static partial class ObjectHelper
 			return 0.01f;
 		}
 
-		if (DataCenter.RefinedHP.TryGetValue(battleChara.GameObjectId, out var hp))
-		{
-			return hp;
-		}
-
-		try
-		{
-			return battleChara.MaxHp == 0 ? 0 : (float)battleChara.CurrentHp / battleChara.MaxHp;
-		}
-		catch (Exception)
-		{
-			return 0;
-		}
+		return battleChara.GetActualHealthRatio();
 	}
 
 	/// <summary>

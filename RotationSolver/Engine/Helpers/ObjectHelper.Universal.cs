@@ -507,7 +507,7 @@ public static partial class ObjectHelper
 			return float.NaN;
 		}
 
-		var currentHealthRatio = battleChara.GetHealthRatio();
+		var currentHealthRatio = battleChara.GetActualHealthRatio();
 		if (float.IsNaN(currentHealthRatio))
 		{
 			return float.NaN;

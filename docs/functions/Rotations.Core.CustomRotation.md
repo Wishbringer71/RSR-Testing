@@ -55,7 +55,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | ArmsLengthSlowSeconds | How long Arm's Length's Slow lasts on an enemy that struck: the second duration its effect text states, after the one of the knockback guard. A text that cannot be read answers the guard's duration. | 1× bestätigt |
 | ArmsLengthSlowsPull(bool, int) | Arm's Length for its Slow on a group pull - the rule for every tank, first built for the Dark Knight (A53) and lifted to the tank level (A194): each tank carries the same option and passes it in, with the hostile count that marks a pull … | 1× bestätigt |
 | ArrivesAt(IBattleChara, float, float) | What a doubled Southern Cross brings within radius of centre: to each member what he lacks, to each enemy the share his statuses let through. | 1× bestätigt |
-| Arriving(float, IBattleChara) | What of a heal arrives at him, in HP: less under a status that lowers healing, and no more than he lacks. | 1× bestätigt |
+| Arriving(float, IBattleChara) | What of a heal arrives at him, in HP: less under a status that lowers healing, and no more than he lacks. | beschrieben |
 | AttackAbility(IAction, out IAction?) | The ability that attacks an enemy. True if the ability can be used; otherwise, false. | 1× bestätigt |
 | AttackedFromWithin(float) | Whether an enemy within range yalms has the player as his target. | 1× bestätigt |
 | AttacksMemberNoTank | Kept as one delegate: CanUse runs every frame. | beschrieben |
@@ -349,7 +349,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | MitigationDeadline(TankbusterForecast.Cast) | Seconds from now until the last moment a mitigation pressed for cast still reaches the server before the snapshot at the end of the cast: the cast's rest less the measured round trip of a press (concept 09, "Spielerweite Sperre und Frist" … | 1× bestätigt |
 | MitigationDebuffDuration | The duration of Reprisal's debuff at the player's synced level, from the game - the figure Addle and Feint share with it today ( MitigationDebuffDurationOf). | 1× bestätigt |
 | MitigationDebuffDurationOf(StatusID\[\]) | The duration at the player's synced level of the enemy mitigation debuff the given statuses belong to: the action that lays them ( DefensiveValues.MitigatingStatusesByActionId) and its duration from the game ( DefensiveValues.DurationOf). | 1× bestätigt |
-| MitigationSparesNothing() | Whether a mitigation on the tank would spare nothing now: Hallowed Ground or Superbolide keeps every hit off him, or Holmgang, Walking Dead or Undead Rebirth keeps him above zero while he stands at the line his invulnerability goes at. | 1× bestätigt |
+| MitigationSparesNothing() | Whether a mitigation on the tank would spare nothing now: Hallowed Ground or Superbolide keeps every hit off him, or Holmgang, Walking Dead or Undead Rebirth keeps him above zero while he stands at the line his invulnerability goes at. | beschrieben |
 | MobsTime | True when at least as many visible hostiles as the auto defence number stand within the job's range. | beschrieben |
 | ModifyAddlePvE(ref ActionSetting) | Settings of the action AddlePvE: sets TargetStatusProvide, StatusFromSelf. | abgeleitet |
 | ModifyBloodbathPvE(ref ActionSetting) | Settings of the action BloodbathPvE: sets ActionCheck. | abgeleitet |
@@ -565,9 +565,9 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | TinctureWaitsForLaterBurst(float, float) | Whether the tincture of the pull's first burst waits for a later burst (concept 03, A780, A781). | beschrieben |
 | ToString() | = \_displayName ??= GetType().GetCustomAttribute\<RotationAttribute\>()?.Name ?? GetType().Name | abgeleitet |
 | TraceAreaInstead(IAction, float, float) | One line per action within a GCD; the path asks every frame until the heal goes out. | 1× bestätigt |
-| TraceCriticalHealGcd(IAction?, string) | One line per heal and target within a GCD; the path asks every frame until the heal goes out. | **verlässlich** |
+| TraceCriticalHealGcd(IAction?, string) | One line per heal and target within a GCD; the path asks every frame until the heal goes out. | beschrieben |
 | TraceDowntimeHeal(IAction?, float) | Remembers the downtime heal just asked for, so that IsDowntimeHeal knows its cast, and returns act unchanged. | beschrieben |
-| TraceEmergencyHeal(IBaseAction?, IBattleChara, IAction, string?) | One trace line per heal and target, or per member left without one, and GCD: the emergency heal reported ahead of the GCD, or a member in the critical class for whom no heal ability could go. | 1× bestätigt |
+| TraceEmergencyHeal(IBaseAction?, IBattleChara, IAction, string?) | One trace line per heal and target, or per member left without one, and GCD: the emergency heal reported ahead of the GCD, or a member in the critical class for whom no heal ability could go. | beschrieben |
 | TraceFallAvoided(TankbusterForecast.Cast, string) | Writes to the trace, once per tankbuster, that Living Dead or Holmgang stands but its aftermath is not secured, so the plan mitigates as well. Does nothing when there is no risk. | beschrieben |
 | TraceForecastHeal(IAction?, bool) | Concept 07, "Heilungen über der Schwelle" (E11, A1206): a heal spell the threshold path casts on a target - or, for an area heal, a party - that stands at or above the spell's threshold went out only because the forecast reads it under it … | 1× bestätigt |
 | TraceHealBehindDefence(IAction?, IAction?) | Traces, once per pair and GCD, that defence took the weave of heal. | 1× bestätigt |

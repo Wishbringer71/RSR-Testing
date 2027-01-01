@@ -630,7 +630,7 @@ public partial class GunbreakerRotation
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? act)
 	{
 		return (SuperbolidePvE.CanUse(out act)
-			&& Player?.GetHealthRatio() <= Service.Config.HealthForDyingTanks) || base.EmergencyAbility(nextGCD, out act);
+			&& Player?.GetActualHealthRatio() <= Service.Config.HealthForDyingTanks) || base.EmergencyAbility(nextGCD, out act);
 	}
 
 	/// <inheritdoc/>

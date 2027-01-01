@@ -139,7 +139,7 @@ internal static class LastResortHeal
 			return;
 		}
 
-		DefenseTrace.Line($"last-resort heal freed: {NameOf(healId)} for {member.Name.TextValue} at {member.GetHealthRatio():P0},"
+		DefenseTrace.Line($"last-resort heal freed: {NameOf(healId)} for {member.Name.TextValue} at {member.GetActualHealthRatio():P0},"
 			+ $" {NameOf(actionId)} #{actionId} unlisted, reaches {member.Name.TextValue} in {landsIn:F1} s, size unmeasured");
 	}
 
@@ -182,7 +182,7 @@ internal static class LastResortHeal
 		}
 
 		_holds[key] = new Hold(0, DateTime.UtcNow.AddSeconds(DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal), healId);
-		DefenseTrace.Line($"last-resort heal covered: {NameOf(healId)} for {member.Name.TextValue} at {member.GetHealthRatio():P0},"
+		DefenseTrace.Line($"last-resort heal covered: {NameOf(healId)} for {member.Name.TextValue} at {member.GetActualHealthRatio():P0},"
 			+ $" the cheaper heal covers {cover:P0} of {shortfall:P0} missing");
 	}
 
@@ -200,7 +200,7 @@ internal static class LastResortHeal
 		}
 
 		_holds[key] = new Hold(actionId, DateTime.UtcNow.AddSeconds(landsIn), healId);
-		DefenseTrace.Line($"last-resort heal held: {NameOf(healId)} for {member.Name.TextValue} at {member.GetHealthRatio():P0},"
+		DefenseTrace.Line($"last-resort heal held: {NameOf(healId)} for {member.Name.TextValue} at {member.GetActualHealthRatio():P0},"
 			+ $" {NameOf(actionId)} #{actionId} in {landsIn:F1} s measured survivable");
 	}
 

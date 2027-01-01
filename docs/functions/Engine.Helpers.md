@@ -1171,7 +1171,7 @@ Whether the health forecast of a party member has grounds: a single hit is no fa
 | Kind(IBattleChara) | = member.IsJobCategory(JobRole.Tank) ? 0 : 1 | abgeleitet |
 | NoteHeld(IBattleChara, long) | A heal spell held: he stands at or above the single spell threshold and the forecast on every fall reads him under it. Noted where the heal is the player's own to give: on himself, and on the party as a healer. | 1× bestätigt |
 | ReachMs | How far a heal looks ahead at most: the rest of a GCD and a full one. | **verlässlich** |
-| Sample(List\<IBattleChara\>, long, long) | One health sample of the party, right after DataCenter.RecordedHP took it, every interval ms. | 1× bestätigt |
+| Sample(List\<IBattleChara\>, long, long) | One health sample of the party, right after DataCenter.RecordedHP took it, every interval ms. | beschrieben |
 | Update() | Watches, every frame after the party list, the members whose heal was held: one dead or near death switches the rule off in this area, so every fall counts again; one past his watch time or gone from the party is no longer watched. | beschrieben |
 
 ## FallGrounds.Course
@@ -1535,9 +1535,9 @@ A damage area the player laid, with its place, size and duration, the enemies it
 | Follow(IBattleChara, long) | Records the member's HP whenever it changes and keeps the changes of the last 3 s tick plus the level that tick began with. Time in milliseconds. | beschrieben |
 | HitWithinTick(ulong) | True when a hit on this member was recorded within the last 3 s tick of heals and damage over time. | beschrieben |
 | NoteHit(ulong, float, bool) | An enemy's damage on a party member, from the effect handler: share of his maximum HP; attacked when an enemy had him targeted. | 1× bestätigt |
-| NoteLeftAlone(IBattleChara) | A heal flag held its heal back for member because he is left to his heal over time: he is watched until he stands above the single heal threshold again, and noted once per stretch of frames in which a heal is held for him. | 1× bestätigt |
+| NoteLeftAlone(IBattleChara) | A heal flag held its heal back for member because he is left to his heal over time: he is watched until he stands above the single heal threshold again, and noted once per stretch of frames in which a heal is held for him. | beschrieben |
 | OffInArea | Whether the rule failed in this area: a member it left to his heal over time came near death. | 1× bestätigt |
-| Update() | Once per frame, after the party list and before the heal flags: each member's course, and the members watched. | 1× bestätigt |
+| Update() | Once per frame, after the party list and before the heal flags: each member's course, and the members watched. | beschrieben |
 
 ## IActionHelper
 
@@ -1622,9 +1622,9 @@ What the last-resort heal of every healer - Benediction, Excogitation as a heal,
 | IsAttack(uint) | By its effect text: an action that states a damage potency. | **verlässlich** |
 | IsUnderestimated(uint) | Whether a hit by actionId left a member near death in this area although its figure said otherwise. | 1× bestätigt |
 | NameOf(uint) | = Service.GetSheet\<Action\>().GetRowOrDefault(actionId)?.Name.ToString() ?? "?" | abgeleitet |
-| NoteCovered(IBattleChara, uint, float, float) | The last-resort heal healId was held back for member because the cheaper heal the job has ready covers cover of his maximum HP against shortfall. | 1× bestätigt |
-| NoteFreed(IBattleChara, uint, float, uint) | The last-resort heal healId is free for member because the unlisted area cast actionId, landing in landsIn seconds, reaches him with no measured size (concept 07, "Ungelistete Flächenwürfe im letzten Ausweg", A1077). | 1× bestätigt |
-| NoteHeld(IBattleChara, uint, float, uint) | The last-resort heal healId was held back for member because the measured hit actionId, landing in landsIn seconds, looked survivable. Written once per member and hit. | 1× bestätigt |
+| NoteCovered(IBattleChara, uint, float, float) | The last-resort heal healId was held back for member because the cheaper heal the job has ready covers cover of his maximum HP against shortfall. | beschrieben |
+| NoteFreed(IBattleChara, uint, float, uint) | The last-resort heal healId is free for member because the unlisted area cast actionId, landing in landsIn seconds, reaches him with no measured size (concept 07, "Ungelistete Flächenwürfe im letzten Ausweg", A1077). | beschrieben |
+| NoteHeld(IBattleChara, uint, float, uint) | The last-resort heal healId was held back for member because the measured hit actionId, landing in landsIn seconds, looked survivable. Written once per member and hit. | beschrieben |
 | ObserveAction(ActionEffectSet) | Notes that a member attacked under the raise protection: an own action with a stated damage potency, landing while his window is kept, so RaiseWindowLeft keeps the window until its natural end. Returns nothing. | beschrieben |
 | RaiseWindowLeft(IBattleChara) | Seconds until member's raise protection would end by itself; zero when he was not raised within it. Kept after an early attack of his ended the status, not after another action. | 1× bestätigt |
 | ScoreHolds(DateTime, IReadOnlyList\<IBattleChara\>, bool) | Judges each held-back last-resort heal from its hit's landing until a GCD later: if the member is dead or near death (after combat only dead counts), its action counts as underestimated, or the cheaper heal as failed cover, for this area. | beschrieben |
@@ -2587,7 +2587,7 @@ What the fight shows about a tank swap after a tankbuster on the player: whether
 | TimeToTakeOver(uint, float) | Two GCDs before the cast of the tankbuster reckoned with: earlier the healing can still lift him over the line, and from the start of the cast its target is fixed. Without a cast time its start is unknown, and it is time at once. | 1× bestätigt |
 | TraceHeld(string) | Writes why a danger has no receiver, once per tankbuster. | 1× bestätigt |
 | TraceReclaimHeld(string) | Writes why the enemy is not yet taken back, once per reason and swap. | 1× bestätigt |
-| Update() | Recomputes the danger and the receiver. Called once per framework cycle. | **verlässlich** |
+| Update() | Recomputes the danger and the receiver. Called once per framework cycle. | beschrieben |
 | UpdateReclaim(IBattleChara) | Decides whether the enemy handed to the co-tank may be taken back: after he took its tankbuster and the series is over, and not while an invulnerability covers him. | beschrieben |
 | UpdateTakeOver(IBattleChara) | The other side of a swap (concept 09, "Tankwechsel nach einem Tankbuster"): an enemy attacking another tank of the party is to be taken from him when he shirked to the player (D), or when BossModReborn announces the next tankbuster and he … | 1× bestätigt |
 

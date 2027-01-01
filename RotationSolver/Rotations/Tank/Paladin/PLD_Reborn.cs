@@ -113,7 +113,7 @@ public sealed partial class PLD_Reborn : PaladinRotation
 		}
 
 		if (HallowedGroundPvE.CanUse(out act)
-		&& Player?.GetHealthRatio() <= HealthForDyingTanks)
+		&& Player?.GetActualHealthRatio() <= HealthForDyingTanks)
 		{
 			return true;
 		}
@@ -127,7 +127,7 @@ public sealed partial class PLD_Reborn : PaladinRotation
 		}
 
 		if (CoverPvE.CanUse(out act) && CoverPvE.Target.Target?.DistanceToPlayer() < 10 &&
-			CoverPvE.Target.Target?.GetHealthRatio() < CoverRatio)
+			CoverPvE.Target.Target?.GetActualHealthRatio() < CoverRatio)
 		{
 			return true;
 		}

@@ -31,7 +31,7 @@
 {"k":"WarriorRotation.BerserkStacks","c":"c38b7347c8a3","t":"c7d5569b10b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WarriorRotation.ChaoticCyclonePvEReady","c":"f5e7551d2949","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.DisplayBaseStatus()","c":"3737d598456e","x":"Draws the Warrior's debug lines: Inner Release and Berserk stacks, Beast Gauge, Onslaught charges and which follow-up actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"WarriorRotation.EmergencyAbility(IAction, out IAction?)","c":"90c3fc5a86c1","s":"2026-12-31T20:24Z"}
+{"k":"WarriorRotation.EmergencyAbility(IAction, out IAction?)","c":"5cd092a4b9c4","s":"2027-01-01T07:22Z"}
 {"k":"WarriorRotation.InnerChaosPvEeady","c":"2110077896e0","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.InnerReleaseStacks","c":"66ff14f9f06f","t":"620a0914561e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WarriorRotation.Invulnerability","c":"f5e0227cf97f","s":"2026-12-31T18:00Z"}

@@ -13,6 +13,6 @@ public sealed partial class PLD_Reborn
 		var keeps = OathGauge < InterventionPvE.Action.PrimaryCostValue + sheltron.Action.PrimaryCostValue
 			&& NeedsHelpHimself(InterventionPvE, sheltron);
 		return InterventionPvE.CanUse(out act, skipTargetStatusNeedCheck: alsoWithoutStance,
-			targetFilter: t => t.GetHealthRatio() <= threshold && (!keeps || HelpWinsTriage(t)));
+			targetFilter: t => t.GetActualHealthRatio() <= threshold && (!keeps || HelpWinsTriage(t)));
 	}
 }

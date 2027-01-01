@@ -78,7 +78,7 @@ public partial class CustomRotation
 
 	// What of a heal arrives at him, in HP: less under a status that lowers healing, and no more than he lacks.
 	private static float Arriving(float heal, IBattleChara member)
-		=> Math.Min(heal * HealReduction.Factor(member), (1f - member.GetHealthRatio()) * member.MaxHp);
+		=> Math.Min(heal * HealReduction.Factor(member), (1f - member.GetActualHealthRatio()) * member.MaxHp);
 
 	/// <summary>
 	/// What each heal restores to one member: the smallest full heal measured in this area; with only one of them measured,
