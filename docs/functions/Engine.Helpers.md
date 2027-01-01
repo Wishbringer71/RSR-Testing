@@ -817,7 +817,7 @@ Keeps RSR's plain-text trace, DefenseTrace.log in the plugin's config folder: wh
 | NoteRefused(IAction, string) | An action the running defence path asked for was refused, with the reason CanUse gave. | 1× bestätigt |
 | NothingChosen(string) | The defensive path path was open and chose nothing - every action it asked was refused or none was there to ask. | 1× bestätigt |
 | Open() | Opens the trace file for appending, with every line written through at once, and returns the writer; an error reaches the caller. The caller holds the lock. | beschrieben |
-| Potion(IAction, bool) | An HP potion goes out, with the path that let it: its own threshold, or the emergency of a tankbuster that reaches the player (A284). | 1× bestätigt |
+| Potion(IAction, bool) | An HP potion goes out, with the path that let it: its own threshold, a fall before the next weave with no healer alive, or the emergency of a tankbuster that reaches the player (A284, A1732). | beschrieben |
 | Reopen(string) | Under the lock. True when the file is open again. | 1× bestätigt |
 | Start(string) | Starts this session's section of the trace, after whatever earlier sessions wrote. | 1× bestätigt |
 | Stop(string) | Writes a last line and closes the file. | 1× bestätigt |

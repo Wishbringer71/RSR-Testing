@@ -46068,6 +46068,16 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Preis:* dann fehlt der Positionsbonus eines GCDs (rund 60 Potenz); die Ladung bleibt.
 - *Prüfgrad:* Compile und Lesen der Kette; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1732 · Heiltrank ohne lebenden Heiler: erst wenn du sonst fällst, nicht schon bei vorhergesagter Schwelle (01.01.2027)
+
+- *Umfang:* TODO-Zeile „Heiltrank ohne lebenden Heiler“; gilt für alle Jobs, die Regenerationstränke der Sonderinhalte und die Heilgegenstände im Crucible.
+- *Defekt:* Ohne lebenden Heiler trank RSR, sobald die Vorhersage für das nächste Webfenster unter die eingestellte Schwelle fiel. Von 25 solchen Vorhersagen trafen binnen 2,5 s sechs ein (Konzept 03, „Arzneien: Tinktur, Heiltrank, Äther“). Der Trank ging also meist ohne Bedarf und sperrte den nächsten und die Tinktur für 75 s.
+- *Jetzt:* Über der Schwelle geht ein Trank nur, wenn du vor dem nächsten Webfenster fielest; unter ihr wie zuvor. Im Crucible geht dann das Mittel, das am meisten heilt.
+- *Doppelung aufgelöst:* Dieselbe Frage stand schon beim Halten für die Tinktur; beide lesen jetzt `HpPotionItem.FallsBeforeTheNextWeave`.
+- *Antithese:* „Früher trinken ist sicherer.“ Der Trank heilt einen GCD später gleich viel; anders wird es nur, wenn du dazwischen fällst, und dann geht er weiter sofort. „Ein großer Einzelschlag steht in keiner Vorhersage.“ Ihn fängt der Notfallzweig gegen Tankbuster, unverändert.
+- *Vorhersage:* Jede Zeile „HP potion -> …“ ohne Heiler über der Schwelle nennt „no healer alive and you fall before the next weave“ oder einen Tankbuster; steht dort „below its HP threshold“ mit LP über der Schwelle, ist die Regel falsch verdrahtet.
+- *Prüfgrad:* Compile und Lesen aller Leser; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

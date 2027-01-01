@@ -221,13 +221,14 @@ An HP potion, or a regeneration potion of special content. Usable with the setti
 | CanUseEmergency(out IAction) | Emergency variant for a confirmed incoming tankbuster: the normal CanUse only reacts to already-low current HP, but a tankbuster can exceed current HP even when it's above the configured reactive threshold. | 1× bestätigt |
 | CanUseThis | = Service.Config.UseHpPotions | abgeleitet |
 | DescribeBlock() | Names the first condition of the item itself that stops this potion - global setting, its switch, the bag, no player, the health threshold, missing health below what it heals, the game's refusal - or "ready". | beschrieben |
+| FallsBeforeTheNextWeave() | With no healer alive the player falls before the next weave window, a GCD on: nobody else turns the measured fall around, and a potion that misses this window comes too late. | beschrieben |
 | HasHq | Whether the bag holds the HQ form, which UseItem prefers. | 1× bestätigt |
 | HpPotionItem(Item) | Reads share and cap of the healing for both qualities from the item's action, and whether it is one of the special content's regeneration potions. | beschrieben |
 | IsContentRegenerationId(uint) | Whether the item is one of ContentRegenerationIds. | 1× bestätigt |
 | ItemLevel | The potion's item level from the Item sheet - its grade. Decides between two potions that restore the same amount here: the lower grade goes first. | 1× bestätigt |
 | MaxHp | What this potion restores here and now, for the form that will actually be drunk: UseItem takes the HQ one whenever the bag holds one, else the NQ one, and the two state different figures (Super-Potion 25 % against 20 %). | 1× bestätigt |
 | SwitchForAllJobs | = true | abgeleitet |
-| ThresholdHealthRatio() | The player's health that "Use HP potions below this HP" reads (concept 03, "Die Schwelle nach der Vorhersage, wo kein Heiler lebt", A641): now, and - with no healer alive in the party - the lower forecast for the next weave window, a GCD … | 1× bestätigt |
+| ThresholdHealthRatio() | The player's health that "Use HP potions below this HP" reads (concept 03, "Die Schwelle nach der Vorhersage, wo kein Heiler lebt", A641, A1732): now, or 0 where he falls before the next weave window. | beschrieben |
 
 ## IAction
 

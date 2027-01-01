@@ -563,8 +563,8 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		// Read as "Use HP potions below this HP" reads it (concept 03, A641): on a board no healer lives, so the forecast
-		// for the next weave window counts too.
+		// Read as "Use HP potions below this HP" reads it (concept 03, A641): on a board no healer lives, so a fall before
+		// the next weave window counts as no health left.
 		var hp = HpPotionItem.ThresholdHealthRatio();
 		var bossFighting = DataCenter.BossInCombat;
 		var finalFight = InCombat && CrucibleBoard.IsFinalFight;
@@ -595,7 +595,8 @@ public partial class BeastmasterRotation
 				slot = BestHeal(crucible, hp, line, withTonic: true);
 			}
 
-			why = $"at {hp:P0} HP (line {line:P0}){cures}";
+			why = (hp > 0f ? $"at {hp:P0} HP (line {line:P0})"
+				: $"at {player.GetHealthRatio():P0} HP, with no healer alive a fall before the next weave") + cures;
 		}
 
 		// A695 (K15): just before the final fight ends, the familiar out to full while every other one of the team is -

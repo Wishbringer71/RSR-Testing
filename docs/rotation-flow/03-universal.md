@@ -1547,7 +1547,7 @@ merklich schneller zu beenden; sie kostet Geld, und sie für einen gewöhnlichen
     und nur der Schalter hielt sie (`BaseItem.CanUse`). Für den Defekt widerlegt.
 - *Die Schwelle nach der Vorhersage, wo kein Heiler lebt* (A641). „Use HP potions below this HP" liest deine LP jetzt – und lebt kein Heiler in der Gruppe
   (`DataCenter.AnyLivingHealer`), zusätzlich, ob du nach dem Verlauf deiner LP vor dem nächsten Webfenster stirbst (`GetForecastPlayerHealthRatio`, einen GCD voraus,
-  null oder darunter; im Code offen: `TODO.md`, „Im Konzept entschieden, im Code zu bauen“). Trifft eines zu, geht der Trank; der Wächter gegen Überheilung
+  null oder darunter; A1732). Trifft eines zu, geht der Trank; der Wächter gegen Überheilung
   (fehlende LP mindestens so viel, wie der Trank heilt) bleibt. Dieselbe Lesart gilt für den Heilgegenstand des Bretts (Konzept 21, K8) und die
   Regenerationstränke („Regenerationstränke der Sonderinhalte“); es ist dieselbe Bedingung, unter der ein Trank trotz „Hold HP and MP potions for the tincture“ geht.
   - *Im Kampf:* Allein mit 55 % LP gegen einen Wurm, der 60 % je GCD nimmt: Die Schwelle (50 %) ist nicht erreicht, und beim nächsten Webfenster wäre es zu spät. Der Trank geht jetzt.

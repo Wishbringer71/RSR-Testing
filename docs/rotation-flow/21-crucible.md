@@ -1940,7 +1940,7 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      („Unversehrte Bestien", K15) ging es auf ihn – sein Maximum stieg, er war nicht voll, der Gegenstandsbonus trotzdem
      weg. Normale Heiltränke sperrt das Brett. Die LP liest RSR wie beim Heiltrank: jetzt und, da im Brett kein Heiler
      lebt, ob du vor dem nächsten Webfenster stürbest (Konzept 03,
-     „Die Schwelle nach der Vorhersage, wo kein Heiler lebt", A641). *Das Bestien-Ausdauermittel heilt mit* (A973): Sein
+     „Die Schwelle nach der Vorhersage, wo kein Heiler lebt", A641); dann geht das Mittel, das am meisten heilt. *Das Bestien-Ausdauermittel heilt mit* (A973): Sein
      Wirktext stellt einen Anteil der LP wieder her
      („Grants Liquid Constitution while also restoring 10% of HP to self or familiar"; das Ungezähmte
      Bestien-Ausdauermittel heilt ebenso, „… and restoring 10% of HP", legt dir aber Pollen auf und geht deshalb nie,

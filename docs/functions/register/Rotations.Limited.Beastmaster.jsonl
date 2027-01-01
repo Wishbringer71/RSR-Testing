@@ -639,7 +639,7 @@
 {"k":"BeastmasterRotation.TryItem(InstanceContentCrucibleOfTheUnbroken*, int, CrucibleItemKind, out CrucibleItem)","c":"08418e2ba3e1","t":"5eed5646cbff","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BeastmasterRotation.UncountedEffects(ushort)","c":"67a5de0a8458","t":"43b4fb133223","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.Unworn(List<(int Row, ushort Item, int Price)>, List<CrucibleGear>)","c":"8b4f53233e8b","t":"d73ef556a66c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BeastmasterRotation.UseCrucibleItems(float, uint, uint, bool, bool)","c":"55484257d1c8","t":"429c63440bc4","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"BeastmasterRotation.UseCrucibleItems(float, uint, uint, bool, bool)","c":"1a4afaa22310","t":"429c63440bc4","w":"session-1732","s":"2027-01-01T02:16Z","v":[]}
 {"k":"BeastmasterRotation.WatchCapture()","c":"fa11f2613125","t":"f23b3d15fbeb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.WaveBeatsCombo(IBattleChara?)","c":"7d457c4ffb53","t":"686f5c965b99","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"BeastmasterRotation.WeakShare(FamiliarProfile, uint, bool, bool)","c":"5c0feb9d9cba","t":"caafc3f1bb1e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}

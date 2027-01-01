@@ -168,8 +168,8 @@ internal static class DefenseTrace
 	}
 
 	/// <summary>
-	/// An HP potion goes out, with the path that let it: its own threshold, or the emergency of a tankbuster that
-	/// reaches the player (A284).
+	/// An HP potion goes out, with the path that let it: its own threshold, a fall before the next weave with no healer
+	/// alive, or the emergency of a tankbuster that reaches the player (A284, A1732).
 	/// </summary>
 	public static void Potion(IAction potion, bool emergency)
 	{
@@ -190,7 +190,8 @@ internal static class DefenseTrace
 			_lastPotionWritten = now;
 		}
 
-		var source = !emergency ? "below its HP threshold"
+		var source = !emergency
+				? HpPotionItem.FallsBeforeTheNextWeave() ? "no healer alive and you fall before the next weave" : "below its HP threshold"
 			: DataCenter.IsHostileCastingTankBusterAtMe ? "emergency: a tankbuster cast at you"
 			: "emergency: a BossModReborn tankbuster that reaches you";
 		Line($"HP potion -> {potion.Name} #{potion.ID}, {source}, HP {ObjectHelper.GetPlayerHealthRatio():P0} | {DataCenter.DescribeDefenseSources()}");

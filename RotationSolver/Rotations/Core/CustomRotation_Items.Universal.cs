@@ -323,13 +323,6 @@ public partial class CustomRotation
 	private static bool CostsTheTincture(BaseItem potion, float? tinctureDue)
 		=> tinctureDue is { } due && !float.IsNaN(due) && potion.RecastSeconds > due;
 
-	/// <summary>
-	/// With no healer alive the player falls before the next weave window (the forecast of the potion's own threshold): the
-	/// tincture is lost with the player, so the potion goes.
-	/// </summary>
-	private static bool FallsBeforeTheNextWeave()
-		=> !DataCenter.AnyLivingHealer(false) && ObjectHelper.GetForecastPlayerHealthRatio() <= 0f;
-
 	private static HashSet<uint>? _rehabilitationIds;
 
 	/// <summary>

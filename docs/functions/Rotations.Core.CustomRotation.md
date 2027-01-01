@@ -152,7 +152,6 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | EnoughWeaveTime | Checks if there is enough remaining time in the current GCD to execute an off-global action without clipping. | 1× bestätigt |
 | EventidePaysForHisHp(IBaseAction) | Eventide's potency rises with the player's HP and takes all but one of them: both grow alike with his health, so at any health it pays as an attack where the rise over the enemies it strikes covers his maximum HP. | 1× bestätigt |
 | FallRisk(uint) | Hallowed Ground and Superbolide keep the hit off. | 1× bestätigt |
-| FallsBeforeTheNextWeave() | With no healer alive the player falls before the next weave window (the forecast of the potion's own threshold): the tincture is lost with the player, so the potion goes. | 1× bestätigt |
 | FallsWithin(ActionID) | Whether the player stands in the critical class, or the measured course of his HP brings him there while protection would last by its effect text. | 1× bestätigt |
 | FallsWithin(IBattleChara, ActionID) | FallsWithin(ActionID) for a member a healer protects. | 1× bestätigt |
 | FightEndsWithin(int, IBaseAction?) | Whether the last boss leaves room for no more weaponskills than count: what a gauge without a window of its own still holds goes now, one per weaponskill. Concept 03, "K2 – Kampfende: Grundlagen" (A1304). True when the fight ends with them. | 1× bestätigt |

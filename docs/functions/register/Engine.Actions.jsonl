@@ -336,14 +336,15 @@
 {"k":"HpPotionItem.CanUse(out IAction, bool)","c":"5f9a5394cfc4","x":"Lets this potion go when the player is alive, his health is at or below the potion threshold and he misses at least what it restores. With no healer alive in the party the lower forecast of his health counts too. The base check then covers setting, stock and recast.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"HpPotionItem.CanUseEmergency(out IAction)","c":"3625a4a61cad","t":"1915692cb151","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HpPotionItem.CanUseThis","c":"ddd789a246c2","s":"2026-12-31T18:00Z"}
-{"k":"HpPotionItem.DescribeBlock()","c":"3abaa2ddbcd9","t":"035d99706f33","w":"reader-02-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"HpPotionItem.DescribeBlock()","c":"9c2fc2057808","t":"035d99706f33","w":"session-1732","s":"2027-01-01T02:16Z","v":[]}
+{"k":"HpPotionItem.FallsBeforeTheNextWeave()","c":"b8f9f810d8e7","t":"c0bd6b6733d0","w":"session-1732","s":"2027-01-01T02:16Z","v":[]}
 {"k":"HpPotionItem.HasHq","c":"6a7cab05c6a0","t":"cb6e5e8633ea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HpPotionItem.HpPotionItem(Item)","c":"80e1e94b9810","x":"Reads share and cap of the healing for both qualities from the item's action, and whether it is one of the special content's regeneration potions.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"HpPotionItem.IsContentRegenerationId(uint)","c":"4a8f726732e2","t":"231c6eeca902","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HpPotionItem.ItemLevel","c":"71f589be8a5e","t":"6adaa9f5ba74","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HpPotionItem.MaxHp","c":"a35952afe682","t":"eeacaba72948","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HpPotionItem.SwitchForAllJobs","c":"6798696e328b","s":"2026-12-31T18:00Z"}
-{"k":"HpPotionItem.ThresholdHealthRatio()","c":"6bb6ef05720a","t":"a365261b7c33","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"HpPotionItem.ThresholdHealthRatio()","c":"061662077c2f","t":"41fb94e012ab","w":"session-1732","s":"2027-01-01T02:16Z","v":[]}
 {"k":"IAction","c":"e2f31ec1b474","t":"7e6642d325de","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"IAction.AdjustedID","c":"235450c59864","t":"5835819402e2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"IAction.Cooldown","c":"20c53fd6ea9c","t":"2eeef8e85211","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}

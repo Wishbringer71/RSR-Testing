@@ -659,7 +659,7 @@
 {"k":"DefenseTrace.NoteRefused(IAction, string)","c":"8409029f5a34","t":"e2e1a774306c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DefenseTrace.NothingChosen(string)","c":"9dee379f0e1e","t":"796557e70895","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DefenseTrace.Open()","c":"ef93ad484c76","t":"c1d6d51c8024","w":"reader-04-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"DefenseTrace.Potion(IAction, bool)","c":"b813b9a262bc","t":"a5ce9eed392b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DefenseTrace.Potion(IAction, bool)","c":"c2d0875786a2","t":"ffdbaecd134a","w":"session-1732","s":"2027-01-01T02:16Z","v":[]}
 {"k":"DefenseTrace.Reopen(string)","c":"79088152a910","t":"e1f1197baaa2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DefenseTrace.Start(string)","c":"5cf7219fb703","t":"d9c9a4b72b49","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DefenseTrace.Stop(string)","c":"9041e12d0861","t":"a68f40ac6c67","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}

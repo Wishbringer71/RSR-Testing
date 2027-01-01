@@ -276,9 +276,9 @@ the low 16 bits only, and a raidwide that hit a tank harder than that could be r
 - **The heal over time against damage over time follows a patch.** The learned strength of an enemy damage over time
   is kept per game version. After a patch that weakens it, the heal over time is no longer laid early against it for
   good.
-- **HP potions by the forecast when no healer lives.** `Use HP potions below this HP` read your HP now; with a fast fall
-  the potion came only at the next weave window, a GCD later. With no healer alive in the party it now also reads your
-  HP at the next weave window, a GCD ahead, as the critical class does; the guard against overhealing stays. The
+- **HP potions ahead of your fall when no healer lives.** `Use HP potions below this HP` read your HP now; with a fast fall
+  the potion came only at the next weave window, too late. With no healer alive in the party a potion now also goes above
+  that line when you would fall before the next weave window; the guard against overhealing stays. The
   Crucible's healing items read the same.
 - **A status that turns worse when it runs out is cleansed ahead of the heals.** A cleansable status
   whose text says what follows when it expires or stays (Freezing turns into a Deep Freeze, Half-asleep
