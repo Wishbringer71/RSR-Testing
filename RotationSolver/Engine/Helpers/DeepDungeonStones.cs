@@ -105,15 +105,15 @@ internal static class DeepDungeonStones
 
 		TraceFloor(dungeon, names, sources);
 
-		// A use is pending until fewer stones of its kind lie there, at most one GCD; a kind the game did not take is not
-		// tried again in this fight (A1544).
+		// A use is pending until fewer stones of its kind lie there, at most one GCD and the lock it set (A1875); a kind the
+		// game did not take is not tried again in this fight (A1544).
 		if (_pending.Value != 0)
 		{
 			if (Copies(dungeon, _pending.Value) < _pending.Copies)
 			{
 				_pending = default;
 			}
-			else if ((DateTime.UtcNow - _pending.At).TotalSeconds < DataCenter.DefaultGCDTotal)
+			else if ((DateTime.UtcNow - _pending.At).TotalSeconds < DataCenter.DefaultGCDTotal || !DeepDungeonPomanders.Free(player))
 			{
 				return;
 			}

@@ -47504,6 +47504,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Prüfgrad:* Code gelesen; Entwurf kompiliert und zurückgenommen.
 - *Dazu, Befund 4 (gering), kein Eingriff:* A1871 nannte bei der Blendung nur eine Richtung. Die größere Liste kann dort allein Schutz wegnehmen: Widersteht ein unverwundbarer Boss im Kampf der Blendung, gilt der Begleiter nicht mehr als Schutz, auch wenn nur blendbare Helfer zuschlagen. Das ist die vorsichtige Seite; ob der Boss in der Phase zuschlägt, sagt die Liste nicht.
 
+### A1875 · Tiefe Gewölbe: Ein angenommener Einsatz konnte bei schnellen Jobs als abgewiesen gelten (01.01.2027)
+
+- *Anlass:* vierte Leserunde, Verdacht 5. Fehler aus A1867: Die Frist von einem GCD war geprüft, ihr Verhältnis zur Sperre nicht.
+- *Defekt:* RSR wartet einen GCD, ob Stein oder Pomander weniger werden. Der Einsatz sperrt die Aktionen aber 2,1 s (BossMod, Werkzeugquelle). Liegt der GCD darunter – Viper unter Swiftscaled, Mönch, hohes Zaubertempo –, lief die Frist vor der Sperre ab. Wann das Spiel den Bestand senkt, ist nicht gemessen.
+- *Wirkung im Kampf:* [Schätzung: nur, falls der Bestand erst mit dem Ende der Sperre sinkt] Allein im Gewölbe in Lebensgefahr gingen zwei rettende Steine hintereinander, der zweite umsonst.
+- *Behoben:* Solange die Aktionssperre oder ein Wirken läuft, gilt der Einsatz als unterwegs. Das kostet nichts: Vorher nähme das Spiel ohnehin keinen weiteren.
+- *Optionen:* (0) lassen; (A) die Frist auf 2,1 s heben – verworfen, feste Zahl; (B) gewählt: die Sperre selbst lesen.
+- *SWOT:* Stärke – die wirkliche Sperre, für Steine und Pomander. Schwäche – ein Abgewiesener wird höchstens um eine Sperre später erkannt. Chance – keine. Bedrohung – sinkt der Bestand erst nach der Sperre, bleibt der Fall offen; die Spurzeile „not taken by the game“ neben verbrauchtem Bestand zeigte es.
+- *Falsifikation:* (1) kein Defekt – unbelegt, aber die Korrektur kostet nichts. (2) Option falsch – `Free` liest die Sperre des Clients, die der nächste Einsatz ebenso abwartet. (3) nichts ändert sich – in jedem Lauf mit einem GCD über 2,1 s, gewollt.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

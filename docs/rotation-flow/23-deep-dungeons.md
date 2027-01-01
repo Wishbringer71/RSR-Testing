@@ -245,6 +245,8 @@ im selben Bild vor). Option
   *Ein abgewiesener Einsatz verbraucht den Anlass nicht (A1867):* Weist das Spiel einen Stein oder Pomander ab, ist der Anlass
   danach so offen wie vor dem Versuch. Liegt noch eine andere Sorte dafür, geht sie; sonst stürbe der Spieler mit
   Poisonfruit abgewiesen und Inferno im Bestand, und nach einem abgewiesenen Unei käme in diesem Kampf kein Onion Knight.
+  Abgewiesen ist ein Einsatz erst nach einem GCD ohne Aktionssperre (A1875): Die Sperre von 2,1 s überdauert den GCD schneller Jobs, und solange sie läuft,
+  kann der Einsatz angenommen sein.
 
 *Im Kampf:* Allein in der Himmelssäule auf Stockwerk 23 fällt der Spieler unter die Schwelle der kritischen Klasse, drei
 Gegner greifen an; RSR setzt Inferno-Magicite, alle Gegner des Stockwerks fallen, und er steht 10 s unverwundbar. In

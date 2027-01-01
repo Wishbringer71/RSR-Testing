@@ -84,8 +84,8 @@ internal static class DeepDungeonPomanders
 		_fought = DataCenter.InCombat;
 		_floor = dungeon->Floor;
 
-		// A use is pending until its count falls or it shows active, at most one GCD; a slot the game did not take is not
-		// tried again in this fight.
+		// A use is pending until its count falls or it shows active, at most one GCD and the lock it set (A1875); a slot the
+		// game did not take is not tried again in this fight.
 		if (_pending.Slot >= 0)
 		{
 			var held = dungeon->Items[_pending.Slot];
@@ -93,7 +93,7 @@ internal static class DeepDungeonPomanders
 			{
 				_pending = (-1, 0, DateTime.MinValue, string.Empty);
 			}
-			else if ((DateTime.UtcNow - _pending.At).TotalSeconds < DataCenter.DefaultGCDTotal)
+			else if ((DateTime.UtcNow - _pending.At).TotalSeconds < DataCenter.DefaultGCDTotal || !Free(player))
 			{
 				return true;
 			}
