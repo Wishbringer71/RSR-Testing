@@ -40,8 +40,6 @@ Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README
 
 ### Im Konzept entschieden, im Code zu bauen · N, R
 Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
-- *Magier:* letztes freies Webfenster statt drei GCDs für Lux Solaris (Beschwörer); Manafication zählt nur ganze Einsätze (Rotmagier); Musen 20 s vor Starry Muse, Holy in White am einzelnen
-  Ziel nur im Laufen, samt Einstellungstext (Piktomant); Feuerphase außerhalb des Kampfs halten, Retrace nach einem GCD (Schwarzmagier). Konzept 01.
 - *Masked Carnivale:* Stimme des Widders mit Ultravibration auch nach dem Feld Petrifikation vorschlagen, wo der Führer schweigt (Stufe 24); prüfen, ob „immun gegen Tod“ Ultravibration
   sperrt, obwohl Kreios und die Mantikore daran fallen (`BlueMageCarnivaleSet.AddChains`). Konzept 22.
 - *Blaumagier, Sicherheit:* Weißer Wind nur vorn, wo er reicht, sonst Engelspeise; Raketenwerfer und Todesstufe 5 lassen die MP für die Wiederbelebung; Bestialischer Zorn nur mit

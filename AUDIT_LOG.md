@@ -46188,6 +46188,15 @@ Anlass: TODO „Im Konzept entschieden, im Code zu bauen“, Zeile „Fernkämpf
 - *Antithesen:* Ohne Repertoire ist Empyreal Arrow weniger wert – er trifft trotzdem mit 260, und ein gehaltener Einsatz ist verloren. Zwei Partnerschaften auf einem Mitglied überschreiben sich – widerlegt durch The Balance, Dancer Basic Guide („Dance Partner does stack“). `ChurinDNC` liest dieselbe Zielwahl; seine eigene Prüfung fragt nur Tod und Schwäche, er gewinnt dieselbe Wahl.
 - *Prüfgrad:* Modell, Spielblatt (Abklingzeiten 110 und 120 s), Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1744 · Magier: Lux Solaris mit Reserve, Manafication, Musen, Holy in White, Feuerphase, Retrace (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Magier“. Gelesen: Konzept 01 (Beschwörer, Rotmagier, Piktomant, Schwarzmagier), die vier Rotationen, `HoldCostsFullUse`, `StatusHelper`, Spielblätter über xivapi (01.01.2027).
+- *Beschwörer:* Die Konzeptregel „letztes freies Webfenster“ war riskanter als die drei GCDs, die sie ersetzen sollte: Ohne Reserve kostet ein Schutz in diesem Fenster die ganze Heilung. Jetzt geht Lux, sobald nur noch ein weiteres freies Fenster folgt (`SMN_Reborn.LuxRunsOut`); GCDs ohne freien Platz (Ruby Rite 2,8 von 3 s, Slipstream 3 von 3,5 s) zählen als verstrichene Zeit. Durchgerechnet: Ifrit zuerst öffnet hinter Crimson Cyclone (20 s, Reserve Crimson Strike bei 22,5 s), Titan bei 25 s, Garuda bei 26,5 s, Ablauf bei 30 s. Die feste 3 (A340) entfällt. Beide Lux-Member liegen jetzt in `SMN_Reborn.LuxSolaris.cs`.
+- *Rotmagier:* Das Warten von Manafication auf Embolden zählt nur Einsätze, deren Kombo vor dem Tod des Ziels noch trägt (ein GCD und die drei Schläge nach ihren Wiederholzeiten, 7,7 s). Swiftcast für Schaden hing schon am Schalter oder an einer unmöglichen Wiederbelebung; nichts zu ändern.
+- *Piktomant:* Die letzte Muse wartet nur, wenn Starry Muse innerhalb ihrer eigenen Dauer (20 s, aus dem Wirktext) zurückkommt, das Porträt weiter innerhalb 30 s (Variante F des Modells). Holy in White geht beim Überlaufschutz nur ab zwei Treffern; die Einstellung nennt das jetzt in sechs Sprachen.
+- *Schwarzmagier:* Außerhalb des Kampfs bleibt die Feuerphase, solange die MP Flare Star ohne Manafont erreichen; im Kampf ändert sich nichts. Retrace geht erst, wenn er einen ganzen GCD still außerhalb stand; Laufen setzt die Zeit zurück.
+- *Antithesen:* Lux früher als nötig heilt eine Kleinigkeit statt eines späteren größeren Schadens – der Vorsprung ist ein GCD, der Verlust ohne Reserve die ganze Heilung. Retrace verschenkt einen GCD im Kreis – rund 75 Potenz gegen den ganzen Rest des Kreises, wenn er zurückgeht. Feuerphase halten lässt ihn ohne Herzen in den Pull – nach der Rechnung in Konzept 01 ist jeder Stand vor Flare Star mehr wert als das volle Eis.
+- *Prüfgrad:* Rechnung, Spielblatt, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

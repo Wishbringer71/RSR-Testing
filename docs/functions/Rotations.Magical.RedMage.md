@@ -47,6 +47,7 @@ Rotation "Reborn", a RedMageRotation. (abgeleitet)
 | EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. Asks in this order, each under conditions of its own: ManaficationPvE, EmboldenPvE, base.EmergencyAbility(). | Auszug |
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |
 | HealSingleGCD(out IAction?) | As CustomRotation.HealSingleGCD: Offers the single-target heal GCD of a rotation, for a rotation to override; the base offers none and returns false. | Auszug |
+| ManaficationComboSeconds | What a Manafication needs of the target's life: the GCD under way, the three strikes and with them the first finisher, by their recasts (concept 01, "Manafication wartet auf Embolden nur, wo das keinen Einsatz kostet"). | beschrieben |
 | MoveBackAbility(IAction, out IAction?) | As CustomRotation.MoveBackAbility: The ability that makes the character move back. Asks in this order, each under conditions of its own: DisplacementPvE, base.MoveBackAbility(). | Auszug |
 | MoveForwardAbility(IAction, out IAction?) | As CustomRotation.MoveForwardAbility: The ability that makes the character move forward. Asks in this order, each under conditions of its own: CorpsacorpsPvE, base.MoveForwardAbility(). | Auszug |
 | RaiseGCD(out IAction?) | As CustomRotation.RaiseGCD: Offers the raise GCD of a rotation, for a rotation to override; the base offers none and returns false. | Auszug |

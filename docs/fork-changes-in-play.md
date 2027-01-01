@@ -1581,7 +1581,8 @@ off.
 - **Summoner: Lux Solaris** goes out only when it does some good inside its radius, the same way on every path: never
   under Scalebound or Shackled Healing with others near, or while a Dark Knight in its radius waits for Living Dead to
   trigger; when as many are hurt as its AoE count asks; when your own missing health or everyone else's takes a full
-  heal; at once for someone in danger; and before Refulgent Lux runs out whenever anyone in the radius is hurt - one
+  heal; at once for someone in danger; and before Refulgent Lux runs out whenever anyone in the radius is hurt, while
+  one more GCD with room to weave is left in reserve (with Ifrit first, behind Crimson Cyclone) - one
   slot later when Ruby's Glimmer ends first, so Searing Flash is not lost. The heal amount is the smallest full heal
   measured since the last zone change.
 - **Summoner: Rekindle** picks by share, not by points, goes on the caster when nobody needs it, and
@@ -1695,7 +1696,7 @@ off.
   kept for enemies too: the Monk's Six-sided Star as the last weaponskill comes before the target dies, and the Scholar
   holds Bio only where the target's measured time is too short.
 - **Red Mage: Manafication waits for Embolden only where that costs no use.** When the boss's measured time to kill
-  says the wait would cost the last Manafication, it goes at once; until then, and while no time to kill is measured, it
+  says the wait would cost the last Manafication whose melee combo still lands, it goes at once; until then, and while no time to kill is measured, it
   waits as before.
 - **Pictomancer: no motif under Starry Muse in the opener.** Below level 92 Starry Muse comes two seconds into the
   fight, inside the opener's first five seconds; the opener's priorities end once Starry Muse is up, as the rest of the
@@ -1843,8 +1844,8 @@ off.
   Fire III before Scathe. Polyglot was otherwise held until it overflowed while Scathe took the GCD for
   800 MP; the Powerdox rotation used nothing.
 - **Retrace on by default.** `Use Retrace when outside Ley Lines` is now on
-  in the Black Mage rotation: once you stand outside your Ley Lines in combat, Retrace brings the
-  circle back under you while it still lasts beyond the next GCD, never right after placing it.
+  in the Black Mage rotation: once you have stood outside your Ley Lines for a whole GCD in combat, Retrace brings the
+  circle back under you while it still lasts beyond the next GCD. A short dodge does not move it.
 - **No ranged attack while closing in.** A Samurai, Dragoon, Ninja, Reaper or Viper running at its target no longer
   throws its ranged attack when the first melee hit is only a moment away: it waits while reaching melee range takes
   less than a GCD times one minus the ranged attack's potency over the combo starter's, by the tooltips; for Samurai,
@@ -2071,9 +2072,9 @@ off.
 - **Black Mage: the fire phase survives a short pause.** When the enemies are out of reach for a moment in a fight,
   you stay in Astral Fire while Flare Star is still ahead (below its level: with at least half your MP) or Manafont is
   ready, instead of dropping your fire phase with Transpose after 2.5 s. With no MP left and Manafont ready, Manafont
-  goes in the pause.
+  goes in the pause. Between two packs out of combat the fire phase stays too while its MP still reach Flare Star.
 - **Pictomancer: portrait and muses wait for Starry Muse.** In the last 30 s before it the portrait (Mog of the Ages,
-  Retribution of the Madeen) and the last charge of the Living Muses wait for it. A waiting portrait goes before the
+  Retribution of the Madeen) waits for it, and in the last 20 s the last charge of the Living Muses. A waiting portrait goes before the
   muse that paints the next one, and Fanged Muse does not go only under Starry Muse.
 - **Red Mage: the mana the melee combo waits for before Embolden** follows from the time until it returns, your GCD
   and the mana a spell gives, instead of fixed steps. With the burst off or Embolden switched off the combo does not
@@ -2145,7 +2146,8 @@ off.
   of asking that member whether it is a boss, about to die or carries your debuff.
 - **Pictomancer spends paint after the burst with a lowered limit.** With "Paint overcap protection limit..." below 5,
   paint that rose above it under Starry Muse goes from the limit upwards, and with Hyperphantasia left the limit
-  waits, as its text says, up to the full 5.
+  waits, as its text says, up to the full 5. Holy in White goes there only where it hits two or more enemies; at a
+  single one it goes while you move, since the spells it replaces deal more.
 - **Alone as Beastmaster or Blue Mage, RSR does not jump to an enemy that finishes its cast anyway.** Its announced
   hit moves it to the front only while it can still fall before the cast ends; otherwise your attacks stay on the
   enemy that matters most.

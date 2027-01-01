@@ -5,7 +5,7 @@
 {"k":"BLM_DefaultPVP.GeneralGCD(out IAction?)","c":"44562e75a643","s":"2026-12-31T20:24Z"}
 {"k":"BLM_Reborn","c":"2b3873b1fe3a","s":"2026-12-31T18:00Z"}
 {"k":"BLM_Reborn.AoeTargetCount","c":"acbd82ccb54e","s":"2026-12-31T18:00Z"}
-{"k":"BLM_Reborn.AttackAbility(IAction, out IAction?)","c":"575a19180071","s":"2026-12-31T20:24Z"}
+{"k":"BLM_Reborn.AttackAbility(IAction, out IAction?)","c":"8a5480fafeae","s":"2027-01-01T03:53Z"}
 {"k":"BLM_Reborn.BurstMedicineWindow","c":"7f3240bdcf42","t":"4310ebd60055","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BLM_Reborn.CanBridgeDoubleFlareStarViaManafont","c":"b6b8c94d5381","x":"True when Manafont is ready and the current MP reach five Astral Soul stacks, so that its refill completes the Flare Star. False at the opener's Despair-before-Manafont point and once Flare Star is earned.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.CanCastMoreFireST","c":"e33b83e2593f","x":"True while the single-target fire phase still has a cast to make with the current MP: a pending Flare Star, Fire IV, Flare, Paradox or Despair, or Fire at low level.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -19,7 +19,7 @@
 {"k":"BLM_Reborn.DisplayRotationStatus()","c":"ce5cf22567c3","x":"Draws the rotation's own state as ImGui text: area target count, MP and gauge stacks, and which Flare Star, Paradox, Manafont and Transpose conditions hold.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.EmergencyAbility(IAction, out IAction?)","c":"81749133501f","s":"2026-12-31T20:24Z"}
 {"k":"BLM_Reborn.FireIvCost","c":"6942ec0463a4","s":"2026-12-31T18:00Z"}
-{"k":"BLM_Reborn.GeneralAbility(IAction, out IAction?)","c":"a11d8148ebcb","s":"2026-12-31T20:24Z"}
+{"k":"BLM_Reborn.GeneralAbility(IAction, out IAction?)","c":"454b24e8428b","s":"2027-01-01T03:53Z"}
 {"k":"BLM_Reborn.GeneralGCD(out IAction?)","c":"2fd4f0276611","s":"2026-12-31T20:24Z"}
 {"k":"BLM_Reborn.GetAoeTargetCount(IBaseAction)","c":"b6b6172e3b20","x":"Returns the most enemies one cast of the area action could hit without pulling new ones; in manual mode counted around the current target only. With area actions limited in the settings it returns 1 or 0 for any hostile in range.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.HasPendingFlareStar","c":"b8ef1b8438ef","s":"2026-12-31T18:00Z"}
@@ -27,7 +27,7 @@
 {"k":"BLM_Reborn.IsAoeMode","c":"46ef2e7839e5","x":"True when enough enemies stand together for the area rotation: 2 or 3, depending on the spells and traits known at the current level.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.IsDowntimeReady","c":"b93f36386961","x":"True during downtime: out of combat once enough seconds have passed since the last action, in combat once no hostile has been there for a while.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.IsThunderAction(IAction)","c":"f467fd742673","x":"True when the action is any spell of the Thunder line, single-target or area, in its adjusted form.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BLM_Reborn.KeepsFirePhase","c":"959f5b486bb7","t":"c9f174cf43a8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BLM_Reborn.KeepsFirePhase","c":"f57a04c02f41","t":"2a57de8b03f0","w":"session-1744","s":"2027-01-01T03:54Z","v":[]}
 {"k":"BLM_Reborn.ManafontInPause(out IAction?)","c":"9b0e8a94b67e","t":"51ae443bf53a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BLM_Reborn.ManafontReady","c":"706097b87359","s":"2026-12-31T18:00Z"}
 {"k":"BLM_Reborn.MaxPolyglotStacks","c":"4cef378e8295","s":"2026-12-31T18:00Z"}
@@ -36,11 +36,13 @@
 {"k":"BLM_Reborn.MpForFireIvs(int, int)","c":"b90658a49a5d","x":"Returns the MP that the given number of Fire IV casts costs in Astral Fire, with one Umbral Heart halving the cost of each cast while they last; 0 for no casts.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.NeedManafont","c":"d7cc237bd339","x":"True when Manafont is ready in Astral Fire and the MP no longer pay for the next fire spell of the current single-target or area rotation. False while a Flare Star is pending, and in the area rotation while Freeze is learned but not Flare.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.NeedsThunderRefreshSoon()","c":"10f83dded2fd","x":"True when any enemy in range that lives long enough lacks the player's Thunder effect or loses it within 3 s. False until Thunder II is learned.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BLM_Reborn.NoteStandOutsideLeyLines()","c":"86b87f93e701","t":"25e4b06ec61c","w":"session-1744","s":"2027-01-01T03:53Z","v":[]}
 {"k":"BLM_Reborn.OnTerritoryChanged()","c":"6718eebe9b49","x":"Resets the no-enemies timer and the stored area target count on a zone change.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.OpenerChoice","c":"91ab5a29204b","s":"2026-12-31T18:00Z"}
 {"k":"BLM_Reborn.PolyglotSparesMovement","c":"691e33da285c","t":"1c4a6f37678d","w":"session-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BLM_Reborn.ReadyToGoIceST","c":"9a2bff3e757a","s":"2026-12-31T18:00Z"}
 {"k":"BLM_Reborn.ReadyToTransposeToFireST","c":"55541567a0fc","x":"True when the ice phase is complete and Firestarter is up, so Transpose can start the fire phase: maximum ice stacks, full MP, three Umbral Hearts if learned and no Paradox left. Single target only.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BLM_Reborn.RetraceDue","c":"6024035dce49","t":"2e9e39b9317d","w":"session-1744","s":"2027-01-01T03:56Z","v":[]}
 {"k":"BLM_Reborn.ShouldCastAfParadox","c":"81282ca4f0fa","x":"True when Paradox in Astral Fire leaves enough MP for what is planned after it: the Fire IV casts to the next Flare Star, the Manafont bridge, Flare or Despair. False without Paradox or with Flare Star already earned.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.ShouldUseAoeThunder","c":"72da802c08a1","x":"True when enough enemies stand together for the area Thunder spell: 3 while Thunder III is the best one known, else 2.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.SpendsLastLeyLines","c":"46ef3b125b31","t":"fcf02c839a43","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
@@ -67,7 +69,7 @@
 {"k":"BLM_Reborn.TryStLv30IceGCD(out IAction?)","c":"4d45d4efe943","x":"Single-target GCD in Umbral Ice before Blizzard III is learned: Thunder when due, Blizzard until MP is full, then Transpose to fire. If Transpose cannot go, Blizzard continues.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BLM_Reborn.TryUsePolyglot(out IAction?, bool)","c":"bc0a054e7431","x":"Spends a Polyglot stack when forced, about to overcap (its timer or Amplifier), in a damage window or in own burst under Ley Lines with no Flare Star waiting, or when the last boss leaves no more GCDs than stacks. The option to keep one stack holds only the burst use. Foul goes from 2 targets if it out-damages Xenoglossy by the tooltips, or where Xenoglossy is not learned.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BLM_Reborn.TryUseThunder(out IAction?, bool, bool)","c":"6aa57f38bf41","x":"Picks the Thunder spell for one target or a pack and decides whether it goes; needs Thunderhead and never follows another Thunder. Normally the action's status check or refresh setting sets the time; as movement filler the old one must end within 6 s, as area filler within 9 s. Refused on a target with at most 9 s to live, unless planned tick timing with a known filler potency judges it.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
-{"k":"BLM_Reborn.UpdateInfo()","c":"0a76c0007e1d","x":"Every frame: counts the enemies one Flare would hit at best and passes that count, and whether the area line is played on them, to the base class for the worth of an area Thunder.","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
+{"k":"BLM_Reborn.UpdateInfo()","c":"b5d812c0b9fd","x":"Every frame: counts the enemies one Flare would hit at best and passes that count, and whether the area line is played on them, to the base class for the worth of an area Thunder; then notes since when you stand still outside your Ley Lines, for Retrace.","w":"session-1744","s":"2027-01-01T03:54Z","v":[]}
 {"k":"BlackMageRotation","c":"b823e9be6f8d","x":"Base of the Black Mage rotations: exposes the job gauge, own statuses and the count of instant casts at hand, and sets the use conditions of the Black Mage actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BlackMageRotation.AreaLineMean()","c":"7928367230cc","t":"8caa34c47723","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
 {"k":"BlackMageRotation.AreaThunderFiller()","c":"fb3b90063cb0","t":"d1ef4077ae20","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}

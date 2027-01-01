@@ -546,16 +546,6 @@
    "reason": "Upstream's radius for Shackled Healing, moved unchanged from CustomRotation_GCD so every heal path obeys one test; the status text says only 'those nearby', no sheet states the radius (A340)."
   },
   {
-   "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
-   "code": "if (StatusHelper.PlayerWillStatusEndGCD(3, 0, true, StatusID.RefulgentLux))",
-   "values": [
-    "3"
-   ],
-   "status": "exception",
-   "loop": "A340",
-   "reason": "Upstream's lead for Lux Solaris before Refulgent Lux runs out; the fork reordered the block around it. Upstream's rule, derived nowhere else (A340)."
-  },
-  {
    "file": "RotationSolver/Engine/Helpers/ObjectHelper.HealTarget.cs",
    "code": "&& battleChara.GetForecastEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f;",
    "values": [

@@ -122,8 +122,8 @@ public sealed partial class RDM_Reborn : RedMageRotation
 
 		// Waiting for Embolden must not cost Manafication a use before the target dies - The Balance: "Align with Embolden
 		// only if you're sure you won't lose a use" (concept 01, "Manafication wartet auf Embolden nur, wo das
-		// keinen Einsatz kostet", A464).
-		if (!HasEmbolden && !IsInMeleeCombo && HoldCostsUse(ManaficationPvE, EmboldenPvE.Cooldown.RecastTimeRemainOneCharge)
+		// keinen Einsatz kostet", A464). Only a use whose melee combo still lands before that counts.
+		if (!HasEmbolden && !IsInMeleeCombo && HoldCostsFullUse(ManaficationPvE, EmboldenPvE.Cooldown.RecastTimeRemainOneCharge, ManaficationComboSeconds)
 			&& InCombat && HasHostilesInMaxRange && ManaficationPvE.CanUse(out act))
 		{
 			return true;

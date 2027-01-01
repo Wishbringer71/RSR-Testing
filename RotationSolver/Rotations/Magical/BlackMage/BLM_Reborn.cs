@@ -86,6 +86,7 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 		base.UpdateInfo();
 		_cachedAoeTargetCount = GetAoeTargetCount(FlarePvE);
 		ThunderPack = (_cachedAoeTargetCount, IsAoeMode);
+		NoteStandOutsideLeyLines();
 	}
 
 	public override void OnTerritoryChanged()
@@ -664,7 +665,7 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 			}
 		}
 
-		if (UseRetrace && InCombat && !IsLastAction(ActionID.LeyLinesPvE) && RetracePvE.CanUse(out act))
+		if (UseRetrace && InCombat && RetraceDue && RetracePvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -696,7 +697,7 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 			}
 		}
 
-		if (UseRetrace && InCombat && HasHostilesInMaxRange && !IsLastAction(ActionID.LeyLinesPvE) && RetracePvE.CanUse(out act))
+		if (UseRetrace && InCombat && HasHostilesInMaxRange && RetraceDue && RetracePvE.CanUse(out act))
 		{
 			return true;
 		}

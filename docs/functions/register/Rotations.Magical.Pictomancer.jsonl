@@ -110,10 +110,10 @@
 {"k":"PCT_DefaultPvP.DefenseSingleAbility(IAction, out IAction?)","c":"6a6889ad0224","s":"2026-12-31T20:24Z"}
 {"k":"PCT_DefaultPvP.GeneralGCD(out IAction?)","c":"ac993a6bd607","s":"2026-12-31T20:24Z"}
 {"k":"PCT_Reborn","c":"404c17a600b7","s":"2026-12-31T18:00Z"}
-{"k":"PCT_Reborn.AttackAbility(IAction, out IAction?)","c":"493daa580353","s":"2026-12-31T20:24Z"}
+{"k":"PCT_Reborn.AttackAbility(IAction, out IAction?)","c":"fea6d22a422b","s":"2027-01-01T03:53Z"}
 {"k":"PCT_Reborn.BurstMedicineWindow","c":"8534cc35eafe","s":"2026-12-31T18:00Z"}
 {"k":"PCT_Reborn.CountDownAction(float)","c":"f79aac5a565f","t":"6de7a6ef02d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"PCT_Reborn.CreaturesWaitForStarry","c":"5ee0040a1796","t":"614020c0fa39","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"PCT_Reborn.CreaturesWaitForStarry","c":"5ee0040a1796","t":"dc78f352d6ed","w":"session-1744","s":"2027-01-01T03:53Z","v":[]}
 {"k":"PCT_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"63d2543f004f","s":"2026-12-31T20:24Z"}
 {"k":"PCT_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"ec95e66ea155","s":"2026-12-31T20:24Z"}
 {"k":"PCT_Reborn.DrawMotifWithSwiftcast(out IAction?)","c":"c0f34d0ef1db","x":"Under Swiftcast with a canvas empty it paints the one motif chosen in the settings, skipping the cast check for it, so it also goes while moving. Any other missing motif is not painted here.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
@@ -123,9 +123,10 @@
 {"k":"PCT_Reborn.GeneralGCD(out IAction?)","c":"38ad96cefc5f","s":"2026-12-31T20:24Z"}
 {"k":"PCT_Reborn.InBurstStatus","c":"86bff6d56c05","s":"2026-12-31T18:00Z"}
 {"k":"PCT_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"871023fac5c7","s":"2026-12-31T20:24Z"}
+{"k":"PCT_Reborn.MuseReachesStarry","c":"ed180b45e80d","t":"f68f9957840f","w":"session-1744","s":"2027-01-01T03:53Z","v":[]}
 {"k":"PCT_Reborn.PaintWhileMoving(out IAction?)","c":"4c3f5aab7b7e","x":"Picks an instant GCD while moving without Swiftcast: the hammer combo, then, by option, Comet in Black before Holy in White.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"PCT_Reborn.RefreshMotifsAsFallback(out IAction?)","c":"d7ed58da213b","x":"Paints any missing motif, creature first, then Hammer, then Starry Sky, once no other GCD could be used. It keeps no time for the muses and does not check for Starry Muse.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
-{"k":"PCT_Reborn.SpendPaint(out IAction?)","c":"502854ff16e3","x":"Spends paint that would overflow, then falls to the colour spells. From the limit on (five under Hyperphantasia) and outside Starry Muse Comet in Black goes, Holy in White too unless only Comet is allowed; Comet also goes when the last boss dies before the next Scenic Muse. Then area before single target, each subtractive before additive.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"PCT_Reborn.SpendPaint(out IAction?)","c":"7e935543a782","x":"Spends paint that would overflow, then falls to the colour spells. From the limit on (five under Hyperphantasia) and outside Starry Muse Comet in Black goes, and Holy in White where it hits two or more enemies, unless only Comet is allowed; Comet also goes when the last boss dies before the next Scenic Muse. Then area before single target, each subtractive before additive.","w":"session-1744","s":"2027-01-01T03:54Z","v":[]}
 {"k":"PCT_Reborn.UseOpenerAndPriority(out IAction?)","c":"a4c21f7c48a7","x":"Picks what goes before motifs and colour spells. In the first 5 s without Starry Muse: Holy in White, then creature motifs. Then Rainbow Drip under Rainbow Bright, Comet in Black under Starry Muse even where a cast would be held, Star Prism, and the hammer combo from its last step backwards.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"PictomancerRotation","c":"9bd63b86f140","x":"Base of the Pictomancer rotations: exposes paint, palette, canvas and creature flags, own statuses and button replacements, and sets the use conditions of the Pictomancer actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PictomancerRotation.AeroIiInGreenPvEReady","c":"a806f4a36bf6","s":"2026-12-31T18:00Z"}

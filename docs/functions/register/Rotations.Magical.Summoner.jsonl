@@ -96,7 +96,8 @@
 {"k":"SMN_Reborn.HealSingleGCD(out IAction?)","c":"bbb6aeeb6e4a","s":"2026-12-31T20:24Z"}
 {"k":"SMN_Reborn.IfritTime(out IAction?)","c":"5663fef61821","x":"Gives the Ifrit summon of the level: Summon Ifrit II, below it Summon Ifrit, below that or without its quest Summon Ruby.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[["session-1703","2026-12-31T20:25Z"]]}
 {"k":"SMN_Reborn.InBurstDemi","c":"f325d59bc83c","t":"86b92c6cc187","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"SMN_Reborn.LuxSolarisDecision(bool, out string)","c":"c2c34ec3b4f7","t":"16046c87bf7c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SMN_Reborn.LuxRunsOut","c":"14dac5f6e348","t":"a1b962e83ccc","w":"session-1744","s":"2027-01-01T03:53Z","v":[]}
+{"k":"SMN_Reborn.LuxSolarisDecision(bool, out string)","c":"ce608433e7f5","t":"16046c87bf7c","w":"session-1744","s":"2027-01-01T03:54Z","v":[]}
 {"k":"SMN_Reborn.Missing(IBattleChara)","c":"47953046b443","s":"2026-12-31T18:00Z"}
 {"k":"SMN_Reborn.MoveForwardGCD(out IAction?)","c":"ab929f98509e","s":"2026-12-31T20:24Z"}
 {"k":"SMN_Reborn.MovingPastGrace","c":"79013a3d4799","t":"0526160ff296","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
@@ -122,7 +123,7 @@
 {"k":"SMN_Reborn.SwiftcastReadyForMovement","c":"a7d36b3cb5b9","x":"True when Swiftcast may go for movement: the setting is on, the player has been moving in combat for more than about 1.5 s, and Swiftcast is learned, enabled, ready and not already active.","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
 {"k":"SMN_Reborn.TitanTime(out IAction?)","c":"2b530089293a","x":"Gives the Titan summon of the level: Summon Titan II, below it Summon Titan, below that or without its quest Summon Topaz.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"SMN_Reborn.TraceSearingLight()","c":"29f2c66044b1","t":"042b9aed3bc8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"SMN_Reborn.TryLuxSolaris(bool, out IAction?)","c":"83280a6037e7","x":"Gives Lux Solaris on the caster when LuxSolarisDecision says it should go; manual marks a player's heal command. Keeps the reason for the decision and the time of the last choice for the status display. False when the decision holds it or the action itself cannot be used.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[["session-1703","2026-12-31T20:25Z"]]}
+{"k":"SMN_Reborn.TryLuxSolaris(bool, out IAction?)","c":"83280a6037e7","t":"1c3516a24905","w":"session-1744","s":"2027-01-01T03:56Z","v":[]}
 {"k":"SMN_Reborn.TryRekindle(out IAction?)","c":"d4cbf6531be4","t":"b01ce4dec17e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.UpdateInfo()","c":"f3438893811a","t":"fc0135d62406","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SMN_Reborn.UseFillers(out IAction?)","c":"58edd865713c","x":"Gives the filler GCD: Ruin IV once no primal or demi is left out and no attunement remains, then the area spells, then the single-target ones, each with the demi versions first and the plain Ruin or Outburst of the level last.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}

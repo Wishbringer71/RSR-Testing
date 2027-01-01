@@ -1753,8 +1753,8 @@ Refulgent Lux.
      („Searing Flash vor dem Ende von Ruby's Glimmer“); ihm sonst vorzugehen
      hielte Lux für eine Aktion, die nicht kommt (A155). Die Gewichtung lautet damit, ohne neue Zahl: Die Kleinheilung
      am Verfall geht vor jede Schadens-Fähigkeit, deren Wert durch einen Platz Aufschub nicht verfällt, und hinter jede,
-     deren ermöglichender Status bis zum nächsten Fenster endet. In drei GCDs liegen rund sechs Plätze; dass Lux dabei
-     leer ausgeht, ist die Ausnahme (Schluss aus der Platzzahl, nicht gemessen).
+     deren ermöglichender Status bis zum nächsten Fenster endet. Nach dem Fenster, in dem Lux weicht, bleibt
+     eines in Reserve (*Verfallsfenster*).
 
 **Eine Entscheidung für alle Wege.** Heilflagge (`HealAreaAbility`), `AttackAbility` und `GeneralAbility` fragen
 dieselbe Entscheidung (`LuxSolarisDecision`); folgte jeder Weg einer eigenen Bedingung, entschieden sie gegeneinander
@@ -1787,12 +1787,15 @@ aus Punkt 1 und die AoE-Anzahl aus Punkt 2.
 zündet bei einem Mitglied, übergeht den Living-Dead-Träger); die Vorhersage des Treffers (A149: für eine reaktive
 Heilung unnötig); der geglättete Mittelwert der Heilmenge (ein kritischer Treffer verschob ihn).
 
-**Verfallsfenster:** das letzte Einschiebefenster vor dem Ende von Refulgent Lux, in dem Lux nach den Schadensfähigkeiten, die vorgehen, noch einen Platz findet. Wie viele Plätze
-ein GCD lässt, folgt aus seiner Wirk- und Wiederholzeit (Job-Guide, 31.12.2026): keiner hinter Ruby Rite (2,8 von 3 s) und hinter Slipstream (3 von 3,5 s), einer hinter Emerald Rite (sofort,
-1,5 s), zwei hinter Topaz Rite, Crimson Cyclone und Crimson Strike. Mountain Buster nimmt hinter jedem Topaz Rite einen davon, Searing Flash einmal einen. *Eine feste Zahl von drei GCDs*
-(Upstreams Vorlauf, A340) reicht in der Titan- und Garuda-Phase und versagt mit Ifrit zuerst: Die Demi endet nach 17,5 s, Zyklon und Schlag folgen bis 22,5 s, die beiden Ruby Rites bei 25 und
-28 s; in den letzten drei GCDs liegt nur das Fenster hinter Crimson Strike, und wer es verpasst, verliert Lux oder verschiebt einen Ritus. Folgt auf den laufenden GCD bis zum Ende des Status
-keiner mehr mit einem freien Platz, ist dieses Fenster das letzte.
+**Verfallsfenster:** die letzten beiden freien Einschiebefenster vor dem Ende von Refulgent Lux – eines, in dem Lux geht, und eines in Reserve, falls der Platz schon vergeben ist. Wie viele
+Plätze ein GCD lässt, folgt aus seiner Wirk- und Wiederholzeit (Spielblätter über xivapi, 01.01.2027): keiner hinter Ruby Rite (2,8 von 3 s) und hinter Slipstream (3 von 3,5 s), einer hinter
+Emerald Rite (sofort, 1,5 s), zwei hinter Topaz Rite, Crimson Cyclone und Crimson Strike. Mountain Buster nimmt hinter jedem Topaz Rite einen davon, Searing Flash einmal einen.
+*Rechnung:* Die Regel zählt vom nächsten GCD an die Zeit der kommenden Zauber ohne freien Platz (die Ruby Rites der laufenden Gunst, ein ausstehendes Slipstream) und dazu einen GCD samt
+Einschub; endet Refulgent Lux davor, folgt höchstens noch ein freies Fenster (`SMN_Reborn.LuxRunsOut`). *Im Kampf:* Mit Ifrit zuerst endet die Demi nach 17,5 s, Crimson Cyclone und
+Crimson Strike fallen bei 20 und 22,5 s, die Ruby Rites bei 25 und 28 s. Lux geht hinter Crimson Cyclone, in Reserve bleibt Crimson Strike. Mit Titan oder Garuda zuerst öffnet das Fenster
+erst bei 25 bis 27 s. *Verworfen:* eine feste Zahl von drei GCDs (Upstreams Vorlauf, A340): Sie heilt in der Titan- und Garuda-Phase bis zu 2,5 s früher als nötig, also eher eine
+Kleinigkeit, und lässt mit Ifrit zuerst nur das Fenster hinter Crimson Strike; wer es verpasst, verliert Lux oder verschiebt einen Ritus. Nur das allerletzte Fenster: ohne Reserve kostet
+ein Schutz, der dort fällt, die ganze Heilung, und der Gewinn wäre ein GCD mehr Zeit, in dem jemand verletzt werden kann.
 
 #### Searing Flash vor dem Ende von Ruby's Glimmer
 
@@ -2178,7 +2181,7 @@ Muse auf jeder Stufe in diese 5 s legt; im Fork gab es den Block nur in dieser e
 - *Optionen:* (0) Nullvariante: Text und Verhalten widersprechen sich, der Überlauf bleibt. (a) Unter Hyperphantasia nichts
   freigeben: verworfen, bei voller Farbe verfällt bis zum Ende der 30 s eine. (b) Text kürzen: verworfen, der Text
   bindet. (c) Gewählt: Die Grenze gilt dort nicht, die volle Farbe schon. (d) Holy in White am einzelnen Ziel bei voller Farbe: zwei Farben je 28 s zu Holy sind rund 0,9 %
-  weniger Schaden; der Text der Einstellung nennt künftig die zwei Gegner.
+  weniger Schaden; der Text der Einstellung nennt die zwei Gegner.
 - *Falsifikation:* *Kein Defekt, ab Werk ist die Grenze fünf:* Dort ändert sich nichts, die Einstellung bietet aber eins
   bis vier an. *Option falsch, gesenkte Grenze wirkt mit „ab“ zu oft:* Jeder Einsatz senkt die Farbe um eine, bei der
   Grenze endet es. *Nichts ändert sich:* ab Werk richtig; mit gesenkter Grenze nach jedem Burst.
@@ -2303,7 +2306,7 @@ Werk aus) bleibt der letzte Stapel dem Laufen: Im Stehen gibt ihn nur der Überl
 Transpose (A1700).
 
 *Retrace:* Bleibt er dem Kreis fern, ist ohne Retrace die Ladung vertan. Retrace setzt
-ihn unter ihn, wenn er einen ganzen GCD außerhalb steht, ohne die Dauer (20 s) zurückzusetzen; seine Abklingzeit (40 s) lässt in dieser Dauer kein zweites Versetzen zu und dient nichts anderem.
+ihn unter ihn, wenn er einen ganzen GCD außerhalb steht (`BLM_Reborn.RetraceDue`; Laufen zählt nicht mit), ohne die Dauer (20 s) zurückzusetzen; seine Abklingzeit (40 s) lässt in dieser Dauer kein zweites Versetzen zu und dient nichts anderem.
 *Warum nicht sofort:* Beim kurzen Ausweichen geht er zurück und steht wieder im Kreis; läge der Kreis dann am Ausweichplatz, wäre er erst durch Retrace verloren. The Balance trennt
 ebenso: für kurze Wege zurückgehen oder Between the Lines, Retrace „for a longer duration“. *Preis:* ein GCD ohne die 15 % Tempo, rund 75 Potenz, wo er wirklich fortbleibt; geht er nach
 mehr als einem GCD doch zurück, steht er außerhalb. Das sieht RSR nicht voraus.

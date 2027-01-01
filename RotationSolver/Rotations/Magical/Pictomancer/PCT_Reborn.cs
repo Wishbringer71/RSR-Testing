@@ -16,7 +16,9 @@ public sealed partial class PCT_Reborn : PictomancerRotation
 	public bool UseCapCometOnly { get; set; } = false;
 
 	[Range(1, 5, ConfigUnitType.None, 1)]
-	[RotationConfig(CombatType.PvE, Name = "Paint overcap protection limit. How many paint you need to be at for it to use Holy out of burst (Setting is ignored when you have Hyperphantasia)")]
+	[RotationConfig(CombatType.PvE, Name = "Paint overcap protection limit. How many paint you need to be at for it to use Holy out of burst (Setting is ignored when you have Hyperphantasia)",
+		Tooltip = "In a fight: from this much paint on Comet in Black goes, and Holy in White where it hits two or more enemies.\n"
+			+ "At a single enemy Holy in White deals less than the spells it replaces, so it goes there only while you move.")]
 	public int HolyCometMax { get; set; } = 5;
 
 	[RotationConfig(CombatType.PvE, Name = "Use swiftcast on Rainbow Drip (Priority over below settings)")]
@@ -183,7 +185,7 @@ public sealed partial class PCT_Reborn : PictomancerRotation
 		// muse waits until its charges stand full.
 		var paints = WingedMusePvE.CanUse(out _, usedUp: true) || FangedMusePvE.CanUse(out _, usedUp: true);
 		var waits = CreaturesWaitForStarry;
-		var museWaits = waits && LivingMusePvE.Cooldown.CurrentCharges <= 1
+		var museWaits = waits && MuseReachesStarry && LivingMusePvE.Cooldown.CurrentCharges <= 1
 			&& !HoldCapsCharges(LivingMusePvE, ScenicMusePvE.Cooldown.RecastTimeRemainOneCharge);
 		if (!waits || (!museWaits && paints))
 		{
@@ -502,7 +504,9 @@ public sealed partial class PCT_Reborn : PictomancerRotation
 				return true;
 			}
 
-			if (HolyInWhitePvE.CanUse(out act) && !UseCapCometOnly)
+			// At a single enemy the hue spells deal more than Holy in White even at full paint (concept 01, "Farbe vor dem
+			// Überlaufen ausgeben").
+			if (!UseCapCometOnly && HolyInWhitePvE.CanUse(out act) && HolyInWhitePvE.Target.AffectedTargets is { Length: > 1 })
 			{
 				return true;
 			}

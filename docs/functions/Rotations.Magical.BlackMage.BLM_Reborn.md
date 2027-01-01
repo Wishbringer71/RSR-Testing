@@ -10,7 +10,7 @@ Ein Typ aus Rotations.Magical.BlackMage.
 
 Rotation "Reborn", a BlackMageRotation. (abgeleitet)
 
-[BLM_Reborn.Pause.cs](../../RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.Pause.cs) · [BLM_Reborn.Universal.cs](../../RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.Universal.cs) · [BLM_Reborn.cs](../../RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.cs)
+[BLM_Reborn.Pause.cs](../../RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.Pause.cs) · [BLM_Reborn.Retrace.cs](../../RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.Retrace.cs) · [BLM_Reborn.Universal.cs](../../RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.Universal.cs) · [BLM_Reborn.cs](../../RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -37,7 +37,7 @@ Rotation "Reborn", a BlackMageRotation. (abgeleitet)
 | IsAoeMode | True when enough enemies stand together for the area rotation: 2 or 3, depending on the spells and traits known at the current level. | beschrieben |
 | IsDowntimeReady | True during downtime: out of combat once enough seconds have passed since the last action, in combat once no hostile has been there for a while. | beschrieben |
 | IsThunderAction(IAction) | True when the action is any spell of the Thunder line, single-target or area, in its adjusted form. | beschrieben |
-| KeepsFirePhase | Whether the fire phase under way is worth more after a pause in combat than the best preparation in Umbral Ice (concept 01, "BLM", A1464). | 1× bestätigt |
+| KeepsFirePhase | Whether the fire phase under way is worth more after a pause than the best preparation in Umbral Ice (concept 01, "BLM", A1464). | beschrieben |
 | ManafontInPause(out IAction?) | Manafont in a pause in combat, once the fire phase has no MP left: full MP, three hearts and Paradox before the enemy is back, and no GCD spent on ice (concept 01, "BLM", A1464). | 1× bestätigt |
 | ManafontReady | = WaitsFor(ManafontPvE) | abgeleitet |
 | MaxPolyglotStacks | = EnhancedPolyglotIiTrait.EnoughLevel ? 3 : EnhancedPolyglotTrait.EnoughLevel ? 2 : 1 | abgeleitet |
@@ -46,10 +46,12 @@ Rotation "Reborn", a BlackMageRotation. (abgeleitet)
 | MpForFireIvs(int, int) | Returns the MP that the given number of Fire IV casts costs in Astral Fire, with one Umbral Heart halving the cost of each cast while they last; 0 for no casts. | beschrieben |
 | NeedManafont | True when Manafont is ready in Astral Fire and the MP no longer pay for the next fire spell of the current single-target or area rotation. False while a Flare Star is pending, and in the area rotation while Freeze is learned but not Flare. | beschrieben |
 | NeedsThunderRefreshSoon() | True when any enemy in range that lives long enough lacks the player's Thunder effect or loses it within 3 s. False until Thunder II is learned. | beschrieben |
+| NoteStandOutsideLeyLines() | Keeps since when you stand still outside your running Ley Lines; moving or entering the circle starts it anew. | beschrieben |
 | OnTerritoryChanged() | Resets the no-enemies timer and the stored area target count on a zone change. | beschrieben |
 | PolyglotSparesMovement | Whether spending a Polyglot stack leaves the one "Keep one Polyglot stack for movement" keeps; always with the option off. | beschrieben |
 | ReadyToGoIceST | = !IsAoeMode && InAstralFire && !NeedManafont && !CanCastMoreFireST | abgeleitet |
 | ReadyToTransposeToFireST | True when the ice phase is complete and Firestarter is up, so Transpose can start the fire phase: maximum ice stacks, full MP, three Umbral Hearts if learned and no Paradox left. Single target only. | beschrieben |
+| RetraceDue | Retrace is due once you stand a whole GCD outside your Ley Lines: after a short dodge you walk back into the circle, and one moved to the place you dodged to would be lost by that (concept 01, "Laufen, Retrace und Ley Lines im Kampf"). | beschrieben |
 | ShouldCastAfParadox | True when Paradox in Astral Fire leaves enough MP for what is planned after it: the Fire IV casts to the next Flare Star, the Manafont bridge, Flare or Despair. False without Paradox or with Flare Star already earned. | beschrieben |
 | ShouldUseAoeThunder | True when enough enemies stand together for the area Thunder spell: 3 while Thunder III is the best one known, else 2. | beschrieben |
 | SpendsLastLeyLines | True while Ley Lines may spend its last charge: the option to use both charges is on, another member's raid buff runs (one is enough, all at once overlap too rarely) or nobody in the party brings one, or the first 15 s of the fight run. | beschrieben |
@@ -76,4 +78,4 @@ Rotation "Reborn", a BlackMageRotation. (abgeleitet)
 | TryStLv30IceGCD(out IAction?) | Single-target GCD in Umbral Ice before Blizzard III is learned: Thunder when due, Blizzard until MP is full, then Transpose to fire. If Transpose cannot go, Blizzard continues. | beschrieben |
 | TryUsePolyglot(out IAction?, bool) | Spends a Polyglot stack when forced, about to overcap (its timer or Amplifier), in a damage window or in own burst under Ley Lines with no Flare Star waiting, or when the last boss leaves no more GCDs than stacks. | beschrieben |
 | TryUseThunder(out IAction?, bool, bool) | Picks the Thunder spell for one target or a pack and decides whether it goes; needs Thunderhead and never follows another Thunder. | beschrieben |
-| UpdateInfo() | Every frame: counts the enemies one Flare would hit at best and passes that count, and whether the area line is played on them, to the base class for the worth of an area Thunder. | beschrieben |
+| UpdateInfo() | Every frame: counts the enemies one Flare would hit at best and passes that count, and whether the area line is played on them, to the base class for the worth of an area Thunder; then notes since when you stand still outside your Ley … | beschrieben |

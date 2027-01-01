@@ -463,14 +463,6 @@
   },
   {
    "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
-   "member": "private bool TryLuxSolaris(bool manual, out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
-   "member": "private bool LuxSolarisDecision(bool manual, out string why)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
    "member": "private bool UsePrimalFollowUps(out IAction? act)"
   },
   {

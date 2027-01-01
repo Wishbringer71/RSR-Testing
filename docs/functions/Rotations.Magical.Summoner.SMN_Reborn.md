@@ -10,7 +10,7 @@ Ein Typ aus Rotations.Magical.Summoner.
 
 Defines the Reborn PvE rotation of the Summoner: its options, countdown, abilities and GCDs, with the rules for Searing Light, the big summons, Lux Solaris and movement. (beschrieben)
 
-[SMN_Reborn.Aetherflow.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.Aetherflow.cs) · [SMN_Reborn.AreaDamage.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.AreaDamage.cs) · [SMN_Reborn.DemiFollows.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.DemiFollows.cs) · [SMN_Reborn.SearingLight.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.SearingLight.cs) · [SMN_Reborn.Universal.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.Universal.cs) · [SMN_Reborn.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs)
+[SMN_Reborn.Aetherflow.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.Aetherflow.cs) · [SMN_Reborn.AreaDamage.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.AreaDamage.cs) · [SMN_Reborn.DemiFollows.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.DemiFollows.cs) · [SMN_Reborn.LuxSolaris.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.LuxSolaris.cs) · [SMN_Reborn.SearingLight.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.SearingLight.cs) · [SMN_Reborn.Universal.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.Universal.cs) · [SMN_Reborn.cs](../../RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -42,7 +42,8 @@ Defines the Reborn PvE rotation of the Summoner: its options, countdown, abiliti
 | HealSingleGCD(out IAction?) | As CustomRotation.HealSingleGCD: Offers the single-target heal GCD of a rotation, for a rotation to override; the base offers none and returns false. Asks in this order, each under conditions of its own: PhysickPvE, base.HealSingleGCD(). | Auszug |
 | IfritTime(out IAction?) | Gives the Ifrit summon of the level: Summon Ifrit II, below it Summon Ifrit, below that or without its quest Summon Ruby. | 1× bestätigt |
 | InBurstDemi | The summon that carries the burst stands: Solar Bahamut, below its level Demi-Bahamut, below that Dreadwyrm Trance - Astral Flow is Deathflare in both, which is what InBahamut reads. | **verlässlich** |
-| LuxSolarisDecision(bool, out string) | Whether Lux Solaris should go out now - concept 01, "Wann Lux Solaris zündet", asked in its order: prohibitions, the radius, the heal landing in full, a member in danger, and the expiry of Refulgent Lux. | 1× bestätigt |
+| LuxRunsOut | Whether at most one GCD with room for an ability still follows before Refulgent Lux ends: Lux Solaris then takes this window and keeps the next one in reserve (concept 01, "Wann Lux Solaris zündet", expiry window). | beschrieben |
+| LuxSolarisDecision(bool, out string) | Whether Lux Solaris should go out now - concept 01, "Wann Lux Solaris zündet", asked in its order: prohibitions, the radius, the heal landing in full, a member in danger, and the expiry of Refulgent Lux. | beschrieben |
 | Missing(IBattleChara) | = member.MaxHp \> member.CurrentHp ? member.MaxHp - member.CurrentHp : 0 | abgeleitet |
 | MoveForwardGCD(out IAction?) | As CustomRotation.MoveForwardGCD: Attempts to use the Move Forward GCD action. Asks in this order, each under conditions of its own: CrimsonCyclonePvE, base.MoveForwardGCD(). | Auszug |
 | MovingPastGrace | Ignore stutter-steps / slidecast adjustments. | 1× bestätigt |
@@ -66,7 +67,7 @@ Defines the Reborn PvE rotation of the Summoner: its options, countdown, abiliti
 | SwiftcastReadyForMovement | True when Swiftcast may go for movement: the setting is on, the player has been moving in combat for more than about 1.5 s, and Swiftcast is learned, enabled, ready and not already active. | beschrieben |
 | TitanTime(out IAction?) | Gives the Titan summon of the level: Summon Titan II, below it Summon Titan, below that or without its quest Summon Topaz. | beschrieben |
 | TraceSearingLight() | Writes for each own Searing Light the phase it went in, where it lies against the last big summon and how long it had been ready. A GCD late, when the actions the server confirmed are on record. | 1× bestätigt |
-| TryLuxSolaris(bool, out IAction?) | Gives Lux Solaris on the caster when LuxSolarisDecision says it should go; manual marks a player's heal command. | 1× bestätigt |
+| TryLuxSolaris(bool, out IAction?) | Gives Lux Solaris on the caster when LuxSolarisDecision says it should go, and keeps its reason and the time of the last choice for the status display. False when the decision holds it or the action itself cannot be used. | beschrieben |
 | TryRekindle(out IAction?) | Lowest percentage first, and the caster himself when there is nobody else. | 1× bestätigt |
 | UpdateInfo() | Runs the base's update and then writes the player's own uses of Searing Light to the trace. | beschrieben |
 | UseFillers(out IAction?) | Gives the filler GCD: Ruin IV once no primal or demi is left out and no attunement remains, then the area spells, then the single-target ones, each with the demi versions first and the plain Ruin or Outburst of the level last. | beschrieben |
