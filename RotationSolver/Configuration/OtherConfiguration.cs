@@ -1002,8 +1002,8 @@ internal sealed partial class OtherConfiguration
 		new OrderList(nameof(AdloquiumTankPriority), JobPriorityLists.AdloquiumTankPriority, () => AdloquiumTankPriority, v => AdloquiumTankPriority = v),
 		new MapList<string>(nameof(NoHostileNames), TerritoryLists.NoHostileNames, () => NoHostileNames, v => NoHostileNames = v),
 		new MapList<string>(nameof(NoProvokeNames), TerritoryLists.NoProvokeNames, () => NoProvokeNames, v => NoProvokeNames = v),
-		// Upstream's list, the casts cactbot announces and those BossModReborn's modules name (concept 13, "Die mitgelieferten Listen", A620, A1682).
-		new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea, .. BossModCasts.HostileCastingArea], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),
+		// Upstream's list, the casts cactbot announces, those BossModReborn's modules name and what all three miss (concept 13, "Die mitgelieferten Listen", A620, A1682).
+		new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea, .. BossModCasts.HostileCastingArea, .. EncounterGuard.UnlistedAreaCasts], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),
 		// The game thread is the only writer of this table, and the copy is taken there.
 		new LearnedFile<float>(nameof(HostileCastingAreaPotential),
 			() => new Dictionary<uint, float>(HostileCastingAreaPotential), v => HostileCastingAreaPotential = v,

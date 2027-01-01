@@ -233,6 +233,9 @@ erreichen neue Einträge auch bestehende Konfigurationen.
   Werkzeugquelle, BSD-3-Clause; übernommen sind Aktions-Ids, kein Code. Stand 5fba58d03 (28.12.2026): 1.318 Raidwides, davon 594 in keiner der beiden anderen Listen,
   und 503 Tankbuster, davon 208. In Kreszentia (Süd und Nord) fehlten 25 von 39 Raidwides der Critical Encounters, 4 von 9 der FATEs und alle 7 des Magieturms, im
   Crucible alle 31.
+- *Was alle drei auslassen:* ein Kreis, den BossModReborns Modul als ausweichbar anlegt, der aber die Arena deckt. Bekannt ist einer, der Tödliche
+  Hieb der Schwertritter in Orbonne; RSR führt ihn selbst (`EncounterGuard.UnlistedAreaCasts`, Konzept 03 „Kloster von Orbonne, Agrias: Himmlischer
+  Schild und Himmlisches Schwert“).
 - *Was draußen bleibt:* ein Treffer auf ein Ziel, den der Hinweis des Moduls anders nennt als Tankbuster (Schaden auf den Heiler, auf ein zufälliges Ziel); ein Raidwide,
   der alle auf 1 LP setzt, weil keine Minderung daran etwas ändert; eine Id, die zwei Quellen verschieden einordnen (fünf); eine Id, die die Mehrheit der Module, die sie kennen,
   nicht so behandelt – Stone (970) ist in einem Modul ein Tankbuster und in sechs das Wirken von Kleinvieh, das sonst jede Tankabwehr öffnete.

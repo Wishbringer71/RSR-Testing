@@ -190,6 +190,7 @@
 {"k":"DataCenter.IsAreaCastInWindow(IBattleChara, Func<Action, bool>)","c":"fea0f250fff6","t":"138ceae865ab","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsAreaVfxReachingPlayer()","c":"38cf8faf6182","t":"2813e640db9b","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.IsAverageTTKKnown","c":"a1eb169e7893","t":"f3e1f5d8aaad","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.IsBlissfulSpearUnderChanchala()","c":"f04885676104","t":"f9ef4f4879cb","w":"session-1729","s":"2027-01-01T02:04Z","v":[]}
 {"k":"DataCenter.IsBmrRaidwide(float)","c":"a6d4d37711e1","t":"edd0e29ef2da","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsCastResolving(IBattleChara?, float, string, ReadOnlySpan<uint>)","c":"0dd36b6e75f1","x":"True when the enemy casts one of the given actions and at most the given seconds are left. The source name only appears in the debug log.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.IsCastingAreaVfx()","c":"9f28fe3cd0d7","t":"4a15d682f735","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
@@ -270,7 +271,7 @@
 {"k":"DataCenter.IsInVaultOneiron","c":"ecce589951a7","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.IsInWindurst","c":"cafb9f112864","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.IsKnownTankbusterCastAt(IBattleChara?, ulong)","c":"6a73c9897499","t":"bbc0165315bd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.IsLakshmiCastingSpecialIndicator()","c":"6011520d609b","t":"d8ce26dca7e9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"DataCenter.IsLakshmiCastingSpecialIndicator()","c":"e29924ea1277","t":"98fb7a9768b4","w":"session-1729","s":"2027-01-01T02:04Z","v":[]}
 {"k":"DataCenter.IsLichCastingSpecialIndicator()","c":"bc6065f21bce","t":"fb40212b8751","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsLineCastType(byte)","c":"9c4a6aaa7466","t":"68ff3ac2ac8d","w":"session-1708","s":"2026-12-31T21:45Z","v":[]}
 {"k":"DataCenter.IsListedHostileCast(uint)","c":"4118c9de3ad2","t":"6f84d9d1e9cf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

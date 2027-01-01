@@ -1136,6 +1136,29 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
+	/// True while Lakshmi has Chanchala and one of the two large areas of Blissful Spear (8532, 8534) that reaches the player
+	/// resolves within 3 seconds. An untargetable helper casts them, so the casters of every kind are asked, and whoever
+	/// stands outside keeps his charge of Vril (concept 03, "Götterdämmerung und Zenit der Götter, Lakshmi: Vril").
+	/// </summary>
+	private static bool IsBlissfulSpearUnderChanchala()
+	{
+		if (!AnyHostile(static h => h != null && h.HasStatus(false, StatusID.Chanchala_1410)))
+		{
+			return false;
+		}
+
+		for (var i = 0; i < AreaCasters.Count; i++)
+		{
+			if (IsCastResolving(AreaCasters[i], 3f, "Blissful Spear", 8532, 8534) && CastReachesPlayer(AreaCasters[i]))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// Whether a listed area cast reaches the party in the sense the area-defence flag needs: the
 	/// player, or at least two living party members - more than a single target (concept 13, A218).
 	/// </summary>

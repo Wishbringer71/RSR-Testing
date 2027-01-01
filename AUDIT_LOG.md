@@ -46034,6 +46034,18 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Vorhersage:* mit eingeschalteter KI zeigt die Spur „death counter move: … BossMod's AI walks you by the fight's module alone“ und danach „cleansed“ statt „ran out“ (`2026-12-13.json`, „death-counter-move-outcome“, gilt dafür mit).
 - *Prüfgrad:* Compile, `check_bmr_contract.py` (jeder Name der Werte steht in BossModReborns Einstellungen); im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1729 · Orbonne und Lakshmi: Minderung vor dem Himmlischen Schild, Vril für Hand der Schönheit und Speer der Gnade (01.01.2027)
+
+- *Umfang:* TODO-Zeile „Himmlischer Schild und Vril“, beide Teile; damit ist sie abgearbeitet.
+- *Orbonne:* Die allgemeine Flächenregel bringt Minderung und Heilung in der ersten Hälfte des Tödlichen Hiebs (5 s) schon; der Schild geht erst im letzten GCD. Sie griff aber erst, nachdem der Hieb einmal gelandet und dadurch gelistet war: 14430 steht in keiner mitgelieferten Liste, weil BossModReborn ihn als ausweichbaren Kreis anlegt. Jetzt führt RSR ihn selbst (`EncounterGuard.UnlistedAreaCasts`). Eine eigene Regel „nur ein Ritter vorn“ entfällt; sie hätte die allgemeine verdoppelt.
+- *Lakshmi (schwere Fassung), unter Chanchala:* Der Heiler nimmt Vril gegen die Hand der Schönheit (8525). Gegen den Speer der Gnade nimmt es jeder, den eine der beiden großen Flächen (8532 Kreis, 8534 Streifen, je 10 s Wirkzeit) erreicht; sie wirkt ein unsichtbarer Helfer, deshalb fragt RSR die Wirkenden jeder Art. Ohne Vril steht der Heiler 15 s verlangsamt in der Pfütze, und der Speer trifft mit Chanchalas Verstärkung.
+- *Berichtigt:* Die TODO-Zeile nannte für den Speer 8529 ff.; 8529 und 8530 sind die Kreuze der Hand der Anmut ohne Wirkzeit (Spielblatt: Kreuz 40 mal 8 Yalm), auf die kein Druck rechtzeitig käme.
+- *Antithese:* „Die Ladung fehlt danach für Leugnung oder Lockung.“ In Phase 1 reichen drei Ladungen für Leugnung, Hand und Lockung (Führer); in Phase 3 füllen die Kugeln des Speers alle Ladungen auf.
+- *Preis:* Ein Heiler, den die Hand nicht markiert, weil er als einziger von beiden außer Reichweite ist, gibt eine Ladung her; der Führer nennt das nicht als Fall.
+- *Vorhersage:* keine auswertbare; Vril schreibt keine Zeile in die Spur. Prüfbar im ACT-Mitschnitt: Zeile 21 mit Vril höchstens 3 s vor dem Ende von 8525, 8532 oder 8534.
+- *Quellen:* consolegameswiki „Emanation (Extreme)“, Rohtext wörtlich gelesen 01.01.2027; xivapi v2 (Wirkzeit, Form, Reichweite); BossModReborn 7.5.8.40 (`A32Agrias.cs`, `Ex2LakshmiEnums.cs`).
+- *Prüfgrad:* Compile; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

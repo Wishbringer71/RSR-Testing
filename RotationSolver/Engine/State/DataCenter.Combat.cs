@@ -710,8 +710,9 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// True while an attack of Lakshmi that Vril is for resolves within 3 seconds, or Alluring Embrace is to come. In the Extreme
-	/// version a charge returns rarely, so Stotram, The Pall of Light and The Pull of Light count only while she has Chanchala and
-	/// they reach the player; without it Vril only turns them into a heal (concept 03, A1486).
+	/// version a charge returns rarely, so Stotram, The Pall of Light, The Pull of Light, Blissful Spear and - for a healer, as it
+	/// marks both - Hand of Beauty count only while she has Chanchala and they reach the player; without it Vril only turns
+	/// them into a heal (concept 03, A1486, A1729).
 	/// </summary>
 	public static bool IsLakshmiCastingSpecialIndicator()
 	{
@@ -728,7 +729,9 @@ internal static partial class DataCenter
 		return EmanationEX && AnyHostile(static h => IsCastResolving(h, 3f, "Lakshmi", 8521, 8522, 8523)
 			|| (h != null && h.HasStatus(false, StatusID.Chanchala_1410) && (IsCastResolving(h, 3f, "Lakshmi", 8519)
 				|| (IsCastResolving(h, 3f, "Lakshmi", 8540, 8541) && CastReachesPlayer(h))
-				|| (IsCastResolving(h, 3f, "Lakshmi", 8542, 8543) && h.CastTargetObjectId == Player.Object?.GameObjectId))));
+				|| (IsCastResolving(h, 3f, "Lakshmi", 8542, 8543) && h.CastTargetObjectId == Player.Object?.GameObjectId)
+				|| (Role == JobRole.Healer && IsCastResolving(h, 3f, "Lakshmi", 8525)))))
+			|| (EmanationEX && IsBlissfulSpearUnderChanchala());
 	}
 
 	private static bool IsCastResolving(IBattleChara? hostile, float seconds, string source, params ReadOnlySpan<uint> castIds)

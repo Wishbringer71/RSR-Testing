@@ -7818,8 +7818,10 @@ Treffer bis 42° neben der Blickrichtung waren geblockt, ab 52° keiner. Er wirk
 *Regel:* RSR setzt den Schild gegen jedes der drei Wirken, sobald es binnen eines GCD einschlägt, dich erreicht und der
 Wirkende höchstens 45° neben deiner Blickrichtung steht. Es reicht einer der Ritter: Der gedeckte Treffer fällt weg;
 der andere ließ die eigene Figur von vollen LP am Leben, tötet aber, wer unter zwei Dritteln steht oder stärker getroffen wird (Klinge des Urteils traf andere
-gut doppelt so stark). Steht nur ein Ritter vorn, gehen deshalb die eigene Minderung und die Heilung in den ersten
-Sekunden des Wirkens (5 s), danach der Schild. Göttliche Zerstörung gilt nur dem, der mit Agrias verbunden ist. Die
+gut doppelt so stark). Deshalb gehen in der ersten Hälfte des Wirkens (5 s) die Minderungen gegen einen Flächentreffer und die Heilung davor,
+in der zweiten der Schild. Das leistet die allgemeine Regel für Flächentreffer, weil RSR den Tödlichen Hieb ab dem ersten Kampf als
+solchen führt: Er fehlt in den mitgelieferten Listen, weil BossModReborn ihn als gewöhnlichen Kreis anlegt, und käme sonst erst
+nach seiner ersten Landung hinzu. Göttliche Zerstörung gilt nur dem, der mit Agrias verbunden ist. Die
 Verbindungslinie geht
 vom Spieler aus zu Agrias (BossModReborn, `A32AgriasEnums`), und das Spiel führt eine Linie nur bei der Figur, von der
 sie ausgeht; RSR liest deshalb beide Figuren. Der Schild geht vor den
@@ -7851,9 +7853,11 @@ Ihr geht Jagadishwari ohne Wirkzeit voraus.
 *Regel, leichte Fassung:* gegen Göttliche Leugnung, gegen das zweite Stotram (9374) und nach Jagadishwari.
 *Regel, schwere Fassung:* gegen Göttliche Leugnung, Göttliche Bestürzung und Göttliche Lockung immer; unter Chanchala
 gegen Stotram, gegen Flut des Lichts, wenn sie dich erreicht, und gegen Strom des Lichts, wenn er dir gilt, gegen die Hand der Schönheit, wenn sie dich
-markiert (sie markiert beide Heiler), und gegen den Speer der Gnade; nach
+markiert (sie markiert beide Heiler), und gegen den Speer der Gnade, wenn er dich erreicht; nach
 Jagadishwari. *Hand der Schönheit:* Ohne Vril ist der Heiler 15 s verlangsamt und steht in einer stark wachsenden Pfütze; die drei Ladungen der ersten
-Phase reichen für Leugnung, Hand und Lockung. *Speer der Gnade:* Der Führer verlangt dort Vril von allen und danach das Nachfüllen an den Kugeln
+Phase reichen für Leugnung, Hand und Lockung. *Speer der Gnade:* Der Führer verlangt dort Vril von allen und danach das Nachfüllen an den Kugeln; wer außerhalb steht, behält seine Ladung. Gemeint
+sind die beiden großen Flächen mit 10 s Wirkzeit (Kreis mit 20 Yalm, Streifen von 42 mal 13 Yalm), die ein unsichtbarer Helfer wirkt, nicht
+die gleichnamigen Kreuze ohne Wirkzeit
 (consolegameswiki, „Emanation (Extreme)“, wörtlich gelesen 01.01.2027). Ein gewöhnliches Stotram bekommt keine Ladung: Zwei davon kommen vor der ersten Göttlichen Leugnung, und
 danach fehlten die Ladungen für Leugnung und Lockung. Strom des Lichts verbraucht die Ladung nur bei dem Tank, den er
 trifft, nicht bei der ganzen Gruppe.

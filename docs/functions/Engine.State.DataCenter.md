@@ -196,6 +196,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | IsAreaCastInWindow(IBattleChara, Func\<Action, bool\>) | The window in which a listed area cast is answered (concept 13, "Ein kurzer Cast bekommt ein Fenster von einem GCD"): the one of IsHostileCastingBase, and for a cast under two GCDs, whose window there is shorter than a GCD or none, the … | 1× bestätigt |
 | IsAreaVfxReachingPlayer() | True while a marker announces an area hit on the player: a stack or shared marker on him or his party, or a spread marker on himself. A spread on another member does not count. | beschrieben |
 | IsAverageTTKKnown | False while no hostile has a time to kill yet, e.g. early in a pull or during downtime. AverageTTK is PositiveInfinity then, so a consumer comparing it with \> or \>= lets the action through. | 1× bestätigt |
+| IsBlissfulSpearUnderChanchala() | True while Lakshmi has Chanchala and one of the two large areas of Blissful Spear (8532, 8534) that reaches the player resolves within 3 seconds. | beschrieben |
 | IsBmrRaidwide(float) | Whether one of the BMR\*In values is the raidwide BMRRaidwideCasts describes. A tankbuster at the same moment takes precedence: its prediction says itself that the heavy hit is now. | 1× bestätigt |
 | IsCastingAreaVfx() | True while a queued stack, shared or spread marker sits on the player or a member of the own party, NPC members included. Markers on other groups do not count. | beschrieben |
 | IsCastingMultiHit() | True while a stack marker for several hits in a row is queued, on anyone, the player's own party or not. False without a player. | beschrieben |
@@ -281,7 +282,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | IsInVaultOneiron | = TerritoryID == 1279 | abgeleitet |
 | IsInWindurst | = TerritoryID == 1368 | abgeleitet |
 | IsKnownTankbusterCastAt(IBattleChara?, ulong) | An enemy - a helper too - casting at the member with this id an action on the tankbuster list or one the tankbuster table has measured, in the window of the cast recognition. | 1× bestätigt |
-| IsLakshmiCastingSpecialIndicator() | True while an attack of Lakshmi that Vril is for resolves within 3 seconds, or Alluring Embrace is to come. | **verlässlich** |
+| IsLakshmiCastingSpecialIndicator() | True while an attack of Lakshmi that Vril is for resolves within 3 seconds, or Alluring Embrace is to come. | beschrieben |
 | IsLichCastingSpecialIndicator() | True while the Lich's Alexandrian Quake (46419) or Alexandrian Thunder (46427) in the quest battle resolves within 3 seconds. | 1× bestätigt |
 | IsLineCastType(byte) | Whether a cast type of the Action sheet is a line from the caster: type 4, or 12, which the enum does not name. | beschrieben |
 | IsListedHostileCast(uint) | Whether an untargetable enemy casting this action is read as an enemy: the action is on the area, tankbuster or knockback list, or the tankbuster table has measured it. | 1× bestätigt |

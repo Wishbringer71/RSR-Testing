@@ -321,6 +321,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [DataCenter.DangerFirstAlone](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.FloorAt(Vector3, float)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.GCDTime(uint, float)](Engine.State.DataCenter.md#datacenter)
+- [DataCenter.IsBlissfulSpearUnderChanchala()](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.IsLakshmiCastingSpecialIndicator()](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.KeptChannelRunning](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.MitigationDecidesLife(IBattleChara, IBattleChara, StatusID, float)](Engine.State.DataCenter.md#datacenter)

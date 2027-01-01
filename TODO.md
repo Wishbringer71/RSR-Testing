@@ -92,7 +92,6 @@ Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz
 - *Ladungen am Boss:* mitten im Dungeon behält eine Aktion auf mehrere Ziele ihre Ladung (`FightEndsBeforeKeptChargesGo`). Konzept 03, „K2 – Kampfende: Grundlagen“.
 - *Zwangsmarsch und Blicke:* Schutz am Gegner, Bodenheilung, Herausforderung und Unterbrechung nur im kürzeren Fenster halten, vorher setzen; beim Kopfmarker mindestens 76° Abstand; „widerlegt“
   über den Neustart. Konzept 03.
-- *Himmlischer Schild und Vril:* eigene Minderung vor dem Schild, wenn nur ein Ritter vorn steht; Vril unter Chanchala für die Hand der Schönheit (Heiler) und den Speer der Gnade. Konzept 03.
 - *Spurzeile „pull: RSR opened“:* nennt den Modus (Henched) und einen Namensvorrang über IPC. Konzept 03.
 - *Heilmodell:* die Lagen auf die gemessene Häufigkeit unangekündigter Treffer stellen (`heal_policy_model.py`). Konzept 18.
 

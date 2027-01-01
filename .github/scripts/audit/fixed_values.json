@@ -1688,17 +1688,6 @@
    "reason": "Territory identities of the deep dungeons (TerritoryType rows with intended use 31: Palace of the Dead, Heaven-on-High, Eureka Orthos, Pilgrim's Traverse; xivapi 06.11.2026), the form every duty rotation names its territories in (DutyTerritoryAttribute); identities, not tunables (A614)."
   },
   {
-   "file": "RotationSolver/Configuration/OtherConfiguration.cs",
-   "code": "new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea, .. BossModCasts.HostileCastingArea], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),",
-   "values": [
-    "41147",
-    "41763"
-   ],
-   "status": "exception",
-   "loop": "A620",
-   "reason": "Upstream's own retired ids of its area list, unchanged; the line is the fork's only because it now ships cactbot's casts beside upstream's list. Action ids the game names, not quantities to derive."
-  },
-  {
    "file": "RotationSolver/Engine/Data/ActionStatus.cs",
    "code": "NotInLineOfSight = 562,",
    "values": [
@@ -4743,18 +4732,6 @@
    "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
   },
   {
-   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
-   "code": "|| (IsCastResolving(h, 3f, \"Lakshmi\", 8542, 8543) && h.CastTargetObjectId == Player.Object?.GameObjectId))));",
-   "values": [
-    "3",
-    "8542",
-    "8543"
-   ],
-   "status": "exception",
-   "loop": "A1486",
-   "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
-  },
-  {
    "file": "RotationSolver/Rotations/Duties/OrbonneRotation.cs",
    "code": "var halfAngleRad = 60 * Math.PI / 180.0;",
    "values": [
@@ -6355,6 +6332,52 @@
    "status": "exception",
    "loop": "A1723",
    "reason": "The least number that makes a hit a party's and not one member's"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.AreaDamage.cs",
+   "code": "if (IsCastResolving(AreaCasters[i], 3f, \"Blissful Spear\", 8532, 8534) && CastReachesPlayer(AreaCasters[i]))",
+   "values": [
+    "3",
+    "8532",
+    "8534"
+   ],
+   "status": "exception",
+   "loop": "A1729",
+   "reason": "the action ids are identities of Lakshmi's attacks in the game's sheet; 3 s is the window of the rule around them: Vril lasts 50 s and a press arrives within a second, so the charge is spent only on a cast that is under way (concept 03, \"Götterdämmerung und Zenit der Götter, Lakshmi: Vril\")"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "|| (IsCastResolving(h, 3f, \"Lakshmi\", 8542, 8543) && h.CastTargetObjectId == Player.Object?.GameObjectId)",
+   "values": [
+    "3",
+    "8542",
+    "8543"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "the action ids are identities of Lakshmi's attacks in the game's sheet; 3 s is the window of the rule around them: Vril lasts 50 s and a press arrives within a second, so the charge is spent only on a cast that is under way (concept 03, \"Götterdämmerung und Zenit der Götter, Lakshmi: Vril\")"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "|| (Role == JobRole.Healer && IsCastResolving(h, 3f, \"Lakshmi\", 8525)))))",
+   "values": [
+    "3",
+    "8525"
+   ],
+   "status": "exception",
+   "loop": "A1729",
+   "reason": "the action ids are identities of Lakshmi's attacks in the game's sheet; 3 s is the window of the rule around them: Vril lasts 50 s and a press arrives within a second, so the charge is spent only on a cast that is under way (concept 03, \"Götterdämmerung und Zenit der Götter, Lakshmi: Vril\")"
+  },
+  {
+   "file": "RotationSolver/Configuration/OtherConfiguration.cs",
+   "code": "new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea, .. BossModCasts.HostileCastingArea, .. EncounterGuard.UnlistedAreaCasts], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),",
+   "values": [
+    "41147",
+    "41763"
+   ],
+   "status": "exception",
+   "loop": "A620",
+   "reason": "Upstream's own retired ids of its area list, unchanged; the line is the fork's only because it now ships cactbot's casts beside upstream's list. Action ids the game names, not quantities to derive."
   }
  ]
 }

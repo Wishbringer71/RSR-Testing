@@ -15,6 +15,13 @@ internal static class EncounterGuard
 	private const uint DivineRuination = 14424;
 	private const uint Jagadishwari = 9026;
 
+	/// <summary>
+	/// Area hits of these encounters that none of the shipped lists carries: BossModReborn's module draws Mortal Blow as a circle
+	/// to step out of, yet its 30 yalms cover the arena. Listed, mitigation and heals go in the first half of its cast and the
+	/// shield in the second, in the first fight already.
+	/// </summary>
+	internal static readonly uint[] UnlistedAreaCasts = [MortalBlow];
+
 	// The shield took every hit up to 42 degrees off the facing and none from 52 on: the quarter circle in front.
 	private const double ShieldHalfAngle = Math.PI / 4;
 
