@@ -150,7 +150,7 @@
 {"k":"NinjaRotation.DefenseAreaAbility(IAction, out IAction?)","c":"b0ad1a62d0f8","s":"2027-01-01T09:19Z"}
 {"k":"NinjaRotation.DefenseSingleAbility(IAction, out IAction?)","c":"9b6e3b6bd1b9","s":"2027-01-01T09:19Z"}
 {"k":"NinjaRotation.DisplayBaseStatus()","c":"8db9a29493d8","x":"Draws the Ninja's debug lines: Ninki, Kazematoi, burst windows, Raiju stacks and which ninjutsu and follow-up actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"NinjaRotation.DokumoriRunsOver","c":"d657ae3e13b2","t":"d4e704431d0b","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
+{"k":"NinjaRotation.DokumoriRunsOver","c":"f850543f5ff2","t":"eb7780e4dc24","w":"session-1866","s":"2027-01-01T15:30Z","v":[]}
 {"k":"NinjaRotation.DotonOutlived","c":"cbd1ea956165","t":"623fa0154ab8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NinjaRotation.DotonPvEReady","c":"4a27ca3343ec","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.FumaShurikenPays(out IAction?)","c":"ac623378f509","t":"4fd2ffb823c0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}

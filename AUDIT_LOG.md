@@ -47405,6 +47405,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – Text der Regel „bleibt für ein Mitglied in der kritischen Klasse, in allen drei Einstellungen“ war verletzt. (2) Option falsch – alle Aufrufe mit `targetFilter` gelesen, nur die zwei verbinden beides. (3) nichts ändert sich – in den anderen Einstellungen, gewollt.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1866 · Ninja: Auf den Stufen 66 und 67 lief Dokumori über volle Ninki (01.01.2027)
+
+- *Anlass:* dritte Leserunde, Gegenlesen, Befund 3 (gering). Fehler aus A1858.
+- *Defekt:* `DokumoriRunsOver` fragte nur, ob RSR Bhavacakra drückt. Bhavacakra kommt mit Stufe 68, Dokumori mit 66, Hellfrog Medium mit 62 (Spielblatt, xivapi, 01.01.2027): Auf 66 und 67 galt niemand als Ausgeber.
+- *Wirkung im Kampf:* Dokumori ging stufensynchron auch bei 61 bis 100 Ninki, und bis zu 40 verfielen, also knapp ein Hellfrog Medium (250 Potenz).
+- *Behoben:* Solange Bhavacakra nicht gelernt ist, zählt Hellfrog Medium als Ausgeber. Gleiche Form beim Schnitter geprüft: Dort steht Blood Stalk (50) vor Soul Slice (60), kein Defekt.
+- *Optionen:* (0) lassen; (A) beide stets zählen – verworfen: Wer Bhavacakra abwählt, bekäme gegen ein einzelnes Ziel weder Hellfrog Medium noch Dokumori; (B) gewählt.
+- *SWOT:* Stärke – deckt jede Stufe. Schwäche – keine. Chance – keine. Bedrohung – keine gesehen: Auf 66 und 67 geht Hellfrog Medium auch gegen ein einzelnes Ziel (`SpendNinki`).
+- *Falsifikation:* (1) kein Defekt – Lernstufen widerlegen es. (2) Option falsch – ab Stufe 68 gilt genau die Regel aus A1858. (3) nichts ändert sich – ab Stufe 68.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

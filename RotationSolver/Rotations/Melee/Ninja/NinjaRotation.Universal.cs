@@ -11,8 +11,9 @@ public partial class NinjaRotation
 		&& DataCenter.CurrentRotation is NinjaRotation ninja && Presses(ninja.AeolianEdgePvE);
 
 	/// <summary>
-	/// Whether the 40 Ninki of Dokumori would run over a gauge Bhavacakra spends; with Bhavacakra switched off it goes at any Ninki.
+	/// Whether the 40 Ninki of Dokumori would run over a gauge Bhavacakra spends, Hellfrog Medium before Bhavacakra is learned (A1866).
+	/// With the spender switched off it goes at any Ninki.
 	/// </summary>
 	private static bool DokumoriRunsOver => Ninki > 60
-		&& (DataCenter.CurrentRotation is not NinjaRotation ninja || Presses(ninja.BhavacakraPvE));
+		&& (DataCenter.CurrentRotation is not NinjaRotation ninja || Presses(ninja.BhavacakraPvE.EnoughLevel ? ninja.BhavacakraPvE : ninja.HellfrogMediumPvE));
 }

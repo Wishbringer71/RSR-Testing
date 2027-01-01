@@ -18,7 +18,7 @@ Provides the Ninja base for rotations: gauge values, mudra and replaced-action c
 | DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: UseFeint(), base.DefenseAreaAbility(). | Auszug |
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: ShadeShiftPvE, UseFeint(), base.DefenseSingleAbility(). | Auszug |
 | DisplayBaseStatus() | Draws the Ninja's debug lines: Ninki, Kazematoi, burst windows, Raiju stacks and which ninjutsu and follow-up actions are ready. | beschrieben |
-| DokumoriRunsOver | Whether the 40 Ninki of Dokumori would run over a gauge Bhavacakra spends; with Bhavacakra switched off it goes at any Ninki. | beschrieben |
+| DokumoriRunsOver | Whether the 40 Ninki of Dokumori would run over a gauge Bhavacakra spends, Hellfrog Medium before Bhavacakra is learned (A1866). With the spender switched off it goes at any Ninki. | beschrieben |
 | DotonOutlived | Whether the enemies live through Doton's duration, its tooltip's "Duration": The Balance, Ninja Basic Guide, "Use on 2+ targets if targets remain in it for the full duration". | 1× bestätigt |
 | DotonPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.DotonPvE | abgeleitet |
 | FumaShurikenPays(out IAction?) | Fuma Shuriken hits little harder than the combo and is all that reaches a target at range: with someone in melee reach it goes only where a charge would be lost, or to finish. | 1× bestätigt |

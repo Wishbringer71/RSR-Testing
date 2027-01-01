@@ -651,7 +651,7 @@ Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine 
     Astral Soul und hielt in Bewegung alles zurück; jetzt läuft sie wie unter Stufe 100.
   - *Eine volle Leiste schützt nur, was jemand ausgibt* (`CapOnlyWhileSpent`): *Samurai* ohne Shinten (jede Kombo endete über 85 bis 95 Kenki), *Krieger* ohne Fell Cleave und Inner Beast (Storm's Path fiel
     über 80 Beast Gauge aus), *Dunkelritter* ohne Bloodspiller und Quietus (Stalwart Soul), *Schnitter* ohne Enshroud (Gibbet, Gallows, Guillotine über 90 Shroud; auch nach Blood Stalk stand dann ein GCD leer)
-    und ohne Blood Stalk und Gluttony (Soul Slice, Soul Scythe, Harvest Moon), *Tänzer* ohne Saber Dance (Tillana über 50 Esprit), *Ninja* ohne Bhavacakra (Dokumori über 60 Ninki). Der Überschuss verfällt, die Aktion fällt.
+    und ohne Blood Stalk und Gluttony (Soul Slice, Soul Scythe, Harvest Moon), *Tänzer* ohne Saber Dance (Tillana über 50 Esprit), *Ninja* ohne Bhavacakra (Dokumori über 60 Ninki; auf den Stufen 66 und 67 ohne Hellfrog Medium, das dort allein die Ninki ausgibt, A1866). Der Überschuss verfällt, die Aktion fällt.
   - *Viper:* Ohne Uncoiled Fury hielten drei Rattling Coils Vicewinder und Vicepit; sie gehen jetzt weiter. *Barde:* Ohne Refulgent Arrow hielt Hawk's Eye (30 s) Burst Shot zurück.
     *Tänzer:* Ohne Fan Dance III hielt dessen Bereitschaft (30 s) Fan Dance und Flourish. *Schnitter:* Ohne Plentiful Harvest hielt Immortal Sacrifice Blood Stalk, ohne Executioner's Gibbet und Gallows deren Bereitschaft Slice.
   - *Geprüft, nichts zu tun:* *Paladin* (Royal Authority geht auch unter Atonement Ready), *Mönch* (das zweite Perfect Balance des Openers kommt ohne Fire's Reply spätestens 20 s nach dem ersten), *Ninja* mit Raiju Ready (fällt mit
