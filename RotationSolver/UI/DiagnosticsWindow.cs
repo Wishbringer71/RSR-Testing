@@ -6,9 +6,9 @@ namespace RotationSolver.UI;
 /// <summary>
 /// The fork's diagnostic lines, where they can be read during a fight.
 ///
-/// They used to live only in the configuration window - the AoE store and the last rated hit in the
+/// The configuration window shows them too - the AoE store and the last rated hit in the
 /// list tab, the potion reason in the action detail behind Debug Mode, the rotation's own status in
-/// the rotation tab - and nobody has that window open while fighting. A line that is only visible
+/// the rotation tab - but nobody has that window open while fighting. A line that is only visible
 /// when the fight is over is a later evaluation, not a decision in the fight; this window shows the same
 /// lines while the decision is being made.
 /// </summary>

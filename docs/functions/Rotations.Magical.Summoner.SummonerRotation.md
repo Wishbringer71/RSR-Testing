@@ -157,7 +157,7 @@ Base of the Summoner rotations: exposes the job gauge, summon and attunement tim
 | ModifyUmbralImpulsePvE(ref ActionSetting) | Settings of the action UmbralImpulsePvE: sets ActionCheck. | abgeleitet |
 | ModifyWyrmwavePvE(ref ActionSetting) | Settings of the action WyrmwavePvE: changes nothing. | abgeleitet |
 | MountainBusterPvEReady | = Service.GetAdjustedActionId(ActionID.AstralFlowPvE) == ActionID.MountainBusterPvE\_25836 | abgeleitet |
-| NextBigSummonIsBurst | Is the next big summon the burst one - Solar Bahamut where it exists, Demi-Bahamut below? | 1× bestätigt |
+| NextBigSummonIsBurst | Is the next big summon the burst one - Solar Bahamut where it exists, Demi-Bahamut below? | beschrieben |
 | NoAttunement | = !RubyAttunement && !EmeraldAttunement && !TopazAttunement | abgeleitet |
 | NoElementalSummon | = JobGauge.AttunementType == SummonAttunement.None && !InPhoenix && !InBahamut && !InSolarBahamut | abgeleitet |
 | NoPrimalReady | = !IsIfritReady && !IsGarudaReady && !IsTitanReady | abgeleitet |

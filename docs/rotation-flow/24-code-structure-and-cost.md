@@ -847,6 +847,11 @@ geplante Aktion, und schob die Zeilen mit Inhalt aus dem Protokoll. Sie schreibt
   Geschichte des Gegenstands, keine Anmerkung über jemanden), „he“, „his“ für den Spieler im Spielgeschehen
   („his maximum HP“) und „the user“ für den Nutzer des Plugins oder des Hooks, wo der Code mit dessen Eingabe arbeitet
   („the user's last message“).
+- *Keine Geschichte des Codes (A1803):* Ein Kommentar sagt auch nicht, was die Stelle früher tat (die Stelle „used to“ etwas, „earlier
+  version“). Gefunden am 01.01.2027 an 27 Stellen des Forks, in Upstreams Code an keiner. Der Grund bleibt, als Aussage über die
+  Sache: statt „fragte früher nach aktuellen LP“ steht da, warum aktuelle LP den Falschen wählen. Wer so eine Stelle liest, muss sonst erst
+  trennen, was gilt und was nicht mehr. `check_code_comments.py` sperrt beide Formen; „is used to“ und eine Regel der
+  Spielversionen („from an earlier version“) bleiben erlaubt.
 - *Wogegen die Prüfung schützt, für wen:* Wer den Code liest – er, Autoren abgeleiteter Rotationen, Upstream bei einer
   Übernahme – sucht im Kommentar, was die Stelle bewirkt. Eine Zuschreibung ersetzt diese Erklärung
   („On by default - the owner's rule“ sagt nicht, warum der Wert im Kampf besser ist) und veraltet mit jeder neuen Angabe

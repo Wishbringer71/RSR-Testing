@@ -452,11 +452,10 @@ public static partial class StatusHelper
 	/// <para>
 	/// <c>Reprisal_2101</c> is scoped to PLD WAR DRK GNB rather than to the shared role, which is the
 	/// signature of the form a trait upgrades into - Enhanced Reprisal at level 98 extends the
-	/// duration to 15s. It leaves the reduction at 10%: an earlier version of this note claimed 15%
-	/// without naming a source, and the Lodestone entry says otherwise. Its absence made every reader of this list blind to
+	/// duration to 15s. It leaves the reduction at 10% (Lodestone entry). Without it every reader of this list would be blind to
 	/// the version an end-game tank actually applies: <c>ReprisalPvE</c> carries this list as
-	/// <c>TargetStatusProvide</c>, so the guard against re-applying it never saw the debuff, and the
-	/// mitigation surveys that read it counted a reprised pull as unmitigated.
+	/// <c>TargetStatusProvide</c>, so the guard against re-applying it would not see the debuff, and the
+	/// mitigation surveys that read it would count a reprised pull as unmitigated.
 	/// </para>
 	/// <para>
 	/// Kept out: no id under this name carries a different effect text, so the list is complete as

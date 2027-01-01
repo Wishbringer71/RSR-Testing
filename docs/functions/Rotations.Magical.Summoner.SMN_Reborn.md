@@ -68,7 +68,7 @@ Defines the Reborn PvE rotation of the Summoner: its options, countdown, abiliti
 | TitanTime(out IAction?) | Gives the Titan summon of the level: Summon Titan II, below it Summon Titan, below that or without its quest Summon Topaz. | beschrieben |
 | TraceSearingLight() | Writes for each own Searing Light the phase it went in, where it lies against the last big summon and how long it had been ready. A GCD late, when the actions the server confirmed are on record. | 1× bestätigt |
 | TryLuxSolaris(bool, out IAction?) | Gives Lux Solaris on the caster when LuxSolarisDecision says it should go, and keeps its reason and the time of the last choice for the status display. False when the decision holds it or the action itself cannot be used. | beschrieben |
-| TryRekindle(out IAction?) | Lowest percentage first, and the caster himself when there is nobody else. | 1× bestätigt |
+| TryRekindle(out IAction?) | Lowest percentage first, and the caster himself when there is nobody else. | beschrieben |
 | UpdateInfo() | Runs the base's update and then writes the player's own uses of Searing Light to the trace. | beschrieben |
 | UseFillers(out IAction?) | Gives the filler GCD: Ruin IV once no primal or demi is left out and no attunement remains, then the area spells, then the single-target ones, each with the demi versions first and the plain Ruin or Outburst of the level last. | beschrieben |
 | UsePrimalFollowUps(out IAction?) | Gives the GCDs a primal leaves behind: Slipstream, Crimson Cyclone when standing and close enough or allowed by option, Crimson Strike, then the attunement spells, area before single. | beschrieben |

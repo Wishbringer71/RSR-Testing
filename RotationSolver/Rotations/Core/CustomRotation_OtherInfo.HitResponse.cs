@@ -179,9 +179,8 @@ public partial class CustomRotation
 	/// <remarks>
 	/// The Enhanced traits extend the three debuffs and change nothing else - not the reduction, which stays at each
 	/// debuff's base figure whatever the level (action 7535 states 10% for Reprisal and leaves only the duration blank,
-	/// which is how the game data marks a trait-modified figure; an end-game Reprisal priced at 15% was wrong). The duration used to be written in here as 10 s, 15 s from level 98 - the
-	/// same task <see cref="DefensiveValues.DurationOf"/> answers from the trait and the tooltip at the synced level
-	/// (A338).
+	/// which is how the game data marks a trait-modified figure). The duration comes from
+	/// <see cref="DefensiveValues.DurationOf"/>, which reads the trait and the tooltip at the synced level (A338).
 	/// </remarks>
 	protected static float MitigationDebuffDuration => MitigationDebuffDurationOf(StatusHelper.ReprisalStatus);
 

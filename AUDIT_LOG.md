@@ -46760,6 +46760,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Konzept 08:* Die Zahl zum Heilmodell mit gemessenen Treffern passte nicht zum genannten Aufruf. Neu gerechnet (`--sample-cap`, 6000 Kämpfe): 19,67 statt 18,55 Tote je 100 Kämpfe (Standardfehler 0,47), nicht 20,2 statt 19,2. Das Urteil bleibt.
 - *Prüfgrad:* Code gelesen, Modell, Compile; im Spiel nicht beobachtet.
 
+### A1803 · Kommentare erzählen keine alten Fassungen mehr (01.01.2027)
+
+- *Anlass:* Durchgang Code gegen Konzepte. `code.md`, „Kommentare“, verbietet eigene Arbeitsschritte und Fehler im Kommentar; 27 Stellen des Forks sagten trotzdem, was der Code früher tat.
+- *Wirkung:* keine im Kampf. Wer die Stelle liest, muss sonst erst trennen, was gilt; ein überholter Satz liest sich als geltender.
+- *Behoben:* Jede Stelle nennt jetzt nur den Grund der geltenden Form. Verloren geht nichts: Die Fälle stehen in Archiv und Versionsgeschichte; wo eine A-Nummer stand, steht sie weiter.
+- *Sachlich berichtigt dabei:* `HealMadeNeedlessByOthers` schilderte zwei überholte Fassungen vor der geltenden; `LargeShieldShare` stritt mit einem Satz, den Konzept 13 nicht mehr führt; `PredictedDamageType` erzählte von der Suche nach der Quelle.
+- *Prüfmittel:* `check_code_comments.py` sperrt „this/it/… used to“, „an earlier version of this remark/method/…“ und „this remark previously“. Selbsttest: sieben Fälle müssen anschlagen, darunter einer über den Zeilenumbruch, vier neutrale nicht. Upstreams Code trägt keines der Muster (gemessen an `upstream/main`), ein Sync wird dadurch nicht rot.
+- *Grenze:* Eine Geschichte ohne diese Wörter findet das Muster nicht.
+- *Ohne Defekt geprüft:* Der Rückfall der dynamischen Rotation erzwingt keinen gehaltenen Zauber (erst nach mehr als einem leeren GCD, nie bei gewolltem Halten); ohne fälligen GCD fragt RSR die Fähigkeiten samt Rückstoßschutz ab; Searing Flash fällt schon unter liegendem Searing Light.
+- *Prüfgrad:* Prüfskript mit Selbsttest, Compile.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

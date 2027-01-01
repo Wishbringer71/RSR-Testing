@@ -69,19 +69,19 @@ public partial class CustomRotation
 
 		foreach (var phoenixdown in PhoenixDowns)
 		{
-			// Report it, do not cast it. This used to call Use() here and set act as well, so
-			// hooking it up the way every other item is hooked up would have fired UseAction twice
+			// Report it, do not cast it. Calling Use() here and setting act as well
+			// would fire UseAction twice
 			// for one corpse in the same frame - once here, once in RSCommands.DoAction, which calls
 			// Use() on whatever is reported. That second call is not discarded: UseAction queues an
 			// action that arrives during a lock, which its own documentation says outright. And even
 			// where the game refuses it, DoAction books the result of that second call as the
-			// outcome, so CurrentAction, _lastActionID and _lastUsedTick all follow a call that did
-			// not do the work. The reason for casting here is gone anyway: BaseItem.Use gives item
+			// outcome, so CurrentAction, _lastActionID and _lastUsedTick would all follow a call that did
+			// not do the work. Nothing calls for casting here either: BaseItem.Use gives item
 			// 4570 its own branch targeting DataCenter.DeathTarget, HQ and NQ included.
 			//
 			// No target override around this either. Items carry no target of their own - BaseItem
 			// reads DataCenter.DeathTarget directly in both CanUse and Use - so setting one here
-			// changed nothing and suggested a target selection that never happened.
+			// would change nothing and suggest a target selection that never happens.
 			if (phoenixdown.CanUse(out act, true))
 			{
 				return true;
@@ -294,8 +294,8 @@ public partial class CustomRotation
 			// A confirmed tankbuster on the player, or one BMR predicts within Config.BMRTankbusterMitWindow
 			// that reaches him, can exceed current HP even above the normal reactive threshold - any role, not
 			// just tanks, can be caught under-margin. CanUseEmergency drops the HP% gate but keeps the same
-			// missing-HP guard against wasting the potion via overheal. The BMR half used to ask only whether a
-			// tankbuster comes, so a healer at 60 % drank for one on the tank (A284). One measured to leave the player out of
+			// missing-HP guard against wasting the potion via overheal. The BMR half asks for one on the player,
+			// not only whether one comes: a healer at 60 % would drink for one on the tank (A284). One measured to leave the player out of
 			// danger does not call for it (A1664).
 			if (emergency && !a.IsContentRegeneration && a.CanUseEmergency(out _))
 			{

@@ -611,7 +611,7 @@ internal static partial class DataCenter
 	/// </summary>
 	/// <remarks>
 	/// The sheet's rows, read 27.09.2026 through v2.xivapi.com: 1 slashing, 2 piercing, 3 blunt, 4 shot,
-	/// 5 magic, 6 breath, 7 sound, 8 limit break. This used to test row 7 as physical, which is sound.
+	/// 5 magic, 6 breath, 7 sound, 8 limit break. Row 7 is sound, not physical.
 	/// </remarks>
 	public static bool IsPhysicalDamageIncoming()
 	{

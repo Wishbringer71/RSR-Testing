@@ -23,11 +23,11 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Configuration.Settings](Configuration.Settings.md) | Speicher der Einstellungen mit den Ebenen Allgemein, Rolle und Job, Dateien und Chatbefehl zum Setzen. | 117 | 4 | 0 | 60 | 0 | 53 |
 | [Configuration.Settings.ConfigStore](Configuration.Settings.ConfigStore.md) | Typ aus Configuration.Settings | 41 | 1 | 1 | 32 | 0 | 7 |
 | [Engine](Engine.md) | Dienste des Plugins und der Beobachter der Kampfereignisse (Treffer, Wirkungen, Zustände). | 27 | 0 | 8 | 14 | 0 | 5 |
-| [Engine.Actions](Engine.Actions.md) | Eine Aktion des Spiels: Grunddaten, Abklingzeit, Zielwahl und die Prüfung, ob sie jetzt einsetzbar ist. | 223 | 8 | 98 | 79 | 0 | 38 |
+| [Engine.Actions](Engine.Actions.md) | Eine Aktion des Spiels: Grunddaten, Abklingzeit, Zielwahl und die Prüfung, ob sie jetzt einsetzbar ist. | 223 | 8 | 97 | 80 | 0 | 38 |
 | [Engine.Actions.ActionBasicInfo](Engine.Actions.ActionBasicInfo.md) | Typ aus Engine.Actions | 76 | 2 | 52 | 17 | 0 | 5 |
 | [Engine.Actions.ActionTargetInfo](Engine.Actions.ActionTargetInfo.md) | Typ aus Engine.Actions | 136 | 3 | 44 | 73 | 0 | 16 |
 | [Engine.Attributes](Engine.Attributes.md) | Attribute an Rotationen, Einstellungen und Aktionen, die Fenster und Auswahl lesen. | 42 | 0 | 17 | 20 | 0 | 5 |
-| [Engine.Data](Engine.Data.md) | Datentypen und Aufzählungen, die Zielwahl, Automatik und Fenster teilen. | 129 | 3 | 77 | 42 | 0 | 7 |
+| [Engine.Data](Engine.Data.md) | Datentypen und Aufzählungen, die Zielwahl, Automatik und Fenster teilen. | 129 | 3 | 76 | 43 | 0 | 7 |
 | [Engine.Data.Resources](Engine.Data.Resources.md) | Eingebaute Listen: Aktionen, Zustände, Gebiete, Reihenfolge der Jobs. | 4 | 0 | 0 | 4 | 0 | 0 |
 | [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1295 | 33 | 639 | 532 | 0 | 91 |
 | [Engine.Helpers.ActionTooltip](Engine.Helpers.ActionTooltip.md) | Typ aus Engine.Helpers | 80 | 2 | 59 | 18 | 0 | 1 |
@@ -38,18 +38,18 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Engine.Helpers.StatusHelper](Engine.Helpers.StatusHelper.md) | Typ aus Engine.Helpers | 124 | 3 | 63 | 48 | 0 | 10 |
 | [Engine.Localization](Engine.Localization.md) | Übersetzung der Texte im Fenster. | 43 | 1 | 13 | 16 | 0 | 13 |
 | [Engine.State](Engine.State.md) | Zustand des Kampfes je Frame: Gruppe, Gegner, angekündigte Treffer, Zeiten, Schutz. | 16 | 0 | 5 | 9 | 0 | 2 |
-| [Engine.State.DataCenter](Engine.State.DataCenter.md) | Typ aus Engine.State | 459 | 8 | 136 | 197 | 0 | 118 |
+| [Engine.State.DataCenter](Engine.State.DataCenter.md) | Typ aus Engine.State | 459 | 8 | 134 | 199 | 0 | 118 |
 | [Engine.Traits](Engine.Traits.md) | Passive Verbesserungen eines Jobs und ihre Stufe. | 7 | 1 | 5 | 1 | 0 | 0 |
 | [Engine.Tweaks](Engine.Tweaks.md) | Ausgleich von Animationssperre und Abklingzeit gegen Verzögerung und Bildrate. | 35 | 1 | 20 | 13 | 0 | 1 |
 | [Engine.Watcher](Engine.Watcher.md) | Typ aus Engine | 70 | 1 | 22 | 46 | 0 | 1 |
-| [GameData](GameData.md) | Hilfsprogramm, das Aktionen, Zustände und Rotationsgerüste aus den Spieldaten erzeugt. | 20 | 0 | 8 | 12 | 0 | 0 |
+| [GameData](GameData.md) | Hilfsprogramm, das Aktionen, Zustände und Rotationsgerüste aus den Spieldaten erzeugt. | 20 | 0 | 7 | 13 | 0 | 0 |
 | [GameData.Getters](GameData.Getters.md) | Leser je Blatt der Spieldaten. | 42 | 1 | 20 | 21 | 0 | 0 |
 | [GameData.Getters.Actions](GameData.Getters.Actions.md) | Leser der Aktionen und Erzeuger ihrer Einstellungen je Job. | 28 | 0 | 11 | 17 | 0 | 0 |
 | [Integrations.ActionTimeline](Integrations.ActionTimeline.md) | Aufzeichnung der eingesetzten Aktionen für das Zeitleistenfenster und ihr Export. | 32 | 0 | 7 | 19 | 0 | 6 |
 | [Integrations.IPC](Integrations.IPC.md) | Austausch mit anderen Plugins, vor allem BossMod und vnavmesh, und RSRs eigene Schnittstelle. | 83 | 2 | 6 | 51 | 0 | 24 |
 | [Plugin](Plugin.md) | Einstieg des Plugins: Laden und Entladen, Fenster, Zeichnen, Meldungen. | 29 | 1 | 1 | 20 | 0 | 7 |
 | [Rotations.Core](Rotations.Core.md) | Die Basisklasse aller Rotationen: Reihenfolge der Entscheidungen je GCD und Fähigkeit, gemeinsame Aktionen, Gegenstände. | 33 | 3 | 14 | 14 | 0 | 2 |
-| [Rotations.Core.CustomRotation](Rotations.Core.CustomRotation.md) | Typ aus Rotations.Core | 601 | 10 | 319 | 174 | 0 | 98 |
+| [Rotations.Core.CustomRotation](Rotations.Core.CustomRotation.md) | Typ aus Rotations.Core | 601 | 10 | 315 | 178 | 0 | 98 |
 | [Rotations.Core.ICustomRotation](Rotations.Core.ICustomRotation.md) | Typ aus Rotations.Core | 42 | 0 | 16 | 26 | 0 | 0 |
 | [Rotations.Duties](Rotations.Duties.md) | Zusatzaktionen besonderer Inhalte (etwa Bozja, Tiefe Gewölbe, Kreszentia) und ihre Voreinstellung. | 53 | 0 | 6 | 14 | 23 | 10 |
 | [Rotations.Duties.DutyRotation](Rotations.Duties.DutyRotation.md) | Typ aus Rotations.Duties | 325 | 7 | 77 | 67 | 0 | 174 |
@@ -84,8 +84,8 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Magical.RedMage.RedMageRotation](Rotations.Magical.RedMage.RedMageRotation.md) | Typ aus Rotations.Magical.RedMage | 101 | 1 | 6 | 8 | 0 | 86 |
 | [Rotations.Magical.Summoner](Rotations.Magical.Summoner.md) | Basisklasse des Jobs Summoner mit seinen Aktionen und die Rotationen für ihn. | 12 | 0 | 2 | 2 | 3 | 5 |
 | [Rotations.Magical.Summoner.ChurinSMN](Rotations.Magical.Summoner.ChurinSMN.md) | Typ aus Rotations.Magical.Summoner | 60 | 0 | 3 | 38 | 7 | 12 |
-| [Rotations.Magical.Summoner.SMN_Reborn](Rotations.Magical.Summoner.SMN_Reborn.md) | Typ aus Rotations.Magical.Summoner | 60 | 2 | 26 | 16 | 12 | 4 |
-| [Rotations.Magical.Summoner.SummonerRotation](Rotations.Magical.Summoner.SummonerRotation.md) | Typ aus Rotations.Magical.Summoner | 163 | 0 | 12 | 6 | 0 | 145 |
+| [Rotations.Magical.Summoner.SMN_Reborn](Rotations.Magical.Summoner.SMN_Reborn.md) | Typ aus Rotations.Magical.Summoner | 60 | 2 | 25 | 17 | 12 | 4 |
+| [Rotations.Magical.Summoner.SummonerRotation](Rotations.Magical.Summoner.SummonerRotation.md) | Typ aus Rotations.Magical.Summoner | 163 | 0 | 11 | 7 | 0 | 145 |
 | [Rotations.Melee.Dragoon](Rotations.Melee.Dragoon.md) | Basisklasse des Jobs Dragoon mit seinen Aktionen und die Rotationen für ihn. | 15 | 0 | 1 | 0 | 11 | 3 |
 | [Rotations.Melee.Dragoon.DragoonRotation](Rotations.Melee.Dragoon.DragoonRotation.md) | Typ aus Rotations.Melee.Dragoon | 65 | 0 | 3 | 2 | 0 | 60 |
 | [Rotations.Melee.Monk](Rotations.Melee.Monk.md) | Basisklasse des Jobs Monk mit seinen Aktionen und die Rotationen für ihn. | 38 | 1 | 4 | 13 | 12 | 8 |
@@ -119,14 +119,14 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Tank.Warrior](Rotations.Tank.Warrior.md) | Basisklasse des Jobs Warrior mit seinen Aktionen und die Rotationen für ihn. | 26 | 0 | 7 | 3 | 9 | 7 |
 | [Rotations.Tank.Warrior.WarriorRotation](Rotations.Tank.Warrior.WarriorRotation.md) | Typ aus Rotations.Tank.Warrior | 64 | 0 | 2 | 4 | 1 | 57 |
 | [SourceGenerators](SourceGenerators.md) | Codeerzeuger im Bau: Einstellungen, Übersetzungen, eingebettete Rotationsdaten, Prüfung der Startreihenfolge. | 130 | 4 | 15 | 86 | 0 | 25 |
-| [UI](UI.md) | Bausteine der Fenster: Symbole, Kopfzeilen, Tooltips, lesbarer Text. | 70 | 2 | 9 | 51 | 0 | 8 |
+| [UI](UI.md) | Bausteine der Fenster: Symbole, Kopfzeilen, Tooltips, lesbarer Text. | 70 | 2 | 8 | 52 | 0 | 8 |
 | [UI.MainWindow](UI.MainWindow.md) | Das Hauptfenster und seine Seiten. | 12 | 0 | 1 | 10 | 0 | 1 |
 | [UI.MainWindow.MainWindow](UI.MainWindow.MainWindow.md) | Typ aus UI.MainWindow | 194 | 3 | 21 | 125 | 0 | 45 |
 | [UI.SearchableConfigs](UI.SearchableConfigs.md) | Bedienelemente der Einstellungen im Hauptfenster, je Art eines. | 101 | 3 | 1 | 80 | 0 | 17 |
 | [UI.TeachingMode](UI.TeachingMode.md) | Hervorhebung der nächsten Aktion auf der Kommandoleiste. | 58 | 2 | 1 | 49 | 0 | 6 |
 | [UI.TeachingMode.ElementSpecial](UI.TeachingMode.ElementSpecial.md) | Grundlage der gezeichneten Hervorhebung. | 8 | 0 | 0 | 6 | 0 | 2 |
-| [UI.Windows](UI.Windows.md) | Alle übrigen Fenster: nächste Aktion, Steuerung, Zeitleiste, Bestiarium, Overlay. | 223 | 5 | 38 | 134 | 0 | 46 |
+| [UI.Windows](UI.Windows.md) | Alle übrigen Fenster: nächste Aktion, Steuerung, Zeitleiste, Bestiarium, Overlay. | 223 | 5 | 37 | 135 | 0 | 46 |
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 49 | 178 | 0 | 21 |
-| Zusammen | | 11395 | 189 | 3074 | 4091 | 412 | 3629 |
+| Zusammen | | 11395 | 189 | 3061 | 4104 | 412 | 3629 |

@@ -429,7 +429,7 @@
 {"k":"PhoenixDownItem.PlayerOutlivesTheCast","c":"b34e7492adde","t":"55d988628e7e","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
 {"k":"PhoenixDownItem.RaisePending","c":"72b25e9b5620","t":"d567b1d96efe","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"PhoenixDownItem.SwitchForAllJobs","c":"6798696e328b","s":"2026-12-31T18:00Z"}
-{"k":"PhoenixDownItem.TargetAcceptsTheFeather(IBattleChara)","c":"e613cff99788","t":"f2c0c5478942","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"PhoenixDownItem.TargetAcceptsTheFeather(IBattleChara)","c":"e613cff99788","t":"68a9c34899ec","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
 {"k":"SpecialActionType","c":"09d93ddf5dbf","t":"f4915b660415","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TargetResult","c":"8237e829b6e8","t":"910ad53ec512","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TargetType","c":"d596fe235917","x":"Names whom an action goes to: sort orders for enemies, roles and special searches for members. The default value is Big, so an override of Big counts as none; the numeric order is part of the public package.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}

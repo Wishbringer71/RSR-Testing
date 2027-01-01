@@ -211,8 +211,7 @@ namespace RotationSolver.GameData
 		/// names neither the path nor the remedy, so the caller gets an explicit answer instead.
 		/// <para>
 		/// Order: the argument beats the environment variable, which beats the usual install
-		/// locations, which beat the constant this file used to carry - kept last so a machine that
-		/// worked before keeps working. Each candidate may name the game folder or sqpack itself,
+		/// locations, which beat the constant, the last resort. Each candidate may name the game folder or sqpack itself,
 		/// because both spellings are what a person has at hand.
 		/// </para>
 		/// </remarks>

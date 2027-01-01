@@ -16,7 +16,7 @@
 {"k":"CollapsingHeaderGroup.OpenHeaderByTitle(string?, bool)","c":"20b59b56881c","x":"Opens the first section whose current title equals the given one, closing the other; without a match, or with an empty title, nothing changes.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"CollapsingHeaderGroup.SetHeaderIcon(Func<string>, FontAwesomeIcon)","c":"c7385b344398","s":"2026-12-31T18:00Z"}
 {"k":"CollapsingHeaderGroup.SetHeaderIcon(string, FontAwesomeIcon)","c":"18726d726a4c","t":"124b6f8cb7cb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"DiagnosticsWindow","c":"969476ccdd69","t":"95412a23d7d0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DiagnosticsWindow","c":"969476ccdd69","t":"cac90662cf37","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
 {"k":"DiagnosticsWindow.DiagnosticsWindow()","c":"7e1ca5c257cf","s":"2026-12-31T18:00Z"}
 {"k":"DiagnosticsWindow.Draw()","c":"dd837bb0ccc9","t":"7d2c09ad21de","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"DiagnosticsWindow.PostDraw()","c":"46e9e3af0564","t":"bff1e306d58c","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}

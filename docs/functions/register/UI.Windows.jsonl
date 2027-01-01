@@ -237,7 +237,7 @@
 {"k":"OverlayWindow.OverlayWindow()","c":"9a3382b61598","x":"Creates the overlay closed, without sounds, fades, inputs or a reaction to the close hotkey.","w":"writer-12-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"OverlayWindow.PostDraw()","c":"c3ab058f76a6","x":"Pops the window padding pushed by PreDraw.","w":"writer-12-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"OverlayWindow.PreDraw()","c":"439e7c002bba","x":"Removes the window padding and stretches the window over the main viewport.","w":"writer-12-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"RecommendationWindow","c":"2f0fd9023ade","t":"14e3d183ac30","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"RecommendationWindow","c":"2f0fd9023ade","t":"0389f5b922ef","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
 {"k":"RecommendationWindow.Action(string, string, FontAwesomeIcon, bool)","c":"1add5d0dad10","t":"452bbf39b477","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"RecommendationWindow.CellSides()","c":"cc35c5c70f78","t":"b74210956bfa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"RecommendationWindow.Chip(string, M3Severity)","c":"f90b944c30b6","t":"c2e2277b69a1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}

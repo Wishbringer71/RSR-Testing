@@ -759,27 +759,21 @@ internal static partial class DataCenter
 	/// as a big one regardless of how healthy the party is.
 	/// </summary>
 	/// <remarks>
-	/// Not an invented number, and no longer a written-down one either: it is read from the effect
-	/// texts. The largest barrier in the tree that states its size as a share and can be put on
+	/// Not a written-down number: it is read from the effect texts. The largest barrier in the tree that states its size as a share and can be put on
 	/// another party member is The Blackest Night - "absorbs damage totaling 25% of target's maximum
 	/// HP" - and DefensiveValues.g.cs carries that figure along with every other, generated from the
 	/// same sheets and checked against them in CI. Manaward states 30%, but only its caster carries
 	/// it: it says nothing about what a shield on the member being hit would absorb.
 	///
-	/// It used to be a literal 0.25f with the source named in prose. That is the ageing form this
-	/// file has been caught by twice already: an earlier version of this remark said "five barriers"
-	/// and listed their row ids, and the generated table finds more than five. A patch that restates
-	/// a barrier, or a new job action with a larger one, now moves this threshold with it instead of
-	/// leaving a number behind that nothing reads as wrong.
+	/// A patch that restates a barrier, or a new job action with a larger one, moves this threshold
+	/// with it; a literal would stay behind, and nothing would read it as wrong.
 	///
 	/// The smaller barriers name 10%, 15% and 20%, which is the other end of the size rule:
 	/// below a small shield the hit only matters to someone already low. That end needs no constant,
 	/// because the buffer comparison below is exactly that question.
 	///
-	/// Concept 13 once dismissed the two-threshold form as "not implementable without invented
-	/// numbers, and not needed, because the buffer comparison answers the same question". Both halves
-	/// were wrong: the barriers state their share, and the buffer comparison answers a different
-	/// question - whether healing would be needed, not whether the hit is large.
+	/// The buffer comparison does not replace this threshold: it answers whether healing would be
+	/// needed, not whether the hit is large.
 	/// </remarks>
 	private static float LargeShieldShare => DefensiveValues.LargestStatedBarrierShare;
 

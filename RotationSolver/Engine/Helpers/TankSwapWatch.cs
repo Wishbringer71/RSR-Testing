@@ -1051,7 +1051,7 @@ internal static partial class TankSwapWatch
 		}
 
 		// Any cast aimed at him, from its start: its target is fixed until it resolves. The tankbuster recognition
-		// (DataCenter.IsHostileCastingTank) answers only in the last GCD before the hit, too late to hold here - a
+		// (DataCenter.IsHostileCastingTank) answers only in the answer window before the hit, too late to hold here - a
 		// provoke during the cast would change nothing about it and its hit would count against the enemy below.
 		if (source.IsCasting && source.CastTargetObjectId == holder.GameObjectId)
 		{

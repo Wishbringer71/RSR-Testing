@@ -24,7 +24,7 @@
 {"k":"CustomRotation.AntiKnockbackAbility(IAction, out IAction?)","c":"a8c4332c9df3","t":"e777a1c650cd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AntiKnockbackReady","c":"724bb757222e","t":"d41cf951d7db","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
 {"k":"CustomRotation.AnyAwakeAttacker()","c":"ac58ba1bd16b","t":"b6fdba6a8968","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.AnyOtherLivingRaiser()","c":"8361dbe9ae18","t":"c9abf7e3d99c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.AnyOtherLivingRaiser()","c":"8361dbe9ae18","t":"9a31c35c03ce","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
 {"k":"CustomRotation.AnyTriggerInEffect(IBaseAction[], bool)","c":"44df731b02be","t":"85aa53185f83","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AnyTriggerOn(IBattleChara?, IBaseAction[])","c":"55f2314a8927","t":"26a3f066c3c1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AreaBesideFetches(IBaseAction?, IBattleChara)","c":"86d416c0e800","t":"3c7499d08c4a","w":"session-1775","s":"2027-01-01T07:35Z","v":[]}
@@ -225,7 +225,7 @@
 {"k":"CustomRotation.HoldsForOthersOrOutdamages(IBaseAction, IBaseAction, ReadOnlySpan<IBaseAction>)","c":"b31d58914990","t":"8f6a2aad2445","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
 {"k":"CustomRotation.HoldsLimitBreakPvP","c":"66b2af7fb7b3","t":"41664c272367","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HolySheltronPays()","c":"75015128954b","t":"9b55a2e7060b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.HostileOutputPercent(IBattleChara)","c":"26e7fdde1e18","t":"8488ca9f194b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.HostileOutputPercent(IBattleChara)","c":"26e7fdde1e18","t":"b17e11802167","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
 {"k":"CustomRotation.HostileTarget","c":"3e4d10980cd1","t":"21e33505f9ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.HotAgainstDot(out IAction?)","c":"7ea1770e6b13","t":"411eb4f8f1c4","w":"session-1800","s":"2027-01-01T08:54Z","v":[]}
 {"k":"CustomRotation.HotAgainstDotByJob(out IAction?)","c":"428f821c8db0","t":"83cadc89f8a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
@@ -342,7 +342,7 @@
 {"k":"CustomRotation.MeleeWorthWaitingFor(IBaseAction, IBaseAction, IBaseAction?)","c":"28b4e6ea5565","t":"1cab1cf783bb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.MergedStatus","c":"8c83cb334944","t":"49b454d7a2df","x":"Returns the merged status: every flag set in AutoStatus or in CommandStatus.","why":"Names AutoState, which is a different member (whether RSR is on); merged are AutoStatus and CommandStatus, RotationSolver/Engine/State/DataCenter.cs:333; RotationSolver/Rotations/Core/CustomRotation_BMRTimeline.cs:227, 244","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CustomRotation.MitigationDeadline(TankbusterForecast.Cast)","c":"f2c4ec272a07","t":"c63519f68a64","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.MitigationDebuffDuration","c":"fed4a6841746","t":"9c1d740f5893","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.MitigationDebuffDuration","c":"fed4a6841746","t":"7db436393d9a","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
 {"k":"CustomRotation.MitigationDebuffDurationOf(StatusID[])","c":"ba94a489b253","t":"3b819d6de776","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.MitigationSparesNothing()","c":"6bb935d5036c","t":"0b3a30435631","w":"session-1773","s":"2027-01-01T07:23Z","v":[]}
 {"k":"CustomRotation.MobsTime","c":"75f98b0c2149","t":"05d5af595c7d","x":"True when at least as many visible hostiles as the auto defence number stand within the job's range.","why":"It returns a count test, not a time, RotationSolver/Engine/State/DataCenter.cs:636-657","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -552,7 +552,7 @@
 {"k":"CustomRotation.SurveyStuns(float, out int, out bool, out bool)","c":"4ea2181b2657","t":"9bcf0e59852e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.SwiftHelps()","c":"5f8940254cf2","t":"19b2b2ca1ae7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.SwiftcastBeforeGcd(out IAction?)","c":"9fc8b183d8b2","t":"f09499a78e88","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.SwiftcastComingForRaise","c":"d01463e90d29","t":"94e63e83350b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.SwiftcastComingForRaise","c":"d01463e90d29","t":"3537795c2f07","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
 {"k":"CustomRotation.SwiftcastForDamage","c":"d5746fd04470","t":"a26615b5690a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.SwiftcastKeptForRaise","c":"4d2587459c3c","t":"e1d4f8b4a74d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.SwiftcastWaitsForRaise","c":"b50bc3903be8","t":"6d7869064a70","w":"session-2026-12-31","s":"2026-12-31T19:26Z","v":[]}

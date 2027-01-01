@@ -124,7 +124,7 @@
 {"k":"SMN_Reborn.TitanTime(out IAction?)","c":"2b530089293a","x":"Gives the Titan summon of the level: Summon Titan II, below it Summon Titan, below that or without its quest Summon Topaz.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"SMN_Reborn.TraceSearingLight()","c":"29f2c66044b1","t":"042b9aed3bc8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"SMN_Reborn.TryLuxSolaris(bool, out IAction?)","c":"83280a6037e7","t":"1c3516a24905","w":"session-1744","s":"2027-01-01T03:56Z","v":[]}
-{"k":"SMN_Reborn.TryRekindle(out IAction?)","c":"d4cbf6531be4","t":"b01ce4dec17e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SMN_Reborn.TryRekindle(out IAction?)","c":"d4cbf6531be4","t":"216169b9d7b7","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
 {"k":"SMN_Reborn.UpdateInfo()","c":"f3438893811a","t":"fc0135d62406","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SMN_Reborn.UseFillers(out IAction?)","c":"58edd865713c","x":"Gives the filler GCD: Ruin IV once no primal or demi is left out and no attunement remains, then the area spells, then the single-target ones, each with the demi versions first and the plain Ruin or Outburst of the level last.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
 {"k":"SMN_Reborn.UsePrimalFollowUps(out IAction?)","c":"c33b4c6a6b83","x":"Gives the GCDs a primal leaves behind: Slipstream, Crimson Cyclone when standing and close enough or allowed by option, Crimson Strike, then the attunement spells, area before single. The attunement spells go before Slipstream when it would land after Searing Light ends. Then Aethercharge below Dreadwyrm Trance, and Ruin IV when Ruby Rite could not go.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
@@ -273,7 +273,7 @@
 {"k":"SummonerRotation.ModifyUmbralImpulsePvE(ref ActionSetting)","c":"f9a3425088e4","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.ModifyWyrmwavePvE(ref ActionSetting)","c":"809b920a0a4b","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.MountainBusterPvEReady","c":"e723de1ad9d4","s":"2026-12-31T18:00Z"}
-{"k":"SummonerRotation.NextBigSummonIsBurst","c":"a8757790590a","t":"21e06d6b615c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"SummonerRotation.NextBigSummonIsBurst","c":"a8757790590a","t":"033f429f5efe","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
 {"k":"SummonerRotation.NoAttunement","c":"895893c00f7f","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.NoElementalSummon","c":"0e26fc45fc7c","s":"2026-12-31T18:00Z"}
 {"k":"SummonerRotation.NoPrimalReady","c":"dcd2fccf4768","s":"2026-12-31T18:00Z"}

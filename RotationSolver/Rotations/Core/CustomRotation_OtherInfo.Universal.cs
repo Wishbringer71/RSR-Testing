@@ -459,8 +459,7 @@ public partial class CustomRotation
 	/// </para>
 	/// <para>
 	/// Reprisal carries one figure at every level: its Enhanced trait extends the debuff from 10s to
-	/// 15s and leaves the 10% alone. An earlier version of this method split it by level into 10%
-	/// and 15%, which was wrong, and the level it read now serves only
+	/// 15s and leaves the 10% alone. The level serves only
 	/// <see cref="MitigationDebuffDuration"/>, where the trait does change the answer.
 	/// </para>
 	/// </remarks>

@@ -489,9 +489,8 @@ public static partial class Watcher
 						{
 							// The Add sits in the condition above: it reports whether it actually added,
 							// so the membership test and the insertion are one lookup instead of a walk
-							// over the set followed by an insertion. Upstream now carries that form too,
-							// so the second Add this fork used to have here would always report false
-							// - the id having just been inserted - and the store would never be saved.
+							// over the set followed by an insertion. A second Add here would always report
+							// false - the id having just been inserted - and the store would never be saved.
 							_ = OtherConfiguration.SaveHostileCastingKnockback();
 						}
 					}

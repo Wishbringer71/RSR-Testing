@@ -17,17 +17,15 @@ internal static partial class CancelCastUpdater
 	/// it any longer (concept 07, "Einen Heilzauber abbrechen, den andere überflüssig gemacht haben", A545, A1730).
 	/// </summary>
 	/// <remarks>
-	/// <para>It used to ask whether anybody still called for a heal spell. That flag reads the forecast as well, and the
-	/// forecast drops out as soon as a falling trend levels off - with nobody healed, a heal begun for a predicted
-	/// danger was broken off and begun again at the next hit. It also broke off casts that are no threshold heal at
-	/// all: a barrier on a tank at full health, such as the Adloquium before Recitation runs out (A314). Both stayed
-	/// hidden while the setting had no effect; it only reaches the casts since upstream 7.5.7.5 (A332).</para>
+	/// <para>Not whether anybody still calls for a heal spell: that flag reads the forecast as well, and the forecast drops
+	/// out as soon as a falling trend levels off - with nobody healed, a heal begun for a predicted danger would be
+	/// broken off and begun again at the next hit. It would also break off casts that are no threshold heal at
+	/// all: a barrier on a tank at full health, such as the Adloquium before Recitation runs out (A314, A332).</para>
 	///
-	/// <para>Then it took any rise of the target's health for healing, and the own heal in flight for a need met. The
-	/// option's text names another healer's healing. In one evening's log ten of eleven "heal stopped" came after the
-	/// cast's own effect had arrived - the server had resolved it, the game ignored the cancel and the heal landed in
-	/// full -, set off by the tick of natural regeneration (1 % of maximum HP) and the own heal counted ahead. So a cast whose
-	/// own effect has arrived is no longer judged, and only healing by another counts (<see cref="HealFromOthers"/>).</para>
+	/// <para>Only healing by another counts, as the option's text names it (<see cref="HealFromOthers"/>): any rise of the
+	/// health would take in the tick of natural regeneration (1 % of maximum HP) and the own heal counted ahead. A cast
+	/// whose own effect has arrived is not judged: the server has resolved it, the game ignores the cancel, and the heal
+	/// lands in full.</para>
 	///
 	/// <para>An area heal runs on while area damage on the party is announced: it is the cushion or the barrier for it then.</para>
 	/// </remarks>

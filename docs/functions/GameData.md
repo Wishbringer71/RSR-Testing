@@ -16,7 +16,7 @@ Entry point for the RotationSolver GameData program. (1× bestätigt)
 |---|---|---|
 | FindSolutionRoot(string) | Returns the nearest directory, from the given one upwards, that contains RotationSolver.sln, or null when none does. | beschrieben |
 | Main(string\[\]) | Reads the game's sheets, overwrites the generated .resx files under RotationSolver.SourceGenerators/Properties and downloads the opcode list for the last one. | beschrieben |
-| ResolveSqpackPath(string\[\]) | The game's sqpack directory, or null when none of the sources names an existing one. | 1× bestätigt |
+| ResolveSqpackPath(string\[\]) | The game's sqpack directory, or null when none of the sources names an existing one. | beschrieben |
 
 ## GameData:Util
 

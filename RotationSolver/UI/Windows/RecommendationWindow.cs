@@ -25,9 +25,8 @@ namespace RotationSolver.UI.Windows;
 /// and its status - stands below the scrolled content, always in sight; a <see cref="List"/> spreads over as many columns
 /// as keep the window no taller than wide while every column keeps 50 characters and all fit the screen.
 ///
-/// It used to size itself with ImGuiWindowFlags.AlwaysAutoResize while the cards wrapped their text at the window's
-/// edge, so the content never asked for more width than it had: in Dear ImGui the team window opened 116 px wide, its
-/// title cut off, and could not be resized (A654).
+/// Not ImGuiWindowFlags.AlwaysAutoResize: the cards wrap their text at the window's edge, so the content never asks for
+/// more width than it has - in Dear ImGui the team window opens 116 px wide, its title cut off, and cannot be resized (A654).
 /// </summary>
 internal abstract class RecommendationWindow : Window
 {

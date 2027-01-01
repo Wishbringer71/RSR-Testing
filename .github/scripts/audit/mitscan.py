@@ -10,9 +10,8 @@ split it ran inline and a broken pattern would have reported a clean tree.
 """
 import os, re, sys
 
-# What counts as a mitigation is not listed here any more. It used to be 35 names typed out, which
-# is the ageing form Parnas calls lack of movement: the list was right when it was written, and a
-# job action added later was simply invisible to the scan without anything failing.
+# What counts as a mitigation is not listed here: a list of names is right when it is written, and a job
+# action added later stays invisible to the scan without anything failing (Parnas: lack of movement).
 #
 # The tree states it itself - every one of these actions names its own figure in its effect text -
 # and generate_defensive_values.py reads those texts into DefensiveValues.g.cs. Asking the generated

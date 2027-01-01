@@ -303,7 +303,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | IsOtherPartyMember(ulong, ulong) | Whether this object is a party member other than the one with exceptId: a cast aimed at him is his. | 1× bestätigt |
 | IsOwnPartyMarker(ulong) | Whether a marker sits on the player or a member of his own party, Duty Support companions included whatever the NPC party setting says: they share the stack as a player would. | 1× bestätigt |
 | IsPackTimeToKillKnown | False while no hostile in combat has a measured fall; PackTimeToKill is PositiveInfinity then. | 1× bestätigt |
-| IsPhysicalDamageIncoming() | Determines whether any hostile is casting an action whose attack type is slashing, piercing, blunt or shot ( AttackType rows 1 to 4). | 1× bestätigt |
+| IsPhysicalDamageIncoming() | Determines whether any hostile is casting an action whose attack type is slashing, piercing, blunt or shot ( AttackType rows 1 to 4). | beschrieben |
 | IsPluginLoaded(string, string) | True when an installed plugin with this display name or internal name is loaded; case is ignored. | beschrieben |
 | IsPvP | = Territory?.IsPvP ?? false | abgeleitet |
 | IsRotationTypeAllowed(Job, RotationType) | True when a rotation of this type may be used on the job: always for Blue Mage and Beastmaster, otherwise only the player's type, or Evolved for jobs that have no other. That list of jobs is empty, so the type has to be Reborn. | beschrieben |
@@ -328,7 +328,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | KnownTankbusterAtPlayer() | True when a tankbuster is known to be aimed at the player: by marker, by a listed or measured cast, or by a BossModReborn prediction that names him. | beschrieben |
 | LargeAreaCast(bool) | True in combat when a listed area cast, interruptible or not, reaches the party within the last GCD before it lands and is expected to take at least a large barrier's share of HP. Records the announced damage; sparesGazes leaves out gazes. | beschrieben |
 | LargeAreaToMitigate | The same question asked for a mitigation, which spares a gaze where the size rule is on (concept 13, "Gegen einen Blick keine Gruppenminderung"). | 1× bestätigt |
-| LargeShieldShare | What a large shield absorbs, as a share of maximum HP: the point from which an area hit counts as a big one regardless of how healthy the party is. | 1× bestätigt |
+| LargeShieldShare | What a large shield absorbs, as a share of maximum HP: the point from which an area hit counts as a big one regardless of how healthy the party is. | beschrieben |
 | LargestPack(float) | The most fighting enemies within a radius of one of them, that one included; the centre within the player's reach. | 1× bestätigt |
 | LargestPartyHitEndangers(out string) | Whether a raidwide as large as the largest this fight has shown would put an unprotected member into the critical class, named in who; true without a name while the fight has shown none (concept 01, "Mondflöte", \*Sicherheit\*). | beschrieben |
 | LastComboAction | Returns the action the game's combo stands on; None when the combo has run out or that action is neither a weaponskill nor a spell. | beschrieben |

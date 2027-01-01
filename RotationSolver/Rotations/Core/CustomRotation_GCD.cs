@@ -474,10 +474,9 @@ public partial class CustomRotation
 	/// Is anyone besides the player still standing who could take this raise?
 	///
 	/// This is what the "only healer" hard cast modes mean to ask: hard casting costs eight seconds
-	/// of GCD and is only worth it when nobody else can do it instead. The branches used to build
-	/// two sets of party healers and compare their sizes, which counted healers rather than raisers,
-	/// excluded the player from both - so a lone healer compared 0 == 0 behind a "&gt; 0" guard and
-	/// never hard cast at all - and could not express "nobody else" in the first place.
+	/// of GCD and is only worth it when nobody else can do it instead. Comparing the sizes of two
+	/// sets of party healers does not answer it: that counts healers rather than raisers and, with the
+	/// player in neither set, leaves a lone healer without a hard cast.
 	///
 	/// The reference set lives in <see cref="DataCenter.AnyLivingRaiser(bool, bool)"/>, shared with
 	/// the Phoenix Down decision, which asks the same question with the player counted.

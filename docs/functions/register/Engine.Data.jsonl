@@ -84,7 +84,7 @@
 {"k":"PluginCompatibility.EnsureCache()","c":"2475431a5002","x":"Rereads the names of installed and loaded plugins when the last reading is a second old. The caller must hold the cache lock.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PluginCompatibility.IsPluginEnabled(string)","c":"8ba16fe98140","x":"Checks whether a plugin is loaded now, by display or internal name in any case; up to a second old. False for an empty name.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"PluginCompatibility.IsPluginInstalled(string)","c":"1f65b1a2e621","x":"Checks whether a plugin is installed, loaded or not, by display or internal name in any case; up to a second old. False for an empty name.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"PredictedDamageType","c":"865ad15af10b","t":"3af8e9ee193f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"PredictedDamageType","c":"865ad15af10b","t":"6aa27763fcb8","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
 {"k":"RaidLangs","c":"54776f759081","x":"Describes a JSON file of per-language replacements for sync and text entries. Nothing in the plugin uses it.","w":"writer-03-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RaidLangs.Lang","c":"2d768a830e42","t":"95422b608978","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"RaiseType","c":"b18c63b128f1","t":"91ccb3f0aa88","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}

@@ -58,13 +58,12 @@ public partial struct ActionTargetInfo
 				// for this check to decide: a Summoner already at the boss (0 yalms) gains only damage
 				// from the gap closer and runs no risk.
 				// Asking about a landing point there would test the spot he already stands on, and an
-				// area under the boss withheld the ability from a player already standing in it. Where
+				// area under the boss would withhold the ability from a player already standing in it. Where
 				// he stands is a different question, and refusing the action does not answer it: he is
 				// already there.
 				//
-				// 0 yalms means hitbox to hitbox, the distance the game shows (StandsAtTarget). This
-				// used to exempt only a player whose centre was inside the target's ring, and kept
-				// measuring a path shorter than his own hitbox when the rings merely touched. The
+				// 0 yalms means hitbox to hitbox, the distance the game shows (StandsAtTarget):
+				// rings that merely touch already count, not only a centre inside the target's ring. The
 				// Summoner's fallback block reads the same measure. As soon as any distance remains,
 				// the landing point at the hitbox edge is measured (BossModReborn tests the end point,
 				// not the way there; concept 03, "Sicherheit des Landepunkts"); how far a player may run

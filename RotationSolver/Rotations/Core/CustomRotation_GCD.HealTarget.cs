@@ -200,22 +200,22 @@ public partial class CustomRotation
 	/// <summary>
 	/// Is the rotation still going to spend Swiftcast on the raise?
 	///
-	/// The hard cast branches used to ask <c>SwiftcastPvE.Cooldown.IsCoolingDown</c>, which answers
-	/// a different question and leaves a state they cannot get out of. For a healer this rotation
+	/// Not <c>SwiftcastPvE.Cooldown.IsCoolingDown</c>, which answers a different question and leaves
+	/// the hard cast branches a state they cannot get out of. For a healer this rotation
 	/// spends Swiftcast on the raise path alone - the two other triggers in CustomRotation_Ability
 	/// are gated on JobRole.RangedMagical - so with RaisePlayerBySwift off it is never spent, never
-	/// enters recovery, the hard cast branch never fires, and nobody is raised at all. The setting
+	/// enters recovery, the hard cast branch would never fire, and nobody would be raised at all. The setting
 	/// only promises not to spend Swiftcast on raises, not to stop raising.
 	///
-	/// With the setting on, `!SwiftcastComingForRaise` equals the old `IsCoolingDown` in every
+	/// With the setting on, `!SwiftcastComingForRaise` equals `IsCoolingDown` in every
 	/// combination; it differs only for setting-off with Swiftcast ready, which is exactly the
-	/// state that raised nobody.
+	/// state in which that question raises nobody.
 	///
 	/// <c>EnoughLevel</c> closes the same hole one level down. <c>IsCoolingDown</c> reads the recast
 	/// timer (<see cref="ActionIdHelper.IsCoolingDown"/>), and an action the player cannot cast at
 	/// all has no timer running - so a raiser below Swiftcast's level, or synced under it in older
-	/// content, reported "Swiftcast is ready" forever. With the setting on that shut every hard cast
-	/// branch while the Swiftcast path itself failed on CanUse, and nobody was raised by either.
+	/// content, reads as "Swiftcast is ready" forever. With the setting on that would shut every hard cast
+	/// branch while the Swiftcast path itself fails on CanUse, and nobody would be raised by either.
 	/// Raise comes well before Swiftcast, so the gap is a real span of levels rather than a corner
 	/// case. At full level EnoughLevel is true and nothing changes. The same holds for a Swiftcast switched off (A1540).
 	/// </summary>

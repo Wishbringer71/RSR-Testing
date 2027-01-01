@@ -88,8 +88,8 @@ internal sealed class PhoenixDownItem : BaseItem
 	/// <summary>
 	/// Would the game let this feather go out on this corpse, right now?
 	///
-	/// This used to ask <see cref="ObjectHelper.CanBeRaised"/>, which runs CanUseActionOnTarget
-	/// against the Raise spell. That is the wrong question for an item, and it is wrongest for the
+	/// Not <see cref="ObjectHelper.CanBeRaised"/>, which runs CanUseActionOnTarget against the Raise
+	/// spell. That is the wrong question for an item, and it is wrongest for the
 	/// only people a feather is for: a tank or a damage job has no Raise. The client's action status
 	/// answers for level and learning - BadStatus carries 573, "Not learned or not high enough
 	/// level", for exactly that reason - so a check phrased as a spell can fail on the carrier

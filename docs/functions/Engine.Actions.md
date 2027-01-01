@@ -377,7 +377,7 @@ The Phoenix Down as an item that raises the picked dead member. Goes with the se
 | PlayerOutlivesTheCast | Whether the player is expected to live through the feather's cast: his health is not falling on balance, or the self-correcting forecast puts his fall past the cast ( ObjectHelper.GetCorrectedTTK). | beschrieben |
 | RaisePending | A raise with this feather is due: the setting allows it, a feather is in the bag, and the game would take it on the body RSR picked - its recast included, which the feather shares with every medicine. | 1× bestätigt |
 | SwitchForAllJobs | = true | abgeleitet |
-| TargetAcceptsTheFeather(IBattleChara) | Would the game let this feather go out on this corpse, right now? | 1× bestätigt |
+| TargetAcceptsTheFeather(IBattleChara) | Would the game let this feather go out on this corpse, right now? | beschrieben |
 
 ## SpecialActionType
 

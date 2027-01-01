@@ -209,7 +209,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 
 	// Lowest percentage first, and the caster himself when there is nobody else.
 	//
-	// It used to be TargetType.LowHP, which sorts by CURRENT health points, not by share. Those are
+	// Not TargetType.LowHP, which sorts by CURRENT health points, not by share. Those are
 	// different questions and the difference decides who gets the heal: a caster at full health can
 	// hold fewer points than a tank at half, because the pools differ by that much. The sort then
 	// hands back somebody who needs nothing while the tank keeps falling - and the cast is spent.

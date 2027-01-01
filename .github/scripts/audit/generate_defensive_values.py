@@ -830,7 +830,7 @@ def self_test():
     """Drive the extraction against constructed effect texts.
 
     Without this a changed sheet format would produce an empty or half-filled table and nothing
-    would fail - the generated file would simply stop carrying the actions it used to.
+    would fail - the generated file would simply carry fewer actions.
     """
     cases = [
         ("Reduces damage taken by 20%. Duration: 20s", {"Self": 0.2}),

@@ -104,9 +104,8 @@ internal static partial class BossModUpdater
 	{
 		// All BMR subscribers target the same plugin; the readiness check is cached in
 		// IPCSubscriber_Common.IsReady, so polling it each update picks up BossMod being enabled or
-		// disabled after RSR has started. This fork used to keep a five-second interval of its own
-		// here for exactly that reason - with the cache now on the other side, that was a second
-		// cache stacked on the first, and ResetAvailabilityCheck went with it.
+		// disabled after RSR has started. An interval of its own here would only stack
+		// a second cache on that one.
 		if (!BMRTimeline_IPCSubscriber.IsEnabled)
 		{
 			DataCenter.ResetBmrData();

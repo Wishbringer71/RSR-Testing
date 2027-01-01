@@ -916,7 +916,6 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [DataCenter.IsCastInAnswerWindow(IBattleChara?, Func\<Action, bool\>)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.IsCastingAreaVfx()](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.LargeAreaToMitigate](Engine.State.DataCenter.md#datacenter)
-- [DataCenter.LargeShieldShare](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.LastResortDeficitNow(IBattleChara, float, out float, float, out float)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.LearnedAreaShare(uint)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.NoteUnconfirmedReading(string, uint, float)](Engine.State.DataCenter.md#datacenter)

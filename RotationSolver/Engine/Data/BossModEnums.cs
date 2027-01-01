@@ -57,12 +57,6 @@ public enum SpecialMode
 /// values as below. <see cref="SpecialMode"/> agrees with its neighbour in that file as well
 /// (Normal, Pyretic, NoMovement, Freezing, Misdirection).
 /// </para>
-/// <para>
-/// This remark previously said the other enum was "not reachable from the build environment". That
-/// was asserted, never measured: raw.githubusercontent.com answers from here, and the file is one
-/// request away. The reachable path was found by asking for it - the same lesson as Troubadour
-/// being taken for magic-only until a search said otherwise.
-/// </para>
 /// </remarks>
 public enum PredictedDamageType
 {

@@ -284,11 +284,10 @@ SET_SOURCES = (
 # fire for as long as the party stays out of combat.
 SET_CLEAR = re.compile(r'DataCenter\.TargetedPartyMembers\.Clear\(\)')
 
-# The other rule in this file that used to decide on an invented number. The bound on the
-# Sanctus hold is that the incoming damage must stay manageable; that was a made-up enemy-output
-# figure and is now the measured question "does anyone actually fall inside the GCD this costs".
-# Losing the call puts the invented number back in charge, and the optional ceiling must stay off by
-# default or it decides again on a figure nobody measured.
+# The other rule in this file that must not decide on an invented number. The bound on the
+# Sanctus hold is that the incoming damage must stay manageable: the measured question "does anyone
+# actually fall inside the GCD this costs". Without that call only a set enemy-output figure decides,
+# and the optional ceiling must stay off by default for the same reason.
 
 # Third decision of the same kind, in DataCenter: whether an incoming area cast is worth its
 # mitigation cooldown. It hangs on a measured share rather than on a set figure, and its fallback for

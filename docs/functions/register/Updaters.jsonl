@@ -81,7 +81,7 @@
 {"k":"CancelCastUpdater.AnyoneNeedsHeal(IBattleChara)","c":"862b071451d1","t":"7c6dee350702","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
 {"k":"CancelCastUpdater.AreaHealReaches(IBattleChara, IBattleChara?)","c":"061c53476c7f","t":"e593287ee719","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
 {"k":"CancelCastUpdater.EmergencyHealOverCast(IPlayerCharacter)","c":"c67d2e3ed921","t":"4dc06d24703a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"CancelCastUpdater.HealMadeNeedlessByOthers(IPlayerCharacter, IBattleChara?)","c":"c57906384584","t":"1fadd7c9d8e4","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
+{"k":"CancelCastUpdater.HealMadeNeedlessByOthers(IPlayerCharacter, IBattleChara?)","c":"c57906384584","t":"7744f7cafd5a","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
 {"k":"CancelCastUpdater.NeedsHeal(IBattleChara, float)","c":"4ef6b875fec6","t":"9ce08e204454","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
 {"k":"CancelCastUpdater.NoteHealNeed(IBattleChara)","c":"9ff7f9e14965","t":"cb37a211e93d","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
 {"k":"CancelCastUpdater.NoteHealNeeds(IBattleChara)","c":"c206b45eb9db","t":"0b0d4d3315ea","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}

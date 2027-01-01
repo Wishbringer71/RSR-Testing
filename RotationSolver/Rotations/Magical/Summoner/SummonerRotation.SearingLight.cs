@@ -262,7 +262,7 @@ public partial class SummonerRotation
 	/// again this session: gauge first, then button, then the order (the burst summon follows every
 	/// other one, and a fight starts with it).
 	///
-	/// Either reading used to be enough, so the order overrode the game. It cannot see the game set the
+	/// The order never overrides what the game names: it cannot see the game set the
 	/// order back, nor a demi summoned while the rotation was not running, and a wrong "yes" is the
 	/// costly error: the saved Aetherflow waits for a phase that does not come. A wrong "no" spends it
 	/// a few GCDs ahead of the burst.

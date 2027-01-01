@@ -38,7 +38,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | AntiKnockbackAbility(IAction, out IAction?) | Determines if an anti-knockback ability can be used. True if the anti-knockback ability can be used; otherwise, false. | 1× bestätigt |
 | AntiKnockbackReady | Whether the role's anti-knockback action - Surecast for healers and casters, Arm's Length for everyone else - can be pressed now and its effect is not up yet. | beschrieben |
 | AnyAwakeAttacker() | Whether an awake enemy attacks the party: the fight a sleeper is kept out of goes on. | 1× bestätigt |
-| AnyOtherLivingRaiser() | Is anyone besides the player still standing who could take this raise? | 1× bestätigt |
+| AnyOtherLivingRaiser() | Is anyone besides the player still standing who could take this raise? | beschrieben |
 | AnyTriggerInEffect(IBaseAction\[\], bool) | A trigger is in effect from its use until the duration its own effect text states, and only while it has no charge back - a trigger that still holds a charge does not stretch, as the job rules had it before. | 1× bestätigt |
 | AnyTriggerOn(IBattleChara?, IBaseAction\[\]) | Whether a trigger in effect lies on the chosen target. | 1× bestätigt |
 | AreaBesideFetches(IBaseAction?, IBattleChara) | Whether this action strikes the enemy with an area whose radius spans from the player to the enemy's centre. | beschrieben |
@@ -237,7 +237,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | HoldSingleDefenseForDamage(bool, string) | HoldSingleDefense for a hold that keeps a weave free for damage, with the same limit as HoldAreaDefenseForDamage. A pull without a tankbuster has no last weave: there the hold yields to danger alone. True while the hold stands. | 1× bestätigt |
 | HoldsLimitBreakPvP | Whether the job keeps its Limit Break in PvP for an own action that is about to come back and belongs with it. | 1× bestätigt |
 | HolySheltronPays() | Whether the barrier of Holy Sheltron pays: an enemy has the player as his target and spends it, or one stands where it bursts when nobody does (concept 25, "PvP: Jobs", A1495). | 1× bestätigt |
-| HostileOutputPercent(IBattleChara) | What share of its damage output a hostile still has, in percent, given the throttles on it. | 1× bestätigt |
+| HostileOutputPercent(IBattleChara) | What share of its damage output a hostile still has, in percent, given the throttles on it. | beschrieben |
 | HostileTarget | The last attacked hostile target. | 1× bestätigt |
 | HotAgainstDot(out IAction?) | A heal over time on a party member whom an enemy's damage over time, with the announced hits of known size, takes below the single-heal threshold before a heal over time laid now would run out (concept 08, "Schaden über Zeit: HoT gegen … | beschrieben |
 | HotAgainstDotByJob(out IAction?) | The job's heals over time against an enemy's damage over time, through TryHotAgainstDot. | 1× bestätigt |
@@ -349,7 +349,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | MeleeWorthWaitingFor(IBaseAction, IBaseAction, IBaseAction?) | Whether a melee job's ranged attack should wait because the player is closing on his target: reaching the range of the combo starter in t seconds, waiting pays while t \< GCD \* (1 - ranged potency / starter potency) - the whole sequence … | 1× bestätigt |
 | MergedStatus | Returns the merged status: every flag set in AutoStatus or in CommandStatus. | beschrieben |
 | MitigationDeadline(TankbusterForecast.Cast) | Seconds from now until the last moment a mitigation pressed for cast still reaches the server before the snapshot at the end of the cast: the cast's rest less the measured round trip of a press (concept 09, "Spielerweite Sperre und Frist" … | 1× bestätigt |
-| MitigationDebuffDuration | The duration of Reprisal's debuff at the player's synced level, from the game - the figure Addle and Feint share with it today ( MitigationDebuffDurationOf). | 1× bestätigt |
+| MitigationDebuffDuration | The duration of Reprisal's debuff at the player's synced level, from the game - the figure Addle and Feint share with it today ( MitigationDebuffDurationOf). | beschrieben |
 | MitigationDebuffDurationOf(StatusID\[\]) | The duration at the player's synced level of the enemy mitigation debuff the given statuses belong to: the action that lays them ( DefensiveValues.MitigatingStatusesByActionId) and its duration from the game ( DefensiveValues.DurationOf). | 1× bestätigt |
 | MitigationSparesNothing() | Whether a mitigation on the tank would spare nothing now: Hallowed Ground or Superbolide keeps every hit off him, or Holmgang, Walking Dead or Undead Rebirth keeps him above zero while he stands at the line his invulnerability goes at. | beschrieben |
 | MobsTime | True when at least as many visible hostiles as the auto defence number stand within the job's range. | beschrieben |
@@ -535,7 +535,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | SurveyStuns(float, out bool, out bool) | Surveys the stun state of the hostiles an area action would actually hit. How many hostiles were inside the radius. Zero means neither flag says anything. | 1× bestätigt |
 | SurveyStuns(float, out int, out bool, out bool) | As SurveyStuns(float, out bool, out bool), and additionally reports how many of the hostiles inside the radius are stunned. | 1× bestätigt |
 | SwiftcastBeforeGcd(out IAction?) | Swiftcast for a waiting raise, named by the GCD path only once no ability fits before the GCD any more (concept 11, "Im späten Webfenster, nicht im ersten"): named earlier, it would be the next GCD for every ability that reads it, and go … | 1× bestätigt |
-| SwiftcastComingForRaise | Is the rotation still going to spend Swiftcast on the raise? | 1× bestätigt |
+| SwiftcastComingForRaise | Is the rotation still going to spend Swiftcast on the raise? | beschrieben |
 | SwiftcastForDamage | Whether damage may take Swiftcast: where nothing is held for a raise, or where the player chose it explicitly. | 1× bestätigt |
 | SwiftcastKeptForRaise | Swiftcast is held for this job's raise: the raise and Swiftcast are learned at the current level, and the player raises with Swiftcast ("Raise with Swiftcast or Dualcast") and has someone to raise. | 1× bestätigt |
 | SwiftcastWaitsForRaise | A raise would go out now if Swiftcast ran, and the player raises with it: no damage switch of a rotation takes it first (concept 11, "Swiftcast bleibt für die Wiederbelebung bereit", A1695). | beschrieben |

@@ -292,7 +292,7 @@
 {"k":"DataCenter.IsOtherPartyMember(ulong, ulong)","c":"6d9059b05305","t":"d83765edc377","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsOwnPartyMarker(ulong)","c":"2f9e3c90fb51","t":"36cdb4a8f99b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsPackTimeToKillKnown","c":"4f5170410e15","t":"6b8311c8464a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.IsPhysicalDamageIncoming()","c":"882eaecea40d","t":"fc7a194c59d0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.IsPhysicalDamageIncoming()","c":"882eaecea40d","t":"a748062965d4","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
 {"k":"DataCenter.IsPluginLoaded(string, string)","c":"b797c66177c2","x":"True when an installed plugin with this display name or internal name is loaded; case is ignored.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.IsPvP","c":"5af2e29ebebb","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.IsRotationTypeAllowed(Job, RotationType)","c":"95aaace46078","x":"True when a rotation of this type may be used on the job: always for Blue Mage and Beastmaster, otherwise only the player's type, or Evolved for jobs that have no other. That list of jobs is empty, so the type has to be Reborn.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
@@ -322,7 +322,7 @@
 {"k":"DataCenter.KnownTankbusterAtPlayer()","c":"a667d384ae2c","t":"4e9ffed22a73","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
 {"k":"DataCenter.LargeAreaCast(bool)","c":"2c28168d08fc","t":"ec1c878da2c6","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.LargeAreaToMitigate","c":"b18ac5cf5ffd","t":"261738c16c96","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.LargeShieldShare","c":"280960cc7eea","t":"168c9d04a5da","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.LargeShieldShare","c":"280960cc7eea","t":"48538327bf9d","w":"session-1803","s":"2027-01-01T09:05Z","v":[]}
 {"k":"DataCenter.LargestPack(float)","c":"8b05cbdecc91","t":"006933ffc4eb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.LargestPartyHitEndangers(out string)","c":"882655ef1d94","t":"a8b6aac67ba0","w":"session-1750","s":"2027-01-01T04:42Z","v":[]}
 {"k":"DataCenter.LastComboAction","c":"94a9794cd172","x":"Returns the action the game's combo stands on; None when the combo has run out or that action is neither a weaponskill nor a spell.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}

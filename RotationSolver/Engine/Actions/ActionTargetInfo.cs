@@ -711,12 +711,8 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		// party member closest to dying would be the one dropped from the candidate list, which is
 		// exactly the one a heal is for.
 		//
-		// The condition is stated outright because the accident that used to cover it is gone. It
-		// once read right for the wrong reason: RecordedHP held hostiles only, so GetTTK returned
-		// NaN for every party member and the NaN branch let them through. Since A91 the history
-		// carries the party as well (TargetUpdater fills both), so GetTTK answers for members - and
-		// without this line the member closest to dying would be dropped from the heal candidates,
-		// which is precisely the one the heal is for.
+		// The NaN branch below does not cover it: the history carries the party as well (TargetUpdater
+		// fills both, A91), so GetTTK answers for members.
 		if (action.Setting.IsFriendly)
 		{
 			return true;
