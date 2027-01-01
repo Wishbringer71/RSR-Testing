@@ -381,8 +381,8 @@ public partial struct ActionTargetInfo
 
 			var priority = OtherConfiguration.DancePartnerPriority;
 			var playerId = Player.Object!.GameObjectId;
-			var partner = FirstByJobPriority(priority, m => m.GameObjectId != playerId && inReach.Contains(m.GameObjectId) && !m.HasStatus(false, PoorOrPartneredStatuses))
-				?? FirstByJobPriority(priority, m => m.GameObjectId != playerId && inReach.Contains(m.GameObjectId) && !m.HasStatus(false, PoorTargetStatuses));
+			// Another dancer and their partner count by rank: two partnerships work beside each other (concept 01, DNC).
+			var partner = FirstByJobPriority(priority, m => m.GameObjectId != playerId && inReach.Contains(m.GameObjectId) && !m.HasStatus(false, PoorTargetStatuses));
 			if (partner != null)
 			{
 				return partner;
@@ -1650,7 +1650,6 @@ public partial struct ActionTargetInfo
 	}
 
 	private static readonly StatusID[] PoorTargetStatuses = [StatusID.DamageDown_2911, StatusID.DamageDown, StatusID.Weakness, StatusID.BrinkOfDeath];
-	private static readonly StatusID[] PoorOrPartneredStatuses = [.. PoorTargetStatuses, StatusID.DancePartner, StatusID.ClosedPosition];
 
 	private static IBattleChara? FirstByJobPriority(List<Job> priority, Func<IBattleChara, bool> predicate)
 	{

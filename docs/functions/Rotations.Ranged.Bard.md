@@ -40,6 +40,7 @@ Rotation "Reborn", a BardRotation. (abgeleitet)
 | BiteBeatsArea(IBaseAction, out IAction?) | Gives the bite when its target does not carry it yet and it brings more than Ladonsbite or Quick Nock would on everything they hit. False on a target the boss-only option excludes, and when either action cannot be used. | beschrieben |
 | BurstMedicineWindow | = InBurstStatus | abgeleitet |
 | CanUseApexArrow(out IAction) | Decides when Apex Arrow goes. | beschrieben |
+| ComesByNextGcd(IBaseAction) | = Presses(song) && (!InCombat \|\| (song.Cooldown.IsCoolingDown && song.Cooldown.WillHaveOneChargeGCD())) | abgeleitet |
 | CountDownAction(float) | Defines logic for actions to take during the countdown before combat starts. | **verlässlich** |
 | DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: TroubadourPvE, base.DefenseAreaAbility(). | Auszug |
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: TroubadourPvE, base.DefenseSingleAbility(). | Auszug |
@@ -56,6 +57,7 @@ Rotation "Reborn", a BardRotation. (abgeleitet)
 | MAGERemainTime | = SongDuration(MagesBalladPvE) - MAGETime | abgeleitet |
 | MoveBackAbility(IAction, out IAction?) | As CustomRotation.MoveBackAbility: The ability that makes the character move back. Asks in this order, each under conditions of its own: RepellingShotPvE, base.MoveBackAbility(). | Auszug |
 | OpenerDots | = InCombat && CombatElapsedLess(7.5f) | abgeleitet |
+| SongIsNear | Whether no song plays and one this rotation presses comes back by the next GCD; before the fight any of them will do. | beschrieben |
 | SongTrackToSong(SongTrack) | Converts the configured song choice to the gauge's Song value; Song.None for an unknown choice. | beschrieben |
 | TryOpeningSong(out IAction?) | Starts a song in combat while none plays: the first available of the player's first, second and third song. | beschrieben |
 | TrySongTrackAction(SongTrack, out IAction?) | Turns an entry of the song order into its action: The Wanderer's Minuet, Mage's Ballad or Army's Paeon. False when that song cannot be sung now. | beschrieben |

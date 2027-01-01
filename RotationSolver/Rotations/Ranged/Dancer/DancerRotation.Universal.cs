@@ -79,20 +79,17 @@ public partial class DancerRotation
 	private static bool IsHamperedPartner(IBattleChara member)
 		=> member.HasStatus(false, StatusID.DamageDown_2911, StatusID.DamageDown, StatusID.Weakness, StatusID.BrinkOfDeath);
 
-	// Also not another dancer, nor another dancer's partner - the first choice skips both
-	// (ActionTargetInfo.FindDancePartner). Counted as available, with a second dancer in the party a
-	// partner of the other ranked above ours ended our partnership every 30 s, and Closed Position then
-	// picked the same partner again (review of A186). And not out of Closed Position's range, for the
-	// same reason: the choice skips them too (A223).
+	// Another dancer and another dancer's partner count by their rank: two partnerships work beside each other. What this
+	// takes as available has to be what the first choice (ActionTargetInfo.FindDancePartner) would take: a member only this
+	// one counted ended the partnership every 30 s, and Closed Position then picked the same partner again. So nobody out of
+	// Closed Position's range either (A223).
 	/// <summary>
 	/// Returns whether a member can be the dance partner now: not the player, alive, without Weakness, Brink of Death
-	/// or Damage Down, targetable, within the given range and without Dance Partner or Closed Position. Another dancer
-	/// who has no partner counts as available.
+	/// or Damage Down, targetable and within the given range. Another dancer and another dancer's partner count too.
 	/// </summary>
 	private static bool IsAvailablePartner(IBattleChara member, float range)
 		=> member != Player && !member.IsDead && !IsHamperedPartner(member) && !member.IsConditionCannotTarget()
-			&& member.DistanceToPlayer() <= range
-			&& !member.HasStatus(false, StatusID.DancePartner, StatusID.ClosedPosition);
+			&& member.DistanceToPlayer() <= range;
 
 	// A member's place in the dance partner priority: the index of the first job of theirs in the list.
 	// The partner named in the settings stands before all of them (concept 01, DNC, "Tanzpartner neu wählen", A1695).

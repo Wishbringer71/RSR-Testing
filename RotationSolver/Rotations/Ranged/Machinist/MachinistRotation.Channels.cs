@@ -51,13 +51,14 @@ public partial class MachinistRotation
 
 	/// <summary>
 	/// Whether Flamethrower beats the GCD it replaces and nothing waits on the channel. The Balance, Machinist Basic Guide:
-	/// "If gauge is not usable, beats filler on 2+" - the action's AoE count, checked by its targeting, and Hypercharge
-	/// neither usable nor coming ready in the channel; "Never beats Hypercharge, Chain Saw/Excavator, Drill/Bio"; "Ensure
+	/// "If gauge is not usable, beats filler on 2+"; with the Heat and Battery the filler brings and the auto-attacks the
+	/// channel stops, from three - the action's AoE count, checked by its targeting - and Hypercharge neither usable nor
+	/// coming ready in the channel; "Never beats Hypercharge, Chain Saw/Excavator, Drill/Bio"; "Ensure
 	/// that none of your other major cooldowns (Barrel Stabilizer, Wildfire, Chainsaw, and Air Anchor) will become
 	/// available for the 11 seconds you plan to channel." The channel lasts
 	/// its tooltip's "Duration" from the press; Drill, with its charges, counts once it would fill up, since only then the
 	/// channel costs it time. Reassemble, Double Check and Checkmate are not waited for: the guide does not name them, and a
-	/// third of a charge lost at the cap weighs less than the channel gains on two enemies. The channel binds the player to his place and facing, so the pack stands
+	/// third of a charge lost at the cap weighs less than the channel gains on three enemies. The channel binds the player to his place and facing, so the pack stands
 	/// (<see cref="CustomRotation.DamageAreaSettled(IBaseAction, IBattleChara?)"/>), no area attack is announced however hard it hits, and the
 	/// enemies live through the channel where their time to kill is known (A380).
 	/// </summary>

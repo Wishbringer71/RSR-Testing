@@ -81,7 +81,7 @@
 {"k":"MachinistRotation.DetonatorPvEReady","c":"d6a519a21e95","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.DisplayBaseStatus()","c":"7f569f9be5ea","x":"Draws the Machinist's debug lines: Overheat and robot state with their times, Heat, Battery and whether Detonator and Excavator are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MachinistRotation.ExcavatorPvEReady","c":"18441f067010","s":"2026-12-31T18:00Z"}
-{"k":"MachinistRotation.FlamethrowerFits(bool)","c":"fde70b9f1f72","t":"1dfd351ed5e5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"MachinistRotation.FlamethrowerFits(bool)","c":"fde70b9f1f72","t":"63bd0c953792","w":"session-1743","s":"2027-01-01T03:42Z","v":[]}
 {"k":"MachinistRotation.HasExcavatorReady","c":"e2ddcaa28ecb","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.HasFullMetalMachinist","c":"979f941a404f","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.HasHypercharged","c":"599ae90c765f","s":"2026-12-31T18:00Z"}
@@ -116,7 +116,7 @@
 {"k":"MachinistRotation.ModifyDrillPvE(ref ActionSetting)","c":"4922930d09f8","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.ModifyDrillPvP(ref ActionSetting)","c":"0b4b721ce963","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.ModifyExcavatorPvE(ref ActionSetting)","c":"0e38b8ea6a3f","s":"2026-12-31T18:00Z"}
-{"k":"MachinistRotation.ModifyFlamethrowerPvE(ref ActionSetting)","c":"881fd6d61d16","s":"2026-12-31T18:00Z"}
+{"k":"MachinistRotation.ModifyFlamethrowerPvE(ref ActionSetting)","c":"86df14a08743","s":"2027-01-01T03:42Z"}
 {"k":"MachinistRotation.ModifyFullMetalFieldPvE(ref ActionSetting)","c":"66d76ee07991","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.ModifyFullMetalFieldPvP(ref ActionSetting)","c":"67ca678763b8","s":"2026-12-31T18:00Z"}
 {"k":"MachinistRotation.ModifyGaussRoundPvE(ref ActionSetting)","c":"579ef307b7e3","s":"2026-12-31T18:00Z"}

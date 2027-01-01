@@ -46177,6 +46177,17 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Modell:* `monk_balance_model.py` mit dem Faktor 1,4: gegen den Stand vor A963 im Mittel +0,03 %, in allen 156 Kombinationen höher; gegen die Regel von The Balance unverändert.
 - *Prüfgrad:* Wirktexte je Stufe (garlandtools.org, xivapi v2), Modell und Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1743 · Fernkämpfer: Empyreal Arrow ohne Lied, kein Halt für Battle Voice, Flamethrower ab drei, zweiter Tänzer (01.01.2027)
+
+Anlass: TODO „Im Konzept entschieden, im Code zu bauen“, Zeile „Fernkämpfer“. Konzept 01, BRD, MCH, DNC.
+
+- *Barde, Lied:* Empyreal Arrow ging ohne Lied nie. Nach einer Wiederbelebung fehlt das Lied bis zu rund 40 s, das kostete bis zu zwei Einsätze zu 260 Potenz. Jetzt wartet er nur auf ein Lied, das RSR bis zum nächsten GCD drücken kann (`BRD_Reborn.SongIsNear`); vor dem Kampf auf jedes.
+- *Barde, Battle Voice:* Der Halt, der alle Fähigkeiten stoppte, solange Battle Voice bereit stand und Radiant Finale abkühlte, hing seit A1294 schon am Burst-Schalter. Auch mit Burst schützte er nichts: Battle Voice wartet selbst auf Radiant Finale, der freigehaltene Platz blieb leer. Entfernt. Herkunft: Upstream 141f9b27a (23.11.2024). Was er leisten sollte, leisten die Regeln je Aktion (Sidewinder 10 s, Ladungen von Heartbreak Shot).
+- *Maschinist:* AoE-Zahl von Flamethrower 3 statt 2. Auf zwei Gegnern 660 Potenz je GCD gegen 586 des Füllers samt Heat und Batterie und 60 bis 100 entgangene Autoangriffe, auf drei 990 gegen 848 plus 60 bis 100. `machinist_balance_model.py` rechnete mit zehn Treffern, ohne Autoangriffe und mit 266 Potenz je 10 Batterie; jetzt elf Treffer, 60 bis 100 und 237, der Selbsttest verlangt den Gewinn ab drei auch mit der schlechteren Schätzung.
+- *Tänzer:* Ein zweiter Tänzer und dessen Partner waren als Partner ausgeschlossen; in einer leichten Gruppe blieben dann nur Tank und Heiler. Jetzt zählen sie nach ihrem Rang, in der ersten Wahl (`ActionTargetInfo.FindTargetByType`) und im Wechsel (`IsAvailablePartner`) gleich, sonst wechselte die Partnerschaft alle 30 s.
+- *Antithesen:* Ohne Repertoire ist Empyreal Arrow weniger wert – er trifft trotzdem mit 260, und ein gehaltener Einsatz ist verloren. Zwei Partnerschaften auf einem Mitglied überschreiben sich – widerlegt durch The Balance, Dancer Basic Guide („Dance Partner does stack“). `ChurinDNC` liest dieselbe Zielwahl; seine eigene Prüfung fragt nur Tod und Schwäche, er gewinnt dieselbe Wahl.
+- *Prüfgrad:* Modell, Spielblatt (Abklingzeiten 110 und 120 s), Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

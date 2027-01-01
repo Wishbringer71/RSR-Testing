@@ -152,7 +152,7 @@
 {"k":"DancerRotation.HasTechnicalStep","c":"d26cc7531ae0","t":"a66a509b265e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DancerRotation.HasThreefoldFanDance","c":"f63f506fd966","t":"4d673fc4bf38","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DancerRotation.ImprovisedFinishPvEReady","c":"5f2d114ab07d","s":"2026-12-31T18:00Z"}
-{"k":"DancerRotation.IsAvailablePartner(IBattleChara, float)","c":"cb770a8053df","t":"2748fcc70cce","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"DancerRotation.IsAvailablePartner(IBattleChara, float)","c":"b89d9b61420e","t":"5d4b31d57fa6","w":"session-1743","s":"2027-01-01T03:42Z","v":[]}
 {"k":"DancerRotation.IsBursting()","c":"7f3e77a4e9fe","x":"Returns true while the player has Standard Finish, a buff that is up for most of a fight; neither Technical Finish nor Devilment is asked. Read by the phantom actions as the burst window.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"DancerRotation.IsDancing","c":"9c710cfce962","s":"2026-12-31T18:00Z"}
 {"k":"DancerRotation.IsHamperedPartner(IBattleChara)","c":"d348c5d2c108","t":"bae8154c3d0c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}

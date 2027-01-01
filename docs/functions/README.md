@@ -101,7 +101,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Melee.Samurai.SamuraiRotation](Rotations.Melee.Samurai.SamuraiRotation.md) | Typ aus Rotations.Melee.Samurai | 97 | 1 | 2 | 3 | 0 | 91 |
 | [Rotations.Melee.Viper](Rotations.Melee.Viper.md) | Basisklasse des Jobs Viper mit seinen Aktionen und die Rotationen für ihn. | 20 | 0 | 3 | 1 | 12 | 4 |
 | [Rotations.Melee.Viper.ViperRotation](Rotations.Melee.Viper.ViperRotation.md) | Typ aus Rotations.Melee.Viper | 159 | 1 | 35 | 25 | 0 | 98 |
-| [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md) | Basisklasse des Jobs Bard mit seinen Aktionen und die Rotationen für ihn. | 39 | 1 | 4 | 12 | 13 | 9 |
+| [Rotations.Ranged.Bard](Rotations.Ranged.Bard.md) | Basisklasse des Jobs Bard mit seinen Aktionen und die Rotationen für ihn. | 41 | 1 | 4 | 13 | 13 | 10 |
 | [Rotations.Ranged.Bard.BardRotation](Rotations.Ranged.Bard.BardRotation.md) | Typ aus Rotations.Ranged.Bard | 73 | 0 | 9 | 10 | 0 | 54 |
 | [Rotations.Ranged.Bard.ChurinBRD](Rotations.Ranged.Bard.ChurinBRD.md) | Typ aus Rotations.Ranged.Bard | 79 | 0 | 1 | 49 | 4 | 25 |
 | [Rotations.Ranged.Dancer](Rotations.Ranged.Dancer.md) | Basisklasse des Jobs Dancer mit seinen Aktionen und die Rotationen für ihn. | 33 | 0 | 12 | 8 | 9 | 4 |
@@ -109,7 +109,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Ranged.Dancer.DancerRotation](Rotations.Ranged.Dancer.DancerRotation.md) | Typ aus Rotations.Ranged.Dancer | 97 | 2 | 20 | 9 | 0 | 66 |
 | [Rotations.Ranged.Machinist](Rotations.Ranged.Machinist.md) | Basisklasse des Jobs Machinist mit seinen Aktionen und die Rotationen für ihn. | 28 | 0 | 5 | 13 | 8 | 2 |
 | [Rotations.Ranged.Machinist.ChurinMCH](Rotations.Ranged.Machinist.ChurinMCH.md) | Typ aus Rotations.Ranged.Machinist | 48 | 0 | 1 | 31 | 3 | 13 |
-| [Rotations.Ranged.Machinist.MachinistRotation](Rotations.Ranged.Machinist.MachinistRotation.md) | Typ aus Rotations.Ranged.Machinist | 74 | 0 | 9 | 5 | 0 | 60 |
+| [Rotations.Ranged.Machinist.MachinistRotation](Rotations.Ranged.Machinist.MachinistRotation.md) | Typ aus Rotations.Ranged.Machinist | 74 | 0 | 8 | 6 | 0 | 60 |
 | [Rotations.Tank.DarkKnight](Rotations.Tank.DarkKnight.md) | Basisklasse des Jobs Dark Knight mit seinen Aktionen und die Rotationen für ihn. | 85 | 0 | 22 | 29 | 12 | 22 |
 | [Rotations.Tank.DarkKnight.DarkKnightRotation](Rotations.Tank.DarkKnight.DarkKnightRotation.md) | Typ aus Rotations.Tank.DarkKnight | 81 | 1 | 3 | 7 | 1 | 69 |
 | [Rotations.Tank.Gunbreaker](Rotations.Tank.Gunbreaker.md) | Basisklasse des Jobs Gunbreaker mit seinen Aktionen und die Rotationen für ihn. | 26 | 0 | 4 | 4 | 11 | 7 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 50 | 177 | 0 | 21 |
-| Zusammen | | 11291 | 199 | 3187 | 3868 | 412 | 3625 |
+| Zusammen | | 11293 | 199 | 3186 | 3870 | 412 | 3626 |

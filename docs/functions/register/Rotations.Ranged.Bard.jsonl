@@ -6,11 +6,12 @@
 {"k":"BRD_DefaultPvP.GeneralGCD(out IAction?)","c":"865a290658a1","s":"2026-12-31T20:24Z"}
 {"k":"BRD_Reborn","c":"c9766e58351f","s":"2026-12-31T18:00Z"}
 {"k":"BRD_Reborn.ARMYRemainTime","c":"9d40c8ea5091","s":"2026-12-31T18:00Z"}
-{"k":"BRD_Reborn.AttackAbility(IAction, out IAction?)","c":"1e5880d1b5e1","s":"2026-12-31T20:24Z"}
+{"k":"BRD_Reborn.AttackAbility(IAction, out IAction?)","c":"459579320eb1","s":"2027-01-01T03:42Z"}
 {"k":"BRD_Reborn.BetterBloodletterLogic(out IAction?)","c":"5bf17abac6f2","x":"Spends Bloodletter charges, the last included, only while the own burst buffs run. Asked in the order Rain of Death, Heartbreak Shot, Bloodletter, so a pack that meets Rain of Death's target count takes the area hit.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BRD_Reborn.BiteBeatsArea(IBaseAction, out IAction?)","c":"94ea20f25257","t":"63f3032a45fe","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
 {"k":"BRD_Reborn.BurstMedicineWindow","c":"b4a98cf765e3","s":"2026-12-31T18:00Z"}
 {"k":"BRD_Reborn.CanUseApexArrow(out IAction)","c":"009d927cc574","x":"Decides when Apex Arrow goes. At the set Soul Voice at once in a pack; else it yields to bites that end within a GCD and to a burst that is near. From 80 it goes when the fight ends before the burst, in the last 10 s of Raging Strikes and with 18 to 22 s of Mage's Ballad left; at the set value under Raging Strikes with Battle Voice, or without Raging Strikes.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BRD_Reborn.ComesByNextGcd(IBaseAction)","c":"a918dab75d5b","s":"2027-01-01T03:42Z"}
 {"k":"BRD_Reborn.CountDownAction(float)","c":"c51abd8b4cf9","t":"6de7a6ef02d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"BRD_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"9097a6303572","s":"2026-12-31T20:24Z"}
 {"k":"BRD_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"6f031d7a0a35","s":"2026-12-31T20:24Z"}
@@ -27,6 +28,7 @@
 {"k":"BRD_Reborn.MAGERemainTime","c":"3d61e86ed450","s":"2026-12-31T18:00Z"}
 {"k":"BRD_Reborn.MoveBackAbility(IAction, out IAction?)","c":"b38280426441","s":"2026-12-31T20:24Z"}
 {"k":"BRD_Reborn.OpenerDots","c":"7d3c55ff67de","s":"2026-12-31T18:00Z"}
+{"k":"BRD_Reborn.SongIsNear","c":"09feaf0bbf87","t":"693f5aee653c","w":"session-1743","s":"2027-01-01T03:42Z","v":[]}
 {"k":"BRD_Reborn.SongTrackToSong(SongTrack)","c":"8b3291a8043a","x":"Converts the configured song choice to the gauge's Song value; Song.None for an unknown choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"BRD_Reborn.TryOpeningSong(out IAction?)","c":"f9bc81a942ba","x":"Starts a song in combat while none plays: the first available of the player's first, second and third song.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BRD_Reborn.TrySongTrackAction(SongTrack, out IAction?)","c":"c52bcb7cbecb","x":"Turns an entry of the song order into its action: The Wanderer's Minuet, Mage's Ballad or Army's Paeon. False when that song cannot be sung now.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}

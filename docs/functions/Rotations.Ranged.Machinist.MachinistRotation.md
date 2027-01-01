@@ -20,7 +20,7 @@ Base class of all Machinist rotations: Heat, Battery and Overheat gauge, ready c
 | DetonatorPvEReady | = Service.GetAdjustedActionId(ActionID.WildfirePvE) == ActionID.DetonatorPvE | abgeleitet |
 | DisplayBaseStatus() | Draws the Machinist's debug lines: Overheat and robot state with their times, Heat, Battery and whether Detonator and Excavator are ready. | beschrieben |
 | ExcavatorPvEReady | = Service.GetAdjustedActionId(ActionID.ChainSawPvE) == ActionID.ExcavatorPvE | abgeleitet |
-| FlamethrowerFits(bool) | Whether Flamethrower beats the GCD it replaces and nothing waits on the channel. | 1× bestätigt |
+| FlamethrowerFits(bool) | Whether Flamethrower beats the GCD it replaces and nothing waits on the channel. | beschrieben |
 | HasExcavatorReady | = StatusHelper.PlayerHasStatus(true, StatusID.ExcavatorReady) | abgeleitet |
 | HasFullMetalMachinist | = StatusHelper.PlayerHasStatus(true, StatusID.FullMetalMachinist) | abgeleitet |
 | HasHypercharged | = StatusHelper.PlayerHasStatus(true, StatusID.Hypercharged) | abgeleitet |

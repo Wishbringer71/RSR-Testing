@@ -1335,13 +1335,20 @@ Raging Strikes.
   dem Tod des Ziels ohne Verlust und vor dem ersten Schaden eines Bosses, wo die Restzeit unbekannt ist, immer – also
   genau im Opener, gegen The Balance. (a) verliert nur den Aufschlag auf einen Einsatz, der kurz vor Raging Strikes
   fällt; jeder Einsatz bleibt.
-- *Entscheidung:* (a). `BRD_Reborn.AttackAbility` drückt Empyreal Arrow, wenn ein Lied läuft; die übrigen Halteregeln
-  davor bleiben, solange der Burst an ist (Battle Voice bereit bei abkühlendem Radiant Finale gibt den Platz der Grundrotation); mit ausgeschaltetem Burst liegt Battle Voice dauernd bereit,
-  und derselbe Stillstand käme über diese Regel zurück. Die Bedingung an
+- *Entscheidung:* (a). `BRD_Reborn.AttackAbility` drückt Empyreal Arrow, wenn ein Lied läuft. Die Bedingung an
   das Lied bleibt, weil Empyreal Arrow nur während eines Liedes Repertoire gibt (Wirktext, Spielblätter über xivapi,
   19.12.2026); die Lieder hängen an keiner Burst-Bedingung
-  (`TrySongTrackAction`) und decken mit 43, 43 und 34 s die 120 s (A382). Ohne Lied wartet er nur, wenn eines bis zum nächsten Einschub bereit ist, also vor dem ersten; nach einer
-  Wiederbelebung ist das Lied fort und kommt bis zu rund 40 s nicht zurück, und das Warten kostete bis zu zwei Einsätze zu 260 Potenz.
+  (`TrySongTrackAction`) und decken mit 43, 43 und 34 s die 120 s (A382). Ohne Lied wartet er nur, wenn RSR eines bis zum nächsten GCD drücken kann, also vor dem ersten; nach einer
+  Wiederbelebung ist das Lied fort und kommt bis zu rund 40 s nicht zurück, und das Warten kostete bis zu zwei Einsätze zu 260 Potenz. Ein
+  abgewähltes oder nicht erlerntes Lied hält ihn nie auf.
+- *Kein Halt für Battle Voice bei abkühlendem Radiant Finale* (A1743). RSR drückt Battle Voice erst, wenn auch Radiant Finale bereit ist. Kühlt
+  Radiant Finale noch ab, während Battle Voice bereit steht, kommt Battle Voice also in keinem Einschub bis dahin, und ein freigehaltener Platz
+  bleibt leer. Radiant Finale hat 110 s Abklingzeit, Battle Voice 120 s (Spielblätter über xivapi, 01.01.2027); die Lage entsteht, wenn Radiant
+  Finale mehr als 10 s nach Battle Voice fiel oder der Spieler es selbst außer der Reihe drückt. *Im Kampf:* Der Spieler drückt Radiant Finale allein in
+  Sekunde 100; Battle Voice ist ab 120 bereit, Radiant Finale ab 210. Mit dem Halt fielen 90 s lang weder Empyreal Arrow noch Pitch
+  Perfect, Sidewinder oder Heartbreak Shot, also allein sechs Empyreal Arrow zu 260 Potenz. *Dagegen:* Der Halt hebt die Einschübe für die
+  Buffs auf. Widerlegt: Das tun die Regeln der einzelnen Aktionen (Sidewinder wartet 10 s vor Battle Voice und Radiant Finale, Heartbreak Shot
+  spart seine Ladungen), und Empyreal Arrow verliert durch Warten mehr, als die Buffs ihm geben.
 - *Falsifikation.* Kein Defekt? Mit dem Burst aus ging Empyreal Arrow nie, und The Balance verlangt die Abklingzeit.
   Option falsch? Brächte der Aufschlag unter den Buffs mehr als ein Einsatz, wäre Halten richtig; er bringt höchstens
   rund ein Viertel von 260 Potenz [Schätzung: Radiant Finale und Battle Voice als rund +10 %], ein Einsatz 260 Potenz
@@ -1498,7 +1505,7 @@ vor dem Maschinisten 10 s lang jede Sekunde mit 120 Potenz (Job-Guide; die Sekun
 „im Sekundentakt") und löst die GCD-Abklingzeit aus; jede andere Aktion, Bewegung und Drehung beendet ihn. Den Kanal
 hält RSR nach Konzept 03, „Kanäle halten, solange sie nützen“.
 
-- *Wann:* im Kampf, nicht überhitzt; auf so vielen Gegnern im Kegel, wie seine AoE-Zahl verlangt (ab Werk 2); kein
+- *Wann:* im Kampf, nicht überhitzt; auf so vielen Gegnern im Kegel, wie seine AoE-Zahl verlangt (ab Werk 3); kein
   Excavator und kein Full Metal Field bereit; Hypercharge weder nutzbar noch – bei genug Heat oder Hypercharged –
   innerhalb des Kanals wieder bereit; Air Anchor (darunter Hot Shot) und Chain Saw nicht innerhalb des Kanals bereit,
   Barrel Stabilizer und Wildfire ebenso nicht, solange Burst an ist (Wildfire nicht, wo die Rotation es ohnehin
@@ -1536,9 +1543,9 @@ hält RSR nach Konzept 03, „Kanäle halten, solange sie nützen“.
   Sperre für alle Kanäle aus derselben Erkennung, weil Meditate, Improvisation, Passage of Arms und Collective
   Unconscious je eine andere Entscheidung verlangen (Konzept 03, „Kanäle halten, solange sie nützen“).
 - *Gegenthesen:* *Kein Defekt* – widerlegt: Ohne Ziel war die Aktion unerreichbar. *Option falsch* – auf zwei Gegnern
-  tauscht sie Gleiches gegen Gleiches (*Grenzen*); die Sperre hält nur RSRs eigene Aktionen, nicht die Bewegung (außer
+  tauschte sie Gleiches gegen Gleiches, deshalb ab drei; die Sperre hält nur RSRs eigene Aktionen, nicht die Bewegung (außer
   mit „Lock movement while casting“), Sicherheitswege gehen durch. *Ausgeliefert, und nichts ändert sich* – wo stets ein
-  Gegner einen Flächenangriff wirkt, das Rudel nie zwei GCDs steht oder die Werkzeuge dicht liegen, fällt die Regel aus,
+  Gegner einen Flächenangriff wirkt, das Rudel nie zwei GCDs steht, nie drei Gegner im Kegel stehen oder die Werkzeuge dicht liegen, fällt die Regel aus,
   ohne zu schaden; `DefenseTrace.log` schreibt die Laufzeit jedes Kanals.
 
 ### DNC
@@ -1606,7 +1613,7 @@ Closed Position: trifft sie zu, fällt Ending, und Closed Position wählt über 
   dem nächsten Standard Finish: gebaut, als Zeitpunkt von (A). *Abwägung im Kampf:* (A) stärkt: Die Buffs
   liegen auf dem stärksten verfügbaren Mitglied. Schwäche, dass Ending dem alten Partner Standard Finish und Devilment
   nimmt: durch (C) beseitigt. Chance: Die Grenze von 30 y verhindert Wahlen, die das Spiel ablehnt. Bedrohung: ein zweiter
-  Tänzer (ausgeschlossen unter *Verfügbar*). (0) gibt die Buffs einem Toten oder Geschwächten, (B) dem Geschwächten. Es
+  Tänzer, dessen Partner nach jedem Wechsel wieder als besser gälte; beseitigt, weil beide Wahlen denselben Filter und dieselbe Rangliste lesen. (0) gibt die Buffs einem Toten oder Geschwächten, (B) dem Geschwächten. Es
   überwiegt (A) mit (C). *Falsifikation:* (1) *Kein Defekt:* widerlegt durch seine Vorgabe. (2)
   *Option falsch:* Der Wechsel wartete, obwohl der neue Partner früher Nutzen hätte; widerlegt, weil Closed Position ohne
   Standard Finish keinen Schadensbonus und keinen Esprit gibt. (3) *Ausgeliefert, und nichts ändert sich?* Solange der Partner lebt und keine

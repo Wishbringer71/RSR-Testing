@@ -11,6 +11,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 [01-jobs.md](../rotation-flow/01-jobs.md)
 
 - [ActionTargetInfo.DeploymentPays(IBattleChara)](Engine.Actions.ActionTargetInfo.md#actiontargetinfo)
+- [ActionTargetInfo.FindTargetByType(IEnumerable\<IBattleChara\>, TargetType, float, SpecialActionType, TargetType, bool, bool, TargetingType?, Comparison\<IBattleChara\>?)](Engine.Actions.ActionTargetInfo.md#actiontargetinfo)
 - [ActionTooltip.TryHitPotency(uint, bool, bool, out float)](Engine.Helpers.ActionTooltip.md#actiontooltip)
 - [ActionTooltip.TryRaisedPotencyLowHealth(uint, out float)](Engine.Helpers.ActionTooltip.md#actiontooltip)
 - [ActionTooltip.TryStatedHealthCost(uint, out float)](Engine.Helpers.ActionTooltip.md#actiontooltip)
@@ -71,6 +72,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [BRD\_Reborn.AttackAbility(IAction, out IAction?)](Rotations.Ranged.Bard.md#brd_reborn)
 - [BRD\_Reborn.CanUseApexArrow(out IAction)](Rotations.Ranged.Bard.md#brd_reborn)
 - [BRD\_Reborn.DotsReadyForBurst](Rotations.Ranged.Bard.md#brd_reborn)
+- [BRD\_Reborn.SongIsNear](Rotations.Ranged.Bard.md#brd_reborn)
 - [BST\_Reborn.AttackAbility(IAction, out IAction?)](Rotations.Limited.Beastmaster.BST_Reborn.md#bst_reborn)
 - [BST\_Reborn.BeastmasterState](Rotations.Limited.Beastmaster.md#bst_rebornbeastmasterstate)
 - [BST\_Reborn.CallNextHornNow(out IAction?)](Rotations.Limited.Beastmaster.BST_Reborn.md#bst_reborn)

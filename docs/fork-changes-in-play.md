@@ -1620,7 +1620,7 @@ off.
   path goes when it hits more than one. Abyssal Drain takes Carve and Spit's place where it out-damages it
   on the enemies it reaches, by their tooltips.
 - **Machinist: Flamethrower on a pack that stands still** — `Use Flamethrower on a pack that stands still`, **on by
-  default**. It goes in place of the filler when at least two enemies stand in the cone (its AoE count), the pack has
+  default**. It goes in place of the filler when at least three enemies stand in the cone (its AoE count), the pack has
   stopped, no area attack is announced, also one too small to mitigate, Hypercharge is not available and no tool,
   Wildfire or Barrel Stabilizer comes ready in its ten seconds — The Balance's rule. While it channels, RSR keeps its
   own actions and medicine back; heals, defence, interrupts, cleanses, raises, provokes and your presses still go.
@@ -1669,7 +1669,8 @@ off.
 - **Dancer:** when the dance partner dies or carries a raise's weakness, Closed Position picks a partner within range;
   a partner chosen by name is replaced only for death or weakness. Changing a living partner waits until the next
   Standard Step, Finishing Move or Technical Step is due: ending takes Standard Finish and Devilment from the old
-  partner at once, and a new one gets nothing before the next finish.
+  partner at once, and a new one gets nothing before the next finish. Another Dancer and the partner of another Dancer
+  are chosen by their place in your list like everyone else, since two partnerships work beside each other.
 - **White mage, Holy.** `Stretch the Holy stun` (**on by default**): right after Holy, the next GCD goes to a DoT
   where one is due, otherwise to Glare, while Holy's stun would still be running when a second Holy lands, so the
   second stun starts where the first ends — about 7 instead of 5.5 seconds of stun per pull for one GCD of Holy
@@ -2047,7 +2048,9 @@ off.
   none. This matters mostly with the order Emerald-Topaz-Ruby.
 - **Empyreal Arrow is used on cooldown while a song plays.** Upstream holds it until Raging Strikes is on cooldown and
   more than 15 seconds from ready; with the burst off, Raging Strikes is never pressed and Empyreal Arrow never comes.
-  With its 15-second recast nearly every wait costs a use.
+  With its 15-second recast nearly every wait costs a use. Without a song it waits only for one that comes by the next
+  GCD, not for the up to forty seconds after a raise. And the Bard's abilities no longer stop while Battle Voice stands
+  ready and Radiant Finale still cools down.
 - **Healers keep their damage over time on a boss with adds.** With three or more enemies the due damage over time
   goes first where it brings more than the area spell would on everything it hits, so the boss does not lose Dia,
   Combust or Eukrasian Dosis to Holy, Gravity or, from level 72 to 81, Dyskrasia. A Holy that can still stun goes

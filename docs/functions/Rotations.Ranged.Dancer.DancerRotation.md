@@ -45,7 +45,7 @@ Base class of all Dancer rotations: dance steps, Esprit and Feathers gauge, danc
 | HasTechnicalStep | Has Technical Step status. | 1× bestätigt |
 | HasThreefoldFanDance | Has Threefold Fan Dance status. | 1× bestätigt |
 | ImprovisedFinishPvEReady | = Service.GetAdjustedActionId(ActionID.ImprovisationPvE) == ActionID.ImprovisedFinishPvE | abgeleitet |
-| IsAvailablePartner(IBattleChara, float) | Returns whether a member can be the dance partner now: not the player, alive, without Weakness, Brink of Death or Damage Down, targetable, within the given range and without Dance Partner or Closed Position. | beschrieben |
+| IsAvailablePartner(IBattleChara, float) | Returns whether a member can be the dance partner now: not the player, alive, without Weakness, Brink of Death or Damage Down, targetable and within the given range. Another dancer and another dancer's partner count too. | beschrieben |
 | IsBursting() | Returns true while the player has Standard Finish, a buff that is up for most of a fight; neither Technical Finish nor Devilment is asked. Read by the phantom actions as the burst window. | beschrieben |
 | IsDancing | = JobGauge.IsDancing | abgeleitet |
 | IsHamperedPartner(IBattleChara) | The statuses that make a member a poor partner - the same set the partner choice skips (ActionTargetInfo.FindDancePartner): Weakness and Brink of Death after a raise, and Damage Down. | 1× bestätigt |
