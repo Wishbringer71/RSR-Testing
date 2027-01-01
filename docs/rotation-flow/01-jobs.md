@@ -207,7 +207,7 @@ keine Blutlilie dazu (43 Mitschnitte: in 24 von 1.802 Folgen zwischen zwei Affla
 Braucht jemand Heilung, geht Misery zuerst und die Lilie einen GCD später, denn beide sind Sofortzauber: Sie landet rund 0,5 s nach einem jetzt
 begonnenen Cure II, kostet kein MP, und ihre Blutlilie bleibt erhalten. Sofort geht die Lilie, wenn ein Mitglied in der kritischen Klasse
 steht (Konzept 07), wenn der Spieler die Heilung befiehlt oder wenn Misery kein Ziel hat. *Im Kampf:* High-End, drei Blutlilien warten auf das Schadensfenster, der Tank fällt
-auf 20 %, der Weißmagier läuft: Er bekommt Afflatus Solace. Wäre die Lilie bei voller Blutlilie gesperrt, bliebe nur Regena, im Stand Cure II nach 2 s Wirkzeit. *Preis:* Im Notfall
+auf 20 %, der Weißmagier läuft: Er bekommt Afflatus Solace. Wäre die Lilie bei voller Blutlilie gesperrt, bliebe nur Regena, im Stand Cure II nach 2 s Wirkzeit. Die Entscheidung trifft `MiseryBeforeLily`. *Preis:* Im Notfall
 entfällt ein Drittel einer Misery (rund 470 Potenz); ohne Notfall geht Misery in High-End vor ihrem Schadensfenster (einige Prozent davon), spart
 aber den GCD, den Cure II kostete. *Verworfen:* die Lilie immer sofort – sie kostet jedes Mal die Blutlilie; die Sperre auch ohne Not behalten – sie kostet je Heilung einen Schadens-GCD.
 

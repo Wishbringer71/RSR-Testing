@@ -47277,6 +47277,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Gleiche Klasse geprüft:* Tetragrammaton, Essential Dignity, Celestial Intersection, Divine Benison und Oblation geben ihre letzte Ladung an mindestens einer Stelle frei.
 - *Prüfgrad:* Code, Wirktext, Compile; im Spiel nicht beobachtet.
 
+### A1855 · Dunkelritter: Die MP-Reserve galt unter Stufe 70 einer Aktion, die es dort nicht gibt (01.01.2027)
+
+- *Anlass:* Zweite Leserunde F1–F15, Befund B5.
+- *Defekt:* `EdgeKeepsBlackestNightMp` (A406) hielt 3.000 MP für The Blackest Night, ohne zu fragen, ob sie gelernt ist.
+- *Wirkung im Kampf:* Stufensynchron zwischen 30 und 69 ging Edge oder Flood gegen das Auslaufen von Darkside erst ab 6.000 statt 3.000 MP; lag der Stand darunter, fielen 10 % des Schadens weg, bis er erreicht war.
+- *Behoben:* Die Reserve gilt erst, wenn die Aktion gelernt ist. Ist sie nur in RSR abgeschaltet, bleibt die Reserve: Der Text der Einstellung sagt es zu, und der Spieler kann sie selbst drücken.
+- *Optionen:* nichts; `Presses` – verworfen aus dem eben genannten Grund; gelernt – gewählt.
+- *SWOT:* Stärke – Darkside hält stufensynchron. Schwäche – keine: Unter Stufe 70 verlangt sonst keine Abwehr des Dunkelritters MP. Chance, Bedrohung – keine gefunden.
+- *Falsifikation:* (1) kein Defekt – oberhalb von 8.500 MP geht Edge ohnehin: hält das Darkside lückenlos, war der Fall selten; gemessen ist er nicht. (2) Option falsch – kein anderer Verbraucher der Reserve unter Stufe 70. (3) nichts ändert sich – ab Stufe 70.
+- *Mit behoben, eigener Fehler aus A1852:* Der Helfer des Weißmagiers bekam Afflatus Solace als Parameter; die Prüfung der Stufenschranken im Bau sah den Heilzauber dort nicht mehr und wies den Push ab. Die Anfrage steht wieder in der Rotation, der Helfer (`MiseryBeforeLily`) entscheidet nur noch den Tausch; das Verhalten ist dasselbe.
+- *Prüfgrad:* Code, Wirktext, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

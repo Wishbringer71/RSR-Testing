@@ -61,7 +61,7 @@
 {"k":"DRK_Reborn.DarksideOrMpRunsOut","c":"4cac6e12c4a0","t":"256a648f329e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DRK_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"8a9c226a53f5","s":"2027-01-01T09:19Z"}
 {"k":"DRK_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"e9df392b7f45","s":"2027-01-01T09:19Z"}
-{"k":"DRK_Reborn.EdgeKeepsBlackestNightMp","c":"4cf21f937d7d","t":"b74a34550cab","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DRK_Reborn.EdgeKeepsBlackestNightMp","c":"0d90ad9d045e","t":"b0d511195a82","w":"session-1855","s":"2027-01-01T14:45Z","v":[]}
 {"k":"DRK_Reborn.EdgeOrFlood(out IAction?)","c":"87e59877b1c0","t":"8afd106906b2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DRK_Reborn.EmergencyAbility(IAction, out IAction?)","c":"31ec04d0125b","t":"361ef84e9c91","x":"Offers Edge or Flood of Darkness in the first three GCDs of the fight right after Unmend or Hard Slash, otherwise what the base rotation offers.","why":"Blood Weapon does not occur in it; it uses Edge or Flood of Darkness (DRK_Reborn.cs:137-148).","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"DRK_Reborn.GeneralGCD(out IAction?)","c":"f72bfb544e9e","s":"2026-12-31T20:24Z"}

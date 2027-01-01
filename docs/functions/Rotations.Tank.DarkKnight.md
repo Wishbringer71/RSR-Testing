@@ -109,7 +109,7 @@ Rotation "Reborn", a DarkKnightRotation. (abgeleitet)
 | DarksideOrMpRunsOut | The two reasons to spend MP in the first GCDs of a fight as well, where the other weaves wait for the opener's buffs. | 1× bestätigt |
 | DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: CanUseOnLowestBelow(), DarkMissionaryPvE, UseReprisal(), OblationPvE, base.DefenseAreaAbility(). | Auszug |
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. | Auszug |
-| EdgeKeepsBlackestNightMp | "Keep at least 3000 MP" keeps what The Blackest Night costs: Edge or Flood spends only what lies above it, both costs read from the game. | 1× bestätigt |
+| EdgeKeepsBlackestNightMp | "Keep at least 3000 MP" keeps what The Blackest Night costs: Edge or Flood spends only what lies above it, both costs read from the game. | beschrieben |
 | EdgeOrFlood(out IAction?) | Flood of Darkness, or Flood of Shadow where it has replaced it, only where it deals at least Edge on the enemies it reaches - from 3 at patch 7.5 (concept 02, "Ausgaben in der Fläche erst, wo sie mindestens so viel bringen"; A473). | 1× bestätigt |
 | EmergencyAbility(IAction, out IAction?) | Offers Edge or Flood of Darkness in the first three GCDs of the fight right after Unmend or Hard Slash, otherwise what the base rotation offers. | beschrieben |
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |

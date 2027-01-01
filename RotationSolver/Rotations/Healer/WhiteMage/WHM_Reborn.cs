@@ -458,8 +458,9 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			return base.HealAreaGCD(out act);
 		}
 
-		if (LilyHeal(AfflatusRapturePvE, out act))
+		if (AfflatusRapturePvE.CanUse(out act))
 		{
+			MiseryBeforeLily(ref act);
 			return true;
 		}
 
@@ -517,8 +518,9 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			return base.HealSingleGCD(out act);
 		}
 
-		if (LilyHeal(AfflatusSolacePvE, out act))
+		if (AfflatusSolacePvE.CanUse(out act))
 		{
+			MiseryBeforeLily(ref act);
 			return true;
 		}
 
@@ -634,8 +636,9 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		if (StatusHelper.PlayerHasStatus(true, StatusID.Confession) && StatusHelper.PlayerWillStatusEndGCD(1, 0, true, StatusID.Confession))
 		{
-			if (LilyHeal(AfflatusRapturePvE, out act))
+			if (AfflatusRapturePvE.CanUse(out act))
 			{
+				MiseryBeforeLily(ref act);
 				return true;
 			}
 		}

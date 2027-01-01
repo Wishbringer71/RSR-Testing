@@ -51,6 +51,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   Otherwise Afflatus Misery goes first and the lily right after. Before, only Cure II, Medica or Regen were left.
 - **Scholar keeps healing the party while carrying a barrier.** After one Concitation, or one Accession under Seraphism, only Physick was left for up to 30 s.
 - **Gunbreaker uses the last charge of Aurora on a member in danger.** Before, one charge always stayed back.
+- **Dark Knight below level 70** no longer keeps 3000 MP for The Blackest Night, which it has not learned; Darkside holds.
 - **Sage uses Panhaima against a hit at any Addersgall**, after Kerachole and Holos. Before, it went only with one Addersgall or none.
 - **Sage covers the tank with Haima whatever the Addersgall**, and with Kerachole when the tank does not need Taurochole's heal. Before, a healthy tank
   got neither before a tankbuster while two or three Addersgall stood, and Holos went in their place.

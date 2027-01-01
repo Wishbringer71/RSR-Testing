@@ -173,7 +173,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [TimeToKillTracker.AreaFall(float)](Engine.Helpers.md#timetokilltracker)
 - [TimeToKillTracker.LargestFall(ulong, float, float)](Engine.Helpers.md#timetokilltracker)
 - [WAR\_Reborn.AttackAbility(IAction, out IAction?)](Rotations.Tank.Warrior.md#war_reborn)
-- [WHM\_Reborn.LilyHeal(IBaseAction, out IAction?)](Rotations.Healer.WhiteMage.md#whm_reborn)
+- [WHM\_Reborn.MiseryBeforeLily(ref IAction?)](Rotations.Healer.WhiteMage.md#whm_reborn)
 - [WHM\_Reborn.NoBurstWindowLeft](Rotations.Healer.WhiteMage.md#whm_reborn)
 
 ## Konzept 02: Ablaufstruktur je Jobgruppe

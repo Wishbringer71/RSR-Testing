@@ -201,8 +201,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 	// "Keep at least 3000 MP" keeps what The Blackest Night costs: Edge or Flood spends only what lies above it, both
 	// costs read from the game. Darkside running out spent the reserve too, and the barrier was missing for the next
-	// tankbuster (A406).
-	private bool EdgeKeepsBlackestNightMp => !TheBlackestNight || HasDarkArts
+	// tankbuster (A406). Before it is learned there is nothing to keep (A1855).
+	private bool EdgeKeepsBlackestNightMp => !TheBlackestNight || HasDarkArts || !TheBlackestNightPvE.Info.EnoughLevelAndQuest()
 		|| CurrentMp >= TheBlackestNightPvE.Info.MPNeed + EdgeOfDarknessPvE.Info.MPNeed;
 
 	// The most one GCD brings is 1400 MP: 600 from Syphon Strike or Stalwart Soul, 600 from a stack of Blood Weapon, 200 from

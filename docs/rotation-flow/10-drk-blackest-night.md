@@ -743,7 +743,8 @@ als das.
 ### Der MP-Haushalt: Edge und Flood of Shadow
 
 `CheckDarkSide` gibt Edge oder Flood of Shadow frei: im Burst und gegen das Auslaufen von Darkside, solange danach die Kosten
-von The Blackest Night übrig bleiben („Keep at least 3000 MP", beide Kosten aus dem Spiel, A406), mit Dark Arts im Burst oder
+von The Blackest Night übrig bleiben („Keep at least 3000 MP", beide Kosten aus dem Spiel, A406; erst ab Stufe 70, wo sie gelernt ist – stufensynchron darunter hielte die Reserve 3.000 MP für nichts
+und ließe Darkside unter 6.000 MP auslaufen, 10 % des Schadens; ist sie nur in RSR abgeschaltet, gilt der Text der Einstellung, und der Spieler drückt sie selbst, A1855), mit Dark Arts im Burst oder
 solange die Barriere noch läuft, und außerhalb des Bursts ab 8500 MP.
 
 **8500 ist die Grenze des Überlaufs.** Ein GCD bringt höchstens 1400 MP: 600 aus Syphon Strike oder Stalwart Soul, 600 aus einem Stapel
