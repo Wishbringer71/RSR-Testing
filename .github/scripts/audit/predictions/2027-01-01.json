@@ -12,5 +12,12 @@
   "kind": "absent",
   "situation": "the server rejected ",
   "match": "the server rejected (?:Asylum|Refugium|Liturgy of the Bell|Glockenspiel).* with log message 582"
+ },
+ {
+  "id": "listed-area-on-tanks-alone",
+  "archive": "A1718",
+  "kind": "each",
+  "situation": "on the area list but hit tanks alone",
+  "match": "^(?!.*\\(not a tank\\)).*tankbuster series: "
  }
 ]

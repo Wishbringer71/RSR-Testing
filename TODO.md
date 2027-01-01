@@ -40,8 +40,6 @@ Audit, dann der Code dagegen. *Konzept:* alle (Index: `docs/rotation-flow/README
 
 ### Im Konzept entschieden, im Code zu bauen · N, R
 Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz vor Schaden.
-- *Tankbuster-Tabelle:* Eine gelistete Aktion gilt wieder als Tankbuster, sobald eine Landung nur den Tank traf, während ein anderes lebendes Mitglied in
-  Reichweite stand. Ohne das schützt sich der Tank nicht (`TankbusterTable.IsPartyWide`). Konzept 13.
 - *Flächenabwehr:* gezielte Treffer auf zwei oder mehr Mitglieder im selben GCD öffnen sie; die Flagge bleibt im letzten GCD offen, wenn kein Webplatz war. Konzept 13.
 - *Rückstoß:* Surecast und Arm's Length ab zwei GCDs vor dem Treffer bis zum letzten möglichen Druck; Vorlauf mindestens die Restwirkzeit des laufenden Zaubers. Konzept 13, 18.
 - *Provokation:* keine gewählte Verzögerung, sobald der Gegner das andere Mitglied schlagen kann. Konzept 18.

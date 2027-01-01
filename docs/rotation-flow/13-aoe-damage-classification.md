@@ -1795,8 +1795,13 @@ gesicherten Weg wie die Flächentabelle.
     enemy AoE actions“ an). Ab dann bekäme der Tank gegen ihn die Abwehr eines unbewerteten Tankbusters statt des
     Plans, bis der Eintrag in den Listen entfernt wird. In der Liste bleibt er: Ein Einzeltreffer sagt nicht, ob der Angriff nur einen erreichen kann oder die übrigen
     auswichen, und ein falsch entfernter Eintrag nähme der Gruppe die Minderung. Die Leser für den Tank aber nehmen eine
-    gelistete Aktion wieder als Tankbuster, sobald eine Landung der laufenden Version nur ihn traf, während ein anderes
-    lebendes, nicht unverwundbares Mitglied innerhalb ihrer Reichweite stand: Ein Raidwide träfe es auch. Beides gilt
+    gelistete Aktion wieder als Tankbuster, sobald eine Landung nur Tanks traf, während ein anderes
+    lebendes, nicht unverwundbares Mitglied innerhalb ihrer Reichweite stand: Ein Raidwide träfe es auch. Gemessen wird die
+    Reichweite ohne Form und Richtung – vom Ziel aus, wo die Aktion eines nennt und nicht auf den Wirkenden selbst geht, sonst vom Wirkenden –, weil gerade der
+    Kegel, der an der Gruppe vorbeigeht, der Fall ist; ohne Wirkradius zählt ihre Zielreichweite. Trifft dieselbe Aktion binnen eines GCDs davor oder danach in einem
+    eigenen Paket einen Nicht-Tank (je Mitglied ein eigener Wirkender), war es kein Treffer nur auf den Tank. Das Kennzeichen
+    liegt beim gemessenen Wert der Tankbuster-Tabelle (`TankbusterReading.TankOnly`), in seiner Schicht der Spielversion: Es überlebt den Neustart und den Patch und fällt, wenn
+    die neue Version den alten Wert widerlegt. Werte ohne Kennzeichen – Feldgeschrei, Wehklagen – bleiben übergangen. Beides gilt
     dann zugleich – Gruppenminderung nach der Liste, Bündel und Unverwundbarkeit nach dem gemessenen Wert. Das deckt auch
     den Patch, der einen kleinen Raidwide zum tödlichen Schlag auf den Tank umbaut: Ohne die Regel übergingen die
     Tank-Leser jeden gemessenen Wert, und der Tank stürbe bei jedem Cast wieder. *Preis:* Traf ein Kegel nur ihn und gilt

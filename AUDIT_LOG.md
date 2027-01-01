@@ -45913,6 +45913,16 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Vorhersage:* `server-names-the-recast-of-a-rejection`, `no-ground-action-before-its-recast`.
 - *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1718 · Ein Angriff der Flächenliste, der nur den Tank traf, gilt für ihn wieder als Tankbuster (01.01.2027)
+
+- *Umfang:* Schritt 3, TODO-Zeile „Tankbuster-Tabelle“. Alle Leser von `TankbusterTable.IsPartyWide`: Effekt-Handler (Marker, Tankwechsel, Messung), verfolgte Casts, Vorhersage für den Tank, Verwundbarkeitsverhältnis, Erkennung als Tankbuster; die Vorhersage für einen Nicht-Tank liest weiter nur die Liste.
+- *Im Kampf:* Macht ein Patch aus einem kleinen Raidwide einen Schlag auf den Tank, oder nahm die Liste einen Tank-Kegel auf, in dem einmal alle standen, blieb jeder gemessene Wert ungelesen; der Tank bekam nie seinen Plan. Jetzt genügt eine Landung nur auf Tanks neben einem erreichbaren, verwundbaren Mitglied; ab der zweiten steht der Plan. Die Gruppenminderung nach der Liste bleibt daneben.
+- *Gebaut:* `LandedOnTanksAlone`, Feld `TankOnly` am Messwert (in der Schicht der Spielversion, alte Dateien lesen `false`).
+- *Antithese:* „Ein Raidwide, den je ein Wirkender auf je ein Mitglied legt, trifft den Tank im eigenen Paket allein.“ Trifft dieselbe Aktion binnen eines GCDs davor oder danach einen Nicht-Tank, zählt die Landung nicht, auch nicht nachträglich. „Ein Kegel, aus dem die anderen liefen, ist kein Tankbuster“: Der Tank bekommt dafür einen Plan nach dem gemessenen Wert, also bei kleinem Wert ein kleines Mittel.
+- *Grenze:* Steht der sichtbare Cast auf der Liste und trifft unter anderer, ungelisteter Id, entsteht kein Messwert.
+- *Vorhersage:* `listed-area-on-tanks-alone`.
+- *Prüfgrad:* Lesen und Compile; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

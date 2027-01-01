@@ -441,5 +441,5 @@ One tankbuster's learned figures in OtherConfiguration.TankbusterPotential, each
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| Higher(TankbusterReading, TankbusterReading) | Every figure at its higher value, aimed only while both are - the merge a save applies with the file. | 1× bestätigt |
+| Higher(TankbusterReading, TankbusterReading) | Every figure at its higher value, aimed only while both are, tanks alone once either is - the merge a save applies with the file. | beschrieben |
 | IsValid(TankbusterReading) | Whether every figure is one the table can hold: finite and not negative. Above a whole maximum HP is valid here - the hit that only an invulnerability survives is what the table is for (concept 13, rule 7). | 1× bestätigt |

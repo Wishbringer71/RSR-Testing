@@ -288,5 +288,5 @@
 {"k":"TankbusterMarkerHit","c":"8b67bb1e30b0","t":"5c16e9fb6e26","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterMarkerHit.Latest","c":"9f9bd9f1dfc5","t":"676ff3913979","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterReading","c":"0a639d58d7fd","t":"760aa391f00a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TankbusterReading.Higher(TankbusterReading, TankbusterReading)","c":"8623f830a50e","t":"2d51a8d947f9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterReading.Higher(TankbusterReading, TankbusterReading)","c":"dfb08837c165","t":"4e6e44bd4562","w":"session-1718","s":"2027-01-01T00:49Z","v":[]}
 {"k":"TankbusterReading.IsValid(TankbusterReading)","c":"7c97968eb61f","t":"1f2a0569c2b1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}

@@ -316,11 +316,14 @@ public static partial class Watcher
 				// Wehklagen went into the tankbuster table and to the tank swap that way (traces of 22. and 23.10.2026,
 				// A337). It still confirms the marker; that error leans the safe way (concept 09, "Tankbuster-Marker:
 				// Erkennung und Negativliste").
-				var partyWide = TankbusterTable.IsPartyWide(marked.RowId);
+				// A listed action that hit tanks alone with another member in its reach is no raidwide (concept 13).
+				_ = ReachedTargets(set);
+				var tanksAlone = TankbusterTable.LandedOnTanksAlone(marked, source, _reachedTargets);
+				var partyWide = !tanksAlone && TankbusterTable.IsPartyWide(marked.RowId);
 				ScoreSmallCastHold(set, marked);
 				var markedForPlayer = false;
 				var tankbusterForPlayer = 0u;
-				var reached = -1;
+				var reached = _reachedTargets.Count;
 				_tankbusterTargets.Clear();
 				foreach (var effect in set.TargetEffects)
 				{
@@ -328,7 +331,7 @@ public static partial class Watcher
 					if (ReachedTarget(effect) && _tankbusterTargets.Add(effect.TargetID))
 					{
 						var isMarked = TankbusterMarkerWatch.RecordHit(effect.TargetID, marked.RowId, partyWide) && !partyWide;
-						var isTankbuster = isMarked || OtherConfiguration.HostileCastingTank.Contains(marked.RowId);
+						var isTankbuster = tanksAlone || isMarked || OtherConfiguration.HostileCastingTank.Contains(marked.RowId);
 						if (effect.TargetID == playerObject.GameObjectId)
 						{
 							markedForPlayer = isMarked;
@@ -344,11 +347,6 @@ public static partial class Watcher
 						if (!partyWide && TankbusterTable.MayCount(source, effect.TargetID, marked, isTankbuster)
 							&& Svc.Objects.SearchById(effect.TargetID) is Dalamud.Game.ClientState.Objects.SubKinds.IPlayerCharacter struck)
 						{
-							if (reached < 0)
-							{
-								reached = ReachedTargets(set);
-							}
-
 							counted = TankbusterTable.Record(marked, struck, source,
 								DamageShareOn(set, effect.TargetID, Math.Max(1u, struck.MaxHp)),
 								struck.IsJobCategory(JobRole.Tank) ? StatusesAppliedTo(set, effect.TargetID) : _noStatuses, isTankbuster, reached,

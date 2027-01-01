@@ -9,11 +9,94 @@ namespace RotationSolver.Engine.Helpers;
 internal static class TankbusterTable
 {
 	/// <summary>
-	/// True when the action is on the area list: it has hit every party member at least once, so it is a raidwide,
-	/// whatever the table holds for it. The file keeps raidwides stored earlier as a marker's tankbuster; prediction
-	/// and recognition skip them through this, the list of measured actions and the vulnerability ratio do not.
+	/// True when the action is a raidwide for everything that protects a tank: it is on the area list and no stored landing
+	/// hit tanks alone while another member stood in its reach (<see cref="TankbusterReading.TankOnly"/>). The file keeps
+	/// raidwides stored earlier as a marker's tankbuster; prediction and recognition pass over them through this.
 	/// </summary>
-	internal static bool IsPartyWide(uint actionId) => OtherConfiguration.HostileCastingArea.Contains(actionId);
+	internal static bool IsPartyWide(uint actionId)
+	{
+		if (!IsListedArea(actionId))
+		{
+			return false;
+		}
+
+		lock (OtherConfiguration.TankbusterPotentialGate)
+		{
+			return !(OtherConfiguration.TankbusterPotential.TryGetValue(actionId, out var reading) && reading.TankOnly);
+		}
+	}
+
+	/// <summary>Whether the action is on the area list, whatever has been seen of it since.</summary>
+	private static bool IsListedArea(uint actionId) => OtherConfiguration.HostileCastingArea.Contains(actionId);
+
+	// When a listed action last hit a member who is no tank: a raidwide laid on each member by a caster of its own lands in
+	// one packet per member, and the tank's alone is then no hit on the tank only (concept 13, "Kein Raidwide").
+	private static readonly Dictionary<uint, DateTime> _listedOnOthers = [];
+
+	// The listed action whose landing, now being read, hit tanks alone; 0 for any other.
+	private static uint _onTanksAlone;
+
+	/// <summary>
+	/// Whether this landing of a listed action hit tanks alone while another living, vulnerable party member stood in its
+	/// reach, and no packet of the same action hit a non-tank within a global cooldown: it is then a tankbuster for the
+	/// tank's readers. A later packet on a non-tank takes the series back. Reach ignores shape and direction, because the
+	/// cone that passes the party is the very case (concept 13, "Kein Raidwide").
+	/// </summary>
+	internal static bool LandedOnTanksAlone(Lumina.Excel.Sheets.Action hit, IBattleChara source, HashSet<ulong> struck)
+	{
+		_onTanksAlone = 0;
+		if (struck.Count == 0 || !IsListedArea(hit.RowId))
+		{
+			return false;
+		}
+
+		var now = DateTime.UtcNow;
+		IBattleChara? tank = null;
+		foreach (var id in struck)
+		{
+			if (Svc.Objects.SearchById(id) is not IBattleChara member || !member.IsJobCategory(JobRole.Tank))
+			{
+				_listedOnOthers[hit.RowId] = now;
+				foreach (var series in _series)
+				{
+					if (series.TankOnly && series.Hit == hit.RowId && series.Open(now))
+					{
+						series.Spoiled ??= "the listed action hit another member too";
+					}
+				}
+
+				return false;
+			}
+
+			tank = member;
+		}
+
+		if (_listedOnOthers.TryGetValue(hit.RowId, out var others) && (now - others).TotalSeconds <= LeastSeriesWindow)
+		{
+			return false;
+		}
+
+		var fromTarget = hit.Range > 0 && !hit.CanTargetSelf && hit.EffectRange > 0;
+		var centre = fromTarget ? tank! : source;
+		var reach = (hit.EffectRange > 0 ? hit.EffectRange : Math.Max(0, (int)hit.Range)) + (fromTarget ? 0f : source.HitboxRadius);
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			if (member == null || member.IsDead || struck.Contains(member.GameObjectId) || member.InvulnerableThrough(0f))
+			{
+				continue;
+			}
+
+			var dx = member.Position.X - centre.Position.X;
+			var dz = member.Position.Z - centre.Position.Z;
+			if (MathF.Sqrt((dx * dx) + (dz * dz)) - member.HitboxRadius <= reach)
+			{
+				_onTanksAlone = hit.RowId;
+				return true;
+			}
+		}
+
+		return false;
+	}
 
 	// A cast followed so its hits can be told as its landing (A454): who cast what at whom - a player, or none -, its name
 	// and attack type, when its bar ends, the time a further hit may follow the previous one, and how the plan takes it
@@ -59,6 +142,10 @@ internal static class TankbusterTable
 		public required ulong TargetId { get; init; }
 		public required string TargetName { get; init; }
 		public required uint Key { get; init; }
+
+		// The first hit's own id, and whether it is a listed area action that hit tanks alone (LandedOnTanksAlone).
+		public required uint Hit { get; init; }
+		public required bool TankOnly { get; init; }
 		public required string Name { get; init; }
 		public required FollowedCast? Cast { get; init; }
 		public required ulong SourceId { get; init; }
@@ -437,6 +524,8 @@ internal static class TankbusterTable
 				TargetId = target.GameObjectId,
 				TargetName = target.Name.TextValue,
 				Key = key,
+				Hit = hit.RowId,
+				TankOnly = _onTanksAlone == hit.RowId,
 				Name = cast is { Name.Length: > 0 } ? cast.Name : name,
 				Cast = cast,
 				SourceId = cast?.Caster ?? source.GameObjectId,
@@ -529,9 +618,9 @@ internal static class TankbusterTable
 	// A series that has ended: its sum and span into the table, as highest values, when nothing made it unfit (concept 13,
 	// A454). Stored once, when it ends: until then a later hit can still spoil it, and the table only rises.
 	/// <summary>
-	/// Stores an ended hit series: its sum, under vulnerability or without, and its span go into the tankbuster table's
-	/// revisions, for a non-tank into the table of aimed hits. Discards one spoiled, incomplete or without damage, and
-	/// traces the outcome.
+	/// Stores an ended hit series: its sum, under vulnerability or without, its span and whether a listed area action
+	/// hit tanks alone go into the tankbuster table's revisions, for a non-tank into the table of aimed hits. Discards
+	/// one spoiled, incomplete or without damage, and traces the outcome.
 	/// </summary>
 	private static void Store(Series series)
 	{
@@ -578,9 +667,11 @@ internal static class TankbusterTable
 			UnderVulnerability = series.Vulnerable ? series.Sum : 0f,
 			AimedOnly = series.AimedOnly,
 			Span = span,
+			TankOnly = series.TankOnly,
 		}, !series.Vulnerable);
 
 		DefenseTrace.Line(what + (series.AimedOnly ? ", known only as a cast at its own target" : string.Empty)
+			+ (series.TankOnly ? ", on the area list but hit tanks alone - a tankbuster for them from now on" : string.Empty)
 			+ (raised ? " - stored" : longer ? " - not above the stored value, its span stored"
 				: changed ? " - not above the stored value, known as a tankbuster from now on" : " - not above the stored value"));
 	}
@@ -613,14 +704,14 @@ internal static class TankbusterTable
 	}
 
 	/// <summary>
-	/// The share of <paramref name="target"/>'s maximum HP a cast aimed at him, a member who is no tank, is expected to
-	/// take: the figure of the table of aimed hits (the one under vulnerability when he carries one and it is known) times
-	/// the mitigation standing now and still standing in <paramref name="horizon"/> seconds, as a share of the maximum HP he
-	/// has then. Zero when the action has not been measured (A540).
+	/// The share of target's maximum HP a cast aimed at him, a member who is no tank, is expected to take: the
+	/// aimed-hit table's figure, the one under vulnerability when he carries one and it is known, times the mitigation
+	/// standing now and in horizon seconds, as a share of the maximum HP he has then. Zero when the action is not
+	/// measured or is on the area list.
 	/// </summary>
 	public static float PredictedAimedShare(uint actionId, IBattleChara target, IBattleChara? attacker, float horizon = 0f)
 	{
-		if (IsPartyWide(actionId))
+		if (IsListedArea(actionId))
 		{
 			return 0f;
 		}

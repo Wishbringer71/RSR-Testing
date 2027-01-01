@@ -936,6 +936,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [TankbusterReading.IsValid(TankbusterReading)](Configuration.md#tankbusterreading)
 - [TankbusterTable.CastOf(IBattleChara, ulong, Lumina.Excel.Sheets.Action, bool, DateTime)](Engine.Helpers.md#tankbustertable)
 - [TankbusterTable.HpPool(IBattleChara)](Engine.Helpers.md#tankbustertable)
+- [TankbusterTable.LandedOnTanksAlone(Lumina.Excel.Sheets.Action, IBattleChara, HashSet\<ulong\>)](Engine.Helpers.md#tankbustertable)
 - [TankbusterTable.LeastSeriesWindow](Engine.Helpers.md#tankbustertable)
 - [TankbusterTable.Record(Lumina.Excel.Sheets.Action, IBattleChara, IBattleChara, float, List\<uint\>, bool, int, AbsorbedDamage.Hit?)](Engine.Helpers.md#tankbustertable)
 - [TankbusterTable.Store(Series)](Engine.Helpers.md#tankbustertable)
