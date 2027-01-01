@@ -2895,6 +2895,12 @@ ihn schützen, weiterleben.
 Windurst mit ihrer eigenen Einstellung; Directional Invincibility 1125 gilt nur für eine Richtung; Magic Resistance und Ranged Resistance nur für eine
 Angriffsart.
 
+*Unterbrechen und Herausfordern warten, bis der Zustand weg ist* (A1834). Eine Unterbrechung bewirkt an einem Unverwundbaren nichts: Der Erzengel HM
+wirkte Mijin Gakure über 29,7 s unter Invincibility 4410; zwei Einsätze von Interject blieben ohne Wirkung, und 0,9 s nach dem Ende des
+Zustands brach Head Graze dasselbe Wirken ab (eigener Mitschnitt, gemessen 01.01.2027). RSR unterbricht deshalb erst dann, und die 30 s Abklingzeit sind
+noch da. Für Herausforderung fehlt der Beleg: keiner von 647 Einsätzen in 43 Mitschnitten ging auf einen Unverwundbaren. Sie bleibt ebenso zurück
+[Schätzung: Das Spiel weist auch sie ab]; schlägt ein Unverwundbarer ein Mitglied, sehen Heilung und Schutz ihn trotzdem (Konzept 07, *Die Aggro*).
+
 *Bannen:* Steht ein unverwundbarer Gegner in Reichweite und nimmt eine Aktion ihm jeden Zustand, der ihn unverwundbar macht, darf genau diese
 Aktion ihn wählen (`ActionSetting.LiftsInvulnerability`). Angetragen ist es für Occult Dispel (41622); unter den
 Zuständen, die unverwundbar machen, lässt das Spiel nur Invincibility 4539 entfernen (31.12.2026). Trägt er einen

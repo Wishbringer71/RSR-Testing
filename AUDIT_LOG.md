@@ -47039,6 +47039,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Preis:* eine Sekunde mehr Stillstand je Blick.
 - *Prüfgrad:* Code, Blatt Action, BossModReborn-Modul (e12406745), Compile; im Spiel nicht beobachtet, der Inhalt ist in keinem Mitschnitt. Keine maschinelle Vorhersage: Die Spur schreibt den Stopp nicht.
 
+### A1834 · Unterbrechen an einem Unverwundbaren bewirkt nichts: kein Defekt (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund H2: RSR fordert keinen Unverwundbaren heraus und unterbricht ihn nicht, auch nicht mit „Provoke any enemy not on the Don't provoke list“.
+- *Messung* (43 von 43 Mitschnitten; 647 Herausforderungen, 190 Unterbrechungen, 287 Low Blow): drei Einsätze auf einen Gegner mit einem Zustand der Unverwundbarkeit. Zwei Interject auf den Erzengel HM (4410) während Mijin Gakure (29,7 s): Effektart 8, kein Abbruch; der Zustand endete 0,9 bis 1,0 s später, und Head Graze brach dasselbe Wirken 0,9 s danach ab (Effektart 4C). Ein Low Blow auf Ifrit (775) ist nicht ausgewertet. Keine Herausforderung.
+- *Ergebnis:* Die Unterbrechung zurückzuhalten ist richtig; sie früher zu geben verlöre die Abklingzeit. Für Herausforderung ohne Beleg gelassen: [Schätzung: wirkungslos]. Gegenthese: Wirkt sie doch, schlägt der Gegner das Mitglied bis zum Ende des Zustands; Heilung und Schutz zählen ihn seit A1826 als Angreifer.
+- *Auflösung:* ein Mitschnitt mit Herausforderung auf einen Unverwundbaren.
+- *Prüfgrad:* Messung an einem Fall, Code.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
