@@ -266,74 +266,33 @@ internal static partial class CrucibleRoute
 	/// on counts while it is not done. Null while the board or its ways are unknown.
 	/// </summary>
 	internal static (int Normal, int Heavy)? FightsAhead()
-	{
-		if (_lastBattle.Board == 0 || _current < 0 || !Boards.TryGetValue(_lastBattle.Board, out var route) || route.Next == null
-			|| _current >= route.Nodes.Length)
-		{
-			return null;
-		}
-
-		var memo = new Dictionary<int, (int Normal, int Heavy)>();
-		if (!_done)
-		{
-			return From(_current);
-		}
-
-		(int Normal, int Heavy)? best = null;
-		foreach (var next in route.Next[_current])
-		{
-			var ahead = From(next);
-			if (best is not { } b || ahead.Normal + ahead.Heavy < b.Normal + b.Heavy)
-			{
-				best = ahead;
-			}
-		}
-
-		return best ?? (0, 0);
-
-		(int Normal, int Heavy) From(int index)
-		{
-			if (memo.TryGetValue(index, out var known))
-			{
-				return known;
-			}
-
-			var node = route.Nodes[index];
-			(int Normal, int Heavy) own = node.Kind switch
-			{
-				Space.Elite or Space.Boss => (0, 1),
-				Space.Enemy => (1, 0),
-				_ => node.MayBeBattle ? (1, 0) : (0, 0),
-			};
-
-			memo[index] = own;
-			if (node.Kind == Space.Boss || route.Next[index].Count == 0)
-			{
-				return own;
-			}
-
-			(int Normal, int Heavy)? rest = null;
-			foreach (var next in route.Next[index])
-			{
-				var ahead = From(next);
-				if (rest is not { } r || ahead.Normal + ahead.Heavy < r.Normal + r.Heavy)
-				{
-					rest = ahead;
-				}
-			}
-
-			var total = rest is { } found ? (own.Normal + found.Normal, own.Heavy + found.Heavy) : own;
-			memo[index] = total;
-			return total;
-		}
-	}
+		=> FewestAhead(static way => way.Normal + way.Heavy) is { } way ? (way.Normal, way.Heavy) : null;
 
 	/// <summary>
 	/// K13 (A671): the battles of the enemy spaces - the ones a player may flee - on the shortest way from where the run stands
 	/// to the final fight, as <see cref="FightsAhead"/> takes it; the space it stands on counts while it is not done. A random
 	/// space does not count: what it becomes is chance. Null while the board or its ways are unknown.
 	/// </summary>
-	internal static List<uint>? EnemyBattlesAhead()
+	internal static List<uint>? EnemyBattlesAhead() => FewestAhead(static way => way.Normal + way.Heavy)?.Enemies;
+
+	/// <summary>
+	/// K13 (A669): the fewest campsites on any way from where the run stands to the final fight - the campsites every way
+	/// passes; the space it stands on counts while it is not done, a random space that can become one does not. Null while
+	/// the board or its ways are unknown.
+	/// </summary>
+	internal static int? CampsitesAhead() => FewestAhead(static way => way.Campsites)?.Campsites;
+
+	/// <summary>
+	/// What lies on a way: normal fights (an enemy, a random space that can be a battle), heavy ones (elite, boss), campsites,
+	/// and the battles of the enemy spaces.
+	/// </summary>
+	private readonly record struct WayAhead(int Normal, int Heavy, int Campsites, List<uint> Enemies);
+
+	/// <summary>
+	/// K13: the way from where the run stands to the final fight on which <paramref name="measure"/> is smallest, the first of
+	/// equal ones; the space the run stands on counts while it is not done. Null while the board or its ways are unknown.
+	/// </summary>
+	private static WayAhead? FewestAhead(Func<WayAhead, int> measure)
 	{
 		if (_lastBattle.Board == 0 || _current < 0 || !Boards.TryGetValue(_lastBattle.Board, out var route) || route.Next == null
 			|| _current >= route.Nodes.Length)
@@ -341,26 +300,25 @@ internal static partial class CrucibleRoute
 			return null;
 		}
 
-		var memo = new Dictionary<int, (int Fights, List<uint> Enemies)>();
-		if (!_done)
-		{
-			return From(_current).Enemies;
-		}
+		var memo = new Dictionary<int, WayAhead>();
+		return _done ? Best(_current) ?? new(0, 0, 0, []) : From(_current);
 
-		(int Fights, List<uint> Enemies)? best = null;
-		foreach (var next in route.Next[_current])
+		WayAhead? Best(int index)
 		{
-			var ahead = From(next);
-			if (best is not { } b || ahead.Fights < b.Fights)
+			WayAhead? best = null;
+			foreach (var next in route.Next[index])
 			{
-				best = ahead;
+				var ahead = From(next);
+				if (best is not { } b || measure(ahead) < measure(b))
+				{
+					best = ahead;
+				}
 			}
+
+			return best;
 		}
 
-		return best?.Enemies ?? [];
-
-		// The fights on the shortest way on from a space, and its enemy battles.
-		(int Fights, List<uint> Enemies) From(int index)
+		WayAhead From(int index)
 		{
 			if (memo.TryGetValue(index, out var known))
 			{
@@ -368,88 +326,17 @@ internal static partial class CrucibleRoute
 			}
 
 			var node = route.Nodes[index];
-			var own = node.Kind is Space.Enemy or Space.Elite or Space.Boss || node.MayBeBattle ? 1 : 0;
-			List<uint> enemies = node.Kind == Space.Enemy && node.Battle != 0 ? [node.Battle] : [];
-			memo[index] = (own, enemies);
-			if (node.Kind == Space.Boss || route.Next[index].Count == 0)
-			{
-				return (own, enemies);
-			}
-
-			(int Fights, List<uint> Enemies)? rest = null;
-			foreach (var next in route.Next[index])
-			{
-				var ahead = From(next);
-				if (rest is not { } r || ahead.Fights < r.Fights)
-				{
-					rest = ahead;
-				}
-			}
-
-			var total = rest is { } found ? (own + found.Fights, (List<uint>)[.. enemies, .. found.Enemies]) : (own, enemies);
-			memo[index] = total;
-			return total;
-		}
-	}
-
-	/// <summary>
-	/// K13 (A669): the fewest campsites on any way from where the run stands to the final fight - the campsites every way
-	/// passes; the space it stands on counts while it is not done, a random space that can become one does not. Null while
-	/// the board or its ways are unknown.
-	/// </summary>
-	internal static int? CampsitesAhead()
-	{
-		if (_lastBattle.Board == 0 || _current < 0 || !Boards.TryGetValue(_lastBattle.Board, out var route) || route.Next == null
-			|| _current >= route.Nodes.Length)
-		{
-			return null;
-		}
-
-		var memo = new Dictionary<int, int>();
-		if (!_done)
-		{
-			return From(_current);
-		}
-
-		int? fewest = null;
-		foreach (var next in route.Next[_current])
-		{
-			var ahead = From(next);
-			if (fewest is not { } f || ahead < f)
-			{
-				fewest = ahead;
-			}
-		}
-
-		return fewest ?? 0;
-
-		int From(int index)
-		{
-			if (memo.TryGetValue(index, out var known))
-			{
-				return known;
-			}
-
-			var own = route.Nodes[index].Kind == Space.Campsite ? 1 : 0;
+			var heavy = node.Kind is Space.Elite or Space.Boss;
+			var own = new WayAhead(!heavy && (node.Kind == Space.Enemy || node.MayBeBattle) ? 1 : 0, heavy ? 1 : 0,
+				node.Kind == Space.Campsite ? 1 : 0, node.Kind == Space.Enemy && node.Battle != 0 ? [node.Battle] : []);
 			memo[index] = own;
-			if (route.Nodes[index].Kind == Space.Boss || route.Next[index].Count == 0)
+			if (node.Kind == Space.Boss || Best(index) is not { } rest)
 			{
 				return own;
 			}
 
-			int? rest = null;
-			foreach (var next in route.Next[index])
-			{
-				var ahead = From(next);
-				if (rest is not { } r || ahead < r)
-				{
-					rest = ahead;
-				}
-			}
-
-			var total = own + (rest ?? 0);
-			memo[index] = total;
-			return total;
+			return memo[index] = new(own.Normal + rest.Normal, own.Heavy + rest.Heavy, own.Campsites + rest.Campsites,
+				[.. own.Enemies, .. rest.Enemies]);
 		}
 	}
 
@@ -911,6 +798,24 @@ internal static partial class CrucibleRoute
 		return battle != 0 && (_heavyBattles.Contains(battle) || CrucibleBoard.IsFinalBattle(battle));
 	}
 
+	/// <summary>Every row of a subrow sheet with what <paramref name="read"/> takes from each of its subrows, in their order.</summary>
+	private static Dictionary<uint, List<T>> OfBoards<T>(string sheet, Func<RawSubrow, T> read)
+	{
+		var all = new Dictionary<uint, List<T>>();
+		foreach (var board in Svc.Data.Excel.GetSubrowSheet<RawSubrow>(name: sheet))
+		{
+			var list = new List<T>();
+			foreach (var row in board)
+			{
+				list.Add(read(row));
+			}
+
+			all[board.RowId] = list;
+		}
+
+		return all;
+	}
+
 	/// <summary>
 	/// Builds every Crucible board from the raw game sheets: its spaces, what random ones can become, the ways between
 	/// them, their grid places and the rest counts of its campsites. On an error it traces it and returns the boards
@@ -922,41 +827,11 @@ internal static partial class CrucibleRoute
 		try
 		{
 			var excel = Svc.Data.Excel;
-			var battles = new Dictionary<uint, List<uint>>();
-			foreach (var board in excel.GetSubrowSheet<RawSubrow>(name: "XBMContentBattle"))
-			{
-				var list = new List<uint>();
-				foreach (var row in board)
-				{
-					list.Add(row.ReadUInt16Column(0));
-				}
+			var battles = OfBoards("XBMContentBattle", static row => (uint)row.ReadUInt16Column(0));
 
-				battles[board.RowId] = list;
-			}
+			var options = OfBoards("XBMRandomStageEvent", static row => (Kind: (Space)row.ReadUInt8Column(0), Index: (int)row.ReadInt8Column(1)));
 
-			var options = new Dictionary<uint, List<(Space Kind, int Index)>>();
-			foreach (var pool in excel.GetSubrowSheet<RawSubrow>(name: "XBMRandomStageEvent"))
-			{
-				var list = new List<(Space, int)>();
-				foreach (var row in pool)
-				{
-					list.Add(((Space)row.ReadUInt8Column(0), row.ReadInt8Column(1)));
-				}
-
-				options[pool.RowId] = list;
-			}
-
-			var randoms = new Dictionary<uint, List<uint>>();
-			foreach (var board in excel.GetSubrowSheet<RawSubrow>(name: "XBMContentRandomStageEvent"))
-			{
-				var list = new List<uint>();
-				foreach (var row in board)
-				{
-					list.Add(row.ReadUInt16Column(0));
-				}
-
-				randoms[board.RowId] = list;
-			}
+			var randoms = OfBoards("XBMContentRandomStageEvent", static row => (uint)row.ReadUInt16Column(0));
 
 			var ways = new Dictionary<uint, List<(int From, int To)>>();
 			var drawnAt = new Dictionary<uint, Dictionary<int, (int X, int Y)>>();
@@ -981,17 +856,7 @@ internal static partial class CrucibleRoute
 				drawnAt[board.RowId] = cells;
 			}
 
-			var restCounts = new Dictionary<uint, List<int>>();
-			foreach (var board in excel.GetSubrowSheet<RawSubrow>(name: "XBMContentCamp"))
-			{
-				var list = new List<int>();
-				foreach (var row in board)
-				{
-					list.Add(row.ReadUInt8Column(0));
-				}
-
-				restCounts[board.RowId] = list;
-			}
+			var restCounts = OfBoards("XBMContentCamp", static row => (int)row.ReadUInt8Column(0));
 
 			foreach (var board in excel.GetSubrowSheet<RawSubrow>(name: "XBMContentStageEvent"))
 			{

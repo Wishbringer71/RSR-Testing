@@ -552,13 +552,14 @@
 {"k":"CrucibleRoute.CampsiteAhead()","c":"2feb76ff8e60","t":"cae2c8c113d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleRoute.CampsiteLimit()","c":"f446aa78b777","t":"eb0defec7b31","w":"reader-04-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CrucibleRoute.CampsiteReachable(Board, int)","c":"1cdf76a7b3e5","t":"e4350059cf13","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"CrucibleRoute.CampsitesAhead()","c":"2e10b33686ea","t":"72226aa65249","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CrucibleRoute.CampsitesAhead()","c":"ac34a5882a4d","t":"72226aa65249","w":"session-1821","s":"2027-01-01T10:12Z","v":[]}
 {"k":"CrucibleRoute.CanBe(Node, Space)","c":"241d441376fd","s":"2026-12-31T18:00Z"}
 {"k":"CrucibleRoute.CheckGround(Board, int, Space)","c":"0dd102658f1b","t":"c5bd04551844","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleRoute.Current","c":"d8e287a239b1","t":"953682dadf32","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleRoute.CurrentDone","c":"501ef512c4a2","t":"d9939a9bb536","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CrucibleRoute.EnemyBattlesAhead()","c":"5de87f49c542","t":"f3917d2dea30","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CrucibleRoute.FightsAhead()","c":"1fef8d5eb5c1","t":"0a75e0dc606f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CrucibleRoute.EnemyBattlesAhead()","c":"73c7d66b5e4b","t":"f3917d2dea30","w":"session-1821","s":"2027-01-01T10:12Z","v":[]}
+{"k":"CrucibleRoute.FewestAhead(Func<WayAhead, int>)","c":"c1b5a91a56b0","t":"0f8462a48933","w":"session-1821","s":"2027-01-01T10:12Z","v":[]}
+{"k":"CrucibleRoute.FightsAhead()","c":"60befe7d0976","t":"0a75e0dc606f","w":"session-1821","s":"2027-01-01T10:12Z","v":[]}
 {"k":"CrucibleRoute.FirstAhead(Board, int, Func<Node, bool>)","c":"00b87c3ef0f7","t":"8a616f6bfb8d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleRoute.Fit(Board, List<Vector2>)","c":"938a25a96d75","t":"9fb7ce28e002","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleRoute.Ground(uint, Board)","c":"1978db9fccdc","t":"e38d2132ddca","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -573,8 +574,9 @@
 {"k":"CrucibleRoute.NoteBattle(uint)","c":"6e6e1de4dc51","t":"212310ca15c2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleRoute.NoteCombat(bool)","c":"0d82c41f7cde","t":"48daa7c463d6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleRoute.NoteSpace(Space, bool)","c":"aef869a6d9c6","t":"52cd9b2a7a9b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CrucibleRoute.OfBoards`1(string, Func<RawSubrow, T>)","c":"0833d1a1832f","t":"45ec3bbb2105","w":"session-1821","s":"2027-01-01T10:12Z","v":[]}
 {"k":"CrucibleRoute.Reach(Vector2?[])","c":"38983c8b1f21","t":"cae67d6a38cf","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"CrucibleRoute.Read()","c":"f0187041ce1d","t":"e534ffa5ce09","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"CrucibleRoute.Read()","c":"4e3b5f488aec","t":"e534ffa5ce09","w":"session-1821","s":"2027-01-01T10:12Z","v":[]}
 {"k":"CrucibleRoute.ReadGround(uint, Board)","c":"c85d487d7080","t":"75f1ed85a497","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CrucibleRoute.Reset()","c":"47d832c3df0d","t":"b18b407466e0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleRoute.Space","c":"fef11b22986d","t":"c21d3a19faf2","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -584,6 +586,7 @@
 {"k":"CrucibleRoute.TryStart(out Board, out int)","c":"0f96430d8726","t":"77c2cc9112a5","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CrucibleRoute.Visit","c":"0fbbf6b6e796","t":"5381eed7939b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleRoute.Walk(Board, int, Func<int, Node, Visit>)","c":"9fd49c0d1cdc","t":"65b331ca0227","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CrucibleRoute.WayAhead","c":"12ff781895c9","t":"1b3b292f6a6b","w":"session-1821","s":"2027-01-01T10:12Z","v":[]}
 {"k":"CrucibleRoute.WorstAhead(bool, Func<uint, float?>)","c":"cebdc5e97b4d","t":"8b17edb6e6a2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleRoute.WorstAhead(int, bool, bool, Func<uint, float?>)","c":"a487e512ef72","t":"55115696c82a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleRoute.WorstNeedAhead(bool, Func<uint, (float Through, float Peak)?>)","c":"b6378d4f638d","t":"0e55e471e2ca","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}

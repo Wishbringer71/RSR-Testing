@@ -681,6 +681,12 @@ What a search over the board does after a space (A739, concept 24, "Eine Suche, 
 
 [CrucibleRoute.cs](../../RotationSolver/Engine/Helpers/CrucibleRoute.cs)
 
+## CrucibleRoute.WayAhead
+
+What lies on a way: normal fights (an enemy, a random space that can be a battle), heavy ones (elite, boss), campsites, and the battles of the enemy spaces. (beschrieben)
+
+[CrucibleRoute.cs](../../RotationSolver/Engine/Helpers/CrucibleRoute.cs)
+
 ## CrucibleWindowTrace
 
 Writes each window of the Crucible (name begins with "XBM") with its values to DefenseTrace.log at its first setup and refresh in a run, the shop and the team screen before a board at every opening, and clicks on the windows that start a board. Also learns ranks and HP points from the result window and the gear held. (beschrieben)

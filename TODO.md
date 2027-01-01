@@ -37,6 +37,10 @@ Sein Auftrag, 31.12.2026: „Code und Konzepte weiter optimieren. Gesamtheitlich
 synergieeffekte nutzen. […] Durchläuft alle hintereinander bis zum Plateau“. *Im Kampf:* Eine Regel, die an zwei Stellen steht oder eine andere nicht
 kennt, wirkt in derselben Lage verschieden. *Nächster Schritt:* der Code gegen die Konzepte (jedes Konzept in sich und sein Audit sind durch). *Konzept:* alle (Index: `docs/rotation-flow/README.md`).
 
+### Hochgeladene Datei `0c2b289f-RSR-Testing.md` auswerten · N
+Sein Auftrag, 01.01.2027: „danach“, also nach „Konzepte und Code nacheinander weiter optimieren“. *Nächster Schritt:* ganz lesen, jede Aussage darin am Code und an den Quellen prüfen,
+was trägt, im Loop umsetzen; der Inhalt ist noch nicht gelesen.
+
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.

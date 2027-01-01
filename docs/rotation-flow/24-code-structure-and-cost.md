@@ -429,6 +429,10 @@ abgedeckt ist, durch getragene Ausrüstung oder einen Gegenstand in der Tasche, 
 Läufen (Z29) verteilen die Einsätze gleich – den schwersten zuerst auf den mit den meisten LP – und unterscheiden sich in dem, was sie
 hineingeben: K7 hält den Schwächsten zurück, Z29 nimmt alle. `BeastmasterRotation.Bears` verteilt.
 
+**Den Weg zum Endkampf sucht eine Stelle** (A1821). Wie viele Kämpfe kommen, welche davon man fliehen kann und wie viele Lager auf jedem
+Weg liegen, fragt nach demselben Weg: dem mit den wenigsten Kämpfen oder den wenigsten Lagern. `CrucibleRoute.FewestAhead` sucht ihn mit dem Maß
+als Parameter und zählt auf ihm alles zugleich. Die Kampfzahl und die Liste der Gegner kommen so sicher vom selben Weg.
+
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt, für
 diesen einen Aufruf. Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das schwächste

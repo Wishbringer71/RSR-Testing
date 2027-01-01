@@ -866,6 +866,7 @@
 | BurstWatch.Watched | One watched cooldown with what the current fight gathered on it: seconds ready now and in counted stretches, how often CanUse refused it and why, and how often … | [Engine.Helpers](Engine.Helpers.md#burstwatchwatched) |
 | Watcher | Watches the game's action effects and actor-control events and feeds everything that learns from them: hits on the player and party, area and tankbuster … | [Engine.Watcher](Engine.Watcher.md#watcher) |
 | BeastmasterTPPlan.Way | One of Stacks, Pairs, Alone. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#beastmastertpplanway) |
+| CrucibleRoute.WayAhead | What lies on a way: normal fights (an enemy, a random space that can be a battle), heavy ones (elite, boss), campsites, and the battles of the enemy spaces. | [Engine.Helpers](Engine.Helpers.md#crucibleroutewayahead) |
 | DotOnParty.Weighed | How one member's damage ahead was weighed, for the trace of a decision. | [Engine.Helpers](Engine.Helpers.md#dotonpartyweighed) |
 | WhiteMageRotation | Base of the White Mage rotations: exposes lilies, Blood Lily and Sacred Sight stacks, the lily timer and own statuses, names Raise as the resurrection, and … | [Rotations.Healer.WhiteMage.WhiteMageRotation](Rotations.Healer.WhiteMage.WhiteMageRotation.md#whitemagerotation) |
 | WHM\_DefaultPVP | Rotation "Default PVP", a WhiteMageRotation. | [Rotations.Healer.WhiteMage](Rotations.Healer.WhiteMage.md#whm_defaultpvp) |

@@ -46911,6 +46911,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Wirkung im Kampf:* keine.
 - *Prüfgrad:* Selbsttest und Lauf am Baum.
 
+### A1821 · Crucible: den Weg zum Endkampf sucht eine Stelle (01.01.2027)
+
+- *Befund:* `FightsAhead`, `EnemyBattlesAhead` und `CampsitesAhead` trugen dieselbe Wegsuche je einmal; die ersten beiden müssen denselben Weg nehmen und taten es nur, weil beide Kopien gleich zählten. `Read` las vier Blätter mit Unterzeilen in vier gleichen Schleifen.
+- *Behoben:* `FewestAhead` mit dem Maß als Parameter, `OfBoards` für die Blätter. Gleichstand wie vorher: der erste Weg.
+- *Wirkung im Kampf:* keine.
+- *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
