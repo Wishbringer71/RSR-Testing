@@ -609,7 +609,8 @@ Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine 
 - *Dazu* (A1540, alle Kopplungen an die Abklingzeit einer anderen Aktion in den Rotationen des Forks und im Kern durchgesehen):
   - *Alle Jobs mit Wiederbelebung:* Ohne Spontaneität wird hart gewirkt, soweit „Hard-cast raise“ es erlaubt; sonst belebte RSR niemanden.
   - *Tanks:* Der Fernangriff holt den Gegner vom Heiler, auch wenn Herausforderung abgewählt ist.
-  - *Weiser:* Druochole und Kerachole auf Taurochole, Panhaima auf Haima. *Gelehrter:* Seraphism auf Summon Seraph, dieser und
+  - *Weiser:* Druochole auf Taurochole; Kerachole und Panhaima warten nur, solange Taurochole oder Haima wirkt (Konzept 08, *Die Einzelabwehr des
+    Weisen*). *Gelehrter:* Seraphism auf Summon Seraph, dieser und
     Dissipation auf Whispering Dawn und Fey Blessing, Deployment Tactics auf Recitation; Recitation geht nicht für eine abgewählte
     Excogitation oder Indomitability. *Astrologe:* die Karten für Schaden und Lord of Crowns auf Divination.
   - *Revolverklinge:* Danger Zone (unter Stufe 90) auf No Mercy: in No Mercy sofort, davor nur, wenn No Mercy noch über

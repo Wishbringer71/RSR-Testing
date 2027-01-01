@@ -171,7 +171,7 @@
 {"k":"SGE_Reborn.CountDownAction(float)","c":"3b7a57ed6012","x":"Picks the pre-pull action by the seconds left: the opener's Pneuma or Toxikon, the tincture, and Eukrasia with the Dosis as its follow-up in the last five seconds. Falls back to the base countdown.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SGE_Reborn.CountdownDosisAim()","c":"25fbcf30d1aa","x":"Returns the highest Eukrasian Dosis that is learned and enabled; null when there is none.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SGE_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"65fc0e6db32c","s":"2026-12-31T20:24Z"}
-{"k":"SGE_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"ad6ed9678c8d","s":"2026-12-31T20:24Z"}
+{"k":"SGE_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"023f9da61119","s":"2027-01-01T10:45Z"}
 {"k":"SGE_Reborn.DisplayRotationStatus()","c":"afec9a917782","x":"Draws the current Eukrasia target spell and the last one dropped as text.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SGE_Reborn.DoEukrasianDiagnosis(out IAction?)","c":"40b7a591423a","t":"c7e11db5afbd","x":"Works off a planned Eukrasian Diagnosis: presses Eukrasia first while it is not up, then the spell itself, on the kind of target kept with the plan. Returns false when another Eukrasian action or none is planned, or when neither can be used.","why":"It does nothing unless Eukrasian Diagnosis is the planned action, and presses only that or Eukrasia; SGE_Reborn.cs:724-740","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"SGE_Reborn.DoEukrasianDosis(out IAction?)","c":"c19dbbf4ebe7","x":"Carries out a queued Eukrasian Dosis: Eukrasia while that is not up, then the spell itself. When it was queued for a stretch in which no spell with a cast time can start, it goes even over a Dosis still running on the target. False when another spell, or none, is the Eukrasia aim.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
@@ -187,7 +187,7 @@
 {"k":"SGE_Reborn.GeneralGCD(out IAction?)","c":"2d7469536d5a","s":"2026-12-31T20:24Z"}
 {"k":"SGE_Reborn.HealAreaAbility(IAction, out IAction?)","c":"70f9540068ca","s":"2026-12-31T20:24Z"}
 {"k":"SGE_Reborn.HealAreaGCD(out IAction?)","c":"155af8586b6f","s":"2027-01-01T07:56Z"}
-{"k":"SGE_Reborn.HealSingleAbility(IAction, out IAction?)","c":"1d9901fc5e37","s":"2026-12-31T20:24Z"}
+{"k":"SGE_Reborn.HealSingleAbility(IAction, out IAction?)","c":"9bef9b0bb619","s":"2027-01-01T10:45Z"}
 {"k":"SGE_Reborn.HealSingleGCD(out IAction?)","c":"473d9d052dab","s":"2027-01-01T07:56Z"}
 {"k":"SGE_Reborn.HealWaitsForEukrasia","c":"953a760508e7","t":"f0b56ee24684","w":"session-1781","s":"2027-01-01T07:56Z","v":[]}
 {"k":"SGE_Reborn.KeracholeForFullGauge(out IAction?)","c":"0ff5d0e13f3a","t":"a16bf4bf1a66","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}

@@ -687,6 +687,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [RSCommands.SwitchTargetForAction(IAction?)](Commands.RSCommands.md#rscommands)
 - [SAM\_Reborn.DefenseAreaAbility(IAction, out IAction?)](Rotations.Melee.Samurai.md#sam_reborn)
 - [SCH\_Reborn.ProtectiveAbility(IAction, out IAction?)](Rotations.Healer.Scholar.md#sch_reborn)
+- [SGE\_Reborn.DefenseSingleAbility(IAction, out IAction?)](Rotations.Healer.Sage.SGE_Reborn.md#sge_reborn)
 - [SGE\_Reborn.ProtectiveAbility(IAction, out IAction?)](Rotations.Healer.Sage.SGE_Reborn.md#sge_reborn)
 - [SleepInterruptWatch](Engine.Helpers.md#sleepinterruptwatch)
 - [SleepInterruptWatch.IsKnownHarmful(uint)](Engine.Helpers.md#sleepinterruptwatch)

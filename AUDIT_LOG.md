@@ -46975,6 +46975,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Preis:* ein GCD Schaden je Hilfe.
 - *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Mitschnitte enthalten keinen Lauf aus Kreszentia; im ACT-Mitschnitt zeigt es eine Phantom-Heilung oder -Wiederbelebung unter einem der genannten Status.
 
+### A1828 · Der Weise gibt Haima und Kerachole vor jeden Treffer auf den Tank (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund C1. Herkunft Upstream 141f9b27a (23.11.2024).
+- *Defekt:* In der Einzelabwehr ging Haima nur bei höchstens einem Stapel Addersgall, obwohl sie keinen kostet. Kerachole wartete, bis Taurochole 20 s zuvor gedrückt war; Taurochole geht dort aber nur unter seiner Heilschwelle (ab Werk 80 %). Konzept 08 behauptete, Haima gehe auf jede Einzelabwehr.
+- *Wirkung im Kampf:* Mit zwei oder drei Stapeln – dem Regelfall, weil einer in 20 s nachwächst – bekam ein Tank über 80 % vor dem Tankbuster weder Haima noch Kerachole, sondern sofort Holos (120 s), das danach am Raidwide fehlte.
+- *Optionen:* (0) nichts; (1) Taurochole in der Abwehr ohne Heilschwelle – es gäbe dieselben 10 % wie Kerachole, nähme aber die Heilung für den letzten Ausweg (45 s); (2) Haima frei, Kerachole nur neben einem wirkenden Taurochole zurückgehalten, Panhaima ebenso neben einer wirkenden Haima. Gewählt (2); statt der festen 20 s zählt die Wirkdauer aus dem Wirktext (`TriggerInEffect`, 15 s). Dieselbe Frage im Heilzweig zieht mit.
+- *Falsifikation:* (1) kein Defekt – Eukrasian Diagnosis und Holos schützen: Holos mindert gleich viel, kostet 120 s statt 30 s; (2) Option falsch – Kerachole fehlt am Raidwide: es ist nach 30 s zurück, und die Halteregel für den angesagten Raidwide gilt weiter (A1604); (3) nichts ändert sich – unter 80 % und bei höchstens einem Stapel bleibt der Ablauf gleich.
+- *Preis:* ein Stapel Addersgall je Tankbuster, der 20 s später zurück ist und 7 % MP gibt.
+- *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt keine Stapel; im ACT-Mitschnitt eines Weisen steht vor dem Tankbuster auf einen gesunden Tank Haima und Kerachole.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

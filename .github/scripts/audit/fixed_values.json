@@ -5564,26 +5564,6 @@
    "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
   },
   {
-   "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
-   "code": "if ((!Presses(HaimaPvE) || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))",
-   "values": [
-    "20"
-   ],
-   "status": "exception",
-   "loop": "A1540",
-   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
-  },
-  {
-   "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
-   "code": "if ((!Presses(TaurocholePvE) || TaurocholePvE.Cooldown.ElapsedAfter(20)) && KeracholePvE.CanUse(out act))",
-   "values": [
-    "20"
-   ],
-   "status": "exception",
-   "loop": "A1540",
-   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
-  },
-  {
    "file": "RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs",
    "code": "if (HasEmbolden || !WaitsFor(EmboldenPvE, inBurst: true, notWithin: 30))",
    "values": [

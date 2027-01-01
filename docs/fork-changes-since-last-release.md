@@ -44,6 +44,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   now frees the emergency heals for him, puts him first among the heal targets and draws Kardia. Before, he counted as not under attack.
 - **Phantom raises, heals, defences, cleanses and interrupts no longer wait for a damage window.** Before, they stayed silent under Inner Release, Overheated,
   Reawakened and in the Red Mage's melee combo, and for a Viper without its two buffs even out of combat.
+- **Sage covers the tank with Haima whatever the Addersgall**, and with Kerachole when the tank does not need Taurochole's heal. Before, a healthy tank
+  got neither before a tankbuster while two or three Addersgall stood, and Holos went in their place.
 - **Red Mage, Paladin and Summoner help heal the Reiryu of Shinryu (Unreal)** when the healers will not make it in time, also with "Use GCDs to heal"
   off. Before, that setting held the heal back.
 - **A Doom that only full healing ends.** Its bearer still gets the next heals first. RSR no longer takes him for a member falling to his death:

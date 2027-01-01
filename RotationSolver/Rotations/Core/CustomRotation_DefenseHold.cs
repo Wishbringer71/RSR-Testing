@@ -288,7 +288,7 @@ public partial class CustomRotation
 	/// Returns whether the player's use of this mitigation is still running: used within its stated effect duration,
 	/// with no charge back yet. False when its duration is unknown or the level is too low.
 	/// </summary>
-	private static bool TriggerInEffect(IBaseAction trigger)
+	private protected static bool TriggerInEffect(IBaseAction trigger)
 	{
 		var duration = DefensiveValues.DurationOf(trigger.ID);
 		if (duration <= 0f || !trigger.EnoughLevel)

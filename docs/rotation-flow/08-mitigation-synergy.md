@@ -861,7 +861,7 @@ Abklingzeit 180 s.
   Macrocosmos und Panhaima reicht die Frage, ob noch Treffer ausstehen. *Im Kampf:* Panhaima fällt etwa
   vor den vier Türmen von Ersticken des Fleisches statt gar nicht. Haima (die
   Einzelfassung) bleibt, wie sie ist: Die Serien auf einem Tank misst die Tankbuster-Tabelle (Konzept 13,
-  „Die Tankbuster-Tabelle“), und der Weise setzt Haima schon auf jede Einzelabwehr.
+  „Die Tankbuster-Tabelle“), und der Weise setzt Haima bei jeder Einzelabwehr als Erstes (*Die Einzelabwehr des Weisen*).
   *Eine Serie, die die Gruppe trifft und den Heiler nicht, zählt auch für diese drei nicht* (A1665), obwohl Makrokosmos,
   Panhaima und Seraphenlehre den Treffer auf ihn nicht brauchen. In den Mitschnitten vom 01. bis 24.12.2026 stehen
   282 Serien auf die Gruppe eines Heilers (mindestens zwei Treffer auf mindestens zwei Mitglieder binnen 20 s). 85 davon
@@ -1572,6 +1572,12 @@ eines Tankbusters je Spielversion; danach entscheidet der gemessene Wert.
   15 %. Gehalten steht er danach bei 60 statt 66 %. *Gegenthese:* Der Raidwide bleibt aus, weil der Boss vorher fällt oder die
   Phase wechselt: Dann fehlten 6 % an einem Treffer, den er überlebt. *Schwäche:* Ohne Modul ist kein Raidwide angesagt, und das
   Mittel geht an den Treffer – es ist dort das einzige, das er hat.
+- *Die Einzelabwehr des Weisen (A1828):* Haima geht zuerst, mit jedem Stand der Addersgall: Sie kostet keine und hat nichts, wofür sie
+  warten könnte. Taurochole folgt, wenn sein Ziel auch Heilung braucht („Health threshold party member needs to be to use Taurochole“), sonst
+  Kerachole. Beide mindern um 10 % und addieren sich nicht; Kerachole wartet deshalb nur, solange ein Taurochole wirkt, nicht auf eines, das gar nicht
+  kommt. Panhaima wartet ebenso, solange Haima wirkt, und geht erst bei höchstens einem Stapel, weil vorher Kerachole für 30 s Abklingzeit
+  dasteht und nicht für 120 s. *Im Kampf:* Der Tank steht bei 95 %, ein Tankbuster ist angesagt, drei Stapel stehen. Er bekommt Haima und
+  Kerachole. Hinge Haima an höchstens einem Stapel und Kerachole an einem gedrückten Taurochole, träfe der Treffer ihn mit Holos allein.
 - *Kerachole, Holos, Panhaima (A1604):* Der Weise gibt sie in der Einzelabwehr auch für den Tank aus. Trägt der Tank seine große
   Minderung, warten sie nach derselben Regel. Kerachole liegt 15 s und ist nach 30 s zurück; gehalten wird es also nur für einen
   Raidwide in 15 bis 30 s.

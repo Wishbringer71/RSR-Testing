@@ -595,7 +595,7 @@
 {"k":"CustomRotation.TraceHotAgainstDot(IBaseAction, IBattleChara?)","c":"46521af25dc9","t":"19371b21782f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TracePlan(TankbusterPlan)","c":"9dbff1a2941c","t":"903e0b627fe6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TraceTinctureHold(TinctureHold)","c":"d76a7739faec","t":"86a577df57e2","w":"session-1734","s":"2027-01-01T02:28Z","v":[]}
-{"k":"CustomRotation.TriggerInEffect(IBaseAction)","c":"0977e852041f","t":"ba3ce7436f06","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"CustomRotation.TriggerInEffect(IBaseAction)","c":"b803a64ae663","t":"ba3ce7436f06","w":"session-1828","s":"2027-01-01T10:45Z","v":[]}
 {"k":"CustomRotation.TrueNorthAbility(out IAction?)","c":"580f6a4ac953","t":"917de7682139","w":"session-1731","s":"2027-01-01T02:13Z","v":[]}
 {"k":"CustomRotation.TrueNorthDue","c":"b6816c83954c","t":"f773ab272ba9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TryChargedBarrierAtCap(IBaseAction, out IAction?)","c":"3b4214bf873b","t":"007fb243599f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
