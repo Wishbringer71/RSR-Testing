@@ -46918,6 +46918,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Wirkung im Kampf:* keine.
 - *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
 
+### A1822 · Crucible-Laden: eine Kaufbedingung; Klonsuche ohne offenen Treffer (01.01.2027)
+
+- *Befund:* Die Suche über alle Käufe und die Wahl Stück für Stück prüften dieselbe Bedingung in zwei Kopien.
+- *Behoben:* `Buyable`.
+- *Umfang der Klonsuche:* jscpd findet nur wörtliche Kopien. Eine zweite Suche, blind für Bezeichner und Zahlen, lief über die Fork-Zeilen ab 55 Token und über die ganz dem Fork gehörenden Dateien ab 42 Token. Jeder Treffer, der Logik trägt, ist gelesen: umgesetzt in A1811 bis A1819, A1821 und hier. Gelassen sind Upstreams eigene Wiederholungen (Beschwörer, Viper, Barde, Tänzer, Gelehrter, `CheckResistance`), weil jede Fork-Zeile dort Merge-Aufwand bringt, Einstellungen je Job und Listen von Textmustern.
+- *Wirkung im Kampf:* keine.
+- *Prüfgrad:* Bau, Differenz gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

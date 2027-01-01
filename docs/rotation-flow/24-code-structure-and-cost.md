@@ -433,6 +433,10 @@ hineingeben: K7 hält den Schwächsten zurück, Z29 nimmt alle. `BeastmasterRota
 Weg liegen, fragt nach demselben Weg: dem mit den wenigsten Kämpfen oder den wenigsten Lagern. `CrucibleRoute.FewestAhead` sucht ihn mit dem Maß
 als Parameter und zählt auf ihm alles zugleich. Die Kampfzahl und die Liste der Gegner kommen so sicher vom selben Weg.
 
+**Was im Laden zu kaufen ist, sagt eine Bedingung** (A1822). Die Suche über alle Käufe und die Wahl Stück für Stück lassen dasselbe zu:
+bezahlbar, Platz der eigenen Art frei, keine Ausrüstung, die dem Träger schadet. `Buyable` prüft es, der Aufrufer schließt nur aus, was er schon
+gewählt hat.
+
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt, für
 diesen einen Aufruf. Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das schwächste

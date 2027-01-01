@@ -1828,9 +1828,7 @@ public partial class BeastmasterRotation
 				var open = new List<(int Row, ushort Item, int Price)>();
 				foreach (var offer in offers)
 				{
-					if (!bought.Contains(offer.Row) && !passed.Contains(offer.Row) && offer.Price <= tokens
-						&& (gear.TryGetValue(offer.Item, out var piece) ? !piece.SelfHarm && gearLeft > 0
-							: items.ContainsKey(offer.Item) && itemsLeft > 0))
+					if (!bought.Contains(offer.Row) && !passed.Contains(offer.Row) && Buyable(offer, tokens, gearLeft, itemsLeft))
 					{
 						open.Add(offer);
 					}
@@ -1910,6 +1908,11 @@ public partial class BeastmasterRotation
 			}
 		}
 
+		// What the tokens left pay for and a free slot of its kind takes; never gear that harms its bearer.
+		bool Buyable((int Row, ushort Item, int Price) offer, int tokens, int gearLeft, int itemsLeft)
+			=> offer.Price <= tokens && (gear.TryGetValue(offer.Item, out var piece) ? !piece.SelfHarm && gearLeft > 0
+				: items.ContainsKey(offer.Item) && itemsLeft > 0);
+
 		(List<(int Row, ushort Item, int Price, float Value, Phrase Why)> Chosen, float Value, int Cost) ScaleFrom(int seed)
 		{
 			var chosen = new List<(int Row, ushort Item, int Price, float Value, Phrase Why)>();
@@ -1930,9 +1933,7 @@ public partial class BeastmasterRotation
 				{
 					// A668: every item, the scale weighs what it brings - a serum heals once a crimson ribbon is chosen, a buff
 					// counts what it adds to an item held.
-					if (!bought.Contains(offer.Row) && !chosen.Exists(c => c.Row == offer.Row) && offer.Price <= tokens
-						&& (gear.TryGetValue(offer.Item, out var piece) ? !piece.SelfHarm && gearLeft > 0
-							: items.ContainsKey(offer.Item) && itemsLeft > 0))
+					if (!bought.Contains(offer.Row) && !chosen.Exists(c => c.Row == offer.Row) && Buyable(offer, tokens, gearLeft, itemsLeft))
 					{
 						open.Add(offer);
 					}

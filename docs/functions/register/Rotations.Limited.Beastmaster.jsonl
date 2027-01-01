@@ -526,7 +526,7 @@
 {"k":"BeastmasterRotation.RallyTPRestore","c":"298a37e0e5a1","t":"f4e4a28a9ca5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.RallyingCheerReady","c":"54625104b792","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.RallyingCheerTPRestore","c":"47bd4f0139ec","t":"f935077ce566","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BeastmasterRotation.RankOffers(List<(int Row, ushort Item, int Price)>, int, int, List<CrucibleGear>, int, List<ushort>, int, uint, out int, bool, bool, int, int, bool)","c":"b9eefdf6d1b2","t":"bb77994c69b3","w":"session-1818","s":"2027-01-01T10:02Z","v":[]}
+{"k":"BeastmasterRotation.RankOffers(List<(int Row, ushort Item, int Price)>, int, int, List<CrucibleGear>, int, List<ushort>, int, uint, out int, bool, bool, int, int, bool)","c":"8fd612122c1b","t":"bb77994c69b3","w":"session-1822","s":"2027-01-01T10:14Z","v":[]}
 {"k":"BeastmasterRotation.RawLoad(List<CrucibleGear>, ShopLoad)","c":"e32faf42316f","t":"9f7780c95e50","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.ReadAbsorb(string)","c":"a1cdcdfc15ae","t":"6d8fce3bb3ad","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BeastmasterRotation.ReadBlockStrength(string)","c":"b983813c5f7f","t":"e4ef216ac184","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
