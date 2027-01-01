@@ -47104,6 +47104,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – ab Werk sind alle an: stimmt, die Lage entsteht nur mit eigener Auswahl; (2) Option falsch – der Spieler will die Folge selbst drücken: dann überholt ihn die nächste Waffenfertigkeit; die Regel gilt so überall und steht dort mit ihrem Preis; (3) nichts ändert sich – ab Werk.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Seine Aufzeichnungen enthalten keine PvP-Partie mit Revolverklinge, und die Lage braucht eine abgewählte Aktion.
 
+### A1840 · Schnitter: Ohne Enshroud halten volle Shroud-Punkte nichts auf (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund D5.
+- *Defekt:* Gluttony ging nur unter 90 Shroud, Blood Stalk und Grim Swathe nur unter 100, Arcane Circle mit „Pool Shroud for Arcane Circle“ ab 50 nur in Enshroud oder mit Soul Reaver. Ist Enshroud abgewählt, sinkt die Leiste nie.
+- *Wirkung im Kampf:* Nach zehn Gibbet oder Gallows lagen Gluttony und die Soul-Ausgaben still. Damit kam kein Soul Reaver mehr, und Arcane Circle blieb mit liegen, für den Rest des Kampfs.
+- *Behoben:* `ShroudKeptForEnshroud` zählt die Leiste nur für ein Enshroud, das RSR drückt.
+- *Falsifikation:* (1) kein Defekt – ab Werk ist Enshroud an: stimmt, die Lage braucht eine eigene Auswahl; (2) Option falsch – wer Enshroud selbst drückt, will die Punkte sparen: gespart werden sie weiter, verloren geht nur, was über 100 hinausginge, und die Alternative war Stillstand; (3) nichts ändert sich – mit Enshroud.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Die Lage braucht eine abgewählte Aktion, und die Spur nennt die Auswahl nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

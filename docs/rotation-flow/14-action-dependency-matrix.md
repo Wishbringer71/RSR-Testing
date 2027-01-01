@@ -632,7 +632,9 @@ Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine 
   - *Rotmagier:* die letzte Ladung Acceleration ab Stufe 88, Engagement und Corps-a-corps auf Embolden; unter Stufe 88 geht Acceleration auf Abklingzeit, weil sie dort in
     zwei Minuten zweimal zurückkommt und das Warten auf Embolden (120 s) einen Einsatz kostete. *Tänzer:* Devilment auf Technical Step (es geht dann nach dem
     Standard Finish wie unter Stufe 70), die Tinktur auf Devilment statt auf einen Technical Step, der nicht kommt. *Barde:* Barrage auf Raging Strikes.
-    *Schnitter:* Gluttony auf Plentiful Harvest.
+    *Schnitter:* Gluttony auf Plentiful Harvest; Gluttony, Blood Stalk und Grim Swathe auf freien Platz in der Shroud-Leiste, Arcane Circle auf Enshroud ab 50 Shroud
+    (A1840). Ohne Enshroud stand die Leiste nach zehn Gibbet oder Gallows voll, und beides lag den Rest des Kampfs still. Was über 100 verfällt, nutzt
+    ohne Enshroud niemandem.
   - *Gelehrter:* Recitation vor einem Raidwide auf Adloquium. *Blaumagier:* Blutsauger und Prophezeiungsrune auf Klartraum; Pfeife, Kribbeln und Borstigkeit,
     die betäubenden Zauber und der Einstieg in die Rösselsprünge auf den Zauber, den sie vorbereiten.
 - *Nicht gelernt zählt gleich:* Der Gelehrte wirkt Dissipation auf Stufe 60 bis 79 wieder nach Whispering Dawn und Fey Blessing; vorher

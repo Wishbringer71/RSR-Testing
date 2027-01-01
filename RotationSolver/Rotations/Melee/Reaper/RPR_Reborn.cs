@@ -223,7 +223,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 		var YesEnshroudPooling = PoolingOn && Shroud >= 50 && (BurstEnshroud || OffBurstEnshroud);
 		var HasIdealHostBool = HasIdealHost;
 		var ArcaneGate = !PoolingOn || HasEnshrouded || Shroud < 50
-		|| HasExecutioner || HasSoulReaver;
+		|| HasExecutioner || HasSoulReaver || !Presses(EnshroudPvE);
 
 
 
@@ -263,7 +263,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 			}
 		}
 
-		if ((!Presses(PlentifulHarvestPvE) || !HasImmortalSacrifice || HasBloodsownCircleSelf) && !(PoolingOn && HasArcaneCircle && IsLastGCD(true, CommunioPvE)) && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasIdealHost && Shroud < 90)
+		if ((!Presses(PlentifulHarvestPvE) || !HasImmortalSacrifice || HasBloodsownCircleSelf) && !(PoolingOn && HasArcaneCircle && IsLastGCD(true, CommunioPvE)) && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasIdealHost && !ShroudKeptForEnshroud(90))
 		{
 			if (GluttonyPvE.CanUse(out act, skipAoeCheck: true))
 			{
@@ -271,7 +271,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 			}
 		}
 
-		if (!HasBloodsownCircleSelf && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasExecutioner && !HasImmortalSacrifice && !HasIdealHost && Shroud < 100 && (!GluttonyPvE.Cooldown.WillHaveOneChargeGCD(4) || !Presses(GluttonyPvE) || Soul == 100 || (Shroud == 40 && ArcaneCircleSoon)))
+		if (!HasBloodsownCircleSelf && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasExecutioner && !HasImmortalSacrifice && !HasIdealHost && !ShroudKeptForEnshroud(100) && (!GluttonyPvE.Cooldown.WillHaveOneChargeGCD(4) || !Presses(GluttonyPvE) || Soul == 100 || (Shroud == 40 && ArcaneCircleSoon)))
 		{
 			if (GrimSwathePvE.CanUse(out act) && (AreaWorthOver(GrimSwathePvE, BloodStalkPvE) || !BloodStalkPvE.CanUse(out _)))
 			{

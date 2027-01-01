@@ -1037,6 +1037,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [OwnBurstPresses](Engine.Helpers.md#ownburstpresses)
 - [RPR\_Reborn.AreaReapPays(IBaseAction, IBaseAction, IBaseAction)](Rotations.Melee.Reaper.md#rpr_reborn)
 - [RPR\_Reborn.HarvestMoonGoes(bool, out IAction?)](Rotations.Melee.Reaper.md#rpr_reborn)
+- [RPR\_Reborn.ShroudKeptForEnshroud(int)](Rotations.Melee.Reaper.md#rpr_reborn)
 - [SMN\_Reborn.AttackAbility(IAction, out IAction?)](Rotations.Magical.Summoner.SMN_Reborn.md#smn_reborn)
 - [SMN\_Reborn.UsePrimalFollowUps(out IAction?)](Rotations.Magical.Summoner.SMN_Reborn.md#smn_reborn)
 

@@ -23,7 +23,7 @@ Rotation "Default PVP", a ReaperRotation. (abgeleitet)
 
 Rotation "Reborn", a ReaperRotation. (abgeleitet)
 
-[RPR_Reborn.Area.cs](../../RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.Area.cs) · [RPR_Reborn.Universal.cs](../../RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.Universal.cs) · [RPR_Reborn.cs](../../RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs)
+[RPR_Reborn.Area.cs](../../RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.Area.cs) · [RPR_Reborn.Shroud.cs](../../RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.Shroud.cs) · [RPR_Reborn.Universal.cs](../../RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.Universal.cs) · [RPR_Reborn.cs](../../RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -49,6 +49,7 @@ Rotation "Reborn", a ReaperRotation. (abgeleitet)
 | MoveBackAbility(IAction, out IAction?) | As CustomRotation.MoveBackAbility: The ability that makes the character move back. Asks in this order, each under conditions of its own: HellsEgressPvE, base.MoveBackAbility(). | Auszug |
 | MoveForwardAbility(IAction, out IAction?) | As CustomRotation.MoveForwardAbility: The ability that makes the character move forward. Asks in this order, each under conditions of its own: HellsIngressPvE, base.MoveForwardAbility(). | Auszug |
 | ShouldUsePerfectio() | Returns whether Perfectio may go now: always with HoldPerfectio off, else in Arcane Circle, before Perfectio Parata runs out, when the target is beyond 3 yalms, or under raid buffs, medicine or a dying target as their options allow. | beschrieben |
+| ShroudKeptForEnshroud(int) | Whether at least shroud Shroud stands for an Enshroud RSR presses. | beschrieben |
 
 ## RPR_Reborn.ArcaneCircleOpener
 

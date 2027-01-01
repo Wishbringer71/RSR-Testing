@@ -9,7 +9,7 @@
 {"k":"RPR_Reborn.ArcaneCircleSoon","c":"edeb7592051e","s":"2026-12-31T18:00Z"}
 {"k":"RPR_Reborn.AreaReapPays(IBaseAction, IBaseAction, IBaseAction)","c":"b19466b6e07d","t":"b02981eab53f","w":"session-1739","s":"2027-01-01T03:14Z","v":[]}
 {"k":"RPR_Reborn.AtIdealPositional","c":"279e7ee03d92","x":"True when the player stands where the next Gibbet or Gallows hits its positional: the rear with Enhanced Gallows, the flank with Enhanced Gibbet, either one without both. Also true without a target.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"RPR_Reborn.AttackAbility(IAction, out IAction?)","c":"97a0dc2e57f0","s":"2027-01-01T03:13Z"}
+{"k":"RPR_Reborn.AttackAbility(IAction, out IAction?)","c":"514d023f4f61","s":"2027-01-01T11:30Z"}
 {"k":"RPR_Reborn.BeatsFromItsSide(IBaseAction, EnemyPositional, IBaseAction)","c":"4cbfffb0bfd9","t":"08fd6d6f785b","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
 {"k":"RPR_Reborn.BurstMedicineWindow","c":"2e1091da9a5b","t":"daaff71f5f7f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"RPR_Reborn.CommunioStillComes","c":"675585be62a4","t":"eb6e15322381","w":"session-1756","s":"2027-01-01T05:16Z","v":[]}
@@ -28,6 +28,7 @@
 {"k":"RPR_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"519e2fd6a954","s":"2026-12-31T20:24Z"}
 {"k":"RPR_Reborn.PoolingType","c":"6aa22182f69f","s":"2026-12-31T18:00Z"}
 {"k":"RPR_Reborn.ShouldUsePerfectio()","c":"1644e813b6ef","x":"Returns whether Perfectio may go now: always with HoldPerfectio off, else in Arcane Circle, before Perfectio Parata runs out, when the target is beyond 3 yalms, or under raid buffs, medicine or a dying target as their options allow.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"RPR_Reborn.ShroudKeptForEnshroud(int)","c":"78e2e5128728","t":"d9e183fa9866","w":"session-1840","s":"2027-01-01T11:27Z","v":[]}
 {"k":"ReaperRotation","c":"a13eba7d94da","x":"Base class of all Reaper rotations: soul gauges, status and ready checks, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"ReaperRotation.AreaFiller()","c":"d7d01d05de63","t":"10bfb2af7c21","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"ReaperRotation.BridgesToCommunio(out IAction?)","c":"5086bcc8ff4c","t":"c76b1aef8274","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
