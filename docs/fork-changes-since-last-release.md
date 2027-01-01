@@ -28,6 +28,17 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Provoke and Shirk go by the tankbuster that hits the tank in question.** An announced bait on a damage dealer no longer makes you take the boss
   from the other tank.
 - **Arm's Length and Surecast answer a knockback two global cooldowns ahead.** A cast that would run past it waits, so the slot is free.
+- **Tanks keep Rampart and the big mitigation for two tankbusters, not one.** Whichever covers a predicted tankbuster holds the other back, also when Rampart
+  went first; and Rampart steps in when the big one ends before the hit.
+- **Paladin from level 68 to 71 uses Requiescat on packs too, and under Fight or Flight.**
+- **Paladin spends Shield Bash only on a cast it can stop.** A boss or an enemy immune to stuns no longer costs the combo a GCD. It also goes where Low Blow
+  is switched off or not learned.
+- **Gunbreaker in PvP keeps attacking when a follow-up is switched off.**
+- **Low Blow on the move:** a tank who is running now stuns an enemy whose cast would hit the party or do other harm. An ordinary spell at the tank
+  still does not hold back the pack he is gathering.
+- **Blue Mage as the tank puts Mighty Guard on before the pull,** also without a countdown, so it covers the first hit.
+- **Reprisal is kept when the announced tankbuster needs no help.** When BossModReborn names only members who are covered, such as a tank under Hallowed Ground, Reprisal stays ready for the next hit.
+- **Tanks:** with Interject switched off, Low Blow and Shield Bash now stop an interruptible cast; before, nothing did.
 
 ## Healing and cleansing
 
@@ -57,24 +68,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   got neither before a tankbuster while two or three Addersgall stood, and Holos went in their place.
 - **Astrologian keeps attacking before a tankbuster unless Neutral Sect is running.** Aspected Benefic lays a barrier only under it, and then it also goes
   on a tank who already has the regen. Helios Conjunction is not repeated while its barrier stands.
-- **Tanks keep Rampart and the big mitigation for two tankbusters, not one.** Whichever covers a predicted tankbuster holds the other back, also when Rampart
-  went first; and Rampart steps in when the big one ends before the hit.
-- **Samurai from level 40 to 49 uses Tenka Goken on a single enemy.** Without Yukikaze the third Sen never comes; two stood for the rest of the fight and kept Higanbana away.
-- **Dancer uses Last Dance when Technical Step is not coming.** With burst off, Technical Step switched off or enemies about to fall it no longer runs out.
-- **"Stop acting while an enemy casts a Gaze/Stop action (Experimental)" holds until the gaze itself.** It also reads the cast of an untargetable helper, which
-  ends a second after the boss's own.
 - **Crucible: below your potion line the largest heal goes first against a boss.** The Beast Tonic, which heals 10%, went before it.
 - **Beastmaster in danger replaces a familiar whose protection is spent at once.** What it gave you runs on; the next one that heals or protects comes sooner.
-- **Paladin from level 68 to 71 uses Requiescat on packs too, and under Fight or Flight.**
-- **Monk no longer lets a Masterful Blitz run out while waiting for Riddle of Fire.** It lasts 20 s; when Riddle of Fire comes later, as around a pause, it goes
-  at once.
-- **Paladin spends Shield Bash only on a cast it can stop.** A boss or an enemy immune to stuns no longer costs the combo a GCD. It also goes where Low Blow
-  is switched off or not learned.
-- **Gunbreaker in PvP keeps attacking when a follow-up is switched off.**
-- **Reaper keeps spending Soul and uses Arcane Circle when Enshroud is switched off.**
 - **Crucible: a familiar a Blessed Horn brought back no longer calls for a second horn.**
-- **Spells wait less for a step you do not take.** RSR measures how early you leave a hit that reaches you and holds back a spell your step would
-  break. It now also counts the hits you stand through: a player who often stays gets the spell instead of an instant.
 - **Red Mage, Paladin and Summoner help heal the Reiryu of Shinryu (Unreal)** when the healers will not make it in time, also with "Use GCDs to heal"
   off. Before, that setting held the heal back.
 - **A Doom that only full healing ends.** Its bearer still gets the next heals first. RSR no longer takes him for a member falling to his death:
@@ -91,15 +87,10 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Beiruta's healers protect the tank from his tankbuster again.** When the hit misses the healer, RSR no longer turns down Excogitation,
   Protraction, Exaltation, Celestial Intersection, Divine Benison, Aquaveil, Haima, Taurochole and Krasis on the tank. Their heals on a member about to fall also go
   at the first call.
-- **Reprisal is kept when the announced tankbuster needs no help.** When BossModReborn names only members who are covered, such as a tank under Hallowed Ground, Reprisal stays ready for the next hit.
 - **No second copy of the same protection.** Divine Benison, Aquaveil, Exaltation, Haima, Krasis, The Blackest Night and Heart of Corundum wait while the target still has the same effect from another player, because the game would only replace it.
 - **Short tankbusters get help in time.** Most tankbusters RSR has measured are cast for less than 5 seconds, and help for the tank was due for only
   about a second. Now Nascent Flash, Intervention, Heart of Corundum and the healers' shields can go through the first global cooldown of the cast. The
   same holds for a measured hit aimed at a healer or a damage dealer.
-- **Low Blow on the move:** a tank who is running now stuns an enemy whose cast would hit the party or do other harm. An ordinary spell at the tank
-  still does not hold back the pack he is gathering.
-- **Blue Mage as the tank puts Mighty Guard on before the pull,** also without a countdown, so it covers the first hit.
-- **Blue Mage with Aetheric Mimicry** counts as the tank or healer he plays everywhere, also where RSR sorts the party by role.
 - **Mitigation goes in the last gap before an announced hit**, even when that gap lies past the usual weaving window. It no longer comes too late
   between two hard casts.
 - **Hits aimed at several members at once** open the party mitigation, each by what it was measured to do.
@@ -113,12 +104,12 @@ What this release changes in the fight. For the whole distance from upstream, se
   about to die, Eukrasian Diagnosis goes on that member at once.
 - **Astrologian** keeps the last charge of Lightspeed for the burst while moving. White Mage's early Dia goes by your MP.
 - **Summoner settings:** the switches that use Swiftcast for damage and "Raise while in solar bahamut" now explain what they do and what they cost.
-- **Summoner with the burst off:** Summon Solar Bahamut is no longer delayed by a primal at the start of a fight.
 - **Red Mage with no enemy to hit:** the Vercure that brings Dualcast for the raise waits until you have the MP for Verraise.
 - **The raise command** uses Swiftcast first when it is ready, also while no global cooldown runs.
 - **Phoenix Down** waits for your own raise from the duty: a phantom Chemist or White Mage, or Variant Raise while it is ready.
 - **No healer alive:** an HP potion above its line goes only right before you would fall.
 - **Asylum and other ground actions** no longer fail for being sent half a second early.
+- **Healers:** RSR no longer adds its own Esuna while a Blue Mage's Exuviation or a Beastmaster's Scouring Ash is already taking the status off.
 
 ## Damage dealers
 
@@ -126,21 +117,16 @@ What this release changes in the fight. For the whole distance from upstream, se
   open.
 - **Dancer: your named partner comes first in combat too.** Once the partner from "Dance Partner Name" is back without Weakness, he takes over
   again before the next Standard Finish.
-
 - **Beastmaster, last shop of the Crucible.** RSR no longer sells the grimoires that turn your damage to another kind. They work in the final fight.
 - **Beastmaster, gear from a treasure** that you sell later frees its slot in RSR's count. A treasure with full item slots no longer recommends
   a damage item you cannot take.
-
 - **Beastmaster: your familiar no longer breaks the zu's eggs.** Parting Blow, Trick and Tempered Release go to an enemy with no egg in
   the familiar's area, or wait. A horn whose release cannot go uses Borrow or leaves without it. In critical danger the protecting ones still go.
 - **Summoner, Ninja and Beastmaster: areas made by a summon count as areas.** Enkindle, the level 90 primals, Phantom Kamaitachi and the
   familiar's actions spare sleeping, marked and held enemies, and follow "Don't pull new enemies with AoE".
-
 - **Bard: in the burst, Rain of Death goes on a pack**, and Heartbreak Shot on a single enemy.
 - **Black Mage on the move** uses up every instant spell, Paradox and Firestarter among them, before Triplecast or Swiftcast. With "Keep one Polyglot stack for
   movement" on, waiting for Transpose no longer spends the last stack.
-- **Phantom Oracle with "Use Starfall" off** plays the card before it. RSR no longer lets that card pass and then has to play Starfall, which costs up to
-  90 % of your HP.
 - **Area or single target goes by the potency of both**, for the Bard's Iron Jaws, the Reaper, area Thunder and the Ninja, whose ninjutsu each
   count the enemies they reach. Monk and Samurai follow in packs.
 - **Machinist:** Detonator goes before the target dies, tools go before Bioblaster, and a combo finisher goes before the area attack. Flamethrower
@@ -155,7 +141,6 @@ What this release changes in the fight. For the whole distance from upstream, se
   the last shroud for Communio.
 - **When your rotation finds no global cooldown**, RSR picks the attack with the most potency for its time.
 - **A burst you press yourself:** what depends on it waits for your press, as long as you usually take.
-- **Tinctures** treat criterion dungeons, the Forked Tower: Blood and the Forked Tower: Magic (Extreme) as hard content.
 - **Fight end and pauses.** Holding a cooldown before a break in the fight goes by how surely the target still lives then. In a pack it goes by
   the last enemy's fall. An attack on several enemies keeps its charge when another fight follows.
 - **Blue Mage:** White Wind goes where it fills, and MP for a raise stay. Moon Flute follows measured raidwides. Cold Fog goes before a hit, and Doom
@@ -167,16 +152,13 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **An action you switched off no longer holds back others, for every job:** a full gauge, a proc or a buff that only the switched-off action would use is ignored. Viper without
   Reawaken, or with the burst off, keeps using Vicewinder; Pictomancer without Comet in Black keeps Subtractive Palette; Ninja without Armor Crush ends the combo with Aeolian Edge; Dragoon without
   Disembowel uses its damage abilities. The same holds for Bard, Black Mage, Dancer, Dark Knight, Reaper, Red Mage, Samurai and Warrior.
-- **Tanks:** with Interject switched off, Low Blow and Shield Bash now stop an interruptible cast; before, nothing did.
 - **Beastmaster:** a battlehorn you switched off is no longer chosen, and no familiar leaves for it. Before, you could stand without a familiar. A switched-off Trick no longer counts as a familiar's healing, stun or damage.
-- **Healers:** RSR no longer adds its own Esuna while a Blue Mage's Exuviation or a Beastmaster's Scouring Ash is already taking the status off.
-- **Deep dungeons, alone: a stone the game refuses no longer uses up the moment.** If another stone could save you, it goes next.
-- **Phantom jobs under "Save Phantom Attacks for class specific damage bonus?":** Occult Dispel, Counterstance and Hasty Mirage deal no damage and no longer wait
-  for your burst. A Ninja opens an invulnerable Guardian Knight at once.
-- **Phantom Oracle:** Invulnerability goes to a party member, before a tankbuster or when they are about to fall. Before, RSR kept it for you, which the game
-  does not allow, and Starfall waited for it in vain. The setting for it is gone.
-- **Phantom jobs:** the Necromancer casts its dooming spells only at full HP with a living healer. Lance goes at once. Starfall goes only where you
-  survive it.
+- **Samurai from level 40 to 49 uses Tenka Goken on a single enemy.** Without Yukikaze the third Sen never comes; two stood for the rest of the fight and kept Higanbana away.
+- **Dancer uses Last Dance when Technical Step is not coming.** With burst off, Technical Step switched off or enemies about to fall it no longer runs out.
+- **Monk no longer lets a Masterful Blitz run out while waiting for Riddle of Fire.** It lasts 20 s; when Riddle of Fire comes later, as around a pause, it goes
+  at once.
+- **Reaper keeps spending Soul and uses Arcane Circle when Enshroud is switched off.**
+- **Summoner with the burst off:** Summon Solar Bahamut is no longer delayed by a primal at the start of a fight.
 
 ## All jobs
 
@@ -219,6 +201,21 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **What RSR learns from hits** is steadier. Blocked and parried hits, misses and series cut short no longer lower a learned value, and a game
   update no longer resets what was seen before. Cross and charge shapes are measured as they land.
 - **RSR's shorter action lock** rises again in larger steps after a zone change, until the server first refuses.
+- **"Stop acting while an enemy casts a Gaze/Stop action (Experimental)" holds until the gaze itself.** It also reads the cast of an untargetable helper, which
+  ends a second after the boss's own.
+- **Spells wait less for a step you do not take.** RSR measures how early you leave a hit that reaches you and holds back a spell your step would
+  break. It now also counts the hits you stand through: a player who often stays gets the spell instead of an instant.
+- **Blue Mage with Aetheric Mimicry** counts as the tank or healer he plays everywhere, also where RSR sorts the party by role.
+- **Phantom jobs under "Save Phantom Attacks for class specific damage bonus?":** Occult Dispel, Counterstance and Hasty Mirage deal no damage and no longer wait
+  for your burst. A Ninja opens an invulnerable Guardian Knight at once.
+- **Phantom Oracle:** Invulnerability goes to a party member, before a tankbuster or when they are about to fall. Before, RSR kept it for you, which the game
+  does not allow, and Starfall waited for it in vain. The setting for it is gone.
+- **Phantom jobs:** the Necromancer casts its dooming spells only at full HP with a living healer. Lance goes at once. Starfall goes only where you
+  survive it.
+- **Deep dungeons, alone: a stone the game refuses no longer uses up the moment.** If another stone could save you, it goes next.
+- **Tinctures** treat criterion dungeons, the Forked Tower: Blood and the Forked Tower: Magic (Extreme) as hard content.
+- **Phantom Oracle with "Use Starfall" off** plays the card before it. RSR no longer lets that card pass and then has to play Starfall, which costs up to
+  90 % of your HP.
 
 ## Commands and windows
 
