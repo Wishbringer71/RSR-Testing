@@ -46741,6 +46741,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Code:* zwei Kommentare zu HoT gegen DoT sagten „allein“; angekündigte Treffer bekannter Größe zählen mit.
 - *Prüfgrad:* Code gelesen, Skript ausgeführt, Compile.
 
+### A1801 · Konzepte 09 und 10 an den Code angeglichen (01.01.2027)
+
+- *Anlass:* Abweichungen K09a-2, K09a-6, K09a-9, K09c-8, K09c-10, K09d-2 und K10-2 der Codefragen; in allen war der Code richtig. Im Kampf ändert sich nichts.
+- *Konzept 09:* Die Ansage von BossModReborn gilt für genau die Mitglieder, deren Kennung sie führt; der Abschnitt „Erkennung“ beschrieb noch das Zählen der Plätze. Liegt im Abwehrfenster kein Einwebeplatz, fällt die Minderung eine Lücke früher statt gar nicht (A1754). Eine Unverwundbarkeit, die erst im letzten GCD abklingt, drückt der Plan noch. Die Wartefrist im Pull zählt ab dem letzten Hochstand der LP, nicht ab Pullbeginn. Äquilibrium hält der Plan nicht zurück. Der Preis der Beiruta-Heiler unter Living Dead steht jetzt da.
+- *Konzept 10:* Fremde Minderung im Rudel hat eine Ausnahme: angegriffen, kritische Klasse, keine Heilung erreicht ihn (A1641). Die leeren Stufen bleiben, weil die Sperre dort ebenfalls wiche.
+- *Prüfgrad:* Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -77,8 +77,9 @@ eigenen Minderungen, weil dieser Pfad ihn selbst verteidigt. Auf der Heilerseite
 `WHM_Reborn.ShouldHoldHolyForBarrier()` die Betäubung, Option `HoldHolyForBlackestNight`, **voreingestellt an**.
 
 **Die Stufen „alle“ und „Rolle“ bleiben leer (A1430).** Für die Minderungen anderer Jobs auf dem Träger gibt es unter RSR keinen Fall, den eine
-Sperre hielte: Heiler und Damage Dealer öffnen ihre Einzelabwehr für einen Tank nur auf einen Tankbuster, nie auf das Rudel, und dort gilt
-die Sperre nicht (V3); ein Raidwide trifft die ganze Gruppe; was zugleich heilt (Taurochole, Kerachole im Heilpfad), ist Heilung; ein zweiter
+Sperre hielte: Heiler und Damage Dealer öffnen ihre Einzelabwehr für einen Tank nur auf einen Tankbuster, und dort gilt
+die Sperre nicht (V3); auf das Rudel nur, wenn er angegriffen in der kritischen Klasse steht und keine Heilung ihn erreicht
+(`TankbusterHelp.OnlyProtectionHelpsSomeone`, A1641), und dort wiche auch die Sperre; ein Raidwide trifft die ganze Gruppe; was zugleich heilt (Taurochole, Kerachole im Heilpfad), ist Heilung; ein zweiter
 Tank mindert im Pull seinen eigenen Strom. Gemessen (27 Mitschnitte, 80 Barrieren auf dem Dunkelritter selbst bei mindestens vier Angreifern):
 Eine fremde Schadensminderung begann unter der Barriere siebenmal, auf sechs Barrieren, und alle sechs liefen aus. Am Ende standen noch
 Schilde von mindestens 6 % der Maximalgesundheit; ein zehn oder 15 % stärkerer Strom hätte höchstens 4 Punkte mehr aufgezehrt.

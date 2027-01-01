@@ -306,7 +306,8 @@ beiden Optionen an ist:
 | Z4 alles | kein Bündel, keine verfügbare Unverwundbarkeit | jedes verfügbare Glied in seinem Fenster bis zur Frist, das wertvollste zuerst | nichts |
 
 - **Verfügbar** heißt für die Unverwundbarkeit: Option an, erlernt und freigeschaltet, aktiviert, auf der Leiste, über
-  der TTK-Schwelle der Aktion und vor dem letzten GCD abgeklungen (`InvulnerabilityReadyBy`). Das ist alles, was
+  der TTK-Schwelle der Aktion und vor dem letzten GCD abgeklungen (`InvulnerabilityReadyBy`). Klingt sie erst im letzten GCD ab, läuft der
+  Plan bis dahin als Z4 und drückt sie dann noch; sie rettet, und die schon gefallenen Minderungen sind der Preis. Das ist alles, was
   RSRs eigene Prüfung ablehnen würde und vorher feststeht.
 - **Eine Ablehnung der Unverwundbarkeit beim Druck macht nie Z4.** Was sie im Spiel ablehnt – Stun, Amnesie –,
   lehnt jede andere Fähigkeit ebenso ab (Abschnitt „Mechanik (Belege)"). „Alles" könnte also auch nicht hinausgehen. Gälte das
@@ -754,7 +755,7 @@ magisch, Barriere als Positionswerte; dazu als nicht-positionale Eigenschaften e
 | Heilpfade | nein (`HealPathRunning`) | WAR Abschütteln, Urflackern; GNB Aurora |
 | Flächenabwehr | nur was nur dich trifft | Reflexion, Gruppenwerkzeuge, DRK Oblation/TBN |
 | Einzelabwehr (eigener Befehl: nur ihr Pfad frei) | ja | alle Kandidaten, Reflexion, Bulwark, Dark Mind, Kampfrausch, Abtausch |
-| `ProtectiveAbility` | ja | WAR Urinstinkt/Urimpuls, Kampfrausch, Äquilibrium unter ihrer Schwelle |
+| `ProtectiveAbility` | ja, außer Äquilibrium (eine Heilung, kein Glied des Plans) | WAR Urinstinkt/Urimpuls, Kampfrausch, Äquilibrium unter ihrer Schwelle |
 | `GeneralAbility` | ja | WAR Urinstinkt/Urimpuls ohne lebenden Heiler; PLD Oath (Holy Sheltron, Intervention) |
 | Hilfe für andere (Ziel ≠ du) | nein, außer K2–K4 | Intervention, Cover, Urflackern, TBN, Herz des Korunds, Oblation |
 
@@ -1078,7 +1079,8 @@ eigenen Wirkdauer unter „Health your mitigation waits for" (ab Werk 25 %) fiel
 (`CustomRotation.BigMitigationHeldInPull`, `GetHealthRatioIn` mit der selbstkorrigierten Zeit bis zum Tod; Wirkdauer aus
 den Wirktexten, bei Abtausch die 15 s der Verlangsamung, nicht die 6 s des Rückstoßschutzes). Kampfrausch hat seine eigene
 Verlaufsregel. Reflexion hält eine zentrale Stelle (`BaseAction.CanUse`) für jede Rotation zurück, auch für fremde. Vor
-dem ersten Verlauf eines Pulls – die ersten 2,5 s – warten sie auch. Danach geht jede, sobald sie
+dem ersten Verlauf – bis 2,5 s nach dem letzten Hochstand seiner LP – warten sie auch. Ein nachgezogenes Rudel beginnt die Frist nicht neu, solange er
+weiter fällt; füllt ihn eine Heilung wieder auf, beginnt sie neu, dann bei hoher Gesundheit. Danach geht jede, sobald sie
 gebraucht wird; feste Abstände gibt es dann nicht, sie schließen einander nur über ihren Status aus. Option
 „Hold mitigation in a pull until your health needs it", ab Werk an.
 
@@ -1998,8 +2000,8 @@ liefert Kampfdaten, keine Regeln, und ist für diese Fragen nicht ausgewertet.
   Schutzwall und Verdammnis, die bleibt, und durch Urimpuls alle 25 s.
 - Ohne Modul, Marker oder gelisteten Zauber gibt es kein Tankbuster-Signal; Kampfrausch fällt dann nach dem Verlauf
   oder reaktiv.
-- Fehlt im Fenster der Einzelabwehr (ab Werk 3 s) ein Einwebeplatz, fällt keine ihrer Minderungen. Das gilt für alle
-  Tanks und ist bestehende Bauform.
+- Liegt im Fenster der Einzelabwehr (ab Werk 3 s) kein Einwebeplatz mehr, fällt die Minderung eine Lücke früher, bei allen Tanks
+  (`DefenceAheadOfGcd`, A1754; Konzept 03, „Weben, Animationssperre und Latenz“).
 - Hat er „single enemies" selbst auf aus gestellt, bleibt Urimpuls gegen den Boss reaktiv.
 - Mit „Heal ahead of incoming damage" aus bleibt die Pull-Regel von Kampfrausch wirksam; sie liest den Verlauf
   unabhängig davon.
@@ -2061,8 +2063,7 @@ Mitglied –
 - ein Gegner, auch eine Hilfsfigur, wirkt auf ihn eine Aktion der Tankbuster-Liste oder eine, die die
   Tankbuster-Tabelle gemessen hat, im Fenster der Wirk-Erkennung (der vorletzte GCD vor dem Ende des Wirkens, unter zwei GCDs Wirkzeit der erste; Konzept 13, „Der Vorfilter davor: der unterbrechbare Cast“). Das Ziel
   eines gezielten Wirkens steht ab Wirkbeginn fest (Abschnitt „Mechanik" des Tankwechsels);
-- eine BossModReborn-Vorhersage, deren Maske ihn nennt: dich über Platz 0, einen anderen lebenden Tank der Gruppe, sobald
-  sie von den Plätzen 1 bis 7 mindestens so viele nennt, wie die Gruppe andere lebende Tanks hat (A1357, „Wen eine
+- eine BossModReborn-Vorhersage, die seine Kennung unter den Getroffenen führt (A1357, A1701, „Wen eine
   Vorhersage außer dir nennt“).
 
 Nicht gezählt wird die Lesart „ein Gegner wirkt auf den, den er angreift", die die Einzelabwehr eines Tanks öffnet: Sie
@@ -2161,8 +2162,8 @@ Pull-Regel sie veralten.
   „NoTankbusterHereNeedsIt", A374, A1796). Dieselbe Entscheidung wie für die Hilfe auf ein Ziel, an einer Stelle
   (`TankbusterHelp`), damit Zielwahl und Aktionsprüfung nicht auseinanderlaufen.
 - Ein so herausgefallenes Mitglied kommt in der Einzelabwehr nicht über den Ersatz „wen sein Ziel angreift" zurück
-  (A373). Eine BossModReborn-Vorhersage hält die Einzelabwehr des Heilers neben einem gedeckten Tankbuster offen (sie
-  nennt der Hilfe kein Ziel), und über diesen Ersatz ginge die Hilfe dann doch an den Tank, den der Boss angreift –
+  (A373). Eine BossModReborn-Vorhersage, die offen lässt, wen sie trifft, hält die Einzelabwehr des Heilers neben einem gedeckten Tankbuster offen,
+  und über diesen Ersatz ginge die Hilfe dann doch an den Tank, den der Boss angreift –
   Wasserschleier auf einen Tank unter Heiligem Boden. In seinen Protokollen trugen 96 von 118 Entscheidungen der
   Einzelabwehr mit Tankbuster-Quelle auch eine solche Vorhersage (gemessen 26.10.2026). Heilpfad, Flächenabwehr und die
   befohlene Einzelabwehr behalten den Ersatz.
@@ -2223,7 +2224,7 @@ Der eigene Bedarf steht für alle vier an einer Stelle (`CustomRotation.NeedsHel
   Upstream-Einstellung.
 - Universell zuerst: Erkennung und Zielwahl gelten für jede Rolle; Heiler und Tanks lesen dieselbe. Die Optionen
   stehen je Tank, weil jede Hilfe einen anderen Preis hat; Paladin und Revolverklinge hatten ihre schon.
-- Ein Wirken zählt im Fenster der Wirk-Erkennung, nicht ab Wirkbeginn: Die Hilfen wirken 7 bis 8 s (Wirktexte,
+- Ein Wirken von zwei GCDs oder mehr zählt im Fenster der Wirk-Erkennung, nicht ab Wirkbeginn: Die Hilfen wirken 7 bis 8 s (Wirktexte,
   Tabelle „Die Abwehr der vier Tanks"), ein längeres Wirken überdauerte sie, wenn sie bei seinem Beginn fielen. Im
   Fenster liegt der Druck vor dem Snapshot, und es ist dasselbe, in dem das Wirken die Einzelabwehr öffnet.
 - Voreinstellung an, auch die Paladin-Option (A328): der im Kampf sinnvollere Wert (seine Vorgabe, 29.09.2026),
@@ -3068,7 +3069,8 @@ Nebenwirkung; sie deswegen zu unterlassen hieße, die Gruppe für den Auslöser 
 opfern, und verstieße gegen die Rangordnung. **Fremde Rotationen, die ihr Heilziel
 selbst setzen** (`targetOverride: TargetType.Tank`, in den Beiruta-Heilern) umgehen
 die zentrale Zielwahl; sie halten allerdings über ihre eigene Sperrliste ohnehin
-zurück, dort sogar unabhängig von der Einstellung.
+zurück, dort sogar unabhängig von der Einstellung. *Preis:* Ist die Option aus (ab Werk), bekommt ein Träger bei ihnen trotzdem
+keine Heilung auf ihre eigene Zielwahl und schuldet nach dem Fall die Heilmenge von Walking Dead; der Fork ändert diese Rotationen nicht.
 
 Das Todesfenster liest die Restzeit über `WillStatusEndGCD`, das einen Status vor seinem Ablauf als endend meldet, auf
 der **eigenen** Liste: `StatusTime` liefert das Minimum über die ganze übergebene Liste, eine fremde kurze
