@@ -35,7 +35,7 @@ The action cooldown information. (1× bestätigt)
 | ElapsedAfterGCD(uint, float) | True while the recast runs and has already run for at least gcdCount GCDs plus offset seconds, less the rest of the running GCD. False when the action is fully ready. | beschrieben |
 | ElapsedOneChargeAfter(float) | True while the recast runs and the current charge's recast had already run for at least time seconds when the running GCD began. False when the action is fully ready; it does not say that a charge has come back. | beschrieben |
 | ElapsedOneChargeAfterGCD(uint, float) | True while the recast runs and the current charge's recast had already run for at least gcdCount GCDs plus offset seconds when the running GCD began. False when the action is fully ready; it does not say that a charge has come back. | beschrieben |
-| FightEndsBeforeKeptChargesGo() | Concept 03, "F · Über den Augenblick hinaus", K2 (A916): charges kept for later go when the boss - the last enemy in range - dies by its corrected time to kill before they would cap and before the own damage buff opens another window … | 1× bestätigt |
+| FightEndsBeforeKeptChargesGo() | Concept 03, "F · Über den Augenblick hinaus", K2 (A916): charges kept for later go when the boss - the last enemy in range - dies by its corrected time to kill before they would cap and before the own damage buff opens another window … | beschrieben |
 | FullCharges | = Math.Max(ActionManager.GetMaxCharges(\_action.Info.AdjustedID, 100), (ushort)1) | abgeleitet |
 | HasOneCharge | Gets a value indicating whether the action has at least one charge. | 1× bestätigt |
 | ICooldown.RecastTimeElapsedRaw | = RecastTimeElapsedRaw | abgeleitet |

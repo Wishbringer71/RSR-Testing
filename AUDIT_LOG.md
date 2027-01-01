@@ -46354,6 +46354,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 *Prüfgrad:* `burst_downtime_model.py` mit dem gemessenen Fehler im Selbsttest (ein Fall schlechter als nie, Spanne besser als beides, allein und in der Gruppe; Angriff über die Spanne besser als die drei anderen). Bau 0 Fehler, 0 Warnungen. Im Spiel nicht beobachtet, kein zweiter Prüfer.
 *Vorhersage:* `downtime-hold-weighed` und die Reichweitenzeile gelten weiter, ihre Form ist gleich; die Summen sind jetzt Mittel.
 
+### A1761 · Kampfende: mitten im Inhalt behält ein Angriff auf mehrere Gegner seine Ladung für das nächste Rudel (01.01.2027)
+*Anlass:* Schritt 3, Konzept 03, „K2 – Kampfende: Grundlagen“, Gegenthese 1.
+*Stand vorher:* `FightEndsBeforeKeptChargesGo` gab am Tod jedes Bosses jede gesparte Angriffsladung frei. Der Weise warf sein letztes Phlegma auf den sterbenden zweiten Boss: 310 Potenz mehr als eine Dosis, statt 870 mehr auf drei Gegnern des nächsten Rudels.
+*Jetzt:* Folgt im Inhalt noch ein Kampf (`DataCenter.NoFightFollowsInThisDuty`), behält ein Angriff mit Wirkgebiet seine Ladung. Auf ein einzelnes Ziel geht sie weiter frei, ebenso Ley Lines, Life Surge, Meikyo Shisui und Ten.
+*Gegenthese:* Der Überlauf auf dem Weg (0,22 Einsätze je Pause) und ein nicht erkanntes Ende (Allianz-Raid, offene Welt) kosten. Halten bringt auch dann im Mittel mehr: 0,78 · 870 gegen 310.
+*Prüfgrad:* Bau 0 Fehler, 0 Warnungen; statisch. Im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

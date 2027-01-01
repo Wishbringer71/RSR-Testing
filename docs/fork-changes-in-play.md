@@ -2003,7 +2003,8 @@ off.
   tincture waits with any burst that waits.
 - **No charges lost when the boss dies.** A cooldown with charges that waits only so as not to waste them goes when
   the boss, the last enemy in range, will fall before its charges are full. A charge kept for your own damage buff
-  goes free only when none of your buffs comes back before the boss falls. Not for heals, protection or movement. The
+  goes free only when none of your buffs comes back before the boss falls. Not for heals, protection or movement, and
+  while another fight follows in the duty not for an attack on several enemies, which hits the next pack instead. The
   trace writes "fight end: ... charges released".
 - **Area attacks count only who lives to be hit.** An enemy that dies, by its estimated time to kill, before an area
   attack lands - its cast and the rest of the GCD - no longer counts toward the number of enemies the area needs. A

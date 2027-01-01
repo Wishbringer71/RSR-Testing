@@ -8816,7 +8816,7 @@ Einsatz. Ein Verstärker von 20 % auf einen GCD sind bei No Mercy rund 90 Potenz
 
 ### K2 – Kampfende: Grundlagen
 
-*Stand:* gebaut (A916).
+*Stand:* gebaut (A916, A1761).
 
 - *Gemessen (gezählt am 19.12.2026 in den Reborn- und Basisrotationen, Bezeichner im Code):* Das nahe Kampfende
   (`IsDying`, Zeit bis zum Tod eines Gegners oder des Rudels, `HoldCostsUse`, `BuffReturnsAfterDeath`) lesen SMN, BST,
@@ -8848,8 +8848,9 @@ Einsatz. Ein Verstärker von 20 % auf einen GCD sind bei No Mercy rund 90 Potenz
   gewinnt auf einem Gegner erst, wo der Überlauf 0,64 einer Ladung übersteigt; so lange Wege sind vorab nicht bekannt. Nicht gebaut.
   *Für den Boss mitten im Dungeon gilt dieselbe Bilanz* (A1715): Auch nach ihm kommt ein Rudel. Eine Aktion, die mehrere Ziele trifft, behält
   ihre Ladung deshalb, solange noch ein Kampf folgt („Das Ende der Gruppe“, *Nicht am letzten Boss*); eine Aktion auf ein einzelnes Ziel gibt sie frei,
-  denn im Rudel trifft sie auch nur einen. *Im Kampf:* Der Weise behält am zweiten Boss sein Phlegma und trifft damit das nächste Rudel. Gebaut ist
-  die Freigabe bisher an jedem Boss (TODO, „Im Konzept entschieden, im Code zu bauen“).
+  denn im Rudel trifft sie auch nur einen. *Im Kampf:* Der Weise behält am zweiten Boss sein Phlegma und trifft damit das nächste Rudel.
+  *Preis:* Wo RSR das Ende nicht erkennt – Allianz-Raid, offene Welt, Erkundung –, behält eine solche Aktion auch am letzten Boss eine Ladung; sie
+  verfällt dann (beim Phlegma 310 Potenz gegen die Dosis). Trägt sie ins nächste Rudel, bringt sie 870.
 - *Gegenthese 2 – Die Zeit bis zum Tod schätzt zu früh:* Stirbt der Boss später, als die Schätzung sagt, fehlt die
   verbrauchte Ladung im nächsten Burst. `GetCorrectedTTK` steuert ihren Fehler nach; was bleibt, ist eine Ladung, die
   eine Abklingzeit früher wiederkommt – der Preis ist klein, weil die Ladung bis zum Burst ohnehin nachlädt, wenn der

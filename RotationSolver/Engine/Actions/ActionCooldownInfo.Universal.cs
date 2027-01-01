@@ -57,11 +57,13 @@ public readonly partial struct ActionCooldownInfo
 	/// range - dies by its corrected time to kill before they would cap and before the own damage buff opens another window (A1467); kept, they
 	/// would be lost with the fight. Not for friendly actions whose last charge waits for danger, nor for any movement action,
 	/// damaging dashes included: their kept charge is the way to the next pack, and a boss halfway through a duty is not its
-	/// end. The boss is the enemy RSR attacks, not the game's target, which for a healer is often a member.
+	/// end. An attack on several enemies keeps its charge too while another fight follows (A1761): on three enemies of the
+	/// next pack it brings more than twice what it brings on the boss. The boss is the enemy RSR attacks, not the game's target, which for a healer is often a member.
 	/// </summary>
 	private bool FightEndsBeforeKeptChargesGo()
 	{
 		if ((_action.Setting.IsFriendly && !_action.Setting.RaisesOwnDamage) || _action.Setting.SpecialType != SpecialActionType.None
+			|| (!_action.Setting.IsFriendly && !_action.TargetInfo.IsSingleTarget && !DataCenter.NoFightFollowsInThisDuty)
 			|| CustomRotation.NumberOfHostilesInRange > 1 || DataCenter.HostileTarget is not { } target || !target.IsBossFromTTK())
 		{
 			return false;
