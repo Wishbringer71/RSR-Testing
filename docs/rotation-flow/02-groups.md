@@ -178,7 +178,8 @@ MP-Preis an.
   Flächenschaden, und der Pull dauert länger. Jede ganz aufgezehrte Barriere gibt dafür einen Addersting, und Toxikon II
   (380 am ersten Ziel, 190 an jedem weiteren) ersetzt ein Dyskrasia II: Bei drei Gegnern kostet die Erneuerung 510 und
   bringt 250 zurück, bei fünf 850 gegen 290, bei acht 1360 gegen 350 (Konzept 01, „Toxikon, wo es mehr bringt als der
-  Füllzauber“). Netto bleiben bei drei Gegnern 260 Potenz für eine Barriere von 540. Die Barriere bricht nur, wenn der Tank ihren Wert an Schaden genommen
+  Füllzauber“). Netto kostet die Barriere von 540 bei drei Gegnern 260 Potenz. Bricht sie jeden GCD, kommt Toxikon II während des Pulls nicht an die Reihe;
+  nach drei Brüchen ist der Vorrat voll, jeder weitere Addersting verfällt, und der Preis nähert sich den vollen 510. Die Barriere bricht nur, wenn der Tank ihren Wert an Schaden genommen
   hat: Die Erneuerung folgt gemessenem Schaden, nicht einer Annahme. Wie lange das geht, begrenzt die MP-Reserve für
   die Wiederbelebung.
 
@@ -662,7 +663,7 @@ flowchart TD
 ### Bloodbath nur, wo getroffen wird
 
 Bloodbath wandelt nur ausgeteilten körperlichen Schaden in LP („Converts a portion of physical damage dealt into HP“,
-20 s) und bringt ohne Gegner in Reichweite nichts; fällt es dort, fehlt es danach 90 s, und beim Samurai beendet es
+20 s) und bringt ohne Gegner in Reichweite fast nichts: Nur ein körperlicher Fernangriff wie Piercing Talon heilte noch, ein schwacher Wurf je GCD; fällt es dort, fehlt es danach 90 s, und beim Samurai beendet es
 Meditate (Konzept 01, SAM, „Meditate in der Pause“). Deshalb fällt es bei jedem Nahkämpfer nur im Kampf, unter der
 Einzelheilschwelle und mit mindestens einem Gegner in Nahkampfreichweite (`CustomRotation.ModifyBloodbathPvE`,
 Bedingung `HasHostilesInRange`; Reichweite 3 Yalm, `DataCenter.JobRange`). Die Bedingung sitzt in der Aktion selbst und

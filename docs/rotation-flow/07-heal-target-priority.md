@@ -107,7 +107,7 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
 | E11 | Heilungen nach Heilschwelle und Umfang beurteilen, manaeffizient, ohne die Fähigkeiten für spontane Heilungen sinnlos zu verbrauchen (seine Vorgabe, 16.12.2026) | ein Heilzauber auf ein Mitglied über der Schwelle seiner Aktion nur, wenn die Vorausschau es beim Eintreffen darunter sieht, und die zählt nur mit einem Grund (Konzept 08, R12); eine Heilfähigkeit nur unter ihrer Schwelle; eine Heilung, die unabhängig vom Bedarf fällt, nur, wo sie nichts kostet | „Heilungen über der Schwelle“ | Mitschnitt vom 16.12.2026, alle 258 Heilwürfe; Modell `heal_policy_model.py --sample-cap` | „heal on forecast -> …“; „critical heal GCD -> …“ mit Gesundheit und Faktor; für die großen Gruppenheilungen in eine Serie „hit series … called light“, „held to its end“ und „was held, the party fell to …“ (Konzept 08, R11) |
 
 **Tragende Annahmen.** Jede trägt eine Regel; was geschieht, wenn sie nicht stimmt, und welcher Lauf es zeigt:
-- *Letzter Ausweg, Anteil:* Der kleinste gemessene Anteil eines Treffers sagt den nächsten nicht zu klein voraus. Stimmt
+- *Letzter Ausweg, Anteil:* Der höchste gültige Anteil eines Treffers sagt den nächsten nicht zu klein voraus. Stimmt
   sie nicht, stirbt ein Mitglied einmal je Treffer und Gebiet; danach gilt der Treffer als ungemessen. Lauf:
   „… hold underestimated …“.
 - *Letzter Ausweg, Reichweite:* `DefaultGCDRemain + DefaultGCDTotal` deckt die Zeit bis zur Landung einer
@@ -136,8 +136,8 @@ geprüft, nicht im Spiel beobachtet („Grenzen des Nachweises“).
 - *Geschwächte Heilung:* Das Kritflag, das das Spiel je Ziel mitliefert, trennt kritische von gewöhnlichen Heilungen.
   Stimmt sie nicht, wird der Durchlass um den Kritfaktor falsch gemessen, und die Flächenheilung kommt für den Träger
   später oder früher („Heilung, die nur geschwächt ankommt“, *Messung*). Lauf: „heal reduction: …“.
-- *Reinigung:* Jede Rotation reinigt über die zentrale Reinigungswahl. Stimmt sie nicht, ändert sich für diese Rotation
-  nichts [Schätzung: am Konzept nicht prüfbar; der Abgleich mit dem Code klärt es].
+- *Reinigung:* Jede Rotation reinigt über die zentrale Reinigungswahl. Am Code bestätigt: Weißmagier, Astrologe, Gelehrter,
+  Weiser, Barde, Blaumagier, Beastmaster und die Phantomjobs wählen ihr Ziel über `TargetType.Dispel`.
 
 ## Der letzte Ausweg
 
@@ -262,7 +262,7 @@ und schiebt Benediktion um eine Ausführungssperre hinter einen Treffer, der gle
 „Benediction only as the last resort“ aus. *Abwägung:* (a) Stärken: Die Vollheilung bleibt für den Fall, für den sie da
 ist; der
 Gefährdete bekommt die günstigeren Heilungen, die ihn nach seinen Worten meist tragen. Schwächen: Ein gemessener Anteil
-kann den Treffer unterschätzen (die Tabellen behalten den kleinsten oder einen gealterten Wert); dagegen die Linie der
+kann den Treffer unterschätzen (ein Treffer streut nach oben, und die Tabelle kann einen gealterten Wert führen; sonst hält sie den höchsten); dagegen die Linie der
 kritischen Klasse als Rest und das Lernen nach dem ersten Fehlschlag. Chancen: Mit jedem Messwert wird die Regel
 genauer. Bedrohungen: Ein Patch, der einen Treffer verstärkt, kostet einmal, dann gilt die Aktion als ungemessen. Preis
 der Aggro: Ein angegriffener Tank unter der Schwelle bekommt die Vollheilung wie vor der Regel, auch wo Cure II reichte
@@ -456,7 +456,7 @@ GCD-Heilungen, „Gilt für jeden Heiler, nicht nur den Weißmagier“), der Aus
   ausweicht; das ist dort das Verhalten ohne Gefahrenbindung, nie schlechter. Restpreis: Landet der Treffer, bevor der
   Heiler eine Webe-Lücke hat, kommt die Vollheilung zu spät; die Regel hält dann nicht, sie gibt frei, und das ist kein
   Fall für „Lernen im Spiel“, weil ohne die Regel dasselbe geschähe. (b) Stärke: Der kleine Wurf behält die Vollheilung
-  nach seinem ersten Treffer. Die Messung trüge wie die gelisteten Würfe (größter Anteil einer Landung, `highestShare`)
+  nach seinem ersten Treffer. Die Messung trüge wie die gelisteten Würfe (größter Anteil einer Landung)
   und ihre Lernsperre (L5); die Abwehrregeln läsen eine eigene Tabelle nicht. Schwäche, und sie entscheidet: Sie schützt
   vor keinem gemessenen Schaden: 18 Freigaben durch 17 ungelistete Würfe (Spuren und Mitschnitte vom 16. bis
   24.12.2026). Fünfmal traf der Wurf das Mitglied, mit 64 bis 111 % seiner maximalen Gesundheit. Elf der Würfe trafen in
@@ -628,8 +628,9 @@ eine Lücke. Die Regel gilt für jede GCD-Heilung eines Ziels, deren Status ein 
   verlorenen Tick. Option falsch? Der Einwand, eine Sicherheitsreserve gehe verloren, trägt nicht, weil kein Tick fehlt;
   bricht eine Bewegung oder ein Zauber den vorgesehenen GCD, fehlt höchstens der eine Tick,
   den der Vorlauf von zwei GCDs in der Mehrzahl der Fälle verschenkt. Ausgeliefert, und nichts ändert sich? Dann liefe
-  ein Pfad an der Prüfung vorbei; von den Aufrufern der beiden HoTs geht nur der Countdown ohne Statusprüfung.
-- *Fremde Rotationen* (Beiruta) wirken beide HoTs über dieselbe Prüfung und erben die Regel.
+  ein Pfad an der Prüfung vorbei; von den Aufrufern der beiden HoTs geht in den Rotationen des Forks nur der Countdown ohne Statusprüfung.
+- *Fremde Rotationen* (Beiruta) übergehen die Statusprüfung (`BeirutaAccretion.TryUseOn`) und erneuern Regen und Aspected Benefic nach
+  eigener Regel; diese hier gilt für sie nicht.
 - *Der Regler* „GCDs left on the DoT or status when it is reapplied“ erscheint für diese Aktionen nicht, weil der Tick den Zeitpunkt bestimmt.
 - *Messweg:* `DefenseTrace.log`, Zeile „heal over time renewed“ mit Restzeit des alten HoTs, den Ticks darin und der Ankunftszeit.
 
@@ -1084,7 +1085,7 @@ der Gegner). Klasse 1 steht davor, ebenso der Selbst-Kurzschluss, außer gegen e
 Verletzte: Nach Punkten gereiht gewann sonst ein Unverletzter mit kleinem Pool, und niemand wurde geheilt (A210).
 
 **Die Aggro.** `DataCenter.TargetedPartyMembers` wird in `TargetUpdater.UpdateLists` einmal je Bild aus den
-`TargetObjectId` der Gegner gefüllt. Gelesen wird sie von `DangerClassTarget` (Klasse 2 der Zielwahl) und von der Wahl
+`TargetObjectId` der Gegner gefüllt, dazu aus dem Ziel ihres laufenden Wirkens (`CastTargetObjectId`). Gelesen wird sie von `DangerClassTarget` (Klasse 2 der Zielwahl) und von der Wahl
 des **Mittels**: Ein angegriffenes Mitglied hat für die Vollheilung ungemessene Autoangriffe vor sich
 („Der letzte Ausweg“), und es wird nicht dem HoT überlassen („Ohne Gefahr trägt der HoT“).
 
@@ -1271,7 +1272,7 @@ keine Abweichung von seiner Vorgabe.
 
 | Maß | Beantwortet | Richtig für |
 |---|---|---|
-| `TargetType.LowHP` — aktuelle Gesundheit in **Punkten** | Wer überlebt den nächsten Einschlag nicht? | eine Barriere gegen **einen** angekündigten Treffer; das ist dieselbe Frage wie in Gefährdungsklasse 1, die dazu Barriere und Vorausschau einrechnet, `LowHP` nicht |
+| `TargetType.LowHP` — aktuelle Gesundheit in **Punkten** | Wer überlebt den nächsten Einschlag nicht? | eine Barriere gegen **einen** angekündigten Treffer; das ist dieselbe Frage wie in Gefährdungsklasse 1, die dazu Barriere und Vorausschau einrechnet, `LowHP` in PvE nicht; in PvP zählt es Gesundheit und Barriere, geteilt durch den Anteil, den seine Minderung durchlässt (`FallsFirstCompare`) |
 | `TargetType.LowHPPercent` — **Anteil** der Maximalgesundheit | Wer ist am weitesten vom sicheren Stand entfernt? | Heilung, und jede Aktion, deren eigener Wirktext eine Prozentschwelle nennt |
 
 **Vorgabe des Auftraggebers zu Rekindle** (Beschwörer, Phönix-Phase): „Auf wen geht der Single hot
@@ -1310,7 +1311,7 @@ Dunkelritter für seine Barriere und Oblation (`DRK_Reborn.CanUseOnLowestBelow`)
 (`ModifyGuardianPvP`); die übrigen Leser von `TargetType.LowHP` wählen einen Gegner, kein Heilziel. Beim Dunkelritter
 ist das Punktemaß nach der Tabelle dieses Abschnitts das richtige — gegen einen Treffer zählt eine absolute Zahl; Guardian
 (PvP) übernimmt 8 s lang allen Schaden, der für das Ziel bestimmt ist (Wirktext 29066: „Take all damage intended for the
-targeted party member“); er wirkt gegen die nächsten Treffer, also ist auch dort das Punktemaß das richtige. Die Schwelle `BlackLanternRatio` filtert zuerst, die Wahl kommt danach (A283): Käme
+targeted party member“); er wirkt gegen die nächsten Treffer, also ist auch dort das Punktemaß das richtige, in PvP samt Barriere und Minderung. Die Schwelle `BlackLanternRatio` filtert zuerst, die Wahl kommt danach (A283): Käme
 die Wahl zuerst und stünde das Mitglied mit den wenigsten Punkten über der Schwelle, ginge die Barriere an niemanden,
 obwohl ein anderes darunter steht. Die Revolverklinge (Heart of Corundum, Heart of Stone, Aurora) sortiert nirgends
 nach Punkten.
@@ -1908,14 +1909,14 @@ Konzept 25, „PvP: Einschränkungen“):
 - *Erkennung:* Eine Heilung im Sinn der Sperre ist jede Aktion, deren Wirktext HP wiederherstellt, Heilung über Zeit,
   eine Barriere, Regen oder weniger erlittenen Schaden nennt, erkannt am Wirktext und am Status, den die Aktion gibt.
   Eine Aktion, die auch Schaden macht (Assise), fällt nicht darunter. Assise heilt die Gruppe in der Nähe (400 Potenz)
-  bei 40 s Abklingzeit (Wirktext 3571); ob der Heilpfad sie ohne Gegner ruft, ist unbelegt – ginge sie dort, fehlte sie
-  im nächsten Pull. Dasselbe gilt für Macrocosmos (180 s) und Pneuma (120 s), deren Wirktext mit dem Schaden beginnt.
+  bei 40 s Abklingzeit (Wirktext 3571). Ohne Gegner geht sie trotzdem nicht: Sie steht hinter der Abfrage auf den Kampf. Macrocosmos
+  (180 s), dessen Wirktext wie der von Pneuma (120 s) mit dem Schaden beginnt, rufen nur Abwehr und Angriff, und Pneuma braucht ein Gegnerziel.
 - *In einer Ruhezone* wartet jede davon, auch der HoT; die natürliche Regeneration füllt in höchstens 30 s. Ruhezone
   heißt: das Flag des Spiels, wo der Ruhebonus gilt (`TerritoryInfo.InSanctuary`, `MapRangeFlag1.RestBonusEffective`,
   FFXIVClientStructs 296b9cb, Werkzeugquelle). Das sind Städte, Gold Saucer, Gasthäuser und Wohngebiete; dort greift
   kein Gegner an.
 - *Wo Gegner angreifen können*, in Instanzen und im offenen Gebiet, geht von allen Heilungen jedes Jobs nur ein HoT, der
-  als GCD ohne eigene Abklingzeit wirkt und nur MP oder nichts kostet (Regen, Aspected Benefic, Medica II und III).
+  als GCD ohne eigene Abklingzeit wirkt und nur MP oder nichts kostet (Regen, Aspected Benefic, Medica II und III, Aspected Helios, Helios Conjunction).
   Aspected Benefic und Medica II heilen dazu direkt (250 Potenz, xivapi, Aktionen 3595 und 133, 26.12.2026); zugelassen, weil der direkte
   Teil weder Abklingzeit noch Leiste verbraucht und seine Vorgabe den Verbrauch der „gesamten sprüche“ meint. Preis: MP
   und bei Medica II 2 s Wirkzeit für eine direkte Heilung, die die Regeneration ohnehin erledigt. Fähigkeiten mit
@@ -2103,8 +2104,8 @@ Angegriffen werden die Reiryu nicht: `ObjectHelper.IsEnemy` fragt das Spiel, ob 
 - *Erkennung* (`HealToDefeat`, zentral für alle Jobs, je Frame nach den Zielen, nicht im PvP und nur im Kampf): eine
   Kampffigur (BattleNpc), die kein Gruppen- oder Allianzmitglied ist, kein Begleiter, kein Chocobo und kein
   NPC-Gruppenmitglied; die das Spiel nicht angreifen lässt; die lebt und unter voller Gesundheit steht; und die eines
-  von zwei Zeichen trägt. Entweder wurde sie mit 1 LP gesehen, dem wenigsten, was ein Lebender hat; so erscheinen die
-  Reiryu. Oder sie leint ein Gruppenmitglied an: Leine in ihrer eigenen Effektliste (`Vfx.Tethers`), Ziel ein
+  von zwei Zeichen trägt. Entweder stand sie beim ersten Sehen bei 1 LP, dem wenigsten, was ein Lebender hat; so erscheinen die
+  Reiryu, und wer später auf 1 LP fällt, zählt nicht. Oder sie leint ein Gruppenmitglied an: Leine in ihrer eigenen Effektliste (`Vfx.Tethers`), Ziel ein
   Mitglied. Die Erkennung behält die Figur, bis sie verschwindet; ein Gebietswechsel leert sie. Liefert eine eigene
   Heilung auf sie 0 LP und hat sie seit ihrem Erscheinen keine LP gewonnen, fällt diese eine Figur heraus; tut es eine zweite derselben Art, fällt die Art
   für dieses Gebiet heraus. Diese Selbstkorrektur greift bei einer Figur, die so

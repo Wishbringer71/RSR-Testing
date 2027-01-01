@@ -46725,6 +46725,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Überholt:* K13-N4 (Prüflücke bei vier sparenden Lesern) ist seit A1778 geschlossen, auch in der Lesertabelle.
 - *Prüfgrad:* Code gelesen, Compile.
 
+### A1799 · Konzepte 02 und 07 an den Code angeglichen (01.01.2027)
+
+- *Anlass:* Abweichungen K07a-3, K07a-10, K02-4, K02-13, K07b-7, K07b-18, K07c-2 und zwei Offen-Vermerke, bei denen der Code richtig und der Text falsch oder ungenau war. Im Kampf ändert sich nichts.
+- *Konzept 07:* Die Tabellen halten den höchsten gültigen Anteil, nicht den kleinsten; der letzte Ausweg gibt damit eher zu früh frei als zu spät. Beiruta erneuert Regen und Aspected Benefic nach eigener Regel. In PvP rechnet die Zielwahl für Guardian Barriere und Minderung ein. Die Reiryu-Erkennung verlangt 1 LP beim ersten Sehen. Zwei Fragen sind am Code entschieden: Assise, Macrocosmos und Pneuma gehen ohne Gegner nicht über den Heilpfad, und jede reinigende Rotation nutzt die zentrale Wahl.
+- *Konzept 02:* Der Rückgewinn durch Toxikon II entfällt, wenn die Barriere jeden GCD bricht. Die Rangfolge bleibt: Die Vorgabe verlangt die Erneuerung, und sie schützt den Tank am stärksten, wenn er am meisten Schaden nimmt. Bloodbath ohne Gegner in Reichweite bringt fast nichts statt nichts.
+- *Prüfgrad:* Code gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
