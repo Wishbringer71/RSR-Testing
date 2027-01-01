@@ -1802,7 +1802,7 @@
 {"k":"StunWatch.Update()","c":"533c9347031a","t":"f1f8db5853fc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankSwapWatch","c":"20adc7073db9","t":"df9e475dbaa8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankSwapWatch.AddAbsorbedToLeastShare(uint, float, float)","c":"fcbab682fb4d","t":"b63c18cc3e77","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TankSwapWatch.AnnouncedTankbusterIn()","c":"c0d485397b7a","t":"f10e24b9d839","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankSwapWatch.AnnouncedTankbusterOn(IBattleChara)","c":"fa68d126e742","t":"9f6a38a7434f","w":"session-1785","s":"2027-01-01T08:06Z","v":[]}
 {"k":"TankSwapWatch.AnyAttacking(IBattleChara)","c":"8b79c271f14f","t":"b3ce535fd064","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TankSwapWatch.AttackerOf(IBattleChara, IBattleChara, out bool)","c":"5d44d1d80e0c","t":"7a439aa00605","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"TankSwapWatch.Buster","c":"a0337148dddc","t":"234cd32c71dd","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -1833,14 +1833,14 @@
 {"k":"TankSwapWatch.ShirkLanded()","c":"226818d32942","t":"a4223eccea40","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankSwapWatch.TakeOver","c":"a20d7734def4","t":"f5c168e79b9f","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TankSwapWatch.TakeOverChosen()","c":"3f90873e2523","t":"7de9b9ac9541","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TankSwapWatch.TakeOverHeld(IBattleChara, IBattleChara?, IBattleChara, bool, float, bool)","c":"edf3ccd5ebfa","t":"f6d3caeb7f0f","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
+{"k":"TankSwapWatch.TakeOverHeld(IBattleChara, IBattleChara?, IBattleChara, bool, float, bool)","c":"9d466a8337c5","t":"38ede97a2abe","w":"session-1785","s":"2027-01-01T08:06Z","v":[]}
 {"k":"TankSwapWatch.TankbusterLeavesPlayerVulnerableIn(float)","c":"b3108fd35a0e","t":"afbcdca3f02e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankSwapWatch.TimeToTakeOver(uint, float)","c":"0772dc8358c2","t":"d000dc908ecf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankSwapWatch.TraceHeld(string)","c":"24a3b49691a5","t":"32f72c11e1fa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankSwapWatch.TraceReclaimHeld(string)","c":"a669724a26e9","t":"d0707c10fb7b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"TankSwapWatch.Update()","c":"59259981abc2","t":"74c46262955a","w":"session-1773","s":"2027-01-01T07:23Z","v":[]}
-{"k":"TankSwapWatch.UpdateReclaim(IBattleChara)","c":"3cf224c41da6","t":"06fc7b7b031a","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"TankSwapWatch.UpdateTakeOver(IBattleChara)","c":"32e9326436b4","t":"5b8b431ce865","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankSwapWatch.Update()","c":"3fc960ffb1a1","t":"74c46262955a","w":"session-1785","s":"2027-01-01T08:06Z","v":[]}
+{"k":"TankSwapWatch.UpdateReclaim(IBattleChara)","c":"ea4878f02b47","t":"06fc7b7b031a","w":"session-1785","s":"2027-01-01T08:06Z","v":[]}
+{"k":"TankSwapWatch.UpdateTakeOver(IBattleChara)","c":"21f444a0b812","t":"5b8b431ce865","w":"session-1785","s":"2027-01-01T08:06Z","v":[]}
 {"k":"TankbusterForecast","c":"5683a17e51a2","t":"3de44ae486b0","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"TankbusterForecast.AddLearnedCast(IBattleChara, float, float)","c":"86306829ba38","t":"9babcfcdc49e","w":"session-1726","s":"2027-01-01T01:39Z","v":[]}
 {"k":"TankbusterForecast.AimedAtOtherMember(ulong, ulong)","c":"dc218dfb127e","t":"792e5476bdec","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

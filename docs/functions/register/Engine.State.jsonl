@@ -75,6 +75,7 @@
 {"k":"DataCenter.BMRNextAreaHit","c":"7f7fde6d5ba2","t":"8d789c39b759","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BMRNextListedTankbuster","c":"0065b22f75bd","t":"19f81a950cf7","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BMRRaidwideCasts","c":"41a30032d489","t":"babfb7bf3fb8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.BMRTankbusterExpectedOnIn(IBattleChara)","c":"7505c0fc4009","t":"6ab038cfc60a","w":"session-1785","s":"2027-01-01T08:06Z","v":[]}
 {"k":"DataCenter.BMRTankbusterHitsPlayer","c":"251afc67c72f","t":"f27d3ba5e927","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
 {"k":"DataCenter.BMRTankbusterImminent","c":"f9e5ab43a28f","t":"3a7a1bc9a531","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.BMRTankbusterNames(IBattleChara)","c":"715af378073f","t":"ef2bb9fc4927","w":"session-1704","s":"2026-12-31T20:49Z","v":[]}
@@ -323,7 +324,7 @@
 {"k":"DataCenter.LastComboAction","c":"94a9794cd172","x":"Returns the action the game's combo stands on; None when the combo has run out or that action is neither a weaponskill nor a spell.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.LastLandingMissedPlayer(IBattleChara)","c":"f2f9fb41b76b","t":"b0f629a5531e","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DataCenter.LastResortDeficit(IBattleChara, float, out float, float)","c":"7b567d218ec4","t":"2c750a94974f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.LastResortDeficitNow(IBattleChara, float, out float, float, out float)","c":"40a753f719b2","t":"774b041ad354","w":"session-1778","s":"2027-01-01T07:45Z","v":[]}
+{"k":"DataCenter.LastResortDeficitNow(IBattleChara, float, out float, float, out float)","c":"c6fb8b21c7ca","t":"774b041ad354","w":"session-1785","s":"2027-01-01T08:06Z","v":[]}
 {"k":"DataCenter.LastResortRelied","c":"48b7c7148f12","t":"d491333d8425","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.LastResortUnlisted","c":"d71aa7f4d5be","t":"171895477ebd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.LastTankbusterCastLandsWithin(ulong, bool)","c":"20b40293003c","t":"8b2a72d416d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

@@ -537,7 +537,7 @@ internal static partial class TankSwapWatch
 
 			// With the next tankbuster announced healing has until its cast begins, and a vulnerability counts only when it
 			// lasts until then (concept 09, "Erst abgeben, wenn die Heilung es nicht mehr richtet", A1616).
-			var hitIn = AnnouncedTankbusterIn();
+			var hitIn = AnnouncedTankbusterOn(player);
 			if (hitIn < float.MaxValue && !TankbusterLeavesPlayerVulnerableIn(hitIn) && !TimeToTakeOver(_last.ActionId, hitIn))
 			{
 				Detail = $"healing can still lift you, the next tankbuster is announced in {hitIn:F0} s";
@@ -753,7 +753,7 @@ internal static partial class TankSwapWatch
 
 		ReclaimSource = source;
 		_reclaimId = source.GameObjectId;
-		var announced = AnnouncedTankbusterIn();
+		var announced = holder != null ? AnnouncedTankbusterOn(holder) : float.MaxValue;
 		HolderVulnerable = !player.CarriesTankbusterVulnerability() && holder != null
 			&& holder.TankbusterVulnerabilityRemaining() > (announced == float.MaxValue ? 0f : announced);
 	}
@@ -806,8 +806,6 @@ internal static partial class TankSwapWatch
 			}
 		}
 
-		var hitIn = AnnouncedTankbusterIn();
-
 		var anyHeld = false;
 		foreach (var member in DataCenter.PartyMembers)
 		{
@@ -823,6 +821,7 @@ internal static partial class TankSwapWatch
 			}
 
 			var asked = member.GameObjectId == _shirkFrom;
+			var hitIn = AnnouncedTankbusterOn(member);
 			var reason = asked ? $"{member.Name.TextValue} shirked to you" : DangerAt(member, source, hitIn);
 			if (reason.Length == 0)
 			{
@@ -866,11 +865,12 @@ internal static partial class TankSwapWatch
 		}
 	}
 
-	// Seconds until the tankbuster BossModReborn announces next; float.MaxValue without one.
-	private static float AnnouncedTankbusterIn()
+	// Seconds until the tankbuster BossModReborn announces next for him; float.MaxValue without one. One on a damage dealer
+	// or another tank puts nobody else in danger (concept 09, A1785).
+	private static float AnnouncedTankbusterOn(IBattleChara target)
 	{
-		return Service.Config.UseBmrTimeline && DataCenter.BMRNextTankbusterIn is > 0f and < float.MaxValue
-			? DataCenter.BMRNextTankbusterIn
+		return Service.Config.UseBmrTimeline && DataCenter.BMRTankbusterExpectedOnIn(target) is > 0f and var hitIn
+			? hitIn
 			: float.MaxValue;
 	}
 
@@ -995,7 +995,8 @@ internal static partial class TankSwapWatch
 		return string.Empty;
 	}
 
-	// Why the take-over does not go, or empty. BossModReborn's next tankbuster naming the player is one of the reasons.
+	// Why the take-over does not go, or empty. A tankbuster that names the player no later than a GCD after the holder's is
+	// one of the reasons: he takes it whomever the enemy attacks.
 	private static string TakeOverHeld(IBattleChara holder, IBattleChara? source, IBattleChara player, bool asked, float hitIn, bool several)
 	{
 		if (source == null)
@@ -1044,7 +1045,7 @@ internal static partial class TankSwapWatch
 			}
 		}
 
-		if (DataCenter.BMRNextListedTankbuster is { HitsPlayer: true })
+		if (DataCenter.BMRTankbusterOnIn(player) <= hitIn + DataCenter.DefaultGCDTotal)
 		{
 			return "the announced tankbuster hits you anyway";
 		}

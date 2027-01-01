@@ -25,6 +25,8 @@ What this release changes in the fight. For the whole distance from upstream, se
   instead of 1.
 - **Off-tank with adds on you:** a tankbuster on the main tank no longer releases your own big mitigation, Rampart and Arm's Length. They wait
   until your health needs them or a tankbuster comes at you. Reprisal still goes for the main tank.
+- **Provoke and Shirk go by the tankbuster that hits the tank in question.** An announced bait on a damage dealer no longer makes you take the boss
+  from the other tank.
 - **Arm's Length and Surecast answer a knockback two global cooldowns ahead.** A cast that would run past it waits, so the slot is free.
 
 ## Healing and cleansing

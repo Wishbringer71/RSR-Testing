@@ -2514,10 +2514,14 @@ liest RSR (`HasTankStance`).
 noch zur angekündigten Zeit), solange er unverwundbar ist (bei B: über die angekündigte Zeit, `ImperviousThrough`; bei
 D: wie die Rettung, `CanBeHealed`), und wenn mehrere Gegner ihn angreifen, ohne dass dein Ziel darunter ist
 (BossModReborn nennt keinen Wirker). Zusätzlich nur für B: ohne Ankündigung; wenn du den angekündigten Treffer selbst
-nicht überlebtest; wenn die Ansage dich als Ziel nennt; wenn der Gegner schon irgendein Wirken auf ihn
+nicht überlebtest; wenn eine Ansage bis zu einem GCD nach seinem Treffer dich als Ziel nennt; wenn der Gegner schon irgendein Wirken auf ihn
 richtet – ab Wirkbeginn, nicht erst im letzten GCD wie die Tankbuster-Erkennung – oder ein Tankbuster-Marker auf ihm
 steht (Ziel fest); und für einen Gegner, dessen Tankbuster ihn nach einer
 Übernahme trotzdem traf. D hält bei Wirken, Marker und dieser Lernliste nicht – es ist seine Bitte, keine Lesart.
+
+**Wessen Ansage zählt** (A1785, `DataCenter.BMRTankbusterExpectedOnIn`): Gerechnet wird mit dem ersten angekündigten Tankbuster, der *ihn* nennt. Nennt die Ansage niemanden, gilt sie einem Tank: dem, den der Gegner angreift. Ein Tankbuster auf
+einen Damage Dealer (ein Köder) oder auf einen dritten Tank macht ihn nicht zum Gefährdeten, und RSR lässt den Boss bei ihm. Dieselbe Frage beantwortet die Funktion, wo RSR dich abgeben lässt („Erst abgeben, wenn die Heilung es nicht mehr
+richtet“), wo es den Gegner zurücknimmt und wo der letzte Ausweg des Heilers fragt, ob ein Tankbuster auf das Mitglied kommt. *Preis:* keiner erkannt, weil ohne Zielangabe der Halter gerechnet wird.
 
 **Warum so:** Der gefährliche Treffer ist der nächste; wann er sich umlenken lässt, steht unter „Mechanik“, Punkt
 „Wann eine Herausforderung den Treffer noch umlenkt“. Die Wahrscheinlichkeit misst B an der Ankündigung, D an seiner

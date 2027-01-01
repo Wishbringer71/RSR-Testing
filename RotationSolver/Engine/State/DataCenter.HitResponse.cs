@@ -462,8 +462,7 @@ internal static partial class DataCenter
 				_lastResortRelied.Add((announced, raidwide));
 			}
 
-			var tankbuster = BMRTankbusterTargetsKnown ? BMRTankbusterOnIn(member)
-				: member.IsJobCategory(JobRole.Tank) ? BMRNextTankbusterIn : float.MaxValue;
+			var tankbuster = BMRTankbusterExpectedOnIn(member);
 			if (tankbuster > raiseWindowLeft && tankbuster <= horizon)
 			{
 				castLandsIn = -1f;

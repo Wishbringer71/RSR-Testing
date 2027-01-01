@@ -2554,7 +2554,7 @@ What the fight shows about a tank swap after a tankbuster on the player: whether
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AddAbsorbedToLeastShare(uint, float, float) | Adds what a barrier took of the last hit of actionId, known only after its report. A part that belongs to an earlier hit of a series is left out: the least stays too low, and the barrier stays with the plan. | 1× bestätigt |
-| AnnouncedTankbusterIn() | Seconds until the tankbuster BossModReborn announces next; float.MaxValue without one. | 1× bestätigt |
+| AnnouncedTankbusterOn(IBattleChara) | Seconds until the tankbuster BossModReborn announces next for him; float.MaxValue without one. One on a damage dealer or another tank puts nobody else in danger (concept 09, A1785). | beschrieben |
 | AnyAttacking(IBattleChara) | True when a living enemy of the hostile list currently targets this character. | beschrieben |
 | AttackerOf(IBattleChara, IBattleChara, out bool) | The enemy attacking the holder: the player's own target when it is one of them, otherwise the only one. Several without the player's target among them leave it open - BossModReborn names no caster for its announcement. | **verlässlich** |
 | DangerAt(IBattleChara, IBattleChara?, float) | Why the holder is in danger at the announced tankbuster, or empty. | 1× bestätigt |
@@ -2582,14 +2582,14 @@ What the fight shows about a tank swap after a tankbuster on the player: whether
 | ShareToMeet(uint, IBattleChara, IBattleChara?) | What one action is expected to take of him: as it arrived on him this fight, his mitigation in it, which he mostly presses during the cast; before that the table's figure. | 1× bestätigt |
 | ShirkLanded() | The player's Shirk went out. Only now is the swap open to be settled: a choice the game never carried out must not count against the margin. | 1× bestätigt |
 | TakeOverChosen() | The consumer pressed Provoke on TakeOverSourceId. | 1× bestätigt |
-| TakeOverHeld(IBattleChara, IBattleChara?, IBattleChara, bool, float, bool) | Why the take-over does not go, or empty. BossModReborn's next tankbuster naming the player is one of the reasons. | beschrieben |
+| TakeOverHeld(IBattleChara, IBattleChara?, IBattleChara, bool, float, bool) | Why the take-over does not go, or empty. A tankbuster that names the player no later than a GCD after the holder's is one of the reasons: he takes it whomever the enemy attacks. | beschrieben |
 | TankbusterLeavesPlayerVulnerableIn(float) | Whether a vulnerability a tankbuster of this fight laid on the player still stands in seconds - one of a failed mechanic does not count (concept 09, "Tankwechsel nach einem Tankbuster", A1612). | 1× bestätigt |
 | TimeToTakeOver(uint, float) | Two GCDs before the cast of the tankbuster reckoned with: earlier the healing can still lift him over the line, and from the start of the cast its target is fixed. Without a cast time its start is unknown, and it is time at once. | 1× bestätigt |
 | TraceHeld(string) | Writes why a danger has no receiver, once per tankbuster. | 1× bestätigt |
 | TraceReclaimHeld(string) | Writes why the enemy is not yet taken back, once per reason and swap. | 1× bestätigt |
 | Update() | Recomputes the danger and the receiver. Called once per framework cycle. | beschrieben |
 | UpdateReclaim(IBattleChara) | Decides whether the enemy handed to the co-tank may be taken back: after he took its tankbuster and the series is over, and not while an invulnerability covers him. | beschrieben |
-| UpdateTakeOver(IBattleChara) | The other side of a swap (concept 09, "Tankwechsel nach einem Tankbuster"): an enemy attacking another tank of the party is to be taken from him when he shirked to the player (D), or when BossModReborn announces the next tankbuster and he … | 1× bestätigt |
+| UpdateTakeOver(IBattleChara) | The other side of a swap (concept 09, "Tankwechsel nach einem Tankbuster"): an enemy attacking another tank of the party is to be taken from him when he shirked to the player (D), or when BossModReborn announces the next tankbuster and he … | beschrieben |
 
 ## TankSwapWatch.Buster
 

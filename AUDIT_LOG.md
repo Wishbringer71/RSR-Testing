@@ -46600,6 +46600,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Gegenthese:* Die dritte Lilie fehlt, wenn nach dem Treffer drei Rapture nötig sind – die Uhr bringt sie spätestens 20 s später, und Cure III oder Medica tragen die dritte Heilung.
 - *Prüfgrad:* am Code gelesen.
 
+### A1785 · Übernahme und Abgabe des Gegners rechnen mit dem Tankbuster, der den Tank trifft (01.01.2027)
+
+- *Anlass:* Codefrage K09d-10. A1701 stellte die Hilfe für andere auf die Kennungen um, die BossModReborn zu jedem Treffer nennt; `TankSwapWatch` las weiter den nächsten Tankbuster ohne Ziel und fragte nur den ersten Eintrag danach, ob er dich trifft.
+- *Wirkung im Kampf:* Der zweite Tank trägt eine Verwundbarkeit, BossModReborn kündigt einen Tankbuster auf einen Damage Dealer an: RSR forderte den Boss heraus, obwohl den Tank nichts traf. Kam danach einer auf dich, hielt das die Übernahme nicht auf. Umgekehrt galt für dich die Ansage eines fremden Treffers als Frist für Geteiltes Leid.
+- *Behebung:* `BMRTankbusterExpectedOnIn(member)` beantwortet an einer Stelle, wann der nächste Tankbuster auf ein Mitglied zu erwarten ist; vier Stellen fragen sie (Abgabe, Rücknahme, Übernahme, letzter Ausweg des Heilers); für dich liest sie `BMRTankbusterTakenOnPlayerIn`. Die Übernahme ruht, wenn dich bis zu einem GCD nach seinem Treffer einer nennt.
+- *Optionen:* (0) belassen; (A) nur den ersten Eintrag auf den Halter prüfen: ein zweiter bliebe ungesehen; (B) gebaut.
+- *Falsifikation:* (1) kein Defekt – ohne Modul und ohne Zielangabe; (2) Option falsch, BossModReborn nenne den Halter, weil der Boss ihn angreift, und nach der Übernahme gelte die Ansage dir – das ist die Absicht der Übernahme; (3) nichts ändert sich – solange jeder Tankbuster dem Halter gilt.
+- *Letzter Ausweg:* Bei einem BossModReborn vor 7.5.8.40, das nur dich nennt, galt ein Tankbuster auf einen anderen als keiner auf diesen Tank; jetzt zählt er als möglich, und der Heiler hält die Hilfe nicht zurück.
+- *Prüfgrad:* Compile, gelesen; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

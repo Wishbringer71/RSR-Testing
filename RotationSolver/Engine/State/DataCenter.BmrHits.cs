@@ -123,6 +123,38 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
+	/// Seconds until the first predicted tankbuster to expect on this member; float.MaxValue without one. The one that names
+	/// him, or one that names nobody where he is a tank; on the player as <see cref="BMRTankbusterTakenOnPlayerIn"/> reads
+	/// it. A BossModReborn before 7.5.8.40 names only the player: one that is not his may be this tank's (concept 09,
+	/// "Wessen Ansage zählt", A1785).
+	/// </summary>
+	internal static float BMRTankbusterExpectedOnIn(IBattleChara member)
+	{
+		if (Player.Object is { } player && player.EntityId == member.EntityId)
+		{
+			return BMRTankbusterTakenOnPlayerIn;
+		}
+
+		var tank = member.IsJobCategory(JobRole.Tank);
+		if (!BMRTankbusterTargetsKnown)
+		{
+			return tank ? BMRNextTankbusterIn : float.MaxValue;
+		}
+
+		for (var i = 0; i < BMRHits.Count; i++)
+		{
+			var hit = BMRHits[i];
+			if (hit.Type == PredictedDamageType.Tankbuster
+				&& (hit.Members?.Contains(member.EntityId) ?? (tank && hit.HitsPlayer != true)))
+			{
+				return hit.In;
+			}
+		}
+
+		return float.MaxValue;
+	}
+
+	/// <summary>
 	/// Whether BossModReborn's tankbuster inside the mitigation window names <paramref name="member"/> (concept 09, "Wen eine
 	/// Vorhersage außer dir nennt", A1357). Of another member an older BossModReborn says nothing: false.
 	/// </summary>
