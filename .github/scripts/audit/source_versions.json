@@ -75,8 +75,8 @@
   },
   {
    "repo": "Knightmore/Henchman",
-   "commit": "28a226013865834cd2156946b0b20fef223ae341",
-   "date": "2026-12-10",
+   "commit": "6472d8180b47154a9e693f9b1cbd4d15082593a0",
+   "date": "2027-01-01",
    "use": "Automatisierung (A160)"
   },
   {
@@ -195,8 +195,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "0e3c49848754eb019789d6efa6dc8e9bf141b592",
-   "date": "2026-12-31",
+   "commit": "877216e7097b8f8822387ef5498a807cac04482b",
+   "date": "2027-01-01",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {
