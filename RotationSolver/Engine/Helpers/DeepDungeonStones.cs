@@ -144,7 +144,8 @@ internal static class DeepDungeonStones
 			var wanted = Kinds[kind].For switch
 			{
 				Purpose.Rescue => critical && _rescueArmed,
-				Purpose.RescueOffBossFloor => critical && _rescueArmed && !boss,
+				// A boss RSR may not strike right now still lives: the stone would not save from it (A1868).
+				Purpose.RescueOffBossFloor => critical && _rescueArmed && !DataCenter.BossInFight,
 				// Reached only when no rescue stone went: death ends a run alone, a boss without it is only harder.
 				Purpose.KillBoss => (bossFighting && !_bossKillerUsed)
 					|| (critical && _rescueArmed && !DeepDungeonPomanders.RaisingStands(dungeon, definition.Value)),

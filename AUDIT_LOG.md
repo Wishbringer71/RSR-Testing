@@ -47427,6 +47427,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – die Bedingung `_rescueArmed` stand nach der Abweisung auf nein. (2) Option falsch – siehe Bedrohung. (3) nichts ändert sich – mit nur einer Sorte im Bestand.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1868 · Tiefe Gewölbe: Poisonfruit ging als Rettung gegen einen gerade unangreifbaren Boss (01.01.2027)
+
+- *Anlass:* dritte Leserunde, Bereich 1, Befund 3 (gering); dieselbe Klasse wie A1846, A1847 und A1850 (wer angegriffen werden darf gegen wer angreift).
+- *Defekt:* Die Rettung mit Poisonfruit fragte `BossInCombat`, das nur Gegner zählt, die RSR angreifen darf. In einer Unverwundbarkeitsphase galt das Stockwerk als eines ohne Boss.
+- *Wirkung im Kampf:* Der Stein ging hinaus, traf den unverwundbaren Boss nicht und rettete nicht; der Anlass war verbraucht, und Elder-Magicite wartete.
+- *Behoben:* Die Rettung fragt `BossInFight` über alle lebenden Gegner. Demiklon, Elder und Barkbalm fragen weiter den angreifbaren Boss: Ihr Schaden fiele sonst in die Unverwundbarkeit.
+- *Optionen:* (0) lassen; (A) alle vier umstellen – verworfen, siehe oben; (B) gewählt.
+- *SWOT:* Stärke – eine bestehende Abfrage. Schwäche, Chance – keine. Bedrohung – keine: Auf einem Stockwerk ohne Boss ist die Antwort dieselbe.
+- *Falsifikation:* (1) kein Defekt – nur, wenn kein Boss eines Gewölbes unangreifbar wird; nicht geprüft, die Abfrage kostet nichts. (2) Option falsch – nein. (3) nichts ändert sich – im Normalfall, gewollt.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

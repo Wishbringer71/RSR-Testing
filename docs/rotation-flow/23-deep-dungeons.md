@@ -191,7 +191,7 @@ im selben Bild vor). Option
 - **Rettung vor dem eigenen Tod** (im Kampf in der kritischen Klasse): ein Stein, der alle Gegner des Stockwerks außer
   Bossen tötet und der Gruppe 10 s Unverwundbarkeit gibt – Inferno-, Crag- oder Vortex-Magicite (Himmelssäule; gegen
   einen Boss dazu schwerer Schaden), ohne Boss auch Poisonfruit-Weihrauch (Pilgers Pfad). Auf einem Bossstockwerk macht
-  Poisonfruit nur Schaden am Boss und rettet nicht; dort bleibt er liegen. Das Spiel lässt immer nur einen Weihrauch
+  Poisonfruit nur Schaden am Boss und rettet nicht; dort bleibt er liegen, auch solange der Boss gerade nicht angreifbar ist (A1868). Das Spiel lässt immer nur einen Weihrauch
   zugleich zu („Your beautiful branch is already by your side and granting you succor. Don't be greedy.“,
   consolegameswiki, Pilgrim's Traverse, 17.12.2026): Hat der Spieler auf dem Stockwerk Mazeroot gebrannt, das für das
   ganze Stockwerk wirkt, weist es Poisonfruit ab, die Sorte gilt bis Kampfende als abgewiesen, und auf diesem Stockwerk
