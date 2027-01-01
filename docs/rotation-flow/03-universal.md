@@ -853,6 +853,15 @@ stufensynchron. Beide Seiten sind der Schnitt ihrer Kombination, jeder Schritt m
 Abschlag auf weitere Ziele. Bei Gleichstand bleibt das Einzelziel: Es fällt früher und schlägt nicht mehr zu. Eine feste Zahl trifft es
 nicht, weil Füller und Fläche auf verschiedenen Stufen steigen:
 
+*Woher der Text der Stufe kommt:* Die Blätter tragen je Wirktext Bedingungen auf zwei Textparameter des Clients, den
+68. (dein Job) und den 72. (deine synchronisierte Stufe; Bezeichnung der Parameter nach FFXIVClientStructs,
+`MacroDecoder.cs`; gezählt am 01.01.2027 in den Blättern der chinesischen und koreanischen Fassung: 1.315 und 1.317
+Bedingungen auf den 72.; den 69., deine eigene Stufe, liest kein Kampftext, nur 21 Texte der Sammler). Dalamud wertet sie mit
+den Werten aus, die der Client in diesem Augenblick führt. Jeder behaltene Text und jede daraus gelesene Zahl gilt
+deshalb für genau dieses Paar aus Job und Stufe (`ActionTooltip.TextState`), nicht für die Stufe allein: Den Wert von
+Reflexion, Zermürben und Stumpfsinn hebt ein Merkmal der Rolle, und wer auf gleicher Stufe den Job wechselt, läse sonst
+bis zum Ende der Sitzung den Text des vorigen Jobs.
+
 | Fläche | gegen | ab so vielen Gegnern |
 |---|---|---|
 | Weißmagier, Holy | Steinzauber, Glare | 2 bis Stufe 71, danach 3 |

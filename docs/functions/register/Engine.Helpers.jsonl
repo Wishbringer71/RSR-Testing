@@ -110,8 +110,9 @@
 {"k":"ActionTooltip.StatesDamage(uint)","c":"7724915b43c7","t":"1744f926b2ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.StatusDiminishes(uint)","c":"506ec35396b7","t":"fcdd21976fa0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.StrikesEnemiesWithoutTarget(uint)","c":"05340e53798b","t":"77a9ea80341b","w":"reader-03-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"ActionTooltip.Text(uint)","c":"4f4b23e2cca1","t":"191168c4b5a8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.Text(uint)","c":"4253318ae7e4","t":"191168c4b5a8","w":"session-1763","s":"2027-01-01T06:10Z","v":[]}
 {"k":"ActionTooltip.TextMatches(uint, Regex)","c":"0305c3d3c56e","t":"a67fa7b855f3","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"ActionTooltip.TextState()","c":"f109282144a0","t":"dacd46d1024d","w":"session-1764","s":"2027-01-01T06:07Z","v":[]}
 {"k":"ActionTooltip.TryBarragePotency(uint, out float)","c":"694d99bb8e5d","t":"b453de669579","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.TryChainRise(uint, out float)","c":"577dd0a883a9","t":"c9bc10f9864c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.TryControlledPotency(uint, out float)","c":"0bf7f15a16d9","t":"4f712fd968ef","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
@@ -141,9 +142,9 @@
 {"k":"ActionTooltip.TryStatedHealerCurePotency(uint, out float)","c":"9dbc6a284f3e","t":"726860e0b2d4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.TryStatedHealthBelow(uint, out float)","c":"6f3bfcedd1dc","t":"a9d589d13e4e","w":"reader-03-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"ActionTooltip.TryStatedHealthCost(uint, out float)","c":"83585265839f","t":"e06b42bebf94","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.TryStatedHighestKept(uint, Regex, out float)","c":"897ae6c87491","t":"72f6990a8bf3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.TryStatedHighestKept(uint, Regex, out float)","c":"1159e054f8b3","t":"72f6990a8bf3","w":"session-1763","s":"2027-01-01T06:10Z","v":[]}
 {"k":"ActionTooltip.TryStatedHighestPotency(uint, out float)","c":"dd61b5d76f17","t":"ce957c98fd97","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.TryStatedKept(uint, Regex, out float)","c":"0f9a2e202108","t":"f3dbd315e982","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"ActionTooltip.TryStatedKept(uint, Regex, out float)","c":"d47c2a6bd8c7","t":"9a20fd344b4e","w":"session-1764","s":"2027-01-01T06:07Z","v":[]}
 {"k":"ActionTooltip.TryStatedManaGain(uint, out float)","c":"30677eff3d0b","t":"94abfccb9a8f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.TryStatedPeakHealth(uint, out float)","c":"837b7d7d95c5","t":"ec564a2fb4f4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.TryStatedPotency(uint, out float)","c":"8bffa2660c4f","t":"ba7ec34191b5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1441,17 +1442,18 @@
 {"k":"OwnBurstPresses.Expected(IBaseAction)","c":"5165dc0796f0","t":"83ee8f3fa46f","w":"session-1735","s":"2027-01-01T02:31Z","v":[]}
 {"k":"OwnBurstPresses.FightStart()","c":"e62157ff25f1","t":"55ddbbd0f756","w":"session-1735","s":"2027-01-01T02:31Z","v":[]}
 {"k":"OwnBurstPresses.Note(uint)","c":"7a35afdb2b8e","t":"e5aea6e3483e","w":"session-1735","s":"2027-01-01T02:31Z","v":[]}
-{"k":"OwnHitWatch","c":"2af6677d6efa","t":"aa8ff5400fc6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OwnHitWatch.DamagePerPotency","c":"80739e9fe8b8","t":"bb55985c2e0d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OwnHitWatch","c":"2af6677d6efa","t":"1eba24a0404c","w":"session-1763","s":"2027-01-01T06:09Z","v":[]}
+{"k":"OwnHitWatch.DamagePerPotency","c":"6cf33db7f025","t":"b0b6cde753d9","w":"session-1763","s":"2027-01-01T06:09Z","v":[]}
 {"k":"OwnHitWatch.EndFight()","c":"bff42eec0657","t":"00bca7c86dc9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.FlatOrLethalDoesNothing(IBattleChara?, uint)","c":"efcf35f2f4da","t":"4fb176037b50","w":"session-1752","s":"2027-01-01T04:55Z","v":[]}
 {"k":"OwnHitWatch.HasWorked(IBattleChara?, uint)","c":"1fc88a2ba9cb","t":"c866cc8e66ba","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
-{"k":"OwnHitWatch.Hit(uint, uint, IBattleChara?)","c":"1c4fa1847a6b","t":"4de309513617","w":"reader-06-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"OwnHitWatch.Hit(uint, uint, IBattleChara?)","c":"4fe822341d3b","t":"4de309513617","w":"session-1763","s":"2027-01-01T06:10Z","v":[]}
 {"k":"OwnHitWatch.IsUndead(IBattleChara?)","c":"758d6183397b","t":"09de892c5a52","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.Landed(ulong, uint, bool)","c":"c709841c03f2","t":"fa8734b1832d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.LastLanded(IBattleChara?, uint)","c":"4b836c01f6b7","t":"22e7d141abf0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OwnHitWatch.MeasuredPotency(ReadOnlySpan<uint>)","c":"d47e7a1286ab","t":"fb697f50dbcf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OwnHitWatch.NoteUnstated(uint, uint)","c":"741cbd0b5c90","t":"d01464925e80","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"OwnHitWatch.MeasuredFor","c":"c9b2eb2a0e77","t":"9991e24e671c","w":"session-1763","s":"2027-01-01T06:09Z","v":[]}
+{"k":"OwnHitWatch.MeasuredPotency(ReadOnlySpan<uint>)","c":"9c83207ebc6b","t":"8baca36bbc00","w":"session-1763","s":"2027-01-01T06:09Z","v":[]}
+{"k":"OwnHitWatch.NoteUnstated(uint, uint)","c":"4ed50294e7d4","t":"5c44924a4e82","w":"session-1763","s":"2027-01-01T06:09Z","v":[]}
 {"k":"OwnHitWatch.Outcome(uint, IBattleChara, bool, bool, bool, bool, bool, IReadOnlyList<uint>, IReadOnlyList<uint>)","c":"79ec68150e79","t":"ebb0dfe4c581","w":"session-1752","s":"2027-01-01T04:55Z","v":[]}
 {"k":"OwnHitWatch.Resists(IBattleChara?, StatusID)","c":"e27ca8e32f7a","t":"8e19b113e9ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.StunChain(uint, ActionEffectSet)","c":"17b7e9d27cb5","t":"45b5db2e8da8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1459,7 +1461,7 @@
 {"k":"OwnHitWatch.Tried(uint, IBattleChara, bool)","c":"399f7e36b6c3","t":"686e9366723a","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
 {"k":"OwnHitWatch.TriesInVain(IBattleChara?, uint)","c":"79da272315e3","t":"a4212f82a019","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnHitWatch.UndeadHit(uint, IBattleChara, uint, float, float)","c":"4c866c1fbce8","t":"c94f0564b122","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"OwnHitWatch.WeaknessFactor","c":"19595a361509","t":"6b6e998ed191","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"OwnHitWatch.WeaknessFactor","c":"953aa53cfd34","t":"6b90c9493086","w":"session-1763","s":"2027-01-01T06:09Z","v":[]}
 {"k":"OwnSpeed","c":"deb60a4b15fd","t":"19845e9ef193","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"OwnSpeed.AnyWatchedMoved()","c":"53524f2f474a","t":"cd14b3d6b1c7","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"OwnSpeed.AppendGcdTable(StringBuilder)","c":"732c511dac22","t":"dda2f1c25d62","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}

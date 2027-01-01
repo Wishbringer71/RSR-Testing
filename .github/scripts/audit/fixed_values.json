@@ -6427,6 +6427,26 @@
    "status": "exception",
    "loop": "A1760",
    "reason": "See ShortestUnknown."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.cs",
+   "code": "private const int TextJobParameter = 67;",
+   "values": [
+    "67"
+   ],
+   "status": "exception",
+   "loop": "A1763",
+   "reason": "The place of the player's job in the game's list of text parameters (FFXIVClientStructs, MacroDecoder.cs; the effect texts ask for it as parameter 68). A layout of the client, nothing it states."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.cs",
+   "code": "private const int TextLevelParameter = 71;",
+   "values": [
+    "71"
+   ],
+   "status": "exception",
+   "loop": "A1763",
+   "reason": "The place of the synced level in the same list (parameter 72 in the texts)."
   }
  ]
 }

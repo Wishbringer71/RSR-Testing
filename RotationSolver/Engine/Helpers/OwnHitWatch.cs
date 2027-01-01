@@ -1,3 +1,4 @@
+using ECommons.ExcelServices;
 using System.Collections.Concurrent;
 using ECommons.Hooks.ActionEffectTypes;
 
@@ -13,7 +14,7 @@ namespace RotationSolver.Engine.Helpers;
 /// (Launcher) against a filler spell needs the filler's damage in points, and that depends on level, gear, level sync,
 /// party buffs and Basic Instinct. Measured, it follows all of them. Counted are spells whose effect text states exactly one
 /// potency and no condition, on their main target - the first enemy, which takes the full potency. The figure is the sum of
-/// damage over the sum of potency since the level or the area last changed; critical and direct hits and the buffs a
+/// damage over the sum of potency since the job, the level or the area last changed; critical and direct hits and the buffs a
 /// filler would fall under are in it, which is what the comparison needs.</para>
 ///
 /// <para>Immunity: an enemy kind (its base id) that a spell of the fixed-or-lethal class hit without damage, without a
@@ -26,7 +27,7 @@ namespace RotationSolver.Engine.Helpers;
 internal static class OwnHitWatch
 {
 	private static readonly object _gate = new();
-	private static (int Level, uint Territory) _measuredAt;
+	private static (Job Job, int Level, uint Territory) _measuredAt;
 	private static double _damage;
 	private static double _potency;
 	private static double _weakDamage;
@@ -38,8 +39,12 @@ internal static class OwnHitWatch
 	private static readonly ConcurrentDictionary<(ulong Target, uint Action), (bool Applied, DateTime At)> _lastLanded = new();
 	private static readonly ConcurrentDictionary<uint, bool> _undeadKinds = new();
 
+	// What a measure of the own damage holds for. Without the job, a change of job at the same level in the same area would add
+	// the new job's hits to the sums of the one before (concept 01, "Wert statt Reihenfolge").
+	private static (Job Job, int Level, uint Territory) MeasuredFor => (DataCenter.Job, DataCenter.PlayerSyncedLevel(), DataCenter.TerritoryID);
+
 	/// <summary>
-	/// The damage one point of potency has dealt on the main target, over the player's plain hits since the level or the area
+	/// The damage one point of potency has dealt on the main target, over the player's plain hits since the job, the level or the area
 	/// last changed; NaN when none has been measured there yet.
 	/// </summary>
 	public static float DamagePerPotency
@@ -48,7 +53,7 @@ internal static class OwnHitWatch
 		{
 			lock (_gate)
 			{
-				return _potency > 0d && _measuredAt == (DataCenter.PlayerSyncedLevel(), DataCenter.TerritoryID)
+				return _potency > 0d && _measuredAt == MeasuredFor
 					? (float)(_damage / _potency)
 					: float.NaN;
 			}
@@ -63,7 +68,7 @@ internal static class OwnHitWatch
 
 	/// <summary>
 	/// How much more damage per potency a hit deals on an enemy weak to it, in the Masked Carnivale: the damage per potency of
-	/// the player's plain hits on enemies weak to them over that of the rest, since the level or the area last changed; the
+	/// the player's plain hits on enemies weak to them over that of the rest, since the job, the level or the area last changed; the
 	/// figure the community states (2) until both have been measured there (A647).
 	/// </summary>
 	public static float WeaknessFactor
@@ -73,7 +78,7 @@ internal static class OwnHitWatch
 			lock (_gate)
 			{
 				return _potency > 0d && _weakPotency > 0d && _damage > 0d
-					&& _measuredAt == (DataCenter.PlayerSyncedLevel(), DataCenter.TerritoryID)
+					&& _measuredAt == MeasuredFor
 					? (float)(_weakDamage / _weakPotency / (_damage / _potency))
 					: AssumedWeaknessFactor;
 			}
@@ -127,7 +132,7 @@ internal static class OwnHitWatch
 			return;
 		}
 
-		var at = (DataCenter.PlayerSyncedLevel(), DataCenter.TerritoryID);
+		var at = MeasuredFor;
 		bool first;
 		bool firstFactor;
 		lock (_gate)
@@ -161,28 +166,28 @@ internal static class OwnHitWatch
 
 		if (first)
 		{
-			DefenseTrace.Line($"damage per potency: first measure at level {at.Item1} in area {at.Item2}: action {actionId}, {amount} damage at potency {potency:F0}");
+			DefenseTrace.Line($"damage per potency: first measure at level {at.Level} in area {at.Territory}: action {actionId}, {amount} damage at potency {potency:F0}");
 		}
 
 		if (firstFactor)
 		{
-			DefenseTrace.Line($"weakness factor: first measure at level {at.Item1} in area {at.Item2}: {WeaknessFactor:F2}"
+			DefenseTrace.Line($"weakness factor: first measure at level {at.Level} in area {at.Territory}: {WeaknessFactor:F2}"
 				+ $" (assumed {AssumedWeaknessFactor:F0} until now)");
 		}
 	}
 
 	// A1026 (concept 21): own hits whose text states no potency - the Beastmaster's combos - per
-	// action since the level or the area last changed, read in potency through DamagePerPotency.
+	// action since the job, the level or the area last changed, read in potency through DamagePerPotency.
 	private static readonly Dictionary<uint, (double Damage, int Count)> _unstated = [];
-	private static (int Level, uint Territory) _unstatedAt;
+	private static (Job Job, int Level, uint Territory) _unstatedAt;
 
 	/// <summary>
 	/// Adds the damage of an own hit whose effect text states no potency to a sum and count per action; starts over
-	/// when the synced level or the area has changed.
+	/// when the job, the synced level or the area has changed.
 	/// </summary>
 	private static void NoteUnstated(uint actionId, uint amount)
 	{
-		var at = (DataCenter.PlayerSyncedLevel(), DataCenter.TerritoryID);
+		var at = MeasuredFor;
 		lock (_gate)
 		{
 			if (_unstatedAt != at)
@@ -197,7 +202,7 @@ internal static class OwnHitWatch
 
 	/// <summary>
 	/// The mean damage of the player's hits with any of <paramref name="actionIds"/> - actions whose text states no
-	/// potency - in potency, through <see cref="DamagePerPotency"/>; NaN before both are measured at this level and area.
+	/// potency - in potency, through <see cref="DamagePerPotency"/>; NaN before both are measured for this job at this level and area.
 	/// </summary>
 	internal static float MeasuredPotency(ReadOnlySpan<uint> actionIds)
 	{
@@ -211,7 +216,7 @@ internal static class OwnHitWatch
 		var count = 0;
 		lock (_gate)
 		{
-			if (_unstatedAt != (DataCenter.PlayerSyncedLevel(), DataCenter.TerritoryID))
+			if (_unstatedAt != MeasuredFor)
 			{
 				return float.NaN;
 			}

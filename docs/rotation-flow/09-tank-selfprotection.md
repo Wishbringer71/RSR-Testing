@@ -826,8 +826,8 @@ Risiko"; die Neurechnung gibt sie zurück, wenn die Heilung vor dem Ziehen kommt
   zwischen ihnen regelt die Triage.
 - *BossModReborn ohne Modul:* unverändert; die Regel liest keine Vorhersage.
 - *Stufensynchron:* Abwehr zählt nur, wenn erlernt; unterhalb der Stufe eines Merkmals gilt die Dauer aus dem
-  Tooltip (A316), sonst ist die Aktion kein Kandidat. Ob Dalamuds Auswertung der synchronisierten Stufe folgt, ist
-  nicht belegt; folgt sie nicht, zeigt sie den Wert des Merkmals, und der wird verworfen. Dass gemessene Anteile auf
+  Tooltip (A316), sonst ist die Aktion kein Kandidat. Der Tooltip folgt der synchronisierten Stufe (Konzept 03, „Die
+  AoE-Zahl folgt den Wirktexten der Stufe“). Dass gemessene Anteile auf
   der Stufe ihres Inhalts vergleichbar bleiben, ist ein Schluss, nicht gemessen.
 - *Mehrere Wirken auf dich:* geplant wird für das früheste gemessene; zurückgehalten wird dann nichts, außer eine Unverwundbarkeit deckt jedes Wirken (Z1). Liegen zwei in
   einem GCD, deckt ein Minderungsplan nur das erste.

@@ -29,8 +29,8 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Engine.Attributes](Engine.Attributes.md) | Attribute an Rotationen, Einstellungen und Aktionen, die Fenster und Auswahl lesen. | 42 | 0 | 17 | 20 | 0 | 5 |
 | [Engine.Data](Engine.Data.md) | Datentypen und Aufzählungen, die Zielwahl, Automatik und Fenster teilen. | 129 | 3 | 77 | 42 | 0 | 7 |
 | [Engine.Data.Resources](Engine.Data.Resources.md) | Eingebaute Listen: Aktionen, Zustände, Gebiete, Reihenfolge der Jobs. | 4 | 0 | 0 | 4 | 0 | 0 |
-| [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1294 | 34 | 653 | 516 | 0 | 91 |
-| [Engine.Helpers.ActionTooltip](Engine.Helpers.ActionTooltip.md) | Typ aus Engine.Helpers | 78 | 3 | 62 | 12 | 0 | 1 |
+| [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1295 | 34 | 649 | 521 | 0 | 91 |
+| [Engine.Helpers.ActionTooltip](Engine.Helpers.ActionTooltip.md) | Typ aus Engine.Helpers | 79 | 2 | 60 | 16 | 0 | 1 |
 | [Engine.Helpers.CrucibleBoard](Engine.Helpers.CrucibleBoard.md) | Typ aus Engine.Helpers | 187 | 8 | 141 | 34 | 0 | 4 |
 | [Engine.Helpers.CrucibleRoute](Engine.Helpers.CrucibleRoute.md) | Typ aus Engine.Helpers | 42 | 1 | 31 | 8 | 0 | 2 |
 | [Engine.Helpers.GazeWatch](Engine.Helpers.GazeWatch.md) | Typ aus Engine.Helpers | 75 | 2 | 24 | 47 | 0 | 2 |
@@ -68,8 +68,8 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Rotations.Healer.WhiteMage.BeirutaWHM](Rotations.Healer.WhiteMage.BeirutaWHM.md) | Typ aus Rotations.Healer.WhiteMage | 111 | 0 | 0 | 43 | 7 | 61 |
 | [Rotations.Healer.WhiteMage.WhiteMageRotation](Rotations.Healer.WhiteMage.WhiteMageRotation.md) | Typ aus Rotations.Healer.WhiteMage | 66 | 0 | 11 | 9 | 0 | 46 |
 | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md) | Basisklasse des Jobs Beastmaster mit seinen Aktionen und die Rotationen für ihn. | 82 | 6 | 40 | 24 | 0 | 12 |
-| [Rotations.Limited.Beastmaster.BeastmasterRotation](Rotations.Limited.Beastmaster.BeastmasterRotation.md) | Typ aus Rotations.Limited.Beastmaster | 476 | 7 | 222 | 121 | 0 | 126 |
-| [Rotations.Limited.Beastmaster.BST_Reborn](Rotations.Limited.Beastmaster.BST_Reborn.md) | Typ aus Rotations.Limited.Beastmaster | 138 | 6 | 64 | 51 | 9 | 8 |
+| [Rotations.Limited.Beastmaster.BeastmasterRotation](Rotations.Limited.Beastmaster.BeastmasterRotation.md) | Typ aus Rotations.Limited.Beastmaster | 476 | 7 | 221 | 122 | 0 | 126 |
+| [Rotations.Limited.Beastmaster.BST_Reborn](Rotations.Limited.Beastmaster.BST_Reborn.md) | Typ aus Rotations.Limited.Beastmaster | 138 | 6 | 63 | 52 | 9 | 8 |
 | [Rotations.Limited.BlueMage](Rotations.Limited.BlueMage.md) | Basisklasse des Jobs Blue Mage mit seinen Aktionen und die Rotationen für ihn. | 6 | 0 | 3 | 1 | 0 | 2 |
 | [Rotations.Limited.BlueMage.BLU_Reborn](Rotations.Limited.BlueMage.BLU_Reborn.md) | Typ aus Rotations.Limited.BlueMage | 66 | 0 | 13 | 25 | 13 | 15 |
 | [Rotations.Limited.BlueMage.BlueMageRotation](Rotations.Limited.BlueMage.BlueMageRotation.md) | Typ aus Rotations.Limited.BlueMage | 242 | 1 | 56 | 38 | 0 | 147 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 50 | 177 | 0 | 21 |
-| Zusammen | | 11373 | 194 | 3125 | 4012 | 412 | 3630 |
+| Zusammen | | 11375 | 193 | 3117 | 4023 | 412 | 3630 |

@@ -46367,6 +46367,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 *Prüfgrad:* Bau 0 Fehler, 0 Warnungen; am Verhalten ändert sich nichts.
 *Vorhersage:* `predictions/2027-01-01.json`, „pull-opened-names-admission“. An Hochwild steht „Henched True“; steht beides auf False, gibt es einen weiteren Weg.
 
+### A1763 · Wirktexte und gemessener Schaden je Potenz gelten für Job und Stufe, nicht für die Stufe allein (01.01.2027)
+*Anlass:* Schritt 3, Fragen an den Code aus der Prüfung der Konzepte 01 und 03: Liest RSR stufensynchron den Wirktext der gespielten Stufe? Davon hängen die AoE-Zahl, der Gunbreaker-Vergleich und jede Potenzrechnung ab. Konzept 09 führte es als nicht belegt.
+*Beleg:* Die Blätter stellen ihre Bedingungen auf Textparameter 72 (1.315 in der chinesischen, 1.317 in der koreanischen Fassung, Blattarchive abgerufen am 01.01.2027); FFXIVClientStructs (`MacroDecoder.cs`) nennt ihn „Player Synced Level“. Parameter 69, die eigene Stufe, steht in 21 Texten, alle der Sammler. Dalamud wertet mit den Werten des Clients aus. Also ja.
+*Befund 1:* Die Texte fragen mit Parameter 68 auch den Job. Behalten wurde je Aktion und Stufe. Rollenaktionen (Reprisal, Rampart, Second Wind, Feint, Addle) nennen ihr Merkmal nur für die Jobs der Rolle; wer auf Stufe 100 vom Krieger zum Mönch wechselt und vorher nach Feint gefragt hat, behielt „10 s“ statt 15 s bis zum Ende der Sitzung. Ob so eine Frage vor einem Wechsel fiel, ist nicht gemessen. Dasselbe gilt, falls das Textmodul dem Jobwechsel einen Augenblick nachläuft; das ist unbelegt und durch den Schlüssel gegenstandslos.
+*Befund 2, dieselbe Klasse, mit Wirkung im Kampf:* `OwnHitWatch` summiert den eigenen Schaden je Potenz und begann nur bei neuer Stufe oder neuem Gebiet neu. Nach einem Jobwechsel in Kreszentia, am selben Ort der offenen Welt oder auf derselben PvP-Karte trug es die Treffer des vorigen Jobs weiter. Leser: Limit Break, Hinrichtungen und Heilentscheidungen in PvP, die Aufnahmen des Blaumagiers, die Gegenstände des Beastmasters im Crucible. Ein zu hoher Wert löst den tödlichen Limit Break auf ein Ziel aus, das überlebt.
+*Optionen:* (0) nichts; (1) bei Jobwechsel alles leeren – verlangt ein Ereignis, das vor dem ersten Lesen fällt; (2) Job in den Schlüssel; (3) als Schlüssel die Parameter, mit denen der Client wertet. Gewählt (3) für Texte (`ActionTooltip.TextState`), (2) für Messwerte. *Stärkste Gegenthese:* Die Lesezugriffe je Bild werden teurer. Es sind zwei Zahlen aus einer Liste im Speicher statt zweier Abfragen der Figur; nicht gemessen.
+*Jetzt:* `ActionTooltip` (Texte, Zahlen), `AreaCount`, `BeastmasterRotation.RestoredByStacks`, `BST_Reborn.TPRules` und die Mittelwerte des Schwarzmagiers hängen an `TextState`; `OwnHitWatch` an Job, Stufe und Gebiet.
+*Geprüft und unverändert:* `HealsToo`, `StatesDamage`, `HandlesGuard`, `AppliesCrowdControl`, `IsBarredWhileBound` behalten je Aktion ein Ja oder Nein ohne Stufe. `HealsToo` liest den rohen Text mit allen Zweigen.
+*Prüfgrad:* statisch an Blatt und Quelltext, Bau 0 Fehler, 0 Warnungen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

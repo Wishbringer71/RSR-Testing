@@ -19,7 +19,7 @@ public sealed partial class BST_Reborn
 	// The hearts clockwise, as the plan counts them.
 	private static readonly StatusID[] Hearts = [StatusID.VolantHeart, StatusID.RampantHeart, StatusID.DurantHeart, StatusID.EldritchHeart];
 
-	private (int Level, BeastmasterPet Pet) _tpRulesFor = (-1, BeastmasterPet.None);
+	private ((int Job, int Level) Text, BeastmasterPet Pet) _tpRulesFor = ((0, -1), BeastmasterPet.None);
 	private BeastmasterTPPlan.Rules _tpRules;
 	private BeastmasterTPPlan.Step _tpBlocked;
 	private long _tpBlockedAt;
@@ -173,7 +173,7 @@ public sealed partial class BST_Reborn
 	// What the plan needs of the sheets and effect texts, read once per level and familiar.
 	private BeastmasterTPPlan.Rules TPRules()
 	{
-		var read = (DataCenter.PlayerSyncedLevel(), CurrentPet);
+		var read = (ActionTooltip.TextState(), CurrentPet);
 		if (read != _tpRulesFor)
 		{
 			var axe = (uint)ActionID.AvalancheAxePvE;
@@ -181,7 +181,7 @@ public sealed partial class BST_Reborn
 			var profile = FamiliarOf(CurrentPet);
 
 			// Kept only once everything was readable; the familiar's row can come a moment after the familiar.
-			_tpRulesFor = axeLeast > 0f && (profile != null || CurrentPet == BeastmasterPet.None) ? read : (-1, BeastmasterPet.None);
+			_tpRulesFor = axeLeast > 0f && (profile != null || CurrentPet == BeastmasterPet.None) ? read : ((0, -1), BeastmasterPet.None);
 			var trickLeast = profile is { TrickPotency: > 0f } ? profile.TrickPotency : axeLeast;
 			var trickAffinity = Array.IndexOf(Hearts, profile?.TrickHeart ?? 0);
 			_tpRules = new BeastmasterTPPlan.Rules

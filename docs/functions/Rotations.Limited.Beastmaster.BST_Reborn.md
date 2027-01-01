@@ -134,7 +134,7 @@ Holds the Reborn rotation for the Beastmaster in PvE: its settings, the attack a
 | StretchDetail(DateTime) | A975: what the stretch measured, for a stretch longer than a GCD; A980: whether it began at the pull, for any. | 1× bestätigt |
 | TakeStep(BeastmasterTPPlan.Step, out IAction?) | Turns a step of the TP plan into its action: an axe in compass order, else the first of the four that can go; a finisher whose required status is up, else any; Trick, but not right after Parting Blow; Rally or Rallying Cheer. | beschrieben |
 | TemperedReleaseNow(out IAction?) | Uses Tempered Release through whichever of its two action ids the game currently offers. The second id is asked first, but only while Tempered Release is enabled in the settings, so that one switch governs both. | beschrieben |
-| TPRules() | What the plan needs of the sheets and effect texts, read once per level and familiar. | 1× bestätigt |
+| TPRules() | What the plan needs of the sheets and effect texts, read once per level and familiar. | beschrieben |
 | TPState(in BeastmasterTPPlan.Rules) | Builds the start state of the TP plan from the live game: own and familiar TP, instincts, combo count, the running heart or finisher glow with its time left, and in how many weave slots Rally, Rallying Cheer, Avalanche Axe and Trick are … | beschrieben |
 | TraceHorn(string) | One line per decision: the choice is asked every frame until the familiar is out. | 1× bestätigt |
 | TraceLongestStand(DateTime) | A1257: beside the line of a stretch longer than a GCD, how long the player stood in one piece with a horn ready. | **verlässlich** |

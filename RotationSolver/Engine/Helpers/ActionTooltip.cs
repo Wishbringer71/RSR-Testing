@@ -19,8 +19,8 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static partial class ActionTooltip
 {
-	private static readonly Dictionary<(uint ActionId, int Level), string> _texts = [];
-	private static readonly Dictionary<(Regex Pattern, uint ActionId, int Level, bool Highest), float> _statedFigures = [];
+	private static readonly Dictionary<(uint ActionId, (int Job, int Level) State), string> _texts = [];
+	private static readonly Dictionary<(Regex Pattern, uint ActionId, (int Job, int Level) State, bool Highest), float> _statedFigures = [];
 	private static readonly object _gate = new();
 
 	private static readonly Regex StatedComboPotency = new(@"Combo Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
@@ -80,16 +80,39 @@ internal static partial class ActionTooltip
 	// The Beastmaster's Gauge, the one text of the sheet that begins so (concept 03, A1523).
 	private static readonly Regex Investigates = new(@"^Investigates\b", RegexOptions.Compiled);
 
+	// Where the game's text module keeps the two parameters the effect texts ask for (FFXIVClientStructs, MacroDecoder.cs;
+	// the texts count them from one): the player's job and the synced level.
+	private const int TextJobParameter = 67;
+	private const int TextLevelParameter = 71;
+
+	/// <summary>
+	/// The job and the synced level the game evaluates an effect text with at this moment - what a kept text or a figure read
+	/// from one holds for. Read from the game's text module itself: role actions state their trait only for a job of the role,
+	/// so the level alone would keep the text of the job played before, and the character's job may change before the text
+	/// module follows. The player's own job and synced level where the module is not there (concept 03, "Die AoE-Zahl folgt den
+	/// Wirktexten der Stufe").
+	/// </summary>
+	internal static unsafe (int Job, int Level) TextState()
+	{
+		var module = FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureTextModule.Instance();
+		if (module == null || module->GlobalParameters.LongCount <= TextLevelParameter)
+		{
+			return ((int)DataCenter.Job, DataCenter.PlayerSyncedLevel());
+		}
+
+		return (module->GlobalParameters[TextJobParameter].IntValue, module->GlobalParameters[TextLevelParameter].IntValue);
+	}
+
 	/// <summary>
 	/// The evaluated effect text of <paramref name="actionId"/>, empty when the sheet has no row for it or the
 	/// evaluation fails.
 	/// </summary>
 	public static string Text(uint actionId)
 	{
-		var level = DataCenter.PlayerSyncedLevel();
+		var state = TextState();
 		lock (_gate)
 		{
-			if (_texts.TryGetValue((actionId, level), out var known))
+			if (_texts.TryGetValue((actionId, state), out var known))
 			{
 				return known;
 			}
@@ -110,7 +133,7 @@ internal static partial class ActionTooltip
 				return string.Empty;
 			}
 
-			_texts[(actionId, level)] = text;
+			_texts[(actionId, state)] = text;
 			return text;
 		}
 	}
@@ -548,12 +571,12 @@ internal static partial class ActionTooltip
 		return TryStatedKept(actionId, StatedRaisedPotencyLowHealth, out potency);
 	}
 
-	// A figure read once per action and level, for a check asked every frame (Revenge Blast's and Wild Rage's ActionCheck):
+	// A figure read once per action, job and level, for a check asked every frame (Revenge Blast's and Wild Rage's ActionCheck):
 	// the text does not change at a level, and a Match per frame allocates. NaN marks "the text states none". Only a read
 	// from a text that exists is kept, so an empty text before the sheets load is asked again.
 	private static bool TryStatedKept(uint actionId, Regex pattern, out float value)
 	{
-		var key = (pattern, actionId, DataCenter.PlayerSyncedLevel(), false);
+		var key = (pattern, actionId, TextState(), false);
 		lock (_gate)
 		{
 			if (_statedFigures.TryGetValue(key, out var known))
@@ -620,7 +643,7 @@ internal static partial class ActionTooltip
 	// The highest figure a pattern matches in the text, kept like TryStatedKept.
 	private static bool TryStatedHighestKept(uint actionId, Regex pattern, out float value)
 	{
-		var key = (pattern, actionId, DataCenter.PlayerSyncedLevel(), true);
+		var key = (pattern, actionId, TextState(), true);
 		lock (_gate)
 		{
 			if (_statedFigures.TryGetValue(key, out var known))

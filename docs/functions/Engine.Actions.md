@@ -88,7 +88,7 @@ How many enemies an area attack needs before it brings more than the single targ
 | Situation(Exchange, ref float, ref float, ref float) | Changes the potencies by a status of the player, as the tooltips state it: Barrage replaces the area's potency and triples the single target one, Acceleration adds to Impact, a running Doton adds Hollow Nozuchi to the Ninja's area combo. | beschrieben |
 | Tell(IBaseAction, int, float, float, float) | Writes the required number of enemies and its potencies to the trace, once per action until the level or the number changes. | beschrieben |
 | TryAverage(ActionID\[\]\[\], out float, out float, out float) | What one GCD of a combo brings on the first and on every further enemy, over the steps the level has. | 1× bestätigt |
-| TryFigures(uint, Exchange, out Figures) | Gets the potency per GCD of an area attack and of the single target one it replaces at the synced level, cached per action and level. False when either side has no learned step or a tooltip states no potency. | beschrieben |
+| TryFigures(uint, Exchange, out Figures) | Gets the potency per GCD of an area attack and of the single target one it replaces at the synced level, cached per action, level and the job and level its texts are evaluated with. | beschrieben |
 
 ## AreaCount.Exchange
 

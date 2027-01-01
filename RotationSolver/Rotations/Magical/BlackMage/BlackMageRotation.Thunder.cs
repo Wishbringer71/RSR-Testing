@@ -18,8 +18,8 @@ public partial class BlackMageRotation
 	private const float SameElement = 1.8f;
 	private const float OtherElement = 0.7f;
 
-	private static (int Level, float Potency) _lineMean;
-	private static (int Level, float First, float Further) _areaLineMean;
+	private static ((int Job, int Level) Text, float Potency) _lineMean;
+	private static ((int Job, int Level) Text, float First, float Further) _areaLineMean;
 
 	/// <summary>
 	/// The enemies the next area spell hits and whether the rotation plays its area line on them, or the single-target line;
@@ -45,11 +45,11 @@ public partial class BlackMageRotation
 	/// </summary>
 	private static (float First, float Further) AreaLineMean()
 	{
-		var level = Player?.Level ?? 0;
-		if (_areaLineMean.Level != level)
+		var text = ActionTooltip.TextState();
+		if (_areaLineMean.Text != text)
 		{
-			var (first, further) = Read(level);
-			_areaLineMean = (level, first, further);
+			var (first, further) = Read(text.Level);
+			_areaLineMean = (text, first, further);
 		}
 
 		return (_areaLineMean.First, _areaLineMean.Further);
@@ -93,10 +93,10 @@ public partial class BlackMageRotation
 	/// </summary>
 	private static float SpellLineMean()
 	{
-		var level = Player?.Level ?? 0;
-		if (_lineMean.Level != level)
+		var text = ActionTooltip.TextState();
+		if (_lineMean.Text != text)
 		{
-			_lineMean = (level, Read(level));
+			_lineMean = (text, Read(text.Level));
 		}
 
 		return _lineMean.Potency;

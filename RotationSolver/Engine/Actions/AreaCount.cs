@@ -92,7 +92,7 @@ internal static class AreaCount
 	];
 
 	private static readonly Dictionary<uint, Exchange> ByArea = Index();
-	private static readonly ConcurrentDictionary<(uint Action, int Level), Figures> Known = [];
+	private static readonly ConcurrentDictionary<(uint Action, int Level, (int Job, int Level) Text), Figures> Known = [];
 	private static readonly ConcurrentDictionary<uint, (int Level, int Count)> Told = [];
 
 	/// <summary>Whether the number of <paramref name="action"/> follows from the potencies until the player sets one.</summary>
@@ -154,11 +154,11 @@ internal static class AreaCount
 
 	/// <summary>
 	/// Gets the potency per GCD of an area attack and of the single target one it replaces at the synced level, cached
-	/// per action and level. False when either side has no learned step or a tooltip states no potency.
+	/// per action, level and the job and level its texts are evaluated with. False when either side has no learned step or a tooltip states no potency.
 	/// </summary>
 	private static bool TryFigures(uint id, Exchange exchange, out Figures figures)
 	{
-		var key = (id, DataCenter.PlayerSyncedLevel());
+		var key = (id, DataCenter.PlayerSyncedLevel(), ActionTooltip.TextState());
 		if (Known.TryGetValue(key, out figures))
 		{
 			return true;

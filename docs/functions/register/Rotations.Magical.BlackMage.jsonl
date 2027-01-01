@@ -71,7 +71,7 @@
 {"k":"BLM_Reborn.TryUseThunder(out IAction?, bool, bool)","c":"6aa57f38bf41","x":"Picks the Thunder spell for one target or a pack and decides whether it goes; needs Thunderhead and never follows another Thunder. Normally the action's status check or refresh setting sets the time; as movement filler the old one must end within 6 s, as area filler within 9 s. Refused on a target with at most 9 s to live, unless planned tick timing with a known filler potency judges it.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
 {"k":"BLM_Reborn.UpdateInfo()","c":"b5d812c0b9fd","x":"Every frame: counts the enemies one Flare would hit at best and passes that count, and whether the area line is played on them, to the base class for the worth of an area Thunder; then notes since when you stand still outside your Ley Lines, for Retrace.","w":"session-1744","s":"2027-01-01T03:54Z","v":[]}
 {"k":"BlackMageRotation","c":"b823e9be6f8d","x":"Base of the Black Mage rotations: exposes the job gauge, own statuses and the count of instant casts at hand, and sets the use conditions of the Black Mage actions.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
-{"k":"BlackMageRotation.AreaLineMean()","c":"7928367230cc","t":"8caa34c47723","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
+{"k":"BlackMageRotation.AreaLineMean()","c":"ce7ad22a34d5","t":"8caa34c47723","w":"session-1763","s":"2027-01-01T06:10Z","v":[]}
 {"k":"BlackMageRotation.AreaThunderFiller()","c":"fb3b90063cb0","t":"d1ef4077ae20","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
 {"k":"BlackMageRotation.AstralDefecit","c":"a8df699f205d","t":"099edbdd259d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlackMageRotation.AstralFireStacks","c":"db9fca2a4ee0","s":"2026-12-31T18:00Z"}
@@ -156,7 +156,7 @@
 {"k":"BlackMageRotation.ParadoxPvEReady","c":"d3f073c3b46a","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.PolyglotStacks","c":"9e8411cf6b6c","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.SoulStackCount","c":"234a58201d9b","t":"c5f8f9611624","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BlackMageRotation.SpellLineMean()","c":"9804bb64f6ac","t":"fe0df3bd7989","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
+{"k":"BlackMageRotation.SpellLineMean()","c":"e5a1d13b740b","t":"fe0df3bd7989","w":"session-1763","s":"2027-01-01T06:10Z","v":[]}
 {"k":"BlackMageRotation.ThisManyInstantCasts","c":"46b16e3a1b1c","t":"12bab53fd6ec","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlackMageRotation.UmbralHearts","c":"79af46b36d6e","s":"2026-12-31T18:00Z"}
 {"k":"BlackMageRotation.UmbralIceStacks","c":"625432be59a5","s":"2026-12-31T18:00Z"}

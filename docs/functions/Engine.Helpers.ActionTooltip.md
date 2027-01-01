@@ -49,8 +49,9 @@ An action's effect text as its tooltip shows it at the player's synced level: th
 | StatesDamage(uint) | Whether the text of actionId states damage - a potency, or that it deals or delivers something. | 1× bestätigt |
 | StatusDiminishes(uint) | Whether the text of actionId says its status wears off with repeated use until targets become immune for a while (Peripheral Synthesis' Lightheaded): a resisted status then says nothing about the enemy's kind. | 1× bestätigt |
 | StrikesEnemiesWithoutTarget(uint) | Tells whether the effect text of actionId strikes or afflicts enemies without one as its target, by PvP wordings; ask it only of PvP actions, since 'to all enemies in a straight line' also stands in PvE texts. | beschrieben |
-| Text(uint) | The evaluated effect text of actionId, empty when the sheet has no row for it or the evaluation fails. | 1× bestätigt |
+| Text(uint) | The evaluated effect text of actionId, empty when the sheet has no row for it or the evaluation fails. | beschrieben |
 | TextMatches(uint, Regex) | Tests the action's English tooltip text against the pattern; false when the sheet or the row is missing or reading it throws. | beschrieben |
+| TextState() | The job and the synced level the game evaluates an effect text with at this moment - what a kept text or a figure read from one holds for. | beschrieben |
 | TryBarragePotency(uint, out float) | The potency actionId has under Barrage, as its tooltip states it; false where it names none. | 1× bestätigt |
 | TryChainRise(uint, out float) | What each use raises the next one of the same action by, in percent (Surpanakha). | 1× bestätigt |
 | TryControlledPotency(uint, out float) | The potency the text raises the action to on enemies under a control effect (both Knight's Tours). | 1× bestätigt |
@@ -80,9 +81,9 @@ An action's effect text as its tooltip shows it at the player's synced level: th
 | TryStatedHealerCurePotency(uint, out float) | The healing a Blue Mage spell gives under Aetheric Mimicry: Healer, as its tooltip states it (Pom Cure 500, else 100); false when the text names none. | 1× bestätigt |
 | TryStatedHealthBelow(uint, out float) | Reads the first 'HP is below N%' in the tooltip of actionId as a ratio: the share below which it defeats a target ('incapacitating foes whose HP is below 50%'), or the share of the player's own HP where the text names that (Revenge Blast). | beschrieben |
 | TryStatedHealthCost(uint, out float) | The share of the player's maximum HP the tooltip of actionId says it consumes ("Consumes 50% of your maximum HP when executed", Wild Rage), as a ratio; false when it states none (concept 01, A941). | 1× bestätigt |
-| TryStatedHighestKept(uint, Regex, out float) | The highest figure a pattern matches in the text, kept like TryStatedKept. | 1× bestätigt |
+| TryStatedHighestKept(uint, Regex, out float) | The highest figure a pattern matches in the text, kept like TryStatedKept. | beschrieben |
 | TryStatedHighestPotency(uint, out float) | The potency actionId reaches at a full gauge ("Potency increases up to 1,000 as TP nears maximum", the Beastmaster's axes and Tricks); false when the text states none (A1533). | 1× bestätigt |
-| TryStatedKept(uint, Regex, out float) | A figure read once per action and level, for a check asked every frame (Revenge Blast's and Wild Rage's ActionCheck): the text does not change at a level, and a Match per frame allocates. | **verlässlich** |
+| TryStatedKept(uint, Regex, out float) | A figure read once per action, job and level, for a check asked every frame (Revenge Blast's and Wild Rage's ActionCheck): the text does not change at a level, and a Match per frame allocates. | beschrieben |
 | TryStatedManaGain(uint, out float) | The mana the text of actionId adds to a gauge of the red mage. | 1× bestätigt |
 | TryStatedPeakHealth(uint, out float) | The share of its HP at which actionId reaches its highest potency on a target ("reaching its maximum value when the target has 50% HP or less"), as a ratio; false when it states none (concept 25, "PvP: Jobs", A1501). | 1× bestätigt |
 | TryStatedPotency(uint, out float) | The potency the tooltip of actionId first states, without a trace line when it states none: for a reader that expects actions without potency, as a familiar's Tempered Release that only protects (B5, A522). | 1× bestätigt |

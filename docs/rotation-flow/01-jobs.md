@@ -2697,7 +2697,9 @@ ohne Regel fehlt in jedem längeren Kampf sein Schaden über Zeit.
 - *Schaden je Potenz:* RSR misst ihn an den eigenen Treffern, im Effekt-Handler, der jeden Treffer sieht.
   - Es zählen Zauber, deren Wirktext genau eine Potenz ohne Bedingung nennt: kein „increased", kein Schaden über Zeit,
     keine Mehrfachtreffer. Gemessen am Hauptziel, der Betrag geteilt durch die Potenz.
-  - Mittel über die Treffer derselben Stufe im selben Gebiet, neu bei einem Wechsel. Kritische, Direkttreffer und die
+  - Mittel über die Treffer desselben Jobs auf derselben Stufe im selben Gebiet, neu bei einem Wechsel (A1763). Ohne den Job
+    trüge ein Jobwechsel auf gleicher Stufe im selben Gebiet – Kreszentia, eine PvP-Karte zweimal hintereinander – die Treffer des
+    vorigen Jobs weiter, und weil summiert und nicht gealtert wird, bis zum nächsten Gebiets- oder Stufenwechsel. Kritische, Direkttreffer und die
     Buffs, unter denen auch der Füllzauber fiele, sind darin; genau das braucht der Vergleich.
   - So steuert es sich nach Stufe, Ausrüstung, Stufensynchronisation und Kampfinstinkt nach.
 - *Füllschaden:* Schaden je Potenz mal die Potenz der Schallwelle aus dem Wirktext, je GCD; ohne Schallwelle im Set die
