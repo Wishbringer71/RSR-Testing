@@ -111,6 +111,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [DataCenter.LargestPartyHitEndangers(out string)](Engine.State.DataCenter.md#datacenter)
 - [DataCenter.NoTankBeside](Engine.State.DataCenter.md#datacenter)
 - [DNC\_Reborn.EmergencyAbility(IAction, out IAction?)](Rotations.Ranged.Dancer.md#dnc_reborn)
+- [DNC\_Reborn.LastDanceNeedNotWait](Rotations.Ranged.Dancer.md#dnc_reborn)
 - [DRG\_Reborn.AttackAbility(IAction, out IAction?)](Rotations.Melee.Dragoon.md#drg_reborn)
 - [FamiliarAreas](Engine.Helpers.md#familiarareas)
 - [FamiliarDot](Engine.Helpers.md#familiardot)

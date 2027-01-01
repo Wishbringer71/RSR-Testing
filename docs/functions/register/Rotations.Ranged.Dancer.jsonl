@@ -101,7 +101,7 @@
 {"k":"DNC_DefaultPvP.HealAreaAbility(IAction, out IAction?)","c":"e1e6652117d1","s":"2026-12-31T20:24Z"}
 {"k":"DNC_Reborn","c":"234e085a16d2","s":"2026-12-31T18:00Z"}
 {"k":"DNC_Reborn.AttackAbility(IAction, out IAction?)","c":"db83d979956f","t":"4d4f08b6f5fe","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"DNC_Reborn.AttackGCD(out IAction?, bool)","c":"4662876be6a5","t":"4eb7ec389870","x":"Picks the next attack GCD, burst dances and finishers before the basic combo, and returns whether one was found. Returns false while dancing. Also updates the field shouldUseLastDance, which decides whether Last Dance is spent or kept for the burst.","why":"The text hides that it writes shouldUseLastDance (DNC_Reborn.cs:322-338) and does nothing while dancing (DNC_Reborn.cs:307).","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"DNC_Reborn.AttackGCD(out IAction?, bool)","c":"f1edeee95254","t":"4eb7ec389870","x":"Picks the next attack GCD, burst dances and finishers before the basic combo, and returns whether one was found. Returns false while dancing. Also updates the field shouldUseLastDance, which decides whether Last Dance is spent or kept for the burst.","why":"The text hides that it writes shouldUseLastDance (DNC_Reborn.cs:322-338) and does nothing while dancing (DNC_Reborn.cs:307).","w":"session-1832","s":"2027-01-01T10:59Z","v":[]}
 {"k":"DNC_Reborn.BurstMedicineWindow","c":"22ea1c381181","t":"be2b1fb1e354","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DNC_Reborn.CountDownAction(float)","c":"73c0ed1fef0f","t":"790e63356339","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DNC_Reborn.DanceFitsThePause","c":"911fdccfb101","t":"91d7044484c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
@@ -116,6 +116,7 @@
 {"k":"DNC_Reborn.HealAreaAbility(IAction, out IAction?)","c":"93a516cad268","s":"2026-12-31T20:24Z"}
 {"k":"DNC_Reborn.HealSingleAbility(IAction, out IAction?)","c":"37db72542013","s":"2026-12-31T20:24Z"}
 {"k":"DNC_Reborn.InBurstStatus","c":"08cf2ff265eb","s":"2026-12-31T18:00Z"}
+{"k":"DNC_Reborn.LastDanceNeedNotWait","c":"6d04c6a84c5c","t":"eb0601ac5f93","w":"session-1832","s":"2027-01-01T10:59Z","v":[]}
 {"k":"DNC_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"3981047bd8e2","s":"2026-12-31T20:24Z"}
 {"k":"DNC_Reborn.ReturnKnownWithinDance","c":"368e147257a9","s":"2026-12-31T18:00Z"}
 {"k":"DNC_Reborn.UseClosedPosition(out IAction)","c":"c32ea16f797f","t":"742cee642d3f","x":"Returns whether Closed Position is to be pressed: it can be used and the player has no partner yet. The target is the member named in the partner option while he can be the partner, in combat too; otherwise the one the priority list chose.","why":"the comment does not say who is chosen","w":"w1700","s":"2026-12-31T19:26Z","v":[]}

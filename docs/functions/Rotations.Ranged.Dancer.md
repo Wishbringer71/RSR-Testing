@@ -73,6 +73,7 @@ Rotation "Reborn", a DancerRotation. (abgeleitet)
 | HealAreaAbility(IAction, out IAction?) | As CustomRotation.HealAreaAbility: The ability that heals an area. Asks in this order, each under conditions of its own: CuringWaltzPvE, ImprovisationPvE, base.HealAreaAbility(). | Auszug |
 | HealSingleAbility(IAction, out IAction?) | As CustomRotation.HealSingleAbility: The ability that heals a single character. Asks in this order, each under conditions of its own: SecondWindPvE, base.HealSingleAbility(). | Auszug |
 | InBurstStatus | = StatusHelper.PlayerHasStatus(true, StatusID.Devilment) | abgeleitet |
+| LastDanceNeedNotWait | Whether Last Dance gains nothing by waiting for Technical Step: RSR does not press the dance (burst off, switched off, not learned), it waits for the end of a pause, it stands ready and did not go - for another dancer's finish or because … | beschrieben |
 | MoveForwardAbility(IAction, out IAction?) | As CustomRotation.MoveForwardAbility: The ability that makes the character move forward. Asks in this order, each under conditions of its own: EnAvantPvE, base.MoveForwardAbility(). | Auszug |
 | ReturnKnownWithinDance | = PauseEndIn is { } end && end \<= DanceSeconds | abgeleitet |
 | UseClosedPosition(out IAction) | Returns whether Closed Position is to be pressed: it can be used and the player has no partner yet. The target is the member named in the partner option while he can be the partner, in combat too; otherwise the one the priority list chose. | beschrieben |

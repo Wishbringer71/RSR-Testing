@@ -47017,6 +47017,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Preis:* Wirkzeit im Stand je Tenka Goken.
 - *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt keine Sen; im ACT-Mitschnitt eines Samurai dieser Stufen steht Tenka Goken am einzelnen Boss und danach wieder Higanbana.
 
+### A1832 · Last Dance wartet nur auf einen Tanz, der kommt (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund D3.
+- *Defekt:* Ab 103 s der Abklingzeit von Technical Step hielt ein Merker Last Dance zurück; zurückgesetzt wurde er erst mit dem nächsten Technical Step. Mit ausgeschaltetem Burst oder abgewähltem Technical Step kam der nicht.
+- *Wirkung im Kampf:* Ab diesem Zeitpunkt lief jedes Last Dance nach 30 s aus: 540 Potenz je Standard Finish, bis der Burst wieder anging. Dasselbe, wenn Technical Step bereitstand, aber auf bald fallende Gegner nicht ging.
+- *Behoben:* `LastDanceNeedNotWait` fasst die Fälle zusammen, in denen das Warten nichts bringt; die zwei bestehenden (Pause, fremdes Finale) gehen darin auf.
+- *Optionen:* (0) nichts; (1) Last Dance erst kurz vor dem Auslaufen freigeben – bei ausgeschaltetem Burst 25 s Aufschub ohne Gewinn; (2) die Frage nach dem Tanz selbst. Gewählt (2).
+- *Falsifikation:* (1) kein Defekt – der Merker steht zu Beginn auf „geht“: nur bis zum ersten Technical Step; (2) Option falsch – Technical Step bereit und im nächsten GCD gedrückt: Die Rotation fragt ihn vor jedem Angriff, Last Dance kommt nur dran, wenn er nicht geht; (3) nichts ändert sich – unter Stufe 92.
+- *Preis:* Wird der Burst kurz nach 103 s wieder eingeschaltet, ist das Last Dance davor schon gefallen.
+- *Prüfgrad:* Code, Wirktext, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur schreibt Last Dance nicht; im ACT-Mitschnitt läuft Status „Last Dance Ready“ bei ausgeschaltetem Burst nicht mehr aus.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

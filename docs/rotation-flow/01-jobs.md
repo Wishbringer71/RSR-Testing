@@ -1603,6 +1603,15 @@ Hook-Profil  CountDown · GeneralGCD · Emergency · Attack · DefenseArea · De
 
 ---
 
+**Wann Last Dance auf den Burst wartet** (A1832). Standard Finish und Finishing Move geben Last Dance, 540 Potenz, 30 s haltbar. Ab 103 s
+der Abklingzeit von Technical Step hält die Rotation es zurück, damit es unter Technical Finish und Devilment fällt. Das gilt nur, solange der
+Tanz auch kommt (`LastDanceNeedNotWait`):
+- Ist der Burst aus oder Technical Step abgewählt, geht Last Dance sofort. Sonst wartete es auf einen Tanz, den RSR nie drückt; es liefe aus, und
+  das nächste Standard Finish gäbe ein neues, das ebenso verfiele: 540 Potenz je 30 s.
+- Steht Technical Step bereit und geht nicht, etwa weil das Rudel zu bald fällt, geht Last Dance ebenfalls: Dieses Warten hätte kein bekanntes Ende.
+- Fällt der letzte Boss, bevor Technical Step zurück ist, geht es sofort.
+- Wartet der Tanz auf das Ende einer Pause oder auf den Buff eines anderen Tänzers, geht es (Konzept 03, *Der Tanz* und *Technical Step*).
+
 **Tanzpartner neu wählen** (A186). Stirbt der Partner, endet die Partnerschaft; trägt er nach einer Wiederbelebung die
 Schwäche, wählt der Tänzer ein anderes Mitglied; endet sie, wählt er erneut. Seine Vorgabe (27.09.2026):
 „tanzpartner wärend todes aufheben und während des rezzdebuffs neu bewerten, wer am meisten schaden verurschachen würde. wenn rezzdebuff dann nach ablauf weg ist, erneut neu bewerten."
