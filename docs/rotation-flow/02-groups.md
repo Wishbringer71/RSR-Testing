@@ -549,10 +549,36 @@ abnehmen soll (`TakesEnemyFromCoTank`), bleibt Herausforderung vorbehalten. Die 
 2. Sonst der Fernangriff, in jedem Abstand. Der allgemeine Mindestabstand von 3 y (`MeleeRangedAttack`) hält ihn als
    Lückenfüller zurück, wo ein Nahkampf-GCD dasselbe Ziel träfe; hier gilt der Nahkampf-GCD einem anderen. Mit dem
    Mindestabstand blieb ein Gegner neben Paladin, Krieger und Revolverklinge beim Mitglied, sobald die Flächen-Combo nicht
-   ging: sie allein in 5 y neben einem Ziel weiter weg, oder nach zwei Flächen.
+   ging: sie allein in 5 y neben einem Ziel weiter weg, oder nach zwei Flächen. Auch die Provozieren-Ziele kennen deshalb
+   keinen Mindestabstand (A1775; „Herausforderung neben dem Tank“).
 3. Keines von beiden, sobald der Tank die Feindseligkeit des Gegners schon anführt (100 % in der Gegnerliste des Spiels) und
    der Gegner trotzdem das Mitglied angreift: Dann folgt er einer Mechanik, und kein Treffer dreht ihn. Unter 100 % bringt
    jeder Treffer ihn dem Wechsel näher, und der Fernangriff geht weiter. Die Spur nennt einen solchen Gegner nach einem GCD.
+
+*Herausforderung neben dem Tank (A1775):* Herausforderung nimmt einen Gegner auf einem Nicht-Tank in jedem Abstand, mit
+zwei Ausnahmen (`CustomRotation.ProvokeTurnsIt`):
+- *Die Fläche holt ihn.* Trifft der nächste GCD ihn mit einer Fläche, deren Radius bis zu seiner Mitte reicht, geht
+  Herausforderung nicht: Der GCD fällt ohnehin, trägt erhöhte Feindseligkeit, und die 30 s Abklingzeit bleiben für einen
+  Gegner außer Reichweite. Das gilt für höchstens zwei Flächen je Gegner und nur mit Haltung; danach geht Herausforderung.
+  Ein Einzelziel-GCD zählt nicht als Abholung.
+- *Der Tank führt schon.* Steht er bei 100 % der Feindseligkeit und schlägt der Gegner trotzdem das Mitglied, setzt
+  Herausforderung ihn nur dorthin, wo er schon steht.
+
+Auf deinen Befehl gilt keine der beiden: Dann geht sie sofort.
+
+*Grund:* Upstream ließ einen Gegner, dessen Mitte höchstens 5 y vom Tank entfernt ist, ganz aus den Provozieren-Zielen. Ein
+kleiner Boss oder ein einzelner Gegner, der nach einer Wiederbelebung des Tanks neben ihm den Heiler schlug, bekam weder
+Herausforderung noch den Fernangriff, obwohl beide bereitlagen; nur die Kombo trug Feindseligkeit nach. Der Text der
+Einstellung nennt keinen Abstand: „Provoke an enemy that is attacking a non-tank party member“.
+*Optionen:* (0) Abstand behalten: der Heiler trägt den Gegner, bis die Kombo ihn holt oder er fällt. (a) Nur den Fernangriff
+freigeben: kostet einen GCD, wo Herausforderung nichts kostet. (b) Den Abstand ersatzlos streichen: Im Rudel ginge
+Herausforderung auf den ersten, den die Fläche im selben GCD ohnehin holt, und fehlte danach 30 s. (c) Gewählt.
+*Bilanz:* Besser wird jeder nahe Gegner, den keine Fläche holt: Er dreht sich im nächsten Webplatz. Schlechter wird nichts,
+was heute dreht; im Rudel kommt Herausforderung nach zwei erfolglosen Flächen dazu, wo sie bisher ausblieb.
+*Gegenthesen:* (1) „Der nahe Gegner kommt von allein.“ Unter Haltung meist, aber erst, wenn die Kombo die Heilung überholt; so
+lange schlägt er den Heiler. (2) „Zwei Tanks zerren am Boss.“ Nein: Ein Gegner auf einem Tank ist kein solches Ziel, und mit
+zwei Tanks entscheidet „Provoke when there is another tank in the party“. (3) Ausgeliefert, und nichts ändert sich: im Rudel
+mit laufender Fläche.
 
 Die Prozentzahl steht je Gegner in `UIState.Hater` (FFXIVClientStructs); dass sie der Anteil an der höchsten Feindseligkeit
 ist und 100 die Spitze heißt, belegen zwei Werkzeugquellen: BossModReborn schreibt die Einträge der Liste mit „%“ aus, und
@@ -592,10 +618,11 @@ Gegners bis 30 s lang, in der Wahrscheinlichkeit, dass er angegriffen wird – d
 sie voraus: Erst die Haltung hebt die Feindschaft des Tanks über die der Heilung.
 - *Im Kampf ohne die Bedingung:* Ein zweiter Tank ohne Haltung warf bis zu zwölf GCDs auf den Gegner, während dieser den
   Heiler weiter schlug, und gab dafür seine Kombo oder seine Fläche auf.
-- *Wann das vorkommt:* Hat ein anderer Tank die Haltung oder ist „Use tank stance“ aus. Sonst nimmt RSR sie selbst an.
-- *Verworfen:* die Haltung für diesen Gegner annehmen. Mit zwei Haltungen wandert auch der Boss.
-- *Preis:* Hält kein anderer Tank den Gegner, bleibt er beim Heiler, bis Herausforderung zurück ist. Der Fernangriff ohne
-  Haltung änderte daran nach dieser Rechnung nichts [Schätzung: Die Höhe von „erhöhter Feindschaft“ nennt das Spiel nicht].
+- *Wie die Haltung kommt:* Steht ein Gegner unter den Provozieren-Zielen, nimmt RSR die Haltung im nächsten Webplatz an, vor
+  Herausforderung (`ProvokeForParty`), auch wenn ein anderer Tank seine trägt oder „Use tank stance“ aus ist; ohne sie
+  fiele der Gegner nach Herausforderung an den Heiler zurück. Der Fernangriff wartet also höchstens auf diesen Webplatz.
+- *Preis:* Zwei Tanks tragen danach die Haltung. Der Boss bleibt beim ersten, solange dessen Vorsprung hält: Beide bauen ab
+  jetzt gleich schnell auf, und der erste hat früher begonnen [Schätzung: nicht gemessen].
 
 *Zwei Tanks:* Der Fernangriff nimmt nur Gegner aus der Provozieren-Liste. Mit „Provoke when there is another tank in the
 party“ aus steht dort bei zwei Tanks kein Gegner, der einen Nicht-Tank angreift; die Option gilt also für Herausforderung

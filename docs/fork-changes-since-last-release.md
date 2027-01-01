@@ -16,6 +16,9 @@ What this release changes in the fight. For the whole distance from upstream, se
   cooldowns answer it.
 - **Provoke goes ahead of ordinary heals**, behind the heal on a member about to die. With a delay for Provoke set, RSR stops waiting once the
   enemy can strike the member it turned to.
+- **An enemy beside you that attacks a member is provoked too.** Upstream leaves it out within 5 yalms of you, so a small boss beside a tank who was
+  just raised kept hitting the healer. In a pack your area combo goes first, twice at most; after that Provoke goes, or your ranged attack
+  while it recharges.
 - **Packs.** Gunbreaker spends cartridges before Sonic Break and weighs No Mercy and Bow Shock for the pack. A tank in stance keeps the area combo
   for enemies another player would otherwise pull off him; on another tank's enemy he takes whichever combo hits harder.
 - **Arm's Length and Surecast answer a knockback two global cooldowns ahead.** A cast that would run past it waits, so the slot is free.

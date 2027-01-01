@@ -3969,6 +3969,8 @@ vorn steht – in Rudeln mit mehreren Magiern, in der offenen Welt und in Kresze
 **Provoziert wird nur für die eigene Gruppe (A1055).**
 - *Was gilt:* Ein Gegner, der einen Spieler außerhalb deiner Gruppe angreift oder dessen Begleiter, ist kein Ziel für
   Provozieren (`ObjectHelper.CanProvoke`). Für die Lage „ein Co-Tank in Gefahr“ (`TakesEnemyFromCoTank`) gilt dasselbe.
+  Der Abstand zu dir zählt nicht; wann ein naher Gegner der Fläche bleibt, steht in Konzept 02, „Ein Gegner auf einem
+  Nicht-Tank, während Herausforderung abklingt“.
   Mit „Provoke any enemy not on the Don't provoke list“ entfällt sie für den allgemeinen Fall, wie dessen Text sagt
   („Skips RSR's usual checks“). Für den Co-Tank gilt sie immer, denn dessen Text nennt den Co-Tank. Dieselbe Liste trägt
   den Fernangriff des Tanks (Konzept 02, „Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt“), der damit

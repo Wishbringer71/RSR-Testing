@@ -46505,6 +46505,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Vorhersage:* In Shinryu (Unreal) folgt auf die Zeile „figures only healing defeats: behind … non-healers help“ bei einem eigenen Rotmagier, Paladin oder Beschwörer binnen zweier GCDs eine eigene Heilung auf eine Figur. Nur am ACT-Mitschnitt sichtbar, darum nicht in `predictions/`.
 - *Prüfgrad:* gelesen, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1775 · Herausforderung und Fernangriff nehmen auch den Gegner neben dem Tank (01.01.2027)
+
+- *Anlass:* Codefrage zu Konzept 02 (Hilfsagent, am Code nachgeprüft): Der Fernangriff ist dort „in jedem Abstand“ zugesagt, die Provozieren-Ziele ließen jeden Gegner aus, dessen Mitte höchstens 5 y entfernt ist.
+- *Wirkung im Kampf:* Der Tank wird neben einem kleinen Boss wiederbelebt, der Boss schlägt den Heiler. Herausforderung und Fernangriff lagen bereit und gingen nicht hinaus; nur die Kombo trug Feindseligkeit nach. Ebenso ein einzelner Gegner neben dem Tank nach zwei Flächen.
+- *Herkunft:* Upstream 8e1cb2349 (06.01.2025), ohne Grund im Commit. C1 und 4c969b479 (19.08.2026) stellten nur die Richtung des Vergleichs wieder her; eine Entscheidung für den Abstand selbst steht nirgends. Der Text der Einstellung nennt keinen.
+- *Optionen:* (0) lassen; (a) nur den Fernangriff freigeben, kostet einen GCD, wo Herausforderung nichts kostet; (b) ersatzlos streichen, verbraucht im Rudel Herausforderung für den, den die Fläche ohnehin holt; (c) streichen, und Herausforderung überlässt den Gegner der
+  Fläche, die ihn im nächsten GCD trifft, höchstens zweimal. Gewählt (c), dazu keine Herausforderung auf einen Gegner, dessen Feindseligkeit der Tank schon anführt, und auf Befehl keine der beiden Ausnahmen.
+- *Falsifikation:* (1) kein Defekt, weil der nahe Gegner von allein kommt – erst wenn die Kombo die Heilung überholt; (2) Option falsch, weil Herausforderung im Rudel fehlt, wenn sie gebraucht wird – dafür steht die Fläche davor; (3) nichts ändert sich – im Rudel mit laufender Fläche.
+- *Konzept 02 berichtigt:* A1390 nannte „die Haltung annehmen“ verworfen. `ProvokeForParty` nimmt sie aber seit jeher im Webplatz vor Herausforderung an, und das ist richtig, weil der Gegner sonst zurückfällt.
+- *Prüfgrad:* gelesen, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer. Keine Vorhersage: Die Spur führt Herausforderung auf einen Nicht-Tank-Gegner nicht als eigene Zeile, der ACT-Mitschnitt zeigt sie mit Abstand.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -181,6 +181,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [CustomRotation.AreaWorthOver(IBaseAction, IBaseAction)](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.CanHitPositional(EnemyPositional, IBattleChara)](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.DashDamageTarget](Rotations.Core.CustomRotation.md#customrotation)
+- [CustomRotation.ProvokeTurnsIt](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.PullDash(float, IBaseAction, IBaseAction, out IAction?)](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.TankRangedPickUp(IBaseAction, out IAction?)](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.TrueNorthDue](Rotations.Core.CustomRotation.md#customrotation)

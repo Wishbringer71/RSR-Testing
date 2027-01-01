@@ -27,6 +27,7 @@
 {"k":"CustomRotation.AnyOtherLivingRaiser()","c":"8361dbe9ae18","t":"c9abf7e3d99c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AnyTriggerInEffect(IBaseAction[], bool)","c":"44df731b02be","t":"85aa53185f83","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AnyTriggerOn(IBattleChara?, IBaseAction[])","c":"55f2314a8927","t":"26a3f066c3c1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.AreaBesideFetches(IBaseAction?, IBattleChara)","c":"86d416c0e800","t":"3c7499d08c4a","w":"session-1775","s":"2027-01-01T07:35Z","v":[]}
 {"k":"CustomRotation.AreaCombo(out IAction?)","c":"7329bf31c64b","t":"c04d49817970","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AreaComboPays","c":"73b967f67265","t":"12c99aa58df7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.AreaDefenseDanger(out string)","c":"b7e79069fff2","t":"feaecf657d71","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -455,8 +456,9 @@
 {"k":"CustomRotation.ProcessFrame()","c":"87afd0984954","x":"Runs the rotation's per-frame update and that of the active duty rotation, without tracing. Does nothing while the rotation is disabled; an exception is logged once.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.ProtectiveAbility(IAction, out IAction?)","c":"e01b827679b9","t":"6dfcbb0a4191","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.ProvokeAbility(IAction, out IAction?)","c":"8d29637fa6f2","t":"f3d386c9d804","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.ProvokeForParty(IAction, out IAction?)","c":"f3d3baf20e28","t":"1694eea09d76","w":"session-1731","s":"2027-01-01T02:13Z","v":[]}
+{"k":"CustomRotation.ProvokeForParty(IAction, out IAction?)","c":"116972097ca6","t":"1694eea09d76","w":"session-1775","s":"2027-01-01T07:36Z","v":[]}
 {"k":"CustomRotation.ProvokeGCD(out IAction?)","c":"961d6c7f3121","x":"Picks a GCD that pulls enemies to the player while provoking is due; returns false here, for a job's rotation to override.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"CustomRotation.ProvokeTurnsIt","c":"363d808c400c","t":"6b3338af5a53","w":"session-1775","s":"2027-01-01T07:35Z","v":[]}
 {"k":"CustomRotation.PruneStaleTankbusterPlan()","c":"8fcf7d9aa11c","t":"c1be82731d54","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PullDash(float, IBaseAction, IBaseAction, out IAction?)","c":"5d2cdacef39d","t":"8d548c78be44","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.PullDefenseOnly","c":"1a3727b334c1","t":"4833f145427b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}

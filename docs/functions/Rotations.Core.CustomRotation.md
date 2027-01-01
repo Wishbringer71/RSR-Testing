@@ -41,6 +41,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | AnyOtherLivingRaiser() | Is anyone besides the player still standing who could take this raise? | 1× bestätigt |
 | AnyTriggerInEffect(IBaseAction\[\], bool) | A trigger is in effect from its use until the duration its own effect text states, and only while it has no charge back - a trigger that still holds a charge does not stretch, as the job rules had it before. | 1× bestätigt |
 | AnyTriggerOn(IBattleChara?, IBaseAction\[\]) | Whether a trigger in effect lies on the chosen target. | 1× bestätigt |
+| AreaBesideFetches(IBaseAction?, IBattleChara) | Whether this action strikes the enemy with an area whose radius spans from the player to the enemy's centre. | beschrieben |
 | AreaCombo(out IAction?) | The next step of a tank's area combo around himself; false for every other job. | 1× bestätigt |
 | AreaComboPays | Whether the area combo may start on the enemies its opener was just chosen for, asked after the opener's CanUse (concept 02, "Allein und ohne Haltung: die Flächen-Combo nach ihrem Schaden", A1619). | 1× bestätigt |
 | AreaDefenseDanger(out string) | Returns whether a hold of an area defence must yield: a living member stands in the heal chain's critical class, or the announced area cast, as measured, would put an unprotected living member there; why names it. | beschrieben |
@@ -448,6 +449,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | ProvokeAbility(IAction, out IAction?) | Determines if a provoke ability can be used. True if the provoke ability can be used; otherwise, false. | 1× bestätigt |
 | ProvokeForParty(IAction, out IAction?) | Takes an enemy off a party member who is no tank, or off a co-tank in danger: the stance first, then Provoke, then what a duty or the job has for it. | beschrieben |
 | ProvokeGCD(out IAction?) | Picks a GCD that pulls enemies to the player while provoking is due; returns false here, for a job's rotation to override. | beschrieben |
+| ProvokeTurnsIt | Concept 02, "Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt" (A1775): whether Provoke is what turns this enemy. | beschrieben |
 | PruneStaleTankbusterPlan() | Drops a plan whose cast's source is no longer the figure of its slot (A827), at the start of each pass. | 1× bestätigt |
 | PullDash(float, IBaseAction, IBaseAction, out IAction?) | The dash of PullGapCloser without its setting, for a rotation whose own opener option asks for it (concept 02, "Ansturm der Tanks im Kampf", A1295). | 1× bestätigt |
 | PullDefenseOnly | Whether the single-target defence stands open by the tank's pull rule alone: no tankbuster or listed cast aimed at a tank, no BossModReborn tankbuster, and no command of the player's. | 1× bestätigt |

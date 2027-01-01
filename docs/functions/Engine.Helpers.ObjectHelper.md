@@ -21,7 +21,7 @@ Get the information from object. (1× bestätigt)
 | BoundByCrawlingPiece() | True while the player carries the bind of the Crucible's crawling piece (Bind\_5710); traces the moment it begins. | beschrieben |
 | CanBeRaised(IBattleChara) | True when the game would allow Raise on this targetable character; range and MP are not checked. | beschrieben |
 | CanInterrupt(IBattleChara) | True when the enemy's cast is marked interruptible, can still be stopped in time and threatens the party. Always false with InterruptibleMoreCheck off. | beschrieben |
-| CanProvoke(IBattleChara, Func\<bool\>?) | Should this enemy be provoked? | 1× bestätigt |
+| CanProvoke(IBattleChara, Func\<bool\>?) | Should this enemy be provoked? | beschrieben |
 | CanSee(IBattleChara, float, float) | True when no terrain blocks the line from the player to the target, both raised by their offsets in yalms; false without either. Uses RSR's own ray, not the game's sight check. | beschrieben |
 | CanSeeFrom(IBattleChara, Vector3, float) | True when no terrain blocks the line from the given eye position to the target, raised by the offset in yalms. The answer is kept a few milliseconds while both ends barely move; false without target or player. | beschrieben |
 | CanSeePosition(Vector3, float, float) | True when no terrain blocks the line from the player's eye height to the position, both raised by their offsets in yalms; false without a player. Not cached. | beschrieben |

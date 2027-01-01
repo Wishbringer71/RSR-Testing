@@ -138,8 +138,7 @@ public static partial class ObjectHelper
 		{
 			if (Svc.Objects.SearchById(target.TargetObjectId) is IBattleChara targetObject
 				&& !targetObject.IsJobCategory(JobRole.Tank)
-				&& !IsOutsider(targetObject)
-				&& (Vector3.Distance(target.Position, Player.Object?.Position ?? Vector3.Zero) > 5))
+				&& !IsOutsider(targetObject))
 			{
 				return autoProvokeAllowed?.Invoke() ?? true;
 			}
