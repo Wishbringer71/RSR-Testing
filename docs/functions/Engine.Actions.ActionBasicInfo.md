@@ -58,7 +58,7 @@ The action info for the Lumina.Excel.Sheets.Action. (1× bestätigt)
 | IsFollowUpShown() | Concept 03, "Folgeaktion auf demselben Knopf": an action that gives a status is chosen for that status. | 1× bestätigt |
 | IsInstinctualAxe(uint) | = (ActionID)id is ActionID.AvalancheAxePvE or ActionID.SpinningAxePvE or ActionID.MistralAxePvE or ActionID.GaleAxePvE | abgeleitet |
 | IsOnSlot | True while the action is available in the current set: a Blue Mage spell (or the parent spell of a morph) in an active slot, a duty action among the duty actions, a quest battle action in a quest battle. | beschrieben |
-| IsOwnDamageBuff() | A status the action gives that raises your damage, critical or direct hit rate, or the damage the target takes - by its English text, as the group's raid buffs are known (K3). | 1× bestätigt |
+| IsOwnDamageBuff() | A status the action gives that raises your damage, critical or direct hit rate, or the damage the target takes - by its English text, as the group's raid buffs are known (K3). | beschrieben |
 | IsOwnDamageWindow(out float, out float) | A buff that opens a window: it ends before its action is back. One that is kept up all the time (Storm's Eye, Darkside, Standard Finish) and a finish of a dance that already runs have none, nor has a song, whose worth is the Repertoire. | 1× bestätigt |
 | IsPvP | Gets a value indicating whether this action is a PvP action. | 1× bestätigt |
 | IsQuestUnlocked() | Determines whether the action has been unlocked by completing any associated quests or unlock links. | 1× bestätigt |

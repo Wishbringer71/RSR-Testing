@@ -318,7 +318,7 @@
 | EnemyNames | The names of enemies as a window shows them (concept 24, "Begründungen, die Fenster und Protokoll zugleich tragen", A1354). | [Engine.Helpers](Engine.Helpers.md#enemynames) |
 | EnemyPositional | Represents the positional relationship of an enemy. | [Engine.Data](Engine.Data.md#enemypositional) |
 | BeirutaSCH.EnergyDrainStrategy | One of AllInBurst, LeaveOne, LeaveTwo, CappingOnly. | [Rotations.Healer.Scholar](Rotations.Healer.Scholar.md#beirutaschenergydrainstrategy) |
-| EnglishSheet | Single rows of the client's English sheets, whatever language the client shows (concept 24). | [Engine.Helpers](Engine.Helpers.md#englishsheet) |
+| EnglishSheet | The client's English sheets and their rows, whatever language the client shows (concept 24). | [Engine.Helpers](Engine.Helpers.md#englishsheet) |
 | BST\_Reborn.EnmityNote | The kinds of enmity events written to the trace; each has its own memory of last subject and time, so the same note is not repeated every frame. | [Rotations.Limited.Beastmaster](Rotations.Limited.Beastmaster.md#bst_rebornenmitynote) |
 | SourceGenerators:LocalizationGenerator.EntryList | Holds the key and text pairs found at one place in the code. Compares by content, so that the generator runs again only when a text has changed. | [SourceGenerators](SourceGenerators.md#sourcegeneratorslocalizationgeneratorentrylist) |
 | EnumExtensions | Gives enum values their display text from the Description attribute in the current language, cached until the localization version changes. | [Engine.Data](Engine.Data.md#enumextensions) |

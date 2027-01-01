@@ -1134,13 +1134,14 @@ The names of enemies as a window shows them (concept 24, "Begründungen, die Fen
 
 ## EnglishSheet
 
-Single rows of the client's English sheets, whatever language the client shows (concept 24). (beschrieben)
+The client's English sheets and their rows, whatever language the client shows (concept 24). (beschrieben)
 
 [EnglishSheet.cs](../../RotationSolver/Engine/Helpers/EnglishSheet.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | TryRow\`1(uint, out TRow?) | Whether the sheet could be read; row is null when it has no such row. A failed read is one of the moment and nothing to keep. A client without English sheets is found out once, so its readers do not throw each frame. | beschrieben |
+| TrySheet\`1(out ExcelSheet\<TRow\>?) | Whether the whole English sheet can be read, for a table made from all its rows. | beschrieben |
 
 ## ExceptionTrace
 
@@ -2717,9 +2718,9 @@ Durations a trait sets where the action's effect text leaves the number blank ("
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Add(Dictionary\<string, List\<(float Seconds, int Level)\>\>, string, float, int) | Appends a trait's value under the action name and keeps that list sorted by trait level, lowest first. | beschrieben |
-| Of(uint, bool) | Looks up, by the action's English name, the traits that set its duration, or with shares those that raise its damage reduction. Cached per action, a miss and a sheet that could not be read included; null when no trait names it. | beschrieben |
+| Of(uint, bool) | Looks up, by the action's English name, the traits that set its duration, or with shares those that raise its damage reduction. | beschrieben |
 | Pick(List\<(float Seconds, int Level)\>?, out (float Seconds, int Level)) | Picks the trait with the highest level the player's synced level reaches; if none is reached yet, the one with the lowest level, so the caller has to check the level. False only when the list is null or empty. | beschrieben |
-| Read() | Reads the English trait texts and collects per action name the durations in seconds and the damage reductions (0..1) that traits set, each with the trait's level. | beschrieben |
+| Read(Lumina.Excel.ExcelSheet\<TraitTransient\>, Lumina.Excel.ExcelSheet\<Trait\>) | Reads the English trait texts and collects per action name the durations in seconds and the damage reductions (0..1) that traits set, each with the trait's level. | beschrieben |
 | TryBelowTrait(uint, float, out float) | Below the level of the trait that sets an action's duration: the duration its own tooltip states at the player's synced level, read in the game - the client's effect text (ActionTransient, English sheet) evaluated by Dalamud's SeString … | 1× bestätigt |
 | TryInGame(uint, out (float Seconds, int Level)) | Whether the game states a trait duration for actionId: the trait with the highest level the player's synced level has, or - when none is learned yet - the lowest one, so that the caller's level check still answers no. | 1× bestätigt |
 | TryShareInGame(uint, out (float Share, int Level)) | Whether the game states a trait that raises the damage reduction of actionId: the share (0.15 for 15 %) and level, chosen as in TryInGame. | 1× bestätigt |

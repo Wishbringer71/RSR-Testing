@@ -410,7 +410,13 @@ public readonly partial struct ActionBasicInfo
 		}
 
 		var buff = GivesDamageBuff(_action.Setting) || ActionTooltip.RaisesDamage(AdjustedID);
-		_ownDamageBuff[AdjustedID] = buff;
+
+		// A no from a text that could not be read is one of the moment: kept, the buff would count as none for the session.
+		if (buff || ActionTooltip.Text(AdjustedID).Length > 0)
+		{
+			_ownDamageBuff[AdjustedID] = buff;
+		}
+
 		return buff;
 	}
 

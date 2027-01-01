@@ -836,8 +836,9 @@
 {"k":"EnemyNames","c":"ea29cd1df39a","t":"892bb153d9b3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EnemyNames.Nominative(string, sbyte)","c":"b912d0139e3c","t":"28f2797c26bb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EnemyNames.Shown(BNpcName)","c":"59cb07d89f36","t":"bae92641ac85","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"EnglishSheet","c":"7c16c250dca4","t":"9d00c92c9429","w":"session-1814","s":"2027-01-01T09:50Z","v":[]}
-{"k":"EnglishSheet.TryRow`1(uint, out TRow?)","c":"0c88fee8c6dc","t":"b8b2d2d6f458","w":"session-1814","s":"2027-01-01T09:50Z","v":[]}
+{"k":"EnglishSheet","c":"7c16c250dca4","t":"92c3f9a817b4","w":"session-1862","s":"2027-01-01T15:10Z","v":[]}
+{"k":"EnglishSheet.TryRow`1(uint, out TRow?)","c":"039794c873fa","t":"b8b2d2d6f458","w":"session-1862","s":"2027-01-01T15:11Z","v":[]}
+{"k":"EnglishSheet.TrySheet`1(out ExcelSheet<TRow>?)","c":"e699739e0e6a","t":"787393c9237a","w":"session-1862","s":"2027-01-01T15:10Z","v":[]}
 {"k":"ExceptionTrace","c":"930fde589382","t":"29c585299166","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ExceptionTrace.Disable()","c":"21a4bed4eba8","t":"7f7ea1f3b5fa","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ExceptionTrace.Enable()","c":"156e6343f004","t":"86670821b10a","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -2006,9 +2007,9 @@
 {"k":"TimeToKillTracker.Record(List<IBattleChara>, long)","c":"ee901cb51ed5","x":"Takes one health sample of every listed enemy at the given tick, refits its rate and learns falls and deaths. A clear rise in HP restarts an enemy's samples, full health removes its history, and entries unseen for 30 seconds go; a change of area clears the area's falls.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"TraitDurations","c":"0a190bacda55","t":"a34f4b7eb3ec","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TraitDurations.Add(Dictionary<string, List<(float Seconds, int Level)>>, string, float, int)","c":"f7a0e693beb2","t":"b4f73bdc7f60","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"TraitDurations.Of(uint, bool)","c":"d1bd82165058","t":"72a91d38619a","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"TraitDurations.Of(uint, bool)","c":"5f7c0815c914","t":"832dcebd1bae","w":"session-1862","s":"2027-01-01T15:10Z","v":[]}
 {"k":"TraitDurations.Pick(List<(float Seconds, int Level)>?, out (float Seconds, int Level))","c":"29941650682a","t":"22a226722425","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"TraitDurations.Read()","c":"7ac63c310df8","t":"2c86de662a07","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"TraitDurations.Read(Lumina.Excel.ExcelSheet<TraitTransient>, Lumina.Excel.ExcelSheet<Trait>)","c":"265dc0372d75","t":"fe53d2f499ee","w":"session-1862","s":"2027-01-01T15:10Z","v":[]}
 {"k":"TraitDurations.TryBelowTrait(uint, float, out float)","c":"7aa5f16ca375","t":"b5d943f32a53","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TraitDurations.TryInGame(uint, out (float Seconds, int Level))","c":"be0aedee2b59","t":"9cf7c178e5fa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TraitDurations.TryShareInGame(uint, out (float Share, int Level))","c":"c9625f40e605","t":"46b9e09a0533","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

@@ -6,7 +6,7 @@ using Lumina.Excel.Exceptions;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Single rows of the client's English sheets, whatever language the client shows (concept 24).
+/// The client's English sheets and their rows, whatever language the client shows (concept 24).
 /// </summary>
 internal static class EnglishSheet
 {
@@ -19,6 +19,26 @@ internal static class EnglishSheet
 	internal static bool TryRow<TRow>(uint id, out TRow? row) where TRow : struct, IExcelRow<TRow>
 	{
 		row = null;
+		try
+		{
+			if (!TrySheet<TRow>(out var sheet))
+			{
+				return false;
+			}
+
+			row = sheet.GetRowOrDefault(id);
+			return true;
+		}
+		catch (Exception)
+		{
+			return false;
+		}
+	}
+
+	/// <summary>Whether the whole English sheet can be read, for a table made from all its rows.</summary>
+	internal static bool TrySheet<TRow>([System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out ExcelSheet<TRow>? sheet) where TRow : struct, IExcelRow<TRow>
+	{
+		sheet = null;
 		if (_missing)
 		{
 			return false;
@@ -26,13 +46,8 @@ internal static class EnglishSheet
 
 		try
 		{
-			if (Svc.Data.GetExcelSheet<TRow>(ClientLanguage.English) is not { } sheet)
-			{
-				return false;
-			}
-
-			row = sheet.GetRowOrDefault(id);
-			return true;
+			sheet = Svc.Data.GetExcelSheet<TRow>(ClientLanguage.English);
+			return sheet != null;
 		}
 		catch (UnsupportedLanguageException)
 		{

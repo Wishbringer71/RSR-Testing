@@ -406,6 +406,9 @@ ausgewerteten, der die Zahlen der Stufe trägt. Ein gescheitertes Lesen wird nie
 (endet erst bei erneutem Einsatz) ein „nein“ stehen, legte der Blaumagier sie bis zum Ende der Sitzung nicht vor dem Kampf an. Die Zeile selbst
 holt `EnglishSheet.TryRow`, für Aktionen und Status; es stellt einmal fest, ob der Client überhaupt englische Blätter führt.
 
+*Dasselbe gilt für jede Antwort, die aus einem Blatt entsteht* (A1862): ob eine Aktion den eigenen Schaden hebt (`IsOwnDamageBuff`) und welche Dauer oder Minderung ein Merkmal setzt
+(`TraitDurations`), wird erst behalten, wenn das Blatt gelesen ist. Ein ganzes englisches Blatt öffnet `EnglishSheet.TrySheet`, eine Zeile daraus `EnglishSheet.TryRow`.
+
 **Das Profil eines Begleiters gilt je Job und Stufe seines Wirktexts** (A1843, `BeastmasterRotation.FamiliarOf`): Schlüssel ist `ActionTooltip.TextState`, und behalten wird es
 erst, wenn die Texte von Dressur, Entfesseln und Borrow da sind. Ein leerer Text hieße sonst für die ganze Stufe „heilt nicht, schützt nicht“, und die Hornwahl ließe den
 Heiler stehen.

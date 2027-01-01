@@ -96,7 +96,7 @@ internal static class TraitDurations
 
 	/// <summary>
 	/// Looks up, by the action's English name, the traits that set its duration, or with shares those that raise its
-	/// damage reduction. Cached per action, a miss and a sheet that could not be read included; null when no trait
+	/// damage reduction. Kept per action, a miss too, once the sheets are read: a read that failed is asked again. Null when no trait
 	/// names it.
 	/// </summary>
 	private static List<(float Seconds, int Level)>? Of(uint actionId, bool shares)
@@ -109,24 +109,33 @@ internal static class TraitDurations
 				return known;
 			}
 
-			List<(float Seconds, int Level)>? found = null;
-			try
+			// A sheet that cannot be read answers nothing for now; the fetched table is the fallback.
+			if (_byName == null || _sharesByName == null)
 			{
-				if (_byName == null || _sharesByName == null)
+				if (!EnglishSheet.TrySheet<TraitTransient>(out var texts) || !EnglishSheet.TrySheet<Trait>(out var traits))
 				{
-					(_byName, _sharesByName) = Read();
+					return null;
 				}
 
-				var actions = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(ClientLanguage.English);
-				if (actions != null && actions.TryGetRow(actionId, out var row))
+				try
 				{
-					_ = (shares ? _sharesByName : _byName).TryGetValue(row.Name.ToString(), out found);
+					(_byName, _sharesByName) = Read(texts, traits);
+				}
+				catch (Exception)
+				{
+					return null;
 				}
 			}
-			catch (Exception)
+
+			if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.Action>(actionId, out var action))
 			{
-				// A sheet that cannot be read answers nothing; the fetched table is the fallback.
-				found = null;
+				return null;
+			}
+
+			List<(float Seconds, int Level)>? found = null;
+			if (action is { } row)
+			{
+				_ = (shares ? _sharesByName : _byName).TryGetValue(row.Name.ToString(), out found);
 			}
 
 			cache[actionId] = found;
@@ -137,20 +146,13 @@ internal static class TraitDurations
 	/// <summary>
 	/// Reads the English trait texts and collects per action name the durations in seconds and the damage reductions
 	/// (0..1) that traits set, each with the trait's level. Traits of level 0 are skipped; of two names joined by "and"
-	/// only the first is kept. Empty when a sheet is missing.
+	/// only the first is kept.
 	/// </summary>
 	private static (Dictionary<string, List<(float Seconds, int Level)>> Durations,
-		Dictionary<string, List<(float Seconds, int Level)>> Shares) Read()
+		Dictionary<string, List<(float Seconds, int Level)>> Shares) Read(Lumina.Excel.ExcelSheet<TraitTransient> texts, Lumina.Excel.ExcelSheet<Trait> traits)
 	{
 		Dictionary<string, List<(float Seconds, int Level)>> durations = [];
 		Dictionary<string, List<(float Seconds, int Level)>> shares = [];
-		var texts = Svc.Data.GetExcelSheet<TraitTransient>(ClientLanguage.English);
-		var traits = Svc.Data.GetExcelSheet<Trait>(ClientLanguage.English);
-		if (texts == null || traits == null)
-		{
-			return (durations, shares);
-		}
-
 		foreach (var text in texts)
 		{
 			if (!traits.TryGetRow(text.RowId, out var trait) || trait.Level == 0)

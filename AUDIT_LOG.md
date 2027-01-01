@@ -47361,6 +47361,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt: Blaumagier stehen nur in eigenen oder unbegrenzten Gruppen neben einem Heiler, selten, aber möglich. (2) Option falsch: Recuperation beginnt den Satz klein und trifft das Muster nicht. (3) nichts ändert sich: für Esuna und Warden's Paean gilt dieselbe Antwort wie zuvor.
 - *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Der Fall braucht einen fremden Blaumagier in der Gruppe; der ACT-Mitschnitt zeigte ihn, die Spur nicht.
 
+### A1862 · Alle Jobs: Ein misslungenes Lesen galt bei eigenem Schadensbuff und Merkmalsdauern bis zum Sitzungsende (01.01.2027)
+
+- *Anlass:* zweite Leserunde F1–F15, Befund A4; dieselbe Klasse wie A1807, A1808, A1813, A1814 und A1843.
+- *Defekt:* `IsOwnDamageBuff` behielt „nein“, auch wenn der Wirktext nicht gelesen werden konnte. `TraitDurations` behielt eine leere Tabelle, sobald ein Blatt beim ersten Zugriff fehlte, und je Aktion das „nichts gefunden“ daraus.
+- *Wirkung im Kampf:* Der eigene Schadensbuff zöge seine Folge für die Sitzung nicht mehr vor; eine Minderung, die ein Merkmal verlängert, fiele auf die mitgelieferte Tabelle zurück. Nie beobachtet: Die Blätter liegen beim ersten Kampf vor.
+- *Behoben:* Behalten wird nur, was aus gelesenen Blättern stammt. Ein ganzes Blatt öffnet `EnglishSheet.TrySheet`; `TryRow` baut darauf auf, und ein Client ohne englische Blätter wirft nur einmal.
+- *Optionen:* (0) lassen, weil nie beobachtet: Die Ursache stünde in keiner Spur und die Wirkung sähe aus wie ein Regelfehler. (A) Gewählt.
+- *SWOT:* Stärke – ein Muster für alle Blattfragen. Schwäche – solange ein Blatt fehlt, wird es je Anfrage neu gesucht. Chance – weitere Tabellen können `TrySheet` nutzen. Bedrohung – keine: gelesene Antworten sind dieselben.
+- *Falsifikation:* (1) kein Defekt: am Code widerlegt. (2) Option falsch: Antworten bei vorhandenem Blatt gleich. (3) nichts ändert sich: im Normalfall, gewollt.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

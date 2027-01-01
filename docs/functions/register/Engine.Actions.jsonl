@@ -43,7 +43,7 @@
 {"k":"ActionBasicInfo.IsFollowUpShown()","c":"36c05c1e491c","t":"5398381a2753","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionBasicInfo.IsInstinctualAxe(uint)","c":"b351300cab5c","s":"2026-12-31T18:00Z"}
 {"k":"ActionBasicInfo.IsOnSlot","c":"c2aeda79f44c","t":"4add68d1d345","x":"True while the action is available in the current set: a Blue Mage spell (or the parent spell of a morph) in an active slot, a duty action among the duty actions, a quest battle action in a quest battle. Every other action only has to match the area, PvP or PvE; the hotbar is never read.","why":"'on the player's hotbar or slot': the ordinary case returns IsPvP == DataCenter.IsPvP, RotationSolver/Engine/Actions/ActionBasicInfo.cs:340","w":"reader-02-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"ActionBasicInfo.IsOwnDamageBuff()","c":"670e6b4188a0","t":"c3bc879747f2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionBasicInfo.IsOwnDamageBuff()","c":"4e6b14ae688e","t":"c3bc879747f2","w":"session-1862","s":"2027-01-01T15:11Z","v":[]}
 {"k":"ActionBasicInfo.IsOwnDamageWindow(out float, out float)","c":"e384968c9a81","t":"b23a547606af","w":"-","s":"2026-12-31T18:21Z","v":[["reader-01-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionBasicInfo.IsPvP","c":"2733eeeca4bd","t":"827d958dae21","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionBasicInfo.IsQuestUnlocked()","c":"1d1610463fb7","t":"5deff2dc7883","w":"-","s":"2026-12-31T18:21Z","v":[["reader-02-2026-12-31","2026-12-31T19:00Z"]]}
