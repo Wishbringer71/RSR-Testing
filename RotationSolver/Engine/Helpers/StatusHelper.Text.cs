@@ -1,14 +1,10 @@
 using System.Collections.Concurrent;
-using ECommons.DalamudServices;
-using Lumina.Excel.Exceptions;
 using StatusRow = Lumina.Excel.Sheets.Status;
 
 namespace RotationSolver.Engine.Helpers;
 
 public static partial class StatusHelper
 {
-	private static bool _noEnglishSheet;
-
 	/// <summary>
 	/// What <paramref name="judge"/> makes of the status's row in the English status sheet, kept per status in
 	/// <paramref name="known"/>; the one reader for every question about a status's English words (concept 24). A status
@@ -23,25 +19,7 @@ public static partial class StatusHelper
 			return answer;
 		}
 
-		if (_noEnglishSheet)
-		{
-			return default;
-		}
-
-		try
-		{
-			var sheet = Svc.Data.GetExcelSheet<StatusRow>(Dalamud.Game.ClientLanguage.English);
-			return sheet == null ? default : known[statusId] = sheet.TryGetRow(statusId, out var row) ? judge(row, argument) : default;
-		}
-		catch (UnsupportedLanguageException)
-		{
-			_noEnglishSheet = true;
-			return default;
-		}
-		catch (Exception)
-		{
-			return default;
-		}
+		return EnglishSheet.TryRow<StatusRow>(statusId, out var row) ? known[statusId] = row is { } found ? judge(found, argument) : default : default;
 	}
 
 	/// <summary>

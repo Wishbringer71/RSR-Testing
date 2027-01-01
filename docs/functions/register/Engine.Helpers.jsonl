@@ -75,32 +75,36 @@
 {"k":"ActionPenaltyWatch.Update()","c":"3453d07a5924","t":"9f12267e22f4","w":"reader-03-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"ActionPenaltyWatch.WouldMeetLanding(float, uint, bool)","c":"6fd531dabd49","t":"e59303a8e960","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip","c":"efeb7c76c3b6","t":"22e17c765c41","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.AppliesCrowdControl(uint)","c":"93df2b5c3aeb","t":"797476e29e4d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.AppliesCrowdControl(uint)","c":"f164ce990316","t":"797476e29e4d","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
 {"k":"ActionTooltip.AreaAtLeastSingle(uint, int, uint)","c":"ef94251de9f7","t":"3db9cff86809","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.AreaOutdamagesSingle(uint, int, uint)","c":"e05dbeaf7454","t":"50889217135e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.CareIn(string)","c":"f2d8c39b9fd5","t":"d328786bdd06","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
 {"k":"ActionTooltip.CareKind","c":"7b53a58062fc","t":"16195c0d807e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.CareOf(uint)","c":"4ab3ab88a943","t":"ecd139ae8cae","w":"session-1783","s":"2027-01-01T08:01Z","v":[]}
+{"k":"ActionTooltip.CareOf(uint)","c":"32193ada479f","t":"ecd139ae8cae","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
 {"k":"ActionTooltip.ChangesForm(uint)","c":"8d0f402f5132","t":"2c278a902742","w":"session-1756","s":"2027-01-01T05:16Z","v":[]}
 {"k":"ActionTooltip.CompareAreaToSingle(uint, int, uint, bool)","c":"5de8914dcf93","t":"36975ad90218","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ActionTooltip.DamagesEnemiesAround(uint)","c":"56c56d2e68b0","t":"532bfad9e9fd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.DeliversAttackAround(uint)","c":"b724beb4fb1f","t":"327080e718ab","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.EvaluatedText(uint)","c":"6554bf66860f","t":"8a36a9f4e736","w":"session-1814","s":"2027-01-01T09:50Z","v":[]}
 {"k":"ActionTooltip.GaugeGain(uint)","c":"8dc6ec43dedc","t":"fd5622688cca","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.GaugeGainOfAll(uint)","c":"73d44270bafc","t":"b71ea7482476","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.GrantsRepertoire(uint)","c":"b63881ccb59f","t":"8e4ccfedd8fa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.HandlesGuard(uint)","c":"e20301a1033c","t":"e3fec2252877","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.HandlesGuard(uint)","c":"a276267a059c","t":"e3fec2252877","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
 {"k":"ActionTooltip.HasLowChance(uint)","c":"bf6d15d994f6","t":"bb970cb4d9ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.HealsOnlyOverTime(uint)","c":"0082867b06eb","t":"33fad5aea01d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.HealsOnlyOverTime(uint)","c":"77336f2838ce","t":"33fad5aea01d","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
 {"k":"ActionTooltip.HealsParty(string)","c":"a48b06f0ed49","s":"2026-12-31T18:00Z"}
-{"k":"ActionTooltip.HealsToo(uint)","c":"f24873311fca","t":"87357741c615","w":"session-2026-12-31","s":"2026-12-31T19:15Z","v":[]}
+{"k":"ActionTooltip.HealsToo(uint)","c":"8c013b30fb31","t":"87357741c615","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
+{"k":"ActionTooltip.Highest(uint, Regex)","c":"edbe9362f06c","t":"68695d03c2a9","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
 {"k":"ActionTooltip.HitsOf(uint)","c":"6d5fd80c269c","t":"7e2f7b90baa7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.IgnoresHigherLevel(uint)","c":"150d1a5e1279","t":"fba29b9cc45f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.IgnoresStunResistance(uint)","c":"f45cbc080258","t":"62ee48f84d7a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.IncapacitatesSelf(uint)","c":"e0fd1490e651","t":"a8286809ba3d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.InterruptsTarget(uint)","c":"ab476a852224","t":"81efa7a32f23","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.IsBarredWhileBound(uint)","c":"55391c21becb","t":"28c2a7e4c918","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.IsBarredWhileBound(uint)","c":"1c07ba31aa10","t":"28c2a7e4c918","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
+{"k":"ActionTooltip.KeptAnswer`1(System.Collections.Concurrent.ConcurrentDictionary<uint, TAnswer>, uint, Func<uint, string?>, Func<string, TAnswer>, TAnswer)","c":"4d3afc619689","t":"52dc376461bb","w":"session-1814","s":"2027-01-01T09:50Z","v":[]}
 {"k":"ActionTooltip.KnocksBack(uint)","c":"7b67b5e7b3e7","t":"63c3f46c99d7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.KnocksMembersBack(uint)","c":"8fb72b2a15b6","t":"c391a02cc76f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.LastsUntilReuse(uint)","c":"6c728fa240f8","t":"bdb0a8936e18","w":"session-1783","s":"2027-01-01T08:01Z","v":[]}
+{"k":"ActionTooltip.LastsUntilReuse(uint)","c":"fa651a50c714","t":"bdb0a8936e18","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
 {"k":"ActionTooltip.LaysDamageArea(uint)","c":"573ee6fc2f01","t":"c2979a1c6ac3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.LeavesDamageArea(uint)","c":"163d8027a124","t":"96306b3e36af","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.OnlyInvestigates(uint)","c":"7008c0843bca","t":"7239258580ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
@@ -108,12 +112,13 @@
 {"k":"ActionTooltip.RaidBuffShare(uint)","c":"336f7d8b7725","t":"a11ddbd7ec6d","w":"reader-03-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"ActionTooltip.RaisesDamage(uint)","c":"47e8a444a5c1","t":"c58af416e524","w":"session-1716","s":"2027-01-01T00:30Z","v":[]}
 {"k":"ActionTooltip.ReachesParty(uint)","c":"f6334a1d8965","t":"baf1e2e75660","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.SheetText(uint)","c":"fe094b31d2d0","t":"7140a0eedb93","w":"session-1814","s":"2027-01-01T09:50Z","v":[]}
 {"k":"ActionTooltip.StatedShapeBeforeYou(uint)","c":"2873da30575e","t":"33e72eb8dbe9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.StatesDamage(uint)","c":"7724915b43c7","t":"1744f926b2ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ActionTooltip.StatesDamage(uint)","c":"9917f5f7358a","t":"1744f926b2ff","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
 {"k":"ActionTooltip.StatusDiminishes(uint)","c":"506ec35396b7","t":"fcdd21976fa0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.StrikesEnemiesWithoutTarget(uint)","c":"05340e53798b","t":"77a9ea80341b","w":"reader-03-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"ActionTooltip.Text(uint)","c":"4253318ae7e4","t":"191168c4b5a8","w":"session-1763","s":"2027-01-01T06:10Z","v":[]}
-{"k":"ActionTooltip.TextMatches(uint, Regex)","c":"0305c3d3c56e","t":"a67fa7b855f3","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"ActionTooltip.Text(uint)","c":"1b5d4a5e7e26","t":"191168c4b5a8","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
+{"k":"ActionTooltip.TextMatches(uint, Regex)","c":"c806e5b48799","t":"a67fa7b855f3","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
 {"k":"ActionTooltip.TextState()","c":"f109282144a0","t":"dacd46d1024d","w":"session-1764","s":"2027-01-01T06:07Z","v":[]}
 {"k":"ActionTooltip.TryBarragePotency(uint, out float)","c":"694d99bb8e5d","t":"b453de669579","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.TryChainRise(uint, out float)","c":"577dd0a883a9","t":"c9bc10f9864c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
@@ -144,9 +149,10 @@
 {"k":"ActionTooltip.TryStatedHealerCurePotency(uint, out float)","c":"9dbc6a284f3e","t":"726860e0b2d4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.TryStatedHealthBelow(uint, out float)","c":"6f3bfcedd1dc","t":"a9d589d13e4e","w":"reader-03-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"ActionTooltip.TryStatedHealthCost(uint, out float)","c":"83585265839f","t":"e06b42bebf94","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.TryStatedHighestKept(uint, Regex, out float)","c":"1159e054f8b3","t":"72f6990a8bf3","w":"session-1763","s":"2027-01-01T06:10Z","v":[]}
+{"k":"ActionTooltip.TryStatedHighestKept(uint, Regex, out float)","c":"961f49372d24","t":"f04a526f2750","w":"session-1814","s":"2027-01-01T09:50Z","v":[]}
 {"k":"ActionTooltip.TryStatedHighestPotency(uint, out float)","c":"dd61b5d76f17","t":"ce957c98fd97","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ActionTooltip.TryStatedKept(uint, Regex, out float)","c":"d47c2a6bd8c7","t":"9a20fd344b4e","w":"session-1764","s":"2027-01-01T06:07Z","v":[]}
+{"k":"ActionTooltip.TryStatedKept(uint, Regex, bool, out float)","c":"48d413fbca81","t":"696b40b3823c","w":"session-1814","s":"2027-01-01T09:50Z","v":[]}
+{"k":"ActionTooltip.TryStatedKept(uint, Regex, out float)","c":"9b62eb82e3ab","t":"9a20fd344b4e","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
 {"k":"ActionTooltip.TryStatedManaGain(uint, out float)","c":"30677eff3d0b","t":"94abfccb9a8f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.TryStatedPeakHealth(uint, out float)","c":"837b7d7d95c5","t":"ec564a2fb4f4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionTooltip.TryStatedPotency(uint, out float)","c":"8bffa2660c4f","t":"ba7ec34191b5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
@@ -825,6 +831,8 @@
 {"k":"EnemyNames","c":"ea29cd1df39a","t":"892bb153d9b3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EnemyNames.Nominative(string, sbyte)","c":"b912d0139e3c","t":"28f2797c26bb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"EnemyNames.Shown(BNpcName)","c":"59cb07d89f36","t":"bae92641ac85","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"EnglishSheet","c":"7c16c250dca4","t":"9d00c92c9429","w":"session-1814","s":"2027-01-01T09:50Z","v":[]}
+{"k":"EnglishSheet.TryRow`1(uint, out TRow?)","c":"0c88fee8c6dc","t":"b8b2d2d6f458","w":"session-1814","s":"2027-01-01T09:50Z","v":[]}
 {"k":"ExceptionTrace","c":"930fde589382","t":"29c585299166","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ExceptionTrace.Disable()","c":"21a4bed4eba8","t":"7f7ea1f3b5fa","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ExceptionTrace.Enable()","c":"156e6343f004","t":"86670821b10a","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
@@ -1764,7 +1772,7 @@
 {"k":"StatusHelper.RaisesDamageTaken(StatusID)","c":"5c09e99daf90","t":"208d4c76799f","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.ReflectsMagic(uint)","c":"259ed58d0fc6","t":"9a7a102fff9d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.RestrictsResurrection(uint)","c":"902db371274a","t":"f939b59f0744","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
-{"k":"StatusHelper.RowAnswer`2(ConcurrentDictionary<uint, TAnswer>, uint, TArgument, Func<StatusRow, TArgument, TAnswer>)","c":"d142da7920fb","t":"cc69972f298e","w":"session-1808","s":"2027-01-01T09:30Z","v":[]}
+{"k":"StatusHelper.RowAnswer`2(ConcurrentDictionary<uint, TAnswer>, uint, TArgument, Func<StatusRow, TArgument, TAnswer>)","c":"5b47163f0528","t":"cc69972f298e","w":"session-1814","s":"2027-01-01T09:52Z","v":[]}
 {"k":"StatusHelper.StatesInvulnerability(uint)","c":"73d894ed5805","t":"c78f64d5c6e9","w":"session-1807","s":"2027-01-01T09:27Z","v":[]}
 {"k":"StatusHelper.StatusNameOf(uint)","c":"466bd404f4fe","t":"37d286f2d68e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.StatusOff(StatusID)","c":"88904d9d5284","t":"334765447438","x":"Removes the specified status from the player by the /statusoff chat command, only while RSR is active and he has it; otherwise does nothing.","why":"'Remove the specified status' - does nothing while RSR is not active, and acts on the player only, StatusHelper.cs:411-423","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}

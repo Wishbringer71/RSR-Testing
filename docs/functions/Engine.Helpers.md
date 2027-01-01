@@ -1125,6 +1125,16 @@ The names of enemies as a window shows them (concept 24, "Begründungen, die Fen
 | Nominative(string, sbyte) | gender as the German sheet numbers it: 0 masculine, 1 feminine, 2 neuter. | 1× bestätigt |
 | Shown(BNpcName) | The name in the client's language. The German sheet leaves its endings to the sentence - "recht\[a\] Klaue", "Gogo \[t\] Mime" - and this is the plain form, the nominative: "rechte Klaue", "Gogo der Mime". Empty without a name. | 1× bestätigt |
 
+## EnglishSheet
+
+Single rows of the client's English sheets, whatever language the client shows (concept 24). (beschrieben)
+
+[EnglishSheet.cs](../../RotationSolver/Engine/Helpers/EnglishSheet.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| TryRow\`1(uint, out TRow?) | Whether the sheet could be read; row is null when it has no such row. A failed read is one of the moment and nothing to keep. A client without English sheets is found out once, so its readers do not throw each frame. | beschrieben |
+
 ## ExceptionTrace
 
 Concept 24, "Ursachen, nicht nur Symptome" (A798): a caught exception prevents only the crash, it treats the symptom, and the cause still has to be found. Every .NET exception that arises in RSR's code - caught later or not - is reported the first time per place and session, in the defence trace and with its stack as an error in the Dalamud log, which shows at every log level. A catch keeps the game alive; this keeps the cause visible. (1× bestätigt)

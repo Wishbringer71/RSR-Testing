@@ -14,28 +14,32 @@ An action's effect text as its tooltip shows it at the player's synced level: th
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AppliesCrowdControl(uint) | Whether the tooltip of actionId says it sets a crowd control Purify lifts on its target ("Additional Effect: Stun", Bind, Heavy, Silence, Deep Freeze, or Miracle of Nature's "Forcibly transforms target") - which a target under Resilience … | 1× bestätigt |
+| AppliesCrowdControl(uint) | Whether the tooltip of actionId says it sets a crowd control Purify lifts on its target ("Additional Effect: Stun", Bind, Heavy, Silence, Deep Freeze, or Miracle of Nature's "Forcibly transforms target") - which a target under Resilience … | beschrieben |
 | AreaAtLeastSingle(uint, int, uint) | AreaOutdamagesSingle with a tie going to the area: for a choice where the area spreads the same damage over every enemy it reaches, as a tank's spender does with enmity (A473). | 1× bestätigt |
 | AreaOutdamagesSingle(uint, int, uint) | Whether area on targets enemies deals more than single on one, by the potencies their tooltips state ( TryPotencyOn). True when either cannot be read, so a caller falls back to what it did without the comparison. | 1× bestätigt |
+| CareIn(string) | How an effect text cares for HP: protection first where it names both, None where it names neither. | beschrieben |
 | CareOf(uint) | A1010: whether actionId heals (HP restored, healing over time, Regen) or protects (a barrier, less damage taken) or only strengthens a heal to come, by its English effect text; protection first where a text names both. | beschrieben |
 | ChangesForm(uint) | Whether the tooltip of actionId says it changes the Monk's form: under Perfect Balance such a weaponskill opens a chakra, any other none. | beschrieben |
 | CompareAreaToSingle(uint, int, uint, bool) | Compares the total tooltip potency of an area action on the given number of enemies with that of a single-target action on one; true when either potency cannot be read, and on a tie only with tieToArea. | beschrieben |
 | DamagesEnemiesAround(uint) | Whether the effect text of actionId says the action itself deals damage to the enemies around the player, as Holy, Assize and Macrocosmos do (concept 03, "Flächen, die Gegner treffen", A826, A832). | 1× bestätigt |
 | DeliversAttackAround(uint) | Whether the effect text of actionId delivers an attack to the enemies around the player, the wording of a weaponskill (Standard Finish, Tenka Goken; concept 03, A1428). Read as DamagesEnemiesAround. | 1× bestätigt |
+| EvaluatedText(uint) | The evaluated text for a question whose answer does not depend on the level; null where there is none. | beschrieben |
 | GaugeGain(uint) | The points actionId puts on its job's gauge, as its tooltip states them; 0 without any (A1440). | 1× bestätigt |
 | GaugeGainOfAll(uint) | The points actionId puts on every gauge its tooltip names, added up (A1465). | 1× bestätigt |
 | GrantsRepertoire(uint) | Whether actionId is a song: its text grants Repertoire while it runs. | 1× bestätigt |
-| HandlesGuard(uint) | Whether the tooltip of actionId says it deals with Guard in PvP: it ignores it ("Ignores the effects of Guard"), removes it ("Removes target's Guard", "Removes Guard from enemies") or halves it ("Halves the defensive bonus of Guard"). | 1× bestätigt |
+| HandlesGuard(uint) | Whether the tooltip of actionId says it deals with Guard in PvP: it ignores it ("Ignores the effects of Guard"), removes it ("Removes target's Guard", "Removes Guard from enemies") or halves it ("Halves the defensive bonus of Guard"). | beschrieben |
 | HasLowChance(uint) | Whether the text of actionId calls its chance to land low. | 1× bestätigt |
-| HealsOnlyOverTime(uint) | Whether actionId heals and does so only with its ticks to come: Asylum, Aurora, Whispering Dawn, Physis, Aetherpact, Improvisation. | 1× bestätigt |
+| HealsOnlyOverTime(uint) | Whether actionId heals and does so only with its ticks to come: Asylum, Aurora, Whispering Dawn, Physis, Aetherpact, Improvisation. | beschrieben |
 | HealsParty(string) | = RestoresHp.IsMatch(text) && text.Contains("party members", StringComparison.Ordinal) | abgeleitet |
 | HealsToo(uint) | A834: whether the effect text of actionId also heals the party - Assize, Macrocosmos, Pneuma -, kept per action. | beschrieben |
+| Highest(uint, Regex) | The highest figure the pattern captures as "value" in the evaluated text; NaN when it states none. | beschrieben |
 | HitsOf(uint) | How many hits one use of actionId lands on its target: three for "a threefold attack, each hit with a potency of 150", one where the text names no such count. | 1× bestätigt |
 | IgnoresHigherLevel(uint) | Whether the text of actionId says it has no effect on enemies of higher level than the player: the Blue Mage's class of fixed, percentage and lethal spells (Missile, Launcher, Dimensional Shift, Tail Screw, Doom, Level 5 Death … | 1× bestätigt |
 | IgnoresStunResistance(uint) | Whether the text says the action's stun lands on a target that resists stuns (Perpetual Ray). | 1× bestätigt |
 | IncapacitatesSelf(uint) | Whether the tooltip of actionId says it takes the player down (Self-destruct, Final Sting). | 1× bestätigt |
 | InterruptsTarget(uint) | Whether the tooltip of actionId says it interrupts its target (Flying Sardine). | 1× bestätigt |
-| IsBarredWhileBound(uint) | Whether the tooltip of actionId bars it under Bind (concept 25, "PvP: Gemeinsame Aktionen", A1345). False while the text cannot be read. | 1× bestätigt |
+| IsBarredWhileBound(uint) | Whether the tooltip of actionId bars it under Bind (concept 25, "PvP: Gemeinsame Aktionen", A1345). False while the text cannot be read. | beschrieben |
+| KeptAnswer\`1(System.Collections.Concurrent.ConcurrentDictionary\<uint, TAnswer\>, uint, Func\<uint, string?\>, Func\<string, TAnswer\>, TAnswer) | What judge makes of the action's effect text as read gives it, kept per action in known (concept 24); unread, not kept, while there is no text to judge. | beschrieben |
 | KnocksBack(uint) | Whether the text says the action knocks its targets back. | 1× bestätigt |
 | KnocksMembersBack(uint) | Whether the text says the knockback takes party members too (Malediction of Water). | 1× bestätigt |
 | LastsUntilReuse(uint) | Whether the effect of actionId lasts until it is used again (Mighty Guard, Wisdom of the Templar): put on once before the fight, it is there for all of it (concept 07, "Heilung außerhalb des Kampfes", A1783). Kept per action. | beschrieben |
@@ -46,8 +50,9 @@ An action's effect text as its tooltip shows it at the player's synced level: th
 | RaidBuffShare(uint) | Gives what the damage buff of actionId adds to the damage under it, as a share: its stated percent, the full one where it grows by Coda or steps, else critical hits times 0.4 plus direct hits times 0.25. | beschrieben |
 | RaisesDamage(uint) | Whether actionId says itself that it raises the player's damage: No Mercy, Fight or Flight, Devilment, Starry Muse, Trick Attack and Kunai's Bane carry no status whose text says it (concept 03, "K1 – Pausen: Grundlagen", A1474). | beschrieben |
 | ReachesParty(uint) | Whether the damage buff of actionId reaches the party: it lies on the members, or on the enemy for whoever hits it - not only for the caster, as Kunai's Bane does. | 1× bestätigt |
+| SheetText(uint) | The effect text of actionId as the English sheet has it, without the figures a level or trait decides; on any thread. Empty when the sheet has no row, null when it cannot be read. | beschrieben |
 | StatedShapeBeforeYou(uint) | The shape before the player that the text of actionId names - "in a cone before you", "in a straight line before you" - for an action the sheet types as aimed at the caster, as Flamethrower and Apokalypsis are; null when it names neither … | 1× bestätigt |
-| StatesDamage(uint) | Whether the text of actionId states damage - a potency, or that it deals or delivers something. | 1× bestätigt |
+| StatesDamage(uint) | Whether the text of actionId states damage - a potency, or that it deals or delivers something. | beschrieben |
 | StatusDiminishes(uint) | Whether the text of actionId says its status wears off with repeated use until targets become immune for a while (Peripheral Synthesis' Lightheaded): a resisted status then says nothing about the enemy's kind. | 1× bestätigt |
 | StrikesEnemiesWithoutTarget(uint) | Tells whether the effect text of actionId strikes or afflicts enemies without one as its target, by PvP wordings; ask it only of PvP actions, since 'to all enemies in a straight line' also stands in PvE texts. | beschrieben |
 | Text(uint) | The evaluated effect text of actionId, empty when the sheet has no row for it or the evaluation fails. | beschrieben |
@@ -82,8 +87,9 @@ An action's effect text as its tooltip shows it at the player's synced level: th
 | TryStatedHealerCurePotency(uint, out float) | The healing a Blue Mage spell gives under Aetheric Mimicry: Healer, as its tooltip states it (Pom Cure 500, else 100); false when the text names none. | 1× bestätigt |
 | TryStatedHealthBelow(uint, out float) | Reads the first 'HP is below N%' in the tooltip of actionId as a ratio: the share below which it defeats a target ('incapacitating foes whose HP is below 50%'), or the share of the player's own HP where the text names that (Revenge Blast). | beschrieben |
 | TryStatedHealthCost(uint, out float) | The share of the player's maximum HP the tooltip of actionId says it consumes ("Consumes 50% of your maximum HP when executed", Wild Rage), as a ratio; false when it states none (concept 01, A941). | 1× bestätigt |
-| TryStatedHighestKept(uint, Regex, out float) | The highest figure a pattern matches in the text, kept like TryStatedKept. | beschrieben |
+| TryStatedHighestKept(uint, Regex, out float) | The highest figure a pattern matches in the text, kept likewise. | beschrieben |
 | TryStatedHighestPotency(uint, out float) | The potency actionId reaches at a full gauge ("Potency increases up to 1,000 as TP nears maximum", the Beastmaster's axes and Tricks); false when the text states none (A1533). | 1× bestätigt |
+| TryStatedKept(uint, Regex, bool, out float) | The first figure the pattern matches, or the highest. | beschrieben |
 | TryStatedKept(uint, Regex, out float) | A figure read once per action, job and level, for a check asked every frame (Revenge Blast's and Wild Rage's ActionCheck): the text does not change at a level, and a Match per frame allocates. | beschrieben |
 | TryStatedManaGain(uint, out float) | The mana the text of actionId adds to a gauge of the red mage. | 1× bestätigt |
 | TryStatedPeakHealth(uint, out float) | The share of its HP at which actionId reaches its highest potency on a target ("reaching its maximum value when the target has 50% HP or less"), as a ratio; false when it states none (concept 25, "PvP: Jobs", A1501). | 1× bestätigt |

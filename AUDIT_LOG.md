@@ -46858,6 +46858,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Wirkung im Kampf:* bei lesbarem Blatt keine; ein Fehlschlag ist nicht beobachtet.
 - *Prüfgrad:* Bau, Differenz gelesen.
 
+### A1814 · Aktionstexte: ein Leseweg, ein Zwischenspeicher-Muster (01.01.2027)
+
+- *Befund:* Eine Klonsuche, die Bezeichner ausblendet (`jscpd` sieht umbenannte Kopien nicht), zeigt in `ActionTooltip` acht Fragen mit je eigenem Zwischenspeicher, eigenem Fangen und eigener Regel, was behalten wird. Zwei behielten ein gescheitertes Lesen: `LastsUntilReuse` jedes, `HealsToo` ein fehlendes Blatt.
+- *Wirkung im Kampf:* Scheitert das erste Lesen zu Totalabwehr, legt der Blaumagier sie bis zum Ende der Sitzung nicht vor dem Kampf an. Nicht beobachtet.
+- *Behoben:* `EnglishSheet.TryRow` (Zeile eines englischen Blatts, für Status und Aktionen; stellt einmal fest, dass ein Client keine englischen Blätter führt), `SheetText`, `EvaluatedText`, `KeptAnswer`; erste und höchste Zahl teilen sich einen Speicherweg.
+- *Gegenthese:* „Alle Fragen auf den ausgewerteten Text legen“: Die Einstufung einer Aktion fällt beim Anlegen, auch außerhalb des Spielthreads, wo die Auswertung nicht läuft; und „ohne Stufe“ ist dort die richtige Antwort. Deshalb bleiben zwei Leser.
+- *Nicht umgestellt:* Tabellenleser, die ein ganzes Blatt durchlaufen (Crucible, `TraitDurations`, `PvPDamageTaken`, `GazeWatch`).
+- *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

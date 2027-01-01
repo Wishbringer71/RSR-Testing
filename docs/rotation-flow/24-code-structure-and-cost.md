@@ -400,6 +400,12 @@ Das trägt `BossModPreset`; die Bewegung behält, was sie unterscheidet: wann si
 erster Flächenangriff um sie greift. Die Spalte ist der Parameter. Null heißt „noch nicht lesbar“ und wird nicht behalten: Mit
 einer behaltenen Null erkennte RSR für die ganze Sitzung nicht mehr, dass der Tank ein Rudel zusammenzieht.
 
+**Was eine Aktion laut englischem Wirktext tut, folgt demselben Muster** (A1814). `ActionTooltip.KeptAnswer` nimmt den Zwischenspeicher der
+Frage, den Leser und das Urteil. Es gibt zwei Leser: den Text des Blatts, auf jedem Thread und ohne Stufe, und den vom Spiel
+ausgewerteten, der die Zahlen der Stufe trägt. Ein gescheitertes Lesen wird nie behalten: Bliebe für die Totalabwehr
+(endet erst bei erneutem Einsatz) ein „nein“ stehen, legte der Blaumagier sie bis zum Ende der Sitzung nicht vor dem Kampf an. Die Zeile selbst
+holt `EnglishSheet.TryRow`, für Aktionen und Status; es stellt einmal fest, ob der Client überhaupt englische Blätter führt.
+
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt, für
 diesen einen Aufruf. Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das schwächste
