@@ -46844,6 +46844,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Gegenthese:* „Auch `TraceWhyNot` ist doppelt“: Fünf Zeilen ohne Entscheidung, deren Merker jede Bewegung an eigenen Stellen zurücksetzt; eine gemeinsame Fassung wäre nicht kürzer.
 - *Prüfgrad:* Bau, Differenz ganz gelesen; im Spiel nicht beobachtet.
 
+### A1812 · Maskierter Karneval: ein Auswahlmaß für Ersatz und Grundset (01.01.2027)
+
+- *Befund:* `StandIn` und `AddBasics` trugen dieselbe Auswahl – im Set zuerst, dann der größte Wert – als zwei Schleifen.
+- *Behoben:* `BestOf` mit der Eignung als Parameter.
+- *Wirkung:* keine; der Vorschlag ist derselbe. Der Aufruf läuft nur beim Öffnen des Fensters, nicht je Frame, deshalb darf die Eignung ein Abschluss sein.
+- *Prüfgrad:* Bau, Differenz gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

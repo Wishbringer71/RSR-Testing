@@ -315,22 +315,7 @@ public partial class BlueMageRotation
 				continue;
 			}
 
-			IBaseAction? best = null;
-			var bestInSet = false;
-			var bestWorth = 0f;
-			foreach (var action in learned.Values)
-			{
-				if (WorthAs(basic, action) is not { } worth)
-				{
-					continue;
-				}
-
-				var inSet = Array.IndexOf(slots, action.ID) >= 0;
-				if (best == null || (inSet && !bestInSet) || (inSet == bestInSet && worth > bestWorth))
-				{
-					(best, bestInSet, bestWorth) = (action, inSet, worth);
-				}
-			}
+			var best = BestOf(learned, slots, action => WorthAs(basic, action));
 
 			var kind = basic switch
 			{
@@ -342,7 +327,8 @@ public partial class BlueMageRotation
 			};
 			picks.Add(best == null
 				? new CarnivalePick(false, 0, Loc.Say($"not learned: {kind} (every stage guide expects one)"), false)
-				: new CarnivalePick(false, best.ID, Loc.Say($"{best.Name} - {kind} (every stage guide expects one)") + ImmuneNote(stage, best.ID), bestInSet));
+				: new CarnivalePick(false, best.ID, Loc.Say($"{best.Name} - {kind} (every stage guide expects one)") + ImmuneNote(stage, best.ID),
+					Array.IndexOf(slots, best.ID) >= 0));
 		}
 	}
 
@@ -651,21 +637,15 @@ public partial class BlueMageRotation
 		return acts;
 	}
 
-	// A learned spell that does what the example does (concept 22, "Ersatz derselben Art", A1354), the most of it first and
-	// one in the set before any other. None puts the player down (Self-destruct, Final Sting).
-	private static IBaseAction? StandIn(CarnivaleSets.Kind kind, uint example, Dictionary<uint, IBaseAction> learned, uint[] slots)
+	// The learned spell of the greatest worth, one in the set before any other; null when none has a worth.
+	private static IBaseAction? BestOf(Dictionary<uint, IBaseAction> learned, uint[] slots, Func<IBaseAction, float?> worthOf)
 	{
-		if (kind == CarnivaleSets.Kind.Named || Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(example) is not { } model)
-		{
-			return null;
-		}
-
 		IBaseAction? best = null;
 		var bestInSet = false;
 		var bestWorth = 0f;
 		foreach (var action in learned.Values)
 		{
-			if (ActionTooltip.IncapacitatesSelf(action.ID) || WorthAs(kind, action, model) is not { } worth)
+			if (worthOf(action) is not { } worth)
 			{
 				continue;
 			}
@@ -678,6 +658,18 @@ public partial class BlueMageRotation
 		}
 
 		return best;
+	}
+
+	// A learned spell that does what the example does (concept 22, "Ersatz derselben Art", A1354), the most of it first and
+	// one in the set before any other. None puts the player down (Self-destruct, Final Sting).
+	private static IBaseAction? StandIn(CarnivaleSets.Kind kind, uint example, Dictionary<uint, IBaseAction> learned, uint[] slots)
+	{
+		if (kind == CarnivaleSets.Kind.Named || Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(example) is not { } model)
+		{
+			return null;
+		}
+
+		return BestOf(learned, slots, action => ActionTooltip.IncapacitatesSelf(action.ID) ? null : WorthAs(kind, action, model));
 	}
 
 	// How much of what the kind asks for the spell gives; null when it is not of the kind.

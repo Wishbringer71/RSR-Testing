@@ -65,7 +65,7 @@
 {"k":"BLU_Reborn.WaitsForFlute(float)","c":"04f174a2ae25","t":"06337fe8860f","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLU_Reborn.WaxingLeft","c":"dea849ec9a44","s":"2026-12-31T18:00Z"}
 {"k":"BlueMageRotation","c":"5728499009e4","x":"Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, derives the role from the mimicry, corrects spell data and holds the spell set and Moon Flute planning.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BlueMageRotation.AddBasics(int, Dictionary<uint, IBaseAction>, uint[], List<CarnivalePick>)","c":"6b8fe1603e24","t":"7f74b8fce763","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.AddBasics(int, Dictionary<uint, IBaseAction>, uint[], List<CarnivalePick>)","c":"d30cd3ad0407","t":"7f74b8fce763","w":"session-1812","s":"2027-01-01T09:43Z","v":[]}
 {"k":"BlueMageRotation.AddChains(int, CarnivaleSets.Pick[], Dictionary<uint, IBaseAction>, uint[], List<CarnivalePick>)","c":"e6dce16faa1e","t":"72e3917c476e","w":"session-1752","s":"2027-01-01T04:55Z","v":[]}
 {"k":"BlueMageRotation.AddCoverageFillers(int, Dictionary<uint, IBaseAction>, uint[], List<CarnivalePick>)","c":"fc28ec2a5a71","t":"368505865082","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.AddOverTime(IBaseAction, StatusID, float)","c":"3a486a357bf5","t":"0dd449a2452e","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
@@ -77,6 +77,7 @@
 {"k":"BlueMageRotation.Basic","c":"ddcb27e5a05e","t":"831701674b32","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.BeingMortalPotency()","c":"7e960f79d0dd","t":"18e56b7839ac","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BlueMageRotation.BestFiller(Dictionary<uint, IBaseAction>, Aspect?, uint)","c":"fd3fe9bb51b0","t":"089f80415165","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.BestOf(Dictionary<uint, IBaseAction>, uint[], Func<IBaseAction, float?>)","c":"95db8224dca7","t":"5464eadad126","w":"session-1812","s":"2027-01-01T09:43Z","v":[]}
 {"k":"BlueMageRotation.BlueId","c":"f8f5eb33669c","s":"2026-12-31T18:00Z"}
 {"k":"BlueMageRotation.Boosted(int, float, float, float, float, bool)","c":"30069098e0ef","t":"57338d1c1182","w":"session-1751","s":"2027-01-01T04:51Z","v":[]}
 {"k":"BlueMageRotation.BristleGain(float)","c":"fe20177b82b6","t":"03740ad918ec","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
@@ -285,7 +286,7 @@
 {"k":"BlueMageRotation.SpickAndSpanMaxStacks","c":"6a02425f7d95","t":"0fd0f1d81c73","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.StageEnemies(int)","c":"15c7c7ff0737","t":"4d1d84e7947d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.StageNames()","c":"506f474fb90d","t":"54f62b0b7e44","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
-{"k":"BlueMageRotation.StandIn(CarnivaleSets.Kind, uint, Dictionary<uint, IBaseAction>, uint[])","c":"6456f345bfac","t":"51f62adb061f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BlueMageRotation.StandIn(CarnivaleSets.Kind, uint, Dictionary<uint, IBaseAction>, uint[])","c":"947a38c46a7c","t":"51f62adb061f","w":"session-1812","s":"2027-01-01T09:43Z","v":[]}
 {"k":"BlueMageRotation.StopEnemyCastByJob(IBattleChara, float, float, out IAction?)","c":"4c6b2529f72c","t":"3444070178ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BlueMageRotation.StunStopsCast(IBattleChara, float, float, out IAction?)","c":"e8a6503269e9","t":"a5730e72777a","w":"session-1705","s":"2026-12-31T21:02Z","v":[]}
 {"k":"BlueMageRotation.TankStance","c":"57925644d778","s":"2026-12-31T18:00Z"}

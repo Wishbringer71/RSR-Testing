@@ -118,6 +118,8 @@ oder empfohlen nennt, und schreibt sie auf „Apply" ins aktive Set (A627).
   weder ein Punkt der Stufe nennt noch der Vorschlag enthält (`FreeSlot`, A627). Lehnt das Spiel einen Platz ab, hält das
   Schreiben mit einer Meldung im Fenster an. „Apply“ gilt dem Verbesserer als Änderung des Spielers (A510; Abschnitt „Masked
   Carnivale: die Stufe und ihre Gegner“), und das Set für die Stufe bleibt stehen.
+- *Ein Auswahlmaß* (`BestOf`, A1812): Ersatz und Grundset wählen unter den gelernten Zaubern gleich – einer, der schon im Set steht,
+  geht jedem anderen vor, sonst der mit dem größten Wert; was einen Zauber geeignet macht, bringt die Frage mit.
 - *Das Grundset* (`AddBasics`, A1355): Die Führer setzen das Set der Grundlagenseite voraus und nennen es nicht – Äther-Mimikry,
   ein Heilzauber, ein magischer und ein physischer Füllzauber, Spucksardine (Blue Academy, „Basics“: „At minimum you should
   have these on your bar“; „If a stage requires specific spells it will be mentioned on its guide page“). Jede dieser fünf Arten, die

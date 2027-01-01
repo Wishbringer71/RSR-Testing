@@ -14,7 +14,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| AddBasics(int, Dictionary\<uint, IBaseAction\>, uint\[\], List\<CarnivalePick\>) | A kind of the basics no point covers yet gets a point of its own, so "Apply" keeps or adds it: the best of its kind in the set, else the best learned. | 1× bestätigt |
+| AddBasics(int, Dictionary\<uint, IBaseAction\>, uint\[\], List\<CarnivalePick\>) | A kind of the basics no point covers yet gets a point of its own, so "Apply" keeps or adds it: the best of its kind in the set, else the best learned. | beschrieben |
 | AddChains(int, CarnivaleSets.Pick\[\], Dictionary\<uint, IBaseAction\>, uint\[\], List\<CarnivalePick\>) | Spells for a weakness to control no point of the guide uses (concept 22, "Kontrollketten im Satz", A1514): where the stage names neither Ultravibration nor a required point, the Ram's Voice and Ultravibration for an enemy open to … | beschrieben |
 | AddCoverageFillers(int, Dictionary\<uint, IBaseAction\>, uint\[\], List\<CarnivalePick\>) | A762 (concept 22, "Jeder Gegner braucht einen Zauber, der ihn trifft"): an enemy of the stage immune to every damaging spell of the proposal gets a recommended point: the filler with the most damage per time on it, first of those in the … | 1× bestätigt |
 | AddOverTime(IBaseAction, StatusID, float) | A damage over time without a recast is ready when its own effect ends. Only one Breath of Magic runs at a time, so its bearer decides; Song of Torment is asked at the enemy RSR attacks. | beschrieben |
@@ -25,6 +25,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | BadBreathStopsCast(IBattleChara, float, float, out IAction?) | Bad Breath, whose text says it interrupts, on a cast the game marks interruptible, when it lands in time: where Flying Sardine is not in the set or cannot go (concept 01, "MP, Minderung und Unterbrechung", A1513). | 1× bestätigt |
 | BeingMortalPotency() | Returns what Being Mortal deals over the enemies in its reach, at least one counted even when none is there, whether or not it is ready; 0 where it is not in the set, switched off or its text states no potency. | beschrieben |
 | BestFiller(Dictionary\<uint, IBaseAction\>, Aspect?, uint) | The learned filler - a GCD without a recast of its own, with a potency in its text - with the most potency per time times its factor on the enemy (none when immune, the weakness factor when weak; an enemy of 0 is no enemy, factor 1), of … | 1× bestätigt |
+| BestOf(Dictionary\<uint, IBaseAction\>, uint\[\], Func\<IBaseAction, float?\>) | The learned spell of the greatest worth, one in the set before any other; null when none has a worth. | beschrieben |
 | BlueId | = IsTank ? CombatRole.Tank : IsHealer ? CombatRole.Healer : CombatRole.DPS | abgeleitet |
 | Boosted(int, float, float, float, float, bool) | Bristle before the spell, where its raise is worth more than the filler in its GCD. | beschrieben |
 | BristleGain(float) | What Bristle adds to a spell of that potency; 0 without Bristle in the set or a figure in its text. | 1× bestätigt |
@@ -232,7 +233,7 @@ Base of the Blue Mage rotations: exposes Aetheric Mimicry and burst statuses, de
 | SpickAndSpanMaxStacks | The most stacks of Spick-and-span the Status sheet allows, 0 without a row (Deep Clean then never goes). | 1× bestätigt |
 | StageEnemies(int) | The enemies of each act of a Masked Carnivale stage, from the sheets (concept 22, "Die Gegner einer Stufe stehen in den Blättern", A627, A647): the AOZContent row whose Order is the stage names per act a fight type and a row - fight type 1 … | 1× bestätigt |
 | StageNames() | The stage names in the client's language: the Masked Carnivale's duties, ordered by their content. | 1× bestätigt |
-| StandIn(CarnivaleSets.Kind, uint, Dictionary\<uint, IBaseAction\>, uint\[\]) | A learned spell that does what the example does (concept 22, "Ersatz derselben Art", A1354), the most of it first and one in the set before any other. None puts the player down (Self-destruct, Final Sting). | 1× bestätigt |
+| StandIn(CarnivaleSets.Kind, uint, Dictionary\<uint, IBaseAction\>, uint\[\]) | A learned spell that does what the example does (concept 22, "Ersatz derselben Art", A1354), the most of it first and one in the set before any other. None puts the player down (Self-destruct, Final Sting). | beschrieben |
 | StopEnemyCastByJob(IBattleChara, float, float, out IAction?) | Flying Sardine stops a cast the game marks interruptible, at once and with "Interrupt enemy casts" on; else Bad Breath or a stun of the set that can land in time (concept 08, "Der Blaumagier stoppt mit eigenen Zaubern", A1356). | 1× bestätigt |
 | StunStopsCast(IBattleChara, float, float, out IAction?) | A stun of the set that ends the enemy's cast before it goes off: those that deal damage first, Sticky Tongue last, as it draws the enemy in. | beschrieben |
 | TankStance | = MightyGuardPvE | abgeleitet |
