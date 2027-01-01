@@ -10,13 +10,14 @@ Ein Typ aus Rotations.Tank.DarkKnight.
 
 Is the base class of the Dark Knight rotations: job gauge, stacks and statuses, the settings of every Dark Knight action in PvE and PvP, the tank rules for enmity and pick-up, and the debug display. (beschrieben)
 
-[DarkKnightRotation.PvP.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DarkKnightRotation.PvP.cs) · [DarkKnightRotation.TankEnmity.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DarkKnightRotation.TankEnmity.cs) · [DarkKnightRotation.TankPickUp.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DarkKnightRotation.TankPickUp.cs) · [DarkKnightRotation.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DarkKnightRotation.cs)
+[DarkKnightRotation.PvP.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DarkKnightRotation.PvP.cs) · [DarkKnightRotation.TankEnmity.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DarkKnightRotation.TankEnmity.cs) · [DarkKnightRotation.TankPickUp.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DarkKnightRotation.TankPickUp.cs) · [DarkKnightRotation.Universal.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DarkKnightRotation.Universal.cs) · [DarkKnightRotation.cs](../../RotationSolver/Rotations/Tank/DarkKnight/DarkKnightRotation.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AreaCombo(out IAction?) | = StalwartSoulPvE.CanUse(out act) \|\| UnleashPvE.CanUse(out act) | abgeleitet |
 | AreaComboPays | = HoldsForOthersOrOutdamages(UnleashPvE, StalwartSoulPvE, HardSlashPvE, SyphonStrikePvE, SouleaterPvE) | abgeleitet |
 | Blood | = JobGauge.Blood | abgeleitet |
+| BloodIsSpent | Whether RSR spends Blood, with Quietus or Bloodspiller (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1858). | beschrieben |
 | BloodWeaponStacks | Holds the remaining amount of BloodWeapon stacks | 1× bestätigt |
 | ComeuppancePvPReady | = Service.GetAdjustedActionId(ActionID.SouleaterPvP) == ActionID.ComeuppancePvP | abgeleitet |
 | ComeuppanceReady | = Service.GetAdjustedActionId(ActionID.BloodspillerPvE) == ActionID.ComeuppancePvE | abgeleitet |
@@ -74,7 +75,7 @@ Is the base class of the Dark Knight rotations: job gauge, stacks and statuses, 
 | ModifyShadowstridePvE(ref ActionSetting) | Settings of the action ShadowstridePvE: sets UnlockedByQuestID, SpecialType. | abgeleitet |
 | ModifyShadowWallPvE(ref ActionSetting) | Settings of the action ShadowWallPvE: sets StatusProvide, IsFriendly. | abgeleitet |
 | ModifySouleaterPvE(ref ActionSetting) | Settings of the action SouleaterPvE: sets ComboIds. | abgeleitet |
-| ModifyStalwartSoulPvE(ref ActionSetting) | Settings of the action StalwartSoulPvE: sets ActionCheck, ComboIds, CreateConfig. | abgeleitet |
+| ModifyStalwartSoulPvE(ref ActionSetting) | Settings of the action StalwartSoulPvE: sets ActionCheck, CapOnlyWhileSpent(ref setting, static () =\> BloodIsSpent), ComboIds, CreateConfig. | abgeleitet |
 | ModifySyphonStrikePvE(ref ActionSetting) | Settings of the action SyphonStrikePvE: sets ComboIds. | abgeleitet |
 | ModifyTheBlackestNightPvE(ref ActionSetting) | Settings of the action TheBlackestNightPvE: sets TargetStatusProvide, StatusFromSelf, UnlockedByQuestID, IsFriendly. | abgeleitet |
 | ModifyTorcleaverPvE(ref ActionSetting) | Settings of the action TorcleaverPvE: sets ActionCheck, MPOverride, ComboIds. | abgeleitet |

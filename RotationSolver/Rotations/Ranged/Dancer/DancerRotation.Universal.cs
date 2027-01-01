@@ -3,6 +3,13 @@ namespace RotationSolver.Rotations.Ranged.Dancer;
 
 public partial class DancerRotation
 {
+	/// <summary>
+	/// Whether the 50 Esprit of Tillana would run over a gauge Saber Dance spends; with Saber Dance switched off Tillana goes at any Esprit
+	/// (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1858).
+	/// </summary>
+	private static bool TillanaRunsOver => Esprit > 50
+		&& (DataCenter.CurrentRotation is not DancerRotation dancing || Presses(dancing.SaberDancePvE));
+
 	// Concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen", Tanzabschlüsse (A1428). No finish while
 	// it would reach an enemy it has to spare; no dance begins then either, because it could not be ended. Every finish
 	// reaches the same 15 yalms, so the standard one answers for the dance. In a countdown the dance begins all the same.

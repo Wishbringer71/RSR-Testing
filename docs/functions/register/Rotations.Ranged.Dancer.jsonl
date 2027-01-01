@@ -113,6 +113,7 @@
 {"k":"DNC_Reborn.FinishTheDance(out IAction?)","c":"7d58ece2cf8b","t":"7e3d1ecb6c3c","x":"Offers the dance finish once all steps are done: with an enemy nearer than 14 yalms, or without one in the last second of the step status. Returns false before the last step and while it holds the finish.","why":"'Hold until target is in range' is incomplete: it finishes without a target in the last second of the status and only once 2 or 4 steps are done (DNC_Reborn.cs:527-538).","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"DNC_Reborn.GeneralGCD(out IAction?)","c":"723ffbabad50","t":"3bd8f95f84b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DNC_Reborn.HandleTillana(out IAction?)","c":"8d5a01f3b49d","t":"1596cf7f0b79","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DNC_Reborn.HasThreefoldFanDance","c":"23c3e9daa8ef","t":"edc8d04ca104","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"DNC_Reborn.HealAreaAbility(IAction, out IAction?)","c":"93a516cad268","s":"2026-12-31T20:24Z"}
 {"k":"DNC_Reborn.HealSingleAbility(IAction, out IAction?)","c":"37db72542013","s":"2026-12-31T20:24Z"}
 {"k":"DNC_Reborn.InBurstStatus","c":"08cf2ff265eb","s":"2026-12-31T18:00Z"}
@@ -208,7 +209,7 @@
 {"k":"DancerRotation.ModifyStarfallDancePvP(ref ActionSetting)","c":"cbb836defbb5","s":"2026-12-31T18:00Z"}
 {"k":"DancerRotation.ModifyTechnicalFinishPvE(ref ActionSetting)","c":"ed2dcbc6eb70","s":"2026-12-31T18:00Z"}
 {"k":"DancerRotation.ModifyTechnicalStepPvE(ref ActionSetting)","c":"cb763a4f45e7","s":"2026-12-31T18:00Z"}
-{"k":"DancerRotation.ModifyTillanaPvE(ref ActionSetting)","c":"4196ff02413c","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyTillanaPvE(ref ActionSetting)","c":"5075bb01391f","s":"2027-01-01T14:59Z"}
 {"k":"DancerRotation.ModifyTripleTechnicalFinishPvE(ref ActionSetting)","c":"05df44e50a5b","s":"2026-12-31T18:00Z"}
 {"k":"DancerRotation.ModifyWindmillPvE(ref ActionSetting)","c":"57a4f9860618","s":"2026-12-31T18:00Z"}
 {"k":"DancerRotation.NamedDancePartner(string)","c":"bba6befa9fde","t":"44fa498f2321","w":"session-2026-12-31","s":"2026-12-31T19:26Z","v":[]}
@@ -218,3 +219,4 @@
 {"k":"DancerRotation.TechnicalDanceMayBegin","c":"12c211fd2b0c","s":"2026-12-31T18:00Z"}
 {"k":"DancerRotation.TechnicalFinishPvEReady","c":"1e80f890a4ad","s":"2026-12-31T18:00Z"}
 {"k":"DancerRotation.TillanaPvEReady","c":"75197e967725","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.TillanaRunsOver","c":"539f82a8060b","t":"2960c5218330","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}

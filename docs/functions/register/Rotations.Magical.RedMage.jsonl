@@ -93,6 +93,10 @@
 {"k":"RDM_Reborn.AttackAbility(IAction, out IAction?)","c":"a84208a609ae","s":"2026-12-31T20:24Z"}
 {"k":"RDM_Reborn.BurstMedicineWindow","c":"f62d76945fdc","s":"2026-12-31T18:00Z"}
 {"k":"RDM_Reborn.CanHealSingleSpell","c":"29d2f8525ff2","s":"2026-12-31T18:00Z"}
+{"k":"RDM_Reborn.CanVerBoth","c":"47981b1cbf2a","t":"adb51c240b5c","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
+{"k":"RDM_Reborn.CanVerEither","c":"283dff655faf","t":"86ea3915d475","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
+{"k":"RDM_Reborn.CanVerFire","c":"319e780007c2","t":"7a01fb81123d","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
+{"k":"RDM_Reborn.CanVerStone","c":"57640aabf8b6","t":"c07c00b15f87","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"RDM_Reborn.CountDownAction(float)","c":"ee9c1ba4713b","x":"Returns Veraero once the countdown is down to its cast time plus lead; before that, or when it cannot be cast, the base's choice.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"RDM_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"d9d9bd0900c6","s":"2026-12-31T20:24Z"}
 {"k":"RDM_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"cc0d2d547117","s":"2026-12-31T20:24Z"}

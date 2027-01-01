@@ -18,6 +18,8 @@
 {"k":"RPR_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"e5974ffc0e9c","s":"2027-01-01T09:19Z"}
 {"k":"RPR_Reborn.GeneralGCD(out IAction?)","c":"dd948fe1ad1d","s":"2027-01-01T11:31Z"}
 {"k":"RPR_Reborn.HarvestMoonGoes(bool, out IAction?)","c":"fe58833ddf25","t":"0ae5534f7633","w":"session-1742","s":"2027-01-01T03:34Z","v":[]}
+{"k":"RPR_Reborn.HasExecutioner","c":"373b3f17a72c","t":"0907641078ce","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
+{"k":"RPR_Reborn.HasImmortalSacrifice","c":"f31b7381e3d7","t":"8d38a42fd5ce","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"RPR_Reborn.HasOwnAntiKnockbackGate","c":"29abc2b3eeb9","s":"2026-12-31T18:00Z"}
 {"k":"RPR_Reborn.HasOwnInterruptGate","c":"a6bcb9e59183","s":"2026-12-31T18:00Z"}
 {"k":"RPR_Reborn.HealSingleAbility(IAction, out IAction?)","c":"5df1d656c614","s":"2026-12-31T20:24Z"}
@@ -34,6 +36,7 @@
 {"k":"ReaperRotation.BridgesToCommunio(out IAction?)","c":"5086bcc8ff4c","t":"c76b1aef8274","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"ReaperRotation.CrossReapingPvEReady","c":"50c3e19c07ae","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.DisplayBaseStatus()","c":"9e72e07cdf8d","x":"Draws the Reaper's debug lines: Enshroud time, soul gauges, status flags and which replaced actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"ReaperRotation.EnshroudPressed","c":"02eee3f811d7","s":"2027-01-01T14:59Z"}
 {"k":"ReaperRotation.EnshroudedTiemRemaining","c":"34ca2d816d01","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ExecutionersGallowsPvEReady","c":"19e51e6f8283","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ExecutionersGibbetPvEReady","c":"af38eda495a9","s":"2026-12-31T18:00Z"}
@@ -41,6 +44,7 @@
 {"k":"ReaperRotation.GrimReapingPvEReady","c":"f47c98c3e4fd","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.HarvestMoonPays(out IAction?)","c":"9e6e0f64a9a2","t":"19d664f98dad","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"ReaperRotation.HarvestMoonPvEReady","c":"006699133c2f","s":"2026-12-31T18:00Z"}
+{"k":"ReaperRotation.HarvestMoonRunsOver","c":"de41168b36b3","t":"38bff12fd956","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"ReaperRotation.HasArcaneCircle","c":"cc8b5e3c2501","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.HasBloodsownCircleOther","c":"84d044945fea","t":"3733e6b6ca6e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"ReaperRotation.HasBloodsownCircleSelf","c":"cfa8156f4f76","t":"edb89968c533","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
@@ -74,20 +78,20 @@
 {"k":"ReaperRotation.ModifyCrossReapingPvP(ref ActionSetting)","c":"224cfd38e2b9","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifyDeathWarrantPvP(ref ActionSetting)","c":"de9a5b59a596","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifyEnshroudPvE(ref ActionSetting)","c":"58d34e5d35f7","s":"2026-12-31T18:00Z"}
-{"k":"ReaperRotation.ModifyExecutionersGallowsPvE(ref ActionSetting)","c":"8b3be95ee066","s":"2026-12-31T18:00Z"}
-{"k":"ReaperRotation.ModifyExecutionersGibbetPvE(ref ActionSetting)","c":"a4ca5b3f5582","s":"2026-12-31T18:00Z"}
-{"k":"ReaperRotation.ModifyExecutionersGuillotinePvE(ref ActionSetting)","c":"2a582389dde2","s":"2026-12-31T18:00Z"}
+{"k":"ReaperRotation.ModifyExecutionersGallowsPvE(ref ActionSetting)","c":"6bf6ff1bd75b","s":"2027-01-01T14:59Z"}
+{"k":"ReaperRotation.ModifyExecutionersGibbetPvE(ref ActionSetting)","c":"9828622313d5","s":"2027-01-01T14:59Z"}
+{"k":"ReaperRotation.ModifyExecutionersGuillotinePvE(ref ActionSetting)","c":"773e64ac5ddf","s":"2027-01-01T14:59Z"}
 {"k":"ReaperRotation.ModifyExecutionersGuillotinePvP(ref ActionSetting)","c":"faf89084ec84","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifyFateSealedPvP(ref ActionSetting)","c":"96a1ebb052e9","s":"2026-12-31T18:00Z"}
-{"k":"ReaperRotation.ModifyGallowsPvE(ref ActionSetting)","c":"e8f030fefdbe","s":"2026-12-31T18:00Z"}
-{"k":"ReaperRotation.ModifyGibbetPvE(ref ActionSetting)","c":"4b8960acc351","s":"2026-12-31T18:00Z"}
+{"k":"ReaperRotation.ModifyGallowsPvE(ref ActionSetting)","c":"04a4fc04121b","s":"2027-01-01T14:59Z"}
+{"k":"ReaperRotation.ModifyGibbetPvE(ref ActionSetting)","c":"54cd7568ea04","s":"2027-01-01T14:59Z"}
 {"k":"ReaperRotation.ModifyGluttonyPvE(ref ActionSetting)","c":"3f0073225d79","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifyGrimReapingPvE(ref ActionSetting)","c":"39d1d98d97d8","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifyGrimSwathePvE(ref ActionSetting)","c":"64214ac54cc7","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifyGrimSwathePvP(ref ActionSetting)","c":"5894f271f48e","s":"2026-12-31T18:00Z"}
-{"k":"ReaperRotation.ModifyGuillotinePvE(ref ActionSetting)","c":"bf5020639ddb","s":"2026-12-31T18:00Z"}
+{"k":"ReaperRotation.ModifyGuillotinePvE(ref ActionSetting)","c":"336fbcc38965","s":"2027-01-01T14:59Z"}
 {"k":"ReaperRotation.ModifyHarpePvE(ref ActionSetting)","c":"6677dec39d3c","s":"2026-12-31T18:00Z"}
-{"k":"ReaperRotation.ModifyHarvestMoonPvE(ref ActionSetting)","c":"c66b6b0b41ca","s":"2027-01-01T03:34Z"}
+{"k":"ReaperRotation.ModifyHarvestMoonPvE(ref ActionSetting)","c":"df477a29d3b7","s":"2027-01-01T14:59Z"}
 {"k":"ReaperRotation.ModifyHarvestMoonPvP(ref ActionSetting)","c":"bd4cdb3fec3c","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifyHellsEgressPvE(ref ActionSetting)","c":"b94d6758b509","s":"2027-01-01T06:52Z"}
 {"k":"ReaperRotation.ModifyHellsIngressPvE(ref ActionSetting)","c":"7a75f4017b4d","s":"2027-01-01T06:52Z"}
@@ -108,8 +112,8 @@
 {"k":"ReaperRotation.ModifyShadowOfDeathPvE(ref ActionSetting)","c":"cd5ba60afcc5","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifySlicePvE(ref ActionSetting)","c":"b1895a2812b9","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifySlicePvP(ref ActionSetting)","c":"d2e222b148a0","s":"2026-12-31T18:00Z"}
-{"k":"ReaperRotation.ModifySoulScythePvE(ref ActionSetting)","c":"55ff4c30e058","s":"2026-12-31T18:00Z"}
-{"k":"ReaperRotation.ModifySoulSlicePvE(ref ActionSetting)","c":"c610f24f18b0","s":"2026-12-31T18:00Z"}
+{"k":"ReaperRotation.ModifySoulScythePvE(ref ActionSetting)","c":"837c51a1993f","s":"2027-01-01T14:59Z"}
+{"k":"ReaperRotation.ModifySoulSlicePvE(ref ActionSetting)","c":"ff41b6039faa","s":"2027-01-01T14:59Z"}
 {"k":"ReaperRotation.ModifySoulsowPvE(ref ActionSetting)","c":"04f638524b6a","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifySpinningScythePvE(ref ActionSetting)","c":"535eb5123504","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.ModifyTenebraeLemurumPvP(ref ActionSetting)","c":"63e5c7fce1e0","s":"2026-12-31T18:00Z"}
@@ -128,8 +132,11 @@
 {"k":"ReaperRotation.RegressPvEIngressReady","c":"94b50430da4c","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.SacrificiumPvEReady","c":"d583228f8980","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.Shroud","c":"8a2f93b3ddea","s":"2026-12-31T18:00Z"}
+{"k":"ReaperRotation.ShroudRunsOver","c":"9820dab6486e","t":"c502a0e1ce23","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"ReaperRotation.SingleTargetFiller()","c":"5e691a044cb2","t":"e97d0dfff0f0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"ReaperRotation.Soul","c":"4b9224b4fc8f","s":"2026-12-31T18:00Z"}
+{"k":"ReaperRotation.SoulIsSpent","c":"148633d66ccc","s":"2027-01-01T14:59Z"}
+{"k":"ReaperRotation.SoulSliceRunsOver","c":"fe8da7948f9d","t":"a8635bead8e4","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"ReaperRotation.SoulsowFitsThePause","c":"ddb1b2d37abf","t":"e4be2b4844b9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"ReaperRotation.UnveiledGallowsPvEReady","c":"e8bab7c7d06e","s":"2026-12-31T18:00Z"}
 {"k":"ReaperRotation.UnveiledGibbetPvEReady","c":"a38771e6f26d","s":"2026-12-31T18:00Z"}

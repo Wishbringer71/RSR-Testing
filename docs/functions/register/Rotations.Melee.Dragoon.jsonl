@@ -3,7 +3,7 @@
 {"k":"DRG_DefaultPvP.EmergencyAbility(IAction, out IAction?)","c":"5e3204d9e9f0","s":"2026-12-31T20:24Z"}
 {"k":"DRG_DefaultPvP.GeneralGCD(out IAction?)","c":"c6d140515d4e","s":"2026-12-31T20:24Z"}
 {"k":"DRG_Reborn","c":"04219c31270f","s":"2026-12-31T18:00Z"}
-{"k":"DRG_Reborn.AttackAbility(IAction, out IAction?)","c":"6ba2749b4386","s":"2027-01-01T06:21Z"}
+{"k":"DRG_Reborn.AttackAbility(IAction, out IAction?)","c":"74c24d51958d","s":"2027-01-01T15:00Z"}
 {"k":"DRG_Reborn.BurstMedicineWindow","c":"bc7ee32f7968","s":"2026-12-31T18:00Z"}
 {"k":"DRG_Reborn.CountDownAction(float)","c":"296896cd387b","t":"f88b90c1c9e6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DRG_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"5881d0498494","s":"2027-01-01T09:19Z"}

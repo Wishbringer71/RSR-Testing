@@ -47313,6 +47313,19 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – bei den meisten Jobs steht das Fenster fast immer offen: dort stimmt es, beim Ninja nicht. (2) Option falsch – ein Ninja in Ten Chi Jin oder Mudra: die Sperre davor (`HasLockoutStatus`) gilt weiter. (3) nichts ändert sich – mit ausgeschalteter Option.
 - *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet.
 
+### A1858 · Alle Jobs: eine Leiste, ein Status oder ein Stapel wartete auf eine abgewählte Aktion (01.01.2027)
+
+- *Anlass:* Zweite Leserunde F1–F15, Befunde C3 bis C8 samt Hinweisen; beim Nachlesen auf alle Jobs erweitert.
+- *Verfahren:* jede obere Grenze und jede Verneinung in `ActionCheck` der Basisrotationen und jede Verneinung eines Status in den Rotationen des Forks gelesen, von den Heilern bis zu den Magiern. Umfang: 21 von 21 Kampfjobs (ohne Blaumagier und Beastmaster, dort A1540 und A1558), in 12 geändert; fremde Rotationen ausgenommen.
+- *Defekt:* Ist die Aktion abgewählt, die eine Leiste leert oder einen Status verbraucht, bleibt beides stehen und hält andere Aktionen auf. Herkunft: Upstream; die Lücken beim Schnitter über 90 Shroud hat A1840 offen gelassen, obwohl es dort um genau diese Lage ging.
+- *Wirkung im Kampf,* je nach abgewählter Aktion: Viper ohne Reawaken, auch mit ausgeschaltetem Burst, ohne Vicewinder, Coils und Uncoiled Fury; Piktomant ohne Subtractive Palette; Ninja ohne Kombo-Abschluss; Dragoon ohne jede Angriffsfähigkeit; Samurai ohne Kombo; Rotmagier ohne Zauber aus dem Stand, solange Verfire Ready steht; Schnitter mit einem leeren GCD nach jedem Blood Stalk. Die ganze Liste steht in Konzept 14.
+- *Behoben:* Die Grenze oder der Status zählt nur, solange RSR die verbrauchende Aktion drückt (`Presses`). Obere Grenzen allein laufen über `CapOnlyWhileSpent`, zusammengesetzte über eine benannte Eigenschaft je Job; einen Status fasst die Rotation des Forks unter demselben Namen enger.
+- *Optionen:* (0) Notausgang bei leerem GCD genügt – er greift erst nach einem leeren GCD, kennt keine Kombo und sieht Fähigkeiten nicht. (A) Jede Lesestelle einzeln – dieselbe Bedingung stünde bis zu fünfmal je Job. (B) Gewählt: an der Quelle je Leiste und Status.
+- *SWOT:* Stärke – eine abgewählte Aktion kostet nur noch sich selbst. Schwäche – mehr eigene Zeilen in Basisrotationen von Upstream. Chance – eine neue Kopplung findet das Muster vor. Bedrohung – drückt der Spieler die abgewählte Aktion selbst, verfällt ein Teil seiner Leiste: höchstens der Überschuss eines GCDs, vorher fiel dieser GCD aus.
+- *Falsifikation:* (1) kein Defekt – ab Werk ist alles an: stimmt, bei „Burst automatically“ aus traf es den Viper trotzdem. (2) Option falsch – die Tinktur des Samurai liest Zanshin Ready als Fenster: dort bleibt der Status des Spiels. (3) nichts ändert sich – mit eingeschalteten Aktionen; gewollt.
+- *Geprüft, kein Defekt:* Paladin, Mönch, Maschinist, Ninja mit Raiju Ready (Gründe in Konzept 14); PvP Snake Scales und Chiten.
+- *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Die Spur nennt die Auswahl der Aktionen nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

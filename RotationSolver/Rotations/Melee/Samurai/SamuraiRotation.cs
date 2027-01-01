@@ -269,11 +269,13 @@ public partial class SamuraiRotation
 	static partial void ModifyHakazePvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => Kenki <= 95;
+		CapOnlyWhileSpent(ref setting, static () => KenkiIsSpent);
 	}
 
 	static partial void ModifyJinpuPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => Kenki <= 95;
+		CapOnlyWhileSpent(ref setting, static () => KenkiIsSpent);
 		setting.ComboIds = [ActionID.HakazePvE, ActionID.GyofuPvE];
 	}
 
@@ -292,12 +294,14 @@ public partial class SamuraiRotation
 	static partial void ModifyShifuPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => Kenki <= 95;
+		CapOnlyWhileSpent(ref setting, static () => KenkiIsSpent);
 		setting.ComboIds = [ActionID.HakazePvE, ActionID.GyofuPvE];
 	}
 
 	static partial void ModifyFugaPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => Kenki <= 95;
+		CapOnlyWhileSpent(ref setting, static () => KenkiIsSpent);
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 3,
@@ -308,6 +312,7 @@ public partial class SamuraiRotation
 	{
 		setting.ComboIds = [ActionID.JinpuPvE];
 		setting.ActionCheck = () => Kenki <= 90;
+		CapOnlyWhileSpent(ref setting, static () => KenkiIsSpent);
 	}
 
 	static partial void ModifyIaijutsuPvE(ref ActionSetting setting)
@@ -319,6 +324,7 @@ public partial class SamuraiRotation
 	{
 		setting.ComboIds = [ActionID.FukoPvE];
 		setting.ActionCheck = () => Kenki <= 90;
+		CapOnlyWhileSpent(ref setting, static () => KenkiIsSpent);
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 3,
@@ -328,6 +334,7 @@ public partial class SamuraiRotation
 	static partial void ModifyKashaPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => Kenki <= 90;
+		CapOnlyWhileSpent(ref setting, static () => KenkiIsSpent);
 		setting.ComboIds = [ActionID.ShifuPvE];
 	}
 
@@ -335,6 +342,7 @@ public partial class SamuraiRotation
 	{
 		setting.ComboIds = [ActionID.FukoPvE];
 		setting.ActionCheck = () => Kenki <= 90;
+		CapOnlyWhileSpent(ref setting, static () => KenkiIsSpent);
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 3,
@@ -345,6 +353,7 @@ public partial class SamuraiRotation
 	{
 		setting.ComboIds = [ActionID.HakazePvE, ActionID.GyofuPvE];
 		setting.ActionCheck = () => Kenki <= 85;
+		CapOnlyWhileSpent(ref setting, static () => KenkiIsSpent);
 	}
 
 	static partial void ModifyMeikyoShisuiPvE(ref ActionSetting setting)
@@ -445,6 +454,7 @@ public partial class SamuraiRotation
 	static partial void ModifyFukoPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => Kenki <= 90;
+		CapOnlyWhileSpent(ref setting, static () => KenkiIsSpent);
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 3,
@@ -464,6 +474,7 @@ public partial class SamuraiRotation
 	static partial void ModifyGyofuPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => Kenki <= 95;
+		CapOnlyWhileSpent(ref setting, static () => KenkiIsSpent);
 	}
 
 	static partial void ModifyZanshinPvE(ref ActionSetting setting)

@@ -28,6 +28,7 @@
 {"k":"WarriorRotation.AreaCombo(out IAction?)","c":"8122d5308cca","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.AreaComboPays","c":"eed704c63528","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.BeastGauge","c":"89d8dedbff61","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.BeastGaugeIsSpent","c":"4deb8b3368ad","t":"08edfd417816","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"WarriorRotation.BerserkStacks","c":"c38b7347c8a3","t":"c7d5569b10b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"WarriorRotation.ChaoticCyclonePvEReady","c":"f5e7551d2949","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.DisplayBaseStatus()","c":"3737d598456e","x":"Draws the Warrior's debug lines: Inner Release and Berserk stacks, Beast Gauge, Onslaught charges and which follow-up actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
@@ -75,7 +76,7 @@
 {"k":"WarriorRotation.ModifyShakeItOffPvE(ref ActionSetting)","c":"91d43fbd3b34","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.ModifySteelCyclonePvE(ref ActionSetting)","c":"3d29e04ff303","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.ModifyStormsEyePvE(ref ActionSetting)","c":"9feee1d14c09","s":"2026-12-31T18:00Z"}
-{"k":"WarriorRotation.ModifyStormsPathPvE(ref ActionSetting)","c":"342857c315b6","s":"2026-12-31T18:00Z"}
+{"k":"WarriorRotation.ModifyStormsPathPvE(ref ActionSetting)","c":"db6808ae22aa","s":"2027-01-01T14:59Z"}
 {"k":"WarriorRotation.ModifyThrillOfBattlePvE(ref ActionSetting)","c":"8cc17bf65065","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.ModifyTomahawkPvE(ref ActionSetting)","c":"b80f2c0dc98f","s":"2026-12-31T18:00Z"}
 {"k":"WarriorRotation.ModifyUpheavalPvE(ref ActionSetting)","c":"bfe64763d56a","s":"2026-12-31T18:00Z"}

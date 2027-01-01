@@ -22,6 +22,7 @@
 {"k":"ViperRotation.AnguineTributeStacks","c":"887973cdafe0","t":"396e1c0eb0a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"ViperRotation.BacklashPays()","c":"4c10362d4d81","t":"736ed95b6157","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"ViperRotation.BloodiedMawPvEReady","c":"9ab0cdcf115d","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.CoilsOverflowOffering","c":"3a4409564366","t":"f4dcc4eed669","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"ViperRotation.DeathRattleReady","c":"dea4889900e3","t":"38fbf9d85263","x":"True while Serpent's Tail is Death Rattle (gauge value 1).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
 {"k":"ViperRotation.DisplayBaseStatus()","c":"14a36657e219","x":"Draws the Viper's debug lines: gauge values, dread combo and serpent combo state, buff times and every venom and follow-up status.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"ViperRotation.DreadActive","c":"33b0384461b5","t":"38fb378ab6eb","x":"True after Vicewinder with both Coils to come (gauge value 1).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
@@ -110,7 +111,7 @@
 {"k":"ViperRotation.ModifySecondGenerationPvP(ref ActionSetting)","c":"823f2c0507c7","s":"2026-12-31T18:00Z"}
 {"k":"ViperRotation.ModifySecondLegacyPvE(ref ActionSetting)","c":"e7a246ee0474","s":"2026-12-31T18:00Z"}
 {"k":"ViperRotation.ModifySecondLegacyPvP(ref ActionSetting)","c":"8a2e0aabc07f","s":"2026-12-31T18:00Z"}
-{"k":"ViperRotation.ModifySerpentsIrePvE(ref ActionSetting)","c":"0985928fb42c","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySerpentsIrePvE(ref ActionSetting)","c":"9448fd87754e","s":"2027-01-01T14:59Z"}
 {"k":"ViperRotation.ModifySerpentsTailPvE(ref ActionSetting)","c":"ca8ee1d25d99","s":"2026-12-31T18:00Z"}
 {"k":"ViperRotation.ModifySerpentsTailPvP(ref ActionSetting)","c":"e3c751de2f82","s":"2026-12-31T18:00Z"}
 {"k":"ViperRotation.ModifySlitherPvE(ref ActionSetting)","c":"50516b62af65","s":"2026-12-31T18:00Z"}
@@ -142,8 +143,8 @@
 {"k":"ViperRotation.ModifyUncoiledTwinbloodPvP(ref ActionSetting)","c":"a5282ca74b37","s":"2026-12-31T18:00Z"}
 {"k":"ViperRotation.ModifyUncoiledTwinfangPvE(ref ActionSetting)","c":"71e1baf038dc","s":"2026-12-31T18:00Z"}
 {"k":"ViperRotation.ModifyUncoiledTwinfangPvP(ref ActionSetting)","c":"b3671b1657c7","s":"2026-12-31T18:00Z"}
-{"k":"ViperRotation.ModifyVicepitPvE(ref ActionSetting)","c":"b2dc6914728d","s":"2026-12-31T18:00Z"}
-{"k":"ViperRotation.ModifyVicewinderPvE(ref ActionSetting)","c":"0c3f0b1af647","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyVicepitPvE(ref ActionSetting)","c":"327df9a7a9a4","s":"2027-01-01T14:59Z"}
+{"k":"ViperRotation.ModifyVicewinderPvE(ref ActionSetting)","c":"78d8593550e6","s":"2027-01-01T14:59Z"}
 {"k":"ViperRotation.ModifyWrithingSnapPvE(ref ActionSetting)","c":"507d0c4f99e6","s":"2026-12-31T18:00Z"}
 {"k":"ViperRotation.NODREAD","c":"fe4190f17cd2","t":"07d91067b2f2","x":"True while the gauge names no Vicewinder or Vicepit combo step; false during one and also during the generations of Reawaken.","why":"Reads false in Reawakened as well, though no Dread Combo runs, ViperRotation.cs:53","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"ViperRotation.NODREADalt","c":"06db43ca639b","s":"2026-12-31T18:00Z"}
@@ -151,6 +152,7 @@
 {"k":"ViperRotation.NoHone","c":"f71b43878f72","t":"62f9ecded59a","x":"True while neither Honed Steel nor Honed Reavers is active.","why":"shorter form of the comment","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
 {"k":"ViperRotation.PitActive","c":"4a3042ce3602","t":"eb174bf0e580","x":"True after Vicepit with both Dens to come (gauge value 4).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
 {"k":"ViperRotation.RattlingCoilPays()","c":"5333b312b4b2","t":"6fc842e5ee98","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.RattlingCoilRunsOver","c":"73c8cdcc5676","t":"b3b191f27fa5","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"ViperRotation.RattlingCoilStacks","c":"6214c9befbe8","t":"7673f1303849","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"ViperRotation.ReavingFangsPvEReady","c":"27410992399e","s":"2026-12-31T18:00Z"}
 {"k":"ViperRotation.ReavingMawPvEReady","c":"71a9c2aaac95","s":"2026-12-31T18:00Z"}

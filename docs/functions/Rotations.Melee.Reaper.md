@@ -40,6 +40,8 @@ Rotation "Reborn", a ReaperRotation. (abgeleitet)
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. | Auszug |
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |
 | HarvestMoonGoes(bool, out IAction?) | Harvest Moon, as an area attack on the number of enemies it asks for or on whatever it can reach. | beschrieben |
+| HasExecutioner | The game's Executioner, where RSR presses one of its strikes: switched off, it stands its whole time and would keep the combo back (A1858). | beschrieben |
+| HasImmortalSacrifice | The game's Immortal Sacrifice, where RSR presses Plentiful Harvest: switched off, it stands its whole time and would keep Blood Stalk back (A1858). | beschrieben |
 | HasOwnAntiKnockbackGate | = true | abgeleitet |
 | HasOwnInterruptGate | = true | abgeleitet |
 | HealSingleAbility(IAction, out IAction?) | As CustomRotation.HealSingleAbility: The ability that heals a single character. Asks in this order, each under conditions of its own: SecondWindPvE, BloodbathPvE, base.HealSingleAbility(). | Auszug |

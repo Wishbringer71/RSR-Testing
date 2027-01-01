@@ -454,7 +454,7 @@ public partial class NinjaRotation
 	{
 		setting.UnlockedByQuestID = 67221;
 		setting.ComboIds = [ActionID.GustSlashPvE];
-		setting.ActionCheck = () => Kazematoi <= 4;
+		setting.ActionCheck = () => !KazematoiFullForAeolianEdge;
 	}
 
 	static partial void ModifyDreamWithinADreamPvE(ref ActionSetting setting)
@@ -476,7 +476,7 @@ public partial class NinjaRotation
 
 	static partial void ModifyDokumoriPvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => Ninki <= 60 && IsLongerThan(10) && !HasTenChiJin;
+		setting.ActionCheck = () => !DokumoriRunsOver && IsLongerThan(10) && !HasTenChiJin;
 		setting.TargetStatusProvide = [StatusID.Dokumori];
 		setting.StatusFromSelf = false;
 		setting.CreateConfig = () => new ActionConfig()

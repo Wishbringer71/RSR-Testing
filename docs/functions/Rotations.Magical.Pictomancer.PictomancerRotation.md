@@ -10,7 +10,7 @@ Ein Typ aus Rotations.Magical.Pictomancer.
 
 Base of the Pictomancer rotations: exposes paint, palette, canvas and creature flags, own statuses and button replacements, and sets the use conditions of the Pictomancer actions. (beschrieben)
 
-[PictomancerRotation.PvP.cs](../../RotationSolver/Rotations/Magical/Pictomancer/PictomancerRotation.PvP.cs) · [PictomancerRotation.cs](../../RotationSolver/Rotations/Magical/Pictomancer/PictomancerRotation.cs)
+[PictomancerRotation.PvP.cs](../../RotationSolver/Rotations/Magical/Pictomancer/PictomancerRotation.PvP.cs) · [PictomancerRotation.Universal.cs](../../RotationSolver/Rotations/Magical/Pictomancer/PictomancerRotation.Universal.cs) · [PictomancerRotation.cs](../../RotationSolver/Rotations/Magical/Pictomancer/PictomancerRotation.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -140,6 +140,7 @@ Base of the Pictomancer rotations: exposes paint, palette, canvas and creature f
 | TemperaCoatEndsPvP | Whether Tempera Coat runs out within a GCD: Tempera Grassa then turns what is left of it into a new barrier. | 1× bestätigt |
 | ThunderIiInMagentaPvEReady | = Service.GetAdjustedActionId(ActionID.BlizzardIiInCyanPvE) == ActionID.ThunderIiInMagentaPvE && HasSubtractivePalette | abgeleitet |
 | ThunderInMagentaPvEReady | = Service.GetAdjustedActionId(ActionID.BlizzardInCyanPvE) == ActionID.ThunderInMagentaPvE && HasSubtractivePalette | abgeleitet |
+| TonesKeptForComet | Whether Monochrome Tones stands for a Comet in Black RSR casts. With the comet switched off the status never leaves and holds nothing back (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1858). | beschrieben |
 | WaterIiInBluePvEReady | = Service.GetAdjustedActionId(ActionID.FireIiInRedPvE) == ActionID.WaterIiInBluePvE && !HasSubtractivePalette | abgeleitet |
 | WaterInBluePvEReady | = Service.GetAdjustedActionId(ActionID.FireInRedPvE) == ActionID.WaterInBluePvE && !HasSubtractivePalette | abgeleitet |
 | WeaponMotifDrawn | True while the weapon motif is drawn on the canvas. | beschrieben |

@@ -248,6 +248,7 @@ public partial class DarkKnightRotation
 	static partial void ModifyStalwartSoulPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => Blood <= 80;
+		CapOnlyWhileSpent(ref setting, static () => BloodIsSpent);
 		setting.ComboIds = [ActionID.UnleashPvE];
 		setting.CreateConfig = () => new ActionConfig()
 		{

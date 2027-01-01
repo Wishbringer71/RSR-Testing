@@ -4,6 +4,21 @@ namespace RotationSolver.Rotations.Melee.Samurai;
 
 public sealed partial class SAM_Reborn : SamuraiRotation
 {
+	/// <summary>
+	/// The game's Zanshin Ready, where RSR presses Zanshin. Switched off, the status stands its whole time and would keep
+	/// Shoha, Kenki and the defence back (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1858).
+	/// </summary>
+	private new bool HasZanshinReady => SamuraiRotation.HasZanshinReady && Presses(ZanshinPvE);
+
+	/// <summary>
+	/// The follow-up of the last iaijutsu is ready and RSR presses it. Switched off, it stands its whole time and no new
+	/// combo would begin (concept 14, A1858).
+	/// </summary>
+	private new bool TsubamegaeshiActionReady => (KaeshiSetsugekkaReady && Presses(KaeshiSetsugekkaPvE))
+		|| (KaeshiGokenReady && Presses(KaeshiGokenPvE))
+		|| (TendoKaeshiSetsugekkaReady && Presses(TendoKaeshiSetsugekkaPvE))
+		|| (TendoKaeshiGokenReady && Presses(TendoKaeshiGokenPvE));
+
 	protected override bool ProtectiveAbility(IAction nextGCD, out IAction? act)
 	{
 		// The threshold is Tengentsu's and Third Eye's, as its text says. Feint protects the party and goes on the
@@ -24,7 +39,7 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 		return base.ProtectiveAbility(nextGCD, out act);
 	}
 
-	protected override bool BurstMedicineWindow => HasOgiNamikiri || HasZanshinReady || (!OgiNamikiriPvE.EnoughLevel && GroupBurstWindow);
+	protected override bool BurstMedicineWindow => HasOgiNamikiri || SamuraiRotation.HasZanshinReady || (!OgiNamikiriPvE.EnoughLevel && GroupBurstWindow);
 
 	[RotationDesc(ActionID.HissatsuYatenPvE)]
 	protected override bool MoveBackAbility(IAction nextGCD, out IAction? act)

@@ -220,7 +220,7 @@
 {"k":"PictomancerRotation.ModifyStoneInYellowPvE(ref ActionSetting)","c":"05ac29683dc3","s":"2026-12-31T18:00Z"}
 {"k":"PictomancerRotation.ModifyStoneInYellowPvP(ref ActionSetting)","c":"094abbf4b557","s":"2026-12-31T18:00Z"}
 {"k":"PictomancerRotation.ModifyStrikingMusePvE(ref ActionSetting)","c":"45c935f7d56b","s":"2026-12-31T18:00Z"}
-{"k":"PictomancerRotation.ModifySubtractivePalettePvE(ref ActionSetting)","c":"d0c42d41d6f1","s":"2026-12-31T18:00Z"}
+{"k":"PictomancerRotation.ModifySubtractivePalettePvE(ref ActionSetting)","c":"7ef3e77a62fa","s":"2027-01-01T14:59Z"}
 {"k":"PictomancerRotation.ModifySubtractivePalettePvP(ref ActionSetting)","c":"46c671612580","s":"2026-12-31T18:00Z"}
 {"k":"PictomancerRotation.ModifyTemperaCoatPvE(ref ActionSetting)","c":"87236cb4683a","s":"2026-12-31T18:00Z"}
 {"k":"PictomancerRotation.ModifyTemperaCoatPvP(ref ActionSetting)","c":"ec462dde35c7","s":"2026-12-31T18:00Z"}
@@ -255,6 +255,7 @@
 {"k":"PictomancerRotation.TemperaCoatEndsPvP","c":"fa05f6daf291","t":"cd0b80cd2509","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"PictomancerRotation.ThunderIiInMagentaPvEReady","c":"d0a9b5ed33e2","s":"2026-12-31T18:00Z"}
 {"k":"PictomancerRotation.ThunderInMagentaPvEReady","c":"1122db4a1b81","s":"2026-12-31T18:00Z"}
+{"k":"PictomancerRotation.TonesKeptForComet","c":"62a121e406b1","t":"21b1737e2b30","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"PictomancerRotation.WaterIiInBluePvEReady","c":"bf721d8b7729","s":"2026-12-31T18:00Z"}
 {"k":"PictomancerRotation.WaterInBluePvEReady","c":"e86fb0475edb","s":"2026-12-31T18:00Z"}
 {"k":"PictomancerRotation.WeaponMotifDrawn","c":"075a967971f0","t":"2d66a0894897","x":"True while the weapon motif is drawn on the canvas.","why":"Called a stack; it is a bool from the gauge, PictomancerRotation.cs:29","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}

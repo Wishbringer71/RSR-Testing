@@ -62,9 +62,11 @@ public sealed partial class BRD_Reborn : BardRotation
 	private float MAGERemainTime => SongDuration(MagesBalladPvE) - MAGETime;
 	private float ARMYRemainTime => SongDuration(ArmysPaeonPvE) - ARMYTime;
 
-	private bool InBurstStatus => (!BattleVoicePvE.Info.EnoughLevelAndQuest() && HasRagingStrikes)
-		|| (BattleVoicePvE.EnoughLevel && !RadiantFinalePvE.EnoughLevel && HasRagingStrikes && HasBattleVoice)
-		|| (MinstrelsCodaTrait.EnoughLevel && HasRagingStrikes && HasRadiantFinale && HasBattleVoice);
+	// Every buff that comes at all is up: one not learned, switched off or held with the burst is not waited for (concept 14, A1858).
+	private bool InBurstStatus => (HasRagingStrikes || HasBattleVoice || HasRadiantFinale)
+		&& (HasRagingStrikes || !Presses(RagingStrikesPvE, inBurst: true))
+		&& (HasBattleVoice || !Presses(BattleVoicePvE, inBurst: true))
+		&& (HasRadiantFinale || !Presses(RadiantFinalePvE, inBurst: true));
 
 	#endregion
 
@@ -615,7 +617,8 @@ public sealed partial class BRD_Reborn : BardRotation
 	// Both bites where they are laid at all; a pack and an enemy the settings leave out get none (concept 01, A1603).
 	private bool DotsReadyForBurst => DOTBarrage
 		|| (DOTBoss && AttackTarget?.IsBossFromIcon() != true)
-		|| (AttackTarget?.HasStatus(true, StatusID.Windbite, StatusID.Stormbite) == true && AttackTarget?.HasStatus(true, StatusID.VenomousBite, StatusID.CausticBite) == true)
+		|| (BiteLiesOrNeverComes(StormbitePvE, WindbitePvE, StatusID.Windbite, StatusID.Stormbite)
+			&& BiteLiesOrNeverComes(CausticBitePvE, VenomousBitePvE, StatusID.VenomousBite, StatusID.CausticBite))
 		|| QuickNockPvE.CanUse(out _, skipStatusProvideCheck: true)
 		|| LadonsbitePvE.CanUse(out _, skipStatusProvideCheck: true);
 

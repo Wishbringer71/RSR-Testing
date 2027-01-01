@@ -41,6 +41,10 @@ Rotation "Reborn", a RedMageRotation. (abgeleitet)
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. | Auszug |
 | BurstMedicineWindow | = HasEmbolden | abgeleitet |
 | CanHealSingleSpell | = base.CanHealSingleSpell && GcdHealsAllowed(GCDHeal) | abgeleitet |
+| CanVerBoth | Both procs stand for a spell RSR casts. | beschrieben |
+| CanVerEither | One of the two procs stands for a spell RSR casts. | beschrieben |
+| CanVerFire | The game's Verfire Ready, where RSR casts Verfire. Switched off, the status stands its whole time and would keep Jolt back (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1858). | beschrieben |
+| CanVerStone | The game's Verstone Ready, where RSR casts Verstone; see CanVerFire. | beschrieben |
 | CountDownAction(float) | Returns Veraero once the countdown is down to its cast time plus lead; before that, or when it cannot be cast, the base's choice. | beschrieben |
 | DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: UseAddle(), MagickBarrierPvE, base.DefenseAreaAbility(). | Auszug |
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: UseAddle(), base.DefenseSingleAbility(). | Auszug |

@@ -363,7 +363,7 @@ public partial class DancerRotation
 
 	static partial void ModifyTillanaPvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => Esprit <= 50 && TillanaPvEReady && FinishHitsOrRunsOut(StatusID.FlourishingFinish);
+		setting.ActionCheck = () => !TillanaRunsOver && TillanaPvEReady && FinishHitsOrRunsOut(StatusID.FlourishingFinish);
 		setting.MPOverride = () => 0;
 		setting.CreateConfig = () => new ActionConfig()
 		{

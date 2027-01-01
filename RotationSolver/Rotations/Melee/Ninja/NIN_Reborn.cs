@@ -1152,8 +1152,8 @@ public sealed partial class NIN_Reborn : NinjaRotation
 		//Single
 		if (AeolianEdgePvE.EnoughLevel)
 		{
-			// If ArmorCrushPvE is not yet available, checks if AeolianEdgePvE can be used.
-			if (!ArmorCrushPvE.EnoughLevel)
+			// Without Armor Crush, not learned or switched off, no Kazematoi comes and Aeolian Edge ends every combo.
+			if (!Presses(ArmorCrushPvE))
 			{
 				if (AeolianEdgePvE.CanUse(out act))
 				{
@@ -1179,6 +1179,10 @@ public sealed partial class NIN_Reborn : NinjaRotation
 					return true;
 				}
 				else if (Kazematoi < 4 && ArmorCrushPvE.CanUse(out act))
+				{
+					return true;
+				}
+				else if (!Presses(AeolianEdgePvE) && ArmorCrushPvE.CanUse(out act))
 				{
 					return true;
 				}

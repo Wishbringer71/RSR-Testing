@@ -12,7 +12,7 @@
 {"k":"BLM_Reborn.CanReachDoubleFlareStarPostManafont","c":"507a54424438","s":"2026-12-31T18:00Z"}
 {"k":"BLM_Reborn.CanReachFlareStarViaFireIvST","c":"233baa948645","s":"2026-12-31T18:00Z"}
 {"k":"BLM_Reborn.CanReachFlareStarViaFlareST","c":"d9b17db33de6","x":"True when Flare Star is out of reach with Fire IV alone but the MP suffice for Fire IV up to three Astral Soul stacks plus one Flare.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BLM_Reborn.CanUseFlareStar","c":"fcbe621f3176","s":"2026-12-31T18:00Z"}
+{"k":"BLM_Reborn.CanUseFlareStar","c":"ec0a78eadc49","s":"2027-01-01T14:59Z"}
 {"k":"BLM_Reborn.CountDownAction(float)","c":"25873fb367a2","x":"Returns the pre-pull action by the seconds left: burst medicine just before the opening cast, then, if the setting is on, Fire III or at low level Fire timed to land at the pull; else the base's choice.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"a2cbba07b18f","s":"2026-12-31T20:24Z"}
 {"k":"BLM_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"f6803fba35cf","s":"2026-12-31T20:24Z"}
@@ -24,7 +24,7 @@
 {"k":"BLM_Reborn.GetAoeTargetCount(IBaseAction)","c":"b6b6172e3b20","x":"Returns the most enemies one cast of the area action could hit without pulling new ones; in manual mode counted around the current target only. With area actions limited in the settings it returns 1 or 0 for any hostile in range.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.HasPendingFlareStar","c":"b8ef1b8438ef","s":"2026-12-31T18:00Z"}
 {"k":"BLM_Reborn.IsAltFlarePreManafontDespair","c":"54bc5eff77b3","x":"True at the one point of the alternative Flare opener where Despair goes before Manafont: early in combat, Manafont ready, four Astral Soul stacks and MP for Despair but at most one full-cost Fire IV.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BLM_Reborn.IsAoeMode","c":"46ef2e7839e5","x":"True when enough enemies stand together for the area rotation: 2 or 3, depending on the spells and traits known at the current level.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"BLM_Reborn.IsAoeMode","c":"3b4906215ff3","x":"True when enough enemies stand together for the area rotation: 2 or 3, depending on the spells and traits known at the current level.","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"BLM_Reborn.IsDowntimeReady","c":"b93f36386961","x":"True during downtime: out of combat once enough seconds have passed since the last action, in combat once no hostile has been there for a while.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.IsThunderAction(IAction)","c":"f467fd742673","x":"True when the action is any spell of the Thunder line, single-target or area, in its adjusted form.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"BLM_Reborn.KeepsFirePhase","c":"f57a04c02f41","t":"2a57de8b03f0","w":"session-1744","s":"2027-01-01T03:54Z","v":[]}

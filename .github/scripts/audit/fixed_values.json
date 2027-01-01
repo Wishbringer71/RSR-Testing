@@ -4231,16 +4231,6 @@
    "reason": "The game's number for MP in the cost column of the Action sheet (Dia, Blizzard III); an identity, no threshold."
   },
   {
-   "file": "RotationSolver/Rotations/Ranged/Dancer/DancerRotation.cs",
-   "code": "setting.ActionCheck = () => Esprit <= 50 && TillanaPvEReady && FinishHitsOrRunsOut(StatusID.FlourishingFinish);",
-   "values": [
-    50
-   ],
-   "status": "exception",
-   "loop": "A1428",
-   "reason": "Tillana adds 50 Esprit (effect text) to a gauge of 100: above 50 part of it would be lost"
-  },
-  {
    "file": "RotationSolver/Engine/State/DataCenter.BlackestNight.cs",
    "code": "var window = 2 * DefaultGCDTotal;",
    "values": [
@@ -6476,6 +6466,96 @@
    "status": "exception",
    "loop": "A1789",
    "reason": "Level at which the phantom White Mage learns Occult Raise (sheet MKDSupportJob, LevelUnlock). Moved from CanRaise; PhantomRotation opens the action itself at the same level, and one of the two read from the sheet would let them differ."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/Pictomancer/PictomancerRotation.cs",
+   "code": "setting.ActionCheck = () => !HasSubtractivePalette && (PaletteGauge >= 50 || HasSubtractiveSpectrum) && !TonesKeptForComet;",
+   "values": [
+    "50"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Palette Gauge cost of Subtractive Palette (34683, action sheet); Upstream's number, the line changed only in what the tones hold back (A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NinjaRotation.Universal.cs",
+   "code": "private static bool KazematoiFullForAeolianEdge => Kazematoi > 4",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: Armor Crush grants 2 of at most 5 Kazematoi, one may run over (3563, A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NinjaRotation.Universal.cs",
+   "code": "private static bool DokumoriRunsOver => Ninki > 60",
+   "values": [
+    "60"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: Dokumori brings 40 of at most 100 Ninki (A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NinjaRotation.cs",
+   "code": "setting.ActionCheck = () => !DokumoriRunsOver && IsLongerThan(10) && !HasTenChiJin;",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's least length of the fight for Dokumori; the line changed only in its Ninki limit (A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/ReaperRotation.Universal.cs",
+   "code": "private static bool ShroudRunsOver => Shroud > 90 && EnshroudPressed;",
+   "values": [
+    "90"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: a reaving strike brings 10 of at most 100 Shroud (A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/ReaperRotation.Universal.cs",
+   "code": "private static bool SoulSliceRunsOver => Soul > 50 && SoulIsSpent;",
+   "values": [
+    "50"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: Soul Slice and Soul Scythe bring 50 of at most 100 Soul (A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/ReaperRotation.Universal.cs",
+   "code": "private static bool HarvestMoonRunsOver => Soul > 90 && SoulIsSpent;",
+   "values": [
+    "90"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: Harvest Moon brings 10 of at most 100 Soul (A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Viper/ViperRotation.Universal.cs",
+   "code": "private static bool CoilsOverflowOffering => SerpentOffering > 90",
+   "values": [
+    "90"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: Hunter's Coil and Swiftskin's Coil bring 5 each of at most 100 Serpent Offerings (34621, 34622, A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Dancer/DancerRotation.Universal.cs",
+   "code": "private static bool TillanaRunsOver => Esprit > 50",
+   "values": [
+    "50"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: Tillana brings 50 of at most 100 Esprit (A1858)."
   }
  ]
 }

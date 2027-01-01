@@ -22,7 +22,7 @@ Rotation "Reborn", a BlackMageRotation. (abgeleitet)
 | CanReachDoubleFlareStarPostManafont | = CanUseFlareStar && AstralSoulStacks \> 0 && AstralSoulStacks \< 6 && CurrentMp \>= (uint)MpForFireIvs(12 - AstralSoulStacks, UmbralHearts) | abgeleitet |
 | CanReachFlareStarViaFireIvST | = CanUseFlareStar && (AstralSoulStacks \>= 6 \|\| CurrentMp \>= (uint)MpForFireIvs(6 - AstralSoulStacks, UmbralHearts) \|\| CanBridgeDoubleFlareStarViaManafont) | abgeleitet |
 | CanReachFlareStarViaFlareST | True when Flare Star is out of reach with Fire IV alone but the MP suffice for Fire IV up to three Astral Soul stacks plus one Flare. | beschrieben |
-| CanUseFlareStar | = FlareStarPvE.EnoughLevel && Service.Config.AoEType != ConfigTypes.AoEType.Off | abgeleitet |
+| CanUseFlareStar | = Presses(FlareStarPvE) && Service.Config.AoEType != ConfigTypes.AoEType.Off | abgeleitet |
 | CountDownAction(float) | Returns the pre-pull action by the seconds left: burst medicine just before the opening cast, then, if the setting is on, Fire III or at low level Fire timed to land at the pull; else the base's choice. | beschrieben |
 | DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: UseAddle(), ManawardPvE, base.DefenseAreaAbility(). | Auszug |
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: ManawardPvE, UseAddle(), base.DefenseSingleAbility(). | Auszug |

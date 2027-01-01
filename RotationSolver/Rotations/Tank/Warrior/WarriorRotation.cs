@@ -136,6 +136,7 @@ public partial class WarriorRotation
 	static partial void ModifyStormsPathPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => BeastGauge <= 80;
+		CapOnlyWhileSpent(ref setting, static () => BeastGaugeIsSpent);
 		setting.ComboIds = [ActionID.MaimPvE];
 	}
 

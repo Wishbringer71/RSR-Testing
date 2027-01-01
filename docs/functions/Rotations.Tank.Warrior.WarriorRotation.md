@@ -10,13 +10,14 @@ Ein Typ aus Rotations.Tank.Warrior.
 
 Base class of all Warrior rotations: Beast Gauge, Inner Release stacks, ready checks, Holmgang as invulnerability, and the settings of every PvE and PvP action of the job. (beschrieben)
 
-[WarriorRotation.TankEnmity.cs](../../RotationSolver/Rotations/Tank/Warrior/WarriorRotation.TankEnmity.cs) · [WarriorRotation.TankPickUp.cs](../../RotationSolver/Rotations/Tank/Warrior/WarriorRotation.TankPickUp.cs) · [WarriorRotation.cs](../../RotationSolver/Rotations/Tank/Warrior/WarriorRotation.cs)
+[WarriorRotation.TankEnmity.cs](../../RotationSolver/Rotations/Tank/Warrior/WarriorRotation.TankEnmity.cs) · [WarriorRotation.TankPickUp.cs](../../RotationSolver/Rotations/Tank/Warrior/WarriorRotation.TankPickUp.cs) · [WarriorRotation.Universal.cs](../../RotationSolver/Rotations/Tank/Warrior/WarriorRotation.Universal.cs) · [WarriorRotation.cs](../../RotationSolver/Rotations/Tank/Warrior/WarriorRotation.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AreaCombo(out IAction?) | = MythrilTempestPvE.CanUse(out act) \|\| OverpowerPvE.CanUse(out act) | abgeleitet |
 | AreaComboPays | = HoldsForOthersOrOutdamages(OverpowerPvE, MythrilTempestPvE, HeavySwingPvE, MaimPvE, StormsPathPvE) | abgeleitet |
 | BeastGauge | = JobGauge.BeastGauge | abgeleitet |
+| BeastGaugeIsSpent | Whether RSR spends the Beast Gauge on one target, with Fell Cleave or, before it is learned, Inner Beast (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1858). | beschrieben |
 | BerserkStacks | Holds the remaining amount of Berserk stacks | 1× bestätigt |
 | ChaoticCyclonePvEReady | = Service.GetAdjustedActionId(ActionID.DecimatePvE) == ActionID.ChaoticCyclonePvE | abgeleitet |
 | DisplayBaseStatus() | Draws the Warrior's debug lines: Inner Release and Berserk stacks, Beast Gauge, Onslaught charges and which follow-up actions are ready. | beschrieben |
@@ -64,7 +65,7 @@ Base class of all Warrior rotations: Beast Gauge, Inner Release stacks, ready ch
 | ModifyShakeItOffPvE(ref ActionSetting) | Settings of the action ShakeItOffPvE: sets StatusProvide, TargetType, CreateConfig, IsFriendly. | abgeleitet |
 | ModifySteelCyclonePvE(ref ActionSetting) | Settings of the action SteelCyclonePvE: sets ActionCheck, CreateConfig, UnlockedByQuestID. | abgeleitet |
 | ModifyStormsEyePvE(ref ActionSetting) | Settings of the action StormsEyePvE: sets ComboIds, StatusProvide, CreateConfig. | abgeleitet |
-| ModifyStormsPathPvE(ref ActionSetting) | Settings of the action StormsPathPvE: sets ActionCheck, ComboIds. | abgeleitet |
+| ModifyStormsPathPvE(ref ActionSetting) | Settings of the action StormsPathPvE: sets ActionCheck, CapOnlyWhileSpent(ref setting, static () =\> BeastGaugeIsSpent), ComboIds. | abgeleitet |
 | ModifyThrillOfBattlePvE(ref ActionSetting) | Settings of the action ThrillOfBattlePvE: sets StatusProvide, UnlockedByQuestID, IsFriendly. | abgeleitet |
 | ModifyTomahawkPvE(ref ActionSetting) | Settings of the action TomahawkPvE: sets SpecialType, UnlockedByQuestID. | abgeleitet |
 | ModifyUpheavalPvE(ref ActionSetting) | Settings of the action UpheavalPvE: sets StatusNeed. | abgeleitet |

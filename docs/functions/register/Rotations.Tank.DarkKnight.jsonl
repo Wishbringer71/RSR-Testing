@@ -87,6 +87,7 @@
 {"k":"DarkKnightRotation.AreaCombo(out IAction?)","c":"9da96258a65e","s":"2026-12-31T18:00Z"}
 {"k":"DarkKnightRotation.AreaComboPays","c":"c01abb6537d4","s":"2026-12-31T18:00Z"}
 {"k":"DarkKnightRotation.Blood","c":"f9f8930ecc1b","s":"2026-12-31T18:00Z"}
+{"k":"DarkKnightRotation.BloodIsSpent","c":"8058c04b848f","t":"49393f773e97","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"DarkKnightRotation.BloodWeaponStacks","c":"e2e5e9871efe","t":"3e5a8bfc3389","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"DarkKnightRotation.ComeuppancePvPReady","c":"406704a0fb48","s":"2026-12-31T18:00Z"}
 {"k":"DarkKnightRotation.ComeuppanceReady","c":"05c77518dd9c","s":"2026-12-31T18:00Z"}
@@ -144,7 +145,7 @@
 {"k":"DarkKnightRotation.ModifyShadowedVigilPvE(ref ActionSetting)","c":"0bd7cfb3d770","s":"2026-12-31T18:00Z"}
 {"k":"DarkKnightRotation.ModifyShadowstridePvE(ref ActionSetting)","c":"789ff619a576","s":"2026-12-31T18:00Z"}
 {"k":"DarkKnightRotation.ModifySouleaterPvE(ref ActionSetting)","c":"d0c7d399f23a","s":"2026-12-31T18:00Z"}
-{"k":"DarkKnightRotation.ModifyStalwartSoulPvE(ref ActionSetting)","c":"dfd54914b3ae","s":"2026-12-31T18:00Z"}
+{"k":"DarkKnightRotation.ModifyStalwartSoulPvE(ref ActionSetting)","c":"62be776f90e6","s":"2027-01-01T14:59Z"}
 {"k":"DarkKnightRotation.ModifySyphonStrikePvE(ref ActionSetting)","c":"2fd5ae544ddd","s":"2026-12-31T18:00Z"}
 {"k":"DarkKnightRotation.ModifyTheBlackestNightPvE(ref ActionSetting)","c":"837ada205dc1","s":"2027-01-01T08:46Z"}
 {"k":"DarkKnightRotation.ModifyTorcleaverPvE(ref ActionSetting)","c":"71ed0f261b34","s":"2026-12-31T18:00Z"}

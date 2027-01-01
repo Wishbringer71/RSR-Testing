@@ -10,13 +10,14 @@ Ein Typ aus Rotations.Melee.Viper.
 
 Provides the Viper base for rotations: gauge values, combo states, statuses, replaced-action checks and the settings of its PvE and PvP actions. (beschrieben)
 
-[ViperRotation.PvP.cs](../../RotationSolver/Rotations/Melee/Viper/ViperRotation.PvP.cs) · [ViperRotation.cs](../../RotationSolver/Rotations/Melee/Viper/ViperRotation.cs)
+[ViperRotation.PvP.cs](../../RotationSolver/Rotations/Melee/Viper/ViperRotation.PvP.cs) · [ViperRotation.Universal.cs](../../RotationSolver/Rotations/Melee/Viper/ViperRotation.Universal.cs) · [ViperRotation.cs](../../RotationSolver/Rotations/Melee/Viper/ViperRotation.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AnguineTributeStacks | Gets value indicating the use of 1st, 2nd, 3rd, 4th generation and Ouroboros. | 1× bestätigt |
 | BacklashPays() | Backlash comes by itself when Snake Scales ends. Pressing it earlier pays only with an enemy in its reach and nothing left to wait for: the barrier is spent (its highest damage), nobody attacks the player any more, or it defeats one. | 1× bestätigt |
 | BloodiedMawPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingMawPvE) == ActionID.BloodiedMawPvE | abgeleitet |
+| CoilsOverflowOffering | Whether the two coils behind Vicewinder or Vicepit, 5 Serpent Offerings each, would run over a gauge RSR spends. | beschrieben |
 | DeathRattleReady | True while Serpent's Tail is Death Rattle (gauge value 1). | beschrieben |
 | DisplayBaseStatus() | Draws the Viper's debug lines: gauge values, dread combo and serpent combo state, buff times and every venom and follow-up status. | beschrieben |
 | DreadActive | True after Vicewinder with both Coils to come (gauge value 1). | beschrieben |
@@ -146,6 +147,7 @@ Provides the Viper base for rotations: gauge values, combo states, statuses, rep
 | NoHone | True while neither Honed Steel nor Honed Reavers is active. | beschrieben |
 | PitActive | True after Vicepit with both Dens to come (gauge value 4). | beschrieben |
 | RattlingCoilPays() | Rattling Coil brings back Uncoiled Fury and Snake Scales: it goes with both spent, no charge left to overwrite. | 1× bestätigt |
+| RattlingCoilRunsOver | Whether another Rattling Coil would run over the stacks Uncoiled Fury spends; with Uncoiled Fury switched off they hold nothing back. | beschrieben |
 | RattlingCoilStacks | Gets how many uses of uncoiled fury the player has. | 1× bestätigt |
 | ReavingFangsPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingFangsPvE) == ActionID.ReavingFangsPvE | abgeleitet |
 | ReavingMawPvEReady | = Service.GetAdjustedActionId(ActionID.ReavingMawPvE) == ActionID.ReavingMawPvE | abgeleitet |

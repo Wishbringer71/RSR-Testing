@@ -637,6 +637,24 @@ Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine 
     ohne Enshroud niemandem. Das zusätzliche Shadow of Death vor Arcane Circle und das Blood Stalk bei 40 Shroud davor fallen nur vor einem Arcane Circle, das RSR drückt (A1841).
   - *Gelehrter:* Recitation vor einem Raidwide auf Adloquium. *Blaumagier:* Blutsauger und Prophezeiungsrune auf Klartraum; Pfeife, Kribbeln und Borstigkeit,
     die betäubenden Zauber und der Einstieg in die Rösselsprünge auf den Zauber, den sie vorbereiten.
+- *Dazu* (A1858, zweite Leserunde; hier wartete die Rotation auf eine Leiste, einen Status oder einen Stapel, den nur die abgewählte Aktion abbaut oder liefert):
+  - *Viper:* Vicewinder und Vicepit lassen über 90 Serpent Offerings Platz für Hunter's Coil und Swiftskin's Coil (je 5). Ohne Reawaken, abgewählt oder mit dem Burst
+    ausgeschaltet, stand die Leiste voll, und beide lagen den Rest des Kampfs, samt den Coils und Uncoiled Fury dahinter. *Ninja:* Ohne Armor Crush gab es ab Stufe 54 kein Kazematoi
+    und deshalb nie Aeolian Edge, die Kombo brach vor ihrem Abschluss ab; ohne Aeolian Edge sperrten fünf Kazematoi Armor Crush.
+  - *Dragoon:* Alle Angriffsfähigkeiten warten auf Power Surge. Kommt es nicht (Disembowel oder Spiral Blow abgewählt, im Rudel Sonic Thrust), gehen sie ohne.
+    *Barde:* Battle Voice wartet nur auf die Bisse, die RSR setzt, und das Burstfenster für Tinktur, Radiant Encore und Herzbrecherladungen steht, wenn alle Verstärker laufen, die kommen.
+  - *Samurai:* Ohne Tsubame-gaeshi begann nach Midare Setsugekka keine neue Kombo, bis dessen Bereitschaft (30 s) auslief. Ohne Zanshin hielt dessen Bereitschaft Shoha, Kenki und die
+    Abwehr zurück. *Rotmagier:* Ohne Verfire oder Verstone fiel unter deren Bereitschaft (30 s) kein Jolt und damit kein Zauber aus dem Stand.
+  - *Piktomant:* Ohne Comet in Black blieb Monochrome Tones stehen und sperrte Subtractive Palette den Rest des Kampfs. *Schwarzmagier:* Ohne Flare Star sammelte die Feuerphase sechs
+    Astral Soul und hielt in Bewegung alles zurück; jetzt läuft sie wie unter Stufe 100.
+  - *Eine volle Leiste schützt nur, was jemand ausgibt* (`CapOnlyWhileSpent`): *Samurai* ohne Shinten (jede Kombo endete über 85 bis 95 Kenki), *Krieger* ohne Fell Cleave und Inner Beast (Storm's Path fiel
+    über 80 Beast Gauge aus), *Dunkelritter* ohne Bloodspiller und Quietus (Stalwart Soul), *Schnitter* ohne Enshroud (Gibbet, Gallows, Guillotine über 90 Shroud; auch nach Blood Stalk stand dann ein GCD leer)
+    und ohne Blood Stalk und Gluttony (Soul Slice, Soul Scythe, Harvest Moon), *Tänzer* ohne Saber Dance (Tillana über 50 Esprit), *Ninja* ohne Bhavacakra (Dokumori über 60 Ninki). Der Überschuss verfällt, die Aktion fällt.
+  - *Viper:* Ohne Uncoiled Fury hielten drei Rattling Coils Vicewinder und Vicepit; sie gehen jetzt weiter. *Barde:* Ohne Refulgent Arrow hielt Hawk's Eye (30 s) Burst Shot zurück.
+    *Tänzer:* Ohne Fan Dance III hielt dessen Bereitschaft (30 s) Fan Dance und Flourish. *Schnitter:* Ohne Plentiful Harvest hielt Immortal Sacrifice Blood Stalk, ohne Executioner's Gibbet und Gallows deren Bereitschaft Slice.
+  - *Geprüft, nichts zu tun:* *Paladin* (Royal Authority geht auch unter Atonement Ready), *Mönch* (das zweite Perfect Balance des Openers kommt ohne Fire's Reply spätestens 20 s nach dem ersten), *Ninja* mit Raiju Ready (fällt mit
+    jedem anderen GCD weg), *Maschinist* mit Excavator Ready (der Zweig darunter wirkt Full Metal Field ebenso).
+  - *Der Notausgang bei leerem GCD* (Konzept 03, „Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative“) fängt einen Teil davon ab, aber erst nach einem ganzen leeren GCD, und er kennt keine Kombo.
 - *Nicht gelernt zählt gleich:* Der Gelehrte wirkt Dissipation auf Stufe 60 bis 79 wieder nach Whispering Dawn und Fey Blessing; vorher
   wartete sie dort auf ein Summon Seraph, das erst mit Stufe 80 kommt. Preis: Die Fee fehlt dann 30 s, deshalb erst,
   wenn ihre Heilungen abklingen, unter Chain Stratagem auch vorher, solange die Gruppe die Fee nicht braucht (Konzept

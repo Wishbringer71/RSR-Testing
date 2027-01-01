@@ -198,7 +198,7 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 	{
 		get
 		{
-			if (FlareStarPvE.EnoughLevel && FlarePvE.Info.EnoughLevelAndQuest() && UmbralHeartTrait.EnoughLevel)
+			if (Presses(FlareStarPvE) && FlarePvE.Info.EnoughLevelAndQuest() && UmbralHeartTrait.EnoughLevel)
 			{
 				return AoeTargetCount >= 2;
 			}
@@ -231,7 +231,7 @@ public sealed partial class BLM_Reborn : BlackMageRotation
 	}
 
 	private bool CanUseFlareStar =>
-		FlareStarPvE.EnoughLevel && Service.Config.AoEType != ConfigTypes.AoEType.Off;
+		Presses(FlareStarPvE) && Service.Config.AoEType != ConfigTypes.AoEType.Off;
 
 	private bool HasPendingFlareStar => CanUseFlareStar && AstralSoulStacks >= 6;
 

@@ -10,7 +10,7 @@ Ein Typ aus Rotations.Melee.Ninja.
 
 Provides the Ninja base for rotations: gauge values, mudra and replaced-action checks, area against single-target choices by potency, and the settings of its PvE and PvP actions. (beschrieben)
 
-[NinjaRotation.PvP.cs](../../RotationSolver/Rotations/Melee/Ninja/NinjaRotation.PvP.cs) · [NinjaRotation.cs](../../RotationSolver/Rotations/Melee/Ninja/NinjaRotation.cs)
+[NinjaRotation.PvP.cs](../../RotationSolver/Rotations/Melee/Ninja/NinjaRotation.PvP.cs) · [NinjaRotation.Universal.cs](../../RotationSolver/Rotations/Melee/Ninja/NinjaRotation.Universal.cs) · [NinjaRotation.cs](../../RotationSolver/Rotations/Melee/Ninja/NinjaRotation.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -18,6 +18,7 @@ Provides the Ninja base for rotations: gauge values, mudra and replaced-action c
 | DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: UseFeint(), base.DefenseAreaAbility(). | Auszug |
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: ShadeShiftPvE, UseFeint(), base.DefenseSingleAbility(). | Auszug |
 | DisplayBaseStatus() | Draws the Ninja's debug lines: Ninki, Kazematoi, burst windows, Raiju stacks and which ninjutsu and follow-up actions are ready. | beschrieben |
+| DokumoriRunsOver | Whether the 40 Ninki of Dokumori would run over a gauge Bhavacakra spends; with Bhavacakra switched off it goes at any Ninki. | beschrieben |
 | DotonOutlived | Whether the enemies live through Doton's duration, its tooltip's "Duration": The Balance, Ninja Basic Guide, "Use on 2+ targets if targets remain in it for the full duration". | 1× bestätigt |
 | DotonPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.DotonPvE | abgeleitet |
 | FumaShurikenPays(out IAction?) | Fuma Shuriken hits little harder than the combo and is all that reaches a target at range: with someone in melee reach it goes only where a charge would be lost, or to finish. | 1× bestätigt |
@@ -43,6 +44,7 @@ Provides the Ninja base for rotations: gauge values, mudra and replaced-action c
 | IsShadowWalking | = StatusHelper.PlayerHasStatus(true, StatusID.ShadowWalker) | abgeleitet |
 | KatonPvEReady | = Service.GetAdjustedActionId(ActionID.NinjutsuPvE) == ActionID.KatonPvE | abgeleitet |
 | Kazematoi | Gets the current charges for Kazematoi. | 1× bestätigt |
+| KazematoiFullForAeolianEdge | Whether Armor Crush would run over the five Kazematoi while Aeolian Edge still spends them. | beschrieben |
 | MedicineType | = MedicineType.Dexterity | abgeleitet |
 | ModifyAeolianEdgePvP(ref ActionSetting) | Settings of the action AeolianEdgePvP: changes nothing. | abgeleitet |
 | ModifyArmorCrushPvE(ref ActionSetting) | Settings of the action ArmorCrushPvE: sets UnlockedByQuestID, ComboIds, ActionCheck. | abgeleitet |

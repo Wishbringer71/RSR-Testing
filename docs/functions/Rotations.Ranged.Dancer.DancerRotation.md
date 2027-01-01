@@ -110,3 +110,4 @@ Base class of all Dancer rotations: dance steps, Esprit and Feathers gauge, danc
 | TechnicalDanceMayBegin | = DanceMayBegin && !AnotherTechnicalFinishOutlastsTheDance | abgeleitet |
 | TechnicalFinishPvEReady | = Service.GetAdjustedActionId(ActionID.TechnicalStepPvE) == ActionID.TechnicalFinishPvE | abgeleitet |
 | TillanaPvEReady | = Service.GetAdjustedActionId(ActionID.TechnicalStepPvE) == ActionID.TillanaPvE | abgeleitet |
+| TillanaRunsOver | Whether the 50 Esprit of Tillana would run over a gauge Saber Dance spends; with Saber Dance switched off Tillana goes at any Esprit (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1858). | beschrieben |

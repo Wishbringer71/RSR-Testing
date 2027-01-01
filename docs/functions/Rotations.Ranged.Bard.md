@@ -38,6 +38,7 @@ Rotation "Reborn", a BardRotation. (abgeleitet)
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. | Auszug |
 | BetterBloodletterLogic(out IAction?) | Spends Bloodletter charges, the last included, only while the own burst buffs run. Asked in the order Rain of Death, Heartbreak Shot, Bloodletter, so a pack that meets Rain of Death's target count takes the area hit. | beschrieben |
 | BiteBeatsArea(IBaseAction, out IAction?) | Gives the bite when its target does not carry it yet and it brings more than Ladonsbite or Quick Nock would on everything they hit. False on a target the boss-only option excludes, and when either action cannot be used. | beschrieben |
+| BiteLiesOrNeverComes(IBaseAction, IBaseAction, StatusID\[\]) | Whether the burst has to wait for this bite no longer: it lies on the target, or RSR never lays it, switched off or not learned (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1858). | beschrieben |
 | BurstMedicineWindow | = InBurstStatus | abgeleitet |
 | CanUseApexArrow(out IAction) | Decides when Apex Arrow goes. | beschrieben |
 | ComesByNextGcd(IBaseAction) | = Presses(song) && (!InCombat \|\| (song.Cooldown.IsCoolingDown && song.Cooldown.WillHaveOneChargeGCD())) | abgeleitet |
@@ -46,14 +47,15 @@ Rotation "Reborn", a BardRotation. (abgeleitet)
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: RefreshBeforeHit(), TroubadourPvE, base.DefenseSingleAbility(). | Auszug |
 | DispelAbility(IAction, out IAction?) | As CustomRotation.DispelAbility: Determines if a dispel ability can be used. Asks in this order, each under conditions of its own: TheWardensPaeanPvE, base.DispelAbility(). | Auszug |
 | DotGoesBeforeArea(out IAction?) | A bite that is not on its target yet, ahead of the area attack where it brings more until the enemy falls: behind it, no boss with adds ever got one (concept 03, "Fälliger DoT vor dem Flächenzauber", A1465). | 1× bestätigt |
-| DotsReadyForBurst | Both bites where they are laid at all; a pack and an enemy the settings leave out get none (concept 01, A1603). | 1× bestätigt |
+| DotsReadyForBurst | Both bites where they are laid at all; a pack and an enemy the settings leave out get none (concept 01, A1603). | beschrieben |
 | EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. Asks in this order, each under conditions of its own: TheWardensPaeanPvE, base.EmergencyAbility(), BarragePvE, base.EmergencyAbility(). | Auszug |
 | FillerArea | The area attack that fills a GCD on a pack at this level: what a damage over time there displaces. | beschrieben |
 | GeneralAbility(IAction, out IAction?) | As CustomRotation.GeneralAbility: The ability that can be used anywhere. Asks in this order, each under conditions of its own: base.GeneralAbility(), TrySongTrackAction(), TryOpeningSong(), base.GeneralAbility(). | Auszug |
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |
 | GetNextSongTrack(SongTrack) | Returns the song that follows in the configured order of FirstSong, SecondSong and ThirdSong; any song that is neither first nor second leads back to FirstSong. | beschrieben |
+| HasHawksEye | The game's Hawk's Eye, where RSR presses Refulgent Arrow or, before it is learned, Straight Shot: switched off, it stands its whole time and would keep Burst Shot back (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt" … | beschrieben |
 | HealSingleAbility(IAction, out IAction?) | As CustomRotation.HealSingleAbility: The ability that heals a single character. Asks in this order, each under conditions of its own: NaturesMinnePvE, SecondWindPvE, base.HealSingleAbility(). | Auszug |
-| InBurstStatus | True while the Bard's burst buffs the player's level offers are up together: Raging Strikes, with Battle Voice and Radiant Finale added once learned. | beschrieben |
+| InBurstStatus | Every buff that comes at all is up: one not learned, switched off or held with the burst is not waited for (concept 14, A1858). | beschrieben |
 | MAGERemainTime | = SongDuration(MagesBalladPvE) - MAGETime | abgeleitet |
 | MoveBackAbility(IAction, out IAction?) | As CustomRotation.MoveBackAbility: The ability that makes the character move back. Asks in this order, each under conditions of its own: RepellingShotPvE, base.MoveBackAbility(). | Auszug |
 | OpenerDots | = InCombat && CombatElapsedLess(7.5f) | abgeleitet |

@@ -16,6 +16,19 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
+	/// Lets a gauge's upper limit hold an action back only while something spends that gauge: with every spender switched off
+	/// the gauge stands full the whole fight and what runs over serves nothing (concept 14, "Alle Jobs: warten auf eine
+	/// Aktion, die RSR nicht drückt", A1858). For an action whose check is the limit alone.
+	/// </summary>
+	/// <param name="setting">The action's setting, its limit already set.</param>
+	/// <param name="spent">Whether RSR presses an action that spends the gauge.</param>
+	private protected static void CapOnlyWhileSpent(ref ActionSetting setting, Func<bool> spent)
+	{
+		var limit = setting.ActionCheck;
+		setting.ActionCheck = () => limit?.Invoke() != false || !spent();
+	}
+
+	/// <summary>
 	/// Whether an action held back until <paramref name="partner"/> has gone still has to wait. RSR presses a partner that is
 	/// switched off, not learned or, as part of the burst, held by the player never - a burst the player presses himself excepted: waiting for it would keep the held
 	/// action back the whole fight (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1294).

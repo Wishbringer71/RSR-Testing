@@ -116,7 +116,7 @@
 {"k":"NIN_Reborn.FirstChi","c":"02f7bc58e845","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.FirstTen","c":"8550a8a54179","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.FumaShurikenCurrent","c":"702911e1bd75","s":"2026-12-31T18:00Z"}
-{"k":"NIN_Reborn.GeneralGCD(out IAction?)","c":"6bf74aad304f","s":"2027-01-01T02:44Z"}
+{"k":"NIN_Reborn.GeneralGCD(out IAction?)","c":"7051d6d0abd6","s":"2027-01-01T14:59Z"}
 {"k":"NIN_Reborn.GokaMekkyakuCurrent","c":"da79bd629002","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.HasMudraTargets(IBaseAction)","c":"87f8bd9105e5","s":"2026-12-31T18:00Z"}
 {"k":"NIN_Reborn.HealSingleAbility(IAction, out IAction?)","c":"53371ad7a58d","s":"2026-12-31T20:24Z"}
@@ -150,6 +150,7 @@
 {"k":"NinjaRotation.DefenseAreaAbility(IAction, out IAction?)","c":"b0ad1a62d0f8","s":"2027-01-01T09:19Z"}
 {"k":"NinjaRotation.DefenseSingleAbility(IAction, out IAction?)","c":"9b6e3b6bd1b9","s":"2027-01-01T09:19Z"}
 {"k":"NinjaRotation.DisplayBaseStatus()","c":"8db9a29493d8","x":"Draws the Ninja's debug lines: Ninki, Kazematoi, burst windows, Raiju stacks and which ninjutsu and follow-up actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"NinjaRotation.DokumoriRunsOver","c":"d657ae3e13b2","t":"d4e704431d0b","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"NinjaRotation.DotonOutlived","c":"cbd1ea956165","t":"623fa0154ab8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"NinjaRotation.DotonPvEReady","c":"4a27ca3343ec","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.FumaShurikenPays(out IAction?)","c":"ac623378f509","t":"4fd2ffb823c0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
@@ -175,9 +176,10 @@
 {"k":"NinjaRotation.IsShadowWalking","c":"73630107f6bd","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.KatonPvEReady","c":"9774572a8c19","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.Kazematoi","c":"c0b962751b40","t":"beacd56dc708","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"NinjaRotation.KazematoiFullForAeolianEdge","c":"e35451e648cd","t":"ac098c3bb174","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
 {"k":"NinjaRotation.MedicineType","c":"927bfaf96f84","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.ModifyAeolianEdgePvP(ref ActionSetting)","c":"6f846e75a165","s":"2026-12-31T18:00Z"}
-{"k":"NinjaRotation.ModifyArmorCrushPvE(ref ActionSetting)","c":"d5442f4be39e","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyArmorCrushPvE(ref ActionSetting)","c":"c2b2687ae067","s":"2027-01-01T14:59Z"}
 {"k":"NinjaRotation.ModifyAssassinatePvE(ref ActionSetting)","c":"18e47152f586","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.ModifyAssassinatePvP(ref ActionSetting)","c":"aba34e9d3313","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.ModifyBhavacakraPvE(ref ActionSetting)","c":"c2c3dc1f0b93","s":"2026-12-31T18:00Z"}
@@ -187,7 +189,7 @@
 {"k":"NinjaRotation.ModifyChiPvE_18806(ref ActionSetting)","c":"7c3fed4b01ba","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.ModifyDeathBlossomPvE(ref ActionSetting)","c":"0317bd3d661f","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.ModifyDeathfrogMediumPvE(ref ActionSetting)","c":"8aca4c8d58e7","s":"2026-12-31T18:00Z"}
-{"k":"NinjaRotation.ModifyDokumoriPvE(ref ActionSetting)","c":"5442d4de75ed","s":"2026-12-31T18:00Z"}
+{"k":"NinjaRotation.ModifyDokumoriPvE(ref ActionSetting)","c":"7182fdc108b0","s":"2027-01-01T14:59Z"}
 {"k":"NinjaRotation.ModifyDokumoriPvP(ref ActionSetting)","c":"7d7aab375835","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.ModifyDotonPvE(ref ActionSetting)","c":"cda051eef6e6","s":"2026-12-31T18:00Z"}
 {"k":"NinjaRotation.ModifyDotonPvP(ref ActionSetting)","c":"09e07ed03007","s":"2026-12-31T18:00Z"}

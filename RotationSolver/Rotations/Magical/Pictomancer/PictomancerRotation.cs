@@ -472,7 +472,7 @@ public partial class PictomancerRotation
 
 	static partial void ModifySubtractivePalettePvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => !HasSubtractivePalette && (PaletteGauge >= 50 || HasSubtractiveSpectrum) && !HasMonochromeTones;
+		setting.ActionCheck = () => !HasSubtractivePalette && (PaletteGauge >= 50 || HasSubtractiveSpectrum) && !TonesKeptForComet;
 		setting.StatusProvide = [StatusID.SubtractivePalette];
 	}
 

@@ -53,7 +53,7 @@ Rotation "Default PVP", a DancerRotation. (abgeleitet)
 
 Rotation "Reborn", a DancerRotation. (abgeleitet)
 
-[DNC_Reborn.Pause.cs](../../RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.Pause.cs) · [DNC_Reborn.Universal.cs](../../RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.Universal.cs) · [DNC_Reborn.cs](../../RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.cs)
+[DNC_Reborn.Pause.cs](../../RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.Pause.cs) · [DNC_Reborn.Procs.cs](../../RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.Procs.cs) · [DNC_Reborn.Universal.cs](../../RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.Universal.cs) · [DNC_Reborn.cs](../../RotationSolver/Rotations/Ranged/Dancer/DNC_Reborn.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -70,6 +70,7 @@ Rotation "Reborn", a DancerRotation. (abgeleitet)
 | FinishTheDance(out IAction?) | Offers the dance finish once all steps are done: with an enemy nearer than 14 yalms, or without one in the last second of the step status. Returns false before the last step and while it holds the finish. | beschrieben |
 | GeneralGCD(out IAction?) | Override the method for handling general Global Cooldown (GCD) actions | 1× bestätigt |
 | HandleTillana(out IAction?) | Handles the logic for using the Tillana. | 1× bestätigt |
+| HasThreefoldFanDance | The game's Threefold Fan Dance, where RSR presses Fan Dance III: switched off, it stands its whole time and would keep Fan Dance and Flourish back (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1858). | beschrieben |
 | HealAreaAbility(IAction, out IAction?) | As CustomRotation.HealAreaAbility: The ability that heals an area. Asks in this order, each under conditions of its own: CuringWaltzPvE, ImprovisationPvE, base.HealAreaAbility(). | Auszug |
 | HealSingleAbility(IAction, out IAction?) | As CustomRotation.HealSingleAbility: The ability that heals a single character. Asks in this order, each under conditions of its own: SecondWindPvE, base.HealSingleAbility(). | Auszug |
 | InBurstStatus | = StatusHelper.PlayerHasStatus(true, StatusID.Devilment) | abgeleitet |

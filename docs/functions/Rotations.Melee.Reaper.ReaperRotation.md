@@ -10,7 +10,7 @@ Ein Typ aus Rotations.Melee.Reaper.
 
 Base class of all Reaper rotations: soul gauges, status and ready checks, and the settings of every PvE and PvP action of the job. (beschrieben)
 
-[ReaperRotation.PvP.cs](../../RotationSolver/Rotations/Melee/Reaper/ReaperRotation.PvP.cs) · [ReaperRotation.cs](../../RotationSolver/Rotations/Melee/Reaper/ReaperRotation.cs)
+[ReaperRotation.PvP.cs](../../RotationSolver/Rotations/Melee/Reaper/ReaperRotation.PvP.cs) · [ReaperRotation.Universal.cs](../../RotationSolver/Rotations/Melee/Reaper/ReaperRotation.Universal.cs) · [ReaperRotation.cs](../../RotationSolver/Rotations/Melee/Reaper/ReaperRotation.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -19,12 +19,14 @@ Base class of all Reaper rotations: soul gauges, status and ready checks, and th
 | CrossReapingPvEReady | = Service.GetAdjustedActionId(ActionID.GallowsPvE) == ActionID.CrossReapingPvE | abgeleitet |
 | DisplayBaseStatus() | Draws the Reaper's debug lines: Enshroud time, soul gauges, status flags and which replaced actions are ready. | beschrieben |
 | EnshroudedTiemRemaining | = JobGauge.EnshroudedTimeRemaining | abgeleitet |
+| EnshroudPressed | = DataCenter.CurrentRotation is not ReaperRotation reaper \|\| Presses(reaper.EnshroudPvE) | abgeleitet |
 | ExecutionersGallowsPvEReady | = Service.GetAdjustedActionId(ActionID.GallowsPvE) == ActionID.ExecutionersGallowsPvE | abgeleitet |
 | ExecutionersGibbetPvEReady | = Service.GetAdjustedActionId(ActionID.GibbetPvE) == ActionID.ExecutionersGibbetPvE | abgeleitet |
 | ExecutionersGuillotinePvEReady | = Service.GetAdjustedActionId(ActionID.GuillotinePvE) == ActionID.ExecutionersGuillotinePvE | abgeleitet |
 | GrimReapingPvEReady | = Service.GetAdjustedActionId(ActionID.GuillotinePvE) == ActionID.GrimReapingPvE | abgeleitet |
 | HarvestMoonPays(out IAction?) | Harvest Moon keeps its last charge for a target at its highest potency, or for a moment without anyone in melee reach. | 1× bestätigt |
 | HarvestMoonPvEReady | = Service.GetAdjustedActionId(ActionID.SoulsowPvE) == ActionID.HarvestMoonPvE | abgeleitet |
+| HarvestMoonRunsOver | Whether the 10 Soul of Harvest Moon would run over a gauge Blood Stalk or Gluttony spends. | beschrieben |
 | HasArcaneCircle | = StatusHelper.PlayerHasStatus(true, StatusID.ArcaneCircle) | abgeleitet |
 | HasBloodsownCircleOther | Grants Immortal Sacrifice to the reaper who applied this effect when duration expires | 1× bestätigt |
 | HasBloodsownCircleSelf | Able to gain stacks of Immortal Sacrifice from party members under the effect of your Circle of Sacrifice | 1× bestätigt |
@@ -112,8 +114,11 @@ Base class of all Reaper rotations: soul gauges, status and ready checks, and th
 | RegressPvEIngressReady | = Service.GetAdjustedActionId(ActionID.HellsIngressPvE) == ActionID.RegressPvE | abgeleitet |
 | SacrificiumPvEReady | = Service.GetAdjustedActionId(ActionID.GluttonyPvE) == ActionID.SacrificiumPvE | abgeleitet |
 | Shroud | = JobGauge.Shroud | abgeleitet |
+| ShroudRunsOver | Whether 10 more Shroud would run over a gauge Enshroud spends. | beschrieben |
 | SingleTargetFiller() | Average potency per GCD of the Slice combo at the current level, for Death's Design break-even checks. | 1× bestätigt |
 | Soul | = JobGauge.Soul | abgeleitet |
+| SoulIsSpent | = DataCenter.CurrentRotation is not ReaperRotation reaper \|\| Presses(reaper.BloodStalkPvE) \|\| Presses(reaper.GluttonyPvE) | abgeleitet |
+| SoulSliceRunsOver | Whether the 50 Soul of Soul Slice and Soul Scythe would run over a gauge Blood Stalk or Gluttony spends. | beschrieben |
 | SoulsowFitsThePause | Whether Soulsow's cast fits a pause in the fight: in combat with no hostile in reach ( CustomRotation.InCombatPause), and, where BossModReborn predicts the end of the downtime, done before it. | 1× bestätigt |
 | UnveiledGallowsPvEReady | = Service.GetAdjustedActionId(ActionID.BloodStalkPvE) == ActionID.UnveiledGallowsPvE | abgeleitet |
 | UnveiledGibbetPvEReady | = Service.GetAdjustedActionId(ActionID.BloodStalkPvE) == ActionID.UnveiledGibbetPvE | abgeleitet |

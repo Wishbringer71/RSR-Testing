@@ -6,6 +6,13 @@ public sealed partial class BRD_Reborn
 	private IBaseAction FillerArea => LadonsbitePvE.EnoughLevel ? LadonsbitePvE : QuickNockPvE;
 
 	/// <summary>
+	/// Whether the burst has to wait for this bite no longer: it lies on the target, or RSR never lays it, switched off or
+	/// not learned (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1858).
+	/// </summary>
+	private bool BiteLiesOrNeverComes(IBaseAction bite, IBaseAction before, params StatusID[] marks)
+		=> AttackTarget?.HasStatus(true, marks) == true || !Presses(bite.EnoughLevel ? bite : before);
+
+	/// <summary>
 	/// A bite that is not on its target yet, ahead of the area attack where it brings more until the enemy falls: behind it, no
 	/// boss with adds ever got one (concept 03, "Fälliger DoT vor dem Flächenzauber", A1465). Measured against the filler
 	/// area, not the proc: Hawk's Eye outlasts the one GCD. Barrage does not wait.
