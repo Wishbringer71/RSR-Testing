@@ -47006,6 +47006,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Preis:* Zwischen 20 und 15 s vor dem Treffer liegt im Pull nichts von beiden, wenn die große bereit ist; die Regel des Pulls entscheidet dort.
 - *Prüfgrad:* Code, Wirkdauern, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: „nicht beide“ ist ein Vergleich zweier Druckzeiten gegen denselben Treffer, den nur der ACT-Mitschnitt zeigt.
 
+### A1831 · Samurai unter Stufe 50: zwei Sen bleiben nicht stehen (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund D2.
+- *Defekt:* Zwei Sen gab nur Tenka Goken ab, und das nur ab drei Gegnern. Auf Stufe 40 bis 49 fehlt Yukikaze und damit das dritte Sen.
+- *Wirkung im Kampf:* Am Boss eines Dungeons dieser Stufen standen nach sechs GCDs zwei Sen bis zum Kampfende; Higanbana (verlangt genau eines) lief nach dem ersten Mal aus und kam nicht wieder, 1.200 Potenz je 60 s.
+- *Behoben:* Tenka Goken ohne Gegnerzahl, solange RSR Yukikaze nicht drückt (nicht gelernt oder abgewählt).
+- *Optionen:* (0) nichts; (1) erst bei fälligem Higanbana leeren – gleicher Schaden je GCD, eine Bedingung mehr; (2) immer bei zwei Sen. Gewählt (2).
+- *Falsifikation:* (1) kein Defekt – auf 50 und mehr kommt das dritte Sen, dort ändert sich nichts; (2) Option falsch – Tenka Goken schwächer als die Kombo: 300 gegen im Mittel 290; (3) nichts ändert sich – ein Kampf unter sechs GCDs.
+- *Preis:* Wirkzeit im Stand je Tenka Goken.
+- *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt keine Sen; im ACT-Mitschnitt eines Samurai dieser Stufen steht Tenka Goken am einzelnen Boss und danach wieder Higanbana.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

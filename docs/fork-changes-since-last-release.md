@@ -50,6 +50,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   on a tank who already has the regen. Helios Conjunction is not repeated while its barrier stands.
 - **Tanks keep Rampart and the big mitigation for two tankbusters, not one.** Whichever covers a predicted tankbuster holds the other back, also when Rampart
   went first; and Rampart steps in when the big one ends before the hit.
+- **Samurai from level 40 to 49 uses Tenka Goken on a single enemy.** Without Yukikaze the third Sen never comes; two stood for the rest of the fight and kept Higanbana away.
 - **Red Mage, Paladin and Summoner help heal the Reiryu of Shinryu (Unreal)** when the healers will not make it in time, also with "Use GCDs to heal"
   off. Before, that setting held the heal back.
 - **A Doom that only full healing ends.** Its bearer still gets the next heals first. RSR no longer takes him for a member falling to his death:

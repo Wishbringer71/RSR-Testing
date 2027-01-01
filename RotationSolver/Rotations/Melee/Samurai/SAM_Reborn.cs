@@ -297,7 +297,9 @@ public sealed partial class SAM_Reborn : SamuraiRotation
 			return true;
 		}
 
-		if (TenkaGokenPvE.CanUse(out act, skipComboCheck: true))
+		// Without Yukikaze no third Sen comes, and two would stand for the rest of the fight and keep Higanbana, which asks for
+		// one, from ever going again: then on a single enemy too (concept 01, "Zwei Sen ohne drittes", A1831).
+		if (TenkaGokenPvE.CanUse(out act, skipComboCheck: true, skipAoeCheck: !Presses(YukikazePvE)))
 		{
 			return true;
 		}

@@ -147,6 +147,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [SageRotation.KardiaDue()](Rotations.Healer.Sage.SageRotation.md#sagerotation)
 - [SAM\_Reborn.AoeComboReaches](Rotations.Melee.Samurai.md#sam_reborn)
 - [SAM\_Reborn.AttackAbility(IAction, out IAction?)](Rotations.Melee.Samurai.md#sam_reborn)
+- [SAM\_Reborn.UseAoeFinishers(out IAction?)](Rotations.Melee.Samurai.md#sam_reborn)
 - [SAM\_Reborn.UseComboStarters(out IAction?)](Rotations.Melee.Samurai.md#sam_reborn)
 - [SCH\_Reborn.BanefulImpactionDue](Rotations.Healer.Scholar.md#sch_reborn)
 - [SCH\_Reborn.DissipationDue](Rotations.Healer.Scholar.md#sch_reborn)

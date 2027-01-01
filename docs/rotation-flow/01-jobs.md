@@ -1161,6 +1161,12 @@ wenn ihn der Kegel von Fuga trifft (Konzept 03, „Der Winkel eines Kegels“) u
 steht: Nur dann treffen ihn beide Schritte der Kombo. Ein Kreis von 8 Yalm zählte Gegner neben, hinter und jenseits
 davon mit, und die Kombo ginge auf weniger, als sie braucht.
 
+**Zwei Sen ohne drittes: Tenka Goken auch am einzelnen Gegner** (A1831). Setsu bringt erst Yukikaze (Stufe 50), Tenka Goken und Kasha kommen mit
+Stufe 40. Auf 40 bis 49 füllen Gekko und Kasha zwei Sen; Midare Setsugekka braucht drei, Higanbana genau eines. Blieben die zwei stehen, käme
+Higanbana den ganzen Kampf nicht wieder: 200 Potenz und 50 je Tick über 60 s, 1.200 zusammen. Tenka Goken geht deshalb dort bei zwei Sen
+auch auf einen Gegner. Es trifft mit 300 Potenz, so viel wie ein Komboschritt (Gyofu 200, Jinpu 300, Gekko 370, Mittel 290; Wirktexte der Endstufe), und leert
+die Leiste. Dasselbe gilt, wenn Yukikaze abgewählt ist. *Preis:* die Wirkzeit eines Iaijutsu im Stand.
+
 **Fernangriff** (allgemeine Regel: Konzept 03, „Beim Herankommen wartet der Nahkämpfer“). Enpi geht, sobald der Kampf läuft; vor Kampfbeginn
 eröffnet er in High-End-Inhalten nicht (`SAM_Reborn.UseComboStarters`, `InCombat`, A1440), weil der Pull dort dem Tank gehört.
 Die Warteregel rechnet seine Leiste mit: Enpi bringt 10 Kenki, Gyofu 5; 25 Kenki sind ein Shinten zu 250 Potenz (Wirktexte).

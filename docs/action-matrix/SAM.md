@@ -158,6 +158,7 @@ direkt: 43 · nur gelesen: 2 · über andere Aktion: 1
 | Tendo Setsugekka | Regel prüft | Hagakure |
 | Tendo Setsugekka | StatusNeed Tendo | Meikyo Shisui |
 | Tendo Setsugekka | Regel prüft | Midare Setsugekka |
+| Tenka Goken | Regel prüft | Yukikaze |
 | Yukikaze | ComboIds | Gyofu |
 | Yukikaze | ComboIds | Hakaze |
 | Zanshin | StatusNeed ZanshinReady_3855 | Status ZanshinReady_3855 |
