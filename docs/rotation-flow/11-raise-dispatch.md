@@ -225,7 +225,8 @@ und der GCD-Pfad setzt Swiftcast am Ende des GCD statt des nächsten Zaubers (�
 
 **Zwischen verketteten Heilzaubern: Spontaneität geht vor der nächsten Heilung (A1628).** Nach einem Heilzauber von 2 s
 Wirkzeit passt keine Fähigkeit vor den GCD. Dort fragt der GCD-Pfad nach Spontaneität, bevor er die nächste Heilung wählt
-(`SwiftcastBeforeGcd`), hinter der Heilung für ein Mitglied der kritischen Klasse (`CriticalHealGcd`).
+(`SwiftcastBeforeGcd`), hinter der Heilung für ein Mitglied der kritischen Klasse (`CriticalHealGcd`). Der Befehl zur Wiederbelebung
+fragt dasselbe, bevor er hart wirkt (A1791): Ist der GCD frei, kostet Spontaneität nur ihre Animationssperre, der Hartwirk 8 s. Der Befehl endet erst mit der Wiederbelebung, nicht mit Spontaneität.
 - *Warum:* Der Wiederbelebungsblock steht mit der Vorgabe hinter Heilung und Abwehr. Stünde die Frage nur dort, käme sie nie,
   solange ein Lebender unter der Heilschwelle steht: Der Weißmagier wirkt Cure II nach Cure II, und der Nebenheiler liegt mit
   bereiter Spontaneität daneben. In jedem anderen GCD ginge Spontaneität im Webfenster vor derselben Heilung.

@@ -46655,6 +46655,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – widerlegt, Verraise wird auch am Mana abgelehnt; (2) Option falsch, weil früher wirken Zeit spart – die Summe 2900 bestimmt den Zeitpunkt, nicht die Reihenfolge; (3) nichts ändert sich – mit 2400 MP und mehr, der Regelfall.
 - *Prüfgrad:* Rechnung, Code, Compile. Keine Vorhersage: Das Mana steht in keiner Spurzeile zur Wiederbelebung.
 
+### A1791 · Der Befehl zur Wiederbelebung nimmt Spontaneität vor dem Hartwirken (01.01.2027)
+
+- *Anlass:* Nebenbefund K11-N2. Der automatische Zweig in `RaiseSpell` fragt vor dem Hartwirken `SwiftcastBeforeGcd`, der Befehlszweig gab die Wiederbelebung sofort zurück.
+- *Wirkung im Kampf:* Läuft beim Befehl ein GCD, setzt das späte Webfenster Spontaneität; dann war nichts falsch. Ist der GCD frei – nach einer Pause, beim Laufen –, begann RSR 8 s zu wirken, obwohl Spontaneität bereit war, oder tat im Laufen nichts.
+- *Behebung:* Der Befehlszweig fragt zuerst dieselbe Funktion. Spontaneität beendet den Befehl nicht; er endet mit der Wiederbelebung.
+- *Falsifikation:* (1) kein Defekt, weil der Befehl „sofort“ meint – Spontaneität ist sofort, der Hartwirk nicht; (2) Option falsch, weil Spontaneität ausgeschaltet sein kann – `SwiftcastBeforeGcd` liest „Raise with Swiftcast or Dualcast“; (3) nichts ändert sich – bei laufendem GCD.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Der Befehl ist ein Einzelfall, den die Spur nicht kennzeichnet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

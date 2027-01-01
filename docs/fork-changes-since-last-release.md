@@ -74,6 +74,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   about to die, Eukrasian Diagnosis goes on that member at once.
 - **Astrologian** keeps the last charge of Lightspeed for the burst while moving. White Mage's early Dia goes by your MP.
 - **Red Mage with no enemy to hit:** the Vercure that brings Dualcast for the raise waits until you have the MP for Verraise.
+- **The raise command** uses Swiftcast first when it is ready, also while no global cooldown runs.
 - **Phoenix Down** waits for your own raise from the duty: a phantom Chemist or White Mage, or Variant Raise while it is ready.
 - **No healer alive:** an HP potion above its line goes only right before you would fall.
 - **Asylum and other ground actions** no longer fail for being sent half a second early.

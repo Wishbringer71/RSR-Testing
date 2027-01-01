@@ -502,6 +502,14 @@ public partial class CustomRotation
 		{
 			if (DataCenter.CommandStatus.HasFlag(AutoStatus.Raise))
 			{
+				// With the GCD free no ability path runs before the raise: Swiftcast first, as in the automatic branch, and the
+				// command stands until the raise itself (A1791).
+				IBaseAction.ShouldEndSpecial = false;
+				if (SwiftcastBeforeGcd(out act))
+				{
+					return true;
+				}
+
 				IBaseAction.ShouldEndSpecial = true;
 				if (ActiveDutyRotation?.RaiseGCD(out act) == true)
 				{
