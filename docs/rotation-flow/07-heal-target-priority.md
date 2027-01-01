@@ -2266,7 +2266,9 @@ braucht mehr Heilung, nicht später.
   restoration … nullified“, „reduced by 100%“: „Unheilbar“ 1488 und 2398, „Heilung -“ 2978); und bei jedem anderen, unter dem selbst die stärkste eigene Heilung weniger brächte als ein Tick der
   natürlichen Regeneration im Kampf (1 % der maximalen LP). Gemessen wird der Anteil: was eine Heilung dem Träger genau eines solchen Status
   brachte, geteilt durch das, was dieselbe Aktion einem Mitglied ohne ihn bringt; der beste Anteil mal die stärkste eigene Heilung
-  dieser Stufe entscheidet (A1560). Die Menge selbst taugt nicht: Eine schwache Flächenheilung bringt auch bei halbem Durchlass unter 1 %, und
+  dieser Stufe entscheidet (A1560). Eine Heilung, die das ganze Maximum des Ziels bringt, zählt nicht als stärkste (A1777): Sie misst das Ziel, nicht die
+  Heilkraft. Benediktion meldete in 385 von 385 Fällen genau das Maximum (43 Mitschnitte); mit ihr läge ein Träger mit 2 % Durchlass über dem Tick und
+  bliebe das tiefste Ziel jeder Vita, von der unter 1 % ankommt. Die Menge selbst taugt nicht: Eine schwache Flächenheilung bringt auch bei halbem Durchlass unter 1 %, und
   der Träger fiele aus der Wahl für die starke, die ihn rettet. Ist die Aktion noch auf niemanden ohne den Status gefallen, gibt es kein Urteil,
   und er bleibt Ziel. Auch die Einzelheilung misst – sonst bliebe ein Status ungemessen, der nur Einzelne trifft –, nicht aber
   Heilungen, die Beiwerk eines Angriffs sind (Blutbad, Assise), weil ihre Menge vom Schaden abhängt. Kommt später mehr an,

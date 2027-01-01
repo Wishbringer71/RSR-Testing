@@ -46526,6 +46526,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
   mit „Withhold healing …“ aus verliert die Spitze – sein vorausberechneter Anteil bleibt der kleinste, und der Treffer tötet ihn nicht.
 - *Prüfgrad:* gelesen, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1777 · Eine Heilung des ganzen Maximums zählt nicht als stärkste eigene Heilung (01.01.2027)
+
+- *Anlass:* Codefrage zu Konzept 07 (Hilfsagent, am Code nachgeprüft). `HealReduction` misst, ob unter einem Senk-Status überhaupt etwas ankommt, an der stärksten eigenen Heilung; Benediktion zählte mit.
+- *Wirkung im Kampf:* Nach einer Benediktion lag ein Träger mit 2 % Durchlass bei 2 % seiner LP, über dem Tick natürlicher Regeneration, und blieb das tiefste Heilziel bis zum Job- oder Stufenwechsel. Vita und Tetragrammaton brachten ihm unter 1 %, während ein anderes Mitglied wartete.
+  Für die Flächenheilung war der Fall getrennt, für die Einzelheilung nicht. Eigener Fehler des Forks seit A1560.
+- *Messung:* 43 Mitschnitte: Benediktion 385 von 385 Mal genau das Maximum des Ziels, Limitrausch des Heilers (208) 15 von 15; sonst 4 von 707 bei Aktion 135, 2 von 28.777 bei 3571.
+- *Regel:* Bringt eine Heilung das ganze Maximum oder mehr, geht sie nicht in die stärkste ein, weder einzeln noch für die Fläche. Keine Aktionsliste.
+- *Gegenargument:* Eine Benediktion brächte ihm wirklich 2 %. Für sie allein ist das Urteil zu streng; 2 % retten niemanden, und ihre 180 s fehlen danach.
+- *Prüfgrad:* Messung an Mitschnitten, gelesen, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -213,8 +213,8 @@ internal static partial class HealReduction
 	/// <summary>
 	/// Records the player's own heal on one or several members: the share that reached each bearer of a lowering status
 	/// against the smallest of the same kind, critical or not, on members without one, into that status's figure. With
-	/// heal (nobody was struck) also what the action heals in full, the strongest heal, and what arrived at each
-	/// bearer.
+	/// heal (nobody was struck) also what the action heals in full, the strongest heal that brought less than the
+	/// member's maximum, and what arrived at each bearer.
 	/// </summary>
 	internal static void RecordOwnHeal(uint action, IReadOnlyList<(ulong Target, uint Amount, bool Critical)> heals, bool heal)
 	{
@@ -257,10 +257,15 @@ internal static partial class HealReduction
 				if (heal && !critical)
 				{
 					_full[action] = amount;
-					_strongest = Math.Max(_strongest, amount);
-					if (heals.Count > 1)
+					// A heal of his whole maximum (Benediction, a healer's limit break) measures the member, not what healing brings:
+					// 2 % of it lie above a tick, where nothing of any other heal arrives (A1777).
+					if (amount < member.MaxHp)
 					{
-						_strongestArea = Math.Max(_strongestArea, amount);
+						_strongest = Math.Max(_strongest, amount);
+						if (heals.Count > 1)
+						{
+							_strongestArea = Math.Max(_strongestArea, amount);
+						}
 					}
 				}
 			}
