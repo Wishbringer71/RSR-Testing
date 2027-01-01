@@ -2163,7 +2163,9 @@ Angegriffen werden die Reiryu nicht: `ObjectHelper.IsEnemy` fragt das Spiel, ob 
   nach dem ersten Gewinn, damit nicht eine einzelne Heilung die Rate setzt; hat noch niemand geheilt, erst wenn der
   Zauber einen GCD läuft, denn vorher hatten die Heiler im Zauber keinen Zug (A1608). Reicht Rate mal
   Frist nicht für den Bedarf, springen Nichtheiler ein: Rotmagier mit Vercure, Paladin mit Clemency, Beschwörer mit
-  Physick. Ihre Job-Schalter für Heilungen (Healbot, Prevent heal) gelten dann nicht. Vor dem ersten Zauber gibt es
+  Physick. Ihre Job-Schalter für Heilungen („Use GCDs to heal“, Healbot, Prevent heal) gelten dann nicht, ebenso wenig „Use GCDs to heal“ eines
+  Heilers: Eine verpasste Frist trifft alle acht, und das ist dieselbe Lage, in der jede strategische Rückhaltung einer Heilung weicht – die Heiler
+  kommen nicht nach (`HoldPartyHeal`, A1774). Vor dem ersten Zauber gibt es
   keine Frist, und die Nichtheiler warten; die Heiler heilen ab dem Erscheinen. Trägt der Helfer
   selbst einen Status, unter dem ihn keine Heilung erreicht (Fluch des Drachen), hilft er nur, solange seine
   vorausberechnete Gesundheit über der Einzelheilschwelle für Zauber liegt (`HealthSingleSpell`). Darunter greift er an:

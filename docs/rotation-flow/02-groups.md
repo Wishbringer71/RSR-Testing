@@ -40,7 +40,7 @@ flowchart TD
 2. **Filler ist immer eine Level-Kette** (Glare/Malefic/Dosis/Broil).
 3. **`CanHealSingleSpell`/`CanHealAreaSpell`** lesen dieselbe Methode, `base && GcdHealsAllowed(GCDHeal)`: Mit
    „Use GCDs to heal" aus gehen GCD-Heilungen, wenn kein anderer Heiler lebt oder ein Mitglied in der kritischen Klasse
-   steht – die universelle Schicht, der jede strategische Rückhaltung weicht (Konzept 18, „Sachstand“,
+   steht oder die Heiler hinter der Frist einer Figur liegen, die nur Heilung besiegt – die universelle Schicht, der jede strategische Rückhaltung weicht (Konzept 18, „Sachstand“,
    „Use GCDs to heal" weicht der Gefahr; A360). Paladin, Rotmagier und Beschwörer lesen sie ebenso, keiner trägt eine
    eigene Kopie (A360: die wortgleichen Kopien je Job ließen die Gefahrenausnahme aus).
 

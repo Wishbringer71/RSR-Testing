@@ -564,7 +564,6 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [ObjectHelper.LastResortShortfall(IBattleChara, IAction)](Engine.Helpers.ObjectHelper.md#objecthelper)
 - [ObjectHelper.StandsNearDeath(IBattleChara)](Engine.Helpers.ObjectHelper.md#objecthelper)
 - [PLD\_Reborn.HealSingleGCD(out IAction?)](Rotations.Tank.Paladin.md#pld_reborn)
-- [RDM\_Reborn.HealSingleGCD(out IAction?)](Rotations.Magical.RedMage.md#rdm_reborn)
 - [ReportedDamage](Engine.Helpers.md#reporteddamage)
 - [RSCommands.CriticalMemberName()](Commands.RSCommands.md#rscommands)
 - [RSCommands.DoAction()](Commands.RSCommands.md#rscommands)

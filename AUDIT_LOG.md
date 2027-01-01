@@ -46493,6 +46493,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
   Status nicht, darum steht sie nicht in `predictions/`.
 - *Prüfgrad:* gelesen, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
 
+### A1774 · Nichtheiler helfen den Reiryu auch mit „Use GCDs to heal“ aus (01.01.2027)
+
+- *Anlass:* Codefrage zu Konzept 07 (Hilfsagent, am Code nachgeprüft). Konzept und „Help heal figures only healing defeats as a non-healer“ (ab Werk an) sagen die Hilfe von Rotmagier, Paladin und Beschwörer hinter der Frist zu.
+- *Wirkung im Kampf:* Die Einzelheilung im GCD fragt zuerst `CanHealSingleSpell`. „Use GCDs to heal“ steht bei allen dreien ab Werk aus und gab nur ohne lebenden Heiler oder für ein Mitglied der kritischen Klasse nach. In Shinryu (Unreal) stand die
+  Heilflagge, die Spur meldete die Hilfe, und kein Vercure, Clemency oder Physick ging hinaus; läuft Drachenflug aus, trifft er alle acht. Eigener Fehler des Forks seit A516.
+- *Optionen:* (0) lassen; (a) Ausnahme in `GcdHealsAllowed`; (b) Ausnahme je Job; (c) die Lage in `HoldPartyHeal`, der einen Stelle für „die Heiler kommen nicht nach“. Gewählt (c): gilt für jede strategische Rückhaltung, auch für „Prevent healing during burst combos“
+  des Rotmagiers, dessen eigene Ausnahme damit entfällt, und für einen Heiler mit ausgeschalteter Einstellung.
+- *Falsifikation:* (1) kein Defekt, weil der Text der Einstellung die Heilung den Heilern überlässt – derselbe Text nimmt ein Mitglied aus, das gleich fällt, und mit der Frist fallen alle; (2) Option falsch, weil der Rotmagier dann auch ein angeschlagenes Mitglied heilt –
+  die Zielwahl stellt die Figur vor jedes Mitglied außerhalb der kritischen Klasse, es bleibt der Fall ohne Figur in Reichweite; (3) nichts ändert sich – nur wenn die Heiler die Frist halten.
+- *Vorhersage:* In Shinryu (Unreal) folgt auf die Zeile „figures only healing defeats: behind … non-healers help“ bei einem eigenen Rotmagier, Paladin oder Beschwörer binnen zweier GCDs eine eigene Heilung auf eine Figur. Nur am ACT-Mitschnitt sichtbar, darum nicht in `predictions/`.
+- *Prüfgrad:* gelesen, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

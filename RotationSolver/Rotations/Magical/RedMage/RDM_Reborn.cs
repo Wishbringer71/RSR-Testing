@@ -257,15 +257,14 @@ public sealed partial class RDM_Reborn : RedMageRotation
 	[RotationDesc(ActionID.VercurePvE)]
 	protected override bool HealSingleGCD(out IAction? act)
 	{
-		// Behind the deadline of a figure only healing defeats, the burst does not hold the heal (concept 07, A516).
-		if (PreventHeal && !HealToDefeat.CallsForNonHealer)
+		if (PreventHeal)
 		{
 			if (HasManafication || HasEmbolden || ManaStacks == 3 || CanMagickedSwordplay || CanGrandImpact
 				|| ScorchPvE.CanUse(out _) || ResolutionPvE.CanUse(out _)
 				|| IsLastComboAction(ActionID.RipostePvE, ActionID.EnchantedRipostePvE, ActionID.EnchantedRipostePvE_45960,
 					ActionID.ZwerchhauPvE, ActionID.EnchantedZwerchhauPvE, ActionID.EnchantedZwerchhauPvE_45961))
 			{
-				// The burst waits for the heal only while the healers hold the party (A283).
+				// The burst holds the heal only while the healers hold the party (A283), figures only healing defeats included (A516).
 				if (HoldPartyHeal(true, "Red Mage burst combo"))
 				{
 					return base.HealSingleGCD(out act);

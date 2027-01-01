@@ -134,7 +134,8 @@ public partial class CustomRotation
 	/// critical class. A damage dealer's heal goes when it is needed
 	/// and the healers are dead or cannot keep up, for instance without mana - own damage is worth
 	/// nothing when others die and deal none. A healer short of mana shows here by its effect, a member
-	/// falling into the critical class, not by reading the mana itself.
+	/// falling into the critical class, not by reading the mana itself. Nor do they keep up when a figure only healing
+	/// defeats will not be full before its cast ends and this player is to help (<see cref="HealToDefeat.CallsForPlayer"/>).
 	/// </summary>
 	/// <param name="wanted">The job rule's own verdict that the heal should wait.</param>
 	/// <param name="rule">What the hold is, in a few words, for the diagnostics window.</param>
@@ -151,6 +152,11 @@ public partial class CustomRotation
 			return Record("party heal", rule, false, "no healer in the party is alive");
 		}
 
+		if (HealToDefeat.Behind && HealToDefeat.CallsForPlayer)
+		{
+			return Record("party heal", rule, false, "a figure only healing defeats runs out of time");
+		}
+
 		foreach (var member in PartyMembers)
 		{
 			if (member != null && !member.IsDead && member.MaxHp > 0 && member.IsInCriticalClass())
@@ -165,7 +171,7 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether a rotation's GCD heals may go while its "Use GCDs to heal" is off: when no other healer is alive - a
 	/// healer leaves them to the co-healer, a tank or damage dealer to the healers - or when those healers do not keep
-	/// up, a living member in the critical class (<see cref="HoldPartyHeal"/>). The rule for a heal that waits on the
+	/// up (<see cref="HoldPartyHeal"/>). The rule for a heal that waits on the
 	/// healers, and the universal layer every strategic hold yields to; until A360 the setting held
 	/// them even for a member about to fall while another healer lived. One definition for the seven rotations that
 	/// carried the check as their own copy.

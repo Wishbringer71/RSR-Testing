@@ -16,7 +16,7 @@ sind, die durch routinen und ingame auswertungen besser geregelt werden können.
   Gruppendurchschnitt und die Füllheilung („Heilung").
 - **„Use GCDs to heal" weicht der Gefahr.** Aus, überlässt die Einstellung GCD-Heilungen dem anderen Heiler (bei
   Paladin, Rotmagier und Beschwörer den Heilern), solange einer lebt, außer ein Mitglied steht in der kritischen Klasse
-  („Rotationseinstellungen"; A360). Lebt kein Heiler, heilt jeder der sieben Jobs nach den gewöhnlichen Schwellen: Dann ist niemand da, dem
+  oder eine Figur, die nur Heilung besiegt, wird nicht rechtzeitig voll („Rotationseinstellungen"; A360, A1774). Lebt kein Heiler, heilt jeder der sieben Jobs nach den gewöhnlichen Schwellen: Dann ist niemand da, dem
   sie es überlässt. Bei Paladin, Rotmagier und Beschwörer ist sie ab Werk aus, weil der Preis ein anderer ist: Ihr Heilzauber
   heilt weniger als der eines Heilers und verdrängt einen ganzen GCD ihrer Rotation, und Heilen ist nicht ihre Aufgabe, solange ein Heiler steht. Unter den Heilern ist sie ab Werk überall an. Ihr
   einziger Grund, aus zu sein – der andere Heiler heilt schon –, ist das Verhalten eines anderen Spielers und trägt keine
