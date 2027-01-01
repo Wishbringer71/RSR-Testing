@@ -46904,6 +46904,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Wirkung im Kampf:* keine.
 - *Prüfgrad:* Bau, Differenz gelesen.
 
+### A1820 · Prüfung des letzten Auswegs liest den gemeinsamen Leser gezielter Treffer (01.01.2027)
+
+- *Befund:* Seit A1815 fragt der letzte Ausweg die gemessene Größe eines gezielten Treffers über `TankbusterTable.PredictedShareOf`. `check_emergency_heal_threat.py` suchte nur den früheren Aufruf und sperrte den Push, obwohl der Code stimmt. Die Schnellprüfung vor dem Commit enthielt das Skript nicht, deshalb fiel es erst im Pre-Push-Gate auf.
+- *Behoben:* Die Prüfung verlangt den Aufruf samt Zeit bis zur Landung und dazu, dass der Leser einen Tank in der Tankbuster-Tabelle und jeden anderen in der Tabelle der gezielten Treffer nachschlägt. Selbsttest: vier falsche Fassungen des Lesers und der Aufruf der einen Tabelle allein schlagen an.
+- *Wirkung im Kampf:* keine.
+- *Prüfgrad:* Selbsttest und Lauf am Baum.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
