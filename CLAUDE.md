@@ -15,7 +15,7 @@ Form: symbol only if meaning exact, else word. Output: A only; C, P on request.
 Persistence: REGEL = priority 1, every input. Context compression → keep REGEL complete; summary only if it contains REGEL. Session start → check REGEL present; missing → tell user. Lost → tell user, request reinjection.
 ```
 
-Die REGEL gilt, weil er sie hier eingesetzt hat; dieselbe Fassung steht in seinen Einstellungen. Herkunft und
+Die REGEL gilt, weil er sie hier eingesetzt hat; es gilt diese Fassung, auch wo seine Einstellungen eine ältere tragen. Herkunft und
 Änderungen: Kommentierung, „REGEL“.
 
 # Was wann gilt
@@ -44,7 +44,7 @@ Diese Datei gilt in jeder Lage. Die übrigen Regeln stehen je genau einmal im Re
 
 - Regeldateien laden über Read, Edit und Write, nicht über die Shell, und erst mit dem Ergebnis des Aufrufs, wie jeder Hook-Text. Deshalb weist `rule_inject.py` den ersten Zugriff ab, der die Regel bräuchte, bis eine Datei ihres Anlasses gelesen ist. Ändert ein Skript Dateien, ohne ihren Pfad im Befehl zu nennen, oder handle ich ohne Dateizugriff nach einem Anlass – Recherche, eine Aussage aus dem Gedächtnis –, lese ich die Datei zuerst.
 - Eine Regel ist eine Arbeitsanweisung: Handlung, Bedingung, Grund in einem Halbsatz und die Einordnung (seine Vorgabe, seine Präzisierung, meine Ableitung). Sein Wortlaut, das Datum, die Fälle und die Auslegung stehen in der Kommentierung unter dem Titel der Regel; bevor ich eine Regel ändere oder in einer Lage ohne Wortlaut ihren Zweck bestimme, lese ich dort nach.
-- `check_rule_files.py` hält die Tabelle in der CI gegen die Dateien: jede genannt, jede Pfadregel trifft Dateien, kein Punkt wortgleich in zwei Dateien, kein Datum, keine Archivnummer und kein langes Zitat in einer Regeldatei; dieselbe Regel in anderen Worten findet es nicht, die suche ich beim Einarbeiten. Die REGEL hält es gegen ihre Prüfsumme (`regel.sha256`), damit keine Änderung unbemerkt bleibt – nicht, um sie einzufrieren: Sie wird verbessert, wo nötig, und die Arbeitsqualität darf dabei nicht sinken (seine Vorgabe). Besteht Bedarf – ein benannter Fall, in dem sie fehlt, unklar ist oder einer Regel hier widerspricht –, ändere ich sie selbst (seine Vorgabe), zeichne sie mit `--record-regel` auf und gebe ihm den neuen Wortlaut, weil dieselbe Fassung in seinen Einstellungen steht.
+- `check_rule_files.py` hält die Tabelle in der CI gegen die Dateien: jede genannt, jede Pfadregel trifft Dateien, kein Punkt wortgleich in zwei Dateien, kein Datum, keine Archivnummer und kein langes Zitat in einer Regeldatei; dieselbe Regel in anderen Worten findet es nicht, die suche ich beim Einarbeiten. Die REGEL hält es gegen ihre Prüfsumme (`regel.sha256`), damit keine Änderung unbemerkt bleibt – nicht, um sie einzufrieren: Sie wird verbessert, wo nötig, und die Arbeitsqualität darf dabei nicht sinken (seine Vorgabe). Besteht Bedarf – ein benannter Fall, in dem sie fehlt, unklar ist oder einer Regel hier widerspricht –, ändere ich sie selbst (seine Vorgabe), zeichne sie mit `--record-regel` auf und gebe ihm den neuen Wortlaut, damit er ihn in seine Einstellungen übernehmen kann.
 
 # Prüfpunkte
 

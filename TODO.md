@@ -32,9 +32,7 @@ Keine.
 
 ## Offene Arbeit
 
-### Hochgeladene Datei `0c2b289f-RSR-Testing.md` auswerten · N
-Ein Bericht eines anderen LLM über die Prüfmittel, Hooks und Workflows dieses Repositorys (sein Auftrag, 01.01.2027). *Im Kampf:* keine unmittelbare Wirkung; eine Prüfung,
-die still nichts prüft, lässt einen Fehler ins Spiel. *Nächster Schritt:* je Befund am Artefakt prüfen, was trägt, im Loop umsetzen. *Konzept:* 24, „Prüfmittel: was gemessen bleibt und was es kostet“.
+Keine.
 
 ## Technische Schuld
 
@@ -50,6 +48,11 @@ Konflikt bringen. *Auflösung:* Ein Member zieht beim nächsten Eingriff in ihn 
 gelernten Tabellen, ein eigener angezeigter Name nimmt BossModReborn die Verbindung (es erkennt RSR an „Rotation Solver
 Reborn"); beides kostet im Spiel, solange nicht beide Installationen gebraucht werden (A533). *Auflösung:* wenn er beide
 nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigter Name bleibt. *Konzept:* 24.
+
+### Agenten-Hooks laufen nur unter Linux · U
+`rule_inject.py` importiert `fcntl`, das es unter Windows nicht gibt, und mit ihm fällt `session_brief.py` aus; die Hook-Befehle rufen `python3`, und ohne `.gitattributes` bekommen die
+Shell-Skripte dort CRLF. *Kosten:* Eine Claude-Code-Sitzung auf einem Windows-Rechner begänne ohne Brief und Regelladen und könnte keine Datei ändern; im Kampf keine
+Wirkung. *Auflösung:* vor der ersten Sitzung unter Windows. *Konzept:* 24, „Ein Prüfmittel, das nicht gemessen hat, sagt es“.
 
 ## Warten auf Daten oder Fremde
 

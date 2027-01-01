@@ -17,7 +17,8 @@ Zitat und Fallgeschichte wählen nicht, kosten aber in jeder Sitzung Kontext (A1
 
 - Herkunft: Fassung V5i aus Wishbringer71/LLM-Framework (Kernregel, Abschnitt „K-REGEL“); seine Einstellungen tragen V5i,
   bis er den Wortlaut hier übernimmt. Eingetragen auf seine Anweisung vom 16.11.2026; die Änderungen seither stehen im
-  Archiv (A841, A842, A860, A861, A863, A1082, A1085).
+  Archiv (A841, A842, A860, A861, A863, A1082, A1085). CLAUDE.md sagte bis A1885, in seinen Einstellungen stehe dieselbe
+  Fassung; was dort steht, ist von hier aus nicht lesbar.
 - Änderung bei Bedarf: seine Vorgabe vom 15.11.2026 im LLM-Framework (die Regel wird verbessert, wo nötig, die
   Arbeitsqualität darf dabei nicht sinken) und vom 17.11.2026: „DU WIRST SIE ÄNDERN WENN BEDARF BESTEHT“.
 - Fehlerhafte Tests („Flawed tests“): seine Präzisierung vom 16.12.2026 (A1082); Wortlaut unter `pruefmittel.md`,

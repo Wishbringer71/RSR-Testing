@@ -47623,11 +47623,26 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
   - Der Archivkopf nannte Teil B ein Register aller Fork-Commits; es endet bei den ersten.
   - Zwei TODO-Einträge zum Crucible führten, welches Brett wann lief.
 - *Behoben:* Texte berichtigt; was im Spiel gesehen ist, steht in Konzept 21, „Strategien“. `check_concept_refs.py` liest die Übersicht samt geraden Anführungszeichen, `check_todo_open.py` meldet ein Laufverb mit Datum.
-- *Nicht geändert:* `CONTRIBUTING.md` bekommt keinen Hinweissatz. Es ist Upstreams Datei, unverändert; jede Zeile darin wäre Merge-Arbeit, und dieser Fork nimmt keine Beiträge von außen auf.
+- *Nicht geändert:* `CONTRIBUTING.md` bekommt keinen Hinweissatz. Es ist Upstreams Datei, unverändert; jede Zeile darin wäre Merge-Arbeit, und dass ihr Text für Beiträge an Upstream gilt, sagt er selbst.
 - *Optionen zum Muster:* (0) nur berichtigen – verworfen, die Regel bestand schon und wurde zweimal gebrochen; (A) jedes Datum im TODO melden – verworfen, das Datum eines Auftrags oder eines Builds gehört zum offenen Punkt; (B) gewählt: Laufverb mit Datum.
 - *SWOT:* Stärke – beide Klassen schlagen vor dem Push an. Schwäche – eine Laufgeschichte ohne Datum bleibt unerkannt. Chance – das TODO bleibt kurz. Bedrohung – ein Satz über einen künftigen Lauf mit Datum würde gemeldet; keiner steht darin.
 - *Falsifikation:* (1) kein Defekt – am Stand vorher melden beide Prüfungen die Fundstellen. (2) Option falsch – Auftragsdatum und künftiger Lauf gehen im Selbsttest durch. (3) nichts ändert sich – im Kampf gewollt nichts.
 - *Prüfgrad:* Prüfskripte, am vorigen Stand gegengeprüft.
+
+### A1885 · Hochgeladene Datei zu Prüfmitteln und Workflows: 23 von 23 Befunden entschieden (01.01.2027)
+
+- *Anlass:* sein Auftrag vom 01.01.2027, die Datei `0c2b289f-RSR-Testing.md` nach dem laufenden Auftrag auszuwerten. Sie ist der Bericht eines anderen LLM über den Stand dddc4e1a9; jeder Befund wurde hier am Skript, am Workflow oder an der Herstellerdokumentation geprüft.
+- *Umgesetzt (21):* B22 (A1878); B11, B12, B19, B20 (A1879); B3, B21 (A1880); B1, B2, B7, B15 (A1881); B5, B6, B18, B23 (A1882); B10, B17 (A1883); B13, B14 (A1884); B8 und B4 hier.
+  - B8: CLAUDE.md behauptete, seine Einstellungen trügen dieselbe Fassung der REGEL; die Kommentierung sagte das Gegenteil. Jetzt gilt ausdrücklich die Fassung im Repository.
+  - B4: Die Agenten-Hooks laufen unter Windows nicht. Hier läuft alles unter Linux; als technische Schuld im TODO, aufzulösen vor der ersten Sitzung unter Windows.
+- *Verworfen (2):*
+  - B9, `if: !cancelled()` an jedem Prüfschritt: über 80 Zeilen für den seltenen Fall, dass das Gate grün und GitHub rot ist; das Gate zeigt ohnehin jeden Befund auf einmal.
+  - B16, eine Option zum Zurückziehen einer Prüfrunde: kein Fall im Archiv; das Register ist versioniert und von Hand zu berichtigen.
+- *Anders als empfohlen:*
+  - Läufe auf jeden Push (P2-3) gibt es nicht. Seit die Deny-Regel, die Abweisung ohne Python und das Release-Tor bestehen, brächte ein zweiter Lauf desselben Stands nichts Neues. *Gegenargument:* Ein Web-Merge auf `main` bleibt bis zum nächsten Release ungeprüft; das Release fängt ihn.
+  - Statt einer eigenen Kennung der REGEL genügt ihre Prüfsumme (`regel.sha256`).
+- *Übernommen ist kein Text des Berichts als Beleg;* seine Messungen wurden wiederholt, wo eine Entscheidung daran hing. Nicht wiederholt: die Messungen unter Windows und die Zählung der 546 Commits.
+- *Prüfgrad:* wie in den Einträgen; das Release-Tor und der geteilte Hook sind im Betrieb noch nicht gelaufen.
 
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
