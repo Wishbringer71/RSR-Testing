@@ -1100,6 +1100,7 @@ Kampf ist (`BossInFight`), die Abwehr eines Wirkens, das ein Gegner auf sein eig
 Angriffe und was vom eigenen Schaden abhängt. Gelesen wird die Aggro von `DangerClassTarget` (Klasse 2 der Zielwahl) und von der Wahl
 des **Mittels**: Ein angegriffenes Mitglied hat für die Vollheilung ungemessene Autoangriffe vor sich
 („Der letzte Ausweg“), und es wird nicht dem HoT überlassen („Ohne Gefahr trägt der HoT“).
+Ebenso liest der Schutz durch einen Begleiter im Crucible (Blenden, Elementschutz) die Angreifer aus dieser Liste (A1871).
 
 **Klasse 2 gegen ein tieferes Mitglied der Klasse 3** (A1648). Der Tank steht unter Beschuss bei 44 %, ein Schadensausteiler unbeschossen bei 20 %.
 - *Kein Flächenschaden angekündigt:* Der Tank kommt zuerst. Gemessen (29 Mitschnitte, Tod ein bis fünf Sekunden nach dem Treffer, der das Mitglied in das Band

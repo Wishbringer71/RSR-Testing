@@ -315,7 +315,7 @@ public partial class BeastmasterRotation
 			return false;
 		}
 
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile != null && !hostile.IsDead && hostile.InCombat()
 				&& CrucibleBoard.Resists(hostile.NameId, CrucibleBoard.Ailment.Blind) == true)

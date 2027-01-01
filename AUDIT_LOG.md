@@ -47460,6 +47460,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – im Mitschnitt nicht gesucht; die Listen sind am Code verglichen. (2) Option falsch – nicht anvisierbare Helfer stehen nicht in `LivingEnemies`, sonst zählte nie ein Ausbleiben. (3) nichts ändert sich – solange jeder Gegner angreifbar ist.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1871 · Beastmaster: Der Schutz eines Begleiters las nur die angreifbaren Angreifer; alle Leser der Gegnerliste geprüft (01.01.2027)
+
+- *Anlass:* Die Klasse „wer zuschlägt, steht nicht in der Zielliste“ kam in jeder Leserunde mit neuen Stellen wieder (A1826, A1846, A1847, A1850, A1868, A1870). Deshalb sind jetzt alle Leser von `AllHostileTargets` außerhalb fremder Rotationen gelesen, je mit der Frage: Ziel oder Angreifer.
+- *Defekt:* Die Wahl des Begleiters fragt, ob einer der Angreifer sich nicht blenden lässt und ob einer mit dem Element schlägt, gegen das der Begleiter schützt. Beides las die Zielliste.
+- *Wirkung im Kampf:* Schlägt nur ein gerade unangreifbarer Gegner mit dem Element, galt der Schutz als nutzlos, und der Begleiter blieb liegen.
+- *Behoben:* beide lesen `LivingEnemies`.
+- *Geprüft, kein Defekt:* Die Immunitätsregeln (`EncounterImmunity`) fragen, ob ein Gegner lebt, und wirken erst bei der Zielwahl (`IsAttackable`), nicht beim Aufbau der Liste; die Drachenregel hebt sich also nicht selbst auf. Die Übernahme eines Gegners (`TankSwapWatch.AttackerOf`) sucht ein Ziel für Provoke. Wie viele Gegner der Begleiter trifft, wie viele fallen und wen eine Unterbrechung erreicht, sind Fragen nach Zielen.
+- *Optionen:* (0) lassen; (A) die zwei Stellen – gewählt; (B) eine neue Prüfung, die jeden Leser der Zielliste eine Begründung führen lässt – verworfen: Ob eine Frage Ziel oder Angreifer meint, liest kein Skript, und die Liste würde mit jedem Umbau gepflegt.
+- *SWOT:* Stärke – die Klasse ist einmal ganz gelesen. Schwäche – keine. Bedrohung – ein neuer Leser kann denselben Fehler machen; die Beschreibung von `LivingEnemies` nennt den Unterschied.
+- *Falsifikation:* (1) kein Defekt – dann stünde jeder Angreifer in der Zielliste, am Code widerlegt. (2) Option falsch – die neue Liste enthält die alte. (3) nichts ändert sich – solange jeder Angreifer angreifbar ist.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

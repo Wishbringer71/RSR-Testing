@@ -141,7 +141,7 @@
 {"k":"BST_Reborn.UpdateInfo()","c":"6da4b71c2b80","t":"d3d66ee488b0","w":"session-1804","s":"2027-01-01T09:13Z","v":[]}
 {"k":"BST_Reborn.UpdateServices()","c":"35e9c36c6f7c","t":"a21f20473cf2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.WaitsForNature(OneWithNatureOrder)","c":"b8e8395ed441","t":"35608dcd263f","w":"session-1804","s":"2027-01-01T09:15Z","v":[]}
-{"k":"BST_Reborn.WardsAttackersElement(FamiliarProfile)","c":"6d657d4e9c48","t":"6f86336fed42","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"BST_Reborn.WardsAttackersElement(FamiliarProfile)","c":"245bbad72da3","t":"6f86336fed42","w":"session-1871","s":"2027-01-01T15:48Z","v":[]}
 {"k":"BST_Reborn.WardsElementOf(FamiliarProfile, CrucibleBoard.Enemy[]?)","c":"5ce26fd230c4","t":"91224a9591a7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"BST_Reborn.WardsPartlyOnHorn(HornOrder)","c":"3316c08c5782","t":"1bb2af87d384","w":"session-1747","s":"2027-01-01T04:22Z","v":[]}
 {"k":"BST_Reborn.WatchChargeHeld()","c":"214f45749c36","t":"aafc4c5d3f9b","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
@@ -416,7 +416,7 @@
 {"k":"BeastmasterRotation.LoadOf(List<CrucibleGear>, (CrucibleBoard.FightLoad Mean, CrucibleBoard.FightLoad Heaviest, bool HereOnly)?, float, float, float, bool)","c":"b5365caf6aef","t":"500a2db8fea3","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
 {"k":"BeastmasterRotation.LostAtSize(uint, int, bool)","c":"de92b4479325","t":"5d42578f4c7b","w":"session-1758","s":"2027-01-01T05:44Z","v":[]}
 {"k":"BeastmasterRotation.LowersAllDamageTaken(string)","c":"776ddb46eef1","t":"c2f6a6ac26aa","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"BeastmasterRotation.LowersAttackersAccuracy(FamiliarProfile)","c":"303b8e458ec8","t":"1fd530b4bfa6","w":"reader-12-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BeastmasterRotation.LowersAttackersAccuracy(FamiliarProfile)","c":"61b9bab409f7","t":"1fd530b4bfa6","w":"session-1871","s":"2027-01-01T15:48Z","v":[]}
 {"k":"BeastmasterRotation.Majority(RunOdds)","c":"854c29493764","t":"431a961df127","w":"-","s":"2026-12-31T18:21Z","v":[["reader-12-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"BeastmasterRotation.MasteredInstinct","c":"ff0705934ee4","s":"2026-12-31T18:00Z"}
 {"k":"BeastmasterRotation.MaxMasteredInstinct()","c":"1376fa2e7bf2","x":"Returns the most stacks of Mastered Instinct the player can hold: 3 with the Wild Heart III trait, else 0.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
