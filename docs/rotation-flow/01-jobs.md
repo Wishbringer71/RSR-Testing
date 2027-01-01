@@ -211,7 +211,8 @@ auf 20 %, der Weißmagier läuft: Er bekommt Afflatus Solace. Wäre die Lilie be
 *Der angekündigte Treffer (A1863):* Ein Schadensausteiler steht auf 40 %, ein gemessener Raidwide über 45 % schlägt in 2,4 s ein: Ginge erst Misery, käme die
 Lilie nach dem Treffer, und er stürbe. Gefragt wird dieselbe Erkennung wie beim letzten Ausweg (Konzept 07, „Der letzte Ausweg“): jeder Wurf und jede
 Vorhersage bis zwei GCDs voraus, zusammengerechnet gegen die Gesundheit des Mitglieds, ein Treffer unbekannter Größe zählt als Gefahr. Wer unverwundbar ist,
-zählt nicht, bis der Schutz ausläuft (A1873): Auf den Tank unter Hallowed Ground fällt ein Tankbuster ohne Wirkung, und die Blutlilie verfiele umsonst. Zwei GCDs, nicht einer: Die Heilung vor
+zählt bei einem Treffer nicht, bis der Schutz ausläuft (A1873): Unter Heiligem Boden fällt ein Tankbuster auf den Tank ohne Wirkung, und die Blutlilie verfiele umsonst.
+Ein Verhängnis, das nur volle LP lösen, zählt trotz Unverwundbarkeit (A1876): Es tötet mit seinem Ablauf, nicht durch einen Treffer, und die Lilie nach Misery käme erst dann. Zwei GCDs, nicht einer: Die Heilung vor
 einem kleineren Flächentreffer schließt einen GCD vor dem Einschlag, und die Lilie nach Misery käme dann nicht mehr. Autoangriffe zählen hier nicht gesondert, weil die
 kritische Klasse den gemessenen Verlauf schon bis zur nächsten Heilung vorausrechnet; sonst ginge am Tank, den immer jemand angreift, nie Misery zuerst.
 Ein Mitglied mit vollen LP zählt nicht, denn ihm bringt die Heilung vor dem Treffer nichts.

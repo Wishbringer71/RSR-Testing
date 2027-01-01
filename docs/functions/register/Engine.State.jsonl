@@ -173,7 +173,7 @@
 {"k":"DataCenter.HasPet()","c":"239665cfba5b","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.HasSecondLimitBreakBar","c":"b3455f78e87d","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.HealLanding","c":"af4cc25c0fab","t":"93e7c3109099","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.HitComesBeforeALaterHeal(IBattleChara)","c":"9f0b7a505a6d","t":"18a490bf3d7c","w":"session-1873","s":"2027-01-01T15:57Z","v":[]}
+{"k":"DataCenter.HitComesBeforeALaterHeal(IBattleChara)","c":"e080377e7177","t":"976a94e5fa18","w":"session-1876","s":"2027-01-01T16:07Z","v":[]}
 {"k":"DataCenter.HitDropsBelow(float, float, bool, bool, out string)","c":"5647eab0b3c6","t":"f1ceb7ca00eb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.HitDueWithin(IBattleChara, float)","c":"2e105be0be4e","t":"6bcc1fb14d00","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.HorizontalDistance(Vector3, Vector3)","c":"cddbc71feae3","t":"7adcb10a1ae8","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}

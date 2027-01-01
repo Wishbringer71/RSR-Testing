@@ -47515,6 +47515,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – unbelegt, aber die Korrektur kostet nichts. (2) Option falsch – `Free` liest die Sperre des Clients, die der nächste Einsatz ebenso abwartet. (3) nichts ändert sich – in jedem Lauf mit einem GCD über 2,1 s, gewollt.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1876 · Weißmagier: Ein Verhängnis unter Unverwundbarkeit ließ Misery wieder vor die Lilie (01.01.2027)
+
+- *Anlass:* fünfte Leserunde (Behebungen A1872 bis A1875; 7 von 7 Hunks in 6 von 6 Dateien, unabhängiger Leser), ein Befund im Code, gering wegen der Seltenheit. Fehler aus A1873.
+- *Defekt:* Der letzte Ausweg zählt außer Treffern auch ein Verhängnis, das nur volle LP lösen. Die Abfrage der Unverwundbarkeit aus A1873 stand davor und verneinte auch diesen Fall.
+- *Wirkung im Kampf:* Der Tank steht unter Heiligem Boden und trägt ein Verhängnis, das in einem GCD abläuft; drei Blutlilien warten. Misery ging zuerst, und die Lilie kam mit dem Ablauf oder danach. [Schätzung: Das Verhängnis tötet auch einen Unverwundbaren; gemessen ist das nicht, der sichere Weg kostet höchstens eine Blutlilie.]
+- *Behoben:* Die Frist des Verhängnisses zählt vor der Unverwundbarkeit, diese nur noch gegen Treffer.
+- *Optionen:* (0) lassen; (A) A1873 zurücknehmen – brächte die umsonst verfallene Blutlilie zurück; (B) gewählt.
+- *SWOT:* Stärke – beide Lagen richtig. Schwäche – keine gesehen. Chance – keine. Bedrohung – stirbt ein Unverwundbarer nicht an Verhängnis, verfällt eine Blutlilie umsonst.
+- *Falsifikation:* (1) kein Defekt – am Code belegt. (2) Option falsch – ohne Verhängnis ist die Frist unendlich, dann gilt A1873 unverändert. (3) nichts ändert sich – in jedem Kampf ohne ein solches Verhängnis, gewollt.
+- *Runde 5, sonst:* A1872 und A1875 am Code bestätigt. A1875 sagt „höchstens um eine Sperre später erkannt“; bei lückenlosem Wirken ist es der erste freie Augenblick, ohne Folge im Kampf. C316 widerruft eine falsche Begründung aus A1873.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Diese Korrektur hat kein zweiter Leser gesehen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -47985,3 +47997,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C313 | Die Heilschwellen ab Werk stehen am Knick: 10 Punkte höher rettet nichts Messbares (A1709) | Widerrufen in A1768: Mit gemessener Größe der Treffer sterben im Raid 1,5 je 100 Kämpfe weniger. Die Voreinstellung bleibt wegen des Preises, nicht weil Höheres nichts bringt |
 | C314 | Steht die Unverwundbarkeit des Phantom-Sehers bereit, geht sie vor Sternenregen auf ihn selbst (A1717) | Widerrufen in A1856: Die Aktion 41644 nimmt die eigene Figur nicht als Ziel; die Regel hielt Sternenregen auf und die Unverwundbarkeit für immer zurück |
 | C315 | Die Zielwahl fragt den Zielfilter einer Rotation auch für den Spieler selbst (A1865) | Widerrufen in A1872: Die Abfrage leerte nur die Kandidatenliste, die Wahl nach Typ nahm den Spieler trotzdem; erst A1872 weist ihn ab |
+| C316 | Die übrigen Aufrufer von `LastResortDeficitNow` fragen die Unverwundbarkeit schon vor ihrer Schleife (A1873, Optionen) | Widerrufen in A1876: `LastResortShortfall` und `HotCarry` fragen sie nicht. Die Abfrage dort bleibt verworfen, weil sie einem Unverwundbaren mit Verhängnis auch Benediktion nähme |
