@@ -31,7 +31,7 @@
 {"k":"Watcher.AreaLanding.IsFollowUp","c":"71ce4709e83e","s":"2026-12-31T18:00Z"}
 {"k":"Watcher.AreaLanding.OutOfSync","c":"367edab3bf1c","s":"2027-01-01T01:09Z"}
 {"k":"Watcher.AreaSeries","c":"a8f20ae46a28","t":"33a96b7039f2","w":"session-1724","s":"2027-01-01T01:14Z","v":[]}
-{"k":"Watcher.ClearLandings()","c":"a399c05e69bf","t":"903c9a68622b","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
+{"k":"Watcher.ClearLandings()","c":"e5c6763f247c","t":"fb954881b5e4","w":"session-1772","s":"2027-01-01T07:19Z","v":[]}
 {"k":"Watcher.CloseAreaSeries(uint, AreaSeries)","c":"46ca3d15ace0","t":"d9482cd3cae7","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"Watcher.CloseEndedAreaSeries()","c":"2f840b38d8d0","t":"3d0b642fe014","w":"session-1724","s":"2027-01-01T01:14Z","v":[]}
 {"k":"Watcher.DamageShareOn(ActionEffectSet, ulong, uint)","c":"50c83ae87e54","t":"9f000d447449","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}

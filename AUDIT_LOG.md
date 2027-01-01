@@ -46465,6 +46465,19 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
   denselben Treffer (gemerkte Abwehr deckt ihn). *Ohne Befund.*
 - *Prüfgrad:* gelesen; Setzungen der Einstellungsnamen und Länge durch Prüfskripte. Kein zweiter Prüfer.
 
+### A1772 · Schadlose Landung am Kampfende bleibt unbewertet; Code-Review der Etappe vollständig (01.01.2027)
+
+- *Anlass:* Code-Review der Etappe in Schritt 3. Eine gelistete Flächenaktion, die niemandem LP oder Barriere nimmt, wartet seit A1281 einen GCD auf einen Folgetreffer, bevor sie mit 0 % gespeichert wird.
+  `Watcher.ClearLandings` leerte am Kampfende alle Merker außer dieser Warteliste.
+- *Wirkung im Kampf:* Löscht der Folgetreffer die Gruppe aus, endet der Kampf, die Merker der Folgetreffer sind weg, und die Landung wurde danach mit 0 % gelernt. Beim nächsten Versuch hielt „Skip mitigation for small
+  area casts“ den Schutz gegen genau diese Aktion zurück. Eigener Fehler des Forks.
+- *Optionen:* (0) lassen; (a) Warteliste am Kampfende leeren; (b) vor dem Leeren noch bewerten. (b) speichert genau den falschen Wert. Gewählt (a): Preis ist ein unnötig geminderter Cast beim nächsten Mal, wenn eine
+  wirklich schadlose Aktion im letzten GCD des Kampfes landet.
+- *Falsifikation:* (1) kein Defekt, weil Tote den Kampf nicht beenden – widerlegt, `StateUpdater` ruft `ResetCombatRecords` beim Verlassen des Kampfzustands; (2) falscher Thread – beide Seiten laufen im Spielthread;
+  (3) nichts ändert sich – die Liste wird je Frame abgearbeitet, ohne Leeren fiele der Eintrag nach dem GCD in die Bewertung.
+- *Code-Review:* Diff `894d8b17f..b249b1cc4`, Umfang 188 von 188 C#-Dateien (+5.844/−2.062) gelesen; dieser Punkt ist der einzige Fund hoher oder mittlerer Schwere.
+- *Prüfgrad:* gelesen, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

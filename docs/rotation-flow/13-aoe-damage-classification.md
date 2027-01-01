@@ -1328,7 +1328,7 @@ erreicht, ebenso Ausweichen und Widerstand (`Watcher.ReachedTarget`, A452). Sons
 während ein Tank unter Hallowed Ground oder Superbolide steht, bei dieser Landung nicht in die Liste – ein Tankbuster,
 den ein Patch zur Fläche machte, bekäme beim nächsten Cast noch einmal den Tankbuster-Plan (sein zweiter Prüffall).
 
-**Null ohne Verlust ist kein Schaden** (A366, A1281). Trägt jedes erreichte Mitglied einen Schadenseintrag von null und
+**Null ohne Verlust ist kein Schaden** (A366, A1281, A1772). Trägt jedes erreichte Mitglied einen Schadenseintrag von null und
 verliert beim Zufügen keines einen Teil seiner Barriere, macht die Aktion keinen Schaden. Eine gelistete, noch
 unbewertete Aktion bekommt dann den Wert 0 – ab zwei erreichten Mitgliedern, damit ein Einzelner nicht für die Gruppe
 spricht. Unverwundbarkeit, Ausweichen und Widerstand kommen als eigene Effektarten, nicht als Schadenseintrag. Bleibt
@@ -1337,7 +1337,9 @@ Impakt (#36794, Eliminator in Alexandria) traf am 25.10.2026 alle vier mit null 
 „unbewertet heißt mindern" gab bei jedem Cast Linderung aus. Mit 0 ist es ein kleiner Cast, den
 „Skip mitigation for small area casts" auslässt. Kommt der Schaden erst als Folgetreffer, gilt die 0 nicht: Sie wird erst
 abgelegt, wenn ein GCD vergangen ist, ohne dass ein gleichnamiger Treffer oder einer ohne eigene Wirkzeit mindestens zwei
-Mitglieder traf („Ein Folgetreffer unter anderem Namen zählt innerhalb eines GCDs“); trifft er später mit Schaden, hebt die Höchstwertregel den Wert wie
+Mitglieder traf („Ein Folgetreffer unter anderem Namen zählt innerhalb eines GCDs“). Endet der Kampf vor diesem GCD,
+bleibt die Aktion unbewertet: Ein Folgetreffer, der die Gruppe auslöscht, beendet den Kampf selbst, und mit 0 gespeichert
+fiele beim nächsten Versuch der Schutz gegen ihn aus. Trifft er später mit Schaden, hebt die Höchstwertregel den Wert wie
 jeden anderen. Die Leser unterscheiden „nicht bewertet“ (kein Eintrag) von 0.
 
 **Aufnahme und Fortschreibung haben verschiedene Bedingungen.** Aufgenommen wird nur, wenn **jedes** Gruppenmitglied im

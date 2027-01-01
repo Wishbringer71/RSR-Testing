@@ -572,8 +572,8 @@ public static partial class Watcher
 	private static readonly Dictionary<string, FirstPart> _firstPartByName = [];
 
 	/// <summary>
-	/// Forgets, at the end of a fight, the casts that wait for a hit of their own or another name and the group hits
-	/// noted by name.
+	/// Forgets, at the end of a fight, the casts that wait for a hit of their own or another name, the group hits noted by
+	/// name and the landings without damage that still wait for one: a hit that wipes the party ends the fight itself.
 	/// </summary>
 	internal static void ClearLandings()
 	{
@@ -583,6 +583,7 @@ public static partial class Watcher
 			_lastEmptyLanding = null;
 			_firstPartByName.Clear();
 			_lastGroupHitByName.Clear();
+			_harmlessLandings.Clear();
 		}
 	}
 

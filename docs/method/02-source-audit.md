@@ -75,6 +75,10 @@ eines LLM; jeden Befund belegt der Code, „ohne Befund“ belegt nur, dass kein
 unabhängigen Prüfer (LLM); jeder Befund danach am Code geprüft, die zutreffenden behoben (A1554 bis A1564). Die umgebende Funktion las nicht jeder Prüfer überall;
 Sprachdateien und zwei Dateien mit reinen Einstellungsattributen prüfte nur ein Skript. Die Korrekturen selbst sah kein zweiter Prüfer.
 
+**Code-Review vom 01.01.2027 (b249b1cc4 gegen 894d8b17f):** 188 von 188 geänderten C#-Dateien, jeder Hunk gelesen, von der Sitzung, die den Code
+geschrieben hat; ein Befund: Eine schadlose Landung, deren Folgetreffer den Kampf beendet, wurde mit 0 % gelernt, behoben (A1772). Ein unabhängiger
+Prüfer sah diesen Umfang nicht.
+
 ### Mechanische Durchgänge vom 12.11.2026 (alle Dateien)
 
 | Durchgang | Werkzeug | Stand | Ergebnis |

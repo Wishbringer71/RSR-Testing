@@ -23,7 +23,7 @@ Watches the game's action effects and actor-control events and feeds everything 
 | AidOf(bool) | The mark of a beneficial status on an enemy or a heal of one: on the caster itself or on another enemy. | beschrieben |
 | AmountsByTarget(ActionEffectSet, ActionEffectType) | What each object took of one kind of amount from one effect set. | 1× bestätigt |
 | AnyDead(Dictionary\<ulong, DateTime\>.KeyCollection) | Returns whether the object table shows any of these casters dead. | beschrieben |
-| ClearLandings() | Forgets, at the end of a fight, the casts that wait for a hit of their own or another name and the group hits noted by name. | beschrieben |
+| ClearLandings() | Forgets, at the end of a fight, the casts that wait for a hit of their own or another name, the group hits noted by name and the landings without damage that still wait for one: a hit that wipes the party ends the fight itself. | beschrieben |
 | CloseAreaSeries(uint, AreaSeries) | Stores what a finished series of area hits shows: its span in seconds and, if every landing was clean and it was not cut short, its summed damage as a clean reading. Does nothing for a series that was never measured. | beschrieben |
 | CloseEndedAreaSeries() | Closes every area series whose last landing lies further back than the action's cast time: nothing can follow it any more. | beschrieben |
 | DamagedPartyMembers(ActionEffectSet) | How many party members this set reached, for the trace line of an area landing: "missed you" with party members reached says he stood out of it; with none, the set carried no hit at all and the damage came another way (trace of 01.10.2026 … | 1× bestätigt |
