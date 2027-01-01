@@ -8,7 +8,9 @@ public sealed partial class PhantomDefault : PhantomRotation
 	[RotationConfig(CombatType.PvE, Name = "Save Phantom Attacks for class specific damage bonus?")]
 	public bool SaveForBurstWindow { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Prioritize Viper buff application and refresh over Phantom GCDs")]
+	[RotationConfig(CombatType.PvE, Name = "Prioritize Viper buff application and refresh over Phantom GCDs",
+		Tooltip = "In a fight: while Hunter's Instinct or Swiftscaled is missing or about to end and an enemy is in reach, your own combo goes first.\n"
+			+ "Phantom raises, heals, defences and interrupts never wait.")]
 	public bool ViperTime { get; set; } = true;
 
 	[Range(0, 1, ConfigUnitType.Percent)]
@@ -190,7 +192,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool InterruptAbility(IAction nextGCD, out IAction? act)
 	{
-		if (HasLockoutStatus)
+		if (HasSequenceStatus)
 		{
 			return base.InterruptAbility(nextGCD, out act);
 		}
@@ -215,7 +217,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool DispelAbility(IAction nextGCD, out IAction? act)
 	{
-		if (HasLockoutStatus)
+		if (HasSequenceStatus)
 		{
 			return base.DispelAbility(nextGCD, out act);
 		}
@@ -428,7 +430,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		if (HasLockoutStatus)
+		if (HasSequenceStatus)
 		{
 			return base.DefenseSingleAbility(nextGCD, out act);
 		}
@@ -481,7 +483,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
-		if (HasLockoutStatus)
+		if (HasSequenceStatus)
 		{
 			return base.DefenseAreaAbility(nextGCD, out act);
 		}
@@ -541,7 +543,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool HealSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		if (HasLockoutStatus)
+		if (HasSequenceStatus)
 		{
 			return base.HealSingleAbility(nextGCD, out act);
 		}
@@ -592,7 +594,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool HealAreaAbility(IAction nextGCD, out IAction? act)
 	{
-		if (HasLockoutStatus)
+		if (HasSequenceStatus)
 		{
 			return base.HealAreaAbility(nextGCD, out act);
 		}
@@ -660,7 +662,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool MyInterruptGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || (ViperTime && NeedsViperBuffs))
+		if (HasSequenceStatus)
 		{
 			return base.MyInterruptGCD(out act);
 		}
@@ -675,7 +677,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool RaiseGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || (ViperTime && NeedsViperBuffs))
+		if (HasSequenceStatus)
 		{
 			return base.RaiseGCD(out act);
 		}
@@ -695,7 +697,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool HealSingleGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || (ViperTime && NeedsViperBuffs))
+		if (HasSequenceStatus)
 		{
 			return base.HealSingleGCD(out act);
 		}
@@ -725,7 +727,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool HealAreaGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || (ViperTime && NeedsViperBuffs))
+		if (HasSequenceStatus)
 		{
 			return base.HealAreaGCD(out act);
 		}
@@ -755,7 +757,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool DefenseSingleGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || (ViperTime && NeedsViperBuffs))
+		if (HasSequenceStatus)
 		{
 			return base.DefenseSingleGCD(out act);
 		}
@@ -770,7 +772,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool DefenseAreaGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || (ViperTime && NeedsViperBuffs))
+		if (HasSequenceStatus)
 		{
 			return base.DefenseAreaGCD(out act);
 		}
@@ -805,7 +807,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool GeneralGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || StatusHelper.PlayerHasStatus(true, StatusID.Reassembled) || (ViperTime && NeedsViperBuffs))
+		if (HasLockoutStatus || StatusHelper.PlayerHasStatus(true, StatusID.Reassembled) || ViperRefreshesFirst)
 		{
 			return base.GeneralGCD(out act);
 		}

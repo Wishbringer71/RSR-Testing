@@ -1802,6 +1802,24 @@ bereit; ein Einsatz geht nicht verloren, nur der Schaden des Fensters. Die Spur 
 vor dem Burst endet, „phantom aim: hold ended with the fight …"; die Vorhersagen dazu stehen in
 `predictions/2026-11-18.json`.
 
+**Ein Schadensfenster hält keine Phantom-Hilfe zurück** (A1827). Die Phantom-Aktionen schweigen in zwei Lagen, damit sie die
+Rotation des Jobs nicht stören: unter einem ihrer wichtigen Status oder in der Nahkampfkombo des Rotmagiers
+(`DutyRotation.HasLockoutStatus`, Upstream), und bei der Viper, solange Hunter's Instinct oder Swiftscaled fehlt oder in 5 s endet
+(Option „Prioritize Viper buff application and refresh over Phantom GCDs", ab Werk an).
+- *Regel:* Beides gilt für Angriff, Beweglichkeit und Nutzen ohne Not. Wiederbelebung, Heilung, Schutz, Reinigung und Unterbrechung warten nur
+  unter `DutyRotation.HasSequenceStatus`: Mudra, Ten Chi Jin und Eukrasia. Dort lässt das Spiel nur die Folgeaktion sinnvoll zu
+  (Ten Chi Jin: nur Ninjutsu, Wirktext 7403), und die Folge dauert Sekunden. Reawakened (30 s für fünf GCDs), Inner Release (15 s für
+  drei), Overheated (10 s für fünf kurze) und das Full Metal Field (30 s für einen) lassen dagegen Platz für einen Hilfs-GCD; eine Fähigkeit
+  kostet dort gar nichts.
+- *Viper:* Die Verstärker fehlen vor jedem Kampf und nach jeder Pause, und auffrischen kann sie nur ein Treffer. Die
+  Option hält deshalb nur die Phantom-GCDs des allgemeinen Zweigs, und nur im Kampf mit einem Gegner in Reichweite.
+- *Im Kampf:* Eine Viper als Phantom-Chemiker sieht zwischen zwei Gefechten einen Toten liegen. Sie belebt ihn sofort; mit der
+  Sperre stünde sie ohne Verstärker daneben, und weil sie als bereite Wiederbelebende zählt (`PlayerRaisesByDuty`), hielte sie auch
+  die Phönixfeder zurück.
+- *Gegenthese:* Der Rotmagier verliert mit einem Hilfszauber mitten in der Nahkampfkombo im schlimmsten Fall deren Abschluss. Seine eigene
+  Wiederbelebung und Vercure gehen dort auch vor; ein Lebender bringt mehr Schaden als ein Abschluss.
+- *Preis:* ein GCD Schaden je Hilfe, den die Heil- oder Schutzregel ohnehin für nötig hält.
+
 **Die Uhr für die Phantom-Angriffe der Jobs ohne eigenes Burstfenster** (A890, A1293). Upstreams Option „Save Phantom
 Attacks for class specific damage bonus?" (ab Werk an) hält die schadenden Phantom-Fähigkeiten und -GCDs, solange die
 Rotation des Jobs nicht im Burst ist (`IsBursting`). Als Burst gilt dort sehr Verschiedenes: Die Grundfassung in

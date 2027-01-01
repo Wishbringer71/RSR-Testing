@@ -61,6 +61,7 @@ Represents the base class for duty rotations. (1× bestätigt)
 | HasHostilesInRange | Is there any hostile target in range? 25 for ranged jobs and healer, 3 for melee and tank. | 1× bestätigt |
 | HasLockoutStatus | True while something important to the main rotation runs that Duty Actions must not interrupt: a status of RotationLockoutStatus in combat, or the red mage's melee combo, also out of combat and without any status. | beschrieben |
 | HasPhantomJudgment | Able to execute Phantom Judgment. | 1× bestätigt |
+| HasSequenceStatus | True while the player is between two steps of a sequence that any other action would spoil: a mudra, Ten Chi Jin, Eukrasia. | beschrieben |
 | HasStarfall | Able to execute Starfall. | 1× bestätigt |
 | HasSwift | Does player have swift cast, dual cast or triple cast. | 1× bestätigt |
 | HasTankInvuln | = CustomRotation.HasTankInvuln | abgeleitet |

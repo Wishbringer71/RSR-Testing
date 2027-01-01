@@ -21,6 +21,13 @@ public sealed partial class PhantomDefault
 	private float _aimHoldWait;
 
 	/// <summary>
+	/// True while the option is on and the Viper, in combat with an enemy in reach, lacks a buff of its combo or has one about
+	/// to end: only a hit renews it, so with no enemy in reach no phantom GCD waits for it (concept 03, "Ein Schadensfenster
+	/// hält keine Phantom-Hilfe zurück", A1827).
+	/// </summary>
+	private bool ViperRefreshesFirst => ViperTime && NeedsViperBuffs && InCombat && DataCenter.HasHostilesInRange;
+
+	/// <summary>
 	/// Whether a ready Phantom Aim waits for the burst: not in a burst now, the next one due in w s by the measured
 	/// cadence, and waiting costs no use that runs in full before the last enemy falls
 	/// (<see cref="CustomRotation.HoldCostsFullUse"/>). Then every use lands in a burst and none is lost. With no measured

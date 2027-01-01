@@ -46964,6 +46964,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Preis:* Ein Gegner, der ein Mitglied im Ziel hat und wegen einer Phase nicht zuschlägt, gibt die Vollheilung früher frei, als nötig wäre.
 - *Prüfgrad:* Code, Mitschnitte, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt den Status des Angreifers nicht; im Mitschnitt zeigt es eine Vollheilung auf einen Tank, den ein Gegner unter Unverwundbarkeit schlägt.
 
+### A1827 · Phantom-Hilfe wartet nicht auf ein Schadensfenster (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund D1. Upstream 5dfb81e65 (Option der Viper) und 22fca7d86 (Statusliste, 02.06.2025).
+- *Defekt:* „Prioritize Viper buff application and refresh over Phantom GCDs“ (ab Werk an) sperrte bei der Viper ohne Hunter's Instinct und Swiftscaled auch Unterbrechung, Wiederbelebung, Heilung und Schutz des Phantomjobs, auch außerhalb des Kampfs und ohne Gegner. Dieselbe Klasse, alle Jobs: `HasLockoutStatus` sperrte sie unter Reawakened, Overheated, Inner Release, Full Metal Machinist und in der Nahkampfkombo des Rotmagiers, die Fähigkeiten eingeschlossen.
+- *Wirkung im Kampf:* Eine Viper als Phantom-Chemiker belebte zwischen zwei Gefechten niemanden und hielte als bereite Wiederbelebende die Phönixfeder zurück. Ein Krieger als Phantom-Ritter bekam unter Inner Release bis zu 15 s keinen Schutz seines Phantomjobs.
+- *Optionen:* (0) nichts; (1) nur die Viper-Bedingung auf den allgemeinen Zweig; (2) dazu die Sperre nach ihrem Zweck trennen: Angriff und Nutzen ohne Not warten wie bisher, Hilfe nur unter einer Aktionsfolge, die jede andere Aktion verdirbt (Mudra, Ten Chi Jin, Eukrasia). Gewählt (2), zwölf Zweige in `PhantomDefault` und der Mega Potion der Jagd in `MonsterHunterDefault`.
+- *Viper:* Die Option hält die übrigen Phantom-GCDs nur noch im Kampf mit einem Gegner in Reichweite; ohne Treffer läuft kein Verstärker auf. Ihr Text sagt beides, in sechs Sprachen.
+- *Falsifikation:* (1) kein Defekt – die Heilung des Jobs greife: Viper, Krieger und Maschinist haben keine Wiederbelebung und kaum Gruppenheilung; (2) Option falsch – der Rotmagier kann den Abschluss der Nahkampfkombo verlieren: seine eigene Wiederbelebung und Vercure stehen dort auch vor; (3) nichts ändert sich – ohne Heil-, Schutz- oder Wiederbelebungsbedarf fragt RSR diese Zweige nicht.
+- *Preis:* ein GCD Schaden je Hilfe.
+- *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Mitschnitte enthalten keinen Lauf aus Kreszentia; im ACT-Mitschnitt zeigt es eine Phantom-Heilung oder -Wiederbelebung unter einem der genannten Status.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
