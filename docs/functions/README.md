@@ -25,7 +25,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Engine](Engine.md) | Dienste des Plugins und der Beobachter der Kampfereignisse (Treffer, Wirkungen, Zustände). | 27 | 0 | 8 | 14 | 0 | 5 |
 | [Engine.Actions](Engine.Actions.md) | Eine Aktion des Spiels: Grunddaten, Abklingzeit, Zielwahl und die Prüfung, ob sie jetzt einsetzbar ist. | 223 | 8 | 97 | 80 | 0 | 38 |
 | [Engine.Actions.ActionBasicInfo](Engine.Actions.ActionBasicInfo.md) | Typ aus Engine.Actions | 76 | 2 | 51 | 18 | 0 | 5 |
-| [Engine.Actions.ActionTargetInfo](Engine.Actions.ActionTargetInfo.md) | Typ aus Engine.Actions | 136 | 3 | 44 | 73 | 0 | 16 |
+| [Engine.Actions.ActionTargetInfo](Engine.Actions.ActionTargetInfo.md) | Typ aus Engine.Actions | 137 | 3 | 44 | 74 | 0 | 16 |
 | [Engine.Attributes](Engine.Attributes.md) | Attribute an Rotationen, Einstellungen und Aktionen, die Fenster und Auswahl lesen. | 42 | 0 | 17 | 20 | 0 | 5 |
 | [Engine.Data](Engine.Data.md) | Datentypen und Aufzählungen, die Zielwahl, Automatik und Fenster teilen. | 129 | 3 | 76 | 43 | 0 | 7 |
 | [Engine.Data.Resources](Engine.Data.Resources.md) | Eingebaute Listen: Aktionen, Zustände, Gebiete, Reihenfolge der Jobs. | 4 | 0 | 0 | 4 | 0 | 0 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 251 | 4 | 46 | 180 | 0 | 21 |
-| Zusammen | | 11475 | 184 | 2974 | 4276 | 412 | 3629 |
+| Zusammen | | 11476 | 184 | 2974 | 4277 | 412 | 3629 |

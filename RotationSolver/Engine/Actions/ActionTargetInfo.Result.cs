@@ -58,7 +58,7 @@ public partial struct ActionTargetInfo
 			}
 		}
 
-		if (SelfStillCarriesGrant(targetOverride, skipStatusProvideCheck))
+		if (SelfStillCarriesGrant(targetOverride, skipStatusProvideCheck) || SelfFailsFilter(targetOverride, targetFilter))
 		{
 			return null;
 		}

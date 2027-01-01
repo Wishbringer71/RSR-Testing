@@ -80,8 +80,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 
 		if (targetOverride == TargetType.Self)
 		{
-			// A rotation's own condition binds on the player too (A1865).
-			return targetFilter == null || targetFilter(Player.Object) ? [Player.Object] : [];
+			return [Player.Object];
 		}
 
 		var range = Range;

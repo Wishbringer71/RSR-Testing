@@ -47472,6 +47472,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – dann stünde jeder Angreifer in der Zielliste, am Code widerlegt. (2) Option falsch – die neue Liste enthält die alte. (3) nichts ändert sich – solange jeder Angreifer angreifbar ist.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
 
+### A1872 · Alle Jobs: Die Zielbedingung galt beim Selbstziel weiterhin nicht – A1865 blieb wirkungslos (01.01.2027)
+
+- *Anlass:* vierte Leserunde (26 von 26 Dateien des Diffs 0bfcf940c..df8a36f30), Befund 1 (mittel). Eigener Fehler: A1865 meldete die Behebung, ohne den Weg bis zur Zielwahl nach Typ zu verfolgen; A1556 hatte genau diese Stelle schon genannt.
+- *Defekt:* A1865 ließ `GetCanTargets` eine leere Liste liefern, wenn der Spieler die Bedingung nicht erfüllt. `FindTarget` rief damit `FindTargetByType`, und die nimmt bei `targetOverride: Self` den Spieler, ohne die Liste anzusehen. `CanUse` sagte ja.
+- *Wirkung im Kampf:* Nur bei zwei Einstellungen, die ab Werk anders stehen. Revolverheld mit Aurora „nur auf sich selbst“: Die Heilflagge geht für ein verletztes Mitglied auf, Aurora ging auf den Tank mit vollen LP, und danach auch die letzte Ladung ohne Notfall. Weißmagier in PvP ohne Aquaveil auf andere: Die Barriere ging auf ihn, auch wenn seine LP nicht fielen.
+- *Behoben:* `FindTarget` weist ein genanntes Selbstziel ab, das die Bedingung nicht erfüllt, neben der Prüfung des stehenden Status (A1556), vor jeder Wahl. Die wirkungslose Abfrage in `GetCanTargets` ist entfernt.
+- *Optionen:* (0) lassen; (A) `FindTargetByType` bei leerer Liste null liefern lassen – verworfen: Die Methode ist öffentlich, und fremde Aufrufer geben bei Selbstziel eine Liste ohne den Spieler; (B) gewählt.
+- *SWOT:* Stärke – eine Stelle, jeder Aufruf. Schwäche – keine gesehen. Chance – Bedingung und Selbstziel lassen sich verbinden. Bedrohung – ein Aufruf mit Selbstziel und einer Bedingung über Gegner bekäme ein Nein; die Suche über alle Aufrufe mit `targetFilter` zeigt keinen.
+- *Falsifikation:* (1) kein Defekt – der Ablauf ist am Code belegt, `FindTargetByType` antwortet vor der Auswertung der Liste. (2) Option falsch – beide betroffenen Aufrufe gehen durch `FindTarget` zu dieser Zeile, kein früherer Rücksprung nimmt den Spieler (die Zweige davor gelten Sprüngen). (3) ausgeliefert, und nichts ändert sich – diesmal bis zum Rückgabewert verfolgt: null, `CanUse` nein.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -47941,3 +47952,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C312 | Die Halteregel vor einer Pause verliert mit der Rechnung bis zum Fall des Ziels 0,066 s je Pause gegen die bessere Wahl (A1466, A1468, A1470, A1477) | Widerrufen in A1715: Das gilt nur bei bekanntem Fall. Mit dem gemessenen Fehler der Schätzung sind es 1,91 s allein und 0,60 s in der Gruppe, mehr als ganz ohne Halten |
 | C313 | Die Heilschwellen ab Werk stehen am Knick: 10 Punkte höher rettet nichts Messbares (A1709) | Widerrufen in A1768: Mit gemessener Größe der Treffer sterben im Raid 1,5 je 100 Kämpfe weniger. Die Voreinstellung bleibt wegen des Preises, nicht weil Höheres nichts bringt |
 | C314 | Steht die Unverwundbarkeit des Phantom-Sehers bereit, geht sie vor Sternenregen auf ihn selbst (A1717) | Widerrufen in A1856: Die Aktion 41644 nimmt die eigene Figur nicht als Ziel; die Regel hielt Sternenregen auf und die Unverwundbarkeit für immer zurück |
+| C315 | Die Zielwahl fragt den Zielfilter einer Rotation auch für den Spieler selbst (A1865) | Widerrufen in A1872: Die Abfrage leerte nur die Kandidatenliste, die Wahl nach Typ nahm den Spieler trotzdem; erst A1872 weist ihn ab |

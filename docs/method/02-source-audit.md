@@ -79,6 +79,28 @@ Sprachdateien und zwei Dateien mit reinen Einstellungsattributen prüfte nur ein
 geschrieben hat; ein Befund: Eine schadlose Landung, deren Folgetreffer den Kampf beendet, wurde mit 0 % gelernt, behoben (A1772). Ein unabhängiger
 Prüfer sah diesen Umfang nicht.
 
+### Prüfung vom 31.12.2026 und 01.01.2027 (A1825 bis A1871)
+
+Code gegen die Konzepte, von unabhängigen Lesern (LLM) in Runden; jeder Befund danach am Code geprüft, die zutreffenden behoben.
+
+| Durchgang | Umfang | Ergebnis |
+|---|---|---|
+| Runde 1: Zustand, Aktionen, `Watcher`, Updater, Schnittstellen | 125 von 125 Dateien mit Fork-Zeilen | Befunde behoben (A1825 bis A1844) |
+| Runde 1: Hilfsregeln | 147 von 147 Dateien mit Fork-Zeilen; zwei Dateien bis auf ein Stück, das Runde 2 las | ebenso |
+| Runde 1: Rotationsbasis, Tanks, Heiler | 112 von 113 Dateien | ebenso |
+| Runde 1: Schadensjobs, Inhalte, Blaumagier | 130 von 130 Dateien; 26 PvP-Dateien und fünf weitere nur an den Fork-Zeilen | ebenso |
+| Runde 1: Beastmaster und Crucible | 43 von 43 Dateien ganz | ebenso |
+| Gegenlesen der Behebungen aus Runde 1 | 39 von 39 Dateien | ein Befund, Zeilenenden (A1845) |
+| Runde 2: Zustand und Hilfsregeln | 101 von 259 Dateien mit Fork-Zeilen ganz, 14 zum Teil, die übrigen nur an Mustertreffern | Befunde behoben (A1846 bis A1862) |
+| Runde 2: Rotationsbasis, Tanks, Heiler | 113 von 113 Dateien ganz | ebenso |
+| Runde 2: Schadensjobs, Inhalte | jede gepflegte Rotation samt Teildateien ganz; sieben Basisklassen ganz, sechs zum Teil | ebenso |
+| Runde 2: Beastmaster, Blaumagier, Crucible | 46 von 50 und 13 von 14 Dateien ganz, der Rest zum Teil | ebenso |
+| Runde 3: Zustand, Aktionen, Updater, Hilfsregeln | 274 von 274 Dateien; Fork-Dateien ganz, Upstreams Dateien an den Fork-Zeilen | kein Befund hoher oder mittlerer Schwere; geringe behoben (A1867 bis A1870) |
+| Runde 3: Behebungen aus Runde 2 | 76 von 76 Dateien, jeder Hunk | ein Befund hoher Schwere (A1863), vier geringe (A1864 bis A1866) |
+| Mechanisch: alle Zugriffe auf englische Blätter; alle Leser der Zielliste | jeder Treffer der Textsuche außerhalb fremder Rotationen | behoben (A1869, A1871) |
+
+Nicht gelesen: fremde Rotationen und Dateien ohne Fork-Zeilen.
+
 ### Mechanische Durchgänge vom 12.11.2026 (alle Dateien)
 
 | Durchgang | Werkzeug | Stand | Ergebnis |

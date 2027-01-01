@@ -24,6 +24,13 @@ public partial struct ActionTargetInfo
 			&& Player.Object is { } player && !CheckStatus(player, skipStatusProvideCheck, true);
 
 	/// <summary>
+	/// Whether the caller names the player as the target and the player fails the caller's own condition. Asked before the
+	/// choice by type, which answers with the player whatever the list of candidates holds (A1872).
+	/// </summary>
+	private static bool SelfFailsFilter(TargetType targetOverride, Func<IBattleChara, bool>? targetFilter)
+		=> targetOverride == TargetType.Self && targetFilter != null && Player.Object is { } player && !targetFilter(player);
+
+	/// <summary>
 	/// True while hitting this enemy with this action turns back on the player from where he stands: a status of the
 	/// enemy counters the action's kind of attack and the action does not remove it (Quelling Wave on Blaze Spikes
 	/// does). False for an action without damage, and in PvP where the hit is worth what the counter costs.

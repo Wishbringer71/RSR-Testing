@@ -2044,7 +2044,7 @@ sagt: Ein Pull hat keinen Tankbuster, also ginge das Herz dort nie, und der Tank
 - *Auroras letzte Ladung* (ab Stufe 84, A1854) bleibt für ein Mitglied in der kritischen Klasse (Konzept 07) und geht dann sofort (`AuroraHeal`), in allen drei Einstellungen. Die Reserve
   kostet keine Anwendung auf Dauer: Die Abklingzeit läuft ab der ersten Ladung, also kommt mit und ohne Reserve eine je 60 s. Gälte sie ausnahmslos, ginge die letzte Ladung nie: Der Tank stürbe bei 15 % mit einer bereiten Aurora.
   *Ausgeschlossen:* sie immer freizugeben – beide gehen dann auf leicht Verletzte am Kampfbeginn, und im Notfall ist keine da.
-  „Nur auf sich selbst“ (A1865): Die Bedingung gilt auch, wenn das Ziel der Spieler selbst ist, denn die Zielwahl fragt den Zielfilter einer Rotation auch für ihn. Die Heilflagge öffnet sich
+  „Nur auf sich selbst“ (A1865): Die Bedingung gilt auch, wenn das Ziel der Spieler selbst ist, denn die Zielwahl weist ein genanntes Selbstziel ab, das den Zielfilter der Rotation nicht erfüllt, bevor die Wahl nach Zieltyp den Spieler ungefragt nimmt (A1872). Die Heilflagge öffnet sich
   ebenso für ein verletztes Mitglied; steht der Tank dabei auf vollen LP, geht keine Aurora auf ihn.
 - *Preis:* Kommt ein Tankbuster auf den anderen Tank, während das Herz abklingt, fehlt es dort; im Pull trifft jeder Gegner, der Tankbuster ist nur möglich. Vor dem
   eigenen gemessenen Tankbuster hält der Plan es zurück wie jedes Glied.
