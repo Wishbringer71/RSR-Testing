@@ -592,6 +592,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [SMN\_Reborn.LuxSolarisDecision(bool, out string)](Rotations.Magical.Summoner.SMN_Reborn.md#smn_reborn)
 - [StateUpdater.AnyBelowNotCarried(float, bool)](Updaters.md#stateupdater)
 - [StateUpdater.NeedsSingleHealSpell(IBattleChara, float)](Updaters.md#stateupdater)
+- [StateUpdater.ShouldAddDefenseSingle()](Updaters.md#stateupdater)
 - [StateUpdater.ShouldHealArea(int, float, float, float, bool)](Updaters.md#stateupdater)
 - [StateUpdater.ShouldHealSelf(float, float, bool)](Updaters.md#stateupdater)
 - [StateUpdater.ShouldHealSingle(IBattleChara, float, float, bool, bool, bool, float)](Updaters.md#stateupdater)

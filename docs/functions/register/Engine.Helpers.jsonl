@@ -651,7 +651,7 @@
 {"k":"DeepDungeonCrowd.Update(List<IBattleChara>)","c":"637c4fd2d56e","t":"d4f8da5ca605","w":"reader-04-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DeepDungeonPomanders","c":"b50704ff7980","t":"bb4e95c636e9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DeepDungeonPomanders.Alone(InstanceContentDeepDungeon*)","c":"fc01322844e7","t":"8d705c7c0550","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DeepDungeonPomanders.AttackedWithin(IBattleChara, float)","c":"92503887dada","t":"cfa35692a237","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DeepDungeonPomanders.AttackedWithin(IBattleChara, float)","c":"47c50f9cd28e","t":"cfa35692a237","w":"session-1846","s":"2027-01-01T14:24Z","v":[]}
 {"k":"DeepDungeonPomanders.BossInSight()","c":"240043484718","t":"aa6f447eca9f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DeepDungeonPomanders.Describe(uint)","c":"b1d1eea36a48","t":"86f2e5e0232d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DeepDungeonPomanders.Free(IBattleChara)","c":"a33daada22a7","t":"7e8466fb84d5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1926,7 +1926,7 @@
 {"k":"TankbusterMarkerWatch.Learn(Watch)","c":"2a6d9aa9c266","t":"f35fa39d956e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"TankbusterMarkerWatch.LearnAs(ulong, uint, uint)","c":"f50b81ecd342","t":"3cdc9c756758","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterMarkerWatch.LearnedHitOn(ulong, out uint, out float, out float, out float)","c":"7713b28469ee","t":"5e27c5512bb6","w":"session-1726","s":"2027-01-01T01:38Z","v":[]}
-{"k":"TankbusterMarkerWatch.LongestEnemyCastRemaining()","c":"3463640759ea","t":"29219be94966","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"TankbusterMarkerWatch.LongestEnemyCastRemaining()","c":"160ddaf37871","t":"7184e007a967","w":"session-1846","s":"2027-01-01T14:23Z","v":[]}
 {"k":"TankbusterMarkerWatch.NamedSeconds(string)","c":"5ce7cad73382","t":"ca0f37c06549","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"TankbusterMarkerWatch.RecordHit(ulong, uint, bool)","c":"8f4d3718607f","t":"a32fe01f405f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"TankbusterMarkerWatch.SecondsInPath()","c":"0aec7cf53df8","t":"1989fa9e81e2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

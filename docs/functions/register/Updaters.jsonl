@@ -174,9 +174,8 @@
 {"k":"StateUpdater.Below(IBattleChara?, float, bool)","c":"fd53cc1d836e","s":"2026-12-31T18:00Z"}
 {"k":"StateUpdater.CanUseHealAction","c":"bdb815c428da","x":"True while automatic healing is allowed: AutoHeal is on and the player is a healer or may heal as another role. In PvE also only while the enemies live long enough or an area hit endangers someone, and out of combat only as HealOutOfCombat allows.","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"StateUpdater.CountPartyTanks()","c":"6a9779757c11","x":"Counts the tanks of the party, dead ones and the player included.","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"StateUpdater.EnemyAttacksPlayer()","c":"205619144dc3","t":"7120e472b525","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"StateUpdater.GetHealingOfTimeRatio(IBattleChara)","c":"1e374436568a","x":"Returns how far the character is covered by a heal over time: 0 without one, 1 from fifteen seconds left, in proportion between.","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"StateUpdater.HealersTankHelpIsDue()","c":"c98db4eb1626","t":"ec7ac5950779","w":"session-1787","s":"2027-01-01T08:13Z","v":[]}
+{"k":"StateUpdater.HealersTankHelpIsDue()","c":"90d072abddee","t":"ec7ac5950779","w":"session-1846","s":"2027-01-01T14:24Z","v":[]}
 {"k":"StateUpdater.Lerp(float, float, float)","c":"2f5669605ffd","s":"2026-12-31T18:00Z"}
 {"k":"StateUpdater.NeedsAreaHealSpell(IBattleChara, float)","c":"1bca2189ddb0","t":"a2348d4450b7","w":"session-1730","s":"2027-01-01T02:08Z","v":[]}
 {"k":"StateUpdater.NeedsSingleHealSpell(IBattleChara, float)","c":"cf85ec57d40e","t":"abb830a883ae","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
@@ -184,7 +183,7 @@
 {"k":"StateUpdater.PartyHealingOfTimeRatio()","c":"41a66aa28697","t":"14ef49872e1f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"StateUpdater.ShouldAddAntiKnockback()","c":"68d6173be554","x":"True when a listed knockback, BossMod's timeline or the Windurst winds call for an anti-knockback action. Writes one trace line each time this starts.","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"StateUpdater.ShouldAddDefenseArea()","c":"545fb2279b60","x":"True in combat, with area defence on, when an enemy's area cast calls for mitigation, measured aimed hits worth it land on two or more non-tanks at once, a large interruptible cast does, or BossMod predicts a raidwide the press still reaches - within the mitigation window, or earlier where a forced march would hold the protection back in it. Small learned area casts can be left out. Records what was answered.","w":"session-1737","s":"2027-01-01T02:58Z","v":[]}
-{"k":"StateUpdater.ShouldAddDefenseSingle()","c":"383c9ca90fe2","x":"True in combat, with single-target defence on, when a tankbuster or aimed hit calls for protection as the player's role sees it, a tank holds a pull, or he is attacked with no healer alive. In PvP when any member is attacked. Sets DataCenter.TankPullOnPlayer and UnhealedUnderAttack.","w":"session-1780","s":"2027-01-01T07:52Z","v":[]}
+{"k":"StateUpdater.ShouldAddDefenseSingle()","c":"19758f40bc30","x":"True in combat, with single-target defence on, when a tankbuster or aimed hit calls for protection as the player's role sees it, a tank holds a pull, or he is attacked with no healer alive. In PvP when any member is attacked. Sets DataCenter.TankPullOnPlayer and UnhealedUnderAttack.","w":"session-1846","s":"2027-01-01T14:24Z","v":[]}
 {"k":"StateUpdater.ShouldAddDispel()","c":"cc22c85e4064","x":"True while DataCenter.DispelTarget names someone to cleanse.","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"StateUpdater.ShouldAddInterrupt()","c":"c2ec2335fb53","s":"2026-12-31T18:00Z"}
 {"k":"StateUpdater.ShouldAddNoCasting()","c":"1680ffe00edd","s":"2026-12-31T18:00Z"}
@@ -226,7 +225,7 @@
 {"k":"TargetUpdater.TraceDutyOnlyRaise()","c":"1c8833cf7515","t":"5fedb9c95685","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"TargetUpdater.TraceSpiked(IBattleChara)","c":"d1aa1c30206c","t":"043f8cc0210c","w":"writer-13-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"TargetUpdater.UpdateAbsorbedDamage()","c":"847d9684d550","t":"c9b874f399ba","w":"session-1723","s":"2027-01-01T01:09Z","v":[]}
-{"k":"TargetUpdater.UpdateAreaCasters()","c":"b10ce53a5de4","t":"fb01a456e861","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"TargetUpdater.UpdateAreaCasters()","c":"c3a69c988319","t":"0a92b456920a","w":"session-1846","s":"2027-01-01T14:23Z","v":[]}
 {"k":"TargetUpdater.UpdateCastsByOthers()","c":"e7e939920d96","t":"c25de1f16561","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"TargetUpdater.UpdateLists()","c":"3e211947fc46","x":"Sorts all characters into party, alliance, hostiles and players outside the duty. An enemy counts within 48 yalms and in sight; invincible, spiked, held and forbidden ones are kept out of the hostile list, a sleeping one while an awake one is there. Also notes which party members an enemy attacks or casts at.","w":"session-1826","s":"2027-01-01T10:36Z","v":[]}
 {"k":"TargetUpdater.UpdateOccultWeaknesses()","c":"46ba5d7bddb5","x":"Records in Occult Crescent the elemental weaknesses an enemy shows by status, unless the enemy is already in the built-in table. When it shows one not recorded, those recorded that it does not carry now are dropped. Saves the records of the current horn when something was new.","w":"session-1726","s":"2027-01-01T01:39Z","v":[]}

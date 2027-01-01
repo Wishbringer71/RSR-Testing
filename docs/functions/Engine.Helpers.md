@@ -786,7 +786,7 @@ A625 (concept 23, "Tiefe Gewölbe: Pomander"): alone in a deep dungeon, the poma
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | Alone(InstanceContentDeepDungeon\*) | The dungeon's own party record and RSR's party list must both say alone. | 1× bestätigt |
-| AttackedWithin(IBattleChara, float) | An enemy that is no boss, fighting, aimed at you and within the radius. | 1× bestätigt |
+| AttackedWithin(IBattleChara, float) | An enemy that is no boss, fighting, aimed at you and within the radius. | beschrieben |
 | BossInSight() | Out of combat: an enemy with a boss icon in the list of enemies (in sight, within its range), the pull still to come. | 1× bestätigt |
 | Describe(uint) | Which of the effects an item has, and the radius of its action; -1 for none of them. Read once per item. | **verlässlich** |
 | Free(IBattleChara) | No animation lock and no cast: the game takes a pomander or a stone only then. | 1× bestätigt |
@@ -2499,7 +2499,7 @@ Learns which tankbuster markers are not tankbusters (concept 09, "Tankbuster-Mar
 | Learn(Watch) | What hit after the marker, for the tank plan to meet the marker when no cast comes with it (concept 09, A340). | **verlässlich** |
 | LearnAs(ulong, uint, uint) | The first hit after a marker on targetId, hitId, counts in the tankbuster table under key - the id of the cast it landed from (A454): learned as that, so the plan for a marker with no cast reads the whole series the table keeps there. | 1× bestätigt |
 | LearnedHitOn(ulong, out uint, out float, out float, out float) | The hit learned for a tankbuster marker standing on objectId (not on the list of markers without a hit), with the seconds left until it by the shortest learned time - the marker whose hit comes first when several stand. | beschrieben |
-| LongestEnemyCastRemaining() | The targetable enemies and the untargetable helpers: a helper often casts the hit a marker announces, and read from the hostile list alone the window closed one GCD after the marker left the queue, before such a hit (A334). | 1× bestätigt |
+| LongestEnemyCastRemaining() | Every casting figure of the enemy side: a helper often casts the hit a marker announces (A334), or a boss no attack may hit for a phase (A1846), and read from the hostile list alone the window closes one GCD after the marker left the … | beschrieben |
 | NamedSeconds(string) | Returns the seconds a marker's effect path names until its hit; 0 when it names none. | beschrieben |
 | RecordHit(ulong, uint, bool) | An enemy action that is not an auto-attack damaged targetId. | 1× bestätigt |
 | SecondsInPath() | The seconds in a marker's path: "tank\_lockonae\_6m\_8s\_01x", "tank\_laser\_7sec\_lockon01p", "tank\_lockon04\_7sk1", "sharelaser2tank5sec\_c0k1". A radius ("6m") is none. | 1× bestätigt |

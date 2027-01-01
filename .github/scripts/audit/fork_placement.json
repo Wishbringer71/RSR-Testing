@@ -571,10 +571,6 @@
   },
   {
    "file": "RotationSolver/Updaters/StateUpdater.cs",
-   "member": "private static bool EnemyAttacksPlayer()"
-  },
-  {
-   "file": "RotationSolver/Updaters/StateUpdater.cs",
    "member": "private static string? AntiKnockbackReason()"
   },
   {

@@ -268,7 +268,7 @@ internal static class DeepDungeonPomanders
 	// An enemy that is no boss, fighting, aimed at you and within the radius.
 	private static bool AttackedWithin(IBattleChara player, float radius)
 	{
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile != null && !hostile.IsDead && hostile.InCombat() && !hostile.IsBossFromIcon()
 				&& hostile.TargetObjectId == player.GameObjectId && hostile.DistanceToPlayer() <= radius)

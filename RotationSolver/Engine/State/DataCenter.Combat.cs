@@ -832,10 +832,11 @@ internal static partial class DataCenter
 	private static readonly FrameCached<bool> _isHostileCastingStop = new(() => InCombat && Service.Config.CastingStop && AnyCasting(IsHostileStop));
 	private static readonly FrameCached<bool> _areHostilesCastingKnockback = new(IsAnyHostileCastingKnockback);
 
-	// Over the targetable enemies; a reader that must see the untargetable helpers too walks AreaCasters (A277, A303).
+	// Over the living enemies, one no attack may hit for a phase included (A1846); a reader that must see the untargetable helpers
+	// too walks AreaCasters (A277, A303).
 	private static bool AnyHostile(Func<IBattleChara, bool> predicate)
 	{
-		var targets = AllHostileTargets;
+		var targets = LivingEnemies;
 		for (var i = 0; i < targets.Count; i++)
 		{
 			var h = targets[i];

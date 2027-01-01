@@ -69,7 +69,7 @@
 {"k":"MNK_Reborn.CountDownAction(float)","c":"598b675b60b6","x":"Returns the countdown action: Thunderclap from beyond melee range right before the pull, True North, a chakra meditation until 5 chakra are open, then Form Shift if AutoFormShift is on; otherwise the base choice. remainTime is in seconds.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
 {"k":"MNK_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"8438312e0ce1","s":"2027-01-01T09:19Z"}
 {"k":"MNK_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"6b8fa74d88ec","s":"2027-01-01T09:19Z"}
-{"k":"MNK_Reborn.EmergencyAbility(IAction, out IAction?)","c":"11d69fc859d0","s":"2027-01-01T03:34Z"}
+{"k":"MNK_Reborn.EmergencyAbility(IAction, out IAction?)","c":"35e62e13cfcc","s":"2027-01-01T14:23Z"}
 {"k":"MNK_Reborn.FormForTheReturn(out IAction?)","c":"ecf3537d3fb5","t":"2f09e20ed054","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"MNK_Reborn.FormHit(IBaseAction, bool, bool, out float)","c":"e5fd663fe945","t":"79180d100a0d","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"MNK_Reborn.GeneralAbility(IAction, out IAction?)","c":"0c5bf078370c","s":"2026-12-31T20:24Z"}

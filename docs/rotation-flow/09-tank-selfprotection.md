@@ -911,9 +911,9 @@ kommen `share_1` und der Sammelmarker aus San d'Oria: The Second Walk dazu. Die 
   als Tankbuster (`DataCenter.MarkerLockHolds`; Konzept 13, „Stufe 4: Sperren nach Regel 6“).
 - **Wann eine Beobachtung endet:** wenn der Marker die VFX-Warteschlange verlassen hat — dieselbe Warteschlange, aus der
   die Entscheidung liest — und jeder gegnerische Zauber, der lief, solange der Marker stand, geendet hat, plus ein GCD
-  für das Eintreffen. Gezählt werden die anvisierbaren Gegner und die unsichtbaren Helfer, was diese auch wirken
-  (`DataCenter.LongestHelperCastRemaining`), nicht nur die Gegnerliste: Sonst fiel ein Treffer, den ein Helfer nach dem
-  Marker wirkte, nach einem GCD hinter das Fenster (A334). Ein zu langes Fenster lässt anderen Schaden den Marker
+  für das Eintreffen. Gezählt wird jede wirkende Figur der Gegnerseite (`DataCenter.CastingEnemies`): die angreifbaren Gegner, die
+  unsichtbaren Helfer, was diese auch wirken, und ein Boss, den RSR gerade nicht angreift (A1846), nicht nur die Gegnerliste. Sonst
+  fiel ein Treffer, den einer davon nach dem Marker wirkte, nach einem GCD hinter das Fenster (A334). Ein zu langes Fenster lässt anderen Schaden den Marker
   bestätigen, er bleibt Tankbuster — der Fehler liegt auf der sicheren Seite. Es zählen nicht nur Zauber, die schon beim
   Erscheinen liefen: Sonst lag ein Zauber, der erst nach dem Marker begann, außerhalb des Fensters (A211). Belegter Fall
   (BossModReborn, Kam'lanaut, Princely Blow): Marker, 0,3 s später beginnt der sichtbare Cast des Bosses (8,0 s), der

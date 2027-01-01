@@ -1093,7 +1093,11 @@ sagt nichts darüber, ob er zuschlägt: In 43 ACT-Mitschnitten trafen Gegner unt
 unverwundbarer Boss schlägt, als unbeschossen, und Benediction wartete auf einen Treffer mit bekannter Größe. Es zählt nicht,
 wer in einem Tiefen Gewölbe schläft, solange er nicht bekämpft wird, und in PvP nur, wer den Spieler sehen kann: Dort trifft
 keiner durch eine Wand. „Greift ihn jemand an?“ beantworten `AnyEnemyAttacks` und `EnemiesOn`; die Kardia, die Abwehr des zweiten
-Tanks und Living Dead lesen dieselbe Liste. Gelesen wird sie von `DangerClassTarget` (Klasse 2 der Zielwahl) und von der Wahl
+Tanks und Living Dead lesen dieselbe Liste. Dasselbe gilt für jede Frage nach dem, was auf die Gruppe zukommt (A1846): die Abwehr ohne
+Heiler und im Pull (Konzept 08, „Ohne Heiler: den eigenen Tod hinauszögern“), die Zählung der Angreifer eines Mitglieds (`EnemiesAttacking`), ob ein Boss im
+Kampf ist (`BossInFight`), die Abwehr eines Wirkens, das ein Gegner auf sein eigenes Ziel richtet, und die Minderung auf den Gegnern
+(`GetCurrentMitigationPercent`). Die Liste der angreifbaren Gegner (`AllHostileTargets`) lesen nur Zielwahl, Trefferzählung eigener
+Angriffe und was vom eigenen Schaden abhängt. Gelesen wird die Aggro von `DangerClassTarget` (Klasse 2 der Zielwahl) und von der Wahl
 des **Mittels**: Ein angegriffenes Mitglied hat für die Vollheilung ungemessene Autoangriffe vor sich
 („Der letzte Ausweg“), und es wird nicht dem HoT überlassen („Ohne Gefahr trägt der HoT“).
 

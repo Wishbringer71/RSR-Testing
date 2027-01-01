@@ -214,7 +214,7 @@
  },
  "monk_balance_model": {
   "functions": {
-   "MNK_Reborn.EmergencyAbility(IAction, out IAction?)": "11d69fc859d0",
+   "MNK_Reborn.EmergencyAbility(IAction, out IAction?)": "35e62e13cfcc",
    "MNK_Reborn.AttackAbility(IAction, out IAction?)": "69a85923a63d",
    "MNK_Reborn.GeneralGCD(out IAction?)": "832117710c9e",
    "MNK_Reborn.WeakestSolarStep(out IAction?)": "c4f6051884d0",
@@ -226,7 +226,7 @@
    "MNK_Reborn.BlitzGetsRiddleOfFire": "e3b27f7f261f"
   },
   "compared": "2027-01-01",
-  "found": "The Blitz's 20 s and BlitzLastsToRiddleOfFire are in the model; without a pause every figure of the 156 combinations is unchanged"
+  "found": "Perfect Balance on a pack asks BossInCombat, the same answer as the list of attackable enemies before; the model fights one boss"
  },
  "moon_flute_model": {
   "functions": {
@@ -333,11 +333,11 @@
    "CustomRotation.EnemyDebuffHeldInPull(IBaseAction)": "095998d957d0",
    "CustomRotation.DefenceSpentWithoutHealer": "07b9004ec866",
    "CustomRotation.StaggeredBigMitigation(IBaseAction, IBaseAction, out IAction?)": "00b3219477f1",
-   "StateUpdater.ShouldAddDefenseSingle()": "383c9ca90fe2",
+   "StateUpdater.ShouldAddDefenseSingle()": "19758f40bc30",
    "ObjectHelper.GetHealthRatioIn(IBattleChara, float)": "a8858e30fca3"
   },
   "compared": "2027-01-01",
-  "found": "A1780: a tankbuster on the other tank no longer opens the player's own hold in a pull, and a prediction is asked for whom it is meant; the model has one tank, whose own tankbuster opens the hold as before, and ShouldAddDefenseSingle asks the same question through one member - the model stands"
+  "found": "the pull count reads every living enemy; the model's enemies can all be attacked, so the count is the same"
  },
  "tankbuster_model": {
   "functions": {

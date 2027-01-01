@@ -43,7 +43,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | AnyCasting(Func\<IBattleChara, bool\>) | Whether any enemy casting now, an untargetable helper included, meets the condition: a boss often only shows the cast while a helper's, up to a second longer, brings the gaze or the hit (concept 13, the stop list, A1833). | beschrieben |
 | AnyEnemyAttacks(ulong) | Whether a living enemy has the object id for its target, one RSR may not attack included. | beschrieben |
 | AnyEnemyFightsParty() | Whether a living enemy fights the party, read from the game's own objects and enemy list. | 1× bestätigt |
-| AnyHostile(Func\<IBattleChara, bool\>) | Over the targetable enemies; a reader that must see the untargetable helpers too walks AreaCasters (A277, A303). | 1× bestätigt |
+| AnyHostile(Func\<IBattleChara, bool\>) | Over the living enemies, one no attack may hit for a phase included (A1846); a reader that must see the untargetable helpers too walks AreaCasters (A277, A303). | beschrieben |
 | AnyHostileCasting(Func\<Action, bool\>) | = AnyCasting(h =\> h.CastActionId != 0 && TryGetCastAction(h, out var action) && check(action)) | abgeleitet |
 | AnyLiving(JobRole, bool) | True while a living party member has the role, the player left out when asked. With healing and raising of party NPCs turned off, living NPC companions of that role count too. A blue mage counts in the role of his Aetheric Mimicry. | beschrieben |
 | AnyLivingHealer(bool) | Whether a healer in the party is alive, the player counted unless excludeSelf. | **verlässlich** |
@@ -104,7 +104,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | BMRTankbusterTakenOnPlayerIn | Seconds until the next predicted tankbuster to take as one on the player; float.MaxValue without one. | beschrieben |
 | BMRTankbusterTargetsKnown | Whether BossModReborn says whom its next tankbuster hits. Not where its timeline, which names nobody, announces one more than a GCD ahead of the first in the list: that is another hit. Within a GCD one defence answers both. | beschrieben |
 | BossInCombat | Whether an enemy with a boss icon ( ObjectHelper.IsBossFromIcon) is alive and fighting. One reading for the Crucible's items and the deep dungeon's pomanders (A625). | 1× bestätigt |
-| BossInFight | Whether an enemy of boss rank is in the fight. By the rank of the game's sheet, not by the estimated time to kill, which takes a tough pack enemy for a boss too. | 1× bestätigt |
+| BossInFight | Whether an enemy of boss rank is in the fight. | beschrieben |
 | CalculatedActionAhead | Calculates the action ahead time based on the default GCD total and configured multiplier. Result is clamped to non-negative. | 1× bestätigt |
 | CanCleanse | Whether anything the player has can cleanse: his job, or Recuperation as Phantom Oracle. Only then does RSR look for a member to cleanse (concept 07, "Wer reinigt", A1694). | beschrieben |
 | CanRaise() | True when the player has any means to raise: a Phoenix Down allowed by its setting, a healer, Summoner, Arcanist or Red Mage at the raise level, or a raise from a phantom job or a Variant or Criterion dungeon. | beschrieben |
@@ -154,7 +154,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | FindAreaHitOnPlayer(bool) | True when an area hit is about to reach the player: a marker, a predicted raidwide in the mitigation window unless it leaves him out, or a listed area cast that reaches him, large interruptible ones included by setting. | beschrieben |
 | FindHardForkedTower() | True in the Forked Tower: Blood or Magic (Extreme) once the player has left its first room: the raid encounter runs and he may no longer change his job. | beschrieben |
 | FindListedKnockback() | The listed, uninterruptible knockback cast of an enemy or helper that reaches the player and lands first, with the seconds left to it; null for none. Without a window: its readers set theirs. | beschrieben |
-| FindMarkerBoss() | Returns the name id of the living hostile target with the most maximum HP, 0 without one. Used to tell markers of different bosses apart. | beschrieben |
+| FindMarkerBoss() | Returns the name id of the living enemy with the most maximum HP, 0 without one. Used to tell markers of different bosses apart; a boss no attack may hit for a phase still gives the marker (A1846). | beschrieben |
 | FindPackForAreaAttacks() | True when, for one of the player's enabled and learned area GCDs, enough fighting enemies stand within its radius around one of them that is in job range. False unless area actions are set to Full. | beschrieben |
 | FindSingleDefenseOpenFor() | Returns the seconds until the open single-target defence closes for the earliest announced tankbuster; 0 for a marker, a command or an unknown reason. | beschrieben |
 | FindUnnamedTankbusterForAnotherTank() | True when BossModReborn predicts a tankbuster without a usable target and the scene points to another tank. Remembers when it lands, so a hit on the player after all is noticed, and stays false in an area where that has happened. | beschrieben |
@@ -196,7 +196,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | IsAgriasCastingSpecialIndicator() | True while Agrias's Judgment Blade (14423) in Orbonne resolves within 2.5 seconds. | 1× bestätigt |
 | IsAnyHostileCastingArea() | True while any enemy, untargetable helpers included, casts a listed area hit in its window that reaches the party and is worth mitigating. | beschrieben |
 | IsAnyHostileCastingAreaForMyDefense() | True while an enemy casts an area hit worth mitigating, leaving out casts that missed the player last time without hitting two others. Used in place of the plain check when casts that missed him are skipped. | beschrieben |
-| IsAnyHostileCastingAtPlayer(ulong) | The tank's reading of an unlisted cast - an enemy casting at the one it is attacking - narrowed to casts whose target is the player. | 1× bestätigt |
+| IsAnyHostileCastingAtPlayer(ulong) | The tank's reading of an unlisted cast - an enemy casting at the one it is attacking - narrowed to casts whose target is the player. | beschrieben |
 | IsAnyHostileCastingKnockback() | True while a listed knockback is to be answered now: from two GCDs before it lands, or earlier when the next spell would end too late, until a press no longer arrives before it. | beschrieben |
 | IsAnyHostileCastingListedTankBusterAtMe() | True while an enemy, helpers included, casts an action from the tankbuster list at the player in its window. False without a player. | beschrieben |
 | IsAnyHostileCastingTank() | True while any enemy casts a tankbuster in its window: a known one, or for a targetable enemy also any cast at its own target. Untargetable helpers count only with a known one. | beschrieben |
@@ -451,7 +451,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | StreamAhead(float) | The share of the player's maximum HP that the enemies now striking him take within the next seconds: each enemy's damage over the last two GCDs as its rate, after the mitigation that stood and with what a barrier took, for as long as it … | 1× bestätigt |
 | StreamTaken(float, uint, out bool) | What the enemies took from the player over the last seconds, as a share of his maximum HP, with what barriers took of it. struck: whether the enemy of name row enemy was among them. | 1× bestätigt |
 | StrikesFor(ulong, float) | How much of the coming seconds the enemy still strikes: none once it is dead or gone, all of them without an estimate. | 1× bestätigt |
-| StrongestEnemyName | The name row of the attackable enemy with the most maximum HP - the boss, where one stands there -, 0 with none. | 1× bestätigt |
+| StrongestEnemyName | The name row of the living enemy with the most maximum HP - the boss, where one stands there -, 0 with none. | beschrieben |
 | SurvivesAreaHitWith(uint, float, IBattleChara, IBattleChara, float) | Whether member lives through the measured area hit of caster once the party tool actionId of a player with sourceMaxHp is on: its mitigation, its barrier, and its debuff unless the caster bears it already. False for a hit not measured. | beschrieben |
 | SylphManagementFinished() | True when the unlock or quest with id 66049 is done on this character; false when the game state cannot be read. | beschrieben |
 | TakeHostileListAsk() | Whether a service asked since the last call. Main update. | 1× bestätigt |

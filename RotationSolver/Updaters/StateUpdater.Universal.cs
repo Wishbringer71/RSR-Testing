@@ -31,7 +31,7 @@ internal static partial class StateUpdater
 
 			var target = caster.CastTargetObjectId;
 			if (DataCenter.PartyMembers.Exists(member => member.GameObjectId == target)
-				&& (caster.IsBossFromIcon() || !DataCenter.AllHostileTargets.Exists(
+				&& (caster.IsBossFromIcon() || !DataCenter.LivingEnemies.Exists(
 					other => other.TargetObjectId == target && other.GameObjectId != caster.GameObjectId)))
 			{
 				return true;

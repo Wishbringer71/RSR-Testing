@@ -47167,6 +47167,19 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Code-Review des Diffs:* kein weiterer Befund.
 - *Prüfgrad:* Prüfskript mit Selbsttest, Compile.
 
+### A1846 · Abwehr: Wer zuschlägt, zählt, auch wenn RSR ihn nicht angreifen darf (01.01.2027)
+
+- *Anlass:* Zweite Leserunde F1–F15 (F15), Rest der Klasse aus A1826.
+- *Defekt:* Die Abwehr ohne Heiler und die Pull-Zählung des Tanks fragten „wer greift mich an“ an der Liste der angreifbaren Gegner. Unverwundbare, Gegner mit Stacheln, zurückgehaltene und verdeckte fehlten darin.
+- *Wirkung im Kampf:* Allein mit einem Gegner, der Stacheln anlegt, galt der Spieler als nicht angegriffen; Rampart und jede andere Selbstabwehr blieben zu, bis die Stacheln endeten. Schlugen zwei Gegner den Tank und einer war unverwundbar, zählte RSR einen statt zwei, und die Pull-Abwehr öffnete nicht.
+- *Klasse:* alle 130 Fundstellen von `AllHostileTargets` im Plugin durchgesehen (ohne fremde Rotationen). Umgestellt auf alle lebenden Gegner: Abwehr ohne Heiler, Pull-Zählung, `EnemiesAttacking` (Schwarze Nacht auf einen anderen, Kerachole im Rudel, Eisiger Nebel), `BossInFight`, der Rückfall „wirkt auf sein eigenes Ziel“ samt Aufnahme in `AreaCasters`, die Einzelhilfe der Heiler bei einem ungelisteten Wirken, `AnyHostile` (Kampfregeln nach Wirken), die Minderung auf den Gegnern, der Name des stärksten Gegners am Marker, die Wirken vor einer Raidwide-Ansage, der Bronzepferd-Vorbehalt in Tiefen Gewölben. Die Beastmaster-Stellen: A1847.
+- *Markerbeobachtung:* Sie wartete auf Wirken der angreifbaren Gegner und der Helfer, nicht auf einen gerade unangreifbaren Boss; der Marker konnte als „ohne Tankbuster“ gelernt werden. Jetzt `CastingEnemies`; `LongestHelperCastRemaining` entfällt.
+- *Unverändert:* Zielwahl, Trefferzählung eigener Angriffe, `BossInCombat`, `AttackerOf`, die Regeln „X ist immun, solange Y lebt“ (Zielwahl). Der Mönch fragt für Perfect Balance auf Gruppen jetzt `BossInCombat`, damit er bei unangreifbarem Boss wie vorher auf die Zusatzgegner geht.
+- *Optionen:* nichts; nur die zwei gemeldeten Stellen; die Klasse – gewählt. Eine zweite Funktion neben `AnyEnemyAttacks` entfällt damit.
+- *SWOT:* Stärke – Schutz in der Lage, in der RSR nicht einmal zurückschlagen kann. Schwäche – ein Gegner, der wegen einer Phase nur dasteht und den Spieler im Ziel hat, öffnet die Abwehr; begrenzt, weil in diesem Kampf schon ein Treffer gelandet sein muss. Chance – gleiche Antwort in Heilung und Abwehr. Bedrohung – Gegner hinter Wänden im PvE; sie zählen nur, wenn sie den Spieler im Ziel haben.
+- *Falsifikation:* (1) kein Defekt – ein gelistetes Wirken, ein Marker oder eine Vorhersage öffnet weiter; offen bleiben Autoangriffe und ungelistete Treffer. In 43 Mitschnitten 12 Autoangriffe und 56 Aktionen solcher Gegner (A1826). (2) Option falsch – Schläfer der Tiefen Gewölbe und verdeckte Gegner im PvP zählen in der Liste nicht. (3) nichts ändert sich – ohne solche Gegner sind beide Listen gleich.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt den Status des Angreifers nicht.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

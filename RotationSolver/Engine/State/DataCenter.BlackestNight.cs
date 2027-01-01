@@ -106,13 +106,14 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// Whether an enemy of boss rank is in the fight. By the rank of the game's sheet, not by the estimated time to kill,
-	/// which takes a tough pack enemy for a boss too.
+	/// which takes a tough pack enemy for a boss too. A boss no attack may hit for a phase strikes on and counts (A1846); whether
+	/// one can be attacked is <see cref="BossInCombat"/>.
 	/// </summary>
 	internal static bool BossInFight
 	{
 		get
 		{
-			foreach (var hostile in AllHostileTargets)
+			foreach (var hostile in LivingEnemies)
 			{
 				if (hostile != null && hostile.InCombat() && hostile.IsBossFromIcon())
 				{
@@ -178,22 +179,22 @@ internal static partial class DataCenter
 	// Between the path and the name row of the boss in a marker's key; no path holds it.
 	internal const char MarkerBossMark = '@';
 
-	// The name row of the attackable enemy with the most maximum HP, 0 with none: whose fight the marker belongs to. Not the
+	// The name row of the living enemy with the most maximum HP, 0 with none: whose fight the marker belongs to. Not the
 	// one who hits - a helper often does - and not the one attacking the marked member, whom nobody may be attacking.
 	private static readonly FrameCached<uint> _markerBoss = new(FindMarkerBoss);
 
-	/// <summary>The name row of the attackable enemy with the most maximum HP - the boss, where one stands there -, 0 with none.</summary>
+	/// <summary>The name row of the living enemy with the most maximum HP - the boss, where one stands there -, 0 with none.</summary>
 	internal static uint StrongestEnemyName => _markerBoss.Value;
 
 	/// <summary>
-	/// Returns the name id of the living hostile target with the most maximum HP, 0 without one. Used to tell markers
-	/// of different bosses apart.
+	/// Returns the name id of the living enemy with the most maximum HP, 0 without one. Used to tell markers of different
+	/// bosses apart; a boss no attack may hit for a phase still gives the marker (A1846).
 	/// </summary>
 	private static uint FindMarkerBoss()
 	{
 		var name = 0u;
 		var most = 0u;
-		foreach (var hostile in AllHostileTargets)
+		foreach (var hostile in LivingEnemies)
 		{
 			if (hostile != null && hostile.IsValid() && !hostile.IsDead && hostile.MaxHp > most)
 			{

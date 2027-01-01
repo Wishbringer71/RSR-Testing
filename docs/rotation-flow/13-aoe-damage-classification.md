@@ -659,7 +659,8 @@ Anteil einer Sphäre. Treffer, die je Helfer eine andere Id tragen, summiert die
 bannen“), außer Sicht oder weiter als 48 y steht oder auf der Liste „Don't target" steht: Er ist kein Ziel für
 Angriffe. Seine Casts treffen die Gruppe trotzdem. `AreaCasters` nimmt deshalb neben den nicht anvisierbaren Figuren
 jede anvisierbare Figur der Gegnerseite auf, die das Spiel als feindlich führt (`IsEnemy`), nicht in der Gegnerliste
-steht und eine gelistete Aktion wirkt; sie zählt nicht als Helfer (`AreaCastHelperIds`), und angegriffen wird sie
+steht und eine gelistete Aktion wirkt oder auf ihr eigenes Ziel wirkt – der Rückfall, der beim Tank auch ein ungelistetes Wirken
+als Schlag auf ihn liest (A1846) –; sie zählt nicht als Helfer (`AreaCastHelperIds`), und angegriffen wird sie
 weiterhin nicht. Ohne das öffnete ein Boss hinter einer Unverwundbarkeit, der einen gelisteten Flächenangriff oder
 Tankbuster wirkt, keine Abwehr und keine Vorausheilung. Belegt ist, dass ein Gegner unter Unverwundbarkeit gelistete
 Casts wirkt: sein Mitschnitt vom 26.10.2026 (Ultima-Waffe: Irdene Ewigkeit 32,7 s unter Unverwundbar, Klingenwind 27,7 s

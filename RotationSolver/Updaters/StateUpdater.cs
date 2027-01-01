@@ -262,7 +262,7 @@ internal static partial class StateUpdater
 		// other sources, which stay as they are, so that the pull rule and the hold reader see it too (A361).
 		// A818: attacked means hit in this fight as well - a training dummy holds the player as its target and never hits.
 		DataCenter.UnhealedUnderAttack = Service.Config.SpendDefenceWithoutHealer && !DataCenter.AnyLivingHealer(false)
-			&& EnemyAttacksPlayer() && DataCenter.EnemyHitPlayerThisFight;
+			&& DataCenter.AnyEnemyAttacks(Player.Object?.GameObjectId ?? 0) && DataCenter.EnemyHitPlayerThisFight;
 
 		// A measured cast aimed at the player, a non-tank, that calls for a defence; for a healer also one aimed at another
 		// member who is no tank - his help goes to that member (concept 13, "Auf einen Nicht-Tank gezielt", A540).
@@ -313,7 +313,8 @@ internal static partial class StateUpdater
 			var playerId = Player.Object?.GameObjectId ?? 0;
 			if (playerId != 0)
 			{
-				foreach (var hostile in DataCenter.AllHostileTargets)
+				// Every living enemy, one RSR may not attack included: it strikes all the same (concept 07, "Die Aggro", A1846).
+				foreach (var hostile in DataCenter.LivingEnemies)
 				{
 					if (hostile.TargetObjectId == playerId && hostile.DistanceToPlayer() <= 3)
 					{
@@ -371,28 +372,6 @@ internal static partial class StateUpdater
 		// on him is due (BaseAction, "KeptForTheNextTankbuster"): a tankbuster takes more than the auto-attacks in the
 		// same window, and what covers it covers those too (A361).
 		return DataCenter.UnhealedUnderAttack;
-	}
-
-	// An enemy holding the player as its target: it attacks him, or is on its way to. Whether its hits land is the
-	// health history's question, which the defence does not need to ask - a mitigation pressed a moment early still
-	// covers most of its window.
-	private static bool EnemyAttacksPlayer()
-	{
-		var playerId = Player.Object?.GameObjectId ?? 0;
-		if (playerId == 0)
-		{
-			return false;
-		}
-
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			if (hostile.TargetObjectId == playerId)
-			{
-				return true;
-			}
-		}
-
-		return false;
 	}
 
 	private static bool NonHealerHealLogic()

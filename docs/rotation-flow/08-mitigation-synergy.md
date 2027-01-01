@@ -568,7 +568,9 @@ Schadensausteiler:
 
 1. *Die Einzelabwehr öffnet*, sobald ein Gegner den Spieler als Ziel hat und ihn in diesem Kampf ein Gegner getroffen
    hat (`StateUpdater.ShouldAddDefenseSingle`, `DataCenter.UnhealedUnderAttack`, `DataCenter.EnemyHitPlayerThisFight`,
-   A818) – nicht erst bei einem Tankbuster oder ab der Pull-Zahl. Die übrigen Quellen bleiben, wie sie sind. Das Ziel
+   A818) – nicht erst bei einem Tankbuster oder ab der Pull-Zahl. Als Angreifer zählt jeder lebende Gegner, auch einer, den RSR
+   nicht angreift (Konzept 07, „Die Aggro“, A1846): Legt der einzige Gegner Stacheln an oder wird er unverwundbar, schlägt er weiter,
+   und die Abwehr bleibt offen; ebenso zählt er in der Pull-Zahl mit. Die übrigen Quellen bleiben, wie sie sind. Das Ziel
    allein genügt nicht (A818): Eine Trainingspuppe hält den Spieler als Ziel und trifft nie; allein daran öffnete die
    Abwehr für jede Rolle, und RSR drückte Schimmerschild, Taktiker (Tactician) und jede andere Selbstabwehr ins Leere.
    Getroffen heißt: ein Effekt-Paket eines Gegners mit Schaden auf ihm, Auto-Angriffe eingeschlossen

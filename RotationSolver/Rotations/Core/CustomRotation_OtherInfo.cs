@@ -548,7 +548,7 @@ public partial class CustomRotation
 		var damageFactor = 1.0f;
 
 		var partyEnum = PartyMembers;
-		var hostileEnum = AllHostileTargets;
+		var hostileEnum = DataCenter.LivingEnemies;
 
 		// A value that differs by damage school counts at its higher figure only where the school of the hit under way is
 		// certain; with nobody casting, both schools at once, or breath and sound, each counts at its lower one, so no

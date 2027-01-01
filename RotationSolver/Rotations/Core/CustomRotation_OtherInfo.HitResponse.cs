@@ -33,12 +33,12 @@ public partial class CustomRotation
 	private protected static bool AreaHitExpectedWithin(float seconds)
 		=> DataCenter.AreaHitAnnounced || HitSeriesHitsLeft > 0 || BMRRaidwideWithin(seconds);
 
-	/// <summary>How many enemies within the player's job range attack this member.</summary>
+	/// <summary>How many living enemies within the player's job range attack this member, those RSR may not attack included.</summary>
 	/// <param name="member">The member.</param>
 	private protected static int EnemiesAttacking(IBattleChara member)
 	{
 		var striking = 0;
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile != null && hostile.TargetObjectId == member.GameObjectId && hostile.DistanceToPlayer() <= DataCenter.JobRange)
 			{

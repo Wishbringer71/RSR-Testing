@@ -28,7 +28,7 @@
 {"k":"DataCenter.AnyCasting(Func<IBattleChara, bool>)","c":"d0326a46dbd6","t":"8dc97ccba084","w":"session-1833","s":"2027-01-01T11:02Z","v":[]}
 {"k":"DataCenter.AnyEnemyAttacks(ulong)","c":"3f1ed8372470","t":"7efe12fee2ce","w":"session-1826","s":"2027-01-01T10:35Z","v":[]}
 {"k":"DataCenter.AnyEnemyFightsParty()","c":"a1c1d03f76e7","t":"835d78ec03e6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.AnyHostile(Func<IBattleChara, bool>)","c":"7af36dc79fe8","t":"ebec74272545","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.AnyHostile(Func<IBattleChara, bool>)","c":"1061ce426dce","t":"6f73a9def33d","w":"session-1846","s":"2027-01-01T14:23Z","v":[]}
 {"k":"DataCenter.AnyHostileCasting(Func<Action, bool>)","c":"89ab9128eee3","s":"2027-01-01T11:02Z"}
 {"k":"DataCenter.AnyLiving(JobRole, bool)","c":"c1d52fa1f41f","t":"f6857bd9f1ac","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DataCenter.AnyLivingHealer(bool)","c":"d16f9b7431b4","t":"9095cb7e5cea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
@@ -96,7 +96,7 @@
 {"k":"DataCenter.BmrRaidwideIsSmallListedCast(out float, out uint)","c":"80e506bd41f7","t":"2bbf890bbe99","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.BmrTarget","c":"4ac0e534d7ad","t":"962c2839f5e0","w":"session-1705","s":"2026-12-31T21:01Z","v":[]}
 {"k":"DataCenter.BossInCombat","c":"ec4d1afd74a9","t":"80f5c3a4b00b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.BossInFight","c":"c7dd71bb50fd","t":"508a63f2e593","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.BossInFight","c":"81eea4910aa6","t":"440c2dce726b","w":"session-1846","s":"2027-01-01T14:23Z","v":[]}
 {"k":"DataCenter.CalculatedActionAhead","c":"9ce25a15c748","t":"39dd01145f48","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CanCleanse","c":"0e6e36c81de3","t":"72bc0e4c16d4","w":"session-2026-12-31","s":"2026-12-31T19:15Z","v":[]}
 {"k":"DataCenter.CanRaise()","c":"348845d8bae5","x":"True when the player has any means to raise: a Phoenix Down allowed by its setting, a healer, Summoner, Arcanist or Red Mage at the raise level, or a raise from a phantom job or a Variant or Criterion dungeon. False in PvP. MP and cooldowns are not checked.","w":"session-1825","s":"2027-01-01T10:30Z","v":[]}
@@ -111,7 +111,7 @@
 {"k":"DataCenter.CastReachesPlayer(IBattleChara)","c":"ece6d5cc29bc","t":"5f8a74b589b6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CastWindowLeft(IBattleChara, bool)","c":"5af02f4e5da9","t":"69415a21613a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CasterRadius(IBattleChara, Action)","c":"853ee517dcc3","t":"b1240607d43e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.CastsBegunBetween(DateTime, DateTime)","c":"d0be19f184ed","t":"d4a4d15bcfe6","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.CastsBegunBetween(DateTime, DateTime)","c":"e59405a80e4b","t":"d4a4d15bcfe6","w":"session-1846","s":"2027-01-01T14:24Z","v":[]}
 {"k":"DataCenter.ChargeEnd(IBattleChara, IBattleChara?)","c":"c1ea585f5958","t":"ad4fa2631046","w":"session-1722","s":"2027-01-01T01:01Z","v":[]}
 {"k":"DataCenter.CheckUnnamedTankbuster(string)","c":"31255fb49f36","t":"6ccf28080ae6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DataCenter.ClearMarkers()","c":"a6054b1ae363","t":"a1e5e304c0a2","w":"session-1727","s":"2027-01-01T01:48Z","v":[]}
@@ -147,7 +147,7 @@
 {"k":"DataCenter.FindAreaHitOnPlayer(bool)","c":"eafb02652741","t":"b31d152883aa","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.FindHardForkedTower()","c":"b3f351061b23","t":"6adbcee522da","w":"session-1734","s":"2027-01-01T02:28Z","v":[]}
 {"k":"DataCenter.FindListedKnockback()","c":"f4c5627634b4","t":"73464c5cdd4b","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
-{"k":"DataCenter.FindMarkerBoss()","c":"e3b83638f34f","t":"051d0c4c318b","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.FindMarkerBoss()","c":"874b1e9d853b","t":"cd5baf3b67ab","w":"session-1846","s":"2027-01-01T14:23Z","v":[]}
 {"k":"DataCenter.FindPackForAreaAttacks()","c":"475391b9ce91","t":"c9bc8533eb21","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.FindSingleDefenseOpenFor()","c":"14433b026618","t":"a554998a3629","w":"session-1787","s":"2027-01-01T08:13Z","v":[]}
 {"k":"DataCenter.FindUnnamedTankbusterForAnotherTank()","c":"976b8a00c6df","t":"7968e99faafe","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
@@ -190,7 +190,7 @@
 {"k":"DataCenter.IsAgriasCastingSpecialIndicator()","c":"5b7a81f52283","t":"79201040cb45","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.IsAnyHostileCastingArea()","c":"c08f49951c87","t":"8f46d81f9a6a","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.IsAnyHostileCastingAreaForMyDefense()","c":"e4af0976eaf2","t":"ea00f2b6f638","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"DataCenter.IsAnyHostileCastingAtPlayer(ulong)","c":"6ff6550349d4","t":"db6b4b112336","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.IsAnyHostileCastingAtPlayer(ulong)","c":"1bad968cf9db","t":"db6b4b112336","w":"session-1846","s":"2027-01-01T14:24Z","v":[]}
 {"k":"DataCenter.IsAnyHostileCastingKnockback()","c":"ae6f605e23e0","t":"9a38526777e3","w":"session-1720","s":"2027-01-01T00:56Z","v":[]}
 {"k":"DataCenter.IsAnyHostileCastingListedTankBusterAtMe()","c":"a77e92ad3c68","t":"356f22058b3d","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.IsAnyHostileCastingTank()","c":"20e5d2fca371","t":"089549eef9fb","w":"session-1787","s":"2027-01-01T08:13Z","v":[]}
@@ -452,7 +452,7 @@
 {"k":"DataCenter.StreamAhead(float)","c":"8a865fc9ff4e","t":"c35f71e4d806","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.StreamTaken(float, uint, out bool)","c":"3cf48a5337d6","t":"f279cd70e68f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.StrikesFor(ulong, float)","c":"a82b3a9ca17e","t":"0c60daa7b541","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.StrongestEnemyName","c":"f5dfcc224ac4","t":"c164c2907ad7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.StrongestEnemyName","c":"f5dfcc224ac4","t":"41cc8ca735ea","w":"session-1846","s":"2027-01-01T14:23Z","v":[]}
 {"k":"DataCenter.SurvivesAreaHitWith(uint, float, IBattleChara, IBattleChara, float)","c":"e1067f9e234a","t":"919fc9c31dc6","w":"session-1727","s":"2027-01-01T01:48Z","v":[]}
 {"k":"DataCenter.SylphManagementFinished()","c":"5414ce926169","x":"True when the unlock or quest with id 66049 is done on this character; false when the game state cannot be read.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.TakeHostileListAsk()","c":"937662ba286d","t":"a96c8dbc531e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}

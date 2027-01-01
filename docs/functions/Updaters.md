@@ -339,7 +339,6 @@ Works out each cycle what RSR should do next beside damage - heal, defend, raise
 | Below(IBattleChara?, float, bool) | = member != null && !member.IsDead && member.MaxHp \> 0 && member.GetForecastHealthRatio(instant) \< threshold | abgeleitet |
 | CanUseHealAction | True while automatic healing is allowed: AutoHeal is on and the player is a healer or may heal as another role. | beschrieben |
 | CountPartyTanks() | Counts the tanks of the party, dead ones and the player included. | beschrieben |
-| EnemyAttacksPlayer() | An enemy holding the player as its target: it attacks him, or is on its way to. | 1× bestätigt |
 | GetHealingOfTimeRatio(IBattleChara) | Returns how far the character is covered by a heal over time: 0 without one, 1 from fifteen seconds left, in proportion between. | beschrieben |
 | HealersTankHelpIsDue() | Whether a healer's single-target defence has a hit to cover (concept 09, "Wann die Einzelabwehr der Heiler öffnet"): a known tankbuster aimed at a member who needs help, however many enemies attack him; or an unlisted cast at whom the … | beschrieben |
 | Lerp(float, float, float) | = a + ((b - a) \* ratio) | abgeleitet |
@@ -399,7 +398,7 @@ Builds each cycle the lists everything else reads - party, alliance, hostiles an
 | TraceDutyOnlyRaise() | Concept 11, "Tote, die nur die Wiederbelebung des Inhalts aufhebt" (A616): one line per change in DefenseTrace.log - the corpse RSR picked is one only the duty's own raises bring back, and the mana kept for the job's raise is free here. | 1× bestätigt |
 | TraceSpiked(IBattleChara) | Writes one trace line when an enemy is left out of the targets for its spikes, once per enemy until no spiked enemy is left in reach. | beschrieben |
 | UpdateAbsorbedDamage() | Updates, once the damage on its way was read, what barriers took of the hits applied since the last frame. | beschrieben |
-| UpdateAreaCasters() | The enemies whose casts the cast recognition reads: the hostile list, and every untargetable enemy casting an action on the area list (A277), on the tankbuster or knockback list, or a tankbuster the table has measured (A303 … | 1× bestätigt |
+| UpdateAreaCasters() | The enemies whose casts the cast recognition reads: the hostile list, and every untargetable enemy casting an action on the area list (A277), on the tankbuster or knockback list, or a tankbuster the table has measured (A303 … | beschrieben |
 | UpdateCastsByOthers() | Whom other players are casting a raise on right now (A293). | 1× bestätigt |
 | UpdatedThisFrame | = \_lastTargetFrame == Svc.Framework.LastUpdateUTC | abgeleitet |
 | UpdateLists() | Sorts all characters into party, alliance, hostiles and players outside the duty. | beschrieben |

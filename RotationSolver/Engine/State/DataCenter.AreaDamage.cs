@@ -394,15 +394,11 @@ internal static partial class DataCenter
 	// casts whose target is the player.
 	private static bool IsAnyHostileCastingAtPlayer(ulong playerId)
 	{
-		var hostiles = AllHostileTargets;
-		if (hostiles == null)
+		// The source of the flag that opens the defence for such a cast (IsHostileCastingToTank).
+		var casters = AreaCasters;
+		for (var i = 0; i < casters.Count; i++)
 		{
-			return false;
-		}
-
-		for (var i = 0; i < hostiles.Count; i++)
-		{
-			var h = hostiles[i];
+			var h = casters[i];
 			if (h != null && h.CastTargetObjectId == playerId && IsHostileCastingTank(h))
 			{
 				return true;

@@ -449,12 +449,13 @@ internal static partial class TankbusterMarkerWatch
 		return true;
 	}
 
-	// The targetable enemies and the untargetable helpers: a helper often casts the hit a marker announces, and read
-	// from the hostile list alone the window closed one GCD after the marker left the queue, before such a hit (A334).
+	// Every casting figure of the enemy side: a helper often casts the hit a marker announces (A334), or a boss no attack may
+	// hit for a phase (A1846), and read from the hostile list alone the window closes one GCD after the marker left the queue,
+	// before such a hit.
 	private static float LongestEnemyCastRemaining()
 	{
-		var longest = DataCenter.LongestHelperCastRemaining;
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		var longest = 0f;
+		foreach (var hostile in DataCenter.CastingEnemies)
 		{
 			if (hostile != null && hostile.IsValid() && hostile.IsCasting)
 			{

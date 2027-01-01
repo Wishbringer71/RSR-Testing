@@ -23,8 +23,8 @@ internal static partial class TargetUpdater
 	/// figure of the enemy side, of each of its kinds - combatant, part of an enemy, helper, or none
 	/// (ObjectHelper.IsEnemySideFigure); read as combatants only, a dungeon boss's parts cast and hit unread (A327), and
 	/// without the helper kind the helpers of trials and raids (A334). A targetable enemy the hostile list leaves out -
-	/// behind a status of the invincible list, out of sight, on "No hostile names" - joins while it casts a listed action,
-	/// not as a helper (A566).
+	/// behind a status of the invincible list, out of sight, on "No hostile names" - joins while it casts a listed action or
+	/// at the one it attacks, not as a helper (A566, A1846).
 	/// </remarks>
 	private static void UpdateAreaCasters()
 	{
@@ -45,8 +45,6 @@ internal static partial class TargetUpdater
 			}
 		}
 
-		var longestHelperCast = 0f;
-
 		foreach (var obj in Svc.Objects)
 		{
 			if (obj is not IBattleChara caster || caster.ObjectKind != Dalamud.Game.ClientState.Objects.Enums.ObjectKind.BattleNpc
@@ -62,7 +60,8 @@ internal static partial class TargetUpdater
 				if (caster.IsEnemy() && !hostiles.Contains(caster))
 				{
 					casting.Add(caster);
-					if (DataCenter.IsListedHostileCast(caster.CastActionId))
+					// Or a cast at the one it attacks, which the tank's defence reads without the list (A1846).
+					if (DataCenter.IsListedHostileCast(caster.CastActionId) || caster.CastTargetObjectId == caster.TargetObjectId)
 					{
 						casters.Add(caster);
 					}
@@ -74,7 +73,6 @@ internal static partial class TargetUpdater
 			// Every helper's cast, listed or not: the tankbuster marker watch waits for the casts that run while a
 			// marker stands, and a helper casting the hit after it is the common case, its action not yet listed. What a
 			// step avoids is asked of its shape alone, without the list as evidence (concept 13, A750).
-			longestHelperCast = Math.Max(longestHelperCast, caster.TotalCastTime - caster.CurrentCastTime);
 			casting.Add(caster);
 
 			if (!DataCenter.IsListedHostileCast(caster.CastActionId))
@@ -87,8 +85,6 @@ internal static partial class TargetUpdater
 				casters.Add(caster);
 			}
 		}
-
-		DataCenter.LongestHelperCastRemaining = longestHelperCast;
 	}
 
 	/// <summary>

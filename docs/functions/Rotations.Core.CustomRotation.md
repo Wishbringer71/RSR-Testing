@@ -154,7 +154,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | EmergencyGCD(IAction?, out IAction?) | Attempts to use the Emergency GCD action. True if the action can be used; otherwise, false. | 1× bestätigt |
 | EmergencyHealAheadOfGcd(IAction, out IAction?) | A heal ability ahead of a due GCD for a party member in the critical class (concept 07, "Die Notfallheilung zwischen zwei Zaubern"). | 1× bestätigt |
 | EmergencyHealOverCast() | The emergency heal ability the running attack spell is broken off for, or null: reported in this update, with a charge, and reaching the member on whom the hit is due. | 1× bestätigt |
-| EnemiesAttacking(IBattleChara) | How many enemies within the player's job range attack this member. | beschrieben |
+| EnemiesAttacking(IBattleChara) | How many living enemies within the player's job range attack this member, those RSR may not attack included. | beschrieben |
 | EnemyDebuffHeldInPull(IBaseAction) | The same hold for a debuff that lowers what the enemies deal, Reprisal: a tankbuster on the other tank releases it too, it weakens that hit. Asked in CanUse, not where a rotation presses it, so that every rotation follows it. | beschrieben |
 | EnoughWeaveTime | Checks if there is enough remaining time in the current GCD to execute an off-global action without clipping. | 1× bestätigt |
 | EventidePaysForHisHp(IBaseAction) | Eventide's potency rises with the player's HP and takes all but one of them: both grow alike with his health, so at any health it pays as an attack where the rise over the enemies it strikes covers his maximum HP. | 1× bestätigt |
