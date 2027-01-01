@@ -303,11 +303,12 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// C1 of concept 01 (A1258): whether <paramref name="profile"/>'s Trick would stop with its Nightmare every enemy attacking
-	/// you that carries none yet, by the conditions of <see cref="StopsAttackers"/>.
+	/// you that carries none yet, by the conditions of <see cref="StopsAttackers"/>; with <paramref name="proven"/> only where
+	/// one has landed on the kind of each in this session.
 	/// </summary>
-	internal static bool TrickStopsAttackers(FamiliarProfile profile, IBattleChara? target)
+	internal static bool TrickStopsAttackers(FamiliarProfile profile, IBattleChara? target, bool proven = false)
 	{
-		return StopsPack(profile, target, false, false, byTrick: true);
+		return StopsPack(profile, target, false, false, byTrick: true, proven);
 	}
 
 	// A1258: whether a Nightmare holds `enemy`'s kind: as this session has shown, else by its row on a board - the sheets file
@@ -330,7 +331,8 @@ public partial class BeastmasterRotation
 	/// True when the familiar's Release or Trick would stop every relevant enemy: all in radius around the target, none
 	/// a boss or known to resist, and enough of them, or fewer if the stop is known to land and it is not the pull.
 	/// </summary>
-	private static bool StopsPack(FamiliarProfile profile, IBattleChara? target, bool anyInCombat, bool atPull, bool byTrick = false)
+	private static bool StopsPack(FamiliarProfile profile, IBattleChara? target, bool anyInCombat, bool atPull, bool byTrick = false,
+		bool proven = false)
 	{
 		var player = Player;
 		var radius = byTrick ? profile.TrickRadius : profile.ReleaseRadius;
@@ -357,7 +359,7 @@ public partial class BeastmasterRotation
 			if (Vector3.Distance(hostile.Position, target.Position) - hostile.HitboxRadius > radius
 				|| hostile.IsBossFromIcon()
 				|| (byTrick
-					? TrickStopsKind(hostile) == false
+					? (proven ? NightmareWatch.HoldsKind(hostile) != true : TrickStopsKind(hostile) == false)
 					: (profile.ReleaseStopsByStun && (!StunWatch.CanStillBeStunned(hostile) || StunWatch.Applications(hostile) > 0))
 						|| CrucibleBoard.Resists(hostile.NameId, StopOf(profile)) == true))
 			{

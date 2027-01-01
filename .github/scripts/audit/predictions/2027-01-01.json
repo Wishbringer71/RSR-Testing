@@ -54,5 +54,12 @@
   "kind": "absent",
   "situation": "phantom necromancer",
   "match": "phantom necromancer: not healed to full in time"
+ },
+ {
+  "id": "beastmaster-release-before-tp",
+  "archive": "A1747",
+  "kind": "present",
+  "situation": "beastmaster familiar catalog",
+  "match": "Release of .+ before the TP: (it stops your attackers|you are in danger)"
  }
 ]

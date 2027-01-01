@@ -628,8 +628,9 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	#region oGCD Logic
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
-		// Concept 01, "Die Rotation als Ganzes: Wohin die TP gehen" (A1533): first, because a heart stands only for seconds.
-		if (SpendTP(out act))
+		// Concept 01, "Die Rotation als Ganzes: Wohin die TP gehen" (A1533): first, because a heart stands only for seconds -
+		// behind what protects you or stops your attackers, which the axes and the wait for a heart would delay (A1747).
+		if (ProtectBeforeTP(out act) || SpendTP(out act))
 		{
 			return true;
 		}
@@ -652,7 +653,8 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		var nature = NatureNow;
 		// R1 (concept 01, A488): a Release after which the familiar leaves (Wespe's Final Sting) waits for a familiar to
 		// take its place; the horn of the familiar out starts its 90 s only with the retreat.
-		// C3 (A491): a Release that deals damage over time to the party (Hypodermic Hustle) waits while you are in danger.
+		// C3 (A491, A1747): a Release that deals damage over time to the party (Hypodermic Hustle) waits while you or a member
+		// it reaches are in danger.
 		// A530: and one after which the familiar leaves waits while it covers you after Snarl, as Parting Blow does below.
 		// A624: in a board's final fight it goes before the pack falls when no other familiar could follow before then -
 		// held, it was lost, and after the final fight no horn is needed. A1261: as late as the longest Release of this
@@ -664,7 +666,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 		if (nature == OneWithNatureOrder.Tempered
 			&& (!ReleaseRetreatsFamiliar
 				|| (((ReplacementHornReady && ReliefCanFollow()) || releaseBeforeFall) && !IsCoveredByFamiliar))
-			&& !(HornBySituation && InDanger && ReleaseHurtsPartyFamiliar) && TemperedReleaseNow(out act))
+			&& !(HornBySituation && ReleaseHurtsPartyFamiliar && AnyoneInReleaseInDanger) && TemperedReleaseNow(out act))
 		{
 			if (releaseBeforeFall && !ReplacementHornReady)
 			{
@@ -720,7 +722,7 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 			return true;
 		}
 
-		if (SoulCrushPvE.CanUse(out act))
+		if (!SoulCrushKept && SoulCrushPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -971,18 +973,6 @@ public sealed partial class BST_Reborn : BeastmasterRotation
 	private bool TrickHealsOnHorn(HornOrder horn)
 	{
 		return FamiliarOf(PetOnHorn(horn)) is { TrickHeals: true } && TrickPvE.Info.EnoughLevelAndQuest();
-	}
-
-	// B2: you are in danger as the ability self-heal reads it (Second Wind: forecast to an instant heal under the line at
-	// which RSR heals you with abilities), or in the critical class. The judgement of this rotation, not of the base class.
-	private static bool InDanger
-	{
-		get
-		{
-			var player = Player;
-			return player != null && !player.IsDead
-				&& (player.GetForecastHealthRatio(true) < HealthSingleAbility || player.IsInCriticalClass());
-		}
 	}
 
 	private bool _healerHoldTraced;

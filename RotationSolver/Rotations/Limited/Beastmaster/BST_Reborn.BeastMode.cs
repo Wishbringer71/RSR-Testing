@@ -21,13 +21,25 @@ public sealed partial class BST_Reborn
 				return true;
 			}
 
-			var borrowDue = HasOneWithNature && ActiveBattlehorn != 0
-				&& EffectiveNature((HornOrder)ActiveBattlehorn) == OneWithNatureOrder.Borrow;
-			return (borrowDue || StatusHelper.PlayerStatusTime(true, StatusID.BeastKinship, StatusID.BeastKinship_4644)
-					<= DefensiveValues.DurationOf((uint)ActionID.BeastskinPvE))
+			return KinshipGoesWithin(DefensiveValues.DurationOf((uint)ActionID.BeastskinPvE), StatusID.BeastKinship, StatusID.BeastKinship_4644)
 				&& CanStrikeNow;
 		}
 	}
+
+	// Whether the kinship whose Beast Mode action waits is lost within `seconds`: it ends, or the next Borrow is due, which
+	// replaces it.
+	private bool KinshipGoesWithin(float seconds, params StatusID[] kinship)
+	{
+		return (HasOneWithNature && ActiveBattlehorn != 0
+				&& EffectiveNature((HornOrder)ActiveBattlehorn) == OneWithNatureOrder.Borrow)
+			|| StatusHelper.PlayerStatusTime(true, kinship) <= seconds;
+	}
+
+	// W4 (A1747): Soul Crush stays for the cast to interrupt while an enemy fights whose kind casts interruptibly - used as
+	// damage shortly before, the board's only interrupt is on its 30 s recast. Not once the kinship goes anyway, nor with
+	// interrupts switched off.
+	private bool SoulCrushKept => Service.Config.InterruptibleMoreCheck && CrucibleBoard.InterruptibleCasterFights
+		&& !KinshipGoesWithin(DataCenter.DefaultGCDTotal, StatusID.SoulKinship, StatusID.SoulKinship_4650);
 
 	// A1238: Scaleskin's barrier takes magic only and stands 15 s on a 90 s recast, so it goes once magic reaches you: a
 	// magic cast aimed at you or whose area reaches you, or an enemy attacking you whose kind has hit you with magic in this

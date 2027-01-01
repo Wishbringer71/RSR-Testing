@@ -1284,6 +1284,39 @@ internal static partial class CrucibleBoard
 	private static readonly HashSet<uint> _bmrInterruptBattles = [];
 	private static readonly HashSet<uint> _bmrInterruptBefore = [];
 
+	// K4 (A1747): the kinds of those casters.
+	private static readonly HashSet<uint> _bmrInterruptKinds = [];
+
+	/// <summary>
+	/// K4 (A1747): whether an enemy of the board's fight is in combat whose kind casts interruptibly - seen doing so on a
+	/// board, or named by BossModReborn.
+	/// </summary>
+	internal static bool InterruptibleCasterFights
+	{
+		get
+		{
+			if (_fight == 0)
+			{
+				return false;
+			}
+
+			RefreshBmrInterrupts();
+			lock (OtherConfiguration.InterruptibleKindsGate)
+			{
+				foreach (var hostile in DataCenter.AllHostileTargets)
+				{
+					if (hostile is { IsDead: false } && hostile.InCombat()
+						&& (OtherConfiguration.InterruptibleCasterKinds.ContainsKey(hostile.NameId) || _bmrInterruptKinds.Contains(hostile.NameId)))
+					{
+						return true;
+					}
+				}
+			}
+
+			return false;
+		}
+	}
+
 	// K4 (A1215): a module that prefers the Soulkin for Soul Crush names its caster in the reason ("Interrupt Demon Piece's
 	// Void Paralyze"), else its opponent is the caster ("Interrupt Confound"). The IPC carries names, no kind ids: the
 	// opponent is the English BNpcName in title case. A fight of the module's board holds a caster when one of its kinds
@@ -1300,6 +1333,7 @@ internal static partial class CrucibleBoard
 		_bmrInterruptBefore.Clear();
 		_bmrInterruptBefore.UnionWith(_bmrInterruptBattles);
 		_bmrInterruptBattles.Clear();
+		_bmrInterruptKinds.Clear();
 		_ = Fights;
 		var names = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.BNpcName>(ClientLanguage.English);
 		foreach (var opponent in opponents)
@@ -1336,6 +1370,7 @@ internal static partial class CrucibleBoard
 							&& (namesCaster ? NamesCaster(reason, name) : string.Equals(name, opponent.Opponent, StringComparison.OrdinalIgnoreCase)))
 						{
 							_ = _bmrInterruptBattles.Add(fight);
+							_ = _bmrInterruptKinds.Add(enemy.NameId);
 						}
 					}
 				}

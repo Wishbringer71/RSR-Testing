@@ -416,6 +416,7 @@
 {"k":"CrucibleBoard.HitRankOf(uint)","c":"1d5e5036d7c6","t":"9bd21bcc3500","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.HitSlot","c":"a6dbc97724fc","t":"49351978df8e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.HpPointsPerHp(uint)","c":"29d6577f378a","t":"68d87c6a8880","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CrucibleBoard.InterruptibleCasterFights","c":"a3c29df75fec","t":"68cd01ed461e","w":"session-1747","s":"2027-01-01T04:22Z","v":[]}
 {"k":"CrucibleBoard.IsDangerous(Lumina.Excel.Sheets.Status)","c":"a348a454798a","t":"ea48b15a6a36","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.IsFinalBattle(uint)","c":"3463d38273e2","t":"227d36e398d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CrucibleBoard.IsFinalFight","c":"41e43f73eb39","t":"b676fd93c4d6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
@@ -487,7 +488,7 @@
 {"k":"CrucibleBoard.RecoveryAmount(float)","c":"29a9b5ccd763","t":"79e70ec83011","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.ReflectNote()","c":"a1ce01072526","t":"9f75b38fd6e3","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CrucibleBoard.ReflectRate","c":"4fab521b757e","t":"f0480637b05a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CrucibleBoard.RefreshBmrInterrupts()","c":"1fa9a3806aad","t":"c0b7417cf855","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CrucibleBoard.RefreshBmrInterrupts()","c":"ea4fd3c49c09","t":"c0b7417cf855","w":"session-1747","s":"2027-01-01T04:22Z","v":[]}
 {"k":"CrucibleBoard.Resists(Enemy, Ailment)","c":"b3300c5cf78f","t":"56a46889ad30","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.Resists(uint, Ailment)","c":"1cc5be3c8cec","t":"8eadac1e6a27","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CrucibleBoard.Run","c":"dd9c14c1418c","t":"c73aceff40a9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-04-2026-12-31","2026-12-31T19:00Z"]]}

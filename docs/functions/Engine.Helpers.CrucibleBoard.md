@@ -92,6 +92,7 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | HitRankKey(uint, int) | A729: the key of a familiar's hit sum at its rank (CrucibleFamiliarHitsByRank). | 1× bestätigt |
 | HitRankOf(uint) | A729: the hit key and the familiar's rank a key of CrucibleFamiliarHitsByRank names. | 1× bestätigt |
 | HpPointsPerHp(uint) | A1011 (concept 21, "Gerade der LP-Punkte"): the points one more HP at the end brings on board - the slope of the line through the results kept for it (least squares); null before two results with different HP. | 1× bestätigt |
+| InterruptibleCasterFights | K4 (A1747): whether an enemy of the board's fight is in combat whose kind casts interruptibly - seen doing so on a board, or named by BossModReborn. | beschrieben |
 | IsDangerous(Lumina.Excel.Sheets.Status) | Detrimental, and it takes control from its bearer or its English effect text names death (Doom, Stone Curse). | 1× bestätigt |
 | IsFinalBattle(uint) | Whether XBMBattleDetail row battleRow is a board's final fight (A553). | **verlässlich** |
 | IsFinalFight | Whether the fight in progress is the board's final one, against its boss: subrow 0 of the board's row in XBMContentBattle (A553). The board's items are lost after the run. | 1× bestätigt |
@@ -162,7 +163,7 @@ The Crucible of the Unbroken as the game's sheets and the player's hits show it 
 | RecoveryAmount(float) | A1026: what a recovery gives with accumulation, rounded down as every TP gain. | 1× bestätigt |
 | ReflectNote() | Returns the trace text on how many magic hits Reflect turned away since RSR loaded; empty while none was seen under it. | beschrieben |
 | ReflectRate | A1223: the share of the magic hits on the player under Reflect that it turned away, as measured since RSR loaded; 0 before the first. Reflect protects by this share only - the logs show it turning none away. | 1× bestätigt |
-| RefreshBmrInterrupts() | K4 (A1215): a module that prefers the Soulkin for Soul Crush names its caster in the reason ("Interrupt Demon Piece's Void Paralyze"), else its opponent is the caster ("Interrupt Confound"). | 1× bestätigt |
+| RefreshBmrInterrupts() | K4 (A1215): a module that prefers the Soulkin for Soul Crush names its caster in the reason ("Interrupt Demon Piece's Void Paralyze"), else its opponent is the caster ("Interrupt Confound"). | beschrieben |
 | Resists(Enemy, Ailment) | K5 (A589): whether enemy resists ailment by its BNpcResist row. Null when the row cannot be read. | 1× bestätigt |
 | Resists(uint, Ailment) | K5 (A589): whether the enemy with nameId in the fight in progress resists ailment by the sheet. Null when the fight does not list it: then what the fight teaches (the learned stun immunity) decides alone. | 1× bestätigt |
 | Run | The run on a board (A662): counted up each time the player enters one. A new run on the same board is the same area, so what holds for one run - the gear worn, the feed eaten - is kept by run, not by area. | 1× bestätigt |

@@ -46216,6 +46216,17 @@ Anlass: Schritt 3, TODO-Zeile „Gegner, die Angriffe von Seite und Rücken zur�
 - *Antithese:* Ein Nahkämpfer hinter dem Schild steht still – er behält dafür seine LP, und die Einstellung schaltet es ab.
 - *Prüfgrad:* Wirktext, Code, Compile; im Spiel nicht beobachtet.
 
+### A1747 · Beastmaster: Schutz vor den TP, Seelenschmerz für den Unterbrecher, Baumschrat nur mit TP (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Beastmaster, Sicherheit“. Gelesen: Konzept 01 (B2, B3, B5, C1, C3, W4, „Rang unter den übrigen Aktionen“), `BST_Reborn*.cs`, `BeastmasterFamiliars.cs`, `NightmareWatch`, `CrucibleBoard` (K4), Wirktexte 44950, 44962, 44973, 45006, Blatt 44978 (20 y um den Begleiter; xivapi, 01.01.2027).
+- *Schutz vor den TP:* In der Gefahr gehen ein Entfesseln, das Angreifer aufhält, heilt oder schützt, danach Biesthaut und Saatsäher vor Axt, Abschluss und Dressur; am Pull ohne Gefahr nur das Aufhalten (`ProtectBeforeTP`). Vorher kam es nach Axt, Dressur und dem Warten auf das Herz.
+- *Seelenschmerz:* bleibt auf einem Brett liegen, solange ein Gegner kämpft, dessen Art unterbrechbar zaubert (gelernt oder von BossModReborn genannt), und geht in den Schaden, sobald die Kinship binnen eines GCD endet, das nächste Borgen sie ersetzt oder das Unterbrechen abgeschaltet ist (`SoulCrushKept`).
+- *Baumschrat:* schützt nur mit 100 Begleiter-TP oder Anfeuern, das sie bringt, und steht im Rang der gesenkten Treffsicherheit, bis auf jeder angreifenden Art ein Albtraum gelandet ist. Auf einem Brett zählt er vor dem Kampf nicht: Die Leiste ist dort leer.
+- *Hypodermic Hustle:* wartet auch, solange ein Mitglied in seinen 20 y in Gefahr ist.
+- *Rückstoß, Konzept berichtigt statt gebaut:* Die Regel „ein Entfesseln mit Rückstoß nur gegen einen einzelnen Gegner“ (Konzept 01, aus Schritt 1) nahm an, dass gewöhnliche Gegner ihn annehmen. Gemessen an allen Mitschnitten (47 Treffer, Wirkungsart 1F je Ziel): fünf nahmen ihn an, alles kleine Gegner, 42 nicht. Auch wo er wirkt, verliert ein Rudel aus zwei ohne ihn 1.500 Potenz gegen rund einen GCD. Er ändert jetzt weder Wert noch Zeitpunkt.
+- *Antithese:* Der Schutz vor den TP kostet im Kampf einen Webeplatz der Dressur; das Herz davor verfällt dann im schlechtesten Fall. Der Gewinn sind ein bis zwei GCDs weniger Schaden eines ganzen Rudels. Hält.
+- *Vorhersage:* „Release of … before the TP“ erscheint in einer Spur des Beastmasters, sobald er mit einem Büffel, Ziz oder einem schützenden Entfesseln in Gefahr gerät oder ein Rudel zieht (`beastmaster-release-before-tp`).
+- *Prüfgrad:* Wirktexte, Mitschnitte (Rückstoß), Code, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

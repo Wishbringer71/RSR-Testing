@@ -2394,7 +2394,11 @@ off.
   a GCD it costs; when you are in danger a healing or protecting familiar still comes at once. A horn is called in the
   seconds before an area hits your spot too, as a broken one costs no GCD; Parting Blow waits instead when you are
   likely to be walking at the moment the next familiar could be called.
-- **Soul Crush interrupts.** It goes to a caster whose cast can be interrupted first: 1,000 instead of 300, and 100 TP.
+- **Soul Crush interrupts.** It goes to a caster whose cast can be interrupted first: 1,000 instead of 300, and 100 TP. On
+  a Crucible board RSR keeps it while an enemy fights whose kind is known to cast such a spell, and spends it as damage
+  only once its kinship would go anyway.
+- **Beastmaster: protection before the TP.** In danger, a Release that stops your attackers, heals or protects, and then
+  Beastskin and Seedsower, go before axes and Trick. At the pull a Release that stops the pack does too.
 - **Beastmaster: your TP go where the combos hit hardest.** A combo's extra damage is a multiple of the skill that
   completes it, so the weaker of axe and Trick opens and the stronger completes. RSR works out from both gauges, the
   standing heart and the recasts whether an axe, a finisher, Trick, Rally or Rallying Cheer comes next. Modelled
@@ -2414,7 +2418,8 @@ off.
   reach, none a boss and, for the stun, none stunned since its last immunity; a single enemy counts when it is known
   to be open to it. Strut (earth) and Formic Pheromones (water, earth, ice) count as protection only on the Crucible
   boards, against enemies that strike with those elements, when no familiar that heals or protects is available. A
-  Release that deals damage over time to the party (Hypodermic Hustle) waits while you are in danger.
+  Release that deals damage over time to the party (Hypodermic Hustle) waits while you, or a member it reaches, are in
+  danger.
 - **A dungeon's danger is remembered (Beastmaster).** Where a danger came, RSR keeps the area and the highest
   level it came at (`DangerousAreas.json`, tab `Dangerous areas`). Entering it again at that level or lower,
   the battlehorns take one more familiar that heals or protects from the first pull, not only after the first
@@ -3047,8 +3052,9 @@ off.
   go before the next horn. Of two equally strong familiars, the one that heals stays out longest.
 - **The Treant's Acorn Bomb counts as protection.** Its Nightmare stops the target and every enemy around it for up to
   30 s and does not end when they are hit. In danger RSR calls the Treant and uses that Trick first against enemies it
-  can hold, on the boards by the resistance the game's sheet lists. RSR learns per kind of enemy where it does not
-  work.
+  can hold, on the boards by the resistance the game's sheet lists - when the familiar TP for it are there, and behind a
+  familiar with proven protection until a Nightmare has landed on that kind of enemy. RSR learns per kind of enemy where
+  it does not work.
 - **A familiar poisoned so badly that it would fall is sent off before that,** so it stays available for the rest of
   the board; the Beast Potion counts the poison where no other horn is ready. It does not count as fallen, which would
   make every later one leave earlier.

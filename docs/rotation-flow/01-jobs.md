@@ -4183,13 +4183,21 @@ situation" ordnet die bereiten Hörner nach Lage.
     Borrow und Scheidender Schlag.
   - Wert der Dressur = Treffer × Attacke-Wert; Treffer: 1 bei Einzelziel, sonst die Gegner im Kampf im Wirkradius um
     das Ziel, mindestens das Ziel. Eine ungezogene Gruppe daneben zählt nicht.
-  - *Rückstoß zählt nur am Ziel.* Die Dressur der Fliegenfalle (Sour Sough) wirft jeden Getroffenen 15 y zurück, ebenso die
-    Entfesseln Tail Chase, Silkscreen und Arboreal Storm (Wirktexte 44973, 44962, 44950, 45006; xivapi v2, 31.12.2026). Im
-    Rudel stehen die Gegner danach außerhalb deiner Nahkampfreichweite, der 6 y von Schildansturm, Abschluss und
-    Scouring Ash und außerhalb der Flächen der anderen; der Tank verliert sie aus seiner Reichweite. Gegen mehr als einen Gegner
-    zählt eine solche Aktion in B3 und B5 deshalb nur einen Treffer, und ein Entfesseln mit Rückstoß geht nur gegen einen
-    einzelnen Gegner; gegen ein Rudel verbraucht Borrow oder der Scheidende Schlag den Einsatz. *Preis:* bis zu 750 je weiterem
-    Gegner. *Tragende Annahme:* Gewöhnliche Gegner wehren den Rückstoß nicht ab; wehren sie ihn ab, kostet die Regel diesen Schaden.
+  - *Ein Rückstoß ändert weder Wert noch Zeitpunkt.* Die Dressur der Fliegenfalle (Sour Sough) und die Entfesseln Tail Chase,
+    Silkscreen und Arboreal Storm werfen laut Wirktext jeden Getroffenen 15 y zurück (Aktionen 44973, 44962, 44950, 45006;
+    xivapi v2, 31.12.2026). Sie zählen in B3 und B5 wie jede andere Fläche und gehen auch gegen ein Rudel.
+    - *Gemessen (47 Treffer in allen Mitschnitten bis 31.12.2026, Zähler je getroffenem Gegner):* Den Rückstoß bekamen fünf, alle an
+      kleinen Gegnern (Bomber, Snoll, Schössling, Vergiftende Substanz); alle fünf waren binnen 6 s tot. 42 blieben stehen,
+      darunter Strix, Gargoyle, Morbol und Ochu. Alle Treffer fielen im Crucible oder an der Puppe.
+    - *Optionen:* (0) gilt. (A) Ein solches Entfesseln nur gegen einen einzelnen Gegner, sonst Borrow oder der Abgang ohne es: Die
+      meisten Gegner bewegt es nicht, und die Regel nähme ihnen trotzdem 450 oder 750 je Gegner. Auch wo es wirkt, kommt weniger
+      heraus: Ein Rudel aus zwei verliert 1.500 Potenz des Begleiters, dir fehlt bis zur Rückkehr der Gegner rund ein GCD der Axtkombo
+      (im Mittel 420), und solange sie laufen, schlagen sie niemanden. (B) Nur Silkscreen halten, das die Getroffenen dort 30 s
+      fesselt: Es ist eine Linie, schiebt sie also in dieselbe Richtung; der Preis ist ein Weg von 15 y, kein zerstreutes Rudel.
+    - *Warum der Blaumagier anders rechnet* („Zauber mit Rückstoß“): Dort geht statt des Zaubers der nächste Füllzauber, und
+      sein Zauber bleibt bereit; hier verfällt der Einsatz aus One with Nature.
+    - *Tragende Annahme:* Außerhalb des Crucible, wo mehr Gegner den Rückstoß annehmen, kehren sie binnen ein bis zwei GCDs zurück
+      *[Schätzung: 15 y Weg]*; dauert es länger, kostet jeder weitere GCD dich einen Axtschlag.
   - *Tiefkühlung hebt die Dressur der Chimäre.* The Lion's Breath bringt 450, dazu 1.000 an jedem tiefgekühlten Gegner; die
     Tiefkühlung legt The Ram's Voice, das Entfesseln desselben Begleiters, 20 s auf alle um ihn (Wirktexte 45009, 45010).
     Solange Gegner sie tragen, zählt seine Dressur 1.450 je tiefgekühltem Gegner und geht mit 100 Begleiter-TP vor Axt und
@@ -4297,7 +4305,7 @@ situation" ordnet die bereiten Hörner nach Lage.
       ändert sich: entfällt, nichts ausgeliefert.
 - *Nutzen jenseits von Schaden, Heilung und Schutz* (A491). Die Wirktexte aller 50 Begleiter (xivapi v2, 02.11.2026)
   legen diesen Nutzen fast ganz ins Entfesseln. Die Dressur trägt nur Blind (Dodo, Riesenwurm), Gift, Rückstoß
-  (Fliegenfalle; B3, „Rückstoß zählt nur am Ziel“), Albtraum (Baumschrat) und eine kleine Chance auf Verhängnis (Geist). Was davon die Wahl ändert:
+  (Fliegenfalle; B3, „Ein Rückstoß ändert weder Wert noch Zeitpunkt“), Albtraum (Baumschrat) und eine kleine Chance auf Verhängnis (Geist). Was davon die Wahl ändert:
   - *C1 – Aufhalten zählt als Schutz gegen ein Rudel.* Ein Entfesseln, das die Gegner um das Ziel aufhält, zählt in B2
     und B3 wie eines, das schützt: Betäubung (War Cry, Büffel, 15 s um den Begleiter), Versteinerung (Petribreath, Ziz,
     21 s im Kegel), Tiefkühlung (The Ram's Voice, Chimäre, 20 s). Das Statusblatt trägt bei allen drei `LockActions`
@@ -4358,8 +4366,10 @@ situation" ordnet die bereiten Hörner nach Lage.
         dieser Sitzung abgewehrt), mindestens zwei Angreifer oder einer, bei dem er belegt trifft (Blatt oder in dieser
         Sitzung gelandet). Dazu muss die Dressur sofort fallen können: Die Leiste trägt 100 Begleiter-TP, oder Rallying Cheer bringt sie
         dorthin. Sonst vergehen nach dem Ruf bis zu 22 s ohne Schutz, und ein Begleiter, dessen Entfesseln mit dem Ruf
-        schützt, geht vor. Solange an seiner Gegnerart noch kein Albtraum gelandet ist, steht der Baumschrat zwischen
-        „schützt“ und „schützt nicht“ (Rang der gesenkten Treffsicherheit, C4): Belegt ist er bisher nur an der Puppe. In der
+        schützt, geht vor. Solange auf einer der angreifenden Gegnerarten noch kein Albtraum gelandet ist, steht der Baumschrat zwischen
+        „schützt“ und „schützt nicht“ (Rang der gesenkten Treffsicherheit, C4): Belegt ist er bisher nur an der Puppe. Vor dem
+        nächsten Kampf (B5) zählt er deshalb höchstens in diesem Rang und auf einem Brett gar nicht, weil dort jeder Kampf mit
+        leerer Leiste beginnt. In der
         Gefahr geht seine Dressur dann zuerst, wie eine heilende: vor Äxten und Abschluss, mit
         Anfeuern, wenn dessen TP fehlen, und der Scheidende Schlag wartet auf sie. Tragen alle Angreifer Albtraum, zählt
         er nicht mehr als schützend, und ein heilender Begleiter löst ihn ab, während sie stillstehen.
@@ -4741,7 +4751,9 @@ endet, bevor der GCD frei wird.
   in `AttackAbility` auf das Ziel. *Zurückgehalten* wird er, solange im laufenden Kampf ein Gegner lebt, dessen Art als
   unterbrechbarer Wirker bekannt ist (Konzept 21, K4: gelernt oder von BossModReborn genannt). *Im Kampf:* Der Administrator
   auf Brett 4 beginnt Confound; ging Seelenschmerz kurz davor als Schaden, ist die einzige Unterbrechung auf Abklingzeit, und
-  12 s Verwirrung folgen, die meist töten. *Preis:* höchstens 300 je 30 s, nur in diesen Kämpfen. In jedem anderen Kampf geht er
+  12 s Verwirrung folgen, die meist töten. *Preis:* höchstens 300 je 30 s, nur in diesen Kämpfen. *Zurück in den Schaden* geht er, sobald das Halten
+  nichts mehr bringt: Die Seelen-Kinship endet binnen eines GCD, das nächste Borgen ersetzt sie, oder du hast das Unterbrechen
+  abgeschaltet. In jedem anderen Kampf geht er
   sofort: Dort nennt keine Quelle eine Unterbrechung, und jede verpasste Abklingzeit kostet 300.
 - *W5 – Schildansturm auf ein Rudel vorn* (seine Beobachtung vom 04.11.2026: „schildansturm wird anscheinend nicht als
   aoe genutzt. selbst wenn man in der gegnergruppe steht"; seine Vorgabe vom selben Tag: „ansturm unter 3y nutzen, auf
@@ -4980,7 +4992,8 @@ Schritt ist Axt, Abschluss, Dressur, Rally, Rallying Cheer oder Warten.
   Scheidender Schlag. Ein Herz steht 7 s; die übrigen verlieren als Schaden durch einen Webeplatz Verzug nichts. *Ausnahme:*
   In der Gefahr und am Pull nach C1 geht ein Entfesseln oder Bestienkönnen, das schützt oder die Angreifer aufhält, vor allen
   TP-Aktionen. Kämen erst Axt, Dressur und das Warten auf das Herz, fiele die Betäubung ein bis zwei GCDs später, und das Rudel
-  schlüge so lange zu.
+  schlüge so lange zu. Zuerst geht, was die Angreifer aufhält oder dich heilt, dann Biesthaut und Saatsäher. Am Pull ohne
+  Gefahr zieht nur das Aufhalten vor; −20 % Verwundbarkeit verliert durch einen GCD Verzug kaum etwas.
 
 *Keine Option:* Das Gesetz ist gemessen, und die Rechnung enthält beide früheren Entscheidungen – wann die Auffüller
 warten und wann ein Abschluss lohnt – als Ergebnis. Ein Schalter könnte nur die schlechtere Seite wählen.

@@ -32,12 +32,12 @@
   "functions": {
    "BST_Reborn.AssignBetweenFights()": "645b0a776813",
    "BST_Reborn.BestPlan(List<HornOption>[], BeastmasterPet[], int, HornOption)": "b854818ed10d",
-   "BST_Reborn.Option(BeastmasterPet, HornOrder, bool, int, CrucibleBoard.Enemy[]?, uint)": "72614cb55c10",
+   "BST_Reborn.Option(BeastmasterPet, HornOrder, bool, int, CrucibleBoard.Enemy[]?, uint)": "b9bfa3c692a3",
    "BST_Reborn.Score(HornOption, HornOption, HornOption, BeastmasterPet[], int)": "7da90d290f97",
    "BST_Reborn.HornPlanScore.CompareTo(HornPlanScore)": "a84ab23ff745"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code for a dungeon: required, fitting, damage, after a danger, kept, safe, healing Trick. Not in the model: what decides on a Crucible board (weakness, resistance, interrupt, lasting, rank), a partial ward for a required place, and a Trick that puts the pack to sleep."
+  "compared": "2027-01-01",
+  "found": "As in the code for a dungeon: required, fitting, damage, after a danger, kept, safe, healing Trick. Not in the model: what decides on a Crucible board (weakness, resistance, interrupt, lasting, rank), and a partial ward for a required place - a stopping Trick counts as one since 2027-01-01."
  },
  "bst_capture_model": {
   "functions": {
@@ -59,10 +59,10 @@
  "bst_control_model": {
   "functions": {
    "BeastmasterRotation.Protects(string, string)": "099c4d299da6",
-   "BeastmasterRotation.StopsPack(FamiliarProfile, IBattleChara?, bool, bool, bool)": "8ede58155e76"
+   "BeastmasterRotation.StopsPack(FamiliarProfile, IBattleChara?, bool, bool, bool, bool)": "080b2fc397c2"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code for C1 and C2. Not in the model: the stop by a Trick (sleep), the boards' resistances, and one attacker whose kind is known to be stopped."
+  "compared": "2027-01-01",
+  "found": "As in the code for C1 and C2. Not in the model: the stop by a Trick (Nightmare) and whether it has landed on the kind, the boards' resistances, and one attacker whose kind is known to be stopped."
  },
  "bst_horn_model": {
   "functions": {

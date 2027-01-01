@@ -47,9 +47,6 @@ Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz
 - *Blaumagier, Schaden:* Pfeife und Kribbeln vor jeder Schwinge; Gesang und Ätherfunken nur bis zur Monddämmerung gerechnet, im Fenster nur der stärkste; Eisiger Nebel vor einem Treffer auf
   ihn; Rubin-Dynamo ab zwei Gegnern vor Zermalmendem Geist; Kette aus Widder und Ultravibration vor Todesstufe 5; Verhängnis vor Rakete in langen Kämpfen; Ewige Flammen und Zauberatem
   nicht unter Totalabwehr neben einem anderen Blaumagier. Konzept 01.
-- *Beastmaster, Sicherheit:* Seelenschmerz bereithalten, solange ein bekannter unterbrechbarer Wirker lebt; schützendes oder aufhaltendes Entfesseln in Gefahr und am Pull vor allen
-  TP-Aktionen; Baumschrat nur mit 100 Begleiter-TP als Schutz und hinter belegtem Schutz; Hypodermic Hustle nicht, solange ein Mitglied im Umkreis in Gefahr ist; Rückstoß nur gegen
-  einen einzelnen Gegner. Konzept 01.
 - *Beastmaster, Schaden:* Steht beim Ruf eine Dressur bereit, zuerst der Begleiter mit der stärksten; Schildansturm hinter den TP-Aktionen; Dressur der Chimäre vor den Äxten, solange
   Gegner tiefgekühlt sind. Konzept 01.
 - *Beastmaster:* mit lebendem Heiler ein sicherer Begleiter vor einem Boss statt zwei; zweites Anfreunden auch nach dem Einbruch seit der Markierung; Scheidender Schlag im Endkampf wie
