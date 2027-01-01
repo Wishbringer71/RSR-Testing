@@ -45850,6 +45850,25 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *`tank_pull_defense_model.py`, `tankbuster_model.py`:* zwei Läufe mit verschiedenem Hash-Startwert sind gleich; damit ist jedes Modell reproduzierbar.
 - *Prüfgrad:* Wirktexte, Blätter, Client, Mitschnitte und Spuren, Modelle, Dokumentprüfungen; kein Plugin-Code geändert, kein zweiter Prüfer über die Korrekturen.
 
+### A1714 · Konzept 21 in sich geprüft: Kader neu gerechnet, Lager, Schatz und Wertung berichtigt; Widerruf C311 (31.12.2026)
+
+- *Umfang:* Konzept 21 ganz (Stand A1713), Teile K1 bis K7 über einen lesenden Hilfsagenten, K8 bis K17 selbst gelesen. Die hohen Befunde sind am Code (`RunChance`, `RiskSize`, `MeasuredSize`,
+  `OfferScale`) und an den aufgezeichneten Läufen nachgerechnet.
+- *Defekt, Kern des Kaders:* Jede Schwäche des Bretts gehörte zum Kern. Mit allen 50 Begleitern hat er dann sieben Plätze oder mehr; die Stufen In Unterzahl II und III wurden nie geprüft, Z29 blieb ohne
+  Wirkung. Neue Regel: Kern sind die Rollen (zwei oder drei Begleiter); eine nicht getroffene Schwäche verlängert die Kämpfe gegen ihre Gegner um 3 bis 5 % und geht so in die gemessenen Verluste ein.
+  Nachgerechnet am Ring aus dem Upload vom 22.12.2026: Brett 3 fünf Begleiter (2 von 3 Läufen), Erstes Meisterbrett drei (3 von 5).
+- *Defekt, verlorene Läufe:* Ein mit kleinem Kader verlorener Lauf sperrte die Wiedergaben nur ab seiner Größe; jetzt für jede, und er zählt gegen jede kleinere. Safe win und Level nach dem Höchstrang nehmen
+  keine Größe, die im Ring einen verlorenen Lauf mit mindestens dieser Größe hat.
+- *Zurückgenommen:* das Team aus einer Gattung (A699). Kein Brett lässt es zu, weil jedes Rollen aus mindestens zwei Gattungen verlangt; es brächte 750 Punkte und kostete Unterbrecher oder Reinigung.
+- *Defekt, Mehrheilung:* Die Skala im Schatz zählt die Mehrheilung eines Stücks auf den ganzen Vorrat, auch über das hinaus, was noch zu heilen ist; begrenzt auf den Bedarf. Das Rechenbeispiel vom 07.11. zählte
+  das Pulver voll, obwohl der Vorrat reichte.
+- *Weitere Berichtigungen:* Zähnefletschen in einer Fläche, in der der Spieler mit steht, kostet den Begleiter doppelten Schaden (consolegameswiki); Brett 3 nennt keine Welle; Erfahrung einen Rang über dem Cap ist
+  die Hälfte (A799 nannte den vollen Teil, die Abrechnung liegt nicht mehr vor); „Level ab Werk“ mit Grund und Preis; Legendary auf Brett 3 mit dem zweiten Grad in zwei von drei Läufen; der Verlust im
+  Endfenster; Reihenfolge der Ruhenden; Auffüllen unter einem Bonus; Ausrüstung im Schatzfenster; deutsche Gattungsnamen.
+- *Vorhersage A1220 ausgewertet:* Spitze Zunge (44996) fiel in den Mitschnitten vom 05. bis 20.12.2026 achtmal, je einmal am 05., 06. und 07.12. und fünfmal am 20.12. In drei Fällen war zu sehen, wen der Gegner danach angriff:
+  den Spieler, wie vorhergesagt. Einmal (20.12., 12:54) griff er danach die Kröte an; ob er den Spieler vorher hielt, ist nicht eindeutig. Offen für die übrigen vier.
+- *Prüfgrad:* Code gelesen, Blätter, aufgezeichnete Läufe, Dokumentprüfungen; kein Plugin-Code geändert. Die Codepunkte stehen im TODO („Im Konzept entschieden, im Code zu bauen“). Kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
@@ -46315,3 +46334,4 @@ geben den Stand vom 14.10.2026 wieder.
 | C308 | Steht die Uhr des Addersgall bei drei Stapeln, ist es richtig, dass nichts ausgegeben wird (A203) | Widerrufen in A1650: Die Uhr steht, und jede Sekunde an der Kappe verschiebt alle weiteren Stapel |
 | C309 | Quelling Wave entfernt Needles Out 5145, weil es ein positiver Zustand ist (A588, Konzept 03) | Widerrufen in A1679: Die Spalte des Statusblatts, die bannbare Vorteile nennt, steht dort auf nein, und BossModReborns Modul zum selben Kampf führt nur Blaze Spikes als zu bannen |
 | C310 | Gegen Göttliche Zerstörung setzt RSR bei Verbindung mit Agrias den Himmlischen Schild (A1486) | Widerrufen in A1690: Die Verbindungslinie wurde nie erkannt, der Schild ging gegen dieses Wirken nie |
+| C311 | In den Mitschnitten kommt Sticky Tongue nicht vor (A1220) | Widerrufen in A1714: Gesucht war nur der 09. bis 16.12.2026; vom 05. bis 20.12. fiel Spitze Zunge (AFC4) achtmal |

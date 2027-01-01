@@ -90,6 +90,10 @@ Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz
   Gegner tiefgekühlt sind. Konzept 01.
 - *Beastmaster:* mit lebendem Heiler ein sicherer Begleiter vor einem Boss statt zwei; zweites Anfreunden auch nach dem Einbruch seit der Markierung; Scheidender Schlag im Endkampf wie
   Schlussstich. Konzept 01.
+- *Crucible, Kader:* Kern nur aus den Rollen, fehlende Schwächen als Verlängerung in die Verluste gerechnet, je Größe das Team mit den meisten LP (`ChooseTeam`, `RiskSize`, `ScoreTeam`); ein mit kleinem
+  Kader verlorener Lauf sperrt jede Wiedergabe (`RunChance`), Safe win und Level nach dem Höchstrang keine Größe bis zu einem verlorenen Lauf (`MeasuredSize`); das Team einer Gattung zurückbauen; unbekannter
+  Rang über dem Sync ist kein Nachzügler. Konzept 21.
+- *Crucible, Schatz und Laden:* Mehrheilung eines Stücks höchstens bis zum Bedarf (`OfferScale`). Konzept 21.
 - *Spurzeile „pull: RSR opened“:* nennt den Modus (Henched) und einen Namensvorrang über IPC. Konzept 03.
 - *Heilmodell:* die Lagen auf die gemessene Häufigkeit unangekündigter Treffer stellen (`heal_policy_model.py`). Konzept 18.
 

@@ -46,12 +46,14 @@ BossModReborn 577675d (31.10.2026), Module aller fünf Bretter; consolegameswiki
 - Vermeidbare Flächen legen dem Getroffenen meist Verwundbarkeit oder Schadensminderung auf. Hält dein Begleiter die
   Feindseligkeit und trifft dich eine, nehmen ihr Schaden und ihre Schwächung ihn statt deiner; steht er selbst in
   einer, nimmt er nichts, gleich wer die Feindseligkeit hält. Unvermeidbare Flächen (Streu- und Sammelmarker, Flächen
-  als Autoangriff, Tankbuster mit Fläche) treffen euch beide (consolegameswiki, Seite Crucible of the Unbroken,
-  Abschnitt zu vermeidbaren und unvermeidbaren Flächen, wörtlich gelesen 17.12.2026). Dass das Spiel die Schwächung so
-  umlenkt, zeigen seine Mitschnitte nicht (K9, „Mechanik“, Punkt 4): unbelegt.
+  als Autoangriff, Tankbuster mit Fläche) treffen euch beide; hält er durch Zähnefletschen die Feindseligkeit und stehst
+  du mit in der Fläche, nimmt er den doppelten Schaden (consolegameswiki, Seite Crucible of the Unbroken,
+  Abschnitt zu vermeidbaren und unvermeidbaren Flächen, wörtlich gelesen 17.12. und 31.12.2026; Gemeinschaftsquelle).
+  Dass das Spiel die Schwächung so umlenkt und den Schaden verdoppelt, zeigen seine Mitschnitte nicht (K9, „Mechanik“,
+  Punkt 4): unbelegt.
 - Jeder Gegner trägt eine Schwäche aus neun Arten (Hieb, Stich, Schlag, Feuer, Eis, Wasser, Wind, Erde, Blitz) oder
   keine, dazu Anfälligkeiten für Zustände (`BNpcResist`). Wie viel mehr Schaden eine Schwäche bringt, nennt keine
-  Quelle (unbelegt).
+  Quelle; gemessen sind rund +27 % (*K1, Zuschlag gemessen*).
 - Punkte (Wiki, Spieldaten): Zuschläge für keine Gegenstände, keine Rast, keine Schwächung, kleine Teams, gefallene
   oder keine gefallenen Begleiter, volle LP am Ende. Sie stehen teils gegen deine Sicherheit. RSR wiegt jeden Bonus, den
   eine Handlung verwirkt, gegen ihren Sicherheitsgewinn (K15): Schutz, wo der Schaden wahrscheinlich ist, kein Schutz,
@@ -59,11 +61,12 @@ BossModReborn 577675d (31.10.2026), Module aller fünf Bretter; consolegameswiki
   - *Sein Hinweis (11.11.2026):* „jedes brett hat nach dem endboss eine bewertung aufgrund von punkten, die man durch das
     verhalten dort sammelt. die ausbeute ist nicht optimal." Dazu: „bei den brettern gibt es punktebonis wenn man
     gewisse dinge macht oder sein lässt. nicht campt, nicht isst, weniger begleiter mitnimmt etc. recherchiere dazu".
-    Gebaut in K15 (A689 bis A691, A695, A697) und K7 (Teamgröße A698,
-    Gattung A699); die Punkte je Rest-LP sind gemessen (K15, „Am Ende des Endkampfs“).
+    Gebaut in K15 (A689 bis A691, A695, A697) und K7 (Teamgröße A698); die Punkte je Rest-LP sind gemessen (K15, „Am Ende des Endkampfs“).
   - *Was die Wertung bringt* (consolegameswiki, eorzeantavern, abgerufen 11.11.2026): Reste (faded und bright Remnants
     of Resilience) und Begleiter-EP anteilig zur Punktzahl, dazu Beastmaster-EP; neun Ränge von Apprentice bis
-    Legendary, Legendary ab 17.875 Punkten auf den drei Unbroken-Brettern, ab 18.766 auf den Meisterbrettern. Die
+    Legendary. Die Schwelle für Legendary ist je Brett verschieden; sicher reichen 17.875 Punkte auf den drei
+    Unbroken-Brettern und 18.766 auf den Meisterbrettern, gesehen wurde Legendary auf Brett 1 ab 17.500, auf Brett 2 ab
+    17.512, auf Brett 3 ab 17.875 (consolegameswiki und die dort verlinkte Tabelle, wörtlich gelesen 31.12.2026). Die
     Saisonwertung (seit 7.57) zählt nur Läufe im dritten Grad mit „Participate in rankings". Wie viele Reste je Punkt,
     nennt keine Quelle (unbelegt).
   - *Grundpunkte* (consolegameswiki): je Gegnerfeld 250, je Elitefeld 800 (seit 7.57, vorher 625), Endgegner 1.000,
@@ -159,12 +162,12 @@ Zeilen bekommen die nächste freie.
 | Z8 | „du hast zu schauen, wie und ob safe win regeln in den anderen aufgehen können" (14.11.) | keine Regel nur für ein Ziel, wo eine gemeinsame trägt | K7, *Was aufging (Z8)* | A806 | – |
 | Z9 | vorher: „reihum", „nie soweit reduzieren, dass große gefahr besteht … oder dass diese durch essen gebufft werden müssen" (14.11.) | unter gleichem Rang zuerst, wer im letzten Lauf fehlte; keine Größe, die gefährdet ist | K7, *Leveln*; `ChooseTeam`, `LastRunTeam` | A796 | Spur der angeforderten Kader |
 | Z16 | „ziel ist es optimal den gesamten kader zu leveln" und „möglichst gleichmäßig auf die nächsten bretter vorzubereiten"; „alle unter obergrenze des aktuellen brettes. lieber 12 begleiter halbe erfahrung als 6 begleiter volle erfahrung" (19.11.) | unter Level jeder Begleiter unter der Levelgrenze, die niedrigsten zuerst, ohne Verkleinern; ohne solche hier das nächste Brett mit Nachzüglern genannt | K7, *Zusammengeführt*; `LevelTeam`, `LevelsElsewhere` | A899 | Spur „crucible team: …“ mit dem Grund „Level is not offered: no familiar of known rank stands below …“ |
-| Z26 | „ziel ist es, legendär und besser zu erreichen. score soll darauf hinarbeiten“ (Vorgabe, 13.12.) | unter Score der Kader mit den meisten Punkten, den die gemessenen Verluste tragen: verkleinert nur auf eine Größe, die Punkte bringt, und dort die größte – Rollen, dann je Schwäche der stärkste, der sie trifft, dann die Stärksten nach LP auf dem Kampfrang (A807); in voller Größe nach Kampfrang und Schwäche, gegen gemessene Gefahr der Tausch nach LP | K7, *Geltender Stand, Score*; `ScoreTeam`, `ChooseTeam` | A1059 | Spur „crucible team: size - …“ mit dem Grund „Score: …“ |
+| Z26 | „ziel ist es, legendär und besser zu erreichen. score soll darauf hinarbeiten“ (Vorgabe, 13.12.) | unter Score der Kader mit den meisten Punkten, den die gemessenen Verluste tragen: verkleinert nur auf eine Größe, die Punkte bringt, und dort die größte – die Rollen, dann die Stärksten nach LP auf dem Kampfrang (A807), jede nicht getroffene Schwäche mit ihrer Verlängerung gerechnet; in voller Größe nach Kampfrang und Schwäche, gegen gemessene Gefahr der Tausch nach LP | K7, *Geltender Stand, Score*; `ScoreTeam`, `ChooseTeam` | A1059 | Spur „crucible team: size - …“ mit dem Grund „Score: …“ |
 | Z27 | „safewin soll im gegenzug zu leveling nur dann zu levelnde begleiter hinzufügen, wenn es dennoch safe ist“ (Präzisierung von Z5, 13.12.) | Safe win nimmt einen Begleiter, der levelt, nur, solange der Kader nicht gefährdet ist; gemessen gefährdet oder ungemessen tritt an seine Stelle ein stärkerer | K7, *Nachzügler (Z27)*; `RecommendCrucibleTeam` (Safe win), `Strengthen` | A1059 | Spur „crucible team: size - …“ mit dem Grund „Safe win: …“ |
-| Z28 | „Safewin soll einen sicheren Sieg gewährleisten bei dabei bestmöglichen Score“ (Präzisierung von Z5 und Z27, 13.12.) | Safe win in dieser Ordnung: gemessen sicher (ungemessen zählt als gefährdet), dann die meisten Punkte, dann Nachzügler. Den Kader für die Punkte wählt Safe win wie Score (Größe nach Punkten, Team einer Gattung), aber nur, wo er gemessen nicht gefährdet ist; Begleiter unter der Levelgrenze nehmen danach nur Plätze außerhalb des Kerns und der kleinsten tragenden Zahl ein, je einer nur, solange der Kader gemessen nicht gefährdet bleibt | K7, *Geltender Stand, Safe win*; `RecommendCrucibleTeam` (Safe win), `ScoreTeam`, `AddLaggers` | A1060 | Spur „crucible team: size - …“ mit dem Grund „Safe win: …“ |
+| Z28 | „Safewin soll einen sicheren Sieg gewährleisten bei dabei bestmöglichen Score“ (Präzisierung von Z5 und Z27, 13.12.) | Safe win in dieser Ordnung: gemessen sicher (ungemessen zählt als gefährdet), dann die meisten Punkte, dann Nachzügler. Den Kader für die Punkte wählt Safe win wie Score (Größe nach Punkten), aber nur, wo er gemessen nicht gefährdet ist; Begleiter unter der Levelgrenze nehmen danach nur Plätze außerhalb des Kerns und der kleinsten tragenden Zahl ein, je einer nur, solange der Kader gemessen nicht gefährdet bleibt | K7, *Geltender Stand, Safe win*; `RecommendCrucibleTeam` (Safe win), `ScoreTeam`, `AddLaggers` | A1060 | Spur „crucible team: size - …“ mit dem Grund „Safe win: …“ |
 | Z29 | „Score soll durchaus ein gewisses Risiko haben, aber eine Gewinnchance über 50%, Ziel: dabei höchstmöglichen Score, Ziel legendary“ (Präzisierung von Z26, 13.12.) | Score wählt unter den Größen, die mehr als die Hälfte der gezählten Läufe des Bretts gewonnen hätten (gemessen mit Ausgang, sonst Wiedergabe ohne Sturz und ohne Rast; nach einem verlorenen Lauf in dieser Größe nur gemessene), die mit den meisten Punkten bei gewonnenem Lauf; ohne zwei gezählte Läufe die Hüllkurve mit Reserve | K7, *Score mit Risiko (Z29)*; `RiskSize`, `RunChance`, `CrucibleBoard.FamiliarRunsOf` | A1062 | Spur „crucible team: size - …“ mit dem Grund „Score: … would have won … of … runs counted on this board“, „crucible board N: run recorded - …“ |
 | Z31 | „wenn im brett alle begleiter über der maximalstufe des brettes sind, dann leveln nicht mehr anbieten" (Vorgabe, 15.11.) | Level steht nur zur Wahl, solange ein Begleiter mit bekanntem Rang unter der Levelgrenze steht; sonst spielt RSR Safe win und nennt das nächste Brett mit Nachzüglern | K7, *Angebotene Ziele (A821)*, „Level“ | A821 | Spur „crucible team: …“ mit dem Grund „Level is not offered: no familiar of known rank stands below …“ |
-| Z32 | „umgekehrt, wenn im brett kein begleiter auf maximalstufe ist, dann bonus nur anzeigen, wenn absolut sicher, dass dieser auch sicher erreicht werden kann" (Vorgabe, 15.11.) | ohne Begleiter am Cap wählt Score nur unter gemessen ungefährdeten Größen und Teams und steht nur zur Wahl, wenn sein Kader gemessen ungefährdet ist; sonst spielt RSR Safe win | K7, *Angebotene Ziele (A821)*, „Score“; `TeamEndangered` | A821 | Fenster: das gespielte Ziel und warum seine Wahl fehlt; Spur „crucible team: goal …" |
+| Z32 | „umgekehrt, wenn im brett kein begleiter auf maximalstufe ist, dann bonus nur anzeigen, wenn absolut sicher, dass dieser auch sicher erreicht werden kann" (Vorgabe, 15.11.) | ohne Begleiter am Cap wählt Score nur unter gemessen ungefährdeten Größen und steht nur zur Wahl, wenn sein Kader gemessen ungefährdet ist; sonst spielt RSR Safe win | K7, *Angebotene Ziele (A821)*, „Score“; `TeamEndangered` | A821 | Fenster: das gespielte Ziel und warum seine Wahl fehlt; Spur „crucible team: goal …" |
 | Z33 | „level auch noch, wenn begleiter unterhalb des mindestlevels des darauffolgenden brettes, ausser es gibt keine bretter mehr" (Nachtrag, 15.11.) | die Levelgrenze ist der Cap des Bretts, oder der Mindestrang des nächsten Bretts, wenn der höher liegt | K7, *Angebotene Ziele (A821)*, „Level“; `LevelLimit` | A822 | Spur „crucible team: goal … - requested … levels“ |
 | Z34 | „wenn am anfang des brettes die auswahl der begleiter mit den vorgeschlagenen übereinstimmt, dann nicht apply anzeigen, sondern start/spielen und bei pressen des buttons dann das brett starten." (Vorgabe, 15.11.) | stimmt der Kader und steht die Brettwahl offen, heißt der Knopf „Start“ und löst nur den Knopf aus, an dem das Spiel das gemessene Ereignis hinterlegt hat; „Beginnen“ einmal und nur nach dem eigenen Start; nach einem Fehlschlag kein „Start“ mehr in dieser Sitzung | K7, *Kader stimmt: Start statt Apply (A821)* | A821, A897 | Spur „crucible start: …" |
 | Z35 | seine Frage, ob RSR „auf wunsch begleiter auswählen" kann; das Spielerlebnis vor der Schwierigkeit der Umsetzung (Vorgabe, 05.11.) | RSR empfiehlt den Kader im Teamfenster und setzt ihn nur auf Knopfdruck; nie ungefragt | K7, *Ergebnis*; „K7: Kader auf Wunsch“ | A533 | Spur „crucible team: goal … - requested …“ |
@@ -274,7 +277,8 @@ außerhalb der Skala“, *Tragende Annahme* (die Treffer des schwersten Kampfs m
 - *K10: Ein Begleiter, den die Rast ganz füllt, teilt den Anteil der übrigen* (unbelegt). RSR rechnet deinen Anteil
   geteilt und das Angebot ungeteilt; beides gibt dir eher zu wenig Rast als zu viel. Messweg: die LP nach einer Rast mit
   einem Lassi-Begleiter gegen den gelesenen Anteil.
-- *K10: Der höchste gemessene Verlust eines Kampfs unterschätzt den nächsten Lauf nicht* (die Last je Kampf steigt nur).
+- *K10: Der höchste gemessene Verlust eines Kampfs unterschätzt den nächsten Lauf nicht* (gelesen je Rangstufe des
+  Kaders; der Rückfall über alle Läufe steigt nur).
   Ist ein Lauf schwerer als jeder gemessene, rechnen Rast, Weg und Bonuswahl zu günstig; die Gefahr im Kampf deckt K8,
   Regel 1, die unter der Trankschwelle sofort heilt. Messweg: „crucible fight …: net loss …“ über dem gelernten Wert.
 - *K10: Der Laden vor dem Endkampf führt keine Heilung.* Gezählt führten 74 % der Läden vor dem Endkampf Heilung; die
@@ -945,15 +949,16 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   Modulen, über `Crucible.PreferredKinships`; Upstream 7.5.8.11, 98ca4da98, zeigt die Liste nur an): Seelen-Begleiter
   unterbrechen (Soul Crush: Fanaticism, Ossify, Rallying Cheer, Void Paralyze, Confound …), Wellen-Begleiter nehmen
   Buffs (Quelling Wave: Damage Up nach Fanaticism oder Clear Mind, Blaze und Ice Spikes, Popoto Skin),
-  Aschen-Begleiter reinigen (Scouring Ash: Gift, Lähmung, Blindheit, Erfrierung, Windburn), Unholde ignorieren
-  Rückstoß (Vileskin: Typhoon, Shockwave, Tsunami, Landslip …). Die Rotation setzt jede dieser Fähigkeiten genau dafür
+  Aschen-Begleiter reinigen (Scouring Ash: Gift, Lähmung, Blindheit, Erfrierung, Windburn), Gezieferlinge ignorieren
+  Rückstoß (Vileskin: Typhoon, Shockwave, Tsunami, Landslip …). Deutsch heißen die Gattungen Biestling,
+  Gezieferling, Wölkling, Saatling, Wogling (Welle), Schuppling, Ätherling (Seele) und Todling (Asche) (Addon 17741
+  bis 17748, `language=de`). Die Rotation setzt
   ein (`InterruptAbility`, `DispelAbility`, `AntiKnockbackAbility`, Quelling Wave gegen jeden bannbaren Vorteil). *Regel:*
   Eine Gattung, die BossModReborn für einen Gegner des Bretts nennt (Brett über `XBMContent` →
   `ContentFinderCondition`, wie BossModReborns Gruppe), ist eine Rolle wie der Unterbrecher: nach den Heilern ein
-  Begleiter je verlangter Gattung außer den Unholden (*Rückstöße*), in der Reihenfolge, wie viele Gegner des Bretts sie nennen; der Seelen-Begleiter
-  kommt auch ohne BossModReborn, sobald RSR ein unterbrechbares Wirken gesehen hat. Jede Rolle zählt zum Kern, eine
-  Rolle wird nur mit derselben Gattung getauscht, und ein Team einer Gattung entfällt, wo das gemischte eine Rolle
-  anderer Gattung hält – wie beim Unterbrecher (K4). Die Begründung im Teamfenster nennt beim Träger der Rolle die
+  Begleiter je verlangter Gattung außer den Gezieferlingen (*Rückstöße*), in der Reihenfolge, wie viele Gegner des Bretts sie nennen; der Seelen-Begleiter
+  kommt auch ohne BossModReborn, sobald RSR ein unterbrechbares Wirken gesehen hat. Die Rollen bilden den Kern
+  (*Teamgröße nach Punkten*), und eine Rolle wird nur mit derselben Gattung getauscht. Die Begründung im Teamfenster nennt
   erste Mechanik aus BossModReborn und wie viele Gegner die Gattung verlangen. *Vertrag:* Die Gattung kommt über die IPC
   als Zahl (`BMRPreferredKinship.Kinship`, BossModReborns `BST.Kinship`) und wird in `BeastmasterKinType` gecastet –
   hier und für die Unterbrecher je Kampf (K4, *Zweite Quelle*). Am 19.12.2026 stimmen die Ordinale (None 0 bis Ash 8,
@@ -966,21 +971,22 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   Selbsttestfälle im vorhandenen Skript; Nutzen: Der Bruch wird in der Prüfung sichtbar statt im Kampf. *Im Kampf:* Brett 1 nennt Seele, Welle
   und Asche (Pas de Seul, Bone Bishop, Banemite, Piscodemon); ohne die Rollen käme der Seelen-Begleiter erst nach
   einer Sichtung und Welle oder Asche nur, wenn sie eine Schwäche träfen. Mit ihnen reinigt im ersten Lauf ein
-  Aschen-Begleiter das Gift von Venom Web, und ein Wellen-Begleiter nimmt Damage Up, wenn Fanaticism durchgeht. Die
-  übrigen vier Bretter nennen alle vier Gattungen. *Preis:* bis zu drei Plätze im Kern; unter „Score“ ist das kleinste
-  sichere Team damit größer (weniger In-Unterzahl-Bonus), und ein Team einer Gattung kommt auf Brettern mit mehreren
-  verlangten Gattungen nicht mehr in Frage (750 Punkte); unter „Level“ behält jede Rolle ihren Begleiter auch über der
+  Aschen-Begleiter das Gift von Venom Web, und ein Wellen-Begleiter nimmt Damage Up, wenn Fanaticism durchgeht. Brett 2
+  und die Meisterbretter nennen alle vier Gattungen, Brett 3 Seele, Asche und Geziefer, keine Welle (BossModReborn
+  c23f880, 31.12.2026). *Preis:* höchstens drei Plätze für Gattungen, auf Brett 3 zwei; ein Begleiter, der heilt oder
+  schützt, füllt seinen Gattungsplatz mit, sodass der Kern bei zwei oder drei bleibt (*Teamgröße nach Punkten*). Unter
+  „Level“ behält jede Rolle ihren Begleiter auch über der
   Obergrenze des Bretts, bis zu drei Plätze weniger für Nachzügler, die leveln. Sicherheit vor Punkten, nach seiner
   Regel gewichtet mit der Wahrscheinlichkeit: Die genannten Mechaniken stehen im Ablauf des Gegners, sie kommen in
-  jedem Kampf; dass sie schaden, ist für die Unterbrechungen, die Buffs und das Gift belegt. *Rückstöße (A1245):* Die Unholde
-  zählen nicht als Rolle, auch wo BossModReborn sie nennt. In 24 ACT-Mitschnitten von den Brettern (225 Kämpfe) trafen
+  jedem Kampf; dass sie schaden, ist für die Unterbrechungen, die Buffs und das Gift belegt. *Rückstöße (A1245):* Die
+  Gezieferlinge zählen nicht als Rolle, auch wo BossModReborn sie nennt. In 24 ACT-Mitschnitten von den Brettern (225 Kämpfe) trafen
   dich 113 Rückstöße von 13 Gegnern; in den 5 s danach verlorst du je Gegner im Mittel höchstens 2 % deiner LP, und kein
   Rückstoß endete in deinem Tod. Gezieferpanzer, der ihn aufhebt, fiel in keinem der Kämpfe: Er braucht einen gerufenen
-  Unhold auf einem Horn mit Borgen und muss danach noch nicht verbraucht sein. *Optionen:* (0) die Rolle behalten – ein
-  Platz im Kader, unter „Score“ eine Bonusstufe der Teamgröße oder der Bonus des Teams einer Gattung, ohne gemessenen
+  Gezieferling auf einem Horn mit Borgen und muss danach noch nicht verbraucht sein. *Optionen:* (0) die Rolle behalten – ein
+  Platz im Kader, unter „Score“ bei drei Begleitern die Bonusstufe der Teamgröße, ohne gemessenen
   Nutzen; (A) die Rolle je Gegnerart lernen, deren Rückstoß geschadet hat – ohne einen Fall gibt es nichts zu lernen;
   (B) keine Rolle – gewählt. *Preis:* Auf dem zweiten Brett ist ein Rückstoß gemessen, auf dem zweiten Meisterbrett
-  keiner; schadet dort einer, fehlt der Unhold. Ein Unhold, der aus anderem Grund im Team steht, setzt Gezieferpanzer
+  keiner; schadet dort einer, fehlt der Gezieferling. Einer, der aus anderem Grund im Team steht, setzt Gezieferpanzer
   weiter gegen einen angekündigten Rückstoß ein. *Gegenthese 2:* Ohne BossModReborn oder mit einer Fassung ohne die
   Schnittstelle wählt RSR ohne die Gattungsrollen. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Fehlt ihm
   ein Begleiter der Gattung, gibt es die Rolle nicht; die Wahl übernimmt er selbst (Option C). *Ausgeschlossen:* die
@@ -990,10 +996,12 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   Punkte aus `XBMContent` (K15); `TeamSize` (10 bis 15) ist die Obergrenze, keine Pflicht. *Im Kampf:* Weniger
   Begleiter heißt mehr Einsätze je Begleiter, und LP kehren ohne Rast nicht zurück (K11). Fehlt am Ende ein Begleiter
   mit LP, trägt der Spieler die Feindseligkeit (K9), und seine Last steigt über die gelernte; fehlt eine Schwäche,
-  dauert ein Kampf länger. *Regel:* Die gierige Wahl dieses Abschnitts ordnet die Begleiter nach ihrem Beitrag; ihre
-  ersten n sind das beste Team der Größe n. Der *Kern* sind die Picks bis zum letzten, der eine Schwäche neu abdeckt
-  oder als Heiler, Unterbrecher oder Träger einer Gattungsrolle gebraucht wird (*Gattungen, die eine Mechanik des
-  Bretts verlangt*); kleiner als der Kern wird kein Team. Ob eine Größe die Verluste des Bretts trägt, misst die
+  dauert ein Kampf länger. *Regel:* Der *Kern* sind die Rollen: zwei, die heilen oder schützen, und je verlangte Gattung
+  einer (*Gattungen, die eine Mechanik des Bretts verlangt*); hält ein Begleiter zwei Rollen, zählt er für beide. Mit
+  allen 50 Begleitern sind das auf Brett 3 zwei (Kobalos und Gespenst schützen und sind Seele und Asche), auf den
+  übrigen drei. Kleiner als der Kern wird kein Team. Unter den Teams der Größe *n*, die jede Rolle halten, gilt das mit
+  den meisten LP auf dem Kampfrang, nach Abzug dessen, was eine nicht getroffene Schwäche an Verlust mehr bringt
+  (*Was eine fehlende Schwäche kostet*). Ob eine Größe die Verluste des Bretts trägt, misst die
   *Hülle der Einsätze* (A703; Grund: Gegenthese 2): RSR lernt je Brett und Rangstufe
   („Gelernte Werte und der Rang der Begleiter“) die Verluste der Einsätze einzeln, absteigend geordnet, und hält je
   Rang den größten über alle Läufe (der größte Einsatz je gesehen, der zweitgrößte je gesehen …) – eine Hülle, die
@@ -1018,27 +1026,43 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   reicht für den nächsten nicht, und K11 hält ihn dann zurück. Die Summe der LP überschätzt das Team; deshalb rechnet
   die Regel mit der Hülle der Einsätze. *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Er übernimmt die volle
   Empfehlung, weil noch kein Lauf gemessen ist. Der erste Lauf mit voller Größe misst den Verlust; ab dem zweiten
-  empfiehlt RSR kleiner.
-- *Team aus einer Gattung (A699):* „Freund der Biestlinge“ bis „Freund der Todlinge“ (`XBMScoreBonus` 22 bis 29, je
-  Gattung eine Zeile, Bedingung „a team of only beastkin"; Punkte unter *Boni*). RSR läuft dieselbe gierige Wahl je
-  Gattung, nur über deren Begleiter, mit derselben Größenregel. Ein solches Team gilt, wenn es jede Schwäche des
-  Bretts trifft, die das gemischte trifft, mindestens so viele Heiler und Schützer hält, wie das gemischte für den
-  Boss braucht, und jede Rolle, die das gemischte hält: den Unterbrecher (nur Seelen-Begleiter unterbrechen, K4) und
-  jede Gattungsrolle – ein Team einer Gattung trägt nur die seiner eigenen (*Gattungen, die eine Mechanik des Bretts
-  verlangt*). Dann ist es so sicher wie das gemischte und bringt 750 Punkte mehr, dazu die Punkte seiner Größe; unter
-  mehreren das mit den meisten Punkten. Unter dem Ziel „Level" gilt es erst, wenn kein Begleiter mehr zurückliegt;
-  unter „Safe win" nur gemessen ungefährdet, unter mehreren zulässigen das mit den meisten Punkten (Z28, A1060,
-  A1062); seine Größe wählt es wie „Score": nur für Punkte, in der Stufe die größte, die nicht gefährdet ist (A1059),
-  unter Score nach der Chance je Lauf, wo sie gemessen ist (Z29, A1062). *Im Kampf:* Wo eine Gattung die Schwächen
-  nicht trägt, ändert sich nichts. *Gegenthese:* Gleiche Abdeckung heißt nicht gleicher Schaden – ein Begleiter, der
-  eine Schwäche nur schwach trifft, verlängert den Kampf. Die Hornwahl wägt im Kampf nach gemessenem Schaden (K16);
-  die Kaderwahl hat diese Messung je Begleiter erst nach einem Lauf. *Preis:* Ein Kampf dauert länger, wenn der
-  Begleiter der Gattung die Schwäche schwächer trifft als der gemischte. Ein längerer Kampf hebt die gelernte Last
-  dieses Laufs, und der Lasttest (K15) wägt den nächsten Lauf danach. *Gegenthese (ausgeliefert, und nichts ändert
-  sich):* Trägt keine Gattung alle Schwächen des Bretts, bleibt das gemischte Team; die Empfehlung nennt dann keine
-  Gattung. *Ausgeschlossen:* ein Team einer Gattung auch ohne volle Abdeckung – eine fehlende Schwäche verlängert
-  einen Kampf sicher, die 750 Punkte wiegen das nur, wo der Lasttest es trägt, und den rechnet die Kaderwahl vor dem
-  Brett nicht.
+  empfiehlt RSR kleiner, wo die Hülle oder die Chance es trägt.
+  - *Was eine fehlende Schwäche kostet (A1714):* Trifft kein Begleiter des Teams die Schwäche eines Gegners, fehlt der
+    Zuschlag von rund 27 % (K1) nur auf den Teil des Schadens, der sie sonst träfe: Vom Schaden des Teams kommt etwa ein
+    Drittel von den Begleitern (*Anteile im Tempo*), davon trägt je nach Begleiter 0,3 bis 0,5 die Schwäche (*K1 über alle
+    Schadensquellen*). Der Kampf gegen diesen Gegner dauert damit 3 bis 5 % länger [Schätzung: 0,27 × 0,33 × 0,3 bis 0,5];
+    über das Brett, auf dem eine Schwäche ein Achtel der Gegner betrifft, kostet sie rund 0,5 % mehr Verlust, auf Brett 3
+    etwa 60 von 12.700 LP je Lauf. Das wiegt weniger als ein Begleiter mit 375 LP mehr und weit weniger als eine Stufe In
+    Unterzahl (1.250 bis 1.750 Punkte).
+    - *Regel:* Die Verlängerung geht in die Rechnung ein, statt die Größe zu sperren: Jeder gemessene Einsatz zählt mal
+      (1 + Zuschlag × Anteil der Begleiter am Schaden × Trefferanteil × Anteil der Gegner, deren Schwäche keiner
+      trifft), in der Hülle wie in der Wiedergabe. Alle vier Größen misst RSR im Lauf oder liest sie aus dem Blatt.
+    - *Optionen:* (0) Jede Schwäche des Bretts gehört zum Kern, je Schwäche der stärkste, der sie trifft. Die Bretter
+      tragen acht oder neun Schwächen; mit allen 50 Begleitern hat der Kern dann auf Brett 3 sieben, auf dem Ersten
+      Meisterbrett acht Plätze, auf keinem Brett weniger als sieben. In Unterzahl II und III (4 bis 5 und 1 bis 3
+      Begleiter) werden nie geprüft, und Z29 bleibt ohne Wirkung. (A) Den kleinsten Kern suchen, der alle Schwächen
+      deckt: Fünf Begleiter genügen auf jedem Brett, aber auf Brett 3 gibt es dafür nur 38 von 2,1 Millionen
+      Fünfergruppen, die stärkste mit 1.075 statt 1.211 Punkten Vitalität; 11 % weniger LP für 1 bis 2 % kürzere Kämpfe. (B)
+      Gewählt: Kern nur aus Rollen, Schwächen mit ihrem gerechneten Preis.
+    - *Nachgerechnet an seinen aufgezeichneten Läufen* (Ring aus dem Upload vom 22.12.2026, alle 50 Begleiter, LP je
+      Rang aus den Blättern, 31.12.2026): Brett 3, drei Läufe, einer davon mit Sturz: Das beste Team aus
+      fünf trägt beide sturzfreien, also 2 von 3; drei und vier tragen nur einen. Erstes Meisterbrett, fünf Läufe, zwei
+      mit Sturz: Ab drei Begleitern sind alle drei sturzfreien getragen, also 3 von 5. Die Verlängerung durch nicht
+      getroffene Schwächen ist eingerechnet; ohne sie trügen auf Brett 3 schon vier. Score wählt damit auf Brett 3
+      fünf (2.500 Punkte), auf dem Ersten Meisterbrett drei (4.250). Mit (0) wären es sieben (1.250) und der volle Kader.
+    - *SWOT von B:* Stärke: Jede Stufe In Unterzahl wird geprüft, und die Rollen, an denen das Überleben hängt, bleiben.
+      Schwäche: Ein kleines Team trifft auf Brett 3 bei fünf Begleitern drei bis vier der acht Schwächen nicht, die
+      Kämpfe dauern dort bis 5 % länger. Chance: Jeder Lauf in kleiner Größe misst sie selbst. Bedrohung: Annahme (a)
+      unter *Tragende Annahmen*; Abfang ist die Sperre nach einem verlorenen Lauf (*Gewinnchance eines Kaders*).
+- *Kein Team aus einer Gattung (A699, zurückgenommen A1714):* „Freund der Biestlinge“ bis „Freund der Todlinge“
+  (`XBMScoreBonus` 22 bis 29, Bedingung „a team of only beastkin") bringen 750 Punkte. Kein Ziel wählt dafür einen Kader:
+  Jedes Brett verlangt Rollen aus mindestens zwei Gattungen (Brett 3 Seele und Asche, die übrigen dazu Welle), und ein
+  Team einer Gattung hält höchstens eine davon. Es verzichtete auf den Unterbrecher oder die Reinigung; Fanaticism und
+  Confound gingen durch, und ein Lauf, der daran scheitert, kostet mehr als 750 Punkte. Auch ohne diese Rollen trifft
+  keine Gattung alle Schwächen eines Bretts (höchstens 6 von 8 oder 9), und die größte hat neun Begleiter, weniger als
+  das kleinste Brett Plätze. In den vorliegenden Spuren mit einer Kaderwahl kam keines vor. Den Rückbau im Code führt
+  das TODO („Im Konzept entschieden, im Code zu bauen“). Eine Gattung, die BossModReborn auf einem künftigen Brett als
+  einzige verlangt, änderte das; dann ist die Regel neu zu rechnen.
 
 #### K7: Kader auf Wunsch
 
@@ -1078,8 +1102,9 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       zuerst die Rollenträger (*Empfehlung*: die Heiler und Schützer nach B5, je verlangte Gattung einer, der
       Seelen-Begleiter), solange einer verfügbar ist; dann der rangniedrigste; bei gleichem Rang, wer eine Schwäche neu
       abdeckt, dann der höhere Schwächenwert, dann wer nicht im Kader des letzten Laufs stand (so kommen sie reihum).
-      Eine Schwäche ist kein wichtiger Grund: Wie viel mehr Schaden sie bringt, nennt keine Quelle, und er schaffte
-      Brett 2 mit Rang 6.
+      Eine Schwäche ist kein Grund gegen einen niedrigen Rang: Seine Vorgabe lässt nur die Gefährdung zu (Z4), und eine
+      nicht getroffene Schwäche verlängert nur die Kämpfe gegen ihre Gegner um 3 bis 5 % (*Was eine fehlende Schwäche
+      kostet*). Er schaffte Brett 2 mit Rang 6.
     - *Gefährdung, gemessen an der Summe:* Ob das Brett gefährdet ist, misst die Summe des Kaders: Trägt er die
       gemessenen Verluste der Begleiter auf diesem Brett und seiner Rangstufe mit einem in Reserve (`CarriesLosses`,
       A703, A729)? Es zählen nur die Begleiter, die die Hornwahl einsetzt – ab dem empfohlenen Rang; einer darunter
@@ -1093,13 +1118,23 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       Ziel eine Reihenfolge und ein Auffüllen* (Zeile Level): an die Stelle des Platzes mit den wenigsten LP der
       rangniedrigste außerhalb, der mehr LP hat, zuerst ein Nachzügler, dann einer ab der Levelgrenze; einen
       Rollenträger nur einer derselben Rolle.
-    - *Größe:* Gibt es keinen Begleiter unter 25 mehr, gilt die Größe nach *Nach dem Höchstrang*. Eine Stufe In
-      Unterzahl hebt die Wertungsstufe um höchstens eine und damit die Erfahrung des Kaders um höchstens 25 %
-      („Zusammengeführt“, *Wertungsstufe*), kostet aber die halbe Reserve; die Größe folgt deshalb allein den Begleitern
-      bis zum Cap (seine Wertung: „viele begleiter mitnehmen lohnt für das leveln").
+    - *Größe:* Gibt es keinen Begleiter unter 25 mehr, gilt die Größe nach *Nach dem Höchstrang*. In Unterzahl hebt die
+      Wertungsstufe um eine bis drei, je nach Punkten (Erstes Meisterbrett, ab „Exzellent“ mit 10.000 Punkten: +1.250
+      eine Stufe, +2.500 zwei, +4.250 drei), und damit die Erfahrung des Kaders um 24, 45 oder 69 % („Zusammengeführt“,
+      *Wertungsstufe*). Das kleine Team häufte sie aber auf drei bis sieben Begleiter, und seine Entscheidung vom
+      19.11.2026 gilt dem ganzen Kader („lieber 12 begleiter halbe erfahrung als 6 begleiter volle erfahrung“); die
+      Größe folgt deshalb allein den Begleitern bis zum Cap. Preis: bis 69 % weniger Erfahrung über den Kader summiert,
+      wo ein Team aus dreien das Brett trüge.
     - *Einstellung:* das Ziel des Laufs „Level" (*Ziel des Laufs*), ab Werk. Score nimmt keinen Nachzügler; Safe win
       nimmt Nachzügler nur auf Plätze hinter dem Kern und hinter der kleinsten tragenden Zahl, und nur solange der Kader
       gemessen ungefährdet bleibt (Z27, Z28; *Geltender Stand, Safe win*).
+      - *Warum Level ab Werk:* Begleiter beginnen auf Rang 1, und jedes höhere Brett setzt höhere Ränge voraus; ohne
+        Leveln kommt kein Spieler über Brett 1 hinaus, und Punkte zählen erst, wo der Kader das Brett trägt. Steht keiner
+        mehr unter der Levelgrenze, spielt RSR von selbst Safe win. Preis: der schwächste Kader der drei Ziele, auf
+        einem ungemessenen Brett ohne Tausch. Abgefangen durch die Rollen: Je Rolle nimmt Level einen, der kämpft, wo
+        es einen gibt (*Eine Rolle muss kämpfen*), also zwei bis fünf Kämpfer für drei Hörner. Verworfen: Safe win ab
+        Werk (es levelt nur auf Reserveplätzen und nur gemessen ungefährdet, ein neuer Spieler bliebe stehen) und eine
+        Automatik nach Messstand (sie wechselte das Ziel, ohne dass er es wählt).
   - *Seine Vorgaben und Hinweise vom 05. und 14.11.2026 (A579, A796):*
     „zum leveln der begleiter sollten die begleiter bei der anfangsauswahl des brettes bevorzugt werden, die hinter den anderen hinterherleveln. ausnahme: sie sind kein adäquater ersatz für die kämpfe aufgrund falscher eigenschaften."
     Am 14.11.2026: „die begleiter werden nicht mehr gelevelt … es bleibt bei den höchsten";
@@ -1142,15 +1177,15 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       (`XBMResult`): Es führt je Begleiter des Kaders seinen Rang vor und nach dem Lauf, ungesynct, und seine Erfahrung
       (gelesen in seiner Spur vom 14.11.2026, Brett 2: Wert 72 die Zahl der Begleiter, ab 73 ihre Symbole – 242000 plus
       Bestiariumsnummer –, ab 89 die Erfahrung davor, ab 105 danach, ab 121 der Rang davor, ab 137 danach, je 16 Plätze;
-      zwölf Begleiter, Rang 9 bis 11 davor, 10 bis 12 danach, jeder 121 Erfahrung, ob auf einem Horn oder nicht). RSR
+      zwölf Begleiter, danach auf Rang 10 bis 12, jeder 121 Erfahrung, ob auf einem Horn oder nicht). RSR
       hält ihn je Charakter in einer gelernten Datei, die nur steigt (`CrucibleFamiliarRank`); geprüft wird jeder Wert:
       Symbol im Bereich der Begleiter, Ränge 1 bis 25, danach nicht unter davor – sonst wird die Abrechnung verworfen
       und die Spur sagt es. Es gilt der höhere der beiden; ein Begleiter auf 25 ist kein Nachzügler.
     - *Gegenthese 3 (die Spielfunktion liefert 0):* Das tat sie am 14.11.2026, mit falschen Argumenten. Liefert sie mit
       den richtigen für einen freigeschalteten Begleiter 0 – etwa weil das Spiel seine Daten noch nicht geladen hat –,
-      gilt der gelernte Rang, und ohne ihn zählt ein Begleiter über dem Synchronrang als Nachzügler mit unbekanntem
-      Rang: Level bleibt mit ihm angeboten und gibt ihm einen Platz nach den Nachzüglern mit bekanntem Rang. Grund: Er
-      steht mindestens am Cap; am Cap levelt er voll, und erst ein Lauf liefert seine Abrechnung und damit den Rang.
+      gilt der gelernte Rang. Ein Begleiter über dem Synchronrang ohne beide steht mindestens einen Rang über dem Cap, auf
+      Brett 1 bis 4 also an der Levelgrenze: Er zählt nicht als Nachzügler, bekommt keinen Platz zum Leveln, und für ihn
+      allein wird Level nicht angeboten (Z31 verlangt einen bekannten Rang).
       Einer darunter zählt als neu, auf Rang 1, sobald das Spiel in derselben Abfrage für einen anderen Begleiter einen
       Rang liefert; liefert es für keinen einen, bleibt er ohne Rang und ohne Platz (A1018). Grund: Am 06.12.2026 (Build
       46f6a67ea, Brett 1) las die Funktion den frisch gefangenen Behemoth und Dullahan zweimal als 0, während sie die
@@ -1184,8 +1219,10 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
         Rang 11 beide Male 60.
       - *Rang gegenüber dem Brett:* Brett 2 (Cap 10), 12 Begleiter: Rang 8 bis 10 je 121, Rang 11 60, Rang 12 24. Brett 1
         (Cap 5), 10 Begleiter: Rang 11 und 12 je 22. Brett 3 (Cap 15), 14 Begleiter: Rang 11 142, Rang 12 118. Am Cap
-        bekommt ein Begleiter so viel wie knapp darunter (Brett 2: Rang 8 bis 10 je 121), einen Rang darüber die Hälfte,
-        zwei darüber ein Fünftel, weit darüber kaum etwas. Mehr als zwei Ränge unter
+        bekommt ein Begleiter so viel wie knapp darunter (Brett 2: Rang 8 bis 10 je 121), einen Rang darüber knapp die
+        Hälfte (Brett 2 60 von 121; Brett 3 42 von 95), zwei darüber ein Fünftel, weit darüber kaum etwas. Dem
+        widerspricht ein Lauf auf Brett 2 vom 14.11.2026, in dem laut Archiv (A799) auch ein Begleiter auf Rang 11 die 121
+        bekam; die Abrechnung liegt nicht mehr vor, zwei Läufe vom 18.11. und die vom Dezember stützen die Hälfte. Mehr als zwei Ränge unter
         dem Cap bekommt er mehr: drei darunter das 1,25-fache, vier darunter das 1,5-fache (Meisterbrett 1, Cap 20:
         Rang 18 bis 20 je 80, Rang 17 100; Rang 16 102 neben Rang 17 85; Brett 3, Cap 15: 95 am Cap, Rang 12 118, Rang
         11 142). „Voller Teil“ heißt im Folgenden der Betrag am Cap.
@@ -1213,8 +1250,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       2. *Größe – „weniger begleiter, mehr erfahrung je begleiter" (Hauptkriterium) und Option C „so wenige wie sicher"
          gegen „lieber 12 begleiter halbe erfahrung als 6 begleiter volle erfahrung":* Gemessen verteilt die Größe nur,
          die Summe über den Kader bleibt in derselben Wertungsstufe gleich. Weniger Begleiter häufen sie auf wenige; mehr
-         wird es nur, wo In Unterzahl (1.250 bei 6 oder 7) den Lauf eine Stufe hebt, um höchstens 25 %, mit halber
-         Reserve.
+         wird es nur, wo In Unterzahl den Lauf um eine bis drei Stufen hebt (*Größe* oben), mit halber Reserve und
+         weniger.
          Für den ganzen Kader, gleichmäßig, nimmt RSR deshalb alle bis zum Cap mit, wie er entschieden hat; von Option C
          bleibt „die niedrigsten zuerst".
       3. *Füllen – „alle hinzugefügten begleiter bekommen erfahrung" (18.11.) gegen „alle unter obergrenze" (19.11.):*
@@ -1238,15 +1275,16 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       Sicherheit, die fehlt. (b) *Die 255 je Lauf:* Gemessen erreichen niedrige Begleiter
       sie (dreimal, Rang 1 und 3 vor dem Lauf, *Obergrenze*); was darüber ginge, verfällt. Liegt jeder Nachzügler des
       Kaders an ihr, kostet ein Füller ab der Levelgrenze sie nichts und bringt selbst Erfahrung und Reserve, und seine
-      Vorgabe vom 18.11. („alle hinzugefügten begleiter bekommen erfahrung“) trüge dort. Bei 121 je Begleiter auf
-      Brett 2
-      tritt das bei höchstens fünf Begleitern ein (121 × 12 / 255 ≈ 5,7), auf Brett 3 am Cap bei fünf bis sechs, vier
-      Ränge darunter bei sieben (142 × 14 / 255 ≈ 7,8), auf dem Ersten Meisterbrett bei drei bis vier. *Verworfen
-      (A1254):* Gerade dort bringt der kleine Kader Punkte für In Unterzahl (1.250 bei 6 oder 7, 2.500 bei 4 oder 5,
-      4.250 bei höchstens 3), die mit dem Füllen verfallen; der Gefüllte bekommt die Hälfte und weniger und levelt auf
-      dem Brett besser, zu dessen Cap er passt; und seine Entscheidung vom 19.11. („alle unter obergrenze des aktuellen
-      brettes“) nimmt über dem Cap niemanden mit. Reserve, die fehlt, füllt die Gefährdung schon. *Preis:* In diesen
-      seltenen Läufen bekommen die Begleiter ab der Levelgrenze nichts (auf Brett 2 rund 60 je Begleiter und Lauf). (c) *Auf einem höheren Brett levelt der
+      Vorgabe vom 18.11. („alle hinzugefügten begleiter bekommen erfahrung“) trüge dort. Am Cap tritt das bei höchstens
+      fünf Begleitern ein (Brett 2: 121 × 12 / 255 ≈ 5,7; Brett 3 fünf bis sechs, Erstes Meisterbrett drei bis vier),
+      vier Ränge darunter bei sieben (142 × 14 / 255 ≈ 7,8), für Begleiter auf Rang 1 bis 3 schon bei größeren Kadern;
+      in welcher Größe die drei gemessenen Fälle liefen, ist nicht festgehalten. *Verworfen
+      (A1254):* Seine Entscheidung vom 19.11. („alle unter obergrenze des aktuellen
+      brettes“) nimmt über dem Cap niemanden mit. Dazu verfiele, wo der Kader höchstens sieben Begleiter hat, In Unterzahl
+      (1.250 bis 4.250), und der Gefüllte levelt auf dem Brett besser, zu dessen Cap er passt. Reserve, die fehlt, füllt
+      die Gefährdung schon. *Preis:* In Läufen, in denen jeder Nachzügler an der Grenze steht, bekommen die Begleiter ab
+      der Levelgrenze nichts (einen Rang über dem Cap die Hälfte des vollen Teils ihrer Kadergröße, auf Brett 2 bei
+      zwölf Begleitern 60, bei sechs 120). (c) *Auf einem höheren Brett levelt der
       Kader schneller, als RSR es wählt:* Ja, darum der Hinweis (Punkt 5); das Brett wählt er.
     - *Falsifikation:* (1) *Kein Defekt:* Für den Kader stimmt das – die Regel nimmt jeden bis zum Cap mit (A806); der
       Hinweis auf das nächste Brett ergänzt sie. (2) *Option falsch – die Größe mehrt die Erfahrung doch:* Dann läge 6 ×
@@ -1259,11 +1297,11 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     einem in Reserve (*Verkleinern* unter Score), ohne Rast, Gegenstand und Futter (die Rechnung kennt keine Heilung,
     A703). Grund: Z29 („Score soll durchaus ein gewisses Risiko haben“) hat er für Score gegeben; eine Mehrheit
     getragener Läufe lässt bis knapp die Hälfte mit Sturz oder Niederlage zu, und das ist die „große gefahr“, die diese
-    Vorgabe ausschließt. Wer das Risiko will, wählt Score. Preis: Wo Score nach der Chance verkleinert (Brett 3
-    nachgebildet 5 statt 14), bringt Level weniger Punkte für In Unterzahl. Im Fenster steht das gespielte Ziel als
+    Vorgabe ausschließt. Wer das Risiko will, wählt Score. Steht im Ring ein verlorener Lauf mit mindestens dieser Größe,
+    verkleinert Level nicht auf sie (wie Safe win, *Verkleinern nur auf gemessen Getragenes (Z28)*). Preis: Wo Score nach
+    der Chance verkleinert (Brett 3 nachgerechnet 5 statt 14), bringt Level weniger Punkte für In Unterzahl. Im Fenster steht das gespielte Ziel als
     Score, weil Level nicht angeboten ist; die Kaderzeile beginnt mit „Level after the top rank, as Score without its
-    odds“ und nennt die Größe nach der Hüllkurve. Das Team einer Gattung gilt dort nach derselben Regel: kleiner als die Größe des
-    Bretts nur, wenn gemessen ungefährdet.
+    odds“ und nennt die Größe nach der Hüllkurve.
   - *Gegenthese 1 (schwächer im Kampf):* Ein Nachzügler hat weniger Werte als der Begleiter, den die gierige Wahl auf
     seinem Platz hätte. Hält teilweise: Level füllt mit den rangniedrigsten ohne Untergrenze, auf Brett 2 (empfohlen 6)
     also auch mit Rang 1 bis 5; die kämpfen nach K6 nur, wenn weniger andere leben als Hörner da sind, und eine Schwäche
@@ -1309,10 +1347,10 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   Verluste der Begleiter lernt der Endkampf je Brett und Rangstufe (A703, A729), die des Spielers jeder Kampf je Kampf
   und Rangstufe (A706, A729). Beide lernt RSR je Brett, auf dem der Spieler steht (A807; Fall: RSR las auf dem Brett das
   Brett 0, und keiner seiner Läufe bis 14.11.2026 lehrte einen Verlust je Brett). Auf Rang 1 bis 10 sind die LP eines
-  Begleiters ⌊VIT × 6,7⌋ – 57 Paare aus sechs Uploads (11. bis 14.11.2026), keine Abweichung (A807). Auf Rang 15 (Brett
-  3) ergibt keine ganzzahlige VIT die gezeigten LP so: 3.318 liegt zwischen ⌊495 × 6,7⌋ = 3.316 und ⌊496 × 6,7⌋ = 3.323,
-  ebenso 2.943, 2.796 und 2.595 je 2 bis 3 über dem nächsttieferen Wert [Ursache unbelegt]. Deshalb liest RSR das
-  Verhältnis aus dem Fenster, statt 6,7 zu setzen. Die VIT steht je Begleiter und Rang in `XBMPetParamGrow`: Zeile
+  Begleiters ⌊VIT × 6,7⌋ – 57 Paare aus sechs Uploads (11. bis 14.11.2026), keine Abweichung (A807). Auf Brett 3 (Rang
+  15) ist das Verhältnis 13,38: VIT 248, 220, 209 und 194 des Blatts ergeben die gezeigten 3.318, 2.943, 2.796 und 2.595;
+  auf dem Ersten Meisterbrett (Rang 20) 12,20 (294 ergibt 3.585). Warum es je Brett springt, nennt kein gelesenes Blatt
+  (unbelegt). Deshalb liest RSR das Verhältnis aus dem Fenster, statt es zu setzen. Die VIT
   `XBMPet.ParamGrow` (Lumina `Unknown8`, Byte 0x19, das die Spielfunktion liest), Unterzeile Rang − 1, Spalte
   Constitution (`Unknown4`); das Teamfenster zeigt genau sie (Puk Rang 10: STR 164, P.RES 118, VIT 137, INT 164, M.RES
   101 – Blatt und Fenster gleich), auf dem Rang, mit dem der Begleiter auf dem Brett kämpft. Das Spiel liest sie mit der
@@ -1351,8 +1389,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   | Ziel | Reihenfolge nach den Rollen | Auffüllen | Unbekannte Gefährdung |
   |---|---|---|---|
   | Level | unter der Levelgrenze zuerst, dann der niedrigste Rang; bei gleichem Rang wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte | jeder Platz unter der Levelgrenze; fehlen welche, die niedrigsten ab ihr, bis nicht gefährdet; ist auch ein voller Kader unter der Levelgrenze gefährdet, tritt an die Stelle des schwächsten Platzes der rangniedrigste außerhalb, der mehr LP hat (eine Rolle nur gegen dieselbe) – zuerst unter der Levelgrenze, dann ab ihr –, bis nicht gefährdet | als gefährdet beim Auffüllen (volle Größe); kein Tausch eines Kaders unter der Levelgrenze (Z2) |
-  | Safe win | wie Score nach der Hüllkurve (Z28, A1060), verkleinert für Punkte nur auf eine gemessen getragene Größe, gegen Gefahr nach *Verkleinern nur auf gemessen Getragenes (Z28)* (A1062); danach auf den Plätzen hinter dem Kern und der kleinsten tragenden Zahl, vom letzten an, je ein Begleiter unter der Levelgrenze, der niedrigste zuerst, nie der letzte Treffer einer Schwäche, solange der Kader gemessen nicht gefährdet bleibt | wie Score, das Team einer Gattung nur gemessen ungefährdet, unter den zulässigen das mit den meisten Punkten; ist der Kader danach nicht gemessen ungefährdet, tritt an die Stelle des schwächsten Platzes der erste Stärkere außerhalb (eine Rolle nur gegen dieselbe) | als gefährdet: getauscht, bis keiner stärker kämpft; kein Nachzügler |
-  | Score | zum Verkleinern nach Rollen, dann je Schwäche der stärkste, der sie neu trifft, dann der stärkste nach den LP auf dem Rang, mit dem er kämpft (A807, „Stärker“; ohne gezeigtes Verhältnis LP/VIT der Kampfrang), einer unter dem empfohlenen Rang zählt 0; in voller Größe der höchste Kampfrang, gegen gemessene Gefahr der Tausch nach LP wie bei Safe win (A1059); bei gleichem wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte (Z9: reihum auch nach dem Höchstrang) | mit zwei gezählten Läufen je Rangstufe unter den Größen, deren Chance über der Hälfte liegt (ohne Begleiter am Cap nur unter den gemessen ungefährdeten, *Angebotene Ziele (A821)*), die mit den meisten Punkten bei gewonnenem Lauf (Z29, A1062); sonst ab der kleinsten Zahl ab dem Kern (Rollen und jede Schwäche, höchstens die Größe des Bretts), die nicht gefährdet ist, die Größe mit den meisten Punkten für In Unterzahl und darin die größte; bringt keine kleinere Punkte, die volle Größe, außer sie ist nach dem Tausch gemessen gefährdet und eine kleinere trägt: dann die größte tragende kleinere (A1059); dann ein Team einer Gattung, wo es mehr Punkte bringt, dieselben Schwächen und Rollen hält (Rollen nur mit Begleitern, die kämpfen) und selbst nicht gefährdet ist – kleiner als die Größe des Bretts nur, wenn gemessen ungefährdet | volle Größe; ein Team einer Gattung nur in voller Größe |
+  | Safe win | wie Score nach der Hüllkurve (Z28, A1060), verkleinert für Punkte nur auf eine gemessen getragene Größe, gegen Gefahr nach *Verkleinern nur auf gemessen Getragenes (Z28)* (A1062); danach auf den Plätzen hinter dem Kern und der kleinsten tragenden Zahl, vom letzten an, je ein Begleiter unter der Levelgrenze, der niedrigste zuerst, nie der letzte Treffer einer Schwäche, solange der Kader gemessen nicht gefährdet bleibt | wie Score; ist der Kader danach nicht gemessen ungefährdet, tritt an die Stelle des schwächsten Platzes der erste Stärkere außerhalb (eine Rolle nur gegen dieselbe) | als gefährdet: getauscht, bis keiner stärker kämpft; kein Nachzügler |
+  | Score | zum Verkleinern je Größe das Team, das jede Rolle hält und die meisten LP auf dem Rang hat, mit dem es kämpft (A807, „Stärker“; ohne gezeigtes Verhältnis LP/VIT der Kampfrang), bei gleichen LP das mit weniger nicht getroffenen Schwächen; einer unter dem empfohlenen Rang zählt 0; in voller Größe der höchste Kampfrang, gegen gemessene Gefahr der Tausch nach LP wie bei Safe win (A1059); bei gleichem wer eine Schwäche neu abdeckt, dann der Schwächenwert, dann wer im letzten Lauf fehlte (Z9: reihum auch nach dem Höchstrang) | mit zwei gezählten Läufen je Rangstufe unter den Größen, deren Chance über der Hälfte liegt (ohne Begleiter am Cap nur unter den gemessen ungefährdeten, *Angebotene Ziele (A821)*), die mit den meisten Punkten bei gewonnenem Lauf (Z29, A1062); sonst ab der kleinsten Zahl ab dem Kern (die Rollen), die nicht gefährdet ist, die Größe mit den meisten Punkten für In Unterzahl und darin die größte; bringt keine kleinere Punkte, die volle Größe, außer sie ist nach dem Tausch gemessen gefährdet und eine kleinere trägt: dann die größte tragende kleinere (A1059) | volle Größe |
 
   Ohne Begleiter unter Rang 25 wählt Level die Größe wie Score nach der Hüllkurve, ohne die Chance von Z29 (*Nach dem
   Höchstrang*).
@@ -1386,19 +1424,20 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
           alle erfasst sind und dessen Kader größer oder unbekannt war, zählt nicht: Er sagt über diesen Kader nichts.
           Jeder andere Lauf zählt als nicht gewonnen – verloren, oder gewonnen mit einem größeren oder unbekannten
           Kader, aus dem einer fiel (der Einsatz, in dem einer fällt, ist nur bis zum Sturz erfasst; mit weniger
-          Begleitern wäre er nicht leichter). Hat ein Kader dieser Größe oder kleiner auf dem Brett einen Lauf verloren,
-          zählen für diese Größe nur noch die gemessenen Läufe, keine Wiedergaben (Selbstkorrektur nach dem ersten
-          Fehlschlag, `code.md`, „Entscheidung zur Laufzeit“); der verlorene Lauf hält das, bis er aus dem Ring fällt.
+          Begleitern wäre er nicht leichter). Steht im Ring ein verlorener Lauf mit verkleinertem Kader, hat er die Annahme
+          widerlegt, auf der jede Wiedergabe ruht (*Tragende Annahmen*, (a)): Dann zählen für jede Größe nur gemessene
+          Läufe, und er zählt gegen jede Größe bis zu seiner (wer mit fünf verlor, gewinnt mit vier nicht eher). Ein
+          verlorener Lauf in voller Größe zählt nur als verlorener Lauf; über das Verkleinern sagt er nichts. Beides
+          hält, bis der Lauf aus dem Ring fällt. Preis: Danach kann sich der Verlust wiederholen, höchstens in einem von
+          sechs Läufen auf dem Brett.
           Mit weniger als zwei gezählten Läufen (`SpreadRuns`) gibt es keine Chance.
     - *Ohne Chance, nach der Hüllkurve (A1059):* Score verkleinert den Kader nur auf eine Größe, die Punkte für In
       Unterzahl bringt (Stufen und Punkte unter *Boni*, Grundlagen), und nimmt in dieser Stufe die größte, die die
-      gemessenen Verluste mit einem in Reserve trägt; die volle Zahl zählt mit, wo sie in derselben Stufe liegt (Team
-      einer Gattung mit höchstens 7). Gesucht wird in dieser Reihenfolge: die Rollen (Heiler, Unterbrecher, B5), dann je
-      Schwäche des Bretts der Begleiter mit den meisten LP auf dem Kampfrang, der sie neu trifft, dann die übrigen nach
-      LP (A807). Grund der Reihenfolge: Der Kern (Rollen und jede Schwäche, A698) ist die kleinste Zahl, die Score
-      prüft. Ordnet man nur nach LP, rückt ein Begleiter, der als einziger eine Schwäche trifft, nach hinten, der Kern
-      reicht bis zu ihm, und keine Punktstufe wird je geprüft (A1059). Je Schwäche der stärkste hält den Kern so klein
-      wie die Schwächen und so stark wie möglich.
+      gemessenen Verluste mit einem in Reserve trägt; die volle Zahl zählt mit, wo sie in derselben Stufe liegt. Für jede Größe
+      ab dem Kern sucht Score das Team, das jede Rolle hält und die meisten LP auf dem Kampfrang hat (A807); jeder
+      gemessene Einsatz zählt dabei um so viel mehr, wie die nicht getroffenen Schwächen die Kämpfe verlängern (*Was eine
+      fehlende Schwäche kostet*). Die Suche läuft beim Öffnen des Fensters und bei einer Änderung, nicht je Frame, und nur
+      über die Rollen: Der Rest sind die Stärksten.
     - *Volle Größe:* Bringt keine tragende Größe Punkte, wählt Score die volle Größe nach Kampfrang und Schwäche (mehr
       Treffer auf Schwächen, kürzere Kämpfe), und nur solange dieser Kader gemessen gefährdet ist, tritt an den Platz
       mit den wenigsten LP der erste Stärkere von außen (`Strengthen`, wie bei Safe win). Sein Kader umfasst mehr als 14
@@ -1416,16 +1455,17 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       Tragfähigkeit selbst rechnet weiter in LP.
     - *Angebot:* wie unter *Angebotene Ziele (A821)*, „Score“; die Chance über der Hälfte bietet Score nicht an.
   - *Geltender Stand, Safe win (Z27, Z28; A1060, A1062):*
-    - *Kader:* Safe win wählt zuerst den Kader von Score nach der Hüllkurve (Größe nach Punkten, Team einer Gattung,
+    - *Kader:* Safe win wählt zuerst den Kader von Score nach der Hüllkurve (Größe nach Punkten,
       volle Größe nach Kampfrang und Schwäche), kleiner als die volle Größe für Punkte nur auf eine Größe, die auf
       diesem Brett gemessen getragen hat, gegen Gefahr nach der Ausnahme unter *Verkleinern nur auf gemessen Getragenes
       (Z28)*; nie nach der Chance von Z29. Ist er nicht gemessen ungefährdet – gefährdet oder ungemessen –, tritt an die
       Stelle des schwächsten Platzes der erste Stärkere außerhalb, bis keiner stärker kämpft (`Strengthen`, ungemessen
-      zählt als gefährdet). Das Team einer Gattung nimmt Safe win nur gemessen ungefährdet; Score nimmt es in voller
-      Größe auch ungemessen.
+      zählt als gefährdet).
     - *Verkleinern nur auf gemessen Getragenes (Z28):* Verkleinert für Punkte nur auf eine Größe, die auf diesem Brett
       gemessen getragen hat: ein gewonnener Lauf ohne gefallenen Begleiter mit höchstens dieser Größe und derselben oder
-      einer schwächeren Rangstufe. Die Hüllkurve mit einem in Reserve gilt zusätzlich. Ohne solchen Lauf bleibt die
+      einer schwächeren Rangstufe. Steht im Ring ein verlorener Lauf mit mindestens dieser Größe, gleich auf welcher
+      Rangstufe und auch in voller Größe, nimmt Safe win sie nicht: Ein Kader, der nicht größer ist als ein verlorener,
+      ist kein sicherer Sieg. Die Hüllkurve mit einem in Reserve gilt zusätzlich. Ohne solchen Lauf bleibt die
       volle Größe; für Punkte extrapoliert Safe win nicht. Gegen Gefahr gilt eine Ausnahme: Ist der volle Kader nach der
       Hüllkurve gefährdet, nimmt Safe win die größte kleinere Größe, die gemessen getragen hat und die Hüllkurve trägt;
       gibt es keine, die größte, die die Hüllkurve trägt (A1062: Dasselbe Modell, das den vollen Kader gefährdet nennt,
@@ -1433,18 +1473,17 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       Zahl für die festen Plätze (*Nachzügler (Z27)*) ist die der Hüllkurve, unabhängig davon, ob sie gemessen ist: Sie
       sagt, wie viele Kämpfer die Verluste brauchen, nicht ob verkleinert wird.
     - *Nachzügler (Z27):* Ist der Kader gemessen ungefährdet, nimmt ein Begleiter unter der Levelgrenze (`LevelLimit`,
-      bekannter Rang) einen Platz hinter dem Kern (Rollen und je Schwäche ein Treffer, A698) und hinter der kleinsten
+      bekannter Rang) einen Platz hinter dem Kern (die Rollen) und hinter der kleinsten
       tragenden Zahl ein (`Fixed`; hinter dem Kern allein reicht nicht), vom letzten Platz an, der niedrigste zuerst.
       Jeder Tausch bleibt nur, wenn der Kader danach gemessen ungefährdet ist; sonst geht der Platz zurück. Die Größe
       ändert sich nie, also auch nicht die Punkte für In Unterzahl. Nie nimmt er den Platz des letzten Treffers einer
       Schwäche des Bretts; jeder Nachzügler steht im Fenster als „levels“.
-    - *Warum nur dort:* Die Plätze des Kerns tragen die Schwächen und Rollen, die die Kämpfe kurz halten; die kleinste
+    - *Warum nur dort:* Der Kern trägt die Rollen, an denen das Überleben hängt; die kleinste
       tragende Zahl trägt die gemessenen Verluste. Die übrigen Plätze sind Reserve. Ein Nachzügler dort kostet keine
-      Punkte aus Größe oder Gattung, und die Gefährdungsprüfung hält die Reserve. [Schätzung: Ein schwächerer Begleiter
+      Punkte aus der Größe, und die Gefährdungsprüfung hält die Reserve. [Schätzung: Ein schwächerer Begleiter
       auf einem Reserveplatz senkt die Punkte für LP am Ende kaum, weil die Hornwahl (K6) je Kampf die Stärkeren
       einsetzt; unbelegt, kein Lauf mit Safe win und Nachzüglern ist gemessen.]
-    - *Unterschied zu Score:* Score nimmt keinen Nachzügler, nimmt das Team einer Gattung in voller Größe auch
-      ungemessen und tauscht ungemessen nicht. *Unterschied zu Level:* Level füllt jeden Platz mit Begleitern unter der
+    - *Unterschied zu Score:* Score nimmt keinen Nachzügler und tauscht ungemessen nicht. *Unterschied zu Level:* Level füllt jeden Platz mit Begleitern unter der
       Levelgrenze (Z2, Z16) und verkleinert dann nicht für Punkte; nur ohne Begleiter unter Rang 25 wählt es die Größe
       nach *Nach dem Höchstrang*.
     - *Wenn Level gewählt und nicht angeboten ist* (*Angebotene Ziele (A821)*, „Level“), steht keiner unter der
@@ -1453,13 +1492,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       das nächste Brett mit Nachzüglern (A899).
     - Rest: Hält ein Begleiter einen Rollenplatz und steht kein stärkerer derselben Rolle außen, bleibt er, obwohl der
       Kader gefährdet ist (Rollen gehen vor, K7). Die Zeile sagt dann, dass der Kader weiter als gefährdet gemessen ist.
-  - *Team einer Gattung:* Unter Score zählt dieselbe Chance, wo sie vorliegt; ohne sie die Hüllkurve mit einem in
-    Reserve. Steht kein Begleiter am Cap, zählt es unter Score nur gemessen ungefährdet, in jeder Größe (*Angebotene
-    Ziele (A821)*, „Score“); unter Level nach dem Höchstrang gilt die Hüllkurve ohne die Chance. Unter Safe win nur ein Team, das gemessen nicht gefährdet ist, jeder Größe; unter den zulässigen das mit
-    den meisten Punkten (A1062: Prüft Safe win nur das beste, fällt es ohne Rückfall auf den gemischten Kader zurück,
-    und ein gefährdetes Team voller Größe geht durch).
   - *Spur:* Jede Kaderwahl schreibt ihre Begründung als Zeile „crucible team: size - …“ in die Spur, einmal je Fenster
-    und bei jeder Änderung; die Score-Zeile nennt die gewogenen Verluste, auch beim Team einer Gattung, und bei einer
+    und bei jeder Änderung; die Score-Zeile nennt die gewogenen Verluste und bei einer
     Wahl nach Chance Größe, gewonnene von gezählten Läufen, ob nur gemessene zählen, und die Punkte. Die Zeile „crucible
     team: size - …“ unter Safe win nennt Größe, Tausche (die des Score-Kaders gegen gemessene Gefahr und die von Safe
     win gegen Gefahr oder fehlende Messung zusammen), Nachzügler und die gewogenen Verluste. Jeder geschriebene Lauf
@@ -1499,18 +1533,18 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     - Nach der Hüllkurve bleibt Score auf Brett 3 also bei voller Größe, bis die Revision
       („Gelernte Werte und der Rang der Begleiter“, *Über Spielversionen*) die übernommenen Werte senkt; dann prüft
       dieselbe Regel die Stufe 4–5 (2.500). Mit zwei gezählten Läufen je Rangstufe wählt Score nach der Chance (*Nach
-      der Chance*: nachgebildet 5). Ob sie trägt, hängt zusätzlich am Kern: Rollen und je Schwäche ein Begleiter stehen
-      vorn, auch wo sie weniger LP haben als die Stärksten des Modells (unbelegt für Brett 3; das Modell ordnete nur
-      nach LP).
-    - Legendary braucht auf Brett 3, Grad „Normal“, rund 8.900 bis 9.400 Bonuspunkte. Selbst die Größe 1–3 (4.250) und
-      das Team einer Gattung (750) reichten mit den übrigen Boni dieser Läufe nicht. Drei Begleiter (höchstens 9.204 LP)
+      der Chance*: nachgebildet 5; mit den Rollen und dem Preis fehlender Schwächen nachgerechnet ebenfalls 5, *Was
+      eine fehlende Schwäche kostet*).
+    - Legendary braucht auf Brett 3, Grad „Normal“, rund 8.900 bis 9.400 Bonuspunkte. Selbst die Größe 1–3 (4.250)
+      reichte mit den übrigen Boni dieser Läufe nicht. Drei Begleiter (höchstens 9.204 LP)
       tragen keinen gemessenen Lauf mit einem in Reserve.
     - Über die Kaderwahl allein ist Legendary auf Brett 3 mit diesen Messungen nicht erreichbar, auch mit dem Risiko,
-      das Z29 erlaubt [Schätzung: *Nach der Chance*]. Ob die übrigen Boni, die nicht an der
-      Größe hängen und in diesen Läufen fehlten (etwa ohne Rast 1.000, alle Begleiter mit vollen LP 1.000, Fütterung,
-      gehaltene Gegenstände; *Boni*, Grundlagen), und der Grad des Laufs (4.000, 6.250, 9.000), den der Spieler vor dem
-      Lauf wählt, den Fehlbetrag schließen, ist für Brett 3 unbelegt [Schätzung: Zusammen liegen sie in der
-      Größenordnung des Fehlbetrags.]. Welche davon der Weg ohne Gefahr hergibt, entscheidet K15 je Lauf.
+      das Z29 erlaubt [Schätzung: *Nach der Chance*]. Den Fehlbetrag schließt der Grad des Laufs, den der Spieler vor
+      dem Lauf wählt: Mit denselben Läufen und 6.250 für den zweiten Grad kämen 18.735, 17.710 und 18.481 Punkte heraus,
+      also Legendary in zwei von dreien, mit 9.000 für den dritten in allen. Unbelegt ist, wie viel schwerer der Grad
+      die Kämpfe macht; Lasten auf einem höheren Grad sind nicht gemessen. Dazu kommen Boni, die nicht an der Größe
+      hängen und in diesen Läufen fehlten (ohne Rast 1.000, alle Begleiter mit vollen LP 1.000, Fütterung, gehaltene
+      Gegenstände; *Boni*, Grundlagen); welche davon der Weg ohne Gefahr hergibt, entscheidet K15 je Lauf.
     - Score arbeitet darauf hin: Es nimmt jede Punktstufe, sobald die Messung sie trägt, und der Laden und die
       Gegenstände halten unter jedem Ziel die Boni, die der Weg ohne Gefahr hergibt (K15).
     - *Nach der Chance* (die drei Läufe vom 13.12.2026 nachgebildet, A1062): Die Läufe sind nicht einzeln gespeichert.
@@ -1522,8 +1556,7 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       - Score wählte damit 5 (In Unterzahl 4–5, 2.500; bei Gleichstand mit 4 die größere). Ein Rückgang zwischen zwei
         Zeilen fasst mehrere Einsätze zusammen; die Packung wird dadurch strenger, nicht günstiger.
       - Mit den übrigen Boni dieser Läufe (Grundpunkte 8.460 bis 8.985, Boni 3.000 bis 3.500) ergäbe das rund 14.000 bis
-        15.000 Punkte, mit dem Team einer Gattung (750) bis rund 15.700; mit 3 Begleitern (4.250) rund 15.700 bis
-        16.700, mit dem Team einer Gattung dazu rund 17.500. [Schätzung: Legendary (17.875) liegt auf Brett 3 über dem,
+        15.000 Punkte, mit 3 Begleitern (4.250) rund 15.700 bis 16.700. [Schätzung: Legendary (17.875) liegt auf Brett 3 über dem,
         was die Größe allein bringt; der Rest liegt am Grad des Laufs und an Boni, die nicht an der Größe hängen
         („Was Score auf Brett 3 erreichen kann“).]
   - *Grundlagen:*
@@ -1538,8 +1571,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     verliert, ist unbelegt (*Tragende Annahmen*, (a)). Eine untere Schranke des Siegs ist sie nur, wenn beide Annahmen
     stimmen und der Spieler nicht fällt, während seine Begleiter stehen [Schätzung: Der Spieler ist geschützt, wie die
     Falsifikation (2) unter „Ziel des Laufs“ zeigt (*Falsifikation*, „Bauart falsch“)]. „Über 50 %“ ist für gemessene
-    Läufe nachgewiesen, für Wiedergaben nur unter diesen Annahmen; Abfang: Ein verlorener Lauf sperrt die Wiedergaben
-    seiner und jeder größeren Größe. Ein weiterer Preis ist eine Größe, die gewänne, aber nicht ohne Sturz, und
+    Läufe nachgewiesen, für Wiedergaben nur unter diesen Annahmen; Abfang: Ein mit verkleinertem Kader verlorener Lauf sperrt
+    die Wiedergaben jeder Größe. Ein weiterer Preis ist eine Größe, die gewänne, aber nicht ohne Sturz, und
     deshalb nicht gewählt wird, bis ein Lauf in ihr gemessen ist.
   - *Was „höchstmöglicher Score“ heißt:* Sein Wortlaut setzt die Grenze („Gewinnchance über 50%“) und das Ziel
     („dabei höchstmöglichen Score“). Gewählt wird deshalb das Maximum der Punkte bei gewonnenem Lauf unter den
@@ -1553,8 +1586,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       - (a) *LP-Reihenfolge und Größe nach Punkten* (gewählt). Stärken: Die Gefährdungsprüfung bekommt die Begleiter,
         die sie tragen; ohne Punkte wird nicht verkleinert, innerhalb einer Stufe die größte Zahl. Schwäche: Ein
         Begleiter mit vielen LP, der keine Schwäche trifft, verlängert Kämpfe. Beseitigt für die volle Größe: Dort wählt
-        Score nach Schwäche und tauscht nur gegen gemessene Gefahr. Im verkleinerten Kader gehen Rollen und je Schwäche
-        ein Treffer vor, erst danach zählen die LP; die Hornwahl (K6) wählt je Kampf nach Schaden. Chance: Sinken die
+        Score nach Schwäche und tauscht nur gegen gemessene Gefahr. Im verkleinerten Kader gehen die Rollen vor, danach
+        zählen die LP, und jede nicht getroffene Schwäche geht mit ihrer Verlängerung in die Verluste ein; die Hornwahl (K6) wählt je Kampf nach Schaden. Chance: Sinken die
         übernommenen Werte, verkleinert dieselbe Regel ohne neuen Build. Bedrohung: keine neue; die Gefährdungsprüfung
         bleibt dieselbe.
       - (b) *Rast in die Tragfähigkeit einrechnen.* Auf Brett 3 liegt kein Rastplatz auf jedem Weg: Die Felder 7 und 14
@@ -1590,8 +1623,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     - *Ein kleiner Kader verliert mehr, als die Wiedergabe annimmt* (die tragende Annahme aus A1059): Die Hornwahl
       setzt je Kampf bis zu drei ein; im kleinen Kader trägt derselbe Begleiter öfter, angeschlagen, und fehlt eine
       Schwäche, dauern Kämpfe länger. Nicht widerlegt. Abfang: Der Lauf in kleiner Größe wird selbst gemessen; ein
-      Sturz kostet 250 und geht in die Punkte ein, ein verlorener Lauf schaltet die Wiedergaben dieser und jeder
-      größeren Größe ab, bis er aus dem Ring fällt. Preis: ein verlorener Lauf, bevor die Größe gesperrt ist.
+      Sturz kostet 250 und geht in die Punkte ein, ein verlorener Lauf schaltet die Wiedergaben jeder Größe
+      ab, bis er aus dem Ring fällt. Preis: ein verlorener Lauf, bevor die Größe gesperrt ist.
     - *Die Wiedergabe ist zu günstig* (A1062): Die Einträge kennen keine Kampfgrenzen; zwei Einsätze desselben
       Kampfs können auf einen Begleiter fallen. Im Spiel teilen sich weniger Begleiter einen Kampf ebenso. Ein Einsatz,
       in dem ein Begleiter fiel, zählt nur seine LP bis zum Sturz; deshalb geht ein Lauf mit Sturz nie als Wiedergabe
@@ -1609,8 +1642,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
         widersprach A807.
       - (2) *Option falsch, die LP-Reihenfolge schwächt den Kader im Kampf:* Bei voller Größe widerlegt, dort gilt sie
         nicht (*Volle Größe*). Im verkleinerten Kader teilweise: Ein Begleiter mit vielen LP ohne Schwäche des Bretts
-        verlängert einen Kampf. Widerlegt für die erste Abdeckung: Rollen und je Schwäche ein Treffer gehen vor. Preis:
-        Über den Kern hinaus zählt die zweite Abdeckung einer Schwäche weniger als die LP.
+        verlängert die Kämpfe gegen die Gegner, deren Schwäche keiner trifft, um 3 bis 5 % [Schätzung: *Was eine
+        fehlende Schwäche kostet*]. Die Rechnung trägt diese Verlängerung, bevor sie eine Größe zulässt.
       - (3) *Ausgeliefert, und nichts ändert sich, warum?* Auf Brett 3 bleibt Score nach der Hüllkurve bei 14, weil erst
         8 tragen; das gilt, bis zwei Läufe je Brett und Rangstufe gezählt sind (danach *Score mit Risiko*). Sichtbar
         wird das an der Zeile „crucible team: size - …“ unter Score mit der Zahl, die trägt. Eine Änderung zeigt sich,
@@ -1626,7 +1659,7 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
         „of … runs counted“.
     - *Safe win (A1060):* (1) *Kein Defekt:* widerlegt – am 13.12. wählte Safe win 14 Begleiter auf Rang 16 und 17, ohne
       jeden Bonus aus dem Kader, wie Score. (2) *Option falsch, Nachzügler kosten Punkte:* auf Reserveplätzen nur über
-      die Kampfdauer (Schätzung unter *Warum nur dort*); Größe, Gattung und Kern bleiben. Wo die Prüfung einen
+      die Kampfdauer (Schätzung unter *Warum nur dort*); Größe und Kern bleiben. Wo die Prüfung einen
       Nachzügler zurückweist, bleibt der Stärkere. (3) *Ausgeliefert, und nichts ändert sich, warum?* Auf Brett 3 trägt
       nach der Hüllkurve erst eine Größe ohne Punkte (*Was Score auf Brett 3 erreichen kann*: erst 8), und keiner steht
       unter der Levelgrenze: Bis zwei Läufe je Brett und Rangstufe gezählt sind, wählt Safe win dann denselben Kader wie
@@ -1636,7 +1669,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   - *Tragende Annahmen:*
     - (a) Ein kleinerer Kader verliert im Lauf nicht mehr LP als der volle. Die Hornwahl setzt je Kampf bis zu drei ein,
       gleich welche Größe; die Zahl der Einsätze hängt an den Kämpfen, nicht an der Kadergröße. Unbelegt für kleine
-      Kader, weil jeder gemessene Lauf 14 trug. Zwei Abweichungen vom Modell: Die Hornwahl (K6) wählt nach Schaden mit
+      Kader: Die gemessenen Läufe trugen zehn bis fünfzehn Begleiter, je die volle Größe ihres Bretts; ein einziger auf
+      Brett 2 trug sechs (A899), und seine Verluste sind nicht einzeln festgehalten. Zwei Abweichungen vom Modell: Die Hornwahl (K6) wählt nach Schaden mit
       eigener LP-Prüfung und verteilt die Einsätze nicht so günstig wie `CarriesLosses`; fehlt im kleinen Kader eine
       Schwäche, dauern Kämpfe länger. Puffer ist der eine Begleiter in Reserve. *Wenn sie nicht stimmt:* Fällt ein
       Begleiter, lernt `RecordFamiliarLoss` den Einsatz mit allen LP, die er hatte; dieser Einsatz ist danach nur
@@ -1665,9 +1699,8 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   bringt In Unterzahl, wo Score, Safe win oder Level ohne Nachzügler auf eine Stufe verkleinert (Brett 3: höchstens
   sieben; die Stufen je Brett aus `XBMContent.BonusPoints`). Das Reihum vergleicht mit dem Kader beim
   Öffnen des Fensters (A806), nicht mit dem nach „Apply". Die Abrechnung hebt den gelernten Rang (A799). Die Punkte von
-  In Unterzahl und des Teams einer Gattung liest das Kaderfenster für das Brett des Agenten (A807): Das Brett, auf dem
-  der Spieler steht, gibt es im Kaderfenster nicht; mit ihm brächten weder die kleinere Größe noch ein Team einer
-  Gattung je einen Punkt.
+  In Unterzahl liest das Kaderfenster für das Brett des Agenten (A807): Das Brett, auf dem
+  der Spieler steht, gibt es im Kaderfenster nicht; mit ihm brächte die kleinere Größe nie einen Punkt.
   *Falsifikation:* (1) *Kein Defekt:* widerlegt – am 14.11.2026 (Builds 13e4a15d0 und fcd5c89c3) blieben die Begleiter
   unter dem Cap bis auf zwei zu Hause, er wählte selbst. (2) *Bauart falsch – die Gefährdung misst nur die Verluste der
   Begleiter, nicht den Spieler:* Der Spieler ist im Brett durch K8, K15 und den Wegtest geschützt, die mit seinen
@@ -1712,9 +1745,9 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
       Gefährdung auf, ohne dass einer levelt. Ist Level gewählt und nicht angeboten, spielt RSR auf diesem Brett Safe
       win (sicher, dann Punkte, Z28, A1060). Stehen alle auf Rang 25, gilt *Nach dem Höchstrang* (Größe nach der
       Hüllkurve mit einem in Reserve, nie nach der Chance von Z29).
-  - *Score* wird angeboten, wenn ein Begleiter den Cap erreicht. Steht keiner darauf, wählt Score nur unter Größen und
-    Teams einer Gattung, die gemessen ungefährdet sind (`TeamEndangered` false): Die Chance über der Hälfte (Z29) wählt
-    dort unter den ungefährdeten Größen, ein Team einer Gattung zählt nur ungefährdet, in jeder Größe. Angeboten wird
+  - *Score* wird angeboten, wenn ein Begleiter den Cap erreicht. Steht keiner darauf, wählt Score nur unter Größen,
+    die gemessen ungefährdet sind (`TeamEndangered` false): Die Chance über der Hälfte (Z29) wählt
+    dort unter den ungefährdeten Größen. Angeboten wird
     Score dann, wenn der Kader, den es so spielen würde, gemessen ungefährdet ist. „Ungemessen" oder „gefährdet" ist
     nicht „absolut sicher". Ist Score gewählt und nicht angeboten, spielt RSR Safe win. Grund der Wahl unter den
     ungefährdeten: Prüfte das Angebot nur den Kader nach der Chance, fiele Score ganz weg, sobald die Chance eine
@@ -1731,7 +1764,7 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
     auf dem sie trüge, böte sie nicht mehr von selbst an (*Gespeichert bleibt seine Wahl*). (B) Gebaut: nur tragende
     Ziele, eine nicht angebotene Wahl spielt Safe win, das Fenster sagt warum. (C) Score nach der Chance (Z29) anbieten:
     verworfen, seine Vorgabe verlangt ohne Begleiter am Cap „absolut sicher“ (*Score*). (D) Gebaut, als Teil von (B):
-    ohne Begleiter am Cap wählt Score nur unter gemessen ungefährdeten Größen und Teams; prüfte das Angebot dagegen den
+    ohne Begleiter am Cap wählt Score nur unter gemessen ungefährdeten Größen; prüfte das Angebot dagegen den
     Kader nach der Chance, fiele Score weg, wo eine ungefährdete Größe Punkte trüge (*Score*).
   - *Abwägung im Kampf:* (B) stärkt: Nur Ziele, die auf diesem Brett tragen, stehen zur Wahl, und eine fehlende Wahl
     spielt sicher. Schwäche: Wo Score nach der Chance kleiner gespielt hätte, spielt RSR Safe win, mit weniger Punkten
@@ -1809,7 +1842,7 @@ und je Gattung, die eine Mechanik des Bretts verlangt, ein Begleiter (*Gattungen
   weiter; geht ein Abgang nicht, hört RSR auf. Jede Stufe steht in der Spur („crucible team: …"); bestätigen und
   schließen tut er das Fenster selbst.
 - *Gegenthese (die Wahl übersieht Stärke):* Unter Level entscheidet der Rang, unter Score und Safe win entscheiden
-  Rollen, je Schwäche der stärkste und dann die LP auf dem Kampfrang (*Bauart – eine Gefährdungsprüfung, je Ziel eine
+  die Rollen und dann die LP auf dem Kampfrang, mit dem Preis nicht getroffener Schwächen (*Bauart – eine Gefährdungsprüfung, je Ziel eine
   Reihenfolge und ein Auffüllen*); im Kampf wählen B3 und K6 je Kampf nach Schaden. Nicht widerlegt bleibt, dass unter
   Level ein schwacher Begleiter einen starken verdrängt; darum prüft Level die Gefährdung und ändert nur auf Klick.
 - *Gegenthese (Absturz durch Spielfunktionen):* `TogglePet` ist die Funktion des Fensters selbst, Daedalus ruft sie im
@@ -2037,7 +2070,9 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
      15 s, der Cast landet innerhalb seiner Wirkzeit.
   10. Ist dein Begleiter versteinert (ein Status mit „Petrification" im englischen Namen), die Bestien-Goldnadel auf ihn.
   11. Gegen einen Gegner mit Boss-Symbol, solange kein Liquid Constitution steht, das Bestien-Ausdauermittel auf dich.
-  12. Stärkung (zweite Einstellung), nur im Endkampf: jedes Mittel der Art Stärkung (*Welche*: Bestien-Stärkungs-,
+  12. Stärkung (zweite Einstellung), nur im Endkampf – außer dem Bestien-Flinkheitsmittel, das auch davor unmittelbar vor
+      dem Grimoire der Unantastbarkeit oder der Bestien-Heiltranksammlung geht („Über das Brett“, *Wechselwirkungen*,
+      (4)) –: jedes Mittel der Art Stärkung (*Welche*: Bestien-Stärkungs-,
       -Zauber-, -Aufbraus-, -Wendigkeits-, -Verkürzungs- und -Flinkheitsmittel, Bestien-Feder, Bestien-Blutsaugerserum,
       dazu die Ungezähmten Bestien-Stärkungs-, -Zauber-, -Aufbraus- und -Wendigkeitsmittel, soweit *Ungezähmte Mittel*
       sie zulässt), solange sein Status nicht steht, auf dich. Schutz-, Heil- und Resistenzmittel geben dir ebenfalls
@@ -2143,9 +2178,9 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
   alle so erkannt sind, kommt keine Sammlung mehr.
 - *Gegenthesen:*
   - Gegenstände sind ein Vorrat für das ganze Brett. Teilweise widerlegt: Heilung erst an deiner Trankschwelle und die
-    kleinste passende zuerst; Reraise und Sandstill sind Versicherung, die nur vor dem Fall zählt; Schutz nur gegen
-    angekündigte Treffer; nach dem Endkampf ist der Vorrat wertlos, außer für die Gegenstandsboni (*Der Endkampf*).
-  - Schutz gegen jeden Angriff statt nur gegen angekündigte: Solange der Begleiter die Feindseligkeit hält (K9, ab Werk
+    kleinste passende zuerst; Reraise und Sandstill sind Versicherung, die nur vor dem Fall zählt; Schutz vor dem
+    Endkampf nur gegen angekündigte Treffer und in geplanten Kämpfen (Regel 6); nach dem Endkampf ist der Vorrat wertlos, außer für die Gegenstandsboni (*Der Endkampf*).
+  - Schutz in jedem Kampf gegen jeden Angriff statt nur dort, wo Regel 6 ihn vorsieht: Solange der Begleiter die Feindseligkeit hält (K9, ab Werk
     an), trifft dich ein Tankbuster selten, und jeder Gegenstand wirkt einmal. Nicht widerlegt bleibt der Preis: Ein
     unangekündigter großer Treffer findet keinen Schutz.
   - Der Schutz für den Begleiter fehlt dir später. Er geht nur, wenn sein Fall droht; dann ziehst du die Feindseligkeit
@@ -2169,7 +2204,7 @@ Einsatz über das ganze Brett: „Plätze über das Brett“.
     Schaden bleiben liegen und verfallen. Abgelöst durch (B).
   - (B) Gebaut (A551 bis A555): die Regeln 1 bis 13 unter *Wann, einer zur Zeit, in dieser Reihenfolge*, unter dem
     Vorbehalt von K15 – Sicherheit zuerst, Schaden in den Kampf, in dem er am meisten bringt.
-  - (C) Schutz gegen jeden Angriff statt nur gegen angekündigte: verworfen (*Gegenthesen*, zweiter Punkt) – jeder
+  - (C) Schutz in jedem Kampf gegen jeden Angriff, nicht nur im Endkampf und in geplanten Kämpfen: verworfen (*Gegenthesen*, zweiter Punkt) – jeder
     Gegenstand wirkt einmal, und solange der Begleiter die Feindseligkeit hält, trifft dich ein Tankbuster selten.
 - *Abwägung im Kampf:* (B) stärkt: Sicherheit zuerst – Heilung unter der Trankschwelle, Mittel gegen Gift und Blindheit, Schutz
   gegen angekündigte Treffer –, der Rest im Kampf, in dem er am meisten bringt. Schwäche: einer zur Zeit (Falsifikation
@@ -2223,24 +2258,24 @@ nach dem Endkampf übrig ist, ist wertlos, außer für die Gegenstandsboni (*Der
   zählt. Beide messen das Ende an derselben Größe: der Zeit, bis der letzte Gegner im Kampf fällt, korrigiert um den
   gemessenen Fehler der Vorhersage je Gegner (`PackTimeToKillCorrected`, Konzept 03, *Die korrigierte Restzeit der Gruppe*);
   ist sie unbekannt, öffnet das Fenster für Schaden und Stärkung an der Zeit des Gegners mit den meisten LP, das der
-  Heilung nicht. *Bisher* zählte jedes Fenster nur seine eigenen Gegenstände und maß das Ende an je einer anderen Größe:
-  Hielt er drei Heil- und drei Schadensgegenstände, öffneten beide rund vier GCDs vor dem Ende, die Heilung kam in der
-  Reihenfolge zuerst, und wartende Schadensgegenstände verfielen mit dem Brett. *Preis:* Ein Schadensgegenstand, der
+  Heilung nicht. *Preis:* Ein Schadensgegenstand, der
   auf weitere Gegner wartet, geht um die Zahl der Heilgegenstände früher und trifft vielleicht weniger von ihnen;
-  verfallen wäre er sonst ganz. *Optionen:* (0) Nullvariante: getrennte Fenster, Folge unter *Bisher*. (A) Ein Fenster
+  verfallen wäre er sonst ganz. *Optionen für das Fenster:* (0) Nullvariante: getrennte Fenster, jedes nur für seine
+  eigenen Gegenstände – mit drei Heil- und drei Schadensgegenständen öffnen beide rund vier GCDs vor dem Ende, die
+  Heilung kommt in der Reihenfolge zuerst, und wartende Schadensgegenstände verfallen mit dem Brett. (A) Ein Fenster
   für alle, die Heilung zuerst: Ein Treffer nach der Heilung senkt LP, die schon aufgefüllt waren. (B) Gewählt: die
   Heilung behält ihr Fenster am Ende, Schaden und Stärkung öffnen um die Heilgegenstände früher. *Falsifikation:* Kein
-  Defekt? Widerlegt am Code: Beide Fenster zählten je nur ihre Art. Option falsch? Die Gegenthese: Der Schaden sollte
+  Defekt? Widerlegt: Getrennte Fenster vergeben dieselben GCDs zweimal. Option falsch? Die Gegenthese: Der Schaden sollte
   zuletzt gehen, weil er auf Gegner wartet, die noch kommen. Im Endkampf zählt aber die Gesundheit am Ende für die
   Wertung, und ein Treffer nach der Heilung nimmt ihr einen Teil; ein Schadensgegenstand, der zuletzt geht, verfällt,
   sobald der Kampf vor seinem GCD endet. Widerlegt. Ausgeliefert, und nichts ändert sich? Hält er im
-  Endkampf keine Heilung, ist das Fenster für Schaden und Stärkung so groß wie bisher plus dem GCD des Eintreffens; mit
-  Heilung öffnet es um ihre Zahl früher. Tragende Annahme: Die Restzeit bis zum Fall des letzten Gegners ist im Endkampf
+  Endkampf keine Heilung, ist das Fenster für Schaden und Stärkung nur um den GCD des Eintreffens größer als ein
+  getrenntes; mit Heilung öffnet es um ihre Zahl früher. Tragende Annahme: Die Restzeit bis zum Fall des letzten Gegners ist im Endkampf
   bekannt, bevor das Fenster öffnet; sonst öffnet es an der Zeit des Gegners mit den meisten LP. Messweg: Die Spur eines
   Schadensgegenstands nennt die Größe des Fensters in GCDs und die Zahl der Gegenstände, die es teilen („items held
   share them“), das Fenster um eins größer; die Vorhersage
   `crucible-final-window-shared` prüft, dass das gemeinsame Fenster läuft, nicht die Reihenfolge der Gegenstände.
-  *Optionen:* (0) Nullvariante: Heilung nur unter der Trankschwelle (Regel 1); was übrig ist, verfällt nach dem
+  *Optionen für die übrige Heilung:* (0) Nullvariante: Heilung nur unter der Trankschwelle (Regel 1); was übrig ist, verfällt nach dem
   Endkampf – seine Meldung vom 07.11.2026. (A) Jeder übrige Heilgegenstand sofort, ohne Grenze der Überheilung: Er
   heilt nur, was dir fehlt, der Rest verfällt. (B) Gebaut: der größte, der nicht überheilt, auch über der
   Trankschwelle; im Endkampf im Fenster vor seinem Ende. (C) Im Endkampf alles bei Beginn: Die Heilung der Begleiter
@@ -2604,9 +2639,8 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
        equipment und verbrauchsgegenständen gegen bessere angebote im shop? wurde das berücksichtigt?“):* Bezahlbar
        ist ein Tausch mit dem Erlös des verkauften Stücks (Preis minus Verkaufspreis); gewertet wird der Gewinn je
        netto ausgegebener Marke. Der Laden tauscht, solange ein Tausch auf der Skala gewinnt, nicht nur einmal je
-       Besuch: Jeder Tausch wird gegen das dann Gehaltene neu gewogen. „Buy“ hält vor jeder Tauschzeile an, bis ihr
-       Stück verkauft ist; der Status nennt das Stück, das zuerst zu verkaufen ist (A1011). Danach wiegt der Laden neu,
-       und der Platz ist frei. Jede Empfehlung des Ladens steht mit ihrem Grund in der Spur.
+       Besuch: Jeder Tausch wird gegen das dann Gehaltene neu gewogen. Der Klick verkauft das Stück jeder Tauschzeile, bevor er
+       sie kauft (*Ausführung*); der Status nennt das Stück, das zuerst geht (A1011). Jede Empfehlung des Ladens steht mit ihrem Grund in der Spur.
      - *Verkaufbarer Vorrat, mehrere gegen mehrere (A1014; seine Frage vom 06.12.2026:
        „wird bei kauf/verkauf nur je ein gegenstand bewertet? oder werden auch mehrere gegenstände verkauft/gekauft?“):*
        Vor der Wahl bildet der Laden einen Vorrat aus gehaltenen Stücken ohne Nutzen auf dem restlichen Weg, Stück für
@@ -2615,8 +2649,8 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
        Stücke unter *Nie verkauft*. Die Wahl der Käufe rechnet mit den Plätzen und dem Erlös des Vorrats. Verkauft
        wird danach nur, was die gewählten Käufe brauchen: je Art so viele Stücke, wie die Käufe Plätze über die freien
        hinaus belegen, dann für fehlende Marken, das teuerste zuerst. Was nur für Marken nicht gehen darf (*Nie
-       verkauft*), zählt mit seinem Erlös auch nicht in die Marken der Wahl. „Buy“ hält an, bis die Verkäufe getan
-       sind; danach wiegt der Laden neu.
+       verkauft*), zählt mit seinem Erlös auch nicht in die Marken der Wahl. Der Klick verkauft zuerst (*Ausführung*);
+       danach wiegt der Laden neu.
        - *Kaufwahl auf der Skala (A1253):* Welche Angebote und welche Verkäufe von Stücken mit Wert zusammen am meisten
          bringen, bestimmt eine Suche mit Verzweigen und Begrenzen. Startpunkt ist die beste schrittweise Wahl (je Schritt
          das Angebot mit dem höchsten Wert je Marke, von jedem ersten Angebot aus), sie kann also nie schlechter werden.
@@ -2646,7 +2680,7 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
          und müssen nicht gesucht werden. C geht darin auf. Der „Tausch mehrere gegen eins“ (A1015) läuft danach weiter,
          für die Käufe außerhalb der Skala.
        - *SWOT:* Stärke: teure Angebote werden erreichbar (zwei Teile ohne Nutzen für einen Meisterschild),
-         Plätze für mehrere Käufe frei. Schwäche: mehr Verkäufe von Hand. Chance: Der Erlös deckt die Heilung, die der
+         Plätze für mehrere Käufe frei. Schwäche: je Verkauf eine Rückfrage des Spiels, die du bestätigst. Chance: Der Erlös deckt die Heilung, die der
          Laden sonst nicht bezahlen konnte. Bedrohung: ein Stück, dessen Nutzen die Skala nicht zählt (Tempo jenseits
          der Auto-Angriffe), geht. Gemildert: Die Empfehlung nennt jedes Stück mit Grund.
        - *Falsifikation, ausgeliefert und nichts ändert sich?* Wenn nichts im Vorrat ist (alles hat Wert) oder die Käufe
@@ -2668,7 +2702,7 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
          Tausche belegen oder freigeben, zählen beim Verkauf aus dem Vorrat mit, damit kein Kauf ohne Platz bleibt.
        - *Verbesserung:* Sicherheit – zwei schwache Schutzteile für ein starkes, das erst ihr gemeinsamer Erlös
          bezahlt; Tempo, soweit die Skala es zählt; Punkte bleiben geschützt (*Nie verkauft*).
-       - *SWOT:* Stärke: Sicherheit steigt, wo sonst nur ein Stück wiche. Schwäche: mehr Verkäufe von Hand. Chance:
+       - *SWOT:* Stärke: Sicherheit steigt, wo sonst nur ein Stück wiche. Schwäche: je Verkauf eine Rückfrage. Chance:
          teure starke Teile werden erreichbar. Bedrohung: Der Wert eines Stücks, den die Skala nicht wiegt, geht
          verloren („Wirkungen außerhalb der Skala“).
        - *Gegenthese:* Einzeln gewogen, unterschätzt die Summe den gemeinsamen Wert zweier Stücke, die zusammen
@@ -2692,7 +2726,7 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
        Unantastbarkeit in Lauf 2 vom 05.12.2026, „Zwei Läufe auf Brett 3“), folgt daraus, dass ohne Gegenstandsbonus auf
        dem Spiel dort jeder wirkende Gegenstand geht.
      - *Verkauf für die Beute:* Verkauft werden außerdem Stücke ohne Nutzen auf dem restlichen Weg, wenn der erwartete
-       Zufluss bis zum Endkampf mehr Plätze verlangt, als frei sind (je Art, Ausrüstung mit 0,89 je Fenster gemessen):
+       Zufluss bis zum Endkampf mehr Plätze verlangt, als frei sind (je Art, nach Regel 1, *Zufluss gemessen*):
        - *Ohne Nutzen* heißt: Die Skala gibt dem Stück gegen das übrige Gehaltene keinen Wert, und es steht nicht
          unter *Nie verkauft*.
        - *Höchstens so viele*, wie der Zufluss Plätze verlangt, zuerst das mit dem höchsten Verkaufspreis.
@@ -2853,9 +2887,10 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
        Teilweise widerlegt: Die Skala wiegt das Tempo, soweit es deine Last senkt (A830); Block, Aufsaugen und Status
        nach einem Ereignis wiegt sie ebenfalls (A1017, „Wirkungen außerhalb der Skala“); was sie nicht wiegt, nennt
        die Empfehlung („not weighed“). Preis: ein ungewogener Nutzen des verkauften Teils.
-     - *SWOT des Verkaufs:* Stärke: mehr Schutz oder Punkte für dieselben Marken. Schwäche: Jeder Tausch kostet einen
-       Klick mehr (Verkauf von Hand). Chance: Teure Teile werden erreichbar. Bedrohung: Er verkauft und kauft dann
-       nicht; dann fehlt das Stück. Gemildert: Die Empfehlung nennt beides in einer Zeile, „Buy“ hält vor der Zeile.
+     - *SWOT des Verkaufs:* Stärke: mehr Schutz oder Punkte für dieselben Marken. Schwäche: Jeder Tausch kostet
+       eine Rückfrage mehr. Chance: Teure Teile werden erreichbar. Bedrohung: Verkauft, aber nicht gekauft; dann fehlt
+       das Stück. Gemildert: Der Klick führt Verkauf und Tauschkauf zusammen aus („Nichts verkaufen, was eben gekauft
+       wurde …“), und die Empfehlung nennt beides in einer Zeile.
 - *Mechanik (belegt):* Zehn Plätze für Gegenstände (`InstanceContentCrucibleOfTheUnbroken.Inventory`), zehn für
   Ausrüstung. Ist ein Platz der Art belegt, fragt das Spiel beim Nehmen, wovon du dich trennst, und nennt dabei alles
   Gehaltene. Ein Beispiel ist das Fenster `XBMContentsItemDispose` in seiner Spur vom 03.12.2026, 20:39:
@@ -2928,7 +2963,7 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
     Sand der Zeit 315 Marken). Daedalus b32005d verkauft im Laden mit den Rückrufen [3, k] (Gegenstand auf Platz k)
     und [4, k] (Ausrüstung auf Platz k). Das Spiel fragt dabei nach. Der Erlös steht je Stück im Blatt und ist kein
     fester Anteil des Kaufpreises: Bestien-Heiltrank III 113 von 250 Marken, Bestien-Heiltranksammlung 189 von 210
-    (`XBMItem` 78 und 140, `SellPrice`, xivapi v2 am 17.12.2026). In seiner Spur kommt kein Verkauf vor.
+    (`XBMItem` 78 und 140, `SellPrice`, xivapi v2 am 17.12.2026).
   - (7) *Verbund:* (1), (2), (4) und (6) zusammen, dazu die Berichtigung der Ausrüstungsplätze.
   - *Rückbau:* Jeder Teil hängt an der Einstellung des Ladens oder des Schatzes, beide ab Werk an.
 - *Abwägung im Kampf:*
@@ -2958,8 +2993,9 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
     - *Stärke:* Wo ein Platz gebraucht wird, bringt ein Stück ohne Nutzen im Laden Marken statt nichts.
     - *Schwäche:* Ein verkauftes Stück fehlt den zehn Teilen am Ende (Sammelleidenschaft, zehn Ausrüstungsteile).
     - *Bedrohung:* Die Rückfrage nennt ein anderes Stück; RSR hält dann an (*Ausführung* oben).
-    - *Konstruktion:* RSR empfiehlt Verkauf nur, wo ein Platz gebraucht wird; der Zufluss füllt ihn wieder. Verkaufen
-      bleibt sein Klick im Spielfenster, wie das Abwerfen.
+    - *Konstruktion:* Vor dem letzten Laden verkauft die Liste nur, wo ein Platz oder die Marken gebraucht werden; der
+      Zufluss füllt den Platz wieder. Im letzten Laden gilt *Im letzten Laden und durch RSR selbst*. Jeder Verkauf
+      beginnt mit seinem Klick und endet mit seinem „Ja“ auf die Rückfrage.
   - *(7) Verbund:* Er vereint die Stärken. Die Schwäche von (2) beseitigen drei Konstruktionen:
     - Schutz gegen ein zweites Leben, gegen tödliche und übrige Zustände (Schritte 1, 2 und 4 des Ladens) zählt jeden
       freien Platz. Die Beute bringt ihn nicht verlässlich.
@@ -2968,12 +3004,12 @@ hält, rechnet mit ihm. Das betrifft Kauf, Beute, Schatz und Einsatz.
     - Der letzte Laden vor dem Endkampf hat keinen Vorbehalt.
 - *Im Kampf, nachgerechnet:*
   - *Brett 2, 30.11.2026:* Erster Laden, sieben Plätze frei. Bis zum Endkampf liegen drei Beutefenster (Kämpfe 8, 10
-    und 11), mit dem Brutto-Mittel 1,78 als oberer Grenze höchstens 5,3 Gegenstände erwartet (das Mittel der
-    Gegenstände, die einen Platz halten, *Was gilt (Verbund)*, 1, *Nur was einen Platz hält*, ist nicht gemessen). Damit
-    bleibt mindestens ein
-    Platz für Käufe der Skala: ein Trank statt zwei Tränken und Grimoire.
-    - Nach Kampf 10 hält er acht, und die Bestien-Heiltranksammlung nach Kampf 11 passt ohne Abwurf; danach hält er
-      neun.
+    und 11), mit dem Anfangswert 1,24 also 3,7 Gegenstände erwartet: Drei Plätze bleiben für Käufe der Skala, so viele,
+    wie er füllte. Der Vorbehalt allein hätte diesen Lauf nicht geändert; ihn ändern die erwartete Heilung (dreimal 13 %
+    weniger Bedarf, also eher das Grimoire als der zweite Trank) und Regel 3:
+    - Nach Kampf 10 hält er zehn, und die Beute nach Kampf 11 brächte im Mittel 1,24. In Kampf 11 trinkt K8 deshalb den
+      kleinsten Heiltrank, der nicht überheilt, sofern „Sparsamkeit“ nicht mehr steht; die Bestien-Heiltranksammlung
+      passt ohne Abwurf.
     - Der Laden vor dem Endkampf erwartet keine Beute mehr. Er hat einen Platz für Bestien-Heiltrank III oder die
       Sammlung, die im Endkampf heilen, was dir dann fehlt.
   - *Brett 3, 03.12.2026, 20:39:* Zehn Ausrüstungsteile gehalten. Der Schatz misst den Lichtmantel (~9 %) am
@@ -3097,11 +3133,13 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
      in 83 s, Riesenwurm 0 y in 32 s) und folgt einem Gegner, der zu dir läuft (Behemoth 17:38:19 bis 17:38:21, rund
      3 y). Unter Zähnefletschen wird also dort gekämpft, wo der Begleiter steht, unter Provozieren dort, wo du stehst.
      Ein Zähnefletschen bei Begleiter am Gegner lässt ihn stehen (17:38:25,8, Begleiter 3,8 y vom Gegner, Mitte zu
-     Mitte; der Mitschnitt kennt keine Trefferkreise). Sticky Tongue, das Entfesseln der Karpfenkröte, zieht sein Ziel
-     an den Begleiter (Wirktext 44996: „Draws target to familiar“); anders als Zähnefletschen nennt der Wirktext keine
-     Feindseligkeit, das Ziel läuft danach nach diesem Punkt zu dem, der sie hält. Ob die 750 Potenz des Entfesselns
-     die Feindseligkeit des Begleiters über deine heben, ist unbelegt (kein Sticky Tongue in seinen Mitschnitten bis
-     16.12.2026; die Karpfenkröte kämpfte am 13.12. ohne Entfesseln).
+     Mitte; der Mitschnitt kennt keine Trefferkreise). Sticky Tongue, das Entfesseln der Karpfenkröte („Spitze Zunge“,
+     Aktion 44996), zieht sein Ziel laut Wirktext an den Begleiter („Draws target to familiar“), verschob aber in
+     keinem der acht Einsätze vom 05. bis 20.12.2026 etwas: Das Baumschrat-Ebenbild blieb 13,4 y vom Begleiter stehen,
+     das Montisaurus-Ebenbild 4,8 y, und die Aasbrühe, der einzige kleine Gegner, lief aus 9,5 y in gleichem Tempo auf
+     ihrem Weg weiter. Eine Feindseligkeit nennt der Wirktext nicht. In vier Einsätzen griff das Ziel dich vorher an:
+     dreimal danach weiter dich, einmal, bei 99 % seiner LP, den Begleiter – so früh im Kampf genügen dafür die 750
+     Potenz.
   2. Zähnefletschen und Provozieren haben je eine eigene Abklingzeit von 15 s, obwohl das Aktionsblatt beiden die
      Gruppe 81 gibt (46750, 46751): Zähnefletschen kam 0,75 s und 1,8 s nach Provozieren (17:39:12,03 und 12,78;
      17:39:30,23 und 32,01), dieselbe Aktion nie unter 15,0 s (C252).
@@ -3154,8 +3192,8 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
      Steht der Begleiter in deiner Reichweite von dir, hältst du bis zur Ankunft plus Vorlauf (Zähnefletschen ist dann
      bereit, 4 verlangt es); sonst lässt 6 kein Zähnefletschen durch, und du hältst bis zum Tod des Ziels (korrigierte
      Zeit bis zum Tod, `GetCorrectedTTK`; unbekannt: kein Heranholen). Ebenso auf einem Horn, auf dem Zähnefletschen
-     nach Lage nicht kommt („Only use Snarl and Challenge on Last Horn“). Der Verlust in einem Fenster ist der größere
-     aus gemessener Rate beim Halten mal Fenster und größtem Treffer dieses Kampfs („Messung“). *Warum
+     nach Lage nicht kommt („Only use Snarl and Challenge on Last Horn“). Der Verlust in einem Fenster ist das Größte
+     aus gemessener Rate beim Halten mal Fenster, größtem Treffer dieses Kampfs und Summe der Angreifer („Messung“). *Warum
      nicht bis Zähnefletschen bereit ist, auch nach dem Heranholen:* Dann holt RSR heran, solange deine LP einen
      Vorlauf über der Untergrenze tragen; steht der Begleiter weit weg, hält 6 die Ablöse zurück, und 3 schickt den
      Gegner kurz nach der Ankunft zurück – beide Aktionen verbraucht, kaum ein Schlag gelandet, die Deckung während
@@ -3232,20 +3270,17 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
      deinem Ziel (es muss kaum laufen). Sonst hält 6 zurück, und du trägst, bis 1 oder 3 greift. Für eine Art, die
      nach Zähnefletschen nicht zum Begleiter lief („Selbstkontrolle“, „Zurückhalten (6)“), hält 6 in diesem Gebiet
      nicht mehr zurück. *Sticky Tongue, nicht zurückgehalten (A1220):* 6 gilt nicht für das Entfesseln der
-     Karpfenkröte, obwohl es dein Ziel an den Begleiter zieht (Mechanik 1). Grund: Es verschiebt den Körper, nicht die
-     Feindseligkeit. Hältst du sie, läuft das Ziel zu dir zurück; die Lücke ist sein Rückweg, und darin trifft es dich
-     nicht. Hält der Begleiter sie, lief es ohnehin zu ihm, und das Heranholen (4) wägt sein Fenster selbst.
-     Zurückhalten kostete dagegen Schutz: Die gesenkte Treffsicherheit des Entfesselns zählt als Schutz („Gebaut,
+     Karpfenkröte. Grund: Der Zug des Wirktexts blieb in allen acht gemessenen Einsätzen aus (Mechanik 1). Zöge es
+     einen Gegner doch, verschöbe es den Körper, nicht die Feindseligkeit: Hältst du sie, läuft das Ziel zu dir zurück
+     und trifft dich auf dem Weg nicht; hält der Begleiter sie, lief es ohnehin zu ihm, und das Heranholen (4) wägt
+     sein Fenster selbst. Zurückhalten kostete dagegen Schutz: Die gesenkte Treffsicherheit des Entfesselns zählt als Schutz („Gebaut,
      Stufe 2“, Konzept 01, C4), und das Horn wartete mit ihm auf einen Platz des Begleiters, den er im Kampf kaum
      ändert. *Optionen:* (0) belassen – gewählt. (A) wie Zähnefletschen zurückhalten, solange es dein Ziel aus deiner
-     Reichweite zöge – kostet Schutz und 750 Potenz gegen einen Rückweg ohne Treffer. (B) zurückhalten, nur wo
-     gemessen ist, dass eine Art nach dem Zug beim Begleiter bleibt – kein solcher Fall gemessen, und auch dann wägt 4
-     das Heranholen. *Falsifikation:* Kein Defekt? Gilt für Mechanik 1: Die Feindseligkeit entscheidet, wo gekämpft
-     wird, und der Zug ändert sie nach dem Wirktext nicht. Option falsch, weil die 750 Potenz die Feindseligkeit an den
-     Begleiter geben? Dann hält er sie wie nach eigenem Schaden (Mechanik 3), das Ziel bleibt bei ihm, und 4 wägt das
-     Heranholen wie bei jedem Gegner, den er so hält; eine eigene Sperre bräuchte das nicht. Ausgeliefert, und nichts
-     ändert sich: Es ändert sich nichts, gewählt ist (0). Tragende Annahme: Nach dem Zug läuft das Ziel zu dem, der
-     seine Feindseligkeit hält; geprüft im ACT-Mitschnitt (A1220).
+     Reichweite zöge – kostet Schutz und 750 Potenz gegen einen Zug, der nicht kam. (B) zurückhalten, nur wo
+     gemessen ist, dass eine Art nach dem Einsatz zum Begleiter läuft – kein solcher Fall gemessen, und auch dann wägt 4
+     das Heranholen. *Falsifikation:* Option falsch, weil die 750 Potenz die Feindseligkeit an den Begleiter geben? Das
+     kam einmal vor (Mechanik 1); er hält sie dann wie nach eigenem Schaden (Mechanik 3), und 4 wägt das Heranholen wie
+     bei jedem Gegner, den er so hält; eine eigene Sperre bräuchte das nicht.
   - *Vorrang der knappen Endkampf-Heiler* (A590): Auf einen knappen Endkampf-Heiler kommt vor dem Endkampf kein
     Zähnefletschen außer dem nach 1 – auch nicht nach 3, nach der Ankunftsregel oder nach 6. Du trägst dann bis zur
     Untergrenze; dort deckt er dich wieder (Preis: K11, „Zähnefletschen und Campsite nach Bedarf“).
@@ -3327,7 +3362,8 @@ Jobs, Rolle) bleibt deshalb leer (CLAUDE.md, „Universell zuerst“).
     die Lücke bleibt.
   - Sahagin-Kampf (Score), 17:36:13: RSR provozierte, weil der Raptor „3336 LP in 15 s“ verlöre – der Schadensstrom
     aller Gegner mal das gemeinsame Fenster, das es nicht gibt. Provozieren war bereit; das Fenster ist der Vorlauf,
-    der Verlust darin der größte Treffer (553) oder wenig mehr [Schätzung: rund 560 bei einem Vorlauf von 2,5 s], bei
+    der Verlust darin der größte Treffer (553) oder wenig mehr [Schätzung: rund 560 bei einem Vorlauf von 2,5 s; die
+    Summe der Angreifer ist für diesen Kampf nicht nachgerechnet], bei
     1.970 LP des Raptors: kein Provozieren, die Deckung bleibt. Ungedeckt traf dich 30 s später die Furchtschwemme,
     und Gewitzt war verloren; ob die Deckung sie abgefangen hätte, ist unbelegt (Mechanik 4).
   - Wie oft 4 greift: am 14.12. in 5 Abschnitten (42 s), am 13.12. in 11 (58,5 s), in denen der Begleiter dein Ziel
@@ -3415,7 +3451,8 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   einen Kampf auf diesen Wegen noch nicht oder kennt es die Wege nicht, musst du voll herauskommen. Unter dieser
   Bedingung die Zahl, die den Begleitern zusammen die meisten LP-Anteile bringt (Summe der Anteile ihrer maximalen LP,
   je Begleiter höchstens, was ihm fehlt), und dafür die stehenden, nicht vollen, die nach *Futter an der Rast* ruhen
-  dürfen, mit dem kleinsten LP-Anteil; bei Gleichstand weniger. Sonst ruhst du allein. Das Fenster nennt die Strecke
+  dürfen: zuerst ein knapper Endkampf-Heiler (K11, *Campsite*), dann, wem die Rast am meisten bringt, dann der kleinste
+  LP-Anteil; bei gleicher Summe ruhen weniger. Sonst ruhst du allein. Das Fenster nennt die Strecke
   und ihre Last. *Futter an der Rast (A669):* Ruht ein Gefütterter, endet sein Futter – außer er aß ein
   Lilien-Simulakrum („Preserves the effects of feed when resting at a campsite"): Er ruht wie ein Ungefütterter und
   behält es. Aß er ein Lassi-Simulakrum („Completely restores HP at campsites"; consolegameswiki „Beast Feed",
@@ -3440,8 +3477,9 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
   *Last je Kampf (A661):* Am Ende jedes Kampfs merkt sich RSR je Kampf (`XBMBattleDetail`-Zeile) den Schaden, den du
   genommen hast, als Anteil deiner maximalen LP ohne Ausrüstung – zurückgerechnet mit den Stücken, die du da trugst
   (maximale LP, erlittener Schaden, physische und magische Verwundbarkeit, Ausweichen, wie K10 Laden) –, auf ganze
-  Prozent aufgerundet, nur steigend, über alle Sitzungen (gelernte Datei `CrucibleFightLoads.json`, Reiter
-  „Crucible fights"). Gelesen wird er mit der Ausrüstung von jetzt: mal (1 − erlittener Schaden), geteilt durch (1 +
+  Prozent aufgerundet, über alle Sitzungen (gelernte Datei `CrucibleFightLoads.json`, Reiter
+  „Crucible fights"). Gelesen wird der größte Wert je Rangstufe des Kaders, wo sie gemessen ist; der Höchstwert über
+  alle Läufe, der nur steigt, ist der Rückfall („Gelernte Werte und der Rang der Begleiter“). Gelesen wird er mit der Ausrüstung von jetzt: mal (1 − erlittener Schaden), geteilt durch (1 +
   maximale LP). Die Verwundbarkeiten nach Art lässt die Lesung weg, weil die Datei die Art nicht trägt; sie
   überschätzt dann, nie unter. Deine eigene Heilung zieht sie nicht ab. Zum Schaden zählen die Treffer und die Ticks
   von Schaden über Zeit auf dir (A722; das Spiel meldet die Ticks getrennt von den Treffern, bis dahin fehlten sie: im
@@ -3992,13 +4030,13 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
     55 − 35 − 50 = −30, mit Vorrat 0 – du überlebst nicht sicher, und die Fledermaus übersteht keinen Einsatz (40 unter
     45). Links ruht sie nach dem Kampf mit dir (20 % plus 45 % sind 65 %, über den 50 % des Endkampfs), sie steht danach
     bei 85 %, du gehst mit 15 % aus dem Endkampf. Empfohlen: links, die Campsite.
-  - *Verworfen:* (a) ein Plan fürs ganze Brett beim Betreten – seine Präzisierung; (b) Punkte und Marken als Ziel – er
-    nannte Gesundheit, Ausrüstung, Vorrat und Heilbedarf; (c) die Rechnung bis zum ersten Kampf des Abzweigs (A632) –
+  - *Verworfen:* (a) ein Plan fürs ganze Brett beim Betreten – seine Präzisierung; (b) Punkte und Marken als Ziel vor der Sicherheit –
+    er nannte Gesundheit, Ausrüstung, Vorrat und Heilbedarf; unter sicheren Abzweigen zählen Punkte (K15); (c) die Rechnung bis zum ersten Kampf des Abzweigs (A632) –
     sie sah nicht, was die Abzweige unterscheidet: Auf Brett 1 liegen Campsite und Schatz hinter je einem Gegner, das
     Fenster verglich zwei gleiche Gegner und nannte die Seite nicht.
   - *Gegenthese 1:* Die mittlere Last stammt aus anderen Kämpfen; der nächste ist schwerer. Jeder Kampf, den RSR
-    einmal sah, trägt seine eigene schwerste Last (A661); die Mittelung bleibt nur für Kämpfe, die es auf keinem Lauf
-    sah; ungelernte Elite und Endgegner zählen mit einer vollen Leiste, weil ein ungelernter Endkampf oft über dem
+    einmal sah, trägt seine eigene schwerste Last (A661), ein ungesehener die des schwersten gemessenen des Bretts
+    (*Felder*); die Mittelung bleibt nur, solange auf dem Brett noch kein Kampf gemessen ist; ungelernte Elite und Endgegner zählen mit einer vollen Leiste, weil ein ungelernter Endkampf oft über dem
     schwersten gemessenen liegt (K10, „Laden“, *Ungelernte Elite und Endkampf (A1214)*). *Gegenthese A663-1 (Heiler im
     Kampf):* Verlangt eine Gefahr im Gebiet einen Heiler mehr (B5), kommt ein knapper Endkampf-Heiler doch auf ein
     Horn und verliert mehr, als die Rechnung annimmt. Preis benannt: selten, und das Hornfenster zeigt es. *Gegenthese
@@ -4018,7 +4056,7 @@ RSR führt sie, auch wo andere Werkzeuge es tun (seine Vorgabe vom 05.11.2026: S
     *Abwägung im Kampf:* Die gebaute Empfehlung stärkt: Sie rechnet ab dem Feld, auf dem du stehst, über den ganzen Weg
     bis einschließlich Endkampf und nennt den Grund gegen den anderen Abzweig. Schwäche: Ein ungelernter Elite- oder
     Endkampf zählt mit einer vollen Leiste und verlangt im ersten Lauf eines Bretts öfter die Rast (*Gegenthese 1*). Chance: Jedes Ergebnis ersetzt die Schätzung. Bedrohung: RSR verliert die Spur
-    (*Gegenthese 2*). (0) gibt keine Empfehlung, (a) plant beim Betreten, (b) zielt auf Punkte statt auf Gesundheit, (c)
+    (*Gegenthese 2*). (0) gibt keine Empfehlung, (a) plant beim Betreten, (b) stellt Punkte vor Gesundheit, (c)
     sieht nur bis zum ersten Kampf. Es überwiegt die gebaute Empfehlung.
     *Falsifikation (1), kein Defekt
     ohne Empfehlung:* widerlegt durch dieselben Vorgaben und seine Frage
@@ -4120,7 +4158,7 @@ Endkampf (A585):*
   Reserve öfter zurück als nötig. Preis: ein Begleiter, dessen Dressur heilt, fehlt in einem frühen Kampf ohne Gefahr
   – dort fragt B2 ihn nicht; mit Gefahr verlangt der Kampf ihn, und er kommt.
 - *Gegenthese 2 (Maß):* Der größte Fall stammt oft aus einem Begleiter, der unter Zähnefletschen alles trug; ein
-  Heiler auf einem anderen Horn verliert weniger. Nicht widerlegt; das Maß hält eher zu oft zurück, nie zu selten.
+  Heiler auf einem anderen Horn verliert weniger. Nicht widerlegt; das Maß hält eher zu oft als zu selten zurück.
 - *Gegenthese 3 (früher Tod):* Wer die Reserve schont, kann im frühen Kampf fallen. Widerlegt, soweit RSR es sieht:
   Verlangt der Kampf heilende oder schützende Begleiter, bleiben sie; nur Schaden geht verloren.
 - *Ausgeliefert, und nichts ändert sich?* Wenn der Reserve nach dem Verlust des anstehenden Kampfs noch der des
@@ -4183,8 +4221,8 @@ dasselbe Maß wie die Reserve.
   LP, ein Einsatz dort kostete bis 522 (Rechenbeispiel wie unter *Reserve für den Endkampf*) – knapp; deckte sie dich
   dort, fehlte sie im Endkampf. *Preis:* Du trägst die Treffer dieses Kampfes selbst, bis zur Untergrenze; dort deckt
   sie dich wieder.
-- *Campsite:* Unter den Verwundeten ruhen zuerst die knappen Endkampf-Heiler, dann die am stärksten
-  verwundeten (K10). *Im Kampf:* Ein Heiler bei 60 % ruht vor einem Schadensbegleiter bei 40 %, wenn die Campsite nur
+- *Campsite:* Unter den Verwundeten ruhen zuerst die knappen Endkampf-Heiler, dann, wem die Rast am meisten
+  bringt, dann der kleinste LP-Anteil (K10, „Campsite, gebaut“). *Im Kampf:* Ein Heiler bei 60 % ruht vor einem Schadensbegleiter bei 40 %, wenn die Campsite nur
   einen mitnimmt und der Heiler knapp ist; der Schadensbegleiter verliert die Heilung, nicht den Endkampf.
 - *Verworfen:* Unersetzliche Schwächentreffer für den Endkampf zurückhalten wie die Heiler. Sie bringen dort Schaden,
   kein Überleben; früh geschont, verlängern sie die frühen Kämpfe um denselben Schaden. Die Bilanz ist offen, solange
@@ -4246,16 +4284,18 @@ jedem Kampf, der es werden kann; Preis: ein Serum oder ein Unterbrecher bleibt f
   solches Horn hält die Regel nichts zurück. *Gegenthese 2 (Preis):* In den Kämpfen davor fehlt er – ein Schadens-
   oder Schutzbegleiter mehr auf dem Horn; mit Unterbrechern im anstehenden Kampf bleibt er. *Ausgeliefert, und nichts
   ändert sich?* Vor der ersten Verlustmessung, ohne gelernte oder von BossModReborn genannte Art auf dem weiteren
-  Weg, mit zwei Seelen-Begleitern im Kader oder wenn er genug LP für zwei Verluste hat.
+  Weg, mit zwei Seelen-Begleitern im Kader oder wenn ihm nach einem Einsatz hier noch einer im
+  unterbrechbaren Kampf bleibt.
 - *Optionen:* (0) Nullvariante: kein Unterbrecher in der Reserve. Auf Brett 4 steht der einzige Seelen-Begleiter dann
   im Kampf des Administrators mit zu wenig LP oder ist gefallen, und Confound bleibt ununterbrochen (*Im Kampf*).
   (A) Den einzigen Seelen-Begleiter bis zum Kampf mit einer Unterbrecher-Art nie auf ein Horn: Er fehlt auch, wo ihm
-  danach genug bliebe. (B) Gebaut: zurückhalten, wenn er knapp ist, mit denselben Grenzen wie die Endkampf-Heiler.
+  danach genug bliebe. (B) Zurückhalten, wenn er knapp ist, mit denselben Grenzen wie die Endkampf-Heiler, aber nur nach
+  der gelernten Liste und dem Brett-Maximum: greift im ersten Lauf nicht und hält ihn auch vor leichten Kämpfen zurück.
   (C) Dazu die Arten, die BossModReborns Module als Wirkende nennen, und das Maß je erreichbarem unterbrechbarem Kampf:
   gebaut (*Erster Lauf und Maß, gebaut (A1215)*).
-  *Abwägung im Kampf:* (B) stärkt: Der einzige Seelen-Begleiter kommt mit LP in den Kampf, dessen Zauber nur er
-  unterbricht. Schwäche: Im ersten Lauf eines Bretts greift sie nicht, und das Brett-Maximum hält ihn auch vor leichten Kämpfen
-  zurück. Chance: Jede gelernte Art gilt für alle späteren Läufe. Bedrohung: Ein Zauber, der nur manchmal unterbrechbar ist, hält ihn zurück (K4,
+  *Abwägung im Kampf:* (C) stärkt: Der einzige Seelen-Begleiter kommt mit LP in den Kampf, dessen Zauber nur er
+  unterbricht, auch im ersten Lauf eines Bretts. Schwäche: Ohne BossModReborn und ohne gelernte Art greift sie im
+  ersten Lauf nicht. Chance: Jede gelernte Art gilt für alle späteren Läufe. Bedrohung: Ein Zauber, der nur manchmal unterbrechbar ist, hält ihn zurück (K4,
   Gegenthese 2). (0) lässt ihn in den Kämpfen davor fallen, (A) nimmt seinen Schaden auch, wo er genug LP hat, (C) trägt
   den ersten Lauf und hält ihn nur, wo der unterbrechbare Kampf es kostet, mit dem Preis einer falsch geführten Art.
   Es überwiegt (C).
@@ -4456,11 +4496,14 @@ Entscheidung C, A533). Einstellung „Recommend what to take from a Crucible tre
 A892), ab Werk an. *Eine Skala für Ausrüstung und Gegenstände (A656; seine Fragen vom 07.11.2026 zu einem Schatz mit
 Ninja-Augenklappe, Mystischen Schuhen, Bestien-Pulver III und Flammenschild, empfohlen war das Pulver:
 „warum ein verbrauchsgegenstand, warum kein permanentes item für alle noch anstehenden kämpfe? ist die auswahl korrekt? und warum wurde die auswahl getroffen";
-seine Vorgabe: „der grund der auswahl sollte im tooltip drin stehen"):* Nach zweitem Leben und Schutz gegen einen
-tödlichen Zustand (*Wahl*) zählt jedes Angebot in derselben Einheit: LP-Anteile, die es dir über den Rest des Bretts
-bringt. Ausrüstung: der Schaden, den sie in den übrigen Kämpfen verhindert (mittlere Last je Kampf, schwerste für Elite
-und Endgegner, Ausweichen nur gegen den physischen Teil), dazu ihre Mehrheilung auf die gehaltenen Heilgegenstände
-(„Increases HP recovery …" mal Vorrat). Die übrigen Kämpfe sind die auf dem kürzesten Weg zum Endgegner, der Endgegner
+seine Vorgabe: „der grund der auswahl sollte im tooltip drin stehen"):* Nach zweitem Leben, dem Horn der Rückkehr und dem Schutz gegen
+einen tödlichen oder die Kontrolle nehmenden Zustand (*Wahl*) zählt jedes Angebot in derselben Einheit: LP-Anteile, die es dir über den Rest des Bretts
+bringt. Ausrüstung: der Schaden, den sie in den übrigen Kämpfen verhindert (je gewöhnlichem Kampf die mittlere
+gemessene Last mit und ohne das Stück, je Elite- und Endkampf die schwerste; Ausweichen nur gegen den physischen Teil),
+dazu ihre Mehrheilung auf die gehaltenen Heilgegenstände („Increases HP recovery …" mal Vorrat), höchstens was du noch
+heilen kannst, denn Heilung über den Bedarf hinaus rettet nichts. Was du noch heilen kannst: die gelernte Last jedes
+Kampfs auf dem schwersten Weg (ungemessen wie der schwerste des Bretts, ein ungemessener Elite- oder Endkampf eine volle
+Leiste) und was dir jetzt fehlt, weniger die gehaltene Heilung und den Zufluss aus der Beute. Die übrigen Kämpfe sind die auf dem kürzesten Weg zum Endgegner, der Endgegner
 eingeschlossen. Heilgegenstand: seine Heilung, mit der Mehrheilung deiner Ausrüstung, höchstens was du noch heilen
 kannst (K10, A659). Schützender Gegenstand (A668): was er im schwersten gemessenen Kampf abfängt, solange er steht – die
 Minderung ihren Anteil am Schaden im besten Fenster ihrer Dauer, die Reflexion den magischen Schaden darin mal ihrer
@@ -4519,13 +4562,17 @@ gemessenen Last zählt die Rangfolge unter *Wahl*.
   „Wirkungen außerhalb der Skala“), auf 12 % Last rund 2,1 % – zusammen rund 8 % (meine Rechnung). Der Flammenschild:
   Blockstärke +50 % rund 0,35 % (0,28 × 0,21 × 0,5 × 12 %), dazu sein Aufsaugen nach dem Feueranteil der Last; die
   Ninja-Augenklappe: Hast über das Tempo auf dem Auto-Anteil (*Tempo: Angriffswerte auf derselben Skala*). Das
-  Bestien-Pulver III: 40 % für dich und die Verbündeten in der Nähe, einmal. Das Pulver geht vor, und das Fenster
-  nennt den Wert jedes Angebots.
+  Bestien-Pulver III: 40 % für dich und die Verbündeten in der Nähe, einmal. Was davon zählt, hängt am Bedarf: Sind
+  Elite- und Endkampf gemessen und so leicht wie hier gerechnet, deckt der Vorrat von 36 % die 12 % Last; das Pulver
+  und die Mehrheilung der Schuhe bringen dann nichts mehr, und die Schuhe gehen mit rund 2,6 % (Ausweichen und
+  Bewegung) vor. Sind sie ungemessen, zählt jeder mit einer vollen Leiste, der Vorrat reicht nicht, das Pulver zählt
+  seine 40 % und geht vor. Das Fenster nennt den Wert jedes Angebots.
 - *Der Laden:* Er wählt mehrere Stücke mit Marken auf derselben Skala, Stück für Stück nach dem Wert je Marke (K10,
   „Eine Skala, sobald ein Kampf gemessen ist", A659).
-- *Gegenthese 1 (Ausrüstung unbekannt):* Vor dem ersten Laden kennt RSR deine Ausrüstung nicht, und was ein
-  Zufallsfeld gab, sieht es nicht. Nicht widerlegt: Die Empfehlung kann ein Stück vorziehen, dessen Wirkung du schon
-  trägst; Preis: eine schwächere Wahl. Ausrüstungsplätze vor dem ersten Laden: RSR nimmt einen freien an.
+- *Gegenthese 1 (Ausrüstung unbekannt):* Ohne gelesenes Fenster kennt RSR deine Ausrüstung nicht und zöge ein Stück
+  vor, dessen Wirkung du schon trägst. Widerlegt: Das Schatzfenster führt die getragene Ausrüstung selbst (A808, *Was
+  gehalten wird*), also auch, was ein Zufallsfeld gab. Einen freien Ausrüstungsplatz nimmt RSR nur an, solange im Lauf
+  kein solches Fenster gelesen ist.
 - *Gegenthese 2 (Daedalus' feste Gewichte):* Daedalus wertet mit festen Gewichten je Wert (LP +1,0, Schaden genommen
   −1,5 …). RSR rechnet wie im Laden am gemessenen Schaden der Kämpfe (A570) – dieselbe Skala an beiden Stellen, keine
   zweite.
@@ -4610,7 +4657,8 @@ gemessenen Last zählt die Rangfolge unter *Wahl*.
 „beim letzten rasten vor dem endgegnern im brett wäre eine empfehlung hilfreich, welche beiden begleiter man zum heilen auswählen sollte"
 und
 „beim händler für essen im brett sollte nahrung für die begleiter gegen endgegner brett empfohlen werden, welche nahrung für welchen begleiter. also drei stück").
-*Im Kampf:* Wer an der letzten Campsite mitruht, kommt mit einem Anteil von 30 % (zu zweit) mehr LP in den Endkampf;
+*Im Kampf:* Wer an der letzten Campsite mitruht, kommt mit mehr LP in den Endkampf, auf Brett 1 zu zweit mit einem Anteil von 30 %
+(je Lager verschieden, K10, „Campsite, gebaut“, *Mechanik*);
 Futter gibt einem Begleiter bis zu +50 % maximale LP, −5 bis −35 % erlittenen Schaden (`XBMItem` 177 Onion Simular −5 %,
 169 Black Scorpion Simular −35 %) oder weniger Verwundbarkeit. Ohne beides trägst du die Treffer des Endgegners, wenn
 seine Heiler fallen.
@@ -4627,7 +4675,8 @@ seine Heiler fallen.
   Endgegner.
 - *Wo du stehst:* Das Spiel führt das Feld nirgends (ClientStructs 0adb2e5: weder Agent noch Direktor; Daedalus
   bestimmt es aus der Position auf dem Brettplan). RSR kennt den letzten Kampf: Das Hornfenster nennt ihn
-  (`XBMBattleDetail`-Zeile), und die ist auf genau einem Feld.
+  (`XBMBattleDetail`-Zeile), und die ist auf genau einem Feld. Nach einem Feld ohne Kampf sagt es der Standort auf dem
+  Boden (A1231; K10, „Weg“).
 - *Letzte Campsite:* Eine Campsite ist die letzte, wenn vom letzten Kampf aus keine weitere – auch kein Zufallsfeld,
   das eine werden kann – erst nach einem weiteren Kampf erreichbar ist. Ohne lesbaren Plan (keine Wegzeilen) gilt
   keine als die letzte. Brett 1: die auf Zug 7; die auf Zug 3 nicht, weil nach dem Kampf auf Zug 4 noch eine kommen
@@ -4911,7 +4960,8 @@ ohne Ausrüstung.
   aktuelle brett einfach zu lösen ist, können weniger begleiter mitgenommen werden, kann auf essen verzichtet werden,
   kann auf campen verzichtet werden"):* An dem, was er auf dem Weg wirklich verliert, Kampf für Kampf, ohne die Mittel,
   um die es geht.
-  - *Was gemessen wird:* je Kampf zwei Größen, als Anteil seiner LP ohne Ausrüstung, je die größte über alle Läufe:
+  - *Was gemessen wird:* je Kampf zwei Größen, als Anteil seiner LP ohne Ausrüstung, gelesen je Rangstufe des Kaders
+    („Gelernte Werte und der Rang der Begleiter“):
     der *Nettoverlust* (LP zu Beginn weniger LP am Ende) und die *tiefste Senke* (LP zu Beginn weniger die niedrigsten LP
     im Kampf) – beide **ohne seine eigene Heilung** (Gegenstände, eigene Aktionen), mit der Heilung der Begleiter.
     Die eigene Heilung zieht RSR in dem Augenblick ab, in dem seine LP um sie steigen, längstens einen GCD nach
@@ -4924,7 +4974,7 @@ ohne Ausrüstung.
     Bedarf eines Wegs ist, von hinten gerechnet: die Senke des Kampfs, oder sein Nettoverlust plus der Bedarf des Wegs
     danach, je nachdem was größer ist; über Abzweigungen der schwerste Weg, an einem Zufallsfeld der schwerste Kampf.
     Er trägt den Weg, wenn seine LP (mit gehaltener Heilung, wo die Regel sie zählt) über Bedarf plus Trankschwelle
-    liegen. Die gelernten Größen sind je die größte je gemessene: Ein Weg, den sie tragen, ist sicher, solange kein
+    liegen. Die gelernten Größen sind je die größte gemessene dieser Rangstufe: Ein Weg, den sie tragen, ist sicher, solange kein
     Kampf schwerer trifft als je gesehen (wie oft das geschieht, ist unbelegt). Ein ungemessener gewöhnlicher Kampf vor
     dem Endkampf zählt so schwer wie der schwerste gemessene des Bretts, wie im Laden und in der Empfehlung des Wegs
     (A799; K10, „Weg“, *Felder*); ein ungemessener Elite- oder Endkampf oder ein Brett ohne gemessenen Kampf macht
@@ -5104,7 +5154,8 @@ ohne Ausrüstung.
     nach dem Kampf wertlos, und ein zu frühes Auffüllen kostet nur einen Gegenstand, wenn danach ein Treffer kommt –
     der nächste füllt wieder auf. Darum beginnt das Auffüllen so viele GCDs vor dem Ende, wie Heilgegenstände da sind,
     plus einen für das Eintreffen (`FinalFightEndsWithin`): mit einem Gegenstand zwei GCDs, mit drei vier. Steht ein
-    Gegenstandsbonus, geht im letzten GCD nichts (*Auffüllen*, A712). Das Ende misst die korrigierte Restzeit der
+    Gegenstandsbonus, geht die Heilung nur, wo ihr Wert mal der Ankunftsquote ihn aufwiegt (*Gegen einen erhaltenen
+    Gegenstandsbonus*, A1226); sonst nichts (*Auffüllen*, A712). Das Ende misst die korrigierte Restzeit der
     Gruppe (Konzept 03, *Die korrigierte Restzeit der Gruppe*, A1228): Mit der unkorrigierten öffnete das Fenster in
     fünf von elf Endkämpfen von Brett 3 erst unter 1 s vor dem Ende, weil ihre Rate über 30 s die langsameren
     Abschnitte des Bosses mitträgt; am 13.12.2026 ging der Trank zweimal bei vorhergesagten 3,6 s, und der Kampf endete
@@ -5142,17 +5193,18 @@ ohne Ausrüstung.
     Spuren (05., 06. und 13.12.2026, Brett 3) stimmte der Platz mit den LP der Abrechnung überein – in drei war der
     Platz leer und die Heilung gezählt (am 13.12.2026, 17:47, mit „Unversehrter Bändiger“), in zweien lag der Trank
     beim Kampfende noch im Fach und die Abrechnung nannte die LP vor ihm (3.718 bei 56 %, 4.873 bei 81 %).
-    *Bisher* hielt die Regel die Heilung unter jedem Bonus zurück; auf Brett 3 mit 6.640 LP und der Steigung 0,238
-    bringt eine Heilung von 44 % bis 100 % rund 2.920 LP × 0,238 = 695 Punkte und 250, zusammen 945 gegen 750.
+    *Nullvariante gerechnet:* Bliebe die Heilung unter jedem Bonus liegen, gingen auf Brett 3 mit 6.640 LP und der
+    Steigung 0,238 bei einer Heilung um 44 % auf 100 % rund 2.920 LP × 0,238 = 695 Punkte und 250 verloren, zusammen
+    945 gegen 750.
     *Preis:* Die Quote gilt nur seit dem Laden; in jeder Sitzung bleibt die Heilung unter einem Bonus liegen, bis
     Läufe ohne Bonus sie gemessen haben. Kommt sie trotz Quote zu spät, kostet sie den Bonus ohne Gegenwert; ob ein zu
     spät genommener Gegenstand verbraucht ist und den Bonus kostet, ist unbelegt (die sichere Seite rechnet ihn als
-    verbraucht). *Optionen:* (0) Nullvariante: Heilung unter jedem Bonus liegen lassen; Folge unter *Bisher*. (A) Ohne
+    verbraucht). *Optionen:* (0) Nullvariante: Heilung unter jedem Bonus liegen lassen; Folge unter *Nullvariante gerechnet*. (A) Ohne
     Quote nach dem Wert allein: Bei 2 von 5 verspäteten Heilungen verlöre sie den Bonus in zwei von fünf Läufen ohne
     Gegenwert. (B) Gewählt: Wert mal gemessener Quote. (C) Die Quote über Sitzungen speichern: Sie wirkte ab dem ersten
     Lauf, braucht aber eine weitere gelernte Datei samt Anzeige; die Quote hängt am Fehler der Restzeit-Vorhersage, den
     die korrigierte Restzeit der Gruppe senkt (Konzept 03, *Die korrigierte Restzeit der Gruppe*, A1228), und eine
-    gespeicherte Quote trüge den alten Fehler weiter. *Falsifikation:* Kein Defekt? Widerlegt an der Rechnung unter *Bisher*. Option falsch?
+    gespeicherte Quote trüge den alten Fehler weiter. *Falsifikation:* Kein Defekt? Widerlegt an der Rechnung unter *Nullvariante gerechnet*. Option falsch?
     Die Gegenthese: Ein Treffer nach der Heilung senkt die LP am Ende wieder, der Wert ist zu hoch. Im Vorlauf füllt der
     nächste Gegenstand nach, solange einer bleibt; ohne ihn zählt die Heilung nur bis zum Treffer. Teilweise widerlegt;
     Preis: der Teil der LP, den ein Treffer nach dem letzten Gegenstand nimmt. Ausgeliefert, und nichts ändert sich?
@@ -5193,7 +5245,7 @@ ohne Ausrüstung.
     Begleiters im Vorlauf*): Wo der Begleiter ihn nicht bekäme, hält ihn das Auffüllen nicht zurück. Der Gegenstand
     geht weiter erst im letzten GCD, weil der Begleiter im Feld bis dahin Treffer nimmt und nur volle LP am Ende zählen;
     eine Quote aus dem ganzen Endfenster überschätzt diesen späteren Zeitpunkt eher, als dass sie ihn unterschätzt.
-    *Bisher* ging er bei stehender Sparsamkeit ohne Quote (1.000 gegen 750). *Preis:* Bis die Quote in einer Sitzung
+    *Nullvariante:* bei stehender Sparsamkeit ohne Quote (1.000 gegen 750); die Rechnung steht unter *Falsifikation*. *Preis:* Bis die Quote in einer Sitzung
     gemessen ist, fehlt „Unversehrte Bestien“ in jedem Lauf mit stehender Sparsamkeit; mit seinen Spuren (3 von 5 angekommen,
     gezählt 3 / 6 = 0,5) brächte er 500 gegen 750 und bliebe liegen. *Falsifikation:* Kein Defekt? Widerlegt: Bei der
     gemessenen Rate von 3 / 5 brachte der Gegenstand im Mittel 600 Punkte und kostete 750, also 150 weniger je Lauf, in
@@ -5245,8 +5297,8 @@ ohne Ausrüstung.
     read: …“).
   - *Gegenthese – Ein späterer Kampf bringt mehr:* Wie viele Marken oder wie viel Beute ein Kampf gibt, liest RSR nicht
     vorab. Früher genutzt, wirkt das Auge, bevor ein Laden oder Schatz kommt; liegen bleiben kostet sicher.
-- *Nicht hier:* Teamgröße und Gattung (bis 4.250 und 750) gehören zum Kader (K7, „Teamgröße nach Punkten", „Team aus
-  einer Gattung").
+- *Nicht hier:* Die Teamgröße (bis 4.250) gehört zum Kader (K7, „Teamgröße nach Punkten"); für die Gattung (750)
+  wählt kein Ziel einen Kader (K7, „Kein Team aus einer Gattung").
 - *Gegenthese 1 – Die schwerste gelernte Last unterschätzt den nächsten Lauf:* Ein Kampf kann schwerer werden als je
   gesehen (anderer Begleiter, Pech bei Zuständen). RSR liest die Lasten der Läufe mit einem gleich starken oder
   schwächeren Kader, mindestens zwei Läufe, nicht den Höchstwert über alle (A729); die gelesene Last liegt
@@ -5258,7 +5310,7 @@ ohne Ausrüstung.
 - *Gegenthese 2 – Er will die Punkte nicht:* Er nannte die Ausbeute selbst als Ziel; Sicherheit bleibt durch den Test
   gewahrt.
 - *Gegenthese 3 (ausgeliefert, und nichts ändert sich):* Ist der Test unbekannt – der Endkampf auf dem Brett nie
-  gemessen oder noch kein Kampf gemessen, so im ersten Lauf auf einem Brett –, geht jeder Gegenstand wie ohne den
+  gemessen, ein Elitekampf auf dem Weg ungemessen oder noch kein Kampf gemessen, so im ersten Lauf auf einem Brett –, geht jeder Gegenstand wie ohne den
   Bonus.
 
 ### Gelernte Werte und der Rang der Begleiter
@@ -5378,8 +5430,8 @@ Nettoverlust und Senke (`CrucibleFightNet`), der Verlust der Begleiter je Lauf, 
 Derselbe Kampf auf Brett 1 lief in drei Läufen mit drei Hornsätzen 64 bis 81 s; gegen die schlaganfälligen Knochen
 (Kampf 1) setzte Lauf 1 Spriggan (Entfesseln: Schlag), die Läufe 2 und 3 keinen Begleiter mit Schlag, obwohl Spriggan
 und Karpfenkröte frei waren. Die Wertung je Begleiter (`Option`) ist eine Schätzung aus Blättern – Potenz, Reichweite,
-Schwäche, Natur des Horns (das Entfesseln zählt nur auf einem Horn mit „Tempered") –; ob sie den Kampf trifft, misst RSR
-an keinem Ausgang, und gleiche Werte entscheidet der Zufall der Reihenfolge.
+Schwäche, Natur des Horns (das Entfesseln zählt nur auf einem Horn mit „Tempered") –; ob sie den Kampf trifft, zeigte ohne
+Messung kein Ausgang, und gleiche Werte entschiede der Zufall der Reihenfolge.
 - *Messen (A711, C185):* Je Kampf (Zeile von `XBMBattleDetail`) und Begleiter der
   Schaden je Potenz seiner Treffer mit Dressur und Entfesseln: Summe des Schadens über Summe der Potenzen der Blätter,
   über alle Sitzungen aufaddiert (`CrucibleFamiliarHits.json`). Je Treffer gemessen, hängt der Wert nicht daran, wie
@@ -5661,7 +5713,7 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
       Gegnerfeld mit 35 % die Flucht an, nicht auf Elite- und Bossfeldern, und gibt nach der Flucht einen Stapel
       Guerrilla Tactics, der deinen Schaden um 18 % und dein Ausweichen um 4 % erhöht; eine Dauer nennt der Text nicht. Das Statusblatt beantwortet sie: Status
       4893 (deutsch Nadelstichtaktik, xivapi v2 gelesen 19.12.2026) ist als dauerhaft geführt, höchstens fünf Stapel.
-      Ob die Wirkung je Stapel gilt, ist unbelegt; in seinen 18 ACT-Mitschnitten kommt der Status nicht vor.
+      Ob die Wirkung je Stapel gilt, ist unbelegt; in seinen 18 ACT-Mitschnitten (02.12. bis 16.12.2026) kommt der Status nicht vor.
       - *Regel:* Ein Teil, das nach einer Flucht einen Status gibt, wiegt dessen Schaden im Tempo und dessen Ausweichen
         im Schutz (auf den physischen Teil der Last, wie Ausweichen aus Werten), mit dem Anteil der Kämpfe, in denen
         der Status steht. Steht er schon auf dir, ist der Anteil 1. Sonst ist er der Mittelwert über die Kämpfe einer
@@ -5678,15 +5730,15 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
         sie]. Preis: Fliehst du nicht, wiegt das Messer um seine Wirkung zu viel und kann ein anderes Teil verdrängen;
         es nimmt dir dabei keinen Schutz, den du ohne es hättest, nur das andere Teil.
       - *Optionen:* (0) Nullvariante: Skala 0, das Messer geht für Marken (*Warum gewogen statt nur genannt*). (A) Nur
-        den Kampf direkt nach der Flucht zählen (die alte Konstruktion): Das Blatt widerlegt ihre Prämisse, der Status
+        den Kampf direkt nach der Flucht zählen (als hielte der Status nur dort): Das Blatt widerlegt ihre Prämisse, der Status
         hält länger. (B) Gewählt: Anteil der Kämpfe aus Fluchtchance und Streckenlänge, 1 bei stehendem Status. (C) Ab
         Erhalt bis Laufende rechnen, alle Stapel: unbelegt, überschätzt eher.
       - *SWOT von B:* Stärke: Das Messer wiegt seine Hauptwirkung, ein Teil mit stehendem Status wird nicht verkauft.
         Schwäche: Annahme, dass du fliehst. Chance: Sobald der Status steht, gilt der Anteil 1 ohne Annahme. Bedrohung:
         Ein Teil mit stehendem Status wird gegen ein besseres nicht getauscht, falls der Status ohne das Teil bliebe
         (unbelegt, ob er bleibt); dann gilt nur das Tempo eines bereits erhaltenen Vorteils doppelt.
-      - *Falsifikation:* Kein Defekt? Widerlegt: Die Ladenzeile nannte die Wirkung ungewogen, die Skala wog das
-        Messer mit +1 % Schaden. Option falsch? *p* allein auf alle Kämpfe der Strecke überschätzt um die Elite- und
+      - *Falsifikation:* Kein Defekt? Widerlegt: Ohne die Regel nennt die Ladenzeile die Wirkung nur, und die Skala
+        wiegt das Messer mit +1 % Schaden. Option falsch? *p* allein auf alle Kämpfe der Strecke überschätzt um die Elite- und
         Bosskämpfe; deshalb *f*. Ausgeliefert, und nichts ändert sich? Ohne gemessene Strecke (*n* = 0) bleibt der
         Anteil 0, bis der Status steht; nach dem ersten Lager gelten *n* und *f*. Messweg: Die Ladenzeile nennt den Anteil
         nach dem Namen des Status („after fleeing: stands in“), Vorhersage `crucible-flee-status-weighed`.
@@ -5786,12 +5838,12 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
     Mechaniken ohne Schaden. Als aufgehoben zählt deshalb nur ein Treffer mit Betrag 0, während ein Status auf dir
     steht, dessen Wirktext ihn aufhebt (physisch: „Impervious to most physical attacks“; jede Art: „Impervious to most
     attacks“); den Wirktext liest RSR aus dem Statusblatt, nicht aus einer Liste von Status-Ids.
-    - *Bisher:* Die Messung verwarf jeden Treffer mit Betrag 0. Er fehlte in der Trefferfolge des schwersten Kampfs
-      und in der Last. Im Kampf hieß das: Die Bewertung rechnete die Wirkung eines getragenen Blink-Teils auf eine
-      Folge, aus der es seine Treffer schon entfernt hatte; Verkauf und Tausch wogen Trugweste und Windschild zu
-      niedrig, ein Windschild konnte gegen ein schwächeres Teil gehen, und danach landeten die zuvor aufgehobenen
-      Treffer. Die gelernte Last ohne Ausrüstung lag um die Treffer zu niedrig, die das Grimoire der Unantastbarkeit
-      aufhob, und mit ihr die Vorhersage, was der Kampf beim nächsten Mal kostet, wenn das Grimoire nicht wieder
+    - *Nullvariante im Kampf:* Verwirft die Messung jeden Treffer mit Betrag 0, fehlt er in der Trefferfolge des
+      schwersten Kampfs und in der Last. Die Bewertung rechnet dann die Wirkung eines getragenen Blink-Teils auf eine
+      Folge, aus der es seine Treffer schon entfernt hat; Verkauf und Tausch wiegen Trugweste und Windschild zu
+      niedrig, ein Windschild geht gegen ein schwächeres Teil, und danach landen die zuvor aufgehobenen
+      Treffer. Die gelernte Last ohne Ausrüstung liegt um die Treffer zu niedrig, die das Grimoire der Unantastbarkeit
+      aufhebt, und mit ihr die Vorhersage, was der Kampf beim nächsten Mal kostet, wenn das Grimoire nicht wieder
       geht; für die Grimoire-Treffer des 13.12. abends (fünf Auto-Angriffe von je rund 125 LP) sind das rund 600 LP.
     - *Regel:* Ein aufgehobener Treffer geht mit geschätztem Betrag in die Trefferfolge und in die Last des Kampfs
       ein, mit seiner Art, seinem Element und seinem Ausgang. Der Betrag ist der Mittelwert der landenden Treffer
@@ -5810,7 +5862,7 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
     - *Messung an den Mitschnitten:* Von den 30 aufgehobenen Treffern hatten 28 einen landenden Treffer derselben
       Aktion im selben Kampf, 23 davon schon vor sich; 2 (Donnerkeil und Wilde Aura unter Exzellenz) hatten nur
       Treffer derselben Art.
-    - *Optionen:* (0) Nullvariante: verwerfen wie bisher; Folgen unter *Bisher*. (A) Der Betrag des letzten landenden
+    - *Optionen:* (0) Nullvariante: verwerfen; Folgen unter *Nullvariante im Kampf*. (A) Der Betrag des letzten landenden
       Treffers derselben Aktion davor: 23 von 30 gezählt, und ein einzelner Ausreißer setzt den Wert. (B) Gewählt:
       Mittelwert im Kampf mit Rückfall auf Aktion und Art, in Folge und Last, und Herausrechnen ohne die aufhebenden
       Wirkungen. (C) Nur die Folge, nicht die Last: behebt die Bewertung der Teile; die gelernte Last fehlte dann
@@ -5825,11 +5877,11 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
       landeten. Chance: Excellence ist an seinen Treffern gemessen statt nur angenommen. Bedrohung: Eine physische
       Mechanik ohne Schaden unter Blink zählt mit dem Mittel ihrer Aktion, ohne landenden Vergleich mit dem der Art;
       die Last wird damit eher zu hoch als zu niedrig, die Vorsicht also eher größer. Bilanz: Überschätzt wird nur
-      im seltenen Rückfall auf die Art, unterschätzt wurde bisher jeder aufgehobene Treffer; B überwiegt.
+      im seltenen Rückfall auf die Art, ohne die Regel unterschätzt wird jeder aufgehobene Treffer; B überwiegt.
     - *Gegenthese:* „Die Last misst, was dich traf; Aufgehobenes gehört nicht hinein.“ Widerlegt für ihren Zweck: Die
       gelernte Last ist die Vorhersage ohne Ausrüstung und ohne Gegenstände; was ein Teil aufhob, zieht das Herausrechnen
       nicht ab, und was das Grimoire aufhob, kommt ohne Grimoire beim nächsten Mal an.
-    - *Falsifikation:* Kein Defekt? Widerlegt: Die Messung verwarf jeden Treffer mit Betrag 0 (`RecordTaken`), 30
+    - *Falsifikation:* Kein Defekt? Widerlegt: Ohne die Regel zählt kein Treffer mit Betrag 0 (`RecordTaken`), und 30
       solche Treffer stehen in den Mitschnitten. Option falsch? Die Bewertung könnte einen aufgehobenen Treffer als
       Auslöser bei erlittenem Schaden (Trugweste) zählen; sie zählt Auslöser nach dem Anteil, der für die gewogene Ausrüstung
       landet, für die getragene also nach ihrem eigenen Fang – richtig für beide. Ausgeliefert, und nichts ändert
@@ -5848,11 +5900,11 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
       Begleiter, nicht den Zaubernden. Kein Treffer kam mit Betrag 0, keiner auf den Zaubernden zurück. In allen vier
       Fällen eines Zaubers setzte RSR die Reflexion erst 0,7 bis 1,9 s nach dessen Wirkbeginn, nach Regel 6 (K8)
       gegen den angekündigten Treffer.
-    - *Bisher:* Die Bewertung zählte jeden magischen Treffer im Fenster der Reflexion als aufgehoben (Wasserschild
-      beim Block), der Laden kaufte das Grimoire in Schritt 6 nach seinem Anteil am magischen Schaden, und Regel 6 nahm
-      es gegen einen angekündigten magischen Treffer vor dem Bestien-Verhärtungsmittel; solange Reflexion stand, ging
-      kein anderer Schutz. Im Kampf hieß das: Der angekündigte Zauber landete voll, wo Tough Skin 20 % genommen hätte,
-      und Wasserschild und Grimoire verdrängten im Laden Teile und Gegenstände, die wirklich schützen.
+    - *Nullvariante im Kampf:* Zählt jeder magische Treffer im Fenster der Reflexion als aufgehoben (Wasserschild
+      beim Block), kauft der Laden das Grimoire in Schritt 6 nach seinem Anteil am magischen Schaden, und Regel 6 nimmt
+      es gegen einen angekündigten magischen Treffer vor dem Bestien-Verhärtungsmittel; solange Reflexion steht, geht
+      kein anderer Schutz. Der angekündigte Zauber landet dann voll, wo Tough Skin 20 % nähme,
+      und Wasserschild und Grimoire verdrängen im Laden Teile und Gegenstände, die wirklich schützen.
     - *Regel:* *r* = abgewehrte / (abgewehrte + landende) magische Treffer auf dich, während ein Status steht, dessen
       Wirktext Magie zurückwirft („Reflecting magic back on its caster“); abgewehrt heißt Betrag 0 bei einer Aktion,
       die im selben Kampf schon mit Schaden landete (so wie *Aufgehobene Treffer*; ohne solchen Vergleich zählt der
@@ -5862,7 +5914,7 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
       Bestien-Verhärtungsmittels erreicht oder keines gehalten ist; sonst das Verhärtungsmittel. Stehende Reflexion
       sperrt einen anderen Schutz nur unter derselben Bedingung. Ein abgewehrter Treffer geht wie ein aufgehobener in
       Folge und Last; das Herausrechnen der Ausrüstung lässt Reflexion dann aus.
-    - *Optionen:* (0) Nullvariante: Folgen unter *Bisher*. (A) Reflexion fest mit 0: Ein fester Wert ohne Messung, und
+    - *Optionen:* (0) Nullvariante: Folgen unter *Nullvariante im Kampf*. (A) Reflexion fest mit 0: Ein fester Wert ohne Messung, und
       wirkt sie doch gegen eine Angriffsart, die seine Mitschnitte nicht zeigen, bliebe das ungenutzt. (B) Gewählt:
       gemessene Rate, Start 0. (C) Getrennte Raten für Auto-Angriffe und Zauber, für Zauber nur die vor Wirkbeginn
       stehende Reflexion: trennt, was die Mitschnitte offenlassen; sie baut aber auf einem nie beobachteten Abwehrfall
@@ -5878,7 +5930,7 @@ fehlenden freien Platz nennt, ließe das bessere Stück liegen.
       angekündigten Treffer reagiert, also immer nach Wirkbeginn; dort ist der Fall gemessen und *r* zählt ihn. Für die
       15 Auto-Angriffe ist sie widerlegt: Sie kamen ganz unter stehender Reflexion. Wird ein Zauber unter vorab
       stehender Reflexion abgewehrt, steigt *r* (Chance).
-    - *Falsifikation:* Kein Defekt? Widerlegt: 0 von 19 magischen Treffern abgewehrt, die Bewertung zählte alle. Option
+    - *Falsifikation:* Kein Defekt? Widerlegt: 0 von 19 magischen Treffern abgewehrt; ohne gemessene Rate zählt die Bewertung alle. Option
       falsch? Wird ein Treffer nach Wirkbeginn doch abgewehrt, zählt er zu *r*; B passt sich an. Ausgeliefert, und
       nichts ändert sich? Bleibt *r* bei 0, nimmt Regel 6 das Verhärtungsmittel, und der Laden kauft kein Grimoire;
       genau das verlangt der Befund. Messweg: Die Spur „crucible hits:“ nennt am Kampfende „reflect turned … of … magic
