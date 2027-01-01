@@ -13,9 +13,9 @@
 {"k":"AST_Reborn.CanHealSingleSpell","c":"29d2f8525ff2","s":"2026-12-31T18:00Z"}
 {"k":"AST_Reborn.CountDownAction(float)","c":"a7f3ea8e8354","x":"Picks the pre-pull action by the seconds left: Astral Draw, Earthly Star at its configured time, the tincture, and Malefic so that it lands at the pull. Falls back to the base countdown.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"AST_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"c658400bb896","s":"2026-12-31T20:24Z"}
-{"k":"AST_Reborn.DefenseAreaGCD(out IAction?)","c":"f6ea7f1948c2","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn.DefenseAreaGCD(out IAction?)","c":"f7c92f6417c6","s":"2027-01-01T10:49Z"}
 {"k":"AST_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"5ff859eae056","s":"2026-12-31T20:24Z"}
-{"k":"AST_Reborn.DefenseSingleGCD(out IAction?)","c":"89b19709ba1a","s":"2026-12-31T20:24Z"}
+{"k":"AST_Reborn.DefenseSingleGCD(out IAction?)","c":"0efc4a43f8e2","s":"2027-01-01T10:49Z"}
 {"k":"AST_Reborn.DisplayRotationStatus()","c":"911bbedd1e4c","x":"Draws as text whether Suntouched ends within one to four GCDs, and its remaining seconds.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"AST_Reborn.EmergencyAbility(IAction, out IAction?)","c":"c6aada63599e","s":"2026-12-31T20:24Z"}
 {"k":"AST_Reborn.EssentialPrioStrategy","c":"80f21f97cdc9","s":"2026-12-31T18:00Z"}

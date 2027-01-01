@@ -127,12 +127,9 @@ direkt: 50 · ungenutzt: 5
 | Malefic IV | Regel prüft | Fall Malefic |
 | Malefic | Regel prüft | Malefic II |
 | Microcosmos | StatusNeed Macrocosmos | Macrocosmos |
-| Neutral Sect | Regel prüft | Aspected Benefic |
 | Neutral Sect | Regel prüft | Aspected Helios |
-| Neutral Sect | Regel prüft | Collective Unconscious |
 | Neutral Sect | Regel sperrt vorher | Collective Unconscious |
 | Neutral Sect | Regel prüft | Helios Conjunction |
-| Neutral Sect | Regel prüft | Macrocosmos |
 | Neutral Sect | Regel sperrt vorher | Macrocosmos |
 | Oracle | StatusNeed Divining | Divination |
 | Stellar Detonation | Regel sperrt vorher | Aspected Benefic |

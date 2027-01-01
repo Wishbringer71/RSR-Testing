@@ -46985,6 +46985,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Preis:* ein Stapel Addersgall je Tankbuster, der 20 s später zurück ist und 7 % MP gibt.
 - *Prüfgrad:* Code, Wirktexte, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt keine Stapel; im ACT-Mitschnitt eines Weisen steht vor dem Tankbuster auf einen gesunden Tank Haima und Kerachole.
 
+### A1829 · Aspected Benefic zählt nur unter Neutral Sect als Abwehr (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund C2.
+- *Defekt:* Die Einzelabwehr wirkte Aspected Benefic schon, wenn Neutral Sect nur bereit war; gedrückt wird Neutral Sect aber nur vor dem Flächenzauber. Der Zauber kam ohne Barriere. Umgekehrt ging er unter laufendem Neutral Sect nicht, wenn der HoT auf dem Tank schon stand, weil die Regel nach dem HoT statt nach der Barriere fragte. In der Flächenabwehr wiederholte sich der Flächenzauber unter Neutral Sect bei jedem GCD der Abwehrflagge auf die unverbrauchte Barriere.
+- *Wirkung im Kampf:* vor jedem Tankbuster mit bereitem Neutral Sect ein Angriff weniger (270 Potenz) für einen HoT, der den Treffer nicht mindert; unter Neutral Sect fehlte dem Tank mit HoT die Barriere von 625 Potenz.
+- *Optionen:* (0) nichts; (1) Neutral Sect auch vor Aspected Benefic drücken – 120 s für einen Treffer auf einen, den Exaltation und Celestial Intersection decken, und am Raidwide fehlen Barriere und Sun Sign; (2) den Zauber als Abwehr nur unter Neutral Sect, gefragt nach der Barriere (Status 1921). Gewählt (2), die Frage nach der Barriere auch in der Flächenabwehr.
+- *Beleg:* Wirktext 16559; Status 1921 „Neutral“, 30 s, 610-mal in 43 ACT-Mitschnitten, der Verstärker 1892 mit 20 s 80-mal.
+- *Falsifikation:* (1) kein Defekt – der HoT heilt den Tank danach: das entscheidet die Heilschwelle, nicht die Abwehr; (2) Option falsch – ein zweiter Flächentreffer: die Barriere ist dann verbraucht und der Status weg, der Zauber geht wieder; (3) nichts ändert sich – unter Stufe 80.
+- *Preis:* keiner gefunden; eine angebrochene Barriere wird nicht aufgefüllt, bevor sie bricht.
+- *Prüfgrad:* Code, Wirktext, Mitschnitte für die Ids, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt den gewählten Zauber nicht; im ACT-Mitschnitt fällt vor einem Tankbuster ohne Status 1892 kein Aspected Benefic ohne Heilbedarf.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

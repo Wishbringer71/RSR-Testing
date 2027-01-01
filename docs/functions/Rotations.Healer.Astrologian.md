@@ -38,7 +38,7 @@ Rotation "Reborn", a AstrologianRotation. (abgeleitet)
 | DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. Asks in this order, each under conditions of its own: SunSignPvE, EarthlyStarPvE, base.DefenseAreaAbility(), CollectiveUnconsciousPvE, base.DefenseAreaAbility(). | Auszug |
 | DefenseAreaGCD(out IAction?) | As CustomRotation.DefenseAreaGCD: Attempts to use the Defense Area GCD action. | Auszug |
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: ExaltationPvE, TheBolePvE, TheSpirePvE, CelestialIntersectionPvE, base.DefenseSingleAbility(). | Auszug |
-| DefenseSingleGCD(out IAction?) | As CustomRotation.DefenseSingleGCD: Attempts to use the Defense Single GCD action. Asks in this order, each under conditions of its own: base.DefenseSingleGCD(), NeutralSectPvE, AspectedBeneficPvE, base.DefenseSingleGCD(). | Auszug |
+| DefenseSingleGCD(out IAction?) | As CustomRotation.DefenseSingleGCD: Attempts to use the Defense Single GCD action. Asks in this order, each under conditions of its own: base.DefenseSingleGCD(), AspectedBeneficPvE, base.DefenseSingleGCD(). | Auszug |
 | DisplayRotationStatus() | Draws as text whether Suntouched ends within one to four GCDs, and its remaining seconds. | beschrieben |
 | EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. | Auszug |
 | GeneralAbility(IAction, out IAction?) | As CustomRotation.GeneralAbility: The ability that can be used anywhere. | Auszug |

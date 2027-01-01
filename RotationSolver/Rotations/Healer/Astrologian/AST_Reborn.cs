@@ -526,9 +526,12 @@ public sealed partial class AST_Reborn : AstrologianRotation
 			return base.DefenseSingleGCD(out act);
 		}
 
+		// A barrier only under Neutral Sect; without it the spell is a regen and stops no hit. Asked of the barrier, not of the
+		// regen, which may run there already (concept 01, "Wann ein Zauber unter Neutral Sect als Abwehr zählt", A1829).
 		// The same triggers hold the single-target barrier too (an Astrologian special rule), for a target that carries
 		// their effect; it yields when the player or a tank is in the critical class.
-		if ((NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAction(false, NeutralSectPvE)) && AspectedBeneficPvE.CanUse(out act)
+		if ((HasNeutralSect || IsLastAction(false, NeutralSectPvE))
+			&& AspectedBeneficPvE.CanUse(out act, skipStatusProvideCheck: true, targetFilter: static t => !t.HasStatus(true, StatusID.NeutralSect_1921))
 			&& !SingleDefenseStretched(AspectedBeneficPvE, "Astrologian: Macrocosmos or Collective Unconscious still in effect",
 				MacrocosmosPvE, CollectiveUnconsciousPvE))
 		{
@@ -556,7 +559,9 @@ public sealed partial class AST_Reborn : AstrologianRotation
 		}
 
 		// Below Helios Conjunction's level Aspected Helios lays the same barrier under Neutral Sect (concept 01, A1549).
+		// Once, and again when its barrier is gone: a second one on an unspent barrier only replaces it (A1829).
 		if ((NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAction(false, NeutralSectPvE))
+			&& !StatusHelper.PlayerHasStatus(true, StatusID.NeutralSect_1921)
 			&& (HeliosConjunctionPvE.EnoughLevel ? HeliosConjunctionPvE : AspectedHeliosPvE).CanUse(out act, skipStatusProvideCheck: true, skipAoeCheck: !HeliosConjunctionPvE.EnoughLevel))
 		{
 			return true;

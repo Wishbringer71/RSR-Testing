@@ -251,6 +251,16 @@ Heilbonus. Ebenso geht Horoscope (Stufe 76) vor Aspected Helios: Dessen Wirkung 
 Preis: ein Heilzauber statt eines Angriffs je angekündigtem Treffer unter Neutral Sect, wie ab Stufe 96. Aspected Helios fragt dabei wie
 Helios Conjunction nicht nach zwei Mitgliedern in Reichweite: Die Barriere trägt auch der Astrologe allein.
 
+*Wann ein Zauber unter Neutral Sect als Abwehr zählt* (A1829). Die Barriere auf Aspected Benefic hält 250 % der Heilung, 625 Potenz; ohne
+Neutral Sect ist der Zauber ein HoT und hält nichts auf.
+- *Ein Tankbuster:* Aspected Benefic geht als Abwehr, solange Neutral Sect wirkt oder eben gedrückt ist, auf ein Ziel ohne diese Barriere
+  (Status 1921), auch wenn der HoT dort schon läuft. Gedrückt wird Neutral Sect für einen Tankbuster nicht: Die 120 s gehören dem
+  Flächentreffer, an dem die Barriere jeden deckt, und dem Sun Sign danach; den Tank decken Exaltation und Celestial Intersection.
+- *Ein Flächentreffer:* Der Flächenzauber geht einmal und wieder, wenn die Barriere auf dem Astrologen weg ist. Eine zweite auf die
+  unverbrauchte ersetzt sie nur.
+- *Im Kampf:* Neutral Sect ist bereit, ein Tankbuster ist angesagt. RSR greift weiter an und legt Exaltation; ein Aspected Benefic kostete
+  einen Angriff (270 Potenz) und ließe den Treffer unvermindert durch.
+
 **Divination auch im Laufen** (A1603). Divination ist eine Fähigkeit ohne Wirkzeit und legt 6 % auf jeden im Umkreis von 30 y. Sie geht mit
 eingeschaltetem Burst, sobald sie bereit ist, auch in Bewegung. Eine Sperre im Laufen schob sie hinter das Ende des Wegs und damit
 aus dem Fenster der Gruppe, und mit ihr Oracle, Lord of Crowns und die Karten. *Preis:* Ein Mitglied, das beim Verteilen weiter als 30 y vom

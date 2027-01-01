@@ -16,6 +16,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [ActionTooltip.TryRaisedPotencyLowHealth(uint, out float)](Engine.Helpers.ActionTooltip.md#actiontooltip)
 - [ActionTooltip.TryStatedHealthCost(uint, out float)](Engine.Helpers.ActionTooltip.md#actiontooltip)
 - [AST\_Reborn.DefenseAreaGCD(out IAction?)](Rotations.Healer.Astrologian.md#ast_reborn)
+- [AST\_Reborn.DefenseSingleGCD(out IAction?)](Rotations.Healer.Astrologian.md#ast_reborn)
 - [BaseAction.CanUse(out IAction, bool, bool, bool, bool, bool, bool, bool, bool, byte, bool, TargetType, Func\<IBattleChara, bool\>?)](Engine.Actions.md#baseaction)
 - [BeastmasterRotation.AssignBattlehorns(BeastmasterPet, BeastmasterPet, BeastmasterPet)](Rotations.Limited.Beastmaster.BeastmasterRotation.md#beastmasterrotation)
 - [BeastmasterRotation.CaptureDue(IBattleChara)](Rotations.Limited.Beastmaster.BeastmasterRotation.md#beastmasterrotation)
