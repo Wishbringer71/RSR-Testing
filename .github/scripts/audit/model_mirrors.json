@@ -90,10 +90,10 @@
  },
  "cast_start_model": {
   "functions": {
-   "MoveForecast.StartCostsMore(List<float>, float, float, float)": "503deaab14b3"
+   "MoveForecast.StartCostsMore(List<float>, float, float, float, int)": "e52d4190ef71"
   },
-  "compared": "2026-12-31",
-  "found": "As in the code: expected is StartCostsMore."
+  "compared": "2027-01-01",
+  "found": "A1844: StartCostsMore counts the hits stood through (stays) as the model's NEVER leads; self-test on both sides"
  },
  "crucible_route_model": {
   "functions": {

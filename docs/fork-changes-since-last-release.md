@@ -63,6 +63,8 @@ What this release changes in the fight. For the whole distance from upstream, se
 - **Gunbreaker in PvP keeps attacking when a follow-up is switched off.**
 - **Reaper keeps spending Soul and uses Arcane Circle when Enshroud is switched off.**
 - **Crucible: a familiar a Blessed Horn brought back no longer calls for a second horn.**
+- **Spells wait less for a step you do not take.** RSR measures how early you leave a hit that reaches you and holds back a spell your step would
+  break. It now also counts the hits you stand through: a player who often stays gets the spell instead of an instant.
 - **Red Mage, Paladin and Summoner help heal the Reiryu of Shinryu (Unreal)** when the healers will not make it in time, also with "Use GCDs to heal"
   off. Before, that setting held the heal back.
 - **A Doom that only full healing ends.** Its bearer still gets the next heals first. RSR no longer takes him for a member falling to his death:

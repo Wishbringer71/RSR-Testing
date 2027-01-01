@@ -1221,13 +1221,15 @@
 {"k":"MaskedCarnivaleHelper.ServesAnEffect(IBattleChara, IBaseAction)","c":"5c4672c5311e","t":"c16695899b3b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"MobResistance","c":"efc8ef9b0527","t":"c7e211c116ec","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"MoveForecast","c":"e09108f78f5f","t":"1b35d6bf4ba6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"MoveForecast.IsLanding(DateTime)","c":"a94b20f586c6","t":"7b84ca0bcf60","w":"session-1844","s":"2027-01-01T11:42Z","v":[]}
 {"k":"MoveForecast.Learn(List<float>, float, string)","c":"e1edef8e506a","t":"a1784a53fd42","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"MoveForecast.Median(List<float>)","c":"f844a31fb28d","t":"1ddc6443860d","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"MoveForecast.MustLeaveIn()","c":"d9d09f43d412","t":"c9b238608f67","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"MoveForecast.Observe()","c":"f42af54256fe","t":"21753a50fa9f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"MoveForecast.Refuses(float)","c":"109b12d0be9b","t":"48b5a8d42f63","w":"reader-06-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"MoveForecast.StartCostsMore(List<float>, float, float, float)","c":"503deaab14b3","t":"a6ffd95e8fb6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"MoveForecast.WalksWithin(float, float)","c":"762c93938f5b","t":"7f519d568a9f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"MoveForecast.Observe()","c":"bc8730e96f40","t":"21753a50fa9f","w":"session-1844","s":"2027-01-01T11:42Z","v":[]}
+{"k":"MoveForecast.ObserveStand(DateTime, bool)","c":"2b89ab04dcf0","t":"ef236d014cd6","w":"session-1844","s":"2027-01-01T11:42Z","v":[]}
+{"k":"MoveForecast.Refuses(float)","c":"31a21b3dd08d","t":"48b5a8d42f63","w":"session-1844","s":"2027-01-01T11:42Z","v":[]}
+{"k":"MoveForecast.StartCostsMore(List<float>, float, float, float, int)","c":"e52d4190ef71","t":"5d9f080e8f52","w":"session-1844","s":"2027-01-01T11:42Z","v":[]}
+{"k":"MoveForecast.WalksWithin(float, float)","c":"bbeeb34d6d5d","t":"be9535b0b480","w":"session-1844","s":"2027-01-01T11:42Z","v":[]}
 {"k":"MovementLock","c":"1748f0caf4e9","t":"973de632ee7a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"MovementLock.ActiveTickedChannel(out Channel, out float)","c":"0cc91bba27f0","t":"dedae2070bfa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"MovementLock.AiMustMove(float, out string)","c":"17abe4beabde","t":"f47db748cce1","w":"session-1727","s":"2027-01-01T01:48Z","v":[]}

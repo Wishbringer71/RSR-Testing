@@ -117,5 +117,12 @@
   "kind": "each",
   "situation": "tankbuster table revisions: ",
   "match": "tankbuster table revisions: .+ \\| aimed hit table revisions: .+ \\| series revisions: "
+ },
+ {
+  "id": "hits-stood-through-are-learned",
+  "archive": "A1844",
+  "kind": "present",
+  "situation": "move forecast: lead before a hit",
+  "match": "move forecast: stood through a hit \\(\\d+ of \\d+\\)$"
  }
 ]

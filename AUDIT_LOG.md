@@ -47144,6 +47144,20 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Prüfgrad:* Code, Compile; der Fehlschlag wurde nie beobachtet.
 - *Vorhersage:* keine; die Zeile „beastmaster familiar X at level N“ kommt wie zuvor einmal je Begleiter und Stufe.
 
+### A1844 · Zauberbeginn: Ein durchgestandener Treffer zählt als „bleibt stehen“ (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund H3.
+- *Defekt:* `MoveForecast` maß je Treffer nur, wie früh der Spieler losging. Blieb er stehen, entstand keine Messung. Die Regel rechnete deshalb, als ginge er vor jedem Treffer, und hielt nach dem letzten gemessenen Vorlauf jeden Zauber sicher zurück. Bei der Pause nach einem gebrochenen Zauber zählte der Halt schon.
+- *Wirkung im Kampf:* Ein Heiler oder Magier, der Treffer oft im Stand nimmt, bekam statt des Zaubers einen Sofort-GCD oder keinen.
+- *Behoben:* `ObserveStand` zählt eine Landung, die ihn bis zuletzt erreichte und bei der er nicht ging; `StartCostsMore` nimmt sie als Messung ohne Verlust. `WalksWithin` (Hornruf des Beastmasters) rechnet nur mit seinem Gehen, wenn er mindestens so oft ging wie stand.
+- *Optionen:* nichts (Verlust bleibt); feste Quote (fester Wert); mitzählen – gewählt.
+- *SWOT:* Stärke – weniger grundlos zurückgehaltene Zauber. Schwäche – geht er nach langem Stehen doch, bricht ein Zauber mehr. Chance – passt sich je Sitzung an. Bedrohung – Treffer, die RSR fälschlich auf ihm sieht, zählen als Stehen; das ist gewollt, weil er auch dort steht und der Zauber durchgeht.
+- *Modell* (`cast_start_model.py`, erweitert um den Anteil des Stehens, Selbsttest mit zwei neuen Fällen): Verlust je Entscheidung bei 50 % Stehen 0,358–0,402 → 0,222–0,250 s (Zauber 1,5 s), 0,418–0,435 → 0,357–0,369 (2,5 s), 0,346–0,362 → 0,328–0,367 (8 s); bei 0 % gleich; schlechtester Fall +0,005 s.
+- *Spuren* (16 von 16): 5.749 gemessene Vorläufe, Median 5,3 s; durchgestandene Treffer stehen in keiner Zeile, ihr Anteil ist unbekannt.
+- *Falsifikation:* (1) kein Defekt – er geht immer: dann ändert sich nichts; (2) Option falsch – eine Serie dicht folgender Flächen zählte das Stehen mehrfach: Landungen binnen eines GCD sind eine Messung; (3) nichts ändert sich – wenn die neue Zeile nie erscheint.
+- *Prüfgrad:* Code, Modell, Compile; im Spiel nicht beobachtet.
+- *Vorhersage:* `hits-stood-through-are-learned`: In einer Spur mit „move forecast: lead before a hit“ steht auch „move forecast: stood through a hit (n of m)“.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

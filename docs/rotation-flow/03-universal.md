@@ -6441,6 +6441,14 @@ Beginn nach deinem eigenen Maß mehr kostet als bringt:
   Flächen, etwa auf dem dritten Brett des Crucible). Beide sind keine Landung, vor der du losgehen könntest; eine von
   ihnen warf am 28.11.2026 auf dem ersten Brett beim Messen eine Ausnahme (welche, zeigt die Spur nicht). Ob ein Zauber
   beginnt, entscheiden sie so: Die aktive Fläche hält ihn zurück, die dauerhafte nicht.
+- *Durchgestandener Treffer (A1844):* Bleibst du bis zur Landung stehen, zählt der Treffer als einer, vor dem du nicht gehst, und er geht in den
+  erwarteten Verlust mit null ein. Grund: Zählten nur die Treffer, vor denen du gingst, hielte RSR jeden Zauber so zurück, als gingst du immer, und
+  sobald jeder gemessene Vorlauf verstrichen ist, hielte es ihn sicher zurück, obwohl gerade dann feststeht, dass du stehen bleibst. Landungen
+  binnen eines GCD sind eine Messung, weil eine Entscheidung für einen Zauber alle trifft. Verschwindet die Gefahr vor der Landung (Wirken
+  unterbrochen, Fläche verlegt) oder bist du tot, lehrt sie nichts. Der Hornruf (Konzept 01, B6) rechnet nur dann mit deinem Gehen, wenn du vor mindestens
+  der Hälfte der gemessenen Treffer gingst. Modell (`cast_start_model.py`, 5 und 20 Messungen; Verlust je Entscheidung in Sekunden, ohne und mit Zählung):
+  Bleibst du bei jedem zweiten Treffer stehen, sinkt er beim Zauber von 1,5 s von 0,36–0,40 auf 0,22–0,25, bei 2,5 s von 0,42–0,44 auf 0,36–0,37; bei 8 s und
+  wenigen Messungen bleibt er gleich (höchstens 0,005 mehr). Gehst du immer, ändert sich nichts. Dein Anteil ist nicht gemessen; die Regel misst ihn selbst.
 - *Pause:* Bricht dein Gehen einen Zauber, gilt bis zum nächsten vollständigen Zauber dieselbe Rechnung mit den Zeiten, die du
   in solchen Phasen stehst, ehe du wieder gehst; ein Halt über einen GCD oder durch einen ganzen Zauber zählt als einer, der keinen bricht. Ohne
   Messung wartet RSR nicht. Einen Zauber, den RSR selbst abbrach (`CancelCastUpdater`), zählt sie nicht als gebrochen
@@ -6461,7 +6469,8 @@ Beginn nach deinem eigenen Maß mehr kostet als bringt:
   weiter zurück (Konzept 01, B6, „Wo der Ruf ausbleibt“). Das Elixir in PvP (4,5 s) ist länger als ein GCD und bleibt
   unter der Regel.
 Passt so kein Zauber, gehen die Sofortzauber (C6). Je gebrochenem Zauber eine Spurzeile „cast broken by moving“ mit
-Aktion, Zeit im Zauber, gelerntem Vorlauf und gelernter Pause; je neuem Lernwert „move forecast“.
+Aktion, Zeit im Zauber, gelerntem Vorlauf und gelernter Pause; je neuem Lernwert „move forecast“, für einen durchgestandenen
+Treffer „move forecast: stood through a hit“ mit dem Anteil.
 
 *Mit eingeschalteter Bewegungssperre* hält die Sperre dich, solange kein Zeichen einer Gefahr da ist; dort bricht dein
 Gehen keinen Zauber, und die Regel hält keinen zurück. Gibt sie frei, bräche derselbe Zauber wie ohne Option, und die

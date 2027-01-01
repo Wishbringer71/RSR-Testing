@@ -1807,13 +1807,15 @@ Concept 03, "Zauberbeginn vor dem eigenen Gehen: gelernter Vorlauf und Pause" (A
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
+| IsLanding(DateTime) | Whether what reaches the player is a landing ahead of him that a DateTime can hold. | beschrieben |
 | Learn(List\<float\>, float, string) | Adds a measured value in seconds to the samples, traces it and returns the new median. | beschrieben |
 | Median(List\<float\>) | Returns the median of the samples without reordering the list; with an even count the mean of the middle two. The list must not be empty. | beschrieben |
 | MustLeaveIn() | Seconds until a hit that reaches the player lands: RSR's certain one, or BossMod's zone on his spot. | 1× bestätigt |
-| Observe() | Once per game frame, from the movement update (every frame, the spell's own frames included - the rotation does not ask for spells while one runs): the walking, the spell, and what to learn from them. | 1× bestätigt |
+| Observe() | Once per game frame, from the movement update (every frame, the spell's own frames included - the rotation does not ask for spells while one runs): the walking, the spell, and what to learn from them. | beschrieben |
+| ObserveStand(DateTime, bool) | Learns a hit the player stands through: its landing passes while it reached him to the end and he never walked. | beschrieben |
 | Refuses(float) | Whether a spell of castTime seconds must not begin: it is longer than the time until a hit that reaches the player, or, by his measured leads before a hit or his measured pauses after a broken spell, beginning it costs more than an instant … | beschrieben |
-| StartCostsMore(List\<float\>, float, float, float) | Whether the expected loss of beginning a spell now is at least that of an instant GCD. | 1× bestätigt |
-| WalksWithin(float, float) | Whether the player is likely walking off a hit during the span that begins in from seconds and ends in to: the hit lands after the span begins, and he steps off by his measured lead before it ends. | 1× bestätigt |
+| StartCostsMore(List\<float\>, float, float, float, int) | Whether the expected loss of beginning a spell now is at least that of an instant GCD. | beschrieben |
+| WalksWithin(float, float) | Whether the player is likely walking off a hit during the span that begins in from seconds and ends in to: the hit lands after the span begins, and he steps off by his measured lead before it ends. | beschrieben |
 
 ## MovementLock
 

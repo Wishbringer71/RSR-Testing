@@ -1304,7 +1304,7 @@ off.
 
 - **Spells start by your own walking.** RSR measures how many seconds before a hit that reaches you - one RSR sees or
   a BossModReborn zone on your spot - you step off, and how long you stand after your walking broke a spell before you
-  walk again. It weighs the loss: short spells start as long as your usual step would not break them, a hard-cast
+  walk again. A hit you stand through counts as one you do not leave. It weighs the loss: short spells start as long as your usual step would not break them, a hard-cast
   raise waits when even a rare early step would throw away most of its cast; no spell begins within such a pause. With
   "Lock movement while casting" on, the same holds wherever the lock lets you go. A movement key BossModReborn reports
   holds a spell before your character moves. Instant spells fill the gap. `DefenseTrace.log` writes "cast broken by
