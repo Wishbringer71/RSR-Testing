@@ -138,7 +138,7 @@
 {"k":"WHM_Reborn.DotGoesBeforeHoly(out IAction?)","c":"8920e8139f05","t":"a22f60ca7405","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"WHM_Reborn.EmergencyAbility(IAction, out IAction?)","c":"68909069f274","s":"2026-12-31T20:24Z"}
 {"k":"WHM_Reborn.GeneralAbility(IAction, out IAction?)","c":"373306449d18","s":"2026-12-31T20:24Z"}
-{"k":"WHM_Reborn.GeneralGCD(out IAction?)","c":"cf17187663f5","s":"2027-01-01T14:45Z"}
+{"k":"WHM_Reborn.GeneralGCD(out IAction?)","c":"ad292fdc202a","s":"2027-01-01T15:24Z"}
 {"k":"WHM_Reborn.HealAreaAbility(IAction, out IAction?)","c":"1807065643b7","s":"2026-12-31T20:24Z"}
 {"k":"WHM_Reborn.HealAreaGCD(out IAction?)","c":"728af0e45fbc","s":"2027-01-01T14:45Z"}
 {"k":"WHM_Reborn.HealSingleAbility(IAction, out IAction?)","c":"59ba1210df06","s":"2026-12-31T20:24Z"}

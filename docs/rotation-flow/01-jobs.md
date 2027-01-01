@@ -213,7 +213,11 @@ Lilie nach dem Treffer, und er stürbe. Gefragt wird dieselbe Erkennung wie beim
 Vorhersage bis zwei GCDs voraus, zusammengerechnet gegen die Gesundheit des Mitglieds, ein Treffer unbekannter Größe zählt als Gefahr. Zwei GCDs, nicht einer: Die Heilung vor
 einem kleineren Flächentreffer schließt einen GCD vor dem Einschlag, und die Lilie nach Misery käme dann nicht mehr. Autoangriffe zählen hier nicht gesondert, weil die
 kritische Klasse den gemessenen Verlauf schon bis zur nächsten Heilung vorausrechnet; sonst ginge am Tank, den immer jemand angreift, nie Misery zuerst.
-Ein Mitglied mit vollen LP zählt nicht, denn ihm bringt die Heilung vor dem Treffer nichts. *Preis:* Im Notfall
+Ein Mitglied mit vollen LP zählt nicht, denn ihm bringt die Heilung vor dem Treffer nichts.
+*Ohne Heilbedarf keine Lilie (A1864):* Drei Zweige setzen eine Lilie, ohne dass jemand Heilung verlangt: das Auslaufen von Confession, die Pause ohne Ziel und der
+Lauf ohne startbaren Zauber. Sie verlangen weniger als drei Blutlilien, denn ihre Lilie soll eine bringen. Im Auslaufen von Confession hielte Misery sonst nicht bis zum
+Schadensfenster, und Afflatus Rapture folgte ihr nicht mehr, weil der Status dann schon weg ist. In der Pause bringt die Lilie bei drei Blutlilien nichts: Wächst sie bis zur Rückkehr des
+Bosses nach, ist der Stand derselbe, sonst fehlt ein Drittel der nächsten Misery. *Preis:* Im Notfall
 entfällt ein Drittel einer Misery (rund 470 Potenz); ohne Notfall geht Misery in High-End vor ihrem Schadensfenster (einige Prozent davon), spart
 aber den GCD, den Cure II kostete. *Verworfen:* die Lilie immer sofort – sie kostet jedes Mal die Blutlilie; die Sperre auch ohne Not behalten – sie kostet je Heilung einen Schadens-GCD.
 

@@ -634,11 +634,11 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			return true;
 		}
 
-		if (StatusHelper.PlayerHasStatus(true, StatusID.Confession) && StatusHelper.PlayerWillStatusEndGCD(1, 0, true, StatusID.Confession))
+		if (StatusHelper.PlayerHasStatus(true, StatusID.Confession) && StatusHelper.PlayerWillStatusEndGCD(1, 0, true, StatusID.Confession)
+			&& BloodLily < AfflatusMiseryPvE.Action.PrimaryCostValue)
 		{
 			if (AfflatusRapturePvE.CanUse(out act))
 			{
-				MiseryBeforeLily(ref act);
 				return true;
 			}
 		}
@@ -702,7 +702,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			return true;
 		}
 
-		if (AfflatusMiseryPvE.EnoughLevel && UseLilyDowntime && (liliesNearlyFull || liliesFullNoBlood))
+		if (AfflatusMiseryPvE.EnoughLevel && UseLilyDowntime && (liliesNearlyFull || liliesFullNoBlood)
+			&& BloodLily < AfflatusMiseryPvE.Action.PrimaryCostValue)
 		{
 			if (AfflatusRapturePvE.CanUse(out act, skipAoeCheck: true))
 			{

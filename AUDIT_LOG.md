@@ -47383,6 +47383,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – Fähigkeiten fangen es auf: nicht, wenn sie abkühlen. (2) Option falsch – am Tank ginge nie mehr Misery zuerst: nein, Autoangriffe zählen nicht gesondert, ihr Verlauf steckt in der kritischen Klasse. (3) nichts ändert sich – unter Stufe 74, dort gibt es keine Blutlilien.
 - *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet, von keinem zweiten Prüfer gesehen. Keine maschinelle Vorhersage: Die Spur nennt die Blutlilien nicht.
 
+### A1864 · Weißmagier: Ohne Heilbedarf ging bei voller Blutlilie eine Lilie oder Afflatus Misery zu früh (01.01.2027)
+
+- *Anlass:* dritte Leserunde, Gegenlesen, Befunde 2 und 5 (gering). Fehler aus A1852, dessen Satz „Die übrigen Stellen mit Blick auf den Schaden fragen die Blutlilie selbst“ für zwei Stellen nicht stimmte.
+- *Defekt:* Beim Auslaufen von Confession ging Misery an die Stelle der Lilie, außerhalb des Schadensfensters; die Lilie danach kam nicht, weil der Status dann weg ist. In der Pause ohne Ziel ging eine Lilie, die keine Blutlilie bringt.
+- *Wirkung im Kampf:* einige Prozent einer Misery je Plenary Indulgence; kehrt der Boss vor dem Nachwachsen zurück, ein Drittel einer Misery (rund 470 Potenz).
+- *Behoben:* Beide Zweige verlangen weniger Blutlilien, als Misery kostet, wie der Zweig im Laufen.
+- *Optionen:* (0) lassen; (A) in der Pause heilen lassen, weil kein Ziel da ist – verworfen: Heilbedarf öffnen die Flaggen, und denen steht die Lilie weiter offen; (B) gewählt.
+- *SWOT:* Stärke – eine Bedingung an allen drei Stellen. Schwäche – in einer langen Pause bleibt eine Füllheilung aus. Chance, Bedrohung – keine gesehen.
+- *Falsifikation:* (1) kein Defekt – in einer Pause über 20 s ist das Ergebnis gleich, in einer kürzeren schlechter. (2) Option falsch – sie nimmt niemandem eine verlangte Heilung. (3) nichts ändert sich – bei weniger als drei Blutlilien, gewollt.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
