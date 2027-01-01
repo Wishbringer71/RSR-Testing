@@ -16,22 +16,23 @@ public static partial class ObjectHelper
 
 	/// <summary>
 	/// Whether the damage reported on this member reaches the health. A heal without a cast can still land first; one with a
-	/// cast lands on a corpse. Never under a protection that keeps the member from dying.
+	/// cast lands on a corpse. Never under an invulnerability, Walking Dead and Living Dead included: what counts is whether
+	/// this hit kills, not whether the protection outlasts the next heal (A1776).
 	/// </summary>
 	internal static bool FallsToReportedHit(this IBattleChara member)
 	{
 		var loss = member.ReportedLoss();
-		return loss > 0 && loss >= member.CurrentHp && member.IsUnprotectedForHealing();
+		return loss > 0 && loss >= member.CurrentHp && !member.InvulnerableThrough(0f);
 	}
 
 	/// <summary>
 	/// Whether the damage reported on this member reaches the maximum HP: no heal keeps him (177 of 179 died), so none is
-	/// spent on him.
+	/// spent on him. Not under an invulnerability, as <see cref="FallsToReportedHit"/>.
 	/// </summary>
 	internal static bool IsLostToReportedHit(this IBattleChara member)
 	{
 		var loss = member.ReportedLoss();
-		return loss > 0 && loss >= member.MaxHp && member.IsUnprotectedForHealing();
+		return loss > 0 && loss >= member.MaxHp && !member.InvulnerableThrough(0f);
 	}
 
 	/// <summary>

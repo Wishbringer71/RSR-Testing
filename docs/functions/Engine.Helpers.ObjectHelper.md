@@ -42,7 +42,7 @@ Get the information from object. (1× bestätigt)
 | DutyRestrictsResurrection | Whether the player carries a status by which only the duty's own raises bring anyone back here (A616). | 1× bestätigt |
 | EdgeDistance(IBattleChara, IBattleChara) | Hitbox-to-hitbox distance of two figures on the ground plane, as the game measures action range: tank protection (who stands in reach of an attacker) and the Beastmaster's enmity rules in the Crucible (concept 21, K9). | 1× bestätigt |
 | EnemiesOn(IBattleChara) | How many enemies have battleChara as their target, itself left out. | 1× bestätigt |
-| FallsToReportedHit(IBattleChara) | Whether the damage reported on this member reaches the health. A heal without a cast can still land first; one with a cast lands on a corpse. Never under a protection that keeps the member from dying. | 1× bestätigt |
+| FallsToReportedHit(IBattleChara) | Whether the damage reported on this member reaches the health. | beschrieben |
 | FateId(IBattleChara) | Returns the id of the FATE the character belongs to; 0 for none or an invalid object. | beschrieben |
 | FightsYourSide(IBattleChara) | Whether an enemy attacks you, your party or what you command - not one another player fights beside you in the open world. | 1× bestätigt |
 | FindEnemyPositional(IBattleChara) | Determines the positional relationship of the player relative to the enemy. An EnemyPositional value indicating whether the player is in front, at the rear, or on the flank of the enemy. | 1× bestätigt |
@@ -122,7 +122,7 @@ Get the information from object. (1× bestätigt)
 | IsHeldForDeathTrigger(IBattleChara) | Whether healing is being withheld from battleChara so that the death its own ability is waiting for can happen - the user's WithholdHealingForLivingDead setting together with StatusHelper.InDeathTriggerWindow, and only where the healing he … | 1× bestätigt |
 | IsInCriticalClass(IBattleChara) | Whether this member stands in the heal chain's critical class: unprotected as the heal decision reads it, at or below HealthForDyingTanks in effective health forecast to when a heal begun now lands, and not lost to a reported hit no heal … | beschrieben |
 | IsInCriticalClass(IBattleChara, bool) | IsInCriticalClass(IBattleChara) for a caller that has already read whether the member is protected, so the status list is not walked twice and the answer cannot change between the two reads. | 1× bestätigt |
-| IsLostToReportedHit(IBattleChara) | Whether the damage reported on this member reaches the maximum HP: no heal keeps him (177 of 179 died), so none is spent on him. | 1× bestätigt |
+| IsLostToReportedHit(IBattleChara) | Whether the damage reported on this member reaches the maximum HP: no heal keeps him (177 of 179 died), so none is spent on him. Not under an invulnerability, as FallsToReportedHit. | beschrieben |
 | IsM10SavagePriority(IBattleChara) | M10 (Normal and Savage) priority: Red Hot while the player has Firesnaking, Deep Blue while the player has Watersnaking. | 1× bestätigt |
 | IsM9SavagePriority(IBattleChara) | M9S add priority: the Charnel Cell matching the player's Hell in a Cell, and Deadly Doornail or Fatal Flail depending on role. | 1× bestätigt |
 | IsNamed(IBattleChara, NPCName) | Checks if the battle character has the specified NPC name. True if the battle character's NameId matches the specified NPC name; otherwise, false. | 1× bestätigt |

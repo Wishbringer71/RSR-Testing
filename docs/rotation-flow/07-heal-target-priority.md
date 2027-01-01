@@ -1210,7 +1210,12 @@ abgezogen ist – trägt Konzept 09, „Ein gemeldeter Treffer, der tötet“.
     Treffer vor dem Schaden an, nach 0,1 s in 46 oder 31 %, nach 0,2 s in 34 oder 22 %. Das Mitglied steht deshalb für
     sofortige Heilungen an der Spitze; eine Heilung mit Wirkzeit nimmt es nicht als Ziel (`FallsToReportedHit`), weil sie
     nach dem Treffer landet und das Spiel sie mit dem Tod des Ziels abbricht.
-  - Ein Mitglied unter einer Unverwundbarkeit ist weder das eine noch das andere.
+  - Ein Mitglied unter einer Unverwundbarkeit ist weder das eine noch das andere, solange sie liegt (A1776): Holmgang,
+    Superbolide, Hallowed Ground, Undead Rebirth, Walking Dead und Living Dead, das den Tod in Walking Dead wandelt. Gefragt
+    ist, ob der Treffer jetzt tötet, nicht, ob der Schutz die nächste Heilung überdauert (`IsUnprotectedForHealing`). Mit
+    jener Frage verlöre ein Tank bei 1 LP in den letzten zwei GCDs seiner Unverwundbarkeit bei jedem gemeldeten Autoangriff
+    die Heilungen mit Wirkzeit, gerade in der Zeit, in der er vor ihrem Ende hochgeheilt werden muss, und ein Dunkelritter
+    unter Walking Dead, der sein ganzes Maximum braucht, die ganze Dauer über.
 - *Der letzte Ausweg* liest einen tödlichen gemeldeten Treffer als den nächsten Schaden: Was fehlt, ist sein Überschuss samt
   der Linie der kritischen Klasse. Deckt Tetragrammaton oder das Gegenstück des Jobs ihn, geht es zuerst; es ist billiger
   und landet 0,09 s früher als Benediktion. Stirbt das Mitglied trotzdem, zählt das nicht als Fehlschlag der günstigeren

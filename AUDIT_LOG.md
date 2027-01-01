@@ -46516,6 +46516,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Konzept 02 berichtigt:* A1390 nannte „die Haltung annehmen“ verworfen. `ProvokeForParty` nimmt sie aber seit jeher im Webplatz vor Herausforderung an, und das ist richtig, weil der Gegner sonst zurückfällt.
 - *Prüfgrad:* gelesen, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer. Keine Vorhersage: Die Spur führt Herausforderung auf einen Nicht-Tank-Gegner nicht als eigene Zeile, der ACT-Mitschnitt zeigt sie mit Abstand.
 
+### A1776 · Ein gemeldeter Treffer fällt niemanden unter einer Unverwundbarkeit, die noch liegt (01.01.2027)
+
+- *Anlass:* Codefrage zu Konzept 07 (Hilfsagent, am Code nachgeprüft). `FallsToReportedHit` und `IsLostToReportedHit` fragten, ob der Schutz die nächste Heilung überdauert (zwei GCDs), statt ob der Treffer jetzt tötet.
+- *Wirkung im Kampf:* Ein Tank mit 1 LP in den letzten rund 5 s von Holmgang, Superbolide oder Undead Rebirth galt bei jedem gemeldeten Autoangriff als fallend: Cure II, Adloquium oder Diagnosis nahmen ihn nicht, und der letzte Ausweg gab Benediktion frei. Unter Walking Dead,
+  das sein ganzes Maximum an Heilung verlangt, galt das die vollen zehn Sekunden. Eigener Fehler des Forks seit A1276.
+- *Regel:* Gefragt ist die Liste aller Unverwundbarkeiten, Walking Dead und Living Dead eingeschlossen (`InvulnerableThrough`), zum Zeitpunkt der Meldung.
+- *Falsifikation:* (1) kein Defekt, weil sofortige Heilungen weitergehen – die Wirkzeit-Heilung fehlt aber genau vor dem Ende; (2) Option falsch, weil der Schutz vor dem Treffer abläuft – die Meldung steht im Median 0,62 s, betroffen ist nur diese letzte Spanne; (3) Living Dead
+  mit „Withhold healing …“ aus verliert die Spitze – sein vorausberechneter Anteil bleibt der kleinste, und der Treffer tötet ihn nicht.
+- *Prüfgrad:* gelesen, Compile; im Spiel nicht beobachtet, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

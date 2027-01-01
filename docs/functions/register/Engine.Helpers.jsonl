@@ -1282,7 +1282,7 @@
 {"k":"ObjectHelper.DutyRestrictsResurrection","c":"5043d57b40f9","t":"844a278d1255","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.EdgeDistance(IBattleChara, IBattleChara)","c":"5753167bcb39","t":"122d4c8b6338","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.EnemiesOn(IBattleChara)","c":"c3bbde609074","t":"694395e6b6a0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ObjectHelper.FallsToReportedHit(IBattleChara)","c":"6103cdcf758d","t":"df47f305cefa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ObjectHelper.FallsToReportedHit(IBattleChara)","c":"a4f9d07f16b7","t":"9334988d6b1a","w":"session-1776","s":"2027-01-01T07:39Z","v":[]}
 {"k":"ObjectHelper.FateId(IBattleChara)","c":"f5da5d4af5d4","x":"Returns the id of the FATE the character belongs to; 0 for none or an invalid object.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ObjectHelper.FightsYourSide(IBattleChara)","c":"6ecaf3038c72","t":"9d546086110c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.FindEnemyPositional(IBattleChara)","c":"9266e2eb8117","t":"d9d2f225f634","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1362,7 +1362,7 @@
 {"k":"ObjectHelper.IsHeldForDeathTrigger(IBattleChara)","c":"c26c8518bdc8","t":"bda2acb2dc5f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.IsInCriticalClass(IBattleChara)","c":"62ba507153a9","t":"be38c29ef27b","w":"reader-06-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"ObjectHelper.IsInCriticalClass(IBattleChara, bool)","c":"4c6ad6a7957c","t":"6ad8c30c8c03","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ObjectHelper.IsLostToReportedHit(IBattleChara)","c":"5f35a2f6d50a","t":"c33d0a741bc1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ObjectHelper.IsLostToReportedHit(IBattleChara)","c":"aaa190bc7dfe","t":"3088af9683cc","w":"session-1776","s":"2027-01-01T07:39Z","v":[]}
 {"k":"ObjectHelper.IsM10SavagePriority(IBattleChara)","c":"efbdf2383db5","t":"2a4b3af0b9f4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.IsM9SavagePriority(IBattleChara)","c":"bc4550d198d7","t":"a639e1f8cced","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.IsNamed(IBattleChara, NPCName)","c":"236738372a38","t":"bfb6b1e7d302","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
