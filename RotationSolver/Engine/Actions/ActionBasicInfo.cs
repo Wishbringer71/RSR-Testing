@@ -597,7 +597,7 @@ public readonly partial struct ActionBasicInfo
 			// Surecast or Arm's Length first, where this cast would end after the last press that still answers a knockback.
 			|| (IsRealGCD && DataCenter.KnockbackOutruns(CastTime))
 			// Under the movement lock RSR casts while the player walks and holds the player - not on a walk out of danger (A651).
-			|| (!DataCenter.NoPoslock && DataCenter.IsMoving && MovementLock.SpotInDanger(CastTime))
+			|| (!DataCenter.NoPoslock && DataCenter.IsMoving && MovementLock.SpellLetsGo(CastTime))
 			// A hit a step certainly avoids lands before the spell would end: the step breaks it, or the player stands in the
 			// hit (A652).
 			|| MovementLock.CertainDodgeableWithin(CastTime) is not null

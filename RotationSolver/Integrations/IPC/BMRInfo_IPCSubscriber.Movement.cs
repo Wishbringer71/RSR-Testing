@@ -26,6 +26,11 @@ internal static partial class BMRInfo_IPCSubscriber
 	[EzIPC("AI.NaviTargetPos", true)]
 	internal static Func<Vector3?>? NaviTargetPos;
 
+	// Seconds the player may still stand before the AI's own path has to go, whatever its cast setting; float.MaxValue without
+	// a need. From BossModReborn 7.5.8.40 on; a missing function is an error, as above: 0 s would mean to go now.
+	[EzIPC("AI.NaviLeeway", true, wrapper: SafeWrapper.None)]
+	internal static Func<float>? NaviLeeway;
+
 	// The player's movement speed as BossMod's AI reads it, in yalms per second.
 	[EzIPC("AI.PlayerSpeed", true)]
 	internal static Func<float>? PlayerSpeed;

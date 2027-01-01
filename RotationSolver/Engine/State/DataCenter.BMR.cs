@@ -309,6 +309,8 @@ internal static partial class DataCenter
 		BMRTargets.Clear();
 		BMRDirections.Clear();
 		BMRSpotActivation = null;
+		BMROutsideArena = false;
+		BMRNaviLeeway = null;
 		BMRSpecialModeIn = float.MaxValue;
 		BMRSpecialModeType = SpecialMode.Normal;
 		BMRForceCancelCast = false;

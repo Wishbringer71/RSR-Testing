@@ -87,10 +87,6 @@ Je Zeile zuerst am Code prüfen, ob es schon so ist. Reihenfolge: Tod und Schutz
   Kader verlorener Lauf sperrt jede Wiedergabe (`RunChance`), Safe win und Level nach dem Höchstrang keine Größe bis zu einem verlorenen Lauf (`MeasuredSize`); das Team einer Gattung zurückbauen; unbekannter
   Rang über dem Sync ist kein Nachzügler. Konzept 21.
 - *Crucible, Schatz und Laden:* Mehrheilung eines Stücks höchstens bis zum Bedarf (`OfferScale`). Konzept 21.
-- *Bewegungssperre:* Freigabe bei jedem erkannten ausweichbaren Treffer auf dem Ort, auch nach dem Zauberende; Zustand bis einen GCD danach; ein Treffer auf alle beendet die Freigabe
-  eines Markers nicht, der eines anderen Mitglieds gilt bis zu dessen Treffer; außerhalb der Arena freigeben. Kanal: BossMods Spielraum (`AI.NaviLeeway`), Blick im Zweck, Waffengang im
-  Gehen nur für einen Treffer binnen 5 s, bei ungemessenem Treffer geht der Paladin, ein Ersatz zählt nur, wenn er rettet. Einstellungstext auf erkannte Gefahr samt Löse-Taste (sechs Sprachen).
-  Konzept 03.
 - *Tödlicher Zähler:* die befristeten Werte auch setzen, wenn deine eigene KI läuft. Konzept 03.
 - *Verstärker vor einer Pause:* beide Wahlen über die Hälfte bis zum Anderthalbfachen der geschätzten Restzeit mitteln, ohne Schätzung über 1 bis 10 Minuten (`DowntimeHold.HoldWins`, samt
   `burst_downtime_model.py` mit dem gemessenen Schätzfehler). Der eine Wert verliert heute mehr als gar kein Halten. Konzept 03, „K1 – Pausen: Grundlagen“.

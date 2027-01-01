@@ -138,9 +138,9 @@ Reads BossModReborn's predicted hits into DataCenter.BMRHits (concept 08, "Die g
 | NormalizeTimer(float) | = float.IsFinite(value) && value \> 0f ? value : float.MaxValue | abgeleitet |
 | ReadDirections() | Fills DataCenter.BMRDirections, asking for the list only while there is one; a duty can forbid a direction without an active module. | beschrieben |
 | ReadHits(float, PredictedDamageType, ulong) | Fills DataCenter.BMRHits: every predicted hit with those it names, or, from a BossModReborn before 7.5.8.40, what its single values tell. nextIn, nextType and nextPlayers describe its soonest hit; hits already due are left out. | beschrieben |
+| ReadSpot() | What BossModReborn says of the player's spot since 7.5.8.40: when a zone on it turns active, whether it lies outside the arena, and how long he may stand before its AI has to walk. All unknown before, without a player and when a call fails. | beschrieben |
 | ReadTargets() | Fills DataCenter.BMRTargets; leaves it empty without an active module, with a BossModReborn before 7.5.8.40 and when the call fails. | beschrieben |
 | SafeCall\`1(Func\<T\>?, T, string) | Calls a BossModReborn function and returns its result, or the fallback when the function is not bound or throws; a failure is logged. | beschrieben |
-| SpotActivation() | Seconds until a zone on the player's spot turns active, float.MaxValue without one; null from a BossModReborn before 7.5.8.40, without a player and when the call fails. | beschrieben |
 | Update() | Refreshes all BossModReborn values in DataCenter, the ranks of the enemies, the forbidden directions and the danger on the player's spot among them, or resets them when it is not available. | beschrieben |
 
 ## CancelCastUpdater

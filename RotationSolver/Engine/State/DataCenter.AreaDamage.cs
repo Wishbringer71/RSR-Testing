@@ -879,23 +879,60 @@ internal static partial class DataCenter
 	/// <summary>
 	/// Whether <paramref name="mitigation"/> decides over <paramref name="member"/>'s life at the area hit
 	/// <paramref name="caster"/> announces, landing in <paramref name="landsIn"/> seconds when what stands of it now has run
-	/// out: he dies without it and lives with it, his barrier counted (concept 03, "Kanäle", A1392). True for a hit not
-	/// measured unmitigated, or not in this game version.
+	/// out: he dies without it and lives with it, his barrier counted (concept 03, "Kanäle", A1392). False for a hit not
+	/// measured unmitigated, or not in this game version: that it falls just where a few percent decide is unlikely.
 	/// </summary>
 	internal static bool MitigationDecidesLife(IBattleChara caster, IBattleChara member, StatusID mitigation, float landsIn)
 	{
+		return TryMeasuredHitOn(caster, member, landsIn, out var hit, out var holds, out var attackType)
+			&& DefensiveValues.TryStatus((uint)mitigation, out var value)
+			&& hit >= holds && hit * (1f - value.SelfAgainst(attackType)) < holds;
+	}
+
+	/// <summary>
+	/// Whether <paramref name="member"/> lives through the measured area hit of <paramref name="caster"/> once the party tool
+	/// <paramref name="actionId"/> of a player with <paramref name="sourceMaxHp"/> is on: its mitigation, its barrier, and its
+	/// debuff unless the caster bears it already. False for a hit not measured.
+	/// </summary>
+	internal static bool SurvivesAreaHitWith(uint actionId, float sourceMaxHp, IBattleChara caster, IBattleChara member, float landsIn)
+	{
+		if (!TryMeasuredHitOn(caster, member, landsIn, out var hit, out var holds, out var attackType))
+		{
+			return false;
+		}
+
+		var value = DefensiveValues.For(actionId);
+		var enemy = value.EnemyAgainst(attackType);
+		if (enemy > 0f && DefensiveValues.MitigatingStatusesByActionId.TryGetValue(actionId, out var statuses))
+		{
+			foreach (var status in statuses)
+			{
+				enemy = caster.HasStatus(false, (StatusID)status) ? 0f : enemy;
+			}
+		}
+
+		return hit * (1f - value.SelfAgainst(attackType)) * (1f - enemy) < holds + (value.Barrier * sourceMaxHp / member.MaxHp);
+	}
+
+	// What the caster's area hit takes of the member's maximum HP under what stands on him then, and what he holds against it,
+	// his barrier counted. False for a hit not measured unmitigated, or not in this game version.
+	private static bool TryMeasuredHitOn(IBattleChara caster, IBattleChara member, float landsIn, out float hit, out float holds,
+		out uint attackType)
+	{
+		hit = holds = 0f;
+		attackType = 0u;
 		var actionId = caster.CastActionId;
 		if (!OtherConfiguration.HostileCastingAreaPotential.TryGetValue(actionId, out var unmitigated)
 			|| !OtherConfiguration.AreaPotentialUnmitigated.ContainsKey(actionId) || !OtherConfiguration.AreaShareConfirmed(actionId)
-			|| member.MaxHp == 0 || !DefensiveValues.TryStatus((uint)mitigation, out var value))
+			|| member.MaxHp == 0)
 		{
-			return true;
+			return false;
 		}
 
-		var attackType = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.AttackType.RowId ?? 0u;
-		var hit = unmitigated * TankbusterTable.MitigationFactor(actionId, member, caster, landsIn);
-		var holds = (member.CurrentHp / (float)member.MaxHp) + TankbusterForecast.BarrierAt(member, landsIn, member.MaxHp);
-		return hit >= holds && hit * (1f - value.SelfAgainst(attackType)) < holds;
+		attackType = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.AttackType.RowId ?? 0u;
+		hit = unmitigated * TankbusterTable.MitigationFactor(actionId, member, caster, landsIn);
+		holds = (member.CurrentHp / (float)member.MaxHp) + TankbusterForecast.BarrierAt(member, landsIn, member.MaxHp);
+		return true;
 	}
 
 	// Seconds until the last hit of the cast: a series hits for its learned span after the cast lands, and only what stands

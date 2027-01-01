@@ -82,6 +82,7 @@ Gazes that reach the player, whether an action would look into one, and turning 
 | TargetAim(IBattleChara, out float) | The direction of the player's current enemy target, which the next attacks face. | 1× bestätigt |
 | Texts\_() | Returns the gaze texts read from the sheets, or null until they are there: the first call starts reading them in the background, and a failed read is only logged here. | beschrieben |
 | TurnAway() | Turns a player who faces into a gaze due within the lead: to the middle of the widest safe stretch near the running cast's or the targeted enemy's direction, else of the widest safe gap overall. | beschrieben |
+| TurnDueWithin(float) | Whether the player has to turn for a gaze that lands within window seconds: he faces into it now. A turn ends a channel like a step (concept 03, "Kanalbeginn"). | beschrieben |
 | TurnsIntoGaze(Vector3, float, float, bool, float) | Checks whether an action must wait because of a gaze landing within the lead plus keeps seconds, counted from when it goes off: with turning on, where no safe facing lies within its cone around towards; without it, where it faces into the … | beschrieben |
 | Unsafe(float, IBattleChara, Gazer, bool) | Whether facing \<rotation\> looks into \<gazer\>: within its half width of the eye for a gaze, outside it for an inverted one. | beschrieben |
 | Watch(Gazer) | A809: a gaze RSR acted on waits for its judgement, whatever its origin and whether it is trusted or only holds - once while it is pending, so a status that comes again in the fight is watched again. | beschrieben |

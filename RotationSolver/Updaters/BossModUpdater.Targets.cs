@@ -46,22 +46,31 @@ internal static partial class BossModUpdater
 	}
 
 	/// <summary>
-	/// Seconds until a zone on the player's spot turns active, float.MaxValue without one; null from a BossModReborn before
-	/// 7.5.8.40, without a player and when the call fails. Outside the arena BossModReborn answers 0 without any zone: that is no
-	/// danger by itself, as a module may draw its arena smaller than the floor.
+	/// What BossModReborn says of the player's spot since 7.5.8.40: when a zone on it turns active, whether it lies outside the
+	/// arena, and how long he may stand before its AI has to walk. All unknown before, without a player and when a call fails.
 	/// </summary>
-	private static float? SpotActivation()
+	private static void ReadSpot()
 	{
-		if (BossModIpc.HasPresets || BMRTimeline_IPCSubscriber.PositionSafeFor == null || Player.Object is not { } player)
+		DataCenter.BMRSpotActivation = null;
+		DataCenter.BMROutsideArena = false;
+		DataCenter.BMRNaviLeeway = null;
+		if (BossModIpc.HasPresets || Player.Object is not { } player)
 		{
-			return null;
+			return;
 		}
 
-		var position = player.Position;
-		var seconds = SafeCall<float?>(() => BMRTimeline_IPCSubscriber.PositionSafeFor(position), null, "Hints.PositionSafeFor");
-		return seconds == 0f && !SafeCall(() => BMRTimeline_IPCSubscriber.IsInArena?.Invoke(position) ?? true, true, "Hints.IsInArena")
-			? float.MaxValue
-			: seconds;
+		if (BMRInfo_IPCSubscriber.NaviLeeway is { } leeway)
+		{
+			DataCenter.BMRNaviLeeway = SafeCall<float?>(() => leeway(), null, "AI.NaviLeeway");
+		}
+
+		if (BMRTimeline_IPCSubscriber.PositionSafeFor is { } safeFor)
+		{
+			var position = player.Position;
+			DataCenter.BMRSpotActivation = SafeCall<float?>(() => safeFor(position), null, "Hints.PositionSafeFor");
+			DataCenter.BMROutsideArena = DataCenter.BMRSpotActivation == 0f
+				&& !SafeCall(() => BMRTimeline_IPCSubscriber.IsInArena?.Invoke(position) ?? true, true, "Hints.IsInArena");
+		}
 	}
 
 	/// <summary>

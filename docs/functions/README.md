@@ -29,19 +29,19 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Engine.Attributes](Engine.Attributes.md) | Attribute an Rotationen, Einstellungen und Aktionen, die Fenster und Auswahl lesen. | 42 | 0 | 17 | 20 | 0 | 5 |
 | [Engine.Data](Engine.Data.md) | Datentypen und Aufzählungen, die Zielwahl, Automatik und Fenster teilen. | 128 | 3 | 77 | 41 | 0 | 7 |
 | [Engine.Data.Resources](Engine.Data.Resources.md) | Eingebaute Listen: Aktionen, Zustände, Gebiete, Reihenfolge der Jobs. | 4 | 0 | 0 | 4 | 0 | 0 |
-| [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1262 | 35 | 674 | 463 | 0 | 90 |
+| [Engine.Helpers](Engine.Helpers.md) | Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle. | 1265 | 35 | 665 | 475 | 0 | 90 |
 | [Engine.Helpers.ActionTooltip](Engine.Helpers.ActionTooltip.md) | Typ aus Engine.Helpers | 76 | 3 | 64 | 8 | 0 | 1 |
 | [Engine.Helpers.CrucibleBoard](Engine.Helpers.CrucibleBoard.md) | Typ aus Engine.Helpers | 186 | 8 | 144 | 30 | 0 | 4 |
 | [Engine.Helpers.CrucibleRoute](Engine.Helpers.CrucibleRoute.md) | Typ aus Engine.Helpers | 42 | 1 | 31 | 8 | 0 | 2 |
-| [Engine.Helpers.GazeWatch](Engine.Helpers.GazeWatch.md) | Typ aus Engine.Helpers | 73 | 2 | 25 | 44 | 0 | 2 |
+| [Engine.Helpers.GazeWatch](Engine.Helpers.GazeWatch.md) | Typ aus Engine.Helpers | 74 | 2 | 25 | 45 | 0 | 2 |
 | [Engine.Helpers.ObjectHelper](Engine.Helpers.ObjectHelper.md) | Typ aus Engine.Helpers | 180 | 4 | 78 | 86 | 0 | 12 |
 | [Engine.Helpers.StatusHelper](Engine.Helpers.StatusHelper.md) | Typ aus Engine.Helpers | 123 | 3 | 65 | 45 | 0 | 10 |
 | [Engine.Localization](Engine.Localization.md) | Übersetzung der Texte im Fenster. | 43 | 1 | 13 | 16 | 0 | 13 |
 | [Engine.State](Engine.State.md) | Zustand des Kampfes je Frame: Gruppe, Gegner, angekündigte Treffer, Zeiten, Schutz. | 14 | 0 | 5 | 7 | 0 | 2 |
-| [Engine.State.DataCenter](Engine.State.DataCenter.md) | Typ aus Engine.State | 438 | 11 | 144 | 166 | 0 | 117 |
+| [Engine.State.DataCenter](Engine.State.DataCenter.md) | Typ aus Engine.State | 442 | 11 | 141 | 173 | 0 | 117 |
 | [Engine.Traits](Engine.Traits.md) | Passive Verbesserungen eines Jobs und ihre Stufe. | 7 | 1 | 5 | 1 | 0 | 0 |
 | [Engine.Tweaks](Engine.Tweaks.md) | Ausgleich von Animationssperre und Abklingzeit gegen Verzögerung und Bildrate. | 35 | 1 | 21 | 12 | 0 | 1 |
-| [Engine.Watcher](Engine.Watcher.md) | Typ aus Engine | 69 | 1 | 22 | 45 | 0 | 1 |
+| [Engine.Watcher](Engine.Watcher.md) | Typ aus Engine | 70 | 1 | 22 | 46 | 0 | 1 |
 | [GameData](GameData.md) | Hilfsprogramm, das Aktionen, Zustände und Rotationsgerüste aus den Spieldaten erzeugt. | 20 | 0 | 8 | 12 | 0 | 0 |
 | [GameData.Getters](GameData.Getters.md) | Leser je Blatt der Spieldaten. | 42 | 1 | 20 | 21 | 0 | 0 |
 | [GameData.Getters.Actions](GameData.Getters.Actions.md) | Leser der Aktionen und Erzeuger ihrer Einstellungen je Job. | 28 | 0 | 11 | 17 | 0 | 0 |
@@ -49,7 +49,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Integrations.IPC](Integrations.IPC.md) | Austausch mit anderen Plugins, vor allem BossMod und vnavmesh, und RSRs eigene Schnittstelle. | 83 | 2 | 6 | 51 | 0 | 24 |
 | [Plugin](Plugin.md) | Einstieg des Plugins: Laden und Entladen, Fenster, Zeichnen, Meldungen. | 29 | 1 | 1 | 20 | 0 | 7 |
 | [Rotations.Core](Rotations.Core.md) | Die Basisklasse aller Rotationen: Reihenfolge der Entscheidungen je GCD und Fähigkeit, gemeinsame Aktionen, Gegenstände. | 33 | 3 | 14 | 14 | 0 | 2 |
-| [Rotations.Core.CustomRotation](Rotations.Core.CustomRotation.md) | Typ aus Rotations.Core | 584 | 11 | 346 | 129 | 0 | 98 |
+| [Rotations.Core.CustomRotation](Rotations.Core.CustomRotation.md) | Typ aus Rotations.Core | 584 | 11 | 344 | 131 | 0 | 98 |
 | [Rotations.Core.ICustomRotation](Rotations.Core.ICustomRotation.md) | Typ aus Rotations.Core | 42 | 0 | 16 | 26 | 0 | 0 |
 | [Rotations.Duties](Rotations.Duties.md) | Zusatzaktionen besonderer Inhalte (etwa Bozja, Tiefe Gewölbe, Kreszentia) und ihre Voreinstellung. | 53 | 0 | 6 | 14 | 23 | 10 |
 | [Rotations.Duties.DutyRotation](Rotations.Duties.DutyRotation.md) | Typ aus Rotations.Duties | 325 | 7 | 77 | 67 | 0 | 174 |
@@ -128,4 +128,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 245 | 4 | 53 | 168 | 0 | 20 |
-| Zusammen | | 11228 | 200 | 3235 | 3755 | 412 | 3626 |
+| Zusammen | | 11237 | 200 | 3221 | 3778 | 412 | 3626 |

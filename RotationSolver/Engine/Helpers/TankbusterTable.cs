@@ -965,11 +965,7 @@ internal static class TankbusterTable
 					continue;
 				}
 
-				var reduction = AttackTypeKind.IsPhysical(attackType)
-					? value.EnemyPhysical
-					: AttackTypeKind.IsMagic(attackType)
-						? value.EnemyMagical
-						: Math.Min(value.EnemyPhysical, value.EnemyMagical);
+				var reduction = value.EnemyAgainst(attackType);
 				if (reduction > 0f)
 				{
 					factor *= 1f - reduction;

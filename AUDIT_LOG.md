@@ -46008,6 +46008,21 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Prüfmittel:* `Locks.cs` und `Markers.cs` mit den neuen Regeln, sechs neue eingebaute Defekte; `check_learned_writes.py` hält die Verdrahtung mit vier weiteren.
 - *Prüfgrad:* Prüfrahmen samt Selbsttest, Compile; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1727 · Bewegungssperre: wann sie loslässt und wann ein Kanal beginnt (01.01.2027)
+
+- *Umfang:* TODO-Zeile „Bewegungssperre“, alle genannten Teile; damit ist sie abgearbeitet.
+- *Im Zauber:* Die Sperre ließ nur los, wenn der Treffer vor dem Ende des Zaubers landete. Eine Wiederbelebung von 8 s hielt den Spieler bis 7,5 s in einem Kreis, der bei 8,3 s landet, und der Rest reichte nicht zum Hinausgehen. Jetzt lässt jeder erkannte ausweichbare Treffer auf dem Ort los, gleich wann er landet, und ein schädlicher Zustand, der bis einen GCD nach dem Zauber abläuft. Der Rand der Arena lässt ebenso los; er hält aber keinen Kanal und keinen Trank zurück, weil manches Modul die Arena kleiner zeichnet als den Boden.
+- *Marker:* Der Marker eines anderen Mitglieds gilt jetzt bis zu dessen nächstem Treffer statt fünf Sekunden. Ein Treffer auf alle beendet nur den Marker des Mitglieds, auf das die Aktion zielt.
+- *Entwurfsfehler im Konzept, beim Gegenlesen gefunden:* Die Regel hieß „ein Treffer auf alle zählt nie“. Auch ein Sammeln trifft alle; gezählt in 37 Mitschnitten an 6.589 Markern mit Folgetreffer traf der erste in 1.223 Fällen jedes lebende Mitglied, und die Sperre bliebe danach im Median 47 s offen. BossModReborn löst Sammelmarker über das Hauptziel der Aktion auf (`StackSpread.cs`, 7.5.8.40); so jetzt auch hier.
+- *Kanal:* RSR liest den Spielraum, den BossModReborns KI auf ihrem Weg noch hat (`AI.NaviLeeway`, seit 7.5.8.40 bei jeder Einstellung der KI), statt ihn aus der Zaubergrenze zu schließen, die nur ein Teil der Einstellungen meldet. Ein Blick, von dem der Spieler sich abwenden muss, sperrt den Beginn eines Kanals, weil die Drehung ihn beendet. Waffengang im Gehen beginnt nur noch gegen einen Treffer binnen 5 s, so lange seine Minderung nach dem Druck liegt.
+- *Waffengang in Gefahr:* Der Paladin bleibt nur noch, wenn der Treffer gemessen ist, das Mitglied ohne die Minderung stirbt und mit ihr überlebt, und kein bereiter Ersatz es auch rettet. Vorher blieb er bei jedem ungemessenen Treffer stehen, und ein bereiter Ersatz ließ ihn gehen, auch wenn dieser nicht reichte.
+- *Text der Option:* nennt die erkannte Gefahr und die Löse-Tasten statt des Versprechens, nie in Gefahr zu halten; sechs Übersetzungen.
+- *Doppelung aufgelöst:* Der Gegneranteil einer Minderung nach Schadensart stand an zwei Stellen ausgeschrieben; beide und die neue nutzen `DefensiveValue.EnemyAgainst`.
+- *Antithese:* „Die Sperre ist mit so früher Freigabe nie zu.“ Sie hält weiter, wo nichts auf dem Ort liegt, und loslassen bewegt niemanden. „Ein ungemessener Treffer kann trotzdem töten.“ Die Fläche trifft den Paladin sicher, dass gerade die Minderung entscheidet, ist unwahrscheinlich.
+- *Preis:* Wer mit gedrückter Taste läuft, beginnt unter einem Marker oder auf einer Fläche, die erst spät landet, keinen Zauber. Ein Sammeln, das der Gegner auf sich selbst wirkt, erkennt das Ziel nicht; die Sperre bleibt dann bis zum nächsten Treffer offen.
+- *Vorhersage:* mit eingeschalteter Option zeigt die Spur „movement lock yields during“ mit „lands in“ auch größer als der Rest des Zaubers; steht die Option aus wie in der Konfiguration vom 16.12.2026, erscheint keine solche Zeile, und nichts davon ist prüfbar.
+- *Prüfgrad:* Compile, Registerprüfung und Auszählung der Mitschnitte; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

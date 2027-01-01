@@ -15,6 +15,15 @@ are not reconstructed here.
 
 ## Unreleased
 
+### Changed in RotationSolver: `CustomRotation.CanStrikeNow` ignores the edge of BossMod's arena
+
+Standing outside the arena BossMod draws no longer makes it false by itself: a module may draw it smaller than the floor. A zone on your spot,
+a hit only a step avoids and a marker still do, within a GCD.
+
+### New in RotationSolver: `DefensiveValue.EnemyAgainst`
+
+`DefensiveValue.EnemyAgainst(attackType)` gives the share an attacker deals less of a hit of that type, as `SelfAgainst` does for the bearer.
+
 ### Changed in RotationSolver: `BMRRaidwideIn` counts stacks, and the answers name everyone hit
 
 `CustomRotation.BMRRaidwideIn` and `BMRRaidwideWithin` count a stack on the party too, and with BossModReborn 7.5.8.40 or later a raidwide behind a single-target hit.

@@ -449,7 +449,7 @@ internal static partial class DataCenter
 		HitSeries.CutShort();
 		OwnHitWatch.EndFight();
 		Watcher.ClearLandings();
-		NoteOwnMarkerHit();
+		ClearMarkers();
 		ActionPenaltyWatch.Clear();
 		_partyHpStatsCacheTick = long.MinValue;
 		_refinedHpCache.Clear();

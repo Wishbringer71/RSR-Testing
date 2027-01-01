@@ -707,11 +707,7 @@ public partial class CustomRotation
 			var self = canSelf ? value.SelfAgainst(cast.AttackType) : 0f;
 			var enemy = cast.Learned || !debuffReaches
 				? 0f
-				: AttackTypeKind.IsPhysical(cast.AttackType)
-					? value.EnemyPhysical
-					: AttackTypeKind.IsMagic(cast.AttackType)
-						? value.EnemyMagical
-						: Math.Min(value.EnemyPhysical, value.EnemyMagical);
+				: value.EnemyAgainst(cast.AttackType);
 			var barrier = canSelf ? value.Barrier + value.MaxHp : 0f;
 			if (self <= 0f && enemy <= 0f && barrier <= 0f)
 			{

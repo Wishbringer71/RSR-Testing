@@ -1249,6 +1249,28 @@ internal static partial class GazeWatch
 		return next;
 	}
 
+	/// <summary>
+	/// Whether the player has to turn for a gaze that lands within <paramref name="window"/> seconds: he faces into it now. A
+	/// turn ends a channel like a step (concept 03, "Kanalbeginn").
+	/// </summary>
+	internal static bool TurnDueWithin(float window)
+	{
+		if (Player.Object is not { } player)
+		{
+			return false;
+		}
+
+		foreach (var gazer in Gazers())
+		{
+			if (gazer.Left <= window && Unsafe(player.Rotation, player, gazer))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	// Every gaze on the player with its eye and the seconds left, once per frame.
 	/// <summary>
 	/// Every gaze on the player with its eye and the seconds left, once per frame, the directions BossModReborn forbids

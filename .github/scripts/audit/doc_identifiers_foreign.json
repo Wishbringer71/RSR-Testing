@@ -5,7 +5,6 @@
   "A32AgriasEnums": "BossModReborn 5fba58d03 (30.12.2026), BossMod/Modules/Stormblood/Alliance/A32Agrias/A32AgriasEnums.cs",
   "A35ShinryuParadox": "BossModReborn 7a157cc (13.12.2026), BossMod/Modules/Dawntrail/Alliance/A35ShinryuParadox/A35ShinryParadoxStates.cs",
   "A36DiabolosHollow": "BossModReborn 7a157cc (13.12.2026), BossMod/Modules/Heavensward/Alliance/A36DiabolosHollow/A36DiabolosHollowEnums.cs",
-  "AI.NaviLeeway": "BossModReborn 7.5.8.40 (4be471545, 31.12.2026), BossMod/Integrations/IPCProvider.Movement.cs",
   "AI.PauseMovement": "BossModReborn 7a157cc (13.12.2026), BossMod/Integrations/IPCProvider.Movement.cs",
   "AIBehaviour": "BossModReborn 7a157cc (13.12.2026), BossMod/Automation/Movement/AIManager.cs",
   "AIBehaviour.PlanNavigation": "BossModReborn 7a157cc (13.12.2026), BossMod/Automation/Movement/AIBehaviour.cs",

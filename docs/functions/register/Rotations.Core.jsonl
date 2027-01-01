@@ -86,7 +86,7 @@
 {"k":"CustomRotation.CanHitPositional(EnemyPositional, IBattleChara)","c":"f3794fbfe042","t":"eb1f3129a3c2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.CanLateWeave","c":"0840a681cff7","t":"85dccb8910a1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.CanSleep(IBattleChara, IBaseAction)","c":"e2fbe5ab2243","t":"411448dc792e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.CanStrikeNow","c":"7da6a9f57ebe","t":"6e30102bac69","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.CanStrikeNow","c":"567f2e7e0072","t":"6e30102bac69","w":"session-1727","s":"2027-01-01T01:50Z","v":[]}
 {"k":"CustomRotation.CanUseWhileMoving(IBaseAction, out IAction?)","c":"1059f22c1211","t":"db9fe249a1ba","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.CanWeave","c":"998842fa6868","t":"f5606a611ebd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.CastStartBlocked","c":"7a675f9508d6","t":"764b4b946889","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
@@ -421,7 +421,7 @@
 {"k":"CustomRotation.PendingStands(uint, bool, TankbusterForecast.Cast, bool)","c":"f85ae5da5ae3","t":"e0e9d3ebb6ea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Pick(List<PlanCandidate>, int)","c":"12ea141e4af1","t":"cfba436ab634","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.PlanCandidate","c":"89c2a71e09f4","t":"330f4215648e","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
-{"k":"CustomRotation.PlanCandidates(TankbusterForecast.Cast, float, out List<PlanCandidate>, out List<PlanCandidate>)","c":"a68c11de4c7a","t":"0469d2cb063e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.PlanCandidates(TankbusterForecast.Cast, float, out List<PlanCandidate>, out List<PlanCandidate>)","c":"456500246941","t":"0469d2cb063e","w":"session-1727","s":"2027-01-01T01:50Z","v":[]}
 {"k":"CustomRotation.PlanCoversEveryHit(TankbusterPlan)","c":"1991a20d0b18","t":"dbf51ee28986","w":"session-1704","s":"2026-12-31T20:50Z","v":[]}
 {"k":"CustomRotation.PlanState","c":"b3f26855814a","t":"ea81eae0c4a6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.Player","c":"cc039f75afa3","t":"b850057da489","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}

@@ -352,6 +352,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [GazeWatch.Learn(Pending, string, bool)](Engine.Helpers.GazeWatch.md#gazewatch)
 - [GazeWatch.Live(ulong)](Engine.Helpers.GazeWatch.md#gazewatch)
 - [GazeWatch.PrepareFacingFor(uint, ulong, Vector3\*, out bool)](Engine.Helpers.GazeWatch.md#gazewatch)
+- [GazeWatch.TurnDueWithin(float)](Engine.Helpers.GazeWatch.md#gazewatch)
 - [GazeWatch.Watch(List\<Gazer\>, float)](Engine.Helpers.GazeWatch.md#gazewatch)
 - [GroupBurstWatch.ActiveOn(IBattleChara?, IBattleChara?)](Engine.Helpers.md#groupburstwatch)
 - [GroupBurstWatch.CollectBuffs(List\<DowntimeHold.RaidBuff\>, float, float)](Engine.Helpers.md#groupburstwatch)

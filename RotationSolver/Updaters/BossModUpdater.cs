@@ -171,7 +171,7 @@ internal static partial class BossModUpdater
 			// like a raidwide (A1701).
 			ReadTargets();
 			ReadDirections();
-			DataCenter.BMRSpotActivation = SpotActivation();
+			ReadSpot();
 			ReadHits(damageIn, DataCenter.BMRNextDamageType,
 				SafeCall(BMRTimeline_IPCSubscriber.PredictedDamagePlayers, 0ul, "Hints.PredictedDamagePlayers"));
 			var areaHit = DataCenter.BMRNextAreaHit;

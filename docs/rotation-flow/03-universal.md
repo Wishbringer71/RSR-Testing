@@ -6113,12 +6113,13 @@ abseits zu stehen; der Verlust ist ein verschobener oder einzelner verlorener An
 ## Bewegungssperre beim Wirken und die KI von BossMod
 
 **Geltender Stand** (A649–A652): „Lock movement while casting" (ab Werk aus) hält die Figur, damit Bewegung keinen Zauber
-und keinen Kanal bricht – aber nie dort, wo Bewegung schützt. Text: „Stops your character from moving while casting,
-until the spell can no longer be interrupted, and while using the actions ticked below. It never holds you in danger:
-BossMod's AI and you can still move out. A ticked party mitigation holds against BossMod's AI only while it covers a
-party member in danger before an announced hit and no other party mitigation is ready." Die Entscheidung fällt je Bild in `MovementLock`
-(`MovingUpdater.UpdateCanMove` liest sie); lösen kann der Spieler weiter mit Modifikatortaste, R1 oder beiden Maustasten
-(`DataCenter.NoPoslock`).
+und keinen Kanal bricht – aber nie dort, wo RSR oder BossMod sieht, dass Bewegung schützt. Der Text verspricht nur das und nennt
+die Löse-Tasten: „Stops your character from moving while casting, until the spell can no longer be interrupted, and while using the
+actions ticked below.“, „Lets go where BossMod or the game shows danger on your spot, a marker or a debuff about to end; it cannot see
+a step nothing announces.“ und „The unlock key below and R1 always let go. A ticked party mitigation holds on only to save a member
+from a measured hit.“ Die Entscheidung fällt je Bild in `MovementLock`
+(`MovingUpdater.UpdateCanMove` liest sie); lösen kann der Spieler weiter mit der Modifikatortaste und R1, mit beiden Maustasten nur, wenn
+er es einschaltet (`DataCenter.NoPoslock`).
 - *Zauber:* Die Sperre hält, bis das Spiel die Antwort auf den Zauber hat (`CastInfo.ResponseSourceSequence` gleich
   `SourceSequence`, Beginn des Gleitfensters), und hält nicht, solange BossMod dich bewegt (`Movement.IsMoving`) oder
   dein Ort in Gefahr ist: BossMod legt eine Fläche darauf, oder RSR sieht einen Treffer, dem nur ein Schritt entgeht
@@ -6131,8 +6132,11 @@ party member in danger before an announced hit and no other party mitigation is 
   zum nächsten Treffer, den du danach nimmst, längstens bis zum Kampfende; ein
   Kopfmarker auf einem anderen Mitglied bis zum nächsten Treffer, den dieses nimmt, ausgenommen ein Tankbustermarker; ein schädlicher
   Zustand auf dir, der bis einen GCD nach dem Ende des Zaubers abläuft, weil der Weg hinaus Zeit braucht. Als Treffer zählen dabei
-  weder automatische Angriffe noch einer, der jedes lebende Mitglied trifft: Ein Raidwide zwischen Marker und Auflösung beendete die
-  Freigabe sonst zu früh, und die Sperre hielte dich in der Gruppe, wenn das Verteilen auflöst. Vor einem Zauber ebenso; gehst du dann in der Gefahr, beginnt RSR keinen
+  keine automatischen Angriffe, und einer, der jedes lebende Mitglied trifft, nur für das Mitglied, auf das die Aktion zielt: Ein
+  Raidwide, den der Gegner auf sich wirkt, beendete die Freigabe sonst zwischen Marker und Auflösung, und die Sperre hielte dich in der
+  Gruppe, wenn das Verteilen auflöst; ein Sammeln, zu dem alle gekommen sind, zielt auf den Markierten und löst seinen Marker auf. Lebt
+  nur noch einer, löst jeder Treffer auf. Ein abgewehrter Treffer (unverwundbar, ausgewichen, widerstanden) zählt wie ein genommener; der
+  Tod des Markierten beendet seinen Marker. Vor einem Zauber ebenso; gehst du dann in der Gefahr, beginnt RSR keinen
   Zauber (`ActionBasicInfo.CastStartBlockedNow`, `NeedsCasting`), stehst du, wirkt RSR.
 - *Kanäle* (alle acht angehakt ab Werk; Waffengang, Numinosum, Tanzimprovisation, Flammenwerfer, Meditieren, Phantom
   Flurry, Apokalypsis, Chelonian Gate): Die Sperre hält gegen das Nachrücken der KI. Eine weitere Aktion beendet den
@@ -6484,8 +6488,12 @@ auf unsicherem Boden.
   *Warum bis zum Treffer, nicht fünf Sekunden:* 562 der 687 hatten binnen 25 s einen Treffer, davon 326 bis 5,2 s nach dem
   Marker, 132 zwischen 5,2 und 10 s und 104 später; RSR führt einen Marker auf einem Spieler sonst fünf Sekunden, und
   die Sperre hielte ihn in 236 Fällen kurz vor dem Treffer wieder fest. Für den Marker eines anderen, zu dem du zum Sammeln gehst, gilt
-  dieselbe Mechanik und deshalb dieselbe Dauer. Ob der erste Treffer jeweils der des Markers war, ist nicht ausgezählt; einer, der alle
-  trifft, zählt deshalb nicht. Bleibt der Treffer aus, ist die Sperre bis zum nächsten offen.
+  dieselbe Mechanik und deshalb dieselbe Dauer. Ob der erste Treffer jeweils der des Markers war, ist nicht ausgezählt.
+  *Warum ein Treffer auf alle nach seinem Ziel zählt:* Gezählt am 01.01.2027 in 37 Mitschnitten an 6.589 Markern der Gruppe, denen ein
+  Treffer folgte, traf der erste in 1.223 Fällen jedes lebende Mitglied. Zählte er nie, bliebe die Sperre danach im Mittel (Median) noch
+  47 s offen, denn auch ein Sammeln trifft alle. BossModReborn löst einen Sammelmarker ebenso über das Ziel der Aktion auf
+  (`StackSpread.cs`, 7.5.8.40); ein Sammeln, das der Gegner auf sich selbst wirkt, erkennt das Ziel nicht, dort bleibt die Sperre bis zum
+  nächsten Treffer offen, wie beim Marker ohne Treffer.
   *Optionen:* (0) nichts – der Optionstext trügt bei fast jedem Verteilen. (1) die Listen ergänzen – je Inhalt gepflegt,
   und jeder neue Kampf beginnt ohne Eintrag. (2) jedes Zeichen des Spiels – gewählt. (3) die Sperre ganz aufheben,
   solange BossMod kein Modul hat – nähme ihr den Zweck in jedem Rudel.

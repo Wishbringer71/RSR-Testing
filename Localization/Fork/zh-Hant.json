@@ -1185,7 +1185,7 @@
   "Stops RSR from carrying out what it decides to do.": "使 RSR 無法執行它決定的動作。",
   "Stops the GCD rotation while you're below 50% HP and Recuperate can go, so the MP goes to heals.\nIn a fight: Recuperate keeps the MP for one Purify unless you are about to die, and the GCDs are held only while it can heal.": "你的 HP 低於 50% 且可使用自癒時，停止 GCD 循環，把 MP 留給治療。\n戰鬥中：自癒會保留一次淨化所需的 MP，除非你即將死亡；GCD 也只在它能治療期間才暫停。",
   "Stops the timeline from being moved or resized. Hover over it to unlock it again.": "防止時間軸被移動或調整大小。把滑鼠移到時間軸上即可重新解鎖。",
-  "Stops your character from moving while casting, until the spell can no longer be interrupted, and while using the actions ticked below. It never holds you in danger: BossMod's AI and you can still move out. A ticked party mitigation holds against BossMod's AI only while it covers a party member in danger before an announced hit and no other party mitigation is ready.": "詠唱期間阻止你的角色移動，直到魔法不會再被中斷為止；使用下方勾選的技能期間也一樣。它絕不會把你困在危險中：BossMod 的 AI 與你自己仍可移動離開。勾選的小隊減傷只在覆蓋一名於預告攻擊前有危險的隊員、且沒有其他小隊減傷可用時，才會抵抗 BossMod 的 AI。",
+  "Stops your character from moving while casting, until the spell can no longer be interrupted, and while using the actions ticked below.\nLets go where BossMod or the game shows danger on your spot, a marker or a debuff about to end; it cannot see a step nothing announces.\nThe unlock key below and R1 always let go. A ticked party mitigation holds on only to save a member from a measured hit.": "詠唱期間阻止你的角色移動，直到魔法不會再被中斷為止；使用下方勾選的技能期間也一樣。\n當 BossMod 或遊戲顯示你所在位置有危險、出現點名標記或減益即將結束時會放開；沒有任何預告的走位它無法識別。\n下方的解除鍵與 R1 一律可以放開。勾選的小隊減傷只有在能從已測得傷害的攻擊中救下隊員時才會繼續站定。",
   "Stretch the Holy stun": "延長神聖的眩暈",
   "Such as Titan's Heart.": "例如泰坦的核心。",
   "Summon Ifrit first while Crimson Cyclone can follow": "能接著使用深紅旋風時優先召喚伊弗利特",

@@ -167,7 +167,9 @@ internal partial class Configs
 
 	[Node("extra")]
 	[ConditionBool, UI("Lock movement while casting",
-	Description = "Stops your character from moving while casting, until the spell can no longer be interrupted, and while using the actions ticked below. It never holds you in danger: BossMod's AI and you can still move out. A ticked party mitigation holds against BossMod's AI only while it covers a party member in danger before an announced hit and no other party mitigation is ready.",
+	Description = "Stops your character from moving while casting, until the spell can no longer be interrupted, and while using the actions ticked below.\n"
+		+ "Lets go where BossMod or the game shows danger on your spot, a marker or a debuff about to end; it cannot see a step nothing announces.\n"
+		+ "The unlock key below and R1 always let go. A ticked party mitigation holds on only to save a member from a measured hit.",
 	Filter = Extra)]
 	private static readonly bool _poslockCasting = false;
 

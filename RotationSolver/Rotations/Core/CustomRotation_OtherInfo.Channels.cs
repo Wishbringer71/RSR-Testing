@@ -33,7 +33,7 @@ public partial class CustomRotation
 	/// them on nothing otherwise (concept 03, "Zuschlagen können"). It answers for this moment, not for the buff's whole time.
 	/// </summary>
 	[Description("In combat, a hostile in your range and no need to leave your spot")]
-	public static bool CanStrikeNow => InCombat && HasHostilesInRange && !MovementLock.PreCastYields(DataCenter.DefaultGCDTotal, out _);
+	public static bool CanStrikeNow => InCombat && HasHostilesInRange && !DataCenter.BMRIsMoving && !MovementLock.MustLeaveWithin(DataCenter.DefaultGCDTotal);
 
 	/// <summary>
 	/// True when the window of statusIDs would end before action, chosen one GCD later, went off with its cast: now is

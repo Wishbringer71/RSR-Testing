@@ -89,7 +89,7 @@ public readonly partial struct ActionBasicInfo
 
 		return shortest < float.MaxValue
 			&& ((limited && BossModCastLimitRefuses(shortest)) || (landing && ActionPenaltyWatch.WouldMeetLanding(shortest))
-				|| (walkingLocked && MovementLock.SpotInDanger(shortest)) || (certainHit is { } hit && shortest >= hit.LandsIn)
+				|| (walkingLocked && MovementLock.SpellLetsGo(shortest)) || (certainHit is { } hit && shortest >= hit.LandsIn)
 				|| forecast);
 	}
 

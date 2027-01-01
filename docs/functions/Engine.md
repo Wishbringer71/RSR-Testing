@@ -14,7 +14,7 @@ Central access to the game client: hooks the creation of visual effects to catch
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
-| ActorVfxCreateDetour(char\*, nint, nint, float, char, ushort, char) | Queues every tracked marker placed on a character, for an enemy with its remaining cast time as duration and otherwise 0, and passes it to the own-marker and gaze watches. Always calls the game's original function; errors are only logged. | beschrieben |
+| ActorVfxCreateDetour(char\*, nint, nint, float, char, ushort, char) | Queues every tracked marker placed on a character, for an enemy with its remaining cast time as duration and otherwise 0, and passes it to the watches for head markers on the party and for gazes. | beschrieben |
 | CanMove | Reads whether the game's movement-block counter is zero, whoever raised it. Setting it false blocks movement once unless NoPoslock holds, setting it true lifts RSR's own block; repeating the same state changes nothing. | beschrieben |
 | Config | Gets or sets the configuration. Setting it also updates its spacing default, normalizes its window appearance and hands it to the interface theme as its settings. | beschrieben |
 | CountDownTime | Gets the remaining countdown time. | 1× bestätigt |

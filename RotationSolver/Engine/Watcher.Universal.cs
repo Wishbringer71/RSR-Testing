@@ -248,12 +248,10 @@ public static partial class Watcher
 	// second: it never reaches the party. Read as untargetable combatants only, the parts and helpers of other
 	// kinds went unread everywhere below (trace of 18.10.2026, A327); without the helper kind, the helpers of trials
 	// and raids still did (A334).
-	// A818: whether an enemy's packet dealt damage to the player - the fight's proof that he is attacked, not only held. And
-	// the hit a marker on him announced, for the movement lock (A1338).
+	// A818: whether an enemy's packet dealt damage to the player - the fight's proof that he is attacked, not only held.
 	/// <summary>
 	/// Notes in combat that an enemy's action dealt damage to the player: proof for this fight that he is attacked, not
-	/// only held. Any such hit but an auto-attack is also noted as the hit a marker on him announced, for the movement
-	/// lock.
+	/// only held. Also notes the hits the head markers announced (<see cref="NoteMarkerHits"/>).
 	/// </summary>
 	private static void NoteHitOnPlayer(ActionEffectSet set, IBattleChara player)
 	{
@@ -267,12 +265,43 @@ public static partial class Watcher
 			if (effect.TargetID == player.GameObjectId && TryGetDamageEntry(effect, out _))
 			{
 				DataCenter.EnemyHitPlayerThisFight = true;
-				if (set.Action?.GetActionCate() != ActionCate.Autoattack)
-				{
-					DataCenter.NoteOwnMarkerHit();
-				}
+				break;
+			}
+		}
 
-				return;
+		NoteMarkerHits(set);
+	}
+
+	/// <summary>
+	/// The head markers an enemy's action resolves, for the movement lock (A1338): those on everyone it reached. Not an
+	/// auto-attack; and of an action that reached every living member of several only the marker on the one it was aimed at.
+	/// A raidwide between a marker and its hit would otherwise hold the player in the group as the spread comes, while a stack
+	/// everybody came to is aimed at the marked member.
+	/// </summary>
+	private static void NoteMarkerHits(ActionEffectSet set)
+	{
+		if (!DataCenter.AnyMarkerPending || set.Action?.GetActionCate() == ActionCate.Autoattack)
+		{
+			return;
+		}
+
+		var living = 0;
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			living += member is { IsDead: false } ? 1 : 0;
+		}
+
+		if (living > 1 && DamagedPartyMembers(set) >= living)
+		{
+			DataCenter.NoteMarkerHit(set.Target?.GameObjectId ?? 0);
+			return;
+		}
+
+		foreach (var effect in set.TargetEffects)
+		{
+			if (ReachedTarget(effect))
+			{
+				DataCenter.NoteMarkerHit(effect.TargetID);
 			}
 		}
 	}

@@ -47,6 +47,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | AnyLivingHealer(bool) | Whether a healer in the party is alive, the player counted unless excludeSelf. | **verlässlich** |
 | AnyLivingRaiser(bool) | Is someone alive who could raise, in the set the current raise settings draw targets from? | 1× bestätigt |
 | AnyLivingRaiser(bool, bool) | True when someone alive in the party could raise; with a raise setting that includes the alliance, also someone there. | beschrieben |
+| AnyMarkerPending | Whether a marker on any member still waits for its hit. | beschrieben |
 | AnyMemberAttacked(float) | Whether an enemy has the player or a living party member as his target, within yalms of the player: the sign of a hit in PvP, where nothing announces one (concept 25, "PvP: Wechselwirkungen und Synergien", A1498). | 1× bestätigt |
 | AnyMemberCritical() | Whether a living party member is in the critical class ( ObjectHelper.IsInCriticalClass(IBattleChara)): what may otherwise wait does not. | 1× bestätigt |
 | AnyMemberToHeal() | Whether a member who takes healing lacks HP. | **verlässlich** |
@@ -115,6 +116,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | CastWindowLeft(IBattleChara, bool) | The cast recognition lets go one GCD before the cast ends (IsHostileCastingBase). Beside a prediction, or for a large interruptible cast, the defence stays open until a press no longer arrives in time. | 1× bestätigt |
 | ChargeEnd(IBattleChara, IBattleChara?) | Where a charge ends: the place the game keeps for the cast, else the target it names; null without either. | beschrieben |
 | CheckUnnamedTankbuster(string) | A tankbuster hit the player: one the rule had given to the other tank ends that reading for the territory. Not when the mask named him in the meantime, which his defence then followed. | **verlässlich** |
+| ClearMarkers() | The fight is over, and every marker with it. | beschrieben |
 | ClosingSpeed(IBattleChara) | Yalms per second by which the distance between the player and target shrinks, from this read and the last one; 0 on a new target or after more than a GCD without a read, negative while it grows (concept 03, "C4", A605). | 1× bestätigt |
 | CollectMeasuredHitsOn(IBattleChara, float, List\<(float LandsIn, float Share)\>) | Fills the list with the measured hits that reach the member within the given seconds, in landing order: casts at him, and listed area casts that reach him and cannot be left. | beschrieben |
 | CombatFrame(bool, bool) | Tracks how the fight began, once per frame after the combat state is read: a fight already running on the first frame seen has an unknown start; combat on that frame without an enemy fighting the party stays pending until one does. | beschrieben |
@@ -329,9 +331,9 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | LowestPartyMembersAverHP | Returns the average expected health ratio (0..1) of the four lowest living party members, or of all when there are fewer. 0 when there is nobody. | beschrieben |
 | LowestPartyMembersDifferHP | Returns the standard deviation of the expected health ratios of the four lowest living party members, or of all when there are fewer. 0 when there is nobody. | beschrieben |
 | MarkerLockHolds(string, bool) | Whether the marker entry key is locked as "no tankbuster" in the running game version (concept 13, "Stufe 4", 4a): a lock from an earlier version, or from before stage 4, is a hypothesis and does not hold - the marker counts as a … | 1× bestätigt |
-| MechanicNeedsFeet(float, out string) | True in combat when a mechanic may need the player to walk: a head marker on him whose hit has not come; any marker but a tankbuster's still queued on another party member; or a harmful status on him that runs out within the window in … | beschrieben |
+| MechanicNeedsFeet(float, out string) | True in combat when a mechanic may need the player to walk: a head marker on him whose hit has not come, one but a tankbuster's on another living party member whose hit has not come, or a harmful status on him that runs out within the … | beschrieben |
 | MergedStatus | = AutoStatus \| CommandStatus | abgeleitet |
-| MitigationDecidesLife(IBattleChara, IBattleChara, StatusID, float) | Whether mitigation decides over member's life at the area hit caster announces, landing in landsIn seconds when what stands of it now has run out: he dies without it and lives with it, his barrier counted (concept 03, "Kanäle", A1392). | 1× bestätigt |
+| MitigationDecidesLife(IBattleChara, IBattleChara, StatusID, float) | Whether mitigation decides over member's life at the area hit caster announces, landing in landsIn seconds when what stands of it now has run out: he dies without it and lives with it, his barrier counted (concept 03, "Kanäle", A1392). | beschrieben |
 | MobsTime | True when at least as many visible enemies stand within job range as the setting for automatic defence asks for. | beschrieben |
 | MountRokkon | = IsInTerritory(1137) | abgeleitet |
 | MoveModeSetting() | = Svc.GameConfig.UiControl.GetUInt(UiControlOption.MoveMode.ToString()) | abgeleitet |
@@ -346,9 +348,9 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | NoteBmrRaidwide(float) | Keeps BMRRaidwideCasts for the prediction read now: finds the enemy casts begun since the last reading when the landing time is new, clears them when nothing is predicted. | beschrieben |
 | NoteBmrRaidwideHeld(float, uint) | Records that the area defence was held for the current BossModReborn raidwide because it is the landing of a small listed cast: the probe of the cast path, and one trace line per prediction. | 1× bestätigt |
 | NoteCastsBeside(uint, float, float) | One trace line per cast; asked every frame, a note less than a GCD after the last is the same cast. | 1× bestätigt |
+| NoteMarker(VfxNewData) | A tracked effect appeared: a head marker on the player waits for his next hit from now on, one on another member for that member's, unless it announces a tankbuster - that one is not the player's to solve. | beschrieben |
+| NoteMarkerHit(ulong) | The marker on this member has resolved: an enemy's action other than an auto-attack resolved it (Watcher.NoteMarkerHits). | beschrieben |
 | NoteMitigationSkipped(uint, string, float) | Notes that no area mitigation goes out for this cast, with the time, and writes one trace line per cast: a repeat within a GCD of the last note counts as the same cast. A given share is written as the expected damage. | beschrieben |
-| NoteOwnMarker(VfxNewData) | A tracked effect appeared: a head marker on the player waits for its hit from now on. | 1× bestätigt |
-| NoteOwnMarkerHit() | The marker before it has resolved: an enemy's action other than an auto-attack hit the player, or the fight is over. | 1× bestätigt |
 | NoteProactiveMitigationHeld(float, uint) | As NoteBmrRaidwideHeld, for a mitigation refreshed ahead of a prediction ( Hold a predicted mitigation while a small cast is running). | 1× bestätigt |
 | NoteSmallCastHold(string, float, uint, ref DateTime) | Records that a defence is held back because BossModReborn's predicted raidwide belongs to a small cast or a gaze. The first note for a prediction closes the hold before it and writes a trace line; later ones only refresh the time. | beschrieben |
 | NoteTankbusterHelpHeld(IBattleChara, uint, float, float, float) | Writes once per hit that help for member is held back: the measured tankbuster actionId takes share and leaves him left of his maximum HP. | 1× bestätigt |
@@ -432,6 +434,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | StreamTaken(float, uint, out bool) | What the enemies took from the player over the last seconds, as a share of his maximum HP, with what barriers took of it. struck: whether the enemy of name row enemy was among them. | 1× bestätigt |
 | StrikesFor(ulong, float) | How much of the coming seconds the enemy still strikes: none once it is dead or gone, all of them without an estimate. | 1× bestätigt |
 | StrongestEnemyName | The name row of the attackable enemy with the most maximum HP - the boss, where one stands there -, 0 with none. | 1× bestätigt |
+| SurvivesAreaHitWith(uint, float, IBattleChara, IBattleChara, float) | Whether member lives through the measured area hit of caster once the party tool actionId of a player with sourceMaxHp is on: its mitigation, its barrier, and its debuff unless the caster bears it already. False for a hit not measured. | beschrieben |
 | SylphManagementFinished() | True when the unlock or quest with id 66049 is done on this character; false when the game state cannot be read. | beschrieben |
 | TakeHostileListAsk() | Whether a service asked since the last call. Main update. | 1× bestätigt |
 | TankbusterMarkerKey(string) | The entry of a marker in OtherConfiguration.TankbusterMarkerWithoutHit and OtherConfiguration.TankbusterMarkerHits: the area, the path and the boss of the moment (A1388: in 24 of 64 pairs of area and path, one marker came before different … | 1× bestätigt |
@@ -446,6 +449,7 @@ Holds the plugin's shared combat state, read and written everywhere: party, alli
 | TryGetAimedTankbuster(IBattleChara, out uint, out IBattleChara?, out float) | The one tankbuster aimed at this member, cast at him or by his marker, or the hit learned after the marker; false without one and where several are. | beschrieben |
 | TryGetCastAction(IBattleChara, out Action) | Gets the sheet row of the action the character is casting; false, with an empty row, when there is none. | beschrieben |
 | TryGetMarkerHit(string, out TankbusterMarkerHit?) | What followed the marker of key: the boss's own entry, else one without a boss from a file older than A1388, which holds for every boss of the area until he has his own. | 1× bestätigt |
+| TryMeasuredHitOn(IBattleChara, IBattleChara, float, out float, out float, out uint) | What the caster's area hit takes of the member's maximum HP under what stands on him then, and what he holds against it, his barrier counted. False for a hit not measured unmitigated, or not in this game version. | beschrieben |
 | UnnamedTankbusterIsForAnotherTank | Whether BossModReborn's imminent tankbuster, whose mask still belongs to an earlier event, is taken to be another living tank's: a marker or known tankbuster cast is aimed at another member and none at the player or in reach of him, or … | 1× bestätigt |
 | UpdateTankbusterTargets() | Rebuilds TankbusterTargetIds: every living party member a tankbuster marker stands on that is not on the learned list of markers without a hit. | 1× bestätigt |
 | VerraiseLevel | = \_verraiseLevel ??= LevelOf(ActionID.VerraisePvE) | abgeleitet |

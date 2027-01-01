@@ -32,6 +32,7 @@
 {"k":"DataCenter.AnyLivingHealer(bool)","c":"d16f9b7431b4","t":"9095cb7e5cea","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"DataCenter.AnyLivingRaiser(bool)","c":"dcbc638d4cfc","t":"eff0fa24d302","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AnyLivingRaiser(bool, bool)","c":"9c97823194df","t":"1a305fa6f03c","w":"session-2026-12-31","s":"2026-12-31T19:15Z","v":[]}
+{"k":"DataCenter.AnyMarkerPending","c":"9e38f6914652","t":"2abcba7fd67a","w":"session-1727","s":"2027-01-01T01:48Z","v":[]}
 {"k":"DataCenter.AnyMemberAttacked(float)","c":"7b93769acf23","t":"2d8ab7b67457","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AnyMemberCritical()","c":"f53ec7053f17","t":"1330abe43d25","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.AnyMemberToHeal()","c":"e6aef7d06102","t":"2a1580f2e658","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
@@ -107,6 +108,7 @@
 {"k":"DataCenter.CastsBegunBetween(DateTime, DateTime)","c":"d0be19f184ed","t":"d4a4d15bcfe6","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.ChargeEnd(IBattleChara, IBattleChara?)","c":"c1ea585f5958","t":"ad4fa2631046","w":"session-1722","s":"2027-01-01T01:01Z","v":[]}
 {"k":"DataCenter.CheckUnnamedTankbuster(string)","c":"31255fb49f36","t":"6ccf28080ae6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"DataCenter.ClearMarkers()","c":"a6054b1ae363","t":"a1e5e304c0a2","w":"session-1727","s":"2027-01-01T01:48Z","v":[]}
 {"k":"DataCenter.ClosingSpeed(IBattleChara)","c":"7ea52f919ab5","t":"2d558e8caadd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.CollectMeasuredHitsOn(IBattleChara, float, List<(float LandsIn, float Share)>)","c":"27582d0b228b","t":"1657832231b1","w":"session-2026-12-31","s":"2026-12-31T19:16Z","v":[]}
 {"k":"DataCenter.CombatFrame(bool, bool)","c":"b68de64941ba","t":"efd15a3b1b19","w":"reader-08-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -323,9 +325,9 @@
 {"k":"DataCenter.LowestPartyMembersAverHP","c":"dceb54e37d71","x":"Returns the average expected health ratio (0..1) of the four lowest living party members, or of all when there are fewer. 0 when there is nobody.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.LowestPartyMembersDifferHP","c":"c02934422246","x":"Returns the standard deviation of the expected health ratios of the four lowest living party members, or of all when there are fewer. 0 when there is nobody.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.MarkerLockHolds(string, bool)","c":"f6f813e01a4c","t":"71ce73de6fde","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.MechanicNeedsFeet(float, out string)","c":"873a716841c5","t":"cdb71c73a8ca","w":"main","s":"2026-12-31T19:16Z","v":[]}
+{"k":"DataCenter.MechanicNeedsFeet(float, out string)","c":"2797e265f0de","t":"baa774a5d9a7","w":"session-1727","s":"2027-01-01T01:48Z","v":[]}
 {"k":"DataCenter.MergedStatus","c":"789ea43f2137","s":"2026-12-31T18:00Z"}
-{"k":"DataCenter.MitigationDecidesLife(IBattleChara, IBattleChara, StatusID, float)","c":"c9c8a5088ce6","t":"65ba64a45d5a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.MitigationDecidesLife(IBattleChara, IBattleChara, StatusID, float)","c":"5f692231c704","t":"c3052609ab89","w":"session-1727","s":"2027-01-01T01:48Z","v":[]}
 {"k":"DataCenter.MobsTime","c":"f93a059bde94","x":"True when at least as many visible enemies stand within job range as the setting for automatic defence asks for.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.MountRokkon","c":"42dd3c922cb5","s":"2026-12-31T18:00Z"}
 {"k":"DataCenter.MoveModeSetting()","c":"75e98add3b3c","s":"2026-12-31T18:00Z"}
@@ -343,9 +345,9 @@
 {"k":"DataCenter.NoteBmrRaidwide(float)","c":"64345601d625","t":"9c8b7b8cd1a7","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"DataCenter.NoteBmrRaidwideHeld(float, uint)","c":"c4ec2703cef1","t":"fdc8c39d51ee","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.NoteCastsBeside(uint, float, float)","c":"0ea05813b276","t":"2c498bb176c0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.NoteMarker(VfxNewData)","c":"e3de8637ca0a","t":"cc2e4ba84d6f","w":"session-1727","s":"2027-01-01T01:48Z","v":[]}
+{"k":"DataCenter.NoteMarkerHit(ulong)","c":"8c9380d8bb6e","t":"bd48495e8f6e","w":"session-1727","s":"2027-01-01T01:50Z","v":[]}
 {"k":"DataCenter.NoteMitigationSkipped(uint, string, float)","c":"c0165e8054c8","t":"f52c42ac0449","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"DataCenter.NoteOwnMarker(VfxNewData)","c":"5ad5dd14f384","t":"ad11441733d5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.NoteOwnMarkerHit()","c":"d85c70b3db52","t":"ff148fde68ee","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.NoteProactiveMitigationHeld(float, uint)","c":"1ed89286535a","t":"bda43aaee8fe","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.NoteSmallCastHold(string, float, uint, ref DateTime)","c":"139752b05ba8","t":"5b7bf262abd7","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.NoteTankbusterHelpHeld(IBattleChara, uint, float, float, float)","c":"4d7f8d38d5c5","t":"8097801dd8bc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -403,9 +405,9 @@
 {"k":"DataCenter.RemoveCommandAction(uint)","c":"04a6981e89c1","t":"7c7164c98d43","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.RemovePlannedActions(IAction?)","c":"a5de75ad28c1","t":"ecc8b7de732d","w":"-","s":"2026-12-31T18:48Z","v":[]}
 {"k":"DataCenter.ResetAllRecords()","c":"49d326970041","x":"Clears the combat records and the lists of targets, hostiles, party and alliance. The list of enemies whose casts are read (AreaCasters) stays until the next target update.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
-{"k":"DataCenter.ResetBmrData()","c":"0f97d6495d5a","x":"Sets everything read from BossModReborn back to \"nothing known\": no module, times at float.MaxValue, position and dash safety null, the lists of hits, enemy ranks and forbidden directions empty. The planned actions of its cooldown planner stay.","w":"session-1706","s":"2026-12-31T21:15Z","v":[]}
+{"k":"DataCenter.ResetBmrData()","c":"123ab1d411b3","x":"Sets everything read from BossModReborn back to \"nothing known\": no module, times at float.MaxValue, position and dash safety null, the lists of hits, enemy ranks and forbidden directions empty. The planned actions of its cooldown planner stay.","w":"session-1727","s":"2027-01-01T01:50Z","v":[]}
 {"k":"DataCenter.ResetBmrPlanData()","c":"6d6c635d6e5c","t":"2a258d090608","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"DataCenter.ResetCombatRecords()","c":"75bd29dcdf9d","x":"Clears everything recorded during a fight: last actions, health and damage records, projected heals, markers, tankbuster targets, holds and the caches built on them. The time of the last action is set to now, and unread deaths are learned first.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"DataCenter.ResetCombatRecords()","c":"a252ddba1646","x":"Clears everything recorded during a fight: last actions, health and damage records, projected heals, markers, tankbuster targets, holds and the caches built on them. The time of the last action is set to now, and unread deaths are learned first.","w":"session-1727","s":"2027-01-01T01:50Z","v":[]}
 {"k":"DataCenter.ResetHealMeasurements()","c":"b2e4362a4680","t":"ba258e47ef9a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.ResolvePendingHeal(bool)","c":"b5d170337a90","t":"bbe1edeb0e0f","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.Role","c":"d12801ba004b","x":"Returns the player's role from the job sheet, for Blue Mage the one its Aetheric Mimicry gives; None for a job without one. Kept until the job changes.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
@@ -431,6 +433,7 @@
 {"k":"DataCenter.StreamTaken(float, uint, out bool)","c":"3cf48a5337d6","t":"f279cd70e68f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.StrikesFor(ulong, float)","c":"a82b3a9ca17e","t":"0c60daa7b541","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.StrongestEnemyName","c":"f5dfcc224ac4","t":"c164c2907ad7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.SurvivesAreaHitWith(uint, float, IBattleChara, IBattleChara, float)","c":"e1067f9e234a","t":"919fc9c31dc6","w":"session-1727","s":"2027-01-01T01:48Z","v":[]}
 {"k":"DataCenter.SylphManagementFinished()","c":"5414ce926169","x":"True when the unlock or quest with id 66049 is done on this character; false when the game state cannot be read.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.TakeHostileListAsk()","c":"937662ba286d","t":"a96c8dbc531e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.TankbusterMarkerKey(string)","c":"139c6103a5b0","t":"904295d868d4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
@@ -445,6 +448,7 @@
 {"k":"DataCenter.TryGetAimedTankbuster(IBattleChara, out uint, out IBattleChara?, out float)","c":"881441afb70e","t":"73f966a57637","w":"session-1726","s":"2027-01-01T01:39Z","v":[]}
 {"k":"DataCenter.TryGetCastAction(IBattleChara, out Action)","c":"815453b0a609","t":"eb70a69a2e17","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
 {"k":"DataCenter.TryGetMarkerHit(string, out TankbusterMarkerHit?)","c":"06f0b88c94f0","t":"6eca8cade7ed","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"DataCenter.TryMeasuredHitOn(IBattleChara, IBattleChara, float, out float, out float, out uint)","c":"c6c78824cdfd","t":"bdb9b8b2355b","w":"session-1727","s":"2027-01-01T01:48Z","v":[]}
 {"k":"DataCenter.UnnamedTankbusterIsForAnotherTank","c":"25f26d71de7d","t":"b7939fcbb364","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.UpdateTankbusterTargets()","c":"385dba808a66","t":"1b87525fa3d6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-08-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"DataCenter.VerraiseLevel","c":"6ef96f15bc19","s":"2026-12-31T18:00Z"}

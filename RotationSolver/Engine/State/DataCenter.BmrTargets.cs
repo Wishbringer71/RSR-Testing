@@ -22,8 +22,20 @@ internal static partial class DataCenter
 	internal static List<BmrDirection> BMRDirections { get; } = [];
 
 	/// <summary>
-	/// Seconds until a zone BossModReborn forbids on the player's spot turns active, float.MaxValue when none lies there; null when
-	/// it does not say (concept 03, "Bewegungssperre beim Wirken und die KI von BossMod").
+	/// Seconds until a zone BossModReborn forbids on the player's spot turns active, 0 outside the arena
+	/// (<see cref="BMROutsideArena"/>), float.MaxValue when none lies there; null when it does not say (concept 03,
+	/// "Bewegungssperre beim Wirken und die KI von BossMod").
 	/// </summary>
 	internal static float? BMRSpotActivation { get; set; }
+
+	/// <summary>
+	/// The spot lies outside the arena as the module draws it: some edges kill, others are floor like the rest. It lets go of the
+	/// player, which costs nothing, and holds no spell or channel back.
+	/// </summary>
+	internal static bool BMROutsideArena { get; set; }
+
+	/// <summary>
+	/// Seconds the player may still stand before BossMod's AI has to walk its path; null from a BossModReborn before 7.5.8.40.
+	/// </summary>
+	internal static float? BMRNaviLeeway { get; set; }
 }
