@@ -87,6 +87,30 @@ def hook_refuses(name: str, mail: str, merge: bool) -> bool:
         return subprocess.run(["sh", str(hook)], cwd=tmp, env=env, capture_output=True).returncode != 0
 
 
+def secret_refused(staged: str, secret: str, before: str = "") -> bool:
+    """Run .githooks/pre-commit with FFLogsClientSecret set to a constructed value and a staged file; before is what the
+    last commit holds of it."""
+    import pathlib
+    import tempfile
+    hook = pathlib.Path(__file__).resolve().parents[3] / ".githooks" / "pre-commit"
+    with tempfile.TemporaryDirectory() as tmp:
+        env = dict(clean_environment(), GIT_AUTHOR_NAME="Claude", GIT_AUTHOR_EMAIL="noreply@anthropic.com",
+                   GIT_COMMITTER_NAME="Claude", GIT_COMMITTER_EMAIL="noreply@anthropic.com", FFLogsClientSecret=secret)
+        def run(*args):
+            subprocess.run(["git", *args], cwd=tmp, env=env, check=True, capture_output=True)
+        run("init", "-q")
+        file = pathlib.Path(tmp) / "a.txt"
+        file.write_text(before or "first\n", encoding="utf-8")
+        run("add", "-A")
+        run("commit", "-q", "-m", "base")
+        file.write_text(staged, encoding="utf-8")
+        run("add", "-A")
+        done = subprocess.run(["sh", str(hook)], cwd=tmp, env=env, capture_output=True, text=True)
+        if secret and secret in done.stdout + done.stderr:
+            raise RuntimeError("the hook printed the value it guards")
+        return done.returncode != 0
+
+
 def clean_environment() -> dict:
     """The environment without git's own variables. Run from a git hook or with git -c, GIT_DIR, GIT_INDEX_FILE and
     GIT_CONFIG_PARAMETERS would point the test's git calls at the outer repository (KSP-MyContracts, passed on in
@@ -114,10 +138,12 @@ def outgoing_offenders(updates: str) -> list[str]:
     return found
 
 
-def push_refused(name: str, mail: str, from_upstream: bool = False) -> bool:
+def push_refused(name: str, mail: str, from_upstream: bool = False, without_python: bool = False) -> bool:
     """Push a commit by this identity to a throwaway remote through .githooks/pre-push; True when refused. With
-    from_upstream the commit is also reachable from upstream/main, as after merging an upstream release."""
+    from_upstream the commit is also reachable from upstream/main, as after merging an upstream release; without_python the
+    push finds no Python to check it with."""
     import pathlib
+    import shutil
     import tempfile
     hooks = pathlib.Path(__file__).resolve().parents[3] / ".githooks"
     with tempfile.TemporaryDirectory() as tmp:
@@ -139,6 +165,12 @@ def push_refused(name: str, mail: str, from_upstream: bool = False) -> bool:
             GIT_AUTHOR_NAME=name, GIT_AUTHOR_EMAIL=mail, GIT_COMMITTER_NAME=name, GIT_COMMITTER_EMAIL=mail)
         if from_upstream:
             run("update-ref", "refs/remotes/upstream/main", "HEAD", cwd=work)
+        if without_python:
+            tools = pathlib.Path(tmp) / "bin"
+            tools.mkdir()
+            for tool in ("git", "sh", "dirname", "cat"):
+                (tools / tool).symlink_to(shutil.which(tool))
+            return run("push", "-q", "origin", "HEAD:refs/heads/main", cwd=work, PATH=str(tools)).returncode != 0
         return run("push", "-q", "origin", "HEAD:refs/heads/main", cwd=work).returncode != 0
 
 
@@ -209,6 +241,19 @@ def self_test() -> None:
         if push_refused(name, mail) != refused:
             print(f"SELF-TEST FAILED on pre-push, {what}: expected {'refused' if refused else 'accepted'}")
             sys.exit(2)
+    if not push_refused("Claude", "noreply@anthropic.com", without_python=True):
+        print("SELF-TEST FAILED on pre-push: a push nothing could check went through")
+        sys.exit(2)
+    for staged, secret, before, refused, what in [
+        ("key = s3cr*t[1]\n", "s3cr*t[1]", "", True, "the secret in an added line"),
+        ("key from the environment\n", "s3cr*t[1]", "", False, "a commit without it"),
+        ("s3cr-t1\n", "s3cr*t[1]", "", False, "a text only its characters as a pattern would match"),
+        ("removed\n", "s3cr*t[1]", "key = s3cr*t[1]\n", False, "a commit that removes it"),
+        ("key = s3cr*t[1]\n", "", "", False, "no secret set"),
+    ]:
+        if secret_refused(staged, secret, before) != refused:
+            print(f"SELF-TEST FAILED on the secret in pre-commit, {what}: expected {'refused' if refused else 'accepted'}")
+            sys.exit(2)
     # An upstream release merged into the fork carries upstream's authors; the CI does not check them, nor may the hook.
     if push_refused("Upstream Author", "author@example.com", from_upstream=True):
         print("SELF-TEST FAILED on pre-push: a commit reachable from upstream/main was refused")
@@ -220,7 +265,8 @@ def self_test() -> None:
         "  the hooks refuse the same for a commit and for a merge without conflict, and pre-push refuses\n"
         "  it in a real push of a commit that went past pre-commit, but not upstream's commits; the hook's\n"
         "  Python choice finds one\n"
-        "  that starts and none without one"
+        "  that starts and none without one, and a push without any is refused; a staged line with the FFLogs secret\n"
+        "  is refused, its removal and any other text are not, and the hook never prints it"
     )
 
 

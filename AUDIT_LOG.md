@@ -47574,6 +47574,20 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – drei neue Schreibformen und der Release-Text schlagen am alten Stand im Selbsttest fehl. (2) Option falsch – Lesen und Kopieren aus dem Baum gehen im Selbsttest durch. (3) nichts ändert sich – wo das Konzept ohnehin zuerst kam, gewollt.
 - *Prüfgrad:* Selbsttest; der aufgeteilte Hook-Eintrag wirkt ab der nächsten Sitzung und ist dort nicht erprobt.
 
+### A1881 · Push ohne Prüfung und Zugangsdaten in Commits gesperrt (01.01.2027)
+
+- *Anlass:* Befunde B1, B4, B7 und B15 der hochgeladenen Datei `0c2b289f-RSR-Testing.md` (A1878), am Skript und an der Herstellerdokumentation geprüft (code.claude.com/docs/en/permissions, gelesen 01.01.2027).
+- *Defekte:*
+  - Seit ein Push keinen Lauf auf GitHub mehr auslöst, war `git push --no-verify` durch nichts gesperrt als durch die Textregel. A938 hatte die Sperre verworfen („kein Fall im Archiv; Text- und Pre-Push-Regel genügen“); das Gate vor dem Push ist aber genau das, was die Option übergeht, und eine zweite Prüfung danach gibt es nicht mehr. Ein Fall liegt weiter nicht vor.
+  - `pre-push` ließ ohne lauffähiges Python durch und verwies auf die CI, die dann nicht läuft.
+  - Kein Hook hätte das FFLogs-Geheimnis in einem Commit erkannt, und `tincture_windows.py` übergab Geheimnis und Token als Argument an `curl`, sichtbar in der Prozessliste.
+- *Folge bisher:* keine bekannt; kein Push dieser Etappe nutzte `--no-verify`.
+- *Behoben:* Deny-Regel für drei Schreibweisen, `pre-push` weist ohne Python ab, `pre-commit` vergleicht hinzugefügte Zeilen mit dem Wert, `curl` liest beides von der Standardeingabe. Anforderungen und Lücken in Konzept 24, „Schutz von Identität, Zugangsdaten und Release“.
+- *Optionen:* (0) lassen; (A) Hook-Skript gegen `--no-verify` – verworfen, die Deny-Regel zerlegt Befehlsketten selbst; (B) ein Werkzeug für Geheimnissuche – verworfen, es kennt das Muster dieses Geheimnisses nicht; (C) gewählt.
+- *SWOT:* Stärke – drei Irrtümer enden hier statt öffentlich. Schwäche – ein Befehl, der den Text nur nennt und mit `git push` beginnt, wird mit abgewiesen. Chance – gilt auch für Hilfsagenten. Bedrohung – Umwege über Skripte bleiben offen und sind benannt.
+- *Falsifikation:* (1) kein Defekt – am Stand vorher geht jeder Fall im Selbsttest durch. (2) Option falsch – entferntes Geheimnis, fremder Text und fehlende Variable gehen durch. (3) nichts ändert sich – im Regelbetrieb gewollt.
+- *Prüfgrad:* Deny-Regel in einer eigenen Testsitzung gemessen: drei Push-Formen abgewiesen. Dort fehlte auch die Freigabe für gewöhnliche Befehle; dass der gewöhnliche Push nicht unter die Regel fällt, zeigt nur die andere Meldung. Git-Hooks: Selbsttest in Wegwerf-Repositories. FFLogs: Anmeldung und eine Abfrage echt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -1341,6 +1341,24 @@ entscheidet kein Skript.
 *Ausfall des Hooks:* Startet er nicht, sperrt er Edit und Write, nicht aber die Shell. Sonst ließe sich ein Fehler in ihm selbst in der Sitzung nicht beheben.
 *Preis:* Solange er defekt ist, geht ein schreibender Shell-Befehl ungeprüft durch; der defekte Hook fällt beim ersten Edit auf.
 
+### Schutz von Identität, Zugangsdaten und Release
+
+*Zweck:* Das Repository ist öffentlich. Ein Name, ein Zugang oder ein falsches Release, das einmal draußen ist, lässt sich nicht zurückholen. Gefangen werden
+Irrtümer dieser Arbeit; gegen jemanden, der die Prüfung absichtlich umgeht, schützt nichts davon.
+
+| # | Geschützt | Wie es hinausginge | Wo es angehalten wird | Was offen bleibt |
+|---|---|---|---|---|
+| S1 | Klarname und private Adresse | Commit mit fremder Identität | `.githooks/pre-commit`, am Push erneut (`check_commit_identity.py`) | Text in einer Datei oder Nachricht |
+| S2 | Der Zugang zur FFLogs-API | das Geheimnis in einer vorgemerkten Zeile; in der Argumentliste eines Programms | `pre-commit` vergleicht jede hinzugefügte Zeile mit dem Wert der Umgebung und nennt ihn nie; `tincture_windows.py` gibt Geheimnis und Token über die Standardeingabe | kodierte Form, Binärdatei, Commit-Nachricht, das kurzlebige Token |
+| S3 | Ungeprüfter Code auf `origin` | `git push --no-verify`; ein Rechner ohne Python | Deny-Regel in `.claude/settings.json`; `pre-push` weist ohne Python ab, denn auf einen Push folgt kein Lauf auf GitHub | ein Skript, das `git` selbst ruft, `bash -c`, eine abgekürzte Option, ein umgestelltes `core.hooksPath` |
+| S4 | Namen anderer Spieler aus Uploads | Zeilen aus Mitschnitten in Archiv oder Konzept | Textregel (Skill `upload-auswertung`); ein Spielername sieht aus wie jedes Wort, kein Muster erkennt ihn | der ganze Fall |
+
+*Zu S2:* Muster bekannter Anbieter weist GitHub in öffentlichen Repositories beim Push selbst ab; das Geheimnis von FFLogs ist eine Zeichenfolge ohne
+Kennzeichen [Schätzung: Es steht nicht auf der Partnerliste]. Deshalb der Vergleich mit dem Wert statt eines Musters. Ohne gesetzte Variable ändert sich nichts.
+*Zu S3:* `git commit --no-verify` bleibt möglich; was danach kommt, hält der Push an. Gemessen am 01.01.2027 mit Claude Code 2.1.358: Die Regel weist den Push
+mit der Option davor, dahinter, in einer Befehlskette und mit `git -C` ab, den gewöhnlichen Push und den Commit nicht.
+*Verworfen:* ein eigenes Hook-Skript gegen `--no-verify` (Claude Code zerlegt den Befehl selbst), eine zweite Freigabe vor dem Release (der Auftrag ist die Freigabe).
+
 ### Zählung der Runden unabhängiger Prüfer
 
 *Zweck (A815, CLAUDE.md, „Prüfgrad“):* Ein Konzept, das über Leben und Tod eingreift, prüft vor der Auslieferung einmal

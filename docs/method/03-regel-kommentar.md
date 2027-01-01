@@ -238,6 +238,10 @@ auswerten: Fall A855, A856 (die Messzeile wurde umgebaut, statt die vorliegende 
 
 ## .claude/rules/pruefmittel.md
 
+**Keine Umgehung, Sperre beim Push.** A938 verwarf eine Sperre für `--no-verify`: kein Fall, Textregel und Pre-Push-Prüfung genügten.
+Die Option übergeht aber genau diese Prüfung, und auf einen Push folgt kein Lauf auf GitHub mehr. Die Deny-Regel gilt seit A1881, gemessen mit Claude Code
+2.1.358 (Konzept 24, „Schutz von Identität, Zugangsdaten und Release“, S3).
+
 - Selbsttest beider Seiten: Fall `check_status_list.py` (A854, A864). Modelle nur bei geändertem Code: A323, A1056.
   Teildateien lesen: Fall A746 (der Matrix-Generator hätte Addle beim Beschwörer als ungenutzt geführt).
 - Fehlerhafte Tests berichtigen: seine Präzisierung vom 16.12.2026: „wenn ein test aber fehlerhaft ist, oder nicht das

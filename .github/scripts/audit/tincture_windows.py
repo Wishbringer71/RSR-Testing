@@ -13,12 +13,13 @@ upper bound (11 %, from +10 % main stat up to 461); only what holds at both boun
 
 Player names stay in the work directory, which is outside the repository; nothing names a player in the output.
 Usage: python3 .github/scripts/audit/tincture_windows.py fetch 101 4 | analyse 101 103 104 | --self-test
-       (WORKDIR environment variable: where the fetched data goes; default ./tincture-data)
+       (WORKDIR environment variable: where the fetched data goes; default tincture-data in the system's temporary folder)
 """
 import json
 import os
 import subprocess
 import sys
+import tempfile
 import time
 
 API = 'https://www.fflogs.com/api/v2/client'
@@ -32,22 +33,30 @@ WINDOWS = {'0': (0, 30), '2': (95, 155), '6': (335, 395), '8': (455, 515)}  # wh
 
 
 def workdir():
-    path = os.environ.get('WORKDIR', 'tincture-data')
+    path = os.environ.get('WORKDIR') or os.path.join(tempfile.gettempdir(), 'tincture-data')
     os.makedirs(path, exist_ok=True)
     return path
 
 
+def secret_line(option, value):
+    """A line for curl's config on stdin (-K -): an argument list is open to every process of the machine."""
+    escaped = value.replace('\\', '\\\\').replace('"', '\\"')
+    return f'{option} = "{escaped}"\n'
+
+
 def token():
-    out = subprocess.run(['curl', '-sS', '-u', f"{os.environ['FFLogsClientID']}:{os.environ['FFLogsClientSecret']}",
-                          '-d', 'grant_type=client_credentials', 'https://www.fflogs.com/oauth/token'],
+    out = subprocess.run(['curl', '-sS', '-K', '-', '-d', 'grant_type=client_credentials',
+                          'https://www.fflogs.com/oauth/token'],
+                         input=secret_line('user', f"{os.environ['FFLogsClientID']}:{os.environ['FFLogsClientSecret']}"),
                          capture_output=True, text=True)
     return json.loads(out.stdout)['access_token']
 
 
 def gql(tok, query):
     for _ in range(4):
-        out = subprocess.run(['curl', '-sS', '-H', f'Authorization: Bearer {tok}', '-H', 'Content-Type: application/json',
-                              '-d', json.dumps({'query': query}), API], capture_output=True, text=True)
+        out = subprocess.run(['curl', '-sS', '-K', '-', '-H', 'Content-Type: application/json',
+                              '-d', json.dumps({'query': query}), API],
+                             input=secret_line('header', f'Authorization: Bearer {tok}'), capture_output=True, text=True)
         try:
             data = json.loads(out.stdout)
             if data.get('data'):
