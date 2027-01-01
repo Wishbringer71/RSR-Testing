@@ -47265,6 +47265,18 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – bricht die Barriere am nächsten Treffer, endet die Sperre: in der Zeit dazwischen fehlt die Heilung trotzdem. (2) Option falsch – eine größere kritische Barriere bleibt liegen (A1512), die Heilung wirkt dennoch. (3) nichts ändert sich – wenn Fähigkeiten die Gruppe schon über die Schwelle heben.
 - *Prüfgrad:* Code, Wirktext, Compile; im Spiel nicht beobachtet.
 
+### A1854 · Revolverklinge: Auroras letzte Ladung ging nie (01.01.2027)
+
+- *Anlass:* Zweite Leserunde F1–F15, Befund B4.
+- *Defekt:* Alle drei Aufrufe fragten Aurora ohne Freigabe der letzten Ladung. Die allgemeine Regel hält sie zurück, bis beide fast voll sind; keine andere Stelle gab sie frei. Herkunft: Upstream.
+- *Wirkung im Kampf:* Ab Stufe 84 blieb nach der ersten Aurora die zweite bis zu 60 s liegen, auch wenn der Tank oder ein Mitglied im Sterben lag: 1.200 Potenz Heilung über 18 s ohne Kosten.
+- *Behoben:* `AuroraHeal`: zuerst wie bisher, dann die letzte Ladung für ein Mitglied in der kritischen Klasse, dem Heilung hilft.
+- *Optionen:* nichts; immer beide – verworfen, sie gingen am Kampfbeginn auf leicht Verletzte; nur im Notfall – gewählt. Auf Dauer kommt in jedem Fall eine je 60 s, die Reserve verschiebt nur den Zeitpunkt.
+- *SWOT:* Stärke – die Reserve hilft, wofür sie da ist. Schwäche – eine Heilung über Zeit rettet nicht vor dem nächsten Treffer; sie ergänzt Herz des Korunds. Chance – weniger Druck auf den Heiler. Bedrohung – der Einschub fehlt einer Schadensfähigkeit; Sicherheit geht vor.
+- *Falsifikation:* (1) kein Defekt – am Kampfende gibt die allgemeine Regel Ladungen frei: nur dort. (2) Option falsch – trägt das Ziel Aurora schon, lehnt die Statusprüfung die zweite ab. (3) nichts ändert sich – unter Stufe 84, dort gibt es eine Ladung, und sie ging immer.
+- *Gleiche Klasse geprüft:* Tetragrammaton, Essential Dignity, Celestial Intersection, Divine Benison und Oblation geben ihre letzte Ladung an mindestens einer Stelle frei.
+- *Prüfgrad:* Code, Wirktext, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

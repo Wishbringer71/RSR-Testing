@@ -2041,6 +2041,9 @@ sagt: Ein Pull hat keinen Tankbuster, also ginge das Herz dort nie, und der Tank
   Minderung öfter: 0,5 gegen 0,1 im Grundfall, 17,5 gegen 9,2 bei 25 % mehr Schaden, 8,5 gegen 2,5 beim harten Auftakt (200 und 4000 Läufe, 31.12.2026).
 - *Aurora ebenso:* „Only use on tankbuster targets …“ ließe die Regeneration (1200 Potenz, zwei Ladungen) im Heilpfad außer an einem Tankbuster-Ziel liegen; ab Werk
   „Full target usage“, also nach der Heilzielwahl.
+- *Auroras letzte Ladung* (ab Stufe 84, A1854) bleibt für ein Mitglied in der kritischen Klasse (Konzept 07) und geht dann sofort (`AuroraHeal`), in allen drei Einstellungen. Die Reserve
+  kostet keine Anwendung auf Dauer: Die Abklingzeit läuft ab der ersten Ladung, also kommt mit und ohne Reserve eine je 60 s. Gälte sie ausnahmslos, ginge die letzte Ladung nie: Der Tank stürbe bei 15 % mit einer bereiten Aurora.
+  *Ausgeschlossen:* sie immer freizugeben – beide gehen dann auf leicht Verletzte am Kampfbeginn, und im Notfall ist keine da.
 - *Preis:* Kommt ein Tankbuster auf den anderen Tank, während das Herz abklingt, fehlt es dort; im Pull trifft jeder Gegner, der Tankbuster ist nur möglich. Vor dem
   eigenen gemessenen Tankbuster hält der Plan es zurück wie jedes Glied.
 - *Optionen:* (0) die Vorgabe lassen; (A) „Only use on self“ – nie für einen Sterbenden oder den Co-Tank; (B) den Pull in „Only use on tankbuster targets …“ einbauen – gegen dessen

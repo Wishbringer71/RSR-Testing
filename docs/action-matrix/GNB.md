@@ -103,8 +103,6 @@ direkt: 42 · nur gelesen: 3 · ungenutzt: 1
 | Abdomen Tear | StatusNeed ReadyToTear | Status ReadyToTear |
 | Arm's Length | Regel sperrt vorher | Gnashing Fang |
 | Arm's Length | Regel sperrt vorher | No Mercy |
-| Aurora | Regel sperrt vorher | Gnashing Fang |
-| Aurora | Regel sperrt vorher | No Mercy |
 | Blasting Zone | Regel prüft | Bloodfest |
 | Blasting Zone | Regel sperrt vorher | Bloodfest |
 | Blasting Zone | Regel sperrt vorher | Brutal Shell |

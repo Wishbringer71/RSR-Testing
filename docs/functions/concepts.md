@@ -773,6 +773,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [DRK\_Reborn.DefenseAreaAbility(IAction, out IAction?)](Rotations.Tank.DarkKnight.md#drk_reborn)
 - [DRK\_Reborn.HelpForTankbusterTarget(out IAction?)](Rotations.Tank.DarkKnight.md#drk_reborn)
 - [DRK\_Reborn.HoldMitigationForBarrier(bool, bool)](Rotations.Tank.DarkKnight.md#drk_reborn)
+- [GNB\_Reborn.AuroraHeal(TargetType, out IAction?)](Rotations.Tank.Gunbreaker.md#gnb_reborn)
 - [GNB\_Reborn.DefenseAreaAbility(IAction, out IAction?)](Rotations.Tank.Gunbreaker.md#gnb_reborn)
 - [GNB\_Reborn.DefenseSingleAbility(IAction, out IAction?)](Rotations.Tank.Gunbreaker.md#gnb_reborn)
 - [GNB\_Reborn.HeartForCriticalMember(out IAction?)](Rotations.Tank.Gunbreaker.md#gnb_reborn)

@@ -267,14 +267,14 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			switch (AuroraUsage)
 			{
 				case AuroraUsageStrategy.SelfOnly:
-					if (AuroraPvE.CanUse(out act, targetOverride: TargetType.Self))
+					if (AuroraHeal(TargetType.Self, out act))
 					{
 						return true;
 					}
 					break;
 
 				case AuroraUsageStrategy.TankbusterTarget:
-					if (AuroraPvE.CanUse(out act, targetOverride: TargetType.Tankbuster))
+					if (AuroraHeal(TargetType.Tankbuster, out act))
 					{
 						return true;
 					}
@@ -285,7 +285,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 					// Aurora is a heal, not a barrier against one hit: it goes by the heal target order (concept 07),
 					// not to whoever has the fewest points, which was a barely hurt damage dealer as often as the
 					// member the heal flag was raised for (A283).
-					if (AuroraPvE.CanUse(out act, targetOverride: TargetType.Heal))
+					if (AuroraHeal(TargetType.Heal, out act))
 					{
 						return true;
 					}

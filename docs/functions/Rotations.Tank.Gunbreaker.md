@@ -30,6 +30,7 @@ Rotation "Reborn", a GunbreakerRotation. (abgeleitet)
 | Funktion | Was sie tut | Stand |
 |---|---|---|
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. | Auszug |
+| AuroraHeal(TargetType, out IAction?) | Aurora on whom the chosen usage names. | beschrieben |
 | BurstMedicineWindow | = HasNoMercy | abgeleitet |
 | CartridgeSpender(int, out IAction?) | A cartridge on Fated Circle where its own count of enemies is met (2 by default, the reference's too), otherwise on Burst Strike: the same spend, one hit on everybody around instead of a bigger one on the target. | 1× bestätigt |
 | ChainOutdamagesAreaCombo(int) | The Gnashing Fang chain with its continuations once learned, for the count of enemies below Fated Circle. | 1× bestätigt |
@@ -40,7 +41,7 @@ Rotation "Reborn", a GunbreakerRotation. (abgeleitet)
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |
 | GnashingFangStartsIn(int) | The reference's count once Fated Circle is learned, before that by the damage of both. | beschrieben |
 | HasOwnArmsLengthPullRule | = true | abgeleitet |
-| HealSingleAbility(IAction, out IAction?) | As CustomRotation.HealSingleAbility: The ability that heals a single character. Asks in this order, each under conditions of its own: base.HealSingleAbility(), HeartForCriticalMember(), AuroraPvE, base.HealSingleAbility(). | Auszug |
+| HealSingleAbility(IAction, out IAction?) | As CustomRotation.HealSingleAbility: The ability that heals a single character. Asks in this order, each under conditions of its own: base.HealSingleAbility(), HeartForCriticalMember(), AuroraHeal(), base.HealSingleAbility(). | Auszug |
 | HeartForCriticalMember(out IAction?) | Heart of Corundum as a heal: below half health Catharsis of Corundum restores HP at once, so a member in the critical class gets it without a tankbuster, under "Full target usage" alone. | 1× bestätigt |
 | MoveForwardAbility(IAction, out IAction?) | As CustomRotation.MoveForwardAbility: The ability that makes the character move forward. Asks in this order, each under conditions of its own: TrajectoryPvE, base.MoveForwardAbility(). | Auszug |
 | OutdamagesAreaCombo(int, ActionID) | = OutdamagesAreaCombo(pack, 0f, single) | abgeleitet |

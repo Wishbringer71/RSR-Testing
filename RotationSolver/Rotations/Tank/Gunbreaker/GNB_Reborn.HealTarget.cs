@@ -21,4 +21,15 @@ public sealed partial class GNB_Reborn
 			targetFilter: t => t.IsInCriticalClass() && !t.HealingDoesNothing()
 				&& (t.GameObjectId == playerId || !ownNeed || HelpWinsTriage(t)));
 	}
+
+	/// <summary>
+	/// Aurora on whom the chosen usage names. The last charge stays for a member in the critical class and goes to them at
+	/// once: the recast runs from the first charge on, so the reserve costs no use over the fight (concept 09, "Auroras
+	/// letzte Ladung", A1854).
+	/// </summary>
+	private bool AuroraHeal(TargetType type, out IAction? act)
+	{
+		return AuroraPvE.CanUse(out act, targetOverride: type)
+			|| AuroraPvE.CanUse(out act, usedUp: true, targetOverride: type, targetFilter: static t => t.IsInCriticalClass() && !t.HealingDoesNothing());
+	}
 }

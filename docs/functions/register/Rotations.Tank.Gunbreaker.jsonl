@@ -7,6 +7,7 @@
 {"k":"GNB_DefaultPvP.ReadyToRoll()","c":"6b17eea354c3","x":"Returns true while a PvP Continuation ability of the gnashing combo or Fated Circle is waiting, so that the gnashing combo and Fated Circle hold until it is spent.","w":"session-1839","s":"2027-01-01T11:25Z","v":[]}
 {"k":"GNB_Reborn","c":"baf75d2bfb15","s":"2026-12-31T18:00Z"}
 {"k":"GNB_Reborn.AttackAbility(IAction, out IAction?)","c":"f11659243efe","s":"2027-01-01T03:23Z"}
+{"k":"GNB_Reborn.AuroraHeal(TargetType, out IAction?)","c":"87143c294ad7","t":"8936d55e54ee","w":"session-1854","s":"2027-01-01T14:43Z","v":[]}
 {"k":"GNB_Reborn.AuroraUsageStrategy","c":"a40bf389b5b6","s":"2026-12-31T18:00Z"}
 {"k":"GNB_Reborn.BurstMedicineWindow","c":"7c1fe7649a59","s":"2026-12-31T18:00Z"}
 {"k":"GNB_Reborn.CartridgeSpender(int, out IAction?)","c":"0e4e2822deb6","t":"2d654ef1b38f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
@@ -18,7 +19,7 @@
 {"k":"GNB_Reborn.GeneralGCD(out IAction?)","c":"df971801433d","s":"2027-01-01T03:23Z"}
 {"k":"GNB_Reborn.GnashingFangStartsIn(int)","c":"c410ea441da7","t":"e81501ec5b78","w":"session-1741","s":"2027-01-01T03:23Z","v":[]}
 {"k":"GNB_Reborn.HasOwnArmsLengthPullRule","c":"e3ddff9231ce","s":"2026-12-31T18:00Z"}
-{"k":"GNB_Reborn.HealSingleAbility(IAction, out IAction?)","c":"00d204215d30","s":"2026-12-31T20:24Z"}
+{"k":"GNB_Reborn.HealSingleAbility(IAction, out IAction?)","c":"974b146c8958","s":"2027-01-01T14:43Z"}
 {"k":"GNB_Reborn.HeartForCriticalMember(out IAction?)","c":"8619b6087bb9","t":"63c9e514e8b1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
 {"k":"GNB_Reborn.HeartOfStoneStrategy","c":"eea2b061a09e","s":"2026-12-31T18:00Z"}
 {"k":"GNB_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"1534de162e5f","s":"2026-12-31T20:24Z"}
