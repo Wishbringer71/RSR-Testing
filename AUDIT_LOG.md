@@ -47549,6 +47549,20 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – gemessen: gegen `HEAD` 0 Modelle, gegen die Merge-Basis 11. (2) Option falsch – der Selbsttest hält alle vier Lagen. (3) nichts ändert sich – bei einem Push ohne Modelländerung, gewollt.
 - *Prüfgrad:* Selbsttest beider Skripte, gemessen am eigenen Branch.
 
+### A1879 · Hooks und Abgleich: Was nicht gemessen wurde, galt als bestanden (01.01.2027)
+
+- *Anlass:* Befunde B11, B12, B19 und B20 der hochgeladenen Datei `0c2b289f-RSR-Testing.md` (A1878); jeder hier am Skript nachgestellt.
+- *Defekte:*
+  - `check_sync_state.py` druckte ohne Remote `upstream` am Ende „HEAD is up to date with upstream/main.“ und endete mit 0; der Sitzungsbrief zeigt nur diesen Teil.
+  - `open_todo` in `stop_check.py` las nur fett gesetzte Punkte. Beide offenen Aufträge dieser Etappe standen als Überschrift im TODO: Der Hook, der einen vorzeitigen Abbruch verhindern soll, sah nichts Offenes.
+  - `hook_io.py` hielt eine Eingabe, die später als 0,5 s kam, für „kein Hook-Aufruf“. Ein Code-Edit ohne Konzept ging dann durch.
+  - Der Sitzungsbrief durfte 150 s dauern, seine Teile zusammen 195 s.
+- *Behoben:* wie in Konzept 24, „Ein Prüfmittel, das nicht gemessen hat, sagt es“. Je Fall ein Regressionsfall im Selbsttest, der am alten Stand fehlschlägt; der Brief nur über das Zeitlimit.
+- *Optionen zu den Hooks:* (0) lassen; (A) ohne Zeitgrenze lesen – verworfen, ein Aufruf von Hand hinge; (B) gewählt: 5 s und 3 s, unter dem kürzesten Hook-Zeitlimit.
+- *SWOT:* Stärke – vier stille Lücken sind laut. Schwäche – ein Aufruf von Hand mit offener Eingabe wartet 5 s. Chance – der Abgleich nennt den fehlenden Befehl. Bedrohung – eine noch spätere Eingabe geht weiter durch.
+- *Falsifikation:* (1) kein Defekt – alle vier gemessen oder ausgerechnet. (2) Option falsch – beide Seiten stehen im Selbsttest. (3) nichts ändert sich – hier ist der Remote angelegt; die Wirkung zeigt der nächste frische Klon.
+- *Prüfgrad:* Selbsttests; im Hook-Betrieb wirken geänderte Skripte sofort, das Zeitlimit ab der nächsten Sitzung.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

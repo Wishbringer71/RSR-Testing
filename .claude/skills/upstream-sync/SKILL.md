@@ -22,7 +22,7 @@ Anlass: vor jeder Codeänderung, am Ende jedes Auftrags, und wenn `check_sync_st
 
 ## Ablauf
 
-1. Messen: `python3 .github/scripts/audit/check_sync_state.py`; die neuen Commits mit `git log HEAD..upstream/main` und `git diff --stat HEAD...upstream/main`, den Inhalt am Diff.
+1. Messen: `python3 .github/scripts/audit/check_sync_state.py`; fehlt der Remote, zuerst `git remote add upstream https://github.com/FFXIV-CombatReborn/RotationSolverReborn.git`; die neuen Commits mit `git log HEAD..upstream/main` und `git diff --stat HEAD...upstream/main`, den Inhalt am Diff.
 2. Eigene Änderungen an denselben Dateien: `git log upstream/main..HEAD -- <Dateien>`; Konflikte vorab mit `git merge-tree --write-tree <Branch> upstream/main`.
 3. `main`: `upstream/main` mergen, Nachricht „Merge upstream <Version> (<sha>): <Inhalt>" mit den Zuschreibungszeilen; kompilieren (`.github/scripts/cloud_build.sh` holt .NET und Dalamud, wo sie fehlen; fehlt es in `main`, weil es erst im Arbeits-Branch liegt, mit `git show <Branch>:<Pfad>` an seinen Platz holen und danach entfernen), `run_ci_checks.py`. Meldet `check_fork_version.py --require-tags` eine neue Upstream-Version, die drei Versionsangaben in `Directory.Build.props` nachziehen, eigener Commit „Fork version on upstream <Version>"; dann `main` pushen.
 4. Arbeits-Branch: `origin/main` hineinmergen, kompilieren, alle Prüfungen erneut vor dem Push – die Merge-Basis wechselt; pushen.

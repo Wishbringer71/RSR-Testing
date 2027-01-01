@@ -1320,6 +1320,17 @@ aufgenommener Branch steht dort nicht, nur neben ihr. *Preis:* Ein Branch, den `
 (Fast-Forward), steht auch in dieser Zeile, weil Git beide Fälle gleich abbildet; er bleibt sichtbar, nur nicht als
 Löschfall.
 
+### Ein Prüfmittel, das nicht gemessen hat, sagt es
+
+*Anforderung* (A1879): Ein Hook oder Prüfskript, das seine Frage nicht beantworten konnte, meldet das und gilt nicht als bestanden. *Schaden ohne sie:* Code
+entsteht auf altem Stand von Upstream, oder ein Auftrag endet mit offenen Punkten, während die Regel als durchgesetzt gilt. Vier Stellen:
+- *Abgleich ohne Upstream:* Fehlt der Remote `upstream`, wie in jedem frischen Klon, endet `check_sync_state.py` mit 1 und nennt den Befehl, der ihn anlegt.
+  Die Zeile steht am Schluss, weil der Sitzungsbrief die Ausgabe erst ab den lokalen Branches wiedergibt.
+- *Offene Punkte am Zugende:* `stop_check.py` liest beide Formen eines TODO-Punkts, `- **Titel**` und `### Titel`.
+- *Späte Hook-Eingabe:* Der Hook wartet 5 s auf den ersten Teil seiner Eingabe und 3 s auf den Rest; zusammen weniger als das kürzeste Zeitlimit eines
+  Hooks, das hält der Selbsttest. Eine um 1,5 s verspätete Eingabe wird gelesen. *Preis:* Ein Aufruf von Hand mit offener, leerer Eingabe dauert 5 s.
+- *Sitzungsbrief:* Sein Zeitlimit liegt über der Summe der Zeitgrenzen seiner Teile; sonst bräche ein langsames Netz ihn ab, und der ganze Brief fehlte.
+
 ### Zählung der Runden unabhängiger Prüfer
 
 *Zweck (A815, CLAUDE.md, „Prüfgrad“):* Ein Konzept, das über Leben und Tod eingreift, prüft vor der Auslieferung einmal
