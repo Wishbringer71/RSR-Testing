@@ -158,6 +158,7 @@ keine im Wirktext
 
 Jeder Aufruf der Aktion trägt eine eigene Bedingung; hält sie an, verfällt das Fenster (Konzept 14, „Werden die Fenster genutzt"). Kandidaten, von Hand bewertet.
 
+- Accession: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Baneful Impaction: 1 Aufruf(e), mit Rückfall vor Ablauf
 - Excogitation: 4 Aufruf(e), mit Rückfall vor Ablauf
 

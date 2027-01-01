@@ -47254,6 +47254,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Falsifikation:* (1) kein Defekt – Tetragrammaton und Benediktion fangen den Fall meist auf: nicht, wenn sie auf der Abklingzeit liegen. (2) Option falsch – im kritischen Pfad lehnt RSR Misery ohnehin ab, weil es das Mitglied nicht erreicht. (3) nichts ändert sich – unter Stufe 74, dort gibt es keine Blutlilien.
 - *Prüfgrad:* Code, Wirktext, Mitschnitte, Compile; die Regel selbst im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur nennt die Blutlilien nicht.
 
+### A1853 · Gelehrter: Die eigene Barriere sperrte jede weitere Flächenheilung (01.01.2027)
+
+- *Anlass:* Zweite Leserunde F1–F15, Befund B3.
+- *Defekt:* Accession, Concitation und Succor waren im Heilpfad an dieselbe Bedingung gebunden wie in der Abwehr: keine Barriere auf dem Gelehrten. Die Ausnahme unter Emergency Tactics griff selten, weil diese nur gedrückt wird, wenn der nächste GCD schon einer der drei ist.
+- *Wirkung im Kampf:* Nach dem ersten Concitation blieb die Gruppe unter der Heilschwelle, und bis die Barriere brach oder auslief (30 s), ging nur Physick auf einzelne. Unter Seraphism ging genau ein Accession statt eines je GCD. Die Barriere eines mitheilenden Weisen sperrte ebenso.
+- *Behoben:* `AreaBarrierSpell(heals)`: im Heilpfad ohne die Barrierebedingung, in der Abwehr mit ihr. Zwei gleiche Dreierfolgen und der Sonderfall sind damit eine Funktion.
+- *Optionen:* nichts; nur unter Seraphism und Emergency Tactics – verworfen, die Gruppe braucht die Heilung auch sonst; gewählt.
+- *SWOT:* Stärke – die Gruppe wird geheilt, wo die Schwelle es verlangt. Schwäche – mehr MP und Schadens-GCDs in schweren Kämpfen. Chance – Emergency Tactics kommt zum Zug. Bedrohung – eine zu hohe Heilschwelle des Spielers kostet jetzt auch hier GCDs, wie bei den drei anderen Heilern.
+- *Falsifikation:* (1) kein Defekt – bricht die Barriere am nächsten Treffer, endet die Sperre: in der Zeit dazwischen fehlt die Heilung trotzdem. (2) Option falsch – eine größere kritische Barriere bleibt liegen (A1512), die Heilung wirkt dennoch. (3) nichts ändert sich – wenn Fähigkeiten die Gruppe schon über die Schwelle heben.
+- *Prüfgrad:* Code, Wirktext, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

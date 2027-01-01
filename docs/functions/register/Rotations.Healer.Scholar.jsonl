@@ -167,6 +167,7 @@
 {"k":"SCH_DefaultPVP.HealSingleAbility(IAction, out IAction?)","c":"acfff2b55d22","t":"faa53653afcd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SCH_DefaultPVP.HealSingleGCD(out IAction?)","c":"86cf4a0f9177","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn","c":"ba360c5b0356","s":"2026-12-31T18:00Z"}
+{"k":"SCH_Reborn.AreaBarrierSpell(bool, out IAction?)","c":"86a1f1be25a3","t":"8a73577ee864","w":"session-1853","s":"2027-01-01T14:41Z","v":[]}
 {"k":"SCH_Reborn.AttackAbility(IAction, out IAction?)","c":"85d581cc00a4","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.BallparkAllows(IBattleChara?, float)","c":"4bfc52e3197d","t":"df071c7cd0a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"SCH_Reborn.BanefulImpactionDue","c":"ebd3b16fa386","t":"18c1c42bed27","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
@@ -175,7 +176,7 @@
 {"k":"SCH_Reborn.CanHealSingleSpell","c":"29d2f8525ff2","s":"2026-12-31T18:00Z"}
 {"k":"SCH_Reborn.CountDownAction(float)","c":"c1adbf00fa0f","x":"Picks the pre-pull action: the fairy first, then by the seconds left Recitation, Adloquium on a tank and Deployment Tactics, the tincture, and Ruin so that it lands at the pull. Falls back to the base countdown.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SCH_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"9f354a130c2d","s":"2026-12-31T20:24Z"}
-{"k":"SCH_Reborn.DefenseAreaGCD(out IAction?)","c":"fae4edb5f0a6","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn.DefenseAreaGCD(out IAction?)","c":"8ea7569f7122","s":"2027-01-01T14:41Z"}
 {"k":"SCH_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"6e8039ad6090","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.DeploymentTacticsUsageStrategy","c":"a19b21c6c773","s":"2026-12-31T18:00Z"}
 {"k":"SCH_Reborn.DisplayRotationStatus()","c":"44e97716d041","s":"2026-12-31T18:00Z"}
@@ -186,7 +187,7 @@
 {"k":"SCH_Reborn.GeneralGCD(out IAction?)","c":"36d7f418e86b","s":"2027-01-01T03:04Z"}
 {"k":"SCH_Reborn.GetAoWBreakevenTargets()","c":"3daeb6e9e68f","x":"Returns the number of nearby enemies from which Art of War is preferred over the damage over time, by level and lowered by DotOffsetMobs; 100 before Art of War is learned.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"SCH_Reborn.HealAreaAbility(IAction, out IAction?)","c":"58d5a34b51dd","s":"2026-12-31T20:24Z"}
-{"k":"SCH_Reborn.HealAreaGCD(out IAction?)","c":"ef7102fd1224","s":"2026-12-31T20:24Z"}
+{"k":"SCH_Reborn.HealAreaGCD(out IAction?)","c":"d702598ffacb","s":"2027-01-01T14:41Z"}
 {"k":"SCH_Reborn.HealSingleAbility(IAction, out IAction?)","c":"d00665f45aef","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.HealSingleGCD(out IAction?)","c":"ea9b96dd5212","s":"2026-12-31T20:24Z"}
 {"k":"SCH_Reborn.PartyNeedsFairy","c":"5a231b2cea8b","t":"d1d70e013f5c","w":"session-1740","s":"2027-01-01T03:18Z","v":[]}

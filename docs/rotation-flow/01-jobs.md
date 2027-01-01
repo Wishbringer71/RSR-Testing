@@ -507,6 +507,14 @@ Panhaima des Weisen und die Glocke des Weißmagiers, mit derselben Beschränkung
 keinen Sofortschild (Adloquium hat Wirkzeit), und Stehenbleiben ist erst am Ende des Wall-to-Wall vorgesehen (Konzept
 02, „Eine Regel für alle Heiler“).
 
+**Gelehrter: heilen unter der eigenen Barriere (A1853).** Accession, Concitation und Succor heilen die Gruppe (200 Potenz, Accession 240) und legen eine Barriere. Im
+Heilpfad zählt die Heilung: Sie gehen auch, wenn der Gelehrte schon eine Barriere trägt, die eigene oder die eines Weisen. In der Abwehr gehen sie nur, wo ihm eine
+fehlt. Beide Wege fragen dieselbe Folge (`AreaBarrierSpell`). *Im Kampf:* Ein Raidwide bringt die Gruppe auf 45 bis 55 %. Das erste Concitation hebt sie nicht über die
+Heilschwelle und hinterlässt 30 s Barriere; das nächste folgt, bis sie darüber liegt, unter Seraphism ein Accession ohne Wirkzeit je GCD. Hielte die Barriere den Zauber zurück, bliebe
+bis zu ihrem Bruch oder Ablauf nur Physick auf einzelne. Emergency Tactics kann so auch vor das zweite treten: Es wird nur gedrückt, wenn der nächste GCD einer der drei ist. *Preis:* je
+Zauber 1.000 MP und ein Schadens-GCD, wie bei jedem anderen Flächenheilzauber; die Heilschwelle entscheidet. *Einzelne:* Adloquium und Manifestation gehen weiter nur auf ein
+Mitglied ohne Barriere, weil Physick dort mehr heilt (450 gegen 300 und 360 Potenz).
+
 **Deployment Tactics nur mit jemandem, der den Schild bekommt (A597).** Die Aktion verbreitet das Galvanize ihres
 Ziels auf die Gruppenmitglieder im Umkreis (Wirktext PvE: „Extends Galvanize effect cast on self or target party member
 to other nearby party members"; Aktionsblatt: Wirkradius 30 y, Abklingzeit 120 s, ab Stufe 88 laut Merkmal 90 s; Catalyze verbreitet nur die PvP-

@@ -581,29 +581,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return base.HealAreaGCD(out act);
 		}
 
-		// If emergency tactics is up we are using succor for raidwide recovery not shields
-		if (HasEmergencyTactics && SuccorPvE.CanUse(out act, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		// Only have all 3 checks in case players have added their own custom configurations based on current level.
-		if (AccessionPvE.CanUse(out act, skipCastingCheck: true))
-		{
-			return true;
-		}
-
-		if (ConcitationPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if (SuccorPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		return base.HealAreaGCD(out act);
+		return AreaBarrierSpell(true, out act) || base.HealAreaGCD(out act);
 	}
 
 	[RotationDesc(ActionID.AdloquiumPvE, ActionID.ManifestationPvE, ActionID.PhysickPvE)]
@@ -650,23 +628,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return base.DefenseAreaGCD(out act);
 		}
 
-		// Only have all 3 checks in case players have added their own custom configurations.
-		if (AccessionPvE.CanUse(out act, skipCastingCheck: true))
-		{
-			return true;
-		}
-
-		if (ConcitationPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if (SuccorPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		return base.DefenseAreaGCD(out act);
+		return AreaBarrierSpell(false, out act) || base.DefenseAreaGCD(out act);
 	}
 
 	[RotationDesc(ActionID.ResurrectionPvE)]

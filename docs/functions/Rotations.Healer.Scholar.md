@@ -67,6 +67,7 @@ Rotation "Reborn", a ScholarRotation. (abgeleitet)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
+| AreaBarrierSpell(bool, out IAction?) | Accession, Concitation or Succor, the strongest learned first; each is asked, a player may have switched one off. | beschrieben |
 | AttackAbility(IAction, out IAction?) | As CustomRotation.AttackAbility: The ability that attacks an enemy. Asks in this order, each under conditions of its own: BanefulImpactionPvE, ChainStratagemPvE, DissipationPvE, EnergyDrainPvE, AetherflowPvE, base.AttackAbility(). | Auszug |
 | BallparkAllows(IBattleChara?, float) | The ballpark estimate stands in only while no time to kill is measured for the target; a measured one the targeting already weighs against the action's own time to kill (A387). | 1× bestätigt |
 | BanefulImpactionDue | A damage over time keeps the buffs it was applied under, so Baneful Impaction waits for the raid buffs this party has - no longer than the first of them that runs, or the own Chain Stratagem, lasts, and not on a target that falls before … | beschrieben |
@@ -75,7 +76,7 @@ Rotation "Reborn", a ScholarRotation. (abgeleitet)
 | CanHealSingleSpell | = base.CanHealSingleSpell && GcdHealsAllowed(GCDHeal) | abgeleitet |
 | CountDownAction(float) | Picks the pre-pull action: the fairy first, then by the seconds left Recitation, Adloquium on a tank and Deployment Tactics, the tincture, and Ruin so that it lands at the pull. Falls back to the base countdown. | beschrieben |
 | DefenseAreaAbility(IAction, out IAction?) | As CustomRotation.DefenseAreaAbility: The ability that defends an area. | Auszug |
-| DefenseAreaGCD(out IAction?) | As CustomRotation.DefenseAreaGCD: Attempts to use the Defense Area GCD action. | Auszug |
+| DefenseAreaGCD(out IAction?) | As CustomRotation.DefenseAreaGCD: Attempts to use the Defense Area GCD action. Asks in this order, each under conditions of its own: base.DefenseAreaGCD(), SpreadShieldGCD(), base.DefenseAreaGCD(), AreaBarrierSpell(), base.DefenseAreaGCD(). | Auszug |
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: ProtractionPvE, ExcogitationPvE, ShouldUseSacredSoil(), base.DefenseSingleAbility(). | Auszug |
 | DisplayRotationStatus() | ImGui.Text($"Max Targets to apply Bio to rather than spamming AoW: {GetAoWBreakevenTargets() - 1}"); | abgeleitet |
 | DissipationDue | Whether Dissipation goes once the gauge is empty (concept 01, "Energy Drain vor Aetherflow und Dissipation", A1603): in the burst with Aetherflow recasting, and either the fairy has nothing left to give up, or the boss dies and the stacks … | beschrieben |
@@ -85,7 +86,7 @@ Rotation "Reborn", a ScholarRotation. (abgeleitet)
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |
 | GetAoWBreakevenTargets() | Returns the number of nearby enemies from which Art of War is preferred over the damage over time, by level and lowered by DotOffsetMobs; 100 before Art of War is learned. | beschrieben |
 | HealAreaAbility(IAction, out IAction?) | As CustomRotation.HealAreaAbility: The ability that heals an area. | Auszug |
-| HealAreaGCD(out IAction?) | As CustomRotation.HealAreaGCD: Attempts to use the Heal Area GCD action. Asks in this order, each under conditions of its own: base.HealAreaGCD(), SuccorPvE, AccessionPvE, ConcitationPvE, SuccorPvE, base.HealAreaGCD(). | Auszug |
+| HealAreaGCD(out IAction?) | As CustomRotation.HealAreaGCD: Attempts to use the Heal Area GCD action. Asks in this order, each under conditions of its own: base.HealAreaGCD(), AreaBarrierSpell(), base.HealAreaGCD(). | Auszug |
 | HealSingleAbility(IAction, out IAction?) | As CustomRotation.HealSingleAbility: The ability that heals a single character. | Auszug |
 | HealSingleGCD(out IAction?) | As CustomRotation.HealSingleGCD: Offers the single-target heal GCD of a rotation, for a rotation to override; the base offers none and returns false. | Auszug |
 | PartyNeedsFairy | Whether the healing the fairy and her abilities give is called for while Dissipation would keep her away: an area hit within its duration, or a heal RSR wants now. | beschrieben |
