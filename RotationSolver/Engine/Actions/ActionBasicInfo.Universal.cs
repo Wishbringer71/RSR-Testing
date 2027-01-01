@@ -474,8 +474,9 @@ public readonly partial struct ActionBasicInfo
 
 	/// <summary>
 	/// Returns the kinds of attack this action is: magic where the sheet or the setting says 5, the job's own for 0,
-	/// breath and limit break, else physical - from range as well for a job in the ranged role and for a tank's or
-	/// melee's thrown attack; additional types are added. None for an action whose text states no damage.
+	/// breath and limit break, else physical - from range as well for a job that only shoots, for a red or blue mage's
+	/// physical action beyond melee reach and for a tank's or melee's thrown attack; additional types are added. None
+	/// for an action whose text states no damage.
 	/// </summary>
 	internal readonly AttackKinds AttackKinds
 	{
@@ -497,6 +498,12 @@ public readonly partial struct ActionBasicInfo
 			if (_action.Setting.SpecialType == SpecialActionType.MeleeRangedAttack && (kinds & AttackKinds.Physical) != AttackKinds.None)
 			{
 				kinds |= AttackKinds.Ranged;
+			}
+
+			// A1746: a red or blue mage's physical action of melee reach (Engagement) is no attack from range.
+			if ((kinds & AttackKinds.Ranged) != AttackKinds.None && !ObjectHelper.PlayerShootsOnly && Range <= (sbyte)ActionManager.GetActionRange((uint)ActionID.HardSlashPvE))
+			{
+				kinds &= ~AttackKinds.Ranged;
 			}
 
 			return kinds;

@@ -25,7 +25,7 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Engine](Engine.md) | Dienste des Plugins und der Beobachter der Kampfereignisse (Treffer, Wirkungen, Zustände). | 27 | 0 | 8 | 14 | 0 | 5 |
 | [Engine.Actions](Engine.Actions.md) | Eine Aktion des Spiels: Grunddaten, Abklingzeit, Zielwahl und die Prüfung, ob sie jetzt einsetzbar ist. | 223 | 8 | 99 | 78 | 0 | 38 |
 | [Engine.Actions.ActionBasicInfo](Engine.Actions.ActionBasicInfo.md) | Typ aus Engine.Actions | 76 | 2 | 53 | 16 | 0 | 5 |
-| [Engine.Actions.ActionTargetInfo](Engine.Actions.ActionTargetInfo.md) | Typ aus Engine.Actions | 134 | 3 | 45 | 70 | 0 | 16 |
+| [Engine.Actions.ActionTargetInfo](Engine.Actions.ActionTargetInfo.md) | Typ aus Engine.Actions | 135 | 3 | 45 | 71 | 0 | 16 |
 | [Engine.Attributes](Engine.Attributes.md) | Attribute an Rotationen, Einstellungen und Aktionen, die Fenster und Auswahl lesen. | 42 | 0 | 17 | 20 | 0 | 5 |
 | [Engine.Data](Engine.Data.md) | Datentypen und Aufzählungen, die Zielwahl, Automatik und Fenster teilen. | 129 | 3 | 77 | 42 | 0 | 7 |
 | [Engine.Data.Resources](Engine.Data.Resources.md) | Eingebaute Listen: Aktionen, Zustände, Gebiete, Reihenfolge der Jobs. | 4 | 0 | 0 | 4 | 0 | 0 |
@@ -34,8 +34,8 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [Engine.Helpers.CrucibleBoard](Engine.Helpers.CrucibleBoard.md) | Typ aus Engine.Helpers | 186 | 8 | 144 | 30 | 0 | 4 |
 | [Engine.Helpers.CrucibleRoute](Engine.Helpers.CrucibleRoute.md) | Typ aus Engine.Helpers | 42 | 1 | 31 | 8 | 0 | 2 |
 | [Engine.Helpers.GazeWatch](Engine.Helpers.GazeWatch.md) | Typ aus Engine.Helpers | 75 | 2 | 24 | 47 | 0 | 2 |
-| [Engine.Helpers.ObjectHelper](Engine.Helpers.ObjectHelper.md) | Typ aus Engine.Helpers | 180 | 4 | 78 | 86 | 0 | 12 |
-| [Engine.Helpers.StatusHelper](Engine.Helpers.StatusHelper.md) | Typ aus Engine.Helpers | 123 | 3 | 65 | 45 | 0 | 10 |
+| [Engine.Helpers.ObjectHelper](Engine.Helpers.ObjectHelper.md) | Typ aus Engine.Helpers | 183 | 4 | 75 | 92 | 0 | 12 |
+| [Engine.Helpers.StatusHelper](Engine.Helpers.StatusHelper.md) | Typ aus Engine.Helpers | 124 | 3 | 64 | 47 | 0 | 10 |
 | [Engine.Localization](Engine.Localization.md) | Übersetzung der Texte im Fenster. | 43 | 1 | 13 | 16 | 0 | 13 |
 | [Engine.State](Engine.State.md) | Zustand des Kampfes je Frame: Gruppe, Gegner, angekündigte Treffer, Zeiten, Schutz. | 14 | 0 | 5 | 7 | 0 | 2 |
 | [Engine.State.DataCenter](Engine.State.DataCenter.md) | Typ aus Engine.State | 445 | 10 | 140 | 178 | 0 | 117 |
@@ -129,4 +129,4 @@ Suchen: `python3 .github/scripts/audit/function_docs.py find <Wort>`; Aufrufer u
 | [UI.Windows.FirstStartTutorialWindow](UI.Windows.FirstStartTutorialWindow.md) | Typ aus UI.Windows | 61 | 1 | 0 | 53 | 0 | 7 |
 | [UI.Windows.FullControlWindow](UI.Windows.FullControlWindow.md) | Typ aus UI.Windows | 56 | 2 | 0 | 30 | 0 | 24 |
 | [Updaters](Updaters.md) | Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus. | 252 | 4 | 50 | 177 | 0 | 21 |
-| Zusammen | | 11304 | 199 | 3176 | 3890 | 412 | 3627 |
+| Zusammen | | 11309 | 199 | 3172 | 3899 | 412 | 3627 |

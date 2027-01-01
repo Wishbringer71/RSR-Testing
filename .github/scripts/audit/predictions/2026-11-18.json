@@ -60,7 +60,7 @@
   "archive": "A890",
   "kind": "each",
   "situation": "phantom attacks: held",
-  "match": "phantom attacks: held for the burst in [0-9.,]+ s \\| [0-9]+ ready \\| fight [0-9]+ s left \\| \\w+$"
+  "match": "phantom attacks: held for the burst in [0-9.,]+ s \\| \\w+ \\| fight [0-9]+ s left \\| \\w+$"
  },
  {
   "id": "crucible-spoils-line-form",

@@ -1190,7 +1190,9 @@ public partial struct ActionTargetInfo
 			}
 
 			var sort = commandTargeting.HasValue || IsSortType(effectiveType) ? effectiveType : ToTargetType(DataCenter.TargetingType);
-			return PickByTargeting(battleChara, sort);
+			var byPack = (commandTargeting ?? DataCenter.TargetingType) == TargetingType.HighHPInPacks
+				&& (commandTargeting.HasValue || !IsSortType(effectiveType));
+			return byPack && sort == TargetType.HighHP ? MinBy(battleChara, AddsFirstHighHpCompare) : PickByTargeting(battleChara, sort);
 		}
 
 		IBattleChara? FindBeAttackedTarget()

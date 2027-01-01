@@ -51,7 +51,8 @@ public static partial class StatusHelper
 	/// Which attacks this status turns back on whoever makes them, by its own text in the English status sheet: spikes,
 	/// counters and reflections (concept 03, "Gegner mit Stacheln", A571, A588). "physical" in the text narrows it to
 	/// physical attacks, "magic" or "-aspected" to magic ones, "ranged" to attacks from range; otherwise every attack. None
-	/// for any other status, and when the sheet cannot be read.
+	/// for any other status, and when the sheet cannot be read. A status that turns back only what comes from the sides and
+	/// rear (<see cref="CountersFromBehindOnly"/>) counts here as if it turned back every side.
 	/// </summary>
 	internal static AttackKinds CounteredAttacks(uint statusId)
 	{
@@ -92,6 +93,28 @@ public static partial class StatusHelper
 			catch (Exception)
 			{
 				return AttackKinds.None;
+			}
+		});
+	}
+
+	/// <summary>
+	/// Whether the status turns attacks back only from the sides and rear of its bearer, by its own text in the English status
+	/// sheet: "Attacks from the sides and rear are turned back on the attacker." (Strong of Shield 2538, Stronger Together
+	/// 2539). Concept 03, "Gegner mit Stacheln" (A1746). A sheet that cannot be read answers no.
+	/// </summary>
+	internal static bool CountersFromBehindOnly(uint statusId)
+	{
+		return _countersFromBehindOnly.GetOrAdd(statusId, static key =>
+		{
+			try
+			{
+				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
+				return sheet != null && sheet.TryGetRow(key, out var row)
+					&& row.Description.ToString().Contains("from the sides and rear are turned back", StringComparison.OrdinalIgnoreCase);
+			}
+			catch (Exception)
+			{
+				return false;
 			}
 		});
 	}
@@ -182,6 +205,8 @@ public static partial class StatusHelper
 
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _diesToAnyHit = new();
 
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _countersFromBehindOnly = new();
+
 	// Concept 03, "Gegner mit Stacheln" (A571, A588), the English status texts (xivapi, 05.11.2026): spikes "dealing fire
 	// damage to attackers", "dealing ice damage to and slowing down attackers", "deal ice damage to the attacking opponent"
 	// (Ice Spikes 1307, 1720, on physical damage only); counters "Countering any physical attacks",
@@ -189,7 +214,7 @@ public static partial class StatusHelper
 	// reflections "All physical attacks are reflected back at the dealer", "Reflecting magic back on its caster",
 	// "Magic attacks are being absorbed and reflected". "Certain death when counter reaches zero" (Doom) is none of them.
 	private static readonly System.Text.RegularExpressions.Regex HitsAttackers = new(
-		@"damage to (?:and [^.]*?)?attackers|damage to the attacking opponent|\bcountering\b|\bcounter damage\b|damage back to its source",
+		@"damage to (?:and [^.]*?)?attackers|damage to the attacking opponent|\bcountering\b|\bcounter damage\b|damage back to its source|turned back on the attacker",
 		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
 	private static readonly System.Text.RegularExpressions.Regex Reflects = new(@"\breflect",

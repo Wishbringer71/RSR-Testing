@@ -46207,6 +46207,15 @@ Anlass: Schritt 3, TODO-Zeile „Phantom-Jobs“. Gelesen: Konzept 03, `PhantomD
 - *Vorhersage:* `necromancer-own-doom-deaths` – in der Spur steht nach den Zaubern keine Zeile „phantom necromancer: not healed to full in time“.
 - *Prüfgrad:* Wirktext, Code, Compile; im Spiel nicht beobachtet (kein Mitschnitt aus Kreszentia), kein zweiter Prüfer.
 
+### A1746 · Rückwurf von Seite und Rücken, Begleiter vor dem Boss, Engagement im Nahkampf (01.01.2027)
+Anlass: Schritt 3, TODO-Zeile „Gegner, die Angriffe von Seite und Rücken zurückwerfen“. Gelesen: Konzept 03 („Gegner mit Stacheln“, „Einzelangriffe nach der Größe des Rudels“), die Leser von `CounteredAttacks`, `EncounterImmunity`, Statusblatt 2538, 2539 und 680 (xivapi, 01.01.2027), BossModReborn 7.5.8.40 (A32).
+- *Seite und Rücken:* Upstreams Einstellung für Hänsel und Gretel sperrt nur Status 2538 und nur in Gebiet 966; unter 2539 („Stronger Together“, wenn beide beieinanderstehen) schlug RSR von der Seite in den Rückwurf. Jetzt trägt ihn die Stachelregel aus dem Wirktext, nur von Seite und Rücken (`ObjectHelper.CountersPlayer`), auch für Flächen. Die Seitenrechnung teilt sie mit „Gegner, die deine Seite pariert“ (`SideOf`). Upstreams Zeile bleibt: Sie sagt dasselbe, und jede Änderung daran wäre Merge-Logistik.
+- *Zielart:* „High HP in packs“ nimmt neben einem Boss (Rang im Spielblatt) zuerst die Begleiter.
+- *Engagement:* galt beim Rotmagier als Fernangriff und fiel vor einem Gegner aus, der nur Fernangriffe zurückwirft; eine physische Aktion mit Nahkampfreichweite von Rot- und Blaumagier ist jetzt keiner.
+- *Vorhersageform* `phantom-attacks-hold-line-form` las „n ready“, die Zeile nennt seit A1293 die Aktion; berichtigt.
+- *Antithese:* Ein Nahkämpfer hinter dem Schild steht still – er behält dafür seine LP, und die Einstellung schaltet es ab.
+- *Prüfgrad:* Wirktext, Code, Compile; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

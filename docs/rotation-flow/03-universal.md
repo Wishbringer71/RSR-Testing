@@ -2294,7 +2294,8 @@ gestellt, gilt immer die niedrigste.
   ist erst dran, wenn sie gefallen sind. *Warum:* Ginge jeder Einzelangriff auf ihn, fiele er nach demselben Modell bei Gesundheit
   20 : 1 : 1 um 4 % früher, die Begleiter lebten aber zusammen 2,0 statt 1,25 Einheiten und teilten so lange aus – 60 % mehr –, und eine
   Verstärkung, die bis zu einem Zeitpunkt fallen muss, bliebe stehen. *Preis:* 4 % spätere Entlastung vom Boss; schlägt er mehr
-  als doppelt so hart wie ein Begleiter, nimmt der Tank bis dahin mehr Schaden. Zwei Bosse ohne Begleiter bleiben ein Rudel.
+  als doppelt so hart wie ein Begleiter, nimmt der Tank bis dahin mehr Schaden. Zwei Bosse ohne Begleiter bleiben ein Rudel. Boss ist,
+  wen das Spielblatt so einstuft; die Schätzung über die Restzeit wechselte mitten im Kampf und mit ihr das Ziel.
 - *Ort:* die Zielart, in der zentralen Gegnerwahl, für alle Jobs. DoTs ordnet weiter „Wahl des DoT-Ziels“, Beastmaster und
   Blaumagier ohne Tank und Heiler weiter „Zielart ohne Tank und Heiler“, in PvP gilt weiter „Low HP".
 - *Zielart statt Schalter:* Für Einzelangriffe gilt die gewählte Zielart (seine Präzisierung vom 16.10.2026). Eine Regel, die
@@ -2564,7 +2565,9 @@ Ziel eines Angriffs, den der Zustand trifft, solange er steht. Der Text nennt be
   Rücken zurück, „for high damage“ (consolegameswiki, „The Tower at Paradigm's Breach“, wörtlich gelesen 31.12.2026). Von vorn bleibt
   der Gegner Ziel. Stehst du neben oder hinter ihm, geht kein Angriff auf ihn, auch keiner ohne Abklingzeit – anders als bei
   „Gegner, die deine Seite pariert“, wo der Schlag nur verpufft. *Preis:* Ein Nahkämpfer an seinem Rücken macht nichts, bis er
-  vor ihm steht; er behält dafür seine LP.
+  vor ihm steht; er behält dafür seine LP. Die Seite folgt den Diagonalen seiner Blickrichtung wie bei „Gegner, die deine Seite
+  pariert“, und eine Fläche, die ihn träfe, fällt ebenso aus. Upstreams Einstellung für Hänsel und Gretel sperrt ihn in dieser
+  Instanz nur unter 2538; unter 2539 und in jedem anderen Inhalt trägt ihn der Wirktext.
 - *Welche Angriffe:* Nennt der Satz „physical", trifft er physische Angriffe; „magic" oder „-aspected" magische;
   „ranged" Angriffe aus der Ferne; sonst jeden.
 - *Welche Art ein Angriff ist*, entscheidet jede Aktion für sich (A1335), nach dem Wert `AttackType` des Aktionsblatts:

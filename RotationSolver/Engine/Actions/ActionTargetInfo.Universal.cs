@@ -5,6 +5,14 @@ namespace RotationSolver.Engine.Actions;
 
 public partial struct ActionTargetInfo
 {
+	// "High HP in packs": a boss by his rank in the game's sheet after all others, then the most HP (concept 03,
+	// "Einzelangriffe nach der Größe des Rudels", A1746). His adds fall first: on the boss first they stand and deal damage for the longer.
+	private static readonly Comparison<IBattleChara> AddsFirstHighHpCompare = static (a, b) =>
+	{
+		var bosses = a.IsBossFromIcon().CompareTo(b.IsBossFromIcon());
+		return bosses != 0 ? bosses : HighHpCompare(a, b);
+	};
+
 	/// <summary>
 	/// Whether the action goes to the player - its own target type, or the caller's <paramref name="targetOverride"/> - and
 	/// the status it gives its target still stands there. The choice by type answers with the player unasked, so a second
@@ -16,9 +24,9 @@ public partial struct ActionTargetInfo
 			&& Player.Object is { } player && !CheckStatus(player, skipStatusProvideCheck, true);
 
 	/// <summary>
-	/// True while hitting this enemy with this action turns back on the player: a status of the enemy counters the
-	/// action's kind of attack and the action does not remove it (Quelling Wave on Blaze Spikes does). False for an
-	/// action without damage, and in PvP where the hit is worth what the counter costs.
+	/// True while hitting this enemy with this action turns back on the player from where he stands: a status of the
+	/// enemy counters the action's kind of attack and the action does not remove it (Quelling Wave on Blaze Spikes
+	/// does). False for an action without damage, and in PvP where the hit is worth what the counter costs.
 	/// </summary>
 	private readonly bool TurnedBackBy(IBattleChara tar)
 	{
@@ -42,7 +50,7 @@ public partial struct ActionTargetInfo
 		var removes = action.Setting.RemovesBenefit;
 		foreach (ref readonly var status in tar.GetStatuses())
 		{
-			if (status.StatusId != 0 && (StatusHelper.CounteredAttacks(status.StatusId) & kinds) != AttackKinds.None
+			if (status.StatusId != 0 && (tar.CountersPlayer(status.StatusId) & kinds) != AttackKinds.None
 				&& !(removes && StatusHelper.IsRemovableBenefit(status.StatusId)))
 			{
 				return true;

@@ -19,7 +19,7 @@ The action info for the Lumina.Excel.Sheets.Action. (1× bestätigt)
 | AdjustedID | Gets the adjusted ID of the action, considering any modifications. | 1× bestätigt |
 | Aspect | Gets the aspect of the action. Returns ActionSetting.AspectOverride when set; otherwise falls back to the game data value. For multi-aspect actions use Aspects or HasAspect. | **verlässlich** |
 | Aspects | Gets all aspects for this action, including any additional aspects set via ActionSetting.AdditionalAspects. | 1× bestätigt |
-| AttackKinds | Returns the kinds of attack this action is: magic where the sheet or the setting says 5, the job's own for 0, breath and limit break, else physical - from range as well for a job in the ranged role and for a tank's or melee's thrown … | beschrieben |
+| AttackKinds | Returns the kinds of attack this action is: magic where the sheet or the setting says 5, the job's own for 0, breath and limit break, else physical - from range as well for a job that only shoots, for a red or blue mage's physical action … | beschrieben |
 | AttackType | Gets the attack type of the action: ActionSetting.AttackTypeOverride when set, otherwise the game data value, and 255 - no defined member, not Unknown - where the sheet names none. For multi-type actions use AttackTypes or HasAttackType. | beschrieben |
 | AttackTypes | Gets all attack types for this action, including any additional types set via ActionSetting.AdditionalAttackTypes. | 1× bestätigt |
 | BasicCheck(bool, bool, bool, bool, bool, TargetType) | Checks everything that needs no target or cooldown: level, enabled, slot, MP, quest, status, combo, job, casting, the rotation's own checks and the holds. A refusal leaves its part in BasicRefusal; the target override is not used. | beschrieben |

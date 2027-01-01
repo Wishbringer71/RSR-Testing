@@ -1819,7 +1819,8 @@ off.
   Reprisal, Feint and Addle reach such an enemy, so a tank can pull it off the healer. `Do not attack enemies whose
   spikes damage their attackers`, **on by default**; off, RSR attacks them, as a spike status of the built-in list
   does not count as invulnerability; one you add yourself does. `DefenseTrace.log` names each enemy left alone and
-  which attacks it turns back.
+  which attacks it turns back. A shield that turns attacks back only from the sides and rear (Hansel and Gretel, in both of
+  its statuses) leaves the front open: you attack while you stand before it and stop beside and behind it.
 - **An enemy the next hit kills comes first.** A petrified enemy whose status says that taking damage
   means instant death (Stone Curse - the cyclops piece under Medusa's gaze) is taken off the field with
   one hit before it recovers, for every job.
@@ -2105,7 +2106,8 @@ off.
   death, the fight-end charge release, the last weaponskill on a target and the Blue Mage's fight end read the enemy
   you fight, not the game's target, which for a healer is often a party member.
 - **Targeting: `HighHPInPacks` (High HP in packs, else Low HP).** While enough enemies stand together for one of your
-  own area attacks, single-target attacks go to the enemy with the most HP, so the whole pack falls sooner; below that
+  own area attacks, single-target attacks go to the enemy with the most HP, so the whole pack falls sooner; a boss
+  in the pack comes after its adds; below that
   they go to the one with the least HP, so fewer enemies hit the tank. "Enough" is what your area attacks ask for.
   First in the list of a new configuration; an existing list stays as it is – add it under Target.
 - **Your press keeps its target.** When you select a party member and press a friendly action that RSR takes over, it

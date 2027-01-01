@@ -1254,7 +1254,8 @@
 {"k":"ObjectHelper.ClearTrackingCaches()","c":"1c57e3663eca","x":"Empties the per-character caches: last positions, first-seen alive and dead times, health ratios and line-of-sight results.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"ObjectHelper.ComputeHealthRatio(IBattleChara)","c":"6150f2e98f7d","x":"Returns the HP share (0..1) that rules act on: 0.01 for a party member under a Doom that healing removes, else the refined figure that counts pending changes, else current over maximum HP; 0 when unreadable.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ObjectHelper.ComputeTTK(IBattleChara, out float)","c":"3aef2e0395f3","t":"fee49408bcdc","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"ObjectHelper.CountersAttacks(IBattleChara)","c":"6139b653276e","t":"2e68f03374b9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ObjectHelper.CountersAttacks(IBattleChara)","c":"072d2062fe27","t":"30af20cd98ec","w":"session-1746","s":"2027-01-01T04:12Z","v":[]}
+{"k":"ObjectHelper.CountersPlayer(IBattleChara, uint)","c":"e324a4d58d61","t":"bba5cac776b9","w":"session-1746","s":"2027-01-01T04:11Z","v":[]}
 {"k":"ObjectHelper.CoveredBy(IBattleChara, IAction, float, float)","c":"ab87991ae9fb","t":"bc163eacbcbd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.DiesToNextHit(IBattleChara)","c":"d094ea9bc982","t":"6d122d501c8f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"ObjectHelper.DistanceToPet(IBattleChara)","c":"cd1346d20eff","t":"09b949c97f4d","x":"Returns the ground-plane distance in yalms from the player's pet to the hitbox edge of battleChara, never below 0, height left out; float.MaxValue without either or without a pet.","why":"Not the distance of the positions: the target's hitbox radius comes off (the pet's does not), and no pet reads as float.MaxValue: ObjectHelper.CombatAndGeometry.cs:595-602","w":"reader-06-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
@@ -1388,7 +1389,7 @@
 {"k":"ObjectHelper.MustNotBeHit(IBattleChara, ICollection<long>)","c":"6ad9e0e83cbb","t":"5ea24e1bd765","w":"session-1705","s":"2026-12-31T21:01Z","v":[]}
 {"k":"ObjectHelper.OnlyDutyRaisesReach(IBattleChara)","c":"3ac0551f5e55","t":"68bd5dac0de9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.OwnEnmity(IBattleChara)","c":"26392b52acea","t":"2625a81c5b83","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"ObjectHelper.ParriesPlayerSide(IBattleChara)","c":"2b93797ad091","t":"572c86e67df5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ObjectHelper.ParriesPlayerSide(IBattleChara)","c":"79e65f65c60f","t":"572c86e67df5","w":"session-1746","s":"2027-01-01T04:12Z","v":[]}
 {"k":"ObjectHelper.ParrySide","c":"4ca2314ab15c","s":"2026-12-31T18:00Z"}
 {"k":"ObjectHelper.PartyEntityIds","c":"7ca935823287","x":"The entity ids of the game's party list, empty when solo. The set is shared and refreshed in place at most every few milliseconds.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ObjectHelper.PhysicalKindsOf(byte)","c":"222da6dab2d1","s":"2026-12-31T18:00Z"}
@@ -1398,14 +1399,16 @@
 {"k":"ObjectHelper.PlayerIsTargetOnSelf()","c":"3f4fcb24843a","x":"True when the player's current target is itself targeting the player; false without a target.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ObjectHelper.PlayerIsUnprotectedForHealing()","c":"4fb9a4ec2e6f","t":"f126ece3429d","w":"session-1702","s":"2026-12-31T20:02Z","v":[]}
 {"k":"ObjectHelper.PlayerPhysicalKinds","c":"3fb2d3d4c975","t":"6e4707cc6b84","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ObjectHelper.PlayerShootsOnly","c":"970e89e2bc69","t":"917ca62a8193","w":"session-1746","s":"2027-01-01T04:11Z","v":[]}
 {"k":"ObjectHelper.RatioAfterReportedDamage(IBattleChara, uint)","c":"fb8578d72ccd","t":"87a6b51e0c9c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.Raycast(Vector3, Vector3, float, out RaycastHit)","c":"e78c5367d167","x":"Casts a ray through the game's collision geometry and returns whether it hits within the distance (yalms), with the hit. Also false when the collision module is not available, which readers take for \"nothing in the way\".","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"ObjectHelper.ReadsOwnGround()","c":"c2a6c7b874d9","s":"2026-12-31T18:00Z"}
 {"k":"ObjectHelper.ReportedLoss(IBattleChara)","c":"de4857c1a270","t":"fbdbd7b856c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.ScoreTtkForecast(IBattleChara)","c":"bc2229a6aa89","t":"c44e4ece872b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.SecondsSinceFirstSeen(ConcurrentDictionary<ulong, DateTime>, ulong)","c":"ac9ce5a1ca89","x":"Returns the seconds since this id was first asked in the given table, capped at 30; a new id is entered now and gives 0.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"ObjectHelper.SideOf(IBattleChara, IGameObject)","c":"423086a94aa2","t":"ac9599f6f2ad","w":"session-1746","s":"2027-01-01T04:11Z","v":[]}
 {"k":"ObjectHelper.SnapToGround(Vector3)","c":"368c23eb6f01","x":"Returns the position with its height set to the ground beneath it, or unchanged when no ground is found nearby. Does not tell whether that ground can be stood on.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"ObjectHelper.SpikeOf(IBattleChara)","c":"ec60f876bb4f","t":"6a2f7df4aa6c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"ObjectHelper.SpikeOf(IBattleChara)","c":"48f27d107374","t":"6a2f7df4aa6c","w":"session-1746","s":"2027-01-01T04:12Z","v":[]}
 {"k":"ObjectHelper.StandsInTable(IGameObject)","c":"422d11fee812","t":"534789181713","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.StandsNearDeath(IBattleChara)","c":"8afab2497744","t":"7018b3e147a1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ObjectHelper.TakesEnemyFromCoTank(IBattleChara)","c":"ad42e0d292a5","t":"956346285a02","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1641,7 +1644,8 @@
 {"k":"StatusHelper.CarriesTankbusterVulnerability(IBattleChara)","c":"9ecf9b3103e7","t":"04140c17165f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.CarriesVulnerabilityUp(IBattleChara)","c":"fd8048adc1a9","t":"ee71e87a538f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.ContainsId(uint, ReadOnlySpan<StatusID>)","c":"a41872192987","x":"True when the id is one of the statuses given.","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"StatusHelper.CounteredAttacks(uint)","c":"e193452e7f66","t":"968d4c1d520c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"StatusHelper.CounteredAttacks(uint)","c":"e193452e7f66","t":"1d068ab7c6ef","w":"session-1746","s":"2027-01-01T04:11Z","v":[]}
+{"k":"StatusHelper.CountersFromBehindOnly(uint)","c":"b81f6befa67f","t":"21ca3e8be1d8","w":"session-1746","s":"2027-01-01T04:11Z","v":[]}
 {"k":"StatusHelper.DeathStillLikely(IBattleChara, float)","c":"777d14f75008","t":"326588bc7699","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.DiesToAnyHit(uint)","c":"beb462af8adc","t":"358dedc651f7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusHelper.DoomNeedHealing(IBattleChara)","c":"a17bb62d537a","t":"62b9a0835bbd","x":"True when the target, looked up anew in the object table, carries a status only full healing ends: a Doom of DoomHealStatus, or any status whose text says it ends once fully healed (Gradual Petrification, Accretion, True Walking Dead). False when it is gone.","why":"'because of Doomed To Heal status' - also true for every status that ends at full HP, not a Doom alone: StatusHelper.cs:140, StatusHelper.HealTarget.cs:354-355","w":"reader-07-2026-12-31","s":"2026-12-31T19:00Z","v":[]}

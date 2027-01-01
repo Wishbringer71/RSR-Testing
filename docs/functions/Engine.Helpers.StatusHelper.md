@@ -26,7 +26,8 @@ The helper for the status. (1× bestätigt)
 | CarriesTankbusterVulnerability(IBattleChara) | Whether battleChara carries what makes the next tankbuster hit harder. | 1× bestätigt |
 | CarriesVulnerabilityUp(IBattleChara) | Whether battleChara carries any vulnerability debuff. | 1× bestätigt |
 | ContainsId(uint, ReadOnlySpan\<StatusID\>) | True when the id is one of the statuses given. | beschrieben |
-| CounteredAttacks(uint) | Which attacks this status turns back on whoever makes them, by its own text in the English status sheet: spikes, counters and reflections (concept 03, "Gegner mit Stacheln", A571, A588). | 1× bestätigt |
+| CounteredAttacks(uint) | Which attacks this status turns back on whoever makes them, by its own text in the English status sheet: spikes, counters and reflections (concept 03, "Gegner mit Stacheln", A571, A588). | beschrieben |
+| CountersFromBehindOnly(uint) | Whether the status turns attacks back only from the sides and rear of its bearer, by its own text in the English status sheet: "Attacks from the sides and rear are turned back on the attacker." (Strong of Shield 2538, Stronger Together … | beschrieben |
 | DeathStillLikely(IBattleChara, float) | Is the fall to zero still the likely continuation for a bearer at this health? | 1× bestätigt |
 | DiesToAnyHit(uint) | Whether the next damage kills the bearer of this status, by its own text in the English status sheet: "Turned into stone. | 1× bestätigt |
 | DoomNeedHealing(IBattleChara) | True when the target, looked up anew in the object table, carries a status only full healing ends: a Doom of DoomHealStatus, or any status whose text says it ends once fully healed (Gradual Petrification, Accretion, True Walking Dead). | beschrieben |

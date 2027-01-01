@@ -196,19 +196,37 @@ public static partial class ObjectHelper
 			}
 
 			var guarded = (ParrySide)status.Param & AllParrySides;
-			var facing = enemy.GetFaceVector();
-			var toPlayer = player.Position - enemy.Position;
-			facing.Y = 0;
-			toPlayer.Y = 0;
-			var along = Vector3.Dot(facing, toPlayer);
-			var toLeft = (toPlayer.X * facing.Z) - (toPlayer.Z * facing.X);
-			var side = MathF.Abs(along) >= MathF.Abs(toLeft)
-				? along >= 0f ? ParrySide.Front : ParrySide.Back
-				: toLeft > 0f ? ParrySide.Left : ParrySide.Right;
-			return (guarded & side) != ParrySide.None;
+			return (guarded & SideOf(enemy, player)) != ParrySide.None;
 		}
 
 		return false;
+	}
+
+	/// <summary>The quarter around the enemy's facing the character stands in, split at the diagonals.</summary>
+	private static ParrySide SideOf(IBattleChara enemy, IGameObject character)
+	{
+		var facing = enemy.GetFaceVector();
+		var toCharacter = character.Position - enemy.Position;
+		facing.Y = 0;
+		toCharacter.Y = 0;
+		var along = Vector3.Dot(facing, toCharacter);
+		var toLeft = (toCharacter.X * facing.Z) - (toCharacter.Z * facing.X);
+		return MathF.Abs(along) >= MathF.Abs(toLeft)
+			? along >= 0f ? ParrySide.Front : ParrySide.Back
+			: toLeft > 0f ? ParrySide.Left : ParrySide.Right;
+	}
+
+	/// <summary>
+	/// Which attacks of the player this status of the enemy turns back from where he stands: as its text says
+	/// (<see cref="StatusHelper.CounteredAttacks"/>), and none from the front where it guards only the sides and rear
+	/// (concept 03, "Gegner mit Stacheln", A1746).
+	/// </summary>
+	internal static AttackKinds CountersPlayer(this IBattleChara enemy, uint statusId)
+	{
+		var kinds = StatusHelper.CounteredAttacks(statusId);
+		return kinds != AttackKinds.None && StatusHelper.CountersFromBehindOnly(statusId)
+			&& Player.Object is { } player && SideOf(enemy, player) == ParrySide.Front
+			? AttackKinds.None : kinds;
 	}
 
 	/// <summary>
@@ -221,13 +239,26 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// A1335: whether this enemy carries a status that turns any kind of attack back on its attacker, while the spikes setting
-	/// is on; each action asks whether its own kind is among them (<see cref="Actions.ActionTargetInfo"/>).
+	/// Whether this enemy carries a status that turns any kind of attack back on its attacker from where the player
+	/// stands, while the spikes setting is on; each action asks whether its own kind is among them
+	/// (Actions.ActionTargetInfo).
 	/// </summary>
 	internal static bool CountersAttacks(this IBattleChara battleChara)
 	{
-		return Service.Config.AvoidSpikedEnemies
-			&& StatusHelper.Carries(battleChara, static id => StatusHelper.CounteredAttacks(id) != AttackKinds.None);
+		if (!Service.Config.AvoidSpikedEnemies)
+		{
+			return false;
+		}
+
+		foreach (ref readonly var status in battleChara.GetStatuses())
+		{
+			if (status.StatusId != 0 && battleChara.CountersPlayer(status.StatusId) != AttackKinds.None)
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/// <summary>How many enemies have <paramref name="battleChara"/> as their target, itself left out.</summary>
@@ -256,7 +287,7 @@ public static partial class ObjectHelper
 		var mine = PlayerAttackKinds;
 		foreach (ref readonly var status in battleChara.GetStatuses())
 		{
-			if (status.StatusId != 0 && (StatusHelper.CounteredAttacks(status.StatusId) & mine) != AttackKinds.None)
+			if (status.StatusId != 0 && (battleChara.CountersPlayer(status.StatusId) & mine) != AttackKinds.None)
 			{
 				return status;
 			}
@@ -310,6 +341,13 @@ public static partial class ObjectHelper
 			return _attackKinds;
 		}
 	}
+
+	/// <summary>
+	/// True for a job whose every physical attack is a shot - a disciple of war in the ranged role; false for the red and
+	/// blue mage, whose physical attacks include melee hits.
+	/// </summary>
+	internal static bool PlayerShootsOnly => (PlayerAttackKinds & AttackKinds.Ranged) != AttackKinds.None
+		&& (PlayerAttackKinds & AttackKinds.Magic) == AttackKinds.None;
 
 	/// <summary>The kinds of a physical attack by the player's job: from range too in the ranged role.</summary>
 	internal static AttackKinds PlayerPhysicalKinds
