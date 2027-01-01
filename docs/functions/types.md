@@ -133,6 +133,7 @@
 | BossModIpc | Concept 03, "Bewegungssperre beim Wirken und die KI von BossMod", interface under a new name (A1593): BossModReborn renames every function after 7.5.8.39 from … | [Integrations.IPC](Integrations.IPC.md#bossmodipc) |
 | BossModMove | Concept 03, "Tödlicher Zähler" (A990): what RSR's moves through BossMod share - the move into a positional's side ( PositionalMove) and the move to end a death … | [Engine.Helpers](Engine.Helpers.md#bossmodmove) |
 | BossModOrder | Concept 03, "BossModReborns Reihenfolge und Sperren" (A1702): the rank BossModReborn's module gives each enemy, read into DataCenter.BMRTargets. | [Engine.Helpers](Engine.Helpers.md#bossmodorder) |
+| BossModPreset | One of RSR's own BossMod presets and what happens to it over a session: created on first use, refused or not, and switched off once when an earlier session … | [Engine.Helpers](Engine.Helpers.md#bossmodpreset) |
 | BossModUpdater | Reads BossModReborn's predicted hits into DataCenter.BMRHits (concept 08, "Die ganze Trefferliste"). | [Updaters](Updaters.md#bossmodupdater) |
 | BozjaReborn | Rotation "Bozja Reborn", a BozjaRotation. | [Rotations.Duties](Rotations.Duties.md#bozjareborn) |
 | BozjaRotation | Serves as the empty base class of the duty rotations for the Bozjan Southern Front, Delubrum Reginae and Zadnor; it adds nothing to DutyRotation but those … | [Rotations.Duties](Rotations.Duties.md#bozjarotation) |

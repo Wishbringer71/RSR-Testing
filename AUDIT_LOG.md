@@ -46836,6 +46836,14 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Wirkung:* keine; gesendete Zahlen und Reihenfolge gegenüber dem Merken des Kaufs oder Verkaufs sind gleich.
 - *Prüfgrad:* Bau, Differenz gelesen; im Spiel nicht beobachtet.
 
+### A1811 · RSRs Presets in BossMod: eine Klasse für beide Bewegungen (01.01.2027)
+
+- *Befund:* `PositionalMove` und `DeathCounterMove` trugen je dieselbe Anlage des Presets, dieselbe Behandlung von Ablehnung und fehlender Schnittstelle und dasselbe Ausschalten eines liegen gebliebenen Presets.
+- *Behoben:* `BossModPreset`; die Bewegungen behalten ihre Bedingungen und Werte. Die Spurzeile einer Ablehnung ist für beide gleich („its modules or options have other names now“).
+- *Wirkung im Kampf:* keine. Nach einer Ablehnung steht die Zeile „not now - BossMod refused the preset“ einen Frame früher.
+- *Gegenthese:* „Auch `TraceWhyNot` ist doppelt“: Fünf Zeilen ohne Entscheidung, deren Merker jede Bewegung an eigenen Stellen zurücksetzt; eine gemeinsame Fassung wäre nicht kürzer.
+- *Prüfgrad:* Bau, Differenz ganz gelesen; im Spiel nicht beobachtet.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

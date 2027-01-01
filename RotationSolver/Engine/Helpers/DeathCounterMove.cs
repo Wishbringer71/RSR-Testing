@@ -27,7 +27,7 @@ internal static class DeathCounterMove
 		("LooseFollow", "false"), ("StayInLeylines", "false"), ("AlwaysGoToPositional", "false"), ("MoveToFixedSpot", "false"), ("UptimeRange", "Any"),
 	];
 
-	private static bool _created, _refused, _leftoverChecked;
+	private static readonly BossModPreset _preset = new(PresetName, PresetJson, "death counter move");
 	private static uint _status;
 	private static string _statusName = string.Empty;
 	private static float _left;
@@ -94,15 +94,7 @@ internal static class DeathCounterMove
 			_ = BossModMove.AiWalks();
 		}
 
-		if (!_leftoverChecked && BMRInfo_IPCSubscriber.IsEnabled)
-		{
-			_leftoverChecked = true;
-			if (!Active && BossModIpc.HasPresets && BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
-			{
-				BossModMove.Clear(PresetName, "death counter move");
-				DefenseTrace.Line($"death counter move: {PresetName} was still active from an earlier session - switched off");
-			}
-		}
+		_preset.SwitchOffLeftover(Active);
 
 		var player = Player.Object;
 		CountCastFree(player);
@@ -164,7 +156,7 @@ internal static class DeathCounterMove
 		var lent = BossModIpc.HasPresets ? LendFullMovement(status, left) : aiWalks && !BossModMove.MovementPaused && LendToAi(status, left);
 		why = aiWalks ? "BossMod's AI walks you in this fight"
 			: BossModMove.MovementPaused ? "BossMod's movement is paused"
-			: _refused ? "BossMod refused the preset"
+			: _preset.Refused ? BossModPreset.RefusedReason
 			: BossModMove.ForeignPreset() is { } other ? $"your BossMod preset {other} is active"
 			: string.Empty;
 		if (why.Length > 0)
@@ -319,22 +311,10 @@ internal static class DeathCounterMove
 			return;
 		}
 
-		if (BossModIpc.HasPresets && !_created)
+		if (!_preset.Ready(out var why))
 		{
-			// Without BossMod's preset interface (an older BossMod) nothing is decided; it is asked again next time.
-			if (BMRInfo_IPCSubscriber.PresetsCreate?.Invoke(PresetJson, true) is not { } created)
-			{
-				TraceWhyNot("BossMod has no preset interface");
-				return;
-			}
-
-			_created = true;
-			_refused = !created;
-			if (_refused)
-			{
-				DefenseTrace.Line($"death counter move: BossMod refused the preset {PresetName} - its module or option has another name now");
-				return;
-			}
+			TraceWhyNot(why);
+			return;
 		}
 
 		if (status == _notTakenFor)

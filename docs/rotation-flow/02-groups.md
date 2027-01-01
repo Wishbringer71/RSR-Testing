@@ -949,11 +949,11 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
   - Spur: „positional move: BossMod walks you to the <Seite> for <Aktion>“, „positional move: <Aktion> pressed <x>°
     inside its side, true north yes/no - hit/miss/unknown“, „positional move: off for <Aktion> - <Grund>“, „positional
     move: not now - <Grund>“ (einmal je Grund), „positional move: stopped for this target - <Grund>“ und „positional
-    move: stopped for this area - <Grund>, the second time“. Lehnt BossMod die Voreinstellung ab: „positional move:
-    BossMod refused the preset Name - its modules or options have other names now“ (Name: „RSR Positionals“). Hat BossMod keine
+    move: stopped for this area - <Grund>, the second time“. Lehnt BossMod die Voreinstellung ab, steht hinter dem Namen
+    der Bewegung „BossMod refused the preset Name - its modules or options have other names now“ (Name: „RSR Positionals“). Hat BossMod keine
     Preset-Schnittstelle (ältere Fassung), fragt RSR beim nächsten Fenster erneut.
 - *Absturz:* Bleibt „RSR Positionals“ aktiv, weil eine Sitzung ohne Schließen endete, schaltet RSR sie beim ersten Lauf
-  mit BossMod einmal ab (Spur: „positional move: Name was still active from an earlier session - switched off“, Name:
+  mit BossMod einmal ab (Spur hinter dem Namen der Bewegung: „Name was still active from an earlier session - switched off“, Name:
   „RSR Positionals“) – sonst wiche BossMod bis zum Abschalten von Hand selbständig aus.
 - *Lernregel (B3b):* urteilt nur über Drücke tief in einer Seite, nicht an der Grenze. Ein Urteil an der Grenze braucht
   die Bewegung nicht: Mit 0,5 y Puffer steht er nicht an der Kante, und ein Urteil nach dem kleinsten gelernten Bonus

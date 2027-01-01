@@ -391,6 +391,11 @@ Schatz nehmen, kaufen, verkaufen – ist derselbe Rückruf mit ganzen Zahlen: `G
 beim Auffrischen an Werten bekommt, liest `GameWindow.ValuesOf`. Grund: Ein Zahlenwert mit falschem Typ oder falscher Anzahl
 trifft das Spiel selbst, nicht RSR; die Bauart steht deshalb einmal.
 
+**RSRs Presets in BossMod: eine Klasse, zwei Bewegungen** (A1811). Der Gang auf die Seite des Gegners und der Gang zum Ende
+eines tödlichen Zählers legen ihr Preset gleich an: beim ersten Bedarf, einmal je Sitzung, mit derselben Antwort auf eine Ablehnung und auf
+ein BossMod ohne diese Schnittstelle; ein Preset, das eine abgestürzte Sitzung eingeschaltet ließ, schalten beide einmal aus.
+Das trägt `BossModPreset`; die Bewegung behält, was sie unterscheidet: wann sie geht und was sie BossMod sagt.
+
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt, für
 diesen einen Aufruf. Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das schwächste

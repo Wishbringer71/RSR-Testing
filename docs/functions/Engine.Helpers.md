@@ -486,6 +486,17 @@ Concept 03, "BossModReborns Reihenfolge und Sperren" (A1702): the rank BossModRe
 | Trace(int) | Writes to the trace which forbidden enemies are free again or gone, and which enemies go first with which rank (highest), each only when it changes. | beschrieben |
 | Update(List\<IBattleChara\>) | Works out the forbidden enemies from the last reading and writes every change to the trace; called once per target update, before the lists of targets are built. all holds every targetable battle character. | beschrieben |
 
+## BossModPreset
+
+One of RSR's own BossMod presets and what happens to it over a session: created on first use, refused or not, and switched off once when an earlier session left it on. Shared by the moves through BossMod (concept 24). (beschrieben)
+
+[BossModPreset.cs](../../RotationSolver/Engine/Helpers/BossModPreset.cs)
+
+| Funktion | Was sie tut | Stand |
+|---|---|---|
+| Ready(out string) | Whether the preset can be used, created in BossMod where it is not yet; the reason where it cannot. | beschrieben |
+| SwitchOffLeftover(bool) | Switches the preset off once in a session when BossMod still has it active though the move is not: a session that ended without closing it (a crash) left it on. | beschrieben |
+
 ## BurstClock
 
 Concept 03, "Der Burst des Jobs als Uhr" (A885): when the rotation's own burst begins, read from its asks for the burst medicine - every rotation asks for the tincture in its burst, so the asks are the one job-independent signal of it. For a buff of gap seconds a burst begins with an ask after a gap longer than that: what lasts that long no longer covers the asks before. The cadence is the median gap between two beginnings in the same fight, per job over the session. The asks are kept once, as windows of asks no more than a GCD apart, per fight of this job's session; each clock reads its beginnings from them when an ask opened a new window, so a clock made late misses nothing. (1× bestätigt)

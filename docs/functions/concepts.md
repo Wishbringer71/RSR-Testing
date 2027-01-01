@@ -1195,6 +1195,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [AnimationLockTweak.ScheduleOtherTools(bool)](Engine.Tweaks.md#animationlocktweak)
 - [AutoAttackUpdater.SetAutoAttackStateDetour(AutoAttackState\*, bool, bool, bool)](Updaters.md#autoattackupdater)
 - [BMRPlan\_IPCSubscriber.LogChange(string)](Integrations.IPC.md#bmrplan_ipcsubscriber)
+- [BossModPreset](Engine.Helpers.md#bossmodpreset)
 - [Configs.Backup()](Configuration.md#configs)
 - [Configs.IsSettingsFile(string?)](Configuration.md#configs)
 - [ConfigStore.LoadFrom(string, string\[\], out bool)](Configuration.Settings.ConfigStore.md#configstore)

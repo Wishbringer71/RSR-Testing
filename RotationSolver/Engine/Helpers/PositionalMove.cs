@@ -35,7 +35,8 @@ internal static class PositionalMove
 	// ends.
 	private const float EdgeReach = 1f;
 
-	private static bool _created, _refused, _active, _leftoverChecked;
+	private static readonly BossModPreset _preset = new(PresetName, PresetJson, "positional move");
+	private static bool _active;
 
 	/// <summary>
 	/// True while BossMod walks the player into a positional's side for RSR: by RSR's own preset, or in a BossMod
@@ -79,16 +80,7 @@ internal static class PositionalMove
 	/// </summary>
 	internal static void Update()
 	{
-		// RSR's own preset left active by a session that ended without closing it (a crash) is switched off once.
-		if (!_leftoverChecked && BMRInfo_IPCSubscriber.IsEnabled)
-		{
-			_leftoverChecked = true;
-			if (!_active && BossModIpc.HasPresets && BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
-			{
-				BossModMove.Clear(PresetName, "positional move");
-				DefenseTrace.Line($"positional move: {PresetName} was still active from an earlier session - switched off");
-			}
-		}
+		_preset.SwitchOffLeftover(_active);
 
 		MeasureAfterWindow();
 
@@ -235,7 +227,7 @@ internal static class PositionalMove
 			: _stoppedTargets.Contains(target.GameObjectId) ? "a failure at this target"
 			: TurnsWithPlayer(target, player) ? "the target turns with you"
 			: !BMRInfo_IPCSubscriber.IsEnabled ? "BossMod is not running"
-			: _refused ? "BossMod refused the preset"
+			: _preset.Refused ? BossModPreset.RefusedReason
 			: DeathCounterMove.Active ? "a death counter runs"
 			: BossModMove.AiWalks() ? "BossMod's AI walks you in this fight"
 			: GazeWatch.AnyPending() ? "a gaze is due"
@@ -293,22 +285,10 @@ internal static class PositionalMove
 	/// </summary>
 	private static void Open(Window window)
 	{
-		if (BossModIpc.HasPresets && !_created)
+		if (!_preset.Ready(out var why))
 		{
-			// Without BossMod's preset interface (an older BossMod) nothing is decided; it is asked again next time.
-			if (BMRInfo_IPCSubscriber.PresetsCreate?.Invoke(PresetJson, true) is not { } created)
-			{
-				TraceWhyNot("BossMod has no preset interface");
-				return;
-			}
-
-			_created = true;
-			_refused = !created;
-			if (_refused)
-			{
-				DefenseTrace.Line($"positional move: BossMod refused the preset {PresetName} - its modules or options have other names now");
-				return;
-			}
+			TraceWhyNot(why);
+			return;
 		}
 
 		if (_active && window.Action == _windowAction && window.Target == _windowTarget && window.Side == _windowSide)
